@@ -1,0 +1,19 @@
+# Small wheel primes: the Newton palette has digit plateaus
+
+The [large-prime wheel theorem](https://github.com/eliottcassidy2000/math/blob/6faa8eaa78b265e02ed74f254647c072f516118f/research/gilbreath_all_depths_right_chamber_rootless_wheel_palette_20261214.md) uses ordinary degree when p>r. Below that threshold the observable is a periodic Newton sequence, not an ordinary polynomial of degree r over the field. [Lucas's digit congruence](https://www.mathstat.dal.ca/FQ/simply-periodic.html) gives a sharp obstruction to full Newton degree even though the unconstrained wheel lifts still exist.
+
+Let p be an odd wheel prime; use the strict-right chamber and an absolute depth-r strip in {0,d} with p|d. The source label colors satisfy Δ^(r+1)x=0 mod p. Thus their Newton form is F(j)=Σ_(k=0)^r c_k binom(j,k) mod p, and every such form is possible in the positive chamber by choosing positive initial lifts and integrating the prescribed top word. Say the form is rootless if it never takes value 0, and has exact Newton degree r when c_r≠0. Write r=aq+b with q=p^k≤r<pq, 1≤a≤p−1 and 0≤b<q.
+
+**Digit splitting.** Put j=y+qz with 0≤y<q and 0≤z<p, omitting higher digits which do not affect the form. Lucas splits the Newton basis:
+```
+F(y+qz) = Σ_(t=0)^a F_t(y) binom(z,t).
+```
+For t<a, F_t is an arbitrary F_p-valued function on the q lower-digit words: the q×q matrix binom(y,i) is triangular with unit diagonal. The top coefficient B=F_a is a lower-digit Newton form of degree at most b. Its last coefficient is c_r. For each y, the remaining coefficients in the polynomial in z are independent. Let U be the number of rootless ordinary polynomials in z of degree <a, including nonzero constants; let V count degree-a rootless polynomials with one prescribed nonzero leading coefficient (the count is independent of the coefficient by scaling the outputs). If Z(B) is the number of y with B(y)=0, the exact palette size is
+```
+Σ_B U^Z(B) · V^(q−Z(B)).
+```
+Restrict to B of exact Newton degree b for the exact-degree-r palette. The coefficient in the binomial basis differs from the ordinary leading coefficient by a! which is a unit. Inclusion–exclusion gives V=Σ_(s=0)^a (−1)^s binom(p,s) p^(a−s).
+
+**Sharp disappearance of high colors.** If the leading digit a=1, then V=0: every nonconstant linear polynomial at a fixed y has a root. Thus B is identically zero and the whole palette collapses to functions on the q lower-digit words. Its size is (p−1)^q independent of b; no exact-degree-r rootless color exists in the entire interval q≤r≤2q−1. If a≥2 then V>0 (scale a monic irreducible of degree a) and U>0, so each B has a rootless lift, including ones with exact degree b. Such a maximal-degree lift can always be normalized to F(1)−F(0)=2, so the first half-gap can still be exactly 1. For q=1 use an argument translate and output scale of the nonconstant rootless polynomial. For q>1 and b≥2 choose B(y)=binom(y,b), zero at y=0,1, and give these two fibers distinct nonzero constant values. For b=1 choose the same B, then the y=0 fiber is constant and can avoid the nonzero value at zero of the y=1 fiber. For b=0 choose B constant nonzero and put two argument translates of one nonconstant rootless degree-a polynomial on y=0,1 to obtain different values. A single output scaling normalizes the difference to 2 and preserves the exact Newton degree.
+
+**Replay at p=3.** Exact palette sizes through r=8, starting at r=0, are 2, 2, 8, 8, 8, 8, 62, 170, 512 (29,523 coefficient vectors enumerated). Exact-degree colors with F(1)−F(0)=2 have counts 0, 0, 2, 0, 0, 0, 12, 28, 86. In particular depths 3 through 5 have eight colors, all inherited from depth 2. This gives a wheel difference across depths, not a forbidden orange strip: whenever r≥2 the lower-degree quadratic lift remains, and the argument constrains only coprimality, not whether the positions are consecutive primes.
