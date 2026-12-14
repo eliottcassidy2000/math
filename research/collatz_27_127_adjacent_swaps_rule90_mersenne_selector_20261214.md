@@ -28,7 +28,7 @@ The coefficient at any nonempty marked set I is 2^(|I|−1)(2x+2^min I). Thus in
 
 ## Why seven swaps demand a signed doubling orbit
 
-More generally, let p=2^r−1 be a Mersenne prime and let r unit charges have all p residues among their 2^r subset sums. There is one repeated residue z, all others have multiplicity one. At every nontrivial complex p-th root ζ this gives
+More generally, let p=2^r−1 be a Mersenne prime with r≥3 and let r unit charges have all p residues among their 2^r subset sums. There is one repeated residue z, all others have multiplicity one. At every nontrivial complex p-th root ζ this gives
 ```
  ∏_i (1+ζ^w_i) = ζ^z.
 ```
