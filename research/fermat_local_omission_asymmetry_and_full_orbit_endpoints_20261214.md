@@ -210,3 +210,74 @@ for(const [w,n] of X){let t=Math.min(n,Math.floor(B0/w));m+=t;B0-=t*w;if(t<n)bre
 if(m!==309)throw Error("weighted cap96");
 
 ```
+
+## A named exclusion around the current nine-cut witness
+
+Let W be Gauss's nine nonzero omissions 11009, 1028, 61814, 65085, 211140, 44701, 155884, 221904, 273107. No capacity-three ten-pack can retain three members of W. For each of the 84 triples from W, start with that triple and search for seven more cuts, with no restriction on whether the remaining six members of W can be selected. The search discards only cuts that hit a saturated named edge, exceed the remaining weight budget even using minimum weight for other positions, or cannot meet the even/odd parity budgets. Hence this is a full extension test of the 84 triples, not a claim that simple local swaps cannot work. It leaves ten-packs sharing at most two members of W unresolved.
+
+Run the integer replay with argument `6`. In the last layer it exhausts 84 triples and 63,004,602 recursion calls without a witness. The earlier layers in the same program check larger overlaps as controls.
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+using ull=uint64_t;
+struct C{int k,w,e;ull m;};
+vector<C> all;
+const ull EVEN=0x5555555555555555ULL;
+vector<int> ka={11009,1028,61814,65085,211140,44701,155884,221904,273107};
+set<int> kept={230600,211838,113579,173483,50230,213198,267043,42555,155399,94949,133547,135026};
+vector<int> path;
+long long calls=0, prefix=0;
+bool go(ull a,ull b,ull c,int used,int even,int n,const vector<int>& P){
+ calls++;
+ if(!n)return true;
+ if((int)P.size()<n)return false;
+ int wMin=0;for(int i=0;i<n;i++)wMin+=all[P[i]].w;
+ if(wMin+used>192)return false;
+ int eMin=64,oMin=64;
+ for(int ii:P){auto t=all[ii];eMin=min(eMin,t.e);oMin=min(oMin,t.w-t.e);}
+ if(even+n*eMin>96||used-even+n*oMin>96)return false;
+ for(int j=0;j+n<=(int)P.size();j++){
+   auto x=all[P[j]];if(used+n*x.w>192)break;
+   if(even+x.e>96||used-even+x.w-x.e>96)continue;
+   ull A=a|x.m,B=b|(a&x.m),C=c|(b&x.m);
+   path.push_back(x.k);
+   if(n==1)return true;
+   vector<int> Q;Q.reserve(P.size()-j-1);
+   for(int k=j+1;k<(int)P.size();k++){
+      auto y=all[P[k]];if(used+x.w+y.w+(n-2)*x.w>192)break;
+      if((C&y.m)==0)Q.push_back(P[k]);
+   }
+   if(go(A,B,C,used+x.w,even+x.e,n-1,Q))return true;
+   path.pop_back();
+ }
+ return false;
+}
+int main(int argc,char**argv){
+ const int p=274177;vector<uint8_t> raw(p),sq(p);vector<int> cs(64);
+ for(int i=0;i<p;i++)sq[(long long)i*i%p]=1;
+ for(int i=0;i<p;i++)raw[i]=sq[((long long)(i+2)*(i+2)-2+p)%p];
+ cs[0]=1<<19;cs[0]%=p;for(int i=1;i<64;i++)cs[i]=4*cs[i-1]%p;
+ vector<ull> masks(p);vector<int> weights(p);
+ for(int k=1;k<p;k++)if(!kept.count(k)){
+  ull w=0;for(int j=0;j<64;j++)w|=(ull)raw[(ull)k*cs[j]%p]<<j;
+  ull m=w^((w>>14)|(w<<50));int c=__builtin_popcountll(m);masks[k]=m;weights[k]=c;
+  if(c<=30)all.push_back({k,c,__builtin_popcountll(m&EVEN),m});
+ }
+ sort(all.begin(),all.end(),[](C x,C y){return x.w<y.w||(x.w==y.w&&x.k<y.k);});
+ int maxr=argc>1?atoi(argv[1]):4;
+ for(int r=0;r<=maxr;r++){
+ bool found=false;long long p0=prefix,c0=calls;
+ for(int h=0;h<512&&!found;h++)if(__builtin_popcount(h)==r){
+  ull a=0,b=0,c=0;int w=0,e=0;set<int> keep;path.clear();
+  for(int j=0;j<9;j++)if(!(h>>j&1)){int k=ka[j];ull m=masks[k];c|=b&m;b|=a&m;a|=m;w+=weights[k];e+=__builtin_popcountll(m&EVEN);keep.insert(k);path.push_back(k);}
+  vector<int>P;
+  for(int i=0;i<(int)all.size();i++){auto x=all[i];if(w+x.w+r*18>192)break;if(!(x.m&c)&&!keep.count(x.k))P.push_back(i);}
+  prefix++;
+  if(go(a,b,c,w,e,r+1,P)){found=true;for(int k:path)cout<<k<<' ';cout<<endl;break;}
+ }
+ cerr<<"r="<<r<<" prefix="<<prefix-p0<<" calls="<<calls-c0<<" found="<<found<<endl;
+ if(found)break;
+ }
+}
+```
