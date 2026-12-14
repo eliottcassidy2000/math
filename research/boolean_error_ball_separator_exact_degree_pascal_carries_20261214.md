@@ -8,7 +8,7 @@ This isolates the two-shape problem from [the quartic cap-14 decoder](https://gi
 a + 1 + max { j : 0 ≤ j ≤ b, adding a+j has no base-p carry }.
 ```
 
-Over characteristic zero the degree is a+b+1. Additional differing bits beyond a+b+1 cannot lower this minimum, even for asymmetric polynomials. In characteristic two with equal radii t the degree is the smallest power of two strictly greater than t. The majority degree at distance 2t+1 is the usual one (see the majority example in [*On Symmetric Boolean Functions with Maximum Algebraic Immunity*](https://arxiv.org/abs/0910.4632)); the point here is the bound for partial specifications at **every** larger distance and for unequal radii. For example, binary radii (1,2) need degree 4, but (2,2) also need degree 4. Over characteristic 3 even (1,1) needs degree 3.
+Over characteristic zero the degree is a+b+1. Additional differing bits beyond a+b+1 cannot lower this minimum, even for asymmetric polynomials. In characteristic two with equal radii t the degree is the smallest power of two strictly greater than t. The majority degree at distance 2t+1 is the usual one (see the majority example in [*Fast Algebraic Attacks and Decomposition of Symmetric Boolean Functions*](https://arxiv.org/abs/0910.4632)); the point here is the bound for partial specifications at **every** larger distance and for unequal radii. For example, binary radii (1,2) need degree 4, but (2,2) also need degree 4. Over characteristic 3 even (1,1) needs degree 3.
 
 ## Lower bound without symmetrizing
 
