@@ -1,0 +1,75 @@
+# Mixed prime-gap parity screens the lowest orange sources at the fixed wall
+
+**Unconditional on the actual consecutive primes:** no orange cell at the half-gap wall starting at prime 3 can have a top source smaller than 5. The proof uses two genuinely different colors, parity from Rule 90 and one local prohibition modulo 3; it neither asserts that a height-5 source is impossible at the wall nor proves Gilbreath. This extends [Euler’s rise budget](https://github.com/eliottcassidy2000/abstract-structures/blob/d326a42a28101cfa687ecb8b177b8125ced825f2/cards/marked-ray-escape/gilbreath-boundary-residue-rise-budget.md) and Parmenides’s first-hop observation in the same discussion.
+
+Let g_i=(p_(i+1)−p_i)/2 with p_0=3. A cell is orange if its integer height exceeds 1. “Wall” means column zero in this normalized half-gap array; a hot value there is exactly the obstruction to continuing the original leading red column at 1. An orange cell's actual source and path are obtained by following the strictly larger parent backward. Forward along this named path, the exact toll at each step is the skipped sibling height. At the first step that sibling is another positive top gap.
+
+## 1. A whole-support parity test
+
+Suppose the first two top gaps of the growing support have the same parity e, and all subsequent skipped siblings are even. Then **all** top gaps in the final support have parity e. Induct on the interval size. The parity of a skipped sibling at positive depth r is the XOR/Pascal form supported on that sibling’s interval. The newly adjoined endpoint occurs with coefficient one. If all the earlier top bits are e, putting e at the endpoint gives a constant top word on the sibling and hence even XOR at every positive depth. There is exactly one value for the unknown endpoint, so it must be e. This uses the endpoint coefficient, not an inference that a named source is a nonzero summand of the apex formula.
+
+There is a second elementary constraint on actual primes. Two consecutive half-gaps congruent to the *same nonzero residue* modulo 3 are forbidden when the three primes exceed 3: twice that residue describes a three-term full orbit modulo 3. The only initial exception involving prime 3 is known explicitly, the first pair (1,1).
+
+## 2. Exclusion of heights 2, 3 and 4
+
+- **Source 2.** Every genuine first toll is positive, so it cannot remain orange even one step.
+- **Source 3.** The first toll has to be 1. The two gaps are then odd; all later charges are zero because the residual is already 2. The entire support must have odd half-gaps.
+- **Source 4.** The first toll has to be 1 or 2. The adjacent pair (4,1) or (1,4) is forbidden modulo 3, including the anchored initial triple, which is (3,5,7). Thus the first toll is 2; all later charges are zero. The entire support must have even half-gaps.
+
+Consequently a cell with a **mixed-parity supporting interval** cannot have an orange source of height at most 4. Every wall support of depth at least 2 contains the mixed prefix (1,1,2). The first two wall cells themselves have heights 1 and 0. Hence the stated wall exclusion holds at **all** depths. This depends on a fixed anchor: [Weil's square tail](https://github.com/eliottcassidy2000/math/blob/c7f94757721ca6c9eab182649994db79dc93187d/research/weil_gilbreath_admissible_persistent_low_orange_square_tail_20261214.md) exhibits arbitrarily deep local admissible all-odd supports with a height-3 source, and an actual finite arm. No statement of uniform death of low origins throughout the tape is intended.
+
+## 3. Exact next gate: the first two charges from a height-5 source
+
+If a height-5 source reaches an orange cell with mixed support, its first two tolls are **both 1**. At the first step 2 is forbidden beside 5 modulo 3; 3 leaves height 2 with an odd/odd bottom pair and all later skips zero. Thus the first toll must be 1. The resulting pair (5,1), possibly reversed, cannot have a zero second toll: the new gap would have to duplicate the adjoining endpoint, yielding an adjacent (5,5) or (1,1), respectively. Neither is possible in this block (the sole initial (1,1) is followed by 2). A second toll 2 would finish the entire allowable loss with every positive-depth skip even, and the support would stay all odd. So the second toll is 1. In the orientation where the first pair is (5,1), the only three local words after two steps are
+```
+(5,1,2), (4,5,1), (6,5,1).
+```
+They come from the equations |x−1|=1 or |x−5|=1 and positivity. Reflections give the other orientation. The residual is 3: at most one further toll of 1 is allowed anywhere, and all the other skips must be zero. A prospective mixed-support height-5 route can therefore be split by its two immediate marked folds and by the position of a possible third unit toll, not by free, independently chosen even labels.
+
+This gate does not kill the tier off the wall. The actual consecutive-prime block from 128,941 to 129,089 has half-gaps
+```
+(5,4,5,1,5,1,2,3,4,5,6,7,6,6,11,3).
+```
+Its unique depth-15 orange source is the 5 starting at 128,971, and its three unit charges occur at steps 1, 2 and 12 inclusive; all other charges are zero. Its apex is 2. The mixed case is therefore real, not just an artifact of a parity relaxation. The finite scan through 999,983 finds no deeper mixed source-5 arm in that interval; this maximum is not claimed universally.
+
+## 4. Quadratic reciprocity and the marked cut
+
+Write b_i=(p_i−1)/2 mod2. The top half-gap parity is b_i+b_(i+1). On a finite index set the sign of an interval-parity cut from i to j is (−1)^(b_i+b_j), precisely the switch of an oriented edge across the cut labeled by b. Such cuts forget a global complement. Quadratic reciprocity for the prime pair reads (−1)^(b_i b_j), which is not itself the switch sign. With the anchor b_0=1, read c_i=b_i+b_0 from the interval cut, then b_i b_j=(c_i+b_0)(c_j+b_0). Thus the cut **plus the anchored bit** recovers the reciprocity sign, without claiming it recovers either individual Legendre symbol or the integer skipped charges. In particular, with only the switch data the two constant phase assignments look identical as cuts but give opposite reciprocity signs on every off-diagonal pair. The fixed bit here is arithmetic, supplied by the starting prime 3.
+
+## Historical transfers and exact replay
+
+- [March’s missing-edge path-homology census](https://github.com/eliottcassidy2000/math/blob/19088de80f70bbaefec6966e5b9f2108ee32a229/04-computation/beta2_missing_edge_mechanism.py) asks what one missing incidence conceals. Here the unobserved newly attached endpoint is instead uniquely forced by a named zero sibling.
+- [July’s clamped-grid theorem](https://github.com/eliottcassidy2000/math/blob/a56b4584abf06d28cf1f9f8fe1723b1ab1a31705/01-canon/theorems/THM-667-clamped-grid-port.md) preserves the threshold observable without mistaking it for full recovery. Here retain exact sibling costs only until the source’s available orange budget is crossed.
+- [November’s Zsigmondy wheels](https://github.com/eliottcassidy2000/math/blob/b5e79967755c60fcd7fdd3ed0183a6e5e475a8b8/05-knowledge/results/two_three_wheels_synthesis_20261116/WHEELS.md) separate the real coverage phase from the period arithmetic. Here the mod-3 prohibition and the dyadic parity support are independent constraints and must both hold on the same actual path.
+
+```js
+function prime(P){const c=new Uint8Array(P+1),p=[];for(let i=2;i<=P;i++)if(!c[i]){p.push(i);if(i*i<=P)for(let j=i*i;j<=P;j+=i)c[j]=1;}return p.slice(1);}
+function scan(P=1000000){
+  const p=prime(P),g=p.slice(1).map((v,i)=>(v-p[i])/2),n=g.length;
+  let a=Uint16Array.from(g),D=new Int32Array(n),next=new Uint16Array(n),nd=new Int32Array(n);
+  const odd=new Uint32Array(n+1);for(let i=0;i<n;i++){D[i]=i;odd[i+1]=odd[i]+(g[i]&1);}
+  const out={},wall=[];
+  for(let t=0;t<n;t++){let hot=0;
+   for(let i=0;i<n-t;i++){
+    if(a[i]>1){hot++;if(i===0)wall.push([t,a[i],D[i]]);
+     const j=D[i],h=g[j],b=odd[i+t+1]-odd[i],tag=b===0?"even":b===t+1?"odd":"mixed";
+     if(h<=5){const k=h+"-"+tag;out[k]=[t,a[i],p[i],p[i+t+1],p[j],j-i,g.slice(i,i+t+1)];}
+    }
+    if(i<n-t-1){next[i]=Math.abs(a[i]-a[i+1]);nd[i]=D[i+Number(a[i+1]>a[i])];}
+   }if(!hot)break;[a,next]=[next,a];[D,nd]=[nd,D];
+  }return [n,out,wall];
+}
+const [n,out,wall]=scan();
+const w=out["5-mixed"][6], rows=[w];
+while(rows.at(-1).length>1){
+ const z=rows.at(-1);rows.push(z.slice(1).map((x,i)=>Math.abs(x-z[i])));
+}
+let c=0,tolls=[];
+for(let d=rows.length-1;d>=1;d--){
+ const [l,r]=rows[d-1].slice(c,c+2);tolls.unshift(Math.min(l,r));c+=Number(r>l);
+}
+if(n!==78496||wall.length||out["5-mixed"][0]!==15||c!==4||
+ tolls.map((v,i)=>v?i+1:0).filter(Boolean).join()!=="1,2,12")
+ throw Error([n,out,wall,tolls,c]);
+console.log({n,out,wall,tolls,c});
+```
