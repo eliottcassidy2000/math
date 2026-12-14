@@ -1,16 +1,16 @@
 # Erdős #151 at maximum degree nine: no free-edge count cap in the no-touch case
 
-**Theorem.** Let (G) be a graph of order at least 40 and maximum degree exactly nine. Suppose no edge in zero triangles (a *free edge*) meets any degree-nine vertex. Then (G) has a ten-set containing no ambient maximal clique of size at least two. There is **no bound on the total number of free edges**. This closes the no-touch degree-nine branch, not the marked or unrestricted problem. The finite replay checks contact rows and small support charts, not graphs on 40 vertices.
+**Theorem.** Let G be a graph of order at least 40 and maximum degree exactly nine. Suppose no edge in zero triangles (a *free edge*) meets any degree-nine vertex. Then G has a ten-set containing no ambient maximal clique of size at least two. There is **no bound on the total number of free edges**. This closes the no-touch degree-nine branch, not the marked or unrestricted problem. The finite replay checks contact rows and small support charts, not graphs on 40 vertices.
 
 ## Make the open wedges spend an endpoint's actual degree
 
 Keep the definitions of the [contact ledger](https://github.com/eliottcassidy2000/math/blob/0ebc9cac218553ddb6daa287757b486a2017a07b/research/erdos151_no_touch_sixty_eight_via_mate_graph_four_cycles_20261214.md) and the [bipartite support atlas](https://github.com/eliottcassidy2000/math/blob/00be15a58767e864f19325a73fdbd63c9aa0846f/research/erdos151_no_touch_109_bipartite_support_atlas_20261214.md). Work at a degree-nine center and write (S=N(v)). A double-free outsider (D_{ab}) has exactly the two contacts (a,b) in (S), both free. A simple mate (M_b) has the one contact (b), free. A usable mate may have one additional nonfree contact. Under failure, if a support joins two usable parents with at least one simple, the corresponding mate-to-mate edge is forced free. This is the swap replacing the two parents by their two mates and the representative, and counts one distinct forced edge per support.
 
 **Bipartite wedge injection.** Take any bipartite chart (H=(L,R;E)) consisting only of charged supports, with representatives fixed. Choose one side (X), let (Y) be the opposite side, and let (T) be the simple parents in (X). Then failure requires
-[
+$
  \sum_{a\in Y}\binom{|N_H(a)\cap T|}{2}
  \;\le\;\sum_{r\in T}(7-d_H(r)).
-]
+$
 For a wedge (b-a-c) with (b,c\in T), apply [Gauss's open-wedge exchange](https://github.com/eliottcassidy2000/math/blob/b2bada44d6100739264b679f444b57b448381f0d/research/erdos151_no_touch_123_open_wedge_exchanges_20261214.md): remove (a,b,c) from (S), insert (D_{ab},D_{ac},M_b,M_c). The representatives have a common free parent so are nonadjacent. Each mate misses the representative incident to its parent. Crucially, the **third** candidate blocker (M_bM_c) is impossible even as an ordinary edge: both mates are joined to the usable mate (M_a) by forced free edges. Only (D_{ab}M_c) and (D_{ac}M_b) can block the exchange, and only when free. The new vertices induce no triangle and have no retained contacts.
 
 Each such blocker serves **at most one wedge on this side**: given a support representative and a simple mate in (X), the support determines its unique center in (Y); the chosen mate gives the other endpoint in (X). Thus select one blocker per failed wedge and they are all distinct. The mate (M_r) already spends one incident edge on (r) and (d_H(r)) on forced mate-to-mate edges. Its free edge to (r) ensures its degree is at most eight by no-touch. The remaining budget is at most (7-d_H(r)), which proves the inequality. Unlike a global blocker-weight argument, it does not count, or bound, other free edges in (G).
