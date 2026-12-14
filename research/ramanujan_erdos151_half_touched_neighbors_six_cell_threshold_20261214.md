@@ -60,3 +60,15 @@ for(const [d,k] of [[20,5],[40,15],[60,25],[80,34],[100,44],[200,93],[500,241],[
 ```
 
 Structural crosswalk: the earlier [joint wedge degree test](https://github.com/eliottcassidy2000/math/blob/f5d33d9373f70a81ee2e084a7dbab76783eaaa3c/research/ramanujan_erdos151_wedge_blocker_degree_flow_boundary_20261214.md) governs what to do once a support chart is fixed. Here the same six-cell obstruction acts earlier, as a cap on how much local codegree the chart can have before any degree-flow assignment is attempted. It is a quantitative change to the ledger, not a sharper bound on a single swap.
+
+### An explicit uniform statement
+
+A convenient (slightly weaker than the exact replay) closed bound is **d>=20 and k<=d/2−sqrt(d)/4−5**. To see this, set q=d/2−k, and bound Z(w) by B(w)=w/4+w^(3/2)/sqrt(2). At w=d/2+q−2≤d, convexity and the largest derivative at d show B(w)<=B(d/2)+qB'(d). Meanwhile L>=q(d−5/2)−11d/4+5. Their difference is therefore at least
+```
+q[d−11/4−3 sqrt(d)/(2 sqrt(2))] − 23d/8 − d^(3/2)/4 + 5.
+```
+The coefficient of q is positive at d>=20. Substitute q=sqrt(d)/4+5 to get
+```
+[17/8−3/(8sqrt(2))]d − [11/16+15/(2sqrt(2))]sqrt(d) −35/4 > 0.
+```
+The last quadratic in sqrt(d) is positive at d=20 and increasing thereafter. This supplies a direct uniform comparison to [Satake's independent bound](https://github.com/eliottcassidy2000/math/blob/4c4ac752ee8c86b3efffa56dc128d065b5495e3b/research/erdos151_nearly_half_touched_link_parents_20261214.md), which uses the codegree count without the adjacency-zero rebate.
