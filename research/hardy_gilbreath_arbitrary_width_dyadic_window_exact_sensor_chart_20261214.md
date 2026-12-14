@@ -53,9 +53,19 @@ function brute(S,W){const N=(1<<S)-1,B=new Set(),C=new Set([N+",0"]);for(let n=N
  }return [B.size,C.size];}
 let checks=0;
 for(let S=1;S<=7;S++)for(let W=1;W<=2**S;W++){
- const [B,C]=brute(S,W);if(B!==centers(S,W)||C!==cells(S,W))throw Error([S,W,B,C]);
+ const [B,C]=brute(S,W);let D=3**S;for(let j=0;j<S;j++)D-=3**(S-1-j)*Math.min(W,2**j);if(C-B!==D)throw Error('overhead');if(B!==centers(S,W)||C!==cells(S,W))throw Error([S,W,B,C]);
  if(!(W&(W-1))){const b=Math.log2(W),m=S-b;const old=(3**m*W*(5*W-1)+W*(W-1))/4-2**m*W*W;if(B!==old)throw Error("old dyadic");}
  checks++;
 }
 console.log({checks,values:[1,3,16,27,127,4096].map(W=>[W,centers(12,W),cells(12,W)])});
 ```
+
+## The two gap histograms agree away from powers of two
+
+There is a simpler exact expression for the extra lower-chart cells:
+```
+C(S,W)−G(S,W) = 3^S − Σ_(j=0)^(S−1) 3^(S−1−j) min(W,2^j).
+```
+In particular if W=2^b, the extra cells count is exactly **W(3^(S−b)+1)/2**. This replaces the double sum by O(S) work for arbitrary widths as well. For a general W between 2^b and 2^(b+1), the excess is linear between those endpoints.
+
+Proof: the center histogram has multiplicity (3^(S−ceil(log₂ d))−1)/2 at a gap length d in range. For an interblock parent gap d=2^k(2g−1), the exponent k=v₂(d) is forced, and g=(d/2^k+1)/2. Summing the relevant high-digit multiplicities gives (3^(S−k−1−ceil(log₂ g))−1)/2. The equality k+ceil(log₂ g)=floor(log₂ d) holds including when g=1. So the parent interblock and center histograms agree whenever d is not a power of two. At d=2^j, the center histogram exceeds the parent interblock one by exactly 3^(S−1−j) (zero counts outside the indicated ranges). The base term 3^S accounts for all internal parent gaps and the boundary row/column, so subtracting the two weighted histograms proves the formula. The replay also verifies this difference at all 254 tested widths.
