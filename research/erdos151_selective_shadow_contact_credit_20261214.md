@@ -18,7 +18,7 @@ F ≥ 3u−Q+ℓ−2w−min(q, floor((q+wx)/2)).
 ```
 Compare with any valid edge ceiling for triangle-free K₂,₃-free graphs on w sites, for every w between max(0,h+ℓ) and min(M,u). This uses the all-contact wedge even if representative edges are not free; the retained isolates are independent of all inserted outsiders. The exact small ceilings are [0,0,1,2,4,5,7,9,12,14](https://github.com/eliottcassidy2000/math/blob/28b23cb6d5426edfa5b1ea06eab275eb6fdd9606/research/erdos151_touched_center_shadow_exact_support_ceiling_20261214.md).
 
-The two examples are integer certificates. For d=9,n=40, r=j=1, B=1, ℓ=3, the possible w range is 5 through 8, and the successive F lower bounds are 6,8,11,16. For r=3,j=2,B=5,ℓ=5, the range is 5 through 7 and the lower bounds are 7,10,15. Smaller B and larger ℓ only strengthen the test. Larger n only increases u, and these example ranges already have u≥M.
+The two examples are integer certificates. For d=9,n=40, r=j=1, B=1, ℓ=3, the possible w range is 5 through 8, and the successive F lower bounds are 6,9,13,18. For r=3,j=2,B=5,ℓ=5, the range is 5 through 7 and the lower bounds are 8,11,16. Smaller B and larger ℓ only strengthen the test. Larger n only increases u, and these example ranges already have u≥M.
 
 ## A single conservative min-cut for at most five isolates
 
