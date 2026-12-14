@@ -24,12 +24,7 @@ u_new = u+mY+eps;
 Y_new = Y+Am u_new;
 eps_new = −eps.
 ```
-At every negative-sign state, take v=u+mY−1 and output (hu,hv) for all h|A. These are exactly the raw collisions. For sufficiency the upward step inverts descent, so Y²=Auv. The gcd of the normalized pair is preserved: on descent v=u+mY+eps≡u−mY'+eps=u' with the sign of the mY term reversed only if switching to a signed difference. More directly,
-```
-gcd(u, u+mY+eps) = gcd(u,mY'+eps),
-gcd(u,u')       = gcd(u,mY'−eps).
-```
-To verify coprimality without conflating these two expressions, use the seed and the equation modulo any common prime of u and v. Such a prime divides Y (as both u and v do) and would then divide eps, which is impossible. Thus h is the actual gcd at every negative state. The seed gives exactly the shortcut pairs (h,mYh) with h|Y/m. For n=Am² the first later negative state is
+At every negative-sign state, take v=u+mY−1 and output (hu,hv) for all h|A. These are exactly the raw collisions. For sufficiency the upward step inverts descent, so Y²=Auv. The normalized pair is coprime: a prime dividing both u and v would divide Y by Y²=Auv, contradicting v−u=mY−1. Thus h is the actual gcd at every negative state. The seed gives exactly the shortcut pairs (h,mYh) with h|Y/m. For n=Am² the first later negative state is
 ```
 u=(n+1)², Y=Am(n+1)(n+2), v=n(n+2)² .
 ```
