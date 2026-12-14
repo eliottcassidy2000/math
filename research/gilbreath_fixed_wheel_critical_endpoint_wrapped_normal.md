@@ -1,0 +1,22 @@
+# Wrapped-normal transition for the marked fixed-wheel endpoint
+
+The [marked growing-wheel atlas](https://github.com/eliottcassidy2000/abstract-structures/blob/92032279e163e1e7f0000a160219b50c62266e47/abstract-concepts/marked-wheel-period-endpoint-fair-register.md) separates fair low bits from a regime where the endpoint is too concentrated, leaving a transition window. A fixed periodic wheel with Bernoulli retention has an explicit critical curve: the distance to uniform is the distance of a wrapped Gaussian to the flat circle. No assumption about primes enters, and this does not prove that the growing-wheel model reaches the same profile.
+
+Fix a period W=2w with w odd and m distinct allowed odd positions r_0<...<r_(m−1) in [0,W). Candidate t≥0 is X_t=W floor(t/m)+r_(t mod m). Keep each candidate independently with one fixed probability p in (0,1). Let T_n be the index of the n-th retained candidate, with mean μ_n=n/p−1 and variance σ_n²=n(1−p)/p². Mark the wheel position J=T_n mod m. Read X_(T_n) modulo 2L with L dyadic. Test the joint law against its *actual* wheel-label marginal times a uniform odd residue. Put λ_n=mL/σ_n. Then its TV distance tends to 0 if λ_n→0, tends to 1 if λ_n→∞, and if λ_n→λ in (0,∞) tends to
+```
+V(λ) = (1/2) ∫_0^1 | λ Σ_(h in Z) φ(λ(u+h)) − 1 | du,
+φ(v)=exp(−v²/2)/sqrt(2π).
+```
+The same critical profile holds conditional on each fixed wheel label. The center phase and the choice of the r_j disappear from this distance. For orientation, V(2)≈0.00458, V(4)≈0.18545, and V(8)≈0.49149 (numerical quadrature only).
+
+## Reduce to a marked lattice normal
+
+The index T_n+1 is a sum of n independent geometric(p) variables on {1,2,…}. Its mass function is asymptotic in L¹ to the lattice normal with masses σ_n^(−1) φ((t−μ_n)/σ_n). One elementary verification: Fourier inversion, the expansion of the centered one-step characteristic function 1−(1−p)u²/(2p²)+O(|u|³) at zero, and modulus strictly below one away from zero yield uniform local error o(1/σ_n). Sum over any fixed multiple of σ_n about the mean. The rest has vanishing mass as that multiple grows, by Chebyshev and the Gaussian tail. This proves the L¹ claim and the marginal limit P(J=j)→1/m by Gaussian Riemann sums.
+
+At fixed J=j, write Q=(T_n−j)/m. Since w is a unit mod L, the reported odd residue X_(T_n) mod 2L is a bijective affine relabeling of Q mod L. Thus at every j the conditional TV is unchanged by using the cycle coordinate Q. The conditional lattice normal for Q has standard deviation σ_n/m and center q_n=(μ_n−j)/m, up to a vanishing L¹ error. After reducing mod L its mass at a is
+```
+(1/L) λ_n Σ_(h in Z) φ(λ_n (a/L − q_n/L + h)).
+```
+For finite positive λ the periodization converges uniformly as λ_n→λ, then a translated Riemann sum against the uniform law Q mod L gives V(λ). For λ_n→0, the periodization tends uniformly to one: the Gaussian Riemann sum on mesh λ_n has error bounded by λ_n times the total variation of φ on the real line, uniformly over translates. For λ_n→∞ choose a window of width Hσ_n/m, with H growing to infinity but H/λ_n→0. The observed Q lies there with probability tending to one while the uniform cycle assigns its image vanishing mass. The conditional statements imply the claimed marked joint statement because TV to the product with the actual marginal is the marginal-weighted average of conditional TV.
+
+The point of marking the wheel unit is that an unmarked average could cancel shifts from different labels. No such cancellation is used here. Extending the benchmark to a growing wheel would require a genuinely uniform local limit after conditioning on the previous exposed cuts, together with quantitative control of block crossings and within-block spacing.
