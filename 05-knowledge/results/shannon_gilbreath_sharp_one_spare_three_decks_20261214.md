@@ -16,6 +16,23 @@ By reversing and negating the inputs if necessary, assume that the first row win
 
 The end-deletion masks alone are insufficient for m>=4: choose d_i=i. Both have an all-right first row, a tie second row, and then only ties. Even the first two rows can have strict opposite signs if the gaps are strictly increasing and strictly concave; for example d_i=i(2m-i).
 
+
+## Exact capacity of the two endpoint decks
+
+There are exactly 2^(m-1)-1 possible common masks of the two endpoint decks. They are precisely the masks whose rows are constant, with an arbitrary strictly directed initial run and then all ties (the tie tail may be empty). This classifies the information that the third read adds, rather than only ruling out a mixed common mask.
+
+Necessity: the shifted block argument gives row constancy. A constant tie row in the common mask ties in every cell of that row on the full triangle as well, because the two shifted restrictions cover it. Thus the whole output row is zero, and every later comparison ties.
+
+Sufficiency: let s_1,...,s_k in {+1,-1} be the desired strict winner signs of the first k rows (right is +1), where 0<=k<=m-2. Choose an integer M>2m. Put c_0=M^k, c_r=(s_1 ... s_r) M^(k-r) and
+```
+d_(i+1) = sum_(r=0)^k c_r binom(i,r),   0<=i<m.
+```
+For 0<=r<=k, the sign of Delta^r d at every legal starting index is the sign of c_r. Indeed its higher terms, divided by |c_r|, have total modulus bounded by (1+1/M)^(m-1)-1<1. The case r=0 gives positive integer gaps. Inductively the absolute difference row of order r is (s_1...s_r) Delta^r d, so its comparison signs are the prescribed signs. All higher differences vanish by degree. Ties start after the strict run. Summing 2^k for 0<=k<=m-2 gives the count.
+
+Moreover the orientation-adapted inward deletion *pinpoints* the first departure from the first row's direction. At each earlier row it preserves the rightmost win (it only increases its right parent), and every other cell is unaffected by locality. At the first departure it changes exactly the rightmost cell in that row to the original direction. If the first row ties, use the tie-breaking case above. The common masks therefore have an exact finite description before the third read and an exact first witness afterward.
+
+The one-spare threshold was also proved in parallel in the [seminar atlas](https://github.com/eliottcassidy2000/abstract-structures/commit/fc0b7ac14c8ded00fbe9b15e3cc540269216e15a); the three-read reduction appeared independently in [this seminar proof](https://github.com/eliottcassidy2000/math/blob/d1c327d718a24b64a79285d2486c034f374dbcf1/research/gilbreath_one_spare_sharp_all_subset_winner_masks_20261214.md). The common-mask classification above extends both.
+
 ## More general boundary read
 
 The mechanism is not large geometric growth. After fixing the preceding branch, a perturbation at the rightmost leaf of the cone enters along just one dependency path. It shifts the right parent by the full perturbation, and it cannot change the left parent's value. On the right-winning branch every derivative along that path is +1. The spare pool point supplies exactly that perturbation while preserving the number of input points. This is a local certificate that survives arbitrary depth; it does not produce any prescribed occupied slots in an actual block of consecutive primes.
