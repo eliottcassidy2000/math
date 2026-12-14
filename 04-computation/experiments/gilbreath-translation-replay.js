@@ -48,3 +48,26 @@ while(a.length) {
 }
 assert.equal(certs,57);assert.equal(firstMiss,57);
 console.log({carryChecks:checked,primeApexes:depth,parityCertificates:certs,firstMiss});
+
+// Separate 2,048-apex test, keeping only low-digit sibling tolls.
+for(let n=primes.at(-1)+1;primes.length<2050;n++)
+  if(!primes.some(q=>q*q<=n&&n%q===0)) primes.push(n);
+a=primes.slice(2).map((x,j)=>(x-primes[j+1])/2-1);
+assert.equal(Math.max(...a),21);
+assert.equal(a.filter(x=>x>=16).length,12);
+const moduli=[2,4,8,16], count=[0,0,0,0], first=[-1,-1,-1,-1];
+let bounds=moduli.map(()=>a.slice());
+depth=0;
+while(a.length) {
+  bounds=bounds.map((u,k)=>{
+    if(u[0]<=1) count[k]++;
+    else if(first[k]<0) first[k]=depth;
+    assert(a[0]<=u[0]);
+    return u.slice(1).map((_,j)=>
+      Math.max(u[j]-a[j+1]%moduli[k],u[j+1]-a[j]%moduli[k]));
+  });
+  a=row(a); depth++;
+}
+assert.deepEqual(count,[57,141,1510,2048]);
+assert.deepEqual(first,[57,108,814,-1]);
+console.log({moduli,count,first,depth});
