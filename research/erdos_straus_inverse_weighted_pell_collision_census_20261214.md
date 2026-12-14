@@ -1,0 +1,54 @@
+# Inverse Pell dictionary for every doubled short Type II row
+
+**Status:** Exact classification of the two-element divisor fibers behind the [universal short-window ceiling](https://github.com/eliottcassidy2000/math/blob/e1501f012abd1b258115955d2acef891b35a8944/research/erdos_straus_sharp_universal_short_type_ii_pell_descent_20261214.md). It does not find a decomposition for a general prime. It uses the atlas's [row/label overlap](https://github.com/eliottcassidy2000/abstract-structures/blob/d9ae29c02506b5200ada915b6e40664e79323ac0/abstract-concepts/finite-rational-menu-crt-gluing.md) in the opposite direction: retain the complete collision fiber, then invert the descent rather than only bounding the number of its elements.
+
+Fix m≥4. For row Y, put D=mY−1. Call two distinct positive divisors of Y² a collision when they agree modulo D. Write the collision as (ga,gb), a<b and gcd(a,b)=1. The ordinary collisions have (a,b)=(1,mY), with g|Y/m. There are no others before
+```
+Y = m(m²+1)(m²+2).
+```
+For fixed m, the number of rows Y≤K allowing any nonordinary collision is Θ_m(K^(1/3)). Each such row is attainable as a doubly represented short Type II row for some prime, not necessarily the same prime from row to row.
+
+## Complete construction
+
+Choose H≥1, squarefree d≥1 (including 1), and set M=mH. Make weights w_i=1 for even i and d for odd i, and coordinates
+```
+x_0=1, x_1=M,
+x_(i+2)=x_i+M w_(i+1) x_(i+1) .
+```
+For every even i≥0 set
+```
+Y = H d x_i x_(i+1),
+a = w_i x_i²,  b = w_(i+1) x_(i+1)².
+```
+The full set of collisions consists of (ga,gb) for those triples (H,d,i), with g ranging over divisors of H²d. In particular any displayed collision requires mH²d |Y. This yields a finite row query using only H²d dividing Y/m and the strictly growing recurrence.
+
+## Proof, including no missing fibers
+
+Start with [the weighted descent](https://github.com/eliottcassidy2000/math/blob/e1501f012abd1b258115955d2acef891b35a8944/research/erdos_straus_sharp_universal_short_type_ii_pell_descent_20261214.md). It writes the normalized factors as αs²,βt² with α,β squarefree, H=Y/(αβst), and shows the quotient q=(b−a)/(mY−1) is 1. Descent keeps M=mH, swaps α,β each step and flips the sign of the constant term. The last *positive* pair is (α,s;β,t)=(1,1;d,M), with sign + in βt²−αs²=Mαβst−1. The original sign is also +, so it is an even number of inverse steps away. Inversion swaps the weight-coordinate pairs and adds M times the weighted larger coordinate to the smaller coordinate. This is precisely the displayed recurrence and determines every collision's (H,d,i) uniquely.
+
+Conversely, the recurrence gives
+```
+w_(i+1)x_(i+1)²−w_i x_i²
+  = M d x_i x_(i+1)−(−1)^i .
+```
+It holds at i=0 and follows at the next step by expanding the square. Weighted coprimality follows from the base gcd(1,dM²)=1: a prime dividing w_(i+1)x_(i+1)² divides w_(i+1)x_(i+1), so it sees x_(i+2)≡x_i; also w_(i+2)=w_i. Thus at even i the reduced pair has difference D and indeed gives divisors of Y². With coprime a,b, scaling produces divisors of Y² exactly when g divides Y²/(ab)=H²d, as claimed. To realize the resulting residue as actual Type II witnesses, choose p congruent to −ga/Y modulo D (division here is modular); it is a unit since Y,ga are each coprime to D. Dirichlet gives primes arbitrarily large, and p>mY² makes the ordering guard automatic.
+
+## First new row and sharp sparsity
+
+The i=0 family has Y=mH²d and (a,b)=(1,mY), and every Y divisible by m occurs in that family by the squarefree decomposition of Y/m. At i=2,
+```
+Y_2 = H d M(dM²+1)(dM²+2),
+(a,b) = ((dM²+1)², dM²(dM²+2)²).
+```
+This is strictly increasing in H,d, and Y_i increases with i. Thus the first nonordinary row uses H=d=1. At m=4 this is Y=1224, (a,b)=(289,5184), whose difference is 4895=4·1224−1. Its prime residue is p≡3739 mod 4895.
+
+For fixed m and even i≥2, x_(j+1)≥M x_j, so Y_i≥m^{2(i−2)}Y_2 and Y_2≥m^5 H^6 d^3. Counting all triples with these necessary inequalities gives
+```
+∑_(even i≥2) ∑_(H≥1) K^(1/3)/(m^((5+2(i−2))/3) H²)
+  = O_m(K^(1/3)).
+```
+For the lower bound use H=1, i=2 and squarefree d up to c_m K^(1/3). Their values of Y_2 are distinct. Squarefree integers have positive lower density, e.g. the elementary union bound ∑_(j≥2) 1/j²<1 for multiples of any j². This proves the order of the exceptional row set, not just sparse behavior in a sample.
+
+**Independent bounded replay:** Directly bucketed the divisors of Y² modulo mY−1 for m=4,…,8, 1≤Y≤3600 and matched every pair against the inverse construction (18,000 rows, 21,205 collisions). The only nonordinary rows in that rectangle are (m,Y,a,b)=(4,1224,289,5184) and (5,3510,676,18225). The theorem uses the descent and recurrence, not the finite scan.
+
+**Next use:** Away from Θ(K^(1/3)) rows, having two witnesses is precisely one of the simple residues p≡−g/Y with g|Y/m (and the ordering guard if p is not large). That is a much smaller, explicitly marked residue set than the collection of all rows with m|Y. One can now ask how many such double rows a near-extremizing prime can realize while avoiding a common rational chart.
