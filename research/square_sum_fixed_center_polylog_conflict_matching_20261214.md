@@ -1,0 +1,9 @@
+# A polylogarithmic loss in fixed-center port-conflict matching
+
+For each fixed center C with nonsquare 2C, the physical conflict graph through root M has a matching of size at least **c_C M/(log M)³** for sufficiently large M. Consequently a fixed-center subdivided star has height at least r²+c'_C r²/(log r)³, without any periodicity assumption.
+
+The [split-prime construction](https://github.com/eliottcassidy2000/math/blob/a89cb05b1c786b3641312b2cddd1f4268fc35b9d/research/square_sum_fixed_center_near_linear_conflict_matching_20261214.md) gives E≫_C M/log M edges with distinct left endpoints in [X,2X], X=floor(M/21), and right endpoints b in [3X,21X]. The sharper lower edge b≥3X follows immediately from the range of d in b=(a²−2C−d²)/(2d). The degree D(b) counts distinct divisors z−a of b²−2C, all in [X,22X], since z=b+d. Thus D(b)≪Δ(b²−2C), where the Hooley function Δ counts the maximum number of divisors in any multiplicative e-window. This is stronger than using the full divisor function, because only a fixed number of such windows can contain the physical divisors.
+
+By [Nair–Tenenbaum, Corollary 4](https://tenenb.perso.math.cnrs.fr/PPP/ShortSums.pdf#page=7), summing Δ(b²−2C)^t over the relevant macroscopic intervals gives at most O_{C,t}(M(log M)^(2^t−t−1+o(1))) for fixed t≥1. The polynomial is irreducible and has no fixed prime divisor, since its values at 0 and 1 differ by one. If N right endpoints are used, Hölder gives E^t≤N^(t−1)∑D(b)^t. Hence N≫_{C,t} M/(log M)^((2^t−1)/(t−1)+o(1)). Taking t=21/10 gives an exponent below 3 (approximately 2.98827 before the o(1)). Choose one edge per right endpoint; the left endpoints had already been made distinct.
+
+Therefore r≤M−c_C M/(log M)^3 for M=floor(√(H+C)), and the height bound follows. This application uses an upper moment, not a diagonal divisor-interval asymptotic, and does not force a leading coefficient above 1 at center 23.
