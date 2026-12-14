@@ -1,8 +1,8 @@
-# Order 42: two deficits suffice in the five-edge untouched link
+# Order 42: six link edges suffice at an untouched degree-nine center
 
-**Restricted theorem for Erdős #151.** Let a graph of order 42 and maximum degree nine have an untouched degree-nine center v. Suppose its link has five edges and total ambient degree deficit at least two across its nine parents. Then there is a safe ten-set. This does not settle the zero- or one-deficit case, the all-touched case, or unrestricted Erdős #151.
+**Restricted theorem for Erdős #151.** Let a graph of order 42 and maximum degree nine have an untouched degree-nine center v. There is a safe ten-set if its link has at least six edges, or has five edges and total ambient degree deficit at least two across its nine parents. The five-edge link with zero or one deficit, the all-touched case, and unrestricted Erdős #151 remain open.
 
-Use the [effective-contact test](https://github.com/eliottcassidy2000/math/blob/b1068122927f441e48630465f3df4e8e3d81d5ea/research/erdos151_triangle_free_link_effective_contact_gate_20261214.md). With 32 outsiders and at most 60 crossing contacts, its weaker credit 36 clears six or more simple mates; at most 59 clears everything. There are at least four simple mates by the total contact supply, so only four and five simple mates remain. The exact two-contact counts are at least 28 and 26, respectively. At w=4 all other outsiders are exact and the 60 contacts are saturated. The link must be a three-vertex path and three independent edges. Work in the actual host, not an induced graph chosen to alter crossing counts.
+Use the [effective-contact test](https://github.com/eliottcassidy2000/math/blob/b1068122927f441e48630465f3df4e8e3d81d5ea/research/erdos151_triangle_free_link_effective_contact_gate_20261214.md). With 32 outsiders and at most 60 crossing contacts, its weaker credit 36 clears six or more simple mates; at most 59 clears everything. There are at least four simple mates by the total contact supply, so only four and five simple mates remain. The exact two-contact counts are at least 28 and 26, respectively. At w=4 all other outsiders are exact and the 60 contacts are saturated. The baseline five-edge link is a three-vertex path and three independent edges. The same credit 36 applies to six link edges at zero deficit; the final section covers all those links too. Work in the actual host, not an induced graph chosen to alter crossing counts.
 
 ## Charge actual pairs after reserving their two endpoints
 
@@ -16,22 +16,31 @@ For each nonsimple site x, let B_x be its simple partners among mixed supports. 
 
 All these charges fit into 8w−2e(F) mate slots after one parent contact at each mate. The replay reserves H and all nonsimple pair multiplicities first, then assigns each mixed row within the actual residual parent capacities and outside the link edges. A simple parent spends one slot on its simple mate; each parent also sees v and its link neighbors. Using individual capacities as if no vertex were deficient only *relaxes* the test: the two deficits are already used to obtain the lower bound on the exact sites. Unlike optimizing a scalar pruning certificate, these constraints keep the two endpoints of every reserved pair, as in [the atlas's two-cut reservation principle](https://github.com/eliottcassidy2000/abstract-structures/blob/c8490d2f5e56a1449b11caf76c6769cc33cdf821/abstract-concepts/erdos151-two-cut-pruning-after-reservation.md).
 
-The recursion identifies eleven simple-mask orbits in each width under flipping the path ends and permuting or reversing the three independent edges. For each mask it enumerates F, H and the nonsimple multiplicities. If r nonsimple representatives are reserved it requires at least max(0,36−2w−h−r) mixed pairs. A suffix convolution of single-row lower costs prunes impossible prefixes; it disregards compatibility with the prefix and is therefore an optimistic lower bound. All cross-row pair charges are nonnegative. There are 2,921 and 198 reserved cases for w=4 and 5, respectively, that pass even this initial optimistic bill; neither width has a mixed assignment passing the exact budget and pair checks. This is a contact-chart replay, not a host graph enumeration.
+For the baseline, the recursion identifies eleven simple-mask orbits in each width under flipping the path ends and permuting or reversing the three independent edges. For each mask it enumerates F, H and the nonsimple multiplicities. If r nonsimple representatives are reserved it requires at least max(0,36−2w−h−r) mixed pairs. A suffix convolution of single-row lower costs prunes impossible prefixes; it disregards compatibility with the prefix and is therefore an optimistic lower bound. All cross-row pair charges are nonnegative. There are 2,921 and 198 reserved cases for w=4 and 5, respectively, that pass even this initial optimistic bill; neither width has a mixed assignment passing the exact budget and pair checks. This is a contact-chart replay, not a host graph enumeration.
+
+## A spanning link cover is enough
+
+The same replay applies if the actual link merely **contains** a spanning three-vertex path plus three independent edges as a subgraph and supplies at most 60 exterior contacts. Use the spanning subgraph only for the capacity and pair tests: it yields weaker upper bounds on residual slots and forbids fewer potential supports. The exact-two multiplicities, actual free mate edges, and forced wedge/triangle debits remain those of the original host. In particular this is **not** an argument that a set safe after deleting a link edge is safe before deleting it; no edge is deleted.
+
+Since an untouched center has no link isolate, a matching of four link edges can be extended to this spanning subgraph by joining the ninth site to any of its neighbors. Consequently the order-42 proof also covers a **six-edge link with a four-edge matching, even at zero ambient degree deficit**. Of six-edge links without isolates, the only forms with matching number three are a four-leaf star plus two disjoint edges, a three-leaf star plus a three-vertex path and an edge, and three disjoint three-vertex paths. To see completeness, distribute the three degree units above one: either one degree-four site, one degree-three and one degree-two site, or three degree-two sites. In the second case adjacency of the two higher sites gives a five-vertex tree with matching number two together with two disjoint edges. In the third case the components are paths or a triangle; all partitions of the three internal sites other than one per path give matching number four. The replay also checks each of these three remaining shapes directly, using its own simple-mask orbits. On the four- and five-mate widths respectively, the counts passing the optimistic suffix bill before exact row assignment are (359,88), (642,131) and (49,23). None passes the reserved exact test. This closes all six-edge links at order 42; seven or more edges were already covered by the effective-contact test.
+
+## Exact replay for the four link types used in the proof
 
 ```js
 
-const L0=[[0,1],[0,2],[3,4],[5,6],[7,8]],L=Array(9).fill(0);
-for(const [a,b] of L0){L[a]|=1<<b;L[b]|=1<<a;}
+const covers=[[[0,1],[0,2],[3,4],[5,6],[7,8]],[[0,1],[0,2],[0,3],[0,4],[5,6],[7,8]],[[0,1],[0,2],[0,3],[4,5],[4,6],[7,8]],[[0,1],[0,2],[3,4],[3,5],[6,7],[6,8]]];
 const pc=Array.from({length:1024},(_,s)=>s.toString(2).replaceAll("0","").length);
 const ix=(m,n)=>Array.from({length:n},(_,i)=>i).filter(i=>m>>i&1);
 const C=n=>n*(n-1)/2;
-function solveOrder(w){
+function solveOrder(w,kind){
+const L=Array(9).fill(0);
+for(const [a,b] of covers[kind]){L[a]|=1<<b;L[b]|=1<<a;}
 const x=9-w,need=36-2*w;
 const P=[];for(let a=0;a<w;a++)for(let b=a+1;b<w;b++)P.push([a,b]);
 function solve(){
 const seen=new Set,out={masks:0,patterns:0,bills:0,nonsimple:0,leaves:0,answers:0,maxSurplus:-Infinity};
 for(let p=0;p<512;p++)if(pc[p]===w){
- const k=[p&1,pc[p&6],...[3,5,7].map(i=>pc[p&(3<<i)]).sort()].join();if(seen.has(k))continue;seen.add(k);out.masks++;
+ const k=(kind===0?[p&1,pc[p&6],...[3,5,7].map(i=>pc[p&(3<<i)]).sort()]:kind===1?[p&1,pc[p&30],...[5,7].map(i=>pc[p&(3<<i)]).sort()]:kind===2?[p&1,pc[p&14],(p>>4)&1,pc[p&96],pc[p&384]]:kind===3?[0,3,6].map(i=>3*(p>>i&1)+pc[p&(6<<i)]).sort():null).join();if(seen.has(k))continue;seen.add(k);out.masks++;
  const S=ix(p,9),X=ix(511^p,9),Sc=S.map(a=>7-pc[L[a]]),Xc=X.map(a=>8-pc[L[a]]);
  const bm=X.map(a=>S.reduce((z,b,i)=>z+((!(L[a]>>b&1))<<i),0));
  const E=Array.from({length:x},()=>Array(x).fill(0));const sep=[];
@@ -100,15 +109,11 @@ return out;
 return solve();
 }
 
-for(const [w,bills] of [[4,2921],[5,198]]){
- const z=solveOrder(w);
- if(z.masks!==11||z.bills!==bills||z.answers!==0)throw Error(JSON.stringify([w,z]));
- console.log(w,z);
+
+const bills=[[2921,198],[359,88],[642,131],[49,23]],masks=[11,11,30,11];
+for(let kind=0;kind<4;kind++)for(let w=4;w<=5;w++){
+ const z=solveOrder(w,kind);
+ if(z.masks!==masks[kind]||z.bills!==bills[kind][w-4]||z.answers!==0)throw Error(JSON.stringify([kind,w,z]));
+ console.log(kind,w,z);
 }
 ```
-
-## A spanning link cover is enough
-
-The same replay applies if the actual link merely **contains** a spanning three-vertex path plus three independent edges as a subgraph and supplies at most 60 exterior contacts. Use the spanning subgraph only for the capacity and pair tests: it yields weaker upper bounds on residual slots and forbids fewer potential supports. The exact-two multiplicities, actual free mate edges, and forced wedge/triangle debits remain those of the original host. In particular this is **not** an argument that a set safe after deleting a link edge is safe before deleting it; no edge is deleted.
-
-Since an untouched center has no link isolate, a matching of four link edges can be extended to this spanning subgraph by joining the ninth site to any of its neighbors. Consequently the order-42 proof also covers a **six-edge link with a four-edge matching, even at zero ambient degree deficit**. Of six-edge links without isolates, the only forms with matching number three are a four-leaf star plus two disjoint edges, a three-leaf star plus a three-vertex path and an edge, and three disjoint three-vertex paths. To see completeness, distribute the three degree units above one: either one degree-four site, one degree-three and one degree-two site, or three degree-two sites. In the second case adjacency of the two higher sites gives a five-vertex tree with matching number two together with two disjoint edges. In the third case the components are paths or a triangle; all partitions of the three internal sites other than one per path give matching number four. These remaining shapes, without additional credit or deficits, are not decided by this replay.
