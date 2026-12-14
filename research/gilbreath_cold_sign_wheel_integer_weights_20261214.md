@@ -60,3 +60,61 @@ assert(upper.join()==="1101,2280,230400");
 assert(lower.join()==="1024,100000,9508");
 console.log(upper,lower);
 ```
+
+## Addendum: extend the upper bound through 13 to 1.229672
+
+The larger synchronized graph can use a longer block without a BigInt array. At each prime, delete vertices missing an incoming or outgoing edge repeatedly, then extend the remaining labeled graph by the next prime. If a round deletes a vertex, it cannot be the middle of a surviving path with that many steps on each side. In the sequential products through 13 the depths removed at either end are at most 0,1,9,22,45. Thus any path has its core in the last graph after discarding at most 77 signs at each end. The omitted signs change only the prefactor. The final graph has 6,785,646 vertices.
+
+With all initial counts one, 240 steps produce a largest binary64 count of about 3.542901478545635·10^21. No cancellations enter the computation. If an addition rounds down, it loses at most a relative 2^−53, so the represented count is at least (1−2^−53)^240 times the mathematical count, which is greater than (1−2^−44) times that count. Inflating by this factor and checking with integers gives a strict upper bound of 3542910000000000000000. That is less than (1229672/1000000)^240. This yields the base 1.229672 on the wheel through 13. The lower 1.228 still concerns only the smaller wheel.
+
+```js
+
+function local(p){
+ const N=(p-1)**2,A=new Int32Array(2*N).fill(-1),m=x=>(x%p+p)%p;
+ for(let i=0;i<p-1;i++)for(let j=0;j<p-1;j++)for(let k=0;k<2;k++){
+  const z=m(2*(j+1)-(i+1)+(k?2:-2));if(z)A[2*(i*(p-1)+j)+k]=j*(p-1)+z-1;
+ }return A;
+}
+function prod(a,b){const N=a.length/2,M=b.length/2,R=new Int32Array(2*N*M).fill(-1);
+ for(let i=0;i<N;i++)for(let j=0;j<M;j++)for(let k=0;k<2;k++){
+  const x=a[2*i+k],y=b[2*j+k];if(x>=0&&y>=0)R[2*(i*M+j)+k]=x*M+y;
+ }return R;
+}
+function peel(a){
+ const N=a.length/2,rev=new Int32Array(2*N).fill(-1),inD=new Uint8Array(N),out=new Uint8Array(N),alive=new Uint8Array(N).fill(1),Q=new Uint32Array(N),dep=new Uint16Array(N);
+ for(let i=0;i<N;i++)for(let k=0;k<2;k++){const t=a[2*i+k];if(t>=0){rev[2*t+k]=i;inD[t]++;out[i]++;}}
+ let w=0,H=0;
+ for(let i=0;i<N;i++)if(!inD[i]||!out[i]){alive[i]=0;Q[w++]=i;dep[i]=1;}
+ for(let j=0;j<w;j++){
+  const i=Q[j], h=dep[i];if(h>H)H=h;
+  for(let k=0;k<2;k++){
+   const v=a[2*i+k],u=rev[2*i+k];
+   if(v>=0&&alive[v]&&--inD[v]===0){alive[v]=0;Q[w++]=v;dep[v]=h+1;}
+   if(u>=0&&alive[u]&&--out[u]===0){alive[u]=0;Q[w++]=u;dep[u]=h+1;}
+  }
+ }
+ const ix=new Int32Array(N).fill(-1);for(let i=0,j=0;i<N;i++)if(alive[i])ix[i]=j++;
+ const res=new Int32Array(2*(N-w)).fill(-1);
+ for(let i=0;i<N;i++)if(alive[i])for(let k=0;k<2;k++){const v=a[2*i+k];if(v>=0)res[2*ix[i]+k]=ix[v];}
+ return [res,H];
+}
+function calc(A,T){const N=A.length/2,C=new Uint32Array(A.length+2);for(let i=0;i<A.length;i++)C[i+2]=A[i]+1;
+ let cur=new Float64Array(N+1).fill(1), nxt=new Float64Array(N+1);cur[0]=0;let r=[];
+ for(let t=1;t<=T;t++){
+  let M=0;for(let i=1;i<=N;i++){const h=cur[C[2*i]]+cur[C[2*i+1]];nxt[i]=h;if(h>M)M=h;}[cur,nxt]=[nxt,cur];
+  if(t===240)r.push([t,M,Math.pow(M,1/t)]);
+ }
+ return r;
+}
+let a=new Int32Array([0,0]),data=[];
+for(const p of [3,5,7,11,13]){
+ const [B,localH]=peel(local(p)),[A,h]=peel(prod(a,B));a=A;
+ const row={p,localH,h,N:a.length/2};data.push(row);console.log(row);
+}
+const [[t,m]]=calc(a,240);
+if(data.map(x=>x.h).join()!=="0,1,9,22,45" || a.length/2!==6785646 || t!==240)throw Error("trim or horizon");
+const S=1n<<44n,L=3542910000000000000000n;
+if(!(BigInt(m)*S<L*(S-1n)))throw Error("floating outward enclosure");
+if(!(L*1000000n**240n<1229672n**240n))throw Error("rational rate");
+console.log("Certified through 13: base at most 1.229672");
+```
