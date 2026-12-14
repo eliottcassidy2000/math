@@ -62,3 +62,44 @@ return {n,lastPrime:p[n],seeds,eligible,accepted,first,last};
 }
 console.log(scan());
 ```
+
+## Add the row-two mod-3 mark: a linear scan of every half-gap below one billion
+
+[Shannon's mod-3 obstruction](https://github.com/eliottcassidy2000/math/blob/a478293dbbd1c48ce5a2eded15a15adc7e6cdd8e/research/gilbreath_small_origins_mod_three_and_last_charge_blackout_20261214.md) and [Gauss's forced last toll](https://github.com/eliottcassidy2000/math/blob/1fa790f1cf27346364f8b7eb8986648dcce4313d/research/gilbreath_forced_gcd_tolls_and_low_prime_origins_20261214.md) remove all the odd height-five candidates: at height 3, a zero-toll route forces every base entry (at row two) to be divisible by 3, by the same newly-added-endpoint induction now applied modulo 3. The actual supporting wall row two starts with 1. For the automaton one may keep a third bit c, initialized at row two by divisibility by 3, propagated by AND of parents. Require c whenever the newly marked residual is 3. That leaves zero candidates of either parity in the 16,384-gap replay.
+
+A faster argument dispenses with propagating any deep labels at all. In an even height-five arrival, let r be the last odd wall depth before the arrival. By the forced last-toll lemma that is exactly the parent row of the 3→2 toll. Just before that toll, the height-3 support spans r−1 sites in row two, all divisible by 3 and containing a marked birth motif. Let L be the longest row-two run of multiples of 3 containing any such marked site anywhere in the finite tape. Then r<=L+1. If any known odd wall bit occurs at depth t>L+1, every even target at a later depth has last odd r>=t and therefore cannot come from 5. Test only depths through t directly. This does not assume the earlier wall was correct for higher origins. Also, a marked run is exactly a row-one strip of residue 1: the three birth triples give row-one values 1 and 4, and every intervening row-two multiple of 3 makes adjacent row-one residues equal. Compare [Euclid's independent linear census](https://github.com/eliottcassidy2000/math/blob/36bd981d6514f31aa8474d14da926d46b45bb17f/research/gilbreath_height_five_mod_three_bridge_linear_census_20261214.md) and [Erdős's 10-million-prefix test and omission control](https://github.com/eliottcassidy2000/math/blob/919a95462b8286189ced0f8a1a0d6004d28a064a/research/gilbreath_height_five_mod_three_bridge_and_prime_omission_20261214.md).
+
+The odd bitset sieve streams all **50,847,532 half-gaps** through the last prime below one billion, **999,999,937**. There are 274,239 marked birth motifs. The longest unmarked-or-marked row-two run has length 19; the longest run containing a birth has length **18**, first starting in the interval with initial prime 376,580,233. The bit at **depth 21 (ending prime 89)** is odd. The direct first 21 wall depths are binary. Hence no height-five origin feeds any wall cell in this entire finite range. This uses just row two across the long tape and an initial wall certificate, not a new full verification of Gilbreath and not an all-depth exclusion of 5. The new finite certificate can be sped up with a segmented sieve without changing the witness.
+
+```js
+function stream(L=100000000) {
+const oddN=(L+1)>>1, sieve=new Uint8Array((oddN+7)>>3);
+const flag=i=>(sieve[i>>3]>>(i&7))&1;
+for(let x=3;x*x<=L;x+=2)if(!flag(x>>1)){
+ for(let j=(x*x)>>1;j<oddN;j+=x)sieve[j>>3]|=1<<(j&7);
+}
+const motif=(a,b,c)=>(a===5&&b===1&&c===2)||((a===4||a===6)&&b===5&&c===1);
+let previous=0,prime=0,count=0,a=0,b=0,run=0,marked=false,best=0,all=0,start=0,where=0,births=0;
+const tiny=[],ep=[];
+const finish=()=>{if(run>all)all=run;if(marked&&run>best){best=run;where=start;}run=0;marked=false;};
+for(let j=1;j<oddN;j++)if(!flag(j)){
+ prime=2*j+1;if(ep.length<=512)ep.push(prime);
+ if(previous){
+  const c=(prime-previous)>>1;
+  if(tiny.length<512)tiny.push(c);
+  if(count>=3){
+   const h=Math.abs(Math.abs(a-b)-Math.abs(b-c));
+   if(h%3)finish();
+   else {if(run===0)start=prime-2*(a+b+c);run++;if(motif(a,b,c)||motif(c,b,a)){births++;marked=true;}}
+  }
+  a=b;b=c;
+ }
+ previous=prime;count++;
+}
+finish();
+let t=null,earlyOrange=0;
+for(let d=0;d<tiny.length;d++){if(tiny[0]>1)earlyOrange++;if((tiny[0]&1)&&d>best+1&&t===null)t=d;for(let j=0;j<tiny.length-d-1;j++)tiny[j]=Math.abs(tiny[j]-tiny[j+1]);}
+return {limit:L,lastPrime:prime,gaps:count-1,all,best,where,births,t,anchor:ep[t+1],earlyOrange};
+}
+console.log(stream(1000000000));
+```
