@@ -33,3 +33,11 @@ For the [unbounded-arity transitive arithmetic examples](https://github.com/elio
 **Base-field control.** Over F₂, a linear operator with augmentation one is invertible. A sum over fewer than r augmentation generators reads a proper subgroup, hence is blind in the transitive examples. Summing all r augmentation generators when r is even is also blind: multiply by the last return (does not alter rank) to rewrite it as the sum of r−1 augmentation operators on the differences g_i+g_r. When r is odd the full sum need not be blind: on the rank-three elementary abelian seed it gives ranks 13 and 12, whereas the independent-coefficient rank over F₈ is 14 and 15. The base-field rank alone does not universally count fixed frames. An explicit F₈ matrix replay checked all sixteen rank-three stabilizers with the coefficient basis 1,t,t² for t³+t+1=0.
 
 This is a finite jointly framed modular read, without any assertion of canonical cross-prime coefficient choices or an absolute shtuka realization.
+
+## Compile the extension into a finite-field block register
+
+No extension-valued input matrices are needed. Pick a degree-r irreducible polynomial over F_p, and let C be its companion acting by multiplication by t on F_(p^r). The basis 1,t,…,t^(r−1) supplies the independent coefficients. The single F_p-matrix
+```
+D_base = Σ_i C^(i−1) ⊗ (U_i−I)
+```
+is exactly restriction of scalars of D. Its rank is r times rank_K(D), so the original fixed count can be recovered without leaving the base field, at the price of a shared r-dimensional register. This makes explicit where the lost arity is stored: not in the degree, but in the labels of the coefficient directions. The irreducible register is chosen independently of the permutation set.
