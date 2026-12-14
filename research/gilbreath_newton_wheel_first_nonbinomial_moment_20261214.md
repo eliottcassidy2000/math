@@ -13,3 +13,13 @@ The minimum weight in an initial digit-index code of dimension M is the minimum 
 For a set of k sites the projection rank of a uniform codeword is k minus the dimension of dual words supported on those sites. Thus when k<δ the probability that all k vanish is p^(−k). At k=δ any dependent support has rank δ−1: two independent words on that support could be combined to kill a coordinate, contradicting minimum weight. Each such support therefore contributes an excess of (p−1)/p^δ, and it accounts for exactly p−1 nonzero dual words. Summing the probabilities over sets proves the formula.
 
 This is a full-period statement. A prefix needs the minimum dual support actually contained in that prefix, not merely the full-period distance. Conditioning the first half-gap introduces another affine constraint and cannot be treated as sampling this unconditioned code. These are wheel statistics, not estimates for consecutive primes.
+
+## Exact prefix threshold
+
+For the first L labels with D<L≤N, the first excess occurs at
+
+    δ_L = min_(D≤i<L) ∏_(s<e)(1+i_s).
+
+For L≤D the prefix is independent by triangularity. For D<L, a basis of the prefix dual is the finite-difference rows r_i(j)=(−1)^(i−j) binom(i,j) for D≤i<L, extended by zero beyond the prefix. They annihilate degree below D and are independent by their last nonzero coordinates. Lucas and the digitwise identity (−1)^(a−b) binom(a,b)=binom(p−1−b,p−1−a) mod p show that r_i is the reversed-digit Newton basis of index N−1−i. (Both sides are zero when b>a.) A nonzero combination whose first row index is i has leading exponent digits those of N−1−i. The full-grid leading-monomial bound therefore gives weight at least ∏(1+i_s); each single row attains that bound and lives entirely in the prefix. This proves the formula, and the same count of minimum dual words gives the first excess. A general non-prefix subset need not have this formula.
+
+[Kaczynski independently identified full-period duality and prefix shortening](https://github.com/eliottcassidy2000/math/commit/112f8b7f5e53c474d7e06f5750de8090a0a0ebe5). Direct enumeration over F_3 with N=9 gives (D, full-period first order, number of minimum dual words) equal to (6,3,6), (7,6,6), (8,9,2). For example D=6 already exhibits order 3 in a prefix of length 7; D=7 first exhibits order 6 in length 8.
