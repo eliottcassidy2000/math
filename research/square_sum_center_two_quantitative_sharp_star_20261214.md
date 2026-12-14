@@ -1,0 +1,25 @@
+# Quantitative approach to the sharp center-two star bound
+
+The minimum height H(r) for an induced square-sum subdivided r-star centered at 2 satisfies
+```
+16r²/9 − O(r) ≤ H(r) ≤ 16r²/9 + O(r²/log log r).
+```
+The lower bound is the [exact port matching](https://github.com/eliottcassidy2000/math/blob/bf9ae324b839495ea8a81b4aef507226d13277d4/research/square_sum_center_two_odd_even_sum_2469_and_port_matching.md). For the upper bound use the same label and modular contact construction as the [sharp 16/9 proof](https://github.com/eliottcassidy2000/math/blob/ea90b44964f5357d20b2ae6ea984e641c7689211/research/square_sum_center_two_subdivided_star_sharp_16_over_9_erdos_20261214.md), but move the sieve cutoffs with the port height. The key change is to read single and pair tests by a dimension-at-most-two sieve, not by completing an entire CRT period.
+
+## Growing physical window
+
+For large M set z=L=floor(log log M), Q=exp(log M/(100 log log M)), Z=2LQ, D=M^(1/4). Discard roots below M/L and work in each admissible class of t modulo W=16·product of odd primes up to z. As in the sharp proof, each such class determines a reduced class of gap primes q mod W with the required contact residues and no small prime obstruction. Let P_a be the gap primes q in [Q,2Q] in that class and n=|P_a|. Since W=(log M)^O(1) by Chebyshev's bound, it is bounded by a fixed power of log Q. The [Siegel–Walfisz estimate as used by Green–Tao, §3](https://annals.math.princeton.edu/wp-content/uploads/annals-v161-n3-p11.pdf) gives n asymptotic to Q/(φ(W) log Q), uniformly over these classes. In particular n≥Q^(1−o(1)). Ineffective constants in Siegel–Walfisz are not removed here.
+
+For each q, write I_q(t)=1 if 2t+q avoids every prime in (z,Z], and 0 otherwise. The geometric label proof only needs one passing q. For any one or two named gaps, the corresponding product of I's restricts t to avoid at most two residues per prime in (z,Z]. The local densities ρ(ℓ)/ℓ, with 1≤ρ≤2, satisfy a dimension-two upper bound with absolute constants by the Mertens product and the bounded sum of inverse squares. In the t interval and fixed class mod W the exact remainder for squarefree d is O(ρ(d)), at most O(2^ω(d)). It follows from the [fundamental lemma in Kurlberg–Lester–Rosenzweig, Theorem 2.2](https://www.cambridge.org/core/journals/forum-of-mathematics-sigma/article/superscars-for-arithmetic-point-scatters-ii/3CCB969E058792C1803466AE0EF29136) that the proportion satisfying that test is its CRT product times 1+O(s^(−s/2)), with additive error O(W D log D/M), where s=log D/log Z is comparable to 25 log log M. Here the sum of remainder sizes uses 2^ω(d)≤τ(d) and Σ_{d≤D}τ(d)≪D log D. The length of the t interval is comparable to M. These errors are uniform in the gap pair and the pre-sieved class.
+
+## Moments survive the physical restriction
+
+Write E=∏_{z<ℓ≤Z}(1−1/ℓ) for the CRT success density for one gap. It exceeds a constant times 1/log Z, and nE tends rapidly to infinity. The additive error in each single or joint test above is o(E²/z), and the relative error is o(1/z). Thus replacing the exact CRT first and second moments of X=Σ_q I_q(t) by the physical averages changes the first by o(nE/z) and the second by o(n²E²/z). For the latter assertion the average CRT joint probability is O(E²), by the following bound.
+
+Take two distinct q,q' in P_a. Normalized by E², the CRT joint probability is bounded by Σ_{d|q−q', d squarefree and all prime factors >z} 1/φ(d). For 1<d≤√Q, count q' in the simultaneous reduced classes modulo W and d. The [Brun–Titchmarsh bound of Montgomery–Vaughan](https://doi.org/10.1112/S0025579300004708), together with W=Q^o(1), bounds the number by O(n/φ(d)) uniformly. Average contribution is then O(Σ_{d>1} φ(d)^(−2)) with all prime factors >z, which is O(1/z). For larger d the contribution for any given pair is O(Q^(−1/4)) via elementary divisor and totient bounds. The diagonal contributes 1/(nE). Therefore the variance of the physical count, divided by its squared mean, is O(1/z). Chebyshev gives failure proportion O(1/z) in every admissible physical class, with constants independent of the class.
+
+## Convert to integer label height
+
+There are (3/4)M−O(M/log log M) admissible roots with assigned leaves, counting the discarded bottom M/L. Gap values are at most 2Q, so the leaves have height O(MQ+Q²)=o(M²) and the ports have height at most M²−2. Take M=4r/3+O(r/log log r), with the implied positive correction chosen large enough, then discard excess whole arms. This proves the claimed rate while keeping the graph induced. Neither the free choice of the center nor all-order square-sum Hamiltonicity is addressed.
+
+**Finite alternative.** The [fixed 17-band menu on math/main](https://github.com/eliottcassidy2000/math/blob/3c8273d8d962a48ed0448f7273088c88572b94c0/research/square_sum_subdivided_star_prime_only_seven_bands_4815_20261214.md) instead uses constant gaps at most 97, exact CRT counting and no prime-distribution input. It gives a weaker coefficient, but handles the opposite regime where the gaps must remain explicitly bounded.
