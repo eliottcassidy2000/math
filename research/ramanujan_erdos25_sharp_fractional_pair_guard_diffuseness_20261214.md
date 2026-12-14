@@ -36,7 +36,7 @@ Take k+1 distinct near-equal weights. Each K_k omits precisely one vertex, so an
 
 ## Archive and exact replay
 
-The [older tournament entropy pentagon](https://github.com/eliottcassidy2000/math/blob/43d3d593f7e021418d926a23b28661370d670834/05-knowledge/results/tournament_code10_weighted_entropy_selects_pentagon_vertices_20261210.md) shows a different quadratic extremization in which distributed populations move to endpoint profiles. Here endpoint reduction is an exact dual feasibility argument, not an entropy statement or a theorem about tournaments. The mass shift gives a concrete next test for k=5: examine at most eight active coordinates at the candidate cap 1/6, keeping the complete negative-clique restriction on fractional dual coordinates.
+The [older tournament entropy pentagon](https://github.com/eliottcassidy2000/math/blob/43d3d593f7e021418d926a23b28661370d670834/05-knowledge/results/tournament_code10_weighted_entropy_selects_pentagon_vertices_20261210.md) shows a different quadratic extremization in which distributed populations move to endpoint profiles. Here endpoint reduction is an exact dual feasibility argument, not an entropy statement or a theorem about tournaments. The mass shift gives a concrete next test for k=5: examine at most nine active coordinates at the candidate cap 1/6, keeping the complete negative-clique restriction on fractional dual coordinates.
 
 The integer replay verifies 1,187,540 triangle pair marginals and 5,848 quadruple small-bank assignments with all their heavy marginals.
 
