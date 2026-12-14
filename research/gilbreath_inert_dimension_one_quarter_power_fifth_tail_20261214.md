@@ -35,12 +35,12 @@ For a fixed large (K_0), take (t) a multip≤ of the odd primorial through (K_0)
 
 For (m) distinct compatible signed centers, expand the hole indicator as a product of (m) half-character factors, with at most (m) zero-center corrections. The [squarefree Weil bound](https://pmc.ncbi.nlm.nih.gov/articles/PMC1079093/) gives (p/2^m+O(√ p)) holes uniformly for (m≤5). For (m=2) the explicit lower bound (p/4-√ p/4-2>1) for (p ≥ 17) suffices. Thus through (z), outside the fixed small wheel, it is enough to exclude inert factors of (F(t)). The fifth comp≤te chart is then safe, even after adding the hot point.
 
-For (p>z) keep only the (m≤4) distinct compatible old centers and test exactly the (k) furnished fifth offsets. Write each old hole requirement as (χ(x-c_i)=σᵢ), with zeros excluded. Substituting (x=2L+j(j+1)), each center different from the fifth center gives a squarefree ; ratic in (j); ; ratics for distinct centers have disjoint roots over the algebraic closure. A center coinciding with the fifth contributes the character of a square. It either prevents every fifth offset from filling an old hole, or can be dropped from the requirements. Therefore the number of *new* residues among the (k) offsets is at most
+For (p>z) keep only the (m≤4) distinct compatible old centers and test exactly the (k) furnished fifth offsets. Write each old hole requirement as (χ(x-c_i)=σᵢ), with zeros excluded. Substituting (x=2L+j(j+1)), each center different from the fifth center gives a squarefree quadratic in (j); quadratics for distinct centers have disjoint roots over the algebraic closure. A center coinciding with the fifth contributes the character of a square. It either prevents every fifth offset from filling an old hole, or can be dropped from the requirements. Therefore the number of *new* residues among the (k) offsets is at most
 $$
  k/2^{m-1}+O(p^{3/4}) ;  (k<p).
 $$
 
-Here is an elementary comp≤tion of the incomp≤te estimate using only the same pure Weil bound. For every nonempty subset of the noncoincident centers let (G) be the product of their ; ratics, of degree at most 8. It is squarefree. For (0<h<p), the roots of (G) cannot form a set invariant under translation by (h): every nontrivial translation has orbits of size (p), but the set has fewer than (p) roots. Hence (G(j)G(j+h)) is not a square, and its comp≤te character sum is (O(√ p)), with at most 16 zero or repeated-root corrections. Average the sum on an interval (I) over shifts (0≤h<H), losing (O(H)) at its ends. Cauchy--Schwarz, extending the square norm to all (j in Fₚ), bounds it by
+Here is an elementary comp≤tion of the incomp≤te estimate using only the same pure Weil bound. For every nonempty subset of the noncoincident centers let (G) be the product of their quadratics, of degree at most 8. It is squarefree. For (0<h<p), the roots of (G) cannot form a set invariant under translation by (h): every nontrivial translation has orbits of size (p), but the set has fewer than (p) roots. Hence (G(j)G(j+h)) is not a square, and its comp≤te character sum is (O(√ p)), with at most 16 zero or repeated-root corrections. Average the sum on an interval (I) over shifts (0≤h<H), losing (O(H)) at its ends. Cauchy--Schwarz, extending the square norm to all (j in Fₚ), bounds it by
 $$
  O(H + (√p/H) √(Hp + H²√p)) = O(p^(3/4)) for H = ⌊√p⌋.
 $$
@@ -56,15 +56,15 @@ for all sufficiently large (z), including every opposed collision prime. For (p>
 
 Write (t=M n), where (M) is the fixed odd primorial through (K_0). For primes (p>K_0), the change (n ↦ t) is invertible. Only primes (p ≡ 3 mod 4) are sieved. The number of excluded residue classes modulo (p), extended to all primes by zero on the split primes, is exactly
 $$
- ρ(p)=\frac{1-χ_{-4}(p)}2igl(2+χ_5(p)+χ_{-19}(p)igr).
+ ρ(p)=\frac{1-χ_{-4}(p)}2((2+χ_5(p)+χ_{-19}(p))).
 $$
-Indeed 5 and (-19) are the two discriminants, and the ; ratics have no common root outside the primes dividing 6. The constant term is 1, and all other terms are nonprincipal fixed Dirichlet characters. The prime number theorem for fixed progressions and partial summation give the dimension-one product condition and (V(z) ≍ 1/log z).
+Indeed 5 and (-19) are the two discriminants, and the quadratics have no common root outside the primes dividing 6. The constant term is 1, and all other terms are nonprincipal fixed Dirichlet characters. The prime number theorem for fixed progressions and partial summation give the dimension-one product condition and (V(z) ≍ 1/log z).
 
 In an (n)-interval of length comparable to (T), CRT counts the bad classes for each squarefree (d) by interval length times ρ(d)/d, with additive error O(ρ(d)). The aggregate error through level (D) is (O(Dlog^3 D)), since (ρ(d)≤4^{ω(d)}≤ d_4(d)). Use the [dimension-one lower Rosser--Iwaniec sieve](https://www.impan.pl/shop/publication/transaction/download/product/102606?download.pdf) with (D=T^{1-2ε}) and (z=T^{1/2-2ε}). The ratio (log D/log z>2) is fixed, so the lower sieve has a positive main term (≫ε T/log T), dominating the error. The (n)-interval corresponding to (X/2 ≤ B=(Mn)^2-Mn+2 ≤ X) has (T ≍ √ X) and distinct (n) give distinct caps. Thus (k ≍  z ≍ _ε B^{1/4-ε}), with at least the asserted count of caps.
 
 The same local argument, without the lower sieve, also gives an explicit CRT-only bound (2B+(1/4-o(1))log B) along infinitely many caps: choose (z=(2+o(1))k) with (z-2k≫ k^{3/4}), put (t) equal to the odd primorial through (z), and use the prime number theorem. Here (log B=(2+o(1))z).
 
-Arχve inputs: [Pell-norm separation](https://github.com/eliottcassidy2000/abstract-structures/commit/465b27686de6a130f88fd488e9bf475b74e473be) retains the forbidden *opposite* center collisions; [signed ; ratic Pascal seams](https://github.com/eliottcassidy2000/abstract-structures/commit/10536629d96c3f4a464b0f3d76c8ec4646c350f8) motivates measuring joint signed constraints instead of charging each point; [the pulse staircase](https://github.com/eliottcassidy2000/abstract-structures/commit/e761056754687a07c15fbaaa3c587b20a231903c) distinguishes interior cancellation from the first new boundary pulse.
+Archive inputs: [Pell-norm separation](https://github.com/eliottcassidy2000/abstract-structures/commit/465b27686de6a130f88fd488e9bf475b74e473be) retains the forbidden *opposite* center collisions; [signed quadratic Pascal seams](https://github.com/eliottcassidy2000/abstract-structures/commit/10536629d96c3f4a464b0f3d76c8ec4646c350f8) motivates measuring joint signed constraints instead of charging each point; [the pulse staircase](https://github.com/eliottcassidy2000/abstract-structures/commit/e761056754687a07c15fbaaa3c587b20a231903c) distinguishes interior cancellation from the first new boundary pulse.
 
 ## Small-wheel and finite-seed replay (Python 3)
 
@@ -121,3 +121,9 @@ assert A*C-v*v==6 and A*A-6==P[0]*P[1]*P[2]*P[3]
 assert all(all(p%d for d in range(2,isqrt(p)+1)) for p in P)
 assert [p for p in P if p%4==3]==[43]
 ```
+
+## Quantitative refinements and short intervals
+
+Use D=T/(log T)^8 and choose z via s=log D/log z=2+A(log T)^(-α), with fixed 0<α≤1/3 and sufficiently large fixed A. The [quantitative lower linear sieve as stated by Wu, Lemma 3.1](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/72EAECCAFD5999EB571250462322EF91/S144678871800023Xa.pdf#page=5) gives an O((log D)^(-1/3)) main-factor error. Since f(s)=(2e^γ/s) log(s−1) for 2<s≤3, the positive main term is ≫T/(log T)^(1+α), whereas the aggregate CRT remainder is O(T/(log T)^5). Thus the bonus is ≫√T exp(−C(log T)^(1−α)), with k=(1/2−o(1))z. In a cap interval of length H√X near X, take T comparable to H. This is [Gauss’s moving threshold](https://github.com/eliottcassidy2000/math/blob/52021f6cadaeea6bde6a3e07bcba2be2122a909a/research/gilbreath_fifth_ramp_near_linear_sieve_threshold_20261214.md) with the larger half-cutoff and the prescribed downward hot jump. In particular α=1/3 gives B^(1/4) exp(−C(log B)^(2/3)) on dyadic intervals, on ≫√X/(log X)^(4/3) admissible caps.
+
+Alternatively, [the thin CRT progression](https://github.com/eliottcassidy2000/math/blob/3df01d39a619f51409d95514061efa09b1c94f47/research/gilbreath_fifth_ramp_thin_root_discriminant_log_bonus_20261214.md) locks only the 3/8 of prime classes where the inert collision polynomial can have a root. Their product through z, together with the fixed small wheel, gives log B=(3/4+o(1))z and a bonus of (2/3−o(1)) log B in the downward-jump variant. [Ramanujan independently obtained the fixed-exponent dimension-one consequence](https://github.com/eliottcassidy2000/math/blob/e1e4dc1a042d3834efc3a34015e6c16c6f03760f/research/ramanujan_gilbreath_fifth_ramp_dimension_one_quarter_power.md).
