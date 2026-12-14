@@ -92,3 +92,27 @@ console.log({quartets:[...Q.values()],edges:edges.length});
 
 if(sets.length!==36||edges.length!==36||keep.size!==102552||D.some(Boolean))throw Error("census");
 ```
+
+## Minimum quadratic monomials
+
+For the earlier six-tap support (3,4,78,90,165,166), exhaustive algebraic normal forms of degree at most two require two quadratic monomials if the loss is 3,4,165 or 166, and three if it is 78 or 90. At these minima the total monomial counts are four or five respectively, with two minimizers for every loss up to a constant. This prices the expanded XOR of monomials, not the AND count of a factored circuit. Append the following to the common initialization through the declaration of `W`.
+
+```js
+function quad(T){
+ const n=T.length,N=1<<n;
+ const Q=Array.from({length:N},(_,j)=>j).filter(j=>{let t=0;for(;j;j&=j-1)t++;return t>0&&t<=2;});
+ const raw=i=>T.reduce((v,t,j)=>v|(((G[i][Math.floor(t/3)]>>(t%3))&1)<<j),0);
+ const D=E.map(([a,b])=>{let u=raw(a),v=raw(b);return Q.reduce((s,x,j)=>s|((+((u&x)===x)^+((v&x)===x))<<j),0);});
+ let h=[-1,-1],witness=[];
+ for(let z=1;z<1<<Q.length;z++){
+  let ok=D.every(a=>{let u=a&z,x=0;for(;u;u&=u-1)x^=1;return x;});if(!ok)continue;
+  let a=Q.filter((_,j)=>z>>j&1).map(x=>T.filter((_,i)=>x>>i&1));
+  let b=a.filter(x=>x.length===2).length;
+  if(h[0]<0||b<h[0]||b===h[0]&&a.length<h[1]){h=[b,a.length];witness=[a];}
+  else if(b===h[0]&&a.length===h[1])witness.push(a);
+ }
+ return {h,count:witness.length,witness:witness[0]};
+}
+console.log(W.map(i=>[i,quad(W.filter(j=>i!==j))]));
+
+```
