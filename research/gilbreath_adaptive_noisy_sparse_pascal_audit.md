@@ -7,7 +7,7 @@ Let I be a finite Boolean downset. The raw parity vector x on I has Hamming weig
     N(L+1)+L+E, if N≥1;
     0, if N=0.
 
-Repeats are allowed; every erasure counts as one query. Noise is on answers, so even a repeated row can be reported incorrectly. Only the named coordinates may be queried, not arbitrary linear combinations or questions about groups of rows. This complements the exact fixed-schedule cost N(2L+E+1). The proof is really about noisy adaptive decision trees, as opposed to independent fixed-probability noise as in [the decision-tree model of Ben-Or and Hassidim](https://sites.math.rutgers.edu/~saks/PUBS/rounds.soda.pdf) (reference for the model distinction, not for the stated bound).
+Repeats are allowed; every erasure counts as one query. Noise is on answers, so even a repeated row can be reported incorrectly. Only the named coordinates may be queried, not arbitrary linear combinations or questions about groups of rows. This complements the exact fixed-schedule cost N(2L+E+1). The proof is really about noisy adaptive decision trees, as opposed to independent fixed-probability noise as in [the noisy decision-tree models surveyed by Goyal and Saks](https://sites.math.rutgers.edu/~saks/PUBS/rounds.soda.pdf) (reference for the model distinction, not for the stated bound).
 
 ## Upper bound: charge every losing vote to the same budget
 
