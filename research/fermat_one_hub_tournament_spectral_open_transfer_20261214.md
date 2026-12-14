@@ -85,3 +85,13 @@ for(const [n,a,b] of [[2,1,1],[4,1,3],[4,2,2],[5,2,3],[6,3,3]]){
 console.log({cases});
 
 ```
+
+## What survives a finite Frobenius change of frame
+
+For a finite field automorphism σ of order h and a σ-semilinear map x↦Mσ(x), the ordinary polynomial of M is not a frame invariant. Use the linear clock lift on h marked layers instead: the block from phase i to i+1 is σ^i(M), cyclically, with rows as outgoing ports. If M is replaced by S⁻¹Mσ(S), the lift changes by conjugation with the block diagonal matrix diag(S,σ(S),…,σ^(h−1)(S)). Its characteristic generating polynomial is
+```
+det(I−z L) = det(I−z^h M σ(M) ··· σ^(h−1)(M)).
+```
+Eliminate the other h−1 layers, whose internal block is triangular, to see the identity. Open clock transfer records the individual consecutive products with their start and end phase; these transform by the two endpoint frames, not a single similarity. The shared-hub adjugate identity can be applied algebraically to this linear lift when the endpoint marks are specified and transported. The binary tournament implementation above is only claimed for binary base boards; this finite-field statement does not manufacture a signed encoding for arbitrary field coefficients.
+
+The distinction already matters in one dimension over F₄ with σ(x)=x². The frame change S=ω for a primitive ω changes coefficient 1 to ω. Both semilinear maps have the same two-step norm, 1, and the same unmarked closed clock polynomial 1−z². Their written one-step coordinate coefficient differs. The finite norm closes a named finite Frobenius cycle, not a comparison across all primes or an absolute shtuka.
