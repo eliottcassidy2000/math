@@ -38,3 +38,17 @@ C: (U,V)=(2w, 2r²+1);
 D: (U,V)=(2s, 6k²-1).
 ```
 The conic has the explicit point (1,sqrt(-6)/3) over Q(sqrt(-6)). But at 3 this number field completes to Q_3(sqrt(3)), because -2 is a square in Q_3. The local criterion excludes both quartics there. So even solving the shared conic over the *same number field* does not recover either marked square on it. This is a direct local-global distinction between the underlying norm relation and the actual ordered-root/discriminant coordinates, not just a point-count analogy.
+
+## Complete local splitting table for rational parameters at 2 and 3
+
+For nonzero k in Q_2 or Q_3 the same cubic has the following exact types (normalize v_p(p)=1):
+```
+             split            irreducible (S3 closure)       one plus irreducible quadratic
+Q_2          v2(k)=-1        v2(k)=0                         v2(k)>=1 or <=-2
+Q_3          never           v3(k)=-1                        v3(k)>=0 or <=-2
+```
+Unlike the finite-field rule, a nonsquare discriminant here does not force one rational root.
+
+At 2, d(k) is never square for integral k: its residue modulo 8 is 5 for odd k, 3 for k of valuation 1, and 7 for k of valuation at least 2. For nonintegral k put u=1/k. Then d(k)/k^4=-27+9u²-u⁴ is 1 modulo 8 when v2(u)=1 and 5 otherwise. To find a root, use g_k(r)=r³−3kr²+r−k. For nonintegral k its lower Newton polygon goes from (0,v2(k)) to (2,v2(k)) to (3,0): the final segment has length one, hence gives one rational root. The discriminant therefore decides the other two roots. For k even, g reduces to r(r+1)², with a simple root at 0; for k odd, g_k(1+z) has constant 2−4k of valuation one, z coefficient 4−6k even, and z² coefficient 3(1−k) even. It is Eisenstein.
+
+At 3, d(k) is always nonsquare by the local quartic calculation. For integral k, g_k reduces to r³+r−k; the function r³+r equals 2r on F_3 and has derivative one. The unique simple residue root lifts. If v3(k)=-j<0, use f_k(X)=X³−X²+3k²X−k². For j=1 its Newton polygon is a single length-three segment of slope 2/3; every root has valuation -2/3, so the cubic is irreducible. For j>=2 there is a length-one segment of slope 1 followed by a length-two segment of slope (2j−1)/2, giving one rational root and a quadratic factor. In either irreducible lane the discriminant is nonsquare, so the splitting field has group S3. These are the whole local shells, not just congruence checks on selected sample parameters.
