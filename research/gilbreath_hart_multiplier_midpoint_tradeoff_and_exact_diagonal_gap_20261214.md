@@ -40,6 +40,28 @@ Conversely there are ≫ X^(3/4) sqrt(L)/(log X)² distinct products in [X,2X] r
 
 The old [sevenfold twin seam](https://github.com/eliottcassidy2000/math/blob/a2af0558dd38d2f20b62305e5406a3c0fba0f339/05-knowledge/results/chanpak_changed_contacts_20261117/TWIN_SEAM.md) keeps the common midpoint and the displacement separate; its finite geometric path is not a monotone path. Here the separate displacement and the integrality of the midpoint are both necessary: merging them would falsely allow the cheaper odd difference u−v=1. This is a comparison of proof moves, not a transfer of tournament counts. The result strengthens the worst-case arithmetic barrier alongside [the fitted-bank holdout](https://github.com/eliottcassidy2000/math/blob/82956535bcc21e0eac9f0b7df0fc4398814050c4/research/gilbreath_hart_54_multiplier_exact_19_cover_and_holdout_20261214.md); no actual hot-mark density or prime-wall bound follows.
 
+## The sharp normalized worst-case constant is one half
+
+The concurrent [growing-midpoint order bound](https://github.com/eliottcassidy2000/math/blob/7fa4ced9990f540d2dd649b3d44b5e2dbd32feef/research/gilbreath_balanced_semiprime_worst_case_multiplier_square_root_barrier.md#sharp-tradeoff-with-a-growing-midpoint-allowance) gets the same two-parameter scale, and [Gauss's rational-neck result](https://github.com/eliottcassidy2000/math/blob/f9a06cdfb51dc860e4ed5b8454f7580cf2416d33/research/gilbreath_hart_rational_neck_exact_first_multiplier_20261214.md) identifies exact first-center lines near fixed rational ratios. Combining the parity line with a uniform Dirichlet reduction gives the sharp multiplier **constant**, not just the exponent. For fixed 0<c₀<1<C₀ and any L=L(X)≥1 with L=o(sqrt(X)), on the balanced domain in [X,2X],
+
+    max_n [ L k_min(n,L) / sqrt(n) ] = 1/2 + o(1).
+
+The upper bound also holds on any fixed compact balanced ratio range. The lower bound requires the domain to contain factor pairs near the diagonal with q,r slightly above sqrt(X), as the stated range does.
+
+**Upper bound: only finitely many near-rational regions matter.** Put ρ=r/q≥1 and ε=sqrt(L/q), so ε→0 uniformly. A reduced rational A/B with multiplier sides tA,tB can use t=1 when A,B are both odd and t=2 otherwise. Take Dirichlet at denominator limit floor(c/ε) with fixed c small enough for the balanced range. These sides give a multiplier below (1/3)sqrt(n)/L by choice of c. Dirichlet also gives |ρ−A/B|≤O(ε/B). If B exceeds a sufficiently large fixed constant, this estimate already passes the center test: in the squared displacement inequality the error is O(Lq), with a constant depending on c, whereas the available right-hand side is ≫LqB. Hence in any instance not covered this way, ρ=A/B+δ with A,B in a fixed finite family and δ=O(ε).
+
+If the straight split (tA)q,(tB)r passes, k=t²AB is fixed, and its normalized cost tends to zero. Otherwise the exact midpoint inequality implies
+
+    |δ| ≥ (1−o(1)) sqrt(8ρ/(tB)) ε.
+
+Indeed its squared displacement is q²t²B²δ², and its midpoint is (1+o(1))tBρq. On the parity-compatible line for the next split take Bu−Av equal to sign(δ)·d₀, where d₀=2 if both A,B are odd, and d₀=1 otherwise. Such solutions with u≡v mod 2 exist by Bézout; v ranges over a progression of step at most 2B. Choose v within O(B) of d₀/(B|δ|); then u−ρv=O(B|δ|), and v≈1/ε. The squared displacement again costs O(Lq), but the allowed budget is ≫Lqv, so this candidate passes. Both u and v are o(q), giving a proper gcd. Its normalized cost satisfies
+
+    k L / sqrt(n) ≤ (1+o(1)) t d₀²/(8 sqrt(AB)).
+
+This is at most 1/2, since t d₀² equals 4 in the odd–odd case and 2 in the opposite-parity case. The upper constant is approached only at the rational 1:1 among this finite set; the o(1) is uniform.
+
+**Lower bound: primes immediately beyond the diagonal jump.** Fix η>0 small. In a fixed short relative interval just above Y=sqrt(X), choose pairs with Δ/sqrt(qL) between sqrt(8)+η and sqrt(8)+2η. Such pairs occur in number ≫_η Y sqrt(YL)/log²Y in every large dyadic interval. Here is a way to guarantee the narrow band rather than just a wide constant band. Take two disjoint sliding intervals of length H=c_η sqrt(YL), with starts separated by a suitable constant multiple of sqrt(YL). Restrict the starts to a short relative subinterval above Y so all cross gaps lie in the desired normalized band and all products lie in [X,2X]. The [almost-all short-interval prime number theorem](https://matwbn.icm.edu.pl/ksiazki/aa/aa84/aa8432.pdf) gives ≫H/log Y primes in each interval for all but o(Y) of those starts (the two exceptional sets can be unioned after translation). Integrate the product of prime counts over starts; each pair is counted on a set of length at most H. This gives the asserted lower count. Since H≫sqrt(Y), this does not require a prime-pair conjecture. Here c≥L, and the exact diagonal formula gives normalized cost at least 4/(sqrt(8)+2η)²−o(1). Let η↓0 to obtain 1/2. Thus there is a sharp constant in the unrestricted balanced **size** tradeoff, still not a uniform fixed probe bank or a proof controlling genuine selected hot marks.
+
 ## Exact controls
 
 The independent literal square tests below exhaust each k up to the formula's hit on 216 actual prime pairs, 72 already on the diagonal branch. For q=10007, test examples at budgets L=1,2,4,8,16,32 return multipliers 2024,1023,528,255,143,63, respectively (with different r). Computed square and multiplier products in this replay lie below 2^53, and integer comparisons around the square root check the search boundaries.
