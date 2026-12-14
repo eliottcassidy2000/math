@@ -33,7 +33,7 @@ To attain it, discard roots congruent to 2 mod 4. When both remaining roots are 
 For the upper bound, match every root b=4k−2 (k≥2) to an odd root a. Take a=3k+1 if k is even, and a=3k−4 if k is odd. These are distinct partners: they occupy different classes modulo 3 and each formula is injective. All lie between 3 and M when b≤M and M≥7; the only case with a>b is b=6,a=7. The port pairs are incompatible by the identities
 ```
 (3k+1)² + (4k−2)² − 4 = (5k−1)²,
-(3k−4)² + (4k−2)² − 4 = (5k−6)² .
+(3k−4)² + (4k−2)² − 4 = (5k−4)² .
 ```
 This is a matching from the discarded roots into the retained ones. Every independent set must exclude at least its size, which proves equality and the lower bound on H(r).
 
