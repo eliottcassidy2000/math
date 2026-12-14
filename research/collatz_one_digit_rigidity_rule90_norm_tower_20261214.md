@@ -26,6 +26,18 @@ Proof: in the factor at t=X-1 the upstairs ring is F_p[t]/t^(p e), the downstair
 
 The Collatz defect disappears on adding one digit and the bounded Rule 90 defect disappears under summing lifts. These are distinct operations with the same diagnostic: test the bonding map on the actual finite ambiguity module before calling it a global mark. For Gilbreath the groups above are for the **linear parity** layer with cyclic ambient rows, not the prime-height carry or the infinite left-wall sign. For integral gluing, a visible single-seam class only becomes a coherent candidate once a choice of transition maps and a nonzero image through them are proved.
 
+## 3. The same cover has a second, exact read
+
+Repeat each lower sheet on all p lifts; call this injection J. Its image is exactly the fixed space of the deck step S^(m p^k), regardless of the prime-to-p factor. On the t-primary part that is the ideal (t^((p−1)e)) upstairs: S^(m p^k)−1 has t-valuation e. Hence for r≤e, J is an isomorphism from the lower ker D^r onto the upstairs ker D^r. The ordinary sum F_k is zero there, but the **divided norm on deck-invariant rows** reads the entire lower row: sum integer lifts chosen constant on each deck fiber, divide by p, and reduce mod p. Independence of the lift is immediate because a change of common value by p changes the divided sum by p. Equivalently read any member of each constant fiber. These divided reads compose on successive covers.
+
+For r>e the canonical combined record is the exact sequence
+```
+0 → lower ker D^e --J→ upper ker D^r --F_k→ lower ker D^q → 0
+```
+with q as in §2. It does not admit an S-equivariant section: the middle t-primary module is uniserial and both ends are nonzero. Thus two independent coordinates are not enough to keep the dynamics unless their extension is retained. A linear read on the whole space which extends the divided read must break some shift symmetry in this mixed regime. This gives a precise charter for an integral overlap: use the ordinary norm on the visible quotient, and the divided norm on its actual kernel, with the extension retained rather than split. Euler's collision example and Parmenides's unit-shift divided Frobenius are different operations, but prompt the same question about which carrier makes division well-defined.
+
+For comparison, [Shannon's signed rigidity result](https://github.com/eliottcassidy2000/math/blob/ef09239b73904d2ebec76154f007b2042117ef58/research/signed_collatz_odd_symmetry_and_inverse_limit_rigidity_20261214.md) obtained the compatible-bijection statement concurrently. Section 1 above includes approximate commutation and continuous maps not assumed to preserve residues.
+
 ### Exact replay for the binary fold
 
 The following standalone JavaScript enumerates both kernels and checks every image for N=1,…,10, covering 66 (N,r) pairs.
