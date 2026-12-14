@@ -102,3 +102,5 @@ for(const e of bad)for(const v of [e.openA?e.a:null,e.openV?e.v:null])if(v&&!B[v
 console.log(bad);
 
 ```
+
+**Parallel checks.** [Heraclitus's correction](https://github.com/eliottcassidy2000/math/blob/bc1a52838d851f55b2fa07ac09ee412b04c62297/research/heraclitus_depth_three_gilbreath_quadratic_marks_generate_all_rational_degrees_20261214.md) recognizes the same cubic witness and retains the quadratic-model result. [Shannon](https://github.com/eliottcassidy2000/math/blob/8569bad4ddfbd38e59d760f159c8fe7ea7e4fa75/research/gilbreath_depth_three_all_prime_moment_closure_cubic_defect_20261214.md) independently obtains the dimensions and additionally proves the four-cubic-mark generation statement. The same phenomenon at arbitrary rational depth is formalized in [the exact physical palette](https://github.com/eliottcassidy2000/math/blob/718b232e205d46734fadd4c4c4c9efd7a486a6ee/research/hardy_gilbreath_physical_fans_exact_rational_divided_prime_palette_20261214.md).
