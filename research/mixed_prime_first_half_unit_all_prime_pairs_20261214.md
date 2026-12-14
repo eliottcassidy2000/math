@@ -42,6 +42,51 @@ To see the lower bound, assume cost <9. A prime-free block b≥2 cannot use a hi
 
 In u, pick a high 3-column. If it has a nonzero high 2-entry, the entry is divisible by 6; cancellation first in that column and then on the other axis gives ||u||₁≥24. Otherwise the column is supported just at 2-levels 0,1, with absolute mass at least 6. The same two rows need at least 6 more mass outside that column, and the high 2-row has absolute mass at least 4 disjoint from both rows. Either way ||u||₁≥16. The 5-direction total is at least (20+16)/4=9, a contradiction. This bounds but does not locate the first quarter.
  
+## Exact first quarter for the bank {2,3,5}: 45/4
+
+The quarter witness at 47/4 is not first. The exact first quarter is **45/4**, with a unique footprint up to sign. In the same slice convention, orient
+```
+d = [[5,−5,0], [−5,5,0], [0,0,0], [0,0,0]],
+u = [[−4,1,3], [2,1,−3], [2,−2,0], [0,0,0]].
+```
+The middle 5-slice is −u−d. The sitewise norm totals 90, divided by 8. This saves 60 base sites at H=120.
+
+Here is why a small replay certifies absence below it. Work at cost ≤45/4; no block b≥2 can use a high 5-level because the smallest b>1 coprime to 30 is 7. A quarter must come from b=1 using all three high directions. The argument above banning a 3-high entry in d requires only cost <15 and still holds, so u has a high 3-column and ||u||₁/4≥3. Therefore ||d||₁/4≤33/4<10; the same lattice argument now excludes any 2-high entry in d. Thus d is a binary checkerboard of amplitude 5 up to sign, and ||u||₁≤25. In u, high 2-level e costs at least 2^(e−1) in ||u||₁/4 and high 3-level f costs at least 3^(f−1). So only levels 0,…,3 and 0,…,2 can occur, respectively. This proves completeness of the following finite enumeration: independently choose the first three rows from their full bounded zero-sum lists, determine the fourth by column sums, and test the divisibilities and the two high directions in u. The integer/half-integer costs of other blocks cannot repair a non-quarter or lower a quarter. At equality they all must vanish.
+
+```js
+const max=45/4, lim=4*(max-5), ds=[[5,-5,0],[-5,5,0],[0,0,0],[0,0,0]];
+function opts(i){
+ const g=2**Math.max(i-1,0), rows=[];
+ for(let a=-Math.floor(lim/2);a<=lim/2;a++)for(let c=-Math.floor(lim/2);c<=lim/2;c++){
+  if(a%g||c%(3*g))continue;
+  const b=-a-c,L=Math.abs(a)+Math.abs(b)+Math.abs(c);
+  if(L<=lim)rows.push([[a,b,c],L]);
+ }return rows;
+}
+function cost(u){
+ const A=u.map((r,i)=>r.map((x,j)=>[x,-x-ds[i][j],ds[i][j]]));
+ let M=0;
+ for(let i=0;i<4;i++)for(let j=0;j<3;j++)for(let k=0;k<3;k++){
+ const h=A[i][j][k];
+ let a=0,b=0,c=0; for(let x=0;x<i;x++)a+=A[x][j][k];for(let x=0;x<j;x++)b+=A[i][x][k];for(let x=0;x<k;x++)c+=A[i][j][x];
+ M+=Math.max(Math.abs(a)+Math.abs(a+h),Math.abs(b)+Math.abs(b+h),Math.abs(c)+Math.abs(c+h));
+ }return M;
+}
+const vec=[opts(0),opts(1),opts(2)];
+let seen=0,best=Infinity,W=[];
+for(const [a,x] of vec[0])for(const [b,y] of vec[1])if(x+y<=lim)for(const [c,z] of vec[2])if(x+y+z<=lim){
+ const d=a.map((v,j)=>-v-b[j]-c[j]);if(d.some((v,j)=>v%(j===2?12:4)))continue;
+ const L=x+y+z+d.reduce((z,v)=>z+Math.abs(v),0);
+ if(L>lim || ![c,d].some(t=>t.some(Boolean)) || ![a,b,c,d].some(row=>row[2]))continue;
+ seen++;const val=cost([a,b,c,d]);if(val%4!==2)continue;
+ if(val<best){best=val;W=[];}if(val===best)W.push([a,b,c,d]);
+}
+
+console.log({seen,best,W});
+```
+
+The replay checks 104 candidate arrays and returns minimum quarter numerator 90 in eighths, uniquely with the displayed orientation. This is a small exact finite classification with analytic reduction, not a claim about first quarters for other banks or higher denominators.
+ 
 ## Independent replay
 
 Compare the formula and the integrality bit to the original sitewise norm on 1,426 columns across twelve pairs. This is a check, not the proof of the universal bound.
