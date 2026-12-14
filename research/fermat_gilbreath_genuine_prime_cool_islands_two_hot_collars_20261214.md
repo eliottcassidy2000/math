@@ -1,0 +1,31 @@
+# Actual Gilbreath rows have cool islands between arbitrarily hot collars
+
+Fix a depth d≥0 in the adjacent absolute-difference array of ordinary prime gaps. Fix also a modulus Q, a reduced residue a modulo Q, and any c>0 and η>0. There is a fixed width B=B(d,Q,a), independent of c, such that every sufficiently large interval [X,X+X^(7/12+η)] contains a block of at least 2d+3 consecutive primes of span at most B, all congruent to a modulo Q. The gaps just before and after the entire cluster both exceed c log log X−1. Therefore at depth d the prime-gap array has two cells of height at least c log log X−dB−1 bordering a finite run of cells of height at most B. This is an unconditional **actual-prime** obstruction to uniform horizontal cooling. It does not apply to the distinguished first column of Gilbreath's conjecture.
+
+More precisely, each flank descendant at every depth 0,…,d is its original gap minus a sum of cool cells, each at most B and divisible by Q. Its residue modulo Q is retained. A single fixed internal cluster shape (not prescribed by us) recurs infinitely often for arbitrarily large required collar lengths.
+
+## Protect the candidate primes with a logarithmically priced CRT phase
+
+We use [Maynard, Dense clusters of primes in subsets, Theorem 3.4](https://www.cambridge.org/core/journals/compositio-mathematica/article/dense-clusters-of-primes-in-subsets/B49458BB98CB2D9C93ACF3BB09B4B08D). For fixed m and ε>0 the theorem gives a fixed K=K(m) of admissible linear forms, at least m prime simultaneously for many parameters in intervals down to length x^(7/12+ε), with slopes bounded by (log x)^(1/ε). This is the short-interval linear-form statement, not a full prime-tuple hypothesis. The mechanism is adjacent to [Banks–Freiberg–Turnage-Butterbaugh](https://arxiv.org/abs/1311.7003): reserve allowed shifts and force the others composite. Here the difference is the cost of protecting two *growing* collars.
+
+Take m=2d+3. Choose K distinct fixed positive primes h_i>K, all in the class a modulo Q, by Dirichlet. Let B=max h_i. The h_i form an admissible tuple: for primes at most K use shift zero, and at bigger primes K offsets cannot exhaust the residues.
+
+For an integer H growing to infinity, use a parameter t and insist that only t+h_i can possibly be prime within the whole offset interval [−H,B+H]. First prescribe t≡0 modulo Q and modulo every prime p≤B+H other than the finitely many h_i. At p=h_i choose any residue for t avoiding all K values −h_j (there is one because h_i>K; no h_i divides Q). These choices preserve all candidate forms. Every other offset u with 2≤|u|≤B+H and with a prime factor outside {h_i} is already struck by one of the zero phases.
+
+The outstanding offsets are 0,±1 and numbers whose absolute values have prime factors only among the fixed h_i. There are O_K((log H)^K) of them, by counting possible exponents; exclude the allowed h_i. For each such u choose a distinct new prime between 2(B+H) and 4(B+H), available by the prime number theorem, and prescribe t≡−u there. It cannot hit another offset in the interval, so in particular cannot hit a candidate. The CRT gives t≡r_H modulo M_H with
+```
+log M_H ≤ θ(B+H) + O_Q(1) + O_K((log H)^(K+1)) = (1+o(1)) H.
+```
+The ordinary primorial pays for almost all offsets; only the smooth leftovers use one prime per site. This is the useful distinction from a separate fresh prime for every site, which would cost O(H log H). For all large t in this phase, the unwanted numbers are strictly larger than their forced prime divisors and are composite.
+
+## Apply the short-interval theorem in the new parameter
+
+The forms M_H n+r_H+h_i are admissible: at p|M_H every candidate is a unit by construction; at p∤M_H an affine bijection reduces the test to the admissibility of the fixed shifts. Let H=floor(c log log X), so M_H≤(log X)^(c+o(1)). Choose positive ε less than both η/2 and 1/(2c) (and, if needed, shrink it so 7/12+ε<1). A subinterval of t values in the middle of the target interval has n of size X/M_H and length comparable to X^(7/12+η)/M_H, at least (X/M_H)^(7/12+ε) for large X. It can be shortened to fit the upper range in the theorem when η≥5/12. The slope is polylogarithmic within the allowed exponent and the intercepts are O(M_H+B). Hence at least m candidate forms are prime for sufficiently large X. The only primes within the marked interval are allowed shifts. With the two forced empty collars, the leftmost and rightmost of those primes have external adjacent gaps greater than H; all internal gaps are at most B. The original cluster is inside the target interval (choose the subinterval with B of room). If desired for 0<η<5/12, Maynard's bound gives at least a constant times X^(7/12+η)/(M_H (log X)^K) distinct phase translates.
+
+For each fixed H the same argument provides infinitely many such clusters. There are finitely many relative shapes contained in the fixed candidate set. The sets of shapes occurring infinitely often with both collars at least H are nested, nonempty finite sets, so one shape works for all required collars, not merely one shape per bound.
+
+## Transport through the absolute differences
+
+On a cone beginning with a hot gap G and continuing with cool gaps c_1,…,c_d, put S_t equal to the sum, over s=0,…,t−1, of the apex of the cool prefix c_1,…,c_(s+1). These apices are all between 0 and B and divisible by Q: subtracting entries that share the cluster residue initially produces gaps divisible by Q, and subsequent absolute differences preserve divisibility. The successive flank values are exactly G−S_t as soon as G>dB. Reflect the argument on the other flank. All cones entirely contained in the cluster stay bounded by B. These are prime-gap differences (equivalently, start one row later if primes themselves form row zero).
+
+Example of the scope: even if every individual bounded-cap toy strip cools, there are next to real prime clusters arbitrarily large outliers in every fixed horizontal row. What remains open is how, or whether, those moving outliers can interact with the column starting at 3. The proof makes no assertion of arbitrary gap-word realizability, of equality between the two hot flank gaps, or of a relation to normalized large gaps on the log X scale.
