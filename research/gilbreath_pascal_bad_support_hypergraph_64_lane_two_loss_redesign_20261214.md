@@ -102,7 +102,7 @@ The resulting **63-lane** set is meet-closed, pays 43 un-erased, and pays at lea
 
     0,2,4,6,8,9,10,16,18,24,26,28,30,32,34,40,42,56,57,58,64,68,72,73,80,96,104,106,120,121,122,128,136,160,164,168,170,184,185,186,187,232,248,249,252,253,256,264,280,282,284,286,296,312,314,328,329,504,505,507,508,509,511.
 
-There is also an improvement under the stronger condition of retaining the original 35: apply (14; 66,70) **directly to the 68-lane parent** to produce a verified **67-lane** layout retaining all 35. It pays 45 un-erased and at least 35 under any two losses. Some of the original 35 are not retained in the 63-lane design, so these are separate upper bounds.
+There is also an improvement under the stronger condition of retaining the original 35: take the union of the 68-lane parent with the original 35 (this adds lanes 506 and 510), then remove 66, 70 and 74 to get a verified **67-lane** layout retaining all 35. This explicit inclusion check matters: the published 68-lane list itself does not contain 506 or 510 of the 35-lane list used here. It pays 45 un-erased and at least 35 under any two losses. Some of the original 35 are not retained in the 63-lane design, so these are separate upper bounds.
 
 Append this to the replay above:
 ```js
@@ -111,7 +111,7 @@ for(const mv of [[121,74],[18,12],[256,41],[314,250,251]]){
  A=A.filter(u=>!del.includes(u)).concat(a).sort((x,y)=>x-y);
  if(!A.every(x=>A.every(y=>A.includes(x&y)))||score(A).guar<35)throw Error("neutral redesign");
 }
-const fixed=Q.filter(x=>x!==66&&x!==70).concat(14).sort((a,b)=>a-b);
+const fixed=Q.filter(x=>![66,70,74].includes(x)).concat(506,510).sort((a,b)=>a-b);
 const old35=[40,41,42,56,57,58,104,106,120,122,168,170,184,185,186,187,248,249,250,251,252,253,254,255,296,312,313,504,505,506,507,508,509,510,511];
 if(A.length!==63||score(A).raw!==43||score(A).guar!==35||
    fixed.length!==67||!old35.every(x=>fixed.includes(x))||
