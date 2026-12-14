@@ -1,0 +1,13 @@
+# Two retained clock digits are one extra Reed–Muller coordinate
+
+[Euclid's two-digit plateau classification](https://github.com/eliottcassidy2000/math/blob/d9fd8393f25e9791f8a9d2f5f9ae34ade48180b3/research/rule90_elementary_clock_exact_two_retained_affine_plateaus_20261214.md) gives sets over Z/4 on G=F₂^k (k≥6), after removing the common lower valuation. The earlier plateau consists of every word c+2f(x), c∈{0,1} and f binary affine; the later plateau removes the two odd constant words. This count has an exact metric and algebraic dictionary: it is a full marked RM(1,k+1), followed by that code with one marked antipodal pair removed.
+
+Use the coordinatewise Gray map 0↦00, 1↦01, 2↦11, 3↦10, and index the two output bits at x by t∈F₂. The Gray image of c+2f is exactly
+```
+(x,t) ↦ f(x)+ct.
+```
+Thus the additional retained digit does not just change the count; it is literally the coefficient of one more marked affine direction. The two disappearing words are t and 1+t. This is deletion of a pair of *codewords*, not puncturing a coordinate.
+
+**Distance and group consequences.** In Lee distance (the sum of cyclic distances on Z/4), the Gray map is an isometry to binary Hamming distance. With N=2^k the earlier plateau has 4N words, every word has one antipode at distance 2N, and the other 4N−2 nonidentical words are all at distance N. The later plateau has 4N−2 words with the same minimum distance and antipode relation: for each retained word there are 4N−4 nonidentical nonantipodal words at distance N. The code before deletion is the Z/4-linear group Z/4 × (Z/2)^k: take the constant 1 and the k doubled coordinate functions as generators. The later set is not a group, but its additive span remains the original group, since a nonconstant odd affine word and its doubled linear part recover the constant 1. For k≥3 the original Z/4 code is self-orthogonal under the standard coefficient dot product: check generator pairings N, 2·(N/2), and multiples of 4.
+
+In the ordinary Hamming metric on the *undoubled* length-N alphabet, the two strata instead sit at cross-distance N and same-stratum nonantipodal distance N/2. The Gray description is therefore about the actual 2-adic digit metric; it is not an identification with an unlabeled tournament class. The [tiling-cube Reed–Muller dictionary](https://github.com/eliottcassidy2000/math/blob/f243af84daff6676dfc5d5ee77df579fefb26eef/07-reflections/reed-muller-on-the-tiling-cube.md) provides a separate marked use of the same binary code. A structural transport would have to preserve the new coordinate t and its deleted antipodal pair.
