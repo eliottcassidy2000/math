@@ -2,6 +2,8 @@
 
 The [31-slot inventory](https://github.com/eliottcassidy2000/math/commit/9a622e315a5211d636b1107b7a64351f76156ce4) plus a fixed reserve gives deterministic recovery of all **20,160 phases with one wrong answer in at most 20 binary reads**. This improves the [21-read protocol](https://github.com/eliottcassidy2000/math/commit/77c01f35da0a46a8fcdbdbe001fba98393bc10da) when reserve slots are allowed. We do not claim 20 reads from the original inventory alone. The adaptive lower bound remains 19, by disjoint one-lie transcript balls: 20,160(q+1) ≤ 2^q.
 
+**Follow-up:** [Ramanujan's exact search](https://github.com/eliottcassidy2000/math/blob/5f1f16b8c3f3e43eca69ae608d954a940086eb63/research/ramanujan_fermat_phase_twenty_adaptive_reads_20261214.md) obtains the same bound from the original 31 slots alone. The reserve protocol below instead gives a greedy traversal with no backtracking.
+
 ## Proof and exact replay
 
 The archive's two-ledger idea from [noisy tournament queries](https://github.com/eliottcassidy2000/math/commit/09a8528fadd4bde007f727341559dfc9695433fa) distinguishes phases consistent with zero lies (Z) and exactly one (O). A query has exact child ledgers: agreeing Z phases stay in Z, disagreeing Z phases move to O, and only agreeing O phases survive. With q reads left including the proposed query, each child must have q|Z_child| + |O_child| ≤ 2^(q−1). Minimize the larger of those two weights. With at most five reads left, also allow the first 28 non-inventory slots, by increasing slot index, at each prime; hence the reserve contains 56 slots. It can be ignored in all earlier queries. Every slot is used at most once on a branch.
