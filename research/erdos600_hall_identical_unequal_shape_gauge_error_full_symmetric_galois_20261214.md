@@ -25,3 +25,15 @@ The complex polynomial covering P(t)=K now has n−1 distinct finite simple bran
 Choose the A_i so close to 1 that R^n(max_i A_i)^n < ∏_i A_i. Let B₁,…,B_(n−1) be rational values just above max_i A_i, and allow B_n to range over a small open interval also above that maximum. Throughout this interval K=R^n∏B_i is positive and below P(0). Moreover the allowed K form a nonempty real interval, and rational K there correspond exactly to rational B_n. By [Hilbert irreducibility with weak approximation](https://www.math.mcgill.ca/~darmon/pub/Articles/Serre/c.pdf#page=43), there are rational K in that interval with specialized Galois group S_n (exclude the finitely many proper subgroup resolvents). Each of the n roots then has the asserted full degree and splitting group; choose the unique one in the physical interval (0,min A_i).
 
 This distinguishes three genuinely different statements: ordinary rows lose a deformation degree, unequal prescribed shapes need not lose any degree even when identical across rows, and the surviving polynomial need not be a radical such as a pure root. Compare the [coherence-versus-cost atlas](https://github.com/eliottcassidy2000/abstract-structures/tree/main/concepts/coherence-vs-cost): the only global closure condition here is a product, but even that simple marked operation can carry the full permutation group.
+
+## Explicit nonsolvable quintic on five parents
+
+Take ordered shape (1,2), outgoing originals (10,11,12,13,14), and incoming originals all 14. The unique physical optimum ε∈(0,10) satisfies P(ε)=7⁵=16807. Translating X=ε−12 gives
+```
+F(X)=X⁵−5X³+4X+16807.
+```
+Modulo 2 it is X⁵+X³+1: no linear factor, and remainder X² modulo the only irreducible quadratic X²+X+1. A reducible degree-five polynomial must have a factor of degree at most two, so F is irreducible. Modulo 31 it factors as
+```
+(X²+5X+19)(X³+26X²+X+28).
+```
+Neither factor has a root in F_31 (check the 31 residues); both are irreducible and distinct. The Frobenius cycle type (2,3) gives a transposition after cubing. Since the Galois action is transitive of prime degree, the graph of conjugates of that transposition is connected (its equally sized components partition five points), so those transpositions generate S₅. This is a fully explicit nonsolvable quintic already with constant shape and one uniform incoming weight.
