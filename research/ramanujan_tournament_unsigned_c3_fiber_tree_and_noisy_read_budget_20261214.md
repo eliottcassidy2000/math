@@ -72,3 +72,19 @@ console.log(result);
 ```
 
 This is a finite tournament dictionary, not a translation of the integer Gilbreath height or a global Frobenius claim.
+
+## All-order report count: sets at linear nodes
+
+Let T(z)=sum_n 2^binom(n,2) z^n/n! be the EGF of labeled tournaments, S(z) the EGF of nonempty strongly connected ones, and I(z)=sum_{k≥3} I_k z^k/k! for indecomposable labeled quotients (singletons and the two-point transitive case excluded). Set T_+=T−1. Condensation and the strong-module decomposition give
+```
+T = 1/(1−S),    S = z + I(T_+).
+```
+Let F include the empty unsigned report and G be its strongly connected nonempty reports. Where ordinary condensation is an ordered list, the unsigned report forgets the order completely. At a prime quotient it instead identifies the two orientations, not all permutations. Thus
+```
+F = exp(G),      G = z + I(F−1)/2.
+```
+The division by two is legitimately on labeled quotient orientations, before substituting reports on their labeled blocks; converse acts freely for k≥3. These formulas successively compute integer coefficients without iterating over tournaments. The labeled report counts at n=0,…,10 are
+```
+1, 1, 1, 2, 11, 208, 8563, 680426, 101747483, 28904318404, 15824793243139.
+```
+This contrasts with the [log-series for the anchored report](https://github.com/eliottcassidy2000/abstract-structures/commit/c2e89f45539f65d0f39a75ce39c5a051ab83f909), where the linear condensation becomes a circular list, not a set.
