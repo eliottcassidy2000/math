@@ -1,11 +1,11 @@
 # Three- and four-prime wheels price the depth-one rib model
 
-Start with positive divided half-gaps (g_0,ldots,g_{t-1}), so the ordinary gaps are (2mg_i). Write D for forward absolute differences. Suppose each rib has no nonzero read at depth 2 or later. Then the whole row (D^2g) is zero: read from the apex backwards, using that a row whose next row is zero is constant, and its boundary entry is zero. In fact one boundary suffices for this backwards argument. Equivalently every step in the gap word is (+a) or (-a) for a fixed nonnegative integer (a). For (a=1), the two divided bills are exactly (g_0+1,g_{t-1}+1) for (t\ge2). The move from separately screening boundary parities to retaining the actual first difference forces this one-dimensional walk.
+Start with positive divided half-gaps `g_0,…,g_(t−1)`, so the ordinary gaps are `2m g_i`. Write D for forward absolute differences. Suppose each rib has no nonzero read at depth 2 or later. Then the whole row `D²g` is zero: read from the apex backwards, using that a row whose next row is zero is constant, and its boundary entry is zero. In fact one boundary suffices for this backwards argument. Equivalently every step in the gap word is `+a` or `−a` for a fixed nonnegative integer (a). For (a=1), the two divided bills are exactly (g_0+1,g_{t-1}+1) for `t ≥ 2`. The move from separately screening boundary parities to retaining the actual first difference forces this one-dimensional walk.
 
 ## Exact joint-wheel frontier, a=1
 
-Let Q be a squarefree product of odd primes coprime to m; all marked prime positions must exceed its largest factor. Divide positions by (2m) in (mathbb Z/Qmathbb Z), so one gap advances by g. States are ((r,g)) with (1\le g\le C) and both (r,r+g) units. There is an arrow
-((r,g)\to(r+g,g\pm1)) precisely when the target exists. A path of t states gives t gaps and t+1 marked positions that pass this wheel, and conversely. A cycle gives arbitrarily long allowed words. In a DAG topological dynamic programming gives the exact longest number of states. Neither direction asserts that any fixed-wheel path consists of consecutive primes.
+Let Q be a squarefree product of odd primes coprime to m; all marked prime positions must exceed its largest factor. Divide positions by (2m) in `Z/QZ`, so one gap advances by g. States are ((r,g)) with (1\le g\le C) and both (r,r+g) units. There is an arrow
+(`(r,g) → (r+g,g±1)`) precisely when the target exists. A path of t states gives t gaps and t+1 marked positions that pass this wheel, and conversely. A cycle gives arbitrarily long allowed words. In a DAG topological dynamic programming gives the exact longest number of states. Neither direction asserts that any fixed-wheel path consists of consecutive primes.
 
 | Cap C | Q=35 | Q=385 | Q=5005 |
 |---:|---:|---:|---:|
@@ -21,7 +21,7 @@ Let Q be a squarefree product of odd primes coprime to m; all marked prime posit
 | 11 | unbounded | unbounded | 955 |
 | 12 | unbounded | unbounded | unbounded |
 
-Thus on **actual** primes above 11, if (5,7,11\nmid m) (i.e. (gcd(m,385)=1)), 66 consecutive candidate gaps under cap 6 cannot have only the unit first-difference read and nothing deeper. With 13 also missing, cap 7 allows at most 81, cap 11 at most 955. The cycle at cap 7 for Q=385 has length 70 and the one found at cap 12 for Q=5005 has length 518 (not claimed shortest). At cap 4 with Q=385, a word attaining 15 in the wheel is
+Thus on **actual** primes above 11, if `gcd(m,385)=1`, 66 consecutive candidate gaps under cap 6 cannot have only the unit first-difference read and nothing deeper. With 13 also missing, cap 7 allows at most 81, cap 11 at most 955. The cycle at cap 7 for Q=385 has length 70 and the one found at cap 12 for Q=5005 has length 518 (not claimed shortest). At cap 4 with Q=385, a word attaining 15 in the wheel is
 `1,2,3,2,3,2,3,2,3,4,3,4,3,2,1` starting from normalized residue 156. The cap-4 single-prime loop mod 7 is therefore not evidence for noncontraction after combining missing primes. For any odd Q, unbounded length eventually returns by alternating ((Q-1)/2,(Q+1)/2): their sum is Q and the two intervening residues can all be kept units by choosing the start independently at each odd prime.
 
 In a sieve of consecutive primes above 13 through two million, for m=3 and caps 4–12 the best observed length was six, attained at 584393, 584399, 584411, 584417, 584429, 584447, 584471. Its divided gaps are (1,2,1,2,3,4), giving bills (2m,5m). The gap between finite-wheel and actual prime realization remains, and none of these results forces a wall path to stay on a given rib.
