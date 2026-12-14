@@ -42,3 +42,44 @@ console.log("1001 seam heights checked");
 ```
 
 Archive roles: the [last-dominant-driver atlas](https://github.com/eliottcassidy2000/abstract-structures/blob/main/concepts/cross-fold-seams/gilbreath-last-dominant-driver-top-safe-band.md) emphasizes keeping the reflected and unreflected fold branches separate; the [aligned mass invariant](https://github.com/eliottcassidy2000/abstract-structures/blob/eb4f49dee6259c58198e59adad9c59e1dc0ca41f/abstract-concepts/gilbreath-aligned-four-gap-mass-wheel-invariant.md) distinguishes the missing phase from the total bill; the [sibling-cost atlas](https://github.com/eliottcassidy2000/abstract-structures/blob/main/concepts/cross-fold-seams/gilbreath-saturated-sibling-distance.md) reminds us that the price at the seam does not force a route from the left wall to visit it.
+
+## First actual cancellation, including the reflected inside phase
+
+Gauss's [actual zero-seam example in class 1](https://github.com/eliottcassidy2000/math/blob/089ea85dac738f5dc2cfd51dcc1abecf9cecf947/research/gilbreath_odd_bilateral_two_toll_width_seven_actual_primes_20261214.md) starts at 4,741,304,761. Checking both reduced classes gives an earlier **first** cancellation overall, in class 5:
+
+    1305389821 |
+    1305389831, 1305389837, 1305389843, 1305389849,
+    1305389861, 1305389867, 1305389873, 1305389879
+    | 1305389893
+
+The actual exterior half-gaps (5,7) give meeting heights (1,1). The outer primes are both 1 modulo 6, so the packet is maximal. In class 5 the two possible exterior pairs for cancellation are (5,1),(5,7), the reversals of the class-1 pairs (1,5),(7,5). The exhaustion checks those four patterns separately. Up through Gauss's start, class-1 pair (7,5) has no prime tuple at all; (1,5) first cancels at Gauss's start. The class-5 pair (5,1) first cancels at 2,187,851,411, while (5,7) first cancels at 1,305,389,831. A candidate ten-prime tuple at 568,281,011 for (5,7) fails consecutiveness because 568,281,031 is an additional prime. All starts ≤127 were also checked directly for the eight-prime packet, before restricting to four cancellation pairs. Trial division verifies every wanted slot and each omitted integer via its parity or a divisor. Two different CRT wheels gave the same minimum.
+
+```js
+const scan=(L,R,phase,limit)=>{
+ const middle=[0,6,12,18,30,36,42,48],raw=[-2*L,...middle,48+2*R],O=raw.map(x=>x+2*L),span=48+2*R+2*L;
+ const M=Math.floor(Math.sqrt(limit+span+100))+2,A=new Uint8Array(M+1),P=[];
+ for(let p=2;p<=M;p++)if(!A[p]){P.push(p);for(let u=p*p;u<=M;u+=p)A[u]=1;}
+ const prime=n=>{if(n<2)return false;for(const p of P){if(p*p>n)return true;if(n%p===0)return false;}return true;};
+ let W=1,slots=[0];for(const p of P.filter(p=>p<=19)){const n=[];for(const x of slots)for(let j=0;j<p;j++){const y=x+j*W;if(O.every(o=>(y+o)%p))n.push(y);}slots=n;W*=p;}slots.sort((a,b)=>a-b);
+ const fast=P.filter(p=>p>19&&p<=127).map(p=>{const a=new Uint8Array(p);for(const o of O)a[(p-o%p)%p]=1;return[p,a]});
+ const E=Array.from({length:span/2},(_,i)=>2*i+2).filter(o=>!O.includes(o));
+ let checked=0,tuples=[],found=null;
+ const check=(s,small=false)=>{
+   if((s+2*L)%6!==phase)return false;
+   if(!small&&fast.some(([p,k])=>k[s%p]))return false;
+   checked++;if(!O.every(o=>prime(s+o)))return false;
+   const extras=E.filter(o=>prime(s+o));tuples.push([s+2*L,extras.map(o=>s+o)]);
+   if(extras.length)return false;
+   found={start:s+2*L,packet:O.map(o=>s+o)};return true;
+ };
+ for(let s=3;s<=127;s+=2)if(check(s,true))return {L,R,phase,limit,W,slots:slots.length,checked,tuples,found};
+ for(let base=0;base<=limit;base+=W)for(const r of slots){const s=base+r;
+    if(s<=127||s+2*L>limit)continue;if(check(s))return {L,R,phase,limit,W,slots:slots.length,checked,tuples,found};}
+ return {L,R,phase,limit,W,slots:slots.length,checked,tuples,found};
+};
+const want=1305389831;
+const cases=[[1,5,1],[7,5,1],[5,1,5],[5,7,5]];
+const r=cases.map(x=>scan(...x,want));
+if(r.some((x,i)=>i<3?!!x.found:x.found?.start!==want))throw Error("minimum");
+console.log(r);
+```
