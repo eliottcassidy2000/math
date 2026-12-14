@@ -80,3 +80,31 @@ The sum is exactly 1. Factor it over q; with z=1/q its local factor is
   = (1−z)² (1+z²+2z)/(1−z²)² = 1.
 ```
 Factorization is allowed since the baseline product A_1 converges absolutely and the positive H-series is dominated by ∑_H τ(H²)/H². This cancellation is why the pair count has no remaining sieve constant. It counts possible residues, not distinct primes and not necessarily simultaneous witnesses on different rows.
+
+## Exact one-parameter compression and the next scale
+
+There is a stronger way to read the local-product cancellation. Compress H,d into the single integer n=H²d. This is a bijection since d is squarefree. Set z=m²n, and define integer polynomials
+```
+P_0=Q_0=1,
+P_(j+1)=P_j+z Q_j,
+Q_(j+1)=Q_j+P_(j+1).
+```
+Then x_(2j)=P_j(z), x_(2j+1)=M Q_j(z). The row and its two normalized divisors are
+```
+Y_j(n)=mn P_j(z) Q_j(z),
+a=P_j(z)²,  b=z Q_j(z)² .
+```
+The two affine shears have become a fixed 2×2 matrix in z: the matrix has rows (1,z) and (1,1+z) and determinant 1. No extra H-mark remains in the row. Every n has exactly τ(n) scales g at each rung. In particular the i=2 count is *exactly* the ordinary divisor summatory function at the greatest n satisfying the cubic row bound. The parameter compression explains both the unit Euler-product constant and the ordinary divisor-problem second coefficient found [independently here](https://github.com/eliottcassidy2000/math/blob/38e47b80bf9fd91f55c528358c7a241341f5f6b9/research/erdos_straus_pell_ladder_low_numerators_and_second_term_20261214.md).
+
+This gives a further expansion, resolving the contribution of the **second nonordinary rung**. Write D(X)=∑_(n≤X)τ(n), and let B_j(K) be the real root of Y_j(B_j)=K. Each Y_j is strictly increasing on positive inputs. By the full collision classification the exact answer is ∑_(j≥1) D(B_j(K)). The polynomials P_j,Q_j are monic of degree j, so for j=1,2 we have
+```
+B_j(K)=X_j+O_m(1),   X_1=(K/m^5)^(1/3),   X_2=(K/m^9)^(1/5).
+```
+For the tail j≥3, monicity and positivity yield Y_j(n)≥m^(4j+1)n^(2j+1). Moreover Q_j≥P_j and the recurrence implies that the product P_jQ_j increases by a factor ≥z² per step. Thus Y_j(n)≥ m^(4(j−3)) m^13 n^7, and summing the upper bound D(X)≤X(1+log X) gives O_m(K^(1/7)log(2K)) for that tail. Dirichlet's elementary hyperbola estimate D(X)=X log X+(2γ−1)X+O(√X), where γ is Euler's constant, now gives
+```
+N_m(K)
+ = X_1 log X_1 + (2γ−1)X_1
+   + X_2 log X_2 + (2γ−1)X_2
+   + O_m(K^(1/6)).
+```
+The error in the second rung is smaller than the first-rung error. Thus the K^(1/5) log K correction comes from a distinct Pell rung, not from the cubic cutoff or from uncertainty in the first rung's divisor sum.
