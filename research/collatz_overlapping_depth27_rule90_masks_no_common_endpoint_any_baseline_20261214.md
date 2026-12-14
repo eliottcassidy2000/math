@@ -15,6 +15,36 @@ Mark translates of the binary mask ((1+z)^27 mod 2) at 0 and d, 1≤d≤27, and 
 
 Shifting both masks by any common offset multiplies the window contributions by a common power of 2, which is a unit modulo powers of 3. A common fixed suffix initially factors out of the endpoint comparison, by applying the unique inverse on that suffix. A common earlier prefix cannot fix a failing ternary digit in the window. Thus neither a longer itinerary nor additional fixed bits outside this window evade the certificate. The result concerns four simultaneous corners; it does not claim that every pair of separate single-toggle words on arbitrary baselines is incompatible.
 
+## The veto uses at most seventeen low ternary digits
+
+One can cap each count q at K, ignore further higher contributions, and merge identical four-track capped states after every input bit. This tests exactly the relaxed condition with all endpoint congruences truncated to 3^K. The first killing precisions for shifts 1,...,27 are
+```
+1,2,2,2,2,4,3,3,6,6,5,9,9,10,10,10,10,12,12,12,12,14,12,14,14,16,17.
+```
+Thus the largest shift really still has compatible truncated words at precision 16, but none at precision 17. This is a bound on the necessary residue read, not on the size of a start.
+
+Replay for the capped-state certificate:
+```js
+const g3=[1n];for(let j=1;j<=17;j++)g3.push(3n*g3.at(-1));
+function capped(d,K){
+ const n=28+d,Q=g3[K],u2=Array(n).fill(1n);
+ for(let j=1;j<n;j++)u2[j]=2n*u2[j-1]%Q;
+ let rows=[[0,0,0,0,0n,0n,0n,0n]];
+ for(let i=n-1;i>=0&&rows.length;i--){
+  const next=new Map(),l=+(i<=27&&(i&27)===i),r=+(i>=d&&((i-d)&27)===i-d);
+  for(const row of rows)for(let b=0;b<2;b++){
+   const x=row.slice(),z=[b,b^l,b^r,b^l^r];
+   for(let j=0;j<4;j++)if(z[j]&&x[j]<K){x[j+4]=(x[j+4]+g3[x[j]]*u2[i])%Q;x[j]++;}
+   let a=0;for(let j=1;j<4;j++)if(x[j]>x[a])a=j;
+   if(x.slice(0,4).every((p,j)=>(x[j+4]-x[a+4])%g3[p]===0n))next.set(x.join(),x);
+  }rows=[...next.values()];
+ }return rows.length>0;
+}
+const thresholds=[1,2,2,2,2,4,3,3,6,6,5,9,9,10,10,10,10,12,12,12,12,14,12,14,14,16,17];
+for(let d=1;d<=27;d++){const k=thresholds[d-1];
+ if(capped(d,k)||(k>1&&!capped(d,k-1)))throw Error("wrong precision");}
+```
+
 ## Depth 127 partial and a positive control with genuinely shared taps
 
 At depth 127 the same unrestricted scan finishes with no compatible baseline for d=1,…,25 (32,399 compatible-prefix states in all). We make no assertion here for d=26,…,127: the smaller diagnostic cap used for those shifts was not an exhaustion.
