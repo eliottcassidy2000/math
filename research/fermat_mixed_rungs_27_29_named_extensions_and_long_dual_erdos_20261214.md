@@ -8,17 +8,17 @@ Retain all small-prime slots and all twelve marked large-prime slots. At rung (k
 | 28 | 438 | 445 |
 | 29 | 452 | 459 |
 
-Each witness extends the [409-nonzero rung-26 bank](https://github.com/eliottcassidy2000/math/blob/2a11ae0053cb361007f677f05c8500bd763f0190/research/fermat_phase_mixed_rung25_exact_packets_20261214.md) by respectively 14, 28, or 42 **individual** raw slots. The three extension sets are not asserted to be nested inside each other. A binary search on named lag constraints found them. The replay does not use the optimizer and checks all 32 lags separately, including cross-residue pairs with the already proved 1211 small-bank credit.
+Each witness extends the [409-nonzero rung-26 bank](https://github.com/eliottcassidy2000/math/blob/2a11ae0053cb361007f677f05c8500bd763f0190/research/fermat_phase_mixed_rung25_exact_packets_20261214.md) by respectively 14, 28, or 42 **individual** raw slots. The three extension sets are not asserted to be nested inside each other. A 0–1 optimization with named lag constraints found them. The replay does not use the optimizer and checks all 32 lags separately, including cross-residue pairs with the already proved 1211 small-bank credit.
 
 ## Longer dual envelope
 
 A [three-lag retuning](https://github.com/eliottcassidy2000/math/blob/fb3091e2429f7fa0e11b23aae7a6619f349d2d37/research/fermat_mixed_staircase_tuned_named_lag_duals_20261214.md) improves mid-range prices. Here is an integer envelope of 28 prices covering rungs 26 through 300. The last part can also use lag 4. For each nonnegative price vector (w) and threshold (t), use
-[
+$
  t m\le 64\sum_h w_h(d_h-136802+5k)+\sum_{a\text{ eligible}}(t-\sum_h w_h|M_h(a)|)_+.
-]
+$
 This follows by charging each of the (m) distinct omitted nonzero slots at least threshold (t) after crediting its own discount once. The whole eligible inventory bounds the total discounts, so the integer certificates apply to arbitrary named-slot selections. Prices were found from the dual of aggregated inventory counts. The direct replay verifies the discount and floor for each row; it does not assume optimality of any LP or graph of local exchanges.
 
-For example, at rungs 125, 150, 200, 250, and 300 the omission ceilings are **1,732; 2,046; 2,666; 3,275; 3,876**. They are upper bounds, not witnesses. The fixed-capacity one-out/two-in check on the stated rung-26 seed did not improve it, but the next three rungs admit positive named augmentations without deleting seed slots.
+For example, at rungs 125, 150, 200, 250, and 300 the omission ceilings are **1,732; 2,046; 2,666; 3,275; 3,876**. They are upper bounds, not witnesses.
 
 ## Replay
 ```js
