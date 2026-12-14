@@ -1,6 +1,6 @@
 # Smaller quadratic square-sum subdivision banks by separating the guards
 
-**Every n-vertex graph, for n≥2, has an induced square-sum one-subdivision on positive labels below (16n−20)².** A universal bank of hubs and one private label per possible edge suffices. This replaces the earlier [576 n² bound](https://github.com/eliottcassidy2000/math/blob/d005abae724c3244858b802db3173fd337977480/research/square_sum_one_subdivision_quadratic_prime_scale_20261214.md). The asymptotic coefficient with the least admissible prime is at most 64+o(1). The exponent two remains optimal by counting the vertices of a subdivided complete graph. This is not a bound for arbitrary frozen hub labels or for Erdős #151 itself.
+**Every n-vertex graph, for n≥2, has an induced square-sum one-subdivision on positive labels below 65.44 n² (and below (16n−20)² by Bertrand alone).** A universal bank of hubs and one private label per possible edge suffices. This replaces the earlier [576 n² bound](https://github.com/eliottcassidy2000/math/blob/d005abae724c3244858b802db3173fd337977480/research/square_sum_one_subdivision_quadratic_prime_scale_20261214.md). The asymptotic coefficient with the least admissible prime is at most 64+o(1). The exponent two remains optimal by counting the vertices of a subdivided complete graph. This is not a bound for arbitrary frozen hub labels or for Erdős #151 itself.
 
 ## Put the hub guard in the same prime used to filter contacts
 
@@ -20,6 +20,12 @@ s² = p²+4p(2h−i−j)+4d²,  so s = ±2d mod p.
 Here s is the nonnegative root. The inequality 2h−i−j≥−(2n−3) and the prime lower bound give s>2d. Also 4(2h−i−j)+8d=8h−12i+4j≤12(n−1)<3p, hence s<2p−2d. The only roots in this window are p−2d and p+2d, giving h=i and h=j exactly. Thus the [named-incidence atlas](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/square-sum-availability-graceful-use-tiling-fibers.md) still retains a literal support matrix, not merely adjacency statistics.
 
 **Height.** Since i+j≤2n−3 and p−4(i+j)≥3, every port is positive (a<2p). Every port is below p² because d²<p(i+j). Every hub is below (8n−6)p, which is below (16n−20)² for n≥2. The prime number theorem gives p=(8+o(1))n when using the first prime above the lower bound. At n=56 the least admissible prime is 439 and the replay uses 1,596 labels with maximum 193,166.
+
+## Uniform height 65.44 n² from a finite prime-window check
+
+The largest port occurs at (i,j)=(0,1): decreasing either index toward that pair increases the port, since the leading slope from p dominates the change of the gap square. It is at most p²−4p+2. The largest hub is at most (8n−6)p−2 because a≤2p−2. Put U(n)=max of those two expressions using the least prime above 8n−10. For 2≤n≤500001 a sieve verifies 25U(n)<1636n², with largest ratio 1846879/28224 at n=168, p=1361. This is a bound for this construction, not a lower bound on other possible labelings.
+
+For n≥500002 use [Dusart, Proposition 6.8](https://arxiv.org/pdf/1002.0442#page=8) with x=8n−10>4,000,000. Since log x>10, there is a prime p≤x(1+1/2500). Hence p²<64.052n² and (8n−6)p<64.026n². This closes the numerical tail without checking large example graphs. The same short-interval formula gives the asymptotic quadratic coefficient 64.
 
 ## A fixed number of distinct parallel ports costs no extra exponent
 
@@ -76,4 +82,17 @@ for(const n of [2,5,12]){
 }
 if(pairs!==5498031||JSON.stringify(fixture)!=='{"p":439,"offset":6,"count":1596,"max":193166}')
  throw Error('height replay');
+
+const limit=500001,top=4010000,composite=new Uint8Array(top);
+for(let a=2;a*a<top;a++)if(!composite[a])for(let j=a*a;j<top;j+=a)composite[j]=1;
+let p=0, Ubest=1, nbest=1, pbest=0;
+for(let n=2;n<=limit;n++){
+ if(p<=8*n-10){p=8*n-9;while(p<top&&composite[p])p++;}
+ if(p>=top)throw Error('sieve exhausted');
+ const U=Math.max(p*p-4*p+2,(8*n-6)*p-2);
+ if(25*U>=1636*n*n)throw Error(JSON.stringify({n,p,U}));
+ if(BigInt(U)*BigInt(nbest)**2n>BigInt(Ubest)*BigInt(n)**2n){Ubest=U;nbest=n;pbest=p;}
+}
+if(Ubest!==1846879||nbest!==168||pbest!==1361)throw Error('prime-window maximum');
+
 ```
