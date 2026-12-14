@@ -29,3 +29,19 @@ for(let i=0;i<motifs.length;i++){
 }
 if(apex([2,3,5,7,11,13,23])!==3)throw Error('prime subsequence');
 console.log({pairs,trips,motifs:[...M],oneMotifFirstFailures:expected});
+
+const N=1000000, composite=new Uint8Array(N+1), primes=[];
+for(let n=2;n<=N;n++)if(!composite[n]){
+ primes.push(n);if(n*n<=N)for(let k=n*n;k<=N;k+=n)composite[k]=1;
+}
+const first={},count={};
+for(let i=1;i+3<primes.length;i++){
+ const q=primes.slice(i,i+4),m=q.slice(1).map((p,j)=>(p-q[j])/2).join("");
+ if(motifs.includes(m)){first[m]??=q;count[m]=(count[m]??0)+1;}
+}
+for(const [m,p,n] of [["215",277,232],["451",401,230],["154",1151,254],["512",181,244]]){
+ if(first[m]?.[0]!==p||count[m]!==n)throw Error([m,first[m],count[m]]);
+ let seq=primes.filter(q=>q<=first[m][3]);
+ while(seq.length>1){seq=D(seq);if(seq[0]!==1)throw Error("prime prefix "+m);}
+}
+console.log({first,count});
