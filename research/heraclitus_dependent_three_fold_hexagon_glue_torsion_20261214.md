@@ -38,4 +38,8 @@ Modulo 2 each entry of a degree-two M element is a multiple of d²; the relation
 ```
 (E/H)_2 ≅ Z/4 ⊕ Z/2 ⊕ Z/2.
 ```
+## Ordinary and divided Frobenius distinguish the dependent example
+
+In contrast to [Parmenides's ordinary carry vanishing for independent cubes](https://github.com/eliottcassidy2000/abstract-structures/blob/4f18045a987e35a758d504e2a0694c1a36db321e/abstract-concepts/gilbreath-growing-affine-rank-and-fold-cube-divided-carry.md), take the literal degree-one lift f=2(0,x,−y,0,0,0). With C=0, the original-variable square lift sends (x,y,z) to (x²+2xy,y²,z²). Thus the jump sum of ψ₂(f) is 2h: ordinary Frobenius sees a nonzero order-two class in the dependent degree-two quotient. For this chosen lift δ₂(f)=ψ₂(f)/2−f²/2 has jump sum h+2(−x²,y²,x²−y²), which differs from h by an element of 2K and has order four modulo 4K. This last statement evaluates a specified lift; it does not assert that the nonadditive divided operator descends to arbitrary quotient classes.
+
 This is a different integral signal from the independent square's single order-two class. It compares edgewise gluing with the specified generating algebra of all three pairwise comparisons of one triple. It is not the complete chamber algebra of a deeper absolute-difference circuit, does not predict which chart actual primes use, and does not construct an absolute shtuka.
