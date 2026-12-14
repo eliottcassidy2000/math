@@ -126,3 +126,17 @@ Now the full expected sum of the independently clipped weights is exactly
   lambda^(−k) [ V(X) + integral_0^infinity exp(−u) (V(X+u)−V(X)) du ].
 ```
 Using Euler's expanded simplex volume, the integral gives X^(k−1)/(k−1)! + O(X^(k−2) log² X): on u≤X/2 expand the main polynomial, bound the lower terms uniformly using the exponential u weight, and use the exponential tail for u>X/2. The volume constant is −C−A H_(k−1); the clipped tail adds exactly +1. For k=1 this recovers the single-Gamma sparse expansion, while k>1 now includes the full collision bookkeeping.
+
+## Which Gamma shapes can be recovered from the overlap?
+
+All sparse algebraic/logarithmic terms see only the **multiset** of shapes, and in fact recover that multiset. The radial volume is permutation invariant in the Gamma shapes; the preceding clipping estimate makes all order dependence exponentially small after rescaling by lambda^k, with X=k log lambda. Let Vhat(t) be the Laplace transform in X of V(X). Because the Gamma densities are at most one for these integer shapes (so g≥0), Tonelli and the ordinary Gamma integral give
+```
+ Vhat(t) = t^(−k−1) exp(−Ct−At log t) prod_i Gamma(1+a_i t).
+```
+For W(X)=integral_0^infinity exp(−u)V(X+u)du, its transform is (Vhat(t)−Vhat(1))/(1−t), with Vhat(1)=1. The rescaled exact overlap differs from W(X) by O(X^(k+1) exp(−X/k)); its transform thus differs by an analytic function at zero. The pole and log coefficients through order t^(−1) are unaffected. In their normalized log, the nontrivial Taylor data are
+```
+ −At log t −(C+gamma A)t + sum_(j=2)^k [(-1)^j zeta(j)/j] (sum_i a_i^j) t^j.
+```
+This follows by the convergent Taylor expansion of log Gamma at 1, or the Euler product for Gamma. The leading sparse exponent gives k; the displayed singular data determine A and the power sums through degree k. Newton identities then recover the polynomial with roots a_i, hence the multiset of shapes, including zero a_i. This reasoning can be used directly on the Laplace singularity without presuming a full inverse-asymptotic theorem. Conversely permutations of the same shapes have the same complete sparse asymptotic expansions because their W(X) is identical and the overlap errors are exponentially small.
+
+**The dense prefix read restores order.** Denote by d_j the coefficient of sqrt(lambda) for TV at the dense end of the first j-hop packet. By the independent first-chaos calculation, 2 pi(d_j²−d_(j−1)²)=I(R_j), where I(r)=integral f_r² and R_j=sum_(i≤j) r_i. The ratio I(r+1)/I(r)=(2r−1)/(2r) is strictly below one. Therefore the ordered prefix coefficients recover each R_j and each ordered hop size by subtraction. The sparse profile remembers the unordered shapes; the dense sequence of prefix reads restores the ordering instead of attempting to reconstruct it from a marginal histogram.
