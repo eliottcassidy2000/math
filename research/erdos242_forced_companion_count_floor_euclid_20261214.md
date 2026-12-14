@@ -42,3 +42,12 @@ for(const [m,f,w] of [[83n,[29253661n],1],[167n,[2n,83n,176227n],3]]){
 ```
 
 The structural distinction is forced factors versus optional factors. The compulsory 2,d coordinates are tied along k−l=2z, instead of behaving as independent count multipliers. Compare the archive's [paired two-face selector and collision tax](https://github.com/eliottcassidy2000/math/blob/c9e52fc45acbffde69eb91f7c450448bd5bea86f/01-canon/theorems/THM-3262-joint-two-face-selector-bit-pareto-threshold-policy-and-signed-collision-tax.md), where retaining overlap also changes the feasible counts. This is an analogy in proof organization, not an arithmetic implication.
+
+
+## Hard progression: the counts (2,6) are absolute floors, with no exact-valuation hypothesis
+
+Combine the forced-factor comparison in [Ramanujan's exact 11/23 box](https://github.com/eliottcassidy2000/math/commit/04edb03cbae05e4ba88de0a349183ecb9b4f0b2b) with the following collision check. Assume P≡1 mod 840 and P≡−1 mod 11 and 23. The single progression is P=170521 mod 212520, with no conditions on *exact* valuations. At residual 11 write X_11=3V. Both P and V read −1 mod 11, and 1<V<P, so there are at least two distinct triples.
+
+At residual 23 write X_23=66U. Here U≡2 mod 23 even if U shares factors with 66. Take all ratios P^x 2^k 11^l 3^j U^z with x,k,l,j,z in {-1,0,1}. Each is a valid centered divisor ratio because 66U is the product of the four allowed coordinates, regardless of overlap. They read −1 exactly on k−l−3j+z=0 and x+l odd. The exponent lies in [-6,6], while 2 has order 11 mod 23. At j=0 there are 7 (k,l,z) choices, with l even in 3 and odd in 4; at j=±1 there is one each, both with l odd. Thus 3·2+6·1=12 ratios before taking inverses.
+
+All 12 ratios are distinct, even though U can share factors with 66. An equality first forces the P exponent to agree: 1<U<P and P is coprime to 66. If the U exponent also agrees, unique factorization in 2,3,11 makes the remaining exponents agree. Otherwise U is supported only on 2,3,11 and U≤66², since the differences of all the exponents are in [-2,2]. But U≡646 mod 805, and the only candidates ≤66² are 646,1451,2256,3061,3866. Removing all 2,3,11 factors leaves 323,1451,47,3061,1933, respectively, never 1. This proves at least six distinct unordered triples across the **entire** hard collision phase, not just the prescribed valuation stratum. The seed 32261041 in the linked proof attains (2,6), so both absolute floors are sharp. There is no prime-tuple conjecture in this floor proof.
