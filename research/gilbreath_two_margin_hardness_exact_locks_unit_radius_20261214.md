@@ -26,6 +26,10 @@ This obstruction survives even replacing the one-margin network relaxation by th
 
 The mechanism connects [joint switch legality](https://github.com/eliottcassidy2000/abstract-structures/blob/main/concepts/joint-switch-legality/README.md) with the wheel: exact equality carries an identity, whereas the direction of a legal switch comes from positive consecutive half-gap lengths. The [earlier three-span wheel failure](https://github.com/eliottcassidy2000/math/blob/513bd873c57af2adf9e2b48f508d37f6a3b791db/research/gilbreath_three_landmark_spans_pairwise_wheel_compatibility_not_global_20261214.md) instead loses a common missed class; this reduction has one shared class throughout.
 
+## Exact-hit corollary at the same unit radius
+
+[Shannon's exact-hit reduction](https://github.com/eliottcassidy2000/math/blob/205af1fe34d0b997e5c9493e7c1d9c49d1ef7eea/research/gilbreath_one_exact_dense_margin_strong_hardness_20261214.md) packs the vertex and edge counts into one scalar at a fixed wheel chart. The same packing works on the unit-radius gadgets above, **without fixing the internal residue word**. Let m be the number of edges and B=m+1; if the target clique has more than m edges reject first. Replace each vertex-score block by B copies tied by exact conserved spans, and mark each copy and each edge gadget (+,−). Mark all implication gadgets with constant signs. Set the exact target to 2[B t+binom(t,2)]. Dividing by two and taking quotient and remainder by B gives exactly t selected vertices and binom(t,2) selected edges. Therefore a single exact hit is also strongly NP-complete in these unit-radius, wheel-five tapes with exact locks only. This does not contradict optimization of a single one-sided score or a bounded-width exact-margin decoder.
+
 ## Replay
 
 The local gadget enumeration, all 192 four-vertex graph/target cases (34,992 assignments), and the fractional four-cycle control are checked independently of any LP.
