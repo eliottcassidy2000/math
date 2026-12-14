@@ -10,7 +10,7 @@ A Type II decomposition means
 ```
 m/p = 1/x + 1/(p v) + 1/(p w),    1≤v≤w, p∤x .
 ```
-For any such decomposition with row v the [primitive ratio lemma](https://github.com/eliottcassidy2000/math/blob/e1501f012abd1b258115955d2acef891b35a8944/research/erdos_straus_sharp_universal_short_type_ii_pell_descent_20261214.md) implies that some positive coprime a,c satisfy ac|v and a+pc≡0 mod mv−1. Directly: since (mv−1)xw= pv w+xv and p∤x, the identity also gives ( (mv−1)w−v)x=pvw. For rows v<p, p∤v and p∤w is not needed; equivalently one may use the cited exact primitive-ratio necessity throughout this construction, where p>v.
+The [primitive ratio lemma](https://github.com/eliottcassidy2000/math/blob/e1501f012abd1b258115955d2acef891b35a8944/research/erdos_straus_sharp_universal_short_type_ii_pell_descent_20261214.md) says some positive coprime a,c satisfy ac|v and a+pc≡0 mod D=mv−1. Here is the necessity calculation. Write v=gV and w=gW with gcd(V,W)=1. The fraction identity gives x=p g V W/(D W−V), with positive denominator coprime to W. Since p∤x, write D W−V=pλ with λ a positive integer. Then λ divides gV. With h=gcd(V,λ), a=V/h and c=λ/h, one has c|g and a|V, so ac|v. Finally D W=h(a+pc) and gcd(h,D)=1 since h|v. Therefore D|a+pc.
 
 If p≡1 mod mv−1, then a+pc≡a+c. The elementary inequality a+c≤ac+1≤v+1<mv−1 is exact even at v=1. Thus the whole divisor fiber in that row is excluded, independently of how prime factors overlap. Put L_m(K)=lcm(mv−1:1≤v≤K) with L_m(0)=1. The residue +1 mod L_m(K) simultaneously blocks the first K rows.
 
