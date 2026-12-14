@@ -18,7 +18,7 @@ M(x,y,z) = [[y,x+z],[x−z,−y]]
 ```
 is nonzero nilpotent, so on the cone the frame expression on the right exists; replacing the frame scales λ by a square. This follows immediately by first pivoting on x+z≠0, and otherwise pivoting on z−x≠0. The mark is χ_p(λ). The signs of x,y can be reversed by swapping r,s or changing one sign, without changing λ. Reversing z changes the scalar to −λ (and takes the frame (r,s) to (s,−r)), so leaves its character unchanged precisely when −1 is a square. Hence the mark descends to the two square types at the chosen p. Swapping x,y sends
 ```
-(r,s,λ) ↦ (s−r,−r−s, λ/2).
+(r,s,λ) ↦ (s−r,r+s, λ/2).
 ```
 Indeed x=λ(r²−s²)/2, y=−λrs and z=λ(r²+s²)/2; substitution gives (y,x,z). Since χ_p(2)=−1 the swap flips the mark. For p≡3 (mod 8), where 2 is also nonsquare, the ordered *triple* still has this endpoint reversal, but negating z changes the mark. Thus it does not descend to the square-type pair: an unmarked witness is missing a sign bit.
 
