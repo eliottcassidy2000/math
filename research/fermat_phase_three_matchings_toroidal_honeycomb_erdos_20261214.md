@@ -22,7 +22,7 @@ The shortest noncontractible cycle has **14 edges**. Two honeycomb edges between
 
 ## Full reconfiguration graph at the mixed ceiling
 
-On physical nonconstant slots, join two whenever they can be omitted together at the mixed endpoint. The complete graph on its nonisolated support is **576 isolated edges and 64 four-vertex paths**. For example, one path is (875\!\sim126837\!\sim21501\!\sim51334). The light matching occupies 64 of the isolated edges. Making one legal replacement in a maximum omission bank is the line graph of this support graph because one of the two omitted nonconstant slots must be retained. Thus there are **576 isolated banks and 64 three-bank paths**, and no legal single-replacement cycles in the mixed model. This contrasts with the two-replacement 64-cycle of the six-omission large-only model.
+On physical nonconstant slots, join two whenever they can be omitted together at the mixed endpoint. The complete graph on its nonisolated support is **576 isolated edges and 64 four-vertex paths**. For example, one path is (875\!\sim126837\!\sim51334\!\sim21501). The light matching occupies 64 of the isolated edges. Making one legal replacement in a maximum omission bank is the line graph of this support graph because one of the two omitted nonconstant slots must be retained. Thus there are **576 isolated banks and 64 three-bank paths**, and no legal single-replacement cycles in the mixed model. This contrasts with the two-replacement 64-cycle of the six-omission large-only model.
 
 ## Replay
 
