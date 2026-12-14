@@ -1,0 +1,28 @@
+# Overlapping low-toll Gilbreath packets retain a quadratic fresh-rank saving
+
+This strengthens the [multi-packet sieve with shared endpoints](https://github.com/eliottcassidy2000/math/commit/d7df149db0efebc30204716dacf0d01176b79037). Re-use the actual ordered gaps in the overlap; do not pay to describe each whole packet and then merely subtract the repeated prime constraints.
+
+Fix a seed half-gap \(G\ge3\), a total sibling bill at most \(G-2\), and a number \(m\) of marked routes. Write \(L=\log X,\ \ell=\log L,\ d=\lfloor\ell/\log2\rfloor\). Each route has \(d\) steps, so its support is a packet of \(d+2\) consecutive primes. Require the origin primes in \([X,2X]\) with physical diameter at most \(W=\exp(\gamma\ell^2)\) for fixed \(\gamma>0\). Join two packets if they share a prime; suppose there are \(c\) components. Within each component take an ordering starting at one packet such that each later packet meets the previous union. Let \(k_j\) be the number of new prime ranks attached by each nonfirst packet. For given \(k_j\), the number of configurations is at most
+\[
+{X\over L}\exp\left(
+-\frac{c\ell^2}{2\log2}
+-\frac{\log2}{2}\sum_j k_j^2+(c-1)\log W
++O_{G,m,\gamma}(\ell\log\ell)\right).
+\]
+A bound depending only on the union size \(u\), when \(m>c\), follows by replacing \(\sum_j k_j^2\) with \((u-c(d+2))^2/(m-c)\). Summing over profiles or orderings changes only the error. The original disjoint exponent is recovered for \(c=m\); connected overlaps never erase the saving of the root packet. For two packets shifted by \(k=(\delta+o(1))d\) prime ranks, \(0\le\delta\le1\), the loss-free placement bound saves \((1+\delta^2)/(2\log2)\) times \(\ell^2\) in the exponent. In contrast, describing both fully and merely removing the duplicate prime constraints gives \(2\delta/(2\log2)\). This is an upper bound, not a joint asymptotic or a wall proof.
+
+## Proof
+
+A packet is an interval on the index tape of the odd primes. The union of any connected family is an interval with no missing interior rank. Fix a spanning forest of the overlap graph and for each edge fix one pair of shared-prime slots; this specifies the relative starts in **prime ranks**. The number of such records for fixed \(m\) is \(d^{O_m(1)}\). A tree order gives the required connected prefixes in each component. For an actual configuration every common rank has the same prime and the same gap when both endpoints of that gap are present. If inconsistent requirements appear, simply discard the description.
+
+Choose the route directions and toll lists for every packet, at total cost \((2^d\binom{G-2+d}{d})^m\). As in the [one-packet theorem](https://github.com/eliottcassidy2000/math/commit/1aa1cf3baa0f7b34641500104d3e4b48deb97f5b), knowing the skipped sibling height at step \(t\) leaves at most \(2^{t-1}\) choices for its one newly exposed endpoint gap, given the already exposed gaps of that route. The first packet of a component uses the full bound \(2^{d(d-1)/2}\). For each later packet, the gaps in the previous union are already given. The seed gap is fixed at \(G\), whether new or old. Among the other steps, only exposures outside the known gaps actually need inverse choices. The enlarged union is an interval, and the new packet shares a prime with it, so the increase in its number of gaps equals the increase in distinct prime ranks, namely \(k_j\). Thus at most \(k_j\) steps pay a nontrivial inverse cost. The sum of their exponents is at most \(k_j d-\binom{k_j}{2}\), by bounding with the largest \(k_j\) step exponents (if \(k_j=d+1\), the actual \(d\)-step sum is smaller). This bound allows any interleaving of shared and fresh exposures and any number of turns.
+
+The complete component templates now determine the physical distances within each component, because all adjacent gaps in that component have been specified. The \(c-1\) displacements between different components cost at most \((O(W))^{c-1}\). Each original packet has span \(O_G((d+1)d!)\), so the entire union has log span \(O_{m,G,\gamma}(\ell^2)\), and its left end lies in \([X/2,3X]\). Sieve the \(u=c(d+2)+\sum_j k_j\) distinct offsets together, using the uniform large-sieve estimate in the one-packet theorem. The log translation count is at most \(\log X-u\ell+O_{m,G,\gamma}(\ell\log\ell)\). Since \(d\log2\le\ell\), the terms \(k_jd\log2\) never exceed the associated charge \(k_j\ell\), and leave a subtraction of \(\tfrac12\log2\sum k_j^2\) up to \(O_m(\ell)\). Subtracting the root sieve charges from the root branching exponents gives the claimed coefficient. This count drops consecutiveness only after the full connected components and their displacements are fixed.
+
+## Transfer routes
+
+- [Signed 55/34 Zeckendorf seam](../05-knowledge/results/kaczynski_zeckendorf_fibonacci_correlation_lucas_seams_20261212.md): keep the older block fixed when adjoining the second, rather than treating two copies of a common seam as independent.
+- [Pair bits and pants seams](../05-knowledge/results/plane_cycles_pants_and_six_seven_20261011b.md): record the gluing map as well as the loop invariant; here equal prime slots determine displacement, but not the height of an unpaid fold.
+- [Tate's integral norm legs](../05-knowledge/results/tate_norm_digit_integral_transfer_20261209.md): prime-lattice multiplicity and a rational norm calculation need not count the same thing; here distinguish fresh exposures, shared labels, and the final prime constraints.
+
+For the wall, the bound is useful only if a wall signature forces several witnesses with genuinely new ranks, or if it can be combined with a uniform dyadic mismatch obstruction. It makes no such assertion by itself.
