@@ -64,3 +64,11 @@ if(checks!==9249)throw Error("census");
 - [Residue-tree precision](https://github.com/eliottcassidy2000/abstract-structures/blob/37b38214ca1bac6848bee1f466b3f479ac6547c9/concepts/residue-tree-precision/README.md): the address and its carry record are separate. Here the endpoint decoder handles multiplicities and the finite prefix state handles the ordering of real cycle addresses.
 
 This is an explicit finite-field bank representation conditioned on a choice of normal basis, not a compact list of all field elements or an arithmetic descent construction.
+
+## The degree-2310 example has an even simpler explicit selector
+
+For the endpoint backtracker's target 10^100+7 in F_(2^2310), no rank computation is needed. For the one cycle of each selected short length d in {2,6,66,231,462}, use the rotation class of the periodic block 0^(d−1)1, repeated to fill 2310 normal-basis coordinates. Their total mass is 767. Put C=(10^100−760)/2310, the remaining full-length cycle count. For every integer 0≤j<C choose the rotation class of the 2310-bit word
+
+    0^1975 · 1 · binary_333(j) · 1.
+
+This block has exactly 2310 symbols. Its circular zero run of length 1975 is unique and longer than anything in the payload, so the address is primitive and already the minimum rotation. Different payloads cannot give the same cycle. Thus these formulas specify actual field points, with no rank computation, in any chosen normal basis. The general rank method is still needed for arbitrary densities, where no fixed long anchor fits enough distinct cycles.
