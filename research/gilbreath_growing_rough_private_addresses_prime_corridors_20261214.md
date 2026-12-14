@@ -48,3 +48,12 @@ for(const [X,H,B] of [[100000,13,3],[500000,31,4],[2500000,61,5]]){
  console.log({X,H,B,V,total,rough,corridor});
 }
 ```
+
+
+## Power reach and a logarithmic corridor in both directions
+
+The same proof improves the [power-radius construction with a square-root-log corridor](https://github.com/eliottcassidy2000/math/blob/20d8e6192fe7b01e88a93d84f3bfcdeda168280d/research/gilbreath_power_radius_factor_bank_sieve_obstruction_20261214.md). There exist constants δ=δ(k)>0 and τ=τ(k)>0 such that, for every large X and **every** admissible deterministic k-mask A⊂[1,τ log X], there are ≫_k X/(log X)^(k+1) launch primes P∈(X,2X] with no other prime in [P−2τ log X,P+2τ log X] and all named labels coprime to the primes ≤X^δ.
+
+Choose H=X^δ with δ<1/30 small enough that the lower fundamental lemma gives at least half the prime mass times V_A(H). Use exactly the same upper sieve for −τ log X≤j≤τ log X, j≠0. The products in the j∉A bound average O_k(1) over the signed window too, by using absolute distances and the interval [1,2τ log X]. For j∈A, j is now smaller than H, so there are **no** exceptional primes above H. Consequently the sum of all the unwanted near-prime events is at most O_k(τ+δ) times the prime mass times V_A(H), plus a negligible uniform remainder. The constants for the upper sieve depend on the fixed choice Z=X^(1/30) and k, not on δ or τ. Choose δ and τ so this sum is less than a quarter of the prime mass times V_A(H). The retained count follows from the uniform lower bound on V_A(H). Unlike the subpower statement, this is only a lower bound, not a full asymptotic when δ is fixed.
+
+This forces a polynomial physical lookback barrier and two logarithmic prime gaps at the same center. It still does not cover a mask selected by an unbounded fold or counted in prime-launch ranks.
