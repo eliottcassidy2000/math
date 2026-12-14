@@ -80,3 +80,23 @@ for(let k=0;k<targets.length;k++){
 }
 
 ```
+
+
+## The same polynomial measures an exponential Hamiltonian-path gap
+
+Let F_A(z) denote the reciprocal characteristic polynomial after adding the newcomer to the transitive core A, and H_A the full Hamiltonian-path count. Then
+    H_A = 1 + F_A(-1) - F_A(1).
+Here is a direct proof that keeps the integer path interpretation. Put
+    N_10 = number of consecutive (1,0) pairs in x,
+    S = sum_{j<i} x_j (1-x_i) 2^(i-j-1).
+All directed cycles contain the newcomer. A cycle is determined by its first old site j, last old site i, and a subset of the intermediate sites in increasing order. Thus 1−F_A(1)=S, and F_A(-1) counts just 1+N_10 in the signed expansion: explicitly F_A(z)=1−z³ sum_{j<i} x_j(1−x_i)(1+z)^(i−j−1).
+
+For a spanning path with the newcomer internal, call i the last old vertex before it and j the first after it. If i>j the same 2^(i−j−1) choices appear, now as arbitrary side assignments of the internal interval. If i<j the only possibility is j=i+1, a consecutive (0,1) pair. Paths with the newcomer at either end contribute x_0+1−x_(n−1). The (0,1) count minus N_10 is x_(n−1)−x_0, hence H_A=1+N_10+S, as asserted.
+
+Using the spectral difference gives the bridged evaluation:
+    H_A - H_(A^T) = P(0) - P(2).
+If P is nonzero this cannot vanish: remove the constant coefficient and use dominance of the highest power of 2 over the sum of all smaller positive powers. This proves exact agreement of the path count iff the word is palindromic, for this converse-pair model, even though low-degree spectral coefficients may agree for a long time.
+
+The degree-nine contact at n=31 above gives **701434217 and 385194691** spanning paths, difference 316239526 (hence spectral agreement through degree eight can miss over 316 million paths). The Prouhet family gives unbounded delay and exponential gap in one and the same family. For odd k and n=2^k, P(0)=1 and P(2)=−product_{j<k}(2^(2^j)−1), so
+    |H_A − H_(A^T)| = 1 + 2^(n-1) product_{j<k}(1−2^(-2^j)).
+The product tends to a strictly positive constant, while the first spectrum difference remains at degree k+2. The counts are ordinary integers for actual tournaments; this does not establish anything about which of them have a Collatz descent.
