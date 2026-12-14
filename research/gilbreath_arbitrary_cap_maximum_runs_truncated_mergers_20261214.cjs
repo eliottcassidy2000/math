@@ -9,7 +9,7 @@ for(const M of [2,3,4,5]){
   for(let t=0;t<n;t++){
    row.forEach((h,x)=>{
     const anc=a.slice(x,x+t+1);let q=0;if(anc.every(y=>y===0||y===M)){for(let j=0;j<=t;j++)if((j&t)===j)q^=anc[j]/M;}
-    if((h===M)!==!!q)throw Error("maximum support");
+    if((h===M)!==!!q)throw Error("maximum support"); const m=anc.filter(v=>v>0&&v<M); if(m.length&&h>M-Math.min(...m.map(v=>Math.min(v,M-v))))throw Error("high band");
     if(h===M){hits.push({x,t});for(let c=x;c<x+t;c++)first[c]=Math.min(first[c],t);}
    });
    row=row.slice(1).map((v,i)=>Math.abs(v-row[i]));
