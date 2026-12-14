@@ -4,7 +4,7 @@
 
 ## A general binary equality criterion
 
-Let M be a full row rank k binary matrix, with b the observed right-hand side. The minimum weight of an output y with My=b is ≤k. Pick any column basis and express the coordinates of b in it. If b has fewer than k nonzero coordinates, that basis immediately gives a shorter witness. Otherwise b is all ones in basis coordinates. If any column has basis-coordinate weight j≥2, take this column together with the k−j basis columns it misses. This is a witness using k−j+1<k outputs. Conversely, if in those coordinates every column is zero or a basis vector and b is all ones, outputs split into k disjoint nonempty odd-parity blocks and an unconstrained set; at least one unit in each block is necessary and sufficient. Thus equality holds exactly in this split case. The result applies to an adaptive transcript too: after responses are fixed, compatible inputs obey its fixed queried equations.
+Let M be a full row rank k binary matrix, with b the observed right-hand side. The minimum weight of an output y with My=b is ≤k. Pick any column basis and express the coordinates of b in it. If b has fewer than k nonzero coordinates, that basis immediately gives a shorter witness. Otherwise b is all ones in basis coordinates. If any column has basis-coordinate weight j≥2, take this column together with the k−j basis columns it misses. This is a witness using k−j+1<k outputs. Conversely, if in those coordinates every column is zero or a basis vector and b is all ones, outputs split into k disjoint nonempty odd-parity blocks and an unconstrained set; at least one unit in each block is necessary and sufficient. Thus equality holds exactly in this split case. [Euler independently obtained the saturation criterion](https://github.com/eliottcassidy2000/abstract-structures/blob/5372290cd58f5d83dee261d682bf473db34e1a1d/cards/marked-ray-escape/pascal-raw-read-saturation-meet-closure.md), and [Hadamard independently verified the ensuing odd buckets](https://github.com/eliottcassidy2000/math/blob/05b7b6b1b66a4b1ff7fdd3641fbe41b07d515261/research/gilbreath_pascal_information_equality_meet_closed_buckets_20261214.md). The completion spectrum, extension test and erasure profile below use that same split. The result applies to an adaptive transcript too: after responses are fixed, compatible inputs obey its fixed queried equations.
 
 ## Specialize to a submask-zeta read
 
@@ -27,6 +27,12 @@ The published query set at 84,047 is intersection-closed and its lane observatio
 * Keeping the 35 lanes and adding one cannot give a saturated 36-lane certificate: 511 is already selected and the new address would toggle its required parity. Exhausting the 113,526 pairs of unused addresses found no saturated 37-lane superset either. This is a local extension obstruction, not a global upper bound on achievable quotas and not [Heraclitus's different read-exchange obstruction](https://github.com/eliottcassidy2000/math/blob/5014a0294e53bbd75152d01345384259578b660a/research/heraclitus_gilbreath_pascal_38_lane_exchange_rigidity_20261214.md).
 
 The proof does not depend on the square-derivative or local eight-cell layout. For that original layout the replay uses T=208, not the stray T=7 in its initial prose, as Heraclitus noted. This is an exact parity certificate for one real prefix, not an all-depth Gilbreath proof.
+
+## The exact damage from unread or faulty lanes
+
+Let Z_R be the restricted submask zeta matrix and μ_R=Z_R^(-1) over F₂. Block parities are μ_R b. Erasing queried lane r allows either its observed bit or its flip. The two possible block-parity vectors are therefore 1 and 1+μ_R e_r. Every parity vector of the disjoint nonempty blocks has minimum output weight equal to its number of odd blocks. The exact loss in the certificate floor is **wt(μ_R e_r)**. Flipping a raw bit in lane r has that same effect. For multiple erased lanes the loss is the maximum weight in the span of their inverse columns.
+
+At prime 84,047 the single-erasure profile is (loss: number of lanes) **1:1, 2:11, 4:14, 6:1, 8:5, 14:1, 16:2**. One unread bit in either address 40 or 248 drops the exact floor from 35 to **19**. Erasing top address 511 only drops it to 34. These are free-input guarantees, not statements about how actual primes react to altered data.
 
 ## Historical transfers and replay
 
@@ -88,5 +94,18 @@ function pass(R){
 for(let x=0;x<L;x++)if(!K.has(x))for(let y=x+1;y<L;y++)if(!K.has(y)){tests++;if(pass(Q.concat(x,y)))pairs++;}
 if(tests!==113526||pairs!==0)throw Error("pair admission census");
 console.log(JSON.stringify({cases,saturated,freq,minimum:m.toString(),tests}));
+
+const R=Q.slice().sort((a,b)=>a-b);
+const histogram={},worst=[];let top=-1;
+for(const erase of R){
+ const C=new Map;
+ for(const r of R)C.set(r,R.filter(t=>t<r&&sub(t,r)).reduce((a,s)=>a^C.get(s),+(r===erase)));
+ const loss=[...C.values()].reduce((a,b)=>a+b,0);
+ histogram[loss]=(histogram[loss]??0)+1;
+ if(loss>top){top=loss;worst.length=0;}
+ if(loss===top)worst.push(erase);
+}
+if(Object.values(histogram).reduce((a,b)=>a+b,0)!==35)throw Error("erasure census");
+console.log(JSON.stringify({histogram,top,worst}));
 
 ```
