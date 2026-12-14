@@ -1,0 +1,17 @@
+# Exact density of prime perfect Schur packings
+
+The [cubic-character iff](https://github.com/eliottcassidy2000/math/commit/777a1f60392765e4b286b10ac75aeb3865d2b724), independently obtained by [Erdős](https://github.com/eliottcassidy2000/math/commit/7495657d60df768162344eba9afed57157344ebf), makes the relevant set precisely the primes p with ord_p(2) odd, p≡1 mod 3 and 2 cubic modulo p. Its relative natural density in the primes is **7/144**. The subset where the order is also prime to three (Euler’s primitive-root packets) has density **7/192**, so the genuinely additional case has density **7/576**. This uses the same fixed-valuation Chebotarev calculation as [Kaczynski’s p≡7 mod 8 route](https://github.com/eliottcassidy2000/math/commit/3da4ea61f3bbbca02a4cd97811fa1b1b9fa2d7b7), now including all dyadic valuations.
+
+Write a=v₂(p−1). At a=1 the odd-order condition is exactly p≡7 mod 8 (2 is a square). At a=2 it is impossible: p≡5 mod 8 implies 2 nonsquare. At a≥3 the condition is that 2 be a 2^a-th power modulo p.
+
+### Count imposed radical powers at fixed 2-adic and 3-adic valuations
+
+Use F=Q(ζ_(2^(a+1)·3^c)) for a≥3, or F=Q(ζ_(8·3^c)) for a=1. At a≥3, F contains sqrt(2), and adjoining the positive 2^a-th root of 2 has degree exactly 2^(a−1). Indeed the Galois group over F is a subgroup of μ_(2^a), fixes sqrt(2), and if its size were smaller then the real fourth root of 2 would be in F. Its nonnormal quartic field cannot lie in an abelian extension. Similarly the positive 3^r-th root gives degree 3^r when c≥r: a smaller group would put the real cube root of 2 in F. The two radical extensions have coprime degrees and are linearly disjoint over F.
+
+Whenever the imposed cyclotomic residue fixes the relevant roots of unity, exactly one lift fixes the corresponding radical among all lifts for that radical. For the dyadic radical at a≥3, the residue on the base is 1+2^a modulo 2^(a+1); it also fixes sqrt(2), so the allowed lifts have even radical exponent and the identity exponent occurs. Fixed-root conditions are invariant under conjugacy because all roots differ by roots of unity already fixed by this residue. Thus [Chebotarev](https://math.mit.edu/classes/18.785/2021fa/LectureNotes28.pdf) counts eligible pairs by the stated base residue counts divided by the total degree.
+
+For the full Schur set, take c=r=1 and residue 1 mod 3. The a=1 density is 1/(8·3)=1/24. At a≥3 the contribution is 1/(2^(a+1)·2^(a−1)·3)=1/(3·4^a). Their sum is 1/24+1/144=7/144.
+
+To require order prime to three as well, put b=v₃(p−1)≥1, set c=b+1 and r=b. There are two cyclotomic residue choices modulo 3^(b+1) that fix ζ_(3^b) and attain exact valuation b. For a=1 the resulting density is 1/(4·9^b). For a≥3 it is 2/(4^a·9^b). Summation gives 1/32+1/192=7/192. Subtract to get 7/576. The use of infinite sums is justified by fixed progression upper bounds: discarding a≥A, b≥B costs upper density at most 1/φ(2^A)+1/φ(3^B), by prime distribution in those two fixed progressions; take A,B to infinity only after the prime limit.
+
+Check: the a≥3 dyadic contributions for the full and the prime-to-three cases are 1/144 and 1/192 respectively. The p≡7 mod 8 contribution in the added case is 1/96, larger than the earlier exact-density 1/108 subclass with the extra requirement of not being a ninth power. These are densities among primes, not integer densities or GRH-dependent assertions.
