@@ -127,3 +127,9 @@ for(let B=0;B<65536;B++){
 return{tested,nodes,sizes,good,bad};}
 const z=solve(33); console.log(z);
 ```
+
+## Consequence for the ambient tensor screen
+
+At 35 or 36 edges, every triangle has at least two double-page edges. For 36 this is immediate. For 35 use the completion result: a single edge deletion can remove pages from at most one edge of any surviving triangle. Indeed the deleted edge has two old pages, whose third vertices lie in the same fiber. If two affected edges come from the same removed triangle they determine that triangle, not a surviving one; if they come from distinct removed triangles, they involve both of those third vertices and cannot lie together in a tripartite triangle.
+
+At 34 the threshold drops to one double-page edge in some triangle. In the crown, take an A-vertex whose missing label is 0, and delete its edges to B-label 3 and C-label 3. Neither deleted edge was on a triangle with the other: B-label 3 and C-label 3 are nonadjacent. Their lost pages also reduce disjoint sets of retained edges, so no zero-page edge is created. The two surviving triangles at that A-vertex whose B,C labels are 1,2 in either order have two single-page edges incident to A and one doubled edge in B–C. Thus three copies of this local mask already permit a triangle after the cap-two ambient screen: choose the unique doubled side on a different projected edge in each copy. This is a surviving triangle, not an edge-density improvement after screening away every zero-page edge.
