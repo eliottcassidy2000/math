@@ -72,3 +72,15 @@ for(const [M,count,p] of [[64,966,7607],[128,2111,18439],
 For a fair independent bit tape only, the M-long blocks of each fixed phase are disjoint, and each fixed transformed coordinate is fair by invertibility. After at least t blocks per phase the coverage failure probability is at most M(M−1)2^(−t), without assuming independence between phases. This makes M log M a model scale, not a prime estimate. A genuine phase-uniform bound on the first witnessing block for each (phase,mask), or a lower bound on the number of witnessed masks rather than full coverage, would turn this static certificate into a rate. Normal contiguous word statistics do not supply such a bound; see [Hadamard's slow balanced tapes](https://github.com/eliottcassidy2000/math/blob/4f2cdfa9299ce8d22d370ca4c7d646ec3e521556/research/gilbreath_normal_residue_tapes_arbitrarily_slow_dyadic_radius_20261214.md).
 
 Related restriction argument: [terminal Lucas low-bit antichain on main](https://github.com/eliottcassidy2000/math/blob/main/research/gilbreath_terminal_lucas_antichain_permanent_budget_20261214.md). [Hardy's multiscale prime panels](https://github.com/eliottcassidy2000/math/blob/fbc78f9445071f977262174154d8f7fdccb0c4fc/research/hardy_gilbreath_reverse_pascal_mass_multiscale_prime_panels_logstar_20261214.md) give an asymptotic rate by a different mechanism. The fixed floor here is intended to complement, not replace, that analytic step.
+
+## Follow-up: full variation certifies a tail past the block width
+
+[The permanent-tail panel extension](https://github.com/eliottcassidy2000/abstract-structures/blob/7b6c74dc0783a2319fd91543477b2ba1e3e644df/abstract-concepts/gilbreath-reverse-pascal-permanent-tail-budget-from-finite-prime-panels.md) observes that if a local coefficient at s takes **both** values across blocks in each phase, c_s itself cancels when comparing the blocks. Thus some c_(Mh+s)=1 with h≥1. This is independent for every s, *including s=0*. Appending the following fork of the same replay verifies all classes under this stronger requirement:
+
+| M | Labels | Last prime |
+|---:|---:|---:|
+| 4,096 | 135,600 | 1,807,577 |
+| 8,192 | 226,057 | 3,138,383 |
+| 16,384 | 499,111 | 7,354,891 |
+
+In particular the original largest prefix already proves **16,384** paid drivers at orders **at least 16,384**, contributing a permanent mass of **32,768** after all smaller orders are discarded. For a programmatic check, take `threshold` directly above, replace `all=limit^1n` by `all=limit`, add a second array `zeros=Array(M).fill(0n)`, and require both arrays to have reached `all` in both completion tests. After `seen[r]|=y`, also use `zeros[r]|=y^all`. The resulting thresholds are the displayed values. Credit for the comparison step goes to the panel extension; this replay increases its fixed cutoff and verifies that the largest original prefix required no additional labels. The cutoff is fixed, not proportional to the later depth.
