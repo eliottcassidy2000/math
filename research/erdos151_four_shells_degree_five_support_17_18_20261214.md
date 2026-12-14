@@ -1,4 +1,4 @@
-# Exact support ceilings at widths 17 through 21
+# Exact support ceilings at widths 17 through 24
 
 **Finite results.** The largest triangle-free, K₂,₃-free graph on 17 vertices has 41 edges. The degree-five obstruction at 42 compresses to four root-label charts, independently of [the 126-chart proof](https://github.com/eliottcassidy2000/math/blob/61fc086696dfed5da1e104a366c59843c2cf2163/research/erdos151_exact_support_width_17_20261214.md). At 18 vertices, **44 edges are attainable at maximum degree five**, and 45 is impossible at that maximum degree. The addendum below closes the maximum-degree-six case as well, proving the exact 18-site ceiling of 44.
 
@@ -262,3 +262,45 @@ for(let i=0;i<A.length;i++){
 }
 ```
 Thus the exact values on widths 17–21 are 41, 44, 47, 52, 56. The key recurrence is deletion to certify a minimum degree, the two-hop label bound to control the maximum degree, then either a contradiction or a small set of root-shell types. These remain support-chart ceilings rather than a host theorem for marked #151.
+
+
+## Widths 22 through 24: extend twice, then use a dihedral chart
+
+The exact next three values are **61, 66, 72**.
+
+* To rule out 62 edges at width 22, reduce to exactly 62 by deleting edges. Deleting any vertex then leaves at most 56 edges, so δ≥6. The root inequality forces Δ≤6, making the graph six-regular and giving 66 edges, a contradiction. The analogous width-23 argument excludes 67: the width-22 ceiling gives δ≥6, the root inequality forces Δ≤6, and six-regularity would give 69 edges.
+* For the witnesses, extend the 56-edge chart first at the five parents {0,10,16,18,20}, then at {3,5,6,12,20}, without joining the two new sites. The resulting 61- and 66-edge graphs pass the same direct codegree replay.
+* At width 24, 73 edges would force δ≥7 by vertex deletion and the 66-edge ceiling, contradicting Δ(δ+1)≤46. A 72-edge graph has a short construction on two copies of Z/12: put antipodal edges inside each copy, and join the first-copy site i to the second-copy site j exactly when j−i is in R={0,1,2,4,9}. It is the Cayley graph on the dihedral group of order 24 with the half-turn and the five reflections labeled by R.
+
+Here is the construction check without a search. R has no two residues six apart, and its ordered nonzero differences have multiplicity two except at 6, where the multiplicity is zero. Thus an antipodal pair has no common neighbor, any other same-copy pair has exactly two, and a cross pair has common neighbors precisely when its offset lies six away from R. In the latter case it has two, is not adjacent, and the two possible common neighbors are its respective antipodes. Every site has degree six. This also explains the deficit graph: the zero-codegree nonedges form six disjoint squares, and there are no codegree-one nonedges. In particular this 24-site witness has diameter three, not two. It lies outside the diameter-two census in [Devillers et al., Triangle-Free Graphs with Diameter 2](https://arxiv.org/abs/2406.00246) despite sharing its local codegree restriction.
+
+```js
+const A=[62,18305,30721,100481,1216769,401921,615424,667658,337938,1671202,38978,1574156,263316,33252,1441862,9752,131912,82096,545056,264896,18960];
+function extend(A,P){
+ const n=A.length;
+ A.push(P.reduce((x,i)=>x|1<<i,0));
+ for(const i of P)A[i]|=1<<n;
+}
+function verify(A,m){
+ const pc=x=>x.toString(2).replaceAll("0","").length;
+ if(A.reduce((s,a)=>s+pc(a),0)!==2*m)throw Error("edges");
+ for(let i=0;i<A.length;i++){
+  if(A[i]>>i&1)throw Error("loop");
+  for(let j=i+1;j<A.length;j++){
+   const x=A[i]>>j&1,y=A[j]>>i&1,c=pc(A[i]&A[j]);
+   if(x!==y||c>2||x&&c)throw Error("pair");
+  }
+ }
+}
+extend(A,[0,10,16,18,20]);verify(A,61);
+extend(A,[3,5,6,12,20]);verify(A,66);
+const D=new Array(24).fill(0),R=[0,1,2,4,9];
+function add(i,j){D[i]|=1<<j;D[j]|=1<<i;}
+for(let i=0;i<12;i++){
+ add(i,(i+6)%12);add(i+12,(i+6)%12+12);
+ for(const a of R)add(i,12+(i+a)%12);
+}
+verify(D,72);
+```
+
+Thus widths 17 through 24 have exact ceilings 41, 44, 47, 52, 56, 61, 66, 72. At width 25 the same deletion/degree argument excludes 78 (it would force six-regularity and therefore 75 edges), while the displayed 24-site graph permits an extra two-contact site along any one of its deficit edges. This alone gives 74–77 there, not an exact ceiling. As throughout, none of these claims concerns the realization of optimal support charts inside a marked #151 host.
