@@ -28,3 +28,20 @@ Clamp every multiplicity to L. As one scans the chosen mark sequence, take the s
 Take Phi=1+z+z^2 and P=Phi^3. In the [clean proof](https://github.com/eliottcassidy2000/math/commit/08d2e491bcc57f3a86841ab5cc11308f26a85010), every compact two- or three-contact witness contains a consecutive triple of raw ones, and f=Phi gives exactly such a triple with three contacts. For completeness: a three-term contact polynomial, after stripping its monomial shift, has its two positive exponents divisible by four, since evaluating it and its derivative at a primitive cube root forces both even and the square root repeats that argument. Its quotient by Phi^3 is then Phi times a polynomial in z^4. The two-contact inverse motif Phi(1+z^4) likewise consists of consecutive triples. Thus requiring total mark at least L on every consecutive triple is both necessary and sufficient, giving rho_(3,L)=L/3 exactly. A period-three mark pattern (L,0,0) attains the bound. In this stencil the exact noisy fixed and adaptive three-contact densities are respectively (2s+e+1)/6 and (s+1)/6.
 
 The difference from the two-contact motif calculation is visible already in the clean case rho_(2,1)=1/5 versus rho_(3,1)=1/3. The protected payloads spend the sharper of these two budgets without assuming any arithmetic origin for the contacts.
+
+## A non-tiling stencil with an exact one-erasure cost
+
+The parallel [low-contact noisy multicover](https://github.com/eliottcassidy2000/abstract-structures/commit/e4f71ae1998fafbf5f3071807e8725d9df033f37) also gives this general reduction. For a genuinely non-tiling inverse, take P=1+z+z^2+z^4, T=7 and B=1+z+z^3. At b=2 the following values are exact:
+```
+rho_(2,1)=2/5,   rho_(2,2)=3/4,   rho_(2,3)=1.
+```
+The first is the [known gap argument](https://github.com/eliottcassidy2000/math/commit/c54a7599). The third follows from summing constraints over all shifts and from putting one mark everywhere. For two-touch coverage the period 0111 attains 3/4, and the finite potential below proves the lower bound on every cycle. Store the last three marks (a,b,c) in base three. Appending w is legal iff a+b+w>=2. Its adjusted edge cost is 4w-3. Adding the potential difference at the two states makes every adjusted edge cost nonnegative, so summing around a cycle proves the claimed mean.
+```js
+const h=[-9,-7,-4,-5,-3,-2,-3,0,0,-8,-4,0,-5,-2,0,-3,-1,0,-6,-2,0,-4,0,0,-3,0,0];
+for(let i=0;i<27;i++)for(let w=0;w<3;w++){
+  if(Math.floor(i/9)+Math.floor(i/3)%3+w<2)continue;
+  const j=(i%9)*3+w;
+  if(4*w-3+h[i]-h[j]<0)throw Error([i,w,j]);
+}
+```
+Hence for fixed recovery of one contact, one visible erasure and no lies costs **3n/8+O(1)**, while one lie and no erasures costs **n/2+O(1)**. Repeating the clean bank would cost 2n/5 or 3n/5 respectively. Adaptive detection with one lie costs 3n/8+O(1) at the same stencil and two-contact detection budget; this is different from adaptive single-contact recovery. More generally rho_(2,L)=L/3 for this motif if and only if 3 divides L. Equality forces every translate on an optimal period to have total exactly L, so the centered periodic sequence obeys the homogeneous recurrence with characteristic values among roots of 1+z+z^3 on the unit circle. There are none: three unit summands summing to zero would force z and z^3 to be the two primitive cube roots, but z being such a root would make z^3=1. The only periodic equality pattern is consequently the constant L/3.
