@@ -6,7 +6,7 @@ Let b be the largest number of singleton children of a transitive node of the ol
 
 **Exact adaptive result.** With one wrong report and up to e erased reports, the worst number of newcomers needed is **r+2+e**. With erasures only it is **r+e**. On the empty K4 deck, this is four adaptive newcomers for one wrong report, versus five fixed newcomers.
 
-**Exact fixed result.** With s wrong and e erased reports, put D=2s+e+1. The number is the least k≥D admitting b binary words of length k at mutual Hamming distance D (ignore the code condition if b≤1). In particular for b=2^r and one wrong report, it is the least k satisfying 2^(k−r)≥k+1, attained by shortening a Hamming code. The adaptive budget r+2 has no increasing coding overhead.
+**Exact fixed result.** With s wrong and e erased reports, put D=2s+e+1. The number is the least k≥D admitting b binary words of length k at mutual Hamming distance at least D (ignore the code condition if b≤1). In particular for b=2^r and one wrong report, it is the least k satisfying 2^(k−r)≥k+1, attained by shortening a Hamming code. The adaptive budget r+2 has no increasing coding overhead.
 
 ## Why a report separates an old arc
 
@@ -107,3 +107,5 @@ return ans;
 };
 console.log(run());
 ```
+
+An additional candidate-mask check on the 120 transitive orders of K5 gives adaptive minimum five, versus six fixed newcomers for one wrong report (a length-five distance-three binary code has at most four words; shortening the length-seven Hamming code gives eight words at length six). The adaptive lower and upper bounds already follow from the structural proof above.
