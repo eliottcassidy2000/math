@@ -21,3 +21,13 @@ Choose the leading monomial X^u of f in graded lex order. For every v in D conta
 For N=2^r the mandatory rows are exactly the rows missing at most floor(log₂ k) address bits, giving Σ_{j=0}^{min(r,floor(log₂ k))} binom(r,j) for k≥1. At N=13, k=4, the eight necessary and sufficient zero-indexed rows are 3,5,6,7,9,10,11,12. A separate consequence: to reconstruct the entire tape when it has at most k ones, use precisely the same rule with threshold 2k, since every vector of weight at most 2k splits into a difference of two vectors of weight at most k. The audit selects actual named rows, not arbitrary linear combinations.
 
 An exhaustive integer replay checked all 2,097,130 nonzero coefficient vectors over widths N=1,…,20, including the truncated cubes, against the stronger claim that the resulting weight is at least the lightest column used. The proof does not impose those finite limits. Neither the sparsity test nor the exact radius provides sparsity of anchored prime cones by itself.
+
+## All generalized weights of the invisible code
+
+The leading-term proof gives more than the single-defect result independently obtained in the [disjoint-cube audit](https://github.com/eliottcassidy2000/math/commit/abb879e4ad524547f97b9e569f167ac2573524dd). For every 1≤j≤|S|, the least number of raw positions that can support a j-dimensional subspace of invisible defects is exactly
+```
+d_j = min_{T subset of S, |T|=j} | union_{t in T} {i in D : t subset of i} |.
+```
+For the lower bound put a polynomial basis of the subspace in echelon form with distinct leading monomials T. For each v in the indicated union take one basis element whose leading monomial divides X^v. Multiplying as above gives a function with leading term X^v supported inside the joint support of the original subspace. The resulting functions are independent. For equality use the span of the individual inverse columns attached to an optimizing T. The case j=1 recovers the previous distance formula. Equivalently, on a known set of possibly corrupt raw positions, j invisible degrees of freedom cannot occur with fewer than d_j positions, and some set of size d_j always permits them.
+
+For example, at width 13, omitting only rows 5,6,9,10 gives generalized weights (2,3,5,6): their upper sets are {5,7}, {6,7}, {9,11}, {10,11}. The other banks with the same one-defect distance can have different higher ambiguities, so a single distance or a count of checked rows is not enough to describe the audit.
