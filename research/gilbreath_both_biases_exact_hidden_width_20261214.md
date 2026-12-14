@@ -1,0 +1,27 @@
+# Exact balanced hidden-state width for all positive cap-two input laws
+
+Extend the [all-even cut and its optimal fair-parity generator](https://github.com/eliottcassidy2000/math/commit/4e03128b7c4802beb3cc2f77997bc436d16ca084) and the [decoded arbitrary-history channel](https://github.com/eliottcassidy2000/math/commit/1ab99d0cf03485bb18eaee25c9085c419e9a335f). Let p=P(input odd), q=P(input two | even), with all three letters of positive probability. For the first 2m outputs, m≥1, the exact minimum possible maximum hidden width of a time-inhomogeneous HMM is
+```
+  2          if p=q=1/2;
+  2^m        if exactly one of p and q differs from 1/2;
+  2^(m+1)−1  if both p and q differ from 1/2.
+```
+In each case the full balanced past/future table has this ordinary rank, hence the same nonnegative rank. The extra 2^m−1 states when both bits are biased genuinely retain the *closed* gate history, not more zero-run phases.
+
+## Two independent families, and their possible overlap
+
+Use the invertible consecutive-binomial old-to-new map H and triangular fresh map J from the previous cut proof. With the gate open at the cut, there is one normalized future row for each old divided m-bit word x, since the whole past is even. Its restriction to future words over {0,2} is (1−p)^m times a translate of J applied to iid Bernoulli(q) bits, translated by Hx. For q biased, these 2^m restrictions are independent by Walsh diagonalization. For q fair their common distribution is independent of x; indeed the *entire* future-law row is the same, because every even prefix before the first 1 is uniform and later parity depends only on the old all-zero parity, not on divided bits.
+
+With the gate closed, each raw old parity A≠0 is possible and is uniquely recovered from its past parity observations. The future row is supported on binary words {0,1}^m. It is the translate by HA of iid Bernoulli(p) bits read through J. When p is biased, these 2^m−1 rows are part of a Fourier-invertible matrix of all 2^m translates; the missing row is A=0. When p is fair they all give the same row, independent fair parity outputs.
+
+If both p and q are biased, consider a linear combination of open rows supported on {0,1}^m. On the even-word subtable it must be proportional to the all-zero point mass: this is the only word in the intersection of the two future alphabets. Because the even subtable is invertible, the possible coefficients are confined to one line. That line extends to ***the parity future row for A=0***, not to a combination of the actually closed rows. To prove this extension, condition on the first odd *input* in the future. Its index equals the index of the first 1. Before that index, the law is a projection of the all-even auxiliary word; after it, the parity dynamics depend on the old all-zero parity and the fresh parity bits only. This gives one linear map from measures on the auxiliary even words to full future laws. Applying it to the all-zero point mass forces zeros before the first 1 and then runs the parity model with old parity A=0. The full biased parity translate matrix is invertible, so this missing row cannot lie in the span of the other 2^m−1 closed rows. The two families therefore have zero intersection, and their dimensions add.
+
+When only p is biased, the unique open row places positive probability on height 2 while all closed rows place none, so their dimensions are 1+(2^m−1). With only q biased, the closed row is the all-zero auxiliary-word extension, and thus adds no rank to the open family. When both are fair the distinct open and closed rows each have rank one and the usual two-state construction applies.
+
+## Attaining the cut bound at every time
+
+In the doubly biased case retain raw divided prefixes until the gate shuts and raw parity prefixes thereafter; at time t<m this has at most 2^t+(2^t−1) values. At the middle transition, after emitting the last past observation, an open state samples the m-letter auxiliary even word, used until the first 1. A closed state keeps its old nonzero parity word. At the first future transition that closed state samples its entire binary future word through the parity chart, emits the first bit and retains its remaining deterministic suffix. When an open state encounters its first 1, it samples the remaining parity future conditioned on earlier raw parities being zero and the new raw parity being one. At a fixed time t after the cut, the remaining future word has length m−t; store either an unused auxiliary even suffix or a deterministic binary suffix. Their combined number is at most 2^(m−t+1), which for t≥1 is below the midpoint maximum. This constructs a generator with exactly the allowable maximal width.
+
+With only p biased, replace all open-prefix states by a single open state, before and after the cut; fresh uniform divided bits supply independent fair 0/2 outputs until the first odd. Closed branches and their sampling are unchanged. With only q biased, use the [fair-parity generator](https://github.com/eliottcassidy2000/math/commit/4e03128b7c4802beb3cc2f77997bc436d16ca084) which merges the closed continuation into the all-zero auxiliary word. The doubly fair case is the original two-state gate.
+
+Direct rank replay over F_(65521), using raw ternary weight triples (1,2,1), (1,1,1), (3,4,1), (3,2,1), gives respectively 2, 2^m, 2^m, 2^(m+1)−1 for m=1,…,5. These are checks of the iid statement only, not facts about the prime-gap distribution.
