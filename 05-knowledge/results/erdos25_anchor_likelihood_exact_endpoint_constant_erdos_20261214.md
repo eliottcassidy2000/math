@@ -21,7 +21,7 @@ R_p(v) = (1-h/p) (1-1/p)^(-j) p^(sum_i v_i - m).
 ```
 Zero-probability atoms can be discarded. If some depth is at least H, it is the only such depth and all other depths are fixed by the selected anchor. Its magnitude cancels in the formula and h=1. Hence it is sufficient to enumerate x modulo p^H, treating depth at least H as one symbol and giving it the constant ratio just computed. In particular the essential supremum is attained on a positive-Q event.
 
-For anchors 0,1 there are no exceptional primes and A=e^gamma. For 0,2 the only exceptional prime is 2, with B_2=2 and the compensator (1-1/2)=1/2, so the same A. For 0,4 the common depth-one atom at 2 has ratio 4, while the split tail has ratio 4 too; hence B_2=4 and A=2e^gamma. In general with 0 and integer D≠0, at p^h exactly dividing D the local possible ratios are (1-1/p)^(-1)p^j for the diagonal depths j<h, and maximum p^h(1-1/p)^(-1) for the block with both depths at least h (by rescaling and then taking precisely one positive flag). Therefore A=|D| e^gamma. These examples count peaks; the L² constants depend on the shared depth differently.
+For anchors 0,1 there are no exceptional primes and A=e^gamma. For 0,2 the only exceptional prime is 2, with B_2=4 and compensator (1-1/2)=1/2, yielding A=2e^gamma. For 0,4 the common depth-one atom at 2 has ratio 4, while the split tail attains ratio 8; hence B_2=8 and A=4e^gamma. In general with 0 and integer D≠0, at each p with p^h exactly dividing D the local possible ratios are (1-1/p)^(-1)p^j for the diagonal depths j<h, and maximum p^h(1-1/p)^(-1) for the block with both depths at least h (by rescaling and then taking precisely one positive flag). Therefore A=|D| e^gamma. These examples count peaks; the L² constants depend on the shared depth differently.
 
 ## Matching moment squeeze
 
@@ -36,3 +36,21 @@ For upper bounds set L=log(1/epsilon) and use Hölder with q=L log L. Then epsil
 For a matching lower bound, choose y=cL with a fixed c>0 small enough that Q(F_y)>=epsilon for large L. The reference measure on the untouched tail is nonatomic: the largest point mass is bounded by the product of default flag probabilities on arbitrarily many remaining good primes, which tends to zero because sum_p 1/p diverges. Take a set D in the tail of reference mass epsilon/Q(F_y) that selects the largest values of the tail likelihood, cutting a level set if necessary. Its average likelihood is at least 1. Thus E=F_y intersect D has Q(E)=epsilon and P(E)>=epsilon B(y). Since log y~log L, this supplies the same coefficient A for all small epsilon. Selecting rare full-positive-prime cylinders alone yields sharp order only along a sequence; the independent tail fills the gaps.
 
 At Ferrers budget K, a split-tape error at most 1/K for two anchors therefore transfers with upper bound (A+o(1)) log log K/K. For a fixed finite collection of rounded chains with independent bracket bound d/K, use epsilon=d/K in the same expression. Neither bound is a finite-X error on arithmetic counts, and no saturation claim is made for a particular Ferrers board.
+
+## Local replay
+
+Enumerates the capped valuation distributions for 1,280 prime-separation pairs.
+
+```js
+let checks=0;
+for(const p of [2,3,5,7,11])for(let D=1;D<=256;D++){
+ let d=D,h=0;while(d%p===0){h++;d/=p;}
+ const H=h+1, m=p**H, atoms=new Map();
+ function val(x){let v=0;while(v<H&&x%p===0){x/=p;v++;}return v;}
+ for(let x=0;x<m;x++){const v=[val(x),val(x-D)], key=v.join(',');atoms.set(key, (atoms.get(key)??0)+1);}
+ const prob=v=>p**(-v)*(v===H?1:1-1/p);
+ const peak=Math.max(...[...atoms].map(([key,c])=>c/m/key.split(',').map(Number).map(prob).reduce((a,b)=>a*b)));
+ if(Math.abs(peak/(p**h/(1-1/p))-1)>1e-11)throw Error([p,D,peak]);checks++;
+}
+console.log({checks});
+```
