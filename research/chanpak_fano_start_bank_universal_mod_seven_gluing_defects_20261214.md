@@ -23,3 +23,50 @@ Conversely, draw one edge per transposition between its two affected fibers. Eve
 For the worst case, every minimal nonempty zero-sum block has size at most seven: partial sums of the first seven entries force a shorter zero-sum part if the block is longer. Thus a maximal partition has at least ceil(p/7) blocks. Conversely take p−1 entries equal to 1 and the remaining one equal to 1−p mod 7. Any block not containing that distinguished entry has length divisible by seven, whereas the distinguished block needs at least the least positive integer congruent to p mod 7. Hence its maximum partition has exactly ceil(p/7) blocks. The bound includes p=1, where the only discrepancy is zero.
 
 The resulting mismatch is the full augmentation-zero seam space, not just a defect from an artificial assignment of individual path weights. Under the earlier Rule 90 bridge, the mod-7 stencil is invertible on this seam, so no number of time steps erases a nonzero discrepancy. What remains open is any mechanism that insists on a *compatible* positive chart and simultaneously selects unrestricted integer path heights.
+
+## Replay
+
+The following enumerates all 19,608 zero-sum residue vectors for p=1,…,6. It computes an optimal zero-sum partition by subset DP, allocates distinct physical starting counts, checks the exact integer height before the swaps, and tests the seam and worst-case swap count.
+
+```js
+const mod=x=>(x%7+7)%7;
+function partition(d){
+ const N=1<<d.length,S=Array(N).fill(0),A=Array(N).fill(-1),W=Array(N).fill(0);A[0]=0;
+ for(let x=1;x<N;x++){const b=x&-x;S[x]=mod(S[x^b]+d[Math.log2(b)]);}
+ for(let x=1;x<N;x++)if(!S[x]){
+  const b=x&-x;for(let y=x;y;y=(y-1)&x)if((y&b)&&!S[y]&&A[x^y]+1>A[x]){
+   A[x]=A[x^y]+1;W[x]=y;
+  }
+ }
+ const B=[];for(let x=N-1;x;){const y=W[x];if(!y)throw Error("partition");B.push(d.flatMap((_,j)=>y>>j&1?[j]:[]));x^=y;}
+ return B;
+}
+function verify(){
+ let checks=0;
+ for(let p=1;p<=6;p++){
+  const n=7*p,H=1n+(1n<<BigInt(n-2));let worst=0;
+  for(let q=0;q<7**(p-1);q++){
+   const d=[];let x=q;for(let j=0;j<p-1;j++){d.push(x%7);x=Math.floor(x/7);}d.push(mod(-d.reduce((z,v)=>z+v,0)));
+   const parts=partition(d),bags={1:[],2:[],4:[]},coins=[];for(let t=0;t<n-2;t++){const v=1n<<BigInt(t);bags[Number(v%7n)].push(v);}
+   const F=Array.from({length:p},()=>[]);F[0].push(1n,1n);
+   const ops=[];
+   for(const b of parts){let h=0;for(let j=0;j+1<b.length;j++){
+    h=mod(h+d[b[j]]);const C=[1,2,4],A=C.find(a=>C.some(v=>mod(v-a)===h)),B=C.find(v=>mod(v-A)===h);
+    if(!h||!bags[A].length||!bags[B].length)throw Error("supply");
+    const k=b[j],l=b[j+1],u=F[k].length,v=F[l].length;
+    F[k].push(bags[A].pop());F[l].push(bags[B].pop());ops.push([k,u,l,v]);
+   }}
+   for(const k of Object.keys(bags))coins.push(...bags[k]);
+   F.forEach(f=>{while(f.length<7)f.push(coins.pop());});
+   if(coins.length||F.flat().reduce((s,v)=>s+v,0n)!==H)throw Error("height");
+   const U=F.map(f=>f.reduce((s,v)=>s+v,0n));
+   for(const [k,u,l,v] of ops)[F[k][u],F[l][v]]=[F[l][v],F[k][u]];
+   if(F.some((f,i)=>mod(Number((f.reduce((s,v)=>s+v,0n)-U[i])%7n))!==d[i]))throw Error("discrepancy");
+   if(ops.length!==p-parts.length)throw Error("cost");worst=Math.max(worst,ops.length);checks++;
+  }
+  if(worst!==p-Math.ceil(p/7))throw Error("worst");
+ }
+ return checks;
+}
+if(verify()!==19608)throw Error("census");
+```
