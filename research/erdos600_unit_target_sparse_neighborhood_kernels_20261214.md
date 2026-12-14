@@ -1,0 +1,36 @@
+# Sparse interfaces give polynomial marked kernels for target unit gain
+
+[Euler’s bounded-degree kernel](https://github.com/eliottcassidy2000/each-problem/blob/981ed5ee6dd613e1aef13afba93f5289fb5bf88c/erdos-600/unit-fiber-target-linear-kernel-bounded-eligible-degree.md) and the [quadratic support bound](https://github.com/eliottcassidy2000/math/blob/09ee758611cf8c603d9fb640e9155cda83306794/research/erdos600_unit_fiber_target_gain_fpt_small_support_kernel_20261214.md) give polynomial preprocessing of the target problem on sparse eligible graphs, even when maximum degree is unbounded. Write K≥1 for the desired unit-resizing gain. The weighted degrees remain marks from the entire lift, never the degrees of the reduced induced graph.
+
+- Maximum eligible degree Δ: **O((K+1)(Δ+1)) marked sites**, removing the additive Δ² term.
+- Eligible d-degeneracy, for fixed d≥1: **O_d(K^(d+2)) marked sites**.
+- Planar eligible graph: **O(K³) marked sites**, with no maximum-degree bound.
+- If identical scores and neighborhoods can be stored as a capacity rather than separate vertices, there are only **O_d(K^d+K)** records in the degenerate case and **O(K)** in the planar case. The latter are compact quotients, not unweighted graph-size claims.
+
+All reductions are polynomial time and may instead return an explicit YES witness. They apply to the unit-gain threshold on marked lift instances, not arbitrary graph edits.
+
+## The four-site boundary and bounded-degree refinement
+
+Greedily pack the three positive four-site patterns. K disjoint witnesses immediately give gain at least K (independently reverse their signs, then derandomize by conditional expectation). Otherwise their maximal support S has s<4K vertices and H−S is independent, a complete bipartite graph with at most one isolate, or one of the constant-size blocked graphs.
+
+If the full eligible graph has maximum degree Δ, the complete bipartite residual has at most 2Δ nonisolated vertices. All remaining nonisolated vertices outside S which are isolated in the residual lie in N(S), of size at most sΔ. Hence the full eligible graph has at most s(Δ+1)+2Δ+4 nonisolated sites U. Among the actual isolates, check the first K opposite-end pair margins of the sorted scores; if their sum reaches K, these give a certificate. Otherwise there are fewer than K profitable pairs, since margins are nonnegative, integral and nonincreasing. To restore any prescribed total from U, first use at most |U| signed extreme scores to supply that total. Adding opposite-end pairs then has no larger margins than the zero-total pairing. Keep |U|+K at each extreme plus U. This proves the stated bound, including when the number of isolated sites is huge.
+
+## Boundary neighborhood counts, not valence
+
+For the other cases separate the residual shores (one shore if independent); preserve extra isolates or tiny residual components if needed. A boundary type consists of a shore and the neighbor set in S. Within one type a sign pattern influences all other variables only through its total sign, apart from the original linear scores. By the quadratic support theorem, O(K²) highest and lowest scores per type are enough. Indeed an attaining certificate uses at most that many sites in total; pushing its plus signs to the highest and its minus signs to the lowest of each type does not decrease the score, preserves all quadratic terms, and keeps the two sign choices disjoint.
+
+In a d-degenerate graph, orient edges with outdegree at most d using a degeneracy ordering. At most ds vertices outside S receive any arrow from S. All other outside vertices have at most d neighbors in S, since every edge to S points outward from them. There are at most ds exceptional neighborhood types and Σ_(j≤d) binom(s,j) ordinary ones, before the constant shore labels. Hence there are O_d((s+1)^d) types, proving the degenerate site bound.
+
+If H is planar, the number of distinct one-element neighbor sets is at most s. For two-element sets choose one outside representative per set; suppressing the corresponding length-two paths produces a simple planar graph on S, so at most 3s−6 such types for s≥3. For types of size ≥3 choose one representative per distinct neighbor set and consider only its edges into S. This is a simple planar bipartite graph. If there are r representatives it has at least 3r edges and at most 2(s+r)−4, so r≤2s−4 whenever the bound is nontrivial. The empty set contributes one. Counting separately for the constant number of shores gives O(s+1) types and the planar site bound.
+
+## Capacity quotient with only O(K) exceptional scores
+
+In either residual shore, with S and the other shore fixed at zero, balanced moves have no quadratic term. Check the opposite-end pair margins on the original score order of that shore. If the first K positive margins exist, they alone certify gain K; if fewer than K pairs fit, keep the entire short shore if useful. Otherwise, after removing the K highest and K lowest entries, all remaining scores are equal: a positive Kth margin would give K, and zero Kth margin means every score between those two entries agrees. The two shores therefore have only O(K) explicit exceptional scores, independent of how many boundary types there are.
+
+Within any remaining homogeneous type, store the common original score and a capacity equal to its multiplicity, capped at the O(K²) support bound. Its only variable is its net integer sign in the interval [−capacity,+capacity]. Every such integer is attainable since zeros are allowed; signs of opposite polarity within a homogeneous type are redundant. Interactions use type totals against S and the two whole-shore totals. A degree spread of at least K+1 is already a two-site YES, so after subtracting a common score all retained degrees fit in [0,K]. The capacities and scores are thus bounded-size integers. This yields one record per ordinary boundary type, O(K) exceptions, and the variables of S. In the planar case it is O(K) records, not necessarily O(K) expanded vertices.
+
+## Three narrow archive transfers
+
+- [Finite code sectors](https://github.com/eliottcassidy2000/math/blob/2dfdcc824625d438f6beb450ab93bf893c5406ee/05-knowledge/results/session34_gauge_representations_20261023/FINITE_CODE_SPECTRAL_BRIDGE.md) retain the syndrome class rather than names of individual masks. Here the exact class is the boundary neighbor set, and a score tail remains as data within it.
+- [Higher trace-clock Smith carries](https://github.com/eliottcassidy2000/math/blob/2dfdcc824625d438f6beb450ab93bf893c5406ee/05-knowledge/results/heraclitus_higher_trace_clock_smith_carry_gaussian_20261212.md) keep the finite multiplicity alongside each state. The capacity in this quotient plays that role, rather than counting all indistinguishable vertices as one unit.
+- [Triangular lattice coloring](https://github.com/eliottcassidy2000/math/blob/2dfdcc824625d438f6beb450ab93bf893c5406ee/07-reflections/the-triangular-lattice-is-the-2d-chromatic-ceiling-s708.md) suggested testing a planar-type hypothesis separately from a valence hypothesis. The proof here uses ordinary planarity of the eligible graph; no lattice embedding or coloring statement is inferred from it.
