@@ -19,7 +19,7 @@ Indeed all interior modified cells preserve their residues automatically, becaus
 
 ## Infinitely many open depths on the actual wall
 
-If only finitely many actual final comparisons were positive, the odd wall heights would eventually be nonincreasing, hence eventually constant. Their even right neighbors y(n−1,1) would then eventually be zero. But half of their parities are the binomial transform of the mod-4 labels of the odd primes: writing b_j=(p_(j+1)−1)/2 mod 2 with p_0=2, we have
+If only finitely many actual final comparisons were positive, the odd wall heights would eventually be nonincreasing, hence eventually constant. Their even right neighbors y(n−1,1) would then eventually be zero. But the parities of their half-heights are the binomial transform of the mod-4 labels of the odd primes: writing b_j=(p_(j+1)−1)/2 mod 2 with p_0=2, we have
 
     y(n−1,1)/2 ≡ c_n = Σ_(j=0)^n binom(n,j)b_j mod 2.
 
@@ -29,7 +29,7 @@ At each such depth the above unbounded branch persists if the replacement termin
 
 ## When the high bit of the input is also fixed
 
-For any H=2^k≥4, the last-gap replacements x'≡x mod H preserving the entire situated chart mod H have an unbounded branch **iff** every original negative comparison along the changed rightmost path has output divisible by H/2. For large x' every changed comparison is positive. At each step the original and eventual positive sign then give the same lower-chart cell exactly when their difference, twice the original negative-fold height, is zero mod H; apply this successively. If a step first fails, no sufficiently large x' can match the chart.
+For any H=2^k≥4, the last-gap replacements x'≡x mod H preserving the entire situated chart mod H have an unbounded branch **iff** every original negative comparison along the changed rightmost path has output divisible by H/2. For large x' every changed comparison is positive. At each step the original and eventual positive sign then give the same lower-chart cell exactly when their difference, twice the original negative-fold height, is zero mod H; apply this successively. At the first original negative comparison at step t whose height is not divisible by H/2, the lower chart forces a negative comparison there for every matching replacement. In particular z_t'<A_t; since z_t'≥x'−Σ_(u<t)A_u, every matching replacement obeys the finite cutoff x'<Σ_(u≤t)A_u.
 
 On the unbounded branch, restrict further to x'≡x mod 2H so all original input high bits are fixed. The wall lift changes by H modulo 2H exactly when an odd number of original negative comparisons on that path had output H/2 mod H. Indeed the original apex is x−ΣA_t plus twice the sum E of the heights at negative folds; the large-launch apex is x'−ΣA_t. The phase loss 2E is the signed-carry payment on this one path.
 
