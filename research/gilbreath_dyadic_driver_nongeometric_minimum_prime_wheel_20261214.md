@@ -33,3 +33,7 @@ for(let d=2;d<=T.length;d++){
  }
 }
 ~~~
+
+## Corollary: sharp odd-seed ceiling under full admissibility
+
+Combine the witness with the [ternary lower bound for odd seeds](https://github.com/eliottcassidy2000/math/blob/f2cdc66e499fc91e46b0cadd805fc95a370b9924/research/gilbreath_prime_codebook_mod_two_sharp_ternary_seed_ceiling_20261214.md). In the t-th chamber select the first odd seed strictly above 3t, namely 3t+1 for even t and 3t+2 for odd t. Its ceiling is 3·2^d−1 and the previous prefix-sum test protects every translation, not just the original equally spaced seeds. Thus the known ternary lower bound is the exact ceiling even for fully admissible patterns in depths 2–30, without a geometric-tail restriction. The common modular label vector can now be imposed mod 4, since every seed is odd and the right tape is fixed. Actual prime realization is still conditional.
