@@ -75,3 +75,31 @@ for(let m=4;m<=8;m++){
 }
 console.log(out);
 ```
+
+## Addendum: two-term growth on each of the first two higher rays
+
+The count by **residue multiplicity**, rather than number of rows, has a log enhancement. Put n=H²b and T_j=t_j/M. Now n runs over *all* positive integers exactly once, by its unique square/squarefree decomposition. The recurrence becomes
+```
+s_0=T_0=1;
+s_(j+1)=s_j+m²n T_j,
+T_(j+1)=T_j+s_(j+1),
+Y_j(n)=m n s_j T_j.
+```
+Each (j,n) with Y_j(n)≤K contributes exactly τ(n) doubled **row–residue pairs**, since its scale mark ranges over all g|n. Even if two rays hit the same row, their pairs are distinct and cannot collide in the same residue, by the universal no-triple result. Thus the number E_m(K) of nonbaseline doubled row–residue pairs is exactly
+```
+E_m(K) = sum_(j≥1) sum_(n≤X_j(K)) τ(n),
+X_j(K)=max({0} ∪ {n≥1 : Y_j(n)≤K}).
+```
+The polynomial Y_j(n) has nonnegative coefficients and degree 2j+1, with leading coefficient m^(4j+1). For each fixed j, 
+```
+X_j(K)=x_j(K)+O_(m,j)(1),
+x_j(K)=(K/m^(4j+1))^(1/(2j+1)).
+```
+Indeed both coordinate polynomials have degree j with leading coefficient m^(2j); inversion of a fixed positive-leading polynomial changes the leading root by a bounded amount. Also X_j≤x_j for all j, and Y_j(1)≥m^(4j+1) gives only O_m(log K) nonempty summands.
+
+By the elementary divisor hyperbola identity Σ_(n≤X)τ(n)=2Σ_(n≤√X)floor(X/n)−floor(√X)², the first two rays now give
+```
+E_m(K) = x_1(log x_1+2γ−1) + x_2(log x_2+2γ−1) + O_m(K^(1/6)),
+x_1=(K/m^5)^(1/3),   x_2=(K/m^9)^(1/5).
+```
+The hyperbola error is O(√X) on each ray. The j≥3 tail is O_m(K^(1/7) log² K), absorbed by K^(1/6). In particular the leading term is K^(1/3) log K/(3m^(5/3)), sharper than the earlier epsilon-power estimate. Compare the independent [row-only count](https://github.com/eliottcassidy2000/math/blob/c5cd1f11f61976690ffe96e958d16a29a2f56cbd/research/erdos_straus_all_double_rows_pell_ladder_erdos_20261214.md), whose main scale is x_1 without the divisor logarithm. The two counts ask different questions.
