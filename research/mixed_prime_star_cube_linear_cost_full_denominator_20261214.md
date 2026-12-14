@@ -1,0 +1,17 @@
+# A star of shifted cubes attains the full denominator at much lower cost
+
+The [two-group construction](https://github.com/eliottcassidy2000/math/blob/f64b1807e3ca487392c994149941aea87d5171a9/research/mixed_prime_full_dyadic_denominator_every_dimension_20261214.md) attains denominator 2^(s−1) for s distinct sheet primes but can cost a sum of large products. A partition into more groups changes the cost sharply.
+
+Partition the s axes into k≥2 nonempty blocks I_i. Let a_i be the product of their sheet primes and u_i=2^|I_i|−1. As before take the negative unit checkerboard on {0,1}^s and, for each block, a checkerboard shifted by one on every axis in that block, with coefficient (−1)^|I_i| a_i so its pointwise sign is positive after removing the common checkerboard sign. All the zero-line and site-divisibility conditions hold on each cube. The exact minimum degree, divided by H, is
+
+    1 + sum_i a_i − [2^s − product_i u_i − sum_i product_(j≠i) u_j]/2^(s−1).
+
+In particular **every even number of blocks** gives the full denominator. For even s choose singleton blocks; for odd s≥3 combine the two smallest primes and take every other prime as a singleton. The cost is then at most one plus the sum of the primes (even s), or that bound plus pq−p−q for the two smallest primes p,q (odd s). In particular for initial prime segments the witness cost is O(s² log s) in units of H, rather than a product-sized cost.
+
+## One extra shift cannot cancel; two can
+
+At any site the prefix norm in an axis groups contributions according to which end of their interval they use. After removing the common cell sign the base weight is −1 and the shifted weights are positive. Sites without the base have no cancellation. At a base site one shifted cube from block I_i is present exactly when all bits in I_i equal one. If exactly one is present, any axis in its block puts its +a_i at the lower end and the base at the upper end, so the maximum pays in full. If two or more are present, an axis belongs to only one block and can separate at most one positive weight from the base. At least one positive weight must share the base's group, and its size is ≥2. Thus every axis loses exactly two units relative to the sum of separate budgets.
+
+There are 2^s base sites, of which product u_i have no active block, and sum_i product_(j≠i) u_j have exactly one. This proves the formula using the [exact sitewise prefix norm](https://github.com/eliottcassidy2000/math/blob/2a81371237324e1d6fa82df80b324b6c36b2b44f/research/mixed_prime_collision_finite_quotient_third_threshold_20261214.md). The count of cancellation sites is odd precisely for even k, since each u_i is odd. This proves full denominator with the stated choices. For the first s primes the familiar estimate for the sum of the first s primes, also used in the [field-degree budget proof](https://github.com/eliottcassidy2000/math/blob/91d2eca536826e0271bac95e6676097f49ce886d/research/mixed_prime_hall_minimum_total_degree_robust_budget_20261214.md), gives the stated bound; attainment itself is entirely finite and elementary.
+
+For sheets {2,3,5,7}, four singleton shifts cancel at 11 base sites and give 133H/8 instead of the two-block witness 239H/8. Neither this construction nor its two-block predecessor claims the first occurrence of a full denominator (the [first three-axis quarter](https://github.com/eliottcassidy2000/math/blob/902e26113ba4b4e398eebe1623f5a3ee5e586b9c/research/mixed_prime_first_quarter_cost_2_3_5_20261214.md) already needs a different shape).
