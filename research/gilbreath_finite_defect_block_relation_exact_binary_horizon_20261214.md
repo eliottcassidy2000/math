@@ -33,3 +33,15 @@ $$
 Compute full subwords once and truncate to the prefix of length n−1 for the ordinary links. The link at n−1 uses whether n−1 is a submask of n, and may have its own truncation relation. The grammar has logarithmic depth; composing subwords and binary-powered zero runs is polynomial in log N. This uses the same linear-relation composition with one extra bit. Counts can be exponentially long, so the output is their integer exponent plus the high-rail decision, not the fully expanded integer.
 
 The replay matches 2,010 direct Pascal ranks and reads horizon N=10^30+7 with defects at positions 0 and 8. It finds **62,500,000,000,000,000,000,000,000,004** free bits and a possible high rail. This is a conditional clean-cone method with finite top defect support. It does not certify recovery after a middle color or assume anything about prime-gap regularity.
+
+## An eventually dyadic-periodic defect tail needs only one extra block
+
+The same compact horizon result is valid if the defect tape is ultimately periodic with power-of-two period, rather than finitely supported. Write it over F₂ as e=e_per+f with e_per periodic and f supported before the start of the periodic tail. Choose a power of two Q divisible by the tail period and larger than the support of f. Then Δ^Q e_per=0 and Δ^Q f=f.
+
+For early times t<Q, all defects and guard checks at top starts i≥Q are periodic in i with period Q, and use at most two adjacent blocks. At starts i<Q put the genuine early checks in an exceptional initial register. For late times t=t₀+Qh with h≥1 use the defect flags of f alone. For each such active i,t₀, the available check polynomials are
+$$
+ z^i(1+z)^{t_0+1}(1+z^Q)^h,\qquad 1\le h\le \left\lfloor\frac{N-i-t_0-1}{Q}\right\rfloor .
+$$
+Factor a single (1+z^Q) out, and use the same unitriangular change of basis on the remaining powers. The exact finite span consists of block translations of the new seed z^i(1+z)^(t₀+1)(1+z^Q), whose degree is <3Q. Thus the early tail checks and the late finite-error checks combine into one uniform three-block relation in the interior, with only initial and final boundary modifications.
+
+Use two consecutive Q-blocks as one state; adjacent states share a block that is identified, not recounted. The earlier composition and apex grammar then work verbatim with that two-block state, adding each selected source block's functional just once and finishing the final two blocks at the boundary. This gives a polynomial-in-Q-and-log(N+2) algorithm for eventually dyadic-periodic defects even if their support is infinite. It is the *defect tape* that needs the hypothesis; the rails are not assumed periodic.
