@@ -1,6 +1,6 @@
 # The prime wheel of a sign codebook can shrink from 231 to 3
 
-The [geometric prime palette](https://github.com/eliottcassidy2000/math/blob/13e878f8be1a0e1d24378c162bc7cb8f9ac481a9/research/gilbreath_geometric_codebook_exact_primitive_root_prime_palette_20261214.md) is exact for its particular lift, but not intrinsic to the dyadic driver. Use the [atlas boundary append rule](https://github.com/eliottcassidy2000/abstract-structures/blob/add92462c27d1df9339e8e7b5a231a756aa9f797/cards/marked-ray-escape/gilbreath-programmable-driver-pascal-observability.md) with the full inverse, not just the large branch: for a requested apex b and earlier right edge c, run upward starting at b and take *either positive solution* c_j+b or c_j−b at each step, substituting the retained value for b. The resulting possible new last entries can have very different prime-offset profiles without changing the left edge at all.
+The [geometric prime palette](https://github.com/eliottcassidy2000/math/blob/13e878f8be1a0e1d24378c162bc7cb8f9ac481a9/research/gilbreath_geometric_codebook_exact_primitive_root_prime_palette_20261214.md) is exact for its particular lift, but not intrinsic to the dyadic driver. Use the [atlas boundary append rule](https://github.com/eliottcassidy2000/abstract-structures/blob/add92462c27d1df9339e8e7b5a231a756aa9f797/cards/marked-ray-escape/gilbreath-programmable-driver-pascal-observability.md) with the full inverse, not just the large branch: for a requested apex b and earlier right edge c, run upward starting at b and take either nonnegative solution c_j+b or c_j−b at each step, substituting the retained value for b and keeping the final appended entry positive. The resulting possible new last entries can have very different prime-offset profiles without changing the left edge at all.
 
 ## Exact criterion independent of the lift
 
@@ -12,7 +12,7 @@ In particular the geometric method's primitive-root primes arise from a feature 
 
 ## Finite optimality certificate
 
-The search used the inverse append rule, retaining only positive tapes whose prefix sum set never reaches p−1 for odd p≥5. To find a witness repeatedly I prioritized candidates with fewer distinct residues at the small primes; no claim relies on search order or on rejecting branches not visited. The displayed exact replay below requires only direct differences and modular prefix sums, not the search.
+The search used the inverse append rule, using the subsearch in which even intermediate inverse values are positive, and retaining only tapes whose prefix sum set never reaches p−1 for odd p≥5. To find a witness repeatedly I prioritized candidates with fewer distinct residues at the small primes; no claim relies on search order or on rejecting branches not visited. The displayed exact replay below requires only direct differences and modular prefix sums, not the search.
 
 A single tape at depth D gives all smaller depths at scale 3. Restrict to its first d gaps. They are divisible by 2^(D−d): reverse the last appended column starting at the current requested apex, inductively, since both the earlier edge and the requested apex have the requisite factor of two. After dividing by that factor the left edge is (2^(d−1),…,1). Odd-prime prefix-sum support cannot increase just by taking a prefix and rescaling by a unit.
 
