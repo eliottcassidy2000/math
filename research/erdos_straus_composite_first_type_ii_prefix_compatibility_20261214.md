@@ -59,4 +59,4 @@ If e≥3 the final positive quantity is at most (q−1)²+1<q², impossible. If 
 
 The remaining small prime q=3 with a fresh power has s=1 and odd exponent e. For e≥3 the earlier lcm contains 3, and Y=(3·(3^((e−1)/2))²+1)/4 has the same property that every prime factor is 1 mod3. Again a+c is not divisible by 3. Hence only exponent one survives, yielding the two displayed cases.
 
-A direct check on the 1,228 primes 5≤q<10,000 found no compatible primitive pair at D=3q²; the norm argument establishes that exclusion for every q. The obstruction is local to the chosen prefix class. For example it does not say that an arbitrary prime p can never first hit at a row whose modulus is 3q².
+A direct check on the 1,227 primes 5≤q<10,000 found no compatible primitive pair at D=3q²; the norm argument establishes that exclusion for every q. The obstruction is local to the chosen prefix class. For example it does not say that an arbitrary prime p can never first hit at a row whose modulus is 3q².
