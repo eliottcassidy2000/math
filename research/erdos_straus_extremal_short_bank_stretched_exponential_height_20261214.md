@@ -9,3 +9,11 @@ Sum the log of the B-smooth part over *all* marked moduli, counting powers: for 
 The marked window has (1/2+o(1))X/log X prime indices. If at least half double, their log-modulus weight is at least (1/4+o(1))X. Subtract the small-prime weight: ≫X remains on q>B. Any such q divides at most X/q+1≤2X/B of the moduli. If ν_q is its largest exponent on the doubled rows, the contribution of q to their summed weight is at most (2X/B)ν_q log q. Summing shows their log lcm is ≫B. Taking logs of (p+m)(mp+1) proves the height bound. If fewer than half the prime-index rows double, each missed row loses one from its individual cap and other rows cannot make up the deficit.
 
 The argument keeps the same two residue channels but prices large factors by summed logarithmic weight, including repeated factors. It needs no theorem on the largest prime factor of individual shifted primes.
+
+## Tracking the first powers improves the exponent
+
+For a fixed 0<b<1/2 put B=X^b. For each q≤B use the interval form of Brun–Titchmarsh on (X/2,X] itself for first powers. The corresponding small-prime weight is at most
+`X Σ_{q≤B} (log q)/[(q−1)log(X/(2q))] = (−log(1−b)+o(1))X`.
+The equality follows by partial summation of Σ_{q≤t} log q/(q−1)=log t+O(1); the positive reciprocal logarithm is of order 1/log X and its total variation is also O(1/log X). Powers a≥2 with q^a≤√X cost only O(X/log X), since Σ_q log q Σ_{a≥2} 1/φ(q^a) converges. Larger powers cost O_m(B√X log X)=o(X), as before. The rest of the lcm argument is unchanged.
+
+Thus for any fixed doubled fraction f∈(0,1], every b<1−exp(−f/2) works for p≥exp(c_{m,b,f}K^b) when at least f of the final-half prime-index rows double. In particular the exponent can be any number below **1−exp(−1/2)=0.393469…** for exact saturation, or below **1−exp(−1/4)=0.221199…** with the same order K/log K deficit dichotomy.
