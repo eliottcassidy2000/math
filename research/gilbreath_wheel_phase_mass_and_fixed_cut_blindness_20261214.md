@@ -16,6 +16,8 @@ The old core stays in place and only its heights fold. The extension [S,S+d) was
 
 For the known actual prime fixtures at old primes 130121 and 970961, the raw unpaid sets on the core are {3,9,13,19} and {5,9,13,19}. Their common old prime residue is 10001 mod 30030. For the first set all four p+2a are coprime to 30030. For the second, the new address 5 is excluded mod 3, leaving three. Thus enriching the **coarea by input phases**, not merely attaching the wheel phase of the old prime, really distinguishes this actual example. A permitted residue need not yield an immediate successor.
 
+The same recurrence computes the joint wheel-and-cut query, not just its two marginals. For a fixed input window I=[A,B), store only addresses already in I. Keep the old transport and multiply the source term by [A≤S+d−h<B]. Thus interval bisection can be performed on a wheel-filtered population without treating the two restrictions as independent. Outside the final core a≥S, admissible hot addresses in any requested finite interval are counted directly by arithmetic progressions since F(a)=a−S.
+
 ## A permanence theorem for phase aliases under dilation
 
 Suppose all drivers are multiples of L, and q divides L. Then the entire table C(h,r) is already determined by the unmarked continuous excess bands. This uses a scale mismatch, not a failure of the update.
