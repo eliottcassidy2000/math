@@ -23,13 +23,15 @@ Among the residues that occur only once modulo 37, only deleting 106, 120, or 21
 
 For actual primes above 37 all these screens apply. The early-start exceptions cannot be long: the odd-prime run beginning at 3 stops at 113 before the gap to 127 and contains only 29 primes, so every start at most 37 lies in that shorter initial run. Realization of a 75-site shape by actual primes remains conditional on Dickson with separate congruence guards for the skipped sites, as in the cited 75-site result.
 
-## Independent one-level binary cooling improvement
+## Independent binary cooling improvement
 
-The previous [binary cooling proof and replay](https://github.com/eliottcassidy2000/math/commit/7f2d0da27f6188fa7528571b9f89811676d634dc) use the depth-31 height-two bound and the exact endpoint ancestry lemma. For a depth-47 height-two apex, each depth-31 ancestor is even. The all-odd 31st Pascal row then gives equal parity for half-offsets 32 sites apart. The 49-site case of the paired path replay checks **252,612 presentations**, with zero height-two apex. This sharpens the unconditional **upper bound** on binary cooling to depth 47 in actual cap-ten windows. There is no claim that depth 47 is optimal.
+The previous [binary cooling proof and replay](https://github.com/eliottcassidy2000/math/commit/7f2d0da27f6188fa7528571b9f89811676d634dc) use the depth-31 height-two bound and the exact endpoint ancestry lemma. For a depth-47 height-two apex, each depth-31 ancestor is even. The all-odd 31st Pascal row then gives equal parity for half-offsets 32 sites apart. The 49-site case of the paired path replay checks **252,612 presentations**, with zero height-two apex. At the next smaller size, the 48-site case has **363,096 presentations** and again no height-two apex. Thus every actual cap-ten window is binary at depth **46** onward. This is an upper bound, not an optimality claim.
 
 To replay the binary part, keep the quoted proof's definitions of sieve and pairScan (same screens through 41). Replace its last test by:
 ```js
-const out=pairScan(sieve(49).cs,49);
-if(out[1]!==252612 || out[2]!==0) throw Error(JSON.stringify(out));
+for (const [n,count] of [[49,252612],[48,363096]]) {
+  const out=pairScan(sieve(n).cs,n);
+  if(out[1]!==count || out[2]!==0) throw Error(JSON.stringify(out));
+}
 ```
-The start ≤41 cases all lie in the initial 29-prime run. Once all cells at depth 47 are binary, later differences are binary. At depth 47 one may also verify this via the two endpoints of the row-31 ancestry line: dividing its even heights by two gives a binary row; 16 iterations of absolute differences then read the XOR of just the endpoints by the Pascal identity at a power of two. This is a bounded-window result and does not prove anything about the left wall of the unrestricted Gilbreath array.
+The start ≤41 cases all lie in the initial 29-prime run. Once all cells at depth 46 are binary, later differences are binary. At depth 47 one may also verify this via the two endpoints of the row-31 ancestry line: dividing its even heights by two gives a binary row; 16 iterations of absolute differences then read the XOR of just the endpoints by the Pascal identity at a power of two. This is a bounded-window result and does not prove anything about the left wall of the unrestricted Gilbreath array.
