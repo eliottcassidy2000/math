@@ -10,11 +10,11 @@ Write X,Y,Z for slices at 5-exponent 0,1,2, with rows indexed by 2-exponent and 
 
 and Y=−X−Z. The three sitewise-max cost layers are
 
-    ( 4, 7, 3)          ( 9, 8,3)          (5,5,0)
-    ( 2, 3, 3)          ( 7, 7,3)          (5,5,0)
+    ( 4, 7, 3)          ( 9, 6,3)          (5,5,0)
+    ( 6, 5, 3)          ( 7, 6,3)          (5,5,0)
     ( 2, 2, 0)          ( 2, 2,0)          (0,0,0)
 
-The sum is 90, and normalization divides by 8. The absolute weights sum to 76, so the raw normalized degree is 19/2 and padding costs 7/4.
+The sum is 90, and normalization divides by 8. The absolute weights sum to 62, so the raw normalized degree is 31/4 and padding costs 7/2.
 
 ## Why the exhaustion is small
 
