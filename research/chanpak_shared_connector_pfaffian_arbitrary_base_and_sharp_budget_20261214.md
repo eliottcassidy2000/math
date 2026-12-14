@@ -1,0 +1,31 @@
+# Shared connector Pfaffian: no Hamilton starting packet is needed
+
+**Scope.** This decides whether a marked union of two permutations can be split into two Hamilton cycles by assigning whole alternating components to the two colors. The given permutations need not be Hamilton. Repeated arcs are allowed as distinct copies. This does not solve the unmarked Chan–Pak realization question.
+
+## Make a common circle, not a common color choice
+
+Let P,Q be permutations. All allowed red and blue packets are P times complementary unions of the disjoint cycles of P^{-1}Q. First apply the [ordered anchor dilation](https://github.com/eliottcassidy2000/math/blob/db7e20ee143ad97e27af8d4a44af014957e62800/research/chanpak_long_switch_symmetric_interlace_dilation_and_fpt_decoder_20261214.md) on each cycle of P separately, giving a base P' with the same r cycles, and a set U of switch chords grouped by the original components. The first-return computation only uses the ordering of copies at an anchor and works without assuming P is a single cycle.
+
+Put private dummy positions into those r circles, one for each endpoint of each edge of an arbitrary tree on the r circles. Let C be the d=r−1 transpositions pairing those positions along tree edges. The chords of C and U have disjoint endpoints. The permutation H=P' times all C is a single circle: when a tree edge is inserted, it joins two distinct components, hence two distinct cycles. For any selection S of ordinary switch chords, H times C times S is P' times S. Erasing the private dummy vertices preserves cycle count, also after the ordinary skips at duplicated anchors. Thus both colors must use **every** chord in C. These connectors are not legal switches to be assigned to only one color.
+
+Let A be the alternating chord interlace matrix on H over F2. By the standard chord-nullity formula used in the linked proof, each color is Hamilton exactly when the relevant principal matrix A[C union S] or A[C union (U minus S)] is nonsingular. Also A[C]=0: the nullity of A[C] is the cycle count of P' minus 1, equal to d=|C|. In particular these shared chords never interlace one another in H.
+
+## Private copies and shared ordinary variables
+
+Form an alternating matrix M on C_R disjoint union C_B disjoint union U. Embed A in C_R union U with weight 1. Add a second copy of A in C_B union U, weighting each ordinary vertex u by x_u and each connector by 1, so an entry gains the product of the weights at its ends. A determinant test on M is equivalent to nonzero Pfaffian. Precisely,
+```
+Pf(M) = sum_{S subset U} Pf(A[C union (U minus S)]) Pf(A[C union S]) prod_{u in S} x_u .
+```
+Expand each perfect matching, distributing every ordinary–ordinary entry over its two colors. The color of the matching edge incident to a vertex u puts it in exactly one set. Each private connector can only be matched in its own color; matchings in the two color sets then factor. In characteristic two there are no signs, and different ordinary subsets are different monomials. Pins set forbidden color weights to zero at ordinary vertices, leaving both copies of every connector intact. The [Fourier quota filter](https://github.com/eliottcassidy2000/abstract-structures/blob/992256db3110d67a72a57730d5962d8904b43a47/cards/marked-ray-escape/chanpak-long-block-pfaffian-fourier-filter.md) therefore applies unchanged to ordinary block degrees; shared connectors consume no ordinary variable or quota.
+
+For b nonsingleton blocks and N=|U|+2d, pin whole-block colors in 2^b ways. Per assignment, one random evaluation and alternating elimination costs O(N^3) field operations, with false-negative probability at most |U|/|field| if the pinned polynomial is nonzero, and no false positives. A successful evaluation can be self-reduced at the same cubic cost: pin one unpinned ordinary vertex at a time. Linearity in its incident entries means one color preserves a nonzero Pfaffian. The one-row-and-column change has rank at most two, so its determinant test uses the small matrix determinant lemma and its inverse update costs O(N^2). Verify the returned coloring directly on the undilated permutations. Graph construction and writing the input are extra.
+
+## A sharp two-color socket budget
+
+Write B=A[C,U]. For either color's set S, its form is [[0,B_S],[B_S^T,A[S]]]. It is nonsingular iff B_S has full row rank and the alternating form A[S] restricted to ker B_S is nonsingular. Indeed a kernel vector (c,u) must have u in ker B_S and A[S]u in im B_S^T, the annihilator of ker B_S. When B_S has full row rank, a given such u has a unique c; if row rank is deficient there is already a nonzero kernel vector with u=0.
+
+In particular each color must receive at least r−1 ordinary chords, so |U|≥2(r−1). At equality, the entire decoder reduces to finding complementary column bases of B, with any long-block color pins retained. There is no remaining form to test. This threshold is sharp for every r: join successive circles in a path by **two ordinary transpositions** using distinct endpoints along each path edge. Put one transposition of each pair in each color. Each color connects the original circles by its own tree, hence gives a Hamilton circle. For r=1 take no switches. The tree is only a chart choice; the accepted original splits are independent of that choice.
+
+Checked the formula on 1,700 seeded permutation boards and 12,592 explicit split assignments, including 28 feasible boards with a non-Hamilton base. The 8,500 binary specializations compared matrix nonsingularity with parity of the directly enumerated allowed supports. This replay covers singleton ordinary chords; the ordered-dilation first-return argument handles long blocks and the color polynomial handles their pins.
+
+**Transfer.** Replicating only a *forced* overlap (two private connector copies), while preserving a single color decision for each ordinary comparison, removes an artificial Hamilton-frame assumption. This is an exact finite comparison test. In Gilbreath, it suggests separating shared seam evidence from independently chosen repairs before parity contraction; it supplies no bound on the actual prime-gap budget. For the absolute-shtuka project it distinguishes frame completion from the integral cost of a lift; no integral height estimate follows from this characteristic-two identity.
