@@ -38,6 +38,10 @@ For a deterministic bank, enumerate all bad contact tapes and their inverse supp
 
 **Boundary.** This theorem only starts at b≥S, and assumes arbitrary coordinate pairs/pins are available. It does not imply the same rates for prescribed short-range reads, nor sparsity of prime contact tapes, nor the anchored Gilbreath conjecture.
 
+## Beyond Pascal: every fixed scalar finite-field convolution
+
+The argument also applies over any fixed finite field to c=Gf mod z^n, for any fixed nonconstant scalar polynomial G with G(0)≠0. Use S=wt(G), replace r by deg(G), and keep equality-group comparisons and pins. Although contact weights need not be even, a nonzero guarded cluster still has output weight at least two: otherwise G would divide a nonzero monomial, impossible for a nonconstant polynomial with nonzero constant term. The singleton charge is exactly S. Thus the same cluster proof and the same optimum hold. In counting bad assignments, coefficients contribute only constant factors for a fixed support or a bounded-weight contact tape. The survival probability for a specified nonzero assignment is at most the support survival probability; conditional expectation can count the larger family of bad *supports*, which suffices since pinning one nonzero site excludes all assignments on that support. For fixed recovery, split any hidden difference across two disjoint supports, negating the second. A constant kernel is easier: simply use groups of size b+1.
+
 ## Exact finite checks of the two structural identities
 
 ```python
