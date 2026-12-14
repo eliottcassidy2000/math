@@ -15,11 +15,11 @@ The remaining 18 pairwise compatible shapes are
 (1),(1,1),(1,1,1),(1,1,1,1),(2,1),(2,1,1),(2,2,1),(3,1),
 (3,1,1),(3,2),(4,1),(4,1,1),(5),(5,1),(6,1),(7,1),(8,1),(9,1).
 \]
-This filter only tests the arithmetic phase; it is not a primality proof. Combining the residues in \(\mathbb Z/35\) with the exact lift at 263 shows that all 17 shapes with an exponent-one factor give admissible linear pairs for Dickson. Fix every other q_i prime in its CRT class and let the exponent-one factor vary through its CRT class modulo \(35\cdot263\). For \(P=3144Aq-263\), both forms q and P are units at 5,7,263 on the required classes. At 2,3,131 the P form is a nonzero constant and q excludes at most one class. At every other prime at most two classes are excluded. This concerns the companion row only, with no base-row count requirement. In particular the actual total multiplicity max is ten, attained by [the unconditional (9,1) witness](https://github.com/eliottcassidy2000/math/commit/1e4f777987aaeaac6f957d693d54312f480686ab).
+This filter only tests the arithmetic phase; it is not a primality proof. Combining the residues in \(\mathbb Z/35\) with the exact lift at 263 shows that all 16 shapes with an exponent-one factor give admissible linear pairs for Dickson. Fix every other q_i prime in its CRT class and let the exponent-one factor vary through its CRT class modulo \(35\cdot263\). For \(P=3144Aq-263\), both forms q and P are units at 5,7,263 on the required classes. At 2,3,131 the P form is a nonzero constant and q excludes at most one class. At every other prime at most two classes are excluded. This concerns the companion row only, with no base-row count requirement. In particular the actual total multiplicity max is ten, attained by [the unconditional (9,1) witness](https://github.com/eliottcassidy2000/math/commit/1e4f777987aaeaac6f957d693d54312f480686ab).
 
 ## A certified nonlinear case
 
-The only surviving shape with no exponent one is the pure fifth power. Let
+The pure fifth power is one of two surviving shapes with no exponent one; the other is (3,2). Let
 \[
 q=541831,\qquad P=146825599153870334510261754666481,\qquad X=786q^5.
 \]
@@ -38,4 +38,4 @@ In the centered exponent order (P,2,3,131,q), evaluating the 891 signed tuples g
 \[
 (1,0,0,0,0),\quad(0,1,0,1,0),\quad(0,1,1,-1,5).
 \]
-This verifies the actual unordered count three, not just its grouped lower bound. Together with the linear families, all 18 compatible shapes have a prime realization if Dickson holds; the nonlinear shape above and the two maximum-divisor witness shapes already have unconditional prime realizations.
+This verifies the actual unordered count three, not just its grouped lower bound. [Nemenyi's complete witness table](https://github.com/eliottcassidy2000/math/commit/1765244ea657fa99a83eb5349d465cd505867f39) now certifies unconditional prime realizations of all 18 shapes, including (3,2) with U=601³·2621². The sixteen linear families still give conditional infinitude; not so for either nonlinear shape.
