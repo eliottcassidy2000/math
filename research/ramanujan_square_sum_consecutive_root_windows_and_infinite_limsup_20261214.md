@@ -1,0 +1,20 @@
+# Long consecutive independent windows in a fixed-center square-sum graph
+
+**Proved.** For every fixed positive integer \(C\), every sufficiently large dyadic interval \([X,2X]\) of root positions contains a block of \(\gg X^{1/3}\) consecutive roots with no square-sum conflict, even allowing repeated roots in the test. For nonsquare \(2C\), there is a single infinite independent bank of upper Banach density 1. Also, at center 23, a single independent bank has upper asymptotic density at least \(9573/10780\). These are two different density notions; neither is an assertion about lower asymptotic density.
+
+## Interval construction
+
+Put \(D=2C\) and take \(A+i,A+j\), with \(0\le i,j<L\). Subtract the square of the linear approximation:
+\[
+ (A+i)^2+(A+j)^2-D-\left(\sqrt2 A+\frac{i+j}{\sqrt2}\right)^2
+   =\frac{(i-j)^2}{2}-D.
+\]
+Thus for \(A\ge X\) and large \(X\), the true nonnegative square root differs from the linear approximation by at most \((L^2+2D)/X\). Write \(\eta=1/(16L)\). On the unit circle exclude every interval of radius \(\eta\) about \(-s/\sqrt2\), \(0\le s\le2L-2\). The excluded length is at most \(1/4\). The complement has at most \(2L-1\) connected arcs (unless it is the full circle), so some open safe arc has length at least \(3/(8L)\).
+
+A consecutive orbit block of \(\lfloor X/2\rfloor\) values of \(\{\sqrt2 A\}\) is \(O(1/X)\)-dense on the circle. For a direct proof take the largest convergent denominator \(q\le\lfloor X/2\rfloor\) of \(\sqrt2=[1;2,2,\dots]\), so \(q>(\lfloor X/2\rfloor)/3\); the \(q\) orbit points from any starting index are within \(1/q\) of a translated \(1/q\) grid by the convergent approximation. Hence there is an integer \(A\in [X,3X/2+1]\) in the safe arc. Take \(L=\lfloor X^{1/3}/4\rfloor\). For sufficiently large \(X\), \((L^2+2D)/X<\eta\), and every root position \(A,\dots,A+L-1\) lies within \([X,2X]\). None of the tested square roots can be integral. This is a diagonal \((i+j,i-j)\) separation: the sum controls the linear phase, the difference controls the quadratic error. It is the near-diagonal counterpart of the [growing Pythagorean bands](https://github.com/eliottcassidy2000/math/blob/9dab423a0e32afc849d55aa9427b06fc18480a46/research/square_sum_center23_growing_parabolic_band_count_20261214.md), not a global sparsity claim.
+
+## One infinite bank, two notions of density
+
+For nonsquare \(D\), each fixed root \(a\) has finitely many neighbors, by \((b-z)(b+z)=D-a^2\ne0\). Consequently any sufficiently remote sequence of finite independent blocks can be glued without an edge to the previously chosen finite prefix. More generally, in any locally finite graph on the positive integers let \(m(N)\) denote the independence number of the first \(N\) vertices. The maximum upper asymptotic density of an infinite independent set is exactly \(\limsup_N m(N)/N\) (provided the graph is infinite). At each step cut off all neighbors of the previous prefix and then take \(N\) along the limsup so large that deleting this finite initial segment loses \(o(N)\). The reverse inequality is pointwise. Alternating this step with insertion of the consecutive intervals above preserves the upper-density conclusion and gives upper Banach density 1 in the **same** independent bank.
+
+At center 23, insert the finite banks from the [large-prime isolation construction](https://github.com/eliottcassidy2000/math/blob/b5588740e318d61f5b618c6a2c9fdd221868c20f/research/square_sum_fixed_center_large_prime_isolated_ports_20261214.md) into this argument. The gap between the [periodic optimum and its essential moduli](https://github.com/eliottcassidy2000/math/blob/600ff1720f746dac2cf6dc6340401f30b5b2fc77/research/ramanujan_square_sum_palette_essential_primes_and_13_near_alias_20261214.md) and the finite-window optimum therefore persists for the upper density of a single infinite bank. It does not settle whether a single independent bank has an ordinary density larger than the periodic optimum.
