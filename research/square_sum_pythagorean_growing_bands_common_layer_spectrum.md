@@ -25,7 +25,7 @@ The equation V²=h²D+2SL+L² reduces to this expression for k. If k is integral
 
 Put v=V/h and T=v²/(2L)−L/(2h²)−D/(2L). Then
 ```
-x=aT+(b/h)v,   y=bT−(a/h)v,   z=(v²+L²/h²−D)/(2L).
+x=aT+(b/h)v,   y=bT−(a/h)v,   z=h(v²+L²/h²−D)/(2L).
 ```
 Within each admissible u residue, v runs on a translated lattice of step 2L. Put R=sqrt(2ML/m). The upper height condition clips |v| at R+O_D(L), uniformly: the coordinate with coefficient m is at least mT−|v|, so a permissible |v| satisfies v²−(2L/m)|v|≤R²+L²/h²+D. Completing this square yields the outer radius R+O_D(L), since L≥1. In the other direction, when T≥0, both coordinates are ≤ m v²/(2L)+|v|. Hence |v|≤R−2L implies both upper bounds (if this interval is nonempty). For |v| above a sufficiently large D-dependent multiple of L both roots and z are positive. The equation x=y is a nonconstant quadratic in v (a≠b), so deleting it costs at most two points. These outer and inner intervals prove the uniform error, even when R is smaller than a constant times L. The logarithmic term and κ then follow from the [center-23 layer Dirichlet series](https://github.com/eliottcassidy2000/math/blob/9dab423a0e32afc849d55aa9427b06fc18480a46/research/square_sum_center23_growing_parabolic_band_count_20261214.md). The case Y=1 specializes to the [nearest layer for every primitive triple](https://github.com/eliottcassidy2000/math/blob/1ff83ec204397c68edbc6ea9332cb647bbf1aade/research/square_sum_every_primitive_pythagorean_tangent_20261214.md).
 
