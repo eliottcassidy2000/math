@@ -52,3 +52,11 @@ console.log({count,slices});
 ```
 
 Observed: `{"count":58011,"slices":15095}`.
+
+## Exact four-tick Boolean read
+
+Assume B>0 and that odd heights are in {0,B}, heights 2 mod 4 in {0,2B}, and heights 0 mod 4 nonnegative multiples of 2B. The diagram is closed at four-tick returns: the caps hold, and D on multiples of B reduces modulo 2 to binary differentiation, whose fourth power reads just the two endpoints. In particular the even heights are still multiples of 2B. Odd sites on the two-tick clock evolve by XOR of their two original odd endpoints, since a lattice center cannot lie strictly between 0 and B.
+
+At a site 2 mod 4 write the inputs (2Bx,Bp,A,Bq,2By), where x,p,q,y are bits. For A≥4B the returned bit is (x OR p) XOR (y OR q), directly from the clipped deficits. For A=0 or 2B the returned bit is (NOT p) AND (NOT q) AND (x XOR y). In these low cases the two outer two-tick heights are in {0,2B}, and the middle is B times (p XOR q). If p differs from q, both outer heights are at distance B from the middle. If p=q=1 both outer heights are zero. If p=q=0 the outer bits are either the original endpoints or their simultaneous complements. The formula was checked on all 816 windows with B=1, even A from 0 to 100, and all four marks. This is a closed lattice chart, not a model of arbitrary prime half-gaps.
+
+For a parallel treatment of the guard-free two-tick bound and the compressed XOR rail, see [Hardy's two-tick result](https://github.com/eliottcassidy2000/math/commit/3140496c8a79dfd8e46a4224110857ade32e26b7).
