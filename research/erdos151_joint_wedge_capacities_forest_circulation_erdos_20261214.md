@@ -22,6 +22,10 @@ On the path 0–1–2–3, give mates capacities (1,0,0,1) and all representativ
 
 On a bipartite support with cycles the same circulation is a necessary relaxation (after fixing or subtracting independent square debts where applicable). Its extra freedom is exactly the cycle space of H: after subtracting the chosen wedge paths the difference is a base circulation and cannot use pendant edges. Pin that difference to zero on any feedback-edge set leaving a spanning forest, and the formulation is exact again. There is one such equality per edge outside a spanning forest. No integrality or polynomial-time claim is made for the augmented cyclic system.
 
+This relaxation can genuinely lie even on C6. In cyclic parent/edge order use mate capacities (2,1,2,2,1,0) and representative capacities (2,0,1,1,2,2). The unpinned circulation is feasible but exhaustive checking of the 64 wedge words gives no joint assignment. One relaxation word has real representative loads (1,1,0,1,1,2); an alternating base circulation changes them to (2,0,1,0,2,1), which fits the reported capacities but is not the load of that word.
+
+**An exact bounded-cycle algorithm.** Instead of introducing integer period equations, pick a feedback-edge set F of size β, and branch only on the wedges using an edge of F. Their choices can be debited immediately. All remaining wedge paths lie on a forest, where the single circulation decides the rest, even when some wedges are omitted: the proof did not require a full wedge bank. A support edge belongs to at most 2Δ−2 wedges when the support maximum degree is Δ. This gives at most 2^((2Δ−2)β) forest-flow tests. This version applies to the post-square bare-wedge model when square turns have already been accounted for; it is not a result on arbitrary further ambient incompatibilities.
+
 ## Exact replay
 
 The code compares integral flow with exhaustive wedge words on 1,680 deterministic forest instances up to seven vertices, including disconnected examples. It checks each returned assignment or, on failure, checks the explicit violated cut. Results: 1,196 feasible and 484 infeasible.
@@ -107,4 +111,8 @@ for(let n=1;n<=7;n++)for(let t=0;t<240;t++){
 }
 if(count!==1680)throw Error('count');
 
+
+const cyc=instance(6,Array.from({length:6},(_,i)=>[i,(i+1)%6]));
+const cm=[2,1,2,2,1,0],cr=[2,0,1,1,2,2];
+if(!solve(cyc,cm,cr).word||brute(cyc,cm,cr))throw Error('unpriced cycle must give a false positive');
 ```
