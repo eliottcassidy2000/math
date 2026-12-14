@@ -68,3 +68,18 @@ To see the remaining entries, a failing family can use at most three distinct co
 * **Seven or more survivors.** A pencil holds at most six marks even in the full bank.
 
 This is a whole-chart erasure spectrum in a fixed eight-site experiment, not an edge-query error-correction table and not an asymptotic result in ambient dimension.
+
+## Equality at 40: six orbits, not just spreads
+
+[Euler's polarity rigidity at 20 and 55](https://github.com/eliottcassidy2000/abstract-structures/commit/4adf4029eb53c69427a42c240fd9d314843b8365) prompted the corresponding question for the five-survivor endpoint. It is not rigid: there are exactly **777** optimal multiplicity assignments on the labeled 35 Klein lines, forming six projective orbits. The following is an exact finite search, not an analytic orbit classification in higher dimension.
+
+| Points with 1, 2, 4 doubled incident lines | Doubled lines | Assignments (one orbit) |
+|---|---:|---:|
+| (15,0,0) | 5 | 56 |
+| (12,3,0) | 6 | 210 |
+| (8,6,1) | 8 | 105 |
+| (0,15,0) | 10 | 168 |
+| (0,12,3) | 12 | 210 |
+| (0,0,15) | 20 | 28 |
+
+At equality every projective point has total line multiplicity eight; its possible local states are exactly the seven singleton-double choices, 21 two-double choices with their sum omitted, and seven Fano cap choices with the complementary three directions omitted. That is the entire local menu, not a filtered sample. The [replay](https://github.com/eliottcassidy2000/math/blob/92f8fd8d496af2d7636788a04ec5003cab417cd8/04-computation/dyadic_40_mark_equality_orbits_20261214.js) enforces equality of the three descriptions of each geometric line, propagates those constraints, and branches over all options of a smallest remaining domain. This takes 1,216 nodes and verifies the pencil constraints again on each output. Elementary transvections generate GL(4,2); the replay checks that the orbit of one representative exhausts each profile. For D doubled lines each assignment lifts to 2^(40−2D) physical banks by independent choices for the singleton classes. Thus the total number of optimal banks on the fixed eight labeled sites is 118,452,518,940. These are deterministic finite counts.
