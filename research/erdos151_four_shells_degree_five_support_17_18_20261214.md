@@ -1,4 +1,4 @@
-# Four-shell reductions at support widths 17 and 18
+# Exact support ceilings at widths 17, 18, and 19
 
 **Finite results.** The largest triangle-free, K₂,₃-free graph on 17 vertices has 41 edges. The degree-five obstruction at 42 compresses to four root-label charts, independently of [the 126-chart proof](https://github.com/eliottcassidy2000/math/blob/61fc086696dfed5da1e104a366c59843c2cf2163/research/erdos151_exact_support_width_17_20261214.md). At 18 vertices, **44 edges are attainable at maximum degree five**, and 45 is impossible at that maximum degree. The addendum below closes the maximum-degree-six case as well, proving the exact 18-site ceiling of 44.
 
@@ -173,10 +173,29 @@ The inner search adds only edges preserving the forbidden-subgraph constraints a
 
 ## Two larger witnesses and an exact extension spectrum of this core
 
-Use the displayed 44-edge witness with its zero-based labels. Its graph of eligible parent pairs consists of the nonedges with common-neighbor count at most one. The only triples in that graph are {0,17,j}, for 9≤j≤16, and there is no eligible four-clique. In this host the pair {0,17} has codegree zero, so it can be used twice. Thus a new vertex attached to {0,9,17} gives **47 edges on 19 sites**. Two distinct nonadjacent new vertices attached to {0,9,17} and {0,10,17} give **50 on 20**. The two newcomers share exactly their parents 0 and 17. These are lower bounds on the unrestricted ceilings at those two widths.
+Use the displayed 44-edge witness with its zero-based labels. Its graph of eligible parent pairs consists of the nonedges with common-neighbor count at most one. The only triples in that graph are {0,17,j}, for 9≤j≤16, and there is no eligible four-clique. In this host the pair {0,17} has codegree zero, so it can be used twice. Thus a new vertex attached to {0,9,17} gives **47 edges on 19 sites**. Two distinct nonadjacent new vertices attached to {0,9,17} and {0,10,17} give **50 on 20**. The two newcomers share exactly their parents 0 and 17. The 19-site construction is extremal by the next section. The 20-site construction is a lower bound.
 
 More generally this particular 18-site core has five nonedges with codegree zero and 36 with codegree one, for 46 available common-neighbor slots. For t independent added sites the exact maximum of new edges is
 ```
 max_{0 <= z <= min(t,2)} [ t + 2z + min(t−z,46−3z) ].
 ```
 Here z is the number of three-contact additions; they must use distinct triples and each spends one slot at {0,17}, so z≤2. Each triple consumes three slots. A two-contact addition consumes one, and unused sites can be leaves. After fixing up to two distinct triples, every remaining pair slot can be spent independently on two-contact additions: different new neighborhoods then share at most two old vertices. Thus the upper bound is attained. This is an exact induced-core extension result, not a general edge ceiling at larger widths.
+
+
+## The unrestricted 19-site ceiling is 47
+
+A 48-edge chart on 19 sites must have maximum degree six or seven. At maximum degree at most five, the degree sum is at most 95. At maximum degree eight, use a root, its independent first shell, and the ten remaining sites: 8+20+17=45 edges at most. Higher root degrees leave nine or fewer outer vertices, giving at most 14 edges inside that shell and still less in total. For an alleged graph with at least 48 and maximum degree six or seven, delete edges away from the chosen root until exactly 48 remain. Since the 18-site ceiling is 44, every vertex of the resulting chart has degree at least four.
+
+Use the same [root-shell replay](https://github.com/eliottcassidy2000/math/blob/0ea5044e2f355004cca6f2f895a413bb9e31b486/04-computation/support_shell_exact_18_20261214.cpp). At root degree six the outer width is twelve, with ceiling 24 and one-deletion ceiling 20. At root degree seven the outer width is eleven, with ceiling 20 and one-deletion ceiling 17. These known small-width ceilings supply the label-incidence threshold and the inner lower-degree cut. The two independent compilations give:
+
+```sh
+g++ -O3 -std=c++20 -DORDER=19 -DDEG=6 -DUPPER=24 -DPREV=44 -DOUTERPREV=20 support_shell_exact_18_20261214.cpp -o support19_6
+./support19_6 48
+# excluded 48 charts 8142 nodes 45467465
+
+g++ -O3 -std=c++20 -DORDER=19 -DDEG=7 -DUPPER=20 -DPREV=44 -DOUTERPREV=17 support_shell_exact_18_20261214.cpp -o support19_7
+./support19_7 48
+# excluded 48 charts 913 nodes 84901
+```
+
+Together with the explicit extension of the 44-edge chart, this gives the exact values 41, 44, 47 on widths 17, 18, 19. The certificate concerns triangle-free, K₂,₃-free support graphs; no transfer to an unrestricted marked host is assumed.
