@@ -39,4 +39,13 @@ Let \(L=\lceil\log_2(2/\epsilon)\rceil\). Ignore all \(J\ge L\) as a single tail
 
 Writing \(N=\log_2(1/\epsilon)\) and \(e=\log_2 T\), the exponent in the state-count contribution at \(j=tN\), up to polynomial factors, is at most \(\min\{t,2-(2-e)t\}\). Its maximum on \(0\le t\le1+O(1/N)\) is the intersection \(2/(3-e)\). This is strictly less than one since \(0<e<1\). Approximating every gate length at the same conditional accuracy would miss this balance.
 
+## The symmetric split is optimal for the one-bit second moment
+
+This distinguishes the preceding calculation from an arbitrary choice of a latent representation. Suppose the desired one-bit joint law has fair marginals and correlation \(\rho=1-2q>0\). Allow any latent alphabet \(Z\) making \(X,Y\) conditionally independent. Write \(A=\mathbb E[(-1)^X\mid Z]\) and \(B=\mathbb E[(-1)^Y\mid Z]\); in particular \(\mathbb E AB=\rho\). The average of the two rowwise second-moment coefficients, with the input row taken uniformly, is
+\[
+ \sum_{x,y}\frac{\mathbb E[\mathbb P(X=x,Y=y\mid Z)^2]}{\mathbb P(X=x,Y=y)}
+ =\frac{\mathbb E[(1+A^2)(1+B^2)]-4\rho^2}{1-\rho^2}.
+\]
+For the equality expand the four sign pairs in \((1+xA)^2(1+yB)^2/[4(1+\rho xy)]\), \(x,y\in\{-1,1\}\). The worst row is at least this average. Now \(A^2+B^2\ge2|AB|\) and \(\mathbb E[A^2B^2]\ge(\mathbb E AB)^2=\rho^2\), so this coefficient is at least \((1+2\rho-3\rho^2)/(1-\rho^2)=(1+3\rho)/(1+\rho)=T\). Since \(0<\rho<1\), equality forces \(A=B=\pm\sqrt\rho\) almost surely, with the two signs balanced by the fair marginals. The symmetric split therefore minimizes this worst-row coefficient over **all** one-bit latent alphabets. This is optimality of the second-moment ingredient, not a converse for arbitrary banks or correlated block factorizations.
+
 **Context.** The latent product channel is related to [Wyner's common-information construction](https://doi.org/10.1109/TIT.1975.1055346) and [Cuff's channel synthesis](https://arxiv.org/abs/1208.4415), but the bound uses the explicit second moment above and a finite union bound, not an unquantified asymptotic soft-covering claim. The [deterministic register](https://github.com/eliottcassidy2000/math/commit/6e24b7890ecc16780e9ba74c22de0a10573f78d4), the [online uniform conditional threshold](https://github.com/eliottcassidy2000/math/commit/221cda6704dc444b3ca4ee96242f54ef934be433), and the [single-stage finite Hankel certificate](https://github.com/eliottcassidy2000/math/commit/3610dbd05e71effaecfad5e263958603761872d5) price different resources. No law for the consecutive-prime inputs is assumed.
