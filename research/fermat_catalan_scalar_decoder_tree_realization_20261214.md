@@ -18,6 +18,10 @@ The same support profile holds after rescaling the labels by a unit u and the co
 
 This is a restricted marked model and a transfer from a cyclic digit register to a geometric incidence object, not absolute-shtuka descent. The next physical bottleneck is local: evaluate the first nonzero rounding quantum on an actual family of flexible Catalan charts.
 
+## Subadditive component version
+
+[Hardy's mass-only quotient](https://github.com/eliottcassidy2000/math/commit/409f69da864a478dde11e23ead6ab681dca971c6) has index d and gives at most d−1 active components for arbitrary nonnegative tables. With subadditivity this becomes floor(log₂ d), independent of cycle rank. In each component the minimum cost for a mass class in the global cyclic quotient of order d is a subadditive function: add two realizing vertex assignments and apply subadditivity edge by edge. Apply the subset-collision doubling argument directly to these component menus. Equivalently double all vertex labels of the cheaper component subcollection and zero the dearer one, then restore the missing mass by a zero-edge assignment. For M=2^r−1, use separate balanced trees with palettes {1,2^i} for 1≤i<r; the same least-residue table and target M−1 force one token in each distinct nonunit denomination, hence r−1 active components. This sharp family uses one common subadditive table.
+ 
 ## Exact replay (Node.js)
 
 Checks 1,022 palettes at moduli 2–10, all 16,365 targets across 11 Mersenne moduli, and the exact marked vertex lift for each extremal target. A BFS on the realized coefficients checks the optimum independently of the cyclic carry proof.
