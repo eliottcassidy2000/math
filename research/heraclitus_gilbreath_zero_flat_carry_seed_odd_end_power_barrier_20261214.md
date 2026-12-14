@@ -25,3 +25,9 @@ For order five the following order-five seed has depth B+2=66 and first step of 
 It is Cauchy's seed, not a new construction; the new result is optimality among all odd-end seeds at that order. Slugged search replay: restrict the first increment in Cauchy's DFS to odd total length; the first success is at depth 66. The span proof eliminates depths 64 and 65 without enumeration and works for every order. The known 17/16 asymptotic overhead concerns this chosen amplification route and is not asserted optimal among all constructions.
 
 This carry bound is a finite constraint on frozen single-source sign interactions, not a lower bound on actual prime-cone height or a Gilbreath disproof.
+
+## Primewise version: an exact span test for every bridge budget
+
+In base p, the same capacity at fixed total S is **max(0,floor(log_p S)−v_p(S+1))** for any prime p. Without an incoming carry the low consecutive p−1 digits cannot start one. At the first other digit use operand digit sum p+S_i (at most 2p−2). Through the remaining non-top digits use sum p−1+S_i, sustaining the carry; at the top stop using sum S_i−1. Each required digit sum is attained by two digits in [0,p−1]. Kummer identifies this with the exact maximum binomial valuation at total S. Directly checked every split for p in {2,3,5,7} and S=1,…,512 (2,048 maxima).
+
+For [Gauss's primewise gluing budget](https://github.com/eliottcassidy2000/math/blob/5592085fef66f74c498ba4f6e7018df78adc7cc2/research/gilbreath_pascal_bridge_exact_carry_budget_and_primewise_gluing_20261214.md), this gives the exact worst carry cost if **all** splits of a specified span are allowed; for a fixed restricted bank it is a sharp per-span upper bound, not necessarily the attained maximum within that bank. In particular total p^k−1 has zero carry capacity at every cut, not only at a specially chosen split.
