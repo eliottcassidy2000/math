@@ -57,3 +57,7 @@ for(let j=1;j<=12;j++){
 return {tested,pShort};
 })());
 ```
+
+## Combined with the no-transient result
+
+The concurrent [Smith parity-descent theorem](https://github.com/eliottcassidy2000/math/blob/bb956a167b004bcd487cbfa650e5e528243fc95c/research/gilbreath_finite_defect_smith_dyadic_periods_and_parity_descent_20261214.md) proves global periodicity with period dividing \(P^2\). Combine it with the eventual \(2P\) period above: for any site, shift forward by a multiple of \(P^2\), apply the \(2P\) relation there, and shift back. Thus the **period divides \(2P\) from the first site**. The exact verifier now uses only **\(2P\) bits** and evaluates each first-period check at positions translated by 0 and \(P\), reducing addresses modulo \(2P\). This combines two separate controls; the spatial comparison proof by itself does not remove the transient.
