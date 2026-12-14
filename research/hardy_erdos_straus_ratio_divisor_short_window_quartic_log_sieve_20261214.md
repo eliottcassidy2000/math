@@ -42,6 +42,26 @@ Choose any strict (\eta<\delta^2(A-2\delta)/(4\zeta(2))), and choose \(\varepsil
 
 Thus one can take any strict positive exponent constant below (A^3/(108\zeta(2))) for (A\le3), or ((A-2)/(4\zeta(2))) for (A\ge3), optimizing the displayed elementary lower bound. The extra logarithm comes from the second independent harmonic sum of divisor labels; it does not force a witness for each prime.
 
+
+## Refinement: stagger the ratio cutoff by residual size
+
+[Riemann's independent proof](https://github.com/eliottcassidy2000/math/commit/bf9fa984a0e17aa2d7765de5707313cafcf0c8ed) and [Shannon's independent proof](https://github.com/eliottcassidy2000/math/commit/89824fd586a6af2f6b5c0c2b72af45c37b552c46) give the same quartic power with a uniform lower cutoff for the rows. A staggered cutoff gives a larger explicit coefficient. Put
+\[
+\mathcal C=\frac{1}{\zeta(2)}\prod_{\ell\ {\rm odd\ prime}}\left(1+\frac1{\ell(\ell+1)}\right).
+\]
+One may take any strict positive coefficient under \(\mathcal C A^3/48\) for \(A\le2\), or under \(\mathcal C (A-4/3)/4\) for \(A\ge2\).
+
+All labels are still bounded by \(S=(\log X)^\delta\), with \(\delta<\min(1,A/2)\), so the original cell modulus applies. For each pair separately set its row cutoff to \(H_{s,t}=5\max(s,t)^2\). For a fixed row, all permitted labels have height at most \(\sqrt{m/5}\), so the original injectivity check still holds. The progression error \(O(1/H_{s,t})\) now sums to \(O(\log S)\): there are at most \(2j\) pairs with maximum \(j\).
+
+To retain part of the Euler weight, use \(1/\varphi(m)=m^{-1}\sum_{b\mid m}\mu(b)^2/\varphi(b)\) and keep only \(b\le B_*\) for a fixed cutoff \(B_*\). A summand can occur only if \((b,4st)=1\), since the prescribed row is a unit modulo \(4st\). For such \(b\), CRT gives one progression modulo \(4stb\), whose harmonic sum is \((AL-2\log\max(s,t)-\log5)/(4stb)+O(1/H_{s,t})\), uniformly. For any fixed odd \(b\), put \(u=\log U\). The coprime pair sum with \(s,t\le U\) and \((st,b)=1\) has leading term
+\[
+ u^2 C_b+O_b(u+1),\qquad
+ C_b=\frac{1}{\zeta(2)}\prod_{\ell\mid b}\frac{\ell-1}{\ell+1}.
+\]
+Indeed \(\sum_{n\le V,(n,b)=1}1/n=(\varphi(b)/b)\log V+O_b(1)\); Möbius inversion for \((s,t)=1\) now runs only over divisors coprime to \(b\). Partial summation with the staggered log weight gives the main term \(C_b\delta^2(A-\frac43\delta)L^3\), with error \(O_b(L^2)\). Equivalently the expression integrates \(2u(AL-2u)\) from \(0\) to \(\delta L\).
+
+Sum these main terms with weights \(\mu(b)^2/(b\varphi(b))\), odd \(b\le B_*\), and apply the same reciprocal-prime factor \((1-\varepsilon)L+O(\log L)\) and Bonferroni truncation. The factor \(1/4\) from the mesh is unchanged. Taking \(B_*\) large then \(\varepsilon\) small makes the leading constant as close as desired to \(\mathcal C\delta^2(A-\frac43\delta)/4\), since the absolutely convergent local factor at odd \(\ell\) is \(1+(\ell-1)/(\ell(\ell-1)(\ell+1))\). Finally let \(\delta\) approach \(\min(1,A/2)\). No asymptotic for primes in the multiplied final CRT moduli is used here.
+
 ## Finite checks
 
 The replay finds the explicit identity above and validates injectivity of reduced ratios across 402 moduli-and-width instances (9,320 ratios). These finite checks are separate from the analytic asymptotic proof.
