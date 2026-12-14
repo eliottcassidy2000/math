@@ -13,13 +13,9 @@ The key distinction is between an old free edge (its endpoint can be demoted by 
 ## 2. A marked center: count only outsiders avoiding its isolated neighbors
 
 This part is valid for every maximum degree d. Let v have degree d, S=N(v), and let I be the isolates of G[S]. These are precisely the neighbors joined to v by a free edge. Put T=S−I, m=|T|, e=|E(G[T])|, and
-[
-U_0=Vsetminus (N[v]cup N(I)).
-]
+`U₀ = V \ (N[v] ∪ N(I))`.
 Write D=Σ_(a∈T)(d−deg(a)). Let r count the degree-d vertices in T that have a simple free mate in U_0, meaning an outsider with exactly one S-contact, a free edge to that parent. If no safe (d+1)-set exists, then
-[
-2|U_0| le (d-1)m-2e+r.
-]
+**2|U₀| ≤ (d−1)m−2e+r.**
 The inequality may use any upper bound on r, including m, the number of full-degree sites in T, or the number of such sites with free contacts in U_0.
 
 Proof: S is safe, since all cliques in it extend through v. Any outsider in U_0 with zero S-contacts extends S. An outsider with just one S-contact also extends S unless that contact is free. So there are w simple free mates and every other outsider in U_0 costs at least two S-contacts. There is at most one simple mate per parent under failure: remove a parent and insert two of its simple mates, nonadjacent because their edges to the common parent are free. This gives a safe (d+1)-set and keeps all of I. All the counted contacts go to T. At most D parents of simple mates have deficient degree, and by definition at most r have full degree, so w≤D+r. The total supply into T from outside N[v] is at most (d−1)m−2e−D. Combining lower demand 2|U_0|−w with supply yields the inequality. Since 2e≥m, a coarser sufficient condition is 2|U_0|>(d−2)m+r. The proof is uncapped in all free edges.
