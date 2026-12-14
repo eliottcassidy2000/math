@@ -52,3 +52,7 @@ Since ℓ≤d/4+sqrt(d)/8+3, after paying it the gap is at least
 15d/16 − 71 sqrt(d)/32 − 8 − 2/sqrt(d),
 ```
 which is positive for d≥25 (put z=sqrt(d)≥5 and use monotonicity). The forbidden support chart follows. This argument uses no assumption on free edges other than the existence of the one untouched maximum-degree center.
+
+## Scope after the all-contact improvement
+
+[The all-contact argument](https://github.com/eliottcassidy2000/math/blob/352b6c1fa9a0bf9cdeb6b8e66b3955387bede055/research/hadamard_erdos151_unmarked_center_quadratic_plus4_20261214.md) replaces the headline unrestricted-neighbor order allowance by four extra vertices. The distinct use of the present estimate is below that allowance: at d=100 it certifies 44, 46, 48, or 50 touched neighbors at order 5000, 5001, 5002, or 5003, respectively. In each case j=44 and the simple-support density lower bound before the order penalty is 316, while U(54)<268. This interpolation still uses only double-free support incidences.
