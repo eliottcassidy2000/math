@@ -31,3 +31,13 @@ Here j⊆i means a submask; b_i is the leftmost entry of row i of that run. Afte
 For an infinite extreme tail, a uniformly finite lifetime is equivalent to having a period that is a power of two. If D^t kills the binary tape, take 2^k≥t and use (1+shift)^(2^k)=1+shift^(2^k); conversely that identity kills a tape of period 2^k after at most that many steps. For instance an alternating infinite extreme tape loses every marked cell after depth one, yet its marked depth-one cones already overlap successively and cannot be disjointly covered by finite triangles. Lifetime and geometric merging genuinely need different reads.
 
 For finite tapes, this supplies a top-cap peeling rule: jump to the row immediately after the recorded last maximum, at which the next cap is smaller. It does not compute the lower heights in that row, and it does not supply a bounded frontier on the actual prime-gap tape. In particular it is not a proof of Gilbreath.
+
+## Quantitative high-band guard, not just strict exclusion
+
+For an interval containing intermediate values put
+$$
+ \delta=\min_{0<a_j<M}\min(a_j,M-a_j).
+$$
+Its apex is always at most **M−δ**. More generally, this holds for every affected cone if all intermediate entries on the tape lie in [δ,M−δ]. Induct on depth. If both parents have intermediate ancestors, they are both in [0,M−δ] and so is their difference. If exactly one parent has an intermediate ancestor, its interval differs by a single extreme top address from the other parent's interval; the intermediate must lie at that one end. The boundary recurrence reads only x or M−x, in [δ,M−δ]. The other parent is 0 or M, so their difference is again in [δ,M−δ]. At depth zero the bound is the given hypothesis. This handles any number of intermediate entries without amplifying perturbations by binomial coefficients.
+
+Consequently every cell *strictly above* M−δ is already classified by the maximum-run merger rule. The strict cut is optimal: for the top word (0,M−δ) with 0<δ≤M/2 and an ambient cap M, the first difference equals M−δ despite the intermediate ancestor. Append an M outside its interval if the cap is required to be attained on the tape.
