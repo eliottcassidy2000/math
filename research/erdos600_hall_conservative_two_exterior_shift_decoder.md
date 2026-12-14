@@ -39,3 +39,31 @@ For a trial z the exterior alphabet consists of the values of all anchor forms a
 If z=0, every shift vanishes, and all non-difference rows are unary or zero. Taking coordinatewise absolute values and then one LP finds this branch. Thus neither search needs to assume all terminals are live.
 
 If there are k supplied violations of the gradient condition, promote both exterior parents of each such row into the terminal set. Those rows become wholly terminal, and the remaining shifted comparisons are restrictions of a gradient on the original exterior with the violating rows removed. No row's cost is dropped. This is an extension within the finite Hall model, not a solution of the fixed-order Erdős #600 gap.
+
+
+### Exact finite comparison
+
+The following 125 one-terminal, three-exterior weighted instances compare the shifted anchor alphabet to all active minor rays. The three two-exterior comparisons have conservative shifts including nonzero shifts. All determinant and ratio comparisons remain within safe integer arithmetic for these fixtures. This tests the exact alphabet, not performance of the min-cut implementation.
+
+```js
+let seed=149;
+function rnd(b){seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed%b}
+const det=A=>!A.length?1:A[0].reduce((s,a,j)=>s+(j%2?-1:1)*a*det(A.slice(1).map(r=>r.filter((_,i)=>i!==j))),0);
+const I=Array.from({length:4},(_,i)=>Array.from({length:4},(_,j)=>+(i===j)));
+for(let c=0;c<125;c++){
+ const p=Array.from({length:3},()=>rnd(9)-4), terms=[], labels=new Set([0,...p.map(q=>-q)]), M=I.map(()=>1+rnd(5));
+ for(let u=0;u<3;u++)for(let v=u+1;v<3;v++){const r=[p[v]-p[u],0,0,0];r[u+1]=1;r[v+1]=-1;terms.push(r);}
+ for(let i=0;i<4;i++){const u=rnd(3),g=rnd(11)-5,r=[g,0,0,0];r[u+1]=1;terms.push(r);labels.add(-g-p[u]);}
+ terms.push([rnd(5),0,0,0]);
+ const R=[...terms,...I];const f=x=>{const den=x.reduce((s,a,j)=>s+Math.abs(a)*M[j],0);
+  return den?[terms.reduce((s,r)=>s+Math.abs(r.reduce((a,b,j)=>a+b*x[j],0)),0),den]:null;};
+ let b=null,t=null;const upd=(o,v)=>v&&(!o||v[0]*o[1]<o[0]*v[1])?v:o;
+ for(let i=0;i<R.length;i++)for(let j=i+1;j<R.length;j++)for(let k=j+1;k<R.length;k++){
+  const A=[R[i],R[j],R[k]];
+  b=upd(b,f(I.map((_,l)=>(l%2?-1:1)*det(A.map(row=>row.filter((_,j)=>j!==l))))));}
+ for(const x of labels)for(const y of labels)for(const z of labels)t=upd(t,f([1,x+p[0],y+p[1],z+p[2]]));
+ for(let mask=1;mask<8;mask++)t=upd(t,f([0,mask&1,mask>>1&1,mask>>2&1]));
+ if(b[0]*t[1]!==t[0]*b[1])throw Error([c,b,t]);
+}
+console.log("125 exact comparisons passed");
+```
