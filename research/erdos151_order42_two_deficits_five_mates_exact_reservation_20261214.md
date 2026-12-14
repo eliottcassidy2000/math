@@ -1,12 +1,12 @@
-# Order 42: the five-edge link with two deficits can only have four simple mates
+# Order 42: two deficits suffice in the five-edge untouched link
 
-**Restricted theorem for Erdős #151.** Let a graph of order 42 and maximum degree nine have an untouched degree-nine center v. Suppose its link has five edges and its link sites have total ambient degree deficit at least two. If there are at least five simple mates, there is a safe ten-set. With exactly two units of deficit, any remaining obstruction therefore has exactly four simple mates and 28 exact two-contact outsiders, with no larger contact sets. The four-mate chart and unrestricted problem are not decided here.
+**Restricted theorem for Erdős #151.** Let a graph of order 42 and maximum degree nine have an untouched degree-nine center v. Suppose its link has five edges and total ambient degree deficit at least two across its nine parents. Then there is a safe ten-set. This does not settle the zero- or one-deficit case, the all-touched case, or unrestricted Erdős #151.
 
-Use the [effective-contact test](https://github.com/eliottcassidy2000/math/blob/b1068122927f441e48630465f3df4e8e3d81d5ea/research/erdos151_triangle_free_link_effective_contact_gate_20261214.md). With 32 outsiders and at most 60 crossing contacts, its weaker credit 36 clears six or more simple mates; at most 59 clears everything. It remains to consider five simple mates and supply 60, where there must be at least 26 exact two-contact outsiders. The link must be a three-vertex path and three independent edges. Work in the actual host, not an induced graph chosen to alter crossing counts.
+Use the [effective-contact test](https://github.com/eliottcassidy2000/math/blob/b1068122927f441e48630465f3df4e8e3d81d5ea/research/erdos151_triangle_free_link_effective_contact_gate_20261214.md). With 32 outsiders and at most 60 crossing contacts, its weaker credit 36 clears six or more simple mates; at most 59 clears everything. There are at least four simple mates by the total contact supply, so only four and five simple mates remain. The exact two-contact counts are at least 28 and 26, respectively. At w=4 all other outsiders are exact and the 60 contacts are saturated. The link must be a three-vertex path and three independent edges. Work in the actual host, not an induced graph chosen to alter crossing counts.
 
 ## Charge actual pairs after reserving their two endpoints
 
-Write H for the simple support graph, F for the free-edge graph among the mates, and h=|E(H)|. A support here is any outsider with exactly two contacts, regardless of their free status. Both H and F are triangle-free, H⊆F, and H contains no K_(2,3). By the pinned [mixed-wedge DP](https://github.com/eliottcassidy2000/math/blob/3b62ab1508ec736d287f61ce943ecac240142723/04-computation/erdos151_order43_mixed_wedge_dp.js) (`maximum(5,-1)`, i.e. exact-two lower bound 26), the only possible nonnegative margins have h=4,5. The five-site ceiling is five.
+Write H for the simple support graph, F for the free-edge graph among the mates, and h=|E(H)|. A support here is any outsider with exactly two contacts, regardless of their free status. Both H and F are triangle-free, H⊆F, and H contains no K_(2,3). By the pinned [mixed-wedge DP](https://github.com/eliottcassidy2000/math/blob/3b62ab1508ec736d287f61ce943ecac240142723/04-computation/erdos151_order43_mixed_wedge_dp.js) (`maximum(5,-1)`, exact-two lower bound 26), the only possible nonnegative margins at w=5 have h=4,5. At w=4 an empty H would require 21 distinct mixed pairs on 4×5 sites, impossible, and at most four simple supports are possible.
 
 For each nonsimple site x, let B_x be its simple partners among mixed supports. Its required mixed crossed bill is C(|B_x|,2)−e(F[B_x])+2e(H[B_x]) by the ordinary wedge and forced triangle debits. At every nonsimple pair xy, reserve its actual multiplicity k∈{0,1,2} before assigning mixed rows. This does three things:
 
@@ -14,9 +14,9 @@ For each nonsimple site x, let B_x be its simple partners among mixed supports. 
 2. If k≥1, every a in B_x∩B_y forces an edge to its mate from each representative of xy by the [support triangle swap](https://github.com/eliottcassidy2000/math/blob/3b62ab1508ec736d287f61ce943ecac240142723/research/erdos151_untouched_center_order43_forced_triangle_debit.md). This forces B_x∩B_y to be independent in F.
 3. If k=2, every a in B_x∪B_y requires at least one adjacency to the doubled representatives by [Kaczynski's doubled-pair exchange](https://github.com/eliottcassidy2000/math/blob/ca96c29fe964eed16c99c17ab6d1c2d44968ec68/research/erdos151_touched_center_isolate_surcharge_20261214.md). Together with item 2, the total extra mate bill is |B_x|+|B_y| for k=2 and |B_x∩B_y| for k=1. This bill uses representatives with two nonsimple parents, distinct from every edge in the internal or mixed crossed bill.
 
-All these charges fit into 40−2e(F) mate slots after one parent contact at each mate. The replay reserves H and all nonsimple pair multiplicities first, then assigns each mixed row within the actual residual parent capacities and outside the link edges. A simple parent spends one slot on its simple mate; each parent also sees v and its link neighbors. Using individual capacities as if no vertex were deficient only *relaxes* the test: the two deficits are already used to obtain the lower bound of 26 exact sites. Unlike optimizing a scalar pruning certificate, these constraints keep the two endpoints of every reserved pair, as in [the atlas's two-cut reservation principle](https://github.com/eliottcassidy2000/abstract-structures/blob/c8490d2f5e56a1449b11caf76c6769cc33cdf821/abstract-concepts/erdos151-two-cut-pruning-after-reservation.md).
+All these charges fit into 8w−2e(F) mate slots after one parent contact at each mate. The replay reserves H and all nonsimple pair multiplicities first, then assigns each mixed row within the actual residual parent capacities and outside the link edges. A simple parent spends one slot on its simple mate; each parent also sees v and its link neighbors. Using individual capacities as if no vertex were deficient only *relaxes* the test: the two deficits are already used to obtain the lower bound on the exact sites. Unlike optimizing a scalar pruning certificate, these constraints keep the two endpoints of every reserved pair, as in [the atlas's two-cut reservation principle](https://github.com/eliottcassidy2000/abstract-structures/blob/c8490d2f5e56a1449b11caf76c6769cc33cdf821/abstract-concepts/erdos151-two-cut-pruning-after-reservation.md).
 
-The recursion identifies the eleven orbits of five-site masks under flipping the path ends and permuting or reversing the three independent edges. For each mask it enumerates F, H and the nonsimple multiplicities. If r nonsimple representatives are reserved it requires at least max(0,26−h−r) mixed pairs. A suffix convolution of single-row lower costs prunes impossible prefixes; it disregards compatibility with the prefix and is therefore an optimistic lower bound. All cross-row pair charges are nonnegative. There are 198 reserved cases that pass even this initial optimistic bill; no mixed assignment passes the exact budget and pair checks. This is a contact-chart replay, not a host graph enumeration.
+The recursion identifies eleven simple-mask orbits in each width under flipping the path ends and permuting or reversing the three independent edges. For each mask it enumerates F, H and the nonsimple multiplicities. If r nonsimple representatives are reserved it requires at least max(0,36−2w−h−r) mixed pairs. A suffix convolution of single-row lower costs prunes impossible prefixes; it disregards compatibility with the prefix and is therefore an optimistic lower bound. All cross-row pair charges are nonnegative. There are 2,921 and 198 reserved cases for w=4 and 5, respectively, that pass even this initial optimistic bill; neither width has a mixed assignment passing the exact budget and pair checks. This is a contact-chart replay, not a host graph enumeration.
 
 ```js
 
@@ -25,7 +25,8 @@ for(const [a,b] of L0){L[a]|=1<<b;L[b]|=1<<a;}
 const pc=Array.from({length:1024},(_,s)=>s.toString(2).replaceAll("0","").length);
 const ix=(m,n)=>Array.from({length:n},(_,i)=>i).filter(i=>m>>i&1);
 const C=n=>n*(n-1)/2;
-const w=5,x=4,U=32,need=26;
+function solveOrder(w){
+const x=9-w,need=36-2*w;
 const P=[];for(let a=0;a<w;a++)for(let b=a+1;b<w;b++)P.push([a,b]);
 function solve(){
 const seen=new Set,out={masks:0,patterns:0,bills:0,nonsimple:0,leaves:0,answers:0,maxSurplus:-Infinity};
@@ -43,7 +44,7 @@ for(let p=0;p<512;p++)if(pc[p]===w){
   const Fm=bil.slice(0,32).map(z=>P.reduce((u,[a,b],i)=>u+((z>>a&1)&&(z>>b&1)?K>>i&1:0),0));
   const KL=K&~linkforb;
   for(let H=KL;;H=(H-1)&KL){
-   const h=pc[H];if(h>=4&&h<=5){
+   const h=pc[H];if(h>=(w===5?4:1)&&h<=w){
     const A=Array(w).fill(0);for(const i of ix(H,P.length)){const[a,b]=P[i];A[a]|=1<<b;A[b]|=1<<a;}
     if(!P.some(([a,b])=>pc[A[a]&A[b]]>=3)){
     out.patterns++;
@@ -96,8 +97,12 @@ for(let p=0;p<512;p++)if(pc[p]===w){
 }
 return out;
 }
+return solve();
+}
 
-const z=solve();
-if(z.masks!==11||z.bills!==198||z.answers!==0)throw Error(JSON.stringify(z));
-console.log(z);
+for(const [w,bills] of [[4,2921],[5,198]]){
+ const z=solveOrder(w);
+ if(z.masks!==11||z.bills!==bills||z.answers!==0)throw Error(JSON.stringify([w,z]));
+ console.log(w,z);
+}
 ```
