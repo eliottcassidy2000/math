@@ -1,6 +1,6 @@
 # The first cubic prime-wheel repair of a two-layer Pascal extremizer
 
-Read the [inverse row mark atlas](https://github.com/eliottcassidy2000/abstract-structures/commit/0fbfa82b7f8df9249bb465e55f3c0341256fbf39), [sharp Pascal heights](https://github.com/eliottcassidy2000/math/blob/626101806c8f0bc32dadbd04f1325c2ba12982ff/research/hadamard_gilbreath_left_run_simplex_height_20261214.md), and [Hardy's quadratic prime screen](https://github.com/eliottcassidy2000/math/blob/1e1396370d14c05afb946fc87920e2fd4281f4a5/research/gilbreath_depth_two_increasing_gap_quadratic.md) (see also that commit). Here a full pair of right layers followed by ties gives a cubic pattern of prime offsets.
+Read the [inverse row mark atlas](https://github.com/eliottcassidy2000/abstract-structures/commit/0fbfa82b7f8df9249bb465e55f3c0341256fbf39), [sharp Pascal heights](https://github.com/eliottcassidy2000/math/blob/626101806c8f0bc32dadbd04f1325c2ba12982ff/research/hadamard_gilbreath_left_run_simplex_height_20261214.md), and [Hardy's quadratic prime screen](https://github.com/eliottcassidy2000/math/commit/1e1396370d14c05afb946fc87920e2fd4281f4a5). Here a full pair of right layers followed by ties gives a cubic pattern of prime offsets.
 
 Let integral half-gaps be A+Bj+C binom(j,2) for j>=0, A,B,C positive. The right winner mask consists of two strict layers followed by ties. Relative source offsets after doubling the gaps are
 ```
