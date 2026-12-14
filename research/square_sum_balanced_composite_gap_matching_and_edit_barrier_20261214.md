@@ -22,4 +22,4 @@ The endpoints of any maximal matching meet every edge. If the matching has q edg
 ```
 q ≫ M / (log M)^[(2^t−t−1)/(t−1)+o(1)].
 ```
-Taking t>1 sufficiently close to one proves the result, since the exponent tends to 2 log 2−1. In particular t=1.01 has exponent <0.4. For a fixed periodic palette above optimal at centers 23 or 287, finding one inadmissible pair of selected classes therefore forces Ω(M/log^0.4 M) physical deletions. This still does not give a positive-density matching or control unrestricted nonperiodic optimization.
+Taking t>1 sufficiently close to one proves the result, since the exponent tends to 2 log 2−1. In particular t=1.01 has exponent <0.4. For a fixed periodic palette above optimal at centers 23 or 287, finding one locally admissible conflict pair of selected classes therefore forces Ω(M/log^0.4 M) physical deletions. This still does not give a positive-density matching or control unrestricted nonperiodic optimization.
