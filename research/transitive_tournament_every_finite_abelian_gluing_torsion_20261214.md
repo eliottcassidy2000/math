@@ -1,0 +1,12 @@
+# Every finite abelian group occurs on a tournament with just one Hamiltonian path
+
+This is a marked divided-Frobenius gluing theorem, not a statement about the automorphism group or the path count. It strengthens the [cycle gain theorem](https://github.com/eliottcassidy2000/math/blob/c4d7cca4d3ffa73076e973fc8e34e36fd6e9f555/research/tournament_colored_overlap_cycle_gain_smith_torsion_20261214.md) in two ways: all finite abelian groups occur as the exact torsion module, and the underlying tournament can be transitive.
+
+Write \(G=\bigoplus_{j=1}^k\mathbf Z/n_j\) with \(n_j\ge2\). Use a common root \(r\), and for color \(j\) a separate ordered chain \(r,v_{j,1},\ldots,v_{j,n_j+1}\). Extend the orders to a total order of the vertex set starting at \(r\), and orient every arc forward. Color the consecutive chain arcs and the shortcut \(r\to v_{j,n_j+1}\) by \(j\). Every other arc gets a private color. For each arc \(s\to t\) of color \(j\), require the divided closure of \(x_s+u_j=x_t+w\); this is the two-slot multiset comparison. All individual arcs give flat reduced overlaps.
+
+Let \(b=x_r-w\) and \(a_j=u_j-w\). The chain of color \(j\) reads \(x_{v_{j,i}}=w+b+ia_j\). The shortcut reads \(x_{v_{j,n_j+1}}=w+b+a_j\), giving \(n_j a_j=0\). The first two chain edges give \(ba_j=0\) and \(a_j^2=0\) by the translated product equation. Every private color is eliminated by its own first equation. In particular, the arc between \(v_{j,1}\) and \(v_{\ell,1}\) has increment \(a_\ell-a_j\) or its negative. The product of its tail offset with that increment, modulo the equations already read, is \(a_j a_\ell\) in either orientation. Thus all mixed products vanish. Conversely, these equations kill the product condition on *every* arc: its tail offset is \(b+i a_j\) or \(b\), and its increment is linear in the \(a\)'s. The complete exact ring is
+\[
+ \mathbf Z[w,b,a_1,\ldots,a_k]\Big/
+   \big(n_j a_j,\ ba_j,\ a_j a_\ell:\ 1\le j,\ell\le k\big).
+\]
+It is the square-zero extension of \(\mathbf Z[w,b]\) by \(G\otimes_{\mathbf Z}\mathbf Z[w]\), with \(b\) acting by zero on the latter. In particular, no arc changes the underlying transitive tournament: it has exactly one Hamiltonian path. The trivial group is obtained with no bands. This explicitly separates ordinary Hamilton data from integral marked torsion; all variation lives in which translations are required to be the **same** on different arcs. It is a local test family, not a global shtuka.
