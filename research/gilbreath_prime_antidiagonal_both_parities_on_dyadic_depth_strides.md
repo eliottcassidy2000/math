@@ -1,0 +1,25 @@
+# Both parities proliferate on every fixed dyadic subsequence of actual prime antidiagonals
+
+Extend [Fermat's unconditional prime-antidiagonal divergence theorem](https://github.com/eliottcassidy2000/math/blob/34883f3ccd04a9ab1f7975617e852689b7b9403a/research/fermat_gilbreath_actual_antidiagonal_odd_count_diverges_20261214.md). Let p₀=3,p₁=5,… be the odd primes, x_i=(p_(i+1)−p_i)/2−1, and w_t=(D^t x)_(n−1−t), where D is adjacent absolute difference. For every **fixed** power of two P, among the w_t with t≡P−1 mod P, both the count of even cells and the count of odd cells tend to infinity as n tends to infinity. One may discard any bounded number of cells at either end. This is an unconditional thinning of the actual prime antidiagonal; it does not yet bound parity mass in a prescribed macroscopic depth band, establish a height cap, or prove Gilbreath.
+
+## 1. Exact Pascal decimation
+
+Write b_i=(p_i−1)/2 mod 2 and c_j for the binary Pascal transform of the reversed ending tape b_n,b_(n−1),…,b₀. The antidiagonal parity is c_(t+1) except for a possible toggle at t=0 (the subtraction of one on the normalized top row). For P a power of two, Lucas gives binom(Pj,i)≡0 mod 2 unless i is a multiple of P, and binom(Pj,Pk)≡binom(j,k). Hence `c_0,c_P,c_2P,…` is exactly the reversed Pascal transform of the decimated prime-ending tape b_s,b_(s+P),… with s=n mod P, through the endpoint (n−s)/P. There is no dependence on the prime endings between those sites.
+
+## 2. Each decimated tape retains two genuine block types
+
+For every fixed eventual dyadic period Q, the tape b_s,b_(s+P),… stays a positive Hamming fraction from every such periodic word, for each s∈[0,P−1]. Use [Maynard's dense clusters of consecutive primes in one residue, Theorem 3.3](https://arxiv.org/pdf/1405.2593#page=3) with modulus four and with fixed run length at least P Q. Both constant colors occur in a positive proportion of full prime windows through rank N (one can count starts below the prime value at rank N/2 to leave room), hence also in a positive proportion relative to the length of the sampled tape. Each full constant block contains at least Q consecutive decimated sites, giving a Q-block of the same color in that tape irrespective of alignment. At most P full starting positions map to the same first sampled index, and a sampled point belongs to at most Q of the resulting Q-blocks. A periodic candidate with j ones per period needs j corrections in every zero block and Q−j in every one block; at least one of those demands is nonzero. Summing demands and dividing by bounded overlap gives a positive Hamming fraction. This works with an eventually periodic candidate by ignoring its finite initial segment.
+
+## 3. Both sparse lanes are impossible
+
+If the number of one bits among c_P,c_2P,… were bounded along an unbounded sequence, pass to a fixed endpoint residue s. By Step 1 the transformed decimated tape has bounded support. Fermat's moving Lucas-column lemma (cited above) then forces agreement with an eventually dyadic-periodic tape outside a set of zero upper density, contradicting Step 2.
+
+If the number of zero bits were bounded instead, complement the entire reversed Pascal output, including the harmless single entry c₀. Under the involutive binary Pascal transform, the all-one column is the transform of the coordinate-zero unit spike. Thus the *input* is changed only at its reversed position zero, i.e. at the moving endpoint of the decimated tape. The same compactness argument still applies: after passing to a subsequence, at every fixed forward index the inputs eventually agree with the original decimated tape, and that pointwise agreement is all the moving-column lemma uses. Step 2 again gives the contradiction.
+
+This pins two independently nonempty color inventories on every fixed dyadic depth grid. It does not yet show how fast either count grows, nor where the surviving entries lie inside the grid.
+
+## Sources of the transfer
+
+- [Rule 90 spatial recovery and the optimal decimation staircase](https://github.com/eliottcassidy2000/math/commit/033c2f27d7f1377bd5edf2ab517ed70c90e537c3): dyadic decimation is an exact read, not a random thinning. Here the correct depth is t+1 rather than t.
+- [Coherent Frobenius walks at compatible strides and phases](https://github.com/eliottcassidy2000/math/blob/9b24dfa38e0133e127743fb1f854046fa2759b9f/research/projective_frobenius_coherent_walk_all_divisible_strides_and_phases.md): a coarse grid preserves the object only after fixing the alignment residue. Here s=n mod P selects the actual prime subtape.
+- [Basis-blind valuation-layer carries](https://github.com/eliottcassidy2000/math/blob/29844f070e403a9dfcd4aab5ce7a36a306f91c2d/research/projective_frobenius_basis_blind_prime_power_walk_exact_carry_cost_20261214.md): the act of forgetting a coordinate must be accounted for explicitly. Here complementing all output bits changes exactly one moving input coordinate, which is invisible to the forward compactification but indispensable to the finite identity.
