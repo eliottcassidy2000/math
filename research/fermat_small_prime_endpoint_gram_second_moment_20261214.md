@@ -125,3 +125,10 @@ if(min<0)throw Error('quotient distance');
 
 
 ```
+
+
+### Wider local moves also stall on these seven banks
+
+The [six 204-slot repairs found from the 205 seed](https://github.com/eliottcassidy2000/math/blob/4ee53829e3429a75a7aa16f3ec8b18be353e04df/research/fermat_mixed_endpoint_204_slots_exact_local_repair_20261214.md) and the distinct three-for-two 204-slot repair above are all locally terminal under **three deletions and two additions**. This is an exhaustive check of those seven named banks, not a census of all 204-slot banks. The six previous banks also have no two-out/one-in reduction; the new 204-slot bank separately has none (50 distance-79 opposite pairs and 140 at distance 79 or 80).
+
+For each deletion triple, reject if an opposite pair at distance 79 loses all three separations. From the remaining near pairs, construct two bitsets: rows that both added columns must hit, and rows at least one must hit. Intersect actual slot footprints with the first set before testing pairs against the second. Rows of initial distance at least 82 cannot block a three-deletion move. Adjacent minima are at least 69, so they cannot constrain these moves either. The [standalone C++ replay](https://github.com/eliottcassidy2000/math/blob/98d9f74bff4e2fdda263d9ee966fe73389f88e6b/04-computation/fermat_endpoint_small_three_out_two_in_20261214.cpp) uses seed indices 0 through 5 for the published two-for-one witnesses and index 6 for the independent bank above. Their counts of deletion triples passing the first test are 73,366; 60,877; 47,814; 89,733; 80,875; 62,559; and 55,184. No triple admits a valid pair of added raw slots. As in the [large-bank exchange problem](https://github.com/eliottcassidy2000/math/blob/14ae7505dd18f281738f9b15e453d5418a9865e5/research/fermat_phase_capacity_two_all_optimal_64_banks_20261214.md), a local minimum directs the next search to sideways steps or higher-arity replacements, not to a global lower bound.
