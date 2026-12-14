@@ -1,39 +1,39 @@
-# A single mixed cyclic count joins the two finite tame Tate marks
+# One mixed cyclic count joins two finite tame Tate marks
 
-**PROVED, finite tame level.** Let (K) be a (p)-adic local field with residue size (Q). Fix (ell
-e p) and (N=ell^n). For two split Tate curves, the separate symplectic conjugacy classes of calibrated tame inertia (gamma) and arithmetic Frobenius (F), together with the *fixed-point counts of mixed words*, determine the joint paired action. More precisely, **at most one additional cyclic-word count per pair of candidates** is needed, chosen from a representative of the first candidate. Separate classes alone do not suffice, even if one also counts every (gamma^x F). This is a candidate-comparison certificate, not an assertion of one universal nonadaptive query.
+**PROVED, finite tame level.** Let \(K\) be a \(p\)-adic local field of residue size \(Q\), and put \(N=\ell^n\) for \(\ell\ne p\). For two split Tate curves at this level, the separate symplectic conjugacy classes of calibrated tame inertia \(\gamma\) and arithmetic Frobenius \(F\), plus **at most one additional mixed cyclic-word fixed-point count per pair of candidates**, decide joint paired equivalence. The extra word can be chosen from a representative of the first candidate. Separate classes are insufficient even if supplemented by counts for every word \(\gamma^xF\).
 
-Inputs: [Littlewood's tame coordinates and infinite orbit](https://github.com/eliottcassidy2000/math/commit/f62c551c128bcfbc70692235769b10541d7b0b8a), [Weil's finite paired equivalence including a movable unmarked line](https://github.com/eliottcassidy2000/math/commit/50f51e0aced6ee54adfffec6b7e2a71001d2080c), and [Euclid's alternative counts-only bank over extensions](https://github.com/eliottcassidy2000/math/commit/cc953912829dfd4b4187b119722534f836585380). The archive analogy is the [rank-four A203069 seam](https://github.com/eliottcassidy2000/math/commit/20b9483509f7f8b5885380e2a4ac7c7ecc29739e): knowing the marginal arithmetic filter is not the same as finding a shared affine coset. Here the decisive extra mark is a mixed cancellation, and it can be queried with a scalar count.
+Inputs: [Littlewood's tame coordinates](https://github.com/eliottcassidy2000/math/commit/f62c551c128bcfbc70692235769b10541d7b0b8a), [Weil's finite paired criterion with movable line](https://github.com/eliottcassidy2000/math/commit/50f51e0aced6ee54adfffec6b7e2a71001d2080c), and [Euclid's counts-only bank over extensions](https://github.com/eliottcassidy2000/math/commit/cc953912829dfd4b4187b119722534f836585380). The [A203069 rank-four XOR seam](https://github.com/eliottcassidy2000/math/commit/20b9483509f7f8b5885380e2a4ac7c7ecc29739e) supplies the archival move: satisfying separate arithmetic filters does not identify a shared coset. Here one mixed cancellation detects exactly that missing compatibility.
 
 ## Exact comparison
 
-Write (R=ℤ/N), (H=\min(n,v_\ell(Q-1))), and choose joint calibrated generators so that
-[
- ρ(γ)=\begin{pmatrix}1&m\\0&1\end{pmatrix},
- \qquad
- ρ(F)=\begin{pmatrix}Q&a\\0&1\end{pmatrix}.
-]
-Here (m) is taken modulo (N), and the unramified Kummer coordinate (a) is well-defined modulo (ell^H). Indeed the tame inertia entry is the uniformizer valuation, the principal unit is (ell)-divisible, and a change of lift adds a multiple of (Q-1) to (a). The paired target is fixed, but the embedded cyclotomic line and its points are unmarked. By the finite paired criterion, equivalence is exactly the existence of **one** square unit (s^2) satisfying
-[
- m'=s^2m\pmod{\ell^n},\qquad a'=s^2a\pmod{\ell^H}.
-]
-The separate conjugacy classes give the same conditions but with possibly different square units. This one-generator version also follows directly by writing the lower-left entry (c) of a determinant-one intertwiner: it annihilates both cocycles and (Q-1); unless both matrices are the identity its upper-left entry is a unit, and the determinant equation removes (c) from the upper-right comparison.
+Write \(R=\mathbb Z/N\) and \(H=\min(n,v_\ell(Q-1))\). The calibrated matrices are
+\[
+ \rho(\gamma)=\begin{pmatrix}1&m\\0&1\end{pmatrix},
+ \qquad \rho(F)=\begin{pmatrix}Q&a\\0&1\end{pmatrix}.
+\]
+The inertia entry \(m\) is the uniformizer valuation modulo \(N\); the unramified coordinate \(a\) is defined modulo \(\ell^H\). Changing a lift changes \(a\) by a multiple of \(Q-1\). The fixed pairing target is retained, but not a root label or a chosen cyclotomic line. By the finite paired criterion, simultaneous equivalence demands **one** square unit \(s^2\) with
+\[
+ m'=s^2m\bmod\ell^n,\qquad a'=s^2a\bmod\ell^H.
+\]
+The separate conjugacy classes give these conditions with possibly different square units, by applying the same upper triangular representation criterion to the individual matrices.
 
-If a coordinate vanishes at its stated precision, there is no joint condition left to test. Otherwise let (v=v_\ell(m)<n), (w=v_\ell(a)<H). The unit ratios (r_m=m'/m) and (r_a=a'/a) of the stripped coordinates are each known to be squares at their respective precisions (n-v) and (H-w). A common square exists exactly when they agree modulo (ell^{\min(n-v,H-w)}); the square unit realizing the higher-precision ratio then realizes both. If (ell=2,H=1), this agreement is automatic since every unit is odd.
+If a coordinate is zero at its stated precision, no joint compatibility remains. Otherwise put \(v=v_\ell(m)<n\), \(w=v_\ell(a)<H\), and let \(r_m,r_a\) be the ratios after stripping the corresponding powers of \(\ell\). The separate classes say that the ratios are squares at precisions \(n-v,H-w\). A single square realizes both exactly when the ratios coincide at the smaller precision; take any unit square root of the more precise ratio and lift it to \(R\). If \(\ell=2,H=1\), overlap agreement is automatic, since both ratios are odd.
 
-For the remaining cases put (z=\max(0,v-w)), (y=ell^z), (S_y=1+Q+\cdots+Q^{y-1}), and (D=\min(n,H+z)). We have (v_\ell(S_y)=z) by the usual binomial valuation argument (odd (ell) with (Q\equiv1\pmod\ell), or (ell=2) with (Q\equiv1\pmod4)); (y=1) works when (z=0). Thus (S_ya) is divisible by (ell^v), and one can choose (x) with (xm+S_ya\equiv0\pmod{\ell^D}). This choice is independent of the lift of (a), since (S_y(Q-1)=Q^y-1).
+In the remaining cases set \(z=\max(0,v-w)\), \(y=\ell^z\), \(S_y=1+Q+\cdots+Q^{y-1}\), \(D=\min(n,H+z)\). Then \(v_\ell(S_y)=z\): when \(z=0\) this is immediate, and otherwise it follows by iterating the binomial valuation \(v_\ell(U^\ell-1)=v_\ell(U-1)+1\), valid for odd \(\ell\) with \(U\equiv1\bmod\ell\) and for \(\ell=2\) with \(U\equiv1\bmod4\). Consequently \(\ell^v\mid S_ya\) and one can choose \(x\) with \(xm+S_ya=0\bmod\ell^D\). This condition is independent of the lift of \(a\), since \(S_y(Q-1)=Q^y-1\).
 
-The mixed word (γ^x F^y) has upper diagonal (Q^y) and upper-right entry (xm+S_ya). Its fixed submodule in (R^2) has order
-[
- N\gcd(N,Q^y-1,xm+S_ya).
-]
-For the first candidate the order is maximal given (Q^y), namely (Nell^D). For the other candidate it is the same iff (xm'+S_ya'\equiv0\pmod{\ell^D}). Using the original cancellation this is equivalent to (S_ya(r_a-r_m)\equiv0\pmod{\ell^D}). Since (D-z-w=\min(n-v,H-w)), the single scalar count checks the exact missing compatibility. Hence all cyclic counts recover precisely the simultaneous **unit** orbit (the same proof uses separate count valuations in place of the marginal square conditions); the two marginal conjugacy classes upgrade it to the simultaneous **square** orbit. A common nonsquare rescaling preserves every count, so counts alone cannot generally do this. These are counts of fixed vectors of specified Galois elements, not an assumption that the corresponding fixed field has a given finite degree.
+The matrix of the word \(\gamma^xF^y\) has diagonal \((Q^y,1)\) and upper-right entry \(xm+S_ya\). Its number of fixed vectors is
+\[
+ N\gcd(N,Q^y-1,xm+S_ya),
+\]
+by taking the kernel of the row \((Q^y-1,xm+S_ya)\). The first candidate has the maximum \(N\ell^D\); the second matches iff \(xm'+S_ya'=0\bmod\ell^D\). Subtract \(r_m\) times the original cancellation: this is equivalent to \(S_ya(r_a-r_m)=0\bmod\ell^D\). Since \(D-z-w=\min(n-v,H-w)\), the count tests exactly the missing precision. Expressions involving ratios are independent of their lifts at this modulus: \(xm\) is congruent to \(-S_ya\) modulo \(\ell^D\) and \(S_ya\) is divisible by \(\ell^{z+w}\), so only the lower of the two ratio precisions is needed.
 
-## Hostile control and exact replay
+The same proof, with the counts of \(\gamma,F\) supplying the two truncated valuations instead of the separate square conditions, shows that the complete bank of cyclic element counts recovers exactly the simultaneous **unit** orbit. A common nonsquare rescaling leaves every count unchanged. Adding the two marginal conjugacy classes upgrades this to the simultaneous **square** orbit. The word count refers to fixed vectors of a specified Galois element, not to an assumed finite extension of specified degree.
 
-Use (Q=101), (N=125), and ((m,a)=(5,1)) against ((5,4)). Inertia agrees, and Frobenius agrees separately via the square (4); in every word (γ^x F) the upper-right entry is a unit on both candidates, so the counts agree. But (Q^5=1\pmod{125}) and (S_5=5\pmod{125}). The single word (γ^{-1}F^5) has (125^2) fixed points for the first and (125\cdot 5) for the second. These are actual tame Kummer coordinates over (ℚ_{101}), since the residue unit group has order (100).
+## Hostile control and replay
 
-The JavaScript replay below independently compares the mixed-count predicate to the direct simultaneous square orbit on **750,568** ordered pairs, with **26,984** pairs passing both separate classes but failing the joint test. The (N=125) run samples the displayed subset of inertia coordinates and exhausts the unramified coordinates; other listed levels are exhaustive.
+Set \(Q=101,N=125\), comparing \((m,a)=(5,1)\) to \((5,4)\). Inertia agrees and the separate Frobenius classes agree via the square \(4\). Every \(\gamma^xF\) gives an upper-right unit in both candidates, hence identical counts. But \(Q^5=1\bmod125\) and \(S_5=5\bmod125\); the word \(\gamma^{-1}F^5\) has \(125^2\) fixed points in the first case and \(125\cdot5\) in the second. Both coordinates are realizable over \(\mathbb Q_{101}\), whose residue multiplicative group has order \(100\).
+
+The exact replay compares the mixed-count predicate to the direct joint square orbit on **750,568** ordered pairs. There are **26,984** pairs that pass both marginal classes but fail the joint test. The \(N=125\) run samples the listed subset of inertia coordinates and exhausts the unramified coordinates; other listed levels are exhaustive.
 
 ```js
 let pairs=0, marginal=0, mixed=0;
@@ -68,4 +68,4 @@ for (const [l,n,Q] of [[2,4,3],[2,4,5],[2,4,17],[2,5,17],[3,3,7],[3,3,19],[5,2,1
 console.log({pairs,marginal,mixed});
 ```
 
-This is a local finite observation theorem. It neither constructs an absolute shtuka nor implies any global height estimate.
+This is a finite local statement, not a construction of an absolute shtuka or a global height estimate.
