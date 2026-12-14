@@ -50,3 +50,48 @@ function verify(k){
 
 for(let k=1;k<=24;k++)verify(k);
 ```
+
+## Depth follow-through: exact 5-clique threshold 258
+
+Independently of the separated-block construction, the seminar's [short continuous carry construction](https://github.com/eliottcassidy2000/math/blob/ecd36299e3b120ab43f9fc76bb6f8a5bb1a3524e/research/gilbreath_pair_cliques_near_minimal_single_source_depth_20261214.md) gives depth below (4/3)2^k at even k. Here is an exhaustive small-depth extension in the flat unit-source model.
+
+For k=2m, an extremal (m+1)-clique ordered in time has p_i=2i for 0<=i<m, and s_i=2(m−i) for 0<i<=m. In fact every edge forces a climb of at least 2 and the penultimate p is at most k−2, trapping all previous p exactly; reverse the argument for s. At the two endpoints s_0>=k and p_m>=k. Since p_m is a flat binomial valuation, it needs a prefix of at least 2^k steps (there cannot be k carries below that depth), and the gate must precede the source. Therefore N>=2^k+1. For each source at the remaining small depths, put candidate gates in the corresponding valuation buckets, then retain only chains in which every ordered pair meets the exact bridge test.
+
+    k      modulus   clique size   first depth
+    2      16        2             5
+    4      64        3             18
+    6      256       4             67
+    8      1024      5             258
+
+At depth 258 the source coordinate is (93,165), and the marks are (0,2),(2,55),(18,95),(26,127),(91,165) in step-count coordinates. Their prefix valuations are (0,2,4,6,8), with suffix valuations (8,6,4,2,0). There is no extremal clique at depth 257. This is only a flat, unit-source optimum; a signed background may change integer valuations, and several weighted sources may shorten cones.
+
+Exact search (JavaScript):
+```js
+const search = (cap,k)=>{
+ let m=k/2, pc=new Uint8Array(2*cap+4);
+ for(let x=1;x<pc.length;x++)pc[x]=pc[x>>1]+(x&1);
+ const v=(a,b)=>pc[a]+pc[b]-pc[a+b];
+ for(let N=2**k+1;N<=cap;N++)for(let X=1;X<N;X++){
+   const Y=N-X,C=Array.from({length:m+1},()=>[]);
+   for(let x=0;x<=X;x++)for(let y=0;y<=Y;y++){
+     if(x===X&&y===Y)continue;
+     const p=v(x,y),s=v(X-x,Y-y);
+     if(p===0&&s>=k)C[0].push([x,y,p,s]);
+     if(p>=k&&s===0)C[m].push([x,y,p,s]);
+     if(p>0&&p<k&&!(p&1)&&p+s===k)C[p/2].push([x,y,p,s]);
+   }
+   if(C.some(c=>!c.length))continue;
+   const S=[];
+   function go(i){
+     if(i===C.length)return true;
+     for(const u of C[i]){
+       if(S.some(t=>t[0]>u[0]||t[1]>u[1]||t[0]+t[1]>=u[0]+u[1]||t[2]+v(u[0]-t[0],u[1]-t[1])+u[3]>k-2))continue;
+       S.push(u);if(go(i+1))return true;S.pop();
+     }return false;
+   }
+   if(go(0))return {k,N,X,Y,S};
+ }return {k,cap};
+};
+for(const [k,N] of [[2,5],[4,18],[6,67],[8,258]])
+  if(search(N,k).N!==N) throw Error("depth threshold");
+```
