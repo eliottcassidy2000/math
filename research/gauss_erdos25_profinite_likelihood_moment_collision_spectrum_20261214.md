@@ -42,6 +42,16 @@ Locally, any nonempty decreasing event contains the all-zero tuple, of Q-mass u^
 
 Conversely, take the decreasing event that all flags are zero at every collision prime in a finite set, skipping p≤k. If j_p tapes use p and d_p distinct first residues occur there, its exact ratio is the product of (1−d_p/p)/(1−1/p)^(j_p), which is 1+(j_p−d_p)/p+O_k(p^(-2)) at each prime. Since j_p−d_p≥1, these products are unbounded when the collision reciprocal sum diverges. A general Ferrers error is an upper-minus-lower strip, not a decreasing event, so this criterion does not replace the sharp power for arbitrary strips.
 
+### Exact local decreasing factor, regardless of deeper collisions
+
+For p≥2j, where j is the number of active anchors at p, let s be the number of singleton first-digit classes and c the number of nonsingleton first-digit classes. The exact optimal local ratio over decreasing events is
+```
+C_p = (1−c/p) / ((1−1/p)^j + (s/p)(1−1/p)^(j−1)).
+```
+The optimizing event accepts the all-zero tuple or exactly one positive coordinate in a singleton class. In particular deep branch collisions do not change the large-prime optimum at all.
+
+To prove this, start from any decreasing event with ratio at least 1. Erase the part where any coordinate of one nonsingleton class is positive. If that removes no positive P-mass there is no loss in the ratio. Otherwise some accepted P-tuple has the whole class positive, so downward closure includes a separate tuple with depth exactly 1 at each class member and zeros everywhere else. These disjoint Q-atoms have total mass at least 2(1−1/p)^j/p≥1/p, while the erased P-mass is at most 1/p. The ratio does not decrease. Repeat for every nonsingleton class. Remove any remaining states with two singleton positives, which have P-mass zero, by intersecting with the corresponding decreasing event. Each remaining singleton-positive atom has the same likelihood (1−1/p)^(-(j−1)), at least the all-zero likelihood. Enlarging to include all those atoms therefore maximizes the ratio. The stated masses now follow. The global optimal decreasing factor is the product of the exact one-prime suprema (the finitely many small-prime suprema can be kept abstract), since finite products of maximizing or arbitrarily near-maximizing downsets attain the finite product and the layer-cake upper bound passes to the infinite tape.
+
 ## Exact two-tape calibration
 
 With u=1−1/p and s=v_p(α−β) finite, the local likelihood moment equals
