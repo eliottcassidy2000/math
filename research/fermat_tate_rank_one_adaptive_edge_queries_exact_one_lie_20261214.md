@@ -76,3 +76,42 @@ let tests=0;
 for(let n=2;n<=10;n++)for(let x=0;x<2**n;x+=2)for(let l=0;l<=n+budget(n);l++){solve(n,x,l);tests++;}
 console.log(tests);
 ```
+
+## Partial-support replay
+
+Checks 57,784 runs at g=2,…,9 across every nonempty support size, cut, and single-lie position through the promised budget. Variables are numbered in support-first order, which loses no query options.
+
+```js
+function budget(g,t){const z=g-t;let k=z;while(t-1>2**(k+1)-2**(z+1)-(k-z))k++;return k;}
+function solve(g,t,x,bad){
+ const z=g-t,k=budget(g,t),C=[],r=new Uint8Array(g);let at=1,q=0;
+ const read=(a,b)=>(((x>>a)^(x>>b))&1)^Number(++q===bad);
+ for(let j=1;at<t;j++){
+  const m=Math.min(t-at,2**(k+1-j)-1),V=[0,...Array.from({length:m},(_,i)=>at+i),0],Y=[];
+  for(let i=0;i<m;i++)Y.push(read(V[i],V[i+1]));
+  C.push([V,Y]);at+=m;
+ }
+ const P=Array.from({length:z},(_,i)=>read(0,t+i));
+ let found=false;
+ for(const [V,Y] of C){
+  const m=Y.length;if(found)continue;
+  Y.push(read(V[m],0));
+  if(Y.reduce((a,b)=>a^b,0)){
+   let l=0,h=m;while(l<h){
+    const mid=(l+h)>>1;
+    if(read(V[l],V[mid+1])!==Y.slice(l,mid+1).reduce((a,b)=>a^b,0))h=mid;else l=mid+1;
+   }
+   Y[l]^=1;found=true;
+  }
+ }
+ for(let i=0;i<z&&!found;i++)if(read(0,t+i)!==P[i]){P[i]=read(0,t+i);found=true;}
+ for(const [V,Y] of C)for(let i=0;i<V.length-2;i++)r[V[i+1]]=r[V[i]]^Y[i];
+ for(let i=0;i<z;i++)r[t+i]=P[i];
+ if(q>g+k||r.some((v,i)=>v!==(x>>i&1)))throw Error([g,t,x,bad,q]);
+}
+let tests=0;
+for(let g=2;g<=9;g++)for(let t=1;t<=g;t++)for(let x=0;x<2**g;x+=2)for(let f=0;f<=g+budget(g,t);f++){
+ solve(g,t,x,f);tests++;
+}
+console.log(tests);
+```
