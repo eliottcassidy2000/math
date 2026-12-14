@@ -62,3 +62,39 @@ for(let j=0;j<16;j++){orbit.push(x);x=x*256%p;}
 if(Math.min(...orbit)!==33676)throw Error("reflection witness");
 console.log(a,b);
 ```
+
+## Addendum: the full unmarked observer has no other row symmetries
+
+The time-dihedral qualifier is unnecessary for the **row action**, even if the two primes' slots are not labeled separately and answer flips are allowed. Use Hamming distance of whole response rows, which is invariant under every slot permutation and answer flip. Any two rows with the same large-prime phase differ in at most 2521 positions. Different large-prime phases differ in at least **136,722** positions just on their large-prime slots (replay below). Thus distance at most 2521 intrinsically partitions the global rows into their 64 large-prime classes. A nonconstant column is a large-prime column exactly when it is constant on each such class: the only alternative would be a small-prime column depending on the residue alone, which was excluded above. Hence every row symmetry preserves both banks, and induces a permutation of each local phase set. Ignore the interchangeable constant columns.
+
+The large row-distance relation 137,152 is exactly the 64-cycle, as in [Erdős's local reconstruction](https://github.com/eliottcassidy2000/math/blob/d7c713fcfe8bfd8f3b9ee7d95b350c17b11dfc62/research/fermat_phase_large_probe_dihedral_slot_orbits_erdos_20261214.md). Here is the complementary small-bank rigidity proof. The 1260 small-prime rows have exactly twelve distance histograms, distinguishing their residues mod 12. Write a small index as r+12a with a mod 105. In class 0, distance 1212 selects a cycle with steps ±16, coprime to 105. Compose with a known shift by twelve to fix a=0. The only remaining possibilities on class 0 are identity or a↦−a.
+
+From each class-0 row, distance 1220 to class 1 picks one row, at offset 70 in the a coordinate. Thus the possible reflection would act as b↦140−b on class 1. That is impossible: the Hamming distances from class-0 index a=0 to class-1 indices b=0 and b=35 are 1242 and 1260. So class 0 is fixed pointwise. Every class 1 through 10 has a named unique-distance matching from class 0; one from class 1 reaches class 11. These propagate pointwise fixation everywhere. Now the small-bank action fixes mod 4, so the large cycle may rotate only by multiples of four and cannot reflect. This proves that the entire row automorphism group of the unmarked response table is exactly C₁₀₅ × C₁₆, even without assuming time-dihedral maps.
+
+```js
+function pp(a,n,p){let z=1;for(;n;n>>=1,a=a*a%p)if(n&1)z=z*a%p;return z;}
+function smallD(){
+ const p=2521,L=1260,sq=new Uint8Array(p);for(let a=0;a<p;a++)sq[a*a%p]=1;
+ const W=Array.from({length:L},(_,i)=>{const n=8+i,a=pp(2,pp(2,n-1,1260),p),C=pp(2,2*n+3,p),F=(a*a+1)%p,R=new Uint32Array(79);
+ for(let k=0,x=(a+1)%p;k<p;k++){if(sq[(x*x-F+p)%p])R[k>>5]|=1<<(k&31);x+=C;if(x>=p)x-=p;}return R;});
+ function pop(x){x-=x>>>1&0x55555555;x=(x&0x33333333)+(x>>>2&0x33333333);return ((x+(x>>>4)&0x0f0f0f0f)*0x01010101)>>>24;}
+ return W.slice(0,12).map(ww=>W.map(v=>v.reduce((s,b,k)=>s+pop(b^ww[k]),0)));
+}
+function largeRowDistances(){
+ const p=274177,sq=new Uint8Array(p);for(let x=0;x<p;x++)sq[x*x%p]=1;
+ const row=k=>{const W=new Uint32Array(Math.ceil(p/32));let x=2;for(let i=0;i<p;i++){if(sq[(x*x-2+p)%p])W[i>>5]|=1<<(i&31);x+=k;if(x>=p)x-=p;}return W;};
+ function pop(x){x-=x>>>1&0x55555555;x=(x&0x33333333)+(x>>>2&0x33333333);return ((x+(x>>>4)&0x0f0f0f0f)*0x01010101)>>>24;}
+ const base=row(1),ds=[];for(let j=0,k=1;j<64;j++,k=k*4%p)ds.push(row(k).reduce((s,a,i)=>s+pop(a^base[i]),0));return ds;
+}
+const H=smallD(),DL=largeRowDistances();
+function fail(x){if(!x)throw Error("metric rigidity");}
+fail(Math.min(...DL.slice(1))===136722 && String(DL.flatMap((x,i)=>x===137152?[i]:[]))==="1,63");
+const hist=row=>JSON.stringify(row.reduce((m,x)=>{m[x]=(m[x]||0)+1;return m;},{}));
+fail(new Set(H.map(hist)).size===12 && H.every((r,a)=>r.every((d,b)=>(d===0)===(a===b))));
+const slices=(a,b)=>H[a].filter((_,j)=>j%12===b);
+const find=(a,b,h)=>slices(a,b).flatMap((d,i)=>d===h?[i]:[]);
+fail(String(find(0,0,1212))==="16,89");
+const dist=[1220,1211,1213,1214,1219,1222,1213,1213,1213,1215];
+fail(dist.every((x,j)=>find(0,j+1,x).length===1) && String(find(0,1,1220))==="70");
+fail(slices(0,1)[0]===1242 && slices(0,1)[35]===1260 && String(find(1,11,1221))==="93");
+```
