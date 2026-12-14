@@ -64,3 +64,13 @@ let total=0;for(const [Q,B] of [[1,2],[2,2],[4,2],[8,2],[2,4],[4,4],[8,4],[2,8],
 console.log(total);
 
 ```
+
+## Every permitted weight: give each lane a consecutive arc of blocks
+
+Following [Parmenides's deletion-only repair](https://github.com/eliottcassidy2000/abstract-structures/blob/a04983219f1c094bc8b9621212b9f62714e10ed2/abstract-concepts/gilbreath-newton-deletion-only-weight-stability.md), the **global** distance to joint extremizers can also be priced exactly at every allowed weight W=Q,Q+2,…,Q(B−1) in this special r=Q(B−1) sector. Here lane counts must be odd, not necessarily one. The closest length-Q run is still the maximum-overlap window and its distance is W+Q−2M. The exact worst-case distance is
+\[
+W+Q-2(\lfloor W/B\rfloor+1).
+\]
+Indeed the average window weight is W/B; equality of all windows would force Q-periodicity, impossible since B is even and all lane counts are odd.
+
+For the matching construction choose any odd lane quotas w_u∈[1,B−1] summing to W. Process the lanes u=0,…,Q−1. Assign each lane to the next w_u blocks in a single round-robin list 0,1,…,B−1,0,…. No lane ever uses a block twice. In the first x lanes the block counts differ by at most one and, as a vector indexed by block, are nonincreasing: the extra counts occur in a prefix of the block list. Let F_j(x) count those labels in block j; its total is T_j=F_j(Q). A Q-window crossing blocks j→j+1 has T_j+F_(j+1)(x)−F_j(x). Away from the wrap this is at most T_j≤ceil(W/B). At the wrap its bound is T_(B−1)+1=floor(W/B)+1. Thus the average/aperiodicity lower bound is sharp even for a fixed prescribed multiset of odd lane quotas, indeed for any ordered list of quotas. The calculation is of the worst arrangement conditional on those quotas, not a statement that all arrangements have the same radius. The exact run-conditioned results above still apply only at minimum W.
