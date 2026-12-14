@@ -47,3 +47,50 @@ for(let b=0;b<=k-j;b++)for(let z=0;z<=Math.min(b,j*j);z++)for(let s=0;s<=Math.mi
 if(configs(18).length!==0)throw Error("18-edge profile survived");
 ```
 The code is the displayed inequalities, with minimum link degree one, and does not add any assumptions on actual graph edges. This closes the marked case. The unmarked case remains the previously established 27-edge result, not an improvement claimed here.
+
+## Two disjoint pools raise the arbitrary bound to twenty
+
+The earlier eighteen-edge result is included in the following stronger statement: **at most 20 arbitrarily placed free edges still suffice**. Keep q=k−j−b for the number of free edges not yet accounted for.
+
+* **Full zero group plus a clean pair.** Assign zero exceptions to isolates. Each group has size ≤j, so there are at least A=max(0,z−j(j−1)) groups of exactly j zero vertices. Each clean edge bucket has size ≤j+1, so at least B=max(0,ceil((C−e)/j)) buckets have a pair of visitors. Select two per such bucket. For every group/bucket pair, remove the j isolates and one endpoint of the bucket's link edge; add the j zero vertices and the two clean visitors. The zero group and clean pair are independent on their own. No triangle can meet a zero vertex: it has no T-neighbors, the clean pair is independent and the zero group is independent. Thus it is safe if no unaccounted free edge joins the two chosen groups; all cliques through the clean pair alone still extend by the omitted endpoint. An unaccounted edge can spoil at most one group/bucket pair because the groups and the buckets in this transversal are respectively disjoint. Therefore AB>q suffices.
+* **Two good simple groups.** For a∈T take the good simple visitors whose sole T-neighbor is a and whose edge to it is free. Each such group is independent, has size at most j+1, and different groups are disjoint. When two groups together contain j+3 vertices, remove their two parents and the j isolates. Add j+3 visitors from those groups. They have no retained T-neighbors and induce a bipartite graph, so without any free edge among the additions the swap is safe. Choose a fixed set of visitors from each qualifying pair. A free edge between the groups must be unaccounted for and can spoil at most one such pair, no matter which subsets were chosen. Thus more than q qualifying pairs suffices.
+
+As before at least g=max(0,s+z−j²) good simple visitors exist. Trim to any g of them, and enumerate the nondecreasing sorted group sizes from zero to j+1 over m sites with that sum. This gives a lower bound for qualifying pairs without inspecting the host graph. At k=20 the first ledger has 47 profiles, and the two tests eliminate them all. At k=21 five profiles remain; the certificate does not prove the statement there.
+
+```js
+
+function configs(k){
+const out=[];
+for(let j=1;j<=9;j++){const m=9-j;if(m===1)continue;
+for(let b=0;b<=k-j;b++)for(let z=0;z<=Math.min(b,j*j);z++)for(let s=0;s<=Math.min(b-z,(j+1)*m);s++)for(let e=Math.ceil(m/2);e<=m*(m-1)/2;e++){
+ if(2*e>8*m-60+2*z+s)continue;
+ const lo=Math.max(0,90-b-2*z-s-8*m+2*e);
+ let hi=Math.min(30-b,(j+1)*e-Math.ceil(s/2),Math.floor(((j+1)*m-s)/2));
+ if(z>0)hi=Math.min(hi,j*e+Math.min(8,Math.floor((8+k-j-b)/2)));
+ if(z>k-j-b)hi=Math.min(hi,j*e-Math.ceil(Math.max(0,s+z-j*j)/2));
+ for(let C=lo;C<=hi;C++)out.push([j,b,z,s,e,C,8*m-2*e-2*C-s]);
+}}return out;}
+
+function goodSitePairs(m, j, g){
+ let best=Infinity;
+ function step(seq, r, last){
+  if(seq.length===m){if(!r){let v=0;for(let a=0;a<m;a++)for(let b=a+1;b<m;b++)if(seq[a]+seq[b]>=j+3)v++;best=Math.min(best,v);}return;}
+  for(let x=last;x<=j+1&&x<=r&&x*(m-seq.length)<=r;x++)step([...seq,x],r-x,x);
+ }
+ step([],g,0);return best;
+}
+function tight(k){
+ const before=configs(k);
+ return before.filter(([j,b,z,s,e,C])=>{
+  const q=k-j-b,m=9-j,numFull=Math.max(0,z-j*(j-1));
+  const numRich=Math.max(0,Math.ceil((C-e)/j));
+  if(numFull*numRich>q)return false;
+  const g=Math.max(0,s+z-j*j);
+  return goodSitePairs(m,j,g)<=q;
+ });
+}
+const output=[18,19,20,21].map(k=>[k,configs(k).length,tight(k).length]);
+if(JSON.stringify(output)!=="[[18,0,0],[19,7,0],[20,47,0],[21,171,5]]")throw Error("swap profile");
+```
+
+Historical mechanisms: the [March disjoint packing audit](https://github.com/eliottcassidy2000/math/commit/25965fe8d4e374befb84ea01ae69fc9adf5481d1) suggests using disjoint buckets so one obstruction cannot be charged twice; [July root projection](https://github.com/eliottcassidy2000/math/commit/5872bcf1cb0d49d50ab7383cf38b161b554d4913) suggests separating the zero and one-contact fibers before discarding the rest of the register; the [November physical half-swap audit](https://github.com/eliottcassidy2000/math/commit/1bfa664c81b0d64aec5c35e8aa86df224de8acb2) asks which actual move survives a change of representation. Here the physical swap preserves ambient maximality without deleting any edge from the host.
