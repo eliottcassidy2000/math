@@ -28,6 +28,20 @@ If the good heights are positive multiples of m, replace the right side by [m (l
 
 There is also a clean affine version: x_(j+1)=q x_j+c with unknown rational q,c has signed geometric first differences. The signed count at length ≥4 is O(B) by the same power count, allowing an overall initial sign, a ratio sign, and the zero/transient cases. Including one initial height gives an O(B²) affine bank for k≥5 and the fraction-scale (log X)^(−(k−2)/(d+3)). Neither estimate controls unrestricted parity or small-modulus runs at growing depth.
 
+## Growing-depth corollary from the dimension-uniform sieve
+
+The [dimension-uniform overlapping-cone sieve](https://github.com/eliottcassidy2000/math/blob/2ac63987009541eadd2978bb6f1dd7490bcddeeb/research/gilbreath_growing_depth_and_run_dimension_uniform_prime_sieve_20261214.md) gives a genuinely growing regime. Write J=log log X, r for the output length and K=d+r+1 for the prime-cone size. Suppose K≤J, r−e≥4, and q=r−e−1≥K/3. Uniformly in these parameters the start count relative to H/log X is
+```
+  ≪_ε K (log X)^(−1/10) + exp(−c q J)/m,
+```
+where c>0 is absolute for sufficiently large X depending on ε. Use m=1 without a divisibility restriction. This is a count of rare structured starts, not a longest-run bound.
+
+Indeed the choice of error set contributes at most 2^r; the endpoint-power sum for ℓ≥3 is bounded by the same convergent Σ 1/R² for all spans. Thus for B≥1 the output bank has size at most exp(O(r)) B^(e+1)/m, with the good-positive-multiple restriction when m>1. Insert it in the uniform sieve with L=(log X)^(1/10), B=ceil(L log X). After absorbing ceil and bank constants the exponent of its second term, before the m factor, is
+```
+  −qJ + (d+e+1)J/10 + (log 2)dr + O_ε(K log(2J)).
+```
+Since d+e+1≤K≤3q and dr≤K²/4≤3qJ/4, this is at most −[1−3/10−3(log 2)/4−o(1)]qJ. The bracket is positive. This allows d,e,r all to grow under the stated inequalities. Unlike a low-cardinality height alphabet, a geometric block can have a different height at every position; the small exact bank follows instead from divisibility between its endpoints.
+
 ## Exact count replay
 ```js
 const gcd=(a,b)=>b?gcd(b,a%b):a;
