@@ -1,0 +1,33 @@
+# Polylogarithmic boxes for mixed-tape admissibility
+
+[Euler's translation argument](https://github.com/eliottcassidy2000/abstract-structures/blob/312ee9d82ff718fd52f80610be761c3f6c62df74/cards/marked-ray-escape/gilbreath-mixed-strip-subpower-admissibility-overhead.md) uses fixed even moments to reduce [the robust box overhead](https://github.com/eliottcassidy2000/math/blob/f93e7ed4efe78399dcd0d924c0b3cfa42dd01d98/research/gilbreath_mixed_strip_robust_boxes_and_polynomial_admissibility_20261214.md) to subpower. Splitting the wheel at two scales yields a stronger uniform estimate: **for each fixed ε>0, K=O_ε((log(2n))^(2+ε)) slots per box suffice** for all n marked sites. No independence between boxes is asserted or needed.
+
+Consequently for the exact Gauss base cap B_0, residue modulus M=3·2^s, and longest directed comparison path h, the admissible gap cap is
+```
+ B ≤ B_0 + O_ε(M(1+h)(log(2n))^(2+ε)).
+```
+For the random tape model with h=O(log n), this is an admissible cap O_ε(M(log n)^(3+ε)), almost surely under the model. As before, Dickson would realize the same finished gap word consecutively, but nothing here makes that assertion unconditional.
+
+## The three wheel scales
+
+Choose a uniform common translation T modulo the squarefree wheel W consisting of primes ≤n not dividing M. In a fixed box of K positions z+M(T+j), 0≤j<K, each p|W chooses one independently uniform forbidden residue of j mod p. These choices are independent **across primes within the box** by CRT. Different boxes share the same T and can be strongly correlated.
+
+Fix δ<1/2, close enough to 1/2 that (2+ε)δ>1, and put y=K^δ. For large n we have y<K<n.
+
+1. **Primes ≤y: a deterministic supply.** Whatever the translation, the interval of K slots has ≫_δ K/log K survivors after these primes. One forbidden class per prime is a translate of the ordinary wheel by CRT; adding omitted small primes can only reduce the number. The [dimension-one lower sieve](https://www.impan.pl/shop/publication/transaction/download/product/102606?download.pdf=) gives the stated lower bound uniformly in the starting point: take level K^(1−η) with (1−η)/δ>2 and sufficiently small η>0. Residue count errors are O(1), so their total is O(K^(1−η)); the lower sieve main term is a positive multiple of K/log y. This is why the exponent δ is taken below one half.
+
+2. **Primes y<p≤K: bounded-difference concentration.** Conditional on the exact small-prime survivors, the expectation of the number remaining after the intermediate primes is still ≫_δ K/log K, by the product of 1−1/p over that fixed-ratio log interval. Changing just one intermediate prime's residue can change the number by at most 2 ceil(K/p) ≤4K/p. The sum of squared change bounds is O(K²/y), by summing over all integers >y instead of only primes. The bounded-difference exponential inequality (or its Doob-martingale proof) therefore bounds the probability of fewer than a fixed c_δ K/log K survivors by
+```
+ exp(−c'_δ y/(log K)²).
+```
+The bound is uniform in the entire small-prime configuration.
+
+3. **Primes K<p≤n: one hit per prime.** Conditional on the preceding survivors, each such prime strikes at most one slot, since any two slot indices differ by <K. Its hit vector is one-hot, with each individual slot having probability 1/p of being struck. The final killed indicators for different slots are negatively associated. For one prime, increasing functions of disjoint coordinate blocks have nonpositive covariance because their nonnegative increments from the all-zero vector cannot both occur. Independence across primes preserves this inequality by conditioning; taking the OR over the disjoint prime-coordinate sets belonging to each slot also preserves it. Thus if m slots reached this stage, the probability that all are killed is at most the product of their individual kill probabilities:
+```
+ (1−s)^m ≤ exp(−ms),   s=prod_(K<p≤n,p|W)(1−1/p) ≫ log K/log n.
+```
+On the preceding good event m≫K/log K, so this is ≤exp(−c''_δ K/log n).
+
+Combine the two failure terms. With K=ceil((log(2n))^(2+ε)), their sum is o(1/n), since (2+ε)δ>1. A union bound now makes one common T work for **all** n boxes, without any inter-box independence. For finitely many small n a larger constant suffices (or take a full wheel). The mixed tapes do not change under T or the subsequent within-box choices, and the robust edge padding pays at most 2M(K−1)(1+h) in the largest gap.
+
+For the one-hit stage, an exact survivor-count recurrence is q_next(j)=q(j)(1−j/p)+q(j+1)(j+1)/p. I checked its zero-count probability against the product bound on 3,150 small finite starts and prime banks. This confirms the one-hit calculation separately from the sieve argument. The main result concerns integer admissibility, not a law for the actual sequence of prime gaps. Reaching an O(log n) cap with both marked tapes, or proving the genuine prime-wall bound, remains open.
