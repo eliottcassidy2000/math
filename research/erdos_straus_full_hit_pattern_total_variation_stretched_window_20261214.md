@@ -1,0 +1,29 @@
+# The entire short Type II hit pattern has a product law on actual primes
+
+Take the [conditioned composite Type II bank](https://github.com/eliottcassidy2000/each-problem/blob/fda18c78d3fec76ea09bb97f8151da87388fd40e/erdos-242/type-ii-composite-cofactor-conditioned-miss-law.md) at a fixed \(m\ge4\), and fix a unit phase \(b\bmod B\) on its small cofactor register. For each selected bank coordinate \(q\) at row \(Y\le K\), put \(a_q=C_s(q;b)/(q-1)\). The [stretched-window miss transfer](https://github.com/eliottcassidy2000/math/blob/769d8d9105a3dd34dae3ef058f566180cabfe675/research/erdos_straus_composite_type_ii_miss_transfer_large_window_20261214.md) transfers the probability of *zero* hits relatively. The same small-intersection moduli also transfer the **joint law of all hit indicators in total variation**, uniformly in the chosen subbank and phase, for \(K\to\infty\), \(K\le\exp(c_m(\log X)^{1/6})\) with sufficiently small \(c_m>0\). The limit model is a product of Bernoulli variables with probabilities \(a_q\).
+
+In particular, for the full bank or any one full cofactor lane the number of hits among primes \(p\in(X,2X]\) in a fixed phase, centered and scaled by the model mean and standard deviation, tends to the standard normal law. This is a statement about that bank's hit set, not the unrestricted first-hit distribution. Total variation is an absolute bound and does not claim relative accuracy on arbitrary tiny atoms.
+
+### Truncation gives the whole sparse-support law
+
+Let \(\lambda=\sum_q a_q=O_m(\log^2(2K))\). Work with the temporary exceptional-character tilt \(1-\gamma\chi\) on the full uniform CRT model, as in the cited miss-transfer proof. Use uniform measure if an exceptional conductor is absent or does not divide this model's modulus. For large \(X\) the exceptional conductor, if used, is not supported on \(B\), so the tilt still has unit mass in the fixed phase. It is nonnegative and bounded by 2.
+
+Choose an even integer \(R\asymp_m\log^2(2K)\) with sufficiently large constant, and set \(r=R/2\). For a set \(T\) of at most \(r\) coordinates, its exact-atom probability is the probability that all coordinates of \(T\) hit and all others miss. Approximate this with inclusion-exclusion over extra hits through order \(R-|T|-1\). For any of the measures the absolute atom error is at most
+\[
+ \sum_{U\supset T,\ |U|=R}\Pr(U\text{ all hit}).
+\]
+Summing this error over \(|T|\le r\) costs at most \(2^R\sum_{|U|=R}\Pr(U\text{ all hit})\). Under the tilt this is at most \(2^{R+1}\lambda^R/R!\). Under actual primes the depth-\(R\) marginals are matched to the same tilted model with summed error \(o(1)\), even after this factor. Indeed every intersection uses just \(B\prod_{q\in U}q\), and the total number of constituent reduced classes over all intersection terms **and over these atoms** is \(\exp(O_m(\log^3(2K)))\): one can name \(U\) first, then mark its subset \(T\) in at most \(2^{|U|}\) ways. The per-class prime theorem with the exceptional term used in the miss-transfer proof therefore makes the summed error \(O(\exp(-c'_m\sqrt{\log X}))\) for small \(c_m\). Conditional prime normalization differs from the fixed-phase prime main term by \(o(1)\) once, not separately for each atom.
+
+The total probability of a hit set larger than \(r\) is bounded by the \(r\)-th factorial moment divided by \(r!\), hence by \(2\lambda^r/r!\) in the tilted model, with the same added marginal error under primes. Choosing a large constant in \(R\) makes these quantities and the atom errors \(o(1)\). This bounds the sum of absolute errors over **all** atoms, not just any fixed collection of moments.
+
+### The exceptional character is almost invisible to the indicator board
+
+Conditionally on the fixed phase, let \(Z_q\) be the hit bit in coordinate \(q\). The conditional expectation of the character given the indicator board factors into the local conditional expectations. If \(\chi_q\) is nonprincipal then
+\[
+ \mathbb E\big|\mathbb E(\chi_q\mid Z_q)\big|\le 2a_q.
+\]
+Indeed the two unnormalized character integrals (on hits and misses) sum to zero, and the first has absolute value at most \(a_q\). Other factors have absolute expectation at most 1. Thus the total variation between the tilted and uniform **indicator** laws is at most \(a_{q_*}\) for any outside-\(B\) conductor coordinate \(q_*\), and in fact at most \(\frac{\gamma}{2}\prod_{q\mid f,\ q\nmid B}2a_q\). Choose the largest such prime: it tends to infinity when the exceptional conductor grows, because the model modulus is squarefree outside fixed \(B\). The bank bound \(a_q\ll_{m,\eta}q^{-1+\eta}\) then makes the tilt \(o(1)\). If a bounded conductor is retained in a quantitative formulation, its zero term itself tends to zero. No bound on the raw prime-residue vector in total variation is needed.
+
+For one full lane, the bank gives \(\lambda\asymp_m\log^2 K\), and \(a_q\le1/2\) by its cutoff, so \(\sigma^2=\sum a_q(1-a_q)\asymp_m\log^2 K\). The elementary independent triangular-array CLT (or Berry–Esseen with error \(O(1/\log K)\) in the model) gives the normal law. Total variation transfers this count and every other measurable indicator statistic to primes with additive \(o(1)\). The same argument for the full bank uses the sum across its lanes, still at a fixed phase. Averaging phases gives a mixture of their phase-dependent product laws, not necessarily one normal law with phase-independent centering.
+
+The [exact valuation-fiber atlas](https://github.com/eliottcassidy2000/abstract-structures/blob/e546dc3de779cca8eeff19d2733afa06876309f1/abstract-concepts/exact-valuation-fibers-sharp-prime-packet-price.md) separates the exact residue fiber from the read it induces. Here the rare hit bit is a lossy read: it attenuates a nonprincipal character in total variation even though its signed value on some individual hit atoms can be large.
