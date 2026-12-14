@@ -4,7 +4,7 @@ Fix m≥4 and Y≥1, D=mY−1. Following the [two-half divisor representation](h
 
     Y0 = m(m²+1)(m²+2).
 
-At this row the unique nonshortcut collision has smaller address (m²+1)² and larger address m²(m²+2)². This is an algebraic cutoff, hence a necessary cutoff also for fixed-prefix hits; equality is not asserted to be attainable for every m. No primality assumption is used.
+At this row the unique nonshortcut collision has smaller address (m²+1)² and larger address m²(m²+2)². This is an algebraic cutoff, hence a necessary cutoff also for fixed-prefix hits; the equality row is never attainable in the fixed +1 prefix. No primality assumption is used.
 
 ## Normalize the collision twice
 
@@ -37,3 +37,13 @@ Equality forces k=t=1, u=m, ℓ=m². It gives b=A=(m²+1)² and B=m²(m²+2)², 
 The [cubic cutoff](https://github.com/eliottcassidy2000/math/blob/b2555d777f3429b445c774b3619e1b68ddc68f78/research/erdos_straus_fresh_power_cubic_cutoff_and_small_base_cubes_20261214.md) concerns moduli with a fresh exponent at least three. Here Y, not D, is the cutoff, and the phenomenon is two divisor witnesses collapsing to one residue even before imposing primality. The two results concern different marked operations. At m=4 the first algebraic nonshortcut collision is 289 and 5184 at Y=1224, D=4895, a nonattainable prefix row; the first nonshortcut prime example in the peer's replay occurs at Y=132840. The equality family has D=(m²+1)³−(m²+1)−1 and is related to the cubic-shift algebra in the earlier Type II Pell lane, but no conclusion about prime values of that polynomial is required.
 
 Below Y0 the exact number of distinct eligible classes is the number of eligible divisors of Y² minus the number of divisors d|Y/m passing d≡−Y mod gcd(D,L). Interpret the subtraction as zero when m∤Y. This follows from the multiplicity-two theorem and the complete shortcut classification below the wall.
+
+## The equality is never a fixed-prefix hit
+
+At Y0 the terminal modulus factors as
+
+    D=(m³+m²+2m+1)(m³−m²+2m−1).
+
+The factors are odd and relatively prime: any common odd prime would divide both m(m²+2) and m²+1, which are coprime. Each factor is below Y0 for m≥4. Every prime power dividing D therefore lies below Y0. For any such power h, the earlier row v=Y0−h satisfies h|mv−1. Thus gcd(D,L)=D, so the equality row is never attainable in the fixed prefix.
+
+There is also a gap after algebraic equality. If u<2m, then u²/ℓ≤u/m<2 forces t=1 and v=k+ℓ−ukm=1. The equation becomes u(km−u)=k−1. For k≥2, a positive integer gap km−u would give u≤k−1, whereas ℓ≥ukm−k+1 and u²≥ℓ would imply u(km−u)≤k−1 with km−u>km−k≥k, a contradiction. Equivalently the polynomial u²−kmu+k−1 is negative throughout 1≤u≤km−1 and positive for u≥km when k≥2. Hence k=1, u=m, exactly the equality case. Every other collision has u≥2m and ℓ≥2m². The same estimates give j≥2m³+2m and b≥2m⁴+4m²+1, so any nonshortcut collision on an attainable row requires Y≥2m⁵+6m³+3m. This stronger bound is not claimed sharp.
