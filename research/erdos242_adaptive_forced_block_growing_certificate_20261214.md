@@ -34,3 +34,21 @@ Average over a to obtain the same asymptotic for the logarithm of relative misse
 ## One joint input/port limit
 
 Let Y=c log log X with fixed c>0. The combined CRT modulus 4M∏_(q in bank) q is exp(O(Y)), hence bounded by a fixed power of log X. Siegel–Walfisz on the input primes, summed over the reduced classes modulo this modulus, gives the same asymptotic missed fraction beta(Y) up to a relative o(1), since the aggregate error is exponentially smaller than beta(Y); p≤Y are negligible. Thus one may choose the bank using the input bound and still get a quantifiable constructive answer on almost all primes, without a two-limit qualification for this schedule. The estimate neither says these are actual row failures nor excludes a sparse exceptional sequence. Every pass, however, produces a specific identity by known divisor ratios.
+
+## Prime powers improve the leading constant
+
+The same two-test algorithm benefits from reading valuation marks rather than only the first factor bit. Take (L=\log\log Y), (w=\lfloor L/(\log L)^3\rfloor), (e=\lfloor\log w\rfloor), (M=\prod_{\ell\le w}\ell^e), (F=\gcd(N,M)), and (\log\log Z=3ew). Thus (ew=o(L)), (\log w\sim\log L), and (4M\le\log Z) as before. Factoring (F) needs only the prescribed small primes and valuation marks. The same extraction of explicit denominators applies.
+
+Put (f_\ell=v_\ell(F)). In the rational ratio chart the first test is the box of signed exponents ([-f_\ell,f_\ell]); the second shifts it by (f_\ell) at odd primes and by (f_2+2) at 2. Hence the union has exactly
+[
+2\prod_{\ell\le w}(2f_\ell+1)-(f_2-1)_+\prod_{3\le\ell\le w}(f_\ell+1)
+]
+rational entries. Reduction is injective for (q>Z>4M^3). For port classes (q\equiv3\bmod4) with fixed input phase, these marks are independent: (\Pr(f_2\ge j)=2^{-j}) and (\Pr(f_\ell\ge j)=1/\varphi(\ell^j)) for odd \(\ell\), up to the truncation (j\le e). The mean overlap term is (O(\log w)): the 2-adic factor has bounded mean, and for odd primes (\mathbb E(f_\ell+1)\le1+\ell/(\ell-1)^2). For the main product, the factor 2 in the list sizes cancels the one-half density of port classes; the 2-adic mean tends to 3 and the odd Euler factors are (1+2\ell(1-\ell^{-e})/(\ell-1)^2). Replacing truncated factors by their limits costs (1+o(1)) multiplicatively, since (e\to\infty) and the errors are summably dominated. For odd primes
+[
+(1+2\ell/(\ell-1)^2)(1-1/\ell)^2=1+1/\ell^2.
+]
+The resulting average class count is (K_* (\log w)^2(1+o(1))), where
+[
+K_* = \frac{3e^{2\gamma}\zeta(2)}{5\zeta(4)}.
+]
+The same logarithmic miss formula holds with (K_*) in place of (K_0), both in the iterated limit and under the prescribed joint limit. The largest local list can now be bounded by (2M^2), and the exponential size separation at (Z) still makes both squared-probability and Siegel–Walfisz error sums negligible. The overlap count is essential for the exact finite certificate but does not change the leading coefficient.
