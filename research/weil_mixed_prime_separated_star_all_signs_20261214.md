@@ -71,3 +71,9 @@ for(const low of lowBanks){
  for(let j=0;j<4;j++)allSigns([...low,...q.slice(2*j,2*j+3)]);
 }
 ```
+
+## The first overlap still preserves sign optimality
+
+The same comparison works for 0≤d=A−h≤p₁. At d=0 the [touching-center optimum](https://github.com/eliottcassidy2000/math/blob/b682f2da57ff9000f3b6628da545f221f472e1d3/research/mixed_prime_separated_star_exact_parity_plateau_20261214.md) adds at most 3/D above the separated baseline, with D=2^(s−1). For 1≤d≤p₁ the [first-overlap same-sign formula](https://github.com/eliottcassidy2000/math/blob/99db42f87bc225b9dd16cffd78c96ec1775d4486/research/mixed_prime_star_median_first_overlap_parity_20261214.md) adds (2d+e+δ)/D with e=(A−g)₊ for the second-largest sheet g and δ either 0 or 1, hence at most (3p₁+1)/D.
+
+If all top signs agree but the opposite class is nonempty with largest prime w, its maximum residual is A₊−w. The mixed median interval therefore still contains [A₋,h−A₊+w], because w≥p₁≥d. The mixed loss above the separated baseline remains at least 3E Y/4≥3p₁/8. The split-top bound did not require separation; its loss is at least E M/4≥(p₁+2p₂)/16. Both strictly exceed (3p₁+1)/D, since D≥16 and p₂≥p₁+1. Thus neither touching nor the first overlap can make mixed signs cheaper than the exact same-sign answer.
