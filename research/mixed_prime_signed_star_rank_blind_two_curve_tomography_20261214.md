@@ -40,3 +40,17 @@ The expectation is known from A. The constant histogram case gives b=0 or b=1; t
 ## Structure and scope
 
 A controlled change to only one factor turns an inverse convolution into an identifiable ratio. The leading-term calculation remains exact even if many subset sums coincide. This is a finite inverse theorem about marked cycle-type trades; it is not a reconstruction algorithm for Scholze's absolute shtuka or a solution to an Erdős problem.
+
+## Hybrid flag protocol with a smaller and a larger control
+
+Assume a known available prime u lies below the old bank and a known prime r above it, and the negative group B is not a singleton. From the original full-denominator flag curve and the curves after adding u or r separately on the positive side, take integer second differences modulo two to get the integer histograms H,H_u,H_r over F₂. This follows because the physical raw numerator has second difference twice the height multiplicity; the full-denominator flag is the raw numerator divided by two, modulo two.
+
+The two control identities are G_{A+u}=2+(1+x^u)(G_A−1) and G_{A+r}=G_A+P_A. Thus modulo two,
+```
+G_B = H_u/(1+x^(-u)) + H,
+G_A(x^(-1)) = H/G_B,
+P_A(x^(-1)) = (H_r+H)/G_B.
+```
+These are exact polynomial divisions. G_B is nonzero by the signed-star denominator theorem. The [unsigned top-degree bit decoder](https://github.com/eliottcassidy2000/math/blob/9f181cc3814f47ba96260329f5fc5e44f4161109/research/mixed_prime_sheet_bank_inverse_from_star_denominator_parity_20261214.md) recovers all but the maxima from the separated G factors; constant 1 denotes an empty class and zero denotes a singleton. The degree of P_A gives the positive prime sum and resolves that maximum, even for a singleton. One exact negative-tail cost then gives the negative prime sum and resolves the other maximum. No flag-only recovery is asserted with a negative singleton. The small control separates factors; the large one reveals the positive total.
+
+Exact coefficient checks: for all 716 signed subbanks of size at least two of the first six primes, with control 17, the ratio identity and all 1,452 greedy positive-prime steps held. For the flag formulas, the 530 eligible signed subbanks of the first six odd primes all matched the Laurent product using controls 2 and 19.
