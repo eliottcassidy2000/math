@@ -43,3 +43,13 @@ For any fixed odd k, the unique m class modulo 7^(r−1) achieving 7^r divisibil
 ## Replay and next comparison
 
 Path DP on subsets gives (1,16), (5,32), H(8-vertex wrap)=133, and H(wrap of the two K4 blocks)=517. Independent cyclic coefficient replay checked all N in {1,2,3,4,5,7,8,12,16,17,32} and depths {2,4,8,32,256} mod 4. To repeat the prime sample, sieve through 200,000, take the first 16,385 odd primes, form 16,384 parity half-gaps, and count odd midpoint bits in the slice [2048,14336). A useful next step is to find a *signed, shared comparison* that transports the exact cancellation together with the dyadic midpoint defect. In particular, it must distinguish positive even skipped siblings from zeros: the known actual-prime persistence and rank results for terminal bands do not pin the moving middle.
+
+### Exact comparison correction for the true integer triangle
+
+Write x_t for the true integer row and M_t(j)=min(x_t(j),x_t(j+1)). Then x_(t+1)=A x_t−2 M_t with A=1+S, hence
+
+    x_d=A^d g−2 sum_(t=0)^(d−1) A^(d−1−t) M_t.
+
+At dyadic d the mod-4 read is therefore g+S^d g+2 S^(d/2)g minus the parity image of the marked minimum tape multiplied by 2. The midpoint is the only new *input* read at this precision; the other necessary datum is the cumulative marked comparison correction. The formula is an exact reduction, not a way to infer that correction from Rule 90. On the same 16,384 actual gaps at d=4096, the full integer row is binary, but disagrees mod 4 with the additive lift in 6,232 of 12,288 windows. This is distinct from the 7,200 disagreements between the two additive lifts. The terminal phase/rank refinements and the recent almost-all route-cost results do not bridge this marked comparison on every moving-origin path.
+
+[Standalone subset, cyclic, and prime parity replay](https://github.com/eliottcassidy2000/math/blob/f93c36818959872a14cd3192255296f12dbc087e/research/fermat_rule90_prime_tape_strong_hamilton_and_dyadic_frobenius_20261214.js).
