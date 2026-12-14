@@ -1,0 +1,23 @@
+# Erdős #151: two free edges, one touching maximum degree
+
+Call an edge free if it lies in no triangle. A set is safe if it contains no ambient maximal clique of size at least two. **Suppose G has at most two free edges, maximum degree d≥6 and n≥floor(d²/2). If at least one free edge meets a degree-d vertex, then some degree-d open neighborhood extends by one vertex to a safe set.** In particular the two-edge case at order 40 and degree nine has a safe ten-set under this endpoint condition. This extends the corresponding half of [Littlewood's one-free-edge theorem](https://github.com/eliottcassidy2000/math/commit/da9a39a1beed0b86eab3d639ba94b022793440b8). It is not a proof of [Erdős #151](https://www.erdosproblems.com/latex/151) or a treatment of all graphs with two free edges.
+
+## Remove bad coordinates before counting
+
+Fix a degree-d endpoint v of a free edge and put S=N(v), U=V(G) minus (S union {v}). Let I be the neighbors joined to v by free edges, k=|I|, and S'=S minus I of size q=d−k. Precisely the vertices of I are isolated in G[S]. Thus G[S'] has minimum degree at least one. Let B be the vertices in U that have any free edge into S, and b=|B|≤2−k. A vertex w∈U minus B with at most one neighbor in S' extends S safely: no triangle with w lies in S union {w}, all its edges into S are supported by a triangle somewhere, and every clique contained in S extends by v.
+
+If no such w exists, the number of incidences from S' into U is at least 2(n−d−1−b). Its upper bound is
+```
+q(d−1)−2 ceil(q/2)
+```
+because each vertex has its edge to v, total degree at most d, and the link on S' has at least ceil(q/2) edges. This is a local sufficient test at any degree-d vertex with q≥2, without assuming only two free edges globally if b is known. For k=2 and d≥6 the upper bound is strictly smaller than the lower at n≥floor(d²/2). For k=1 the worst b is one. At minimum n the lower-minus-upper difference is d−5 for even d, and d−7 for odd d. Hence only d=7, n=24, k=b=1 can be tight.
+
+## At equality the second center is a true twin
+
+Assume for contradiction no degree-seven neighborhood extends. Equality forces G[S'] to be a perfect matching on six vertices, every vertex of S' to have degree seven, the unique exceptional vertex to have no neighbors in S', and every ordinary w∈U minus B to have exactly two neighbors in S'. Those two must be adjacent: otherwise there is no triangle with w in S union {w}, and its edges into S are not free. (The isolated member of I does not affect this.)
+
+Consequently every matching edge ac has a bucket W of exactly five ordinary exterior vertices adjacent to both ends, and both N(a) and N(c) consist of the other endpoint, v, and W. If any w∈W were adjacent to another w'∈W, the only possible triangle acw in S union {w} would extend to acww'. Its edges into S still are not free, and every clique in S extends by v, so w would give the desired extension. Therefore W is independent. It follows that the link on N(a) is a star centered at c: v has no neighbors in W, while c meets every leaf. Every z outside N[a] is nonadjacent to c, since a and c have identical closed neighborhoods. At least one such z has no free edge into N(a): there are 16 candidates and at most two can have such an edge. Then its common neighborhood with a is independent (it misses the star center); every edge it has into N(a) lies in some triangle; and every clique entirely inside N(a) extends by a. Thus N(a) union {z} is safe, a contradiction.
+
+This equality argument uses maximality in the ambient graph, not just the existence of a triangle in the candidate set. The no-maximum-degree-endpoint case remains open for this method: when both marked edges miss all degree-d vertices, the isolated-link argument cannot be started.
+
+Archive draws: [March metagraph Jaccard twins](https://github.com/eliottcassidy2000/math/commit/507fc0d664d57a916c163a44df01b8f84c0bbdd8) suggests testing equality of neighborhoods rather than equal degrees; the finite metagraph census is not used. [July sharp planar genus capacity](https://github.com/eliottcassidy2000/math/commit/4293c3bc1fd7460ac35f1a04ebf5000b812ed0d6) motivates treating saturation as structural input rather than assuming strict slack. [November pentagon core defects](https://github.com/eliottcassidy2000/math/commit/9bfda46e5b3ace04464284b25e2ffcacbb11ccba) suggests moving the center when a tight defect cannot be paid at the original one. The adjacent-strip discussion similarly separates the exceptional coordinates before checking the stable part; no arithmetic packing theorem is used in the graph proof.
