@@ -1,10 +1,10 @@
 # Exact successful m=4 prefix rows and the size of the composite exception
 
-In the [full +1 Type II prefix construction](https://github.com/eliottcassidy2000/math/blob/3b99c9b7b035eb3e504d85c860bd09127450eb78/research/erdos_straus_exact_logarithmic_first_type_ii_rows_20261214.md), fix k=Y and hold (pequiv1) modulo (4\operatorname{lcm}_{v<Y}(4v-1)). By [Lagrange's complete m=4 classification](https://github.com/eliottcassidy2000/math/blob/0191ca1f7f286796a9986468f8137414cb89bddb/research/erdos_straus_composite_first_type_ii_prefix_compatibility_20261214.md#addendum-complete-classification-for-m4-in-the-1-prefix-class), the successful terminal moduli (D=4Y-1) are precisely:
+In the [full +1 Type II prefix construction](https://github.com/eliottcassidy2000/math/blob/3b99c9b7b035eb3e504d85c860bd09127450eb78/research/erdos_straus_exact_logarithmic_first_type_ii_rows_20261214.md), fix Y and hold p≡1 modulo 4·lcm(4v−1 : v<Y). By [Lagrange's complete m=4 classification](https://github.com/eliottcassidy2000/math/blob/0191ca1f7f286796a9986468f8137414cb89bddb/research/erdos_straus_composite_first_type_ii_prefix_compatibility_20261214.md#addendum-complete-classification-for-m4-in-the-1-prefix-class), the successful terminal moduli (D=4Y-1) are precisely:
 1. a prime; or
-2. (3q) for a prime (qequiv1\pmod4) such that (Y=(3q+1)/4) has a prime divisor congruent to 2 modulo 3.
+2. (3q) for a prime q≡1 mod 4 such that (Y=(3q+1)/4) has a prime divisor congruent to 2 modulo 3.
 
-The same classification was reached here independently by the quantitative divisor bound below and [Weil's mod-3 obstruction](https://github.com/eliottcassidy2000/math/blob/dec91911977d43dc506cf1b662a5345b02e6a0c0/research/erdos_straus_fresh_even_powers_quadratic_character_20261214.md). The additions are an **exact fresh-exponent bound for every numerator when the fresh prime exceeds it**, and the **asymptotic count**: incompatible composite candidates (3q) with (q≤X) number (O(X/(\log X)^{3/2})). Thus the number of attainable terminal indices through K is
+The same classification was reached here independently by the quantitative divisor bound below and [Weil's mod-3 obstruction](https://github.com/eliottcassidy2000/math/blob/dec91911977d43dc506cf1b662a5345b02e6a0c0/research/erdos_straus_fresh_even_powers_quadratic_character_20261214.md). The exact fresh-exponent bound for every numerator when the fresh prime exceeds it was also [proved independently by Weil](https://github.com/eliottcassidy2000/math/blob/366457645e503a59fee2e687e96d24e26c2cec73/research/erdos_straus_full_cofactor_overlap_excludes_large_prime_cubes_20261214.md). The new counting result is the **asymptotic count**: incompatible composite candidates (3q) with (q≤X) number O(X/(log X)^(3/2)). Thus the number of attainable terminal indices through K is
 ```
 (8/3+o(1)) K/log K.
 ```
@@ -27,8 +27,8 @@ For m=4 the multiplier s is 1 or 3. When q=3, D=3^e≡3 mod4 forces e odd, and e
 ## 2. Almost every prime 3q candidate works, with a quantitative bound
 
 For q≡1 mod4, incompatibility is exactly that Y=(3q+1)/4 has **no** prime divisor ℓ≡2 mod3. Sieve the integers q≡1 mod4, q≤X, at primes ℓ≥5 up to z. To upper-bound the incompatible prime candidates q>z forbid:
-- (q=0\pmod\ell) at every such ℓ;
-- (q=-3^{-1}\pmod\ell) additionally if ℓ≡2 mod3.
+- q≡0 mod ℓ at every such ℓ;
+- q≡−3⁻¹ mod ℓ additionally if ℓ≡2 mod3.
 
 The two classes are distinct. With ν(ℓ)=1 or 2, CRT on q=1 mod4 gives the multiplicative local factor ν(d)/d and an error O(ν(d)) at each squarefree d. By the prime number theorem in the two classes mod 3 and partial summation, the Euler product (prod_{5≤\ell≤z}(1-\nu(\ell)/\ell)\asymp(\log z)^{-3/2}); its interval-ratio bound has sieve dimension 3/2. Apply the [upper-bound fundamental lemma](https://www.cambridge.org/core/books/abs/higherdimensional-sieve-method/fundamental-lemma/ADA0817360576D0B04B600E5A64DBE33), for instance with z=X^(1/100), level D₀=X^(1/5), and fixed s=20. The main term is O(X/(log X)^(3/2)); the accumulated CRT error is O(Σ_(d≤D₀)2^ω(d))=O(D₀ log(2D₀)) by the divisor bound, and the omitted small q add at most z. This proves the exceptional upper bound; it does **not** establish a matching lower bound on those prime exceptions.
 
