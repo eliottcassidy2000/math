@@ -20,6 +20,26 @@ Because r/D > (D−p)/f, there is no point of (1/φ(E))Z from r/D through, but n
 
 The two budgets are independent: the relative Galois eigenspace prohibits otherwise legal valuation fractions, while the overlap still costs its uniformizer digits. This is a finite integral carrier test. It neither identifies the live fold's hot address nor constructs absolute shtuka descent.
 
+## Odd-prime refinement: peel all relative rails and stop at D+1
+
+[Shannon's binary proof](https://github.com/eliottcassidy2000/math/blob/75d5e442923e9cb8bee3cff3fe97f1fec8a13d88/research/rule90_binary_clock_zero_branch_three_halves_upper_bound_20261214.md) peels successive relative rails down to the quarter-clock and gives the stronger large-width binary bound 3D/2+1. For odd p the same idea peels down to the first p-clock. Specifically, on the zero-augmentation branch **r>=eD+1 forces U divisible by p^e** for any integer e>=1 and odd p. The seed test therefore stops by **D+1**; an independent seed-level primitive-descent proof was [given by Hadamard](https://github.com/eliottcassidy2000/math/blob/33bca51beb92c42713e05cc3583259f3f5877f7a/research/rule90_near_sharp_zero_clock_recognition_primitive_valuation_descent_20261214.md). The statement here tracks any requested output digit e, not just the seed. This is within s+1 digits of [Neményi's odd-prime false-lift witness](https://github.com/eliottcassidy2000/math/blob/945d8143717bc251b118971169e9da7f8b6adfe8/research/nemenyi_rule90_frobenius_precision_exponential_lower_bound_20261214.md) at D−s.
+
+Induct on s, with the first-wild result as base: divisibility by p^e there requires primitive valuation at least e(p−1)+1 in its own uniformizer, forced already at precision ep+1. For s>=2 the lower clock is divisible by p^(e+1) by induction, since (e+1)D/p+1<=eD+1. As before the primitive side suffices if its valuation c in p-digits is at least e+1/(p−1), exactly the seam threshold. Otherwise iteration of sigma forces
+`e < c < e+1/(p−1).`
+We show c lies in (1/(p−1))Z, a contradiction.
+
+Suppose the primitive x is known to absolute precision M near ζ_D^b y, with y in K_d, d>=2, v_p(y)=c, and M−c>1/(p−1). Start with y=x and infinite M at d=s. To peel from d to d−1 put ell=s−d+1 and L=p^ell. Raising to a p-th power increases a sufficiently high relative precision by one, from the binomial theorem (valid for relative precision >1/(p−1)). The monomial factor to the L-th power belongs to K_(d−1). Thus y^L is close to that lower field with relative accuracy at least `min(r−Lc, M−c+ell)`, by the iterated congruence on x. If tau generates the relative degree-p Galois group, the ratio tau(y)/y is therefore within precision
+`N=min(r−Lc−ell, M−c)`
+of an L-th root of unity ξ, by the derivative argument above. Since N>1/(p−1), this root is Galois-invariant over K_d (all distinct p-power roots differ with valuation <=1/(p−1)), and its norm to K_(d−1) is one, by the same separation and the fact that tau(y)/y has norm one. On roots of unity in K_d, tau acts by exponent 1+p^(d−1). For odd p its norm exponent is p modulo p², hence the roots of norm one are exactly μ_p. The normalized order-p projector from the preceding proof now replaces y by a single relative rail with precision loss at most one. Absorb its ζ_(p^d)^j into the named ζ_D^b. The new relative accuracy is at least `min(r−Lc−ell, M−c)−1`.
+
+To justify every step, L<=D/p, ell<=s−1 and r>=eD+1 give r−Lc−ell > D/2+2−s (use p>=3 and e>=1). At most s−1 successive peels lose a digit each. Even at the end accuracy is >D/2+3−2s>=7/2, since D>=3^s and s>=2. This exceeds both the root-separation threshold and the precision needed to preserve valuation under projection. At K_1 the valuation is a multiple of 1/(p−1), completing the induction. Recombining tame factors gives the same sufficient width-dependent result for arbitrary odd p on cyclic clocks. No conclusion about local-to-global descent follows from this single-place classification.
+
+## Matching scale for any requested output precision
+
+The arbitrary-digit statement has a lower bound on the same scale. Generalizing the [augmentation-only construction](https://github.com/eliottcassidy2000/math/blob/945d8143717bc251b118971169e9da7f8b6adfe8/research/nemenyi_rule90_frobenius_precision_exponential_lower_bound_20261214.md), prescribe constant value p^(e p^(s−j)) on the primitive shell of order p^j. In the inverse Fourier expansion the top shell contributes p^(e−1) times the integral primitive projector multiplied by p. That result is nonzero modulo p^e. Every lower shell is divisible by p^e at odd p: at distance k>=1 from the top, the denominator costs at most k+1 and e(p^k−1)>=k+1. Thus the whole input is integral but has a nonzero e-th digit. Only the augmentation fails comparison, and returning its scalar defect to the full lattice costs exactly s digits. The input therefore passes precision **eD−s** while not vanishing mod p^e.
+
+Combined with the odd-prime upper bound, this brackets the least precision forcing a zero-augmentation approximate solution to vanish modulo p^e between **eD−s+1 and eD+1**, uniformly in e. The uncertainty is at most the ramification depth s, rather than a fraction of the clock size.
+
 ## Parameter checks
 
 These checks verify the cutoff arithmetic across 56 parameter pairs, not the local field argument.
