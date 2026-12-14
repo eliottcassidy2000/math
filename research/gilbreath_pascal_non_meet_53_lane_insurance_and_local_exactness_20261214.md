@@ -78,7 +78,7 @@ const non=[];for(const x of keep)for(const y of keep)if(x<y&&!keep.includes(x&y)
 let deletions=0;for(const e of keep)if(!initQ.includes(e)){
  deletions+=+(keep.filter(f=>f!==e).every(f=>check([e,f])>=35));
 }
-({size:keep.length,whole:check([]),worst:Math.min(...vals),freq,non:non.slice(0,8),deletions,drop,added});
+return ({size:keep.length,whole:check([]),worst:Math.min(...vals),freq,non:non.slice(0,8),deletions,drop,added});
 })();
 if(witness.whole!==41||witness.worst!==35||witness.deletions!==0)throw Error("witness");
 const one=(()=>{
