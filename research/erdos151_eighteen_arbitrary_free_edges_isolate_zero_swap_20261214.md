@@ -141,3 +141,27 @@ function tight(k){
 const output=[20,21,22].map(k=>[k,configs(k).length,tight(k).length]);
 if(JSON.stringify(output)!=="[[20,29,0],[21,125,0],[22,391,9]]")throw Error("swap profile");
 ```
+
+## Nine final profiles: twenty-two arbitrary free edges suffice
+
+The strongest conclusion here is **22** arbitrary free edges. The preceding replay leaves the following nine profiles (append the last line to its test to verify the exact list):
+```js
+if(JSON.stringify(tight(22))!=="[[1,19,1,10,4,3,40],[1,20,1,8,4,4,40],[1,20,1,9,4,3,41],[1,21,0,10,4,3,40],[3,19,6,13,3,4,21],[4,18,11,7,3,9,9],[4,18,12,5,3,9,11],[4,18,12,6,3,8,12],[4,18,12,6,3,9,10]]") throw Error("22-edge profiles");
+```
+Keep g for the actual count of good simple outsiders, so g≥max(0,s+z−j²).
+
+**One isolate.** In all four profiles T is a matching of four edges. For each edge with c clean visitors and good-simple counts g_a,g_b, the endpoint cap gives c+g_a≤2 and c+g_b≤2. It supplies at least 2c+g_a+g_b−3 *disjoint* pairs of visitors, each pair adjacent to one common endpoint and independent:
+- c=0: pair goods at the same endpoint; the count is at least g_a+g_b−2.
+- c=1: with any good visitor use it and the clean one; there are at most two good visitors, so this gives at least g_a+g_b−1 pairs.
+- c=2: use the two clean visitors; no good visitors then remain.
+Negative lower bounds mean no requirement. Across all four link edges the chosen pairs are disjoint because every good visitor belongs to just one matching edge and every clean visitor has its one edge.
+
+For the three profiles with z=1 the bound 2C+g−12 is at least 4,4,3 respectively (in the table order), more than the unaccounted budgets 2,1,1. For any candidate pair, remove the isolate and that pair's common endpoint and add the pair plus the zero outsider. There is no triangle through the zero outsider because it sees no retained T-site and the pair is independent. At most q pairs can be spoiled by edges free to the zero outsider. Thus one swap works.
+
+The last profile has z=0, s=10, q=0 and g≥9. If g≥10, at least two sites have two good visitors each; the two-good-group swap already works. If g=9, choose a site with two good visitors and the single other simple visitor y, whose lone T-edge is nonfree. Remove the isolate and the good pair's parent, and add the two goods plus y. The goods are independent and have no retained T-neighbor; y sees at most one retained site, with a nonfree edge. No triangle uses y and a good, and any edge from y to a good is nonfree because q=0. This is safe.
+
+**Three isolates.** Here q=0, z=6, C=4, e=3, m=6, and g≥10. The active link is a matching of three edges. Since z>q, the independent-pool caps c+g_a≤3 and c+g_b≤3 yield 2C+g≤18. The lower bound is already 18, so each endpoint attains its cap: every edge supplies an independent pool of three clean or good visitors using one endpoint. One zero group has at least two vertices because there are six zero outsiders assigned across three isolates. Remove the three isolates and one pool endpoint, then add its three visitors and two zero outsiders from that group. Both groups are independent and any cross-edge is nonfree because q=0. The zero group has no retained neighbors, so it creates no triangle, and the common omitted endpoint extends every possible clique through the pool. This gives ten safe vertices.
+
+**Four isolates.** In each remaining profile q=0, z≥11, C≥8 and e=3. A zero group has size at least three by pigeonhole over four isolates, and an edge has at least three clean visitors. Remove the four isolates and one endpoint of that edge; add the three zeros and three clean visitors. The two chosen groups are independent, and all edges between them are nonfree because q=0. As before, a clique through a zero cannot include T, and a clique through clean visitors but no zero extends using the omitted endpoint. Hence this is safe.
+
+All nine profiles are impossible. The unmarked-center result remains 27 from the cited proof. Nothing here proves extension of an entire maximum-degree neighborhood at 22 free edges, or the unrestricted conjecture.
