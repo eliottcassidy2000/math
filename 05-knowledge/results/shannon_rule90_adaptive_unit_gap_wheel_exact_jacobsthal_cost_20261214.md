@@ -38,3 +38,15 @@ Q       M        adaptive cap G(Q)    fixed cap
 For Q=105, the maximum interleaved half-gap drops from 21,945 to 3,225, with the first half-gap still 1. For any fixed finite word, putting all odd primes up to the number of source labels into Q yields admissible offsets at every prime. This remains a local witness only: it does not keep arbitrary offsets prime at scale one, and does not forbid intervening primes.
 
 The residue set is a literal two-form Jacobsthal problem for a and 2a−1, not an assertion about the spacing of actual primes. The retained phase is precisely what the fixed-codebook reduction forgot.
+
+## A large new wheel prime has an exact gap-spectrum update
+
+Let g_i be the cyclic gap word of S_Q. Let p not divide Q satisfy p>2G(Q)+1. Each old safe site has p lifted copies on the larger wheel, exactly two of which are vetoed by p. No two vetoed sites are consecutive in the lifted old safe list. In fact, the two forbidden residues mod p are 0 and 1/2; the smallest positive distance between any two forbidden indices is (p−1)/2>G(Q). Every veto therefore merges precisely its two adjacent gaps, and the merges do not overlap.
+
+Let n_h count old cyclic gaps of size h, and m_h count old sites at which the sum of the left and right gaps is h. The new gap histogram is exactly
+```
+n'_h=(p−4)n_h+2m_h.
+```
+Each old edge has p copies, four of which are removed (two at each endpoint, disjoint), and each site makes two identical merged gaps. In particular G(pQ)=max_i(g_i+g_(i+1)); under this hypothesis the new prime's numerical value no longer enters the maximum. For Q=105, old G=15 and the maximum adjacent sum is 24, so adding **any** prime p>31 gives adaptive cap 24. The fixed high multiplier instead grows from 105 to 105p. This is an exact adaptive codebook transfer, unrelated to the spacing of actual prime values.
+
+The forward-state residue check and the exact zero/one write were replayed for 4,096 bit programs across eight wheels.
