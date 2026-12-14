@@ -69,3 +69,28 @@ for(let n=1;n<=6;n++){
 }
 if(checks!==156)throw Error(checks);
 ```
+
+
+## Extension: exact extremum and uniqueness at every fixed book cap
+
+Fix b≥1, and suppose every edge belongs to between one and b triangles. For every sufficiently large matching number k (threshold depending on b), the exact maximum is
+```
+ (2b+1) floor(k²/4).
+```
+The only maximizer up to isolates is the balanced complete bipartite core on k vertices with **b private completion vertices per core edge**. No bound on the order is imposed.
+
+**Induced Mantel cap.** An induced q-vertex subgraph has every edge in at most b triangles. If it contains a triangle, among vertices outside it at most 3(b−1) touch two or more of its vertices: any such vertex uses at least one of the three edge-page lists, each already containing the third triangle vertex. Removing the triangle thus loses at most q+6(b−1) edges. For large q this is strictly less than floor(q²/4)−floor((q−3)²/4), with the difference tending to infinity. By induction against Mantel in the triangle-free case, the excess over floor(q²/4) is bounded by a constant C_b at all q. Once the difference is greater than C_b, any graph with a triangle lies strictly below floor(q²/4). This proves the same induced Mantel cap and equality structure at all sufficiently large q. For a non-singleton component with matching budget s_i=floor(q_i/2), its induced edge count is at most s_i²+(1+C_b)s_i.
+
+**The two ledgers now count edges rather than owned triangles.** Take the same Tutte–Berge set A and components, with a+s=k. Every edge crossing A versus V∖A is covered by at least one triangle with exactly two crossing edges and a single internal edge. Each internal edge can pay for at most b such triangles. Consequently
+```
+ e(G) ≤ (2b+1)(e(A)+e(B)).
+```
+This gives the exact target, with strict inequality for 1≤s≤k/4 at large k, by the same quadratic calculation (the constant 2 in the small-s error is replaced by 1+C_b).
+
+For s≥k/4 delete the singleton components U. Their incident edges total at most 2b e(A) by the same triangle charge. In the remaining graph discard edges that now have no triangle; each had an original triangle through U and hence had both endpoints in A. Discarding these edges destroys no remaining triangle. At most e(A) edges were discarded, so
+```
+ e(G) ≤ (2b+1)e(A) + F_b(a+3s).
+```
+Triangle removal gives F_b(q)=o_b(q²): there are at most b e/3 triangles, and one must delete at least e/(3b) edges to hit them all. Since a≤3k/4, this strictly beats the target asymptotically.
+
+Thus equality requires s=0 and the balanced bipartite core A. All crossing edges must have exactly one triangle and each old edge must use its full b witnesses to attain the first ledger. In particular any used outside vertex has exactly one neighbor on each shore: each cross edge's triangle count equals the number of that vertex's neighbors on the opposite shore. The resulting private completions realize the bound and the matching number is exactly k as before.
