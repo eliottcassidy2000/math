@@ -38,3 +38,16 @@ Compose the quadratic shears (x,y)↦(x+y²,y) and (u,v)↦(u,v+u²). The result
 (x+y², y+x²+2xy²+y⁴)
 ```
 has determinant one, identity linear part and three nonlinear layers of degrees 2,3,4. Its nonlinear vector field has no fixed one-dimensional image: its values at (1,0) and (0,1) already span the plane. That invariant rules out linear conjugacy to a shear. Thus the two-layer proof does not extend simply by allowing an extra collision.
+
+## Addendum: a sum-free degree-support test with no layer-count bound
+
+Write S={j−1 : the degree-j piece of F−id is nonzero}. If **S∩(S+S)=∅**, then F is linearly conjugate to a shear, even if S has many entries or the quadratic sums collide with one another. In fact the trace of D(F−id) is supported in S, and its determinant in S+S. They sum to zero, hence each vanishes separately. For example any map whose nonlinear degrees are all even satisfies the test: the shifted degrees are odd and all their pair sums are even. The two-layer theorem above also handles the actual resonance excluded by this test.
+
+For completeness, here is a planar proof of the nilpotent-Jacobian step, related to the classical [Meisters–Olech analysis discussed by van den Essen](https://msp.org/pjm/1991/151-2/pjm-v151-n2-p11-s.pdf). Let H=F−id. Zero divergence gives H=(P_y,−P_x) for a polynomial P (integrate and adjust a one-variable term). Zero determinant now says P_xx P_yy=P_xy². If u=P_xx=0 then P_xy=0, and P is a polynomial in y plus an affine function; after subtracting the constant vector field this is a shear. Otherwise set r=P_xy/u, a rational function. Then P_xy=ru and P_yy=r²u. Compatibility of third derivatives gives u_y=(ru)_x and (ru)_y=(r²u)_x, whence
+```
+r_y = r r_x.
+```
+
+At a regular point with r=c, the line of direction (−c,1) has r=c identically wherever defined. Indeed along it the derivative of r−c is (r−c)r_x, with zero initial condition. The resulting local identity extends to the rational restriction on that line. If r=A/B in lowest terms were nonconstant, these lines would have infinitely many slopes; any two of different slopes meet at a common zero of A and B. There are only finitely many such points. On one fixed line, infinitely many of the other lines must therefore pass through the same point p. Every other characteristic line must also pass through p, since one missing p would meet infinitely many different lines of the pencil at distinct common zeros. Thus p=(a,b) gives r=−(x−a)/(y−b) as a rational identity.
+
+Substitute this into u_y=(ru)_x. It gives (x−a)u_x+(y−b)u_y=−u, impossible for a nonzero polynomial by expanding in homogeneous terms about p. Hence r is constant. The vector (−r,1) is then in the kernel of Hess P everywhere, which makes its directional derivative of P constant. Consequently P is a polynomial in x+r y plus an affine function. Differentiating gives H equal to a shear vector field, since H(0)=0 removes the constant part. This argument is specific to the plane and does not imply that arbitrary higher-dimensional polynomial Jacobians with pointwise nilpotence have a constant invariant flag.
