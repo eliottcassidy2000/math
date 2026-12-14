@@ -57,4 +57,22 @@ Since d≥2k+2+ε, this is positive when η≥2. For η=1 the only possible equa
 
 For η=0 and even d, F is a matching. The nonclean incidence bound is at most 4k+3 (when h>0 use E−h≤k+1), less than 3(d−2) for k≥3. At most two full-degree sites can lack a clean witness, and outdegree minus indegree is at least d−(k+2)−2≥k−2>0. For odd d and η=0, the P₃ estimate gives d−1≤Δ+E≤2k+2. Thus d=2k+3 with equality throughout. All deficiencies are on the P₃ leaves, and each matching pair has d−2=2k+1 ordinary witnesses because its full-degree endpoints have the same exterior neighborhood. At most E−h≤k+1 are nonclean. So all d−3=2k matched sites send arrows, more than the indegree bound k+1. Summation finishes.
 
-This general bound does not assert a safe set for four free edges at d=9; it gives four at d≥10 and five at d≥12.
+This intermediate bound is sharpened below.
+
+## Stronger addendum: four free edges at order 40
+
+**The degree condition improves to d≥2k for k≥4; in particular four free edges are allowed at d=9,n=40.** If no free edge touches any maximum-degree vertex, the sufficient condition improves to d≥k+4, with no parity restriction.
+
+For the no-touch statement, broaden the transfer v→a from isolated matched sites to **every degree-d link leaf** a seen by a clean exterior witness. The same proof works: v has precisely one neighbor in the receiving link, and that neighbor has the exterior witness as another neighbor. The number of nonleaves is at most X. Each maximum-degree leaf has d−2 exterior neighbors, and at most E−h can be nonclean: each dirty ordinary neighbor spends one unit, and an exceptional neighbor seeing this leaf spends a nonfree incidence, since the leaf cannot be a free endpoint. If h>0 then E−h≤k+1; for h=0 it is at most two. Thus every such leaf sends an arrow when d≥k+4. The indegree bound E−h still holds. Subtracting deficient leaves as well as nonleaves gives outdegree minus indegree at least d−X−Δ−(E−h)≥d−(2+ε+2b−h)≥d−k−2−ε>0. This gives the no-touch claim, and covers this case at d≥2k when k≥4.
+
+It remains to handle a degree-d center v that touches a free edge, at the only new degrees d=2k or 2k+1 (larger degrees are covered above). As before the exterior inequality is strict unless v touches just one free edge vx and b≥k−2. Write L=S∖{x} for its nonisolated sites. When counting exterior contacts only into L, keep the ordinary surplus over two and all exceptional contacts; call their sum E_L, and let Δ_L count deficiencies in L. The exact comparison at the boundary gives
+
+    Δ_L + E_L + 2(e(F[L])−ceil((d−1)/2)) ≤ 2 − ((d−1) mod 2).
+
+If b=k−2 the right hand side tightens by another two. An isolated link edge ac in F[L] can fail to be a pair of true twins only if an exterior visitor sees one endpoint but not the other. At an ordinary vertex this incidence is outside any witnessing link edge; at an exceptional vertex it is charged to E_L outright. Thus at most Δ_L+E_L isolated matching components fail to be pairs of full-degree twins.
+
+When d is even, F[L] is a P₃ and at least two isolated edges, with budget at most one. When d is odd and the link has minimum edge count, F[L] is a matching of at least four edges, with budget at most two. If the odd link has one extra edge then both budgets are zero and there is still an isolated edge: total excess from degree one is two, so the nonmatching part has size at most six, less than |L|. In every case choose one full-degree twin pair a,c.
+
+The receiving center a has c universal in its link, so e(F_a)≥d−1. Neither endpoint touches a free edge: any edge from one twin to an exterior neighbor has the other twin in its triangle. Its exceptional exterior vertices include x by the edge vx. A free edge counted at v but not incident to v can cross the boundary at a only if its old exterior endpoint sees a (the old L-side endpoint cannot lie in N(a), which meets L only at c). Such an old exterior endpoint must see both twins, spending two units of E_L. At most one remaining free edge was not accounted for in v's incident and crossing lists, since b≥k−2; if that occurs the original E_L budget is zero. Hence b_a≤2. The local budget, without assuming deficiencies at marks, now gives Δ+E+2η≤6, but E≥1 and η≥d−1−ceil(d/2)≥3. Contradiction.
+
+This proves the stronger stated range. It does not cover five free edges at order 40, or the case of arbitrary free-edge placements and budgets in #151.
