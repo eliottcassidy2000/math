@@ -1,4 +1,4 @@
-# Exact support ceilings at widths 17 through 20
+# Exact support ceilings at widths 17 through 21
 
 **Finite results.** The largest triangle-free, K₂,₃-free graph on 17 vertices has 41 edges. The degree-five obstruction at 42 compresses to four root-label charts, independently of [the 126-chart proof](https://github.com/eliottcassidy2000/math/blob/61fc086696dfed5da1e104a366c59843c2cf2163/research/erdos151_exact_support_width_17_20261214.md). At 18 vertices, **44 edges are attainable at maximum degree five**, and 45 is impossible at that maximum degree. The addendum below closes the maximum-degree-six case as well, proving the exact 18-site ceiling of 44.
 
@@ -234,4 +234,31 @@ A.push(T.reduce((x,i)=>x|1<<i,0));
 for(const i of T)A[i]|=1<<n;
 verify(A,55);
 ```
-The exact sequence is therefore 41, 44, 47, 52 on widths 17–20. At width 21 the same root inequality and vertex deletion show at most 57: 58 would require δ≥6, Δ≥6 and 42≤40. The remaining width-21 bracket is at least 55 and at most 57, with no optimality claimed here.
+The exact sequence is therefore 41, 44, 47, 52 on widths 17–20. At width 21 the same root inequality and vertex deletion show at most 57: 58 would require δ≥6, Δ≥6 and 42≤40. The final addendum sharpens that bracket to the exact value 56.
+
+
+## The unrestricted 21-site ceiling is 56
+
+If a 21-site chart had at least 57 edges, deleting a site leaves at most 52 edges by the just-proved 20-site ceiling. Hence its minimum degree is at least five. The maximum-root inequality gives Δ≤floor(40/6)=6, while the average degree at 57 edges forces Δ≥6. Keep a degree-six root and delete edges away from it until there are exactly 57; the minimum-degree bound of five still applies. Its outer shell has 14 sites and at most 31 edges, or at most 27 after one outer-site deletion, by the small-width ceilings.
+
+The same [standalone C++ search](https://github.com/eliottcassidy2000/math/blob/0ea5044e2f355004cca6f2f895a413bb9e31b486/04-computation/support_shell_exact_18_20261214.cpp) therefore suffices for the only case:
+```sh
+g++ -O3 -std=c++20 -DORDER=21 -DDEG=6 -DUPPER=31 -DPREV=52 -DOUTERPREV=27 support_shell_exact_18_20261214.cpp -o support21
+./support21 57
+# excluded 57 charts 16328 nodes 3894802
+```
+For the lower bound, start from the 55-edge graph in the preceding section, with vertex 20 attached to {4,9,11}. Remove {0,6} and {14,15}, and add {1,14}, {6,13}, {14,20}. The resulting 56-edge graph passes the following direct check.
+
+```js
+const A=[62,18305,30721,100481,1216769,401921,615424,667658,337938,1671202,38978,1574156,263316,33252,1441862,9752,131912,82096,545056,264896,18960];
+const pc=x=>x.toString(2).replaceAll("0","").length;
+if(A.reduce((a,b)=>a+pc(b),0)!==112)throw Error("edge count");
+for(let i=0;i<A.length;i++){
+ if(A[i]>>i&1)throw Error("loop");
+ for(let j=i+1;j<A.length;j++){
+  const x=A[i]>>j&1,y=A[j]>>i&1,c=pc(A[i]&A[j]);
+  if(x!==y||c>2||x&&c)throw Error("forbidden pair");
+ }
+}
+```
+Thus the exact values on widths 17–21 are 41, 44, 47, 52, 56. The key recurrence is deletion to certify a minimum degree, the two-hop label bound to control the maximum degree, then either a contradiction or a small set of root-shell types. These remain support-chart ceilings rather than a host theorem for marked #151.
