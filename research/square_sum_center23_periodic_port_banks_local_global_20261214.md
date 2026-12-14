@@ -32,3 +32,16 @@ Then M′|184M. For a pair of root classes mod M, a solution to the conflict equ
 Therefore every periodic independent bank of period M pulls back to a **certified** palette modulo this explicit M′: if any two lifted selected residues conflicted (including a self-conflict), their parent classes mod M would contain a literal edge by the lemma. Conversely every certified palette yields an independent bank. The densities agree under pullback. This promotes 4183/5390 from a supremum over certificates to the exact periodic optimum.
 
 More generally the same finite refinement test works for positive D divisible to odd order by a prime 3 mod 4. For p dividing 2M with e=v_p(M), d=floor(v_p(D)/2), s=d+v_p(2), it suffices to check precision n=max(v_p(D)+1,2s+1,e+s): one coordinate has derivative valuation at most s, so Hensel yields the prescribed class. This general statement does not compute the palette optimum for other centers.
+
+## The sign condition is real: a periodic bank at center 5 that no modulus certifies
+
+At C=5 (D=10), take the union of root classes 1 and 35 modulo 160. Each class is internally independent. Two roots 1 mod 160 give a²+b²−10≡2 mod 5, a nonsquare. Two roots 35 mod 160 are both multiples of 5 and give a²+b²−10≡−10 mod 25, an odd 5-adic valuation.
+
+For the cross pair a≡1, b≡35 mod 160, **every local test admits a conflict**. At 2 the local point (a,b,z)=(1,3,0) has the required classes modulo 32. At 5 take a=1,b=0 and solve z²=−9 by Hensel. At other primes there are no prescribed residues and the split-variable formula with U=1 works. Hence the cross pair survives every finite modulus, including every refinement of 160.
+
+Nevertheless the cross pair cannot be a genuine edge. For a putative integer solution put U=z−a and V=z+a as before, so their Hilbert symbols with 10 agree at each place because UV=b²−10 is a norm.
+- At 5, z≡±1 mod 5. The unit among U,V is ±2 mod 5, always a nonsquare; its symbol with 10 is −1 by the odd-prime formula. Thus (U,10)_5=−1.
+- At 2, z²≡0 mod 64, so z≡0 mod 8 and U≡−1 mod 8. The symbol (U,10)_2=(U,2)_2(U,5)_2=+1 by the dyadic formula.
+- At every odd p outside {5}, if 10 is a local square the symbol is trivial. Otherwise for p∤10, 10 is a nonsquare mod p, so b²−10 is a unit. Both U and V are then units and (U,10)_p=+1. The real symbol is also +1.
+
+The product of symbols would be −1, contradicting reciprocity. Here (−1,10) is +1 at every place (10=1²+3²), so the free signs cannot repair the obstruction. This gives an actual independent periodic bank that no finite modulus certifies, but says nothing about whether the *maximum attainable densities* at center 5 differ. It also shows why replacing the marked local sign test by unmarked compactness is invalid in general.
