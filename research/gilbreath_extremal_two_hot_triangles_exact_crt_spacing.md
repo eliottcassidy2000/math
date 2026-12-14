@@ -111,3 +111,9 @@ const m=rs.map((r,i)=>{
 if(JSON.stringify(m)!=="[[675,361,976],[673,361,976],[361,675,976],[361,673,976]]")
  throw Error("boundary table");
 ```
+
+## A forty-unit gap is unavoidable in the intervening spacer
+
+Use the whole wheel through 37 on the two templates, and use only the wheel through 23 to lower-bound the connecting gaps. In half-coordinates the latter wheel has period 111,546,435 and largest eligible-site gap 20. There are 12 gaps of size 20 per period, and the largest cyclic separation between their left endpoints is 20,332,491. The true distance from one template's last site to the next template's first site is at least 64,579,513−110 in half-coordinates. Hence every such spacer contains an entire length-20 wheel hole. The actual tape must jump it, so it has a physical gap of at least **40**. This applies to consecutive-prime occurrences above 37 and to any residue-compatible tape under these hypotheses. It is not an exact spacer cap when the filler must satisfy all tests through 37; 20 is only sufficient if the filler is permitted to use every site of the coarser wheel through 23.
+
+The gap census can be done without storing the large wheel. Form the ordered list of the 92,160 classes modulo 255,255 coprime to 3,5,7,11,13,17. Translate it by k·255,255 for k=0,…,436, discard multiples of 19 or 23, and keep the previous eligible site. The wrap gap is 2. Record left endpoints of gaps ≥20; the first and last are 6,928,322 and 104,618,093, and their cyclic gap maximum is as stated. No gap exceeds 20.
