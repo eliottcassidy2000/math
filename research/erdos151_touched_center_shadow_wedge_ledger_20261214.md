@@ -95,3 +95,19 @@ The remaining problem is to force a useful shadow or handle exchanges using the 
 ### Addendum: the six-cell codegree test strengthens the sparse boundary
 
 The [untouched-center codegree argument](https://github.com/eliottcassidy2000/math/commit/5d01f5a31e9bbf3b9b92a0285bfabf9205354980) also applies to this shadow-restricted support graph: its wedge exchanges never touch I. Failure therefore excludes K₂,₃ as well as triangles. Each nonedge has at most two common neighbors, so sum binomial(h,2) ≤ 2(binomial(w,2)−F). Using sum h=2F gives sum h(h+1) ≤ 2w(w−1). In the replay replace `2*w*(d-1)` by `2*w*Math.min(d-1,w-1)`. Only two certified cells change: for one isolated neighbor and q=5, the largest certified shadow increases from none to 0; for two isolated neighbors and q=5, it increases from 3 to 4. In particular a single free leaf can coexist with five touched full-degree parents. The same analytic argument allows the weaker threshold 2q≤m−sqrt(2m)−8 instead of sqrt(2d), because (3) can now use m sqrt(2m)/2 and d≥m.
+
+### Addendum: the same quarter-square-root correction with a touched center
+
+Under the same shadow inequality, if m≥16, a stronger sufficient allowance is
+```
+q ≤ m/2 − sqrt(m)/4 − 4.
+```
+The [closed-form untouched-center proof](https://github.com/eliottcassidy2000/math/blob/00b659b5be9415da64bad11c416f3200e02d1fe9/research/erdos151_marked_neighbors_near_half_by_codegree_20261214.md) has this threshold with d in place of m. Here v may itself be touched. The transfer is not automatic: count the shadow first, and only then compare the degree parameter d and the surviving link size m.
+
+As before s≤2. The stated q bound and d≥m give d−9−2q>0, hence x≤q+2 from (1). For −q≤y≤2 and 0≤x≤q+2, the function y−(d−3)min(x,y+q) has its minimum at y=x−q, with value −(d−4)x−q. Using (2), the bound on u in terms of s, and C*(x)≤(x+ε)/2 gives
+```
+F ≥ m(d−4)/2 − (d−9/2)x − 2q − 4.
+```
+Put U(w)=w(sqrt(8w−7)−1)/4, the codegree ceiling. For w≥2, differentiation gives U'(w)≤(5/4)sqrt(w): use sqrt(8w−7)≤sqrt(8w) in the first term and sqrt(8w−7)≥2 sqrt(w) in the second. Since d−9/2>(5/4)sqrt(m), the lower-minus-upper difference decreases in x; its least value is at x=q+2. The resulting lower bound is m(d−4)/2−(d−5/2)q−2d+5. As a function of d, its slope m/2−q−2 is positive. Therefore one may replace d by m in this final comparison even though it was the true host degree throughout the contact ledger.
+
+The resulting difference with U(m−q−2) decreases with q by the same derivative bound. At q=m/2−sqrt(m)/4−4 set z=sqrt(m). Then the lower bound is z³/4+5z²/4−5z/8−5 and w=z²/2+z/4+2. Concavity gives sqrt(8w−7)≤2z+1/2+9/(4z), so U(w)≤z³/4+z²/16+5z/4−7/64+9/(8z). The difference is at least 19z²/16−15z/8−313/64−9/(8z), which is positive at z=4 and increasing thereafter. This proves the stated allowance without a search. The earlier finite results for degree nine remain unchanged.
