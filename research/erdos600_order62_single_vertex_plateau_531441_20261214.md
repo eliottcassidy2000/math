@@ -135,3 +135,68 @@ const profile=cube(E,switches);
 if(profile.labeledStates!==531441||profile.patterns.some(([,r])=>r.join()!=="0,1,2"))throw Error("page products");
 console.log(start.hist,start.ties.length,profile);
 ```
+
+## Two-step barrier even with one edge of temporary loss
+
+An exact count finds 1,680 additional first moves with net loss one. Starting from each of those 647-edge graphs, the best next one-vertex move gains **exactly one edge**. The lower bound on that gain is just undoing the first move; the search establishes the upper bound. Together with the neutral cases, this rules out any two-step improvement in which the intermediate graph has at least 647 edges. It does not apply to an invalid intermediate graph, to a first move losing more than one edge, or to a simultaneous two-center rewire.
+
+Run the following after the first replay. The slower part is the 1,680 independent second-center searches.
+
+```js
+function nearHubs(E){
+ const n=62,A=Array.from({length:n},()=>new Uint8Array(n));for(const [a,b] of E)A[a][b]=A[b][a]=1;
+ const page=A.map(x=>A.map(y=>x.reduce((m,v,i)=>m+(v&y[i]),0)));
+ const bit=Array.from({length:n},(_,i)=>1n<<BigInt(i)), all=(1n<<62n)-1n, idx=new Map(bit.map((b,i)=>[b,i]));
+ const N=A.map(r=>r.reduce((m,x,i)=>x?m|bit[i]:m,0n));
+ const pc=m=>{let n=0;while(m){n++;m&=m-1n;}return n;};
+ const pieces=[],hist={},ties=[];let bestNet=0, w=null;
+ for(let h=0;h<n;h++){
+  const old=N[h], H=pc(old);let must=0n;
+  for(let a=0;a<n;a++)if(old&bit[a])for(let b=a+1;b<n;b++)if((old&bit[b])&&A[a][b]&&page[a][b]===1)must|=bit[a]|bit[b];
+  const G=A.map((r,i)=>r.reduce((m,x,j)=>x&&j!==h&&page[i][j]-A[h][i]*A[h][j]===2?m|bit[j]:m,0n));
+  const Adj=G.map((f,i)=>all&~(f|bit[h]|bit[i]));
+  const lk=N.map(s=>s&~bit[h]);
+  let best=H, witness=old,steps=0; const threshold=H-1;
+  function check(S,needDegree){
+   for(let u=S;u;u&=u-1n){let i=idx.get(u&-u),d=lk[i]&S;
+    if((!d&&needDegree)||d&&(d&=d-1n)&&(d&(d-1n)))return false;
+   }
+   return true;
+  }
+  function dfs(S,P,size){
+   steps++;
+   let Q=P;
+   // A selected vertex with two retained link neighbors cannot take another.
+   // A selected vertex with no possible link neighbor makes this branch dead.
+   for(let u=S;u;u&=u-1n){const i=idx.get(u&-u), d=lk[i]&S;
+    if(d&&(d&(d-1n)))Q&=~lk[i];
+   }
+   for(let u=S;u;u&=u-1n){const i=idx.get(u&-u);if(!(lk[i]&(S|Q)))return;}
+   P=Q;
+   if(size>=threshold&&check(S,true)){if(size>best){best=size;witness=S;}if(S!==old)ties.push([h,S.toString(),size-H]);}
+   if(size+pc(P)<threshold)return;
+   // Greedy coloring on candidate compatibility yields the clique bound.
+   let order=[], colors=[], X=P,k=0;
+   while(X){k++;let R=X;while(R){const b=R&-R,i=idx.get(b);order.push(i);colors.push(k);X^=b;R&=~(b|Adj[i]);}}
+   for(let j=order.length-1;j>=0;j--){if(size+colors[j]<threshold)return;
+    const i=order[j], b=bit[i];
+    if(check(S|b,false))dfs(S|b,P&Adj[i],size+1);
+    P^=b;
+   }
+  }
+  let P=all&~(bit[h]|must);for(let u=must;u;u&=u-1n)P&=Adj[idx.get(u&-u)];
+  dfs(must,P,pc(must));
+  pieces.push([h,H,best,steps]);
+  hist[best-H]=(hist[best-H]||0)+1;
+  if(best-H>bestNet){bestNet=best-H;w={h,neighbors:bit.map((b,i)=>witness&b?i:-1).filter(i=>i>=0)};}
+ }
+ return {hist,bestNet,w,pieces,ties};
+}
+const oneLoss=nearHubs(E).ties.filter(z=>z[2]===-1);
+if(oneLoss.length!==1680)throw Error("loss-one states");
+for(const [h,m] of oneLoss){
+ const next=hubs(apply(E,h,BigInt(m)));
+ if(next.bestNet!==1)throw Error("two-step bound");
+}
+console.log(oneLoss.length);
+```
