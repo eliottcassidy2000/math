@@ -1,8 +1,8 @@
 # Positive discrepancy gives a superlinear partial-blowup gain in Erdős #600
 
-Write F_b(m) for the maximum edge count when every edge belongs to at least one and at most b triangles. The [positive four-vertex rounding construction](https://github.com/eliottcassidy2000/math/blob/82fc58a7b169cbe16f10520ac62df39b007764be/research/erdos600_partial_blowup_positive_four_vertex_rounding_20261214.md) gives a correction of order F_1(m)/m at any fixed interior dilation m→n≤2m. Positive discrepancy strengthens this to **m^(5/4−o(1))**, for every sufficiently large parent m:
+Write F_b(m) for the maximum edge count when every edge belongs to at least one and at most b triangles. The [positive four-vertex rounding construction](https://github.com/eliottcassidy2000/math/blob/82fc58a7b169cbe16f10520ac62df39b007764be/research/erdos600_partial_blowup_positive_four_vertex_rounding_20261214.md) gives a correction of order F_1(m)/m at any fixed interior dilation m→n≤2m. Positive discrepancy strengthens this to **m^(4/3−o(1))**, for every sufficiently large parent m:
 ```
-F_2(n) ≥ (n/m)² F_1(m) + m^(5/4−o(1))
+F_2(n) ≥ (n/m)² F_1(m) + m^(4/3−o(1))
 ```
 uniformly when 1+η≤n/m≤2−η for fixed 0<η<1/2. This does not prove an eventual pointwise gap: F_1(n)/n² may exceed the parental normalized density. It says such an uphill step must pay a larger, quantitative price at every small-gap order.
 
@@ -26,11 +26,11 @@ At b=1 replace the final error by 1/3. This is the same nonedge-pivot rounding o
 
 ## 2. The superlinear correction and its meaning
 
-For a cap-one extremizer, the Ruzsa–Szemerédi/Behrend lower bound gives d=m^(1−o(1)), while triangle removal gives d=o(m). Apply [Räty–Sudakov–Tomon, Theorem 1.2](https://people.math.ethz.ch/~sudakovb/positive-discrepancy-and-eigenvalues.pdf): unrestricted graphs in this average-degree range have disc⁺(G)≫m d^(1/4)/log m. Both the normalization correction O(d) and the rounding loss are lower order. Fixed interior dilations therefore give the stated m^(5/4−o(1)) gain.
+For a cap-one extremizer, the Ruzsa–Szemerédi/Behrend lower bound gives d=m^(1−o(1)), while triangle removal gives d=o(m). Apply [Janzer–Tomon–Yip, Theorem 1.2](https://arxiv.org/html/2609.37961v2): graphs of average degree d≤(1/2−ε)m, **not necessarily regular**, have disc⁺(G)=Ω_ε(m d^(1/3)). This strengthens the earlier bound of [Räty–Sudakov–Tomon](https://people.math.ethz.ch/~sudakovb/positive-discrepancy-and-eigenvalues.pdf). Both the normalization correction O(d) and the rounding loss are lower order. Fixed interior dilations therefore give the stated m^(4/3−o(1)) gain.
 
 In particular, if the cap-one-to-cap-two gap at order n is bounded, then for **every** fixed-interior parent m with m∼n one needs
 ```
-F_1(n)/n² − F_1(m)/m² ≥ n^(−3/4−o(1)).
+F_1(n)/n² − F_1(m)/m² ≥ n^(−2/3−o(1)).
 ```
 More generally the inequality gives a superlinear gap whenever at least one such parent has equal or larger normalized density. The near-quadratic gap windows proved by subscale cloning are separate: this result strengthens the *local interpolation* correction and does not assert those windows cover every order.
 
