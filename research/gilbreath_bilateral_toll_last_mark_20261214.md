@@ -16,6 +16,16 @@ For the first seam, the tolls are exactly the columns of the interior gap tape a
 
 Archive draws: [quartic code support](https://github.com/eliottcassidy2000/math/commit/9654fd82e2cd7ccfd5dd7f7b355672e414e33a9e) suggested carrying a nonlocal terminal mark; [Farey coloring of Collatz characters](https://github.com/eliottcassidy2000/math/commit/a2091d94da3c06b1a62f2b3ef3fc401d05f146c6) suggested recording the mark independently of the orientation path; [8/9 reflection-port lift](https://github.com/eliottcassidy2000/math/commit/765f3eb596da2284bf1f2201e2b37fdc35ee6d71) supplies the distinction between apparently symmetric endpoint probes and their shared lift.
 
+## Bilateral finite-wheel obstruction
+
+[Weil's one-sided ramp](https://github.com/eliottcassidy2000/math/blob/d1e6afd4add446a0fdbe8af0cb4b4f5d1ff298e2/research/weil_gilbreath_two_toll_sharp_on_every_finite_prime_wheel_20261214.md) can be made simultaneously sharp from both ends. For any finite nonempty set of odd screening primes coprime to 2m, let W be their product and K=(W−1)/2. In units of m use the palindrome
+
+    (1,2,...,K−1,K, (K+1,K)^j, K−1,...,2,1)
+
+for arbitrarily large j. Both first-difference rows are entirely 1, so both toll columns are (1,1,0,...). The total T=K²+jW ≡1/4 at each screening prime. Modulo W, all prefix sums belong to the two sets of triangular positions t_k=k(k+1)/2 and T−t_k: the two middle states are t_K and t_(K+1), and reflection handles the descending part.
+
+Write the modeled positions as 2m(b+prefix sum) modulo W. For each q|W it suffices that 1−8b and 1+8b+8T are both nonresidues modulo q. They sum to 4. Exactly (q−chi_q(−1))/4 ordered pairs of nonresidues sum to 4: expand the product of the two indicators on x≠0,4, use the two linear character sums −1 and the quadratic sum −chi_q(−1). The latter follows by counting y²=x(x−4): after completing the square, (x−2−y)(x−2+y)=4 has q−1 solutions. In particular there is a choice at every q, and CRT produces b. Choose a starting integer with this phase and any compatible prescribed odd reduced class modulo 2m; subsequent steps are 2m times the positive normalized gaps. Thus even a joint two-rib test plus any fixed finite wheel on inside positions cannot force a third toll (nor distinguish an arbitrarily long bilateral minimum). The modeled positions need not be prime or consecutive primes.
+
 ## Exact finite replay (JS)
 
 Checks the magnitude read and the matched-depth/parity conditions on 9,840 positive tapes. The prime AP exclusion and infinite statements use the proofs above, not this scan.
