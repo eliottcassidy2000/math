@@ -79,3 +79,13 @@ console.log("43 paths, 9 subdivided caterpillars and 9 height families");
 - The [July metagraph Smith diagram](https://github.com/eliottcassidy2000/math/blob/35900f5184070c671727ac058aaa8a5d20d82f02/07-reflections/the-smith-diagram-of-the-metagraph-opus-S307.md) uses a boundary read after an elimination. There the carrier is a Laplacian; here it is the unlooped adjacency with a distinguished constant load.
 
 The [fixed-fiber ledger](https://github.com/eliottcassidy2000/abstract-structures/blob/main/concepts/fixed-fiber-ledger/README.md) is the place to reuse the distinction between low congruence and a physical signed mark. Next: which trees allow neutrality in a *fixed small signed alphabet*, not just with a magnitude bound?
+
+## Fixed alphabet: an exact binary decomposition
+
+For unprescribed positions on a forest, the natural physical residue alphabet {−1,0,1} at level two gives a sharper dichotomy. It works exactly when there is a set S such that **every vertex has exactly one neighbor in S** (an efficient open dominating set). Equivalently, a solution, when it exists, can use only residues −1 and +1. This does not give permission to change a payload position which was required to have residue zero.
+
+More generally, every integer vector z with 0≤z≤ℓ and A_F z=ℓ·1 (ℓ a positive integer) is a sum of ℓ binary vectors with A_F y=1. Indeed, impose A_F y=1 and the integral box constraints
+```
+max(0,z_i−ℓ+1) ≤ y_i ≤ min(1,z_i).
+```
+The fractional point y=z/ℓ lies in the box. The block [A_F; −A_F; I; −I] is totally unimodular by the forest-minor argument above and expansion along any identity row. Hence this nonempty bounded polytope has an integral vertex, necessarily binary. The difference z−y has entries between zero and ℓ−1 and load ℓ−1, so iterate. At ℓ=2 translate back by r=z−1, and duplicate any one binary solution to obtain residues only ±1. All its tags then look identical to a plain mod-two color read, even though their signs supply the actual cancellation. More generally an integer-prescribed r=0 at a position means the two binary marks must be opposite there; the present claim does not discard those constraints.
