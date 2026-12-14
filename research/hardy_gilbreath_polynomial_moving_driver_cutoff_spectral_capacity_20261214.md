@@ -16,7 +16,7 @@ Pick fixed θ<η<1, A=1/η and R the greatest power of two ≤N^η. For sufficie
 
 Put 2^ell equal to the least power of two ≥N. In the complete ell-bit address cube, the indicator 1_(k ⊆ x) is supported on exactly 2^(ell−popcount(k)) addresses. Restriction to the actual prefix cannot increase the support. By the union bound, summing those supports for k≥Q bounds the observed discrepancy from above. Now divide by 2^ell<2N. No cancellation assumption is made; cancellations can only make the upper bound larger than the true difference.
 
-**Finite independent replay.** At 505 sampled prefix sizes 4096, 4608, …, 262144, choose Q as the largest dyadic ≤N/2. The smallest count beyond Q is 994 (at N=4096, prime 38891, Q=2048). At N=262144 (prime 3681149), 65738 orders are paid beyond Q=131072 and the largest is 262142. These are sample checks, not an all-prefix or fractional-cutoff guarantee.
+**Finite independent replay.** At 505 sampled prefix sizes 4096, 4608, …, 262144, choose Q as the largest dyadic ≤N/2. The smallest count beyond Q is 1004 (at N=4096, prime 38891, Q=2048). At N=262144 (prime 3681149), 65676 orders are paid beyond Q=131072 and the largest is 262139. These are sample checks, not an all-prefix or fractional-cutoff guarantee.
 
 ```js
 const lim=3700000,M=262144,s=new Uint8Array(lim),q=[];
@@ -26,14 +26,16 @@ for(let p=2;p<lim&&q.length<M;p++)if(!s[p]){
 }
 if(q.length!==M)throw Error('sieve');
 const pc=[0,1,1,2,1,2,2,3,1,2,2,3,2,3,3,4];
-let word=0n, tests=0, min=Infinity, last;
+let word=0n, tests=0, min=Infinity, argmin,last;
+const width=BigInt(M), all=(1n<<width)-1n, gates=[];
+for(let r=1n;r<width;r*=2n){const ones=(1n<<r)-1n;gates.push([r,(all/((1n<<(2n*r))-1n))*ones<<r]);}
 for(let i=0;i<q.length;i++){
   const b=(q[i]>>1)&1;
   word=(word<<1n)|BigInt(b);
   const N=i+1;
   if(N>32&&(N<4096||N%512))continue;
   let c=word;const mask=(1n<<BigInt(N))-1n;
-  for(let r=1n;r<=BigInt(i);r*=2n)c=(c^(c<<r))&mask;
+  for(const [r,g] of gates){if(r>BigInt(i))break;c^=(c<<r)&g&mask;}
   if(N<=32){
     let d=q.slice(0,N).reverse();
     for(let k=1;k<N;k++){
@@ -44,10 +46,11 @@ for(let i=0;i<q.length;i++){
   }
   const Q=2**Math.floor(Math.log2(N/2));let w=0;
   for(const a of (c>>BigInt(Q)).toString(16))w+=pc[parseInt(a,16)];
-  min=Math.min(w,min);tests++;last=[N,q[i],Q,w,c.toString(2).length-1];
+  if(w<min){min=w;argmin=[N,q[i],Q,w];}tests++;last=[N,q[i],Q,w,c.toString(2).length-1];
 }
-if(tests!==505||min!==994||last.join()!=='262144,3681149,131072,65738,262142')throw Error('replay');
-console.log({tests,min,last});
+
+if(tests!==505||min!==1004||last.join()!=='262144,3681149,131072,65676,262139')throw Error('replay');
+console.log({tests,min,argmin,last});
 ```
 
 **Next obstacle.** This inequality detects costly Rule-90 masks in a moving tail, but by itself allows a single low-popcount driver. It does not guarantee a growing unweighted tail budget, placement within a short suffix, Cramér gaps, a bound on odd-divisibility runs, or the integer height-one wall. A useful next target is to price many distinct orders in the same moving tail, for example by controlling prime-sign discrepancies separately after several aligned low-address projections.
