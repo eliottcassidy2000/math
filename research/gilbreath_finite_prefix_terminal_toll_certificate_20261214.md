@@ -1,6 +1,6 @@
 # A finite initial prime register certifies an eventual terminal-band toll
 
-Write (b_i) for the parity of ((p_i-1)/2), numbering odd primes from (p_0=3). The fixed-terminal-band theorem of [Kaczynski](https://github.com/eliottcassidy2000/math/blob/4e047362f90036806e000a3fa88504d27cde4519/research/gilbreath_fixed_terminal_band_all_path_budgets_diverge_20261214.md) gives eventual divergence. Here the part needed for a finite certificate is exact: it reduces to a two-shore register with one shared borrow cut, and every fake high address in that register can be realized arbitrarily late.
+Write `b_i` for the parity of `(p_i−1)/2`, numbering odd primes from `p_0=3`. The fixed-terminal-band theorem of [Kaczynski](https://github.com/eliottcassidy2000/math/blob/4e047362f90036806e000a3fa88504d27cde4519/research/gilbreath_fixed_terminal_band_all_path_budgets_diverge_20261214.md) gives eventual divergence. Here the part needed for a finite certificate is exact: it reduces to a two-shore register with one shared borrow cut, and every fake high address in that register can be realized arbitrarily late.
 
 ## One carry cut for unbounded addresses
 
@@ -9,7 +9,7 @@ Let T be dyadic. Call a prefix K-sparse if it can be written, for some N≥T−1
 
 At fixed s, the first shore uses precisely addresses 0,…,s, in reverse. Invert its triangular binary Pascal matrix to obtain a uniquely forced set F of lower masks which must be active on that shore. Masks above s cannot affect this first read. On the second shore, each mask in F has a free gate, so quotient out the span of those restricted columns. The remaining problem is whether the quotient of the target is a sum of at most K−|F| other restricted columns. The meet-in-the-middle implementation below is exact; duplicate quotient columns can be merged because this is over F₂.
 
-The first 32 odd prime labels need exactly **nine** sparse columns; the first 64 need **more than nine**. These statements refer to arbitrary unbounded N, not just recorded endpoints.
+The first 32 odd prime labels need exactly **nine** sparse columns; the first 64 need **more than ten**. These statements refer to arbitrary unbounded N, not just recorded endpoints.
 
 ## Interpret the certificate as wall cost
 
@@ -17,7 +17,7 @@ If an n-gap backward wall path to one of the newest r+1 gaps has at most H odd s
 `1[a submask of (n−i) mod P] · 1[h submask of floor((n−i)/P)−1] = 1[Ph+a submask of n−P−i]`.
 So the same common shift (N=n-P) works for every column. An initial T-prime prefix incompatible with K=2PB columns gives a certificate for every (n≥T+P-1). No future prime positions are needed by the certificate. Searching dyadic T eventually terminates for each fixed r,H: otherwise select an unbounded sequence of compatible prefixes and apply [Fermat's moving-Lucas compactness and prime-ending obstruction](https://github.com/eliottcassidy2000/math/blob/34883f3ccd04a9ab1f7975617e852689b7b9403a/research/fermat_gilbreath_actual_antidiagonal_odd_count_diverges_20261214.md). That argument uses convergence at each fixed index and therefore requires only agreement on growing prefixes, not all values out to the independent address N.
 
-For r=0 there is one route. A skipped sibling gives c_k XOR c_(k+1) at each k=1,…,n−1. Invert the prefix decomposition of c: apart from its full constant term (which contributes zero at every positive inverse index), there is one truncated prefix at each jump. Thus at most H+1 columns are needed, allowing the untested jump k=0, and their common address is n−1 by the ordinary partial-binomial identity. In particular **every n≥32 pays at least eight odd siblings on the exact newest-gap route, and every n≥64 pays at least nine**. The first 64 labels certify that latter statement once and for all. This is not a uniform upper bound on the initial newest gap, a statement about the moving middle, or a proof of Gilbreath.
+For r=0 there is one route. A skipped sibling gives c_k XOR c_(k+1) at each k=1,…,n−1. Invert the prefix decomposition of c: apart from its full constant term (which contributes zero at every positive inverse index), there is one truncated prefix at each jump. Thus at most H+1 columns are needed, allowing the untested jump k=0, and their common address is n−1 by the ordinary partial-binomial identity. In particular **every n≥32 pays at least eight odd siblings on the exact newest-gap route, and every n≥64 pays at least ten**. The first 64 labels certify that latter statement once and for all. This is not a uniform upper bound on the initial newest gap, a statement about the moving middle, or a proof of Gilbreath.
 
 ## Replay
 
@@ -62,6 +62,6 @@ function sparsePrefix(T,K) {
  }
  return false;
 }
-console.log(sparsePrefix(32,8),sparsePrefix(32,9),sparsePrefix(64,9));
+console.log(sparsePrefix(32,8),sparsePrefix(32,9),sparsePrefix(64,10));
 // false, true, false
 ```
