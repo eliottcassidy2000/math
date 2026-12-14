@@ -35,11 +35,11 @@ If at most two residuals remain, no exchange is needed. Otherwise use the bottom
 
 | residuals | omitted ordinary packet | replacement triples |
 |:---|:---|:---|
-| 2 on each axis | packet of 303765, keep its negative triple | (963791,355253,303765), (151246,871411,7378) |
+| 2 on each axis | packet of 303765, keep its negative triple | (963791,355253,303765), (183426,839230,7377) |
 | 2 on 631, 1 on 1609 | packet of 9284 | (366400,684277,35398), (882519,508444,375684), (279983,744580,9284) |
 | 1 on 631, 2 on 1609 | packet of 9284 | (366400,570635,937035), (724627,666336,375684), (551517,473046,9284) |
 
-In the first line the positive original triple has labels 303765,718891,7378; the replacements use its first and third, leaving **one** mixed orbit unmatched. The other two lines use all six mixed orbits, with least doubling-class representatives {19,85,113,971,1471,2299}. The used pure orbits have representatives {31,35} on 631 and {43,21} on 1609 when both signs are used; a singleton takes the specified first sign. These checks use the full doubling order 3015 on units mod pq. The embedding is additive, and the mixed packet's orbit classes are unchanged by the simultaneous lift, so there are no duplicate labels from another stratum.
+In the first line the positive original triple has labels 303765,718891,7377; the replacements use its first and third, leaving **one** mixed orbit unmatched. The other two lines use all six mixed orbits, with least doubling-class representatives {19,85,113,971,1471,2299}. The used pure orbits have representatives {31,35} on 631 and {43,21} on 1609 when both signs are used; a singleton takes the specified first sign. These checks use the full doubling order 3015 on units mod pq. The embedding is additive, and the mixed packet's orbit classes are unchanged by the simultaneous lift, so there are no duplicate labels from another stratum.
 
 Thus the remainder is always O mod 3 and the lower bound reaches the upper bound. The exact three- or four-hop count at terminal gcd 631^a·1609^b is
 
