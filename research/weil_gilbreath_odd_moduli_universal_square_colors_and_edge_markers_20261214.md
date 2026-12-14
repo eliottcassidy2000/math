@@ -22,7 +22,7 @@ First suppose b=0, so at least one increment is nonzero modulo p. If two are non
 
 The common square is now a unit. Modulo p^a there are exactly two roots ±c (factor the difference of squares; at most one of the two factors is divisible by p). For any other first-row term, switching its sign does not affect the nonzero root modulo p, so a fixed-square hypothesis forces the same root mod p^a, not its opposite. Our all-unit read then forces that increment to vanish mod p^a. Conversely an extreme defect propagates along one edge, picks up only a sign, and gives a constant square. For b>0, the signed linear reads are divisible by p^b, so divide and apply the unit case at precision p^(a−2b). This yields exactly the modulus p^(a−b) for the original increments. At 2 the mixed difference argument does not apply, which is consistent with the usual sign-blind Rule 90 parity layer.
 
-For part 3, when all nonzero components use the same extreme, the one physical chain supplies the same signed multiplier at each prime. When components use opposite extremes and r≥2, changing the first comparison at one extreme flips only the components carried there. The two effects are independent. For example mod 15, take top residues (0,5,8). The mod-3 defect is left and the mod-5 defect right. The possible apex residues are 2,7,8,13, all square to 4, but they are not a single signed pair. This is an actual CRT distinction between an odd prime or prime power and an odd composite, not just two names for one color.
+For part 3, when all nonzero components use the same extreme, the one physical chain supplies the same signed multiplier at each prime. When components use opposite extremes and r≥2, changing the first comparison at one extreme flips only the components carried there. The two effects are independent. An actual residue example is the four consecutive primes 503,509,521,523, with half-gaps (3,6,1) and increments (3,−5). Modulo 15 the mod-5 defect is left and the mod-3 defect right. The possible apex residues are 2,7,8,13, all square to 4, but they are not a single signed pair. This is an actual CRT distinction between an odd prime or prime power and an odd composite, not just two names for one color.
 
 Thus monochromatic-prime exits provide exactly the unit-square sign-free shapes locally at each odd prime. They supply real distributional markers only when the required shape actually occurs among consecutive primes. They do not bound all gaps between such markers or the longest odd-divisibility run. Compare the [signed CRT meeting for the two Collatz tables](https://github.com/eliottcassidy2000/math/blob/4b298e647b79ce1acd0e408ebb9047b868904e8d/research/signed_affine_collatz_multifactor_crt_centralizer_20261214.md) and [our growing-wheel separation](https://github.com/eliottcassidy2000/math/blob/683219055a64f6ce553fade1c400b5b4d862eb81/research/weil_gilbreath_growing_wheel_cramer_gap_countermodel_20261214.md) for separate reasons why a common sign or common modulus matters.
 
@@ -74,5 +74,7 @@ function audit(){
  return n;
 }
 
-if(audit()!==19010||String([...all([5,3],15)].sort((x,y)=>x-y))!=="2,7,8,13")throw Error("replay");
+if(audit()!==19010||String([...all([3,-5],15)].sort((x,y)=>x-y))!=="2,7,8,13")throw Error("replay");
+const actual=[];for(let i=503;i<=523;i++)if(Array.from({length:Math.floor(Math.sqrt(i))-1},(_,j)=>j+2).every(q=>i%q!==0))actual.push(i);
+if(String(actual)!=="503,509,521,523")throw Error("consecutiveness");
 ```
