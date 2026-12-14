@@ -11,6 +11,16 @@ The immediately outside primes are 97,773,407 and 97,773,491, both 5 mod 6. The 
 
 For an odd-width, nonconstant divided tape in {1,2} with both bills at most two, [the exact shared-address classification](https://github.com/eliottcassidy2000/math/blob/8c8f362ff937374292e4f6f16055d34c94c1b199/research/gilbreath_bilateral_toll_last_mark_20261214.md) forces the tape 1+1[h submask of i], indexed from 0, with h a nonzero low-bit truncation of n at one of its nonleading set bits. For odd n, h is odd. If 5∤m and all the primes are above 7, h≥5 is impossible: four initial unit gaps already exhaust all five phases after scaling by 2m. Thus h is 1 or 3. At h=1, any permitted n≥5 contains the five-gap prefix 1,2,1,2,1, exhausting mod 5. Only n=3 remains. At h=3, n≡3 mod 4 and n≥7; from n=11 onward the first eleven gaps exhaust mod 7 by [Riemann's calculation](https://github.com/eliottcassidy2000/math/blob/6b4966255b898543b8c76a54cd74604f793f8312/research/gilbreath_odd_bilateral_one_hot_two_prime_obstruction_20261214.md). Only seven remains. Lagrange's width-three example is 2393,2399,2411,2417. Therefore both surviving widths are unconditional at m=3; the assertion for general m coprime to 35 is an upper restriction, not a representation theorem.
 
+## The exterior residues forbid cancellation at an orange height
+
+For *any maximal* width-seven run of this cheapest binary-height type modulo 6, with all relevant primes above 7, write the exterior half-gaps as L and R. If the inside phase is 1 mod 6 then L≡1 and R≡2 mod 3. For the other inside phase simply reverse all offsets, exchanging the roles. Each rib at the meeting has height F(G)=||G−3|−3|. This map agrees with G modulo 3 except on (3,6), where it equals 6−G. With opposite initial classes a zero seam is therefore possible only in the four cases
+```
+(L,R) = (4,2), (4,8), (1,5), (7,5)
+```
+for inside phase 1. The terms are obtained by solving F(4)=2 or F(5)=1; there is no other way the residues can agree. Both cases with L=4 are impossible on actual primes: for (4,2) the extended offsets (-8,0,6,12,18,30,36,42,48,52) exhaust mod 7; for (4,8) replace 52 by 64 and they exhaust mod 5. Thus if a seam cancels, the two meeting heights are both exactly 1. In particular, if both ribs are still orange at the first meeting, their seam is nonzero (not necessarily above 1).
+
+The remaining pairs (1,5) and (7,5) pass local admissibility. There are only ten offsets, so one need check 2,3,5,7; neither exhausts any of these. One may combine the admissible phases with the prescribed mod-6 class 1, and add separate new prime divisors to every unwanted intervening odd offset using CRT. This gives consecutive realizations of the two remaining pairs **conditional on Dickson**, not an unconditional assertion of a zero seam at width seven.
+
 ## Exact small replay
 
 Trial division certifies the eight listed primes, all seventeen intervening odd composites, and the two outside primes with their exact position. Since all intervening even numbers are >2, this checks consecutive status without relying on an admissibility conjecture.
