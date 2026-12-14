@@ -35,3 +35,19 @@ The |Q| isolated changes have exactly one way to cancel it, all at the opposing 
 ## Mechanism
 
 The [guarded-computation atlas](https://github.com/eliottcassidy2000/abstract-structures/blob/main/concepts/guarded-computation/README.md) suggests marking the legal local update rather than retaining the full word. Here the low digit is the physical guard: exact saturation copies a sign along the whole path. The high digits then see all register occurrences and no explicit equality gadget is needed. The two endpoints, each read once rather than twice, form one register occurrence exactly.
+
+## Connected maximum-degree-four version, still only k+1 sizes
+
+A reservoir **path** can replace the isolated sites. Unlike a silent reservoir, it participates in the high register, so both its score and its balance must be read before its sign can be declared fixed.
+
+First arrange that the known sign sum q is at least two. If necessary append D=2−q dummy signs, all required to be +1. Put a large coefficient F on each dummy in the last existing equation and add FD to its target. Choose F larger than the maximum absolute discrepancy of the original last equation. This enforces both that equation and the extreme dummy sum D, hence all dummy signs are uniquely +1. Relabel the resulting rows a,T and the new known sum q. Set H=Σ_i T_i. In step 1 take C>Σ_j a_dj+|T_d|+|H|+3. Then the prescribed path total Q=q+H+Cq is ≥3, and Q−1−C is larger than any original last-row discrepancy.
+
+Build the variable paths as before, and make a reservoir path on Q vertices, all tagged d. Include its Q−1 edges in E_0 and **subtract 2(Q−1)** from the target coefficient of B^d. The same no-carry and saturation argument forces each path to have one sign. Write r for the reservoir sign and u for the sum of the variable signs. Let A'_i denote the i-th modified equation's actual signed sum. The score gives A'_i=K_i for i<d and
+$$
+ A'_d=K_d-(Q-1)(1+r).
+$$
+Since the variable path length is one plus the sum of its tag coefficients, balance is exactly u+Σ_i A'_i+Qr=0. Substituting the score equations and Q=q+Σ_i K_i yields u=q−1−r. Consequently the last **original** discrepancy is −(Q−1−C)(1+r), outside its allowed range if r=+1. Thus r=−1, u=q, and all variable constraints hold. No new fiber size is used.
+
+Finally connect consecutive path gadgets by taking one private page vertex from each gadget and completing the edge between them with a fresh unit-size page. Use distinct private pages for the two joins at an interior gadget (each variable path has at least three vertices, as does the reservoir). These joins only touch size-one, unmovable vertices. They add neither linear nor quadratic score terms. The triangles are glued in a cactus, so the resulting cap-one base is connected and outerplanar, and maximum degree stays four. The movable graph is a path forest with no isolated reservoir. The fixed cap continues to depend on the maximum of the assigned sizes, not on the connectedness operation.
+
+This combines the alphabet saving with the connected geometry of the [cycle-wire result](https://github.com/eliottcassidy2000/math/blob/a7fd313a5456b652d5939b9e43e592ea9d55ae8e/research/erdos600_exact_score_degree_four_cycle_wires_alphabet_k_plus_two_20261214.md). The distinction is that here a path's two endpoints supply one occurrence of an existing tag, and its sum-of-lengths register exposes the reservoir sign.
