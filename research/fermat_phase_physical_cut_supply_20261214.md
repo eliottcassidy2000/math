@@ -2,6 +2,8 @@
 
 Euler's [nested witnesses](https://github.com/eliottcassidy2000/abstract-structures/blob/996352445b37e7f527b6f9fbaa2a0bebfa6b16fc/abstract-concepts/fermat-phase-quotient/nested-cut-staircase.md) attain coefficient 15/4 in the relaxation where binary cuts may be arbitrary. For the same retained bank (21 small-prime slots and 12 large-prime slots), **distinct actual slots require at least 373 additions at 100 errors**; at 200 and 1000 errors the lower bounds are 761 and 3879. These are necessary conditions for a fixed bank recovering the quotient, not decoding constructions or statements about primality or adaptive reads.
 
+The independent [large-prime-only scan](https://github.com/eliottcassidy2000/math/blob/058e43acfcf75ffaf77eb5e6932cc2a4b66d30ac/research/fermat_quotient_distinct_raw_cut_capacity_20261214.md) gives 378 at 100 errors when all added slots must be on that rail. The joint witness below permits added slots on either rail, while charging their actual capacities.
+
 ## Four compatible lifts per quotient
 
 Index a large-prime phase by j from 0 to 63, so its quotient is floor(j/4). For j mod 4 = r, use the fixed small-prime phase i_r from (440,145,406,255); then i_r ≡ j mod 4, so every witness is a valid phase in the two-prime CRT product (phase origins are +8 on both factors). The witness graph is the complete 16-partite graph with four lifts per class and 1920 cross-class edges. Each of these phase pairs must differ in at least 2s+1 positions for disjoint radius-s error balls; no constraint is imposed on same-class pairs.
@@ -18,7 +20,7 @@ Exact enumeration across the prime fields gives the top distinct unretained slot
 capacity   994  992  990  988   986   984   982   980
 available   96  128  288  768  1200  2688  5376  7743
 ```
-In particular no unused slot reaches 1024. The 994 cap alone gives m ≥ ceil((3840s−14692)/994), with affine coefficient 1920/497 > 15/4. This is a finite-bank bound, not an asymptotic coding theorem for a fixed finite set of slots. For a tighter lower bound, spend the remaining demand in decreasing capacity order, each slot at most once. At s=100, the first 372 slots pay at most 96·994+128·992+148·990=368936; the remaining demand after retained slots is 369308. Thus they cannot suffice. The old nested lower bound is stronger at s=9,12,20; take the maximum of the witnesses, not a replacement.
+In particular no unused slot reaches 1024. The 994 cap alone gives m ≥ ceil((3840s−14692)/994), with affine coefficient 1920/497 > 15/4. This is a finite-bank bound, not an asymptotic coding theorem for a fixed finite set of slots. For a tighter lower bound, spend the remaining demand in decreasing capacity order, each slot at most once. At s=100, the first 372 slots pay at most 96·994+128·992+148·990=368920; the remaining demand after retained slots is 369308. Thus they cannot suffice. The old nested lower bound is stronger at s=9,12,20; take the maximum of the witnesses, not a replacement.
 
 ## Archive draws and transfer
 
