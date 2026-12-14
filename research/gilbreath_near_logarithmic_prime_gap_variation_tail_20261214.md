@@ -47,3 +47,22 @@ Take k=j+2, M=2j, G=exp(k/2), z=L^4, y=L^160, and r=32k. The word menu is at mos
 ## Structural handoff and limits
 
 The [two-residue wheel](https://github.com/eliottcassidy2000/math/blob/deae40c54336f82e2c48aaebe9594b39d7a1551f/research/gilbreath_cold_sign_wheel_integer_weights_20261214.md) counts legal signs, while this argument counts their realizations from actual prime starts. A better sign menu can improve constants in Budget B, but is unnecessary for nearly logarithmic windows. The old [shell-full packet gap](https://github.com/eliottcassidy2000/math/blob/d2046934aa97633dd2aa8741d5a5f57098d422c3/07-reflections/lrc14-shellfull-packet-gap-codex-s44.md) motivates isolating the unbounded first-gap exception, and the [clone-split ledger](https://github.com/eliottcassidy2000/math/blob/623850f3e27a96e30c75949d2fad16b762ad09c3/05-knowledge/results/conjectures_io_clone_splits_clique_witnesses_20261129/README.md) motivates charging multiplicities before forgetting identity. Rule 90 forgets integer variation; it cannot replace the M budget. This counts shallow, low-total-variation windows, not all deep obstructions in the [Chase–Hunter–Tao inverse theorem](https://arxiv.org/abs/2607.08712). A single exceptional window can evade a density theorem. A useful next question is whether a deep wall failure forces many shallow low-variation windows inside the relevant ancestor range, at spacing and multiplicity large enough to use this count.
+
+## Uniform extension to shallow two-valued difference rows
+
+Let D be entrywise successive absolute differences, now acting on the full-gap row (using half-gaps merely rescales all row entries). Fix 0<θ<1 and 0<α<(1−θ)/log 2. For each integer depth 0≤s≤α log log X and j=⌊(log X)^θ⌋, consider prime starts in [X,2X] for which the first j entries of D^s of the next j+s full gaps lie in {0,d}, for some positive integer d which can vary with the start. There are
+
+       O_{θ,α}(X exp(−c_{θ,α} j log log X/(s+2)))
+
+such starts, uniformly in s. The same bound holds for a zero block as a special case. Taking the union over allowed depths still gives O_{θ,α}(X exp(−c'_{θ,α} j)).
+
+**Proof.** Keep L, l as above, put k=j+s+1, let Δ=1−θ−α log 2>0, and set G=exp(Δ j l/(2(s+2))). Windows with any initial gap >G contribute O(k(X/G+1)): a large gap starting in [X,2X] can occur in at most k relevant windows, at most one prime interval starting there crosses 2X, and windows extending to gaps starting beyond 2X must start among the last k primes ≤2X. For the remaining windows, every entry of every difference row is ≤G because the operation on nonnegative integers does not increase the maximum. So d≤G whenever it occurs; for a zero block choose d=1.
+
+Each inverse of D is determined by the previous row's first entry plus the choice of signed increments, each of magnitude the corresponding entry of the supplied row. Thus, for each accepted top word, there are at most (⌊G⌋+1)^s 2^(sj+s(s−1)/2) ways down; this counts all sign choices even when the value is zero or a reconstructed row is impossible. The top word has at most ⌊G⌋ 2^j choices. This gives total log menu
+
+       ≤(s+1)log(G+1) + ((s+1)j+s(s−1)/2)log 2
+       ≤(1−θ−Δ/2+o(1)) j l.
+
+Now each offset tuple spans at most kG, so log D_product≤binom(k,2)log(kG) (the subscript distinguishes the discriminant product from the difference operator). Apply the counting lemma with z=L^4, even r=2⌈16kl⌉, and y=exp(L/(8(r+1))). The collision cost is o(1) uniformly in s; the expected count μ=(1−θ+o(1)) j l, and the summed CRT error is X^(1/8+o(1)). This gives O(X exp(−Δjl/3)) for the bounded-gap part, with all constants and large-X thresholds uniform. The separately bounded large-gap part gives the displayed claim, for example with c_{θ,α}=Δ/4 after absorbing the polynomial factor in k.
+
+This counts actual shallow obstruction *starts*, not just low variation at the first gap row. The signed inverse plus its anchors is essential: a mod-2 Rule 90 word alone does not count the integer lifts. The allowed depths are logarithmic in log X, and the estimate is too weak to transfer directly to the much deeper exclusions of [Chase–Hunter–Tao, Theorem 1.6](https://arxiv.org/html/2607.08712v1). In particular there is no exclusion anywhere in the array and no implication that a rare obstruction cannot reach the left edge.
