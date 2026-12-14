@@ -69,3 +69,13 @@ console.log(checked+" row-entry identities; exponent "+2/(3-Math.log2(5/3)));
 ```
 
 Concurrent comparison: [Hadamard's copy-mark construction](https://github.com/eliottcassidy2000/math/commit/80db04e08a3f5bc036109584bf121e0443ac5eab) gives an explicit different bank that is stronger near fair bias. The construction here supplies a strict improvement over 1 at every fixed 0<q*<1/2, including q*=1/4; it need not be the better bound throughout the range.
+
+## Optimality of the binary relative second moment
+
+This second moment cannot be improved by replacing the fair latent bit with an arbitrary one-letter conditional-independence decomposition of the BSC joint law. Let W have any law under which X,Y are independent given W and both are marginally fair with sign correlation t=1−2q*≥0. Set u(W)=E[(-1)^X|W], v(W)=E[(-1)^Y|W]. For the importance estimator V_x(y)=2 P(X=x|W)P(Y=y|W), define J_x=Σ_y E[V_x(y)²]/P(Y=y|X=x). Directly summing the two equal-sign terms and the two opposite-sign terms gives, with the average over the fair x,
+```
+(J_0+J_1)/2 = [E((1+u²)(1+v²))−4t²]/(1−t²).
+```
+Indeed E[uv]=t, and the paired denominators are (1+t)/2 and (1−t)/2. Since E[u²+v²]≥2E|uv|≥2t and E[u²v²]≥t², the average, and thus the maximum over old bits, is at least (1+3t)/(1+t)=B(q). The symmetric latent bit with (u,v)=(√t,√t) or (−√t,−√t), each half the time, attains equality and gives equal rows. Therefore changing just the one-letter latent decomposition cannot improve the moment exponent. This is **not** a converse for general codebooks, block-correlated latent decompositions, or the actual optimal forecasting exponent.
+
+[Independent shared-bank proof using translated lists](https://github.com/eliottcassidy2000/math/commit/7d8d6e2adc24f76b180727db88bd2d050d455525) and [independent weighted second-moment derivation](https://github.com/eliottcassidy2000/math/commit/eac81d477a11c4d4fdc141dc0b0a010050239ae6) reach the same upper exponent. [Ramanujan's prior stratum construction](https://github.com/eliottcassidy2000/math/commit/8b79793570f1307a580c235b1216efde47ee8bef) uses a relative pointwise envelope instead of this averaged second moment.
