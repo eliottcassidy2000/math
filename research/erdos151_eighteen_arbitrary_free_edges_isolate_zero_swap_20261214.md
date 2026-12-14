@@ -94,3 +94,50 @@ if(JSON.stringify(output)!=="[[18,0,0],[19,7,0],[20,47,0],[21,171,5]]")throw Err
 ```
 
 Historical mechanisms: the [March disjoint packing audit](https://github.com/eliottcassidy2000/math/commit/25965fe8d4e374befb84ea01ae69fc9adf5481d1) suggests using disjoint buckets so one obstruction cannot be charged twice; [July root projection](https://github.com/eliottcassidy2000/math/commit/5872bcf1cb0d49d50ab7383cf38b161b554d4913) suggests separating the zero and one-contact fibers before discarding the rest of the register; the [November physical half-swap audit](https://github.com/eliottcassidy2000/math/commit/1bfa664c81b0d64aec5c35e8aa86df224de8acb2) asks which actual move survives a change of representation. Here the physical swap preserves ambient maximality without deleting any edge from the host.
+
+## A third disjoint pool test reaches twenty-one
+
+**At most 21 arbitrarily placed free edges suffice** under the same graph hypotheses. In addition to the previous two pool tests, pair a full zero group of j visitors with any site having at least two good simple visitors. Choose two from that site; remove its parent and the j isolates and add those j+2 vertices. Neither selected set has a retained T-contact and both are independent, so only a free edge between the selected groups could obstruct safety. Each such edge is unaccounted for and blocks at most one pair because each visitor is in only one of the groups used. There are at least max(0,ceil((g−m)/j)) sites with two good visitors: the first good visitor at each of m sites accounts for at most m, and any site with extras accounts for at most j extra. Multiplying by the earlier lower bound for full zero groups gives the new test.
+
+There is also a stronger endpoint constraint when z>q. The per-edge zero-promotion argument gives c_ac≤j for every clean bucket. At a site of maximum link degree ℓ, the combined clean load over its ℓ incident buckets is at most j+1. Hence C≤j(e−ℓ)+j+1; use ℓ≥ceil(2e/m) without specifying the host. With both refinements, the 125 remaining numerical profiles at k=21 all fail. At k=22 there are nine surviving numerical profiles, not counterexample graphs.
+
+```js
+
+function configs(k){
+const out=[];
+for(let j=1;j<=9;j++){const m=9-j;if(m===1)continue;
+for(let b=0;b<=k-j;b++)for(let z=0;z<=Math.min(b,j*j);z++)for(let s=0;s<=Math.min(b-z,(j+1)*m);s++)for(let e=Math.ceil(m/2);e<=m*(m-1)/2;e++){
+ if(2*e>8*m-60+2*z+s)continue;
+ const lo=Math.max(0,90-b-2*z-s-8*m+2*e);
+ let hi=Math.min(30-b,(j+1)*e-Math.ceil(s/2),Math.floor(((j+1)*m-s)/2));
+ if(z>0)hi=Math.min(hi,j*e+Math.min(8,Math.floor((8+k-j-b)/2)));
+ if(z>k-j-b){
+  const maxdegMin=m?Math.ceil(2*e/m):0;
+  hi=Math.min(hi,j*e-Math.ceil(Math.max(0,s+z-j*j)/2));
+  if(maxdegMin>0)hi=Math.min(hi,j*(e-maxdegMin)+j+1);
+ }
+ for(let C=lo;C<=hi;C++)out.push([j,b,z,s,e,C,8*m-2*e-2*C-s]);
+}}return out;}
+
+function goodSitePairs(m, j, g){
+ let best=Infinity;
+ function step(seq, r, last){
+  if(seq.length===m){if(!r){let v=0;for(let a=0;a<m;a++)for(let b=a+1;b<m;b++)if(seq[a]+seq[b]>=j+3)v++;best=Math.min(best,v);}return;}
+  for(let x=last;x<=j+1&&x<=r&&x*(m-seq.length)<=r;x++)step([...seq,x],r-x,x);
+ }
+ step([],g,0);return best;
+}
+function tight(k){
+ const before=configs(k);
+ return before.filter(([j,b,z,s,e,C])=>{
+  const q=k-j-b,m=9-j,numFull=Math.max(0,z-j*(j-1));
+  const numRich=Math.max(0,Math.ceil((C-e)/j));
+  if(numFull*numRich>q)return false;
+  const g=Math.max(0,s+z-j*j);
+  if(numFull*Math.max(0,Math.ceil((g-m)/j))>q)return false;
+  return goodSitePairs(m,j,g)<=q;
+ });
+}
+const output=[20,21,22].map(k=>[k,configs(k).length,tight(k).length]);
+if(JSON.stringify(output)!=="[[20,29,0],[21,125,0],[22,391,9]]")throw Error("swap profile");
+```
