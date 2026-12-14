@@ -70,3 +70,32 @@ for(const p of [...P,...A,...E].filter(p=>p<=257))if(firstPeriod(p)!==table(p).L
 const carriers=[P,[...P,...A],[...P,...A,...E]].map(B=>B.reduce((L,p)=>l(L,table(p).L),1));
 if(JSON.stringify(carriers)!=="[240,20160,20160]")throw Error("carrier");
 ```
+
+## Addendum: two masks identify the entire inherited index phase
+
+The full-mask period is not automatically a count of distinct reports: a reciprocal collision could make two time residues share a report without shortening the period. For an exact test, put T=ord_p(2)/gcd(ord_p(2),2) and r=ord_d(2), with d>1. For settled indices n,n'≥2, write Δ=n'−n. A nontrivial collision requires the reciprocal branch. Its two conditions are
+```
+2^Δ ≡ −1 mod d,                 Δ ≡ −2^(n−2) mod T.
+```
+The first expresses a_(n')=a_n^(-1) (use inverses when Δ<0), and the second comes from C_(n')/C_n=a_n^(-1). The first is possible exactly when r is even and 2^(r/2)=−1 mod d, in which case Δ≡r/2 mod r. Thus the full condition is a two-congruence CRT test; a report has at most one other phase in its fiber. In particular if v≥2 and the required half-order r/2 is odd, there is no collision: the second condition requires Δ even. The trivial d=1 case is also injective, as a_n is constant and the mask recovers C_n.
+
+The inherited bank has exactly **one** two-prime subset with lcm of periods 20,160: {274177,2521}. The period at 274177 is 64 from ord_p(2)=128 (d=1), and the period at 2521 is 1260 from ord_p(2)=1260, d=315. At 2521, any reciprocal Δ must be odd already modulo 3, whereas the C congruence requires an even Δ. Both masks are therefore individually injective on their time residues. Their two full reports jointly recover n mod 20,160. No single prime in the bank has that period. The supplemental primes do not create another such pair. This is phase decoding, not rejection coverage; the two-mask bank cannot replace the original exclusion certificate.
+
+There is a separate scalar observation: repeatedly reading only the fixed slot k=1 at these same two primes already gives a two-bit time series of exact period 20,160. One such two-bit reading is not enough to decode the phase. The scalar claim and unique pair are checked below by finite comparison (after running the first replay definitions).
+```js
+function scalarPeriod(p,k){
+ const {L,v,o}=table(p),sq=new Uint8Array(p);
+ for(let x=0;x<p;x++)sq[x*x%p]=1;
+ const bit=Array.from({length:L},(_,i)=>{
+  const n=i+v+1, a=pow(2,pow(2,n-1,o),p), C=pow(2,2*n+3,p);
+  const x=(a+1+C*k)%p;
+  return sq[((x*x-a*a-1)%p+p)%p];
+ });
+ for(let s=1;s<=L;s++)if(L%s===0&&bit.every((x,i)=>x===bit[i%s]))return s;
+}
+const bank=[...P,...A,...E], good=[];
+for(let i=0;i<bank.length;i++)for(let j=0;j<i;j++)
+ if(l(table(bank[i]).L,table(bank[j]).L)===20160)good.push([bank[j],bank[i]]);
+if(JSON.stringify(good)!=="[[274177,2521]]"||scalarPeriod(274177,1)!==64||
+ scalarPeriod(2521,1)!==1260)throw Error("phase tag");
+```
