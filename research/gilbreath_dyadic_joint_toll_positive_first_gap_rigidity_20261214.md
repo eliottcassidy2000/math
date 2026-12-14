@@ -52,3 +52,7 @@ for(let k=1;k<=4;k++){
  console.log(k,M,count);
 }
 ```
+
+## Even nondyadic lengths and the odd case
+
+The common toggle does not depend on dyadic indexing: complementing the whole top toggles just the depth-zero bit on each edge, since the higher differences of the all-ones parity tape vanish. At even length it preserves odd total parity. Therefore the positive-toll minimum at length n=2^k d, d odd and k≥1, is still the formula above, by [Euler's all-length raw result](https://github.com/eliottcassidy2000/abstract-structures/blob/df386f0f79e8fe66772dfd8ebfd693801119cbe5/cards/marked-ray-escape/gilbreath-joint-rib-toll-all-lengths.md). A sharp positive witness repeats the complementary dyadic block d times, taking m for odd entries and 2m for even entries. We classify all extremizers and exclude prime equality only at the dyadic lengths as stated earlier. When n is odd, the positive minimum under odd total parity is α+β, attained by the constant tape of m's; the toggle switches parity instead of preserving it.
