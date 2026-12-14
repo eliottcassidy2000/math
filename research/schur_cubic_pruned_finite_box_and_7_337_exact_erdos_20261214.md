@@ -86,3 +86,7 @@ for(const [a,b,open,trade] of certificates){
 }
 
 ```
+
+## Combine pruning with the adjacent-strip improvement
+
+The newer [adjacent-strip theorem](https://github.com/eliottcassidy2000/math/blob/1dda3009d371f61e1f85113497a4617638c09926/research/schur-adjacent-mixed-strips-no-spacing.md) strengthens the same pruned box to 0≤a_p≤T*_p+1. Remove blocks of three consecutive levels with bottom at least T*_p. Independently packable supports tile one stratum at a time; at the other supports joint phase stability at T*_p is exactly the hypothesis of the adjacent theorem. Thus pruning and adjacency are independent improvements. For 7 and 337 the original box has 21 pairs, adjacency alone has 12, and applying both leaves the same nine replayed above.
