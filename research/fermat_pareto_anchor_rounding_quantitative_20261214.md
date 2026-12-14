@@ -39,3 +39,7 @@ We prove a bounded density for S mod 1 uniformly in k, rather than relying only 
 These three ranges give a bounded absolute sum of the Fourier coefficients ψ_k(2πj)^k of S mod 1. The Fourier series represents a density (finite measures on the circle are determined by their Fourier coefficients), with a uniform supremum bound. Thus an interval of width O_λ(m/k) below the next integer has probability O_λ(m/k). Combine with step 1.
 
 As a result, once the Pareto limit is taken, the error introduced by replacing the anchor-packing distribution with the rounded aggregate distribution is O_λ(log k/k) in total variation, by coupling them on the same samples. At the prime level this pertains to furnished fixed menus before k grows. Nothing here estimates least factors at fold-selected addresses or proves Gilbreath.
+
+### Expected overhead
+
+On the high-probability event of step 1, B−1−S=O_λ(log k/k)<1 and hence B−ceil S≤1. Outside that event the difference is at most k, and the exceptional probability is O_λ(k^(-3)). Therefore E[B−ceil S]=O_λ(log k/k), also bounding the mean overhead of optimal packing. This quantifies the packing remainder when transferring [Hadamard's mean phase law](https://github.com/eliottcassidy2000/math/blob/fcaecbe41eb6b58b8f038cfec1b68f48137d7b0d/research/gilbreath_many_anchor_pareto_mean_phase_oscillation_20261214.md) from the rounded log mass to the actual bin count. It does not assert a corresponding rate for the separate convergence of the centered log-mass distribution.
