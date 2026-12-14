@@ -10,6 +10,10 @@ An adversary can spend its remaining e erasures on the next e queries, so the ne
 
 On a fixed calendar of permanently bad slots the flagged branch choices are already covered. Conversely every adaptive erasure transcript uses at most two distinct erased raw slots, hence is also a transcript against some fixed bad-slot set. For the lower bound erase the first two attempts of any policy. No information is received; at most 14 further binary answers in a 16-attempt protocol distinguish at most 16,384 phases. Thus 16 attempts cannot suffice, even if erasure positions can be retried.
 
+## The full permanent-erasure table for this inventory
+
+The same search gives optimal depth 15 with no erased slots, 16 with one, and 17 with two. The lower bounds are uniform: erase the first e attempts and apply the ordinary binary information bound to the remaining answers. Three permanent erasures are impossible to handle with this inventory, regardless of the number of attempts: phases 8 and 3788 differ only at raw large-prime slots 113579, 213198, and 267043. Erase those three and their other answers agree. The same witness prevents correcting one wrong plus one permanently erased slot if repeats of successful queries are also disallowed: erase one of the three differences and choose the two remaining disputed answers one from each true phase.
+
 ## Exact replay
 
 ```js
@@ -85,5 +89,10 @@ function erasures(D,B=2,maxCalls=5000000){
 
 const r=erasures(17,5000000);
 if(r.ans!==22||r.nodes!==4905188||r.hits!==31055)throw Error(JSON.stringify(r));
-console.log(r);
+const zero=erasures(15,0),one=erasures(16,1);
+if(zero.ans!==22||zero.nodes!==40320||zero.hits!==0||
+   one.ans!==22||one.nodes!==597680||one.hits!==893)throw Error('shorter erasure replays');
+if(pop(W[0]^W[1])!==3||String(Array.from({length:31},(_,i)=>i).filter(i=>((W[0]^W[1])>>i)&1))!=='23,26,27')
+ throw Error('three-erasure witness');
+console.log({zero,one,r});
 ```
