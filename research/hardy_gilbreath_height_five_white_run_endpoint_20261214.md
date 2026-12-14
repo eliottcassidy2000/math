@@ -6,6 +6,8 @@ Inputs audited: [Gauss's exact height-five charge profile](https://github.com/el
 
 ## Strip endpoint, not a search over paths
 
+[Gauss independently reported the rightmost strip](https://github.com/eliottcassidy2000/math/blob/e66742deb5df4c5bc4284faa04eada42e350e3d8/research/gilbreath_first_even_failure_forces_rightmost_mod_three_strip_20261214.md) during this pass. The additional preceding-endpoint condition below identifies the start of a run, and the replay screens a million depths.
+
 Suppose n is the first hot wall depth and comes from an origin of height five. By Gauss's tier reduction, its height must be two, its first two unit tolls are at steps 0,1, and the only further unit toll is at the last odd wall depth r<n. In particular r≥2. Let s=n−r and Y=A_2. Necessary conditions are:
 
 - Y is divisible by 3 on the exact interval [s,n−2] of length r−1;
