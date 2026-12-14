@@ -126,3 +126,45 @@ for E, P, Q in rows:
 ```
 
 The necessity is exactly the previously published superset enumeration and phase filter; the replay here supplies unconditional sufficiency rather than a new infinite-family argument. In particular the certificate says nothing about infinitely many examples of the nonlinear shapes.
+
+## Exact minimum for the (3,2) shape
+
+The P=42569767482565681 witness is the **least** prime input on the hard phase with shape (3,2) and only three triples, not merely a smaller witness than the independently found [Nemenyi certificate](https://github.com/eliottcassidy2000/math/commit/1765244ea657fa99a83eb5349d465cd505867f39). To check minimality, cap U=q³s² at the witness. Both primes are at least 11 and are not 131 or 263. The signed-box rule leaves 15 log pairs, since for each of 131 possible q-logs the s-log is uniquely determined. Scanning the bounded divisors with these pairs gives only seven candidates even without requiring s prime. All have q=31. The six smaller candidates fail by the indicated divisors:
+
+| s | Integer that fails primality | Proper divisor |
+|---:|---:|---:|
+| 2909 | 792601812923761 | 281 |
+| 4981 | 4981 | 17 |
+| 11819 | 11819 | 53 |
+| 13429 | 13429 | 13 |
+| 17111 | 17111 | 71 |
+| 19709 | 36382856865813361 | 139 |
+
+Replay addendum (after the certificate code):
+
+```python
+M=131
+S={0}|{a*b%M for a in (-1,1) for b in (1,2,46,47,48,49,50)}
+log={s*pow(2,j,263)%263:j for j in range(M) for s in (-1,1)}
+allowed={}
+for a in range(M):
+    b=(46-3*a)*66%M
+    if all((i*a+j*b)%M not in S or (i,j) in ((-3,-2),(0,0),(3,2))
+           for i in range(-3,4) for j in range(-2,3)):
+        allowed[a]=b
+assert len(allowed)==15
+cap=31**3*21319**2
+C=[]
+q=11
+while q**3*121<=cap:
+    if gcd(q,210*131*263)==1 and log[q%263] in allowed:
+        # It is enough to check primality for q in this small bounded range.
+        if all(q%d for d in range(3,isqrt(q)+1,2)):
+            for s in range(11,isqrt(cap//q**3)+1,2):
+                if s==q or gcd(s,210*131*263)!=1: continue
+                if log[s%263]!=allowed[log[q%263]]: continue
+                U=q**3*s*s
+                if U%35==26 and U%263==22: C.append((q,s))
+    q+=2
+assert C==[(31,s) for s in (2909,4981,11819,13429,17111,19709,21319)]
+```
