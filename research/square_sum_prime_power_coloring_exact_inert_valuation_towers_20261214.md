@@ -41,3 +41,13 @@ Direct finite-color search gives the small G_p table. Zero is included in the ed
 29: [1,7,25] [4,6,13] [5,9,22] [20,23,24] [16,28]
 ```
 At C=27, 2C=54. A conflict at any odd center has both roots odd. Modulo 16, 54≡6 and z is even; the equation forces z²≡4 and x²+y²≡10. Thus one endpoint square is 1 mod 16 and one is 9 mod 16. The mod-8 color given by which square type occurs is proper with two colors. This illustrates exactly the limit of the theorem: one prime can demand more colors than another, even though every claimed obstruction lifts to actual edges pair by pair.
+
+## The complete dyadic answer for odd centers
+
+For colorings depending only on a finite power of 2, the least number is **two** if C≡3 or 5 mod 8; it is **not finite** if C≡1 or 7 mod 8.
+
+The two-color construction is the mod-8 square-type cut in the example, as also shown in [Ramanujan's dyadic construction](https://github.com/eliottcassidy2000/math/blob/dbee2813b54afff110fd049e5296dcec44ba49f8/research/square_sum_odd_coloring_three_coarse_dyadic_ternary_obstruction_20261214.md). Indeed z² is 0 or 4 modulo 16; for C≡3 or 5 one of these choices is excluded and the remaining x²+y² is 10 mod 16. The graph has an edge between positive distinct roots, e.g. use U=1 and a large odd y in V=y²−2C. Hence one color is not enough.
+
+For the other two classes, we construct a dyadic self-conflicting point and show its marked pair lifts. At C≡7 mod 8 choose odd a with a²≡C+2 mod 16; this is possible since C+2 is 1 or 9. Then (a²−C)/2≡1 mod 8 is a 2-adic square and z=2 sqrt((a²−C)/2) gives a diagonal local point. Some odd prime 3 mod 4 divides C to odd order since C≡3 mod 4; at that unmarked prime, a choice of unit U of either quadratic type tunes the Hilbert sign. The CRT construction of section 1 now lifts x≡y≡a mod any 2^N to distinct large roots.
+
+At C≡1 mod 8, set a=sqrt(C) in Z₂ and z=0. If C is not an integer square, choose an odd prime dividing C to odd order; since that prime is unmarked, either Hilbert sign with D=2C is possible by choosing a suitable unit U and y=1, making V integral. If C=s² with s odd, use a=s. At 2 the symbol of U=−s against D is the supplementary symbol (2/s). When it is +1 choose all odd local signs +1. When it is −1 some odd prime p|s has (2/p)=−1. At that unmarked prime choose U=p,y=0,V=−2s²/p, all integral locally; its Hilbert sign is −1 by the odd-prime formula. Thus the product can always be repaired and the diagonal dyadic mark lifts to distinct real integer endpoints. This rules out every finite dyadic residue coloring for C≡1 or 7, not just the two-color cut.
