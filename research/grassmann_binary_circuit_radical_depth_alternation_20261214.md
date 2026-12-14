@@ -30,7 +30,7 @@ In particular r=0 or m−1 gives zero. For 1≤r≤m−2 the bracket is strictly
 ```
     C binom(m−2,r−1) + binom(m−2,r) − sum_(i=0)^r binom(m−1,i) > 0.
 ```
-This proves the strict alternating sign rule. All higher radical images vanish. For m=3,4,5 the rank differences excluding the common R_0 are (0,−8,0), (0,−34,10,0) and (0,−98,86,−64,0), respectively. The sign comparison changes even though each individual chart's images are nested.
+This proves the strict alternating sign rule. All higher radical images vanish. For m=3,4,5 the rank differences excluding the common R_0 are (0,−8,0), (0,−34,10,0) and (0,−104,40,−64,0), respectively. The sign comparison changes even though each individual chart's images are nested.
 
 ## Archive transfers
 
