@@ -1,0 +1,7 @@
+# Every difference dimension from log_8 3 to one occurs
+
+The [exact difference dimension formula](https://github.com/eliottcassidy2000/math/commit/f934f38447fed7923cc10f485c9ae3252751c632) implies a full spectrum for normalized reflected half-differences of mixed fold orders. All individual digit sets contain {-7,0,7}; these three digits give separated cylinders, so every difference dimension is at least log_8 3. The upper bound is one.
+
+For any θ∈[0,1], concatenate macro-blocks of lengths 1,2,3,…, putting floor(θj) two-branch scales and the remaining six-branch scales into the jth macro-block, with each type in one run. Through k scales the number of runs is O(sqrt(k)), and the proportion of two-branch scales tends to θ even inside an unfinished macro-block, because its length is o(k). A homogeneous two-branch run has exactly 3^length distinct difference centers by separation. A homogeneous six-branch run has between c·8^length and 2·8^length. At each join the combined center count differs from the product by at most a factor of three. Therefore
+    log N_k / (k log 8) → θ log_8 3 + (1−θ).
+This realizes every dimension in the stated interval, with upper box and Hausdorff dimensions agreeing. When θ=0, putting a single two-branch scale at the beginning of every macro-block of length ≥2 instead realizes dimension one with zero Lebesgue measure. These differences can have a larger dimension than any individual inverse fiber.
