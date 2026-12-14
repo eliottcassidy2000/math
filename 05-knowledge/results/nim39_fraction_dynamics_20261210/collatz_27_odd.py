@@ -4,12 +4,17 @@ from itertools import permutations
 PERMS = tuple(permutations(range(3)))
 
 
-def count(m, odd):
+def count(m, odd, *, probes=(), decimal=False):
+    """Order after pointwise stabilizing probes and optionally commuting with x -> 10x."""
     if m % 9:
         return 1
     n = m // 3
     # Doubling generates the same action as inverse doubling.
     generators = (2, -1) if odd else (2,)
+    if decimal:
+        assert m % 5
+        generators += (10,)
+    fixed = {x % m for x in probes}
     seen = set()
     total = 1
     for t in range(0, n, 3):
@@ -19,7 +24,10 @@ def count(m, odd):
         paths = {t: (t, t+n, t+2*n)}
         queue = [t]
         loops = set()
+        marked_indices = set()
         for y in queue:
+            if fixed:
+                marked_indices.update(i for i, x in enumerate(paths[y]) if x in fixed)
             for u in generators:
                 z = u*y % n
                 row = tuple(u*x % m for x in paths[y])
@@ -31,6 +39,7 @@ def count(m, odd):
         seen.update(queue)
         total *= sum(all(all(q[p[i]] == p[q[i]] for i in range(3))
                          for q in loops) and (t != 0 or p[0] == 0)
+                     and all(p[i] == i for i in marked_indices)
                      for p in PERMS)
     return total
 
