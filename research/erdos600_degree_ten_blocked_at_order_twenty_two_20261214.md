@@ -1,6 +1,6 @@
 # Degree ten cannot block a cap-two insertion at order 22
 
-This is a step on the [actual Erdős #600 graphs](https://conjectures.io/problems/erdos600-erdos-600-parts-i), not the cycle-trade model. In a cap-one insertion obstruction on at most 22 vertices, the maximum degree is at most eight. In particular a degree-ten root cannot be an obstruction one order beyond the [order-21 theorem](https://github.com/eliottcassidy2000/math/blob/c1139b556c0d187525fd9cae119ad92c084565a3a/research/erdos600_same_order_gain_through_twenty_one_contact_matching_20261214.md). This specific argument alone does not settle degree eight at order 22.
+This is a step on the [actual Erdős #600 graphs](https://conjectures.io/problems/erdos600-erdos-600-parts-i), not the cycle-trade model. In a cap-one insertion obstruction on at most 22 vertices, the maximum degree is at most eight. In particular a degree-ten root cannot be an obstruction one order beyond the [order-21 theorem](https://github.com/eliottcassidy2000/math/blob/c1139b556c0d187525fd9cae119ad92c084565a3/research/erdos600_same_order_gain_through_twenty_one_contact_matching_20261214.md). This specific argument alone does not settle degree eight at order 22.
 
 Use the [exterior page graph](https://github.com/eliottcassidy2000/each-problem/blob/b2657d66f8228ff07dc6074c1e615a5370cedf3a/erdos-600/exterior-page-graph-and-degree-eight-insertion-obstruction.md). Every nonedge with common neighbors must have at least three; otherwise insert it. A root of degree d≥12 leaves at most m=9 exterior vertices, and the bound d(d−2)≤((m−2)/2) floor(m²/4) already rules it out. All degrees are even, so consider d=10 and pad the graph by isolates to order 22. The ten link vertices occur in five matched pairs and there are eleven exterior vertices.
 
@@ -11,7 +11,7 @@ Write F for the full word count and E for the number of full–full page edges. 
 ```
 Σ_x binom(deg_full(x),2) ≤ 2[binom(F,2)−E].
 ```
-As in the [order-21 two-path argument](https://github.com/eliottcassidy2000/math/blob/c1139b556c0d187525fd9cae119ad92c084565a3a/research/erdos600_same_order_gain_through_twenty_one_contact_matching_20261214.md), this counts actual marked landings, not distinct words. In particular F=8,E≥15 is impossible (Cauchy gives left side at least 2E²/8−E≥41.25, right side at most 26); F=10,E=25 is likewise impossible.
+As in the [order-21 two-path argument](https://github.com/eliottcassidy2000/math/blob/c1139b556c0d187525fd9cae119ad92c084565a3/research/erdos600_same_order_gain_through_twenty_one_contact_matching_20261214.md), this counts actual marked landings, not distinct words. In particular F=8,E≥15 is impossible (Cauchy gives left side at least 2E²/8−E≥41.25, right side at most 26); F=10,E=25 is likewise impossible.
 
 ## The contact moments close the remaining cases
 Let e be the number of high ends. If e≤4 a coordinate with two low ends forces F=8. The total contact count is 40+2e, so nonfull degrees sum to 2e. Hence E≥(40−2e)/2≥16, excluded above.
@@ -27,3 +27,5 @@ If e=5 label each high end 1. Every full word contributes in every coordinate, w
 - F=10 has no positive-degree nonfull vertices, so E=25, impossible.
 
 Hence every order-22 obstruction has maximum degree ≤8. No graph census is used here. The remaining order-22 task is the degree-eight contact chart on thirteen exterior places, not a new asymptotic conclusion.
+
+The [concurrent complete order-22 proof](https://github.com/eliottcassidy2000/math/blob/d1e94324fc58d6428fc8630a81367a9372010b68/research/erdos600_same_order_gain_through_twenty_two_20261214.md) separately closes the degree-eight chart. The contact-moment calculation above is an independent census-free certificate for degree ten.
