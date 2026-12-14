@@ -54,3 +54,19 @@ for(const p of [2,3,5,7,11])for(let r=2;r<=80;r++){
 return {tested,r5:gaps(2,5).map(String)};
 })());
 ```
+
+## Partial trace: inactive slots add a positive polynomial, independent of their positions
+
+For a different family, replace trace by a nonzero diagonal linear functional supported on \(t\) of the \(r\) diagonal slots, with \(2\le t\le r\). Any nonzero coefficient can be normalized by scaling its row. The two actions now first separate at arity exactly \(t\): for every probe span of dimension less than \(t\), take an annihilating covector supported on the active coordinates, choose its first nonzero index, and use the same triangular rank-one correction. Conversely the \(t\) active coordinate generators have a common fixed point on the zero carrier and none on the translated carrier. Consider the norm for the **full \(r\)-generator** subgroup, not just that detecting \(t\)-subgroup.
+
+The signed rank transfer at an active slot is \(A F(z)=(1-z)F(pz)\). At an inactive slot after \(n\) slots have been processed, all \(p-1\) nonzero diagonal choices have positive weight, giving \(I_nF=AF+p^{n+1}zF\). The identity \(A I_n=I_{n+1}A\) permits any adjacent swap of an inactive and an active slot. Therefore the rank and Smith differences depend only on \(t\), not on the positions of the active slots. Explicitly, with \(\ell=r-t\),
+\[
+F_r(z)=\prod_{i=0}^{t-1}(1-p^i z)\,G_\ell(z),\qquad
+G_0(z)=1,\qquad
+G_{\ell+1}(z)=(1-p^tz)G_\ell(pz)+p^{t+\ell+1}zG_\ell(z).
+\]
+Here the recursion index in the last expression is the number of inactive slots processed so far. The coefficients of \(G_\ell\) are positive from degrees 0 through \(\ell\): degree \(j\) at the next step receives \(p^j g_{\ell,j}+(p^{t+\ell+1}-p^{t+j-1})g_{\ell,j-1}\), with the missing coefficients zero. Thus the Smith spectrum difference factors as
+\[
+\prod_{i=0}^{t-1}(py-p^i)\cdot (py)^\ell G_\ell((py)^{-1}).
+\]
+It is the fully active \(t\)-slot spectrum times a positive reversed polynomial; in particular the first log-image gap has sign \((-1)^t\) and the stabilized gap has sign \((-1)^{t+1}\), irrespective of where the inactive slots are inserted. The intermediate signs can change: for \(p=2,t=5\), adding one inactive slot changes the depth-three gap from \(-96\) to \(768\), eliminating the extra two reversals in that instance. To see the number directly, for \(\ell=1\) the positive factor is \(py+p^{t+1}-p^t\); at \(p=2,t=5\) it is \(2y+32\), giving the depth-three gap \(2(1920)+32(-96)=768\). The same convolution gives depth-four \(2(-96)+32(368)=11\,584\).
