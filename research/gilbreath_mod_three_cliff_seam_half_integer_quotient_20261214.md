@@ -22,7 +22,7 @@ All internal cells of the smaller cone are the exact old internal cells divided 
 
 So whenever V>=1 one has W>=2, for **every** m and arbitrary surviving nonzero slots. When V=0 the seam is W=|s_1-s_2|.
 
-For m=3 all surviving slots are 1 or 2. Consequently **W≤1 if and only if V=0**. This holds for every maximal same-class prime run mod 6, with both adjacent primes >3. It also holds at m=2, where W≤1 forces W=0. For m≥4 with complementary initial slots s,m-s, the fine orientation matters on V=0 unless |m-2s|≤1: identical final slots give W=0, and distinct ones give W=|m-2s|. This condition says exactly that the complementary slots are the central cell slot(s). For example at m=4 the allowed modular cone (5,4,3) has coarse seam zero but integer seam two; a reduction that trusts coarse zero at all moduli is wrong.
+For m=3 all surviving slots are 1 or 2. Consequently **W≤1 if and only if V=0**. This holds for every maximal same-class prime run mod 6, with both adjacent primes >3. It also holds at m=2, where W≤1 forces W=0. For m≥4 with complementary initial slots s,m-s, the fine orientation matters on V=0 unless |m-2s|≤1: identical final slots give W=0, and distinct ones give W=|m-2s|. This condition says exactly that the complementary slots are the central cell slot(s). For example at m=4 the allowed modular cone (1,4,3) has coarse seam zero but integer seam two; a reduction that trusts coarse zero at all moduli is wrong.
 
 ## 2. The smallest observable depends on the question
 
@@ -32,7 +32,7 @@ To remove fractions, double only the normalized cone. Its two outer seeds are 2 
 
 ## 3. Actual-prime guards and finite checks
 
-Two smallest illustrative types from actual primes:
+Three illustrative types from actual primes:
 - 19,23,29,31 gives half-gaps (2,3,1), coarse seam zero, old seam one.
 - 79,83,89,97 gives (2,3,4), coarse seam zero, old seam zero.
 - 317,331,337,347 gives (7,3,5), coarse seam one, old seam two (coarse nonzero does not say the integer seam is divisible by three).
