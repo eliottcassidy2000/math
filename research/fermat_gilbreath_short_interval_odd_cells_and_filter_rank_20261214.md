@@ -54,3 +54,7 @@ if(k<64){const c=new Uint8Array(a.length-1);for(let j=0;j<c.length;j++)c[j]=a[j]
 }
 console.log(JSON.stringify({checks,snapshot}));
 ```
+
+## Packing many full-rank windows
+
+[Parmenides's packing](https://github.com/eliottcassidy2000/abstract-structures/blob/51e7c2870c1c5496ec664f3df341da970d017df8/abstract-concepts/gilbreath-prime-row-odd-defects-short-intervals-corrected.md) gives the stronger count X^(14/15−epsilon) of odd defects, without asserting a defect in every interval at that smaller scale. The same packing gives that many disjoint windows of full filter rank for k ≤ c log log log X. Use his initial Maynard run of k+1 primes with ending bit 1. In a good bin demand k+1 later primes of opposite ending: [Koukoulopoulos, Theorem 1.3](https://arxiv.org/pdf/1405.6592#page=3) in fact supplies ≫ H/log X such primes outside the same exceptional-start bound. His conversion by whole bins and disjoint selection are unchanged. A filter with L(1)=1 has a nonzero read immediately on the all-one block. Otherwise an identically zero filter would propagate the initial constant run to the first opposite ending. The k further prime positions ensure that this first opposite ending survives the right truncation when the filter degree is less than k. Thus every nonzero filter is detected in each packed window, even though not every filter is guaranteed a zero read in those smaller windows.
