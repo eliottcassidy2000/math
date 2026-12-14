@@ -53,3 +53,9 @@ for(let j=1;j<=9;j++){
 if(String(got)!=="1,6,3,9,28,53,76,105,132")throw Error("table");
 for(let b=0;b<=25;b++)if(56-2*b+Math.ceil(b/6)<=9)throw Error("unmarked margin");
 ```
+
+## Unmarked refinement: twenty-seven by comparing two centers
+
+Assume still no free edge touches any degree-nine vertex. If f≤27 and there is no safe ten-set, the previous unmarked count forces b≥26 at every maximum-degree center. Keeping e in that count now gives Δ+4(e−5)≤2b−47≤7, while Δ≥ceil(b/6)≥5. It follows that e=5 and Δ≤7. In particular the link has maximum degree two and contains a full-degree site a.
+
+Choose one distinct free crossing per exceptional outsider at the original center v. In the degree-nine neighborhood at a, all but at most f−b_a≤1 of the graph's free edges cross its boundary, since b_a≥26. Of v's selected crossings, at most twelve can cross a's boundary via a neighbor of a **inside S**: a has at most two such neighbors, and each can be the inside endpoint of at most six selected free crossings (it is deficient and sees v and a link edge). Thus a must see at least b−1−12≥13 distinct old outside endpoints, contrary to its degree. The unmarked allowance is therefore 27. The general result with a marked maximum-degree vertex remains 17.
