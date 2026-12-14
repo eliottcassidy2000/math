@@ -1,5 +1,7 @@
 # An anchored dyadic mismatch under mod-four RH without a right shoulder
 
+**Later comparison.** [Lagrange's linear bound](https://github.com/eliottcassidy2000/math/blob/6d4b8da5a053e2e70ab164e75da217e5c0c68036/research/gilbreath_mod4_rh_linear_anchored_mismatch_20261214.md) removes all logarithmic factors with a local mean-square transfer to consecutive-prime indices. The argument below deliberately uses only a pointwise discrepancy bound and the signed race integral. It is a shorter sufficient route for the height-five application, not the strongest bound.
+
 **CONDITIONAL.** Assume RH for the single primitive character χ modulo 4. For every integer shift P≥1, the first mismatch of the actual anchored odd-prime half-gap parity word with its P-shift occurs by O(P log^4(2P)). This improves the exponent 13 of [Shannon's signed prime-race argument](https://github.com/eliottcassidy2000/math/blob/07baa37b3a4fc67a4e77a36c522c52d2ec6fdee2/research/gilbreath_mod4_rh_polylogarithmic_anchored_mismatch_20261214.md). The gain is to reject the unknown slope by reading two logarithmic windows, rather than force that slope to be small using a much later point.
 
 ## Two inherited estimates
