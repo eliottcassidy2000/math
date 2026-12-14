@@ -33,3 +33,11 @@ L_(a,j) = C(a,j) sum_i C(5-a,i-j) w_i
 Q_((a,j),(4,k)) = C(a,j) C(4-a,k-j) sum_i C(1,i-k) w_i  (a<4).
 ~~~
 Direct trial division and both difference tapes were checked. The witness was found by scanning tie-free seven-prime packets below six million with key (prime label residues, flat mod 16, the visible record, and each row's endpoints, weight and transitions). The witness does not require the search to be exhaustive or minimal. It is a depth-five interior cone, not a dyadic or prime-2 red-wall result. It rules out rescuing this particular observer by adding all row-wise adjacent-pair histograms, even with marked endpoints; it does not rule out a situated read or establish any lower bound on the integer wall.
+
+## Individual certificates versus symbolic XORs on the same two boards
+
+The full common high-bit polar matrix (including its low-bit carry clique) has rank 8. The nonzero low form kills its radical, so the [joint parity theorem](https://github.com/eliottcassidy2000/math/blob/117db1dae693b023f21c62e9903ca1a8ebabe379/research/heraclitus_gilbreath_mod16_exact_joint_low_high_parity_query_cost_20261214.md) gives five XOR reads on either board. In contrast their exact individual-sign certificate sizes are **11 and 12**. The first board's forced solo-flip list is
+~~~text
+(0,0) (1,0) (1,1) (2,0) (2,2) (3,0) (3,1) (3,2) (4,0) (4,3) (4,4)
+~~~
+and the second adds (3,3). Substituting the supplied gate bits in the above L,Q formulas gives these forced sets by the nonzero solo derivative criterion. Each set already covers every interaction edge, so it suffices by the [all-layer certificate test](https://github.com/eliottcassidy2000/math/blob/5864f422dd87594ba444493f8c0333998ea3a49a/research/ramanujan_gilbreath_mod16_all_layer_bipartite_certificates.md); there is no matching surcharge here. All 2^15 possibilities were searched as candidate certificate masks, and all 2^15 vectors tested against the polar matrix. The two boards have the same polynomial since their source residues agree, yet they have different individual certificate costs even after both observer outputs are coarsened by the same row-by-row pair census.
