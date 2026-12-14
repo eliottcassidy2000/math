@@ -1,0 +1,17 @@
+# Average missing wheel primes remove one curvature logarithm on same-direction patches
+
+The [first-two-comparison-row curvature theorem](https://github.com/eliottcassidy2000/math/blob/328f0a7cf000252ef7d83a0561ed48af2fcac843/research/gilbreath_first_two_rows_quantitative_prime_curvature_floor_20261214.md) splits a pure patch into monotone parity rails and period-two cards. Its universal cost is O(μ log(2+μ)). There is a strictly stronger estimate for three of its four phase types: **if the rails move in the same direction, the pure patch length is O(μ)**. Here μ is the mean of this patch's actual half-gaps. No maximum-gap assumption is needed.
+
+A pure patch means each of the first two sign words is either constant or alternating (ties may be assigned). If the first word is constant then both parity rails move in the same direction, irrespective of the second word. If both words alternate, they also move in the same direction: on the alternating first chart the signed identity is y_(i+1)−y_i=−s_i(g_(i+2)−g_i), where y_i=|g_(i+1)−g_i|. When t_i and s_i both alternate, their ratio is constant. The only phase type not covered is an alternating first word and a constant second word, which permits opposite monotone directions.
+
+In a central subpatch of length at least a fixed fraction of the original, the two monotone integer rails are bounded by Cμ (as in the original proof, by mass in the direction of increase/decrease). Group adjacent pairs of gaps into cards; the sum A of a pair is a monotone integer, and every change of either rail strictly changes A. Thus the maximal runs of equal A have **distinct** values A≤2Cμ, and within any such run the prime labels at one phase advance by 2A. Let p(A) be the smallest odd prime not dividing A. At most 2p(A) labels in that phase could avoid the forced repeated multiple of p(A), even if one label equals p(A). Hence the total number of pairs is at most a constant times Σ_(A≤2Cμ) p(A).
+
+This sum is O(μ), not O(μ log μ). Write p_j for the j-th odd prime and Q_j for their running product, Q_0=1. The first missing prime equals p_j only if Q_(j−1) divides A. Summing therefore gives
+```
+Σ_(A≤M) p(A) ≤ M Σ_(j≥1) p_j / Q_(j−1) = O(M),
+```
+because Bertrand's inequality bounds p_j by twice its predecessor, and Q_(j−1) includes every earlier factor. The central subpatch, and hence the original patch, has length O(μ).
+
+**Whole-word dichotomy.** On a block of L actual half-gaps of mean μ, fix any assignments at ties and cut at the columns with curvature changes as in the cited first-two-row theorem. There are ≤K+1 pure patches. Patches of mean greater than 2μ cover at most half the input length. Among the others, either the opposite-direction type (alternating first and constant second signs) covers at least L/4 of all positions, or K+1≫L/μ. Thus to evade the stronger curvature floor the obstruction is specifically a macroscopically long total collection of opposite-direction pure pieces, not a generic period-two ambiguity. The argument does not remove the log factor universally: a monotone *sum* was used exactly to prevent reuse of a wheel-expensive pair sum, and opposite-moving rails can reuse it.
+
+This is another standard common-phase vs independent-row distinction: the charge of a card is an arithmetic feature of one combined stride (A), not of either half on its own. It does not bound the transport of curvature to the wall or arbitrary parity or divisibility runs.
