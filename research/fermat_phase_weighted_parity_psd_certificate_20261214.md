@@ -97,3 +97,38 @@ if(JSON.stringify(Z.map(x=>x.a.surcharge))!=="[55120,81728,81872]")throw Error("
 if(String(rows[3])!=="25,89,84,88,83"||String(rows[6])!=="200,769,764,768,763")throw Error("bounds");
 console.log({rows,details:Z.map(x=>x.a)});
 ```
+
+## Also apply the same certificate to residue-sensitive weights
+
+The [122-coordinate residue-sensitive replay](https://github.com/eliottcassidy2000/math/blob/f4a8788052522b4e03d09f87d46d71525bd72330/research/fermat_phase_residue_sensitive_weighted_parity_bounds.md) gives weighted graphs invariant only under rotation by four. Their total pair weight is 180,160. Shifts 512 and 501 certify parity surcharges 81,888 and 82,064, respectively, rather than 56,448 and 58,240. Counting distinct slots this way improves the mixed 10,000-error row from 39,173 to **39,174**. At 200 errors these residue-sensitive weights and the lag-only PSD test give complementary bounds (769 at the large prime alone and at least 764 in the mixed model, taking the best of both). The mixed bounds at 500 and 1,000 remain 1,932 and 3,882 using these residue-sensitive weights.
+
+To reproduce this addendum, take the linked replay, remove its bottom assertion loop starting at `if(G.length`, replace `m,full=false` by `m,bonus=0` in the signature of `ledger`, and replace `R=D*(2*s+1)-old` by `R=D*(2*s+1)-old+bonus`. Then append:
+
+```js
+function parity(w){
+ const n=64,A=Array.from({length:n},()=>Array(n).fill(0));let D=0;
+ for(let k=0;k<G.length;k++)for(const [i,j] of G[k][3]){if(A[i][j])throw Error("repeat"); A[i][j]=A[j][i]=w[k];D+=w[k];}
+ function pos(d){
+  const T=A.map((r,i)=>r.map((x,j)=>BigInt(i===j?d:x)));let prev=1n;
+  for(let i=0;i<n-1;i++){
+   const v=T[i][i];if(v<=0n)return false;
+   for(let j=i+1;j<n;j++)for(let k=j;k<n;k++){
+    const num=T[j][k]*v-T[j][i]*T[k][i];
+    if(num%prev!==0n)throw Error("Bareiss");
+    T[j][k]=T[k][j]=num/prev;
+   }
+   prev=v;
+  }
+  return T[n-1][n-1]>0n;
+ }
+ let l=0,h=3000;while(l+1<h){const m=l+h>>1;if(pos(m))h=m;else l=m;}
+ return {D,shift:h,bonus:D/2-16*h,old:896*Math.min(...w)};
+}
+const specs=[U,V].map(parity);
+const test=[25,100,200,500,1000,2000,5000,10000].map(s=>{
+ const pick=(mix,key)=>Math.max(...[U,V].map((w,i)=>ledger(w,s,mix,0,specs[i][key]).bound));
+ return [s,pick(false,"bonus"),pick(true,"bonus"),pick(false,"old"),pick(true,"old")];
+});
+if(String(specs.map(a=>a.shift))!=="512,501"||String(test.at(-1))!=="10000,39179,39174,39179,39173")throw Error("residue PSD");
+console.log({specs,test});
+```
