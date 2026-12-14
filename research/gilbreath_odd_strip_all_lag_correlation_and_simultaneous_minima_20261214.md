@@ -32,3 +32,33 @@ These are exact constraints on coexistence of lag extrema, not randomness estima
 At order 27, all 64 minority pairs minimize adjacent switches. But their distance is ±4 or ±12 mod 32. Exactly 32 words minimize the lag-4 discrepancy and the other 32 minimize lag 12; none does both. The shell mean discrepancy is 3 while the pointwise minimum is 2. At order 26, among the 1,024 weight-minimizers, there are 64 adjacent-switch extremizers, 256 lag-4 extremizers, and no word simultaneously minimal at all lags. At order 127 the unique free-coordinate choice per minority support is a singleton at any marked position, so all nonzero lags have discrepancy 2 and are simultaneous minima. This explains why the same single-lag numbers are not interchangeable across 27 and 127.
 
 An exact graph replay over all 512, 1,024, and 64 minimum supports at orders 25, 26, and 27 verifies the per-lag minima, shell totals, and disjoint 32/32 split. The classification above is for the index words forced by an all-odd strip, and does not establish that actual consecutive primes sustain one of those periods.
+
+## Replay
+
+```js
+const wgt=x=>{let n=0;while(x){x&=x-1n;n++}return n};
+for(let r of [25,26,27,127]){
+ let P=1;while(P<=r)P*=2;
+ const R=[], F=[];for(let j=0;(1<<j)<P;j++)((r>>j&1)?R:F).push(j);
+ const E=R.map(j=>F.filter(k=>k<j)), w=2**F.length;
+ const A=Array(P).fill(0), J=Array(P).fill(P), full=(1n<<BigInt(P))-1n;
+ for(let m=0;m<2**E.reduce((s,e)=>s+2**e.length,0);m++){
+  let b=0n;for(let i=0;i<P;i++){
+   let off=0,ok=E.every((e,k)=>{let t=e.reduce((v,j)=>2*v+(i>>j&1),0);
+     let v=(m>>(off+t)&1)===(i>>R[k]&1);off+=2**e.length;return v});
+   if(ok)b|=1n<<BigInt(i);
+  }
+  let shells=Array(R.length+F.length).fill(0);
+  for(let h=1;h<P;h++){
+   let H=BigInt(h), s=h&-h, j=Math.log2(s);
+   let d=wgt(b^(((b<<H)|(b>>(BigInt(P)-H)))&full));
+   let min=P/2**wgt(BigInt(r-s)); J[h]=Math.min(J[h],d); A[h]+=+(d===min);
+   shells[j]+=w-d/2;
+  }
+  if(shells.some((v,j)=>v!==(R.includes(j)?0:w*2**F.filter(k=>k>j).length)))
+   throw Error("shell invariant");
+ }
+ if(J.slice(1).some((v,k)=>v!==P/2**wgt(BigInt(r-((k+1)&-(k+1))))))throw Error("lag floor");
+ if(r===27&&(A[4]!==32||A[12]!==32))throw Error("32/32");
+}
+```
