@@ -28,7 +28,7 @@ S_p(K) ≤ K + floor(min(K,L)/m) + E_p(K) .
 Here E_p(K)=O_m(log K) and is zero outside the specified prime residue. For K=p−1 the surplus above K is at most p/[m²(m+1)]+O_m(log p). This is an upper bound only. The exceptional clause is real: for m=4, N=23, j=1, g=1, the verified prime p=250670551 doubles at Y=12560760, above L=12533528.
 
 ## Transient inventory on the higher ladders
-As an integer inventory, not a prime count, higher level j and parameter N have m Σ_(g|N) g = m σ(N) positive progression positions before the second ordered witness starts. This is the ordering-weighted counterpart of the [ordinary divisor-count inventory](https://github.com/eliottcassidy2000/math/blob/0441de768d1717665716684e75fc2ac32dd9b/research/erdos242_all_double_type_ii_fibers_inverse_pell_20261214.md). For clarity the loss is counted separately for each (row,residue), and includes nonprime positions. With X_j=(K/m^(4j+1))^(1/(2j+1)), the total over j≥1 and Y≤K is
+As an integer inventory, not a prime count, higher level j and parameter N have m Σ_(g|N) g = m σ(N) positive progression positions before the second ordered witness starts. This is the ordering-weighted counterpart of the [ordinary divisor-count inventory](https://github.com/eliottcassidy2000/math/blob/97753e287dbb4c4f710c622c9e604ab86ae44d88/research/erdos_straus_extra_double_classes_asymptotic_20261214.md). For clarity the loss is counted separately for each (row,residue), and includes nonprime positions. With X_j=(K/m^(4j+1))^(1/(2j+1)), the total over j≥1 and Y≤K is
 ```
 (m π²/12)(X_1²+X_2²) + O_m(K^(1/3) log(2K)).
 ```
