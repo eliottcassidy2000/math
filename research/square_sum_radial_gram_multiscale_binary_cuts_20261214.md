@@ -1,0 +1,11 @@
+# Multiscale binary cuts approach one-half with a stretched-exponential deficit
+
+The [radial Gram law](https://github.com/eliottcassidy2000/math/blob/c22461c61174c9518153cc1d59afe21e66f95370/research/square_sum_radial_cut_gram_and_alternating_strips_20261214.md) implies every fixed macroscopic binary size cut misses the half-edge ceiling by a positive amount, and equal alternation on n strips has deficit Θ(1/n). With at most n intervals of constant sign, an explicit multiscale construction has deficit **O(exp(−c√n))** for an absolute c>0. Here the root window first tends to infinity with the cut fixed. This is a construction bound, not a lower bound on the best deficit.
+
+Use J dyadic blocks [2^(−j),2^(1−j)], j=1,…,J, and one extra first block [0,2^(−J)]. On each noninitial block [a,2a], choose a binary sign annihilating all polynomials of degree at most 2m−2, with at most 2m subintervals. Here is an explicit choice. Set x=a+a(1+cos θ)/2, and take sign(sin(2mθ)). The degree-bounded polynomial times the Jacobian sin θ is a linear combination of sin(kθ) for 1≤k<2m. The square wave is orthogonal to them: extend to [−π,π], average the exponential test over its period translates, and use evenness of the product to pass back to [0,π]. The signs at the block endpoints are irrelevant.
+
+Let I_a(t)=∫_a^(2a) f(x)e^(−t x²) dx. If ta²≤m/(6e), approximate e^(−t(x²−a²)) by its first m Taylor terms. They multiply to a polynomial in x of degree at most 2m−2 and are annihilated. Its remainder is at most (3ta²)^m/m!≤2^(−m), since x²−a²≤3a² and the derivatives of e^(−s) have modulus at most one for s≥0. Hence |I_a(t)|≤a 2^(−m). For ta²>m/(6e), simply use |I_a(t)|≤a exp(−m/(6e)). Summing all dyadic blocks gives the uniform bound
+```
+|∫₀¹ f(x)e^(−t x²) dx| ≤ δ = 2^(−J)+exp(−m/(6e)).
+```
+There is also the general bound √π/(2√t). The radial Gram integral is therefore O(δ): split its t^(−1/2) weight at t=δ^(−2) and use the smaller bound on each side. There are at most 2mJ+1 sign intervals. Taking J=m=floor(√((n−1)/2)) proves the stated rate. The cut retains the microscopic sign comparison on each logarithmic scale, instead of assigning the same absolute width to near-zero and away-from-zero roots.
