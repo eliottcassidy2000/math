@@ -61,7 +61,7 @@ At each depth $1\le d\le s$, the row starts with a one, then zeros up to a singl
 
 ## A rank bound after deleting any initial time interval
 
-Use the binary prime labels $f_i=(p_i-1)/2\bmod2$, or any labels with $f_i\oplus f_{i+1}=g_i\bmod2$. Set $B_j(z)=[u^j](1+u)^z\bmod2$ for every integer $z$.
+Use the binary prime labels $f_i=(p_i-1)/2\bmod2$, or any labels with $f_i\oplus f_{i+1}=g_i\bmod2$. Set $B_j(z)=[u^j]\,(1+u)^z\bmod2$ for every integer $z$.
 
 **PROVED.** Suppose on a rectangle of indices $i=i_0+Bu+v$ with $B$ dyadic, $0\le u<A$, $0\le v<B$, the labels are a sum modulo two of terms $a_j B_j(c_j\pm i)$ with arbitrary signs and integer shifts. Write $\mathcal R$ for the binary rank after XOR of consecutive rows. For any $d\ge0$,
 $$
