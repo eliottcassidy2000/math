@@ -1,6 +1,8 @@
-# Erdős #422: a late value at most ten needs a marked rebound or an exact early-address packet
+# Erdős #422: marked rebound and diagonal equality tests for a late ten
 
 Use the ordinary Hofstadter Q recurrence Q(1)=Q(2)=1, Q(n)=Q(n−Q(n−1))+Q(n−Q(n−2)), on any legally defined prefix. Suppose n>17 is the first later index with Q(n)≤10. Then one of two necessary branches holds:
+
+*This is the one-sided gate; the follow-up below excludes its second branch and sharpens the threshold.*
 
 1. **Rebound.** Some c with 17<c<n−3 has 11≤Q(c)≤15 and Q(c+1)≥19. Moreover Q(n−5) lies between n−11 and n−5 inclusive.
 2. **Early addresses.** The ordered parent addresses for Q(n) are (2,16), Q(n)=10, and (c,d)=(14,4),(14,5), or (16,3) are the ordered addresses for Q(n−3). In every such branch Q(n−3)=11, Q(n−13)=n−26, Q(n−12)=n−12, and Q(n−11)=11. Also Q(n−6) is between 11 and 16 inclusive.
@@ -50,3 +52,22 @@ if(JSON.stringify(words)!=="[[14,4,10],[14,5,10],[16,3,10]]")throw Error("packet
 ```
 
 Three historical draws: [March Lucas–Lehmer as a nested recurrence](https://github.com/eliottcassidy2000/math/commit/edfcad56b62b57691d62e931eae8f612866be5cd) suggests lifting states before substitution, not transferring its divisibility. [July literal two-drift addresses](https://github.com/eliottcassidy2000/math/commit/b387c9329778069abd3794d4fba76da3eef96e6e) suggests splitting exact addresses from the unbounded branch rather than closing both by a heuristic. [November cyclic-join real-part identity](https://github.com/eliottcassidy2000/math/commit/f846ff7f808672fc01542e4dfdc82a4f86ebdbfe) suggests retaining the orientation of the two inputs; its arithmetic does not apply to Q.
+
+## Follow-up: the two-sided read removes the early branch and marks equality
+
+[Littlewood's two-sided gate](https://github.com/eliottcassidy2000/math/commit/8f3f741681a72455623c8c15f555a2fabe5f1192), obtained concurrently, adds the recurrence at j+1. With D=j−Q(j), v=Q(j−1) and k=j+1−v, it gives
+```
+k−Q(k) = e+Q(D+1)−v ≥0.
+```
+Thus the early packet above (D=13,e=0) is impossible: it would require 11≤v≤Q(14)=8. Littlewood strengthens the earlier rebound lower bound 19 to 23 for threshold 10. The n−5 band from the first part stays valid, since every viable case is the rebound branch.
+
+At the smallest surviving rebound successor for thresholds 8, 9, and 10, the same identity forces an extra diagonal or one-below-diagonal row. These are conditional on reaching precisely the indicated successor, not an unconditional improvement in the bound. Under the corresponding first-return assumptions, the exact possible records (left side guarded by the ordinary prefix through 128) are:
+```
+threshold  successor  a  b  u  D  e   possible v    forced Q(k)
+   8          20     11  3 10 11  1       9         Q(n−20)=n−20
+   9          19     11  5 11 11  2      10         Q(n−22)=n−22
+  10          23      8  8 12 17  0      11         Q(n−24)=n−24
+  10          23     16  2 12 11  4      11         Q(n−24)=n−25
+  10          23     16  2 12 11  4      12         Q(n−25)=n−25
+```
+For each h,T,B in {(8,14,20),(9,16,19),(10,17,23)}, take legal a,b through T with Q(a)+Q(b)≤h, b≥2, and h+2≤u≤a+Q(b−1)−1. For this calculation c>T and Q(c)+Q(d)=u force the lower bound h+2. Compute e and D=b+B−u−2. Keep D≥0, Q(1+e)+Q(D+2)>h and e+Q(D+1)>h. The remaining v are exactly the integers from h+1 through e+Q(D+1) as far as this necessary test is concerned. Substitution in k−Q(k) proves the table. The table supplies target rows to test in any further attempt to rule out equality.
