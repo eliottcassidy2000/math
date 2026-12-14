@@ -19,16 +19,16 @@ E[∏_i u_i^(X_i)] =
 
 **Proof.** In the repeated-code Fourier count a pair of unmarked nonzero colors has character mean 1 at a zero dual coordinate and (p−1)^−2 otherwise. Restricting those two colors to cancel makes the character identically 1 and contributes proportion 1/(p−1). Weight cancellation by u, which adds (u−1) times this restricted mean. Relative to the unmarked pair, that multiplies its local factor by A or B, respectively. Distinct addresses use disjoint sites, so the factors multiply. Dividing by the unmarked rootless count then gives both identities. In particular B is a formal Fourier factor, not a probability generating law by itself.
 
-**Exact inverse.** A and B are linearly independent for odd p. Thus the h+1 polynomials A^(h−j)B^j are a basis: after division by A^h a vanishing combination is a polynomial in the nonconstant Möbius function B/A. The coefficients in this basis give z^j times the dual weight counts divided by W(z). The j=0 coefficient is 1/W(z), so normalization requires no separate unmarked count. With addresses retained, tensoring the two-element basis {A,B} gives the count for every individual dual support. In particular summing the decoded counts on supports contained in S gives p to the dimension of the shortened dual code on S, and therefore the rank of the corresponding restricted primal columns is determined as well. This is an exact finite inverse, not a stability or sample-size bound.
+**Exact inverse.** A and B are linearly independent for odd p. Thus the h+1 polynomials A^(h−j)B^j are a basis: after division by A^h a vanishing combination is a polynomial in the nonconstant Möbius function B/A. The coefficients in this basis give z^j times the dual weight counts divided by W(z). The j=0 coefficient is 1/W(z), so normalization requires no separate unmarked count. With addresses retained, tensoring the two-element basis {A,B} gives the count for every individual dual support. In particular summing the decoded counts on supports contained in S gives p to the dimension of the shortened dual code on S, and therefore the rank of the columns on S in a generator matrix of the small primal code D^⊥ is |S| minus that dimension. This is an exact finite inverse, not a stability or sample-size bound.
 
 Taking t derivatives of the normalized marked statistic gives the lower-budget result: for distinct addresses in a set S,
 ```
-E[∏_(i∈S) (((p−1)X_i−1)/(p(p−2)))] =
+E[∏_(i∈S) ((p−1)X_i−1)/(p(p−2))] =
   (1/W(z)) Σ_(y: S⊆supp(y)) z^wt(y).
 ```
 Summing this over t-subsets of addresses gives z^t W^(t)(z)/(t! W(z)). The t=1 case is the original derivative read. Retaining only the number of cancellations erases address labels, not the size histogram.
 
-In the nine-site ternary codimension-two wheel, the histogram for zero, one, two and three cancellations is (10,12,24,16) out of 62. The third coefficient records more than the single-pair mean 36/62. The inverse gives W(v)=1+6v²+2v³. Nothing here assigns probabilities to real-prime blocks.
+In the nine-site ternary codimension-two wheel, the histogram for zero, one, two and three cancellations is (10,12,24,16) out of 62. The full histogram records more than the single-pair mean 36/62. The inverse gives W(v)=1+6v²+2v³. Nothing here assigns probabilities to real-prime blocks.
 
 **Replay:** compare all 22 possible marked patterns across five small code banks with literal nonzero-word enumeration.
 
