@@ -1,0 +1,20 @@
+# The exact fixed-score oriented-face distance at all orders
+
+The previous [low-defect apex proof](https://github.com/eliottcassidy2000/math/commit/83742b7ecd893db9da89e262ffa89ed720fa18c5) gave sharp 3n−8 for n≥18. A sharper incidence count closes every n≥3. For two labeled tournaments with equal outdegrees:
+* The minimum distance between distinct oriented triangle decks is 3n−8, except at n=6, where it is eight.
+* The minimum distance between decks with different induced path polynomials is 3n−8 at every n≥3 for which such a pair exists (all n≥4). At n=3, the fixed-score pair of opposite directed triangles has the same path polynomial.
+The minima are taken over all equal-score pairs, not asserted within every prescribed score vector.
+
+As before E is the skew binary adjacency difference of row sum zero. Suppose w<3n−8. At an apex v the skew link F_ij=E_ij+h_i−h_j, h_i=E_vi, has at most m=floor(9−27/n) nonzero undirected edges. Its row sums are nh_i, and h has equally many +1 and −1 entries; call that number a.
+
+## Refined opposite-shore counting
+
+If a≥3 then na≤3m, impossible for n≥3 using m≤8 and its actual small-order values. If a=2, the positive shore has only four possible F entries of size three (to the negative shore), all others have size at most two. Thus 2n≤2m+min(4,m). This is impossible except at n=6 (n=3 cannot fit four nonzero labels plus the apex). At n=6, m=4 and equality forces precisely all positive-to-negative link entries equal to three. The original E then has three parts of size two (positive, zero, negative), and is the directed cyclic three-part blow-up between them with zero entries inside. Its oriented deck has eight differing faces, one for each transversal. These two tournaments are global converses followed by reversals within each two-vertex module; reversals of maximal module runs give a bijection preserving every induced path count. Such pairs exist by arbitrarily orienting inside the parts and reversing only the cyclic quotient. They do not contribute to path-output distance.
+
+If a=1 with positive site p and negative q, and F_pq=0, the two extremal rows consume disjoint sets of edges of magnitude at most two, so n≤2 floor(m/2). If the mutual edge is present, it contributes at most three to each extreme, giving n≤3+2 floor((m−1)/2). With m=floor(9−27/n), these bounds allow only n=5 and n=7 (the n=3 threshold asks for w=0, and then m=0). In each allowed case, m=n−2 and the row budget saturates: F_pq=3, F has t=(n−3)/2 entries of size two out of p to zero sites and t of size two from zero sites into q, with no other nonzero entries. The face set δF=δE has n−2 nonzero faces through both p and q: their values are 3,1 or −1. Through just one extremal site, it has t(n−2−t) nonzero faces per site, with one selected and one unselected zero-label endpoint. Thus w=(n−2)+2t(n−2−t), which is 7 and 17 respectively, contradicting w<3n−8.
+
+## Apex with h=0
+
+Then E=F has e≤m changed edges. A nonzero skew Eulerian change with e≤3 is one directed triangle, giving 3n−8. If e≥4, at most e vertices are active, and every changed edge with an inactive third site gives a different nonzero face. There is also at least one nonzero face entirely inside the active subgraph: otherwise E there is a gradient, which cannot have row sum zero unless zero. Thus w≥e(n−e)+1. This suffices in every remaining case except possibly n=7,e=5. At e=5 a balanced simple oriented change graph is just a directed five-cycle (decompose into directed cycles; every cycle has length at least three). Each of the ten triples of its five vertices contains one or two changed edges, with no cancellation for two successive edges, so that case also has w≥3n−8.
+
+For sharpness of the path bound at any n≥4, reverse a directed triangle with one mixed-contact outsider and pad by common sources. At n=6 this gives distance ten rather than eight. Hence for path recovery the full 3n−8 distance works at all n≥4 even though at n=6 it need not reconstruct the arrows. The distinction is exactly cycle-quotient reversal versus genuine path ambiguity.
