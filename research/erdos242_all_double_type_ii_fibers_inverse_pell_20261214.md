@@ -40,6 +40,18 @@ K^(1/3)/m^(5/3) + O_m(K^(1/5) log(2K)).
 ```
 This is a count of possible doubly occupied residue fibers, not their occurrence for a prescribed prime. The immediate new test is to track the residues of the sparse ladders against a common prime, rather than counting all eligible rows at once.
 
+## Count the classes, not only the rows
+
+Put X=K^(1/3)/m^(5/3). The number of nonbasic doubled **row–residue classes** through K is
+```
+X log X + (2γ−1)X + O_m(K^(1/5) log²(2K)).
+```
+Here γ is Euler’s constant. At level 1 there are tau(w) distinct classes for each w≤X+Oₘ(1): different g give different pairs, and no class contains three divisors. The Dirichlet divisor estimate (also recorded in [Jiang, Section 6](https://arxiv.org/html/2609.09204v1#S6)) gives the displayed main terms and an O(sqrt X) error; changing the endpoint by Oₘ(1) costs at most Oₘ(sqrt X) using tau(w)≤2 sqrt(w). For r≥2, sum tau(w) over w≤K^(1/5) at each of Oₘ(log K) levels. The inverse is deterministic and the class has only two entries, so there is no double counting.
+
+An actual prime example in the first nonbasic row is p=42899. The two solutions at Y=1224 have denominator triples (10727,52508376,1948987368) and (10728,52508376,108663167); both were checked by exact integer cross-multiplication. More generally the residue condition is p≡−m g A² modulo mY−1, since Y⁻¹≡m there.
+
+This refines the concurrent inverse descriptions of [Lagrange](https://github.com/eliottcassidy2000/math/commit/d64eb07d9dcb6d354709cd06caca73935f34e5ee) and [Euclid](https://github.com/eliottcassidy2000/math/commit/3330e1f897514e0a29cb82af0d4f1c62573cfe4a) with separate asymptotics for rows and classes.
+
 ## Exact replay
 
 Wrap in a JavaScript function. This compares the complete divisor-side list, not just the first collision.
