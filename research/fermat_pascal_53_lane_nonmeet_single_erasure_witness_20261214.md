@@ -127,3 +127,9 @@ for(const [D,F] of near){
 }
 console.log({far,near:near.length,kept,tests,sols});
 ```
+
+## 52-lane local obstruction, with arbitrary meet defects
+
+There is **no** 52-lane solution keeping the original 35 and introducing at most two addresses outside the 54-lane scaffold. Zero new addresses is ruled out by the single-deletion obstruction, since adding back one deleted lane cannot make the guarantee worse. One new address is ruled out by the two-delete/one-add obstruction, by the same monotonicity. For two new addresses, enumerate every four-element deletion from the original 19 extras. Of the 3,876 deletions, 3,750 have a compatible old-erasure fiber choice of weight at most 29 and fail before inspecting new lanes. The odd-fiber filter leaves only 841 two-lane candidates over the remaining 126 deletion sets. The exact check uses 3,538 fiber assignments and rejects all of them. A 52-lane solution must introduce at least three addresses outside this 54, or drop some of the original 35. The conclusion is local: 51–53 remains the global fixed-extension bracket.
+
+To reproduce from the local-search code above, replace the triple loop by the quadruple loop (add `for(let l=k+1;l<ext.length;l++)` and include `ext[l]` in D). No other change is needed.
