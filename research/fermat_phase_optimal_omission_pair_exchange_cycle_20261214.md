@@ -18,6 +18,10 @@ The pair entering A_j from A_(j−1) is P_j=A_j minus A_(j−1). The 64 pairs P_
 
 This is a concrete counterpart of the [marked tournament deletion ports](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/gauss-deletion-flags-and-square-sum-component-ports.md): record the legal move before forgetting labels. The single-slot and paired-slot graphs have radically different components even though the vertices are the same. No theorem about all tournament metagraphs follows.
 
+## Overlay with the capacity-one pairing
+
+The pairs in the sliding window are not the [capacity-one disjoint pairs](https://github.com/eliottcassidy2000/abstract-structures/blob/e1f694dac0298c97f82de4f8087d82f2b27da2bd/abstract-concepts/fermat-phase-quotient/lag14-short-cut-compatibility.md). Each sliding-window pair shares exactly **two** critical edges. Their union, however, is precisely the same 128 minimum-weight slots. Write x_j=4^j·54417 and y_j=4^j·117618. These are two distinct rotations of length 64. The window pairs are (x_j,y_j), whereas the capacity-one partners are (x_j,y_(j+21)). The root compatibility check finds 76534=4^21·117618 as the unique disjoint minimum-weight partner of 54417; rotating proves the full matching. Because gcd(21,64)=1, the two matchings overlay to **one alternating 128-cycle**. Choosing the direction from x to y, their permutation matrices are the identity and the shift by 21. Composing one with the inverse of the other gives a 64-step permutation on the x shore. The ordered shore labels are needed to retain the shift; the uncolored overlay alone cannot tell which matching spends two shared edges.
+
 ## Replay
 
 ```js
@@ -62,5 +66,13 @@ if(all.size!==2||!all.has(key(r[1]))||!all.has(key(r[63])))throw Error("exact ne
 const cards=r.map((A,i)=>A.filter(k=>!r[(i+63)%64].includes(k)));
 const U=new Set(cards.flat());
 if(U.size!==128||cards.some(C=>C.length!==2)||r.some((A,i)=>key(A)!==key([...cards[i],...cards[(i+63)%64],...cards[(i+62)%64]])))throw Error("paired window");
+
+const x=cards[0][0],y=cards[0][1];
+const minCount=W.filter(w=>w===18).length;
+const d=(u,v)=>!(L[u]&L[v])&&!(H[u]&H[v]);
+const z=[...U].filter(k=>d(x,k)), xx=new Set(Array.from({length:64},(_,j)=>shift([x],j)[0]));
+function pc(x){x-=x>>>1&0x55555555;x=(x&0x33333333)+(x>>>2&0x33333333);return ((x+(x>>>4)&0x0f0f0f0f)*0x01010101)>>>24;}
+if(minCount!==128||U.size!==128||xx.has(y)||z.join()!=="76534"||shift([y],21)[0]!==z[0]||
+ pc(L[x]&L[y])+pc(H[x]&H[y])!==2)throw Error("two matchings");
 console.log({n:K.size,oneReplacement:0,twoReplacements:2,shiftStep:5,cards:cards.slice(0,3),rootNeighbors:[...all]});
 ```
