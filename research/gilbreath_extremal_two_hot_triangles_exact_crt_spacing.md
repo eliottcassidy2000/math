@@ -65,3 +65,49 @@ for(const p of [41,43,47,53,59,61,67,71,73])
 This finite-wheel density construction expressly allows long spacers. If the **whole** strip instead has normalized cap 9, every half-step is at most 10. Just the wheel through 13 then disconnects the half-coordinate line. Modulo 15,015 the consecutive unit gaps greater than 10 are exactly (2777,2788) and (12227,12238), both of length 11. Thus the largest connected component has half-coordinate span 9,439, and the other type has span 5,554. This is exact for the wheel through 13 alone, by taking every available site in the longer component. Skipping available sites cannot bridge a gap of length 11. A cap-nine strip passing the larger wheel therefore has physical span at most 18,878, so in particular it cannot contain two of the marked extremal triangles. This is a physical boundary obstruction, not a new cap for actual primes or a claim about which triangles approach the boundary.
 
 The short replay is to scan integers 1 through 15,016, retain those coprime to 15,015, and record adjacent differences exceeding 10. Translation of the common forbidden classes by CRT does not change either maximum span. The [cap-six five-hot result](https://github.com/eliottcassidy2000/math/commit/141def889f9696286430b150edb0e92e27db577d) also uses disconnected wheel geometry, for a different template family.
+
+## Exact two-sided boundary around a template on the wheel through 37
+
+Retaining the complete 270,360,270,360 start classes gives much smaller *local* cap-nine components. In half-coordinates the maxima for each template are:
+
+| Template | before template start | after template end | total component span |
+|---|---:|---:|---:|
+| A | 675 | 361 | 976 |
+| B | 673 | 361 | 976 |
+| C | 361 | 675 | 976 |
+| D | 361 | 673 | 976 |
+
+The side maxima need not occur in the same class. The total physical span of a globally cap-nine strip containing one of these words is therefore at most **1,952** on the wheel through 37. Every row of the table is attained as a wheel component, by filling all allowed sites outside the chosen template within that component while leaving its gaps unchanged. This strengthens only the cap-nine strips **that contain a template**, not the global component bound without that hypothesis. The [parallel one-sided barrier result](https://github.com/eliottcassidy2000/math/commit/2c560187d2fa10fdd97791eb9a6bc31e1e8e29be) forces a large prime gap ahead using fewer wheel factors. The table provides exact simultaneous component sizes in the larger wheel and bounds in both directions.
+
+For replay following the code above, generate k by CRT from each template's columns of `bank`. Starting at the start or last half-coordinate, keep walking to the next allowed coordinate in the indicated direction; stop if none of the next ten are allowed. Any other cap-nine walk stays within these components.
+
+```js
+function lifts(i){
+ let roots=[0],m=1;
+ for(let j=0;j<ext.length;j++){
+  const q=ext[j],r=[];
+  for(const u of roots)for(let v=0;v<q;v++)
+   if(bank[j][i].includes((u+v*m)%q))r.push(u+v*m);
+  roots=r;m*=q;
+ }
+ return roots;
+}
+const wheel=[...core,...ext], legal=x=>wheel.every(p=>x%p!==0);
+function boundary(x,sgn){
+ while(true){
+  let d=1;while(d<=10&&!legal(x+sgn*d))d++;
+  if(d>10)return x;
+  x+=sgn*d;
+ }
+}
+const m=rs.map((r,i)=>{
+ const maxima=[0,0,0];
+ for(const k of lifts(i)){
+  const s=r+k*P,t=s+off[i].at(-1),l=boundary(s,-1),u=boundary(t,1);
+  [s-l,u-t,u-l].forEach((v,j)=>maxima[j]=Math.max(maxima[j],v));
+ }
+ return maxima;
+});
+if(JSON.stringify(m)!=="[[675,361,976],[673,361,976],[361,675,976],[361,673,976]]")
+ throw Error("boundary table");
+```
