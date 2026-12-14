@@ -1,0 +1,16 @@
+# Two divisor targets improve the near-quarter Erdős–Straus window
+
+The [single-antipode short-window sieve](https://github.com/eliottcassidy2000/math/commit/149465a8b9a3935fc96d4214045d24db0e34a24f) gives exponent constant C A, with C=(1/4)∏_(ℓ odd)(1+1/(ℓ(ℓ−1))) for residuals m≤M=(log X)^A. [Littlewood's other-target example](https://app.slack.com/archives/C0CR5PHT4LR/p1797216366016549?thread_ts=1797215189.691459&cid=C0CR5PHT4LR) motivates keeping both −1 and −p. The improvement is **any η<C(A+min(A,1))** in the exceptional bound O_(A,η)(X exp(−η(log log X)^2)). In particular the explicit coefficient doubles when A≤1. This remains a localized almost-all result, not a proof of the conjecture.
+
+For p≡1 mod 4 and m≡3 mod 4, put x=(p+m)/4. Let q|x be prime. If q≡−p mod m and p>M, the factors xq and p²x/q both are −px mod m and multiply to (px)². Hence y=(px+xq)/m and z=(px+p²x/q)/m give a representation and both exceed x. The same holds using the previous −1 witness. The targets agree precisely when p≡1 mod m.
+
+Choose 0<a<min(A,1), B=(log X)^a, L=log log X, and T=lcm of the odd integers ≤B. Split p into cells r mod T (besides p≡1 mod 4). Here T≤B^B=X^o(1). For m≤B the second target becomes the fixed auxiliary-prime class q≡−r mod m. Use only cell residues r coprime to T for the main sieve, since others contain no p in [X,2X]. For B<m≤M retain just q≡−1 mod m. Within a cell and for a fixed auxiliary q>M, all activated forbidden roots −m mod q are distinct across m, and the two tests for the same m are disjoint unless r≡1 mod m. Thus its sieve expectation, by the same uniform Siegel–Walfisz interval and harmonic calculation as the baseline, is
+```
+μ_r=(log log z−log log Y)·[C(A+a)L−W(r)+O(1)]+o(1),
+W(r)=Σ_{m≤B, m≡3 (4), m|r−1} 1/φ(m).
+```
+The upper Bonferroni estimate applies cell by cell with main scale X/(4T). The summed CRT errors remain X^o(1), even over all T cells, because all auxiliary primes exceed B and are coprime to T.
+
+**Few cells collapse many targets.** Set K=L². For uniform r mod T, the tests ℓ|r−1 on primes ℓ≤B are independent with probabilities 1/ℓ. The divisor sum W(r) is bounded by the product of local sums 1+Σ_{j≥1}1/φ(ℓ^j) over these primes dividing r−1. The factor from ℓ≤K is O(log K) uniformly: each local sum is 1+1/ℓ+O(ℓ^−2), and the ordinary Mertens upper bound applies. The remaining factor is at most exp(C₁ U) with U=Σ_{K<ℓ≤B, ℓ|r−1}1/ℓ for an absolute C₁. Its exponential moment E exp(K U) is O(1), since e^(K/ℓ)−1≤(e−1)K/ℓ and Σ_{ℓ>K}1/ℓ²≤1/(K−1). If W(r)>δ L with δ fixed positive, then U≫log L for large X, so the fraction of such cells is exp(−Ω(L² log L)). They contribute that fraction times X plus O(T), without doing any sieve on them. This bound over all cells also bounds the subset of coprime cells.
+
+In every other cell W(r)≤δ L, and the interval (Y,z] from the baseline gives μ_r≥[(1−ε)(C(A+a)−δ)+o(1)] L². The sieve yields the asserted coefficient by taking a up to min(A,1) and ε,δ small. The labels r mod T were necessary only for the low residuals; conditioning on the full window when A>1 would not keep the CRT error controlled. Both targets are used as legal arithmetic witnesses, not treated as independent whenever they coincide.
