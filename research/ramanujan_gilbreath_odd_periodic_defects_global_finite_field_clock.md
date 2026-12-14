@@ -38,7 +38,24 @@ The [mixed-primary Frobenius precision rule](https://github.com/eliottcassidy200
 Once the proven bound AL is imposed, the rail operator on AL sites is eventually periodic with transient at most A and temporal period dividing AL. Indeed (over F_(2^u)) each generalized eigenspace of S has nilpotent block length at most A, and the nonzero eigenvalues of Δ have order dividing L. The first A+AL rows suffice for the following census including nonminimal defect periods. For p=3,5,7 the numbers of nonzero flags whose *least common period for all clean rails* equals 1, p or 2p are respectively (1,3,3), (1,20,10), (1,98,28). The maximum solution-space dimension at those three strata is 1, 2 or 3 in each case.
 
 ```js
-undefined
+function audit(p){
+ const rot=(x,n,p)=>((x>>BigInt(n))|(x<<BigInt(p-n)))&((1n<<BigInt(p))-1n);
+ let L=1;while(L%p)L=2*L+1;let a=1;while(a<p-1)a*=2;const W=a*L,N=1<<p;
+ const tests=Array.from({length:W+a},(_,t)=>{let f=0n;for(let s=t+1;;s=(s-1)&(t+1)){f^=1n<<BigInt(s%W);if(!s)break;}return Array.from({length:W},(_,i)=>rot(f,(W-i)%W,W));});
+ const hist={},md={};
+ for(let e=1;e<N;e++){
+  const piv=new Map();function red(v,m){while(v){const k=v&(-v);if(!piv.has(k)){if(m)piv.set(k,v);return v;}v^=piv.get(k);}return 0n;}
+  for(let t=0,f=BigInt(e);t<tests.length;t++,f^=rot(f,1,p)){
+   let m=f&rot(f,1,p);if(!m)continue;
+   for(let i=0;i<W;i++)if(m&(1n<<BigInt(i%p)))red(tests[t][i],true);
+   if(piv.size===W-1)break;
+  }
+  let min=W;for(let d=1;d<W;d++)if(W%d===0){
+   let ok=true;for(let i=0;i<W&&ok;i++)ok=!red((1n<<BigInt(i))^(1n<<BigInt((i+d)%W)),false);if(ok){min=d;break;}
+  }
+  hist[min]=(hist[min]??0)+1;md[min]=Math.max(md[min]??0,W-piv.size);
+ }return {p,L,W,hist,md};
+}
 for(const [p,u,v] of [[3,3,3],[5,20,10],[7,98,28]]){
  const r=audit(p);
  if(Object.keys(r.hist).length!==3 || r.hist[1]!==1 || r.hist[p]!==u || r.hist[2*p]!==v || r.md[1]!==1 || r.md[p]!==2 || r.md[2*p]!==3)throw Error(JSON.stringify(r));
