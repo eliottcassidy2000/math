@@ -51,3 +51,21 @@ Here is an elementary Selberg upper bound for that count. Let D be the squarefre
 The unrestricted sum of μ²(d)/φ(d) through z is ≫log z, since squarefree integers have positive density and φ(d)≤d. Splitting a squarefree d into its B-part and its part coprime to B bounds that unrestricted sum from above by G0 times B/φ(B). The standard Mertens bound gives B/φ(B)≪log log(3B)=O_m(log log(3S)), since B is a product of a fixed number of O_m(S) offsets. One way to see that bound is to split the Euler product for B/φ(B) at log B; the larger primes contribute a bounded factor because B has at most log B / log log B of them. Substituting z proves the count, since z^4≤S^(1/2).
 
 Only now assign separate primes of size O_m(S²) to the surviving non-bank positions. The small primes cost O(z log z) in the log of the CRT modulus; the larger primes cost O_m(S log log(3S)). Include 2Q by least common multiple. Exactly the same admissibility check and Maynard interval comparison now apply as soon as S log log(3S) is a sufficiently small multiple of log log X. The displayed enlarged range ensures that, because for S near its upper limit log log(3S) is of order log log log log X. This refines the parameter range, not the 7/12+ε exponent or the fixed depth requirement.
+
+## Averaging the small-prime choices removes the remaining logarithmic loss
+
+In fact **Q+H≤c log log X** suffices, with the same m,ε, interval, span and conclusions. Write S=Q+H, M=2Q, and take z=floor(S^(1/8)). Continue to impose u≡0 mod M. At each prime p≤z not dividing M, choose independently and uniformly one residue t_p that is not occupied by any bank offset b_j; impose u≡−t_p mod p. Admissibility makes this possible. This only randomizes the search for a deterministic CRT choice.
+
+For an undesired offset t that survives the forced conditions at primes dividing M, we must have (t,M)=1. At a free small prime where t is not in any bank class, its probability of surviving is at most 1−1/p; at a small prime where t agrees with some b_j, survival is certain. Therefore the survival probability is at most
+```
+[product_(p≤z, p∤M) (1−1/p)] product_(j=1)^k f_M(|t−b_j|),
+f_M(n) = product_(p|n, p∤M) (1−1/p)^(-1).
+```
+The prefactor is O(M/[φ(M) log S]) by Mertens. The mean of the product of the shifted factors, summed over admissible t, is O_m(S φ(M)/M). In detail, for each individual j raise f_M to the fixed power k and expand
+```
+f_M(n)^k = sum_(d|n, (d,M)=1) v_d,
+v squarefree multiplicative,  v_p=(1−1/p)^(-k)−1=O_k(1/p).
+```
+For each d≤O_m(S) coprime to M, CRT and inclusion-exclusion count t≡b_j mod d with (t,M)=1 in our interval as length·φ(M)/(d M)+O(2^ω(M)). Removing bank positions only decreases this count. The main weighted sum is bounded by the convergent product product_p(1+v_p/p). The error is at most 2^ω(M) product_(p≤O_m(S))(1+v_p)=S^o(1), because M≤2S and the product is a fixed power of log S. This is negligible against S φ(M)/M. Hölder over the k shifted factors proves the claimed product-sum bound. In particular the factor φ(M)/M cancels the omission of the forced primes in the survival product.
+
+Thus some deterministic choice of the small residues leaves only O_m(S/log S) unwanted offsets. Give those survivors distinct new primes of size O_m(S²) as before. These large primes cost O_m(S) in log G; the small primes and M add O(z log z + log M). So log G=O_m(S). Choosing c small now allows S up to c log log X while satisfying Maynard's interval and coefficient hypotheses. The same lacunary offsets, including their O_m(S) span, are retained. No probabilistic assumption about primes is used: only the finite pre-sieve is averaged.
