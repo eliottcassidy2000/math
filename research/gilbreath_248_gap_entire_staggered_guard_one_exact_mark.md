@@ -75,3 +75,41 @@ for(const [j,d,id] of target){
 if(String(bad)!=="98,1,98,2"||target.length!==143||nodes.length!==384||
  main["0"]!==62||main["2"]!==57||main["4"]!==2||main["0,4"]!==8)throw Error("certificate");
 ```
+
+## Exact heights, as opposed to a cap-four pass/fail
+
+The 143-cell **exact-height word** is equivalent to six small pieces of data:
+- At +66, the first two descent heights divided by four are the two parities b65 XOR b66 and b64 XOR b66.
+- At +66, relative depths 23,24,27,28,31,32 all read four times the same singleton bit: none of sites 44, 48, 50 was flipped from the actual row.
+- The three separate late flags b95, b98, b108 are named by heights at (96,3), (98,1), and (108,4), respectively. These determine all varying late heights.
+
+Here bj=1 means a flip of the actual height. All remaining cells are constant. The result has 64 exact height words. Fixed and adaptive binary XORs both need exactly **eight**: two parities, three raw bits for the singleton, and the three late bits suffice. For the lower bound select any report where the singleton is true. Its indicator is a product of a degree-three singleton on the main switches, two independent affine parity conditions on the separate early-descent switches, and three independent fixed late-bit conditions. Its Boolean degree is eight. In an XOR decision tree, every labelled report indicator is a sum of products of the affine conditions along its accepting paths. Named-height queries need **nine**: on a singleton-true input all three of its sites must be fixed, each of the three sites in the two-parity block must also be fixed, and the three late locations are independent. In contrast, safety needs only +98.
+
+Replay extension (append to the preceding code):
+```js
+const F=[44,48,50,64,65,66,95,98,108],activeCells=[];
+for(const [j,d,id] of target){
+ const S=[id],seen=new Set,active=new Set;
+ for(const v of S){if(seen.has(v))continue;seen.add(v);const [i,a,b]=nodes[v];if(i===N)continue;
+  active.add(i+lo);S.push(a,b);
+ }
+ if(!active.size)continue;
+ if([...active].some(t=>!F.includes(t)))throw Error("new variable");
+ for(let m=0;m<512;m++){
+  const b=t=>m>>F.indexOf(t)&1;
+  let v=id;while(nodes[v][0]!==N){
+   const [i,a,c]=nodes[v];v=b(i+lo)?c:a;
+  }
+  const a=(1-b(44))*(1-b(48))*(1-b(50));
+  const pred=j===98?(d===3?4*(1-(b(95)^b(98))):2+4*b(98)):
+     j===96?4*(1-b(95)):
+     j===108||j===109?4*(1-b(108)):
+     d===1?4*(b(65)^b(66)):d===2?4*(b(64)^b(66)):4*a;
+  if(nodes[v][1]!==pred)throw Error([j,d,m,pred,nodes[v][1]]);
+ }
+ activeCells.push(j+","+d);
+}
+if(activeCells.length!==15)throw Error("report support");
+```
+
+Parallel independent proofs of the one-mark cap certificate: [Weil](https://github.com/eliottcassidy2000/math/blob/3e32352f42dbc4658a0f860a37405933c5a0bba8/research/weil_gilbreath_248_full_stepped_guard_exact_one_mark.md), [Littlewood](https://github.com/eliottcassidy2000/math/blob/a8a6f65bb42a611d782d2cb0b335416ad880024b/research/gilbreath_248_full_staggered_guard_exact_one_mark.md), and [Ramanujan](https://github.com/eliottcassidy2000/math/blob/8d5401ac016bd10107c274d04dfd343c74f9ff5b/research/ramanujan_gilbreath_248_full_staggered_guard_exact_one_mark_mtbdd.md). Their larger baseline strip and first fully synchronized horizontal row are separate outputs.
