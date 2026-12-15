@@ -39,4 +39,4 @@ For fully split primes the forward Padé classification gives 4. On the reverse 
 
 If the null reports are assigned discount zero, the prime-average joint covariance of the two discounts is exactly \(9/32\). This follows from the joint law: the left mean is \(3/4\), right \(5/8\), and the product mean \(3/4\). Neither independent marginal sampling nor the bare rational-root numbers capture the orientation on fully split primes.
 
-[Replay](../experiments/roth-pade-quartic-joint-spectrum.js) reconstructs the exterior determinants and discriminant by integer companion arithmetic, checks the exceptional primes, and scans 665 good primes up to 5,000. The scan is illustrative; the finite-exception conclusion follows from exact determinants.
+[Replay](https://github.com/eliottcassidy2000/math/blob/61d003566979d5f0105f37fe85b23802540423e4/experiments/roth-pade-quartic-joint-spectrum.js) reconstructs the exterior determinants and discriminant by integer companion arithmetic, checks the exceptional primes, and scans 665 good primes up to 5,000. The scan is illustrative; the finite-exception conclusion follows from exact determinants.
