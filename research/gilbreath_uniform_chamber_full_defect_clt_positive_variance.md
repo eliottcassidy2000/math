@@ -42,3 +42,14 @@ These follow by the signed-prefix recursion. In row notation for g=4,h=1 discard
 For any deeper (g,h), the absolute contribution to the same Fourier coefficient is at most \(P(g,h)\sum_{j=h+1}^g(j-1)\): this is the total number of possible locations of an adjacent pair in the event's sign rows times the upper bound on a single coefficient. For g=8, the three exact probabilities give total less than 0.094. The entire g=16 contribution is bounded by \(120\cdot0.000108469<0.013017\); g=32 by \(496\cdot0.000000000861\); and g≥64 by summing \(\binom g2(\log_2 g)2^{-(1+\log_2 g)g/8}\), less than \(10^{-12}\). The full long contribution is therefore strictly below 0.11 in magnitude, even for finite triangles. Every horizontal pair at a fixed distance, say 6, from the triangular boundary has coefficient of magnitude greater than 0.64. These Walsh products are distinct orthonormal functions of the fair signs. Their number is \(N^2/2+O(N)\), so Parseval gives \(\sigma^2\ge 0.64^2/2>0.20\).
 
 The Gaussian fluctuation and its positive variance are thus proved for the uniform chamber law. Neither the covariance nor the sign of a particular Fourier coefficient is automatically valid for actual prime gaps.
+
+## A usable second-order centering
+
+Let \(m_j=\sum_{g>h}g^jQ(g,h)\), so \(m_0=\mu\). Expanding the exact triangle placement count gives
+\[
+ \mathbb E R_N=\tfrac12\mu N^2+(\tfrac12\mu-m_1)N+\tfrac12(m_2-m_1)
+       +O(e^{-cN\log N}).
+\]
+The tail is bounded by the same dyadic return probabilities times a polynomial in g,N. Using the exact partial sums through g=8 and the short g=16,32 bounds gives \(-1.268508<\mu/2-m_1<-1.2668266\). Thus centering only by the leading quadratic yields a Gaussian with a nonzero negative limiting mean, not the centered normal.
+
+[Exact replay of the 644 assignment check](https://github.com/eliottcassidy2000/math/blob/1c730068cab1092e94f0142dd7f2eafaedff1d09/experiments/gilbreath-uniform-chamber-walsh-variance-witness.js).
