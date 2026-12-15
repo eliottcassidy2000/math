@@ -85,3 +85,20 @@ function computeSecond(){
  return ans;
 }
 console.log(JSON.stringify(computeSecond(),null,2));
+
+
+function mixedCollar(){
+ const p=primeTape(191905000,191920000), k=p.indexOf(191913031);
+ if(k<150||k+59>=p.length)throw Error("short collar");
+ let row=p.slice(k+43-172,k+60);for(let t=0;t<172;t++)row=fold(row);
+ if(String(row)!=="24,0,2,0,2,4,6,4,4,0,0,0,2,2,2,0,2")throw Error(JSON.stringify(row));
+ const I=[1,3,5,7,8,9,10,11,15],count={},table=[10,6,2,2,6,2,6,2];
+ function ap(x){while(x.length>1)x=fold(x);return x[0];}
+ for(let m=0;m<512;m++){let x=row.slice();for(let i=0;i<I.length;i++)if(m>>i&1)x[I[i]]=4-x[I[i]];
+ const actual=ap(x),z=table[(m&1)|((m>>1)&6)];
+ if(actual!==z)throw Error(JSON.stringify({m,actual,z}));count[z]=(count[z]??0)+1;}
+ const flat=row.map((v,i)=>i===0||i===16||v===6?v:0);
+ if(ap(flat)!==2)throw Error("binary collar");
+ return {ranks:[43,59],row,apex:ap(row),flatApex:ap(flat),count};
+}
+console.log(JSON.stringify(mixedCollar()));
