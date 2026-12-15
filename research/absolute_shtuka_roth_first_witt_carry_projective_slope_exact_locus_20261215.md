@@ -21,7 +21,7 @@ For homogeneous F of degree d, invert V and set t=x/y. Write C_F=Vᵈ H(t). In A
 
 Integrally on this chart, the exact condition for the single marked carry to generate B locally is that the power-basis determinant for 1,H,…,H^{p−1} be a unit. After pulling back along A→B, this determinant is exactly H'(t)^{p(p−1)/2}. To see it, write the second copy of t as t+ε in B tensor_A B=B[ε]/εᵖ. Translation from the original monomial basis to the ε basis has determinant one. Replacing the H powers by powers of H(t+ε)−H(t) also has determinant one. The latter transition has diagonal 1,H'(t),…,H'(t)^{p−1}. The subalgebra A[H] is the span of these p powers because Hᵖ∈A. So the derivative gives the exact failure locus, not just a sufficient open set. Here H' equals f₀'[(t f₀')^{p−1}−f₀^{p−1}] with f₀(t)=f(t,1); this is the ordinary derivative, unchanged by reduction modulo tᵖ−U/V. The analogous chart at U≠0 switches X and Y.
 
-For example, F=x²+y² over p=3 gives H(t)=−(t⁴+t²) and H'(t)=t(1−t²) in F₃. Over V≠0 the exceptional base equation is (U/V)(1−U/V)=0. Thus generic recovery is not an everywhere straightener, even at squarefree good reduction.
+For example, F=x²+y² over p=3 gives H(t)=−(t⁴+t²) and H'(t)=t(1−t²) in F₃. Over V≠0 the exceptional base equation is (U/V)(1−(U/V)²)=0. Thus generic recovery is not an everywhere straightener, even at squarefree good reduction.
 
 ## Reconstruction boundary
 
