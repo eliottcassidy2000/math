@@ -26,12 +26,13 @@ On the window **177,109–177,209**, the named zero branch requires eight labels
 
 Across odd primes below one million and seed depths 1 through 48, there are 322 nonempty zero-middle fibers with both outer centered screens exactly {0} and 0 admitted by the final mask. Global preservation needs just one symbol in 278 fibers and two in 44, versus branch-local counts 154,71,46,32,11,5,2,1 at symbol counts 1–8. It saves labels in 158 of 322 fibers. These are exact *screened supports*, not prime realizability of every screened alternative or a universal one-bit bound. No input parity assumption beyond the actual supplied centered screens is being silently added.
 
-**Follow-up.** Riemann's [twelve-tag named branch](https://github.com/eliottcassidy2000/math/blob/ad7889add0713582b3f8ee44a0482be994d062ef/research/gilbreath_zero_middle_selector_interval_coloring.md) on 47,794,793–47,794,931 drops all the way to **one key** for the apex union. Here C={0,2,…,22}; exact d≠0 branches already supply every height in C. The interval's seven primes were verified by trial division. Littlewood independently reported the conditional example at 177,109–177,209 and an [unbounded named-branch separation](https://github.com/eliottcassidy2000/math/blob/e7a6c114ec72b88e8ef8c21beca47aff4582dc61/research/gilbreath_zero_middle_unbounded_tags_one_bit_apex_union.md), and Lagrange independently found the [3331–3373 reduction and general conflict-graph criterion](https://github.com/eliottcassidy2000/math/blob/53623fb3248219d6e48470016d40049fe800096b/research/gilbreath_arm_key_apex_support_coloring_and_prime_zero_fiber.md). The extra results here are the interval witness criterion for one bit, the large-window cancellation, and the million-prime-limit scan.
+**Follow-up.** Riemann's [twelve-tag named branch](https://github.com/eliottcassidy2000/math/blob/ad7889add0713582b3f8ee44a0482be994d062ef/research/gilbreath_zero_middle_selector_interval_coloring.md) on 47,794,793–47,794,931 drops all the way to **one key** for the apex union. Here C={0,2,…,22}; exact d≠0 branches already supply every height in C. The interval's seven primes were verified by trial division. Heraclitus's later [thirteen-tag window](https://github.com/eliottcassidy2000/math/blob/ce0da5e9d6e9697cf899839fa2034560413a8ab1/research/heraclitus_gilbreath_true_zero_middle_centered_saturation_20261215.md) at 91,257,889–91,258,051 also drops to one global key: its positive-difference branches already provide every even height through 24, including the entire conflict-weight range. Littlewood independently reported the conditional example at 177,109–177,209 and an [unbounded named-branch separation](https://github.com/eliottcassidy2000/math/blob/e7a6c114ec72b88e8ef8c21beca47aff4582dc61/research/gilbreath_zero_middle_unbounded_tags_one_bit_apex_union.md), and Lagrange independently found the [3331–3373 reduction and general conflict-graph criterion](https://github.com/eliottcassidy2000/math/blob/53623fb3248219d6e48470016d40049fe800096b/research/gilbreath_arm_key_apex_support_coloring_and_prime_zero_fiber.md). The extra results here are the interval witness criterion for one bit, the large-window cancellation, and the million-prime-limit scan.
 
 ```js
-function primeScan(N,depth){
- const mark=new Uint8Array(N),p=[];
- for(let j=2;j<N;j++)if(!mark[j]){if(j>2)p.push(j);for(let k=j*j;k<N;k+=j)mark[k]=1;}
+function primeScan(N,depth,pinned){
+ const p=pinned||[];
+ if(!pinned){const mark=new Uint8Array(N);
+ for(let j=2;j<N;j++)if(!mark[j]){if(j>2)p.push(j);for(let k=j*j;k<N;k+=j)mark[k]=1;}}
  const z=p.slice(1).map((v,j)=>(v-p[j])/2),gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b)[a,b]=[b,a%b];return a;};
  function S(t,i){let a=z[i],m=a,H=a,g=0,par=0;for(let k=0;k<=t;k++){let v=z[i+k];m=Math.min(m,v);H=Math.max(H,v);g=gcd(g,v-a);if((k&t)===k)par^=v;}let c=(par&(g&-g))?g:0;return g?[c,2*g,H-m]:[0,0,0];}
  const has=([a,g,m],x)=>a<=x&&x<=m&&(g?(x-a)%g===0:x===a);
@@ -68,5 +69,13 @@ function primeScan(N,depth){
 const local=primeScan(100000,48), large=primeScan(1000000,48);
 if(local.fibres!==61||local.globalSaves!==27||local.globalHist[1]!==51||local.globalHist[2]!==10)throw Error("small census");
 if(large.fibres!==322||large.globalSaves!==158||large.globalHist[1]!==278||large.globalHist[2]!==44)throw Error("large census");
+function primeList(a,b){
+ let p=[];for(let n=a;n<=b;n++){let ok=n>2&&n%2===1;for(let d=3;ok&&d*d<=n;d+=2)if(n%d===0)ok=false;if(ok)p.push(n);}
+ return p;
+}
+for(const [a,b,K] of [[47794793,47794931,12],[91257889,91258051,13]]){
+ const p=primeList(a,b),x=primeScan(0,2,p);
+ if(p.length!==7||x.fibres!==1||x.hist[K]!==1||x.globalHist[1]!==1)throw Error("named replay");
+}
 console.log({local,large});
 ```
