@@ -1,4 +1,6 @@
-# Separate projected quotients reconstruct the common Project 11 pivot
+# Either actual Project 11 quotient packet reconstructs the selected pivot
+
+**Source-cap correction (2026-12-15).** Shannon identified the stronger [actual upstream cap δ≤κ in M41697.w838412](https://github.com/Deicyde/alpoge-dec14/blob/e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92/Arithmetic/project-11/src/P/M41697.lean#L48-L50), used by M34862. Consequently **either original packet alone** recovers h in its field. At Y=0 invert the shifted packet A to obtain h/y^s = (1+y)^g/A mod y^(κ+1); its degree is at most δ−s≤κ, so the jet already determines the polynomial. At the opposite axis the argument is identical. No second axis order is required. An independently normalized packet determines the same projective form; when both are present their ratio must agree with that form. The two-packet minimum and relative-scale exceptions below concern the wider division-lemma cap (or deliberately shorter read windows), not a need for both original packets. The missing cross-prime integer bound is unchanged.
 
 **PROVED for the source's two field-valued binary-form divisions.** This is a reconstruction of the selected auxiliary form from named output data, not a prime-independent selection or an absolute shtuka.
 
