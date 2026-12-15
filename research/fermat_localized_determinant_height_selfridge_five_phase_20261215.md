@@ -18,7 +18,7 @@ with mark 1 negative. The equality of lower bits removes all borrow into level j
 
 ## 2. Selfridge's cover is five simultaneous phase registers, not one
 
-The [Selfridge certificate](https://www.kurims.kyoto-u.ac.jp/EMIS/journals/INTEGERS/vol8/a61/a61.pdf) for 78,557 marks one exponent class n=r mod d in each of seven channels:
+The [Selfridge certificate](https://www.kurims.kyoto-u.ac.jp/EMIS/journals/INTEGERS/papers/i61/i61.pdf) for 78,557 marks one exponent class n=r mod d in each of seven channels:
 `(p,d,r)=(3,2,0),(5,4,1),(7,3,1),(13,12,11),(19,18,15),(37,36,27),(73,9,3)`.
 It covers every exponent. The **reverse** question asks for the fewest fixed times whose marked lists touch every channel: combine rows with one actual exponent exactly when their congruences are CRT-compatible. This is the coloring number of their incompatibility graph, not the period of the cover.
 
