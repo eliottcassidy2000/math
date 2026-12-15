@@ -66,3 +66,34 @@ function census(N=2_000_000){
 }
 console.log(JSON.stringify(census(),null,2));
 ```
+
+## A separate terminal test that does pay for both representatives
+
+For **any** fold word a₁,…,a_m, let S=Σa_j and S_>j=Σ_{t>j}a_t. For an integer target b≥1, the following exact maximal-ceiling statement holds:
+
+    F([0,S+b]) ⊆ [0,b]    iff    a_j ≤ b + S_>j for every j.
+
+If the condition holds, F([0,S+b])=[0,b] and C_b=S+b; thus this is not merely a width certificate, it locates the actual surviving interval. For an input z≥0 use F_a(z)≤max(z−a,a) and iterate:
+
+    F(z) ≤ max(z−S, max_j(a_j−S_>j)).
+
+This proves sufficiency. For necessity use one explicitly marked input z_j=Σ_{i<j}a_i. It takes the full right branch at every earlier fold, arrives at zero immediately before j, reaches a_j at that fold, and cannot lose more than S_>j afterwards. If a_j>b+S_>j then F(z_j)>b even though z_j≤S+b. No test of every input in the interval is needed. Finally z=S,S+1,…,S+b take only right branches and give 0,1,…,b. The next input S+b+1 reaches b+1, forcing width b+1 because zero is already present. This proves the ceiling statement. It also shows why the condition is more than just the prime prefix having apex one.
+
+For b=1 this yields a real (conditional) route to the prime apex. If the previous genuine prefix apex is 1, the next apex is |1−2F(g)| with g the actual next half-gap and F the full even right-edge fold word excluding the prime-2 wall. Under the suffix inequalities, and g≤S+1, F(g) is 0 or 1 and the apex is 1. Both artificial reps g=0,1 pass as well. These are sufficient conditions for Gilbreath induction, not logically necessary for the real next gap; a violating marked z_j may not be the actual g.
+
+**Separate full-depth check through 200,000.** All 17,982 eligible genuine prefixes with an available successor satisfy the suffix inequalities and have the previous apex 1, both artificial reps in {0,1}, and the actual right sibling in {0,1}. Since an input greater than S+1 always follows the all-right branch, the last check also proves g≤S+1 for these prefixes. For the artificial pair, the exact lower endpoint evolves by l↦max(l−a,a−l−1,0); the simpler upper bound Q↦max(Q−a,a−1,0) is precisely the suffix majorant above, clamped at zero. The last nonzero intermediate Q in this finite range occurs at depth 64 (first attained at prefix ending 59,399); these are bounds on finite samples, not primes at all scales.
+
+```js
+function apices(N=200000){
+ const s=new Uint8Array(N+1),ps=[];for(let p=2;p*p<=N;p++)if(!s[p])for(let j=p*p;j<=N;j+=p)s[j]=1;for(let i=2;i<=N;i++)if(!s[i])ps.push(i);
+ const row=new Int32Array(ps.length+1);let passing=0,majorantPassing=0,actualPassing=0,unitPrev=0,last=-1,record=null,lateLocal=0,lateRecord=null;
+ for(let i=0;i<ps.length-1;i++){let v=ps[i];for(let j=0;j<=i;j++){const u=row[j];row[j]=v;v=Math.abs(v-u)}if(i<1)continue;
+  let lo=0, q=(ps[i+1]-ps[i])/2,z=q,Q=0;
+  for(let j=1;j<i;j++){const a=row[j]/2;lo=Math.max(lo-a,a-lo-1,0);z=Math.abs(z-a);Q=Math.max(Q-a,a-1,0);if(lo>0&&j>last){last=j;record=[ps[i],j,i];}if(Q>0&&j>lateLocal){lateLocal=j;lateRecord=[ps[i],j,i];}}
+  if(Q<lo)throw Error("budget below true lower endpoint");
+  if(lo===0)passing++;if(Q===0)majorantPassing++;if(z<=1)actualPassing++;if(row[i]===1)unitPrev++;
+ }
+ return {N,eligible:ps.length-2,passing,majorantPassing,actualPassing,unitPrev,last,record,lateLocal,lateRecord};
+}
+console.log(JSON.stringify(apices(),null,2));
+```
