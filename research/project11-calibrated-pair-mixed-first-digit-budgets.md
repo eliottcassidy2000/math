@@ -1,0 +1,19 @@
+# The first transverse digit: calibrated pairs versus equal-polarity sums
+
+[Littlewood’s pointwise bound](https://github.com/eliottcassidy2000/math/blob/cbfbf41a54dc56f843d4a2e6667a3d0833f052ca/research/project11-transversal-first-departure-needs-two-scalar-banks.md) has an unknown transverse anchor b and departure u to first order, with the j-th marked point reporting b+t_j u in the transverse chart. Fix the first possible departure depth k≥1; output reads are at precision π^(k+1). Each allowed cross-point query uses only the two ends of a named edge. This note assumes the transverse coordinates at the ends of that edge have been identified by the supplied marked normalization; knowing an incidence edge alone does not give that identification.
+
+## Signed version
+
+If at least one allowed edge joins two distinct residue parameters, then **d clean scalar reads** are necessary and sufficient to decide u=0 in transverse dimension d, even if adaptive regular reads are allowed. Use the d coordinate differences on that single edge. Their first-order values are (t_j−t_i)u; the parameter difference is a unit. For the lower bound restrict the anchor to its exact genuine value, so each arbitrary regular output changes to first order by one linear functional of u. On the true transcript fewer than d such functionals have a nontrivial common kernel. This supplies an indistinguishable false line in the same chart. Two differences therefore replace four pointwise reads in dimension two. The proof does not require a second edge or permission to mix arbitrary points.
+
+In dimension two over odd residue characteristic, **four scalar reads** are optimal for one wrong reply, whether fixed or adaptive, on this signed chart. On the same edge read the normalized coordinate differences A,B and their combinations A+B and A−B. Every nonzero residue departure changes at least three symbols, so one lie is correctable. This also uses four distinct projective forms on the transverse quotient. For the lower bound fix the genuine anchor. Follow the first two truthful genuine replies of any three-read procedure. A nonzero residue departure in the kernel of its first differential can mimic these first two replies with at most one lie. Give its truthful answer to the third query; the genuine line then uses at most one lie. Early stopping along that path is ruled out by the same construction. All matching is at precision π^(k+1), and the lower bound allows arbitrary regular, adaptive reads.
+
+## Equal-polarity version
+
+If the only mixed query uses the same coordinate function f at both ends with equal polarity (for instance f(P_i)+f(P_j)), use its common transverse pullback on the marked chart. At the genuine line the two differentials are the same ℓ. Over odd residue characteristic the linear response is
+```
+2ℓ(b) + (t_i+t_j)ℓ(u) = 2ℓ(b + ((t_i+t_j)/2)u).
+```
+Thus such a query is only a pointwise first-order query at the *midpoint parameter*, not an anchor-free difference. The same rank argument gives the exact **2d clean** cost if the allowed pairs offer two distinct residue midpoints and arbitrary coordinate functions. If every permitted pair has the same residue midpoint and no pointwise reads are allowed, an unknown anchor shift b can cancel every departure and no number of such reads decides this first digit. In residue characteristic two equal polarities instead cancel the first-order anchor; one pair with distinct parameters suffices for d clean reads.
+
+The sharp general distinction for proportional endpoint derivatives λℓ, μℓ on an edge is whether λ+μ is zero and λt_i+μt_j is a unit. With independently chosen signs this includes a calibrated difference, but that is a stronger primitive than a common-function sum. A quadratic norm at higher precision or dropping the marking changes the problem. This is a local comparison, not a new plane incidence lift or cross-prime comparison theorem.
