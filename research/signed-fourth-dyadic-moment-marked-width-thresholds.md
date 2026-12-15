@@ -51,3 +51,23 @@ The [enhanced-label finite certificate](../experiments/signed-dyadic-fourth-mome
 - With uniform signs at 24 sites, there is exactly one enhanced label missing, in agreement with Gauss's independent proof.
 
 These target labels are in the unrestricted universe and thus are genuine compatible exact targets (any exact completion in the same base label lifts). At 17 sites the previously established four-marked construction supplies every label and every exact completion for minority sizes 3 and 4. Therefore the full-precision column above is not merely a bound for a marked chart: **every entry of it is the exact unrestricted width**. Lower widths with the same minority size pad by zeros on the majority side. This is still a local signed moment theorem, not evidence that the Roth terminal witness permits signed slips or ignores the height constraint at infinity.
+
+**Short analytic proof of the two signed missing labels.** The finite check above gives their counts; their absence individually does not require the enumeration. Let h be the signed odd count and b,c the signed counts of residues 2,3. In the first target \(V=19\) pins \(h=3,-13\) at split 3|13, and in the second \(V=20\) pins \(h=4,-12\) at 4|12. In both cases the extremal h forces the even and odd entries onto opposite sign sides. For the residue seed,
+\[
+ (Z_*,W_*,I_*,J_*)=(h+2(b+c),\,h+4b+8c,\,-h+12b+52c,\,-h+8b+64c).
+\]
+Normalize a residual target by scales \(4,8,16,32\), writing its low bits as \(x,y,z,t\). A shift of an entry in residue \(0,1,2,3\) contributes, respectively, one of \(1001,1100,1010,1110\) (or zero) to those bits. Signs vanish in this one-bit difference. Thus absent residues 0,1,2,3 respectively force \(t=0\), \(x+z+t=0\), \(x+y+t=0\), and \(x+y+z+t=0\), all over \(\mathbb F_2\).
+
+Here are the allowed families from the coarse I and J congruences, using one representative in each row. The listed bit vector of the target violates the indicated constraint every time:
+\[
+\begin{array}{c|rrr|c|c}
+\text{target split}&h&b&c&\text{absent residue}&(x,y,z,t)\\\hline
+3|13&3&-3&0&3&1011\\
+3|13&-13&3&-2&0&1101\\
+4|12&4&-2&0&3&1101\\
+4|12&4&-2&4&1&1111\\
+4|12&-12&0&-2&2&1000\\
+4|12&-12&4&-2&0&1011
+\end{array}
+\]
+Within the positive-h families only b can vary by multiples of four; it changes residual bits by \(0011\), preserving their forbidden parity. Within the negative-h families only c can vary by multiples of four and it changes bits by \(0010\), likewise preserving each forbidden check. Thus each target's obstruction is a comparison among whole residue families, not a claim that the unsigned missing label copied over unchanged.
