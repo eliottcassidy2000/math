@@ -10,7 +10,7 @@ For T≥L≥1, let d(T,L) be the minimum distance on the first T terminal bits o
     b(T,2k+1) = b(ceil(T/2),k+1) + b(floor(T/2),k+1)   (k≥1)
     d(T,L) = min_(1≤j≤L) b(T,j).
 
-Thus extra reads can plateau, and then two extra reads can arrive at once in the distance. For example width 7 has distances 4,5,6 at T=22,23,24, then retains distance 6 through T=30. Width 3 at T=25 has distance 12, even though the lower dyadic endpoint T=16 only certifies 8.
+Thus extra reads can leave the distance unchanged for several steps, then improve it on consecutive steps. For example width 7 has distances 4,5,6 at T=22,23,24, then retains distance 6 through T=30. Width 3 at T=25 has distance 12, even though the lower dyadic endpoint T=16 only certifies 8.
 
 ## Proof
 
