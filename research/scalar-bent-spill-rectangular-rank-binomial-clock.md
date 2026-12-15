@@ -20,6 +20,6 @@ Therefore for the coefficients through degree d the generating function of A_i i
 ```
 The bound A_d+2Σ_(i<d) A_i multiplies this series by (1+x)/(1−x) and then takes degree d, giving the formula.
 
-The eight clock comes from parity of the inclusion coefficient: the admissible separation k−t is a multiple of four, and each whole pair spends two degrees. Under reflection of binomial indices i→2m+2−i the residue class m−3 mod 8 is preserved. No index of that residue lies strictly between m−3 and m+5, so reflection pairs the upper and lower half exactly. The eighth-root filter then gives half of 2^(2m+2)/8, with relative error at most 7 cos(π/8)^(2m+2), since every nontrivial frequency has magnitude ratio at most cos(π/8).
+The eight clock comes from parity of the inclusion coefficient: the admissible separation k−t is a multiple of four, and each whole pair spends two degrees. Under reflection of binomial indices i→2m+2−i the residue class m−3 mod 8 is preserved. No index of that residue lies strictly between m−3 and m+5, so reflection pairs the upper and lower half exactly. The eighth-root filter then gives half of 2^(2m+2)/8 = 4^m/4, with relative error at most 7 cos(π/8)^(2m+2), since every nontrivial frequency has magnitude ratio at most cos(π/8).
 
 The first departure from one binomial coefficient is at m=11 (rank 22): add one to binom(24,8), obtaining 735472. This reveals a precise eightfold symmetry in the scalar spill ledger, not an integral lift or a projective comparison.
