@@ -54,3 +54,10 @@ const x=replay();
 if ([x.eligible,x.matched,x.valid,x.escapeCount].join() !== "39493,34627812,36,0") throw Error(JSON.stringify(x));
 console.log(x);
 ```
+
+
+## Independent ordered decoder and exact-four move geometry
+
+The [ordered replay](../04-computation/experiments/gilbreath-35-lane-four-swap-ordered-replay.js) independently obtains the same 39,493 surviving removals and 36 legal moves. It chooses new lanes in increasing numeric order. Every fresh nontrivial meet is below the newly added lane, so it must already be in the prefix or the kept bank. The new lane's own downset parity is likewise already final: a larger outsider cannot belong to its downset. Testing those constraints on insertion leaves exactly the 36 valid complete swaps after the final survivor-signature test. This works at arbitrary prescribed swap size and is not the same search as hashing all candidate pairs.
+
+Within the product of three low choices and six high choices, an exact-four move must change the low choice and change all three high lanes to a disjoint triple. The high disjointness graph consists of a 3-leaf star and two isolated vertices (the last displayed triple is the center). Thus the exact-four move graph is the categorical product of the triangle with that star, plus six isolated vertices. Its 12-vertex nonisolated component is connected and bipartite, with three degree-six vertices and nine degree-two vertices. That explains the 36 directed moves without counting them as distinct new banks.
