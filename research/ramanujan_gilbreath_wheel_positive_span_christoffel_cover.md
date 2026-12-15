@@ -1,0 +1,23 @@
+# A carried wheel with a marked positive span has a stricter coverage cost
+
+The [prime-power wheel tariff](https://github.com/eliottcassidy2000/math/blob/cc922a62357f368297d7d448d959127a1e3265f6/research/gilbreath-prime-power-wheel-carried-period-exact-tariff.md) allows the return displacement to be specified only mod W. This makes sense for the [compressed marker tape](https://github.com/eliottcassidy2000/each-problem/blob/38c15b758af23ceb09e3aa0e9f9bb9145d225e1a/gilbreath/terminal-wheel-compressed-period-obstruction.md). If we require an actual positive span H<W and positive integer steps, not just the residue H, covering the same wheel can cost more. The gap is exactly a circular cover problem on an upper mechanical word, the same rounded-address construction as in the [archived Christoffel Collatz clocks](https://github.com/eliottcassidy2000/math/blob/e256288fef3731022be6c73b8bc0901087aa7f02/01-canon/theorems/THM-4716-balanced-collatz-cycles-are-three-smooth-ladders-and-are-free.md).
+
+## Sharp reduction
+
+Let W be odd, g=gcd(W,H), rad(W)|H, d=W/g and h=H/g. Assume 0<H<W, so 1≤h<d and gcd(h,d)=1. A walk is required to take strictly positive integer steps, repeating one marked block for K complete rounds, and to increase exactly by H in each block. The starting value may be chosen; the count includes the phase starts but not the very last endpoint. Call C(d,h,K) the least size of a subset of
+     
+    A = {ceil(jd/h): 0≤j<h} ⊂ Z/d
+     
+with every forward cyclic gap at most K, infinite if none. Then the exact least marked block length for visiting every wheel unit is **φ(g) C(d,h,K)**. It is finite iff Kh≥d. C can be computed by trying each starting point in A and repeatedly taking the furthest admissible point no more than K ahead, stopping when the remaining gap back to the start is ≤K, then minimizing. For a given start, each greedy prefix reaches at least as far as any prefix with the same number of jumps, proving optimality.
+
+**Proof.** Before the first return, phase positions are strictly increasing and belong to an interval of H consecutive integers. Each unit class mod g has exactly h possible slots there, spaced by g. In round coordinates (multiply the slot number modulo d by h⁻¹), these become the starts t satisfying ht mod d∈{0,…,h−1}, up to translation. Those starts are exactly ceil(jd/h): each is the unique integer in [jd/h,jd/h+1). A phase sweeps K consecutive slots in round coordinates, and these forward intervals cover the circle iff consecutive chosen starts have gaps ≤K. All φ(g) classes are independent for this covering condition. The maximum gap in the complete start set is ceil(d/h), giving feasibility precisely at Kh≥d.
+
+For equality, take minimum sets in all unit classes in the initial interval [0,H). Sort all chosen integers; take the least as the starting phase and close at that start plus H. All gaps are positive and <W, and repeating by H preserves the unit condition at every phase and endpoint. This proves realizability with a positive marked span; a shorter fundamental period of the increments does not change the marked-block assertion.
+
+## Infinite family with an extra phase in each class
+
+Take d=3^r, r≥2, h=4, and K=d/3. The modular tariff alone permits three phases per unit class. For positive span, three gaps would all have to equal K. Multiplication by h permutes the three residues in a coset of the subgroup {0,K,2K}; no such coset fits in four consecutive residues [0,4) when K≥3. Thus three phases are impossible. Four suffice since ceil(d/4)≤K. For W=27 and H=12 this reads **eight** phases instead of six, in three rounds: the permitted starts in either class are 0,3,5,7 on the nine-cycle. An explicit positive block starts at 1 and takes alternating increments 1,2 for eight steps. Its marked span is 12, and three rounds exhaust all 18 units.
+
+More generally, when K divides d and Kh≥d, the unrestricted lower bound d/K per class can be attained in the positive-span model iff h≥d−K+1. Equality forces all gaps to be K; multiplying by h maps the start set of any putative equally spaced choice to another coset modulo K. The smallest possible last residue of such a coset in the physical slots is d−K (achieved by the zero coset), giving the criterion exactly.
+
+Replay: compared the greedy circle cover with every subset of the permitted start set for 3,026 coprime triples d≤31, h≤10, K≤d. In 325 feasible cases the count strictly exceeded the modular lower bound. This is a wheel-model result with known positive span. It does not assume that actual prime chunks have a chosen span, or impose coverage on a single selected Gilbreath route.
