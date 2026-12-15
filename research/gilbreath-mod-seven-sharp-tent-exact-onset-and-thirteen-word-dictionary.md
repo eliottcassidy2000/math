@@ -35,6 +35,48 @@ The table's demand sets are disjoint. For lower bound a dictionary meets each se
 - [Difference-primitive tight rigidity](https://github.com/eliottcassidy2000/math/commit/14798db3832ebcca1e5d77ccd68b52f44327619e) distinguishes primitive from dilated candidates. The two maxima 155 and 1,045,330 show why largest primitive index need not give largest actual scale.
 - [Mod-five nine-word basis](https://github.com/eliottcassidy2000/abstract-structures/blob/6e4afd08a0c3b3b325893eb0226d2e3d9147be1a/abstract-concepts/wheel-scale-lower-envelope-shape-basis.md) supplies the hitting-set formulation, not the mod-seven census.
 
+## Exact correction profile of the stabilized law
+
+Average the correction 34m over one wheel period, conditional on the slope regime. The residue-class counts and exact sums of m give:
+
+| Regime | Residues | Sum of m | Mean span correction | Largest m | Residues attaining largest m |
+|---|---:|---:|---:|---:|---|
+| 3 divides s | 85085 | 20166300 | 104760/13 | 255255 | 0 |
+| 5 divides s but 3 does not | 34034 | 15765750 | 15750 | 255255 | 85085,170170 |
+| Neither divides s | 136136 | 21228075 | 1929825/364 | 165308 | 199342 |
+
+Scale residue 0 means positive multiples of W. These are averages of the deterministic wheel correction over scale, not Hardy–Littlewood weights or prime frequencies. The conditional mean is highest in the middle-slope class, rather than either of the two extreme-slope classes. The separate replay below recomputes the least shift at **every** scale residue. It also verifies the maximizing residues, so a uniform bound of W for the neither-divides branch is substantially larger than needed.
+
+```js
+const profile=(()=>{
+const p=7,P=[3,5,7,11,13,17],W=P.reduce((a,b)=>a*b,1),H=2*p+3,inc=[0,...Array.from({length:p},(_,i)=>i+1),...Array.from({length:p},(_,i)=>p-i),0];
+const all=[];for(let w=0;w<(1<<(2*p));w++){
+ let z=[0],j=0;for(const x of inc)z.push(z.at(-1)+(x?((w>>j++&1)?x:-x):0));
+ const mn=Math.min(...z);z=z.map(x=>x-mn);
+ const masks=P.map(q=>{let allowed=0;for(let m=0;m<q;m++){let t=0,bits=1;for(let x of z){t=(t+2*(m+x))%q;bits|=1<<t;}if(bits!==(1<<q)-1)allowed|=1<<m;}return allowed;});
+ all.push({w,z,T:z.reduce((a,b)=>a+b,0),masks,need:masks.reduce((a,b,i)=>a+(b===0?(1<<i):0),0)});
+}
+const inv=P.map(q=>Array.from({length:q},(_,x)=>{for(let u=1;u<q;u++)if(x*u%q===1)return u;return 0;}));
+
+const classes=[9558,1639,12700],data=classes.map(()=>({sum:0,m2:0,lo:W,hi:0,n:0,dist:{},hiAt:[],loAt:[],mh:[],g:null}));
+for(let s=0;s<W;s++){
+ const i=s%3===0?0:s%5===0?1:2, a=all[classes[i]],d=data[i];const A=[0,1,2,3,4,5].filter(j=>s%P[j]!==0),g=P.filter(q=>s%q===0).reduce((x,q)=>x*q,1),N=W/g;
+ let t=s/g, u=A.map(j=>inv[j][t%P[j]]), n=1;
+ for(;n<=N;n++)if(A.every((j,k)=>a.masks[j]>>((n*u[k])%P[j])&1))break;
+ if(n>N)throw Error("admissibility");const m=g*n;
+ if(m<d.lo){d.lo=m;d.loAt=[];}if(m===d.lo)d.loAt.push(s);
+ if(m>d.hi){d.hi=m;d.hiAt=[];}if(m===d.hi)d.hiAt.push(s);
+ d.sum+=m;d.m2+=m*m;d.n++;d.dist[m]=(d.dist[m]??0)+1;
+}
+return data.map((d,i)=>({...d,masks:all[classes[i]].masks,loCount:d.loAt.length,hiCount:d.hiAt.length,loAt:d.loAt.slice(0,12)}));
+})();
+const expected=[[85085,20166300,255255,[0]],[34034,15765750,255255,[85085,170170]],[136136,21228075,165308,[199342]]];
+if(JSON.stringify(profile.map(d=>[d.n,d.sum,d.hi,d.hiAt]))!==JSON.stringify(expected))throw Error("profile");
+console.log(expected);
+```
+
+The sharp-onset and dictionary census was independently found in [Ramanujan's CRT replay](https://github.com/eliottcassidy2000/math/blob/24ec1dc57bee6b81558b94fb42d99881722b0e6e/research/ramanujan_gilbreath_mod_seven_exact_cutoff_and_shape_dictionary.md). The correction profile here is a separate summary of every scale residue.
+
 ## Replay
 
 ```js
