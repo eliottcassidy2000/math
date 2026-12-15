@@ -37,6 +37,10 @@ The [order of the full graph automorphism group is 252,000](https://link.springe
 ```
 Here alpha is nonzero, delta is ±1 to preserve the P pentagon edges, and beta,gamma,epsilon are arbitrary. Each of these 1000 maps induces the required Q action, preserving the Q pentagrams. Their action on Q is transitive. So a bank stabilizer has order 1000/25=40, giving a full orbit of 252000/40=6300. It follows that every safe bank in the census is in that orbit. By vertex transitivity there are 126 optimum banks for every named apex. The [local action on its seven neighbors](https://www.math.auckland.ac.nz/~hafner/his.pdf#page=16) is the full S7 (Hafner, Lemma 28). Every bank at that apex omits exactly two of these neighbors, so all 21 named omitted pairs receive the same number of banks. Thus there are **exactly six** optimum banks per apex and omitted neighboring pair.
 
+## The six banks are the six cyclic subgroups on the five retained neighbors
+
+Put the apex at Q(0,0) for the whole-P construction. The five kept neighbors are P(a,0), and the two omitted neighbors are Q(0,2),Q(0,−2). Stabilizing the apex in the P-preserving affine subgroup forces gamma=epsilon=0. On the kept labels its action is a↦alpha a+beta; independently delta=±1 swaps the two omitted labels. Thus the bank stabilizer inside the apex stabilizer S7 is exactly AGL(1,5) times S2 on the omitted pair. AGL(1,5) is the normalizer in S5 of its cyclic translation group of order five. Consequently for a fixed apex and a fixed omitted pair, the six optimum banks are naturally labeled by the six order-five cyclic subgroups of the permutations of the remaining five neighbors. The label of a transported bank is the conjugate of the original translation group, so it is independent of which transporting automorphism is chosen. This is a marked cyclic structure on the five bridge attachments; it is not the order of their placement in an arbitrarily drawn shore chart.
+
 ## Replay
 
 ```js
