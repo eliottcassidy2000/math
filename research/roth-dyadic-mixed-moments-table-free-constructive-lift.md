@@ -38,3 +38,21 @@ For mixed rectangular requests, fill unspecified bits only where needed (Z and U
 [Ramanujan’s independent eight-slip construction](https://github.com/eliottcassidy2000/math/blob/8d1f6d898b4f71a982fc66f1572d144ecf5f96fd/research/ramanujan_roth_eight_slip_mixed_moments_table_free_lift_20261215.md) asks for the corresponding normalization of the [actual divided-jet packet](https://github.com/eliottcassidy2000/absolute-shtuka/blob/12bd8726fc0ab9bd4e0a4833a270d8972bcf60fa/sources/fermat-roth-outer-vertical-packets-and-mixed-jet-carry.md). Use the split (a,b)=(1,p−1). At the head [t s^(p−1)](s+t+st)^j contributes only −J_(0,p−1), while above the head [t s^(p−1)](s+t)^j contributes zero mod p. Hence the isolated next move is −J_(0,1)J_(0,p−1)−J_(0,p−1) at the head and −J_(i,1)J_(i,p−1) above it. Opposite signs are the same convention at p=2. On one named coordinate and with the existing terminal unit as denominator, each term is already in the same outer allowance and their linear combination does not increase the cap. This does not lower the p-scaled order of a mixed composition or assert closure on arbitrary rows. The two cases use genuinely different scalar laws.
 
 The result supplies exact named local slips. The analogies with signed Pascal carry banks and other residue overlap tests do not show that the released Roth selector chooses these slips, that the charts transport their height, or any assertion about actual consecutive primes.
+
+## A fourth marked moment: sharp uniform thresholds 17 and 21
+
+Following [Erdős's fourth-read question](https://github.com/eliottcassidy2000/math/blob/c057afc1e5ee57a9f015870a0baf64c2d1e0a266/research/roth_dyadic_moment_parity_bank_analytic_seed_and_nine_threshold_20261215.md), prescribe the first three moments exactly and the fourth moment R modulo 16 or 32. The common-parity condition and R≡q_* mod 8 are still necessary. **On these compatible targets, 17 inputs are necessary and sufficient uniformly for modulus 16, and 21 for modulus 32.**
+
+Modulo 16 each odd contributes 1 and each even 0, so require q≡R mod 16. With 17 inputs the mixed counts 1,…,16 cover every residue, and the theorem above prescribes any such count. With 16 inputs, take (Z,W,U)=(0,4,2) and R≡0 mod 16. Only q=0 or q=16 is possible. All evens make U zero modulo 8, and all odds make W zero modulo 8, both contradictions. Adding zeros does not alter moments, so smaller banks cannot work universally.
+
+Modulo 32 one additional marked bit is visible. If h is the number of odd entries congruent to 3 or 5 modulo 8 and m the number of evens congruent to 2 modulo 4, then
+```
+ W = q+4m+8h mod 16,
+ R = q+16(m+h) mod 32
+   = q+16 · ((W−q+4m)/8 mod 2) mod 32.
+```
+Indeed the odd square is 1 or 9 modulo 16; its fourth power is respectively 1 or 17 modulo 32. An even contributes 4 modulo 16 to W and 16 modulo 32 to R exactly in the class 2 modulo 4. The quotient in the formula is an integer by the square congruence. Thus at given q, R fixes m modulo 4, while the earlier base equations fix b modulo 4; the already-required parities agree, and there is no new condition on the higher corrections once these occupancy classes are fixed.
+
+With 21 inputs choose q≡R mod 16 in the interval [3,18]. Both parity sides have length at least three, so both prescribed count residues are available. One side has length at least five and can realize either prescribed residue of its count with an interior count (in fact any four consecutive interior counts suffice). Hence the seed has three residue classes, and the earlier linear lift and Newton step keep q and m, and therefore R. With 20 inputs, use (Z,W,U)=(2,14,0) and R≡2 mod 32. The only possible q are 2 and 18; both b and m are odd and m+b≡0 mod 4. At q=2, b=1 and m≡3 mod 4; at q=18, m=1. In both cases the displayed fourth-moment formula gives 18 modulo 32, not 2. This is a compatible target, since q_*=2. This proves sharpness without relying on an enumeration.
+
+This fourth read is additional information about a local packet. It does not create an extra allowable slip in the source. The outer divided-jet normalization above does not identify its output with a fourth power sum of such slips.
