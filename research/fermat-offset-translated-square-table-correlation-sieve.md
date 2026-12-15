@@ -2,9 +2,9 @@
 
 Extend the [full-square O(sqrt H) sieve](https://github.com/eliottcassidy2000/math/blob/8029a6736d7184ce02c7f95d030463c9b96f5a33/research/fermat-offset-full-square-table-large-sieve.md). Fix any s distinct integer shifts t_1,...,t_s, with s>=1. Let D=F_n=M²+1 as in the Fermat orientation problem. The number of integers h in **any** interval of length H>=2 for which **every** D−(h+t_i−M)² is an integer square is
 
-    O_(t_1,...,t_s)( sqrt(H)/(log H)^(2^s−2) ),
+    O_(t_1,...,t_s)( H^(1/2^s) ),
 
-uniformly over all n>=2 and all interval origins. In particular requiring two different translated offsets costs two extra powers of log H. This is about simultaneous distinct offsets on one Fermat rung, not about forcing a second orientation or counting an arbitrary Collatz trajectory.
+uniformly over all n>=2 and all interval origins. In particular two different translated offsets give O(H^(1/4)), and three give O(H^(1/8)). This is about simultaneous distinct offsets on one Fermat rung, not about forcing a second orientation or counting an arbitrary Collatz trajectory.
 
 ## 1. The root graph supplies the missing independence test
 
@@ -16,7 +16,20 @@ By the [quadratic Weil bound](https://assets.press.princeton.edu/chapters/i9766.
 
 This argument is a literal degree-two finite-cycle test from the marked multiplication-table roots, not an independence heuristic. It also explains why feeding both signed /6 labels of the **same** h gives no extra logarithm: they relabel the same edge. The reflected wing 2M−h likewise gives the very same square. A different, fixed translation h+t gives a distinct edge. The forest proof is deliberately not a claim that arbitrary affine Collatz words of distinct slopes give forests.
 
-## 2. The arithmetic large sieve turns s square rows into a log exponent
+## 2. The larger sieve gives the stronger power bound
+
+For an H-interval and allowed counts nu_s(p), Gallagher's larger sieve gives
+
+    |A| <= [sum_good(p<=Q) log p − log H] /
+           [sum_good(p<=Q) (log p)/nu_s(p) − log H]
+
+when the denominator is positive (one can replace H by H+1 for rounding). Indeed count prime divisors of all differences between distinct offsets in A; each difference has absolute value at most H, and Cauchy–Schwarz lower-bounds the pairs agreeing at p by the square of the population divided by nu_s(p), minus the diagonal. This yields the displayed inequality. The PNT is not needed for the numerator, only Chebyshev. The ordinary prime harmonic sum with log weight is log Q+O(1). At large good p the local estimate above gives 1/nu_s(p)=2^s/p+O_s(p^(−3/2)); the error sums absolutely with the log weight. The omitted fixed primes cost a constant depending on the shifts. The extra omission at p|D costs uniformly
+
+    sum_(p|D) (log p)/p <= log D / (2^(n+1)+1) = O(1),
+
+by the exact doubling order. Therefore the denominator is 2^s log Q − log H + O_(t_i)(1). Choose Q = C_(t_i) H^(1/2^s) with a sufficiently large fixed C; the denominator is bounded below by a positive constant, and the numerator is O(Q). This is the stated power bound. [Shannon's concurrent cross-rung observation](https://github.com/eliottcassidy2000/math/blob/39a7c750296f4a9d90939ec322e7b05169c389f9/research/fermat-offset-whole-square-larger-sieve-and-dyadic-phases.md) uses the same larger-sieve principle on a different family. Here all quadratics are on **one rung** and their shifted roots may genuinely overlap; the additive-cycle argument above is what prevents a square product.
+
+## 3. A secondary ordinary large-sieve bound
 
 Let K=2^s−1. For all sufficiently large good p, the [Montgomery large-sieve weight](https://personal.science.psu.edu/rcv4/personal/Publications/large_sieve.pdf) is
 
@@ -32,9 +45,9 @@ Now omit primes dividing D. Since a(q)<=tau_K(q), the resulting loss is bounded 
 
     O_K(Q(1+log Q)^(K−1) sum_(p|D) 1/p).
 
-The [doubling-order bound](https://github.com/eliottcassidy2000/math/blob/8ee13e71f68aed5d2cf78c50dd4e42897061bfed/05-knowledge/results/fermat_bott_doubling_gaussian_petersen_spin_20261209.md) gives sum_(p|F_n)1/p = O(1/n), as in the one-row proof. For high enough n, depending only on the fixed shifts, this loss leaves a positive fraction. For the finitely many smaller n simply delete their finite exceptional prime sets in the Euler product and take the smallest positive constant. The large-sieve denominator is therefore uniformly >>_(t_i) Q (log Q)^(K−1). Taking Q comparable to sqrt H proves the stated log exponent K−1.
+The [doubling-order bound](https://github.com/eliottcassidy2000/math/blob/8ee13e71f68aed5d2cf78c50dd4e42897061bfed/05-knowledge/results/fermat_bott_doubling_gaussian_petersen_spin_20261209.md) gives sum_(p|F_n)1/p = O(1/n), as in the one-row proof. For high enough n, depending only on the fixed shifts, this loss leaves a positive fraction. For the finitely many smaller n simply delete their finite exceptional prime sets in the Euler product and take the smallest positive constant. The large-sieve denominator is therefore uniformly >>_(t_i) Q (log Q)^(K−1). Taking Q comparable to sqrt H proves the weaker bound O_(t_i)(sqrt H/(log H)^(K−1)).
 
-## 3. Two address conventions, and the Bott boundary
+## 4. Two address conventions, and the Bott boundary
 
 In the old signed division chart, using h as the **upper entry** means h=24k+sigma, sigma=±1, and the address is k=(h−sigma)/24, so (h−sigma)/6=4k. The + lane cannot survive: at p=3, h−1 is divisible by 3, where 2 is nonsquare. The − lane is not vetoed by that prime. If instead using h as the **common lower coordinate** for the two entries N_±=6h±1, the condition for those entries to have residues ±1 modulo 8 is h≡0 modulo 4. These two conventions are not interchangeable. In both, transport of a row keeps the finite-ring labels; it gives no periodicity statement about the usual Collatz map or integral consequences of real Bott stabilization.
 
