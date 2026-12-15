@@ -1,0 +1,11 @@
+# Exact cap threshold for identifying a Gilbreath boundary in a single experiment
+
+[The minimal diagonal theorem](https://github.com/eliottcassidy2000/abstract-structures/commit/3b4d09d89ddc0fd50e678db72b1c0e4d9f55e53a) distinguishes each pair of depth-h boundary states by a tailored binary continuation. Can one unknown state be identified by **one** experiment, possibly adaptive, without resetting the boundary? For h>=2 the sharp answer is yes at caps H≤2 and no at every H>=3. At h=1 a single zero works at every cap. At cap two the [all-zero continuation](https://github.com/eliottcassidy2000/math/commit/352f1006226578b5214557c62e7abe787976b8b2) suffices; it also works at cap one.
+
+**A collision after any first query above cap two.** Suppose the first appended height is x. Use two histories of length h with histories (a,c,c,…,c) and (b,c,c,…,c), where only the oldest value differs. Their diagonals agree in the first h−1 entries: (c,0,…,0). Their last diagonal entries are |a−c| and |b−c|. Under the append, the common updated entry one step below the output is |x−c|. The first outputs are therefore the same if the distinct old last entries are symmetric about |x−c|. After consuming them, the entire new hidden state is identical, since it uses only the previous lower h−1 entries and x. No later input, adaptive or otherwise, separates the two histories.
+
+If 0<x<H, take c=0 and a=x−1,b=x+1. If x=0, take c=1 and a=1,b=3. If x=H, take c=H−1 and a=c,b=c−2. Each case is in bounds for H>=3 and gives the required symmetric entries. This obstruction is stronger than the failure of all-zero padding: any first choice destroys some distinguishable pair. It does not dispute that a probe tailored to that pair exists.
+
+At h=2, two resettable experiments suffice at every cap: append 00 in one and 11 in the other. The second output of the zero experiment gives the newest entry c. The first outputs measure the other diagonal entry against the distinct adjacent centers |0−c| and |1−c|, which identify it uniquely. At higher width this specific pair of tests need not suffice: at H=3,h=4, collapse against the 0^h and 1^h outputs leaves 122 signatures for 128 reachable states. No exact general reset-budget formula is asserted.
+
+This applies to a supplied capped streaming tape, not to the ability to choose prime half-gaps or to prove their infinite wall.
