@@ -64,3 +64,27 @@ for(let n=2;n<=21;n++){
  if(n===21){if(D[0].length!==30||R.size!==190)throw Error("witness");console.log(D[0]);}
 }
 \`\`\`
+
+## Global sharp support: eight edges, never six
+
+The no-four result extends to six edges for **all** sets of distinct nonnegative addresses. An Eulerian six-edge graph is either a simple six-cycle or a union of two edge-disjoint triangles (which may share a vertex). On a triangle the three registers are distinct. For two such triangles, cancelling each register would identify their three Q-values in corresponding pairs after relabeling their vertices. The map (a,b,c)↦(Q(a,b),Q(a,c),Q(b,c)) is injective on nonnegative triples: if a>a' then equal first two values force b<b' and c<c', contradicting equality of the third. If a=a', strict monotonicity forces both other equalities. Thus the triangles cannot cancel.
+
+For a simple six-cycle with successive vertices a,b,c,d,e,f, no matching of equal edge registers can pair adjacent edges. There are four perfect matchings of the six edge positions without neighboring pairs; up to a cyclic rotation there are just the all-opposite case and the case
+\[
+Q(a,b)=Q(c,d),\quad Q(b,c)=Q(e,f),\quad Q(d,e)=Q(f,a).
+\]
+In this second case take a>d by reversing the placement of the opposite pair if needed (rotation by three steps preserves this matching). For fixed a,d, strict monotonicity makes the relation Q(d,T(x))=Q(a,x) increasing at all its solutions. The first and last equations say that c=T(b) and e=T(f). If b<f then c<e and Q(b,c)<Q(f,e), and the reverse holds if b>f. Either contradicts the middle equality; b=f also contradicts distinctness.
+
+In the all-opposite case take a>d, then equality forces b<e and c>f. Put x=a−d, y=e−b, z=c−f, all positive, and A=(a+d)/2, B=(b+e)/2, C=(c+f)/2. The three equalities become
+\[
+x(2A+B)=y(A+2B),\qquad z(2C+B)=y(C+2B),\qquad z(2C+A)=x(C+2A).
+\]
+Eliminating x,y,z yields equality of (2A+B)(2B+C)(2C+A) and (A+2B)(B+2C)(C+2A). Their difference is −2(A−B)(B−C)(C−A). If any two midpoints coincide, the corresponding linear equation forces their positive differences to coincide. The underlying two opposite vertex pairs then share vertices, impossible in a simple six-cycle.
+
+Weight eight is attained by the simple cycle
+\[
+2,25,23,17,13,5,32,15,2 .
+\]
+Its repeated registers are 259, 679, 1209, and 1729: the last is Q(15,32)=Q(23,25). This is a global sharp support bound over nonnegative addresses, not just an absence of six-edge obstructions below a cutoff. With consecutive addresses starting at 0, a separate exact four-pair search first reaches weight eight at n=33. To reproduce that finite threshold: for each register list unordered pairs of distinct equal-register edges, storing the XOR mask of their four endpoints. Hash the XOR masks of pairs of such pairs. An equal hash for two entries with eight distinct edges in their union is exactly the sought word. The witness above certifies the upper bound without the search.
+
+This is a concrete distinction between the quadratic-secant six-cycle basis and the cubic norm model, even though both quotient constructions use a registered edge tensor and the same vertex-switching rule.
