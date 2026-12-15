@@ -1,12 +1,12 @@
-# Two long cyclic summands: a three-band angular Smith conjecture
+# Two cyclic summands: the exact three-band angular Smith law
 
-The [one-long-summand theorem](https://github.com/eliottcassidy2000/math/blob/028c7767c79ef213d2483cfdbf076c2c4109b686/research/scalar-angular-smith-one-long-cyclic-summand.md) solves one chain mixed with an elementary chart. For rank two with *both* chains long, direct exact matrices suggest the following three-band multiplicity formula. Let B=C_(p^a)×C_(p^b), a≥b≥1, and use the angular weight ω^j, 1≤j≤p−2. The conjectured multiplicity of p^s is
+The [one-long-summand theorem](https://github.com/eliottcassidy2000/math/blob/028c7767c79ef213d2483cfdbf076c2c4109b686/research/scalar-angular-smith-one-long-cyclic-summand.md) solves one chain mixed with an elementary chart. For rank two with *both* chains long, the following three-band multiplicity formula holds. Let B=C_(p^a)×C_(p^b), a≥b≥1, and use the angular weight ω^j, 1≤j≤p−2. The multiplicity of p^s is
 ```
 (j+1)p^s                 if 0≤s<b
 p^b                      if b≤s<a
 (p−j)p^(a+b−1−s)         if a≤s<a+b.
 ```
-It passes 44 exact checks with b≥2 (p=3,5,7,11), and is a theorem for b=1 by the one-long-summand theorem. It agrees with the known extreme counts and the full reciprocal duality: swap j with p−1−j and reverse s around a+b−1. Its dimension is (p+1)(p^b−1)/(p−1)+(a−b)p^b, the count of nonidentity cyclic marks, by grouping elements by order and dividing by φ at each positive depth. None of these consistency checks by itself proves the middle factors.
+The proof below handles every depth; the original 44 exact checks with b≥2 (p=3,5,7,11) are retained as an independent replay. It agrees with the known extreme counts and the full reciprocal duality: swap j with p−1−j and reverse s around a+b−1. Its dimension is (p+1)(p^b−1)/(p−1)+(a−b)p^b, the count of nonidentity cyclic marks, by grouping elements by order and dividing by φ at each positive depth. None of these consistency checks by itself proves the middle factors.
 
 Examples, listing multiplicities from exponent zero upwards:
 ```
@@ -15,7 +15,27 @@ Examples, listing multiplicities from exponent zero upwards:
 (p,a,b,j)=(5,3,2,1):  2,10,25,20,4
 (p,a,b,j)=(5,2,2,2):  3,15,15,3
 ```
-In particular increasing a with b fixed inserts one middle block of multiplicity p^b, rather than growing either edge band. A route to a proof is to use the natural map between order-mark charts at levels a and a−1, but the Smith comparison must retain the common generator and the integral p-shift. A dimension argument or the tame Newton filtration alone cannot supply this.
+In particular increasing a with b fixed inserts one middle block of multiplicity p^b, rather than growing either edge band. The quotient calculation below retains the common generator and the integral p-shift.
+
+## Proof
+
+**Quotient truncation.** Modulo p^h any row indexed by a character of order >p^h vanishes because its weight is p^(d−1) at order p^d. The surviving rows are the characters of B/p^hB. An element generator projects either to zero or to a generator of a quotient cyclic mark, and switching to the marked generator multiplies that column by a Teichmüller unit. Every quotient mark occurs, by lifting its generator. Clear the repeated columns and zero rows. This proves that Smith multiplicities at exponents <h agree with those of the quotient angular matrix.
+
+**Balanced case.** Write B=(Z/p^b)^2 and N_b=(p+1)Σ_(i=0)^(b−1)p^i. The elementary case b=1 follows from the mod-p angular rank j+1 and reciprocal duality. At higher b, truncation at b−1 determines all exponents ≤b−2. [Reciprocal duality](https://github.com/eliottcassidy2000/math/blob/877ea21d7eda40e68b046ec22bf1e75362fef343/research/scalar-angular-incidence-reciprocal-smith-duality.md) at the inverse weight determines the exponents ≥b+1. Only the two adjacent exponents b−1,b are unassigned. As their combined dimension is known, it remains to compute the determinant valuation.
+
+Use the alternating pairing on the two cyclic coordinates; it differs from the original evaluation by an invertible dual coordinate change. The marks of order p^d are the projective line P_d over Z/p^d, with generators normalized to (1,u) or to (u,1) where p divides u. The reductions P_d→P_(d−1) for d≥2 have fibers of size p. Over Q_p put W_1=Q_p^(P_1), and let W_t (t≥2) consist of functions on P_t with sum zero on each fiber. Fiber averaging decomposes Q_p^(P_d) into the pullbacks of W_t for t≤d. Use this same rational basis for domain and range, so determinant valuation is unchanged. No claim about an integral Smith basis is made.
+
+For a row of order p^d and a column of order p^e put t=d+e−b. If t≤0 the pairing is trivial and the block is zero. Otherwise the block is p^(d−1) times the pullback of F_t on P_t in both indices, where F_t evaluates η at det(u,v)/p^(t−1) modulo p if the division is integral, and is zero otherwise, also taking η(0)=0. For t≥2, a nonzero entry requires a shared parent on P_(t−1). Within each parent fiber the resulting p×p matrix is the circulant η(v−u), up to changing its sign convention by the unit η(−1) in the other chart. The fiber row and column sums vanish. Hence F_t kills all lower waves, and summing in the column fibers kills waves above t. It acts on the copies of W_t by anti-diagonal blocks with d+e=b+t. There are b−t+1 such blocks; their scalar is p^(d−1)·p^(e−t)=p^(b−1), the second factor being the column-fiber cardinality. At t=1 the same statement uses all of W_1, with no lower waves.
+
+On each parent fiber the p−1 nonzero circulant eigenvalues are the Gauss sums Σ_x η(x)ζ_p^(kx), k≠0. For k=1, expansion in π=ζ_p−1 has its first nonzero coefficient mod p at degree p−1−j: sum x^j binom(x,l) over F_p, and use the sum of powers. Lower coefficients divisible by p cannot interfere because v_π(p)=p−1. The other k change the Gauss sum by units, so each parent fiber contributes p−1−j to the determinant valuation in p-units. There are (p+1)p^(t−2) such fibers at t≥2. The elementary F_1 has determinant valuation p−j. In total the valuation is
+```
+(b−1)N_b + b(p−j) + (p−1−j)(p+1) Σ_(i=0)^(b−2)(b−1−i)p^i .
+```
+This equals the weighted sum of the proposed balanced profile. For instance, after subtracting (b−1)N_b from that weighted sum, it is Σ_(i=0)^(b−1)p^i[(p−2j−1)(b−i)+(j+1)]; taking the difference between adjacent b yields the same recurrence and the base is p−j. The two unknown multiplicities are at adjacent exponents, so their combined dimension and weighted sum fix both.
+
+**Unequal depths.** From (a−1,b) to (a,b), a>b, truncation at a−1 preserves all s≤a−2. Truncation at b at the reciprocal weight fixes the same low exponents on both sides, so (by reciprocal duality) all old s≥a−1 move to s+1. The only leftover exponent is a−1, and its count is p^b, because each new top-order mark has a unique generator (1,v), v in Z/p^b. Iterating from the balanced case proves all three bands.
+
+The insertion argument in fact works for C_(p^a)×D once a>log_p|D|: write n=log_p|D|. The complementary cutoff n is at least the exponent depth of D and leaves the same quotient on both sides. The new marks (1,v) contribute |D| factors at a−1. The balanced determinant argument above is specific to rank two.
 
 ## Exact finite replay
 
@@ -56,4 +76,4 @@ for(const [p0,V] of Object.entries(shapes)){
 }
 if(n!==44)throw Error(n);
 ```
-This is exact finite evidence, not a general formula proved at arbitrary depths or an arithmetic projective lift.
+The replay is an independent check of the scalar theorem; it is not an arithmetic projective lift.
