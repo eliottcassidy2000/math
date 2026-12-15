@@ -11,3 +11,19 @@ if(win(0,0,e,want-1)||!win(0,0,e,want))throw Error([A,B,e,want]);out.push(want);
 }
 return out;}
 for(const [A,B] of [[2,2],[2,3],[2,4],[2,5],[3,3],[3,4]])console.log([A,B,price(A,B)]);
+
+function universalFano(){
+ const all=127,lines=[0,1,2,3,4,5,6].flatMap(i=>[[0,1,3],[0,1,5]].map(a=>a.reduce((s,x)=>s|1<<((x+i)%7),0)));
+ function pop(x){let z=0;for(;x;x&=x-1)z++;return z;}
+ const done=s=>Boolean(s&1)||pop(s)>=4||(pop(s)===3&&!lines.includes(s));
+ const result=[];
+ for(let e=0;e<6;e++){const memo=new Map();
+  function win(u,s,f,d){if(done(s))return true;if(!d)return false;const k=[u,s,f,d].join(",");if(memo.has(k))return memo.get(k);let y=false;for(let i=0;i<7;i++){const x=1<<i;if(!(u&x)&&win(u|x,s|x,f,d-1)&&(!f||win(u|x,s,f-1,d-1))){y=true;break;}}memo.set(k,y);return y;}
+  const adaptive=Array.from({length:8},(_,x)=>x).find(x=>win(0,0,e,x))??null;
+  let fixed=Infinity;for(let u=1;u<=all;u++)if(pop(u)<fixed){let ok=true;for(let m=u;;m=(m-1)&u){if(pop(m)<=e&&!done(u^m)){ok=false;break;}if(!m)break;}if(ok)fixed=pop(u);}
+  result.push([adaptive,Number.isFinite(fixed)?fixed:null]);
+ }
+ if(JSON.stringify(result)!=="[[1,1],[4,4],[5,6],[6,7],[null,null],[null,null]]")throw Error("Fano");
+ console.log({universalFano:result});
+}
+universalFano();
