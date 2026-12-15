@@ -32,3 +32,22 @@ For the selected indices j_1<⋯<j_m, the r-th signed difference of the primes e
 ## Consequence for local run rules
 
 Choose m=d+w+1. In every interval of the stated size there is then a run of w consecutive depth-d half-gap values, all **positive, pairwise separated, above H, and divisible by Q**, in an O_m(Q+H)-span packet. Taking Q even also gives a normalized parity run, and putting any fixed collection of odd divisors into Q gives simultaneous divisibility. The construction is in a bounded-to-polyloglog local gap window, not under a claim of a global Cramér bound. It neither controls depths growing with X (m is fixed) nor touches the prime-2 anchored wall.
+
+## Pre-sieving the holes improves the joint parameter range
+
+The restriction above can be enlarged to
+```
+Q+H ≤ c log log X / log log log log X.
+```
+All other conclusions, including the span O_m(Q+H), stay unchanged. The saving is in the CRT construction: do not assign a separate large prime to positions already covered by ordinary small divisors.
+
+Write S=Q+H, B=product_j b_j, and z=floor(S^(1/8)), with bounded S treated by the original construction. For every p≤z not dividing B, first impose u≡0 mod p. These choices are compatible with u≡0 mod 2Q. This never excludes a bank form, and it immediately eliminates every non-bank t with such a small divisor. The remaining positions in an interval of length O_m(S) number
+```
+O_m(S log log(3S) / log(3S)).
+```
+
+Here is an elementary Selberg upper bound for that count. Let D be the squarefree d≤z coprime to B (so every prime factor is among the chosen primes), and set G0=sum_(d in D) 1/φ(d). Use a divisor-weight majorant (sum_(d|t) λ_d)^2 where λ is supported on D and λ_1=1. Its total is bounded by length/G0 + O(z^4). For completeness put y_r=μ(r)/(φ(r)G0) on D and choose λ_d/d=sum_(r∈D,d|r) μ(r/d)y_r. Möbius inversion gives sum_(d∈D,r|d) λ_d/d=y_r and λ_1=1. The identity gcd(d,e)=sum_(r|d,e)φ(r) diagonalizes the main quadratic sum sum_(d,e)λ_d λ_e/[d,e] into sum_r φ(r)y_r²=1/G0. Also |λ_d|≤d/φ(d)≤d: after extracting d, the remaining squarefree sum of reciprocal φ is bounded by G0. The counting remainder is at most (sum |λ_d|)²=O(z^4).
+
+The unrestricted sum of μ²(d)/φ(d) through z is ≫log z, since squarefree integers have positive density and φ(d)≤d. Splitting a squarefree d into its B-part and its part coprime to B bounds that unrestricted sum from above by G0 times B/φ(B). The standard Mertens bound gives B/φ(B)≪log log(3B)=O_m(log log(3S)), since B is a product of a fixed number of O_m(S) offsets. One way to see that bound is to split the Euler product for B/φ(B) at log B; the larger primes contribute a bounded factor because B has at most log B / log log B of them. Substituting z proves the count, since z^4≤S^(1/2).
+
+Only now assign separate primes of size O_m(S²) to the surviving non-bank positions. The small primes cost O(z log z) in the log of the CRT modulus; the larger primes cost O_m(S log log(3S)). Include 2Q by least common multiple. Exactly the same admissibility check and Maynard interval comparison now apply as soon as S log log(3S) is a sufficiently small multiple of log log X. The displayed enlarged range ensures that, because for S near its upper limit log log(3S) is of order log log log log X. This refines the parameter range, not the 7/12+ε exponent or the fixed depth requirement.
