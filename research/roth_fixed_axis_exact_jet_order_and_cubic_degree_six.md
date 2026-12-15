@@ -41,7 +41,7 @@ b=4: 823
 ```
 Thus adjoining any allowed target to those twelve columns gives nonzero determinant mod 1009 and hence over Q. This last rank argument is why rational coefficients with denominators divisible by 1009 cannot evade the lower bound. The same nonzero determinants define an open coefficient condition giving the result for irreducible rational cubics in that set. This is sharp for the two-jet bank; it does not compare polynomial supports when a third jet is allowed.
 
-For the cubic branch with coprime U,V, the extra blocker can be the single 14-column determinant itself: Cramer's rule produces the constant equal to that determinant. More generally for the two-jet bank when both U,V have degree n=3d−2 and are coprime, the 2n-column determinant R has the explicit estimate
+For this cubic, the 14-column determinant is exactly 10,535,418,148,352 = 2^9·23^6·139 (fraction-free elimination). Cramer's rule produces a constant of that size, so there is no additional excluded prime above 139 in this construction; in any selector already requiring p>139, this specific blocker needs no extra budget. More generally for the two-jet bank when both U,V have degree n=3d−2 and are coprime, the 2n-column determinant R has the explicit estimate
 ```
 log |R| ≤ 2n [3 log ||f||₁ + log(2d²(4d−1))].
 ```
