@@ -2,17 +2,19 @@
 
 In the [full triple closure](https://github.com/eliottcassidy2000/math/blob/9da898f637e9c48c726105b7de2331c3130c596f/research/gilbreath-span-498-full-triple-closure.md), freeze all blocker coordinates except the three changed by a bridge. A *site certificate* is a subset of sites that contains at least two uncovered sites at each of the six proper mixtures of the two endpoint assignments. Such a certificate rules out splitting that particular bridge into smaller moves using just its endpoint residues. This is the marked version of [joint switch legality](https://github.com/eliottcassidy2000/abstract-structures/blob/main/concepts/joint-switch-legality/README.md), not a prime occurrence test.
 
-Every crossing changes blockers A=47, B=97, C=113 and ends at hole half-offset 151. All **154** crossings have a **unique minimum certificate of five sites**. Four sites are shared by every certificate: **10, 79, 151, 220**. The fifth depends on the source hole h:
+Every crossing changes blockers A=47, B=97, C=113 and ends at hole half-offset 151. All **154** crossings have a **unique minimum certificate of five sites**. Three sites are shared by every certificate: **79, 151, 220**. For the 64 crossings whose source hole is 79, append 10 and the unique site x handed from C to B. For the other 90 append 123 and the source hole x.
 
-| Source hole h | Bridges | Fifth site | Site 79 ownership old → new |
-| ---: | ---: | ---: | --- |
-| 79 | 64 | 123 | none → A |
-| 43 | 26 | 43 | C → A |
-| 58 | 26 | 58 | C → A |
-| 154 | 12 | 154 | C → A |
-| 175 | 26 | 175 | C → A |
+| Common sites plus | Bridges | Source hole |
+| --- | ---: | ---: |
+| 10, 43 | 26 | 79 |
+| 10, 154 | 12 | 79 |
+| 10, 175 | 26 | 79 |
+| 123, 43 | 26 | 43 |
+| 123, 58 | 26 | 58 |
+| 123, 154 | 12 | 154 |
+| 123, 175 | 26 | 175 |
 
-The source-to-target owner marks at 10,151,220 are A→C, A→none, B→A. For h=79, site 123 is B→C, and an additional site (outside the minimum certificate) is C→B. This gives the directed triangle A→C→B→A. For the other 90 bridges, the remaining minimum site is the source hole h, with none→B. The unique-to-unique handoff graph in those 90 bridges is **not strongly connected**: A and C form a two-cycle, while B passes sites to both and has no incoming handoff edge. Counting holes, not just cycles, is what certifies those bridges.
+The source-to-target owner marks at 10,151,220 are A→C, A→none, B→A. For h=79, site 123 is B→C outside the minimum certificate, and x is C→B inside it. This gives the directed triangle A→C→B→A. For the other 90 bridges, site 123 is B→C and the source hole h has none→B. The unique-to-unique handoff graph in those 90 bridges is **not strongly connected**: A and C form a two-cycle, while B passes sites to both and has no incoming handoff edge. Counting holes, not just cycles, is what certifies those bridges.
 
 ## Why five is exact
 
@@ -36,8 +38,11 @@ for(let i=0;i<states.length;i++)for(const [t,w] of rows[i][3]){
   mid.push(holes(c));
  }
  const mark=new Set(mid.filter(z=>z.length===2).flat());
- if(sk(mark)!==sk([10,79,151,220,h===79?123:h])
-    ||mid.some(z=>z.filter(x=>mark.has(x)).length<2))throw Error("certificate");
+ const f=h===79?10:123;
+ const x=[...mark].find(z=>![79,151,220,f].includes(z));
+ if(sk(mark)!==sk([79,151,220,f,x]) || ![43,58,154,175].includes(x)
+    ||(h!==79&&x!==h)||(h===79&&!(x%113===a[J[2]]&&x%97===b[J[1]]))
+    ||mid.some(z=>z.filter(y=>mark.has(y)).length<2))throw Error("certificate");
  const shape=mid.map(z=>z.length).join(",");
  if(shape!==(h===79?"2,3,3,2,2,2":"3,2,3,2,2,2"))throw Error("shape");
  // Independently read uniquely transferred owners, excluding any frozen cover.
