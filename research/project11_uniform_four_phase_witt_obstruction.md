@@ -50,6 +50,8 @@ The restriction on the relative residue degree is necessary, not just a proof ar
 
 The nilpotent operator \(\delta\) on \(K'\) has one Jordan block of length \(p^2\): it has one-dimensional fixed space and \(\delta^{p^2}=0\). The embedded \(K=\ker\delta^p\) is contained in \(\mathrm{im}\,\delta^3\). The same consistency test therefore passes for every pair of old forcing terms: solve the eliminated equation for \(v\), then solve the first equation for \(u\). This realizes the original four named residues over the extended ring. It need not make all \(p-1\) marks collinear, and it says nothing about the next Witt digit.
 
+**Exact period cost.** Let \(N=p(p-1)\) be the original residue period. Keeping the lifted marked point fixed by \(\sigma^N\) would descend it to the original unramified ring (check its two Witt components), where the quartet obstruction holds. In the minimal repairing field the lifted marked point therefore has period exactly \(pN\): it divides \(pN\), is a multiple of the residue period \(N\), and cannot be \(N\). Thus the named quartet can survive the field change, but the exact lift period cannot be kept.
+
 The [split-Fano overlap](https://github.com/eliottcassidy2000/absolute-shtuka/blob/324d81dea55e64cb3966f6532ebd35d16783cac3/notes/project11-degree-seven-split-fano-exact-overlap.md) prompted this check. There the threshold comes from splitting a semisimple product kernel; here it comes from enlarging the image of a nilpotent difference. In both tests the residue data on the original marked phases stay fixed, but an overlap impossible over the original field appears after a particular base extension.
 
 ## Archive moves that changed the test
