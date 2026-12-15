@@ -33,3 +33,34 @@ q≥2 : 1, 7, 112, 21, 189, 42, 7
 For the dual rank-four counts, enumerate the same deficits at residue 7−r but change the cutoff instead: for r>0 retain only vectors u_i≤q+1, then send u to q+1−u. Thus an equal bank is always within one copy per phase of an exact optimum, even though the optimum need not be unique or nearly equal coordinate-by-coordinate. The incidence argument supplies the optimal distances independent of the census.
 
 Compare [mixed-prime robust replication](https://github.com/eliottcassidy2000/abstract-structures/commit/a0e587c01e665af490088d7a03a25effe4100ddf), which controls leading cost; this calculation keeps the whole residue-class correction and the simultaneous rank-dual constraint.
+
+## Joint optimum census
+
+Enforcing the lightest-line threshold as well as the heaviest gives labeled counts by residue 0 through 6:
+
+```
+D4 alone, q=0: 1,7,28, 84,21,105,7
+D4 alone, q≥1: 1,7,42,189,21,112,7
+Both,     q=0: 1,7,28, 21,21, 21,7
+Both,     q≥1: 1,7,28, 21,21, 28,7
+```
+For the combined count simply keep each rank-three candidate if its lightest line equals the rank-four optimum. In particular for r=3 the unique shape is adding copies along a progression, and for r=4 adding copies on its complement (21 named choices in each case). The finite check is reproducible from seven small nonnegative deficits; for example this JavaScript generates and filters the rank-three candidates and produces the two tables above:
+
+```js
+const L = a => Array.from({length:7},(_,j)=>a.map(i=>(i+j)%7));
+const A=L([0,1,3]), B=L([0,2,3]), H=[0,1,2,2,3,3,3];
+const mass = (x,line)=>line.reduce((s,i)=>s+x[i],0);
+function* comps(n,k){
+  if(k===1){yield [n];return;}
+  for(let j=0;j<=n;j++)for(const x of comps(n-j,k-1))yield [j,...x];
+}
+const P=H.map((h,r)=>[...comps(7*h-3*r,7)].map(D=>
+  H.map((_,i)=>(3*h-r-A.reduce((s,line,j)=>s+(line.includes(i)?D[j]:0),0))/2)
+).filter(x=>x.every(Number.isInteger)&&B.every(line=>mass(x,line)<=h)));
+for(const q of [0,1,2]){
+  console.log('rank3',P.map(xs=>xs.filter(x=>Math.min(...x)>=-q).length));
+  console.log('rank4',H.map((_,r)=>r?P[7-r].filter(x=>Math.max(...x)<=q+1).length:1));
+  console.log('joint',P.map((xs,r)=>r?xs.filter(x=>Math.min(...x)>=-q &&
+    Math.min(...A.concat(B).map(line=>mass(x,line)))===3-H[7-r]).length:1));
+}
+```
