@@ -22,3 +22,9 @@ The count is the coefficient of the report in (1+x_1+x_2+x_3)^12 in the group al
     count(y) = (4^12 + 2^12[(−1)^y1+(−1)^y2+(−1)^y3+ (−1)^|y|]) / 8
 
 Thus even Hamming weights m=0,2 have bracket 4,0, and odd m=1,3 have bracket 0,−4. The normalized bank can realize every report, but a uniformly sampled assignment word retains a small even-length bias. This probability model is about labelled zero moves, not about random geometric fibers.
+
+## Exact compression if the number of moves is known
+
+For an arbitrary number n of free slots the character of weight three contributes (-2)^n, rather than 2^n. For y of Hamming weight m, the general oriented numerator is 4^n + 2^n(3−2m + (−1)^(m+n)), divided by 8. This was checked against the eight-state XOR recurrence for every depth through 24. The complementary quotient is exactly uniform for every n>=1: each individual four-symbol slot maps bijectively onto that quotient. This remains true if even *one* slot is independently uniform and all others have any independent joint law.
+
+If exactly k slots move, an individual moved slot is uniform on the three nonzero relative classes. The zero class then has conditional probability (1+3(−1/3)^k)/4; each other class has (1−(−1/3)^k)/4. The parity of k is the missing oriented bit: complementary y words have opposite Hamming parity, and sum_i y_i≡k mod 2. Thus a Ferrers diagram that already counts its moves needs only two additional relative bits for **all** three oriented endpoint pairings. If move parity is not known, the orientation bit can be necessary.
