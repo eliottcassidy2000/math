@@ -7,7 +7,7 @@ Extend the [mod-12 two-gap experiment](https://github.com/eliottcassidy2000/math
 d       2  4   6  8  10 12 14 16 18 20
 passes 27  6  16  3   7  3  2  2  2  2
 ```
-Of those passing words only one evades divisibility by 3, 5 and 7 at all moved labels: the adjacent right transfer (j,d)=(1,6). Its only moved prime label would be 191913037=199·964387. Thus **none of the tested** even fixed-span two-gap repairs is induced by another actual-prime word with the same untouched labels. In particular a few small-prime tests do survive relaxing the residue freeze, but mod five at k−2 by itself no longer suffices.
+Of those passing words only one evades divisibility by 3, 5 and 7 at all moved labels: the adjacent right transfer (j,d)=(1,6). Its only moved prime label would be 191913037=457·463·907. Thus **none of the tested** even fixed-span two-gap repairs is induced by another actual-prime word with the same untouched labels. In particular a few small-prime tests do survive relaxing the residue freeze, but mod five at k−2 by itself no longer suffices.
 
 For j<0, the labels at k+j through k−1 are shifted by −d. For j>0, those at k through k+j−1 shift by +d. A compensator farther left within the plate cannot change the depth-235 cone ending at k. Its old toll is 252, so the signed rising branch alone excludes d≥10 there (height at least six). **The enumeration below does not extend left of j=−234 for transfers d=2,4,6,8**, since the cone at k can still pass there. Consequently the preceding none-actual assertion is restricted to the tested j-range; a distant left compensator at small d is not classified here. The old mod-12 theorem did not have that issue because its minimum d was 12.
 
@@ -60,13 +60,13 @@ for(let j=-234;j<=180;j++)if(j){
   counts[d]=(counts[d]??0)+1;
   const moved=(j<0?P.slice(k+j,k):P.slice(k,k+j)).map(p=>p+(j<0?-d:d));
   if(!moved.some(p=>[3,5,7].some(l=>p%l===0))){
-   const p=moved.find(p=>mark[p-L]);survivors.push([j,d,p,p/199]);
+   const p=moved.find(p=>mark[p-L]);survivors.push([j,d,p,p/457]);
   }
  }
 }
 const want={"2":27,"4":6,"6":16,"8":3,"10":7,"12":3,"14":2,"16":2,"18":2,"20":2};
 if(trials!==3386||JSON.stringify(counts)!==JSON.stringify(want)||
- JSON.stringify(survivors)!=="[[1,6,191913037,964387]]")throw Error({trials,counts,survivors});
+ JSON.stringify(survivors)!=="[[1,6,191913037,419941]]")throw Error({trials,counts,survivors});
 console.log({trials,counts,survivors});
 
 ```
