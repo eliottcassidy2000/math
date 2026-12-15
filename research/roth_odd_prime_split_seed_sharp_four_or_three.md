@@ -50,3 +50,36 @@ for(const p of [3,5,7,11,13,17,19,23,29,31,37,41,43]){
 }
 console.log(checks);
 ```
+
+## The p=43 target itself only needs two entries per doubled class
+
+The [independent three-/four-entry argument](https://github.com/eliottcassidy2000/math/blob/bbb660714deb3303899e12d92febc96363811608/research/roth_odd_prime_missing_residue_repair_three_or_four_entries_20261215.md) agrees on the uniform cutoff. For the named p=43 target with missing classes 0 and 10 and tripled class 27, the sharper two-entry condition already works if we choose the doubled classes. Start with just the one required offset h_s per occupied class. Project the next normalized residual onto the missing Vandermonde coordinates; the result is (16,16). For the classes 1 and 3, the required first sums are 34 and 16. In the missing coordinates the derivative at an occupied s has entries 1/s and 1/(s−10): differentiate 1−(s−r)^(p−1) at s≠r. Solving the two-by-two system gives changes in half the square sums of 29 and 4. The two square-test discriminants are 25 and 14, with square roots 5 and 10 modulo 43. Choose offsets (41,36) in class 1 and (13,3) in class 3. They have distinct entries and the required sums and square sums. Exact integer representative sums can be restored with multiples of 43, and the confluent unit lift then applies.
+
+At this target, the replay finds 193 of the 820 choices of two doubled classes passing both two-slot tests. It counts possible *split supports* for this fixed occupancy vector, not distinct global solutions.
+
+```js
+const p=43n, m=p**4n, mod=(a,q=p)=>(a%q+q)%q;
+function pow(a,n,q){let r=1n; a=mod(a,q);while(n){if(n&1n)r=r*a%q;a=a*a%q;n>>=1n;}return r;}
+const inv=a=>pow(a,p-2n,p), occ=Array.from({length:43},(_,i)=>BigInt(i)).filter(s=>s!==0n&&s!==10n);
+const k=s=>s===27n?3n:1n;const coeff=[], target=[]; 
+for(let j=1n;j<=p;j++){const t=j<p-1n?0n:j===p-1n?-p:p-2n*p*p;target.push(t);let base=0n;for(const s of occ)base+=p*k(s)*pow(s,j,m);const d=j===p?p*p:p;const w=mod(t-base,m);if(w%d)throw Error('first target not integral');coeff.push(w/d%p);}
+function dual(v,r){
+ let y=v[0]-v[42];for(let j=1n;j<p;j++)y-=pow(r,p-j,p)*v[Number(j-1n)]*inv(j);return mod(y);
+}
+const hs=occ.map(s=>dual(coeff,s));if(dual(coeff,0n)||dual(coeff,10n))throw Error('bad seed');
+const resid=[];
+for(let j=1n;j<=p;j++){
+ let base=0n;occ.forEach((s,i)=>{base+=(p*k(s)-1n)*pow(s,j,m)+pow(s+p*hs[i],j,m);});
+ const d=j===p?p**3n:p*p;const w=mod(target[Number(j-1n)]-base,m);if(w%d)throw Error('second target not integral');resid.push(w/d%p);
+}
+const R0=dual(resid,0n),R1=dual(resid,10n);
+let count=0;const picks=[];
+for(let i=0;i<occ.length;i++)for(let j=i+1;j<occ.length;j++){
+ const a=occ[i],b=occ[j], x=inv(a),y=inv(b),z=inv(a-10n),w=inv(b-10n);
+ const det=inv(x*w-y*z),da=mod((R0*w-R1*y)*det),db=mod((x*R1-z*R0)*det); // delta Q / 2
+ const D1=mod(hs[i]*hs[i]+4n*da),D2=mod(hs[j]*hs[j]+4n*db);
+ if(pow(D1,21n,p)!==1n||pow(D2,21n,p)!==1n)continue;
+ if(picks.length<5)picks.push([a,b,hs[i],hs[j],da,db,D1,D2].map(Number));count++;
+}
+console.log({count,picks,R0:Number(R0),R1:Number(R1)});
+```
