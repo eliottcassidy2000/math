@@ -2,7 +2,7 @@
 
 For an odd prime q, suppose a packet of consecutive primes greater than q has nonzero constant residue for the first-fold absolute **half-gap** differences. Suppose also that the strict signs are a prefix of a mixed q-periodic word. Then its length (input primes) is at most
 ```
-q² − q^(3/2)/sqrt(3) + O(q^(5/4)).
+q² − q^(3/2)/sqrt(3) + O(q).
 ```
 The implied constant is absolute. This improves the earlier coefficient 1/4 in the [phase-turn bound](https://github.com/eliottcassidy2000/math/blob/6ed2c81f7364de9b8feb41f52bd8106b99be0246/research/gilbreath-mixed-periodic-sign-phase-turn-bound.md) under the same periodicity hypothesis. It is not a bound for unrestricted Gilbreath runs.
 
@@ -47,6 +47,8 @@ q−5 ≤ T₀(n),                                      if s>n;
 q−5 ≤ min(T₀(n),T₁(n,s)) + (3n²+5n)/(2s),          if 1≤s≤n.
 ```
 
-For 1≤s≤sqrt(n), T₁(n,s)≤(9/8)n²+O(n^(3/2)), while the straight bound is at most (3/2)n²+O(n). Their sum starts at (21/8)n², strictly below 3n². For s>sqrt(n), use T₀ and the straight contribution O(n^(3/2)); if s>n that contribution is zero. Uniformly q−5≤3n²+O(n^(3/2)), hence n≥sqrt(q/3)−O(q^(1/4)). Substitution in the bound for t proves the result. With a fixed slope s admitting straight runs, the elementary parity sieve further gives q−5≤(9/8+3/(2s))n²+O_s(n), a stronger leading coefficient in that subfamily.
+For 1≤s≤n/16, T₁(n,s)≤(9/8)(9/8)²n²+O(n), while the straight bound is at most (3/2)n²+O(n). The combined coefficient 729/512+3/2 is strictly below 3. For s>n/16, use T₀ and the straight contribution O(n); if s>n it is zero. Uniformly q−5≤3n²+O(n), hence n≥sqrt(q/3)−O(1). Substitution in the bound for t proves the result. With a fixed slope s admitting straight runs, the elementary parity sieve further gives q−5≤(9/8+3/(2s))n²+O_s(n), a stronger leading coefficient in that subfamily.
 
 This uses the [marked lattice](https://github.com/eliottcassidy2000/abstract-structures/blob/main/concepts/marked-integral-lattice/README.md) distinction: the zero-time window bounds the actual integer increments first; only then can one quotient their directions without losing the bound. Congruence of unsigned cells alone would not give the entry-length constraint. The genuine-prime implication uses only nonvanishing of the normalized prime residues, not any assumption of independent signs.
+
+The concurrent [square-sieve proof](https://github.com/eliottcassidy2000/math/blob/b45e19d4d3587cbaeac501eff0cac04d48dcbd5e/research/gilbreath-periodic-phase-projective-turn-bound.md) gets the same uniform leading term and O(q) error by using two small divisors in a bounding square. The [primitive hexagon estimate](https://github.com/eliottcassidy2000/math/blob/7b2682a1b06afb52f0fa875472277e6e58ea10b9/research/ramanujan_gilbreath_periodic_fixed_drift_primitive_hexagon.md) sharpens the fixed-drift coefficient further. I replayed the explicit inequalities on all 34,942,920 mixed template/seed pairs at q=3,5,7,11,13,17; the exact input maxima were 7,18,35,82,112,187. See also the [sparse-defect Kloosterman bound](https://github.com/eliottcassidy2000/math/blob/4c889a1de899747e2604ef4f47b2bc7234a10dcd/research/gilbreath_one_defect_periodic_kloosterman_and_exact_zero_gaps_20261215.md), which uses long constant stretches instead and obtains a subquadratic packet bound.
