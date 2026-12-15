@@ -1,0 +1,7 @@
+# Raw modulus for r independent rank bits
+
+Extend the [five-gap rectangle law](https://github.com/eliottcassidy2000/math/blob/ce594f1ba77f5ffb6325f04c7d64be4ddf5eeb3d/research/gilbreath-five-gap-least-modulus-sharp-logarithmic-size-law.md). For fixed r independent binary registers with known base values and positive steps at most H, the worst least raw modulus distinguishing all 2^r states is (r+o(1))log H. It is the same if one requires a single linear checksum. This is an abstract register for r>2, not an arithmetic chamber-realization claim.
+
+For the upper bound choose the first prime at least 2^r dividing none of the steps. Their product is at most H^r; the prime number theorem for log prime mass gives the bound. By independent invertibility assign the step contributions the binary weights 1,2,...,2^(r-1), so the possible checksum values are distinct.
+
+For the lower bound place the largest powers <=B of every prime <=sqrt(B) in every step (common log cost o(B)). Balance the primes in (sqrt(B),B] into r piles by log weight; each step then has logarithm B/r+o(B). Every modulus <=B has at most one large prime, to the first power. It divides the corresponding step, so flipping that register defeats even nonlinear processing of the complete vector of residues. Use B=r(1-epsilon)log H then send epsilon down to zero. In contrast, the known rank bits take exactly r bits throughout; the cost here is in the numerical modulus.
