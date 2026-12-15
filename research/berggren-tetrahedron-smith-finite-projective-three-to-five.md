@@ -8,7 +8,7 @@ Let P=(a,b,c)=(m²−n²,2mn,m²+n²), with m>n>0 coprime and opposite parity. W
     [ a+d     b   2a ]
     [ a+d    2b   2a ].
 
-Subtract row two from row three to get determinant ab(d−a). Consequently the tetrahedron's Euclidean volume is 4ab(a+b−c)/3; it never vanishes on a positive primitive triple. Its exact half-edge Smith factors are
+Subtract row two from row three to get determinant ab(a−d). Consequently the tetrahedron's Euclidean volume is 4ab(a+b−c)/3; it never vanishes on a positive primitive triple. Its exact half-edge Smith factors are
 
     1, a+b−c = 2n(m−n), ab.
 
