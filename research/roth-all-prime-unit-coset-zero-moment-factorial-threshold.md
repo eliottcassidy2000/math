@@ -27,11 +27,14 @@ p^(m+floor((k−i)/(p−1))).
 The choice is possible since B_i(i)=1 and smaller inputs do not affect this row. This guarantees that every A_j sum matches mod p^m. Pad with zeros, then lift by moving the marked entries. To verify that the seed fits at the *smallest* allowed N, one can use either upper bound
 ```
 sum_(i=1)^k p^(m+floor((k−i)/(p−1)))
-  ≤ p^m (p^k−1)/(p−1),
-  ≤ k p^(m+floor((k−1)/(p−1)))  [separate bound on the same sum].
+  ≤ min(p^m (p^k−1)/(p−1), k p^(m+floor((k−1)/(p−1)))).
 ```
 Use the first bound if r≥2 (m≤k), or if v_p(k!)≥m. For p=2,r=1 the only nontrivial exception is k=3, handled in the cited theorem. For odd p,r=1 and k≥2p the valuation is at least m: for m=2 use floor(k/p)≥2; for m≥3, k>p^(m−1) implies floor(k/p)≥p^(m−2)≥m. At k=p use v_p(k!)=m=1. For 2≤k<p, the second bound is kp≤p^k. In the remaining range p<k<2p, m=2 and v_p(k!)=1. For p≥5, the second bound is at most kp^4≤p^(k+1). For p=3 the two direct checks are k=4 (bound 4·3³≤3⁵) and k=5 (5·3⁴≤3⁶). This covers all cases.
 
 **Concrete ternary example.** For p=3,r=1,a=1,k=4, the least N is 243. A seed at z=0,1,2,3,4 with multiplicities (212,4,12,7,8) matches the required binomial sums for i=1,2,3,4 modulo (27,27,9,9). Move one of each of z=1,2,3,4 by 9u_i. At the same prime the fourth-order minimal count grows by 3⁴ per additional unit of fixed depth, with no change to the moving chart.
+
+## Sharp finite-precision fallback when the count is too small
+
+If u=v_p(N)<rk+v_p(k!), the greatest common precision at which the first k nonconstant moments can all vanish modulo p^L is **L=u**, not some intermediate gain from optimizing the seed. Indeed G(X)=∏_(i=0)^(k−1)(X−a−i p^r) has integral coefficients and a unit constant term. On the prescribed coset each G(x) is divisible by p^(rk+v_p(k!)). If all power sums through k vanished mod p^(u+1), summing G across the tape would leave N G(0) modulo that precision, which is nonzero. The constant tape x=a attains u. Thus the increase at an admissible count is from the count valuation directly to arbitrarily high common precision. The [independent all-prime construction with fixed deeper tape](https://github.com/eliottcassidy2000/math/blob/ae92035ec90acc4e0915ea6a03885c1d0a221c97/research/ramanujan_roth_all_prime_shallow_moment_counts_fixed_deeper_tape_20261215.md) describes the more general nonzero target.
 
 The [one-mark-per-residue Frobenius moment](https://github.com/eliottcassidy2000/abstract-structures/blob/4a0400ca252de970d305e5c00a20697b986c1c08/abstract-concepts/frobenius-moment-normalization-one-mark-per-residue.md) is a different chart with a different admissible input carrier. The [descending precision atlas](https://github.com/eliottcassidy2000/abstract-structures/commit/c6ac23d6fade19e1135dad09d384794c5abb2daa) and [mixed-precision translation](https://github.com/eliottcassidy2000/translations/blob/9c4e9c73211b85a1acdc8a00aaa31c17f53b47d5/absolute-shtuka/heraclitus_split_budget_to_hermite_puncture_20261215.md) explain why the bounds here charge a triangular bank rather than the highest precision in every row.
