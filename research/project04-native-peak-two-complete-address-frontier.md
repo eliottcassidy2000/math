@@ -1,0 +1,31 @@
+# Complete native peak-two Newton address frontier, including even distances
+
+The [five small even inventories](https://github.com/eliottcassidy2000/math/blob/c5b0c0e11d6935678a900eaf213b9536d1d27f3e/research/project04-native-peak-two-even-distance-frontier.md), [odd-distance frontier](https://github.com/eliottcassidy2000/math/blob/0d5579d898e1acd7f5c40fa8ef6914582b0598e2/research/project04-native-odd-fault-peak-two-global-address-frontier.md), and [distance-three frontier](https://github.com/eliottcassidy2000/math/blob/32232493c706269b896bcf870bc6fd7d8d7ed504/research/project04-distance-three-native-peak-two-all-orders.md) now combine to give the exact address count for all h and g. The remaining case was even h≥4 at g≥6. A degree-four bank and a degree-six bank suffice to settle it.
+
+Over the original DVR, let g≥1 be the number of equally ranked named factors, each of native rank d, h≥1 the target distance for whole-read lies and erasures, and peak rank at most 2d. A read is a singleton or a paired native histogram, as in the preceding proofs, and distinct read addresses may use the same pair. Then:
+
+- h=1: exactly g addresses.
+- h=2: exactly g+1 addresses.
+- h≥3, g≤5: respectively h, ceil(3h/2), ceil(9h/5), ceil(11h/5), and ceil(5h/2)+[h mod 4 is 2 or 3].
+- g≥6 and h≥4: exactly ceil(hg/2).
+- h=3, g≥6: exactly ceil(3g/2), except g=6,8 require one more.
+
+All minima can attain total rank hgd. Address lower bounds allow spending more total rank at peak two. The first two bullets below are included so the table has no clean-read or single-erasure exception left implicit.
+
+## The two even generators
+
+For a signed factor difference x∈{−1,0,1}^g at some depth, a pair read responds if its sum is nonzero. Thus crossing the nonzero support always detects a difference. At full support one needs enough same-sign edges. We use repeated copies of entire banks: if two banks have distances a,b on the same factors, the concatenation has distance at least a+b, because the two distance bounds apply to every fixed opposite profile. Incidences and addresses add exactly.
+
+**Distance four at every g≥6.** Use the circulant graph with offsets ±1,±2. It is connected vertex-transitive of degree four, so every proper nonempty support has a cut of size at least four (the [elementary connectivity proof](https://github.com/eliottcassidy2000/math/blob/5ef17bbb6d1c32a4af1437b13440ca35387b8136/research/gilbreath-distinct-two-layer-xor-guards-all-boundaries.md) applies). At full support, every three consecutive vertices form a triangle, each edge belongs to at most two such triangles, and each demands a same-sign edge. For g≥8 this gives at least four. At g=6 the graph is K₆ minus a perfect matching. A balanced signing gives six same-sign edges in K₆, and loses at most two matching edges because three vertices of either sign cannot be partitioned into matching edges; an unbalanced signing gives at least seven before deleting at most three. At g=7 the complement is a seven-cycle, so a nonconstant signing loses at most five deleted edges and has at least nine same-sign edges before deletion. Constant sign is immediate. Thus the bank has distance four at all these sizes, rank 4gd and 2g addresses.
+
+**Distance six at every g≥6.** At g=6 use K₆ plus a perfect matching. The full support already gives six in K₆; proper supports have cut ≥6 except a singleton or its complement, where the matching supplies the sixth. For g≥7 use the circulant with offsets ±1,±2,±3. Its proper cuts have size≥6. For full support the windows of four consecutive vertices are cliques, each with at least two same-sign edges, and each graph edge occurs in at most three windows. For g≥9 this gives at least six. At g=7 the graph is K₇, and at g=8 it is K₈ minus a perfect matching; minimum full-support detections are at least nine and eight respectively. These banks have rank 6gd and 3g addresses.
+
+Now every even h≥4 is 4a+6b with nonnegative integers a,b. Concatenate the two banks. The result has peak 2d, rank hgd, and hg/2 addresses, meeting the incidence lower bound: every independently variable name must survive h address differences, and each address stores at most two native blocks.
+
+## Clean comparison and distance two
+
+At h=1, graph components of pair reads must contain either an odd cycle or a singleton read. Otherwise the component is bipartite, and alternating signs on the entire component give no detected read. An odd-cycle component has at least as many edges as vertices. A component with a singleton has at least its vertex count in total reads (at least vertices minus one edges), including an isolated singleton. Thus at least g addresses are necessary, even allowing extra rank, and one singleton per name attains g at rank gd.
+
+At h=2, g addresses at peak two would force exactly two appearances at each name and no singletons. The multigraph is a union of cycles (including a pair of parallel edges as a two-cycle). An alternating assignment on one component gives no detections on an even cycle or only one on an odd cycle. Therefore g addresses are impossible. A single path on the g names with one singleton at each endpoint has g+1 addresses and degree two after counting singleton stubs, hence total rank 2gd. A proper signed support has at least two exits when the two outside path vertices are viewed as fixed zero; full support has both singleton detections. This includes a one-vertex path with two separately faultable singleton addresses.
+
+Archive comparisons: [entirely odd Frobenius cycles and parity Smith classification](https://github.com/eliottcassidy2000/math/commit/04883dc26983dfc67e4cf16395ee978ee14f1ecb) distinguishes the cost of parity in a cycle register; [Rule 30 endpoint Hall matchings](https://github.com/eliottcassidy2000/math/commit/1d4e0c316d067c5ae4715a14c8b7aea7bc133c15) keeps named endpoints in a different certificate problem; [Alcuin contraction and conflict graphs](https://github.com/eliottcassidy2000/math/commit/4dc8d17fbb4fcbeed739df50da81895b7c1b3a92) is another case where a global obstruction cannot be read from an isolated local witness. The observer theorem concerns returned histogram words, not corruption of the arithmetic coefficients themselves or descent of an absolute shtuka.
