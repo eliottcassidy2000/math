@@ -1,0 +1,21 @@
+# Triangle-parity information in a tournament: exact cost and equality
+
+This applies the [common-prefix rank polygon](https://github.com/eliottcassidy2000/math/blob/0d1974a80a5171248cb661664098b49570e204a5/research/ulam-optimal-common-prefix-entropy-rank-polygon.md) and the [finite circuit alphabet bound](https://github.com/eliottcassidy2000/absolute-shtuka/blob/405fbd438129d1fdcb1dec2300819fe586d469e5/sources/ulam-circuit-entropy-exact-minimum-alphabet.md) to a complete triangle bank. It concerns *switching classes of labeled orientations*, not tournament isomorphism types, nor the ordinary directed-triangle count.
+
+Fix labels 0,…,n−1 and encode the orientation of edge ij, i<j, by an independent bit x_ij. Mark each triple by the XOR of its three edge bits. Flipping all edges crossing any vertex cut keeps every mark. Conversely fix vertex 0 and use such a switch to set x_0i=0 for every i; the rooted triangle marks z_ij=x_0i+x_0j+x_ij then describe the whole normalized orientation. Thus the r=binom(n−1,2) rooted marks form a basis, and all other triangle marks are z_ij+z_ik+z_jk. There are 2^r signatures each with 2^(n−1) labeled orientations. At n=4 this is eight signatures of size eight, and at n=5 it gives 64 signatures of size 16. These counts by themselves do not identify any metagraph tiling convention.
+
+For N independent uniformly oriented replicas let A_T be the N-bit reading of triangle T. For any report B, even randomized,
+    Σ_T I(A_T;B) ≤ [binom(n,3)/r] H(B) = (n/3) H(B).
+Indeed every basis of triangle marks is independent and determines all triangle marks, so its summed information is ≤H(B). Average uniformly over all bases. Permutations of vertices act transitively on triangle labels; the reference-order changes only add constants, which do not change ranks or information. Thus each triangle occurs in fraction r/binom(n,3) of all bases.
+
+## Equality and a finite obstruction
+
+Suppose n≥4. Equality holds precisely for a deterministic function of the switching signature whose fibers in the r rooted coordinates are boxes ∏_(ij)(c_ij+H), with one common additive subspace H≤F₂^N per fiber. H may differ between fibers. To prove necessity, equality in the average requires equality for every basis. The rooted basis then forces the report to be deterministic from the switching signature and every conditional fiber Cartesian. For any triple not involving 0, replacing one of its three rooted coordinates by its XOR is again a basis. Its Cartesian condition means the support of each of the three coordinates is invariant under differences from the other two. As in the circuit argument, the three supports are cosets of the same group. Triangles of K_(n−1) connect all its edges under this overlap relation, hence one common H in the entire cell. Conversely a change of binary basis sends a box c+H^r to another such box, and its uniform law has independent basis coordinates.
+
+The exact circuit alphabet argument therefore applies with rank r even though this bank is not a single circuit when n>4. At a positive integer target entropy k≤rN, saturation is possible exactly if k≥r and the odd part of r divides k. With m=floor(k/r) and θ=k/r−m, its minimum alphabet is (1−θ)2^(rm)+θ2^(r(m+1)). For n=5, r=6: at entropy 9 with N≥2, a report can retain 15 bits summed over the ten individual triangle marks, but needs 2,080 symbols, not 512. A hard 9-bit report cannot attain this.
+
+## Same readout operation in one Gilbreath row
+
+Given a binary row u_0,…,u_(L−1), keep its two endpoints and its L−1 adjacent XORs d_j. These L+1 observations form one rank-L circuit: their only relation is u_0+u_(L−1)+Σ_j d_j=0. After dividing an even Gilbreath suffix by two, the parity of each next absolute difference is exactly this XOR. The same finite information calculus therefore describes *uniform synthetic row tapes*. Real prime half-gaps have not been shown uniform, and this dictionary drops integer heights and signs; it gives no estimate for the actual next prime gap or its apex. In the divided-witness setting it likewise assumes a supplied uniform linear fiber.
+
+Replay: enumerated all labeled orientations for n=3,…,6 (33,864 orientations); all switching signature fibers had the stated sizes.
