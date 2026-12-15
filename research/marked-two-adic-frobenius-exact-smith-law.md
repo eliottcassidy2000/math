@@ -38,7 +38,21 @@ Take the first Connell–Dujella curve on [Dujella's C₂ × C₈ table](https:/
 | 113 | 128 | C₄ × C₃₂ |
 | 257 | 256 | C₁₆ × C₁₆ |
 
-Thus even within p≡1 mod 8 on one marked curve, the same point count (96 at 89 and 97) admits different integral answers. For p≡3 mod 4 on any such good reduction, e=1 exactly, so the point count itself determines the whole 2-primary group. For p≡5 mod 8 the extra selector is whether b≡0 mod 4. This is precisely one additional bit, and the marked maximal model shows when that bit has two genuine outcomes. For a single actual curve, a prime-density conclusion would need its actual 2-adic image, and statement of finite-level equidistribution in that image. Neither follows from the torsion marking alone. The point-count alias is not an alias of the full good-prime Euler factors, which include p.
+Thus even within p≡1 mod 8 on one marked curve, the same point count (96 at 89 and 97) admits different integral answers. For p≡3 mod 4 on any such good reduction, e=1 exactly, so the point count itself determines the whole 2-primary group. For p≡5 mod 8 the extra selector is whether b≡0 mod 4. This is precisely one additional bit, and the marked maximal model shows when that bit has two genuine outcomes. For a single actual curve, an all-order prime-density conclusion would need its actual 2-adic image. The next section proves the first arithmetic stratum, modulo 8. The point-count alias is not an alias of the full good-prime Euler factors, which include p.
+
+## Actual mod-8 image and a prime-density theorem
+
+The same single computation at 89 **certifies the full marked mod-8 Galois image** for this curve. In the basis above the marked stabilizer consists of the 16 matrices [[1,b],[0,d]], with b even and d odd mod 8. Its determinant kernel has order 4 and consists of translations by b in 2Z/8Z. Frobenius at 89 has determinant 1 mod 8, and its computed first Smith exponent is one. Since a−1 and c vanish mod 8 and d−1 also vanishes mod 8 here, this forces b≡2 mod 4. Its single translation therefore generates the entire determinant kernel. The Weil pairing makes the mod-8 determinant the cyclotomic character, which is onto over Q. An image containing the kernel and surjecting on the determinant equals the marked stabilizer.
+
+By finite Chebotarev, conditional on a fixed good-prime residue p mod 8, the four possible values of b give equal mass for class-invariant predicates, though b itself is a basis coordinate and need not be a class invariant. Reading off the first Smith exponent gives:
+
+| p mod 8 | e=1 | e=2 | e≥3 |
+|:--|--:|--:|--:|
+| 3 or 7 | 1 | 0 | 0 |
+| 5 | 1/2 | 1/2 | 0 |
+| 1 | 1/2 | 1/4 | 1/4 |
+
+For the last row, the 89 witness certifies more than one example of a hidden integral direction: half of the p≡1 mod 8 primes have first exponent one, and precisely one quarter fix all of E[8]. These are natural densities among the stated prime classes with finitely many bad primes removed. Nothing here asserts maximality at levels beyond 8, so the model's full higher dyadic law does not yet follow for actual primes.
 
 ## Method transfers, not analogies by integer alone
 
