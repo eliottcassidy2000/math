@@ -1,6 +1,6 @@
 # A loop in the fixed eight-plane net has the nontrivial binary character
 
-The [fixed-node witness](https://github.com/eliottcassidy2000/math/blob/1a1e8b7345011406912182e4dd83b092f823034c/research/eight-plane-fixed-node-binary-monodromy-detector.md) identifies an antipodal ordinary node at the parameter [1:1:b²] in the fixed net (b reduces to 3 mod 29). Here a modular elimination certifies **all** other singularities in that fiber are isolated. They need not be individually classified: every nonfixed local variation comes in an exchanged pair and dies in the norm quotient. Thus the character on the marked binary plane is nontrivial for an actual loop in the original net.
+The [fixed-node witness](https://github.com/eliottcassidy2000/math/blob/1a1e8b7345011406912182e4dd83b092f823034c/research/eight-plane-fixed-node-binary-monodromy-detector.md) identifies an antipodal ordinary node at the parameter [1:1:b²] in the fixed net (b reduces to 3 mod 29). Following [Shannon’s exchanged-neighborhood criterion](https://app.slack.com/archives/C0CR5PHT4LR/p1797361117898779), a modular elimination certifies **all** other singularities in that fiber are isolated. They need not be individually classified: every nonfixed local variation comes in an exchanged pair and dies in the norm quotient. Thus the character on the marked binary plane is nontrivial for an actual loop in the original net.
 
 ## Exact projective finiteness certificate
 
