@@ -1,0 +1,21 @@
+# The joint Smith law across a curve, its quadratic twist, and extension towers
+
+For the first Connell–Dujella curve, use the [already certified full marked image](https://github.com/eliottcassidy2000/math/blob/2303759be590168a9ed4aa2549ce68185e74b10b/research/connell-dujella-maximal-two-adic-image-via-three-isogenies.md). Write F for Frobenius and q for its odd determinant. The fixed-determinant law is a model on this image, and each finite-precision event below gives a natural density for primes conditional on the appropriate determinant congruence. The pair of observations is the Smith data of F−I and F+I, in the *same* frame.
+
+* If q≡1 mod 4, F+I has exponents (1,1); the other pair has the [original Smith law](https://github.com/eliottcassidy2000/math/blob/115807003af0cffeb22f5d9ca7e09ae875786d99/research/marked-two-adic-frobenius-exact-smith-law.md).
+* If q≡3 mod 4, each matrix has smaller exponent one. Their larger exponents have joint law **(v₂(U), v₂(U+q+1))**, where U is additive Haar uniform on 8 Z₂.
+* At fixed q≡3 mod 4 and finite t=v₂(q+1), if either larger exponent is below t then they are equal. Above t, the other is exactly t. In particular, two distinct exponents cannot both exceed t. At q=−1 the exponents always agree. But after averaging q in its entire 3 mod 4 coset, the larger exponents become independent geometric tails beginning at three and two respectively. In the 7 mod 8 coset, both tails begin at three.
+
+## Common integral eigenframe for the split determinant branch
+
+Write F=[[a,b],[c,d]] as before, with a≡1 and c≡0 mod 8, b even, and d=(q+bc)/a. If q≡3 mod 4, the integral matrix H=(F−I)/2 mod 2 is upper triangular with diagonal (0,1). Its characteristic polynomial has two simple roots; Hensel lifting gives an integral direct sum of the two rank-one eigenspaces (the two lifted H-eigenvalues differ by a unit). The F-eigenvalues λ on the even H-line and q/λ on the odd H-line satisfy λ≡1 mod 8: det H is divisible by four and its odd root is a unit. Thus the larger exponents are v₂(λ−1) and v₂(q+λ).
+
+For fixed b,c, the coordinate a → λ preserves Haar on 1+8 Z₂. In fact λ+q/λ = a+(q+bc)/a. On 1+8 Z₂, both functions x→x+u/x, with u=q or q+bc, take the entire coset (1+u)+16 Z₂ bijectively: their difference at x,x' is (x−x')(1−u/(xx')), whose second factor has valuation exactly one. Finite-level bijectivity follows by counting equal size sets. Since bc is divisible by 16 the target cosets coincide. Therefore λ−1 is uniform even conditionally on b,c, proving the joint law. Averaging q≡3 mod 4 makes (U,U+q+1) independent on 8 Z₂ × 4 Z₂ by translation invariance, with the same argument on the narrower 7 mod 8 coset.
+
+If q≡1 mod 4, (F+I)/2 is upper triangular unipotent mod 2 and therefore integral invertible, giving the first assertion.
+
+## Consequences for actual extension fields and quadratic twists
+
+At good primes p≡3 mod 4, the quadratic twist by −1 uses −F, so the two groups are exactly the 2-primary groups of the two curves over F_p. In every determinant coset with q≡1 mod 4 and for every even extension degree m, the Smith exponents of F^m−I are the original two exponents plus v₂(m). In fact F²−I=(F−I)(F+I), with F+I equal to twice a unit matrix in that branch. In the q≡3 mod 4 case, the exponents for m even are the two joint larger exponents plus v₂(m), sorted, by the integral eigenframe. To see the extra shift, F²≡I mod 4 always, so each subsequent squaring multiplies by twice a unit matrix. Odd powers preserve exponents, since the geometric-sum multiplier is a unit mod 2.
+
+The model and prime densities use the full joint frame, not independent copies of marginal Smith statistics at fixed determinant. The [replay](https://github.com/eliottcassidy2000/math/blob/42b9335922efb865035147d4b299f1b3a29a4e08/research/connell-dujella-quadratic-twist-and-extension-joint-smith-law.js) checks the paired count against the uniform single-coordinate formula in 559,232 matrices at dyadic levels 4–7. No claim about growth of the extension-field means over primes, uniform prime errors for arbitrary extension degrees, or global height bounds is made.
