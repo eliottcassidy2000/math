@@ -1,0 +1,21 @@
+# Erdős #151: a 2-SAT seam after a deficient boundary matching
+
+The [Erdős–Gallai problem](https://www.renyi.hu/~p_erdos/1988-27.pdf#page=2) asks for a maximal-clique transversal of size at most n−H(n). Use the [three-page boundary Hall criterion](https://github.com/eliottcassidy2000/math/blob/6a07db4f7a970735ccfbeef74f30ebe76099602b/research/erdos151_precolored_three_page_hall_extension.md) in its K4-free setting, after unit propagation. Keep at most three live occurrences per free edge. This extension does *not* require a matching of all live triangles.
+
+**Select.** Match every triangle with three free edges, and then maximize the matching without dropping any of those triangles. The first match exists by Hall: any set of t such rows has 3t incidences in free edges of degree at most three. Ordinary augmenting paths preserve the already matched rows. Every unpaid triangle is consequently a boundary triangle, with two free edges and one fixed edge.
+
+**Route.** As in the boundary Hall argument, draw arcs from each representative to its two other edges. Choose one successor per representative so all successor cycles are even. This is always possible: a terminal strongly connected component without a sink consists only of representatives, and if it contains s vertices, their s matched triangles already consume all 3s free incidences. It is a closed cubic incidence component with no fixed edge, regardless of the unpaid rows elsewhere. The same cubic even-cycle lemma produces an even directed cycle there. Choose a cycle in each such component and route the other representatives along decreasing distance to these cycles or to sinks. More flexibly, preselect some simple routes to sinks, and then route anything else to the preselected routes as additional targets. Terminal components disjoint from the routes still have their own cycles.
+
+**Price the seam.** Alternate colors along each selected successor edge. Every matched triangle is now automatically bichromatic. Each coloring component carries one Boolean phase, fixed if its sink is prescribed and free otherwise. The two free-edge colors of an unmatched boundary triangle are two affine literals in those component phases, including the path parities. The triangle only asks that at least one differ from its fixed color. Thus *all* unpaid rows on the same route bank are exactly one 2-SAT instance. The assignment can be found in polynomial time for any supplied selector, and a satisfying assignment extends the seam. Unsatisfiability rejects that selector, not every possible selector or the original graph.
+
+## A sharp distinction from a full Hall gate
+
+In K_(3,3,3), precolor A00 (the edge joining vertex 0 of the first and second parts) with color 0. No other colors are fixed and no unit moves occur. There are 27 live triangles and only 26 free edges, so the original Hall gate fails.
+
+Here is an explicit deficient matching, omitting triangle 000. Aij joins first part i to second part j, Bik joins first i to third k, Cjk joins second j to third k.
+```
+{"100":"C00","101":"A10","102":"B12","110":"A11","111":"B11","112":"C12","120":"B10","121":"C21","122":"A12","200":"B20","201":"A20","202":"B22","210":"C10","211":"C11","212":"A21","220":"C20","221":"B21","222":"A22","001":"C01","012":"B02","011":"A01","010":"B00","021":"B01","020":"A02","002":"C02","022":"C22"}
+```
+Use the directed route C00 → A10 → C01 → A00, whose representatives come from triangles 100,101,001. Alternating along this length-three route gives C00 color 1, hence pays the entire unmatched triangle 000. The remaining routes can be completed by the component argument above without changing that path. This one precolored K_(3,3,3) was already easily colorable directly; its new purpose is to witness the strict extension of the matching method and show why a prescribed path is useful.
+
+In each instance certified by this test, retain one color and all original edges that occur in no triangle. This triangle-free subgraph on n vertices meets every original maximal clique of size at least two with an edge. An independent set of size H(n) therefore leaves a valid clique transversal as its complement. This proves the desired bound for the covered family only, not the original open problem.
