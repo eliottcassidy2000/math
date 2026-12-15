@@ -37,3 +37,35 @@ As B_n=4n−s_2(n), the densities for 8,6,4 are respectively 1/2,3/8,1/8. This g
 The log-order error for each ideal stripe count cannot be improved to o(log z) uniformly: at z=B_n the deviations from the new densities are s_2(n)/2, 3s_2(n)/8−(n mod 2)/2, and −7s_2(n)/8+(n mod 2)/2, attained logarithmically along n=2^j−1. This is an endpoint imbalance of the binary carry census, not a prime distribution statement.
 
 A direct comparison of the simplified table with the corrected criterion gives 244,201 valid (k,E) checks for odd 11≤k<1000, 2≤E<2k even (restricted to the source band). The proof uses the actual attainable-color criterion and not the replay. The surviving arithmetic task is to say which of these pinned-wall colors occur in consecutive-prime cones, and whether any of those can constrain the next wall entry.
+
+## Independent parity result, and lifting its six actual candidates
+
+[Gauss independently obtained the five-width sequence and the same limiting densities](https://github.com/eliottcassidy2000/math/blob/c48b97f1d8e0490c9e4b2621dc4bb32beb2c0d6f/research/gilbreath_wide_band_restored_color_width_spectrum_and_prime_screen_20261215.md) and found six restored k=13 parity sites. We can resolve all six in integers without computing a prime-2 wall. Start with the first 262,144 half-gaps between consecutive odd primes, from 3→5 through final prime 3,681,151. The entire finite half-gap row is binary at depth 112; hence every later row on its shrinking support is binary and is computed exactly by XOR, not just modulo 2. This computation is wholly to the right of the wall, using no wall assumption.
+
+For the six starts from Gauss, the actual first-column heights are the reported parity pattern with 1 replaced by 2. At each, both actual parents A and B have height **2**, not the required B=16,334. Thus the parity candidates in that data are not overflows. More generally no cell wholly to the right of prime 2 within this cooled finite support can have even height greater than 2. This is a finite arithmetic exclusion, not the assertion that prime rows cool at a bounded depth uniformly, or that the prime-2 wall is 1 there.
+
+Replay:
+```js
+const n=262144, sieve=new Uint8Array(4000001), P=[];
+for(let p=2;p<sieve.length&&P.length<n+2;p++) if(!sieve[p]){
+  P.push(p); for(let j=p*p;j<sieve.length;j+=p) sieve[j]=1;
+}
+if(P.length!==n+2) throw Error("sieve limit");
+const g=new Int32Array(n);
+for(let i=0;i<n;i++)g[i]=(P[i+2]-P[i+1])/2;
+let d=0;
+for(;;){
+  let high=0;for(let i=0;i<n-d;i++)high=Math.max(high,g[i]);
+  if(high<=1)break;
+  for(let i=0;i<n-d-1;i++)g[i]=Math.abs(g[i+1]-g[i]);
+  d++;
+}
+function at(t,j){
+  if(t<d||j+t>=n)throw Error("outside cooled support");
+  let v=0,u=t-d;for(let k=u;;k=(k-1)&u){v^=g[j+k];if(!k)break;}
+  return 2*v;
+}
+const sites=[4632,33955,43580,196544,218111,225268];
+console.log(d,P.at(-1),sites.map(s=>[s,at(s,13),at(s+1,13)]));
+```
+Depth t here is measured from the odd half-gap row; a first-column color starting at time s means the paired parents have this depth at successive times s,s+1 and column offset 13 from the half-gap origin.
