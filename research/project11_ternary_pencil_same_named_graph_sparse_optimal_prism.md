@@ -41,3 +41,12 @@ for(const [C,M] of [[P96,M0.filter(([i,j])=>i<27&&j<27)],[P120,M0]]){
 The use of three disjoint frustrated squares is independent of the particular choice of Hamiltonian cycle. This settles the stated sparse observer on this fixture, not the Lean-selected pivot or absolute gluing.
 
 For the stronger locality question in [Ramanujan's parallel construction](https://app.slack.com/archives/C0CR5PHT4LR/p1797324734816969?thread_ts=1797301279.555149&cid=C0CR5PHT4LR), the cross-matching is the only change from the ordinary prism proof. It removes every same-meeting query without adding any read.
+
+## Strongest version: sums only, on distinct meetings of the same graph line
+
+Keep the same two meeting cycles, but tile each cyclic ordering into consecutive blocks of length two or three. In each pair transpose the cross-links. In each triple use the cross-permutation 0→1→2→0. The triple must be a clique of named meeting adjacencies (each pair shares a graph); consecutive links already have the condition, so only its first and third positions need to be checked. The following verified block starts (zero-based in the respective printed cycle) give valid partitions; every gap is tiled by adjacent pairs.
+```
+96: 6,13,18,21,28,31,34,37,42,45,56,59,62,67,70,73,80,93
+120: 6,9,12,21,28,31,34,37,46,51,58,63,70,79,82,85,88,91,96,103,106,115
+```
+Now use only sums x_u+x_v, including the rails. In each triple there is a 5-cycle: top 1, top 2, bottom 0, bottom 1, bottom 2, back to top 1. These cycles are disjoint between triple blocks. A cycle of odd length makes an alternating nonzero solution impossible in F3. The proof of 3-edge-connectivity only used that the rails are cycles and the cross-links form a perfect matching, so it still holds. Deleting any two reads leaves an intact 5-cycle and a connected graph. This simultaneously enforces all three restrictions: sums only, different meetings, common named graph. Both optimum counts stay 288 and 360.
