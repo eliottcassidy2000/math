@@ -24,7 +24,7 @@ Three archived moves: [Plotkin digit degree](https://github.com/eliottcassidy200
 
 ## Prime replay
 
-With L=4,096 the cutoff is 135,599 (last age 735). With L=16,384 it is 499,110 (last age 6,156). Each row updates in place from left to right, so the next 32-bit word is still untouched when it supplies the carry bit across that word boundary. An OR ledger across aligned blocks stops when every phase has given one odd output. The raw cutoff adds the age to the index of that output, and adds one to convert a zero-based last index into a prefix length.
+With L=4,096 the cutoff is 135,599 (last age 735). With L=16,384 it is 499,110 (last age 6,156). With L=32,768 it is **1,011,490** (last age 16,842); the straight loss floor is **32,766**, the three-unit origin exclusion is **485 columns** at either edge, and the verified 1,572,864-gap prefix through prime 25,117,241 has maximal half-gap 105 (20,831,323 to 20,831,533). Each row updates in place from left to right, so the next 32-bit word is still untouched when it supplies the carry bit across that word boundary. An OR ledger across aligned blocks stops when every phase has given one odd output. The raw cutoff adds the age to the index of that output, and adds one to convert a zero-based last index into a prefix length.
 
 ```js
 function onset(L,blocks=48) {
@@ -53,5 +53,5 @@ function onset(L,blocks=48) {
  }
  return [L,N,prev,best,record];
 }
-for(const L of [4096,16384])console.log(onset(L));
+for(const L of [4096,16384,32768])console.log(onset(L));
 ```
