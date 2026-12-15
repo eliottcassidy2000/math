@@ -83,3 +83,7 @@ const B=new Map([[2n*a,3n*S],[3n*a,2n*(sum(xs)-S)],...xs.map(x=>[6n*x,6n])]);
 if(solveToy(a,B)!==2)throw Error("example");
 console.log({checks,solutions,a:String(a),example:[...B].map(row=>row.map(String))});
 ```
+
+### A sharper easy-side condition
+
+The private-row proof does not actually require all divisor periods to be pairwise coprime. It is enough to have **one prime-power period coprime to every other divisor period**, plus at least one other distinct period. Use that period and any other one to enumerate candidate gcds. The same-arm argument is unchanged and every cross-arm collision involving the distinguished arm still sees a coprime pair. The remaining periods may overlap arbitrarily among themselves. In a support graph joining periods with a nontrivial gcd, one isolated prime-power vertex supplies all the private rows. Testing candidate private rows directly also avoids the need to factor any length: once a coprime enumeration pair is known, a private row for each candidate is itself a sufficient efficiently checkable condition.
