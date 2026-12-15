@@ -23,6 +23,10 @@ The condition on a *nonconstant common core* matters for three or more windows. 
 ```
 They meet pairwise at 15,21,35, but have no common value. The unbounded congruences do agree at 105; the actual common core is just the constant site 1. This is a synthetic tape. A pairwise merge test cannot be reused as a certificate of one shared height across all three.
 
+## The minimum positive separation is exactly one gcd unit
+
+For adjacent windows with nonconstant common block, if their two congruences are incompatible, the minimum distance between their centered progressions is exactly D=gcd(G₁,G₂), not merely nonzero. Write G₁=Da,G₂=Db with coprime a,b. All differences are multiples of D, so it remains to attain ±D. There is a Bezout solution a x−b y=1 with 0≤x≤b and 0≤y≤a (use the modular inverse of a mod b, or x=1,y=a−1 if b=1). Its complement (b−x,a−y) solves the negative sign. The two solutions have different parity pairs, differing by (b mod2,a mod2), and they are exactly the two parity pairs for which a·b₁−b·b₂ is odd. Therefore the required parity pair is attained by one of them. Both heights lie between zero and L=Dab=lcm(G₁,G₂); the shared range puts them inside the screens. With a constant common block the exact minimum is instead the distance between the two explicit singleton heights. Checked 8,100 two-progression instances with both ranges set to the worst-case common cap L.
+
 ## Actual consecutive-prime replay
 
 In the odd-prime half-gaps below 100,000 and for depths 2–48, the scan covers 449,508 neighboring pairs. The interval hulls overlap at 447,320. Of those, 223,200 have a strictly positive minimum separation of the two centered progressions. Most are already explained by ordinary parity, but **1,068** have the *same* ordinary parity and still cannot merge to zero. There are no compatible-CRT finite holes, as proved above.
