@@ -22,16 +22,16 @@ In the six interior tiles use the alternate vacancy itinerary 1→0→1→2→1�
 
 ```
 1–0–4–5–9–8–12–16–20–24–28–29
-1–5, 1–9, 0–8, 12–28, 16–24, 4–20
+1–5, 1–9, 0–8, 16–24, 12–28, 4–20
 
 1–2–6–10–14–13–17–18–22–26–30–29
-5–13, 1–17, 2–10, 14–30, 6–22, 18–26
+5–13, 1–17, 2–10, 6–22, 18–26, 14–30
 
 1–3–7–11–15–19–23–21–25–27–31–29
-1–3, 19–21, 9–25, 15–31, 7–23, 11–27
+5–21, 9–25, 3–11, 7–23, 15–31, 19–27
 ```
 
-After a bad syndrome names one of the three paths, contract the other two paths. Each suspect is an edge of the resulting cyclic order. Any labelled comparison gives, up to a fixed bit, the interval indicator between the projected endpoints (both original branch vertices and every exterior vertex project to the cut origin). For each displayed repair bank the eleven suspect edge signatures are distinct, and every address difference is a power of two. The six reads are necessary by the unrestricted bound ceil((32+1)/6). A clean first panel requires no extra read, since it is bridgeless and connected. Thus this is an exact worst-case 39 reads for the connected bridgeless N+1 first-panel model at N=32, even restricting both stages to literal comparisons. One repair comparison in the third branch is a reread; rereads are allowed and the lie has already been spent. This does not optimize over all possible first-batch sizes.
+After a bad syndrome names one of the three paths, contract the other two paths. Each suspect is an edge of the resulting cyclic order. Any labelled comparison gives, up to a fixed bit, the interval indicator between the projected endpoints (both original branch vertices and every exterior vertex project to the cut origin). For each displayed repair bank the eleven suspect edge signatures are distinct, and every address difference is a power of two. The six reads are necessary by the unrestricted bound ceil((32+1)/6). A clean first panel requires no extra read, since it is bridgeless and connected. Thus this is an exact worst-case 39 reads for the connected bridgeless N+1 first-panel model at N=32, even restricting both stages to literal comparisons. Every repair read shown is new: no reread is needed. This does not optimize over all possible first-batch sizes.
 
 ## Replay
 
@@ -60,8 +60,11 @@ function theta(M){
   return walks;
 }
 for(let M=2;M<=8192;M*=2)theta(M);
-const P=[[1,0,4,5,9,8,12,16,20,24,28,29],[1,2,6,10,14,13,17,18,22,26,30,29],[1,3,7,11,15,19,23,21,25,27,31,29]], Q=[[[1,5],[1,9],[0,8],[12,28],[16,24],[4,20]],[[5,13],[1,17],[2,10],[14,30],[6,22],[18,26]],[[1,3],[19,21],[9,25],[15,31],[7,23],[11,27]]];
+const P=[[1,0,4,5,9,8,12,16,20,24,28,29],[1,2,6,10,14,13,17,18,22,26,30,29],[1,3,7,11,15,19,23,21,25,27,31,29]], Q=[[[1,5],[1,9],[0,8],[16,24],[12,28],[4,20]],[[5,13],[1,17],[2,10],[6,22],[18,26],[14,30]],[[5,21],[9,25],[3,11],[7,23],[15,31],[19,27]]];
+const key=(u,v)=>Math.min(u,v)+","+Math.max(u,v);
+const first=new Set(P.flatMap(p=>p.slice(1).map((v,j)=>key(p[j],v))));
 for(let i=0;i<P.length;i++){
+ if(Q[i].some(([u,v])=>first.has(key(u,v))))throw Error("reread");
  const p=P[i], label=Array(32).fill(0);
  p.slice(1,-1).forEach((x,j)=>label[x]=j+1);
  for(const [u,v] of Q[i]){const d=v-u;if(d<=0||(d&(d-1)))throw Error("non-dyadic");}
