@@ -22,6 +22,18 @@ Now use any threshold with surviving candidates on each side. Either returned bi
 
 **Sharpness for a given verdict transcript.** For three bands pass/fail/pass, query the first cut once answering as the left band, and the other cut e times answering as the right band. The costs are (e,e+1,1), leaving the two passing bands. After fewer than e extra reads, an all-left truthful continuation remains consistent with the right band spending at most e−1 further lies. This does not show the optimal minimax difference L_e−Q_e equals e.
 
+## Exact second batch and fresh-address feasibility
+
+[Gauss independently obtained the adaptive capacity bound](https://github.com/eliottcassidy2000/math/blob/949e4cc7db1f196909a10c25f7b51ce012eee9b1/research/gilbreath-ordered-prime-label-guards-many-bands-fault-laws.md). The following extension concerns a single *nonadaptive* finishing batch chosen after that verdict transcript. If k≥2 its exact size is
+
+    B = Σ_(i=1)^(k−1) (r_i+r_(i+1)+1).
+
+The two adjacent survivors x_i,x_(i+1) can disagree only on queries between them. Their future error balls are disjoint exactly when their query distance exceeds r_i+r_(i+1). Different consecutive-survivor gaps have disjoint cuts, so summing proves necessity. Buying exactly this many cuts in each gap also separates nonadjacent pairs: the intervening distances sum to at least r_i+r_j+1. In physical-label mode, this is therefore feasible if and only if every gap has at least r_i+r_(i+1)+1 distinct **unused physical addresses**. A shortage in one gap rules out even a general adaptive fresh finisher retaining both adjacent survivors: the two errors can be allocated independently to make the whole allowable future bank agree.
+
+A sharper general worst-case bound for this fixed batch is max(e,2e−2) for e≥1. With two survivors, B≤e by the capacity bound. With k≥3, write B=2Σr_i−r₁−r_k+k−1≤2e−(k−1)≤2e−2. The two-survivor construction above attains e. For e≥2, five alternating bands can have disagreement counts (e,e+1,2,e+1,e): use increments +1, −(e−1), +(e−1), −1 at the four cuts, for 2e recorded probes. The three survivors have residuals (0,e−2,0), forcing 2e−2 nonadaptive probes. Thus for e≥3 it can be strictly cheaper to adapt after the verdict. This prices finishing *a supplied transcript*, not the optimal number of batches from scratch.
+
+If s′ marked erasures also remain, replace r_i+r_(i+1)+1 by r_i+r_(i+1)+s′+1 for the same proof. Inputs may erase the same chosen s′ differing coordinates in the two candidate transcripts before allocating bit flips. This is distinct from the [two-batch guard from scratch](https://github.com/eliottcassidy2000/math/blob/f77b8c4f6e575451df407d34b87dfd43ad022a1c/research/heraclitus_gilbreath_288_mod192_two_batch_named_labels_20261215.md).
+
 ## Costs as the number of bands grows
 
 For each fixed e, both optimal costs are
