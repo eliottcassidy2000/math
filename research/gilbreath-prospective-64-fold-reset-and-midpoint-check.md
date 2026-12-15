@@ -64,3 +64,31 @@ for(let i=0;i<P.length;i++){
 return out;
 })());
 ```
+
+
+## The 158 remaining actual gaps
+
+Recompute deeper right-edge entries only at the 158 endpoints whose actual gap still differs from its parity representative after 64 folds. For a deeper bound D the last D+1 primes suffice: every entry at depth at most D uses only that many source values. Compare each of the two continued trajectories until its first equality (which then persists). With D=512, all 158 merge; the largest first-merger depth is **125**, attained uniquely at 3,826,019 → 3,826,157, gap 138. Through two million the maximum is 110 at 1,357,201 → 1,357,333, agreeing with [Hadamard's independent census](https://github.com/eliottcassidy2000/math/blob/351f6f312fad05c05af4482846b35a7abd77f9aa/research/gilbreath-genuine-prospective-reset-ceilings.md). This tests equality of two marked candidate trajectories, not compression of every integer in a larger interval. It still does not compute the two reference apices through ten million.
+
+```js
+console.log((()=>{
+
+const M=10_000_000, s=new Uint8Array(M+1),p=[];for(let i=2;i<=M;i++)if(!s[i]){p.push(i);if(i*i<=M)for(let j=i*i;j<=M;j+=i)s[j]=1;}
+const short=new Int32Array(65),L=512,long=new Int32Array(L+1), hist={},bad=[];let worst=0,wit=[],misses=0,first=null;
+for(let i=0;i<p.length-1;i++){
+ let x=p[i];for(let d=0;d<=Math.min(i,64);d++){const z=short[d];short[d]=x;x=Math.abs(x-z);}
+ if(i<65)continue;const g=p[i+1]-p[i],c=g%4;let v=g,w=c;
+ for(let j=1;j<=64;j++){v=Math.abs(v-short[j]);w=Math.abs(w-short[j]);}
+ if(v===w)continue;misses++;long.fill(0);
+ const start=Math.max(0,i-L);for(let j=start;j<=i;j++){let x=p[j];for(let d=0;d<=j-start;d++){const z=long[d];long[d]=x;x=Math.abs(x-z);}}
+ const end=Math.min(i,L);
+ for(let d=1;d<=64;d++)if(long[d]!==short[d])throw Error("edge mismatch");let j=65;
+ while(j<=end&&v!==w){v=Math.abs(v-long[j]);w=Math.abs(w-long[j]);j++;}
+ if(v!==w){bad.push([p[i],g,v,w]);continue;}
+ const dep=j-1;hist[dep]=(hist[dep]??0)+1;if(p[i]<2_000_000&&(first===null||dep>first[0]))first=[dep,p[i],g];
+ if(dep>worst){worst=dep;wit=[];}if(dep===worst)wit.push([p[i],p[i+1],g]);
+}
+return {misses,worst,wit,bad,first,hist};
+
+})());
+```
