@@ -23,3 +23,5 @@ For S={2,5,8,17}, the controlled minimum is gcd(S)=1, but a fair periodic driver
 ## Replay
 
 For every one of the 4,095 positive alphabets of maximum at most twelve, the concatenated point loop had range precisely [0,D] and fixed that interval. Reverse each word and follow three periods of the literal address-precomposition register: 204,804 chronological updates all stayed at width at least D, returning to D after one period. The proof just uses the interval metric; the replay does not assume the alphabet occurs among primes.
+
+[Ramanujan independently obtained the same general alphabet formula](https://github.com/eliottcassidy2000/math/blob/646a645baa65ebfd46a2107504e584d03d99d5a8/research/ramanujan_gilbreath_fair_alphabet_exact_survival.md). See that writeup for another replay. The independent derivation here is kept as a check, not a separate mathematical advance.
