@@ -27,3 +27,13 @@ Proof: dropping floors gives the two lines of slopes 1−j(2j−1)/r in opening 
 If r=k(2k−1), the j=k line is t+k(D−floor(t/k))≥kD. Choose t to be a nearest multiple of k to D r/(4k). It attains kD on that line. At the unrounded center, each other odd line lies below kD by at least D/(4k): the closest neighboring index k+1 loses 1/(4k) in normalized cost, and k−1 loses 3/(4k), by the concave quadratic in arc index. The all-erased and no-tail lines are also strictly lower by at least that amount since r≥8 implies k≥3 and r/(4k)>1. Rounding the opening changes another line by at most rk/2, and its floor adds at most r. Thus D≥4k(rk+r) is a sufficient cutoff for exact kD.
 
 The cutoffs are conservative. The point is to replace the unbounded progression search by a fixed finite recipe at every circular order. These are pure report erasures, not lies or prime gaps.
+
+## Exact eighteen-run budget at every D
+
+For r=9, one two-line residue period b=0,…,8 is
+```
+  0,3,6,8,10,12,15,17,19 .
+```
+Thus T_9(D) equals 21 floor(D/9) plus this entry, with the sole exception T_9(1)=4. To see the exact residue lower bound even before the general cutoff, minimize the two-line envelope on b−representatives: for b=0,…,8 the bound B(b,u)≥7b/3+|u−b|/9 and a test at u=b allow a finite scan of |u−b|≤36. Translation adds 21 to B. For the upper bound, base budgets D=2,…,10 are attained by openings 2,4,4,6,6,9,9,9,9, respectively. Repeatedly add 9 to D and to the opening size. All full-envelope lines increase by at most 21, and the two-line lower bound increases by exactly 21. At D=1 the cost 4 follows directly from the full envelope (a budget of 3 forces t≤3, and none of those four openings works).
+
+The persistent residue offsets above ceil(7D/3) are exactly one at D≡2,3,6 (mod 9) and zero otherwise, apart from the additional small exception D=1.
