@@ -38,3 +38,44 @@ function ok(S,d){
 }
 if(ok(A,3))throw Error("unexpected three-read tree");
 ~~~
+
+## One wrong reply: seven adaptive sums for the full report, six for just the actual report
+
+An exact minimax replay settles adaptivity for one wrong integer reply. **Seven adaptive sums** recover the complete main-window report and the original satellite guard verdict. **Six** decide whether the joint report equals its actual value. The lower bounds allow all intervals, including crossings, on the six-site pinned restriction used above. The upper bounds use only short intervals within offsets 44–50 and the singleton at 98, so they lift to the full supplied family without assuming additional sites are fixed. This fills the gap between the fixed eleven-read budget and the [six-read adaptive budget for the two-verdict report](https://github.com/eliottcassidy2000/math/blob/1e4b5c3ac9c047d06b229a287ba10ccd2631f097/research/gilbreath-248-main-staggered-descent-adaptive-six-noisy-counts.md). The equality test returns yes exactly for the actual **report**, not the exact actual tape.
+
+**Replay model.** A node keeps disjoint sets \(A,B\) of hidden assignments compatible with zero wrong replies and one wrong reply. If the chosen interval's reported answer has truthful fiber \(F\), the two new sets are \(A\cap F\) and \((B\cap F)\cup(A\setminus F)\). Include the empty fiber to model any answer outside the truthful alphabet. A node is terminal iff the requested report is constant over \(A\cup B\) (or the equality predicate is constant for the actual-report test). The recursion tries each interval, requiring all possible nonempty successor states to succeed within the remaining depth. A query with an unchanged possible successor cannot improve the optimum, so it can be skipped. The lower search pins all except six switches, and the upper search drops the nuisance switch at 95 because none of its allowed queries can touch that site. The other nuisance site 46 is kept in both.
+
+~~~js
+function readTree({cross,spare,min=5,max=9,cert=false}){
+const J=[44,46,48,50,...(spare?[95]:[]),98],n=J.length,N=2**n,A=Array.from({length:N},(_,i)=>i),mask=(1n<<BigInt(N))-1n;
+const bit=(x,i)=>x>>J.indexOf(i)&1, f=x=>[0,1,2,2,1,2,1,2][bit(x,44)+2*(1-bit(x,48))+4*(1-bit(x,50))]+4*bit(x,98);
+const out=Array(7).fill(0n);A.forEach(i=>out[f(i)]|=1n<<BigInt(i));
+const truth=f((1<<2)+(1<<3)+(1<<(n-1))), goalMask=out[truth],Q=[];
+for(let i=0;i<n;i++)for(let j=i;j<n;j++){
+ if(!cross&&J[j]>50&&i!==j)continue;
+ // -1 is an answer inconsistent with every true count.
+ const K=Array(j-i+3).fill(0n);
+ for(let m of A){let x=0;for(let k=i;k<=j;k++)x+=m>>k&1;K[x+1]|=1n<<BigInt(m);}
+ Q.push([J[i],J[j],K]);}
+const cache=Array.from({length:max+1},()=>new Map()), bmask=1n<<BigInt(N), key=(a,b)=>a*bmask+b;
+let work=0;const win=(a,b,d)=>{
+ // a is still truthful-only; b requires the lie.
+ const U=a|b;if(!U||out.some(o=>(U&~o)===0n))return true;
+ if(cert&&((U&goalMask)===0n||(U&~goalMask)===0n))return true;
+ if(d===0)return false;
+ const k=key(a,b), c=cache[d];if(c.has(k))return c.get(k);work++;
+ for(const [i,j,K] of Q){
+  let good=true;
+  const outcomes=K.map(M=>[a&M,(b&M)|(a&~M)]).filter(([x,y])=>x||y);
+  if(outcomes.some(([x,y])=>x===a&&y===b))continue;
+  for(const [x,y] of outcomes)if(!win(x,y,d-1)){good=false;break;}
+  if(good){c.set(k,true);return true;}
+ }c.set(k,false);return false;
+};
+for(let d=min;d<=max;d++){const ok=win(mask,0n,d);console.log({cross,spare,cert,d,ok,work});if(ok)return d;}
+}
+if(readTree({cross:true,spare:true,min:6,max:6})!==undefined)throw Error("six shouldn't recover");
+if(readTree({cross:false,spare:false,min:7,max:7})!==7)throw Error("seven should recover");
+if(readTree({cross:true,spare:true,min:5,max:5,cert:true})!==undefined)throw Error("five shouldn't certify");
+if(readTree({cross:false,spare:false,min:6,max:6,cert:true})!==6)throw Error("six should certify");
+~~~
