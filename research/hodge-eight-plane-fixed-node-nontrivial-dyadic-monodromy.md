@@ -2,6 +2,8 @@
 
 **Result.** In the actual residual pencil of the [pinned eight-plane sextic](https://github.com/hodge-computer/sextics/blob/83fbf5c9a0afe9136ce4f1ed324d085a2c899bd0/data/eight-plane-configuration/instance.rec), there is a fiber with exactly one singularity, an ordinary double point fixed by the sign involution. A transverse Picard–Lefschetz loop acts nontrivially on the binary defect plane: it swaps its two nonzero isotropic classes and fixes the unique nonzero descended line. This supplies the nontrivial return not accounted for by disjoint exchanged pairs in the [binary transgression calculation](https://github.com/eliottcassidy2000/math/blob/2a712e19c0c10257534bffc35ad322ee226aa1f2/research/hodge-eight-plane-mod-two-descent-transgression.md). It is monodromy of the residual surfaces, not the marked fourfold residue certificate.
 
+Parallel seminar work [certified the same character at a different place over 29](https://github.com/eliottcassidy2000/math/blob/ffa550d0413ce5fd684c81e2ef2e8bf21369ea04/research/eight-plane-fixed-net-binary-monodromy-nontrivial.md), using isolation and exchanged-neighborhood cancellation. The certificate below at 19 is stronger at its own parameter: the whole singular scheme consists of the fixed node, so the loop is a single reflection on integral cohomology, not only a shear after passage to the binary quotient.
+
 ## Pinned parameter and the exact singular-fiber certificate
 
 Write $Q_i=X_i^2+Y_i^2$, and use the affine base chart $t=(1,t_1,t_2)$. The residual surface in $M_t=(Q_1=t_1Q_0,\ Q_2=t_2Q_0)$ is cut out by the quartic $G_t=F/Q_0$ in the homogeneous coordinate ring of $M_t$. This is the residual surface, rather than the full zero set of the sextic on $M_t$ (which also includes the boundary). The quartic can be obtained without choosing a decomposition of $F$: eliminate $X_1^2,X_2^2$ using the two quadrics, then divide the result by the monic polynomial $X_0^2+Y_0^2$ in $X_0$.
@@ -103,6 +105,7 @@ for(let i=0;i<6;i++)for(let j=i+1;j<6;j++)for(let k=j+1;k<6;k++){
 }
 function mons(d){const a=[];function rec(k,i,h){if(i===5){a.push(k+h*E[i]);return;}for(let s=0;s<=((i===1||i===2)?Math.min(h,1):h);s++)rec(k+s*E[i],i+1,h-s);}rec(0,0,d);return a;}
 const tab=Array.from({length:p},(_,a)=>Array.from({length:p},(_,b)=>a*b%p));
+let certified=false;
 for(let d=5;d<=13;d++){
  const ms=mons(d),n=ms.length,idx=new Map(ms.map((k,i)=>[k,i])),P=Array(n);let rank=0;
  for(const [e,f] of gens)if(e<=d)for(const k of mons(d-e)){
@@ -113,8 +116,9 @@ for(let d=5;d<=13;d++){
    const z=tab[p-row[i]],v=P[i];for(let j=i;j<n;j++){const x=row[j]+z[v[j]];row[j]=x>=p?x-p:x;}
   }
  }
- console.log(d,n,rank,n-rank);if(n-rank<=1)break;
+ console.log(d,n,rank,n-rank);if(n-rank<=1){if(d!==12||n!==1469||rank!==1468)throw Error('unexpected rank');certified=true;break;}
 }
 
+if(!certified)throw Error('rank certificate failed');
 const mark=scan(raw);if(mark.p!==19||mark.u!==1||mark.v!==9||mark.dx2!==13||mark.det!==9||JSON.stringify(mark.H)!=='[[15,14,3],[14,13,18],[3,18,3]]')throw Error(JSON.stringify(mark));console.log(mark);
 ```
