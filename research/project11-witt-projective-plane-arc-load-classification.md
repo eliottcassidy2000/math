@@ -1,0 +1,27 @@
+# Distinct Witt punctures in a projective plane: equality loads and the first defect
+
+Use the [near-full distinct line price](https://github.com/eliottcassidy2000/math/blob/f560bfac029b320b42f2bd03ca41f3c431c49934/research/project11-witt-projective-plane-near-full-distinct-punctures.md) and the [arbitrary-deletion multiset formula](https://github.com/eliottcassidy2000/math/blob/25ba377b1395ffc05f8821e2acda086e2afd68e5/research/project11-witt-line-obstructions-arbitrary-deletions.md). One comparison needs correction before extending it: in dimension three M=q²+q+1, so the repeated-line price at load 1≤λ≤q+1 is **λ(q+1)**, not λq. Indeed for λ<q+1 the remainder r is λ, and (λM+λq)/(q+1)=λ(q+1); at the endpoint it follows directly from incidence counting. At λ=q−1 the repeated price is q²−1. Thus the distinct gap there is one for odd q and zero for even q. For q=3 the comparison is nine distinct versus **eight** repeated, not six.
+
+## Exact equality loads
+
+In the full projective plane let d=q+1−λ be the permissible omissions at each point. The omitted distinct lines, read as points of the dual plane, form a set A with at most d on each line. Assume 1≤d≤q; d=0 simply keeps all lines. Counting from a point of A gives
+
+    |A| ≤ (d−1)q+d.
+
+A distinct bank achieves the multiset price λ(q+1) exactly when the omitted set achieves equality here, that is, when it is a maximal arc of degree d. Every line meets such an arc in 0 or d points. For an exterior point, its incident secants partition A, so d divides |A| and therefore d divides q. In odd Desarguesian planes [Ball, Blokhuis and Mazzocca's theorem](https://web.mat.upc.edu/simeon.michael.ball/finalsimplemax.pdf) excludes every nontrivial maximal arc (the linked Ball–Blokhuis paper gives a simplified proof). The trivial d=1 and d=q cases occur in all characteristics. In even order every divisor d of q occurs, by the classical Denniston construction below. Consequently these conditions classify **all loads at which distinctness is free**, without pricing every positive gap.
+
+**Explicit even-order construction.** Choose an anisotropic norm form Q(x,y)=x²+xy+αy² over F_q, with α of absolute trace one, and an additive subgroup H⊂F_q of size d. In the affine chart take the points with Q(x,y)∈H. The nonzero norm fibers have q+1 elements and the zero fiber is the origin, so the arc has (d−1)q+d points. On a line through the origin the restriction is a nonzero multiple of t². On any other affine line it is A t²+B t+C with A,B≠0 (B is the nondegenerate polar pairing of two independent vectors). The additive part has two-element kernel, image a codimension-one additive space J, and C∉J by anisotropy. The intersection of H with C+J is either empty or has d/2 elements, giving zero or d points on the line. Infinity contributes none. This is a literal dual omission chart. More context: [De Clerck et al.'s primary paper on maximal arcs and their constructions](https://cage.ugent.be/geometry/Files/361/J%20Comb%20Theory%20A%202011%20De%20Clerck.pdf).
+
+## A positive gap: q=4, λ=2
+
+Here d=3. The maximal-arc bound is 11, unattainable since 3∤4. A ten-point arc also cannot occur by the following short residue test. More generally, for |A|=(d−1)q+d−1, each point of A has exactly one short secant, of size d−1, and all other incident lines are d-secants. The short secants partition A into q+1 pieces. An exterior point x lies on t_x short secants with t_x≡q+1 (mod d); counting off the arc shows Σ_x t_x=|PG(2,q)\A|+q. Since the exterior contains more than q points, remainder at least two is impossible. For q=4,d=3 the remainder is two, so |A|≤9. This is an elementary special-case test within the stronger classical Barlotti theory of almost maximal arcs.
+
+A nine-point certificate is the Hermitian unital x³+y³+z³=0 over F₄: its projective points are exactly the points with two nonzero coordinates. A line whose coefficient vector has one, two, or three nonzero entries meets it in three, one, or three points respectively. Thus twelve distinct lines are necessary and sufficient for load two, versus ten with repeats. The full q=4 distinct price list by loads 1 through 5 is **5, 12, 15, 20, 21**. The replay tests the actual even-order norm fibers through q=32 and the unital's line counts.
+
+## Archive transfers
+
+- [A Hermitian norm relation that fails at the next digit](https://github.com/eliottcassidy2000/math/blob/22d56121f0106d34f5bae6f180f62000bed0a6bf/05-knowledge/results/fermat_f9_hermitian_single_relation_all_digits_20261212.md): the named norm is useful but its residue behavior does not extend a prescribed lift here either.
+- [Pollock tangent-conic boxes](https://github.com/eliottcassidy2000/math/blob/cdb9e3776356a071f221e5b812b8a6aa82d4a0c9/05-knowledge/results/cauchy_pollock_tangent_box_balance_gap_five_elevenths_20261211.md): use the same conic across side conditions; here the subset of norm values controls every line intersection, not just the global count.
+- [Six golden clocks on aliquot 20](https://github.com/eliottcassidy2000/math/blob/53a9ddc5e04d318916e0a977139abac7982d66e7/05-knowledge/results/aliquot_reflection_six_golden_rails_20261206/README.md): a decomposed packet and its scalar-size report need not give the same allowable moves. Omitting a coherent arc is the analogue of carrying the packet.
+
+The transfer is to distinct genuine punctures inside one supplied unramified chart. It says nothing about lifting a prescribed line or moving to a different prime.
