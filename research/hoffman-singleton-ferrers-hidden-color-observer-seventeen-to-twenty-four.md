@@ -30,3 +30,32 @@ Keeping all P vertices and **any two** Q vertices necessarily leaves a hexagon:
 - In different Q rows, the P endpoints coincide in one row and differ by ±2 in two other rows. Combine the two-edge path through the common neighbor with a four-edge path through one of the latter rows.
 
 These hexagons are induced by girth five. Thus 24 is sharp among deletion banks retaining a full shore (with P and Q interchangeable by renaming and rescaling coordinates). A better global upper bound must read on both shores. Do not infer balance just from eliminating hexagons: some residuals contain longer forbidden cycles.
+
+## A false 22-read candidate that passes the hexagon and nonagon tests
+
+With P numbered 5a+b and Q numbered 25+5c+d, keep
+```
+0, 2, 6, 7, 9, 11, 12, 15, 17, 19, 22, 23, 24, 25, 26, 28, 30, 31, 34, 37, 38, 39, 41, 42, 43, 46, 47, 48
+```
+The residual induced graph has no 6- or 9-cycle, but has 100 induced 12-cycles and 36 induced 18-cycles, with no other induced 3-divisible cycles. In particular 11–26–28–25–15–19–46–48–22–31–34–12–11 witnesses failure of lasting balance. Thus a search for a better bank must use more than the first two forbidden lengths. Replay: every induced cycle is a chordless path extending from its least vertex until the closing edge, and comparing the first and last neighbors counts each orientation pair once.
+
+```js
+const n=50,B=Array.from({length:n},(_,i)=>1n<<BigInt(i)),A=Array(n).fill(0n);
+function plus(i,j){A[i]|=B[j];A[j]|=B[i]}
+for(let a=0;a<5;a++)for(let b=0;b<5;b++){plus(5*a+b,5*a+(b+1)%5);plus(25+5*a+b,25+5*a+(b+2)%5);for(let c=0;c<5;c++)plus(5*a+b,25+5*c+(b+a*c)%5)}
+const nb=A.map(m=>B.flatMap((b,i)=>m&b?[i]:[]));
+const keep=[0,2,6,7,9,11,12,15,17,19,22,23,24,25,26,28,30,31,34,37,38,39,41,42,43,46,47,48], ok=new Set(keep), hist={};
+for(const s of keep) walk([s],B[s]);
+function walk(path,used){
+ const s=path[0],v=path.at(-1);
+ for(const u of nb[v]){
+  if(u<=s||!ok.has(u)||(used&B[u]))continue;
+  const meet=A[u]&used&~B[v];
+  if(meet===B[s]&&path.length>=4){
+   const l=path.length+1;
+   if(l%3===0&&path[1]<u)hist[l]=(hist[l]??0)+1;
+  }else if(!meet)walk([...path,u],used|B[u]);
+ }
+}
+if(JSON.stringify(hist)!=='{"12":100,"18":36}')throw Error(JSON.stringify(hist));
+```
