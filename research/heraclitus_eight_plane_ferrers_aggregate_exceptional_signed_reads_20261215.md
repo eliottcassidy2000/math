@@ -1,0 +1,18 @@
+# Ferrers switches read the aggregate exceptional marks: three parity defects and no others
+
+This extends the [pure-coordinate bank](https://github.com/eliottcassidy2000/math/blob/9ad994416ff33313672557397bca1f342392c43e/research/heraclitus_eight_plane_ferrers_signed_norm_switch_cube_20261215.md) by keeping track of which cross nodes it hits. It computes the precise row lattice of this family of testers on seven named marks, not the full cohomology saturation.
+
+Use the same conic, fixed X restriction with twelve simple zeros in distinct free G-orbits, and relative-sign labels e,g_0,g_1,g_2. At each zero independently choose one of all four orbit positions for the corresponding Y zero. Write n_i for the number put at relative sign g_i, and n_e=12-sum n_i. All such choices preserve the same normalized norm; the generic extension argument applies since the orbits stay free and distinct. The earlier single-move calculation shows that the plus read at coordinate i is 1-(n_i mod 2). These are counts with a parity carry, not the unsigned total twelve.
+
+Let E_i be the sum of the exceptional curves above the cross nodes of relative sign g_i. The relative sign is intrinsic: in the torus, trivialize the squaring cover locally, and changing the common lift shifts both branch labels by the same group element. Their relative difference is unchanged. Thus the three aggregates are integral parallel marks over the connected equisingular family. The test line hits exactly one cross node per one of the twelve orbits, with its prescribed relative label, and no self-node (there is only one X and one Y zero in each orbit). Its strict section meets the corresponding exceptional curve once. Indeed at a cross node the base branch curves are transverse, and the line is transverse to each because the restricted branch roots are simple. In the double cover the section is a smooth arc through the A1 point, with nonzero linear tangent, so in the single blowup resolving that point it meets the exceptional divisor with multiplicity one: the pulled-back maximal ideal on the arc has order one. No other exceptional curves are met.
+
+For the ordered marks (H,C_0^+,C_1^+,C_2^+,E_0,E_1,E_2), the resulting rows are precisely
+```
+(1, 1-(n_0 mod 2), 1-(n_1 mod 2), 1-(n_2 mod 2), n_0,n_1,n_2),
+n_i >= 0, sum n_i <= 12.
+```
+Transport preserves these rows. The identity aggregate would contribute 12 minus the sum of the last three entries, so does not enlarge this row rank.
+
+**Exact row lattice.** Every integer combination obeys y(C_i^+)+y(E_i)=y(H) mod 2. Conversely the seven choices n=0,e_i,2e_i generate every row obeying these three congruences: subtract the zero row to make the H entry zero. Each single difference on its coordinate/exceptional pair is (-1,1), and each double difference is (0,2), a basis for the even-sum pairs. Thus the row index is eight and its Smith factors are 1,1,1,1,2,2,2. The same computation says a rational expression invisible to the tested denominators is integral up to the three formal halves (C_i^++E_i-H)/2. That identifies only the dual of the **tester** row lattice, not which halves are integral in cohomology; other integral testers can cut it down. No identification with the three actual glues is asserted.
+
+This is a direct extension of the Ferrers rule: read each allocated bin both as a count and through its signed residue. The angular point here is that a second insertion in the same bin leaves the coordinate sheet unchanged while incrementing its exceptional read by two. Tests that want to resolve the remaining bits need to leave this split-line family or refine the individual node incidence instead of only recording class totals.
