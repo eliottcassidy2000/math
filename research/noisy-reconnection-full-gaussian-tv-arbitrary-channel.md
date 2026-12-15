@@ -37,6 +37,14 @@ In the last expression, condition on the fresh vector and both versions of the r
 ```
 Indeed expand the square: its first term is E[f_M(S_1)f_M(S_2)], and every term has a limit by bounded continuity. Conditional independence of the limiting replicas given their common Gaussian component makes the three limits cancel. Consequently the noisy TV converges to half the expected absolute difference from one of the Gaussian conditional likelihood. Letting M increase, that likelihood is exp(G−v/2) with G∼N(0,v); the normal integral is the claimed TV. The truncation is essential: this argument does not assume that the untruncated exponential of a finite collision score has bounded second moments.
 
-The calculation is about independent reads; adaptive or jointly correlated noise need not obey this channel budget. It also concerns the specified critical two-sampler comparison, not actual prime-gap dynamics.
+## Predetermined rotating channels
+
+The same proof works with an arbitrary distinct, predetermined independent channel W_t at each draw. Let C_t be its centered conditional expectation and G_t=C_t^* C_t. Replace the retained variance by
+```
+v_q = [ sum_t ||C_t f||² + sum_{t<u} tr(G_t G_u) ] / β².
+```
+The finite overlap formula follows by projecting the identity kernel onto the two read spaces, as in the [rotating-pool overlap calculation](https://github.com/eliottcassidy2000/math/blob/ca30a31a34689137ba8da35c3f58964d22c02c06/research/reconnection-rotating-pools-overlap-score-and-nested-budget.md). The replica vectors remain independent, now not necessarily identically distributed, and all martingale estimates used above were uniform in the read channel. Thus the full TV has the same Gaussian limit for any limiting v. If all projected linear and pair variances vanish, the limiting TV vanishes **at this critical scale**; finite higher-order circuits can still distinguish the laws, as in [the rotating binary circuit](https://github.com/eliottcassidy2000/math/blob/a3f86c5b54e5fcc719b5e3ac84372fa840a7b65e/research/reconnection-rotating-binary-circuit-exact-tv.md). This specifies where the pair budget is complete and where it is not.
+
+The calculation is about independent reads; adaptive or jointly correlated noise need not obey this budget. It concerns the specified critical two-sampler comparison, not actual prime-gap dynamics.
 
 Archive contrasts: [named transition rank of the binary overlap](https://github.com/eliottcassidy2000/math/commit/4da992b5686131aa4a1d7244b0f06dda2679c167), [paired Witt determinant frames](https://github.com/eliottcassidy2000/math/commit/48032685325f0119812e67ac712f9f31404d3c3f) (use the marked rather than implicit comparison), and [exact Fermat read at fixed present value](https://github.com/eliottcassidy2000/math/commit/ccf3de6fa18dfee09db55f251481472bf1631f29) illustrate distinct ways a record of which coordinate was read changes detection.
