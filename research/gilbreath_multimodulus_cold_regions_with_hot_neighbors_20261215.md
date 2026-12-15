@@ -1,0 +1,19 @@
+# Actual-prime difference panels: a cold rectangle beside two surviving hot boundaries
+
+A corollary of the [two-scale guarded core theorem](https://github.com/eliottcassidy2000/math/blob/95fbac8995b894d35d460f9c14c50d19bc362597/research/gilbreath_prime_collar_rankin_two_scale_decoupling_20261215.md). It addresses how much smoothing or uniform mixing can be demanded away from the prime-2 wall. The paired meeting of the two exterior boundaries is still unknown.
+
+## The region and the boundaries
+
+Write L=log X, take any D→∞ with D≤L^(1/3), and fix any constant a>0. For all sufficiently large X there are at least X exp(−C√L) disjoint actual prime cores in [X,2X+o(X)] with the following properties. Use half-gaps (all the primes in sight are odd), then take iterated absolute differences.
+
+- There are c log D successive depth levels, and at every such level at least c log D consecutive **interior** positions have values ≤D/2 and are divisible simultaneously by **every integer up to floor(a log log D)**.
+- The two immediately adjacent boundary entries still have heights ≫√L at every one of these levels, so the adjacent jumps at both ends are ≫√L. In particular `(1+height at boundary)/(1+height at neighboring interior)` is ≫√L/(1+D).
+- In each panel the same small-radius test continues to fail even for the first meeting between one genuine guard and a proper prefix of the core: every such one-boundary output at growing depth remains ≫√L. This is not the meeting of the two guards.
+
+For the modulus, let y=floor(a log log D), M=lcm(1,...,y), Q=2M. The prime number theorem gives log M=ψ(y)=(1+o(1))y, so Q≤(log D)^(2a+2) eventually. Apply the guarded theorem in class 1 modulo Q. If a core has r≥c₀ log D primes, all r−1 internal half-gaps are multiples of M and ≤D/2. Absolute difference preserves both bounds; at depth j the core alone gives r−1−j consecutive internal positions. In the array that includes both guards there is one additional position immediately on each side of this interval. Their drivers are exactly the successive outer entries of the interior triangle, not independent copies. The guarded theorem supplies the lower height at both sides; even the crude upper toll K·D/2=o(√L) suffices. Restrict to 0≤j≤floor(c₀ log D/2) and reduce c if needed. The adjacent jump follows because D=o(√L). Taking a proper prefix instead of the full core simply selects one of those exact left-guard folds, since the triangle is local in the input. None of the argument requires knowing the residues of the exterior neighbors.
+
+With D=L^ε, any fixed 0<ε≤1/3, the small-prime divisibility tests fail together on actual growing panels: all moduli up to a log log log X+O(1), a depth and interior width ≫log log X, with contrasts ≫L^(1/2−ε). The count is a lower count of exceptional panels, not a density or independence statement. It rules out a uniform short-run or local smoothing hypothesis in this range, not a weaker exceptional-set model, and supplies no counterexample at the wall from prime 2. In particular it does not imply the adjacent outside primes are in different residue classes.
+
+## What transferred
+
+The [actual ordered exit quotient](https://github.com/eliottcassidy2000/math/blob/acb8b6944fa6e189c53f21b179f3dd4337ae7d1c/research/gilbreath_actual_prime_exit_quotient_and_exact_survival_20261215.md) identifies the exact toll on the hot boundary. The [Witt guard calculation](https://github.com/eliottcassidy2000/math/blob/7b0d51e1b06e9cb8048c9d04199259c364b26f09/research/project11_preliminary_prime_scope_and_shrink_margin_20261215.md) suggests keeping a fixed carrier and checking each gate's margin, rather than inferring a composite from the end read. Here the carrier is one block of unedited consecutive primes. Crucially, neither ordered sweep gives the joint exit needed when the two hot boundaries finally meet.
