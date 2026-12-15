@@ -1,0 +1,27 @@
+# Tetrahedral XOR: what is intrinsic, and exactly when two Sierpiński rows cancel
+
+On four labeled vertices, the six edge marks are the same six-bit addresses as the archived [depth-three Gilbreath chambers](https://github.com/eliottcassidy2000/math/blob/3649167a5808803a39d7bdef0c399379861f0b3a/research/ramanujan_gilbreath_depth_three_64_chambers_tournament_address_and_linear_defect.md) and [size-five marked tiling chart](https://github.com/eliottcassidy2000/math/blob/18101f9e351c88b828b623bbb306a58b006bf8cc/05-knowledge/results/fermat_64_seam_tilings_27_frobenius_catalan_20261212.md). Their Boolean structure is exact on the coordinates, not on physical chamber adjacency. A sharper distinction: the difference of two tournaments is an ordinary edge mask, but to turn that mask back into a tournament needs a reference.
+
+## 1. Two tournament inputs do not intrinsically XOR to a tournament
+
+Let V=F₂^{E(K₄)}. Relative to the forward orientation of 1<2<3<4 a tournament has six bits x. A vertex permutation acts by x ↦ P_g x+b_g: b_g reverses baseline edges on which the permutation reverses the linear ordering. Thus x+y is reference-free as an unoriented mask and transforms by P_g alone. The three-input expression x+y+z has one surviving b_g and is a reference-free tournament. It is the Boolean affine operation with z as reference. No symmetric, relabeling-equivariant two-input tournament-valued operation exists, even nonlinear: take a transposition g and the pair (T,gT). Once order is forgotten the pair is fixed by g, so its output would have to be a tournament fixed by that transposition. The edge connecting the exchanged vertices makes this impossible. This argument is valid for all n≥2.
+
+A genuine Rule 90 therefore runs on relative edge masks; with a designated reference T₀ it acts on tournaments by (T_{i−1},T_{i+1})↦T_{i−1}+T_{i+1}+T₀. Reference and inputs must all be transported in the same chart. If instead one uses the center tournament from the previous row as the third input, the bit rule becomes Rule 150, not Rule 90.
+
+## 2. Exactly four affine self-maps on the tetrahedron
+
+On edge masks let P swap opposite edges and A sum the four edges sharing a vertex with the input edge. An affine map f(x)=Lx+c commuting with all vertex relabelings has L=aI+bP+dA, since the ordered edge pairs have exactly three orbits. Test the adjacent transposition (12), with b_g=e_12. The two fixed edge coordinates (12,34) force a=1, b=0 from (I+L)b_g=c+P_gc. If d=0, c is all-zero or all-one. If d=1, testing (12),(23),(34) gives precisely c={12,14,23,34} or its complement. The listed generator tests suffice for the whole relabeling group.
+
+The resulting four maps are identity, converse, and the shear x ↦ x+Ax+c for c={12,14,23,34}, with or without converse. Here Ax is constant on opposite pairs and the three pair-values sum to zero; every such mask is a 2+2 cut or zero. Both A² and Ac vanish, so the shear is an involution. Its difference mask Ax+c is always a cut, so it preserves switching classes. On unlabeled tournaments it swaps transitive with the strong type and fixes the directed-triangle-plus-source and directed-triangle-plus-sink types. Converse instead exchanges source and sink and fixes transitive and strong. Thus these affine maps induce all four elements of a Klein group on the four types; the nontrivial cut shear is not the converse. In particular, this does not make the quotient a Boolean vector space.
+
+## 3. Exact dyadic overlap of two Sierpiński seeds
+
+Use the staggered row coordinate where Rule 90 is multiplication by 1+X, as in the [polynomial method of Martin–Odlyzko–Wolfram](https://content.wolfram.com/sw-publications/2020/07/algebraic-properties-cellular-automata.pdf#page=6) after the monomial row shift. Work on the infinite line so no wrap occurs. A seed mask a at 0 contributes at time t exactly at the submasks of t; a second seed b at 2^j contributes on the translate by 2^j. Let w be popcount(t) and ℓ the run of consecutive ones of t starting at bit j (zero if that bit is zero). The overlap size is exactly
+
+    2^w − 2^(w−ℓ).
+
+To see this, compare a submask k and k+2^j. If bit j of t is zero there are no pairs. Otherwise addition increments the ℓ-bit block starting at j. All block values except the all-ones value give another admissible block, and the other w−ℓ available bits are free. The last block value would carry into a forbidden bit. Below bit j nothing changes.
+
+For nonzero seed masks a,b there are exactly 2^(w−ℓ) cells of each exclusive color a and b (merge them if equal). On overlapping cells the label is a⊕b. Thus equal seeds leave 2^(w−ℓ+1) nonzero cells, while distinct seeds make a genuine third color. At t=2^m−1 and j=0, equal neighboring seeds cancel the entire interior and leave just the two endpoints, independently of m. For example t=31 and separation 4 leave four a-only cells, four b-only cells, and 28 overlap cells; the two-gasket interval is not a simple sum of areas.
+
+Replay: tested the eight centralizer linear parts against all 64 translations, all 64 tournaments and all 24 permutations (with early rejection); only the four maps above survive. For overlap, counted k and k+2^j directly among the submasks for every t=0,…,2047 and j=0,…,10, giving 22,528 checks. This is exact for the formal parity dynamics, not a statement about Gilbreath's integer heights or a proof of the conjecture. A next useful question is which third colors remain distinct after taking a switching quotient or retaining only an unordered tournament-type record.
