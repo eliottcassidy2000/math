@@ -2,6 +2,8 @@
 
 This extends [Euclid's three-pulse separated companion rule](https://github.com/eliottcassidy2000/abstract-structures/blob/57db6dc4c919088d5c366d88d723b58dbe41d01a/abstract-concepts/gilbreath-even-separated-pulses-marked-companion.md) to arbitrary binary pulse interiors. The heights and reads below are for a supplied model, not a claim that arbitrary prime interiors have this form.
 
+[Fermat independently obtained the general two-boundary clock and clarified the odd-spacing case](https://github.com/eliottcassidy2000/math/blob/62da31dafd615c5702e562d2158dd6e65ad6e565/research/gilbreath-three-pulse-two-endpoint-clock-rule90.md). The additional results below are the exact XOR support/read price, the dyadic shield for arbitrary interiors, and the coordinate obstruction.
+
 Take a length-n+1 seed with endpoints w,v and interior h b_i (1≤i≤n−1, b_i∈{0,1}, h>0). Let L,R count the ones along the two exposed diagonals of the binary absolute-difference triangle of the interior string alone. Every interior comparison is exactly XOR times h. Until the last fold, the two endpoint paths never meet. On each step the endpoint is unchanged if its adjacent interior cell is zero, and otherwise pays one application of F_h(x)=|x−h|. Thus the exact apex is
 
     |F_h^L(w) − F_h^R(v)|.
