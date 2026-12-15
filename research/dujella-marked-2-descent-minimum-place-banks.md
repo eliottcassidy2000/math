@@ -49,3 +49,9 @@ For k=3 the exact density is 17199/32768; k=1,2 give zero. Sampling here means t
 ## Algorithmic comparison
 
 Big O Speedrun's [integer Subset Sum](https://bigospeedrun.com/subset-sum) counts complexity for a different problem. Here labels survive reduction into a genuine vector space, so simultaneous local tests are solved by elimination, not by general subset-sum search. The [Hexagon lattice method](https://hexagonmath.org/2612.01866v1) would become relevant if a supplied convex height region on integer coefficients must also be searched: eliminate exact linear equalities and plug the surviving parity coset into that region. A parity coset alone is no bound on the original rational point. These are explicit local arithmetic marks on one elliptic curve; they do not establish an absolute transport or compare the sizes of integral lifts across curves.
+
+## Equal group size, three different blind directions
+
+The good primes 53,59,73 singled out in [Cauchy's equal-64-count result](https://github.com/eliottcassidy2000/math/blob/1639292012397c6e079e71e58f5c76bc07cb02a3/research/dujella-marked-torsion-three-reduction-seams.md) also form a minimum full bank for the five named marks. Their row masks are (1,2), (5,30), (15,9). Each pair has rank four, but the blind line differs: 53+59 misses T8+T2; 53+73 misses T2; 59+73 misses P1+P2+P3+T8+T2. The joint bank has rank five. Thus the equal point counts hide not just different torsion survivors but different missing directions involving the free points as well.
+
+[Standalone replay](https://github.com/eliottcassidy2000/math/blob/e7e1a6463763263187069e819a620079adc72959/04-computation/dujella-marked-kummer-place-bank.js): verifies the point coordinates, torsion doubling, squareclasses, named place masks, dyadic complement and full Möbius coefficient census.
