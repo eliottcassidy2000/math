@@ -15,7 +15,7 @@ The two marked large slots are the **same function** x−80, not two independent
 (a−w−2,a−2)
 (w).
 ```
-Thus the apex equals w. Without assuming the order inequality, for a≥2 the exact apex is ||| |w−a|−1 |−1 |− |a−2||, with the outer signs interpreted as the difference of the two nonnegative last arms. The simplified branch is what lets one reuse the paired large slots without reading either separately.
+Thus the apex equals w. Without assuming the order inequality, for a≥2 write z=|w−a| and b=|z−1|. Then the exact two final arms are |b−1| and |a−2|, and the apex is the absolute difference of those arms. The simplified branch is what lets one reuse the paired large slots without reading either separately.
 
 ## Sharp final entrance into the companion chamber
 
