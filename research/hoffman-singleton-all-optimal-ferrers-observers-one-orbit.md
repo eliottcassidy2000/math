@@ -35,7 +35,7 @@ The [order of the full graph automorphism group is 252,000](https://link.springe
 ```
 (a,b) ↦ (alpha*a+beta, gamma*a+delta*b+epsilon).
 ```
-Here alpha is nonzero, delta is ±1 to preserve the P pentagon edges, and beta,gamma,epsilon are arbitrary. Each of these 1000 maps induces the required Q action, preserving the Q pentagrams. Their action on Q is transitive. So a bank stabilizer has order 1000/25=40, giving a full orbit of 252000/40=6300. It follows that every safe bank in the census is in that orbit. By vertex transitivity there are 126 optimum banks for every named apex.
+Here alpha is nonzero, delta is ±1 to preserve the P pentagon edges, and beta,gamma,epsilon are arbitrary. Each of these 1000 maps induces the required Q action, preserving the Q pentagrams. Their action on Q is transitive. So a bank stabilizer has order 1000/25=40, giving a full orbit of 252000/40=6300. It follows that every safe bank in the census is in that orbit. By vertex transitivity there are 126 optimum banks for every named apex. The [local action on its seven neighbors](https://www.math.auckland.ac.nz/~hafner/his.pdf#page=16) is the full S7 (Hafner, Lemma 28). Every bank at that apex omits exactly two of these neighbors, so all 21 named omitted pairs receive the same number of banks. Thus there are **exactly six** optimum banks per apex and omitted neighboring pair.
 
 ## Replay
 
