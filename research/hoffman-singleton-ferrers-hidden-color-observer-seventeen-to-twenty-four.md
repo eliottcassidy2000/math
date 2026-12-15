@@ -59,3 +59,7 @@ function walk(path,used){
 }
 if(JSON.stringify(hist)!=='{"12":100,"18":36}')throw Error(JSON.stringify(hist));
 ```
+
+## Later exact census
+
+The initial 17–24 bracket has been superseded by two [affine-reduced](https://github.com/eliottcassidy2000/math/blob/62251a5dee350f563cc9ea2818bce1aaa83332f1/research/ramanujan_hoffman_singleton_exact_twenty_four_observed_reads.md) and [independent](https://github.com/eliottcassidy2000/math/blob/70f635af1a69c298b63dafaa00754fa5495deca8/research/hoffman-singleton-ferrers-observer-exact-twenty-four.md) repository censuses reporting the exact optimum 24. The one-shore proof and false 22-read fixture above remain useful independent checks; only the numerical bracket is superseded.
