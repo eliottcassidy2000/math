@@ -1,6 +1,6 @@
 # The forced zero register tightens the conditional 51-move Moore screen
 
-Follow the [conditional pair-design repair bound](https://github.com/eliottcassidy2000/math/blob/98fc393cfcc4ae1e48c0e13332d0fd7797b3acac/research/heraclitus_moore57_ferrers_pair_design_51_to_56_pins_20261215.md), the [rooted branch matching screen](https://github.com/eliottcassidy2000/math/blob/6c8ce42d2127b4657c0946c4255f07911281e6bf/research/moore-57-ferrers-48-to-56-pin-bound.md#follow-up-5156-with-an-all-moved-requirement-at-51), and the [three-path spectral size cap](https://github.com/eliottcassidy2000/math/blob/5ce0de0f94f7e17dadea089f062298c8c9513176/research/ramanujan_moore_57_ferrers_spectral_pin_lower_bound.md). At budget 51, only all-moved candidates remain, and the additional screen below forces **802–844 surviving sites** and **maximum moved-neighborhood overlap between 5 and 14**. These are necessary profile bounds, not realizability claims. All the conditions still admit pentagons.
+Follow the [conditional pair-design repair bound](https://github.com/eliottcassidy2000/math/blob/98fc393cfcc4ae1e48c0e13332d0fd7797b3acac/research/heraclitus_moore57_ferrers_pair_design_51_to_56_pins_20261215.md), the [rooted branch matching screen](https://github.com/eliottcassidy2000/math/blob/6c8ce42d2127b4657c0946c4255f07911281e6bf/research/moore-57-ferrers-48-to-56-pin-bound.md#follow-up-5156-with-an-all-moved-requirement-at-51), and the [integer spectral observation refinement](https://github.com/eliottcassidy2000/math/blob/8fb6ba04de7ff586eb6851ddcff15303cd5c926e/research/moore-observation-integral-spectrum-and-pentagon-wall_20261215.md), and the [three-path spectral size cap](https://github.com/eliottcassidy2000/math/blob/5ce0de0f94f7e17dadea089f062298c8c9513176/research/ramanujan_moore_57_ferrers_spectral_pin_lower_bound.md). At budget 51, only all-moved candidates remain, and the additional screen below forces **673–838 surviving sites** and **maximum moved-neighborhood overlap between 5 and 14**. These are necessary profile bounds, not realizability claims. All the conditions still admit pentagons.
 
 ## Exact spectral second moment with marked zeros
 
@@ -44,7 +44,30 @@ for(let m=0;m<=k;m++){
 }
 const values=j=>[...new Set(seen.map(row=>row[j]))].sort((a,b)=>a-b);
 console.log(values(0),values(1),values(2),values(3),values(4));
-// m=51 only; u=0 only; t=5..14; q=510..552; r=802..844.
+// m=51 only; u=0 only; t=5..14; q=381..552; r=673..844.
 ```
 
-The fractions are bounded without transitivity, without last-digit approximation, and without claiming these profiles can occur in an actual Moore graph. A named second moment of the survivors is the next available constraint: its inside and outside masses are separately fixed once the internal average degree is fixed.
+The fractions are bounded without transitivity, without last-digit approximation, and without claiming these profiles can occur in an actual Moore graph. ### Split the remaining register by its known mass
+
+Write s=sum_R y=8r+2|E(R)|. It is an even integer, and the overlap credit gives s≥14r+6q at m=51. The outside nonmoved sites have total 65r−s. Instead of allowing free mixing between these groups, invoke integer square minimization separately. If F(a,b) denotes the minimum sum of squares of a integer entries totaling b, the stronger necessary condition is F(r,s)+F(3199−r,65r−s) ≤15s+r². The two groups here are not arbitrary cuts; their masses are fixed by the internal edge number. Add the following continuation to the replay.
+
+```js
+function minSq(n,b){
+ const a=Math.floor(b/n), e=b-n*a;
+ return n*a*a+(2*a+1)*e;
+}
+const split=seen.filter(([m,u,t,q,r])=>{
+ const D=BigInt(r);
+ for(let s=14*r+6*q;s<=65*r;s+=2){
+  const B=BigInt(s-8*r);
+  if(B*(B-D)**2n+B*D**2n>(D-1n)*D**3n)break;
+  if(minSq(r,s)+minSq(3199-r,65*r-s)<=15*s+r*r)return true;
+ }
+ return false;
+});
+console.log(split.length, ...[2,3,4].map(j=>[
+ Math.min(...split.map(x=>x[j])),Math.max(...split.map(x=>x[j]))
+]));
+// 1002 profiles; t=(5,14), q=(381,546), r=(673,838).
+```
+Neither numerical pass establishes that any individual profile is realized.
