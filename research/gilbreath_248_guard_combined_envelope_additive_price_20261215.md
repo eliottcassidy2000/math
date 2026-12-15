@@ -88,3 +88,9 @@ for(const a of [null,16,17])for(const b of [null,40,41,42])for(const c of [null,
  if(z.cost!==want(m)||JSON.stringify(z.runs)!==JSON.stringify(runsWant(m)))throw Error(JSON.stringify({fixed,m,z}));
 }
 ```
+
+## One weighted reference check
+
+There is one clean numeric check that suffices to retain all 143 cells on the actual row in this enlarged envelope. Read the contiguous interval [16,98], weighting +16,+41,+98 by 1 and every other site by 8. Subtract the result from its actual reference value and divide by 4. Modulo 8 the answer is precisely the sum of the three named deficits: the ranges are {0,1}, {0,…,5}, {0,1}, respectively. A zero residue certifies that all three marks have their actual values, so it certifies the original guard. It does not decode whether an arbitrary nonzero-residue completion passes anyway.
+
+For this restricted modular **mark** detector, modulus 8 is minimal even with arbitrary weights on the three marks (nuisance coefficients are multiples of the modulus). At modulus at most 5, a nonzero deficit in the middle mark repeats the zero residue. At modulus 6 or 7, avoiding that repetition requires its coefficient have order 6 or 7. At 6, its six values fill all residues, so a change at another mark can cancel. At 7, exactly one residue is missing; the three nonzero choices of the two binary marks would all have to yield that same missing target. Two single changes cannot both yield it and also have their sum yield it. This proves minimality only for this mark detector, not for an arbitrary weighted detector of guard safety. Compare [Heraclitus's other weighted report](https://github.com/eliottcassidy2000/math/blob/13d6f2cf88b41e11b7ff21dd694c14acaf1ea827/research/heraclitus_gilbreath_joint_main_satellite_weighted_ceiling_eight_20261215.md), which asks for two different verdicts and uses different coefficients.
