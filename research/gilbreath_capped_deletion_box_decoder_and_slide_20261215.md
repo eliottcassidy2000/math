@@ -25,6 +25,10 @@ For the three transitions between the four sources above, the incoming primes ar
 
 As a separate finite diagnostic, one can label each DP step by the number of gaps in source indices that skip at least one prime on either arm, and charge the seam in the same way. These nonempty skipped intervals are precisely the deletion runs when both endpoints are kept. At the 16,883 parity-zero fixture, 88 of the 132 repairs use 14 runs (one pair of adjacent deletions) and 44 use 15 runs (all isolated). At any of the four sliding parity-one fixtures, counts for 12,13,14,15 runs are 2,520,17,850,37,170,28,560. At 135,599 counts for 13,14,15 runs are 40,260,60. These are finite classifications of edited tapes, not statements about the Gilbreath wall.
 
+### Reproduce the run profiles with the same rectangles
+
+Use an integer polynomial instead of a scalar in each cell. Split the incoming rectangle at its topmost allowed predecessor offset on each axis, separating a'=a from a'<a and b'=b from b'<b. Each of the resulting at most four rectangles is still a prefix-sum query, and carries a factor z for each strict inequality: precisely that many arms have deleted one or more labels before the new endpoint. Initialize the pinned-left polynomial to one only at 0, and take terminal right index n−1. At the seam multiply by z if s>lastLeft+1; it is the only remaining candidate deletion run. The z^r coefficient counts tapes with r deletion runs. With degree bounded by k this uses O(q(k+1)^4) integer coefficient operations and O((k+1)^3) storage. Alternatively the scalar sum at z=1 is the unweighted counter below.
+
 ## Reproduction
 
 The counter was also compared against all retained subsets on 2,400 synthetic odd-label fixtures with both endpoint counters checked. The literal prime slide fixture and the unchanged own-cap totals can be reproduced directly:
