@@ -1,0 +1,21 @@
+# Open pair conflicts do not test joint tournament switching
+
+[Gu’s open-coloring manuscript](https://github.com/FireflySentinel/open-coloring-axiom/blob/main/paper/oca.pdf), Observation 2.1, encodes an open graph as conflicting partial binary assignments, marking an edge by two disjoint basic neighborhoods; Lemma 2.2 uses closed independent sections and finitely witnessed rectangular cuts. The [tournament triangle-parity archive](https://github.com/eliottcassidy2000/math/blob/289b3bc2fcdd89f0ad2d9c3df92e4fe1256b1e11/research/tournament-triangle-parity-entropy-switching-gilbreath-circuit.md) instead treats triangle XORs as observations of a fixed labeled switch class. If each chart gets its *own* unknown switch, what remains finite and open is a higher-arity conflict, not in general a pair conflict.
+
+A chart specifies arc bits x^C_uv on some edges of a fixed labeled graph; extend the final orientation arbitrarily to missing edges of the complete graph. To glue a family, require shared bits x_uv and a separate vertex switch s^C_u in each chart:
+```
+x_uv = x^C_uv + s^C_u + s^C_v     in F_2.
+```
+For one chart, the difference is a switch iff it sums to zero around every cycle of its edge graph: use vertex potentials obtained by integrating along a spanning forest, and check each remaining edge against its fundamental cycle. Thus a chart prescribes exactly its cycle parities. The whole family glues iff every finite F_2 linear relation between the prescribed cycle vectors holds also between their marked values. This is just solvability of the joint row system. For countably many labeled vertices and arbitrary charts, compactness of the product of binary shared edge variables shows an obstruction still has a finite witness. With the product topology for partial charts, where every edge detection of 0, 1 or unspecified is clopen, failure in each fixed finite arity is relatively open: fix the finitely many specified values in a witness.
+
+## Arbitrarily large minimal obstructions from triangulated spheres
+
+For k=4 use the four faces of a tetrahedron. For any even k>=6 use a bipyramid over a cycle of length k/2. Take one **complete** three-vertex tournament per face. Prescribe even triangle parity except on one face, where it is odd. A parity value is realized by an arbitrary triangle orientation with that parity. In the whole family, the face vectors sum to zero because every edge appears twice, but the marked values sum to one. Every proper subfamily glues: any zero sum of triangle vectors must contain either both faces through each edge or neither, and the face-dual graph of the bipyramid (or tetrahedron) is connected. Thus the only nonempty relation uses all k faces. Every proper subfamily is independent and has a common global completion after chartwise switches.
+
+Already the tetrahedron refutes the claim that all pairwise compatible marked tournament charts glue. More generally, no fixed finite arity detects all joint obstructions, even when each local chart is a complete three-vertex tournament. The lost datum is the full face relation, not the rank or observation of a single face.
+
+## A Cantor family invisible to the entire pair-conflict graph
+
+Fix any such k and take countably many disjoint edge blocks, one for each ordered k-tuple of disjoint basic cylinders in Cantor space. Put a copy of the inconsistent k-face bank on each block. For a binary infinite word t, its chart on a block includes just face i if t lies in cylinder i, and otherwise no edges of that block. It includes no edges between blocks. This continuously and injectively assigns each t a partial tournament chart on one countable labeled vertex set. Fewer than k charts can be glued on every block, hence jointly. For any k distinct t there is a block of disjoint cylinders separating them into all k roles, so those charts cannot be glued. In particular the pair-conflict graph is empty although even countably many jointly gluable families cannot cover the continuum of charts.
+
+This is a precise obstruction to a *reduction* of gauge gluing to pairwise open coloring. It neither conflicts with OCA (the pair graph really has chromatic number one here) nor supplies a source-level absolute-shtuka descent datum. The algebraic remedy is to retain the finite higher-arity cycle relations on the same shared edge variables.
