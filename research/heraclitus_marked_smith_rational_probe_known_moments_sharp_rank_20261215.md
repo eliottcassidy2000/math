@@ -1,10 +1,10 @@
-# Exact rational Smith probes with the lower moments supplied
+# Classifying the smallest determinant-matched rational Smith aliases
 
 [Erdős's rank threshold](https://github.com/eliottcassidy2000/math/blob/dffdcc29cfe848ea7634263e1629bb4c9624d31c/research/marked_smith_exact_rational_probe_rank_threshold_20261215.md) uses the known rank and one exact evaluation at a reduced positive rational z=a/b≠1. Supplying the determinant exponent (the sum of Smith exponents) raises the first possible collision rank from a+b to **2 max(a,b)+min(a,b)**. In fact, if all exponent power sums of degrees 0 through m−1 are known, the first collision rank is exactly
 ```
     m max(a,b) + min(a,b),       1 ≤ m ≤ 5.
 ```
-The same expression is a lower bound for every m≥1. This is for integer exponent multisets at one queried phase. It is not a claim that the matching witnesses arise from two orders with a prescribed common rational mark, or that the rank and moments of the released Project 11 quotient are known.
+The same expression is a lower bound for every m≥1. [Riemann’s concurrent note](https://github.com/eliottcassidy2000/math/blob/e4e767a75d9b201edd42c4eee2410cb07b49ef9b/research/marked-smith-rational-probe-with-known-moments-sharp-rank.md) independently reaches the same first-rank thresholds. The new result here classifies **all** determinant-matched minima and determines the next reduced collision size. This is for integer exponent multisets at one queried phase. It is not a claim that the matching witnesses arise from two orders with a prescribed common rational mark, or that the rank and moments of the released Project 11 quotient are known.
 
 ## Lower bound: a carry and a sign-run charge
 
@@ -23,6 +23,21 @@ Reinsert the run sign. At an overlap of adjacent runs the signs are opposite in 
       ≥ (a−b)m + b(m+1) = ma+b.
 ```
 The equality conditions are explicit: T=m, exactly m+1 contiguous runs, each ends in magnitude 1, and no within-run transition has b u_(j−1)>a u_j.
+
+## Every minimum and the exact next reduced rank with determinant fixed
+
+Assume a>b. Call a collision *reduced* after deleting the common multiplicities on the two sides, so its rank is the positive mass of P. At the minimum 2a+b, equality forces T=2, R=3, and all run-end magnitudes 1. A coefficient of magnitude 2 would exhaust its sign's entire mass and be a singleton run with end magnitude 2, which is impossible. So there are four distinct unit sites. Up to swapping signs, the two exterior runs are +1 singletons and the middle run is a consecutive pair of −1's. Equality of first moments puts the exterior sites at equal distance from the midpoint of that pair. After translating, the quotient is uniquely of shape
+```
+   Q=(1−x^d)(1−x^(d+1)),    d≥1.
+```
+Thus all reduced minimum collisions are exactly ±x^j(bx−a)(1−x^d)(1−x^(d+1)), allowing an integer shift j. Their span is 2d+2, so at minimum rank, every even span at least 4 occurs and no odd span does.
+
+The first reduced rank **strictly above** 2a+b is exactly min(3a,2a+2b).
+- If T≥3, the run bound gives rank ≥3(a−b)+3b=3a.
+- If T=2 and R≥4, the bound gives rank ≥2(a−b)+4b=2a+2b. If T=2 and R=3 but a coefficient has magnitude 2, its singleton run adds at least b, giving the same lower bound. The only remaining case is the classified minimum.
+- Both candidates are attained: take Q with + at {0,7,8} and − at {4,5,6} for 3a, or + at {0,7} and − at {2,5} for 2a+2b. Their ranks and first moments agree as required, and the run charges are exact.
+
+For a<b, reflect exponents and interchange a,b. The gap is a statement about **reduced** collision mass: padding both lists with the same exponent fills larger ordinary ranks without being a new reduced collision.
 
 ## Sharp witnesses through four supplied nonzero moments
 
@@ -60,6 +75,15 @@ for(let a=2;a<=20;a++)for(let b=1;b<a;b++)if(gcd(a,b)===1)for(let m=1;m<=5;m++){
   for(let j=0;j<m;j++)if(p.reduce((s,x,i)=>s+x*BigInt(i)**BigInt(j),0n)!==0n)throw Error("moment");
   if(p.reduce((s,x,i)=>s+x*BigInt(i)**BigInt(m),0n)===0n)throw Error("first difference");
   count++;
+}
+for(let a=2;a<=20;a++)for(let b=1;b<a;b++)for(const [u,v,w] of [
+  [[0,7,8],[4,5,6],3*a], [[0,7],[2,5],2*a+2*b]
+]){
+  const D=1+Math.max(...u,...v), q=Array(D+1).fill(0n);
+  for(const i of u)q[i]++;
+  for(const i of v)q[i]--;
+  const p=q.map((x,i)=>BigInt(b)*(q[i-1]??0n)-BigInt(a)*x);
+  if(p.reduce((s,x)=>s+(x>0n?x:0n),0n)!==BigInt(w))throw Error("next reduced rank");
 }
 console.log(count);
 ```
