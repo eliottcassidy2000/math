@@ -43,3 +43,7 @@ for(let M=1;M<=24;M++){
 }
 if(!seen)throw Error('no witnesses');
 ```
+
+## Squaring dynamics: a sharp interpretation of the depth
+
+For any modulus F_n, the maximum squaring preperiod on units is exactly max_{p|F_n} v₂(p−1). Indeed CRT reduces one orbit to the prime-power components. A unit's order loses one factor of two at each squaring until it is odd; the cyclic unit group mod p^e has order p^(e−1)(p−1), and its largest two-part can be attained by a choice of local generator. For a nonunit component the p-valuation doubles at every step until it reaches e, so at most ceil(log₂ e) steps suffice. Here e<2^n since p≥3 and p^e≤F_n. In a composite Fermat number one has n≥5 and v₂(p−1)≥n+2, so nonunits never increase the overall maximum. Thus on the entire ring the maximum preperiod is exactly max_{p|F_n} v₂(p−1). The new inequality gives a uniform composite-case upper bound 2^(n−2)−1, versus the prime-case preperiod 2^n. This is a cutoff on an actual iteration observable, not a method that decides the two cases without resolving the arithmetic.
