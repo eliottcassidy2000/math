@@ -38,3 +38,79 @@ for(let d=0;d<5;d++){
 ```
 
 The common multiplier fixes ratios but is observable on the individual fourth defects. Whether that simultaneous ambiguity lifts beyond precision 25 is a different question. Neither the quotient nor its ambiguity identifies a formal pivot in a Lean source.
+
+## The next digit: the shared ambiguity splits on 90% of mixed quotient words
+
+The independent [three-read census](https://github.com/eliottcassidy2000/math/blob/b3344cbf6f24856dc29d93eb9886c1033f8f30d2/research/project11_actual_fourth_defect_movable_quotient_three_reads.md) counts the mod-25 words. To distinguish the common multiplier from a genuine all-digit invariance, lift the comparison to mod 125.
+
+Each mixed mod-25 word represents five coarse donor pairs. Each such coarse pair contributes an affine 3-plane of 125 next-digit quotient words. For 2,250 of the 2,500 mixed mod-25 words these five planes are disjoint; for the other 250 they are identical. **No intermediate splitting occurs.** The persistent words are exactly 25 each at the ten ordered residue pairs corresponding to the unordered pairs {0,1}, {0,2}, {0,4}, {2,3}, {2,4}. Thus there are 1,437,500 mixed words mod 125. Their ordered pair multiplicities at this precision are respectively 5 (split) and 25 (persistent).
+
+To justify the finite reduction, put a=a0+5h and b=b0+25k with fixed a0<5,b0<25. The analytic dependence in the marked decoder shows each coefficient of E is independent of a modulo 5 as a polynomial after substituting the correcting digit series. Terms quadratic in 5h are therefore divisible by 125, as are terms quadratic in 25k and mixed terms. The two high increments are affine and their direction vectors are the lower tangents u_d,v_d, because Taylor differentiation of the first a-dependent and b-linear terms uses the same reduced expressions. The replay below separately checks those two increments at every coarse donor. Dividing two defects multiplies W_d+W_e by the residue of the quotient. At each fixed mixed coarse word the subspace is therefore the same across all five representatives: only translations can differ, and two cosets either agree or are disjoint. The reported multiplicities follow since mapping the 25×25 pairs of free next digits onto each 125-word coset has fibers of size five.
+
+Append the following to the same pinned upstream replay. It compares the affine cosets directly instead of enumerating all 9,765,625 ordered pairs of mod-125 defects.
+```js
+const J4=fixture(4), J5=fixture(5), coarse=[];
+const mm=(x,y)=>mul(x,y,5);
+function ep(a,b) {
+  const ts=[];
+  for(let t=mod(2*b*b,5);t<25;t+=5) if(J4.solve(a,b,t)) ts.push(t);
+  if(ts.length!==1) throw Error("correction at 25");
+  const hits=[];
+  for(let t=ts[0];t<125;t+=25) {
+    const q=J5.solve(a,b,t);
+    if(q) hits.push(q.E.map(x=>mod(x,125)));
+  }
+  if(hits.length!==1) throw Error("correction at 125");
+  return hits[0];
+}
+function inverse125(e) {
+  let z=e, i=V(1);
+  for(let n=3123;n;n>>=1,z=mm(z,z)) if(n&1)i=mm(i,z);
+  for(const m of [25,125]) i=mul(i,add(V(2),scale(mul(e,i,m),-1,m),m),m);
+  if(!eq(mul(e,i,125),V(1))) throw Error("inverse");
+  return i;
+}
+for(let a=0;a<5;a++)for(let b=0;b<25;b++){
+  const e=ep(a,b); coarse.push({a,b,d:b%5,e,iv:inverse125(e)});
+}
+const ds=[...Array(5).keys()];
+const get=(a,b)=>coarse.find(x=>x.a===a&&x.b===b);
+const tang=(X,D,h)=>mm(X.map((x,j)=>{
+  if((x-D.e[j])%h) throw Error("lower digits changed");
+  return mod((x-D.e[j])/h,5);
+}),D.iv);
+const W=ds.map(d=>{
+  const o=get(0,d),u=tang(get(1,d).e,o,5),v=tang(get(0,d+5).e,o,5);
+  for(const q of coarse.filter(x=>x.d===d)){
+    if(!eq(tang(ep(q.a+5,q.b),q,25),u)||
+       !eq(tang(ep(q.a,q.b+25),q,25),v)) throw Error("tangent");
+  }
+  return ds.flatMap(i=>ds.map(j=>add(scale(u,i,5),scale(v,j,5),5)));
+});
+const uniq=L=>[...new Map(L.map(v=>[v.join(),v])).values()];
+const P=W.map(X=>W.map(Y=>uniq(X.flatMap(x=>Y.map(y=>add(x,y,5))))));
+const B=new Map();
+for(const x of coarse)for(const y of coarse)if(x.d!==y.d){
+  const z=mul(x.e,y.iv,125), k=z.map(v=>v%25).join();
+  if(!B.has(k)) B.set(k,[]);
+  B.get(k).push([x.d,y.d,z]);
+}
+const hist={}, persistent={};
+for(const L of B.values()){
+  if(L.length!==5) throw Error("coarse fiber");
+  const C=new Set();
+  for(const [d,f,z] of L){
+    if(d!==L[0][0]||f!==L[0][1]||P[d][f].length!==125) throw Error("fiber type");
+    const top=z.map(v=>Math.floor(v/25));
+    C.add(P[d][f].map(w=>add(top,mm(z,w),5).join()).sort().join(";"));
+  }
+  hist[C.size]=(hist[C.size]||0)+1;
+  if(C.size===1){
+    const k=L[0].slice(0,2).join(); persistent[k]=(persistent[k]||0)+1;
+  }
+}
+if(hist[1]!==250||hist[5]!==2250||Object.keys(hist).length!==2||
+   Object.keys(persistent).length!==10||Object.values(persistent).some(n=>n!==25))
+  throw Error("quotient census");
+console.log({hist,persistent});
+```
