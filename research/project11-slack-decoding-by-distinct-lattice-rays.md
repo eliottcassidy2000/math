@@ -34,6 +34,16 @@ Three archive moves suggested the refinement:
 
 The parallel [marked Smith-clock examples](https://github.com/eliottcassidy2000/math/blob/11da2202bd22b61a6c93f81407dcbe594f5d1700/research/marked-smith-clock-first-fourth-order-in-reduced-orders.md) show why aggregate matches are not a substitute for subtracting exact repeated mass: equal low moments need not represent the same packet. None of these arguments transports raw auxiliary slots, proves the source prime selector, or constructs an absolute shtuka.
 
+## Exact height at the first packet ambiguity, with and without a marked divisor
+
+The independently developed [first-ray census](https://github.com/eliottcassidy2000/absolute-shtuka/blob/359a53295d2500b8e8cfad5eb46b62a93fce4bef/sources/project11-slack-exact-ray-census.md) stops the geometric replay at the first competing slope. The packet question goes much farther. Using the [marked divisor move](https://github.com/eliottcassidy2000/math/blob/dd4a575cd3885f2a64f3c34141b890c2757c5fec/research/ramanujan_project11_slack_decoder_known_denominator_factor.md), let Q=Gq with G a **certified** divisor (or G=1 if none is known). Here B admits only the empty error set and single packet errors, so there are just six ways to choose the omitted modulus b=1 or b=P_i. For each b the entire permissible bank is the union of at most m progressions:
+```
+G(1−mr) q ≡ d mod mM/b,     d=0,…,m−1.
+```
+This follows by dividing Q−d by m to get c; the congruence simultaneously imposes integrality and the retained packet agreements. Each progression is found by one gcd and modular inverse. Retain Q unit at **all** packets, including the omitted one. Check the value by cross multiplication with 14/243, so repetitions of that value do not create ambiguity. This progression audit enumerates allowed error sets; the ray census above does not.
+
+With G=1, the first actual competitor occurs at **X=80,204**, with (Q,d)=(80,204,15), agreeing everywhere except mod 19. Thus the exact uniqueness horizon is 80,203, not 6,317. With G=9 the horizon is **160,370**: the first alternative is (160,371,10), disagreeing only at the effective mod-17 packet. These are sharp abstract packet thresholds, not thresholds restricted to the original source's prime-power denominators.
+
 ```js
 const gcd=(a,b)=>b?gcd(b,a%b):a<0n?-a:a;
 const min=(a,b)=>a<b?a:b;
@@ -88,4 +98,30 @@ for(const [X,k] of [[3000n,1],[6317n,1],[6318n,2]]){
  if(k===2)assert(String(R[1].q)+","+String(R[1].z)==="309538,155");
  assert(R.filter(x=>valid(x,m,X,r,P,B)).length===1);
 }
+function inverse(a,m){
+ let [r,s,x,y]=[mod(a,m),m,1n,0n];
+ while(s){const k=r/s;[r,s,x,y]=[s,r-k*s,y,x-k*y];}
+ if(r!==1n)throw Error("non-unit");
+ return mod(x,m);
+}
+function alternatives(G,X){
+ const hits=[];
+ for(const bad of [1n,...P]){
+  const l=m*M/bad,a=G*(1n-m*r),g=gcd(a,l);
+  for(let d=0n;d<m;d++){
+   if(d%g)continue;
+   const h=l/g,t=mod((d/g)*inverse(a/g,h),h);
+   for(let q=t||h;G*q<=X;q+=h){
+    const Q=G*q;
+    if(gcd(Q,M)!==1n||Q*5n===243n*d)continue;
+    hits.push([Q,d,bad]);
+   }
+  }
+ }
+ return hits;
+}
+assert(alternatives(1n,80203n).length===0);
+assert(String(alternatives(1n,80204n))==="80204,15,19");
+assert(alternatives(9n,160370n).length===0);
+assert(String(alternatives(9n,160371n))==="160371,10,17");
 ```
