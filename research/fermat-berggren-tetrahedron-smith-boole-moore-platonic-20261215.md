@@ -12,6 +12,12 @@ Indeed use AP−P, BP−AP, CP−BP, with A=[[1,-2,2],[2,-1,2],[2,-2,3]], B=[[1,
 
 **Exact Smith factors: (2, 2h, 2xy). Exact Euclidean volume: (4/3)xyh.** Divide the displayed matrix by 2. Its entry gcd is one, since it contains coprime x and y. The minors joining the last two columns have gcd xy. The cross product of the first and last columns has entries with gcd xh. The cross product of the first two has entries with gcd y·gcd(x,v): after removing y its entries are x+v, 2x, −2x−v, which generate (x,v). Hence the total minor gcd is gcd(xy,xh,y·gcd(x,v)) = gcd(y,h)gcd(x,v), because gcd(x,y)=1. Now gcd(y,h)=2n, gcd(x,v)=m−n, and h=2n(m−n). The normalized determinant is −xyh. Its Smith factors are therefore 1,h,xy (indeed xy/h=m(m+n)); restoring the scalar 2 gives the result. This proves that these are four affinely independent Euclidean vertices, not just four names. The root (3,4,5) has Smith factors (2,4,24) and volume 32. The face formed by the children is not generally equilateral, and the tetrahedron is not asserted to be regular.
 
+**The unmarked Smith factors recover the marked arithmetic triple.** They give h and P_0=xy. From z=x+y−h and z²=x²+y²,
+```
+x+y = P_0/h + h/2.
+```
+The legs are the two roots with that sum and product; parity names the even leg, and z follows. Thus the full Smith list distinguishes every primitive parent in this convention even though their local Boolean stencil is identical.
+
 The Boolean stencil collapses P, AP, BP and CP to the *same point* modulo two. The third child CP already separates from both AP and BP modulo four because their difference has first coordinate 2 mod 4. The closest pair is AP and BP: their difference is 2y(2,1,2) and its minimum 2-adic coordinate valuation is 1+v₂(y). Thus the least modulus 2^k that distinguishes all the **children** is k=2+v₂(y), unbounded over primitive triples. This cutoff concerns the child face, not the parent-versus-child separation.
 
 ## Fermat marks, Moore closure and literal regular maps
