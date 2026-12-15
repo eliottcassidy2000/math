@@ -1,0 +1,3 @@
+# Finite radial polar observer
+
+For a fixed unit direction in the Project 11 cone, the sum of two squared radial distances minus twice the squared radius is E−2RA. E is the summed squared norms; A is the summed polar pairings. Two distinct radii recover both exactly. With known A=0 the ordinary summed excess at R is at most 2(sqrt(R²+E/2)−R), attained in the Euclidean plane. Ordinary finite excess need not vanish. One-radius ambiguity and exact error amplification are in the [original-source comparison and proof](https://github.com/eliottcassidy2000/absolute-shtuka/blob/789bdedd48fa3ba1dc2e8afa82a6e499551bb8c1/sources/heraclitus-project11-busemann-two-finite-reads-sharp-pair-defect-20261215.md). This is a geometric test, not an arithmetic height bound.
