@@ -1,0 +1,25 @@
+# Two refinements of the degree-seven quartic-support bound
+
+The [contained-CI calculation](https://github.com/eliottcassidy2000/math/blob/7c68eab3bdd277aebd3fd38933b55cfbb77540df/research/hodge-contained-ci-surface-quartic-normal-jet-budget.md) pays for singular points on a smooth surface S in a smooth sextic fourfold X, with degree-seven section Y. We use the same fixed geometric setup; neither result constructs a certificate for the eight-plane case.
+
+## Intrinsic polars pay less on reduced branches
+
+Suppose S is a smooth complete intersection in a linear P^r, with defining degrees d_1,…,d_(r−2), S⊂X but S is not contained in Y. Write C=Y|S=Σ m_i C_i and let R=Σ_(m_i≥2)m_i deg C_i. Set b=e−1+Σ(d_i−1) for a section of degree e (here e=7) and let B=e+4. For every collection of isolated ordinary quartic points of Y on S, its size n_4 satisfies
+```
+  12 n_4 ≤ min(b,B)·(e deg S−R) + B R.
+```
+Indeed, the cofactors of every (r−2) by (r−1) submatrix of the homogeneous Jacobian of S give tangent derivations. Their coefficients have degree Σ(d_i−1), and they span the affine cone tangent directions away from the origin by smoothness. Applied to the polynomial of Y they give sections of degree b on S; each vanishes to order at least 3 at every stated point. This last statement follows locally by dehomogenizing: the derivation differs from an ordinary tangent derivative only by an Euler multiple of the section itself, which vanishes to order at least 4. At the generic point of a reduced component, a transverse tangent derivative inside S is nonzero. A generic linear combination of these intrinsic polars therefore cuts every reduced component properly. Alternatively, the ambient coefficients of dD∧dF have degree B, vanish to order at least 3 on S at the marked points (D is the equation of Y on X), and have no curve of common zeros in Y by the isolatedness assumption. A generic combination cuts all components properly; use it for repeated components, and also for the reduced ones if it has smaller degree. For each component, its paid local intersection at a marked point is at least 3 m_i mult_P(C_i), by local Bézout on the smooth S. Since mult_P(C)≥4, summing costs at least 12 per quartic. Nothing assumes transversality of the curve C at those points.
+
+For a smooth quintic in P³ this is 12 n_4≤350+R. In particular 31 quartics require **at least 22 degrees in the repeated part**; a reduced restriction permits at most 29, as does any R≤9. This rules out an additional degree-five branch not excluded by an ambient polar alone, while leaving large repeated parts open. For a smooth (2,2) surface in P⁴, the intrinsic degree is 8; a reduced restriction admits at most 18 quartic points (ambient polar: at most 25). These are bounds on supports for the [31-point criterion](https://github.com/eliottcassidy2000/math/blob/35dac6acf4afda09eaf2adaaebb57cd651b32650/research/hodge-ordinary-quartic-cutoff-thirty-one.md), not on how many points a general section has.
+
+## Contained smooth surfaces without a complete-intersection presentation
+
+If S⊂Y and Y has isolated singularities, the normal derivative zero scheme along S has length
+```
+  (e²+15) deg S − e H·K_S + K_S² − c₂(S).
+```
+The tangent sequence gives c₁(N_(S/X))=K_S and c₂(N_(S/X))=15 H²−c₂(S)+K_S², since c₁(X)=0 and c₂(X)=15H². Apply the [top Chern zero-scheme formula](https://stacks.math.columbia.edu/tag/0FA8) to N^*(e). The fact that an ordinary quartic spends nine is the same local normal-jet fact as in the contained-CI calculation. In particular, if the only singularities on S are ordinary quartics, the displayed length must be divisible by nine.
+
+For an anticanonically embedded smooth del Pezzo surface, write d=K_S²=deg S. It is rational, c₂(S)=12−d, and H=−K_S. At e=7 the length is 73d−12. Since 1≤d≤9, divisibility by nine forces d=3, where the length is 207 and admits only 23 quartics. Thus **no smooth anticanonical del Pezzo surface can contain 31 such points when the section contains that surface and the only singularities on the surface are ordinary quartics**. This extends the (2,2) case beyond its presentation by two quadrics. With other singularity types present the divisibility conclusion does not hold; they spend the leftover local lengths.
+
+Archive comparisons: [named jets](https://github.com/eliottcassidy2000/abstract-structures/blob/main/concepts/marked-path-jet-comparison/README.md) distinguish a vanishing order from the derivative one can actually read; [the eight-plane Gram register](https://github.com/eliottcassidy2000/math/blob/d2171f1008d8f69cc8ad95e95c03eeac23c35c18/research/hodge-eight-planes-primitive-cube-lattice.md) gives a separate intersection budget with different marks; [the shared-line calculation](https://github.com/eliottcassidy2000/math/blob/ed82694ebc4fbb1871d80d7f1c16f8e6099145e2/research/hodge-eight-plane-shared-line-jet-budget_20261215.md) shows why points on overlapping supports cannot just be counted independently. No upstream submission is implied.
