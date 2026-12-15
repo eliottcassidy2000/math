@@ -1,0 +1,3 @@
+# Exact recurrence evaluation does not supply an arithmetic zero bound
+
+[Source ledger and proof](https://github.com/eliottcassidy2000/absolute-shtuka/blob/dbde6c6b85137792e058d4619f34c1e0cad85a31/sources/heraclitus-project03-skolem-assembly-local-zero-aliases-20261215.md). M85133 consumes a computable bound for decision and an exact ultimately periodic zero-predicate bound for all zeros. Classical finite-box boundedness does not give either computation. A strictly positive order-two unimodular sequence gives zeros mod every m from a negative-index alias; a nondegenerate order-twelve example is zero-free even on all integer indices. Given only a term oracle and the exact tail promise, B+P+1 checks are sharp. This is not a Skolem decision method.
