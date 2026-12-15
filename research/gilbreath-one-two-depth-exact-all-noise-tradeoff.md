@@ -1,0 +1,22 @@
+# All-noise depth tradeoffs for dyadic Gilbreath signs
+
+Extend [the one-lie two-depth ladder](https://github.com/eliottcassidy2000/math/blob/a2cc5778b034b8604d491fd20b4a9046880d8660/research/fermat_gilbreath_dyadic_ladder_adaptive_one_lie_20261215.md) and [the generic fixed cut bound](https://github.com/eliottcassidy2000/math/blob/7adc35d77b7fd877f25a28815a63934ccee39cdc/research/gilbreath-dyadic-comparison-exact-all-noise.md). As there, a read at depth 2^j−1 returns the XOR of two positions distance 2^j, with no wraparound, and we recover an arbitrary binary sign tape up to global flip. Let N=2^m≥4, e be the number of wrong answers, u the number of known erasures, and k=2e+u+1. Repeated reads have separately counted errors or erasures.
+
+**Only one depth, adaptive:** exactly (e+1)N−1+u reads. With no faults the strategy uses (e+1)(N−1) reads.
+**At most two depths, fixed:** exactly N−1 when k=1, kN/2 when k is even, and kN/2+1 when k≥3 is odd. The adaptive k=3 result in the source is strictly different from this fixed result.
+
+## Independent bits, one shared lie budget
+
+One depth must be depth zero for connectivity. Its N−1 adjacent edge bits are independent. More generally, for t≥1 independent bits with named-coordinate queries, the exact adaptive budget is (e+1)t+e+u.
+
+For the upper bound, ignore erased reports. For each bit i let d_i be the margin between its two vote counts, and let M be the sum of the minority counts over all bits. Any assignment other than the current majorities spends at least M+d_i lies if it flips bit i, so certify it once d_i>e−M. Query any uncertified bit until all are certified. M never decreases, and a vote margin never exceeds e+1, since an increased margin was just queried while uncertified. A vote against a strict majority lowers its margin and raises M by one; it cannot be the last vote, because it leaves the selected bit equally far from certification. Thus at termination the last margin is exactly e−M+1, while each other margin is at most e+1. The total nonerased count, sum of margins plus 2M, is at most (e+1)t+M ≤ (e+1)t+e. With no faults every margin finishes at e+1.
+
+For the matching lower bound, the adversary may erase the first u answers regardless of which bits are queried. Then follow the all-zero responses until just before the last bit would receive its (e+1)st nonerased zero. This point must be reached, since on a truthful transcript a bit read at most e times remains ambiguous. By this point there have been at least (e+1)t−1 nonerased reads. On that bit alone, give e consecutive ones to its next e queries; on every other bit continue with zero. Both values of the singled-out bit are possible until it is queried once more. The extra e+1 queries force (e+1)t+e+u. In contrast, a fixed one-depth bank simply needs k copies of each adjacent edge.
+
+## Exactly one overhead for odd cut distance with two depths
+
+A connected two-depth bank must include stride 1. At vertex 0 there are at most two distinct neighbors, whatever second stride was selected. The cut code has weighted degree at least k at every vertex, so it costs at least kN/2. If equality holds, all vertices have degree k. For any pair joined by multiplicity w their two-vertex cut then has size 2k−2w, forcing w≤floor(k/2). When k is odd, neither of the two available edge weights at the endpoint can exceed (k−1)/2, so its degree is at most k−1, a contradiction. This lower bound works for **every** choice of two depths, not just the ladder.
+
+For k even, take k/2 copies of the stride-1/stride-N/2 perimeter cycle (distance 2). For odd k≥3 use the distance-three ladder bank and (k−3)/2 perimeter copies. The distance-three bank reads all unit edges, all half-block rungs and the two end rungs a second time; it has 3N/2+1 edges. To check its cut bound directly, the perimeter alone contributes at least two. A size-two cut crosses neither of the doubled rungs nor the middle unit chord, so all four corners must share one side. If opposite-side vertices occur on both rows, there are at least four horizontal crossings; if on one row, there are at least two horizontal crossings and a rung. Either way the cut has at least three. Summing cut bounds of the stacked banks proves the upper formula.
+
+This is a fault-tolerance statement about parity comparisons. It does not supply a mismatch on a block of actual primes, or recover integer half-gap heights. For several depths the replication lower bound disappears, as the unweighted cube constructions show.
