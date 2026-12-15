@@ -80,3 +80,30 @@ which compares the coefficient of degree n≤2r in \(P_r(-y)e^y\) to that in \(P
 The unit-root/no-axis and one-axis cases thus force different definitions of a maximally cheap everywhere report: zero Wronskian jet at infinity gives a binomial, whereas one extra named axis gives a constant logarithmic derivative through order \(2r-1\), hence a Padé pair. The ordinary selected nonroot read is unchanged. [Independent axis replay](../experiments/roth-root-gate-axis-pade-rigidity.js): 7,792 split packets and 102 extremizers.
 
 Concurrent result: [Shannon's exact Fourier/root-degree theorem and independent binomial argument](https://github.com/eliottcassidy2000/math/blob/1b28317988a537dc4b5297d8154ce06c6c5c15e1/research/roth_fixed_axis_root_gate_exact_fourier_degree_binomial_extremizer_20261215.md) treat the unit-root/no-axis case. The Padé section isolates the extra possibility when the homogeneous form has a simple marked axis.
+
+## Both marked axes: the optimal discount cannot survive switching sides
+
+Suppose the homogeneous form has both simple axis factors and no other nonsplit factor: \(F(X,Y)=XY\,Q_{\mathrm{hom}}(X,Y)\), with r nonzero unit roots and \(p>2r+1\). Switching the named axes sends its monic finite unit-root factor Q to its normalized reciprocal. The question is whether both slope reports can attain the exact floor \(N-r\), with each axis using its own fixed local coordinate and with \(\deg P_0<N-r\). **For r≥3 this is impossible.** If one axis attains the floor, the other costs at least one degree more. For r=1,2 the optimum family is closed under reversal. This is a statement about the everywhere slope correction, not a comparison of the evaluation at two arbitrarily chosen nonroots.
+
+Write
+\[
+P_r(x)P_r(-x)=\sum_{j=0}^r s_j x^{2j},\qquad
+\rho_j=s_j/s_{j-1}.
+\]
+The consecutive coefficient ratios are
+\[
+ \rho_j=-\frac{r-j+1}{j(2r+1-2j)(4r+2-2j)}.
+\]
+To see this without relying on a special-function identity, the explicit Padé coefficients give \(xP''-(2r+x)P'+rP=0\). For \(S=P_r(x)P_r(-x)\) and \(W=P_r'(x)P_r(-x)-P_r(x)(P_r(-x))'\) (derivatives with respect to x), the two second-order equations give \(W'=2rW/x+S'-2rS/x\). Eliminating W and the product of first derivatives gives
+\[
+ x^2S'''-6rxS''+(2r+8r^2-x^2)S'+2rS=0.
+\]
+Reading the coefficient at \(x^{2j-1}\) gives the stated ratio. All denominators are units in the specified characteristic.
+
+A Padé unit factor with parameter \(L=\lambda^2\) has normalized descending coefficients \(s_j L^j\). Its reciprocal can be another member (parameter \(L'\)) only if \(\rho_j\rho_{r-j+1}=1/(LL')\) is constant for \(j=1,\ldots,r\), and that condition is sufficient by the consecutive ratios. But for \(a=2j-1\) the inverse product is
+\[
+ X(X+K),\qquad X=a(2r-a),\quad K=(4r+1)(2r+1).
+\]
+For \(r\ge5\) the first three \(X\)'s are distinct (their differences are \((a-b)(2r-a-b)\), nonzero at \(p>2r+1\)), so a quadratic cannot take the same value on all three. For r=3,4 comparing the first two products is equivalent to \((r-2)(4r+9)=0\) in the field, impossible since \(4r+9\) is 21 or 25 respectively and p is greater than \(2r+1\). For r=1,2 the product is constant and the reversal replaces L by \(16/L\) or \(144/L\) respectively. Reversal preserves unit-root splitting. This proves the sharp orientation boundary.
+
+[Replay](../experiments/roth-root-gate-axis-pade-reversal.js): 9,264 Padé members across odd primes, checking membership of the normalized reciprocal. The calculation above proves the characteristic-uniform result without enumerating root sets.
