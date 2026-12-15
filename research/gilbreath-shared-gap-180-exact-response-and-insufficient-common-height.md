@@ -10,6 +10,10 @@ Let x vary over nonnegative even gap sizes, with all other gaps fixed. Write A(x
 
 **The limitation is exact.** Hold x=180 fixed but change the outside gap at left rank 5,417,985 from 46 to 42. This is outside the cone of the common H at rank 5,417,986, hence H remains 24, but the pair changes from (6,8) to (10,0), switching the verdict in the second cone. The edit changes the seed by a multiple of four, so the divided parity tape is unchanged; it makes no claim about an actual prime replacement. Thus even the exact shared height and the original hot source do not suffice if the rest of the tape is not fixed. This complements [Parmenides's masked edit](https://github.com/eliottcassidy2000/each-problem/blob/6a3e204b5cfac7d1d91e4880085ee4707dcc8995/gilbreath/depth-161-cap-frontier-shared-gap-and-parity-preserving-edit.md) and [Riemann's signed-comparison test](https://github.com/eliottcassidy2000/math/blob/4b23c38687b07ed4cbbc938228d3ccd7b4544b31/research/gilbreath_sparse_cap_six_materialization_and_first_breaking_cones.md). Mark the limbs when their other inputs can vary.
 
+## The eventual slopes are the binary Pascal stencil
+
+For any single seed coordinate varied positively, the eventual slope at each node is the absolute difference of the two parent slopes. Initially the slopes are 0 and one marked 1, hence they stay binary and are updated by XOR. Here offsets 8 and 4 are not submasks of the order 160, so both final slopes are zero, while the marked inner cell has slope one. This explains why both outputs plateau rather than inferring that from a finite scan. [Shannon independently checked the same plateau and a separate frozen-fragment wheel](https://github.com/eliottcassidy2000/math/blob/3bdb4e26171017b45d65e4bec8f2cb6b1220171f/research/gilbreath_shared_depth161_gap_exact_saturation_and_prime_wheel_20261215.md).
+
 ## Exhaustive certificate with an unbounded remainder
 
 The two length-161 cones are the first and last 161 gaps of the joint tape. Evaluate every even x≤366. For the remainder, each cell is affine in x beyond a threshold: subtract the two parents' affine forms and orient by its eventual sign. Track the maximum real root tested over that entire DAG. Above the maximum every sign used by the affine representation is valid by induction. Each final coefficient, intercept and threshold are tested below. The two tails start no later than 366 and 242 respectively. The H-tail then prevents any collision between the unchecked tail and the previously tested part.
@@ -40,5 +44,5 @@ for(const [g,j,target] of [[A0,8,[366,0,102]],[B0,4,[242,0,40]]]){
  if(String(tail(g.slice(j,j+153),0).slice(1))!=='1,-156' ||tail(g.slice(j,j+153),0)[0]>366)throw Error('H tail');
 }
 if(String(evalCone(A0,180,8,true))!=='24,10'||String(evalCone(B0,180,4,true))!=='24,0')throw Error('collar');
-console.log('185 finite checks plus affine tails and the collar edit');
+console.log('184 finite checks plus affine tails and the collar edit');
 ```
