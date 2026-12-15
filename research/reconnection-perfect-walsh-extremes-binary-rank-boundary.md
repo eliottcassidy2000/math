@@ -47,3 +47,11 @@ for(const [m,n] of [[2,2],[3,2],[2,3],[4,4]]){
  console.log({m,n,none,total:2**(m*n),conditionalNoPerfect:both.map((x,i)=>x/sub[i])});
 }
 ```
+
+## Consequence for recovery near a noiseless plant
+
+Take a uniform prior over the nonzero masks and ρ>0 with m(1−ρ)→a<∞, still at bounded m−n. Resolve maximum-likelihood ties uniformly. The limiting success probability is
+```
+exp(−a/2) · E[ 1/(2^(1+D)−1) ],
+```
+where D has the limiting column-nullity law for the uniform m-by-(n−1) block at that offset. When the true column is zero, 2^(1+D)−1 masks, including the true one, have the maximum score. If the true column has one mistake, there are with high probability linearly many distinct wrong weight-one images, by the coordinate-vector argument (on bounded-codimension events), and either some candidate beats the true mask or it is in a growing tie. With two or more true mistakes, a wrong weight-one image beats it. Thus recovery at this boundary is controlled by the zero-mistake probability and the size of a rank-determined tie, not by a Gaussian displacement of the true score.
