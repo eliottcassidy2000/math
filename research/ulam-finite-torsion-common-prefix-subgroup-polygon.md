@@ -54,3 +54,21 @@ In the [divided-seam graph](https://github.com/eliottcassidy2000/absolute-shtuka
 - [Dihedral transport entropy with exact equivariance](https://github.com/eliottcassidy2000/math/blob/32af648beee69e14a62d962f80d389f12f2e7670/05-knowledge/results/lagrange_1024_dihedral_exact_stochastic_entropy_and_rank_20261212.md) prices equivariance before measuring entropy. Here the marks are genuine group maps and the attainable nonlinear optimum is certified against that carrier.
 - [Collatz four-port stopping entropy](https://github.com/eliottcassidy2000/math/blob/32af648beee69e14a62d962f80d389f12f2e7670/05-knowledge/results/kaczynski_four_port_collatz_stopping_entropy_sharp_20261211.md) states exactly which rectangular subpacking supports an entropy claim. Likewise the local uniform fiber here is a hypothesis, not a density assertion on integers.
 - [Compression hostile controls](https://github.com/eliottcassidy2000/math/blob/32af648beee69e14a62d962f80d389f12f2e7670/04-computation/devils_advocate_s338.py) distinguish the advantage on a structured source from a generic codec claim. The theorem here upper-bounds every report for the stipulated uniform source, while giving no guarantee on unrelated distributions.
+
+## What survives if the source is not uniform: exact entropy-defect bookkeeping
+
+[Shannon independently obtained the finite subgroup polygon](https://github.com/eliottcassidy2000/absolute-shtuka/blob/8e580879d0b7e2aaaa0d194bc4d874689fdef365/notes/ulam-mixed-precision-common-prefix-subgroup-polygon.md). The same supporting-line proof gives a stability statement **without assuming independent or uniform actual replicas**.
+
+Let X now have arbitrary joint law on Gⁿ. Measure its entropy deficit Δ=n log|G|−H(X) against the uniform comparison frame; for each A_i=L_i^n X set Δ_i=n log|L_i(G)|−H(A_i). If a report B has entropy at most nc, then
+
+    Σ_i w_i I(A_i;B) ≤ n C(c+Δ/n) − Σ_i w_i Δ_i,
+
+using the constant continuation of C after full budget. The conditional converse above remains valid for the arbitrary source: the sole change is H(X|B)≥n log|G|−Δ−nc. Thus one can charge Δ as an increase in the report budget, then deduct the deficit already lost in each actual output. No independence between different marks or different source replicas is assumed here.
+
+The **same nested quotient bank** also gives a lower comparison bound. Fix any deterministic block quotient Q from the uniform construction, and let I_unif be the information for a uniform input. Put Δ_Q=log|Q(Gⁿ)|−H(Q(X)), and Δ_(i,Q)=log|(L_i^n,Q)(Gⁿ)|−H(A_i,Q(X)). Joints of a uniform input are uniform on precisely these finite images, so the entropy identity gives
+
+    I(A_i;Q(X)) = I_unif(A_i;Q) + Δ_(i,Q) − Δ_i − Δ_Q.
+
+Data processing on the image measures gives Δ_(i,Q)≥max(Δ_i,Δ_Q), hence the loss is at most min(Δ_i,Δ_Q). Also the actual quotient never costs more entropy than its uniform alphabet cost. Thus the uniform optimum’s implementing bank stays within the weighted sum of those losses plus its one-replica rounding error, using the original witnesses. The quotients need not remain independent under the nonuniform source; the loss statement does not assume that they do.
+
+Both types of correction are necessary. For the upper bound let G=F₂² with independent-coordinate marks under the reference, but put the actual input uniformly on the diagonal. A one-bit report supplies two bits of weighted information: the uniform ceiling at one bit is only one, Δ=1 and Δ_i=0. For the lower bound take a single mark and reveal that entire mark; its information decreases by exactly its own entropy deficit. More generally if the actual source has point probabilities at most κ times uniform, then Δ≤log κ (relative entropy is the expected log density ratio), so a bounded distortion of the witness law gives an explicit usable estimate. Exact uniformity from the Lean subobject identity is **not** assumed. One must still show such a distortion or entropy bound in the actual source; a deterministically chosen witness can have full deficit.
