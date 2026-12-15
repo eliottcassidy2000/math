@@ -60,3 +60,36 @@ for(let j=0;j<3;j++){
 }
 console.log("Five weighted tree counts; three unique divisor-tag paths.");
 ```
+
+## If the squarefree claw is not forced: exact price of the arithmetic tag
+
+Force just the three shortest prime-to-tag paths, not the three edges from the claw center pqr to the intermediary composites. The forced forest consists of three disjoint two-edge paths plus isolated pqr. Contract each forced path. The resulting four-vertex weighted graph has one edge from pqr to each arm and two edges between any two arms. If pqr edges have weight x, the cofactor on the arms has diagonal (4+x) and off-diagonal −2. Its determinant is x(x+6)².
+
+Thus 49 of the 2,000 Petersen trees **retain all three arithmetic routes**, whereas only one has those routes **and** the connected squarefree claw. Given the routes, the degree of pqr is 1+Bin(2,1/7), and the squarefree claw stays connected with probability 1/49. In contrast, if one permutes the three arithmetic tags, forcing the shortest paths for a transposition leaves 192 trees, and a 3-cycle leaves 392. The mistakes use direct Petersen edges when a prime is matched with the wrong tag, so minimizing graph distance would positively prefer the wrong map. This is a specific lost-mark obstruction, not a comparison of the primes by magnitude.
+
+The following exact contraction checker reuses the functions and constants from the preceding replay. This attachment statistic is separate from the [conditional five-seam joint law](https://github.com/eliottcassidy2000/math/blob/55987ddead55aff5058df26d0203ce1f302a3f11/research/paley-nine-conditional-five-seam-polynomial.md).
+
+```js
+function countForced(forced,weight=()=>1n){
+ let f=P.map((_,i)=>i), find=i=>f[i]===i?i:find(f[i]);const ed=[];
+ for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++)if(adj(P[i],P[j]))ed.push([i,j]);
+ const idx=a=>P.findIndex(b=>b.toString()===a.toString());
+ for(const [a,b] of forced){let i=idx(a),j=idx(b);if(!ed.some(([x,y])=>x===Math.min(i,j)&&y===Math.max(i,j)))throw Error("not edge");if(find(i)===find(j))return 0n;f[find(i)]=find(j);}
+ const roots=[...new Set(f.map((_,i)=>find(i)))],N=roots.length;
+ const L=Array.from({length:N},()=>Array(N).fill(0n));
+ for(const [i,j] of ed){let a=roots.indexOf(find(i)),b=roots.indexOf(find(j));if(a===b)continue;const w=weight(P[i],P[j]);L[a][a]+=w;L[b][b]+=w;L[a][b]-=w;L[b][a]-=w;}
+ return det(L.slice(1).map(row=>row.slice(1)));
+}
+const center=[1,2];
+for(const pi of [[0,1,2],[1,0,2],[1,2,0]]){
+  const D=[];
+  for(let j=0;j<3;j++){if(pi[j]===j){const u=[3,4,5].filter(x=>x!==j+3);D.push([prime[j],u],[u,extra[j]]);}
+  else D.push([prime[j],extra[pi[j]]]);}
+  const c=countForced(D);
+  console.log({pi,total:String(c)});
+  if(pi[0]===0)for(const x of [1n,2n,3n,4n,5n]){
+    const w=(a,b)=>a.toString()===center.toString()||b.toString()===center.toString()?x:1n;
+    if(countForced(D,w)!==x*(x+6n)**2n)throw Error("contracted center");
+  }
+}
+```
