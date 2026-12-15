@@ -45,3 +45,17 @@ Use three variables from the distinct classes. The determinant of their moment d
 As a check, direct occupancy and correction enumeration reached exactly 7,168 triples modulo 32 at N=8 and exactly 8,192 at each of N=9,10,11, without mismatches. None of that enumeration is used in the proof.
 
 The structural threshold is nine *free moment variables*, not necessarily nine shallow slips in the original Roth optimization (whose coefficient ceiling and normalized targets change with the packet size). This is a local moment design, not a claim about released terminal memberships or the global height bound.
+
+## Exact finite fiber size, not just existence
+
+Fix a **labeled** residue pattern with at least three classes. For every precision k≥4, the number of lifts modulo 2^k of any compatible moment transcript modulo 2^k, within this pattern, is exactly
+
+    4 · 2^((N−3)(k−2)).
+
+Here compatible means the four low bits of W−2U, and the two low bits of Z,U, match the plain-residue pattern; these are three normalized coordinate constraints, not a bound on the number of solutions. To see the count, freeze all except three variables in distinct classes. After z_i=r_i+4x_i use normalized output coordinates
+    
+    (ΔZ/4, ΔU/4, (ΔW−2ΔU)/16).
+
+The last coefficient from one variable is ((r−3r²)/2)x+(1−6r)x²−8x³. So the modulo-2 value matrix differs from the Jacobian matrix only by adding the first row to the last. The Jacobian is invertible modulo two because its determinant is the three-variable moment determinant multiplied by −4³/(4·4·16); the numerator determinant has valuation two for the three marked residues. Therefore the normalized map is bijective at each uniform binary precision: solve mod two and lift one bit at a time. This is also the marked-coset bijection in the [independent three-mark construction](https://github.com/eliottcassidy2000/math/blob/3e71256ac4e01b354919a6247a84675b4b271654/research/roth-eight-dyadic-slips-table-free-marked-moment-charts-20261215.md), in a different coordinate order. The requested raw precision fixes the first two normalized coordinates modulo 2^(k−2), but the last only modulo 2^(k−4). There are four ways to fill its top two bits, for each of the 2^((N−3)(k−2)) arbitrary lifts of the frozen variables. This proves the formula. In particular every nonsingular labeled pattern is uniform across its compatible raw transcripts, despite the nonuniform number of patterns per transcript.
+
+With a prescribed mixed odd count o, multiply this fiber count by the sum of multinomial coefficients N!/[(N−o−a)!(o−b)!a!b!] over the compatible choices (a,b) with at least three occupied residue classes. This counts exactly the nonsingular lifts for that label, not lifts from singular two-class patterns. The [independent prescribed-count proof](https://github.com/eliottcassidy2000/math/blob/f90779e78a343fd982c2b885443341520f17aa12/research/weil_roth_dyadic_moment_mixed_parity_without_table.md) in fact gives existence already for six entries when the mixed odd count is specified and compatible.
