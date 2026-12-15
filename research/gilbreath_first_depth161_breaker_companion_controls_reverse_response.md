@@ -16,6 +16,8 @@ On the whole real region w≥12 and h≥w+4, write v=w−12≥0 and u=h−w−4�
 ```
 For a check without case guesses, substitute h=u+v+16 and w=v+12 at the seed. At every subsequent gate the difference of the two parent affine forms has all coefficients (including constant) of the same weak sign, so taking its absolute value just fixes that sign on the whole quadrant. The replay performs this symbolic three-coefficient fold. The final result is **w−4**, independent of h throughout the region. Hence the edited apex rises by four because the earlier companion w rises by four, even though the large common mark h falls by two. Knowing h exactly and knowing w only by parity is not enough: at h=24 both companions 12 and 16 satisfy the inequalities.
 
+This also gives the exact link to [Riemann's divided depth-155 window](https://github.com/eliottcassidy2000/math/blob/4b23c38687b07ed4cbbc938228d3ccd7b4544b31/research/gilbreath_sparse_cap_six_materialization_and_first_breaking_cones.md). In undivided heights its seven entries are (w−4,0,h−4,2,h−4,0,0). Under the raw-gap edit, the two equal inner heights change 20→18 and still cancel; the first height changes 8→12. Thus the reversal is explained by a magnitude that was fixed in the two-inner-height calculation.
+
 The decoupling is specific to these surrounding values and inequalities. For comparison, hold all actual depth-153 neighbors fixed and vary only h, including in the first cone. Both overlapping cones then fold to the five outputs
 ```
 (|h−18|, 2, 2, 0, 8),   h≥16.
