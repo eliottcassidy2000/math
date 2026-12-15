@@ -7,7 +7,7 @@ Write H(u)=−u log u−(1−u)log(1−u), with its continuous value at u=1. If 
 −log Pr(all fail)
  = εX² [ (C/2) log Y + C(1−log C) − λ H(C/λ) + o(1) ].
 ```
-This holds also with limit λ=C when λ_X−C≫1/Y, with the entropy term then zero. Moreover the largest feasible m over odd D≤X satisfies
+This holds also with limit λ=C when Y(λ_X−C)→+∞, with the entropy term then zero. Moreover the largest feasible m over odd D≤X satisfies
 ```
 m_max(X) = X² (1 − C/sqrt(Y) + O(Y^(-3/2))).
 ```
@@ -19,7 +19,7 @@ Use the quantitative [Mertens theorem in the fixed progression](https://people.m
 
 For the matching reservoir choose y=(log X)/4. Form M from the inert primes 5≤p≤y to exponent two, except raise those p≤Y³ to exponent ceil(Y); include 3 to exponent ceil(Y). The fixed-progression prime number theorem gives log M∼y, since the extra exponents on p≤Y³ contribute O(Y⁴ log Y). Hence M=X^(1/4+o(1)). For p>Y³ the multiplicative exponent correction relative to p/(p+1) is bounded using Σ_{n>Y³}n^−3=O(Y^−6); for p≤Y³ the exponent correction is exponentially small in Y. The 3-factor is 5/6 plus an exponentially small term. Now log y=Y−log4, so the Mertens estimate gives U(M)≤Cε(1+O(1/Y)). Every odd multiple of M in [X−X/Y²,X] inherits this upper bound on R. The interval contains many such multiples, and their fraction is (1+o(1))/(MY²). Its logarithmic density cost O(log X) is negligible on scale εX².
 
-On the reservoir D²=X²(1+O(Y^−2)). Combining these two bounds proves the stated feasibility window, since wheels with D² well below X² already lose by population size. It also ensures feasibility throughout the reservoir if λ_X−C≫1/Y.
+On the reservoir D²=X²(1+O(Y^−2)). Combining these two bounds proves the stated feasibility window, since wheels with D² well below X² already lose by population size. It also ensures feasibility throughout the reservoir if Y(λ_X−C)→+∞.
 
 ## Use the complement, not an expansion of the last factors
 
