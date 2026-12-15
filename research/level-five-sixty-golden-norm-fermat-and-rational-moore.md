@@ -1,0 +1,30 @@
+# Level five explains 60, but not the number of Fermat primes
+
+## One geometric dictionary for 60 and −1/12
+
+The modular group splits as SL₂(Z)=C₄ *_{C₂} C₆. The orbifold Euler characteristic is therefore 1/4+1/6−1/2=−1/12, the value ζ(−1) from B₂=1/6. Passing to PSL₂(Z) removes the central order-two stabilizer and gives χ=−1/6. See [Hain's moduli lectures](https://arxiv.org/abs/0812.1803) for the stack and modular-curve interpretation.
+
+At level five, reduction from PSL₂(Z) onto PSL₂(F₅)≅A₅ has degree 60. Its kernel is torsion free: the order-two and order-three torsion generators of C₂*C₃ still have their respective orders modulo five. The cusp translation has order five, hence the kernel quotient has 60/5=12 cusps. Before filling, χ=60·(−1/6)=−10; after filling, χ=2. Thus X(5) is a sphere, and the compactified quotient has the (2,3,5) ramification pattern of the icosahedral rotation action. In SL₂ the corresponding actual principal congruence index is **120**, not 60: χ=120·(−1/12)=−10. These occurrences of 60, 12 and −1/12 are linked by the same cover. The six/seven-sheet packing periods are not this cover.
+
+## The same 5 controls a split-prime gate
+
+The [golden-norm Ferrers census](https://github.com/eliottcassidy2000/math/blob/999bdb2143261fe24be08d259e186205524ac282/05-knowledge/results/zeckendorf_ferrers_three_carries_and_golden_norm_fibers_20261208.md) gives two seeds at split prime p, four at p³, and 12 at p²qr for distinct split primes. Each split exponent e allocates between two conjugate factors in e+1 ways, while an inert exponent must be even and supplies no choice. For p>5, the gate is equivalent to **60 divides |PSL₂(F_p)|**: the order is p(p−1)(p+1)/2, a multiple of 12 already, and its factor of five is present exactly for p≡±1 mod5. Those are the split primes of Q(√5). This is a literal equivalence about the prime gate, not an identification of the Ferrers seeds with cosets.
+
+The original all-split p²qr box has 3·2·2=12 addresses; cyclically advancing its three axes independently has group C₃×C₂×C₂, whose exponent is **6**, not 12. A box with exponents 3,2,4 has 4·3·5=60 addresses and independent rotations really have exact exponent 60, because the axis lengths are coprime. That is the distinction between counting a box and proving a joint period.
+
+## The Fermat cutoff this comparison actually proves
+
+For n≥2, F_n=2^(2^n)+1≡17 mod20. Every prime divisor ℓ of F_n is 1 mod4, since 2 has order 2^(n+1) modulo ℓ. In fact ℓ≡1 mod 2^(n+2): first ℓ≡1 mod8, so 2 is a quadratic residue and its order divides (ℓ−1)/2. Thus all prime factors split in Q(i), but the product of their quadratic characters modulo five is −1. At least one golden-inert factor occurs to odd exponent. This gives two exact conclusions at **every** n≥2, whether prime or composite:
+
+- F_n has primitive Gaussian orientations, 2^(ω(F_n)−1) up to conjugation and units, hence primitive Pythagorean triples with hypotenuse F_n.
+- F_n is not a golden norm and has no Ferrers seed there. If F_n itself is prime, that prime has Gaussian orientations at p and p³ but zero golden seeds at either. For p²qr with q,r split in the golden field its squared inert factor is allowed, giving four golden seeds, not 12.
+
+These tests cannot prove there are only five Fermat primes. In particular the Fermat numbers are pairwise coprime by F_n−2=∏_{j<n}F_j, so even an arbitrary fixed finite collection of trial primes can rule out only finitely many Fermat indices. The standard order gate forces a factor scale growing with n; it does not supply a factor. The five known primes are 3, 5, 17, 257 and 65537; see the [published Fermat-prime table](https://www.mdpi.com/1099-4300/22/3/311/pdf#page=17).
+
+## Where the degree-two Moore and ternary trees touch Hadwiger–Nelson
+
+The old [Gaussian Moore transition](https://github.com/eliottcassidy2000/math/blob/6c569d480e32ede605b5a9c7299aa427931da771/05-knowledge/results/fermat_orientation_cubic_moore_transition_20261209.md) uses a root r²=−1 mod H to pass from a cycle to the two-rail cubic graph G(H,r). Diameter-two Moore size forces H=5; the two rails at 5 are the pentagon and pentagram of Petersen. The underlying primitive triple is (3,4,5). But a Berggren ternary tree is a *generation* graph on triples, not a unit-distance graph. With x=n/m in Euclid's parameters its three branches are x/(1+2x), 1/(2+x), 1/(2−x). Their images partition the rational slope interval at 1/3 and 1/2, with 1/3 excluded by parity and 1/2 the root. This is an order cutoff, distinct from the degree-two Moore bound.
+
+Here is an exact obstruction to turning that combinatorics into a rational plane realization. A primitive rational unit vector is (a+bi)/c with a²+b²=c² and odd c; the prime divisors of c are all 1 mod4. In fact the connected components of the rational unit-distance plane are exactly cosets of R+iR, for R=Z[1/ℓ : ℓ prime, ℓ≡1 mod4]. Necessity is the denominator restriction. For sufficiency the additive group generated by rational unit steps is a Z[i]-module (rotate steps by i). If ℓ=π·conjugate(π) splits, the unit steps π^(2k)/ℓ^k and its conjugate have coprime Gaussian numerators. Their Gaussian Bézout combination gives 1/ℓ^k. Combining denominators with ordinary Bézout gives every element of R+iR.
+
+Each component has the checkerboard coloring x+y mod2 in its translated coordinate frame, because a primitive step has one odd and one even numerator and an odd denominator. Thus neither the pentagon nor Petersen can lie in a rational plane unit-distance graph; the real regular pentagon evades this by using nonrational coordinates. This does not give the real Hadwiger–Nelson chromatic number. It isolates the exact place where any odd-cycle geometry must leave the rational arithmetic of the ternary tree.
