@@ -1,0 +1,3 @@
+# Integral generators and the Skolem discriminant summand
+
+The original recurrence roots generate the number field and are bounded integral elements. Monomials give an integral lattice basis of degrees at most 0 through d−1. Hadamard on its embedding matrix bounds log discriminant by d log d + d(d−1) log R; use the trace discriminant index to pass to the field. This replaces only the C summand in the residue-class assembly, not the nondegenerate A estimate or the period. [Pinned declaration trace and proof](https://github.com/eliottcassidy2000/absolute-shtuka/blob/00c7a70101c3f442d96be02ec06ce5252db28bff/sources/heraclitus-project03-integral-generator-discriminant-shortcut-20261215.md).
