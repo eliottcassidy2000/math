@@ -1,0 +1,24 @@
+# A marked erasure distance beyond the angular Smith profile
+
+**Scalar angular character model, not a Lean comparison lift.** The [three-band Smith theorem](https://github.com/eliottcassidy2000/math/blob/fb6b73aca8ccde90db520967ebb8dadeda50574b/research/scalar-angular-two-long-rank-two-smith-conjecture.md) counts unmarked invariant factors. Here the cyclic marks stay fixed. The [reciprocal inverse formula](https://github.com/eliottcassidy2000/math/blob/877ea21d7eda40e68b046ec22bf1e75362fef343/research/scalar-angular-incidence-reciprocal-smith-duality.md) converts the marked question into a short polynomial code on the same projective-line tree.
+
+Let B be an abelian p-group of order p^n; p is odd. Use compatible generators and the image lattice L_j = im X_(ω^j), 1 ≤ j ≤ p−2, with output coordinates indexed by nonidentity cyclic marks of the dual. Let d_C = log_p |C|.
+
+* An ambiguity on one isolated mark C starts at exactly p^(n−d_C): L_j ∩ Q_p e_C = p^(n−d_C) Z_p e_C.
+* Suppose B=(Z/p^b)^2. Relax each isolated-mark threshold by **one** digit, allowing a variation p^(2b−d_C−1) u_C at C. The possible residues of u modulo p are a linear code of minimum support **p+1−j**. It has a minimum word through every mark, supported at one depth. In particular this allowance does not create a two-mark ambiguity even if the marks are at different depths. The p=5 weights j=1 and j=3 require respectively five and three erasures.
+
+## Reduce the inverse, not the Smith basis
+
+Write k=p−1−j. The inverse is p^(1−n) X_(ω^k) on the dual chart. Its column C has the common factor p^(d_C−1); after removal, every entry is either zero or a unit. It has a unit, because some character of B evaluates the generator of C to a primitive p-th root. This proves the singleton assertion. Let M be the reciprocal matrix with those common column factors removed. On inserting the proposed one-digit relaxation, the inverse becomes p^(-1) M u. Thus the residue code is exactly ker(M mod p), with no higher-digit lift condition: any representatives of a kernel word work.
+
+## Balanced tree distance, allowing mixed depths
+
+Use the alternating pairing and the normalized charts (1,x) and (x,1) for the projective lines P_e over Z/p^e. A cyclic mark of depth e has such a point as its coordinate. On the rows of maximal depth b a column of depth e evaluates the projective kernel at level e: it is the k-th power of the final determinant digit when the determinant is divisible by p^(e−1), and zero otherwise. At e=1 this reads (det(v,u))^k. At e≥2 nonzero entries require the same parent in P_(e−1). In each parent fiber, writing its child digits as x,y in F_p, the kernel is (y−x)^k up to a fixed nonzero sign in the second chart. A lower-depth column is constant on each row fiber P_e→P_(e−1).
+
+For a kernel word let e be the greatest depth in its support. If e≥2, in each occupied parent fiber its maximal-depth contribution is a polynomial P(x)=Σ_y u_y(y−x)^k. The lower depths can only add a constant there. Thus the moments Σ_y u_y y^h vanish for 0≤h<k, since k<p. The Vandermonde matrix forces at least k+1 occupied children in each such fiber. If the whole word has at most k+1 nonzero coordinates, there can be only one occupied fiber and no lower-depth contribution. Now the constant term must vanish too, so the moments through k vanish, again contradicting Vandermonde. If e=1, the columns are degree-k homogeneous powers of the projective directions. Any ≤k+1 are independent by homogeneous interpolation: for each selected point multiply linear forms vanishing on the others but not on it, and complete the degree to k by a form nonzero there. Hence every nonzero word uses at least k+2 marks.
+
+For sharpness at e≥2 choose k+2 children within one parent fiber. A nonzero moment-kernel word for 0≤h≤k has all these coefficients nonzero by Vandermonde. It is killed at level e, and at all lower levels by its zero total mass. These are all levels seen by the rows on columns of this fixed depth, including lower-depth rows (a row of depth d sees level d+e−b at most e). At e=1 choose any k+2 projective directions: the evaluation rank is k+1, so they carry a dependence with full support. In either case any desired mark at the chosen depth can be included. This proves the threshold even when competitors can use mixed depths.
+
+Independent finite check: on the unweighted reciprocal matrix mod p, incremental elimination excluded every set of k+1 columns at (p,b,k)=(3,2,1),(3,3,1),(5,2,1),(5,2,2),(5,2,3),(7,1,4), respectively 120, 1326, 630, 7140, 58905 and 56 sets. The proof does not require these checks.
+
+The distinction for source deconstruction is between a Smith exponent (unmarked), the exact precision of a specified cyclic mark, and the first number of erased marks that can coordinate a carry. This does not identify any of these marks with a source-defined projective Lean observable.
