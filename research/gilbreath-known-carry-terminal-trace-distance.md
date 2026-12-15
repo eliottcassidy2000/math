@@ -27,3 +27,11 @@ For L=T there is no constraint and the minimum is 1. For T/2<L<T all words have 
 Thus e arbitrary wrong terminal bits and f declared erasures are uniformly correctable iff 2e+f<d (for feasible error/erasure counts). This protection is for the initial bit suffix, not for an unmeasured or corrupted incoming carry. For example, 64 terminal reads with a known incoming trace have distances 4, 4, and 8 for initial lengths 17, 16, and 15 respectively; reducing the initial length below 16 activates another repeated-half constraint.
 
 For a direct replay, loop over T=1,2,4,8,16,32 and 1<=L<=min(T,10). Apply the literal zero-incoming prefix-XOR update to all nonzero initial words and count the terminal ones. All 4,605 words in these tests give the displayed minima. No long carry or terminal run on the actual primes is inferred.
+
+## The charged coordinates have distance one
+
+In the [composed packet charge](https://github.com/eliottcassidy2000/math/blob/daaa2d99a368eb231ad957e83c991892716be142/research/gilbreath-all-boundary-traces-low-charge-packets.md), the terminal trace is counted in its Pascal-transformed coordinates Q(x)=R(1+x). Fix the incoming trace, and let Q_0 be the transformed terminal word for an all-zero initial suffix. The same polynomial identity gives, for dyadic T>=L,
+
+    Q(x) + Q_0(x) = x^(T-L) B_0(x).
+
+Indeed the terminal differences are exactly (1+w)^(T-L)B_0(1+w), so substitute w=1+x. The first T-L charged terminal bits are forced by the incoming trace; the last L are just the suffix XOR a known offset, in the original suffix order. For each fixed incoming word, minimum total charge over the initial suffix is the incoming charge plus the weight of that forced terminal prefix. The minimizing suffix is unique. For a uniform suffix, the variable charge is exactly Binomial(L,1/2), shifted by that minimum. Raw terminal read errors give the distance proved above, but errors directly in the charged terminal coordinates have distance one. This distinguishes robust readout from cheap cancellation. Literal prefix-XOR and Pascal transforms checked this identity on all 131,068 choices of T in {1,2,4,8}, 1<=L<=T, incoming word, and initial suffix.
