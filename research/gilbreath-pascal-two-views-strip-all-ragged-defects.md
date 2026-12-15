@@ -32,8 +32,9 @@ Archive bridges: [guarded Ferrers digits](https://github.com/eliottcassidy2000/m
 |---:|---:|---:|---:|---:|
 | 256 | 320 | 134911 | 135373 | 2232203 |
 | 1024 | 1088 | 2126303 | 2121398 | 36487487 |
+| 4096 | 4160 | 33670712 | 33675955 | 656122879 |
 
-At width 1024, both certificates apply from depth 2126303. They force s≥1048576 and at least 3873910 odd cells for even final height or 3872886 for odd. The replay uses lowest pivots and newest column timestamps. Upon restricting input rows to an initial interval, precisely the pivot vectors with pivot in that interval remain, and they stay independent; hence the last of the first P current-window pivots is the exact needed row count in that phase. The raw cutoff includes the last top input in the window and, for the mixed bank, the additional P shift.
+At width 4096, both certificates apply from depth 33,675,955. They force s≥16,777,216 and at least 64,225,306 odd cells for even final height or 64,221,210 for odd. At width 1024 the corresponding cutoff is 2,126,303 and the two masses are 3,873,910 and 3,872,886. The replay uses lowest pivots and newest column timestamps. Upon restricting input rows to an initial interval, precisely the pivot vectors with pivot in that interval remain, and they stay independent; hence the last of the first P current-window pivots is the exact needed row count in that phase. The raw cutoff includes the last top input in the window and, for the mixed bank, the additional P shift.
 
 ```js
 function run(P,R){
@@ -70,5 +71,5 @@ function run(P,R){
   }
   return {P,R,N,last,report};
 }
-for (const P of [256,1024]) console.log(run(P,P+64));
+for (const P of [256,1024,4096]) console.log(run(P,P+64));
 ```
