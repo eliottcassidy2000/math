@@ -1,0 +1,13 @@
+# Each orthogonal mark trades one integral fixed direction for one dyadic extra bit
+
+Use the [integral residual swap model](https://github.com/eliottcassidy2000/math/blob/518c9d7300ffed328defa32808c40f4bc226f23c/research/hodge-eight-plane-residual-anti-invariant-and-polarized-gluing.md), namely L=(M⊕M,swap)⊕(U,−id), M=U¹⁹⊕E₈(−1)⁶. The [unmarked calculation](https://github.com/eliottcassidy2000/math/blob/c98315480734ca0f516499f7f22fb9fc2f21ac48/research/weil-hodge-residual-involution-integral-and-mod-two-fixed-defect.md) gives two fixed bits at every dyadic precision that have no invariant integral lifts. Keeping the hyperplane mark increases that defect to three.
+
+More generally take any rank-r bank B⊂M, viewed as diagonal classes, and K=B^⊥⊂M. The common orthogonal lattice is P_B={(a,b,c) in L : a+b in K}. The answer depends on the common kernel, so replacing the bank with its saturation leaves it unchanged.
+
+The group M/K is free because K is the kernel of the integral pairing map M→Hom(B,Z); choose a splitting M=K⊕D **as abelian groups only**, rank D=r. Then P_B under τ is the direct sum of 86−r exchanged pairs and 2+r negated generators: the two K copies are swapped, the two D coordinates have the form (x,−x), and U is negated. The orthogonal lattice P_B itself is primitive in L for the same kernel reason; thus reduction of its inclusion remains injective. In particular,
+
+    (P_B / 2^m P_B)^τ ≅ (Z/2^m)^(86−r) ⊕ (Z/2)^(2+r)  (m≥1).
+
+The first factor is exactly the image of the norm 1+τ, and exactly the reduction of the genuine integral fixed lattice. The 2+r bits in the last factor are independent, represented by 2^(m−1) times the sign generators. For the hyperplane r=1 this gives 85 exchange pairs and three such bits, rather than the unmarked 86 exchange pairs and two bits. Hence mod 2 all 88 ambient fixed classes have representatives in the primitive hyperplane complement, despite that complement having only 85 integral invariant directions. At modulus 2^m its image has index 2^(r(m−1)) in the ambient fixed group. At odd moduli the sign summands have no fixed class.
+
+This is a module decomposition, not an orthogonal splitting of the marked lattice. It measures failure to commute with reduction, not divisibility of a specific boundary class or construction of an algebraic correspondence. The [square-zero return card](https://github.com/eliottcassidy2000/abstract-structures/blob/f52eb34e9fb988cdcefbd839134ea935a9e5a5a2/abstract-concepts/square-zero-return-and-fixed-address-defect.md) gives the corresponding finite distinction between kernel and image.
