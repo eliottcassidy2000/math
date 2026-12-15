@@ -1,0 +1,11 @@
+# Exact phase-read cost for a fixed multiplier
+
+Use the [coherent phase atlas](https://github.com/eliottcassidy2000/math/blob/d924fdd2b61cb652c7169aa795a0df1e6711b3ad/research/project11-witt-coherent-normal-read-isometry-to-phase-functions.md) at one finite degree d=p^i, with phase read rows Tr(F^g w · x) on O_i. Supply a multiplier y in advance and seek only the product read at phase zero, Tr(wyx), modulo p^m. Write the unique normal-basis expansion
+```
+wy=Σ_g a_g F^g w.
+```
+Then exactly the coordinates with a_g nonzero modulo p^m are needed if querying a coordinate returns its full m-digit value. The answer is their weighted sum. Conversely, on the all-zero input, changing an unread coordinate to one changes that sum for every nonzero a_g, since phase coordinates are an integral isomorphism. Adaptivity cannot reduce the count even on that transcript.
+
+**Named early stops.** If y is in the base ring, there is just one nonzero coefficient a_0=y (or none if y=0 at the precision). More generally the multipliers recoverable from a specified phase subset A are exactly w^(−1)span_Rm{F^g w:g∈A}. At precision m a uniform y makes the coefficients independent uniform R_m symbols, so mean cost is d(1−q^(−m)) and the chance of cost exactly d is (1−q^(−m))^d, with q the base residue size. The same argument prices a mixed-precision coordinate bank: if a_g has valuation ν_g<m, read x_g only modulo p^(m−ν_g); this is sufficient. Any smaller fixed reading of that coordinate is blind to adding p^(m−ν_g−1), which changes the output. Thus the precision-tier total is Σ_g max(m−ν_g,0) base digits in that fixed coordinate model.
+
+This refines the worst-case nonlocal multiplication statement without implying that every special denominator or numerator needs the full bank. It explicitly identifies where a sparse multiplier can help. For [Gilbreath parity reads](https://github.com/eliottcassidy2000/math/blob/e6d471164cae93e88806973a8e52628fb89eddaf/research/gilbreath_exact_global_binary_screen_by_pascal_syndrome_20261215.md) a named mask similarly quantifies the exact required input slots when individual observations are required. This is one local chart, not a cross-prime lift or a bound on the infinite wall.
