@@ -15,3 +15,12 @@ For q=−1,j=−1 and d≥5, the third score is 2d−5, missing 3(d−3) by d−
 For q=−1,j=−2 and odd d≥7, the fourth score is 3d−10, missing 4(d−4) by d−6. Only columns 0,1,2 wrap. Using all three forces the second shift for each and score d−3 on each; add column 3, row 2 at score −1. Using at most two wraps gives at most (d−1)+(d−3)−2=2d−6. Thus the first normalized Smith exponents on this track are (−(d−1),−(d−3),−(d−5),1). Here “ideal” means equality at every minor-size bound derived from named endpoints, not an invariant of the unmarked alternating cycle.
 
 At a good prime these are properties of the specialized *strict binomial branch* board with generic higher inputs. They do not prove that the terminal Roth rows can spend any of these lanes, nor assert a full Smith profile after specialization of the donors. The [axis-factor head test](https://github.com/eliottcassidy2000/absolute-shtuka/blob/cd233e9e662fba7525dc333a34918d0aafb9330a/notes/roth-head-obstruction-including-axis-factors.md) and the [marked mixed graph lift](https://github.com/eliottcassidy2000/math/commit/ba03dedcc831cbde7809dbded8535d49dadeabc6) price other constraints.
+
+## Full lexicographically extremal profiles
+
+Lexicographic order compares the normalized Smith losses from smallest to largest, preferring a lower loss at the first differing slot. In even d≥6, the foregoing first two criteria force the support (−1,−2), up to interchanging the names of its shifts. In odd d≥7, the third criterion forces (−1,−3). Thus they give the globally lexicographically minimal profile over all allowed axis shifts and unit circle steps. These two profiles, respectively, are
+
+    [−(d−1), −(d−3), 1 repeated d−3 times, d−1],
+    [−(d−1), −(d−3), −(d−5), 1 repeated d−5 times, d−3, d−1].
+
+For (−1,−2), keep both wraps and fill with ordinary −1 edges (columns 2 through d−2); this gives score 2d−t−2 for 2≤t≤d−1. Any option with at most one wrap has lower score. In (−1,−3), keep all three wraps and fill with ordinary −1 edges (columns 3 through d−3); this gives 3d−t−6 for 3≤t≤d−2. At most two wraps give score at most 2d−t−2, lower for d≥7. The (d−1)-minor has score d−1 by the one-omission rule, and the determinant has score 0. Differences of the negatives of those scores give the displayed two profiles. The companion replay matches 15,254 initial-saturation profiles, 56 first-gap checks, and 2,130 full-profile entries.
