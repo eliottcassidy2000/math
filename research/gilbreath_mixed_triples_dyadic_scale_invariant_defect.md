@@ -27,3 +27,12 @@ This gives the exact formula
 Δ(k,2^a) = 3^(k−2)−(a+5)3^(a−2),    1≤a≤k−2.
 ```
 Here at a=1 the product is 6/3=2. At the largest nonempty stride 2^(k−2), the expression is (6−k)3^(k−4) for k≥3. Thus the maximal stride ties at k=6 and the middle mark costs more there when k≥7. At any other stride the sign is governed exactly by the displayed difference.  At k=7 the six union differences are 121, 241, 236, 219, 162, −27.
+
+## What the all-loose triple restores
+
+In contrast to the mixed cap words, the all-one-borrow-cap word 111 has a strictly positive extra channel for each scale above stride two. For 0≤a≤k−2,
+```
+T_111(k,2^a)=3^a T_111(k−a,1)
+          +(a−1)3^(a−2)(3^(k−a−1)−1),   a≥2,
+```
+with the correction zero at a=0 and a=1. The three ordinary lanes obey the same scaling as before. In the exceptional odd lane of an even row, all three offsets must be 1 mod 4 and each must have zero further borrows after the low carry clears. At stride two this is impossible. For a≥2 it contributes T_000(k−2,2^(a−2))=3^(a−2)(3^(k−a−1)−1), by the zero-borrow scaling and adjacent table. Each step of recursion contributes the same amount after its scaling back to the original depth, giving the a−1 multiplier. Independent popcount enumeration matched all 36 valid pairs for k≤9. This identifies exactly the joint lane suppressed by any one strict mark; a mixed 011 count cannot use it as a substitute for the selected offset or the actual sign.
