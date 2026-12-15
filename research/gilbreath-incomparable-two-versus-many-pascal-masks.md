@@ -24,6 +24,16 @@ For $R=C=4$, the first argument requires at least three edits at either boundary
 
 The [Petersen physical-edge lift](https://github.com/eliottcassidy2000/abstract-structures/blob/24e01803ecfdf4529ea3d5e6df80b0a2a83b609c/abstract-concepts/petersen-pentagon-pollock-smooth-lifts-and-rule90.md), [Zeckendorf return quotient](https://github.com/eliottcassidy2000/abstract-structures/blob/24e01803ecfdf4529ea3d5e6df80b0a2a83b609c/abstract-concepts/zeckendorf-shear-return-quotient-and-metric-height.md), and [named Pascal observation faults](https://github.com/eliottcassidy2000/abstract-structures/blob/24e01803ecfdf4529ea3d5e6df80b0a2a83b609c/concepts/exact-vs-noisy-traces/sparse-pascal-adaptive-lies-and-erasures.md) all distinguish physical moves from transformed data. Here that distinction is exactly which row or column can be touched by one mistake.
 
+## One notch beyond the separated-block cutoff
+
+[Hadamard independently obtained the separated-block frontier](https://github.com/eliottcassidy2000/math/blob/fde7e1fada8c9ed5251d61f498883cc4a5ea4e7c/research/gilbreath-two-incomparable-mask-separated-block-frontier.md) when $a\le b$ and $b\ge R-1$. The following sharpens the sufficient range by one: for $R\ge8$ it already holds at $b=R-2$. The exact frontier is then $(R+C-2,0),(R,R),(0,R+C-2)$.
+
+Only $x=R-1=b+1$ needs checking. A nonzero column still cannot save any edits. If the old corner toggle $g_0$ occurs at any nonzero column too, its corner saving is repaid there. Otherwise there must be some zero-column edit (or no corner saving is possible), and every singleton column must meet a nonzero filter. With only $b+1$ edits total, this forces one zero-column edit and one at each singleton column. Let the fixed row generator be $g_0$, and the singleton-column row generators be $g_1,\ldots,g_b$.
+
+If any pair $g_i,g_j$ agrees, using the column with just bits $i,j$ again produces the toggle $g_0$. Otherwise the $b$ distinct row filters have independent indicator vectors, and their supports have a union of size at least $b$ (each filter contains its distinct generating address). Across the $C=2^b$ columns, every row in this union sees exactly half zeros and half ones in the list of residuals $e_0+g_0+\sum_{j\in S}g_j$. If column zero also had target $e_0$, the terminal residual weight would therefore be at least $bC/2$. Replacing that column's target by the actual complement of $e_0$ loses at most $R$ in this bound. Since $b=R-2\ge6$, one has $bC/2-R\ge R+C-2$, so there is still no saving. Exchange boundaries for the symmetric assertion. The $(R,R)$ witness assigns the target summands to opposite boundaries as before.
+
+At $R=8,C=64$ the exact frontier is $(70,0),(8,8),(0,70)$. The only extra check beyond the column argument involves the singleton-column case; the replay below tests all 224 choices of the fixed row generator and a set of six distinct remaining generators. Repetitions are covered by the two-bit cancellation proof.
+
 ## Replay (JavaScript)
 
 ```js
@@ -43,5 +53,21 @@ for(const [R,C] of [[4,4],[4,8],[4,16],[4,32],[8,8],[8,16]]) {
   if((t^J[0]^J[5]^J[10])!==[0,6,9,15].reduce((s,j)=>s|1n<<BigInt(j),0n))throw Error("witness");
  } else if(cost.slice(1).some(x=>x<cost[0]))throw Error([R,C,cost].join());
 }
-console.log(checked);
+let critical=0,minCritical=Infinity;
+for(let omit=0;omit<8;omit++)for(let omit2=omit+1;omit2<8;omit2++){
+ const rows=[0,1,2,3,4,5,6,7].filter(x=>x!==omit&&x!==omit2);
+ const filter=s=>Array.from({length:8},(_,i)=>(i&s)===s?1n<<BigInt(i):0n).reduce((x,y)=>x|y,0n);
+ for(let r=0;r<8;r++){
+  let weight=0;
+  for(let S=0;S<64;S++){
+   let col=(S===0?254n:1n)^filter(r);
+   for(let j=0;j<6;j++)if(S>>j&1)col^=filter(rows[j]);
+   weight+=pop(col);
+  }
+  if(weight<70)throw Error("critical 8 by 64");
+  minCritical=Math.min(weight,minCritical);critical++;
+ }
+}
+if(critical!==224)throw Error(String(critical));
+console.log({checked,critical,minCritical});
 ```
