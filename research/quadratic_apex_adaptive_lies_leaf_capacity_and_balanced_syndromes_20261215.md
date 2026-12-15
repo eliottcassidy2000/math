@@ -42,7 +42,7 @@ The resulting upper bound is
 ```
 min_{s≥1} [r+s+max(3, 1+ceil(log₂ ceil((r+s)/(2^s−1))))].
 ```
-s=1 is parity-first. At polar rank **16** (r=8), s=2 puts ten opening replies in three syndrome classes of sizes 4,3,3. Either branch takes at most three further reads, giving **13** rather than 14. The lower bound is 12, so the full optimum there is 12 or 13, not asserted exact. At polar rank 128 (r=64), the interval is now **70–72** for the nondegenerate model.
+The [simultaneous independent balanced-opening analysis](https://github.com/eliottcassidy2000/math/commit/f5c23e8f3f586b4048425c03d246d97b560ccf59) also gives an exact optimum in that systematic class. The present all-opening lower bound and fixed-t asymptotic do not impose this class. Here s=1 is parity-first. At polar rank **16** (r=8), s=2 puts ten opening replies in three syndrome classes of sizes 4,3,3. Either branch takes at most three further reads, giving **13** rather than 14. The lower bound is 12, so the full optimum there is 12 or 13, not asserted exact. At polar rank 128 (r=64), the interval is now **70–72** for the nondegenerate model.
 
 ## Fixed t: a matching asymptotic upper bound
 
