@@ -31,3 +31,28 @@ for(const [a,b,m] of by.disjoint){
 }
 console.log("240 square faces checked, 24 full selectors.");
 ```
+
+## Exact ±100 on a fixed Legendre frame containing 19 and 163
+
+The [archived Heegner selector](https://github.com/eliottcassidy2000/math/blob/main/05-knowledge/results/chanpak_heegner_selector_20261122/HEEGNER.md) keeps a prescribed quadratic-residue frame and measures Hamilton paths, the observable in the Chan–Pak problem. Here the two Heegner primes are the fixed exceptional cross: 163→19, since 163≡11≡7² mod 19. Use the labeled slot order (19,a,163,b) with a∈{71,43}, b∈{211,227}. With the convention q→p iff q is a square mod p, the only changes across the four boards are the internal 19–a and 163–b arcs. The four Hamilton counts in row-major choice order are (3,5;1,3), exactly those of the four classes.
+
+Adjoin the fixed ordinal sum of the directed quadruples (991,1931,8419,3727) and (9059,44867,209299,196687) after the chart. Every listed prime is 3 mod 4. In each quadruple the forward orientation except for the long return gives five Hamilton paths; all arrows between the three blocks go forward, so the total Hamilton count multiplies by 25. The new four values are **(75,125;25,75)**. In particular the two disjoint named reversals take **25↔125**, an exact signed ±100 while the 19–163 edge and the eight-prime multiplier are held fixed in their slots. This certifies a local structured move, not a universal Hamilton-count theorem. The change is a replacement of the two prime representatives as well as a two-bit change of the labeled slot tournament.
+
+The occurrence of 163 in CM approximations to π and the archived value j(τ)=−640320³ are separate arithmetic facts; nothing in this 12-vertex construction estimates π. What transfers from the Heegner archive is the Legendre contact convention and retention of named edges, not an equality between a Hamilton count and a Fourier coefficient.
+
+```js
+const M=3000000, sieve=new Uint8Array(M+1);
+for(let p=2;p*p<=M;p++)if(!sieve[p])for(let q=p*p;q<=M;q+=p)sieve[q]=1;
+const P=[];for(let p=3;p<=M;p+=4)if(!sieve[p])P.push(p);
+function power(x,k,p){x%=p;let a=1;while(k){if(k&1)a=a*x%p;x=x*x%p;k>>=1;}return a;}
+const wins=(x,y)=>power(x,(y-1)/2,y)===1;
+const banned=new Set([19,163]);const pick=f=>{const p=P.find(q=>!banned.has(q)&&f(q));if(!p)throw Error("prime limit");banned.add(p);return p;};
+const a=[0,1].map(i=>pick(p=>wins(p,163)&&wins(19,p)===(i===0)));
+const b=[0,1].map(j=>pick(p=>[19,...a].every(q=>wins(q,p))&&wins(163,p)===(j===0)));
+const strong=[[0,1],[1,2],[2,3],[3,0],[0,2],[1,3]], cols=[];
+for(let k=0;k<8;k++)cols.push(pick(p=>[19,163,...a,...b].every(q=>wins(q,p))&&cols.every((q,j)=>wins(q,p)===(j<4&&k>=4||strong.some(([x,y])=>x===j%4&&y===k%4)))));
+function H(V){const n=V.length,z=new Float64Array((1<<n)*n);for(let j=0;j<n;j++)z[(1<<j)*n+j]=1;
+ const A=V.map(x=>V.map(y=>x!==y&&wins(x,y)));for(let m=1;m<1<<n;m++)for(let j=0;j<n;j++)if(z[m*n+j])for(let k=0;k<n;k++)if(!(m>>k&1)&&A[j][k])z[(m|1<<k)*n+k]+=z[m*n+j];return z.slice(-n).reduce((a,b)=>a+b,0);}
+console.log({a,b,cols,h:a.map(u=>b.map(v=>H([19,u,163,v,...cols])))});
+
+```
