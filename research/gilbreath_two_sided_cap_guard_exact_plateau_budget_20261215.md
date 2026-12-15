@@ -45,3 +45,15 @@ relative ending ranks     height above 172
 [104,108]                  4
 ```
 Their costs are 129, 5 and 9, totaling **143 positive-depth cells**. The deepest relative level is 63 (physical 235); the guard drops to 172 between packets and after k+109. At +128 through +50,000 the exact optimum stays 143. The positive-depth budget is thus much more local than the uniform 235 handoff. It does not make the old *global* cap true or provide the baseline at later ranks without checking. [Extended replay](https://github.com/eliottcassidy2000/math/blob/3323d64411d2a6f99972ef10060fb2ef90e1fe32/04-computation/gilbreath_staggered_guard_20261215.cjs).
+
+## Mixed-collar counterexample and an exact two-read test
+
+The [pure two-endpoint clock](https://github.com/eliottcassidy2000/math/commit/62da31dafd615c5702e562d2158dd6e65ad6e565) needs the unmarked interior to be genuinely binary in magnitude. In the new cluster, the actual depth-172 window ending at ranks k+43 through k+59 is
+```
+(24,0,2,0,2,4,6,4,4,0,0,0,2,2,2,0,2).
+```
+Keep endpoints and the interior height six, but flatten the other interior heights to zero. The synthetic binary collar has apex 2; the actual depth-188 apex is 10, a missed cap-four breach. Even preserving the full mod-four row is insufficient: changing just index 5 from four to zero (all other entries exact) lowers the apex to 2. These replacements are synthetic.
+
+A more useful local compression uses the supplied residues and cap four at every interior site other than the exact six. Nine sites may swap between zero and four. In all 512 completions only the flips a,b,c at indices 1,5,7 affect the apex. The values at a+2b+4c=0,…,7 are (10,6,2,2,6,2,6,2); the output exceeds four exactly when c=0 and b=0, or c=1 and a=0. [Sieve and exhaustive replay](https://github.com/eliottcassidy2000/math/blob/fcaa7420f90089623fec3c1eca55f66c5068cb46/04-computation/gilbreath_staggered_guard_20261215.cjs).
+
+The cap decision therefore takes two adaptive coordinate reads (read c then its selected bit), and even arbitrary adaptive XORs cannot do it in one because the decision is not affine. A fixed XOR bank needs three independent queries: on the 3-dimensional active subcube, a kernel shift preserving the decision cannot flip c (that would exchange the two independent addressed bits), and then cannot flip a or b either. To certify the actual breach, b and c suffice, and no single affine query can certify it: its accepting hyperplane would have to equal the entire four-point breach set, which is not affine. To recover the actual height 10 requires three XORs on the accepting path, since it is the unique active input with that output. This is a real-window separation between certifying a cap verdict and recovering the magnitude, with the possible completions explicitly synthetic.
