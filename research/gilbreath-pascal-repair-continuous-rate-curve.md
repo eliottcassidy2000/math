@@ -30,4 +30,14 @@ Define f(T/P)=E D_(P,T)/P on dyadic rationals, using the exact scale identity. T
 
 If width P grows and T/P tends to θ, the normalized random repair cost converges to f(θ). More precisely its deviation from f(θ) is at most the displayed deterministic modulus at |T/P−θ| plus a tail with probability ≤2exp(−2Pε²) at further distance ε, by the same bounded-difference estimate. Thus fixed finite Euler laws determine the entire continuous rate curve with certified approximation error.
 
+## Two exact endpoint behaviors
+
+The Hölder exponent one half is **sharp**. For even P and T=P−1 the code consists of the zero word and all ones, so the repair distance is min(W,P−W), where W is Binomial(P,1/2). Writing P=2m gives
+
+    f(1)−f(1−1/P) = (1/2) · binom(P,P/2) · 2^(−P)  ~  1/sqrt(2πP).
+
+For the exact middle expression, sum positive deviations with their reflected partners and use the binomial telescoping identity (m−j) binom(2m,j) = m[binom(2m−1,j)−binom(2m−1,j−1)] for j<m. Monotonicity and bracketing between neighboring values 1−2^(−k) then give f(1)−f(θ) ≍ sqrt(1−θ) for all θ sufficiently near one, with no arithmetic hypothesis.
+
+At the other endpoint the exact low-branch recursion gives f(θ)=(1/2)f(2θ) for 0≤θ≤1/2. Indeed the two columns in each half-pair coincide at these depths, so correcting an XOR parity costs exactly one original flip per changed smaller-bank coordinate; the parity vector of a uniform input is itself uniform. Thus f(θ)/θ is unchanged by dyadic rescaling while both arguments are in range. In particular f(2^(−k))/2^(−k)=1/2 and f((3/4)2^(−k))/((3/4)2^(−k))=5/12 for k≥0. The right derivative at zero does not exist, even though f grows on a linear scale there. These two endpoint behaviors distinguish exact composition from a naive smooth interpolation of rates.
+
 The remaining arithmetic question is not this scale limit: it is whether actual marked prime suffixes have any of these repair statistics, and whether achieving the desired incoming carry is compatible with the right-edge transport.
