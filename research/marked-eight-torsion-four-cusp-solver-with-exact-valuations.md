@@ -1,0 +1,19 @@
+# A congruence-safe upper bound for prescribed contact at all four torsion cusps
+
+The [four-cusp height note](https://github.com/eliottcassidy2000/math/blob/18d87bd5207688c7d368fc2b98f92d6f5be09cdc/research/marked-eight-torsion-four-rational-cusps.md) gives a sharp uniform lower bound but leaves open how to construct a primitive lift for arbitrary prescribed depths. Here is an upper bound that respects exact valuations, a compact real interval, and fixed good reductions. It need not be optimal.
+
+Keep the family and fixed disjoint odd prime sets S,G from the [two-cusp theorem](https://github.com/eliottcassidy2000/math/blob/1edc04e4ac608be485fa492ce1ebd534a46dcccb/research/marked-eight-torsion-balanced-cusp-height.md). Assign each p in S to one particular rational cusp and prescribe depth m_p. Let A_i be the product of p^{m_p} assigned to cusp i (empty product 1), and M the product of the four A_i. For an interval I as there, and prescribed good residues at G, a primitive parameter can always be found with
+```
+h(j) ≤ 48 log min_i max(A_i,M/A_i) + O_{S,G,I}(1).
+```
+The constant is independent of all m_p. If U=max_i A_i, the elementary lower bound is 48 log U−O(1), since a nonzero marked linear form is at most twice the parameter height. In particular if U≥√M the upper and lower match: choose that cusp as the singled-out one. This holds with **all four cusp assignments fixed**, even when the other three products are nontrivial.
+
+## Construction
+
+Use a unimodular integral change of the primitive pair (a,b) to coordinates (x,y) in which the selected cusp form is x. The other three forms have shape α_j x+β_j y with |β_j|=1 or 2, hence their y coefficients are units at every odd marked prime. Write A=A_i and B=M/A. Restrict the target real interval to a smaller interior subinterval if necessary; choose a real ratio interval J for y/x avoiding poles. We may take x>0 by changing the overall sign of homogeneous coordinates.
+
+Choose x that is a multiple of A, is of exact valuation m_p at primes dividing A, and is a unit at all primes dividing B. At G give x the nonzero residues required by the fixed good parameter chart; equivalently take one fixed pair of homogeneous coordinates for each requested residue. If one demanded good residue is the selected cusp modulo an odd prime, it would be singular, so this selected form is a unit there. These requirements can all be met by x=A r where r lies in a prescribed residue class modulo the product of the fixed primes, with r of size comparable to max(1,B/A). Make the implied absolute constant large enough that the interval xJ has length greater than any fixed multiple of B used below. Then |x|=O(max(A,B)).
+
+At p dividing A choose y a unit. At p dividing B choose y modulo p^{m_p+1} so that its assigned form α_j x+β_j y equals p^{m_p} modulo p^{m_p+1}, possible since β_j is a unit. Every other cusp form there is a unit, since x is a unit and these distinct forms have determinants ±1 or ±2. At G choose the fixed y residue used in the homogeneous chart. CRT gives y in one progression of step B times a bounded constant depending only on S,G. The interval xJ contains such a y, by the choice of x; it has |y|=O(max(A,B)). At every prime in S∪G at least one coordinate is a unit. Cancelling gcd(x,y) therefore alters none of the specified depths or good reductions. Unimodularity and the real ratio test survive. Applying the degree-48 height relation proves the bound.
+
+The open balanced regime U<√M is different: this construction treats the other three forms through one CRT modulus and need not achieve the lower bound suggested by a short lattice vector. It avoids asserting that an arbitrary short vector is primitive or has exactly the required valuations. This is a local-to-global test for the named family, not a shtuka or a general height theorem.
