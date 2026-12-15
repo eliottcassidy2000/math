@@ -32,6 +32,8 @@ x_1 ∈ {−4,3},    x_3 ∈ {−5,2},    x_9 ∈ {−3,4}.
 ```
 Each pair can be held at height 5 in some full integral lift: take (−4,2) for indices 1,3; (3,−3) for 1,9; and (−5,4) for 3,9. The first two comparisons are modulo 3 and the last modulo 9. But the **only** compatible pair for 3,9 is (−5,4), which forces residue 1 mod 3 for x_1. Neither candidate for index 1 has that residue. Thus pairwise height 5 is not a joint bound.
 
+The pair lifts are finite and explicit. Write K_s=7C_s−C_(7s) for s=1,3, so F_7 K_s=0. Then X−K₁ has marked ghosts (−4,2,11); X−K₃ has (3,−12,−3); and X+K₁−K₃ has (10,−5,4). This shows exactly which unbounded third mark each pair witness spends.
+
 The least joint maximum here is exactly 10. Under height 9 the only additional candidate is x_3=9; it agrees modulo 9 with neither candidate for x_9. Under height 10 choose (10,−5,4), which satisfies the full projection and hence lifts. The same example can be checked by enumerating 1331 triples in [−5,5]^3, but the three marked congruences already show why it fails. The proof depends on sharing the integer choice x_3, not on the presence of a composite multiplier or an unverified global positivity assumption.
 
 For [Project 11](https://github.com/eliottcassidy2000/each-problem/tree/main/absolute-shtuka), the workable analogue would retain both a marked coefficient and its shared congruence after the pivot, rather than conclude joint height from two-coordinate witnesses. This is an explicit test for the completed signed-necklace model, **not** identification of a Lean coefficient with a necklace ghost or a new Roth inequality.
