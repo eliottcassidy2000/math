@@ -6,7 +6,7 @@ The [Gilbreath proof routes](GILBREATH-PROOF-ROUTES.md) connect the first bad wa
 
 The [all-payment bound](GILBREATH-EXIT-PACKING.md) gives $O_k(\log^k(T+2))$ separated runs from one source through $k$ payments. The [prime application](GILBREATH-LIVE-SWITCHES.md) forces logarithmic loss on actual winners under explicit depth and location conditions. The [wheel construction](GILBREATH-WHEEL-LIFT.md) shows why even a growing list of divisibility tests can leave cheap winners.
 
-The [exceptional wall winner](GILBREATH-PROOF-ROUTES.md#what-survives-on-the-exceptional-wall-winner) has a second late odd payment at an odd first failure. The disjoint-switch requirement now reaches every fixed power below one. On synthetic tapes [one switch can escape a payment that every other switch makes](GILBREATH-SOLE-SWITCH.md).
+The [exceptional wall winner](GILBREATH-PROOF-ROUTES.md#what-survives-on-the-exceptional-wall-winner) has a second late odd payment at an odd first failure. For an even failure the [ternary strip](GILBREATH-TERNARY-STRIP.md) preserves the selected path below a cut. With one payment to a surviving three, the [odd parent path and neighboring gcd](GILBREATH-ODD-PARENT.md) locate the switch. [Prime ranks exclude its aligned turns](GILBREATH-ALIGNED-LOSS.md) in the [484-switch construction](GILBREATH-SINGLE-BRANCH.md), which can start at six even while all competing paths pay repeatedly.
 
 The [growing-depth Gilbreath results](GILBREATH-GROWING-CUTS.md) connect moving prime windows, sparse Sierpiński paths, the quarter-circle staircase and comparison choices hidden from Rule 90.
 

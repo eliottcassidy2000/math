@@ -51,7 +51,14 @@ Suppose $n$ is a first failure of height $h$. At the last earlier one $s$, the s
 * [Disjoint supports through power depths](GILBREATH-CUT-PACKING.md). At every $d\le n^\alpha$, $\alpha<1$ fixed, the support of $X$ contains a growing number of separated parity switches. The unconditional proof combines a shrinking-window result with [dyadic rank in power bands](GILBREATH-RANK-BANDS.md) under its stated spectral hypothesis and a [two-factor Pascal identity](GILBREATH-ODD-SUPPORT.md). For even $h$ a late arrival through a strip of multiples of $X$ also faces the [binary prefix and moving zero constraints](GILBREATH-BINARY-PREFIX.md).
 * [Retimed first failures](GILBREATH-RETIMED-SIX.md). Synthetic tapes retain weights $1,1,2,2$, many disjoint supports and nearly linearly many unpaid turns. One inverse construction [passes arbitrary odd wheels](GILBREATH-RETIMED-WHEEL.md). Another makes the selected switch [the only one to escape date three](GILBREATH-SOLE-SWITCH.md). Consecutive primes exclude both full constructions through the scarcity of zeros on a fixed shallow row.
 
-**OPEN.** An even first failure of height two through $X=3$ still admits no known contradiction here. The relevant challenge is to rule out the one cheap entrance without assuming that any positive fraction of the other entrances is cheap.
+### Locate the one switch, then charge its own turns
+
+1. [Recover the last payment date](GILBREATH-ODD-PARENT.md). On any supporting cut there is a lower bound on the last payment date that is exact for zero or one payment. To test $1,2,k,s+1$ with a unit drop from four to three, start on row two. Follow the odd parents back from $X$. The neighboring interval along the first straight segment must have gcd four. Dividing by four and taking the binary Pascal transform gives the unique $k$ and the switch column. **FINITE-EXACT** on the prime gaps through $10^9$, the latest such switch in any column is at 13. The deepest surviving three on this schedule is at 20, or 16 when starting at six.
+2. [Charge departures from dyadic blocks](GILBREATH-ALIGNED-LOSS.md). The original 484-switch path would need eight distinct pairs of time and column residues outside its common pair modulo 16. Even with growing errors in time and position, a bounded number of the specified neighborhoods for all free odd turns forces unbounded paid Nim weight on actual primes. [Repeated direction words](GILBREATH-PATH-BLOCKS.md) force many distinct odd payments under the attained-edge hypothesis. [Automatic directions](GILBREATH-AUTOMATIC-PATHS.md), including Thue–Morse, are excluded unconditionally for bounded late paid weight under the stated counting condition.
+3. [Reduce an even failure to a surviving three](GILBREATH-TERNARY-STRIP.md). On the final constant stretch one may lower the marked height to three and preserve the winner's directions and payments below the cut. The viable prefixes have $3^{u-1}$ integer states and $2^u-1$ distinguishable parity states. The final visit of the associated binary walk must be new. This replacement does not recover a prime lift.
+4. [Isolate a source of six](GILBREATH-SINGLE-BRANCH.md). Synthetic first failures with four unit payments and paid weight six can require every other switch to pay on an arbitrarily long initial interval. A separate [four-unit construction on any fixed wheel](GILBREATH-MINIMUM-FOUR.md) attains the final strip but fails early safety. The two examples have different quantifiers.
+
+**OPEN.** At an even first failure through three an unrestricted winner might turn often at odd height beside zero, with irregular dates and positions. Even removing the four-payment case would leave other budgets. The unresolved step is to force enough actual integer loss on that one route relative to its source.
 
 ## Which estimates would suffice
 
@@ -88,7 +95,8 @@ for test in gilbreath_first_failure.py gilbreath_positive_records.py \
             gilbreath_one_exit_lower.py gilbreath_switch_blocks.py \
             gilbreath_live_switches.py gilbreath_wheel_lift.py \
             gilbreath_weight_six.py gilbreath_retimed_wheel.py \
-            gilbreath_single_cheap_switch.py
+            gilbreath_single_cheap_switch.py gilbreath_ternary_strip.py \
+            gilbreath_single_branch.py gilbreath_odd_parent.py
 do
     python3 -B "$test"
 done

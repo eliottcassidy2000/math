@@ -89,6 +89,15 @@ The early rows used here are far from the endpoint, so all these comparisons exi
 
 For the required inputs use disjoint intervals of row times $[a,b)$ with $a>\max(j,u)$ and $b\le n^{1-3\delta/4}$. Absence of an odd reading in column $u$ forces gap-bit period at most $2a$ on $[u,u+b-1]$ by triangular inversion and dyadic raising, as in the [prime deadline](GILBREATH-BINARY-PREFIX.md). For $b=\lceil a^d\rceil$ and any fixed $d>1$ this contradicts the [power-band mismatch](../../../research/gilbreath_mismatch_in_every_fixed_log_rank_band_20261214.md) for large $a$. Since the drivers here are zero or three, each interval supplies a three. Starting at $\lceil2n^{1-\delta}\rceil$ and choosing $d$ sufficiently close to one gives arbitrarily many such intervals. Starting instead at $\lceil2\exp((\log n)^\gamma)\rceil$ gives at least $(1-\gamma)\log\log n/\log d-O_{d,\delta}(1)$ of them. Under the attained-edge hypothesis one can take $b=\lceil K a\rceil$ for a fixed large $K$ by the fixed-ratio argument in the same deadline note. This gives $\gg_\delta\log n$ inputs. In all cases the additional $2^u$ time fits the claimed deadline.
 
+**A larger width when the cut starts early.** With the same bounded driver and each fixed small $\epsilon>0$, the conclusion also holds for
+$$
+ \begin{array}{ll}
+ j+u\le(\log\log n)^{40/21-\epsilon} & \text{unconditionally},\\
+ j+u\le(\log n)^{40/21-\epsilon} & \text{under the attained-edge hypothesis}.
+ \end{array}
+$$
+Indeed let $M$ be the maximum of three and the first $j+u$ input half-gaps. At row $j$ this bounds the first $u$ columns by their exact supports. It continues to bound them since all incoming values are at most three. The same argument then needs at most $\lfloor M/3\rfloor$ positive drivers and at most $u^2 M$ additional steps. By the [prime-gap estimate used for the maximum cuts](GILBREATH-MAXIMUM-CUTS.md), $M\le(j+u)^{21/40+o(1)}$ for growing $j+u$. Thus $M=o(\log\log n)$ or $o(\log n)$ respectively, with bounded $j+u$ immediate. The intervals above supply enough drivers and the additional time is polylogarithmic. More generally it suffices to bound the height of the actual marker at row $j$ by the available number of threes times three, and leave time for the other columns to settle.
+
 This is a statement about the actual prefix after a **specified** bounded driver starts. Divisibility of the right strip alone allows six or larger multiples of three and does not suffice for this argument.
 
 ## The test on one actual column
