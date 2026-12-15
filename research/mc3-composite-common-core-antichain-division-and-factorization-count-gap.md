@@ -1,6 +1,6 @@
 # MC3 antichain division can erase a composite common core for decision, but not for counting
 
-Extend the [prime-power antichain divisor theorem](https://github.com/eliottcassidy2000/math/blob/b01b4f5e3061a41423129470bf3a8cad2abd8a0e/research/mc3_prime_power_antichain_division_and_binary_exact_count_20261215.md) and [binary unranking](https://github.com/eliottcassidy2000/math/blob/c65f55d7b3b1839a490a4c9b54c10d13d946a984/research/mc3-prime-power-antichain-binary-unranking.md). Let d be the gcd of the divisor periods. Assume the target support is an antichain under divisibility, and every divisor period after dividing by d is a prime power or 1. The original periods may have arbitrary composite factors in common.
+Extend the [prime-power antichain divisor theorem](https://github.com/eliottcassidy2000/math/blob/b01b4f5e3061a41423129470bf3a8cad2abd8a0e/research/mc3_prime_power_antichain_division_and_binary_exact_count_20261215.md) and [binary unranking](https://github.com/eliottcassidy2000/math/blob/c65f55d7b3b1839a490a4c9b54c10d13d946a984/research/mc3-prime-power-antichain-binary-unranking.md). Let d be a common divisor of the divisor periods, canonically their gcd. Assume the target support is an antichain under divisibility, and every divisor period after dividing by d is a prime power or 1. The original periods may have arbitrary composite factors in common.
 
 **Decision and construction are polynomial on the binary cycle lists, with no factoring oracle.** Exact counting and indexed unranking also remain polynomial when the physical degrees of freedom in every eligible output group form a single prime chain (criterion below). Unrestricted counting in this enlarged family is at least as hard as integer factorization under deterministic polynomial-time Turing reductions, already with one input and one output period. This is a distinction between producing a positive lift and recovering how many lifts fit the same report.
 
@@ -20,6 +20,10 @@ Apply the normalized prime-power antichain theorem to enumerate the eligible u a
 
 Simply solving the normalized division problem without the g₀ charge would be wrong. For divisor C₂ and target C₄ of multiplicity one, the normalized instance has divisor C₁ and target C₂, but the desired actual 4-cycle is hit with multiplicity at least 2. The common scale can be erased in the *tuple label*, not in its multiplicity.
 
+## At the canonical gcd, the adjusted residual report is unique
+
+When d is the full gcd, the normalized divisor support has gcd 1. Under the hypothesis it therefore either contains 1 or has two distinct prime bases. The normalized antichain theorem then makes every tuple group a singleton. The actually observed report fixes, for each eligible residual u, the single integer weighted multiplicity M in units of the minimal physical period u·g₀(u). In particular **all remaining quotient choices are entirely optional divisors of d/g₀(u)**, not ambiguity about the normalized periods or their adjusted multiplicities. The canonical gcd is enough to recognize the promised lane: if some common divisor produces only prime powers and 1, dividing further by their gcd cannot leave that class.
+
 ## The exact chain boundary for the counting proof
 
 Within a normalized group with more than one u, the peer theorem shows that all differences use just one prime ℓ; the ratio u_max/u₀ is a positive power of ℓ. If there is only one member, omit ℓ. Put D=d/g₀(u₀). The set of primes whose exponents can vary in the physical periods of the group is exactly
@@ -28,7 +32,7 @@ support(D) union {ℓ, if the normalized group varies}.
 ```
 Primes outside this union are fixed. If the union has size at most one, the physical periods form a divisibility chain. Conversely two primes dividing D vary independently already at u₀, giving incomparable periods. If D has one prime q≠ℓ and the normalized chain varies at ℓ, take the smallest u with the extra q factor and a larger u with its forced g only. The latter has a larger ℓ exponent and a smaller q exponent, so these are incomparable. Hence the criterion is an equivalence, not just a convenient sufficient test.
 
-One can check the criterion without factoring d: test whether D is 1 or a prime power using exact roots and primality testing; when the normalized chain varies, compare its single prime with that of D. In a chain group enumerate the physical degrees by g=g₀(u) times the optional powers of that prime, deduplicate, and divide every period by t₀. The earlier compressed denomination-chain count and unranking apply to M. Thus the tractable counting lane gains genuinely composite d without losing the binary guarantee.
+One can check the criterion without factoring d: test whether D is 1 or a prime power using exact roots and primality testing; when the normalized chain varies, compare its single prime with that of D. In a chain group enumerate the physical degrees by g=g₀(u) times the optional powers of that prime, deduplicate, and divide every period by t₀. The earlier compressed denomination-chain count and unranking apply to M. Thus the tractable counting lane gains genuinely composite d without losing the binary guarantee. In the canonical normalization the condition simplifies to every active optional core d/g₀(u) being a prime power or 1.
 
 ## Factorization-hardness of the unrestricted exact count
 
