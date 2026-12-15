@@ -4,9 +4,9 @@ For the mod-three chart **2212211211**, the [shortest admissible half-span with 
 
     0,18,20,24,30,32,38,42,44,50
 
-from the first. Their half-gaps are (9,1,2,3,1,3,2,1,3) and the folded apex is 6. Trial division proves the ten primes; the other 15 odd offsets in the interval, in increasing order, have factors
+from the first. Their half-gaps are (9,1,2,3,1,3,2,1,3) and the folded apex is 6. Trial division proves the ten primes; the other 16 odd offsets in the interval, in increasing order, have factors
 
-    13,3,5,421,3,7,17,3,3,5,3,3,5,3,3
+    13,3,5,421,3,7,17,3,3,5,3,3,5,3,3,17
 
 respectively. All even integers there are automatically composite. The smallest exact-zero span is still larger, with the earlier consecutive-prime witness 783743–783799 of half-span 28. This exception concerns a local prime window, not the prime-2 wall.
 
@@ -30,7 +30,7 @@ const start=20638938539,forward=[0,6,8,12,18,20,26,30,32,50],backward=forward.ma
 const p=backward.map(v=>start+v),g=p.slice(1).map((v,i)=>(v-p[i])/2);
 ok(p.every(prime)&&p.map(n=>n%3).join("")==="2212211211"&&D(g)===6);
 const missing=Array.from({length:24},(_,i)=>2*i+2).filter(d=>!backward.includes(d));
-const factors=[13,3,5,421,3,7,17,3,3,5,3,3,5,3,3];
+const factors=[13,3,5,421,3,7,17,3,3,5,3,3,5,3,3,17];
 ok(missing.length===factors.length&&missing.every((d,i)=>(start+d)%factors[i]===0));
 const base=[3,1,2,3,1,3,2,1,3];let zero=0,six=0,other=0;
 for(let i=0;i<9;i++)for(let j=i;j<9;j++){
