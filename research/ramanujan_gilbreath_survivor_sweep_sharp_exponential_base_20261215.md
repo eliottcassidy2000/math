@@ -47,3 +47,17 @@ for(let D=0;D<=5;D++)for(let K=D+3;K<=12;K++){
 }
 console.log(subs,entries,edges);
 ```
+
+## A polynomial-span workaround with labeled channels
+
+The barrier is for one common undifferentiated sweep. If each edge can carry its channel label, there is a template of **polynomial integer span** that works for *every* survivor subsequence, not just for one generic tape. Depth D needs at most S=1+floor(log₂(D+1)) channels; use the index-gap valuation modulo S as in the [dyadic collision classification](https://github.com/eliottcassidy2000/math/blob/d79cfc0fb2cdc3588313f38b9a72ea4a11ee29b6/research/heraclitus_gilbreath_threshold_collision_dyadic_color_sweeps_20261215.md).
+
+Here is a deterministic construction. Fix h=D+1, L=4(h+1), and C=2^(h+2). Choose K integers avoiding **every** nonzero integer relation with support size at most L and coefficient heights at most C, then sort them. They can be chosen greedily inside a single box of size
+
+    1 + 2C Σ_(j=0)^(L−1) binom(K−1,j) (2C)^j = O_h(K^(4h+3)).
+
+Indeed when the i-th integer is assigned, relations whose last participating variable is i each forbid at most one integer and are counted by this bound minus one. The avoidance criterion is invariant under permutation, so sorting afterward is legitimate and costs no extra factor K. It also guarantees distinct marks.
+
+On an arbitrary survivor list, a signed row entry is an integer linear combination of at most h+1 consecutive positions, with coefficient 1-norm at most 2^h, by the successive two-term difference construction. All adjacent comparisons needed for the fold and all named distances are strict/nonzero: their endpoint coefficients cannot vanish as formal forms, and sparse avoidance makes their evaluated forms nonzero. A same-channel equality in unsigned distance would give either a sparse nonzero sum/difference, forbidden by the template, or an exact formal identity in its sign chamber. The latter is impossible by the dyadic collision theorem: the spacing of two powers of two with exponents different by a multiple of S exceeds D. Apply that theorem on the gap tape first; its gap coordinates are independent as formal variables, since passage from positions to gaps is a surjective linear map.
+
+This polynomial alternative transfers to the same fixed-parameter protected sieve by shrinking the coarse boxes. It is not a claim of a growing-parameter sieve, nor that all S channels are necessary on a deliberately chosen polynomial-span template. But for D=1 there is a sharp architecture distinction: **two channels suffice with polynomial span, while one requires exponential span**.
