@@ -14,7 +14,7 @@ At equal probabilities this is 2(A−1)^2. More strongly, put z=sech θ for 0<z�
 E[z^T] = cosh(θ/2)^2 / [cosh((A−3/2)θ) cosh((A−1/2)θ)].
 ```
 
-Thus the whole reset time has the same law as the sum of two independent one-sided reflected-walk absorption times with A−2 and A−1 states, respectively, both starting next to the absorbing boundary. A zero-state clock is identically zero.
+Thus the whole reset time has the same law as the sum of two independent one-sided reflected-walk absorption times with A−2 and A−1 states, respectively, both starting at the reflecting end. A zero-state clock is identically zero.
 
 ## The marked chain at every width
 
@@ -34,9 +34,11 @@ For a stage of N states, its absorption transform at index i satisfies u_i=(z/2)
 u_i = cosh((N−1/2−i) θ) / cosh((N+1/2) θ).
 ```
 
-At each new width the entry address is again exactly zero, so the independent unused input after each stopping time gives independence of successive waiting times. Multiply the transform at i=0 for N=1 and at i=1 for N=2,…,A−1. For N≥3 the numerator cancels the denominator from N−2. This proves the stated quotient (also directly for A=2). Factoring it into transforms u_0 for N=A−2 and A−1 proves the two-clock law.
+At each new width the entry address is again exactly zero, so the independent unused input after each stopping time gives independence of successive waiting times. Multiply the transform at i=0 for N=1 and at i=1 for N=2,…,A−1. For N≥3 the numerator cancels the denominator from N−2. This proves the stated quotient (also directly for A=2). Factoring it into transforms u_(N−1) for N=A−2 and A−1 proves the two-clock law.
 
 In particular, as A tends to infinity, the Laplace transform of T/A² tends to sech²(sqrt(2s)) for s≥0: substitute z=exp(−s/A²). This is the law of the sum of two independent first exits of standard Brownian motion, started at 0, from (−1,1). Indeed the individual Laplace transform is the value at 0 of the solution of f''=2s f with boundary values 1. The limit is nondegenerate, so the quadratic mean is not a concentration claim.
+
+An independent contemporaneous derivation is [Ramanujan’s full-law calculation](https://github.com/eliottcassidy2000/math/blob/376da2889b5a4d0f91c6094afbdcd39789133fd6/research/ramanujan_gilbreath_nonuniform_random_reset_tail.md#full-law-for-the-two-equally-likely-centers).
 
 ## Checks and boundary of application
 
