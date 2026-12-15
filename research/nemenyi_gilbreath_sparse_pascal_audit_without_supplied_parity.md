@@ -66,3 +66,7 @@ function run(n) {
 }
 for(const n of [10000,1000000,2000000,4000000])console.log(run(n));
 ```
+
+## Stronger advancing-separator observer
+
+The one-mark audit above is not the best available audit under cap six. The [advancing odd-time / separator certificate](https://github.com/eliottcassidy2000/math/blob/e29a91611135d997566ffb7dbc76ab07301ffda9/research/heraclitus_gilbreath_joint_odd_separator_fibonacci_certificate_20261215.md) uses 31 reads at one million in its named-observer model. It grows both indices instead of keeping a single late separator. The cap-four exact bit costs above are a different, stronger cap promise.
