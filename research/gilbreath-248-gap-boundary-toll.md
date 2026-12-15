@@ -1,0 +1,13 @@
+# One magnitude and a parity toll for the 248-gap boundary cone
+
+The [15-million-prime check](https://github.com/eliottcassidy2000/each-problem/blob/bef19b06b037dcb8557b59915c38b56eb475a64d/gilbreath/packed-wall-fifteen-million-primes-cap-frontier.md) isolates the 248 gap from 191,912,783 to 191,913,031. Fix the preceding prime fragment and ask about only cones ending at that last label. Use depth zero for the prime row and take all magnitudes divided by two from depth one onward.
+
+In a depth-D cone the rightmost half-gap x travels up a single boundary. At each fold its sibling is independent of x. Write those siblings as c_i. The exact half-height is the composition x -> |x-c_i| for the first D-1 siblings. The actual initial siblings are (8,1,0,4,1,0,2); the next 243 are all 0 or 1. These are obtained by a segmented sieve and exact fold using only primes in the given terminal fragment.
+
+General mechanism: after a finite nonnegative prefix of tolls of total P and maximum B, x >= P has become x-P. For x <= P the current height is at most B: on the earliest reflection it falls below the toll at that fold and can never grow past the prefix maximum; if there is no reflection the output is zero. Now a tail of unit and zero tolls first decreases any positive height by one per unit until it reaches {0,1}, then each unit toggles it. Once at least B unit tolls have arrived, for every nonnegative integer x the outcome is x-S if x >= S, and (S-x) mod 2 otherwise, where S is the total of all tolls so far. This gives the response at arbitrarily large replacement x without scanning a finite set of candidate gaps.
+
+At depth 172, S=95, so the raw height at x=124 is 58. For the frozen fragment at this depth and synthetic even replacements G=2x, cap four holds exactly for G <= 194; cap six holds exactly for G <= 196. On the actual tape, the first depths where **this endpoint** enters raw caps 8, 6, 4 and 2 are 216, 221, 223 and 224. Global entry can come later because other endpoints have their own cones. At depths 229, 230 and 235 the raw endpoint heights are 2, 2 and 0.
+
+After the short exact prefix, constructing S uses only sibling parity once their zero-or-one cap is supplied. That is an anchored local calculation, not a claim that the same cap holds everywhere or beyond the checked prefix. Varying G is also synthetic: with the old fragment fixed, consecutiveness already specifies the next prime. An interior hot gap generally splits into two branches and does not have this single-boundary response.
+
+[Segmented replay](https://github.com/eliottcassidy2000/math/blob/2bdf1a7b9e15e7fed9dd3c6274fbd6f96c993d43/research/gilbreath-248-gap-boundary-fold-replay.cjs).
