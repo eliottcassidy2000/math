@@ -38,3 +38,11 @@ for(const eps of [0,1]){const P=4096;let v=[Infinity,0];
  console.log(eps,v);
 }
 ```
+
+### The same rank constraint forces a late last-black index
+
+Write s=P H+K−1. At row 0 each of the K independent ribbon columns has exactly H+1 entries. At the start of the second triangle (row K when C>0) its C independent columns have exactly H entries, since s−K=P H−1. Thus H≥max(K−1,C) (with C=0 allowed). Minimizing P·max(K−1,P−K)+K−1 over K=1,…,P for even P gives
+```
+s ≥ P²/2 + P/2 − 1.
+```
+The two nearest cases K=P/2 and K=P/2+1 both have H≥P/2; the first gives the smaller s. At P=4096 the last earlier black depth must therefore be at least **8,390,655**, independent of the parity of the first failure. This concerns the marked last-black depth of a hypothetical first failure in the anchored odd-prime half-gap array, not the observed recurrence of the usual prime-2 wall.
