@@ -2,6 +2,8 @@
 
 **Local result.** The [eight-slip optimizer](https://github.com/eliottcassidy2000/math/blob/0ef7ddb18c0997c2a017d7a0f8c172e1f9b3801f/research/roth-eight-dyadic-slips-exact-parity-moment-decoder.md) uses a fixed modulo-32 mixed-parity certificate. The [three-bit decoder](https://github.com/eliottcassidy2000/math/blob/4abbf477aeffec63943adaf1dd99f32b95635f45/research/roth-eight-slip-mixed-moment-three-bit-decoder.md) compresses the decision test but still uses the table for sufficiency and construction. Here is a direct lifting proof, including the seed, with a sharp nine-variable universality result for the three unconstrained moments.
 
+The independently obtained [eight-variable table-free lift](https://github.com/eliottcassidy2000/math/blob/8d1f6d898b4f71a982fc66f1572d144ecf5f96fd/research/ramanujan_roth_eight_slip_mixed_moments_table_free_lift_20261215.md) uses the same normalized Jacobian. The additional results here are the prescribed-odd-count theorem for every \(n\ge8\) and the sharp universality threshold \(n=9\).
+
 ## Criterion and seed
 
 Write \(Z,W,U\in\mathbb Z_2\) for the desired first, second and third power sums. For \(n\ge8\), a prescribed number \(o\) of odd entries, with \(0<o<n\), is possible if and only if
