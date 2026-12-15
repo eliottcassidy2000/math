@@ -34,3 +34,14 @@ Take k=5,418,143 ending at 93,688,303, the anchor of the [two initial breakers](
 This gives **27 marked positive-depth cells** and leaves the verification at depth 161 throughout the later cool part of the band. The identical guard works at k+16, k+512, k+4096, k+16,384, and k+50,000. [Standalone exact replay](https://github.com/eliottcassidy2000/math/blob/61d17d8bb3a26ba66cda77472dc7565161a913ef/04-computation/gilbreath_staggered_guard_20261215.cjs) regenerates the consecutive-prime segment by sieving, folds the relevant input, and tests every prescribed guard cell. It also checks the hotter descendants themselves. The cost of certifying the baseline at new primes is not included in the 27. The alternative experiments varying the shared 180-gap or its companion are synthetic and not required by this guard.
 
 The register here is the position of a fall in the cutoff, not only the maximum cap depth. This is why it can be reused without delaying every later column to the worst depth. It does not show that future baseline exceptions are sparse, nor that a cap guard alone settles left-wall height; the anchored cap-four seed condition remains separate.
+
+## New frontier: the 248-gap neighborhood after ten million
+
+Applying the same template to the [fifteen-million frontier](https://github.com/eliottcassidy2000/each-problem/blob/bef19b06b037dcb8557b59915c38b56eb475a64d/gilbreath/packed-wall-fifteen-million-primes-cap-frontier.md), set k=10,655,463 at prime 191,913,031 and base depth 172. The first violating height is 58, but on the first 50,000 appended primes, through **192,864,367**, the exact base has **31** violating cells and its largest initial height is **60**, at k+1. The cluster and two satellite packets require only three plateaus:
+```
+relative ending ranks     height above 172
+[0,65]                    63
+[96,97]                    3
+[104,108]                  4
+```
+Their costs are 129, 5 and 9, totaling **143 positive-depth cells**. The deepest relative level is 63 (physical 235); the guard drops to 172 between packets and after k+109. At +128 through +50,000 the exact optimum stays 143. The positive-depth budget is thus much more local than the uniform 235 handoff. It does not make the old *global* cap true or provide the baseline at later ranks without checking. [Extended replay](https://github.com/eliottcassidy2000/math/blob/3323d64411d2a6f99972ef10060fb2ef90e1fe32/04-computation/gilbreath_staggered_guard_20261215.cjs).
