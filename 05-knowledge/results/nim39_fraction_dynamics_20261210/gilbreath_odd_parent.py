@@ -2,7 +2,8 @@
 from itertools import product
 from math import gcd
 
-from gilbreath_single_branch import generate
+from gilbreath_single_branch import compress, generate
+from gilbreath_single_cheap_switch import reshape
 
 
 def odd_path(bits):
@@ -24,9 +25,10 @@ def odd_path(bits):
     return lower[:-1]+upper
 
 
-def locate(row):
+def locate(row, y=None):
     """Return height before payment, relative date, column, and straight length."""
-    y = odd_path([int(a)&1 for a in row])
+    if y is None:
+        y = odd_path([int(a) & 1 for a in row])
     z = y[0]
     step = 1 if y[1] == z else -1
     length = 1
@@ -75,7 +77,7 @@ def deadline(row):
     if not c[-1]:
         return len(c)-c[::-1].index(1)
     y = odd_path([x&1 for x in w])
-    a = locate(w)
+    a = locate(w, y)
     last = a[1] if a else 0
     v = w[y[0]]
     for t in range(1, len(y)):
@@ -128,20 +130,37 @@ def exhaustive():
 
 def example(q, r):
     import numpy as np
-    g, w, shift, start = generate(10, 61039, q, r)
+    if r == 2:
+        w, j, left, shift = compress(10, 61039)
+        assert shift == 0 and q == 16
+        start = (j-left)*q
+        row = reshape(w, q, j, bool(left))
+    else:
+        g, w, shift, start = generate(10, 61039, q, r)
+        row = np.abs(np.diff(np.abs(np.diff(g))))
     assert np.count_nonzero(np.diff(w)[2+shift:]) == 484
     s = r+1024*q-1
-    u = len(g)-1-s
-    d2 = np.abs(np.diff(np.abs(np.diff(g))))[u:]
+    u = len(row)+1-s
+    d2 = row[u:]
     # The decoder sees only row two of the X-cone.
-    h, t, x, length = locate(d2)
-    print("Q R H k x_k L", q, r, h, t+2, x+u, length+2)
+    y = odd_path([int(a) & 1 for a in d2])
+    h, t, x, length = locate(d2, y)
     assert (h, t+2, x+u) == (4, r+q, start)
+    # From t+1 through s the parity path is the integer winner.
+    # At s+1 it moves one column left into the trailing run of zeroes.
+    y.append(-1)
+    turns = [(i+2, y[i]+u) for i in range(t+1, len(y)-1)
+             if y[i-1]-y[i] != y[i]-y[i+1]]
+    pairs = {(j%q, col%q) for j,col in turns}
+    assert pairs == {(r, 0)}
+    print("Q R H k x_k L turns residues", q, r, h, t+2, x+u, length+2,
+          len(turns), pairs)
 
 
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Use assertions.")
     exhaustive()
+    example(16, 2)
     example(256, 4)
     example(2048, 8)
