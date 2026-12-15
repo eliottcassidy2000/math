@@ -1,0 +1,13 @@
+# Two batches: sharp with all lie and erasure budgets
+
+Let B=2e+s+1. The worst-case two-batch pooled interval decision complexity of four alternating circular runs is T=ceil(4B/3), for all e,s>=0. Repeats are allowed, and faults affect returned bits. [Shannon's upper bound](https://github.com/eliottcassidy2000/math/commit/486a6ea92a58a50b008f763102fcb127dad60ef0) applies throughout. Adapt [Gauss's two adversaries](https://github.com/eliottcassidy2000/math/commit/7b7a950ebf5421f1544c4d6814fce64499679270) by spending selected erasures in the first batch.
+
+Let the first batch have t<T reports. Its four adjacent unlike pairs share at most 2t differences. Pick an adjacent pair at distance d<=floor(t/2)<=2e+s. Erase max(0,d-2e) differences, split the rest equally up to one, and report the common bit outside them. Both candidates survive, with second-batch distance demand B-d: the two residual lie budgets plus residual erasures plus one. Total cost is at least B+ceil(t/2). Only t<=2ceil(B/3)-2 needs another argument.
+
+For such small t, erase z=min(s,t) arbitrary reports. Let u=t-z. There is a surviving transcript on the remaining u bits with all four candidates alive and total discrepancies at most 2u. For u<=e this is automatic by choosing the better transcript of a complementary pair. For u=e+1>=4, at least 2^(u-1) words spend at most 2u discrepancies; at most four words contradict a candidate everywhere, the only way to eliminate it. For u<=2e-4, use Gauss's signed endpoint pairing: after padding with an empty dummy if needed, pair successive left endpoints and separately successive right endpoints, and give opposite signs on every pair. Restrict to four circular representatives and complement any query that crosses their linear-order seam, turning it into a linear interval. The covering sign sum at each point has absolute value at most two; the balanced signs therefore give at most ceil(u/2)+2 discrepancies per candidate after dropping the dummy. Complement all replies if necessary to make the sum at most 2u.
+
+These cases cover every u. Indeed u<=max(0,2ceil((2e+s+1)/3)-2-s). This bound cannot increase under s -> s+3. Its maximum over s=0,1,2 is, for e=0 through 7, respectively 0,1,2,4,5,6,8,9. For e>=5 these are bounded by 2e-4: increasing e by three raises the maximum by at most four and the bound by six.
+
+With all four alive, the sum of the four opposite-pair second-batch demands is at least 4(B-z)-4u=4(B-t), since each spent discrepancy occurs in two pairs. Each query separates at most two of the pairs. Total cost is therefore at least 2B-t, which is at least T in the stated small range because 3T<=4B+2. This covers pure erasures as well as the mixed budgets.
+
+No persistent raw-label or prime-gap claim is made.
