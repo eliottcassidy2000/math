@@ -10,7 +10,7 @@ The [reading edition main](https://github.com/1337isnot1337/alpoge-lean-deobfusc
 
 ## An exact integral model for the same p-return
 
-Let A=k[[u]], B=k[[u^p]] in characteristic p, x a marked polynomial coordinate, and f∈A[x] with x-degree d<p. Use the model T=∂_u+c(u)∂_x with ∂_u^(p−1)c=1, for example c=−u^(p−1). In characteristic p the p-th iterate of a derivation is a derivation; applying it to u and x gives T^p=∂_x. Work in the free A-module of x-degree ≤d. Let L be the A-span of **all** T-iterates of f. Write (f=sum_{r=0}^{p-1}u^r f_r(x)) with the f_r over B. Then, exactly,
+Let A=k[[u]], B=k[[u^p]] in characteristic p, x a marked polynomial coordinate, and f∈A[x] with x-degree d<p. Use the model T=∂_u+c(u)∂_x with ∂_u^(p−1)c=1, for example c=−u^(p−1). In characteristic p the p-th iterate of a derivation is a derivation; applying it to u and x gives T^p=∂_x. Work in the free A-module of x-degree ≤d. Let L be the A-span of **all** T-iterates of f. Write f=Σ_(r=0)^(p−1) u^r f_r(x), with the f_r over B. Then, exactly,
 
     L = A · span_B { ∂_x^j f_r : 0≤r<p, 0≤j≤d }.
 
