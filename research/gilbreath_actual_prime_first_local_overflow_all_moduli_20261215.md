@@ -31,6 +31,10 @@ For columns 1–8, the maxima of the actual parents over all rows are respective
 
 The largest odd modulus with any local hit is 71; the largest of any parity is 284, at parent column 149686 and row 2 with A=B=142. These maxima are finite-prefix statements, not a bound on future prime gaps or evidence that the wall never fails. A competing *local* choice need not fit later residues, positivity of all initial gaps, or consecutive primes.
 
+## A sharp full-chart example at modulus 5
+
+Keep the actual consecutive prime labels through 127 and compare endings 131 and 151. The last gaps 4 and 24 are congruent mod 5 and both are exactly distance 10 from the preceding gap of 14. Therefore the two entire triangles merge after one more fold, and earlier rows already have identical residues mod 5. The apex entries are all 1 on both tapes after the input (checked by direct folding this small true prefix). Thus the first local ambiguity at column 30 for M=5 is attained by a whole residue-chart alias with all labels prime and wall fixed. The alternative ending skips primes. This sharpness uses the actual modulus-5 chart of the prefix ending at 131, not the existence of a second consecutive-prime tape. For comparison, at the first M=3 local hit at depth 6 with the same terminal prime 131, reversing the opposite choice 12 instead of 0 along the fixed-prefix terminal ray, while enforcing the preceding mod-3 marks, leaves no positive even final gap. That is an example of a merely local hit not automatically globalizing.
+
 ## Replay
 ```js
 const N=1<<18,U=4500000,bad=new Uint8Array(U+1),p=[];
