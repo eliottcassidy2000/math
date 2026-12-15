@@ -32,3 +32,5 @@ For two gates, g=gcd(d,e), Q is cyclic of order g, and both marginal means are o
 Cov(R_d,R_e) = τ(g)−1 + 1_(2|lcm(d,e) and Δ|g) τ(g/Δ).
 ```
 For b=2 and d=e=8 the variance is 4 rather than 3. For b=5 and d=5,e=10 the covariance is 2 rather than 1, whereas for d=e=5 it is 1; this example distinguishes evenness of the entire bank's L from evenness of its shared gcd. For b=2,d=e=8, lane u=1 mod 8 admits the full gate with probability 1/4 rather than 1/8 because its translations are all even. This concerns reporting on all unit slopes and primes in a specified lane, not primes actually selected by Roth or a global shtuka.
+
+**Zero covariance is not independence for coprime degrees.** With b=5 and degrees 2 and 5, the shared gcd is one and covariance is zero. Yet R₅=5 can only happen on u=1 mod 5, so χ₅(u)=+1 and necessarily R₂=2. The densities are Pr(R₂=2)=1/2, Pr(R₅=5)=1/20, and their joint probability is 1/20, not 1/40. The compensation from R₅=0 in that same lane explains why the second mixed moment alone misses the dependence. An exact affine-group replay checked 2,100 degree banks for four quadratic conductors.
