@@ -22,6 +22,12 @@ If a block has u=16−2t_i unpaired columns and u≥1, the 9u edges through thes
 ```
 In particular T≤30 for every d. Among the sorted profiles with T≥30, the only one not eliminated is (7,7,8,8) at T=30, where equality is forced. If a nine-bit construction exists it must therefore break a shared direction in at least two of its four blocks when it is that close to periodic. This does not rule out all nine-bit labelings.
 
+## What equality in the near-period test would force
+
+For profile (7,7,8,8), exactly eight quotient cosets are unused by paired edges. Their sixteen labels are precisely the singleton data signatures of the two deficient blocks, with eight in each. In either deficient block all seven column pairs are used once in shared cosets (14 tree edges), and the other ten tree edges form a spanning tree on the nine rows and the two singleton columns. Therefore exactly one row has both of its singleton edges in the tree; each of the other eight rows has exactly one singleton tree edge and one singleton data edge.
+
+Moreover every shared paired coset lies in **both** full-period blocks. Indeed in the duplicate bound one can choose either full-period block as the distinguished block. Equality would be lost if any duplicate coset omitted the distinguished block, or if any other block used fewer shared incidences than its pair capacity. Thus there are exactly eight shared paired cosets, covered by both full-period blocks, and each deficient block occupies seven of them. This fixes how the boundary case must use its singleton and paired cells, without deciding its feasibility.
+
 ## Ten-bit replay
 
 ```js
