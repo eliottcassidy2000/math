@@ -36,3 +36,20 @@ For odd g take n=g−1 and route any b distinct antipodal edges through the new 
 One smaller family is also explicit: g=6 works for every odd h≥5. Write h=5t+2u with t the largest odd integer ≤h/5, so 0≤u≤4. Use t copies of K₆ and u copies of the two disjoint triangles on its vertices. Copies are distinct numbered reads. For full support there are at least 6t+2u monochromatic reads. A proper support splitting a triangle has exit count at least 5t+2u. The remaining proper case is precisely one triangle, with at least 10t+u detections (including the monochromatic read inside that triangle); this is ≥5t+2u because u≤4<5t. This is not a classification of all g<h+1.
 
 This remains a finite observer theorem. It does not generalize a returned histogram fault into a coefficient-level error, or turn the Newton comparison into an absolute-shtuka construction.
+
+## Removing the dense-order assumption: all g≥6, odd h≥5
+
+In fact the optimal address count holds for **every g≥6 and every odd h≥5**. The remaining case is large h compared with g, where repeated pair sums are separate numbered reads (already allowed for the replicated path). Here is an additive code construction and its exact signed-distance verification.
+
+First suppose g is even and h≥g−1; the case h<g−1 was proved above. Let t be the largest positive odd integer with t(g−1)≤h, and write h=t(g−1)+2u, so 0≤u≤g−2. Use t copies of K_g and u copies of a disjoint union of two odd cycles of lengths 3 and g−3. All vertices have total degree h. At full support K_g gives at least g−1 monochromatic edges per copy (its minimum is g(g−2)/4), and each cycle layer gives at least two. A proper support splitting either odd cycle has at least two crossing edges in every such layer, in addition to at least g−1 per complete-graph copy. A proper support not splitting either cycle is exactly one entire odd cycle; the complete layer gives at least 3(g−3)+1 detections, including at least one internal monochromatic edge, and each extra cycle layer gives at least one. The total is at least h since t(2g−7)≥u. Thus the repeated complete and odd-cycle layers retain optimal address count hg/2 at any even g≥6.
+
+Now let g≥9 be odd. The earlier dense theorem handles h≤g−2. At h₀=g−2, use the routed K_(g−1) bank on g names with exactly one singleton, and write h=h₀+t(g−1)+2u with 0≤u≤(g−3)/2. Add t copies of K_g and u copies of a g-cycle. The complete layers give at least g−1 detections at every nonempty signed support. The cycle layers give at least two detections for proper supports and at least one for full support. For full support, the routed base has at least
+```
+(g−1)(g−3)/4 − (g−3)/2 + 1
+  = h₀ +(g−3)(g−7)/4
+```
+detections when the new vertex is active; it can lose at most the removed matching count and gains its singleton. The excess covers all u lost units from cycle layers at full support because g≥9. Thus this bank also gives exactly hgd total native rank, peak 2d, and ceil(hg/2) addresses.
+
+For g=7 use the routed K₆ base at h₀=5. It has at least six detections at full support: under a balanced old coloring at most one of the two removed disjoint edges can lose its monochromatic detection, since both losing would require four old vertices of one sign; under an unbalanced old coloring K₆ has at least seven monochromatic edges before removing either; add the singleton. One g-cycle therefore gives a base at h=7. At h=9, add instead the complement of a 7-cycle, a connected vertex-transitive degree-four graph with edge connectivity four. It has at least four monochromatic edges at full support: K₇ has at least nine and a nonconstant coloring can lose at most five to the removed cycle; the constant case is immediate. Thus h=5,7,9 are all realized, and copies of K₇ add six incidences and at least six detections on every nonempty signed support, completing all odd h≥5.
+
+The only cases not included in this all-budget extension are g≤5. Distinct numbered addresses can implement identical vertex pairs; forbidding repeated functions would be a different model. All optima above use exactly h appearances per factor and at most one singleton overall.
