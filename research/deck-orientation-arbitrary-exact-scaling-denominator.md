@@ -12,3 +12,19 @@ All columns are different, including b whose relative label is zero. Write A for
 Give every column unit capacity. Take fractional vector z with a=b=0, all u_i=1/q and all v_j=(q−1)/q. Its margins are integral: total q, every paired sum 1, last sum q−1. Every real solution to Ax=hAz has form hz+t w. Nonnegativity on a and b forces t=0; upper bounds hold for hz. Thus this bounded fiber is a singleton for every h>0, with its unique point integral exactly for q|h. In particular one cannot globally pay for row orientation by a fixed power of two, despite full integer lattice generation in each dimension.
 
 Geometric scope: this is the abstract deck-packing model, not an assertion about the actual sextic. The two zero coordinates select a positive face whose columns span a proper sublattice in that face; checking the whole signed lattice erases it.
+
+## Exactly which scalings work eventually
+
+For any integer matrix A, integer capacities c≥0, and integer margin b with nonempty P={x: Ax=b, 0≤x≤c}, partition the columns into J₀ (always zero on P), J₁ (always saturated on P, excluding any already in J₀), and I (the rest). Put b'=b−A_{J₁}c_{J₁}, let L=A_I Z^I, and let g be the order of b' modulo L in the saturation of L. Feasibility makes g finite. Every integral packing at scale h requires g|h.
+
+Conversely every *sufficiently large* multiple of g packs. For each free coordinate choose a witness strictly away from each bound, and average all these feasible witnesses. This gives z∈P with a positive distance δ from both bounds on I. At scale h with g|h, take any integral (possibly signed) solution y to A_I y=h b'. The real kernel of A_I has an integer basis spanning it over R (clear denominators of a rational basis). Write hz_I−y in that basis and round each coefficient to its nearest integer. Adding the resulting integral kernel vector to y yields an integral solution within K of hz_I in sup norm, where K is half the sum of the basis-vector sup norms. For hδ≥K it lies in the scaled box. With no free variables all feasible scalings are integral directly. Thus the only infinite residue obstruction comes from the lattice of the columns not forced to a bound. One-copy holes with g=1 are a genuinely different, finite obstruction.
+
+## Zeckendorf-sized denominators with a Fibonacci carry chain
+
+Take F₁=F₂=1. For k≥3 one can force denominator F_k with just 2k+1 sheets and 2k+2 unit-capacity labels. Use variables (a,b,x₁,…,x_k,y₁,…,y_k) and the all-ones total, plus these binary rows, all with margin 1:
+- x_i+y_i for every i;
+- x₁+y₂;
+- x_{i−2}+x_{i−1}+y_i for i=3,…,k;
+- a+x_k.
+
+Set the total margin to k. Eliminating in order yields x₂=x₁, x_i=x_{i−1}+x_{i−2}, y_i=1−x_i, a=1−x_k and b=−a. Nonnegativity of a,b forces x_k=1 and therefore x_i=F_i/F_k. The same elimination works after scaling. For arbitrary integral right-hand sides, deleting the x₁ column leaves an integral triangular solver in the same order, so the signed lattice is full. The relative labels are distinct: x_i and y_i share the i-th pair row but differ in another row (the initialization, recurrence, or last row), and a,b meet none of the pair rows and differ at the last row. This uses the Fibonacci carry rather than the positional sequence of identical spokes. It forces a denominator exponential in sheet count, without identifying the deck with actual geometry.
