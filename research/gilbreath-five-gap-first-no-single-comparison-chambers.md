@@ -88,3 +88,7 @@ if(possible?.p[0]!==4813||seen?.p[0]!==347239||seen.W.map(x=>x.p).join()!=="1424
 ```
 
 This is about the complete sign comparison model on finite actual prime windows, not Gilbreath's full conjecture or the prevalence of the obstruction. Archive draws for the bundled pass are the [four-gap twin classification](https://github.com/eliottcassidy2000/math/commit/031e4e17b96703315e6a7dfeff0e868e9bd6525d), [permutation-cover gap transport](https://github.com/eliottcassidy2000/math/commit/6f8fbad06e5fa205d0ea89fe041c6762876c4507), and [typed Zeckendorf rank selection](https://github.com/eliottcassidy2000/math/commit/2701d569f6b3a0416394209e66b97052524fe4dc): a compressed bag can preserve its entries yet forget their positional assignment.
+
+## The odd-modulus checksum crosses this real seam
+
+The **same** paired checksum, (g₁+g₂)/2 modulo 3, recovers the apex in both specified three-word decision sets. On the first complete synthetic chamber its outputs in displayed order are 0,1,0, matching the two apex classes exactly. On the three genuinely observed charts its outputs are 1,2,0, distinguishing the three apexes. A single raw comparison cannot do either job, while one rounded/modular report on the ordered pair can. This is an exact instance of the additive-report versus raw-comparison distinction, not an odd-modulus law for arbitrary chambers.
