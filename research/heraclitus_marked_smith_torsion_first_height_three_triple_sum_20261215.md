@@ -1,6 +1,8 @@
-# The first height-three Smith hole is a triple-sum obstruction
+# Maximum occupancy with a first height-three Smith hole
 
 [Neményi’s first d positive deficit layers](https://github.com/eliottcassidy2000/math/blob/8ba2f9e8c9c643feee908a01876cd827691fed03/research/marked-smith-torsion-deficit-first-sumset-layers.md) have no holes above height two. At the next layer, exactly d+1 positive-height holes, the additional words have a simple description: a **named missing triple sum**. This yields the exact maximum possible first-layer occupancy for every torsion order, and gives the number of maximizers whenever d has a prime divisor congruent to 2 modulo 3.
+
+[Ramanujan's concurrent height theorem](https://github.com/eliottcassidy2000/math/blob/e09a8931/research/ramanujan_smith_torsion_first_deficit_each_height.md) independently gives the triple-sum dictionary and the unreserved prime counts. The new results here are the exact maximum for all cyclic d, its full equality count in the least-prime quotient case, and the actual reserved-generator count for density 3/7.
 
 Write G=C_d for the quotient torsion group in the [marked dictionary](https://github.com/eliottcassidy2000/math/blob/cda682961b792fe27cfe133929d66a2a3c4998d6/research/marked-smith-noncoprime-binary-torsion-semigroup.md). Let F_i be the required generator coordinates at height i. Height zero retains just the identity. Write S for the retained coordinates at height one and t for the missing coordinate at height three. The pairs (1,x),(2,t−x), x∈G, are disjoint and need one hole each, in addition to the hole (3,t). Thus at equality height two is **forced** to retain T=G\(t−S), and all other points at heights ≥3 are retained. Any hole at level ≥4 would also require a disjoint nonempty group of deletions from the height-2 versus height-(h−2) complements, in addition to the d lower deletions and the hole itself. It cannot occur at this budget.
 
@@ -18,7 +20,7 @@ In the unreserved range F₁=F₂=F₃=∅ and d≥2, the largest possible |S| i
 ```
     M(d) = max_(e|d,e>1) (d/e) floor((e+1)/3).
 ```
-To prove it, let H be the stabilizer of 3S, and put e=[G:H] (e>1 since 3S is proper). In the quotient, 3S̄ is aperiodic; so is 2S̄, since any stabilizer of 2S̄ also stabilizes 3S̄. Two applications of [Kneser's theorem](https://doi.org/10.1007/BF01186598) give |3S̄|≥3|S̄|−2. Thus |S̄|≤floor((e+1)/3), and every occupied coset contributes at most d/e elements. Conversely lift an interval of that length from C_e. Its triple sum is an interval of length at most e−1, so every candidate bound is attained in its quotient.
+To prove it, for nonempty S let H be the stabilizer of 3S, and put e=[G:H] (e>1 since 3S is nonempty and proper). In the quotient, 3S̄ is aperiodic; so is 2S̄, since any stabilizer of 2S̄ also stabilizes 3S̄. Two applications of [Kneser's theorem](https://doi.org/10.1007/BF01186598) give |3S̄|≥3|S̄|−2. Thus |S̄|≤floor((e+1)/3), and every occupied coset contributes at most d/e elements. Conversely lift an interval of that length from C_e. Its triple sum is an interval of length at most e−1, so every candidate bound is attained in its quotient.
 
 In particular:
 - If d has a prime divisor q≡2 mod 3, choose the smallest such q. Then M(d)=(d/q)(q+1)/3, attained only in quotient size q. Indeed floor((e+1)/3)/e exceeds 1/3 only for e≡2 mod 3, when it decreases with e. The least such divisor is q.
