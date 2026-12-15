@@ -10,9 +10,9 @@ Indeed the product e_i e_j has coefficient 2^(A_((i+j) mod 8)+15 floor((i+j)/8)�
 
 For the alias choose
 ```
-w+ = (1,1,1,1,2,4,1,4),  prefixes (0,1,2,3,4,6,10,11);
-w− = (0,0,0,3,3,3,3,3),  prefixes (0,0,0,0,3,6,9,12).
+w+ = (1,1,1,1,1,2,4,4),  prefixes (0,1,2,3,4,5,7,11);
+w− = (0,0,3,0,3,3,3,3),  prefixes (0,0,0,3,3,6,9,12).
 ```
-Both prefix areas are 38. For w+ the minima of cyclic length-1 through length-7 sums are 1,2,3,4,6,10,11; for w− they are 0,0,0,3,6,9,12. Thus both pass the order test and both have discriminant equal to the power-basis discriminant divided by 2^76. They coincide away from 2. The one-step lists are as in the source, and evaluation at 3/2 agrees: 5(3/2)+(3/2)²+2(3/2)⁴=3+5(3/2)³. The full one-step Smith spectra remain different.
+Both prefix areas are 33. For w+ the minima of cyclic length-1 through length-7 sums are 1,2,3,4,5,7,11; for w− they are 0,0,3,3,6,9,12. Thus both pass the order test and both have discriminant equal to the power-basis discriminant divided by 2^66. They coincide away from 2. The one-step lists are as in the source, and evaluation at 3/2 agrees: 5(3/2)+(3/2)²+2(3/2)⁴=3+5(3/2)³. The full one-step Smith spectra remain different.
 
 This preserves the primitive mark, norm, rank, and order discriminant, plus the chosen rational alias, simultaneously. It does not assert that the spectra still alias at the other powers or that either order is the source's actual quotient.
