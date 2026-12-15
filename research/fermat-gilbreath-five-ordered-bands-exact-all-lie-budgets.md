@@ -23,8 +23,21 @@ Re-ask erased queries and add s. No probabilistic or independent error model is 
 
 ## Fixed reads and the freshness wall
 
-For each of the four adjacent pass/fail pairs, exactly one of the four cut locations separates it. With a fixed bank each such cut needs 2e+s+1 copies: otherwise erase up to s of its differences and share the remaining responses with at most e errors on either side. Conversely these copies suffice by majority after erasures. This is exact for the original raw-label chart as well, because each of the four selected adjacent representatives has just one physical offset that can distinguish it.
+For each of the four adjacent pass/fail pairs, exactly one of the four cut locations separates it. With a fixed bank each such cut needs 2e+s+1 copies: otherwise erase up to s of its differences and share the remaining responses with at most e errors on either side. Conversely these copies suffice by majority after erasures. This is exact for the original raw-label chart as well, because for each of the four boundaries we can choose two physically adjacent placements on its opposite sides, which have only one distinguishing raw offset.
 
 If *every named physical offset may be used at most once on a branch*, take any consecutive pass/fail endpoints. There is only one physical label on which their honest tapes differ; one allowed lie or erasure can hide it. No adaptive tree can win in that stricter sense. This is separate from reading a fresh reply at a repeated place.
+
+## Full fresh-retention curve, with arbitrary faults
+
+The physical placement interval is [−264,280], with bad singleton placements −135 and 104. Put D=2e+s. Two placements have Hamming distance exactly their physical separation, so retain exactly the good placements farther than D from both bad points. Any retained good point any closer would allow a common transcript under fresh queries (erase s differences and split the remaining up to 2e), regardless of adaptivity. Write (v)_+=max(v,0). The maximum retained count is
+```
+(129−D)_+ + (238−2D)_+ + (176−D)_+.
+```
+
+- For D≤118 all three good intervals survive. They alternate with the two bad singletons, so the exact costs at maximum retention are 3e+s+3 adaptive and 4(D+1) fixed.
+- For 119≤D≤128 only the two outer good intervals survive. Treat both bad points as one middle bad band on the promise (fresh reads need not distinguish them). The three-band cost is 3e+s+2 adaptive and 2(D+1) fixed by the same sequential certification and middle-transcript lower bound.
+- For 129≤D≤175 only the rightmost good interval survives, giving D+1 reads fixed or adaptive. At D≥176 the retained set is empty and zero reads suffice.
+
+For these upper bounds replace each repeated virtual cut by unused physical labels across that gap. There are at least D+1 of them, all with the same honest answer on the promised candidates. After D+1 physical queries on one cut, majority of the at least 2e+1 unerased answers gives the true value, so any further virtual query on that cut is answered without reading. This preserves the fault accounting. For each lower bound choose one representative of each promised alternating band, treating a query as a threshold on those representatives or as constant. The same bounds apply, and lower bounds on the fixed strategy count boundary regions, not literal sites, in the trimmed menu. This includes [Kaczynski's one-lie retention](https://github.com/eliottcassidy2000/math/blob/2820bf7202db04abd708090baabf8802caaddc4d/research/gilbreath-288-edge-toll-mod164-and-fresh-guard-frontier.md) and [Weil's small-D extension](https://github.com/eliottcassidy2000/math/blob/c922dd6fbbb4f604485e789610f49e3b52577e38/research/weil_gilbreath_mod192_multiple_lie_guard.md); the transitions at 119,129,176 arise from physical distances to the finite endpoints.
 
 The conclusion is an exact finite observer budget, not a source of the assumed arithmetic envelope at a general prime gap.
