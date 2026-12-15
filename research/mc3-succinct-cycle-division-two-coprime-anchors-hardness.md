@@ -64,3 +64,18 @@ Yet a single X lifting both is equivalent to the subset-sum choice above. Thus l
 For contrast, if a cycle length a occurring in A divides all its cycle lengths, the succinct problem **is** in P: reject B lengths not divisible by a, solve the fixed-point-anchored problem after \(\Pi_a\), then lift by the one-cycle criterion. All possible products \(AX\) have lengths divisible by a, and \(\Pi_a\) is injective on combinations supported at those lengths (it divides lengths by a and multiplies multiplicities by a). In the hard family the two anchors are incomparable, and it is exactly their joint lift that costs.
 
 [Replay](../experiments/mc3-succinct-two-cycle-division.js): 2,400 single-bucket gcd cases and 2,368 subset/quotient checks, including equality of the two local projections.
+
+## Why the explicit-vertex boundary is different: an exact knapsack chart for a prime second cycle
+
+For the whole family \(A=C_a+C_\ell\), with \(\ell\) prime and coprime to a, the same projections give a pseudopolynomial algorithm, hence a polynomial algorithm in the **explicit-vertex** input size of the MC3 paper. It counts quotients as well as decides existence. First compute the unique candidate projections \(Y_a,Y_\ell\) using the fixed-point ghost method, and reject if either projected division fails or if their shifted sum is not B. Here shifting the lengths of \(Y_a\) by a (multiplying each length by a) gives \(C_a X\); likewise for \(\ell\).
+
+For an \(\ell\)-divisible bucket u of \(Y_\ell\), the only preimage cycle length is \(\ell u\), with multiplicity \(c_u/\ell\); the corresponding \(\Pi_a\) contributions are forced and have \(\ell\)-valuation at least two in their lengths. Subtract and check them. For each \(\ell\)-unit bucket u, the input lengths are \(u,\ell u\) with
+\(x_u+\ell x_{\ell u}=c_u\). Put \(d_u=\gcd(a,u)\) and \(h=u/d_u\). The two choices contribute at lengths \(h,\ell h\) to \(Y_a\), both at rate \(d_u\). They partition into independent h channels:
+\[
+ \sum_{u:\,u/d_u=h}d_u z_u=Y_a(\ell h),\quad
+ 0\le z_u=x_{\ell u}\le\lfloor c_u/\ell\rfloor,\qquad
+ Y_a(h)+\ell Y_a(\ell h)=\sum_{u:\,u/d_u=h} d_uc_u .
+\]
+Reject any other nonzero target buckets. These are exactly bounded-knapsack equations; the coefficient of \(T^{Y_a(\ell h)}\) in
+\(\prod_u(1+T^{d_u}+\cdots+T^{d_u\lfloor c_u/\ell\rfloor})\)
+counts the h-channel lifts. Multiply the channel counts. Standard truncated dynamic programming costs polynomial in the expanded vertex count (and in the bit lengths of the coefficients, bounded by the number of partitions of \(|B|\)); it need not be polynomial in the binary list length. Thus for the hard succinct family \(\ell=2\) this gives the appropriate explicit-size upper bound rather than purporting to settle general MC3 division.
