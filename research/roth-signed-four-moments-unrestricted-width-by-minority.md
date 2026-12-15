@@ -48,4 +48,19 @@ for(let n=1;n<=18;n++) {
 }
 ```
 
+## Analytic obstruction for the two middle splits
+
+The recurrence also yields short certificates. Define the following coupled reads, each taken mod 64:
+```
+missing class       0         1              2              3
+invariant        V−2W    V−4U−4W       V−6W−8Z          V−4U
+```
+For each column the polynomial's change under x→x+4 is zero on every residue class except the indicated one; direct expansion modulo 64 verifies this. Thus, on a seed lacking that class, the displayed read depends only on the signed class counts.
+
+For the 12|4 split, request (4,12,16,76), so V≡12 mod 16 forces signed odd count h=−4 or 12. At either endpoint each shore has only one sign. Let b,d denote the signed counts of residues 2,3. From J≡−h+8b mod 32 and I≡−h+12b+4d mod 16:
+- If h=−4, then b≡2 and d≡0 mod 4. Hence d is 0 or −4. If d=0 the absent class is 3 and V−4U is forced to 44 instead of 12; if d=−4 the absent class is 1 and V−4U−4W is forced to 60 instead of 28.
+- If h=12, then b≡0 and d≡2 mod 4. Hence b is 0 or −4. If b=0 the absent class is 2 and V−6W−8Z is forced to 4 instead of 36; if b=−4 the absent class is 0 and V−2W is forced to 20 instead of 52.
+
+For the 13|3 split, request (−1,−7,13,45), so V≡13 mod 16 forces h=−3 or 13. At h=−3, the label gives b≡3 and d≡0 mod 4; the odd shore is three negatives, so d=0 and V−4U is forced to 25 instead of 57. At h=13, the label gives b≡1 mod 4; the even shore is three negatives, so b=−3 and V−2W is forced to 27 instead of 59. Each failure changes only the last bit. The two nonexistence proofs do not require enumeration. The counts of excluded labels still come from the certificate above.
+
 The lower bound is for a jointly prescribed local moment vector with its signs fixed. It does not constrain arbitrary independent values of released source evaluations or authorize a signed height argument. The [signed 19-slot comparison](https://github.com/eliottcassidy2000/math/blob/57cc0f461f0ad2f49163d581138fee5bb6904bff/research/roth-signed-four-exact-moments-sharp-nineteen.md) and [unsigned affine hyperplane classification](https://github.com/eliottcassidy2000/math/blob/45093b60dc628f8311dc5fcf4be8251cc593e85c/research/roth_dyadic_fourth_mod64_exact_4095_of_4096_at_24_20261215.md) are adjacent instances of a missing joint label.
