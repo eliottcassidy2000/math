@@ -47,3 +47,9 @@ function ok(A,B,d){
 }
 if(V.length!==21||ok((1<<V.length)-1,0,4))throw Error('raw lower bound');
 ~~~
+
+## Any number of independent failure directions, one lie
+
+Suppose k named binary bits agreeing with the reference certify safety, and a k-dimensional witness subspace has every nonreference state unsafe for the verification problem. Then the exact adaptive XOR price is k+2 against one lie, and k+1 against one erasure. This applies at k=3 to the [combined-envelope failure cube](https://github.com/eliottcassidy2000/math/blob/4f36720970f7f42e64c14fcc5892bd718a8d2d5e/research/gilbreath_248_guard_mixed_envelope_exact_three_marks.md#noisy-verification-of-the-actual-passing-report).
+
+Ask the k bits and their total parity, giving the even-weight subspace of length k+1. If the answer has weight one at coordinate i, the only nonzero candidates still compatible are the k vectors e_i+e_j with j≠i. They form a basis of the even-weight subspace. All candidates, including the zero reference, have spent one lie, so one further linear read taking value one on that basis decides. The other answer weights decide immediately. Conversely, after k−1 truthful reference replies, a nonzero unsafe direction in the witness subspace still matches those replies. Two remaining queries cannot separate those two possible worlds with one lie left on each. Erasure is the usual parity retry (and erasing the first query gives the lower bound).
