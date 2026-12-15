@@ -46,13 +46,26 @@ function abs(a,b){if(a===b)return 0;if(a<64&&b<64)return Math.abs(a-b);if(a>b)[a
  const k=a*2000000+b;let i=Q.get(k);if(i!==undefined)return i;
  let v=Math.min(V[a],V[b]),A=V[a]===v?E[a]:null,B=V[b]===v?E[b]:null;
  i=mk(v,Array.from({length:D[v].length},(_,j)=>abs(A?A[j]:a,B?B[j]:b)));Q.set(k,i);return i;}
-let R=D.map((a,i)=>mk(i,a));const hotCells=[];let witness=null;
+let R=D.map((a,i)=>mk(i,a));const hotCells=[],roots=[];let witness=null;
 function walk(i){let A={};while(i>=64){const u=V[i], a=E[i].findIndex(x=>M[x]>4);A[u-80]=D[u][a];i=E[i][a];}return A;}
 for(let d=0;d<=63;d++){
- for(const [j,e] of G)if(e===d){let x=R[j+80-d];if(M[x]>4){hotCells.push([j,d,M[x]]);if(!witness)witness=walk(x);}}
+ for(const [j,e] of G)if(e===d){let x=R[j+80-d];if(M[x]>4){hotCells.push([j,d,M[x]]);roots.push(x);if(!witness)witness=walk(x);}}
  Q.clear();if(d<63)R=R.slice(1).map((v,i)=>abs(R[i],v));
 }
-return {bad:hotCells,nodes:N.size,witness};
+
+const repair=[];
+for(let v=0;v<D.length;v++)if(D[v].length>1)for(let j=0;j<D[v].length;j++){
+ const cache=new Map();
+ function bad(r){
+   if(M[r]<=4)return false;
+   if(r<64||V[r]>v)return true;
+   if(cache.has(r))return cache.get(r);
+   const q=V[r]===v?M[E[r][j]]>4:E[r].some(bad);
+   cache.set(r,q);return q;
+ }
+ if(!roots.some(bad))repair.push([v-80,D[v][j]]);
+}
+return {bad:hotCells,nodes:N.size,witness,repair};
 }
 const hot=Y.flatMap((v,i)=>v>4?[i-80]:[]);
 const successes=h.flatMap(j=>[16,17].map(i=>[i,j,
@@ -68,4 +81,27 @@ if(successes.some(x=>x[2].length)||JSON.stringify(failures)!==
  throw Error(JSON.stringify({successes,failures}));
 console.log({successes,failures});
 
+```
+
+## If +16 and +17 already dropped
+
+The [single-step repair +11=52](https://github.com/eliottcassidy2000/math/blob/a8eb99cc7ec745f472e5d66107b370e4a80b4e7b/research/gilbreath_248_guard_joint_drop_exact_repair_and_fiber_count.md) remains the **only** single additional height pin that repairs those two depth-235 cells after all 22 cold sites are enlarged. This uniqueness also holds when +40…+42 can drop arbitrarily far but one of them is fixed at its original height.
+
+If instead +40…+42 are all released completely, **no single pin** repairs the combined guard on the (2,4) observed branch. Once +11=52 is chosen, just the earlier +66 descent remains vulnerable. There are exactly 23 single second pins that repair it, listed below. In particular a cold value can be the repair: pinning +37, +46 or +48 to 8 works, whereas pinning it to its original lower value need not. This is a conditional certificate for the supplied model, not a suggestion to change the prime tape or a classification of all two-pin pairs.
+
+To compute the list, condition the existing decision roots on a single chosen site/value and test whether any bad terminal remains reachable. Nodes later than that site are unchanged, so their stored maxima are exact for this conditioning.
+```js
+const low={16:2,17:4};
+const alone=check(c,hot,low), freeTriple=check(c,hot,low,h);
+const with11=check(c,hot,{...low,11:52},h);
+const expected=[
+ [35,18],[37,8],[40,8],[40,12],[40,16],[40,20],[40,24],
+ [41,6],[41,10],[41,14],[41,18],[41,22],
+ [42,4],[42,8],[42,12],[42,16],[42,20],[42,24],
+ [43,20],[44,4],[44,8],[46,8],[48,8]];
+const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+if(!same(alone.repair,[[11,52]])||freeTriple.repair.length||
+   h.some(j=>!same(check(c,hot,{...low,[j]:Y[j+80]},h).repair,[[11,52]]))||
+   !same(with11.bad,[[66,31,8]])||!same(with11.repair,expected))
+  throw Error("conditional repair");
 ```
