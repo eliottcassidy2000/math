@@ -1,0 +1,17 @@
+# Permanent delayed blindness is exactly inversion symmetry
+
+Extend the [specific inversion-normalized volume law](https://github.com/eliottcassidy2000/math/blob/13c0a810fc470787db7a1ed27445fbe78da095bd/research/fermat-volume-inversion-weight-and-permanently-blind-normalization.md) from its monomial weights to an arbitrary analytic marked read. At an odd prime put z=log m on m∈1+pZ_p, so inversion negates z and a power return m↦m^r multiplies z by r. Let f(z) be analytic on a disk containing these reads and begin with a nonzero term a z^(2d), p∤2d. On a sufficiently small shell, call two nonzero points an antipodal pair if f(z)=f(w), v_p(z)=v_p(w), and w/z≡−1 mod p. This holds for the named two branches of the volume in the earlier work.
+
+**One fixed nonzero pair can remain indistinguishable at infinitely many exact delayed reads f(r^j z), f(r^j w), j≥0, for an integer r>1, iff f is even on its analytic disk and w=−z.** Thus the permanent blindness of the symmetrized volume is not just one way to lose the bit. It is the only such analytic loss, even if tested on one pair rather than on the whole chart.
+
+## Proof by one analytic variable
+
+Consider Φ(X)=f(Xz)−f(Xw), convergent on a closed disk containing the unit ball in X (shrink the z shell if needed). If infinitely many of the r^j are zeros, they are distinct and have an accumulation point in the compact Z_p. An analytic one-variable power series converging on this closed disk cannot have those zeros unless it vanishes identically: expand at the accumulation point and use the first nonzero Taylor coefficient to isolate a zero, or use the power-series zero bound. The coefficient at degree 2d gives (w/z)^(2d)=1. In the residue-−1 class the unique such root is −1, because the 2d-th power has unit derivative near 1. All odd coefficients of f now vanish from the remaining coefficient differences. Conversely evenness and w=−z give equality after every integer power return.
+
+A related formal version needs only **one delay as a whole identity on a germ**: write the antipodal companion as w=ι(z) (take a coordinate in which f=a h(z)^(2d) and ι=h^−1(−h(z))). If f(rι(z))=f(rz) identically, uniqueness of the antipodal branch gives rι(z)=ι(rz). In degree n the commutator coefficient is multiplied by r^n−r; at n≠1 this is nonzero. Hence ι(z)=−z and f is even. This statement does not upgrade a single equality at a single point into an identity.
+
+## Finite polynomial check and the limitation of precision
+
+If the analytic read is a polynomial of degree D in z with initial degree 2d, then a nonidentical fixed pair can tie at at most D−2d distinct exact delays, counting the current read. Indeed X^(2d) factors out of Φ and none of the r^j is zero. Thus D−2d+1 exact sample times certify genuine inversion blindness for the pair, or recover it at some time. For general analytic reads there is no uniform finite-degree bound independent of the read: a polynomial perturbation can be chosen to vanish on any prescribed finite list of sample arguments. Finite-digit observations can hide a nonzero coefficient even longer. Those mechanisms differ from an actually even normalization, which permanently identifies the two charts.
+
+This concerns exact local p-adic time reads and the geometry of a marked involution, not primality, rational orientation on the spine, or a claim that all measured volumes can be accessed to infinite precision.
