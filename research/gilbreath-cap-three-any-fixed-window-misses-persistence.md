@@ -4,7 +4,7 @@ The [hidden-Markov example](https://github.com/eliottcassidy2000/math/blob/b790b
 
 ## The two tapes
 
-Fix r≥1 and a in (0,1). On each of the r residue classes modulo r run an independent fair stationary binary Markov chain with stay probability a. Interleave the chains in index order. The resulting tape is stationary under a unit shift: the lanes are identically distributed and mutually independent. Every consecutive block through length r is a fair independent word, since no two sites share a lane. At length r+1 the first and last sites agree with probability a. Equivalently the shift register appends the retiring bit XOR an independent Bernoulli(1−a) bit. The four states of the marked K4 are the two inputs jointly; the XOR output marginal is fair regardless of a, but the two equal-input cases together measure a.
+Fix r≥1 and a in (0,1). On each of the r residue classes modulo r run an independent fair stationary binary Markov chain with stay probability a. Interleave the chains in index order. The resulting tape is stationary under a unit shift: the lanes are identically distributed and mutually independent. Every consecutive block through length r is a fair independent word, since no two sites share a lane. At length r+1 the first and last sites agree with probability a. Equivalently the shift register appends the retiring bit XOR an independent Bernoulli(1−a) bit. The four states of the marked K4 are the two inputs jointly; the appended bit is still fair regardless of a, but the XOR of the retiring and appended bits is zero with probability a. The two equal-input cases therefore measure a.
 
 For k≥r the all-zero window probability is
 ```
