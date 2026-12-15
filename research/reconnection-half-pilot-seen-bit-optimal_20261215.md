@@ -8,6 +8,8 @@ Use the centered posterior-vector formula in the [predictable compression theore
 
 Let C_i count how often label i occurred in the prefix and let C have the empirical law of the q counts (each label equally weighted). Since S in the centered uniform label space takes value q C_i−n, its variance along a binary partition is q² times the between-bin sample variance of C. The optimal two-bin partition is a threshold on C: minimizing the within-bin squared error gives two centroids, and assigning each count to its nearest centroid does not increase that error. Equal-count ties can be assigned to one side without increasing it; a positive optimum has both sides nonempty. In the degenerate constant case every partition has zero gain.
 
+The bound in this section also works for every fixed α∈(0,1). In conjunction with the [concurrent Poisson threshold comparison](https://github.com/eliottcassidy2000/math/blob/1109bf7f3a1e729352ad40d40cd754729b753136/research/reconnection-optimal-binary-pilot-poisson-switch.md), the same reduction certifies the leading score optimum even against feedback in the tail on either side of their threshold switch. The half-pilot range below has a short independent proof.
+
 ## 2. The sample maximum converges to a Poisson threshold maximum
 
 The occupancy of one label converges to Poisson(α), and two specified distinct labels converge jointly to independent Poisson(α), by the multinomial formula. Hence empirical frequencies of any fixed finite set of counts converge in L² to their Poisson probabilities. For a count threshold j the between-bin variance is
