@@ -1,0 +1,19 @@
+# Every geometric plane descends to the unramified quadratic at 5
+
+This concerns planes on the [pinned eight-plane sextic](https://github.com/hodge-computer/sextics/blob/6076d97632ca3ddfb84c246c7964c66731ebf36b/data/eight-plane-configuration/instance.rec), not the open (3,1) residue certificate. The [exact Q5 census](https://github.com/eliottcassidy2000/math/blob/fb86ca64ed1050a9c99442444cf325dfb7b8cfbb/research/hodge-eight-plane-exact-q5-plane-census.md) counted eight. The full geometric census is equivalent to a census over the unramified quadratic extension of Q5. In particular, ramification of arbitrary degree cannot produce an extra plane over a field of odd residue degree.
+
+## Residue-field descent
+
+Write P for a 3-dimensional subspace of the six-coordinate vector space over the algebraic closure of F5. Containment in the Fermat sextic says exactly P^(5)=P^perp: substitute the three basis vectors and compare the nine distinct monomials u_i^5 u_j. Thus P^(25)=(P^perp)^(5)=(P^(5))^perp=P. The unique reduced row-echelon matrix is fixed by the 25-power map, so it is over F25. These planes are precisely the maximal isotropic subspaces of the F25/F5 Hermitian form sum x_i^5 y_i.
+
+## Actual lifting and descent
+
+At a residue plane the linear correction sends the three row corrections w_j modulo P to the nine entries v_i^(5) dot w_j. This is an isomorphism onto those nine coefficient slots since their common nullspace is P. Consequently there is at most one characteristic-zero lift over the entire algebraic closure of Q5. Indeed, compare any two lifts over a common finite local extension using the same normalized Grassmann chart. Divide the difference by the first uniformizer power at which it is nonzero; Taylor expansion gives a nonzero residue tangent correction in the kernel, a contradiction. This comparison works for arbitrary ramification.
+
+A geometric plane extends to the valuation ring over a finite field of definition by properness of the Grassmannian. Any Galois automorphism over the unramified quadratic extension fixes its residue plane, hence fixes the plane by uniqueness. Its normalized pivot coordinates are therefore in the unramified quadratic extension. If the residue plane is already over F5 the same argument gives descent to Q5. In odd residue degree the intersection with F25 is F5, which proves the assertion using the eight-plane census. Conversely every plane over the algebraic closure of Q5 is a geometric plane in this census; characteristic-zero rigidity makes the projective scheme of planes finite and reduced, so extension from the algebraic closure of Q to that of Q5 gives the same census.
+
+## Exact size of the remaining finite search
+
+For the standard Hermitian form on F25^d, let Z_d count all zero-norm vectors including 0. In one more coordinate, 0 has one norm preimage and every nonzero value in F5 has six. Thus Z_0=1 and Z_(d+1)=Z_d+6(25^d−Z_d). In dimension 2r there are (Z_(2r)−1)/24 isotropic lines. Quotienting the orthogonal complement of a line by that line gives a nondegenerate Hermitian space of dimension 2r−2, isometric to the standard one (diagonalize and rescale by the surjective norm). Double-counting line/plane flags yields T_0=1 and T_r=(Z_(2r)−1)T_(r−1)/(25^r−1) for the maximal-isotropic counts. They are 6, 756, and **2,363,256**.
+
+For each such plane, lift its pivot matrix arbitrarily into the ring of integers of the unramified quadratic extension modulo 25. As before the nineteen non-Frobenius slots of F restricted to the lifted matrix, divided by 5 then reduced mod 5, are the exact first obstruction. This is independent of the chosen first lift. If that filter leaves more than the eight known planes, at each subsequent stage the nine Frobenius slots force a unique correction, which must pass the other nineteen. This note does not run the quadratic census and does not claim there are only eight geometric planes.
