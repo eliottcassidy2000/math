@@ -22,3 +22,16 @@ To prove it, compare the power series at z=1. For k≤n, the no-collision ratio 
 If the small box itself is random, this gives a *mixture* of Poisson laws conditional on the head menu size. It does not justify replacing that size by its mean. For example if λ is not concentrated, E e^(−λ) can differ from e^(−Eλ) by a constant. This is the same fixed-menu distinction that matters for rank probes: independent local residue coordinates are available under uniform CRT classes, not conditional on an actual predecessor prime. Nothing here gives a wall bound, a genuine prime predecessor distribution, or consecutive prime configurations.
 
 Point of departure: [guarded zero-meeting menu](https://github.com/eliottcassidy2000/math/blob/dd9a440244f21f9ca843a024428b19d28c7ddd65/research/weil_gilbreath_actual_guarded_zero_meetings_primorial_menu_sieve_20261215.md). The short-interval average comes from a divisor mixture; the new conditioning uses the injective sign-pair address regime to control higher moments, which does not hold for smaller primes.
+
+## Companion: exact local collision spikes for any translated pattern
+
+For fixed shifts h_i, slide all g_i=g+h_i together. At an odd wheel prime ℓ, first merge duplicate shifts mod ℓ and let k_ℓ be the number left. Then the local factor after averaging the common unit core is exactly
+```
+w_ℓ(g) = 1−2k_ℓ/(ℓ−1)
+       + (2/(ℓ−1)) [ #{i:g=−h_i} + #{i<j: 2g=−h_i−h_j} ].
+```
+Indeed set a_i=g+h_i in F_ℓ. The a_i are distinct. A zero entry removes both of its signed forbidden residues. Two nonzero entries identified up to sign can only be a_i=−a_j; they remove exactly two duplicates. At each g those pairs are a matching even when several distinct pairs have the same midpoint, so no inclusion–exclusion correction on triples is needed. For k_ℓ=2 this recovers the three-spike formula from the Slack discussion. For ℓ≤2k_ℓ, subtract the minimum spike count from all spike counts and add it to the constant. Then every coefficient is nonnegative, even in cases where the original constant is negative.
+
+Expanding the local constants and spikes multiplies CRT residue indicators. On a length-B interval each nonconstant CRT class count differs from its mean by less than one. Thus the error is bounded by the product of the sums of local coefficients, minus the product of their constants (whose term is exact). For ℓ>2k_ℓ the local coefficient sum is precisely 1+k_ℓ(k_ℓ−1)/(ℓ−1), including multiplicities at coincident midpoints. This prices the number of actual collisions rather than multiplying by the size of the wheel. It is a separate joint slide bound, not needed for the sharp fixed-head tail law.
+
+Finite check of the tail formula: with head menu {1,2,4}⊂[1,4] and added primes 11,13,17, the 1,920 unit classes have survivor histogram [48,624,1008,240] for 0,1,2,3 survivors; all four factorial moments agree exactly.
