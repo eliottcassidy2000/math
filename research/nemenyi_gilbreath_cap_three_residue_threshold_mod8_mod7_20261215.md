@@ -15,6 +15,7 @@ Compare the [signature-specific wheel reduction](https://github.com/eliottcassid
 ### Finite wheel verification and actual-prime replay
 
 ```js
+{
 function configs(q,delta=null) {
  const z=[];
  for(let a=0;a<q;a++)for(let b=0;b<q;b++)
@@ -44,7 +45,9 @@ function rec(Q,n,mask){
 }
 rec(start,0,0);if(t.length!==1||count.reduce((a,b)=>a+b,0)!==91506)throw Error(JSON.stringify(t));
 console.log({words:91506,atLength64:count.at(-1)});
+}
 
+{
 const N=20000000, sieve=new Uint8Array(N), p=[];
 for(let j=2;j*j<N;j++)if(!sieve[j])for(let k=j*j;k<N;k+=j)sieve[k]=1;
 for(let j=3;j<N;j+=2)if(!sieve[j])p.push(j);
@@ -68,4 +71,5 @@ for(let i=0;i<a.length;i++){
  }
 }
 console.log({count,best});
+}
 ```
