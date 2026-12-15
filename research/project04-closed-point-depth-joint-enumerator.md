@@ -1,0 +1,12 @@
+# Joint depth counts for the unramified closed-point register
+
+The [Vandermonde threshold](https://github.com/eliottcassidy2000/absolute-shtuka/blob/4ed4bb5aa7133ed510a68a12bef78d6358570bfa/notes/project04-vandermonde-norm-register-exact-integral-threshold.md) uses the zero plateau of one polynomial. Keep the individual factors instead and one obtains an exact joint counting law, including the correction when the degree budget is too small for independent reports.
+
+Let R be a DVR with residue size q and precision N. Let g_i be monic lifts of distinct irreducibles of degrees d_i, with unramified point evaluations. Choose P of degree <r uniformly modulo π^N. Write V_i for the valuation of its evaluation at the i-th point, clipped at N. Given floors 0≤h_i≤N, set D_t=Σ_{i:h_i≥t}d_i. Then
+```
+Pr(V_i≥h_i for every i) = q^(−Σ_(t=1)^N min(r,D_t)).
+```
+
+**Proof.** All evaluations at sites with positive floor require the residue P to be divisible by the product of the corresponding irreducibles. This has degree D_1, so the probability is q^(−min(r,D_1)). If D_1≥r then all coefficients are zero modulo π and dividing by π leaves the remaining floors. More generally, when D_1≥r, strip successive forced zero digits for as long as D_t≥r. The first remaining active set has total degree <r. On exactly those factors the evaluation map is surjective over R/π^N: monic division and the Chinese remainder theorem give a representative of degree less than the total degree, and distinct residue factors are comaximal modulo π^N. Thus the remaining valuations there have the laws of independent uniform unramified coordinates, yielding q^(−D_t) per remaining digit. The removed factors impose no conditions on the remaining polynomial. This proves the claim including equality at D_t=r. In particular, a collision at the first residue digit cannot be priced by multiplying the individual point probabilities.
+
+For prescribed exact clipped depths h, inclusion–exclusion over i with h_i<N in the floor formula gives the exact joint mass (increase those floors by one). Over an unramified comparison base, the same law counts named factors separately by replacing q with its residue size and taking the split factors' degrees. A norm on a block sums valuations with their degrees before clipping; grouping the joint counts gives any norm-floor tally that is determined at the specified precision. This is a local finite-ring ledger, not a Lean build or a global height estimate.
