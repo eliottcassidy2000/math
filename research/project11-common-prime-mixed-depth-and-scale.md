@@ -1,0 +1,29 @@
+# One Project 11 terminal prime for charts with different depths and scales
+
+[Shannon's serialized chart lemma](https://github.com/eliottcassidy2000/absolute-shtuka/blob/0857ed5d9497cd6ccd788d2c38c99e267daa1885/sources/project11-disjoint-chart-serialization-common-prime.md) requires a common Witt depth and height scale. Both can be removed as requirements on the input charts. There is instead an **explicit common-scale interval** for the enlarged selector. This is a source-derived algebraic lemma from the released types, not a Lean rebuild and not a prechecked common prime for the published abc and Roth witnesses.
+
+## The exact common-scale interval for this construction
+
+Take finitely many admissible **rational-type** charts indexed by i, with depth nᵢ≥1, selector size kᵢ, scale Jᵢ>0, points, relation polynomials, multiplier polynomials uᵢⱼf, weights τᵢ and stage bounds γᵢⱼ as in original [M56484](https://github.com/Deicyde/alpoge-dec14/blob/e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92/Arithmetic/project-11/src/P/M56484.lean#L70-L101). Define the unnormalized stage slack
+
+    A = min over active (i,j) of (Σ_f gᵢⱼf log uᵢⱼf(zᵢ) − Jᵢ γᵢⱼ).
+
+It is positive by original admissibility; ignore the upper endpoint below if there are no stages. Let C be the maximum log height of any coefficient of the given relations or multipliers. Choose an available joint rational selector at total serialized stage count, disjoint variable and relation dimensions, multiplier palette equal to the largest original palette (pad by ones), depth N=max nᵢ, parameters k≥max kᵢ and Q, and selector cutoff J₀. The exact allowed interval for our common scale J≥max Jᵢ is
+
+    max(max Jᵢ, J₀, Q·C) ≤ J ≤ kA.
+
+If it is nonempty, there is a pool of primes satisfying all the original terminal conditions simultaneously, of total log-prime mass strictly greater than kJ. In particular a single avoidance integer within that budget can be imposed. The selector itself gives no upper prime cutoff.
+
+In chart i replace τᵢ and γᵢⱼ by λᵢτᵢ and λᵢγᵢⱼ, where λᵢ=Jᵢ/J. Scaling the weight and its threshold together preserves the polynomial window *exactly*; the point bound τᵢJᵢ is unchanged, and the upper restrictions on τ still hold. The positive multiplier evaluations have not changed. Their stage condition is now equivalent to J/k≤Σ_f g log u−Jᵢγ. Polynomial degree and exponents fit because k grew; their coefficient height condition is exactly Q·C≤J. This proves the interval for the stated rescaling rather than assuming a larger J always helps. It does not exclude other packages that modify the input polynomials or thresholds.
+
+## Different depths: the exact square needed by the null recurrence
+
+For p>k let D_{N,n} be the ring map of original [M58801, w401531](https://github.com/Deicyde/alpoge-dec14/blob/e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92/Arithmetic/project-11/src/P/M58801.lean#L13-L49). On a retained coordinate at level a it substitutes that coordinate to the power p^(N−n). In the weight definition of [M36453](https://github.com/Deicyde/alpoge-dec14/blob/e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92/Arithmetic/project-11/src/P/M36453.lean), the corresponding old weight is p^(a+1−n), exactly the new weight p^(a+1−N) times the exponent. Every marked monomial weight is preserved, both upper and lower windows.
+
+The relation space w783971 uses a polynomial in formal relation Witt coordinates, restricted to weight between 1 and k, and substitutes the evaluated relation vectors. Apply the same depth map to the formal relation coordinates. The square commutes: the retained coefficients of ρ(W) only use W up to their retained level, and applying the Witt Frobenius to ρ(W) commutes with the integral polynomial ρ because Frobenius is a ring map fixing integer coefficients. Thus D_{N,n} takes substitution into the old relation vector to substitution into the new one after formal depth lift. The whole old relation image maps into the new relation image. For multiplier polynomials the same statement is exactly w856641, including its integer exponents. Finally evaluating at the Witt integer points commutes with D_{N,n} because integer Witt vectors are Frobenius-fixed. This step is specific to the stated source charts; arbitrary phase-dependent Witt points do not have that fixedness for free.
+
+After disjoint coordinate inclusion, induct on the individual stages inside the serialized recurrence. Sum, intersections and multiplication carry the old null space into the current joint one, its relation space transfers as above, and the old upper bound kᵢ is still allowed at k. Extra palette positions with u=1 and exponent 0 give U=1, whose product by the low-weight space already contains that whole stage window. Inactive stages only enlarge the joint null space. Vanishing on the joint terminal space therefore implies vanishing on every old one at its own original depth and scale. The same selector-type argument as the [log-prime-mass lemma](https://github.com/eliottcassidy2000/absolute-shtuka/blob/ff94d4843d598f83019132a4fe605f38d7ee8b4d/sources/heraclitus-project11-shared-selector-log-prime-mass-20261215.md) now applies to the joint input.
+
+The actionable condition is the interval, not just a shared theorem name: raising k relaxes the upper endpoint kA but can also raise the available lower cutoff J₀ and coefficient constant Q. This is why the argument does not automatically synchronize arbitrary consumers or produce a global shtuka.
+
+Archive routes: [disjoint ambient charts](https://github.com/eliottcassidy2000/math/commit/31ed3af8dd6f80b0d652fa3701614f376dcd2e53), [Frobenius-equivariant Schur packing](https://github.com/eliottcassidy2000/abstract-structures/commit/5272d108851d445d16d2e7b1ca435bfff6326218), and [the congruence-gluing contraction test](https://github.com/eliottcassidy2000/abstract-structures/commit/aa1b95eee91ee4d40448622231b1b40b496753c0).
