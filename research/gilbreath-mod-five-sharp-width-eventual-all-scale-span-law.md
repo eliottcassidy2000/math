@@ -44,3 +44,13 @@ for(let w=0;w<1024;w++){
 if(String(best)!=="31,25,25"||JSON.stringify(words)!=="[[87],[155],[155]]")throw Error("bad certificate");
 ```
 The total span is 2sT+26m. Any competing shape has T at least one higher, and can save at most 26(15015-1) by lowering m. For s>=13*15015 the saving cannot offset even one unit of T. The cutoff here is sufficient, not claimed minimal. The finite unit-scale minimum 202 concerns the opposite regime and is unaffected.
+
+## Full exceptional-scale ledger
+
+The eventual templates are uniquely optimal at every positive scale except the following 50 values:
+```
+1, 5, 7, 9, 11, 13, 14, 18, 19, 21, 25, 33, 45, 55, 65, 77, 91, 99, 112, 117, 121, 143, 154, 182, 198, 209, 231, 234, 247, 273, 275, 325, 429, 495, 585, 715, 847, 1001, 1232, 1287, 1456, 1573, 2002, 2574, 2717, 3003, 3575, 6435, 11011, 16016
+```
+The last exception is s=16016, where word 812 reaches 1,295,294 instead of 1,305,304. Thus 16,017 is the *sharp* cutoff for universal agreement with the two-template law. There are no ties with an eventual template outside these exceptions.
+
+To extend the replay, store each word's sum T and mask table good(z*s,p,m) for s,m from 0 to p-1. Loop s=1,...,195194. Compute m0 for the reigning word by reading residues from 1 through 15015; if s>13(m0-1), the earlier difference bound rules out even a tied competitor. In the remaining 812 cases, put u equal to the product of primes in {3,5,7,11,13} dividing s. For every other word with a nonempty wheel, try m=u,2u,... as long as 13m+sT <= 13m0+sT0 (or stop earlier at the best current total). The first m in that progression passing every local mask is its least possible m; keep the lowest total. The masks test directly whether the offset set misses at least one residue. The numerical search involves only a fixed finite range; the preceding exact bound closes every subsequent scale.
