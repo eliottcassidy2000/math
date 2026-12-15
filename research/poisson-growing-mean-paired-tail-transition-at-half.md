@@ -1,14 +1,16 @@
-# A second local Poisson quantization transition near half the alphabet
+# Frozen-prefix Poisson transition near half the alphabet (scope correction)
 
-The [first transition](https://github.com/eliottcassidy2000/math/blob/89553af3d93b19a1ebf6d4cb0c6ae615788705b0/research/poisson-growing-mean-singleton-pilot-transition.md) moves one last cut at mean near r/3. A different transition occurs locally at
+The [first transition](https://github.com/eliottcassidy2000/math/blob/89553af3d93b19a1ebf6d4cb0c6ae615788705b0/research/poisson-growing-mean-singleton-pilot-transition.md) moves one last cut at mean near r/3. **Correction.** The calculation below solves a constrained problem only: require singleton counts below b−3. Neither high-tail pattern is optimal for the unrestricted Poisson distribution near λ=r/2. The omitted endpoint test was reversed: p₀/p_b=b!/λ^b is asymptotic to a constant times √b·(2/e)^b and tends to zero. Merging 0 and 1 frees a cell for splitting an upper pair; the former cost is o(p_b) and the latter gain is a positive multiple of p_b. See the [two-edge exchange](https://github.com/eliottcassidy2000/math/blob/11a40cd6d57cf1055785100862a107896db40405/research/poisson-growing-mean-two-edge-exchange.md).
+
+Under the specified frozen-prefix constraint, a transition occurs locally at
 ```
 λ_r = r/2 + 3/4 − 911/(144r) + O(r⁻²).
 ```
-Here r is the number of allowed report symbols, b=r−1, and loss is squared-error Poisson quantization. Below the crossing, keep singleton cells through b−2, then merge b−1,b and pool [b+1,∞). Above, keep singleton cells through b−3, then merge b−2,b−1 and b,b+1 and pool [b+2,∞). This is the exact local optimizer in a fixed-width window around r/2+3/4 for sufficiently large r (two optima at the crossing). It does not assert absence of other phase changes across every intermediate mean or a new urn-TV law.
+Here r is the number of allowed report symbols, b=r−1, and loss is squared-error Poisson quantization. Below the crossing, keep singleton cells through b−2, then merge b−1,b and pool [b+1,∞). Above, keep singleton cells through b−3, then merge b−2,b−1 and b,b+1 and pool [b+2,∞). This is the exact local optimizer **with that prefix frozen** in a fixed-width window around r/2+3/4 for sufficiently large r (two optima at the crossing). It is not an unrestricted phase diagram or a new urn-TV law.
 
 ## Freeze the prefix; solve a four-cell tail
 
-The adjacent-merge lower bound M_j from the first-transition proof is sufficient to preserve every boundary with j≤b−4. The reciprocal M_j sequence is log-convex, so the minimum is at an endpoint. At λ/r→1/2, M_0/p_b tends to infinity and M_(b−4)/p_b tends to 16/3, larger than the singleton-prefix candidate's loss 4 in these units. Thus counts below b−3 must be singletons. Four cells remain on the tail starting at b−3.
+Fix singleton cells below b−3 by hypothesis, leaving four cells on the tail starting at b−3. No claim that unrestricted optimization freezes this prefix is made.
 
 For geometric reference weights 2^(−j) for j≥0, let D_k be the optimal k-cell loss in unnormalized units, and C_h the loss of the first h geometric weights in a single cell. The recursion is min_h(C_h+2^(−h)D_(k−1)). One has D_1=4. The only optimal first length for D_2 is 2 (D_2=4/3), and D_3=2/3 has first lengths 1 or 2. Then D_4=1/3 has first length 1 only. These statements follow by comparing h≤3 and using C_4>4/3 and monotonicity for all lengths ≥4. The two winning tails are therefore (1,1,2,∞) and (1,2,2,∞). All rejecting comparisons have a gap bounded away from zero in this local reference problem. The Poisson weights converge geometrically on this tail, so the comparisons and the finite large-h truncation carry to Poisson for sufficiently large r.
 
