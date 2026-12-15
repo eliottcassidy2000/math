@@ -3,9 +3,11 @@
 Start with the [all-order distance and single-arc minimum words](https://github.com/eliottcassidy2000/math/blob/a7aa7fcd9db8c43100d591c64e8151b81b547ad9/research/tournament-cross-duad-seam-distance-all-orders.md). Fix one named seam (ab|cd), with (m=n-4) spare labels, and put (d=(n-2)(n-3)). A seam is the XOR of the four physical arc-flip bits between its duads, relative to a reference tournament.
 
 **Theorem.** With at most (e) errors and (s) known erasures, the exact size of the smallest fixed query bank that recovers this one seam is
-[
- Q(t)=max(2t-1,;4t-4m-5),qquad t=2e+s+1le d.
-]
+
+```
+Q(t) = max(2t-1, 4t-4m-5),  t = 2e+s+1 <= d.
+```
+
 For (t>d), even the full bank cannot guarantee recovery. Decoding is a majority of disjoint XORs of at most four bits, not a nearest-codeword search. This works also at (n=4), where the bank is the three K4 seams. At (n=5), two wrong replies cost eleven reads to recover a specified seam, versus fourteen reads to recover the whole quotient.
 
 ## Packing the repairs
