@@ -1,4 +1,4 @@
-# A marked odd-wall witness at ordinal 2^38
+# A marked odd-wall witness at ordinal 2^38 + 2^36
 
 Use the [shifted-row reverse-Lucas criterion](https://github.com/eliottcassidy2000/math/blob/34e4fedcbf4d5d4f57dc241400444481f672bf02/research/fermat-gilbreath-shifted-row-effective-penultimate-bound.md). It says that if the initial portion of the mod-2 half-gap row at depth q contains both `11` and `101`, then any sufficiently deep odd first failure must enter its last h+1 plateau after row q. The smaller depths are excluded if the entire witness lies inside a verified wall prefix.
 
@@ -10,6 +10,25 @@ q= 68,719,476,736: 0000111111111010111010101101111
 q=274,877,906,944: 1111111100110101100111011011000
 ```
 In the second row the first `11` is at index 0 and the first `101` at index 11, so the latter ends at index 13. The largest prime used by those two words is 7,877,263,558,973. The [Odlyzko verification](https://doi.org/10.1090/S0025-5718-1993-1182247-7) covers the requisite shallower depths below its 10^13 prime-value endpoint, via the normalization in the source criterion. For depths at least q+14 the marked two-word test excludes earlier plateau entry. This says nothing analogous for an even failure, and does not exclude an odd failure at greater depth.
+
+## Two-bit shift: 343,597,383,680
+
+Keeping both high binary bits gives a stronger witness. For Q=2^38+2^36=343,597,383,680, the mod-2 shift is (1+S^(2^38))(1+S^(2^36)), so each bit is the XOR from the four offsets 0, 2^36, 2^38 and Q. The new block starts at p_(Q+2)=9,926,129,030,087 and its exact anchor is pi(9,926,129,058,737)=343,597,384,626. The first 31 output bits are
+```
+1110101010100111011111101111101
+```
+There is `11` at index 0 and `101` starting at 2. The witness only needs the primes through 9,926,129,030,189 (Q+7 in ordinary prime indexing). Hence the same argument proves the delay **after row 343,597,383,680**, which is 5120 times the earlier 2^26 cutoff. The few shallow rows that the two-word witness does not itself address are inside the cited verified prefix.
+
+Append this to the replay below to check the two-bit witness:
+```js
+const q36=68719476736,q38=274877906944,Q=q36+q38;
+const expected="1110101010100111011111101111101";
+const w36=gaps(at(q36,1870358531229,68719476907));
+const w38=gaps(at(q38,7877263518289,274877905614));
+const wQ=gaps(at(Q,9926129058737,343597384626));
+console.log(Q,wQ.map((x,i)=>x^w36[i]^w38[i]^head[i]).join(""));
+if(wQ.map((x,i)=>x^w36[i]^w38[i]^head[i]).join("")!==expected)throw Error("two-bit witness");
+```
 
 ## Exact ordinal certificate
 
