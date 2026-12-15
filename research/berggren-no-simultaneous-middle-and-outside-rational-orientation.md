@@ -51,3 +51,7 @@ if(JSON.stringify(C)!=='[[1,1],[5,5],[-1,-1],[-5,-5]]')throw C;
 const f=x=>x*(x-20)*(x+16);
 for(const p of [7,11]){let points=1;for(let x=0;x<p;x++)for(let y=0;y<p;y++)if((y*y-f(x))%p===0)points++;if(points!==8)throw [p,points];}
 ```
+
+## Exact rational point count on the simultaneous curves
+
+In the proper two-child fiber product, the folded restriction allows only t=0, ±1, or infinity (∞ or 0 maps to s=∞; ±1 maps to s=0). At each there are four independent sign choices, since both normalized square reads are nonzero; at infinity use the homogeneous leading coefficient. Thus the genus-five curve has **exactly 16 rational points**, all on the boundary. Adjoining the parent square root gives the proper genus-17 curve of the [oriented-edge analysis](https://github.com/eliottcassidy2000/math/blob/9cd0f5084af46affaa1d796b07484c428a1a9676/research/berggren-oriented-tree-edges-genus-five-finiteness.md). The parent square read is nonzero and split at each of those same four charts, giving **exactly 32 rational points** there. The proper curves have rational points; it is their boundary-deleted marked charts that have points at every completion but no rational point.
