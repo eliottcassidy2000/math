@@ -36,3 +36,26 @@ Substituting the first shows the second equals 2(6h_1−5h_2−h_4). Consequentl
 ## What this gives the periodic residue ceilings
 
 For a ceiling witness of length L with all prime residues nonzero mod q and a flat **nonzero** first-fold residue, choose the half-gap residues as half the adjacent residue differences. The required strict first-fold comparisons form an oriented path on the half-gaps, so its inequalities always have a positive integer point (use increasing ranks on the directed path and a common positive shift). There are no ties at that fold and the saturation test is empty. The CRT construction therefore attains every such ceiling on actual consecutive primes **conditional on Dickson**, including the 2003-sign residue witness at q=61. Conversely the residue automaton's upper bound is already unconditional. This separates three questions: exact residue maximum, integer signs and ties, and actual prime realization.
+
+## The torsion already occurs in chambers of actual consecutive primes
+
+The synthetic example is not needed to demonstrate the mechanism. The consecutive prime packet
+```
+4304347, 4304353, 4304359, 4304369, 4304371, 4304389, 4304407
+```
+has half-gaps (3,3,5,1,9,9) and signs `0+-+0 / +++- / 0++ / ++ / 0`. In addition to h_0=h_1 and h_4=h_5, its ties give
+```
+2h_1−h_2−h_3 = 0,
+2h_1+3h_2−3h_3−2h_4 = 0.
+```
+Their sum is 2(2h_1+h_2−2h_3−h_4). The candidate (0,0,1,1,0,0) passes every displayed tie mod 2 but not the divided equation. An odd first prime gives unit labels mod 4 across this candidate.
+
+The effect is not just parity. The consecutive prime packet
+```
+2001697, 2001709, 2001721, 2001731, 2001751, 2001787, 2001793, 2001799
+```
+has half-gaps (6,6,5,10,18,3,3) and signs `0-++-0 / ++++- / +-++ / -++ / ++ / 0`. Its ties are h_0=h_1, h_5=h_6, and a terminal tie given in that chamber by
+```
+3(−h_1+h_2−2h_3+h_4+h_5) = 0.
+```
+The half-gap residues (0,0,1,0,0,0,0) make the terminal row vanish mod 3 identically, but fail its primitive equation. Starting at b=5 mod 6 produces only unit residues mod 6. Among the 2^8 prime-residue words with letters 1 or 2 mod 3, 16 pass the displayed ties and exactly eight of these pass the saturated ties. The latter count is a residue count, not a prime-pattern census. Trial division of each odd integer between the displayed endpoints verifies the two genuine consecutive packets. The false positives are alternate residues tested in those *actual chambers*, not false claims of prime realizations.
