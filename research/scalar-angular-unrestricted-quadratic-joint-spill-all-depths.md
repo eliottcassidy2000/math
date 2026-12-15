@@ -25,3 +25,13 @@ Modulo p after this division, their value on each child direction of a depth-(d�
 At the first backward step d=b−1, vanishing of the leading coefficients also shows the depth-(b−3) totals of w_(b−1) are divisible by p²: those are the parent totals of the once-divided vector. In particular its root totals are divisible by p². At d=2 this is exactly the only lower reciprocal term, so the normalized read is again a translated square on each active block. Hence s₂≥(p−1)ρ. Summing these bounds and s_b≥cρ yields the claimed optimum, a contradiction.
 
 The proof uses the measured mod-p leading coefficients with the coherent projective sections in the cited block formula. The idle p²-block test is where the arithmetic lift, rather than just the leading code, enters. This is a scalar reconstruction result, not a transfer to the Lean projective object.
+
+## General no-gain criterion; exact for one weighted power
+
+In fact the same argument uses only the inequalities below. Put c=p−j, let ρ be the shortest weighted-power decomposition length, and put E=(j−1)ρ. For j≥2, if
+```
+ρ < c+1,     E ≤ min(c,j),     2E ≤ p,     cρ+2E ≤ p²,
+```
+the exact unrestricted formula is ρ[(b−2)(p−1)+c]. The two-layer base follows from the cited first-two-spill bound, whose extra term is now E. Under a strict improvement at depth b, s_b<cρ+E: this forces exactly ρ active top parents since E≤c and excludes a block filled by a lower valuation constant since E≤j. In the backward step the prefix estimate becomes s_d<cρ+2E. This excludes an entirely full p² block at lower precision and even one inactive full p block on top of the cρ marks. The polynomial has degree j≤p−2, so the p−1 empty child directions still force zero. The backward proof is otherwise unchanged.
+
+In particular for **one weighted j-th power** (ρ=1), every 2≤j≤(p+1)/2 satisfies all four inequalities. This is an all-depth unrestricted optimum for higher weights, not just for quadratics. At p=7, weight 4, and depth five, one power has exact total 21, attained by (6,6,6,3). Weight one has the same formula directly from the individual-layer lower and upper bounds, because c=p−1.
