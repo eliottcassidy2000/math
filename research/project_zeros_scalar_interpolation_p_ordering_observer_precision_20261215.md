@@ -18,7 +18,7 @@ Let L be the lattice of polynomial representatives of degree less than D over Z_
 m_j = floor(j/r),            e_j = m_j + v_p(m_j!).
 ```
 The Smith valuations of the universal evaluation map (all allowed targets, equivalently a finite bank) are exactly e_j. Mod p^h its image is the direct sum of cyclic groups of orders p^max(h−e_j,0). In particular:
-- the number of low coefficient digits invisible to **all** same-precision reads, counted with multiplicity, is sum_j min(h,e_j);
+- the number of coefficient digits invisible to **all** same-precision reads, counted with multiplicity, is sum_j min(h,e_j);
 - the minimum clean common-precision bank that captures **all possible target readings** mod p^h has exactly as many probes as there are e_j<h;
 - to recover all coefficients mod p^h, in a bank using a common higher precision, the minimum precision is h+e_(D−1).
 
