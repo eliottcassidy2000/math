@@ -22,7 +22,7 @@ The eight coordinates which differ, in order +220,+222,+224,+226,+228,+230,+232,
 
 Keeping the two actual endpoints of the marked gap as additional anchors and reading mod 84 eliminates the need for the 3 and 5 exclusions **even for the guard**. The left segment has zero slack; the right segment distributes two units among 246 gaps. The resulting `binom(247,2)=30381` lifts project to five depth-235 rows, with multiplicities 2, 13, 200, 6,722 and 23,444. All five pass the same 30-cell local guard.
 
-For *exact* depth-235 recovery in this second chart, the four mod-five exclusions at raw offsets +27,+30,+32,+43 suffice. All four are necessary among arbitrary banks of named mod-five exclusions in this chart: each has a separate wrong-row witness divisible by five at precisely that one slot. This gives a trade between raw endpoint information, moduli, and what the decoder is required to recover. It complements the [four-anchor mod-64 exact recovery](https://github.com/eliottcassidy2000/math/blob/89a04a1e708e9fbc7facbc1cf5456beb729646fc/research/gilbreath_282_guard_mod64_two_wheel_exclusions.md), not an improvement to its exact-recovery result under the same data.
+For *exact* depth-235 recovery in this second chart, the four mod-five exclusions at raw offsets +27,+30,+32,+43 leave 33 lifts and suffice. All four are necessary among arbitrary banks of named mod-five exclusions in this chart: each has a separate wrong-row witness divisible by five at precisely that one slot. This gives a trade between raw endpoint information, moduli, and what the decoder is required to recover. It complements the [four-anchor mod-64 exact recovery](https://github.com/eliottcassidy2000/math/blob/89a04a1e708e9fbc7facbc1cf5456beb729646fc/research/gilbreath_282_guard_mod64_two_wheel_exclusions.md), not an improvement to its exact-recovery result under the same data.
 
 ## Why the enumeration is exhaustive
 
@@ -105,7 +105,7 @@ if(process.argv.includes("--preserve-gap")){
  }
  eq([...seen.values()].sort((x,y)=>x-y),[2,13,200,6722,23444]);
  eq([...reject].sort((x,y)=>x-y),marked);
- ok(named>33);
+ eq(named,33);
  console.log("mod 84: all 30381 lifts pass; named mod-five checks for exact recovery:",marked,named);
 }
 ```
