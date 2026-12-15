@@ -25,3 +25,11 @@ g(P) = (−1)^s/2 · [∏_p u_(p,σ) − ∏_p u_(p,−σ)].
 This applies successively the local mean-zero projections. Its maximum magnitude is exactly **(B−(−1)^s)/(2D)**. For all coordinates matching one sign, the two products have numerators B and (−1)^s, attaining this magnitude. Otherwise neither product owns all the factors p−2; their absolute numerators are each at most B/3, since every p−2≥3. For s≥2 their sum is ≤2B/3≤B−1, and the s=1 case can be checked directly. Thus the bound applies to **every** empirical histogram on units, independently of spikes: compute the expectation of the proper projection 1−f+g from the supplied margins, and subtract at most that uniform bound.
 
 For instance if every proper marginal is exactly uniform, the isolated share is at least 1−B/D−(B−(−1)^s)/(2D). At 105 that is **1/12**, already above the slab's approximately 1/15 cap. At 255255 the lower bound is 25334/92160, about 27.49%, versus the 6.45% cap. A proper-projection discrepancy of less than the difference still rules out that exact modular route. This does not assert approximate uniformity for proper prime margins in the actual slab; it removes the need to measure any full-conductor component for this sufficient test. In particular it is not an argument that the arc mark itself is stable under those reads.
+
+## One proper read can already give a stronger one-sided veto
+
+The Fourier guard is two-sided and uses every proper marginal. For the **lower-only** route veto, monotonicity can be cheaper and stronger. Isolation at W contains isolation at W/p. The difference is contained in the one new failure event P≡2σ mod p. Thus a proper W/p histogram and the small mod-3p count give the deterministic bracket
+```
+isolated_share(W/p) ≤ isolated_share(W) ≤ isolated_share(W/p)+Pr(P≡2σ mod p).
+```
+For example exact uniformity on mod 15 alone gives a 1/4 lower bound for the isolated share mod 105, much stronger than the general 1/12 Fourier guard. Exact uniformity on mod 15015 alone gives 31/64 as a lower bound for the mark at 255255. Neither simpler argument replaces the tensor spectrum when both sides or stable linear approximation are wanted. The task for actual primes is to control a particular retained proper mark in a short interval, not to infer the total from hypothetical exact uniformity.
