@@ -35,3 +35,9 @@ for(let k=1;k<=16;k++)for(let l=1;l<=16;l++){
 }
 console.log(count);
 ```
+
+## Source-specific consequence: the two released quotients generally cannot be one
+
+Compare the actual identities [w088942 and w542028](https://github.com/Deicyde/alpoge-dec14/blob/e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92/Arithmetic/project-11/src/P/M42316.lean#L97-L143). Both use F=[Y(X+Y)]^G′, the same nonzero homogeneous h of degree δ and the same cap 2G′−δ for Q₁. One asks F−hQ₁ to be divisible by Y^G; the other by (X+Y)^G. A **single** Q₁ satisfies both iff either G≤G′ or h divides F. If G≤G′, Q₁=0 works. If G>G′, both divisibilities would force Y^G(X+Y)^G to divide F−hQ₁ on the same form. Its degree 2G exceeds 2G′, so the remainder would have to be zero. Conversely exact division suffices. Over the source field, h divides F exactly when h is a scalar times a product of powers of the two axes with exponents ≤G′.
+
+Example: G′=2, G=3, δ=1, h=X meets the released assumptions, including δ+G≤2G′. Each chart supplies a quotient; no quotient satisfies both, in *any* characteristic. Explicitly F has term Y^4 with coefficient 1 and therefore is not divisible by X. This is not a defect in the released proof; the two lemmas request separate witnesses. It is a concrete scope boundary for importing a shared-witness comparison into deobfuscation, stronger here than a possible blow-up in an integer height bound.
