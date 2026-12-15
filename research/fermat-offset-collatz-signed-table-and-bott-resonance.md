@@ -6,7 +6,7 @@ Let n≥2, M=2^(2^(n−1))=S², and b²=2Mh−h²+1. Restrict first to odd offse
 ```
 4d−1  --(3t+1)/2-->  6d−1  <--(3t−1)/4--  8d−1.
 ```
-These are exact divisions ending at an odd number, so their 2-adic lengths really are one and two. The two neighbor tests become: every odd prime of d is 1 or 3 mod 8, and every odd prime of 3d−1 is 1 or 7 mod 8. Reducing b² mod 16 gives h≡±1 mod 8 and hence d≡0 or 3 mod 4. For n≥3, M≡1 mod 5 and b²=2−(h−1)² mod 5 forces h≡0 or 2 mod 5, equivalently d≡1 or 3 mod 5. At 3 the h+1 local norm depth is exactly 1+v₃(d). Offsets divisible by 3 or even offsets were excluded only from this chosen chart, not from the original Fermat question.
+These are exact divisions ending at an odd number, so their 2-adic lengths really are one and two. The two neighbor tests become: every odd prime of d is 1 or 3 mod 8, and every odd prime of 3d−1 is 1 or 7 mod 8. For n≥3, reducing b² mod 16 gives h≡±1 mod 8 and hence d≡0 or 3 mod 4. In the same range, M≡1 mod 5 and b²=2−(h−1)² mod 5 forces h≡0 or 2 mod 5, equivalently d≡1 or 3 mod 5. At 3 the h+1 local norm depth is exactly 1+v₃(d). Offsets divisible by 3 or even offsets were excluded only from this chosen chart, not from the original Fermat question.
 
 ## Exact local depth, including the resonance
 
