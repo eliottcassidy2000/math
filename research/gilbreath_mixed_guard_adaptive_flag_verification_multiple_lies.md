@@ -43,3 +43,53 @@ console.log(want);
 ```
 
 The universal adversary lower bound for n flags is n+2e: answer honestly as the zero candidate for n−1 queries, pick any surviving nonzero vector orthogonal to those queries, then balance discrepancies on every later query where the two candidates would disagree. For the next 2e queries both can remain possible. The table shows the gap between that argument and the exact three-flag decision tree.
+
+## Four flags with no repeated linear form
+
+The [all-fault formula with repeats](https://github.com/eliottcassidy2000/math/blob/a1a75faa01567b2f8b39a9854be30a9264ef47f3/research/gilbreath-248-three-flag-adaptive-all-fault-budgets.md) independently gives the three-flag table above. A different constraint concerns observers that cannot reuse a linear form. Treat freshness on the quotient, not merely freshness of raw labels. The [sharp one-lie result for every rank](https://github.com/eliottcassidy2000/math/blob/8507816b154404c3f5f406762cee0a5297cc5078/research/weil_gilbreath_witness_cube_adaptive_one_lie_zero_test.md) settles the first nontrivial fault count. Here is the exact four-dimensional calculation for the full set of distinct binary linear forms and no erasures:
+
+| Wrong replies allowed | 0 | 1 | 2 | 3 |
+|---|---:|---:|---:|---:|
+| Fresh adaptive | 4 | 7 | 10 | 13 |
+| Fresh fixed | 4 | 7 | 11 | 14 |
+
+Four lies are impossible even adaptively. The full 15-form bank has distance eight, so two truthful transcripts can be reconciled by four lies each. For any smaller adaptive tree, provide that same transcript one queried coordinate at a time. Similarly, in rank three a single lie costs six adaptive fresh reads, but two lies already make the zero test impossible. These statements concern the whole four-dimensional quotient geometry, not a claim that the specific prime guard has a fourth necessary flag.
+
+The adaptive replay adds the set of used masks to the discrepancy state. The fixed replay checks the minimum weight of the nonzero codewords of each subset of the 15 available masks.
+```js
+function fresh(n,e,limit){
+  const N=1<<n, memo=new Map();
+  const bit=Array.from({length:N},(_,x)=>x.toString(2).split("1").length%2^1);
+  function win(C,used,h){
+    if(C[0]>e||C.slice(1).every(x=>x>e))return true;
+    if(!h)return false;
+    const k=used+":"+h+":"+C.join();if(memo.has(k))return memo.get(k);
+    for(let m=1;m<N;m++)if(!(used&(1<<m))){
+       const next=b=>C.map((v,x)=>Math.min(e+1,v+Number(bit[m&x]!==b)));
+       const U=used|(1<<m);
+       if(win(next(0),U,h-1)&&win(next(1),U,h-1)){memo.set(k,true);return true;}
+    }
+    memo.set(k,false);return false;
+  }
+  for(let h=n;h<=limit;h++)if(win(Array(N).fill(0),0,h))return h;
+  return Infinity;
+}
+function fourFixed(){
+  const p=x=>x?1^p(x&(x-1)):0;
+  const b=Array.from({length:16},(_,x)=>p(x)), output=Array(4).fill(16);
+  for(let B=1;B<1<<15;B++){
+    let d=16;
+    for(let x=1;x<16;x++){
+      let w=0;for(let m=1;m<16;m++)if((B>>(m-1))&1)w+=b[m&x];
+      d=Math.min(d,w);
+    }
+    for(let e=0;e<4;e++)if(d>2*e)
+      output[e]=Math.min(output[e],B.toString(2).split("1").length-1);
+  }
+  return output;
+}
+const adaptive=[4,7,10,13];
+for(let e=0;e<4;e++)
+  if(fresh(4,e,adaptive[e])!==adaptive[e])throw Error("fresh "+e);
+if(fourFixed().join()!=="4,7,11,14"||fresh(3,1,6)!==6)throw Error("bank");
+```
