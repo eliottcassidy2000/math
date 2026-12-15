@@ -27,3 +27,17 @@ For the lower bound, suppose a ceiling partition uses s distinct star centers. R
 For even n≥12, this yields T>ne/3≥4e. For odd n≥17, it yields T>n(e−1/4)/3≥ne/4>4e. So the tops needed number strictly more than e, and the total number of cells is strictly greater than B0. If s>B0 the bound is immediate. At equality necessarily s=B0 and no tops are used, and G must be triangle-free with floor(n²/4) edges. To see its rigidity directly, take the neighbor set of a maximum-degree vertex as one shore, independent by triangle-freeness. The degree sum of the other shore bounds m by Δ(n−Δ)≤floor(n²/4); equality forces both shores independent and all cross edges present. This is precisely the balanced construction above.
 
 This extends the low-budget finite census only at the linear ceiling. It does not determine the sub-threshold curve for these larger n or sharpen the first gap between arbitrary metadata and membership trees.
+
+## Exact named-question tree threshold, for every survivor count
+
+A deterministic membership-query tree can hit the linear cell ceiling for a uniform k-of-n mask exactly when every leaf is a clique of k-sets with intersections of size at least k−1. For k≥2 this is the equality condition in the same calculation: the diagonal overlap is binom(k,2), the maximum distinct overlap is binom(k−1,2).
+
+Along any branch, the still-possible masks are the k' remaining members chosen freely from n' untouched positions, plus the already confirmed members. Such a leaf is a clique exactly if k'≤1 or n'−k'≤1. Indeed any two such completions differ by at most one swap in those cases. If at least two survivors and two nonsurvivors remain, exchanging two choices gives a nonadjacent pair in the same leaf. The minimum leaf count for exact ceiling attainment thus satisfies
+```
+T(n',k')=T(n'−1,k'−1)+T(n'−1,k')
+```
+off the boundary, and equals 1 on it. All available membership splits have the same two residual counts, so adaptivity does not evade this recurrence. Pascal's identity gives
+```
+T(n,k) = binom(n−2,k−1),  1≤k≤n−1.
+```
+For three survivors, this is binom(n−2,2). At n=6 it equals the six arbitrary cells needed for the linear ceiling, despite a gap at five cells. At n=12 a named-query tree needs 45 leaves versus 30 arbitrary cells. The ratio tends to two for three survivors. This determines the first alphabet size at which the *linear ceiling* is attainable; it does not determine all smaller-budget optima.
