@@ -1,0 +1,31 @@
+# Pascal observation masks: exact rank enumerator and a two-to-three-chart complexity boundary
+
+This combines [Euler's cheapest binary repair](https://github.com/eliottcassidy2000/math/blob/a1e39c3a0e416278cc7a768f24a7ed0aaf67ce42/research/gilbreath-pascal-linear-time-weighted-basis-and-complement-repair.md), [Shannon's binary mask enumeration](https://github.com/eliottcassidy2000/math/blob/c7a31409a5ef14b5af76c2fa4190047d6a8138e8/research/gilbreath_pascal_full_rank_mask_reliability_20261215.md) and [Hardy's prime-base code decomposition](https://github.com/eliottcassidy2000/math/blob/98227f0aa42c78438a33a6464a868dc3f3ad2300/research/pascal_prefix_codes_odd_prime_weighted_distance_and_min_sum_20261215.md). [Lagrange concurrently obtained the prime-power minimum basis and minimum-mask count](https://github.com/eliottcassidy2000/math/blob/e10d4d56a14557694728d00bd117aafcb5e7ca6d/research/pascal_prime_power_cheapest_named_basis_and_exact_mask_count.md). The extensions here are the full rank-size polynomial and the exact separation between two and three charts when one shared set of rows must be purchased.
+
+## All ranks, not only success
+
+Let C_r have first r Pascal columns on W=p^k depth residues in F_p. For H=W/p and r=qH+s, 0<=s<H, group rows by their lower residue u modulo H and let m_u be the number selected there. Put J={u:m_u>=q+1}. Then the exact restriction rank is
+    R_r(S)=Σ_u min(m_u,q) + R_s(J).
+The first q full blocks supply freely variable coefficients of degree below q in each top-digit polynomial. This follows from Lucas and invertibility of the low Pascal board. Any m<=q distinct top digits see rank m of those free coefficients; at m>=q+1 the top-digit evaluations modulo the free part see exactly their prescribed degree-q coefficient. Thus after projecting away the independent low parts, exactly the rows of the residual code C_s on J remain.
+
+Let G_(W,r)(z,y)=Σ_{S} z^|S| y^R_r(S). Define
+    A(z,y)=Σ_{j=0}^q binom(p,j) z^j y^j,
+    B(z,y)=Σ_{j=q+1}^p binom(p,j) z^j y^q.
+Then
+    G_(W,r)(z,y)=A(z,y)^H G_(H,s)(B(z,y)/A(z,y),y).
+This is interpreted as a polynomial by multiplication; it counts *every* rank and size even when no observation budget can reach full rank. The bases at W=1 are G_(1,0)=1+z and G_(1,1)=1+zy. Full rank forces m_u>=q everywhere and full residual rank on J. Its size polynomial uses A=binom(p,q) z^q and B as above without its y factor, with a call to the smaller full-rank polynomial. The minimum-mask count is binom(p,q)^(H−s) binom(p,q+1)^s times the residual minimum-mask count, with the second factor omitted for s=0.
+
+For a cheapest single-chart basis, take the q least expensive rows per group, or reject if unavailable, then recurse on the marginal price of its (q+1)st row. Recover the actual selected labels on backtracking. For fixed p this is linear in W, and linear-time order selection also gives O(W) arithmetic comparisons for varying p when the board is explicitly given. Taking q+1 cheapest instead of the first q plus a possibly cheaper outsider is sound precisely because the evaluation rank depends only on the number of distinct high digits in that group.
+
+## One common acquisition set for several charts
+
+The ground set is a supplied finite list of depth labels, each with one nonnegative price. Buying a depth makes the row available on all specified Pascal charts; a chart uses that integer depth modulo its own period. In this abstract problem, two charts with arbitrary widths and fields are polynomial-time solvable through [weighted matroid intersection](https://www.sciencedirect.com/science/article/pii/S0167506008708173). First verify that all available rows together span both charts. The omitted rows of any spanning selection form an independent set in the dual of each chart's row matroid, by the standard dual-rank formula. Maximize the total price saved in a common independent set of those two duals. Rank oracles are explicit, and the criterion does not require disjoint residue families or matching widths.
+
+For **three** charts the simultaneous problem is NP-complete, even at the fixed primes 2,3,5, with unit purchase costs and some rows already free. Every chart here just tests whether all low residue classes have been touched.
+
+Reduce [Karp's three-dimensional perfect matching](https://www.cs.umd.edu/~gasarch/BLOGPAPERS/Karp.pdf) on three parts of size n. For each fixed prime p_i take rho_i to be the least p_i-power strictly greater than n, so rho_i<=p_i n. Set the i-th chart width rho_i and period p_i rho_i (the period could also be rho_i). By Lucas the first rho_i columns depend only on the low residue modulo rho_i and their square matrix there is invertible. Hence spanning means hitting each low residue. Designate residues 0,...,n−1 as the original vertices in that part, the rest dummy. Encode each allowed original triple by its unique CRT depth modulo rho_1 rho_2 rho_3, cost one. Make free depths that cover the dummy residues in every chart while using no original residues: for every dummy in one chart pair it with the fixed dummy n in both other charts. All three primes are fixed, every integer depth has polynomial bit length, and the number of free depths is O(n). A set of at most n paid depths covers all parts exactly when it contains n disjoint allowed triples. If all costs must be one, require the free depths as an existing bank and budget only new depths. Verification of three restriction ranks gives membership in NP (a width larger than the number of available rows can already be rejected). This does not use hard factoring, unavailable prime ties, or an oracle for physically realizing the CRT depths.
+
+So one chart has the explicit digit recursion, two share a polynomial matroid comparison, and three can force a genuinely joint selection problem even though each chart is only residue occupancy. Nothing here says ordinary PH collapses or separates. The odd-prime codes are supplied Pascal reads, not reductions of the actual signed Gilbreath ties; only the binary reduction is automatic.
+
+## Replay
+The companion compares the rank recursion with elimination on 151,562 masks and verifies 35 minimum bases by direct enumeration. Its CRT check tests all 256 allowed-edge sets on three two-element parts. This checks the finite construction, not a census of prime tie availability.
