@@ -69,3 +69,7 @@ for(const p of [3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,8
 console.log({cases,rows,sat,last});
 
 ```
+
+## One hidden actual digit can create two false descendents
+
+The [projection-before-core obstruction](https://github.com/eliottcassidy2000/absolute-shtuka/blob/88c483dd26beebeda02f5a39212a2b8f741ed7e1/notes/project11-projecting-before-frobenius-core-sharp-false-descent.md) is sharp on this carry slice, not just on a freely chosen coefficient packet. At p=13,J=2, take the named actual digits 2,3,4 at one of the order-183 addresses. They have rank three. Any two distinct Frobenius rows span no nonzero prime-field vector, by the consecutive theorem (the two classes are consecutive after rotating and possibly swapping). Forget just digit 4. The visible packet on digits 2,3 has rank two, and the *same* two copies span the whole visible plane. Hence both visible prime-field directions are false: neither has a genuine prime-field lift in that two-row bank. The same example works at p=17,J=10. Adding the third Frobenius phase, or declining to use the visible-plane result as an actual lift, resolves the mismatch. A digit filter and an address erasure do not commute with descent in this example.
