@@ -23,3 +23,54 @@ This also works when two components have the identical prime subline: their full
 To see this take the product of the nonzero Laplacian eigenvalues and divide by the number of vertices on each side. The extra C−E eigenvalues on the component side are all dλ before scaling. The matrix-tree theorem makes τ(L_pair) any cofactor of the pair Laplacian, requiring no enumeration of histories or choices of actual switches.
 
 For the oriented F₂₇ example C=819, E=378, k=1, d=6 and λ=13 (pairs occur on 13 prime sublines). The component exchange graph has degree 72, and its weighted tree factor is exactly 78^441·(6/13) times the 377×377 pair cofactor. All counted oriented histories end in a sphere made from the same marked triangles. The count addresses gluing information omitted by the face list, not a geometric invariant of an unmarked sphere.
+
+
+## Exact 27-clock evaluation
+
+The pair matrix U^T U for this case has eigenvalues
+```
+78 once; 6 with multiplicity 26; 36 with multiplicity 27;
+10±sqrt(13) with multiplicity 84 each;
+13±sqrt(7) with multiplicity 78 each.
+```
+The exact replay below constructs all 819 prime sublines by completing triples in F₂₇. It verifies on every column the annihilator
+`(X−6)(X−36)(X−78)(X²−20X+87)(X²−26X+162)`.
+All calculations are integer operations below 2^53: a safe Horner bound is 156^7, using row sum 78 and absolute values of all roots at most 78. The first five power traces are (378,4914,88452,2358720,90987624). The five-by-five multiplicity system has determinant 11275125039360, so these moments give the stated counts uniquely; conjugate root multiplicities agree over the rational matrix.
+
+Consequently the exact number of orientable minimal repair histories is
+```
+818! · 78^441 · 72^26 · 42^27 · 4611^84 · 4218^78 / 819 .
+```
+The conjugate pairs contribute 4611=(78−10)²−13 and 4218=(78−13)²−7.
+
+```js
+
+function add(x,y){let z=0,b=1;for(let i=0;i<3;i++,b*=3,x=x/3|0,y=y/3|0)z+=((x%3+y%3)%3)*b;return z;}
+function neg(x){return add(x,x);}
+function mul(x,y){let a=[],b=[],c=[0,0,0,0,0];for(let i=0;i<3;i++,x=x/3|0,y=y/3|0){a.push(x%3);b.push(y%3);}for(let i=0;i<3;i++)for(let j=0;j<3;j++)c[i+j]+=a[i]*b[j];for(let i=4;i>=3;i--){c[i-3]+=c[i];c[i-2]+=c[i];}return c[0]%3+3*(c[1]%3)+9*(c[2]%3);}
+const inv=Array(27).fill(0);for(let i=1;i<27;i++)for(let j=1;j<27;j++)if(mul(i,j)===1)inv[i]=j;
+const det=(u,v)=>add(mul(u[0],v[1]),neg(mul(u[1],v[0])));
+const V=Array.from({length:28},(_,x)=>x===27?[1,0]:[x,1]);
+function block(a,b,c){const A=V[a],B=V[b],C=V[c];const x=det(C,B),y=det(A,C);const D=A.map((t,i)=>add(mul(t,x),neg(mul(B[i],y))));const d=D[1]?mul(D[0],inv[D[1]]):27;return [a,b,c,d].sort((a,b)=>a-b);}
+const W=Object.create(null),pairs=[];function pk(a,b){return Math.min(a,b)*28+Math.max(a,b);}
+for(let a=0;a<28;a++)for(let b=a+1;b<28;b++){W[pk(a,b)]=pairs.length;pairs.push([a,b]);}
+const blocks=new Map;for(let a=0;a<28;a++)for(let b=a+1;b<28;b++)for(let c=b+1;c<28;c++){const p=block(a,b,c);blocks.set(p.join(),p);}
+const adj=Array.from({length:378},()=>new Set);
+for(const p of blocks.values()){let xy=[];for(let a=0;a<4;a++)for(let b=a+1;b<4;b++)xy.push(W[pk(p[a],p[b])]);for(let a=0;a<6;a++)for(let b=0;b<6;b++)if(a!==b)adj[xy[a]].add(xy[b]);}
+const B=adj.map(s=>[...s]);
+if(blocks.size!==819||B.some(x=>x.length!==65))throw Error("design");
+
+
+const f=[1,-166,9781,-275262,4134690,-33860376,141913944,-237455712];
+const times=v=>B.map((N,i)=>13*v[i]+N.reduce((s,j)=>s+v[j],0));
+const trace=Array(5).fill(0);
+for(let j=0;j<378;j++){
+ let t=Array(378).fill(0);t[j]=1;let v=[...t];
+ for(let k=0;k<5;k++){trace[k]+=v[j];v=times(v);}
+ for(let k=1;k<f.length;k++){t=times(t);t[j]+=f[k];}
+ if(t.some(x=>x!==0))throw Error("annihilator");
+}
+const want=[378,4914,88452,2358720,90987624];
+if(trace.join()!==want.join())throw Error("trace");
+console.log(trace);
+```
