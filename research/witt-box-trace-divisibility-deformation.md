@@ -1,0 +1,11 @@
+# The first possible trace digit in a monic box deformation
+
+Use the [box Jacobian identity](https://github.com/eliottcassidy2000/absolute-shtuka/blob/6640aecab1eb723b9e11025ac1b1eea500c03128/sources/project11-bezoutian-dual-jacobian-and-discriminant.md) over k[[T]] for a characteristic-p field k. Write the box equations as G_i=y_i^(a_i)+T h_i, with the lower-weight hypothesis giving a free monomial basis. Let b count the indices i with p dividing a_i.
+
+Then the entire trace pairing is divisible by T^b, not just selected traces. In the Jacobian determinant, each of those b rows has all entries divisible by T: its leading pure power has zero derivative. The trace form is the unimodular top-coefficient pairing composed with multiplication by the Jacobian. This proves the uniform bound. It controls a deformation parameter, not the p-adic depth of the released prime-selection comparison.
+
+The bound is sharp even among strictly lower-weight tails. For a bad row use G_i=y_i^(a_i)+T y_i; its derivative is exactly T. For a good row use G_i=y_i^(a_i)−T; its derivative is a_i y_i^(a_i−1). In the monomial basis, multiplication by the full Jacobian is a weighted permutation. In each good direction the zero exponent does not wrap, whereas any positive exponent wraps once and adds one order of T. Bad directions add one order regardless of the exponent. Thus the exact Smith profile for this example is encoded by
+`z^b (∏_(bad i) a_i) ∏_(good i) (1+(a_i−1)z)`.
+In particular, if all box degrees are divisible by p, every one of the full-rank trace directions loses exactly b digits in this example. The complementary coefficient read has no such loss.
+
+The [absolute-shtuka problem ledger](https://github.com/eliottcassidy2000/each-problem/tree/main/absolute-shtuka) asks to keep trace and multiplication gates separate. The [filtered chart translation](https://github.com/eliottcassidy2000/translations/blob/main/absolute-shtuka/witt-affine-congruence-grid-filtered-rank.md) and [marked Smith obstruction](https://github.com/eliottcassidy2000/abstract-structures/blob/main/cards/marked-ray-escape/gilbreath-signed-cycle-smith-and-sheet-radius.md) suggest doing that before interpreting a determinant valuation. No claimed improvement to ABC or global gluing follows.
