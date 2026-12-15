@@ -2,7 +2,7 @@
 
 The [moment-conditioned rational threshold](https://github.com/eliottcassidy2000/math/blob/e4e767a75d9b201edd42c4eee2410cb07b49ef9b/research/marked-smith-rational-probe-with-known-moments-sharp-rank.md) asks for the least collision rank with no width cap. With a width cap, there is an exact answer at the first two admissible widths, even for several probes.
 
-Fix distinct positive reduced rational probes a_i/b_i≠1 and matching centered moments through h−1, including rank, with h≥1. Exponents are integers in a shared interval of width W (difference of its endpoint exponents). Put
+Fix distinct positive reduced rational probes a_i/b_i≠1 and matching ordinary moments through h−1, with the zeroth meaning rank, with h≥1. Exponents are integers in a shared interval of width W (difference of its endpoint exponents). Put
 ```
 P0(x)=(x−1)^h ∏_i(b_i x−a_i),        D=h+#probes,
 c_j=[x^j](1+x)^h ∏_i(a_i+b_i x),    S=Σ c_j.
