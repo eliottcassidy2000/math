@@ -25,9 +25,22 @@ On actual prime half-gaps keep the **larger parent** at every step, including th
 1. [Interpolate the switches](GILBREATH-SWITCH-RANK.md). At least 2,731 changes of parity occur across the positive bases. If a single odd stage supplies the full rank, it needs at least 8,190 switch residues. On a $\{1,4\}$ base that means at least 4,095 separate four-runs.
 2. [Use the low bit of each intervening length](GILBREATH-EXIT-MERGERS.md). At length $a$ the clock is $a\mathbin{\&}(-a)$. If it fits in the history, one of the facing winners must pay oddly within that clock. [Pair the switch masks](GILBREATH-PAIRED-MASKS.md) to see how many such tests are necessary. At most two of those forced tests can charge the same payment cell.
 3. [Separate low sources](GILBREATH-LOW-ORIGIN-RUNS.md). Suppose this winner has a $\{1,4\}\to\{0,3\}$ stage ending at three. From base time $T\ge4$, even one other run sharing the winning four's source forces a loss of at least five through three. If all boundary fours have sources at most seven, they need at least 5,460 different top sites, or 4,094 at the two exceptional depths. Disjointness follows from the divisibility of entire supporting intervals after the last payment.
-4. [Track two consecutive exits](GILBREATH-DOUBLE-EXIT.md). With two positive payments left, a common source supplies only $O(\log^2(T+2))$ runs, uniformly in its height. If all four-runs share the selected source and $T\le84,000,000$, that winner must lose at least **six** units through arrival at three. Other earlier odd stages are allowed in this assertion.
+4. [Track two consecutive exits](GILBREATH-DOUBLE-EXIT.md). With two positive payments left, a common source supplies only $O(\log^2(T+2))$ runs, uniformly in its height. For a complete merger the stronger [physical block bound](GILBREATH-SWITCH-BLOCKS.md) forces $T\ge134,135,807$ even without limiting the payments or the height. In particular the earlier height-eight exclusion for $T\le84,000,000$ is subsumed. Individual groups still obey the exit bounds.
 
-The remaining alternatives are large origins that can afford the losses, many unrelated sources and longer sequences of payments. The number of dates with a payment can differ even when the total losses agree. These implications do not prove safety of the wall.
+## The third exit and all later exits
+
+**PROVED.** [Encode the actual winners by decreasing binary scales](GILBREATH-EXIT-PACKING.md). For $n=\lceil\log_2(T+1)\rceil$, one source higher than four can supply at most
+$$
+                 \frac17\sum_{j=1}^k14^j\binom nj
+$$
+separate four-runs by paths paying positively at most $k$ times. In fact all sources from one interval of multiples of the same $q>4$ share this budget. Each recorded scale uses a real payment on the encoded winner. A positive fraction in the exponent of $T$ for the number of runs from a **single** source forces a logarithmic loss on every four from it. The short-interval version also works for completely unrelated sources.
+
+* [Actual prime payments](GILBREATH-SPARSE-PAYMENTS.md). From depth $\lfloor\log_2\log N\rfloor$ onward, in any one row of the first $N$ prime half-gaps, at most $N(\log N)^{-1/5}$ separated representatives pay on at most $(\log\log N)/4$ dates, for sufficiently large $N$. The paid Nim weight gives a stronger exceptional-set estimate at its own threshold.
+* [Disjoint supporting triangles](GILBREATH-TRANSLATED-STAGE.md). For a bounded final column and sufficiently early start of the last odd stage, prime markers force $n^{13/15-\epsilon}$ disjoint switch triangles up to a constant factor, where here $n$ is the final depth. The proof uses the inherited analytic inputs including the cited preprint there.
+* [Winners that stay at three](GILBREATH-LIVE-SWITCHES.md). For a long $\{1,4\}$ interval in the stated near-origin range and suitable binary masks, polynomially many runs supply actual threes that persist to a specified later row. Every four in each such run pays on more than $\lfloor\log_2(T+1)\rfloor/64$ dates. Actual ancestry and submask support are counted separately.
+* [A sharp lower example](GILBREATH-ONE-EXIT-LOWER.md). One five can supply $(1-o(1))\log_2 T$ separate four-runs, each paying just once before the transition to three. The [positive lift through any odd wheel](GILBREATH-WHEEL-LIFT.md) gives an entire positive stage ending at three with four paid dates and paid Nim weight six. The labels pass the stipulated residue tests but are not asserted to be consecutive primes.
+
+**OPEN.** Large origins can afford losses and the selected apex can still trace to an exceptional branch. The number of paid dates need not agree on paths with equal total loss. A sufficient next step would be to exclude all low-loss candidates in the actual backward cone of the chosen endpoint, or to rule out the stage by its length. None of the counting results proves safety of the wall.
 
 ## Which estimates would suffice
 
@@ -60,7 +73,9 @@ for test in gilbreath_first_failure.py gilbreath_positive_records.py \
             gilbreath_merged_spike.py gilbreath_solid_mergers.py \
             gilbreath_switch_rank.py gilbreath_exit_mergers.py \
             gilbreath_low_origin_runs.py gilbreath_paired_masks.py \
-            gilbreath_double_exit.py
+            gilbreath_double_exit.py gilbreath_exit_packing.py \
+            gilbreath_one_exit_lower.py gilbreath_switch_blocks.py \
+            gilbreath_live_switches.py gilbreath_wheel_lift.py
 do
     python3 -B "$test"
 done

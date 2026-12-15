@@ -73,4 +73,4 @@ A conclusion without a density assumption is that if $R$ separate runs each supp
 
 For the mixed-height case use $(65,45,30,18,9,3,0,0,3,6,0,0,0,0,1,1,1)$. At time seven columns $0,2,7$ give $(2,3,2)$ with gcd-one separators in the inclusive sense. The two cut heights three and six can share the same mark group because the subgroup test is divisibility. Requiring equal heights would have split that group unnecessarily.
 
-The [one-exit construction](GILBREATH-ONE-EXIT-LOWER.md) attains logarithmic growth from a common core on integer tapes. Sharpness of the degree $k$ for larger $k$ remains open.
+The [one-exit construction](GILBREATH-ONE-EXIT-LOWER.md) attains logarithmic growth from one actual five on integer tapes. Its [two-row lift](GILBREATH-WHEEL-LIFT.md) preserves the whole stage under growing wheel constraints. Sharpness of the degree $k$ for larger $k$ remains open.
