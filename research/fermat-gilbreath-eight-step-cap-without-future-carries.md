@@ -24,7 +24,7 @@ Take the cut just after the last >1 entry at each start. Among 3,235 starts thro
 | 32 | 2644 | 3235 | 2644 | 4691 |
 | 64 | 2094 | 3235 | 2094 | 9649 |
 
-In particular, starting at 4,693 and every subsequent checked start, every sequence of eight positive even gap replacements at most 64 preserves the full apex; replacements need not be prime-realizable. A separate synthetic replay varied all incoming integers 0…H on 148 certifiable small binary seeds, with 72,569 append checks contradicting no certified endpoint. This is stronger than testing observed carry words, but finite and cap-conditional.
+In particular, for every checked starting prime greater than 4,691, every sequence of eight positive even gap replacements at most 64 preserves the full apex; replacements need not be prime-realizable. A separate synthetic replay varied all incoming integers 0…H on 148 certifiable small binary seeds, checking 72,569 binary endpoints. This is stronger than testing observed carry words, but finite and cap-conditional.
 
 ```js
 function replay(N=30000,T=8,caps=[16,32,64]) {
