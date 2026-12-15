@@ -11,14 +11,14 @@ function cyclic(N,t){
 function check(ds,t,word){
  const pack=x=>x.join(","),z=ds.map(()=>0),add=(x,y)=>x.map((v,i)=>mod(v+y[i],ds[i]));
  let S=new Map([[pack(z),z]]),total=z;
- for(const w of word){total=add(total,w);for(const x of [...S.values()]){const y=add(x,w);S.set(pack(y),y);}}
+ for(const w of word){if(w.some(x=>!Number.isInteger(x)))throw Error('nonintegral vector');total=add(total,w);for(const x of [...S.values()]){const y=add(x,w);S.set(pack(y),y);}}
  if(S.size!==ds.reduce((a,b)=>a*b,1)||pack(total)!==pack(t))throw Error([ds,t,word,S.size,total]);
 }
 function twopower(ds,t){
  const r=Math.log2(ds.reduce((a,b)=>a*b,1));
  if(r===1)return [t.slice()];
  let i=ds.findIndex(m=>m>2);
- if(i<0)i=ds.findIndex((_,j)=>t.some((v,l)=>l!==j&&v!==0));
+ if(i<0)i=ds.findIndex((m,j)=>m>1&&t.some((v,l)=>l!==j&&v!==0));
  const h=ds.map((m,j)=>i===j?m/2:0),q=ds.map((m,j)=>i===j?m/2:m);
  const qt=t.map((x,j)=>mod(x,q[j]));
  const W=twopower(q,qt);
