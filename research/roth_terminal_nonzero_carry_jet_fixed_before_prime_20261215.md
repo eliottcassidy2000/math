@@ -22,6 +22,10 @@ C'_p(T) = h₁/(1+T) − N h'(T)/h(T)
 ```
 Thus the first nonzero positive coefficient is at exactly j=r+1, and its value is the reduction of **−b/(jN)**. In F_p its source Frobenius power is unchanged. For example h(T)=Σ_{i=0}^d(−T)^i has B(T)=(d+1)(−T)^d, so order d+1 really can be needed to read a nonzero value; the order-d repair can already give a nonzero *slope derivative*, a different quantity.
 
+## Named axis factors can move Smith losses without moving this jet index
+
+Multiply F by X^aY^b, and put m=x^a y^b at the fixed point. Then h_G(T)=m(1+T)^a h_F(T), N_G=mN_F, and directly B_G(T)=m²(1+T)^a B_F(T). As long as both axes are units, the first positive jet index is unchanged and its scalar is multiplied exactly by m; after dividing by the corresponding form value it is literally unchanged. This is compatible with the [marked axis shifts that change the vertical Smith profile](https://github.com/eliottcassidy2000/math/blob/0f59610351eee594268f8d3e12a98b876ec8e6ec/research/heraclitus_roth_axis_monomial_shifts_smith_cycle_interleaving_20261215.md): the scalar is a fixed unit-point read, not an invariant factor of the boundary board. Repeating only the multiplicative Y move instead of X gives the same first index and multiplies its scalar by (−1)^j, since homogeneity contributes (1+T)^(dp)≡1 mod T^p and the relative X change is (1+T)^−1−1.
+
 ## The original selector can exclude Nb
 
 Use the names in [M07083:62–247](https://github.com/Deicyde/alpoge-dec14/blob/e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92/Arithmetic/project-11/src/P/M07083.lean#L62-L247): H=min(x,y), ℓ=log H, J=4(d+2)ℓ, x,y≤(d+2)H, and ℓ≥(k+1)^2. Put A=max(1,max|coeff F|). The source bounds log A≤ℓ/k and `log |D| ≤ k(1+log norm F) ≤ ℓ` for its nonzero reduction blocker D (the tightened construction also satisfies this). With M=max(x,y) and S=(d+1)A(2M)^d, every |h_i|≤S by the binomial theorem, and |b|≤(2d+1)S² by the displayed expression for B. Since log(d+1) and log(2(d+2)) are ≤k and d+1≤k, we get log S≤(d+2)ℓ. It follows that
