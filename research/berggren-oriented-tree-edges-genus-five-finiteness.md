@@ -31,3 +31,5 @@ for(let x=2n;x<=1024n;x++)for(let y=1n;y<x;y++){
 }
 console.log(JSON.stringify({hits,edges}));
 ```
+
+**Subsequent stronger result for full stars.** The [rank-zero child-product quotient](https://github.com/eliottcassidy2000/math/blob/59690ce56f19e385742c818260867ca9f3777027/research/berggren-no-simultaneous-middle-and-outside-rational-orientation.md) obstructs simultaneous rational middle and outside lifts on every primitive positive parent. Thus the full genus-seventeen star has no rational point in the primitive positive region. The genus-five argument still applies to individual inherited edges and does not enumerate them.
