@@ -4,7 +4,7 @@
 
     Z(z) = Σ_{physical subsets A with distance at least D} z^|A| ∏_{u∈A} w_u.
 
-The lowest nonzero degree for nonnegative weights finds the first feasible size; its coefficient counts or weights all size-optimal banks. This counts actual subsets without counting a feasible bank more than once. It is about singleton pins only, not two-pin XOR pools or faulty cube products.
+With strictly positive weights, the lowest nonzero degree finds the first feasible size; its coefficient weights all size-optimal banks. Set every weight to one for the unweighted count, or allow zero weights to remove addresses from the weighted support. This counts actual subsets without counting a feasible bank more than once. It is about singleton pins only, not two-pin XOR pools or faulty cube products.
 
 ## Count exact capped multiplicities
 
