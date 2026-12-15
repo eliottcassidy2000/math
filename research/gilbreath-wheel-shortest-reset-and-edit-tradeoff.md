@@ -16,6 +16,16 @@ More generally a bridge of length L allowed at most K sign edits from the all-mi
 
 with K≤L. The first compares the largest possible sum of K distinct positive clocks at phase zero to the number of requested first residues. The second counts complete endpoint pairs, including collisions only as an upper bound. In particular a four-edit bridge cannot have o(D) length, whereas any length O(√D) universal bridge needs Ω(√D) sign edits. So the two constructions cannot simply be combined while keeping both advertised resources.
 
+## The centered phase strengthens the lower constant to two
+
+Take the L consecutive clock values as centered around 0, using −h,…,h for L=2h+1 or −h+1,…,h for L=2h. This is an allowed entrance phase. The ordinary first-sum interval has width W=Σ|t|=floor(L²/4). Selecting all positive clocks gives its upper endpoint S_max and some square sum Q_max. First-coordinate coverage alone requires W≥D−1.
+
+For D−1≤W≤2D−2, request S=S_min+D−1. There is just one ordinary first sum in the interval representing it. Its deficit from S_max is δ=W−D+1. Every change to the maximal-sum subset costs |t| in first-sum deficit and changes the square sum by ±t². Consequently |Q−Q_max|≤Σ t²≤δ². Moreover Q≡S mod 2, so the interval of width 2δ² contains at most δ²+1 candidates of the required parity. Covering the second residues forces δ²≥D−1. If W≥2D−1 the conclusion also holds. Thus any all-phase bridge satisfies the stronger bound
+
+    floor(L²/4) ≥ D−1 + ceil(sqrt(D−1)).
+
+In particular L≥2√D+O(1) in the lower-bound sense, and at D=101 the obstruction alone needs 22 steps versus the exact 23. If one wanted only the first endpoint coordinate, Euler's fixed-size construction already matches the centered lower bound floor(L²/4)≥D−1 exactly. The extra √D term is a genuine second-moment obstruction.
+
 ## Exact shortest universal lengths through 101
 
 For each phase the replay keeps the exact moment support after each consecutive clock and stops at full coverage. It is monotone in length and witnesses failure at the preceding length, so it gives exact minimum and maximum phase lengths, not just a certificate at the maximum. On D=101 the earliest complete phase needs 17 steps and the all-phase minimum is 23; exactly four phases need the full 23. On the composite D=81 the corresponding numbers are 16 and 21, with four maximal phases. The all-phase minimum is already below a full period at D=11 (10 steps); the phase-preserving one-period question only appears to conflict if the phase coordinate is dropped.
