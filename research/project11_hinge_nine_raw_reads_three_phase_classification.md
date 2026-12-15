@@ -105,3 +105,10 @@ if(counts['012']!==16||counts['134']!==23||Object.values(counts).reduce((s,v)=>s
 console.log(counts);
 }
 ```
+
+
+## One erased raw read
+
+If storage is confined to just three phase ports, the exact price is **twelve reads** for one marked erasure. After any erasure at one port that port still needs a transverse line for every separation; otherwise only two ports can contribute transverse equations in that separation. No two-dimensional space can do this, hence at least four reads at every port. Conversely append the sum of the three stored basis rows at each port in the displayed 012 bank; any three of each group of four recover its row space. This works across all 20 actual charts.
+
+Moreover **no single appended read protects an existing nine-read three-port bank**, even if appended at a new port. If appended at an existing port, an untouched port still has only two reads after an erasure there and loses some branch. If appended at a new port, that one direction can be transverse in at most one separation. At any old port its three-dimensional row space contains at most one of the four two-dimensional membership planes (pairs have a four-dimensional sum), so for at least three separations the usable transverse intersection is just one line. Each such line is lost under some erasure of a basis row. Pick a separation other than the one covered by the new port, and erase a necessary row in an old port. Only two ports can then contribute transverse constraints. This does not price all possible four- or five-port banks designed from scratch.
