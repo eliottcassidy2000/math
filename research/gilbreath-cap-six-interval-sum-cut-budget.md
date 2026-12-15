@@ -35,3 +35,5 @@ The lower bound is for fixed contiguous counts in the normalized success bits. I
 - [Erdős #25 co-live overlap components](https://github.com/eliottcassidy2000/math/blob/5981fdddd51a912a53fa6ded5ccf13b357f12f8e/05-knowledge/results/erdos25_co_live_overlap_block_startup_erdos_20261211.md): local dependencies need only be paid where they can coexist; here a run of singleton requirements pays one query, not a separate charge at every site.
 
 This is a finite supplied-cap certificate/decision theorem. The infinite prime-2 wall remains open.
+
+**Follow-up.** [Cauchy's endpoint-pair test](https://github.com/eliottcassidy2000/math/blob/2d2a541afba5017d20c8f6988d9a79b331213d98/research/gilbreath-eight-million-24-fixed-counts-sharp.md) rules out 23 sums at eight million, closing the table's 23–24 bracket at **24**, in the same normalized contiguous-count model.
