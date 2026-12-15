@@ -63,3 +63,30 @@ for(const [m,n] of [[27,64],[128,512],[257,1024]]){
  console.log({m,n,best,st,max});
 }
 ```
+
+## Exact coupled solver at fixed shallow depth
+
+Store the last d assigned gap bits and the parity of the current displacement, and keep **only the least feasible current displacement** in each state. For a proposed next gap bit the shift parity changes by w_i−z_i. Check Δ^d w=c as soon as all d+1 participating bits are present. The successor can be computed by rounding the lower bound u_i−K_i upward to the required shift parity and intersecting with the displacement cap. A smaller current shift weakly decreases that lower bound, so dominates a larger one in the same state. Backtracking yields a witness. This provides an exact O(n·2^d) cap test with a precomputed parity mask (and O(d) per state without it), without assuming a rigid wheel. Binary search gives the exact minimax cost. This does not match the linear decoder's complexity when d grows.
+
+The same dominance handles *prime-only, ordered, distinct replacements*: for each state transition choose the least allowed prime of the new parity, in the allowed wheel classes and displacement interval, strictly beyond the previous address. Use binary search in a pre-sieved list on the finite fixture. This complements [Hardy's independent nearest-prime weights](https://github.com/eliottcassidy2000/math/blob/a589d4445d66faf1827bb7d891bcd06133a7c8d3/research/hardy_gilbreath_prime_address_displacement_20261215.md): it gives a coupled **maximal** movement cost rather than a marginal **total** movement lower bound. Requiring *consecutiveness*, not just primality and order, invalidates that state dominance: the next address is then a prescribed successor of the chosen prime, not freely chosen above it. On a finite fixture one can separately enumerate all candidate starting primes allowed by the cap, but that is not an infinite argument.
+
+The odd-wheel integer implementation was compared with direct exhaustive displacement enumeration on 25,920 small instances, including positivity and caps 0,1,2.
+
+```js
+function trellis(p,W,d,c,B){
+ let M=1<<d, set=new Map(),par=(x)=>x&1;
+ for(let u of [-B,-B+1])if(u<=B&&p[0]+2*W*u>0)set.set(par(u),u);
+ if(p[0]-2*W*B<=0){let lo=Math.max(-B,Math.floor(-p[0]/(2*W))+1); for(let u of [lo,lo+1]) if(u<=B)set.set(par(u),u);}
+ for(let j=0;j+1<p.length;j++){let q=p[j+1],g=q-p[j],k=Math.floor((g-1)/(2*W)),z=(g/2)&1, lo=Math.max(-B,Math.floor(-q/(2*W))+1),out=new Map();
+  for(const [hh,u] of set){let h=hh>>1;
+   for(let w=0;w<=1;w++){
+    if(j>=d){let v=w;for(let l=0;l<d;l++)if((l&d)===l)v^=(h>>(d-1-l))&1;if(v!==c)continue;}
+    let pp=(u&1)^w^z,v=Math.max(lo,u-k);v+=((v&1)^pp);
+    if(v>B)continue;
+    let idx=2*((2*h+w)&(M-1))+pp;if(v<(out.get(idx)??Infinity))out.set(idx,v);
+   }
+  }set=out;
+ }
+ return set.size>0;
+}
+```
