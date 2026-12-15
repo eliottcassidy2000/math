@@ -6,7 +6,7 @@ Let N≥7, and target moments Z,W,U be 2-adic integers. A mixed-parity N-tuple e
 ```
 o ≡ W−2(Z−U) mod 8 .
 ```
-For N=8, this is one mod-8 arithmetic test: the displayed residue cannot be zero. In particular the 7,168 residues modulo 32 in the previous certificate are precisely the seven-eighths of the even-parity triples that pass, together with all the odd-parity triples (equivalently 112 mod-8 triples, each with 64 lifts mod 32). For N≥9, all triples with the same parity have a mixed representation.
+For N=8, this is one mod-8 arithmetic test: the displayed residue cannot be zero. In particular the 7,168 residues modulo 32 in the previous certificate are precisely three quarters of the all-even triples, together with all the all-odd triples (equivalently 112 mod-8 triples, each with 64 lifts mod 32). For N≥9, all triples with the same parity have a mixed representation.
 
 ## 1. Choose the four occupancy numbers
 
@@ -38,4 +38,4 @@ For a rectangular momentum request, simply test the possible mod-8 completions o
 
 ## Consequence and scope
 
-The older counterexample tape with (Z,W,U)=(−4,−4,14) fails the indicated test: its would-be number of odd digits is 0 mod 8. This reproduces the obstruction to a mixed representation and explains why the parity recursion is required. The [signed carry atlas](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/rule90-three-integral-ledgers.md) and [word-aware reading bank](https://github.com/eliottcassidy2000/translations/blob/main/absolute-shtuka/weighted-elimination-marked-staircase.md) provide separate context: the three scaled rows are a genuinely joint read, and its unit determinant does not establish a common lifted object across primes.
+The older counterexample tape with (Z,W,U)=(−4,−4,14) fails the indicated test: its would-be number of odd digits is 0 mod 8. This reproduces the obstruction to a mixed representation and explains why the parity recursion is required. A companion constructor checked 4,969 mixed triples on tape lengths 7 through 13 at eight bits of target precision. The [signed carry atlas](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/rule90-three-integral-ledgers.md) and [word-aware reading bank](https://github.com/eliottcassidy2000/translations/blob/main/absolute-shtuka/weighted-elimination-marked-staircase.md) provide separate context: the three scaled rows are a genuinely joint read, and its unit determinant does not establish a common lifted object across primes.
