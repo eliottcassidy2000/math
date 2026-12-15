@@ -20,11 +20,11 @@ Let C(N) count the points with q<=N by the original two floor sums. If the first
 
     min(floor(N/q_j),floor(Y/z_j)), or floor(N/q_j) if z_j=0.
 
-Subtract this for every known ray before doing the next binary search. The residual count is still monotone and gives the first point on an unseen ray. This enumerates directions without scanning denominators or guessing bad packet positions. It is output-sensitive in the number of *lattice* rays, not necessarily the number of surviving fractions. For Y>=L the raw counting identity can include the extra full vertical periods; the replay uses Y<L.
+Subtract this for every known ray before doing the next binary search. The residual count is still monotone and gives the first point on an unseen ray. This enumerates directions without scanning denominators or guessing bad packet positions. It is output-sensitive in the number of *lattice* rays, not necessarily the number of surviving fractions. For general Y, add floor(Y/L)N to the original indicator sum with Y replaced by Y mod L. Several rays can then share the smallest q, so take the smallest allowed z on that vertical line not belonging to any ray already removed.
 
 Validate a ray by reducing it to primitive integer coordinates (Q0,d0). The shortest lift satisfying Q=d mod m has multiplier k=m/gcd(m,Q0-d0). Test Q<=X, d<m, and gcd(Q,M)=1 at that lift, then test the full named discrepancy pattern. If the shortest lift fails, all other lifts fail: either a size bound remains broken, a nonunit remains a nonunit, or the same normalized fraction fails the same packets for every unit lift. Thus this returns the exact list of normalized coordinates. The compiler can stop at its first vetted result whenever a uniqueness budget applies.
 
-This composes with the [known denominator divisor G](https://github.com/eliottcassidy2000/math/blob/dd4a575cd3885f2a64f3c34141b890c2757c5fec/research/ramanujan_project11_slack_decoder_known_denominator_factor.md): use horizontal coordinate Q/G, slope G(1-mr), width B floor(X/G); in primitive coordinates (T0,d0) the shortest multiplier is m/gcd(m,GT0-d0), and both sides of the comparison determinant divide by G. The uniqueness bound thus uses floor(X/G) and still charges the exact error union. The example and exhaustive replay below use G=1. A prime-power-only source can apply a further witness check; it is not used for uniqueness here.
+This composes with the [known denominator divisor G](https://github.com/eliottcassidy2000/math/blob/dd4a575cd3885f2a64f3c34141b890c2757c5fec/research/ramanujan_project11_slack_decoder_known_denominator_factor.md): use horizontal coordinate Q/G, slope G(1-mr), width B floor(X/G); in primitive coordinates (T0,d0) the shortest multiplier is m/gcd(m,GT0-d0), and both sides of the comparison determinant divide by G. The uniqueness bound thus uses floor(X/G) and still charges the exact error union. The exhaustive small-bank comparison uses G=1. The separate G=27 replay removes the mod-19 packet as well: M=20825, the union bound is 215600<17M=354025, but the squared bound is 422576>17M. The combined decoder still recovers 14/243. A prime-power-only source can apply a further witness check; it is not used for uniqueness here.
 
 ## Exact replay
 
@@ -38,21 +38,22 @@ const mod=(a,m)=>(a%m+m)%m;
 function gcd(a,b){while(b)[a,b]=[b,a%b];return a<0n?-a:a;}
 function inv(a,m){let [r,s,u,v]=[a,m,1n,0n];while(s){const q=r/s;[r,s]=[s,r-q*s];[u,v]=[v,u-q*v];}if(r!==1n)throw Error("nonunit");return mod(u,m);}
 function floorSum(n,m,a,b){let ans=0n;while(1){if(a>=m){ans+=n*(n-1n)/2n*(a/m);a%=m;}if(b>=m){ans+=n*(b/m);b%=m;}const y=a*n+b;if(y<m)return ans;[n,b,a,m]=[y/m,y%m,m,a];}}
-function rays(m,X,B,r,M){
- const L=m*M,K=B*X,Y=B*(m-1n),a=mod(1n-m*r,L);
- if(Y>=L)throw Error("Y must be less than L");
+function rays(m,X,B,r,M,G=1n){
+ const L=m*M,K=B*(X/G),Y=B*(m-1n),a=mod(G*(1n-m*r),L),tail=Y%L;
  const rays=[];
- function count(N){let c=N+floorSum(N,L,a,a)-floorSum(N,L,a,a+L-1n-Y);
+ function count(N){let c=(1n+Y/L)*N+floorSum(N,L,a,a)-floorSum(N,L,a,a+L-1n-tail);
  for(const [q,z] of rays){const cq=N/q; c-= z && Y/z<cq ? Y/z : cq;} return c;}
  while(count(K)){
   let lo=1n,hi=K;while(lo<hi){const mid=(lo+hi)/2n;if(count(mid))hi=mid;else lo=mid+1n;}
-  rays.push([lo,mod(a*lo,L)]);
+  const occupied=new Set();for(const [q,z] of rays)if(lo%q===0n)occupied.add(String(z*(lo/q)));
+  let z=mod(a*lo,L);while(occupied.has(String(z)))z+=L;
+  if(z>Y)throw Error('no next point');rays.push([lo,z]);
  }
  return rays;
 }
-function candidates(m,X,B,r,M,packets,maxBad){
- const found=rays(m,X,B,r,M), valid=[];
- for(const [q,z] of found){const g=gcd(q,z),Q0=q/g,d0=z/g;
+function candidates(m,X,B,r,M,packets,maxBad,G=1n){
+ const found=rays(m,X,B,r,M,G), valid=[];
+ for(const [q,z] of found){const g=gcd(q,z),Q0=G*(q/g),d0=z/g;
   const k=m/gcd(m,Q0-d0), Q1=k*Q0, d=k*d0;
   if(Q1>X||d>=m||gcd(Q1,M)!==1n)continue;
   const c=(Q1-d)/m;
@@ -61,10 +62,11 @@ function candidates(m,X,B,r,M,packets,maxBad){
  }
  return [found,valid];
 }
-function check(){
+function check(G=1n,drop19=false){
  const m=17n,Q=243n,d=5n,X=300n,B=49n;
  let r=0n,M=1n;const packets=[];
  for(const [p,n,error] of [[5n,2n,0n],[7n,2n,9n],[17n,2n,0n],[19n,1n,0n]]){
+   if(drop19&&p===19n)continue;
    let s=0n,ms=m;while(ms%p===0n){ms/=p;s++;}
    const R=p**(n-s),raw=mod(d*inv(Q,p**n)+error,p**n),x=1n-raw;
    if(x%p**s)throw Error("unusable");
@@ -72,10 +74,11 @@ function check(){
    r+=M*mod((v-r)*inv(M%R,R),R);M*=R;packets.push([R,v]);
  }
 
- return [M,r,...candidates(m,X,B,r,M,packets,1)];
+ return [M,r,...candidates(m,X,B,r,M,packets,1,G)];
 }
 const result=check();
 if(String(result[3])!=="14,243"||String(result[2])!=="4,565,11907,245")throw Error(String(result));
+const combined=check(27n,true);if(String(combined[3])!=='14,243')throw Error('combined');
 let checks=0;
 for(const bank of [[2n,3n,5n],[3n,4n,7n],[4n,5n,9n]]){
  const M=bank.reduce((x,y)=>x*y);
@@ -90,6 +93,6 @@ for(const bank of [[2n,3n,5n],[3n,4n,7n],[4n,5n,9n]]){
   checks++;
  }
 }
-console.log(JSON.stringify(result,(_,v)=>typeof v==="bigint"?String(v):v));console.log(checks);
+console.log(JSON.stringify(result,(_,v)=>typeof v==="bigint"?String(v):v));console.log(JSON.stringify(combined,(_,v)=>typeof v==='bigint'?String(v):v));console.log(checks);
 
 ```
