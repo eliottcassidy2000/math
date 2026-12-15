@@ -22,6 +22,18 @@ For general nonnegative prices use a minimum-cost DP on each of the two original
 
 The [old sign/metric sidecar](https://github.com/eliottcassidy2000/math/blob/04523985285c3dc5f4eadba05695633940a05fa3/05-knowledge/results/forest_20260926_gilbreath.md) explains why chronological signs should not be collapsed into a comparison multiset. The [weighted Pascal repair](https://github.com/eliottcassidy2000/math/blob/23be2e19bade5399a0aaef37378010524bacd598/research/gilbreath_exact_temporal_pascal_twist_decoder_20261214.md) similarly reduces two-sided evidence to exact aggregate costs, but in a binary code rather than a numerical fold. On the arithmetic side, [sign-free residue observations](https://github.com/eliottcassidy2000/math/blob/4d3395b63d70791c9ffc10fd0e2638c7bab3b788/research/ramanujan_gilbreath_signfree_terminal_single_progression_20261215.md) preserve one progression interval for a different target (possible apex heights), not source uniqueness.
 
+## A terminal residue can invalidate the greedy exchange
+
+This is not a decoder for the [mixed initial-residue/first-tie protocol](https://github.com/eliottcassidy2000/math/blob/70c80a27111c108dc9acdfc291415f842cf61429/research/gilbreath_first_tie_terminal_residue_precision_20261215.md). Take a reference final gap 2, drivers (8,4,4,2), and require the final gap to be positive and 2 modulo 8. These drivers genuinely arise from the preceding gap row (10,4,12,8), whose right edge is (8,4,4,2). The only candidates satisfying the named fourth-fold tie are 2,10,18: the sum of drivers is 18, so no larger initial gap reaches zero. Their paths are
+
+| start | after fold 1 | after fold 2 | after fold 3 | after fold 4 |
+|---:|---:|---:|---:|---:|
+| 2 | 6 | 2 | 2 | 0 |
+| 10 | 2 | 2 | 2 | 0 |
+| 18 | 10 | 6 | 2 | 0 |
+
+Waiting for a merge marks fold 2 to rule out 10 and fold 3 to rule out 18. Instead just mark the negative sign at fold 1: both competitors have positive sign there. Thus adding a residue can reduce the actual optimum while breaking the no-early-mark rule, even on an all-even gap tape. The interval hypothesis is structural. The same pattern works at any modulus 4s by scaling the example by s/2 when s is even (equivalently, scaling the displayed example gives every positive multiple of 8).
+
 ## Replay
 
 Run the snippet as JavaScript. Gap starts are all positive integers; no tail primality restriction is used. For an independent small check, enumerating all driver lists of lengths 1–5 with entries 0–5 and reference starts 1–25 gives 15,515 trajectories whose first tie is at the last driver; minimum hitting sets and greedy agree on all of them. Each possible initial gap in that check is at most the sum of the drivers, by iterating |u−A|≥u−A.
