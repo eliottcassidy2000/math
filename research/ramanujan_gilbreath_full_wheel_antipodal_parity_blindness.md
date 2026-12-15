@@ -10,6 +10,18 @@ Across the 720 cube pairs the sums of absolute alternating A-totals are 6291 for
 
 Thus in the odd construction every antipodal-pair sum n(u)+n(−u) is the same between the two histograms (equivalently all even characters agree). In the even construction every antipodal difference is the same (equivalently all odd characters agree). Knowledge of either whole sector plus all proper margins really can miss the one-unit threshold. Positivity and any pinned endpoint remain possible. These witnesses are histograms, not prime blocks or low-cost gap walks; in particular the mod-15 margin of the baseline remains unchanged.
 
+## Sharp parity-dependent support: 64 versus 128
+
+The [unrestricted blind trade](https://github.com/eliottcassidy2000/math/blob/064a10a16ab93dc436ad0684223d0eb992a82505/research/gilbreath-wheel-blind-trade-minimum-support.md) needs 64 residues. Requiring the trade also to preserve every even character **doubles** the minimum to 128. Requiring instead preservation of every odd character leaves the minimum 64.
+
+In general consider a nonzero array with all proper margins zero on d axes with fixed-point-free antipodal involutions. Every nonzero slice in any axis has all its own proper margins zero, so inductively has at least 2^(d−1) support. If the array has antipodal parity ε, its nonzero slices in the chosen axis occur in antipodal pairs. With four or more slices its support is at least 2^(d+1). With only two slices they are negatives by zero marginal, so one slice alone has antipodal parity −ε on the remaining axes. Thus if ε≠(−1)^d, the mismatch persists in the smaller dimension and the doubled bound follows by induction. At d=1 a mean-zero array of even parity needs at least two antipodal pairs. This also proves the ordinary 2^d bound by induction without a parity assumption.
+
+Both sharp supports change the specified mark by a unit. In the order 3,5,7,11,13,17 write Δ_p(a)=δ_a−δ_(p−a). The even trade ∏ Δ_p(1) gives −1. The odd trade is
+```
+ Δ_3(1) (δ_1+δ_4−δ_2−δ_3)_5 Δ_7(1) Δ_11(1) Δ_13(4) Δ_17(6),
+```
+which gives +1. Summing the mark on the displayed products by CRT gives the two values. Their coefficients are ±1, so the sharp integer numbers of units moved are respectively 32 and 64. Applying the small trades to the threshold histograms above gives a one-unit change with the sharp support, not just a threshold crossing somewhere.
+
 ## How unevenly is the cut split?
 
 Let P be the product of the six centered coordinate projections on uniform CRT units, and R act by u↦−u. The primitive conductor W part of the indicator splits into P(I±R)1_A/2. Exact squared norms are
