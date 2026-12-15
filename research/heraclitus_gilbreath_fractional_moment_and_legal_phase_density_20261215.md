@@ -21,3 +21,14 @@ The displayed exponent results on substituting t. The paper's positivity bound a
 **The starts are already disjoint.** Every legal extension was chosen to extend the *same* partial phase modulo W₀. Distinct successful starts therefore differ by at least W₀ even if their full phases differ. By the definition of W₀, it contains every prime up to Y except at most k candidate primes and one exceptional prime, so log W₀≥θ(Y)−(k+1)log Y=(1+o(1))Y. Thus W₀>Y for sufficiently large Y, and no greedy 2Y+1 packing factor is needed. The upper bound on log W₀ from the construction still holds. This conclusion needs the fixed common partial phase: simply combining arbitrary protected phases would not license the same disjointness.
 
 At Y a fixed fraction of log X, the legal-phase density is bounded below independently of X. At Y comparable to log log X, the additional density cost is only a ratio of iterated logarithms. Neither improvement gives a conditional frequency among panels or controls the prime-2 wall.
+
+## Same-session direct CRT improvement and exact phase density
+
+[Erdős's direct sieve moment](https://github.com/eliottcassidy2000/math/blob/f84c1c57648a352ebf51154ec37a96d7ba9a0339/research/gilbreath_partitioned_sieve_same_phase_fourth_moment_crt_20261215.md) is stronger for the actual squarefree sieve weights. It keeps the shifted-prime exclusion and obtains exponent 17k with a support-size restriction, rather than the exponential-in-k log exponent and small W in the black-box argument above. Its no-thinning observation is also the same packing argument above. The fractional moment is a fallback for weights where that exclusion structure is unavailable; it is not the best current panel bound.
+
+The free-phase density in that stronger result can be evaluated with asymptotic constant one, independent of the tuple choices at fixed k. For every free prime above Y, all k offsets are distinct mod ℓ because their diameter is <Y. Below Y the only free primes are among the k candidate primes, all >Y/2; all fresh fixed primes above Y or the omitted exceptional prime remove at most O(log Y) factors. Thus the legal density is
+
+    (1 + O_k(log Y/Y)) · product_(Y<ℓ≤w)(1−k/ℓ)
+    = (1+o(1)) (log Y/log w)^k.
+
+Replacing each factor by (1−1/ℓ)^k costs O_k(1/Y) in the logarithm. In particular if Y/w stays in a fixed compact subinterval of (0,1), the rejected fraction is k log(w/Y)/log w + o(1/log w), from the prime number theorem on the proportional interval and the same O(log Y/Y) correction. This is the sharp first-order cost of *extending protecting residues*, not a frequency for actual prime panels. The positive-score lower bound still controls successful starts within each phase.
