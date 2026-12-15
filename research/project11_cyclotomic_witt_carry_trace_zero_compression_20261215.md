@@ -4,7 +4,7 @@ This extends the [pentagonal Fibonacci-quotient specialization](https://github.c
 
 ## The register and its inverse
 
-Let d>1 be odd, p an odd prime not dividing d, z a primitive d-th root, R=Z_p[z] (equivalently the full completed cyclotomic integer ring for this conductor, allowing its finite étale product). Let σ(z)=z^p, let ι(z)=z^−1, and use R⁺=R^ι. In this unramified realization z is Teichmüller. Put u=1+z and ω=[bar u], the Teichmüller lift of its residue. Here is a single logarithmic register:
+Let d>1 be odd, p an odd prime not dividing d, R=Z_p[Z]/(Φ_d(Z)) the full completed cyclotomic ring, and z the class of Z (primitive on each component). Let σ(z)=z^p, let ι(z)=z^−1, and use R⁺=R^ι. In this unramified realization z is Teichmüller. Put u=1+z and ω=[bar u], the Teichmüller lift of its residue. Here is a single logarithmic register:
 
     L = (1/p) log(u^p / σ(u)).
 
@@ -32,7 +32,7 @@ For d=7, put s=z+z^−1. It satisfies s³+s²−2s−1=0, and (1,s,s²) is a Z_p
 
     1+3s,       5s+s².
 
-There are two marked coordinates for the **whole** normalized carry, not one Fibonacci quotient and not six unconstrained slots. For 3 the register is zero; for 5 it has rank one, consistent with the pentagonal formula. At p=5 the two heptagonal coordinates of L mod p are (3,0); at p=11 they are (9,4) in this stated basis. The basis is integral and shared, but the values still depend on p.
+There are two marked coordinates for the **whole** normalized carry, not one Fibonacci quotient and not six unconstrained slots. For conductor 3 the register is zero; for conductor 5 it has rank one, consistent with the pentagonal formula. At p=5 the two heptagonal coordinates of L mod p are (3,0); at p=11 they are (9,4) in this stated basis. The basis is integral and shared, but the values still depend on p.
 
 The [old heptagonal frieze chart](https://github.com/eliottcassidy2000/math/blob/f797a36e6db720826e2ab044e085c941142d0d42/05-knowledge/results/signed_frieze_cut_necklaces_20261206/README.md) marks the cyclotomic choice before passing to a necklace, and is a useful independent example of why a single real trace does not recover an arbitrary cut. Here trace zero is a constraint on a **known** cyclotomic unit, not a projection expected to preserve general Witt products. Compare the [marked trace retraction](https://github.com/eliottcassidy2000/translations/blob/main/absolute-shtuka/witt-trace-retraction-deck-and-marked-products.md) and [all-depth split carry docket](https://github.com/eliottcassidy2000/each-problem/blob/main/absolute-shtuka/witt-split-carry-all-depth-threshold.md): the missing source step is an independent positive-derivative input, not a further normalization on this root-ratio test. No ordinary prime return board or full capped membership is asserted at the ramified primes p|N.
 
