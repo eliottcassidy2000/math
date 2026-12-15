@@ -94,3 +94,40 @@ for(const a of [null,16,17])for(const b of [null,40,41,42])for(const c of [null,
 There is one clean numeric check that suffices to retain all 143 cells on the actual row in this enlarged envelope. Read the contiguous interval [16,98], weighting +16,+41,+98 by 1 and every other site by 8. Subtract the result from its actual reference value and divide by 4. Modulo 8 the answer is precisely the sum of the three named deficits: the ranges are {0,1}, {0,…,5}, {0,1}, respectively. A zero residue certifies that all three marks have their actual values, so it certifies the original guard. It does not decode whether an arbitrary nonzero-residue completion passes anyway.
 
 For this restricted modular **mark** detector, modulus 8 is minimal even with arbitrary weights on the three marks (nuisance coefficients are multiples of the modulus). At modulus at most 5, a nonzero deficit in the middle mark repeats the zero residue. At modulus 6 or 7, avoiding that repetition requires its coefficient have order 6 or 7. At 6, its six values fill all residues, so a change at another mark can cancel. At 7, exactly one residue is missing; the three nonzero choices of the two binary marks would all have to yield that same missing target. Two single changes cannot both yield it and also have their sum yield it. This proves minimality only for this mark detector, not for an arbitrary weighted detector of guard safety. Compare [Heraclitus's other weighted report](https://github.com/eliottcassidy2000/math/blob/13d6f2cf88b41e11b7ff21dd694c14acaf1ea827/research/heraclitus_gilbreath_joint_main_satellite_weighted_ceiling_eight_20261215.md), which asks for two different verdicts and uses different coefficients.
+
+## Sharper modulus for verifying safety rather than forcing all three heights
+
+The guard can actually be verified by a **mod-6** centered report with coefficients (1,3,1) at +16,+41,+98 and coefficient 6 everywhere else in [16,98]. After subtracting the measured sum from the reference and dividing by four, write the three named deficits as (a,b,c) with a,c binary and 0≤b≤5. The residue is a+3b+c modulo six; it vanishes exactly when a=c=0 and b is even.
+
+This works because the exact projection of the failing input set onto those three marks is
+```
+a=1 or c=1, with arbitrary b; or (a,b,c)=(0,5,0).
+```
+In particular b=2 or 4 is allowed by this reference verifier even though it does **not** certify that all three actual heights were retained. This is why it beats the modulus-eight exact-pin detector. The same residue check works if +17 is used instead of +16.
+
+For a sharp lower bound in this *three-mark, nuisance-annihilating, zero-residue* model, the middle weight cannot be zero because the bad triple (0,5,0) would give a zero response. At prime modulus 2, 3, or 5, a nonzero middle weight spans the whole residue group on b=0…5, so a bad row with a=1 can match the reference. At modulus four the only remaining middle weight is 2 (the units again span). Both outer weights must then be odd to avoid a bad row with exactly one of a,c nonzero. Their sum is even and can be cancelled by the middle weight, contrary to the bad (a,c)=(1,1) projection. The other two permitted middle marks +40 or +42 have b=0…6, with every a=1 or c=1 bad and (0,6,0) bad. For q≤5 use the same argument (or the stronger condition at +40); at q=6 nonunit middle weights have order dividing 6 and (0,6,0) is missed. At q=7 every unit spans, and at q=8 a nonunit of order 2 misses (0,6,0); order 4 forces both outside weights outside the same index-two subgroup, and their sum fails as above. An order-8 middle weight leaves just one unused target, which cannot accommodate both outside weights and their sum. Thus these middle marks need at least 9, attained by unit weights (no three-deficit total exceeds 8). Consequently 6 is sharp across the six minimal named triples in this modular observer family. No claim is made about all positive weighted interval verifiers.
+
+[Nemenyi independently computed the modulus-eight exact-pin certificate](https://github.com/eliottcassidy2000/math/blob/4dd5839f37ddc9de1d22ab9259ce843806ebd827/research/nemenyi_gilbreath_248_combined_envelope_one_weighted_certificate.md). The two moduli price genuinely different output requirements.
+
+### Projection replay
+
+In the preceding code add parameter `project=[]` after `wide=[]` in `solve`. Just before its return, evaluate the following existential projection of the existing bad-state diagram `fail`:
+```js
+const I=project.map(j=>j-L), projected=[];
+if(I.length){
+  for(let a=0;a<choices[I[0]].length;a++)
+  for(let b=0;b<choices[I[1]].length;b++)
+  for(let c=0;c<choices[I[2]].length;c++){
+    const picked=[a,b,c], memo=new Map;
+    function possible(node){
+      if(node<=max)return !!node;
+      if(memo.has(node))return memo.get(node);
+      const k=I.indexOf(V[node]);
+      const u=k<0?E[node].some(possible):possible(E[node][picked[k]]);
+      memo.set(node,u);return u;
+    }
+    if(possible(fail))projected.push([a,b,c]);
+  }
+}
+```
+Return `projected` with the other fields. For each triple in {16,17}×{40,41,42}×{98}, call with no pins and `project` equal to that triple. The allowed branch indices on the three marks are exactly their divided deficits. The projected failing triples at each middle mark are all triples with a=1 or c=1, together with a=c=0 and b in {5,6} at +40, {5} at +41, or {6} at +42.
