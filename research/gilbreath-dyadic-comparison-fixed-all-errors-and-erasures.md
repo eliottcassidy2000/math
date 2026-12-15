@@ -1,0 +1,23 @@
+# Optimal fixed dyadic comparison banks for arbitrary errors and erasures
+
+The [one-error prism](https://github.com/eliottcassidy2000/math/blob/6bb71ab5f419f67f16418031c312e53f8f522fba/research/gilbreath-dyadic-comparison-prism-one-error.md) recovers an arbitrary mod-four sign tape on N=2^m prime sites from literal dyadic cells. Extend this to e bad answers and u known erasures. Put d=2e+u+1, and assume d≥2. The exact fixed budget for m≥3 is **dN/2**, with repeats allowed. Distinct cells achieve it whenever d≤m, and distinct-cell recovery is impossible for d>m. At m=1 the budget is d; at m=2 it is 2d for even d and **2d+1** for odd d, even if we allow every literal nonwrapping dyadic edge. Thus the four-site repeated-read case for one wrong answer takes seven, not six.
+
+## Cuts and a direct decoder
+
+For a fixed multigraph of comparisons the code is x↦(x_i+x_j), over the binary field, with a common complement ignored. Two tapes differ in exactly the comparisons crossing their disagreement cut. The usual error-and-erasure criterion is therefore minimum cut ≥d, and summing the singleton cuts forces ≥dN/2 reads. A direct decoder compares any desired site to a fixed origin along d edge-disjoint paths, discards erased paths and takes the majority of the path XORs. Erasures spoil at most u paths and errors at most e. In the literal cell graph, the first site has at most m distinct neighbors, at indices 1,2,4,…,2^(m−1), proving the distinct-read ceiling. No cyclic or fictitious wraparound comparisons are used.
+
+## Matching banks at all distances on Q_m
+
+A cube edge at bit j is a legal literal comparison at separation 2^j, supplied by the half-gap difference cell at depth 2^j−1. When 2≤d≤m, pick a cyclic Gray order on m−d+2 cube coordinates and retain this Hamilton cycle in every fiber of the other d−2 bits. Retain all matchings along those other bits. The resulting graph is C_(2^(m−d+2)) Cartesian Q_(d−2), is d-regular, and has edge-connectivity d.
+
+Here is a direct cut proof. Let r=d−2. If every cycle fiber is split nontrivially there are at least 2·2^r crossing cycle edges. If there is both a full and an empty fiber, take r edge-disjoint paths between their indices in Q_r; along each path the sum of the symmetric differences of the fiber subsets is at least the cycle length, hence there are at least r times that length crossing edges. Finally, if there is a split fiber and just one type of constant fiber, complement the cut if needed and take r edge-disjoint paths from the split fiber to an empty one. These give at least r crossings in addition to two within the split cycle. The r=0 case is the cycle itself. The cube has edge-connectivity r by induction on its two halves, and the path assertion is the edge form of Menger's theorem.
+
+For d>m write d=qm+r with 0≤r<m. Repeat the whole cube q times, adding the r-regular bank above if r≥2, and add nothing if r=0. If r=1, add a perfect matching. Every singleton gains exactly one crossing, and any cut with both sides of size at least two in Q_m already has at least m+1 crossings. For the latter claim split the cube on one bit: two nontrivial half-cuts give ≥2(m−1); one nontrivial half and an empty other half give ≥m−1+2; and opposite constant halves give 2^(m−1). All are ≥m+1 for m≥3, using complementation as needed. Hence q copies and the matching have minimum cut d and meet the budget.
+
+## Four sites and inaccessible early depths
+
+On four sites the literal dyadic graph consists of the square with edges 01,02,13,23 plus the chord 12. If 2d reads suffice, every degree must be exactly d. The sum of degrees at 1,2 minus that at 0,3 is twice the chord multiplicity, so the chord must then have multiplicity zero. The square edge weights must alternate a,d−a; the cut taking the two edges of smaller weight has size 2 min(a,d−a). For odd d this is below d, proving the extra read. If d=2q+1 use square weights q,q+1,q+1,q+1: every nontrivial cut crosses at least two edges, and any two weights sum to at least d. For even d use uniform weights. For d=1 without errors or erasures a spanning tree has the separate optimum N−1.
+
+If the first r dyadic depths are unavailable, positions split into residue classes modulo 2^r. Apply the relevant exact budget to each class separately. The ambiguity is one complement per class, and a global error budget can be placed entirely in any one class, so each component really needs the full distance.
+
+These are recovery statements for literal binary comparisons. They do not show actual primes furnish a mismatch, recover the unknown integer carry, or prove Gilbreath.
