@@ -1,0 +1,14 @@
+# An interior deck packing whose valid scales form a numerical semigroup
+
+The [five-sheet doubling theorem](https://github.com/eliottcassidy2000/math/blob/87846f0c1b00b5743e983c65747eb3b2382b7ba0/research/determinant-cover-five-sheet-doubling-saturation.md) applies to four relative bits. [Hardy's larger simplex stock](https://github.com/eliottcassidy2000/math/blob/dda5549c3e5a173c38d4a76f1bf6eee40fb550c9/research/determinant-cover-five-sheet-index-three-orientation-hole.md) gives a one-copy hole. Its entire scale set is explicit. Unlike [Euler's forced-face denominator construction](https://github.com/eliottcassidy2000/math/blob/5af6f811c0b7af3855ea7f4c8370096dc39e2f8b/research/deck-orientation-arbitrary-exact-scaling-denominator.md), the feasible fiber here has a point strictly inside every stock bound. The holes are not caused by an extra denominator on a forced face.
+
+Use r relative bits, r≥4, with one copy each of 0, the r words 1−e_i, and one word u of weight w (2≤w≤r−2). Request two flips with every relative marginal one. Multiply the entire request and each stock capacity by k. Then
+```
+k is feasible integrally  iff  k=(r−1)s+w b for s,b nonnegative integers.
+```
+
+**Proof.** Let b be the count of u, q_i the count of word 1−e_i, and A=Σq_i. The marginal equation in coordinate i is A−q_i+b u_i=k, so q_i=s+b u_i with s=A−k. There is a coordinate outside the support of u, forcing s≥0. Summing gives k=(r−1)s+w b. The count of zero labels must be 2k−A−b=k−s−b. Conversely any such representation gives the stated q_i and zero count, all in [0,k], because s+b≤(r−1)s+w b=k. No additional box constraints remain. The basis without u has index r−1, and its unique lattice congruence is that the sum of relative marginals is 0 mod (r−1). Adding u makes the stock lattice full exactly when gcd(w,r−1)=1. For strict fractional interior at k=1 take b=1/(2w), s=1/(2(r−1)). Every one of the r+2 word counts is strictly between zero and one.
+
+At **six sheets**, take r=5 and u=11100. Scales 1 and 2 fail; scales 3 and 4 work; scale 5 fails again. At scale 3, use one copy of 11100, the three weight-four words missing one position in its support, and two zero words. The valid scales are exactly ⟨3,4⟩, so all k≥6 work. This is a full-lattice, fully interior counterexample to extending five-sheet doubling, and repairing once need not repair at the very next scale.
+
+More generally take w=r−2 with r≥5. The first feasible positive scale is r−2, but the cofinite scale set has last gap (r−2)(r−1)−(r−2)−(r−1)=r²−5r+5. For consecutive generators a and a+1, the minimum representable value of residue j mod a is j(a+1), j=0,…,a−1. Subtract a from the largest such minimum to get the claimed final gap. This family separates a growing capacity gap from any index or forced-face congruence. It concerns abstract deck orientations, not the original three coordinate sheets of the sextic.
