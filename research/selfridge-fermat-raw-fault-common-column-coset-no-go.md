@@ -40,3 +40,29 @@ construction by a linear map while keeping its column chart injective
 cannot work. A map that collapses the column chart is already excluded
 by within-block signature distinctness. This is a statement about raw
 faults and induced tree gauges, not about returned-frame fan-in.
+
+
+## Even nonparallel directions fail if every pair meets in dimension at least three
+
+Allow a different column direction \(V_i\) of dimension four for each block.
+Assume \(\dim(V_i\cap V_j)\ge3\) for all pairs. In a fixed block, pull each
+nonempty overlap with a foreign row back to that row's sixteen column
+coordinates. The resulting subset is either the whole column space or
+an affine hyperplane of eight points. All these edges are in the tree.
+For two different rows in the same block, the overlap in column coordinates
+between their required tree subsets can have at most one point, or they
+would contain a four-cycle. But two affine hyperplanes of a four-space
+intersect in zero, four or eight points, and the whole space intersects
+every nonempty candidate in at least eight. Consequently any overlap
+pieces belonging to *different* rows are disjoint in the common column
+coordinates. Their total, including unions of pieces within rows, is
+at most sixteen duplicated-edge occurrences per block.
+
+All four blocks therefore have at most 64 duplicated-edge occurrences.
+To fit 576 edges in a space of size 512 requires saving at least 64 labels,
+but the saving is the number of duplicate occurrences *minus* the number
+of distinct repeated labels. If there is any overlap, this is strictly
+less than 64; if there is no overlap, it is zero. Thus at least two of
+the affine column directions in any nine-bit solution must intersect
+in dimension at most two. This does not exclude a family with a transverse
+pair or nonlinear column banks.
