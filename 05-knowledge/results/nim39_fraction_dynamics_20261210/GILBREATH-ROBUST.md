@@ -102,4 +102,3 @@ Subtracting all losses from $M-s+1$, with $|M-N|\le\alpha N$, leaves at least $0
 In a [positive record](GILBREATH-POSITIVE-RECORDS.md) with $M_{\rm local}<2q$, every letter is $m$ or $m+q$. Such an interval cannot cover a complete tested cut, even after the permitted editing of its supporting input. For a many-level record the same applies if its heights admit the small catalog, with any spacing between levels. With $R=\lceil U\rceil$ and no cap on either tape of new values or centers, the guaranteed missed fraction is of order at least $1/(U\log^2 U)$.
 
 **Boundary.** This is a height test. An arbitrarily long list of different multiples of three escapes it. Nor does the argument turn a late record into an early two-height interval. A maximum early depth of $1.01U$ still leaves a large gap to the depths needed for Gilbreath.
-

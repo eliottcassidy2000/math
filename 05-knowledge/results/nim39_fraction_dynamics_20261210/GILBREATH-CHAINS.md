@@ -118,4 +118,3 @@ For each prime prefix the table uses every positive interval with $q\ge3$ and od
 |262,144|74|1,103|109|454|434|1,326|
 
 **OPEN.** The test (3) needs control of the stage lengths, especially odd $q$ and $M=q+1$ far below the top. Another route is to show the exceptional parity families miss consecutive primes and then force depletion from the many high cells. These are distinct missing assertions.
-

@@ -91,4 +91,3 @@ Use the [rank-16,384 panel and its exact checker](GILBREATH-TURN-RANK.md#a-prime
 **FINITE-EXACT.** Run `python3 -B gilbreath_chain_rank.py` here. The [checker](gilbreath_chain_rank.py) checks the interpolation after every jump, the per-power counts and the joint residue pairs. It tries every binary word of lengths 3 through 9 with every proper nonempty starting gap interval, 28,672 cases with 64,092 added terms. A further 2,500 seeded examples include offsets and extensions up to 94 on each side, with 119,498 terms.
 
 **OPEN.** This gives actual minority sites even on the sparse exceptional family of the [chain census](GILBREATH-CHAINS.md). What would help next is to force a growing supply of separate ancestors from those sites, or to count high-rank panels at more scales without charging one minority repeatedly. A fixed rank alone cannot defeat a growing sequence of small payments.
-

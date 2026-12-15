@@ -1,0 +1,50 @@
+# Routes from consecutive prime gaps to the wall
+
+**OPEN.** Gilbreath asks for a 1 at the left of every noninitial absolute-difference row of the primes. Write $p_0=3,p_1=5,\ldots$ for the odd primes, $g_i=(p_{i+1}-p_i)/2$ and $A(t,x)=(D^t g)_x$ with $Dv_i=|v_i-v_{i+1}|$. The [wall reduction](GILBREATH-BOUNDARY-FRONT.md) is exactly $A(t,0)\le1$ at every depth. The proposed stronger staircase requires $x\ge3t$ whenever $A(t,x)\ge2$. The wall can be studied separately.
+
+## Where the most information survives
+
+The closest starting mechanisms were the [gcd of a whole route](GILBREATH-ROUTE-GCD.md), [the first row of each maximum](GILBREATH-MAXIMUM-CUTS.md), and [the cost of odd turns](GILBREATH-TURN-RANK.md). A [synthetic growing wheel](GILBREATH-DYNAMIC-BREAKS.md) already beats abundant short-shift mismatches. The near miss is treating a turn beside zero as a payment. An odd retained parent can change direction for free. Two useful pieces of additional data are the **last entirely positive row** of a given cone and the **remaining interval of possible starting heights** after each inverse fold.
+
+### From an endpoint to many positive rows
+
+1. [Forecast the last one](GILBREATH-FIRST-FAILURE.md). Under prior safety compute the most recent index $s<n$ with odd wall value by Pascal parity and put $u=n-s$. Exactly $A(n,0)=|1-A(s,u)|$. Thus a first failure requires $X=A(s,u)\ge3$. Under a cap of three a single 1 or 2 anywhere on a supporting cut of $X$ excludes that failure.
+2. [Find a positive witness](GILBREATH-POSITIVE-RECORDS.md). The difference gcd of the last fully positive supporting row before any noninitial apex equals the apex. One can instead test earlier positive rows for a large difference gcd and an odd normalized Pascal read. The parity filter matters even on three input sites.
+3. [Follow the successive maxima](GILBREATH-CHAINS.md). Return to a maximum of the selected row and repeat. The triangular regions have disjoint time interiors. Their durations sum to the full depth and their height ratios telescope. The independent integer coordinates are exactly one top anchor and the differences from the selected maxima. For fixed comparisons the simultaneous congruence conditions have index $\prod q_i^{d_i}$.
+4. [Keep the parity information across all the intervals](GILBREATH-CHAIN-RANK.md). Small dyadic extensions together cost at most four dimensions of rank per stage. Large extensions share residue classes regardless of their size. For any wall target of height at least two from depth 268,599,296 onward, every chain has at least **2,048 minority sites**, summed over its positive intervals. At least **1,664** are in stages ending after depth 50,331,648. This uses the existing exact rank panel. At a first failure use this result directly on the wall cone, since the forecast column $u$ can exceed the panel range.
+5. [Take an infinite limit](GILBREATH-CHAIN-LIMIT.md). Bounded minority counts along arbitrarily long prefixes would force disagreements at some fixed dyadic lag of the prime signs to have density zero. This conclusion uses [Maynard's prime strings](https://arxiv.org/pdf/1405.2593#page=3) after projecting out the horizontal masks. It leaves a precise arithmetic question even without larger numerical panels.
+
+The prime-side tests are complementary. The [adjacent-split proof](GILBREATH-SPLIT-ENTROPY.md) gives many escapes from a small catalog of ordinary heights through depth $1.01\log_2\log X$ on the prime windows specified there. A neighboring sign switch forces a loss in the available interval lengths. [Projection over unknown inputs](GILBREATH-ROBUST.md) retains the obstruction with a fixed positive fraction of insertions, deletions or arbitrarily large substitutions. The [growing-depth tests](GILBREATH-GROWING-CUTS.md) go much deeper for even divisors. The [prime-run test](GILBREATH-PRIME-RUNS.md) forces odd payments in separate residue classes at dyadic drop times under its linear-window and height hypotheses. Multiple winners can share an earlier loss.
+
+## Which estimates would suffice
+
+For a positive interval of span $d$ let $M$ be its maximum and $q\ge3$ its difference gcd. Keep only odd normalized Pascal reads. On the first $N$ prime half-gaps the estimate
+$$
+ \max d\left(\frac{M}{M-q}\right)^{1/5}\le N^{17/30+o(1)}
+$$
+would force cap two by $N^{74/75+o(1)}$ via the [height graph](GILBREATH-CHAINS.md). The inherited gap-bit mismatch then excludes a sufficiently late nonbinary wall. The power-saving estimate is **OPEN**. Even an asymptotic proof needs an effective initial range to conclude safety at all depths. The hardest inexpensive losses are $M=q+1$ with positive bases in $\{1,q+1\}$, particularly $\{1,4\}$ before a raw six. A single small odd divisor with unrestricted lifts also escapes the height catalog.
+
+| Candidate shortcut | Decisive example or boundary |
+|---|---|
+| Charge only the largest duration divided by its relative loss | [The spike construction](GILBREATH-CHAINS.md) attains the full harmonic sum. |
+| Count mismatches at all small shifts and ensure primitive wide cuts | [The Thue–Morse cascade](GILBREATH-CASCADE.md) achieves both on synthetic tapes with a logarithmic maximum and ends at three. |
+| Add robust ordinary-height tests and a growing wheel | [The repeating block](GILBREATH-REPEATING-BLOCK.md) passes these together with early gcd checks and ends above two. It fails the prime mismatch test. |
+| Infer payments along one path from all the high sites | The [rank bound](GILBREATH-CHAIN-RANK.md) counts distinct cells. Their earlier cones may intersect. |
+
+These examples rule out the indicated shortcuts separately. Neither construction is asserted to satisfy the union of the prime hypotheses. The most useful remaining problem is to bound how much time a chain can spend on two-level intervals when their extra maxima keep tracing back to the same input gaps.
+
+## Geometry and finite checks
+
+**FINITE-EXACT.** On the first $2^{24}$ prime gaps from 3, the four contacts of $x=3t+h-2$ for $h=A(t,x)\ge2$ are $(x,t,h)=(21,7,2),(22,7,3),(23,7,4),(24,8,2)$. A second proposed bound $ht<x+t$ has largest observed ratio $14/15$. Both are [open at infinite depth](GILBREATH-POSITIVE-RECORDS.md#two-geometric-conjectures-and-the-four-contacts). For the wall alone one marker at $(229,24)$ settles all depths 253 through 16,777,215 under the finite verified cap and forecast.
+
+Run the following from this folder with Python and NumPy. The individual notes specify the universes and the exact assertions. The finite entropy inequality uses rational arithmetic.
+
+~~~sh
+set -e
+for test in gilbreath_first_failure.py gilbreath_positive_records.py \
+            gilbreath_chains.py gilbreath_chain_rank.py gilbreath_cascade.py \
+            gilbreath_split_entropy.py gilbreath_prime_runs.py
+do
+    python3 -B "$test"
+done
+~~~

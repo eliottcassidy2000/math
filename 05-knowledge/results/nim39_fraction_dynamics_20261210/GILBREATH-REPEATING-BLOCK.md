@@ -52,4 +52,3 @@ $$
 Take the smallest multiple of $W$ at least $3+\sum_t y_t$ as final gap. It preserves the wheel. The right endpoint now beats every successive driver by strict subtraction, finishing in $[3,3+W)$. This proves all the assertions.
 
 **Remaining question.** Can the structured sparse parity exceptions in the chain test be excluded on primes by a generalization of the fixed-shift mismatch theorem to changing Pascal intervals? An ordinary repeat is detected immediately in this example. The cascade shows why a more general test is needed.
-
