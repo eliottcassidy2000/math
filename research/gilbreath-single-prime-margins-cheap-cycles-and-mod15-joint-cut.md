@@ -20,6 +20,8 @@ For a single prime, the same formula for a circle gives mean exactly 1/2: the mi
 
 ## A much wider numerical margin on the actual hypothetical slab
 
+[Euclid independently obtained the same mod-15 cutoff](https://github.com/eliottcassidy2000/each-problem/blob/60635dc1cc0d83d373f6138214d41e949bec7d5a/gilbreath/three-loss-proper-wheel-route-cuts-and-full-conductor-blindness.md) and compared all proper divisors of 255,255. The singleton sharpness and all-3p formulas above explain analytically why joint information starts helping at two primes.
+
 Retain the [same marked slab and strict span cap](https://github.com/eliottcassidy2000/math/blob/c2283ff5afb751533e205c23e72a8cf2dd2ed6f9/research/nine-clock-joint-petersen-seams-divisor-obstruction-and-residue-fence.md), with N=345744867380 and sum t ≤259308653508. H is synchronized modulo 15 in that cap. On W=15 use u=P/4, cut c=11, d=8; its arc consists of units u=4,7,8, or physical prime residues **P≡1,2,13 mod 15**. The finite cut has endpoint loss at most 14, so its count B satisfies
 ```
 B >= ceil((8N − 259308653508 − 14)/15) = 167110019035.
