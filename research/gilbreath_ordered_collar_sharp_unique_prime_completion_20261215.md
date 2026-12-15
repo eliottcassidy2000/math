@@ -39,3 +39,41 @@ Sieve all integers through 20,020,000; use odd prime cores with adjoining primes
 For every qualified panel the actual equality of the ribs agreed with P* being the immediate next prime. Example: the core 223,227,229,233,239,241 with preceding 211 has z=2, U=1, T=6; P*=257 is prime, but 251 comes next and the actual meeting is nonzero. In the maximal run from 8,699,077 to 8,699,179 with preceding 8,699,069, the known height is 5, above U=3 and below the core maximum 18. The prescribed 8,699,219 is the next prime, so the local meeting really is zero. These are checks on unedited prime panels, not a probability estimate for large cores.
 
 The [older marked interval flux register](https://github.com/eliottcassidy2000/math/blob/75cde8fb2a9c1b1b8d533ee638e2c3e0b7396caa/research/sparse_interval_flux_mod_four_readout.md) and the [fixed-layout versus named test distinction](https://github.com/eliottcassidy2000/abstract-structures/blob/main/concepts/guarded-computation/README.md) both point to retaining the last actual change point. Here its tail toll gives an exact arithmetic exclusion window. The next missing prime input is a bound on how often the reflected candidate is the actual consecutive prime for the growing guarded panels. Even such a local bound would still need a transfer back to the wall.
+
+## Replay
+
+Run this with Node. The generic and maximal-run controls are independent scans of the same sieve.
+
+```js
+const cap=2e7,S=new Uint8Array(cap+20001),P=[];
+for(let i=2;i<S.length;i++)if(!S[i]){
+  if(i>3&&i<=cap)P.push(i);
+  for(let j=i*i;j<S.length;j+=i)S[j]=1;
+}
+const box=()=>({cases:0,qual:0,novel:0,composite:0,primeNotNext:0,zero:0});
+const maximal=box(),generic=box();
+function run(i,j,H){
+  H.cases++;
+  let x=(P[i]-P[i-1])/2,y=(P[j]-P[j-1])/2;
+  let v=P.slice(i+1,j).map((z,k)=>(z-P[i+k])/2);
+  const M=Math.max(...v),A=[];
+  while(v.length){
+    x=Math.abs(x-v[0]); y=Math.abs(y-v.at(-1)); A.push(v.at(-1));
+    v=v.slice(1).map((z,k)=>Math.abs(z-v[k]));
+  }
+  let U=0,T=0;
+  for(let k=A.length-1;k>=0;k--){ U=Math.max(U,A[k]-T); T+=A[k]; }
+  if(x<=U)return;
+  H.qual++; if(x<=M)H.novel++;
+  const candidate=P[j-1]+2*(x+T);
+  if(candidate>=S.length || ((candidate===P[j])!==(x===y)))throw Error("completion");
+  H[S[candidate]?"composite":candidate===P[j]?"zero":"primeNotNext"]++;
+}
+for(let i=0;i<P.length;){
+  let j=i+1; while(j<P.length&&P[j]%6===P[i]%6)j++;
+  if(i>0&&j<P.length&&j-i>=6)run(i,j,maximal);
+  i=j;
+}
+for(let i=1;i<=100000;i++)for(const n of [6,9,16])run(i,i+n,generic);
+console.log(maximal,generic);
+```
