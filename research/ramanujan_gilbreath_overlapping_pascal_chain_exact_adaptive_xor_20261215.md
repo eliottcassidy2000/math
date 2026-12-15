@@ -1,0 +1,13 @@
+# A whole overlapping Pascal chain has a sharp adaptive XOR price
+
+The [disjoint block rule](https://github.com/eliottcassidy2000/math/commit/1a2c012492db24161b2c3ce342279ca69f6b0731) and [sharp bias composition](https://github.com/eliottcassidy2000/each-problem/commit/6c8bae4ddbe0ca1bfe3d3a29611b2af8c69a4359) allow independent blocks to share a final read. Here one arbitrary-length *connected* block is solvable: s monomials of length B+1 whose starts are 0,B,…,(s−1)B, so neighboring intervals share just their endpoint. Assume B>=2; the data are free high bits shifted by known literals.
+
+The exact fault-free adaptive XOR price is **(B−1)s+2** when B>=3, or when B=2 and s is not divisible by 3. For the Pascal ceiling model take B=2^a>=2, s=2^m>=1, final depth h=sB, and last odd row t=B. Then h−t=(s−1)B has all the needed submasks, so the formula always applies. The [fixed-period calculation](https://github.com/eliottcassidy2000/math/commit/d772d7be5a7994481d996a44b35b721dd5689855) needs all sB+1 seed bits: there are no two consecutive interval starts. With B=2,s=8, the prices are 17 fixed and 10 adaptive for a connected cubic chain.
+
+**Upper bound.** Let a_0,…,a_s be the junction bits, including the ends, and give each edge i its B−1 private bits. Read all junctions and B−2 private bits per edge. The result is now an affine function of the remaining private bits; one XOR suffices. Total s+1+(B−2)s+1=(B−1)s+2.
+
+**Lower bound from the joint bias.** Conditional on the junctions, average over the independent private blocks. If m(a) counts adjacent pairs a_i=a_(i+1)=1, the signed bias is the average of (1−2^(2−B))^m(a). For B>=3, clear denominators with 2^((B−1)s+1). Only the all-ones junction word, with m=s, contributes an odd summand; every other term has at least one factor 2. Thus the probability of a 1 output has reduced denominator 2^((B−1)s+2), a lower bound on decision-tree depth by the affine-leaf denominator argument.
+
+For B=2 the conditional signed bias is zero unless no pair of adjacent junctions are both one. The number of such length-(s+1) words is the Fibonacci number F_(s+3), and the bias is F_(s+3)/2^(s+1). It has odd numerator iff 3 does not divide s, yielding the same depth lower bound. When 3 divides s this proof is not sharp and no optimum is claimed.
+
+The recurrence makes a literal bridge to the [archived weighted path/Zeckendorf interpretation](https://github.com/eliottcassidy2000/math/blob/5466c209e2ae298bd31deab02b4abd5325ca26dc/05-knowledge/results/zeckendorf_tournament.out): the no-adjacency count controls the dyadic denominator and thus the query lower bound. This is a supplied capped parity model, not an assertion that a specific consecutive-prime window realizes its entire high-bit cube.
