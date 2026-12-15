@@ -1,0 +1,21 @@
+# An arbitrary shared-prime center: the odd defect is an invariant quotient
+
+Let p be odd, k≥2 and B any finite abelian p-group. Put J=(C_p⋊C_(2^k))×B, where the complement acts on C_p by inversion. Let P=C_p×B and σ(x,z)=(−x,z). With M,L,R the scalar, rational-valued, and rational-representation orders, the p-primary formula is
+```
+(M_J/L_J)_p ≅ ((M_P/L_P)^σ)^k ⊕ (M_B/L_B).
+```
+There is no other scalar defect. The full defect additionally has exactly the binary Schur bits of the original C_p⋊C_(2^k), independently of the size or rank of B. This extends the [shared C_p calculation](https://github.com/eliottcassidy2000/math/blob/055a4d80494bf42715f679a3e4bd0615f7ffa2bc/research/scalar-metacyclic-central-same-prime-defect.md). The invariants are essential: simply replacing the kernel by the abelian P puts back marks that conjugation identified.
+
+## Odd integral splitting
+
+Let H=P×<b²> be the abelian subgroup of index two. Its rational marks inside J are exactly the σ-orbits of the rational H marks. Outside, conjugation by the first C_p erases that coordinate, and rational powering identifies precisely the cyclic-subgroup marks of B (the odd powers of b form one complement address). At p the inside and outside marks never interact: all p-power updates retain the complement layer. For a map commuting with σ, passing to σ-orbits preserves incoming depth: an incoming path in the quotient ending at an orbit can have its endpoint moved by σ to either representative. Thus the p-adic scalar order is (M_P^σ)^k ⊕ M_B.
+
+The corresponding p-adic rational-valued character lattice is (L_P^σ)^k ⊕ L_B. For the inside part use half of induction from H: restriction is the identity on invariant characters after dividing by two, which is a unit at p, and the induced character is zero outside. The tensor identification across k complement layers is unimodular at p, since the cyclic 2-power table has 2-power determinant. To fill the outside part independently, inflate a rational-valued B-character and multiply by (1−sgn)/2, which vanishes inside and equals one outside. Conversely restriction to H and to B×<b> confirms that no larger character lattice appears in these two slots, again using the invertible 2-power cyclic table over Z_p. Finally invariants commute with taking the quotient over Z_p because averaging by (1+σ)/2 is an integral projector. This proves the displayed formula.
+
+## Why there is no extra 2-adic scalar or Schur cost
+
+Over Z₂ the odd character tables of P and B are unimodular. Inside H the scalar order therefore equals the invariant rational-valued lattice locally. Subtract orbit sums induced from H to eliminate every inside coefficient with nontrivial first C_p character. In a rational Galois orbit fixed by σ, pair each complex linear character with its conjugate under σ and induce one per pair; in a pair of Galois orbits interchanged by σ induce one entire orbit. These two operations restrict to the requisite invariant inside row with coefficient one in either case. The residual inside values depend only on the B and complement marks. Together with the outside values they are a scalar tuple for the subgroup B×<b>: its inside-to-outside 2-chains are also the chains in J on the trivial first C_p coordinates. The abelian B×<b> order saturates locally at 2 (odd B table a unit, cyclic 2-chain saturated), and inflation supplies that tuple. At primes other than p and 2 the group order is a unit, so there is no defect there.
+
+For a nonlinear complex character with a nontrivial central B-character, its character field contains a primitive p-th root: the value on a suitable central element is twice a primitive p-power root. This directly splits the quadratic inversion algebra, regardless of the depth of the central character. With trivial B-character exactly the [original complement Schur conditions](https://github.com/eliottcassidy2000/math/blob/ed2aad71466e31b9c7cc421dd2121a771c797615/research/scalar-metacyclic-inversion-power-two-complement-schur-spectrum.md) remain. Linear orbits have no Schur loss, so the additional 2-primary quotient is unchanged. The decomposition by odd and binary defects uses primary decomposition, not an assumed integral splitting of a noncoprime tensor product.
+
+This is a scalar representation comparison, not a projective endpoint lift.
