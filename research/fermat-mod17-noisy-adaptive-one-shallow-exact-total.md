@@ -1,0 +1,23 @@
+# One shallow read suffices at the sharp adaptive total for the mod-17 fiber
+
+The [mod-17 antipodal-transition example](https://github.com/eliottcassidy2000/math/blob/ccf3de6fa18dfee09db55f251481472bf1631f29/research/fermat-equal-present-two-lag-sharp-antipodal-transition.md) gave the exact minimum of 2f+1 adaptive seventh-digit reports with up to f wrong reports, using 2f+1 fifth-digit preliminaries. In fact **one fifth-digit preliminary is enough**. The exact total is **2f+2**, with exactly **2f+1 deep reports**, simultaneously optimal. For one wrong reply this is four total, not six: one shallow and three deep. The known exact present volume is not included as a report.
+
+## The query table actually available
+
+There are four antipodal pairs among the eight square-residue branches, and a fifth-digit q=4 reading identifies the pair. Three seventh-digit clocks at q=4,16,64 each merge exactly one different antipodal pair; each is injective on all other inputs and does not merge across pairs. For q=4 and 64, the quadratic coefficient already separates the pairs at digit five. For q=16, q²−1=255 has 17-adic valuation one, so the quadratic separates pairs at digit six, before the linear–cubic tie can enter. The within-pair collision classes are as computed in the cited note. Other permissible q at precision at most seven cannot give an injective first read: within-pair equality depends only on q mod 17, and every clock residue has a blind pair. When needed one can take different later offsets in the same q residue modulo 17⁷ to reproduce a chosen clock at its precision. This is not a claim about earliest possible clock time or about shared hardware errors.
+
+## Switching protocol
+
+1. Make a single shallow report and call its named pair P. If a malformed value names no pair, choose P arbitrarily.
+2. Choose two deep clocks whose different blind pairs are both different from P. Start on either clock.
+3. Make 2f+1 deep reports. Switch clocks **only** on reading the current clock's blind-pair symbol. Output the unique branch consistent with at most f wrong reports.
+
+For uniqueness compare two candidate branches. If they lie in different pairs, their correct outputs differ on every deep report, so the sum of their lie counts is at least 2f+1. If they lie in P, or in a pair split by both selected clocks, the same argument works.
+
+It remains to consider two branches in an outside pair R merged by one clock. The preliminary is wrong for both. Call that clock blind and the other clock open. Among the N=2f+1 deep reports, let b be the number using the blind clock, c the number of blind-clock reports not giving the blind symbol, and h the number of open-clock reports giving the open clock's own blind symbol. The blind-clock visits form at most h+1 runs because only such an open-clock symbol can switch back to blind. Every blind-clock run contains only nonblind symbols except possibly its final return. Hence b≤c+h+1. At open positions the two predicted replies differ, costing at least one lie in total; at the h special open positions the reported symbol belongs to a different pair and costs two instead of one. At the c exceptional blind positions both candidates also pay. Thus the **deep** sum of lies is at least N−b+h+2c≥N−1. Adding the two preliminary lies gives at least N+1>2f. This also handles other malformed replies, treated as wrong for all inputs and not as switch symbols.
+
+## Matching lower bounds
+
+Any first allowed report at the stated precision has some blind pair. Answer it honestly for both branches of that pair, then split the next at most 2f disagreements between the two histories, answering agreements honestly. This defeats any scheme with at most 2f+1 total reports. Separately, hold any fixed antipodal pair open in the same way: shallow reports never distinguish it, so at most 2f deep reports can never suffice regardless of shallow budget. This proves both optima. It is the finite report model, not a recovery of true inversion and not a claim on arithmetic parents outside this fixed present fiber.
+
+The proof uses only a coarse pair report and three deep reports with distinct single blind pairs. It is a [marked sheet-bit](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/face-xor-and-petersen-pentagon-books.md) repair where a false preliminary must spend its own error budget. The exact anchor and class assumptions distinguish it from the [single-prime unnormalized volume](https://github.com/eliottcassidy2000/math/blob/e16028758003b2be88732ad6b51935bb0cdd0272/research/berggren-fermat-single-prime-adaptive-volume-exact-error-budget.md).
