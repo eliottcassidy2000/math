@@ -7,7 +7,7 @@ Put u=p(1−α), d=(1−p)α, h=1−u−d, and r=d/u. Start a lazy walk W at 0 w
 * The unanchored count has compound-Poisson marks G=Σ_(j≥0) 1{W_j≤0}. Marks are independent across clusters.
 * The old predecessor-1 anchor count has marks H=1+Σ_(j≥1) 1{O_j=1 and W_j≤0}, where W increments are I_j−O_j with independent I_j~Bernoulli(p) and O_j~Bernoulli(α).
 
-In particular survival tends to exp(−μθ), not exp(−μp). At p=1/2, α=1/4, θ=1/6: a clump has mean six deficient windows and mean three old anchors. These are not geometrically distributed sizes in general. For G, P(G=1)=u−d and P(G=2)=(h+d)(u−d). To have exactly two visits one can hold at 0 initially, or first escape above 0 and return once; a first jump to −1 necessarily entails another visit at 0 before final escape. These two probabilities are not those of a geometric law when d>0.
+In particular survival tends to exp(−μθ), not exp(−μp). At p=1/2, α=1/4, θ=1/6: a clump has mean six deficient windows and mean three old anchors. The unanchored sizes are not geometric. Indeed, P(G=1)=u−d and P(G=2)=(h+d)(u−d). To have exactly two visits one can hold at 0 initially, or first escape above 0 and return once; a first jump to −1 necessarily entails another visit at 0 before final escape. These two probabilities are not those of a geometric law when d>0.
 
 ## Local limit and an exponential joint bound
 
