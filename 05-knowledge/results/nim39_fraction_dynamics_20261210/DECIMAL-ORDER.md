@@ -12,7 +12,7 @@ Let $q$ be one of the 16 units modulo 40. Read $X,Y,Z$ by the three characters i
 $$
  N_n(q)=2^{n-2}\left(
  \sum_{0\le j\le n,\ j\equiv r\bmod4}\binom nj
- +[r=0](-1)^b+[r\equiv n\bmod4](-1)^{b+Y}\right).
+ +\mathbf1_{r=0}(-1)^b+\mathbf1_{r\equiv n\bmod4}(-1)^{b+Y}\right).
 $$
 For each nonconstant vector of low bits $x$, the conditions on the high bits are two independent equations $\sum y_i=Y$ and $\sum x_i y_i=b$. For $x$ identically zero the second left side vanishes. For $x$ identically one it equals the first. The two correction terms replace the generic counts by the exact counts at those vectors. For each $r$ the maximum occurs at $Y=b=0$.
 

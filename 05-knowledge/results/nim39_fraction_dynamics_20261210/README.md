@@ -2,6 +2,8 @@
 
 The [research synthesis](SYNTHESIS.md) follows the maps from prime cycles and the five simplex ranks through Petersen, the rank-39 board, Snaky and the prime deadline.
 
+The [last-digit tests](DECIMAL-TESTS.md) distinguish one missing letter, the signed sheet, a histogram and an ordered word. The [labels 1, 3, 19, 37](DECIMAL-SHEETS.md) connect the Collatz divisor calculation to the [triangular reading and its pole chain](DECIMAL-POLES.md). The [binary merge theorem](DECIMAL-MERGES.md) gives the exact extra memory for Petersen and all five Platonic graphs. A [consecutive-prime exchange](GILBREATH-DECIMAL-PRODUCT.md) shows why even an invertible last digit can miss a change from height 2 to 42.
+
 The [Gilbreath proof routes](GILBREATH-PROOF-ROUTES.md) connect the first bad wall cell to a chain of positive intervals. Every sufficiently late failure would require at least 2,048 minority sites and 2,731 parity switches on the selected chain. The [merger bounds](GILBREATH-PROOF-ROUTES.md#which-losses-transfer-when-ancestors-merge) show when several runs force a loss on one winner and when they require many distinct top gaps.
 
 The [all-payment bound](GILBREATH-EXIT-PACKING.md) gives $O_k(\log^k(T+2))$ separated runs from one source through $k$ payments. The [prime application](GILBREATH-LIVE-SWITCHES.md) forces logarithmic loss on actual winners under explicit depth and location conditions. The [wheel construction](GILBREATH-WHEEL-LIFT.md) shows why even a growing list of divisibility tests can leave cheap winners.
