@@ -1,0 +1,11 @@
+# Exact robust fixed banks at fixed determinant
+
+Use the [rank-two primitive-row probe](https://github.com/eliottcassidy2000/math/blob/cd13a94a8468d933ee0d62301e1e9381fba21f17/research/absolute_shtuka_rank_two_defect_probe_fixed_determinant_sharp_budget_20261215.md). Fix the trusted determinant valuation T, ambient cutoff k, residue size q and maximal possible prefix depth D=min(T,2k−T). A row returns the baseline a plus a common prefix length capped at d=T−2a. Let δ=2f+u+1 for f incorrect replies and u erasures. Repeated probes are allowed.
+
+For D≥2, the exact cost is (q+1)q^(D−2) times qδ/2 for even δ, and times q(δ+1)/2−1 for odd δ. At fixed maximum depth D, siblings at each parent have distance exactly the sum of their child counts. Every pair of child counts must sum to at least δ. The least cost at each parent follows by sorting the counts: if the smallest is below δ/2, all other counts must be at least δ minus that smallest; otherwise all counts are at least ceil(δ/2). The minimum is attained by balanced counts, with one child permitted to be smaller by one when δ is odd.
+
+This same bank works for the **full fixed-T family**, not just the maximal-depth stratum. Within the deepest stratum, different parents are distinguished by every probe in either parent, and each parent contains at least δ probes. At any common depth d<D, distinct directions are distinguished by all probes in either of their depth-d subtrees, and each subtree contains a depth-(D−1) parent. At d=0 there is just one lattice. For different depths, baselines differ since a=(T−d)/2. Take any root outside the two target roots, ignoring the direction if its depth is zero. Such a root exists since q+1≥3. Its probes see distinct baselines, and its subtree contains at least δ probes. Thus the mandatory deepest sibling comparisons suffice for all other comparisons too.
+
+For D=1 the depth and baseline are fixed, and the same pair-sum calculation runs once over q+1 root children. For D=0 the lattice is already known and no replies are needed. In particular binary D=4 needs exactly 12 reads without faults and exactly 36 to tolerate one wrong reply.
+
+This concerns reply errors and one trusted determinant mark. It does not model a wrong determinant, misregistered directions, or a source-provided independent determinant read.
