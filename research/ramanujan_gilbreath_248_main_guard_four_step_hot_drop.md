@@ -4,6 +4,8 @@ The [three-step hot-drop result](https://github.com/eliottcassidy2000/math/blob/
 
 Only two tested cells can breach cap four in this enlarged main model: offsets +32 and +34 at depth 235. On the re-sieved actual strip, simultaneously lowering +16 and +17 to (2,4) with all other heights unchanged is already a counterexample to a zero-mark certificate. Conversely pinning either mark excludes every bad completion, even if all the other hot heights and cold switches move together. This is a derivative of the finite raw-prime fixture with a widened supplied envelope, not a proof that later prime rows satisfy an analogous envelope.
 
+For fixed heights (x,y) at +16,+17, the **uniform** early guard is safe for every remaining completion except at (2,4) and (2,0). In particular it is safe at (6,0); replacing the two named checks by the unweighted adjacent sum would merge (6,0) with (2,4), both of sum 6. A single weighted adjacent read x+2y instead distinguishes all six pairs, with the uniform-failure cases giving 2 or 10. This is a decoder for the exact two-mark safety guarantee, not a claim that all completions on the two bad fibers fail.
+
 ## Exact shared-input propagation
 
 The earliest input ending offset needed by the main guard is at least −63; use −64…+66. The later two plateaus cannot influence the earlier guard because parents only decrease the ending rank or leave it unchanged. The multivalued diagram pairs the same input choice across every meeting of two parent cones. Its terminal values are exact heights. The failure predicate is the OR of the Boolean height-above-four tests on the guard band. Extract inclusion-minimal failure supports by appending a label to each non-reference branch and dropping supersets at each union. This is exact because fixing a reference mark intersects all minimal supports if and only if it intersects every failing assignment.
@@ -35,10 +37,20 @@ const mm=new Map, LOC=x=>raw.flatMap((_,i)=>x>>BigInt(i)&1n?[i+lo]:[]);
 function min(a){if(a<=H)return a?[0n]:[];if(mm.has(a))return mm.get(a);const {i,F}=N[a],z=1n<<BigInt(i);let all=F.flatMap((id,j)=>min(id).map(x=>j?x|z:x)),M=[];
  for(let x of all){if(M.some(y=>(x&y)===y))continue;M=M.filter(y=>(x&y)!==x);M.push(x);}mm.set(a,M);return M;
 }
-return {nodes:N.length,trace,min:min(bad).map(LOC)};
+function restrict(a,x,y,cache){
+ if(a<=H)return !!a;
+ const v=cache.get(a);if(v!==undefined)return v;
+ const {i,F}=N[a];
+ const out=i+lo===16?restrict(F[alph[i].indexOf(x)],x,y,cache):
+           i+lo===17?restrict(F[alph[i].indexOf(y)],x,y,cache):
+           F.some(z=>restrict(z,x,y,cache));
+ cache.set(a,out);return out;
+}
+return {nodes:N.length,trace,min:min(bad).map(LOC),
+ table:alph[16-lo].flatMap(x=>alph[17-lo].map(y=>[x,y,restrict(bad,x,y,new Map)]))};
 }
 const check=run();
-if(JSON.stringify(check)!=='{"nodes":3185673,"trace":[[32,63],[34,63]],"min":[[16,17]]}')throw Error(JSON.stringify(check));
+if(JSON.stringify(check)!=='{"nodes":3185673,"trace":[[32,63],[34,63]],"min":[[16,17]],"table":[[6,8,false],[6,4,false],[6,0,false],[2,8,false],[2,4,true],[2,0,true]]}')throw Error(JSON.stringify(check));
 ~~~
 
 The remaining mathematical gap is to derive a sufficiently wide magnitude envelope from prime arithmetic or to replace it with a local invariant preserved by the real prime rows. This result says what can be *assumed less*, not which supplies are already justified.
