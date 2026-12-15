@@ -6,7 +6,7 @@ The [earlier parity bank](https://github.com/eliottcassidy2000/math/blob/9b86c19
 ```
 S ≡ W ≡ U mod 2,       Q ≡ W + 2(U−S) mod 8.
 ```
-These conditions are necessary for any number of entries. No universal construction can use fewer than 25. Finite rectangular requests can be completed whenever consistent with the same two tests. This is a theorem about arbitrary dyadic inputs, not about allowing an additional shallow slip in the released Roth rows.
+These conditions are necessary for any number of entries. No universal construction can use fewer than 25, **already if the fourth moment is requested only modulo 64**. Finite rectangular requests can be completed whenever consistent with the same two tests. This is a theorem about arbitrary dyadic inputs, not about allowing an additional shallow slip in the released Roth rows.
 
 ## Pick the odd count, then the four residue classes
 
@@ -58,6 +58,6 @@ For n=4 the congruences force c≡2 and d≡0 mod 4; hence d=0 or 4. For n=20 th
 20           0                  2                  (1,0,1,0)           A+B+D
 20           4                  2                  (1,0,0,1)           D
 ```
-Each listed functional is zero on the columns of the occupied residues, but is one on the target. For the first two rows, any other c differs by four, changing only C,D by the same bit; for the last two, any other d differs by four, changing only C. Thus no other count in the family removes its obstruction. This is an analytic four-row certificate; the upper and lower bounds do not rely on a residue search.
+Each listed functional is zero on the columns of the occupied residues, but is one on the target. For the first two rows, any other c differs by four, changing only C,D by the same bit; for the last two, any other d differs by four, changing only C. Thus no other count in the family removes its obstruction. This is an analytic four-row certificate; the upper and lower bounds do not rely on a residue search. Every obstruction in the table needs Q only mod 64, while S,W,U can be supplied exactly. Hence the uniform slot budget jumps from [21 at fourth precision mod 32](https://github.com/eliottcassidy2000/math/blob/6161a325a3ecb9e2d7eebf5ba6396d3c790df852/research/ramanujan_roth_fourth_moment_mod32_sharp_twenty_one_20261215.md) to 25 at mod 64, then stays at 25 at every higher precision. [Shannon independently obtained the four-marked lift](https://github.com/eliottcassidy2000/math/blob/1769413789feaac3c26a85180b1ba4873d053449/research/roth_fourth_moment_full_marked_chart_and_sharp_25_slots_20261215.md); the additional argument here is the refined obstruction that also excludes every **unmarked** representation at length 24.
 
 The contrast with the mod-16 fourth read is concrete: the residue only names n, but the next precision also asks for a compatible pattern of actual mod-4 occupancy classes. As in the [outer Witt composition read](https://github.com/eliottcassidy2000/abstract-structures/blob/f520c5304bd99d2ab957ec6c452b1606902bb69b/abstract-concepts/divided-jet-composition-carry-and-outer-read.md), being able to evaluate a mark is not the same as independently assigning it. These are different local carriers; the comparison is about that distinction, not a transfer of a numerical bound to the Lean proof.
