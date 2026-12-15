@@ -31,3 +31,55 @@ For q=2 the other clean sheet and the mixed neighboring sheet are forced into th
 Read all U first entries and their sum. If the sum checks, the first entries are correct and three direct reads of the resulting sign functional withstand the lie. If the sum fails, the lie has been spent, its additive value is determined and at most U+1 affinely independent first-entry vectors remain. Two field reads can label and identify them when U+1≤q², after which one more read evaluates the sign. The worst total is U+4. For U=1, δ=0 the isotropic-neighbor argument fails exactly as it should: the known optimum is four. For U+1>q² this proof leaves a gap to the known upper bound.
 
 The binary exact minimax was independently checked at U=3 (six queries fail for both δ). The analytic argument concerns the complete linear menu, not the source of a physical residue observation.
+
+## Independent binary replay
+
+The first query may be fixed to one polar coordinate (and, if δ=1, separately tried as the radical query). Indeed an affine symplectic change of variables preserving the Boolean sign up to a constant acts transitively on nonzero polar covectors. With an active radical, compensating the linear change of the quadratic form by a change of the radical coordinate makes all queries involving that radical equivalent as well. For two remaining queries, when there are unspent candidates of only one sign, the first query must separate them from every spent opposite-sign candidate. The final query then tests linear separability on that branch, remembering the unspent candidates that would now have spent their lie.
+
+```js
+function minArf(u,z,R,limit=15000) {
+  const D=2*u+z,n=1<<D,all=(1n<<BigInt(n))-1n,ys=Array(n).fill(0n);let pos=0n,count=0,dt=Date.now();
+  const B=Array.from({length:n},(_,i)=>1n<<BigInt(i));
+  function odd(i){let t=0;while(i){i&=i-1;t^=1;}return t;}
+  for(let i=0;i<n;i++){
+    let f=z?(i>>(D-1)&1):0;for(let j=0;j<u;j++)f^=(i>>(2*j)&1)&(i>>(2*j+1)&1);
+    if(f)pos|=B[i];
+    for(let j=1;j<n;j++)if(odd(i&j))ys[j]|=B[i];
+  }
+  const neg=all^pos, M=Array.from({length:R+1},()=>new Map());
+  const sep=(A,C)=>ys.some(P=>((A&P)===A&&!(C&P))||((C&P)===C&&!(A&P)));
+  function step(U,S,r,j){
+    const P=ys[j],Q=all^P;
+    return go(U&Q,(S&Q)|(U&P),r-1)&&go(U&P,(S&P)|(U&Q),r-1);
+  }
+  function go(U,S,r){
+    const C=U|S, A=C&neg, C1=C&pos;
+    if(!A||!C1)return true;
+    if(!r)return false;
+    if(r===1)return !U&&sep(A,C1);
+    if(r===2&&U){
+      const un=U&neg, up=U&pos;
+      if(un&&up)return false;
+      const good=un?neg:pos, A0=S&good, C0=S&~good;
+      for(let j=1;j<n;j++){
+         const P=ys[j], Q=all^P;
+         if((U&P)===U&&!(C0&P)&&sep(U|(A0&Q),C0))return true;
+         if((U&Q)===U&&!(C0&Q)&&sep(U|(A0&P),C0))return true;
+      }
+      return false;
+    }
+    const key=U*(1n<<BigInt(n))|S;
+    if(M[r].has(key))return M[r].get(key);
+    if((++count&255)===0&&Date.now()-dt>limit)throw Error("timeout");
+    for(let i=1;i<n;i++)if(step(U,S,r,i)){M[r].set(key,true);return true;}
+    M[r].set(key,false);return false;
+  }
+  try {
+    const yes=step(all,0n,R,1)||(z&&step(all,0n,R,1<<(D-1)));
+    return {u,z,R,yes:!!yes,count,ms:Date.now()-dt};
+  }catch(e){return {u,z,R,error:String(e),count,ms:Date.now()-dt};}
+}
+for(const [u,z,R] of [[2,0,5],[2,1,5],[3,0,6],[3,1,6]]){
+ const r=minArf(u,z,R); if(r.error||r.yes)throw Error(JSON.stringify(r)); console.log(r);
+}
+```
