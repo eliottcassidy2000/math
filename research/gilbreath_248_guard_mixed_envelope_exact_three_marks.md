@@ -105,3 +105,26 @@ if(!same(alone.repair,[[11,52]])||freeTriple.repair.length||
    !same(with11.bad,[[66,31,8]])||!same(with11.repair,expected))
   throw Error("conditional repair");
 ```
+
+## Noisy verification of the actual passing report
+
+For this paragraph a binary query is a fixed XOR of named flags of the form “the height at this site is different from the recorded height”. The goal is to reject any failing completion while accepting the actual row, not to classify every other passing case. The analogous two-mechanism result in the smaller envelope appeared in [the widened-guard noise calculation](https://github.com/eliottcassidy2000/math/blob/7371de9423b1c922e780a6c672f119a61ccab0ea/research/nemenyi_gilbreath_248_widened_guard_noisy_xor_vs_raw_counts.md).
+
+The three disjoint edits in the witness table can be superposed: for every one of the eight selected subsets the failing cells are exactly the union from its selected edits. Thus the seven nonzero binary combinations are all failing, not just the three individually. On this restriction, a fixed flag-XOR bank is a binary linear code in the three edit indicators. For e wrong replies and s known erasures it needs distance D=2e+s+1. Exactly
+```
+D + ceil(D/2) + ceil(D/4)
+```
+queries are needed if repeats are allowed. In particular the clean, one-erasure and one-wrong-answer prices are 3, 4 and 6.
+
+For the lower bound take a minimum-weight word of weight d≥D, puncture its d positions, and quotient by that word. Every remaining nonzero pair of opposite translates has one weight at most d/2 on the punctured positions; hence the residual dimension-two code has minimum distance at least ceil(d/2). Its three nonzero words have total weight at most twice its length, so that length is at least ceil(3 ceil(d/2)/2). For the upper bound encode any three flags from a minimum mark certificate. Their joint zero word certifies passage. Use full binary simplex banks of seven queries (distance four), then use the residue-distance bank with coefficient masks {1,2,4}, {1,2,4,7}, or {1,2,3,4,5,6} for residual distance 1, 2, or 3 respectively. This claim is not about raw contiguous sums or adaptive noisy queries.
+
+For an explicit check of the witness cube, append:
+```js
+const B=[{98:0},{16:2,17:4},{40:4,41:2,42:0}];
+for(let m=0;m<8;m++){
+  const q=Object.assign({},...B.filter((_,i)=>(m>>i)&1));
+  const got=concrete(q).map(x=>x.join()).sort();
+  const want=failures.flatMap((L,i)=>(m>>i)&1?L:[]).map(x=>x.join()).sort();
+  if(JSON.stringify(got)!==JSON.stringify(want))throw Error("edit cube");
+}
+```
