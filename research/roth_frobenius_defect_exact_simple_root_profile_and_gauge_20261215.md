@@ -41,6 +41,14 @@ Every cross-term cancels in Σ Ã_j D^j L. The new lower multipliers have values
 
 This is not a statement that every coefficient of the two-coordinate defect can be set independently, and leaves the prime-dependent constant of the carry unchanged as a separate problem.
 
+## At a nonroot there is a different, exact first-defect test
+
+Fix a rational unit slope a with f(a)≠0, and write R_j=D^j L. The first hidden scalar of Fourier's chart, after dividing by the common f-power, is −Σ (∂ₜA_j)(a) R_j(a). For an arbitrary polynomial syzygy C with Σ C_j R_j=0, its change is
+```
+−Σ C′_j(a) R_j(a) = Σ C_j(a) R′_j(a).
+```
+The vector (R_j(a)) is nonzero by the repair identity. Values of polynomial syzygies at a span its whole perpendicular space: choose a live pivot index i and use the polynomial syzygies N_i e_j−N_j e_i for j≠i. So the hidden scalar at this **fixed nonroot** can be prescribed while keeping the visible identity if and only if (R′_j(a)) is not proportional to (R_j(a)). Equivalently, at least one two-by-two Wronskian is nonzero there. To keep an already prescribed root profile, multiply the chosen syzygy by q; q(a)≠0, so the same criterion remains necessary and sufficient (with a larger degree allowance). This is an algebraic independence criterion, not a blanket source-height or unchanged-cap claim for arbitrary chosen values.
+
 ## Denominators and outer charge
 
 The recipe may be kept over Q with one fixed, already-unit denominator. At nonzero roots,
