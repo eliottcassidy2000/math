@@ -30,3 +30,18 @@ const result={adaptiveFour:go(4,full,0),adaptiveFive:go(5,full,0),fixedOneErasur
 if(String(Object.values(result))!=="false,true,4,6")throw Error(JSON.stringify(result));
 
 console.log(JSON.stringify(result));
+
+function budget(f){
+ const raw=[0,1,2,3,1,2,1,2],groups={};
+ for(let m=0;m<16;m++){const z=f(raw[m&7]);groups[z]=(groups[z]||0)|(1<<m);}
+ const parts=Object.values(groups), seen=new Map(), first=new Map();
+ function run(n,a,b){
+  if(parts.some(p=>!((a|b)&~p)))return true;if(!n)return false;
+  const key=[n,a,b].join();if(seen.has(key))return seen.get(key);
+  const q=Q.find(o=>[...o.out,0].every(p=>run(n-1,a&p,(a&(full^p))|(b&p))));
+  seen.set(key,!!q);if(q)first.set(key,[q.i,q.j]);return !!q;
+ }
+ if(run(5,full,0)||!run(6,full,0))throw Error("budget");
+ return first.get([6,full,0].join());
+}
+console.log(JSON.stringify({jointCap:{depth:6,first:budget(x=>Math.min(2,x))},jointHeight:{depth:6,first:budget(x=>x)}}));
