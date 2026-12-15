@@ -1,0 +1,18 @@
+# Exact fixed-XOR read rank for a cap-three apex
+
+Following the [nonlinear apex formula](https://github.com/eliottcassidy2000/math/commit/d87fd1464ce47a8967babd0feb47b5ca6b5ea1e9), fix the seed parity, all high bits otherwise free, and let t>=2 be the last odd row. Put d=t+1. After a fixed affine shift of each high bit, the apex high bit is the XOR of the interval monomials of length d starting at submasks of h−t. The following gives the exact minimum number of fixed binary linear probes of the high bits for this one apex (rather than for the whole arm relation).
+
+Split the sorted start set into maximal consecutive runs. Mark the variables constrained by the following rules for a candidate translation v:
+- For a one-start run, every shift coordinate in its interval must be zero.
+- For a run with exactly two starts a,a+1, shifts on the common interior [a+1,a+d−1] must be zero; the two outside shift coordinates v_a and v_(a+d) must agree.
+- For a run with at least three starts, shifts on the entire union of its intervals must be zero.
+
+Take all these rules together, including when intervals from distinct runs overlap. This is **exactly** the space P of translational periods of the apex function. Thus the minimum number of fixed linear probes is n−dim P on n seed slots, equivalently the number of active variables minus the number of connected components of endpoint equalities on active sites that contain no forced-zero variable. A linear probe bank must have kernel inside P; conversely a basis of the linear quotient by P suffices. The free inactive coordinates contribute nothing to the count.
+
+**Necessity.** The homogeneous degree-(d−1) part of f(z+v)+f(z) arises by deleting just one variable from an interval monomial, with coefficient the corresponding v entry. Deleting an interior variable uniquely identifies its interval, so that entry is forced zero. The only coincident monomials left are contiguous intervals of length d−1 obtained from consecutive length-d intervals, relating the two outside entries. At either end of the start run where there is no such neighboring interval, the corresponding boundary equation is a forced zero. For a run of length at least three, all sites except its two extreme sites are already interiors (d>=3); the equation for either extreme relates it to one of these interiors. For a singleton all entries are forced, and for a double run only the outside equality survives. No degree-(d−1) term can come from translating lower-degree monomials.
+
+**Sufficiency.** Each singleton or longer run is termwise unchanged. The double-run contribution factors as its common interior product times (z_a+z_(a+d)), unchanged by the paired shift. Hence all the rules give periods, with no lower-degree hidden obstruction.
+
+The Lucas starts themselves form runs of length 2^s, where s is the number of trailing ones of h−t, so only the double runs can save bits on active variables. In particular an odd apex (h=t) requires all h+1 independent fixed XOR probes, even though it outputs a single bit. With h=t+1 exactly one bit can be saved: read the endpoint XOR and the common interior. The [actual prime cubic carry window](https://github.com/eliottcassidy2000/each-problem/commit/10c19103a52fc1a2eb2c03948e3303d4e967a0bc) supplies the different, already masked example of an AND of three literals with all eight assignments admissible; it needs three independent XOR probes on those free high bits. These are exact query counts for specified models, not a bound on prime gap convergence.
+
+All 14,344 translations in widths 3 through 10 and last odd depths t>=2 were checked against their full Boolean response tables.
