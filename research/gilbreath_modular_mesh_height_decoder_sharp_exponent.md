@@ -4,7 +4,7 @@ A [reusable prime menu](https://github.com/eliottcassidy2000/each-problem/blob/4
 
 ## Finite claim
 
-Fix an integer amplitude a in [−B,B], a prime band [Q,2Q] with P primes, a bin width at most T, and additive circular reading noise at most η. A reading gives the bin containing the noisy residue a mod q. The q-circle can be partitioned into ceil(q/T) such intervals. Allow f false readings and e erased readings, from R distinct known moduli. Put M=ceil(T+2η)≥1 and s=R−2f−e≥1. Suppose B>M, and put
+Fix an integer amplitude a in [−B,B], a prime band [Q,2Q] with P primes, a bin width at most T, and additive circular reading noise at most η. A reading gives the bin containing the noisy residue a mod q. The q-circle can be partitioned into ceil(q/T) such intervals. Allow f false readings and e erased readings, from R≤P distinct known moduli. Put M=ceil(T+2η)≥1 and s=R−2f−e≥1. Suppose B>M, and put
 ```
 b=min(P, floor((4M+1) log(2B+3M)/log Q)).
 ```
