@@ -64,3 +64,14 @@ const N=345744867380n,Bstar=172872095063n, num=Bstar*BigInt(phi)-N*BigInt(A.leng
 delta=Number(num)/Number(N*BigInt(phi)),energy=Number(top[63])/phi**2;
 console.log({bat, order:ranks.slice(1).map(x=>Number(x)/Number(centered)),delta,rms:delta/Math.sqrt(energy),amp:delta/energy,energy});
 ```
+
+## The separate mod-15 test is not erased by this calculation
+
+The [proper-wheel route comparison](https://github.com/eliottcassidy2000/each-problem/blob/60635dc1cc0d83d373f6138214d41e949bec7d5a/gilbreath/three-loss-proper-wheel-route-cuts-and-full-conductor-blindness.md) requires B≥167110019035/N, where now B marks normalized residues {4,7,8} mod 15. The 2×2 uniform cell counts for (1_A,1_B) in order 00,01,10,11 are exactly (28808,17281,28792,17279). Thus their covariance is 19/(8·92160), small but positive. The minimum-RMS histogram satisfying only the mod-15 condition is uniform within B and its complement. It increases A's mass by about 0.00001191, short of the necessary 0.00009668. So even at that optimally smooth mod-15 tilt A retains a separate requirement.
+
+More explicitly, put a=P(A), b=P(B), v_A=a(1−a), v_B=b(1−b), and c=Cov(1_A,1_B) in the uniform measure. Put d_A,d_B for the two required excess fractions above uniform. Solving the two-by-two Gram system gives
+```
+λ_A = (v_B d_A − c d_B)/(v_A v_B−c²),
+λ_B = (v_A d_B − c d_A)/(v_A v_B−c²).
+```
+Both are positive here (about 0.00033906 and 0.46222218); the minimum-RMS density perturbation is λ_A(1_A−a)+λ_B(1_B−b), which is positive after adding the uniform density 1. Its norm is exactly √(λ_A d_A+λ_B d_B), about 0.22377243, because any other admissible perturbation has at least its inner product against this candidate. This larger joint requirement is about two route cuts, unlike the very small full-conductor-only perturbation above. Neither quadratic program is a distribution theorem for primes.
