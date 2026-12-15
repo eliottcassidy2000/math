@@ -12,6 +12,12 @@ For U=V_i∩V_j of dimension d and W=V_i+V_j, the count of shared signatures in 
 
 If d≥1, use instead a fixed nonzero v∈U. Every shared label comes with its translate by v in the same physical row, and the two edges use the v-paired columns. The same column pair cannot appear in two physical rows of one forest. There are eight column pairs, so the pair of blocks shares at most 16 signatures. This does not bound a transverse (d=0) pair.
 
+### Transverse refinement: every pair shares exactly 16 or 23 in a valid nine-bit bank
+
+When d=0, physical column subsets on distinct rows in one bin are translates of a fixed subset by the row representatives' V_i components. Two different translates of the same subset by a nonzero vector in `F₂⁴` intersect in even cardinality: translation by that vector exchanges the points of the intersection in pairs. If the translation is zero the subsets coincide. Thus when the common neighbor count b≥2, the forest condition forces the actual column subsets of distinct rows to be disjoint. If a=1 or b=1 the bin has at most nine shared signatures anyway. Therefore every bin satisfies ab≤16, and likewise the other bin satisfies (9−a)(9−b)≤16.
+
+Checking the two integer inequalities for 0≤a,b≤9, the only sums ab+(9−a)(9−b) at least 16 are 16, 23, and 28. Up to exchanging blocks and bins, the >16 splits are (1,7)/(8,2), giving 23, and (2,7)/(7,2), giving 28. The latter exceeds the 24 forest edges of each whole block. So a pair that beats 16 is transverse, has the forced 23 split, and uses 23 of the 24 forest edges in each block. This argument keeps physical column subsets; it does not use the withdrawn ordinary rectangle claim.
+
 ## Three parallel blocks are impossible even with a nonparallel fourth
 
 If two parallel blocks share any row coset they share all sixteen signatures on it. They may share only one such row, as two full rows contain a tree rectangle. The mandatory pair count is therefore exactly sixteen. For three parallel blocks any two have one shared row and each block has room for just one shared row, so all three share the same coset and every other coset is private among those three. Their union then occupies (1+3·8)·16=400 signatures. Only 112 remain, but the fourth needs 120 completely private data signatures. This proves **at most two affine-column blocks can be parallel** in a nine-bit solution.
