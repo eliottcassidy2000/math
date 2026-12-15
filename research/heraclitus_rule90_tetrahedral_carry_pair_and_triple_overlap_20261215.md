@@ -70,3 +70,11 @@ function run(){
 }
 console.log(run());
 ```
+
+## The overlap lives on six signed directions
+
+An equivalent bivariate generating rule removes the running carry by keeping two signed differences explicitly. For each bit, subtract the first impulse index bit from the other two. The equal-bit patterns 000 and 111 give the origin with total weight 3. The other six patterns yield (1,0),(0,1),(1,1) and their negatives, each with weight 1. Thus the all-shifts triple-overlap generating polynomial is
+```text
+product_(i=0)^(m−1) [3 + z^(2^i) + w^(2^i) + (zw)^(2^i) + z^(−2^i) + w^(−2^i) + (zw)^(−2^i)].
+```
+The coefficient at (d,e) is the triple-overlap count. This is a weighted hexagonal step set dilated along dyadic scales; it is equivalent to the four-state carry computation when only one coefficient is wanted. It gives total triple moment 9^m (alternatively sum over t of 8^popcount(t)). Projecting one coordinate is **not** the unweighted pair overlap: setting w=1 gives local factor 5+2(z+z⁻¹), because at each row the projected pair is weighted by the row size of the third copy. The term at the origin retains an internal distinction that the average step polynomial erases: the all-absent cell permits both time bits while the all-present cell permits only one.
