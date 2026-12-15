@@ -1,0 +1,20 @@
+# Actual strict prime runs can carry growing sparse signed comparisons
+
+The [strict modular-run construction](https://github.com/eliottcassidy2000/math/blob/da75a92a0ec383e76e99b81b0c37a08a60ed92a6/research/gilbreath_growing_strict_modular_runs_actual_consecutive_primes_20261215.md) fixes the support size and margin. Its endpoint exclusion also works with both growing. Let L=log X, ell=log L, and fix q≥2, a reduced class mod 2q, and 0<theta<eta<1. Suppose s=s(X) tends to infinity but s=o(ell), and set M=sqrt(ell/s). There are X^(1−o(1)) distinct starts near X with a block of at least c M consecutive primes in that class, of total span at most L^eta. Through depth c' M the folded half-gaps are positive multiples of q. In each such row, the evaluations of distinct signed sums using at most s distinct cells differ by more than L^theta, including the empty sum. Constants c,c'>0 may depend on the fixed parameters but not on s.
+
+**Explicit support charge.** Take k candidate offset primes and D fold levels. A difference of two signed sums has at most 2s surviving cells with coefficients in {−2,−1,1,2}. Their union contains at most J=2s(D+2) ordered prime sites. After the last site is fixed as the prospective new mark, a union of length j can be chosen in at most k^(j−1) ways. In the compressed union each surviving root's same-row source interval is consecutive and has its length fixed by the chosen row. Its start has at most j positions. Thus the number of tests involving the new site is bounded by
+```
+ (D+1) J · k^(J−1) · (1+4J)^(2s).
+```
+The formula overcounts by allowing repeated starts and padded choices, harmless for the upper bound. A genuine test always retains its unique rightmost root after cancellations. The new site enters only that root, so at most 2^D pieces of nonzero slope occur; the slope has magnitude at least one. At most O((T+1)2^D) integer offsets fail any one test of width T. This is the same one-site argument as the fixed-support theorem, now with the template bill displayed rather than hidden in a constant depending on s.
+
+To keep the admissibility argument, choose the successive offset primes above k, always skipping the finitely many forbidden choices. If F is an upper bound on their number per step, the last offset prime has index at most k+k(F+1) in the ordinary prime list. The elementary upper bound on the nth prime implies
+```
+ log r_k ≤ log(T+1)+ D log 2 + J log k
+           + O(s log(J+1)+log(D+2)+log(ell+2))
+```
+in the chosen regime. Put T=L^theta, k=⌊exp(gamma M)⌋, D=⌊c' M⌋. Then J log k≤2gamma c' ell+o(ell). Also s log(J+1)=o(ell) need not follow just from s=o(ell) if one uses this crude template bound at all scales. The theorem as stated uses a sharper elementary count of compressed starts when s is large: record a subset of at most 2s of the j starts and its four choices of coefficients; its number is at most exp(O(s log(2+D))) because j≤2s(D+2). Here s log(2+D)=O((ell/M²)log(2+M))=o(ell). Consequently log r_k≤(theta+2gamma c'+o(1))ell. Choose gamma,c' small so theta+2gamma c'<eta; also choose c' less than the absolute survivor constant times gamma. The span is then below both L^eta and L k^(−2).
+
+Apply the same uniform consecutive-survivor version of [Maynard's Theorem 3.1](https://compositio.nl/Content/prize2018_maynard.pdf) as in the linked strict-run proof, with the same fixed coefficient 2q. There are ≫log k survivors and the original separation test holds on *every* subset, including the chosen one. The lower count loses exp(O(k ell+k^5)) and a factor k from identifying starts; both are X^o(1) here. Divisibility by q descends through every absolute difference. This is an exceptional short-window result, not typical-start density or the wall at prime 2.
+
+A direct packing check explains a limit on such an output: in a row of length H, the binom(H,s) distinct all-positive s-term sums alone must fit in a range s times the prime span. Thus H and s cannot both grow with too large a required mesh; the growing support cannot simply be obtained by increasing the number of labels without paying for it.
