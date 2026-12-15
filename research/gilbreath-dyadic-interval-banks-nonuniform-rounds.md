@@ -23,3 +23,11 @@ For optimality, at most 2k different signatures are possible from a batch of k i
 General usable variant: with L a dyadic panel whose half is divisible by four, choose a first half-panel partition of k blocks, all multiples of four, with maximal size 4 ceil(L/(8k)). The same half-window bank and final lemma cost at most k+2 ceil(L/(8k)), provided k≤L/8 so every block can be positive. This is not an all-round optimality claim. In particular the one-batch parity obstruction applies only when the final reads are confined to the current block, and an arbitrary first panel need not give contiguous suspects.
 
 **Replay:** generate alternating parity exchanges for k blocks, then add the terminal windows above. All L≤512 were checked for distinct signatures and legal query lengths. For the 512 panel, the first stage gives 22 cells of sizes 20 or 24 and a largest repair cost of 12. This prices verification of an observed mismatch, not its occurrence in the actual primes or the heights in their integer triangle.
+
+## Exact two-batch formula for all dyadic panel sizes
+
+For L=2^m≥2 suspects the optimum in **at most two repair batches is ceil(√L)**. At L=1 it is zero. The product lower bound above applies to every L. For L=2 use one cell; for L=4 split twice into halves at unit cost per round.
+
+For L≥8 let T=ceil(√L). Choose positive integers k₁,k₂ summing to T as close as possible subject to k₂ even. If T is odd, use its even balanced part second. If T is even and T/2 even, split equally. If T/2 is odd, use T/2±1, which costs just one unit of product. In this last case L/4 is even and (T/2)² is odd, so the balanced product was already at least L/4+1. In all cases 4k₁k₂≥L. Also k₁≤L/8, directly at L=8,16, and from k₁≤(T+2)/2≤L/8 for L≥32.
+
+Split a half-pane into k₁ positive blocks of length divisible by four, each of length at most 2k₂. This is possible because there are L/8 four-slot units to distribute and capacity k₁k₂/2≥L/8. The half-width interval bank identifies a block after k₁ queries, and the one-batch lemma costs at most k₂ inside it. Therefore non-dyadic intermediate widths attain the transcript lower bound for every dyadic starting pane at two batches. This makes no claim about the optimum for three or more intermediate batches.
