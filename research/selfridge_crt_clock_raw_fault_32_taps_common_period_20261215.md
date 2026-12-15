@@ -55,3 +55,15 @@ for(let b=0;b<4;b++){
 }
 console.log(weights);
 ```
+
+## Nonparallel affine columns: a four-cycle gate at the overlap budget
+
+This sharpens the [pairwise-period argument](https://github.com/eliottcassidy2000/math/blob/bcc898d4b2b417821935bf88aba001b4e454f93a/research/selfridge_raw_fault_nine_bits_pairwise_period_barrier_20261215.md) **in the affine-column case**. Let V_i be the four-dimensional direction of block i. The overlap of two blocks is the number of common labels in their two 144-cell syndrome sets. All these labels must occur on unread trees in both blocks, so the overlap is at most 24.
+
+If V_i∩V_j=0, their sum has codimension one in F₂⁹. Split the nine row cosets of the first block into counts a and 9−a across its two hyperplanes, and those of the second into b and 9−b. Two row cosets intersect in one point iff their hyperplane matches. Thus their exact overlap is ab+(9−a)(9−b). To be ≤24, their majority hyperplanes must be opposite, each with at least seven row cosets; the allowed overlaps are 0,9,16,18,23. In particular three pairwise-disjoint direction spaces inside one common eight-space are impossible: their three binary majorities cannot all be opposite relative to that same hyperplane.
+
+**Either some overlap exceeds 16, or the graph of trivial direction intersections is a four-cycle.** In the latter case every pair has overlap exactly 16 and the opposite row-counts on each trivial pair are (8,1) versus (1,8). Proof: the 96 forest incidences have at most 32 labels available after the 480 unique data labels. Counting label multiplicities across blocks gives at least 96 pairwise overlaps, with equality exactly when each forest label occurs three times. If all six overlaps are ≤16, equality holds, and in each block each occupied forest cell contributes *twice* to the other-block overlap counts.
+
+For a pair with nonzero common direction, its overlap has even size in each individual physical row (translation by a common period is a fixed-point-free involution). It also occupies at most one cell in a given physical column of its block: two rows would translate to a second common column, creating an unread rectangle. When such a pair reaches 16, it occupies exactly one cell in every column. For a trivial-intersection pair of overlap 16, the hyperplane formula gives eight majority rows contributing one cell each and one minority row contributing eight cells. Thus its row parity is odd in all but that one row.
+
+At a block with one trivial-intersection neighbor, row parity would be odd on eight rows. With three such neighbors, row parity would be odd at a row outside their three exceptional rows. Both contradict the twice-per-cell count. A block with no trivial neighbors instead counts three incidences per physical column, also odd. Every block has exactly two trivial neighbors, giving a four-cycle on the four blocks; its two exceptional minority rows at each block must be the **same** row. This covers the low-overlap regime only, not general nine-bit impossibility.
