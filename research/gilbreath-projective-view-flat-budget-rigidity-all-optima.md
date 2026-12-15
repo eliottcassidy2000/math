@@ -1,0 +1,17 @@
+# At a projective-flat budget, every optimal view bank is a flat
+
+Use k coefficient phases over F_q, h≥1 missing shared rows, and allow λ−1 lost view reports. As in the [multiple-blocking formulation](https://github.com/eliottcassidy2000/math/blob/5fb7806d6c27fd6a2e042706cb1c4030732df948/research/gilbreath-projective-view-robust-erasure-exact-flat-budgets.md), every codimension-h subspace must have at least λ reports, counting multiplicity. Write [a]_q=(q^a−1)/(q−1). If λ=[j]_q and k≥h+j, the optimal number is [h+j]_q. The stronger claim here is that **every optimal multiset is the set of all points of an (h+j)-dimensional subspace**, once each. The number of labeled optimal banks (ignoring query order) is consequently the Gaussian binomial {k choose h+j}_q.
+
+## Equality after quotienting an empty space
+
+Let V=F_q^k. Choose an empty linear subspace U of dimension k−h−j. If its dimension is positive, such a space exists by the clean blocking-number bound: meeting them all would require at least [h+j+1]_q directions. Otherwise take U=0. All directions project into a quotient Q=V/U of linear dimension h+j. Averaging over j-subspaces of Q gives precisely [j]_q reports per subspace, so each such intersection is exact. The point–j-subspace incidence matrix has independent columns over the reals: its Gram matrix has one common diagonal entry and one common off-diagonal entry, strictly smaller since j<dim Q. Hence all projected weights must equal one, just as in the all-points bank of Q. Each quotient point has exactly one lifted point.
+
+Choose a splitting V=U⊕Q. Write the lift as a homogeneous function f:Q→U, so the point above [x] has representative (f(x),x) and f(ax)=af(x). It remains to show additivity.
+
+## A second-moment rigidity test
+
+In a projective space of linear dimension j+2 suppose a set A of size [j+1]_q meets each hyperplane in at least [j]_q points. It must itself be a hyperplane. To see this, put z_H=|A∩H|−[j]_q. The first two moments of |A∩H| over all hyperplanes depend only on |A|: a point and a distinct point pair each lie in a fixed number of hyperplanes. Compare with A equal to one hyperplane. In that example z is q^j once and zero elsewhere, so in every case Σz=q^j and Σz²=q^(2j). Since z≥0, exactly one z is positive; its hyperplane contains all of A.
+
+For any (j+1)-dimensional subspace Q' of Q and any nonzero linear functional ℓ on U, project the lifts over Q' onto F_q⊕Q' by applying ℓ to the U-coordinate. They remain distinct and form a set A of size [j+1]_q. Every hyperplane here lifts back to a codimension-h subspace of V inside U⊕Q', so it meets A in at least [j]_q points. The test just proved says A is a hyperplane. Its projection onto Q' is bijective on points, so it is the graph of a linear functional on Q'. Thus ℓ∘f is linear on Q'. Every pair of quotient vectors lies in some such Q' (j≥1, h≥1). Varying ℓ proves that f is linear, giving the claimed flat. When U=0 the quotient argument already proves the result.
+
+Example: at four binary phases with one missing row and two lost reports, the optimum is seven views, and all 15 optimal banks are precisely the planes of PG(3,2). This fits the [distinct line-kernel obstruction](https://github.com/eliottcassidy2000/math/blob/53b38aa95a61638a0075e0e0cdad82ebd481cca7/research/gilbreath-line-kernel-distinct-bank-maximal-arc-rigidity.md), but does not classify intermediate loss counts or which directions actual prime collars can supply.
