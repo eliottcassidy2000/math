@@ -41,3 +41,7 @@ Indeed N=X+196884/X−21493760/X²+O(X^−3), which can be inverted near infinit
 log(N−100)+log(N+100)−2log N = log(1−10000/N²).
 ```
 Consequently adding 196884/10000 times that centered read to log N cancels the entire N^−2 term, leaving the explicit next correction +21493760/N³; divide by sqrt(D) to convert to π. This is a comparison of exact signed corrections, not evidence for a common arithmetic origin with the tournament or an explanation of modular prime residues.
+
+## Finite checks
+
+Direct enumeration of all 240 two-faces gave exactly the 24 rainbow faces above, with no adjacent free pair. Separately, build H directly by testing every ordered Hamilton path, then apply the discrete Walsh transform on the full tournament cube. This matched every coefficient on n=2,3,4,5 (1,098 coefficient comparisons); the respective nonzero support sizes were 1,4,13,91. These checks are independent of the even-component counting argument.
