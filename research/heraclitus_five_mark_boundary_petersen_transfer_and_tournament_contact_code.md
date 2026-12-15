@@ -26,6 +26,10 @@ Minimum number of contacts: nine without symmetry; nine for a C₃-invariant ban
 
 There are sixteen C₃-fixed tournaments and none is regular: a fixed vertex has either zero or three outgoing arcs to the rotating triple, plus zero or one to the other fixed vertex. There are four C₅-fixed tournaments, all regular by vertex transitivity. Their two independent signs choose orientations of the two step classes. Thus an ordinary score read cannot replace the named contacts, just as quotient rank does not recover the integral return mark.
 
+## Weighted interface version
+
+Give each contact a nonnegative price constant along its orbit, and require an invariant bank that reconstructs up to converse. For C₃ let a,b,c be the per-edge prices of F—A, A—B, A—C and d,e those of the two B—C orbits. The exact minimum is `3(a+min(b+c, b+min(d,e), c+min(d,e)))`: take the mandatory leaf orbit and the cheapest spanning tree on the remaining three quotient vertices. Such a quotient tree lifts connected because every sheet can reach F; conversely a disconnected quotient cannot lift connected. For C₅ the bridge is mandatory and one of the two loop orbits suffices, giving `5(bridge price + min(loop prices))`; the nonzero loop shifts generate the full five-cycle of sheets. The prices are arbitrary graph interface costs, not perimeter measurements. This is the limited discrete transfer of keeping labelled contacts while minimizing their total cost, as opposed to importing the square draft's metric argument.
+
 ## Replay
 
 This checks the quotient sizes, exact index of pushforward by gcd of all two-by-two minors, and invariant tournament counts by enumerating all 1,024 tournaments.
