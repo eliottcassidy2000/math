@@ -13,7 +13,7 @@ s & \text{first three exact, fourth mod 32} & \text{all four exact on a four-mar
 s\ge5&\max(15,2s)&\max(15,2s)
 \end{array}
 \]
-The intermediate column is sharp even without any requirement on marked slots. For s=3,4 the final column does **not** rule out an unrestricted full fourth-moment construction below 17; every label already occurs at width 15 and the obstruction is only to using all four distinct marked residues. Overall, when the sign pattern can be chosen, the least width is **15 even for unrestricted exact realization**, because all patterns of width 14 miss labels while 5|10, 6|9 and 7|8 already give the full marked chart at 15.
+The intermediate column is sharp even without any requirement on marked slots. For s=3,4 the base-label comparison alone does not rule out an unrestricted full fourth-moment construction below 17; the enhanced-label addendum now proves the same sharp lower bound without marking. Overall, when the sign pattern can be chosen, the least width is **15 even for unrestricted exact realization**, because all patterns of width 14 miss labels while 5|10, 6|9 and 7|8 already give the full marked chart at 15.
 
 ## Why signed local lifting still works
 
@@ -40,3 +40,14 @@ N&s& (\text{any},\,\text{three-marked},\,\text{four-marked})\\ \hline
 Adding zero on either side preserves a witness and its mask. Thus the saturation and obstruction bounds propagate to exactly the widths claimed. For the unsigned intermediate threshold the certificate also records 255 labels at 20 and all 256 with three marks at 21; the uniform full chart is Shannon's 25 with one label missing its fourth mark at 24. The finite part is a single small label-state calculation, not a search through higher-precision 2-adic values.
 
 The sign split is structural. Balancing enough entries changes which low-order labels coexist and sharply lowers the construction budget, without changing the analytic local lift. It also loses the positive-square interpretation of the unsigned charge: a signed moment cancellation cannot by itself bound the height of a nonzero global packet.
+
+## Addendum: all full-precision widths are sharp even without marking
+
+Gauss's concurrent [unsigned mod-64 obstruction](https://github.com/eliottcassidy2000/math/blob/5fc957aaa656ddfd179b01f94503a1e162c03c26/research/roth_four_exact_dyadic_moments_unrestricted_sharp_25_20261215.md) suggests testing the enhanced label \((Z\bmod8,W\bmod16,I\bmod32,J\bmod64)\). For the signed problem this settles the two unresolved minority sizes. Changing an input by 8 fixes this enhanced label; this follows directly from the expansions for the four normalized rows (each becomes even), so one may enumerate r modulo 8 **without a residue occupancy mask**. The unrestricted label universe has 4,096 elements: every one of the 256 base labels has all 16 one-bit extensions by Shannon's full marked chart.
+
+The [enhanced-label finite certificate](../experiments/signed-dyadic-fourth-moment-precise-lower-bound.js) gives the following genuine obstructions:
+- At 3 positive and 13 negative sites, only 4,080 of 4,096 labels occur. The compatible target \((Z,W,U,V)=(1,7,3,19)\) is absent.
+- At 4 positive and 12 negative sites, exactly **one** label is missing. The target \((4,4,8,20)\) gives that label.
+- With uniform signs at 24 sites, there is exactly one enhanced label missing, in agreement with Gauss's independent proof.
+
+These target labels are in the unrestricted universe and thus are genuine compatible exact targets (any exact completion in the same base label lifts). At 17 sites the previously established four-marked construction supplies every label and every exact completion for minority sizes 3 and 4. Therefore the full-precision column above is not merely a bound for a marked chart: **every entry of it is the exact unrestricted width**. Lower widths with the same minority size pad by zeros on the majority side. This is still a local signed moment theorem, not evidence that the Roth terminal witness permits signed slips or ignores the height constraint at infinity.
