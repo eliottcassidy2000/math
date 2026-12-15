@@ -1,0 +1,11 @@
+# The global binary screen is a Pascal syndrome, not a wider ribbon
+
+Compare [the sharp persistent-strip memory horizon](https://github.com/eliottcassidy2000/abstract-structures/blob/14943350d7e53958d7a16716bb70ee05300063f7/abstract-concepts/gilbreath-persistent-strip-sharp-memory-horizon.md). Its counterexample has binary heights. Although a fixed-width projection can lose a parity relation there, all supplied binary screens in a finite cone can be glued exactly without increasing local width.
+
+Assume the seed heights are constrained to {0,H} with one known H>0, and normalize by H. Every descendant is then binary, and absolute differences are XOR. A nonempty screen at a cell either fixes that bit or leaves it free. It is safe to use any exclusions on the seed or descendants from other methods; a screen allowing no surviving binary values makes the system inconsistent.
+
+Let x_i denote seed bits. For a fixed bit b at column i and depth t, insert the equation sum_{j⊆t} x_(i+j)=b over F₂, with j⊆t denoting the usual submask relation. Pascal induction proves that every such row is exactly the corresponding cone cell. Hence the solution set of all rows is exactly the allowed seed set: solving yields either a genuine compatible seed or a short inconsistent linear combination of marked equations with zero left side and right side one. A proposed unknown target bit is rejected iff adding that target row gives such a syndrome. If the system is consistent, the target is forced exactly when its row lies in the span of the constraint rows; the combining coefficients give a positive certificate, and otherwise both target values occur.
+
+For the strip example with two fixed zero seed endpoints, XOR all first-difference bits. The interior seed bits cancel and the two fixed endpoints give zero. That global equation rejects the false odd first row regardless of the local width. The certificate uses a named relation across the strip, not the number of local possibilities.
+
+Dense elimination is polynomial in the supplied row and number of marks; the Pascal rows need not be generated outside marked cells. This addresses arbitrary binary-zone masks, not stabilization of prime half-gaps or the wall. It can be applied after a **certified** binary ceiling on a source hull; a low average, observed parity, or isolated cooled patch is not that ceiling.
