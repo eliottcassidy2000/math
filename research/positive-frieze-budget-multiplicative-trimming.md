@@ -10,7 +10,7 @@ The exact sum-budget problem is [randomized NP-hard even with the factorization 
 
 Let m be the length of the supplied prime list, with multiplicity. For 0<ε≤1 use k=ceil(2m/ε), r=1+1/k. Start with the one-entry list {1}. For each factor p, merge the list with its p-multiple, deleting entries x with x²>N. Sweep in increasing order, keeping a candidate x only if x>r times the last retained entry. Comparisons are integer comparisons kx>(k+1)y. A retained value always divides N, and its complement is computed exactly.
 
-After i factors, each achievable d≤√N has a retained representative x≤d with d/x≤r^i. For a product using the new factor, multiply the previous representative by p; for a product not using it, leave it as is. In either case the candidate stays on the permitted side of √N, and the sweep loses at most a further factor of r. To guarantee distinct nontrivial output legs, replace the final largest representative by its maximum with the least prime factor p_min. For composite N, p_min≤√N.
+After i factors, each achievable d≤√N has a retained representative x≤d with d/x≤r^i. For a product using the new factor, multiply the previous representative by p; for a product not using it, leave it as is. In either case the candidate stays on the permitted side of √N, and the sweep loses at most a further factor of r. To guarantee nontrivial output legs (which may be equal), replace the final largest representative by its maximum with the least prime factor p_min. For composite N, p_min≤√N.
 
 Adjacent retained entries differ by a ratio greater than r, so a list contains O(k log N) entries; there are m merges on O(log N)-bit names, with integer comparison factors of O(log k) bits. On output write a=d*/x∈[1,r^m]. Since x≤d*≤√N,
 
