@@ -1,4 +1,4 @@
-# One independent zero frequency makes the critical clock unbiased
+# One independent zero frequency removes ties on the critical clock
 
 Assume the two RH hypotheses in the [critical-center oscillation theorem](https://github.com/eliottcassidy2000/math/blob/043003445c2ee4a5d93df3728920320f2e82010b/research/gilbreath-wheel-critical-center-grh-oscillations.md). Write its uniformly convergent cosine series as F(u)=Σ c_γ cos(γu), taking only the frequencies with nonzero **combined** coefficient. Suppose just one of those frequencies γ₀ does not lie in the rational linear span of the other retained frequencies. Then the exact smooth critical target has a well-defined feasibility density on the u=log log X clock. It equals one half under the additional even-relation condition below. Together these conditions are weaker than assuming linear independence of all zero ordinates.
 
