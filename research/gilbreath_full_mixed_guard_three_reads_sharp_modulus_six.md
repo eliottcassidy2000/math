@@ -63,7 +63,18 @@ function classify(P){
  const F=new Set();for(const s of S.values())for(const t of T.values())F.add(t.map((x,i)=>(x-s[i]+Q[i])%Q[i]).join());
  return {S:S.size,T:T.size,F:F.size};
 }
-const P=pool(6), winning=[];
+const P=[], winning=[];
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+for(let q=2;q<=6;q++)for(const a of rows(q).slice(1)){
+ const enc=a=>a[0]+q*a[1]+q*q*a[2];
+ if(Array.from({length:q-1},(_,j)=>j+1).some(u=>gcd(u,q)===1&&enc(a.map(v=>u*v%q))<enc(a)))continue;
+ let z=0n;uniq.forEach((x,i)=>{if(!test(a,x,q))z|=1n<<BigInt(i);});
+ P.push({a,q,z});
+}
+for(const w of W){
+ const [c,d,e]=w,A=(c+2*d+2*e)%6,B=(3*c+d+e)%5;
+ if(((A===3&&B===1)||(A===4&&B===4))!==bad.some(v=>v.join()===w.join()))throw Error("upper bank");
+}
 for(const a of P)for(const b of P)if(a.q<=b.q&&(a.z|b.z)===all){
  const h=classify([a,b]);if(h.F!==a.q*b.q)throw Error("outer shift");winning.push([a.q,b.q]);
 }
