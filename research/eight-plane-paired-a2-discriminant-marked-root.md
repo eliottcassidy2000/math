@@ -1,0 +1,19 @@
+# A marked root explains the paired A2 contacts
+
+At each of the [nine A2 parameters](https://github.com/eliottcassidy2000/math/blob/7db0335a519073dd1b5bc8ee70a46544c9e7313d/research/eight-plane-contact-lines-double-monodromy-and-a2-points.md) in the eight-plane residual pencil, the local discriminant contributed by either of the two opposite ambient nodes consists of the contact line and a second smooth branch tangent to it to order two. Local coordinates give the discriminant with multiplicities as
+
+    c²(a²−4c)=0.
+
+The actual family retains one named root across this overlap. In particular its local A2 monodromy at that node has image C2, not all of S3. The two opposite nodes have the same two branches and their local vanishing lattices are exchanged by the involution. This describes only the germs contributed by these nodes and does not rule out further singularities at other points of the surface.
+
+## The marked normal form
+
+Near the fixed ambient node trivialize the ambient pencil as the ordinary double point, using the torus chart or a local analytic choice compatible with both parameter axes. At the exceptional contact the linear part of the residual equation is a nonzero isotropic covector for the node quadratic form. Choose isotropic coordinates (U,V,W,Z) so that the ambient equation is U V−W Z and the residual equation has Z-linear part nonzero and other linear parts zero at the exceptional parameter. Solve the latter for Z=g(U,V,W;t) by the implicit function theorem. The surface is U V−Wg=0.
+
+Splitting off the nondegenerate U,V quadratic part can be done with parameters W,t. More explicitly, solve the critical equations U=W g_V, V=W g_U. Both critical coordinates are multiples of W. Substituting them into U V−Wg gives a one-variable analytic function divisible by W for *every parameter*. The first derivative at W=0 is −g(0,0,0;t), which vanishes exactly on the contact line and is a unit times its local equation (solve the original equation on the Z-axis). At the central parameter the computed A2 type means that this marked W-factor is followed by a term of exact order two after division by W. Weierstrass preparation makes it a unit times W(W²+a(t)W+c(t)).
+
+The functions (a,c) are independent coordinates. The preceding derivative gives c as a local equation for contact. Along c=0, the W² coefficient is a unit times B_i(t): in the graph Z=g(U,V,W;t) the quadratic on the tangent hyperplane has a nonsingular U,V block and its scalar Schur complement is that W² coefficient. Its determinant is a nonzero factor times the dual quadratic value B_i. Equivalently in the original conifold chart it is a nonzero factor times the bordered determinant of C_t and its cutting covector. The verified simple zero of B_i along L_i then makes da nonzero along c=0.
+
+The local Milnor root set has a globally named root W=0 and an unordered pair. Their product-of-differences discriminant is c² times the quadratic discriminant a²−4c. A small loop about a generic c=0 moves one quadratic root around the marked root without exchanging either, hence acts trivially on the A2 root lattice. A loop around a generic a²=4c exchanges the two unmarked roots, giving a Picard–Lefschetz reflection. In this standard split A2 smoothing the root-lattice action is the permutation action on the sum-zero sublattice of the three roots. The two opposite local pieces are transported together by the actual involution. None of this alone shows how these local cycles map into global cohomology or produce coniveau one.
+
+This makes the next test more specific: track the *unmarked-pair reflection*, and its image after projecting away the existing plane lattice. The named-contact loop does not provide that reflection. The distinction matches the atlas's marked-read principle: two branches with the same local A1 labels need not carry the same comparison.
