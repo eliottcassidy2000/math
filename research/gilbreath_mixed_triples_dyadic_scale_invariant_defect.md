@@ -15,3 +15,15 @@ One exact consequence for the difference of **union** budgets on the three start
     (J_k(2s)−K_k(2s)) − (J_k(s)−K_k(s)) + 3^(k−2),
 
 where J is the one/one pair overlap and K the mixed pair overlap from the [two-output note](https://github.com/eliottcassidy2000/math/blob/2a5571/research/gilbreath_mod8_two_output_carry_bank_exact_extremizers_20261215.md). Singleton terms cancel; the short gaps pair the loose masks once for flank placement and never for middle placement; the long gap reverses this comparison. Add the exact triple term. This separates an effect in the joint intersection from any conclusion based only on summing pair overlaps. It is a formal carry-bank calculation, not an assertion about where an actual prime-gap failure lands.
+
+## Closed union-cost comparison
+
+Let E_k(a)=J_k(2^a)−K_k(2^a) and Δ(k,2^a) be the flank union minus the middle union. The pair-gap term is E_k(a+1)−E_k(a). At a=0 the first-gap formulas give −(3^(k−2)+1)/2, so Δ(k,1)=(3^(k−2)−1)/2. At a=1 the pair-gap term is −2: apply the even recurrence to both J terms (only the larger power gets U_(k−2)(1)), together with the first-gap result at depth k−1. For a≥2 the pair-gap term is three times its counterpart at (k−1,a−1) plus
+```
+U_(k−2)(2^(a−1))−U_(k−2)(2^(a−2)) = −3^(a−2).
+```
+This gives the exact formula
+```
+Δ(k,2^a) = 3^(k−2)−(a+5)3^(a−2),    1≤a≤k−2.
+```
+Here at a=1 the product is 6/3=2. At the largest nonempty stride 2^(k−2), the expression is (6−k)3^(k−4) for k≥3. Thus the maximal stride ties at k=6 and the middle mark costs more there when k≥7. At any other stride the sign is governed exactly by the displayed difference.  At k=7 the six union differences are 121, 241, 236, 219, 162, −27.
