@@ -1,0 +1,3 @@
+# A sharp volume-to-count allowance in the released cut simplex
+
+[Proof and original declarations](https://github.com/eliottcassidy2000/absolute-shtuka/blob/d617b4dced09a6d186f43c6dff764ae17e542bb5/sources/heraclitus-project11-cut-simplex-sharp-growth-and-anisotropic-grid-20261215.md). The cap missed by a nonnegative translation has the volume of a difference of two ordinary simplexes. This gives the exact universal growth constant 2^d, compared with the proof's (2d)^d, and keeps the sum of actual grid spacings in the discrepancy. The single weighted coordinate supplies equality. No change to the later arithmetic or global gluing is claimed.
