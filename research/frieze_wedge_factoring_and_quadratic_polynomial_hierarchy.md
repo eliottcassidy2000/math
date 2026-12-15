@@ -33,3 +33,11 @@ Each Boolean product uses \(xy=K_2(x+2,y+2)-2x-2y-3\), a positive local product 
 ## Deobfuscation boundary
 
 The [independent Lean reading edition, PrimeSelection](https://github.com/1337isnot1337/alpoge-lean-deobfuscated/blob/main/RationalAbc/PrimeSelection.lean) distinguishes the marked data, bounds, prime avoidance and the abstract vanishing test. Our two finite examples show why preserving a local arithmetic relation is weaker than preserving the **witness domain** and its access rules: the literal versus compressed polygon and the gate values inside a particular quantifier block both matter. A reduction that preserved only an unmarked determinant or a prime-field product would not recover the selector's witness or discharge its universal input hypotheses. No identification with the missing geometric shtuka definition is implied, and this note does not assign a meaning to the ambiguous label MC3.
+
+## If MC3 denotes Max-3-Cut
+
+This interpretation is a separate conditional branch, not an identification of the archive label. For a graph with \(e\) edges use three Boolean color variables \(x_{vi}\) at each vertex. The objective
+\[
+E=\sum_{uv\in E(G)}\sum_{i=1}^3x_{ui}x_{vi}+(e+1)\sum_v\left(\sum_{i=1}^3x_{vi}-1\right)^2
+\]
+is the number of monochromatic edges on a legal coloring. On an illegal assignment it exceeds \(e\), because the first sum is nonnegative and some color penalty is at least \(e+1\). Thus a three-cut of size at least \(K\), with \(0\le K\le e\), exists iff \(E\le e-K\). Expand the squares on bits and use the same local diamonds for pair products. The factorization decision compresses a large arithmetic table with an input-dependent modulus; this cut encoding instead uses a fixed tiny product table with input-dependent **wiring**. A single existential choice of all colors is not the alternating problem above.
