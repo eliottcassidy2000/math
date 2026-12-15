@@ -1,0 +1,34 @@
+# Exact odd-adic orthogonal repair at every Jordan depth
+
+The [Petersen two-versus-nine](https://github.com/eliottcassidy2000/math/blob/31626563a33f491ffa4c383217fd98d5efa28eab/research/petersen-two-golay-marks-nine-integral-orthogonality.md) and [full-icosahedron fourteen-versus-fifteen](https://github.com/eliottcassidy2000/math/blob/c33eca0a1d6130dfb4a98f3053d1195834df87a1/research/icosahedral-integral-orthogonality-14-versus-15.md) budgets are instances of one formula. It works for every marked symmetric Gram target over an odd-prime congruence ring, including slots that first appear at any later depth. The original report rows remain fixed: for original matrix L apply the formula to S=−L^T L.
+
+## Formula
+
+Let p be odd, k≥1, R=Z/p^k, and S any symmetric n₀-by-n₀ matrix. Diagonalize it by congruence over R; retain precisely the nonzero slots p^j u with 0≤j<k, u a unit. Let n count the retained slots. Over F_p let E be the diagonal residue form on the slots of even j, and O that on the slots of odd j. Split O as H^w⊥A, where H is a hyperbolic plane and A the anisotropic part, of dimension a≤2. Let U=E⊥H^w. The smallest t for which some t-by-n₀ matrix B satisfies B^T B=S is
+```
+t = n+a + [ (-1)^a det(U) is nonsquare mod p ].
+```
+An empty determinant is 1. The same formula over Z_p uses all nonzero slots; over a finite ring the invisible slots are not counted. Diagonalization is by choosing an entry of minimum valuation; if only an off-diagonal entry exhibits that valuation, e_i+e_j gives a diagonal pivot since 2 is a unit. Every subsequent row in the original coordinates is obtained by undoing this congruence, without changing L.
+
+## Lower bound, including finite precision
+
+Assume B exists at precision k. Retain the n visible diagonal coordinates and lift B on those columns to Z_p. Its exact Gram has that diagonal target plus p^k times an integral matrix. Diagonalizing again over Z_p does not change any visible valuation or unit residue: at a diagonal pivot p^j u the error at the pivot has depth ≥k, and the correction from off-diagonal errors has depth at least 2k−j>k. Thus this exact Gram is nondegenerate, and its rational space has even and odd residue forms E,O.
+
+Over Q_p the ambient standard dot space splits into this Gram space and its orthogonal complement of dimension t−n. The second Witt residue of a unimodular ambient form is zero, so the complement must have odd residue Witt class −[A]. Its dimension is therefore at least a. For clarity, the residue rule follows by splitting hyperbolic planes in each unit residue block and lifting the splits by Hensel. The direct sum of the two remaining anisotropic blocks, one multiplied by p, is anisotropic over Q_p: the nonzero values of one have even valuation and the other odd valuation. Uniqueness of the Witt anisotropic part gives additivity and invariance of the two residue classes (the dimension of their anisotropic parts determines the splitting). This is the discrete odd-prime case of [Springer’s residue theorem](https://www.math.uni-bielefeld.de/lag/man/379.pdf).
+
+If t=n+a, the complement has no room for an even residue block or a hyperbolic odd block, so it is rationally isometric to p(−A). The rational target is isometric to U⊥pA: powers differing by a square are removed, and pH is rationally a hyperbolic plane. Thus the ambient determinant has unit square class (-1)^a det U, since the two anisotropic determinants contribute (-1)^a times a square and the total power p^(2a) is already a square. A nonsquare unit excludes equality.
+
+## Integral construction
+
+First replace each scale p^j by p^(j mod 2), planning to multiply the corresponding vector by p^floor(j/2) at the end. Within the normalized odd block lift the residue decomposition O=H^w⊥A to an integral decomposition. Unimodular forms with isometric reductions lift their isometry: adjust a lifted isometry at each digit using matrices I+p^jX, because X^TG+GX can be any prescribed symmetric correction. Diagonalize the anisotropic A over Z_p.
+
+Build inside the unimodular ambient space U⊥H^a. The even block embeds unchanged. Each scaled hyperbolic plane pH from the odd block embeds in its matching H via (v,pw) with v·w=1. Each anisotropic line p·c embeds in a separate hyperbolic plane via v+(pc/2)w. Undo the odd block decomposition, rescale individual columns, and add zero columns for all invisible slots. The ambient rank is n+a and determinant square class is the tested one. In the nonsquare case append a unit line of that square class. In either case the resulting unimodular ambient space is isometric to the standard dot space: over F_p dimension and determinant suffice, and the same digit-lifting argument takes the isometry to Z_p. Reducing proves the finite result too.
+
+## Consequences and tests
+
+* The formula recovers the ten-face Petersen result: even block of rank two with square determinant, odd block of rank four with a two-dimensional anisotropic part, and nonsquare det U at p=3 after its one hyperbolic plane. Thus n+a=8 and the ninth row is mandatory.
+* The full icosahedron has unimodular rank eight, nonsquare determinant, and the same rank-four/nonsplit residual type. Now the added hyperbolic sign changes the determinant to square at 3, but not at 5: 14 and 15. At the first digit the rank-four block is absent, giving nine at both primes.
+* An extra visible slot can cost no extra row. For p=3 and S=diag(3,−27), at depth two only the first slot is visible: one odd anisotropic line gives t=3. At depth four both odd slots are visible, but their residues pair into a hyperbolic plane, still giving t=3. In contrast the single slot 3, invisible at depth one, costs all three rows at depth two. The matching is between *odd valuation slots*, not merely entries of the same scale.
+* At finitely many distinct odd primes with independently prescribed depths and the same marked integral target, one can meet all orthogonality constraints simultaneously with exactly the maximum of the local row counts. Lower bound is reduction; for the upper bound pad each local matrix with zero rows and apply CRT coordinate by coordinate. This is an exact congruence-gluing result, not simultaneous rational self-orthogonality or a height bound. A nontrivial real dot form cannot be killed by appending real rows.
+
+Archive transfers: [dyadic conductor recursion](https://github.com/eliottcassidy2000/math/commit/b31dfa97a62524ddd5e38c3509e6fbf8170d7446) keeps the individually visible depth slots; [unequal Witt projective gluing](https://github.com/eliottcassidy2000/math/commit/96fc22f519faf67effde555cf8a16956279d0c2f) keeps the correction in the same marked frame; [the tetrahedral Kummer chart at five](https://github.com/eliottcassidy2000/math/commit/5f95a1ce88fc1bad2e25780ca81dc319d0d8544e) is a distinct example where a residue sign survives equal local ranks.
