@@ -1,0 +1,16 @@
+# The two remaining pure scale bases both survive the first three wheels
+
+For the sharp tent with integer parameter q≥2, impose that *all* labels avoid multiples of 3,5,7. The first label is a marked unit, and the sign word and translation are free. The [coprime-105 obstruction](https://github.com/eliottcassidy2000/math/blob/9b021663404007616747380e3915ac5fe364ef9e/research/gilbreath-sharp-tents-coprime-105-scale-threshold.md) and the subsequent [mod-165 obstruction](https://github.com/eliottcassidy2000/math/blob/0e11637f5c835e1a3076e8d9e3a5d3586382051f/research/gilbreath-sharp-tents-prime-power-scale-three-or-five.md) leave bases 3 or 5 as the only possible prime-power scales at large prime widths. Neither of those two candidates is eliminated by any of the first three wheels:
+
+* If the scale is a power of **3**, every marked entrance survives for every q≥2.
+* If the scale is a power of **5**, every marked entrance survives for every q≥2 **except** q=22 with normalized entrance **10 or 11 modulo 21**. In particular every marked entrance survives for every prime q.
+
+More precisely the conclusions apply whenever gcd(s,105) is 3 or 5 respectively, not just on the prime-power rays. They do not assert that larger prime wheels or the actual-prime constraint can be satisfied.
+
+## Reduction and exact finite certificate
+
+If p≤7 divides s, raw labels are an arithmetic progression of step 2m modulo p. There are 2q+4≥8 labels, so avoiding zero requires and suffices that m=0 modulo p, with the entrance a unit. For the active primes let M be their product, 35 for the first case and 21 for the second. Normalize the scale to one by multiplying labels and the translation by s⁻¹ modulo M. Thus the normalized marked entrance is u/s modulo M. CRT joins an active-wheel translation to m=0 on the inactive prime without any sign change.
+
+Use the [forward/backward entrance recurrence](https://github.com/eliottcassidy2000/math/blob/3d476c9f8efcfa9ab60bec9f31eb3adf4628fc3d/research/gilbreath-sharp-tents-all-width-entrance-obstruction.md), now modulo M with the correct unit set. For each entrance u and each translation m, retain the forward set after the two initial gap labels and the backward set from the final zero increment. The upward sequence of increments updates the first set, and its reverse uses preimages for the second set. A common center state with the *same* translation means a legal sign word. Keep the joint support signature and q mod M: this makes a recurring signature a proof of the whole future sequence, not an extrapolated scan bound.
+
+The [replay](https://github.com/eliottcassidy2000/math/blob/6c58847efe7670042cc2b7175750bc7db7170e61/research/gilbreath-sharp-tent-first-three-wheel-survival-for-scales-three-and-five.js) checks all twelve entrance units modulo 21 and all twenty-four modulo 35. For 21, every joint support cycle has period 42 and preperiod at most 54; its only absent cases, including the preperiod, are (u,q)=(10,22),(11,22). For 35 the periods are 35, the maximum preperiod is 35, and no case is absent. Thus the exceptional width parameter 22 has no bearing on prime-q base-five viability at these wheels. This is a specific target for adding wheels 11 and higher, not evidence that an admissible full prime tuple or prime occurrence is already known.
