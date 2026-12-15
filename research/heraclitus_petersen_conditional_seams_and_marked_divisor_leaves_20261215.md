@@ -4,7 +4,9 @@
 
 * For any other symbol t, **X_t = 7 + Bin(3,2/5) + Bin(4,1/2)** in distribution, with independent terms. Its Petersen part has at least three components; in particular no two distinct deletions can stay connected.
 * Each pair of the five remaining seam counts has covariance **−43/100**, conditional on X_s=5. The two independent binomials within one count do not imply independence across the seams.
-* Give the ten Petersen vertices the old [p²qr divisor labels](https://github.com/eliottcassidy2000/math/blob/main/05-knowledge/results/four_against_one_cubic_aliquot_200_20261208.md). The three nonsquarefree pieces are all leaves of the **internal** Petersen tree with probability 27/2000, and all leaves of the **full** repair with probability **1/500**. Under the latter event the fourth distinguished hub piece, carrying squarefree pqr, has degree **3+Bin(3,1/4)**.
+* Give the ten Petersen vertices the old [p²qr divisor labels](https://github.com/eliottcassidy2000/math/blob/13c0a810fc470787db7a1ed27445fbe78da095bd/05-knowledge/results/four_against_one_cubic_aliquot_200_20261208.md). The three nonsquarefree pieces are all leaves of the **internal** Petersen tree with probability 27/2000, and all leaves of the **full** repair with probability **1/500**. Under the latter event the fourth distinguished hub piece, carrying squarefree pqr, has degree **3+Bin(3,1/4)**.
+
+The team independently obtained the [joint conditional seam polynomial](https://github.com/eliottcassidy2000/math/blob/55987ddead55aff5058df26d0203ce1f302a3f11/research/paley-nine-conditional-five-seam-polynomial.md), including the covariance, and [the internal divisor seam](https://github.com/eliottcassidy2000/math/blob/7d1a0134867c99ce66898b5cc23e6b01dd46f2d8/research/petersen-divisor-nested-seams-and-gilbreath-half-wheel.md), including the 27 internal trees. The extra step here is the full repair: the exterior leaf attachments contribute the factor 4/27 and determine the pqr degree law.
 
 ## Other seam after conditioning
 
@@ -23,3 +25,5 @@ In the K5 labeling on symbols 0,P,Q,R,∞, the nonsquarefree labels occupy ∞P,
 For the three pieces to remain leaves in the full repair, each of the five outside attachments must avoid them. At ∞ there are six choices; at P,Q,R there are four each; at 0 there are three. Thus conditional on the internal leaf event the outside avoidance probability is 1·(4/6)³·(3/6)=4/27. The extra marked squarefree vertex cannot receive any of the three deleted Petersen leaves, and its core degree is three. Exactly the outside leaves indexed by P,Q,R can attach to it, each with probability 1/4 after avoidance. This gives the claimed degree law.
 
 The archive equality F=U+S says here that the three nonsquarefree proper divisors match the three prime divisors *in count*. It is not a disjoint decomposition of divisor sets: the prime divisors are already among the squarefree divisors. The transferred mark is the 3+1 partition of a named K5 star. It is not an arithmetic sampling law for p,q,r or a claim about unmarked sphere counts.
+
+Independent enumeration of the 2000 internal trees gave crossing-count frequencies 432,864,576,128 for 6,7,8,9. On the 1152 exterior attachment vectors satisfying avoidance, the pqr degree counts are 486,486,162,18 for 3,4,5,6. These exactly replay both product laws.
