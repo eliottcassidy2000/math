@@ -1,0 +1,17 @@
+# Exact ternary orientation on the named Fermat spine
+
+The [local mod-40 twist law](https://github.com/eliottcassidy2000/math/blob/8eeaae71cee5b47ecb2c1dbf6cd0d39685ba22dc/research/berggren-orientation-local-twist-classification-mod40.md) gives 3/8 split density for the −3 twist on all 3-adic parents. On the [named Fermat spine](https://github.com/eliottcassidy2000/math/blob/e0236d32d9b4a9067b0e0355857d8ee9ed4731b2/research/berggren-farey-four-port-fermat-spine-platonic-curvature.md), put t_n=2^(−2^(n−1)), n≥1, and Q(t)=3t⁴−16t³+30t²−32t+27. The −3 twist asks if 3Q(t_n) is a square in Q₃.
+
+**Result.** No odd n passes. On even indices n=2j+2 there is a distinguished j_* in Z₃, with reductions 2,5,14,14,95,581 modulo 3,9,27,81,243,729. The twist passes iff v₃(j−j_*) is odd and its leading unit is 2 mod3. This gives density **1/16** among all n, not 3/8. First pass: n=6. The shallowest passing shell is n≡6 mod18. The untwisted orientation −Q instead has density 3/16 on the spine.
+
+For n≥2, t_n=4^(−2^(n−2)). At odd n, t_n≡4 mod9. The expansion Q(1+h)=12−8h−4h³+3h⁴ gives Q(t_n)≡6 mod9. Thus 3Q has valuation 2 and unit 2, not a square. At n=1, Q(1/2)=3·89/16 gives the same nonsquare unit.
+
+At even n write f(j)=4^(−4^j). The elementary power rule v₃(4^m−1)=1+v₃(m), with (4^m−1)/(3m)≡1 mod3, follows from the binomial expansion: cubing adds one to the valuation without changing the normalized unit, and exponents prime to three multiply that unit by their residue. Negative m follow by taking reciprocals. Apply the rule twice, first to 4^j−4^k and then to f(j)/f(k):
+```
+(f(j)−f(k))/(9(j−k)) ≡ −1 mod3    for j≠k.
+```
+Thus (f(j)−7)/9 permutes the residues modulo every 3^r; this holds by injectivity and equality of the finite sizes. By continuity f maps Z₃ bijectively onto 7+9Z₃. The unique Hensel root τ of Q with τ≡1 mod3 satisfies τ≡7 mod9, and Q'≡1 there. Put f(j_*)=τ. Substituting k=j_* proves Q(f(j))/(9(j−j_*))≡−1 mod3. No nonnegative integer j equals j_* because Q is strictly positive on the real axis. Hence valuation of 3Q is 3+v₃(j−j_*), and its leading unit is the negative of the leading unit of j−j_*; for −Q, the valuation is 2+v₃(j−j_*) and the leading unit equals that of j−j_*.
+
+A valuation r with prescribed nonzero leading unit has density 3^(−r−1) in j. Sum over odd r to get 1/8 on the even phase for the twist; over even r to get 3/8 on that phase for −Q. Multiply by one half for all indices. These natural densities follow by truncation because the omitted tail is contained in one class mod 3^K. The value j_*≡5 mod9 gives j≡2 mod9 in the first passing shell. Fifteen ternary digits were checked by modular evaluation of Q(f(j)) mod 3^(r+2) while lifting j one digit at a time.
+
+The [tetrahedral sheet carry](https://github.com/eliottcassidy2000/abstract-structures/blob/48975df0bd6c8fbb12a8528ee43e0c6eaac0d28b/abstract-concepts/tetrahedral-ports-petersen-and-sheet-bit.md) is a finite comparison for keeping a return mark; the [reverse Pascal wall](https://github.com/eliottcassidy2000/abstract-structures/blob/cb665889ef48a52ff4f7cfe0b37ea9323e381e55/cards/marked-ray-escape/gilbreath-two-unit-mersenne-reverse-word.md#unconditional-exclusion-of-every-odd-two-unit-first-failure) likewise distinguishes a named support from ambient behavior. This result says nothing about whether F_n is prime, whether the marked twist has a rational point at that parameter, or whether the local roots glue across primes.
