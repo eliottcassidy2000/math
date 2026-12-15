@@ -20,10 +20,16 @@ For a cycle C_m, m≥3, the answer I_(C_m)(−1)=2cos(mπ/3) follows from the tr
 
 ## Sharp worst-case bound by feedback
 
-If deleting k vertices leaves a forest, then |I_H(−1)|≤2^k. Delete a vertex v in such a set and use the unweighted independence split
+The numerical bound on I(−1) is Engström’s; the elementary split below is from [Levit–Mandrescu](https://arxiv.org/abs/0905.3487). The marked sheet interpretation and comparison under pins use the exact Fourier read above. If deleting k vertices leaves a forest, then |I_H(−1)|≤2^k. Delete a vertex v in such a set and use the unweighted independence split
 ```
 I_H(−1)=I_(H−v)(−1)−I_(H−N[v])(−1).
 ```
 Both residual graphs have feedback vertex number at most k−1, giving the induction starting from the forest bound. Legal pinning only passes to an induced subgraph, so it cannot increase the bound. Disjoint triangles attain 2^k on an explicit guard with minimum feedback set size k, and each triangle can be replaced by any cycle whose length is divisible by three. The graph's cycle-space dimension is therefore not the only usable parameter: a high-valence vertex can simultaneously suppress many cycles when deleted.
 
 The useful bridge to the earlier [guarded Zeckendorf seam](https://github.com/eliottcassidy2000/math/blob/999bdb2143261fe24be08d259e186205524ac282/05-knowledge/results/curried_euler_zeckendorf_seam_20261209.md) is to carry a *signed* boundary evaluation instead of a single unsigned completion total. The [coordinate-cover cycle register](https://app.slack.com/archives/C0CR5PHT4LR/p1797362340841179) is a different object: it is homology of the actual rational sections, whereas G here is a restriction we choose on root placements. None of these statements assumes that prime-gap words obey an independent-set law.
+
+## Exact hereditary balance criterion, stronger than forest guards
+
+The guard has every relative completion count within one of every other count **under every legal pinning** if and only if it has no induced cycle of length divisible by three. For sufficiency, a residual free graph is induced, so apply [Chudnovsky–Scott–Seymour–Spirkl’s alternating-independent-set theorem](https://arxiv.org/abs/1810.00065) to I_H(−1). Conversely pin every vertex outside an induced 3-divisible cycle to **unchanged**; this is legal and makes the remaining free graph exactly that cycle, with imbalance two. This is the exact test on the persistent guard, not just an upper bound for its unpinned count.
+
+More generally if k vertices hit all induced cycles of length divisible by three, the maximum discrepancy after any legal pinning is at most 2^k. This is the [Cutler–Kahl–Zielonka refinement](https://arxiv.org/abs/2409.14576) applied to the free graph (or the same delete/closed-neighborhood split starting from the ternary-graph theorem). Disjoint 3-divisible cycles show sharpness already in the geometric root bank when the lengths fit within twelve.
