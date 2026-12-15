@@ -1,11 +1,13 @@
-# Periodic supports meet the composite-order decoder cut bound
+# Full-radius L1 native Newton decoding at every circular order
 
-The [prime-order L1 decoder](https://github.com/eliottcassidy2000/math/blob/477740ad6e3736421564c76badf58ab4a94a2c2c/research/project04-native-cycle-bank-optimal-l1-fault-decoder.md) needs proper-support cuts of size at least 2h−2. Aperiodic composite supports still need a separate argument; here is the uniform periodic part. Write h=2k≥4, take g>2k names, and let Δ_j=|U △ (U+j)| for a nonempty proper support U. At these offsets each Δ_j counts the corresponding cut edges. Let t≥2 be the least period of the shore indicator.
+The [prime-order L1 decoder](https://github.com/eliottcassidy2000/math/blob/477740ad6e3736421564c76badf58ab4a94a2c2c/research/project04-native-cycle-bank-optimal-l1-fault-decoder.md) works without any primality assumption for g>h≥4 and h even. The omitted composite-order input follows from [Vasilev's cycle-power edge-isoperimetric theorem, Theorem 1](https://smb.math.bas.bg/mem/index.php/memjournal/article/view/233).
 
-If t<g, every nonzero Δ_j is a multiple of 2g/t, since Δ_j on a basic period is positive and even. Hence this class of support cuts needs no primality:
+Write h=2k and let U be the smaller shore of a pair-bank cut, with m=|U|. Its boundary is minimized at a consecutive m-vertex interval, since the graph is 2k-regular and consecutive intervals maximize induced edges. For m≤floor(g/2) and k<g/2 a consecutive interval has no wrapping edges; its exact cut is
 ```
-Σ_(1≤j≤k) Δ_j ≥ 2(g/t)(k−floor(k/t)).
+|δ(U)| ≥ 2km−2Σ_(j=1)^k (m−j)_+
+       = m(2k+1−m)     (m≤k),
+         k(k+1)        (m≥k).
 ```
-The shore is nonempty and proper, so t≥2. If g/t≥3, this is at least 6 ceil(k/2), which is smaller than 4k−2 for large k when t=2. But then g/t=g/2≥k+1, and the precise first display gives the needed bound. In general if t≤k, g/t≥(2k+1)/t and also ≥2. Put c=g/t. If c=2, then t=g/2>k, contrary to t≤k. If c≥3 and t≥3, the display gives at least 6(2k/3)=4k. If t=2, c≥k+1 and 2c ceil(k/2)≥4k−2 for k≥2. If t>k, every tested offset is nonzero and c≥2 gives at least 4k directly. Thus the periodic-support case always meets 2h−2.
+For m≥2 both expressions are ≥4k−2: in the first range the concave quadratic is minimized at an endpoint, and k(k+1)−(4k−2)=(k−1)(k−2). Equality is attained by adjacent pairs, so the uniform restricted bound is sharp.
 
-This partial result isolates the genuinely aperiodic composite-order issue, not an assertion of full-radius decoding there.
+For each observed depth threshold, minimize the sum of |x_i+x_j−y_ij| over x in [0,1]^g on all unerased pairs. The [existing coarea proof](https://github.com/eliottcassidy2000/math/blob/477740ad6e3736421564c76badf58ab4a94a2c2c/research/project04-native-cycle-bank-optimal-l1-fault-decoder.md) uses the restricted bound exactly once; all other cases need only the full-support distance and regular degree, which hold at these orders by the [distinct-circulant bank theorem](https://github.com/eliottcassidy2000/math/blob/fe9ffac2444b99e98c2ded5a7d87a1dddc32bf81/research/project04-native-distinct-circulant-pair-bank.md). Thus each LP uniquely decodes at 2e+s<h, and the complete histogram profile is recovered without identifying corrupted addresses. This replaces the preliminary periodic-support argument on this path. No claim about odd-degree matched banks is needed for the conclusion.
