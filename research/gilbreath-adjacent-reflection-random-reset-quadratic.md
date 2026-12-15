@@ -22,3 +22,11 @@ The two reflections are the left and right moves of a nearest-neighbor path walk
 For the tail, the killed walk on positions 0,...,N has path weights 1/2 and a loop of weight 1/2 at N. The strictly positive vector v_j=sin((j+1)θ), θ=pi/(2N+3), has ghost boundary v_(−1)=0, v_(N+1)=v_N. Hence its Perron eigenvalue is cos θ. In the full transient chain the stages are upper triangular, with strictly increasing Perron eigenvalues as N grows. The final width-two stage, N=A−2, is reachable from the start and has the largest Perron eigenvalue. Thus it determines the exponential survival rate. The relaxation time is of order A², despite the existence of an explicit linear reset word.
 
 Exact replay: for 2≤A≤128 enumerate every stage 0≤N≤A−2 and every L, and check the expected-time equation against the two actual endpoints computed above. This gives 349,504 rational-free checks; then sum the stage entry means. For example A=13 has deterministic minimum 23 but random mean 288. This is the iid two-letter control, not a model asserted for the actual prime right edge.
+
+## Biasing the two letters
+
+Let p be the probability of A−1, and q=1−p. The same path has symmetric edge transition probabilities alternating q,p,..., with an exit of probability p at j=0. Sum the expectation equations over states j through N: the interior edges cancel, leaving the difference in expected times across the left edge equal to (N−j+1) divided by that edge's transition probability. Thus the mean from j=0 is (N+1)/p, and the mean from j=1 adds N/q. The exact total becomes
+```
+E[T] = (A−1)/2 * ( A/p + (A−2)/(1−p) ).
+```
+For A>2 the best iid bias is p=sqrt(A)/(sqrt(A)+sqrt(A−2)), and its mean is (A−1)/2 * (sqrt(A)+sqrt(A−2))². It is only slightly biased toward the shrinking center and still has quadratic scale. The shortest deterministic word, the best iid bias, and the fair mean are different comparisons. See also the [independent width-two tail argument and lower bound](https://github.com/eliottcassidy2000/math/blob/edb92587558f1ca1f71ddab00aacede5985645c5/research/ramanujan_gilbreath_nonuniform_random_reset_tail.md).
