@@ -1,0 +1,13 @@
+# Closing the repeated-window tape changes its Boolean degree by at most a sharp one-bit loss
+
+On n cyclically ordered positions, 1≤w≤n, let F accept if each length-w cyclic window contains a one. The degree of its Boolean polynomial over F₂ is **n−1 when w is even and w+1 divides n, and n otherwise**. This is a degree lower bound for adaptive parity queries, not in itself an upper bound in the exceptional case. Compare the [open tape's exact adaptive budget](https://github.com/eliottcassidy2000/math/blob/ff76a2b6e19c35075b7826c76b86376bf19bb5de/research/gilbreath-sliding-window-exact-adaptive-xor-cost.md): it can save as many as w−1 reads; closing the seam generally restores the full degree.
+
+## Proof
+
+In complementary bits, expand ∏_I(1+∏_(j in I)y_j) in the Boolean ring, retaining the named union of each selected window subfamily. The full-support coefficient counts, modulo two, sets of window starts whose cyclic gaps are at most w. Equivalently the cyclic chosen-start word has no w consecutive zeros. A finite-state graph has states 0 through w−1 recording the number of zeros since the latest one. A one resets to 0; a zero takes j to j+1 if j<w−1. Each accepted cyclic word has a unique starting state at the fixed origin because it has a one. Thus the coefficient is the trace of the nth power of this graph's adjacency matrix T. This also works at n=w: duplicate windows occur as separate factors and give the correct Boolean function by idempotence.
+
+The characteristic polynomial over F₂ is 1+x+⋯+x^w, by the reset-and-increment form. The length-(w+1) permutation shift has characteristic polynomial x^(w+1)−1=(x−1)(1+x+⋯+x^w). Consequently its nth power's trace is Tr(T^n)+1; this uses the multiset of eigenvalues with multiplicities, even when the polynomial is inseparable. The permutation itself has trace w+1 if w+1 divides n and zero otherwise. This proves the criterion for a nonzero full-support coefficient.
+
+In the exceptional case delete one named position from the monomial. The windows contributing to that coefficient must avoid it and cover the remaining path of length n−1. The open-tape result shows that coefficient is one, since n−1 is −1 modulo w+1. The degree is therefore exactly n−1. All coordinates are essential, so the full n reads are still needed by a nonadaptive parity bank in every case.
+
+The closed trace counts only the full union: it is not a substitute for the marked support. In particular the four-vertex XOR cue distinguishes the canceled full-support term from the nonzero one-position-deleted term. The circular chart is a comparison model, not a periodicity claim for the infinite prime-gap tape or a proof of Gilbreath.
