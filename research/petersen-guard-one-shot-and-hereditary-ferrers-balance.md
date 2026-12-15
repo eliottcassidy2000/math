@@ -22,3 +22,7 @@ I(−1)   −4  −2  −1   0   1   2
 count    1  10 110 715 178  10
 ```
 where the ten +2 subgraphs are precisely the cycles and the ten −2 subgraphs precisely the nine-vertex deletions. The theorem counts relative-sheet reports by the earlier Fourier identity. On a C₅ guard the same issue never arises: the induced 3-divisible-cycle obstruction is absent. This is a separate, sharp read of the C₅-to-Petersen transition.
+
+## Structural sharp bound for every residual induced subgraph
+
+The histogram's `|I|>1` list has a short proof without a census. A residual guard of size at most six either has no induced bad cycle (hence |I|≤1), or is a C₆ and has I=2. At size seven, if a bad cycle is present the extra vertex lies in its complementary closed neighborhood N[v]. If it is v, it is isolated in this seven-vertex guard (I=0). Otherwise it is a neighbor of v and connects to precisely two cycle vertices. They must be antipodal, since either shorter cycle arc followed by the two-edge route through the extra vertex would have length below the Petersen girth five. Splitting on the extra vertex gives 2−I(P₂ ⊔ P₂;−1)=1. If no bad cycle is present, use the hereditary criterion directly. The size-eight, size-nine and size-ten cases are the two-pair, one-pin and unpinned computations above. Hence the exact worst-case discrepancy over all legal pins is 4 (rather than the general feedback upper bound 8), and only ten six-cycles, ten single-vertex deletions and the whole Petersen guard exceed one.
