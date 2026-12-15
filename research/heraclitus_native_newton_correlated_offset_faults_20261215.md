@@ -1,0 +1,31 @@
+# Exact singleton budgets under correlated circulant offset faults
+
+[Shannon's simple circulant](https://github.com/eliottcassidy2000/math/blob/fe9ffac2444b99e98c2ded5a7d87a1dddc32bf81/research/project04-native-distinct-circulant-pair-bank.md), [Euler's rank/address tradeoff](https://github.com/eliottcassidy2000/math/blob/dbb37b60f17aee8384fcac3a90469ef8643844bf/research/project04-distinct-newton-budget-above-saturation.md), and the related odd-order constructions price faults to individual pair reports. Here an **entire offset class** may be lost or forged together, e.g. all entries share one comparison channel. An edge-disjoint odd-cycle count or the individual-report distance cannot price this fault.
+
+Label g >= 2 names by Z/g. For each nonzero unordered offset j in {1,...,floor(g/2)}, its bank contains each unordered pair {i,i+j} once. Partition any used offsets into L nonempty fault domains; a domain returns all its named pair histograms and counts as **one** Hamming coordinate. The usual one-offset-per-domain model is a special case. Optionally add one independent singleton report at each of some names A. Each name has at least two independently allowed depths.
+
+For a divisor b of g with g/b even, set n_b equal to the number of domains whose *every* offset is an odd multiple of b. Let a_b be the smallest number of singleton names in any residue class modulo b. The exact minimum block distance is
+
+    min( L + [A is all names],  min over b|g, g/b even of (L - n_b + a_b) ).
+
+An empty inner minimum is vacuous. To achieve distance D for 0 <= D <= L, the exact minimum singleton count is
+
+    B(D) = max over b|g, g/b even of  b * max(0, n_b - (L-D)),
+
+with empty maximum zero. A consecutive block of B(D) anchors always attains it. At D=L+1 every name must be anchored, and that attains the bound. Larger distance is impossible. Thus distance D > 2f+z is exactly the budget needed for correcting f arbitrarily corrupted and z erased whole domains or independent singleton reports in this mixed model.
+
+## Proof
+
+At a differing depth, the difference x is a nonzero vector in {-1,0,1}^g. A silent offset j has x_(i+j)=-x_i at every i. If there are no silent domains, all L domains detect, and at least one singleton detects if all names are anchored. Otherwise let J be the set of all offsets in silent domains and put b=gcd(g,J). Along the Cayley graph of these offsets, each residue class modulo b is a connected component. The support is a union of components, and in any nonempty one signs must alternate along every edge. This is possible precisely if there is a homomorphism from the cyclic subgroup of order g/b to {+1,-1} sending each generator j to -1. To see necessity, transporting any fixed nonzero sign along two words representing the same displacement must give the same sign, so word parity defines that homomorphism. There is only one nontrivial character when g/b is even and none when it is odd. In the former case it sends j to (-1)^(j/b). Thus at most n_b domains are silent, and any active component carries at least a_b anchors.
+
+Conversely, for each eligible b choose a cheapest residue class r modulo b and use x_(r+tb)=(-1)^t there, zero elsewhere. Every domain counted by n_b is silent, and exactly a_b anchors detect. Realize this vector by using two depths and swapping them between the two profiles according to its signs. At the other depth the difference is exactly -x, hence the whole histogram has precisely the same live domains. A one-name change attains L+[A is all names] (pick an unanchored name if possible). This proves the distance equality even if there are further accidental silent domains for an individual witness.
+
+For distance D<=L, every residue class modulo b must have at least (n_b-(L-D))_+ anchors. The number needed is at least the maximum of b times these quotas. In the first B consecutive names, each residue class modulo b receives at least floor(B/b), so the same single block meets every quota. With all g anchors each class has g/b members. There are at most ceil(floor((g/b)/2)/2) distinct odd normalized offsets j/b, at most g/b-1, so n_b<=g/b-1 by disjointness of domains. Therefore every inner term is at least L+1, and the one-name bound is sharp.
+
+## Example and local dictionary
+
+With 12 names and offsets 1 through 6 in distinct domains, the minimum anchor budgets for distances 3,4,5,6,7 are 0,1,2,6,12. At distance 6 the decisive witness is the solitary antipodal domain: its six components must each be hit. Counting just the odd offsets at modulus two misses that constraint. For odd g, any nonempty surviving offset domain has odd cycles in all components, so without anchors the distance is exactly L. In the one-offset-per-domain even case, without anchors the worst silent class is exactly the largest group of common 2-adic offset valuation strictly below v2(g): taking b the corresponding power of 2 attains it, and using an odd factor in b only restricts the group.
+
+This is a structured specialization of [the surviving exact-read fiber theorem](https://github.com/eliottcassidy2000/math/blob/e5af229127f77fa35fccfb6c79079b6bcfb2f9d5/research/project04-native-newton-erased-bank-linear-time-fibers.md) and the [Petersen cut–bipartization model](https://github.com/eliottcassidy2000/math/blob/4dd31751db0af742640e8dab2d881678ede62a80/research/heraclitus_native_newton_bipartization_distance_petersen_20261215.md). In contrast to an integral precision loss at residue characteristic two, the even quotient test here controls a literal nonzero alternating ambiguity even over exact integers. The phase character is a statement about the indexing clock, not a Frobenius automorphism. It is not a stronger bound in the independent pair-fault model.
+
+[Replay](heraclitus_native_newton_correlated_offset_faults_replay_20261215.js): 116 offset-domain layouts at orders 2–9, all 33,420 singleton subsets across the layouts, and 432 optimum checks, including grouped consecutive portions of the chosen offset lists.
