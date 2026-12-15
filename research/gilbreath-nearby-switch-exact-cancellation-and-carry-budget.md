@@ -32,3 +32,11 @@ For r same-parity switch locations divide their spacings by two; a common transl
 Example: at T=64 the costs for spacing 1,2,3,4 are 487,488,651,492. Thus larger spacing need not mean higher cost; powers of two place switches in the same derivative rather than mixing unrelated rails.
 
 Finite replay checks 734 two- or four-pulse same-parity configurations against literal row-by-row vertex covers. The exact formulas concern a certified cap-three computation and its parity switches, not the infinite prime-2 wall.
+
+## Exact spacing three, not just a lower bound
+
+For m≥2 the cost at d=3 is **8·3^(m−2)+3**. To see this, let f be the Pascal mask of u and g=Df that of u+1. At even layer 2u, read the mixed-parity edge tape as two-slot blocks (f_i,f_(i−1)). A length-L run contributes L+1 to the cover (two singleton ends and an even middle run), except that consecutive runs separated by one zero save one by joining their adjacent ends. Thus this row costs w(f)+r(f)−gap1(f). At odd layer the blocks are (g_i+g_(i−1),g_i). A run of length L contributes L when L≥2 and two when L=1; different runs do not interact. This row costs w(g)+single(g).
+
+Over u<2^M with M=m−1≥1, the respective totals for w, r, gap1, single are 3^M, (3^M+1)/2, 3^(M−1)−(3^(M−1)+1)/2, and 3^(M−1). For even u the mask is a dilation, producing singleton runs and one singleton gap per successive occupied pair in the undilated mask; odd u expands occupied runs by two. This gives all four statistics by induction. Shifting u to u+1 increases both the weight total and singleton-run total by one. Consequently the even-layer subtotal is 4·3^(M−1)+1 and the odd-layer subtotal is 4·3^(M−1)+2. The row identities also explain why dyadic separation four is cheaper than separation three at horizon 64, despite involving the greater distance.
+
+[Standalone replay](https://github.com/eliottcassidy2000/math/blob/2aeb166f0501d2c097d1baee0bf6949360b9c3af/04-computation/gilbreath-nearby-switch-carry-cover.js) checks the digital overlap and the two odd spacings by literal covers.
