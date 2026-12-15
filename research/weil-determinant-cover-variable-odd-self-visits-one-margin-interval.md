@@ -16,6 +16,8 @@ O=min(K−2h,4h−K).
 ```
 It must satisfy b_j−a_j≡K mod 2 and the cut congruences. The cut between the two unchanged sheets must also pass. All of that is directly checkable by a single interval with a parity.
 
+If the row profile itself is prescribed, let o be its exact number of rows with k=3 and replace the moving-bound condition by |b_j−a_j|≤o≤min(a_j+b_j,2h−a_j−b_j), with parity b_j−a_j≡o. Equivalently add the upper and lower endpoints for b_j given by those two inequalities. Choose (o+b_j−a_j)/2 of the original zero bits and (o−b_j+a_j)/2 of the original one bits to form the odd rows, then permute the constructed transformed words to place these at the prescribed rows. The subsequent family allocation depends on the capacities at those rows, not on any previous word order. If t=0 the prescribed profiles have no extra effect once their total K agrees.
+
 ## Necessity and construction
 
 For any valid row list, set o to the number of odd rows. Writing the three counts of row types as n_2,n_3,n_4 gives o=n_3, K=2h+o+2n_4. Hence 0≤o≤O and o≡K mod 2; conversely these conditions allow exactly such a row profile. Passing from original to translated relative types flips precisely sheet j on those odd rows when t≠0, so a_j and b_j differ by at most o and their difference has parity o. The necessary geometric XOR and counting cuts then give the stated test.
