@@ -1,0 +1,13 @@
+# The cap-six aggregate count is exact for fixed presence tests
+
+Use the [cap-six wall interval reduction](https://github.com/eliottcassidy2000/math/blob/c66f30aba25e7c073cf33f3c0416ddac2ea12da9/research/gilbreath_cap_six_wall_fixed_coordinates_vs_short_aggregate_20261215.md). After the supplied parity is fixed, regard each position as an independently variable separator bit. Initial positions must be zero, and every inclusion-minimal residual interval must contain a one. Remove the initial positions from all residual intervals. If an empty interval remains, safety is identically false. Otherwise let m be the number of minimal nonempty intervals and I₀ the initial zero prefix.
+
+A fixed presence probe returns only whether a chosen set of separator bits contains a one (the zero/nonzero part of its nonnegative sum). Even allowing **arbitrary subsets**, the exact fixed budget is
+```
+m + [I₀ nonempty].
+```
+In particular the two-million-prime supplied cap-six chart has an exact 21-query budget in this model, not just an upper bound. This does not establish a lower bound if the full signed magnitude or sum is returned, or if the sets may be chosen adaptively.
+
+**Proof.** Query each residual interval and, if present, the initial prefix. For necessity choose one residual interval I and let x be its left endpoint. Put ones at all residual sites outside I and nowhere in I or in the initial prefix. Exactly I fails because the residual intervals are inclusion-minimal and distinct. Flipping x alone repairs I, hence toggles safety. A fixed presence test detects the flip only if it includes x and its *residual* support lies in I. The same test cannot certify the designated flip for another interval J: the two left endpoints are distinct, and the earlier left endpoint lies outside the later-starting interval. Thus we need m distinct tests, even with an arbitrary decoder. To force an initial-prefix-only test, start with every residual position one and the initial prefix zero. Flip any one initial position; a detecting test must contain it but must contain no residual position, so it cannot be one of the m tests. This also proves the formula when there are no residual intervals.
+
+This sharpens the finite read cost under a specifically named oracle, in the same spirit as the [local Witt distinct- versus repeated-label distinction](https://github.com/eliottcassidy2000/math/blob/f560bfac029b320b42f2bd03ca41f3c431c49934/research/project11-witt-projective-plane-near-full-distinct-punctures.md). It does not prove a cap on unbounded prime prefixes and makes no use of unproved distribution assumptions.
