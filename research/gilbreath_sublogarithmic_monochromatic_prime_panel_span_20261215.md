@@ -5,21 +5,15 @@ This keeps a parameter that is usually discarded in applying [Maynard, Dense clu
 ## Actual-prime statement
 
 Fix 0<λ<1. Uniformly over even Q with 4≤Q≤(log X)^λ and over each reduced class a mod Q, for every sufficiently large X there are X^(1−o(1)) pairwise disjoint blocks of at least c_λ loglog X *consecutive actual primes*, all in class a, within [X,2X+o(log X)]. Each block has physical diameter at most
-[
-O_lambda!left(Q^{4/5}(log X)^{1/5}(loglog X)^{2/5}ight).
-]
+`O_λ(Q^(4/5) (log X)^(1/5) (loglog X)^(2/5)).`
 Put M=Q/2. In each block the half-gaps divide by M exactly and the sum of their quotients is at most
-[
-O_lambda!left(((log X)/Q)^{1/5}(loglog X)^{2/5}ight).
-]
+`O_λ(((log X)/Q)^(1/5) (loglog X)^(2/5)).`
 Consequently all interior iterated half-gap differences, through a depth which is a positive constant times loglog X, vanish modulo M on the entire supported row, and their integer heights after dividing by M never exceed this bound. Every divisor of M is tested on the same cells without assuming linearity of the absolute difference modulo odd primes: integer differences commute with multiplication by a fixed positive M.
 
 ## Parameter check in the published sieve
 
 Write x=X/Q, L=log x and U=L/Q. Choose the number of candidate forms
-[
-K=leftlfloor kappa U^{1/5}/(log L)^{3/5}ightfloor
-]
+`K = floor(κ U^(1/5) / (log L)^(3/5)).`
 with sufficiently small fixed κ>0. Then K→∞, K≤L^(1/5), and log K is bounded above and below by positive constant multiples of log L (uniformly for fixed λ). The proof of Maynard's Theorem 3.3 uses forms Qn+a+Qb and a physical interval of length Y=O(η L), with η a small constant times K^(−4)(log K)^(−2). Equations (6.18)–(6.20) work with m=floor(c log K) for a suitable absolute c>0 and with n in [x,2x]; the possible exceptional modulus is handled in Maynard's setup, since Q≤L^(1−ε) with fixed ε>0. At (6.21) the candidate offsets left by the greedy sieve number at least a constant times L/(Q K^4(log K)^3). Our choice makes this at least 2K by taking κ small. This is all that is needed at (6.22): the subtract-K in the binomial lower bound leaves at least half the count. The paper's stronger convenience check ≥K² can be replaced by this ≥2K check without changing the proof. Indeed choosing K offsets among at least 2K admissible offsets loses at most factors exp(O(K²)) compared to (L/Q)^K, by the same binomial bound and the losses K^4(log K)^3 already displayed.
 
 Now (6.24) gives ≫ x Q^(−K) exp(−C K^5) good enclosing intervals, up to fixed constants. We have K log Q=o(L) and K^5=O(U/(log L)^3)=o(L), so the count is X^(1−o(1)). Each successful interval gives a monochromatic consecutive block of the required length, not simply a cluster of primes in the class: the penalty at (6.18) excludes every prime in the marked window not coming from the candidate forms. An initial prime can occur in at most O(1+Y) enclosing intervals, and a greedy disjoint selection loses at most O(1+Y) further initial primes per selected block, using only the number of possible integer starts within distance Y. These logarithmic-size losses leave X^(1−o(1)). The diameter bound comes from substituting K into η L and using L∼log X. At the last step, adjacent absolute differences are bounded by the largest parent, so the maximum of the scaled triangle never exceeds the scaled input sum.
