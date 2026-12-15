@@ -11,3 +11,13 @@ Use the actual [four-vertex Hamilton tiling fibers](https://github.com/eliottcas
 To attain it, label the eight tiles by F₂³ so that four of the five tiles in the large fiber are an affine plane. For the binary shadow use the evaluation code of affine functions on F₂³ (dimension four and weights 0,4,8). It contains both the ambient all-ones vector in U and the plane indicator in W. Start with their pure lifts v=(1,…,1) and w as in the fine-sector construction. Both are isotropic and orthogonal, since the coordinates of w sum to 0 mod 4. Extend to a basis of the binary code and lift the other two basis words: the mod-four pairing equations prescribe each new lift's dot products with the two known basis rows, while the quadratic equation fixes its diagonal dot product after the dot product with the all-ones row is chosen. The two still-unknown cross products only prescribe their sum. The independent binary basis gives all desired dot products, exactly as in the marked lift-count proof. Thus two pure generators extend to a free rank-four gluing, and the other two must mix its sectors.
 
 The total phase and even the existence of a free lift on eight individual tiles therefore do not justify free lifting after quotienting by fibers or independently on the residual sector. The rank-two mixing budget makes the missing comparison explicit; it is a finite model, not an arithmetic absolute shtuka.
+
+For an explicit witness use the three singleton coordinates first, then the five large-fiber coordinates:
+
+```
+1 1 1 1 1 1 1 1
+0 0 0 1 1 1 3 2
+3 2 1 0 1 0 1 0
+2 1 3 0 0 1 1 0
+```
+The first two rows lie in U and W respectively. The diagonal Gram entries are 8,16,16,16 and all cross-pairings are multiples of four. The mod-two rows are independent: under the tile address list (5,6,7,0,1,2,3,4) they are the all-ones vector, the plane indicator, and the two other coordinate functions on F₂³.
