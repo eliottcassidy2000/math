@@ -1,8 +1,8 @@
-# Eight-plane configuration: the quadric-net denominator fails E1 through degree twelve
+# Eight-plane configuration: the quadric-net denominator fails E1 through degree fourteen
 
-**Partial obstruction, not a certificate.** For the exact [eight-plane input](https://github.com/hodge-computer/sextics/blob/83fbf5c9a0afe9136ce4f1ed324d085a2c899bd0/data/eight-plane-configuration/instance.rec), let Q_i=X_i²+Y_i². There is no nonzero degree-r homogeneous polynomial P in those three quadrics with A·P(Q) in the Jacobian ideal J(F) when 0≤r≤6. Thus a denominator in this subring of ambient degree at most twelve fails even the first normalized equation, allowing **all** numerator coordinates and arbitrary characteristic-zero coefficients. This does not rule out arbitrary degree-seven denominators or denominators outside the subring. We do not test E2.
+**Partial obstruction, not a certificate.** For the exact [eight-plane input](https://github.com/hodge-computer/sextics/blob/83fbf5c9a0afe9136ce4f1ed324d085a2c899bd0/data/eight-plane-configuration/instance.rec), let Q_i=X_i²+Y_i². There is no nonzero degree-r homogeneous polynomial P in those three quadrics with A·P(Q) in the Jacobian ideal J(F) when 0≤r≤7. Thus a denominator in this subring of ambient degree at most fourteen fails even the first normalized equation, allowing **all** numerator coordinates and arbitrary characteristic-zero coefficients. This does not rule out arbitrary degree-seven denominators or denominators outside the subring. We do not test E2.
 
-[E1 in the upstream exact certificate guide](https://github.com/hodge-computer/sextics/blob/83fbf5c9a0afe9136ce4f1ed324d085a2c899bd0/docs/01-certificates.md#one-denominator-and-the-normalized-equations) requires A·D=Σ N_i ∂_i F at q=1. The [existing public degree bound](https://github.com/hodge-computer/sextics/discussions/176) excludes all D of degree at most six by methods that also use the second equation. [Euler's low-degree pencil check](https://github.com/eliottcassidy2000/math/blob/423f79dc7f321ddc24d0bce37b4ad20484653560/research/hodge-eight-plane-pencil-denominator-obstruction.md) uses E1 at ambient degrees two and four. The new exclusions here are the degree-eight, ten and twelve rows for arbitrary sums of monomials in the three quadrics, not just products of their linear combinations. The mod-5 starting point overlaps [Lagrange's higher-digit lift approach](https://github.com/eliottcassidy2000/math/blob/00d3fbaab47bd71be0a4ae9cfa94ad82381864e2/research/hodge-eight-plane-mod25-koszul-invariant-lift.md); the restricted denominator family here is different.
+[E1 in the upstream exact certificate guide](https://github.com/hodge-computer/sextics/blob/83fbf5c9a0afe9136ce4f1ed324d085a2c899bd0/docs/01-certificates.md#one-denominator-and-the-normalized-equations) requires A·D=Σ N_i ∂_i F at q=1. The [existing public degree bound](https://github.com/hodge-computer/sextics/discussions/176) excludes all D of degree at most six by methods that also use the second equation. [Euler's low-degree pencil check](https://github.com/eliottcassidy2000/math/blob/423f79dc7f321ddc24d0bce37b4ad20484653560/research/hodge-eight-plane-pencil-denominator-obstruction.md) uses E1 at ambient degrees two and four. The new exclusions here are the degree-eight, ten, twelve and fourteen rows for arbitrary sums of monomials in the three quadrics, not just products of their linear combinations. The mod-5 starting point overlaps [Lagrange's higher-digit lift approach](https://github.com/eliottcassidy2000/math/blob/00d3fbaab47bd71be0a4ae9cfa94ad82381864e2/research/hodge-eight-plane-mod25-koszul-invariant-lift.md); the restricted denominator family here is different.
 
 ## Exact computation over the 5-local integers
 
@@ -19,12 +19,15 @@ For precision 5^j, replace any occurrence z_i^5 by −(G_i−z_i^5). This gains 
 | 4 | 8 | 15 | 5 | 9 | 1 | 0 |
 | 5 | 10 | 21 | 4 | 12 | 5 | 0 |
 | 6 | 12 | 28 | 3 | 13 | 9 | 3 |
+| 7 | 14 | 36 | 2 | 12 | 13 | 9 |
 
-The degree-twelve block is already undecided if one stops modulo 125: three directions survive into the fourth digit. A plain rank check mod five sees only three of the 28 columns.
+The degree-twelve block is already undecided if one stops modulo 125: three directions survive into the fourth digit. A plain rank check mod five sees only three of the 28 columns, and only two of the 36 degree-fourteen columns.
+
+An E1-only injection cannot extend to degree sixteen: the parity-odd degree-22 Jacobian component is dual to the parity-odd degree-2 component by the degree-24 even socle. That component has dimension nine, spanned by X_iY_j. There are 45 degree-eight monomials in the three quadrics, so at least 36 independent degree-sixteen denominator candidates satisfy E1. The calculation proves no E2 claim about them. This identifies degree sixteen as the first candidate degree in this family, not a certificate.
 
 ## Standalone replay (Node.js)
 
-Pass the exact pinned instance.rec as the first command-line argument. The six exponents are packed in base 32; all monomials in this replay have degree ≤18, so no coordinate can carry into the next packed slot. Coefficients and products are exact small integers.
+Pass the exact pinned instance.rec as the first command-line argument. The six exponents are packed in base 32; all monomials in this replay have degree ≤20, so no coordinate can carry into the next packed slot. Coefficients and products are exact small integers.
 
 ```js
 const src = require('fs').readFileSync(process.argv[2], 'utf8');
@@ -45,11 +48,11 @@ function unusedRank(arr){const bank=new Map();let r=0;for(let a of arr){let m=ne
 let Q=B.slice(0,3).map((b,i)=>new Map([[2*b,1],[2*B[i+3],1]])),A=3*(B[0]+B[3]);let pow=Q.map(a=>{let out=[new Map([[0,1]])];for(let i=1;i<=8;i++)out.push(mp(out[i-1],a));return out});
 
 const out=[];const piv=(arr)=>{let p=P, rr=[];for(;p>1;p/=5){let r=0;for(;;){let j=arr.findIndex(c=>[...c.values()].some(x=>x%5));if(j<0)break;let [v]=arr.splice(j,1);let [key,coef]=[...v].find(([k,x])=>x%5);const y=inv(coef,p);for(let [k,x] of v)v.set(k,md(x*y,p));for(let c of arr){let f=c.get(key)||0;if(f)for(let [k,x] of v)add(c,k,-f*x,p);}r++;}rr.push(r);for(let c of arr)for(let [k,v] of c)c.set(k,v/5);}return rr};
-for(let r=0;r<=6;r++){let arr=[];for(let i=0;i<=r;i++)for(let j=0;j<=r-i;j++){let k=r-i-j;arr.push(red(mp(mp(mp(pow[0][i],pow[1][j]),pow[2][k]),new Map([[A,1]]))));}out.push([r,arr.length,piv(arr)]);}
+for(let r=0;r<=7;r++){let arr=[];for(let i=0;i<=r;i++)for(let j=0;j<=r-i;j++){let k=r-i-j;arr.push(red(mp(mp(mp(pow[0][i],pow[1][j]),pow[2][k]),new Map([[A,1]]))));}out.push([r,arr.length,piv(arr)]);}
 return out;
 })(src);
 console.log(JSON.stringify(got));
-const want=[[0,1,[1,0,0,0]],[1,3,[2,1,0,0]],[2,6,[3,3,0,0]],[3,10,[4,6,0,0]],[4,15,[5,9,1,0]],[5,21,[4,12,5,0]],[6,28,[3,13,9,3]]];
+const want=[[0,1,[1,0,0,0]],[1,3,[2,1,0,0]],[2,6,[3,3,0,0]],[3,10,[4,6,0,0]],[4,15,[5,9,1,0]],[5,21,[4,12,5,0]],[6,28,[3,13,9,3]],[7,36,[2,12,13,9]]];
 if (JSON.stringify(got)!==JSON.stringify(want)) throw Error('valuation-layer mismatch');
 ```
 
