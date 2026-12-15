@@ -12,6 +12,8 @@ For the cap-four report all histories with H≤4 are always safe, since every ed
 
 ## The actual seven-site reset
 
+[Hadamard independently found the same seam](https://github.com/eliottcassidy2000/math/blob/cd504cf0916937946d54c60a4113a17377f2a162/research/gilbreath-248-edge-synchronization.md) and certifies four additional starting positions. The results added here are the all-length cold quotient, equality across different admissible appended words, the shortest synthetic cold resets, and the precise failure under a cap-six promise.
+
 The next seven depth-172 heights at k+62,…,k+68 are (2,2,0,0,0,2,2), with final prime 191,914,123. We allow each of the three zeros independently to be 4 instead, holding the four 2s fixed by the supplied mod-four and cap-four promise. This makes all 16,384 joint completions of the extended window: eleven original switches and three new switches.
 
 | State before advancing | Apexes after the seven appends |
