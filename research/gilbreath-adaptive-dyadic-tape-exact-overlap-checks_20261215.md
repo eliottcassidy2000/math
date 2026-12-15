@@ -1,0 +1,19 @@
+# Exact adaptive Gilbreath tape read: two overlapping nonwrapping checks
+
+Let \(N=2^m\), \(m\ge1\). An unknown binary tape \(a_0,\ldots,a_{N-1}\), modulo common complement, is queried by comparisons \(a_i+a_{i+2^j}\) with \(i+2^j<N\). Allow adaptive queries, including repeats, and at most one erroneous answer. The exact worst-case budget is
+\[
+ N+m.
+\]
+This improves the [fixed prism bank](https://github.com/eliottcassidy2000/math/blob/6bb71ab5f419f67f16418031c312e53f8f522fba/research/gilbreath-dyadic-comparison-prism-one-error.md)'s optimal \(3N/2\) fixed budget for \(m\ge4\). The adaptive scheme uses nonwrapping dyadic comparisons, but unlike the prism it uses carry-crossing cells; it does not claim the same optimum for the smaller cube-only bank.
+
+**Lower bound.** The \(2^{N-1}\) tapes need disjoint sets of transcripts. Pad a worst-case depth \(b\) tree; each tape allows \(b+1\) different transcripts, one per lie position and one without a lie. Distinct positions differ at the earlier one, even if the later queries then differ. At \(b=N+m-1\) the transcript capacity per tape is \(2^m=N\), while \(b+1=N+m>N\). Hence \(b\ge N+m\). This is the same transcript count used in the [noisy complete mixing problem](https://github.com/eliottcassidy2000/math/blob/101f8e152804341ce0d0d1420575dda07b5c7ac2/research/tetrahedral-mixing-adaptive-six-lie-budgets.md), but the upper construction is different because the hidden tape is on the vertices.
+
+**Matching procedure.** Read all \(N-1\) adjacent comparisons, writing the underlying bits as \(b_i=a_i+a_{i+1}\). Set \(L=N/2\). Add two length-\(L\) checks, from vertex 0 to \(L\) and from vertex \(L-1\) to \(N-1\). Their edge index ranges \([0,L-1]\) and \([L-1,N-2]\) overlap in exactly one adjacent bit. Both are ordinary nonwrapping cells.
+Compare each check's answer with the sum of the reported adjacent bits in its range.
+* If neither check disagrees, there is no wrong adjacent bit: every adjacent bit belongs to a check. In fact no single wrong response can give this syndrome.
+* If both disagree, correct the central adjacent bit \(b_{L-1}\).
+* If exactly one disagrees, the lie is already spent. It is either the disagreeing check itself or one of the \(L-1\) adjacent bits exclusive to its range. Regard the check-only possibility as a sentinel replacing the one overlap position. The \(L\) candidate locations now form one consecutive interval of adjacent indices, with a sentinel at one end. Split into two equal halves and query the comparison over the half not containing the sentinel; in a subinterval with no sentinel query either half. Each such comparison spans a power-of-two number of adjacent bits and fits in the tape. Compare to the previously reported adjacent sum to learn which half contains the lie. After \(\log_2 L=m-1\) comparisons the faulty adjacent bit, or the benign sentinel, is known.
+
+Thus the hardest branch costs \((N-1)+2+(m-1)=N+m\). Repetition in a terminal length-one query is safe because a nonzero syndrome has already used the lie. For \(N=2\) the two checks are the same as the first read, which is allowed. If the initial transcript is truthful, stop at \(N+1\); one exact tape sign supplied separately anchors the remaining global complement.
+
+**Prime-array meaning.** With \(a_i=(p_i-1)/2\bmod2\) for the primes in a block, the read of span \(2^j\) is the parity of the actual half-gap absolute-difference row \(2^j-1\) at its left endpoint, as in the prism note. In particular the right-hand initial check \(L-1\to N-1\) is not a single-bit-flip hypercube edge when \(m\ge2\), but it is an actual, legal difference cell. This prices the adaptive acquisition of the sign block without a carry or syndrome supplied in advance; it still does not determine integer half-gaps or force a prime tape to generate a particular mismatch.
