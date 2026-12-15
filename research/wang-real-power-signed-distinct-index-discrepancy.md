@@ -1,0 +1,15 @@
+# Sharp signed, distinct-index discrepancy from Wang's second moment
+
+[Hongliang Wang, *Discrepancy of sums of real powers and second-moment estimates*, v1](https://arxiv.org/html/2612.20263v1) proves sharp discrepancy for two and three unsigned summands and allows coincident indices. A direct corollary also gives the sharp order for *every sign pattern* and *pairwise distinct indices*. This supplies a phase-spacing control for real-power models, not a Cramér-scale gap bound for consecutive primes.
+
+Fix α>0, 0<θ<43/117, k in {2,3}, and signs ε_j in {−1,1}. Put equal mass on the ordered distinct tuples 1≤n_j≤N at phases αΣ_j ε_j n_j^θ modulo one (repetitions of a phase are counted with multiplicity). The discrepancy over intervals is asymptotic in order to N^(−kθ), with constants depending on α,θ,k. In particular the largest empty arc is O(N^(−kθ)); the matching discrepancy lower bound is not a matching empty-arc lower bound.
+
+**Unrestricted part.** Put S_h=Σ_{n≤N} exp(2πi αh n^θ), S_0=N; negative h gives the conjugate. Each unrestricted Fourier coefficient has numerator ∏_j S_(ε_j h), with absolute value |S_h|^k. Thus Wang's weighted Fourier upper sum in the proof of Theorem 1.2 applies without change. Take H comparable to N^(kθ) in Erdős–Turán (the classical exponent pair suffices for k=2,3). For later use, Theorem 1.1 extends by dyadic decomposition in n and Minkowski to
+    Σ_{h∼U} |S_{c h}|² ≪ U N + N^(2−2θ)/U,   c=1,2.
+Indeed the square-root bounds on dyadic n-blocks have positive powers of their lengths and sum geometrically; for c=2 use the nonnegative sum over the entire doubled frequency interval.
+
+**Remove coincidences without a total-variation loss.** For k=2 the discarded numerator is S_((ε₁+ε₂)h), bounded by N, giving O(N^(−1) log N) after normalization and harmonic summation; this is o(N^(−2θ)).
+
+For k=3 inclusion–exclusion subtracts the three pair terms S_((ε_i+ε_j)h)S_(ε_l h) and adds back twice S_((ε₁+ε₂+ε₃)h). The addback costs O(N^(−2) log N). A same-sign pair contributes O(N log N+N^(2−2θ)) before dividing by N³: apply Cauchy–Schwarz on each frequency dyadic interval, then sum its harmonic bound O(N+N^(2−2θ)/U²). An opposite-sign pair contributes O(N^(3/2) log N+N^(2−θ)) before dividing by N³: its first factor is N, so apply Cauchy–Schwarz to the remaining S_h alone on each interval. All these normalized errors are o(N^(−3θ)) because θ<1/2. The denominator is (N)_k rather than N^k, an asymptotically unit factor. At k=3 and θ>1/3, simply deleting O(1/N) mass would not have preserved the desired estimate.
+
+**Matching lower bound.** At h=1, |S_1| is of order N^(1−θ) by the first-frequency asymptotic used in Wang's Corollary 1.3. The same collision estimates at this one frequency are strictly smaller than the main product because θ<1/2. Discrepancy bounds that first Fourier coefficient in absolute value by a fixed multiple, so the order is sharp. The proof uses signed coefficients and retains the distinct-index condition; it never inserts primality or asserts that actual gaps are sampled from these phases.
