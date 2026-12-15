@@ -77,3 +77,36 @@ for(let n=2;n<=5;n++)if(prime(n)){
     t>Math.abs(a-d)&&t-Math.abs(a-d)<=4&&t+Math.abs(a-d)>4)throw Error("small exception");
 }
 ```
+
+## Mod 30: the first safe realizations and the negative hot-side scan
+
+The 206-span minimum has two orientations up to swapping borders. Through terminal label **7,000,000,000**, the segmented prime replay finds no hot word in either orientation, but sees both safe forms. Their first starts and exact consecutive labels are:
+
+```
+1105289747 1105289749 1105289819 1105289921 1105289953
+1759016327 1759016359 1759016461 1759016531 1759016533
+```
+
+These are (2,70,102,32) and (32,102,70,2), respectively, both height 2. The two height-62 partners are (32,70,102,2) and (2,102,70,32). Every admissible instance starts at 17 mod 30. Their simultaneous absence in this finite range is not nonexistence. The first safe words were separately trial-divided over their entire spans.
+
+```js
+function search(limit=250000000){
+ const sq=Math.floor(Math.sqrt(limit)),s=new Uint8Array(sq+1),base=[];
+ for(let q=3;q<=sq;q+=2)if(!s[q]){base.push(q);for(let j=q*q;j<=sq;j+=2*q)s[j]=1;}
+ const H=1<<19,b=new Uint8Array(H), pat=[[2,70,102,32],[32,70,102,2],[32,102,70,2],[2,102,70,32]],want=[[2,26,38,12],[12,26,38,2],[12,38,26,2],[2,38,26,12]];
+ const hits=pat.map(()=>Array(30).fill(0)),other=want.map(()=>Array(10).fill(0));let p0=0,p1=0,p2=0,p3=0,p4=2;
+ outer:for(let L=3;L<=limit;L+=2*H){
+  const R=L+2*(H-1);b.fill(0);
+  for(const q of base){if(q*q>R)break;let h=Math.max(q*q,Math.ceil(L/q)*q);if(!(h&1))h+=q;for(let j=(h-L)/2;j<H;j+=q)b[j]=1;}
+  for(let j=0,x=L;j<H&&x<=limit;j++,x+=2)if(!b[j]){
+   p0=p1;p1=p2;p2=p3;p3=p4;p4=x;
+   let A=p1-p0,B=p2-p1,C=p3-p2,D=p4-p3;
+   if((A===2||A===32)&&(D===2||D===32)&&(B===70||B===102))for(let k=0;k<4;k++){let t=pat[k];if(A===t[0]&&B===t[1]&&C===t[2]&&D===t[3]&&!hits[k][p0%30])hits[k][p0%30]=p0; if((hits[0][17]&&hits[1][17])||(hits[2][17]&&hits[3][17]))break outer;}
+   if((A===2||A===12)&&(D===2||D===12)&&(B===26||B===38))for(let k=0;k<4;k++){let t=want[k];if(A===t[0]&&B===t[1]&&C===t[2]&&D===t[3]&&!other[k][p0%10])other[k][p0%10]=p0;}
+  }
+ }
+ return {limit,hits,other};
+}
+const got=search(7000000000).hits.map(a=>a[17]);
+if(got.join()!=="1105289747,0,1759016327,0")throw Error("prime scan");
+```
