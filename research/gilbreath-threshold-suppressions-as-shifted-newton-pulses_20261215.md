@@ -1,0 +1,18 @@
+# A threshold above half the cap has only suppressions: an inverse Pascal ledger
+
+**PROVED, deterministic.** The [moving Newton bound](https://github.com/eliottcassidy2000/math/blob/da0a0b60b4c7fcd9f177d86325170d13f9e17e5c/research/gilbreath-moving-newton-basis-forces-thousands-of-turns.md) prices actual-prime parity rank in turns and odd tolls. This is a different read: a one-sided color of the integer heights. It applies to all routes simultaneously. The [marked odd colors atlas](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/gilbreath-disjoint-triangles-odd-phase-colors.md) separates ordinary binary colors from the additional state needed to track absolute differences.
+
+Write A_t(x) for a nonnegative absolute-difference triangle of depth n, with cap M on the top row and hence on all rows. Pick M/2 <= τ < M and let B_t(x)=1[A_t(x)>τ]. Let E_t(u) be 1 exactly when the two parents of cell (t+1,u) have opposite threshold colors and their child has color zero. There are no other Rule 90 errors: when both parents lie in [0,τ] their difference is at most τ, and when both lie in (τ,M] their difference is at most M−τ <=τ.
+
+Set W_t=B_t(0). Over F_2 the exact reconstruction is
+```
+B_0(x) = Σ_(j=0)^x binom(x,j) W_j
+       + Σ_(u=0)^(x−1) Σ_(t=0)^(x−u−1) binom(x−u−1,t) E_t(u).
+```
+To prove it, run the relation sideways: if C_x is the column indexed by u=x with coordinate t vertical, then C_(x+1)=(1+S)C_x+E_col(x), where S increments t in the argument. Iterate from the left wall then read coordinate t=0. Thus each suppression feeds one shifted pulse with finite onset, not an arbitrary error vector.
+
+**Charge in an actual hypothetical first-failure triangle.** In the half-gap convention the left wall A_t(0) is 0 or 1 before its first failure, and at the first failure it is H>=2. If τ>=1, all W_j vanish for j<n. On x<n take any complete width-P dyadic block reading x=Pq+v, P a power of two, and any restriction to block rows or residue columns. If the threshold bank on this reading has rank R, the triangle contains at least ceil(R/2) suppressions (only suppressions in the inverse formula for the retained cells need be counted). Indeed for fixed u,t the pulse is binom(x−u−1,t) if x>=u+1 and zero otherwise. Write u+1=Pq0+v0. For v>=v0 the high digit is q−q0 and the onset is q>=q0; for v<v0 the high digit is q−q0−1 and the onset is q>=q0+1. Each part is an outer product by Lucas, valid including its separate onset, so the pulse has rank at most two.
+
+Moreover every such suppression has a parent in [(M−τ)/2,(M+τ)/2]: if the high parent a is above the interval, the low parent is at least a−τ and at most τ. Each parent pays for at most two suppressions. Therefore there are at least ceil(R/4) distinct cells in that band (for τ=M/2 it is [M/4,3M/4]). This count is inside the same triangle and does not assume anything about where a high route turns. When the parity bank has rank R_par and its top-row entries disagree with the threshold bank in D retained positions, replace R by max(0,R_par−D), since a matrix with D nonzero entries has rank at most D. The known prime parity rank does not, by itself, supply a small D. Nor is the lower bound an upper bound on middle-band mass. Those are separate arithmetic tests.
+
+**Finite replay.** For each depth n=1,...,6 enumerate every word of length n+1 over {0,1,2,3}, form literal absolute differences, threshold at 3/2, and check the reconstruction for every x=0,...,n. This gives 145,632 equality checks, including both terminal colors and nonzero left walls. This does not establish an actual-prime rank for the threshold read or resolve Gilbreath.
