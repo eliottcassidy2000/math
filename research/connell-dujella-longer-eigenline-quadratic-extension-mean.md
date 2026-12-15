@@ -38,3 +38,9 @@ For every split prime, nonnegativity and geometric summation give
 After averaging the determinant, the density of each event p≡3 mod 4, f≥i, g≥j is 2^(4−i−j), so its weighted contribution is exactly **16** in the model. The uniform estimates show it is 16(1+o(1)) per cell in the growing regions above.
 
 Unconditionally use the whole rectangle 3≤i≤N, 2≤j≤N, with (N−2)(N−1) cells. This gives coefficient 16. Conditionally put L=(1/2−ε)log₂ X and use the region 2 max(i,j)+min(i,j)≤L. Its area is L²/6 (split by i≥j and integrate 0≤j≤L/3, j≤i≤(L−j)/2); lattice and low-index errors are O(L). The resulting coefficient is (16/6)(1/2−ε)² and tends to 2/3. The quadratic gain is thus not an assumption that the two depths vary independently at fixed determinant. Their coupling is the device that makes the shorter line unnecessary over each prime.
+
+
+## Exact rectangular cap on the split-prime contribution
+
+There is also a capped statistic with an exact main term, distinct from min(W₂,2^N). On p≡3 mod 4 define
+`R_N=min(2^(f+1),2^(N+1))·min(2^(g+1),2^(N+1))`, and put R_N=0 on the other determinant branch. The two factors are respectively `8+Σ_{i=3}^N 2^i 1_{f≥i}` and `4+Σ_{j=2}^N 2^j 1_{g≥j}`. Independence only after the split-residue average gives conditional means 8N−8 and 4N, and thus the exact unconditional Haar average of R_N is **16N(N−1)** for N≥3. The single sums are covered by the same line tests using j=2 and i=3, respectively. At the growing unconditional endpoint N the class relative errors above are o(N⁻²), so the actual prime mean of R_N is 16N(N−1)+o(1). The constant term uses the fixed progression p≡3 mod 4. This gives a directly testable rectangular-cap statistic, not just a lower bound for the unrestricted mean.
