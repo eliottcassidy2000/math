@@ -1,0 +1,27 @@
+const assert=require('node:assert/strict');
+// F_2[t]/(t^11+t^2+1); t generates the nonzero elements.
+const d=11,N=1<<d,reduce=N|5;
+const mul=(a,b)=>{let s=0;while(b){if(b&1)s^=a;b>>=1;a<<=1;if(a&N)a^=reduce;}return s;};
+let powers=[], x=1;
+do {powers.push(x);x=mul(x,2);assert.ok(powers.length<N);}while(x!==1);
+assert.equal(powers.length,N-1);
+const values=Array.from({length:N},(_,i)=>i);
+const trace=x=>{let s=0;for(let i=0;i<d;i++){s^=x;x=mul(x,x);}return s;};
+const a0=[1,2],B=[1,16],P=a0.flatMap(a=>B.map(b=>mul(a,b)));
+const Span=new Set(P.reduce((s,v)=>s.concat(s.map(z=>z^v)),[0]));
+const alpha=values.find(v=>v&&P.every(s=>!trace(mul(v,s))));
+const A=a0.map(a=>mul(a,alpha));
+const U=values.filter(v=>P.every(s=>!trace(mul(v,mul(alpha,s)))));
+assert.equal(U.length,128);assert.ok(U.includes(1));
+const colon=values.filter(v=>a0.every(a=>Span.has(mul(v,a))));
+assert.deepEqual(colon.sort((a,b)=>a-b),[0,1,16,17]);
+const read=v=>A.flatMap(a=>B.map(b=>trace(mul(v,mul(a,b))))).join('');
+const vx=values.find(v=>read(v)==='1000'),vy=values.find(v=>read(v)==='0001');
+assert.notEqual(vx,undefined);assert.notEqual(vy,undefined);
+const all=[0,vx,vy,vx^vy], marks=all.flatMap(v=>U.map(u=>u^v));
+const G=x=>trace(mul(A[0],x))^(trace(mul(A[1],x))<<1);
+const Kernel=V=>values.filter(x=>V.every(v=>G(mul(v,x))===mul(v,G(x))));
+assert.equal(Kernel(U).length,4);
+assert.equal(Kernel(marks).length,1);
+assert.deepEqual(all.map(v=>Kernel(U.concat(U.map(u=>u^v))).length),[4,2,2,1]);
+console.log('Degree 11:', {alpha,vx,vy,puncturedKernel:4,repairKernels:[4,2,2,1]});
