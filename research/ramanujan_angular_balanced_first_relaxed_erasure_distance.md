@@ -2,14 +2,14 @@
 
 **Scalar angular character model, not a Lean comparison lift.** The [three-band Smith theorem](https://github.com/eliottcassidy2000/math/blob/fb6b73aca8ccde90db520967ebb8dadeda50574b/research/scalar-angular-two-long-rank-two-smith-conjecture.md) counts unmarked invariant factors. Here the cyclic marks stay fixed. The [reciprocal inverse formula](https://github.com/eliottcassidy2000/math/blob/877ea21d7eda40e68b046ec22bf1e75362fef343/research/scalar-angular-incidence-reciprocal-smith-duality.md) converts the marked question into a short polynomial code on the same projective-line tree.
 
-Let B be an abelian p-group of order p^n; p is odd. Use compatible generators and the image lattice L_j = im X_(ω^j), 1 ≤ j ≤ p−2, with output coordinates indexed by nonidentity cyclic marks of the dual. Let d_C = log_p |C|.
+Let B be an abelian p-group of order p^n; p is odd. Use compatible generators and the image lattice L_j = im (X_(ω^j)^B)^T, 1 ≤ j ≤ p−2, with output coordinates indexed by the cyclic marks of B. This is the transposed convention: conductor weights are on input columns, not on output rows. The unmarked Smith exponents are unchanged, but marked thresholds are not. For the row-weighted convention see [the order-p supported seam](https://github.com/eliottcassidy2000/math/blob/6aab287230dac60997f7d25727eef57e201fa9b7/research/scalar-angular-order-p-supported-seam.md). Let d_C = log_p |C|.
 
 * An ambiguity on one isolated mark C starts at exactly p^(n−d_C): L_j ∩ Q_p e_C = p^(n−d_C) Z_p e_C.
 * Suppose B=(Z/p^b)^2. Relax each isolated-mark threshold by **one** digit, allowing a variation p^(2b−d_C−1) u_C at C. The possible residues of u modulo p are a linear code of minimum support **p+1−j**. It has a minimum word through every mark, supported at one depth. In particular this allowance does not create a two-mark ambiguity even if the marks are at different depths. The p=5 weights j=1 and j=3 require respectively five and three erasures.
 
 ## Reduce the inverse, not the Smith basis
 
-Write k=p−1−j. The inverse is p^(1−n) X_(ω^k) on the dual chart. Its column C has the common factor p^(d_C−1); after removal, every entry is either zero or a unit. It has a unit, because some character of B evaluates the generator of C to a primitive p-th root. This proves the singleton assertion. Let M be the reciprocal matrix with those common column factors removed. On inserting the proposed one-digit relaxation, the inverse becomes p^(-1) M u. Thus the residue code is exactly ker(M mod p), with no higher-digit lift condition: any representatives of a kernel word work.
+Write k=p−1−j. The inverse is p^(1−n) (X_(ω^k)^(dual B))^T. Its column C has the common factor p^(d_C−1); after removal, every entry is either zero or a unit. It has a unit, because some character of B evaluates the generator of C to a primitive p-th root. This proves the singleton assertion. Let M be the reciprocal matrix with those common column factors removed. On inserting the proposed one-digit relaxation, the inverse becomes p^(-1) M u. Thus the residue code is exactly ker(M mod p), with no higher-digit lift condition: any representatives of a kernel word work.
 
 ## Balanced tree distance, allowing mixed depths
 
