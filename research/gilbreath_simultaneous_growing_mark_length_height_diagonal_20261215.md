@@ -1,0 +1,15 @@
+# Simultaneously growing actual prime cores, marked moduli, and guard heights
+
+This is the precise qualitative growing-parameter consequence of the [many actual composite-exit panels theorem](https://github.com/eliottcassidy2000/math/blob/610b3291d6daae8a838e898e18333e20d8e5a948/research/gilbreath_many_logarithmic_actual_composite_exit_panels_20261215.md). It gives no explicit rate in the core length; it is different from a growing-parameter uniform estimate. The two true adjacent neighbors still provide composite completion vetoes.
+
+**Claim.** Let ω(X) be any positive function tending to infinity. There are nondecreasing integer functions R(X), Q_max(X)→∞, and ε(X)↓0, such that for every sufficiently large X, **every even squarefree Q≤Q_max(X) and every reduced class a modulo Q**, considered separately, has at least X^(1−ε(X)) disjoint actual prime panels in [X,2X+o(X)] with:
+
+- at least R(X) consecutive core primes in that class;
+- both end collars winning at every fold and staying ≥log X/ω(X);
+- both unique candidates for a zero meeting composite.
+
+Disjointness is within each residue-class family, not across different requested classes. No restriction on the rate of divergence of ω beyond ω→∞ is needed. The choices of R and Q_max depend on that function, and no arithmetic statement at the wall from 2 follows.
+
+**Proof.** For an integer j≥2, apply the fixed-parameter theorem at target length j and exponent η=1/j to the finite list of even squarefree Q≤j and unit classes a. Take the minimum c_j>0 of the resulting collar coefficients and a maximum common threshold X_j for the starting location. The intervals have upper endpoints 2X+C_j log X for some finite uniform constant C_j on the list. Raise X_j so for every X≥X_j we have ω(X)≥1/c_j and C_j log X≤X/j. Choose strictly increasing thresholds with X_j→∞. Set J(X)=max{j:X_j≤X}, and R(X)=Q_max(X)=J(X), ε(X)=1/J(X). The fixed result at stage J(X) gives precisely the claim. In particular one may ask for height log X/log log log X and all marked squarefree moduli up to one slowly growing ceiling, with the core length growing too, in every sufficiently large dyadic range. That does not imply collar height ≫log X with a constant independent of the growing core length.
+
+**Where the explicit rate is lost.** The [direct same-phase moment](https://github.com/eliottcassidy2000/math/blob/f84c1c57648a352ebf51154ec37a96d7ba9a0339/research/gilbreath_partitioned_sieve_same_phase_fourth_moment_crt_20261215.md) bounds the counting loss in terms of the actual partitioned mass and weights. It cannot remove X_j dependence in that mass. Maynard’s [uniform dense clusters theorem](https://doi.org/10.1112/S0010437X16007296) gives a growing unpartitioned prime count, but that alone does not force separated marked occupied groups: an entire coarse block can contain the count. Thus the sharp distinction is **unbounded simultaneous targets are now justified by the fixed theorem; a numerical bound such as R(X)≫log log X with these marked neighbors is not**. The older Rankin core already gives the latter depth without the marked-completion conclusion.
