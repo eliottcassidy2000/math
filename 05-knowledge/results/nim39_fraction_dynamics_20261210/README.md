@@ -2,7 +2,7 @@
 
 The [research synthesis](SYNTHESIS.md) follows the maps from prime cycles and the five simplex ranks through Petersen, the rank-39 board, Snaky and the prime deadline.
 
-The [Gilbreath proof routes](GILBREATH-PROOF-ROUTES.md) connect the first bad wall cell to a chain of positive intervals. Every sufficiently late failure would require at least 2,048 minority sites. The notes separate this rank constraint from the missing bound on how long the heights can survive.
+The [Gilbreath proof routes](GILBREATH-PROOF-ROUTES.md) connect the first bad wall cell to a chain of positive intervals. Every sufficiently late failure would require at least 2,048 minority sites and 2,731 parity switches on the selected chain. The [merger bounds](GILBREATH-PROOF-ROUTES.md#which-losses-transfer-when-ancestors-merge) show when several runs force a loss on one winner and when they require many distinct top gaps.
 
 The [growing-depth Gilbreath results](GILBREATH-GROWING-CUTS.md) connect moving prime windows, sparse Sierpiński paths, the quarter-circle staircase and comparison choices hidden from Rule 90.
 

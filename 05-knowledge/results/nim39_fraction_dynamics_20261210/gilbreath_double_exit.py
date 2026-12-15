@@ -31,6 +31,64 @@ def core(word, i):
     return l, r
 
 
+def general(w, H, totals):
+    # The two exterior entries flank a full core over {0,H,2H}.
+    a = len(w)//2
+    L = R = a
+    while L and not w[L-1] % H:
+        L -= 1
+    while R+1 < len(w) and not w[R+1] % H:
+        R += 1
+    row = w
+    path = [() if L <= i <= R and y == H else None for i, y in enumerate(w)]
+    events = defaultdict(dict)
+    for T in range(1, len(w)):
+        new, hist = [], []
+        for p, (x, y) in enumerate(zip(row, row[1:])):
+            z = abs(x-y)
+            prev = path[p+(x < y)]
+            new.append(z)
+            if z < 2 or prev is None or (len(prev) == 2 and min(x, y)):
+                hist.append(None)
+                continue
+            if min(x, y):
+                prev += ((T, p, z, p+(x < y)),)
+            hist.append(prev)
+            if len(prev) != 2 or z % 2:
+                continue
+            (j, v, h, _), (k, u, _, q) = prev
+            left = v == L-1
+            assert left ^ (v+j == R+1)
+            w0 = w[L-1] if left else w[R+1]
+            assert h in {w0 % H, (-w0) % H}
+            if H % h == 0:
+                l, r = L, R
+                while l and not w[l-1] % h:
+                    l -= 1
+                while r+1 < len(w) and not w[r+1] % h:
+                    r += 1
+                assert (u == l-1) ^ (u+k == r+1)
+                totals['divisor'] += 1
+            else:
+                m = v-q if left else q+k-1-(v+j)
+                bucket = events[left, h]
+                bucket[j] = max(bucket.get(j, 0), m)
+                totals['nondivisor'] += 1
+        row, path = new, hist
+    for side in (False, True):
+        hs = {h for turn, h in events if turn == side}
+        assert len(hs) <= 2
+        if len(hs) == 2:
+            assert sum(hs) == H
+            totals['complementary'] += 1
+    for data in events.values():
+        for i in data:
+            for j in data:
+                if j > i:
+                    assert j-i >= min(data[i], data[j])+2
+                    totals['paired'] += 1
+
+
 def trace(w, totals):
     row = w
     path = [(i, ()) for i in range(len(w))]
@@ -111,6 +169,14 @@ if __name__ == "__main__":
         w = [abs(a-b) for a, b in zip(w, w[1:])]
     assert w == [4,4,2,2]+[0]*8+[4,0,4,4]
     print("three late groups, terminal row", w)
+    totals = Counter()
+    rng = Random(614)
+    for H in range(6, 25):
+        for _ in range(500):
+            side = lambda: [rng.randrange(2*H) for _ in range(5)]+[rng.randrange(1, H)]
+            w = side()+[rng.choice((0,H,H,2*H)) for _ in range(11)]+side()[::-1]
+            general(w, H, totals)
+    print("general-height cases", dict(totals))
     T = 84_000_000
     s, n = price(T)
     cap = 2*(s+n)+2*C(T)+1

@@ -54,6 +54,22 @@ $$
 $$
 This is $O_b(\log^2(T+2))$. Thus both rays and the single-payment case together supply at most $1+2(S_b(T)+N_b(T))$ runs. This estimate counts different **runs**, not the width of a solid run. No independence of ancestors was used.
 
+## Two payments at arbitrary heights
+
+**PROVED.** Let $e\ge2$ be even. On an arbitrary nonnegative cut fix a height $H\ge e$ and one interval of multiples of $H$. In a later interval of $e$'s and odd entries, count runs of $e$ reached from sites of height $H$ in that earlier interval by paths with **at most two positive payments**. The bound
+$$
+                         C_1(T)+4(S_b(T)+N_b(T))                     \tag{2}
+$$
+is uniform in **both** heights and the number of sources in the interval. Enlarge the earlier interval to its maximal such core. The one-payment proof charges at most $C_1(T)$ runs in all for paths paying at most once, since the two exit rays are the same for every source in the core. The unpaid case $H=e$ needs only one run.
+
+For two payments write $H\to h\to e$ with both drops strict. On each first exit ray let $w$ denote the single outside entry on the initial cut. The sibling at the first exit is congruent to $\pm w\bmod H$, by folding against multiples of $H$. Its value is $H-h$ strictly between zero and $H$. There are therefore **at most two choices of $h$ per ray**. This is the same residue information as the [prime exit quotient](../../../research/gilbreath_actual_prime_exit_quotient_and_exact_survival_20261215.md), used here on a general cut.
+
+If $h\nmid H$, then $h\nmid H-h$. Both contradictions in (1) work with $h$ in place of five and the known sibling $H-h$ in place of one. The counting proof for this ray and $h$ goes through unchanged, using that the final height is even with odd sites separating its runs.
+
+If $h\mid H$, every height and payment up to just before the final drop is divisible by $h$. By the route gcd identity that entire earlier support lies inside the **original** maximal interval of multiples of $h$ containing the $H$ core. The final payment exits this fixed interval since $0<e<h$. The two-ray doubling proof thus gives $C_1(T)$ runs for this group too, regardless of when the $H\to h$ payments occurred. This is at most $S_b(T)$ when two payments are possible. Summing proves (2).
+
+Consequently for one representative per run, even if their paths merge, at least the run count divided by (2), rounded up, distinct cells occur at the **third-to-last positive payment**, substituting the original source for paths with fewer than three payments. Each fixed cell has at most two payments left on the paths assigned to it, and the bound increases with the remaining time. Only total losses between fixed heights transfer to every path from the same source. The count of payment dates need not transfer.
+
 ## From an eight on the prime row
 
 An eight cannot have a neighboring two by the [modulo-three restriction](GILBREATH-LOW-ORIGIN-RUNS.md#1-the-residue-restriction-and-the-separation-clock). These local tests are above prime 3, since the first ten half-gaps have no eight. Its children reaching four must be seven, five or four. A seven comes from $(8,1)$ in either order and cannot have a zero immediately beside it, since both adjacent eights and adjacent ones are forbidden. At row two all descendants still capable of reaching four therefore have height four, five or six.
@@ -76,5 +92,7 @@ four-runs, using at most two switches per run. This excludes an eight supplying 
 **FINITE-EXACT.** Run `python3 -B gilbreath_double_exit.py` here. The [checker](gilbreath_double_exit.py) computes the constants by rational arithmetic. It traces all words over $\{0,1,6\}$ of lengths 3 through 9 and 4,000 seeded words with a divisible core and unrestricted sampled flanks from 0 through 9. Across 33,511 words it finds 93,341 two-payment paths, 381 comparisons at different ages on the same ray including 155 equalities in the second inequality of (1). Of these comparisons 93 are in separate runs of one $\{1,4\}$ block.
 
 A further test uses $(2,1^{16},(6,0)^6,0,6,6,6)$, with powers denoting repetition. At time 17 there are three late groups on a single ray with first ages $1,4,16$. The output has zeros and twos between some of them. This tests the recurrence but does not attain three runs in one eligible block.
+
+For (2) the script also uses 500 seeded words per $H=6,\ldots,24$ with eleven core letters from $\{0,H,2H\}$, a nonmultiple on each side and five more flank letters per side from $0,\ldots,2H-1$. It traces two-payment histories ending at positive even heights. There are 3,153 divisor cases, 28,189 nondivisor cases and 5,737 comparisons of distinct first ages in a common nondivisor group. Both complementary intermediate heights occur together on 2,004 rays among the nondivisor groups.
 
 **OPEN.** The two-exit estimate works at all depths. The fixed prime panel ceases to give the needed comparison for unrestricted stage start times. Additional payments may also create new boundaries after the first two. A uniform control of those later exits, or an independent bound on stage length, would be needed for a general wall argument.

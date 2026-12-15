@@ -16,6 +16,19 @@ The closest starting mechanisms were the [gcd of a whole route](GILBREATH-ROUTE-
 
 The prime-side tests are complementary. The [adjacent-split proof](GILBREATH-SPLIT-ENTROPY.md) gives many escapes from a small catalog of ordinary heights through depth $1.01\log_2\log X$ on the prime windows specified there. A neighboring sign switch forces a loss in the available interval lengths. [Projection over unknown inputs](GILBREATH-ROBUST.md) retains the obstruction with a fixed positive fraction of insertions, deletions or arbitrarily large substitutions. The [growing-depth tests](GILBREATH-GROWING-CUTS.md) go much deeper for even divisors. The [prime-run test](GILBREATH-PRIME-RUNS.md) forces odd payments in separate residue classes at dyadic drop times under its linear-window and height hypotheses. Multiple winners can share an earlier loss.
 
+## Which losses transfer when ancestors merge
+
+The [dyadic spike](GILBREATH-MERGED-SPIKE.md) gives first failures on synthetic tapes where arbitrarily many minority fours come from one five. There is only one switch. At cap five the [sharp bound for a solid run](GILBREATH-SOLID-MERGERS.md) is one source per $2^{\lfloor\log_2(T+1)\rfloor}$ fours, rounded up. A submask contribution to Pascal parity can come from a different four than the comparison winner.
+
+On actual prime half-gaps keep the **larger parent** at every step, including the choice of pivot in every positive row. Take a target of height at least two at $0\le x\le16,384$ and depth $\ge268,599,296$. The following results apply to this same chain.
+
+1. [Interpolate the switches](GILBREATH-SWITCH-RANK.md). At least 2,731 changes of parity occur across the positive bases. If a single odd stage supplies the full rank, it needs at least 8,190 switch residues. On a $\{1,4\}$ base that means at least 4,095 separate four-runs.
+2. [Use the low bit of each intervening length](GILBREATH-EXIT-MERGERS.md). At length $a$ the clock is $a\mathbin{\&}(-a)$. If it fits in the history, one of the facing winners must pay oddly within that clock. [Pair the switch masks](GILBREATH-PAIRED-MASKS.md) to see how many such tests are necessary. At most two of those forced tests can charge the same payment cell.
+3. [Separate low sources](GILBREATH-LOW-ORIGIN-RUNS.md). Suppose this winner has a $\{1,4\}\to\{0,3\}$ stage ending at three. From base time $T\ge4$, even one other run sharing the winning four's source forces a loss of at least five through three. If all boundary fours have sources at most seven, they need at least 5,460 different top sites, or 4,094 at the two exceptional depths. Disjointness follows from the divisibility of entire supporting intervals after the last payment.
+4. [Track two consecutive exits](GILBREATH-DOUBLE-EXIT.md). With two positive payments left, a common source supplies only $O(\log^2(T+2))$ runs, uniformly in its height. If all four-runs share the selected source and $T\le84,000,000$, that winner must lose at least **six** units through arrival at three. Other earlier odd stages are allowed in this assertion.
+
+The remaining alternatives are large origins that can afford the losses, many unrelated sources and longer sequences of payments. The number of dates with a payment can differ even when the total losses agree. These implications do not prove safety of the wall.
+
 ## Which estimates would suffice
 
 For a positive interval of span $d$ let $M$ be its maximum and $q\ge3$ its difference gcd. Keep only odd normalized Pascal reads. On the first $N$ prime half-gaps the estimate
@@ -43,7 +56,11 @@ Run the following from this folder with Python and NumPy. The individual notes s
 set -e
 for test in gilbreath_first_failure.py gilbreath_positive_records.py \
             gilbreath_chains.py gilbreath_chain_rank.py gilbreath_cascade.py \
-            gilbreath_split_entropy.py gilbreath_prime_runs.py
+            gilbreath_split_entropy.py gilbreath_prime_runs.py \
+            gilbreath_merged_spike.py gilbreath_solid_mergers.py \
+            gilbreath_switch_rank.py gilbreath_exit_mergers.py \
+            gilbreath_low_origin_runs.py gilbreath_paired_masks.py \
+            gilbreath_double_exit.py
 do
     python3 -B "$test"
 done
