@@ -1,0 +1,39 @@
+# Odd-field separation just beyond Reed–Solomon: one adaptive finisher
+
+The [even-field hyperoval banks](https://github.com/eliottcassidy2000/math/blob/eb45b36df038a30786f270bccd35e04e8ca0c92f/research/project11-minimal-phase-hyperoval-two-fixed-exception-lines.md) attain q+2 fixed labels in ranks 3 and q−1. In odd characteristic there is a sharp **fixed/adaptive separation by exactly one label** at the same parameters:
+
+- **Rank 3, odd q≥3, 2e+s=q−1:** fixed q+3, adaptive q+2, for every split between wrong replies and erasures.
+- **Rank q−1, odd q≥5, 2e+s=3:** fixed q+3, adaptive q+2.
+
+Multiply these label costs by r+1 at the shortest phase allowance h=r+1. The two rank-two labels interpretation at q=3 in the second bullet is excluded: its maximum distance is already three.
+
+## Adaptive: start with ordinary extended Reed–Solomon
+
+In rank d≥3 (with d≤q+1), begin with all q+1 extended Reed–Solomon labels and target 2e+s=q+2−d. Its ordinary distance is exactly that target. If the observed transcript is compatible with just one verdict, stop. Otherwise, with s' erased positions and t nonzero unerased replies, the zero verdict requires t≤e. For every departing candidate c, its distance from the all-zero word is at least q+2−d and at most s'+t+e. Therefore all these inequalities are equalities: s'=s, t=e, all candidate departures have minimum weight, match the e nonzero replies, and have their d−1 zero positions among the d−1+e **unerased positions reporting zero**. Zero and all remaining departures have spent their entire fault budget. This argument still holds for raw queries when an erased block is treated as one erased label.
+
+It now suffices to find one unused projective covector not annihilating any remaining departure. For e=0 the d−1 observed zeros give at most one projective departing direction. For e≥d the e nonzero matches identify at most one vector. For 1≤e<d the number of remaining candidates, and hence of forbidden hyperplanes, is at most
+```
+floor( binom(d−1+e,d−e) / binom(d−1,d−e) ).
+```
+Indeed any d−e selected zero positions, together with the common e nonzero replies, determine the codeword by the MDS property; each candidate contributes that many subsets of its own d−1 zeros, and these subsets are disjoint across candidates. If there are m≤q forbidden hyperplanes, their union misses at least (q−m+1)q^(d−2) projective points: after the first hyperplane, each additional one adds at most q^(d−2) points outside that first one. Meanwhile at least one forbidden hyperplane contains d−1 of the previously queried RS points, so at most q−d+2 old labels are outside the union. As d≥3, fewer old labels are outside than total uncovered labels. Thus there is a **fresh** label, and its honest answer distinguishes all remaining departures from zero.
+
+This gives a wider sufficient criterion for the adaptive q+2 budget. In rank three the count is at most three for e=1, at most two for e=2, and one for e=0 or e≥3, so it works for all splits. In rank q−1≥4 and fault load three, e=0 or 1, and the count for e=1 is d≤q. The existing adaptive lower bound [by label completion](https://github.com/eliottcassidy2000/math/blob/5870c6196da796b3dc33cd073b923999ff4944c5/research/project11-minimal-phase-mixed-faults-mds-regime.md#lower-bound-the-nuisance-can-delay-every-error-until-completion) matches q+2. No special even-field arc is needed for this adaptive step.
+
+## Fixed rank three over odd fields
+
+No q+2 points form an arc in PG(2,q) with q odd. If they did, through any arc point the q+1 lines would each contain a second arc point. Hence there would be no tangent. Counting points along lines through a point outside the arc would then give an even total, contradicting q+2 odd. Thus no fixed MDS bank of q+2 labels can work.
+
+For q+3 take a conic over F_q and add two distinct off-conic points of one tangent line. That line has just three selected points; all other lines contain at most two conic points and at most one of the added points. Hence at most three labels are annihilated by a departure, so the distance is at least q, exactly what is needed. In coordinates use (1,t,t²) plus (0,0,1) for the conic and two points (0,1,a) on its tangent at infinity.
+
+## Fixed rank q−1 over odd fields
+
+At q+2 a parity-check matrix would have rank three and every three columns independent (distance four), hence would be the impossible odd-field arc just ruled out.
+
+At q+3 use the following rank-four parity-check columns with ν a nonsquare:
+```
+(1,x,y,x²−νy²), with all q values of x at y=0,
+                 and x=0,1,2 at y=1.
+```
+The entire affine graph is a cap: on a line whose (x,y)-direction is nonzero, the coefficient of the quadratic along the line is a²−νb²≠0, so it meets the graph at most twice; on a vertical line the graph has at most one point. Thus every three check columns are independent. Also no plane contains more than q of the chosen points: the two row planes have sizes q and three; any other plane meets each in a line and gets at most four. The row space therefore has minimum distance at least three (and the matrix has rank four). Its kernel has dimension q−1 and distance at least four, and any generator columns are nonzero and projectively distinct: a zero column or proportional pair would give a weight-one or weight-two vector in the check row space. These are legitimate physical labels, giving the exact upper bound q+3.
+
+The phase-budget comparison is a problem about a surviving list, not a replacement for a source pivot. Related archive geometry: [projectively distinct Hamming checks](https://github.com/eliottcassidy2000/math/blob/d26a4b320f5e673459b46e5022ecd93082d59a09/research/project11-hidden-polynomial-calibration-one-lie-all-phases.md#fixed-banks-at-the-shortest-phase-allowance-a-sharp-hamming-threshold) also need dual distance to preserve labels; [the burned-label cocircuit law](https://github.com/eliottcassidy2000/math/blob/ce2c48ef08a88c3d8a05b872dae75c29c543fda7/research/project11-hidden-covector-all-erasure-budgets-matroid.md) prices escaping a single false kernel; [full-support gluing](https://github.com/eliottcassidy2000/math/commit/3da586446946638cbbe1259b3f5ede4f38a4e154) separates the actual displayed directions from a nominal coverage count. None of the formulas asserts a global arithmetic comparison.
