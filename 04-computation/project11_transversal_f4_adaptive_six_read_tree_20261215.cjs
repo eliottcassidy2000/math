@@ -10,14 +10,15 @@ for(let t of T)for(let [a,b] of G){
 }
 const U=(1n<<256n)-1n,Y=(1n<<16n)-1n;
 const state=new Map;let count=0;
-function go(k,a,b){
+function go(k,a,b,used){
  const c=a|b;if(!(c&Y)||!(c&(U^Y)))return true;if(!k)return false;
- const key=k+','+a.toString(16)+','+b.toString(16);if(state.has(key))return state.get(key);
- count++; let options=Q.map((Z,i)=>[i,Z.map(p=>[a&p,(a&(U^p))|(b&p)])]);
+ const key=used+','+k+','+a.toString(16)+','+b.toString(16);if(state.has(key))return state.get(key);
+ count++; let options=Q.map((Z,i)=>[i,Z.map(p=>[a&p,(a&(U^p))|(b&p)])]).filter(([i])=>!(used>>i&1));
  function pc(y){let n=0;for(;y;y&=y-1n)n++;return n;}
  if(k>=3)options.sort(([,v],[,w])=>Math.max(...v.map(([a,b])=>pc(a|b)))-Math.max(...w.map(([a,b])=>pc(a|b))));
- const t=options.some(([,V])=>V.every(([a,b])=>go(k-1,a,b)));state.set(key,t);return t;
+ const t=options.some(([i,V])=>V.every(([a,b])=>go(k-1,a,b,used|(1<<i))));state.set(key,t);return t;
 }
-const yes=Q[0].map(v=>go(5,v,U^v));
-if(yes.some(x=>!x))throw Error("six read tree");
-console.log(JSON.stringify({yes,count}));
+const yes=Q[0].map(v=>go(5,v,U^v,1));
+
+if(yes.some(x=>!x))throw Error('fresh six-read tree');
+console.log(JSON.stringify({fresh:yes,count}));
