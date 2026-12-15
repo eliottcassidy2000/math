@@ -32,3 +32,11 @@ if(ans.join()!=='3,6,9,12,15,18,21,24,27,30,33') throw Error(ans);
 ```
 
 This addresses only membership in the raw guard of this fixture. It neither locates a good placement within its band nor yields a statement about the infinite prime wall.
+
+## Fresh labels at maximal retention, and localization
+
+In [Poincaré's fresh-label convention](https://github.com/eliottcassidy2000/math/blob/2820bf7202db04abd708090baabf8802caaddc4d/research/gilbreath-288-edge-toll-mod164-and-fresh-guard-frontier.md), two placements a,b have distance |a−b| in the complete bank of distinct raw labels. Adaptive use of a subset cannot distinguish any pair at distance ≤2e: choose a full-bank answer word within e lies of each and use it to answer every query. Therefore only good placements at distance ≥2e+1 from both bad placements can be guaranteed retained. For e≤59 this maximal set has three nonempty intervals, obtained by deleting the 2e good positions on each side of each bad one, for total 543−8e.
+
+Each joining cut now has 2e+1 equivalent distinct physical probes separating its neighboring retained/failure bands. It can simulate any repetition-allowed tree: after that many physical queries to the cut, replay any further copies using its already certified majority. The simulated answers made before the majority spend at most the physical lie budget, and those made afterward spend none. The reverse lower bound follows by restricting to one point in each band, since each physical threshold on the representatives becomes one of the four cuts or a constant. Thus the two models have identical optimal read budgets at maximal retention for e≤59. This gives the exact adaptive numbers for e≤10 and the fixed formula throughout e≤59.
+
+[Ramanujan's one-lie localization comparison](https://github.com/eliottcassidy2000/math/blob/88f0b5e007089db30c4c57a4b6ef979393b4e7a1/research/ramanujan_gilbreath_alternating_guard_lie_localization.md) also extends on this five-band fixture through e=10: replacing the replay's terminal test by `if(s.filter(x=>x<=e).length<=1) return true;` produces the same list of eleven optima. Locating the band rather than only its verdict costs nothing in those cases, but locating a band is not the same as locating one of its physical positions.
