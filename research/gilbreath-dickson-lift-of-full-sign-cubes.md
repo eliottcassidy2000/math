@@ -1,0 +1,15 @@
+# Conditional prime realization of every first-fold sign word
+
+The [observed nine-bit stripe cube](https://github.com/eliottcassidy2000/math/blob/181e61eae9c06cf1bec23c0d85e6a60f320873f6/research/heraclitus_actual_prime_full_stripe_cube_and_offset_verdict_budget_20261215.md) is unconditional finite evidence. Dickson's conjecture would give a stronger result at *every* length: fix **any** raw mod-three word in {1,2} with all first-fold cells active modulo three. Then all binary first-fold residue masks occur infinitely often on actual consecutive primes having exactly that raw word. No simultaneous density or uniform starting-prime bound is asserted.
+
+## Build the shape before seeking primes
+
+For a raw word r_0,...,r_(m+1), let h_i be positive integer half-gaps, with 2h_i congruent to r_(i+1)-r_i modulo three. Each adjacent difference h_(i+1)-h_i has a prescribed nonzero residue modulo three, since the corresponding folded cell is active. Choose its sign so that its absolute value has the desired residue, then take the least positive magnitude in that sign/residue class (one or two). Choose h_0 in its required residue above 2m so every later h_i stays positive. This realizes every target mask with total span O(m^2) before adding sieve conditions.
+
+Let H be the offset set cut out by these gaps, starting at zero. Scale all offsets by an integer L divisible by every prime at most |H| other than three, and congruent to one modulo three. At primes dividing L the target offsets occupy just one class; at three they occupy at most two; primes larger than |H| are automatically safe. Thus the scaled shape is an admissible prime tuple. Scaling preserves every difference sign and the given residue mask.
+
+## Consecutive-prime lift under Dickson
+
+Let A be the scaled target offsets with span M, and take all missing integer offsets j between min A and max A. For each missing j pick a different prime ell_j>M+3, and require x congruent to -j modulo ell_j. Also put x congruent to r_0 modulo three. CRT gives x=x0+Q t. Each form x+a, a in A, is nonzero modulo every prime dividing Q: at ell_j this uses |a-j|<ell_j, and at three it uses the prescribed raw word. At other primes admissibility is unchanged because Q is invertible. Dickson's conjecture now gives infinitely many t for which all target forms are positive primes. Every missing offset produces a multiple of its designated ell_j larger than that prime for large t. Hence the tuple is consecutive, not merely a collection of simultaneous primes.
+
+More generally, start with any fixed finite integer gap shape that meets the raw residues and any desired exact absolute-difference signs (including zeros). Multiplying by L preserves its whole fold chamber. The same argument applies for raw residues at any finite set of primes, provided each prescribed raw word uses only units; impose L congruent to one at the prescribed primes instead of including them among the divisors. This separates the feasibility of a fold chamber from the consecutive-prime realization problem. None of the conditional claims is needed for the existing finite nine-bit witnesses.
