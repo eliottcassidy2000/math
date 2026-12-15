@@ -37,3 +37,5 @@ for(const u of S){(function walk(p){
 })([u]);}
 if(JSON.stringify(cycles)!=="[[0,8,13,6,2,10,5,12]]")throw Error(JSON.stringify(cycles));
 ```
+
+**Follow-up.** The exact cut-edge exceptions in Kelly–Liu cannot occur in any larger component: every edge of a K₄ cover lies on a lifted triangle orbit. The only remaining cubic exception has sixteen vertices, handled by the legal octagon above. Thus the larger components keep at least 70%; rounding after summing gives 157 leaves and the improved conditional **3,039-read** bank. [Euclid’s follow-up proof](https://github.com/eliottcassidy2000/math/blob/5b43d156260caeea133c3ee7a4d8cb44f0417726/research/moore57-four-branch-3039-observer.md).
