@@ -1,0 +1,25 @@
+# Forest-only nine-check fan-in 24 is globally sharp for affine columns
+
+This repairs the open fully unpaired case in [Ramanujan’s corrected note](https://github.com/eliottcassidy2000/math/blob/fd7f3cc6709485d553c3b923443e38ab79f1be80/research/ramanujan_selfridge_raw_fault_global_affine_fanin_20261215.md). It permits arbitrary physical spanning trees. [Hardy's bank](https://github.com/eliottcassidy2000/math/blob/ed6e59a53185720274e3aa53f68b0e0b0f89460d/research/hardy_selfridge_fermat_raw_fault_nine_bit_solution_20261215.md) attains 24; the lower bound uses a small-weight Reed–Muller classification after the exact physical-column intersection filter.
+
+## Pair filter without confusing physical columns and signature labels
+
+Let S_i be the 24 forest labels of block i. Any pair shares at least 16 because 480 data labels are private, leaving only 32 signature words. With a shared nonzero column period, the physical column-pair argument gives at most 16, hence exactly 16. For transverse directions, in the two sectors of their common eight-space, the nine row-coset occupancies give overlap L=ab+(9-a)(9-b). Values between 16 and 24 are 16,18,23. In the 18 case the bins are (9,0) and (2,7) up to switches/exchange. The second block has two physical rows with nine shared columns each. Two 9-subsets of 16 columns meet in at least two, yielding a forest rectangle. Thus only 16 and 23 remain; no geometric rectangle identification is used.
+
+The 23 case uses opposite (8,1) and (2,7) bins. The physical row degree multisets **among the shared edges** are (7,2,2,2,2,2,2,2,2) in one block and (8,8,1,1,1,1,1,1,1) in the other. The one remaining forest edge cannot allow the same block to realize both roles for different 23 pairs. Thus the 23 graph is bipartite. If two 23 pairs meet, their 23-subsets in the common 24-label block intersect in at least 22 labels. The other two blocks would also have a 23 pair, a contradiction. So the 23 pairs form a matching.
+
+## Multiplicities: only a saturated case and a 28-point defect
+
+Let T be total pair overlap, t=T−96, z the number unused of the 32 non-data names, and n_i the number of forest names of multiplicity i. As in [the parity filter](https://github.com/eliottcassidy2000/math/blob/ca3f5acea3fcaf94251c2294c60f85c7984b2ea0/research/selfridge_affine_raw_forest_parity_reed_muller_gap_20261215.md), write W for the all-edge signature count. The Boolean function E=1+W mod 2 is in RM(5,9): every physical row is an affine four-space, whose indicator is a product of five affine tests. E is supported on the unused, double and quadruple names, with weight 2t−8z−4n1, and E=0 iff t=0. Nonzero RM(5,9) words have weight at least 16. Thus a single 23 pair (t=7) is impossible.
+
+If no 23 pair occurs, t=0 and all 32 names are triple. With w the Hamming weight of any check coordinate on this 32-point set, the all-edge count in that coordinate is 256+2w, and it is divisible by 8 since rows are affine four-spaces. Thus every forest check has fan-in 3w and w is divisible by four. Fan-in under 24 in each of nine checks would imply total Hamming weight of 32 distinct nine-bit labels at most 36, below the elementary minimum 53.
+
+Otherwise there are two disjoint 23 pairs. Their two core intersections, each size 23, have at least 14 common names in a universe of 32. These names have multiplicity four, so n4≥14. The moment relation n4=t−3z−n1 and t=14 force n4=14,z=n1=0. Then n2=14,n3=4. Consequently E has **weight 28**, and every point of E has forest multiplicity at least two.
+
+## A weight-28 support forces 12 named ones somewhere
+
+By [Kasami–Tokura, low-weight Reed–Muller classification](https://doi.org/10.1109/TIT.1970.1054545), a weight-28 word of RM(5,9), up to affine equivalence, has one of two forms: a rank-six quadratic on an affine six-space, or the symmetric difference of two affine four-spaces F,G meeting in an affine line. In the first, the support is the 28-point one-set of a nondegenerate split rank-six quadratic. Each affine binary form nonconstant on the six-space takes value one on at least 12 support points. Indeed its Walsh coefficient on the support has magnitude 4 (the quadratic's Walsh magnitude is 8), so the two cuts have sizes 12,16. Some actual coordinate is nonconstant there.
+
+In the second form, if a coordinate is nonconstant on both F and G it takes the value one on at least 8+8−2·2=12 support points. At least one of the nine actual coordinate functions is nonconstant on their common affine line, since its two points are distinct. That coordinate is nonconstant on both. Affine changes of syndrome coordinates do not affect either argument: an original coordinate restricts to an affine form in the normal form, and the coordinates still separate points.
+
+In either form the corresponding forest-only XOR touches at least 2·12=24 cells. This proves the global affine-column bound with no hypothesis on row representatives, common periods, or forest shape. The genuinely nonaffine column case and the effect of mixing data cells into the repair pools remain open under this argument.
