@@ -18,6 +18,12 @@ Pair consecutive emitted positions for the universal lower bound; one driver fol
 
 If the aim is to make *all* addresses depend on just two adjacent original addresses, rather than only the emitted tail, the sharp worst minimum is ceil(log₂ A) folds (A≥1). In reverse composition order the image interval starts at [0,A]. Folding an interval of integer diameter w has image diameter at least ceil(w/2), regardless of its position. To attain the bound while preserving [0,w] at each step, fold at a=ceil(w/2), giving exactly [0,ceil(w/2)]. Reverse the resulting list of centers for the physical driver order. Opposite parities cannot merge, so two is the minimal final size. This prices address compression, not just repair of the emitted suffix.
 
+## Even the two largest consecutive centers attain every asymptotic edge cost
+
+For A≥2 allow only A−1 and A. A physical pair (A−1,A) gives the pullback T=F_(A−1)∘F_A, which is exactly |x−1| on [0,A]. The independent [restricted-reset analysis](https://github.com/eliottcassidy2000/math/blob/75bfb36a16860bd5443a736f5d890d3e1138a3bf/research/weil-gilbreath-bounded-fold-address-gcd.md) gives the sharp reset of 2A−3 centers for this alphabet. Explicitly T^(A−2)∘F_(A−1) maps [0,A] onto {0,1}.
+
+To **choose which** source pair survives, prepend (A−1,A) repeated A−1−b times, then a single A, then use the reset. The overall pullback applies T^(A−1−b)∘F_A to the reset image {0,1}, giving {b,b+1}. The whole register now depends on the chosen pair and still separates parity. Every later emitted address alternates between that pair, regardless of the subsequent bounded choices: the image cannot grow, while the nearest-neighbor walk cannot stay on one address. Thus the unrestricted optimum asymptotic cost is attained even by two consecutive large centers, although the earlier most rapid settling-index formula was for the full alphabet. The sharp unrestricted midpoint count was also obtained independently in the [reset-word note](https://github.com/eliottcassidy2000/each-problem/commit/336bf563f5d970a9b706e7f3589521355aa8c2b0).
+
 **Replay.** Append an artificial center 20 to the omit-23 reverse half-edge list (2,3,3,4,1), so the ceiling is 34. With bound A=8 the first adjacent accepted pair is at register addresses 6 and 7. The driver 7,1,1,… emits five holes and then only accepted slots, and no admissible driver can start the permanent clean suffix earlier. The check also tests all eligible pair addresses and the exact halving construction up to A=128.
 
 **Archive routes.** The bounded reflection register keeps the named positions, not just counts. The [cooled prefix Rule 90 clock](https://github.com/eliottcassidy2000/math/blob/0ff511455718070268ae04dabb96451a784c85cf/research/gilbreath-cooled-prefix-dyadic-period-and-rule90-time.md) has a separate nonexpansive action on heights; this argument uses parity-preserving steps of composed address maps instead. The [metric chart seam](https://github.com/eliottcassidy2000/abstract-structures/blob/334667a4129076e198ceaa2043a9a281e0f4e5f0/abstract-concepts/finite-transfer-cost-separability-and-seam-matching.md) similarly requires compatible named endpoints rather than independent marginal minima. None of this lets us choose the next consecutive prime gap or shows that its driven ledger avoids holes.
@@ -53,4 +59,10 @@ const start=reg.findIndex((v,j)=>v&&reg[j+1]);
 if(ex.b!==34||start!==6)throw Error(JSON.stringify([ex.b,reg,start]));
 if(emit(8,[7,1,1,1]).ret.map(j=>reg[j]).join("")!=="0000011111")throw Error("fixture");
 
+for(let A=2;A<=32;A++)for(let b=0;b<A;b++){
+ const pair=n=>Array.from({length:n},()=>[A-1,A]).flat();
+ const word=[...pair(A-1-b),A,...pair(A-2),A-1];
+ const v=emit(A,word).v;
+ if(Math.min(...v)!==b||Math.max(...v)!==b+1||v.some((x,i)=>x!==v[i%2]))throw Error("large-center steering");
+}
 ```
