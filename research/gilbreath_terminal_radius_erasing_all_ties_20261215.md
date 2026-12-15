@@ -21,6 +21,10 @@ This agreement of the two observers is not universal even if **all labels are pr
 ```
 Its only tie on the affected path is at row 3, and its upward strict radius *after erasing ties* is 13. Replacing 647 by the prime 653 preserves every retained nonzero comparison sign and the entire mod-6 triangle, but changes the last wall value from 1 to 7. Only the erased tie becomes nonzero. Both terminal labels really are prime; the tape is not consecutive. This separates the tie-erasure hypothesis from passing any finite wheel.
 
+## Erase the apex sign as well
+
+Stop the radius calculation one fold before the apex: the upward radius is then 1 at 19,996 endpoints and unbounded at exactly 5, 7, and 11. Since a different odd label must move by at least 2, all other endpoints are still locked against upward odd replacements. In all these locked cases the decisive pre-apex observation is a contracting output of height 2. The variant records `rp` immediately before the `i===n` update below. Removing the apex sign is important: the statement no longer uses the sign of the very comparison being checked. It still assumes the earlier labels and the true nonzero interior sign observations, not just an analytic bound for their distribution.
+
 ## Reproduce the prime census
 
 ```js
