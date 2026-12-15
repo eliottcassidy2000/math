@@ -1,0 +1,21 @@
+# Characteristic 13: an 18-mark code cannot contain any saturated smaller block
+
+Use the [rank 1–4 characteristic-13 capacities](https://github.com/eliottcassidy2000/absolute-shtuka/blob/29ec8992a57be7429f71f2c522439ffdf23b9620/sources/project11-characteristic13-seven-mark-translation-quotient.md), respectively 3,7,10,14. A set of marked columns is admissible if all its Boolean subset sums are distinct.
+
+**General splitting rule.** Let B be any selection of columns lying in a proper subspace U, with subset-sum set S. In every projected Boolean sum of the other columns in V/U, the corresponding original sums supply pairwise disjoint translates of S inside a single coset of U. Thus the projected maximum fiber size is bounded by the translation packing number of S in U. In particular it is one whenever S−S=U. A block that saturates the admissible capacity of U necessarily has S−S=U: a missing difference would allow the corresponding vector to be appended, since S and its translate would be disjoint.
+
+In rank five with 18 marks, a saturated block in rank r=1,2,3,4 would force the rest to be admissible in rank 5−r. But the sum of the two applicable capacities is 17 in every case. Consequently any 18-mark example has **at most 2,6,9,13 marks in every subspace of dimensions 1,2,3,4**, respectively. This excludes all extensions that retain a full seven-mark rank-two building block anywhere, even if every other column meets that block obliquely and is globally entangled with it. It also excludes a saturated rank-one ternary block.
+
+## If a rank-two plane has six marks
+
+Those six marks occupy exactly 64 of 169 sums, so at most two disjoint translates fit in a coset. Any 18-mark example with such a plane would therefore project its remaining 12 Boolean marks into F₁₃³ with fibers of size at most two. The projected 4096 Boolean words land in 2197 targets, so at least 1899 targets are double fibers. There cannot be an 11-mark Boolean-injective restriction, since the rank-three capacity is ten. Hence for each coordinate i there is a collision relation avoiding i.
+
+The fiber-two condition itself has an exact signed-circuit formulation. Call a nonzero ternary kernel word a collision relation, identifying w with −w. For two distinct relations w,w', their supports must share both an index with agreeing nonzero signs and an index with disagreeing nonzero signs, in either choice of orientations. This condition is also sufficient for fibers of size at most two. Indeed w is realized as x−y with x,y Boolean exactly when the entries of x at the signed support are prescribed (1 for +, 0 for −). A triple fiber is exactly a word x that can be prescribed as the initial word for two distinct relations in some orientation. The two prescriptions are incompatible in either orientation exactly when the two supports have both types of sign overlap. Reversing one fixed relation gives incompatible prescriptions automatically.
+
+An additional exact count: a relation w of support k yields 2^(12−k) unordered collision pairs. With fibers ≤2 these pairs share no endpoints across the unoriented relations, and
+`1899 ≤ Σ_[w] 2^(12−|supp(w)|) ≤ 2048`.
+The first bound is total words minus the number of occupied targets, and the second is half the words. Thus the problem on this branch is reduced to a finite jointly signed packing test, not a free-form search or a claim that rank five is settled.
+
+## Archive transfer
+
+[Signed and ordinary Davenport circuits](https://github.com/eliottcassidy2000/math/blob/416d306837b54d5668725212a6eed26c4bf77840/05-knowledge/results/balanced_native_20261023/CIRCUITS.md) separate the actual signed support from an unsigned count. [Modular friezes](https://github.com/eliottcassidy2000/math/blob/416d306837b54d5668725212a6eed26c4bf77840/research/wedge_idempotent_frieze_factoring_and_alternation.md) suggest retaining the common lift after projection. The [Golay centroid stabilizer](https://github.com/eliottcassidy2000/math/blob/c275ecc75826257b8c213ef6e4a1d746eff3e265/05-knowledge/results/hadamard_ternary_golay_11_centroid_signed_stabilizer_20261212.md) makes the distinction between a sign attached to each fiber and a jointly consistent signed action. Here the overlap constraint must be satisfied in the same frame for all relations.
