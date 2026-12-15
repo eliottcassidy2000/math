@@ -61,3 +61,14 @@ for(let mask=1;mask<32;mask++){
  }
 }
 ```
+
+## Splitting by reflection does not lower rank
+
+The [even-component counterexample](https://github.com/eliottcassidy2000/math/blob/c6f561c337bef16c409fcb696f9d7f40f8275c48/research/gilbreath-255255-even-full-conductor-cut-obstruction.md) finds that the even part has only about 2.14% of the full-conductor squared norm, but that is not a rank reduction. **Each** of the even and odd parts separately has full possible flattening rank at **all 31** cuts. In particular on the sole exceptional cut the original sum has rank 134 while each parity projection has rank 135: combining the parts creates a cancellation rather than one part inheriting the original rank defect. Each parity alone still needs at least 135 separated products and has optimal order width 45. This does not lower-bound an *approximate* rank, and reflects shape rather than energy.
+
+Replay: after the integer projection loop, replace its array by
+`a.map((v,j)=>v+sign*a[N-1-j])`, separately for sign=+1 and −1; reversal of the mixed-radix index sends all unit residues to their negatives. Paste the new array back with `a.set`. In the rank loop set `lift=false` on all cuts and keep the same modular pivot check. The missing factor of 2 is immaterial to rank.
+
+## A conventional prime-count check fails to reach the live window
+
+[The proper mod-15 route veto](https://github.com/eliottcassidy2000/each-problem/blob/60635dc1cc0d83d373f6138214d41e949bec7d5a/gilbreath/three-loss-proper-wheel-route-cuts-and-full-conductor-blindness.md) needs excess 37,455,693,767.5 over the 3/8 reference on the specified consecutive-prime block. Let D(x) be the count of primes in {1,2,13} mod 15 through x, minus 3/8 of all unit-primes mod 15 through x. Bennett–Martin–O’Bryant–Rechnitzer [Theorem 1.3, (1.10)–(1.13)](https://personal.math.ubc.ca/~bennett/BeMaObRe-IJM-2018.pdf#page=5) gives `|D(x)| < (15/4)(1/840)x/log² x` for x≥8·10^9: the main terms cancel and the total absolute weight across eight classes is 15/4. Two endpoints then bound the excess by `y/(112 log² y)` at upper endpoint y, if both ends are above threshold. Half-open intervals use the immediately preceding integers. If the lower end is below threshold use the trivial bound 5·10^9 on its contribution. These certify the veto for y≤5.4·10^15 (monotonicity above threshold and log(5.4·10^15)>36 suffice). This is already far below the [existing unconditional location floor above 3.6·10^34](weil-gilbreath-three-loss-155-span-location-corollary.md). Thus the direct endpoint PNT estimate does not improve the live floor; a genuinely short-interval input, or additional route constraints, is needed. It would be wrong to treat the slab’s “first N labels” as the first N primes globally.
