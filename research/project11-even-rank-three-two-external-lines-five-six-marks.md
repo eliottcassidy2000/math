@@ -8,7 +8,7 @@ For t=2 or 3, the average number of common neighbors of a t-subset of one shore 
 [
 q\binom{q/2-1}{t}/\binom qt.
 ]
-If this is strictly greater than two, some t-subset has three common neighbors. For t=2 it exceeds two at q=16 and thereafter; simplifying gives (q−2)(q−4)/(4(q−1)). For t=3 it exceeds two at q=32 and thereafter; the expression simplifies to (q−4)(q−6)/(8(q−1)). The displayed rational functions are increasing on these ranges. Thus we obtain respectively 2+3 and 3+3 new marks, with every joint comparison across the two chosen subsets certified external.
+If this is strictly greater than two, some t-subset has three common neighbors. For t=2 it exceeds two at q=16 and thereafter; simplifying gives (q−2)(q−4)/(4(q−1)). For t=3 it exceeds two at q=32 and thereafter; the expression simplifies to (q−4)(q−6)/(8(q−1)). Both expressions increase on the stated ranges, as is also immediate from the original product formula. Thus we obtain respectively 2+3 and 3+3 new marks, with every joint comparison across the two chosen subsets certified external.
 
 Every line carrying two or more new marks is external: either it is L or M, or it joins one on each shore. L and M each carry at most three new marks, and a cross line carries exactly two. All other lines retain at most two old marks and one new mark. The combined sets therefore keep the line cap of three at sizes q+7 and q+8, yielding distances q+4 and q+5. For each case a bank one smaller would require line cap two, an arc larger than q+2; counting lines through one selected mark excludes it. Singleton excludes still smaller banks. This proves the sharp fixed values in the stated ranges, not an adaptive lower bound above Singleton or a claim that the sufficient field thresholds are sharp.
 
