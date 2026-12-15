@@ -8,9 +8,11 @@ b(D) = ceil(4D/3).
 ```
 The exact adaptive cost with e wrong replies and s erasures is therefore **ceil(4(e+1)/3) + e + s**, by the [general adaptive reference identity](https://github.com/eliottcassidy2000/math/blob/a1a75faa01567b2f8b39a9854be30a9264ef47f3/research/gilbreath-248-three-flag-adaptive-all-fault-budgets.md). That identity uses only equality with a known reference answer and holds for a mixed modular alphabet as well. A fixed bank costs ceil(4(2e+s+1)/3). In particular there are exact four- and six-read adaptive strategies against one and two wrong replies, respectively. These two adaptive minima stay exact even if moduli four and five are also allowed.
 
+The same low-budget bank was found in parallel by [Euclid](https://github.com/eliottcassidy2000/math/blob/d1ad9c493a6f5f6515e04bbb4dd766260b61e891/research/gilbreath_248_combined_guard_ternary_modular_fault_bank.md); the four-witness bound below closes the entire mixed-binary/ternary distance frontier.
+
 ## Upper bound, using only modulus three
 
-Keep x=a+f mod 3 and y=d mod 3. The depth-175 sentinel condition forces passage when x=y=0: x=0 implies a=f=0 since a,f are bits, and y=0 excludes the deep failure d=5. More directly, each failure in the cited projection has f=1, or both a=b=1, or the deep event d=5; each makes (x,y) nonzero. Four query forms x, y, x+y, x−y detect each nonzero pair in exactly three places. Use full four-form blocks and, for residual distance one or two, respectively two independent forms or three distinct projective forms. This yields ceil(4D/3). Every form is one positive weighted interval followed by reduction: take [16,98], and replace any zero coefficient by 3 and any negative coefficient by its positive residue modulo 3.
+Keep x=a+f mod 3 and y=d mod 3. The full guard passes whenever x=y=0: x=0 implies a=f=0 since a,f are bits, and y=0 excludes the deep failure d=5. More directly, each failure in the cited projection has f=1, or both a=b=1, or the deep event d=5; each makes (x,y) nonzero. Four query forms x, y, x+y, x−y detect each nonzero pair in exactly three places. Use full four-form blocks and, for residual distance one or two, respectively two independent forms or three distinct projective forms. This yields ceil(4D/3). Every form is one positive weighted interval followed by reduction: take [16,98], and replace any zero coefficient by 3 and any negative coefficient by its positive residue modulo 3.
 
 ## Four actual failure witnesses bound even mixed binary and ternary reads
 
@@ -26,3 +28,5 @@ The last three all fail because the +98 descent is insensitive to these earlier 
 The six-residue theorem rules out any single observation separating all failures if the modulus is at most five. Consequently for an alphabet bound of five (or four), b(D)≥D+1 for D=1,2,3, since with only D queries each would have to separate every failure. The ternary construction attains these three floors. For larger D this does not claim optimality at modulus ceilings four or five.
 
 These are finite observer budgets under the supplied height constraints, not estimates for actual prime gaps, and neither the two ternary coordinates nor the four test rows decode the full guard report.
+
+The projection and witness arithmetic were checked on all 1,476 failing projected tuples and all 64 binary and 729 ternary coefficient vectors.
