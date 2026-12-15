@@ -13,6 +13,14 @@ Let \(u=d\bmod p\). The second condition says that \(u\) is in the kernel of the
 
 For \(|S|=1\), \(D\equiv0\bmod p^2\) recovers the \(p^3\) modulus in the original line value. If \(2\le|S|\) but no nonzero codeword fits, all omitted original values are still fixed mod \(p^2\); a pair of opposite changes of size \(p^2\) shows that the stronger per-coordinate modulus \(p^3\) no longer holds. Once a codeword fits, a coordinate in its support can change already at the \(p\)-digit.
 
+## The threshold is \(2p\) for every prime
+
+The rank-three character corollary can also be proved at every prime by a short affine argument (compare the general projective-code results of [Bagchi and Inamdar](https://doi.org/10.1006/jcta.2002.3265)). Suppose a nonzero projective codeword had weight \(w<2p\). A line cannot meet its support in exactly one point because its line sum is zero. If every line met the support, counting incidences would give \(w(p+1)\ge2(p^2+p+1)\), which is impossible at that weight. Delete a disjoint projective line and regard the codeword as a function on \(\mathbb F_p^2\), now summing to zero on every affine line.
+
+Affine line indicators span the evaluations of all polynomials of total degree \(\le p-1\): the indicator of \(\ell=c\) is \(1-(\ell-c)^{p-1}\); summing over \(c\) gives 1, and the shifted powers span all powers of \(\ell\) by Vandermonde in \(c\). For each degree \(j\le p-1\), powers of \(x+ty\) for \(j+1\) distinct slopes span all binary homogeneous monomials of that degree, since the binomial coefficients are units. The orthogonal complement of these evaluation vectors consists exactly of evaluations of polynomials of total degree \(\le p-2\): monomial products have total degree at most \(2p-3\) so at least one variable has exponent below \(p-1\), giving zero upon summing over the plane. The two polynomial spaces have dimensions \(p(p+1)/2\) and \(p(p-1)/2\), which sum to \(p^2\); their evaluation maps are injective since each variable degree is below \(p\).
+
+A nonzero polynomial of total degree at most \(p-2\) has at most \(p(p-2)\) zeros on the affine plane by the elementary polynomial root bound (or Schwartz–Zippel). Its word therefore has at least \(2p\) nonzeros, a contradiction. Two distinct projective line indicators differ on exactly \(2p\) places and attain the bound. Thus \(2p-1\) arbitrary omissions preserve the lower digit and \(2p\) suitably placed omissions can hide it, for every prime \(p\). The explicit binary and ternary replays also classify the minimum patterns in those two cases.
+
 ## Binary and ternary examples
 
 Over \(\mathbb F_2\), the seven-point code has seven nonzero words, all weight four. Over \(\mathbb F_3\), the thirteen-point code has enumerator
