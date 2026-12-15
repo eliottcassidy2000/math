@@ -29,3 +29,33 @@ With B<=47 one may pad to B=47 by unchanged pins, or use the same bounds with fe
 ## The pencil gives an upper witness
 
 At a root v, move every neighbor but one, say u. The moved vertices are pairwise nonadjacent. The remaining vertices are u and the 56 vertices on its branch at distance two from v: a vertex in a branch has a unique neighbor in the first layer, and no edges within its own branch. They form a star, so 56 moves suffice. In this *same rooted pencil*, omitting two centers instead of one leaves their branches joined by a perfect matching, because a vertex has exactly one neighbor on each other branch (girth five gives at most one and degree gives equality). The two surviving centers and any two matched pairs give a hexagon. Omitting additional centers retains this obstruction. Thus 56 is sharp among moved-only subpencils, not necessarily among arbitrary mixed placements.
+
+
+## Follow-up: 51–56, with an all-moved requirement at 51
+
+Keep the valid short-path inequality (1): pentagons are legal, so a girth-seven shortcut would be invalid. Incorporate [Shannon's charge bound](https://github.com/eliottcassidy2000/math/blob/e0c198d084351e23856cca3fdc01e9bc6bcf4e81/research/moore-guard-overlap-credit-degree57-lower-bound.md) on unchanged reads: charge at most min(57s,sm), so the corrected degree lower bound is the maximum of m/50−8, delta, and 57−k−min(57s,sm)/m+delta D/m.
+
+A rooted concentration cap narrows the entire search. If k0 moved pins lie among the neighbors of any root and q=B−k0 remain, at least two omitted branch centers survive, since q other pins can each delete at most one center and B<=55. Each of those two branches can lose at most one leaf per extra pin (a move on that branch would delete its center; a move elsewhere can hit only one leaf in the branch). If q<=27, at least two of the 56 cross-matching edges survive, giving a hexagon. Hence k0<=B−28 in every neighborhood. When this argument uses q<=27 the root is already deleted, so it cannot itself serve as an extra pin.
+
+Let t be the largest common-neighbor block of moved vertices. Counting pairs gives D>=ceil(k(k−1)/t). As in [Weil's overlap-gap argument](https://github.com/eliottcassidy2000/math/blob/058e737851d1fb5519b5a13a41dbf2e57c3c6108/research/weil-moore-57-pin-lower-bound-51-overlap.md), a largest block contributes t−1 directly, and every pair linking that block to its complement is charged separately: another block meets the largest in at most one vertex, so its contribution t_w−1 pays for all these cross pairs. Hence D>=t(k−t)+t−1. Minimize the maximum of the two bounds over 2<=t<=B−28. Using the spectral 917 cap, the resulting pentagon-safe screen excludes B=50, and at B=51 admits only 51 moves with residual order 673–917. These are arithmetic candidates, not constructions. The following exact replay pads smaller budgets with useful unchanged pins, and skips k<2 because even the elementary union bound cannot then approach 917.
+
+```js
+for(const B of [50,51]){
+ const survivors=[],T=B-28,d=57,n=3250;
+ for(let k=2;k<=B;k++){
+   const s=B-k,bits=[];
+   for(let t=2;t<=Math.min(k,T);t++)bits.push(Math.max(t*(k-t)+t-1,Math.ceil(k*(k-1)/t)));
+   const Dmin=Math.min(...bits);
+   for(let m=1;m<=917;m++){
+     const D=k*58+s-n+m;
+     if(D<Dmin)continue;
+     const denom=50n*BigInt(m);
+     const a=BigInt(Math.max((m-400)*m,50*(d-B)*m,
+       50*((d-k)*m-Math.min(d*s,s*m)+(d-B)*D)));
+     if(denom**3n+a*denom**2n+a*(a-denom)**2n<=BigInt(m)*denom**3n)
+       survivors.push([k,m]);
+   }
+ }
+ console.log(B,survivors.length,survivors[0],survivors.at(-1));
+}
+```
