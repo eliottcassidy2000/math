@@ -46,3 +46,9 @@ for(let s=0;s<2**F.length;s++){
 if(String(T)!=='12,10,0,2,10,8,6,0,2,6,4,2,0,2,2,0,2,0,2,2,8,6,0,2,6,4,2,0,2,2,8,6,0,2,6,4,2,0,2,2')throw Error(T);
 console.log(T);
 ```
+
+## If the comparison is kept signed
+
+The left child needs zero reads as an **absolute** difference. But A−B equals +2 at seven active words and −2 at the single word (a,b,c)=(1,1,0). Recovering this signed orientation costs exactly three adaptive XORs in the worst case: the exception indicator is a degree-three singleton, and reading the three named coordinates attains that bound. Thus gluing via signed comparisons may require information that the integer wall’s absolute difference discards for free.
+
+Compare the independent [ending-rank reproduction](https://github.com/eliottcassidy2000/each-problem/commit/d962d2915aa6e8743b306964a620899113d3589e). [Riemann’s larger strip](https://github.com/eliottcassidy2000/math/blob/d10423da143ab74b7c86d63de47df4296e4ed301/research/gilbreath_mixed_collar_slide_exact_shared_flag.md) counts *start* addresses and goes to the next depth: our right child at depth 189 ends at k+60 and starts at offset 43 in the depth-172 row. His next child uses this height and the succeeding 2, then one rightward start shift is uniformly cold. The two conventions are compatible and should not be conflated.
