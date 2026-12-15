@@ -1,5 +1,7 @@
 # A wheel through prime 17 excludes the Mersenne cold band through 3M+1
 
+**Scope correction (2026-12-15):** The [archived reverse-Lucas argument](https://github.com/eliottcassidy2000/abstract-structures/blob/cb665889ef48a52ff4f7cfe0b37ea9323e381e55/cards/marked-ray-escape/gilbreath-two-unit-mersenne-reverse-word.md#unconditional-exclusion-of-every-odd-two-unit-first-failure) already excludes every anchored odd two-unit route without a cap. The wheel bounds below are valid constraints on *unanchored* residue bands; the capped wall implication is subsumed and there is no open uncapped case in that exact anchored lane.
+
 **Scope.** Use actual consecutive odd primes and their positive half-gaps. A *first* normalized prime-3 wall failure of height M−1, M=2^k≥4, with a physical larger-parent route from top height M+1 must have **a half-gap ≥4M+1 inside the newest marked support**. This closes one capped lane and does not rule out the uncapped lane or other first failures, so it is not a proof of Gilbreath.
 
 ## What the wheel certifies
