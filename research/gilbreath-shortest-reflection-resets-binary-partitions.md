@@ -7,7 +7,7 @@ Use the bounded address register on [0,A], with folds F_a(j)=|j−a| and integer
     (1−y x^(2^m))^−1
       × product_(0≤j<m) [1 + sum_(e≥1) x^(2^j e)(1 + y^e)].
 
-In particular the unweighted count is the number of binary partitions of **any** integer from 0 through s using parts 1,2,…,2^(m−1). The words that minimize movement *and* fold count are counted by the binary partitions of **s itself** using those parts. For A=13,b=1, the distribution is 2+2y+y²+y³: of the six shortest words, two attain minimum movement 12. For deficits s<2^m the binary-part restriction in the cumulative count is vacuous.
+In particular the unweighted count is the number of binary partitions of **any** integer from 0 through s using parts 1,2,4,…,2^(m−1). The words that minimize movement *and* fold count are counted by the binary partitions of **s itself** using those parts. For A=13,b=1, the distribution is 2+2y+y²+y³: of the six shortest words, two attain minimum movement 12. For deficits s<2^m the binary-part restriction in the cumulative count is vacuous.
 
 ## Exact marked encoding
 
@@ -18,13 +18,13 @@ Writing u=b−w_m, telescoping widths and then movements gives
     s = 2^m u + sum_(0≤j<m) 2^j e_j,
     M − (A−b) = u + sum_(0≤j<m) ε_j e_j.
 
-Conversely, start with any such representation of s with u,e_j≥0. Set w_m=b−u and successively w_j=2w_(j+1)−e_j. Along the reconstructed sequence, 2^j w_j=A+sum_(i<j)2^i e_i, whereas w_(j+1)≤b·2^(m−j−1). Thus w_j>w_(j+1), including the smallest width, so both designated centers are legal and positive. Their locations reconstruct the original word, with order reversed for chronological output. This proves the colored generating function. At y=1 use product_(j<m)(1+x^(2^j))=(1−x^(2^m))/(1−x). At y=0 one must have u=0 and ε_j=0 on each positive e_j, giving the ordinary binary partition function with no unused slack. The global lower bound M≥A−b follows for any length from w_j−w_(j+1)≤a_j for intervals [0,w_j] on shrinking steps; more generally, directly from F_a(j)≥j−a applied to the maximal initial address, and from inclusion of the image in a nonnegative interval with lower endpoint not fixed if there are nonshrinking steps. To handle that last point without assuming the interval is rooted, note that after movement M a width can decrease by at most M: track the interval’s upper endpoint H and lower endpoint L; starting L=0, induct H−L≥A−Σ a using the three center locations. If a≤L width is unchanged; if L<a≤H, new width=max(a−L,H−a)≥H−a≥(H−L)−a; if a>H width is unchanged. Thus M≥A−b globally, and orientation-zero with u=0 attains it.
+Conversely, start with any such representation of s with u,e_j≥0. Set w_m=b−u and successively w_j=2w_(j+1)−e_j. Along the reconstructed sequence, 2^j w_j=A+sum_(i<j)2^i e_i, whereas w_(j+1)≤b·2^(m−j−1). Thus w_j>w_(j+1), including the smallest width, so both designated centers are legal and positive. Their locations reconstruct the original word, with order reversed for chronological output. This proves the colored generating function. At y=1 use product_(j<m)(1+x^(2^j))=(1−x^(2^m))/(1−x). At y=0 one must have u=0 and ε_j=0 on each positive e_j, giving the ordinary binary partition function with no unused slack. For the global movement lower bound, an interval [L,H] is either unchanged in width by a center outside it or shrinks to width max(a−L,H−a)≥(H−L)−a by a center inside. Thus M≥A−b for any length, and orientation-zero with u=0 attains it at the shortest length.
 
 An alternative explicit unweighted bijection replaces each e_j by multiplicity e_j−ε_j and encodes the orientation bits and u in the unused slack integer 2^m u+Σ2^jε_j. Binary digits recover the exact orientations, not just the final register state. This is why dropping arc orientation changes the count from cumulative to exact.
 
 ## Check and scope
 
-Independently enumerating the exact attainable interval transitions with all centers, including outside centers, matched the unweighted coefficient for all 3,003 pairs 1≤b<A≤78. For A=13,b=1 the six chronological words are (1,2,4,5), (1,2,4,8), (1,2,3,6), (1,2,3,7), (1,2,4,6), (1,2,4,7). The second coordinate here is the true movement, not a bounded-step approximation. The result is purely about bounded reflection drivers and does not imply that actual prime-gap differences realize any of these words or yield a clean parity state.
+Independently enumerating the exact attainable interval transitions with all centers, including outside centers, matched the unweighted coefficient for all 3,003 pairs 1≤b<A≤78. For A=13,b=1 the six chronological words are (1,2,4,5), (1,2,4,8), (1,2,3,6), (1,2,3,7), (1,2,4,6), (1,2,4,7). The exponent of y counts actual movement above the minimum, independently of fold count. The result is purely about bounded reflection drivers and does not imply that actual prime-gap differences realize any of these words or yield a clean parity state.
 
 ## Three archive draws
 
