@@ -41,3 +41,7 @@ d * sum_j m_j + (all strict pair minima on one shore
 If the cheap choices can occupy both shores, buy d of the corresponding cheapest option per pair. Otherwise all strict minima lie on the same shore. Each purchased copy on the other shore costs a premium of at least the smallest pair gap over its own pair minimum, and at least d such copies are necessary. Flip the d purchases within one cheapest-gap pair, meeting both shores and all pairs. Thus oversupply can never beat a minimum priced bank. Independent wrong copies and known erasures use d=2e+s+1; correlated failure of all copies of a phase does not.
 
 This prices a finite evaluation bank on a supplied model witness family at one prime. It gives neither the rank selected by the original Lean auxiliary nor a compatible lift across primes.
+
+## Finite controls
+
+Scanned 230,230 weight vectors of total at most 20 and checked the three distances and their simultaneous optima. Independently checked 2,187 pricing instances with six costs in {1,2,3} and target d in {1,2,3}, enumerating feasible weights of total from 3d to 4d. The analytic lower bound applies also outside that enumerated range.
