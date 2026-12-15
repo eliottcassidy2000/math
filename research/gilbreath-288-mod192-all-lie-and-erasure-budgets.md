@@ -29,3 +29,7 @@ For a fixed bank, each adjacent good/bad pair can be distinguished by exactly it
 ## Scope
 
 This is about the local ordered-label observer, not a Cramér gap bound or an infinite Gilbreath proof. The adaptive result uses the *order* of the possible placements; independently repeating each marked witness cut throws that structure away. The known single checksum is a different allowed query, not a fifth named-label read.
+
+## Band identification has the same optimum
+
+The proof also gives full band identification, not just guard membership. In the finishing rule, whenever two distinct candidates remain, choose the cut between them regardless of their verdicts. Each answer still reduces at least one live counter, so the same S−1 bound now ensures one candidate remains. The membership lower bound also applies to identification. This extends the [independent one-lie equality](https://github.com/eliottcassidy2000/math/blob/88f0b5e007089db30c4c57a4b6ef979393b4e7a1/research/ramanujan_gilbreath_alternating_guard_lie_localization.md) on this five-band fixture to arbitrary e and s, without claiming equality at other band counts.
