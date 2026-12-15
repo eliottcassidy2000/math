@@ -34,3 +34,15 @@ for sufficiently small fixed t>0, since γ′(0)=α−p<0. For d>k the supports,
 To use variance against convergence in distribution, square integrability is not enough by itself; here the third moments are uniformly bounded. For ordered distinct triples with both neighboring start gaps at most k, if the total span is at most k, bound the joint by the first/last pair, O(Pr(A_i)γ^span), and sum over the at most span−1 possible middle sites. If the span exceeds k, at least one of the two gaps is ≥k/2 and at most k; its pair gives O(Pr(A_i)γ^(k/2)) with only k² choices per first site. If just one gap exceeds k, cut at that gap: the separated singleton and the close pair are independent; the pair sum is bounded by the same geometric estimate. If both gaps exceed k, all three are independent. These terms, and repeated-index terms, are uniformly bounded because L_k Pr(A_i) is bounded. Consequently the squares are uniformly integrable. A Poisson distributional limit with mean μ would force variance μ, a contradiction.
 
 This establishes the boundary of the sublinear Poisson regime in general, but does **not** yet identify the full positive-fraction cluster-size law or any arithmetic behavior of consecutive primes.
+
+## Closed form for the excess variance
+
+Put δ=p−α, u=α(1−p) and v=(1−α)p, so δ=v−u. Strip off one incoming Bernoulli(p) variable V_1 independent of the rest. Then q_d/α is the chance the lazy walk that starts at X=S+1−V_1≥0 and takes d−1 steps of law Bernoulli(α) minus Bernoulli(p) is nonnegative. Let F(x) be its expected total time nonnegative, including time zero, from x≥0. The mean time to hit −1 is (x+1)/δ (stop the centered walk; the hitting time has an exponential tail for fixed x by a Chernoff bound). From −1 the chance ever to hit 0 is u/v, the standard two-boundary calculation for the embedded nonlazy nearest-neighbor walk. The strong Markov property gives
+```
+F(x)=(x+1)/δ + (u/v) F(0) = (x+1)/δ + u/δ².
+```
+Since E[S]=u/δ, one obtains the closed form
+```
+Σ_(d≥1) q_d = α [(2−p)/(p−α) + 2α(1−p)/(p−α)^2].
+```
+In the fair example p=1/2, α=1/4, the limiting variance is exactly 6μ, not μ.
