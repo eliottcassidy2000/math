@@ -51,3 +51,5 @@ v_p det F_{1,j} = d_1(r/2−j/m)+r(j/m−1/2).
 The scalar on the first-wave copies adds b d_1 r(b−1)/2. Finally sum all waves and use sum_t (b−t+1)d_t=N. This gives the displayed formula.
 
 For instance p=5,r=3,b=2 has N=806; the determinant valuations at weights 1 and 3 are 2215 and 1815. Their sum is 5·806 as required by reciprocity. Direct elimination at p=3,r=3,b=2 gives (3,20,42,42,20,3), of weighted sum 325, agreeing with the formula. No claim is made here for unbalanced groups beyond the [separate fixed short-block increment](https://github.com/eliottcassidy2000/math/blob/a2a5438a9e71796d934007373c39522c1bfb5889/research/scalar_angular_long_tail_determinant_and_boundary_plateau_20261215.md).
+
+The [concurrent all-rank Fourier calculation](https://github.com/eliottcassidy2000/absolute-shtuka/blob/36e8e14a8321759ce0703cb595338ab94b06993a/notes/scalar-angular-balanced-all-rank-fourier-determinant.md) independently identifies the same fiber frequency mechanism and determinant.
