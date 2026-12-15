@@ -1,0 +1,15 @@
+# A finite-prime Schur defect after the quaternionic seam
+
+The inversion action of C₈ on C₅ gives a scalar defect not explained by a real quaternionic sign. Let G=C₅⋊C₈ with b acting by inversion. A two-dimensional irreducible can have b² acting by i. It has nonreal character field K=Q(i,√5), so there is no real-place Schur obstruction, but its Schur index over K is **2**, detected at 5. In this group the rational-valued virtual complex characters saturate the depth lattice, while the rational representations have index **4**. The two independent obstructions come from b²=−1 and from b²=±i.
+
+## A finite-place norm test
+
+Let L=Q(i,ζ₅) and σ fix i and invert ζ₅. Then L/K is quadratic. A K-form of the degree-two constituent has the generator of C₅ acting on the 1-dimensional L-space by multiplication by ζ₅. Its complement generator must be a σ-semilinear map v↦cσ(v), with square acting by N_(L/K)(c). Consequently the existence of a K-form is exactly the norm test i∈N_(L/K)(L×). This is the simple degree-two instance of the cyclic-algebra test in [Turull, Matrices for finite group representations that respect Galois automorphisms](https://link.springer.com/article/10.1007/s00013-023-01963-x).
+
+Take a prime over 5. The i-part splits already in Q₅, since ±2 are simple roots of x²+1 mod 5. The ζ₅-extension is totally ramified of degree four (translate the cyclotomic polynomial by one to get an Eisenstein polynomial), and L/K is totally ramified of degree two, with residue field F₅. The norm of any element of norm a unit is the norm of a unit. On residues it is a square, because σ fixes the residue field. But the residue ±2 of i is nonsquare in F₅. Hence no K-form exists. A two-dimensional L-form does exist (use b=[0,i;1,0] and a=diag(ζ₅,ζ₅⁻¹)); restriction of scalars realizes twice the orbit sum over Q. The b²=−1 block has Schur index two by the quaternionic argument, and the b²=1 block is split.
+
+## Why there is no separate scalar index here
+
+The central even-complement grid is a cyclic C₂₀ grid; the only additional rational mark is at order 8. The scalar order on the grid is the cyclic order plus one extra 2-digit everywhere on the kernel-identity branch of the C₄ chain, because that branch extends to order 8. The order-8 value has the ordinary mod-two compatibility with order 4. Expand each cyclic slice in the two kernel characters 1 and c₅. The nontrivial kernel terms c₅⊗c_e, e=1,2,4, extended by zero at order 8, are the rational-valued orbit sums just described. They respect all the extra 2-digits (c₅(1)=4). Removing these terms leaves values independent of the kernel coordinate, and the remaining scalar conditions are precisely those for C₈. They are realized by inflated characters. Thus two separate orbit coefficients, not two successive digits in one coefficient, account for the rational index 4.
+
+More generally the same finite-place obstruction for b²=i holds with C₅ replaced by C_ℓ for odd prime ℓ≡5 mod 8: at ℓ the residue of i is nonsquare, and the inversion quotient of Q(ζ_ℓ) is totally ramified. This is a scalar character comparison, not a projective interpolation lift.
