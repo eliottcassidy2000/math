@@ -67,3 +67,20 @@ if(first(2,1)!==193||bad.has(193)||hist[10]!==4||maxDiff!==1320)throw Error("fix
 console.log({ties,alt,hist,worst,worstPrime:worstPrime.map(p=>p[0]),stat:mods.map((m,i)=>[m,...stat[i]]),best,noTie,maxDiff,minDg,fixed:first(2,1),oddFixed:first(3,2),primeFixed:firstPrime,neighbor:bad.get(first(2,1)-1),dyadicFailure:bad.get(512)});
 
 ```
+
+## Exact binary refinement: eight fixed gap bits, and each is necessary
+
+In the same protocol, if the auxiliary read must be a fixed subset of the gap's ordinary binary positions, the unique minimum is to read bits 2 through 9 (bit 0 is the units bit). Bits 0 and 1 already follow from the common residue mod four. The read is sufficient by the modulus-1,024 result above. It is necessary bit by bit: the following viable pairs have XOR exactly the single bit in the first column. No observation of any other bit can separate such a pair.
+
+| Bit index | Terminal prime | Real gap | Viable alternate gap |
+|---:|---:|---:|---:|
+| 2 | 13 | 2 | 6 |
+| 3 | 31 | 2 | 10 |
+| 4 | 137 | 6 | 22 |
+| 5 | 337 | 6 | 38 |
+| 6 | 1153 | 2 | 66 |
+| 7 | 3499 | 8 | 136 |
+| 8 | 7297 | 14 | 270 |
+| 9 | 25541 | 4 | 516 |
+
+Replay check: after deleting the real gap from each inverse set, record the first tuple `(P[n], gap, x)` for each `gap ^ x`. The 255 distinct nonzero XOR masks contain all eight one-bit masks above. This proves optimality for **fixed raw-gap bit positions** only, not for adaptive reads, arbitrary encoders, or bits used to convey the tie addresses. The gap quotient obtained by subtracting its forced residue mod four and dividing by four also has least successful fixed ordinary modulus 193: replace the divisor test on a difference d with that on d/4. This different normalization does not improve the fixed modulus in this corpus.
