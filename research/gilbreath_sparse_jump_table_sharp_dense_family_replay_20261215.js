@@ -1,13 +1,14 @@
 // node; BigInt replay, including a 193-rail instance with 48 folds.
 const mod=(x,m)=>(x%m+m)%m;
 const ceil2=m=>Math.ceil(Math.log2(m));
-function run(M,t){
+function run(M,t,largeTerminal=false){
  const m=BigInt(M),s=ceil2(M),A=Array(t);
  for(let i=t-1;i>=0;i--){
   let floor=i===t-1?2n*m:4n*A[i+1]+4n*m;
   let r=(i>=1&&i<=s)?mod((1n<<BigInt(i-1))*((m+1n)/2n),m):0n;
   A[i]=floor+mod(r-floor,m);
  }
+ if(largeTerminal){const s=A.slice(0,-1).reduce((x,y)=>x+y,0n);A[t-1]=8n*A[0]+mod(-s-8n*A[0],m);}
  const sum=A.reduce((x,y)=>x+y,0n);
  let R=new Set([0]), D=new Map([[m,1n],[(sum/m+1n)*m,-1n]]), J=2;
  const counts=[];
@@ -34,4 +35,4 @@ function run(M,t){
 }
 let checks=0;
 for(let m=3;m<=41;m+=2)for(let t=ceil2(m)+2;t<=ceil2(m)+9;t++){run(m,t);checks++;}
-console.log({checks,large:run(193,48)});
+console.log({checks,large:run(193,48),largeTerminal:run(193,48,true)});
