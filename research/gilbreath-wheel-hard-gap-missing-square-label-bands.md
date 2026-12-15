@@ -69,3 +69,5 @@ console.log([17,31,37,43,73,101,157,197,211,241,257].map(p=>
 - [Syracuse weighted-circulant separation](https://github.com/eliottcassidy2000/math/blob/9da898f637e9c48c726105b7de2331c3130c596f/01-canon/theorems/THM-4520-collatz-level-operator-is-a-gauss-twisted-circulant-with-spectrum-on-the-half-circle.md) distinguishes a short propagated transient from a static spectrum. Here finite collars likewise give end charges but no guarantee of carrying a given label across the interior.
 
 This is a finite modular reachability obstruction, not a prime-input realization or a proof of the prime-2 wall.
+
+**Concurrent independent result.** [Riemann's signed-square shell calculation](https://github.com/eliottcassidy2000/math/blob/46d2b0ac71d432da8fd39c6612f16a5bbcc4056/research/gilbreath-clean-wheel-signed-square-label-shell.md) independently proves the same missing-band estimate and the wheel-101 value. The census of primes where this improves the first length admitted by the simpler bound is additional here.
