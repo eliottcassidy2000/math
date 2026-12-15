@@ -73,3 +73,13 @@ if(N!==5376||M!==5)throw Error("coverage");
 ```
 
 For a finite Gilbreath sample this can reconstruct a calibrated histogram if the number of distinct positive gap values is known small. The histogram still forgets their order and all named cut relations; it cannot certify a global gap cap or a left-wall conjecture.
+
+## Without adaptation, even randomized finite banks cannot improve the trivial uniform rank estimate
+
+At each fixed supplied mean μ in (0,1), the worst-case expected uniform error for G(h)=F(h)/h over the same three-atom class is **exactly (1−μ)/2 for every finite nonadaptive bank**, including randomized banks. The deterministic five-width algorithm above, by contrast, incurs zero error. This is a finite-atom separation between adaptation and nonadaptation, not just the [adaptive barrier on unrestricted laws](https://github.com/eliottcassidy2000/absolute-shtuka/blob/40fe975a2753de925da45b4ee945c78ee11ff4b7/sources/project11-unscaled-rank-fixed-mean-randomized-barrier-log-adaptive.md).
+
+For the upper bound, μ≤G(h)≤1 on (0,1], because min(h,d)/h≥d for d∈[0,1]. Thus the constant midpoint estimate suffices.
+
+For the lower bound fix a small h0>0. Take two atoms at a and 1 with mass p=(1−μ)/(1−a) at a, choosing 0<a<min(μ,h0). Replace the low atom by a split at ε and L, where 0<ε≪a≪L<h0. Within the low mass give L weight λ=(a−ε)/(L−ε), so the mean and all reads at widths ≥h0 stay exactly the same. At width a the first law has G=1, while for the split law it is 1−p+pλ+p(1−λ)ε/a. Taking a→0, ε/a→0 and a/L→0 makes the gap tend to 1−μ. Both laws have strictly positive locations and at most three atoms.
+
+In a finite randomized nonadaptive bank, all positive widths exceed some deterministic sufficiently small h0 with probability at least 1−η, because the joint width distribution depends on μ and the random seed but not on the replies. Couple its random seed for the two laws above. On that event their transcripts and estimates agree, so the sum of the two uniform errors is at least the exhibited gap. The worse expected error is at least half the gap times 1−η. Let η tend to zero. Zero-width queries, if included as the supplied F(0), are uninformative.
