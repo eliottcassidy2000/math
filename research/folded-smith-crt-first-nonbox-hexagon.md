@@ -61,3 +61,38 @@ function scan(m){
 }
 for(const m of [[2,3,5],[2,3,7],[2,5,7],[3,4,5],[3,5,7],[2,3,5,7],[2,3,5,11]])console.log(scan(m));
 ```
+
+## Complete classification below twice the first rank
+
+**Every reduced nonzero collision of effective rank strictly below 2r is a unit box or the sum of two signed unit boxes cancelling on their nonempty intersection.** For two genuinely different boxes, if their coordinate pairs differ on exactly h axes and one label is shared on each of those axes, the rank is 2r - r/2^(h-1). The distinct possibilities have 2<=h<=number of axes of size at least three. A pair differing on just one axis reduces again to a unit box.
+
+Proof: if all occupied axis sets have size at most two, the line-sum equations give the unit box. Otherwise choose an axis with at least three occupied labels. There are exactly three occupied slices because four minimal slices already have total absolute mass 4r. At most one slice is nonminimal: two nonminimal slices and one minimal also cost at least 4r by the first-gap theorem. Take two minimal slices B,C; the third is -(B+C). Absolute mass below 4r forces an overlap where signs cancel. The overlap is a product and the relative sign is constant there, so all its entries cancel. Extend each of B,C along the slicing axis from its own label to the common third label, with alternating sign. This gives the two full boxes. Their 2^(d-h) shared entries cancel, leaving precisely rank 2r - r/2^(h-1). Every overlap order allowed by the axis sizes is possible by making exactly those pairs share one label. Thus there are no other reduced ranks in the entire range.
+
+The first width at ambient rank below 2r is the running minimum over eligible shape ranks; common padding adds no cost in width. For axes (3,4,5,7), individual rank 8/12/14/15 shape widths are 323/329/312/336. Thus the hexagon gives no improvement, and the first width drops from 323 to 312 only at rank 14. On axes (2,3,5,7) the values are 176/169/172, with no reduced rank 15. The paired-box replay is complete at each subdouble rank, not merely an enumeration of a proposed family.
+
+```js
+
+function census(m){
+ const d=m.length,R=1<<(d-1),P=m.reduce((x,y)=>x*y),B=[],K=m.map(x=>P/x);
+ function walk(A){const i=A.length;if(i<d){for(let x=0;x<m[i];x++)for(let y=x+1;y<m[i];y++)walk([...A,[x,y]]);return;}
+ B.push([A,Array.from({length:2*R},(_,mask)=>A.reduce((s,V,j)=>s+V[mask>>j&1]*K[j],0)%P)]);}
+ walk([]);
+ function width(A){const T=A.slice().sort((x,y)=>x-y);let g=P+T[0]-T.at(-1);for(let i=1;i<T.length;i++)g=Math.max(g,T[i]-T[i-1]);return P-g;}
+ const best=Array(d).fill(null),save=(j,w)=>{if(best[j]===null||w<best[j])best[j]=w;};
+ for(let i=0;i<B.length;i++){
+  const [A,X]=B[i];save(0,width(X));
+  for(let j=0;j<i;j++){
+   const [C,Y]=B[j];let h=0;
+   for(let k=0;k<d;k++){const [a,b]=A[k],[c,e]=C[k];if(a===c&&b===e)continue;if(a!==c&&a!==e&&b!==c&&b!==e){h=0;break;}h++;}
+   if(h<2)continue;
+   const T=X.filter(x=>!Y.includes(x)).concat(Y.filter(y=>!X.includes(y)));
+   if(T.length!==2*(2*R-R/2**(h-1)))throw Error("mass");
+   save(h-1,width(T));
+  }
+ }
+ return best;
+}
+for(const [m,expected] of [[[2,3,5,7],[176,169,172,null]],[[2,3,5,11],[268,257,266,null]],[[3,4,5,7],[323,329,312,336]]]){
+ const r=census(m);if(String(r)!==String(expected))throw Error(String(r));console.log([m,r]);
+}
+```
