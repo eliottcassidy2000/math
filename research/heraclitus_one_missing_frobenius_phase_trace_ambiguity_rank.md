@@ -1,0 +1,3 @@
+# One missing completed Frobenius phase
+
+For fixed-field degree g and coefficient span V⊂E^t, let B be its prime-field trace annihilator and δ=dim_Fp B. Remove any one completed phase; the retained prime-field output space is exactly the trace functionals represented by span_E B modulo B. Its dimension is g·dim_E(span_E B)−δ, independently of the missing phase. Every possible intermediate annihilator rank from ceil(δ/(g−1)) to min(t,δ) occurs. [Source scope, proof, replay](https://github.com/eliottcassidy2000/absolute-shtuka/blob/e9f3228c570887fcfc66c37ddfbca9be9b018243/notes/heraclitus-project11-all-but-one-frobenius-phase-sharp-interval.md).
