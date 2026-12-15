@@ -28,3 +28,11 @@ Substitution bounds all four by ceil(9D/5). The continuous minimum gives the mat
 At twelve runs the exact answer is 2D for **every D≥4**, including odd D. For D=1,2,3 it is 3,5,7. The three-gap term always forces ≥2D. Choose even t=2ceil(D/2). The all-erased term is absent. The one-gap term is at most 2D since floor(t/6)≥t−D. The three-gap term is exactly 2D; the five-gap term is no greater since 3floor(5t/6)≥2t for every even t≥4, and 2t≥D+t. The even arc terms are again dominated by the preceding odd ones. Direct substitution at the finitely many t≤7 gives the three exceptional small-D costs.
 
 These results apply to repeated binary interval reports in the pure-erasure model, not to persistent physical label faults or the arithmetic of prime differences.
+
+## Uniform rounding, and an exact progression at every larger order
+
+The closed minimizing ratio improves the additive rounding bound to O(sqrt(r)) uniformly in D for r≥8. Set t=ceil(Dx) with x=r/(4k+1). A surviving-arc term can be positive only for ℓ<rD/t≤4k+1, since D is integral and floor(tℓ/r)<D iff tℓ/r<D. The floor then costs at most ceil(ℓ/2)≤2k extra reports. Each unrounded tail term is nonincreasing in t, while the opening round-up adds less than one. The all-erased term incurs no arc rounding. Thus, if a_r denotes the exact continuous coefficient,
+```
+  a_r D ≤ T_r(D) ≤ ceil(a_r D)+2k .
+```
+If D is a multiple of 4k+1, then t=Dx is a multiple of r, all arc rounding vanishes, and T_r(D)=a_r D exactly. This supplies one integer-exact progression at every larger order, not only at ten or twelve runs.
