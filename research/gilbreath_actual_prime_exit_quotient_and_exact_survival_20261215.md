@@ -26,7 +26,7 @@ Sieve through 2,000,000. For each modulus 2M, take every maximal same-class run 
 | 5 | 68 | 6 | 1 | 1 |
 | 7 | 2 | 0 | 0 | 0 |
 
-A closer matched example uses M=3. Core primes 54121, 54133, 54139, 54151, 54163 have left exterior prime 54101. Core primes 60497, 60509, 60521, 60527, 60539 have right exterior prime 60589. Oriented towards their own exits, both have the same complete core half-gap word (6,3,6,6) and normalized driver word (2,1,0,1). Both exits start above C=6 and have b≡1 mod 3. The actual tracks are 10→4→1→1→2 and 25→19→16→16→13. The same modular sign orbit can track the boundary, but it does not predict whether the core overtakes it.
+A closer matched example uses M=3. Core primes 54121, 54133, 54139, 54151, 54163 have left exterior prime 54101. Core primes 60497, 60509, 60521, 60527, 60539 have right exterior prime 60589. Oriented towards their own exits, both have the same complete core half-gap word (6,6,3,6) and normalized driver word (2,1,0,1). Both exits start above C=6 and have b≡1 mod 3. The actual tracks are 10→4→1→1→2 and 25→19→16→16→13. The same modular sign orbit can track the boundary, but it does not predict whether the core overtakes it.
 
 The proved threshold suggests what to test analytically next: bound the joint frequency or spacing of **b>C+S_r** for actual consecutive prime exits, preferably with both sides and the full integer drivers attached. Neither tight interior packets nor an unconditional bound on the size of some nearby gap supplies this joint estimate. These finite data say nothing about where the prime-2 wall selects its ancestors.
 
