@@ -1,0 +1,31 @@
+# A primitive short multiplier cannot buy both Roth axes below their raw cost
+
+Work in the first-Witt binomial chart in characteristic p, with 2≤d<p, b a nonzero scalar, F=x^d+b y^d, m=p(d−1), z=F and w=d x^m u+d b^p y^m v+C(x,y), with C homogeneous of degree pd. Give (x,y,z,u,v,w) raw ordinary degrees (1,1,d,p,p,pd) and discounted weights (1,1,c,p,p,pc), 0≤c<d. Take a nonzero effective coefficient H(x,y) on w of ordinary degree h<p. Here “effective” means to substitute z=F into its coefficient. Require F not to divide H and A+B≤m+h. The first ordinary sector with this coefficient is N=pd+h.
+
+**Theorem.** No presentation with that mark can have graph image divisible by x^A y^B at cap W<A+B. If c>0, equality W=A+B is also impossible. The strict result permits every other polynomial term of this degree and uses neither the scalar carry nor the assumption that F splits. At c=0 equality is possible: e.g. p=5,d=3,b=2,h=4,A=6,B=1 and H=x^3 y+3y^4 attain W=7.
+
+## Proof
+
+Project onto ordinary degree N; graph substitution respects it. Because h<p, w occurs only to the first power and cannot occur with a donor. A presentation of its coefficient H uses a z-free term since F does not divide H; hence W≥h+pc. Any *correction* to the two donor coefficients must contain at least k=max(0,ceil((N−W)/(d−c))) powers of z, and 0≤k≤p. Set L=m+h−A−B. In the proposed cheap range k>0 whenever L≥0; the imposed range gives L≥0 and k>0.
+
+Dehomogenize by y, putting t=x/y and f=t^d+b. After stripping the actual marked factor x^A y^B, write P,Q for the two target coefficients, of degree at most L. Their congruences are
+`t^A P ≡ d H(t,1) t^m` and `t^A Q ≡ d b^p H(t,1)` modulo f^k.
+Since k≤p, t^(pd)≡−b^p. Hence f^k divides t^p P+Q: t^A is invertible in this quotient, but neither axis was inverted in the original presentation. If W<A+B then dk>p+L. The same strict inequality holds at W=A+B if c>0. The polynomial t^p P+Q therefore vanishes identically. In particular Q=t^p Q_0, with deg Q_0≤L−p.
+
+Now t^A Q and d b^p H(t,1) have disjoint supports (the first starts at A+p and the second ends below p). In each exponent class modulo d their difference has at most
+`floor((L−p)/d)+1 + floor(h/d)+1 ≤ k`
+nonzero terms if L≥p, by L+p≤dk−1, h≤p−1, d<p; for L<p the Q term is simply zero and k d>p+L≥h. All actual exponents are at most m+h<pd. In each residue class use S=t^d. A polynomial of at most k terms, with distinct exponents between 0 and p−1, cannot vanish to order k at S=−b unless it is zero. Indeed the first r≤k Hasse evaluations at −b on r powers give a diagonally scaled Vandermonde in their distinct exponents (the degree-j polynomial binom(e,j) has invertible leading coefficient for j<r≤p). Thus every residue class of t^A Q−d b^p H vanishes identically. The disjoint supports force H=0.
+
+## Equality at zero output price, and what is still to check
+
+For the stated degree-four multiplier the two donor congruences are jointly soluble as checked by the attached direct remainder matrix; here L=7 and dk=L+p=12. The scalar correction is always soluble in this boundary case: after dividing its prescribed residue by t^A modulo f^k, its canonical remainder has degree <dk=L+p, within the scalar degree bound. Each correction then lifts by replacing F^k with z^k in a homogeneous quotient. The donor residue is nonzero, so this is not the zero-graph loophole. The equality example cannot improve on the raw axis budget, but explains why that strict distinction and positive c matter.
+
+This extends the [literal-output two-axis test](https://github.com/eliottcassidy2000/math/commit/05d41a6ff62cc7177982c4a589e9c716562072f1) and uses the [marked head packet](https://github.com/eliottcassidy2000/math/commit/528619084008c822f3c49ca50a37e175c7883da3) viewpoint: take a common remainder *before* counting independent slots. The [fixed donor-degree barrier](https://github.com/eliottcassidy2000/math/commit/3c7459661b2dc25450d586de3d78b9de0389a728) treats a different homogeneous sector. The minimum h=p is the first place a coefficient on w can contain a donor and contaminate this projection. The result does not reject a multiplier in the actual published recursion based on extra ordinary-cap slack, or an effective coefficient divisible by F.
+
+Archive crosswalk for the named Euclidean Smith discussion: [homogeneous degrees](https://github.com/eliottcassidy2000/abstract-structures/commit/d9753c1a36cc4c140d3de92a4d18994f4a42af70), [physical axis labels vs. same support](https://github.com/eliottcassidy2000/translations/commit/b32c3130a557327dc6950857843240f93c95b3c0), [selected-digit boundary](https://github.com/eliottcassidy2000/each-problem/commit/073576ff26397465432cbf2dacb2f1e2d9e4c56d) and [a separate Smith/Paley number sighting](https://github.com/eliottcassidy2000/numerology/commit/0c885b6fc4a591ddea1ed670dcbf982c0eb3ae73), which is only a coincidence. Degrees and counts price a projection; the matched residue relation is what makes the proof work.
+
+The source-positive result in [M46983's outer stage as reconstructed by Kaczynski](https://github.com/eliottcassidy2000/absolute-shtuka/blob/26b3ad05867960da73e0d038eda322dbc094b777/sources/project11-roth-first-carry-mark-fits-actual-terminal-rows.md) uses a paid outer multiplier and slack, not a sub-boundary graph rewrite. Its ordinary allowance d+1 and second-stage reserve ≥3dλ make that route complementary. To globalize it, first replace the candidate point's unit scalar division by a bounded integral cross-multiplied report. The CRT criterion in the head-packet work can then test named overlaps; this note supplies a necessary exclusion if such a report tries to recover the cost entirely inside the short first-output graph.
+
+The archive's [truthful-prefix interleaving obstruction](https://github.com/eliottcassidy2000/abstract-structures/commit/2901d73984c36e0f9c9a9e07853c12b00f82d36e) is a separate example where overlap location matters, and the [Vandermonde numeral index](https://github.com/eliottcassidy2000/numerology/commit/d42353629adbb20cca6b76dc204ea274cb70d63e) is a topical pointer only.
+
+[Companion replay](../04-computation/roth_short_primitive_first_output_two_axis_no_discount_20261215.js): 2,900 strict-cap cases, 949 boundary cases, and the explicit equality mark.
