@@ -29,9 +29,9 @@ To apply [Gallagher's larger sieve](https://www.impan.pl/en/publishing-house/jou
     sum_(p|F) log(p)/p <= log(F)/(4m+1) = O(1).
 
 Mertens' elementary weighted estimate gives sum_(3<=p<=Q,p not|F) log(p)/nu(p) = 2 log Q+O(1), uniformly. For a set of A allowed integer offsets in an interval of length H, counting colliding ordered distinct pairs modulo p and then prime divisors of their differences yields
-[
- A(\sum \log(p)/nu(p)-\log H)\le \sum \log(p)-\log H,
-]
+
+    A [sum_p log(p)/nu(p) − log H] <= sum_p log(p) − log H.
+
 when A>0, with the same prime bank. Choose Q=C sqrt(H) with one sufficiently large absolute C so the factor in parentheses is at least one; the numerator is O(Q). Thus actual square offsets in any interval have size **O(sqrt H)** uniformly in the Fermat rung. Equivalently the primes up to C sqrt(H), excluding the bad discriminant primes, already give this upper bound on survivors. This upper bound still makes no existence claim.
 
 ## An exact transfer to the signed multiplication tables
