@@ -75,6 +75,6 @@ for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)for(let k=j+1;k<n;k++)for(let l=k+1;l<
  const v=[i,j,k,l],ds=v.map(x=>v.filter(y=>dedge(x,y)).length).sort().join(""),count=quad[((i*n+j)*n+k)*n+l];
  if(ds==="0011"){const iso=v.filter(x=>!v.some(y=>dedge(x,y))), w=V[iso[0]].find(j=>V[iso[1]].includes(j));const k=v.some(x=>!iso.includes(x)&&dedge(x,w))?"single/hinge":"single/nohinge";const T=mid[k]??={};T[count]=(T[count]??0)+1;}if(ds==="0000"){const mp=new Map;for(let x=0;x<4;x++)for(let y=x+1;y<4;y++){const z=V[v[x]].find(w=>V[v[y]].includes(w));mp.set(z,(mp.get(z)??0)+1);}const u=(i,j)=>V[v[i]].find(w=>V[v[j]].includes(w)); const d=+dedge(u(0,1),u(2,3))+ +dedge(u(0,2),u(1,3))+ +dedge(u(0,3),u(1,2)); let key=[...mp.values()].sort().join("")+":"+d; const rec=mid[key]??={};rec[count]=(rec[count]??0)+1;} const a=kinds[ds]??={};a[count]=(a[count]??0)+1;(ex[ds]??={})[count]??=v;
 }
-console.log(mid);REPORT(kinds);REPORT(ex["0000"]);
+console.log(mid);console.log(kinds);console.log(ex["0000"]);
 
 ```
