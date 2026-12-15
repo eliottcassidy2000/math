@@ -1,0 +1,21 @@
+# Scaled CRT attains the coarse-height exponent with faults, deterministically
+
+The [prime-menu coarse decoder](https://github.com/eliottcassidy2000/math/blob/d7d08bab21d5d2f748c15be19b99751e81cf81c9/research/gilbreath_modular_mesh_height_decoder_sharp_exponent.md) gives the sharp counting exponent, with a logarithmic margin in its prime-menu existence bound and an exact two-modulus example. If composite moduli are permitted, a common mesh-scale factor gives deterministic menus at the exponent boundary for every fixed number of reads, including adversarial faults. This is a decoding theorem for labeled values already read in bins; it does not separate labels inside a modular threshold sweep by itself.
+
+Let T be the maximum bin width and η the maximum circular measurement error. Put M=ceil(T+2η)≥1. Choose an integer scale S>2M, and let q_i=S u_i for R distinct pairwise coprime positive integers u_i>1. Allow f wrong bins and e erasures, with s=R−2f−e≥1. Write u_(1)≤…≤u_(R) and
+
+    J = S · u_(1)···u_(s).
+
+For all amplitudes in [−B,B], **2B<J−M suffices for recovery to an interval of diameter M**. If 2B≥J (with integer B if the domain is restricted to integers), recovery to any diameter smaller than J is impossible for this menu, even without reading noise. The gap of M between these two statements is at the very bottom of the wrap scale, not a logarithmic factor.
+
+## The exact common-period calculation
+
+For two candidate values compatible with the same report at modulus q_i, their difference d is within M of an integer multiple of q_i. In particular it is within M of a multiple of S. Since S>2M that multiple of S is unique, regardless of i. If s reports are shared, the unique multiple must be divisible by all s corresponding q_i. For d>M the multiple is nonzero and therefore at least J in magnitude, so |d|≥J−M. Conversely, d=J has identical noiseless residues on the smallest s moduli. Erasing up to e disagreements and splitting the remaining at most 2f disagreements between the two candidates gives the usual indistinguishability. This proves both claims; in the success direction two feasible values share at least s truthful-compatible report positions. It also proves the exact first distance beyond M that is within M of s corresponding modulus lattices: J−M.
+
+## Deterministic selection and decoding
+
+Take S=2M+1. No prime search is needed for the factors: for R fixed let C=R! and use u_i=1+C(n+i) for i=0,…,R−1. Their pairwise gcd divides j−i and is coprime to C, so is one. For Q/M sufficiently large choose n to place every q_i in [Q,2Q]. Then J has order M(Q/M)^s with absolute constants for the given R. In the notation Q=(log X)^α and T=(log X)^β with η=O(T), this realizes B/T of order (Q/T)^s *at* the exponent boundary.
+
+One can decode without scanning all heights. Write a=Sk+θ with 0≤θ<S. Expand each observed bin by η and partition the phase circle [0,S) at the projections of its endpoints, keeping the endpoints as separate cases. Within each phase cell a useful report accepts either no phase or one congruence class of k modulo u_i: the expanded arc has length <S. For each phase cell and each subset of R−e−f available reports, solve those congruences by CRT. Intersect the resulting amplitude intervals with [−B,B] and keep their hull. For an integer height retain only integer candidates and use the same endpoint test. With R fixed this is a bounded number of phase cells and subsets, with arithmetic in the input sizes rather than an exhaustive scan of [−B,B].
+
+For example S=5, M=2 and factors 23,29,31,37 give moduli 115,145,155,185. With one false read and no erasures, s=2 and J=3335. The first arithmetic near-collision with distance greater than 2 is 3333 (verified by a direct difference replay). Hence 2B≤3332 gives diameter at most 2. This example is deliberately composite: a menu of distinct primes cannot share the nontrivial scale. The construction is compatible with the project's [composite modulus readouts](https://github.com/eliottcassidy2000/math/blob/46634bdaf0b57a087d81adb8db68bb1676a2583e/research/gilbreath_growing_depth_preassigned_composite_modulus_bank_20261215.md) when the required labeled bins are supplied, but does not replace their sieve and has no implication for the leading-one conjecture.
