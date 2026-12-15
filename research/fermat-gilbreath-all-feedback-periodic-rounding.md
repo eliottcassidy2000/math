@@ -1,0 +1,15 @@
+# Exact periodic rounding at every fixed feedback depth
+
+Fix the number 2m of alternating circular runs and the number h of batches. In the returned-bit pure-erasure model there is an effective integer P>=1 such that, for sufficiently large erasure distance D,
+`T_h(m,D+P)=T_h(m,D)+P c_h(m)`.
+Here c_h(m) is the leading coefficient, not an approximation at a particular finite D. This extends [the two-batch rounding result](https://github.com/eliottcassidy2000/math/commit/174398004afe0a0d805d0ad5b6ad5bb04929ec7c) using [the exact recursive arc envelope](https://github.com/eliottcassidy2000/each-problem/commit/08ca9a7f52a353cb09542f7c707f4a9706fd8b1a). It also gives an effective exact evaluation scheme that, for fixed h,m, uses a finite number of affine tests independent of D (possibly a very large constant).
+
+## Elementary induction and evaluation
+
+The one-batch cost mD is affine. Inductively, each child cost, including those of smaller arcs, consists of a finite table for small residual distances followed by one affine formula per residue modulo a computable child period. Include the zero-distance rule. The root cost minimizes an opening length t in [0,mD] against the maximum of the finitely many child costs plus t. The child arguments have the form max(D−floor(t j/m),0) with 1<=j<=m, taking j=m for the all-erased opening.
+
+Choose an integer L divisible by m times every child period. Enumerate D and t residues modulo L, writing t=Lq+a after its residue is fixed. Then each untruncated child argument is an integer affine function of D and q on these residue classes, and its residue modulo its own child period is fixed. Subdivide the allowed integer q interval using the conditions that the child argument is nonpositive, takes one of its finitely many preperiod values, or lies in its affine tail. On each resulting cell the objective is the maximum of a fixed finite list of rational affine forms in D and q. The cell itself is an interval or a point, with endpoints given by a finite list of rational affine expressions rounded up or down.
+
+For a fixed D an exact minimizing integer q is found by testing cell endpoint integers and the two closest integers to each crossing of two nonparallel objective lines, keeping only those inside their cells. Indeed, between crossings the maximum equals a single affine function. Thus, after a further finite refinement of the D residue classes to clear the denominators of those endpoints and crossings, all candidates are affine functions of D. Their validity eventually stabilizes along each residue, and so does the ordering of the finitely many affine costs. This proves the exact eventual affine description of T_h, with a threshold computable from line comparisons. Every residue has the same slope c_h(m), by the known common leading term. The periods or thresholds delivered by this argument need not be minimal. Equivalently the generating series in D has, after a polynomial prefix, a rational form with denominator dividing (1−z^P)^2.
+
+The argument fixes both m and h before D grows. It does not assert an efficient bound uniform in m,h, a mixed-lie result, or a prime-gap law.
