@@ -1,0 +1,37 @@
+# Level five: the twelve objects that really do share the modular action
+
+The [modular Euler/divisor bridge](https://github.com/eliottcassidy2000/math/blob/2eadadb088bf1c5090341b0dc28bb8c73de223f8/research/sixty-minus-one-twelfth-and-tetrahedral-primitive-strata.md) gives 60=|PSL2(F5)| and index 120 times the modular Euler characteristic −1/12. The right way to connect the tournament census to level five is to keep vertex labels. The twelve ordinary isomorphism classes, on which relabeling is trivial, are not the twelve cusps as an equivariant set.
+
+## A reversible cusp dictionary, including the pairing
+
+A cusp of X(5) is a nonzero v in F5² modulo sign, a set of size 12 with the natural PSL2(F5) action; see [the level-five modular description](https://archive.math.arizona.edu/cais/Papers/Published/j5publish.pdf). Geometrically the punctured curve has Euler characteristic −10 and compactification genus zero with twelve cusps. The genus also follows from cusp width five and degree 60, giving 12 cusps, and from the index-120 calculation in SL2(Z). In the five-letter realization PSL2(F5)≅A5, define
+[
+ U_v(w)=w+det(v,w)v.
+]
+It has determinant one and order five; v and −v give the same element. Nonzero v modulo sign gives one conjugacy class of twelve 5-cycles. Replacing U_v by U_v² gives the other class: 2 is nonsquare in F5, and a conjugacy between two transvections takes their fixed line to the corresponding fixed line and can only change the multiplier by a square. In each class, a 5-cycle g defines the tournament whose forward steps on its indexed cyclic order are +1,+2.
+
+This outputs precisely the two 12-board A5-orbits of **labeled regular** five-vertex tournaments. To see injectivity, the cyclic tournament's automorphism group is exactly C5 (fixing one vertex fixes its ordered two outneighbors and ordered two inneighbors). Its four generators give four distinct step sets. The orbit size under S5 is 24, so all regular boards in this orbit are obtained. Alternatively, every regular five-vertex tournament is this tournament: select a vertex and its two ordered outneighbors and two ordered inneighbors; regularity forces all four cross-arcs after fixing the orders within the two pairs.
+
+The cusp involution [v]→[2v] is the exact tournament converse: U_(2v)=U_v^4=U_v^−1 and 2²=−1. It has six paired cusps on each twelve-board sheet, not eight self-converse cusp objects. Unlabeled regular tournaments occupy only **one** of the eight self-converse ordinary classes.
+
+There is also a direct unit of signed Burnside at level five. A reversing double-transposition in A5 corresponds to a lift S in SL2(F5) with S²=−I. On either cusp sheet it reverses exactly those labels with S[v]=[2v]. The two eigenspaces with eigenvalues +2,−2 each give two nonzero vectors modulo sign, so every double-transposition reverses precisely four regular boards on each cusp sheet. This is the 15·8=120 regular-board mirror incidences without testing arrows, or 15·8/120=1 contribution to the signed S5 Burnside fixed-class count. The remaining seven self-converse classes come from other degree patterns. The [full signed census and global order-five peak](https://github.com/eliottcassidy2000/math/blob/66502235a02069f2743e43ae58dedf8a676b6bf0f/05-knowledge/results/micro_macro_descent_atlas_20261205/FIFTEEN-PETERSEN-MIRRORS-AND-THE-NINE-FOURTHS-CHART.md) still distinguish 8 self-converse classes, 2 unordered nontrivial pairs, and 10 merged nodes. The ratio is 4, not a cusp count.
+
+## Kurz's convex-hull formula carries the factorial exactly
+
+Put m=n−2. Leave two Gaussian coordinates free and linearly order the scores on the other m; integrate e^(−|x|²) over that cone. Continuity and symmetry of the unmarked coordinates give mass π^(n/2)/m!. Applying the Gaussian CDF coordinatewise sends the normalized measure to uniform measure on the unit cube and this cone to the product of a unit two-cube with the staircase simplex 0≤x_1≤...≤x_m≤1.
+
+There is a physical polycube with exactly that marked simplex as its translation-anchor hull. Use the m+1 staircase vertices (successively turn one coordinate from 0 to 1), embedded in the m unmarked axes, as anchor points. Their unit cubes form a face-connected path. For cell side t, this is equivalently the parallel-body hull of the unit-spaced anchors and [0,t]^n (face-connected at t=1). Adding each coordinate segment in turn, the volume increment is its length times the directional projection volume, by integration along coordinate fibers. Every j-coordinate projection in the unmarked directions is a staircase j-simplex, with volume 1/j!. Hence the hull has the exact polynomial
+[
+ mathrm{Vol}=sum_{j=0}^m {mchoose j}rac{t^{n-j}}{j!}.
+]
+At t=1 this attains [Kurz's general polycube bound](https://arxiv.org/html/2612.18485v1), taking m+1 cells in n dimensions. The coefficient of t² is exactly 1/(n−2)!; the requested expression is this coefficient times the n-dimensional Gaussian integral. At n=5 the extremal physical hull itself is 17/3, not π^(5/2)/6. That coefficient extraction is a bridge rather than an equation between unrelated maxima.
+
+As in the [prior factorial–MRB identity](https://github.com/eliottcassidy2000/math/blob/66502235a02069f2743e43ae58dedf8a676b6bf0f/05-knowledge/results/golden_prime_seams_20261203/FIVE.md), write a_n=π^(n/2)/(n−2)!. The ratio a_(n+1)/a_n=√π/(n−1) makes a_n peak at 3; the **unit-ball** Γ(n/2+1) denominator gives a different function peaking at 5. The marked hull coefficients satisfy (a_3 a_(n+1))/(a_2 a_(n+2))=n, so the MRB root n^(1/n) reads a normalized ratio of physical hull coefficients. The −1/12 appears genuinely, but elsewhere: in log a_(m+2), the [Stirling expansion](https://dlmf.nist.gov/5.11) has coefficient −B₂/2=−1/12 on m^−1, the same Bernoulli value as ζ(−1). The exact adjacent coefficient ratio cancels the Gamma factor into an integer and does not equate MRB to that Bernoulli value. For another exact separation, with η(s)=(1−2^(1−s))ζ(s),
+[
+ C_{MRB}=sum_{kge1}rac{(-1)^{k+1}}{k!}eta^{(k)}(k).
+]
+Expand exp(log(n)/n); the k=1 part is alternating, and all k≥2 can be summed absolutely since their tail is O((log n)^2/n²). This is a diagonal of derivatives at positive integers, not the negative special value.
+
+## Why the supplied Lean example is a different threshold
+
+The [Lean theorem at lines 27–40](https://github.com/cameronfreer/vc-simpler/blob/main/VCSimpler/FO/DecidableFirstOrderCounterexample.lean#L27-L40) combines decidability and countable complete types with infinitely many modeled vertices, graph diameter three, and the condition that every nonempty perfect set of presentations contains two isomorphic presentations. A finite twelve-class atlas cannot instantiate that theorem. Even the naive infinite extension from the five-block tournament alphabet has the opposite perfect-set behavior in its tournament-code space: choose two nonisomorphic five-vertex blocks and form their forward ordinal sum over the natural numbers. The strong components are canonically linearly ordered, and cutting their cumulative vertex counts at multiples of five recovers the blocks. Different infinite binary words are therefore nonisomorphic. With labeled vertices organized into fixed five-site blocks, this is a continuous injection of Cantor space, so its image is compact and perfect, with no two distinct codes isomorphic. This is an exact obstruction to that *particular* limit construction, not a new result about the Lean graph theory.
