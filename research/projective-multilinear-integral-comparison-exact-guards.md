@@ -1,0 +1,23 @@
+# Direct multilinear transport needs an increasing integral precision budget
+
+The [binary product guard for points versus hyperplanes](https://github.com/eliottcassidy2000/math/blob/01689ee7015c60827a340f47f0202246a3a251ba/research/projective-point-hyperplane-multiplication-exact-local-guards_20261215.md) isolates what the [Project Zeros source inversion](https://github.com/eliottcassidy2000/absolute-shtuka/blob/3960402e68d87476d4fc2e033450c769c09559bb/sources/heraclitus-project-zeros-fano-multiplication-tensor-dyadic-tradeoff-20261215.md) does not use. It reads class invariance rather than a marked product. This note determines the best guard when the marked comparison is integral and the arity is arbitrary.
+
+Let q=p^f, projective vector dimension d≥3, v=(q^d−1)/(q−1), s=(q^(d−1)−1)/(q^d−1), c=q^(d−2). Let N be the matrix of point–hyperplane incidence and T=δN+(1−vsδ)J/v an equivariant, unit-preserving transfer over Q_p; by the entry contrasts it is integral iff k=v_p(δ)≥0. For r≥2, on named hyperplane addresses consider the direct r-fold operation
+
+    P_r(u_1,…,u_r)=T((T^−1 u_1)⊙…⊙(T^−1 u_r)).
+
+The minimum guard (power of p clearing all denominators) among all integral T is attained at unit δ, and equals
+
+    f [r(d−2) − max(d−r−1,0)].
+
+Through r=d−1 this is f(r−1)(d−1); subsequently it grows by f(d−2) at each additional input. This is a guard for the direct named tensor; a different choice of stored sublattice or sequential representation is a different observation model.
+
+## Proof
+
+For input basis address y let w_y be its indicator on points minus s. Then T^−1 e_y=1/v+w_y/(cδ). Expand the r-fold pointwise product. For a subset S of j inputs let W_S be the product of those j centered indicators. Its constant projection avg(W_S) is divisible by q^max(d−j,0), for j≥1. In fact any intersection of some of the j hyperplanes has normalized size congruent to one modulo q^max(d−j,0), and s has the same congruence (s−1=−q^(d−1)/(1+q+⋯+q^(d−1))). Expand the centered indicators: the constant terms cancel. Likewise the entry at output a of N(W_S−avg(W_S)1) is divisible by q^max(d−j−1,0). For the uncentered N W_S expand against output incidence and note that all intersection counts of at most j+1 hyperplanes agree modulo q^max(d−j−1,0); the coefficients sum to (1−s)^j. The subtracted mean has the stronger divisibility just proved.
+
+The denominators after applying T are (cδ)^j for the constant projection and c^jδ^(j−1) for the varying projection; factors of v are units. With unit δ the latter gives the stated upper bound, since j(d−2)−max(d−j−1,0) strictly increases with j and dominates the constant bound at that same j. The empty-subset term is integral.
+
+For sharpness select min(r,d−1) independent input covectors and repeat them as needed. Contrast two output hyperplanes: one within their span and one independent of that span. In the j=r term all parts of the centered product involving a proper subset in its indicator expansion have intersections whose *contrasts* are divisible by q^(d−min(r,d−1)−1) but might contribute at that very level when labels repeat. To evaluate that leading contrast even with repeats, reduce the coefficients modulo p, where s=1: the centered product equals (−1)^r times the indicator of points outside **every** distinct input hyperplane. Inclusion–exclusion now uses the distinct set, not individual copies. Only the full set of distinct inputs contributes to the contrast at the smallest possible q-power; a proper subset contrasts only at strictly greater q-power. More precisely repeated indicators satisfy (I−s)^a = (−s)^a + [(1−s)^a−(−s)^a] I. The coefficient of the full distinct-set incidence is a p-adic unit. The two output intersection counts for this set differ by exactly q^(d−min(r,d−1)−1). Thus the numerator contrast has this exact valuation. All j<r terms of the original subset expansion have strictly smaller possible denominator guards after taking output contrast, even at k≥0, since their bounds are f[j(d−2)−max(d−j−1,0)]+(j−1)k. Constant terms vanish from the contrast. The guard at arbitrary integral T is consequently at least the claimed minimum plus (r−1)k. This proves both optimality and the unit-δ case.
+
+For r≤d−1, the leading mod-p read at unit δ is the independence of r+1 covectors (the input covectors and the output), up to a fixed unit. Thus triples are the first member of an entire hierarchy of marked dependence tests. Rational character and cyclic traces still agree, so none of this precision is supplied by class invariance. This is a finite negative test for proposed transport, not an absolute shtuka.
