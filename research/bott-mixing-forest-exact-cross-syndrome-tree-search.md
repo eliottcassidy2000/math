@@ -25,7 +25,7 @@ For the lower bound, an adversary keeps a rectangle S×R of still-possible pairs
 ## What this adds to the Bott dictionary
 
 * The known-boundary component syndrome identifies two factors, but the **geometry of the omitted forest** determines the extra reads. Same size and same number of compatible binary lifts need not give the same cost.
-* A matching–matching syndrome costs exactly two, and a matching–singleton syndrome exactly one. The three-vertex component permitted by the odd-order truthful-prefix count costs **three** if paired with a two-vertex component. A fixed first-stage bank cannot treat a positive 3×2 syndrome as a two-read event. This does not settle adaptive odd order n≥7, where the schedule can change before that bank is complete.
+* A matching–matching syndrome costs exactly two, and a matching–singleton syndrome exactly one. The three-vertex component permitted by the odd-order truthful-prefix count costs **three** if paired with a two-vertex component. A fixed first-stage bank cannot treat a positive 3×2 syndrome as a two-read event. A fixed bank is not the unrestricted problem: [the independent exact odd-order proof](https://github.com/eliottcassidy2000/math/blob/b3f56c1af925e15a0bdde5922e962b99b95481ce/research/bott-complete-mixing-graph-adaptive-one-error-exact-odd.md) changes the schedule, isolating a triple first, and closes that problem.
 * This is a reconstruction statement about binary mixing edges, not all physical gluing coordinates. The [archived staircase/Smith network](https://github.com/eliottcassidy2000/math/blob/b651bd5ea0f7183952696c4fa8e56cc338948714/01-canon/theorems/THM-805-tutte-polynomial-of-the-staircase-smith-network-and-the-harmonic-measure-bridge.md) already separates cycle-rank data from graph shape. Here the extra structure is the available cut decision tree; the rank or number of possibilities alone cannot substitute for it.
 * For comparison, the first odd complete case [K5 is already exact](https://github.com/eliottcassidy2000/math/blob/101f8e152804341ce0d0d1420575dda07b5c7ac2/research/tetrahedral-mixing-adaptive-six-lie-budgets.md) by the transcript counting argument shared in the thread. The result here concerns what happens inside an individual bad-syndrome branch, not a new K5 bound.
 
@@ -53,3 +53,17 @@ for(let a=1;a<=4;a++)for(let b=1;b<=4;b++)for(const s of [false,true])for(const 
 }
 console.log(cases);
 ```
+
+
+## The dyadic tree census at the exact odd cutoff
+
+Call a tree with n=2^k vertices **balanced for this search** if d(T)=k. At the first probe, both answer sets must have at most 2^(k−1) vertices. Thus the first edge must bisect the tree, and each half must recursively be balanced. A tree has at most one equal bisection edge: a different edge lies in one of the first halves and has a component strictly smaller than that half on the side away from the first edge. Conversely a recursively bisected tree attains k. This yields a unique recursive hierarchy on every qualifying tree.
+
+On a fixed labeled vertex set let L_n count these trees. Then L_1=1 and
+```
+L_(2m) = (1/2) binom(2m,m) m² L_m²,
+L_(2^k) = (2^k)! 2^(2^k−1−2k).
+```
+The recurrence chooses the two blocks, the two trees, and one endpoint in each block for the joining edge; the factor 1/2 forgets order. For n=8 this gives 80,640 labeled trees. Independently enumerating all 8^6 Prüfer codes, decoding by removing the least labeled leaf at each step, and testing the recursive bisection criterion gives 80,640 as well.
+
+In the [sharp odd strategy](https://github.com/eliottcassidy2000/math/blob/b3f56c1af925e15a0bdde5922e962b99b95481ce/research/bott-complete-mixing-graph-adaptive-one-error-exact-odd.md), at n=11 the detected-cut branch on the 3+8 split has a five-read allowance after the nonforest edges have been read. The triple always costs two; the eight-vertex bank must cost exactly three. Thus **precisely those 80,640 eight-vertex trees** work with this schedule, even allowing point rereads. This counts alternative omission banks for that branch, not all globally optimal decision trees. It gives a literal labeled recursive gluing hierarchy: the joins are forced by the tree, but their endpoint choices are independent during construction.
