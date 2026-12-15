@@ -56,3 +56,19 @@ function H(V){const n=V.length,z=new Float64Array((1<<n)*n);for(let j=0;j<n;j++)
 console.log({a,b,cols,h:a.map(u=>b.map(v=>H([19,u,163,v,...cols])))});
 
 ```
+
+## Keep only Hamilton counts: a graph-gradient error-correcting code
+
+Order every contact (u,v) and always use the same canonical crossing selector, whose forward-forward count is 3 and whose first-only flip gives 1. The four Hamilton values are equivalently
+
+    C_(u,v) = 3 + 2(x_v−x_u).
+
+Thus a count 3 forgets which equal pair occurred. On a connected graph a single noncentral contact fixes two unequal endpoint bits, and integrating the other edge differences then restores every bit. The only global ambiguity of the whole noiseless count bank is the two constant assignments, both giving all 3s. To test an arbitrary proposed count report, subtract 3, divide by 2, check the usual zero signed sum on every cycle, then integrate: the resulting vertex potentials must have range at most 1. These two conditions are sufficient because an integral potential of range at most 1 can be translated into {0,1}. No prime orientation is needed for this abstract contact construction.
+
+For a nontrivial connected carrier G the exact Hamming distance among distinct count reports is the **edge connectivity** λ(G). For two assignments x,y let d=x−y, a function with values in {−1,0,1}. The reports differ exactly on edges joining different values of d. If the possible reports differ, d is not constant, so some nontrivial level-set cut is included in their difference support. Conversely choose x to be the indicator of one shore of a minimum cut and y identically zero. Their reported difference is supported on exactly that cut. Hence on a toothpick birth tree the gradient code has distance 1, while using a Petersen contact graph gives distance 3 (one arbitrary bad contact correctable); using the complete graph on m sticks gives distance m−1. These are contacts between tagged sticks, not additional physical toothpick births.
+
+A signed aggregate with edge weights w keeps still less:
+    
+    ∑_(u,v) w_(u,v)(C_(u,v)−3) = 2∑_v (signed divergence of w at v) x_v,
+
+where divergence uses incoming minus outgoing weights. Every circulation of weights is invisible to this aggregate, even though the separate labeled reports detect its individual contact variations. This is an exact graph comparison for the difference between preserving each named mark and preserving a sum.
