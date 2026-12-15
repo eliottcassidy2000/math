@@ -1,0 +1,3 @@
+# Partially filled norm blocks and comparison fields
+
+[Proof, sharp block capacity and original source trace](https://github.com/eliottcassidy2000/absolute-shtuka/blob/dc55154705f3bf8e2c5caf2f79818b259491f672/notes/heraclitus-project04-partial-norm-block-comparison-fields-20261215.md). A degree-a power-basis norm on r≤a variables over F_q is faithful over F_(q^b) exactly when r≤a/gcd(a,b). A split algebra may still be faithful on the chosen input subspace. This is the exact statement for independent disjoint norm blocks, not a universal coefficient descent.
