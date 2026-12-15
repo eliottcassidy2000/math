@@ -38,3 +38,9 @@ Two limitations are important. Without a common finite support bound, even two a
 For a noisy mesh with maximum gap Δ and candidate error η at every sampled point, the transform-difference bound ε≤2η+Δ/2 carries these inequalities over directly. So the quadratic Wasserstein ball can be certified independently of K on bounded support. It still does not identify atom names or arbitrary small splits.
 
 Archive parallels: the [pointwise Wasserstein law for folded schedules](https://github.com/eliottcassidy2000/math/commit/e89af2480ac9d6bf487d3116c8d141c351883cae) distinguishes area from transport length; [quantile squares in restart classification](https://github.com/eliottcassidy2000/math/commit/33b72d4e8561d33c05ef1ccf618064690f0a35d8) motivate keeping a coupling rather than marginal moments; [shared multipole secants](https://github.com/eliottcassidy2000/math/commit/1e15e2f7323644646a07aa41947ed8c098853c6d) separate a local slope discrepancy from a global reconstruction. The sign-run decomposition is on the distance laws, not on named Witt cells.
+
+**The p≥2 constant is sharp even at any prescribed mean m strictly inside a fixed interval.** Translate the interval to [0,R]. In the same four-point construction give the first and last excursions lengths a,b with a+b=δ and central length R−δ. After normalizing the masses, the common mean is
+```
+(R−b)(1/b+2/(R−δ)) / (1/a+1/b+2/(R−δ)).
+```
+For fixed δ, it moves continuously from 0 to R as a moves from 0 to δ. Pick a,b realizing m exactly. As δ tends to zero, the two endpoint transport costs divided by ε vanish and the middle cost tends to 2R^(p−1). No extra atom is needed. This argument is specific to the p≥2 supremum; the finite-p exact maximizing lengths for p<2 in the previous construction use a centered mean.
