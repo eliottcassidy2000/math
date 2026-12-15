@@ -1,0 +1,14 @@
+# Two-batch pooled guard: exact at every erasure load
+
+The exact two-batch verdict budget is **ceil(4(2e+s+1)/3)** for e wrong report bits and s marked report erasures. This completes the [square all-lies proof](https://github.com/eliottcassidy2000/math/blob/2a507da45176495d1c162a5f652e7ed699d57582/research/gilbreath_mod192_pooled_two_batch_all_lie_budgets.md) and the [restricted erasure lower bound](https://github.com/eliottcassidy2000/math/blob/486a6ea92a58a50b008f763102fcb127dad60ef0/research/gilbreath-mod192-two-batch-pooled-lies-and-erasures.md). Reports may repeat. This faults the returned bits, not persistent physical labels.
+
+Contract the exterior good pair, leaving the alternating square. Put h=2e+s. Suppose the first batch has k probes and total budget N<floor(4h/3)+2. Every useful query separates two of four opposite pairs. For a pair at first-batch distance d≤h, erase u=max(0,d−2e) differing replies and split the other differing replies between its hypotheses. Both survive and need at least h+1−d final reports with s−u erasures left. The least pair distance is ≤floor(k/2)≤h, hence N≥h+1+ceil(k/2) and k≤2floor(h/3).
+
+Now construct a first transcript leaving all four alive, with total discrepancies plus twice the number of erasures at most 2k:
+
+- **s≥e:** erase u=min(k,s) first reports. There are at most max(0,2floor(h/3)−s)≤e nonerased replies, so all four survive. Use the majority answer on each singleton, incurring one discrepancy. Each balanced query incurs two. The charge is at most 2(k−u)+2u.
+- **s<e:** reserve all erasures. Let a_i be the singleton multiplicities and B the number of balanced queries. If i' is the same-color mate of i, its two opposite-pair distances sum to k−a_i+a_i'. Each distance is ≥k+h+1−N by erase-and-split for d≤h, and automatically for d>h. Hence a_i+B/2≤k/2+(a_i−a_i')/2≤N−h−1. Answer by majority on singletons and balance the replies to each of the two adjacent-pair types. Every band incurs at most a_i+B/2+1≤N−h≤floor(h/3)+1≤e. The discrepancy total is again at most 2k.
+
+With all four alive, sum the four final opposite-pair distance demands and divide by two. This gives final cost ≥2h+2−2k and thus N≥2h+2−k. Together the two inequalities give 3N≥4h+4, contradiction.
+
+For attainment use k=floor((2h+2)/3) opening reports balanced between the two adjacent-pair splits. If u first replies are erased, pair distance decreases by at most u, offset by the reduced final erasure budget. The sum of discrepancies across all four is exactly 2(k−u). With all four alive, ask each singleton with multiplicity its residual lie budget, plus s−u+1 extra at both vertices of one color. With fewer survivors both colors can be separated directly by an interval, so its repetitions need only cover the largest remaining opposite-pair demand. Total cost is max(h+1+ceil(k/2),2h+2−k), exactly ceil(4(h+1)/3).
