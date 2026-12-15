@@ -1,0 +1,27 @@
+# Several marked square tests on a Fermat rail thin exponentially in their number
+
+The [two-sided rail](https://github.com/eliottcassidy2000/math/blob/4eddda5375d4a48eedb312faa3fa6fa26fc236c4/research/heraclitus_fermat_offset_bott_wedge_two_sided_collatz_rail_20261215.md) requires 4^j3^k|h to run j steps forward and k back. Its existing square-root estimate tests only the square at the **initial** offset. If all r=j+k+1 visited offsets are required to pass the same Fermat square test on the same rung, the stronger bound in a window of length H is
+`O_r(1+(H/(4^j3^k))^(1/2^r)).`
+It is uniform in the rung and window position for each r. This is an extra simultaneous requirement, not an assertion that an actual orientation follows the rail.
+
+The [marked Fermat orientation atlas](https://github.com/eliottcassidy2000/abstract-structures/blob/6fafce2e61aeef63937745d6aa96bdec439c066e/abstract-concepts/sixty-reciprocal-defect-and-relative-fermat-orientation.md) keeps the separate axes. Combine the [single full-square sieve](https://github.com/eliottcassidy2000/math/blob/4d365f30e12b86fdbbea7703276994d99cabd1fd/research/fermat-offset-uniform-square-root-larger-sieve.md), [the literal 2,4,8 sandwich](https://github.com/eliottcassidy2000/math/blob/3fe2d99b5eacf64aae9cfa7ba5832e7bdce1a3a6/05-knowledge/results/twin_sandwich_18_dyadic_and_42_common_return_20261209.md), and [the independent 9/4 modular action](https://github.com/eliottcassidy2000/math/blob/3fe2d99b5eacf64aae9cfa7ba5832e7bdce1a3a6/05-knowledge/results/collatz_modular_multiplication_tournament_classes_20261127/README.md).
+
+## Root graph: the real independence test
+
+For any fixed distinct positive rational scales a₁,…,aᵣ, set f_i(X)=M²+1−(M−a_i X)². We can clear the denominators by first restricting X to the natural integral sublattice; the following argument also holds directly at primes not dividing those denominators. Write C=M²+1, u=M+√C, v=M−√C; uv=−1. Modulo a good prime, draw the polynomial's two roots as a directed edge from u/a_i to v/a_i in the algebraic closure. Good means ℓ∤2C and we also exclude a **fixed finite list** depending on the scales:
+- primes where a scale or denominator vanishes, or two scales coincide;
+- primes dividing the nonzero numerator of (a_i/a_j)^s−1 for i≠j and 1≤s≤r.
+
+All tail labels are distinct and all head labels are distinct. Thus a nonempty selection could have all root multiplicities even only if it contains a directed cycle. Along an edge the ratio head/tail is θ=v/u. A cycle of s edges would give θ^s=1, and a meeting of one head with another tail forces θ=a_i/a_j for two different labels. This is exactly what the finite list excludes. The case of a one-edge loop would make u=v, already excluded by ℓ∤2C. Therefore no nonempty product of the f_i is a constant times a square. **One shared root is harmless**; only an entire root cycle would destroy a character bit.
+
+For consecutive scales a_i=(3/4)^i, a convenient finite exclusion is primes dividing 6 or any 3^t−4^t for 1≤t≤r(r−1), plus primes dividing C. Multiplying every scale by the same 2–3-smooth integer, when changing the rail variable, adds no new prime exceptions.
+
+## The stronger counting exponent
+
+Expand 2^(−r) ∏(1+χ(f_i(X))) and correct for the at most 2r roots where χ=0 but zero is allowed. Every nontrivial term is a square-free-part [Weil character sum](https://people.cs.uchicago.edu/~laci/papers/span1.pdf#page=14) of size O_r(√ℓ), by the root graph. Thus the simultaneous admissible residue count is ℓ/2^r+O_r(√ℓ) at all good primes. For sufficiently large ℓ this contributes 2^r log ℓ/ℓ + O_r(log ℓ/ℓ^(3/2)) to the [Gallagher sieve](https://www.impan.pl/en/publishing-house/journals-and-series/acta-arithmetica/all/18/0/97714/a-larger-sieve). At the moving exceptional primes ℓ|C, the previously proved bound Σ(log ℓ)/ℓ=O(1) remains absolute, so the total main-term loss is O_r(1). The fixed finite primes contribute only another constant.
+
+In an interval of length X₀ use Q=A X₀^(1/2^r) with A fixed sufficiently large depending on the scales. The sieve denominator is at least a positive constant since the sum is 2^r log Q+O_r(1); the numerator is O(Q). For the rail put h=4^j3^k t and take X₀=1+H/(4^j3^k). This proves the displayed bound. For example, asking only one forward step **and** two square tests gives exponent 1/4 (on the thinned window H/4), not 1/2.
+
+The family of tested centers (2t,4t,8t) similarly has exponent 1/8: its labels are the old three physical dyadic centers multiplied by one parameter. This does not make the flanks twin primes. At t=1 the flanks remain (1,3), (3,5), and (7,9). The exponent here comes from three independent marked characters, not from the geometric 1/8 wedge. The modular two-one-halving action on x+ε scales by (3/2)²=9/4; the marked two-halving rail on m−ε instead scales by 3/4, and twice by 9/16. The root proof can test either declared dilation bank, but transferring an integer guard between them would be a different step. Neither scalar is the circuit exponent in the [9/4 matrix multiplication paper](https://github.com/openai/math/blob/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/README.md); the transferable point is to retain the actual contraction and its marks before composition.
+
+Finite check: 13,582 nonempty root selections at good primes, across banks of one through five consecutive phases and eight rungs, had an odd-multiplicity root. This is an arithmetic check, not needed for the sieve.
