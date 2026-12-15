@@ -1,0 +1,11 @@
+# A bridgeless matching cover gives a conditional 3,039-read observer
+
+Combine [Cauchy's 12-site 16-vertex witness](https://github.com/eliottcassidy2000/math/blob/650c94c6b6ea83b441401f883240b8702e5c055b/research/moore-57-four-branch-cover-3040-observation-bank.md) with the *explicit exceptional cases* in Kelly–Liu, rather than paying their generic corollary's one-fifth loss on every component.
+
+As in [the four-branch cover proof](https://github.com/eliottcassidy2000/math/blob/a933697934c156388221c45d420cde59b3a2e311/research/moore57-four-branch-girth-six-3042-observer.md), each leaf component is a cubic cover of K4, whose sheet count is at least four. It has no bridges: for each edge, traverse a triangle of K4 containing its projected edge until the starting sheet first returns. The resulting orbit lifts to a simple cycle containing the edge. Simplicity follows from bijectivity of partial transports, which rules out a repeated sheet at an intermediate branch before the first return.
+
+For components of order at least 20 none of the exceptions in [Kelly–Liu, Theorem 5.3(2)](https://arxiv.org/pdf/1603.03855#page=15) can occur. Their R1 and R2 have order 12 (Lemma 3.4); an F_(4,4) graph has order 16 (Lemma 3.2(8)); and any connected assembly from multiple pieces using cut-edges has a bridge. With only one piece, R has order 10 and F_(4,3) has order 13, so these do not occur either. The theorem therefore bounds the feedback vertex number by m/5 exactly, giving a forest of at least 7n/10 vertices in each such cubic component.
+
+On order 16, use Cauchy's witness retaining 12 vertices with only an induced cycle of length eight, so the same proportion 7/10 is exceeded. Taking their disjoint union over all components yields at least ceil(224·7/10)=157 leaves without induced cycles of length divisible by three. Add the disjoint 54-site star (the root and all hubs other than the four used groups). The complement is a fixed observation bank with at most 3250−157−54=3039 sites, enforcing lasting balance for every color transcript.
+
+The improvement from 3040 to 3039 is purely from preserving the matching labels long enough to see that the theorem's cut-edge exception is impossible, and rounding only after using the exact component budgets. It is conditional on the degree-57 Moore graph and does not affect the imposed-pin interval.
