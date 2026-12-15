@@ -4,7 +4,7 @@ This is the linear control for the [Rule 30 boundary Pascal transfer](https://gi
 ```
 P(K)=2^(1+floor(log2(floor(K/2)))) if K≥2, and P(K)=1 for K<2.
 ```
-Thus the doubling marks are at depths 2,4,8,… for every seed. On the first mark at depth 2^(j+1) the observed bit is its initial bit XOR the j-th bit of time, numbered from zero. No lower-bit correction is needed.
+Thus the doubling marks are at depths 2,4,8,… for every seed. At the mark of depth 2^(j+1), the observed bit is the j-th bit of time, numbered from zero, XOR a function of lower time bits and the fixed seed. For a single live seed that correction vanishes.
 
 To prove it, work in F₂[[z]]. With A(z) the right-edge seed series (A(0)=1), the move becomes
 ```
