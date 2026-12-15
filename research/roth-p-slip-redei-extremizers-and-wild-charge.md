@@ -2,6 +2,9 @@
 
 The [equal-residue p-slip calculation](https://github.com/eliottcassidy2000/math/blob/4a18713c4e108eed10e1f02c6678ba148d0d9811/research/roth-p-equal-residue-slips-sharp-second-moment.md) has a complementary case: p slips with more than one residual phase. It has an exact global optimum **within the local model**, and its residue classification answers the equality question at the end of [*A new proof of Rédei’s theorem on the number of directions*](https://link.springer.com/article/10.1007/s00013-024-01979-x) in an explicit form. The degree bound in that paper is not new here; the derivation below uses the split-root polynomial, gives the two equality shapes, and explains which one-shift precision chart sees them. This is not the full released Witt admissibility filtration.
 
+
+**Literature comparison.** Kiss, Markó, Nagy and Somlai, [*On polynomials of small range sum*, Theorem 1.2 (v3)](https://arxiv.org/html/2311.06136v3#Thmtheorem1), already give the two equality families for primes \(p\ge 520219910\). The split-root/second-derivative proof below gives those families without the large-prime assumption: two input-affine classes for every \(p\ge5\), one at \(p=3\). The exact p-slip comparison is a separate local arithmetic consequence.
+
 ## 1. The nonconstant residual packet
 
 Let p be odd, \(d=(p-1)/2,\ m=d+1\). Let \(A\) be a multiset of p nonzero residues with at least two distinct values, and let t be its first nonzero power-sum index between 1 and p−1. Then
