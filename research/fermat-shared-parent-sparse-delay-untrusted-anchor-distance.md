@@ -36,6 +36,16 @@ To prove the upper bound on agreements, start with any pair of inequivalent pare
 
 Best free placement balances loads modulo p^h, so its distance is N−ceil(N/p^h). Correcting f wrong reports and q erasures therefore requires this expression to be ≥2f+q+1. This is a fixed placement result for whole-report errors; it does not assume the reports are statistically independent or claim optimal adaptive report count.
 
+## Unequal precision: branch collisions and digit truncation are different
+
+For a fixed bank of reports (l_i,K_i), let M=max K_i, and now identify parents if they agree on **all** delays at precision M. Define w_* using M in place of K. Let n_< be the number of reports below M. If there is a visible nontrivial branch, define h_i=max(0,K_i−d−w_*) and C=max_c #{i : l_i≡c mod p^(h_i)}. With no visible branch put C=0. The exact distance is
+
+    D = N − max(n_<, C).
+
+For the upper bound on agreement count, anchor at a report of largest agreeing precision K0. Translate and Hensel-adjust within p^K0. If the residues are the same or the aligned two branches are invisible at precision M, either K0<M or the original parents would be equivalent. At most n_< reports can then agree. Otherwise, for each agreeing report K_i≤K0 the adjustment preserves its value, and the exact-fiber law forces its delay into the prescribed prefix ball centered on the anchor, with an exponent at least h_i. For attainability of n_< when M≥2, take parents in the same residue ball separated by exactly p^(M−1); unit derivative makes their difference have that valuation at **every** lag. If M=1, n_<=0 and gives no additional restriction. To attain C, place an exact fiber pair of weight w_* at a center maximizing the overlap. An integer representative for the center suffices since all depths are finite.
+
+If offsets are free, the minimum possible C is ceil(∑_i p^(−h_i)). The average occupancy of the prefix balls gives the lower bound. To attain it, pack the balls in that many layers, each covering the p-adic line with capacity one. Work largest-first: at each depth every earlier ball occupies a whole number of current slots, so total capacity guarantees an unused slot of the current size in some layer until all balls fit. Consequently upgrading only low-depth branch observations cannot fix a shortage of reports at maximal precision, and upgrading only a few maximum-precision observations cannot remove a concentrated branch collision. These are separate bottlenecks.
+
 ## Six parent branches, two different repair depths
 
 At p=7 take F(u)=u^6+7²u²+7⁴u³ and r=8. The six branches of every current fiber all tie through digit three. One delayed read separates them into three antipodal pairs at digit four; digit six distinguishes all six. Within a pair every possible delay, even chosen adaptively, still ties through digit five. At digit six the noisiest surviving pair agrees on one class mod 7: four distinct delay classes suffice to correct one wrong whole report, without a trusted time zero. At digit seven the agreement classes instead live mod 49. The replay below checks the exact pairwise valuations on 49 current fibers; translating the anchor gives the noisy-distance test. Thus independent-coordinate Smith costs and shared-parent branch costs answer different questions.
