@@ -14,4 +14,11 @@ On a reference input with at most two lies and two erasures, there are at most f
 
 Collect two reference replies at each phase, using fresh lifts; reject on a fourth discrepancy. Three nonadvances cannot exhaust all five lifts at a phase before its second reference reply, so the rule uses at most 8+3=11 reads. Any coherent input matches at most four of those eight reference replies, whether v is zero or not. Again the proof uses neither a calibration read of v nor repeated covectors.
 
-This is one-reference verification, not coherent-input recovery. It does not give the optimum with four or more lies, or supply a source-level terminal elimination rule.
+## Four lies: a 15–16 bracket without erasures
+
+The repeat-allowed lower bound is 15. A fresh tree needs at most 16. First seek two reference agreements in each of the four noncentral phases, stopping at capacity five as before and rejecting at the fifth disagreement.
+
+* If all four phases reach two, raise one phase in each opposite pair to three agreements. If the first choice is exhausted, use its partner. Both choices cannot fail in the same pair within four total discrepancies, as each exhaustion would have three. Then obtain one reference agreement at the central phase using its five lifts. The loads are (2,3) in each opposite pair and one at the center, totaling 11. A competitor with v=0 can match at most six: a compatible triple has the central phase and one opposite pair; any two phases also carry at most six. At v≠0 it can match at most five. The worst number of reads on this branch is 15.
+* If one phase ends the baseline with only one agreement, it used all four discrepancies. Its partner can therefore be raised to four, and the other pair to (3,3); obtain one agreement at the center. Now 12 agreements match at most seven of any coherent input's values, by the same pair and triple test. This branch costs at most 16.
+
+As before the argument counts agreements; nonreference replies beyond the budget reject. The bounds are for one-reference verification, not coherent-input recovery or source-level terminal elimination. The exact four-lie optimum is not settled by this bracket.
