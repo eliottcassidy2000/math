@@ -1,0 +1,17 @@
+# The equal-moment query gap survives monotonicity and self-duality
+
+The [balanced block-XOR examples](https://github.com/eliottcassidy2000/math/blob/22b37dada6c2e42aa277c8df59d856896d650a37/research/gilbreath-parity-equal-high-moments-linear-depth-gap.md) are not monotone. Window legality is monotone, so it is worth imposing that condition before transferring the obstruction. For every h≥2 let n=3^h and d=2^h. There are two **monotone, self-dual** predicates on the same n bits, both balanced and of Boolean degree d, with identical parity moments through order n−d−1. One has optimal adaptive XOR depth d; the other needs at least (n+1)/2. The gap is at least (n+1)/2−d, a linear separation in tape size.
+
+Use the same three-input gate in both constructions: majority M(a,b,c)=ab+ac+bc over F₂. It is monotone and self-dual, meaning complementing all the inputs complements the output.
+
+## A comb versus a complete ternary tree
+
+Start the comb with one leaf and repeatedly apply M(previous, fresh a, fresh b), until it has d−1 internal vertices and 2d−1 leaves. This fits on n bits for h≥2; the excess bits are unused. Degree increases by exactly one at each step: the old top monomial multiplied by a cannot cancel with its copy multiplied by b, and the term ab does not have those old variables. To read the comb, query a+b at the upper gate. If the pair differs it returns the lower comb, and if they agree read a. The worst depth is d, sharp by degree.
+
+For the complete ternary tree use h layers of M on 3^h separate input leaves. Each product of two subtrees doubles the degree, and their top supports are distinct because the subtrees have disjoint nonempty supports. Hence its degree is also d. Both functions are self-dual and thus balanced. The difference over F₂ has degree at most d, so multiplying it by a squarefree monomial of degree less than n−d never yields full support. Summation over the cube proves the matched parity moments; no integer moment agreement is asserted beyond cardinality.
+
+## The top signed frequency separates them
+
+In sign variables the majority polynomial is (s₁+s₂+s₃−s₁s₂s₃)/2. On the complete ternary tree the Fourier mode occupying *all* leaves must take the cubic term at each internal gate. The number of internal gates is (n−1)/2, so its normalized signed coefficient has magnitude 2^(-(n−1)/2). The unnormalized indicator Walsh coefficient at that nonzero frequency therefore has valuation (n−1)/2. A parity tree at depth q partitions its accepts into affine leaves of dimensions at least n−q. The unnormalized sum on each leaf is zero or plus/minus its size, forcing divisibility by 2^(n−q). This gives q≥(n+1)/2. See also the [Fourier-granularity treatment of recursive majority](https://eccc.weizmann.ac.il/report/2018/174/) for the existing general query-complexity context.
+
+Thus monotonicity, balance, and a high matched raw-moment order still do not explain [why the interval chart attains degree](https://github.com/eliottcassidy2000/math/blob/787e5d233952563c24528c2900b7b03cedf2013d/research/gilbreath_all_interval_charts_optimal_adaptive_xor_endpoint.md). Its marked endpoint property is doing more work. Both predicates are ternary compositions, with a parent read and three children; the two-site XOR selects the unresolved child on the comb, while the full-tree return mode detects all children at once. This result is about Boolean read models, not prime gaps.
