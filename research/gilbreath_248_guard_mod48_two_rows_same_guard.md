@@ -6,6 +6,10 @@ Compare [Turing's mod-56 exact strip](https://github.com/eliottcassidy2000/math/
 
 **Factorization and gluing.** In each interval between exact anchors an increasing lift has the unique form r_i+48k_i with nondecreasing integer k_i, where r starts at the exact left endpoint and takes least positive steps in the prescribed residue differences. The terminal k is fixed by span. Enumerating monotone paths with forbidden wheel classes gives 8 incoming collar lifts, 1260 left lifts, one marked gap, and 12 right lifts. On frozen reference contexts the incoming collar erases by depth 25 and the right lift by depth 37, while their nearest potentially changed slots are respectively 35 and 63 slots away from any left lift. Hence no intervening cone can contain changes from opposite sides before they erase. After the two resets, a combined lift has exactly the folded row of its left component on the reference outer context. The replay checks the left component rows and every guard cell. It does not test primality of alternate lifts or assume independent choices at the folded sites.
 
+## Recovering the exact row, if desired, takes one more local test
+
+Within this raw fiber the five admissible movements of the block −34,…,−31 are the five suffixes (length 0 through 4), each raised by 48. Each occurs in 252 left lifts. The alternate depth-172 row occurs **only** for the suffix of length two. That is exactly when the raw gap from −33 to −32 is 66 rather than 18, so one threshold bit there separates the two rows. Or screen just the raw label at −31 modulo 43: its shifted value is 191912311=43·4463077, and every altered folded row requires this shift. This second test discards other lifts too, but retains the reference and proves exact row recovery without extending the wheel everywhere.
+
 ## Exact replay
 ```js
 const z=(()=>{const assert=b=>{if(!b)throw Error("fixture")};const P0 = 191913031;
@@ -50,14 +54,15 @@ const G=j=>j>=0&&j<=65?63:j>=96&&j<=97?3:j>=104&&j<=108?4:0;
 const maxBy=Array(184).fill(0), support=(X,T,j)=>[...new Set(X.flatMap(y=>y.flatMap((v,i)=>v===T[i]?[]:[i+j])))].sort((a,b)=>a-b);
 const sh=support(T,A.slice(0,54),-235),sl=support(L,A.slice(53,235),-182), sr=support(R,A.slice(235),0), dist=sr[0]-sl.at(-1);let max=0,hm=0;for(const h of T){let X=h.concat(A.slice(54)),t=0;while(!X.every((v,k)=>v===ref[t][k])){X=F(X);t++;if(t>100)throw Error('no head reset')}hm=Math.max(hm,t);}if(hm>=sl[0]-sh.at(-1))throw Error('head interaction');
 for(const r of R){let X=A.slice(0,235).concat(r),t=0;while(!X.every((v,k)=>v===ref[t][k])){X=F(X);t++;if(t>100)throw Error("no right reset");}max=Math.max(max,t);}
-if(max>=dist)throw Error('right interaction');let rowOther=null;for(const l of L){let X=A.slice(0,53).concat(l,A.slice(235));for(let t=0;t<172;t++)X=F(X);
-all.add(X.join());if(X.some((v,k)=>v!==ref[172][k]))rowOther=X;X.forEach((v,i)=>{maxBy[i]=Math.max(maxBy[i],v)});ups.forEach((j,i)=>cap[i]=Math.max(cap[i],X[j+63]));pins.add([16,17,98].map(j=>X[j+63]).join());
+if(max>=dist)throw Error('right interaction');let rowOther=null;const suffixCounts={};for(const l of L){let X=A.slice(0,53).concat(l,A.slice(235));for(let t=0;t<172;t++)X=F(X);
+all.add(X.join());const shifts=l.slice(148,152).map((x,k)=>x-A[53+148+k]);const key=shifts.filter(x=>x===48).length;if(shifts.some((x,k)=>x!==(k>=4-key?48:0)))throw Error('suffix');suffixCounts[key]=(suffixCounts[key]??0)+1;if((X[79]===2)!==(key===2)||(l[150]-l[149]===66)!==(key===2))throw Error('selector');if(X.some((v,k)=>v!==ref[172][k]))rowOther=X;X.forEach((v,i)=>{maxBy[i]=Math.max(maxBy[i],v)});ups.forEach((j,i)=>cap[i]=Math.max(cap[i],X[j+63]));pins.add([16,17,98].map(j=>X[j+63]).join());
 let t=0, fail=false;for(;t<=63;t++){
  for(let j=-63+t;j<=120;j++)if(t>=G(j)&&t<=Math.max(G(j),G(j-1))&&X[j+63-t]>4){const k=[j,172+t].join();bad.set(k,(bad.get(k)??0)+1);fail=true;}
  X=F(X);
 }
 qby[fail?"bad":"good"]=(qby[fail?"bad":"good"]??0)+1;
 }
+if(Object.values(suffixCounts).some(n=>n!==252)||Object.keys(suffixCounts).length!==5||A[204]+48!==43*4463077)throw Error('extra wheel mark');
 return {T:T.length,L:L.length,R:R.length,dist,max,hm,headDist:sl[0]-sh.at(-1),anchors:[A[0],A[53],A[234],A[235],A.at(-1)],cap,pins:[...pins],all:all.size,bad:[...bad],qby,positiveCells:Array.from({length:63},(_,i)=>i+1).flatMap(t=>Array.from({length:184-t},(_,i)=>i-63+t).filter(j=>t>=G(j)&&t<=Math.max(G(j),G(j-1)))).length,raises:maxBy.flatMap((v,i)=>v<=ref[172][i]?[]:[[i-63,ref[172][i],v]]),different:rowOther?.map((v,i)=>v===ref[172][i]?null:i-63).filter(v=>v!==null)}
 })();
 if(z.T!==8||z.L!==1260||z.R!==12||z.hm!==25||z.max!==37||z.all!==2||z.positiveCells!==143||z.bad.length||z.raises.length||z.cap.join()!=="56,24,6,6,8,6,6"||z.pins.join(";")!=="6,8,4;2,0,0")throw Error("witness");
