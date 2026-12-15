@@ -4,7 +4,7 @@ In the mixed q-periodic nonzero-flat class, retain [Lagrange's notation and turn
 ```
 q ≤ (3/2 + 9/π²) n² + O(n log(2n)).
 ```
-Thus this case saves (0.64396…+o(1))q^(3/2) input primes from q², rather than q^(3/2)/√3. If D>n there are no straight triples; the cited projective bound still gives q≤3n²+O(n), not the improved constant. This division is part of the result.
+Thus this case saves (0.64390…+o(1))q^(3/2) input primes from q², rather than q^(3/2)/√3. If D>n there are no straight triples; the cited projective bound still gives q≤3n²+O(n), not the improved constant. This division is part of the result.
 
 ## Keep the hexagon after passing to projective directions
 
