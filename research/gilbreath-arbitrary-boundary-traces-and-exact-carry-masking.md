@@ -18,6 +18,18 @@ The direct terminal formula, obtained by dividing the telescoped identity by $z^
 $$y_t=\sum_{j<L}b_j{L+t-1-j\choose t}+\sum_{s\le t}c_s{L+t\choose t-s}\pmod2.$$
 The carry term is unitriangular. If $L$ is a multiple of $T=2^k$, it is the ordinary Pascal triangle in this interval, with inverse equal to itself over $\mathbf F_2$.
 
+## Joint masking theorem: allowing errors at both ends does not beat the cheaper endpoint
+
+Assume $T=2^k$ divides $L$. For one flipped initial address $j$, write $a=(-j-1)\bmod T$ and $m=|a|_1$. If *both* boundary traces may be altered, the minimum total number of altered bits consistent with the same one-bit suffix difference is precisely
+$\min(2^m,2^{k-m}).$
+More strongly, every explanation has at least $2^m$ incoming changes **or** at least $2^{k-m}$ terminal changes. Either threshold is attainable on its own.
+
+To prove this, in the $v$ chart the joint equation is $C(v)+J(Y)(v)=(1+v)^a$, where $J(v^s)=v^s/(1+v)^{s+1}$. This uses $(1+v)^L=1$ modulo $v^T$. The monomial basis is the tensor product of $(e_0,e_1)$ on the $k$ binary digits; the $J$ basis is the tensor product of $(e_0+e_1,e_1)$, by the submask expansion (the support of $J(v^s)$ consists of supersets of $s$). Take the monomial basis on the $m$ one-digits of $a$, and the $J$ basis on the remaining digits. In that mixed chart the target is an all-ones rectangle of size $2^m$ by $2^{k-m}$: on a one-digit $e_0+e_1$ has both monomial coordinates, and on a zero-digit $e_0$ has both $J$ coordinates. Each incoming error column can touch only one row, and each terminal error column only one column. If some row and some column are both untouched, their intersection cannot be supplied. Therefore all rows or all columns must be touched. Pure incoming or pure terminal masking attains the respective thresholds.
+
+For example at $T=64$ an address whose complemented residue has three one-digits cannot be hidden by fewer than eight changes, even if both traces can be edited. In fact up to seven edits on **each** boundary simultaneously cannot explain that initial flip. This is a single-address statement, not the distance of a code allowing arbitrary suffix differences.
+
+The independent [variable-boundary result](https://github.com/eliottcassidy2000/each-problem/blob/707a97b6ff10225b41e51dce86637d24803e6387/gilbreath/arbitrary-two-boundary-trace-pascal-transform.md) and [Fermat's mixed-boundary jet](https://github.com/eliottcassidy2000/math/blob/4b9e9c1e5b55cd4d5996f756ff380a49e3aaac02/research/fermat-gilbreath-mixed-boundary-jet-20261215.md) obtain the same two-trace identity. The joint masking theorem here is distinct from [known-carry terminal distance](https://github.com/eliottcassidy2000/math/blob/310951ba35eed89bafbea603a83e41f4ae0c8ffe/research/gilbreath-known-carry-terminal-trace-distance.md) and from [composed endpoint charge](https://github.com/eliottcassidy2000/math/blob/daaa2d99a368eb231ad957e83c991892716be142/research/gilbreath-all-boundary-traces-low-charge-packets.md).
+
 ## Actual eight-step windows through 200,000
 
 Same starting windows as the [unit-carry experiment](https://github.com/eliottcassidy2000/math/blob/4971ca816d0dc5af9ee8c3b280ce77df481b27be/research/gilbreath-prime-tape-live-packet-carry-test.md). The replay retains a step only if the actual integer incoming carry is 0 or 1, using the fixed original cutoff. All tested starts remained binary through eight steps. It checks every terminal bit against the forward formula and reproduces the four constant traces. The weights below count ones in the *16 boundary bits*, not the previously defined Pascal charge.
@@ -82,4 +94,21 @@ const want=[
 ];
 if(JSON.stringify(summary)!==JSON.stringify(want))throw Error(JSON.stringify(summary));
 console.log(summary);
+
+function pop(x){let n=0;while(x){x&=x-1;n++;}return n;}
+for(const T of [1,2,4,8,16]) {
+ const J=Array(T).fill(0);
+ for(let s=0;s<T;s++)for(let t=0;t<T;t++)if((t&s)===s)J[s]|=1<<t;
+ for(let a=0;a<T;a++) {
+  let target=0;for(let t=0;t<T;t++)if((a&t)===t)target|=1<<t;
+  let best=Infinity;
+  for(let Y=0;Y<(1<<T);Y++) {
+   let C=target;for(let s=0;s<T;s++)if(Y>>s&1)C^=J[s];
+   const nc=pop(C), ny=pop(Y);
+   if(nc<(1<<pop(a)) && ny<(T>>pop(a)))throw Error("joint rectangle");
+   best=Math.min(best,nc+ny);
+  }
+  if(best!==Math.min(1<<pop(a),T>>pop(a)))throw Error("joint optimum");
+ }
+}
 ```
