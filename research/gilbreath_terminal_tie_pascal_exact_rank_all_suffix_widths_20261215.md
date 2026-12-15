@@ -96,3 +96,48 @@ const known=[19993,19984,19961,19919,19797,19543];
 if(P[N]!==224743||[2,4,8,16,32,64].some((r,j)=>s.find(a=>a.r===r).count!==known[j]))throw Error("reference mismatch");
 console.log({cross,max,maxAt,diff,maxGain,gainAt,s});
 ```
+
+## Extension: largest full initial width in any prime base
+
+[Riemann's independently derived rank recursion](https://github.com/eliottcassidy2000/math/blob/d1c798ff723c9e35cc28d90686ca90ef55f4c12b/research/gilbreath_any_width_terminal_tie_pascal_rank_digit_recursion.md) works over every prime field. The maximum-width version above inherits the same extension with one recursive branch. Let W=p^k, B=W/p, and m_u count distinct high digits among depths with low residue u mod B. The number of *complete* column blocks of B that can pass is exactly q=min_u m_u; if q=p then all W columns pass. Otherwise set E={u:m_u>q}. The exact largest initial full-rank width is **qB + maxWidth_p(E,B)**, with width 1 governed by whether the residue 0 occurs. Indeed each complete block adds independent Vandermonde evaluations of the next-degree binomial polynomial in the high digit; the first block that cannot be completely paid for has its residual evaluations only on E. Then apply the same reasoning to the shorter column prefix on E. For a W-entry bitmap the work is O(W) elementary scans over successively smaller domains, without a binary search over widths. The odd-prime statement is about the Pascal matrix only; the signed Gilbreath rows reduce to these unsigned Pascal rows only in characteristic two.
+
+Checked against direct incremental column elimination in 4200 small cases over F₂, F₃, F₅, F₇, F₁₁.
+```js
+function maxPascal(D,p,W){
+ if(W===1)return Number(D.size>0);
+ const B=W/p,c=new Uint32Array(B);
+ for(const d of D)c[d%B]++;
+ let q=p;for(const v of c)q=Math.min(q,v);
+ if(q===p)return W;
+ const E=new Set();for(let u=0;u<B;u++)if(c[u]>q)E.add(u);
+ return q*B+maxPascal(E,p,B);
+}
+function rankBest(D,p,W){
+ const R=Array.from({length:W},(_,i)=>{let a=Array(W).fill(0);a[0]=1;for(let j=0;j<i;j++)for(let k=j+1;k>0;k--)a[k]=(a[k]+a[k-1])%p;return a;});
+ // Determine highest full initial column rank by incrementally appending columns.
+ const idx=[...D];let piv=0;
+ for(let j=0;j<W;j++){
+  let k=piv;while(k<idx.length&&R[idx[k]][j]===0)k++;
+  if(k===idx.length)break;
+  [idx[piv],idx[k]]=[idx[k],idx[piv]];
+  const w=R[idx[piv]],u=w[j];let inv=1;while(u*inv%p!==1)inv++;
+  for(let i=piv+1;i<idx.length;i++){
+   const v=R[idx[i]],f=v[j]*inv%p;
+   if(f)for(let t=j;t<W;t++)v[t]=(v[t]-f*w[t]+p*p)%p;
+  }
+  piv++;
+ }
+ return piv;
+}
+let seed=937165937,tests=0;const g=()=>seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+for(const p of [2,3,5,7,11])for(let k=1;p**k<=64;k++){
+ const W=p**k;
+ for(let z=0;z<300;z++){
+  const density=g()%100;
+  const D=new Set(Array.from({length:W},(_,i)=>i).filter(()=>g()%100<density));
+  if(maxPascal(D,p,W)!==rankBest(D,p,W))throw Error("maximum rank");
+  tests++;
+ }
+}
+console.log(tests);
+```
