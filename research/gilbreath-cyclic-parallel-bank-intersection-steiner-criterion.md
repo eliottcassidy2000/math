@@ -17,3 +17,11 @@ The universal lower bound ceil(t/2) follows by endpoint coverage. The criterion 
 - for odd t it requires one two-edge path on three vertices plus disjoint matching edges, with connected crossing-or-touching graph.
 
 For a finite replay, enumerate endpoint-pair subsets for t=3,4,5,6 (33,864 banks), count the distinct words of comparisons [a<=fault<b], and compare to cover-plus-intersection-connectivity; all agree. For t=2 the unique non-loop chord is sufficient. This is a structural dictionary for physical repair, not a parity constraint on consecutive primes.
+
+## Exact extra-noise distance
+
+For a fixed selected bank B, use one node per report in its intersection graph (if authorized, repeated reports are distinct nodes that touch). Write d_min for the fewest reports incident to any one boundary vertex, and k_sep for the smallest number of report-nodes whose removal leaves a disconnected intersection graph with at least two nonempty components. Put k_sep=infinity when there is no such deletion. Then the minimum Hamming distance between two fault signatures is exactly
+```
+min(d_min, k_sep).
+```
+Indeed the distance is the smallest number of erased reports that allows any two words to collide. By the criterion above, that first failure either uncovers a vertex or disconnects a nonempty chord graph. Erasing all reports is already included in the uncovered case. In particular, correcting e **new** lies and u known erasures requires and suffices that both numbers exceed 2e+u. This is the cyclic counterpart of the [extra-noise sparse star calculation](https://github.com/eliottcassidy2000/math/blob/2f04b0b2af9d119568bafc003a6f8f41624d2f4b/research/heraclitus_sparse_two_star_noisy_odd_distance_open_code_law_20261215.md); it does not charge a fresh lie in a spent-lie problem. Fixed-bank distance can therefore be computed through ordinary vertex cuts and endpoint degrees, with no enumeration of fault transcripts.
