@@ -1,0 +1,15 @@
+# Projective collar certificates that survive missing views
+
+Extend the [universal projective view test](https://github.com/eliottcassidy2000/math/blob/a6414019d59d5f08d479f325b62995c25a47e18d/research/heraclitus_gilbreath_three_view_rank_2048_and_projective_missing_row_budget_20261215.md). Let k>h≥1, and write [a]_q=(q^a−1)/(q−1). If λ−1 arbitrary view reports can be discarded (or falsely passed), the exact universal condition is that the bank of projective directions meet every codimension-h linear subspace in **at least λ reports**, counting repeats.
+
+Indeed a nonzero common kernel vector x is detected by failure of injectivity in every tested direction in the kernel of v↦Σv_i C_i x. This kernel has codimension at most h, and any rank-h kernel can be realized by taking X=F_q and A_i=0 as in the clean proof. Robustness is therefore exactly the indicated multiple-blocking condition. The reports are separate certificates; this does not assert statistical independence of repeated physical experiments.
+
+## Two exact budget ranges
+
+**For 1≤λ≤q with repetitions allowed, the exact count is λ[h+1]_q.** Repeat a whole projective h-flat λ times for the upper bound. For the lower bound, if some (k−h−1)-dimensional linear subspace U avoids the bank, each one-dimensional extension of U has codimension h and needs λ reports. Every point outside U belongs to precisely one of its [h+1]_q such extensions. If no U exists (a case possible only at positive dimension), the clean blocking-number bound for codimension h+1 gives at least [h+2]_q distinct points, which is larger than λ[h+1]_q.
+
+**For λ=[j]_q and k≥h+j, the exact count is [h+j]_q, attainable with distinct directions.** Choose all points of a single (h+j)-dimensional linear subspace; its intersection with any codimension-h subspace has dimension at least j. For the lower bound, if there is no empty (k−h−j)-dimensional subspace, the clean blocking bound gives at least [h+j+1]_q distinct points. Otherwise quotient by such an empty U, leaving dimension h+j. Average the report counts over all j-dimensional subspaces of the quotient (preimages have codimension h). Each report is contained in the same fraction [j]_q/[h+j]_q of them; multiplicity does not affect that counting. Since every count is at least [j]_q, the total is at least [h+j]_q.
+
+For binary h=1, three views are the clean minimum. With k≥3, six **distinct** views (all nonzero points in a three-dimensional coefficient subspace except one) withstand one loss, and all seven withstand two. The lower bounds are six and seven respectively. This is a gain from a spare phase dimension: if only two binary phases are available, keeping three guaranteed views after two losses requires each of the original three directions to occur at least three times, for nine reports.
+
+The dimension and missing-row assumptions must be supplied by an actual collar before using these budgets there. The prime replay at width 2,048 and the integer Gilbreath wall remain separate.
