@@ -50,3 +50,5 @@ In the first case each high run of length l contributes Tl/2+1, and a singleton 
 Sum the nonterminal low residues using sum C(f)=H, C(f_0)=1 and C(f_(T−2))=C(f_(T−1))=T/2. Then the four last-residue corrections give the finite formulas above because the high-row sums of w,rn,sn,gn are W,R,S,G. This also checks the leading coefficient without making any prime-height assertion.
 
 Direct finite checks compare all four formulas for s=1,…,6 and m=1,…,4, i.e. 96 comparisons.
+
+[Standalone replay](https://github.com/eliottcassidy2000/math/blob/7606c6167d8bc40a48d4a176d96140b74309b8dd/04-computation/gilbreath-low-hamming-families-exact-static-cover.js) computes the covers by literal erosion of the switch word, independent of the terminal-block calculations.
