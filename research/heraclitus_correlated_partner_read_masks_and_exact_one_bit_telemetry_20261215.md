@@ -45,4 +45,12 @@ if(10*max[0]!==3*max[1]||count!==6)throw Error(JSON.stringify({max,count}));
 
 ```
 
+## Same retained score variance, different limiting TV for correlated masks
+
+The [independent-channel Gaussian result](https://github.com/eliottcassidy2000/math/blob/289812f81255f748f70b60c6ad2a510e648dccc3/research/noisy-reconnection-full-gaussian-tv-arbitrary-channel.md) applies to the critical calibrated equal-block model. Here is a counterexample to extending its one-number formula to correlated masks, within the same underlying pair of laws.
+
+Write P,Q for the reinforced and iid full-word laws. With a single independent coin, retain the whole word with probability d and otherwise replace it by an iid word. Under Q the output remains Q; under P it is exactly (1−d)Q+dP. Thus its TV is d·TV(P,Q), even at finite size. Marking this whole-word coin leaves the same TV (just use the two disjoint coin strata), although it changes the score variance. In the silent model the conditional pair coefficient is d for every pair, so the retained score variance is d² times the full variance.
+
+Compare silent replacement **independently** at every position with retention probability √d. Each pair is retained with probability d, so the retained score variance is exactly the same at every finite size. But if the full critical variance tends to v>0, the independent-channel theorem gives limiting TV 2Φ(d√v/2)−1. For the common coin the limit is d[2Φ(√v/2)−1]. The independent limit is strictly greater for 0<d<1, since x↦2Φ(x/2)−1 is strictly concave on x>0 and zero at 0. Thus even the **entire vector of pair survival probabilities**, as well as the variance, can agree while the critical full TV differs. No transfer to actual prime gaps is intended.
+
 The exact transfer is from a joint mask to an edge-incidence covariance, not from an arithmetic residue histogram to a noisy prime model. This complements [two-sided source marks](https://github.com/eliottcassidy2000/absolute-shtuka/blob/06bfa51a4ce07e8fb5de243c541d55e642de4c7a/sources/heraclitus-conjugation-limit-two-sided-minimal-rank-20261215.md), which preserve different data: a legal row/column lift, not a statistical predictor.
