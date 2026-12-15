@@ -1,25 +1,26 @@
-# Exact ternary-safe budgets on 20- and 24-site matching covers
+# Exact ternary-safe budgets on 20-, 24- and 28-site matching covers
 
-We classified the five- and six-sheet covers of K4 with no triangles or squares, with the four branch names retained. A vertex set is **safe** if it contains no induced cycle whose length is divisible by three. The results classify the minimal number of vertices to delete before the residual set is safe, not just before it is hexagon-free.
+We classified the five-, six- and seven-sheet covers of K4 with no triangles or squares, with the four branch names retained. A vertex set is **safe** if it contains no induced cycle whose length is divisible by three. The results classify the minimal number of vertices to delete before the residual set is safe, not just before it is hexagon-free.
 
 | sheets | named matching charts up to common sheet relabeling | minimum deletions : number of charts |
 |---:|---:|---|
 | 5 | 5 | 4 : 5 |
 | 6 | 203 | 4 : 25, 5 : 158, 6 : 20 |
+| 7 | 7,492 | 4 : 42, 5 : 6,203, 6 : 1,247 |
 
-Thus a 20-site component always supplies 16 safe sites; a 24-site component supplies 18, 19 or 20. In the [conditional Moore-57 four-branch construction](https://github.com/eliottcassidy2000/math/blob/5b43d156260caeea133c3ee7a4d8cb44f0417726/research/moore57-four-branch-3039-observer.md), a chart containing a five-sheet component improves the fixed bank to **3,037 reads**: keep those 16, at least ceil(7·204/10)=143 remaining leaves, and the 54-site star. A six-sheet component always gives a bank of at most **3,038**. No existence of these small components is assumed; when neither occurs the general 3,039 theorem still applies.
+Thus a 20-site component always supplies 16 safe sites; a 24-site component supplies 18, 19 or 20, and a 28-site component supplies 22, 23 or 24. In the [conditional Moore-57 four-branch construction](https://github.com/eliottcassidy2000/math/blob/5b43d156260caeea133c3ee7a4d8cb44f0417726/research/moore57-four-branch-3039-observer.md), a chart containing a five-sheet component improves the fixed bank to **3,037 reads**: keep those 16, at least ceil(7·204/10)=143 remaining leaves, and the 54-site star. A six-sheet component always gives at most **3,038**, and a seven-sheet component gives at most **3,036** (22 + ceil(196·7/10) + 54 survivors). No existence of these small components is assumed; when none occurs the general 3,039 theorem still applies.
 
 ## Exhaustive reduction
 
-Normalize the transports from branch 0 to identity. Call the maps along 1→2→3→1 p,q,r. After normalization, a sheet relabeling acts by simultaneous conjugation. The only cyclic nonbacktracking closed walks of length 3 or 4 in K4 are simple triangles and squares. Thus excluding 3- and 4-cycles means precisely that p,q,r, qp,rq,pr,rqp have no fixed points. Pick one p per derangement cycle type. For the remaining q,r choices, deduplicate by the centralizer of p, yielding the numbers above. One- through three-sheet components are impossible by the [small-cover argument](https://github.com/eliottcassidy2000/math/blob/a933697934c156388221c45d420cde59b3a2e311/research/moore57-four-branch-girth-six-3042-observer.md), so on five or six sheets these graphs are connected.
+Normalize the transports from branch 0 to identity. Call the maps along 1→2→3→1 p,q,r. After normalization, a sheet relabeling acts by simultaneous conjugation. The only cyclic nonbacktracking closed walks of length 3 or 4 in K4 are simple triangles and squares. Thus excluding 3- and 4-cycles means precisely that p,q,r, qp,rq,pr,rqp have no fixed points. Pick one p per derangement cycle type. For the remaining q,r choices, deduplicate by the centralizer of p, yielding the numbers above. One- through three-sheet components are impossible by the [small-cover argument](https://github.com/eliottcassidy2000/math/blob/a933697934c156388221c45d420cde59b3a2e311/research/moore57-four-branch-girth-six-3042-observer.md), so on five through seven sheets these graphs are connected.
 
 For each chart enumerate induced cycles by growing an induced path starting at the smallest label; a vertex adjacent to the start closes the path and is not extended. Store masks of the bad cycles. At each hitting-set branch choose an unhit mask: its vertices are the complete list of possibilities for the next deletion. This is exhaustive for all forbidden lengths.
 
 ## Replay (JavaScript)
 
 ```js
-const expected={5:[5,{"4":5}],6:[203,{"4":25,"5":158,"6":20}]};
-for(const k of [5,6]){
+const expected={5:[5,{"4":5}],6:[203,{"4":25,"5":158,"6":20}],7:[7492,{"4":42,"5":6203,"6":1247}]};
+for(const k of [5,6,7]){
  const n=4*k, P=[];
  function perm(s){if(s.length===k){P.push(s);return;}for(let i=0;i<k;i++)if(!s.includes(i))perm([...s,i]);}
  perm([]);
@@ -59,7 +60,8 @@ for(const k of [5,6]){
     }
    })([s,v],(1<<s)|(1<<v));
   }
-  const C=[...masks];
+  const pc=x=>x.toString(2).replaceAll("0","").length;
+  const C=[...masks].sort((a,b)=>pc(a)-pc(b));
   function hit(C,b){
    if(!C.length)return true;if(!b)return false;
    let row=C[0];
