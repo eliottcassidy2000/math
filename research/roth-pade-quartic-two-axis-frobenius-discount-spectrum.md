@@ -40,3 +40,20 @@ For fully split primes the forward Padé classification gives 4. On the reverse 
 If the null reports are assigned discount zero, the prime-average joint covariance of the two discounts is exactly \(9/32\). This follows from the joint law: the left mean is \(3/4\), right \(5/8\), and the product mean \(3/4\). Neither independent marginal sampling nor the bare rational-root numbers capture the orientation on fully split primes.
 
 [Replay](https://github.com/eliottcassidy2000/math/blob/61d003566979d5f0105f37fe85b23802540423e4/experiments/roth-pade-quartic-joint-spectrum.js) reconstructs the exterior determinants and discriminant by integer companion arithmetic, checks the exceptional primes, and scans 665 good primes up to 5,000. The scan is illustrative; the finite-exception conclusion follows from exact determinants.
+
+## A quadratic bit completes the Frobenius dictionary
+
+The discriminant squareclass of the monic integral quartic is \(105\). Consequently the active root gate for \(t^2-105\) reads \(1+\chi\), where \(\chi=\left(\frac{105}{p}\right)\) is the **sign of the same S4 Frobenius**, not an independent quadratic label. The sign relation follows by applying Frobenius to the Vandermonde of the four roots. The two scalar reads \((j_\to,\chi)\) now distinguish all five cycle types:
+\[
+\begin{array}{c|c|c|c}
+\text{cycle type} &j_\to&\chi&\text{density}\\\hline
+1^4&4&+1&1/24\\
+2,1,1&1&-1&6/24\\
+3,1&1&+1&8/24\\
+2,2&0&+1&3/24\\
+4&0&-1&6/24
+\end{array}
+\]
+The reverse exceptional prime does not affect this decoding. Thus one quadratic perspective resolves both pairs that the three forward discount labels pool. This is a finite S4 dictionary for the reporting model, not a statement that characters globally recover arbitrary local lattices.
+
+For example the fully split discount has conditional density \(1/12\) given the quadratic gate is active, twice its marginal \(1/24\). The prime-average covariance of \(\chi\) with the forward discount is \(1/4\) and with the reverse discount is \(1/8\): the fourth-stage orientation discount changes even that second moment. The quadratic character here comes from the very same quartic, unlike adding an independently chosen external character.
