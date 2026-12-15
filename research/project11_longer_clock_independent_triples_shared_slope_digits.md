@@ -38,6 +38,10 @@ The leading degree of this last operator is \(m-1\) (and it annihilates lower de
 The difference of slope defects for separately chosen lifts cannot be read from the two triples alone: each single triple allows any \(L\in K\), because the remaining intercept equation is soluble in \(K'\). On a line shared by both triples the high coefficient is fixed by the two constant carries, and the lower degrees can vary. This both answers the slope question and distinguishes a genuine comparison after cancellation from merely checking the cross-multiplied equation.
 
 
+## If only the slope is shared, not the intercept
+
+In the original field \(K\), the single-triple line equation has a solution for \(M\) iff its right side after moving \(yD_I L\) has degree at most \(p-3\), since \(D_I\) has image exactly that space. The degree-\((p-2)\) output of \(yD_I L\) is just the leading coefficient of \(L\), because \((p-1)(p-2)/2=1\) in the residue field. The carried right side has degree-\((p-2)\) coefficient \(1/2\). Thus the **same** slope condition \([y^{p-1}]L=1/2\) works for every linked triple if each gets its own intercept. Sharing a slope therefore does not cause the old obstruction; sharing both slope and intercept does. Over \(K'\), each independent intercept equation is soluble for every \(L\in K\), including \(L=0\). This answers the separate-intercept variant without changing any of the marked phase addresses.
+
 ## The three balanced cuts in the \(p=7\) packet
 
 Take \(g=3\), the integer representatives \(0\le n_t<42\) with \(n_t\equiv t\bmod7,\ 3^{n_t}=1+t\bmod7\). For \(t=0,\ldots,5\) these are \(0,8,37,10,11,33\), so the cyclic address order is \(0,1,3,4,5,2\). The three balanced \(3+3\) partitions into two cyclic arcs all require a slope change even on the longer clock:
