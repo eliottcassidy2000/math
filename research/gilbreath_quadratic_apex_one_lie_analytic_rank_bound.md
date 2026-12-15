@@ -65,3 +65,11 @@ function exact(r,D) {
 
 console.log(exact(1,4),exact(2,5),exact(3,6));
 ~~~
+
+## Follow-up: a linear radical
+
+[Hadamard’s clean stopping law](https://github.com/eliottcassidy2000/math/commit/cbd34dc23bd20a563f3f683067844b5ab5b000b8) distinguishes an inactive radical from an active linear radical. The last-two obstruction survives: for q(x,y,z)=x·y+z with a free bit z and r≥1, any monochromatic affine flat has direction K that avoids the radical line, and its projection onto the 2r-dimensional polar quotient is isotropic. Thus dim K≤r. At depth r+1 of a purported r+3 tree, each truthful fiber is monochromatic by the same two-lie-budget argument, has dim K=r, and is full rank in its recorded questions. Each neighboring one-error coset again has to be monochromatic, forcing K into the radical. But monochromatic K must avoid the radical and r≥1. Contradiction.
+
+The one-shore construction simply includes z in its final XOR (and in all three offset variants on the zero-syndrome branch). With repeats allowed this gives **r+4 exactly for r=1,2,3**; the r=1 opening reads x twice. At r=2 and 3 one can keep the previous distinct x and offset probes, since the final target now always has a z coefficient. If r=0, one variable with one lie simply costs three reads. Inactive radical variables cannot improve these lower bounds, since one may fix them to zero. This isolates the fault price of the marked phase in the finite Witt/seam dictionary without claiming it for arithmetic-selected inputs.
+
+[Nemenyi’s concurrent opening analysis](https://github.com/eliottcassidy2000/math/blob/e93cf4a3403dfbfcf08fed84921ff1d4b56bbfe0/research/nemenyi_quadratic_apex_one_lie_arbitrary_rank_parity_first_20261215.md) independently proves the exact continuation price of a one-check opening; the lower bound in this note is for all openings. Its rank-16 price can be sharpened by the two-check opening above: r=8,s=2,m=10,L=4 gives 13 adaptive queries instead of 14, still leaving a gap to the general lower bound 12.
