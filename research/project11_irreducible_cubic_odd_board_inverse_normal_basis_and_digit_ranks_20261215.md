@@ -70,6 +70,10 @@ console.log({cases,rows,sat,last});
 
 ```
 
-## One hidden actual digit can create two false descendents
+## One hidden actual digit can create two false descents
 
 The [projection-before-core obstruction](https://github.com/eliottcassidy2000/absolute-shtuka/blob/88c483dd26beebeda02f5a39212a2b8f741ed7e1/notes/project11-projecting-before-frobenius-core-sharp-false-descent.md) is sharp on this carry slice, not just on a freely chosen coefficient packet. At p=13,J=2, take the named actual digits 2,3,4 at one of the order-183 addresses. They have rank three. Any two distinct Frobenius rows span no nonzero prime-field vector, by the consecutive theorem (the two classes are consecutive after rotating and possibly swapping). Forget just digit 4. The visible packet on digits 2,3 has rank two, and the *same* two copies span the whole visible plane. Hence both visible prime-field directions are false: neither has a genuine prime-field lift in that two-row bank. The same example works at p=17,J=10. Adding the third Frobenius phase, or declining to use the visible-plane result as an actual lift, resolves the mismatch. A digit filter and an address erasure do not commute with descent in this example.
+
+## Larger finite census
+
+The [faster root-screen replay](https://github.com/eliottcassidy2000/math/blob/6f8928bc60e08d3c9ad3176e0d42bb7a3dc35e94/04-computation/project11_cubic_odd_board_witt_digit_phase_cutoff_20261215.js) runs through p=809. A reducible parameter J must be x³/(1−x) for a base-field root x≠1, so every reducible J is marked in one pass per p. Of 16,963 irreducible parameters, 16,826 reach all three digit classes by digit 3, another 50 at 4, 41 at 5, and 46 at 6. None first reaches rank three after 6 in this finite range. The upper bound six for arbitrary p is still open here.
