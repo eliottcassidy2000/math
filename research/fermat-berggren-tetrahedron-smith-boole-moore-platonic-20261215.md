@@ -4,7 +4,7 @@ A local stencil does not tell us the closure geometry. If 3 and 5 are odd weight
 
 ## Literal parent-plus-children tetrahedron
 
-Take the ordered primitive triple P=(x,y,z)=(m²−n²,2mn,m²+n²), m>n coprime and of opposite parity. In this convention y is the even leg. Use the [three standard Berggren matrices](https://kconrad.math.uconn.edu/blurbs/linmultialg/descentPythag.pdf); the Euclidean geometry of the three children is also studied in [Koszegyova and Saar](https://www.ejpam.com/ejpam/article/view/5323). Set v=z−y, h=x+y−z. For standard A,B,C in the order below, the integer edge matrix with columns AP−P, BP−P, CP−P is column-equivalent by determinant-one operations to the matrix with columns
+Take the ordered primitive triple P=(x,y,z)=(m²−n²,2mn,m²+n²), m>n coprime and of opposite parity. In this convention y is the even leg. Use the [three standard Berggren matrices](https://kconrad.math.uconn.edu/blurbs/linmultialg/descentPythag.pdf); the Euclidean geometry of the three children is also studied in [Koszegyova, Csókási and Hirjak](https://www.ejpam.com/ejpam/article/view/5323). Set v=z−y, h=x+y−z. For standard A,B,C in the order below, the integer edge matrix with columns AP−P, BP−P, CP−P is column-equivalent by determinant-one operations to the matrix with columns
 ```
 2(v,x+v,x+v),   2y(2,1,2),   −2x(1,2,2).
 ```
