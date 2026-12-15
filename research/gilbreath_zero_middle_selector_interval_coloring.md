@@ -48,3 +48,47 @@ for(let t=2;t<=45;t++)for(let i=0;i+3+t<z.length;i++){
 return {stats,ex};
 })());
 ```
+
+## Extended replay and a conditional unbounded family
+
+The depth-two scan through 50 million gives an example whose **actual** middle difference is zero and whose screen needs twelve tags (four bits): primes (47794793,47794841,47794843,47794891,47794909,47794913,47794931), with V={0,2,...,22}, F={0,2,...,22}, and actual common arm 8. This differs from the earlier five-tag example, where only an alternative branch of the screens has middle zero. The bound still concerns the equality-tag join, not a symbolic evaluator that uses x=y directly.
+
+Conditionally on [Dickson's prime-tuples conjecture](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/A5DC3C2406DD308EB03A7F796EEA8F30/S1446788715000427a.pdf/factors_of_carmichael_numbers_and_a_weak_ktuples_conjecture.pdf#page=2), the price on actual zero branches is unbounded. Set δ=210, let k>δ with k≡1 mod δ, and choose a positive multiple a of δ larger than k. Use the six half-gaps
+```
+(a, a+k, a, a+δ, a+δ−k, a+δ).
+```
+At depth two the outside centered screens are exactly {0}, the inside screens are both the odd integers from 1 through k, and the two actual inside heights equal k−δ. The outer arm screens at depth three still admit all these odd values. At depth four their range is 2k−δ with odd parity, so they still admit those values. The depth-five final screen is even up to 2k−δ. These assertions follow from the cap-one gcd in every window spanning k and δ (gcd(k,δ)=1), the indicated ranges, and the binary Pascal stencil. The center depth-three screen contains zero. All nonzero cross-differences on the zero branch survive the final screen, giving exactly (k+1)/2 tags.
+
+For the prime step, take the seven offsets which are successive doubled partial sums of the half-gaps (including zero). Modulo each of 2,3,5,7 they lie in {0,2k}; for 2 this is one residue, and for the other primes it omits a residue. For every larger prime seven offsets cannot cover the modulus, so the forms are admissible. To make them genuinely consecutive, for each intervening offset not on the list choose its own distinct prime larger than the whole span and force that translate to be divisible by it, by CRT. None of the desired forms vanishes modulo any of these new primes, because their offsets differ by less than the prime. On the resulting progression the desired linear forms remain admissible at the other moduli as well. Dickson would produce infinitely many prime tuples on this progression, with every intervening number composite once the translate is sufficiently large. No unconditional unboundedness is inferred from the conditional family or the verified finite sample.
+
+Extended depth-two replay:
+
+```js
+console.log((()=>{
+const N=50_000_000, mark=new Uint8Array(N), P=[];
+for(let j=2;j<N;j++)if(!mark[j]){if(j>2)P.push(j);for(let k=j*j;k<N;k+=j)mark[k]=1;}
+const z=P.slice(1).map((p,i)=>(p-P[i])/2),gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
+function S(t,i){
+ let m=z[i],M=m,g=0,q=0;
+ for(let u=0;u<=t;u++){let x=z[i+u];m=Math.min(m,x);M=Math.max(M,x);g=gcd(g,x-z[i]);if((u&t)===u)q^=x;}
+ if(!g)return [0];let A=[];for(let v=q&(g&-g)?g:0;v<=M-m;v+=2*g)A.push(v);return A;
+}
+const stats={},ex={},actual={},ax={};
+for(let t=2;t<=2;t++)for(let i=0;i+3+t<z.length;i++){
+ const A=S(t,i),D=S(t,i+3);if(A.length!==1||D.length!==1||A[0]!==D[0])continue;
+ const c=A[0],u=new Set(S(t,i+2)),L=new Set(S(t+1,i)),R=new Set(S(t+1,i+2)),LL=new Set(S(t+2,i)),RR=new Set(S(t+2,i+1));
+ if(S(t+1,i+1)[0]!==0)continue;
+ const F=S(t+3,i);if(F[0]!==0)continue;
+ const V=[...new Set(S(t,i+1).filter(x=>u.has(x)&&L.has(Math.abs(x-c))&&R.has(Math.abs(x-c))&&LL.has(Math.abs(x-c))&&RR.has(Math.abs(x-c))).map(x=>Math.abs(x-c)))].sort((a,b)=>a-b);
+ if(!V.length)continue;
+ const stride=F[1]??1,cap=F.at(-1),bins=new Map();
+ for(let x of V){let r=x%stride; if(!bins.has(r))bins.set(r,[]);bins.get(r).push(x);}
+ let chi=0;for(let A of bins.values())for(let a=0,b=0;b<A.length;b++){while(A[b]-A[a]>cap)a++;chi=Math.max(chi,b-a+1);}
+ stats[chi]=(stats[chi]??0)+1;
+ const f=(j)=>Math.abs(Math.abs(z[j]-z[j+1])-Math.abs(z[j+1]-z[j+2]));
+ if(f(i+1)===f(i+2)){actual[chi]=(actual[chi]??0)+1;if(!ax[chi])ax[chi]={t,P:P.slice(i,i+t+5),c,V,F,height:f(i+1)};}
+ if(!ex[chi]|| (chi===1&&V.length>ex[chi].V.length))ex[chi]={t,P:P.slice(i,i+t+5),c,V,F};
+}
+return {stats,ex,actual,ax};
+})());
+```
