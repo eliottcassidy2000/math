@@ -19,3 +19,24 @@ Take a cubic 3-edge-connected core with 2s vertices and 3s edges. For s=1 take t
 Subdivide the core edges into chains of lengths differing by at most one, with total length N+s. This gives exactly N vertices and can be chosen simple (for s=1 and N≥4 at most one chain has length one). Because the core has no 2-edge cut, no two chains merge into one series class: deleting at most one edge of each of two different chains still leaves the core connected, and each broken chain's pieces attach to that core. Hence the largest class is exactly ceil((N+s)/(3s)). By the series-class lemma a bad transcript leaves the lie already spent and a cyclic list of t possible locations. With arbitrary comparison pairs one parallel repair takes exactly ceil(t/2) comparisons for t≥2 (each comparison makes at most two signature changes and half-windows attain the bound), and zero for t=1. Substitute the largest class to obtain the formula. For s=N/2 no subdivision is needed and no bad transcript is ambiguous.
 
 The arithmetic problem is different: a valid dyadic construction would have to realize both the weighted subdivision lengths and the follow-up chords at allowed physical strides. The cubic-core count prices what such a construction has to achieve. It does not supply a prime mismatch or integer gap data.
+
+
+## Disconnected bridgeless panels: exact sign surcharge in both branches
+
+Allow the first panel to have c bridgeless components, counting isolated sites. If its transcript is valid within every component, the lie is still available. Within each component the tape is known up to its local flip. The remaining clean-branch cost is zero for c=1 and ceil(3c/2) for c≥2: the relative signs are a new cut code on c sites, so every cut must have at least three reads and the degree lower bound applies. For even c, use a cubic 3-edge-connected multigraph (three parallel edges at c=2); for odd c≥3 contract one edge of such a graph on c+1 vertices with a simple core, retaining 3-edge-connectivity. These are allowed comparisons between arbitrary representatives; repeats are allowed.
+
+If the transcript is invalid, exactly one first-panel component is faulty. Its lie is spent and has a series class of size t. The exact one-batch repair cost is
+```
+c−1 + f(t), where f(1)=0 and f(t)=ceil(t/2) for t≥2.
+```
+The upper bound uses c−1 comparisons to align components and f(t) comparisons within the bad component. They are all read in parallel: the known local phases are computed after identifying the faulty edge, then the cross answers set the relative signs.
+
+For the lower bound, any final panel must connect the c component phases. Choose c−1 of its comparisons forming a tree after identifying each first-panel component to a site. For *each* hypothesized faulty edge, those tree answers can be matched by a unique choice of relative flips and hence do not rule out that hypothesis. Normalize every remaining answer by XORing it with the comparison-tree path between its endpoint components. The resulting test uses one fundamental cycle of the contracted panel (or a loop for an internal comparison). Such a cycle touches the faulty component at most twice, so its dependence on the candidate is a cyclic interval test between two marked positions of that component. Distinguishing t candidates therefore needs at least f(t) non-tree comparisons. This proves the exact surcharge even when alignment and fault localization are attempted in the same parallel batch. Literal dyadic constraints can only make the upper tasks harder.
+
+This also means the leading square-root constant cannot be improved by allowing disconnected **bridgeless** first panels. With z isolates and d≥1 nontrivial first components, write their edge count E=N−z+s. Put a=s+d−1, so E+c−1=N+a. If the worst total is N+b, the clean branch gives z≤2b when c≥2. Degree-two suppression in noncycle components gives at most 3s core chains; each pure cycle adds just one series chain, for at most 3s+d≤3(a+1) chains altogether. Thus a dirty branch has t≥(N−2b)/(3(a+1)) and costs at least N+a+(t−1)/2. In particular
+```
+b+3/2 ≥ (a+1)+(N−2b)/(6(a+1)) ≥ sqrt(2(N−2b)/3)
+```
+when N−2b≥0. The connected construction gives b=O(sqrt(N)) for the overall optimum, so this is b≥sqrt(2N/3)−O(1); either a connected panel or the all-isolates case already satisfies this asymptotic bound. Bridged first panels are not treated here.
+
+The [independent cubic-core benchmark](https://github.com/eliottcassidy2000/math/blob/f80347f13561a16545229a340b6affbc2e3c4f61/research/gilbreath-unrestricted-two-batch-bridgeless-panel-optimal-series-core.md) confirms the connected result. The [matched Gray cross-read tariff](https://github.com/eliottcassidy2000/math/blob/b948f05293f84cdc34adaae09c4a201df1200a32/research/gilbreath-gray-cycle-bounded-round-cross-read-tariff.md) is the two-component special case with aligned queries and more than one repair batch allowed.
