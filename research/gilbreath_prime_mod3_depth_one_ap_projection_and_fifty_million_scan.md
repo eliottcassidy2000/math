@@ -66,3 +66,9 @@ for(let d=0;d<=64;d++){
   for(let i=0;i+1<n;i++)A[i]=Math.abs(A[i+1]-A[i]);
 }
 ```
+
+## Exact long-run reduction and an unconditional obstruction
+
+For any odd prime q, L successive row-one multiples of q are equivalent to an arithmetic progression of L+2 consecutive prime residues mod q. Beyond prime q, once L≥q−2 that progression must be constant: any nonzero step modulo q visits zero in its first q terms. This threshold is sharp as a statement about the residue alphabet alone: take the nonzero word 1,2,…,q−1, of length q−1 and with nonzero step. No claim is made that this full word occurs on consecutive primes. Thus for long enough runs the odd-modulus question at row one is exactly an upper-bound question for strings of congruent consecutive primes, not merely implied by it.
+
+A fixed numerical ceiling on these run lengths is impossible. [Shiu's theorem](https://academic.oup.com/jlms/article-abstract/61/2/359/870705) gives arbitrarily long strings of consecutive primes in a reduced residue class mod 2q for any q≥2. In a string of L+h+1 such primes, the L+h half-gaps are multiples of q and the next h absolute-difference steps each shorten the block by one without breaking divisibility. Thus for every fixed depth h and every L, the actual row h contains L consecutive multiples of q, including all-even half-gap parity when q=2. A useful uniform conjecture must allow the ceiling to grow with the prime location (or use an anchored/marked restriction); these packets do not themselves contradict the conjecture at the prime-2 wall.
