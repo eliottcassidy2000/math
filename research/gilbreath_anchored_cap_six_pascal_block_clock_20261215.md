@@ -1,0 +1,17 @@
+# Exact cap-six wall clock by blocks of odd Pascal times
+
+The [cap-four first-nonzero rule](https://github.com/eliottcassidy2000/math/blob/779d62f24d013d275d1a0890bd34c975b45e564a/research/ramanujan_gilbreath_anchored_cap_four_exact_wall_clock_20261215.md) fails at cap six. There is instead an exact formula for the earliest failure of **any supplied** anchored cap-six row, computed in O(n log n) bit/word operations rather than a quadratic clipped difference triangle. This uses [Ramanujan's cap-three top-height formula](https://github.com/eliottcassidy2000/math/blob/d87fd1464ce47a8967babd0feb47b5ca6b5ea1e9/research/ramanujan_gilbreath_cap_three_exact_nonlinear_degree_20261215.md) and the [0/3 hull condition](https://github.com/eliottcassidy2000/math/blob/0cbbfd978cc4e2b30acbd5da92372b6073ccdef7/research/gilbreath_top_height_binary_hull_exact_cooling_law.md).
+
+## One transform for parity, one per odd-time block for heights
+
+Write the starting row as (1,2x_0,…,2x_(n−1)), with 0≤x_i≤3. Let D be adjacent absolute difference, let D₂ be neighboring XOR, write p_i=x_i mod 2, and put q_t=(D₂^t p)_0. Compute q by the binary subset-zeta transform: q_t=XOR_(i submask t)p_i. An n-entry implementation only needs indices <n; all submasks of an index are smaller.
+
+For the cone ending at time t, let j be the most recent odd time at or before t (q_j=1), if any. Its last nonzero parity row is precisely j. Indeed, in F₂ the shift is 1+D₂, so (D₂^u p)_i equals XOR_(v submask i) q_(u+v) using only u+v≤t. For all u>j this vanishes at every site. The depth-j row, starting with 1, is constant 1 since its next fold is zero, or because it is already the last singleton. This is the difference between the last nonzero entire row and the last odd left-end reading: they agree **in each truncated cone**.
+
+Define B_j(i)=1 exactly when every x from i to i+j is in {0,3}. A prefix count of sites in {1,2} makes any such query constant time. Ramanujan's formula gives the high bit at off-wall time t as the (t−j)-th binary subset transform of B_j. When no odd time has occurred, the high bit is just the t-th transform of floor(x_i/2). Reuse one transform per **block of times**: from each odd time j through just before the next odd time, transform only as many B_j(i) as the block length. There is an initial all-even block if necessary. The block lengths sum to n, so their transforms together cost O(n log n) and O(n) storage. This computes all n entries of the off-wall left diagonal, not one apex.
+
+If the earliest off-wall high bit is at time t, the original wall first differs from 1 at time t+1, and its value is 2(D^t x)_0−1 (either 3 or 5). For smaller t, the off-wall first entry is 0 or 2, and either preserves a still-checked leading 1. If no high bit occurs, the whole remaining wall prefix is certified. The algorithm does not promise a cap-six row for a prime prefix; that is an arithmetic hypothesis, not an output of the transform.
+
+## Replay
+
+[Executable replay](../04-computation/gilbreath_cap_six_pascal_block_wall_20261215.js) compares all 87,381 tapes of lengths 0 through 8 with direct integer folds, for the entire off-wall diagonal and for first wall failure. Tested on the first 100, 1,000 and 10,000 primes, the first cap-six rows occur at depths 9, 27, 56 respectively and all remaining leading entries pass. The earlier boundary is checked by direct folds up to those rows. Ramanujan's cap-four fixture depths were 9, 29, 59. This is a local algorithmic improvement plus finite prime fixtures, not an asymptotic cooling bound.
