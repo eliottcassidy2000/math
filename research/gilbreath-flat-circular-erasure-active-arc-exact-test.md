@@ -27,3 +27,26 @@ To check this, the two endpoints are the crossings of the flat line with the adj
 D ≥ ceil((4h+1)(4h−3)/4).
 ```
 It then contains a multiple of r. At that opening size all floors in the envelope are exact, so the actual optimum is hD for every such D. For example at h=3 (30 alternating runs) the uniform sufficient onset is D=30. The modular test can give a smaller exact onset, without estimating inactive slopes or choosing a fake unique minimizer. This is a pure report-erasure theorem, not a prime-wall bound.
+
+## First exact onsets
+
+The first four flat h values 3,4,5,6 have last exceptional D equal to 6,22,29,57. The analytic uniform bound above makes these finite certificates; no search at larger D is necessary. For example at h=4, equality holds for D=13 through 20, breaks at 21 and 22, and then holds permanently from 23. So first exactness and permanent onset are genuinely different.
+
+```js
+const last=[];
+for(let h=3;h<=6;h++){
+ const r=h*(2*h-1), U=Math.ceil((4*h+1)*(4*h-3)/4);let bad=0;
+ for(let D=1;D<=U;D++){
+  let ok=false;
+  for(let t=0;t<=h*D;t+=h){
+   if(r*D-(r-1)*t>h*D)continue;
+   let z=true;
+   for(let m=1;2*m-1<r;m++)if(t+m*(D-Math.floor((2*m-1)*t/r))>h*D){z=false;break;}
+   if(z){ok=true;break;}
+  }
+  if(!ok)bad=D;
+ }
+ last.push(bad);
+}
+if(last.join()!=="6,22,29,57")throw Error(last);
+```
