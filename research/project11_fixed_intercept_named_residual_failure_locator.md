@@ -1,0 +1,27 @@
+# Fixed-intercept Witt triples: when one residue read can name a failed triple
+
+This answers Hardy's question for the [two-independent-triple fixture](https://github.com/eliottcassidy2000/math/blob/39dd88b50031f7a79ba8ee6184fc051fda9efa39/research/project11_longer_clock_independent_triples_shared_slope_digits.md), at the first extra Witt digit. Fix the **physical line intercept** in the marked frame, and allow the shared slope to vary. A named projected residual supplies **one scalar that locates a failure exactly when a failure is unavoidable**, with a zero-read exception if the same triple always fails. At a compatible intercept that assertion is false: both triples can pass; checking that they both pass takes the entire residual rank with arbitrary linear scalar reads.
+
+## Separate the two cases before selecting a reader
+
+Let \(K'\) be the longer clock field, of degree \(p^2\) over \(\mathbb F_p\), \(p\ge7\), let \(\delta=S-1\), and use the marked \(D_I=\delta^2 d_I\) and \(D_J=\delta^2 d_J\) from the two-triple calculation. Both \(d\)'s are units as operators. Work on the p-primary projection, or on the full ring with no tame extension. The necessary and sufficient projected incidence equation at a triple \(I\), after solving the independent seed and eliminating its two free coordinates, is
+\[
+ D_I L=T_I,\quad
+ T_I=y^{-1}\bigl(- (D_I/\delta)P+\gamma_I-D_I M\bigr).
+\]
+Here \(M\) is the fixed physical intercept correction, not the shifted primitive of \(P\). Likewise define \(T_J\). For a proposed slope \(L\), call \(R_I=D_I L-T_I\) and \(R_J=D_J L-T_J\) the two normalized named residuals; a triple passes iff its residual is zero.
+
+- If \(T_I\notin\mathrm{im}\,\delta^2\), triple \(I\) fails for every slope, so name it without any slope-dependent read. Likewise for \(J\).
+- Otherwise both triples are separately possible. They are jointly possible **iff** \(d_J T_I=d_I T_J\). This follows by dividing by the unit operators, not by applying \(\delta^2\) again.
+- If \(C=d_I T_J-d_J T_I\ne0\), choose any \(\mathbb F_p\)-linear functional \(\ell\) with \(\ell(C)=1\). The identity \(d_JR_I-d_IR_J=C\) is valid for every candidate slope. Read the single named scalar \(\ell(d_JR_I)\). Nonzero names \(I\); zero names \(J\). Zero reads are impossible in this case: one candidate passes \(I\), and another passes \(J\).
+- If \(C=0\) and the targets lie in the image, there are candidates passing both, so no observer can promise that it always names a failed triple. To decide whether both pass, one may test \(R_I=0\), since \(R_J=d_I^{-1}d_JR_I\) since the difference operators commute.. As \(L\) varies, \(R_I\) runs through \(\mathrm{im}\,\delta^2\), of dimension \(p^2-2\). Therefore \(p^2-2\) unrestricted linear scalar reads are sufficient, and required even adaptively on the zero-residual transcript. A nonzero vector in the joint kernel of fewer linear rows would otherwise give the same all-zero replies.
+
+The one-scalar locator is a linear read of a projected and normalized residual, not a promise about an arbitrary trace-one normalization or a raw phase query. In an ambient tame extension the projection can certify a failure, but a vanishing projection need not certify the full ambient incidence; the rank statement is for the projected chart (equivalently, for the pure \(K'\) model).
+
+## Compatible intercepts necessarily use the longer field
+
+Let \(m\in\{3,4,5\}\) be the first divided-symbol coefficient where \(D_I,D_J\) differ. As proved in the [shared-slope calculation](https://github.com/eliottcassidy2000/math/blob/39dd88b50031f7a79ba8ee6184fc051fda9efa39/research/project11_longer_clock_independent_triples_shared_slope_digits.md), the compatible slope family is an affine coset of polynomials of degree at most \(m-2\) in the old \(y\), and every slope in it has degree at most \(m-1\). Each feasible slope determines \(M\) up to \(\ker\delta^2\), which has dimension two. Two such slopes determine the same intercept coset iff their difference lies in \(\ker D_I=\ker\delta^2\): multiplication by \(y\) is a unit. It follows that the affine family of compatible projected intercepts has dimension exactly **\(m-1\)**, and each one allows a two-dimensional slope family.
+
+No compatible projected intercept is in the original degree-\(p\) field. Otherwise the full left side of the unnormalized line equation would have degree at most \(p-3\): \(D_I M\) has that bound in the old field and \(yD_I L\) has degree at most \(m-2\le3\). The right side has degree \(p-2\). Thus the longer clock is still necessary even if the compatible slope itself only uses old-field coefficients.
+
+This is a different reading question from [the old-clock failed-triple observer](https://github.com/eliottcassidy2000/math/blob/1d0fc614c27b2a2ee1e8aa760986a68e7f8b3d4c/research/project11_two_linked_triples_no_common_witt_line_and_exact_cut_budget.md), where all intercepts are incompatible. The [fixed-core Helly example](https://github.com/eliottcassidy2000/absolute-shtuka/blob/8baacfc230090a62237e95d541795feaa8c8e7ef/notes/project11-signed-fixed-core-helly-sharp-last-factor.md) suggests treating compatibility of the last shared choice as a separate question; the [Hesse defect torus](https://github.com/eliottcassidy2000/math/blob/f7a5553fbf7f71b4c318df693dc9666fec9f77a0/research/project11_q4_hesse_defect_torus_and_ten_coded_reads.md) is another instance where a full residual has a rank price quite different from a named failure certificate. None of these determine the source-selected global pivot.
