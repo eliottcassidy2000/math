@@ -19,3 +19,12 @@ for(const [p,g,step] of [[5,2,3],[7,3,1]])for(let m=1;m<=4;m++){
  if(p===5&&m===2)assert.equal(x.join(','),'0,81,267,198');
  console.log({p,m,phases:x});
 }
+
+for(let m=1;m<=4;m++){
+ const p=5,Q=p**m,T=12, unit=mod(teich(2,p,m)-1,Q);
+ const k=Array.from({length:Q},(_,i)=>i).find(i=>i*unit%Q===21%Q);
+ const y=Array.from({length:4},(_,t)=>Array.from({length:T*Q},(_,i)=>i).find(i=>i%3===0&&pow(2,i,5)===1+t&&i%Q===mod(k*(teich(1+t,p,m)-1),Q)));
+ assert.equal(y[1],21%(T*Q));
+ if(m===2)assert.equal(y.join(','),'0,21,147,18');
+ console.log({m,calibrated:y});
+}
