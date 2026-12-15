@@ -2,6 +2,8 @@
 
 A nine-clock state is a perfect matching of six tags, three per shore. A switch replaces two edges by either of their two alternative pairings, uniformly. Start at a fixed clean matching, condition on leaving the clean class, and stop at the first clean return. L is the number of mixed states visited. As in the longer-excursion discussion [on main](https://github.com/eliottcassidy2000/math/blob/7ec928abed329aabe5f231fe527854cb197ac79e/research/marked-matching-longer-excursion-collision-and-mixing-scale.md), distinguish tag-pair readouts from the shore projection.
 
+The independent [folded-time calculation](https://github.com/eliottcassidy2000/math/blob/bd78dd50de429c59397b2fc8d38d971fff090af6/research/pairing-clock-folded-time-and-two-mixed-state-law.md) also gives the exact parity and modular cases. The extension here is arbitrary records, noisy parity, and the optimum under a timing-privacy constraint.
+
 ## Exact loss for a partial duration record
 
 Let Z be any deterministic or randomized record obtained from L alone. Compare (Z, return matching) to the experiment with the same marginal Z and an independent uniform clean matching. The exact total variation is
