@@ -78,3 +78,18 @@ for(const [k,M,p,q,R] of rows) {
  if(31*p<32*q||R>141*q)throw Error("uniform constants "+k);
 }
 ```
+
+## Joint charges at the weakest span phase, and the scope correction
+
+The [archived reverse-Lucas proof](https://github.com/eliottcassidy2000/abstract-structures/blob/cb665889ef48a52ff4f7cfe0b37ea9323e381e55/cards/marked-ray-escape/gilbreath-two-unit-mersenne-reverse-word.md#unconditional-exclusion-of-every-odd-two-unit-first-failure) already excludes the anchored odd two-unit route, without a cap. These wheel results apply to **unanchored** congruent bands, or to a sub-band in another route only once its congruence has actually been proved. They are not progress on an already-closed first-failure route. The [independent full mean table](https://github.com/eliottcassidy2000/math/blob/2490e2552838a188fb6f95dc11b0f754c9e169d4/research/weil-gilbreath-eleven-wheel-exact-terminal-toll-spectrum.md) uses a common scaled normalization for a smaller uniform finite loss.
+
+The weighted method additionally certifies costs not covered by a single greedy minimum-span trajectory. At k≡6 mod 60, define H_s as the number of quotients c≥s in the band. Replacing c by c+b[c≥s] gives the following **sharp wheel mean slopes** (additive loss by the potential range divided by the denominator). The rows also certify that the two charges cannot be optimized independently.
+
+| b | s | exact mean | scaled potential range | tight witness (length, quotient sum, H_s) |
+|---:|---:|---:|---:|---|
+| 1 | 2 | 194/155 | 1950 | (155, 160, 34) |
+| 2 | 2 | 228/155 | 2410 | (155, 160, 34) |
+| 4 | 2 | 296/155 | 3330 | (155, 160, 34) |
+| 1 | 3 | 164/155 | 1690 | (155, 160, 4) |
+
+In particular, q=155, p=194 for c+[c≥2], strictly above the sum of the separate minima 32/31 + 1/7. A pure span certificate does not determine heavy-gap frequency. The earlier mod-15 heavy-lane lift gave a valid lower bound; this independent weighted test prices their joint use. Reproduction: for M=64 replace the linear weight q*c by q*(c+b*Number(c>=s)) throughout the candidate, potential and full-verifier passes. For a witness, find a directed back-edge in the tight graph and sum its cycle's raw quotients. Replay used c≤15 for the candidate generator; full validation still controls every omitted edge.
