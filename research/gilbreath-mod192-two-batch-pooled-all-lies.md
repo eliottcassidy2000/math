@@ -1,0 +1,29 @@
+# Exact two-batch pooled guard for every number of lies
+
+For the five alternating mod-192 bands, let one report be the XOR of two cuts (equivalently interval membership). Repeats are allowed, only returned bits can lie, and two batches are allowed: every report in a batch is fixed before its replies arrive. With e lies and no erasures the exact worst-case number of reports is
+
+    T(e) = ceil((8e+4)/3).
+
+It starts 2,4,7,10,12,15,18. This extends [Shannon's one-lie tree](https://github.com/eliottcassidy2000/math/blob/df384ecc7c73bc46bfe848a8203e6f12fb0eaa21/research/gilbreath-mod192-pooled-two-batches-one-lie.md) and [Euler's three-lie census](https://github.com/eliottcassidy2000/math/blob/5a03d52a254833717d983525c611286c3d57fe12/research/gilbreath-mod192-two-batch-pooled-three-lie-separation.md). [Fermat's fully adaptive law](https://github.com/eliottcassidy2000/math/blob/2ffac499329947fc1e487221356287676c6af9a9/research/fermat-gilbreath-mod192-pooled-alternating-square-all-faults.md) is a different feedback regime. Neither this nor that law prices persistent physical-label faults.
+
+## Upper bound: two measured coordinates and a four-edge finish
+
+For e≥1 put a=ceil((2e+1)/3)≤e. In the first batch use a copies of [1,2] and a copies of [2,3]. The endpoint passing bands merge; the four distinct honest codes are 00,10,11,01, with opposite vertices of the code square having the same verdict. Let h₁,h₂ be the numbers of ones reported on the two groups. The remaining allowances on the passing pair are C±u, and on the failing pair C±v, where C=e−a, u=h₁+h₂−a, v=h₁−h₂. In particular |u|+|v|≤a. Discard negative allowances.
+
+A report on these four classes can realize each of the six two-element subsets of the four opposite-verdict pairs that it separates. The singletons at phases 1,2,3 and the complement of [1,3] realize the four stars of the K₂,₂; [1,2] and [2,3] realize the two disjoint matchings. By pairing units of demand belonging to distinct pairs, a fixed covering of demands d_i thus costs max(max d_i,ceil(Σd_i/2)), allowing a spare unit to overcover. For completeness, repeatedly pairing two largest positive demands gives the ceiling bound when no coordinate exceeds half the total rounded up; otherwise pair the largest with each available other unit and fill its remaining units individually. Each live pair has demand equal to the sum of its residual allowances plus one, which exactly separates their possible reply balls.
+
+If all four classes survive, total demand is 8C+4 and each individual demand is at most 4C+1, since |u|,|v|≤C. The second batch costs 4C+2. Otherwise at most two pairs remain, and the cost is at most 2C+|u|+|v|+1≤2e−a+1. Including the first batch therefore costs at most max(4e−2a+2,2e+a+1)=T(e). With no lies the first two reports alone decide.
+
+## Lower bound: two different adversarial reports on an arbitrary first batch
+
+Let its size be t<T(e). Across the four adjacent boundaries, a first-batch interval can contribute at most two differences. Some adjacent opposite pair has code distance d≤floor(t/2). If d≤2e, choose a transcript splitting those d mismatch positions between the pair so both survive. Their combined residual allowance is then 2e−d. Hence the total price is at least 2e+1+ceil(t/2). The condition d≤2e holds for e≥1 and t<T(e). This already suffices unless t≤2(T(e)−2e−2).
+
+For those smaller t, keep the four consecutive bands 0,1,2,3. Their verdicts alternate. There is a first-batch transcript on which all four survive and their total spent allowance is ≤2t:
+
+- If t≤e, each survives automatically and one of any reply word and its complement has total spent ≤2t.
+- If e≥4, the remaining t obeys t≤2e−4. Restrict all queries to the four marked positions; they are intervals. When the number of intervals is odd, add an empty dummy to make it even. Pair consecutive intervals in order of left endpoints, and independently pair consecutive intervals in order of right endpoints. Resolve ties arbitrarily. The union of these matchings has alternating even cycles (possibly a double edge), so color each pair with opposite signs. The total sign sum is zero. At each position the start and end prefix sums have absolute value at most one, so the sum of the signs of intervals covering it is at most two in absolute value. Interpreting one color as reply 1, every candidate's mismatch count differs from half the padded batch size by at most two. Remove the dummy if present; every candidate then has ≤ceil(t/2)+2≤e mismatches. Complementing all actual replies preserves the bound, so choose the orientation spending ≤2t in total.
+- The only remaining case is e=3,t=4. At least eight of the sixteen reply words spend ≤8 total mismatches by complementation. At most four words make one of the four chosen candidates incur four mismatches. A suitable reply word remains.
+
+The four unlike pairs on these survivors now need total second-batch distance at least 8e−4t+4. An interval separates at most two of these pairs because their verdicts alternate. The total price including the first batch is at least 4e+2−t. Under t≤2(T(e)−2e−2) this is ≥T(e), since 3T(e)≤8e+6. No one truthful binary report separates both verdicts when e=0, giving the remaining lower bound.
+
+The two colorings of the same interval family play different roles: one adversary preserves a lightly separated opposite pair, the other stocks four alternating survivors. Neither alone gives the two-batch law. Related archive moves: [boundary matching for paired checksums](https://github.com/eliottcassidy2000/abstract-structures/commit/53c31f16d821afc0af2187fa82ae19c3cc84717d), [weighted cycle repair](https://github.com/eliottcassidy2000/math/commit/e55b4d25013e362aeafb9e6b3aea733ae0c2e4b5), and [four-moment affine alias with phase gain partitions](https://github.com/eliottcassidy2000/math/commit/9ac3b78f9253edc30d47e32238b652bea34e5487).
