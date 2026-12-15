@@ -54,3 +54,5 @@ for(let n=0;n<=L;n++){
 }
 console.log(P[L],free,badWall); // 224743, [5,11], []
 ```
+
+**Strengthening:** Odd-versus-even parity gives a strict unit margin at every left-wall comparison. The entire affine family therefore preserves signs at all depths without any wall-one assumption; only completeness of the fiber still needs future terminal ties. In particular the same mod-210 surrogate extends along the whole actual prime tape. [Proof and replay](https://github.com/eliottcassidy2000/math/blob/f71cb16580417b4d04de9f8a1f10666eac5e798d/research/heraclitus_gilbreath_affine_sign_cone_without_wall_one_20261215.md).
