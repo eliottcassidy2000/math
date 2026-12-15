@@ -22,6 +22,18 @@ In particular 7 stays fixed and the label at 11 is 11+t. The first tie on the ri
 
 For integer modulus M, matching the entire triangle modulo M is exactly `t in M Z`, since the address at 11 reads t directly and all label slopes are integral. For M even a positive multiple of M gives strictly increasing odd tail labels, matching every comparison and every mod-M cell, with wall value `1+t` at depth four. At M=210 all transformed labels after 7 remain coprime to 210, because the actual prime baseline does. At M=2310 the residue at the address 11 forces primality to pin that address: t>0 would make it a larger multiple of 11. Fixed finite residue information and positivity alone still do not pin it. The wall-one baseline is actual primes; the rival is a surrogate, not a counterexample to Gilbreath. The sign-plus-wheel arithmetic test identifies a single decisive mark on this classified finite fiber.
 
+
+## Exact two-mark cone when only 2 and 3 are anchored
+
+One can also free the label at 5. Write x for that label and y for the label at 11. The whole real fiber on the checked range (prefix end at least 11) is
+`x > 4,   y > 4x-10`.
+The label at 7 is `2x-3` and, for n≥1, all recovered labels are
+`3 + (n-1)(x-3) + ((p_n-3)/2-(n-1))(y-3x+6)`.
+
+Proof: put `a=(x-3)/2` and `lambda=(y-3x+6)/2`. Change each even prime gap g to `2a+lambda(g-2)`. The depth-two wall comparison at initial label 5 requires `2a-1>0`. Up to label 11 the tie at 7 gives the two equal gaps `2a`; the comparison sign at depth four then requires `2lambda>2a-1`. These are precisely the two displayed inequalities and entail lambda>0. Conversely the transformed first-row gaps preserve their internal comparisons; every off-wall cell at depth at least two is scaled by lambda. The wall starts at 1, then `w=2a-1` at row 2. The subsequent wall steps hold this value at each zero driver and exchange `w` with `2lambda-w` at every original driver 2. Both values are strictly between 0 and 2lambda, so every wall comparison has exactly the reference sign. The proof of uniqueness is by first ties as above.
+
+The two named coordinates are an integral parametrization: integral labels iff x and y are integral, and equality of full mod-M boards iff `x=5 mod M, y=11 mod M`. In particular if the y-mark is prime and 0 modulo 11, then y=11 and the open interval `4<x<21/4` already forces x=5 for integral tapes. No primality at later labels is used. The one-mark modular guard collapses both real degrees of freedom only after imposing integrality.
+
 ## Replay (plain JavaScript)
 
 ```js
