@@ -76,5 +76,9 @@ function feasible(q,e,s,depth){
  const U=Array(e+1).fill(0n);U[0]=F;
  return win(U,s,full,depth);
 }
-for(const [q,e,s] of [[3,2,0],[4,2,1],[5,3,0]])if(feasible(q,e,s,q+4))throw Error([q,e,s]);
+for(const [q,e,s,k] of [[3,2,0,7],[4,2,1,8],[5,3,0,9],[2,1,0,5],[2,1,1,6]])if(feasible(q,e,s,k))throw Error([q,e,s]);
 ```
+
+## Binary supplement
+
+The q≥3 limitation at the second boundary matters. In the Fano plane (q=2), at distance three the fixed price is six (hyperoval plus two points from the external line), adaptive is five for two erasures only, but one wrong reply without erasures needs six. At distance four the fixed price is seven (the entire plane), adaptive is six for three erasures only, but one wrong reply plus one erasure needs seven. The two additional instances in the replay exclude five and six respectively on the noisy branches; the fresh-phase erasure formula supplies the erasure-only values. This accounts for the binary edge case without applying a three-or-more-field bound to it.
