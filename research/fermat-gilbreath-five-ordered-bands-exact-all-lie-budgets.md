@@ -1,0 +1,30 @@
+# Five ordered bands cost exactly 3e+s+3 adaptive threshold reads
+
+The [mod-192 288-gap guard](https://github.com/eliottcassidy2000/math/blob/8dfd9aedf4f5763fe1b0799274857bf81f4626f3/research/gilbreath-288-mod192-one-lie-named-label-six-reads.md) reduces to five ordered bands with alternating pass/fail verdicts. For e arbitrary lies and s recognized erasures, the exact worst-case adaptive cost is **3e+s+3**, versus **4(2e+s+1)** fixed. The adaptive upper bound actually identifies the band, rather than just checking the alternating verdict. It does not locate the recipient gap within a passing band. Re-querying a physical label is allowed; if it is forbidden, one lie or one erasure is already impossible on this fixture.
+
+## Lower bound from three adjacent bands
+
+With three alternating candidates, answer in favor of the middle candidate until one extreme has spent e+1 discrepancies. If its cut was used e+1 times and the other cut x times, the center has e lies left and the other extreme has e−x left. They have opposite verdicts, and their single separating cut can sustain 2e−x additional shared replies (give exactly the answers that each hypothesis can treat as lies). At least 2e−x+1 more reads are required. Including the first e+1+x gives 3e+2. Constant reads only cost time.
+
+For five bands the first informative cut has a side with at least three consecutive bands. Answer from that side: all three survive with their full lie budgets. Thus at least 3e+3. Front-loading s erasures adds s to the lower bound.
+
+## Upper bound by querying the less-discrepant outer pair
+
+Think of the five candidates as left pair / singleton center / right pair. Initially use only the two cuts bordering the center. The two members of each pair always have equal discrepancy counts until probing inside the pair. At each step use the cut at the outer pair that has the **smaller** count of past discrepancies (ties arbitrary).
+
+An answer either increments this chosen pair's discrepancies alone, or increments both the opposite pair and the center. Thus each read increases exactly one outer count. Stop this stage when one outer pair reaches e+1 discrepancies. Write d≤e for the other outer count and c for the center count. The stage cost is e+1+d. Also c≥e−d: the eliminated pair had to advance from d+1 to e+1, and at every such step it had strictly more discrepancies than the other pair. The algorithm never selected its cut there, so each of those increments also charged the center.
+
+If the center is already impossible, locate the surviving member of the outer pair with 2(e−d)+1 repeats of its inner cut. The total is at most 3e+2. Otherwise set a=e−d and b=e−c for the remaining outer pair and center. Use the cut separating that pair from the center. If the center receives a+1 confirming replies, the outer pair is impossible: the cost is at most a+b+1. If the pair receives b+1 confirming replies, the center is impossible. With u earlier center replies, any true member of the pair has at most a−u lies left. Resolve the pair with 2(a−u)+1 repeats of its inner cut. The total for this second stage is at most 2a+b+2. Including stage one gives
+```
+(e+1+d) + 2(e−d) + (e−c) + 2
+= 4e+3−d−c <= 3e+3.
+```
+Re-ask erased queries and add s. No probabilistic or independent error model is used.
+
+## Fixed reads and the freshness wall
+
+For each of the four adjacent pass/fail pairs, exactly one of the four cut locations separates it. With a fixed bank each such cut needs 2e+s+1 copies: otherwise erase up to s of its differences and share the remaining responses with at most e errors on either side. Conversely these copies suffice by majority after erasures. This is exact for the original raw-label chart as well, because each of the four selected adjacent representatives has just one physical offset that can distinguish it.
+
+If *every named physical offset may be used at most once on a branch*, take any consecutive pass/fail endpoints. There is only one physical label on which their honest tapes differ; one allowed lie or erasure can hide it. No adaptive tree can win in that stricter sense. This is separate from reading a fresh reply at a repeated place.
+
+The conclusion is an exact finite observer budget, not a source of the assumed arithmetic envelope at a general prime gap.
