@@ -1,0 +1,13 @@
+# Exact adaptive eight-phase read budgets
+
+For N=2k≥4 write the independent odd labels as 1+2x_i+4y_i, put w=Σx_i and Y=Σy_i mod2. The [phase syndrome](https://github.com/eliottcassidy2000/math/blob/aaaed0248900fb6b5e3ca2ea7432662646d3c1f4/research/eight-phase-free-gluing-one-bit-after-cancellation.md) is (w mod4,Y), and free gluing asks w≡k mod4 and Y≡k mod2.
+
+The exact adaptive affine budget for either decision or recovery is k+2 unrestricted, and k+1 on the {1,7} rail (where y_i=x_i). On the {1,3} rail, Y=0, recovery costs k+1, and the decision costs k+1 for even k or zero for odd k. Fixed affine decision costs N unrestricted and N−1 on either nonconstant restricted rail. Fixed recovery costs N+1 unrestricted and N on the restricted rails.
+
+Pair the x_i and read the k pair disagreements d_j. Then w≡Σd_j+2Σ_(d_j=0)x_(2j−1) mod4. The last parity is one query chosen adaptively and is vacuous if all pairs differ. Then read Y if unrestricted. This is the [four-vertex carry](https://github.com/eliottcassidy2000/math/blob/87f43dd905a26279a3857b92eedf909b42f1841e/research/four-vertex-fiber-adaptive-affine-read-and-signed-rails.md) at each equal pair, not one additional query per pair.
+
+Of the 2^(k−1) disagreement strings with the required parity, the all-different string accepts all 2^k representative strings, while each other accepts half. Thus the x-only accepting count is 2^(2k−2)+2^(k−1), of valuation k−1; multiply by 2^(N−1) in the unrestricted model. A depth-d affine tree over m independent bits has each nonempty leaf of size divisible by 2^(m−d). The accepting count proves the adaptive lower bounds, also for recovery since it can decide these predicates.
+
+For fixed decision on x, the only translations preserving w≡k mod4 are zero and simultaneous complement. To see this choose one position inside and one outside a putative nontrivial partial translation. Two strings of weight k differing by a 10/01 swap there are both accepted; their translated weights differ by two mod4. For unrestricted decision the simultaneous complement preserves the centered weight, and any permissible translation must preserve Y as well: no x translation can send a nonempty accepted fiber at one Y to an empty fiber at the other Y. Comparing each bit to the last x and reading Y when needed attains the bound. For recovery, even simultaneous complement fails to preserve the uncentered weight on all inputs; no nonzero x translation preserves w mod4 everywhere. This explains the additional fixed bit.
+
+These bounds concern independently chosen labels and are not a lower bound on any correlated family of actual Fermat offsets.
