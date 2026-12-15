@@ -24,16 +24,16 @@ No other term has that order: lower j are less singular, and multipliers vanishi
 
 ## Choose the lower root values explicitly without changing the repair identity
 
-Over Q let q=f/t^u, with u its initial axis exponent, so q has nonzero constant. Put N_j=f^(r+1)D^jL. At the roots of q, N_r is a unit in Q[t]/(q); each N_j for j<r vanishes there. Given arbitrary polynomials C_j modulo q for j<r, choose h_j of degree less than deg q representing
+Over Q let q=f/t^u, with u its initial axis exponent, so q has nonzero constant. Put N_j=f^(r+1)D^jL. At the roots of q, N_r is a unit in Q[t]/(q); each N_j for j<r vanishes there. Given any integral representatives C_j modulo q for j<r, choose h_j of degree less than deg q representing
 ```
 h_j ≡ (C_j−A_j)/N_r mod q .
 ```
 Change the representatives by the exact syzygy
 ```
-A'_j = A_j+h_j N_r      (j<r),
-A'_r = A_r−Σ_(j<r) h_j N_j .
+Ã_j = A_j+h_j N_r      (j<r),
+Ã_r = A_r−Σ_(j<r) h_j N_j .
 ```
-Every cross-term cancels in Σ A'_j D^j L. The new lower multipliers have values C_j at the roots and the top one still vanishes there. This changes the formal powered comparison without changing its ordinary identity, finite-field value at any unit point, or the shared unit derivative of the repaired carry on those points. It gives the following concrete choices:
+Every cross-term cancels in Σ Ã_j D^j L. The new lower multipliers have values C_j at the roots and the top one still vanishes there. This changes the formal powered comparison without changing its ordinary identity, finite-field value at any unit point, or the shared unit derivative of the repaired carry on those points. It gives the following concrete choices:
 
 - Set all C_j=0 to make every simple unit root have order exactly p.
 - Set only C_s=1 for any 1≤s≤r−1 to give each simple unit root order p−s−1.
@@ -52,3 +52,34 @@ Use an integer two-polynomial Bézout identity between q and t f′ to invert th
 In standard degree bounds deg N_j≤(r+1)d, so the new common multiplier degree is at most max(M,(r+2)d−1), where M was the old common degree. In particular for r≤d and the existing linear or quadratic-support repairs, it is bounded by d²+2d−1. The entire compensated derivative has effective order at most r+1≤d+1. These are no larger than the [general combined-mark bounds already paid by the original outer window](https://github.com/eliottcassidy2000/math/blob/main/research/roth_fixed_axis_bezout_repair_as_one_original_terminal_row_20261215.md). Thus changing this hidden local root profile is compatible with the paid powered marks, not just a formal gauge after evaluation. As in the [selector blocker analysis](https://github.com/eliottcassidy2000/math/blob/b7e25e903fcd1a3981925baafc8766ade218b95a/research/roth_fixed_axis_repair_selector_blocker_exact_height_budget_20261215.md), eligibility of the original repair is checked separately from merely fitting a row.
 
 For a small example take any r=2 repair of a squarefree form. It has only two possible orders over simple unit roots, p−2 or p, and the syzygy chooses which by changing just A₁ modulo q. This is a different question from the [whole-torus root-report degree](https://github.com/eliottcassidy2000/math/blob/1b28317988a537dc4b5297d8154ce06c6c5c15e1/research/roth_fixed_axis_root_gate_exact_fourier_degree_binomial_extremizer_20261215.md): the values seen by that report are unchanged by this entire tuning.
+
+Optional replay checks 2,169 exact syzygy/profile cases on binomials, including every possible nonzero lower representative and the case with none. The normalized root polynomial is evaluated only through degree r+1, before any varying coefficient's Frobenius term could contribute.
+```js
+console.log((()=>{
+let count=0;
+for(const p of [7,11,13,17,19,23,29,31,37,41,43])for(let d=2;d<=Math.min(10,p-2);d++)for(let r=1;r<=d;r++){
+ const m=x=>(x%p+p)%p;
+ const add=(a,b)=>Array.from({length:Math.max(a.length,b.length)},(_,i)=>m((a[i]??0)+(b[i]??0)));
+ const mul=(a,b)=>{let z=Array(a.length+b.length-1).fill(0);a.forEach((x,i)=>b.forEach((y,j)=>z[i+j]=m(z[i+j]+x*y)));return z};
+ const scale=(a,s)=>a.map(x=>m(x*s));
+ const D=a=>mul([1,1],a.slice(1).map((x,i)=>m(x*(i+1))));
+ const pw=(a,n)=>{let z=[1];while(n--)z=mul(z,a);return z};
+ const f=add(pw([1,1],d),[-1]),N=[D(f)];
+ for(let j=0;j<r;j++)N.push(add(mul(f,D(N[j])),scale(mul(D(f),N[j]),-j-1)));
+ for(let j=0;j<=r;j++)N[j]=mul(N[j],pw(f,r-j));
+ const inv=Array.from({length:p},(_,i)=>i).find(i=>m(i*N[r][0])===1);
+ for(let pick=0;pick<r;pick++){
+  const A=Array.from({length:r+1},(_,j)=>j===1?pw(f,2):[0]);
+  if(pick){A[pick]=add(A[pick],scale(N[r],inv));A[r]=add(A[r],scale(N[pick],-inv));}
+  const F=A.slice(1).reduce((s,a,j)=>add(s,mul(a,N[j+1])),[0]);
+  const target=scale(mul(pw([1,1],d),pw(f,r+1)),-d*d);
+  if(add(F,scale(target,-1)).some(x=>x))throw Error("gauge");
+  const G=A.slice(1).reduce((s,a,j)=>add(s,scale(N[j+1],a[0])),[0]);
+  const V=add(F,scale(G,-1)),k=V.findIndex(x=>x);
+  if(k!==(pick?r-pick:r+1))throw Error("profile");
+  count++;
+ }
+}
+return count;
+})());
+```
