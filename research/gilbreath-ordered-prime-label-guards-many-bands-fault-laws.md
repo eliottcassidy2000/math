@@ -27,3 +27,13 @@ For one lie the constants improve. Let q be the least integer with n(q+1)≤2^q.
 Thus 2|A₀|+|A₁|≤3. If A₀ is empty use at most two honest cuts on up to three candidates. Otherwise there is a single zero-lie candidate and at most one exhausted candidate; two reads of a cut distinguishing them suffice. Therefore q+1 total reads work. For n=5 this is six, meeting the earlier exact lower bound for the particular alternating pattern.
 
 Direct archive connections: [weighted interval fault frontier](https://github.com/eliottcassidy2000/abstract-structures/commit/7efb9cd1e7bd2fbdcb0767dc6df661697e1ea2a8) keeps the budget on the cut, [Vitali coprime widening](https://github.com/eliottcassidy2000/math/commit/ace98e7b51e88b21955b5448b9f43d41b008feaf) suggests following the surviving interval components, and [Ferrers covariance](https://github.com/eliottcassidy2000/math/commit/cd517e30633e0e320de6ee3e4d9cd637fe7516d7) suggests keeping the ordered prefix lift rather than a bag of placements.
+
+## Any terminal guard transcript can be localized in at most e more cuts
+
+This extends [Ramanujan's one-lie decision/localization result](https://github.com/eliottcassidy2000/math/blob/88f0b5e007089db30c4c57a4b6ef979393b4e7a1/research/ramanujan_gilbreath_alternating_guard_lie_localization.md). In a terminal transcript let the surviving bands be x₁<⋯<xₖ. Write L(x) and U(x) for violated lower and upper bounds, and rᵢ=e−L(xᵢ)−U(xᵢ) for the remaining lie budget at xᵢ. Every two consecutive survivors have an omitted opposite-verdict band y between them. Since L is nonincreasing and U nondecreasing, L(xᵢ)+U(xᵢ₊₁)≥L(y)+U(y)≥e+1. This gives U(xᵢ₊₁)−U(xᵢ)≥rᵢ+1. Summing and using U(xₖ)≤e−rₖ gives the stronger packing constraint
+
+    Σᵢ (rᵢ+1) ≤ e+1.
+
+Here the single survivor case is automatic. To identify the band, ask any threshold separating two survivors; for either answer at least one candidate loses one unit from this potential, and a negative residual budget deletes the candidate. In at most e more queries only one can survive. Thus the optimal localization and guard costs differ by at most e for every n and e, even without invoking an ordered-search theorem.
+
+The bound is sharp as a **completion cost from a terminal transcript**. Take three pass/fail/pass bands; report the left-only cut leftward e times and the right-only cut rightward once. The two passing bands have residual budgets e−1 and zero; the middle already has e+1 mismatches. The two survivors need e more separating reads in the worst case, because their Hamming budgets overlap for any separating reply word of length e−1. This does not assert that the optimal unconditioned search and decision complexities always differ by e.
