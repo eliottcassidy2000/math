@@ -1,0 +1,12 @@
+# Three branch-pair reports can already block completion of the six-address code
+
+The [Hoffman–Singleton ternary report code](https://github.com/eliottcassidy2000/abstract-structures/blob/15b828cf0adb1b9788fefed4bffe64d4123351d2/abstract-concepts/hoffman-six-address-ternary-rainbow-decoder.md) has six addresses. Each coordinate partitions them into three pairs, and a pair of addresses may agree in at most one coordinate. Thus partial code design is precisely a collection of edge-disjoint perfect matchings in the complete graph K6. This is about which abstract report designs can be completed, not about choosing physical sites in a given bank.
+
+Two edge-disjoint matchings always combine to an alternating six-cycle. Their complement in K6 is a triangular prism: the two parity classes on the cycle give the triangular ends, and the three edges between opposite cycle points give the vertical matching. The prism has exactly four perfect matchings. One uses all three vertical edges; each of the other three uses one vertical edge and one edge in each triangle.
+
+- Choose the three-vertical matching as report three and the unused graph is two disjoint triangles. There is no report four, even though the three existing reports meet all local pair checks.
+- Choose any of the other three and the unused graph is a six-cycle. Its two alternating matchings give the last two reports, uniquely up to their order.
+
+There are 15 choices of a first perfect matching. Of the 15 perfect matchings, seven meet any prescribed one (3·3−3+1 by inclusion–exclusion), leaving eight disjoint choices. So there are 60 unordered pairs. Each has one dead-end third choice and three extendible choices. Since each triple is counted through its three pairs, exactly **20 of the 80** unordered three-report designs are dead ends, and the other 60 complete. There are exactly six unordered full five-report designs on the labeled six addresses, since each contains ten three-report subcollections.
+
+Equivalently, the dead-end third report is forced by the choice of an opposite address in the alternating six-cycle. This recovers a named obstruction analogous to the [multirow union cuts](https://github.com/eliottcassidy2000/math/blob/a9a8ceb86edd587671692fb5df7b1469aa2c9a5e/research/moore52-grouped-union-cut-beyond-single-part-per-row.md): each pair of reports is individually extendible, but their third simultaneous choice can exhaust all usable remaining blocks. The actual Hoffman–Singleton factorization always takes one of the extendible choices.
