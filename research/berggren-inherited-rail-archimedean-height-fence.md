@@ -1,0 +1,17 @@
+# Archimedean height fence for a retained Berggren rail
+
+The [prime-denominator tariff](https://github.com/eliottcassidy2000/math/blob/c5dd624e0d77dd00a4a8cef3788c797c62aad1c3/research/berggren-inherited-outside-rail-prime-denominator-tariff_20261215.md) forces a long inherited rail to have large invariant denominator. There is a complementary bound in the other coordinate: **if L≥3 consecutive outside vertices lift on the same twist, then in the translated rail coordinates their numerators are O_L(d^(1+2/L)), with d the invariant denominator.** Thus triples of vertices require numerator O(d^(5/3)), four require O(d^(3/2)), and five require O(d^(7/5)). This concerns the real position of a marked rail, not how rare its twist is.
+
+By the [shared-edge restriction](https://github.com/eliottcassidy2000/math/blob/6d1dc270de41e46a8d4f2a75f0dd61491f332ab8/research/weil-berggren-shared-twist-edge-and-periodic-gilbreath-discriminants.md), the twist must be −3. On the C rail the slopes are t,t+2,…,t+2(L−1) with denominator d=n. On the A rail apply the leg-swap t↦(t+1)/(t−1), which conjugates A to C, preserves the square test, and gives denominator d=m−n in primitive coordinates. The numerator bound on A is in these conjugate coordinates (in particular it bounds m+n). This invokes the [mod-19 one-rail atlas](https://github.com/eliottcassidy2000/abstract-structures/blob/4e75b87017cd7bc6f791051ab7a75b4ddd39f0da/abstract-concepts/berggren-inherited-components-mod19-one-spine.md) only to compare scope; the argument applies to every such untranslated run irrespective of the other edges.
+
+Write F(t)=sqrt(3Q(t,1)) with the positive real square root. At +∞,
+```
+F(t) = 3t²−8t+13/3 + g(t),    g(t)=−40/(9t)+O(t^−2).
+```
+This expansion follows by matching squared coefficients. More concretely, after factoring t² the square root is analytic in 1/t near zero because its radicand there is 9. Therefore for each fixed k≥2,
+```
+g^(k)(t) = (−1)^(k+1) (40/9) k! t^(−k−1) + O_k(t^(−k−2)).
+```
+For sufficiently large t the derivative is nonzero with constant sign throughout [t,t+2k]. The k-th forward difference of step 2 is the integral of that derivative on [0,2]^k, evaluated at t plus the sum of its arguments. Thus it is nonzero and O_k(t^(−k−1)). Now each number d²F(t+2j) is an integer, since its square is a homogeneous integral quartic and the retained condition makes the root rational. The k-th difference of the quadratic polynomial is 24 when k=2 and zero for k>2; in particular after multiplying by d² it is integral. Hence d²Δ₂^k g(t) is a **nonzero integer**. The bound on its magnitude forces t≪_k d^(2/(k+1)). Bounded t causes no problem (d≥1). Use k=L−1 and add the bounded shifts 2j to obtain the numerator bound.
+
+For contrast, the [one-point denominator fence](https://github.com/eliottcassidy2000/math/blob/9b15b4d38045238a972c316f37650f18db2ee891/research/berggren-minus-three-twist-fermat-spine-cutoff.md) gives only |m|<24n³. The new exponent comes from the simultaneous marked square roots, not from averaging residue symbols. As in the [marked Newton difference method](https://github.com/eliottcassidy2000/math/blob/da0a0b60b4c7fcd9f177d86325170d13f9e17e5c/research/gilbreath-moving-newton-basis-forces-thousands-of-turns.md), a polynomial contribution disappears under a sufficiently high difference, leaving a signed and quantifiable remainder. This does not count rational components or prove that any long rail exists.
