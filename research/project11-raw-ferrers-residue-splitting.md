@@ -1,0 +1,3 @@
+# Raw marked staircases split by residue when the cuts agree
+
+[Proof](https://github.com/eliottcassidy2000/absolute-shtuka/blob/3ae21655ad12a79287af77a18982f6cda1638f56/sources/project11-raw-ferrers-residue-crt-splitting.md). In a Newton box algebra, the outside of a downset generates an ideal. Chinese remaindering the coordinate polynomials splits both the box and this ideal by residue tuple. Each new downset keeps the original occurrence order on its axes. The unscaled evaluation has the combined Smith spectrum of these smaller blocks. Separate clusters can still share a coefficient when the allowed input staircase is smaller than the read staircase. Mark the cut before inferring independence from a disjoint picture.
