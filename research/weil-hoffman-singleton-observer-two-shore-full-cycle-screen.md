@@ -1,6 +1,6 @@
-# An improving Hoffman–Singleton observation bank needs nine survivors on each shore
+# An improving Hoffman–Singleton observation bank needs ten survivors on each shore
 
-The public worst-case observation bracket remains **18–24**. This screen narrows the search for a 23-read bank: any 27-site induced guard avoiding every induced cycle of length divisible by three must keep at least **9 sites on each shore**. In particular the 20+7 and 19+8 splits do not work. This strengthens the [two-opposite-site screen through four deletions](https://github.com/eliottcassidy2000/math/blob/76f1df1e7028ac638aa64b37db37501d1f024cc1/research/hoffman-singleton-opposite-shore-pair-screen.md), not the global lower bound. Use the [weighted-transversal reduction](https://github.com/eliottcassidy2000/abstract-structures/blob/b385d82fbc25cd1611882584ccdb0fd57760d195/abstract-concepts/observed-guard-repair-weighted-transversal-moore-seven.md) and the [18-read lower bound](https://github.com/eliottcassidy2000/math/blob/598cde84532241dd724febddefc9a334d3085b4c/research/hoffman-singleton-33-site-integral-spectral-defect.md).
+This is an independent partial screen for a hypothetical 23-read bank; the complete [24-read optimum](https://github.com/eliottcassidy2000/math/blob/62251a5dee350f563cc9ea2818bce1aaa83332f1/research/ramanujan_hoffman_singleton_exact_twenty_four_observed_reads.md) was subsequently reported with its own replay. In this screen, any 27-site induced guard avoiding every induced cycle of length divisible by three must keep at least **10 sites on each shore**. In particular the 20+7, 19+8 and 18+9 splits do not work. This strengthens the [two-opposite-site screen through four deletions](https://github.com/eliottcassidy2000/math/blob/76f1df1e7028ac638aa64b37db37501d1f024cc1/research/hoffman-singleton-opposite-shore-pair-screen.md), not the global lower bound. Use the [weighted-transversal reduction](https://github.com/eliottcassidy2000/abstract-structures/blob/b385d82fbc25cd1611882584ccdb0fd57760d195/abstract-concepts/observed-guard-repair-weighted-transversal-moore-seven.md) and the [18-read lower bound](https://github.com/eliottcassidy2000/math/blob/598cde84532241dd724febddefc9a334d3085b4c/research/hoffman-singleton-33-site-integral-spectral-defect.md).
 
 Use coordinates P_(a,b), Q_(c,d) over F5, with attachments d=b+ac, row edges ±1 for P and ±2 for Q. Swapping the shores preserves the graph: P_(a,b) maps to Q_(a,2b), Q_(c,d) to P_(−2c,2d).
 
@@ -12,6 +12,7 @@ Use coordinates P_(a,b), Q_(c,d) over F5, with attachments d=b+ac, row edges ±1
 |---:|---:|---:|---|
 | 5 | 50 | 6250 | 0, 27, 4940, 1283 |
 | 6 | 1250 | 57000 | 193, 503, 45128, 11176 |
+| 7 | 20000 | 283000 | 9404, 29140, 206909, 37547 |
 
 A first-stage survivor list is not a certificate. Most failures here are at length 12 or 18, making the earlier short-cycle counterexample systematic. In the Gilbreath context the analogous distinction is between screening local receipts and preserving the full marked dependency; no actual-prime statement follows from this graph test.
 
@@ -85,7 +86,8 @@ function scan(k){
 }
 const expected=[
  {k:5,Psets:50,cliques:6250,totals:{9:27,12:4940,18:1283}},
- {k:6,Psets:1250,cliques:57000,totals:{6:193,9:503,12:45128,18:11176}}
+ {k:6,Psets:1250,cliques:57000,totals:{6:193,9:503,12:45128,18:11176}},
+ {k:7,Psets:20000,cliques:283000,totals:{6:9404,9:29140,12:206909,18:37547}}
 ];
 for(const e of expected){
  const got=scan(e.k);
