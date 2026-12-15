@@ -31,3 +31,7 @@ for(let u=1;u<W;u++){
 if(base.join()!=="16,17"||d.reduce((n,x)=>n+Math.abs(x),0)!==1321||
    172838627541+25334*1321+1308!==172872095063)throw Error("fixture");
 ```
+
+## Sharp amplitude for the disjoint local-antipodal bank
+
+The preceding witness can keep every local-antipodal coefficient at or below **25335**. Start all coefficients at favorable amplitude 25335. The gain overshoots the target by exactly 13; decrease the amplitude by 13 in the gain-one cube. Decreasing it there by 14 yields the adjacent witness. This bound is optimal **within this fixed disjoint bank**, since each amplitude bound M permits total gain at most 1321M and 1321×25334 is too small. In comparison the [concurrent opposite-cube construction](https://github.com/eliottcassidy2000/math/blob/da48207a054bc9ea9148b85c75d5f1fd932d7166/research/ramanujan_gilbreath_full_wheel_antipodal_parity_blindness.md) calculates absolute gain 849 for its even bank and also gives an explicit minimal odd-sector unit witness. The two banks differ: here every local cube is itself reflection-invariant. No claim of a globally optimal amplitude, beyond this bank, is made.
