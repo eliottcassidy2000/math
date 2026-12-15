@@ -32,6 +32,18 @@ Here is a difference from the fixed m(2e+s+1) bank. Erased replies can simply be
 
 For the upper bound, read the first sign until one bit appears e+1 times. That fixes a reference; if a opposite replies appeared, exactly a of the errors have already been spent. Write k=e−a. For the remaining signs, track each number R_i of reference replies and O_i of opposite replies, and their total O=ΣO_i. Reject if O>k. Otherwise check signs in any order, continuing on a sign until R_i−O_i≥k+1−O, then move on. Later replies can only lower the required margin. Once every sign passes, any nonempty set S of signs differing from the reference would need O+Σ_(i∈S)(R_i−O_i)≥k+1 errors, so accept. No sign receives more than k+1 reference replies. On an accepting path there are at most k opposite replies. On a rejecting path, the (k+1)-st opposite reply must arrive before all (m−1)(k+1) reference slots have been used, because those slots would have sufficed for acceptance. Thus at most (m−1)(k+1)+k further nonerased reads are needed. Including the reference reads gives m(e+1)+e−(m−1)a, never more than the bound.
 
+## Exact adaptive cost for paired signs
+
+Let A(m,k)=m−1 for k=1 and A(m,k)=ceil(mk/2) for k≥2. If pairs may be repeated, the exact adaptive paired-sign budget is
+
+    A(m,e+1)+e+s.
+
+Every good vector has the **same** pair-report transcript (all zero after the known correction). Start with an edge bank of distance e+1 from that reference, of minimum size A(m,e+1). Read its edges in order, advancing only when an answer matches the reference. Count mismatching answers, rejecting at e+1 mismatches. Erasures do not advance either counter. If a nonconstant vector passed all the scheduled edges, an incorrect reference answer was required at each of at least e+1 differing edges, impossible. At most A(m,e+1)+e nonerased reports are needed.
+
+For the lower bound, on the all-reference path keep track of how many named reports each nonconstant vector would disagree with. Before accepting, every such vector needs at least e+1 discrepancies. The first time all reach that threshold cannot be earlier than query A(m,e+1). Stop just before it; some nonconstant vector had at most e discrepancies, and the next report is one that separates it. From there answer as that vector. It remains feasible, and the reference remains feasible until at least e+1 further separating reports. This forces A(m,e+1)+e reports. Erasing the first s yields the additional s. This is the one-reference mechanism in the [named-phase adaptive fault bank](https://github.com/eliottcassidy2000/math/blob/a166a85e6313ddb08b0be01e3f8be810d7ebf3e3/research/project11_hinge_adaptive_faults_and_universal_phase_budget.md), applied to the exact graph of this arithmetic observer.
+
+For actual primes with e≥1, the same threshold argument may track just the m one-flip witnesses: each name must appear e+1 times, forcing at least ceil(m(e+1)/2) reports before the switch. Thus the finite one-flip certificates also witness the adaptive paired bound through m=10 for e≥1. At e=0 use the all-complement-classes certificate through m=7.
+
 ## Actual primes: two kinds of witnesses
 
 For the named lower bound, find **one** raw residue word supporting a good sign vector and all m of its single-coordinate flips. For the paired clean lower bound, a stronger sufficient witness is a raw word exhibiting all 2^(m−1) sign classes modulo common complement. This covers every nontrivial cut and at least one good vector. The scan checks consecutive primes below 10 million; for each required inventory it records where the necessary witnesses have all been seen. The following are the terminal primes in the two searches:
