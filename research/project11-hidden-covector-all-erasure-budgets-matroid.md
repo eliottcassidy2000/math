@@ -50,3 +50,7 @@ for(let h=2;h<=4;h++){
 }
 ```
 For three phases the finite row for four pairwise nonparallel labels is 4,5,7,8,10,11, then impossible. This is a finite marked comparison model, not a statement about supplying integral calibration globally.
+
+## Mixed-fault feasibility
+
+With e wrong replies as well as s erasures, recovery is feasible exactly when 2e+s<(h−1)g. In the complete bank, any label active on a nonzero departure has a nonconstant affine difference, so at most one of its h phases can agree with a genuine line. Take a departure realizing g and choose the active intercepts to attain equality at one phase each; this proves exact distance (h−1)g. When 2e+s reaches that distance, erase up to s discrepant positions and split the rest between the two inputs, at most e from either. The common corrupted complete word defeats any adaptive selection of its positions. This determines feasibility but not the mixed-fault adaptive cost.
