@@ -11,6 +11,10 @@ In both triangles the three depth-4 masks are {1,3}; both child masks and the ap
 
 For any fully odd cap-three seed write a_i=1+2e_i. After one step its entries are twice the binary first differences of e, and after every positive depth they are twice the appropriate Pascal XORs of e. At depth two the exact height is 2(e_0 XOR e_2): the middle high bit cancels. The named endpoint high-bit XOR separates these two prime histories. Ordinary parity does not. This is a local obstruction to determining the apex from the masks plus ordinary parity, not a statement about the anchored Gilbreath wall.
 
+## Stronger witness: the actual endpoint heights agree
+
+At depth two the consecutive blocks (3049,3061,3067,3079,3083,3089) and (10303,10313,10321,10331,10333,10337) have seeds (0,1,3) and (0,3,3). Both have the same triangle masks (({0},{1,3},{1,3}), ({1,3},{0,2,4}), ({1,3})). The common actual endpoints are 0 and 3 and the common seed parity is (0,1,1). Changing only the middle height gives actual child rows (1,2) and (3,0), so the actual apex changes from **1 to 3**. In the family (0,b,3) with b in {1,3} the apex is |2b−3|=b; the middle high bit alone separates the two. This is an actual prime instance of odd-apex sensitivity.
+
 For reproducibility, on each source interval of depth t use G=gcd of differences from its first half-gap and the maximum minus minimum as range. If G=0 its positive-depth screen is {0}. Otherwise the bottom parity after normalizing by G is the Pascal XOR of the normalized centered inputs. Equivalently XOR original inputs at offsets that are submasks of t and inspect its bit of value 2^v₂(G); the common centering term cancels because t>0. The output class is 0 or G modulo 2G. The search below finds these witnesses and checks the actual fold values directly.
 
 ```js
