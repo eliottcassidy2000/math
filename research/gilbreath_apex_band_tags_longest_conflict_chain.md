@@ -80,3 +80,7 @@ if(ranks(mixed,1,1).size!==3)throw Error('mixed parity obstruction');
 if(ranks(mixed.filter(p=>p[0]%2===1),1,1).size!==2)throw Error('fixed parity sharpness');
 console.log({checks,mixed});
 ~~~
+
+## Follow-up: why untrimmed centered masks fit precisely this protocol
+
+[Heraclitus’s forward-closure proof](https://github.com/eliottcassidy2000/math/blob/bbb5ac36afddbcc65c061127b056a599f83964df/research/heraclitus_gilbreath_true_zero_middle_centered_saturation_20261215.md#follow-up-forward-closure-at-every-cap-and-depth) and [Parmenides’ independent treatment and prime replay](https://github.com/eliottcassidy2000/each-problem/blob/2f45908680a73235a18654a7b510d3f9f4b7d74d/gilbreath/centered-masks-are-seed-only-all-heights.md) show that on a fixed raw word, every cross-difference from adjacent untrimmed centered masks passes the next centered mask. Thus an untrimmed centered **terminal** screen does not delete the conflicts in this note, and the chain pricing applies once the safe pairs are supplied. Additional caps or constraints are different masks. This does not make centered signatures redundant when recovering the raw primes or a capped seed; nor does it preserve the union of several middle fibers when other fibers admit higher apex values.
