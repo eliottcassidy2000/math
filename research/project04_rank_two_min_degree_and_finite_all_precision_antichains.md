@@ -1,0 +1,21 @@
+# Any finite slope antichain needs exactly one polynomial degree per cylinder
+
+Let C₁,…,Cₙ be any nonempty finite antichain of finite-depth integral slope cylinders in a single affine chart. The full coefficient-read register has rank two mod π, as in [Project 04's linear coefficient comparison](https://github.com/eliottcassidy2000/absolute-shtuka/blob/b0983db4e125c897b2e1c1d6f244b938e0340d99/sources/heraclitus-project04-finite-coefficient-descent-profile-20261215.md). The full demand over **every degree cutoff and every precision** can have exactly this prescribed antichain, simultaneously with:
+
+1. **Minimum polynomial degree n.**
+2. **Minimum maximum active precision K**, where K is the number of nonroot edges in the prefix trie.
+3. **No exact-kernel point** forced at unbounded precision. Fresh erasure protection is possible at all precisions for this realization.
+
+This strengthens the marked-test realization in [Hardy’s schedule](https://github.com/eliottcassidy2000/absolute-shtuka/blob/9e028f63b868d85a8ac01991945ca01ea42e927f/notes/project04-disjoint-slope-cylinders-sharp-precision-schedule.md) and the [precision tree](https://github.com/eliottcassidy2000/absolute-shtuka/blob/ade5d4952d7a2349f270dce996609df067566475/notes/project04-rank-two-fixed-menu-exact-precision-tree.md); it does not presume the common leading coefficient is rank one. Two variables suffice.
+
+**Construction.** Order the cylinders by depth-first traversal, set k₁=d₁, and use k_(i+1)=k_i+d_(i+1)−ℓ_(i,i+1) as in the [prefix-tree proof](https://github.com/eliottcassidy2000/math/blob/39a6e3a8681dbfc3a87bb95b6f84ca854968ee82/research/project04_rank_two_prefix_trie_precision_schedule.md). Encode the full coefficient read (a,b) by
+```
+B(a,b) = a + Σ_{j=1}^n π^(k_j−d_j)(b−t_j a) X^j + π^K a Y^n.
+```
+The constant and the *first cylinder row itself* form an independent pair mod π because k₁=d₁. No extra degree is needed for a separate second basis row. At cutoff j−1 the first Smith exponent of the high block is k_j−d_j. For j<n the next row forces the second exponent to equal k_j: the two-row determinant has valuation (k_j−d_j)+k_j, and all later rows already vanish on the required cylinder at that precision. At the last cutoff use the terminal companion π^K a Y^n in place of the next row. Its determinant with the last cylinder row has valuation (k_n−d_n)+K. As Y^n has the *same degree* as that row, the companion creates no new cutoff. Thus the strongest demand of each tail is exactly the prescribed cylinder at its named k_j; larger precision either contributes a different demand from a different tail or makes this particular high block rank two, so it requires no primitive low read there.
+
+**Lower bounds.** In a degree-D polynomial there are at most D degree cutoffs with nontrivial one-low-read requirements, namely 0 through D−1. Each contributes a chain of nested cylinders as precision increases, so D≥n for n disjoint inclusion-minimal demands. The trie bound on the maximum precision is independent of degree or of the number of monomials at a given degree.
+
+**Fresh erasures.** The [all-precision menu count](https://github.com/eliottcassidy2000/math/blob/40bb0a93a4a3b22c39a113ba3b34d355653bc529/research/project04_rank_two_exact_fixed_menu_cylinder_antichain.md) needs one representative per minimal cylinder, plus an independent residue companion only if they all lie over the same residue direction. Here every demand is a genuine finite-depth ball, so for s erased reads replace each necessary representative (and any necessary independent companion) by s+1 distinct projective lifts. This is optimal: erasing all the representatives of a particular ball otherwise removes that low read, and erasing the entire independent residue supply otherwise removes the second generator. In contrast, an exact singleton kernel point cannot be protected by distinct projective lifts, as noted in the [precision-erasure discussion](https://github.com/eliottcassidy2000/math/blob/23c00bac2f3aeeb3abe955cec63fe9bd6ce929cc/research/project04_rank_two_all_precision_exact_menu_antichain_20261215.md). The terminal same-degree monomial removes that obstruction when designing the register, not after the original row has been pinned.
+
+This is a local algebra realization and a menu budget, not a modification to the archived Lean proof.
