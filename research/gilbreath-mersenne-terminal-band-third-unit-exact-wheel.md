@@ -12,7 +12,7 @@ Use the units modulo W as states. For alphabet t=0,…,B add the edge u→u+2(1+
 
 On W=255255=15015·17, over 120 phases, the only longest path lengths exceeding 73 occur at k=18 and 78, with lengths 90 and 121. Lift just those phases to the product with 19. The unit vertices now have one additional nonzero mod-19 residue; the graph still follows the projected topological order. For k=18,138,258 the exact lengths are 52,52,77, and for k=78,198,318 they are 90,55,69. All other phases are already ≤73 without the 19 condition. Thus the full wheel has sharp worst lengths 90 and 77 in the stated phase groups (sharp in the wheel). Partitioning disjoint consecutive windows of one more than the relevant maximum gives the claimed heavy counts. This argument only uses local admissibility. A wheel path need not be a real prime run.
 
-In the hypothesized Mersenne terminal collar this applies once the marked support begins above 19. It rules out a long three-letter raw cap there, but does not rule out a band having larger gaps, prove an anchored failure, or settle Gilbreath's conjecture.
+The [archived reverse-Lucas proof](https://github.com/eliottcassidy2000/abstract-structures/blob/cb665889ef48a52ff4f7cfe0b37ea9323e381e55/cards/marked-ray-escape/gilbreath-two-unit-mersenne-reverse-word.md#unconditional-exclusion-of-every-odd-two-unit-first-failure) already excludes the anchored odd two-unit failure with no cap. The present result prices unanchored bands, or higher-toll routes only if they meet the same band hypothesis. See also the [normalized nineteen-wheel span slope](https://github.com/eliottcassidy2000/math/blob/b7285573964b8caaee5e61f5d84b9cf33280dd5a/research/gilbreath-terminal-nineteen-wheel-normalized-rotation-slope.md).
 
 ```js
 function wheel(W,B){
