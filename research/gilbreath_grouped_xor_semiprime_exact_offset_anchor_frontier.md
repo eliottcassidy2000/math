@@ -40,6 +40,20 @@ For sufficiency take all U unit domains. At j=J pick at least α=(c−floor(J/q)
 
 For instance, at 15 names and distance 5, the independent-offset minimum of 6 reports drops to 5 grouped reports with no anchors; group a p-offset and a q-offset after taking all four unit offsets. At distance 6 the cost drops from 10 to 9 (six domains and three anchors). This is the verdict counterpart to the [valuation-color grouping rule for Newton histograms](https://github.com/eliottcassidy2000/math/blob/fcd6bf8f5dddbfcef6e7bcde0dc7af2f55aae78d/research/ramanujan_project04_correlated_offset_optimal_domain_partition.md); here the colors are divisibility by p or q, not sign-reversing parity.
 
+## Requiring the singleton bank to be rotation invariant
+
+In the grouped model, suppose the anchors must be invariant under rotation subgroup order L dividing pq. The offset domains already respect every rotation. For D≤U the cost is D. For U<D≤T, put c=D−U as before. The cost is:
+
+| Symmetry order | Exact group report cost |
+|---|---|
+| p | D+p(c−B)_+ if c≤A; otherwise D−1+g |
+| q | D+q(c−A)_+ if c≤B; otherwise D−1+g |
+| pq | D if c≤B; otherwise D−1+g |
+
+At D=T+1 every listed symmetry still costs T+g. For L=p, an anchor orbit consists of all p indices in one residue class modulo q, and visits each residue modulo p exactly once. A positive q-class quota forces **every** orbit. Avoiding that demand with fewer anchors is possible iff c≤A, by choosing at least c offsets divisible by p. Now the p-class quota forces at least (c−B)_+ entire anchor orbits; any such orbits suffice because each meets every p-class exactly once. The grouped construction above realizes D offset domains with those quotas, and its total remains below g. The q case interchanges the primes. Full symmetry has only empty or full anchor sets. Whenever all anchors are forced, exactly D−1 arbitrary offset domains suffice and are necessary.
+
+Thus at g=15 and distance 6 the mixed grouping cost 9 still works under order-three rotation, but order-five rotation forces 20 reports. This is the all-equal XOR analogue of the [correlated histogram symmetry surcharge](https://github.com/eliottcassidy2000/math/blob/080305e04e83efd2b2f29fd4c9da2a61176ff6c6/research/heraclitus_native_newton_correlated_offset_faults_20261215.md#requiring-the-singleton-bank-to-keep-a-subgroup-of-rotations). The rotation acts on named addresses, not on the unknown bits.
+
 ## Two different cost scales
 
 If an offset instead costs its actual g elementary pair evaluations, the exact minimum is **gD** for every attainable D. With some unanchored name, a one-name change gives D≤L, so gL+j≥gD. With every name anchored, D≤L+1 gives the same lower bound. Taking all anchors and D−1 offsets attains it. Thus buying the fewest grouped reports can have a different optimum from minimizing raw pair evaluations.
