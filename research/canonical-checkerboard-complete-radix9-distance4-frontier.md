@@ -1,0 +1,13 @@
+# Complete radix-nine checkerboard distance-four frontier
+
+With a trusted initial color, each axis has eight disjoint cut classes on the N slots of a fixed translation bank. Two adjacent classes in the same axis and any two classes on different axes must have union size at least four. This is the [exact distance test and budget through 24](https://github.com/eliottcassidy2000/math/blob/b075cb6e7cea5a32e6a6547a27af4b5cddbb772a/research/absolute_shtuka_radix9_checkerboard_mixed_fault_rank_threshold_20261215.md). This prices one returned-label error plus one flagged erasure, or three erasures. It is not a claim about the released arithmetic comparison.
+
+## Exact capacity for 24 through 31 slots
+
+The maximum axis count is floor(binomial(N,3)/(32−N)). The successive values are 253, 328, 433, 585, 819, 1218, 2030, and 4495. A 32-slot bank can support arbitrarily many axes by giving each eight disjoint four-slot cuts. Combined with the earlier budgets for ranks 2 through 253, this completes the fixed-budget distance-four frontier for d≥2.
+
+**Upper bound.** An empty cut forces every cut on every other axis to have size at least four, impossible for N<32. If a singleton occurs at slot x, every other axis has all classes of size at least three, and at least 32−N triples, all avoiding x. Those triples cannot repeat across axes. Thus d≤1+floor(binomial(N−1,3)/(32−N)), strictly below the asserted capacity for 24≤N≤31. Otherwise let L count all size-two cuts. They are globally disjoint by the distance requirement. An axis with l pairs needs at least 32−N−2l triples, by charging four slots for every remaining class. Every triple avoids containing any of the L pairs, even its own axis's disjoint pairs. Distinct pairs each exclude N−2 triples and their exclusions are disjoint. Hence (32−N)d−2L≤binomial(N,3)−(N−2)L. This proves the bound.
+
+**Construction.** Apply the almost-regular form of [Baranyai's decomposition theorem](https://ir.cwi.nl/pub/10105/10105D.pdf#page=18) to the triples of N slots, placing 32−N triples in every full group and putting the remainder in a last group. The full groups each have 3(32−N)≤N incidences; almost-regularity makes their triples mutually disjoint. The remaining slots in each full group number 4(N−24), and can be split into N−24 four-slot cuts. Thus each group gives eight nonempty disjoint cuts. Across axes only a repeated triple could violate distance four, and none repeats. Within each axis even the smallest neighboring union has size six.
+
+The number 2030 at 30 slots is binomial(30,3)/2, because precisely two triple slots remain necessary per axis. No arithmetic inference is drawn from equal numbers elsewhere.
