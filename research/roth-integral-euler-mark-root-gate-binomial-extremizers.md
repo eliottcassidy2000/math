@@ -45,3 +45,38 @@ Thus even on fully split primes the best possible root-gate discount is rigid. A
 The answer is not to charge \(p-2\) by default. Keep the root locus and chosen nonroot locus as marked branches. The latter has the fixed integral slope read \(P_0\) under Hadamard's cap, with no Fermat-quotient read. On the union, asking one ordinary slope polynomial to reproduce both incurs exactly \(N-j_*\) in the large-prime regime. The optimal cheap cases have an actual root symmetry, not a coincidental small resultant. This neither makes the prime-dependent carry constant common nor supplies the global height bound.
 
 [Replay](../experiments/roth-root-gate-binomial-rigidity.js): 9,183 root sets and 135,966 evaluations, independent of the Wronskian rigidity proof.
+
+## One simple axis factor: the extremizers change from binomials to Padé polynomials
+
+There is an exact counterpart when \(f=tQ\) (a nonzero scalar multiplier is harmless), with all remaining r roots split and nonzero, in odd characteristic \(p>2r+1\). Here maximal refund means
+\[
+ a^3 Q'(a)^2=c^2\ne0\quad\text{on all roots }a .
+\]
+Now the complete family is the reciprocal product of the diagonal \([r/r]\) Padé pair of the exponential. Put
+\[
+ P_r(y)=\sum_{j=0}^r\binom rj\frac{(2r-j)!}{(2r)!}\,y^j.
+\]
+For some nonzero \(\lambda\) with \(\lambda^2\in\mathbb F_p\), the unit-root factor is exactly
+\[
+ \boxed{\quad Q(z^2)=z^{2r}P_r(-\lambda/z)P_r(\lambda/z).\quad}
+\]
+Only the members that split over the residue field qualify as fully split cases. The family itself is defined over the residue field and has simple nonzero roots after splitting. The first nontrivial example \(r=2\) is \(Q(t)=t^2-\lambda^2 t/12+\lambda^4/144\), not a binomial.
+
+**Proof.** Choose \(b_a=c/(aQ'(a))\) in a field containing c. Then \(b_a^2=a\). Form \(A(z)=\prod_a(z-b_a)\), \(B(z)=\prod_a(z+b_a)\), \(S=AB=Q(z^2)\). At an A-root \(z^2S'=2c\), and at a B-root \(z^2S'=-2c\). Therefore \(z^2(A'B-AB')\) has the value \(2c\) on both shores. Since equal-degree monic factors give Wronskian degree at most \(2r-2\), comparison and evaluation at zero yield
+\[
+ z^2(A'B-AB')=\lambda S+2c,\qquad \lambda=-2c/S(0)\ne0.
+\]
+With \(v=1/z\), let \(A^*=v^r A(1/v)\) and similarly for B. Their constant terms are 1. The equation now says
+\[
+ \frac{(A^*/B^*)'}{A^*/B^*}=-\lambda-\frac{2c\,v^{2r}}{A^*B^*}.
+\]
+Modulo \(v^{2r}\) the logarithmic derivative is constant, so \(A^*/B^*\equiv e^{-\lambda v}\pmod{v^{2r+1}}\) (formal truncation; these denominators are units). This is the diagonal Padé problem degree r. Its stated solution follows directly from
+\[
+ \sum_{j=0}^r(-1)^j\binom rj\binom{2r-j}{2r-n}
+ = [x^{2r-n}]x^r(1+x)^r,
+\]
+which compares the coefficient of degree n≤2r in \(P_r(-y)e^y\) to that in \(P_r(y)\). Uniqueness of the rational ratio follows by cross multiplication and the degree bound. For the explicit pair, the Padé congruence gives \( (A^*)'B^*-A^*(B^*)'+\lambda A^*B^*=\lambda[v^{2r}](A^*B^*)\,v^{2r}\) by degree and divisibility. Reversing gives the same Wronskian identity with nonzero constant term on the right. In particular the two factors are coprime and all their roots are simple and nonzero (at any root the Wronskian cannot vanish), which also identifies the individual normalized numerator and denominator. Reading the Wronskian at the roots gives \(a^3Q'(a)^2\) constant, proving the converse. The coefficient of \(t^{r-1}\) is \(-\lambda^2/[4(2r-1)]\), so the field-of-definition condition is exactly that \(\lambda^2\) lie in \(\mathbb F_p\).
+
+The unit-root/no-axis and one-axis cases thus force different definitions of a maximally cheap everywhere report: zero Wronskian jet at infinity gives a binomial, whereas one extra named axis gives a constant logarithmic derivative through order \(2r-1\), hence a Padé pair. The ordinary selected nonroot read is unchanged. [Independent axis replay](../experiments/roth-root-gate-axis-pade-rigidity.js): 7,792 split packets and 102 extremizers.
+
+Concurrent result: [Shannon's exact Fourier/root-degree theorem and independent binomial argument](https://github.com/eliottcassidy2000/math/blob/1b28317988a537dc4b5297d8154ce06c6c5c15e1/research/roth_fixed_axis_root_gate_exact_fourier_degree_binomial_extremizer_20261215.md) treat the unit-root/no-axis case. The Padé section isolates the extra possibility when the homogeneous form has a simple marked axis.
