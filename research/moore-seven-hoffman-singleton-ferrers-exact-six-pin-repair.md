@@ -70,3 +70,13 @@ return outs;
 ```
 
 This is an imposed-pin bound; it does not give a six-query worst-case observing unknown colors, and it is not a substitute for the [optimal adaptive Petersen observer](https://github.com/eliottcassidy2000/math/blob/5de3d5066cad6c30d8363a32945e4357494cf20e/research/petersen-ferrers-optimally-adaptive-pin-cost.md). An adversarial observation can return unchanged every time, so the unchanged-only hitting problem is needed for any such observer.
+
+## Closed-ball hexagon count for every diameter-two Moore degree
+
+The one-move residual count also has an exact degree-only formula, independent of any coordinate replay. Put r=d(d−1)²(d−2)/2, the number of hexagons through each vertex of a degree-d diameter-two Moore graph. For that local count, consider a 4-edge path starting at a fixed vertex; there are d(d−1)³ paths, of which d(d−1)² close with an edge (the pentagon count through that vertex). Divide the remaining count by two for the two orientations of a hexagon started at the fixed vertex.
+
+The sum of vertex–cycle incidences over N[v] is (d+1)r. A cycle through v is counted exactly three times, so subtract 2r. A cycle not through v can meet its neighbors at most twice, and if it meets two, they must be antipodal (girth five). For each such pair x,y of neighbors there are d−1 distinct length-three paths x→y, one for each first vertex other than v, with disjoint interiors: the path is completed by the unique common neighbor of that first vertex and y. A common internal vertex would either repeat that first/last edge or give a second common neighbor of x,y. Picking two of those paths gives exactly the repeated count for cycles avoiding v. It is therefore binom(d,2)binom(d−1,2)=r/2. In total the exact number of cycles meeting the closed ball is
+```
+(d − 3/2) r,
+```
+which gives 1 surviving cycle after one moved Petersen pin and 1785 after one moved Hoffman–Singleton pin. For any hypothetical degree-57 diameter-two Moore graph, its hexagon count alone would force at least ten imposed pins to obtain hereditary balance: even allowing every pin the maximum closed-ball coverage, fewer than ceil((d²+1)/(6(d−3/2))) cannot hit all hexagons. This is a conditional constraint, not evidence for existence.
