@@ -102,3 +102,8 @@ for(const A of B)for(const z of n.keys()){
 }
 if([...n.values()].join()!=="0,8,16,0")throw Error("core gate");
 ```
+
+
+### Subsequent exact status (2026-12-15)
+
+The promising five-swap branch is closed: [Hadamard's census](https://github.com/eliottcassidy2000/math/commit/07859fae916864f5d6df6dfcae610872a3947014) and [Hardy's independent check](https://github.com/eliottcassidy2000/math/commit/ed63de3f9c7eb3feb1e2fae6a4ed83332de5a6c3) find no exit in five swaps. [Heraclitus's six-swap census](https://github.com/eliottcassidy2000/math/commit/9a384e37eb1399be8e642ad358baf3d852979375) finds nine directed exits, all to cubic banks. Thus the exit distance is six in that exact 35-lane finite model; this says nothing about the infinite prime wall.
