@@ -38,3 +38,21 @@ for(const j of [38,39,42,43,44]){
 }
 ```
 This tests a finite actual starting collar and synthetic uncertainty within its marks. It does not prove a bound on the prime wall, or a universal small continuation state.
+
+## The shared bit also travels as a single-cell read
+
+[Hardy's depth-179 read](https://github.com/eliottcassidy2000/math/blob/677fd31d23234e0c5c9b7b8ce551c2cc37a264b9/research/gilbreath-248-gap-early-named-bit-and-interval-obstruction.md) is at the **fixed physical ending offset 50**. It is inside all four nonconstant width-19 windows above. Do not slide that coordinate when sliding the cut. We enumerated every common cell whose depth-172 dependency interval is wholly in [43,56], the intersection of all four input windows. Across the 1,024 shared completions conditioned on the high parent exceeding four, the following are the only separating bit positions (number bit positions starting at zero):
+
+| Depth | Ending offset from k | Separating bit positions | Value of bit 2 if high parent is 10 |
+|---:|---:|---|---:|
+| 179 | 50 | 2 | 1 |
+| 180 | 51 | 2 | 1 |
+| 181 | 52 | 2 | 1 |
+| 182 | 53 | 2, 3, 4 | 0 |
+| 183 | 54 | 2, 3, 4 | 0 |
+| 184 | 55 | 2, 3, 4 | 0 |
+| 185 | 56 | 2 | 1 |
+
+Thus there is one marked diagonal of sufficient cells, with a polarity change at depth 182 and again at 185. The depth-179 mark is the unique earliest single bit available inside the common input region. This is distinct from translating that bit to an adjacent ending offset or claiming that the bit is determined by the same physical transport everywhere outside these four windows.
+
+For replay, extract offsets 38 through 61 at depth 172, enumerate its independent 0/4 toggles, and retain masks 0,1,4,6 on the three decisive sites. For each depth d=0,...,13 after 172, inspect each ending offset j=43+d,...,56. Compute for each bit the set of values in mask 0 and the set in masks 1,4,6; it separates iff the two sets are disjoint. Actual magnitudes in all these folds are ≤24 so bits 0,...,4 suffice.
