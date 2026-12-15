@@ -2,6 +2,8 @@
 
 Use the [fixed full-conductor arc](https://github.com/eliottcassidy2000/math/blob/baf4ecd62a3881f5a257adbb1102392cc42d9be2/research/gilbreath-full-conductor-curried-rank.md), not the isolated-neighbor mark. On units multiply each mean-zero operator by its local denominator p−1, applying (p−1)I−J, then restrict to the first p−2 unit coordinates. The omitted coordinate is the negative sum, so this is an integral basis for the sum-zero coefficient lattice. The resulting centered integer tensor has content one.
 
+**Intrinsic-coordinate clarification.** The modular ranks below are for the explicitly stated *cleared-mean tensor*, not the intrinsic restriction of the arc to the zero-sum input lattice and its dual. The latter uses anchored differences e_i−e_last rather than clearing averaging denominators. [Exact anchored minors](https://github.com/eliottcassidy2000/math/blob/2415374772b51de5793836254b1202412f84ecce/research/gilbreath-width45-integral-smith-petersen-rail-obstructions.md) show full rank at every prime at all the winning cuts. Content one for the cleared-mean tensor does not remove nonprimitive changes along individual local factors. Similarly the absence of torsion for that intrinsic read does not remove the [separate sign-sector gluing obstructions](https://github.com/eliottcassidy2000/math/blob/0177d6c638342425c34e1825d1524d3ddb47eb06/research/gilbreath-width45-integral-reflection-gluing-vs-petersen.md).
+
 ## Integral evidence at the actual width bottleneck
 
 At the 45×495 split **{7,11} versus {3,5,13,17}**, the nonzero invariant factors have p-adic valuation multiplicities:
