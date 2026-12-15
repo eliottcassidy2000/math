@@ -1,0 +1,13 @@
+# Grouped union cuts see what one selected part per row misses
+
+The [multirow union obstruction](https://github.com/eliottcassidy2000/abstract-structures/blob/bd18ebaa387475f4c6a3389e51af73432cbb36b8/abstract-concepts/moore52-multirow-union-cut-beyond-pairwise-hall.md) selects one large part from each marked partition. Selecting several disjoint parts from the same partition gives a strictly stronger test. If row i supplies k_i parts totaling A_i outsiders, put U_i for their union. Any pair of original parts from different rows intersects at most once, hence |U_i intersect U_j|≤k_i k_j. Therefore an outside carrier of size R requires
+```
+sum_i A_i − sum_{i<j} k_i k_j ≤ R.
+```
+This first-moment bound already separates the following exact stock.
+
+Mark a thirteen-point block B of 52 movers, leaving R=39. Give every marked row two outside parts of size eight and 23 singletons. These are individually valid row configurations. There are 26 meeting blocks of total size nine, 299 meeting blocks of total size two, and 13 disjoint blocks of size two. The cross-pair sum is 26·8+299=507=13·39; the outside-pair sum is 26·28+13=741. As in the prior examples, uniform weights within each class cover every labeled pair exactly once, fractionally. The repeated charge is 12+507+13=532, giving 766 survivors. I replayed the [mixed second-moment screen](https://github.com/eliottcassidy2000/math/blob/ee05588ac39e03315e2d51ccc78d6e68cfa116b3/research/moore-57-52-pin-budget-second-moment-profile-screen.md) with an assertion that (52,766,13) passes.
+
+Every pair of row shapes is compatible: take the two eight-part unions disjoint (32≤39), and put singletons on the complementary labels in each row. By random relabeling these pairwise arrangements have the same one-row marginal. Every one-selected-part-per-row union cut also passes: for l rows the maximum certified demand is 8l−binom(l,2)≤36. But selecting both eight-parts in four rows gives four sets of size 16 with pairwise overlap at most four, so their union needs at least 64−6·4=40 outsiders. There are only 39.
+
+There is also a direct pointwise pencil obstruction in this example: an outsider in a large part in six rows would meet 42 distinct other outsiders via those parts, but has only 38 available. Each outsider therefore occupies at most five large parts, giving capacity 195 versus 208 requested incidences. This is a second certificate for the same stock, not a claim that grouped union cuts beat all possible local cuts. Neither certificate eliminates the numerical profile or decides the hypothetical existence or repair problem.
