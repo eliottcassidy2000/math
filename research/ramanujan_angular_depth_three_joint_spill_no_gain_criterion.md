@@ -14,3 +14,7 @@ Reduce top output mod p². At each root at least p−1 middle parents have empty
 ## Quadratic follow-up
 
 The depth-three quadratic case is now the base case of two [all-depth proofs](https://github.com/eliottcassidy2000/math/blob/8d0018bdfe332afee7c2512f1c461c20920d263d/research/scalar-angular-unrestricted-quadratic-joint-spill-all-depths.md), [including a version through successive empty-block divisibility](https://github.com/eliottcassidy2000/absolute-shtuka/blob/8c53755ca2f53ef916f9840bb10fded9ae73e04a/sources/scalar-angular-unrestricted-first-two-spill-layers-gap.md#all-depth-theorem-low-rank-words-remain-no-gain). The unrestricted quadratic cost over p≥5 is ρ[(b−2)(p−1)+(p−2)]. Use the results above as the higher-weight depth-three criterion, rather than as a limitation on the quadratic depth.
+
+## Higher-weight follow-up
+
+The depth-three criterion is complemented by [two all-depth sufficient tests](https://github.com/eliottcassidy2000/math/blob/931ba9a8eaea4dc561d08c701a4c652f519ba46d/research/scalar-angular-unrestricted-joint-spill-wider-all-depth-no-gain.md), [including the sparse-terminal test](https://github.com/eliottcassidy2000/math/blob/46b50f3194b93ce51d31a71ea6e0bbc5140a40c3/research/scalar_angular_unrestricted_joint_spill_sparse_terminal_regime_20261215.md). With delta=(j−1)rho and c=p−j, both require delta≤c; their other conditions are respectively 2delta≤p and p(c−1)>c rho+2delta−1. These do not assert optimality for every weight and word.
