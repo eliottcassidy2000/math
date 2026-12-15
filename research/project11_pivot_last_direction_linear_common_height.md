@@ -1,0 +1,31 @@
+# Project 11 common-bank pivot selection: a sharp linear height bound
+
+This strengthens [Euler's finite-bank selection criterion](https://github.com/eliottcassidy2000/math/blob/6f1f1da1cc0f7e8dc01a80ca7926b8e51452f605/research/project11-pivot-packet-simultaneous-crt-height-bound.md). It reduces a worst-case k²B loss to kB **once a common short bank is supplied**. It does not find that bank for Project 11.
+
+## Last-direction selection, with weights and named reads
+
+Let v_1,…,v_m be integer vectors in a common lattice L. A finite list of tests is indexed by i; test i reduces mod a prime p_i and checks that an affine field-valued read is nonzero. We allow vector-valued reads. The test may keep a single named coefficient, or require the whole vector read to survive. Common admissibility (membership in all prescribed subspaces, degrees, or homogeneous linear conditions) is imposed on L before selection. A common offset in L is allowed; read offsets are folded into the affine constants.
+
+Each test has at least one direction v_j with nonzero linear read; individually constant tests can be removed if already satisfied. Order the directions. Assign test i to the **last** direction with nonzero read and let g_j be the number assigned to direction j. Assume p_i>g_j for each test in that group. Thus primes >k suffice for k tests; a smaller prime can pass when its group is small. Repeated primes are allowed as long as the same group condition holds.
+
+Choose coefficients in order. At step j, previous choices are fixed, and later directions have zero read for every test assigned to j. Each such test forbids at most one of 0,…,g_j, since its nonzero direction makes the affine map injective on this interval. Avoid all the forbidden choices. This settles that group permanently. The result has sum |c_j|≤∑g_j=k and lies in L. A centered choice of g_j+1 consecutive integers improves the per-group bound to |c_j|≤ceil(g_j/2).
+
+If direction j costs w_j≥||v_j||, sorting by **decreasing** w_j makes the last visible direction cheapest for each test. The norm increase is bounded by the sum, over the tests, of the cheapest visible direction cost. With a uniform direction cap B this is kB, rather than k²B. The norm bound follows by the triangle inequality; integral field reductions and modular tests are exact. In the homogeneous projective case divide by the coefficient packet's content afterwards: nonzero reductions imply that content is a unit at all watched primes, so named nonvanishing is preserved. General affine tests do not permit this last rescaling.
+
+**Sharpness for a supplied span.** Use k independent directions and k tests, with test i reading exactly coefficient c_i mod its own prime. Every survivor must have all c_i nonzero, so coefficient ℓ¹ cost cannot drop below k. For sharp primitive physical infinity norm, take the saturated lattice image of
+```
+c ↦ (c_1,…,c_k, (∑_j ε_j c_j)_(ε∈{−1,1}^k)).
+```
+The last coordinates make the infinity norm exactly ∑|c_j|, and the first k coordinates make this an integral marked identification and preserve the gcd. The integer vector with all c_i=1 is primitive and attains height k. A uniform bound depending only on the common-bank height and number of tests cannot universally be sublinear in k. This does not assert that unrelated short vectors in a larger ambient lattice cannot do better.
+
+## Released-source comparison
+
+[M58921:44–52](https://github.com/Deicyde/alpoge-dec14/blob/e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92/Arithmetic/project-11/src/P/M58921.lean#L44-L52) calls the auxiliary construction and elimination over the algebraic closure. [M41697:39–50](https://github.com/Deicyde/alpoge-dec14/blob/e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92/Arithmetic/project-11/src/P/M41697.lean#L39-L50) specifies the framed product-space condition and the degree cap. For fixed degree the inverse image under the powered-head lift is a linear space, and [M63074:62–77](https://github.com/Deicyde/alpoge-dec14/blob/e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92/Arithmetic/project-11/src/P/M63074.lean#L62-L77) illustrates coefficientwise descent, which preserves a suitably chosen field read within one characteristic. These facts do not supply one list of short integer packets whose reductions satisfy every source condition. [The monomial-head uniform range](https://github.com/eliottcassidy2000/absolute-shtuka/blob/311ea7c9fdd4a975fdebd4ab3b3a33aaaf57c3fb/sources/project11-prime-independent-head-pivot-and-two-forced-axis-factors.md) already has a single integer packet in its range; outside it, the two forced axis powers can be removed before testing a common lattice of remaining coefficients. Finding that common bank, including higher Witt contributions to the third frame, is still the arithmetic task.
+
+## Replay and concept ledger
+
+[Plain JS replay](../04-computation/project11_pivot_last_direction_height_replay.js): 30,000 generated banks with exact finite-field reads; 10,922 successful enumerated packets in the singleton sharpness family; includes a test at p=2 in a singleton group.
+
+- [March staircase heap/tournament/tableau](https://github.com/eliottcassidy2000/math/commit/81f440047ab0a3c00153df49bf84730f2c06d728): one staircase hosts different precedence relations. Here it is the chosen order on coefficient columns, not the triangular shape alone, that gives a genuine elimination dependency.
+- [July alternating base-thirteen carry matrix](https://github.com/eliottcassidy2000/math/blob/60d9a2bbd32db071ddbb1e83a17e9faee353b238/01-canon/theorems/THM-2418-alternating-base-thirteen-septimal-carry-matrix-and-rank-one-boundary.md): a fixed source word can make a well-conditioned averaged transfer rank one. Here an unavailable last direction cannot be replaced by separately good marginal vectors.
+- [October cycle valuation compiler audit](https://github.com/eliottcassidy2000/math/blob/2489ccd2d9c0ea31028e92a455717bb2991e8790/05-knowledge/results/session43_observers_phase_guards_20261023/audit-cyclotomic-lattice/REPORT.md): an integral triangular generator list certifies minima for one odd prime at a time, and signed combinations need not be actual tournaments. Here simultaneous survival becomes cheap after a common integer list is supplied; it is not supplied by local span dimensions or a positive tournament realization.
