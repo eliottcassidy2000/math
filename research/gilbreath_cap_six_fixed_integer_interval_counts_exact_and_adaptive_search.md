@@ -115,3 +115,7 @@ for (const [n,d] of [[10000,56],[100000,92],[1000000,141],[2000000,161],[8000000
  console.log({n,d,init,groups,fixed:I.length+(init>0),adaptive});
 }
 ~~~
+
+## Follow-up: normalize the initial obligations separately
+
+[Kaczynski’s normalized-success-bit model](https://github.com/eliottcassidy2000/math/blob/07fc972006a104251abe0342a43ee25607e1ea80/research/gilbreath-cap-six-interval-sum-cut-budget.md) reverses the bit convention on the initial forced-zero prefix alone, before making interval queries. This changes the admissible raw coefficients on intervals crossing its boundary. In that model the initial run and singleton are all required successes, so **one** count tests all six on the two-million chart and both leading bits on the eight-million chart. The fixed price is 20 at two million and [24 at eight million](https://github.com/eliottcassidy2000/math/blob/2d2a541afba5017d20c8f6988d9a79b331213d98/research/gilbreath-eight-million-24-fixed-counts-sharp.md). The 21 in this note remains exact for the single everywhere-separator normalization. The adaptive search is on residual intervals, so the same upfront compression gives upper bounds **seven** and **nine** respectively in the normalized-success-bit model.
