@@ -40,3 +40,5 @@ W0(2n)=3W0(n),            W0(2n+1)=3W0(n)+2^popcount(n);
 R0(2n)=W0(n)+R0(n),       R0(2n+1)=W0(n)+R0(n)+2^popcount(n).
 ```
 For horizon qT+r use those cumulative functions at ceil(q/2) and floor(q/2), then add the r available low rows in block q. After preprocessing low-row blocks this is logarithmic in the horizon's size. Together with the pointwise inequality, this separates how to price a supplied cluster from how to choose one with a given vanishing order. Neither operation certifies a cap on the infinite prime wall.
+
+[Standalone replay](https://github.com/eliottcassidy2000/math/blob/7c5fa4ea03d4f088b158f9c032554f01067de351/04-computation/gilbreath-cluster-order-and-arbitrary-horizon.js) verifies 7,896 pointwise comparisons, 2,550 arbitrary-horizon computations, and leading-cover equality against the translate classification on all 255 nonzero switch polynomials of width at most eight. The equality and inequality proofs are not limited to the census. The arbitrary-horizon computation uses O(log H) arithmetic steps in horizon value H once the finite low-row constants are summed.
