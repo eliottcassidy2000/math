@@ -1,4 +1,4 @@
-# A seventeen-prime-endpoint wheel excludes the Mersenne cold band through 3M+1
+# A wheel through prime 17 excludes the Mersenne cold band through 3M+1
 
 **Scope.** Use actual consecutive odd primes and their positive half-gaps. A *first* normalized prime-3 wall failure of height M−1, M=2^k≥4, with a physical larger-parent route from top height M+1 must have **a half-gap ≥4M+1 inside the newest marked support**. This closes one capped lane and does not rule out the uncapped lane or other first failures, so it is not a proof of Gilbreath.
 
@@ -28,6 +28,10 @@ If the marked band has no ≥4M+1 half-gap, all its quotients obey T=3. Thus L�
 ```
 So d≤1024. A literal integer absolute-difference replay then excludes all heights >1 through depth 1024 on the normalized prime-3 wall. The verified prime prefix removes the cap hypothesis in the conclusion **that any failure in this specified two-unit lane has a marked half-gap ≥4M+1**, not in the sense of excluding that remaining uncapped possibility. The analogous 13-wheel span puts the cap t≤2 below depth 129.
 
+## One more unit in 43 exponent phases
+
+The same wheel with cap T=4 is acyclic in exactly 43 of the 120 power-of-two phases. The longest path among those acyclic phases has 7,435 edges. There, an assumed cap g≤4M+1 would give L≤7441 after the first six excluded edges. Thus P≤8192, and the extended actual-prime replay gives d≤8194 and no first failure there. In those 43 phases the marked band therefore contains a half-gap at least **5M+1**. No claim for T=4 is made in the other 77 phases, which have cyclic wheel witnesses. The list is obtained by selecting rows with zero residual vertices in the same topological calculation below.
+
 ## Replay
 
 ```js
@@ -49,11 +53,13 @@ for (const [Q,T,B,phases,k] of [[15015,2,121,60,18],[255255,3,604,120,69]]) {
      Math.max(...rows.map(r=>r[3]))!==B || rows[k][3]!==B) throw Error('wheel');
 }
 const calc = function calc(){
-const L=30000,c=new Uint8Array(L),p=[];for(let i=2;i<L;i++)if(!c[i]){if(i>2)p.push(i);for(let j=i*i;j<L;j+=i)c[j]=1;}
+const L=250000,c=new Uint8Array(L),p=[];for(let i=2;i<L;i++)if(!c[i]){if(i>2)p.push(i);for(let j=i*i;j<L;j+=i)c[j]=1;}
 const a=p.slice(1).map((x,i)=>(x-p[i])/2),out=[];
-for(let j=0;j<=11;j++){const P=2**j,idx=a.findIndex((v,i)=>i+P<a.length&&v%2!==a[i+P]%2);out.push([P,idx,p[idx],p[idx+P]])}
-let b=a.slice(0,2100),wall=[];while(b.length){wall.push(b[0]);b=b.slice(1).map((v,i)=>Math.abs(b[i]-v));}return {out,max:Math.max(...wall),pref:wall.slice(0,20)}};
+for(let j=0;j<=13;j++){const P=2**j,idx=a.findIndex((v,i)=>i+P<a.length&&v%2!==a[i+P]%2);out.push([P,idx,p[idx],p[idx+P]])}
+let b=a.slice(0,8200),wall=[];while(b.length){wall.push(b[0]);b=b.slice(1).map((v,i)=>Math.abs(b[i]-v));}return {out,max:Math.max(...wall),pref:wall.slice(0,20)}};
+const fourth=runs(255255,4).filter(r=>r[2]===0);
+if(fourth.length!==43 || Math.max(...fourth.map(r=>r[3]))!==7435) throw Error('fourth');
 const c=calc();
-if(c.max!==1 || c.out.slice(0,11).map(x=>x[1]).join(',')!=='1,0,0,6,1,2,2,1,1,3,0')
+if(c.max!==1 || c.out.map(x=>x[1]).join(',')!=='1,0,0,6,1,2,2,1,1,3,0,0,1,2')
   throw Error('wall');
 ```
