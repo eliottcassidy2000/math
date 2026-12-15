@@ -12,7 +12,7 @@ The last three factors are prime by trial division through their square roots. A
 
     3, 563, 3603, 676163, 2803, 4734267, 3366403, 5685854667.
 
-Their residues modulo 7, respectively, are 3,3,5,5,3,6,5,3. None is a square. But at the later rung j+1, including when j=0, t_(j+1)=4 mod 7 and Q(4)=123=4 mod 7, so D must be a nonzero square modulo 7. Contradiction.
+Their residues modulo 7, respectively, are 3,3,5,5,3,6,5,3. None is a square. Squaring alternates 2 and 4 modulo 7, so exactly one member of every adjacent pair is 4 modulo 7. At that member Q(4)=123=4 mod 7, so the common D must be a nonzero square modulo 7. Contradiction.
 
 ## Exact replay of the resultant and finite tests
 
@@ -46,3 +46,5 @@ for bits in product((0,1),repeat=4):
 ```
 
 The result concerns the named orbit over the integers. It does not assert that all rung twists are pairwise distinct or decide whether any prescribed twist occurs at a nonadjacent pair of rungs.
+
+The independent [triangular witness proof](https://github.com/eliottcassidy2000/math/blob/55a9cd9709719fc5124917338cbeba0e9fc53d74/research/berggren-fermat-spine-independent-orientation-squareclasses.md) is stronger: no repeats at any lag, via square-class independence.
