@@ -31,3 +31,23 @@ In the adapted basis its leading-digit spaces are exactly L_j mod p. By maximali
 At a bad prime the shortcut need not work. Take G=(Z/4)^2 and two equally valuable depth-two marks x and x+2y. Modulo 2 they agree, so two naive field layers say budget 2 bits should retain all 4 weighted bits. But the joint image is the pairs with equal parity, of size 8; any report preserving both marks must have entropy at least 3 bits. This is a genuine extra digit on the same old integral frame, not an extra independent choice. Smith indices on the actual joint rows detect it.
 
 In the tournament comparison analogy, edge differences a_(uv)=e_u−e_v, with either orientation, constitute a totally unimodular row system. Thus pricing marked potential differences on a supplied tournament chart is exactly a sum of graphic-rank polygons of the threshold subgraphs of retained precisions. Arbitrary Smith charts after enforcing the arithmetic equalizer need not retain this property. The source-side test is therefore concrete: locate the common coefficient frame first, then check whether its marked row matroid has good reduction at the prime in use. This establishes a fast special case, not existence of the absolute-shtuka joint frame.
+
+## Exact replay
+
+On the three marked differences of a triangle over Z/4, all 5,400 tests (every assignment of depths 1 or 2, weights 0 through 2 and the stated price grid) agree with the subgroup enumeration.
+
+```js
+
+const hs=[];const els=m=>Array.from({length:16},(_,i)=>i).filter(i=>m&(1<<i));const add=(a,b)=>((a+b)&3)+4*((a>>2)+(b>>2)&3);
+for(let m=1;m<65536;m+=2){const a=els(m);if(a.every(x=>a.every(y=>m&(1<<add(x,y)))))hs.push(a);}
+const forms=[[1,0],[0,1],[1,-1]];let tests=0;
+for(let d=0;d<8;d++)for(let w=0;w<27;w++){
+ const depth=forms.map((_,i)=>1+(d>>i&1)),wt=forms.map((_,i)=>Math.floor(w/3**i)%3);
+ const pts=hs.map(K=>[4-Math.log2(K.length),forms.reduce((s,[a,b],i)=>s+wt[i]*(depth[i]-Math.log2(new Set(K.map(x=>((a*(x&3)+b*(x>>2))%(2**depth[i])+2**depth[i])%(2**depth[i]))).size)),0)]);
+ for(let l=0;l<=24;l++){
+ const val=pts.reduce((b,[x,y])=>Math.max(b,4*y-l*x),0);
+ let pred=0;for(let j=0;j<2;j++){let best=0;for(let s=1;s<8;s++){let k=0,v=0;for(let i=0;i<3;i++)if(s>>i&1){k++;if(depth[i]>j)v+=wt[i];}best=Math.max(best,4*v-l*Math.min(k,2));}pred+=best;}
+ if(val!==pred)throw Error([d,w,l,val,pred]);tests++;}
+}
+console.log({tests});
+```
