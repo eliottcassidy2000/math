@@ -20,6 +20,8 @@ To join arms while preserving a shared seed witness, record the signed increment
 
 With odd primes strictly below 10,000, widths 2, 3, 4, 5 respectively lose exactness at their first possible depth in 30/1222, 35/1221, 0/1220, 1/1219 cones. All strict cases raise the maximum. They lose respectively 3, 2, 0, 0 binary certificates. Width 4's zero is only a finite observation here, not an improvement in its guaranteed horizon. Equality with the brute recursion at early depths is the width argument above, not extrapolation from these counts. Larger arithmetic cancellations or common-lift constraints at later depths are not resolved.
 
+Larger replay below 100,000 (widths 2, 3, 4): strict supports 314/9585, 405/9584, 20/9583; increased caps 305, 387, 20; binary certificates lost 13, 14, 1. Thus width 4 also fails at its first possible depth, 7. Its first window starts at 11491 and ends at 11587, adding a false 12 to {0,2,4,6,8,10}. Its first lost binary certificate is 81013,81017,81019,81023,81031,81041,81043,81047,81049: exact {0} versus ribbon {0,2}. The spurious depth-three word (1,0,0,0,3) would require all four interior seeds to have one common height, 1 at the left endpoint and 3 at the right. Both width-four arms lift but the full word does not.
+
 ```js
 function run(N=10000,W=5){
 const C=new Uint8Array(N);for(let i=2;i*i<N;i++)if(!C[i])for(let j=i*i;j<N;j+=i)C[j]=1;
@@ -60,4 +62,5 @@ for(let w=2;w<=W;w++){
 return K;
 }
 console.log(JSON.stringify(run(10000,5),null,2));
+// Extended check: console.log(run(100000,4));
 ```
