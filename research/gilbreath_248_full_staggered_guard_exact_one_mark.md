@@ -66,3 +66,53 @@ console.log({safe,free});
 ```
 
 The [separate joined horizontal collar result](https://github.com/eliottcassidy2000/math/blob/572b2450bd8f92b01b439cb97de033abcb9d2146/research/gilbreath_mixed_collar_sliding_cap_and_cooling_depth.md) prices different outputs: exact first cap-four dates for full rows. It is consistent for that task to need more marks than a fixed staggered guard covering only its selected cells. Neither computation provides the infinite depth-172 baseline.
+
+## Exactly which raw 0/4 envelopes can also admit height 8?
+
+Keep +98 fixed at 4, but ask which other 0/4 inputs may instead range independently over {0,4,8}. This retains their residue modulo four while weakening the supplied cap. The **unique largest** admissible set is the following 22 ending offsets:
+```
+−80, 4,5,20,21,22,23,28,30,31,37,44,46,48,50,51,52,53,54,58,60,61
+```
+All 22 may be enlarged *simultaneously* without changing the full guard's safe verdict. This covers 21 sites used inside the actual elevated patch, plus the outer −80 boundary, which the chosen checks do not use. There are 89 other unfixed 0/4 sites with direct depth-zero checks, so an 8 at any of them already breaks the guard. The four remaining excluded offsets have true positive-depth failures for a single 8: +64,+65,+66 at the return from the main plateau (ending +66), and +108 at the second satellite's return (ending +109). The +66 site also has a depth-zero check and is counted here with the positive-depth failures instead. The fixed site +98 itself is not eligible for enlargement.
+
+The proof repeats the shared-input decision diagram with three branches instead of two. For the 22-site enlargement it has 2,148 nonterminal nodes. For necessity the direct checks require no computation; at the four remaining offsets a single enlarged site suffices to give a positive-depth counterexample. This sharpens which *parts of the finite height envelope* that guard actually consumes. It does not prove that any unknown prime row meets the weakened envelope.
+
+Append this replay to the preceding program:
+```js
+const allowed=new Set([-80,4,5,20,21,22,23,28,30,31,37,44,46,48,50,51,52,53,54,58,60,61]);
+function enlarged(allow){
+  const V=Array(64).fill(Infinity), E=Array(64), M=Array.from({length:64},(_,i)=>i);
+  const N=new Map(), cache=new Map();
+  function mk(v,a,b,c){
+    if(a===b&&b===c)return a;
+    const k=[v,a,b,c].join();
+    if(N.has(k))return N.get(k);
+    const i=V.length;V.push(v);E.push([a,b,c]);M.push(Math.max(M[a],M[b],M[c]));
+    N.set(k,i);return i;
+  }
+  function fold(a,b){
+    if(a===b)return 0;
+    if(a<64&&b<64)return Math.abs(a-b);
+    if(a>b)[a,b]=[b,a];
+    const k=[a,b].join();
+    if(cache.has(k))return cache.get(k);
+    const v=Math.min(V[a],V[b]), A=V[a]===v?E[a]:[a,a,a], B=V[b]===v?E[b]:[b,b,b];
+    const i=mk(v,...A.map((x,j)=>fold(x,B[j])));
+    cache.set(k,i);return i;
+  }
+  let row=Y.map((h,i)=>(h===0||h===4)&&i!==178?mk(i,0,4,allow.has(i-80)?8:4):h);
+  const fail=[];
+  for(let d=0;d<=63;d++){
+    for(const [j,e] of G)if(e===d&&M[row[j+80-d]]>4)fail.push([j,d]);
+    cache.clear();
+    if(d<63)row=row.slice(1).map((v,i)=>fold(row[i],v));
+  }
+  return {fail,nodes:N.size};
+}
+const whole=enlarged(allowed), exposed=[64,65,66,108], directly=new Set(G.filter(x=>x[1]===0).map(x=>x[0]));
+const rest=Y.flatMap((v,i)=>(v===0||v===4)&&i!==178&&!allowed.has(i-80)&&
+                                      !exposed.includes(i-80)?[i-80]:[]);
+if(whole.fail.length||whole.nodes!==2148||rest.length!==89||rest.some(j=>!directly.has(j))||
+   exposed.some(j=>!enlarged(new Set([j])).fail.some(x=>x[1]>0)))
+  throw Error("maximal envelope");
+```
