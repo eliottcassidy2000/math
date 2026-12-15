@@ -21,4 +21,12 @@ S_0=0;   S_N=(2^(N−1)−2^floor(N/2))/2 for N≥1.
 ```
 There are binom(m,N)·2^(m−N) choices of split pairs and their orientations. Summing their S_N gives R_m. The weighted odd/even binomial sum is the conjugate pair (1±1/√2)^(m+1)/2, yielding the displayed formula. This is why a √2 recurrence appears in a binary character-lattice obstruction: it records parity of the number of remaining pairs, not a numerical coincidence.
 
+## Matching asymptotic for the next digit alone
+
+There is a distinction between the next digit and exact support. The integral virtual character f=4∑_i y_i already gives u=∑_i y_i, hence the required leading digit. Its next-digit spills are exactly the inputs with the count of true pairs congruent to 2 modulo 4. The fourth-root filter gives their number as
+```
+4^(m−1) + 2^(m−2) − Re((3+i)^m)/2.
+```
+Indeed one pair has three assignments contributing zero and one contributing one, so the generating polynomial is (3+z)^m. This upper bound matches the leading term of R_m. Therefore the minimum number of mod-four spills is asymptotic to 4^(m−1), with error O((2+√2)^m). The same construction may be nonzero at zeros of q where u is a multiple of four, so it does not provide this upper bound for full integral support.
+
 This is still a scalar character computation, not a projective comparison.
