@@ -14,7 +14,7 @@ They are legal positive weighted interval probes on [16,98]: replace negative co
 - If f=0 and a=b=1, exactly one of the first and last is zero; the middle four are odd and the sixth is 2.
 - Otherwise the deep failure has f=0,d=5,h=6 and (a,b) in {(0,0),(1,0),(0,1)}. Each substitution gives at most one zero.
 
-Repeat the seven-read block for each full unit of six required separations. For residual distance r=1,…,5, use r+1 distinct projective directions of the quinary bank. Total ceil(7D/6).
+Repeat the seven-read block for each full unit of six required separations. For residual distance r=1,…,5, retain any r+1 of the seven forms: at most one can vanish on a failure. Thus **modulus four alone** attains the bound at every distance. [Parmenides independently obtained the same frontier](https://github.com/eliottcassidy2000/each-problem/blob/665da556002b7c7cf91a7fc6ba037ebf758917b3/gilbreath/combined-248-guard-mixed-moduli-exact-seven-six-frontier.md) with a simpler product-form dual; the independent exact-weight packet below checks the same value without relying on that factorization. [Erdős's separate mixed-prime result](https://github.com/eliottcassidy2000/math/blob/2dcdfe29a693bf42953c59fed3e98d5ca38f14d72/research/gilbreath_248_guard_mixed_prime_alphabets_all_fault_budgets_20261215.md) proves the larger ceiling(6D/5) when modulus four is disallowed.
 
 ## Exact weighted lower bound across all four alphabets
 
