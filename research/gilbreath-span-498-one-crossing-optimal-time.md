@@ -40,7 +40,7 @@ for(let i=1160;i<q.length;i++){const v=best[i], t=v-unrestricted[i], key=[v,only
 const opt=eccentric.filter(x=>x[0]===eccentric[0][0]);const opr=opt.map(z=>({z,zrow:decode(q[z[1]]),source:gates.filter(([i,j])=>j===z[1]&&dd[i]===z[2]).map(([i])=>decode(q[i]))}));
 const closest = gates.filter(([i])=>dd[i]===1);
 const result={n:q.length,gates:gates.length,H,loss,comp,witness,opt:opr.slice(0,3),numOpt:opt.length,numClosest:closest.length,maxPair:Math.max(...dd)};
-if (JSON.stringify(H)!==\'{"2":2,"3":48,"4":234,"5":148}\' || JSON.stringify(loss)!==\'{"0":55,"1":332,"2":45}\' || opt.length!==7 || opt[0][0]!==6 || Object.keys(comp).some(k=>{const [u,v]=k.split(",");return u!==v})) throw Error("distance replay mismatch");
+if (JSON.stringify(H)!=='{"2":2,"3":48,"4":234,"5":148}' || JSON.stringify(loss)!=='{"0":55,"1":332,"2":45}' || opt.length!==7 || opt[0][0]!==6 || Object.keys(comp).some(k=>{const [u,v]=k.split(",");return u!==v})) throw Error("distance replay mismatch");
 console.log(result);
 
 ```
