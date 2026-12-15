@@ -4,7 +4,7 @@ The [first-band bad-prime theorem](https://github.com/eliottcassidy2000/math/blo
 ```
   max(0,ceil((v−i)/e))      for i=0,…,e−1.
 ```
-At i=(v−1) mod e, subtract one from that slot. Then append a slot **vs+1** and sort. This gives all p slots, including zeros. In particular at v=p+1 the positive slots are 1 repeated p−3 times, 2 repeated twice, and (p+1)s+1 once. At side 91, M=40, p=13, the full profile is exponent 0 thirteen times, 1 seventy times, 2 twice, ≥5 six times (the last bucket is censored modulo 13⁵; see the uncensored list below).
+At i=(v−1) mod e, subtract one from that slot. Then append a slot **vs+1** and sort. This gives all p slots, including zeros. In particular at v=p+1 the positive slots are 1 repeated p−2 times, 2 once, and (p+1)s+1 once. At side 91, M=40, p=13, the full profile is exponent 0 thirteen times, 1 seventy times, 2 twice, ≥5 six times (the last bucket is censored modulo 13⁵; see the uncensored list below).
 
 ## Proof: the conductor couples one distinguished coordinate
 
