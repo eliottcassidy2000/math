@@ -25,8 +25,20 @@ All residual nonsingleton clause endpoints are essential: the minimal clause fam
 | 2,000,000 | separators | 40 | 21 | **40** | **60** |
 | 2,000,000 | normalized success | 39 | 20 | **39** | **59** |
 | 8,000,000 | separators | 46 | 23–25 | **46** | **69** |
-| 8,000,000 | normalized success | 45 | 23–24 | **45** | **68** |
+| 8,000,000 | normalized success | 45 | [24](https://github.com/eliottcassidy2000/math/blob/2d2a541afba5017d20c8f6988d9a79b331213d98/research/gilbreath-eight-million-24-fixed-counts-sharp.md) | **45** | **68** |
 
 Endpoint replay: generate the published minimal inclusive intervals I and the first required singleton index a by the Pascal transform at depths 161 and 171 respectively. The separator set is the union of {0,a,a+1} with the boundary pairs {l,r+1} for the nonsingletons; the normalized set drops a unless it is already a residual boundary. Thus the distinct cut counts are 40→39 and 46→45. The one-lie prices in the odd-order column require the extra edge from the odd graph construction, not a half-integral rounding of a probe bank.
 
 This protects a supplied-cap and supplied-parity decision; it does not independently verify the handoff or prove the infinite wall.
+
+## Extension to 15 million primes
+
+Re-running the Pascal-only endpoint calculation on the later handoffs gives the following exact protected prices. The depth premises come from the [ten-million replay](https://github.com/eliottcassidy2000/math/blob/814c5d167b6321a34fd6b02f8da396f3308fa2c1/research/gilbreath_cap_handoff_composable_boundary_summaries_20261215.md) and [fifteen-million replay](https://github.com/eliottcassidy2000/each-problem/blob/bef19b06b037dcb8557b59915c38b56eb475a64d/gilbreath/packed-wall-fifteen-million-primes-cap-frontier.md). The smaller count at the later frontier is not monotonicity in prefix size: the supplied depth changes.
+
+| Primes | Depth | K separator / normalized | One erasure | One lie |
+|---:|---:|---:|---:|---:|
+| 10000000 | 171 | 46 / 45 | 46 / 45 | 69 / 68 |
+| 12000000 | 230 | 42 / 41 | 42 / 41 | 63 / 62 |
+| 15000000 | 230 | 42 / 41 | 42 / 41 | 63 / 62 |
+
+An independent minimum-cut replay checked graph size and edge-connectivity at 469 pairs of K and D (4≤K≤70, 2≤D≤8).
