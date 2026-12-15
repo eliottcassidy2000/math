@@ -1,4 +1,4 @@
-# The singleton occupancy read breaks at mean (r+1)/3 + o(1)
+# The singleton occupancy read breaks at mean (r+1)/3 − 1/r + O(r⁻²)
 
 The [fixed-pilot theorem](https://github.com/eliottcassidy2000/abstract-structures/blob/6e7d4d42e8a4e908e1a4693757a4d273369bb5e7/marked-matching-walk/poisson-pilot-three-or-more-bins-singleton-theorem.md) keeps 0 through r−2 separately and pools the upper tail, for r report symbols and occupancy mean at most 1. The [factorial loss estimate](https://github.com/eliottcassidy2000/math/blob/3bc4d161ac2140b5353d03889cd381588a440291/research/reconnection-poisson-pilot-factorial-bit-budget.md) concerns fixed mean. Here let mean and report capacity grow together. These are quantization results for exact Poisson occupancy, not urn-TV limit claims in a different sampling regime.
 
@@ -27,4 +27,18 @@ M_(b−1)/p_b = (r−1)/(r−1+λ)
             = 3/4 − (3+9s)/(16r) + O_s(1/r²).
 net gain / p_b = (81/16)(s−1/3)/r + O_s(1/r²).
 ```
-The Taylor expansion is summable with bounded second moment remainders: truncate at j≤r^(1/4), where termwise errors are polynomial in j times 1/r², and bound the rest geometrically. Thus for s<1/3 the original singleton read is eventually uniquely optimal; for s>1/3 the unique optimum moves the last cut one step to the right. The boundary case s=1/3 needs the next expansion. This yields the local transition at (r+1)/3+o(1).
+The Taylor expansion is summable with bounded second moment remainders: truncate at j≤r^(1/4), where termwise errors are polynomial in j times 1/r², and bound the rest geometrically. Thus for s<1/3 the original singleton read is eventually uniquely optimal; for s>1/3 the unique optimum moves the last cut one step to the right. The next expansion below settles s=1/3 as well.
+
+
+### One more digit: the transition is slightly below (r+1)/3
+
+At s=1/3 let S=Σ q_j and K=Σ j q_j. The exact gain is G/p_b=K²/(S(S−1)). With a_j=(3j−j²)/2 and b_j=−j/2+j(j−1)(2j−1)/12+a_j²/2, we have q_j=3^(−j)(1+a_j/r+b_j/r²+...). Summing the geometric moments gives
+```
+S = 3/2 + (3/8)/r + (15/32)/r² + O(r^−3),
+K = 3/4 + (3/16)/r + (177/64)/r² + O(r^−3).
+```
+Then G/p_b=3/4−(3/8)/r+(39/8)/r²+O(r^−3); the merge cost is 3/4−(3/8)/r−(3/16)/r²+O(r^−3). The difference is positive, (81/16)/r² to leading order. The previous expansion may be differentiated in s, by the same geometric domination bounds, yielding slope (81/16)/r+O(r^−2) locally. So the local unique crossing lies at
+```
+λ_r = (r+1)/3 − 1/r + O(r^−2).
+```
+For example, at λ=(r+1)/3 the rescaled positive difference r²(G−M)/p_b is approximately 4.67, 5.02, 5.06 for r=100,1000,10000, tending to 81/16. No global uniqueness of thresholds far from this window is asserted.
