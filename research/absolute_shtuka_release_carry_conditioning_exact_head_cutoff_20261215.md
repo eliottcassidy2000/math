@@ -1,0 +1,33 @@
+# Sharp residue-head cutoff for the released three-address carry model
+
+**Scope.** This extends [the source-traced three-address shear](https://github.com/eliottcassidy2000/math/blob/53b0890ff43656c2fb30f37fa61e714af07a1fad/research/absolute_shtuka_release_selector_three_address_carry_20261215.md) and [the downward-law pivot criterion](https://github.com/eliottcassidy2000/math/blob/dc7403ae21a7630bb9a2a4cdfed2184f9dfddd8b/research/witt_carry_pools_digit_lower_coupled_slices_20261215.md). The starting probability law is the finite uniform auxiliary product in [project-zeros M83622:86–115](https://github.com/Deicyde/alpoge-dec14/blob/e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92/Arithmetic/project-zeros/src/P/M83622.lean#L86-L115). The conditioning operations below are a test of this register law. They are not claimed to preserve the norm comparison theorem or to be supplied as a new comparison map by Lean.
+
+For middle modulus b and donor modulus c, with 2≤c≤b, each coefficient has independent inputs Y uniform in [0,b) and Z uniform in [0,c). The unit-shear wrap bit is 1 iff Y+Z≥b. Suppose we expose **all of Z** and only Y mod h, coefficientwise. Allow any positive-probability event in the entire exposed tuple, even if it couples coefficients and also uses independent auxiliary labels. Exactly when is the resulting conditional carry law guaranteed to remain coordinatewise nonincreasing on the Boolean cube? Equivalently, for D≥2, when is a named subset guaranteed to be at least as easy to hide as any rank-r linear bank, for every such event and every r?
+
+## Exact cutoff
+
+For 1≤h≤b write b=q h+s with 0≤s<h. The necessary and sufficient test is
+```
+c−1 ≤ h floor(q/2) + (q mod 2) s .
+```
+For h>b the right side can be read as zero: the middle input is already determined. In the separated regime b≥3c, the test is simply
+```
+h ≤ b−c+1.
+```
+In particular the safe range does not require h to divide either modulus. Taking h=P^k guarantees the entire marked coefficient-head test through the largest power of P at most b−c+1, not merely through the largest common divisor that is a P-power. Any event determined by a ring residue factoring through these coefficient heads also qualifies; an integral coefficient-basis change modulo h does not change what was exposed.
+
+## Proof and necessity
+
+Fix the exposed tuple. In each coordinate with residue t, the remaining Y support is an arithmetic progression of length L_t, with t in [0,min(h,b)). It stays uniform, and the coordinates are conditionally independent. At the worst donor value Z=c−1, the wrap segment is the top of the progression beginning at b−c+1. The wrap probability is at most one half iff the lower median of the progression is strictly below b−c+1. For h≤b, the first s progressions have length q+1, the remainder q. The greatest lower median is therefore max(s−1+floor(q/2)h, ceil(q/2)h−1), omitting the first term if s=0. Subtracting this from b−1 gives exactly the right side of the cutoff. For h>b, one can expose Y=b−1 and Z=1, forcing a carry.
+
+When the cutoff holds, every fully conditioned law is a product of Bernoulli bits with all parameters at most 1/2. Each product mass function is coordinatewise nonincreasing, so every mixture of such laws is also nonincreasing. This handles arbitrary coupling using the exposed labels. The [pivot proof](https://github.com/eliottcassidy2000/math/blob/dc7403ae21a7630bb9a2a4cdfed2184f9dfddd8b/research/witt_carry_pools_digit_lower_coupled_slices_20261215.md) then sends a blind point to the one with the same nonpivot coordinates and zero pivots, without lowering mass. For each linear bank there is a named bank of the same rank with no higher detection probability.
+
+When the cutoff fails, pin every coordinate to the offended residue class and the largest donor. The carry bits become iid Bernoulli(p*) with p*>1/2. Each single named read detects with probability p*. The difference of the first two bits, over any field, detects with probability 2p*(1−p*)<p*. Hence even the rank-one named optimum can fail, not just the sufficient monotonicity test.
+
+For b≥3c, all h≤b/2 have q≥2. With q even, the cutoff capacity qh/2 is at least b/3; with odd q≥3, (q−1)h/2+s is likewise at least b/3. For h>b/2 and h≤b the capacity is b−h, giving exactly h≤b−c+1. In the toy triple (a,b,c)=(27,9,3), h=7 is safe (even after revealing the entire donor), but at h=8 the exposed middle residue 7 and donor 2 force every pinned bit to one. Their difference is blind. The median calculation was checked across 309,757 individual residue lanes and the separated cutoff across 189,267 (b,c,h) choices through b=120.
+
+## Source boundary and archive transfer
+
+The source middle and donor moduli are given by [M67883:23–36](https://github.com/Deicyde/alpoge-dec14/blob/e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92/Arithmetic/project-zeros/src/P/M67883.lean#L23-L36) and [M37013:10–18](https://github.com/Deicyde/alpoge-dec14/blob/e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92/Arithmetic/project-zeros/src/P/M37013.lean#L10-L18), and [M53654:128–144](https://github.com/Deicyde/alpoge-dec14/blob/e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92/Arithmetic/project-zeros/src/P/M53654.lean#L128-L144) uses the scale separation. Apply the simple cutoff whenever the actual separation is at least three; the median expression does not require that lower bound. The next source gate is to classify which constraints can see the high middle digits; safe conditioning here proves nothing about conditioning on an arbitrary stabilized carrier.
+
+The [frozen-constraint atlas](https://github.com/eliottcassidy2000/abstract-structures/blob/main/frozen-constraint-transport/README.md) contributed the move of fixing only the exposed incidence before analysing the hidden part. The [carry translation](https://github.com/eliottcassidy2000/translations/blob/715a0f260e2471a9a84559c5fc40e2cd00c24e8a/absolute-shtuka/released-measured-shear-and-canonical-carry.md) contributed the named lift. The [first-return matching example](https://github.com/eliottcassidy2000/absolute-shtuka/blob/63c1438ffed6321043c722941ee4dc3032d86239/notes/project11-first-return-box-mixed-characteristic-matching-cost.md) gives a negative control: changing relative signs can cancel terms of a fixed coefficient without changing addresses at all. Here one does not change signs of the source shifts; the same difference read becomes blind because the support is pinned. Neither mechanism constructs the comparison across primes required by the [target sheet](https://github.com/eliottcassidy2000/each-problem/blob/main/absolute-shtuka/README.md).
