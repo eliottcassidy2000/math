@@ -19,7 +19,11 @@ In particular the joint cluster mark has generating function
 ```
 1 − [1−w(1−p+p z)] L(w,z)/theta
 ```
-and the cluster rate is nu theta. The axis z=0 gives zero for the mark generating function at every w: every nonempty clump contains an old anchor, even though consecutive anchor streaks need not exhaust it.
+and the cluster rate is nu theta. By the same quadratic the mark generating function simplifies to
+```
+G(w,z) = (1−r) z gamma(w,z)/(1−r z gamma(w,z)).
+```
+Indeed (1−w(1−p+p z)) gamma/(b w)=(1−r gamma)(1−z gamma). The last form is also w z F_0, the continuation from a first deficient window whose slack is zero, matching the single-count first-visit interpretation in [Euclid's renewal calculation](https://github.com/eliottcassidy2000/each-problem/commit/08bff3b62440882ec38e6dee6801163fad4e665e). The axis z=0 gives zero for the mark generating function at every w: every nonempty clump contains an old anchor, even though consecutive anchor streaks need not exhaust it.
 
 ## Derivation
 
