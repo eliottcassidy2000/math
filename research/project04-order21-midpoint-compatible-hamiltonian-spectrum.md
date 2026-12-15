@@ -31,3 +31,7 @@ function calc(S){
 console.log(calc([1,2,4]),calc([1,2,3]));
 ```
 No assertion about the Chan–Pak full spectrum follows from these two finite examples. They isolate a named tournament statistic lost by the common optimal compressor.
+
+## The hidden change is only in the one-path coordinate
+
+The two ordered-cover vectors are (189,1638,6678,15120,20160,15120,5040) and (175,1638,6678,15120,20160,15120,5040). They agree at every path-cover order except one. The 21-vertex totals are 122621733302733 and 122621591397459, differing by 141905274. More generally the entire layer difference polynomial is 14(1−z)^6: here coefficient b counts seven-label permutations with b adjacent nonarcs, and the displayed replay returns those coefficients. Passing to ordered covers multiplies by (1+t)^6 and substitutes z=t/(1+t); the difference becomes the constant 14, explaining exactly why every higher cover count agrees. This is a cancellation at the combinatorial seam, not an approximation.
