@@ -14,7 +14,7 @@ Only a,b≤d are needed. For nonnegative prices the second minimum can equivalen
     f(floor(s/2)) + f(ceil(s/2)),
     f(max(s,floor(d/2))) + f(max(s,ceil(d/2))),
 
-respectively. Both preserve discrete convexity.
+respectively. Both preserve discrete convexity. Evaluating the final scalar needs at most two adjacent arguments at any stage of back-substitution: the floor/ceiling split takes adjacent arguments to at most two adjacent arguments, and max with the adjacent thresholds floor(d/2), ceil(d/2) does the same. Memoizing those arguments therefore computes the homogeneous convex optimum in O(log P) arithmetic evaluations, without building the d-entry tables. Listing a full bank still costs output size.
 
 **Why:** the smaller weighted code has weights equal to the sum of the two halves when L≤M. When L>M, distance at least d means every aligned pair has sum ≥d, and the smaller code is evaluated at the coordinatewise minimum of the two counts. The displayed high-branch cost asks for at least s on each side: if it delivers a larger minimum that only helps the smaller code. Conversely any feasible bank supplies its own exact minima, so the recursion cannot underprice it. The same monotonic reasoning justifies matching the exact sum in the low branch. All transformations act on named physical residues; the bank does not assume arbitrary linear queries.
 
