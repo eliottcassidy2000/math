@@ -1,0 +1,17 @@
+# Infinitely many globally soluble twists with prescribed parent charts
+
+The [mod-40 law](https://github.com/eliottcassidy2000/math/blob/8eeaae71cee5b47ecb2c1dbf6cd0d39685ba22dc/research/berggren-orientation-local-twist-classification-mod40.md) classifies local existence of twists of the normalized orientation quartic. It does not assert that every locally soluble twist has a rational point. There is nevertheless a uniform global construction in the opposite direction: **every finite collection of admissible parent residue charts is realized by rational points on infinitely many distinct twists**, with primitive Pythagorean parents. One can demand arbitrarily many additional named primes in the squarefree twist support.
+
+Write Q(m,n)=3m⁴−16m³n+30m²n²−32mn³+27n⁴, and consider Y²=−d Q on the projective parent line. Prescribe finitely many projective residue cylinders, with a compatible opposite-parity chart at 2. Choose a fixed positive open real slope interval contained in (1,∞) if desired. For every positive integer L, there are such parents for which d is a negative squarefree integer, the curve has a rational point at that very parent, and at least L odd primes outside the prescribed finite set divide |d|. The new primes can be required to be disjoint from any earlier finite list of twist supports.
+
+## Produce fresh marked prime roots without a prime-distribution conjecture
+
+Enlarge the finite forbidden set to include 2,3,5 and every prime of bad reduction. The integer polynomial Q(t,1) has constant 27 and positive leading coefficient. Take positive integers t divisible by every forbidden prime other than 3, and by 3⁴. At forbidden primes other than 3 the polynomial is a unit, while at 3 its valuation is exactly 3. The values grow without bound, so one eventually has a prime divisor p outside that entire set. At this p, t gives a simple projective root of Q, since the quartic has good, separable reduction. Repeat while enlarging the forbidden set to get L different primes. Each is in the allowed mod-40 classes by the local law.
+
+For each selected p, among the p lifts of its marked root modulo p² exactly one is still a root. Choose any other lift. On that cylinder Q has valuation exactly one, which forces p into the squarefree part, rather than merely into the unsquared value.
+
+## Keep the prescribed parent while choosing a global point
+
+Chinese remainder on primitive pairs combines all the prescribed cylinders and the fresh p² cylinders. To see density in the desired real slope interval construct one paired congruence (m,n)≡(m₀,n₀) mod M. Let positive n tend to infinity along its progression; choose m in its own progression within bounded distance of tn for a fixed desired t>1. Reducing any common gcd does not alter any marked projective cylinder: the gcd is coprime to M by primitivity in the prescribed local pairs. It also changes Q only by a fourth power and leaves each selected valuation one. After reduction the parameters are coprime and of opposite parity.
+
+Write their positive Q as D b² with D positive squarefree, and let d=−D. Then d(−Q)=(Db)² exactly. This gives the claimed literal rational point on the twist at the marked parent. Iterating with each earlier support forbidden makes the twists distinct. There is no inference that a *preassigned* locally soluble twist has a rational point. The construction changes the twist to preserve the desired parent charts.
