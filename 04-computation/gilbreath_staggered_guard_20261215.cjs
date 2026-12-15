@@ -60,3 +60,28 @@ for(let n=1;n<=6;n++)for(let word=0;word<4**n;word++){
  if(optimize(b).cost!==best)throw Error('DP');checked++;
 }
 return checked;}());
+
+function computeSecond(){
+ const k=10655463,p=primeTape(191895000,193120000), b=p.indexOf(191913031);
+ if(b<430||b+50000>=p.length)throw Error('short slice');
+ let row=p;for(let t=0;t<172;t++)row=fold(row);
+ const off=172-b, tape=Array.from({length:50257},(_,i)=>row[i-256-off]);
+ const ans=[];
+ for(const n of [128,512,4096,16384,50000]){
+  const base=tape.slice(0,257+n),h=Array(base.length).fill(0);let r=base;
+  const hot=[];
+  for(let t=0;t<base.length&&r.length;t++){
+   let seen=0;for(let i=0;i<r.length;i++)if(r[i]>4){h[t+i]=t+1;seen++;}
+   if(!seen)break;hot.push(seen);r=fold(r);
+  }
+  const {cost,g,blocks}=optimize(h), bad=[];
+  let v=base;for(let t=0;t<=hot.length;t++){
+    for(let i=t;i<base.length;i++)if(t>=g[i]&&t<=Math.max(g[i],g[i-1]??0)&&v[i-t]>4)bad.push([i,t]);
+    v=fold(v);
+  }
+  if(bad.length)throw Error(JSON.stringify(bad));
+  ans.push({n,end:p[b+n],hot,baseHot:base.flatMap((v,i)=>v>4?[[i-256,v]]:[]),blocks:blocks.map(([i,j,z])=>[i-256,j-256,z]),cost});
+ }
+ return ans;
+}
+console.log(JSON.stringify(computeSecond(),null,2));
