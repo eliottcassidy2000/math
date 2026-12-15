@@ -24,3 +24,5 @@ const A=new Set(Array.from({length:6*m},(_,i)=>f(i+1)%m)),B=new Set();for(let a 
 return cnt}
 console.log(test()); // 598 modulus/polynomial checks
 ```
+
+Archive scope: the bare two-term coverage and 2–3 charts were already established in the [December 9 Fermat–Bott–Pollock note](https://github.com/eliottcassidy2000/math/blob/6c569d480e32ede605b5a9c7299aa427931da771/05-knowledge/results/fermat_bott_simplex_pollock_20261209.md#3-pollocks-two-summand-local-theorem). The refinement here is the exact good-prime image size and a uniform lower bound on the number of distinct image-value pairs with two noncritical lifts, not a new bare coverage theorem.
