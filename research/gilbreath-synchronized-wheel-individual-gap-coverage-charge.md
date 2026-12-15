@@ -23,3 +23,19 @@ for (const [ps,expected] of [[[3,5,7,11,13],4274],[[3,5,7,11,13,17],69884]]) {
  if(V-P-1!==expected)throw Error("matching count");
 }
 ```
+
+## Linear strengthening when the actual prime classes are equidistributed
+
+The [unmatched-prime mass observation](https://github.com/eliottcassidy2000/each-problem/blob/2cccf206ab8c09472951f4c71f99ff01242fff43/gilbreath/synchronized-wheel-unmatched-prime-mass-repair-density.md) can be charged on a single monotone coordinate for individual gaps. Set δ(x)=0 for x≡1 mod 3 and 1 for x≡2 mod 3, and let b=x−δ(x) mod W. This is the canonical ternary-1 representative of a cheap matching component, even for an isolated label. Exactly C=φ(W)−P representatives can occur. For a step of quotient t, lift the change of b to
+
+    1−2t+δ(x)−δ(y).
+
+This is zero for either cheap gap and a strictly negative multiple of three for every high gap. In this monotone lift each complete period of length W contains only C allowed representatives. The R+1 visited stops after deleting the zero changes are distinct in order, so the total drop is at least W·floor(R/C). On the other hand the drop telescopes to 2 sum(t_i)−L+δ(end)−δ(start). Consequently
+
+    sum(t_i) ≥ [ L + W·floor(R/C) − 1 ] / 2.
+
+Let U be the number of isolated-label occurrences, counting multiplicity, in the original block. Every such interior occurrence touches two high gaps, and every high gap can be charged at most twice, so R≥U−1. This inequality is exact and may be used with actual finite class counts. In subblocks where the cited fixed-modulus short-interval prime distribution makes U/L→I/φ(W), I=φ(W)−2P, the limiting lower cost per pair is at least
+
+    1 + W I / (C φ(W)).
+
+At 15015 it is 49271/18240=2.7012609649…, improving the earlier 2.26265 bound under the same distribution input. At 255255 it is 13772809/4770816=2.8868874842…. These are lower estimates on actual equidistributed subblocks of the synchronized route, not location cutoffs; no uniformity in growing W is used.
