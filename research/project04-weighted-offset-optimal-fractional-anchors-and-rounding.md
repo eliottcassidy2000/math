@@ -1,0 +1,17 @@
+# Weighted offset faults: the exact fractional anchor frontier and a rounding bound
+
+The [weighted flat test](https://github.com/eliottcassidy2000/math/blob/dde78be6ab90ac33bdd81e636a1e4968772a2197/research/project04-grouped-offset-custom-domain-weight-flat-law.md) fixes the singleton weights. We optimize their placement for arbitrary nonnegative costs w(t) of whole offset domains on V=F₂^d, |V|=N. This is a domain-fault model, not the independent pair-report decoder.
+
+Let W=Σ_{t≠0}w(t), choose singleton weights a_x∈[0,1] with Σa_x=A, and write α=A/N. The exact optimum fractional distance is
+```
+W − max(−α, max_{F affine, 0∉F} Σ_{t∈F}(w(t)−2α)).
+```
+The uniform weights are optimal. Indeed the distance is a concave function of the anchor vector, being a minimum of affine functions in the flat criterion. It is invariant under translation of the anchors since all costs are on offsets. Averaging translates cannot decrease it, and yields α everywhere. For a signed flat x+H with nonzero character ℓ its silent affine half F={t∈H:ℓ(t)=1} has size |H|/2 and excludes zero, so its gain is Σ_{t∈F}(w(t)−2α). Conversely every nonzero affine flat arises this way by taking H=span F. A singleton contributes the baseline −α. This is an exact finite linear-envelope formula for every budget, not just the two threshold points.
+
+## What an integral placement has to pay
+
+If the uniform optimum is attained by an integral anchor set A₀, every maximizing silent half must have **all** its parallel chart cosets populated equally. Indeed their mean count is α|H|, and a smaller count on any coset of H beats the uniform value from below. Equivalently the nontrivial Fourier coefficients of 1_(A₀) vanish on H^⊥ for every maximizing span H. These are necessary, not sufficient by themselves. The exact condition consists of these equalities plus the inequalities for inactive spans with their true slack: if Δ(H,ℓ) is uniform distance on that span minus the optimum, require counts at least α|H|−Δ(H,ℓ) on each coset. Also require singleton inequalities when its baseline is close enough. This follows by substituting actual counts in the exact weighted flat test. Thus two tied active spans impose two simultaneous balance registers, and rounding each in isolation does not suffice.
+
+For integer A a uniform random A-element set has hypergeometric count of mean α|H| on every affine chart. A sampling-without-replacement bound gives lower-tail probability at most exp(−2t²/|H|). There are at most 2^{O(d²)} affine flats, by bounding the number of ordered spanning lists. Hence an integral anchor set exists with all deficits at most C d√|H|, for an absolute effective constant C. Substituting yields a universal additive O(d√N) shortfall from the fractional optimum, **independent of offset weights**. At half budget and even d the [bent high-anchor construction](https://github.com/eliottcassidy2000/absolute-shtuka/blob/1c3217f6ab26b75aeada765a6c9f04e8a29a26d1/notes/project04-bent-anchor-thresholds-for-grouped-pair-offsets.md) improves this to √N/2: it gives at least half of every affine chart before removing its √N/2 excess elements. The singleton case only loses ≤1. This uses the same named anchor pattern for every offset-cost vector.
+
+The uniform optimum is a bound on integral designs, not a promise that the active flat equations admit 0/1 solutions. The proof isolates exactly which extra equations and inactive margins a constructive anchor choice must satisfy.
