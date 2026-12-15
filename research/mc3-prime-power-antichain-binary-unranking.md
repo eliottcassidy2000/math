@@ -1,0 +1,15 @@
+# Binary unranking for prime-power antichain cycle quotients
+
+The [prime-power antichain theorem](https://github.com/eliottcassidy2000/math/blob/b01b4f5e3061a41423129470bf3a8cad2abd8a0e/research/mc3_prime_power_antichain_division_and_binary_exact_count_20261215.md) computes the exact number of quotients in time polynomial in the binary cycle lists. It partitions feasible source periods into independent blocks of one LCM tuple. Each block is a chain of denomination weights (1=w_0\mid w_1\mid\cdots\mid w_d) with target M. This note turns the count into an exact polynomial-time bijection between quotient indices and quotients without enumerating counts up to M. The input assumptions are unchanged.
+
+## Rank a divisibility-chain partition by its highest multiplicity
+
+Let (F_j(n)) count representations of n with denominations (w_0,\ldots,w_j) by the binary counting algorithm. Order each partition first by the multiplicity (a_j) of (w_j), ascending, then recursively by the lower multiplicities. The number of partitions with (a_j\ge t) is exactly
+```
+F_j(M − t w_j),
+```
+because subtracting t copies of the largest denomination is a bijection with partitions of the smaller target. Negative targets have count zero. So the cumulative branch start is (H(t)=F_j(M)-F_j(M-tw_j)). For rank (0\le k<F_j(M)), find the unique t with (H(t)\le k<H(t+1)) by binary search; every branch in range is nonempty because (w_0=1). Then replace (M,k) by (M−tw_j,k−H(t)) and remove denomination (w_j). At (j=0), the remaining multiplicity is forced. Reversing these steps ranks a supplied partition.
+
+The binary-time counting oracle is called O(d log(M+2)) times; all counts, targets and ranks have polynomial bit lengths in the input. Using weights (w_0=1) is legitimate because each block was already divided by the smallest column. Enforce the original eligibility and exact margin test before unranking. Across groups the counts multiply, so split a global index into mixed-radix digits with group counts as radices, and apply the procedure independently. If the complete count is C, one uniform index from 0 through C−1 gives an exact uniform nonisomorphic quotient. With fixed-length independent fair words, (\lceil\log_2 C\rceil) bits and rejection is optimal for exact sampling and accepts with probability greater than one half. Quotients are returned as binary lists, not as expanded vertex sets.
+
+This uses the same marked-predecessor principle as [ranking Gilbreath terminal witnesses](https://github.com/eliottcassidy2000/math/blob/ced9c48590f3f4e300b1e71bb0331560d5ac7ac4/research/gilbreath-sparse-jumps-indexed-terminal-witnesses.md), but the count of an entire prefix of branches here is available by subtracting one scaled target, rather than reading two immediate predecessor heights. It is an improvement on the restricted computational case from the [cycle-division discussion](https://arxiv.org/html/2504.11943v2#S6), not a general positive-division algorithm or a claim about absolute-shtuka descent.
