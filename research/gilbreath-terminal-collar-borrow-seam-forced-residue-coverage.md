@@ -50,3 +50,39 @@ for(const P of [2,4,8,16,32])for(let n=0;n<=3*P;n++)
  }
 if(checked!==524148)throw checked;
 ```
+
+## Stronger result: all off-borrow terms share a single column direction
+
+The phase-dependent test above can be made nearly phase-free. At any certified width P, **at most one clipped residue among 0,…,w−1 can lack an effective 1**, and if one is missing it must be above r. Thus the number of distinct occupied actual residue slots (and hence the number of actual odd cells) is at least
+```
+w − 1 − ε·[r<w].
+```
+When r≥w−1 the off-borrow direction does not meet the clipped window at all, so the earlier exact early-slot statement applies instead. At P=4096 and e=32 the new bound, *in every phase*, is **at least 4,062 distinct occupied residue slots** (4,063 for an even final height). Against any P-periodic template, at most two clipped residues can lack an effective disagreement, of which at most one is ≤r, under the same degree condition as above.
+
+To see the common direction, write n=PN+r and j=PJ+a. Whenever the off-borrow contribution is nonzero, we already know a≤r and u>r. In this region exact Lucas factorization gives
+```
+I_j(Pq+u) =
+ binom(u,a) binom(u−a−1,r−a) · binom(q,J) binom(q−J,N−J)
+ =
+ binom(u,a) binom(u−a−1,r−a) · binom(N,J) binom(q,N)   mod 2.
+```
+The final factorization is an integer polynomial identity and works for negative q as well. Therefore, *independently of j*, the q-direction of every off-borrow piece is the one column vector v(q)=binom(q,N) mod 2. Its u-factor vanishes at u≤r. The borrow pieces have support only in their own residue columns. Every clipped column lacking an effective impulse at its own residue is therefore a scalar multiple of v; full column rank permits at most one. To subtract a periodic template adds just the other direction, the constant vector in q. It cannot restore independence to three missing residue columns; in the early part u≤r it can restore at most one.
+
+This is different from charging two ranks per split pulse in the [localized interval rank budget](https://github.com/eliottcassidy2000/math/blob/551f9f0724acf279808cca8254823b78615b6292/research/gilbreath-terminal-collar-borrow-interval-rank-budget.md): the borrow parts really can vary by residue, but the other parts do **not** contribute independent ranks if several pulses are combined. It gives a global rank budget of (# distinct effective impulse residues in the clipped window)+1, not a sum of individual two-rank estimates.
+
+The following independent check compares the exact binomial pulse and common-direction formula in 673,176 non-seam positions, including negative quotients:
+```js
+function bit(x,k){if(k<0)return 0;if(x<0)x=-x+k-1;return +((x&k)===k);}
+let checks=0;
+for(const P of [2,4,8,16,32])for(let n=0;n<=3*P;n++)
+ for(let j=0;j<=n;j++)for(let x=-2*P;x<2*P;x++){
+  const a=j%P,r=n%P,u=((x%P)+P)%P,q=Math.floor(x/P);
+  const J=Math.floor(j/P), N=Math.floor(n/P);
+  if(u===a)continue;
+  const actual=bit(x,j)&bit(x-j-1,n-j);
+  const fit=a<=r&&u>r ? bit(q,N)&bit(N,J)&bit(u,a)&bit(u-a-1,r-a) : 0;
+  if(actual!==fit)throw [P,n,j,x];
+  checks++;
+ }
+if(checks!==673176)throw checks;
+```
