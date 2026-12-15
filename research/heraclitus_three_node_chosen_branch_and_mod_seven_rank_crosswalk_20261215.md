@@ -1,0 +1,5 @@
+# Two comparison gates: a branch representative and a translation rank
+
+[Project-zeros source trace](https://github.com/eliottcassidy2000/absolute-shtuka/blob/ff978a1f237646e8a5b15569578ec1b694ccc4c7/sources/heraclitus-project-zeros-three-node-shared-representatives-small-primes-20261215.md) proves the adapter uses the exact projective branch set and its chosen input, not scalar polynomial extrapolation. The label map is faithful for primes ≥5; quotient splitting remains conditional on a common chosen label and the provided interval model.
+
+[Gilbreath admissible scale ranking](https://github.com/eliottcassidy2000/math/blob/06ad50b76e43ab762b56b9a3237ca3b28a34b37e/research/heraclitus_gilbreath_mod_seven_all_rank_translation_cutoff_20261215.md) shows that a shared CRT ray is essential for the ranked crossover. At mod seven one ray dominates at every rank and the cutoff has period-three correction. This is an analogy about retained comparison marks, not a transport from residue wheels into a global shtuka.
