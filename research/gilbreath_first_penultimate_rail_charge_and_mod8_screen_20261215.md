@@ -10,7 +10,7 @@ If the first positive penultimate subtraction is at column j, then j≥3, and it
 `C(k,j)=(K−j)(2^(j−1)−2)`.
 Before the first subtraction, that rail's own defect is still 1: the other parent is maximal, and the neighboring right rail does not flow back into it. The subtracted full height is therefore 2^(j−1)−2, and its Pascal multiplicity in B is K−j. Every other charge is nonnegative. Consequently j must satisfy `C(k,j)≤E−b−d`, retaining the first and last zero flags' original charges. On the admissible range j≤J≤K−4 the costs increase strictly, since both the main power term nearly doubles and the multiplicity drops only by one. In particular **E<2(k−2) rules out the rail altogether**, even prior to reading anything from the array. The budget threshold is sharp for *occurrence*: set b=d=0, take the single subtraction at j=3 and every other gate plus. Then B's half-defect is k+2(k−2), and A's is a+3, within the same bound. This does not say that the color necessarily needs the rail to be realized.
 
-Use J from the three-rail theorem if useful: any candidate satisfies `j ≤ 1+floor(log₂(2+(E−b−d)/(K−J)))`. At k=11, E=20, only column 3 is eligible. Even as far out as k=127, E=7,874 (largest admissible even E there), only columns 3 through 7 are eligible.
+Use J from the three-rail theorem if useful: any candidate satisfies `j ≤ 1+floor(log₂(2+(E−b−d)/(K−J)))`. At k=11, E=20, only column 3 is eligible. Even as far out as k=127, E=7,872 (largest admissible even E there), only columns 3 through 7 are eligible.
 
 ## A signed-height-free read, conditional on the near-dyadic screen
 
