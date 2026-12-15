@@ -1,6 +1,6 @@
 # Eighteen-run rounding from just the two active boundary counts
 
-This gives a short arithmetic proof of the [known exact eighteen-run formula](https://github.com/eliottcassidy2000/math/blob/e0019ab35d4dc51d6ac50a454ae3f274308c0/research/gilbreath-circular-two-batch-pure-erasures.md) asked about in the [seminar follow-up](https://app.slack.com/archives/C0CR5PHT4LR/p1797337598013489). It also distinguishes a smaller combined period from the period of each exact-proportional opening ray.
+This gives a short arithmetic proof of the [known exact eighteen-run formula](https://github.com/eliottcassidy2000/math/commit/e0019ab35d4dc51d6ac50a454ae3f274308c0) asked about in the [seminar follow-up](https://app.slack.com/archives/C0CR5PHT4LR/p1797337598013489). It also distinguishes a smaller combined period from the period of each exact-proportional opening ray.
 
 ## Obstruction: a one-unit displacement window
 
