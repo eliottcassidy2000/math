@@ -2,7 +2,7 @@
 
 This concerns the marked coordinate lattice on the eight-plane **determinant parameter cover**, not the Hodge residue on the original fourfold. Build on [Kaczynski's splitting-line test and its marked deformation space](https://github.com/eliottcassidy2000/math/blob/6674c84c4755d4d10b42a69d128f5bc8fa1a793e/research/eight-plane-det-cover-complete-saturation-by-splitting-test-line.md). Instead of using a single mod-three witness, keep the three sheet decisions as a reversible address and change them independently.
 
-Let `H` be the pullback of a base line, and `C_i^+, C_i^-` the named coordinate sheets, with `H=C_i^++C_i^-`. For every subset (I) of the three axes there is an integral 2-cycle \\(\gamma_I\\) on the pinned resolved cover, in the topological sense, with
+Let `H` be the pullback of a base line, and `C_i^+, C_i^-` the named coordinate sheets, with `H=C_i^++C_i^-`. For every subset I of the three axes there is an integral 2-cycle gamma_I on the pinned resolved cover, in the topological sense, with
 ```
 H · gamma_I = 1,     C_i^+ · gamma_I = 1[i in I].
 ```
@@ -23,6 +23,10 @@ The resulting Y section still has simple zeros, one in each of the same twelve f
 The four rows indexed by the empty subset and each singleton are (1,000), (1,100), (1,010), (1,001). Their determinant is 1. In the free part of integral H², use Poincaré duals of gamma_empty and gamma_singleton − gamma_empty to obtain an explicit retraction onto the rank-four span of H and the three C_i^+. Thus the *coordinate lattice alone is primitive*, with a test at every modulus, not only 3. This explains why any nontrivial half involving coordinates in the joint saturation needs genuine exceptional data. It does not calculate the Hodge residue or replace the exceptional-lattice calculation.
 
 If one keeps only the parity-even addresses, then after subtracting (1,000) the three rows are 110, 101, 011. They generate the index-two even-sum sublattice of Z³. For all moduli the resulting restriction is exact: the compressed integral bank loses one binary direction and no odd-primary direction. Modulo 2^k its kernel on coefficient vectors (after recording the H coordinate) is exactly {0, 2^{k-1}(1,1,1)}. Any odd-weight address restores the missing row lattice. Thus it is useful to keep the compressed bank for odd tests and add one odd address only when testing dyadic division. This loss is a property of the compressed *read bank*, not the three gluing generators of the joint geometric lattice.
+
+## Fault-tolerant version: seven addresses are optimal uniformly
+
+These tests evaluate an affine function on a three-bit cube, with coefficients in Z/mZ for any m ≥ 2. A nonconstant nonzero function is nonzero at least once on each of the four pairs parallel to a coordinate with nonzero coefficient. A nonzero constant is nonzero everywhere. The full eight-read code therefore has minimum distance four, attained by a coordinate function. Omitting any one row leaves distance at least three, enough for one arbitrary wrong report. Six fixed distinct addresses cannot guarantee this at all moduli: at m=2 any two omitted addresses lie on the support plane of a nonconstant affine binary function, reducing the weight of that function to at most two. This is the optimal uniform guarantee for fixed subsets of the bank, with no repetitions. One can decode by trying the possible faulty location and solving the remaining exact linear congruences. The argument is the same cube used by Rule 90's binary affine read models, but the edge-pair reasoning also works over composite moduli.
 
 ## Archive connections
 
