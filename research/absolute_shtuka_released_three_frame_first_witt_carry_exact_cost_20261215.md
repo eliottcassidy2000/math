@@ -35,7 +35,7 @@ Dehomogenize at v=1 (homogeneity makes the truncated condition equivalent). Put 
 
 Hence H is fixed by K, and the coefficients at degrees r+1 through p−1 impose p−1−r homogeneous linear conditions on r+1 coefficients of K. Up to row and column signs the matrix at row i=r+1,…,p−1 and column j=0,…,r is 1/(i−j). Every square submatrix is invertible by the Cauchy determinant: the row and column indices are each distinct and lie in disjoint subsets of the prime field. The rank is therefore min(p−1−r,r+1), giving the dimension. Below 2p the two first walls already force zero, since their slot weights sum to the total.
 
-With C_p discarded, the form y^p a−x^p b at r=0 passes all three walls. At p=3 the first lift has total degree 7 and can use K(u)=1+u and H(u)=u (modulo 3). At p=5 the first weight is 12. Neither claim relies on giving the higher Witt digit the false rule that it is just a head power. For a whole deeper Witt affine space the same calculation applies in this low degree because the third digit has weight p²≥3p.
+With C_p discarded, the form y^p a−x^p b at r=0 passes all three walls. At p=3 the first lift has total degree 7 and can use K(u)=1+2u and H(u)=u (modulo 3). At p=5 the first weight is 12. Neither claim relies on giving the higher Witt digit the false rule that it is just a head power. For a whole deeper Witt affine space the same calculation applies in this low degree because the third digit has weight p²≥3p.
 
 ## Reconstruction dictionary and scope
 
