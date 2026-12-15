@@ -1,5 +1,7 @@
 # Two-arc selectors, toothpick packets, and Hamilton-count blindness
 
+The [concurrent K4 classification](https://github.com/eliottcassidy2000/math/blob/8eb432705fd8ffbd9d38b066d11bf60ea511c7ff/research/tournament-two-arc-rainbow-and-even-path-fourier-clock.md) agrees with the selector census. In contrast to the [strong five-vertex stack](https://github.com/eliottcassidy2000/math/blob/384eb2ee59afe9766863e2280867d60691797871/research/nine-clock-two-arc-tournament-likelihood-and-100-gap.md), the family below needs just four vertices per packet, with unique parsing via the ordered component sizes. The 99-to-101 diagonal is distinct from the [literal +100 charts](https://github.com/eliottcassidy2000/math/blob/b95b1226692784a527edba264083c1ae245a5f10/research/petersen-partner-two-arc-plus100-reader.md).
+
 ## Classify the universal two-dimensional square
 
 There are exactly 24 labeled two-coordinate squares of the six-arc cube on four vertices that meet all four unlabeled tournament types. Every such square toggles two disjoint arcs. For any fixed disjoint pair of toggles, exactly eight of the sixteen assignments of the other arcs work, namely those with odd parity in the 2×2 matrix of directions *between* the toggled pairs.
