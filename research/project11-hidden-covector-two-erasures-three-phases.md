@@ -1,0 +1,15 @@
+# Two erasures cost one stranded scalar in the fresh three-phase model
+
+Extend the [single-erasure adaptive audit](https://github.com/eliottcassidy2000/math/blob/9730c9392292da000c01b476b23866c80301e5d6/research/project11-hidden-covector-exact-adaptive-fault-frontier.md). A reported scalar at label ℓ and phase t is c_ℓ+tℓ(u), where each physical covector label has an independent unknown intercept, and different phases are distinct field elements. There are exactly three phases; on each branch each pair (label, phase) can be queried only once. Decide whether departure u is zero. For d≥2, with up to two visible erasures and no lies, the exact worst-case depth is **2d+3**. If four phases are available, it is **2d+2**.
+
+## Sufficiency for three phases
+
+Use d coordinate labels and reserve the all-ones covector, whose label is distinct for d≥2. On each chosen label obtain two unerased readings at distinct phases before moving to the next. A single erasure at a label is handled by querying its third phase. If both erasures hit the same label, discard that label (only one honest answer survives) and use the reserve in its place. The reserve and the d−1 other coordinate labels still form a basis. The honest useful reports number 2d, the erasures number at most two, and at most one honest report has to be discarded. The resulting slope differences decide the target. With four phases there is no need to discard or replace a label, even if both erasures fall on it.
+
+## Necessity
+
+On a genuine all-zero transcript (including all zero intercepts), call a label *confirmed* once it has at least two successful phase reads. A valid zero decision requires the confirmed directions to span: otherwise any nonzero u annihilating them fits the transcript, by canceling each sole successful response with that label's private intercept. In particular at least d labels must be confirmed.
+
+For three phases give honest zeros until the first query that would confirm any label ℓ. Erase that query. If the tree tries the remaining third phase of ℓ before terminating, erase that too. Then ℓ has one stranded successful read and contributes no direction. At least 2d other successful reads and the two erasures force 2d+3. Otherwise leave the second erasure unused until the query that would first complete a spanning set, and erase it. It cannot be at ℓ in this case. Before that query there must already be at least d−1 confirmed labels, a successful read on the label about to be confirmed, the stranded read on ℓ, and one erasure. This is at least 2(d−1)+1+1+1=2d+1 prior queries. The erased query still leaves no spanning set, so there must be at least one more. This proves the lower bound on arbitrary adaptive trees under freshness.
+
+For four or more phases, the lower bound follows by first erasing two queries: at least 2d successful reports are needed after that. The extra read with only three phases is thus entirely a physical reuse restriction. It disappears if repeat queries of one phase are permitted, and it says nothing about global cross-prime calibration.
