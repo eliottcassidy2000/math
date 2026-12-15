@@ -50,7 +50,7 @@ function f(Q,A,B,h){
 }
 return [f((2**C.length-1)|0,((2**code.length-1)|0),0,h),calls,M.size];
 }
-testR);
+return testR;})();
 for(const [n,active] of [[4,false],[5,true]]){
  if(repeat(n,active,5)[0]||!noRepeat(n,active,6)[0])throw Error("unexpected budget");
 }
