@@ -93,3 +93,43 @@ for(let e=0;e<4;e++)
   if(fresh(4,e,adaptive[e])!==adaptive[e])throw Error("fresh "+e);
 if(fourFixed().join()!=="4,7,11,14"||fresh(3,1,6)!==6)throw Error("bank");
 ```
+
+### Mixed faults with fresh forms
+
+For rank four, a fresh query remains unavailable even if its answer was erased. The following exact mixed budgets still equal the no-erasure adaptive budget plus the indicated number of erasures:
+ 
+| Wrong replies | Known erasures | Adaptive | Fixed |
+|---|---:|---:|---:|
+| 1 | 1 | 8 | 8 |
+| 2 | 1 | 11 | 12 |
+| 2 | 2 | 12 | 14 |
+| 3 | 1 | 14 | 15 |
+
+Three lies with two erasures are impossible: on the full menu two inputs differ at just eight positions, and the adversary can erase two and split the other six disagreements. When there are no lies in any rank n, n+s adaptive fresh reads suffice and are necessary for s<2^(n−1): query a form not yet used and outside the span of reliable replies. Even at rank n−1 there are 2^(n−1) forms outside that span, so fewer than that many erasures cannot exhaust them. At or above that threshold, one nonzero input can be hidden completely.
+
+For the adaptive lower bounds in the table, an adversary may exhaust the erasure budget first. Any subsequent tree is a no-erasure fresh tree on a subset of the full menu and cannot beat the corresponding unrestricted-menu optimum. For the upper bounds branch on a third possible answer, “erased”, and remove the queried form in that branch as well.
+
+The solver uses one safe pruning rule. For each surviving nonzero vector, count unused forms that separate it from zero. If the smaller of this count and the remaining query budget is at most the total remaining lie budgets of the two candidates plus the erasure budget, the adversary can still keep the two transcripts identical: erase or assign each differing answer to one candidate's unused budget. This makes the mixed search small without changing its result. The fixed costs use the same subset enumeration above with target distance 2e+s+1.
+```js
+function freshFault(n,e,s,limit) {
+ const N=1<<n, memo=new Map();
+ const p=x=>x?1^p(x&(x-1)):0,A=Array.from({length:N},(_,m)=>Array.from({length:N},(_,x)=>p(m&x)));
+ const active=Array.from({length:N},(_,x)=>A.reduce((u,a,m)=>u|(a[x]?1<<m:0),0));
+ const bits=x=>{let n=0;while(x){x&=x-1;n++;}return n;};
+ function win(C,used,d,r){
+  if(C[0]>e||C.slice(1).every(x=>x>e))return true;
+  if(!d||C.some((v,x)=>x&&v<=e&&Math.min(d,bits(active[x]&~used))<=2*e-C[0]-v+r))return false;
+  const key=[used,d,r,...C].join(); if(memo.has(key))return memo.get(key);
+  for(let m=1;m<N;m++)if(!(used&(1<<m))){
+   const B=used|(1<<m), next=b=>C.map((v,x)=>Math.min(e+1,v+Number(A[m][x]!==b)));
+   if((!r||win(C,B,d-1,r-1))&&win(next(0),B,d-1,r)&&win(next(1),B,d-1,r)){memo.set(key,true);return true;}
+  }
+  memo.set(key,false);return false;
+ }
+ return [win(Array(N).fill(0),0,limit,s),memo.size];
+}
+for(const [e,s,t] of [[1,1,8],[2,1,11],[2,2,12],[3,1,14]]){
+  if(!freshFault(4,e,s,t)[0]) throw Error("failed upper bound "+[e,s,t]);
+}
+if(freshFault(4,3,2,15)[0])throw Error("full-menu obstruction");
+```
