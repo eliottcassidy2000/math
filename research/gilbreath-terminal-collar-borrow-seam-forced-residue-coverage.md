@@ -6,6 +6,8 @@ Use the same notation: d is the first failure depth, h its height, ε=h mod 2, s
 
 **Every marked residue u=0,…,min(w,r+1)−1 must contain an effective 1.** This forces at least min(w,r+1)−ε·[r<w] actual odd cells and identifies their residue slots. In particular, if e>s mod P then r≥w, and **every one of the first w residues requires an actual odd cell**, with no endpoint exception. At P=2048 and e=32, whenever s mod 2048 is 0,…,31, all 2016 named residue slots are occupied by odd row-32 cells. The older phase-blind count there was 1008, with no named slots. When s≡2047 instead, at least 2015 slots are still forced.
 
+With the [parallel 4,096-phase sliding rank certificate](https://github.com/eliottcassidy2000/math/blob/f88fb18faac5f9f026892129ed70f0a6b542eacd/research/gilbreath-collar-4096-newest-pivot-sliding-alignment.md) the same conclusion applies at d≥17,043,456. Row 32 then has all **4,064** named residues occupied by actual odd cells whenever s mod 4096 is below 32, and at least 4,063 occupied slots when s≡4095. The sliding certificate proves the consecutive window rank needed here, even though it does not assert full rank of the entire overlap matrix.
+
 Against any P-periodic template, form the effective disagreement bits (including the same endpoint toggle). Then **at most one of those early residue slots can have no effective disagreement**. In particular a small exceptional set cannot all be concentrated in some convenient unrelated residues of the terminal word.
 
 ## The borrow seam occupies a single residue, and all mixing lands to its right
