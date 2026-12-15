@@ -27,7 +27,7 @@ For folds 30,42,70,105 the first widths for a rank-n pair with the same determin
 | 4–5 | 31 | 72 | 142 | 211 |
 | 6–7 | 31 | 72 | 128 | 211 |
 
-For one fold modulo 30, no collision at width 30 can fix the exponent sum, and (1−x)(1−x^30) realizes width 31 at rank two. The analogous full-period construction yields 211 for j=3,4 where the merged CRT array must vanish below rank eight or four respectively; at width 210 the only two sites identified on the full CRT period are 0 and 210, so a nonzero collision there cannot fix the first moment at those low ranks.
+For one fold modulo 30, no collision at width 30 can fix the exponent sum, and (1−x)(1−x^30) realizes width 31 at rank two. The analogous full-period construction yields 211 for j=3,4 where the merged CRT array must vanish below rank four or eight respectively; at width 210 the only two sites identified on the full CRT period are 0 and 210, so a nonzero collision there cannot fix the first moment at those low ranks.
 
 For two agreeing folds, the five pairs other than (30,42) each have polynomial minimum width at least 90 by the degree of the least common multiple, so they cannot beat 72. For (30,42), every occupied retained-residue slice is a trade on axes 5 and 7 at one sixth of the width. Below width 72 it must have reduced width at most 11. At width 11 it is a multiple of (x^5−1)(x^7−1)/(x−1), with rank five per unit and simple root at 1. At total rank <=7 only one such slice can appear, so the nonzero first moment cannot cancel. The equal-sum rank-two box at reduced width 12 gives width 72: use the sides {0,12} and {5,7} before scaling all labels by six.
 
