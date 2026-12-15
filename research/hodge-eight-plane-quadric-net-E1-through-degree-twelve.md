@@ -23,11 +23,11 @@ For precision 5^j, replace any occurrence z_i^5 by −(G_i−z_i^5). This gains 
 
 The degree-twelve block is already undecided if one stops modulo 125: three directions survive into the fourth digit. A plain rank check mod five sees only three of the 28 columns, and only two of the 36 degree-fourteen columns.
 
-An E1-only injection cannot extend to degree sixteen: the parity-odd degree-22 Jacobian component is dual to the parity-odd degree-2 component by the degree-24 even socle. That component has dimension nine, spanned by X_iY_j. There are 45 degree-eight monomials in the three quadrics, so at least 36 independent degree-sixteen denominator candidates satisfy E1. The calculation proves no E2 claim about them. This identifies degree sixteen as the first candidate degree in this family, not a certificate.
+An E1-only injection cannot extend to degree sixteen: the parity-odd degree-22 Jacobian component is dual to the parity-odd degree-2 component by the degree-24 even socle. That component has dimension nine, spanned by X_iY_j. There are 45 degree-eight monomials in the three quadrics, and the exact computation already attains rank nine modulo 25 (one unit pivot and eight valuation-one pivots). Thus exactly 36 independent degree-sixteen denominator candidates satisfy E1. The calculation proves no E2 claim about them. This identifies degree sixteen as the first candidate degree in this family, not a certificate.
 
 ## Standalone replay (Node.js)
 
-Pass the exact pinned instance.rec as the first command-line argument. The six exponents are packed in base 32; all monomials in this replay have degree ≤20, so no coordinate can carry into the next packed slot. Coefficients and products are exact small integers.
+Pass the exact pinned instance.rec as the first command-line argument. The six exponents are packed in base 32; all monomials in this replay have degree ≤22, so no coordinate can carry into the next packed slot. Coefficients and products are exact small integers.
 
 ```js
 const src = require('fs').readFileSync(process.argv[2], 'utf8');
@@ -48,11 +48,11 @@ function unusedRank(arr){const bank=new Map();let r=0;for(let a of arr){let m=ne
 let Q=B.slice(0,3).map((b,i)=>new Map([[2*b,1],[2*B[i+3],1]])),A=3*(B[0]+B[3]);let pow=Q.map(a=>{let out=[new Map([[0,1]])];for(let i=1;i<=8;i++)out.push(mp(out[i-1],a));return out});
 
 const out=[];const piv=(arr)=>{let p=P, rr=[];for(;p>1;p/=5){let r=0;for(;;){let j=arr.findIndex(c=>[...c.values()].some(x=>x%5));if(j<0)break;let [v]=arr.splice(j,1);let [key,coef]=[...v].find(([k,x])=>x%5);const y=inv(coef,p);for(let [k,x] of v)v.set(k,md(x*y,p));for(let c of arr){let f=c.get(key)||0;if(f)for(let [k,x] of v)add(c,k,-f*x,p);}r++;}rr.push(r);for(let c of arr)for(let [k,v] of c)c.set(k,v/5);}return rr};
-for(let r=0;r<=7;r++){let arr=[];for(let i=0;i<=r;i++)for(let j=0;j<=r-i;j++){let k=r-i-j;arr.push(red(mp(mp(mp(pow[0][i],pow[1][j]),pow[2][k]),new Map([[A,1]]))));}out.push([r,arr.length,piv(arr)]);}
+for(let r=0;r<=8;r++){let arr=[];for(let i=0;i<=r;i++)for(let j=0;j<=r-i;j++){let k=r-i-j;arr.push(red(mp(mp(mp(pow[0][i],pow[1][j]),pow[2][k]),new Map([[A,1]]))));}out.push([r,arr.length,piv(arr)]);}
 return out;
 })(src);
 console.log(JSON.stringify(got));
-const want=[[0,1,[1,0,0,0]],[1,3,[2,1,0,0]],[2,6,[3,3,0,0]],[3,10,[4,6,0,0]],[4,15,[5,9,1,0]],[5,21,[4,12,5,0]],[6,28,[3,13,9,3]],[7,36,[2,12,13,9]]];
+const want=[[0,1,[1,0,0,0]],[1,3,[2,1,0,0]],[2,6,[3,3,0,0]],[3,10,[4,6,0,0]],[4,15,[5,9,1,0]],[5,21,[4,12,5,0]],[6,28,[3,13,9,3]],[7,36,[2,12,13,9]],[8,45,[1,8,0,0]]];
 if (JSON.stringify(got)!==JSON.stringify(want)) throw Error('valuation-layer mismatch');
 ```
 
