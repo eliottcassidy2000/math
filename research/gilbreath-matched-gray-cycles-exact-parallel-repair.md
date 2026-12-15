@@ -1,0 +1,25 @@
+# Exact parallel repair after the matched Gray-cycle first batch
+
+Keep the [matched aligned Gray-cycle panel](https://github.com/eliottcassidy2000/math/blob/6dae5f7d41d0ec7bcc442372cb1dad243c16756d/research/gilbreath-aligned-cube-adaptive-one-lie-tight.md) fixed. For N=2^m sites, m≥3, the first batch reads both matched layer cycles (N comparisons). The second batch can depend on every first answer but has no feedback within it. In aligned cube cells the exact worst-case total is **N+N/4+1 for N≥16**, and **12 at N=8**. Repeated reads do not improve this; the attaining batches have no rereads. This is a price for the specified first batch, not a lower bound for arbitrary two-batch algorithms.
+
+Let L=N/2 and H=L/2, and label each layer by positions 0,…,L−1 in its common reflected Gray order. A failing parity audit in one layer means the single lie has been spent. Its unknown edge t runs over all L cyclic edge positions. Relative to the integrated report path, the corrected bad-layer bit at index i is shifted by [t<i], and there is also one unknown relative flip γ to the clean layer. Thus a matching read at i, with the reported reconstructions subtracted, is γ+[t<i] mod2. A chord in the failing layer at positions i<j is the γ-free test [i≤t<j].
+
+## Lower bound: every vertex is a compulsory cut
+
+Fix a failing transcript. All 2L pairs (t,γ) are possible (correct the indicated cycle edge and then integrate). For two adjacent fault-edge positions on the cycle, choose the relative flips to make the two resulting tapes differ at only their shared cycle vertex in the faulty layer. Thus each of the L bad-layer vertices must be incident to some selected final comparison, even across the wrap. Also at least one cross-layer comparison is needed to learn the unknown γ. If k such cross reads and l internal reads in the faulty layer are used, then k+2l≥L and k≥1. Hence k+l≥L/2+1. Internal reads in the known-clean layer cannot help. This argument allows repeats.
+
+When L=4, every within-layer edge is already on the perimeter, so a reread is a singleton fault-location test. With only three repair reads: one matching query leaves two untested fault positions after two singleton tests, and an unknown flip can make their matching answers agree. Two matching queries partition the four cyclic edges into two arcs; if these are 2+2 the single remaining probe cannot split both arcs, and if 1+3 one bit cannot split the long arc. Three matching queries leave a vertex uncovered. Four matching queries work. If both cycles pass in the initial batch, choose three distinct matching reads and take majority, since the relative layer sign is the only unknown and a lie could still occur.
+
+## An optimal aligned batch when L≥8
+
+In the failing layer use the top-bit chords i↔L−1−i for i=1,…,H−2. These are cube edges in reflected Gray order, and not cycle edges. Add the chord H↔L−1 (the Gray words differ in their next-highest bit; at L≥8 it is not a cycle edge). Finally use cross-layer matching reads at 0 and H−1. The read at zero gives γ; the second partitions t into [0,H−2] and [H−1,L−1].
+
+On the first interval the H−2 top-bit chords have distinct consecutive thresholds, so their signatures are distinct. On the second interval the same chords each switch *once*, at successive endpoints H+1,…,L−2. The added chord switches at H and L−1. Hence every adjacent pair is distinguished. More importantly, a nonempty contiguous block of switches cannot cancel unless it consists only of both switches of the added chord, which is impossible because at least one top-bit switch lies strictly between them. Thus all signatures in the second interval are distinct. There are H−2+1+2=H+1 repair reads, meeting the lower bound. All edges are actual aligned dyadic cells, and no named edge is reused.
+
+The archive links were [balanced diametric two-batch arcs](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/balanced-diametric-arcs-two-batch-erasures.md) for the boundary count, [the two-bank rook fiber](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/gilbreath-marked-prime-comparisons/independent-residue-banks-rook-fiber.md) for keeping the independent relative sign, and [centered square marks](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/local-mean-marks-global-centered-square-defect.md) for subtracting the known reconstructed coordinates before decoding. This is parity recovery with one wrong report, not a claim about a mismatch in the actual prime tower.
+
+```js
+function audit(L){const H=L/2,g=i=>i^(i>>1),c=[];for(let i=1;i<=H-2;i++)c.push([i,L-1-i]);c.push([H,L-1]);for(const [i,j] of c){const d=g(i)^g(j);if(!d||(d&(d-1))||j===i+1||(i===0&&j===L-1))throw Error([L,i,j]);}
+ const S=new Set;for(let t=0;t<L;t++)for(let b=0;b<2;b++){const word=[b,b^+(t<H-1),...c.map(([i,j])=>+(i<=t&&t<j))].join("");S.add(word);}if(S.size!==2*L)throw Error([L,S.size]);return [L,2+c.length,S.size];}
+console.log([8,16,32,64,128,256,512].map(audit));
+```
