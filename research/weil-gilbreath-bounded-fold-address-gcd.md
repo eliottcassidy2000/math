@@ -1,0 +1,25 @@
+# Bounded Gilbreath basin registers synchronize exactly to their gcd
+
+The [bounded hole-register law](https://github.com/eliottcassidy2000/math/blob/1f2d825a1b034113f7f0054d0f79344796e3f056/research/gilbreath-hole-ledger-bounded-reflection-register.md) reads the old address |j−a| when running a reverse half-gap fold of center a and the ceiling is already at least A. Let the allowed centers form a nonempty set S of positive integers with max S=A. Zero centers can be included as identities. All addresses below are integers in [0,A].
+
+**Result.** Among words over the allowed centers, the minimum number of distinct addresses retained by the composed read is exactly g+1, where g=gcd(S). A word attaining this maps the entire address interval onto [0,g]. Its exact action at that point is the triangular representative of the original address translated by the sum of the centers, modulo 2g. Thus the remaining g+1 address classes cannot be merged, no matter how many folds are used.
+
+## Constructing the word
+
+The image of an integer interval under f_a(x)=|x−a| is another integer interval. Repeating the smallest center s sends [0,A] onto [0,s]: whenever the current interval is [0,B] with B≥s, the new maximum is max(s,B−s). The center s remains available as a genuine operation within [0,s].
+
+For any other center a=qs+r (q≥1, 0≤r<s), simulate f_r **exactly** on [0,s] by first using f_a and then q consecutive f_s. For x in [0,s], f_a gives a−x. The first q−1 copies subtract s, leaving s+r−x, and the last gives |r−x|. Earlier intermediate intervals are valid and the final one is inside [0,s]. The same proof applies when s and a are themselves previously compiled words on the current common domain. We can therefore reduce every available center modulo s, retaining s as well, choose the smallest positive remainder when there is one, and repeat it until the address interval is reduced to that new smallest center. The gcd is preserved at every division and the positive minimum strictly decreases. When all remainders are zero, the remaining interval is [0,g]. This builds a word in the original centers, not just replacement maps on individual points. A particular forward fold ledger uses the reversed word if its read composition is written in the opposite order.
+
+## Optimality and the exact address retained
+
+Let T_g be distance to the nearest multiple of 2g, taking values in [0,g]. Because a is a multiple of g, T_g(|x−a|)=T_g(x+a) and shifting T_g by a is either identity on its values or reflection g−T_g. For a composed word of sum W the folded representative of its output is T_g(x+W), by induction (equivalently ± congruences commute with a translation by a multiple of g). As x ranges over 0,…,g these values are distinct. Every word therefore has at least g+1 distinct outputs, even if it has not entered [0,g]. At the constructed minimum its actual output equals its folded representative. No parity or gap hypothesis on genuine primes has been used.
+
+If the minimum word is repeated, the read on the surviving interval is the identity when W/g is even and reflection when W/g is odd. This gives the corresponding within-word or doubled emission period once the minimum word has been used. A particular data string can of course have a smaller realized period.
+
+## Sharp example and finite checks
+
+The adjacent pair S={A−1,A}, A≥2, needs exactly 2A−3 letters to reach width 1. Write s=A−1. A leading f_A does not change the initial interval. After the first f_s all intervals are subsets of [0,A−1] whenever f_s has just been applied; consecutive f_s in such a domain form an involution, and consecutive f_A always cancel. Thus a shortest word is alternating starting with f_s. When the current interval is [0,k], 2≤k≤A−1, the next pair f_A then f_s maps it onto [0,k−1]. A lone intervening reflection cannot shrink it. Starting with k=A−1 proves the count, including A=2.
+
+A breadth-first check of interval images agreed with the gcd minimum for all 4,095 nonempty positive alphabets with largest center at most 12. The exact adjacent-pair length also agreed through A=50. To replay, enqueue [0,A]; for each unseen state [l,u] and center a, its next right endpoint is max(|l−a|,|u−a|), and its left endpoint is 0 if l≤a≤u and otherwise min(|l−a|,|u−a|).
+
+The [mod-4 protection certificate](https://github.com/eliottcassidy2000/math/blob/e95c080a37daa46c8342f6b1033c6e5dbc76d0d3/research/weil-gilbreath-basin-parity-specific-hole-ceilings.md) retains one concrete class of gap; the [marked-transport atlas](https://github.com/eliottcassidy2000/abstract-structures/tree/main/marked-transport) keeps the named address, here the triangular residue modulo 2g; the [actual prime census](https://github.com/eliottcassidy2000/math/blob/9d4a548cfbf10a818a4cdb055a0606a78aa871db/research/gilbreath-actual-right-edge-basin-and-parity-bound.md) is a different carrier. We have not shown that actual prime right edges contain the required folding word at useful scales, or that their marked gap is accepted. This is a controllable register result, not an actual-prime run estimate.
