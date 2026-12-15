@@ -67,3 +67,14 @@ L_(2^k) = (2^k)! 2^(2^k−1−2k).
 The recurrence chooses the two blocks, the two trees, and one endpoint in each block for the joining edge; the factor 1/2 forgets order. For n=8 this gives 80,640 labeled trees. Independently enumerating all 8^6 Prüfer codes, decoding by removing the least labeled leaf at each step, and testing the recursive bisection criterion gives 80,640 as well.
 
 In the [sharp odd strategy](https://github.com/eliottcassidy2000/math/blob/b3f56c1af925e15a0bdde5922e962b99b95481ce/research/bott-complete-mixing-graph-adaptive-one-error-exact-odd.md), at n=11 the detected-cut branch on the 3+8 split has a five-read allowance after the nonforest edges have been read. The triple always costs two; the eight-vertex bank must cost exactly three. Thus **precisely those 80,640 eight-vertex trees** work with this schedule, even allowing point rereads. This counts alternative omission banks for that branch, not all globally optimal decision trees. It gives a literal labeled recursive gluing hierarchy: the joins are forced by the tree, but their endpoint choices are independent during construction.
+
+
+## The last parallel batch has a different exact price
+
+The [two-audit Gilbreath comparison](https://github.com/eliottcassidy2000/math/blob/9c3b8179a5b0f367c47a7d0b0f6cdef9ea78ff3a/research/gilbreath-dyadic-two-audit-parallel-batch-exact.md) asks a useful resource question here: after the nonzero syndrome, what if the last set of reads must be chosen before any of its answers arrives? For complete-host components of sizes a,b, the exact final batch costs **a+b−2**. If both sizes exceed one, the only optimal batch is all omitted edges in the two trees, even when rereads are allowed.
+
+Indeed, let i,j be the number of tree edges chosen in the two components. Cutting them gives i+1 and j+1 groups with distinct endpoint signatures. Those signatures partition the ab candidates into (i+1)(j+1) nonempty rectangles. Each reread can distinguish only its one named candidate, so each rectangle of size u needs at least u−1 rereads. Hence the cost is at least
+```
+i+j+ab−(i+1)(j+1).
+```
+Increasing either cut count never increases this bound. At i=a−1,j=b−1 it gives a+b−2, attained by reading all the tree edges. For i=a−1−v, j=b−1−w, the excess is v(b−1)+(a−v−1)w, strictly positive when a,b>1 and v+w>0. The contrast with the Gilbreath interval budget is precise: here a new tree edge adds only one component in one factor; rereads split off single pairs. At the odd cutoff the fixed 3+8 branch needs nine parallel reads against five adaptive ones. This is conditional on the same first panel and the nonzero syndrome, not a lower bound for other first panels.
