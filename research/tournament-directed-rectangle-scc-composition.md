@@ -1,0 +1,25 @@
+# Directed tournament rectangle width composes along strongly connected components
+
+The [oriented ternary word model](https://github.com/eliottcassidy2000/math/blob/8a07927467321450a0e3a9f541a8fef8837730e3/research/oca-oriented-ternary-words-and-tournament-order.md) covers arcs by rectangles L×R contained in the tournament direction. This width is the [Boolean rank of the tournament adjacency matrix](https://www.sciencedirect.com/science/article/pii/S0024379511007397), not its real matrix rank. The [small-tournament rectangle computation](https://github.com/eliottcassidy2000/math/blob/4358d13170ba9de4d6db120d9b275b5ace30d674/research/heraclitus_oca_directed_rectangle_tournament_width_20261215.md) finds transitive and cyclic cases. There is an exact rule for assembling them without paying for all cross arcs again.
+
+## Composition law
+
+Let C₁,…,C_s be the strongly connected components of a finite tournament, in their forced order. All cross arcs point from the earlier component to the later one. Write b(T) for the minimum number of directed rectangles. Then
+```
+b(T) = sum over nontrivial C_i of b(C_i)
+     + number of consecutive pairs (C_i,C_(i+1)) that are both singletons.
+```
+The same equality holds for the minimum total weight of a fractional directed rectangle cover, with every arc required to have coverage at least one. Thus the integral-versus-fractional gap, as a difference in costs, is the sum of the gaps in the nontrivial components.
+
+**Lower bound.** A single rectangle cannot cover internal arcs in two different components: the later source and earlier target would force a backward cross arc. Restrict rectangles that do cover internal arcs to each corresponding component, paying at least its cover number. On the other hand, a rectangle covering the edge between consecutive singleton components cannot cover an internal arc anywhere. If that internal arc is earlier, the singleton source cannot point back to its target; if it is later, the later internal source cannot point back to the singleton target. Also no rectangle covers two different consecutive-singleton edges: their later source and earlier target give a backward arc, or a loop when they touch. These distinct classes of rectangles force the additional unit cost for each such edge. The same charges are valid term by term for fractional weights.
+
+**Upper bound.** In a cover of one nontrivial component, enlarge each rectangle by adding every earlier vertex to its source side and every later vertex to its target side. This introduces only forward arcs. Each vertex in a nontrivial component has an outgoing and an incoming internal edge, so its internal source and internal target memberships each have total cover weight at least one. The enlarged boxes thus cover every cross arc with an endpoint in such a component, and every cross arc spanning any such component (it has total rectangle weight at least one). The remaining arcs are inside runs of consecutive singleton components. On each singleton boundary add the corresponding prefix-to-suffix rectangle with weight one. Every remaining arc crosses at least one such boundary, completing the cover.
+
+## Two examples and a more local form
+
+* One source, a directed triangle, and one sink have width 3. The three triangle rectangles extend to cover every cross arc. With two consecutive sources instead of one, the width is 4: the extra edge between those two sources cannot be paid by the triangle rectangles.
+* A transitive ordered list of r carousel components of the same odd size h≥3 has width rh, using the [cyclic component width](https://github.com/eliottcassidy2000/math/blob/4358d13170ba9de4d6db120d9b275b5ace30d674/research/heraclitus_oca_directed_rectangle_tournament_width_20261215.md). Inserting a singleton between any two components costs nothing; inserting a run of t≥1 singletons there costs t−1. At the opposite extreme a transitive tournament has only singleton components and costs n−1.
+
+Equivalently for the two-block ordered join A→B, the cost is b(A)+b(B), plus one exactly when A has a sink and B a source. The sink-to-source edge cannot be covered by an internal rectangle of either side. If that edge does not exist, every cross arc has a usable internal source membership in A or internal target membership in B. This binary rule also holds fractionally and is independent of how the internal optimum is chosen.
+
+This is a block-deletion invariant of the [rooted-size-change atlas](https://github.com/eliottcassidy2000/abstract-structures/tree/main/concepts/rooted-size-change): keep track of singleton seams rather than only the number of components. It exploits oriented boxes and does not give the same operation for unsigned covers. It proves neither a forcing result nor that general Witt factor charts have a tournament condensation. If each chart chooses its own switch, [higher-arity consistency](https://github.com/eliottcassidy2000/math/blob/294850ae8544d98eee45aa1c5c15517b1bab21ce/research/ramanujan_oca_tournament_switch_gluing_unbounded_arity.md) is still a separate issue.
