@@ -3,7 +3,7 @@
 The [odd-field tangent triangle](https://github.com/eliottcassidy2000/math/blob/6da94e930f9d25d0c740b307336863e25875bfbe/research/project11-odd-rank-three-two-beyond-rs-fixed-tangent-triangle.md) gives the fixed side at distance q+1. The adaptive side is now exact as well, including the two-lie split that the [line finisher](https://github.com/eliottcassidy2000/math/blob/4d65d40969b23543c7a28efbc3153c7a1a699e91/research/project11-odd-field-beyond-rs-one-adaptive-finisher.md) did not cover.
 
 - At target distance **q+1**, for every prime power q≥3 and every split 2e+s=q, the exact fixed/adaptive prices are **q+4 / q+3 completed labels**.
-- At target distance **q+2**, the exact fixed price is **q+5** for every q≥3. The adaptive price is **q+4 for every split** when q is odd and q≥7, or even and q≥8. At q=3,4,5 this note does not close all the third-boundary adaptive splits.
+- At target distance **q+2**, the exact fixed price is **q+5** for every q≥3. The adaptive price is **q+4 for every split** when q is odd and q≥7, or even and q≥8. The three small-field exceptions are exactly (q,e,s)=(3,2,0),(4,2,1),(5,3,0): each needs q+5 adaptive labels as well. All other splits at q=3,4,5 attain q+4.
 
 Prices in physical reads multiply by r+1 at the shortest phase allowance. The lower bound on adaptive reads is the [label-completion Singleton bound](https://github.com/eliottcassidy2000/math/blob/5870c6196da796b3dc33cd073b923999ff4944c5/research/project11-minimal-phase-mixed-faults-mds-regime.md); for fixed reads, one below either claimed optimum would be an arc of size q+3, impossible by counting the q+1 lines through any member of an arc. These are finite chart results.
 
@@ -45,3 +45,36 @@ Begin again with the conic (Δ=q−1), now allowing three extra probes. For e=0 
 Begin with the hyperoval (Δ=q) and use the line rule for t≥2. For e=0 or 1 use the general bounds. The only remaining case is e=2,t=1, which is tight with four observed zeros. There are (q−2)(q−4) usable points by the hyperoval quadrangle count, more than the two needed.
 
 Archive parallels: [the arithmetic quadrangles](https://github.com/eliottcassidy2000/math/commit/aee156580e5715eb8718b6d4d09bec4ccd1fbc16) use the incidence of opposite-side crossings as a marked read; [the projective blocking comparison](https://github.com/eliottcassidy2000/math/blob/98ab3fd4d0bcf94f471ffe173adbee51521a9a4d/research/project11-polynomial-calibration-anti-griesmer-first-beyond-q.md) distinguishes hiding one omission from hiding an entire support; [fresh pencil rails](https://github.com/eliottcassidy2000/math/blob/484070f37c046728a9558c372d8e03583199016e/research/project11-pinned-27-links-194-fresh-zero-test.md) similarly avoid the predictable fixed labels at the final read. The new geometry concerns a small candidate list, not a reconstruction of the source arithmetic lift.
+
+## The remaining small fields at the third boundary
+
+The erasure-only and one-lie splits are already covered for q=3,4,5. For q=5,e=2,s=2 the odd-field three-finisher proof also works: every tight case with four zero marks has (q−3)²=4 fresh choices. In the loose case t=1,s'=s, use the **secant** through the one nonzero observed conic point P and one of the three zero conic points Z, rather than the tangent at P. Of the three forbidden secants of the zero triangle, two meet the chosen line at Z (already old); the third excludes at most one further point. The chosen line has four fresh points before that exclusion, leaving the required three. P is nonzero on every loose candidate, so the same at-most-one-zero argument applies. Hence q=5,e=2,s=2 attains nine.
+
+The three remaining cases fail at q+4. The following exact completed-label minimax recurrence proves failure. A mask for budget j represents all inputs consistent with exactly j wrong replies, while erasures are tracked separately. A search state is terminal iff it contains only one verdict. A genuine and departing candidate with t₀,t₁ remaining lies can share any next t₀+t₁ non-erased replies by assigning each discrepancy to one of them; erase first if needed. This is the only early impossibility prune. Each scalar form is treated as a projective physical label and used at most once. A false return from the search is an exact lower bound (not a time cutoff). The raw phase lower bound follows because a label can be simulated with r initial matching answers, then the entire scalar error on its completing phase. The fixed q+5 constructions above give the matching upper bounds.
+
+```js
+function feasible(q,e,s,depth){
+ const P=[],V=[],prod=q===4?(a,b)=>{let z=0;for(;b;b>>=1){if(b&1)z^=a;a<<=1;if(a&4)a^=7;}return z;}:(a,b)=>a*b%q;
+ const plus=q===4?(a,b)=>a^b:(a,b)=>(a+b)%q;
+ for(let j=0;j<q**3;j++){let w=[],u=j;for(let i=0;i<3;i++){w.push(u%q);u=Math.floor(u/q);}V.push(w);if(w.find(Boolean)===1)P.push(w);}
+ const F=(1n<<BigInt(V.length))-1n,N=F^1n,full=(1n<<BigInt(P.length))-1n;
+ const Q=P.map(a=>{const l=Array(q).fill(0n);V.forEach((x,j)=>{l[a.reduce((z,b,i)=>plus(z,prod(b,x[i])),0)]|=1n<<BigInt(j);});return l;});
+ const memo=new Map;
+ const pc=x=>{let r=0;for(;x;x&=x-1n)r++;return r;};
+ function win(U,z,mask,k){
+  const v=U.findIndex(x=>x&1n),w=U.findIndex(x=>x&N);
+  if(v<0||w<0)return true;
+  if(Math.min(k,pc(mask))<=z+2*e-v-w)return false;
+  const key=[...U,z,mask,k].join();if(memo.has(key))return memo.get(key);
+  for(let j=0;j<P.length;j++)if((mask>>BigInt(j))&1n){
+   const R=mask^(1n<<BigInt(j));
+   if(z&&!win(U,z-1,R,k-1))continue;
+   if(Q[j].every(b=>win(U.map((x,i)=>(x&b)|(i?(U[i-1]&(F^b)):0n)),z,R,k-1))){memo.set(key,true);return true;}
+  }
+  memo.set(key,false);return false;
+ }
+ const U=Array(e+1).fill(0n);U[0]=F;
+ return win(U,s,full,depth);
+}
+for(const [q,e,s] of [[3,2,0],[4,2,1],[5,3,0]])if(feasible(q,e,s,q+4))throw Error([q,e,s]);
+```
