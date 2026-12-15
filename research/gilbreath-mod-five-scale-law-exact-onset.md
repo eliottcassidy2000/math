@@ -15,6 +15,56 @@ The exceptional scales are:
 1, 5, 7, 9, 11, 13, 14, 18, 19, 21, 25, 33, 45, 55, 65, 77, 91, 99, 112, 117, 121, 143, 154, 182, 198, 209, 231, 234, 247, 273, 275, 325, 429, 495, 585, 715, 847, 1001, 1232, 1287, 1456, 1573, 2002, 2574, 2717, 3003, 3575, 6435, 11011, 16016
 ```
 
+## Sharp margin after stabilization
+
+Among **different signed words** (not larger translations of the same word), the span loss is at least **30030** at every scale s≥16017. Equality occurs only at s=18018, where the leading word 155 has m=6006 and the runner-up word 171 has m=3003. The slope difference in half-span is 3: the exact loss is 2(3·18018 + 13(3003−6006))=30030.
+
+To prove this uniformly, for each residue use its first scale s≥16017. On that ray every competing half-span gap is strictly increasing because its shape sum is larger. Thus only 15015 starting scales can contain the global minimum; there is no loss in discarding later scales. A candidate with half-span gap bound g can be ignored when s(T_u−T_w)>13(m_w−1)+g. The loop improves the incumbent as it proceeds, retaining equality cases. It performs 292 actual comparisons after the pruning and inadmissibility tests in this traversal order.
+
+```js
+// Standalone replay; definitions match the full exception census.
+const ps=[3,5,7,11,13],L=15015,inc=[0,1,2,3,4,5,5,4,3,2,1,0];
+const ws=[];
+for(let w=0;w<1024;w++){
+ let z=[0],j=0;for(const d of inc)z.push(z.at(-1)+(d?((w>>j++&1)?d:-d):0));const min=Math.min(...z);
+ z=z.map(t=>t-min);const T=z.reduce((a,b)=>a+b,0);
+ let wheel=ps.map(p=>{let mask=0;for(let m=0;m<p;m++){let t=0,b=1;for(const v of z){t=(t+2*(m+v))%p;b|=1<<t;}if(b!==(1<<p)-1)mask|=1<<m;}return mask;});
+ ws.push({w,T,wheel});
+}
+function masks(w,s){return ps.map((p,i)=>{const u=s%p;if(!u)return 1;let m=0;for(let r=0;r<p;r++)if(w.wheel[i]>>r&1)m|=1<<(u*r%p);return m;});}
+const mCache=new Map;
+function least(M){if(M.includes(0))return L+1;const k=M.join();if(mCache.has(k))return mCache.get(k);
+ let cand=[0],step=1;
+ for(let i=0;i<ps.length;i++){let p=ps[i],b=[];
+  for(const t of cand)for(let j=0;j<p;j++){let x=t+j*step;if(M[i]>>(x%p)&1)b.push(x);}
+  step*=p;cand=b;
+ }
+ let ans=L;for(const t of cand)if(t&&t<ans)ans=t;
+ mCache.set(k,ans);return ans;
+}
+
+function runner(){
+const since=16017;
+let best=Infinity, pair=[], probes=0;
+for(let r=0;r<L;r++){
+  const s=since+((r-since)%L+L)%L,w=ws[r%3===0?155:87],m=least(masks(w,r));
+  for(const u of ws){
+    if(u.T<=w.T||s*(u.T-w.T)>13*(m-1)+best)continue;
+    const n=least(masks(u,s));if(n>L)continue;probes++;
+    const gap=s*(u.T-w.T)+13*(n-m);
+    if(gap<best){best=gap;pair=[];}
+    if(gap===best)pair.push([s,w.w,m,u.w,n,gap,u.T-w.T]);
+  }
+}
+return {best,pair,probes};
+}
+const margin=runner();
+if(margin.best!==15015||JSON.stringify(margin.pair)!=="[[18018,155,6006,171,3003,15015,3]]")
+ throw Error(JSON.stringify(margin));
+```
+
+Independent references: [Hardy's sharp-onset replay](https://github.com/eliottcassidy2000/math/blob/dc03ba178e9d47ec3536d30e4a8c8116e87a067c/research/gilbreath-torsion-tent-sharp-scale-law-onset.md), [Weil's divisor-floor refinement](https://github.com/eliottcassidy2000/math/blob/bea93414ca8ea9cc1c0c6221c95d71c212b7a70f/research/weil_gilbreath_mod_five_tent_exact_stabilization_and_period.md). The bound 812 above uses the weaker floor m≥1 and is not a claim that the 561-scale filter cannot be improved.
+
 ## Replay
 
 For each signed template, the complete wheel bit masks are computed directly from the fourteen offsets. For each scale residue, multiply unit masks by s at primes not dividing s, and use the singleton zero at primes dividing s. The least CRT solution scans all allowed tuples by successive combination and takes the least positive representative. The code checks the unique least-sum word at every scale where a comparator could tie; the [source certificate](https://github.com/eliottcassidy2000/math/blob/52f5588b54dda9aa81c4d32a224a393ca96c7d61/research/gilbreath-mod-five-sharp-width-eventual-all-scale-span-law.md) proves that property throughout each residue class. The returned records include full spans and minimizing words.
