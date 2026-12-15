@@ -4,7 +4,7 @@ Combine the [essential-interval fibre theorem](https://github.com/eliottcassidy2
 ```
 Σ_k ΔL_k · k^e (1−θ)^k < ∞,
 ```
-where ΔL_k is the number of fresh essential intervals from the record zero run beginning at k. For θ=1/2 the factor k^e is exact at the level of summability. With a fixed finite wall whose longest deficiency interval is length k, the exact criterion remains at least e+1 marks per essential interval not already protected.
+where ΔL_k is the number of fresh essential intervals from the record zero run beginning at k. For θ=1/2 the factor k^e is exact at the level of summability. For a fixed finite wall, the exact criterion remains at least e+1 marks per essential interval not already protected.
 
 ## Proof: the overlap charge is bounded even after erasure allowance
 
@@ -18,6 +18,6 @@ All other pairs have disjoint supports and are independent. The count X_N of occ
 
 The same argument gives the exact criterion Σq_i<∞, q_i<1 for independent *unequal* mark densities bounded below by a positive number, and for nonuniform bounded demands e_i+1, provided the interval list retained is genuinely the whole required domain after deleting implied rows. Replace θ by the site-specific predecessor probability and e by max e_i in the variance argument. In the variable model no common k^e(1−θ)^k formula is asserted. An infinite last zero run has zero robust mass at constant θ because infinitely many translates of its fixed-length test remain.
 
-There is a strict hierarchy: take θ=1/2 and a prescribed wall whose successive record runs start at sufficiently large increasing k_j, with increments comparable to 2^{k_j}/k_j^{e+2}. Insert enough ones to separate the runs. The series for e converges, whereas the series for e+2 diverges even if the k_j grow very fast. The wall can start its first tested run after e+2 so no finite short interval spoils the lower fault budget. This is a theorem for independent hidden marks in the cap-three model, not for actual prime gaps.
+There is a strict hierarchy: take θ=1/2 and a prescribed wall whose successive record runs start at sufficiently large increasing k_j, with increments comparable to 2^{k_j}/(j·k_j^{e+1}). Insert enough ones to separate the runs and ensure k_j≥j. The series for e converges by comparison with Σ1/j², whereas the series for e+1 is harmonic and diverges. The wall can start its first tested run after e+2 so no finite short interval spoils the lower fault budget. This is a theorem for independent hidden marks in the cap-three model, not for actual prime gaps.
 
 Archive comparisons used in this bundled pass: [the cap-two interval projection](https://github.com/eliottcassidy2000/math/commit/0bc6e4d51aa030fda6179bde180a0fdefaacaced) shows why an interval's full initial support must stay named; [coherent Frobenius banks](https://github.com/eliottcassidy2000/math/commit/04ee94c4c080e512f483082bc2b3c2c8181d2a9a) use named supports rather than cardinality alone; [Paley cross-block stabilizers](https://github.com/eliottcassidy2000/math/commit/eb63f6b24d11e18c4d6c6da028d6c749b0c1440d) likewise distinguish a marked contact from an aggregate.
