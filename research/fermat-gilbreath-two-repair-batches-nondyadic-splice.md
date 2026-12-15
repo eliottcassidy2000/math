@@ -26,6 +26,18 @@ For the lower bound, any k_1 first-repair intervals produce at most 2k_1 signatu
 
 This uses the fixed audit panel and optimizes only its identified, spent-lie repair. It does not remove the relative-sign read in the [different Gray-layer panel](https://github.com/eliottcassidy2000/math/blob/b948f05293f84cdc34adaae09c4a201df1200a32/research/gilbreath-gray-cycle-bounded-round-cross-read-tariff.md), nor does it establish prime-gap heights or a mismatch supply theorem.
  
+
+## Exact nondivisible costs with three and four feedback batches
+
+The [independent general two-round optimum](https://github.com/eliottcassidy2000/math/blob/0dc86595a4f6d3e378c9fa8e5e6d38067296e469/research/gilbreath-dyadic-interval-banks-nonuniform-rounds.md) uses a different interval bank with lengths 2 and 4 in the last round. Our 11-window opening instead gives 22 contiguous signature classes of sizes 23 or 24, the most even possible positive sizes.
+
+The 512-suspect construction gives three sharp cases with *more* rounds. Use ordinary equal dyadic splits in the earlier rounds and the new 23-read, two-round bank on each remaining size-512 branch:
+- m=13, r=3: split off 4 bits at cost 8, then 23, giving **31** (the binary-only upper was 32).
+- m=14, r=3: split off 5 bits at cost 16, then 23, giving **39** (was 40).
+- m=17, r=4: split off 4 bits in each of two rounds at costs 8+8, then 23, giving **39** (was 40).
+
+For the matching lower bounds use the product of max(1,2k_i) on the largest-signature branch. At these budgets one can split any nonzero round with k_i≥2 across unused rounds without decreasing the product. If there are fewer total reads than rounds, the product is trivially too small. AM–GM then gives sum k_i ≥ r·2^(m/r−1), whose ceilings are exactly 31, 39, 39. These are exact nondivisible cases for the fixed first panel, not an all-round theorem.
+
 Compact replay:
 ```js
 function test(b){
