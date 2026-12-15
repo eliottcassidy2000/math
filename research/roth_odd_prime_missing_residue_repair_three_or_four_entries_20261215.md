@@ -1,0 +1,28 @@
+# Three or four entries suffice to split a singular odd-prime moment seed
+
+[The p=43 missing-residue lift](https://github.com/eliottcassidy2000/math/blob/17341cef82abf69b7c0eb22c5bced36e21f841d5/research/ramanujan_roth_odd_prime_missing_residue_obstruction_repairs_at_43.md) repairs missing Vandermonde directions within occupied classes. Its seven-entry supply in each doubled class can be reduced: **three suffice when p≡1 mod 3; four suffice at every other odd prime**, including 3. These budgets are sharp for prescribing an arbitrary mean and quadratic read while retaining two distinct marks. They are not lower bounds on the full number of inputs, where another chart or another occupancy might work.
+
+## The local split budget
+
+For h₁,…,h_n in F_p, prescribe ℓ=Σh_i and q=Σh_i² and ask that at least two of the h_i differ.
+
+- At n=2, subtract ℓ/2 from the two values. The exact test is that (q−ℓ²/2)/2 be a **nonzero square**.
+- At n=3 and p≠3, subtract ℓ/3 from all entries. On the sum-zero plane, the form Σh_i² is represented by 2(a²+ab+b²), with h=(a,b,−a−b). This plane is isotropic precisely when p≡1 mod 3, by the existence of a nontrivial cube root of unity. An isotropic nondegenerate binary form is a scaled product of two coordinates and represents every element using a nonzero vector, including zero. An anisotropic binary form represents every nonzero element (it is a scaled quadratic-field norm), but its zero has only the zero vector, which gives no distinct marks. Thus the exact test for p≡2 mod 3 is q≠ℓ²/3.
+- At n=3,p=3, write h=(a,b,ℓ−a−b). Then q=ℓ²+2(a−b)²−2ℓ(a+b). If ℓ≠0, choose a−b≠0 and set a+b from the equation. If ℓ=0, q=2 is the only value with distinct entries: a=b forces all three equal, and a≠b gives 2.
+- At n=4, subtract ℓ/4. The sum-zero subspace has a nondegenerate ternary quadratic form: the constant direction has squared length 4, a unit. Every nondegenerate ternary quadratic form over an odd finite field is isotropic. For example diagonalize it as A x²+B y²+C z² with nonzero A,B,C; the sets {A x²} and {−C−B y²} each have (p+1)/2 elements and meet, producing an isotropic vector with z=1. A hyperbolic plane in the ternary form represents every field element by a nonzero vector, so the centered target q−ℓ²/4 has a representation retaining distinct marks. Extra elements can simply be zero before fixing the exact sum by a multiple-of-p shift.
+
+These proofs show explicitly why sizing a doubled class by the rank of its linear constraint alone can miss a needed mark. Exact enumeration over (ℓ,q) at primes 3,5,7 gives respectively 7/9, 20/25, and 49/49 reachable pairs with three distinct-mark candidates (at least two distinct); four candidates give all pairs at each prime.
+
+## Application to singular seeds
+
+Fix the occupancy of a residue seed for the first p power sums. Write inputs in class s as s+p h, and normalize changes of P_j by p for j<p, and P_p by p². Let v_s=(1,2s,…,(p−1)s^(p−2),s^(p−1)). At the first digit of the normalized request, test its membership in the span of v_s over occupied s; the required means ℓ_s are then unique. Let there be m missing classes, and choose m occupied classes to double. Assume those chosen classes each have the uniform split budget above; the other occupied classes need only one entry. More finely, one can use a two- or three-entry class when its requested quadratic read satisfies the corresponding test.
+
+Choose integer mean representatives L_s. To the next normalized precision, each class contributes
+```
+v_s Σh_i + (p/2) v'_s Σh_i²  (mod p²)
+```
+for p≥5. At p=3 add p e_p Σh_i³, where e_p is the top coordinate vector. This extra term reduces to p e_p ℓ_s mod p² and is known, so subtract it from the target first. The v_s for all occupied classes together with v'_s for the chosen m classes form an invertible confluent Vandermonde: a degree <p polynomial killed by these evaluations would have at least p roots counted with multiplicity. Thus solve the m required quadratic reads in the quotient by the occupied linear columns, then pick split-seeds of those sizes by the local tests. Adjust lifts to sum exactly L_s, and set the remaining linear corrections by adding p times an integer in one entry per class. This leaves the quadratic reads modulo p, and the distinct pair, unchanged.
+
+After this repair, move one entry per occupied class by p² times a variable in h, and in each chosen split class move a distinct pair by +p and −p times a common variable in h. The normalized moment change divided by p² has first-digit columns v_s and (h_a−h_b)v'_s, respectively. All higher terms vanish modulo p after this division, including the p=3 cubic term because differentiation of h³ contributes a further 3. The same unit Jacobian gives an exact continuation at every higher precision. In particular the p=43 packet can be seeded using three available entries per doubled class, rather than seven.
+
+The [lower-read-preserving split atlas](https://github.com/eliottcassidy2000/abstract-structures/blob/d474e72d4dca6d700c4efec197ec1cf006b93ba4/abstract-concepts/refine-an-unsplit-residue-before-lifting.md) supplies the distinction between preserving a mean and creating a new derivative direction. The [fixed-prime Hermite puncture](https://github.com/eliottcassidy2000/translations/blob/main/absolute-shtuka/heraclitus_split_budget_to_hermite_puncture_20261215.md) identifies the confluent basis after a head is missing, while the [absolute-shtuka docket](https://github.com/eliottcassidy2000/each-problem/tree/main/absolute-shtuka) keeps local reallocation separate from actual source admissibility. This result is local and does not settle which target first requires p²+1 unmarked inputs.
