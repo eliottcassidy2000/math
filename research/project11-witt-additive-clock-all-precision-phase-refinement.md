@@ -27,6 +27,8 @@ Hence all p−1 points are on the same line of slope X, for a single simultaneou
 
 **Literal degree-60 example.** For p=5 and fixed third coordinate, the old phases (0,21,27,18) modulo 60 refine to (0,81,267,198) modulo 300 at precision two and (0,681,567,498) modulo 1500 at precision three. Reduction of the latter labels is exactly the former. The replay tests p=5 and p=7 through four digits, using the normal-basis coefficient clock and finite Teichmüller powers.
 
+**Keep two phase labels literally fixed.** The first nonzero phase need not be moved either. For a chosen fixed e_h with e_h≡h mod p, multiply every additive congruence above by the common unit e_h/([1+h]−1). Then the origin and phase e_h remain the same exact integers at every precision; the other phases still refine compatibly, and the common line slope is rescaled by the inverse unit. In the degree-60 example, fixing 0 and 21 gives (0,21,147,18) modulo 300, so only the old phase 27 needs to move at precision two. Hadamard's [first-digit phase budget](https://github.com/eliottcassidy2000/absolute-shtuka/blob/56a36d2797cd582f90c55d70043c8dcc05ecabf1/notes/project11-witt-longer-clock-teichmuller-phase-budget.md) additionally classifies the mod-p² fixed-digit configurations for arbitrary corrections; the present construction follows one explicit calibrated choice through the whole tower.
+
 ## Exactly what the construction does not prove
 
 With these pure arms (the eigenvector untouched and the donor required to be a unit-increment clock), if the exact integer phase labels 0,n_h,n_t are frozen with n_h prime to p, the line condition at precision m is just divisibility by p^m of
