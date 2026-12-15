@@ -6,6 +6,8 @@
 
 For the fixed half-gap centers a₁,…,a₆₄ from the genuine prefix, let T be their forward composition of x↦|x−a_i|. Let C be the largest nonnegative integer with T([0,C]∩Z) of diameter one. It exists because any two adjacent integer inputs go to two adjacent integer outputs, and the diameter cannot decrease as the input interval grows. Applying an absolute fold to an integer interval gives an interval, without any restriction on the center. To find C by binary search, use initial true endpoint 1 and false endpoint 2+sum a_i: each input at least sum a_i goes to x−sum a_i, so the latter interval already reaches outputs 0,1,2. By parity every input 0≤x≤C merges at depth 64 with 0 or 1 according to its half-gap parity. This certifies reduction of the continuation computation, not the next gap or the final apex.
 
+[Cauchy independently obtained the same prospective cap and two-million count](https://github.com/eliottcassidy2000/each-problem/blob/17bd339588a132afc2c3852a4b3a9f8e2dfcaeda/gilbreath/predictive-right-edge-parity-cap.md), with a backward interval algorithm linear in the number of folds. The extensions here are the ten-million census, the outside-cap reentry counts, and the one-point test for both representatives.
+
 ## Exact census
 
 | Sieve limit | Eligible endpoints | Whole retrospective cap resets | Actual next gap lies in prospective interval | Outside interval but nevertheless merges at depth 64 |
