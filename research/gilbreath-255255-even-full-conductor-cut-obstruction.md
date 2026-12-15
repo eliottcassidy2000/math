@@ -52,3 +52,26 @@ if(even*4246732800n!==D*12476543n||odd*8493465600n!==D*1142488649n)throw "norm";
 if(low!==1851||mid!==1860||gain!==49906172||lo!==-30252||hi!==30252||
  A(122488)||A(W-122488))throw "cut";
 ```
+
+## Sharp support costs in the separate reflection sectors
+
+The [unrestricted sharp trade](gilbreath-wheel-blind-trade-minimum-support.md) touches 64 residues and moves 32 integer occurrences. Requiring even reflection parity leaves that optimum unchanged. Requiring odd parity doubles it: **128 residues and 64 occurrences**, and the named mark can still change by exactly one at either optimum.
+
+For any nonzero proper-margin trade in k factors, each nonempty coordinate slice is a nonzero proper-margin trade in k−1 factors and each active axis has at least two values. Induction gives 2^k support, and integer zero total gives half as many occurrences moved. A reflection eigenvector has every axis projection invariant under negation. Since every unit-coordinate negation is fixed-point free, the projection has even size. If every axis uses two values, they are antipodal, and all two-value lines enforce opposite signs; the only nonzero array is the entire antipodal box with its checkerboard, with reflection sign (−1)^k. For k=6 an odd trade therefore needs at least four active values on some axis, giving 4·2^5 by the same slice bound.
+
+For the even witness take local differences δ_1−δ_(-1) on every axis; the marked increment is −1. For the odd witness take δ_1+δ_(-1)−δ_2−δ_(-2) at modulus 5, and δ_a−δ_(-a) on 3,7,11,13,17 with respective a=(1,2,5,4,7). The marked increment is again −1. These assertions are checked by summing products of the local coefficients on u=1,…,W−1:
+```js
+const P=[3,5,7,11,13,17],W=255255, T=[1,1,2,5,4,7];
+let tally=[0,0],supp=[0,0];
+for(let u=1;u<W;u++){
+ let e=1,o=1;
+ for(let j=0;j<P.length;j++){
+  let p=P[j],v=u%p,t=T[j];
+  e*=+(v===1)-+(v===p-1);
+  o*=j===1 ? +(v===1||v===p-1)-+(v===2||v===p-2) : +(v===t)-+(v===p-t);
+ }
+ supp[0]+=!!e;supp[1]+=!!o;
+ if(u<5141||u>=132768){tally[0]+=e;tally[1]+=o;}
+}
+if(supp.join()!=="64,128"||tally.join()!=="-1,-1")throw [supp,tally];
+```
