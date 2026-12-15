@@ -1,0 +1,28 @@
+# Anchored Poisson law at a sublinear erasure budget
+
+The [fixed-erasure critical law](https://github.com/eliottcassidy2000/math/blob/b790bbdb0c2c3b3e7108bb322547ea06adfc2cb6/research/gilbreath-cap-three-hidden-markov-critical-poisson-law.md) and the [square-root single-anchor correction](https://github.com/eliottcassidy2000/math/blob/9582da0446c317d4046fe10241572bc627db1098/research/gilbreath-markov-wall-growing-erasure-square-root-correction.md) can be separated. With the same strictly positive finite hidden chain, lists of intervals of minimum length K→∞, strictly increasing starts and nondecreasing lengths, and a common integer budget e=o(K), the number of anchored intervals with at most e marks still converges in total variation to Poisson(μ) whenever its exact mean tends to μ<∞. The threshold's location needs a single-anchor count asymptotic, but Poisson approximation itself does not. This is a tape result, not an estimate for primes.
+
+## Uniform insertion and exchange
+
+Both output symbols occur in some hidden states. Positivity gives a model constant B such that the probabilities of any two observed binary words differing in one bit have ratio in [1/B,B], even conditional on any earlier observations. To see this for an internal bit, expose all other hidden states: the conditional distribution of the hidden state at the marked site is proportional to the two adjacent transition factors, so gives uniform positive mass to every state. Use the one transition and stationary initial law at endpoints, or condition on a preceding hidden state before the observation interval. The two possible emissions have uniformly positive conditional mass. Integrating out the hidden states gives the word ratio bound. It also holds with a prescribed preceding output bit.
+
+Fix an interval of k sites and condition on its preceding 1 and on total mark count N≤e; write this event A. If j sites in an already named set have been forced to be marked and i is another site, swap the mark at i with any available zero when i is marked. There are at least k−e zero choices. A resulting word with i unmarked has at most e−j preimages, and each swap has frequency ratio ≤B². Thus the chance of a mark at i under the additional conditioning is at most η=B²e/(k−e). Sequential exposure in this form bounds the chance that any particular h named sites are all marked by η^h. For the number M of marks on any d sites this gives, by expansion over subsets,
+```
+E[exp(t M) | A] ≤ (1+η(exp(t)−1))^d.
+```
+The slack S=e−N has a geometric tail on this conditional law. Before conditioning on N≤e, compare N=j−1 to N=j by flipping one zero to 1. Each lower word has k−j+1 possible flips and each higher word j possible preimages. Consequently P(N=j−1)/P(N=j)≤Bj/(k−j+1), also conditional on the preceding 1. For any fixed t>0, E[exp(tS)|A] is uniformly bounded for e=o(k), by the resulting geometric bound with ratio Be/(k−e+1). This is a finite-energy substitute for a fixed-e low-count word asymptotic.
+
+## Overlap estimate
+
+Suppose a later support starts d≥1 sites after the first and its marked predecessor lies in the earlier interval. It must have a mark on that predecessor, and its part beyond the earlier right endpoint has length at least d by nondecreasing interval lengths. If the later interval is deficient, its new tail contains at most M+S marks, where M counts the marks in the d removed sites of the earlier interval. Conditional on *any* earlier history, the expected exp(−t times the new tail's mark count) is at most γ^d for fixed t>0 and γ<1. Indeed the next output has conditional chance at least δ>0 of being a mark uniformly in past history, and stochastic iteration gives γ=1−δ(1−exp(−t)). Therefore
+```
+P(A_later | A) ≤ γ^d E[1_(marked predecessor) exp(tM+tS) | A]
+             ≤ C sqrt(η) (γ exp(O_t(η)))^d.
+```
+The last step is Cauchy–Schwarz against the predecessor indicator, then Cauchy–Schwarz on the separate moment factors for M and S. Since sup η=o(1), the sum over distinct d is o(1). For e=0 the overlapping joint probability is zero directly.
+
+## Remaining Poisson terms
+
+Use supports enlarged by their marked predecessor and the same dependency neighborhood as in the fixed-budget proof: intersecting supports or gap at most K. Every interval of length k≥K has deficiency probability at most exp(−c k), uniformly in e=o(K), by the same negative exponential moment bound and Markov's inequality. For a fixed minimum start interval of length k, at most k+K+O(1) later neighbors exist, and their lengths are ≥k. Thus the product and near-disjoint joint terms total o(1) when the mean stays bounded. For near-disjoint joint terms use the uniform one-step upper comparison of conditional and stationary hidden vectors, provided by positivity; it compares the probability of the entire future event by a constant, not merely its short-word marginal. The overlap sum was handled above. Finally, uniform geometric mixing in the strictly positive hidden chain gives the same relative O(θ^K) comparison for the distant conditional term via the hidden bridge at the two boundaries, independently of e. The three Poisson-approximation terms tend to zero.
+
+For consecutive interval starts, the chance of no deficiency is asymptotically exp(−μ), since the first unanchored deficiency would imply one at the preceding no-longer interval unless it is at the boundary, whose failure probability is exponentially small. In particular the square-root crossover alters the required list length and not the critical Poisson law. For e comparable to K, the vanishing exchange bound is gone, so this does not establish Poisson approximation in the linear-budget regime.
