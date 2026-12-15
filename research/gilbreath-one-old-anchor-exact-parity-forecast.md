@@ -1,0 +1,9 @@
+# One old anchor bit makes the Gilbreath parity relaxation exact
+
+In the [unmarked adjacent-tape decoder](https://github.com/eliottcassidy2000/math/blob/767614f8c9351b38e1e7703ef39d4b53c49e998c/research/gilbreath-adjacent-tape-exact-phase-cooling.md) the future age-s parity is allowed to solve D^(s+1)Y=DX. Exactly one constraint is missing relative to full prior cold parity: there are two cosets, D^sY=X or X+1, since the only kernel of the first difference on a finite interval consists of constant words. Retain just X at the first old cold site. This distinguishes the two cosets and now the parity decoder minimizes precisely over the space of future rows given the true old cold parity, still ignoring the restrictions on which parity carries actual integer gaps can realize.
+
+At age s the recurrence now solves D^sY=X, not D^(s+1)Y=E. In particular, at a power-of-two age s, the unmarked periodic bank doubles to 2s whereas keeping the bit restores the smaller s-stride bank with *no* parity relaxation. Zero age simply reads the recovered old X directly. The Pascal counter still streams on the smallest dyadic size covering its kernel dimension.
+
+A finite run through 40,000 with full future gap cap 64 and the same actual-prime starting-edge convention gives the marked eligible counts 3,594 (8 apices), 2,874 (16), and 1,197 (32). The last uncertified starts in the whole scanned eligibility range before checking future gaps are 4691, 10979, and 27427, respectively. No actual future carry is read. This is a baseline for the exact parity-only forecast with a cold suffix, not a proof that parity exhausts the integer information.
+
+To replay, take the JS from the linked unmarked decoder, replace k=s+1 by k=s, replace the contents of E by the actual old cold parity X (equivalently reconstruct it from its first bit and the adjacent XOR tape), and call census(40000,32,[8,16,32]). The existing default value A=1 at s=0 implements the zero-dimensional kernel.
