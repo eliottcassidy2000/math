@@ -1,0 +1,13 @@
+# At least sixteen ordinary quartic points at degree seven
+
+This improves the [ten-point cutoff](https://github.com/eliottcassidy2000/math/blob/93546410ff92f2d17de0248e48126ecf40fa0b8e/research/hodge-eight-plane-critical-ordinary-jet-defect.md) in the case where a reduced degree-seven section of a smooth sextic fourfold has only isolated ordinary nodes, ordinary triples and ordinary quartic points. It concerns the fixed marked $(3,1)$ class in the [eight-plane problem](https://github.com/hodge-computer/sextics/discussions/176), not unrestricted denominators.
+
+**Claim.** In any degree $e\ge 5$, if the only singularities are of those three types, at least $2e+2$ ordinary quartic points are needed for the resolution of the section to have $h^{2,0}>0$. In degree seven, this is sixteen. The conclusion is necessary, not sufficient.
+
+**Proof.** By the ordinary-point blowup test in the linked note, nodes and triples contribute no evaluation conditions; each quartic point puts one evaluation condition on $H^0(X,\mathcal O_X(e))$. Let $S$ be the reduced set of quartic points. Assume $\#S\le 2e+1$.
+
+No line can contain $e+2$ points of $S$. Indeed, $e+2\ge7$, so a line containing these points on a sextic must lie in the sextic. The section restricts to zero along that line since it vanishes to order at least four at each such point. Its first transverse derivative inside the fourfold is then a section of $N^*_{L/X}(e)$. The normal bundle has rank three, degree $-2$, and injects into $\mathcal O_L(1)^4$; its summands therefore have degrees between $-4$ and $1$. Each component of the derivative has degree at most $e+4$, but vanishes to order at least three at each of $e+2$ points. Hence this derivative is zero and the entire line is singular, contradicting isolated singularities.
+
+Apply [Nagel–Trok, Theorem 5.3](https://journals.sns.it/index.php/annaliscienze/article/download/674/660/892) to the points $S$ in ambient $\mathbb P^5$. Its Segre bound is the maximum, over positive-dimensional linear spaces $U$, of $\lceil(\#(S\cap U)-1)/\dim U\rceil$. The line bound makes these terms at most $e$ for $\dim U=1$; the total bound $\#S\le2e+1$ does the same for every larger $U$. Ambient evaluation in degree $e$ is thus surjective, and so is evaluation on $X$, since ambient sections restrict to $X$. The blowup test gives the result.
+
+This leaves nonordinary points and positive-dimensional singular sets untouched. At $2e+2$ simple points, the Segre test still proves surjectivity unless all points lie in a plane. Thus at the first possible size (sixteen in degree seven), only a coplanar quartic-point cluster can yield a defect.
