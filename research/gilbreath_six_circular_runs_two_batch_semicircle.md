@@ -2,7 +2,7 @@
 
 In the [circular interval-report menu](https://github.com/eliottcassidy2000/abstract-structures/blob/34ec11740affb68b230cc629a5d9a6d294a8be17/abstract-concepts/circular-run-contraction-and-boundary-budget.md), consider six alternating runs. Reports may repeat and are faulted after pooling. There are two batches. With e lies and s marked erasures, write B=2e+s+1.
 
-**A semicircle opening achieves exactly ceil(5B/3)** within the subfamily that repeats one fixed semicircle in the entire opening batch. With s=0 the unrestricted two-batch minima for e=0,1,2,3 are **2,5,9,12**, including the same value when the opening may use arbitrary circular intervals. This does not assert unrestricted equality for higher e or for s>0.
+**A semicircle opening achieves exactly ceil(5B/3)** within the subfamily that repeats one fixed semicircle in the entire opening batch. With s=0 the unrestricted two-batch minima for e=0,1,2,3 are **2,5,9,12**, including the same value when the opening may use arbitrary circular intervals. The exact unrestricted pure-erasure frontier is below; mixed-budget unrestricted equality is not asserted.
 
 ## All budgets for the semicircle opening
 
@@ -13,6 +13,16 @@ The exact finishing price on this branch is 3B'. Necessity: sum required Hamming
 If just one triple survives, one middle-singleton test repeated 2a+s−h+1 times suffices. More generally the all-clean opening always forces a branch costing at least B: its completely uncharged triple contains an opposite pair, regardless of whether the other triple survives. All finishing branches with just one survivor triple cost at most B.
 
 Both triples can survive exactly when t≤2e+s, by erasing enough opening symbols and dividing the other opening replies between the two sides. Thus the worst total is t+max(B,3(B−t)) for t≤B−1, and t+B otherwise. Minimize over integer t: take t=ceil(2B/3), and the lower bounds t+B and 3B−2t meet up to rounding. The minimum is ceil(5B/3).
+
+## Exact unrestricted pure-erasure frontier
+
+With no lies (e=0, B=s+1), the unrestricted two-batch optimum is
+
+    ceil(3B/2) + [B≡2 (mod 4)].
+
+To prove it, let t opening reports be arbitrary. The least-separated adjacent pair differs on d≤floor(t/3) reports. Erase just those d, if d≤s, and let the other replies match the two candidates. They require B−d further separating reports. Thus the total is at least B+t−floor(t/3). If floor(t/3)>s then t≥3B already costs more than the claimed budget. A second adversary erases **all** opening reports when t≤s; all six runs then survive, and the fixed finish needs 3(B−t) reports, so the total is at least 3B−2t. For t>s this latter bound is weaker than the pair bound anyway. The lower bound is the minimum over t of the maximum of these two expressions.
+
+The matching first bank distributes t reports as evenly as possible among all three diametric semicircle cuts. Its three honest bits distinguish all six runs. If all three cut types are known after the openings, finish for free. If some but not all are known, a known cut places the true run in an alternating triple. Reading that triple's middle singleton B−h times suffices, where h is the number of opening erasures. A missing cut type required at least floor(t/3) erasures, so the total is at most B+t−floor(t/3). If none is known, t opening erasures have occurred and the fixed bank costs exactly 3(B−t), as in the lower bound. This proves the matching minimization. For B=4q+r with r=0,1,2,3, one minimizing t is respectively 3q,3q+1,3q+1,3q+2. The values are 6q,6q+2,6q+4,6q+5. The pure-erasure optimum can beat the repeated *one*-semicircle opening because the identities of erased reports are known.
 
 ## Unrestricted exact initial frontier
 
