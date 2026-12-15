@@ -1,0 +1,13 @@
+# Sharp maximum-order shift for tame fields with an arbitrary successor forest
+
+The [full-projection bound](https://github.com/eliottcassidy2000/math/blob/254cf56bf6e3fddca2ff98467e43648a4320d49b/research/frobenius-transient-coupled-orders-sharp-quadratic-leading-cost.md) extends from a chain to any rooted forest of repeated ramified coordinates, with potentially several outgoing copies of one coordinate. Fix a finite field extension K/Q_p of ramification index e≤p−1 and residue degree f. Let A=Q_p×K^V. Each vertex v has one parent P(v), either another vertex or the scalar root 0, and all parent chains reach 0. Define the rational unital endomorphism by retaining a at coordinate 0 and setting the new coordinate at v to the old coordinate at P(v), with the scalar embedded in K at parent 0. Write h(v) for the longest number of forest edges from v to a descendant (h=0 at a leaf).
+
+Among full Z_p-orders admitting this marked Frobenius lift, the **unique largest order** is
+```
+O* = { (a,x_v) : a∈Z_p, x_v−a ∈ π^(1+e h(v)) O_K }.
+```
+Its index exponent in the maximal product order is f·Σ_v(1+e h(v)). This formulation uses height *toward descendants*, not depth from the scalar root. At a fork the price is the maximum over the outgoing arms, not their sum. Those copies share one valuation constraint on the same named predecessor.
+
+For the proof subtract the scalar diagonal from any admissible order and write its kernel lattice as L. The shift on L is nilpotent since the parent graph is a forest, and its reduction is Frobenius. Thus in every full coordinate projection of L every value has positive valuation (a unit cannot become zero after raising to p^k). If t_v is the minimum valuation of that full projection, evaluating Sx−x^p∈pL at v gives t_(P(v))≥min(pt_v,t_v+e) whenever the parent is not the scalar root. At e≤p−1 and t_v≥1 the minimum is t_v+e. Taking the longest descendant chain forces t_v≥1+e h(v), so every admissible order lies inside O*. Conversely, those ideals meet I_(P(v))⊂p I_v and u^p∈p I_v for each u∈I_v, since (p−1)(1+e h(v))≥e. The binomial expansion then proves the Frobenius congruence in O*, including the root coordinates. This proves equality and uniqueness without any hypothesis that a competing order splits.
+
+For a complete ternary tree of edge height H, a vertex at depth d has cost 1+e(H−d). As the vertex count grows, the mean h tends to 1/2: the proportion with h≥j tends to 3^(−j). Thus for a golden quadratic at 5 the index exponent is about twice the number of transient coordinates, in contrast to the quadratic cost of a long single chain. Branching does not identify the Frobenius shift with Collatz or construct an absolute shtuka; it gives a precise named transport cost in that finite local model.
