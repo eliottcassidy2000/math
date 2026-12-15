@@ -1,0 +1,16 @@
+# Primitive Ferrers displacement, and the first visible prime thickness
+
+[Euler’s divisor ramp](https://github.com/eliottcassidy2000/math/blob/75e47903dfa65b38c2d8d70806746628751b9377/research/sixty-minus-one-twelfth-divisor-cycle-icosahedral-dictionary.md) records total variance. The [primitive trace computation](https://github.com/eliottcassidy2000/math/blob/619490f80f1f7953cbf1e44009ae8a2855cec7d4/research/sixty-aliquot-cyclotomic-finite-part.md) records exact-order energy without naming a shift. A marked shift has an exact readout that isolates repeated primes.
+
+Let X be uniform mod m>1, R(X)=X−(m−1)/2 for X in [0,m), and let R_m^*(X) be the part in Fourier characters of exact order m. For e|m, conditional expectation onto X mod e yields R_e(X)=(X mod e)−(e−1)/2: the complementary digit is independent and centered. Consequently R_m^*=Σ_{e|m} μ(m/e)R_e. Define the squared displacement D_m(s)=E[(R_m^*(X+s)−R_m^*(X))²]. Then
+```
+D_m(s) = Σ_{e|m} μ(m/e) (s mod e)(e−(s mod e)).
+D_m(s+1)−2D_m(s)+D_m(s−1) = 2 c_m(s).
+```
+Proof: the squared displacements of orthogonal exact-order layers add, and the e-ramp's two possible signed displacements, r and r−e, occur with frequencies 1−r/e and r/e. Invert this sum. The second difference of r(e−r) is −2 + 2e·1_{e|s}; the constant cancels for m>1, leaving the Ramanujan sum c_m(s)=Σ_{e|(m,s)} e μ(m/e).
+
+Write a=m/rad(m), and q=rad(m). A divisor e with μ(m/e)≠0 must contain a. Therefore c_m(s)=0 unless a divides s, and c_m(at)=a c_q(t). In particular the first nonzero curvature at a positive shift occurs at a, and has value 2a μ(q). Before it, D_m(s)=s φ(m) for all 0≤s≤a: the initial slope is D_m(1)=φ(m), and there are no interior curvature events. The first displacement exceeding that range, at a+1, detects the signed defect, 2a μ(q). In the next strip before t reaches the least prime divisor p of q, every sampled tick at s=at has the same signed curvature. The first changed tick is s=ap, where c_q(p)=−(p−1)μ(q).
+
+Thus a detector that only knows variance and the initial gradient should not declare the input to be squarefree. The exact defect appears at a single, marked comparison depth: m/rad(m), not the order of the cycle or the largest prime by itself. Example: m=60 has D(0),D(1),D(2),D(3)=0,16,32,44, since its first curvature is −4 at 2; the squarefree 30 has D(0),D(1),D(2)=0,8,14. In contrast, m=15 and m=16 have the same slope 8 but their first curvature occurs at 1 and 8 respectively. At a prime power p^k, the plateau ends at p^(k−1). This is an exact cyclic diagnostic, not an identification of the Ferrers ramp with an arithmetic shtuka.
+
+Connections used: [conductor rather than aggregated moments](https://github.com/eliottcassidy2000/math/blob/f895edcab2b0bf602dd021268d4dd5a5a88beb9a/05-knowledge/results/prime_ary_controller_eta_20261005.md), [rate versus cycle length in the Moore axes](https://github.com/eliottcassidy2000/math/blob/f895edcab2b0bf602dd021268d4dd5a5a88beb9a/05-knowledge/results/cycle_simplex_axes_20261206/README.md), and [divisor shapes versus modular pole shapes](https://github.com/eliottcassidy2000/math/blob/f895edcab2b0bf602dd021268d4dd5a5a88beb9a/05-knowledge/results/supersingular_divisor_shapes_qseries_20261022.md).
