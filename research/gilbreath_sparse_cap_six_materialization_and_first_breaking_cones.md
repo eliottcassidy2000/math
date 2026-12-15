@@ -81,3 +81,77 @@ let early={};for(let c of [6,8,10,12,14,16,20,32,64]){let n=P.length-1,b=P.slice
 return {r:C[i],start:P[0],end:P.at(-1),levels,early};});
 })());
 ```
+
+## Exact single-gap sensitivity on both breaking cones
+
+Following [Hardy's shared-gap identification](https://github.com/eliottcassidy2000/math/blob/7cf6edc130f22916372da286f76cdc5c93357744/research/gilbreath_depth161_first_cap_breaks_share_one_gap_20261215.md), replace only the common raw gap 180 between 93,685,439 and 93,685,619 by an even model variable M, keeping every other raw gap fixed. This is a tape perturbation, not a claim that the resulting tape is prime. The exact simultaneous result is:
+```
+both depth-161 heights are ≤6  iff  0≤M≤170, for even M.
+```
+This joint threshold holds **despite** the individual heights being nonmonotone. For example the actual pair at 180 is (6,8), lowering to 178 gives (6,12), 172 gives (2,8), and 170 gives (2,4). The first cone alone comes back down to 6 at 194, but the second is then 16.
+
+To certify all large M without extrapolating a finite scan, use the [hot-gap Pascal shadow theorem](https://github.com/eliottcassidy2000/math/blob/363dca221f4fc74999482292c192df3bd3b73516/research/gilbreath_hot_gap_pascal_shadow_exact_stabilization_threshold.md). The gap lies at offsets 8 and 4 in the respective gap lists, neither a submask of 161. Hence the final heights are independent of M in the stabilized range. The exact simultaneous-array thresholds from the integer shadow are T=366 and T=242; the respective stable apex heights are 102 and 40. Dense replay over the finitely many nonnegative even M below 366 therefore completes the certification (the code also verifies through 512). This is a concrete shared-source diagnostic: the common gap can be sufficient to price both blockers in this **fixed background**, though its magnitude does not monotonically price either blocker separately.
+
+## Six-million checkpoint
+
+At 6,000,000 primes, endpoint 104,395,301, the first cap-eight row occurs at depth 169. Its top-height runs drop by two folds; the actual cap at depth 171 is six, not four. After the early wall check and parity, the late certificate reads one initial zero and separators at off-wall indices 1, 3, and 33. The seven-read four-million certificate does not carry forward as a certificate for this new handoff; the depth and required intervals changed. Computing the four actual heights and the two interstitial wall steps uses 13 local integer differences from the cap-eight row. The cap-six row does not have to be materialized.
+
+Additional replays:
+
+```js
+console.log((()=>{
+const C=[5_418_139,5_418_143],limit=105_000_000,S=new Uint8Array((limit+1)>>1);
+for(let p=3;p*p<=limit;p+=2)if(!S[p>>1])for(let j=p*p;j<=limit;j+=2*p)S[j>>1]=1;
+const bins=C.map(n=>[]);let r=1;
+for(let p=3;r<C.at(-1)&&p<=limit;p+=2)if(!S[p>>1]){r++;for(let j=0;j<C.length;j++)if(r>=C[j]-161&&r<=C[j])bins[j].push(p);}
+const C0=bins.map(P=>{let idx=P.indexOf(93685439);if(idx<0||P[idx+1]!==93685619)throw Error("gap");return {idx,A:P.slice(1).map((p,j)=>p-P[j])};});
+function A(M,j){let {idx,A:a}=C0[j];let b=a.slice();b[idx]=M;for(let d=b.length-1;d>0;d--)for(let i=0;i<d;i++)b[i]=Math.abs(b[i]-b[i+1]);return b[0];}
+const exact=[],safe=[];
+for(let M=0;M<=512;M+=2){let a=A(M,0),b=A(M,1);if(a<=6&&b<=6)safe.push(M);if(M>=160&&M<=210)exact.push([M,a,b]);}
+function shadow(W){let a=W.A.slice(),B=a.map((x,j)=>+(j===W.idx));a[W.idx]=0;let T=0;
+ while(a.length>1){let R=[],P=[];for(let i=0;i+1<a.length;i++){let p=B[i]^B[i+1], r=p?a[i]+a[i+1]:Math.abs(a[i]-a[i+1]);R.push(r);P.push(p);if(p)T=Math.max(T,r);}a=R;B=P;}
+ return {T,tail:a[0],hasM:B[0]};}
+return {idx:C0.map(a=>a.idx),safe,exact,shadow:C0.map(shadow)};
+})());
+console.log((()=>{
+const C=[6_000_000],N=C.at(-1),limit=110_000_000,sieve=new Uint8Array((limit+1)>>1);
+for(let p=3;p*p<=limit;p+=2)if(!sieve[p>>1])for(let j=p*p;j<=limit;j+=2*p)sieve[j>>1]=1;
+const A=new Int32Array(N);let n=1;A[0]=2;for(let p=3;n<N&&p<=limit;p+=2)if(!sieve[p>>1])A[n++]=p;if(n<N)throw Error("sieve");
+const ans=C.map(n=>({n,end:A[n-1],eight:null}));
+function drop(R){
+ const n=R.length-1,a=new Uint8Array(n);for(let j=0;j<n;j++){if(R[j+1]&1)throw Error("even");a[j]=R[j+1]>>1;}
+ function transform(B){for(let b=1;b<B.length;b*=2)for(let j=0;j<B.length;j+=2*b)for(let k=0;k<b;k++)B[j+b+k]^=B[j+k];}
+ let p=0,s=0;
+ while(p<n){if(a[p]!==0&&a[p]!==4){p++;continue;}let j=p;while(j<n&&(a[j]===0||a[j]===4))j++;
+   if(j-p>s){let T=new Uint8Array(2**Math.ceil(Math.log2(j-p)));for(let u=p;u<j;u++)T[u-p]=a[u]>>2;transform(T);
+   for(let u=j-p-1;u>=s;u--)if(T[u]){s=u+1;break;}}
+   p=j;
+ }
+ let cap=0; if(s===2){let v0=Math.abs(a[0]-a[1]);for(let j=0;j+2<n;j++){const v1=Math.abs(a[j+1]-a[j+2]);cap=Math.max(cap,Math.abs(v0-v1));v0=v1;}}
+ let sub=(i,d)=>{let b=Array.from(a.subarray(i,i+d+1));for(let t=d;t>0;t--)for(let j=0;j<t;j++)b[j]=Math.abs(b[j+1]-b[j]);return b[0];};
+ for(let t=0;t<s;t++)if(sub(0,t)>1)throw Error("handoff wall");
+ const Q=new Uint8Array(2**Math.ceil(Math.log2(n)));for(let j=0;j<n;j++)Q[j]=a[j]&1;transform(Q);
+ const m=n-s,odds=[];for(let j=0;j<m;j++)if(Q[s+j])odds.push(j);
+ const cache=new Map(),keys=[],initial=odds[0]??m,counts=[0,0];
+ function read(i){if(!cache.has(i))cache.set(i,sub(i,s));return cache.get(i);}
+ for(let j=0;j<initial;j++)if(read(j)>1)throw Error("initial");
+ let longest=0,last=-1;
+ for(let k=0;k<odds.length;k++){let j=odds[k],L=(odds[k+1]??m)-j;
+   for(let i=longest;i<L;i++){counts[0]++;if(last>=i)continue;
+     let t=i+j;while(t>=i){let u=read(t);if(u===1||u===2)break;t--;}
+     if(t<i)throw Error("no separator");keys.push([t,read(t)]);last=t;
+   }
+   longest=Math.max(longest,L);
+ }
+ return {s,actualCapAtHandoff:s===2?Math.max(1,2*cap):null,capFourSuffices:s===2&&cap<=2,initial,keys,intervals:counts[0],localSites:cache.size,offwallTotal:m,differenceWork:cache.size*s*(s+1)/2+s*(s-1)*(s+1)/6};
+}
+let d=0;
+while(ans.some(x=>x.eight===null)){
+ if(d&&A[0]!==1)throw Error("early wall");let l=0,m=0;
+ for(let i=0;i<C.length;i++){let e=C[i]-d;for(;l<e;l++)if(A[l]>m)m=A[l];if(m<=8&&ans[i].eight===null){ans[i].eight=d;ans[i].certificate=drop(A.subarray(0,e));}}
+ if(ans.every(x=>x.eight!==null))break;
+ for(let i=0;i+1<N-d;i++){const v=A[i+1]-A[i];A[i]=v<0?-v:v;}d++;
+}
+return ans;
+})());
+```
