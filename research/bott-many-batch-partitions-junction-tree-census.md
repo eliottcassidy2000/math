@@ -1,0 +1,19 @@
+# The transportation forest becomes a junction tree for many batch orders
+
+The [two-order weighted census](https://github.com/eliottcassidy2000/math/commit/92d19808f6b332289c33127412b6c530745a7a26) extends to any finite number r of named equal-size partitions of a fixed marked support, and also to arbitrary prescribed block sizes. The ordinary many-shore incidence graph need not be a forest. What is forced is a tree on the atoms in which every original block remains connected.
+
+An atom is a nonempty common intersection, indexed by the tuple of its r block names. Let a be the number of distinct atom tuples, let B be the total number of distinct block names (different shores have disjoint names), and write σ_i for the r-element set of names in atom i. Construct a complete graph on the atoms with overlap weight λ_ij=|σ_i∩σ_j|. A tree J on these atoms is admissible iff
+```
+sum_(ij∈J) λ_ij = r a−B.
+```
+Indeed the part of the sum coming from any block name with k atoms is at most k−1, with equality iff those atoms form a connected subtree. Summing gives the bound and its equality condition, so one maximum spanning tree test decides the structural part. Distinct original blocks can share multiple atom pairs in their connectivity constraints; this is exactly where a simple forest on block names ceases to work.
+
+The sizes of the atoms, if there is an admissible J, are **uniquely forced by the named block margins**, just as in the two-shore calculation. To see this choose a leaf of J and one block name in its tuple not in its neighbor's tuple (they are two distinct sets of the same cardinality r). That name appears only at the leaf: otherwise the path to its next occurrence would traverse the neighbor, contrary to connectivity. Thus the remaining margin of that name equals the leaf atom size. Subtract the size from all r names of that atom, delete it, and repeat. The remaining tree retains connectivity for all nonempty blocks; at the last atom all remaining margins must agree. Reject if any size is not positive or any margin check fails. This proves uniqueness without assuming a special ordering or nonnegative nullspace of a many-way transportation matrix.
+
+For a fixed admissible atom support with sizes s_i, let W denote the following polynomial: the cofactor determinant of the Laplacian of the complete atom graph with edge variable s_i s_j z^λ_ij (set W=1 for a=1). The number of labeled original trees for this marked support is exactly
+```
+N! / product_i s_i! · product_i Cayley(s_i) · [z^(r a−B)] W(z).
+```
+Each atom gets its own tree. Contract all atoms; the original block connectivity says exactly that the contracted tree is admissible. Conversely a choice of admissible J, internal atom trees and two physical endpoint labels for every connecting edge gives a tree with all the required connected blocks. Endpoint choices give the factor s_i s_j; the matrix-tree theorem sums them and the specified coefficient retains just the admissible overlap score. This expression is independent of which admissible J was used to recover the sizes. All quantities concern the spent-lie tree support, not new fault detection in the prime-gap array.
+
+To enumerate trees supporting several exact two-round arities, use one shore for each required partition into a fixed number of equally sized connected blocks. If such a partition exists on a tree, it is unique: a cut edge has a component size divisible by the block size, while an uncut edge lies within one uniquely straddling block and leaves a strictly partial block on each side. Sum over tuple supports and divide by the factorial of each shore's number of block names; only the artificial names are being forgotten. This yields the same two-order census when there are two shores and a determinant rule for genuinely multiple schedules.
