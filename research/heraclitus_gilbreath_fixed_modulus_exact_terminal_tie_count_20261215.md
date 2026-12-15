@@ -83,3 +83,65 @@ for(let k=0;k<12000;k++){
 console.log(countCases);
 
 ```
+
+## New: arithmetic lane pruning can make huge variable moduli cheap
+
+[Euclid independently obtained the fixed-modulus weighted-run decoder](https://github.com/eliottcassidy2000/math/blob/6cea297264bd3ab75529183ad25d035d8f923687/research/gilbreath_fixed_modulus_first_tie_weighted_run_decoder_20261215.md), including the sharper two-jump-per-cut accounting if a pre-fold tie is removed at the same cut. There is a further gain before the weighted runs are processed: at any cut, most residue lanes can be forbidden by the prefix **and** suffix together. No factorization of M is required.
+
+Write `P_j=gcd(M,2a_1,...,2a_j)`, `Q_j=gcd(M,2a_(j+1),...,2a_d)`; an empty gcd list after M gives M. Let `C_j=sum_(i≤j)a_i`, `D_j=sum_(i>j)a_i`, and r be the supplied start residue. Any surviving height at cut j must satisfy
+`x_j ≡ C_j ± r (mod P_j),    x_j ≡ D_j (mod Q_j)`.
+Indeed expanding the absolute folds with signs gives ± the initial label plus signed drivers. Each prior driver equals its negative mod P_j. Expanding the inverse folds from the endpoint zero instead makes each subsequent driver equal its negative mod Q_j. The congruences are necessary on any permitted trajectory; neither is assumed sufficient.
+
+By CRT the *combined* lane gate is a union of at most two distinct classes modulo `L_j=lcm(P_j,Q_j)`. A branch is absent if the residue difference is not divisible by gcd(P_j,Q_j); two branches coincide exactly if the two forward classes coincide. Let K_j be the surviving number of classes mod M (zero, one or two times M/L_j). Apply this gate at initialization and after each fold by checking the actual lanes represented, never by listing M residues. A cut in one input lane into two open tails adds at most two new jumps, even when the point at the driver is discarded. Consequently the stored jump count after j folds is at most `4+2 sum_(i<j) K_i`; the sorting count becomes `O(d(1+sum K_i) log(2+sum K_i))` integer operations, plus ordinary gcd computations. Integer widths remain polynomial, including when M itself is very large. The same pruning is valid with any prescribed signs and same-modulus observations.
+
+In particular when all but **one** driver satisfy `2a_i=0 mod M`, at every cut at least one of P_j,Q_j is M. Thus K_j≤2 everywhere, giving a polynomial algorithm in the **binary** input size for this class of variable moduli, irrespective of M. In a strict-dominance example, take dyadically descending multiples of M for 71 drivers, add 1 to the middle driver, and set `M=193^80`. All inverse sign choices remain positive before the tie and yield distinct starts; exactly half put the one exceptional term at residue +1. The algorithm counts `2^69` starts using at most two live lanes and four stored jumps. This is not a general variable-modulus algorithm and does not contradict the hardness construction.
+
+9,000 additional brute-force comparisons and the large binary fixture (all addresses and multiplicities in BigInt):
+
+```js
+function gcd(a,b){while(b!==0n)[a,b]=[b,a%b];return a;}
+const mod=(a,m)=>((a%m)+m)%m;
+function gates(A,M,r){
+ let d=A.length, P=[M],Q=Array(d+1),C=[0n];Q[d]=M;
+ for(let j=0;j<d;j++){P.push(gcd(P[j],2n*A[j]));C.push(C[j]+A[j]);}
+ for(let j=d-1;j>=0;j--)Q[j]=gcd(Q[j+1],2n*A[j]);
+ return (j,x)=>(mod(x-C[j]-r,P[j])===0n||mod(x-C[j]+r,P[j])===0n)&&mod(x-(C[d]-C[j]),Q[j])===0n;
+}
+function fast(A,M,r){
+ const d=A.length,S=A.reduce((v,a)=>v+a,0n),gate=gates(A,M,r),ceil=(a,b)=>a<=0n?0n:(a+b-1n)/b;
+ const lo=1n+mod(r-1n,M),hi=S-mod(S-r,M);
+ let rows=lo<=hi&&gate(0,lo)?[[lo,hi,1n]]:[],maxJumps=rows.length*2,maxClasses=rows.length;
+ for(let i=0;i<d;i++){
+  const a=A[i],map=new Map();
+  const add=(x,v)=>map.set(x,(map.get(x)||0n)+v);
+  for(const [u,v,w] of rows)for(const sign of [-1n,1n]){
+   const L=sign<0n?0n:a,H=sign<0n?a-1n:S;
+   let l=u+M*ceil(L-u,M),h=v-M*ceil(v-H,M);
+   if(l>h)continue;
+   [l,h]=sign<0n?[a-h,a-l]:[l-a,h-a];
+   if(i+1<d&&l===0n)l+=M;
+   if(l<=h&&gate(i+1,l)){add(l,w);add(h+M,-w);}
+  }
+  const bands=new Map();let z=0;
+  for(const [x,v] of map)if(v){const y=mod(x,M);
+   if(!bands.has(y))bands.set(y,[]);bands.get(y).push([x,v]);z++;}
+  maxClasses=Math.max(maxClasses,bands.size);maxJumps=Math.max(maxJumps,z);rows=[];
+  for(const es of bands.values()){es.sort((a,b)=>a[0]<b[0]?-1:1);let w=0n;
+   for(let j=0;j+1<es.length;j++){w+=es[j][1];if(w)rows.push([es[j][0],es[j+1][0]-M,w]);}}
+ }
+ return [rows.find(([l,h])=>l===0n&&h>=0n)?.[2]??0n,maxClasses,maxJumps];
+}
+let seed=37;const rnd=n=>((seed=Math.imul(seed,1664525)+1013904223|0)>>>0)%n;
+for(let t=0;t<9000;t++){
+ const A=Array.from({length:1+rnd(12)},()=>BigInt(rnd(40))),M=BigInt(1+rnd(110)),r=BigInt(rnd(Number(M)));
+ const n=Number(A.reduce((a,b)=>a+b,0n));let count=0n;
+ for(let x=1;x<=n;x++)if(BigInt(x)%M===r){let h=x;for(let j=0;j<A.length;j++){
+  h=Math.abs(h-Number(A[j]));if(!h){if(j+1===A.length)count++;break;}
+ }}
+ if(fast(A,M,r)[0]!==count)throw Error("count mismatch");
+}
+const d=71,M=193n**80n,A=Array.from({length:d},(_,i)=>(1n<<BigInt(d-i-1))*M+(i===35?1n:0n));
+const [count,lanes,jumps]=fast(A,M,1n);if(count!==1n<<69n)throw Error("big count");
+console.log(String(count),lanes,jumps);
+
+```
