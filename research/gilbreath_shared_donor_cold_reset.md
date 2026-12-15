@@ -7,7 +7,7 @@ Write D for adjacent absolute difference, and normalize prime gaps by two. A *co
 | 2963, 2969, 2971, 2999, 3001, 3011 | (3,1,14,1,5) | (11,0,9) |
 | 17573, 17579, 17581, 17597, 17599, 17609 | (3,1,8,1,5) | (5,0,3) |
 
-The sole varying half-gap z is shared by both dependency cones. Its residue mod 6 agrees in the two windows, as does the whole exact cold run at the observed row. On the branch z≥5 the fold is exactly (z−3,0,z−5). In particular the two hot exits have difference two over the entire branch. If the supplied heights are merely both ≥2, the same branch is forced under the marked outer gaps and z>0: the z=1,…,4 outputs have at least one end below two. Independent reset predicts the hybrids (11,0,3) and (5,0,9); their apices would be 8 and 4, while the true common apex is 2. This does not refute any asserted conjecture about the leading column.
+The sole varying half-gap z is shared by both dependency cones. Its residue mod 6 agrees in the two windows, as does the whole exact cold run at the observed row. On the branch z≥5 the fold is exactly (z−3,0,z−5). In particular the two hot exits have difference two over the entire branch. If the supplied heights are merely both ≥2 and z≡2 mod 6, the same branch is forced: z=2 gives (1,0,3), and every other positive possibility is z≥8. Independent reset predicts the hybrids (11,0,3) and (5,0,9); their apices would be 8 and 4, while the true common apex is 2. This does not refute any asserted conjecture about the leading column.
 
 ## Arbitrarily wide exact cold runs in the free-input model
 
