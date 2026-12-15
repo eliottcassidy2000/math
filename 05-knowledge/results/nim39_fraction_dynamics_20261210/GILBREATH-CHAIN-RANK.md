@@ -6,12 +6,12 @@ $$
 $$
 Then simultaneously
 $$
- \boxed{\quad\sum_i K_i\ge187,\qquad
-        \sum_{i:t_i>50,331,648}K_i\ge152.\quad}                         \tag{1}
+ \boxed{\quad\sum_i K_i\ge2,048,\qquad
+        \sum_{i:t_i>50,331,648}K_i\ge1,664.\quad}                       \tag{1}
 $$
 Here $t_i$ is the end time of the stage. A stage straddling the cutoff is retained in full. The target can be the wall itself, including a first failure with height two.
 
-Even difference gcd contributes zero. For odd $q_i$ there are at least $K_i$ sites strictly above the minimum of that stage, each of height at least $q_i+1$. In particular on a $\{1,4\}$ predecessor of a raw six the charge is at most the number of fours. Across stages these are distinct cells on different rows. There need not be 187 different input gaps, payments or stages. When the final height is two, its final stage contributes nothing and all contributing stages have $q_i\ge3$.
+Even difference gcd contributes zero. For odd $q_i$ there are at least $K_i$ sites strictly above the minimum of that stage, each of height at least $q_i+1$. In particular on a $\{1,4\}$ predecessor of a raw six the charge is at most the number of fours. Across stages these are distinct cells on different rows. There need not be 2,048 different input gaps, payments or stages. When the final height is two, its final stage contributes nothing and all contributing stages have $q_i\ge3$.
 
 The proof uses the [prime rectangle](GILBREATH-TURN-RANK.md#a-prime-rectangle-common-to-every-endpoint-and-direction). The earlier path count charges a skipped sibling or an odd turn. Here the charge is to a whole interval and **does not depend on how a winner turns inside the interval**. A single minority site can produce many such turns. The chain need not even select an actual winner path.
 
@@ -21,8 +21,9 @@ Write $f_i=(p_i-1)/2\bmod 2$ on prime labels, or use an arbitrary binary word. W
 
 On any rectangle of consecutive final labels of dyadic width $B=2^b\ge2$, in row-major order, let $\rho$ be its rank over $\mathbb F_2$ **after XOR of consecutive rows**. For any integer $a\ge0$,
 $$
-              \rho\le\left\lfloor\frac{a+1}{B}\right\rfloor+
-                       2(3b+2)\sum_{t_i>a}K_i .                        \tag{2}
+ \rho\le\left\lfloor\frac{a+1}{B}\right\rfloor+
+           \sum_{t_i>a,\ K_i>0}(2K_i+6)
+ \le \left\lfloor\frac{a+1}{B}\right\rfloor+8\sum_{t_i>a}K_i .           \tag{2}
 $$
 No number of stages or bound on the final depth occurs in the coefficient. In particular a constant-parity panel can add an arbitrarily long interval free of charge.
 
@@ -59,13 +60,33 @@ Every term vanishes on the old interval. Its $(R+1)$st difference on $0,\ldots,D
 * For an original minority at absolute column $m$, any interior term has the pair $(r,-m-1)\bmod B$. On a right jump $m\equiv c+j\bmod D$, and on a left jump $m\equiv c-j\bmod D$. In the latter case reflect $B_J(c+J-i-j)$ to $B_J(i-c+j-1)$.
 * The endpoint terms have just the two possible pairs $(r+1,-c_*)$ and $(r+1,-c_*-1)$ modulo $B$, by (3) and reflection.
 
-A whole group with one pair has rank at most two, **in total**. At a panel address $i=i_0+Bu+v$, $0\le v<B$, separate the carry out of $v+((i_0+A)\bmod B)$. For a common pair the low submask test and both carry classes are the same functions of $v$ in every term. Only their two multipliers on $u$ vary. Negative arguments can be handled by adding a sufficiently large power of two. Consequently the large powers cost at most $K+2\le3K$ groups when $K>0$, and none when $K=0$. Each small term also costs rank at most two. Row differencing does not increase these bounds.
+A whole group with one pair has rank at most two, **in total**. At a panel address $i=i_0+Bu+v$, $0\le v<B$, separate the carry out of $v+((i_0+A)\bmod B)$. For a common pair the low submask test and both carry classes are the same functions of $v$ in every term. Only their two multipliers on $u$ vary. Negative arguments can be handled by adding a sufficiently large power of two. Consequently the large powers cost at most $K+2\le3K$ groups when $K>0$, and none when $K=0$. Each small term also costs rank at most two. This first count gives $2(3b+2)K$ per stage, yielding the earlier bounds 187 and 152. Two further observations remove the dependence on $b$.
+
+**Merge the endpoint phases.** If any endpoint term occurs, some original minority lies in the pivot class $m\equiv c_*\pmod B$. Indeed $\Delta^p$ uses only shifts divisible by $D$ and both endpoints are in that same class. When an endpoint shift satisfies $A\equiv-c_*\pmod B$, expand
+$$
+ B_{J+1}(i+A)=B_{J+1}(i+A-1)+B_J(i+A-1).
+$$
+The second pair is already among the $K$ allowed interior pairs, using that pivot-class minority. This leaves at most $K+1$ groups in all at the large powers.
+
+**Price the small powers in the other direction.** At the end of the large jumps suppose the old label interval is $[c',c'+R'+1]$. All remaining additions together have length $\le2B-2$. The entire correction from the small powers vanishes on that old interval and has degree at most $R'+1+2B-2$. Expanding it about $c'$ therefore uses only
+$$
+                    B_k(i-c'),\qquad R'+2\le k\le R'+1+2B-2 .
+$$
+This follows by triangularity on the consecutive zeros, including when the additions extend to the left. Put $i_0-c'=Bg+z$ with $0\le z<B$. On the rectangle expand
+$$
+    B_k(B(u+g)+z+v)=\sum_{j\ge0}B_j(u+g)\, B_{k-Bj}(z+v)
+$$
+with negative orders zero. Since $0\le z+v\le2B-2$, the entire correction uses only vertical vectors with
+$$
+                R'+2-(2B-2)\le Bj\le R'+1+2B-2 .
+$$
+That interval has diameter $4B-5$, so there are at most four vectors. This charge is independent even of the number of minority sites. If $K=0$ every correction vanishes. Otherwise the combined rank is at most $2(K+1)+4$. Row differencing cannot increase it.
 
 Finally all stages ending by time $a$ and the anchor together give one interpolant of degree at most $a+1$. The expansion of $(1+z)^{Bu}=(1+z^B)^u$ shows its column vectors lie in the span of $B_j(u)$ for $0\le j\le\lfloor(a+1)/B\rfloor$. Row differencing kills the constant. This proves (2).
 
 ## Prime consequence and test
 
-Use the [rank-16,384 panel and its exact checker](GILBREATH-TURN-RANK.md#a-prime-rectangle-common-to-every-endpoint-and-direction), starting at odd-prime rank 16,385. Its last label has rank 268,599,296. At the indicated targets it lies inside the final label interval. With $b=14$ each minority costs at most $2(3b+2)=88$ in rank. Subtracting zero or 3,072 for the early part and rounding up proves (1).
+Use the [rank-16,384 panel and its exact checker](GILBREATH-TURN-RANK.md#a-prime-rectangle-common-to-every-endpoint-and-direction), starting at odd-prime rank 16,385. Its last label has rank 268,599,296. At the indicated targets it lies inside the final label interval. Subtracting zero or 3,072 for the early part and dividing by eight proves (1). The sharper version says that if only $J$ stages contribute after the cutoff, they must contain at least $6,656-3J$ minority sites. Before any cutoff the corresponding bound is $8,192-3J$ for $J$ contributing stages in total.
 
 **FINITE-EXACT.** Run `python3 -B gilbreath_chain_rank.py` here. The [checker](gilbreath_chain_rank.py) checks the interpolation after every jump, the per-power counts and the joint residue pairs. It tries every binary word of lengths 3 through 9 with every proper nonempty starting gap interval, 28,672 cases with 64,092 added terms. A further 2,500 seeded examples include offsets and extensions up to 94 on each side, with 119,498 terms.
 

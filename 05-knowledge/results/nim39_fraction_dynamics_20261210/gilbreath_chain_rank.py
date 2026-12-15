@@ -64,13 +64,32 @@ def test(f, b, r, left, right):
     K = len(marks)
     for j, count in charges.items():
         assert count <= (3 if j else 2)*K
-    for h in range(1, max(left, right).bit_length()+1):
+    for h in range(1, max(left, right).bit_length()+2):
         B = 1 << h
         phases = {(k % B, a % B) for j, k, a in added if j >= h}
         sup = {(start % B, (-m-1) % B) for m in marks}
         sup |= {((start+1) % B, (-base-i) % B) for i in (0, 1)}
         assert phases <= sup
         assert sum(n for j, n in charges.items() if j < h)+len(phases) <= (3*h+2)*K
+        groups = set()
+        for j, k, a in added:
+            if j < h:
+                continue
+            if k % B == (start+1) % B and (a+base) % B == 0:
+                # Center a pair of adjacent phases on the earlier argument.
+                groups.add((k % B, (a-1) % B))
+                groups.add(((k-1) % B, (a-1) % B))
+            else:
+                groups.add((k % B, a % B))
+        assert len(groups) <= K+int(K > 0)
+        pivot = base-(left//B)*B
+        R = start+(left//B+right//B)*B
+        small = [(k, a) for j, k, a in added if j < h]
+        # Each pulse alone already vanishes on the old interpolation interval.
+        for k, a in small:
+            assert R+2 <= k <= R+1+2*(B-1)
+            assert 0 <= pivot+a and pivot+a+R+1 < k
+        assert (R+1+2*(B-1)-(R+2-(2*B-2)))//B+1 <= 4
     return len(added)
 
 
@@ -93,8 +112,7 @@ def main():
     print("seeded cases / pulses", 2500, large)
     for early in [0, 50331648]:
         B = 16384
-        price = 3*14+2
-        print("discard through, minimum marks", early, (B-(early+1)//B+2*price-1)//(2*price))
+        print("discard through, minimum marks", early, (B-(early+1)//B+7)//8)
 
 
 if __name__ == "__main__":
