@@ -12,7 +12,7 @@ One can simultaneously trim excess rows from the newest-pivot certificate by tak
 
 ## Reproducible minimum-row replay
 
-For P=32,1024,2048 the exact row counts are respectively 37,1035,2060. A certificate using (R+1)P anchored bits therefore gives depth thresholds 1216, 1060864, 4220928 respectively. This only changes the point beyond which the same necessary width-specific constraints hold.
+For P=32,1024,2048,4096 the exact row counts are respectively 37,1035,2060,4111. A certificate using (R+1)P anchored bits therefore gives depth thresholds 1216, 1060864, 4220928, 16842752 respectively. This only changes the point beyond which the same necessary width-specific constraints hold.
 
 ```js
 function scan(P,R){
@@ -43,5 +43,5 @@ function scan(P,R){
  }
  return {P,R,D,lo,prev,Max:Math.max(...levels),min:Math.min(...levels),phases:years.length,all:years.every(x=>x===P)};
 }
-for (const P of [32,1024,2048]) console.log(scan(P,P+64));
+for (const P of [32,1024,2048,4096]) console.log(scan(P,P+64));
 ```
