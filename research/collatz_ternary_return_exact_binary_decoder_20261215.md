@@ -1,9 +1,9 @@
 # Exact binary budget for recovering a Collatz return word from its ternary endpoint cylinder
 
 **Proved with a finite closure certificate, uniform in the clocks.** Let the r positive Syracuse valuations be a_1,...,a_r, with total S. Write e_j=a_1+...+a_j for j=0,...,r-1 and
-$
+$$
 C=\sum_{j=0}^{r-1}3^{r-1-j}2^{e_j},\qquad n=(2^S y-C)/3^r .
-$
+$$
 At fixed r,S the terminal integrality cylinder is exactly y = 2^(-S) C mod 3^r. If y is odd and sufficiently large in this cylinder, all intermediate inverses are positive odd integers: the divisibility of the numerator propagates one step at a time from the last inverse, using that 2 is a unit modulo 3; each exact valuation follows because the next odd value is odd.
 
 In addition to this cylinder, read C mod 2^k. The **minimum universal k** is:
@@ -21,9 +21,9 @@ Every summand has an odd coefficient. Peel the lowest remaining set exponent by 
 **Lemma.** A suffix of length l≤r+2 admits no such pair. Pad with trailing unused positions to l=r+2, and put d=r−q≥1. The full span at fixed q is (2^(d+2)−1)(3^q−2^q): put all q positions at either the bottom or top. For d≥4 this is less than 3^r since 2^(d+2)−1≤3^d. For d=1,2,3 it remains to rule out a positive difference h·3^r, with h≤2,1,1 respectively.
 
 Scan the pair of masks from low to high. At level j let i and k be the counts of unused positions in the two masks so far, and let u=j−i, v=j−k. The residual of target minus the difference already seen, divided by 2^j, is an integer carry along any solution. It is divisible by 3^(q−max(u,v)), since the target and all used weights are. Let H be the carry divided by that power of 3. Write e,f∈{0,1} for membership bits in the next position and I=i+1−e, K=k+1−f, m=min(I,K). The exact backward update is
-$
+$$
 H=\frac{2H'+ e3^{i-m}- f3^{k-m}}{3^{1+min(i,k)-m}},
-$
+$$
 omitting either monomial when its bit is zero and requiring integer division. The closure starts at (d+2,d+2,0); a solution would reach (0,0,h3^d). This is a fixed-size certificate for each d, independent of r. For d=1,2,3 the backward closures have respectively 52,157,452 states, and the greatest absolute H at (i,k)=(0,0) is respectively 2,5,17. Each is less than 3^d. The code below reproduces the entire closure. This proves the lemma.
 
 For k≥1 use the lemma with l=S−k. For S≤r+3 the forced exponent 0 already leaves at most r+2 positions, so no binary read is needed. For sharpness at r=3 take two length-six suffixes with markers {0,3} and {1,5}. Their B values are 11 and 38, a difference of 27. Appending a common marker immediately after both suffixes multiplies their difference by 3; append r−3 times. This gives a collision at length r+3 and q=r−1. Put the suffix at position S−r−3≥1 after a common marker at global position 0. It defeats k=S−r−3 and all smaller precisions. For r=2 the sole unfixed exponent a is recognizable modulo 6, since 2 has order 6 modulo 9; the pair S−7 and S−1 is the last possible collision, giving the stated threshold. At r=3,S=7 the two words (1,3,3) and (2,4,1) reach the same y=11 from 51 and 49, respectively. Their offsets are 31 and 85: same mod 27 and mod 2, different mod 4.
