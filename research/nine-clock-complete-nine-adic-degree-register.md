@@ -1,0 +1,11 @@
+# A complete nine-digit torsion register from the six degree counts
+
+This sharpens the [layer transfer](https://github.com/eliottcassidy2000/math/blob/a0d0e448bf1e8b72e4cb7771dcd1caa59617042b/research/nine-clock-ternary-critical-layer-k6-transfer.md). For G=KG(6,2), let C sum a vector on the fifteen duads into its six endpoint sums. Write A_{14} for the integral total-zero duad lattice. Then the *entire* nine-clock 3-primary critical group is canonically
+`K(G)_3 ≅ {y∈(Z/9)^6 : sum y=0}/<3(1,1,1,1,1,1)>.`
+The map is just C modulo 9 followed by the named one-line quotient. It is not necessary to pick a Smith basis or throw away the constant direction modulo 3.
+
+Indeed C(A_{14}) is the entire integral total-zero lattice on six labels, since differences of duads sharing an endpoint generate its roots. Therefore the displayed map is onto. The exact identity C L_G=9C-3J shows it vanishes on the relation lattice. The target has 9^5/3=3^9 elements; the spectral matrix-tree count is 9^5*5^9/15=3^9*5^8, so equality follows on the 3-primary group including its entire second layer. The vector 3*1_6 has order three in the target before quotient. Thus the first layer is the *whole* five-dimensional sum-zero space over F3; the map to K(K6)_3 further quotients by the constant vector. A representative of that hidden first-layer direction is the indicator of any perfect matching of K6 minus three times one chosen duad. Its total is zero, and C sends it to 1_6 modulo 3, so it is nonzero in the first layer but invisible after passing down to the K6 critical group. No assertion that this representative has order three before taking the first-layer quotient is needed.
+
+For contrast the 5-primary group has a different canonical register:
+`K(G)_5 ≅ {x∈F5^15: sum x=0}/im(C^T:F5^6→F5^15).`
+Here C^T is injective because the full K6 contains triangles and 2 is invertible; its image is total-zero as each K6 vertex has degree five. Modulo five one has L_G=C^T (I−J_6/4) C, by C^T 1=2*1 and 1^T C=2*1^T. The middle factor is invertible over F5, so the relation image is exactly im C^T. The register dimension is 14-6=8; the matrix-tree order forces exponent five. This exhibits why the same incidence data are an encoder at 3 and a subspace of relations at 5. It is graph torsion, not a criterion selecting Ogg primes.
