@@ -48,3 +48,39 @@ let m=0;for(let j=0;j<=hot;j++)m=updateMid(m,scalar[j]);for(let j=hot+1;j<L;j++)
 return {primes:P.length,last:P.at(-1),midEndpoints:P.length-1,apexBad,midBad,maxMid,maxMidPrime,maxHot:maxHot+1,maxHotPrime,wordOps,scalarOps,litCells};};
 console.log(run(2000000,4200));
 ```
+
+## One named output needs only a threshold sidecar
+
+At the start of a certified binary tail, keep the actual integer midpoint state u from the hot prefix. If the tail has L bits, both seed apices are 1 exactly when the tail has at least u ones. This takes no order information within that tail; it does not permit forgetting either the starting state or where the tail was certified binary. In the bit-query model for the already computed tail, the exact worst-case positive certificate is u marked 1s and the exact worst-case negative certificate is L−u+1 marked 0s when 1<=u<=L. Fewer cannot suffice: the unqueried bits could all be zero for a proposed positive certificate or all one for a negative one. The trivial boundary cases u=0 and u>L need no bits. Each named tail bit can instead be read as a Lucas XOR from the odd-prime parity input; this does not assert that those input queries are disjoint or optimal.
+
+This is a one-output counterpart to the [chronological sidecar for an entire parity row](https://github.com/eliottcassidy2000/math/blob/a5c745fecc97e15773713438c51ffc787ff4f615/research/tournament-circulation-entropy-and-gilbreath-order-sidecar.md). The hot prefix still uses the actual integer folds. The positive certificate discards positions only after the binary tail boundary is established.
+
+## Independent 64-bit native replay
+
+The same rule in 64-bit words checked all **1,270,606** odd-ending prefixes through 20,000,000 (last prime 19,999,999), all actual and both trial apices 1. It took about 44 seconds in this run, with 12,612,116,650 binary word steps and 82,454,495 scalar steps. The largest hot depth was 161, at 17,051,981. A separate 2,000,000 run matches the JS endpoint count and deepest hot position. An [adaptive Pascal barrier](https://github.com/eliottcassidy2000/math/blob/6211775453d8a878891a846424aa9c9e630dcc1b/research/gilbreath-adaptive-pascal-barrier-through-fifty-million.md) independently goes farther with a better asymptotic strategy; this is an explicit packed-full-edge control.
+
+```c
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <inttypes.h>
+static inline uint64_t px(uint64_t x){x^=x<<1;x^=x<<2;x^=x<<4;x^=x<<8;x^=x<<16;x^=x<<32;return x;}
+static inline int um(int x,int a){return x>=a?x-a:a-x-1;}
+int main(int argc,char **argv){int lim=argc>1?atoi(argv[1]):10000000;uint8_t *comp=calloc(lim+1,1);int *pr=malloc((lim+1)*sizeof(int));int n=0;
+for(int p=2;p<=lim;p++)if(!comp[p]){pr[n++]=p;if(p<=lim/p)for(int q=p*p;q<=lim;q+=p)comp[q]=1;}
+free(comp);uint64_t *W=calloc((n+127)/64,sizeof(uint64_t));int *sc=calloc(n+1,sizeof(int));int L=0,hot=-1,maxhot=-1,maxpr=0;uint64_t words=0,scalars=0;
+for(int i=2;i<n;i++){int x=(pr[i]-pr[i-1])/2,m=0,h=-1,j=0;
+while(j<L&&(j<=hot||x>1)){int k=j>>6,b=L-j<64?L-j:64;uint64_t w=W[k],out=0;
+for(int l=0;l<b;l++){int ix=j+l,a=ix<=hot?sc[ix]:(w>>l)&1;sc[ix]=x;if(x>1)h=ix;else out|=(uint64_t)x<<l;x=abs(x-a);m=um(m,a);scalars++;}
+W[k]=out;j+=b;}
+for(;j<L;){int k=j>>6,b=L-j<64?L-j:64;uint64_t mask=b==64?UINT64_MAX:(UINT64_C(1)<<b)-1,w=W[k]&mask,v=px(w);
+W[k]=((v<<1)^((uint64_t)0-x))&mask;x^=(v>>(b-1))&1;if(m){int c=__builtin_popcountll(w);m=m>c?m-c:0;}j+=b;words++;}
+if(m){printf("midpoint failure at %d state %d\n",pr[i-1],m);return 2;}
+sc[L]=x;if(x>1)h=L;uint64_t z=UINT64_C(1)<<(L&63);W[L>>6]=(W[L>>6]&~z)|(x==1?z:0);
+L++;hot=h;if(hot>maxhot){maxhot=hot;maxpr=pr[i];}if(x>1){printf("apex failure at %d state %d\n",pr[i],x);return 3;}}
+int m=0;for(int j=0;j<L;j++){int a=j<=hot?sc[j]:(W[j>>6]>>(j&63))&1;m=um(m,a);}
+if(m){printf("final midpoint failure at %d state %d\n",pr[n-1],m);return 4;}
+printf("limit %d primes %d last %d midpoint endpoints %d words %"PRIu64" scalar %"PRIu64" maxhot %d at %d\n",lim,n,pr[n-1],n-1,words,scalars,maxhot+1,maxpr);}
+
+```
+Compile with a standard C compiler (for example cc -O3), then run the executable with the desired prime bound. The packed hot prefix is checked independently in the JS replay above.
