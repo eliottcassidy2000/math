@@ -36,3 +36,10 @@ For bounded split-root separation the exponent is 5/4+epsilon rather than the un
 | 4001 | 94651 | 124990 | 37224 |
 
 At q=4001 the split maximum is 94,651 at x=3,537 (D=1,992); the full record 124,990 at x=185 is **nonsplit**, so this new branch cannot explain that record. For comparison D=1 allows 37,224, and all D≤floor(q^(1/4)) give at most 50,843 at that modulus. These are exact artificial residue ceilings, without a claim that any extremum appears amongst actual consecutive primes. The bound leaves nonsplit seeds and unrestricted signs open.
+## Long majority arcs with several clustered defects
+
+The exact reduction survives if the showing phase arc misses only m0 of the q phases. In the [general quadratic-arc coordinates](https://github.com/eliottcassidy2000/math/blob/70e0e6ccefa02d83f19f371b96477949da9539ef/research/gilbreath_sparse_periodic_defects_smoothed_rectangles_20261215.md), write the zero equation on that arc as (sigma/2)w²+(beta+Ck)w+gamma=0, C!=0. Require gamma!=0 and (beta+Ck)²−2 sigma gamma to have two distinct split roots in k, with least circular separation D. In a J-block window avoiding all zeros, only outside-arc phases can contribute roots of the extended quadratic. Every such phase has at most one zero block (the exceptional w=0 cannot be a root because gamma!=0). Therefore at most m0 distinct blocks have any root of the extended quadratic. Delete those at most m0 blocks; there are at most m0+1 consecutive runs with strictly nonsquare discriminant. The same linear-character lemma applies to each, proving
+
+    J ≤ (m0+1) D (2 B(q)−1) + m0.
+
+Thus the q^(5/4+epsilon) input bound also holds when the uncovered phase count and the split-root separation are both bounded. This is useful for bounded clusters of defects satisfying that split condition, but it does not treat arbitrarily scattered defects or replace the uniform triangular-window result.
