@@ -60,3 +60,21 @@ for(let e=0;e<=13;e++){
  console.log(e,k,tails);
 }
 ```
+
+
+## Entire retention-versus-budget frontier, all e and s
+
+Let L=(130−D)₊, C=(240−2D)₊, R=(177−D)₊ denote sizes of the maximal fresh left, central and right blocks. For either strategy, choose a budget at least the price in its column and take the largest eligible retained count below:
+
+| Retain | Count | Adaptive price | Fixed price |
+|---|---:|---:|---:|
+| none | 0 | 0 | 0 |
+| either outer (best is right) | R | D | D |
+| just central | C | 3e+2+s | 2D |
+| both outer | L+R | 3e+2+s | 2D |
+| central plus an outer (best is right) | C+R | 3e+2+s | 3D |
+| all three | L+C+R | 3e+3+s | 4D |
+
+Read the table with empty blocks dropped: a row naming an empty block reduces to the row for its remaining nonempty choices and uses the latter price. A row retaining nothing can always instead reject without reading. In particular, while all three blocks exist the middle adaptive plateau is `R+max(C,L)`, **switching from central-plus-right to both outer at D=110** (tie, then strictly outer for 111≤D≤119). A fixed two-cut budget always prefers both outer to central alone when those choices exist, since L+R−C=67 until the central block disappears.
+
+Proof: any retained good subset can only use the three maximal distance-D intervals. Keeping even one placement from each chosen interval forces the same number of alternating promised bands as keeping the whole interval, so partial use cannot improve the budget. With one, two, three or four opposite-verdict joins the fixed price is respectively D,2D,3D,4D. With four **bands** the adaptive price equals the three-band price: the common internal-reference lower bound is still 3e+2; for the upper bound certify the cut splitting two bands from two (e+1+l queries), then pay 2(e−l)+1 for the remaining comparison. Erasures add s. Use the fresh block simulation above to realize the trees. This extends [Euler’s one-lie frontier](https://github.com/eliottcassidy2000/math/blob/48be7acda89d3513b02c5a1b41b8945bd000d728/research/gilbreath-288-fresh-one-lie-entire-retention-frontier.md).
