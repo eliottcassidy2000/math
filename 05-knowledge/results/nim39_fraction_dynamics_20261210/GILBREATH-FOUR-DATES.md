@@ -123,6 +123,22 @@ intermediate payments are one. The argument uses the number of
 positive dates here. A fifth payment can occur early enough to avoid
 (3) for the first height.
 
+There is also an exact restriction when $m_1=1$ and $H\le k+1$,
+in particular for any fixed starting height and $k\to\infty$. By
+(3), $H$ must be a power of two. The unpaid second step requires
+repeating one of the two neighboring gaps $1,G$, since its sibling
+is a first difference zero. Repeating a gap nonzero modulo three
+would visit every residue in three consecutive primes, which all
+exceed three here. Hence $3\mid G$, so
+$$
+           H=2^{2a+1},\qquad G=2^{2a+1}+1.
+$$
+This combines (3) with the [repetition test for the opening](GILBREATH-POWER-PERIODS.md#a-raw-gap-of-at-least-ten-throughout-the-proposed-wedge).
+For example, at fixed $G$ an odd arrival in (2) with **total loss
+four** has exactly four paid dates, all of amount one. The only
+possible sources start at $9,33,129,\ldots$ in half units. Total
+Nim weight four alone would allow larger payments.
+
 ## A short candidate list at fixed paid Nim weight
 
 Let $V=\sum_{m_j>0} w(j)$ with
