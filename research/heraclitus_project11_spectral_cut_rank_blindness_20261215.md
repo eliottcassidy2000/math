@@ -1,0 +1,3 @@
+# Rank-only spectral cut blindness
+
+[Original archive ledger and full proof](https://github.com/eliottcassidy2000/absolute-shtuka/blob/68f0612e53ce0ec8d1bc66cbf2a9f17c65fae526/sources/heraclitus-project11-spectral-cuts-sharp-rank-repair-20261215.md). Across a single named cut with outgoing and incoming ranks b,c, the nearest block-diagonal operator is at rank distance max(b,c), not b+c. Across every cut of an ordered 2m-atom chart, the same two rank tapes can allow all repair ranks from m through 2m−1 on unit atoms. The hidden register is the number of cycles of the named transport; two-atom cuts recover it for block permutations. Conversely there is no claim for arbitrary off-diagonal blocks, p-adic precision, or the original Lean algebra's real-valued rank completion.
