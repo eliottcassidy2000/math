@@ -19,7 +19,7 @@ In that regime the conditioned wheel itself satisfies D/X→1, not just log log 
 
 The [moving rare-band proof](https://github.com/eliottcassidy2000/math/blob/e96c0069edb91f94a2a6865dce329fdf5fe5f0ef/research/gilbreath-wheel-three-flip-double-exponential-left-tail.md) gives the ingredients even outside its stated moving band. For any κ<C and 0<δ<1/2, uniformly in X and for all sufficiently small r,
 ```
-Pr_X(R(D)≤r) ≤ B_δ exp(−δ exp(exp(κ²/r²))).
+Pr_X(R(D)≤r) ≤ B_δ exp(−δ exp(κ²/r²)).
 ```
 Indeed the deterministic lower bound for R implies a wheel with R≤r is doubly exponentially large in 1/r², so its distinctness error O(1/D) is o(r). Then U(D)=U(N(D))≤r+o(r), and the deterministic lower bound for U forces N(D)≥exp(exp(κ²/r²)). The uniformly bounded empirical δ-moment of N(D) gives the inequality. Also the deterministic minimum over odd D≤X is at least (C−o(1))/sqrt(log log X): the finitely many small D have positive R, and for large D use monotonicity of log log.
 
