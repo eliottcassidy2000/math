@@ -4,11 +4,11 @@ Let (Z,W,U) be prescribed 2-adic first, second and third power sums of N marked 
     
     Z ≡ W ≡ U (mod 2),     2(Z+U)−W ≠ 0 (mod 8).
 
-For every N≥9, the common parity condition alone is necessary and sufficient for a mixed representation. Both assertions construct a seed with three distinct residue classes modulo 4. Thus the [eight-slip rectangular decoder](https://github.com/eliottcassidy2000/math/blob/0ef7ddb18c0997c2a017d7a0f8c172e1f9b3801f/research/roth-eight-dyadic-slips-exact-parity-moment-decoder.md) can remove its finite certificate *and* its table-based seed construction. The [three-bit description](https://github.com/eliottcassidy2000/math/blob/4abbf477aeffec63943adaf1dd99f32b95635f45/research/roth-eight-slip-mixed-moment-three-bit-decoder.md) gives the same acceptance condition from counting; the construction below proves sufficiency without that count and applies past eight.
+For every N≥9, the common parity condition alone is necessary and sufficient for a mixed representation. Both assertions construct a seed with three distinct residue classes modulo 4. Thus the [eight-slip rectangular decoder](https://github.com/eliottcassidy2000/math/blob/0ef7ddb18c0997c2a017d7a0f8c172e1f9b3801f/research/roth-eight-dyadic-slips-exact-parity-moment-decoder.md) can remove its finite certificate *and* its table-based seed construction. The [three-bit description](https://github.com/eliottcassidy2000/math/blob/4abbf477aeffec63943adaf1dd99f32b95635f45/research/roth-eight-slip-mixed-moment-three-bit-decoder.md) gives the same acceptance condition from counting; the construction below proves sufficiency without that count and applies past eight. Independent table-free eight-slot constructions are [the mod-4 occupancy switch](https://github.com/eliottcassidy2000/math/blob/8d1f6d898b4f71a982fc66f1572d144ecf5f96fd/research/ramanujan_roth_eight_slip_mixed_moments_table_free_lift_20261215.md) and [the three-mark moment chart](https://github.com/eliottcassidy2000/math/blob/3e71256ac4e01b354919a6247a84675b4b271654/research/roth-eight-dyadic-slips-table-free-marked-moment-charts-20261215.md).
 
 ## Step 1: choose the occupancy counts
 
-For a packet mod 4 let o be the number of odds, a the number of 2s, and b the number of 3s. The four counts indexed by residue are (N−o−a,o−b,a,b). In addition to parity, the polynomial identity 2(r+r³)−r² = 5 mod 8 for odd r and 0 mod 8 for even r gives the necessary relation
+For a packet mod 4 let o be the number of odds, a the number of 2s, and b the number of 3s. The four counts indexed by residue are (N−o−a,o−b,a,b). In addition to parity, the polynomial identity 2(r+r³)−r² = 3 mod 8 for odd r and 0 mod 8 for even r gives the necessary relation
 
     o ≡ 3[2(Z+U)−W] (mod 8).
 
