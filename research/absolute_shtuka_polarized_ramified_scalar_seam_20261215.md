@@ -1,0 +1,11 @@
+# The ramified obstruction survives determinant one and exact cyclic order
+
+This strengthens the [ramified scalar seam](https://github.com/eliottcassidy2000/absolute-shtuka/blob/964845d72278383c79a0e30cadd164f06999a0f8/notes/ramified-scalar-seam-smith-budget-20261215.md) and contrasts with the unramified odd-prime residue test. Fix an odd prime p. Let K be a p-adic field containing a primitive pth root ζ, choose a uniformizer a of K, and let L=K(π) with π^p=a. Eisenstein gives a cyclic totally ramified extension of degree p, with θ(π)=ζπ. Write D=diag(1,ζ,…,ζ^(p−1)), let P cyclically shift the p basis vectors, and take F=Dθ and G=P.
+
+Both coefficient matrices are in SL_p: det D=ζ^(p(p−1)/2)=1, and det P=(−1)^(p−1)=1. Moreover F^p=G^p=I and FG=ζGF, including at the wrap. Their adjoint actions commute. The scalar norm is one, and the commutator has order p, as demanded by the determinant. Nonetheless ζ=θ(π)/π has valuation class 1 mod p, so there is no integral repair, *even without* the determinant or prescribed-order constraints.
+
+Set b=v_L(ζ−1). The first bad quotient is O_L/π^(b+1), since θ acts trivially on that quotient while ζ does not, and below it the original two arms already meet all constraints. For K=Q_p(ζ_(p^n)) we have b=p^n, so this is unbounded depth at fixed rank p and fixed p. At the first bad quotient, no replacement of the arms that preserves their full adjoint actions and coefficient actions can help: two such replacements differ only by scalars, since the centralizer of the matrix units is scalar over every coefficient quotient. Thus the obstruction lifts to the full marked matrix algebra on a rooted tournament, not just one chosen pair of representatives.
+
+The lattice fixed by F has base-change Smith valuations 0,1,…,p−1 by the explicit basis π^(−t)e_t. The field repair G/π changes the lattice; for example its determinant is a^−1. The unit repair that would be needed to preserve the original integral chart doesn't exist.
+
+**Source-facing check.** In the identification problem, distinguish the residue Frobenius of an unramified coefficient extension from ramified coefficient automorphisms used on refinements or comparisons. The latter can carry a new invariant despite passing norm, determinant, and order tests. This is not evidence that the released construction uses this ramified Kummer chart.
