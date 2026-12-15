@@ -1,0 +1,29 @@
+# Which scalar target reads recover a collided jet?
+
+The [project-zeros shared-representative audit](https://github.com/eliottcassidy2000/absolute-shtuka/blob/ff978a1f237646e8a5b15569578ec1b694ccc4c7/sources/heraclitus-project-zeros-three-node-shared-representatives-small-primes-20261215.md) concerns the actual adapter. The [integral three-node comparison](https://github.com/eliottcassidy2000/absolute-shtuka/blob/3a4210b1cabea32de6f3b4f2adbd7e6fa4943ea4/sources/hadamard-project-zeros-three-node-integral-jet-20261215.md) finds a dual-number direction at 2 and 3 and checks target 6. This note asks which collections of *scalar* evaluations can recover a direction, including when the target itself is allowed to change.
+
+## Three nodes: changing the target works at 3, not at 2
+
+Work with the unique quadratic representative f of an element of Z[t]/(t(t−2)(t−3)). Evaluating at a general integer is a linear read of that representative, not an algebra map from the quotient. In the local charts, when the base and the independent coordinate are given, the coefficients of the collision jet are:
+```text
+p=2: b=f(2)=a+2δ ; jet coefficient at target u = u(3-u).
+p=3: c=f(3)=a+3δ ; jet coefficient at target u = u(u-2).
+```
+So **no integer target exposes the first binary jet digit at base precision**: u(3−u) is always even. Among individual targets the exact minimal valuation is one, attained at u=1,2 mod 4. At 3 the first jet digit is directly visible exactly at u=1 mod 3. This is exactly the target class where the interpolation coefficients on three *arbitrary independent coordinates* are not all integral. The evaluation is nevertheless integral on the valid collision lattice of polynomial values. For example, f=t(t−2) gives the jet f(3)/3=1 and f(1)=−1, while every legal target u≠1 mod 3 returns zero mod 3. At 2 use f=t(t−3), with f(2)/2=−1 and zero mod 2 at every integer target. In both cases pairing with the zero polynomial gives a global indistinguishability witness. Multiplying those examples by p^(h−1) hides a digit at every precision h, no matter how many targets are read.
+
+## Complete law for allowed target classes
+
+Let L be the lattice of polynomial representatives of degree less than D over Z_p. Suppose the target set is a union of r nonempty, complete residue classes mod p. For j=0,...,D−1 put
+```text
+m_j = floor(j/r),            e_j = m_j + v_p(m_j!).
+```
+The Smith valuations of the universal evaluation map (all allowed targets, equivalently a finite bank) are exactly e_j. Mod p^h its image is the direct sum of cyclic groups of orders p^max(h−e_j,0). In particular:
+- the number of low coefficient digits invisible to **all** same-precision reads, counted with multiplicity, is sum_j min(h,e_j);
+- the minimum clean common-precision bank that captures **all possible target readings** mod p^h has exactly as many probes as there are e_j<h;
+- to recover all coefficients mod p^h, in a bank using a common higher precision, the minimum precision is h+e_(D−1).
+
+**Proof.** Use the elementary [Bhargava p-ordering](https://collaborate.princeton.edu/en/publications/p-orderings-and-polynomial-functions-on-arbitrary-subsets-of-dede/) construction. If the classes are a_0,...,a_(r−1), choose x_j=a_(j mod r)+p floor(j/r). Let N_j(t)=product_(i<j)(t−x_i). Cross-class factors are units. Among the classes, each contains m_j or m_j+1 previous points and its older normalized points are consecutive from zero. Hence N_j evaluated anywhere in an allowed class has valuation at least m_j+v_p(m_j!), since a product of k consecutive integers is divisible by k!. At t=x_j the bound is attained exactly. The N_j form a monic triangular basis of L. The first D evaluation rows are lower triangular in this basis; after factoring p^e_j out of column j they become an invertible matrix over Z_p. All further rows also factor through those same normalized columns. This proves the universal Smith list and that the initial bank of e_j<h reads suffices at precision h (the omitted basis columns vanish on all targets). Fewer coordinates cannot contain a copy of the image: its subgroup killed by p has rank equal to the number of its nontrivial summands. For the recovery precision, the same diagonal map proves both sufficiency and necessity; below h+e_j the corresponding coefficient loses information even under universal reads.
+
+For a target set defined deeper in a residue tree, there is an exact recursive rule. At each node divide retained branches by p after subtracting their residue. If the child lists of Smith exponents are e^(a)_j, merge their nondecreasing lists j+e^(a)_j, omitting empty branches. The next target is chosen from the child giving the next least entry. The j earlier targets in that child contribute j for their common p-prefix; all other branches contribute zero. Induction for a finite-depth union of full cylinders, starting with e_j=v_p(j!) on a full branch, proves the same optimality and precision formulas. This separates a branch-selection policy from the cost of actually observing a digit.
+
+For the three-node adapter's scalar legal integer targets, 2-adic closure is all Z_2 (the mod-3 restriction does not remove any binary residue), and the 3-adic closure has r=2. In either case D=3 gives exponents 0,0,1. The native targets 0,2,3 already attain both universal Smith lists. Allowing all targets at 3 instead gives 0,0,0; for example 0,1,2 suffice. Allowing more same-precision scalar reads at 2 cannot remove the kernel. A literal jet read or one higher output digit does remove it. A check enumerating quadratic coefficient triples through p^3 gave kernel sizes 2 at p=2, 3 at p=3 with the restriction, and 1 at p=5. The statements are about the scalar comparison, not a construction or Lean verification of an integral projective model.
