@@ -96,10 +96,11 @@ const hits=(x,y,z)=>{
 
 const counts={};
 for(let i=0;i<3;i++)for(let j=i+1;j<4;j++)for(let k=j+1;k<5;k++){
- let n=0;
+ let n=0; const types=new Set();
  for(const A of Men[i])for(const B of Men[j])for(const C of Men[k])
-  if([1,2,3,4].every(t=>hits(A.t[t],B.t[t],C.t[t])))n++;
+  if([1,2,3,4].every(t=>hits(A.t[t],B.t[t],C.t[t]))){n++;types.add([A,B,C].map(W=>W.t.slice(1).map(F=>F.length).join('')).join('/'));}
  counts[''+i+j+k]=n;
+ for(const type of types)if(!['1111/1111/1111','1111/1111/1161'].includes(type))throw Error('unexpected intersection types');
 }
 if(counts['012']!==16||counts['134']!==23||Object.values(counts).reduce((s,v)=>s+v,0)!==39)throw Error('three-phase count');
 console.log(counts);
