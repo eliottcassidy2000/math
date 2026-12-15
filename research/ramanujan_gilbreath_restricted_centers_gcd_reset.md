@@ -1,0 +1,21 @@
+# Bounded reflection registers with restricted centers
+
+The [unrestricted midpoint reset](https://github.com/eliottcassidy2000/each-problem/blob/336bf563f5d970a9b706e7f3589521355aa8c2b0/gilbreath/reflection-register-sharp-reset-word.md) uses whichever center it wants at each step. For a nonempty set C of allowed positive centers in {1,...,A}, put g=gcd(C). The smallest reachable image of the full address register [0,A] has exactly **g+1 addresses**. Hence a coprime center alphabet is sufficient for parity reset even if no center is 1. The timing can be linear instead of logarithmic. This is a theorem about the [bounded inverse-fold ledger](https://github.com/eliottcassidy2000/math/blob/1f2d825a1b034113f7f0054d0f79344796e3f056/research/gilbreath-hole-ledger-bounded-reflection-register.md), not about which centers occur in consecutive-prime rows.
+
+Let F_b(x)=|x-b|. Images of integer intervals are integer intervals, of nonincreasing width. Address compositions are in the reverse of chronological data updates. For the lower bound, after any composition each output at x is congruent to either sign of x plus the same sum of centers modulo 2g. This follows because every center is equal to its own negative modulo 2g. Hence a collision can only merge x,y with x≡±y mod 2g; there are g+1 such classes already in [0,g].
+
+For the upper bound, take any attainable interval of minimal width w, with midpoint y; all further letters and words then act isometrically on that interval, because they cannot decrease width. In particular its evolving midpoint follows the fold maps and stays at least w/2 from zero. Pick a=min C and put T(x)=dist(x,2aZ). Sufficiently many repeated F_a move all of [0,A] into [0,a]; using an **even** number of repetitions realizes T there, since T(F_a(x))=a-T(x). Normalize the minimal interval that way, and let its new midpoint be y in [0,a].
+
+For b in C, a step F_b followed by the normalization realizes y↦T(b-y) on [0,a]. Conjugating by F_a on that interval gives y↦T(b+y), using the evenness, periodicity, and half-period symmetry of T. Consequently, if the midpoint T(t) is reachable, so is T(t+b): choose the sign according to whether t≡T(t) or -T(t) mod 2a. Repeated positive shifts generate the same finite subgroup modulo 2a as signed shifts, namely the multiples of g. Thus some reachable midpoint is dist(y+kg,2aZ)≤g/2. It must still be at least w/2, giving w≤g.
+
+On reaching width g the collision classes are exactly the folded residues modulo 2g, since the lower bound separates them and there are just g+1 outputs. Any subsequent allowed center acts on these classes either trivially or by reflection j↦g-j, according to the center modulo 2g. The emitted ledger is then periodic with period dividing 2g in the absolute address: a query at B+s reads the old record at B-s, and these are symmetric around the current ceiling B. Differences of successive ceilings are multiples of g, so the common folded-residue pattern is preserved as B moves. Period 2g can be attained by assigning one distinguished bit to folded residue zero. Earlier frozen holes are not healed.
+
+## Exact timing for a sparse alphabet
+
+For C={A-1,A} and A>=2, the shortest reset has **2A-3** letters. F_A never shrinks any interval on [0,A]. F_(A-1) can shrink width only by one, since its right arm has length one, and each strict decrease returns an interval [0,d] with d≤A-1. Two strict decreases therefore cannot be consecutive. Starting at width A, use A-1 once, then the pair A, A-1 repeatedly in address order: on [0,d] for 2≤d≤A-1 this pair returns [0,d-1]. This achieves the lower bound.
+
+## Replay
+
+For each A=1,...,12 and each of its 8,178 nonempty positive-center alphabets in total, breadth-first search on integer intervals recovered the minimum width g. The largest shortest-reset length at each A>=2 in that range was 2A-3, attained by the stated pair; no universal upper bound of 2A-3 is asserted here. For an interval [u,v] the successors under a center b are [u-b,v-b] if b<u, [b-v,b-u] if b>v, and [0,max(b-u,v-b)] otherwise.
+
+The result does not give an actual-prime reset word: even a bounded driver with gcd-one alphabet may avoid all reset words in its chronological sequence. The next question is which forced subwords of a given driver suffice to reach its algebraically available minimum.
