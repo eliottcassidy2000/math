@@ -28,6 +28,7 @@ Build the state rows from the [pinned triple closure](https://github.com/eliottc
 const data={dest:q.slice(n),h:[...h.slice(n)],P,A:A.map(String)};
 ```
 ```js
+(function(data){
 const {dest,h,P,A:AA}=data;const A=AA.map(BigInt), K=dest.length;
 const bi=i=>1n<<BigInt(i), low=x=>x&-x;
 const G=A.reduce((s,_,i)=>s|bi(i),0n);
@@ -119,4 +120,6 @@ for(let j=0;j<cols.length;j++){
  }
 }
 
+
+})(data);
 ```
