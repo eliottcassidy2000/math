@@ -1,0 +1,7 @@
+# Two exact limits that require boundary control
+
+[Project 11 grid atoms](https://github.com/eliottcassidy2000/absolute-shtuka/blob/a180da99140416841a88673ca0ff4de3ac3be7b3/sources/heraclitus-project11-frame-window-grid-atom-budget-20261215.md): the sampled axis proof only uses cut locations in Z[1/p], and each precision leaves exactly the spectral atom mass on its cut grid in the diagonal model. A fixed initial grid does not test all magnifications. This does not remove analytic hypotheses from the frame motion theorem.
+
+[Connell–Dujella local twist choice](https://github.com/eliottcassidy2000/math/blob/bf29bf3e3da5ae130eb0c497b96e5513fbe44570/research/heraclitus_connell_dujella_local_twist_selected_dyadic_moments_20261215.md): finite dyadic Chebotarev gives a limiting joint distribution but not convergence of an unbounded prime mean. Taking the smaller local order introduces a determinant tail, allowing Brun–Titchmarsh to close all log moments and powers below one over actual good primes. A fixed finite menu is not interchangeable with local nonsquare choice.
+
+Transfer: both distinguish finite-window correctness from a removable limiting error. The dyadic prime tail proof is not a construction of a Project 11 interpolation frame, and the grid theorem is not prime equidistribution.
