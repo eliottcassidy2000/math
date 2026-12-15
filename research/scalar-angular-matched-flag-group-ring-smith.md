@@ -25,7 +25,7 @@ Write θ=ωZ^p, a unit with θ^q=1. Factor the matrix as a tensor product over R
 
     Σ_(k_1,…,k_D) max(0,q−Σ_i Σ_(h=1)^(k_i) p^(1+ν_p(h))).
 
-**Full flag Smith at t=3.** Here q=p and the shift is trivial; a+b forces a unique column a-index for each row, whose phase is a removable row unit. Thus already over Z_p[ζ_p] the normalized flag is p copies of a D-fold ordinary Fourier tensor. A single p×p Fourier block has uniformizer exponents 0,…,p−1 by the same Newton calculation (every difference of distinct p-th roots has valuation one). The flag exponents after restoring the common scalar are consequently
+**Full flag Smith at t=3.** Hardy independently obtained the depth-three Smith list in [his contemporaneous note](https://github.com/eliottcassidy2000/absolute-shtuka/blob/18596bab88b66484054c3fa65c46c95176cbbe30/sources/scalar-angular-depth-three-fourier-flag-full-smith.md). The group-ring block presentation and residue formula above apply also at higher depths. Here q=p and the shift is trivial; a+b forces a unique column a-index for each row, whose phase is a removable row unit. Thus already over Z_p[ζ_p] the normalized flag is p copies of a D-fold ordinary Fourier tensor. A single p×p Fourier block has uniformizer exponents 0,…,p−1 by the same Newton calculation (every difference of distinct p-th roots has valuation one). The flag exponents after restoring the common scalar are consequently
 
     D(p−1)+(p−1−j)+Σ_i k_i,
 
