@@ -52,3 +52,7 @@ function census(p){
 }
 for(const p of [7,11,13,17,19,23,29,31,37,41,47,53,61,71,89,101])console.log(census(p));
 ```
+
+## Exact local obstruction places of the normalized orientation
+
+The torsor has no point over Q₂, Q₅, or the reals, and has a point at every other completion of Q. For p other than 2 and 5, smooth good reduction and the finite-field point on a genus-one curve give a Q_p point by lifting. At five, the reduction is 2(t²+4t+2)² and the quadratic has no root on P¹(F₅) (discriminant 3). Thus every primitive projective parameter produces a nonsquare unit. At two, if exactly one of the numerator and denominator of t is even, homogeneous Q is 3 mod 8, so −Q is 5 mod 8. If both are odd, take the denominator as a unit and use t odd; Q(t) is 12 mod 32. Hence −Q/4 is again 5 mod 8. There is no binary square in either case. The real obstruction was shown above. At t=2, Q=3, so the explicit point with ordinate sqrt(−3) splits the torsor over Q(sqrt(−3)). This one field is the unramified quadratic at both bad finite places, and is complex at infinity. This gives an exact local obstruction profile, not a claim of a Hasse failure.
