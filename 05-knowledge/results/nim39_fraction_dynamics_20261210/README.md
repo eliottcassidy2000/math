@@ -6,6 +6,8 @@ The [Gilbreath proof routes](GILBREATH-PROOF-ROUTES.md) connect the first bad wa
 
 The [all-payment bound](GILBREATH-EXIT-PACKING.md) gives $O_k(\log^k(T+2))$ separated runs from one source through $k$ payments. The [prime application](GILBREATH-LIVE-SWITCHES.md) forces logarithmic loss on actual winners under explicit depth and location conditions. The [wheel construction](GILBREATH-WHEEL-LIFT.md) shows why even a growing list of divisibility tests can leave cheap winners.
 
+The [exceptional wall winner](GILBREATH-PROOF-ROUTES.md#what-survives-on-the-exceptional-wall-winner) has a second late odd payment at an odd first failure. The disjoint-switch requirement now reaches every fixed power below one. On synthetic tapes [one switch can escape a payment that every other switch makes](GILBREATH-SOLE-SWITCH.md).
+
 The [growing-depth Gilbreath results](GILBREATH-GROWING-CUTS.md) connect moving prime windows, sparse Sierpiński paths, the quarter-circle staircase and comparison choices hidden from Rule 90.
 
 The same eight addresses support several games. Four distinct occupied addresses give the cleanest equivalence: the player can win the four-coin sliding game exactly when the occupied addresses have nonzero XOR, exactly when gated cube incidence has rank four, exactly when the corresponding difference automaton has image equal to kernel. On the full $8\times8$ board a different question arises: how much of a population of two-heap games is visible to the 39 independent chess-line readings? Six independent integer counts and one additional parity survive.

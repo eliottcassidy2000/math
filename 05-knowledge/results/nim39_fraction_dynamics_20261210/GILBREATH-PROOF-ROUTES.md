@@ -42,6 +42,17 @@ separate four-runs by paths paying positively at most $k$ times. In fact all sou
 
 **OPEN.** Large origins can afford losses and the selected apex can still trace to an exceptional branch. The number of paid dates need not agree on paths with equal total loss. A sufficient next step would be to exclude all low-loss candidates in the actual backward cone of the chosen endpoint, or to rule out the stage by its length. None of the counting results proves safety of the wall.
 
+## What survives on the exceptional wall winner
+
+Suppose $n$ is a first failure of height $h$. At the last earlier one $s$, the selected path goes through $X=h+1$ in column $u=n-s$ and then pays one at $s+1$. The following results concern that path or its exact support.
+
+* [Four dates](GILBREATH-FOUR-DATES.md). Actual primes exclude the long silence after dates 1 and 2 in the wheel lift near the wall. With exactly four payments and total paid Nim weight at most six, only $O((\log N)^6)$ arrivals through depth $N$ of this form can occur. Counting these candidates cannot settle the first one.
+* [Odd wall clock](GILBREATH-ODD-WALL-CLOCK.md). For odd $h$, a second odd payment before $s+1$ occurs later than $n^{1-\delta}$ for every fixed $\delta>0$ at sufficiently large $n$. This is separate from two early payments. If the first two are at 1 and 2, there must be at least **five**.
+* [Disjoint supports through power depths](GILBREATH-CUT-PACKING.md). At every $d\le n^\alpha$, $\alpha<1$ fixed, the support of $X$ contains a growing number of separated parity switches. The unconditional proof combines a shrinking-window result with [dyadic rank in power bands](GILBREATH-RANK-BANDS.md) under its stated spectral hypothesis and a [two-factor Pascal identity](GILBREATH-ODD-SUPPORT.md). For even $h$ a late arrival through a strip of multiples of $X$ also faces the [binary prefix and moving zero constraints](GILBREATH-BINARY-PREFIX.md).
+* [Retimed first failures](GILBREATH-RETIMED-SIX.md). Synthetic tapes retain weights $1,1,2,2$, many disjoint supports and nearly linearly many unpaid turns. One inverse construction [passes arbitrary odd wheels](GILBREATH-RETIMED-WHEEL.md). Another makes the selected switch [the only one to escape date three](GILBREATH-SOLE-SWITCH.md). Consecutive primes exclude both full constructions through the scarcity of zeros on a fixed shallow row.
+
+**OPEN.** An even first failure of height two through $X=3$ still admits no known contradiction here. The relevant challenge is to rule out the one cheap entrance without assuming that any positive fraction of the other entrances is cheap.
+
 ## Which estimates would suffice
 
 For a positive interval of span $d$ let $M$ be its maximum and $q\ge3$ its difference gcd. Keep only odd normalized Pascal reads. On the first $N$ prime half-gaps the estimate
@@ -75,7 +86,9 @@ for test in gilbreath_first_failure.py gilbreath_positive_records.py \
             gilbreath_low_origin_runs.py gilbreath_paired_masks.py \
             gilbreath_double_exit.py gilbreath_exit_packing.py \
             gilbreath_one_exit_lower.py gilbreath_switch_blocks.py \
-            gilbreath_live_switches.py gilbreath_wheel_lift.py
+            gilbreath_live_switches.py gilbreath_wheel_lift.py \
+            gilbreath_weight_six.py gilbreath_retimed_wheel.py \
+            gilbreath_single_cheap_switch.py
 do
     python3 -B "$test"
 done
