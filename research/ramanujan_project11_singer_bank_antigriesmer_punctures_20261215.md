@@ -4,6 +4,8 @@ The [degree-seven Fano packet](https://github.com/eliottcassidy2000/math/commit/
 
 For prime power q and rank r>=2, set E=q^r−1, n=E/(q−1). Take a primitive degree-r polynomial f(T) over F_q, and let F be q-Frobenius on K=F_(q^E). The coefficient space U=ker f(F) has dimension r over F_q: its associated degree-q^r linearized polynomial is separable and divides X^(q^E)−X by composition. In the basis of the first r consecutive Moore rows, all further rows obey the recurrence f and have coordinates of T^i mod f. The first n exponents therefore give one representative of each projective point of PG(r−1,q): multiplying by T cycles the nonzero elements of F_(q^r), and its projective order is n. Use distinct positions among these n public phases. In the binary case n=E, so this uses the entire exponent bank.
 
+**No partial descent on a subspanning bank.** In consecutive Moore coordinates, the row span of a chosen bank is the scalar extension of an F_q-subspace, because every address vector in those coordinates is defined over F_q. Frobenius acts semilinearly in these coordinates and its linear part is multiplication by T mod f. Thus the intersection of all conjugate bank spans is the scalar extension of the largest T-stable F_q-subspace inside that span. Irreducibility of f makes this intersection zero unless the bank spans rank r. The restriction to bank spans matters: arbitrary K-subspaces need not come from F_q in these moving coordinates.
+
 Every nonzero functional is nonzero on exactly q^(r−1) bank points. To survive t erased positions let g=q^(r−1)−t−1. A point set D can be omitted iff every functional is nonzero on at most g points of D. In particular g<0 is impossible, and for g>=0
 ```
 |D| ≤ g + floor(g/q) + floor(g/q²) + ... .
