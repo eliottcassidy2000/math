@@ -30,7 +30,7 @@ Var(observed score) = sum_t E[S_{t−1}^T P_t S_{t−1}]
 ```
 The inequality uses P_t≤I and E||S_{t−1}||²=sum_{s<t}E[d_s]. This proves the all-binary bound, and the upper fraction 2α−α² for n~αq exact reports followed by adaptive bits.
 
-If the projections are fixed in advance, the exact formula is instead sum_{s<t} tr(P_s P_t). Each pair involving a binary endpoint then contributes at most one. Even cycling through every possible binary partition in a predetermined schedule buys only O(k²) variance beyond the known prefix, compared to order q³. Equal fixed partitions recover the usual rank formula. The adaptivity is in the *choice of contrast*, not hiding an extra label in the report: the reader can reconstruct the seen set from the already exposed prefix.
+If the projections are fixed in advance, the exact formula is instead sum_{s<t} tr(P_s P_t), also derived in the [concurrent rotating-pool note](https://github.com/eliottcassidy2000/math/blob/8ece98298f0d85028c2db2236fb9668a82c6e5f4/research/reconnection-rotating-pools-projector-overlap.md). Each pair involving a binary endpoint then contributes at most one. Even cycling through every possible binary partition in a predetermined schedule buys only O(k²) variance beyond the known prefix, compared to order q³. Equal fixed partitions recover the usual rank formula. The adaptivity is in the *choice of contrast*, not hiding an extra label in the report: the reader can reconstruct the seen set from the already exposed prefix.
 
 ## Archive and scope
 
