@@ -39,3 +39,20 @@ One cut cannot remove the original shared-seed obstruction. No arc may contain f
 For p=7, primitive g=3 and λ=5 the six phases in cyclic order are (0,5,13,15,16,38) on a 42-cycle. There are 252 three-cut choices of type 2+2+2, all exact; 2,580 more of type 1+2+3 work mod 49. No 3+3 choice of two cuts works, including the normalization with degree-one carry on five marks after field extension. [Replay](https://github.com/eliottcassidy2000/math/blob/9299e470e86653cf50357f52a2a08d9430bac8e2/04-computation/project11_two_linked_triples_wronskian_20261215.cjs) checks these exact labelled cut counts and the Wronskian's leading order for pairs of triples at p=5,7,11,13,17.
 
 The [Hesse puncture matroid](https://github.com/eliottcassidy2000/math/commit/17ef56490ac86eb97e80e35acc5a29d673108764) has exact multiplicative redundancies; here two separate reductions share one line and the noncommuting y-register records the obstruction. Cutting a clock link is not deleting an incidence row in that fixed chart. This is a scoped arithmetic model, not an identification of the source-selected Lean pivot or a global shtuka.
+
+## One scalar names a linked triple that must fail on a proposed line
+
+The [independent shared-slope proof](https://github.com/eliottcassidy2000/math/commit/f410e4002310ce39fbab468387f3bfa1ba7a717d) asks for a marked read that identifies a failed triple, not just a contradiction. Here is an exact one-scalar decoder, including on lines with the wrong top slope digit.
+
+For the two operators A,B normalized to leading δ², set r_A=A c+y Aℓ−(A/δ)P−γ_A and likewise r_B. A compatible triple has zero residual. Write k for the first difference order of A,B and d=p−k−2. The Wronskian proof gives
+```
+[y^d](B r_A−A r_B)=λ [y^(p−1)]ℓ
+```
+for a known nonzero λ: multiply the leading Wronskian coefficient by (p−1)(p−2)…(p−1−k). Higher differences and all lower slope terms miss degree d. But [y^(p−2)]r_A=2[y^(p−1)]ℓ+1, because A begins with δ² and P is monic. Therefore the two named linear readouts
+```
+q_A = [y^d] B r_A − (λ/2)[y^(p−2)] r_A,
+q_B = [y^d] A r_B
+```
+satisfy q_A−q_B=−λ/2, a nonzero constant, on *every* proposed line. Read only q_A. If it is nonzero, name A as a failed triple. If zero, name B. The read is one linear combination of coordinates of A's own projected residual, not joint access to both residuals. It differs from the [same-seed two-face read](https://github.com/eliottcassidy2000/math/commit/eef7314123a9e7beb5374bd7f110957fac1f416f): the triple seeds have been eliminated independently, and the additional high-coefficient term makes the shared slope cancel.
+
+This observer takes exactly one clean read, two with one erasure, or three with one lie if repetition is allowed. Repeat q_A for the upper bounds. For the lower bounds use a line supporting A and a line supporting B (individual triple lifts exist). The other triple is impossible on each, so the required answers differ. With one query erased there is no information. With at most two (even adaptive) queries, take the first reported symbol from the first line and the second reported symbol from the other line at the resulting query; the same transcript requires at most one corruption on either line. These queries name a triple incompatible with the supplied line; they do not find a successful repartition or descend a line across primes.
