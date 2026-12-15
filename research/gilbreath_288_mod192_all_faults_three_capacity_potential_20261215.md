@@ -27,22 +27,28 @@ Here the finite transition check applies to arbitrarily large capacities, not ju
 
 For each adjacent pass/fail pair of representative placements exactly its separating cut can distinguish them. It must appear at least 2E+S+1 times or their noisy transcript sets intersect. Repeating each cut that many times and decoding its own majority attains the bound. This uses the marked order, not just the number of bands.
 
+## Localization, even with arbitrary pooled binary reports
+
+The adaptive upper bound already **identifies the band** if the stopping test is changed to at most one live band. No other step changes: the potential has the same formula on nonterminal states, and the compressed test also succeeds with this stricter stopping rule. [A different analytic strategy](https://github.com/eliottcassidy2000/math/blob/1953c91bb818cf47988a4bb6c67f5add82ce6dc6/research/gilbreath-288-mod192-all-lie-and-erasure-budgets.md) independently gives localization with the same named budget.
+
+The matching lower bound for localization holds even when **any subset** of the five bands may be queried by one binary report. After the first informative query keep three untouched candidates on a larger answer side. On a universe of three distinct target identities, every nontrivial binary split is one versus two. The adversary can always choose the reply that charges just the singleton candidate, until one candidate dies. The other two then need their summed remaining capacities minus one. Hence the three-candidate tail costs at least 3(E+1)−1; including the first query and S erasures gives **3(E+1)+S**. This settles the [pooled localization conjecture](https://github.com/eliottcassidy2000/math/blob/a62d8a2e1f03a66bce9a8c8531a8f6a4cc38d2/research/gilbreath-mod192-paired-report-decision-localization-gap.md) for every budget, without settling pooled *decision*.
+
 ```js
-function upper(r){
- const I=r.map((x,i)=>x>0?i:-1).filter(i=>i>=0);if(I.every(i=>i%2===I[0]%2))return 0;
+function upper(r,locate){
+ const I=r.map((x,i)=>x>0?i:-1).filter(i=>i>=0);if(locate?I.length<=1:I.every(i=>i%2===I[0]%2))return 0;
  const s=r.slice().sort((a,b)=>b-a).slice(0,3).reduce((a,b)=>a+b,0);
  const special=r[0]>0&&r[0]===r[1]&&r[0]===r[3]&&r[0]===r[4]&&r[2]>=r[0];
  return s-!special;
 }
-function test(r){
+function test(r,locate){
  const I=r.map((x,i)=>x>0?i:-1).filter(i=>i>=0);
- if(I.every(i=>i%2===I[0]%2))return true;
- return [0,1,2,3].some(k=>I[0]<=k&&I.at(-1)>k&&[0,1].every(side=>upper(r.map((x,i)=>Math.max(0,x-+((i<=k)===(side===0)))))<upper(r)));
+ if(locate?I.length<=1:I.every(i=>i%2===I[0]%2))return true;
+ return [0,1,2,3].some(k=>I[0]<=k&&I.at(-1)>k&&[0,1].every(side=>upper(r.map((x,i)=>Math.max(0,x-+((i<=k)===(side===0)))),locate)<upper(r,locate)));
 }
 let checked=0;
 for(let z=0;z<11**5;z++){
  const r=Array.from({length:5},(_,i)=>Math.floor(z/11**i)%11);
- if(!test(r))throw Error(r.join(","));
+ if(!test(r,false)||!test(r,true))throw Error(r.join(","));
  checked++;
 }
 if(checked!==161051)throw Error("count");
