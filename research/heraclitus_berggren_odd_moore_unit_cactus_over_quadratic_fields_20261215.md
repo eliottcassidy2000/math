@@ -1,0 +1,23 @@
+# Two irrational edges close every odd Moore cycle over one fixed field
+
+This gives a literal unit-distance interpretation of the old [Berggren observer](berggren-pythagorean-moore-observer-lag.md) and [staircase parity boundary](../05-knowledge/results/hardy_staircase_boundary_parity_and_power_balance_20261212.md), not an identification of the two graphs. A finite connected degree-two graph is a cycle. At diameter d its Moore order bound is 1+2d, attained exactly by C_(2d+1).
+
+## A rational strip and its two-edge closure
+
+Take a primitive positive Pythagorean triple a²+b²=c² with a odd, and set u=a/c, v=b/c, D=2u−1. The [Berggren tree](https://kconrad.math.uconn.edu/blurbs/linmultialg/descentPythag.pdf) contains every such triple from its root (3,4,5). Let h=d−2≥0. Start at (0,0) and follow the unit vertical column to (0,h). Continue via
+```
+(0,h) → (u,h+v) → (u−1,h+v) → (D,h),
+```
+then follow the x=D column down to (D,0). The last two edges pass through
+```
+W = (D/2, −sqrt(1−D²/4)).
+```
+The result is an induced unit-distance C_(2h+5). Indeed |D| is strictly between zero and one (2a=c is impossible because c is odd). Opposite columns cannot have a unit chord since their height differences are integral and their horizontal difference lies strictly between zero and one in magnitude. Non-top column sites have vertical distance greater than one from the two interior top sites. Each opposite top contact has squared distance 2(1−u)≠1, and the two top interior sites are at distance one. Finally the squarefree part q of 4c²−(2a−c)² is 3 mod 8 (the numerator is 3 mod 8 and odd square factors are 1 mod 8). Thus W has genuinely irrational height in Q(√q). Its squared distance to a rational point with nonzero height has a nonzero irrational part, so cannot equal one. At height zero the only solutions are the two column bottoms.
+
+For (3,4,5), q=11. Consequently every odd Moore cycle from C₅ onward has such a realization in the single field Q(√11), with exactly one nonrational vertex and two nonrational edge displacements. Both counts are minimal. Rational unit displacements have an odd common denominator in lowest terms and one odd and one even numerator: an even primitive denominator would contradict the square residues mod 4. After translating a connected rational unit graph, reduction of x+y mod 2 flips along every edge. An odd cycle therefore has no entirely rational realization. Nor can exactly one displacement be nonrational, because the sum of the other displacements would make it rational. For C₃ the equilateral construction over Q(√3) attains the same two-edge minimum, and a rational-direction equilateral triangle requires √3 in its coordinate field.
+
+## Infinitely many fields and the literal ternary-tree gluing
+
+For Euclid's primitive triples (a,b,c)=(m²−1,2m,m²+1) with m even, the numerator under the radical factors as (3m²−1)(m²+5). Infinitely many primes divide some 3m²−1 for even m: if there were a finite list, take m a positive even multiple of every prime on it. The value is then >1 and divisible by none. For an odd prime p dividing that first factor, its derivative is nonzero at the root mod p, and p cannot divide the second factor since their indicated linear combination is 16. Lift the even m to a residue mod 2p² avoiding the unique p²-root; then p occurs to odd valuation in the radical numerator. Varying p proves there are infinitely many closing fields, each supporting the entire family of odd cycles.
+
+Now take one copy of any such Q(√11) cycle at every node of the Berggren ternary tree. For each copy keep four distinct rational ports for the parent and the three children (C₅ already has four). Glue each edge of the ternary tree at the corresponding named port. This infinite cactus has an induced unit-distance embedding over the same field. Construct breadth first, rotating each new cycle about its common port by a rational Pythagorean rotation. Every possible undesired distance zero or one between a new non-port vertex and an old non-port vertex forbids only finitely many rotation angles, because its squared distance is a nonconstant affine combination of sine and cosine. There are infinitely many rational Pythagorean rotations, and only finitely many old vertices at each attachment. This preserves rationality of all ports, keeps exactly one irrational vertex per cycle, and creates no undesired contacts. A 3-coloring extends across each articulation, and the odd cycles require three colors. Thus the construction is a literal tree-to-unit-graph transfer but **does not** improve Hadwiger–Nelson. The articulation vertices have degree four; the cactus is not an infinite degree-two Moore graph.
