@@ -4,7 +4,7 @@
 
 Take 0<θ_i<43/117 and nonzero real α_i for i=1,2,3, let T=Σ θ_i, and use uniform ordered triples of distinct integers 1≤n_i≤N to form phases Σ α_i n_i^θ_i mod 1. Then the interval discrepancy satisfies
     lim_(N→∞) N^T D(N) = 1 / (384 |α_1α_2α_3| θ_1θ_2θ_3).
-After centering by Σ α_i N^θ_i, the leading signed interval error is the increment of −B_4({x})/(4! ∏ α_i θ_i), where B_4(t)=t^4−2t³+t²−1/30. Its oscillation is 1/(384 |∏ α_iθ_i|). The sign of the primitive depends on the signs of the coefficients; its oscillation does not.
+After centering by Σ α_i N^θ_i, the leading signed interval error is the increment of B_4({x})/(4! ∏ α_i θ_i), where B_4(t)=t^4−2t³+t²−1/30. Its oscillation is 1/(384 |∏ α_iθ_i|). The sign of the primitive depends on the signs of the coefficients; its oscillation does not.
 
 Proof. First allow repeated indices. Put U_i(h)=N^(-1)Σ_(n≤N)e(hα_i n^θ_i). The fixed-frequency endpoint term, after rotation, is N^(-θ_i)/(2π i h α_iθ_i). The lower endpoint is negligible on a full prefix (ordinary sum/integral error is negligible because θ_i<1/2). To get uniform interval accuracy, take frequency cutoff M=N^(T+η) with fixed sufficiently small η>0. Wang's (7.2) with the classical exponent pair, plus Minkowski on dyadic n-blocks as in his proof, gives
     Σ_(H≤h<2H) |U_i(h)|³/h ≪ N^(−3θ_i) H^(−3) + H^(1/2) N^(−2+θ_i/2).
