@@ -1,0 +1,34 @@
+# Cap-three rare-defect Poisson law, uniformly in the interleaved lane lag
+
+The [interleaved-lane example](https://github.com/eliottcassidy2000/math/blob/e8a4e74e8c3484271e48ceffffa33fab21cfbac0/research/gilbreath-cap-three-any-fixed-window-misses-persistence.md) preserves every visible window statistic up through width r but changes persistence beyond r. The [hidden-Markov critical law](https://github.com/eliottcassidy2000/math/blob/b790bbdb0c2c3b3e7108bb322547ea06adfc2cb6/research/gilbreath-cap-three-hidden-markov-critical-poisson-law.md) used constants depending on the hidden state space. Here the number r of independent fair symmetric Markov lanes may grow **arbitrarily fast**, even faster than the number of tests. Poisson approximation is still uniform. The fix is to measure dependence in each named lane rather than by physical distance through the time tape.
+
+Let a∈[η,1−η] be the common probability of staying in the same bit in a lane; η>0 is fixed. Interleave r independent two-sided stationary lanes. Let the finite tests I_i be intervals with distinct increasing starts, nondecreasing lengths k_i, and shortest length K. For fixed e, a defect anchor A_i means a marked predecessor and at most e marked sites in the test. If μ_K=ΣP(A_i) stays bounded as K→∞, the anchor count has total-variation distance o(1) from Poisson(μ_K), uniformly over this entire range of a and r. If the starts are consecutive, the e-erasure survival probability is exp(−μ_K)+o(1); an earliest deficiency is either anchored or happens at the first interval.
+
+## Intensities from named lane endpoints
+
+For a length-k test put a predecessor at site 0. Its anchored all-zero probability is exactly
+```
+b(k,r,a) = 2^(−k−1)       if k<r,
+           2^(−r)(1−a)a^(k−r)  if k≥r.
+```
+The window on sites 0…k has edges from i to i+r when the latter is contained in the window. For i≥1 let d_i be the degree of i in this graph, and define W=Σ_{i=1}^k ((1−a)/a)^{d_i}. Uniformly in r, for any fixed e≥1,
+```
+P(A_i) = b(k,r,a) · [ W^e/e! + O_{e,η}(k^(e−1)) ].
+```
+For e=0 the probability is b itself. To see this, choose which ≤e test sites to flip from zero. Changing one site away from the predecessor flips d_i transition factors. The only exceptional site adjacent to the predecessor is r, and a pair of adjacent flipped sites shares an edge. Among sets of size e the exceptions involving r or an edge are O_e(k^(e−1)) because the graph has maximum degree two. Every flip set has probability comparable to b by constants depending only on e and η. On the remaining sets the ratios multiply. Expanding W^e/e! loses only O_e(k^(e−1)) to repetitions and those same exceptions. Fewer than e flips also contribute at lower order.
+
+In particular every low-count word has probability comparable to the all-zero word, even conditional on a specified marked predecessor, uniformly in r. A specified test site is marked with conditional probability O_e(1/k) given A_i. Independently, any prescribed word of length d has probability at most (1−η)^d conditional on the entire physical past, since the next symbol belongs either to an unobserved fair lane or to a lane whose last symbol is known. Thus the conditional probability of ≤e marks on a tail of length d is at most O_e((1+d)^e(1−η)^d).
+
+## A dependency neighborhood in lane time
+
+Use the extended support [l_i−1,r_i] for anchoring. Put j in i's neighborhood if two sites in their extended supports belong to the same lane and are within m_i steps *of that lane*, where m_i=ceil(C log(k_i+2)). Include i itself. Take C large in terms of η. This neighborhood may be highly disconnected on the physical line. For k_j≥k_i, the i,j ordered pair is in at least one neighborhood only if their start separation lies within k_i+k_j+O(1) choices around a multiple of r whose multiplier has absolute value at most m_j. At each fixed k_j there are therefore O((m_j+1)(k_i+k_j+1)) possible later neighbors, since starts are distinct. This bound does not grow with r.
+
+For the product term in the [Arratia–Goldstein–Gordon bound](https://dornsife.usc.edu/larry-goldstein/wp-content/uploads/sites/221/2023/06/AGG-1.pdf), the sum over those later neighbors, for each i, is bounded by the exponential tail of
+`Σ_{k≥k_i} O((k+1)log(k+2) (1+k)^e (1−η)^k)`.
+The same bound works for the joint term when supports are disjoint on the physical line, by conditioning on the past through r_i. For physically overlapping supports, the later marked predecessor costs O_e(1/k_i) given A_i, and its required sparse tail beyond r_i has length at least the separation d of the starts. Condition on the physical past through r_i and sum the geometric-polynomial tail over the distinct d. This costs O_e(P(A_i)/k_i). Count each unordered pair at most twice to bound both sums even though neighborhoods can be asymmetric.
+
+For the conditional term, reveal in each lane only its exterior outside the m_i buffer around the support. Conditional on that exterior, the internal chain is a bridge whose law differs from its stationary unconditioned segment by multiplicative 1+O((1−2η)^m_i), uniformly in its endpoint values and length. This is the usual two-state transition mixing applied to the two ends. At most k_i+1 lanes meet the support, and they remain conditionally independent under the lane-wise exterior information. Thus the product distortion is 1+O((k_i+1)(1−2η)^m_i)=1+O(k_i^(-2)) by the choice of C. All events outside i's neighborhood are measurable in that exterior. The three error sums are consequently o(μ_K)+O_e(μ_K/K), uniformly in r. The Poisson assertion follows. With consecutive starts and nondecreasing lengths, a deficient interval with a zero predecessor would imply deficiency of its predecessor interval, because the earlier support is contained in the union with that zero. The first interval has deficiency probability o(1). This proves the survival assertion.
+
+The argument shows why using a physical mixing time proportional to r is unnecessary: one rare test exposes at most k_i+1 lanes, and only logarithmically many steps of each belong in the Poisson neighborhood. The prime-side challenge remains to identify a comparably local relation for actual prime-gap marks; no stochastic independence of primes is assumed.
+
+Archive comparisons: [the affine round-robin](https://github.com/eliottcassidy2000/math/commit/4cc2f76fee43d0134b8464a8f71bd132e3c2a277) organizes dependence by a named difference rather than raw distance; [adaptive Pollock chart reads](https://github.com/eliottcassidy2000/math/commit/0719985c7d0032b340a2a0a0ca1894df98be8e14) show that a count of accessible replies can be different from the geometry of their supports; [the old tournament hole and mod-72 synthesis](https://github.com/eliottcassidy2000/math/commit/45a5101cd69bc1b0346c42f0e18104de464b276b) illustrates a pointed distinction between matching a congruence profile and hitting a target.
