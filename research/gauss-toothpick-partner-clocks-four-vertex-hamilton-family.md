@@ -20,7 +20,7 @@ no flips: transitive, H=1;
 13 only: directed triangle with a source, H=3;
 both: strongly connected, H=5.
 ```
-Any four-class two-arc square contains its unique transitive corner. At that corner an adjacent arc flip is still transitive. Of the three remaining arcs, flipping 03 makes the directed cycle 0→1→2→3→0, unchanged if either chord is also flipped; any square using 03 therefore repeats the strong type. This leaves the two stated arcs, and their double flip yields a strong four-vertex tournament (the path 2→0→1→3→2 is a directed cycle). The five paths at the strong corner can also be read directly by the replay. There are exactly 24 labeled squares, one per transitive order.
+Any four-class two-arc square contains its unique transitive corner. At that corner an adjacent arc flip is still transitive. Of the three remaining arcs, flipping 03 makes the directed cycle 0→1→2→3→0, unchanged if either chord is also flipped; any square using 03 therefore repeats the strong type. This leaves the two stated arcs, and their double flip yields a strong four-vertex tournament (the path 0→3→1→2→0 is a directed cycle). The five paths at the strong corner can also be read directly by the replay. There are exactly 24 labeled squares, one per transitive order.
 
 Encode each round's two directions ±1 by the two arc switches. The direction bits 00 and 11 keep the difference of the two labels fixed; the remaining bits move it by opposite nonzero increments mod 3. Weight a word by z for each H=3 corner and by w for each H=5 corner. With the two starting labels distinct, the full marked, admitted-word enumerator is
 ```
