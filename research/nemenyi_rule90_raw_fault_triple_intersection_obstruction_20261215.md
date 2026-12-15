@@ -27,3 +27,30 @@ For arbitrary 16-element column sets, if a fixed nonzero w is a translation peri
 Ten bits suffice, including without column restrictions: use a two-bit block, a four-bit row address chosen from nine distinct nonzero values, and a four-bit column address. Assign the tag and row address to the row potential and the column address to the column potential. All 576 edge signatures are nonzero and distinct. Thus ten is exact for the protected classes above. The proof leaves open nine bits with more transverse affine directions, or with aperiodic nonaffine column sets. It neither assumes that forest-forest collisions can be forbidden globally nor asserts that late integer Gilbreath rows are determined by their binary signatures.
 
 The relevant structural distinction is the same as in the [marked binary matrix atlas](https://github.com/eliottcassidy2000/abstract-structures/blob/main/concepts/marked-binary-matrix-halves/README.md): a common column coordinate is a mark. Here marks pulled back from separate intersections are incompatible precisely when they produce a four-cycle in the repair forest.
+
+## Reduction when exactly one column pair is transverse
+
+Suppose a nine-bit solution has exactly one pair, A,B, with U_A∩U_B=0. Then their shared signature count is **23**, and in the remaining one-bit quotient V/(U_A+U_B) the two row counts must split as **8+1 and 2+7**, with 8 aligned to 2. After naming A the 8+1 block, there is a specific direction d≠0 in U_A (the difference between the two compatible B row cosets inside U_A) such that both other blocks C,D satisfy
+
+    U_A∩U_C = U_A∩U_D = <d>.
+
+In particular the remaining directions cannot have arbitrary nonzero pairwise intersections.
+
+Proof. All 96 tree edges have at most 32 distinct signatures, as the 480 off-tree signatures are globally distinct and private. Let P be the sum of the six pairwise signature overlaps. A tree signature present k times contributes binom(k,2) to P; counting incidences and using convexity gives P≥96, with equality only when 32 signatures each occur in three blocks. Every nontransverse pair has overlap at most 16, and that overlap is even, by its common nonzero period and the rectangle argument (applied to just that pair).
+
+In the quotient by U_A+U_B, two rows in opposite quotient classes cannot meet, and two rows in the same class meet in exactly one signature. If a compatible class has r and s rows, the rs common cells must be acyclic in both blocks. With at most 16 columns in either block, this gives rs≤min(r,s)+15 when r,s>0. The pair total is also at most 24. The only possible totals left by these necessary conditions are 0, 9, 16 and 23, as verified by:
+```python
+pairs = {}
+for r in range(10):
+    for s in range(10):
+        parts = [(r,s),(9-r,9-s)]
+        if all(not a*b or a*b <= min(a,b)+15 for a,b in parts):
+            count = sum(a*b for a,b in parts)
+            if count <= 24:
+                pairs.setdefault(count, []).append((r,s))
+assert set(pairs) == {0,9,16,23}
+assert pairs[23] == [(1,7),(2,8),(7,1),(8,2)]
+```
+If the total were 16 then all six pairs would have to attain 16 and P=96. In C every column would see exactly one incidence against each of the three other blocks: a shared period prohibits two distinct rows sharing that column against the same block, and each pair attains 16. But each contributing cell sees exactly two other blocks when P=96, so three incidences is impossible. Thus the transverse total is 23, and each nontransverse pair must hit at least 10 (it is even and otherwise the total is below 96).
+
+In each of the eight A rows with two B collisions, the two column coordinates differ by the same d. To see this, write V=U_A⊕U_B⊕F_2 and choose column coset origins as part of the row translations; at fixed quotient bit a B row is marked by its U_A coordinate. Pulling back to the A column coordinates subtracts the same A row translation at both collisions. A has at most one more shared cell beyond its 23 with B. If a direction w≠0,d is a common period of A and C, the A/C overlap in each A row is w-invariant. In any of the eight small rows it contributes nothing unless the spare cell is there, in which case it contributes at most two. The ninth row contributes at most six in that case or at most eight if the spare cell is there. In either case A/C has overlap at most eight, contradicting the lower bound of ten. Apply the same reasoning to D. This is a necessary test for exactly one transverse pair; it does not decide that case nor treat all possible transverse-pair graphs.
