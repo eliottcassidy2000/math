@@ -26,3 +26,6 @@ Example: take the boundary of a triangle with labels 6,10,15. For p=2,3,5, the g
 ## Commutativity is not automatic without the restriction
 
 On the filled edge with product labels 2,6, let the 2-lift put x₁↦2 and x₂↦0. Let the 3-lift put x₁↦x₁ and x₂↦3x₁. These preserve the two quadratic relations and reduce to the respective Frobenius maps. Their composites on x₂ give 6 and 0. So the deletion family remains available, but arbitrary local choices need not glue. This is an obstruction in an explicit finite integral model, not an obstruction to an absolute shtuka or to the released Lean projective construction.
+
+
+**Squarefree corollary beyond antichains.** If every effective vertex label is squarefree, (p a_j\mid a_i) with p|a_i forces p∤a_j. Thus every bad output bit depends only on good input bits, all of which the lift fixes. Every individual p-lift is therefore idempotent, even on the maximal radical order when its effective labels are not an antichain. This does not force different p-lifts to commute: the 2,6 product-order example above already has squarefree effective labels and individually idempotent lifts. Equivalently, each p-lift is a section of the projection to good faces at the level of the generic face set, subject to the marked Möbius divisibilities.
