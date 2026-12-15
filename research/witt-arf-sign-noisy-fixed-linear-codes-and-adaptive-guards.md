@@ -24,6 +24,8 @@ U+1 + max(3,1+ceil(log_q(U+1))).
 ```
 Read the U first entries of the symplectic pairs and their sum. If the checksum agrees, these entries are true and the final sign is a linear read (followed by trace and known correction); obtain it by up to three reports. If it disagrees, the lie is spent, its additive magnitude is known, and the possible first-entry vectors are the reported vector and its U one-coordinate corrections. Any q-ary labels can be assigned to these U+1 candidates with one linear functional up to a common constant. Thus ceil(log_q(U+1)) honest queries identify the correct vector and one more evaluates the sign.
 
+A second adaptive bound is **D+2**, for *any* Boolean function of D field coordinates with one bad reply. Ask all D coordinates and their sum. A nonzero checksum both spends the lie and gives its value if an individual coordinate was wrong. The D+1 candidates are thus the reported vector and a fixed nonzero multiple of each coordinate direction from it. They are affinely independent, so one affine functional can label them by the desired zero/one output. Its constant is known and requires no query. A zero checksum already recovers all coordinates. Take the better of the two upper bounds for the Arf sign; in particular the D+2 argument gives the four- and five-read one-pair strategies directly.
+
 For binary reads the exact adaptive one-lie budgets from the recurrence below are 3 for (U,δ)=(0,1), 4 and 5 for (1,0),(1,1), and 6 in both two-pair cases. The corresponding fixed budgets are 3,5,6,7,9. The recursion exhausts all linear queries, including repeats and queries whose next choice depends on the reported bit. These finite cases are not a general adaptive formula.
 
 ```js
