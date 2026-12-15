@@ -74,3 +74,21 @@ for(const [e,D] of [[0,26804224],[1,28114945],[2,25034754],[4,25165828],[8,26869
  const z=cover(b,Q,H,R,e);if(z.D!==D)throw z;
 }
 ```
+
+
+## Four high ages give a disjoint addition to the two physical lanes
+
+The same test at e=8192,16384,32768,65536 gives these additional cutoffs (e, last starting high block, D):
+```
+8192  375  25632768
+16384  379  25903104
+32768  410  27951104
+65536  393  26869760
+```
+Each of these rows has 65,536 actual odd cells paid before the same fifteen rear blocks. Their ages do not overlap the [width-8192 rank tiling](https://github.com/eliottcassidy2000/math/blob/39649bcfa9288ab9876c6e80122f4b1448aae7b2/research/gilbreath-two-selector-8192-physical-collar-mass.md), which uses only ages 0,…,8191. Applying [the pure radix-two physical-lane theorem](https://github.com/eliottcassidy2000/math/blob/d88feee3169a9bec3360a1da257b10b63dd268eb/research/gilbreath-pure-radix-lanes-multiply-physical-ribbon-mass.md) at that width and its verified pure cutoff 134,482,470 gives 515,790,424 odd cells at those low ages. Indeed the count is twice the sum of the rank-(w−1) triangle charges over the tiling. Thus at any first failure beyond that cutoff the full physical collar must contain at least **516,052,568** odd cells altogether. The 262,144 new cells in the sum lie at the four named high ages and at least 917,505 columns to the left of their respective endpoints. They are not a second charge of the earlier tiling.
+
+If adding these ages to the replay above, request Q*R+65536 raw bits instead of Q*R+32. The terminal prime is then 817679987. For depths divisible by 32 replace the row packing loop by the following equivalent word-addressed version:
+```js
+for(let j=0;j<rr.length;j++)rr[j]=e===0?b[j]:b[j]^b[j+e/32];
+```
+The low-age receipts above use the original packing for e=1,2,4,8,16.
