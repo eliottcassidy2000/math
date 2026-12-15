@@ -4,7 +4,7 @@ This interpolates the [cyclic clock maximum](https://github.com/eliottcassidy200
 ```
 [Ω:M] = product over p|#G of p^[ #H · Σ_(C≠1 cyclic in dual P) |C|/p ].
 ```
-The group ring Z[G] equals M iff G is cyclic. Thus the index depends on the whole cyclic-subgroup tree of the address group, not just on one order of doubling.
+The group ring Z[G] equals M iff G is cyclic. Since the nonzero generators of the cyclic subgroups partition the nontrivial elements, the exponent simplifies to #H·(#P−1)/(p−1), so the total index depends only on |G|. The order itself and the marked transport can still depend on the character tree.
 
 ## Local construction by the character tree
 
