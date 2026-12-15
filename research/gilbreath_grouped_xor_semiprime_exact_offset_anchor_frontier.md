@@ -30,6 +30,16 @@ If D≤U, choose D unit offsets. In the middle range all-anchor inventory is not
 
 Given an anchor budget j, the required numbers of nonunits are at least x=(c−floor(j/q))_+ divisible by p and y=(c−floor(j/p))_+ divisible by q. These fit precisely when x≤A and y≤B, i.e. j≥J. Since L≥D also demands a+b≥c, the smallest possible nonunit sum is max(c,x+y). As j increases by one below pq, at most one of the two floors can jump. Thus j+max(c,x+y) is nondecreasing there, so its minimum is attained at J. Since c≤A+B, J≤max(pA,qB)<g/2, verifying the earlier cost comparison. When D=T+1 every offset and every anchor is forced.
 
+## If offsets can be grouped together, the exact cost is D+J
+
+Allow several distinct offsets inside one fault domain, as in the grouped-domain model, with the offsets disjoint across domains. For U<D≤T, the exact minimum cost becomes **D+J** with the same J, and with D≤U or D=T+1 the endpoints above remain unchanged. In particular, even without anchors the range D≤U+B now costs just D reports.
+
+The anchor lower bound J survives all grouping. A p-striped bad word is detected by at most U+B domains of offsets: each such domain must contain at least one offset not divisible by p. Choose the least anchored p-class as its support, and similarly for q. A non-full anchor set also forces at least D domains by a change at an unanchored site. A full anchor set costs g, more than the construction's D+J<g in the middle range.
+
+For sufficiency take all U unit domains. At j=J pick at least α=(c−floor(J/q))_+ offsets divisible by p and β=(c−floor(J/p))_+ divisible by q. If α+β≤c, pad their total to c and give each its own domain. If α+β>c, pick precisely α+β offsets and form α+β−c mixed p/q pairs. This is possible since α,β≤c. A mixed pair generates the full index group, so is silent only for a constant word. Combining such a pair does not change the number of domains detecting either p- or q-striped words; it only lowers the total number of domains. Exactly D remain, and the same consecutive J anchors meet the quotas. The argument permits a domain of two offsets, but does not count it as a single pair evaluation.
+
+For instance, at 15 names and distance 5, the independent-offset minimum of 6 reports drops to 5 grouped reports with no anchors; group a p-offset and a q-offset after taking all four unit offsets. At distance 6 the cost drops from 10 to 9 (six domains and three anchors). This is the verdict counterpart to the [valuation-color grouping rule for Newton histograms](https://github.com/eliottcassidy2000/math/blob/fcd6bf8f5dddbfcef6e7bcde0dc7af2f55aae78d/research/ramanujan_project04_correlated_offset_optimal_domain_partition.md); here the colors are divisibility by p or q, not sign-reversing parity.
+
 ## Two different cost scales
 
 If an offset instead costs its actual g elementary pair evaluations, the exact minimum is **gD** for every attainable D. With some unanchored name, a one-name change gives D≤L, so gL+j≥gD. With every name anchored, D≤L+1 gives the same lower bound. Taking all anchors and D−1 offsets attains it. Thus buying the fewest grouped reports can have a different optimum from minimizing raw pair evaluations.
