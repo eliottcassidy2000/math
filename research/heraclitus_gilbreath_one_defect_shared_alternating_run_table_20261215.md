@@ -22,3 +22,5 @@ Let A=max_z L(z), and let R_D be the longest progression with step D^(-1) in {z:
 For q=4001, exactly two starts have L=9, and none of the strides D^(-1) for 1≤D≤12 connects them in the forward examined progressions. Thus R_D=1 in that range, giving 7D+1 instead of 8D. At D=2 the direct complete-block count is 11, the chain-start bound is 15, and the single-run bound is 16. The formula, not the bound, retains all the other chain starts as well.
 
 The argument uses a split discriminant throughout. The nonsplit norm-torus progression problem does not factor into two translates, and this is still only the one-defect flat residue model.
+
+[Replay](./heraclitus_gilbreath_shared_alternation_deque_replay_20261215.js): the sliding windows agree with the direct character calculation at every start of every split seed for six primes through 4001 (10,653,079 start/seed pairs). The maxima recovered from the boundary roots agree with the independent bucket census.
