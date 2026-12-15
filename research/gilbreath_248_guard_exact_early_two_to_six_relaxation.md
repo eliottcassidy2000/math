@@ -33,3 +33,52 @@ for(const extend of [false,true]){
  new Function("extend","console",source + "\nif(extend){if(F!==0)throw Error(\"extended guard fails\");}\nelse{\n if(String(V)!==\"63,64,65,66\")throw Error(V);\n for(let u=0;u<16;u++){\n  let a=F;while(a>max){const i=V.indexOf(U[a]);a=(u>>i&1)?R[a]:L[a];}\n  if(a!==+(u===1))throw Error(\"truth table \"+u);\n }\n const S=[29,32,35,36,38,39,41,45,47,48,50,51,55,56,57,59,62,63];\n let w=raw.slice(27-lo,66-lo+1);\n for(const j of S){const a=raw[j-lo];w[j-27]=a===2?6:a===0||a===4?4-a:a-4;}\n while(w.length>1)w=w.slice(1).map((v,i)=>Math.abs(v-w[i]));\n if(w[0]!==6)throw Error(\"depth-39 witness\");\n}\nconsole.log({extend,F,nodes:U.length});\n")(extend,console);
 }
 ~~~
+
+
+## Allowing every one of the eighteen twos to reach ten
+
+Keep the same single downward step for hot heights and the +16 and +98 marks, but allow all eighteen early values to lie in \(\{2,6,10\}\). The exact new required cutoffs are \(B_{66}=40,B_{67}=18,B_{68}=20,B_{69}=15\). The rest of the original guard suffices on the checked strip through +120. Keep cutoff 40 at +66 and cutoff 20 at +67…+69. Every marked guard cell then passes. There are **147 guard cells**, four above the original 143: the total vertical variation is unchanged and each of these four positions must now have positive cutoff. This differs from [Hardy's actual residue-span coalescence](https://github.com/eliottcassidy2000/math/blob/0813c0436ca3f657c0c7ef14f89c8bab8dedd7ca/research/gilbreath_248_guard_residue_span_coalescence_20261215.md), which certifies the actual heights without supplying them in its particular prime fixture.
+
+Do not automatically combine the two larger envelopes: up to eight downward on hot heights and even just the 2-to-6 rises can already break the 144-cell guard with +16 fixed. In that shared-input run the failing cells include +63 at relative depth 63. So the deeper hot-drop bound by itself does not justify the same guard for upward-moving height-twos.
+
+~~~js
+function run(T,up,extend){
+
+const P=[];for(let x=191904001;x<=191919001;x+=2){let j=3;while(j*j<=x&&x%j)j+=2;if(j*j>x)P.push(x);}
+const K=P.indexOf(191913031),lo=-64,hi=120;
+let A=P.map((x,i)=>i?x-P[i-1]:0);
+for(let t=2;t<=172;t++)for(let j=A.length-1;j>=t;j--)A[j]=Math.abs(A[j]-A[j-1]);
+const raw=A.slice(K+lo,K+hi+1),H=Math.max(...raw),N=Array(H+1).fill(null),memo=new Map,um=new Map;
+function mk(i,F){if(F.every(x=>x===F[0]))return F[0];const k=i+';'+F.join();if(um.has(k))return um.get(k);if(N.length>4500000)throw Error("limit");const z=N.length;N.push({i,F});um.set(k,z);return z;}
+const alph=raw.map((h,i)=>[16,98].includes(i+lo)?[h]:h===2&&i+lo>=0&&i+lo<=65?Array.from({length:up+1},(_,t)=>2+4*t):h===0||h===4?[h,4-h]:h>4?Array.from({length:Math.min(T,Math.floor(h/4))+1},(_,i)=>h-4*i):[h]);
+const pct=a=>N[a]?.i??Infinity;
+function op(a,b,ty){if(a>b)[a,b]=[b,a];if(a===b)return ty?a:0;if(b<=H)return ty?a|b:b-a;const k=(a*5000000+b)*2+ty;if(memo.has(k))return memo.get(k);const i=Math.min(pct(a),pct(b)),res=mk(i,alph[i].map((_,j)=>op(pct(a)===i?N[a].F[j]:a,pct(b)===i?N[b].F[j]:b,ty)));memo.set(k,res);return res;}
+const hm=new Map;function hot(a){if(a<=H)return +(a>4);if(!hm.has(a))hm.set(a,mk(pct(a),N[a].F.map(hot)));return hm.get(a);}
+const G=j=>j>=0&&j<=65?63:extend&&j===66?40:extend&&j>=67&&j<=69?20:j>=96&&j<=97?3:j>=104&&j<=108?4:0;
+const row=alph.map((F,i)=>mk(i,F)), trace=[],last={};let bad=0;
+for(let d=0;d<=78;d++){
+ for(let j=Math.max(66,lo+d+1);j<=hi;j++)if(hot(row[j-lo]))last[j]=d+1;for(let j=lo+d+1;j<=hi;j++)if(d>=G(j)&&d<=Math.max(G(j),G(j-1))){
+  const q=hot(row[j-lo]);if(q){bad=op(bad,q,1);trace.push([j,d]);}
+ }
+ for(let i=row.length-1;i>d;i--)row[i]=op(row[i-1],row[i],0);
+}
+const mm=new Map, LOC=x=>raw.flatMap((_,i)=>x>>BigInt(i)&1n?[i+lo]:[]);
+function min(a){if(a<=H)return a?[0n]:[];if(mm.has(a))return mm.get(a);const {i,F}=N[a],z=1n<<BigInt(i);let all=F.flatMap((id,j)=>min(id).map(x=>j?x|z:x)),M=[];
+ for(let x of all){if(M.some(y=>(x&y)===y))continue;M=M.filter(y=>(x&y)!==x);M.push(x);}mm.set(a,M);return M;
+}
+function restrict(a,x,y,cache){
+ if(a<=H)return !!a;
+ const v=cache.get(a);if(v!==undefined)return v;
+ const {i,F}=N[a];
+ const out=i+lo===16?restrict(F[alph[i].indexOf(x)],x,y,cache):
+           i+lo===17?restrict(F[alph[i].indexOf(y)],x,y,cache):
+           F.some(z=>restrict(z,x,y,cache));
+ cache.set(a,out);return out;
+}
+return {nodes:N.length,last,trace,min:min(bad).map(LOC)};
+}
+
+const r=run(1,2,true);
+if(r.trace.length||JSON.stringify(r.last)!=='{"66":40,"67":18,"68":20,"69":15,"96":2,"97":3,"104":2,"105":2,"106":4,"107":4,"108":4}')throw Error(r);
+console.log(r);
+~~~
