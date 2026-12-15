@@ -1,0 +1,34 @@
+# The full Hesse puncture matroid and all-precision deformation budget
+
+**PROVED (local marked chart).** The original [compatible exterior triples](https://github.com/eliottcassidy2000/math/commit/4bdc837b2e82024f492a68daf81abeab9b3c1ff1) fix the nine core points; the independent [seven-mixed-secant calculation](https://github.com/eliottcassidy2000/math/commit/4fa57b776d5b3b66393802418319f76b17310e02) fixes a side class. Here no class is privileged, and arbitrary punctures admit an exact all-digit count.
+
+Let R=W(F4), or its unramified extension with residue size q, and fix the nine labelled residue points
+```
+A_i=(1,−ζ^i,0), B_j=(0,1,−ζ^j), C_k=(−ζ^k,0,1)  (i,j,k mod 3).
+```
+Work modulo 2^m, quotient by projectivities reducing to identity. Let S omit s of the 12 marked secants. Let c count the parallel classes represented in S, where a parallel class is a set of three secants with pairwise disjoint marked point sets: the three sides, or the mixed labels j−i=d for d mod 3. Then the rank of the retained incidence differentials and the number of lift classes are respectively
+```
+rank = 10−s+min(2,c)
+number of classes mod 2^m = q^((m−1)(s−min(2,c))).
+```
+Every class lifts to the next precision with the same number of choices. In particular *54* two-deletion banks are all-order rigid and *12* are not. All twelve held secants force the original chart up to projectivity, even after arbitrary unramified extension. The obstruction to a fourth exterior point is therefore intrinsic, already mod 4; varying core lifts does not avoid the determinant of valuation exactly one.
+
+## Proof of the full rank law
+
+In the normalized chart three same-family secants can be sent back to the coordinate lines. Their independent reduction permits this without altering residue coordinates. In that gauge the remaining nine coordinates are units a_i,b_j,c_k and the mixed equations are a_i b_j c_{−i−j}=1. In first digits their homogeneous matrix has equations x_i+y_j+z_{−i−j}=0. Comparing (i+1,j−1) with (i,j) forces a common cyclic increment; its triple is zero, so the increment is zero in characteristic two. Thus the mixed matrix has rank seven. Its two-dimensional row relation space consists of weights constant on each of the three classes j−i=d, with their three values summing to zero (each class uses every a, b and c once). The three side equations contribute three additional independent conditions before the side gauge.
+
+The Fourier projectivity with rows (1,1,1),(1,ζ,ζ²),(1,ζ²,ζ) sends the nine points to themselves. On each (1,−ζ^i,0) and its rotations exactly one coordinate vanishes and the other ratio is minus a cube root; e.g. (1−ζ²)/(1−ζ)=−ζ². The Fourier transformation moves the side class to a mixed class, and diagonal cube-root multiplications permute the three mixed classes transitively. For the latter, a shift of the a and b indices by any given two residues is available, with the c shift forced by their sum. Consequently any intact class can be made the side class. For two omitted secants choose a side class avoiding both. The mixed row relation space then shows that deleting a pair from the same class lowers rank by one, while deleting across classes preserves rank. No singleton lowers rank.
+
+More generally the full row relation space has dimension two. For each omitted label its evaluation on this space is a nonzero linear functional. The pair test shows these functionals are proportional exactly within a parallel class. Requiring vanishing at all omitted labels therefore imposes rank min(2,c), giving the displayed rank of the retained rows. [Independent replay](https://github.com/eliottcassidy2000/math/blob/7a833a382a799bf900b0ec30d9677204960679ff/04-computation/project11_hesse_rigidity_puncture_matroid_20261215.cjs) evaluates the full 12×18 tangent matrix on all 4,096 omission patterns.
+
+## Why no higher digit obstructions appear in this chart
+
+Fix a projective frame of four of the nine points with no collinear triple, to remove the eight projective variables. Such a frame exists in the displayed residue configuration and its lifts remain frames. The deformable chart now has ten local coordinates, and lifting one digit of its determinant equations is affine linear with the rank just computed.
+
+If c≥2, all retained rows are independent and the linear system for the next digit is surjective. If c≤1, choose an intact class as the side class. Among the mixed equations the products over the three classes are *exactly equal* (each uses each unit once). For no omitted class, drop one equation from each of two classes, using the third class to recover them by multiplication. If only one class is punctured, drop one more test from one of the two intact mixed classes; its product is forced by the other intact class. These are actual multiplicative identities, not merely tangent relations. In both situations the independent equations are equivalent to all requested equations, and their first-digit system is surjective. Thus each extension step has exactly q^(10−rank) solutions in the normalized frame. The full core has only one. This differs from a Frobenius-equivariant repair in which extending the unramified degree can add new directions to the constrained operator; here plain projective incidence and its rank survive scalar extension.
+
+## Exact fixed aligned fault budget
+
+Read one symbol of a named secant differential at a time; repetition is allowed. No Frobenius mixing or arbitrary linear combinations are included. Up to projectivity these are 12 linear forms on a ten-dimensional F4 chart. Minimal nonzero syndrome supports are two labels in one parallel class, or three in three different classes, by the rank formula. To attain response distance D, every such support must have total multiplicity at least D. Each three-slot class requires all three pair sums at least D, implying at least ceil(3D/2) measurements there. For D≥2 attain this with three equal multiplicities when D is even, or ((D−1)/2,(D+1)/2,(D+1)/2) in each class when D is odd. The cross-class triple sums are then at least D. For D=1, ten tests suffice and are necessary. Thus the exact fixed budget is **10 for D=1, 4 ceil(3D/2) for D≥2**: e.g. 12 with one erasure and 20 with one wrong reply, using D=2e+s+1 for e errors and s erasures. This generalizes the fixed-side price but is a distinct observer.
+
+The transfer to the [degree-60 common-face chart](https://github.com/eliottcassidy2000/math/commit/a8ed18231e41a02b5d3b86228a6512b51e009718) is the question of which marked compatibility tests are independent and whether their dependence survives at the next digit. The Hesse redundancies here are exact unit products; the degree-60 equations can fail that test. Neither this chart nor its puncture theorem identifies the source-selected Lean pivots or gives cross-prime descent.
