@@ -1,0 +1,18 @@
+# Short root-lattice vectors give globally soluble Berggren twists
+
+**PROVED.** In the [locally soluble orientation family](https://github.com/eliottcassidy2000/math/blob/8eeaae71cee5b47ecb2c1dbf6cd0d39685ba22dc/research/berggren-orientation-local-twist-classification-mod40.md), there are at least c√X/log X distinct squarefree twist magnitudes D≤X having an explicit rational point, for an absolute c>0 and all sufficiently large X. In fact every sufficiently large eligible prime p (p≡1,3,9,27 mod 40) divides one such D≤67,500 p². This does not show that every locally soluble twist is globally soluble.
+
+Write F(x,y)=3x⁴−16x³y+30x²y²−32xy³+27y⁴. It is positive off zero, and F(v) ≤108||v||⁴ in Euclidean norm. An eligible good prime has a simple finite root r of F(t,1), by the local twist calculation. The root and its unique lift r₂ define the two nested marked lattices
+```
+L = {(x,y): x=r y mod p},          det L = p,
+L₂ = {(x,y): x=r₂ y mod p²},       [L:L₂]=p.
+```
+The operation is related to the atlas's [dominant-monomial squareclass certificate](https://github.com/eliottcassidy2000/abstract-structures/blob/main/concepts/dominant-monomial-squareclasses/README.md): one odd valuation certifies the named prime, but here its height is controlled by the two-dimensional marked lattice rather than weak approximation.
+
+**Short vector outside the lift.** A shortest nonzero vector v of L satisfies ||v||≤2√p by pigeonholing the pairs in [0,floor(√p)]² modulo L. If 108||v||⁴<p² then 0<F(v)<p² and p divides F(v), so v works. Otherwise ||v||≥108^(1/4)⁻¹√p. A shortest vector is primitive in L and extends to a basis (v,w) of L. By subtracting a multiple of v from w we may make its longitudinal component at most ||v||/2 in magnitude; its perpendicular component has magnitude p/||v||. Therefore ||w||≤||v||/2+p/||v||<5√p. One of the two basis vectors is outside L₂ since L₂ is proper. In either case there is a nonzero vector of norm at most 5√p with F(v) divisible by p but not by p². Indeed, for p sufficiently large its norm is <p, so neither both coordinates nor its denominator y can vanish mod p; with y a p-adic unit, membership in L₂ is equivalent to p² dividing F(v) by uniqueness of the simple lift. This also shows y≠0. Dividing the vector by its ordinary integer gcd, if necessary, keeps the same squarefree part and does not affect its valuation at p.
+
+Let F(x,y)=D k² with D positive squarefree. We have p|D and D≤108(5√p)⁴=67,500 p². With t=x/y, Y=Dk/y² is a rational point on Y²=(-D)H(t), where H(t)=−F(t,1). The finite-prime obstruction is thus intentionally placed in the twist label, not erased by selecting a lift of the parent.
+
+**Counting distinct outputs.** For p in [B,2B] the bound gives D≤270,000 B². For B>270,000, no such D can contain three distinct primes from [B,2B] because their product is at least B³. Consequently at least half the number of eligible primes in that interval give distinct twists. The [prime number theorem in arithmetic progressions](https://w3.impa.br/~goncalves/NotesDavenport.pdf#page=39) gives ≫B/log B such primes, even using one eligible residue class. Taking B a constant times √X gives the claim. It prices only a subfamily of rational points, not a necessary or sufficient general global test.
+
+**Finite diagnostic.** For the 90 eligible primes from 101 through 3,000, pick the least root r, enumerate 1≤y≤ceil(5√p) and |x|≤ceil(5√p) with x≡ry mod p, and reject p²|F(x,y). Every prime has a survivor; the maximum over these primes of the minimum survivor's squared norm divided by p is less than 0.974. This finite observation is not used for the rigorous bound.
