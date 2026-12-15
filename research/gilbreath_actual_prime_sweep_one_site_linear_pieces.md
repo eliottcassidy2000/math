@@ -37,3 +37,15 @@ All its estimates remain uniform at K=O(ℓ): the cutoff z=L⁴ dominates pair-c
 The same proof works for [Cauchy's bounded-range bank](https://github.com/eliottcassidy2000/math/blob/61c36cda4e46af1f8ddcf57ca5edfddd147ca897/research/gilbreath_local_edge_mesh_support_exponent_20261215.md), with K replaced by 2min(D+q+2,2(D+2))+1 for named edge length ≤q. For the bank of local turn tests alone K=D+5. These are genuine savings on the width term; neither bank automatically substitutes for the whole named distance bank.
 
 **Boundary:** this improves generic readout at growing locations and grows the depth unconditionally. It supplies no global gap law, no density of specified sign chambers, and no assertion about the left wall starting at the fixed prime 2.
+
+## A preassigned growing prime modulus fits the same larger depth
+
+This also improves the depth scale in [Weil’s preassigned modular sweep](https://github.com/eliottcassidy2000/math/blob/30a35433fb2e93ae1ecb6e5342d300476f7ee755/research/weil_gilbreath_growing_depth_modular_sweep_and_affine_stencil_margin.md). Fix β<α<1 and any prescribed odd prime q≍L^α. Restrict to 2^(D+3)<q, automatic at the new displayed depth and also at depths ℓ^a for a<1. On any active one-variable affine piece, the slope is a nonzero integer bounded by 2^(D+3), so it is invertible mod q. In each block of q consecutive input integers, the condition that the test be within 4T of qℤ selects only O(T+1) residues. Summing over the disjoint affine pieces, including their incomplete blocks, gives
+```
+ O((T+1)(Y/q+4^D))
+```
+eligible values of the free site. Keep all real strictness tests and impose modular zero and pair-distance tests as in the cited sweep. The same templates and tuple bound now give an exceptional fraction at most O(1/ℓ)+o(1) plus
+```
+ exp(−(α−β)ℓ + (K−1)log H + O(K log ℓ + D)).
+```
+For the Y/q part use Y≤O(HLℓ); the 4^D part is actually paid from the larger exponent margin 1−β. Thus smaller c depending on α−β permits the same D proportional to ℓ/log ℓ and H=⌊ℓ⌋, or the stated longer width with a smaller power of depth. Modular separation is circular and the real sign tests again protect the fold computation. Residues within each channel remain distinct at mesh T on [0,q) under the same perturbations, including avoidance of a wrap through zero. No wrap count or fixed small q follows, and the modulus need not be selected after looking at the input.
