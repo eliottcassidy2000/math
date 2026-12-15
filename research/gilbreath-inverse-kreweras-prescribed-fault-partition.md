@@ -1,0 +1,17 @@
+# Inverting the cyclic workload: exact cost of a prescribed fault partition
+
+Combine the [Kreweras workload census](https://github.com/eliottcassidy2000/math/blob/7a6908b4664b26e3d94b125680657f7fdde1a3e1/research/gilbreath-cyclic-chord-workload-kreweras-profile-census.md) with the [chord cover and Steiner criterion](https://github.com/eliottcassidy2000/math/blob/b1ee101a897a11a1a0837a8b019157f1ffe2953e/research/gilbreath-cyclic-parallel-bank-intersection-steiner-criterion.md). The problem is now inverse: prescribe which particular fault slots should have equal words, not just how many words there should be.
+
+**Exact physical test.** The desired partition Q of the numbered fault slots must be noncrossing. Compute the inverse Kreweras complement P on the interleaved boundary vertices. For each nonsingleton block B of P, discard all physical chords except those with both endpoints in B. Then Q is realizable iff, in each resulting physical chord mask, some connected crossing-or-touching component touches every endpoint of B. This is a polynomial-time feasibility test. If feasible, the minimum number of reads is the sum of the independent Steiner costs for these block masks; singleton blocks cost zero.
+
+Indeed all chords of a bank yielding Q must be internal to P's blocks by the complement theorem. Their induced chord families in the nonsingleton blocks must be connected and cover their blocks. Conversely any such selection works: convex hulls of distinct blocks of a noncrossing partition are disjoint, so there is no way for chords inside different blocks to cross or touch. The selection induces exactly P and hence Q. This also proves blockwise additivity for nonnegative input costs or for a prescribed set of disallowed rereads.
+
+**Unrestricted cost and extremizers.** A j-element block costs ceil(j/2) when j>=2, by the endpoint bound and an explicit construction. At even j=2k, join opposite ports, obtaining a fully crossing matching. At odd j=2k-1, start with the fully crossing matching on 2k points and identify two adjacent endpoints: the two incident chords now touch and every other crossing remains. (For j=3 this is just the two-edge path.) Thus
+```
+opt(Q) = sum_(B in inverse-Kreweras(Q), |B|>=2) ceil(|B|/2)
+```
+over unrestricted chords. In particular, the minimum for any realizable **size profile** of s>=2 answer classes on t slots is ceil(s/2), independent of the individual class sizes. The profile census permits any compatible component profile; take one size-s block and t-s singletons. For s=1 the optimum is zero.
+
+More precisely put r=s-1. If there are a nonsingleton blocks, o of odd size, then the cost is (r+a+o)/2. So when s is even, the optimal banks for that profile must have a single even block. When s is odd and greater than one, the only possibilities are one odd block or two even blocks (the latter needs s+1<=t). This supplies a short exact classification of the support profiles achieving the signature-count lower bound. It also identifies why two output partitions with the same answer sizes can have different optimal costs when the slots are named and cannot be reordered.
+
+An exhaustive check over every simple bank through six ports (33,867 masks) agreed with the unrestricted number-of-signatures bound. Physical feasibility depends on the permitted query edges and can fail even at the same output size profile. No part of this result constrains actual integer Gilbreath differences.
