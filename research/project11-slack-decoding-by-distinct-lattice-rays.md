@@ -44,6 +44,10 @@ This follows by dividing Q−d by m to get c; the congruence simultaneously impo
 
 With G=1, the first actual competitor occurs at **X=80,204**, with (Q,d)=(80,204,15), agreeing everywhere except mod 19. Thus the exact uniqueness horizon is 80,203, not 6,317. With G=9 the horizon is **160,370**: the first alternative is (160,371,10), disagreeing only at the effective mod-17 packet. These are sharp abstract packet thresholds, not thresholds restricted to the original source's prime-power denominators.
 
+## Prime-power impostors
+
+Reinstating the shape Q=p^k (k>0) in this same replay gives a much later first alternative. Filter the exact progressions by prime-power status: no competitor occurs through **1,510,510**, and the prime denominator **1,510,511** occurs with remainder 10 and only mod 49 wrong. If 9 is certified to divide the prime-power denominator, the base is forced to 3. Compute 3^k modulo mM just once per k; for each omitted b the only possible short remainder is the least residue of (1−mr)3^k modulo mM/b. For k≥2, the first two accepted charts have (k,d)=(5,5),(6,15), which give the same 14/243. The first different coordinate has **k=12,245, d=5**, again disagreeing only mod 49. Equality with the original value would require d=5·3^(k−5), so after k=6 the bounded remainder rules it out automatically. This restores one actual source constraint, not the remaining source-selection conditions.
+
 ```js
 const gcd=(a,b)=>b?gcd(b,a%b):a<0n?-a:a;
 const min=(a,b)=>a<b?a:b;
@@ -124,4 +128,27 @@ assert(alternatives(1n,80203n).length===0);
 assert(String(alternatives(1n,80204n))==="80204,15,19");
 assert(alternatives(9n,160370n).length===0);
 assert(String(alternatives(9n,160371n))==="160371,10,17");
+function primePower(N){
+ if(N<2n)return false;
+ for(let p=2n;p*p<=N;p++)if(N%p===0n){
+  do{N/=p;}while(N%p===0n);
+  return N===1n;
+ }
+ return true;
+}
+assert(!alternatives(1n,1510510n).some(([Q])=>primePower(Q)));
+assert(String(alternatives(1n,1510511n).filter(([Q])=>primePower(Q)))==="1510511,10,49");
+function firstBase3Alternative(limit){
+ let q=1n;
+ for(let k=1;k<=limit;k++){
+  q=q*3n%L;
+  if(k<2)continue;
+  for(const b of [1n,...P]){
+   const d=mod(q*a,L/b);
+   if(d>=m||(k===5&&d===5n)||(k===6&&d===15n))continue;
+   return [k,d,b];
+  }
+ }
+}
+assert(String(firstBase3Alternative(12245))==="12245,5,49");
 ```
