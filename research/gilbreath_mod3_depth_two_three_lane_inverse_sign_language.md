@@ -49,3 +49,20 @@ if(Max.join()!=="13,20,13"||first.join()!=="19725473,3813773,13487267")
 ```
 
 The three-lane inverse provides an arithmetic observer for the next persistence test. It does not bound the frequency with which actual prime signs enter this smaller language at growing lengths.
+
+## A sign-conditioned independence null on the same prime prefix
+
+Freeze every actual sign window, including which windows have a tie. On strict windows, either draw independent fair residue letters, or draw a stationary two-state residue Markov chain fitted to the entire raw prime residue tape. Draw independently of the given sign window, but **do not** randomize the signs themselves. The exact three-lane inverse prices each accepted residue word, for either common nonzero residue κ. The expected window count is the sum of those probabilities; overlapping windows are allowed and no independence of their indicators is assumed.
+
+```
+m    strict windows   observed nonzero runs    fair null   Markov-residue null
+ 4        2663902                    180090  103486.719          137561.870
+ 8        2366067                      6275    1687.102            3118.663
+12        2101245                       229      27.714              71.119
+16        1866122                         8       0.455               1.620
+20        1656896                         1       0.007               0.036
+```
+
+Here an occurrence is an m-cell constant **nonzero** first-fold window, not a maximal clump; it gives an (m−1)-cell second-fold divisible window. At m=12 the actual count is about 8.3 times the fair null and 3.2 times the Markov-residue null. This is finite evidence against decoupling the residues from the signs even after retaining the observed sign patterns and the observed residue transition table. These are expected counts under the specific nulls, not tail p-values, and the length-20 comparison is just one event.
+
+To reproduce the table after making P in the sieve above, collect transition counts for x=[p≡1 mod 3] in the order 00,01,10,11. They are (655523,845128,845128,655352). Set T by normalizing each row and π_1=T_01/(T_01+T_10). For a binary sign code b of length m, enumerate nonmonochromatic (m+2)-letter words grouped by the code with positive sign when c_i=1. Accumulate their ordinary count C_b and their weight W_b=Σ π_(x0)∏T_(xi,x(i+1)). Positive κ=1 uses b; negative κ=−1 uses the bitwise complement. Thus on each strict sign window add 2C_b/2^(m+2) and W_b+W_complement(b) respectively. An integer fold run is counted whenever the nonzero-residue run ending at that index has length ≥m.
