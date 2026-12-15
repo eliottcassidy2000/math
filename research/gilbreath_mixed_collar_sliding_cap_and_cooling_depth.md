@@ -46,3 +46,56 @@ for(let m=0;m<2**I.length;m++){
 }
 console.log("16384 completions passed");
 ```
+
+## Joining the satellite without paying for it in the final cap certificate
+
+Extend the depth-172 strip all the way to +115. Besides the main patch the only raw entries above four are at +96,+97,+104,+105,+106,+107. The [three-switch satellite test](https://github.com/eliottcassidy2000/math/blob/fa65f16d1df4bf136031961664005eec48dce165/research/gilbreath_248_satellite_collar_exact_two_depth_read.md) extends unchanged to all 1,024 completions of offsets +94 through +115: its first cap-four depth is 176 if +108 stays at 0, 174 if (+95,+98,+108)=(4,4,4), and 175 otherwise. The seven other allowed toggles do not affect this depth. In particular changing +98 alone moves an early local breach but leaves the whole satellite's cooling date at 176.
+
+The exact cooling date of the **joined 78-entry strip** is still the main patch's date. This is not inferred from two separate cap dates: the following cone check includes every window crossing the intervening cold strip. For each of the four possible cooling dates, check every cone of that depth whose base includes an initial entry above four; any other cone is automatically safe. On every compatible completion with predicted main cooling at or before that depth the cone passes. A strictly earlier date is impossible because the original main strip is a subtriangle. The calculation needs 370,016 local completions, without enumerating all simultaneous full-strip assignments.
+
+If both cooling dates themselves must be reported, their joint clean adaptive XOR price is **six**, not three. Each depends on three separate marks. On the restriction where all other toggles are zero, the event (joined date, satellite date)=(199,174) is exactly one of the 64 combinations of the six marks. Its degree is six, so fewer than six parity reads cannot report both dates. The last global cap and an early local handoff are genuinely different outputs.
+
+Append to the preceding replay:
+```js
+const end=115, wide=Array.from({length:end-37},(_,i)=>
+  apex(primes.slice(k+38+i-172,k+39+i)));
+const sat=wide.slice(94-38), J=sat.flatMap((v,i)=>v===0||v===4?[i]:[]);
+if(J.length!==10)throw Error("satellite marks");
+for(let m=0;m<2**J.length;m++){
+  let y=sat.slice(), first=172;
+  J.forEach((j,i)=>{if((m>>i)&1)y[j]=4-y[j];});
+  const want=y[108-94]===0?176:y[95-94]===4&&y[98-94]===4?174:175;
+  while(y.some(v=>v>4)){++first;y=D(y);}
+  if(first!==want)throw Error("satellite date");
+}
+const exposed=wide.flatMap((v,i)=>v>4?[i+38]:[]), marks=[44,48,50];
+function hotApex(x){
+  for(let n=x.length;n>1;n--){
+    let top=0;
+    for(let i=0;i<n-1;i++){x[i]=Math.abs(x[i+1]-x[i]);top=Math.max(top,x[i]);}
+    if(top<=4)return false;
+  }
+  return x[0]>4;
+}
+let checks=0;
+for(const d of [185,187,190,199]){
+  const w=d-171;
+  for(let s=38;s+w<=end+1;s++){
+    if(!exposed.some(h=>s<=h&&h<s+w))continue;
+    const row=wide.slice(s-38,s-38+w);
+    const K=row.flatMap((v,i)=>v===0||v===4?[i]:[]);
+    for(let m=0;m<2**K.length;m++){
+      const x=Uint8Array.from(row);let code=0;
+      K.forEach((j,i)=>{if((m>>i)&1){
+        x[j]=4-x[j]; const g=marks.indexOf(s+j); if(g>=0)code|=1<<g;
+      }});
+      // An absent main mark may have either value in the full completion.
+      const ready=cool.some((value,c)=>value<=d&&marks.every((m,j)=>
+        !(s<=m&&m<s+w)||((code>>j)&1)===((c>>j)&1)));
+      const hot=hotApex(x);checks++;
+      if(ready&&hot)throw Error("joined date "+[d,s,m]);
+    }
+  }
+}
+if(checks!==370016)throw Error("cone coverage");
+```
