@@ -2,6 +2,8 @@
 
 [Euler's prime-square counterexample](https://github.com/eliottcassidy2000/math/blob/6b6d8e92fb5e5e546e5c8726e3ccb0bc76a98949/research/witt-all-prime-square-returns-hide-any-squarefree-ghost.md) can be sharpened to a compatibility criterion. Some missing primes impose pairwise conditions between marked addresses which no amount of checking those addresses separately will find.
 
+[Erdős's complete-prime register](https://github.com/eliottcassidy2000/math/blob/8abd1dd7122094564c951f52662bb2cf66c3fc56/research/witt_prime_power_returns_exact_invisible_height_register_20261215.md) independently gives the all-prime condition and explains why separate height tests suffice in that case. The new part here is deliberately sparse prime coverage and simultaneous prescribed marks: an omitted prime changes both the exact compatibility test and the minimal joint height.
+
 Use the integer-necklace coordinates in the [Dress–Siebeneicher model](https://www.math.uni-bielefeld.de/~sieben/lothar/burnside_ring_of_cyclic_group.pdf). An integer list g of ghosts is valid precisely when g(n)≡g(n/q) mod q^v_q(n) for q|n; F_a exposes exactly the ghosts at indices divisible by a. Take a bank of F_(p^e_p) for p in a set S of primes with e_p≥1. Assume a common profinite necklace lift exists and that the reports are ordinary integer necklaces. This supplies a consistent integer ghost on the visible set U={n: some p^e_p divides n}. Call its value V(n).
 
 If n∉U and p∈S, define the anchor and modulus
