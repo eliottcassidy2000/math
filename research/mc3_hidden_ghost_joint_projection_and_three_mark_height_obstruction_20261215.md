@@ -14,6 +14,14 @@ Necessity follows by chaining the ordinary ghost congruences G(n)≡G(n/p) mod p
 
 The standard finite least-common-return theorem [for MC3 signed cycle data](https://github.com/eliottcassidy2000/math/blob/04523985285c3dc5f4eadba05695633940a05fa3/research/mc3-all-anchors-signed-gluing-by-lcm-projectors.md) still supplies the initial lifting hypothesis from separate liftability and pairwise report agreement. The projection here is about additional named integer values, not another report compatibility test.
 
+## Finite support when the reports have finite support
+
+The projection proof initially gives an element of the completed necklace ring. With finite reports and finitely many marks, there is also a finite signed carrier. Let X₀ be a finite signed lift given by the LCM-projector construction. The difference from the completed solution lies in the common kernel. Let P_a be the integral least-length projector. Directly on a cycle C_s its s-mass survives at ghost n exactly when s divides lcm(a,n): the exponent of each prime is either deleted by a or must divide n. Thus
+```
+G_(P_a Z)(n)=G_Z(lcm(a,n)).
+```
+By expanding the finite operator Π_(a∈A)(1−P_a), its ghosts at the finitely many marked indices depend only on ghosts of the input at their LCMs with subfamilies of A. Truncate the completed kernel correction beyond the largest of those requested indices, then apply this projector. The resulting finite correction is in the common kernel, and its marked ghosts are unchanged. Adding back X₀ gives a finite lift. This is an existence bound in the named lengths, not a polynomial bit-complexity claim.
+
 ## Three marks defeat every pairwise height test
 
 Use the single return F_7, with report X=3C_1+2C_3+C_9. This is an integral report and is its own lift, since 7 is coprime to all three lengths. Mark hidden indices 1,3,9. Their marginals mod 7 are respectively 3,2,4, read at visible successors 7,21,63. The 3-ray is unobserved, so the extra chain requires x_3≡x_1 mod 3 and x_9≡x_3 mod 9.
