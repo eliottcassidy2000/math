@@ -1,0 +1,14 @@
+# The first finite correction to the tournament converse ratio
+
+The [concurrent size-five proof](https://github.com/eliottcassidy2000/math/blob/d22efd68a08344bed20f1b25d73a3bfc747c75d9/research/size-five-converse-peak-gamma-mrb-curvature.md) supplies the global small-size maximum. Here is an effective asymptotic refinement of its anti-Burnside term. It acts like a discrete counterpart of a first logarithmic factorial correction, but has exponentially small scale rather than 1/n.
+
+Put n=2m+ε, ε∈{0,1}. Let S_n be the number of self-converse isomorphism classes and W_0=2^(m²+εm)/(2^m m!). As m tends to infinity,
+```
+S_n/W_0 = 1 + (4/3) m(m−1)(m−2) 2^(−4m+6−2ε)
+             + O(m^6 2^(−6m)).
+```
+The first correction comes from exactly one six-cycle replacing three transpositions. Larger cycles cannot fake this order. It is also possible to retain the parity sheet: every converse relabeling has sign (−1)^m, while every automorphism is even. Thus at n≡0,1 mod 4 reversal preserves each of the two alternating-group label orbits of a self-converse class, and at n≡2,3 mod 4 it interchanges them.
+
+Proof: an arrow-reversing permutation can only have one singleton at most and even cycles of length 2a_i with a_i odd: an odd cycle of length >1 has an odd orbit on its adjacent pairs, and on opposite pairs in an even cycle the endpoint swap must occur after an odd number of steps. Conversely these cycle types obey the edge-orbit parity condition. Write sum a_i=m, k for the number of blocks, and d=m−k for their total defect. The admissible edge orbit count is m+2Σ_{i<j}gcd(a_i,a_j)+εk. Ordinary automorphisms cannot have even cycles for the same opposite-pair reason, so they are even; in the admissible converse types every nontrivial cycle is even-length and hence negative as a permutation, and k≡m mod 2. This proves the parity claim.
+
+The all-transposition type is exactly W₀. The only profile of defect 2 is one a_i=3; its orbit loss is 4m−6+2ε and the centralizer-weight ratio to W₀ is (4/3)m(m−1)(m−2), giving the displayed term. For the remainder, denote by s the sum of the a_i>1, so s≤3d/2. The crude orbit loss is at least md, since 2gcd(a_i,a_j)≤a_i+a_j. Applying that inequality within the s portion and separately counting the 2d(m−s) loss against singleton blocks improves it to at least d(2m−s). Relative centralizer weights are at most 2^d m^s (throw away all other positive factors), and at most 2^d profiles have defect d by encoding their positive a_i−1 as a composition. For 4≤d≤m/3 the resulting geometric majorant is Σ_d (4m^(3/2)2^(−3m/2))^d = O(m^6 2^(−6m)); for d≥m/3 use the crude loss and get exponentially small in m². This proves the claimed scale. The finite counts agree with the [archived edge-monodromy Burnside engine](https://github.com/eliottcassidy2000/math/blob/main/04-computation/self_converse_families_burnside_s565.py).
