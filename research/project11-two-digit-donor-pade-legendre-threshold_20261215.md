@@ -1,0 +1,5 @@
+# A sharp Witt carry factor equals the Legendre Hasse marker
+
+In the genuine two-digit shear, normalize the donor difference so the new coordinate is g(t)+t^p Z and g mod t^p is the truncated negative log. The unique degree-(p−1)/2 Padé line A+B E has B equal to the Legendre Deuring–Hasse polynomial. Evaluating any budget-d extremizer at E=−A/B forces polynomial divisibility: after clearing its denominator there are too many vanishing Taylor coefficients for a nonzero remainder. Strip the factor and repeat. At L≥dp the exact minimum weight is 3L−d(p+1)/2 and the extremal donor factor is (A+B E)^d. The Wronskian names where the highest donor disappears but the head correction does not; in particular t=1/2 loses the donor exactly at primes 3 mod 4. [Proof, source links and replay](https://github.com/eliottcassidy2000/absolute-shtuka/blob/2c84439c140ec030a1e04d05dd008b2690297db7/sources/project11-length-two-sharp-donor-budget-and-legendre-pade.md).
+
+This exact arithmetic dictionary is for three raw-weight inequalities in length two, not a model of the full released auxiliary or a method to select its pivot across primes.
