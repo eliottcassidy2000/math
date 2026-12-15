@@ -25,3 +25,13 @@ For G=P×H with p not dividing |H|, Z_p[H] splits into integer rings of unramifi
     ∏_(p^r || |G|) p^( (|G|/p^r)(p^r−1)/(p−1) ).
 
 Although the number equals the cyclic answer at every group order, the subgroup-tree and the actual multiplication lattice distinguish clocks of that order. The [elementary Smith calculation](https://github.com/eliottcassidy2000/math/blob/800277500d286ecca3ae9bcef44418c6fd64af80/research/elementary-address-largest-frobenius-order-all-prime-smith.md) detects one such difference explicitly. This is a finite absolute-style all-prime comparison model with exact integral gluing, not Spec Z or an application to a height conjecture.
+
+## When does the old group ring already suffice?
+
+This holds exactly for cyclic groups. More precisely, at p write |P|=p^r and v=|H|. Let B_i=|P[p^i]|, so B_0=1. The index exponent of the original group ring in the largest Frobenius order is
+
+    log_p [M_p : Z_p[G]] = (v/2) Σ_(i=0)^(r−1) (B_i−p^i).
+
+To prove it, the regular trace pairing on the group basis pairs [g] only with [−g], with value |G|; its discriminant valuation is r|G|. For a cyclotomic field of degree e_j=(p−1)p^(j−1), the valuation of its trace discriminant is j e_j−p^(j−1), by differentiating the cyclotomic polynomial at a root and taking the norm. Unramified factors multiply this contribution by their degrees. If N_j=B_j−B_(j−1) counts exact-order characters, the normalization discriminant exponent is therefore v Σ_(j≥1) N_j(j−1/(p−1)). Half the difference of these two discriminant exponents gives the original group ring's normalization index. Subtract v(|P|−1)/(p−1) for the largest order's index proved above, and use r|P|−Σ_j j N_j=Σ_(i<r) B_i and Σ_(i<r) p^i=(|P|−1)/(p−1). This proves the formula. Every B_i≥p^i for i≤r (use the primary cyclic decomposition). If P is noncyclic then B_1>p, so the excess is positive; if it is cyclic each excess term is zero. A finite abelian G is cyclic exactly when each of its primary groups is cyclic.
+
+Thus the remembered elementary obstruction and the characteristic trap at 63 fit one arithmetic dictionary: size determines the largest order's normalization index; the counts at each power cutoff determine the precise gap from the naive labeled group ring; cyclicity is exactly the absence of that gap.
