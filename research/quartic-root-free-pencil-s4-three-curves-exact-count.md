@@ -58,3 +58,20 @@ Take \(Q_c(t)=1+t^3+c(t-1)(t-2)(t-3)(t-4)\). Its binary quartic discriminant has
 It is squarefree modulo 11 (Euclidean remainder degrees 3,2,1,0 before the zero remainder), hence has six simple branch values in characteristic zero. The infinity parameter has four rational split poles. At \(c=0\), t=∞ is excluded from the unit torus but t=−1 still occurs. At \(c=-1/24\), the endpoint t=0 is the only rational root exactly when \(t^3-34t^2+35t-50\) is irreducible. Thus the unit count here is the displayed projective formula plus that one cubic indicator (outside the finite bad parameter primes). At p=31 the three quotient counts are \(41,34,35\) for \(C_2,C_3,C_6\); \(B=1\); there are 11 root-free projective parameters and 12 unit-root-free denominators.
 
 [Replay](../experiments/quartic-root-free-pencil-count.js) compares the character-derived counts with direct enumeration at twelve good primes, including the nonzero branch correction. The conceptual distinction is that roots, pair partitions, and a choice of orientation of those pair partitions give three separate curve-level reads. The quartic divisor report is not merely the cubic picture with another branch.
+
+## The root-free observable has a fractional zeta exponent
+
+Now fix the pencil over \(\mathbb F_q\), and write \(A_n\) for its projectively root-free parameter count over \(\mathbb F_{q^n}\). Set \(Z_{\rm free}(T)=\exp(\sum_{n\ge1} A_nT^n/n)\). A closed branch parameter of degree d with conjugate simple points over its own residue field contributes d to \(B_n\) precisely when \(n/d\) is an odd integer. For that parameter
+\[
+ \sum_{n\ge1} B_n T^n/n
+ =\tfrac12\log\frac{1+T^d}{1-T^d}.
+\]
+Here the contribution is zero at all other n. Exponentiating the exact count over every extension gives the identity
+\[
+ Z_{\rm free}(T)^8
+  =\frac{Z_{\mathbb P^1}(T)^2 Z_{C_3}(T) Z_{C_6}(T)}
+          {Z_{C_2}(T)}
+       \prod_{\substack{\text{closed branch }b\\\text{simple points nonsplit at }b}}
+       \left(\frac{1-T^{\deg b}}{1+T^{\deg b}}\right)^2 .
+\]
+Thus the eighth power is rational. At \(T=1/q\) its pole order is exactly \(2+1+1-1=3\): the three geometrically connected quotient curves each have a simple pole there, with no numerator zero there by the Weil bounds, and branch factors are nonzero there. The original observable has singular exponent \(3/8\), so it is not a rational zeta function, and **8 is the smallest positive integer power that is rational**. The exact relation among the three smaller curves survives, but the Boolean root-free read cannot itself be substituted for the zeta function of an ordinary finite-type variety (whose zeta function over a finite field is rational). The finite endpoint corrections for unit-torus counts have no singularity at \(T=1/q\) and do not erase this obstruction.
