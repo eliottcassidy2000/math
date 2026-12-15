@@ -35,3 +35,13 @@ Insert the second-channel lower bound on the minima. The result is 2n Σ_i g_i�
 For comparison, the single-channel constant 1/8 is sharp on arbitrary positive gap tapes. With u even sites and v odd sites, put T(i+1) on even site i, 0≤i<u, and T(1+u(j+1)) on odd site j, 0≤j<v. The cross distances are exactly the successive multiples T,…,uvT, and when u,v differ by at most one the span is (1/8+o(1))TH³. This tape is not a consecutive-prime construction and need not separate the other channels. It shows why a strictly stronger constant requires another restriction.
 
 The stronger constant does not change the exponent ceiling H=O(sqrt(log X/T)) for positive-proportion full sweeps. It is independent of depth and gives no conclusion about nearby-only sweeps, modular residues, or the leading-one conjecture.
+
+## Two rows raise the lower constant again: 3/16
+
+In the actual dyadic sweep the channels are shared **between rows**, not reset row by row. Retain the first R rows, each restricted to a prefix of 4n cells, where n=floor((H−R+1)/4). Denote the full nonnegative row sums by S_t. Then the channel-zero bank has m=4R n² distinct bins. For each row separately the survival product at level x is at least n²−a₀a₂−a₁a₃, as both factor bounds are always nonnegative (each a_j≤n). Sum over rows **before** integrating. All these low channel-one edges share a single bin budget floor(x/T)+1; hence their summed survival products are at least Rn²−floor(x/T)−1. Integration gives a total minimum-term sum at least TRn²(Rn²−1)/2.
+
+On the other hand the exact cross-distance identity across all rows contributes at most 2n Σ_(t<R) S_t on the mass side. Folding nonnegative values gives S_(t+1)≤2S_t, so Σ_(t<R)S_t≤(2^R−1)S₀, whether or not the same prefix is retained at each row. Combining both channel counts yields
+    
+    2 S₀ ≥ T (9R² n³−3R n)/(2^R−1).
+
+For R=2 and n=floor((H−1)/4), the leading constant is **3/16**, compared to 9/64 for R=1 and 1/8 for the original one-channel row-zero argument. Among fixed R this particular estimate is strongest at R=2: R²/(2^R−1) decreases from R=2 onward. There is no assertion that 3/16 is sharp for the full sweep. Resetting the mesh bins separately in each row would invalidate the combined budget and is a different observable.
