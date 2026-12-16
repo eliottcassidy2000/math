@@ -1,0 +1,3 @@
+# Source crosswalk: exact Gauss lift and matrix specialization
+
+[Proof and original Lean lines](https://github.com/eliottcassidy2000/absolute-shtuka/blob/0a6eba6237fbf2e920c8b1110338882d6841ad55/sources/heraclitus_project04_gauss_lift_smith_profile_and_closed_point_budget.md). The lifted valuation from `w290733` is precisely the coefficient minimum. A scalar residue rank does not see higher Smith digits; one minimizing minor for each size supplies a simultaneous certificate. In a finite-residue one-variable variant, exact address reach uses the total degrees of available closed points, or a factor-packing condition for separate budgets. No new global descent statement.
