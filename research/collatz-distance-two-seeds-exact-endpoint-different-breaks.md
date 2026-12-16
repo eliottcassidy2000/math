@@ -1,0 +1,14 @@
+# Odd seeds two apart can merge with different broken-gap counts
+
+2026-12-16. Related to [exact mixed-mark mergers](https://github.com/eliottcassidy2000/math/blob/81e59af7f28e941272d7a07f053df8d80d5bc2c9/research/heraclitus_collatz_exact_height_mergers_in_mixed_mark_packets_20261216.md) and [two-hop swaps with the same endpoint](https://github.com/eliottcassidy2000/math/blob/4fbef2bb3ea116af005be14208259e85853608bc/research/collatz-swapped-hops-same-endpoint-first-literal-witness.md). The two-hop swap cannot change the number of even odd-to-odd gaps. Three hops suffice, and the two seeds need only differ by two (the smallest difference between distinct odd seeds).
+
+For every o>=3 there are infinitely many pairs of positive odd starts two apart, on either rail, with the same exact terminal height after o odd-to-odd hops of total shortcut duration o+4. One path has only odd gap lengths and the other has exactly two even lengths. For o=3 take (1,3,3) and (2,4,1). For o>=4 take
+```
+A=(1,3,1 repeated o-3 times,3)
+B=(2,3,1 repeated o-4 times,2,1).
+```
+If S_j is the sum of the first j lengths, the affine numerator's signed offset is sigma C, with C=sum_(j=0)^(o-1) 3^(o-1-j) 2^S_j. Thus C_B-C_A=2*3^o. At o=3 the offsets are 31 and 85. For o>=4 the difference has three terms: 2*3^(o-2) at j=1, the geometric sum 16*3^(o-2)-3*2^(o+1) from j=2 through o-2, and the final 3*2^(o+1). Therefore seed x for A and x-2sigma for B have identical terminal affine numerators.
+
+Both named words really occur on those two starts: prescribe for A the parity cylinder with odd final state. The two affine rational maps then produce an odd integer at the same final time, and for B this is sufficient to realize its exact clock list. To see sufficiency, invert the hops from the final odd integer by x=(2^j y-sigma)/3. Integrality of the full backward composition implies integrality at the last inverse hop by reducing its numerator mod 3; continue inductively. Every intermediate odd state is positive for a sufficiently large start. So the full cylinder gives infinitely many pairs. For a concrete example on the plus rail, direct evaluation gives 51 -> 77 -> 29 -> 11 and 49 -> 37 -> 7 -> 11. On the minus rail it gives 205 -> 307 -> 115 -> 43 and 207 -> 155 -> 29 -> 43.
+
+The shortest possible odd count is three: for two hops of total duration k, the carry difference is 2^a-2^b for their first lengths. Identical endpoints from integer seeds require this to vanish mod 9, hence a=b mod 6. Both first lengths and both complementary lengths then have matching parity, giving the same number of breaks. At three hops the first possible total duration is seven: direct enumeration of the positive compositions at total lengths 3,4,5,6 gives no two carries equal mod 27 with different break counts. This is an exact-height collision between distinct seeds, not two histories of a fixed seed.
