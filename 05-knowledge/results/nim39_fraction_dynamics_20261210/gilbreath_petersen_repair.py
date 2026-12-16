@@ -1,5 +1,6 @@
 """Fixed prime examples and exhaustive binary cut codes. Python 3.10+."""
-from itertools import combinations
+from itertools import combinations, product
+from collections import Counter
 
 
 def edges(n):
@@ -51,7 +52,39 @@ def test(a, b, n):
           changes.bit_count())
 
 
+def lists(q):
+    # Quotient received words by a spanning tree. The six chord syndromes
+    # classify cosets. Count errors of weight at most two in each coset.
+    graph = edges(10)
+    parent = {0}
+    tree = []
+    for _ in range(9):
+        i = next(i for i, (a, b) in enumerate(graph) if (a in parent) != (b in parent))
+        parent.update(graph[i])
+        tree.append(i)
+    counts = Counter()
+    for d in range(3):
+        for indices in combinations(range(15), d):
+            for values in product(range(1, q), repeat=d):
+                e = dict(zip(indices, values))
+                t = {0: 0}
+                for i in tree:
+                    a, b = graph[i]
+                    if a in t:
+                        t[b] = t[a] + e.get(i, 0)
+                    else:
+                        t[a] = t[b] - e.get(i, 0)
+                key = tuple((e.get(i, 0)+t[a]-t[b]) % q
+                            for i, (a, b) in enumerate(graph) if i not in tree)
+                counts[key] += 1
+    hist = Counter(counts.values())
+    assert max(hist) == 3 and hist[3] == (15+10*(q-2))*(q-1) and hist[2] == 30*(q-1)
+    print("alphabet", q, "cosets by positive list size", sorted(hist.items()))
+
+
 if __name__ == "__main__":
+    for q in (2, 4, 8, 16, 32):
+        lists(q)
     for m in range(4, 16):
         for phase in (1, 3):
             fourths = {pow(x, 4, 1 << m) for x in range(phase, 1 << (m-2), 4)}
