@@ -2,7 +2,7 @@
 
 **Conditional on a 90-site mod-five equality word.** Use the two monochromatic 45-site supports, their named cycles, the two banks of 90 five-packets (with their five support sites marked), and the 2,025 two-packets with their names (u,v) in the 45×45 grid. In addition to those marks, retain which grid cells are adjacent to each five-packet. This is finer data than the [32-plus joint grid compression](https://github.com/eliottcassidy2000/math/blob/d30883fce6a95cd924e81210dd31d4e77a91cbee/research/moore57-support90-cross-packet-and-grid-compression.md), which sees the cross operator only after multiplication by both support incidence matrices.
 
-**Result.** The finer read reconstructs every edge within either same-sign five-packet bank by deterministic peeling. The only edge budgets in which the cross-sign graph could remain ambiguous are **e=42, 43, or 44**, where e is the number of same-sign edges per sign. In the first possible size of a trade, **41×41**, all changed packets lose exactly five edges and gain exactly five. This removes the degree-six boundary of the [41-packet pair bound](https://github.com/eliottcassidy2000/abstract-structures/blob/ca0a31cc15a3e33885d05b1a70cf090527b16419/abstract-concepts/moore57-support90-cross-packet-hidden-trade-41-and-gilbreath-carry.md). These are conditional readout results, not proofs that the equality word exists or fails to exist.
+**Result.** The finer read reconstructs every edge within either same-sign five-packet bank by deterministic peeling. The cross-sign decoder is also exact: combining the global degree-defect ledger with a two-step same-sign charging argument rules out every possible stall. Thus **all edges on the 180 five-packets** are reconstructed. These are conditional readout results, not proofs that the equality word exists or fails to exist.
 
 ## Turn grid endpoints into packet unions
 
@@ -42,6 +42,20 @@ At the lower end e≥k,l≥41. For a changed bank of size k, at least 2k−e sam
 binom(41,2) − 370 − (82−e) = 368+e <= 412.
 ```
 If e=41 the capacity is 409, too small to serve the other bank's 410 pairs. This proves e≥42. At k=41, 412 rules out a larger other bank, and leaves only two spare pairs above 410. One deleted degree of six would cost five spare pairs. It is impossible on either side. The same reasoning applies to the inserted graph, since the named unions give equal deleted and inserted degrees at each vertex. Thus the 41×41 trade, if realizable for e in {42,43,44}, must replace precisely 205 edges with 205.
+
+## Closing the last four sizes by same-sign two-step paths
+
+The previous section is a bound, not the final result: charge two-step same-sign paths as in [the independently developed 44-packet bound](https://github.com/eliottcassidy2000/math/blob/8523bdbf97f1bd6517e1c60c36e009e4d196213c/research/moore57-support90-cross-packet-hidden-trade-44.md). The new point is that after the global degree defect enforces e≤44, this further charge closes **every** possible case.
+
+Let k be the smaller changed shore, or the smaller shore of a putative stalled decoder. We already know 41≤k≤e≤44. On this shore let b be the number of same-sign edges induced by these k packets, so b≥2k−e. The number of unordered endpoint pairs of same-sign two-step paths with all three sites in these k packets is at least 2b−k, by binom(d,2)≥d−1. These pairs are distinct (no four-cycle), disjoint from the b adjacent pairs (no triangle), and disjoint from the pairs already sharing a support site (no four-cycle). None can share a residual cross neighbor. Hence the same-sign pair charge is at least b+2b−k≥5k−3e, which is at least 5k−132. The maximum number of available endpoint pairs on the smaller shore is therefore
+```
+k      choose(k,2)    support charge  same-sign charge  available   required ≥10k
+41             820               370                73        377             410
+42             861               390                78        393             420
+43             903               410                83        410             430
+44             946               430                88        428             440
+```
+Every row fails. The argument uses only that the residual actual graph has minimum degree five, so it is constructive: alternately decode packets with at most four unresolved neighbors on either sign, removing known neighbor marks from the appropriate union, and this never stalls. No candidate overall Moore graph or minimum word is discarded merely by having an edge budget in this range. What is excluded is ambiguity of the marked packet edge assignment.
 
 ## Why this read is different
 
