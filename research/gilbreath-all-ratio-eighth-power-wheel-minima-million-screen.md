@@ -96,3 +96,7 @@ console.log({closed:111,rem});
 ```
 
 All claims refer to synthetic full-mask wheels with the shared marked stem, not consecutive-prime realizations.
+
+## Follow-up: all three residual ratios excluded
+
+[Heraclitus's binary support certificates](https://github.com/eliottcassidy2000/math/blob/73cbc9a2eaf59045cb6931161b4cdeff728e0260/research/gilbreath-eighth-power-million-screen-last-three-ratios-exact.md) close the three residual ratios above. Their minimum binary support sizes are 373,832 at 749,297 and 390,111 and 390,289 at 782,297; the putative exact covers would need only 93,660 and 97,785 steps, respectively. Thus all 113 new primes, and the full eighth-power-transversal census below one million when combined with the earlier scan, are now exact. This does not include all possible skipped-level tiling primes.
