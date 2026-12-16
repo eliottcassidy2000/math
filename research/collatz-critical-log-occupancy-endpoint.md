@@ -1,5 +1,7 @@
 # The first-crossing Collatz bound reaches its critical log exponent
 
+The concurrent [two-ended moving-wall estimate](https://github.com/eliottcassidy2000/math/blob/dcc1e65c739970a873ffd22e5fca01d2646d9899/research/collatz-two-ended-return-barriers-sharp-logarithmic-occupancy.md) is stronger. The note below records what the one-sided fixed-wall proof alone yields.
+
 In the [all-prefix occupancy proof](https://github.com/eliottcassidy2000/math/blob/d9af825dfd457d668f53d02dcf04385a857ee253/research/collatz-all-prefix-entropy-occupancy-log-gain.md), put α=log₃2, θ=H₂(α), λ=log(α/(1−α))/log 3 and r*=3/2−λ/θ. For any b>1/θ, uniformly in the translated interval I of length X and the forward-closed injective signed orbit set S, one has
 ```
 |S∩I| ≪_b X^θ (log log X)^(1+bλ) / (log X)^r*
