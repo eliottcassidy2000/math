@@ -36,3 +36,36 @@ for(const [L,w,b] of Z){
     b.prev.filter((r,j)=>r!==b.next[j]).length!==1)throw Error("single edit witness");
 }
 ```
+
+## Complete flexible frontier at four caps
+
+A separate suffix-DP enumeration allows all compatible repairs, not just the one-residue witnesses. Counts of physically different optimal CRT classes are in parentheses.
+
+| Cap | Eleven protected | Twelve protected |
+|---:|---:|---:|
+| 41 | 76 (3) | 84 (15) |
+| 59 | 59 (5) | 65 (4) |
+| 67 | 52 (2) | 58 (9) |
+| 73 | 46 (15) | 52 (36) |
+
+The ten-bit suffix DP is exact: its state is the subset of named targets still uncovered. A branch dies only if no compatible selection on the remaining primes can cover that subset, or the independent per-prime coverage bound cannot tie the incumbent. Unlike capping one repair, no named target is bound to a specific prime.
+
+```js
+const table = (()=>{function compute(L,Q,seed,F){const E=Array.from({length:L},(_,j)=>[0,0,2,9,17,17,35][Math.min(j,6)]+30*j), I=Array.from({length:E.at(-1)-1},(_,i)=>i+1).filter(i=>!E.includes(i)),N=Math.ceil(I.length/32),O=Q.map(p=>Array.from({length:p},(_,r)=>r).filter(r=>E.every(e=>e%p!==r)).map(r=>{const m=new Uint32Array(N);I.forEach((h,j)=>{if(h%p===r)m[j>>>5]|=1<<(j&31)});return{r,m};})),A=O.map(()=>new Uint32Array(N)),B=O.map(a=>new Uint8Array(a.length)),root=new Uint32Array(N);
+I.forEach((h,j)=>root[j>>>5]|=1<<(j&31));function pop(x){x-=x>>>1&0x55555555;x=(x&0x33333333)+(x>>>2&0x33333333);return Math.imul((x+(x>>>4))&0xf0f0f0f,0x1010101)>>>24;}function ol(x,y){let t=0;for(let j=0;j<N;j++)t+=pop(x[j]&y[j]);return t;}
+let x=root.slice();for(let i=0;i<O.length;i++){const y=O[i].find(y=>y.r===seed[i])??O[i].slice().sort((a,b)=>ol(b.m,x)-ol(a.m,x))[0];for(let j=0;j<N;j++)x[j]&=~y.m[j];}const ix=F.map(f=>I.indexOf(f)),T=O.map(A=>A.map(o=>ix.reduce((r,j,k)=>r|((o.m[j>>>5]>>>(j&31)&1)<<k),0))),can=Array.from({length:O.length+1},()=>new Uint8Array(1<<F.length));
+can[O.length][0]=1;
+for(let i=O.length-1;i>=0;i--)for(let need=0;need<can[i].length;need++)can[i][need]=T[i].some(mask=>can[i+1][need&~mask]);
+let m=(1<<F.length)-1; x=root.slice();
+for(let i=0;i<O.length;i++){const s=O[i].map((o,k)=>[o,k]).filter(([o,k])=>can[i+1][m&~T[i][k]]).sort(([a],[b])=>ol(b.m,x)-ol(a.m,x));const pair=s.find(([y])=>y.r===seed[i])??s[0]; const [y,k]=pair; m&=~T[i][k];for(let j=0;j<N;j++)x[j]&=~y.m[j];}
+let opts=[];let best=x.reduce((s,t)=>s+pop(t),0),count=0,nodes=0,example=[]; const r=[];
+function go(i,M,rem){nodes++;let need=0;for(let u=0;u<ix.length;u++)need|=((M[ix[u]>>>5]>>>(ix[u]&31)&1)<<u);if(!can[i][need])return;if(i===O.length){if(rem<best){best=rem;count=0;opts=[];}if(rem===best){count++;example=r.slice();opts.push(example);}return;}
+let z=0;for(let k=i;k<O.length;k++){let max=0;for(let j=0;j<O[k].length;j++){const h=ol(M,O[k][j].m);if(h>max)max=h;if(k===i)B[i][j]=h;}z+=max;}if(rem-z>best)return;
+const V=A[i];for(let k=0;k<O[i].length;k++){if(!can[i+1][need&~T[i][k]]||rem-z+(Math.max(...B[i])-B[i][k])>best)continue;const {r:a,m}=O[i][k];for(let j=0;j<N;j++)V[j]=M[j]&~m[j];r[i]=a;go(i+1,V,rem-B[i][k]);}}
+go(0,root,I.length);return{L,p:Q.at(-1),best,count,nodes,example,opts};}
+
+const P=[3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73],F=[32,95,161,191,236,242,285,294,312,324],res=[];
+for(const L of [11,12]){let S=[];for(const p of [41,59,67,73]){const r=compute(L,P.filter(q=>q<=p),S,F);res.push(r);S=r.example;}}return res;})();
+const expected=[[11,41,76,3],[11,59,59,5],[11,67,52,2],[11,73,46,15],[12,41,84,15],[12,59,65,4],[12,67,58,9],[12,73,52,36]];
+if(JSON.stringify(table.map(x=>[x.L,x.p,x.best,x.count]))!==JSON.stringify(expected))throw Error("full target census");
+```
