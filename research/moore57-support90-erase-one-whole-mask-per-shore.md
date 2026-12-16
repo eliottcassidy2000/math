@@ -17,6 +17,14 @@ The ℓ−1 nonerased centers on the larger shore consume at least 10(ℓ−1) *
 
 Subtract these from binom(k,2) and then subtract 10(k−1). For all 5≤k≤51 the result is negative. Its maximum is **−1 at k=38**: there are binom(38,2)=703 pairs, the exact anchor balance removes 310, and same-sign edges remove at least 24. At most 369 can be consumed, but at least 370 are required. A continuous quadratic anchor bound does not close this case. Thus the nonnegative real feasibility decoder remains exact with the stated erasures.
 
+## The asymmetric tradeoff, and the obstruction with two erasures each
+
+The [one-shore nine-mask theorem](https://github.com/eliottcassidy2000/math/blob/7923db5424b832e0ef4f8fbb82daed7de76d0379/research/moore57-named-cross-packet-margins-nine-erased-packets.md) also gives a short asymmetric extension. If one shore loses one mask, and the other loses at most nine, supply the cross degree of each erased packet (or a grand total and all but one of the erased degrees on each shore). This is sufficient for exact reconstruction.
+
+Indeed, for D=Y−X the errors M=D N−ᵀ and K=N+ D satisfy N+M=K N−ᵀ. With at most one unknown row of M and all column sums of D zero, 1ᵀM=0 forces M=0. Now K is confined to the missing columns, so K N−ᵀ=0 and independence of their named five-blocks forces K=0. Apply the full two-margin theorem. For one mask each the grand total supplies the missing degrees, giving a second proof of the first assertion.
+
+The arbitrary-erasure promise cannot reach **two masks on each shore**, even with all degrees and the grand total. Pick any two disjoint true cross edges ij and i′j′ and erase those two row masks and two column masks. Subtract a small positive ε from the two edges and add ε to the other two corners ij′ and i′j. This is a distinct nonnegative real matrix with the same degrees and every retained mask. The genuine cross graph has such disjoint edges, since each packet has at least three cross neighbors. This is a counterexample to uniqueness of the real relaxation under arbitrary choices of those erasures; the perturbed real matrix is not claimed to be another Moore layout.
+
 ## Check
 
 ```js
