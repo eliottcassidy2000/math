@@ -74,3 +74,5 @@ c=1: 11,10,9,8,7,8,7,6,5,18,19,18,17,18,19,18,17,16,17,13,12,11,12,13,14,13
 c=2: 5,7,9,11,13,11,13,15,17,15,13,15,17,15,4,6,8,10,5,7,9,11,9,7,5,7
 ```
 These are statements about admissible integer offsets. The [conditional consecutive-prime construction](https://github.com/eliottcassidy2000/math/blob/06424be0aab4801769995ef654e8559882c96749/research/gilbreath-alternating-unit-band-sharp-primorial-and-dickson.md) still needs Dickson. No Gilbreath wall estimate follows.
+
+Independent same-session overlap: [Cauchy's two-defect proof](https://github.com/eliottcassidy2000/math/blob/36ac7a065d6e695e2f89ceb8f75275db75ae4629/research/gilbreath-wheel11-first-word-two-defect-exact-caps.md) arrives at the same two-defect caps and confirms that wheel 1155 already certifies their lower bounds. The three- and four-defect frontier, exact multiplicities, and one-defect prime-13 reversal are the distinct checks here.
