@@ -42,3 +42,7 @@ for(const [w,expected] of [[[1,18,6,2,12,3],13],[[1,23,6,2,12,3],12]]){
 }
 
 ```
+
+## A gain-graph inclusion–exclusion polynomial
+
+Each of the coloring factors above can be evaluated without enumerating full residue configurations. For a forced subcollection (F) of forbidden equalities (while doing inclusion–exclusion), the equations are soluble exactly when the gain around every cycle of (F) is zero additively, or one multiplicatively. Choose a root of a component and propagate its value along a spanning tree; each remaining edge is then precisely one cycle constraint. In a consistent component not containing a pin there are (|G|) values for the root, where (G=(\mathbb F_p,+)) at higher digits and (G=\mathbb F_p^\times) at the first. A pinned component contributes one choice, provided its pins agree after transport. Therefore a factor equals the signed sum over consistent (F) of ((-1)^{|F|}|G|^{c_{mathrm{free}}(F)}). For first-digit unary constraints, join the vertex to an auxiliary permanently pinned identity vertex by the corresponding forbidden gain edge; the same test applies (pins may be identified). Forbidden loops have their literal effect. This gives an exact comparison with an ordinary chromatic read: graph shape can be held fixed while changing which cycles are balanced, as in the 13-to-12 example.
