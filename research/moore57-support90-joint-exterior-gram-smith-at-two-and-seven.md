@@ -17,6 +17,8 @@ whose integer Smith diagonal is (5,1400). Thus remove two valuation-one slots at
 
 ## The cycle list at 2
 
+[Cauchy independently obtained the same joint 2-primary list](https://github.com/eliottcassidy2000/math/blob/dd7da4a0d0af304ea219c0d01628c84a61302e0a/research/moore57-support90-joint-outside-gram-smith.md). The new prime in this calculation is 7.
+
 On a cycle of length l, C=S+S^(-1), with S^l=1. The factors 7−C and 8+C have sum 15, a unit at 2 and 7. Their cycle cokernels can be computed separately: the natural map to the two quotient modules is onto and its kernel is the product ideal by comaximality.
 
 The first factor is equivalent up to a unit to S²−7S+1. This splits over the unramified quadratic extension at 2, with roots reducing to primitive third roots. Their differences are units. For a root rho, rho³−1=8(6rho−1), of valuation 3. Consequently a cycle with 3 dividing l contributes two exponents 3+v₂(l); other cycles contribute none from this factor.
@@ -32,6 +34,8 @@ For the first line the quotient of the integer ring by its uniformizer has size 
 ## The cycle list at 7
 
 The roots of S²−7S+1 reduce to the primitive fourth roots and split in an unramified quadratic extension, with distinct residues. The roots of S²+8S+1 reduce to the primitive third roots (2 and 4 in F_7). At a root of the first polynomial, rho⁴−1=7rho(7rho−2), of valuation 1. At a root of the second, rho³−1=7(9rho+1), also of valuation 1 since neither 2 nor 4 makes the second factor vanish mod 7. Odd-prime lifting gives v₇(rho^l−1)=1+v₇(l) when the respective residue order divides l and zero otherwise. Thus each cycle contributes two exponents 1+v₇(l) when 4 divides l, and independently two when 3 divides l. Add the common valuation-one slot. In particular if no length is divisible by 3 or 4, the Gram still has exactly one 7-primary factor, of order 7.
+
+For example, replace one bank's cycle lengths (5,13,27) by (5,19,21), fixing the other bank. The separate five-packet mod-3 and mod-5 ranks and full 2-primary data agree, as does the joint dyadic data. At 7 the changed bank instead contributes two exponents 2 rather than two exponents 1. This is a distinction in Smith depth, invisible to rank modulo 7. The fixed other bank and the constant correction are identical. These are symbolic cycle profiles, not claims of realizable layouts.
 
 These are restrictions on the integer Gram of a candidate equality layout, not on the existence of that layout. Complement fingerprints survive unchanged; the shared columns are visible on the joint constants, but a transport-sensitive next test must use the common grid's **adjacency** or something finer, not just incidence. The mechanism is the same warning as in the [absolute-shtuka conductor shadow](https://github.com/eliottcassidy2000/abstract-structures/blob/main/translations/absolute-shtuka/conductor-shadow-versus-subfield.md): knowing two local presentations does not determine what happens on their shared marked subspace.
 
