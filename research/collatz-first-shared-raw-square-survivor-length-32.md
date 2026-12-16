@@ -1,6 +1,6 @@
 # A genuine shared-seed square-join pair: exact horizon 32
 
-**The minimum of the larger tape length is 32.** At length at most 31 at both early landings, no common seed has two fresh smaller rivals with the required raw square marks, for any k≥7 and m≡1 mod 8. At length 32 on both landings there are infinitely many common seeds, already with k=7. The survivors below give actual positive integer shortcut paths, actual squares on the two meeting edges, and the two prescribed first meetings. This is not a first-descent or general Collatz theorem.
+**The minimum of the larger tape length is 32.** At length at most 31 at both early landings, no common seed has two fresh smaller rivals with the required raw square marks, for any k≥7 and m≡1 mod 8. At length 32 on both landings there are infinitely many common seeds for **each** k≥7 (one explicit progression is given at k=7). The survivors below give actual positive integer shortcut paths, actual squares on the two meeting edges, and the two prescribed first meetings. This is not a first-descent or general Collatz theorem.
 
 This extends [the length-30 common-prefix exclusion](https://github.com/eliottcassidy2000/math/blob/d5617e26589a2694771330b2eb8ba3ec40f7690d/research/collatz-shared-seed-two-raw-square-joins-ternary-separation.md), [Shannon's individual square horizons](https://github.com/eliottcassidy2000/math/blob/1aaf629926b15b7d2c948dae3a62624c511e3a68/research/collatz-first-two-landings-fresh-rival-raw-square-exact-horizons.md), and [Euler's joint Pell gate](https://github.com/eliottcassidy2000/math/blob/4ff009760985a35a2d2fb0b63c054d0370088ecf/research/collatz-simultaneous-raw-square-joins-pell-test.md).
 
@@ -30,6 +30,12 @@ N = 1396758314638357 + 30944149893021696 t,   t≥0.
 This is an exact integer expression, not a numerical approximation to a large Pell solution. Put x=X_N/3 and y=Y_N. The norm is 30, and X_N is always divisible by 3. Modulo 9A the power with exponent 30944149893021696 is (1,0), and the pair at t=0 is (127199308326918234, 977244345425590433). Its first coordinate squares to 9C modulo 9A. Both identities are checked by ordinary modular squaring in the replay. Therefore u=(x²−C)/A is an integer, and the two marked sums are exactly x² and y² for that **same** u. No square-root roundoff, huge expansion, or unproved solvability condition is used.
 
 All generated B exceed 10²⁰, since X_N≥6·5^N. At that threshold every affine path label is positive and both rival endpoints are below n; each inequality holds thereafter by its slope. Each rival's first inverse is even, so it enters the landing from a different predecessor than the seed orbit. The replay checks more than freshness: as affine functions the two inverse paths have no repetitions or cross intersections on B≥10²⁰, and no rival label before the stated join equals an earlier seed label. These inequalities prove the first meetings directly for every t. The inverse integrality follows from the same marked seed class: if the final numerator is divisible by 3^h, then each prefix numerator is divisible by its needed power, since later numerators reduce to a power of two times that prefix numerator modulo its denominator. Thus the affine paths are genuine shortcut paths.
+
+## The same pair works for every k≥7
+
+Put p=14755320499 and E=p−1. The first raw coefficient for general k is A_k=2^(3k+2)p; the raw constant C_k is unchanged modulo p and modulo 32 because B lies in the fixed ternary cylinder and the B-dependent raw slope is p/(2·3^20). The same small affine relation 3x²−2y²=10 does not depend on k. Direct modular powering gives (5+2√6)^E=1 modulo 9p, so start with the displayed exponent N₀ and alter it only by multiples of E, preserving the odd congruence.
+
+Here v₂(E)=1. Write (5+2√6)^(2^r)=(a_r,b_r) in coefficient notation. For r≥1, v₂(b_r)=r+1 and v₂(a_r−1)=2r+2, by squaring from (49,20). These valuations persist for odd powers of this unit. On the witness orbit X≡2 mod 4 and Y is odd. Therefore adding E·2^j to the exponent changes X by an amount of valuation j+3, and changes X² by an amount of valuation j+5, with no effect on lower bits. Since X²≡9C_k mod 32 already, successive exponent bits lift this to X²≡9C_k mod 2^(3k+2). The next exponent step preserves all those bits, while the odd congruence remains fixed. This gives an infinite positive Pell progression for every k; take large exponents to ensure B≥10²⁰. The path separation verified above is independent of k.
 
 ## Exhaustion through 31
 
@@ -192,4 +198,28 @@ for w,v,p in expected:
   assert pow((c*pow(a,-1,p))%p,(p-1)//2,p)==p-1
  else: raise AssertionError((a,b,c,p))
 print("Affine path separation, lower-cutoff obstructions and Pell witness verified.")
+
+# Lift the same two tapes for every k>=7; finite sample audits the bit rule.
+p=14755320499
+E=p-1
+assert power(E,9*p)==(1,0)
+for k in range(7,15):
+ _, [a,c,b,d,o,q]=pair(W,V,k)
+ assert a==(2**(3*k+2))*p and 3*a==2*b and 3*c-2*d==10
+ assert c%32==C%32 and c%p==C%p
+ mod=2**(3*k+2)
+ cnt=0; ex=T
+ # X has v2=1. Fix X^2 modulo successive powers; an exponent
+ # step E*2^j changes X^2 by exactly 2^(j+5).
+ assert (pm((6,1),power(ex,32),32)[0]**2-9*c)%32==0
+ for j in range(3*k+2-5):
+  z=2**(j+6)
+  old=pm((6,1),power(ex,z),z)[0]
+  assert (old**2-9*c)%(z//2)==0
+  if (old**2-9*c)%z:ex+=E*(2**j)
+  new=pm((6,1),power(ex,z),z)[0]
+  assert (new**2-9*c)%z==0
+ Xk,Yk=pm((6,1),power(ex,9*a),9*a)
+ assert (Xk**2-9*c)%(9*a)==0
+
 ```
