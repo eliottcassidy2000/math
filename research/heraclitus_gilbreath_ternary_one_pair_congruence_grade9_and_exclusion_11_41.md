@@ -3,11 +3,11 @@
 This extends [the pure two-residue denominator](https://github.com/eliottcassidy2000/math/blob/46ecdda2702931491d3701b80740952ed31e1ac2/research/gilbreath-two-residue-newton-exact-ferrers-denominator.md) and [the successful one-pair septic repair](https://github.com/eliottcassidy2000/math/blob/4f96dccf726c53ade9008387bcc744d51e49a515/research/gilbreath-ternary-septic-cost-fifty-six.md). At grade r=2k+1, assume the switch has Taylor coefficients zero below r and grade-r coefficient prime to 3.
 
 * At grade nine, a 164-flip mask would have one exceptional opposite-sign pair in the third residue class. Normalize the main positive residue to 1, the main negative residue to 0, and the negative exceptional site to 2 by a shift by a multiple of three. The positive exceptional site must then be **83 mod 243**. Equivalently the positive-minus-negative exceptional displacement is **81 mod 243**. This is sharp in signed-coefficient jets, not a distinct 164-flip witness.
-* At each odd grade r=11,13,…,41, even the signed-coefficient relaxation with one single pair in the third residue is impossible. Thus the physical lower bound rises from 2·3^k+2 to **2·3^k+4** over this whole range (for example **490 instead of 488** at grade eleven). No upper bound or all-grade impossibility is claimed.
+* At each odd grade r=11,13,…,41, even the signed-coefficient relaxation with one single pair in the third residue is impossible. Thus the physical lower bound rises from 2·3^k+2 to **2·3^k+4** over this whole range (for example **490 instead of 488** at grade eleven). At grades 11, 13, 15, 17 and 19 a second residue-two pair still cannot repair the deficit: the lower bound is **2·3^k+6**, or **492** at grade eleven. No upper bound or all-grade impossibility is claimed.
 
 ## Reduction to the affine Toeplitz jet
 
-At a primitive cube root ζ, ν_(ζ−1)(P(ζ))=r, because the quotient by (z−1)^r is nonzero at ζ modulo ζ−1. Since (ζ−1)^2 is associated to 3, for odd r=2k+1 the three signed residue sums (whose total is zero) are all integer multiples of n=3^k; divide by 3^k and use that 1,ζ form an integral basis and the only relation among 1,ζ,ζ² is their sum. If the physical cost is at most 2n+2, with n≥9 the only possible histogram up to affine rotation and sign reversal is (−n,n,0). To go beyond its 2n necessary flips, one adds at most one canceling opposite-sign pair inside a class. A pair in a dominant class would still be a pure two-class *signed* jet of totals ±n, impossible by the Ferrers bound. So the extra pair has to be in residue 2.
+At a primitive cube root ζ, ν_(ζ−1)(P(ζ))=r, because the quotient by (z−1)^r is nonzero at ζ modulo ζ−1. Since (ζ−1)^2 is associated to 3, write P(ζ)=n(U+Vζ), where n=3^k and U+V=0 mod 3 by the extra uniformizer factor. For signed residue sums a,b,c, we have a−c=nU, b−c=nV and a+b+c=0, so 3c=−n(U+V), and hence all three are divisible by n. If the physical cost is at most 2n+2, with n≥9 the only possible histogram up to affine rotation and sign reversal is (−n,n,0). To go beyond its 2n necessary flips, one adds at most one canceling opposite-sign pair inside a class. A pair in a dominant class would still be a pure two-class *signed* jet of totals ±n, impossible by the Ferrers bound. So the extra pair has to be in residue 2.
 
 Translate by an integer multiple of three so its negative site is 2, and write its positive site 3m+2, allowing negative m (zero is forbidden for distinctness). Put t=z³−1. The normalized signed-coefficient equation modulo t^(L+1), for L=r−1, is
 ~~~
@@ -60,8 +60,34 @@ function modJet(L,p){
 for(let L=4;L<=40;L+=2){
  const x=modJet(L,3).scan(3n**BigInt(L/2));
  const ok=L===4?x.n===1&&x.period==='3'&&String(x.ms)==='1':L===6?x.n===1&&x.period==='9'&&String(x.ms)==='6':L===8?x.n===1&&x.period==='81'&&String(x.ms)==='27':x.n===0||x.empty;
- if(!ok)throw [L,x]; consoleResult(L,x);
+ if(!ok)throw [L,x]; console.log(L,x);
 }
 ~~~
 
 At grade nine the pure-residue divisor from the cited formula is 3^5=243, since v3(8!/4!)=1. More generally the literal nested-residue formula gives 3^5,3^9,3^13 at separation depths 1,2,3 for L=8. This arithmetic correction does not change the prime-power formula itself.
+
+## Two correction pairs are also excluded at grades 11–19
+
+At physical cost 2n+4 the phase histogram is unchanged. If at most one added pair lies in residue 2, the earlier tables already rule it out; canceling pairs in the dominant residues were already allowed in the signed-coefficient relaxation. With two residue-two pairs and after translation by a multiple of three, the extra polynomial becomes (1+t)^(2/3)[(1+t)^a+(1+t)^b−(1+t)^c−1]. In the same diagonal quotient its three unknown columns are therefore F(a)+F(b)−F(c), where F is the single-pair lookup. A necessary screen reduces each quotient congruence, after removing its common factor of three, further modulo at most 3^s. At grades 11,13,15,17,19, use s=3,4,5,6,7 respectively. The certified periods are 27,81,243,729,2187. Bucket F(c), then check all unordered pairs a,b. None has the required signature, even with repeated residue labels, so this rules out all physical pairs. Append this replay to the code above:
+
+~~~js
+function pairs(L,maxex){
+ const n=3n**BigInt(L/2),R=modJet(L,3), gcd=(a,b)=>b?gcd(b,a%b):a,mod=(a,b)=>(a%b+b)%b;
+ const rows=[];const maxmod=3n**BigInt(maxex);let period=1;
+ for(let j=0;j<L;j++){const g=R.W[j].reduce(gcd,R.f[j]),b=n*R.U[j]%R.f[j];if(b%g)return {fail:"constant"};const m=R.f[j]/g<maxmod?R.f[j]/g:maxmod;
+  if(m===1n)continue;const w=R.W[j].map(x=>x/g%m);for(let i=0;i<L;i++)if(w[i]){let q=1;while(q*3<=i+1)q*=3;period=Math.max(period,q*Number(m/gcd(m,w[i])));}rows.push({m:Number(m),w,b:Number(b/g%m)});}
+ const T=Array.from({length:period},(_,a)=>{const c=[];let t=1n;for(let i=1n;i<=L;i++){t=t*(BigInt(a)+1n-i)/i;c.push(t);}
+  return rows.map(({w,m})=>Number(mod(w.reduce((s,z,i)=>s+z*c[i],0n),BigInt(m))));});
+ const M=new Map(T.map((v,i)=>[v.join(","),i]));
+ for(let a=0;a<period;a++)for(let b=a;b<period;b++){
+  const key=rows.map((r,i)=>(T[a][i]+T[b][i]+r.b)%r.m).join(",");
+  if(M.has(key))return {period,witness:[a,b,M.get(key)]};
+ }
+ return {period,witness:null};
+}
+for(let L=10;L<=18;L+=2){
+ const e=L/2-2, r=pairs(L,e);
+ if(r.period!==3**e||r.witness!==null)throw [L,r];
+ console.log(L,r);
+}
+~~~
