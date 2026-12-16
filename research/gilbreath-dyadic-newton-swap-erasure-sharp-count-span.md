@@ -2,7 +2,9 @@
 
 A swap from slot x to x+1 contributes W^x(W−1). After dividing by W−1, its truncated moment column is E_r(x)=(binom(x,k)) for 0≤k<r. A bank of swaps is t-erasure-resilient here if **every** deletion of at most t swaps still leaves columns spanning ℤ^r. The swaps must have disjoint pairs of physical slots. We count formal integer generation, not the ability to realize arbitrary integer coefficients by one-use toggles.
 
-**For r a power of two and t≥1, the exact minimum number of swaps is r(t+1). For odd t the exact minimum physical span is 2r(t+1)** (span is last slot minus first). In particular a quartic bank surviving any one missing swap needs **eight disjoint swaps, spanning at least 16**, and both bounds hold simultaneously. This upgrades the [one-swap quartic generator](https://github.com/eliottcassidy2000/math/blob/0be7028d8a5c23ec128ba55ed7356f61ec386371/research/gilbreath-four-center-quartic-smith-named-cleanup.md) to a full bank that does not rely on the original coarse centers.
+**For r≥2 a power of two and t≥1, the exact minimum number of swaps is r(t+1). For odd t the exact minimum physical span is 2r(t+1)** (span is last slot minus first). In particular a quartic bank surviving any one missing swap needs **eight disjoint swaps, spanning at least 16**, and both bounds hold simultaneously. This upgrades the [one-swap quartic generator](https://github.com/eliottcassidy2000/math/blob/0be7028d8a5c23ec128ba55ed7356f61ec386371/research/gilbreath-four-center-quartic-smith-named-cleanup.md) to a full bank that does not rely on the original coarse centers.
+
+For r=1 every column equals 1, so t+1 adjacent pairs suffice and the minimum physical span is 2t+1.
 
 ## Exact count
 
