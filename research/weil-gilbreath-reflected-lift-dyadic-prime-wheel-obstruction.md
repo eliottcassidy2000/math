@@ -23,3 +23,15 @@ A uniform integer translation by a would make these full gaps
 If these are gaps of primes greater than 3, the repeated central gap forces 3|a: even two consecutive copies of any nonzero step modulo 3 visit all three residues. The residue r of the central primes is therefore constant and nonzero. The prime immediately before the left flanking gap has residue r−2, and the prime immediately after the right flanking gap has residue r+2. These cannot both be nonzero, since the two flanking gaps each have residue 2. This excludes every translation without any prime-gap growth assumption.
 
 The mechanism is the residue version of keeping two named boundaries: a plateau alone can become prime-admissible modulo 3 by translating it, and each single flank then leaves one allowed residue; keeping both flanks kills the compatibility. The proof only concerns the specific bounded construction and uniform translations, not a classification of admissible reflected tapes or an unbounded prime-wall shelf proof.
+
+## The exact-terminal variant has the same prime obstruction
+
+The [exact terminal (0,0,1,0,0) construction](https://github.com/eliottcassidy2000/math/blob/bb9160b9879c5cc2dbdd00229c51f981eeddbfef/research/gilbreath-exact-00100-reflected-bounded-sixteen.md) has the same bulk head and first four padding columns from depth 6 onward; the variant changes the last two diagonals, not this prefix. Columns 4 and 5 are both zero for every such depth. These two repeated half-gaps force a≡0 mod 3 for any prime realization after translation. With that residue fixed, already the cumulative first seven doubled entries visit all three classes, at indices (counting zero at the beginning) as follows:
+
+    depth mod 4      residue 0    residue 1    residue 2
+           0             0            4            3
+           1             0            2            1
+           2             0            7            1
+           3             0            5            2
+
+These checks are independent of the right-edge pulses. In fact they exclude both displayed bounded constructions whenever their shared bulk prefix and any two consecutive zero half-gaps are retained. They do not exclude a different even-padding design that changes that bulk prefix or avoids a pair of zero half-gaps.
