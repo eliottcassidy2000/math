@@ -50,3 +50,21 @@ def run(alpha, rounds):
     return len(states),out
 assert run(3,8)==(54,[1,2,6,20,69,238,814,2758])
 ```
+
+## Closed recurrence through modulus 64 at the anchored apex
+
+Write B(r) for the budget, and E for shifting r to r+1. For alpha=1,2,3,4 the automata have 3, 11, 54, 292 states respectively, and certify
+`(E-1)(E-3)^alpha B(r)=0` for all r>=alpha-1.
+Thus after at most three initial depths these budgets are a constant plus 3^r times a polynomial of degree at most alpha-1. This is a proved fixed-precision recurrence, not a claim for every alpha.
+
+Finite certificate (the output affine correction adds one state): check the first n+1 values of the recurrence residual starting at r=alpha-1, where n is the state count. Cayley–Hamilton on the transition matrix augmented by a 1 block then forces every subsequent value to be zero. The following was checked with independent integer transition code and can be appended to the replay above:
+
+```python
+for alpha in range(1,5):
+    states, budget=run(alpha,600)
+    residual=[b-a for a,b in zip(budget,budget[1:])]
+    for _ in range(alpha):
+        residual=[b-3*a for a,b in zip(residual,residual[1:])]
+    certificate=residual[alpha-1:alpha+states]
+    assert len(certificate)==states+1 and not any(certificate)
+```
