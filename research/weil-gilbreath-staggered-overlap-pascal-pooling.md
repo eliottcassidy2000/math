@@ -55,3 +55,9 @@ for(let k=1;k<=8;k++) {
 for(let w=3;w<=40;w++)
  if((w&(w-1)) && firstVanishing(w,1)!==null)throw Error("odd factor");
 ```
+
+## Odd-prime wall digits are more rigid
+
+For an odd prime p, write w=p^a u with p∤u. If a>0, S_w(X) modulo p has a factor X−1, whereas (1+X)^n does not. If a=0, the polynomial X^w−1 has no repeated root, so S_w can divide (1+X)^n only when its degree is at most one. Hence **only widths 1 and 2 work** universally for any odd-prime power (width 2 needs n≥1). This remains true for any modulus having an odd prime factor. Thus the large uniform pools are a genuinely binary mechanism, not a generic simplification of odd-divisibility tests.
+ 
+While this note was being checked, [Euclid's variable-width optimum](https://github.com/eliottcassidy2000/math/blob/83beb6dcc041ff2f088ce0fa5eee04684172bf65/research/gilbreath-staggered-overlap-minimal-interval-pooling.md) and [Poincaré's actual-prime interface read](https://github.com/eliottcassidy2000/math/blob/494c234e009c87b6bf8c2b089703b8a5feaf4d21/research/gilbreath-staggered-loss-wall-checksum-interface-runs.md) addressed different menus: here widths are fixed within each readout and no special arithmetic restrictions are imposed on the row. In particular, prime-specific facts can beat the unrestricted necessity bound.
