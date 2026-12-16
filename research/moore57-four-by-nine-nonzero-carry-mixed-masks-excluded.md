@@ -51,7 +51,7 @@ return {heads,surv,all}
 
 const even=z=>(z&1)?z-7:z;
 const mul=(T,x)=>T.map(r=>r.reduce((s,y,j)=>s+y*x[j],0));
-const dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0),norm=a=>dot(a,a);
+const dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0);
 const kernel=(T,ev)=>{
  let mat=T.map((r,i)=>r.map((v,j)=>M(v-(i===j?ev:0)))),piv=[],d=T.length;
  for(let i=0;i<d;i++){const k=mat.findIndex((r,j)=>j>=piv.length&&r[i]);if(k<0)continue;const h=piv.length;[mat[k],mat[h]]=[mat[h],mat[k]];const r=mat[h].map(x=>M(x*[0,1,4,5,2,3,6][mat[h][i]]));mat[h]=r;piv.push(i);
