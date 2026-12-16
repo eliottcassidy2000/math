@@ -1,4 +1,4 @@
-# Double-Gewirtz strips repeat at most twice, and rational reshuffle rank is at least 134
+# A repeated strip's 36-slot orbit raises the rational double-Gewirtz rank floor to 185
 
 **Conditional on both Gewirtz marks.** This strengthens [Hardy's rational rank-99 result](https://github.com/eliottcassidy2000/math/blob/6d49ecdd4645eac102a4ece9e869c3164ec2668e/research/moore57-double-gewirtz-strip-stabilizers-rational-rank-99.md). It concerns rational and real rank, not the rank in small characteristic or unrestricted Moore-57 existence.
 
@@ -84,3 +84,19 @@ for(let m=0;m<=36;m++)lower=Math.min(lower,m+Math.ceil(56*(55-m)*56**2/(2*56**2+
 if(lower!==134)throw Error("Gram bound");
 
 ```
+
+## Use the 36-slot orbit before centering: rank 185
+
+The raw-Gram estimate above is an intermediate bound. Combine the two-repeat cap with [Shannon's 14/8 incompatibility](https://github.com/eliottcassidy2000/math/blob/b0067b9b62193999ed71865b276024aa891a9a1a/research/moore57-double-gewirtz-fourteen-eight-veto-rational-rank-150.md) and compare [the independent three-repeat centered bound](https://github.com/eliottcassidy2000/math/blob/7fb00fc5ef090b083a62d01b93e95f90f6aa4766/research/moore57-double-gewirtz-three-star-cap-rational-rank-163.md).
+
+If P occurs twice, the pointwise stabilizer of those two named row slots has order 144 and orbits 1,1,9,9,36. For any slot in the 36-orbit each target under a normalized Q has exactly 144/36=4 possible stabilizer maps. Each map occurs at most twice among the 56 transpose positions, so every strip in that row star meets P in at most eight addresses. Since P is absent from that star, the [eight-strip lemma](https://github.com/eliottcassidy2000/math/blob/ef38c7cd9e3515c7e579eef6b18e3e282c9f36c5/research/moore57-seven-strip-palette-mixing-rank-at-least-72.md) gives at least eight nonzero intersection counts. They sum to 56 and belong to {1,2,4,6,8}, so their squared sum is at most 424: if six counts are eight, the remaining eight units must split and contribute at most 6²+2²; with at most five eights the estimate is at most 408. The remaining 18 absent stars can contribute at most 448 each by the 14/8 incompatibility; the at most one 14 plus 42 counts bounded by six gives 448, as does the case of all counts at most eight. There are two present stars.
+
+So each Gram row has squared norm at most
+```
+2·56²+36·424+18·448 = 29,600.
+```
+If P occurs once its simpler bound is 56²+55·448=27,776, already smaller. The Gram matrix has the constant eigenvalue 56²: subtract that one eigenline before applying trace Cauchy–Schwarz to the remaining eigenvalues. For n=56(55−m) this gives
+```
+rank(reshuffle) ≥ m+1+ceil((56n−56²)^2 / (29600n−56^4)).
+```
+For 0≤m≤36 the minimum is **185**; for m≤35 it is 189. This proves that rational ranks 185–188 would force 36 persistent colors and the [2,900 overlap](https://github.com/eliottcassidy2000/math/blob/57b0fc937f2fa1e63d0d68e87205bf48c355acc1/research/moore57-double-gewirtz-persistent-colors-at-most-36.md). The bound is only for a double-Gewirtz edge and does not replace the separate all-field bound.
