@@ -87,3 +87,15 @@ if([...W].some(starts3))throw Error("prime-three late");
 if(d>=13&&[...live].some(starts3))throw Error(["prime-three early",d]);
 ```
 Both runs give T_22=T_26 and all assertions hold. Thus one more cap and the exceptional initial prime do not reopen the indefinitely nested, affine unit-lift route. The finite transient caveat remains.
+
+
+## Caps 16 and 17 are also excluded for indefinitely nested prime shelves
+
+The ten-column certificate extends to B=16 and 17. Both give T_25=T_29 and 80 states in the eventual infinite support. For B=16 the late union has 29,323 states; for B=17 it has 31,295. None of their infinite-support states passes either the prime-greater-than-3 or the starts-at-3 screen. Backwards pruning from depth 28 gives the following uniform result:
+
+| Height cap | All primes >3: fail at every depth from | Prime tuple starts at 3: fail at every depth from |
+| --- | ---: | ---: |
+| 14 or 15 | 8 | 13 |
+| 16 or 17 | 11 | 14 |
+
+To replay the last two rows of the parameter search, use K=10, replace the forward loop endpoint 26 by 29, the periodicity check by T[25]=T[29], and use T.slice(25,29) for the union. Assert the two union counts above and the infinite-support count 80. Test that neither screen passes anywhere in that support. Omit the nine-column `last` assertion. Begin the backwards pass with `live` from T[28]; the ordinary failure assertion is for d>=11 and the `starts3` assertion for d>=14. This demonstrates a lower requirement beyond the optimal integer cap 14 for any indefinitely nested, prime-admissible affine unit lift: **the reflected branch would have to leave height 17**. It still does not make a finite prime shelf infinitely extendable or prove that larger caps fail.
