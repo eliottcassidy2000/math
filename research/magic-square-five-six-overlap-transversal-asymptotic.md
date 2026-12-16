@@ -1,10 +1,10 @@
 # The magic-square 5 and 6, and how named transversal overlap changes the count
 
-[The source, Theorem 1 and §§1–3](https://hexagonmath.org/pdf/2612.02747v1) gives (M_nsim(n^2)!(n/e)(6/pi)^n n^{-5n}), with **n in the numerator**. The exponent 5 is four powers from variance of labels of size (N=n^2), plus one from the n cells in a line. The six is (12/2) in the Gaussian normalization (2pi n	au^2=(pi/6)n^5(1+n^{-2})), where (	au^2=N(N+1)/12). The separate (e^{-1}) comes from a fourth-cumulant correction; the standardized fourth moment (9/5) appearing there is not another constraint count. These are separate from [the exact order-five opening of the diagonal repair lattice](https://github.com/eliottcassidy2000/math/blob/5121dcaafa50268c7ad7ec2eac7fdf162b40d136/research/magic-square-five-variance-and-diagonal-repair-lattice.md).
+[The source, Theorem 1 and §§1–3](https://hexagonmath.org/pdf/2612.02747v1) gives (M_n ∼ (n^2)!(n/e)(6/π)^n n^{-5n}), with **n in the numerator**. The exponent 5 is four powers from variance of labels of size (N=n^2), plus one from the n cells in a line. The six is (12/2) in the Gaussian normalization (2pi nτ^2=(π/6)n^5(1+n^{-2})), where (τ^2=N(N+1)/12). The separate (e^{-1}) comes from a fourth-cumulant correction; the standardized fourth moment (9/5) appearing there is not another constraint count. These are separate from [the exact order-five opening of the diagonal repair lattice](https://github.com/eliottcassidy2000/math/blob/5121dcaafa50268c7ad7ec2eac7fdf162b40d136/research/magic-square-five-variance-and-diagonal-repair-lattice.md).
 
 ## A marked-overlap extension of enumeration
 
-Take a fixed q permutation transversals (P_1,ldots,P_q), prescribing the mean line sum on each in addition to all row and column sums. Assume each transversal has at least (epsilon n) **exclusive cells** not on any of the others, for a fixed (epsilon>0). Write (B_{ij}=|P_icap P_j|-1) (in particular (B_{ii}=n-1)). The number is asymptotic to
+Take a fixed q permutation transversals (P_1,ldots,P_q), prescribing the mean line sum on each in addition to all row and column sums. Assume each transversal has at least (ε n) **exclusive cells** not on any of the others, for a fixed (ε>0). Write (B_{ij}=|P_i∩P_j|-1) (in particular (B_{ii}=n-1)). The number is asymptotic to
 ```
 (n²)! · e^(−1) · n(2πnτ²)^(1−n) · (2πτ²)^(−q/2) · (det B)^(−1/2).
 ```
@@ -14,7 +14,7 @@ Here are the needed changes to the source's Fourier proof, to distinguish the cl
 
 For the noncentral integral, use the source's pair-exchange bound and retained rectangle (§3). Deleting O(log n) rows and columns removes at most O(log n) cells from each transversal. If a transversal frequency is large, choose a fixed fraction of its retained **exclusive** cells and pair them with unmarked cells forming a partial matching on retained row and column indices. This is possible greedily because q is fixed and at most q cells per row or column are excluded by the marks. As in the original pairing, only boundedly many cells per row or column of the retained rectangle are removed. The large row or column cases likewise avoid only boundedly many marked positions per line. In every case the pair estimate saves exp(−c n), with c>0 depending on fixed parameters. The remaining conditional integral is exactly the unmarked retained-rectangle estimate in the source; its determinant and chart loss relative to the Gaussian is at most exp(O(log²n)+O(tol² n)), with the near-phase tolerance tol chosen small. The additional fixed q frequencies cost at most a polynomial factor in this comparison. Thus noncentral mass is negligible. All these replacements are uniform under the exclusive-cell condition.
 
-For two transversals differing at s positions, (det B=s(2n-s-2)). If (s/n	o ain(0,1]), the fraction of semimagic arrays satisfying both is
+For two transversals differing at s positions, (det B=s(2n-s-2)). If (s/n → a∈ (0,1]), the fraction of semimagic arrays satisfying both is
 ```
 6/[π √(a(2−a)) n^5]  (asymptotically).
 ```
