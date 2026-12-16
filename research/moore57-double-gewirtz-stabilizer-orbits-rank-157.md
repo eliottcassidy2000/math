@@ -80,3 +80,7 @@ for(let m=0;m<=36;m++){
 }
 if(min!==157||min34!==164)throw Error("rank");
 ```
+
+## Combined bound: 179
+
+The [448 per absent star bound](https://github.com/eliottcassidy2000/math/blob/f5733b82e8dc58e47e158663cfa64fa5639d8ed0/research/moore57-double-gewirtz-real-reshuffle-rank-at-least-150.md) is independent of the new cap: a 14-agreement and an 8-agreement cannot be disjoint. Substituting 2·3136+54·448=30464 for 34352 in the preceding formula gives **179** uniformly, **187** for m≤34. Consequently, any rank from 179 through 186 requires 36 persistent colors. Both lower bounds are arithmetic, not feasibility claims.
