@@ -1,0 +1,37 @@
+# An exact elliptic clock behind the five prime orders in the Beal preprint
+
+[The pinned preprint, Proposition 7.4](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/build/main.tex#L3090-L3166) invokes compactness to preserve five marked prime orders along infinitely many triples. On its very same curve and rational point, the progression P_j=(1+6j)Q gives an exact stronger law. The real cutoff is exactly one third of the real group; the good-prime distances all measure the same clock 1+6j. This checks one structural constant, not the imported spectral-height inequality.
+
+## The finite and real marks
+
+Take E: Y²=X³−34992 and Q=(73,595). As in the preprint, put x=(Y+324)/(6X), y=(Y−324)/(6X), and write x=m/h, y=n/h with least positive common denominator h. For any j≥0 where the triple is positive,
+```
+m³ = n³ + 9h³,
+v₂(h)=v₃(h)=1,
+v₇₃(h)=1+v₇₃(1+6j),
+v₂₇₁(n)=1+v₂₇₁(1+6j),
+v₉₁₉(m)=1+v₉₁₉(1+6j).
+```
+
+**Exact rational arithmetic inputs.** For Q doubled the x-coordinate is 48833569/1416100; for Q tripled it is 587359987541570953/2974800420476361. The latter denominator is (3·73·271·919)². At 2, [2]Q has x-valuation −2 and therefore formal parameter t=−X/Y of valuation 1; multiplying by 3 preserves it. At 3, [3]Q has x-valuation −2; doubling preserves t-valuation 1. So [6]Q is in the first formal neighborhood at both bad primes. Translation by any multiple of a point in that neighborhood keeps the residue coordinates of the smooth integral point Q (this uses the formal neighborhood of the section at infinity of the displayed integral Weierstrass model, not a claim the model is minimal). X and Y remain units there; Y±324 are odd and prime to 3, so the displayed fractions have denominator order 1 at each. Alternatively the two bad places follow by expanding addition at t=0: X(Q+S)=X(Q)+2Y(Q)t+O(t²), Y(Q+S)=Y(Q)+3X(Q)²t+O(t²), with integral coefficients for our integral Q.
+
+**Three good primes, one clock.** In characteristic different from 2 and 3 the nonidentity 3-torsion x-coordinates solve 3X(X³−4·34992)=0, by the tangent formula. At 73 the reduction of Q is the branch X=0; at 271 and 919 the respective branches are Y=324 and Y=−324 because Y−324=271 and Y+324=919. Each branch lifts uniquely to a local 3-torsion point T reducing to Q: use Hensel on Y at X=0, or on X³−4·34992 at Y=±324. The indicated marked coordinate X or Y∓324 is a uniformizer there with unit derivative against the translated formal parameter (2Y at 73, 3X² at the other two). For any P reducing to T the valuation of that coordinate is exactly v_p(t(P−T))=v_p(t([3]P)), since [3] has unit linear term.
+
+At these good primes [3]Q has t-valuation 1 by the rational denominator above. The formal logarithm is an isometry on the first neighborhood at every p≥5; equivalently [p] raises valuation by one there and multiplication by a unit preserves it. Thus v_p(t([3]P_j))=1+v_p(1+6j). At 73 both numerators Y±324 are units and the pole is in X, so this is the valuation of h. At 271 and 919 the denominators are units and the relevant numerator vanishes, giving the valuations of n and m respectively. This also says arbitrary independent increases of the three good-prime valuations can be prescribed by CRT. Exact preservation excludes just j=12 mod 73, 45 mod 271, and 153 mod 919. At 2 and 3 no extra digit is needed in this progression. Primitivity follows as in the source: a prime common to two terms divides all terms and hence divides m,n,h, contrary to the choice of h (at 3 use 3|h).
+
+**Exactly one third of the real clock is positive.** The real curve has one component; X is positive at every finite real point. Thus x,y>0 iff Y>324. The endpoint T₊ has X³=4·34992 and Y=324. Its tangent gives 2T₊=−T₊: the tangent slope squared is 3X, so doubling keeps the same X and negates Y. Along the positive-Y branch from the identity to the unique nontrivial point of order two, T₊ is the unique nonidentity point of order three. Hence that first open arc, precisely Y>324, has normalized Haar length 1/3. Q has infinite order by repeated doubling at 2: if v₂(X)≤0, the tangent terms have distinct valuations v₂(X)−2 and v₂(X)+1, so the first wins at every step [as in the preprint](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/build/main.tex#L3120-L3155). Consequently its real translates by any nonzero integer step are an irrational rotation, uniformly distributed (geometric series for every nontrivial character). In particular this holds in every finite residue class of j, with no independence assumption about primes in a trajectory.
+
+The density of indices j≥0 yielding positive triples with the original five exact marks is therefore
+```
+(1/3)(72/73)(270/271)(918/919) = 5948640/18180577 ≈ 0.3271975361 .
+```
+This is an index density in one explicit progression of multiples, **not** a height density of primitive sums. The same real factor 1/3 multiplies any specification of the three exact good-prime orders in the progression.
+
+## How this fits the number ledger
+
+The [equation-by-equation source index](https://github.com/eliottcassidy2000/numerology/blob/f0675bf43e4dc4ba5564c180befcfb1a9b989aa7/papers/beal-equation-numeral-source-index.md) has 290 distinct numeral spellings; use it as an index, not as an assertion of 290 independent mechanisms. Here are useful cross-checks in the pinned source:
+
+- The (2,3,7) signature forces 1/42 as a reciprocal-sum deficit; in that section the factor (43/42)(41/42)=1763/1764. The separate 42 in 2^42 is a height budget, not that reciprocal identity. Likewise 57 is a search-height exponent while 57 mod 81 is an address in a cube-rounding argument.
+- The constants 37500/5027 and 17550000/4362877 are 3 divided by two **different** height-rate margins: β=5027/12500 and γ=4362877/5850000. The factors of 3 turn the order-three log budgets into logs of products of distinct primes. [Rate combination](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/build/main.tex#L2870-L3040).
+- In the [length-13 argument](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/build/main.tex#L3312-L3335), 53 is the first possible nonexceptional prime p≡1 mod 26. The printed elementary lower expression .018 log x+.235/x+.0364 log p has continuous minimum .018(1+log(.235/.018))+.0364 log p. It needs only p≥31 to exceed .189; at 30 it is below .189. Thus **53 is cyclotomic, 31 is the integer cutoff of this particular real inequality**. The cross-check is conditional on the printed height inequality: this does not supply an alternative spectral-height proof. The exact arithmetic check on the logs can use the series log u=2Σ t^(2i+1)/(2i+1), t=(u−1)/(u+1); after 128 terms bound the positive tail by 2 t^257/(257(1−t²)) for any of u=.235/.018,30,31.
+- In the elliptic progression, 919,271 and 73 are not imported height constants. They are marked local contacts on the **same** point: 595+324=919, 595−324=271 and X=73. The equality 324²=3·34992 marks a 3-torsion endpoint and is the separate geometric reason for the factor 1/3. This compares an actual shared arithmetic input through the finite places and the real arc, rather than multiplying unrelated witness counts.
