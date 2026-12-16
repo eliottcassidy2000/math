@@ -1,0 +1,28 @@
+# Four formal packet switches: all parity aliases, with sharp modulus eight
+
+Extend the [three-switch classification](https://github.com/eliottcassidy2000/math/blob/0e4c8f0a5a6096cfb345679529d28ded62644b19/research/moore57-three-switch-pooled-cancellation-classification.md). On each shore a named packet is a five-set, and distinct packets meet at most once. A formal switch is a pair of unordered packet pairs, one on each shore. The four switches here use distinct rectangles. These statements concern formal 2-by-2 switches, not realized Moore completions.
+
+## Full classification in pooled parity
+
+A quartet vanishes in the full pooled parity grid if and only if it is of one of two types.
+
+1. **Common pair.** One shore uses just one pair. On the other shore, view the four pairs as edges on packet labels. The odd-degree labels must be empty, be the six stars of K6, or form one of the eight-block parity patterns. If empty, the edges form a four-cycle. For six odd labels, the four edges form either a three-leaf star plus a disjoint edge, or a length-two path plus two disjoint edges, with its midpoint even. For eight odd labels, they are a matching. The nonempty cases are genuine losses caused by pooling.
+2. **Two hinged triples.** On each shore there are three distinct pairs whose pooled vectors sum to zero, and there is a distinguished pair in each triple. The four rectangles consist of the distinguished left pair crossed with the two nondistinguished right pairs, and vice versa. On either shore the triple is a packet-label triangle or a matching of the six K6 stars, independently. This cancels already before pooling exactly when both triples are triangles.
+
+For the proof, let X,Y have as their four columns the pooled pair vectors on each shore. Their product XYᵀ is zero exactly when the row spaces in F₂⁴ are orthogonal, so the ranks sum to at most four. No vector is zero, and distinct pairs give distinct vectors by the private-anchor argument on at most four blocks. If one rank is one, the other endpoint list is a simple four-edge graph; its odd boundary has size 0,6 or 8 by the [small-bank parity classification](https://github.com/eliottcassidy2000/math/blob/4583f917b2b61a2246f221e751495400ec34e76f/research/moore57-small-degree-aware-margin-patches-odd-primes.md). Handshaking with four edges gives the listed shapes.
+
+Otherwise both ranks are two. Group the right vectors by their left vector u, v or u+v. The sums of the three groups must coincide. If only two left values occur, both groups must sum to zero; each consists of distinct nonzero right vectors and would need at least three terms. Thus the group sizes are 2,1,1. The two singletons have equal right vector w, and the repeated left vector faces the other two vectors summing to w. This is exactly the hinge. The existing triple classification on one shore identifies the three pair vectors. If either shore uses six stars, its **unpooled** triple has rank three; with the opposite rank at least two the packet-coordinate tensor cannot vanish.
+
+## Modulo eight detects all nonzero signed quartets
+
+Now orient each of the four unit switches arbitrarily, and let D be their sum in packet coordinates. If its pooled image vanishes modulo eight, then D=0 as an integer matrix. Modulo four cannot replace eight.
+
+Proof: first classify its pooled parity zero as above. If D is primitive at 2, a common-pair case has only two named blocks on one shore (Smith exponent zero) and at most eight on the other (exponent at most two). A hinge has at most six blocks on each shore, giving exponent at most one per shore. By the [exact dyadic patch theorem](https://github.com/eliottcassidy2000/math/blob/d5df683e357fac352e49501d6b3ed91592ae8e65/research/moore57-small-erased-packet-banks-exact-dyadic-patch.md), Smith exponents add under tensoring, so a primitive D cannot vanish modulo eight.
+
+If D is even and nonzero, parity already cancelled before pooling. The classification then uses at most four blocks on either shore, so both incidence maps are injective mod two on degree-zero vectors. In fact D/2 is primitive: if D were divisible by four, its zero row and column sums would require at least four nonzero entries, each of magnitude at least four. The total absolute mass is at most sixteen. Equality would force all four unit switches to contribute in exactly those same four positions, contradicting distinct rectangles. The pooled image is therefore already nonzero mod four in this branch.
+
+For sharpness, use the common pair and pair off the opposite eight-block two-fourfold pattern, orienting the four opposite pairs from one quartet to the other. Their signed incidence sum is +4 at one fourfold anchor and −4 at the other, zero elsewhere. The common pair difference is primitive. The resulting pooled difference vanishes mod four but not mod eight. This uses eight named opposite packets and exactly four distinct switches.
+
+## Cross-topic moves
+
+The [hidden mixed direction atlas](https://github.com/eliottcassidy2000/math/commit/c32339b42f1c827212b5e5b6be84154a300d83fd) suggests testing the joint product rather than separate rank-one charts. The [all-pairs mixed cycle trade](https://github.com/eliottcassidy2000/math/commit/965d37bb734f2472487d073f35611043c7065b37) motivates charging actual signed mass before using a support cap. The [three-axis quarter trade](https://github.com/eliottcassidy2000/math/commit/e1642a6dd7aba3a68e06b068203989611121a0fd) motivates checking for a mixed hinge instead of assuming a common pair persists. No theorem about realizing the packet banks follows from these analogies.
