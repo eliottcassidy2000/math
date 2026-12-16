@@ -38,3 +38,18 @@ function crt(R){let s=1n,M=2n;for(let j=0;j<P.length;j++){
 if(Q.map(a=>crt([...core,...a])).join()!=="276717310961387024036924669692583592489540343,115744111070402560080508270757486291531965543,180114633706432652547716264530048736325885553,105444218720505187697860336410884988326952133")throw Error("CRT");
 
 ```
+
+## Prime search in six classes
+
+The four new classes and two published classes were each screened at indices (0\le k<10^9), using a segmented endpoint sieve through 150,000 and GMP's probable-primality tests to reject remaining composites. There was no ten-endpoint survivor; exactly six starts passed the first seven probable-primality tests, and none passed the eighth. The computation does not rule out starts beyond this range or in other classes.
+
+| Start residue | Sieve survivors | First six tests | First seven tests |
+|---|---:|---:|---:|
+| 12724429213776792441006990903968853504497989 | 115495 | 1 | 0 |
+| 20340123654558979846650894076738519887565453 | 115971 | 4 | 1 |
+| 105444218720505187697860336410884988326952133 | 115818 | 5 | 1 |
+| 115744111070402560080508270757486291531965543 | 116067 | 6 | 1 |
+| 180114633706432652547716264530048736325885553 | 115602 | 7 | 3 |
+| 276717310961387024036924669692583592489540343 | 115769 | 2 | 0 |
+
+[Native replay](https://github.com/eliottcassidy2000/math/blob/ee3ffb28c22ff47fce361cab9e56bafae97410b5/research/code/gilbreath-nine-shift15-six-class-scan.cpp); compile with `g++ -O3 -fopenmp … -lgmpxx -lgmp`.
