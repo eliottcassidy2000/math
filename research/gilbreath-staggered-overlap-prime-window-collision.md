@@ -20,7 +20,7 @@ The following two actual consecutive-prime windows have the same top endpoints 5
 Staggered sums: (11,4), (9,7), (3,1), (1,1), (1,0).
 ```
 
-The first apex is 3, the second 1. Their unscaled weighted endpoint fluxes are 505 and 507: E=(12,3,10,7,5) versus (12,5,8,5,3), respectively. (Weights 16,8,4,2,1.) The two runs have the same left endpoint at depth four; the right endpoint supplies the distinguishing height. This is an interior-cone test, not a counterexample to Gilbreath or a claim that staggered pooling plus other marked comparisons cannot work.
+The first apex is 3, the second 1. Their unscaled weighted endpoint fluxes are 275 and 277: E=(12,3,10,7,5) versus (12,5,8,5,3), respectively. (Weights 16,8,4,2,1.) The two runs have the same left endpoint at depth four; the right endpoint supplies the distinguishing height. This is an interior-cone test, not a counterexample to Gilbreath or a claim that staggered pooling plus other marked comparisons cannot work.
 
 Replay with trial division:
 ```python
@@ -43,5 +43,5 @@ def read(p):
         2**(len(R)-1-r)*sum(o) for r,o in enumerate(O))
     return (a[0],a[-1],sum(a),[x%2 for x in a],O),B,R[-1][0]
 x,y=map(read,P)
-assert x[0]==y[0] and (x[2],y[2])==(3,1) and (x[1],y[1])==(505,507)
+assert x[0]==y[0] and (x[2],y[2])==(3,1) and (x[1],y[1])==(275,277)
 ```
