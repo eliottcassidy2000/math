@@ -10,7 +10,7 @@ In the established affine reverse expression put g=2q+r, j=3q+r, D=2^j, and keep
 
 where B₀ is the pinned value of the seed in the corresponding ternary quotient. It is a 3-adic unit in every chart. Thus, while c is divisible by 3^h, every possible landing has g≥h. An even inverse doubles c and reveals no new ternary digit. An odd inverse takes c to 2c−3^h and h to h+1. If this first exposes a nonzero digit, exactly g=h is possible. It names q=(h−r)/2, if that is an eligible integer, and through every later inverse this finite valuation of c stays unchanged. If the digit is zero, keep all g≥h+1 together. A terminal still in the shared state is not discarded: all remaining q are priced separately. After the first nonzero digit continue checking the rest of the original congruence; a correct location alone does not certify feasibility.
 
-The height bound is the usual affine reverse lower bound, with the slope ratio increasing by 9/8 at each step in q. Thus a shared branch can be cut if the smallest unresolved q fails the height/continuation test. Integer slope equality uses the intercept, not a strict slope shortcut. The old upper limit 9^q·2^L < 2·8^q·3^L on landing blocks is retained. For the lengths here all affine offsets and denominators in the comparisons are tiny compared with the certified B>2^(10^14) of the fixed family; a strict slope gap dominates the offset. The independent need for a dyadic square, and then for the exact linked-prime filters, is unchanged.
+The height bound is the usual affine reverse lower bound, with the slope ratio increasing by 9/8 at each step in q. Thus a shared branch can be cut if the smallest unresolved q fails the height/continuation test. Integer slope equality uses the intercept, not a strict slope shortcut. The old upper limit 9^q·2^L < 2·8^q·3^L on landing blocks is retained. For the lengths here all affine offsets and denominators in the comparisons are tiny compared with the certified B>2^(10^14) of the fixed family; a strict slope gap dominates the offset. The independent need for a dyadic square, and then for the exact linked-prime filters, is unchanged. As a final fallback, within each common base exponent class the replay intersects shared congruence masks until no further pruning is possible. A removed state cannot be supplied by the other mask on their common gcd, so this fallback is a necessary test as well.
 
 This compresses the later-landing search by not repeating the prefix once for every q. It uses the first nonzero ternary digit, not a signed modular-multiplication seam. The construction covers the no-seam cases too.
 
@@ -83,11 +83,64 @@ function allLater(L,emit) {
  return counts;
 }
 
+
+function crt2(a,m,b,n){
+ const g=v_gcd(m,n);
+ if((a-b)%g)return null;
+ const f=n/g, step=f===1n?0n:v_mod((b-a)/g*v_inv(m/g,f),f);
+ return [v_mod(a+m*step,m*f),m*f];
+}
+const orbitBanks=new Map;
+function orbit(z){
+ let Z=orbitBanks.get(z);if(Z)return Z;
+ let x=1,y=1,A=[];const sq=new Uint8Array(z);for(let a=0;a<z;a++)sq[a*a%z]=1;
+ do{A.push(y*y%z);[x,y]=[(5*x+12*y)%z,(2*x+5*y)%z];}while(x!==1||y!==1);
+ Z=[A,sq];orbitBanks.set(z,Z);return Z;
+}
+function jointClock(t,ceiling){
+ const [F,A,B,phase]=v_classes(t),bases=[];
+ for(let ep of v_E)for(let e2 of v_ES)for(let er of phase){
+ const u=crt2(ep,v_P-1n,e2,131072n),v=u&&crt2(...u,...er);if(v)bases.push(v);}
+ const open=[];
+ for(const [e,M] of bases){
+ let G=[];
+ for(const p of primes){if(p===3||p>ceiling)continue;
+  const [v,sq]=orbit(p),d=v.length,g=Number(v_gcd(M,BigInt(d))),span=d/g;
+  const a=Number(v_mod(A*F,BigInt(p))),b=Number(v_mod(B*F,BigInt(p)));
+  const e0=Number(e%BigInt(d)),step=Number(M%BigInt(d)),mask=new Uint8Array(span);
+  for(let z=e0,h=0;h<span;h++,z=(z+step)%d)mask[h]=sq[(a*v[z]+b)%p];
+  if(!mask.some(Boolean)){G=[{p,span,mask}];break;}
+  if(mask.includes(0))G.push({p,span,mask});
+ }
+ let proof=null, changed=true;
+ while(changed&&!proof){
+ changed=false;
+ for(let i=0;i<G.length&&!proof;i++){
+  let a=G[i];if(!a.mask.some(Boolean)){proof={at:a.p};break;}
+  for(let j=0;j<i;j++){
+   let b=G[j];const g=gd(a.span,b.span);if(g===1)continue;
+   const U=new Uint8Array(g),V=new Uint8Array(g);
+   for(let k=0;k<a.span;k++)if(a.mask[k])U[k%g]=1;
+   for(let k=0;k<b.span;k++)if(b.mask[k])V[k%g]=1;
+   for(let k=0;k<a.span;k++)if(a.mask[k]&&!V[k%g]){a.mask[k]=0;changed=true;}
+   for(let k=0;k<b.span;k++)if(b.mask[k]&&!U[k%g]){b.mask[k]=0;changed=true;}
+   if(!a.mask.some(Boolean)||!b.mask.some(Boolean)){proof={pair:[a.p,b.p],g};break;}
+  }
+ }
+ }
+ if(!proof)open.push([e.toString(),M.toString(),G.length]);
+ }
+ return [bases.length,open];
+}
+
 primes.push(13121);
 for(let L=75;L<=85;L++){
  const open=[], counts=allLater(L,t=>{
   let z=check(t); if(z==="open")z=test3(t,3000)||"open";
-  if(z==="open" && t[2]>2*Math.floor(t[0]/3)+t[0]%3+20)z=exactVeto(t,13121);
+  if(z==="open" && t[2]>2*Math.floor(t[0]/3)+t[0]%3+20){
+    z=exactVeto(t,13121);
+    if(z==="open" && !jointClock(t,1000)[1].length)z="joint";
+  }
   if(z==="open")open.push(t);
  });
  console.log(L,counts,open.length);
