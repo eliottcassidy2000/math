@@ -1,0 +1,19 @@
+# The Fano deletion of the aliquot grid needs a tetrahedral orientation bit
+
+The [aliquot 20 chart](https://github.com/eliottcassidy2000/math/blob/2c3e5c37b5812adf18001bb3223dc24ccd6940a6/05-knowledge/results/aliquot_20_41_42_equivariant_comparison_and_rank_budget_20261209.md) is P²(F2)×P¹(F5), of size 7·6. Delete the six cells over a chosen Fano point P. The remainder is a 6×6 chart. Here is the exact extra operation needed to fit the [36-site Beal group](https://github.com/eliottcassidy2000/math/blob/681badb517db09eaeaa861b49cfc6ca892da12f7/research/beal-octal-prime-power-ghosts-and-aliquot-monodromy.md) to this chart instead of taking two identical copies of P¹(F5).
+
+## What the deletion retains and loses
+
+The four Fano lines not through P become the four vertices of a tetrahedron. Each of the other six Fano points lies on two of these lines and names their edge. The remaining Fano incidences are recoverable: a line not through P is a star at its named vertex; a line through P, with P removed, is a pair of opposite edges. The stabilizer of P acts faithfully on the four lines and has order 24, so acts as all of S4 on the named tetrahedron.
+
+An order-three rotation c of this tetrahedron has two three-cycles on edges: the star at its fixed vertex, and the opposite triangle. The quarter-turn model needs a map r which inverts c and exchanges its two cycles. **No Fano collineation fixing P can do this**: it sends stars to stars. Complement K swaps each edge with the opposite edge, exchanging those two triples, and is not a collineation fixing P. It commutes with all S4 permutations, so adjoining it is an exact index-two enlargement. If t is a transposition exchanging two of c's three moved vertices, then r=Kt is an involution which inverts c and swaps its cycles. Now identify this six-set with P¹(F5) by matching one marked flag and extending along c and r (both give regular six-point actions of S3). The product of the two three-cycles and the signed quarter turn on the two axes gives the regular 36-element action on the deletion chart. This uses precisely the extra star↔triangle read, not an identification of the original Fano incidence with the modular incidence.
+
+## The extra sign is an actual orientation of the tetrahedron
+
+The double cover of edges is the twelve *directed* edges. Fix an orientation of the four vertices. For directed edge (a,b), define directed complement T(a,b)=(c,d) by requiring (a,b,c,d) to be even in that orientation. Then T²=1 since interchanging the two ordered pairs is even. Let R reverse a directed edge. For an odd permutation t of vertices,
+    t T t⁻¹ = R T.
+For an even permutation the same conjugation leaves T alone. Consequently, for the odd transposition t with tct=c⁻¹, the marked lift r̃=Tt satisfies
+    r̃²=R,       r̃cr̃⁻¹=c⁻¹.
+Thus its projection on the six undirected edges has order two, while the lift has order four. The generated group on the twelve directed edges is free and transitive: its projection on the six edges is regular, and its kernel R fixes no directed edge. This directed-edge model is therefore equivariantly identifiable, after choosing a marked edge, with the previously constructed odd semilinear lift on the twelve square-class-oriented F5 flags. On two axes the corresponding quarter turn has fourth power equal to simultaneous reversal and order eight. On three axes there are 12³=1728 directed-edge triples. That is a torsor/counting statement, not the identity of the modular j-value with a tetrahedron.
+
+The ingredients here are precisely a Fano divisor chart, opposite edges of a tetrahedron, and tournament-style directed edges. What the six marks forget is not another vertex, but the orientation bit needed to lift the complement. The 36-cell monodromy model is still finite; it does not prove an absolute-shtuka comparison.
