@@ -70,4 +70,12 @@ for(const [r,s,want] of [[1,1,8],[2,2,4],[4,3,2],[6,3,2]]){
 }
 ```
 
-Modulo the smallest prime the proof is a true marginal argument, not an extrapolation of rank-two unit-circle geometry. Small-prime vanishing sums and global realizability remain separate.
+In the stated rank range the proof is a true marginal argument, not an extrapolation of rank-two unit-circle geometry. Small-prime vanishing sums and global realizability remain separate.
+
+## Which supports are possible, not just how small?
+
+The projection theorem also classifies the **shape restriction** in this rank range: every disagreement support is an upset in the divisor grid, excluding the trusted rank (the divisor 1 in the root-order convention). Conversely let a nonempty upset excluding 1 have minimal generators d_1,…,d_a. Let b_i be the number of nonzero prime exponents of d_i. If H=Σ_i 2^(b_i−1) is less than the smallest prime dividing m, that entire upset occurs at rank at most H, and hence at rank H by common padding.
+
+For each generator use an anchored alternating box: on an active prime axis whose required exponent is j, take digit choices 0 and p^(j−1) in the full CRT coordinate; fix other axes at zero. Choose the sign at the all-zero point to be positive. This signed box projects to zero off the generator's upward orthant. On that orthant its coefficient at the all-zero residue is +1. Add all boxes in the original integral coordinates. At a point outside the upset they all project to zero; at a point inside, their all-zero coefficients cannot cancel. The original signed vector has total zero and positive mass at most H. Below the prime threshold exactly the same support is visible in the complex trace words. This gives a sufficient rank for a prescribed support, not a claim that the sum is sharp.
+
+Later independent results establish the minimum distance outside the projection-faithful range as well (see [the all-order orbit-distance proof](https://github.com/eliottcassidy2000/absolute-shtuka/blob/8c2f4cf78a09dfd6aadd77ec16a5579335f7b3ee/sources/artin-complex-all-orders-arbitrary-orbit-noise-exact.md)). The result retained here is the stronger equality-of-marginals statement in the stated range, the exact jump-fiber census including exact order, and the constructive restriction on whole disagreement supports.
