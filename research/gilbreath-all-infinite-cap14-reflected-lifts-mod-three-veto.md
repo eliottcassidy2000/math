@@ -65,3 +65,25 @@ for(let d=25;d>=7;d--){
 This veto rules out a broad route in which the **same bounded nested** reflected lift stays compatible with prime half-gaps at late reverse shelves. It does not rule out a true prime shelf landing at a transient state and stopping there, a reflected lift with larger height, or a parity lineage that leaves the stated class. Also, this particular residue screen is for tuples of primes greater than 3; a start at 3 would need its own exact test. The proof does not assume that intermediate difference-array rows are themselves prime gaps.
 
 The [marked Newton stages](https://github.com/eliottcassidy2000/math/commit/c32339b42f1c827212b5e5b6be84154a300d83fd) suggested retaining the whole surviving support rather than one optimal chart; [rooted size fibers](https://github.com/eliottcassidy2000/math/commit/a1e827f618dd6850052af16d097fe3044eed9bb3) distinguish finite extension types from indefinitely extendable ones; [Pollock's local-versus-global screen](https://github.com/eliottcassidy2000/math/commit/a2195afef8d952724e9aca95c241e797c17dd0c9) separates modular necessity from integer construction.
+
+
+## Height 15 and a shelf starting at the prime 3
+
+The same veto holds for **every cap-15 infinite reflected lift**, with the same depth-8 cutoff. Also, for either cap 14 or 15, if the prime tuple starts at 3, the first ten gaps already rule out the unit shelf at every depth t>=13. To handle this case, require each *noninitial* cumulative sum to be nonzero modulo three (the initial zero is allowed). A start at 2 is impossible for a positive even prime-gap tuple.
+
+To reproduce the stronger certificate, use K=10 and B=14 or 15 in the displayed program. Replace the union-size assertion by 3342 or 3802, respectively, and the infinite-support size assertion by 51 in both cases. Omit the `last` assertion (the quoted lifetimes are for K=9, B=14). The ordinary backward check remains unchanged. Add the following predicate and assertions:
+```js
+function starts3(s){
+ const a=s.split(",").map(Number).reverse();
+ for(let b=0;b<3;b++){
+   let x=0,good=true;
+   for(const z of a){x=(x+z+b)%3;if(x===0){good=false;break;}}
+   if(good)return true;
+ }
+ return false;
+}
+if([...W].some(starts3))throw Error("prime-three late");
+// In the early backward loop, before replacing live:
+if(d>=13&&[...live].some(starts3))throw Error(["prime-three early",d]);
+```
+Both runs give T_22=T_26 and all assertions hold. Thus one more cap and the exceptional initial prime do not reopen the indefinitely nested, affine unit-lift route. The finite transient caveat remains.
