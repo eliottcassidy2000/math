@@ -1,6 +1,6 @@
 # Exact dimension as a cylinder-growth limit for low-cost inverse roots
 
-The [15-inversion Cantor construction](https://github.com/eliottcassidy2000/math/blob/ef315cb4e6246da6c834d0dc914dacb730d06b46/research/collatz-negative-shadow-dense-cantor-lower-dimension.md) gives dimension at least 0.88429 for height-neutral-cost ternary roots. A single doubling sweep per level improves the strict numerical lower bound to **0.8895** using 17 inversions. More importantly, cylinder growth gives an exact variational characterization of the dimension, with no gap between liminf and limsup exceptional sets. Neither result decides the specified integer root 2.
+The [15-inversion Cantor construction](https://github.com/eliottcassidy2000/math/blob/ef315cb4e6246da6c834d0dc914dacb730d06b46/research/collatz-negative-shadow-dense-cantor-lower-dimension.md) gives dimension at least 0.88429 for height-neutral-cost ternary roots. A single doubling sweep per level improves the strict numerical lower bound to **0.8918** using 18 inversions. More importantly, cylinder growth gives an exact variational characterization of the dimension, with no gap between liminf and limsup exceptional sets. Neither result decides the specified integer root 2.
 
 ## Exact limit formula
 
@@ -28,6 +28,8 @@ For h=17 there are 86,093,442 unit balls. With J=21, weights A^j B^(J−j) for c
     [log Z − J log B + (T/Z−17) log(B/A)] / (17 log 3) > 0.8895.
 
 To see this dimension as a concrete bound, take huge superblocks that use every ball the same fixed multiple of its integer type weight. Every arrangement is disjoint and has the same strict mean cost bound, and the logarithm of the multinomial count per digit tends to the displayed expression. This is the equal-contraction, disjoint-cylinder specialization of [Hutchinson's self-similar dimension principle](https://maths-people.anu.edu.au/~john/Assets/Research%20Papers/fractals_self-similarity.pdf), or follows directly by the uniform measure on arrangement cylinders.
+
+At h=18 the same sweep counts 258,280,326 balls. Stream the final histogram without storing its row. With J=22 and (A,B)=(3051,6250), the mean lies strictly between 28.5292 and 28.5293, below 18 log2 3. Exact integer comparisons as above give dimension > 0.8918 (the type entropy is approximately 0.8918386).
 
 ## Reproduce
 
@@ -57,4 +59,30 @@ for(let j=0;j<=J;j++){
 }
 if(!(269442n*Z<10000n*T && 10000n*T<269443n*Z && 2n**269443n<3n**170000n)) throw Error("mean");
 if(!(Z**10000n*B**99442n > 3n**151215n*B**210000n*A**99442n))throw Error("dimension");
+```
+
+## Stream the last level at depth 18
+
+```js
+function hist(H){
+ let row=new Uint8Array([0]),M=1;
+ for(let h=1;h<=H;h++){M*=3; const next=h===H?null:new Uint8Array(M);if(next)next.fill(255);
+ let n=1;
+ for(let i=0;i<=4*h;i++)n=(2*n)%M;
+ let u=254, count=Array(4*h+1).fill(0);
+ for(let i=-4*h;i<2*M/3;i++){
+  n=n%2?(n+M)/2:n/2;
+  const k=2*n+1;let a=254;if(k%3===0)a=row[(k>=M?k-M:k)/3];
+  u=1+Math.min(u,a);if(i>=0){if(u>4*h||n%3===0)throw Error("bound");if(next)next[n]=u;count[u]++}
+ }
+ row=next;
+ if(h===H){return count}
+ }
+}
+const c=hist(18),h=18,J=22,A=3051n,B=6250n;
+if(c.slice(18,41).join()!=="1,18,153,969,4829,20121,72569,232038,667057,1737746,4111312,8803188,16876195,28394706,40747646,48183173,45547272,33815398,19379853,7835026,1732506,117780,770" || c.reduce((a,b)=>a+b)!==258280326)throw Error("histogram");
+let Z=0n,T=0n;
+for(let j=0;j<=J;j++){const w=BigInt(c[h+j])*A**BigInt(j)*B**BigInt(J-j);Z+=w;T+=BigInt(h+j)*w;}
+if(!(285292n*Z<10000n*T && 10000n*T<285293n*Z && 2n**285293n<3n**180000n))throw Error("mean");
+if(!(Z**10000n*B**105292n>3n**160524n*B**220000n*A**105292n))throw Error("dimension");
 ```
