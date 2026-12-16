@@ -25,3 +25,13 @@ For square-*sum*, Am square, there are three local tests (the sufficient chart m
 * Mod 19²: the target has v19(m)=1, so v19(A) must be odd. The order-18 gain first requires k=9j, j odd. Use (9^9+8^9)/19≡4 mod 19. If j is a unit mod 19 and A is divided once by 19, then A/19≡4j*8^(9(j−1)) mod 19. The square test on (A/19)(m/19) is precisely (−j | 19)=1; all allowed residues lift to m=A t² in that case. If j is divisible by 19 there may be other solutions on the squarefree chart, but none for k<189. No such higher-valuation case is needed for the first cutoff.
 
 The least k with all three initial zeros and a square-sum edge is **189**. The only earlier k passing both k≡9 mod 18 and k≡2,3,8,9 mod 10 are 9,63,99,153; their corresponding j=1,7,11,17 are squares mod 19, so −j is not. At 189, j=21 and −j≡17 is a square mod 19. The local square roots for the simple chart combine by CRT with odd t. This proves existence of the ascent and simultaneous marks there, **not** existence of a smaller first-spill rival at k=189. It also explains why the seam at 19, the stronger zero at 19², and height comparisons should not be counted as the same test.
+
+## At k=19 the square-sum mark recovers the original 94 steps
+
+The [square-height audit](https://github.com/eliottcassidy2000/abstract-structures/blob/525ae5f04c9dfb3971bf4cd8dd517b69e7a6f29c/abstract-concepts/collatz-square-guard-first-spill-94-to-96.md) lists the four exact positive-tail classes at 94. It excludes all for square-height and first finds one at 96. In the square-sum chart m=A t² the answer reverses: A≡2 mod 3, so the three unit classes 2 mod 3 all admit the chart by Hensel lifting. The class 3 mod 9 has odd valuation and cannot pass. Odd t and t=0 mod 19 can be imposed independently. Strict inequality holds for a positive tail in each selected class.
+
+For the first class, t=1658003803957, m=4109629062511671047007322991464966042495889, and the exact backwards word is
+
+    OEEEEEOEEOOEOEEOEOOEEEOEEEOEOOEOOOOEEEEOEOOOOOEOEEOEOOEOOOOOEOOEOEOOOEOOOOOOOOOOOOOOOOOOOOOOOO
+
+It sends y=2775749739046369507091935529700150611088001644172392056011058 to r=432318043769727917261072589992900233358128049616481188577279, smaller than x=592259965265872721266982507739589452531134589066046716510203. Its first inverse edge is odd. Forward replay verifies both paths land at y. Thus a square-*sum* marked first-spill rival with the seam takes exactly 94 at k=19, whereas the square-*height* optimum is 96. The test is on endpoint labels, not the intermediate 3–4–5 ladder.
