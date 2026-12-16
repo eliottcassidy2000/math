@@ -46,3 +46,17 @@ for(const m0 of roots){
 if(JSON.stringify(stat[0])!==JSON.stringify(stat[1]))throw Error('palette changed');
 
 ```
+
+### The absolute distance ceiling also moves under root replacement
+
+The [441 ceiling](https://github.com/eliottcassidy2000/math/blob/6c2d488e8862c695ba91582858b19ccd8da2c53e/research/collatz-thirty-wrap-absolute-distance-finite-capacity-441.md) is for the original concrete root. On the re-rooted template, assign fixed primes to **all 23,892 nonzero-mask products**, not just the 888 of the minimum-length bank. The same CRT argument realizes them all in a common half-order square. The exact full-stock distance is **540**, witnessed by site 9. Thus on this template, allowing the root to vary, every large root has arithmetic distance cap 540 and infinitely many attain it physically (correcting 269 wrong binary reports). This is a capacity statement, not an economical bank at that ceiling.
+
+Append this to the replay above:
+```js
+const counts=stat[0];
+const parity=x=>x.toString(2).replaceAll('0','').length%2;
+const distance=k=>counts.reduce((s,[m,n])=>s+n*parity(m&k),0);
+if(counts.reduce((s,[m,n])=>s+n,0)!==23892||
+ distance(512)!==540||Array.from({length:1023},(_,i)=>i+1).some(k=>distance(k)<540))
+ throw Error('entire stock distance');
+```
