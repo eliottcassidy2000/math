@@ -1,0 +1,14 @@
+# A minimum-change cell has no kept edge to another changed cell at the 77-line boundary
+
+**Two-completion statement only.** Assume two distinct Moore-57 edge-grid completions agree outside the last surviving 77-line profile, 38×39 active lines. Let x be any minimum-gain cell (25 gains and 25 losses by the [current trade boundary](https://github.com/eliottcassidy2000/math/blob/78abf9efbec6bd27b23c0a9d857f472065485bcb/research/moore57-77-line-trade-two-disjoint-neighbor-banks.md)). There are 30 kept grid neighbors. **All 30 are unchanged cells**, and their entire total incidence into the fixed rectangle is either zero or the singleton spare address. This is a named rejection test for a proposed packing even if all its gained and lost counts already pass.
+
+## Spend the spare on the kept bank
+
+Follow the [signed-route witness bound](https://github.com/eliottcassidy2000/math/blob/92ac04f2ec279b29032dd549b83cc178b896be18/research/moore57-77-line-trade-signed-route-conservation.md). Let Q be the 18×17 rectangle of static rows and columns. It is partitioned into 300 or 301 two-step witnesses (the same set for gained and lost paths), at least five direct neighbors of x, and at most one spare site. Put K=N(x)∩N′(x) in the grid.
+
+* If a cell w∈Q is a two-step witness, then w cannot have an edge to a vertex k∈K. In the completion containing its gained route, that would create a second two-step route from x to w. If w directly neighbors x, the edge k−w instead creates a triangle.
+* If w is spare, its two coordinates differ from x's and it is not adjacent to x. Its unique Moore two-step route lies inside the grid, since the endpoints do not share a row or a column. The middle vertex cannot be a gained neighbor in the new completion: that would put w in the witness set. Hence it is kept, and it is the same middle vertex in both completions since w itself is unchanged.
+
+Thus the sum over k∈K of their Q-incidence vectors is exactly zero or the indicator vector of the spare cell. If a kept neighbor k were changed, it would gain at least 25 neighbors. Its 18 fixed-row neighbors and 17 fixed-column neighbors are all kept by the two completions. They would overlap at least 18+17−(55−25)=5 times, giving at least five neighbors in Q. This contradicts its zero or singleton incidence there. In particular any two minimum-gain cells with different nonempty spare addresses can share a kept neighbor only if that neighbor has no contacts to Q.
+
+There is an active-rectangle formulation. Let d count x's direct Q contacts, so d is 5 or 6. Exactly 35−d of x's kept neighbors lie on a static line. If d=5, x has **no** kept edge inside the active rectangle. If d=6, x has **exactly one** such edge, and it ends in an unchanged cell inside the active rectangle. This reduces the named support pencil even when 38×39 is not filled by changed cells. It does not decide whether this 77-line profile occurs.
