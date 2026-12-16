@@ -42,3 +42,13 @@ Take h=1/z on 1<|z|<2. Then J=2πi and I=K=0 for its generator. Set a=0 and c>4 
 - b=0: stress and rotation both return, but displacement has translation jump −πiβc. Locally U=βc/2 log conj(z) plus a linear/rigid term, so its period can also be checked directly.
 
 Thus forcing the original five-parameter stress chart to close, or even keeping its pressure register, is not sufficient for global displacement. The associative composition law applies to the appropriately marked transport in each case; changing parentheses cannot remove any one of these periods. These are analytic topological obstructions, not models of prescribed loads or mixed-characteristic Frobenius.
+
+## A missing dimension: the global-displacement stress space is never three-dimensional
+
+Count compatible **stress parameters** admitting some global displacement, i.e. discard the independent rigid displacement choices. The additive stress trace d never enters the periods. For the remaining four real coordinates, exactly ranks 0,1,3,4 are possible, but **rank 2 is impossible**:
+
+- If any loop has J≠0, its complex rotation condition independently determines the two real coordinates of b from a. Its translation condition then still has the independent nonzero c term β conj(J)c/2. Thus there are at least three independent real tests, leaving possible ranks 3 or 4.
+- If all J vanish but some I≠0, that loop first forces a=0. Then its translation coefficient of conj(b) is ((2α+β)I+β conj(I))/2, nonzero because 2α+β>β. Thus b=0 as well; c never enters any loop in this case. The rank is exactly 3.
+- If all J and I vanish, the only remaining test is aK=0 over the loops; this has rank one or zero.
+
+All four possible dimensions 5,4,2,1 occur on the very same annulus 1<|z|<2, changing only the regular isothermal net. Respectively take h=1, h=z^(-3), h=z^(-2), and h=z^(-1)+(i/2)z^(-3). In the last case J=2πi, I=0 and K=−π, so rotation forces b=0 and translation then independently kills a and c, leaving just constant hydrostatic trace. The last h is nowhere zero on the annulus. This exclusion is for the trivial chart-multiplier branch and homogeneous isotropic positive α,β as in the note. Nontrivial chart multiplier already leaves only hydrostatic stress by the separate scaling argument.
