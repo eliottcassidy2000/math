@@ -1,0 +1,27 @@
+# Two-color Gilbreath handoff: exact interval-check cost
+
+Prompt: [finite left-wall syndrome](https://app.slack.com/archives/C0CR5PHT4LR/p1797423990927729) and [within- versus across-scale reads](https://app.slack.com/archives/C0CR5PHT4LR/p1797424010442109). This is an exact finite **single exposed front** result, not an assertion about where such collars occur in the primes.
+
+## Two colors and the first wall test
+
+Use D(a)_i=|a_{i+1}-a_i|. Start with a_0=1, a_i in {0,2} for 1≤i≤n, and a_{n+1}=2h with 2≤h≤n+1. Values further right do not matter at first arrival. At step s→s+1 on the leftmost ray from 2h, let y_s be half its cold left neighbor, for 0≤s<n. The two colors y_s=0,1 are the zero and two events, respectively: a two spends one unit of the front's height in half-units while the front remains hot. Write H_s for its height in half-units. Then H_0=h and H_{s+1}=|H_s−y_s|. Once H_s≤1 it remains so. Thus the first potentially affected wall value, at row n+1, is one exactly when wt(y)≥h−1. Earlier wall values are one by their cold causal cones.
+
+For z_j=a_{n−j}/2 the stencil reads y_s=⊕_{j⊆s}z_j, where ⊆ means bit inclusion. This is invertible (unit lower triangular), so every spend word occurs in this collar model. This uses the [archived front-spending picture](https://github.com/eliottcassidy2000/math/blob/cdcc409d924ed2042443d988892ffef0ced4ce71/05-knowledge/results/collatz_oscillation_gilbreath_20260926.md), not a stochastic hypothesis.
+
+## What a linear syndrome can and cannot buy
+
+For any nontrivial weight threshold, every nonzero translation u flips the answer somewhere: fix weight b on its complementary coordinates with b<T≤b+wt(u), then change the support of u from all zeros to all ones. Thus a fixed linear read bank must be injective even to decide one threshold. With one false report its minimum code distance must be at least three (the two radius-one report sets would otherwise intersect across opposite answers). With arbitrary parity pools and n systematic reads the optimal extra count is the least r with 2^r≥n+r+1, by using n distinct nonzero, non-unit r-bit columns in a parity check matrix with an identity check-report block. This reuses the [tournament syndrome archive's distinction between source and parity coordinates](https://github.com/eliottcassidy2000/math/blob/cdcc409d924ed2042443d988892ffef0ced4ce71/05-knowledge/results/session102_tournament_classification_20261029/metagraph/check_extremal_syndrome.py).
+
+If the n spend bits are read once and all extra independently reported parities must be on distinct contiguous intervals of length ≥2 in spend order, the exact extra count is instead
+
+    r = ceil((n+3)/2), n≥3.
+
+To see necessity, a spend coordinate's syndrome signature consists of its covering intervals. Signatures must be distinct and have weight ≥2, since the check-report errors have the distinct unit syndromes. Adjacent signatures must differ, so each of the n−1 internal boundaries has at least one interval endpoint. At least two intervals start at the first coordinate and two end at the last. The total 2r endpoints therefore satisfy 2r≥n+3.
+
+For sufficiency, take the signature sequence 12,123,23,234,34,345,45,…,(r−1)r (strings denote sets of labels, not integers). It has 2r−3 distinct signatures, each of weight two or three. Each label occurs in one interval of length ≥2, and these intervals are distinct. For 2r−4 positions delete the interior signature 23 (r≥4); this preserves the interval and length conditions. Nonzero syndromes of weight one locate a bad check report, and a present non-unit signature locates a bad spend report. At width five the four intervals (one-based) are [1,2], [1,4], [2,5], [4,5]. The exact interval counts for widths 3…12 are 3,4,4,5,5,6,6,7,7,8. Exhausted all smaller interval banks through width seven and all binary collar profiles and nontrivial thresholds through width twelve.
+
+## Crossing scales is essential under that locality rule
+
+Aligned dyadic intervals of length ≥2 cannot separate the first sibling pair, so even the complete dyadic menu fails. The overlapping bank leaves the underlying cold triangle unreconstructed, but does not compress a universal weight threshold. This is the same design question as whether independent off-core reads distinguish a threshold from its coarse marginal, not the same probability model as the [off-core threshold atlas](https://github.com/eliottcassidy2000/abstract-structures/blob/bd8dfb241e06918a9f2169fedf9d302df15203fa/concepts/guarded-computation/off-core-crt-rational-bias-clean-tail-thresholds.md).
+
+**Read-model caveat.** A pool is a separately reported bit, not a parity computed from the same possibly corrupted data reports. Along the integer front, H_{s+1}≡H_s+y_s (mod 2), so a pool [i,j) is the XOR of the two endpoint parities H_i and H_j. Counting each endpoint tap as a separate physical read, or allowing a tap error to contaminate several pooled answers, changes the model. In fact, if the only extra reads are single front taps H_t mod 2, read at most once, the last spend bit changes at most one such tap (H_n). The two words differing there can straddle every nontrivial threshold. That distance-two pair rules out correction even with every tap. An actual prime-wall certificate needs a justified independent overlapping read mechanism or additional arithmetic constraints; the interval calculation alone does not give one.
