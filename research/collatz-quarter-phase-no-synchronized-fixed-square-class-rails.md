@@ -12,6 +12,8 @@ Also δ≡−y j (mod 4) since N≡j (mod 6144). Thus the two strips on each rai
 
 For any choices (y₊,δ₊),(y₋,δ₋) from those menus, the polynomials F_±(v)=y_±(ℓv²+k_±v)+δ_± are each separable. They never share a root: subtract the polynomials after dividing each by its leading y, so the only possible common root is v=(δ₋y₊−δ₊y₋)/(3686 y₊y₋). Substitute this fraction in the plus polynomial. The replay checks the resulting integer test for all 2,005,056 choices; it never vanishes.
 
+There is also a short resultant-free check. Because all offsets satisfy |δ|/y<1/3, the alleged root satisfies |v|<1/5529. Its reduced denominator divides both ℓ gcd(y₊,y₋) (the rational-root theorem) and 3686 lcm(y₊,y₋) (the displayed root formula). For different strips their gcd is 708, so only v=0 fits, and neither congruence allows δ=0. For the same strip their gcd is 2y, so v=n/(2y) with |n|≤2. Substitution and multiplication by 4y shows y divides ℓ n². Since y/gcd(y,ℓ) is 47 or 43, this again forces n=0. Thus the paired quartics have four simple roots without depending on the exhaustive replay.
+
 Now suppose each exceptional product is in a fixed positive integral square class G_±, so F_±(v)=4G_± z_±² with z_± integers. Then
 ```
         W² = G₊G₋ F₊(v) F₋(v),
