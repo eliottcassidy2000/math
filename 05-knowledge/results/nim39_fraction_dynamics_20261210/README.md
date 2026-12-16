@@ -8,6 +8,8 @@ For source eight, the [prime packet tests](GILBREATH-EIGHT-FIVES.md) force five 
 
 The [Nim bound with one discarded date](GILBREATH-EIGHT-NIM.md) permits arbitrary directions. A winner with bounded remaining paid weight needs an odd interval of length $n^{1-o(1)}$. The [prime twins at eight and six](GILBREATH-EIGHT-TWINS.md) show why every Petersen comparison modulo 64 can still miss a two-unit payment. The same note recovers its date from parity tests on the actual mixed comparisons.
 
+The [growing prime packets](GILBREATH-EIGHT-PACKETS.md) give actual consecutive-prime paths where **every** step costs a positive amount even though all binary masks vanish. They occur in every sufficiently late prime-value interval of length $X^\tau$ for fixed $7/12<\tau<1$. A given wall winner may avoid all these locations.
+
 | What is observed | What survives the test |
 |---|---|
 | Actual payments | The [2 and 42 exchange and the four-payment twins](GILBREATH-TWIN-PATH.md) separate the source size from the terminal bill. |
