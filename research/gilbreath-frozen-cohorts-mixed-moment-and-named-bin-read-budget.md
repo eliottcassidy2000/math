@@ -13,7 +13,7 @@ The [pure moment instrument](https://github.com/eliottcassidy2000/abstract-struc
 | 1 over 3 | 373 | 6 |
 | 2 over 3 | 359 | 2 |
 
-The last comparison is already true at the starting observation cutoff 359; no clean continuation is applied there. This table optimizes each comparison separately, not one bank covering all six. It does not allow skipping a low moment in favor of a high one, arbitrary linear combinations, or exploit integrality of unknown histogram masses for the lower bound. The displayed mixed winning bank remains a valid certificate for integer histograms as well.
+The last comparison is already true at the starting observation cutoff 359; no clean continuation is applied there. The table optimizes each comparison separately. A bank covering all six is tested below. It does not allow skipping a low moment in favor of a high one, arbitrary linear combinations, or exploit integrality of unknown histogram masses for the lower bound. The displayed mixed winning bank remains a valid certificate for integer histograms as well.
 
 ## Exact method
 
@@ -139,3 +139,63 @@ if(T.d!==5||S.d!==6||T.N*S.Q<=S.N*T.Q)throw Error("top-bin substitution");
 ```
 
 This comparison certifies completion counts for finite divisor wheels, not the frequency of consecutive prime packets.
+
+## Simultaneous bank: still 35 reads
+
+Against the fully known opposite cohorts, the per-cohort minimum budgets are (8,10,9,7); this necessary screen costs 34 in total. **No combination at 34 works** once both sides' uncertainty is applied. An exact simultaneous bank at 35 is the known pure-moment allocation (8,10,9,8). Mixing the two types of reads does not lower that total in the stated real-ambiguity model.
+
+To replay, append this second snippet to the first one. For each cohort, a mask-plus-prefix determines a single lower and upper law shared by all six cutoffs. Test against exact opponents before performing the joint search. Once all unknown masses are determined, the code keeps one representative of that full-information budget, since all such menus give identical bounds.
+
+```js
+function allmenus(g){
+ const n=12-g,full=(1<<n)-1,w=W[g].slice(0,n);
+ const sets=Array.from({length:1<<n},(_,m)=>Array.from({length:n},(_,j)=>j).filter(j=>m>>j&1)),cache=new Map();
+ const F=[...cuts], val=A=>F.map(([p,H])=>A.reduce((z,[j,a])=>z+H[j]*a,0n));
+ function kernel(S){
+  const key=S.join();if(cache.has(key))return cache.get(key);
+  const D=S.map(x=>S.reduce((a,y)=>x===y?a:a*BigInt(x-y),1n));
+  const Q=D.reduce((a,b)=>lcm(a,b<0n?-b:b),1n);
+  const R=S.map((x,i)=>Array.from({length:n},(_,j)=>S.reduce((a,y)=>x===y?a:a*BigInt(j-y),Q/D[i])));
+  const z={Q,R};cache.set(key,z);return z;
+ }
+ const menu=[];
+ const trueV=val(w.map((x,j)=>[j,x]));
+ for(let B=0;B<=full;B++){
+  const rem=full^B,Z=sets[rem],b=sets[B].length;
+  if(!Z.length)continue;
+  const base=val(sets[B].map(j=>[j,w[j]]));
+  if(!B)menu.push({B,d:n-1,k:n-1,L:{V:trueV,Q:1n},U:{V:trueV,Q:1n}});
+  const out=[new Map,new Map];
+  for(let mask=rem;mask;mask=(mask-1)&rem){
+   const S=sets[mask],d=S.length-1;
+   if(d===Z.length-1||out.every(M=>M.has(d)))continue;
+   const prod=Z.map(j=>S.reduce((v,k)=>v*(j-k),(-1)**S.length));
+   const dr=[prod.every(x=>x>=0),prod.every(x=>x<=0)];
+   if(!dr.some((p,z)=>p&&!out[z].has(d)))continue;
+   const {Q,R}=kernel(S),a=R.map(C=>Z.reduce((z,j)=>z+C[j]*w[j],0n));
+   if(a.some(v=>v<0n))continue;
+   const V=val(S.map((j,i)=>[j,a[i]])).map((z,i)=>z+base[i]*Q);
+   for(let z=0;z<2;z++)if(dr[z]&&!out[z].has(d))out[z].set(d,{V,Q});
+  }
+  for(let d=0;d<Z.length-1;d++){if(out.some(M=>!M.has(d)))throw Error("missing envelope");
+    menu.push({B,d,k:b+d,L:out[0].get(d),U:out[1].get(d)});}
+ }
+ return {menu,trueV};
+}
+const C=W.map((_,g)=>allmenus(g));const M=new Map([...cuts.keys()].map((p,i)=>[p,i]));
+const ahead=(L,U,p)=>L.V[M.get(p)]*U.Q>U.V[M.get(p)]*L.Q;
+const valid=C.map(({menu},g)=>menu.filter(x=>pairs.every(([a,b,p])=>
+ a===g?ahead(x.L,{V:C[b].trueV,Q:1n},p):b===g?ahead({V:C[a].trueV,Q:1n},x.U,p):true)).sort((a,b)=>a.k-b.k));
+const min=valid.map(x=>x[0].k), cap=36;
+let bst=cap,win=null,selected=[];
+function choose(g,sum){
+ if(g===4){if(sum<bst){bst=sum;win=selected.slice();}return;}
+ for(const X of valid[g]){
+  if(sum+X.k+min.slice(g+1).reduce((a,b)=>a+b,0)>=bst)break;
+  if(!pairs.every(([a,b,p])=>b!==g||ahead(selected[a].L,X.U,p)))continue;
+  selected[g]=X;choose(g+1,sum+X.k);
+ }
+}
+choose(0,0);
+if(min.join()!=="8,10,9,7"||bst!==35||win.map(x=>x.k).join()!=="8,10,9,8")throw Error("simultaneous");
+```
