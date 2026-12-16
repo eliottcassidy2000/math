@@ -1,0 +1,3 @@
+# A quartic rank ledger can hide an entire repair lattice
+
+For four pairwise-complementary linear charts, normalize to two axes, the diagonal, and the graph of T. Every median is D⊕D with T-invariant D; descent further requires invariance under a marked semilinear b. [Proof and two exact quartic Frobenius orbits](https://github.com/eliottcassidy2000/absolute-shtuka/blob/95a2822d77f64f79ba84b654bcb7ce940e8a2f0a/notes/quartic-complementary-frobenius-median-cross-ratio.md). Over F₅ one example has six middle-rank descended repairs, the other has none. All subset meet/join ranks and the minimum cost agree. This finite same-prime obstruction identifies the missing comparison mark without supplying cross-prime transport.
