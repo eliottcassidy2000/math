@@ -5,28 +5,24 @@ The [grounded suffix joins](https://github.com/eliottcassidy2000/math/blob/3db6e
 ## The shared entropy exponent
 
 Let α=log₃2, H=H₂(α)=0.949955527188…, κ=log₃(α/(1−α)), and B=κ/H−3/2. On either rail a row of k parity bits still names exactly one residue modulo 2^k: on a known k-bit cylinder the shift by 2^k changes the kth iterate by the odd number 3^s, so the next parity picks exactly one lift. Also the signed affine remainder satisfies
-[
- |T_b^j(y)-3^{S_j}y/2^j|le |b|((3/2)^j-1).
-]
+
+    |T_b^j(y) − (3^S_j/2^j)y| ≤ |b| ((3/2)^j − 1).
 This follows by induction from the multiplier at most 3/2 and new additive term at most |b|/2.
 
 These are exactly the inputs to the [weighted ballot thin-orbit bound](https://github.com/eliottcassidy2000/math/blob/7b38a14cd16502c890e604edbd7fc6f373cb99cd/research/collatz-thin-orbit-logarithmic-ballot-improvement.md). To check the only sign-sensitive step: take k=floor(log₂X), L=d(log X)^(1/H), and discard the final k source indices. A source y≤X with a successor below y/L in the first k steps charges that landing, at most k sources per landing index. Otherwise, if y≥2|b|L(3/2)^k, the affine error bound forces every prefix coefficient to be at least 1/(2L), irrespective of the sign of b. The same tilted ballot count gives O(X^H (log X)^B log log X) noncharged vertices; the discarded small vertices obey the same bound. The identical recurrence absorbs kN(X/L) on choosing d large. Thus on any nonrepeating segment, uniformly,
-[
- N(X)=O_b(X^H(log X)^Bloglog X).
-]
+
+    N(X) = O_b(X^H (log X)^B log log X).
 
 ## The normalized height and its actual limit
 
 Write p_i=3^(S_i)/2^i and A_i=x_i/p_i. Its exact odd-step ratio is 1+b/(3x_i), and at an even step it is one. Summing reciprocal visits by dyadic shells using the bound above gives, for any nonrepeating portion wholly above Y with Y≥2|b|+2,
-[
- |log(A_j/A_i)| le O_b(Y^{H-1}(log Y)^Bloglog Y).
-]
+
+    |log(A_j/A_i)| ≤ O_b(Y^(H−1) (log Y)^B log log Y).
 For the finitely many smaller positive x_i that can occur on a nonrepeating segment, each admissible ratio is positive with a bounded logarithm depending on b. Hence A_i stays between c_b n and C_b n on the entire segment. For an infinite nonrepeating positive orbit the actual heights tend to infinity. The normalized height is monotone with the sign of b, so it converges to a finite positive A∞, with the same quantitative tail bound using Y=min_{j≥i}x_j. In particular p_i→∞, and therefore **any escaping orbit on either rail has a tail beginning at a global minimum of its coefficient multiplier**. Every coefficient prefix on that tail is noncontracting.
 
 Applying the same thin count to the first T vertices of any escaping orbit gives record multiplier at least a seed-dependent constant times
-[
- T^{1/H}(log T)^{-B/H}(loglog T)^{-1/H}.
-]
+
+    T^(1/H) (log T)^(−B/H) (log log T)^(−1/H).
 The exponent 1/H=1.0526808586… is shared across both signs.
 
 ## What the sign changes at a marked crossing
