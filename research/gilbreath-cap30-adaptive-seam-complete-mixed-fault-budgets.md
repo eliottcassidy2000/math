@@ -6,12 +6,12 @@ Take the 2,048 physical seam traces from [Littlewood's fixed-bank calculation](h
 |---|---:|---:|
 | Clean | 11 | 11 |
 | 1 flagged erasure | 12 | 12 |
-| 2 flagged erasures | 16 or less | **13** |
+| 2 flagged erasures | 16 | **13** |
 | 3 flagged erasures | 20 | **14** |
 | 1 false reply | 16 | **15** |
 | 1 false reply and 1 flagged erasure | 20 | **16** |
 
-The pure erasure column is Euler's rank-greedy observation: maintain the span of unerased masks. Any nonzero vector annihilating it hits at least four full-trace depths, so at most three flagged erasures cannot use up all available rank-increasing taps. The first s queries all erased gives the 11+s lower bound. This note proves the two false-reply entries. No case with 2t+s≥4 is possible (even adaptive): take two seams whose full traces differ at four depths and preassign common replies there by hiding up to s differences and splitting the remaining disputed depths between the two lie budgets.
+The pure erasure column is [Euler's rank-greedy observation](https://github.com/eliottcassidy2000/math/blob/8cafd9b4c25521be47355c3143eeee56fb5c4e40/research/gilbreath-cap30-adaptive-erasure-sharp-11-plus-s.md): maintain the span of unerased masks. Any nonzero vector annihilating it hits at least four full-trace depths, so at most three flagged erasures cannot use up all available rank-increasing taps. The first s queries all erased gives the 11+s lower bound. This note proves the two false-reply entries. No case with 2t+s≥4 is possible (even adaptive): take two seams whose full traces differ at four depths and preassign common replies there by hiding up to s differences and splitting the remaining disputed depths between the two lie budgets.
 
 ## Information lower bounds
 
