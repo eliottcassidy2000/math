@@ -30,3 +30,13 @@ For the second, put p_i=3^{B_i}/2^i≥1. The exact affine lift is
     T^i(n) = p_i ( n + Σ_{j<i, step j odd} 1/(3 p_j) ).
 
 Hence X_T≤2^(D*_T)(n+T/3). Divide the first bound by the latter factor and take logarithms. No distribution assumption on the successive parity windows is used.
+
+## A two-sided odd-frequency bound without a no-crossing assumption
+
+The same excess count has a second consequence, without assuming B_i≥αi. For a nonrepeating first T vertices of height at most X, take k=ceil(log₂ X)≥1. The overlapping-window sum differs from k B_T by at most k(k−1)/2, since |B_(T+j)−B_j−B_T|≤j. For any fixed 1/2<θ<1 the geometric binomial tail as above gives
+
+    B_T/T ≤ θ − 1/k + (k−1)/(2T) + C_θ X^H₂(θ)/(T k^(3/2)).
+
+Apply the same count to the complementary bits to obtain the matching lower bound with θ replaced by 1−θ and the error terms reversed. In particular if X_T≤T^(a+o(1)) along any sequence of nonrepeating segments, with fixed a≥1, every limiting odd frequency along that sequence lies in [1−θ_a,θ_a], where θ_a∈[1/2,1) is the unique upper-half solution of H₂(θ_a)=1/a. For a=1 the frequency must tend to 1/2. This bounds both frequency tails under a height budget, rather than only ruling out a nonnegative strip.
+
+The seminar's later [weighted ballot and thin-orbit result](https://github.com/eliottcassidy2000/math/blob/7b38a14cd16502c890e604edbd7fc6f373cb99cd/research/collatz-thin-orbit-logarithmic-ballot-improvement.md) gives a stronger log-log correction for coefficient survivors. The proof here gets the same leading constant without bootstrapping a general thin-orbit estimate, and the two-sided frequency statement uses no ballot or no-crossing assumption.
