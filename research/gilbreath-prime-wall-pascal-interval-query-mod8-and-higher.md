@@ -1,0 +1,15 @@
+# Exact overlap-query count at the odd prime wall
+
+This extends the [staggered Pascal pooling proof](https://github.com/eliottcassidy2000/math/blob/83beb6dcc041ff2f088ce0fa5eee04684172bf65/research/gilbreath-staggered-overlap-minimal-interval-pooling.md). It is an independent-row oracle result, not an all-depth prime height bound or a lower bound on the actual primes viewed jointly.
+
+On a row of m+1 overlap entries x_0,...,x_m, assume x_i is even for every i>0, with no parity restriction on x_0. This holds at the anchored prime wall, since all other gaps are even. For q>=1 the task is to recover sum binom(m,i)x_i modulo 2^q from interval sums. At q=1 one interval containing x_0 suffices and is necessary. At q>=2 the exact worst-case number (even allowing adaptive exact queries) is
+
+    (1/2) # {0<=j<=m+1 : 2^(q-1) does not divide c_j}.
+
+Proof: use prefix variables H_0=0, H_j=sum_{i<j}x_i. All H_j for j>=1 have the same parity. The functional coefficients c_j are the successive differences of the Pascal weights, taking exterior weights zero, so c_j=-c_{m+1-j}. A query reads an edge difference between prefix variables. On the path of any input whose x_i are strictly increasing, positive, and spaced by at least 8, add 2 to all H_j in a non-anchored query component. This preserves positivity, strict ordering, allowed parity and all answers. Thus each such component must have coefficient sum zero modulo 2^(q-1). The anchored component must too, by total sum zero. In particular every vertex with nonzero coefficient mod 2^(q-1) needs an incident query, even adaptively. These strictly increasing overlap inputs are realizable as one row of minima by appending a larger even value to the overlap row itself.
+
+For the upper bound, query exactly the reflected vertex pairs with coefficient nonzero mod 2^(q-1). Each omitted pair contributes zero mod 2^q: both vertices have positive prefix index (the pair containing H_0 is never omitted), so their difference is even.
+
+For q=2 only, the jump polynomial (X−1)(1+X)^m agrees with (1+X)^(m+1) modulo 2. For higher q use the actual jumps c_j=binom(m,j-1)-binom(m,j); replacing them by binomial entries need not preserve their valuations.
+
+Consequences: to recover the apex mod 8, q=2 because the overlap coefficient in the telescope has a factor of 2. The sharp per-row oracle cost with the anchored parity promise, 2^(popcount(m+1)-1), is the same as for an unrestricted mod-2 overlap row. A seed length 2^r therefore costs (3^r-1)/2 interval queries if charged per row, rather than needing an extra separate wall parity register. The centered intervals themselves already preserve it. To recover the apex mod 4, only one read per row is required. An actual proof still needs to control integer height (or produce a comparably strong quantitative bound on the admissible cells).
