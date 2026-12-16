@@ -1,0 +1,11 @@
+# The global one-loss optimizer has a nested frozen bank
+
+Freeze the CRT start 146258747238068352775913041420374454808341753 from the [global 98-reserve one-loss optimum](https://github.com/eliottcassidy2000/math/blob/b09318bc19c7dd9dbc6304a86576b53c52735263/research/fermat-gilbreath-shift15-global-small-loss-reserves.md). Its own four first reserve costs are **98, 247, 404, 563**, through caps **709, 1783, 3019, 4337**. These are exact for this fixed base, not the separately optimized global sequence 98, 242, 400, 560. In this example, keeping every existing prime's residue when upgrading costs **nothing beyond fixing the base itself**.
+
+A general sufficient condition for nesting is that the first budget already uses every possible double-hit prime on two positively deficient sites, with no oversubscribed site. Those double choices remain profitable at every higher budget, since the positive deficits are nondecreasing. After assigning all doubles, each singleton already placed remains useful as demand increases. Fill only the incremental deficits with the next unused primes. Counting the initial shortfall and the maximum possible number of double-hit primes gives a lower bound attained at every stage. This sufficiency does not contradict the [four non-nesting examples](https://github.com/eliottcassidy2000/math/blob/eb9d27de6254ab2fc02f84802e4ddcd03fcd923f/research/heraclitus-gilbreath-shift15-frozen-reserve-nesting-counterexamples.md), where a potentially double-hit prime is forced to change roles on upgrading.
+
+For the witness, the first ten double-prime assignments and all base residues are:
+```
+{"3":1,"5":1,"7":3,"11":6,"13":9,"17":8,"19":14,"23":7,"29":11,"31":27,"37":23,"41":22,"43":33,"47":18,"53":8,"59":19,"61":1,"67":1,"71":36,"73":2,"79":5,"83":12,"89":13,"97":20,"101":57,"103":29,"107":47,"109":44,"113":30,"127":23,"131":3,"137":27,"139":29,"149":9,"151":14,"157":5,"163":4,"167":2}
+```
+At target demands 2,3,4,5 the total deficits before reserving are 108,257,414,573, respectively. The four nested stocks subtract ten from each. Since original multiplicity is at most five, for all r≥4 this base has cost 161r−81. Counts follow by computing original multiplicity D_x at the 161 interior sites and summing max(0,r+1−D_x), as in the linked replay.
