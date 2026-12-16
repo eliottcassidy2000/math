@@ -65,3 +65,5 @@ const r=[11,13,17,19].map(check);
 
 if(String(r)!=="2,3,5,6")throw Error(JSON.stringify(r));
 ```
+
+**Later sharp result for the original prefix.** The [half-minus-one argument](https://github.com/eliottcassidy2000/math/blob/7c78ea35823e071ceed8152ea7bfd7e7ce6e76b3/research/gilbreath-full-wheel-sharp-half-minus-one-private-cap.md) strengthens the original-prefix bound to floor((p−3)/2), matching the quadratic construction on its qualifying primes. It combines a per-multiplier count with the same route idea and uses a prefix-specific obstruction to equality. The multiplicity-defect argument above is retained as an independent bound without any fixed-prefix hypothesis.
