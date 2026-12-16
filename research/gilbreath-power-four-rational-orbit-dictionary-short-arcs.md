@@ -1,6 +1,6 @@
 # The complete periodic phase dictionary below the power-four injectivity radius
 
-The [injective-arc lemma](https://github.com/eliottcassidy2000/math/blob/main/research/gilbreath-power-four-injective-arc-rational-centers.md) puts every long orbit in a fixed arc shorter than 1/4 within O(4^(-N)) of a rational short-period center. The centers themselves can be enumerated exactly; their arc lengths are independent of the numerator of the rotation number. This turns a generic bounded-denominator statement into a finite, explicit rational atlas for any fixed arc margin.
+The [injective-arc lemma](https://github.com/eliottcassidy2000/math/blob/aec5216ef55808e84df654d99c58f2253544056b/research/gilbreath-power-four-injective-arc-rational-centers.md) puts every long orbit in a fixed arc shorter than 1/4 within O(4^(-N)) of a rational short-period center. The centers themselves can be enumerated exactly; their arc lengths are independent of the numerator of the rotation number. This turns a generic bounded-denominator statement into a finite, explicit rational atlas for any fixed arc margin.
 
 Let T(x)=4x+1/2 mod 1. A periodic orbit is said to fit if it lies with 0 in some arc of length δ<1/4. Then:
 
@@ -11,6 +11,8 @@ Let T(x)=4x+1/2 mod 1. A periodic orbit is said to fit if it lies with 0 in some
   ]
   Below this span there are none at that period. Their d marked centers have denominator dividing (2(4^d-1)); here the center means the initial u=x−1/2 mod 1. There is one orbit for each reduced rotation number s/d on the d sorted points.
 - Hence below any fixed δ<1/4 the complete list is finite, with d≥2 restricted by (4^{d-1}≤(1-\delta)/(1-4\delta)). In particular period two first enters at 1/5, period three at 5/21, period four at 21/85, and period five at 85/341.
+
+A direct integer enumeration of T^d(x)=x for d=1 through 8 gives marked-point counts 2,2,6,8,20,12,42,32, all with the predicted spans.
 
 This is a classification inside the marked interval model. It does not assert simultaneous occurrences of the rails as consecutive primes.
 
