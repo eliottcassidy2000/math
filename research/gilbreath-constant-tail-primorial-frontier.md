@@ -1,13 +1,13 @@
 # The Gilbreath endpoint tail leaves just one large frontier prime
 
-Sharpening the [primorial-tail window](https://github.com/eliottcassidy2000/math/blob/bc09b2df3218518a8d42b32067f974b3448d49ef/research/gilbreath-shift-packet-exact-primorial-tail-window.md): in the extended endpoint pattern (b_j+2ja), the first six (b_j) are (0,0,4,18,34,34) and the rest are 70. Write (M_L) for the product of odd primes through L−6. For L>706, all local tests pass exactly when (M_Lmid a) and the following one-prime gate passes:
+Sharpening the [primorial-tail window](https://github.com/eliottcassidy2000/math/blob/bc09b2df3218518a8d42b32067f974b3448d49ef/research/gilbreath-shift-packet-exact-primorial-tail-window.md): in the extended endpoint pattern (b_j+2ja), the first six (b_j) are (0,0,4,18,34,34) and the rest are 70. Write `M_L` for the product of odd primes through L−6. For L>706, all local tests pass exactly when (M_L divides a) and the following one-prime gate passes:
 
 | L | Prime to test, if prime | Forbidden 2a mod p |
 |---|---|---|
 | even | L−5 | −14, −35/2, −22, −26, −36 |
 | odd | L−4 | −35/2 |
 
-Consequently one of the first six multiples of (M_L) always works, and for odd L one of the first two. For 707≤L≤100,000 the only L at which (M_L) itself fails is 16,572, with p=16,567. There (M_L≡−13mod p): the one tail hole is (70−26·5=18−26·3), so head index 3 fills it. Doubling passes. The small values of the minimum shift are 15,30,30,105 at L=10,11,12,13.
+Consequently one of the first six multiples of `M_L` always works, and for odd L one of the first two. For 707≤L≤100,000 the only L at which `M_L` itself fails is 16,572, with p=16,567. There (M_L≡−13 mod p): the one tail hole is (70−26·5=18−26·3), so head index 3 fills it. Doubling passes. The small values of the minimum shift are 15,30,30,105 at L=10,11,12,13.
 
 ## Proof
 
@@ -27,7 +27,7 @@ for(let s=0;s<6;s++){
 // 0–3: []; 4: [-17.5]; 5: [-14,-17.5,-22,-26,-36]
 ```
 
-Parity selects at most one prime. Its modulus is coprime to (M_L), so the first six multipliers have distinct residues. The integer cross-difference test is what changes six potential prime positions into one.
+Parity selects at most one prime. Its modulus is coprime to `M_L`, so the first six multipliers have distinct residues. The integer cross-difference test is what changes six potential prime positions into one.
 
 ## Finite replay
 
