@@ -42,3 +42,11 @@ There are exactly **40** three-step paths for a pair sharing a point or line. A 
 The fifth trace is 241,315,200. Since there are no triangles, every length-five closed walk is a simple pentagon. The sixth trace is 12,659,529,456. At degree d=48, each root supports 5d³−6d²+2d closed tree-pattern walks of length six (the five Dyck up/down patterns). There are no triangles or quadrangles, so the only other length-six closed walks are simple hexagons. Subtract the tree contribution and divide by 12.
 
 This is a conditional structural restriction, not an existence proof for Moore-57, its plane seam, or the Steiner design. The spectrum and the named path counts are necessary checks for any proposed X–X gluing.
+
+## If two perfect colorings differ precisely on this plane
+
+Orient the first coloring so its restrictions to the plane are + on points and − on lines. Write x,y for its restrictions to X,Y. The point and line class sums of x are 1 and hence sum(y)=−7. The perfect-color equation gives Mx+8x+B^Ty=1 and Bx+8y=1. The new integer vector
+```
+w = (7x+B^Ty)/2
+``
+extends by zero to a −8 mode of the full graph. Indeed Mw=−8w by the third readout equation and sum(y)=−7; B w=0 by BB^T=56I+J, and P^T w=L^T w=0 by the resolution sums. Each |w_j| counts the number of vertices of the same color as j in the one Y-block at j. As x^T B^T y=−2751 and ||B^T y||²=19257, these 2,793 named counts have sum **8,400** and square sum **29,400**. This keeps additional marked information about the coloring that the seam spectrum does not record.
