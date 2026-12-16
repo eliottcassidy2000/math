@@ -4,15 +4,14 @@
 
 ## A two-shore graph, for any site function
 
-Let (a_0,ldots,a_n) be a nonnegative integer row. Write (d_i=|a_{i+1}-a_i|). For an integer-valued site function (f), retain the single loss report
-[
- D_f(l,r)=2\sum_{i=l}^r f(a_i)-\sum_{i=l}^{r-1} f(d_i)
- qquad(l<r).
-]
+Let (a_0,…,a_n) be a nonnegative integer row. Write (d_i=|a_{i+1}-a_i|). For an integer-valued site function (f), retain the single loss report
+```
+D_f(l,r) = 2 sum_{i=l}^r f(a_i) - sum_{i=l}^{r-1} f(d_i),   l<r.
+```
 Take a cumulative potential (P_0=0), (P_{i+1}-P_i=f(a_i)+f(a_{i+1})-f(d_i)). Then
-[
- D_f(l,r)=L_l+R_r,quad L_l=f(a_l)-P_l,quad R_r=f(a_r)+P_r.
-]
+```
+D_f(l,r) = L_l + R_r,   L_l = f(a_l) - P_l,   R_r = f(a_r) + P_r.
+```
 Hence **left and right occurrences of an index are different vertices**. Make an edge between left (l) and right (r) for every queried interval. Along any path from left 0 to left 1, take the alternating sum beginning with plus. It is (L_0-L_1=2f(a_0)-f(d_0)), irrespective of intermediate offsets or row length. In particular
 ```
 D_f(0,5) - D_f(2,5) + D_f(2,6) - D_f(1,6) = 2 f(a_0) - f(d_0).
@@ -23,11 +22,15 @@ No common ending index between reports starting at 0 and 1 is required. The zero
 
 In the unrestricted integer-potential model, the minimum Hamming distance between two report vectors with distinct left contrast is the minimum edge cut `c` separating left 0 and left 1. To see this, replace right potentials by their negatives so edge values are differences. If the contrast changes, edges with changed reports separate the two distinguished vertices: a path of unchanged edges would force their potential changes to agree. Conversely shifting the potential by one on one shore of a minimum cut changes precisely those cut reports and changes the contrast. Thus (2e+s<c) is the exact condition for (e) arbitrary wrong edge reports and (s) marked erasures. For sufficiency, [edge Menger](https://www.cs.cornell.edu/courses/cs6820/2021fa/handouts/flows.pdf#page=12) gives (c) edge-disjoint paths; discard paths touching erasures, then take a strict majority of the signed sums. For necessity, erase up to (s) cut edges and split the remaining differences between the two permitted error sets. The guarantee applies to actual physical reports; the general cut lower bound itself is for unrestricted potentials.
 
-For the linear report, the usual design with (k) distinct common right ends (r\ge 2) has **exact physical distance (k)** even for the yes/no wall test on odd-wall/even-tail rows. Take (a=(1,2,0,ldots,0)) and (a'=(1,4,0,ldots,0)). The reports starting at 0 agree, and the (k) reports starting at 1 each differ by 2. The next wall heights are 1 and 3. The (k) disjoint two-edge paths give the matching lower bound on distance. This does not assert these two rows occur for consecutive primes.
+For the linear report, the usual design with (k) distinct common right ends (r≥ 2) has **exact physical distance (k)** even for the yes/no wall test on odd-wall/even-tail rows. Take (a=(1,2,0,…,0)) and (a'=(1,4,0,…,0)). The reports starting at 0 agree, and the (k) reports starting at 1 each differ by 2. The next wall heights are 1 and 3. The (k) disjoint two-edge paths give the matching lower bound on distance. This does not assert these two rows occur for consecutive primes.
+
+## A fault threshold for weighted or modular prefix pooling
+
+This extends to endpoint-corrected minimum reports, which are differences of their two prefix potentials. For a target weighted sum of potentials, take the weights in the same ring as the reports (integers or Z/q), with total weight zero. Then replace the separating cut above by **the smallest cut whose shore has nonzero total target weight**. The proof works without a field: in a difference of two fitted charts, each connected component of unchanged reports has constant potential change. A change in the target implies at least one such component has nonzero total weight, and its entire boundary has changed reports. Conversely adding the unit 1 to one shore changes exactly its boundary and changes the target by the shore weight. This gives the exact distance for the unrestricted register model, including the one-edge targets in the [two-row wall test](https://github.com/eliottcassidy2000/abstract-structures/blob/6e677684097bc83254d0d88e7e0f83ce50bc61ac/abstract-concepts/gilbreath-two-row-overlap-decode-and-staggered-prefix-gluing.md) and the modular weighted targets in the [Pascal prefix-pool construction](https://github.com/eliottcassidy2000/math/blob/10631edaa662950c48602951731663908c69ad2b/research/gilbreath-optimal-contiguous-pools-for-pascal-overlap.md). For the two-row threshold, design the banks independently: robustly recovering both named minima is sufficient, but not claimed optimal for just their joint yes/no verdict.
 
 ## Sharp noiseless linear criterion on physical rows
 
-If (f(x)=x), (a_0=1) and the tail ranges over all nonnegative even integers, the graph connectivity criterion is necessary as well as sufficient **for an exact affine-linear decoder of the height**. To prove necessity, the nonconstant functions (a_i) for (i\ge 1) and (m_i=\min(a_i,a_{i+1})) for (0\le i<n) are linearly independent modulo constants. To isolate (m_i), (i\ge 1), use a mixed finite difference varying (a_i,a_{i+1}) separately between 0 and 2. Once these coefficients vanish, varying (a_1) through 0, 2, 4 separates (m_0=\min(1,a_1)) from (a_1); independent variations separate the other coordinates. Since (P_i=2\sum_{j<i}m_j), the formal potential variables (L_1,ldots,L_{n-1},R_1,ldots,R_n) are independent modulo constants: for internal indices, (L_i+R_i=2a_i), (R_i-L_i=2P_i), while (R_n) has the only (a_n) term. The only pinned variable is (L_0=1). A component shift on the component of left 1 when it does not contain left 0 therefore obstructs any affine-linear identity, by independence. This last argument does **not** prove a nonlinear lower bound for arbitrary physical banks.
+If (f(x)=x), (a_0=1) and the tail ranges over all nonnegative even integers, the graph connectivity criterion is necessary as well as sufficient **for an exact affine-linear decoder of the height**. To prove necessity, the nonconstant functions (a_i) for (i≥ 1) and (m_i=min(a_i,a_{i+1})) for (0≤ i<n) are linearly independent modulo constants. To isolate (m_i), (i≥ 1), use a mixed finite difference varying (a_i,a_{i+1}) separately between 0 and 2. Once these coefficients vanish, varying (a_1) through 0, 2, 4 separates (m_0=min(1,a_1)) from (a_1); independent variations separate the other coordinates. Since (P_i=2∑_{j<i}m_j), the formal potential variables (L_1,…,L_{n-1},R_1,…,R_n) are independent modulo constants: for internal indices, (L_i+R_i=2a_i), (R_i-L_i=2P_i), while (R_n) has the only (a_n) term. The only pinned variable is (L_0=1). A component shift on the component of left 1 when it does not contain left 0 therefore obstructs any affine-linear identity, by independence. This last argument does **not** prove a nonlinear lower bound for arbitrary physical banks.
 
 ## Even named outer endpoints and total mass do not repair overlap-only data
 
