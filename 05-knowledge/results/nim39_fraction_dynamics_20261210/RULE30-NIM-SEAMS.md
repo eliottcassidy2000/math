@@ -70,4 +70,3 @@ Realize these prescriptions by choosing an initial block and recursively setting
 For $r=1$ prescribe alternate all-zero and all-one $V_i$. In the first case the length-$(h+1)$ observation is $h$ zeros then a one, and in the second case it is all ones. Both shortened matrices have rank one. The final one in the first case again prevents eventual periodicity.
 
 **Scope.** This is sharpness for this test and for the class of arbitrary words. It does not rule out using extra structure of Rule 30 to spend less overlap. The columns used here are ordinary shifts within one exponent. The original rank question varies the exponent with the shift fixed.
-

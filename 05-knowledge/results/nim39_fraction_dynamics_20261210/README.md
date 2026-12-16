@@ -6,7 +6,11 @@ The [research synthesis](SYNTHESIS.md) follows the maps from prime cycles and th
 
 The [dyadic difference table](RULE30-NIM-TABLE.md) recasts all three prize questions using $c(t)\oplus c(t+2^i)$. It gives an exact threshold for universally testing balance with sparse mask sets. [Two identities in Lean](Rule30NimCurrent.lean) locate the contribution from adjacent black cells.
 
-The [four-read test](RULE30-NIM-HESSIAN.md) would give nonperiodicity and balance together if its signed bias vanishes at growing digit widths. The first $2^{23}$ center bits give a bias of $0.00000911849$ on interleaved digits. The infinite cancellation remains open.
+The [two-clock theorem](RULE30-NIM-CLOCKS.md) makes nonperiodicity equivalent to finding one negative four-read rectangle for every pair of parameters. The clock origins can be 0 and 3. Even 0, 1 and 2 together miss some nonperiodic words. The [finite experiment](RULE30-NIM-PIVOTS.md) enlarges the 17-square to 20 and finds 25 independent collision columns after projecting away the exterior terms.
+
+For unbounded rank, [joining two scales](RULE30-NIM-SEAMS.md) gives an exact test. It succeeds unconditionally for the center with its visible neighbor and for [three bits of collision data](RULE30-NIM-18.md). See [seven labels](RULE30-NIM-SEVEN.md), [phase schedules](RULE30-NIM-PHASES.md) and the [Frobenius threshold](RULE30-NIM-FROBENIUS.md). The center alone remains open.
+
+The [four-read mean](RULE30-NIM-HESSIAN.md) would give both nonperiodicity and balance if its signed bias vanishes at growing widths. Interleaved digits give $0.0000068000744$ on the first $2^{24}$ bits. The [stopping argument](RULE30-NIM-GATE.md) forces a stop with probability tending to one. The [first sign and half-threshold](RULE30-NIM-FIRST.md) isolate what still needs proof. [Rank separations](RULE30-NIM-SEPARATION.md) explain why a single kind of rank cannot replace all these tests. See also the [predictions and outcomes](RULE30-NIM-FORECAST.md).
 
 | Question | Further results |
 |---|---|
