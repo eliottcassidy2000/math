@@ -36,27 +36,27 @@ const seen=new Uint32Array(130);let stamp=0;
 function admits(f,a,b,j,shared) {
  for(let p of Q){stamp++;let z=0,n=1;seen[0]=stamp;
   for(let i=0;i<128&&n<p;i++){if(shared&&i===64)z=0;z=(z+(i%8===j?(i<64?a:b):f))%p;if(seen[z]!==stamp){seen[z]=stamp;n++;}}
-  if(n===p)return false;
- } return true;
+  if(n===p)return p;
+ } return Infinity;
 }
 function census(H,shared){
- const witnesses=[];let tests=0;
+ const witnesses=[], cutoffs=Q.filter(p=>p>=61), best=cutoffs.map(()=>Infinity);let tests=0;
  for(let f=1;f<=H;f++){
   const lists=Array.from({length:8},()=>[]),r=cuts[f%143],g=small.map(p=>f%p*p);
   for(let h=0;h<=H;h+=143)for(let t of r){const a=h+t;if(!a||a>H)continue;
    let mask=255;for(let i=0;i<small.length&&mask;i++){const p=small[i];mask&=T[p][g[i]+a%p];}
    for(let j=0;j<8;j++)if(mask>>j&1){
-    for(const b of lists[j]){tests++;if(admits(f,b,a,j,shared))witnesses.push([f,b,a,j]);if(!shared&&admits(f,a,b,j,false))witnesses.push([f,a,b,j]);}
+    for(const b of lists[j]){tests++;const u=admits(f,b,a,j,shared),v=shared?0:admits(f,a,b,j,false);if(u===Infinity)witnesses.push([f,b,a,j]);if(v===Infinity)witnesses.push([f,a,b,j]);for(let k=0;k<cutoffs.length&&cutoffs[k]<Math.max(u,v);k++)best[k]=Math.min(best[k],Math.max(f,a));}
     lists[j].push(a);
    }
   }
  }
- return {H,shared,tests,witnesses};
+ return {H,shared,tests,witnesses,plateaus:cutoffs.map((p,i)=>[p,best[i]]).filter((r,i)=>i===0||r[1]!==best[i-1])};
 }
-
 const a=census(9438,false),b=census(10725,true);
 const want=Array.from({length:8},(_,j)=>j<4?[9438,2087,8224,j]:[9438,8224,2087,j]);
-if(JSON.stringify(a.witnesses)!==JSON.stringify(want)||JSON.stringify(b.witnesses)!=="[[4433,7767,10725,1]]")throw Error("minimum or minimizer mismatch");
+if(JSON.stringify(a.witnesses)!==JSON.stringify(want)||JSON.stringify(b.witnesses)!=="[[4433,7767,10725,1]]"||
+ JSON.stringify(a.plateaus)!=="[[61,9438]]"||JSON.stringify(b.plateaus)!=="[[61,4199],[71,7968],[89,10725]]")throw Error("cutoffs, minima or minimizers");
 console.log(a,b);
 ```
 
