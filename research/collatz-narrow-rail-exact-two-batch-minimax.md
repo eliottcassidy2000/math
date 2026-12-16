@@ -22,7 +22,7 @@ j + max sum x_i,
 subject to x_i nonnegative integers and
 3x_i + sum_{j adjacent in the chain}(x_j+2) ≤ C.
 ```
-Compute the maximum by carrying only the last two x coordinates. Every size between j and the chain maximum is attained by decreasing coordinates. A knapsack over chain weights j+1 gives the maximum boards served by each first-stage cost. Use weights only up to the best known total budget plus 2. In the replay without a cap at N+1, a second knapsack coordinate records the number of blocks, which cannot exceed N. Alternatively, the cap at N+1 is valid for the displayed large cases: the explicit balanced-block bound is at most N for N≥20 (take K=5 if N is 20 through 24, and K=6 thereafter), so first-stage weights above N+1 cannot improve it for C≥1. For N=2 through 10 the transcript replay supplies a direct check. All implemented cuts fit three physical copies.
+Compute the maximum by carrying only the last two x coordinates. Every size between j and the chain maximum is attained by decreasing coordinates. A knapsack over chain weights j+1 gives the maximum boards served by each first-stage cost. Use weights only up to the best known total budget plus 2. If the maximum capacity of a shape is larger than N, simply restrict its strategy to the first N boards in that ordered shape. Every comparison that becomes constant is simulated with its truthful answer and consumes no physical cell. The first N labels still alternate and all other thresholds retain their supply. This removes any side condition on the number of blocks used by an auxiliary maximum-capacity shape. All implemented cuts fit three physical copies.
 
 ## Exact replay (JavaScript)
 
@@ -31,7 +31,7 @@ function direct(N){
  let best=3*(N-1),W;
  for(let K=1;K<=N;K++)best=Math.min(best,K+5*Math.ceil(N/K)-2);
  for(let C=1;C<best;C++){
-  let X=Math.floor(C/3), A=Math.min(N+1,best-C+2),dim=X+1, q=new Int32Array(dim*dim),h=new Int32Array(dim*dim),pref=new Int32Array(dim);
+  let X=Math.floor(C/3), A=best-C+2,dim=X+1, q=new Int32Array(dim*dim),h=new Int32Array(dim*dim),pref=new Int32Array(dim);
   q.fill(-100000);for(let x=0;x<=X;x++)q[x]=x;
   const cap=[];
   for(let l=1;l<A;l++){
