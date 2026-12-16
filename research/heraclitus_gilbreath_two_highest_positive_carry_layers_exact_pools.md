@@ -28,4 +28,15 @@ There is exactly one missing carry below the top. We prove the mask has even wei
 
 Lift every maximal width-H gate into the low and high halves with u unchanged and i shifted by zero or H. The lower bits carry maximally at width H but no new carry above, so this produces every adjacent pair within each half's interior. Also double u and double i or double i plus one. These lifts add a missing low carry and produce every distance-two pair obtained by doubling the maximal width-H pairs, in both index parities. The adjacency and distance-two families connect A and B separately: inside each half the distance-two edges join consecutive adjacent-pair blocks; the central distance-two edges {H−2,H} and {H−1,H+1} attach the exchanged points. Graph edges of a connected pool generate its even masks. This proves attainment rather than just an annihilator bound.
 
+## All intermediate positive layers
+
+For every (2\le k\le d-3) the span is the **entire even interior**, of rank P−3. Together with Euler's [one-carry Hamming-slice result](https://github.com/eliottcassidy2000/math/blob/e805a640ec57152058600bbad57676306cc64388/research/gilbreath-mod-eight-inactive-gates-hamming-slices.md) and the two upper layers above, this classifies every nontrivial positive carry layer.
+
+At the base width d=k+3, doubling the penultimate width-H masks yields four connected even pools, two even-index and two odd-index, with points 1 and P−2 still absent. Let S=P/8=2^k. The two u=1 gates at i=S−1 and i=5S−1 have exactly k trailing-one carries and join the corresponding even and odd pools separately on each side. The joined left pool is `[2,H−3] ∪ {H,H+1}`; only a join across the two resulting pools is still needed. Use the following actual gates:
+* d=5: (3,H−5), four consecutive support positions, three in the left pool.
+* d=6: (7,H−9), eight consecutive support positions, seven in the left pool.
+* d≥7: (9,H−7), support {H−7,H−6,H+1,H+2}, three in the left pool. The carries are at bit zero and consecutively at bits 3 through d−2, giving k exactly.
+
+For the first two gates direct binary addition gives k carries. Taking (u,i)=(2^k−1,1) then attaches source 1 with all its other support in the connected interior; reflect to attach P−2. This gate carries exactly k times when adding its u and i. To pass from larger widths H to P at fixed k, doubling the established full width-H space gives the even-index and odd-index interiors independently. The u=1 gate at i=2^k−1 joins them, and the same two endpoint gates finish. This proves the whole middle range without needing a special negative sign.
+
 For example at P=16, the two upper quotient ranks are 7 and 12, compared with the one-carry all-positive Hamming-slice rank 11. The same gate geometry has different quotients at different carry depths. A gate count or a parity-only CA replay cannot distinguish them.
