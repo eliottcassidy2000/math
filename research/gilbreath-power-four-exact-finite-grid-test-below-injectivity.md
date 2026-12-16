@@ -35,3 +35,13 @@ This is still an exact **per-prime** read. It does not solve the joint CRT minim
 For p=100003, k=7 and n=233344 the permitted span is 16665 points on the p-clock. The two available rational centers are 1/3 and 2/3. The nearest grid numerators on their two sides are 33334,33335,66668,66669. Their exact spans (including the finite displacement) are respectively 18032,16666,16667,18033, so none passes. But numerator **33336** has span exactly 16665 and passes. Numerator 66666 passes as well. Thus no universal exact nearest-point rule is available, even in the fixed-point regime. The limiting nearest-point rule with separated margins is unaffected.
 
 Replay: use the integer shifts ((p+1)/2+4^j a\pmod p) for j=0,…,6, include 0, and subtract the largest cyclic gap from p. Here (4^{-1}=(p+1)/4) mod p; the complement length is (L=p-n/4-(p+1)/4=16666). The difference between the finite span and the continuum margin is precisely large enough to matter.
+
+## The fixed-point band has a one-breakpoint integer formula
+
+If the finite dictionary bound is strictly below 1/5 so that both fixed points are the only candidates, the finite decision has a still simpler closed form. Use the negative fixed point (y=-1/6), reflect its finite lift, and put (B=(p-3)/6), (r=p/3-a) for integer grid numerator a. In p-clock units its reflected positions are exactly (B+4^j r), (0≤j≤N), with 0 also included. The positive fixed point gives the **same residue class of r modulo 1**, but replaces B by B+1: use the reflection (a\mapsto p-a). For (r≥0) the span is (B+Qr). For (r≤0), putting (ell=-r), the span is
+[
+\max(B-\ell,(Q-1)\ell).
+]
+The expressions assume (B-\ell≥0), which is automatic for any passing candidate at the cutoff with (Q≥4) and p sufficiently large (otherwise the endpoint spread already exceeds the arc). They show that the positive fixed chart never gives a smaller feasible span than its paired negative chart in this band.
+
+To minimize, test the least nonnegative (r\equiv p/3\pmod1), and the at most two lattice values of (ell>0), (ell\equiv-p/3\pmod1), bracketing (B/Q). If there is no positive lattice value below the breakpoint, only the next one is needed. The relevant small coordinates give nonzero grid points for large p; the exact interval test above covers degenerate small cases. The breakpoint is the solution of (B-\ell=(Q-1)\ell), so the two slopes on its sides have magnitudes 1 and (Q-1). This is why nearest to the **periodic center** and nearest on the **optimal feasible side** need not agree. For the example above (B/Q\approx4.069) with allowed (ell\equiv2/3\pmod1), and the optimal coordinate is (ell=11/3), at numerator a=33338. It improves the already passing farther neighbor a=33336 by two more grid units.
