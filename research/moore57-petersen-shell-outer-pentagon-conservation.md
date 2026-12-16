@@ -30,7 +30,7 @@ strictly narrower than 21,694,124–21,711,223 from interval moment constraints.
 For outer site y let v=B e_y, the indicator of its ten shell contacts, and m_r=(D^r)_(yy). Let J be the all-ones matrix of appropriate size. The identities
 ```
 D²+D−56I = J−B^TB,
-DB^T = 10 J − B^T(I+F)
+DB^T = J − B^T(I+F)
 ```
 give the following local recurrence for r≥0:
 ```
