@@ -41,7 +41,7 @@ M = [[x,ka,−7mw], [y,7kw,ma], [la,7S,7T]]
 ```
 where S and T are sums of clean signs between the middle leaves and the two outside leaf groups. The requirement is LM=MR. The top two rows of its first column solve uniquely for P and Q (determinant a²+49 before the obvious k,m factors). The first row of its other columns solves for S and T since U≠0 modulo 7. Their magnitude and parity must match sums of kl and ml signs. Then check all nine entries of LM=MR. No PSD, spectral extremum, or unmarked optimality guess is needed after this exact gate.
 
-The ordered range k≥m, l≥1, k+l+m≤54 gives **122,520 → 5,874 → 12 → 2 → 0** at the successive stages in the replay. In both final intermediate profiles the leaf sizes are (k,l,m)=(12,13,12), with (a,x,y)=(5,1,1). They fail the full cross block. For example with w=−1 the first row of the middle column was enforced by construction, but its C-row is left 56,448 versus right 16,156. This example is an integer block inconsistency, not a graph construction.
+The ordered range k≥m, l≥1, k+l+m≤54 gives **122,520 → 5,874 → 12 → 2 → 0** at the successive stages in the replay. In both final intermediate profiles the leaf sizes are (k,l,m)=(12,13,12), with (a,x,y)=(5,1,1). They fail the full cross block. For example with w=−1 the first row of the middle column was enforced by construction, but its C-row is left −36,264 versus right −24,168. This example is an integer block inconsistency, not a graph construction.
 
 ```js
 const vals=[1,3,5],pm=[-1,1];
