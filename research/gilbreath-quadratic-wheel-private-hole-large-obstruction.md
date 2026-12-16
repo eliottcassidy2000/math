@@ -34,3 +34,11 @@ for(const a of A)for(let j=1;j<=8;j++)hit[j*a%p]++;
 if(A.length!==116||hit.some(v=>!v)||A.some(a=>hit[7*a%p]!==1))throw Error("wheel");
 ```
 This is wheel admissibility with a common marked origin per proper family; it neither realizes the branches by consecutive primes nor implies any first hit at the original prime wall.
+
+## A universal all-full upper bracket
+
+At any prime p>8, an inclusion-minimal filling family of r **full** width-eight alternatives has r distinct nonzero mark residues and r distinct private holes, all measured relative to the same seam. In the bipartite helper graph (mark a, residue x), with an edge if x=j a for 1≤j≤8, each private hole has exactly one selected mark neighbor and seven unselected neighbors. Each unselected nonzero mark is adjacent to at most eight private holes. Therefore
+```
+7r ≤ 8(p−1−r),         r ≤ floor(8(p−1)/15).
+```
+The prefix only removes possible private holes; it cannot evade this bound. Thus on the primes constructed above the maximum all-full obstruction arity lies between (p−1)/2−5 and floor(8(p−1)/15). The construction is not claimed to attain the upper endpoint.
