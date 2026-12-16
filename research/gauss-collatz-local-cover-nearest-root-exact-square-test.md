@@ -100,3 +100,19 @@ for(const p of [2n,3n,5n,7n])for(let z=0;z<192;z++){
 }
 console.log(JSON.stringify({out,checks}));
 ```
+
+## New application: one last length-76 tape fails already over Q₁₄₉
+
+The [complete 76-step exclusion](https://github.com/eliottcassidy2000/math/blob/09f4a2928d7b4a23a5300f0058fe5c9f5439e673/research/collatz-third-square-join-exclusion-76-landing-four-closed.md) has three last-gate tapes. Its last listed tape, previously vetoed on the Pell ray at 3583, has **no unrestricted common local input at 149**. The other two have local witnesses at their published veto prime 3457 (and no unrestricted obstruction at any prime at most 10,000 in this scan). This reprices one certificate and does not extend the depth cutoff.
+
+After square-denominator clearing, the three forms mod 149 are 32B+119, 43B+140, and 63B+18. Testing the 149 residues leaves exactly B≡21. The roots of the second and third forms both reduce to 21 and their difference has valuation exactly 1. For any B in this residue class, at least one of its two root distances has valuation exactly 1: if both exceeded 1 then the root difference would too. Their slopes are units, so one required factor cannot be a square. This includes B equal to one of those roots. If B is nonintegral, the first and third forms are governed by their unit slopes, which have opposite quadratic characters, so one factor is again nonsquare. Thus there is no affine local point, including on the no-seam part of the fixed seed family.
+
+Append this to the replay above:
+
+```js
+const word76="0011101011111110001011011011011000100111100110101111110011011111011011101011";
+const F76=tape(word76,4), p76=149n;
+const residues76=Array.from({length:149},(_,i)=>BigInt(i)).filter(B=>F76.every(([a,b])=>{const q=mod(a*B+b,p76);return !q||pow(q,74n,p76)===1n;}));
+const [g76]=vr(F76[1][1]*F76[2][0]-F76[2][1]*F76[1][0],F76[1][0]*F76[2][0],p76);
+if(residues76.join()!=="21"||g76!==1||local(F76,p76)!==null)throw Error("149 veto");
+```
