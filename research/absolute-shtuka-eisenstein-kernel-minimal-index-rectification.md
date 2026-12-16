@@ -19,3 +19,15 @@ Check it locally at a rational prime q. Since (r,s)_O=O, their Z_q-span contains
 Thus λ=dμ gives exactly the determinant list above. For m coprime to 7 and 349, U is invertible in those local charts, carries the named kernel exactly, and does not change the image jets. Conversely a candidate M with the named image jets has columns in the same lattice, giving M=AΔ U with U integral; its kernel condition says Δ divides the Eisenstein integer L(U) from the source theorem. Unless L(U)=0, Norm(L(U)) is at least N, and the fixed-frame estimate |L(U)|≪_k ||M||/√N gives ||M||≫_k N. This is uniform in the depth pair and independent of which x- or y-coordinate realizes the local slope.
 
 For (r,s)=(2ω,1) the span is Z+2Zω, its conductor is 2O, and U=[[0,2],[1,−2]] has determinant magnitude 2 and U k=2(1,ω−1)=2k0. For (3ω,1) the first rescue is 3N. In general the determinant multipliers survive all levels because they are prime to the two active primes; the restriction is needed for the assertion about exact local jets. The theorem gives a sharp integral defect in one explicit family and not a global shtuka height result.
+
+## Active-prime extension: the restriction on d and m can be removed
+
+The determinant-magnitude classification itself holds without the coprimality restrictions above. Use the original chart at each active split prime p. Write plus for the selected embedding of O into Z_p, minus for its conjugate. Let K=[k_+,k_-] and K0=[(k0)_+,(k0)_-]. The determinant of K has p-valuation v_p(d): in the basis 1,ω, the determinant of the two embedding columns is a unit at p=7,349. The matrix K0 is unimodular there. Its columns are eigenvectors of AΔ, with respective eigenvalues δ_+=Δ_+, δ_-=Δ_-; δ_+ has valuation e, δ_- is a unit.
+
+For an exact map U k=λ k0 with λ=dμ, in the K0 target chart,
+```
+               K0^−1 M = diag(δ_+ λ_+, δ_- λ_−) K^−1.
+```
+Each row of adj(K) is primitive at p because both k_+ and k_− are primitive. The factor d/det(K) is a local unit. Thus the first row is divisible by p^e automatically, while the second row is primitive exactly when μ_− is a unit. In that case the image modulo p^e is exactly the named image, and the kernel is exactly the span of k_+ (the second row is a unit times (-s_+,r_+)). If μ_− is not a unit, the image modulo p is too small. In particular μ=1 always works, even when d itself is divisible by an active prime. For a specified magnitude d Norm(μ) one can always arrange that μ be a unit at both complementary primes: factor in the Eisenstein UFD and move all factors above either active rational prime to its selected side, keeping the norm. Hence the allowed magnitudes are exactly the same list with no exclusions. The lower bound for all others is unchanged: the norm detects any nonzero comparison error.
+
+For example k=(7ω,1) has d=7. Although the correcting map has determinant 7, the exact p=7 image and kernel remain primitive at every depth and the matrix still has square-root height. The extra determinant factor is recorded beyond the requested jet, rather than producing a missing image direction in that jet.
