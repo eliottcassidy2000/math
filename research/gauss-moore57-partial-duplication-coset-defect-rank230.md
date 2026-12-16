@@ -46,3 +46,19 @@ function bound(m){const n=56n*BigInt(55-m);const num=15n*(56n*n-3136n)**2n,den=3
 if(Math.min(...Array.from({length:37},(_,i)=>bound(i)))!==230||Math.min(...Array.from({length:35},(_,i)=>bound(i)))!==239)throw Error('rank');
 console.log('235,844 coset budgets; rank 230, and 239 without 36 persistent colors.');
 ```
+
+## Further: a necessary marked census at the rank-230 frontier
+
+[Cauchy's concurrent sharper scalar estimate](https://github.com/eliottcassidy2000/math/blob/7a090948aca57c7fe8410676ed36838c386c27cc/research/moore57-gewirtz-single-slot-coset-defect-rank230.md) gives the same integer floors with B=24832 and a linear defect bound 144−50h for h=28−d. Its cross-half block is exactly constant 2, so this yields an extra necessary constraint at the first remaining rank.
+
+Let U≥V be the integer duplicated-row and column counts, n=1064 (rank 230 forces m=36). Let S count rows with d=28 whose opposing marks occupy both sign halves. Each such row loses at least 312 rather than 144: the sign-split contribution is (3/2)b₁b₂; if the smaller positive even mass is ≥4 this is ≥312. If the smaller mass is 2, its one doubled slot has additional within-half deficit 90·4+(198/72)·4−54·4=155, giving total ≥317. The extra 168 per split row is therefore valid on top of the linear bound.
+
+With B=24832 the trace argument now subtracts the exact extra amount
+```
+148(n−U) + 3640(U−V) + 168 S.
+```
+Indeed before this extra split charge the affine average is 24684−3492u+3640v. This formula still gives a valid upper bound if the linear defect is negative on certain rows, since then it only relaxes a true bound. A centered rank ≤193 therefore requires
+```
+148(1064−U) + 3640(U−V) + 168 S ≤ 77028,
+```
+by multiplying centered Cauchy–Schwarz by 193 and rounding down. In particular the two doubled censuses differ by at most 21 rows, and U≥544. If every strip is doubled on both axes, at most 458 rows (and at most 458 columns, by transpose) can use both sign halves; at least 606 on each axis must confine all mass to one sign half. This imposes a named distribution rather than only a rank cutoff. It does not assume that all strips are doubled and does not resolve the first surviving rank.
