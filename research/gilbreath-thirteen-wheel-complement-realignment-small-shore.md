@@ -57,3 +57,70 @@ for(const [from,to,m] of [[[63],[2364],7],[[63,207],r.p2,13],[...r.p3,19].map((_
 }
 
 ```
+
+## Four rows: sharp 146 and exactly five named support sets
+
+The same question with **exactly four** rows on the smaller shore has maximum **146**. In fact even dropping the requirement that those four rows are a relabeling of original rows, there are just five compatible sets of four pre-complement supports with at most 24 conflicts. All have exactly 24. All five are coordinate images of four original rows, so the relaxation is tight at all five equality cases. The statement counts support sets relative to the fixed 166-bank, not permutations effecting a support set. For instance, (63,207,343,500) maps to (1111,1253,1333,1458); the four plus the 142 compatible left rows make 146.
+
+To certify exhaustion, form a graph of potential pairs, keeping only compatible pairs whose union contains at most 24 conflicts. Every candidate quadruple must form a clique. Discard each triple exceeding 24 conflicts before testing extensions. The replay checks 658,525 pairs and 84,717 retained triples and returns the five quadruples. For the relabeling test, match all nonempty intersection cardinalities; those reconstruct named Venn counts by inclusion–exclusion.
+
+Append to the replay above:
+
+```js
+const r4=(function(A){
+const pc=new Uint8Array(8192);for(let i=1;i<8192;i++)pc[i]=pc[i>>1]+(i&1);
+const hit=(a,b)=>pc[a&b]<=1, good=(a,b)=>pc[a&b]<=4, B=Array.from({length:8192},(_,i)=>i).filter(i=>pc[i]===6);
+const dsize=(I,J)=>{let n=0;for(let k=0;k<6;k++){let x=(I[k]|J[k])>>>0; x-=((x>>>1)&0x55555555); x=(x&0x33333333)+((x>>>2)&0x33333333);n+=(((x+(x>>>4))&0x0f0f0f0f)*0x01010101)>>>24;}return n};
+const bits=B.map(x=>{const r=new Uint32Array(6);A.forEach((y,i)=>{if(hit(x,y))r[i>>5]|=1<<(i&31)});return r;});
+const sig=L=>Array.from({length:8},(_,j)=>{let n=0;for(let i=0;i<13;i++){let t=0;L.forEach((a,k)=>{if(a>>i&1)t|=1<<k});if(t===j)n++;}return n}).join(',');
+const N=B.length,cap=24;
+const P=Array.from({length:N},()=>new Uint8Array(N)), nb=B.map(()=>[]);
+for(let i=0;i<N;i++)for(let j=i+1;j<N;j++)if(good(B[i],B[j])){
+ const n=dsize(bits[i],bits[j]);if(n<=cap){P[i][j]=1;nb[i].push(j);}
+}
+function pc32(x){x-=((x>>>1)&0x55555555);x=(x&0x33333333)+((x>>>2)&0x33333333);return (((x+(x>>>4))&0x0f0f0f0f)*0x01010101)>>>24;}
+const rows=[];let pairs=0,tris=0;const K=new Int16Array(N);
+for(let i=0;i<N;i++){
+ const a=bits[i],Pi=P[i];
+ for(const j of nb[i]){
+  const b=bits[j], Pj=P[j];pairs++;
+  const v0=a[0]|b[0],v1=a[1]|b[1],v2=a[2]|b[2],v3=a[3]|b[3],v4=a[4]|b[4],v5=a[5]|b[5];
+  let m=0;
+  for(const l of nb[j])if(Pi[l]===1)K[m++]=l;
+  for(let x=0;x<m;x++){
+   const k=K[x],c=bits[k],Pk=P[k];
+   const w0=v0|c[0],w1=v1|c[1],w2=v2|c[2],w3=v3|c[3],w4=v4|c[4],w5=v5|c[5];
+   if(pc32(w0)+pc32(w1)+pc32(w2)+pc32(w3)+pc32(w4)+pc32(w5)>cap)continue;
+   tris++;
+   for(let y=x+1;y<m;y++){
+    const l=K[y];if(Pk[l]!==1)continue;
+    const d=bits[l];
+    const n=pc32(w0|d[0])+pc32(w1|d[1])+pc32(w2|d[2])+pc32(w3|d[3])+pc32(w4|d[4])+pc32(w5|d[5]);
+    if(n<=cap)rows.push([n,B[i],B[j],B[k],B[l]]);
+   }
+  }
+ }
+}
+return {pairs,tris,rows};
+})(A);
+function image(T,A){
+const pc=new Uint8Array(8192);for(let i=1;i<8192;i++)pc[i]=pc[i>>1]+(i&1);
+const k=T.length,L=Array.from({length:k},(_,i)=>Array.from({length:(1<<i)-1},(_,j)=>j+1)),want=Array.from({length:1<<k},(_,s)=>T.reduce((x,t,i)=>s>>i&1?x&t:x,8191)).map(x=>pc[x]),U=[8191],X=[];
+function rec(i){
+ if(i===k)return X.slice();
+ for(const x of A)if(!X.includes(x)&&L[i].every(j=>pc[x&U[j]]===want[j+(1<<i)])){
+  X.push(x);for(let s=0;s<(1<<i);s++)U[s+(1<<i)]=x&U[s];
+  const y=rec(i+1);X.pop();if(y)return y;
+ }
+ return null;
+}return rec(0);
+}
+const expected4=[[24,1111,1253,1333,1458],[24,1111,1253,1333,1475],[24,1111,1475,1803,5699],[24,1175,1253,1475,1675],[24,1253,1475,1713,3777]];
+if(r4.pairs!==658525||r4.tris!==84717||JSON.stringify(r4.rows)!==JSON.stringify(expected4))throw Error("four-support census");
+for(const [n,...T] of r4.rows){
+ const S=image(T,A);
+ if(!S||N(T)!==n)throw Error("four-support witness");
+ permutation(S,T);
+ console.log({n,S,T});
+}
+```
