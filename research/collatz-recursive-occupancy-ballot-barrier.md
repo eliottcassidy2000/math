@@ -47,3 +47,26 @@ Since \(a>1/2\), this geometrically weights the permitted endpoint values \(w\ge
 ## Consequence for a hypothetical escaping orbit
 
 The signed product gives \(x_j\asymp A_j\), \(A_j=3^{o_j}/2^j\), with constants depending on the starting orbit. At the critical power \(1/\theta\), the multiplier exceeds \(j^{1/\theta}(\log j)^u\) on a density-one set for every \(u<3/(2\theta)\), rather than \(u<1/(2\theta)\). At the critical reciprocal exponent the *unweighted* series \(\sum_j A_j^{-\theta}\) now converges: dyadic height shells cost \(O((1+\log r)^2/r^{3/2})\), summably. This is a necessary condition for escape, not a contradiction with it.
+
+## Sharpening: a two-sided logarithmic barrier removes both log-log factors
+
+Concurrently [Neményi](https://github.com/eliottcassidy2000/math/blob/6b095eec591b2c751c786e2664c1f5c84379193f/research/collatz-two-sided-ballot-occupancy-refinement.md) independently obtained the bound above. To remove the two log-log losses, use instead
+\[
+b_t=-D-B\log_3(1+\min(t,k-t)).
+\]
+The contraction charges are unchanged except that each radius now occurs at most twice, so the summed bound only acquires a factor at most two. At the ends, the actual barrier is logarithmic in distance from that end, not the common maximum \(H\). This distinction saves a logarithm at each end:
+\[
+\boxed{F(X)\ll X^\theta/(\log(2X))^{3/2}.}
+\]
+
+**Uniform logarithmic-boundary lemma.** For either walk with increments \(Z=\mathrm{Bernoulli}(a)-a\) or \(-Z\), and any \(h\ge0\), the probability of staying above \(-h-c\log(t+1)\) through time \(\ell\) is \(O_c((h+1)/\sqrt{\ell})\). Here is a proof for exactly the estimate used. Let \(\tau\) be the first strict fall below this boundary. The flat-barrier estimate above gives the preliminary bound
+\[
+\Pr(\tau>r)\ll (h+1+c\log(r+1))/\sqrt r .
+\]
+At a finite hit, \(-S_\tau\le h+c\log(\tau+1)+1\) since the jumps are bounded by one and the barrier is decreasing. The preliminary bound gives \(\mathbb E[\log(1+\min(\tau,m))]\ll_c h+1\) by the summation of successive log differences against \(\Pr(\tau>r)\). Optional stopping at \(\tau\wedge m\) therefore gives \(0\le\mathbb E[S_m;\tau>m]\ll_c h+1\). Set \(m=\lfloor\ell/2\rfloor\). Conditional on survival to \(m\), replace the actual remaining boundary by the lower constant \(-h-c\log(\ell+1)\); another use of the flat estimate bounds survival through \(\ell\) by
+\[
+\frac{C}{\sqrt\ell}\left\{\mathbb E[S_m;\tau>m]+(h+1+c\log(\ell+1))\Pr(\tau>m)\right\}.
+\]
+The \(h+1\) term can be bounded using probability at most one. The extra \(\log(\ell+1)\Pr(\tau>m)\) is \(O_c(h+1)\) by the preliminary bound, since \(\log^2(\ell+1)/\sqrt\ell\) is bounded. This proves the lemma. This proof is elementary; the general moving-boundary framework is studied by [Denisov, Sakhanenko and Wachtel](https://arxiv.org/abs/1801.04136).
+
+Apply the lemma with \(h=D\) on the first third of the tilted path, and to its negatively reversed last third with \(h=D+w\) at endpoint \(w\). The middle still supplies \(O(k^{-1/2})\), giving \(O((1+D)(1+D+w)/k^{3/2})\) per feasible endpoint before the geometric tilt. Summation and the same interval induction prove the boxed result. At \(j^{1/\theta}(\log j)^{3/(2\theta)}\) the bound gives only an \(O(j)\) exception count, so the earlier density-one assertion remains strict at that terminal log exponent. The improvement does give the uniform tail \(\sum_{x_j\ge Y}x_j^{-\theta}\ll(\log(2Y))^{-1/2}\). It does not exclude escape.
