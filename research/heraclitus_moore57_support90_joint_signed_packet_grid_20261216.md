@@ -6,6 +6,8 @@ Write \(C_\pm\) for the two disjoint unions of support cycles, \(N_\pm\) for the
 
 ## Entrywise joint identity
 
+The mixed and diagonal formulas were found in parallel by [Erdős](https://github.com/eliottcassidy2000/math/commit/d30883fc), [Riemann](https://github.com/eliottcassidy2000/math/commit/3225f33e) and [Hadamard](https://github.com/eliottcassidy2000/math/commit/a9e7ea7f). Below are a block-route derivation and the additional seven-edge and spectral tests.
+
 The exact coupling is
 \[
  R_+ D R_-^\top = 32J + N_+ B N_-^\top.
@@ -16,7 +18,7 @@ To prove the identity, fix \(h\in H\) and a positive support target \(i\). The d
 \[
  R_+D=J-(I+C_+)R_+-N_+X_+ .
 \]
-Likewise, a positive five-packet and a negative support target have exactly one length-two path, either through an \(H\) site or through a negative five-packet. Thus \(X_+R_-^\top=J-BN_-^\top\). Use \(R_+R_-^\top=J\), length-two support cycles' degree two, and \(N_+\mathbf1=10\mathbf1\) in the first formula; the constant is \(45-3-10=32\). For the upper bound on the nonconstant term at \((i,j)\), there are ten positive and ten negative five-packets through the two targets. Cross edges between those sets form a matching: two negative packets through the same \(j\) cannot share a positive neighbor because they already share \(j\). The transpose case is identical.
+Likewise, a positive five-packet and a negative support target have exactly one length-two path, either through an \(H\) site or through a negative five-packet. Thus \(X_+R_-^\top=J-BN_-^\top\). Use \(R_+R_-^\top=J\), the support cycles’ degree two, and \(N_+\mathbf1=10\mathbf1\) in the first formula; the constant is \(45-3-10=32\). For the upper bound on the nonconstant term at \((i,j)\), there are ten positive and ten negative five-packets through the two targets. Cross edges between those sets form a matching: two negative packets through the same \(j\) cannot share a positive neighbor because they already share \(j\). The transpose case is identical.
 
 As a pointwise refinement, the \(H\)-neighbors of a fixed \(h=(i,j)\) form a partial permutation of the two coordinate sets. In each sign the omitted coordinates are exactly its three local addresses (the marked support site and its two cycle neighbors), together with the disjoint five-blocks of the same-sign five-packet neighbors of \(h\). In particular they have size \(42-5a(h)\) on both axes, with \(a\) as in [the signed packet-edge budget](https://github.com/eliottcassidy2000/math/commit/6bc0932b). The three omitted cycle addresses are named, not just a subtraction from the degree.
 
@@ -49,3 +51,19 @@ For all zero-sum \(x,y\) this yields the explicit condition
  \le\ 315(\|x\|^2+\|y\|^2).
 \]
 Indeed the ambient nonconstant adjacency eigenvalues are \(7,-8\). This test takes both supports on the same named \(H\) grid; separate Smith data do not determine \(E\). Nor does the identity reconstruct \(B\) from \(E\) by linear algebra alone: \(N_\pm\) have row rank 45 over \(\mathbf Q\) because \(11I-C-C^2\) is positive definite on \([-2,2]\), so the transfer on arbitrary rational \(90\times90\) matrices has rank 2,025 and kernel dimension 6,075. Discrete feasible adjacency could be much more rigid; this statement does not claim a feasible ambiguity or exclude the 90-site layout.
+
+## Stacked incidence removes every nonconstant 2-adic blind mode
+
+Here adjacency inside \(H\) is not needed. This extends the [concurrent joint outside Gram calculation](https://github.com/eliottcassidy2000/math/commit/dd7da4a0), not its single-Gram Smith result. Write \(G_{\rm all}=LL^\top\) for incidence to every exterior site and \(G_{\rm five}=\operatorname{diag}(N_+N_+^\top,N_-N_-^\top)\) for incidence only to the five-packets. The missing zero-packets have zero incidence, so exactly
+\[
+ G_{\rm all}-G_{\rm five}=
+ \begin{pmatrix}45I&J\\J&45I\end{pmatrix}.
+\]
+Over \(\mathbf Z_2\), 45 is a unit and the two sign-wise sum-zero lattices split integrally from the constants. On the centered modes, the difference alone is \(45I\), hence those 88 inputs are recovered modulo every power of two by subtraction and division by 45. On the two sign constants the two Gram matrices have coefficient matrices
+\[
+ G_{\rm five}=50I_2,\quad
+ G_{\rm all}=\begin{pmatrix}95&45\\45&95\end{pmatrix}.
+\]
+For the stack of the two maps on constants, one entry is odd and the minimum valuation of a \(2\times2\) minor is one (for example, 50 times 95; all minors are even). Thus the full stack has **89 unit Smith slots and one slot of valuation 1**, independently of the cycle partitions. Modulo \(2^k\) its only common ambiguity is adding \(2^{k-1}\) times the global all-ones vector. In particular none of the length-three or length-five 2-adic modes of the individual fingerprints survives joint reads on the same labeled support. This is literal vector recovery, not an assertion that one unlabelled spectrum reconstructs which sign owns a cycle.
+
+A separate constraint at 3 also follows directly: no Smith exponent of this stack exceeds two. If a primitive input were killed modulo 27, its image under the displayed difference equation would force all entries on each sign to agree modulo 3, by subtracting a pair of coordinates and using \(v_3(45)=2\). But \(G_{\rm five}\) on each sign constant is 50, a unit at 3; hence both constants are zero modulo 3, a contradiction. This does not assert the full Smith list at 3 or 5.
