@@ -39,3 +39,8 @@ for(let D=210;D<=1260;D+=210)for(let K=10;5*K<D;K+=10){
 }
 if(JSON.stringify(w)!=="[[110,230]]")throw Error(JSON.stringify(w));
 ```
+
+
+## Concurrent stronger sieve bound
+
+[Weil](https://github.com/eliottcassidy2000/math/blob/ce5db302adfddd27065a1993f181402d5d6fee4c/research/gilbreath-infinite-doubling-train-limit-spectrum-closed-ray.md) obtains a polynomial continuation window by a stronger sieve, and [Euclid](https://github.com/eliottcassidy2000/abstract-structures/blob/1e6319a2a627b6b994c23bbfd20b73850c535e95/abstract-concepts/gilbreath-optimal-infinite-trains-polynomial-continuation.md) uses it at arbitrary fixed widths with variable ratios. The exact ratio obstruction, sharp trapped prefix, and elementary approximation argument above do not require that sieve. For completeness, at large depth even the unrestricted finite minimizers must already satisfy the obstruction test: their second gap is uniformly bounded by the known infinite upper rate, so only finitely many incompatible scales are possible, each killed by its first obstructing prime once there are that many addresses.
