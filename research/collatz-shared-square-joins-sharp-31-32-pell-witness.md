@@ -28,6 +28,25 @@ y_2 + z_2 = 6(M t+C)-5 = u^2.
 ```
 The certificate below verifies affine legality and parity at every step for every (tge0), positivity, both smaller-source inequalities, and no previous intersections of either rival with the marked main prefix. It also checks that the two rival paths themselves are disjoint. Both terminal predecessors are even, while the main predecessors are odd. Multiplying by ((5+2sqrt6)^{7736037473255424}) preserves the marked root residues, giving arbitrarily large examples at the same (k) (the exponent is a common multiple of the orders at (2^{21}) and at the split prime (14755320499); alternately verify the modular identity by repeated squaring).
 
+
+## The same tapes work at every k >= 7
+
+Put P=14755320499, J=3486784401, and K=92064214136. For the displayed tape pair define B=(8 J v^2+K)/P. The first and second sums on this ray are exactly 4v^2 and 6v^2-5. The congruence v^2=7090758744 mod P makes B integral, and K/P mod J is 2944409909, the required common ternary residue. Modular powering gives
+```
+(1+sqrt(6)) (5+2 sqrt(6))^4920977179
+  = 14723678896 + 930368801 sqrt(6) mod P,
+(5+2 sqrt(6))^(P-1) = 1 mod P.
+```
+Prescribe the exponent modulo P-1 by 4920977179; it is odd.
+
+For any fixed k >= 7 the remaining condition B=2^(3k) mod 2^(3k+3) is
+```
+v^2 = (P*2^(3k-3) - K/8)/J mod 2^(3k).
+```
+The right side is 1 mod 8, so a square root exists with v=3 mod 4. If U=5+2 sqrt(6) and U^(2^a)=A_a+D_a sqrt(6), then v2(D_a)=a+1 and v2(A_a-1)>=a+2. This follows under squaring from D becoming 2AD and A-1 becoming 12D^2. The rational coefficient u and the sqrt(6) coefficient v of (1+sqrt(6))U^e stay odd. Adding 2^a to the exponent therefore changes v by a quantity of valuation exactly a+1. The initial v=1 and one step gives v=7, so by bit lifting the odd exponents modulo 2^(3k-1) biject to the residues v=3 mod 4 modulo 2^(3k). Select the exponent for the required square root.
+
+The two exponent congruences agree on parity and gcd(P-1,2^(3k-1))=2. CRT gives a positive exponent progression; increasing through it makes B arbitrarily large. The ternary residue and B=0 mod 2^(3k) give the same integral inverse tapes and their prescribed parities (each inverse odd numerator is indivisibly odd after division by 3). The affine height and overlap checks from the witness apply beyond the very same fixed lower bound; in fact the code checks all B >= B0 for the inequalities and nonintersections. Thus there are infinitely many examples on every rung k>=7, not just on the original rung k=7.
+
 ## Why 31 cannot work
 
 After (l) inverse steps containing (h) odd inverses at landing (j), the raw rival is ((3^j2^l B+b)/(2^j3^h)). Start inverse search with one even inverse; recursively update (b) to (2b) or (2b-2^j3^h). The legal ternary cylinder is found by solving the one affine congruence over (3^h). For exclusion a cylinder only has to be necessary. The leaf height tests use (Bge2^{21}) and affine slopes: if currently above the cutoff, the smallest possible continuation of up to (L-l) steps is bounded below by using the odd inverse at every remaining step (its iterate is (1+(2/3)^s(z-1)) for (zge1)).
