@@ -6,9 +6,10 @@ Extend the [six-step deletion rail](https://github.com/eliottcassidy2000/math/bl
 |---|---|
 | 1–108 | Exactly 2k+1 |
 | 109–133 | Exactly 2k |
-| 134–225 | Between 2k−1 and 2k |
+| 171 | Exactly 341 = 2k−1 |
+| 134–225, excluding 171 | Between 2k−1 and 2k |
 
-The first saving is not the earlier contact at distance 198. It comes from a **different** shift: the type-1 tile based at x+9 hits lane 5 at x+196. Since 6·108≡196 mod 452, the formerly uncovered final lane-5 site is supplied from 108 rungs earlier as soon as k=109. The same reuse works at every later k through 225. The lane-7 opening at site 6 is still supplied by the actual prefix. Before 109, add one last type-6 tile as in the earlier construction.
+The first saving is not the earlier contact at distance 198. It comes from a **different** shift: the type-1 tile based at x+9 hits lane 5 at x+196. Since 6·108≡196 mod 452, the formerly uncovered final lane-5 site is supplied from 108 rungs earlier as soon as k=109. The same reuse works at every later k through 225. The lane-7 opening at site 6 is still supplied by the actual prefix. At k=171, [the independent trimming check](https://github.com/eliottcassidy2000/math/blob/2168ce846960b7c95ac229adfd6e3b04e0aed8cd/research/gilbreath-3617-six-step-rail-wrap-savings.md) permits dropping type 1 at address 131 as well. Combined with the two-lane floor below, its 341-tile construction is unrestrictedly optimal. Before 109, add one last type-6 tile as in the earlier construction.
 
 ## Lower certificate
 
@@ -56,8 +57,8 @@ function verify(k){
    const cover=new Set(C.flatMap(([i,z])=>S[i].map((d,j)=>j*N+mod(z+d))));
    return R.every(x=>F.every((f,j)=>f.includes(x)||cover.has(j*N+x)));
  };
- const C=k<109?base.concat([[6,mod(R[k-1]-198)]]):base;
- if(new Set(C.map(([i,z])=>i*N+z)).size!==C.length||!fully(C))throw Error('upper '+k);
+ const C=k<109?base.concat([[6,mod(R[k-1]-198)]]):k===171?base.filter(([i,z])=>i!==1||z!==131):base;
+ if((k===171&&C.length!==341)||new Set(C.map(([i,z])=>i*N+z)).size!==C.length||!fully(C))throw Error('upper '+k);
  if(k<109 && fully(base))throw Error('unexpected base repair '+k);
  if(k<=133){
    const A=k<=75?[0,3]:k<109?[0,6]:[0,7];
