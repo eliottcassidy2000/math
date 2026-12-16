@@ -1,11 +1,11 @@
 # Ordinary Latin counts: the exact distance tariff, even without repeated positions
 
-Take the full named six-bit Latin chart, with two bits in each of three bundles. A query is a sum of two chosen literals from distinct bundles, with outside contributions known. The result concerns wrong **reports**, not physical Moore graph edits. We extend [Hadamard's distance-three result](https://github.com/eliottcassidy2000/math/blob/aaefac28e740bbeebb1937a7fdd863a9a0be1da7/research/moore57-latin-ordinary-count-one-error-exact-ten.md) and distinguish the [larger carry-only tariff](https://github.com/eliottcassidy2000/math/blob/3930e3dceff9b2aa57b0d28cd31ce70f02a99c12/research/moore57-latin-carry-one-fault-sharp-eighteen.md).
+Take the full named six-bit Latin chart, with two bits in each of three bundles. A query is a sum of two chosen literals from distinct bundles, with outside contributions known. The result concerns wrong **reports**, not physical Moore graph edits. We extend and correct [Hadamard's first distance-three result](https://github.com/eliottcassidy2000/math/blob/aaefac28e740bbeebb1937a7fdd863a9a0be1da7/research/moore57-latin-ordinary-count-one-error-exact-ten.md) and distinguish the [larger carry-only tariff](https://github.com/eliottcassidy2000/math/blob/3930e3dceff9b2aa57b0d28cd31ce70f02a99c12/research/moore57-latin-carry-one-fault-sharp-eighteen.md).
 
 The exact fixed ordinary-count budget at distance d is
 ```
 d:        1   2   3   every d≥4
-queries:  6   7   10  3d
+queries:  6   7   9   3d
 ```
 with repetitions allowed. With **distinct physical anchor positions** the same formula holds up to d=64, and no higher distance is possible in the specified full-table chart. For correction of e wrong reports and s erasures use d=2e+s+1.
 
@@ -24,7 +24,7 @@ All these banks have 3d reads. Every singleton must have at least d incident rea
 
 ## Small distances
 
-At d=1 a connected component without a frustrated cycle admits signs making its full flip invisible. Every component therefore needs at least as many edges as vertices. Two disjoint allowed triangles, each signed with frustration one, attain six. At d=2, six queries would force a 2-regular multigraph. Every component is a cycle (including a doubled pair), and its minimum frustration is at most one, so it fails. Join the two frustrated triangles by one allowed bridge. Any proper cut with just one edge separates the triangles, adding one unit of frustration; full complement has two. This attains seven. At d=3 use the ten-query proof linked above.
+At d=1 a connected component without a frustrated cycle admits signs making its full flip invisible. Every component therefore needs at least as many edges as vertices. Two disjoint allowed triangles, each signed with frustration one, attain six. At d=2, six queries would force a 2-regular multigraph. Every component is a cycle (including a doubled pair), and its minimum frustration is at most one, so it fails. Join the two frustrated triangles by one allowed bridge. Any proper cut with just one edge separates the triangles, adding one unit of frustration; full complement has two. This attains seven. At d=3 nine is both necessary (singleton degrees) and sufficient. Use one ordinary query on each edge of a permitted six-cycle and add the opposite relative polarity on alternating edges. For a proper flipped set, the number of crossing queries is at least three unless exactly two undoubled boundary edges cross. In that case the set contains a complete doubled pair, with one more changing answer among that pair’s opposite-polarity reads. On the full complement all three doubled pairs contribute one. The earlier ten-read lower bound implicitly discarded the internal contribution of a doubled pair and so did not exclude this chart. The same correction was obtained concurrently in the research thread.
 
 ## No repeated anchor positions up to distance 64
 
@@ -49,10 +49,10 @@ function large(d,c){const m=Math.floor(d/4),p=d%4,b=[];
  return b;
 }
 const tri=[[0,2,0],[2,4,0],[4,0,0],[1,3,0],[3,5,0],[5,1,0]];
-const ten=[[0,2,0],[0,3,0],[0,4,0],[1,3,0],[1,4,0],[1,5,0],[2,5,0],[3,5,0],[0,2,1],[0,4,1]];
+const nine=large(3,C);
 for(let d=1;d<=64;d++){
- const bank=d===1?tri:d===2?[...tri,[0,3,0]]:d===3?ten:d<=32?large(d,C):d<=35?[...large(d-4,C),...large(4,F)]:[...large(32,C),...large(d-32,F)];
- if(bank.length!==[0,6,7,10][d]&&bank.length!==3*d)throw Error("cost");
+ const bank=d===1?tri:d===2?[...tri,[0,3,0]]:d===3?nine:d<=32?large(d,C):d<=35?[...large(d-4,C),...large(4,F)]:[...large(32,C),...large(d-32,F)];
+ if(bank.length!==[0,6,7,9][d]&&bank.length!==3*d)throw Error("cost");
  const used={};for(const [i,j,s] of bank){const k=[Math.min(i,j),Math.max(i,j),s].join(",");used[k]=(used[k]||0)+1;if(used[k]>8)throw Error("duplicate anchor needed");}
  const code=Array.from({length:64},(_,x)=>bank.map(([i,j,s])=>(x>>i&1)+((x>>j&1)^s)));
  let md=bank.length;
