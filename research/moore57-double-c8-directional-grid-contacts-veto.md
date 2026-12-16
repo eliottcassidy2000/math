@@ -17,3 +17,11 @@ The fixed named grid supplies both anchor footprints for each cell. Distinct blo
 w r ≤ C + (2/5) binom(r,2).
 ```
 For w=1, the margin is ((r−3)²+1)/5. For w=2, it is (r−5)(r−6)/5, nonnegative for integer r. The last term costs one potential negative-source witness per pair of cells; no pair can be charged twice because there are no four-cycles. Summing over negative sources forces a total source defect of at least 56·23−(2/5)binom(56,2)=672. No chosen cell is a negative source, and the chosen cells themselves cost at least 56·12=672. The resulting **1,344** exceeds the unconditional equality-layout budget 1320−26e≤1320. Thus the double-C₈ parity-only corner cannot lift to two completions with the same named two-packet grid and named anchor blocks, even allowing both same-sign packet graphs and all other contacts to vary. This rules out this comparison, not the 90-site equality layout itself.
+
+### A general bound on ambiguous cells
+
+Among t chosen grid cells at least 2·max(0,t−45) pairs lie in the same row or column, by occupancy on the two axes. Each such pair already shares its support anchor and is unavailable to the negative-source charge. Thus the same argument gives total defect at least
+```
+35t − (2/5)[binom(t,2) − 2 max(0,t−45)].
+```
+At t=54 the right side is 1324.8, so **at most 53 grid cells can have a≥5** in any 90-site equality layout. The test uses an arbitrary 54-subset if there are more; it does not assume that the displayed quadratic is monotone for every t.
