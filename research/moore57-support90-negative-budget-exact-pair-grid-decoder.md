@@ -1,0 +1,17 @@
+# A negative-input budget makes the pair-grid decoder exact at 49 edges
+
+Conditional on the [90-site mod-five equality layout](https://github.com/eliottcassidy2000/math/blob/31352c05c52490e8bc0c0c033344ddd4ad890c00/research/moore57-mod-five-eigenword-support-at-least-ninety.md), retain the four named classes S,T,H,Z of support, five-packets, pair-grid cells, and zero-packets. The same-sign five-packet edge count per sign is e. At a grid cell v write a(v) for its number of five-packet neighbors of either sign. The [individual pair-grid decoder](https://github.com/eliottcassidy2000/math/blob/29f30d06e023baf74c51ada532f9c0a368f74a3b/research/moore57-support90-individual-pair-packet-recovery-threshold.md) is exact when a(v) ≤ 4: the union of its named five-blocks is known on each sign, and any distinct decomposition would have to exchange at least five blocks.
+
+**Claim.** At e = 49 every grid cell has a(v) ≤ 4. Thus the grid, given both labeled block systems and support cycles, recovers *both* entire incidence matrices to five-packets, with no ambiguous cells. At e = 48, at most one cell has a(v) ≥ 5, and that one cell can be recovered from the other grid cells and known packet degrees modulo 5. At e = 47, at most one has a(v) ≥ 5, with the same recovery. At e = 46, at most two cells reach the exchange threshold.
+
+## Negative-input inequality
+
+Use the [defect ledger](https://github.com/eliottcassidy2000/math/blob/6bc0932b0be7cae180af063df15453d935005da8/research/moore57-mod-five-equality-five-packet-edge-budget.md) and the [negative-source baseline](https://github.com/eliottcassidy2000/abstract-structures/blob/fc7f36aeb5b34aaed383805ba6c02d6abcced111/abstract-concepts/moore57-mod-five-packet-edge-boundary-negative-source-pair-veto.md). Put b=a−1 on T and H, b=a−2 on Z, and b=0 on S. Its defect D=1320−26e is the sum of b(b−1) for all sites, and at a grid cell (Ab)(v)=12−7a(v). The only negative sources have b=−1 or −2. A source with negative weight d costs d(d+1)≥2d. Hence a grid cell of height a≥2 uses at least 7a−12 units of incoming negative weight; the cell itself also spends (a−1)(a−2) units of defect. These sites are disjoint. In particular D≥a²+11a−22. Height five needs D≥58, whereas e=49 gives only 46.
+
+For any selected k distinct grid cells of height ≥5, let t_w count how many selected cells a negative source w sees. Their total required negative input is at least 23k. A source used twice can save at most two units of defect relative to charging 2d each time. More generally its saving is at most 2 binom(t_w,2): for d=1 the saving is 2t_w−2; for d=2 it is 4t_w−6; both inequalities hold for all t_w≥1. Since no two selected cells have more than one common neighbor, sum_w binom(t_w,2) ≤ binom(k,2). Adding the cells' own costs gives D≥58k−2 binom(k,2). Two exceptional cells require D≥114 and three require D≥168. The budgets for e=48,47,46 are 72,98,124 respectively.
+
+## The last cell needs no block search
+
+At each five-packet vertex w the total degree into the grid is 30−5a(w), by the same ledger. Once all grid columns but one have been decoded, a row in either packet-to-grid matrix has just one unresolved entry with value 0 or 1. Divisibility of the total row degree by 5 distinguishes them. This recovers the entire remaining column on both signs without knowing the exact packet degrees.
+
+Thus the full incidence decoder is unconditional within the equality model as soon as e≥47 (the earlier bound already gives e≤49). This is a reconstruction result, not an exclusion of the layout or of Moore-57.
