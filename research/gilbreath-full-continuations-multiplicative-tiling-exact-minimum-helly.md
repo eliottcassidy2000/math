@@ -101,3 +101,39 @@ for (const [p,ell,z,qidx] of [[388793,47,43,27],[855713,89,21,19]]) {
  if(a%ell||b%ell!==qidx)throw Error('sums');
 }
 ```
+
+## Addendum: the disjoint minimum at 3617 is unique on the wheel
+
+Keep the equal filler/scale prefix. Among families of **451 disjoint full tiles** covering the prefix holes, exactly one set of normalized steps works: the coset −6·ker(χ₈) with step −6 deleted. This is uniqueness of residues, not of positive integer lifts. It does not address whether an overlapping 451-tile cover can be different.
+
+Indeed a disjoint family leaves eight nonzero residues uncovered, all inside the prefix. As each tile has one point in each eighth-power coset, the eight leftover residues must form a transversal of the prefix's coset buckets. There are 96 possibilities. An extra power sum in the distinguished field, at exponent **2595**, vanishes on the basic tile {1,…,8}. It therefore vanishes on the leftover transversal if the complement is tiled. Among all 96 possibilities the only one with this power sum zero is −6·{1,…,8}. Adding it completes the tiling of the nonzero wheel.
+
+To classify the completed tilings, take logarithms relative to the generator 3. The exponent mask of the basic tile is
+```
+0, 18, 1, 36, 2085, 19, 2055, 54.
+```
+At dyadic orders its only vanishing levels are 1,2,3, as in the earlier replay. At every order divisible by 113 there is no vanishing: the eight exponents are distinct modulo 113. Write a character of such order as its 113-part times its 2-power part. The 113-part has minimal polynomial 1+X+⋯+X^112 over the 2-power cyclotomic field (the extension degree is 112 by multiplying coprime cyclotomic degrees). The sum has only eight nonzero coefficients on distinct powers, so cannot vanish. Since 3616=32·113, these exhaust all characters. The Fourier transform of any perfect step tiling is therefore supported on characters of order dividing 8. Its indicator is constant by log residue mod 8, and its size forces exactly one coset. The tile −6·{1,…,8} fixes which coset.
+
+For the resulting unique disjoint minimum, the prefix absorbs one complete tile and one mark from each of eight other tiles. Thus the private-group sizes are **443 groups of eight and eight groups of seven**, for this ratio. The small replay uses the already-defined `modpow` and `offs`.
+```js
+{
+ const p=3617,N=p-1,L=new Int32Array(p).fill(-1);
+ for(let j=0,x=1;j<N;j++,x=3*x%p){if(L[x]!==-1)throw Error('generator');L[x]=j;}
+ const E=Array.from({length:8},(_,i)=>L[i+1]);
+ if(String(E)!=='0,18,1,36,2085,19,2055,54'||new Set(E.map(x=>x%113)).size!==8)throw Error('log mask');
+ const B=Array.from({length:8},()=>[]),f=x=>modpow((x+p)%p,2595,p);
+ for(const x of offs)B[L[x+p]%8].push(x);
+ if(Array.from({length:8},(_,i)=>f(i+1)).reduce((a,b)=>a+b,0)%p)throw Error('tile power');
+ const wins=[];let n=0;
+ function walk(i,S,h){
+  if(i===8){n++;if(h%p===0)wins.push(S.slice().sort((a,b)=>a-b));return;}
+  for(const x of B[i])walk(i+1,S.concat(x),h+f(x));
+ }
+ walk(0,[],0);
+ if(n!==96||JSON.stringify(wins)!=='[[-48,-42,-36,-30,-24,-18,-12,-6]]')throw Error([n,wins]);
+ let hist=Array(9).fill(0);const start=L[p-6]%8;
+ for(let j=start;j<N;j+=8)
+  hist[8-offs.filter(x=>E.includes((L[p+x]-j+N)%N)).length]++;
+ if(hist[0]!==1||hist[7]!==8||hist[8]!==443)throw Error(hist);
+}
+```
