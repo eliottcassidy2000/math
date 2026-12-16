@@ -63,7 +63,7 @@ function analyze(b, collisions=true) {
    }
   }
  }
- return {b,hit,best,examples,tail:tail.slice(0,40),numTail:tail.length};
+ return {b,hit,best,examples,tail,numTail:tail.length};
 }
 const low=analyze(32768), high=analyze(65536);
 const expected=[[16,320,0,10],[16,320,1,10],[32,192,0,5],[32,192,1,5],
@@ -93,3 +93,30 @@ where primes on B mean moments in the ordinary centered index i−μ. The even m
 The construction uses the fourth moment as a *positive separating test*, rather than merely testing a modulus. Neither this cutoff nor the coefficient criterion certifies a genuine prime-gap row.
 
 **Archive transfers.** [Residue-tree Vandermonde carries](https://github.com/eliottcassidy2000/math/commit/e89af5ec9fe113a652735599f5f2b884fe56a005) isolate a forced denominator before reading excess precision: here the factorial is divided out before reading each dyadic jet. [The 8–9 square-sum orbit model](https://github.com/eliottcassidy2000/math/commit/5c7c02f80604e60d0145f623c6cc757cc2cddd8a) keeps two endpoint sheets rather than collapsing a reflection: here a mod 2 is exactly the sheet which survives translation. [The signed ternary Golay centroid chart](https://github.com/eliottcassidy2000/math/commit/c275ecc75826257b8c213ef6e4a1d746eff3e265) separates equal and opposite pair signs at fixed support: here the actual lone sign mask is carried jointly until the positive test renders it unnecessary.
+
+## The same quartic prunes ten of fourteen shapes at the next dyadic width
+
+For a reusable bound put δ=(x+z+2)/(2b). By Cauchy–Schwarz in the same three Legendre coordinates, |∂K/∂t|/K(u,u) ≤ sqrt(48/K(u,u)) < 6. Hence each lone integral is bounded by δ+6δ²+12δ³. Use the exact positive A₄=16xz(x²+z²) and A₆=4(6xz⁵+20x³z³+6x⁵z), in doubled centered coordinates. Every candidate must satisfy
+```
+8xz/b ≤ 5/9 + 50/b + 4(δ+6δ²+12δ³)
+         + 284(A₄+2xz)/(48 b³) + 417(8A₆+5A₄+2xz)/(46080 b⁵).
+```
+Unlike the first-moment fence, this prices all five live moments with the same normalized nonnegative test. In the regime x+z=o(b), the upper bound is 5/9+o(1) as long as xz=O(b) (by the first-moment fence), improving the asymptotic support requirement from 8xz to (72/5−o(1))xz.
+
+For P=1,048,576, use the full tail from the replay. The jet has fourteen distinct gap pairs. Apply the inequality by the following exact rational test; only (1,16384), (16,320), (32,192), (64,128) survive. This is not a feasibility assertion for any of the four.
+```js
+const next=analyze(131072);
+function keeps(x0,z0){
+ const x=BigInt(x0),z=BigInt(z0),b=131072n,r=x+z+2n,d=2n*b;
+ const A4=16n*x*z*(x*x+z*z);
+ const A6=4n*(6n*x*z**5n+20n*x**3n*z**3n+6n*x**5n*z);
+ const terms=[[5n,9n],[50n,b],[4n*r,d],[24n*r*r,d*d],[48n*r**3n,d**3n],
+              [284n*(A4+2n*x*z),48n*b**3n],
+              [417n*(8n*A6+5n*A4+2n*x*z),46080n*b**5n]];
+ const M=terms.reduce((s,[,den])=>s*den,b);
+ return terms.reduce((s,[num,den])=>s+num*(M/den),0n)>=8n*x*z*(M/b);
+}
+const pairs=[...new Set(next.tail.map(([x,z])=>x+","+z))];
+if(pairs.length!==14 || pairs.filter(p=>keeps(...p.split(","))).join(";")
+   !=="1,16384;16,320;32,192;64,128") throw Error("next width replay");
+```
