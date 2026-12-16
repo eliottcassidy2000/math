@@ -67,3 +67,27 @@ for(let i=0;i<cid.length;i++){
 }
 console.log(seeds);
 ```
+
+## Prime 13 does strictly lower the growth rate
+
+The first obstruction that stays in the large component has between 36 and 42 candidate vertices. The upper end is a witness, not a sharpness claim. Start at (967,614) and take the sign word `1111111100011111110101111111000111110011` (1 means +2 acceleration, 0 means −2). This path stays in the large component and ends at (452,139); mod 13 every one of the 144 nonzero starting pairs hits zero. The elementary replay below uses the preceding code.
+
+```js
+const S="1111111100011111110101111111000111110011";
+let x=U.indexOf(967)*U.length+U.indexOf(614);
+for(const c of S){
+ x=E[2*x+(+c)];
+ if(cid[x]!==id) throw Error("not recurrent");
+}
+if(U[x/U.length|0]!==452||U[x%U.length]!==139) throw Error("bad end");
+for(let a=1;a<13;a++) for(let b=1;b<13;b++){
+ let x=a,y=b;
+ for(const c of S){
+  [x,y]=[y,(2*y-x+(c==="1"?2:-2)+13)%13];
+  if(y===0)break;
+ }
+ if(y!==0)throw Error("bad local exclusion");
+}
+```
+
+For the strict rate loss, from every state of the large component choose a path to (967,614), follow the forbidden block, and pad to a common length L. Padding is possible since every state has an internal successor. In each row, the transfer matrix counting once per L steps with this block forbidden loses at least one positive contribution from the full length-L transfer matrix. Applied to a positive Perron vector of the original component, this gives strict entrywise inequality with the original Perron growth raised to L. Taking the maximum ratio bounds the new block-count growth strictly below that original rate. All smaller SCCs already had strictly smaller rate, and paths can move between SCCs at most a bounded number of times, so the global rate strictly decreases at 13 as well. This does not estimate how large the decrease is or bound actual prime run lengths.
