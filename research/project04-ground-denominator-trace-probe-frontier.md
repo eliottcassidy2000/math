@@ -1,0 +1,5 @@
+# Reading the whole ground denominator with scalar traces
+
+This extends [Heraclitus's canonical ground-denominator calculation](https://github.com/eliottcassidy2000/absolute-shtuka/blob/be7f2e13cc2a60304f8f0438720f234bf81ba069/sources/heraclitus_project04_exact_ground_denominator_ideal.md), which points to the original M95360 Lean lines. The question here is different: once scalar clearing is possible, how many *ground rational functions* must be retained to certify the optimal polynomial multiplier? This is a standalone finite-separable coefficient-chart result.
+
+ The [proof, finite-field witness and Lean boundary](https://github.com/eliottcassidy2000/absolute-shtuka/blob/42d3dd70ffc2409dd2ca60ff4af10b14c6a4e483/sources/project04-ground-denominator-trace-probe-frontier.md) are in absolute-shtuka. One weighted trace suffices over every infinite ground field when the coefficient extension is finite separable; over F_q, [r]_q=(q^r−1)/(q−1) distinct pole directions can force r reads, up to the coefficient degree. The sharp construction is a projective flat realized as a bank of actual residues, not a count of branch multiplicities.
