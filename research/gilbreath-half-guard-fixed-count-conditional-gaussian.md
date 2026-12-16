@@ -37,3 +37,24 @@ The conditional characteristic function at u is the ratio of Fourier integrals f
 For fixed u the zero-neighborhood tails are dominated by a constant times exp(−c y²): the Hessian count entry is positive, and the mixed term is bounded by Young's inequality; the remaining Taylor terms are absorbed by shrinking the neighborhood. The complement is exponentially small by the uniform spectral gap. Divide by the same integral at u=0 and complete the square. The limit is exp(−(Sigma_11−Sigma_12²/Sigma_22)u²/2), proving the conditioned Gaussian law. The bounded endpoint potential changes neither limit.
 
 For any fixed even finite N this conditioning is exactly uniform among words with N/2 failures. Thus the smaller variance is from removing the fluctuation in the number of failures, not from a correction to the dynamic program.
+
+## The exact constant term in the fixed-count mean
+
+For f=floor(N/2), the mean itself is
+```
+   E[C_N | f] = (8/11)N + 610/1331 + o(1)  for even N;
+                (8/11)N + 148/1331 + o(1)  for odd N.
+```
+Here is the coefficient calculation, not just a fit to the variance. Write p=f/N and use t as the count marker. The count-weighted expected cost has generating function near t=1
+```
+   (1+t)^N [ N m(t/(1+t)) + c(t/(1+t)) + exponentially small ],
+```
+by the same simple eigenvalue and projection, with the bounded terminal adjustment included. The mean rate m(x) is the [stationary rate from the original shuffle note](https://github.com/eliottcassidy2000/math/blob/05c16a3b3307c150bdf8362aad723c8b107de572/research/gilbreath-half-guard-typical-ordered-pattern-cost.md). At x=1/2 the Poisson adjustment gives c(1/2)=36/121: starting state a contributes h(a)=−2/11, the stationary average adjustment is −3/121, and the terminal potential averages 5/11. The same constant also appears in [Neményi's independent-word calculation](https://github.com/eliottcassidy2000/math/blob/0f5003bff09b650d04e193f3cb902424ba38950f/research/gilbreath-half-guard-shuffled-word-cost-law.md).
+
+Divide the coefficient of t^f by binomial(N,f), evaluating near the exact saddle t=p/(1−p). Set u=t/(1+t). For polynomials of degree at most two the coefficient ratios of 1,u,u² are exactly 1,p,f(f−1)/(N(N−1)). Thus the centered linear term has zero coefficient and the centered quadratic term has ratio −p(1−p)/(N−1). Expand m(u) to degree two about p and c(u) to degree zero. In the saddle integral the cubic remainder is O(N^(−3/2)) after normalization, by the centered Gaussian decay of |1+t|^N along the circle; the circle away from the saddle is exponentially small using the same non-aliasing loops as above (also for the differentiated matrix product). Hence
+```
+   E[C_N | f] = N m(p) + c(p) − (p(1−p)/2) m''(p) + o(1).
+```
+Now m(1/2)=8/11, m'(1/2)=84/121 and m''(1/2)=−1712/1331. The curvature correction is +214/1331. Rounding the failure count down for odd N adds the offset −m'(1/2)/2=−42/121. This gives the two constants. Exact fixed-count transfer multiplication gives the centered offsets about 0.458614 at N=512 and 0.111130 at N=513, consistent with the respective limits.
+
+[Hadamard](https://github.com/eliottcassidy2000/math/blob/983434922d59aeeec0fd03df551d13bb742f1ac3/research/gilbreath-half-guard-typical-ordered-pattern-cost.md#conditioning-on-exact-counts-the-shuffle-also-has-a-clt-with-smaller-variance) and [Ramanujan](https://github.com/eliottcassidy2000/math/blob/eeadc91a89a937a84f08e461b5e7ebc10e005351/research/ramanujan_gilbreath_half_guard_fixed_count_gaussian_variance.md) independently obtained the same conditioned variance.
