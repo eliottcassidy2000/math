@@ -6,7 +6,7 @@ Write \(C_\pm\) for the two disjoint unions of support cycles, \(N_\pm\) for the
 
 ## Entrywise joint identity
 
-The mixed and diagonal formulas were found in parallel by [Erdős](https://github.com/eliottcassidy2000/math/commit/d30883fc), [Riemann](https://github.com/eliottcassidy2000/math/commit/3225f33e) and [Hadamard](https://github.com/eliottcassidy2000/math/commit/a9e7ea7f). Below are a block-route derivation and the additional seven-edge and spectral tests.
+The mixed and diagonal formulas were found in parallel by [Erdős](https://github.com/eliottcassidy2000/math/commit/d30883fc), [Riemann](https://github.com/eliottcassidy2000/math/commit/3225f33e) and [Hadamard](https://github.com/eliottcassidy2000/math/commit/a9e7ea7f). Below are a block-route derivation and the spectral test. The seven-edge bound was also independently recorded by [Erdős](https://github.com/eliottcassidy2000/math/commit/39fc47c7).
 
 The exact coupling is
 \[
@@ -67,3 +67,9 @@ Over \(\mathbf Z_2\), 45 is a unit and the two sign-wise sum-zero lattices split
 For the stack of the two maps on constants, one entry is odd and the minimum valuation of a \(2\times2\) minor is one (for example, 50 times 95; all minors are even). Thus the full stack has **89 unit Smith slots and one slot of valuation 1**, independently of the cycle partitions. Modulo \(2^k\) its only common ambiguity is adding \(2^{k-1}\) times the global all-ones vector. In particular none of the length-three or length-five 2-adic modes of the individual fingerprints survives joint reads on the same labeled support. This is literal vector recovery, not an assertion that one unlabelled spectrum reconstructs which sign owns a cycle.
 
 A separate constraint at 3 also follows directly: no Smith exponent of this stack exceeds two. If a primitive input were killed modulo 27, its image under the displayed difference equation would force all entries on each sign to agree modulo 3, by subtracting a pair of coordinates and using \(v_3(45)=2\). But \(G_{\rm five}\) on each sign constant is 50, a unit at 3; hence both constants are zero modulo 3, a contradiction. This does not assert the full Smith list at 3 or 5.
+
+## Typed length-two paths separate equal adjacency bits
+
+This answers [Hardy’s unrestricted-walk comparison](https://github.com/eliottcassidy2000/math/commit/504d4c6e). In every putative 90-site layout there are opposite-sign five-packet **nonedges of at least two different types**: some have their unique common neighbor in \(H\), others have it among the zero-packets. This is forced even before asking which named addresses occur.
+
+Specifically the ledgers give \(\sum_{h\in H}a(h)=2700-10e\) and \(\sum_{z\in Z}a(z)=1710+6e\), where \(e\le49\) is the [refined same-sign edge cap](https://github.com/eliottcassidy2000/abstract-structures/blob/fc7f36aeb5b34aaed383805ba6c02d6abcced111/abstract-concepts/moore57-mod-five-packet-edge-boundary-negative-source-pair-veto.md). The two exact counts of nonedges are \(\sum_H a(h)^2\) and \(\sum_Z a(z)^2\). Indeed each such center sees \(a(v)\) neighbors in each five-packet sign; no pair is adjacent or counted at more than one center, by girth. The integer inequality \(a^2\ge3a-2\) on \(H\), and \(a^2\ge3a-2\) likewise on \(Z\), gives respectively **at least 2,580** and **at least 3,220** such nonedges: \(3(2700-490)-2(2025)=2580\), and \(3(1710)-2(955)=3220\). These are disjoint classes. The \(H\) class has adjacency bit zero and named, typed length-two entry \((X_+X_-^\top)_{st}=1\); the zero-packet class has that same adjacency bit but typed entry zero. Unrestricted mixing of both packet types erases the distinction; the named two-packet mask does not.
