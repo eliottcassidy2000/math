@@ -7,7 +7,7 @@ The first failures among words passing primes 3,5,7,11 have **35 vertices**. Exa
 w = 11221212121212212212112211212121121
 r = 12112121211221121221221212121212211   (the reverse)
 ```
-All four pass the lower wheels and fail p=13. At length at most 35 no separate additional prime kills a word passing 3,5,7,11: for 17 this is checked at lengths 33–35, and for p≥19 the elementary blocking bound below already rules out such failures. (An arbitrary extension of a killed word also fails, but the result above is about the *first* failure.)
+All four pass the lower wheels and fail p=13. At length at most 35 no prime larger than 13 kills a word passing 3,5,7,11: for 17 this is checked at lengths 33–35, and for p≥19 the elementary blocking bound below already rules out such failures. (An arbitrary extension of a killed word also fails, but the result above is about the *first* failure.)
 
 ## Finite search and why the prefix bound is exhaustive
 
@@ -120,3 +120,44 @@ for(const [w,b,G,e,H] of [[W,1,8,8,14],[W,2,16,6,106],[R,1,8,8,158],[R,2,16,5,28
 }
 ```
 The last routine enumerates all possible single-repair locations and all positive increments whose resulting gap span fits below its current best bound. Checking through any verified witness cap exhausts every smaller cap.
+
+## Full cap frontier, and where the reversal penalty enters
+
+Here is the minimum cap for repair budgets 1 through 8 (a budget allows *at most* that many repaired differences):
+```
+orientation  residue     1    2   3   4   5   6   7   8
+w               1       14   14  14  11  11  11  11   8
+w               2      106   28  22  17  17  16  16  16
+reverse w       1      158   22  14  11  11  11  10   8
+reverse w       2       28   28  25  19  16  16  16  16
+```
+There are no new drops after eight: those are already the unrestricted optima. The reversal can hurt at one repair and help at two repairs; for residue 1 the two orientations converge again at four repairs. In the one-repair column the caps through prime 11 alone are (14,91,98,28). Prime 13 lifts them to (14,106,158,28); no larger prime changes the one-repair optimum. Thus the 60-unit increase from 98 to 158 for the reversed word occurs at the first new wheel itself, not somewhere among the later wheels.
+
+The following code is meant as an addition to the replay definitions above. The search delays no decision: whenever a prefix fills some prime's residue clock, no continuation can repair that prefix. Substituting a cap and budget into this test lists precisely the allowed gap tapes, so each reported cap is checked directly and its predecessor is excluded.
+```js
+function repairBudget(word,base,G,limit,only){
+ const w=Array.from(word,Number),N=w.length,p=Array.from({length:N},(_,i)=>i+1).filter(v=>v>3&&Array.from({length:Math.floor(Math.sqrt(v))-1},(_,i)=>i+2).every(d=>v%d));
+ const P=p.length,m=p.map(v=>new Int32Array(N+1)),full=p.map(v=>(1<<v)-1),gap=new Int32Array(N-1),pos=new Int32Array(N);
+ const gain=Array.from({length:N-2},(_,i)=>mod(2*base-w[i]-w[i+1]-w[i+2],3)===0?1:-1);
+ let best=Infinity,ex=null,steps=0,count=0;
+ function step(i,g,x,c){
+  if(c>limit || (only&&ex))return;
+  steps++;gap[i-1]=g;pos[i]=x;
+  for(let j=0;j<P;j++){const u=m[j][i-1]|(1<<mod(x,p[j]));if(u===full[j])return;m[j][i]=u;}
+  if(i===N-1){
+   if(c<best){best=c; if(!only) count=0;} if(c!==best)return;count++;ex={gaps:Array.from(gap),phase:p.map((v,j)=>[v,Array.from({length:v},(_,i)=>i).find(z=>!(m[j][N-1]>>mod(-z,v)&1))])};return;
+  }
+  for(let d=base;d<G;d+=3){const h=g+gain[i-1]*d;if(h>0&&h<=G)step(i+1,h,x+2*h,c+(d!==base));}
+ }
+ for(let j=0;j<P;j++)m[j][0]=1;
+ for(let g=1;g<=G;g++)if(mod(2*g-w[1]+w[0],3)===0)step(1,g,2*g,0);
+ return {base,G,best:Number.isFinite(best)?best:null,ex,steps,count};
+}
+
+const frontier = [["11221212121212212212112211212121121",1,[14,14,14,11,11,11,11,8]],["11221212121212212212112211212121121",2,[106,28,22,17,17,16,16,16]],["12112121211221121221221212121212211",1,[158,22,14,11,11,11,10,8]],["12112121211221121221221212121212211",2,[28,28,25,19,16,16,16,16]]];
+for(const [w,b,row] of frontier) for(let d=1;d<=8;d++){
+ const G=row[d-1];
+ assert.notEqual(repairBudget(w,b,G,d,true).best,null);
+ assert.equal(repairBudget(w,b,G-1,d,true).best,null);
+}
+```
