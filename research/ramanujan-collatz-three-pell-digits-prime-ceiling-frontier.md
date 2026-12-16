@@ -90,3 +90,7 @@ for(const Q of [3281303n,9843907n,32813021n,134533381n,225859n,752861n,2032721n]
  assert(pw(d,Q*Q)[1]%Q===0n&&pw(d,Q*Q)[1]!==0n,"regular signed return");
 }
 ```
+
+## Exact payload of the two-read bank
+
+The two raw addresses can be compressed without increasing the ceiling. The 157502497 reader needs exactly **3,281,302 symbols** (22 fixed bits), and the 3162011 reader exactly **37,643 symbols** (16 fixed bits). The first is precisely the branch and the two early target phases: its signed period is 8·523·3137, and e mod 8 is fixed by branch, with no other factor left. The second is precisely the third phase: its period is 3·7·37643 and e mod 3 and 7 are fixed on the marked cell, the same on both branches. The proof of the upper bounds gives explicit rank encodings by these reconstructed tuples. There is no need to send the original 28-bit and 22-bit residues. Conversely all combinations of the two encoded payloads occur on the actual rays by CRT. Therefore if one encoder identifies two of its symbols, hold the other payload fixed and the two genuine seeds collide. This applies also if the second encoder sees the first encoded reply; it cannot invent information about the independent coordinates the first reply discarded. Thus the fixed total **38 bits** is sharp for this named two-prime bank. A joint encoder with access to both addresses could instead use 37 bits; that changes the model.
