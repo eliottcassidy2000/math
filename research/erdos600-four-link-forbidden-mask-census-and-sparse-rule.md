@@ -29,6 +29,8 @@ Form a graph on the active link labels with one edge for each present weight-two
 
 Use the [Ghouila-Houri criterion](https://www.numdam.org/item/10.24033/asens.1132.pdf#page=21). For a subset of rows not containing total, sign them by the two colors of the graph; a column has at most two ones and any such pair has opposite signs, so the signed sum is 0 or ±1. For a subset containing total, sign total positively and every selected link negatively. The signed sum is 1 minus an integer between zero and two. Hence the augmented matrix is TU. Conversely the vertex-edge incidence submatrix of any simple odd cycle is a bad determinant-two minor, as its determinant consists of two terms of the same sign. This explains the triple {3,5,6} as the first sparse obstruction and identifies long odd cycles as exactly the sparse obstruction at higher link counts. It also supplies a simple compression check without enumerating all mask sets. The total can become an independent obstruction only with higher multiplicity of coverage.
 
+In the sparse class, the sharp maximum number of distinct masks is `1+n+floor(n²/4)`. The first two parts count the empty and singleton masks; the last is the maximum number of edges in a bipartite graph, attained only by the balanced complete bipartite graph (and the unique trivial edge set when n≤1). In particular only three of the 27 extremal four-link menus are sparse, one for each unordered 2+2 partition of the links. The other 24 reach nine with larger masks but not through this sparse mechanism.
+
 ## Exact replay (Node)
 
 ```js
