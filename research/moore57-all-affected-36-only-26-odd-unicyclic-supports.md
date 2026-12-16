@@ -1,5 +1,7 @@
 # The all-affected 36-link boundary narrows to 26 odd unicyclic supports
 
+**Status update:** the stronger [support-spectrum obstruction](https://github.com/eliottcassidy2000/math/blob/df51beaaf69638d0a542bbaa258350e6674f3f05/research/ramanujan_moore57_balanced_mixing_floor_thirty_nine.md) excludes the 36-link case entirely. The 26 below survive this census alone, not that later obstruction. The parity-refined comparison rank and named common-neighbor core remain reusable at higher budgets.
+
 **Conditional on a degree-57 Moore graph, balanced marks and exactly 36 mixed links affecting all 57 branches.** After the [exceptional-component census](https://github.com/eliottcassidy2000/math/blob/4825a94ed6d05c01d3bd3c9122c01c5bfb309fa2/research/moore57-36-seam-all-affected-rank-census.md), only one exceptional component remains possible: an odd unicyclic graph on 15 vertices. A named common-neighbor core test, then a parity refinement of the comparison rank, leaves **26** unlabeled support graphs: **24 with a triangle and two with a pentagon**. Neither type is asserted realizable.
 
 ## Remove the smaller cyclic components
