@@ -19,3 +19,23 @@ Use block indices starting at 1, and write (a_n) for the minimum of (g_n/2^n) ov
 Let (A=\sup_n a_n). Retain only prefixes satisfying (g_j≤2^j A) at every already present block. There are finitely many choices of C,K at depth two, finitely many children at each fixed depth, and at least one vertex at every depth (a minimizing n-block tape and its truncations pass). An infinite branch exists: choose, at each stage, a child whose descendants have unbounded depth. Along it the normalized gaps are at most A, and at least (a_n) at depth n. They converge to A. Every infinite tape has rad(K)|C and costs at least A, so this branch is globally optimal.
 
 Finally the Riemann continuation bound is uniform among minimizing prefixes, since (210≤g_2≤4A) and (5K<g_2). Choose any explicit upper bound on A from the initial compatible pair and the short-interval construction; it gives an effective uniform bound on K. Extending a minimizing prefix by full blocks therefore gives (0≤A-a_n≤2^{-n+o(n)}), with an effective error bound from the series of normalized short-interval costs. In particular A is computable to arbitrary precision by finite searches, despite failure of prefix-greedy choice. No claim of consecutive-prime realization or a prime-wall bound.
+
+
+## First finite counterexample to unqualified extendibility
+
+At C=110, K=230 the tape (340,110)^4 followed by 1260^8 is admissible. Its missing residues at 2,3,5,7,11,13,17 can be taken as 1,2,1,5,1,7,1, respectively. The first hit is 920 above the threshold 340 at depth eight. The next block cannot exist at this ratio: 23 divides K but not C, and any full third block of eight gaps would increase seventeen addresses to twenty-five.
+
+The cap 1,260 is sharp for a two-block jointly admissible prefix whose ratio cannot extend. For a certificate use the finite reduction 210|D, 10|K, 5K<D<8K and 3∤K, search through D=1260, and test the first two blocks as follows. The unique surviving pair with `rad(K)∤C` is (110,230).
+
+```js
+const P=[2,3,5,7,11,13,17], w=[];
+const prime=p=>{for(let i=2;i*i<=p;i++)if(p%i===0)return false;return p>=2;};
+for(let D=210;D<=1260;D+=210)for(let K=10;5*K<D;K+=10){
+ if(D>=8*K||K%3===0)continue;
+ const C=D-5*K;
+ if(!Array.from({length:K-1},(_,i)=>i+2).some(p=>prime(p)&&K%p===0&&C%p!==0))continue;
+ let s=[0];for(const g of [...Array(4).fill([C+K,C]).flat(),...Array(8).fill(D)])s.push(s.at(-1)+g);
+ if(P.every(p=>new Set(s.map(v=>v%p)).size<p))w.push([C,K]);
+}
+if(JSON.stringify(w)!=="[[110,230]]")throw Error(JSON.stringify(w));
+```
