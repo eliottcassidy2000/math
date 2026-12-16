@@ -53,3 +53,9 @@ for (const [p,q,c,A,B,pairs,plus,minus] of cases){
 const s=n=>Array.from({length:n-1},(_,i)=>i+1).reduce((a,d)=>a+(n%d===0?d:0),0);
 for(const [a,b,y] of [[3,5,1],[6,25,6],[96,625,156]])if(s(a)!==y||s(b)!==y)throw Error("witness");
 ```
+
+## A prime-2/odd-prime guard that cuts the cap to one
+
+Let the towers be 2^a u and q^b v with u,v odd, q odd prime and q not dividing v. If u and v are both nonsquares, there is **at most one meeting**, and it must use a=0. For a≥1, σ(2^a u)=(2^(a+1)−1)σ(u) is even, so its aliquot value is even. On the other tower q^b v remains odd and nonsquare for every b, so σ(q^b v) is even and its aliquot value is odd. The excluded sources cannot meet. At a=0, strict monotonicity along the q-tower permits at most one b. The cap is attainable, for instance u=3, q=5, v=7, where the two cores both map to 1.
+
+More generally, for a≥1 the aliquot value on the 2-tower is odd iff u is square. On the odd tower the aliquot value is even iff v is square and b is even. Thus a nonsquare u and square v force even b for every a≥1 meeting (the sharp three-meeting example has b=2 and 4 there). Square u and square v force odd b. This guard comes from σ parity and fixes a full exponent digit before a valuation or an integer comparison is needed. It is not a parity-only certificate for the remaining meetings.
