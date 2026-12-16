@@ -43,3 +43,11 @@ for D in (1,2*P+1):
             if s>>(i+3)&1: H|=t
         assert g==D*prod(q for i,q in enumerate(p) if not (H>>i&1))
 ```
+
+## Extension to every degree r≥3
+
+At each center supply all jet orders 1 through r−2, and let the order-(r−1) jet be the named optional move. In coordinates of Newton grades 1,…,r a jet of order k at a has grade-j coefficient binom(a,j−k) for j≥k and zero otherwise. For b∈J, translating by −b presents the first r−1 standard coordinate columns at b; eliminating them leaves exact cyclic order
+```
+gcd( {binom(a−b,k): a in A, 2≤k≤r−1}, {j−b: j in J} ).
+```
+Choose all assigned primes larger than r. At an assigned prime, when every chosen center has residue 0 every translated first center is 0 or 1 modulo p, so all the additional binomial terms vanish. The degree-two term still caps the valuation at one, or rules it out when b has residue 1. The same three extra centers exclude unassigned primes by degree two alone. For spacing take D≡1 mod r!P. For each prime dividing D the factorial denominators through order r−1 are units, so every new binomial has at least v_p(D) while degree two still supplies a term of exactly that valuation. Thus the exact hypergraph realization and the factor D hold in every degree when **all the lower jet orders are supplied**. It makes no claim about using only first jets in higher degree.
