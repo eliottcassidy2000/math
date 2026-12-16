@@ -11,3 +11,7 @@ This state does not settle the initial unequal-shore question: a strategy might 
 For e=0 and m>n≥3 the value is m when m=n+1, and m−1 when m≥n+2. In the first case, after m−2 zero answers at least three vertices remain, since each question deletes at most two, and one more binary query cannot decide among them; the general upper bound m therefore wins.
 
 For m≥n+2, choose n disjoint permitted edges matching the smaller shore into the larger (a deleted matching cannot obstruct this; Hall's condition holds since any two left vertices together reach the entire larger shore). Query their membership in succession. At the first yes, two candidates remain, and a query distinguishing them costs one more, so at most n+1≤m−1. After n zeros only m−n larger-shore vertices remain, each testable individually using an incident edge to an eliminated smaller-shore vertex. Exactly m−n−1 more questions suffice. The all-zero lower bound on the larger shore gives m−1. This distinguishes the one-vertex imbalance from larger imbalances in the no-error regime, without relying on the failed potential above.
+
+## Full lie-budget resolution
+
+The [matching-sweep proof](https://github.com/eliottcassidy2000/math/blob/e74e21d007a8124bb181d4e9bbbe4ba9c535f3b4/research/moore57-unequal-shore-adaptive-carry-exact-all-errors.md) settles the outstanding case for every e: the value is m(e+1)−1 except at e=0, m=n+1. It avoids the arbitrary-state tie by spending one extra smaller-shore strike on the planned all-zero branch before switching to the symmetric potential.
