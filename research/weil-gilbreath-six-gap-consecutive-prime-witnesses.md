@@ -29,3 +29,34 @@ for(const [a,s,M] of [[3,281795713,859],[6,188748799,3169]]){
  if(m!==M)throw Error([a,m]);
 }
 ```
+
+## Finite census at these two shifts
+
+A separate segmented sieve over all starts above 5 through 500,000,000 finds exactly one match per shift: the two rows in the table, in particular the first for each of those fixed shifts. Neither match extends with the next prescribed half-gap a. This statement fixes a in {3,6}; it is not a census of all possible translations. Both tuples force start 1 modulo 3, as is verified directly by reducing the seven offsets modulo 3. The segments include right padding so no boundary can hide an intervening prime.
+
+```js
+function scan(limit){
+ const W=2000000,out={3:{first:[],count:[]},6:{first:[],count:[]}};
+ const E={3:[0,3,8,18,29,32,53],6:[0,6,14,27,41,47,71]};
+ let P=[];for(let p=3;p*p<=limit+1000;p+=2)if(!P.some(q=>q*q<=p&&p%q===0))P.push(p);
+ for(let l=7;l<=limit;l+=W){
+  const N=(W>>1)+300,S=new Uint8Array(N);
+  for(let p of P){let s=Math.max(p*p,l+(p-l%p)%p);if(s%2===0)s+=p;for(let j=(s-l)/2;j<N;j+=p)S[j]=1;}
+  for(let z=((1-l%3+3)*2%3);z<W/2&&l+2*z<=limit;z+=3)if(!S[z]){
+   for(let a of [3,6]){let e=E[a];if(e.some(d=>S[z+d]))continue;
+    let j=1,k=1;
+    for(;j<=e[6];j++)if(!S[z+j]){if(j!==e[k])break;k++;}
+    if(j<=e[6])continue;
+    let r=6;
+    for(let v=e[6]+1;v<=e[6]+6*a;v++)if(!S[z+v]){if(v!==e[6]+(r-5)*a)break;r++;}
+    let h=out[a];for(let m=6;m<=r;m++){h.first[m]??=l+2*z;h.count[m]=(h.count[m]??0)+1;}
+   }
+  }
+ }
+ return out;
+}
+const t=scan(500000000);
+if(t[3].first[6]!==281795713||t[6].first[6]!==188748799||
+   t[3].count[6]!==1||t[6].count[6]!==1||t[3].count[7]||t[6].count[7])
+ throw Error(JSON.stringify(t));
+```
