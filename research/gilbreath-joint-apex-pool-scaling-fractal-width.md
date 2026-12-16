@@ -55,3 +55,15 @@ for(const k of [3,4]){
  if(JSON.stringify(out)!==JSON.stringify(expected))throw Error({k,out});
 }
 ```
+
+## Uniform control when the strip width grows
+
+The error term can be made polynomial in k rather than exponential. Pick a power of two q with k≤q<2k. By Lucas, for a fixed n each aligned q-block of G_n is either identically zero or a copy of the same length-q low-digit word; the high digits only decide whether that block is active. A sliding k-window meets at most two q-blocks. Its nonzero vector is determined by the starting offset modulo q and the two activity flags, not by the absolute row index. There are at most 3q<6k nonzero labels on that entire row. After canceling equal pairs the correction to V/2 is therefore O(k), not O(2^k). This follows from two Boolean flags at the block seam, even when the individual differences are not independent across actual folds.
+
+The support sum has uniform error O(k²) for 1≤k≤2^r. To see this, let E_k(r)=C_k(r)−c_k3^r. Each width recurrence expresses E_k(r) using widths at most ceil((k+1)/2) at r−1, with coefficients summing to four. After at most ceil(log₂ k) steps the width is at most two (the map k↦ceil((k+1)/2) decreases all k≥3), where E₁=0 and E₂=1/2 exactly. Hence the stated bound. Replacing the n=0 term by n=2^r costs exactly k in this range.
+
+For N=2^r and α=log₂(4/3) the optimal query count is therefore
+```
+(c_k/2) N^log₂(3) + O(kN),     1≤k≤N,    c_k=Θ(k^α).
+```
+Here the implied constant is absolute, and the relative error is O((k/N)^(1−α)). In particular **the leading fractal reuse law holds uniformly for any k=o(N)**, including widths that grow as a power of depth. At k=N the argument gives a quadratic scale but not an asymptotic constant. This remains an independent-register model and a residue target.
