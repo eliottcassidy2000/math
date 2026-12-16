@@ -1,6 +1,6 @@
 # The widened absolute-code length/aperture frontier
 
-This answers the one-spare-read question from the [sharp 37h-cell aperture](https://github.com/eliottcassidy2000/math/blob/132c70528987cf5e41a36c9bd8f28bb0f4f835be/research/heraclitus_collatz_widened_sharp_distance_eight_aperture_20261216.md). On the same widened centered 30-wrap board, at distance 8h the limiting square-root aperture **cannot shrink with fewer than 3h additional cells**. A bank of exactly **40h** cells attains the first improvement: its limiting radius is **sqrt(3024/121) sqrt(N)**, rather than sqrt(336/11) sqrt(N), where N is the least order. In particular one spare read never shrinks the limiting aperture. The holds for either rail, and refers to the absolute ten-bit parity-incidence report, not recovery from a single hidden table.
+This answers the one-spare-read question from the [sharp 37h-cell aperture](https://github.com/eliottcassidy2000/math/blob/132c70528987cf5e41a36c9bd8f28bb0f4f835be/research/heraclitus_collatz_widened_sharp_distance_eight_aperture_20261216.md). On the same widened centered 30-wrap board, at distance 8h the limiting square-root aperture **cannot shrink with fewer than 3h additional cells**. A bank of exactly **40h** cells attains the first improvement: its limiting radius is **sqrt(3024/121) sqrt(N)**, rather than sqrt(336/11) sqrt(N), where N is the least order. In particular one spare read never shrinks the limiting aperture. This holds for either rail, and refers to the absolute ten-bit parity-incidence report, not recovery from a single hidden table.
 
 ## Complete divisible-distance frontier
 
@@ -69,4 +69,4 @@ for(let i=0;i<C.length;i++){
 }
 ```
 
-The particularly short last-but-one certificate uses the eight weighted differences 4,8,32,36,128,520,512,1, with weights 1,1,1,1,2,1,1,2 and charge at most two per nonlate mask. It is a stronger obstruction than charging the lost mask 386 alone: every bank avoiding the late phase must pay five reports per unit of distance.
+The particularly short last-but-one certificate uses the ten equally weighted differences 2,4,8,32,64,128,383,256,144,1. Each nonlate mask meets at most two. It is a stronger obstruction than charging the lost mask 386 alone: every bank avoiding the late phase must pay five reports per unit of distance.
