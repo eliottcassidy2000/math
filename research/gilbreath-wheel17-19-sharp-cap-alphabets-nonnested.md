@@ -57,3 +57,11 @@ function test(P,K,max,cuts,expected){
 test([3,5,7,11,13,17],13,4,[74387,19051,75749,2318,23999,127627,1964],[['9,11,12,13',22482]]);
 test([3,5,7,11,13,17,19],17,5,[2394884,2376476,304336,1933124,133234,1862543,549799,1117628,1437556,908023,669148,1398289,495076,2109997,1417657],[['9,12,13,15,17',335673],['9,12,15,16,17',324155]]);
 ```
+
+## First missing prime of each marked receipt
+
+Deterministically choose the first minimizing step in the displayed order of the replay. The three one-turn words above already fail the all-prime endpoint test at their **57th, 44th, and 30th** gaps after the initial 4, respectively. The blocking primes are 19, 23, and 23. Thus the caps and the alphabet counts are sharp for their wheels, but the witness words themselves are not nearly admissible over all primes for a full turn.
+
+The test has a closed form if one repeats a periodic word. Let its physical total be G, q a prime not dividing G, and E the offsets of the endpoints of one period modulo q, taking the period half-open (include the initial endpoint and not the terminal endpoint). After B half-open copies the union is E+{0,G,…,(B−1)G}. Multiply by G^(-1); the first B for which every residue occurs is exactly the largest cyclic gap between consecutive points in G^(-1)E, with gap q for a singleton. Add the final endpoint and the initial collar endpoint separately if they are part of the query; these can only bring exhaustion forward. For q|G repetition alone adds no residues. This is the exact future-prime deadline from the geometry of the endpoint set, not just a bound by q copies.
+
+To reproduce the first-prefix census, in test(), immediately before the marked-path loop set Q to the primes at most 59, initialize their residue masks at offsets 0 and 4, then append offset 10 (the named first 6) and the successive offsets 10+2(j−3) along the deterministic path after each chosen step. The first full residue mask is the first failure. At gap i after the 4 there are i+2 marks, so a prime above i+2 cannot be the first witness. In particular testing through 59 suffices for all three numbers cited; use 59 inclusive.
