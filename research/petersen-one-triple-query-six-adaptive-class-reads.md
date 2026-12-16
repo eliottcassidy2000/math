@@ -16,6 +16,12 @@ Sum the distances over five paired spoke endpoints; each is at least 3. Each bas
 
 Put the same-shore triple in A. All chosen queries are now monochromatic. If x and y are the minimum weights in A and B, x+y≥3. The total 15 weights force x+y=3 and constant weight within each shore. A has odd total weight, B even, so x is odd. The possibility x=3 would need six A edges in addition to the triple; there are only five. Thus x=1 and y=2. This forces all five B edges and exactly one A edge, whose endpoints complement the triple. Conversely that bank works; eight queries are always available from the base game.
 
+## General odd-cycle criterion and count
+
+For two disjoint cycles of common odd length n=2k+1≥5 joined by any matching of their vertices, the base fixed cost is (3n+1)/2. One added three-support lowers this by one **if and only if** it lies in one class and the three cyclic gaps between its vertices in that class's rim are all odd. The same pair-distance sum forces every paired distance to be 3 at the lower cost; the crossed-pair argument excludes mixed triples. As above, parity forces the triple's class to have weight 1 everywhere, since covering that class at weight 3 by a triple and (3n−3)/2 of its rim edges would require more than n edges. The other rim must be fully read. The vertices not in the triple must therefore be perfectly matched along the first rim; its three remaining paths have even vertex counts exactly when the three original gaps are odd.
+
+Of the binom(n,3) triples on one rim, precisely n/3 · binom(k+1,2) hit this target: choose a first marked vertex and write the gaps as 1+2a, 1+2b, 1+2c, with a+b+c=k−1, then divide by the three choices of the first mark. This is five triples on the pentagon, fourteen on the heptagon, and asymptotically one quarter of all rim triples. The calculation does not assume a uniform distribution of physically attainable third-strip supports.
+
 ## Adaptive certificate
 
 This checks all 120 three-vertex supports separately, with no symmetry assumption. The x,y masks track feasible hidden vertices at exactly zero and exactly one discrepancies. The first two or three tested depths bracket the claimed minimum, since padding a budget does not turn a winning decision tree into a loss. Tested counts: 20 same-shore supports give 6; all 100 mixed supports give 7.
