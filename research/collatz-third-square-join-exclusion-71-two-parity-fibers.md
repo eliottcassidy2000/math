@@ -41,7 +41,12 @@ function link(t){
   out.push([e0.toString(),L.toString(),"open",bins.slice(0,12)]);
  }return out;
 }
+const got=[];
 for(const row of fs.readFileSync(process.argv[2],"utf8").trim().split("\n").filter(x=>x.startsWith("OPEN "))){
- const t=row.slice(5).split(" ");for(const j of [0,1,2,5])t[j]=Number(t[j]);console.log(JSON.stringify([t,link(t)]));
+ const t=row.slice(5).split(" ");for(const j of [0,1,2,5])t[j]=Number(t[j]);if(t[1]!==71)continue;
+ const v=link(t);assert(t[0]===4&&v.length===8&&v.every(x=>x[2]==="one"));
+ got.push([t[2],t[3],v.slice(0,4).map(x=>x[3]),v.slice(4).map(x=>x[3])]);
 }
+assert(JSON.stringify(got)==='[[47,"-150452455534447885236999",[97,97,97,97],[7,7,7,7]],[46,"-249888576301559250877512",[5,5,5,5],[7,7,7,7]]]');
+console.log(got);
 ```
