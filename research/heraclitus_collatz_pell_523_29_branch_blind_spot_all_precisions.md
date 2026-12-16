@@ -1,0 +1,67 @@
+# The 523 clock and normalized 29-fold have exactly one branch blind spot
+
+Use the two named actual length-32 square joins and Euler's [delayed 523 return](https://github.com/eliottcassidy2000/math/blob/08f87934132b2706f4dcc1752f4da58227eab06a/research/collatz-pell-523-early-return-locks-29-square-fold.md). Restrict to the [critical B≡33 mod 41 phase](https://github.com/eliottcassidy2000/math/blob/37aa7112881040c3f69799b486976d8fb48bc7fb/research/collatz-pell-delayed-seven-digit-and-quadratic-29-fold.md). Write (u_e,v_e) for the coefficients of `(1+√6)(5+2√6)^e`. Define the *normalized* square read S=r², where r=v_e/29 on the even branch and r=u_e/29 on the odd branch. This is not a claim about reading the unnormalized seed at 29.
+
+**Result.** The 523 board by itself cannot distinguish the branches at **any** precision. In combination with S mod 29, 28 of the 29 coarse 523 addresses separate them: the odd-branch square digit is 23 times the even one. At the remaining address B≡122 mod 523, not even arbitrarily many further digits on these two boards can separate the branches. Each allowed fine pair there has the same logarithmic leading weight in each branch; no other read on these two boards resolves it.
+
+## Proof
+
+The earlier result gives the allowed exponent conditions: even e≡4 mod 6 and e≡12 mod 28, odd e≡1 mod 6 and e≡5 mod 28. On both branches e mod 29 labels the 29 different coarse 523 addresses. In fact U^87≡−1 mod 523². The identity U^(174)≡1 mod 523², with a nonzero 523² coefficient at the next precision, implies `U^(87·523^max(a−2,0))≡−1 mod 523^a` for every a≥1; either square the displayed power or directly expand the early return. Its exponent shift is 3 mod 6 and 0 mod 29. Negating both coordinates fixes B=(8Jv²+K)/P. Thus the branches also share the unique forced mod-523² address for each coarse residue. Euler's unit derivative gives all later digits, so exactly the same 29 disks occur on either branch. This sign argument applies to the 523 board, not to the full integer state or to the other modulus.
+
+At 29 the coefficient pair of U^28 is (1,435) mod 29². Hence r is affine in `j=(e−t)/28` mod 29 on each critical branch, with t=12 or 5. Two evaluated coefficients, or the exact replay below, give
+```
+r_even ≡ 8(e−9) mod 29,   r_odd ≡ 15(e−9) mod 29.
+```
+A common 523 address uses the same e mod 29, so r_odd=20 r_even mod 29 and S_odd=23 S_even mod 29. The digits agree only at e≡9 mod 29, where B≡127211 mod 523² (122 mod 523) and r≡0 mod 29 in both branches.
+
+For each coarse address, later digits of r and of B at 523 can be prescribed independently once the branch is fixed. Indeed, adding 28 multiplies the 29 critical state by a unit whose off-diagonal coefficient has exact valuation one; the other coordinate of the critical state is a unit (its norm is −5). This gives a unit derivative for r in successive base-29 digits of the exponent. The corresponding 523 derivative and delay are Euler's. After the mutually required e mod 29 is fixed, further constraints are at coprime powers of 29 and 523; the base accepted exponent period has neither prime as a factor. Thus they glue canonically by CRT, including with the critical mod-28 mark. In the central cell both branches see the same squaring image of 29Z_29 and each square has the same number of root phases in either branch. The roots and all actual first meetings are those of the published Pell family; no primality of a seed or a Collatz assertion outside these tapes is used.
+
+## Finite census and asymptotic ambiguity
+
+At precisions 523^a and 29^s (a,s≥1), let Sq(t) count distinct squares mod 29^t, with Sq(0)=1. The exact distinct **unlabelled-by-branch** joint cell count is
+```
+523^max(a−2,0) · [56·29^(s−1) + Sq(max(s−2,0))].
+```
+The 28 noncentral addresses each contribute disjoint graphs of leading digits for the two branches, with 29^(s−1) choices each. The central address contributes one common square image, not a double count. Each admitted 523 digit lifts independently after the delay. For a leading-logarithmic sample of the witness seeds on any fixed rung and critical mod-41 phase, the central 523 address has mass 1/29; the two branches have equal weight in every fine central cell. Thus for these observables the optimal branch classifier has limiting error 1/58, independent of either precision. This statement uses residue classes in the fixed Pell exponent parameter, whose logarithmic height grows linearly; it is not a finite-height uniformity claim.
+
+## Exact modular replay
+
+```js
+const P=14755320499n,J=3486784401n,K=92064214136n;
+const mod=(x,m)=>(x%m+m)%m;
+function pw(e,m){
+ let a=1n,b=0n,x=5n,y=2n;
+ for(;e;e>>=1n){
+  if(e&1n)[a,b]=[mod(a*x+6n*b*y,m),mod(a*y+b*x,m)];
+  [x,y]=[mod(x*x+6n*y*y,m),mod(2n*x*y,m)];
+ }
+ return [a,b];
+}
+function state(e,m){let [a,b]=pw(e,m);return [mod(a+6n*b,m),mod(a+b,m)];}
+
+const q=523n,p=29n,modq=q*q;
+let I=1n;while(P*I%modq!==1n)I++;
+if(String(pw(87n,modq))!=="273528,0"||String(pw(28n,p*p))!=="1,435")throw Error("returns");
+const bank=[];
+for(const [s,t,k,factor] of [[4n,12n,1,8n],[1n,5n,0,15n]]){
+ const m=new Map();
+ for(let e29=0n;e29<p;e29++){
+  let e=t,f=s;while(e%p!==e29)e+=28n;while(f%p!==e29)f+=6n;
+  const v=state(f,modq)[1],B=mod((8n*J*v*v+K)*I,modq);
+  const w=state(e,p*p)[k];if(w%p||w/p!==mod(factor*(e29-9n),p))throw Error("fold slope");
+  m.set(String(e29),[B,mod((w/p)**2n,p)]);
+ }
+ bank.push(m);
+}
+const seen=new Set();for(const [e,[B,S]] of bank[0]){
+ const [D,T]=bank[1].get(e);
+ if(B!==D||T!==23n*S%29n||((S===T)!==(e==="9")))throw Error("branch test");
+ seen.add(String(B%q));
+}
+if(seen.size!==29||String(bank[0].get("9"))!=="127211,0")throw Error("central address");
+for(let a=2n;a<=6n;a++){
+ const m=q**a,shift=87n*q**(a-2n);
+ if(String(pw(shift,m))!==String([m-1n,0n]))throw Error("sign at finer precision");
+}
+
+```
