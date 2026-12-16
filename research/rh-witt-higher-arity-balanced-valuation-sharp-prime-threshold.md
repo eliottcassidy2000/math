@@ -1,0 +1,19 @@
+# The sharp large-prime phase of the higher-arity Witt cutoff
+
+The [mixed-face degree criterion](https://github.com/eliottcassidy2000/math/blob/bc2de065e10c84712787ec22cfb29e91d7164a3d/research/rh-witt-first-higher-arity-carry-scale-law.md) minimizes the sum of r distinct positive tap degrees j with v_p(j)>0 and sum of capped valuations τ_j=min(k,v_p(j)) at least A=(r−1)k+1. Write A=rq+t, 0≤t<r. Its eventual dilation law applies at every prime. In the large-prime phase no finite profile search, and no initial waiting for eventuality, is needed.
+
+**Theorem.** If p≥2r−1, the unique minimizing set comprises the first r−t multiples of p^q and the first t multiples of p^(q+1). Thus
+```
+H_r(p,k) = p^q [(r−t)(r−t+1)/2 + p·t(t+1)/2].
+```
+This holds for every k≥1. All displayed multipliers are less than p (r≥2). Among primes p>r the threshold is sharp for this all-k statement: if r<p<2r−1, the balanced formula fails in every phase t=0 with q≥2.
+
+**Proof.** For each fixed multiplicity profile by capped valuation, use the cheapest possible taps in each level. Within level v the marginal cost of its m-th chosen tap is m p^v, for 1≤m≤r: at v<k the first r multipliers are p-units, while at the cap v=k all multipliers are allowed. Suppose the largest and smallest occupied levels v,w differ by at least two. Remove one tap from each and add them at v−1,w+1. The valuation sum is unchanged. If the two destination levels coincide and already contain m taps, the normalized addition cost is (m+1)+(m+2)=2m+3≤2r−1 in units p^(v−1). If they are distinct, their two marginal indices total at most r and each destination costs at most p^(v−1) per index. The high removal alone saves at least p^v and the low removal saves strictly more. Thus this move improves whenever p≥2r−1. This also applies when v is the capped level. Every minimizer is consequently balanced between two consecutive levels.
+
+If the valuation sum is greater than A, lowering one tap of maximum level v by one is legal (v≥2) and strictly improves the total: it saves at least p^v and costs at most r p^(v−1). Thus no overshoot occurs. The only balanced profile with sum A is r−t copies of q and t copies of q+1, proving uniqueness after choosing the least taps. At k=1, all valuations are at the cap, q=1,t=0 and the rule simply chooses the first r multiples of p. At k≥2 q+1≤k.
+
+For sharpness at t=0 with q≥2, compare the balanced all-q profile to r−2 copies of q and one each of q−1,q+1. The change divided by p^q is p+p^−1−(2r−1), strictly negative whenever r<p<2r−1. Both profiles have the required sum, and q+1≤k. For example r=4,p=5,k=5: balanced degree 6250, versus the four taps 125,625,1250,3125 of total degree 5125. The two-level spreading maneuver is precisely what the transfer proof excludes at p≥2r−1.
+
+**Replay.** Dynamic programming over levels v=1,…,k can store minimum cost by state (number of taps chosen, valuation sum). For a transition adding m taps in v, charge p^v times the sum of the first m positive p-units if v<k, or p^v m(m+1)/2 at the cap. Checked 768 eligible cases at primes 3,…,31, orders 2,…,11 and k=1,…,12; also checked strict failure in the 16 eligible below-threshold zero-phase cases in this box.
+
+The triangular numbers here count the minimum sum of *distinct* indices in one valuation level. They should not be inferred from the [64-state Sudoku/tournament matrix law](https://github.com/eliottcassidy2000/math/blob/5a5a099160168ba0ab8aab4ec5e8d377c5394f60/research/sudoku-64-column-tournament-tiling-eight-square-product.md), nor from the [ordinary carry group's repeated-tap clocks](https://github.com/eliottcassidy2000/math/blob/26d0c91c9c62c21d2c75d9cc84ba1fec8f14a09b/research/heraclitus_rh_witt_ghost_kernel_exact_cyclic_clocks.md). These are three distinct composition mechanisms. This paper prices the first mixed carry among *distinct* finite taps, not a tensor-height or RH estimate.
