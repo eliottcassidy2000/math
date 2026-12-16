@@ -87,3 +87,44 @@ if(L.some(p=>new Set(p).size!==12||p.includes(-1))||
 ## Classical geometric identification
 
 The dictionary recovers the complementary dodecad of the **binary** Golay code from ternary supports. In [Brouwer, The Witt designs, Golay codes and Mathieu groups, Theorems 5.4–5.5](https://aeb.win.tue.nl/2WF02/Witt.pdf#page=9), take a marked dodecad D. Each complementary pair of hexads of D comes from two octads whose common outside part is one particular duad of the complementary dodecad. For intersecting outside duads, the octads share exactly one outside point, and the corresponding hexads intersect in three by the Hadamard design statement. Conversely, disjoint outside duads force the hexad intersection to be even, by binary Golay self-orthogonality. This proves the line-graph dictionary directly and explains why the two twelve-point sets are natural. The concrete computation above transfers that classical geometry into the actual crown budget and verifies the inequivalent actions in the finite chart without requiring a choice of binary-Golay embedding.
+
+## Reverse compilation: reconstruct the binary Golay space from the witness masks
+
+The dictionary is bidirectional. For each pair of physical coordinates \(i,j\), mark a witness-side edge when its hexad separates \(i,j\). The 36 marked edges form a \(K_{6,6}\) on the twelve witness stars; their bipartition is the reverse complementary hexad. The 66 physical pairs give all 66 distinct reverse partitions; their 132 sides cover each five-set of the witness coordinates exactly once.
+
+Attach to each ternary hexad its two witness stars, producing a binary octad of profile \((6,2)\). Attach to each reverse hexad its physical duad, giving profile \((2,6)\). The 264 resulting octads span a binary space of dimension **12** with weight enumerator
+\[
+1+759z^8+2576z^{12}+759z^{16}+z^{24}.
+\]
+Thus the witness incidence really reconstructs an extended binary Golay code, including the octads of profile \((4,4)\) not directly read by the cut tests. This realizes Brouwer's binary dodecad geometry in reverse from the crown bank. The finite certification is the following additional replay:
+
+```js
+
+const Oct=[];
+for(let k=0;k<B.length;k++){
+ const x=B[k],e=endpoints[k].reduce((m,j)=>m|(1<<j),0);
+ Oct.push(x|(e<<12),(x^4095)|(e<<12));
+}
+const Rev=new Set();
+for(let i=0;i<12;i++)for(let j=i+1;j<12;j++){
+ const N=Array(12).fill(0);
+ for(let k=0;k<B.length;k++)if(((B[k]>>i)^(B[k]>>j))&1){
+  const [u,v]=endpoints[k];N[u]|=1<<v;N[v]|=1<<u;
+ }
+ const x=N[0],y=x^4095,e=(1<<i)|(1<<j);
+ if(wt(x)!==6||N.some((m,k)=>m!==((x>>k&1)?y:x)))throw Error("reverse cut");
+ Rev.add(x);Rev.add(y);Oct.push(e|(x<<12),e|(y<<12));
+}
+if(Rev.size!==132||new Set(Oct).size!==264)throw Error("reverse size");
+for(let x=0;x<4096;x++)if(wt(x)===5&&[...Rev].filter(y=>(x&y)===x).length!==1)
+ throw Error("reverse Witt board");
+const P=Array(24).fill(0);
+for(let x of Oct)for(let i=23;i>=0;i--)if(x>>i&1){
+ if(P[i])x^=P[i];else{P[i]=x;break;}
+}
+let W=[0];for(const x of P)if(x)W=W.concat(W.map(y=>y^x));
+const wh=Array(25).fill(0);for(const x of W)wh[wt(x)]++;
+if(W.length!==4096||wh[0]!==1||wh[8]!==759||wh[12]!==2576||
+ wh[16]!==759||wh[24]!==1)throw Error("binary Golay");
+
+```
