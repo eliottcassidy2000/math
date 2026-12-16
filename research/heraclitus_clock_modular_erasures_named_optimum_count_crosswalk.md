@@ -1,0 +1,3 @@
+# Counting named minimum modular clock banks
+
+For the complete marked clock, minimizing deletions subject to nonzero integer winding that vanishes modulo g forces a connected, fully restored g-sheet lift. Every optimum therefore has Smith factor exactly g. The named optimum count comes from cheapest seams or independently aligned positive runs, with a common phase rotation quotiented out. [Proof and exact replay](https://github.com/eliottcassidy2000/absolute-shtuka/blob/2e24a64fd5c74542f73b1681c8adf4dbceded022/notes/heraclitus_complete_clock_exact_modular_smith_bank_counts.md). This is a finite local clock, not arithmetic descent.
