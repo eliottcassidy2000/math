@@ -41,3 +41,11 @@ A useful quantitative consequence holds *at* the previous limiting log exponent 
 j^(1/theta) (log j)^(3/(2 theta)) / omega(j)
 ```
 at density-one times. Count exceptions in [delta N,N] using omega(delta N), and then let delta decrease to zero. With fixed omega the estimate gives a linear upper bound, not a density-one conclusion. The critical reciprocal-multiplier sum remains convergent, and this time a log weight (log(2+A_j))^q can be inserted for any q<1/2.
+
+## The word sieve itself cannot improve the 3/2 exponent
+
+Take only words of length k with o=ceil(alpha k) odd steps. Their total W_k is nonnegative and bounded in terms of log 3. For every word, cut the cyclic sequence immediately after a minimum of its partial sums over times 0,...,k−1. The rotated word then has every partial sum nonnegative: on the wrapped part the total W_k is added to a difference that was already nonnegative. Every rotation class has at most k words and has at least one such survivor. Thus there are at least
+```
+binom(k,ceil(alpha k))/k >> 2^(theta k)/k^(3/2)
+```
+survivors of **every nonpositive prefix barrier**, including the two-ended moving one. Combined with the upper count this is a matching order for the word filter, not a matching lower bound for occupation by a single actual trajectory. Any better bound by this route must exploit a condition on the common orbit or on the marked affine carries, rather than just optimize a nonpositive barrier for the bare multiplier.
