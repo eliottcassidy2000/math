@@ -1,0 +1,25 @@
+# The 81 Gewirtz singleton charts are one 2×2 matrix over F3
+
+2026-12-16. Conditional on the external two-Gewirtz setup for application to Moore-57, and exact for its verified 72-slot stabilizer kernel. This structurally identifies the [81 zero-defect singleton charts](https://github.com/eliottcassidy2000/math/blob/bab44d3e82efb69997054adce41a2da6e5b758/research/moore57-gewirtz-rank230-four-missing-pairs-census.md). It does not say all local charts coexist in an actual completion or improve the numerical rank floor yet.
+
+There are eight coset sites on a K(4,4). Each site has nine singleton choices and four orthogonal partitions into triples, one per incident edge. An edge specifies a matched triple partition at its ends; the two chosen singletons must belong to corresponding triples. Choose one of the 81 valid charts as the origin.
+
+**Dictionary.** Up to independent affine reparametrizations of the nine choices at each site and permuting the four directions on either shore, the complete chart code is
+```
+M ∈ Mat_(2×2)(F3);
+left sites read M w for [w] ∈ P¹(F3),
+right sites read u^T M for [u] ∈ P¹(F3).
+```
+Thus two same-shore singleton choices determine the entire chart. An opposite-shore compatible pair leaves exactly three possibilities. Agreement at any three sites determines the chart, and distinct charts differ at exactly six or eight sites, according as their matrix difference has rank one or two. There are 32 rank-one and 48 rank-two nonzero differences from every chart.
+
+## Proof
+
+The four orthogonal partitions at a coset are the four directions of an affine plane of order three. One elementary coordinatization: take two partitions as row and column, so any other partition is a Latin square on the 3×3 grid. After permuting levels it is x+y (the reduced order-three Latin square is unique); orthogonality then forces the other partition to have direction x−y. The edge correspondence on three labels is affine because every permutation of F3 is affine. With the chosen global origin, all edge conditions are linear.
+
+Fix two left cosets and denote their coordinates v0,v1. If a chart agrees on those two cosets with another chart, then each right coset agrees on two of its orthogonal partition readings, hence agrees at the site. The other left cosets are then determined too. Thus the projection to (v0,v1) is injective. There are exactly 81 valid charts from the pinned finite census, so all 81 pairs occur. In these parameters, the four right-site projections can be written (u_j(v0), u'_j(v1)), where each sequence of four functionals has all the projective directions. An invertible change of basis on v1 aligns the directions u'_j with u_j: PGL2(F3) acts as the full permutation group of its four projective directions. Adjusting the units used to write the right-site coordinates, these read u_j^T M for M with columns v0,v1.
+
+Each of the remaining left-site projections has rank two: otherwise its nine choices would not all appear, whereas agreement on it and either first left site is injective by the same orthogonality argument and thus bijective. Its kernel is a two-dimensional matrix subspace that meets each right kernel in a line. In fact the joint projection to a left and right site has rank exactly three: the matched edge imposes one equation, and the intersection of their two-dimensional kernels cannot have dimension two. If the kernels coincided, its left kernel would be contained in that one right kernel, but it must intersect *each* other right kernel nontrivially by the corresponding edge equation, and distinct right kernels intersect only in 0. This proves the rank claim without any assumption on the frequencies of colors.
+
+The four intersection lines in the left kernel are distinct, hence exhaust its nonzero vectors (four lines are all projective directions of a two-space over F3). Every nonzero matrix there has rank one. A two-space of rank-at-most-one matrices has a common image line or a common kernel line: choose two independent rank-one matrices u v^T and u' (v')^T; if both factor pairs were independent, their sum would have rank two. Common image would identify this left kernel with one of the right kernels, already impossible. Thus it is exactly the set M w=0 for a fixed projective w. The two original left kernels have w the two coordinate directions; the remaining two kernels are distinct (same-shore pairs are injective), so they use the two other directions. Changes of output basis give the stated matrix form.
+
+Finally if M−M' is nonsingular, neither a left nor a right read agrees. If it has rank one, exactly one projective right kernel and one projective left kernel give equality. Counting nonzero rank-one 2×2 matrices gives (3²−1)²/(3−1)=32, leaving 48 invertible ones. This gives the exact rival-chart distances, stronger than a count of local optima. In particular any proposed transport that changes one, two, three, four, five, or seven singleton sites cannot connect two zero-defect charts. Whether the physical reshuffle must make one of those changes remains a separate test.
