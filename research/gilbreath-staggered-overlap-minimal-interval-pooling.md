@@ -27,3 +27,8 @@ For the actual prime-gap cone begun with the first differences at 2, each row ha
 Take an overlap row of length n=2^r (r≥1), so the weights are C(n−1,i). The jump at j is
 `C(n−1,j)−C(n−1,j−1) = ((n−2j)/n) C(n,j).`
 Endpoint jumps are units; the central jump at j=n/2 is zero. Every other interior jump has **exactly** valuation one: if b=v₂(j) then b≤r−2, v₂(n−2j)=b+1, and v₂(C(n,j))=r−b. The last identity follows from C(n,j)=(n/j) C(n−1,j−1) and the fact that all coefficients in row n−1 are odd. Hence one interval report suffices mod 2, but **n/2 are necessary and sufficient mod 4**, and the same n/2 suffice even for exact integer recovery in this row model. Since overlap loss enters the apex multiplied by 2, the cliff is between mod 4 and mod 8 for the apex contribution. It is a lower bound for arbitrary one-row overlaps, not for an actual prime row with all its side information.
+
+
+## Prime parity postpones the width cliff by one digit
+
+At power-of-two width, all weights are odd and the first is 1. If every overlap except the first is even, the weighted sum equals the whole-row sum mod 4: each correction away from the wall is a product of two even numbers. Thus one overlap report gives this row's contribution to the apex modulo 8 with no half-gap residue reads. For the overlap sum mod 8, this parity promise alone requires n/2 raw interval reports in the worst case. Restrict to all-even x_i=2y_i and divide by 2 to get the unrestricted mod-4 lower bound. The n/2 exact symmetric intervals attain it. Thus in this promise model the cost cliff is between apex mod 8 and mod 16, not between mod 4 and mod 8. Real cones may supply additional adjacent parity or earlier-row information, for which this lower bound does not apply.
