@@ -1,6 +1,6 @@
 # A fixed pooled sketch detects every four-mask switch
 
-In the [degree-aware pivot patch](https://github.com/eliottcassidy2000/abstract-structures/blob/49a1913eca432715231def4c119ea7e641913b35/abstract-concepts/moore57-support90-degree-aware-pivot-patch.md), one selected grid entry suffices **after** the four erased packets are known. Here select a single bank from the named five-block layouts **before** the erasures. A bank of 11 pooled integer linear reads, reduced modulo 14, detects every nonzero unit switch separately in both characteristic two and characteristic seven. With only characteristic seven, five scalar reads suffice. At least seven binary reads (three characteristic-seven reads) are needed in the unrestricted four-packet switch model. The result does not claim these upper bounds are optimal, or that a switch is another Moore completion.
+In the [degree-aware pivot patch](https://github.com/eliottcassidy2000/abstract-structures/blob/49a1913eca432715231def4c119ea7e641913b35/abstract-concepts/moore57-support90-degree-aware-pivot-patch.md), one selected grid entry suffices **after** the four erased packets are known. Here select a single bank from the named five-block layouts **before** the erasures. A quotient construction gives 11 pooled integer linear reads modulo 14, reduced to ten by the later coordinate construction noted below. A different 44-bit bank identifies the unknown binary switch, rather than merely detecting it. At least seven binary reads (three characteristic-seven reads) are needed in the unrestricted four-packet switch model. The result does not claim these upper bounds are optimal, or that a switch is another Moore completion.
 
 ## Avoid the difference directions
 
@@ -17,3 +17,16 @@ On a switch it is the product of two nonzero label differences. No zero divisors
 For the lower bound, fix any one positive block pair. For any linear detecting bank, contracting by its fixed difference gives a linear code of the 90 negative blocks. They must have distinct labels or a negative pair would furnish an invisible switch. Hence p^k≥90. This is a bound for the whole abstract family of pair choices; imposing additional true adjacency data may reduce that family.
 
 The methodological link is the older [Farey packing audit](https://github.com/eliottcassidy2000/math/blob/df7a33e5f03a97788c3a8882dde911e39fe8c3fe/05-knowledge/results/affine_smith_farey_ceiling_exact_logarithmic_packing_measure_20261210.md): keep the address separation before applying a coarse read. Here the map is literal linear compression, and the omitted projective direction rather than an interval radius certifies separation. Named rows chosen after erasures, a fixed pooled sketch, and a decoder robust to physical grid flips are three different measurement models.
+
+## Identifying an unknown binary switch (and detecting two overlapping ones)
+
+The [coordinate-by-coordinate sharpening](https://github.com/eliottcassidy2000/math/blob/7d136a457e37171cd59b64bd8acee23fb88df371/research/moore57-support90-universal-fixed-switch-sketch.md) improves the one-switch detection bank to ten bits or four septenary symbols. Combine those coefficient matrices entry by entry modulo 14 to use ten common reads. The following goes beyond detection and recovers the identity of a switch.
+
+On a shore all 4005 binary pair differences are distinct. Indeed an equality of two differences would give a dependence of two or four distinct blocks; any one of four blocks has at least two private anchors in that collection. Include zero as a label and apply the quotient algorithm to this larger 4006-label set. There are at most binomial(4006,2)=8,022,015 forbidden difference directions. Since 2²³−1=8,388,607, dimension 22 is guaranteed. Thus we can linearly encode every block difference to a distinct nonzero value in F_(2²²).
+
+Let x,y be the encoded positive and negative differences of an unknown unit binary switch. Two extension-field readings suffice:
+```
+Q₀ = xy,
+Q₁ = x²y.
+```
+They are linear functions of the pooled matrix: for Q₁ square the positive anchor weights before multiplying the negative weights, using the linear Frobenius map in characteristic two. Decode x=Q₁/Q₀ and y=Q₀/x, and look them up in the precomputed tables. Thus **44 fixed parity bits identify all four packets**. In particular XORing two distinct switches, overlapping or not, cannot cancel both reads. This does not promise to decode longer sums. The information lower bound for identification is 24 bits, since there are 4005² distinct switches, plus the option of no switch. A coordinate pivot chosen after the named erasures is much cheaper because it does not have to recover those names.
