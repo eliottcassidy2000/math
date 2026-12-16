@@ -1,0 +1,37 @@
+# Two exact observation laws: smoothing cuts and the Bott–Adams grading
+
+This is an extension of the linear model in Lemma 5 of the seminar's December 15 *An open manifold with exactly ℵ₁ smooth structures up to diffeomorphism*, not a new realization theorem and not a complex-structure theorem. The two laws distinguish an existential cut that is not continuously readable from a finite integral defect that can be recovered at an exactly computed precision.
+
+## 1. The sharp continuity and normalization obstruction
+
+Use the paper's notation over any finite field k: V is the direct sum on I×N, V_t is spanned by the blocks with label ≤t, and V* has the product topology. Set C(λ)(t)=1 iff λ|V_t≠0. The codomain is the compact space of final segments of the countable linear order I, with the topology inherited from {0,1}^I.
+
+**The cut map is Baire class exactly one when I is nonempty. Its exact point of continuity condition is C(λ)=I.** In fact the t-read is continuous exactly where it is 1. A single nonzero coordinate is an open certificate; on a zero prefix, any finite coordinate neighborhood misses another copy of t, and setting that copy nonzero flips the t-read. Approximating the t-read by nonzero tests on the first m basis vectors gives continuous cut-valued maps (the same enumeration is used for all t), increasing pointwise to C. If I is empty everything is continuous.
+
+The coordinatewise normal-form section U↦χ_U from the paper is continuous. In contrast, **every gauge that normalizes λ to χ_C(λ) is discontinuous at each λ with proper cut**, for the pointwise-discrete topology on GL(V). If L_λ were continuous there, λ↦λ(L_λ e_(t,0)) would be continuous: each column is a finite discrete vector and evaluation at a fixed vector is continuous. But that value is the discontinuous t-read at any missing t. This obstruction holds even for arbitrary changes of basis satisfying that output equation, not just the paper's chosen elementary switches. It concerns transport to the specified normal form, not the geometric smoothing realization.
+
+The statement is sharp. Fix an enumeration of I×N and, whenever a zero entry needs to be lifted, choose the first nonzero witness in its lower prefix as in Lemma 5. This gauge is continuous at every full-cut λ: on each inspected column the existence of a first bounded witness is settled by finitely many coordinates. It is Borel everywhere. The full-cut locus is a dense Gδ: each of the countably many t-reads is dense open. This makes precise why a generic coordinate test can work perfectly while the proper-cut strata carry the subtle equivalence relation.
+
+**Exact compact-subfamily test.** On any closed K⊆V*, the t-read is continuous iff a single finite bank B_t⊂I×N at labels ≤t detects all nonzero t-prefixes in K. Indeed the positive t-read is the union of the coordinate opens. If it is clopen in K it is compact and has a finite subcover; the converse is immediate. Thus compactness alone is insufficient. This extends the archived [Vaught observation obstruction](https://github.com/eliottcassidy2000/math/commit/3ccd478ff07aad1bc9dc0569a57ce32462e1e79f) *before* quotienting by the order automorphisms.
+
+## 2. All integral defects of the finite Bott–Adams reader
+
+Use the split K-theory model on a finite wedge of S^{2i}, i=0,…,d, with a formal unit in degree 0 and Bott generators in positive grades. On a generator of grade i the Adams operation ψ^q is multiplication by q^i, for integer q≥2 (e.g. apply ψ^q to the reduced Hopf line on S² and take external products). A single marked vector with one copy of each grade gives the square observation matrix A=(q^{ij}) indexed by i,j=0,…,d, by taking successive iterates. Its integral Smith factors are exactly
+```
+D_0=1,
+D_k=q^{k(k−1)/2} ∏_{r=1}^k(q^r−1),   1≤k≤d.
+```
+Replace monomials by the monic Newton polynomials P_k(X)=∏_{j<k}(X−q^j), an integral unitriangular column operation. At X=q^i the entry vanishes for i<k, and for i≥k equals D_k [i choose k]_q, using the polynomial Gaussian binomial. The resulting matrix is unit lower triangular times diag(D_k). The D_k form a divisibility chain. This proves the formula at all prime powers, including characteristics dividing q; the determinant alone would not tell which grades need more precision.
+
+For every prime ℓ not dividing q, writing r=ord_ℓ(q), the first defect is at grade r and it is ν_ℓ(q^r−1). For every Zsigmondy layer r (a layer with a primitive prime divisor ℓ of q^r−1), the first rank loss over F_ℓ therefore occurs **exactly** when that grade enters. For q=7 there is such a prime at each r≥3. The missing primitive layer r=2 does not make that grade invisible; it means no prime sees it as the first loss. This is the same mechanism as [exact-layer Gaussian divisor banks](https://github.com/eliottcassidy2000/math/commit/0a442b39e8131a7289557cec49c14bf515db7c3f), now applied to iterated K-theory operations rather than to deletion depths.
+
+At q=7 and d=3, ℓ=19 is primitive and 7³−1=342 has 19-adic valuation one. The constant and grade-three columns coincide mod 19; the other two grades stay distinct. In Newton coordinates only the last slot is lost, and dividing that slot by its forced 19 and using one extra input digit restores it. Precisely, the normalized 19-adic read at precision 19^s can use uniform input precision 19^{s+1}, and 19^s alone cannot suffice, since the Smith kernel is nonzero. This is a local finite comparison, not an absolute-shtuka Frobenius lift.
+
+On the actual S⁶ the octonionic almost-complex tangent class is a Bott generator up to orientation: c₃=e integrates to 2, and ch₃=c₃/2. Its reduced stable real class is zero because the real tangent bundle is stably trivial. The split reader above detects its grade and integral coefficient even though ordinary Pontryagin classes on S⁶ cannot. It cannot distinguish integrable from nonintegrable representatives of that class. Conversely the smoothing manuscript's marked order-seven p₂ functional is a torsion class on a different space; it is not that Chern number. This separates the three gates: a read of the characteristic class, a cut made from its nonvanishing, and geometric realization/integrability.
+
+## Archive transfers
+
+- [Rooted fourth-trace cut code](https://github.com/eliottcassidy2000/math/commit/4a4913a5531c24b8aa9029a97034142a98e39cfb): finite contact comparisons recover a named state when the graph connects; an infinite zero prefix has no finite contact certificate on the full space.
+- [Opposite-anchor dyadic clocks](https://github.com/eliottcassidy2000/math/commit/eed957ff3c94dde33acc5c89646b84591598d1fc): equal marked periods can have distinct Smith defects; the Newton calculation keeps both layers for the Adams reader.
+- [Guarded Ferrers central slice](https://github.com/eliottcassidy2000/math/blob/e902889af448c3e84dd6b3887a47cc4b0d78702b/05-knowledge/results/guarded_ternary_ferrers_decimal_metagraph_collatz_20261209.md): a continuous section is not a continuous normalizer. A guard is a supplied mark; a negative existential cannot provide that mark merely by waiting.
+- The archived [rank-two Hopf weight filter](https://github.com/eliottcassidy2000/math/commit/e38754a30b058f7b5b07757c24fa94ece1e19324) likewise uses full kernels to distinguish weights with identical rational lines. The analogy is integral visibility, not a curvature implication. For the classical sphere background see [Bott–Milnor](https://webhomes.maths.ed.ac.uk/~v1ranick/papers/milnors.pdf).
