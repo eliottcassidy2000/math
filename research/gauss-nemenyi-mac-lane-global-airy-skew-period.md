@@ -47,3 +47,14 @@ For one of the complex functions, a marked arc records d=end−start, I=integral
 The mixed eI is the endpoint carry. For four arcs all five bracketings give the same state transport; keeping endpoints makes this the same graph-span associativity as the archived marked pentagon. The central K term is sum K_j + sum_(i<j) d_j I_i. Use identical transport for G. A loop can have d=0 with nonzero carry; no change of bracketing cancels it. The pentagon establishes faithful composition, while the skew period matrix tests whether the state actually descends.
 
 Archive contrasts: [four-layer aliquot/log-zeta cancellation](https://github.com/eliottcassidy2000/math/blob/a0d56c5607ce0fe302f6ffdbf00736310b995c67/05-knowledge/results/aliquot_20q_balanced_log_zeta_20261209.md), [Habiro all-jet integral gauge](https://github.com/eliottcassidy2000/math/blob/a0d56c5607ce0fe302f6ffdbf00736310b995c67/05-knowledge/results/absolute_shtuka_completed_habiro_transport_20261209.md), and [AMM exact finite certificate and context](https://github.com/eliottcassidy2000/math/blob/a0d56c5607ce0fe302f6ffdbf00736310b995c67/05-knowledge/results/amm12592-snippet-context-confirmation-deathstar-coinC2.md).
+
+## Measuring the hidden affine period by an actual cut load
+
+Once the stress is single-valued, write the remaining loop increment as Delta chi=alpha x+beta y+gamma. For a positively oriented loop use the right-hand normal (dy,−dx); then the traction one-form is (d chi_y, −d chi_x). Its resultant is (beta,−alpha). The total torque about z=0 is
+```
+−integral(x d chi_x+y d chi_y)
+=−Delta(x chi_x+y chi_y)+Delta chi=gamma.
+```
+Thus force and torque are exactly the three independent physical checks omitted by pressure alone, and three noncollinear paired Airy-potential probes determine them. Without assuming global stress first, the fourth radial column also matters: four probes determine the full deck increment iff the probe sites are not on a common circle or line (the zero set of a real affine-plus-radial polynomial).
+
+For the single net h=i/z², take a=b=0 and c=1. Locally chi=−(1/2) arg z plus a hydrostatic term: indeed G''=−i/(2z²), G=(i/2)log z. This is a nondegenerate global stress with zero resultant and torque −pi. Even observing stress and its total force around the whole loop therefore does not certify a global Airy potential. Conversely the rank-four example h=(i+z²)/z³ realizes every real triple (Fx,Fy,torque) after imposing zero pressure period, by invertibility of the four-coordinate map. This statement does not prescribe any particular distributed boundary traction.
