@@ -1,0 +1,22 @@
+# A named Moore trade needs two localized modes of each sign
+
+This combines the [static cancellation identity for labeled Moore grids](https://github.com/eliottcassidy2000/math/blob/71a685cbeaf13afac3735a4b643bb2c26000e490/research/moore57-grid-trades-at-least-thirty-lines.md), the [marked-cut method from Gilbreath](https://github.com/eliottcassidy2000/math/blob/e31625c813ffc57b8f04e982f969b3f0b51f7026/research/gilbreath-staggered-defect-reads-exact-wall-cut.md) and the [separate-operator common-frame principle](https://github.com/eliottcassidy2000/absolute-shtuka/blob/07ecb3efd82e45406634b6a8bad4e8f8be813813/sources/octavic-even-beta-eisenstein-uniformizer-and-operator-graded-reads.md). This is a candidate-specific uniqueness screen: given one valid grid and an editable set, it can rule out a different valid completion supported there. It does not construct a first valid grid.
+
+Let B and B' be the adjacencies of two valid 56-by-56 grids with the same row and column labels. Let D=B'−B and let C contain all changed cells, so D has zero rows and columns outside C. The Moore identity reads B²+B=55I+(J−I)⊗(J−I). The one-neighbor rule makes D kill every indicator of a row or column. On the orthogonal complement H of those indicators, both adjacencies satisfy B²+B=56I, so their spectra there are in {7,−8}.
+
+For an unchanged cell w we have D e_w=0 and DB e_w=0, using B'D+DB+D=0. On H let E₊,E₋ be the 7- and −8-eigenspaces of B, and let V₊,V₋ be their subspaces supported in C. The projections of e_w onto E₊ and E₋ are individually killed by D, since each is a linear combination of the projections of e_w and B e_w onto H. Their spans, across the static cells, are exactly the complements of V₊,V₋ within E₊,E₋. Therefore D is supported as an operator on V=V₊⊕V₋. In particular it cannot use an arbitrary mode that happens to be orthogonal to a pooled static count: it must evade every named static cell in *both* spectral reads.
+
+On V, B and B' have the same trace because they coincide on V⊥ and both whole matrices have zero trace. They have only the two allowed eigenvalues, so their positive-mode projectors P,P' have the same rank a=dim V₊ in a space of dimension a+b, b=dim V₋. Consequently
+`D=15(P'−P)`, and `rank D≤2 min(a,b)` (use the sum of the two projectors' ranks, or their complements).
+
+## Why rank two cannot be a trade
+
+A nonzero real symmetric rank-two matrix with zero diagonal has eigenvalues λ and −λ, and can be written λ(uuᵀ−vvᵀ). A zero diagonal forces v_i=±u_i at every nonzero site. Thus the support graph is complete bipartite between the two sign classes; on that bipartition the signs of nonzero entries factor as a row sign times a column sign, since every nonzero entry of D is ±1. Zero row sums force both shores to have equal numbers of positive and negative labels. The gained edges therefore contain two complete bipartite graphs on the sign halves. If each shore had at least four sites, a gained four-cycle would contradict girth at least five in B'. If either shore has only two sites, each cell on the other shore gains just one edge. Losing and gaining just one neighbor is impossible because the lost and gained neighbor sets use the same grid rows and the same grid columns, and their singleton entries would be the same cell. Rank one is already impossible by zero trace.
+
+Hence a nontrivial trade needs **dim V₊≥2 and dim V₋≥2**. All subspace tests are exact rational linear algebra. More generally its number of gained edges is at most 225 min(a,b): the difference of two orthogonal projectors has norm at most one, and the squared Frobenius norm of D is four times the number of undirected gained edges, not two (each gained or lost edge appears in both orientations). The displayed upper bound 225 min(a,b) is already conservative; the calculation gives the sharper 225 min(a,b)/2.
+
+## Optional coordinatewise peeling
+
+For a site x let p and m be its squared projection lengths onto V₊ and V₋. The two vectors P e_x and P' e_x have the same squared norm p, because D has zero diagonal. They both have inner product p with the projection of e_x onto V, of squared norm p+m. Their common sphere slice therefore gives
+`||D e_x||² ≤ 900 p m/(p+m)`,
+taking zero if p+m=0. If either sign is missing at x, then x cannot change and can be removed from C; recompute the two localized spaces and repeat. A candidate with a positive lower bound on the number of gained neighbors at x can also be rejected when the displayed upper bound is smaller than twice that lower bound.
