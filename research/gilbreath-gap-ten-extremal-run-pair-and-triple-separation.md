@@ -36,11 +36,11 @@ function addr(v) {
  }
  return [a,m];
 }
-const A=V.map(v=>addr(v)[0]), Q=addr(V[0])[1];
+const addresses=V.map(v=>addr(v)[0]), Q=addr(V[0])[1];
 assert(Q===304250263527210n);
 const lists=[];
 for(let i=0;i<6;i++)for(let j=0;j<6;j++)
- lists.push([(A[j]-A[i]+Q)%Q || Q,i,j]);
+ lists.push([(addresses[j]-addresses[i]+Q)%Q || Q,i,j]);
 lists.sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0);
 const mask=V.map(v=>hi.map(p=>v.reduce((b,x)=>b|(1n<<BigInt(x%p)),0n)));
 const full=hi.map(p=>(1n<<BigInt(p))-1n);
