@@ -83,3 +83,39 @@ console.log(B,A);
 ```
 
 The proof and replay separate three objects that can otherwise be mistaken for one another: the rank of a pool of branch reads, the private holes of a minimal OR-cover, and the occurrence of a physical prime stretch. For the next compile question, rank certifies XOR control on a fixed wheel; a prescribed forbidden-subfamily pattern still needs a separate OR construction.
+
+## Addendum: the exact tiling prime 3,617
+
+The [disjoint eight-cell cover at 3,617](https://github.com/eliottcassidy2000/math/blob/e837cdfdeea80a8af454254d50541d43901f308c/research/gilbreath-width-eight-optimal-wheel-covers-via-coset-tiling.md) behaves differently from 65,537. On any prime with eight distinct log residues of 1,...,8 modulo 8 and D=(X+1)^7, the unconstrained kernel is constant on eighth-power lanes, with even parity across the eight lane flags. Indeed (X+1)D=X^8+1 implies period eight, and D=1+X+...+X^7 means even parity. If h lanes are unvisited by the prefix, the remaining dimension is max(0,h−1). When h≥2 the smallest invisible change is exactly two whole lanes, and h−1 extra address pins in distinct missed lanes are necessary and sufficient to restore full rank.
+
+If C+5 is nonzero, the second block already pins all eight lanes, because its eight addresses are a dilated tile. The only possible exceptional ratio is C=−5. Its nonzero prefix residues in the seam frame are 5,9,14,18,23,27,32,36. At 3,617 these hit six lanes, so exactly one ratio has a defect; a whole pair of lanes (**904** marks) is its unique blind change. One extra address pin repairs it. In contrast, the ratio C=−1 attaining the 451-arm cover has full binary rank on its holes.
+
+Exact replay for five example primes (in order, exceptional dimensions 1,2,2,1,1):
+```js
+function gcd(a,b){
+ const deg=n=>n.toString(2).length-1;
+ while(b){
+  const k=deg(b);let l;
+  while(a&&(l=deg(a))>=k)a^=b<<BigInt(l-k);
+  [a,b]=[b,a];
+ }
+ return a;
+}
+const out=[];
+for(const p of [3617,5417,6257,7433,15377]){
+ for(let d=2;d*d<=p;d++)if(p%d===0)throw Error("not prime");
+ const a=new Int32Array(p);let x=1;
+ for(let i=0;i<p-1;i++,x=x*3%p){
+  if(i&&x===1)throw Error("order");
+  a[x]=i;
+ }
+ if(x!==1)throw Error("order");
+ const L=Array.from(a.slice(1,9));
+ if(new Set(L.map(j=>j%8)).size!==8)throw Error("tiling");
+ const F=L.reduce((v,j)=>v^(1n<<BigInt(j)),0n);
+ if(gcd(F,(1n<<BigInt(p-1))^1n)!==255n)throw Error("gcd");
+ const pinned=new Set([5,9,14,18,23,27,32,36].map(z=>a[z]%8));
+ out.push(Math.max(0,7-pinned.size));
+}
+if(String(out)!=="1,2,2,1,1")throw Error(out);
+```
