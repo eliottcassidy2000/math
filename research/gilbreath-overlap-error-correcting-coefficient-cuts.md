@@ -9,3 +9,19 @@ In particular e wrong reports and s erasures can be corrected for the target iff
 **Optimal number with repeats.** For the Pascal jump vector the nonzero addresses come in opposite pairs under reflection. If there are k such addresses, each singleton is charged and must have degree at least d=2e+s+1. Counting endpoints forces at least kd/2 reports. Query each opposite mirror pair d times to attain that number: any charged cut must separate at least one mirror pair. Thus the noiseless optimum scales by exactly d, in the fixed-query model with independent report fault slots. Reusing the same acquisition is not an independent repeat when faults are correlated.
 
 For an overlap row of width 2^r and overlap modulus 4 the nominal cost is 2^(r−1); with one report error it is 3·2^(r−1). This result does not prove a Gilbreath height bound. The analogous marked-arithmetic principle is that a coherent local read can leave large neutral fibers, but a fault set is permitted exactly when it cannot disconnect a component carrying nonzero joint charge.
+
+## Exact optimum with no repeated intervals
+
+Suppose there are L available prefix addresses (every pair is an allowed interval), k>0 nonzero Pascal jump addresses, and d=2e+s+1. Use distinct report intervals only. The exact optimum number is
+`kd/2` for `1≤d≤k−1`, and `kd−k(k−1)/2` for `k≤d≤L−1`.
+For d≥L the task is impossible. Unlike the repeat construction above, each edge below is an independent address pair.
+
+The singleton charged cuts force degree at least d at all k nonzero addresses. This gives the first lower bound, and gives the second because at most k(k−1)/2 distinct edges can be counted twice when summing those degrees. It also gives the impossibility beyond L−1.
+
+For d=1 use an opposite-pair matching. For 2≤d≤k−1, place only the k charged addresses around a circle (not necessarily their physical order; every pair is usable). Join the nearest floor(d/2) sites in either direction, except that for odd d additionally join antipodes. Here k is even by reflection of Pascal jumps. For even d the two neighbor lists are disjoint; for odd d the antipodes are distinct from the other neighbors. This gives a connected vertex-transitive d-regular graph with kd/2 edges. Its edge connectivity is d, by the elementary argument below. The isolated unused zero addresses carry no charge.
+
+For k≤d≤L−1, make the k charged sites a clique and join every site in it to the same t=d−k+1 zero addresses. Nothing else is needed. If a cut puts r charged sites on one side, 1≤r≤k−1, it cuts at least `r(k−r)+t min(r,k−r)` edges. With u=min(r,k−r), this is u(k+t−u)≥k+t−1=d. A side with all or none of the charged sites has charge zero. This realizes the second lower bound.
+
+To verify the edge-connectivity statement without additional results, take a smallest-cardinality shore S of a minimum nontrivial cut λ in a connected vertex-transitive d-regular graph. Then |S|≤k/2. Two distinct translates cannot intersect: their union is proper, and cut submodularity would make their nonempty intersection another minimum shore, smaller than S. The translates therefore partition the graph. Transitivity of the stabilizer on S shows that every vertex in S has the same internal degree, at most |S|−1, and at least one external edge. For b=|S|, if b≥d then λ≥b≥d, and if b<d then λ≥b(d−b+1)≥d. The one-vertex cut gives equality.
+
+For instance, if all but two charged jumps cancel and one wrong report is allowed, three repeated copies of a single interval would suffice, but distinct reports need five: the marked pair's own interval and two common auxiliary addresses. For a dyadic width n≥4 at overlap modulus 4 there are k=n charged prefix addresses, so one wrong report needs exactly 3n/2 *distinct* intervals. These statements are fixed-bank counts; they do not include constraints from the other rows of a prime tape.
