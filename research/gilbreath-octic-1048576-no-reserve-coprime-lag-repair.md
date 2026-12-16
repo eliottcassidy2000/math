@@ -117,3 +117,98 @@ for(let k=0;k<=6;k++){
  if(q)throw Error("original probe quotient");
 }
 ```
+
+## Second witness: (32,192) with 302 unreserved toggles
+
+The same method works for (32,192) at the same translation and width, using 34 disjoint moves touching 302 physical slots. The final subset contains 40,926 flips. The last pair of moves pays −(15·7969+8·14807)=−237991 at grade four. This second replay also verifies both the full target jet and the original probe quotient.
+
+```js
+// Case (32,192) at a=96768. All addresses below are pair slots.
+const b=131072, h=48384, H=[0,32,192,224].map(i=>2*h+i);
+const off=new Set(H.map(i=>i>>1));
+const D=663238356278803721811604712862049617655932363194096282565120381419520n;
+const W=[
+224947838755738688956270753572260409346317802765213862351957391310848n,
+-607473147190475973513040125644303535459356131936696442956917327790080n,
+-612570489541349540021071282302338375713955959735480162093810046730240n,
+-7n*D/8n,-7n*D/8n,
+-218773584580572081033311819264593053988502531633997536700817251237888n,
+7n*D/8n,
+-198252452707186261316878328958529107352336227069453554616512261652480n
+];
+const S=new Uint8Array(b);
+let st=9351, acc=D;
+const rr=()=>((st=(Math.imul(st,1664525)+1013904223)|0)>>>0)/4294967296;
+for(let j=0;j<b;j+=32){
+ const ids=[];
+ for(let k=j;k<j+32;k++)if(!off.has(k))ids.push(k);
+ const v=acc+BigInt(ids.length)*(D+W[j>>14]),k=Number(v/(2n*D));acc=v%(2n*D);
+ for(let i=0;i<k;i++){
+  let t=i+Math.floor((ids.length-i)*rr()),p=ids[t];ids[t]=ids[i];S[p]=1;
+ }
+}
+const moves = [[1,99497,[5496],1],
+[2,129712,[450,900],-1],
+[2,130965,[23,46],-1],
+[2,367,[1,3],-1],
+[2,131012,[1,3],-1],
+[2,131043,[1,2],-1],
+[2,130979,[1,2],-1],
+[2,58162,[1,2],-1],
+[2,130975,[1,2],-1],
+[2,130950,[1,2],-1],
+[2,130936,[1,2],-1],
+[2,130931,[1,2],-1],
+[2,60735,[1,2],-1],
+[2,74154,[1,2],-1],
+[3,40039,[6645,13290,26580],-1],
+[3,128993,[232,464,928],-1],
+[3,130361,[46,92,184],-1],
+[3,130777,[18,36,72],-1],
+[3,130711,[7,14,28],-1],
+[3,128947,[4,8,16],-1],
+[3,130830,[3,6,12],-1],
+[3,1936,[1,3,19],-1],
+[3,314,[1,2,29],-1],
+[4,82337,[3063,6126,12252,24504],-1],
+[4,82858,[1188,2376,4752,9504],-1],
+[4,7176,[359,718,1436,2872],-1],
+[4,9254,[42,84,168,336],-1],
+[4,123321,[28,56,112,224],-1],
+[4,125561,[22,44,88,176],-1],
+[4,2839,[18,36,72,144],-1],
+[4,129729,[9,18,36,72],-1],
+[4,82194,[6,12,24,48],-1],
+[4,86316,[1,3,5,7969],-1],
+[4,115182,[1,2,4,14807],-1]];
+const touched=new Set();
+for(const [k,j,ds,sgn] of moves){
+ let terms=[[j,sgn]];
+ for(const d of ds)terms=[...terms.map(([p,v])=>[p,-v]),...terms.map(([p,v])=>[p+d,v])];
+ if(ds.length!==k)throw Error("grade");
+ for(const [p,v] of terms){
+  if(p<0||p>=b||off.has(p)||touched.has(p)||S[p]!==Number(v<0))throw Error("unavailable toggle");
+  touched.add(p); S[p]^=1;
+ }
+}
+if(touched.size!==302)throw Error("toggle count");
+function C(x,k){
+ x=BigInt(x); let v=1n;
+ for(let s=1n;s<=k;s++)v=v*(x+1n-s)/s;
+ return v;
+}
+// Two independent targets: the integral Newton jet, and the original stencils.
+let J=Array(5).fill(0n), R=Array(5).fill(0n);
+for(let j=0;j<b;j++)if(!off.has(j))for(let k=0;k<5;k++){
+ if(S[j])J[k]+=C(j,k);
+ R[k]+=(S[j]?-1n:1n)*C(8*j,k);
+}
+if(J.join()!=="40926,3102832264,158773707619846,5682468285358998470,155532927388439999282005")throw Error("Newton jet");
+const A=k=>k<0?0n:H.reduce((v,j,i)=>v+BigInt([1,-1,-1,1][i])*C(4*j,k),0n);
+const L=k=>k<0?0n:H.reduce((v,j,i)=>v+BigInt((5>>i&1)*2-1)*C(4*(j^1),k),0n);
+for(let k=0;k<=6;k++){
+ let q=2n*A(k)+A(k-1)-L(k-1);
+ for(let r=1;r<=4&&r<k;r++)q-=C(4,r)*R[k-r-1];
+ if(q)throw Error("original probe quotient");
+}
+```
