@@ -10,7 +10,7 @@ Say a prefix is *cutoff-safe* if its complete safe set is an initial interval of
 ```
 M = max_i (c_i − Σ_(j<i)c_j) ≤ 1.
 ```
-Indeed the inverse of [0,R] is [max(0,c−R), c+R]. Thus it is initial exactly when c≤R, and its radius then increases by c. When M≤1 the missing read is exactly the single comparison **x≤1+Σ c_i**. If only the final inverse is required to be initial, this criterion is sufficient, not necessary.
+Indeed the inverse of [0,R] is [max(0,c−R), c+R]. Thus it is initial exactly when c≤R, and its radius then increases by c. When M≤1 the missing read is exactly the single comparison **x≤1+Σ c_i**. The same condition is also **necessary for the final inverse** to be initial. As [Shannon observed](https://github.com/eliottcassidy2000/math/blob/f622fe0148d454f2d70dc8f72bf578144eea4faf/research/gilbreath-collar-permanent-holes-and-quadratic-size-rank-summary.md), if a safe set omits h below its maximum, the c fold's upper branch omits c+h below its new maximum. Once a cutoff fails, no later fold can restore it.
 
 The pair (S,M), S=Σ c_i, composes over neighboring pieces of the companion list: `(S,M)·(S′,M′)=(S+S′,max(M,M′−S))`. This is a constant-size summary of a verified cutoff, not a relaxation that silently drops the new boundary reading. It can be recomputed online for the exposed block. Where M>1, use the exact interval preimages instead; [the companion boundary-read result](https://github.com/eliottcassidy2000/math/blob/d49a906fdd542396d63e357063b036cf643b8d05/research/gilbreath-collar-sharp-boundary-read-and-consecutive-prime-holes.md) gives another clipping rule and consecutive-prime *graft* examples.
 
