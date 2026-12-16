@@ -1,0 +1,5 @@
+# Cubic Frobenius: classify every median, not only the extremes
+
+[Full proof on the absolute-shtuka track](https://github.com/eliottcassidy2000/absolute-shtuka/blob/40a044e0b0a400c3fbbba70a2076bb506a2e8878/notes/cubic-frobenius-all-median-fibers-descended-grassmannian.md). In finite-dimensional linear charts, quotient the greatest median U by the least median L. The three subspaces project to two complementary axes and a diagonal in E⊕E. The simultaneous rank-geodesic equalities force each intermediate median to be D⊕D, not any intermediate subspace. The cyclic semilinear action separates as a constant order-three matrix and a descended semilinear map of E. Thus the fixed medians form the subspace lattice over the base field, with one Gaussian-binomial rank count and compulsory rank increments of two.
+
+This is a classification of the equality fiber at the median threshold inside the same-prime comparison; it does not replace cross-prime transport, an arithmetic height bound, or the geometric inputs. The pairwise price alone cannot discover the defect dimension δ=dim(U/L)/2.
