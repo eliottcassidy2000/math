@@ -4,7 +4,7 @@ The [cross-driver fan reduction](https://github.com/eliottcassidy2000/math/blob/
 
 ## Elementary factor argument
 
-Suppose R_x(3)=R_y(n), with x>y≥2 and x a prime power. For odd y, x may also be even but R_x(3) is always odd, so n is odd. For y=2 and n even, the equation would give the square 2^n=x²+x+2 strictly between x² and (x+1)². Thus either way write n=2d+1 with d≥2. Set Q=y^d. Subtract one:
+Suppose R_x(3)=R_y(n), with x>y≥2 and x a prime power. This argument covers odd n, odd y, or y=2. For odd y, x may also be even but R_x(3) is always odd, so n is odd. For y=2 and n even, the equation would give the square 2^n=x²+x+2 strictly between x² and (x+1)². In the stated cases write n=2d+1 with d≥2. Set Q=y^d. Subtract one:
 ```
 x(x+1) = y · R_y(d) · (Q+1).
 ```
