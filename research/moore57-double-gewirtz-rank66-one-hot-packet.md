@@ -1,5 +1,7 @@
 # At double-Gewirtz rank 66, the 33-color case has one hot packet
 
+**Superseded as a live boundary:** the [later rank-73 floor](https://github.com/eliottcassidy2000/math/blob/1ab27ad6257b5d5b0d35e33307d30aca6fc06865/research/moore57-gewirtz-no-eight-nine-palette-rank-at-least-73.md) rules out rank 66 entirely. The calculation below records the zero-slack two-color packet mechanism.
+
 The [rank-66 floor](https://github.com/eliottcassidy2000/math/blob/b247ee937e244278abecbc72a54d9f7bade9bc68/research/moore57-double-gewirtz-rank-66-all-characteristics.md) holds for any coefficient field if both Gewirtz marks exist. At rank 66, **33, 34, or 36 persistent colors** remain arithmetically possible, always with undirected double overlap 2,900. For 33 colors, all nonpersistent colors fall into eleven fixed two-color packets, and **exactly one** such packet carries all residual displacement units at both ends. At least 24 of its 28 marked ordered row pairs (and likewise column pairs) have displacement 20 on the opposite side. This is a constraint on rank-66 completions, not an exclusion of rank 66.
 
 ## The boundary census
