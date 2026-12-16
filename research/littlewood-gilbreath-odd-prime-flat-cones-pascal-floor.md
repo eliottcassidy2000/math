@@ -36,3 +36,23 @@ Use the half-gaps starting from 3, with depth counted after the half-gap row. Fo
 |7|0|0|0|
 
 Any deeper full flat cone would contain a flat depth-seven subcone, so there are none deeper inside this finite prefix. A witness at depth six starts at prime 752207 and has top half-gaps (22,6,5,4,3,2,1), with apex 15. No uniform prime-run inference follows. In particular the lack of flat cones does **not** exclude odd-divisible apices in nonflat cones; it shows why a proof relying only on globally unsigned strip ranks would miss nearly all real odd-prime chambers. The next test is to keep the nontrivial diamond quotients rather than discard those cones.
+
+## Nonflat extension: exact minimum residual signs, allowing ties
+
+For the plane graph of the cone, attach to each face the XOR of its incident corrected sign bits (count boundary edge incidences, not just distinct edges). Include the exterior. Call the set of odd faces T. For fixed comparison signs, changing a cell gauge toggles the cut at that vertex. Two corrected edge sets with the same face parities differ by a cut: the bounded facial circuits generate the binary cycle space, and the orthogonal complement of the cycle space is the cut space. Thus the possible residual sign sets are exactly the dual T-joins, and their minimum edge weight is the exact cost of retaining residual signs. This is the fixed-sign planar duality behind [Hadlock's planar max-cut algorithm](https://doi.org/10.1137/0204019).
+
+A tie may toggle the two edges into its child simultaneously for free. Their dual boundaries share a face, so together they move the odd-face set at the two other endpoints (or do nothing if the endpoints coincide). Adjoin a **zero-cost dual edge** between those two endpoints for each tie, and take the minimum T-join in this enlarged dual. This gives the exact optimum over both choices of tie signs and gauges: selecting zero-cost edges specifies which tie signs changed, and the paid edges then give the residual for that chosen signing. Conversely every choice of tie signs and gauge constructs such a join. Contracting the zero-cost edges and then pairing defects by shortest paths computes the same minimum (a zero-cost component retains the parity of its number of defects). All edges may instead be individually weighted to protect selected transfers. There is no probabilistic assumption about signs. This repair is a coordinate and bookkeeping operation, not a change to the absolute-difference tape.
+
+If the minimum unweighted cost is k, the transfer from the top row to any selected outputs in that cone, with the same gauges on inputs and outputs, differs from ordinary signed Pascal transfer by a matrix of rank at most k over any odd field. Change the k marked edges one at a time: the change through a single directed edge is the outer product of the incoming transfer to its parent and the outgoing transfer from its child to the selected outputs. The transfers are evaluated in the current graph at that step. This yields a deterministic rank-loss allowance, not an assertion that the probability of the input is uniform in its realized chamber.
+
+Actual-prime replay through the same cutoff, now allowing free choices at ties:
+
+| Depth | cost 0 | cost 1 | cost 2 | cost 3 | cost 4 | improved over always taking + at ties |
+|--:|--:|--:|--:|--:|--:|--:|
+|2|54118|94811|0|0|0|5005|
+|3|8565|81992|58371|0|0|7686|
+|4|762|12241|58036|53901|23987|20141|
+
+At depth 4, the first cone (starting at prime 3) improves from 3 to 2; the next cone (starting at 5) has the same number of face defects with the fixed signing but still costs 3. An example without ties at depth 3 starts at 5: (1,2,1,2) has two defects and costs 2, while (1,1,2,1) starting at 3 also has two defects in the chosen signing and costs 1 even before freeing its ties. The spatial arrangement of the defects matters even when their count agrees.
+
+Reproduce the calculation by labeling a child by (d,i), where d is its depth and i its index from the left. The bounded face with (r,i) on the top row's left of the diamond uses the two edges (r+1,i,right), (r+1,i+1,left) and both edges into (r+2,i). Attach every unassigned face incidence to the exterior. Choose + at all ties initially and calculate the defect mask by XORing the two dual boundaries at every negative gate. Then use all-pairs shortest paths with unit physical costs and zero tie arcs. Match the defect mask by taking its first set bit and minimizing over all possible partners recursively. Matching and T-join optima agree: a join decomposes into paths between paired defects plus removable cycles; conversely XORing the chosen paths yields a join of no greater cost.
