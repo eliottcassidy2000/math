@@ -1,0 +1,7 @@
+# Where a transverse digit survives and a transported digit does not
+
+[Original Project 04 symbol ledger and complete proof](https://github.com/eliottcassidy2000/absolute-shtuka/blob/f9423299804929d5f923289eca5823ad115d11df/sources/heraclitus_project04_valuation_transport_derivative_precision.md). This continues the pencil-jet discussion, but changes from a transverse derivative on scalar polynomial data to the lift of the *base* Euler derivative along a separable map of formal discs.
+
+If t=f(s), e=ord_s(t), d=ord_s(f'), the sharp defect is L=d−e+1. The Euler operator pulls back to a unit times s^(1−L)∂_s. A first effective difference at degree j moves to j−L, with indices divisible by the characteristic invisible. Defects add with ramification scaling in towers. Integral-ring preservation and preservation of the entire filtration have thresholds er≥d and er≥d+1 for δt of base order r. This distinguishes the two original Lean valuation branches, and the unit-branch transfer cannot be inferred just from commutation with the field inclusion (already t=s² over Q). The original result has an explicit extra transfer hypothesis.
+
+The [Witt ghost bank](https://github.com/eliottcassidy2000/math/blob/ff27691b0b5adc527000e152ebc1f8b8e9794fc9/05-knowledge/results/shannon_habiro_full_witt_jet_cover_degree_20261211.md) discards p-divisible indices without the transport defect. Here index erasure and order loss are independent. Neither supplies a universal geometric comparison across primes.
