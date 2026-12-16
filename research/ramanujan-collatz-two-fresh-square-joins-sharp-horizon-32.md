@@ -37,7 +37,7 @@ E = 1396758314638357
 u = (x^2-C)/A
 n = 28633905319903232 + 58498535041007616 u - 5.
 ```
-The matrix preserves (3x^2-2y^2); binary modular powering gives (x\equiv42399769442306078\pmod A), whose square is (C\pmod A). Its entries are positive and (x^2>C) already at the twentieth power, so (u) is a nonnegative **integer**. The same norm identity gives (y^2=(3A/2)u+D) identically. Adding any nonnegative multiple of (15472074946510848) to (E) gives further witnesses: the matrix to that power fixes ((2,1)\bmod A), checkable by the same finite binary powering. The huge exponent is only a compact representation and is not asserted to be the smallest witness. The maximum of the two lengths is therefore optimally 32. Ordinary joins, unbounded stopping times and the Collatz conjecture are not addressed by this result.
+The matrix preserves (3x^2-2y^2); binary modular powering gives (x\equiv42399769442306078\pmod A), whose square is (C\pmod A). Its entries are positive and (x^2>C) already at the twentieth power, so (u) is a nonnegative **integer**. The same norm identity gives (y^2=(3A/2)u+D) identically. Adding any nonnegative multiple of (15472074946510848) to (E) gives further witnesses: the matrix to that power fixes ((2,1)\bmod A), checkable by the same finite binary powering. The exponent is a compact representation. The addendum classifies exponents for these specific tapes at k=7, not across other length-32 tape pairs. The maximum of the two lengths is therefore optimally 32. Ordinary joins, unbounded stopping times and the Collatz conjecture are not addressed by this result.
 
 ## Independent affine-path and modular witness replay (Python 3)
 
@@ -162,5 +162,58 @@ int main(int argc,char**argv){
  }
  cerr<<"PAIRS ";for(auto [k,n]:hist)cerr<<k<<':'<<n<<' ';cerr<<endl;
 }
+
+```
+
+## Addendum: the full exponent bank for these two tapes at k=7
+
+Both tapes have length 32 and 21 odd inverse moves. In general the matching pair of length and odd count forces the raw sum slopes to be in ratio 3:2, independent of the order of inverse moves: a landing's slope and its rival's slope sum to (3/2)^j (1+2^length/3^oddcount). The intercepts carry the tape order. This gives a way to look for small discriminants before trying general Pell machinery.
+
+There are exactly two positive-root Pell orbits, represented by (2,1) and (6,7). Indeed 3x+y√6 has norm 30. Reduce it by powers of 5+2√6 into [√30,(5+2√6)√30). The new x,y are integral, with 1≤x≤9 and 0≤y≤10. Direct substitution gives exactly those two representatives. Positive x,y in each orbit use nonnegative exponents.
+
+For each representative, **16 exponent classes modulo 15472074946510848** are marked, exactly. The least exponents are 1396758314638357 and 1641073702077031 respectively, so the displayed witness is the least seed for these two tapes at k=7. This does not claim it is the least seed among all tape pairs. To check completeness, factor A as 2^23 times p=14755320499. Over the odd prime the two square-root choices for each coordinate give at most four solutions of the fixed-norm condition. On a split norm torus one coordinate 3x+√6 y recovers both, and the checked multiplier has order p−1, so the four verified phases exhaust the odd possibilities. The dyadic orbit closes after 2^21 steps and has eight marked phases. Exactly 16 pairs of phases agree on the parity needed to glue them. The norm and original affine replay then give genuine integer witnesses, not just a count of local tests.
+
+```python
+from math import gcd, lcm
+
+p=14755320499
+C=60586259651158916
+A=123776599580475392
+T2=2097152
+P=p-1
+Q=lcm(T2,P)
+s=3423591948
+U=(5+2*s)%p
+assert all(p%i for i in range(2,121472))
+assert s*s%p==6
+assert P==2*3*1523*1614721
+assert all(all(q%d for d in range(2,int(q**.5)+1)) for q in (2,3,1523,1614721))
+assert all(pow(U,P//q,p)!=1 for q in (2,3,1523,1614721))
+assert [(x,y) for x in range(1,10) for y in range(11) if 3*x*x-2*y*y==10]==[(2,1),(6,7)]
+for (x,y),odd,expect in [
+ ((2,1),[5666050279,4920977179,12298637428,13043710528],1396758314638357),
+ ((6,7),[9834343318,9089270218,1711609969,2456683069],1641073702077031)]:
+    # 3x+sqrt(6)y determines the other coordinate on this norm-30 conic.
+    t0=(3*x+s*y)%p
+    for e in odd:
+        t=t0*pow(U,e,p)%p
+        X=(t+30*pow(t,-1,p))*pow(6,-1,p)%p
+        assert (X*X-C)%p==0
+    assert len(set(odd))==4 # exactly 2 choices of x, 2 of y
+    z,w=x,y
+    ev=[]
+    for e in range(T2):
+        if (z*z-C)%(2**23)==0: ev.append(e)
+        z,w=(5*z+4*w)%2**23,(6*z+5*w)%2**23
+    assert (z,w)==(x,y)
+    assert len(ev)==8
+    classes=set()
+    g=gcd(P,T2)
+    for e in odd:
+        for r in ev:
+            if (e-r)%g==0:
+                classes.add((r+T2*((e-r)//g*pow(T2//g,-1,P//g)%(P//g)))%Q)
+    assert len(classes)==16 and min(classes)==expect
+    print(Q, len(classes), min(classes))
 
 ```
