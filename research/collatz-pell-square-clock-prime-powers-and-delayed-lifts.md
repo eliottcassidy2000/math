@@ -75,3 +75,27 @@ for(let p=2;p<=lim;p++){
 if(JSON.stringify(hits)!=="[[7,4],[523,87]]")throw Error("exception bank");
 
 ```
+
+## The large marked denominator prime: one seed digit per exponent digit
+
+For the fixed pair write $P=14755320499$, $J=3^{20}$, $K=92064214136$ and $B(e)=(8Jv_e^2+K)/P$. The [four integrality classes](https://github.com/eliottcassidy2000/abstract-structures/blob/78783b0492138447b9696b81106d292f45a2fc85/concepts/guarded-computation/collatz-third-square-join-61-common-pell-phases.md) are $e=e_0+(P-1)t$. On **each** of them the seed map is a $P$-adic isometry onto $\mathbb Z_P$:
+$$
+v_P\!\left(B(e_0+(P-1)t)-B(e_0+(P-1)t')\right)=v_P(t-t').
+$$
+In particular each residue of B at this special place occurs on every base branch. The local tests at P can be tested directly on the seed coordinate, without dropping the shared states for primes whose clock periods have a P factor.
+
+Indeed $U^{P-1}\equiv1+P\cdot5267276133s\bmod P^2$, so the s coefficient of $U^{(P-1)(t-t')}$ has valuation $1+v_P(t-t')$, by the binomial argument above. The constant coefficient minus one has higher valuation: the norm is one and the constant coefficient plus one is a unit. All four base states have nonzero u and v mod P, and multiplication by $U^{P-1}$ preserves those residues. Thus the v-coordinate difference has valuation $1+v_P(t-t')$, the sum is a unit, and division by P gives the identity. Finite injectivity at every depth implies bijectivity, and the finite bijections are compatible. More specifically, any fixed compatible exponent constraint of period coprime to P still permits all of these local seed values, by applying CRT on t. This does not assert a global square, or that arbitrary periods coprime only to the other clock primes can be ignored.
+
+```js
+const P=14755320499n, M=P*P, J=3n**20n,K=92064214136n;
+const R=pw(U,P-1n,M);
+if(R[0]!==1n||R[1]!==5267276133n*P)throw Error("seed lift");
+const A=[4920977179n,13043710528n,5666050279n,12298637428n];
+const slope=[24773924n,14730546575n,14730546575n,24773924n];
+function seed(e){
+ const [u,v]=mul([1n,1n],pw(U,e,M),M),z=mod(8n*J*v*v+K,M);
+ if(z%P||u%P===0n||v%P===0n)throw Error("base");
+ return z/P;
+}
+A.forEach((e,i)=>{if(mod(seed(e+P-1n)-seed(e),P)!==slope[i])throw Error("slope");});
+```
