@@ -41,3 +41,11 @@ return {n:String(n),m:String(y),z:String(z),h};
 }
 const w=example(4,4,1,5);if(w.n!=="378676623"||w.m!=="295174143"||w.z!=="1917050408")throw Error("example");
 ```
+
+## Allow more shelves: a linear even budget
+
+There is a further improvement if the number of shelves may grow. Take shifted meeting height 3^r q as above. After j odd inverse moves write the shifted height symbolically as funded term 2^d·3^(r−j)q minus sigma times an integer C, initially C=0. For j<r retain C≡0 mod 3. Before the next O choose an even-length run E^a; the new carry after O is
+```
+C' = 2(2^a(C+1)−1)/3.
+```
+Use a∈{2,4,6} at the first stage, to ensure leaving the original rail, and a∈{0,2,4} thereafter. Since 4 has order three modulo nine and C+1≡1 mod 3, these three choices run through 1,4,7 mod nine in 2^a(C+1). Therefore C' can have any prescribed residue mod three. Prescribe zero at the first r−1 stages and one at the r-th. The E budget is at most 4r+2, and all funded O moves are legal for every q. At the end choose h with 2^e(2/3)^h<1, where e is the total even budget. The last h O moves are authenticated by one unit condition 2^(e+r)q≡sigma C mod 3^h. As before it furnishes infinitely many larger seeds and a smaller positive common-source witness. Thus both the even budget and the full inverse word length are O(r), for an infinite residue family at each depth. This does not cover all units q.
