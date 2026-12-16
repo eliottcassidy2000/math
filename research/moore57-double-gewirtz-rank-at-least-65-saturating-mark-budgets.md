@@ -12,3 +12,26 @@ Read the oriented doubly marked overlap T by ordered marked row pairs. Put W=(T�
 Hence m≤36. The partition inequality gives m ≥ 55−2(r−55), where r is reshuffle rank over any field. Combining them gives **r≥65**. No feasibility is claimed at r=65.
 
 This uses reversal, local budgets, and the global trace in that order. Averaging the displacements before identifying inverse colors would not distinguish the m=38 case.
+
+## Equality at rank 65: the 2,900 overlap returns, for a different reason
+
+The two orientations of W can be intersected before admitting a row-star profile. The following exact replay also tests m=35 and 36. Use tuple (h,z,s,t,u,v) for high–high, middle–middle, high–middle, middle–high, middle–low, and low–middle, in row/column order. Inversion forces all except h to be even. The row and column budgets are a and b. The same scalar W is read from either orientation, so it must lie in both intervals. The unique surviving tuple for m≥35 has m=36, eighteen persistent low–middle colors and eighteen middle–low, and W=220. Thus **if rank 65 is attained**, there are exactly 36 persistent colors and the **undirected overlap is 2,900**. In either orientation the residual budget spends 76 of its 112 weighted units across marked row pairs.
+
+```python
+out = []
+for m in range(35, 41):
+    for h in range(m % 2, m+1, 2):
+        for z in range(0, m-h+1, 2):
+            for s in range(0, m-h-z+1, 2):
+                for t in range(0, m-h-z-s+1, 2):
+                    for u in range(0, m-h-z-s-t+1, 2):
+                        v = m-h-z-s-t-u
+                        a, b = 2*h+z+2*s+t+u, 2*h+z+s+2*t+v
+                        if max(a,b) > 20: continue
+                        wr = 40*h+14*z+20*s+28*t+8*v
+                        wc = 40*h+14*z+28*s+20*t+8*u
+                        lo, hi = max(wr,wc), min(wr+56*(20-b),wc+56*(20-a))
+                        for W in range(40, hi+1, 90):
+                            if W >= lo: out.append((m,h,z,s,t,u,v,W))
+assert out == [(36,0,0,0,0,18,18,220)]
+```
