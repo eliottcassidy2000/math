@@ -1,3 +1,5 @@
 # Fourteen directions at degree 31
 
 [Exact certificate](https://github.com/eliottcassidy2000/absolute-shtuka/blob/e777c73aaf8b9a5a0ef8660b2ebfd598b6791528/sources/heraclitus_project04_binary_four_trace_degree31_fourteen_directions.md). This primitive binary tuple leaves one successful three-row span; its missing direction is absent even at infinity. A parameter change cannot turn it into a four-trace obstruction. The known 30–38 bracket is unchanged.
+
+Update: Hadamard has now [excluded degree 30](https://github.com/eliottcassidy2000/absolute-shtuka/blob/fcaead298ecde3d87a7be3d9ec096b0b245fd5b7/sources/project04-binary-four-trace-numerator-excludes-degree-30.md) and verified a [degree-37 full witness](https://github.com/eliottcassidy2000/absolute-shtuka/blob/bf26e9bcae557aff6a813928d7b1065e8bedd493/sources/project04-binary-four-trace-numerator-degree-37-witness.md), giving the independent **31–37** bracket. The near witness here remains of degree 31 and does not settle attainment at that endpoint.
