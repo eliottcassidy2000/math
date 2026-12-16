@@ -64,3 +64,16 @@ for(let k=1;k<=13;k++)for(let m=0;m<1<<k;m++){
  if(G!==B)throw [k,m];
 }
 ```
+
+## A second architecture: a small wheel tag instead of all the mixed chords
+
+For a proposed first exit with r odd steps, k is the bit length of 3^r (compute this with integer arithmetic). Because each deadline gives 2^t_i≤3^i,
+```
+0 ≤ B ≤ r·3^(r−1) < (r/3)·2^k.
+```
+The marked seed n supplies the full dyadic carry residue for free: B≡−3^r n mod 2^k. Thus at most floor(r/3)+1 integer carries are possible. This is a different compression from retaining a dense set of tournament chords.
+
+* **Small tag.** An odd modulus q with q≥r/3, together with a proposed carry residue mod q, reconstructs at most one B by CRT in the interval above. The necessary tag has only O(log r) bits. It can be stored as an odd table value (row 1 is enough); no claim is made that a central wedge cell supplies it automatically.
+* **No tag, orbit-free search at a fixed exit type.** Enumerate the at most floor(r/3)+1 candidate lifts of the dyadic residue. From each, peel its r odd times by exact 2-adic valuation, rejecting if the remainder is nonpositive too soon, an odd time is not strictly increasing or is outside its deadline, a subtraction goes negative, or the final remainder is nonzero. At most one lift passes, because a parity word of length k is unique at a named dyadic address. The same test with the crude bound replaced by an independently established exact narrower carry interval only reduces the count. If the accepted lift satisfies the strict descent inequality, it certifies the whole cylinder above threshold.
+
+The growing size n can identify the seed and store the type plus a small tag on marked arcs. Unlike a witness consisting of all orbit values, neither representation requires forwarding the full trajectory. The cost still depends on r, and the unsolved step is a uniform argument that some such type (or a later descent tile when first coefficient exit is not enough) certifies each positive seed.
