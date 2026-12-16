@@ -34,3 +34,24 @@ At one fixed depth, put an edge between the two endpoints of every recorded inte
 For two spans 0<a≤b with g=gcd(a,b)<a, all their translates in a finite row of N sites suffice to link every pair in each residue class modulo g once N≥a+b−g, sharply. This is the [Fine–Wilf threshold](https://doi.org/10.1090/S0002-9939-1965-0174934-9) for recovering all the residue-class contrasts. Direct graph proof: contract length-a edges. On the a residues, the b-edges come from the first N−b start residues, capped at a. Full b-edges give cycles within each g-class. At the threshold the missing g start residues occupy distinct classes, so each cycle remains connected. One site below, g+1 consecutive starts are missing and one class loses two, making it disconnected. In particular a specific contrast can require fewer sites than this uniform threshold.
 
 Finally, **the actual integer overlap terms alone are insufficient**, even if all intervals and depths are supplied: compare the positive top tape (C,C,C,...) to (C+1,C,C,...). Their minima on every top edge coincide. Thereafter the first tape is all zero, while the second has one leftmost 1 and zeros elsewhere, still with exactly the same minima on every edge. The wall bits differ at every positive depth. Thus keep a parity bit from the endpoint part, or use an independently justified anchor; do not simply divide out the 2 and pool the overlap sums.
+
+## A mod-four collision, and the consecutive-prime check
+
+Periodically repeat the tape `10100010000000` and compare it to its shift by seven. The depth-one wall bits differ, but all Q(d,i,7) agree modulo four. Here is an exact check of the whole 16-row orbit:
+~~~js
+const first=[..."10100010000000"].map(Number);
+let a=first,depth=0;
+function Q(i){
+ let v=0;
+ for(let j=0;j<=7;j++)v+=2*a[(i+j)%14];
+ for(let j=0;j<7;j++)v-=a[(i+j)%14]^a[(i+j+1)%14];
+ return v;
+}
+do{
+ for(let i=0;i<14;i++)if((Q(i)-Q(i+7))%4)throw Error([depth,i]);
+ a=a.map((v,i)=>v^a[(i+1)%14]);
+ if(++depth>16)throw Error("orbit");
+}while(a.join("")!==first.join(""));
+if(depth!==16)throw Error(depth);
+~~~
+The same pair agrees for every span that is an odd multiple of seven, because concatenating an odd number of seven-edge reports incurs an even number of join corrections whose signed differences cancel pairwise. Full integer reads need not coincide. There is also an [actual consecutive-prime collision for all 28 fitting width-seven mod-four reads](https://github.com/eliottcassidy2000/math/blob/397278399eb1c6ae947e3e902adad27b611e5dd7/research/gilbreath-width-seven-mod-four-actual-prime-window-collision.md). This is separate from [the oriented whole-prefix certificate](https://github.com/eliottcassidy2000/math/blob/3ba4809ce5172b1131454d316e1ebc690ba74830/research/gilbreath-staggered-quadratic-overlap-wall-certificate.md).
