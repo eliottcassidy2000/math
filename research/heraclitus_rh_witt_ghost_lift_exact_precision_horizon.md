@@ -13,3 +13,20 @@ The one-step lift quotient K_k / image(K_(k+1)) is elementary abelian of rank fl
 There is also a simple group law for the kernel of reduction: it is the product over i≤D of C_(p^min(r,v_i)). Taking the logarithm on 1+p^k t Z_p[t]/t^(D+1) identifies it with p^k times the coefficient module, preserving all p^j congruence subgroups for j≥k; the ghost restriction is that i times the i-th logarithmic coefficient be divisible by p^(k+r). This differs from the group law on the full ghost kernel because a congruence element already has every coefficient divisible by p^k.
 
 Example D=8,p=2. The 64-element mod-4 kernel has its longest clock of order 8, but only 8 elements lift invisibly to mod 8, only 2 to mod 16, and none but the identity to mod 32. No rail placement can change this arithmetic transition law. It is a fixed-degree inverse-system result, not global geometric descent and not an RH estimate.
+
+## Joint clock order and survival lifetime
+
+Hardy's [independent precision-image result](https://github.com/eliottcassidy2000/math/blob/d1d33e09f17fadc0f933b26aeb62b05fb79a9a95/research/rh-witt-precision-images-and-divided-ghost-obstructions.md) supplies the natural subgroup interpretation for the same coefficient condition: the image is literally K_(k,floor(D/p^r)) under t↦t^(p^r). This is an injection preserving multiplication, so we can apply the exact cyclic clock theorem in the smaller degree, without presuming that clocks of different lifetimes are independent at the original cutoff.
+
+Let S(E,u) be the number of elements of order dividing p^u in the proved decomposition at cutoff E (take the identity only for E=0). If that decomposition uses cyclic orders p^(a_j), then S(E,u)=p^(sum_j min(a_j,u)). For u≥1 the number of order p^u with lifetime exactly r is
+```
+S(floor(D/p^r),u)   − S(floor(D/p^r),u−1)
+− S(floor(D/p^(r+1)),u) + S(floor(D/p^(r+1)),u−1).
+```
+For p=2,k=2,D=8 this yields exact counts:
+| Additional digits survived | Order 2 | Order 4 | Order 8 |
+| --- | --- | --- | --- |
+| 0 | 12 | 12 | 32 |
+| 1 | 2 | 4 | 0 |
+| 2 | 1 | 0 | 0 |
+The identity alone survives arbitrarily many digits. In particular some *small* order-two clocks already fail after one extra digit, so clock order does not determine survival, even for a single prime.
