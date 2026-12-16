@@ -33,6 +33,8 @@ Suppose the base record has been read and additional **nonadaptive contiguous se
 
 For depth 27, three runs of unmarked positions suffice and are necessary: [4,7], [12,15] and [20,23]. At depth 127 every position is marked, so the mass alone gives the parity. At a power of two exactly the two endpoints are marked, so again no additional read is needed.
 
+**With faulty reports.** Allow e arbitrary wrong additional interval reports and s erasures, with a correct base record and with faults counted per report (not persistent faults in a seed cell). For the Pascal mark the interior indicator is symmetric under i↦r−i, so T is even. The exact fixed budget is then (2e+s+1)·T/2. In the one-extra-unit lower-bound family every adjacent opposite-mark pair must differ in at least 2e+s+1 reports: if not, erase s of the differing reports and split the remainder into at most e changes per candidate. Each report supplies at most two transition boundaries. For the upper bound simply repeat each optimal marked-run or unmarked-run report 2e+s+1 times and decode each by majority after erasures. This prices *additional seed mass reports*, not reports of transformed minima or additional guards.
+
 A local complement to the separate quadratic certificate: if the exact quadratic overlap datum q_i=min(a_i,a_{i+1})·(max(a_i,a_{i+1})−1) is also read at every edge and m_i>0, then max(a_i,a_{i+1})=1+q_i/m_i. Hence on a seed of positive half-gaps, the two banks with one oriented endpoint reconstruct the *entire* row. This stronger integer read cannot be substituted for the linear bank; at a zero minimum even both edge values are insensitive to the other height.
 
 ## Prime-window replay
