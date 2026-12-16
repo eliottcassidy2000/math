@@ -29,3 +29,14 @@ The computation gives an empty rational intersection for \(j\ge4\); at \(j=3\) t
 To replay the finite arithmetic, take the first eight raw gaps of each phase (three boundary values and five fixed padding columns) and their running sums \(G_i\), giving the left offsets \(G_i-G_8\) for \(i=0,\ldots,7\). Take the four moving-strip values from the same cap-14 formula in their spatial order, and their positive running sums for the right offsets. In each list above form the fractions for \(k=0,\ldots,j-1\) and intersect after reduction to lowest terms. For \(j=3\) the phase-7 leftover is \(-9\). A separate modular replay compared every nonzero \(B\bmod p\) at 116 fringe primes over depths 2108–2189, totaling 248,214 prime/depth/padding checks, with these intersections.
 
 The \(p\mid B\) case never obstructs for these fringe primes: the plateau collapses to one residue and there are only twelve outside vertices. For the trial multipliers \(B=P_tu\), the first \(1+\#\{\text{forbidden fractions}\}\) positive \(u\)'s are all distinct modulo \(p\), and \(P_t/\lambda\) is invertible there. This proves the bounds and gives the exact least multiplier by a one-prime lookup. Primes through \(L\) were taken care of by the phase dilation, and primes above \(L+12\) cannot obstruct by cardinality. Nothing here removes the primorial lower bound or shows that the prime tape admits an affine repair.
+
+## The first three trial multipliers already suffice
+
+The previous bound used only the number of forbidden fractions. The lists give a stricter result by keeping the **same initial residue** through the trials. Put \(x=P_t/\lambda\bmod p\), and let \(S\) be the listed rational set for the phase. Trial \(u\) fails iff \(ux\) is a reduction of an element of \(S\). If \(u=1\) fails, let \(r\in S\) be its unique rational representative. For \(u=2,3\), the test is exactly \(ur\in S\) over the **rationals**: for all pairs drawn from each displayed list and \(1\le u\le3\), the largest possible absolute cross difference \(|u n_1d_2-n_2d_1|\) is 838. So no extra equalities occur modulo the tested prime \(p>2040\).
+
+Checking the lists, the only \(r\in S\) with \(2r\in S\) are:
+- phase 2: \(-7\);
+- phase 4: \(-9\);
+- phase 6: \(-9,-7\).
+
+None also has \(3r\in S\). Thus the **exact worst-case factor from the lists is 3**, not 10: \(P_t\le B_{\min}\le3P_t\) for all \(t\ge2050\). In the five remaining phases it is at most \(2P_t\). More precisely, the optimal multiplier is 1 if the exceptional prime is absent or \(x\notin S\); it is 3 in the four phase/residue cases just listed, and otherwise it is 2. The exceptional prime was already unique. The value 3 is sharp as a test with the residue \(x\) allowed to vary freely; whether the actual primorial residue realizes all of those cases is a separate question.
