@@ -4,6 +4,10 @@ The [five-report theorem](https://github.com/eliottcassidy2000/math/blob/20de830
 
 **Restriction.** No such seven-report bank can contain three disjoint pairs of proportional columns. Thus the naive tactic of combining most bits in pairs, as in the noiseless optimum, cannot attain the seven-report lower bound. The unrestricted seven-versus-eight question is not settled here.
 
+## A rank screen for any seven-report bank
+
+Its column rank is at least six. In rank below five the zero-sum bound already rejects nine columns. In rank five let S be the set of all subset sums. Then S union (−S) is the entire five-dimensional column span. Indeed, if both u and −u were missing, adjoining −u would give a zero-sum-free sequence of length ten. Such a length-ten sequence has every possible subset sum: a missing v would permit adjoining −v, contrary to the sharp length-ten bound. But the new subset sums are S union (S−u), and still miss u, a contradiction. Thus every nonzero vector of the rank-five span or its negative is an original nonempty subset sum. The whole span would be a ternary [7,5] code of minimum weight at least three. Its 243 radius-one balls, each of size 15, would be disjoint in the space of size 2187, which is impossible.
+
 ## Quotient by three repeated pairs
 
 A zero column or a pair of opposite columns is instantly forbidden. Proportional pairs must therefore be repeated columns. Their three representatives are independent: a nonzero relation over F_3 is realizable by taking zero, one, or both physical copies of each. Their span C is a linear [7,3] code of minimum weight at least three by the same reasoning. Take the quotient by C, a four-dimensional space. The quotient images h_1,...,h_7 of the seven physical coordinate directions are nonzero and pairwise nonproportional, by the minimum weight of C.
