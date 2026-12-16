@@ -13,3 +13,5 @@ The unique monic polynomial z^m+Σc_l z^l has precisely the t_i as its roots: th
 For two switches, degree three is already necessary over the alphabet {1,2}. The weighted profiles {(1,1),(4,2)} and {(2,2),(5,1)} both have mass 3, first power moment 9 and second power moment 33, but third moments 129 and 141. Both are realizable by varying macro lengths: choose two active macros whose reverse cumulative times are the requested pair, and prescribe the neutral starting congruence as before. The size of the receipt is O_d(log(T+1)) for total-time bound T.
 
 This decodes sparse active events of the finite integer-path construction, not an arbitrary orbit or its unmarked durations.
+
+The contemporaneous [polynomial-isolation proof](https://github.com/eliottcassidy2000/math/blob/8677d605da50d831730bc9254b3267c6287637cb/research/collatz-variable-macro-sparse-recovery-from-slope-one-moments.md) establishes the same uniqueness and sharp two-switch example. The Hankel version here explicitly computes the unknown support size before locating its positions.
