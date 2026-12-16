@@ -7,7 +7,7 @@ For every t>=19, the exact least admissible dilation, in absolute phase t mod 8,
 phase       0   1   2   3   4   5   6   7
 lambda_min  3  21   3  15   3   3  15  15.
 ```
-In particular **no uniform padding gives the unit flag** along this cap-14 family. The earlier [cap-16 prime-wheel veto](https://github.com/eliottcassidy2000/math/blob/2af2e6f0e0feb736b7900cca387b97b4794e471a/research/weil-gilbreath-reflected-lift-prime-wheel-obstruction.md) uses a different row; in the sharp lower-cap family the mod-5 obstruction appears in three phases.
+In particular **no uniform padding gives the unit flag** along this cap-14 family. The earlier [cap-16 prime-wheel veto](https://github.com/eliottcassidy2000/math/blob/2af2e6f0e0feb736b7900cca387b97b4794e471a/research/weil-gilbreath-reflected-lift-dyadic-prime-wheel-obstruction.md) uses a different row; in the sharp lower-cap family the mod-5 obstruction appears in three phases.
 
 ## The long plateau and the short list of wheel residues
 
