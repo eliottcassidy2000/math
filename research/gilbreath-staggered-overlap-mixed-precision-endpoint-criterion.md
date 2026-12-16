@@ -20,6 +20,15 @@ These conditions are necessary and sufficient on unrestricted overlap residues. 
 
 The all-exact case is just component balance, and the one-bit wall read is its simplest odd component test. Higher digits are different: a component can pass at one level but fail at the next, even if equally precise pools at one end of the row outnumber the lower-precision pools. This is the same integral issue as gluing through a marked finite register: enough rank over a field does not repair a missing digit.
 
+## Exact error and erasure budget
+
+For each precision level j, let G_j be its retained endpoint graph. The minimum number of report entries on which two inputs can disagree while changing the target is
+```
+d* = min over j and C with sum_C d nonzero mod 2^j
+          of the number of G_j edges crossing C.
+```
+Parallel reports count separately. The single-component shift from the necessity proof changes **exactly** the reports counted by this cut. Conversely, take any two inputs with different target and remove their disagreeing reports. The noiseless criterion fails in that remaining menu, so some component at some level has nonzero sum, and every original crossing edge at that level was among the deleted reports. This proves equality without assuming the input errors independently realize a physical fold. Thus e wrong reports and s erasures permit worst-case recovery exactly if 2e+s<d*. This extends the usual single-bit endpoint-cut test to a general Pascal target with heterogeneous precisions.
+
 ## A guarded consecutive-prime fixture
 
 At depth three the top overlap weights are (1,2,1). Keep the total of all three top overlaps mod 4 and only the central singleton mod 2. Keep every later overlap individually mod 4 and all top seeds mod 8. The weighted top sum cannot be recovered mod 4: the central weight differs by one from the whole-interval weight, and that missing extra read is a genuine obstruction even on fold tapes.
