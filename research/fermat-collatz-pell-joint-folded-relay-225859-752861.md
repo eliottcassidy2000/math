@@ -39,3 +39,17 @@ for(const [r,d,k,tag] of [[59n,30n,5n,53n],[107n,54n,27n,48n]]){
 
 console.log("Centers and fold diagnostics verified.");
 ```
+
+## Both named folds persist at every precision, but on different rivals
+
+For a fixed folded phase, let d be its prime's order and choose the central exponent C so one coordinate vanishes mod q. For the even example phase, d and C mod d are 75286 and 71554 at q=225859 (zero Y) and 752860 and 478802 at q=752861 (zero X). Both are regular: U^d mod q² is respectively (1,3906908982) and (1,468697379855), with second coordinate divisible by q and not q². At a center the other coordinate is a unit, so changing the exponent by d·q^(a−1) changes the vanishing coordinate at precision q^(a+1) by q^a times a unit. Thus there is a unique center C_a modulo d·q^(a−1) in that phase at every precision a. For a=2 the centers are 15974782036 and 320501262262, respectively (the former has Y=0 mod q² and the latter X=0 mod q²).
+
+Reflection f=2C_a−e modulo d·q^(a−1) preserves the squared coordinate at precision q^a by exact conjugation up to a common sign. It keeps f≡e mod d/p on the chosen folded coset. The same lift works in every folded coset, including both signed branches. Rung guards can be added by CRT: the new q parts are coprime to the guards, and the residue modulo the old cofactor already agrees. The two readers can therefore each keep their own reflected rival to arbitrary precision; neither has to unfold. They can never keep the **same rival with a different p phase**, because their reflection sums already disagree mod p. For the 752861 reader even the sign ambiguity and the reflection preserve parity (half its lifted period is even), so together the two raw prime reads give branch and first digit.
+
+```js
+for(const [q,d,c,y,R] of [[225859n,75286n,15974782036n,1,3906908982n],
+ [752861n,752860n,320501262262n,0,468697379855n]]){
+ ok(pow(U,d,q*q).join()===[1n,R].join()&&R%q===0n&&R%(q*q)!==0n);
+ ok(mul(s,pow(U,c,q*q),q*q)[y]===0n);
+}
+```
