@@ -1,0 +1,23 @@
+# Private-hole matrices for shared Gilbreath wheels
+
+In the [width-eight four-way and unbounded-arity obstruction](https://github.com/eliottcassidy2000/math/blob/11dfe4b6aeced8ea35a555aa57e083c61494f49a/research/gilbreath-width8-shared-prefix-four-way-and-unbounded-wheel-helly.md), keep the common seam frame at a prime p. Let H be the residues missed by the common prefix and let A be the 0–1 matrix with one row per branch, one column per h in H, and entry 1 when the branch visits h. The rows are alternative continuations, not successive prime runs.
+
+**Exact test:** the family is a minimal obstruction at this wheel iff no column is zero and the columns equal to coordinate unit vectors include every unit vector. Indeed a zero column is a common omitted residue; a unit column e_i is a private hole that reappears when branch i is removed. Leave-one-out checks imply all proper-subfamily checks by monotonicity. The private columns give a named identity minor over every field. Ordinary row rank alone is not sufficient: rows (1,1,0), (0,1,1), (0,1,0) have full rank in every field and no zero column, but the third row is redundant. Thus keep the marked column supports, not just a choice of abstract pivots.
+
+For C=980, K=350 and alternating letters (16,31,34,58), the uncovered prefix columns are (2,3,6,7,8,11,12) modulo 13. Their visit-column strings in that row order are (0100,0010,1000,1110,0001,1010,1110). One four-column identity minor is therefore (6,2,3,8). It gives precisely the leave-one-out record, not a second independent common start.
+
+## Redundant certificates and an arity ceiling
+
+Write m_i for the number of columns equal to e_i. If the goal is that every branch still have a private witness after any f residue columns are erased from the register, the exact condition is min_i m_i ≥ f+1. More generally, using the private columns alone, the set of retained branches is encoded by disjoint repetitions of their inclusion bits; the binary code distance is min_i m_i. Thus one can correct t substitutions and f marked erasures in those private reads iff f+2t<min_i m_i. The least number of private reads is exactly k(f+2t+1) for k branches, provided each has that many private columns. Using nonprivate columns poses a different design problem. For the four-way example every m_i is one; deleting any single private column destroys the corresponding named witness.
+
+For an all-full family at p>17, translate the seam to zero. A nonzero marked step x contributes x{1,...,8} in F_p^*. A step zero cannot appear in a minimal cover of nonempty H. The complete branch-versus-residue matrix on F_p^* is 8-regular on both shores, with no repeated neighbor in a row. The identity minor of a minimal k-way cover picks k rows and k private columns, with exactly k incidences between them. The chosen rows have 7k further incidences into the remaining p−1−k columns, which have total capacity 8(p−1−k). This gives the uniform band
+```
+ceil(|H|/8) ≤ k ≤ min(|H|, floor(8(p−1)/15)).
+```
+The identity-minor argument also gives a field-specific rank ceiling. For a primitive root g modulo p, put N=p−1 and P(X)=∑_(j=1)^8 X^log_g(j). The complete matrix is, up to transpose and cyclic indexing, multiplication by P in F_l[X]/(X^N−1). Thus the ceiling is N−deg gcd(P,X^N−1) over F_l, valid also when l divides N. This calculation does not replace the named private-column test and need not improve the degree bound. For example at p=73 the binary polynomial has gcd degree 10 and rank 62, while degree counting already gives k≤38.
+
+These are one-wheel statements. If several wheels are filled by the same globally minimal nonadmissible family, each must have a separate private-hole bank for all the branches. The common-origin question takes intersections of holes at one prime and tests every prime; it cannot infer an omitted residue from marginal rank at several wheels.
+
+## Cross-checks
+
+[Common-wheel cubes](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/common-wheel-switch-cubes-and-three-way-sieve-coupling.md) keep the union rather than testing individual corners. [Erased switches](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/erased-switch-joint-prime-wheel-moments.md) likewise require the names of shared constraints; two equal counts are not necessarily the same column. [Fano modular ranks](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/fano-modular-joint-return-rank-and-shared-seam.md) distinguish an invariant rank summary from the shared frame that realizes it. None of this matches the synthetic branches to actual consecutive primes.
