@@ -46,3 +46,15 @@ For a positive cycle of length ℓ, with s odd steps and minimum m, the same arg
 The stronger logarithmic thinness version replaces the last bound by O(m^(H−1)(log m)^B log log m). Neither estimate excludes unknown cycles or sufficiently fast escaping orbits.
 
 This is the marked-height distinction in a quantitative form: one thinness estimate controls the visits and also the carry along **that same orbit**. The 2-adic compatibility of a symbolic boundary tape does not by itself provide the reciprocal sum on positive integers.
+
+## Taper above a marked starting height
+
+If a nonrepeating segment is confined to x_j≥m, the same argument with the full thin bound, summing intervals [2^r m,2^(r+1)m), gives the uniform bound
+```
+log(A_end/A_start) = O(m^(H−1) (log m)^B log log m).
+```
+The geometric shell factor absorbs the changes in the logarithms. This uses the bound on [1,X] only; no translated-interval estimate is needed for the height taper. In particular if a seed n has not yet strictly dropped or repeated through step j, and the coefficient has just fallen below one, then
+```
+0 < j log 2 − S_j log 3 ≤ C n^(H−1) (log n)^B log log n.
+```
+A larger coefficient contraction must cause a strict drop unless an earlier repeat has already put the orbit on a cycle. This strengthens the power in the [translated-interval carry taper](https://github.com/eliottcassidy2000/math/blob/2ff3263259fbb1de42df2688b7464ca3c7bd6ded/research/collatz-local-orbit-sparsity-and-height-tapered-carry.md) for this particular no-drop use. The translated bound remains stronger for genuinely local interval questions.
