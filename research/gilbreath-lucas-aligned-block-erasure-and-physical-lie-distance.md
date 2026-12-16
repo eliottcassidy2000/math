@@ -77,3 +77,45 @@ for(let r=0;r<192;r++){
 checks+=check(2,[8,9,10,11,12,13],[8,3]);
 console.log({checks});
 ```
+
+## Different downward-closed low read sets in each high block
+
+Allow each surviving high block a to read its own downward-closed low set T_a. Put w_(a,s)=#{t∈T_a:s⊆t}. The physical distance for fixed erased blocks E is exactly
+
+    min_s min_(0≠v∈V_s) ∑_(a∉E,v(a)=1) w_(a,s).
+
+For e adversarial block erasures, subtract the e heaviest positive terms for each v before minimizing. Lost dimensions are obtained by shortening each V_s to the coordinates with w_(a,s)=0 or a∈E and summing the ranks; the restricted zeta transform on each downset is still unit triangular. Example: a tied constant coefficient on a four-cell block and a two-cell downset has distance 6. Losing one full block takes it to 2 in the worst case, not 3.
+
+## A decoder using unequal numbers of complete faces
+
+Apply the [disjoint-face decoder for full blocks](https://github.com/eliottcassidy2000/math/blob/34115251af37816d8d0908ec663d4d4e87b1c7a0/research/gilbreath-lucas-disjoint-face-decoder-sharp-fault-budget.md) in decreasing lex order of monomials. After subtracting already-decoded larger terms, for each t∈T_a containing s, read the parity on the face with free coordinates s and all other bits fixed to t outside s. This whole face is present by downward closure. Its parity is v_s(a): a remaining term cannot strictly contain s, and any term omitting a coordinate of s cancels. For fixed s the faces are disjoint, even though different high blocks supply different numbers of faces. They provide w_(a,s) repeated readings of v_s(a). The distance of this weighted repetition of V_s is the formula inside the minimum above, so any 2t+u below the global budget uniquely decodes each coefficient in sequence. A wrong face costs at least one wrong physical cell, and an erased face at least one flagged cell. Subtraction does not change the physical error mask. One monomial attains the distance bound via its upper support, so it is sharp. This gives exact decoding without combining the candidate spaces of multiple low coefficients, though individual high-code decoding need not be efficient.
+
+The same bounds can be seen as a footprint: for scalar f with leading monomial s on a downset, the functions x^(t minus s) f for t containing s have distinct leading monomials and are supported on the support of f. Adjoining the same complement, disjoint from s, cannot restore the first lex bit a lower term lost to s. Hence the weight is at least the number of such t.
+
+Independent replay of 4,096 downset/block puncture cases:
+
+```js
+const sub=(s,t)=>(s&t)===s;
+let seed=91341;const R=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return (seed>>>16)%n;};
+for(let k=0;k<256;k++){
+ const B=8,H=4,T=Array.from({length:H},()=>{
+   const top=Array.from({length:B},(_,i)=>i).filter(()=>R(3)===0);
+   return Array.from({length:B},(_,i)=>i).filter(t=>top.some(u=>sub(t,u)));
+ });
+ const S=[...new Set(Array.from({length:5},()=>R(B)))],V=S.map(()=>1+R(15));
+ for(let e=0;e<16;e++){
+   const W=(s,v)=>T.reduce((w,L,a)=>w+((v>>a&1)&&!(e>>a&1)?L.filter(t=>sub(s,t)).length:0),0);
+   const want=Math.min(...S.map((s,i)=>W(s,V[i])));let got=Infinity;
+   for(let m=1;m<1<<S.length;m++){
+    let total=0;
+    for(let a=0;a<H;a++)if(!(e>>a&1))for(const t of T[a]){
+     let b=0;for(let j=0;j<S.length;j++)if((m>>j&1)&&(V[j]>>a&1)&&sub(S[j],t))b^=1;
+     total+=b;
+    }
+    got=Math.min(got,total);
+   }
+   if(got!==want)throw Error("downset footprint");
+ }
+}
+console.log(4096);
+```
