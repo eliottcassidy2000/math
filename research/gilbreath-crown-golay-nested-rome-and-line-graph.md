@@ -52,3 +52,34 @@ console.log({twoWitness: A.size, shortened: B.length, threeWitnessBanks:banks.le
 ```
 
 This is an exact result for the disjoint-tile wheel compiler, not for arbitrary prime-gap realizations.
+
+## The twelve stars are not the twelve physical coordinates relabeled
+
+There is no permutation-equivariant identification of physical cut coordinates with the twelve maximum three-witness banks under the support automorphism group. This needs no assumption about the full Mathieu group. Two explicitly verified support automorphisms already suffice. With coordinates numbered \(0,\ldots,11\), their image lists are
+\[
+(0,2,3,4,5,1,6,8,9,10,11,7),\qquad
+(0,1,2,3,5,11,9,6,7,8,4,10).
+\]
+Both fix physical coordinate 0. In the order of the replay, the induced bank permutations are respectively
+\[
+(0,1,7,6,8,4,9,3,10,2,11,5),\quad
+(11,10,4,5,8,1,7,6,9,2,3,0).
+\]
+The first fixes only banks 0 and 1, and the second moves both. Any equivariant image of coordinate 0 would have to be fixed by these two automorphisms, impossible.
+
+To check the final two arrays, append this to the replay (a support and its complement are treated as the same pair):
+
+```js
+
+const Ps=[[0,2,3,4,5,1,6,8,9,10,11,7],[0,1,2,3,5,11,9,6,7,8,4,10]];
+const sig=S=>S.map(x=>Math.min(x,4095^x)).sort((a,b)=>a-b).join(",");
+const K=banks.map(sig);
+const L=Ps.map(P=>{
+ const image=x=>P.reduce((r,j,i)=>r+(((x>>i)&1)<<j),0);
+ if(P[0]!==0||[...A].some(x=>!A.has(image(x))))throw Error("support symmetry");
+ return banks.map(S=>K.indexOf(sig(S.map(image))));
+});
+if(L.some(p=>new Set(p).size!==12||p.includes(-1))||
+ L[0].some((x,i)=>x===i&&L[1][i]===i))throw Error("equivariant coordinate");
+
+```
