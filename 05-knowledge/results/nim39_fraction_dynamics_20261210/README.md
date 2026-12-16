@@ -4,6 +4,8 @@ The [research synthesis](SYNTHESIS.md) follows the maps from prime cycles and th
 
 ## Rule 30 through Nim
 
+[The center and the two simplex sums](RULE30-NIM-FIBONACCI.md) brings the new results together. The [nonlinear block currents at site zero](RULE30-NIM-STRIPS.md) have unbounded rank even on sparse duration pairs. The linear term can cancel it. A proposed period would have to pass the [two triangular rank tests](RULE30-NIM-PASSAGE.md) at that very lag. The [partial row test](RULE30-NIM-PARTIAL.md) transfers 14 pivots on each of two 15-offset samples from the right neighbor to the center.
+
 The [dyadic difference table](RULE30-NIM-TABLE.md) recasts all three prize questions using $c(t)\oplus c(t+2^i)$. It gives an exact threshold for universally testing balance with sparse mask sets. [Two identities in Lean](Rule30NimCurrent.lean) locate the contribution from adjacent black cells.
 
 The [two-clock theorem](RULE30-NIM-CLOCKS.md) makes nonperiodicity equivalent to finding one negative four-read rectangle for every pair of parameters. The clock origins can be 0 and 3. Even 0, 1 and 2 together miss some nonperiodic words. The [finite experiment](RULE30-NIM-PIVOTS.md) enlarges the 17-square to 20 and finds 25 independent collision columns after projecting away the exterior terms.
