@@ -57,3 +57,11 @@ out.sort((a,b)=>a[0]+a[1]-b[0]-b[1]||a[1]-b[1]||a[2]-b[2]);
 if(JSON.stringify(out)!=="[[28,27,1,1,-1,48,48,0],[28,27,3,3,-1,40,40,0],[28,27,5,5,-1,24,24,0]]")throw Error(JSON.stringify(out));
 console.log(out);
 ```
+
+## Local strengthening: the exact tree carry kernel at every size
+
+The proof actually uses neither spanning nor odd order for trees of diameter at least four. **Every tree component of diameter at least four has every mixed exchange divisible by four**, even if another component contains triangles with odd exchanges. For pairs inside a tree with no common neighbor, routes through outside components are clean on both legs, so both digit reductions are local once the first digit in the tree vanishes.
+
+More precisely consider all solutions z of the local binary route equations on an abstract tree, and let d_i denote the incident digit sum as before. Every edge ij has z_ij=d_i+d_j. For diameter at least five the far graph is connected, so this already makes all edges zero, without using odd order. At diameter four all noncentral d values agree. A vertex at distance two from the center has only noncentral incident edges, hence d=0 there. Each central neighbor now has incident digit sum equal to its edge digit toward the center, which is d_c, so d_c=0 too. At diameter three the earlier proof gives a one-dimensional solution exactly when both leaf shores are even: set all leaf digits to one and the center digit to zero. On a star, the leaf-to-center equations just make the center digit sum zero, so the solution space is the even subsets of the leaf edges. The singleton is trivial. This is an exact classification of the local *binary equations*, not an existence classification of marked trees. It replaces an enumeration of the carry layer for arbitrary large diameter-four and longer trees.
+
+The independent [census-free double-star closure](https://github.com/eliottcassidy2000/abstract-structures/blob/b8fc4cca76c47e9e0cf653462c7b407783661d77/abstract-concepts/moore57-double-star-integer-margins-no-census.md) removes both double-star sizes more economically; it does not need this tree carry classification.
