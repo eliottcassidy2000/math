@@ -1,0 +1,16 @@
+# Overlapping five-anchor blocks can decode a 9×9 residual matching in 22 reads
+
+This sharpens the [36-read disjoint-block example](https://github.com/eliottcassidy2000/math/blob/d82be4cdac41ec13a431f1a0ec570a74d95c4314/research/moore57-binary-erasure-permutation-beats-linear-grid-patch.md) in a particular packet readout. Assume a 9×9 erased cross-packet block with all off-block entries known and residual row and column degrees one. Give each erased row packet a private anchor relative to the other erased rows. On the column side, suppose the named anchor incidences consist of the lines of the affine plane F₃² and one private anchor per point. Then **22 adaptive selected grid entries** identify the unknown permutation. This is exact for strategies which solve a row before moving on, and is an upper bound for unrestricted strategies. The affine-plane incidence is a valid family for the five-block measurement model, not an asserted configuration in a Moore-57 graph.
+
+## The five-block family gives triple queries
+
+The nine column packets are the nine points. The block of a point lists its four incident line anchors (one in each parallel class) and one private anchor. It has size five; distinct blocks share exactly one anchor. Its 21 named anchors fit within the 45-address bank. With the off-block contribution subtracted, a pooled entry at a row's private anchor and a column line anchor asks whether this row's partner lies on that line. A private column anchor asks membership in a singleton.
+
+At any stage the remaining candidates for the current row are a subset of m points. For m=4 there is a line meeting the subset in exactly two: otherwise every line through a pair would include a third point, and the six pairs would have to be partitioned into the pair sets of two triples on four points, impossible since the triples intersect in at least two. For 5≤m≤9 there is a full line in the subset: if none, each parallel class contributes at most floor(m/2) pairs, so binom(m,2)≤4 floor(m/2), false in that range. Query that triple. Singletons handle m≤3. This gives worst-case costs by subset size
+```
+m:        1 2 3 4 5 6 7 8 9
+queries:  0 1 2 2 3 3 3 4 4
+```
+All are optimal per row by the binary decision-tree bound, except that for m=8 the bound of three cannot be attained: three levels require the first split to be 4:4, and all line or singleton queries test at most three candidates. Thus every size has exactly the displayed minimax cost, regardless of subset shape. Once a row is solved, delete its partner, and sum the costs: 22. In the row-by-row model an adversary can choose a deepest leaf at every stage because any remaining bijection is consistent with every completed row.
+
+The geometric overlap is doing useful work, not merely dropping redundant bits: a row can ask about three packet labels at once. Contrast the [Gilbreath minimum pooling menus](https://github.com/eliottcassidy2000/math/blob/e601ba3da46b3ee32d6ea1709455003156d5d112/research/gilbreath-all-precision-optimal-packet-matching-and-menu-counts.md), where the permitted grouped sets also change the price. The linear 64-entry general bound and the 36-query disjoint-block case are unchanged.
