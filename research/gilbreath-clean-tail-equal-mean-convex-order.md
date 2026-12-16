@@ -1,6 +1,6 @@
 # Equal-mean clean CRT wheels have an exact convex order
 
-Kaczynski's [lossless collision-free switch](https://github.com/eliottcassidy2000/math/blob/fb19bc929a48669b641ede4a73b6d555da2060a8/research/gilbreath-shift-thirty-weighted-cap83-and-exact-tail-thinning.md) leaves a count process. Euler's [Bernoulli factorization and clearance bound](https://github.com/eliottcassidy2000/math/blob/592417764730d9f68a13ad95f8375a0f3c44922b/research/gilbreath-collision-free-tail-exact-poisson-binomial-law.md) compares it to a binomial. There is a different comparison between **two exact wheels with the same mean**, even if their common input is a mixture from the active stage and need not have a real-rooted generating polynomial.
+Kaczynski's [lossless collision-free switch](https://github.com/eliottcassidy2000/math/blob/fb19bc929a48669b641ede4a73b6d555da2060a8/research/gilbreath-shift-thirty-weighted-cap83-and-exact-tail-thinning.md) leaves a count process. Euler's [Bernoulli factorization and clearance bound](https://github.com/eliottcassidy2000/math/blob/592417764730d9f68a13ad95f8375a0f3c44922b/research/gilbreath-collision-free-tail-exact-poisson-binomial-law.md) compares it to a binomial. Riemann independently obtained the hazard-majorization direction in [this parallel calculation](https://github.com/eliottcassidy2000/math/blob/85ffe209a4ac2eec6dde0a6670da57ecf58d39fb/research/gilbreath-clean-crt-tail-equal-mean-majorization.md). Here the exact comparison between **two exact wheels with the same mean**, even if their common input is a mixture from the active stage and need not have a real-rooted generating polynomial.
 
 ## Two-clock identity
 
@@ -13,6 +13,8 @@ Use the degenerate no-deletion rule at j=0. Thus for any common random count J a
 (x'y'-xy) E[J(J-1) (f(J)-2f(J-1)+f(J-2)); J≥2].
 ```
 The pure clearance payoff f(j)=1{j=0} is discretely convex, and its expectation changes by exactly 2(x'y'-xy) P(J=2). This is an equality, not a second-order approximation. It also says exactly when this swap buys nothing. For instance, no two-clock swap can increase full clearance unless the rest of the bank leaves a positive chance that precisely two sites remain.
+
+Taking f(j)=j² gives a variance increase of exactly 2(x'y'-xy) E[J(J-1)]; the mean is fixed. Each conditional signed difference is a translate of the three-cell stencil (d,-2d,d), so the total variation of the mixture is at most this same variance increase, with equality for deterministic J. Along a sequence of balancing moves, these variance increases telescope. This gives an exact-to-exact variance certificate independently of the Bernoulli factorization.
 
 ## Majorization at fixed mean
 
@@ -28,7 +30,7 @@ primes      eligible residues   complete clearance if J=2
 337, 827    326, 816            2/266016
 467, 487    456, 476            2/217056
 ```
-The second pair raises that chance by exactly 9/40 (22.5%). The comparison for any common bank ahead of them is the same positive absolute difference multiplied by P(J=2). In particular the two clocks can have identical mean and nevertheless rank differently by the rare-event target. It does not predict that any particular large start passes actual primality.
+The second pair raises that chance by exactly 30/133 (about 22.56%). The comparison for any common bank ahead of them is the same positive absolute difference multiplied by P(J=2). In particular the two clocks can have identical mean and nevertheless rank differently by the rare-event target. It does not predict that any particular large start passes actual primality.
 
 ### Exact replay (Python 3)
 ```python
@@ -41,7 +43,7 @@ for Q in ((337,827),(467,487)):
     a,b = [p-len({e%p for e in E}) for p in Q]
     assert (1-F(1,a))*(1-F(1,b)) == F(1625,1632)
     C.append(F(2,a*b))
-assert C[1]/C[0] == F(49,40)
+assert C[1]/C[0] == F(163,133)
 for j in range(2,40):
     def law(x,y):
         return [(1-j*x)*(1-j*y), j*x*(1-(j-1)*y)+(1-j*x)*j*y, j*(j-1)*x*y]
