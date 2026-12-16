@@ -26,3 +26,21 @@ v_3(y_j(x)-y_{j'}(x))
 by lifting the exponent (negative exponents are units). If the input is known only modulo \(3^S\), varying it fills exactly the endpoint coset modulo \(3^{S+2}\) with this carry. The terminal precision \(3^B\) therefore separates different choices precisely when their constant parts differ modulo \(3^{\min(B,S+2)}\). This proves both directions. Any finite matching residues in an aliased class occur in genuine positive integer paths: impose the required seed residue from the affine equation, then independently impose the exact two-hop parity cylinder by CRT, appending terminal oddness in that cylinder. The same argument with two particular choices proves sharpness of the first extra trit.
 
 If a named common suffix of \(u\) more odd hops intervenes before the terminal read, both the carry-difference slot and the unknown seed term shift up by \(u\) valuations. Replace \(B\) by \(B-u\) in the formula. Extra reads of that same transported two-hop register never contribute independent winding digits.
+
+## Exact residue replay
+
+```js
+const mod=(x,m)=>(x%m+m)%m;
+const pow=(a,n,m)=>{let r=1n;while(n){if(n&1n)r=r*a%m;a=a*a%m;n>>=1n;}return r;};
+let checks=0;
+for(let E=1;E<=5;E++)for(let S=0;S<=E+3;S++)for(let B=1;B<=E+5;B++){
+ const P=2n*3n**BigInt(E-1), m=3n**BigInt(Math.min(B,S+2));
+ const d=Math.max(0,Math.min(B,S+2)-E), J=3n**BigInt(d);
+ for(let j=0n;j<30n;j++)for(let k=0n;k<j;k++){
+  const x=pow(2n,1n+P*j,m),y=pow(2n,1n+P*k,m);
+  if((mod(x-y,m)===0n)!==((j-k)%J===0n))throw Error("winding slot");
+  checks++;
+ }
+}
+console.log(checks);
+```
