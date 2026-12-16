@@ -1,0 +1,11 @@
+# Sharp robust crown budgets at twenty-one and twenty-two rows
+
+In the [disjoint-tile compiler](https://github.com/eliottcassidy2000/math/blob/32fdc907bae51d0907f18702e948ec450ce571b1/research/gilbreath-crown-fifteen-through-eighteen-sharp-prime-budgets.md), both m=21 and m=22 have k(m,1)=7, k(m,2)=10, and k(m,d)=ceil(42d/11) for d≥3. These are compiler optima, not unrestricted wheel designs.
+
+Sperner gives the one-witness bound and the [nine/ten-coordinate capacities](https://github.com/eliottcassidy2000/math/blob/f8c63ba6f8b429c8b084ce8a9f2f938aa7e8f7bb/research/gilbreath-crown-two-witnesses-ten-wheel-exact-witt-capacity.md) give the two-witness bound. The directed cut counts are 420d≤110k and 462d≤121k, making both ceilings the same.
+
+Use 22 rows throughout. The bases d=3,…,13 have lengths 12,16,20,23,27,31,35,39,42,46,50. At d=3 and 5 take the balanced rows and their negatives of normalized Hadamard matrices of orders 12 and 20 respectively, available by the [Paley construction](https://onlinelibrary.wiley.com/doi/10.1002/sapm1933121311). At d=4 use nonconstant affine words on F₂⁴. At d=6 and 7 use quadratic-residue translates over F_23 and F_27; their directional difference is (q+1)/4. At d=8 use the nonzero Walsh functions on F₂⁵, dropping coordinate zero.
+
+For d=9, build a symmetric conference matrix C on F_17 plus infinity: zero diagonal, ones between infinity and finite points, and C(v,w)=χ(v−w) for distinct finite v,w. Since χ(−1)=1, C is symmetric. The character sums give C²=17I (the product of two distinct shifts sums to −1, canceled by the infinity coordinate). Thus H=[[C+I,C−I],[C−I,−C−I]] is Hadamard of order 36. Normalize first row and column to ones and delete them. Every remaining row has the same weight and every pair has Hamming distance 18, giving nine witnesses in each direction. At d=10 concatenate d=4 and d=6.
+
+For d=11, start with the 43 translates of the nonzero squares in F_43. Each support has size 21 and each pair intersects in ten points. Exactly 22 rows omit a named coordinate; keep those and delete the coordinate. This gives the 42-column saturation bank. At d=12 use two d=6 banks; at d=13 concatenate d=6 and d=7. Since d=2 is exceptional it cannot be the base at its residue class. Concatenate the d=11 bank with d in {3,…,13} for all further cases.
