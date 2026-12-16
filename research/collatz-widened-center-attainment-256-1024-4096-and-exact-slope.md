@@ -83,3 +83,23 @@ for(const o of WIT){
  }
 }
 ```
+
+## The pinned cost is attained too
+
+For the pinned mask vector at D=256, the exact optima are **83,245 plus and 83,243 minus**: precisely 21 beyond the movable optimum on either rail. The following extension to the same replay supplies both upper witnesses. There is also an [independent proof at larger finite powers](./collatz-widened-center-cut-sharp-slope-and-new-integer-optima.md) and an [independent integer slope increment](./collatz-widened-center-cut-attained-by-integer-period-block.md); neither is needed for the pinned-versus-movable calculation here.
+
+```js
+const A_PIN=[[1,651],[31,2633],[41,2633],[51,365],[56,1316],[85,66],[88,166],[89,85],[106,2048],[131,2499],[132,95],[133,195],[139,375],[140,593],[141,298],[142,68],[143,22],[144,394],[145,53],[146,79],[157,1975],[175,150],[176,33],[177,12],[178,197],[179,27],[180,38],[185,1317],[197,122],[199,987],[208,494],[224,11],[225,66],[226,126],[227,195],[230,15],[231,101],[254,94],[260,183],[268,494],[282,26],[283,39],[286,17],[287,96],[298,1164],[305,91],[319,768],[321,516],[323,774],[324,1160],[326,387],[328,239],[337,2417],[339,2193],[342,2099],[343,31],[353,31],[363,773],[364,1289],[366,1289],[370,249],[376,250],[381,1862],[382,331],[384,99],[393,75],[398,76],[402,930],[403,167],[407,49],[411,73],[419,42],[420,26],[421,39],[422,11],[423,27],[424,38],[434,8],[447,5],[448,13],[449,18],[460,6],[461,14],[462,20],[464,153],[465,55],[470,13],[471,19],[473,10438],[479,179],[484,205],[487,20],[497,930],[498,168],[500,51],[506,1181],[512,10],[515,3],[516,26],[523,3],[527,37],[531,5],[532,14],[533,19],[537,5],[538,12],[539,21],[542,4],[548,5],[549,13],[550,21],[563,38],[579,9],[580,13],[588,103],[590,16],[591,10],[593,14],[600,101],[625,16],[626,466],[627,82],[631,9],[647,9],[649,16],[653,17],[678,4827],[686,79],[688,77],[692,46],[698,48],[710,4],[711,7],[712,9],[716,2],[717,7],[718,10],[723,18],[728,5],[729,7],[731,51],[742,18],[749,7],[756,53],[781,4]];
+for(let neg=0;neg<2;neg++){
+ const {base,T}=stock(256,neg), cap=base.slice(), V=new Map(A_PIN);
+ if(neg)for(const i of [319,686])V.set(i,V.get(i)-1);
+ let sum=0;
+ for(let i=0;i<T.length;i++){
+  const [v,m]=T[i],y=(price(v)>4?m:0)+(V.get(i)??0);
+  if(y<0||y>m)throw Error("pinned center stock");
+  sum+=y;for(let j=0;j<30;j++)cap[j]+=y*v[j];
+ }
+ if(sum!==(neg?83243:83245)||cap.some((v,i)=>v<256*n0[i]))throw Error("pinned attainment");
+ for(let v=1;v<1024;v++)if(n0.reduce((n,x,j)=>n+x*par(v&A[j]),0)<192)throw Error("pinned distance");
+}
+```
