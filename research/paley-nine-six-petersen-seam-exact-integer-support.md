@@ -4,7 +4,7 @@
 ```
 5, 12, 19, 29, 42, 56   (k=1,…,6).
 ```
-There are exactly **172 sorted vectors**. In particular there are no lattice holes in the convex hull, which is the convex hull of all permutations of (5,7,7,10,13,14). The inequalities and convex hull have a direct proof; sufficiency for all lattice points is a finite exact matrix-tree calculation below.
+There are exactly **172 sorted vectors**. In particular there are no lattice holes in the convex hull, which is the convex hull of all permutations of (5,7,7,10,13,14). The inequalities and convex hull have a direct proof. The matrix-tree calculation independently reproduces [Parmenides’s exact integer feasibility census](https://github.com/eliottcassidy2000/abstract-structures/blob/fc27d59c4dda7ea546e89c57d855fde80c32a24a/switching-cut-legality/nine-clock-seam-integral-permutahedron.md) and adds the multiplicity of every profile.
 
 This extends the [two-seam joint law and matching/divisor chart](https://github.com/eliottcassidy2000/math/blob/c75293ee8debf6684e2acea5d4bf824f33b4f726/research/paley-nine-joint-petersen-seams-and-fus-matching-chart.md). In the matching picture the marks name overlaps. This theorem concerns their actual simultaneous crossing counts, not a claim that proper-divisor weights or independent binomial marginals multiply.
 
@@ -30,7 +30,7 @@ Give each edge weight equal to the product of the variables of its unused labels
 
 A Petersen complement has X_i−4 connected components. Thus the number of complements with at most two components is never three. Its probabilities at zero, one, and two are respectively
 `614101/703125, 88448/703125, 64/78125`.
-The two-complement probability agrees with the pair law; the integer support and all three probabilities are read from the same determinant here.
+The two-complement probability agrees with the pair law; the integer support and all three probabilities are read from the same determinant here. The modal **specified** vector is a fixed labeling of (9,9,9,9,10,10), with 12,548,001 trees. The modal **unordered** profile is instead (8,8,9,10,10,11): it has 180 distinct labelings, each with 4,359,507 trees, or 784,711,260 trees in all. This distinction is a direct geometric example of a different mode after forgetting the named seams.
 
 ## Replay (Node.js)
 
