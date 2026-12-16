@@ -25,6 +25,14 @@ Indeed, for D=Y−X the errors M=D N−ᵀ and K=N+ D satisfy N+M=K N−ᵀ. Wit
 
 The arbitrary-erasure promise cannot reach **two masks on each shore**, even with all degrees and the grand total. Pick any two disjoint true cross edges ij and i′j′ and erase those two row masks and two column masks. Subtract a small positive ε from the two edges and add ε to the other two corners ij′ and i′j. This is a distinct nonnegative real matrix with the same degrees and every retained mask. The genuine cross graph has such disjoint edges, since each packet has at least three cross neighbors. This is a counterexample to uniqueness of the real relaxation under arbitrary choices of those erasures; the perturbed real matrix is not claimed to be another Moore layout.
 
+## How much of the pooled grid is needed?
+
+Suppose r and c masks are erased, with r,c≤9 and all packet degrees known. Let A and B be the 45×r and 45×c named incidence submatrices at the erased packets. Both have full column rank. For two candidates agreeing on the retained data, let M_R be the residual rows of D N−ᵀ and K_C the residual columns of N+ D. The compatibility equation A M_R=K_C Bᵀ, with A and B injective, gives a unique r×c real matrix Z with M_R=ZBᵀ and K_C=AZ. Both sums of Z are zero, by the known degrees. The two candidates' pooled matrices N+ X N−ᵀ therefore differ by AZBᵀ.
+
+Write V and W for the columns of A and B, respectively, with their last column subtracted and deleted. These have ranks r−1 and c−1. Then AZBᵀ=V K Wᵀ for the free top-left block K of Z. Choose r−1 anchor rows making V invertible on those rows, and c−1 anchor columns making W invertible there. It suffices to read precisely their (r−1)×(c−1) **pooled grid entries**, not the full 45×45 pooled grid. Equality of those entries forces K=0, hence equal full margins, and the original LP uniqueness theorem applies. Conversely the dimension (r−1)(c−1) is necessary to determine every compatible degree-preserving linear residual; every K can be realized as an unrestricted real corner perturbation. The dimension claim alone is not a lower bound in the nonnegative LP for r,c>2.
+
+At 2×2, the repair is especially direct and sharp in the real decoder: choose one anchor lying in exactly one of the two erased positive five-blocks and one anchor lying in exactly one of the two erased negative five-blocks. Their pooled entry detects the degree-preserving corner switch above. For this erasure pattern one number, not 2,025, separates all compatible corner perturbations. In the actual grid the pooled entry is read by subtracting 32 from the corresponding row-to-column edge total.
+
 ## Check
 
 ```js
