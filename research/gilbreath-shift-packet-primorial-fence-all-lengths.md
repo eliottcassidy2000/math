@@ -2,24 +2,24 @@
 
 The [three certified shift-15 packets](https://github.com/eliottcassidy2000/math/blob/6cbe1a8f3e3bbda63a0f49b59f20d01f6c7d86ce/research/gilbreath-shift-fifteen-three-certified-ten-prime-packets.md) attain ten endpoints. The [shift-30 calculation](https://github.com/eliottcassidy2000/math/blob/956328f9089aa3fd299b26ad6e05690884e2e559/research/gilbreath-shift-fifteen-ten-prime-search-replay-and-shift-thirty.md) gives the first locally admissible shift for eleven. Here is the all-length extension, restricted to this same prescribed offset family.
 
-Write (E_j(a)=c_j+2ja), where (c_0,…,c_5=0,0,4,18,34,34) and (c_j=70) for (j\ge6). Take (L\ge10) endpoint marks, (0\le j<L), and set (P_L=\prod_{3\le p\le L-6}p), over primes. Call a positive shift admissible if the offsets do not fill the residues at any prime.
+Write $E_j$a$=c_j+2ja$, where $c_0,…,c_5=0,0,4,18,34,34$ and $c_j=70$ for $j\ge6$. Take $L\ge10$ endpoint marks, $0\le j<L$, and set $P_L=\prod_{3\le p\le L-6}p$, over primes. Call a positive shift admissible if the offsets do not fill the residues at any prime.
 
-**Theorem.** Every admissible shift is divisible by (P_L). For (L\ge20), one of (P_L,2P_L,\ldots,13P_L) is admissible. Exactly which multiples work is decided by the primes in ((L-6,L]); there are at most two there for (L\ge20). At each of those primes at most six shift residues fail. Thus if (r_p) counts failed residues at such a prime, the exact density among positive shifts is
+**Theorem.** Every admissible shift is divisible by $P_L$. For $L\ge20$, one of $P_L,2P_L,\ldots,13P_L$ is admissible. Exactly which multiples work is decided by the primes in $(L-6,L]$; there are at most two there for $L\ge20$. At each of those primes at most six shift residues fail. Thus if $r_p$ counts failed residues at such a prime, the exact density among positive shifts is
 \[
-P_L^{-1}\prod_{L-6<p\le L}\left(1-\frac{r_p}{p}\right).
+P_L^{-1}\prod_{L-6<p\le L}\left$1-\frac{r_p}{p}\right$.
 \]
 
-**Proof.** The tail has (L-6) terms in an arithmetic progression of step (2a). An odd prime (p\le L-6) not dividing (a) sees a complete period. If (p\mid a), the entire pattern reduces to at most the five values (0,4,18,34,70). For (p=3,5) these occupy two and three residues respectively; for (p\ge7) there are at most five. The parity test always passes and (p>L) cannot be covered by (L) marks.
+**Proof.** The tail has $L-6$ terms in an arithmetic progression of step $2a$. An odd prime $p\le L-6$ not dividing $a$ sees a complete period. If $p\mid a$, the entire pattern reduces to at most the five values $0,4,18,34,70$. For $p=3,5$ these occupy two and three residues respectively; for $p\ge7$ there are at most five. The parity test always passes and $p>L$ cannot be covered by $L$ marks.
 
-For a boundary prime and (a\not\equiv0\pmod p), the tail misses the residue (E_L(a)): its tail indices differ from (L) by integers from 1 to (L-6<p). Any failure therefore forces one of the six equations
+For a boundary prime and $a\not\equiv0\pmod p$, the tail misses the residue $E_L$a$$: its tail indices differ from $L$ by integers from 1 to $L-6<p$. Any failure therefore forces one of the six equations
 \[
-2(L-j)a\equiv c_j-70\pmod p,\qquad 0\le j\le5.
+2$L-j$a\equiv c_j-70\pmod p,\qquad 0\le j\le5.
 \]
-For (L\ge20) the boundary primes exceed thirteen, so none divides any of (70,66,52,36). Each equation then has at most one solution, even if its left coefficient vanishes. The six-integer interval contains at most two primes: if all three odd integers were prime, the one divisible by three would have to be three. The thirteen multipliers are distinct modulo each boundary prime, and multiplication by (P_L) is invertible there. At most twelve of the thirteen are excluded. The density formula follows by CRT.
+For $L\ge20$ the boundary primes exceed thirteen, so none divides any of $70,66,52,36$. Each equation then has at most one solution, even if its left coefficient vanishes. The six-integer interval contains at most two primes: if all three odd integers were prime, the one divisible by three would have to be three. The thirteen multipliers are distinct modulo each boundary prime, and multiplication by $P_L$ is invertible there. At most twelve of the thirteen are excluded. The density formula follows by CRT.
 
-Equivalently, if (q) is the least odd prime not dividing a fixed shift (a), there are at most (q+5) locally admissible endpoints at that shift. This is a **tail-period obstruction**, regardless of whether the early marks force an earlier stop. It also forbids a prime realization with starting prime greater than (q) once (L\ge q+6).
+Equivalently, if $q$ is the least odd prime not dividing a fixed shift $a$, there are at most $q+5$ locally admissible endpoints at that shift. This is a **tail-period obstruction**, regardless of whether the early marks force an earlier stop. It also forbids a prime realization with starting prime greater than $q$ once $L\ge q+6$.
 
-Exact finite minima: (L=10,11,12,13,14,15,16,17,18,19,20,21,22) give (15,30,30,105,105,105,210,1155,1155,15015,15015,30030,30030). Through (L=300), the only multipliers above one occur at (L=10) (multiplier five) and (L=11,12,16,21,22,42,58,88,142) (multiplier two). The point of the uniform bound is not that two is always enough; the replay makes no such inference.
+Exact finite minima: $L=10,11,12,13,14,15,16,17,18,19,20,21,22$ give $15,30,30,105,105,105,210,1155,1155,15015,15015,30030,30030$. Through $L=300$, the only multipliers above one occur at $L=10$ $multiplier five$ and $L=11,12,16,21,22,42,58,88,142$ $multiplier two$. The point of the uniform bound is not that two is always enough; the replay makes no such inference.
 
 ```js
 const p = Array.from({length:299},(_,i)=>i+2).filter(n=>{
