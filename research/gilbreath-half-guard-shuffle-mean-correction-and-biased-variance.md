@@ -57,6 +57,18 @@ N μ(b) + c(b) - q μ''(b)/2 + o(1).
 ```
 At b=1/2, c=36/121 and μ''=−1712/1331. The resulting correction is 610/1331, not 36/121.
 
+## Critical sparse shuffle: a compound Poisson deficit
+
+Now let f_N/sqrt(N) tend to a finite λ≥0 instead of holding the failure density positive. Let X_1 and X_2 count pairs of failures at distances one and two in the reversed word. With probability tending to one, the first two sites contain no failure and no three failures form a cluster joined by successive gaps at most two. The exceptional probabilities are O(f_N/N) and O(f_N³/N²), by counting the finite shapes of such triples and sampling without replacement.
+
+Consecutive passes reset all five states to B. Thus on the high-probability event the word consists of separated isolated failures, FF pairs, and FPF pairs, with every cluster starting at B. Using the original transition increments, their costs are respectively 3, 2 and 4. The separating passes add zero. Consequently the deficit from the isolated cost is exactly 4 X_1 + 2 X_2 on this event.
+
+For each fixed mixed factorial moment of X_1,X_2, tuples of vertex-disjoint pairs give the limit λ^(2(r+s)) at orders r,s: there are asymptotically N^(r+s) choices, and all their 2(r+s) positions must be failures. An overlapping tuple with v vertices and c components has O(N^c) embeddings, since each pair has length at most two; it has v≥2c+1 and marking probability O(N^(−v/2)). Its contribution vanishes. These moments give two independent Poisson variables of mean λ², including the degenerate λ=0 case. Therefore
+```
+3 f_N - cost  ⇒  4 Pois(λ²) + 2 Pois(λ²), with independent terms.
+```
+In particular an optimal cost equal to exactly 3 f_N has limiting probability exp(−2λ²). The limit law has variance 20λ², consistent with the low-density expansion above; the two statements have different orders of limits. This is an exact sparse synthetic benchmark, not a probability claim about where a prime wall might fail.
+
 ## Finite moment replay
 
 This floating-point check propagates probabilities and first two moments at each state and exact failure count. It checks the limiting constants numerically; the proof is the extraction above.
