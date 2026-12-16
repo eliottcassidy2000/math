@@ -59,3 +59,23 @@ There is also a stronger upper bound on the *span* of an actual run. Let a famil
 Indeed [Baker–Harman–Pintz, end of §5](https://www.cs.umd.edu/~gasarch/BLOGPAPERS/BakerHarmanPintz.pdf#page=31) gives more than \(0.09x^{21/40}/\log x\) primes between \(x\) and \(x+x^{21/40}\). One prime in that interval already gives \(2g=O(x^{21/40})\) and hence \(n=O(\log x)\) by the wheel. If the run reached the far end of that interval, all of its primes would have to be members of the run by consecutiveness, contradicting that logarithmic count. The mark matters: an admissible prime tuple need not contain every intervening prime, so this stronger span bound cannot be obtained from the tuple alone.
 
 In particular if \(G(n)\) is the exact wheel minimum for the marked family, one may now rule out every length with \(2(n-2)G(n)\ge x^{21/40}\), rather than just lengths with \(2G(n)>x^{21/40}\). This gains a factor of order \(n\) in the first-start height test. The leading constants in the logarithmic length caps are unchanged; no \(\log\log x\) second term is asserted independently of errors in the wheel minimum.
+
+## A second reverse transfer avoids a progression theorem entirely
+
+The same weighted-tail calculation also proves the full singular-series upper bound
+\[
+ \sum_{j\in[0,W]\setminus H}\mathfrak S(H\cup\{j\})
+ \le (1+o(1))W\,\mathfrak S(H)
+\]
+under the same condition on \(k\): use the Euler-product ratio over *all* primes rather than stopping at \(Y\). The bound by \(f(j)L(j)\) is unchanged, and all large-tail terms were already included. This is an upper bound only; the tail may contain extra local zeros when the protected bank is large.
+
+Write \(N_H(X)\) for the ordinary tuple count of translations \(x\in[X,2X]\), and \(C_H(X)\) for the count of actual consecutive-prime occurrences of exactly that template. The elementary inequality
+\[
+ N_H(X)-\sum_{j\notin H,\ 0\le j\le W}N_{H\cup\{j\}}(X)
+ \le C_H(X)\le N_H(X)
+\]
+loses no hypotheses about the unmarked offsets. Thus a tuple lower bound \(N_H(X)\ge c_k\mathfrak S(H)X/(\log X)^k\), together with uniform upper bounds \(N_{H\cup\{j\}}(X)\le C_{k+1}\mathfrak S(H\cup\{j\})X/(\log X)^{k+1}\), proves existence whenever
+\[
+ (1+o(1))C_{k+1}W<c_k\log X .
+\]
+In the inadmissible extended case the upper bound zero is automatic once \(X\) exceeds its veto prime. This route needs only a lower bound for the *one specified positive tuple* and upper bounds for one-site extensions, not simultaneous prime asymptotics in the guard progression. In particular a fixed-width template with the usual fixed-tuple lower bound and fixed-dimensional upper sieve has asymptotically the same ordinary and consecutive tuple counts. In the growing regime control of the constants and the required ordinary lower bound remain substantive.
