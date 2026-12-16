@@ -216,7 +216,7 @@ void controls() {
 }
 
 constexpr int K=6;
-int largest[K+1];
+int largest[K+1], open_limit[K+1];
 long long survivors[K+1];
 Word witness[K+1];
 void branch(const Word& s, const Pre& pre, int depth) {
@@ -232,6 +232,10 @@ void branch(const Word& s, const Pre& pre, int depth) {
     if (depth==K-1 && largest[K]>=int(s.size())+budget(j)) return;
     Pre black=pre, next, white;
     for (int r=0; r<budget(j); ++r) {
+        // No assumption on the tick before the black run. If the
+        // current table had forced the answer, the loop would have
+        // stopped on the previous iteration. At r=0 the parent passed.
+        open_limit[depth+1]=std::max(open_limit[depth+1],int(s.size())+r+1);
         if (prepend(white,black,0)==3) {
             Word v(r,1);
             v.push_back(0);
@@ -249,9 +253,10 @@ void spans() {
     for (int x=0;x<sizeS;++x) pre[x]=1<<(x&1);
     branch({},pre,0);
     constexpr int expected[]={0,9,23,48,106,202,350};
-    for (int i=0;i<=K;++i) check(largest[i]==expected[i]);
+    for (int i=0;i<=K;++i) check(largest[i]==expected[i] && open_limit[i]==expected[i]);
     for (int i=1;i<=K;++i) {
-        std::printf("whites %d  visited %lld  span %d  gaps",i,survivors[i],largest[i]);
+        std::printf("whites %d  visited %lld  span %d  open %d  gaps",
+                    i,survivors[i],largest[i],open_limit[i]);
         int d=0;
         for (int c:witness[i]) {
             ++d;

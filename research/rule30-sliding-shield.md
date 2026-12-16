@@ -253,3 +253,86 @@ and [the area required for eastern discrepancies](../05-knowledge/results/nim39_
 The missing step is to exclude disagreement histories compatible with
 the actual seed when the black intervals are too short to force
 agreement. The finite strip intentionally discards that seed information.
+
+## A test using only finite center words
+
+**PROVED.** If a common driver word of length \(n\) ends in white
+and has \(k\) whites including that last tick, a disagreement at site
+one on that tick requires
+\[
+                              n\le F(k).                         \tag{4}
+\]
+There is no assumption on the tick before the word starts. Write
+the word as \(1^r0s\). The suffix \(s\) is a node at depth \(k-1\).
+The preceding search already requires \(r<B(j)\). For the final
+backward step only, test the table for \(1^r v(s)\) before prepending
+another white. This is the table called black in the loop. Its union
+still contains both bits at the start of every iteration. Recording
+\(|s|+r+1\) here gives maxima \(9,23,48,106,202,350\) again, checked
+separately from the maxima after the additional white. The depth-five
+pruning remains safe because the largest recorded closed gap is at
+most the largest open value. For \(k>6\) use \(|s|\le F(k-1)\)
+by the preceding white-date bound and \(j\le1+\lfloor |s|/4\rfloor\).
+
+Consequently, for a repeated center word with period \(p>F(k)\)
+and \(k\) whites per period, the visible neighbor is determined after
+at most \(F(k)\) ticks, even on a finite occurrence. At a white tick
+take the suffix of length \(F(k)+1\), which has at most \(k\) whites
+since it fits in one period. At a black tick the visible bit is zero.
+This proves the time bound by (4), including the trivial all-black case.
+
+Specifically let the center agree at lag \(p\) on
+\([a,a+L)\), with \(k\) whites among the first \(p\) ticks from
+\(a\) and \(p>F(k)\). Put \(J(p)=24\lfloor\log_2p\rfloor+86\)
+for \(p\ge16384\) and zero otherwise. For the actual singleton,
+\[
+                       L+J(p)\le a+p+2F(k).                     \tag{5}
+\]
+Indeed the two observations \(W_t=(c_t,(1-c_t)e_t)\) agree at
+that lag for \(L-F(k)\) ticks starting at \(a+F(k)\). Apply
+[the repeated-window inequality (8)](rule30-clock-gaps.md)
+to the later start \(a+p+F(k)\). If \(L\le F(k)\) the result
+follows directly from \(J(p)\le p\).
+
+For any word whose visible bits are determined **from the outset**
+by the common driver, the same argument drops \(2F(k)\) altogether,
+without the white-count condition. This applies in particular to
+the [forced loops on eight eastern sites](../05-knowledge/results/nim39_fraction_dynamics_20261210/RULE30-NIM-RESETS.md).
+For such words the singleton cannot exhibit two consecutive copies
+at a start \(a<J(p)\).
+
+## What low complexity of the center would require
+
+Let \(p_c(n)\) count the center's length-\(n\) factors over all ages.
+At least one of the following holds for the singleton.
+
+1. \(p_c(n)\ge n+24\lfloor\log_2 n\rfloor-O(1)\).
+2. There are two limits of time translates of the singleton, defined
+   for all integer times and positions, with the **same entire center
+   column** and different eastern bits at a white center date zero.
+   In that common past, the \(i\)-th preceding white date exists and
+   is at distance at most \(F(i)\) for every \(i\ge1\). The controlled
+   strip tests must allow the disagreement at every width.
+
+Indeed, if for some radius \(h\) and age \(T\ge h\) the visible bit
+at every \(t\ge T\) is a function of the center word on
+\([t-h,t+h]\), then \(p_W(n)\le T+p_c(n+2h)\).
+[Bound (7)](rule30-clock-gaps.md) implies the first alternative.
+Otherwise, for each \(h\) take two ages at least \(2h\) with identical
+center windows of that radius and different visible bits. Translate
+both dates to zero. A diagonal subsequence stabilizes every finite
+space-time box, since the alphabet is finite. The update passes to
+both limits and the disagreement persists. Each suffix ending at
+zero obeys (4), so there must be infinitely many preceding white
+dates. If the \(i\)-th is at distance \(d\), the word from just
+after that date through zero has exactly \(i\) whites and length
+\(d\), proving the claim. The controlled strips contain the actual
+restrictions of the two limits. Both limits must occur as limits of arbitrarily late
+singleton histories, a condition that arbitrary free eastern inputs
+need not satisfy.
+
+In particular, one way to prove Problem 1 would be to show that the
+visible bit is unique on each fiber of the center projection in this
+limit set. For **eventual periodicity** specifically, the limiting
+center in the second alternative would itself have to be periodic.
+The existence of such ambiguous periodic fibers remains open.
