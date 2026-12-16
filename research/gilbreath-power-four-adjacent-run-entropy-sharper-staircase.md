@@ -5,7 +5,7 @@ Use the [symmetric entropy–Farey staircase](https://github.com/eliottcassidy20
 For integer r≥1 let λ_r solve Σ_(j=1)^r λ_r^(−j)=1 and let β_r=1/(1−log_4 λ_r). If liminf log Q/log n>β_r, where Q=4^(k−1), then
     liminf log g_min/n ≥ 1/(3−4 d_(r,r+1)),
     d_(r,s) = (4^r−1)(4^s−1)/(3(4^(r+s)−1)).
-This strictly improves the symmetric step at the same β_r. For example r=1,2,3 give lower bounds 21/43, 341/603, 5461/9203, respectively. These are wheel lower bounds only.
+This strictly improves the symmetric step at the same β_r. For example r=1,2,3 give lower bounds 21/43, 341/603, 5461/9243, respectively. These are wheel lower bounds only.
 
 **The exact two-run span.** Put A=4^r and B=4^s. A positive run of length r and a negative run of length s within an arc [-a,b] imply
     A b+a≥(A−1)/6,     B a+b≥(B−1)/6
