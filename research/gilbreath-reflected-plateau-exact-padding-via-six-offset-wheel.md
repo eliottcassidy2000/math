@@ -16,3 +16,5 @@ where a_i is the index relative to the plateau start and g_i is the nonzero unpa
 ## Exact padding test
 
 For any particular u, each prime p in (L,L+12] only requires checking the twelve outside residues against the p−L missing plateau residues, rather than replaying the whole row. If p|B the raw tuple has at most twelve residues by the phase table and cannot cover p for large t. Otherwise normalize by 2B; the plateau fills 0,…,L−1, so failure occurs exactly when the twelve outside residues cover every remaining residue. This gives an exact bounded wheel for the least successful u, but does not claim the factor 49 is sharp or that an admissible tuple consists of consecutive primes.
+
+The stronger [exact missing-residue intersection](https://github.com/eliottcassidy2000/math/blob/12d71a74a186def9a4c98790afa992250d997f23/research/gilbreath-reflected-primorial-padding-sharp-three.md) now lowers the bound from 49 to the sharp factor 3. This note records the simpler union-bound argument.
