@@ -1,6 +1,6 @@
 # A missing mark: first comparisons can stay mixed at d+2 labels
 
-The [sharp d+2 result](https://github.com/eliottcassidy2000/math/blob/c816b9809f069516b917dfb1e61c0b814eaf5a19/research/gilbreath-sharp-d-plus-two-catalogue-rigidity.md) assumed a shared **full** strict comparison triangle. If only the first comparison of each row has to agree, mixed profiles persist at d+2 labels for **every d≥3**. At depth 3 the exact first-only threshold is **6 labels**, and the least-span five-label example is uniquely **(0,6,10,11,22)** up to translation, with signature down then up. The general number of labels forcing a constant first-only profile lies between d+3 and 2d.
+The [sharp d+2 result](https://github.com/eliottcassidy2000/math/blob/c816b9809f069516b917dfb1e61c0b814eaf5a19/research/gilbreath-sharp-d-plus-two-catalogue-rigidity.md) assumed a shared **full** strict comparison triangle. If only the first comparison of each row has to agree, mixed profiles persist at d+2 labels for **every d≥3**. At depth 3 the exact first-only threshold is **6 labels**, and the least-span five-label example is uniquely **(0,6,10,11,22)** up to translation, with signature down then up. The general number of labels forcing a constant first-only profile lies between d+3 and 2d. More finely, if the first reversal would be at order r, d+r labels are enough to rule it out: retain r+2 labels and reserve d−2. Euler independently obtained the same [exact depth-three inequalities and minimizer](https://github.com/eliottcassidy2000/math/blob/4d159f42649bc809dacb7501d7e5df4e540ad879/research/gilbreath-left-edge-deletion-rigidity-sharp-five-labels.md).
 
 ## All-depth construction and general upper bound
 
@@ -18,7 +18,7 @@ Down on all the first comparisons forces a>b+c and b>c. Up on the full first fou
 ```
 b+c<a<2b−c,   t>a+b.
 ```
-For integers this has the uniquely minimal tuple (a,b,c,t)=(6,4,1,11). At six labels the first four out of the five prefix labels are no longer all that is needed: **every triple among the first five** extends to four using a later label, so on four-selections in that prefix both order-2 signs are known. The full-profile theorem at depth 3 completes the cutoff. Neither statement concerns the actual prime left edge.
+For integers this has the uniquely minimal tuple (a,b,c,t)=(6,4,1,11). At six labels **every triple among the first five** extends to four using a later label, so on four-selections in that prefix both order-2 signs are known. The full-profile theorem at depth 3 completes the cutoff. Neither statement concerns the actual prime left edge.
 
 This plugs the gap between the full deletion profile and a single left-edge tape. It does not imply a sieve can force the five-label pattern, which would require controlling its selected subset.
 
@@ -32,3 +32,5 @@ for(let S=4;S<=30;S++)for(let a=1;a<S;a++)for(let b=1;a+b<S;b++)for(let c=1;a+b+
  if(mixed!==(b+c<a&&a<2*b-c&&t>a+b))throw Error(x.join());
 }
 ```
+
+Archive cross-reads: [literal carrier ranks](https://github.com/eliottcassidy2000/math/commit/7ea0ce88d584982625801dbd9e3ea2febce451c7), [toothpick creator depth](https://github.com/eliottcassidy2000/math/commit/1012d303da922e928782ea34cf999cf312f9862c), and [digit-zero near-join converse](https://github.com/eliottcassidy2000/math/commit/c173cfe52fe3f7c389e84ce36fe14640924d1450). They distinguish a compressed boundary report from the interior comparisons it discards.
