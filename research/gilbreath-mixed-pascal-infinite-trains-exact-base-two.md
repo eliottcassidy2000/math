@@ -32,6 +32,12 @@ The fixed point c* is negative, so no prefix address equals it. For a prime not 
 
 Scale the *entire* tape by the product S of distinct primes other than 3 dividing any of these numerators or R(R−1). At those primes the addresses all collapse to zero. Every remaining prime other than 3 still misses its fixed point, since the scale is a unit there. At 3, every appended full gap is zero and leaves the prefix's missing class unchanged; scaling by S does not affect it. The scale also preserves the common C/K and all strict hit comparisons. This proves one admissible infinite extension for every k. Its growth rate is R^(1/k)→2.
 
+## What is sharp for a periodically scaled word
+
+A k-block word repeated at an integer scale R has to satisfy R>2^k by chaining its k strict inequalities. Hence R=2^k+1 is best possible in this class. It is attained for every k≥3, taking C=K=1 before common scaling and the explicit word g_j=3(2^(k+j)−1). This proves the exact period-versus-rate law (2^k+1)^(1/k) for this finite-description class. In particular, no such fixed word attains base 2 itself.
+
+For contrast, the [nonperiodic omitted-residue construction](https://github.com/eliottcassidy2000/math/blob/029e9ea29cfc94f434374a1469ed9c2e33640e09/research/gilbreath-infinite-mixed-pascal-train-sharp-doubling-rate.md) attains Θ(2^N) with the 770-gap prefix unchanged at width eight. Its per-step sieve is stronger for unrestricted growth; the result here instead prices periodic descriptions and gives an explicit finite list of exceptional primes for the entire infinite word.
+
 ## Quantitative bound for optimal finite trains
 
 For the fixed two-block beginning, there are O_b(k) test numerators, each of size exp(O_b(k)); hence log S=O_b(k²). Before scaling, the largest gap in N blocks is at most O_b(2^(N+k))·exp(O_b(N·2^(−k)/k)): split the tail into full cycles and one partial cycle, and use R=2^k+O_b(1). Take k=max(3,ceil(log₂ N)). The upper bound follows, including the leading base 2. No assumption on prime patterns or size of primorial errors is used.
