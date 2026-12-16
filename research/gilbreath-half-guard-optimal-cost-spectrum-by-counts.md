@@ -39,6 +39,24 @@ For p≥2f−1, start with P F (P P F)^(f−1), adding extra passes at the end. 
 
 The insertion is legal because the state between those passes is E, where F is a self-loop of increment one. These words reach the upper endpoint by the table. For every smaller positive count of passes, one can use the corresponding maximizing word and append passes to reach the prescribed count. Those maxima increase one at a time, starting at f+2, until 3f; this fills the entire claimed spectrum together with the lower endpoint.
 
+## From the exact spectrum to frequencies
+
+[Gauss independently derived the two endpoints](https://github.com/eliottcassidy2000/math/blob/dcf205b741623e4522b7c52196efda53bcca162b/research/gauss-gilbreath-half-guard-sharp-pattern-count-envelope.md). The spectrum also gives the interior costs and the missing value at even f. To count their multiplicities, use x and y for failures and passes and z for cost *in excess of f*. The backward transfer system for generating functions starting in each state is
+```
+A = 1 + y B + x C
+B = 1 + y B + x D
+C = z + (x + yz) A
+D = z² + x A + yz E
+E = z + x E + yz B.
+```
+The initial state is A. The constant terms charge the terminal potential, the z on a pass charges exactly C,D,E, and the total f has already been subtracted. Thus all fixed-count multiplicities are coefficients of a rational series.
+
+For independent synthetic failure bits of probability b in (0,1), put a=1−b. The stationary masses, in order A,B,C,D,E, are (b²,a,b³,ab,ab)/(1+b−b²+b³), obtained directly by balancing the two outgoing edges per state. The optimal cost per symbol tends almost surely to
+```
+b + a(b³ + 2ab)/(1+b−b²+b³).
+```
+For fair bits this is 8/11. This is a finite-state benchmark, not an assumption that prime-wall failure bits are independent (or even exist).
+
 ## Short reproducible check
 
 ```js
