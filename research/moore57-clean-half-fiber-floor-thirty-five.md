@@ -1,6 +1,6 @@
 # One clean branch raises the balanced half-fiber floor to 35
 
-**PROVED, conditional on a degree-57 Moore graph.** Give the 56 leaves of each of the 57 branches any balanced binary marking; a matching is clean if it transports the word up to global sign and mixed otherwise. If one branch has no mixed link, there are at least **35 mixed links**. At exactly 35 with a clean branch, precisely **30 branches** are affected. Combining with the [independent no-clean floor 34](https://github.com/eliottcassidy2000/math/blob/f315e11a62891b63449f4f241d2b00bb066c8c45/research/moore57-balanced-half-fibers-at-least-thirty-one-mixed.md) gives universal floor **34**. A 34-link marking, if any, must affect all 57 branches. This does not resolve geometry or existence of the Moore graph.
+**PROVED, conditional on a degree-57 Moore graph.** Give the 56 leaves of each of the 57 branches any balanced binary marking; a matching is clean if it transports the word up to global sign and mixed otherwise. If one branch has no mixed link, there are at least **35 mixed links**. At exactly 35 with a clean branch, precisely **30 branches** are affected. Combining with the [concurrent no-clean floor 35](https://github.com/eliottcassidy2000/math/blob/bf248a5ddc07e057307e45f54a40d0fceacb4072/research/moore57-balanced-halves-no-clean-branch-at-least-35.md) gives universal floor **35**. A 35-link marking, if any, must have either 30 affected branches or all 57. This does not resolve geometry or existence of the Moore graph.
 
 ## Excluding small affected counts by the clean block
 
