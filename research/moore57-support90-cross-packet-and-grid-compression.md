@@ -25,6 +25,6 @@ The H block therefore recovers exactly the part of L on the two incidence row sp
 P_M L P_N = Mᵀ G_+^(-1) (R A_H Cᵀ−32J) G_−^(-1) N,
 P_M = Mᵀ G_+^(-1) M,    P_N = Nᵀ G_−^(-1) N.
 ```
-This is a 2,025-dimensional rational read of an arbitrary 8,100-entry cross-packet operator. The 6,075-dimensional kernel of the linear read is not permission to change entries independently in a graph: actual L is binary and constrained by distances and signs. As easy consistency checks, each row and column surplus sum is divisible by five, and the total surplus is 25 times the cross-packet edge count (hence at most 9,200 by the 50-edge-per-sign ledger).
+This is a 2,025-dimensional rational read of an arbitrary 8,100-entry cross-packet operator. The 6,075-dimensional kernel of the linear read is not permission to change entries independently in a graph: actual L is binary and constrained by distances and signs. As easy consistency checks, each row and column surplus sum is divisible by five, and the total surplus is 25 times the cross-packet edge count (hence at most 9,200 by [the 49-edge-per-sign refinement](https://github.com/eliottcassidy2000/abstract-structures/blob/fc7f36aeb5b34aaed383805ba6c02d6abcced111/abstract-concepts/moore57-mod-five-packet-edge-boundary-negative-source-pair-veto.md)).
 
 This keeps both signs attached to the same H addresses, like the joint rather than separately pooled endpoint reads in Gilbreath. It does not eliminate the equality layout or decide the graph's existence.
