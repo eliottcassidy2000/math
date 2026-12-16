@@ -29,3 +29,17 @@ This proves the size cap for any punctured family, without a sorted-profile assu
 ## Feed the cut back into central-weight profiles
 
 At size 195, [Euclid reduces the weights to 5,6,7,8](https://github.com/eliottcassidy2000/math/blob/25cd615e03b95b77adbf14c8c25fb080653ac6cb/research/gilbreath-crown-puncture-four-forces-four-central-weights.md). If i is the low degree at a name and d is its number of weight-five rows containing it, the puncture yields the additional linear inequality **10i+2d≤852**. The complementary inequality is **10(y−j)+2(E−e)≤852**, where j is the high degree, E counts all weight-eight rows and e counts those containing the name. Both inequalities use the named deficit/excess in the same frame. In particular degree 84 can carry at most six such nonordinary rows on the corresponding punctured shore. These are necessary constraints to add to the 195 ledger, not a substituted bound on its total shadow.
+
+## Saturation in the central-weight case
+
+[Lagrange independently proved the 84-row cap](https://github.com/eliottcassidy2000/math/blob/e30b225d409d9f5f478837b54b78a830aebb4807/research/gilbreath-crown-punctured-mixed-five-set-cap-84.md). The 195 case has only punctured sizes four and five; the exact pair loss now gives a stronger **near-equality condition**: **84 punctured rows must all be five-sets, and 83 punctured rows can contain at most one four-set.**
+
+Let f and d be the numbers of five-sets and four-sets, and let h_{ab} count the four-sets through a pair ab. The first inequality of (2) bounds the five-set degree of ab by floor((40−8h_{ab})/3). Its loss from 13 is at least ceil(5h_{ab}/2). Sum over pairs and use sum h_{ab}=6d:
+```
+10 f + 15 d <= 858, hence 10(f+d)+5d <= 858.
+```
+In particular d≤3 at total 84 and d≤5 at total 83.
+
+At a point a, let h count the four-sets through it. The eleven pair-degree caps sum to 143 minus their losses, and this bounds four times the five-set degree of a. For h≤3, each of the h four-sets would individually lose three units at each of its three pairs through a. Two four-sets may share at most one such pair. The total loss is therefore at least 9h−C(h,2): on an individual pair the savings against charging three separately per four-set are bounded by C(h_{ab},2). It follows that the five-set degree is at most 35−2h for h=0,1,2,3. For h=4,5 use the weaker loss ceil(15h/2), giving upper bounds 28 and 26. In either case through h=5 the bound is at most 35−7h/4. (The four-set losses used here are exactly the integer floor losses, not the defective tariff from the previous replay.)
+
+Summing that weaker bound over the twelve points gives 5f+7d≤420. At total 83 this gives d≤2, so now every h≤2 and the sharper bound gives 5f+8d≤420, whence d≤1. At total 84 the first pass already gave d≤3, so the sharper bound applies immediately and forces d=0. In the named 195 ledger this says **a low degree of 84 forces no weight-five row through that name; a low degree of 83 permits at most one**. Apply the identical test to complemented high rows, counting only the weight-eight rows missing the name. The unrestricted 166–195 bracket is unchanged.
