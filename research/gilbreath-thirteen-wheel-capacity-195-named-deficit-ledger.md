@@ -31,10 +31,10 @@ The one-extra-name term has denominator C(11,w−1−s) when the slice has s nam
 
 ## Exact final check
 
-Of 529,234 coordinate multisets reaching the degree frontier, 334,189 survive the previous pair degree ledger, 111,290 the conservative tariff, and **58** the one-name inventory test. All 58 have x=y=98 and i+j=98 at every name.
+Of 529,234 coordinate multisets reaching the degree frontier, 334,189 survive the previous pair degree ledger, 111,290 the conservative tariff, and **58** the one-name inventory test. All 58 have x=y=98.
 
 * Thirteen have a name in every low row and no high row, with D≤1. At least 97 low six-sets contain it. Removing the name gives five-sets on twelve points with no common four-set. At most four can contain any fixed triple, since their remaining pairs must be disjoint. Counting triples gives at most C(12,3)·4/C(5,3)=88 such five-sets.
-* The other 45 have (D,E)=(0,0) or (1,1). In the latter case the only nonordinary rows have weights 5 and 8. Place their named incidences, identifying coordinates with equal degree pairs for the enumeration. The two exceptional rows share at most three points by the directed-difference condition. For every named pair, substitute the **exact** immediate-shadow contributions of these two rows into the four inequalities, and do the same under complement. For ordinary weight-seven rows the 11 contribution is exactly 5 in the chain lower bound. Across 81,656 inequivalent placements (including empty placements for the uniform-weight case), every placement already has a named pair with no admissible overlap. No intersection assignment or actual family is left.
+* The other 45 have i+j=98 at every name and (D,E)=(0,0) or (1,1). In the latter case the only nonordinary rows have weights 5 and 8. Place their named incidences, identifying coordinates with equal degree pairs for the enumeration. The two exceptional rows share at most three points by the directed-difference condition. For every named pair, substitute the **exact** immediate-shadow contributions of these two rows into the four inequalities, and do the same under complement. For ordinary weight-seven rows the 11 contribution is exactly 5 in the chain lower bound. Across 81,656 inequivalent placements (including empty placements for the uniform-weight case), every placement already has a named pair with no admissible overlap. No intersection assignment or actual family is left.
 
 A larger family would contain a 196-row subfamily, so the exclusion gives the stated upper bound.
 
@@ -223,9 +223,9 @@ if(nn!==529234||total!==334189||glob.length!==111290||W1.length!==58) throw Erro
 const tot=[0,0,0];
 for(const [x,y,U,V,R] of W1){
  const D=6*x-U,E=V-7*y;
- if(x!==98||y!==98||R.some(([i,j])=>i+j!==98))throw Error("profile");
+ if(x!==98||y!==98)throw Error("profile");
  if(R.some(([i,j])=>i===98&&j===0)){if(D>1)throw Error("extreme");tot[0]++;continue;}
- if(D!==E||D>1)throw Error("inventory");
+ if(R.some(([i,j])=>i+j!==98)||D!==E||D>1)throw Error("inventory");
  const [n,q,w]=find(R,D);tot[1]+=n;tot[2]+=q;
  if(w.length)throw Error("survivor");
 }
