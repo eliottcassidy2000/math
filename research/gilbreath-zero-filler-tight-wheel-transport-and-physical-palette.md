@@ -98,3 +98,5 @@ function census(H,need){
 const q=census(50000,3);
 if(q.ws.length||q.paths!==59||q.pairs!==137644)throw Error("joined height census");
 ```
+
+The same exact scan extends the exclusion through **15,750,000** (75,000 scaled units). There are 550,212 pair tests and 515 surviving pair-paths, all rejected by a joined triple test: `census(75000,3)` returns zero witnesses.
