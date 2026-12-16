@@ -29,3 +29,11 @@ It is proper, since bounded output bounds the G-input and bounds y. Its derivati
 This construction uses the same escape test as the half-plane model, but adds a uniform analytic bound through a smooth even/odd gate. A uniform bound alone is therefore insufficient to infer marked descent. A genuinely stronger, falsifiable target would be a faithful **nonexpansive** map in a proper metric: every orbit would then be bounded by its starting distance to the known two-cycle (compare with the corresponding alternating orbit). That would exclude divergence on the marked integers, but excluding additional marked cycles would still be necessary. The [flat reciprocal height criterion](https://github.com/eliottcassidy2000/math/blob/724457cb0a58175118f280e70b1638fff40e18fc/research/collatz-reciprocal-flat-certificate-and-topological-boundaries.md) asks for that remaining strict descent rather than merely a smooth or bounded-derivative carrier.
 
 No smooth atlas or dynamical boundedness on the marks is asserted to follow from the coding itself.
+
+## Sharp discrete metric endpoint: 1 is different from 1+ε
+
+There is an unconditional proper metric on the marked integers making T λ-Lipschitz for **every** λ>1:
+```
+d_λ(m,n)=sup over k≥0 of λ^(−k) |log(T^k m)−log(T^k n)|.
+```
+Each log changes by at most log 2 per step, so the sequence under the supremum tends to zero. The k=0 term separates points and makes every bounded ball finite. Shifting the supremum proves the Lipschitz bound. In contrast, a proper metric making T nonexpansive exists **if and only if every integer orbit is bounded**. Necessity follows by comparing to the known two-cycle. For sufficiency use the same supremum with λ=1, which is finite under the bounded-orbit hypothesis and is still proper. This is a metric threshold on the countable mark set, not a claim of a smooth finite-dimensional nonexpansive extension. Thus even arbitrarily small Lipschitz excess alone cannot bridge the unresolved endpoint.
