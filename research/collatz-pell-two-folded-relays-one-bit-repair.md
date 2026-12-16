@@ -81,3 +81,40 @@ for(const [t,C1,C2] of [[487599397n,12366,27570],[1486755856n,31187,8748]]){
 }
 
 ```
+
+## If the branch is not given: exactly two repair bits
+
+Ramanujan's [two-reflection note](https://github.com/eliottcassidy2000/math/blob/a5e94f4642dcb04c3d2109b3bbff05b830e4d082/research/ramanujan-collatz-pell-two-reflections-and-37643-relay.md) shows that the 752861 address determines the branch. The two branch address sets are disjoint (94,108 per branch). At 225859 the actual first-fine-digit lists are identical on the two branches, after translating j into the actual 37643 fine digit. Thus every nonsingleton address leaves four possibilities (two fine digits on each of two branches), and the singleton leaves two. A fixed two-bit predicate of the 752861 address is optimal when both outputs are needed: one bit for its branch and one for that branch's path color. No separate mod-5 read is needed. When adaptive, the singleton takes only the branch read, for mean extra cost 2−1/37643 under uniform digit.
+
+Append to the replay:
+```js
+{
+ const p=37643n,D=3996625836n,t=[487599397n,1486755856n];
+ function read(e){
+   const m=p*p;
+   return mod((92064214136n+2n*3n**18n*mul(seed,pw(e,m),m)[0]**2n)
+       *pow(prime,m-p-1n,m),m);
+ }
+ const m=new Map,sets=[];
+ for(let k=0;k<2;k++){
+   let e=t[k],q=225859n,x=mul(seed,pw(e,q),q),u=pw(D,q);
+   const b=read(e),s=mod(read(e+D)-b,p*p)/p;
+   assert(b%p===14582n,"coarse seed");
+   for(let j=0n;j<p;j++,x=mul(x,u,q)){
+     const z=label(x[0],q),d=mod((b-14582n)/p+s*j,p);
+     if(!m.has(z))m.set(z,[new Set,new Set]);m.get(z)[k].add(d);
+   }
+   q=752861n;x=mul(seed,pw(e,q),q);u=pw(D,q);const set=new Set;
+   for(let j=0n;j<5n*p;j++,x=mul(x,u,q))set.add(label(x[0],q));
+   sets.push(set);
+ }
+ const count=[0,0];
+ for(const [a,b] of m.values()){
+   assert(a.size===b.size&&[...a].every(v=>b.has(v)),"identical digit fibers");
+   count[a.size-1]++;
+ }
+ assert(count.join()==="1,18821","fiber census");
+ assert(sets.every(s=>s.size===94108)&&[...sets[0]].every(z=>!sets[1].has(z)),
+        "disjoint branch images");
+}
+```
