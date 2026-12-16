@@ -86,3 +86,7 @@ if(JSON.stringify(charged)!=="[[42,77,1,2833],[52,94,1,6289]]")throw Error("gate
 ```
 
 The [nine-digit 9/4 stationary policy](https://github.com/eliottcassidy2000/math/blob/49eda4283f3d1a6a01c32f37106dd79e9a930901/research/collatz-negative-shadow-nine-digit-potential-nine-quarter-upper-bound.md) independently takes the same min–max order. The [uniform entropy obstruction](https://github.com/eliottcassidy2000/math/blob/5b262fab246d4d8ba12cfe464156ed2080afd503/research/collatz-negative-shadow-uniform-entropy-obstruction.md) constrains any all-unit policy but not optimal growth from the fixed root −2. The new bounds are upper certificates, not a claim that either observation width is optimal.
+
+## Thirteen-digit block upgrade
+
+The same recurrence with no change of actions and b=13 gives a 76-odd block in at most 166 shortcuts (worst-residue reporter r=164). Its ratio 83/38 improves 263/120. To reproduce with the verifier above check that verify(13,76,false) returns [76,166]. Every exact requested reserve still uses the final uncharged repair at bounded overhead. Substitution into the same spill formula gives leading k coefficient 2+(26/19)/log_2(3/2) = 4.339331241… at fixed v, with coefficient 1+(83/38−log_2(3))/log_2(3/2) on v for the uniform two-parameter bound.
