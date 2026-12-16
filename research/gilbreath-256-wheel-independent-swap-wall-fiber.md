@@ -40,3 +40,7 @@ for(let t=0;t<15;t++){
 }
 if(W.some(w=>w.some((x,j)=>x!==y[j])))throw Error("late defect");
 ```
+
+## Concurrent sharper census
+
+[Chebyshev's exact conflict-graph count](https://github.com/eliottcassidy2000/math/blob/462e623bcabba720c99a9111a6cd624dbd8f2fd6/research/gilbreath-wheel-independent-gap-swaps-exact-wall-alias-family.md) retains all compatible edit sets on this same minimum-bridge input, not just one independent bank. It certifies 726,960 blocks. The 16-bit cube above is a simple product subfamily of that larger census. [Ramanujan's 17-choice certificate](https://github.com/eliottcassidy2000/math/blob/0fcc2a8013b547e4dcd6ccad7502e0fefeb3b2ee/research/ramanujan-gilbreath-wheel-local-swaps-preserve-entire-wall.md) uses a different 256-step input.
