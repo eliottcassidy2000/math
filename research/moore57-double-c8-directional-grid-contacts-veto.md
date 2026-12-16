@@ -25,3 +25,17 @@ Among t chosen grid cells at least 2·max(0,t−45) pairs lie in the same row or
 35t − (2/5)[binom(t,2) − 2 max(0,t−45)].
 ```
 At t=54 the right side is 1324.8, so **at most 53 grid cells can have a≥5** in any 90-site equality layout. The test uses an arbitrary 54-subset if there are more; it does not assume that the displayed quadratic is monotone for every t.
+
+### Moving grid: at least twelve named footprint changes per sign
+
+The fixed-grid conclusion also follows immediately from the *integer* grid matching formula, so the more useful conclusion of the budget is localization when the grid itself is allowed to change. As in the [64-cell contact bound](https://github.com/eliottcassidy2000/math/blob/3c50e603859b0c9a610e410184418c19f68509c2/research/moore57-double-eight-cycle-forces-sixty-four-contact-cells.md), the 64 losing cells on either shore are distinct in the old graph: every pair of marked packet vertices already has a common neighbor, at a support anchor or through the old C₈. If 53 of these cells kept that shore's grid footprint, each would be a high target (a≥5) in the old graph, by the five-block partition argument. Assign each of the 53 targets to its one old marked packet neighbor; there are eight groups of sizes r_D totaling 53.
+
+Pairs within each group already share D and thus cannot share a negative source other than D. They are disjoint from same-line pairs, because D has at most one grid neighbor on any row or column. Remove these eight marked packets from the generic source tariff. If D is negative it has weight one (its label is the same-sign degree minus one), contributes r_D hits and costs two. If D is not negative it contributes no negative hits. Hence the available pair charge falls by binom(r_D,2), and in the final cost the worst adjustment per group is
+```
+q(r) = (2/5) binom(r,2) + min(0,2−r) ≥ (7r−34)/5
+```
+for every nonnegative integer r. For r≥2 the gap is (r−6)(r−7)/5≥0; r=0,1 are immediate. Thus the eight groups raise the generic defect floor by at least (7·53−8·34)/5=19.8. There are also at least 2(53−45)=16 same-line pairs. Together the floor for 53 losing cells keeping their named footprints is
+```
+35·53 − (2/5)[binom(53,2) − 16] + 19.8 = 1330,
+```
+above 1320. At most 52 of the 64 losing cells can retain the respective footprint. This forces at least twelve footprint changes on each shore even when the grid is allowed to move. The two shore sets need not be disjoint.
