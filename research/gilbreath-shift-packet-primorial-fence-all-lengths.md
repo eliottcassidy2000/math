@@ -43,3 +43,23 @@ console.log(exceptions);
 ```
 
 The distinction from the partial-wheel search is useful: this primorial divides the **shift**, whereas the search wheel constrains the **starting prime**. Enlarging the starting-prime wheel cannot fix a forbidden shift. Passing the fence does not make the endpoint primes, or rule out extra primes between them. No unbounded consecutive-prime realization or Gilbreath proof follows.
+
+## Sharp factor two (refinement)
+
+**For every endpoint count L ≥ 11, the least admissible shift is either P_L or 2P_L.** The factor two is necessary, for example at L=142. This sharpens the factor thirteen also obtained in the [parallel exact fringe analysis](https://github.com/eliottcassidy2000/math/blob/bc09b2df3218518a8d42b32067f974b3448d49ef/research/gilbreath-shift-packet-exact-primorial-tail-window.md).
+
+For a boundary prime p > 247, write h=p−(L−6). The h missing residues of the tail are precisely E_k(a) with indices k≡6−h,…,5 modulo p, using the tail formula 70+2ka at those indices. For each such k, the possible slopes that let an early endpoint cover it are the rational set
+`A_k = {(c_j−70)/(2(k−j)) : 0≤j≤5, j≠k}`
+reduced modulo p. The early endpoint with j=k cannot cover it because c_j−70 is nonzero modulo p. Hence the forbidden slopes are the intersection of the reductions of A_(6−h),…,A_5. Over the rationals the intersection is:
+
+| h | forbidden slopes |
+| --: | :-- |
+| 1 | −7, −35/4, −11, −13, −18 |
+| 2 | −35/4 |
+| 3–6 | none |
+
+This intersection commutes with reduction at p > 247: after reducing individual fractions, the maximum absolute cross determinant between a fraction in A_(6−h) and any in A_(6−h),…,A_5 is 247 (or use the coarser bound 280 below). Thus distinct fractions cannot coincide. The largest absolute cross determinant comparing twice a slope of the h=1 set with a slope of that set is 140. No rational equality occurs. The h=2 singleton also contains no doubling pair modulo p > 247.
+
+Only p=L−1 or L−2 can now obstruct, and at most one of these two consecutive integers is an odd prime. If P_L is forbidden there, 2P_L is not. For L≥286 the entire odd-prime fringe lies above even the coarser cutoff 280. The finite replay above through 300 handles all smaller L≥11.
+
+To check the determinant cutoff without using the sharp maximum, all reduced numerators in the six sets have absolute value ≤35, and denominators ≤5. Direct cross-multiplication of the five entries in each of the six sets gives the displayed maximum 247; the 280 cutoff follows also by noting the only denominator five is 18/5, so a same-sign comparison is at most 175, a mixed-sign comparison not involving 18/5 is at most 280, and the comparison involving 18/5 is at most 175+72=247. None of this provides a prime realization.
