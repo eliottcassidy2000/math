@@ -21,7 +21,7 @@ A + eta D³/3 + epsilon B + o(epsilon),
 A=D²/2, B=y D², eta=S3/epsilon³.
 ```
 
-Indeed the quadratic term is exactly `(1+epsilon y)^2 D²/2`; `Theta³-Theta=x³ d³/dx³+3x² d²/dx²` gives the cubic term and an (O(\eta\epsilon)) remainder. For the remaining orders the operator norm is (O(S_4/\epsilon^4)): bound (S_j\le S_4 q^{j-4}) with (q=\max_{p>X}a_p^{-1}) and sum a geometric series because (q/\epsilon\to0). Partial summation of the prime number theorem gives (S_j\sim X^{1-j}/[(j-1)\log X]) for fixed j≥2. Consequently (\eta=o(1)), (\eta^2=o(\epsilon)), and (S_4/\epsilon^4=o(\epsilon)). This justifies discarding second powers of the skew even though the first skew dominates ε.
+Indeed the quadratic term is exactly `(1+epsilon y)^2 D²/2`; `Theta³-Theta=x³ d³/dx³+3x² d²/dx²` gives the cubic term and an (O(\eta\epsilon)) remainder. For the remaining orders the operator norm is (O(S_4/\epsilon^4)): bound (S_j\le S_4 q^{j-4}) with (q=\max_{p>X}a_p^{-1}) and sum a geometric series because (q/\epsilon\to0). Partial summation of the [prime number theorem](https://www.numdam.org/articles/10.24033/bsmf.545/) gives (S_j\sim X^{1-j}/[(j-1)\log X]) for fixed j≥2. Consequently (\eta=o(1)), (\eta^2=o(\epsilon)), and (S_4/\epsilon^4=o(\epsilon)). This justifies discarding second powers of the skew even though the first skew dominates ε.
 
 After division by (Q^{(r)}(c)(c\epsilon)^r/r!), the input becomes (y^r+\epsilon\lambda y^{r+1}+O(\epsilon^2)). The Fréchet derivative of the operator exponential at A sends B to `(B+D³/2)exp(A)`, since [A,B]=D³ commutes with A. Thus the normalized output is
 
