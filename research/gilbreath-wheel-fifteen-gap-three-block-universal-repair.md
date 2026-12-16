@@ -63,3 +63,29 @@ Concatenate the 15-gap windows, passing the chosen prime-5 endpoint to the next 
 For any p≥7, one block can be realized from any nonzero starting point, since for 1≤i≤6 its i-th next vertex excludes just one gap residue. A union of at most six excluded residues never fills F_p. At 3 use the prescribed letter residues, at 2 choose an odd starting point. Track only primes ≤n, as larger primes have more residues than offsets. CRT for the starting position and for each block's initial gap then works as in the earlier four-gap proof. At every seam, add a multiple of the common wheel to the next block's gap phase to give the required sign and magnitude greater than c; inside a block the unit magnitude is unchanged. Finally translate all gaps by one common large wheel multiple to make them positive.
 
 The word-dependent seam positions are fixed before any prime other than 5 is handled. This is what makes CRT glue the physical finite tape rather than a family of differently cut words.
+
+## Sharper 21-gap window: four blocks, asymptotic rate 4/21
+
+The same exact state test actually handles 21 eligible gaps in four blocks of length at most six, from every nonzero initial residue mod 5. This lowers the universal bound to
+
+    4 floor((n−1)/21) + min(4, ceil(((n−1) mod 21)/4)) − 1
+
+defects. Concatenate 21-gap windows and take either the direct length-four packing or a truncated extension for the tail. The asymptotic upper coefficient is 4/21. The scan found 56,804 distinct increment words. The proof code below precomputes the exact transition of each block and each subset of its possible initial residues. Pruning a partial split when even filling every remaining block with six gaps cannot reach the endpoint is only a speed improvement. For 22 gaps four such blocks are **not** universal from a fixed nonzero start: the eligible word 11221211221121121121121 fails from x=1. This counterexample concerns this finite-window lemma, not the ultimate density of repairs with unrestricted block lengths.
+
+```js
+function search(n,K){
+const cap=6,T=[];
+for(let b=1;b<=cap;b++){T[b]=[];for(let v=0;v<1<<(b-1);v++){let d=[0];for(let i=0;i<b-1;i++)d.push(d.at(-1)+(v>>i&1?1:-1));let A=new Uint8Array(32);for(let x=1;x<=4;x++){let mask=0;for(let y=0;y<5;y++){let z=x,ok=true;for(const a of d){z=((z+2*(y+a))%5+5)%5;if(!z){ok=false;break;}}if(ok)mask|=1<<z;}A[1<<x]=mask;}for(let m=1;m<32;m++)if(m&(m-1))A[m]=A[m&-m]|A[m&(m-1)];T[b][v]=A;}}
+let failure=null,cnt=0,seen=new Set;const k0=n+1;
+function check(w){let v=0;for(let j=0;j<n-1;j++)if(((w>>j&1)+(w>>(j+1)&1)+(w>>(j+2)&1))===2)v|=1<<j;if(seen.has(v))return;seen.add(v);cnt++;
+const dp0=new Uint8Array(n+1),dp1=new Uint8Array(n+1);
+for(let x=1;x<5;x++){dp0.fill(0);dp0[0]=1<<x;let D=dp0,E=dp1;let ok=false;for(let k=1;k<=K;k++){E.fill(0);for(let i=Math.max(0,n-(K-k+1)*6);i<n;i++)if(D[i])for(let b=Math.max(1,n-i-(K-k)*6);b<=Math.min(n-i,6);b++)E[i+b]|=T[b][(v>>i)&((1<<(b-1))-1)][D[i]];if(E[n]){ok=true;break;}[D,E]=[E,D];}
+if(!ok){failure={word:Array.from({length:k0},(_,i)=>1+(w>>i&1)).join(""),x};return;}}
+}
+function gen(w,len){if(failure)return;if(len===k0){check(w);return;}for(let b=0;b<=1;b++)if(len<2||!((w>>(len-2)&1)===(w>>(len-1)&1)&&(w>>(len-1)&1)===b))gen(w|b<<len,len+1);}
+gen(0,0);return {n,K,cnt,failure};}
+const good=search(21,4);
+if(good.failure || good.cnt!==56804)throw Error(JSON.stringify(good));
+const bad=search(22,4);
+if(!bad.failure)throw Error("expected failed longer window");
+```
