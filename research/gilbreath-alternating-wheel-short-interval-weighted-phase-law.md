@@ -1,8 +1,8 @@
 # The alternating-wheel start bias has a sharp short-interval law
 
-The [prime-by-prime moment count](https://github.com/eliottcassidy2000/math/blob/0485115e7cb5f488e4af894c63f62aacbd47d2b6/research/gilbreath-alternating-wheel-joint-phase-moments.md) distinguishes a uniform admissible gap from a gap sampled with its eligible starts. The [short-multiplier proof](https://github.com/eliottcassidy2000/math/blob/8bfc8ed69573a9258d862b61165375ad801d2eb3/research/gilbreath-alternating-unit-band-minimal-primorial-exponent.md) made the unweighted law uniform in short intervals. The same local Fourier argument handles every fixed moment of the start multiplicities, giving the following explicit bias exponent.
+The [prime-by-prime moment count](https://github.com/eliottcassidy2000/math/blob/0485115e7cb5f488e4af894c63f62aacbd47d2b6/research/gilbreath-alternating-wheel-joint-phase-moments.md) distinguishes a uniform admissible gap from a gap sampled with its eligible starts. The [short-multiplier proof](https://github.com/eliottcassidy2000/math/blob/8bfc8ed69573a9258d862b61165375ad801d2eb3/research/gilbreath-alternating-unit-band-minimal-primorial-exponent.md) made the unweighted law uniform in short intervals. The same local Fourier argument handles every fixed real moment of the start multiplicities, giving the following explicit bias exponent.
 
-For 2m entries, write Q for the odd primorial through m and P for the product of the primes m<p≤2m. Let I be an interval of H distinct multiplier integers u, with (P^{1000/loglog m}≤H≤P) (for sufficiently large m), and set 2g+1=Q(2u+1). Count starting classes only on the full wheel of primes ≤2m. For a given u let W(u) be the number of allowed starting classes, normalized by the constant factor from the small primes and by P. Thus 0≤W≤1. Let r be a fixed nonnegative integer, interpreting W^0 as 1 when W>0 and 0 otherwise.
+For 2m entries, write Q for the odd primorial through m and P for the product of the primes m<p≤2m. Let I be an interval of H distinct multiplier integers u, with (P^{1000/loglog m}≤H≤P) (for sufficiently large m), and set 2g+1=Q(2u+1). Count starting classes only on the full wheel of primes ≤2m. For a given u let W(u) be the number of allowed starting classes, normalized by the constant factor from the small primes and by P. Thus 0≤W≤1. Let r be a fixed nonnegative real number, interpreting W^0 as 1 when W>0 and 0 otherwise.
 
 **Theorem.** Uniformly in the position of I,
 
@@ -40,3 +40,15 @@ Indeed the Riemann-sum error is relative O_r(1/j), while the exceptional term di
 This gives the stated rate, including r=0.
 
 In joint sampling a gap has weight proportional to W(u). The probability of an r-fold coincidence is (sum W(u)^r/(sum W(u))^r), hence (H^{1-r}mu_r/mu_1^r(1+o(1))). Under uniform admissible sampling it is ((Hmu_0)^{1-r}(1+o(1))). Taking their ratio and substituting the three moment constants gives the displayed (log(2^r/(r+1))). The moment calculation retains the same named gap across all r samples; independent CRT choices for the r gaps would give a different question.
+
+## The exact testing exponent is uniform on the same short intervals
+
+[Euler's complete-wheel exponent](https://github.com/eliottcassidy2000/math/blob/8938c8b5c4d19b3f8ed6862d0c4843e9ee3e690c/research/gilbreath-wheel-gap-exact-testing-exponent.md) and [Shannon's threshold tradeoff](https://github.com/eliottcassidy2000/math/blob/b8e52910f1eae159bdf3112fbe99152b74e0456c/research/gilbreath-alternating-wheel-exact-testing-error-exponent.md) concern a full period. The same optimum error exponent holds on every short interval I above. Let U be uniform on its admissible gaps, and let L(u)=W(u)/E_U W be the likelihood ratio of start-weighted sampling. The real moments just proved give, putting T=m/log m,
+
+    T^(-1) log E_U L^s → Λ(s) = s log 2 − log(1+s),   for each fixed s≥0.
+
+Let s_* = 1/log 2−1, an interior minimizer. The overlap E_U min(1,L) is at most E_U L^(s_*). For the matching lower bound tilt U by L^(s_*) normalized. In the tilted law, |log L|≤δ T has probability tending to one for every δ>0: the upper and lower exponential Markov bounds use Λ(s_* ± a)−Λ(s_*) and tend to zero for a sufficiently small fixed positive a, by Λ'(s_*)=0. On that event the ratio min(1,L)/L^(s_*) is at least exp(−δ T). Sending δ to zero proves that equal-prior optimal error has rate
+
+    exp[−(log 2 − 1 − log(log 2) + o(1)) m/log m],
+
+uniformly in the interval position. Shortening the phase window can leave the same statistical law even though CRT packets no longer factor exactly on that window; the differencing estimate supplies the missing replacement.
