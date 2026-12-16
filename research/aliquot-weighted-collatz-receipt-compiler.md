@@ -27,6 +27,10 @@ Here F means *miss* in one direction and R means *miss* in the other. Subtractin
 
 For r=1, Z_1=ζ(2), so the 20-step compiler covers about **99.23773476% of total ordinary proper-divisor weight**, compared with its unweighted 98.60945325%. For r=2, Z_2=ζ(2)ζ(3)/ζ(4), giving about **99.28043183% of square-argument proper-divisor weight**. The formulas state the exact limits. The larger weight coverage does not add even one seed to the underlying compiler.
 
+## Conditioning on the half-offset mod-19 seam
+
+In the [aligned plus ascent family](https://github.com/eliottcassidy2000/math/blob/d902da1e06afb9dd35bc995545dce4525fb8925d/research/collatz-table-overlap-along-arcs-and-the-mod19-seam.md) the seam condition is u≡0 mod 19, equivalently n≡−5 mod 19. Conditional on the fixed dyadic guard, n is odd, so the full divisor-weight normalizing factor is Z=π²/8. The seam's natural frequency is c=1/19 and its full-divisor frequency is c′=(1−19^(−2))/19 because −5 is a 19-unit. The weighted reverse-miss frequency is still b above, and the full divisor weight still factors between the ternary and 19-adic coordinates. For proper-divisor weight the seam frequency becomes (Zc′−c)/(Z−1) ≈ 5.18619%, and the covariance of the seam indicator with a reverse miss is −Z(c′−c)(b−β)/(Z−1)^2 ≈ 0.00017068. The covariance is wholly a different sampling weight, not a new predictive relation under ordinary density or a new orbit join. For k≥7 the fast-pair prefix already forces a forward miss through twenty steps, so here the reverse miss is also the combined compiler miss.
+
 ## Actual aliquot receipts on prime rays: a 20–12 meeting and a 20–41 obstruction
 
 For p prime and p∤c,
