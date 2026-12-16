@@ -44,3 +44,13 @@ The final estimate implies t≥k(j+1) in the stated range, so induction starts f
 ## Finite replay
 
 For k=0,...,400 use U_(2k)=(7·9^k+1)/2, then for all 80,200 unordered distinct pairs, reject square nonresidues modulo 16,3,5,7,13,17,19,31,37,73,97,109 and take exact integer square roots of the 282 survivors. The sole successful pair is (k,ℓ)=(0,1), root 6. The theorem above is independent of this scan; neither establishes that the square-edge graph has only one edge.
+
+## 4. The whole infinite ladder has only finitely many square-sum edges
+
+This follows from the gap and [Ridout's restricted-denominator theorem](https://www.cambridge.org/core/journals/mathematika/article/abs/rational-approximations-to-algebraic-numbers/9B22B10EFDE4FFC405FCAAFB12C67D3C). If infinitely many edges existed, the larger index ℓ would be unbounded. Apart from finitely many index pairs, ℓ≥4k: this follows for k≥8 from the quadratic bound and is automatic as ℓ grows for any of the eight remaining k. Set q=3^ℓ and α=√(7/2). The square identity gives
+
+```
+0 < z/q − α = [(7/2)·3^(2k)+1] / [q²(z/q+α)] = O(q^(−3/2)).
+```
+
+After reducing z/q, the denominator is still a power of 3 and is at most q, so the approximation is eventually better than the reduced denominator to the power −5/4. The fractions approach the irrational α, so their reduced denominators are unbounded along any putative infinite set. Ridout's theorem allows only finitely many such rational approximations to an algebraic irrational with denominators supported on {3}, a contradiction. Thus there are only finitely many square-sum edges altogether. This use of Ridout does not give a usable last index; the sole scanned edge 4–32 is not asserted globally unique.
