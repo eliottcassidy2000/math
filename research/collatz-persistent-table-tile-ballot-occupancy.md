@@ -25,3 +25,15 @@ The parenthesized factor is strictly below one (indeed p²>1−p). Summing over 
 Omit the final k positions when the segment is finite. Their cost O(k) is negligible, and it ensures every checkpoint image remains in the original marked segment. Charge the first failing checkpoint as in the [unrestricted ballot proof](https://github.com/eliottcassidy2000/math/blob/6b095eec591b2c751c786e2664c1f5c84379193f/research/collatz-two-sided-ballot-occupancy-refinement.md), grouping endpoints by time and exact odd count. It is enough that the summation of relative target lengths raised to power β converges: the time sum is Σ_(t=1)^k (1+min(t,k−t))^(-2β), bounded by twice the corresponding infinite sum, and the cohort sum at each time is geometric in the deficit in the odd count. Since 2β>1, choose d to absorb all large target intervals; those of length O(X^η) for fixed γ<η<1 cost o(X^β(log log X)^2/(log X)^(3/2)) times the inductive constant. The same proof works uniformly for finite marked segments because it only maps into the same segment, not to a new mark selected at the arrival. For r defects cut immediately before the right odd arrival of each offending gap; each resulting segment is marked and the bounds add, with no image ever charged across a cut.
 
 For an eventually marked orbit the [signed product comparison](https://github.com/eliottcassidy2000/math/blob/443c6f280fd9e2716fa8c550fa14a19dcd9f0d61/research/collatz-moving-table-label-summable-drift.md) and uniform occupancy give a contribution O(m^(-3/2)) to Σ_j A_j^(−β) in dyadic height band m. The density-one logarithmic gain at j^(1/β) improves to every exponent below 3/(2β). None of this shows that a general orbit eventually has a persistent mark, nor that a persistent escape exists or is impossible.
+
+## A second return mark: parity of the lag minus the odd count
+
+Take two odd vertices in a nonrepeating orbit separated by k shortcut steps. Write r for the number of odd departures between them and b for the number of defective gaps. Summing the r gap lengths modulo two gives
+```
+k − r ≡ b (mod 2).
+```
+This is a second constraint on the integer numerator in the [ternary return-phase test](https://github.com/eliottcassidy2000/math/blob/d8a44dddb4fb657a3fb23226c93aec4a016515a4/research/collatz-signed-return-bohr-test-and-ternary-mantissa.md): if the two heights and the remaining carry imply |r−αk|≤δ<1/2, then
+```
+dist((1−α)k, b+2Z) ≤ δ.
+```
+For a marked block b=0. In this case the candidate lags at a fixed tolerance δ have natural density δ rather than 2δ, by irrational circle rotation. This counts admissible lag residues, not actual returns. Allowing either parity of b recovers the original test, so the refinement is conditional on a genuinely retained mark. Merely reading the same two heights in base two supplies no independent test: the bare base-two discrepancy r/α−k is exactly the base-three discrepancy multiplied by 1/α.
