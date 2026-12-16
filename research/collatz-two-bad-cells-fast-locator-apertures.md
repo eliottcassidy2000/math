@@ -1,0 +1,25 @@
+# Two corrupt cells split the fast locator radii on the signed rails
+
+2026-12-16. In the [hidden-scale merger family](https://github.com/eliottcassidy2000/math/blob/8a84f86fba0cdec22cdedfa5b81c7cb62f00b99b/research/collatz-unknown-merger-scale-adaptive-bit-lower-bound.md), read individual physical bits, with up to two different cells returning arbitrary bits. We count unordered physical cells (a transpose is not an independent replica). The [three/five-shell aperture](https://github.com/eliottcassidy2000/math/blob/203869e40a1ffebfaac0479f75afd6bd5275120d/research/collatz-whole-cell-fault-square-shells-three-five.md) gives the first aperture permitting any two-fault solution on both rails: R+2. But the first aperture permitting a **logarithmic**-bit solution is different:
+```
+plus   R+2     Theta(log(G+1))
+minus  R+2     Theta(G)
+minus  R+3     Theta(log(G+1))
+```
+This is an aperture distinction at a fixed readout target (zero versus two breaks), not a dynamical claim about an infinite trajectory.
+
+## The usable cross-band cells
+
+For the offsets j<=3 the wrapped cells are (R+t,R+j) with -j<=t<=j. Relative to the central deficit d their answers are d+(j+t)R+jt, no second wrap. The R term is above all hidden bands. For plus, jt>0 carries across the lower all-one strip and stops in the active band, leaving common inter-band guard bits equal to 0 below that band and 1 above it. For minus, jt<-1 borrows across the lower strip ending in 1, leaving those bits equal to 1 below the band and 0 above it. These guard bits can each compare the band index with a prescribed cut. The tiny shifts here are at most 9, so they cannot overflow or underflow the entire eleven-bit active band, and the inter-band guard positions used are at least bit 13. All other cells remain band-local after subtraction of their own background.
+
+Thus the plus rail has three cross-band threshold cells among the nine wrapped cells at R+2: (j,t)=(1,1),(2,1),(2,2). The minus rail there has only two, (2,-1),(2,-2). At R+3 the minus rail has three more, (3,-1),(3,-2),(3,-3). On each of the two fast banks at least five other cells are band-local with one common locator bit and a distinguishing class bit for every scale. To see this directly, at plus R+2 a local shift can decrease the active low-nine value by at most one, so bit 5 stays zero in both 203 and 215 (or 202 and 214), against the background one. At minus R+3 a local shift advances the active low-nine value by at most two, so bit 8 stays one in both candidates (starting at 296 and 308), against the background zero. The two values remain distinct in their own band.
+
+## Robust search and lower bounds
+
+Use three threshold cells to run three binary searches independently, and retain their at most three nominations. At least one search cell is honest, so the true scale is on the list. For each nomination read five band-local locator bits in five distinct cells, using their majority to select the true one. At that scale take five band-local class bits in distinct cells and use another majority. All five locator positions are separate from the class positions, since the locator bit is shared within each pair. This uses at most 3 ceil(log_2 G)+20 bit reports, with no repeated physical bit. It works when the two faults are chosen adversarially and may affect any cells in the bank.
+
+On minus at R+2, the adversary may control both cross-band cells, leaving only band-local queries. Follow their fixed background transcript and the truthful background on untouched bands in the other cells. With fewer than G queries some band is untouched, leaving both classes possible. Conversely one can use five local cells and one within-band differing bit per cell and scale, using O(G) reads: choose the same class function (A-only or B-only) in all five. For these local cells at R+2 an A-only bit is available directly from 308 versus 296 and their shifts (the active low-nine values shift by at most one). Majority separately recovers the indicator of the A class in each band. This gives Theta(G).
+
+For either fast bank, even without faults a binary decision tree has to contain at least one scale-specific class distinction for each band. A single bit, even in a threshold cell, distinguishes the two classes of at most one band: both class answers differ only inside its own active band. Therefore a depth q tree has 2^q-1>=G, giving the logarithmic lower bound. On the plus rail no smaller aperture can handle two failed cells at all, since at R+1 there are only four informative cells. On minus the preceding R+2 linear bound proves sharpness of R+3 for logarithmic work.
+
+The first five-cell shell is therefore sufficient for two-fault correction on both rails, but it makes logarithmic search possible on only one. The next shell has seven cells and supplies the missing minus-rail locators. This is a limit of the square-growth analogy: equal geometric shell sizes do not imply equal information when carry and borrow have different orientations.
