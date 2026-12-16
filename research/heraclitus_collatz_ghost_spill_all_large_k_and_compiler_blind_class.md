@@ -72,3 +72,5 @@ for(let i=1;i<=20;i++){
  dfs(z,0,0);
 }
 ~~~
+
+The finite-spill estimates above have since been strengthened by [the parallel 52-shortcut bound and exact opening table](https://github.com/eliottcassidy2000/math/blob/52199e977256a04b91c4c0680ffeddd28100a443/research/littlewood-collatz-first-spill-exact-fresh-rival-lengths.md) and [the independent stable-shadow replay](https://github.com/eliottcassidy2000/abstract-structures/blob/882aef47481bb01c90f2dc45a6411b8c7f7d96ab/concepts/guarded-computation/collatz-nine-eight-spill-stable-reverse-tree-and-aliquot.md). The separate compiler-blind congruence class and the single extra lane at k=10 are included here to explain what this particular reduction sees.
