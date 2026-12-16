@@ -1,6 +1,8 @@
-# The ordinary rows also pay: exact crown shadow tariff
+# The ordinary rows also pay: corrected crown shadow tariff
 
-**Result.** No mixed-weight 196-row crown bank has the same pair (low degree, high degree) at all thirteen coordinates. The overall bracket remains 166–196. This is the finite compiler, not the actual prime wall.
+**Corrected result.** The tariff by itself excludes 12 of the 15 coordinate-uniform candidates for 196 rows. The overall bracket remains 166–196. This is the finite compiler, not the actual prime wall.
+
+Erdős and Hardy caught an off-by-one in the previous commit: deleting an extra named point does not delete an unnamed point. The corrected denominator and table follow. Hardy's additional deficit check is separate from the replay here.
 
 ## A sharper bill that remembers the ordinary rows
 
@@ -8,20 +10,20 @@ Use the named-coordinate shadows, notation and source tests of [Euler's 197 boun
 
 | w | 00 | 10+01 | 11 |
 |---:|---:|---:|---:|
-| 7 | 0 | 588 | 525 |
-| 8 | 1470 | 1400 | 0 |
-| 9 | 4326 | 6552 | 900 |
-| 10 | 9975 | 21420 | 5850 |
-| 11 | 21623 | 66990 | 26400 |
+| 7 | 0 | 0 | 525 |
+| 8 | 2030 | 1400 | 0 |
+| 9 | 6090 | 7560 | 900 |
+| 10 | 15855 | 25830 | 5850 |
+| 11 | 47495 | 88550 | 26400 |
 
 Here "exact" means the computed shadow lower bound by chain weights, not the cardinality of the actual shadow. For t=0,1,2 named ones, there are P=C(w,t)C(13−w,2−t) exact pattern incidences and Q=(t+1)C(w,t+1)C(13−w,1−t) incidences with one extra named one (Q=0 for t=2). For t=1 this counts both orientations once each. Multiply P by
-`35*((w-t)*C(11,6-t)/C(11,w-1-t)-b_t)`, with b=(7,6,30/7), and Q by `35*(C(11,6-t)/C(11,w-2-t)-1)`. This follows by deleting one element of the row, then summing probabilities that the resulting immediate shadow belongs to a uniformly random maximal chain on the unnamed coordinates. Across rows these immediate shadows are antichains, so their chain weights add. The reserve from every row (including weight seven) must fit into the pair budgets. A weight-seven row containing both names pays above 30/7 in 11, and it also pays above one in each single-name slice when the other name is deleted.
+`35*((w-t)*C(11,6-t)/C(11,w-1-t)-b_t)`, with b=(7,6,30/7), and Q by `35*(C(11,6-t)/C(11,w-1-t)-1)`. This follows by deleting one element of the row, then summing probabilities that the resulting immediate shadow belongs to a uniformly random maximal chain on the unnamed coordinates. Across rows these immediate shadows are antichains, so their chain weights add. The reserve from every row (including weight seven) must fit into the pair budgets. A weight-seven row containing both names pays above 30/7 in 11, and pays exactly the baseline in each single-name slice when the other name is deleted.
 
 All three columns are discretely convex. For y high rows and total excess E=V−7y, write E=ky+r, 0≤r<y. Each coordinate of the cumulative bill is bounded below by (y−r) times row 7+k plus r times row 8+k (discard the second term if r=0). Indeed smoothing a pair of weights differing by at least two weakly decreases **all three** costs at once. This is the exact minimum over unconstrained weight inventories, not a claim that the minimizing inventory is realized by a bank. Check each nonempty subset of the three columns: for each pair of names first maximize the combined slack over admissible (a,b), then sum over pairs. Repeat on the complementary shore with x rows and E'=6x−U. Independently maximizing different pairs only enlarges the possible supply.
 
 ## Result at 196
 
-Under coordinate-uniform marks, all 78 pairs are equivalent in the relaxed tests. The source 196 proof's tests applied to total 196 leave exactly 15 coordinate-uniform candidate profiles. The full three-column bill alone excludes every one. Example: x=y=98 and every coordinate marked (45,53). Both excesses are 3. Each shore has full slack 22542 sevenths, but its true inventory lower bound is 114345 thirty-fifths, versus 112710 available. On this profile the 11 column alone also fails (39780 available versus 49875 necessary). In particular any bank of size 196 must have genuinely different coordinate degrees, even if it realizes the same near-midlayer weight mixture.
+Under coordinate-uniform marks, all 78 pairs are equivalent in the relaxed tests. The source 196 proof's tests applied to total 196 leave exactly 15 coordinate-uniform candidate profiles. The corrected bill excludes 12 of them and leaves exactly (95,101,43,55), (96,100,43,55), and (98,98,44,54), in the order (x,y,low degree,high degree). For example, x=y=98 with markings (45,53) fails in the 11 column alone (39780 available versus 49875 necessary in thirty-fifths).
 
 The replay below uses the two cited source programs unchanged except for collecting the 196 frontier, and tests only coordinate-uniform profiles. It is not an all-profile 196 certificate. One can combine the sharpened bill with a joint two-shore allocation by keeping the same intersections in both slack tests, rather than maximizing the two sides separately.
 
@@ -113,12 +115,12 @@ const cache=new Map;function bill(x,y,R,m){let sum=0;for(let i=0;i<13;i++)for(le
 return sum;
 }
 
-const cost=[[0,588,525],[1470,1400,0],[4326,6552,900],[9975,21420,5850],[21623,66990,26400]], masks=[0,1,6,7,8,9,14,15];
+const cost=[[0,0,525],[2030,1400,0],[6090,7560,900],[15855,25830,5850],[47495,88550,26400]], masks=[0,1,6,7,8,9,14,15];
 function price(y,E,j){const k=Math.floor(E/y),r=E%y;const f=(a)=>cost[a].reduce((z,c,s)=>z+(((j>>s)&1)?c:0),0);return (y-r)*f(k)+(r?r*f(k+1):0);}
 const old=[],keep=[];
 for(const [x,y,P,l,u,v,w] of frontier(196).filter(([x,y])=>x<=185&&y<=185&&10*(2860-15*y)>=348*x-5*x*x&&10*(2860-15*x)>=348*y-5*y*y))for(const p of P){const [a,b]=p,U=13*a,V=13*b,D=6*x-U,E=V-7*y;if(U<l||U>u||V<v||V>w)continue;const Q=choices(x,y,p,p);if(!Q.length)continue;
 const aa=Q.map(q=>12*q[0]),bb=Q.map(q=>12*q[1]);if(Math.min(...aa)>5*a||Math.max(...aa)<5*a-D||Math.min(...bb)>6*b+E||Math.max(...bb)<6*b)continue;
 const R=Array.from({length:13},()=>p),Z=R.map(([a,b])=>[y-b,x-a]);if(![7,15].every(j=>bill(x,y,R,j)>=686*E&&bill(y,x,Z,j)>=686*D))continue;old.push([x,y,a,b]);if([1,2,3,4,5,6,7].every(j=>5*bill(x,y,R,masks[j])>=price(y,E,j)&&5*bill(y,x,Z,masks[j])>=price(x,D,j)))keep.push([x,y,a,b]);
-}if(old.length!==15||keep.length)throw Error('uniform crown census');
-console.log(old);
+}if(old.length!==15||JSON.stringify(keep)!=='[[95,101,43,55],[96,100,43,55],[98,98,44,54]]') throw Error('uniform crown census');
+console.log(keep);
 ```
