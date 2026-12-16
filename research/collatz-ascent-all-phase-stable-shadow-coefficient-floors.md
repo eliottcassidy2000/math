@@ -9,9 +9,9 @@ Let B=8^k m with k≥7, m>0, m≡1 mod 8, n=B−5. At any positive-time point of
 On the positive shortcut rail, the three successive rows in block j (0≤j<k) have phases 7,10,5 and shifted heights (3/2)(9/8)^j B, (9/4)(9/8)^j B, (9/8)^(j+1) B. An inverse word with h≤v₃(D) from D−z also works integrally from −z, because each prefix divides the difference by at most 3^h and only multiplies by powers of 2. The two inverse branches are 2y and (2y−1)/3. At phase 5 the alternate odd inverse is not integral. At phases 7 and 10 the fresh first step must be even, putting the negative-shadow magnitudes on the 3x−1 shortcut trees whose first hit of {5,7,10} is at 7 or 10 respectively. Thus a fresh path never wraps the three-cycle, and its sites are distinct.
 
 For such a path of length l and h odds, let a=2^l/3^h, and let X be its terminal shadow magnitude. Then the real rival is aD−X. The shell argument in the [first-spill proof](https://github.com/eliottcassidy2000/math/blob/77dad32d691e66a818e6d7525495814d71ea5269/research/collatz-first-spill-stable-ternary-shadow-all-length-exclusion.md) applies to first-hit paths as well: in each shell at most j sites can meet the cycle before j forward steps, and on the rest the j-step map is injective along the path. The minus carry is nonpositive. Additionally X_i≥5 throughout because 1,2,3,4 lead to 1. Thus the j=1,2 shell terms are empty, removing 1+5/4 from the previous upper bound 14. In particular
-[
+$
 X/a=z\prod_{\text{odd inverse steps from }x}(1+1/(2x))<z e^{12}.
-]
+$
 The sharp floors are a≥32/27 at 7, attained by the five-step shadow from 9, and a≥2 at 10, attained by 20 in one step. To prove them at **every length**, any counterexample would have endpoint below 20e^12<2^22; classify each endpoint in this finite range by its first hit using the exact replay below. Visiting a cycle disjoint from {5,7,10} is a conclusive negative. The code compares powers as integers, not floating slopes.
 
 Now at phase 7, D−B/a≥(3/2−27/32)B=(21/32)B. At phase 10, D−B/a≥(9/4−1/2)B=(7/4)B. Both margins strictly exceed z e^12 for B≥2^21 (use e<11/4 and (11/4)^12<196608). Hence aD−X>B>n in both cases. These are three named comparisons to one starting seed, not a comparison of the three modular page numbers.
