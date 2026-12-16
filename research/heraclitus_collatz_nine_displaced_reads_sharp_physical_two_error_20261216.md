@@ -37,3 +37,72 @@ Append to the JS replay in the linked fourteen-read construction (which defines 
  if(intervals!==1671)throw Error("whole square");
 }
 ```
+
+## Exact highest-product floor among nine-read repairs
+
+The least possible maximum new product is **287593994427270674130**. That is a product-size floor, not a square-side optimum. The first attainable virtual threshold is 287593994427270674121. The nine integers starting there cannot factor inside the square; the next one is the first pair above.
+
+The lower sweep allows every integer product, ignores multiplicities, and branches on an unmet twin. This is complete: nine reads must each serve exactly two of the first nine twins, and every still-unmet twin must occur in some remaining read. Cross-pair deficits are checked separately. The finite gap between the two floors is then checked by recursive Lucas primality certificates and exhaustive divisor enumeration. The largest ceiling phase label 7611 used above is a normalized product label, not a claim that it lies in a window restricted to centers divisible by four.
+
+Append the following to the same original replay.
+```js
+{
+ const E=[];for(let i=0;i<20;i++)for(let j=0;j<i;j++){let d=P.reduce((s,p)=>s+Number((p/M[i]^p/M[j])&1n),0);if(d<5)E.push([i,j,5-d]);}
+ const A=287593994427270674121n;
+ function feasible(cap){
+   const G=new Map;for(let p=1n;p<=cap;){
+     const b=M.map(d=>Number(p/d&1n));
+     const I=Array.from({length:9},(_,i)=>i).filter(i=>b[i]!==b[i+10]);
+     if(I.length===2)G.set(b.join(""),[I,E.flatMap(([i,j],k)=>b[i]!==b[j]?[k]:[])]);
+     p=M.reduce((m,d)=>{const z=(p/d+1n)*d;return z<m?z:m;},cap+1n);
+   }
+   const V=[...G.values()],N=Array(9).fill(2),R=E.map(e=>e[2]),J=N.map((_,i)=>V.filter(([I])=>I.includes(i))),seen=new Set;
+   function f(k){
+     if(k===9)return R.every(x=>x<=0);
+     const key=N.join("")+":"+R.map(x=>Math.max(0,x)).join("");
+     if(seen.has(key))return false;
+     let B=null;
+     for(let i=0;i<9;i++)if(N[i]){
+       const W=J[i].filter(([I])=>I.every(j=>N[j]>0));
+       if(B===null||W.length<B.length)B=W;
+     }
+     for(const [I,S] of B){
+       for(const i of I)N[i]--;
+       for(const i of S)R[i]--;
+       if(f(k+1))return true;
+       for(const i of I)N[i]++;
+       for(const i of S)R[i]++;
+     }
+     seen.add(key);return false;
+   }
+   return f(0);
+ }
+ if(feasible(A-1n)||!feasible(A))throw Error("virtual floor");
+ const F=[["3","3","11","59","49237115977961081"],["2","7","37","241","15287","150699129937"],["17","19","29","929791","33021283859"],["2","2","3","43","5113","8467","12874333609"],["5","5","5","613","1153","2657","1225147741"],["2","337","13807","15797","1956347381"],["3","89797","1067570907815297"],["2","2","2","2","1409","29082551","438648187"],["7","53","271","397","344371","20922787"]];
+ const L={"1074691":["15",["2","3","3","5","11941"]],"1150867":["2",["2","3","3","17","3761"]],"1289711":["11",["2","5","128971"]],"15444941":["2",["2","2","5","7","110321"]],"20922787":["3",["2","3","3","3","3","3","43051"]],"29082551":["7",["2","5","5","7","83093"]],"101276297":["3",["2","2","2","11","1150867"]],"438648187":["2",["2","3","7867","9293"]],"1225147741":["2",["2","2","3","5","19","1074691"]],"1956347381":["3",["2","2","5","13","13","31","18671"]],"49237115977961081":["3",["2","2","2","5","13","61","1552241991739"]],"1552241991739":["3",["2","3","29","6917","1289711"]],"150699129937":["10",["2","2","2","2","3","31","101276297"]],"33021283859":["2",["2","1069","15444941"]],"12874333609":["17",["2","2","2","3","3","191","936179"]],"1067570907815297":["3",["2","2","2","2","2","2","2","23","47","7715446547"]],"7715446547":["2",["2","19","283","717449"]]};
+ const memo=new Set, gcd=(a,b)=>b?gcd(b,a%b):a<0n?-a:a;
+ function power(a,b,n){let x=1n;for(;b;b>>=1n,a=a*a%n)if(b&1n)x=x*a%n;return x;}
+ function prime(p){
+   if(memo.has(p))return;
+   if(p<1000000n){
+     if(p<2n)throw Error("not prime");
+     for(let q=2n;q*q<=p;q++)if(p%q===0n)throw Error("composite");
+   }else{
+     const [g0,fs]=L[p],g=BigInt(g0),qs=fs.map(BigInt);
+     for(const q of qs)prime(q);
+     if(qs.reduce((a,b)=>a*b,1n)!==p-1n||power(g,p-1n,p)!==1n||
+          qs.some(q=>gcd(power(g,(p-1n)/q,p)-1n,p)!==1n))throw Error("Lucas");
+   }
+   memo.add(p);
+ }
+ F.forEach((row,i)=>{
+   const p=A+BigInt(i),fs=row.map(BigInt);
+   for(const q of fs)prime(q);
+   if(fs.reduce((a,b)=>a*b,1n)!==p)throw Error("factor product");
+   const D=[1n];
+   for(const q of fs)D.push(...D.map(d=>d*q).filter(d=>d<=U));
+   if(D.some(d=>p/d<=U))throw Error("factor in square");
+ });
+ if(16533308046n*17394824655n!==A+9n)throw Error("attaining product");
+}
+```
