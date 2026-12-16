@@ -31,7 +31,7 @@ def initial():
         y = (x << 2) ^ (x | (x << 1))
         out.append(outputs(x >> (t+1), y >> (t+2)))
         x = y
-    check((x >> 505) & 255 == 0)
+    check((x >> 504) & 511 == 1)
     return out + [[0]*7 for _ in range(8)]
 
 
@@ -48,9 +48,32 @@ def max_excess(x):
     return worst
 
 
+def west_witness(z):
+    # Reconstruct the western time-zero row using the center and site 1.
+    x, c, e = 1, [], []
+    for t in range(504):
+        c.append((x >> t) & 1)
+        e.append((x >> (t+1)) & 1)
+        x = (x << 2) ^ (x | (x << 1))
+    c += [0]*8 + DRIVE
+    e += [0]*8
+    x = 0
+    for t, a in enumerate(DRIVE):
+        e.append(x & 1)
+        x = scalar(x, 8, a, z*int(t == 0))
+    west = []
+    while len(c) > 1:
+        e, c = c, [u ^ (a | b) for u, a, b in zip(c[1:], c, e)]
+        west.append(c[0])
+    return west
+
+
 def main():
     check(len(DRIVE) == 64)
     check(all(DRIVE != DRIVE[i:]+DRIVE[:i] for i in range(1, 64)))
+    w, v = west_witness(0), west_witness(1)
+    check(w.index(1) == v.index(1) == 503)
+    check(next(j for j, pair in enumerate(zip(w, v), 1) if pair[0] != pair[1]) == 521)
     A, B = block(0), block(1)
     bounds = []
     for j, phase in enumerate([8, 7, 6, 5, 4, 3, 6]):

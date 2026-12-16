@@ -42,8 +42,9 @@ made for the products.
 ## The two blocks
 
 Use \(x_{t+1}(j)=x_t(j-1)\oplus(x_t(j)\lor x_t(j+1))\).
-Use the single-seed center and eastern data through the 504th
-update, at which sites 1 through 8 are all zero. From date 504
+Drive the eastern strip with the true center and right inputs at
+dates 0 through 503. At date 504 the true sites 1 through 8 are
+all zero and the true center is one. From date 504
 through 511 prescribe zero center and zero right input. Starting
 at date 512, concatenate 64-tick blocks, each with center driver
 \[
@@ -75,6 +76,36 @@ Every stream has a forced one at phase 63. The last row takes the
 maximum over nonzero residues \(s\bmod64\) of the first \(k\ge1\)
 with phase \(63+ks\bmod64\) zero in **both** blocks. These marks
 will force a long repeat to respect block alignment.
+
+## The first failure of the initial condition
+
+The first extra black site in the initial west is **exactly
+\(-504\)** for every choice of the block bits. There is also an
+exact accounting of where every freely chosen bit enters the west.
+
+Put \(m_t=(1-c_t)x_t(1)\). Inverting the center gives
+\(x_t(-1)=c_{t+1}\oplus c_t\oplus m_t\). Induction in the displayed
+inverse rule gives, for \(j\ge1\),
+\[
+ x_0(-j)=c_j\oplus m_{j-1}\oplus
+       H_j(c_0,\ldots,c_{j-1},m_0,\ldots,m_{j-2}).                \tag{2}
+\]
+Only the term with time advanced by one carries the two newest
+variables into the next step. Thus for fixed center the map from
+the \(m\) prefix to the initial western bits is triangular with
+unit diagonal. A zero initial west prescribes the entire visible
+stream uniquely, even without specifying site 9. This retains
+initial positions that are discarded by the rank statistics.
+
+At \(j=504\) the true and controlled values of \(c_j\) differ,
+and every other input to (2) still agrees. For a second comparison
+take two block sequences first differing at block \(n\). The
+earliest disagreement at site one is \(t=512+64n+8\), by the
+fastest path through the zero background. This is a white center
+phase, so \(m_t\) differs. The two initial rows first differ to
+the west at \(-(521+64n)\). In particular at most one sequence
+of free block choices could match a prescribed whole western row,
+and the zero row is already excluded at depth 504.
 
 ## A fixed even subsequence and a free odd subsequence
 
