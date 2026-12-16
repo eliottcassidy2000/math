@@ -76,3 +76,9 @@ assert(427166n%3n===2n&&1016361n%3n===0n,"reflection preserves e=1 mod 3");
 console.log("relay orders, folded centers and parity certificates verified");
 
 ```
+
+## Higher precision does not replace the second read
+
+This differs from using [two shifted reads at the same prime](https://github.com/eliottcassidy2000/math/blob/5bbdeda50ceeb9bfbbaec2b36522a879b06da6c1/research/collatz-pell-225859-first-folded-relay-two-marked-reads.md). In fact one **unshifted** read fails at every finite precision at either folded prime. If the mod-sign period is d and U^d is regular, then at precision p^a the period is d p^(a−1) and the center c has a unique lift mod that period. This follows by writing the signed return at p² as 1+λ p√6 with λ nonzero. At each step adding a multiple of the previous period translates the next off-diagonal digit by a unit; the norm makes the real part uniquely follow once the sign is fixed. Thus the two lifted centers preserve their distinct residues mod 37643 at all precisions. At 752861, the lifted center also stays even, so the branch separation persists.
+
+At p² the lifted centers for 225859 and 752861 are **6443533061** and **74203592064**. These are checked by r U^center = −1 mod p². Their signed-return coefficients λ are 8649 and 687708, both nonzero. Algebraically this gives arbitrary-precision collisions inside each read, while the combined finite reads already separate the target digit.
