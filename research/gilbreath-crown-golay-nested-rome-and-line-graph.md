@@ -83,3 +83,7 @@ if(L.some(p=>new Set(p).size!==12||p.includes(-1))||
  L[0].some((x,i)=>x===i&&L[1][i]===i))throw Error("equivariant coordinate");
 
 ```
+
+## Classical geometric identification
+
+The dictionary recovers the complementary dodecad of the **binary** Golay code from ternary supports. In [Brouwer, The Witt designs, Golay codes and Mathieu groups, Theorems 5.4–5.5](https://aeb.win.tue.nl/2WF02/Witt.pdf#page=9), take a marked dodecad D. Each complementary pair of hexads of D comes from two octads whose common outside part is one particular duad of the complementary dodecad. For intersecting outside duads, the octads share exactly one outside point, and the corresponding hexads intersect in three by the Hadamard design statement. Conversely, disjoint outside duads force the hexad intersection to be even, by binary Golay self-orthogonality. This proves the line-graph dictionary directly and explains why the two twelve-point sets are natural. The concrete computation above transfers that classical geometry into the actual crown budget and verifies the inequivalent actions in the finite chart without requiring a choice of binary-Golay embedding.
