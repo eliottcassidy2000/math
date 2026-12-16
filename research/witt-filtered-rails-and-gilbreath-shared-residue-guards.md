@@ -17,9 +17,9 @@ There is an induced complete bipartite subgraph K_(r,r) with one shore high and 
 
 To see necessity, take t to be the smallest high valuation, capped at k. Every low is divisible by L, and B is the r-th positive multiple of L not divisible by M, so the largest high is at most H. For an r-element set of distinct multiples of P with that ceiling, its two smallest entries sum to at most the displayed value. This sum must exceed D. For sufficiency choose the r consecutive P-multiples ending at H and the first r eligible low taps. The low and high inequalities now hold for every pair, and neither shore has internal edges. In particular the first D for a fixed t is
 
-    B + P [r−1 + max(r, r−1+floor(B/P))].
+    B + P max(r, 2r−2+floor(B/P)).
 
-Indeed write the largest high as jP: the least D for this j is B+jP, and independence at that D holds iff j≥r and j>2r−3+B/P. Minimize over t. The fixed-D criterion is stronger than just the first onset: for p=3,k=2,r=2 the first witness is at D=24, it disappears at D=27–29, and returns at D=30. Adding conflicts can destroy this *induced* pattern.
+Indeed write the largest high as jP: the least D for this j is B+jP, and independence at that D holds iff j≥r and j>2r−3+B/P. Minimize over t. The fixed-D criterion is stronger than just the first onset: for p=3,k=2,r=2 the first witness is at D=24, it disappears at D=27–32, and returns at D=33. Adding conflicts can destroy this *induced* pattern.
 
 For p=2,k=3,r=3 the cutoff is exactly D=50, with low taps 2,6,10 and high taps 24,32,40. Assign the three lists {A,B},{A,C},{B,C} on each shore. Each shore needs two distinct names but no name can occur on both shores, so the induced two-rail graph cannot always use two *prescribed* eligible rails per tap. More generally K_(r,r) defeats s allowed names per tap when r≥binom(2s−1,s): put every s-subset of a palette of size 2s−1 on both shores. This does not state the list chromatic number of the full unfiltered tap graph.
 
