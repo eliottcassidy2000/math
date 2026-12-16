@@ -18,7 +18,7 @@ A_5 + 2A_9 ≤ (log₂3−1)N + log₂(x_0/x_N) + O(1).
 ```
 In particular at least (2−log₂3)N−O(1) hops lose both marks, and if each is retained equally often, each can be retained on at most (log₂3−1)/3 ≈ 19.50% of the hops in the limit. These are one joint constraint, not independent probabilities. Define lost marks L_p=N−A_p: the weighted loss is at least (4−log₂3)N−O(1).
 
-There is a directed exclusion too: a 5-mark cannot be immediately followed by a 9-mark, because h even forces m'/s≡2 mod 3, whereas a 9-mark must start at zero modulo 3. The reverse is allowed: normalizing r=m/s modulo 45, the path 0 → 18 → 26 with clocks 3,2 carries a 9-mark then a 5-mark. (The endpoint 26 is the residue 1+(3·18+1)/4 mod 45.)
+There is a directed exclusion too: a 5-mark cannot be immediately followed by a 9-mark, because h even forces m'/s≡2 mod 3, whereas a 9-mark must start at zero modulo 3. The reverse is allowed: normalizing r=m/s modulo 45, the path 27 → 0 → 35 with clocks 3,2 carries a 9-mark then a 5-mark.
 
 ## Why the residue machine alone cannot improve the limiting joint inequality
 
@@ -37,7 +37,7 @@ In this stationary finite-prefix calculation, a 5-mark has mass (1/5)(4/15)=4/75
 
 ## Exact extra six-step charge for a mixed packet
 
-Consider a pattern of consecutive hops `5, U, 9^r, 5`, where U is a single unmarked hop and r≥1. Relative to the bare charge with clocks (2,1,3,ldots,3,2), this packet costs **zero extra steps if (r≡2 mod 5), and exactly six extra steps otherwise**, when minimized over its legal finite cylinders.
+Consider a pattern of consecutive hops `5, U, 9^r, 5`, where U is a single unmarked hop and r≥1. Relative to the bare charge with clocks (2,1,3,…,3,2), this packet costs **zero extra steps if (r≡2 mod 5), and exactly six extra steps otherwise**, when minimized over its legal finite cylinders.
 
 After the first 5-mark, the normalized residue is 0 mod 5 and 2 mod 3. For U to enter a mod-9 table, its clock has to be 1 mod 6, so the cheapest U has length 1 and sets the mod-5 residue to 4. Each minimal mod-9 clock of length 3 then adds 3 mod 5. The terminal 5-mark exists only if the residue before it is zero mod 5. This is precisely (4+3r≡0 mod 5). Changing an exterior 5-clock cannot change this (its terminal residue is still zero mod 5, and it always leaves residue 2 mod 3), while a nonminimal U or 9-clock costs at least six additional steps.
 
