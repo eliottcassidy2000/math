@@ -1,6 +1,6 @@
-# An isolated literal five-cycle takes 14 wraps; calibration takes at least 26
+# An isolated literal five-cycle takes 14 wraps; calibration takes at least 27
 
-On the actual fixed-gap-12 merger progressions on both rails, five scales realize an exact five-cycle of difference supports under the common cap P<15M, where M is the smallest lower order. No such cycle fits under P<14M at sufficiently large M. A **raw incidence** bank, allowing one fixed baseline history per scale and one fixed complement per query, cannot fit under P<26M. Its sharp threshold is open here. The [five-wrap raw class vote](https://github.com/eliottcassidy2000/math/blob/bde2efdc0bd468d76ca3d9d5c2b1e076822c3fa3/research/collatz-petersen-class-five-wrap-square-votes.md) is a different objective.
+On the actual fixed-gap-12 merger progressions on both rails, five scales realize an exact five-cycle of difference supports under the common cap P<15M, where M is the smallest lower order. No such cycle fits under P<14M at sufficiently large M. A **raw incidence** bank, allowing one fixed baseline history per scale and one fixed complement per query, cannot fit under P<27M. Its sharp threshold is open here. The [five-wrap raw class vote](https://github.com/eliottcassidy2000/math/blob/bde2efdc0bd468d76ca3d9d5c2b1e076822c3fa3/research/collatz-petersen-class-five-wrap-square-votes.md) is a different objective.
 
 ## Lower bound by the common center
 
@@ -44,5 +44,13 @@ function centered(W){
  for(const [j,x] of nbr(p.at(-1))){if(seen.has(j)||(i===4&&!nbr(p[0]).has(j)))continue;seen.add(j);p.push(x);dfs(i+1);p.pop();seen.delete(j);}
  }dfs(1);return[n,diff,cal];
 }
-if(centered(13)[1] || !centered(14)[1] || centered(25)[2])throw Error("threshold");
+if(centered(13)[1] || !centered(14)[1] || centered(25)[2] || centered(26)[2])throw Error("threshold");
 ```
+
+## The exceptional pair at 26 cannot repair the pentagon
+
+At wrap 26 the only noncentered relation is (26,25), checked by testing each possible second index in the open overlap interval. In centered units n=5(m+σ)/1536 the map from smaller to larger is E(n)=(26n−1)/25 on plus and E(n)=(26n+1)/25 on minus. All other edges multiply by 5-adic units. For sufficiently large roots the product of the five slopes must be one; otherwise each of the finitely many edge signatures has at most one root. The valuation at five forces equal counts of E and its inverse, so the number of exceptional edges is zero, two, or four.
+
+With two, start just before E. Between the two exceptional edges the centered multipliers combine to α, and after the inverse they combine to β. Closure of slopes forces αβ=1. Write E(n)=rn+c. Closure of the constant terms in β E⁻¹(α E(n))=n forces c(α−1)=0, hence α=1. A vertex is then revisited. With four, cut the cycle at the lone centered edge. The four consecutive exceptional moves include a change of direction, immediately revisiting a vertex. Neither is a simple pentagon.
+
+So every simple pentagon at 26 is still centered. The extra replay centered(26) rules out its raw calibration as well; the raw threshold is at least 27.
