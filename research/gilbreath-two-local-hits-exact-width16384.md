@@ -35,3 +35,9 @@ if(win===null||8n*win-Q!==e||rejected!==2149||5n*win>=Q||8n*(2n*Q+e)>=19n*Q||e*1
 const K=G*win;
 for(const p of S)if(fills(b,p,Number(P%BigInt(p)),Number(K%BigInt(p))))throw Error('winner at '+p);
 ```
+
+## Extension: width 32,768
+
+The same exhaustive search gives the unique cap **2P+542407G** at width 32,768, again with last letter 13. The winner is at `floor(Q/8)+67801`, and **45,200** smaller ternary-legal scales fail before it. Its relative excess over 2P is less than 10^-2788. The normalized high-wheel sieve and complete physical-parameter replay both pass the winner.
+
+To replay this width, replace the three literals `b=16384,e=25795n`, `j<=3224`, and `rejected!==2149` in the code by `b=32768,e=542407n`, `j<=67800`, and `rejected!==45200`, respectively, and use exponent 2788 instead of 1456. The condition below the 19P/8 forcing cap stays the same, so no alternative letters, ratios or last masks have been left out.
