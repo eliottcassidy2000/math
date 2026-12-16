@@ -68,3 +68,34 @@ m_F(S) = sum over U ⊆ S of (−1)^(|S|−|U|) F(U).
 For disconnected S, the coefficient of either independence number α or deletion number τ is zero by component additivity. For connected |S|≥2, let v be the leftmost candidate; it has a neighbor. On all subsets U containing v the greedy rule gives α(U)=1+α(U minus v and all its neighbors). This expression is independent of including or omitting any fixed neighbor of v; their two terms cancel in m_α. The terms not containing v give −m_α(S minus v). The latter graph is connected, and a singleton has coefficient one. Hence **m_α(S)=(−1)^(|S|−1)**, and **m_τ(S)=(−1)^|S|** for connected |S|≥2. In particular all quadruples have weight +1.
 
 For any fixed truncation order k, replace the deletion contribution by the alternating sum over connected motif densities through k. The error is bounded by a constant (depending on k) times the density of connected (k+1)-sets, exactly as in the four-vertex proof. This is an asymptotic expansion at each fixed order, not an assertion of convergence of an infinite sum on the circular wheel.
+
+## Exact 64-term closure at the 17-wheel
+
+The expansion actually terminates, and not just asymptotically. Filtering connected prefixes with only 7,11,13 leaves **two** connected six-sets. Both exhaust the residues at 17. Hence, for every y≥17, all conflict components have at most five vertices. All their bounded representatives on the circle unwrap without ambiguity; a component wrapping all the way around would contain a connected six-set. The cutoff 17 is sharp since the two six-sets at y=13 each occur in the wheel by CRT.
+
+There are exactly 2,12,27,19,4 connected motif types of sizes 1 through 5. No later prime excludes any of them: check the primes from 19 through 31 directly, and each shape has ≤35 marks. Consequently **15/T_y is the exact alternating sum of 64 named CRT products** for every y≥17. The two singletons have plus sign, and the signs alternate by motif size. The number 64 is a census result here, not a presumed bijection to tournament tilings. The motif library and its signed sum are reproducible with the code below.
+
+```js
+const E=[[0,3,8,18,29,32,53],[0,6,14,27,41,47,71]],D=[[60,63],[72,75]],ph=[0,3];
+const P=[7,11,13,17,19,23,29,31],mod=(a,p)=>(a%p+p)%p;
+const shape=X=>[...new Set(X.flatMap(([a,h])=>E[a].map(i=>i+h)))].sort((a,b)=>a-b);
+function all(y){
+ let X=[[[0,0]],[[1,0]]];const levels=[X];
+ for(let n=2;n<=6;n++){
+  const out=[];
+  for(const A of X){
+   const [b,j]=A.at(-1);
+   for(let a=0;a<2;a++)for(let h=j+1;h<j+D[b][a];h++)if(!mod(h-ph[a]+ph[A[0][0]],15)){
+    const Y=[...A,[a,h]],S=shape(Y);
+    if(P.filter(p=>p<=y&&p<=S.length).every(p=>new Set(S.map(x=>x%p)).size<p))out.push(Y);
+   }
+  }
+  levels.push(X=out);
+ }
+ return levels;
+}
+for(const [y,want] of [[13,"2,12,28,22,9,2"],[17,"2,12,27,19,4,0"],[31,"2,12,27,19,4,0"]])
+ if(all(y).map(L=>L.length).join()!==want)throw Error("termination");
+const shapes=all(17).flatMap((L,j)=>L.map(A=>[j%2?-1:1,shape(A)]));
+if(shapes.length!==64)throw Error("census");
+```
