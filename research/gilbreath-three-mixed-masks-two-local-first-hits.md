@@ -6,8 +6,9 @@ The [two-block mixed-mask construction](https://github.com/eliottcassidy2000/mat
 |---:|---:|:---|
 | 8 | 770 | (10,40,19) |
 | 16 | 1151150 | (110110,80080,13) |
+| 32 | 404616101890 | (73025732780,25506951470,13) |
 
-Both minimizers have alternating, full, alternating masks. At width 8 the physical tape is four (50,10) pairs, eight 210s, and four (770,10) pairs. The two first-hit values are 160 and 560, both at local depth 8. A common start for primes up to 25 is 171266351. At width 16 the two first-hit values are 320320 and 640640, both at local depth 16. This is a second *local* read anchored at the middle block, not a claim about the original left trace at depth 2b. It is also not a consecutive-prime realization.
+All three minimizers have alternating, full, alternating masks. At width 8 the physical tape is four (50,10) pairs, eight 210s, and four (770,10) pairs. The two first-hit values are 160 and 560, both at local depth 8. A common start for primes up to 25 is 171266351. At width 16 the two first-hit values are 320320 and 640640, both at local depth 16. At width 32 the local hits are 102027805880 and 204055611760, with common small-wheel start 1224161385871253283549446960220942331. This is a second *local* read anchored at the middle block, not a claim about the original left trace at depth 2b. It is also not a consecutive-prime realization.
 
 ## Why the short finite search is exhaustive
 
@@ -45,11 +46,11 @@ function opt(b,mmax){
  }
  return [P,Q,best,win,examined];
 }
-const r=[opt(8,30),opt(16,60)];
+const r=[opt(8,30),opt(16,60),opt(32,20)];
 const ans=r.map(z=>[z[2],z[3].map(({C,K,t})=>[C,K,t])]);
-if(JSON.stringify(ans)!=="[[770,[[10,40,19]]],[1151150,[[110110,80080,13]]]]")throw Error(JSON.stringify(ans));
+if(JSON.stringify(ans)!=="[[770,[[10,40,19]]],[1151150,[[110110,80080,13]]],[404616101890,[[73025732780,25506951470,13]]]]")throw Error(JSON.stringify(ans));
 function trace(A){const out=[];while(A.length){out.push(A[0]);A=A.slice(1).map((x,i)=>Math.abs(x-A[i]));}return out;}
-for(const [b,C,K,t,u] of [[8,10,40,19,171266351n],[16,110110,80080,13,548798955637662731n]]){
+for(const [b,C,K,t,u] of [[8,10,40,19,171266351n],[16,110110,80080,13,548798955637662731n],[32,73025732780,25506951470,13,1224161385871253283549446960220942331n]]){
  const G=blocks(b,C,K,[1,5,t]),A=offs(G);
  for(let j=0;j<2;j++){const a=[1,5,t][j],r=trace(G.slice(b*j,b*(j+1)+1));if(r.findIndex(v=>v>C+a*K)!==b||r[b]!==K*([1,5,t][j+1]-a))throw Error("first local hit");}
  for(const p of primes(A.length))if(A.some(x=>(u+BigInt(x))%BigInt(p)===0n))throw Error("CRT");
