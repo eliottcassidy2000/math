@@ -1,5 +1,7 @@
 # The cyclic six-step repair rail first saves a tile at 109
 
+> The [all-length certificate](https://github.com/eliottcassidy2000/math/blob/768eecb6a28eeb8560ff838ce07b5d6eb2797476/research/gilbreath-3617-six-step-rail-complete-threshold-152.md) closes the rest: cost 2k+1 through 108, 2k through 151, and 2k−1 thereafter through 225.
+
 Extend the [six-step deletion rail](https://github.com/eliottcassidy2000/math/blob/ff051dc8ccafbb09db1b1b39ed1bac6bb7dbff1f/research/gilbreath-3617-six-step-deletion-rail-cost.md) past the ordinary integer window by taking Rₖ={6,12,…,6k} **mod 452**, 1≤k≤225. These sites are distinct and avoid the restored coordinate 0. All other reference tiles stay fixed, and deleted tiles cannot be reinserted.
 
 | Deletions k | Required foreign tiles |
