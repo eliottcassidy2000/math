@@ -19,7 +19,7 @@ B's rows outside A and columns inside A give (9−r)s cells in A's first cross r
 (9−r)s−min(9−r,s) ≤ 6,
 r(9−s)−min(r,9−s) ≤ 14.
 ```
-Under r≥2,s≥1,r+s≤9 the only pair is (2,1), by the 36 integer possibilities. Every B sharing no actual edge with A therefore contains all seven of A's outside rows and all eight of A's outside columns. Any two of those B links share at least seven rows and eight columns, and hence share at least one actual edge by the same matching count. A pairwise edge-sharing family of nine-matchings has size at most ten: an actual edge can be shared with at most one other head link, so each link can meet at most nine others in actual edges. There are at most nine B sharing edges with A itself, hence at most 1+9+10=20 nine-matchings on the page. This contradicts the required 27.
+Under r≥2,s≥1,r+s≤9 the only pair is (2,1), by the 28 integer possibilities. Every B sharing no actual edge with A therefore contains all seven of A's outside rows and all eight of A's outside columns. Any two of those B links share at least seven rows and eight columns, and hence share at least one actual edge by the same matching count. A pairwise edge-sharing family of nine-matchings has size at most ten: an actual edge can be shared with at most one other head link, so each link can meet at most nine others in actual edges. There are at most nine B sharing edges with A itself, hence at most 1+9+10=20 nine-matchings on the page. This contradicts the required 27.
 
 ## Small replay and scope
 
