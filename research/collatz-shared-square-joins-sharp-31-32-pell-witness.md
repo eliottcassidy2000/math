@@ -1,6 +1,6 @@
 # Sharp common-seed raw-square cutoff: 31 excluded, 32 attained
 
-This concerns the two earliest rising landings of the positive shortcut Collatz seed (n=B-5), (B=8^k m), (kge7), (mequiv1\pmod8). They are (y_1=3B/2-7), (y_2=9B/4-10). At each landing a separate positive source smaller than (n) must arrive through a different incoming edge, and the sum of source and landing must be an actual integer square. The exact least possible maximum of the two shortcut lengths is **32**. This is not a Collatz descent proof.
+This concerns the two earliest rising landings of the positive shortcut Collatz seed `n=B−5` with `B=8^k m`, `k≥7`, and `m≡1 (mod 8)`. They are `y₁=3B/2−7` and `y₂=9B/4−10`. At each landing a separate positive source smaller than (n) must arrive through a different incoming edge, and the sum of source and landing must be an actual integer square. The exact least possible maximum of the two shortcut lengths is **32**. This is not a Collatz descent proof.
 
 The [length-30 prefix obstruction](https://github.com/eliottcassidy2000/math/blob/d5617e26589a2694771330b2eb8ba3ec40f7690d/research/collatz-shared-seed-two-raw-square-joins-ternary-separation.md) leaves three pairs upon extension to 31 (first/second lengths 31/21, 31/28 and 29/31). The [joint conic test](https://github.com/eliottcassidy2000/math/blob/4ff009760985a35a2d2fb0b63c054d0370088ecf/research/collatz-simultaneous-raw-square-joins-pell-test.md) excludes them all. At 32, 21 pairs pass the separate square and shared ternary tests; proving a surviving pair needs only one of them.
 
@@ -14,7 +14,7 @@ C = 15146564912789729
 t = (v^2 - C)/M
 B = 28633905319903232 + 58498535041007616*t.
 ```
-The pair ((u,v)) modulo (M) is ((17975698676906145,21199884721153039)); modular exponentiation gives (v^2equiv C), and (u^2-6v^2=-5) by the norm. Both coefficients are positive and increasing; even exponent 10 already clears (v^2>C), hence (t) is nonnegative. This seed has (k=7).
+The pair ((u,v)) modulo (M) is ((17975698676906145,21199884721153039)); modular exponentiation gives `v²≡C (mod M)`, and (u^2-6v^2=-5) by the norm. Both coefficients are positive and increasing; even exponent 10 already clears (v^2>C), hence (t) is nonnegative. This seed has (k=7).
 
 Read these tapes from the landing backwards, with inverses (zmapsto 2z) and (zmapsto(2z-1)/3):
 ```
@@ -26,7 +26,7 @@ Writing their starting sources as (z_1,z_2), direct affine composition gives
 y_1 + z_1 = 4(M t+C) = (2v)^2
 y_2 + z_2 = 6(M t+C)-5 = u^2.
 ```
-The certificate below verifies affine legality and parity at every step for every (tge0), positivity, both smaller-source inequalities, and no previous intersections of either rival with the marked main prefix. It also checks that the two rival paths themselves are disjoint. Both terminal predecessors are even, while the main predecessors are odd. Multiplying by ((5+2sqrt6)^{7736037473255424}) preserves the marked root residues, giving arbitrarily large examples at the same (k) (the exponent is a common multiple of the orders at (2^{21}) and at the split prime (14755320499); alternately verify the modular identity by repeated squaring).
+The certificate below verifies affine legality and parity at every step for every `t≥0`, positivity, both smaller-source inequalities, and no previous intersections of either rival with the marked main prefix. It also checks that the two rival paths themselves are disjoint. Both terminal predecessors are even, while the main predecessors are odd. Multiplying by `(5+2√6)^7736037473255424` preserves the marked root residues, giving arbitrarily large examples at the same (k) (the exponent is a common multiple of the orders at (2^{21}) and at the split prime (14755320499); alternately verify the modular identity by repeated squaring).
 
 
 ## The same tapes work at every k >= 7
@@ -55,9 +55,9 @@ For the raw sum write (C_0=(b-d_j2^j3^h)/2^j), where (d_1=7,d_2=10). After divis
 ```
 C_0 + 3^j(2^l+3^h) 2^(3k-j)  mod 2^(3k+3-j).
 ```
-This handles the new high-valuation tapes at horizon 31 rather than extending the old low-valuation shortcut beyond its range. Once (3k-jge v_2(C_0)+3), the dyadic test stabilizes. For an odd prime power (p^f\parallel 2^l+3^h), evaluate (C_0/3^h) for its square residue. Intersect the remaining ternary prefixes, retaining both tapes.
+This handles the new high-valuation tapes at horizon 31 rather than extending the old low-valuation shortcut beyond its range. Once `3k−j≥v₂(C₀)+3`, the dyadic test stabilizes. For an odd prime power `p^f` exactly dividing `2^l+3^h`, evaluate (C_0/3^h) for its square residue. Intersect the remaining ternary prefixes, retaining both tapes.
 
-For a common ternary progression (B=R+3^d s), multiply the two raw sums by (2^{2j}), a square, and write them (As+C',Ds+E'). Their common norm equation is ((D/g)x^2-(A/g)y^2=(D/g)C'-(A/g)E'), (g=\gcd(A,D)). The three reported pairs give the following certificates:
+For a common ternary progression (B=R+3^d s), multiply the two raw sums by (2^{2j}), a square, and write them (As+C',Ds+E'). Their common norm equation is ((D/g)x^2-(A/g)y^2=(D/g)C'-(A/g)E'), `g=gcd(A,D)`. The three reported pairs give the following certificates:
 ```
 lengths  reduced y^2 coefficient A/g  reduced x^2 coefficient D/g  right side      obstruction
 31/21         5634268049                   30093649254        -205063030448    41
