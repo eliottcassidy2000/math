@@ -4,6 +4,10 @@ The [research synthesis](SYNTHESIS.md) follows the maps from prime cycles and th
 
 ## Eight tests of one exceptional winner
 
+For source eight, the [prime packet tests](GILBREATH-EIGHT-FIVES.md) force five or more real payments through endpoint $10^{16}$. Just four height profiles survive. The [length and rank bounds](GILBREATH-EIGHT-WINDOWS.md) separate a compulsory payment from a compulsory free turn, and imply an 8,192-payment floor at all sufficiently large depths if the total time at odd heights through the last wall one is at most 67,108,864 rows.
+
+The [Nim bound with one discarded date](GILBREATH-EIGHT-NIM.md) permits arbitrary directions. A winner with bounded remaining paid weight needs an odd interval of length $n^{1-o(1)}$. The [prime twins at eight and six](GILBREATH-EIGHT-TWINS.md) show why every Petersen comparison modulo 64 can still miss a two-unit payment. The same note recovers its date from parity tests on the actual mixed comparisons.
+
 | What is observed | What survives the test |
 |---|---|
 | Actual payments | The [2 and 42 exchange and the four-payment twins](GILBREATH-TWIN-PATH.md) separate the source size from the terminal bill. |
