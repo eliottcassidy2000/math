@@ -53,3 +53,13 @@ const k=4,X=run(k);for(const {w,u,v} of X.suspects){const H=10n**40n;let L=H,U=H
 ```
 
 No assertion about actual consecutive primes follows from the finite CRT law.
+
+## Fifth order: 575,757 named sets
+
+At cap 2011, exactly 175,094 of the 575,757 five-site pure interactions are above one, 400,663 below, and none equal. Every sign is permanent. The elementary tail bound certifies 175,092 positive cases at once. The only two needing more are (68,69,132,218,228) and (69,119,132,218,228), sharing a four-site core. Both are certified after only extending the finite product to 2027. Again no set with a negative multiple-merger contribution can be positive on this particular row: the census has exactly 2,026 sets with such a contribution, and all are negative (rows whose second profile coordinate is nonzero, including one with two such contributions).
+
+In the fourth-order replay above, replace the last line beginning with `const k=4,X` by the following last line. The rest of the code is unchanged. No floating-point sign test is used.
+
+```js
+const k=5,X=run(k);for(const {w,u,v} of X.suspects){const H=10n**40n;let L=H,U=H, crossing=null,secured=null;function f(a){return [(a-5n)*(a-3n)**10n*(a-1n)**5n,(a-4n)**5n*(a-2n)**10n*a];}for(const q of P.filter(q=>q>2011)){let [n,d]=f(BigInt(q-11));L=L*n/d;U=(U*n+d-1n)/d;if(u*U<v*H){crossing=q;break;}let B=BigInt(q-16)**4n;if(u*L*(B-6n)>v*H*B){secured=q;break;}}if(crossing!==null || secured!==2027) throw Error('late certificate'); console.log({w,crossing,secured});}if(X.npos!==175094 || X.permanent!==175092 || X.eq!==0 || JSON.stringify(X.suspects.map(z=>z.w))!=='[[68,69,132,218,228],[69,119,132,218,228]]') throw Error('fifth-order census');
+```
