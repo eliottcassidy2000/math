@@ -9,7 +9,7 @@ Fix s≥1. Write v⊑w for bitwise submask inclusion. In the half-gap tape with 
 
 There is no partial overlap. In particular the exact number of single-pulse addresses hidden from the two endpoint marks and central mark, but affecting the apex, is
 ```
-2^popcount(3s) − 2 − (s & (s>>1) == 0 ? 2^popcount(s) : 0).
+2^popcount(3s) − 2 − ((s & (s>>1)) == 0 ? 2^popcount(s) : 0).
 ```
 When s has no adjacent ones, popcount(3s)=2 popcount(s) because addition of s and 2s is carry-free. The count is then 4^popcount(s)−2−2^popcount(s).
 
