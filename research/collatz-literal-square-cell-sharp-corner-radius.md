@@ -1,0 +1,20 @@
+# How deep a literal Collatz table read must reach
+
+At a named interior checkpoint, suppose the possible table orders form a finite known set S of distinct odd integers ≥3. A read returns the exact least residue of ij modulo the unknown order, at a coordinate (i,j) valid for every remaining candidate. Its corner radius is max(i,j), using standard zero-based table indices. This is a physical read, not a capped residue report. It can reveal information outside the [two-ended residue windows](https://github.com/eliottcassidy2000/math/blob/671166e82b08c48bc44c51c627f67b242e7ce01e/research/collatz-guarded-wheel-two-ended-checkpoint-code.md), but the required corner radius and the size of its exact output must be accounted for.
+
+Let N=min S, let U be its second-largest order, and assume |S|≥2 and R=ceil(sqrt U)<N. Then **R is the exact minimum corner radius for identification**, even with adaptive querying. More strongly, let d=2 if the two rails may both occur, or d=4 if the rail is known (all orders in one residue class mod 4), and put q=d+1. Then:
+
+* If R²<qN, **one** read at (R,R) suffices. Thus the same-rail single-sample band can extend almost to ratio 5, compared with ratio 3 across both rails. The result need not be in a single-wrap regime.
+* For full arithmetic bands S={N,N+d,…,M}, assume N≥9 and qN≤M−d≤R²<(q+1)N. At the minimum radius R, **exactly two** reads are required. They can both be fixed in advance.
+
+This sharpens the [first literal cell for a supplied pair](https://github.com/eliottcassidy2000/math/blob/4fbef2bb3ea116af005be14208259e85853608bc/research/collatz-swapped-hops-same-endpoint-first-literal-witness.md) and the [single-wrap rule for a narrow band](https://github.com/eliottcassidy2000/math/blob/768545ad0107156b7c4cd9d3b470c1c567d8fdd8/research/collatz-one-literal-wrap-reads-exact-table-size-in-band.md).
+
+## Proof by the actual cells
+
+For two orders m<n write g=gcd(m,n). Since g is invertible modulo d, n/g and m/g are congruent modulo d; therefore n/g≥q. Thus lcm(m,n)≥qm. If a product P gives identical least residues r at both orders, then P−r is a common multiple. Consequently no collision is possible below the lcm unless neither table wraps.
+
+No number of reads of radius <R can distinguish the two largest orders: every queried product is less than U. Conversely every pair is distinguishable at radius R. For the smaller order m in a pair, choose its first square crossing P=ceil(sqrt m)^2. It is at least m and less than 3m for all odd m≥3, so it is strictly below the lcm and cannot give equal residues. A finite list of such square reads therefore suffices at radius R; adaptivity cannot beat the lower bound. If R²<qN then P=R² is below every such lcm and wraps at least the second-largest order. At most one candidate is unwrapped; no pair collides.
+
+For the two-read case, any identifying product at radius R would have to be at least M−d≥qN. For all products in [qN,(q+1)N), the two members N and qN of the full band have the same residue, namely P−qN. They are both in its declared residue class because q≡1 mod d. Thus no single allowed query identifies the order. Use P=R² for the first query. If two orders m<n collide, their lcm is ≤P<(q+1)N. Since n/g is odd, its only possible value here is q. Congruence with m/g and 0<m/g<q forces m/g=1, hence n=qm. The second square Q=ceil(sqrt(P/q))² has Q≥m for every such colliding pair, and Q<qN (from N≥9 and P<(q+1)N), so it does not wrap the larger order. This separates every first-read collision. Its coordinates are at most R.
+
+For a known plus rail, take S={9,13,…,49}. The optimum radius is 7. At (7,7) the only colliding sizes are 9 and 45, both returning 4; at (4,4) they return 7 and 16. No read of smaller radius can distinguish 45 from 49, and no one read at radius 7 can identify all orders. This is an exact finite identification of the order at a supplied location. It does not distinguish histories with the same middle order, produce a constant-bit report, or prove anything about escape.
