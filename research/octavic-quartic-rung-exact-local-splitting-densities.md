@@ -40,6 +40,17 @@ To verify it, unit residues contribute one mixed pair per orientation and two (�
 
 For any finite set of odd primes the parameter densities multiply, even after restricting r to odd integers. Approximate each condition by a finite union of congruence classes, excluding root neighborhoods of arbitrarily small measure, then use CRT on that approximation. This does not assert an independence law across primes for a fixed field.
 
+### The full four-by-four squareclass table at 7
+
+Resolving R into R+ and R− according to the unit sign after removing the 7-power gives the following matrix, in order (+,−,R+,R−) on both axes:
+```
+  [ 14 119 49 56 ]
+  [119 224  0  7 ]   /784.
+  [ 49   0 32 17 ]
+  [ 56   7 17 18 ]
+```
+The support agrees with the [14-state squareclass table](https://github.com/eliottcassidy2000/absolute-shtuka/blob/eb4f36c355b22d3cc7cbf240783e118bcc865043/sources/octavic-quartic-rung-marked-tame-squareclass-table-20261216.md). At either simple-root residue r≡±2, the ramified unit sign is fair. At r=7t the five ordinary t residues 0,1,2,5,6 give ramified sign pairs --, ++, −+, +−, ++ respectively. At either exceptional t residue the other factor is ramified with nonsquare unit (value 5 modulo 7 after dividing by 7), and the one vanishing factor contributes equally to the two unit signs at each valuation. Thus the rare two odd-valuation lifts each add 1/784 to their respective ramified paired states. Summing the ramified subcolumns and subrows gives the three-state matrix.
+
 ## Exact finite checks
 
 The elliptic-trace formula was compared with direct sign enumeration at all 166 odd primes other than 7 below 1000:
