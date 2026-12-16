@@ -1,6 +1,6 @@
 # Four deletions at the equal-ratio 3617 wheel cost nine foreign tiles
 
-The [exact 1–3 deletion census](https://github.com/eliottcassidy2000/math/blob/41e3ca8907883fb9d4597d5311cad5e973e4738f/research/gilbreath-3617-exact-one-two-three-deletion-repairs.md) gives best repair costs 3, 5, 7. The next cost is **9**: every four-element deletion set needs at least nine foreign tiles, and the six-step rail at coordinates {6,12,18,24} attains nine. The deleted reference tiles may not be reinserted; all other reference tiles and the prefix stay fixed. This is a question about covers **above** the minimum. The [full equal-ratio uniqueness certificate](https://github.com/eliottcassidy2000/math/blob/ee7c523bc92c4f383b1c50dbb0f57fab84420555/research/gilbreath-3617-equal-ratio-full-minimum-uniqueness.md) already excludes all same-size rivals.
+The [exact 1–3 deletion census](https://github.com/eliottcassidy2000/math/blob/41e3ca8907883fb9d4597d5311cad5e973e4738f/research/gilbreath-3617-exact-one-two-three-deletion-repairs.md) gives best repair costs 3, 5, 7. The next cost is **9**: every four-element deletion set needs at least nine foreign tiles, and the six-step rail at coordinates {6,12,18,24} attains nine. **The attaining deletion set is unique.** The deleted reference tiles may not be reinserted; all other reference tiles and the prefix stay fixed. This is a question about covers **above** the minimum. The [full equal-ratio uniqueness certificate](https://github.com/eliottcassidy2000/math/blob/ee7c523bc92c4f383b1c50dbb0f57fab84420555/research/gilbreath-3617-equal-ratio-full-minimum-uniqueness.md) already excludes all same-size rivals.
 
 ## Exhaustive reduction and sharp certificate
 
@@ -8,7 +8,7 @@ Use the eight named lanes and mod-452 coordinates of the cited census. A type i 
 
 Join two deleted coordinates if their difference occurs between two shifts of a single foreign type. No foreign tile meets cells in different components. Consequently costs add on components; every disconnected four-set costs at least 10 by the smaller deletion bounds. For connected ones, grow from 0 by adjoining one neighbor, then identify translates by the least encoded anchor. There are 123,644 connected four-sets containing 0 and 30,911 translation shapes. For each shape the presence of coordinate zero invalidates that translate. Among valid translates with no coordinate touching a prefix mark, the answer is translation-invariant, so test only one. Test the 950,610 marked sets individually, deduplicating translates fixed by the shape's stabilizer. The enumeration includes all clean shapes and all marked sets, rather than assuming that the short rail is the only plausible shape.
 
-For a fixed set, represent each foreign tile by its mask on the required cells. Equal masks are interchangeable and strict submasks may be discarded: a covering family replacing a submask by a larger mask never costs more. One must still charge a singleton for each isolated cell. The bounded cover recursion picks a remaining cell and tries each retained mask hitting it. The sum of the largest available footprints is a necessary initial test; within the recursion the maximum current footprint bounds how many remaining cells the remaining tiles can hit. Neither test presumes disjointness. The eight-tile budget fails for every candidate.
+For a fixed set, represent each foreign tile by its mask on the required cells. Equal masks are interchangeable and strict submasks may be discarded: a covering family replacing a submask by a larger mask never costs more. One must still charge a singleton for each isolated cell. The bounded cover recursion picks a remaining cell and tries each retained mask hitting it. The sum of the largest available footprints is a necessary initial test; within the recursion the maximum current footprint bounds how many remaining cells the remaining tiles can hit. Neither test presumes disjointness. Running the recursion with budget nine returns exactly one marked set, {6,12,18,24}, at cost nine, and no clean set.
 
 The attaining nine foreign (type, address) pairs are (5,6), (1,15), (5,12), (1,21), (5,18), (1,27), (5,24), (1,33), (6,278). These are also the fourth case of the [longer six-step rail](https://github.com/eliottcassidy2000/math/blob/ff051dc8ccafbb09db1b1b39ed1bac6bb7dbff1f/research/gilbreath-3617-six-step-deletion-rail-cost.md). The new lower bound is global over the choice of four deleted tiles, not merely the rail. No claim is made about actual consecutive-prime gaps.
 
@@ -41,7 +41,7 @@ for(const a of level){
 if(level.length!==123644||shapes.size!==30911)throw Error("shape count");
 const pc=x=>{x-=x>>>1&0x55555555;x=(x&0x33333333)+(x>>>2&0x33333333);return ((x+(x>>>4)&0x0f0f0f0f)*0x01010101)>>>24;};
 const live=new Int32Array(7*N),buf=new Uint16Array(224);
-const cap=8;
+const cap=9;
 function solve(R){
  let n=0,t=0;
  for(const x of R)for(let j=0;j<8;j++)if(!F[j].includes(x)){
@@ -102,7 +102,7 @@ for(const shape of shapes.values()){
   const v=solve(R);if(v){add(H,v.v,1);if(ex.length<30)ex.push({R,...v});}
  }
 }
-if(unique!==950610||Object.keys(H).length||Object.keys(Hclean).length)throw Error("lower bound");
+if(unique!==950610||JSON.stringify(H)!=='{"9":1}'||Object.keys(Hclean).length||ex[0]?.R.join()!=="6,12,18,24")throw Error("sharp census");
 const r=[6,12,18,24], bank=[[5,6],[1,15],[5,12],[1,21],[5,18],[1,27],[5,24],[1,33],[6,278]];
 if(r.some(x=>F.some((f,j)=>!f.includes(x)&&!bank.some(([i,z])=>mod(z+S[i][j])===x))))throw Error("upper bound");
 console.log("exact minimum 9");
