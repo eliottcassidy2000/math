@@ -72,13 +72,13 @@ int main(int argc,char**argv){
 
     001110001111110000101101101101101001101110110100111111110111111110101101011
 
-This is not the [published 5/31 candidate](https://github.com/eliottcassidy2000/math/blob/b0abb134152ce96237c17d9e1d5d8243ecb52f37/research/collatz-length75-candidate-shared-parity-veto-at-5-and-31.md). It has 49 odd inverses, not 48. It survives the individually projected, marked prime vetoes through 13,121, but fails the joint 7/31 test. Use the [marked-prefix `v_classes` engine](https://github.com/eliottcassidy2000/math/blob/b5dfbe1e93754fa23791bde9b5051b7cd79b505b/research/collatz-third-square-join-exclusion-65-marked-prefix.md) with 
+This is not the [published 5/31 candidate](https://github.com/eliottcassidy2000/math/blob/b0abb134152ce96237c17d9e1d5d8243ecb52f37/research/collatz-length75-candidate-shared-parity-veto-at-5-and-31.md). It has 49 odd inverses, not 48. It survives the prior separate-prime bank (primes below 10,003 plus 13,121), but fails the joint 7/31 test. If all intervening primes are added instead, the first separate veto is 10,369. Use the [marked-prefix `v_classes` engine](https://github.com/eliottcassidy2000/math/blob/b5dfbe1e93754fa23791bde9b5051b7cd79b505b/research/collatz-third-square-join-exclusion-65-marked-prefix.md) with 
 ```js
 const w="001110001111110000101101101101101001101110110100111111110111111110101101011";
 const t=[4,75,49,"-1147291478993829690963711",w,7,
  "7481113049526516665090577","-2822386783608152398094292"];
 ```
-It gives the ternary exponent classes 159009148861 and 1006297758304 modulo 1694577218886. As in the [7/13-style shared residue method](https://github.com/eliottcassidy2000/math/blob/aabe4b8146771e85bfee552a9cfdf56880f2b424/research/collatz-landing-four-length73-mod-seven-shared-exponent-veto.md), for each prime use every residue of the Pell-unit period, keep only residues compatible with one complete tuple of the ternary, integrality and dyadic classes, then require the cleared sum to be square:
+It gives the ternary exponent classes 159009148861 and 1006297758304 modulo 1694577218886. As in the [shared residue method](https://github.com/eliottcassidy2000/math/blob/aabe4b8146771e85bfee552a9cfdf56880f2b424/research/collatz-landing-four-length73-mod-seven-shared-exponent-veto.md), for each prime use every residue of the Pell-unit period, keep only residues compatible with one complete tuple of the ternary, integrality and dyadic classes, then require the cleared sum to be square:
 ```js
 const [F,A,B,phase]=v_classes(t);
 const same=(a,m,b,n)=>(a-b)%v_gcd(m,n)===0n;
