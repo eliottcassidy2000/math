@@ -18,7 +18,7 @@ Proof: for t=1,2 put λ_t=2t/19. By the inherited uniform hyperbola count, the n
 
 uniformly for s in any compact subset of (−1,∞). For s≤−1 the wrapped mass itself goes to zero while W_0≥1. Substitution gives the limits because M^s=e^c log M in the critical window and both λ_t^s→1. Strict monotonicity is the mean log-product gap between the two parts, both nonempty, and pointwise convergence of the strictly monotone curves implies the displayed quantile law. The same argument works if the inherited wrap counts have an o(M) error instead of the sharper O(M^(2/3)).
 
-At M=190001, rounded predictions for c=−1,0,1 are 0.276, 0.509, 0.738; the convergence of the critical window is logarithmic. Weighting by the divisor sum a+b computes a different observable and is not interchangeable with raising ab to a power.
+The limiting fractions at c=−1,0,1 are 0.276, 0.509, 0.738; the convergence of the critical window is logarithmic. Weighting by the divisor sum a+b computes a different observable and is not interchangeable with raising ab to a power.
 
 ## Separate prime-wall check: a zero-run is not a positive-height run
 
