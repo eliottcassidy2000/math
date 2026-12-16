@@ -1,0 +1,3 @@
+# Slack can bound both axes of a retention verifier
+
+[Exact proof](https://github.com/eliottcassidy2000/absolute-shtuka/blob/47eb73a15a2976526b928c1a73ca1f9026f01ed4/sources/project04-cap-verifier-slack-controls-cardinality.md). Pick the k shortest capped residuals as reference, taking the cheapest retained-minimum ties first. Every nonneutral exchange pays one unit of slack, and any neutral extra tie can replace an omitted reference tie without altering the tame flag. Some optimal defeating pattern therefore lies within S membership exchanges. A deviation DP with a sliding queue removes any large middle-cardinality axis. Local model only.
