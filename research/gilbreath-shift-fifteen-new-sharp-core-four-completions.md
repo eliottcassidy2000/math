@@ -15,6 +15,8 @@ The half-offsets left uncovered are 5, 14, 27, 29, 72, 102, 117, 120, 128, 138, 
 
 The assignments at 97, 101, 103, 109 are fixed at 5, 27, 14, 29. The common modulus is 279734996817854936178276161872067809674997230. This is a support calculation for one new core, not a claim that these are all sharp classes or that any of them has ten prime endpoints. Unlike a single independent two-way swap, changing 83 can alter the menu at both 89 and 107.
 
+There is a short structural reason for the four. Seven remaining primes covering eleven sites need at least four two-site buckets. The entire legal menu has only four: 97 covers {5,102}, 101 covers {27,128}, 103 covers {14,117}, and 109 covers {29,138}. They are disjoint and therefore all forced. On the remaining sites {72,120,153}, the 83 bucket cannot cover 72, while the 89 and 107 buckets can cover any singleton. There are exactly 2×2 perfect matchings in that last three-by-three bipartite graph. The joint effect is thus a small matching constraint, not a coincidence of CRT residues.
+
 ```js
 const E=[0,15,32,54,77,92,125,140,155,170],P=[3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97,101,103,107,109],core=[1,1,3,2,9,8,12,7,2,13,21,37,20,18,52,39,23,47,33,62,4];
 const F=P.slice(core.length),X=Array.from({length:169},(_,i)=>i+1).filter(x=>!E.includes(x)&&!core.some((r,j)=>x%P[j]===r));
