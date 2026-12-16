@@ -21,3 +21,17 @@ The repeated word has its own dyadic parity cylinder, independent of the prescri
 ## What survives of the macro inference
 
 When M=Q^(d+1) is prime to six, choose any residue outside the macro's neutral class. The construction above gives the strongest unmarked return at that precision and still avoids the neutral class. There is no contradiction: the constructed word is not constrained to the specific nonnegative-break macros whose displacement has a no-wrap sign certificate. An inference on a single orbit needs a mechanism forcing such a language or constraining the ordered carry; matching endpoints and a small relative height change alone do not do it.
+
+## Arbitrary finite residue lists in one narrow height band
+
+In fact a_0,…,a_r can be any finite list of residues modulo M; there are actual finite segments with these residues at named checkpoints, all checkpoint heights strictly increasing inside [n,(1+epsilon)n]. Between two checkpoints every positive-time height exceeds that segment's starting height. Intermediate heights need not stay inside the narrow band.
+
+For a single desired transition, the affine maps E(x)=x/2 and O(x)=(3x+s)/2 generate a unit translation: E after O and O after E have the same slope and intercepts s/4 and s/2, respectively, so their quotient by composition is translation by −s/4. Inverses are realized by positive words because the common exponent K annihilates each affine action. Powers of that translation send any named residue to any other. Fix such a transition word V.
+
+Prepend a multiple of K consecutive odd shortcuts and append a multiple of K even shortcuts. Both padding words act identically on residues. Their logarithmic slopes are integer multiples of K ln(3/2) and −K ln 2, whose ratio is irrational. For arbitrarily large nonnegative A there is a nonnegative B such that
+
+    0 < log(slope(V)) + AK log(3/2) − BK log 2 < δ
+
+for any δ>0: fractional parts of the first positive increment divided by K ln 2 are dense, and one rounds the resulting quotient down to get B. Choosing A sufficiently large absorbs all the finitely many internal deficits of V. The last all-even section only decreases toward the strictly positive final log surplus. Thus each block has every nonempty bare partial log multiplier positive and its final log multiplier in (0,δ).
+
+Concatenate these finite words for the requested list, choose δ small enough that the product of their final slopes is below 1+epsilon/2, and impose the resulting dyadic cylinder and the odd starting residue by CRT. Actual carries are fixed for this finite construction, so sufficiently large seeds preserve all strict comparisons. Excluding the finite collisions as above gives the stated finite-path realization. This is a stronger obstruction even to a finite sequence of unmarked, comparable-height return receipts.
