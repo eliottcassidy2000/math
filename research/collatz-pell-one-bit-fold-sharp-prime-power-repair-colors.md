@@ -1,0 +1,24 @@
+# A one-bit Pell fold repair grows to 23 bits at the next precision
+
+The first relay for the fine digit at 3,162,011 is the [folded prime q=6,324,023](collatz-pell-94860329-relay-and-one-bit-fold-repair.md). At residue-field precision one oriented bit repairs its square read. At prime-power precision the exact optimal side-information budget changes. This is distinct from [two shifted full reads](collatz-pell-folded-relay-all-precision-two-shift-fault-budget.md).
+
+Fix the branch and previous coarse exponent conditions, with an exponent step coprime to q and to p=3162011. At precision q^m the exponent address has p q^(m−1) possibilities. Set
+```
+K_(2a)   = q^a           for a≥1,
+K_(2a+1) = 2 q^a         for a≥0.
+```
+The largest fiber of the square read at that precision has precisely K_m addresses. Therefore ceiling(log₂ K_m) additional bits are necessary and sufficient, even if side questions depend on the original square output. At m=1 this is one bit; at m=2 it is **23**, and at m=3 it is **24**. A single orientation sign at greater precision is not enough.
+
+## Exact fiber sizes
+
+The Pell unit has order p mod q and the return mod q² is U^p=(1,5576495q), so each coarse phase has exactly q^(m−1) lifts. At the reflection fixed point modulo q, X=0 and Y is a unit. The return changes the next X digit with slope 6·5576495·Y, a unit. This remains true at all deeper levels by binomial lifting. Hence the X values on that coarse phase run bijectively through q Z/q^m. The critical square read is literally squaring on this set, up to a fixed invertible affine transform. Its zero fiber has q^floor(m/2) elements. Each nonzero square of valuation 2u<m in the critical cell has exactly 2q^u preimages: two unit roots mod q^(m−2u), each with q^u invisible higher digits of X/q^u. All realized nonzero valuations there have u≥1, and the displayed maxima are attained. Outside the critical coarse phase, both X and Y are units: a zero Y would give positive conjugation in the orbit, contrary to the residue-field test. The X digits lift bijectively and squaring is regular on either chosen residue, so no outer fiber has more than the two signs. At m=1 the maximum two comes from the outer fibers. For adaptive side bits, the lower bound is counting within the largest fiber; an indexed ranking of that fiber attains it.
+
+A concrete regularity check is U^3162011=(1,35265882639385) modulo q². The critical coarse exponent is 137625 modulo 3162011 in the global e coordinate: its point modulo q² has X=6841827679217 (divisible by q), and its next X digit has slope 718233 when advancing e by 3162011. At q² all q lifts at that coarse exponent have X²=0. The bit “X is a nonzero quadratic residue modulo q” is false on all of them.
+
+## The same optimal bit cost can use a fixed predicate of a second shifted raw read
+
+Choose two shifts distinct modulo p. As in the [factorized proof](collatz-pell-folded-relay-all-precision-two-shift-fault-budget.md), their full square outputs together are injective. A compressed second output is a coloring of the following graph: vertices are second-read fibers; connect two when the two fibers contain addresses sharing a first-read output. A largest first fiber is a clique of size K_m, so K_m colors are necessary.
+
+On the coarse prime-p address clock, each of the two reads has a reflection with a different center. Alternating their reflection edges gives a single path, with endpoints the two fixed points: the product of the reflections is a nonzero translation mod p, so the union is connected, and its only vertices missing one edge are the fixed endpoints. Contracting the second reflection pairs gives a path of coarse second-output groups. At m=1 this is already the required two-coloring. For m≥2, the refined graph consists of disjoint internal chains along that path, with cliques at the first-fixed endpoint and possible merging at the second-fixed endpoint. In detail, each interior second fiber contains one address from each of its two coarse phases, since X is regular on those phases. Each such address has one first counterpart, in the neighboring coarse group, so an interior vertex has one edge each way. The same is true on the endpoint groups except that the first read is thick at the first-fixed endpoint, and the second is thick at the other. Thus the internal chains do not merge except at the terminal endpoint fibers. Color the first endpoint's disjoint cliques with K_m colors, color the opposite endpoint arbitrarily, and extend across every chain separately. The coarse path has length at least two, and K_m≥3, so a proper extension exists for any endpoint colors. This realizes the same optimum with a fixed finite predicate of the full second square read, not a sign-sensitive Pell-coordinate read.
+
+The result is on one marked branch of the length-32 Pell family and is not a new Collatz descent theorem.
