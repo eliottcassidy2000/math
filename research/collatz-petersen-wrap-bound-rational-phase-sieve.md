@@ -1,6 +1,6 @@
-# Literal Petersen incidence needs at least 27 wraps in the fixed merger progression
+# Literal Petersen incidence needs at least 30 wraps in the fixed merger progression
 
-The [literal actual-merger construction](https://github.com/eliottcassidy2000/math/blob/main/research/collatz-literal-merger-products-realize-finite-query-matrices.md) allows arbitrary finite incidence matrices using sufficiently many wraps. In the fixed distance-12 progression on either rail, **a common cap of 26 wraps already rules out Petersen** for sufficiently large starting orders. The bound is for a shared-query graph: a selected product must distinguish each of the two incident pairs; we do not even demand that it avoid distinguishing the other pairs. This substantially strengthens the [three-wrap triangle veto](https://github.com/eliottcassidy2000/math/blob/03052758783ebffe81d602e0d6b46ff54865864d/research/collatz-fixed-gap-three-wrap-triangle-obstruction.md). It does not show that 27 wraps suffice.
+The [literal actual-merger construction](https://github.com/eliottcassidy2000/math/blob/main/research/collatz-literal-merger-products-realize-finite-query-matrices.md) allows arbitrary finite incidence matrices using sufficiently many wraps. In the fixed distance-12 progression on either rail, **a common cap of 26 wraps already rules out Petersen** for sufficiently large starting orders. The bound is for a shared-query graph: a selected product must distinguish each of the two incident pairs; we do not even demand that it avoid distinguishing the other pairs. This substantially strengthens the [three-wrap triangle veto](https://github.com/eliottcassidy2000/math/blob/03052758783ebffe81d602e0d6b46ff54865864d/research/collatz-fixed-gap-three-wrap-triangle-obstruction.md). The exact progression-offset refinement below raises this to **at least 30 wraps**. It does not show that 30 suffice.
 
 ## Exact arithmetic restricts the possible wrap ratios
 
@@ -71,3 +71,71 @@ if(!next[4])throw Error("unexpectedly empty relaxation at 27");
 ```
 
 The coding and curvature comparison now has a cost in the physical frame: a Petersen check can be made out of literal table parity, but the low-wrap regime cannot buy it for free. Archive transfers: [multiclock layer cuts](https://github.com/eliottcassidy2000/math/commit/9f052ff5326c397f2ad4acab752b682d805f5923) suggest gluing admissible local ratios before pricing reads; [globally supported tournament readouts](https://github.com/eliottcassidy2000/math/commit/9654fd82e2cd7ccfd5dd7f7b355672e414e33a9e) separate detecting an edge from implementing it at a physical aperture; [Pollock local density](https://github.com/eliottcassidy2000/math/commit/a2195afef8d952724e9aca95c241e797c17dd0c9) supplies the caution that a feasible rational template is not an integer realization.
+
+
+## Exact offset refinement: even 29 wraps do not suffice
+
+The coarse template is deliberately loose. Retaining the actual progression phase in the same finite calculation improves the necessary wrap count to **at least 30**. Write the smallest order as m_*=r+L k and a rational scale as rho=a/b in lowest terms. Keep the exact residual d=b m_i−a m_*. Then m_i/rho−m_*=d/a, and an incident common strip overlap asks for intersection of the two intervals
+```
+[d/a, (d+g b)/a).
+```
+The residue condition and the common starting-index condition are precisely
+```
+d = (b-a)r mod L;
+a k = ((b-a)r-d)/L mod b.
+```
+In particular one cannot independently choose a new progression representative for every candidate band. Retain the congruence k mod b on the state; two such conditions are compatible iff they agree modulo the gcd of the denominators. Pairwise CRT compatibility is sufficient for the whole list. A depth-two search from the root enumerates all possible residuals because each neighboring short interval must overlap the retained one. The plus rail suffices: for a finite rational template the map m_i -> rho_i T−m_i−g, with T a sufficiently large multiple of L times every denominator, sends the common residue to −r−g mod L (the minus rail) and reflects the normalized short intervals. It preserves the relaxed rational cap and all overlaps.
+
+Exploit the exact root geometry of Petersen rather than searching arbitrary ten-node graphs. The three root neighbors have two remaining child sites each. An edge between children cannot stay in one branch, and a child cannot meet *two* children in a different branch (it would make a four-cycle through that branch parent). Therefore the six sites' induced degree-two graph is the alternating branch hexagon ABCABC: splitting into two triangles would violate the girth. This is the genuine ternary Moore constraint used in the replay.
+
+The replay below finds 53 possible first-neighbor states at W=29 and no compatible rooted three-branch hexagon, even before checking whether a discrete product actually falls in the overlaps or whether it touches a third scale. The displayed loop can be changed to W=30, where compatible pair-overlap templates can occur; immediately concluding a literal Petersen read would still be premature.
+
+```js
+const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a), frac=(a,b)=>{let g=gcd(a,b);return [a/g,b/g];}, mod=(a,n)=>(a%n+n)%n;
+const L=1536,gap=12,r=297;
+function inv(a,m){let [x,y,b]=[1,0,m];while(b){const q=Math.floor(a/b);[a,b]=[b,a-q*b];[x,y]=[y,x-q*y];}return mod(x,m)}
+function go(W){
+ const pq=[];for(let a=2;a<=W;a++)for(let b=1;b<a;b++){
+ const t=(a-b)*r%L;if(t<b*gap||t-L> -a*gap){pq.push([a,b],[b,a]);}
+ }
+ const M=new Map();
+ function neighbors(x){
+   const key=x.join();if(M.has(key))return M.get(key);
+   const [a,b,d,k,P]=x,out=new Map();
+   for(const [j,i] of pq){
+     if(j*a>(W+1)*b||j*a<i*b)continue;
+     const [u,v]=frac(j*a,i*b);
+     const lo=d*u-gap*v*a,hi=d*u+gap*b*u,rho=mod((v-u)*r,L);
+     for(let h=rho+L*Math.floor((lo/a-rho)/L);h*a<hi;h+=L){
+       if(h*a<=lo)continue;
+       const B=v,f=((v-u)*r-h)/L;
+       const z=mod(f*inv(mod(u,B),B),B);if((z-k)%gcd(P,B))continue;
+       const y=[u,v,h,z,B];out.set(y.join(),y);
+     }
+   }
+   M.set(key,out);return out;
+ }
+ const root=[1,1,0,0,1],v=[...neighbors(root).values()];
+ const ok=(a,b)=>(a[0]!==b[0]||a[1]!==b[1])&&(a[3]-b[3])%gcd(a[4],b[4])===0;
+ for(let i=0;i<v.length;i++)for(let j=i+1;j<v.length;j++)if(ok(v[i],v[j]))
+ for(let k=j+1;k<v.length;k++)if(ok(v[i],v[k])&&ok(v[j],v[k])){
+   const h=[v[i],v[j],v[k]], base=[root,...h], S=h.map(x=>[...neighbors(x).values()].filter(v=>base.every(w=>ok(v,w))));
+   if(S.some(s=>s.length<2))continue;
+   const stack=[];
+   function rec(d){
+     if(d===6)return stack.slice();
+     for(const x of S[d%3]){
+       if(d&&!neighbors(stack.at(-1)).has(x.join()))continue;
+       if(d===5&&!neighbors(x).has(stack[0].join()))continue;
+       if(!stack.every(y=>ok(x,y)))continue;
+       stack.push(x); const z=rec(d+1);if(z)return z;stack.pop();
+     }
+     return null;
+   }
+   const z=rec(0);if(z)return [v.length,[root,...h,...z]];
+ }
+ return [v.length,false];
+}
+const z=go(29);
+if(z[0]!==53 || z[1])throw Error(JSON.stringify(z));
+```
