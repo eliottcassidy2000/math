@@ -53,3 +53,20 @@ for(const [e,j] of [[33492212105077n,1059721n],[71103458691214n,2640726n]]){
 ```
 
 Archive prompts: negation-preserving Schur packings separate the sign quotient from a delayed true phase; the Neményi period example shows why a return period does not determine the physical read; Frobenius fold cubes separate edgewise agreement from an exact joint quotient. The new arithmetic proof is the signed reflection test, not any of these analogies.
+
+## A smaller ceiling if two unshifted reads are allowed
+
+On a fixed coarse phase the three folded primes have reflection constants c in e ↦ c−e, reduced modulo p:
+```
+6324023  : 275250
+31620109 : 887148
+82212287 : 1175883
+```
+For each prime, the constant is certified by raising -t and U^c to the N/p power and comparing; this avoids needing a discrete-log search in the replay. Appending to the replay above:
+```js
+for(const [r,n,c] of [[6324023n,3162011n,275250n],[31620109n,15810055n,887148n],[82212287n,41106143n,1175883n]]){
+ const mt=mul([6n,-1n],[6n,-1n],r).map(z=>mod(-z*pow(30n,r-2n,r),r));
+ if(pw(mt,n/p,r).join()!==pw(U,c*(n/p),r).join())throw Error("reflection constant");
+}
+```
+Two different reflection constants cannot identify the same distinct phase pair. Hence any two of these three prime reads recover the digit. Among banks of unshifted prime residue reads, excluding the target prime itself, the sharp maximum prime is 31620109. Below it only 6324023 carries the p-factor; one can freeze all other (p-free) periods, leaving the reflection pair at 6324023. This comparison does not prohibit two *shifted* reads at the single smaller prime.
