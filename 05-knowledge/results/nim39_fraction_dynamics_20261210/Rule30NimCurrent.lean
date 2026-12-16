@@ -73,4 +73,3 @@ end Rule30Nim
 
 #print axioms Rule30Nim.dyadic
 #print axioms Rule30Nim.plane
-

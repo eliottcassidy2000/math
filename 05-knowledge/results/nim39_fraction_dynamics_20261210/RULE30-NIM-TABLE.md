@@ -93,6 +93,14 @@ Sum over characters of weight $w$ at any middle-layer point and take the coeffic
 
 Take $m_d$ independent masks from this law and use their empirical frequencies. For each character the probability of a deviation from its mean by at least $\epsilon$ is at most $2\exp(-m_d\epsilon^2/2)$. Indeed the log moment generating function of a centered sign has value and derivative zero at zero, and second derivative at most one by the variance under exponential tilting. Apply the exponential bound to both tails. A union bound over $2^d$ characters gives a choice with maximum deviation at most $2\sqrt{(d+1)/m_d}$. Thus (3) holds, even uniformly over all nonzero characters. One may choose a deterministic multiset by minimizing maximum nonzero bias among the finite candidates. No efficient search is asserted.
 
+**Finite error, uniform over all input sequences.** For the chosen bank at $d\ge2$ let $b_{d,A}$ be the mean of the center signs on the block. Formula (4) gives
+$$
+ 0\le E_{d,A}-b_{d,A}^2
+ \le (1-b_{d,A}^2)
+   \left(\frac1{d-1}+2\sqrt{\frac{d+1}{m_d}}\right)^2.
+$$
+For the full two-layer law drop the square-root term. For example, if $E_{d,A}$ is well above the squared tolerance, that observation alone certifies a real imbalance on the block. This addresses the converse direction that can fail in a cancellation test.
+
 **Two layers are necessary** if the number of layers is to stay as small as possible. Any one layer has full-parity bias of magnitude one, and full parity has $\nu=0$. More generally (3) forces expected mask weight $d/2+o(d)$ by applying it to the individual digits and discarding the bounded high group. This rules out using only a bounded number of flips per mask in this *equivalence*. The [four-read test](RULE30-NIM-HESSIAN.md) gets by with two flips on each axis because it is only sufficient and uses a different observable.
 
 ## 3. The same time budget
@@ -108,4 +116,3 @@ The three tasks demand different information about the same physical table. A ra
 **FINITE-EXACT.** All 23 columns $0,\ldots,22$ are independent already on the 24 rows $0\le t\le23$. Restrict to columns $5,\ldots,22$ and rows $0\le t\le18$. The rank is 18, and now **every entry is just a collision current**. Columns $6,\ldots,22$ on $0\le t\le16$ give a nonsingular $17\times17$ binary matrix entirely inside that region. These particular witnesses are finite. They give no lower bound diverging with scale.
 
 Run `python3 -B rule30_nim_table.py /path/to/bits` here, using the byte file from [the prefix instructions](RULE30-NIM-HESSIAN.md#reproduction). The [script](rule30_nim_table.py) finds the first prefix attaining full rank on each indicated column interval by binary elimination. It also checks dyadic collision reconstruction through age 255, both layer constructions through 16 digits, and the squared mask identity (4) for $1\le d\le8$ and $0\le A\le3$ by walking the actual bit flips.
-
