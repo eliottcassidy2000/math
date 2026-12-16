@@ -55,3 +55,26 @@ for(let k=4;k<=128;k*=2)for(let p=5;p<=8*k;p++)if(prime(p)){
  if((horizon(A,p)===Infinity)!==(p>3*k+1))throw Error([k,p]);
 }
 ```
+
+## A free third letter changes the stationary test
+
+The [free-letter width-eight witness](https://github.com/eliottcassidy2000/math/blob/df96cd36aec1be779a7acb937f48a93755b7e438/research/gilbreath-three-mixed-pascal-blocks-sharp-770.md) chooses the third letter 19. For any k, the motif of letters (1,5,19) now has return 6k(C+5K). Thus for p≥5 with K a unit, zero return is exactly C=−5K mod p; in that case the full block is stationary. Center at it and divide by 9K. The first alternating block starts at k, moves down by one per pair and takes its half-pair step −4/9; the third starts at 0, moves up by one per pair and takes its half-pair step 14/9. The return addresses from both blocks are [0,k]. Their half-pair intervals meet to give [0,k]+r, where r=5/9 mod p. So this wheel fills in the stationary branch exactly when p≤k+1 or p−k−1≤r≤k+1 (using the representative 0≤r<p). In particular every p>2k+2 can be cleared indefinitely on the stationary branch, in contrast to the 3k+1 cutoff for a repeated letter.
+
+That local gain does not make the fixed minimum-gap tape repeatable. At width eight the explicit gaps (50,10), 210 and (770,10) return by 5040, and again wheels 11,13 and 19 already fill on the second copy. Altering later motifs rather than repeating the first is a genuinely different question; the linked free-letter proof allows unbounded gaps and so avoids this exact obstruction.
+
+```js
+// Run with prime() and horizon() above.
+function freeThird(k,C,K){
+ const s=[0];for(let i=0;i<6*k;i++){
+ const g=i<2*k?(i%2?C:C+K):i<4*k?C+5*K:i%2?C:C+19*K;
+ s.push(s.at(-1)+g);
+ }
+ return s;
+}
+for(let k=4;k<=128;k*=2)for(let p=5;p<8*k;p++)if(prime(p)){
+ const r=(5*inv(9,p))%p;
+ const fills=p<=k+1 || (r>=p-k-1 && r<=k+1);
+ if((horizon(freeThird(k,2*p-5,1),p)===0)!==fills)throw Error([k,p]);
+}
+if([11,13,19].some(p=>horizon(freeThird(4,10,40),p)!==2))throw Error('free third');
+```
