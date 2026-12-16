@@ -1,0 +1,3 @@
+# A numerator-only obstruction to selected trace compression
+
+A primitive polynomial vector over F_q can force all d scalar probes on a d-dimensional coefficient chart, even with denominator 1. Assign every projective line a distinct irreducible reduction and use CRT to realize its polar direction, then remove common content without touching those named directions. Any d−1 rows miss a line and falsely report its attached factor as a common zero. The first nonzero probe's factor count gives a sharper input-dependent bound on the remaining reads. [Proof and degree-two example](https://github.com/eliottcassidy2000/absolute-shtuka/blob/8454cefdcc39b000a27dade0e2b92bd3b51a149e/sources/project04-finite-field-signed-ideal-primitive-obstruction.md).
