@@ -38,3 +38,9 @@ for(const [k,L] of R)for(let n=0;n<L.length;n++){
 }
 ```
 The bound is about synthetic residue unions, not consecutive primes or the Gilbreath conjecture.
+
+## Width-independent consequence
+
+The one-bank injection only uses the multipliers 1,2,4. Therefore for every full width b≥4 and prime p>b, a minimal full-block obstruction has r≤(p−1)/2, with any prefix. There is no error term in b. This strengthens the general-width [near-half estimate](https://github.com/eliottcassidy2000/math/blob/2e817b6beac669c7c68002f723b57d585a3459c4/research/gilbreath-full-wheels-general-width-near-half-arity.md).
+
+For any b≥8, the same banks 1,2,4 are still available; at equality they still force D₁=0 even though additional private multipliers may exist. Thus S=Pᶜ. If the fixed prefix includes a complete translated full tile relative to the seam (as it does when its last width-b block is full and has nonzero gap mod p), that whole tile lies in S. Its own mark would then have no edge into P, contrary to having a named private hole. So r≤(p−3)/2 in this wider unit-final-gap setting. For width larger than eight and a vanishing final gap, this argument only gives half.
