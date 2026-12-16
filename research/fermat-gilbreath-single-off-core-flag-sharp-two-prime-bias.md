@@ -40,3 +40,9 @@ for(const q of [11,13,17,101,1009]){
  if(T!==q-4||a!==2||b!==1||both!==1)throw Error("exact phase count");
 }
 ```
+
+## Equal posterior marginals do not save the bound
+
+In the explicit family change B to the literal half-offset 5, so it can now also clear at q. Both posterior marginals are 2/(q−4); the both-clear outcome is still unique. The two B-clear pairs are (6,5) and (5,6), whereas the A-clear pairs are (6,5) and (6,6), in the order (mod q, mod 7). Therefore the amplified ratio is now (q−4)/4, again unbounded, even though the comparator uses the true identical posterior marginals. At q=101 the amplification is 97/4.
+
+This also attains the equal-marginal upper bound for m=2. In general, equal posterior marginals rule out the case of two joint outcomes: its marginals are 1 and 2/d, which are unequal for d≥3. In the one-joint case one line contributes at least m cells to one marginal, hence both marginals are at least m/d and the ratio is at most d/m².
