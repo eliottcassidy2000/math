@@ -8,7 +8,7 @@ The first possible false candidate is at p=2: it must puncture all five true blo
 
 ## What the bare grid does retain
 
-The named grid itself, without any packet incidences, recovers the two support cycle adjacencies. For one sign write C for its cycle adjacency, N for its packet incidence, U for its same-sign packet adjacency, R for the row projection and H for the grid adjacency. The joint Gram identity is
+Independently, the [named grid cycle test](https://github.com/eliottcassidy2000/math/blob/e019afb6773f5679d5332b6777303ebd0dbb8b90/research/weil-moore57-pair-grid-recovers-both-support-cycle-graphs.md) shows that the grid itself, without any packet incidences, recovers the two support cycle adjacencies. For one sign write C for its cycle adjacency, N for its packet incidence, U for its same-sign packet adjacency, R for the row projection and H for the grid adjacency. The joint Gram identity is
 ```
 R H Rᵀ = N U Nᵀ − C³ − 2C² − 35C − 34I + 38J.
 ```
