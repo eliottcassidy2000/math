@@ -48,3 +48,34 @@ for(const [branch,count] of [[0,46],[1,91]]){
  const q=new Set(B.filter((_,i)=>i%4===branch));if(q.size!==count)throw Error('branch');
 }
 ```
+
+## The two actual length-75 tapes
+
+Apply the two square **flags** to the exact ternary, integrality and dyadic base classes of the [48-odd tape](https://github.com/eliottcassidy2000/math/blob/b0abb134152ce96237c17d9e1d5d8243ecb52f37/research/collatz-length75-candidate-shared-parity-veto-at-5-and-31.md) and the [49-odd tape](https://github.com/eliottcassidy2000/math/blob/07c9ac9f81b5b542b9e728e24c6289fb12d9e1ed/research/fermat-collatz-first-block-landing-five-through-75-and-7-31-landing-four.md). Both flags can be checked on one address modulo 364, with no seam restriction:
+
+| Odd inverses | e mod 8 | Before either flag | 181 alone | 727 alone | Both | Example e mod 364 |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 48 | 0 | 91 | 46 | 50 | 23 | 16 |
+| 48 | 5 | 91 | 46 | 47 | 23 | 1 |
+| 49 | 0 | 91 | 45 | 49 | 21 | 4 |
+| 49 | 5 | 91 | 45 | 47 | 23 | 13 |
+
+The flags narrow the address set but **do not veto either tape**. Knowing a *specific observed pair of values* would select at most one qualifying address, but these tapes supply square constraints, not observations of those values. The 75-layer exclusion uses other prime flags. This table separates the two uses of the clock on actual tapes.
+
+Append this replay to the arithmetic-only part of the [86-step landing-5 gate](https://github.com/eliottcassidy2000/math/blob/c555a67a59a2ec3f92e32823201b5240490b5cb8/research/collatz-landing-five-excluded-through-86.md), before its `if(process.argv[2]==="--bank")` line, replacing the rest:
+```js
+const tapes=[[4,75,48,"-676758795896143488440853","001110001111110000101101101101101001101100111100111101111110111111010101011",7,"3173725123375401132469083","-1235123897434251057484380"],[4,75,49,"-1147291478993829690963711","001110001111110000101101101101101001101110110100111111110111111110101101011",7,"7481113049526516665090577","-2822386783608152398094292"]];
+const table=[];
+for(const t of tapes){
+ const [F,A,B,ph]=v_classes(t),classes=getJoint(ph);
+ const flags=bs.filter(x=>x[0]===181||x[0]===727).map(([p,Z,d,D,V,sq])=>
+  [d,V.map(v=>sq[Number(v_mod(F*(A*BigInt(v)+B),Z))])]);
+ for(const branch of [0,5]){
+  const opts=Array.from({length:364},(_,i)=>i).filter(e=>e%4===branch%4&&classes.some(([r,m])=>(BigInt(e)-r)%v_gcd(m,364n)===0n));
+  const masks=flags.map(([d,v])=>opts.filter(e=>v[e%d]));
+  const common=masks[0].filter(e=>flags[1][1][e]);
+  table.push([t[2],branch,opts.length,masks[0].length,masks[1].length,common.length,common[0]]);
+ }
+}
+assert(JSON.stringify(table)===JSON.stringify([[48,0,91,46,50,23,16],[48,5,91,46,47,23,1],[49,0,91,45,49,21,4],[49,5,91,45,47,23,13]]));
+```
