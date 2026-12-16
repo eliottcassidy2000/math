@@ -1,0 +1,57 @@
+# A literal 32-flip quintic unit needs at least 67 slots
+
+No distinct-slot 32-flip mask in **66 consecutive slots** has all four lower Newton grades zero and grade-five payment ±1. Thus the minimum span is at least **66**, improving the [50-slot exclusion](https://github.com/eliottcassidy2000/math/blob/802cceb76f702650e17b4c700ec4315d4d2b6cde/research/gilbreath-quintic-50-slot-phase-extremum-excluded-by-quartic.md). A separate reflection search rejects every mirror-symmetric 32-flip unit through **span 75**. The [constructed span-247 unit](https://github.com/eliottcassidy2000/math/blob/ecbc7a8960a9ef04ff30e8059e11272f03d55e6d/research/littlewood-gilbreath-literal-newton-units-optimal-support-grades-five-eleven.md) is an upper bound, not asserted to have minimum span.
+
+## Exact phase quota and moment matching
+
+At minimum odd support, P(−1) has absolute value 32, so all 16 additions are on one parity and the 16 drops on the other. Translate the least address to 0 and swap signs if necessary to make site 0 an addition. Let (h₀,h₁,h₂) be the signed mod-three counts. At a primitive cube root ω, P(ω) has exact (1−ω)-adic valuation five, because P=(X−1)^5Q and Q(1)=±1. Its coefficients in the basis 1,ω are h₀−h₂ and h₁−h₂. Both are divisible by nine, and after dividing by nine their sum is 0 mod 3. With h₀+h₁+h₂=0 this gives nine dividing h₂ and then all three hᵢ. Each is between −16 and 16, and they are not identically zero. They must therefore be a permutation of **(9,0,−9)**.
+
+For each phase permutation, enumerate the possible addition quotas across the three mod-three classes. The removal quotas are forced by subtracting the signed phase vector. List all choices within each of the six classes, locking site 0 in its class. Hash the five ordinary power sums of the resulting addition lists; test removal lists with the same first four and fifth shifted by ±120. These are exact integer keys, not modular equality surrogates. There are **48** quota charts and **5,728,032** addition versus **8,423,646** removal lists at width 66, with no match.
+
+If the masks are reflected copies, the span S must be odd for reflection to swap parity, and the center is S/2 after normalization. For an even selected address x write t=2x−S. Select 16 such doubled radii with sums of t and t³ zero and t⁵=±1920. The reflected list makes all even moment differences zero, and the fifth difference in ordinary addresses is the doubled-coordinate sum divided by 16. Split those selectable sites into two halves and match their signed Taylor data. Checking odd S=67,69,71,73,75, together with the global width-66 exclusion, rejects the whole mirror-symmetric range. It does not reject non-reflected masks at those larger spans.
+
+## Replay
+
+```js
+function search(W) {
+ const P=Array.from({length:2},(_,e)=>Array.from({length:3},(_,r)=>Array.from({length:W},(_,j)=>j).filter(j=>j%2===e&&j%3===r)));
+ const V=Array.from({length:W},(_,i)=>[i,i*i,i**3,i**4,i**5]);const C=new Map();
+ function lists(e,r,k){
+  const key=[e,r,k].join(","),a=P[e][r],z=[],req=e===0&&r===0;
+  if(C.has(key))return C.get(key);
+  function rec(i,t,Q){if(!t){z.push(Q);return;}for(let j=i;j<=a.length-t;j++)rec(j+1,t-1,Q.map((q,k)=>q+V[a[j]][k]));}
+  if(!req)rec(0,k,[0,0,0,0,0]);else if(k)rec(1,k-1,[0,0,0,0,0]);C.set(key,z);return z;
+ }
+ let stats=[0,0,0],hits=0;
+ for(let u=0;u<3;u++)for(let v=0;v<3;v++)if(v!==u){
+  const d=[0,0,0];d[u]=9;d[v]=-9;
+  for(let i=0;i<=P[0][0].length;i++)for(let j=0;j<=P[0][1].length;j++){
+   const a=[i,j,16-i-j],b=a.map((n,k)=>n-d[k]);
+   if(a.some((n,k)=>n<0||n>P[0][k].length)||b.some((n,k)=>n<0||n>P[1][k].length)||i===0)continue;
+   stats[0]++;const A=a.map((n,k)=>lists(0,k,n)),B=b.map((n,k)=>lists(1,k,n)),T=new Set();
+   function bank(L,cb){for(const x of L[0])for(const y of L[1])for(const z of L[2])cb(x[0]+y[0]+z[0],x[1]+y[1]+z[1],x[2]+y[2]+z[2],x[3]+y[3]+z[3],x[4]+y[4]+z[4]);}
+   bank(A,(a,b,c,d,e)=>{stats[1]++;T.add(a+","+b+","+c+","+d+","+e);});
+   bank(B,(a,b,c,d,e)=>{stats[2]++;const p=a+","+b+","+c+","+d+",";if(T.has(p+(e-120))||T.has(p+(e+120)))hits++;});
+  }
+ }
+ return {W,stats,hits};
+}
+function reflected(S){
+ const v=Array.from({length:(S+1)/2},(_,i)=>4*i-S),h=v.length>>1;
+ const walk=(L,see)=>{
+  function rec(j,k,a,b,c){if(j===L.length){see(k,a,b,c);return;}rec(j+1,k,a,b,c);if(k<16){const z=L[j];rec(j+1,k+1,a+z,b+z**3,c+z**5);}}
+  rec(0,0,0,0,0);
+ };
+ const M=new Set();let hits=0;
+ walk(v.slice(0,h),(k,a,b,c)=>M.add([k,a,b,c].join(",")));
+ walk(v.slice(h),(k,a,b,c)=>{const key=[16-k,-a,-b].join(",")+",";
+  if(M.has(key+(1920-c))||M.has(key+(-1920-c)))hits++;});
+ return hits;
+}
+const a=search(66);
+if(a.hits||String(a.stats)!=="48,5728032,8423646")throw Error("general exclusion");
+for(let s=67;s<=75;s+=2)if(reflected(s))throw Error("reflection exclusion");
+console.log(a);
+```
+
+Only small exact ordinary power sums occur in the replay; no floating-point tolerance is used. The phase restriction is a pruning lemma, not by itself a physical realization or exclusion.
