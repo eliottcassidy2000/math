@@ -4,7 +4,7 @@ For either signed shortcut map T_s and any set S of positive integers closed und
 ```
 F(X) << X^theta / sqrt(log(2X)).
 ```
-This sharpens the [one-pass occupancy bound](https://github.com/eliottcassidy2000/math/blob/443c6f280fd9e2716fa8c550fa14a19dcd9f0d61/research/collatz-moving-table-label-summable-drift.md) by feeding the endpoint count back into the same orbit rather than counting all small integers. No optimality of theta is claimed.
+This sharpens the [one-pass occupancy bound](https://github.com/eliottcassidy2000/math/blob/443c6f280fd9e2716fa8c550fa14a19dcd9f0d61/research/collatz-moving-table-label-summable-drift.md) by feeding the endpoint count back into the same orbit rather than counting all small integers. The same upper bound holds in **every translated height interval**, uniformly in its location; see below. No optimality of theta is claimed.
 
 ## Proof
 
@@ -15,6 +15,20 @@ Each high address o>alpha k-d occupies a unique residue mod 2^k and so has at mo
 F(X) <= F(X/2) + C X^theta / sqrt(log(2X)).
 ```
 Iterate at X/2^j, stopping at the universal small-X threshold. In the first half of the logarithmic range all denominators are comparable to sqrt(log(2X)) and the numerator ratios form a geometric series. The remainder is O(X^(theta/2) log X), smaller than the desired bound. This proves the claim by induction or direct summation.
+
+## Translated intervals at the same exponent
+
+Combine the same-orbit recursion with [Euler's separate odd-count pooling](https://github.com/eliottcassidy2000/math/blob/312a5856d354c3bd77788f5c2a62d84fe15d25cd/research/collatz-uniform-short-interval-occupancy-moving-mark.md). For an interval of length X, take k=floor(log_2 X) and now choose a sufficiently large fixed integer d. High words o>alpha k-d still cost C_d X^theta/sqrt(log(2X)), independently of location. For each exact low count o, the destinations lie in a single translated interval with length at most
+```
+X*3^o/2^k + 2(3/2)^k + 2.
+```
+The additive 2 absorbs rounding. Because T^k is injective on S, that cohort is bounded by the same uniform interval capacity function at this smaller length. Index the low cohorts by j=floor(alpha k-d)-o>=0. Then their lengths are at most X*3^(-d-j)+C X^gamma, gamma=log_2(3/2)<1.
+
+Here is an explicit induction check. Choose gamma<eta<1 and set phi(X)=X^theta/sqrt(log(2X)), increasing for X>=2. The cohorts whose linear term X*3^(-d-j) is at most X^eta together cost at most O(log X) times the inductive bound at 2X^eta, which is o(phi(X)) times the induction constant. In the remaining cohorts the carry term is smaller than the linear term for large X, and the ratio of square-root logarithms is bounded by a constant depending only on eta. Consequently their contribution divided by phi(X) is bounded by the induction constant times
+```
+C_eta sum_(j>=0) (2*3^(-d-j))^theta.
+```
+Fix d making this less than 1/2, then take the universal large-X threshold so that smaller cohorts contribute less than 1/4 of the induction constant. The high words and all bounded X are absorbed by choosing that constant large enough. All queried smaller intervals have lengths strictly below X for large X, so induction (for integer lengths, rounding upward if necessary) closes. The extreme positions of the input interval never enter the constants.
 
 ## Consequences for the same marked orbit
 
