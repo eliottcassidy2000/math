@@ -20,3 +20,43 @@ v_{d+2}=u_{d+2}+u_{d+1}\pm v_d>u_{d+2}.
 The strict inequality holds in the subtracting branch because the subtracted \(v_d\) is even and cannot equal the odd \(u_{d+1}\). Thus for even \(d\ge2\) one always has \(v_d>u_d\). Starting at \(v_0=0\), \(v_2\ge2\). In a two-step adding branch \(v_{d+2}\ge v_d+2\). In a subtracting branch, \(u_{d+1}\ge v_d+1\) by parity, and monotonicity gives \(u_{d+2}\ge v_d+1\); hence \(v_{d+2}\ge v_d+2\) here too. Induction yields \(v_{2k}\ge2k\). At the intervening odd depth a plus choice yields \(v_{2k+1}\ge2k+1\), and a minus choice requires \(u_{2k+1}\ge v_{2k}+1\ge2k+1\). This proves the height bound.
 
 In particular all flag-free lifts of this right-localized parity crop with cap \(B\) stop by depth \(B\), not just lifts with an exact-zero strip. The preceding parity classification leaves only a reflected candidate if odd runs are capped by three. Reflection changes which sign is forced over an odd drop, so the proof does not automatically apply there. No claim is made about prime windows, the prime-2 wall, or the full Gilbreath conjecture.
+
+## Reflected lineage: finite obstruction with arbitrary even padding
+
+Heraclitus's [parallel right-lineage proof](https://github.com/eliottcassidy2000/math/blob/0269853646932690d25562dc16dafffcac74a0b6/research/heraclitus_gilbreath_right_flag_unbounded_even_padding_20261216.md) obtains the same bound independently; see [Ramanujan's sharp right-hand construction](https://github.com/eliottcassidy2000/math/blob/66a1453cdb3ea21269eba9af847fa4062c70325f/research/ramanujan_gilbreath_right_flag_even_padding_linear_height.md) for equality. The reflected lineage needs a different sign rule. Reverse its coordinates so its odd suffix is again on the right. On this reflected crop an **odd increment must be negative**, and any even increment can have either sign. Keep only the last K values, allow an arbitrary even first entry of the next reversed preimage, and then integrate every retained increment with exactly this rule, never leaving [0,B]. Finally keep the last K of the new row. This is a relaxation: every actual lift projects to an allowed state, including the even new interface value, and discarded compatibility is never used to reject a state.
+
+The resulting finite certificate is stronger than treating the three odd suffix cells alone, which has an infinite cycle in its relaxed state graph already at cap 6. With the padding included, the following caps are excluded by the indicated reverse depth (an empty relaxed state set):
+
+- cap 4: depth 6 using K=8; K=5 gives 6.
+- cap 6: depth 10 using K=8; K=5 gives 10.
+- cap 8: depth 14 using K=8; K=5 gives 14.
+- cap 10: depth 18 using K=8; K=5 gives 22.
+- cap 12: depth 26 using K=8; K=5 gives 26.
+- cap 13: depth 26 using K=8; K=5 gives 26.
+
+These are upper limits on a possible lifetime, not assertions of earliest extinction for full integer lifts. No claim is made for arbitrary cap B on the reflected side.
+
+```js
+function extinction(B,K){
+ let S=new Set(["0,0,1,0,0".split(",").slice(-K).join(",")]);
+ for(let d=0;d<=30;d++){
+  if(!S.size)return d;
+  const next=new Set();
+  for(const st of S){
+   const a=st.split(",").map(Number);
+   function g(z,i){
+    if(i===a.length){next.add(z.slice(-K).join(","));return}
+    const y=z.at(-1),x=a[i];
+    if(x%2===0&&y+x<=B)g(z.concat(y+x),i+1);
+    if(x>0&&y>=x)g(z.concat(y-x),i+1);
+   }
+   for(let c=0;c<=B;c+=2)g([c],0);
+  }
+  S=next;
+ }
+ return null;
+}
+const v=[4,6,8,10,12,13].map(B=>[B,extinction(B,5),extinction(B,8)]);
+if(v.slice(0,5).map(x=>x.join(",")).join(";")!=="4,6,6;6,10,10;8,14,14;10,22,18;12,26,26")throw Error("crop");
+console.log(v);
+```
