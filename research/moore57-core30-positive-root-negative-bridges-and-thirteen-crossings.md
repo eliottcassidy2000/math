@@ -1,4 +1,4 @@
-# The saturated 30-core chart has 30 named neutral bridges and at most 13 sign-crossing edges
+# The saturated 30-core chart has 30 named neutral bridges and at most 11 sign-crossing edges
 
 **Conditional; no bank excess.** Continue the [positive-core exclusion of sizes 28 and 29](https://github.com/eliottcassidy2000/math/blob/4a744d8fc2a4765f6429565f8f113e9d9cb29014/research/moore57-core28-excluded-by-positive-radius.md). Suppose there is a 397-coclique in the Moore edge grid, its negative support has 30 cells, and neither head bank has positive excess. This does not exclude that branch or the branches without a weight-two positive site.
 
@@ -20,7 +20,7 @@ There is no t=0 neighbor; a t=1 neighbor has none and a t=2 neighbor has one. Ev
 
 Each positive-negative edge is from one of the 90 leaves to a negative site. It closes a unique five-cycle through z containing the corresponding positive parent and named neutral bridge. A negative site cannot attach to two leaves of the same positive parent, by the four-cycle rule.
 
-## At most thirteen sign-crossing edges
+## First bound: thirteen crossings by degree
 
 Every clean line contains exactly five negative sites. The head equation gives at least five. Six would have disjoint negative-core closed neighborhoods, each of size at least five; at least one of the six must lie outside the clean rectangle since only five cells on that line lie inside. That vertex has negative-core degree at least five, so six closed neighborhoods would use at least 31 sites.
 
@@ -34,4 +34,15 @@ Let X be the negative sites with k=1, with x=|X|. If the clean rectangle has h h
 ```
 So x≤13. This counts actual sign-crossing edges, not just branch directions. On X the induced negative graph is a matching plus isolates, another consequence of the one-unit allowance.
 
-Finally let c be the number of positive leaf incidences with clean lines, counting a leaf twice if it lies on both clean axes. The clean head equation gives c≤10 (on each axis the surplus above five negative sites per clean line equals the number of positive incidences). The leaf-induced positive graph has degrees 7 plus its clean-head count and its negative contact count. Its edge count is 315+(c+x)/2, hence between 315 and 326. These edges are exactly the five-cycles through z contained in P; the x crossing edges give a separate family of at most thirteen five-cycles through the neutral bridges. The conclusion depends on the unique weight-two root and does not extend to the bank-excess size-30 or size-31 profiles.
+## Pair packing improves thirteen to eleven
+
+Let I be the interior negative sites not in X, and e be the exterior negative sites not in X. Thus |I|=30−x−e. The total t-weight of all exterior negatives is 10. The total number F of X–I edges is at least 4x+10−2e. For each i in I let d_i be its number of X-neighbors. Since 0≤d_i≤4, we have binom(d_i,2)≥3d_i−6. By absence of four-cycles, a pair of X vertices can have at most one common neighbor in I; a same-line pair cannot have even one. Hence
+```
+binom(x,2) >= sum_{i in I} binom(d_i,2)
+           >= 3F - 6|I| >= 18x - 150.
+```
+At x=13 this says 78≥84. At x=12 all inequalities must be equalities (66=66). Therefore no pair in X shares a row or column, and every exterior non-X cell has t=2 (otherwise the edge lower bound would be strict). In particular all h row wings and all h column wings lie in X and occupy h clean rows and h clean columns. At most 5−h of the remaining X sites can lie in the rectangle, and there are at most 5−h doubly dirty cells. This gives x≤2h+(5−h)+(5−h)=10, contradicting x=12. Thus **x≤11**. More generally if m is the number of wings outside X, then at x=11 the number of same-line pairs in X plus 3m is at most seven.
+
+A positive leaf cannot meet more than two negatives: every other negative neighbor of that leaf, besides a chosen x in X, furnishes another distinct allowable two-step destination from x not already reached in the induced negative core. That core leaves x at most one such slot. When two negatives share the positive leaf, neither can spend its only spare unit on a nontrivial t+k neighbor inside the negative core.
+
+Finally let c be the number of positive leaf incidences with clean lines, counting a leaf twice if it lies on both clean axes. The clean head equation gives c≤10 (on each axis the surplus above five negative sites per clean line equals the number of positive incidences). The leaf-induced positive graph has degrees 7 plus its clean-head count and its negative contact count. Its edge count is 315+(c+x)/2, hence between 315 and 325. These edges are exactly the five-cycles through z contained in P; the x crossing edges give a separate family of at most eleven five-cycles through the neutral bridges. The conclusion depends on the unique weight-two root and does not extend to the bank-excess size-30 or size-31 profiles.
