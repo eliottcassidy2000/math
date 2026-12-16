@@ -2,6 +2,8 @@
 
 In the [195-row central-weight frontier](https://github.com/eliottcassidy2000/math/blob/25cd615e03b95b77adbf14c8c25fb080653ac6cb/research/gilbreath-crown-puncture-four-forces-four-central-weights.md), a named coordinate lies in at most **81** low rows and is missing from at most **81** high rows. Thus every one-coordinate separator misclassifies at least **33** rows. The [earlier cap of 84](https://github.com/eliottcassidy2000/math/blob/a5e11616c54d820c695151685eb6eea2194cf42c/research/heraclitus_gilbreath_crown_punctured_84_cap_and_named_deficit.md) did not use the exact constant-weight packing number. The present proof concerns punctured sizes four and five only; it does not claim that 81 is attainable or lower the unrestricted 166–195 bracket.
 
+**Stronger simultaneous result.** [Hardy’s crossing-pair proof](https://github.com/eliottcassidy2000/math/blob/b48152862944a872b510cd3577b64118ed7d6d97/research/gilbreath-crown-punctured-mixed-five-set-cap-79.md) excludes even 80 whenever a smaller row is present. Together with the pure-five-set cap 80, the unconditional cap in this central chart is now **80**, and it is **79** when a smaller row is present. The augmentation argument below is independent but weaker; its hypothetical 81-row profiles are now ruled out by the crossing-pair result.
+
 ## Counting before completing
 
 After puncturing the marked name from the chosen low rows, the remaining supports have size four or five and both directed differences are still at least two. For the chosen high rows use complement first. Suppose there is a punctured subfamily of 82 rows. Denote its number of four-sets by d and its number of five-sets by f.
