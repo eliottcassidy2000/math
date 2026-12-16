@@ -51,4 +51,32 @@ A projective Nth-power representation with rational unit coefficients would make
 * If beta≡0 mod 8, then m=v2(beta−4)=2, so the reciprocal-pair theorem excludes eighth powers already.
 * If beta≡4 mod 8, then lambda+1=beta/W has valuation six and lambda−1 has valuation four. Hence v(lambda²−1)=10, and no rational unit ratio can improve that contact because its difference from 1 has valuation in 4Z. But an eighth power with residue 1 in Q2(zeta_8) has depth at least 14: strip a root of unity to U_3, then square three times (depths at least 6,10,14). This excludes eighth powers for the full chart, including beta=4 where the individual pairs admit every power.
 
-In particular, beta=12 illustrates the loss of joint information especially cleanly: both reciprocal pairs can individually pass an eighth-power test, but the product quotient rules out the tuple. Conversely all beta≡0 mod4 admit a common square representation with coefficients 1, since sqrt(−2) belongs to their named cyclotomic field. The remaining full fourth-power question there is not settled by this argument.
+In particular, beta=12 illustrates the loss of joint information especially cleanly: both reciprocal pairs can individually pass an eighth-power test, but the product quotient rules out the tuple. Conversely all beta≡0 mod4 admit a common square representation with coefficients 1, since sqrt(−2) belongs to their named cyclotomic field. [Euler's cross-pair computation](https://github.com/eliottcassidy2000/absolute-shtuka/blob/6916271fbf0949111bb62cf7d7568f86ebaec9fe/sources/octavic-even-return-cross-pair-fourth-power-veto.md) strengthens the beta≡4 mod8 obstruction to fourth powers. The other congruence class has an exact constructive answer below.
+
+## Complete dyadic classification with rational unit coefficients
+
+In the named minimal completion, allowing a common projective scale and rational unit coefficient ratios, the largest permitted value of v2(N) for the *whole four-coordinate tuple* is
+```
+0 if beta≡2 mod4;    1 if beta≡4 mod8;    2 if beta≡0 mod8.
+```
+The upper bounds were proved above and by Euler. For odd parts of N use the fact that the marked coordinate ratios all have residue 1: W and A have the same leading residue since W+A=beta has valuation at least four, and X,Y reduce to 1. Raising to an odd power is an automorphism on principal units, by simple-root Hensel lifting. The common square lift for both beta≡0 mod4 classes was already given.
+
+For a fourth power with beta≡0 mod8, only the cross-pair ratio
+`C=−2Y²/(W²X²)=A²Y²/(B²X²)`
+is in question: the two internal ratios are genuine fourth powers. It suffices to prove C/r is a fourth power when beta≡0,8 mod16 with the respective rational choices r=1,7. Here are exact finite initial seeds, with entries coefficients in the power basis 1,zeta_8,zeta_8²,zeta_8³. Write hats for the listed approximations.
+```
+beta    r     Ahat                    Xhat                      Yhat                    Z
+0       1     (96,209,-392,345)       (115,-276,277,-115)       (283,52,-355,451)       (0,3,-3,1)
+8       7     (-164,229,-160,-3)      (101,448,-733,589)        (-619,120,451,-757)     (0,1,0,0)
+```
+Put What=beta−Ahat. Direct multiplication in Z[zeta_8] gives the following normalized valuation certificates:
+```
+beta  v(Ahat²−beta Ahat+2)  v(Xhat²−(Ahat−2)Xhat+1)  v(Yhat²−(What−2)Yhat+1)  v(Ahat²Yhat²−r B²Xhat² Z^4)
+0              19                       20                         18                       17
+8              19                       16                         16                       17
+```
+Replay rule: multiply coefficient polynomials modulo zeta_8^4+1. Divisibility by pi=zeta_8−1 is equivalent to the sum of the four coefficients being even. To divide by pi when the sum is even, put d=−(a0+a1+a2+a3)/2 and replace the vector by (a1+a2+a3+d,a2+a3+d,a3+d,d). Iterate until the sum is odd. This certifies the table with integer operations and no floating point.
+
+For any even rational beta with its indicated residue mod16, perturb the representative beta0 in the table by valuation at least 16. The A-polynomial residual is still of valuation at least 18, because v(Ahat)=2; its derivative has valuation 6. Hensel gives A differing from Ahat by valuation at least 12, and hence W differs from What by at least 12. The two reciprocal residuals now have valuation at least 12 and their derivatives valuation 2. Their exact roots change from the hats by at least 10. Squaring X and Y therefore changes their squares by valuation at least 14, and squaring A changes its square by at least 18. The last table entry remains of valuation at least 17; since v(B²X²)=4, this gives C/(r Z^4) in U_13. Two deep square lifts (U_5^4=U_13) finish the exact construction. Inverting either X or Y rescales C by a fourth power, and swapping W and A inverts C, so the existence statement covers every choice of marked ordering. If the same rational ratio is wanted after a swap, both r=1 and r=7 are squares in the cyclotomic quartic, hence r and r^(-1) differ by a fourth power.
+
+This local classification does not turn the chosen coefficients into a global four-coordinate power representation. It gives exact joint unit constraints that are absent from the conductor, the valuation gap vector, and the individual reciprocal pairs.
