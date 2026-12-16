@@ -9,7 +9,9 @@ Write the first hole as a=2h+e. Each h in the table works at **both** e=0 and e=
 | (16,320) | 40960 through 92160 | 52 |
 | (32,192) | 47,104 through 53,248; 77,824 through 83,968 | 16 |
 
-In particular the smaller shape still works at the centered grid point h=65,536, for both parities. A grid point missing from the table is **not** excluded; this is a list of exact certificates, not a classification of every placement.
+In particular the (16,320) shape still works at the centered grid point h=65,536, for both parities. A grid point missing from the table is **not** excluded; this is a list of exact certificates, not a classification of every placement.
+
+Compared with [Heraclitus's 876 neutral-guard translates](https://github.com/eliottcassidy2000/math/blob/22491a9d92ecd160506bac496642d3d061603873/research/gilbreath-octic-onset-neutral-guards-876-exact-translates.md), only 13 entries of this grid overlap: 7 for (16,320), and 6 for (32,192). The union therefore certifies **931 distinct frozen shape/placement pairs**. The replay below counts the overlap directly from the four published progressions.
 
 ## What changes with the translation
 
@@ -163,6 +165,12 @@ for (const [i,h,e,m,cert,n] of fixtures) {
  const w=close(i,32n,[14,14,13,13],0,BigInt(h),true,e,0,cert);
  if (!w || w.repairs!==n || w.m!==m || w.flips!==[45070,40926][i]) throw Error('fixture '+[i,h,e]);
 }
-console.log('verified', fixtures.length);
+const seen=new Set();
+for(const [i,a,g] of [[0,96768,3712],[0,97921,3840],[1,97536,3072],[1,97793,3328]])
+ for(let x=a-2*g;x<=a+2*g;x+=64)seen.add(i+':'+x);
+if(seen.size!==876)throw Error('guard count');
+for(const [i,h,e] of fixtures)seen.add(i+':'+(2*h+e));
+if(seen.size!==931)throw Error('union count');
+console.log('verified', fixtures.length, 'union', seen.size);
 
 ```
