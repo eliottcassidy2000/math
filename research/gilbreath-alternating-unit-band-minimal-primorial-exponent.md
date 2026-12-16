@@ -66,3 +66,19 @@ an exponentially small power of P since B≥P^(ε/4) and B≤P^(ε/3). On bad tu
 Expand product f_p as product (ρ_p+g_p). Its constant term gives Hρ; the other 2^ω(P)−1 terms in the expansion, each weighted by a product of means at most 1, give total O(H P^(−c_ε+o(1))). Since ρ=P^(-o(1)), the count is positive. The lower primorial requirement Q|2g+1 implies log g_min≥(1−o(1))m, and our positive count makes log g_min≤(1+ε+o(1))m for every fixed ε>0.
 
 The grouped CRT prefixes are not independent random samples; the small-prime shift calculation is what provides the joint estimate. As in the [original conditional consecutive-prime lift](https://github.com/eliottcassidy2000/math/blob/06424be0aab4801769995ef654e8559882c96749/research/gilbreath-alternating-unit-band-sharp-primorial-and-dickson.md), Dickson plus a separate CRT prescription for omitted points would make each chosen finite word occur among consecutive primes. The theorem here makes no such unconditional claim and does not decide the first-column Gilbreath sign.
+
+## Quantitative version: uniform short intervals and the exact product density
+
+The preceding argument is uniform in the position of the interval and gives a slowly shrinking ε. For definiteness put ε=1000/log log m once that is less than 1. It works on **every interval of integer multipliers of length H≥P^ε**. It also works unchanged if 2u+1 is replaced by an affine function a u+b with gcd(a,P)=1 (choose a even and b odd if an odd multiplier is required). For sufficiently large m the accepted fraction on each such interval is
+
+    ρ + O(exp(−c m/(log m)^(1/20)))
+
+with an absolute c>0. In particular an admissible odd multiplier exists below exp(O(m/log log m)), not just below exp(o(m)) without a rate.
+
+To track the constants, take R_0=ceil(5/ε)+3 and η=ε/(100·3^R_0). The greedy prime-factor split still has r≤R_0. On good shift tuples d≤2^R_0; Weil's constant for distinct shifts is O(d), since the rational function has at most d simple poles. The local factor beyond sqrt(p) in the complete B-sum therefore costs at most exp(O(ω(P) d log log m)). Here 6^R_0≤(log m)^(1/100) for large m, so the local-factor loss is exp(O(m/(log m)^(0.98))). The counting of divisors in the bad-tuple bound costs exp(O(m/log m)), which is negligible compared with P^η. Thus the final normalized mean is O(P^(−η/2)), with a smaller constant in this exponent harmless. The differencing inequality has an absolute multiplicative constant at each step; taking the successive square roots gives total bounded prefactor and power at least η/(C·2^R_0). The expansion into centered masks costs 2^ω(P), negligible against this power saving. Terms with P_S≤P^(ε/3) still contribute at most one incomplete period. No proof parameter depends on the interval's start. An invertible affine change preserves the local mean, simple poles, and the condition for pole collisions.
+
+Finally,
+
+    log ρ = −(log 2 + o(1)) m/log m.
+
+Indeed the sum of log ρ_p equals the sum over the middle primes of f(p/m), with f(x)=log(2(x−1)/x). Ignore p−m≤m/(log m)^3 at cost O(m/log²m), by bounding the number of integers and the largest absolute logarithm. On the remaining interval the classical prime number theorem with error O(m exp(−c' sqrt(log m))) and partial summation apply, since f has variation O(log log m) there. The limiting integral is ∫_1^2 f(x) dx = −log 2. The short-interval error above is negligible even relative to this explicitly evaluated density.
