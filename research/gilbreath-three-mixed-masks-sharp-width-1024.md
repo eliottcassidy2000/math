@@ -1,8 +1,8 @@
-# Exact three-block maxima through width 1024 via the mandatory low-wheel divisor
+# Exact three-block maxima through width 4096 via the mandatory low-wheel divisor
 
 Continue [the two-local-hit three-block model](https://github.com/eliottcassidy2000/math/blob/6bf2aa626c29a3db2239e20eb684d9b1631b1ea5/research/gilbreath-three-mixed-masks-two-local-first-hits.md): source letters 1,5,t with t free, unit filler modulo 3, common left mark, positive even C,K, a strict local depth-b first hit on each of the first two seams, and all 3b+1 joint offsets admissible on every prime wheel.
 
-Let P be the product of primes through b+1. At every dyadic width 16 through 1024, the unique optimum has F=C+5K=P and t=13, with an alternating/full/alternating mask word. Let Q be the forced low-wheel divisor at t=13 defined below. The exact optimum is H=2P+dQ, with C=P−5K, K=(P+dQ)/8. This representation is compact even when the physical gaps have hundreds of digits.
+Let P be the product of primes through b+1. At every dyadic width 16 through 4096, the unique optimum has F=C+5K=P and t=13, with an alternating/full/alternating mask word. Let Q be the forced low-wheel divisor at t=13 defined below. The exact optimum is H=2P+dQ, with C=P−5K, K=(P+dQ)/8. This representation is compact even when the physical gaps have thousands of digits.
 
 | b | offset above floor(P/(8Q)) in units of Q | d |
 |---:|---:|---:|
@@ -13,6 +13,8 @@ Let P be the product of primes through b+1. At every dyadic width 16 through 102
 | 256 | 69 | 547 |
 | 512 | 19 | 145 |
 | 1024 | 1368 | 10939 |
+| 2048 | 376 | 3005 |
+| 4096 | 4057 | 32449 |
 
 For example at width 32 the largest gap is **404,616,101,890** and K/Q=343. These are genuine multi-wheel optima, not consecutive-prime realizations or hits at a single original wall.
 
@@ -52,8 +54,8 @@ for(let e=1n;e<=100000n;e++){
 }
 throw Error("no cap");}
 
-const got=[16,32,64,128,256,512,1024].map(b=>one(b).slice(0,3));
-if(JSON.stringify(got)!=='[[16,"2","13"],[32,"6","47"],[64,"23","179"],[128,"9","71"],[256,"69","547"],[512,"19","145"],[1024,"1368","10939"]]')throw Error(JSON.stringify(got));
+const got=[16,32,64,128,256,512,1024,2048,4096].map(b=>one(b).slice(0,3));
+if(JSON.stringify(got)!=='[[16,"2","13"],[32,"6","47"],[64,"23","179"],[128,"9","71"],[256,"69","547"],[512,"19","145"],[1024,"1368","10939"],[2048,"376","3005"],[4096,"4057","32449"]]')throw Error(JSON.stringify(got));
 console.log(got);
 
 ```
