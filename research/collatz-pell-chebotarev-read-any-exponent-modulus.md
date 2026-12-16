@@ -4,15 +4,15 @@ The [single-prime branch and multi-digit theorem](https://github.com/eliottcassi
 
 Write M=2^b Q with Q odd. Take b≥1 by enlarging M if required. Let ℓ≥7 be a prime not dividing Q. Put D=lcm(3,Q) and
 `
-                     F = Q(ζ_(2^(b+3) · ℓ · D)).
+                     F = Q(ζ_(2^(b+2) · ℓ · D)).
 `
-The notation Q in the field expression denotes the rationals. Prescribe Frobenius at the base to be 1+2^(b+2) on the 2-power roots and 1 on all odd-order roots. This is compatible by CRT, fixes √2 and √3, and gives v₂(p−1)=b+2. Over F prescribe three independent Kummer actions:
+The notation Q in the field expression denotes the rationals. Prescribe Frobenius at the base to be the identity. It fixes √2 and √3 and gives v₂(p−1)≥b+2; requiring equality would needlessly halve the set. Over F prescribe three independent Kummer actions:
 
 1. Negate the positive fourth root γ=U^(1/4), so η=γ²=√3+√2 is a nonsquare while U=η² is a square.
 2. Fix the ℓ-th root of U but move the ℓ-th root of R=(7−2√6)/5.
 3. Move the q-th root of U for every prime q|Q.
 
-At such primes the unit order o has v₂(o)=b+1, because U is a square but not a fourth power. Also q^(v_q(Q))|o for each q|Q: p≡1 mod Q and U is not a q-th power. Hence M divides o/2. The reflection is excluded because R and −R are not ℓ-th powers, whereas every U-power is. An identical raw square read can therefore only differ by the common sign, the shift o/2, which changes no digit modulo M. This reads the whole requested exponent projection regardless of how few raw offsets the particular rung permits.
+At such primes the unit order o has v₂(o)≥b+1, because U is a square but not a fourth power. Also q^(v_q(Q))|o for each q|Q: p≡1 mod Q and U is not a q-th power. Hence M divides o/2. The reflection is excluded because R and −R are not ℓ-th powers, whereas every U-power is. An identical raw square read can therefore only differ by the common sign, the shift o/2, which changes no digit modulo M. This reads the whole requested exponent projection regardless of how few raw offsets the particular rung permits.
 
 ## Why these root actions are independent
 
@@ -24,10 +24,10 @@ The full compositum is Galois over Q: conjugation of the real quadratic field in
 
 In the particular construction the density is
 `
-       1 / [ 2^(b+3) · ℓ² · Q · δ ],
+       1 / [ 2^(b+2) · ℓ² · Q · δ ],
        δ = 2 if 3 does not divide Q, and 1 otherwise.
 `
-To count, the base degree is 2^(b+2)(ℓ−1)φ(D). The extension above it has degree 2ℓ² rad(Q). There are (ℓ−1)Π_(q|Q)(q−1) desired lifts of the specified base automorphism. Dividing yields the displayed density.
+To count, the base degree is 2^(b+1)(ℓ−1)φ(D). The extension above it has degree 2ℓ² rad(Q). There are (ℓ−1)Π_(q|Q)(q−1) desired lifts of the specified base automorphism. Dividing yields the displayed density.
 
 ## Example and exact unrestricted budget
 
