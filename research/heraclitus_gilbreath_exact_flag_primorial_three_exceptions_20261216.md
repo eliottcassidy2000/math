@@ -1,5 +1,7 @@
 # The exact cap-18 Gilbreath flag has only three primorial exceptions
 
+> **Proof-scope correction (2026-12-16).** The finite replay below remains valid, but the Wilson step identifies the product of odd primes with the product of all odd integers, so it does not prove exhaustiveness. The [repaired complete-packet tariff](https://github.com/eliottcassidy2000/math/blob/639f8dcf3d3a1db06089852de682db6998a55731/research/gilbreath-complete-phase-primorial-counterexample-and-repaired-tariffs.md) gives an exact residue test for every (L>463). It gives a new counterexample to the analogous phase-4 list, not to this phase-0 list.
+
 On the [exact reflected 00100 lift](https://github.com/eliottcassidy2000/math/blob/69fc54ed04492a03155ebffdc4704b4a9e2099bf/research/gilbreath-exact-00100-cap-eighteen-prime-admissible-lift.md), take the phases at positive reverse depth divisible by eight. Let L=3,11,19,… be the number of constant-offset marks, and P_L the odd primorial through L. The least positive common half-gap translation preserving local prime admissibility is
 
     A = 4 P_L at L=3;
