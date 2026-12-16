@@ -7,7 +7,7 @@ extra centers = 773,187,228 = (650831/2002) P.
 ```
 For every positive D, each grouped inventory multiplicity at D+P equals its multiplicity at D plus its own limiting slope times P. The increment below fits in these additional inventories, uses exactly 888P reads and has distance 192P. Thus **every verified sharp inventory extends** from D to D+tP. This is about the full center types; the smaller period [12012 of the scalar cut correction](https://github.com/eliottcassidy2000/math/blob/43b9c94a7bc2a618fe456def7a0302dfac0249f3/research/collatz-widened-center-cut-period-12012.md) by itself does not imply a period for the inventories.
 
-In particular, on genuine widths D=4^k, the exact cut values are attained for **k≡2 or 3 mod 990**, starting with the [verified widths D=16 and D=64](https://github.com/eliottcassidy2000/math/blob/14cae0279a53ba57a9e2dd5a826dab4c18f17471/research/collatz-widened-exact-center-budgets-at-4-16-64.md). This gives infinitely many genuine broadened merger progressions on each rail. No upper bound for every other phase is asserted.
+In particular, on genuine widths D=4^k, the exact cut values are attained for **k≡2 or 3 mod 990**, starting with the [verified widths D=16 and D=64](https://github.com/eliottcassidy2000/math/blob/14cae0279a53ba57a9e2dd5a826dab4c18f17471/research/collatz-widened-exact-center-budgets-at-4-16-64.md). This gives infinitely many genuine broadened merger progressions on each rail. No exact finite cut attainment for every other phase is asserted.
 
 ## Why the inventory, not only its price, adds
 
@@ -74,3 +74,5 @@ if(r!==1n)throw Error("width clock");
 ```
 
 The result resolves the limiting continuous-feasibility question and gives an integral, physically realizable extension on two classes of genuine powers. An inventory on another width is a separate question, as is crediting calibration cells to already occupied centers.
+
+The exact slope of the *true integer optimum* on **all** genuine widths is therefore 650831/2002, with a bounded error. For each of the finitely many width residues modulo P choose a feasible base of width on that residue; one may simply use the stock-dilation of the width-one read vector, since widening multiplies each mask stock. Those base inventories need not be sharp. Adding the period block gives the required upper bound with constant error, and the cut gives the lower bound. This supplies the exact common slope in the [eventual integer-period argument](https://github.com/eliottcassidy2000/math/blob/ebafc4d6d08b0d25d887a067c00698a7ab7e7e49/research/ramanujan_collatz_true_widened_center_optimum_eventual_period.md). It does not identify the ultimate minimal period of the true correction.
