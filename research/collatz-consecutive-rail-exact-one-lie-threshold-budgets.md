@@ -52,3 +52,9 @@ const expected=[3,5,6,7,7,7,8,8,8,8,8,9,9,9,9,9];
 for(let g=1;g<=expected.length;g++)for(const locate of [false,true])
  if(optimum(2*g,locate)[0]!==expected[g-1])throw Error([g,locate]);
 ```
+
+## Exactly three physical copies per cut suffice
+
+The extra-copy assumption for the upper bound can be removed. Given any abstract deterministic one-lie comparison strategy, handle a requested comparison for the fourth or later time by feeding the majority of its first three physical reports into the decision tree, without reading a cell. The majority is the true answer, no matter where the one lie occurs. Thus the transcript of the simulated tree still has at most one lie, and no execution uses more reads than before. This generalizes verbatim to at most e wrong physical replies and 2e+1 copies of each test. For one lie, three copies are also necessary for every adjacent cut if its endpoints have opposite classes, since the two candidate boards otherwise differ at no more than two physical cells in the entire bank.
+
+The factored construction with C=O(G) and s>√C supplies three copies of every cut at radius O(√(Gm)), not just O_G(√m). Consequently the sharper log₂G+log₂log₂G+O(1) adaptive bound requires no larger crop or physical bank than the three-copy checkpoint protocol. In particular the original sixteen-scale three-copy crops attain nine, without moving any cells.
