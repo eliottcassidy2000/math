@@ -16,6 +16,8 @@ This last test uses the new fifth moment. Write M=b−1 and T_k for the k-th ord
 
 ## Exact replay (JavaScript)
 
+The scan hands its coefficient array directly to the support test. Thanks to Heraclitus for independently checking this interface and both counts.
+
 ```js
 function choices(x,z,a){const H=[a,a+x,a+z,a+x+z],E=[...new Set(H.map(i=>i>>1))],L=E.flatMap(j=>H.includes(2*j)!==H.includes(2*j+1)?[H.includes(2*j)?2*j+1:2*j]:[]);return Array.from({length:1<<L.length},(_,m)=>L.map((i,j)=>[i,(m>>j&1)?1:-1])).filter(ell=>ell.reduce((s,[i,v])=>s+v,0)===0).map(ell=>[H,E,ell]);}
 function row(x,z,a,H,E,L){
@@ -30,7 +32,7 @@ function cert(b,recs){
  const base=Array.from({length:6},(_,k)=>choose(B,k+1)/2n);
  const det=([a,b,c,d,e])=>a*(c*e-d*d)-b*(b*e-d*c)+c*(b*d-c*c);
  const out=[];
- for(const [x,z,a,l,v] of recs){const C=v.res.map(BigInt),r=base[0]+C[0],H=2*b-1-a-x-z;
+ for(const [x,z,a,l,v] of recs){const C=v.map(BigInt),r=base[0]+C[0],H=2*b-1-a-x-z;
  const N=[0,0,0,0,0,0],kept=[];
  if(r>=0n&&r<=B){const u=C.slice();for(let h=0;2*h<=H;h++){
  let v=base.map((w,j)=>w+u[j]);for(let j=5;j>=1;j--)u[j]+=u[j-1];
