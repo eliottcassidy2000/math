@@ -14,6 +14,10 @@ For all 120 possible triples, and for all choices of which edge is replaced:
 
 There are no other costs in this family. Feedback takes six exactly when the triple is monochromatic and the deleted edge, if any, is **not on that class's rim**. Thus a genuine three-scale probe does not merely preserve the eight-read bound; a mixed-class triple still reduces the adaptive worst case to seven, provided it is the only alteration to the abstract bank and its full support is known.
 
+### If the third strip contaminates an existing edge
+
+Require the new triple to contain both ends of the deleted edge, as in the actual third-strip question. **All 120 such replacements cost exactly seven adaptive reads.** Six is impossible under the criterion above: a contaminated spoke produces a mixed triple, and a monochromatic contaminated rim deletes an edge on its own class. Exactly 20 such replacements cost seven fixed, and the other 100 cost eight. For a deleted rim edge, choose either of the two rim edges disjoint from it to be the sole surviving edge used on that class; the complement of that chosen edge is the triple. A deleted spoke gives none. The six-read cases are genuinely redesigned queries, not third-strip contaminations.
+
 ## Fixed-cost proof
 
 Without using the triple, take one full rim and a three-edge cover of the other. This remains available if a spoke is deleted; if a rim edge is deleted take the other rim in full and cover the damaged pentagon (now a path on five vertices) with three edges. Thus eight always suffices.
