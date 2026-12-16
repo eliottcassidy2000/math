@@ -1,0 +1,3 @@
+# Signed Project 04 degree sawtooth
+
+[Primary derivation and source crosswalk](https://github.com/eliottcassidy2000/absolute-shtuka/blob/9c862fd2718635cb9cf7df0d636b59c8a9cd6550/sources/project04-integer-degree-signed-sawtooth-distribution.md). On the exact real interface, rounding the permitted degree down almost always costs more log-height than the finite-height term gains: the gain remains only in a limiting fraction 1/7200 of input parameters A. Keeping the full scalar inverse derivative gives a second-order correction and separates the endpoint effect of a partial degree rung. The assertions are about a sampled external parameter in the real relaxation, not about the distribution of curves, primes, or arithmetic degrees.
