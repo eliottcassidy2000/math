@@ -1,0 +1,5 @@
+# Prime-wheel obstructions propagate along a fixed padded nested lift
+
+A scope distinction for the [bounded reflected veto](https://github.com/eliottcassidy2000/math/blob/1ed814db3de53917f725b887b9b4be0b9d1bd6fd/research/gilbreath-all-infinite-cap14-reflected-lifts-mod-three-veto.md): reverse nesting of *difference rows* is not nesting of *prime-offset sets*. Mod-3 failure at a shallow reverse level does not in general propagate to every deeper level, even when the padding and dilation are fixed.
+
+An explicit example uses the [height-14 reflected lift](https://github.com/eliottcassidy2000/math/blob/7fbfc709a50e760df804135996682b636b6af63e/research/heraclitus_gilbreath_exact_reflected_flag_minimum_height_fourteen_20261216.md). At depths 0 and 1 its raw rows are (0,0,1,0,0) and (1,1,1,2,2,2). With uniform padding zero and dilation one, the shallow cumulative sums miss residue 2, while the deeper row covers all three residues. With other padding choices the direction can change. This illustrates why an eventual graph-support veto is needed rather than extrapolating one modular failure.
