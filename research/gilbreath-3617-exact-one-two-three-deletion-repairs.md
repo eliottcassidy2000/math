@@ -8,7 +8,7 @@ The [prefix-hole replacement census](https://github.com/eliottcassidy2000/math/b
 | 2 | 5: 1; 6: 455; 7: 2708; 8: 98311 |
 | 3 | 7: 1; 8: 915; 9: 7690; 10: 209157; 11: 1102427; 12: 13867235 |
 
-The unique best sites in the three rows are respectively **6**, **{6,12}**, and **{6,12,18}** (coordinates relative to the restored tile in the reference coset, not physical marks). For the triple, zero-based foreign (type, lane-0 coordinate) addresses are (5,6), (1,15), (5,12), (1,21), (5,18), (1,27), (6,272). The six repeated repairs cover lanes 0 through 6 at each site; the last hits lane 7 at 12 and 18, while the existing prefix already covers lane 7 at 6.
+The unique best sites in the three rows are respectively **6**, **{6,12}**, and **{6,12,18}** (coordinates relative to the restored tile in the reference coset, not physical marks). For the triple, zero-based foreign (type, lane-0 coordinate) addresses are (5,6), (1,15), (5,12), (1,21), (5,18), (1,27), (6,272). The type-1 tiles at 15 and 21 reach lane 7 at the next site; the prefix supplies lane 7 at site 6. Type 5 also reaches backward along lane 5, so only the final lane-5 cell requires the seventh tile.
 
 ## Exact reduction
 
@@ -57,31 +57,6 @@ for(const a of starts){
 const certs=Object.fromEntries(Object.entries(examples).map(([k,R])=>[k,{R,...solve(R,true)}]));
 
 if(JSON.stringify(single)!=='{"3":1,"4":450}' || JSON.stringify(pair)!=='{"5":1,"6":455,"7":2708,"8":98311}')throw Error('pair census');
-const D=new Map;
- for(let k=0;k<n;k++){
-  const [j,x]=pts[k];
-  for(let i=0;i<7;i++){
-   const z=i*N+mod(x-S[i][j]);D.set(z,(D.get(z)||0)|1<<k);
-  }
- }
- const id=new Map;
- for(const [z,m] of D) id.set(m,z);
- const ms=[...id.keys()].filter(x=>x&(x-1));
- const maximal=ms.filter(x=>!ms.some(y=>x!==y&&(x&y)===x));
- let agg=maximal.reduce((x,y)=>x|y,0), isolated=((1<<n)-1)^agg;
- for(let a=isolated;a;a&=a-1) maximal.push(a&-a);
- const by=pts.map((_,i)=>maximal.filter(x=>x>>i&1)), next=new Map, memo=new Map([[0,0]]);
- function rec(x){
-  if(memo.has(x))return memo.get(x);
-  const opts=by[31-Math.clz32(x&-x)];let best=n+1;
-  for(const m of opts){let k=1+rec(x&~m);if(k<best){best=k;if(cert)next.set(x,m);}}
-  memo.set(x,best);return best;
- }
- let x=(1<<n)-1; const v=rec(x), out=[];
- if(cert)while(x){let m=next.get(x),z=id.get(m);out.push([Math.floor(z/N),z%N]);x&=~m;}
- return cert?{v,pts,out}:v;
-}
-
 const D=[...new Set(S.flatMap(s=>s.flatMap(x=>s.map(y=>mod(x-y)))))].filter(x=>x).sort((x,y)=>x-y);
 const shapes=new Map;
 for(let i=0;i<D.length;i++)for(let j=i+1;j<D.length;j++){
