@@ -1,0 +1,23 @@
+# Bounded prime-run problems reduce to a finite admissibility maximum
+
+Fix a positive integer cap G on full consecutive prime gaps. You may also impose any finite, translation-invariant test of the *read gap word*, e.g. a given number of exact heights on a Gilbreath row, the two- or four-phase pattern, or intersections of several such conditions. There is an exact finite search for the largest admissible word. Its answer is an unconditional upper bound on sufficiently late actual occurrences; Dickson gives that exact maximum infinitely often if finite and nonempty.
+
+This is stronger than using a long-gap covering only to bound the physical diameter. It identifies precisely what remains to be proved for sharpness of *any* capped gap run, including rules that are not preserved by deleting sites.
+
+## One covering to bound the search
+
+Take a squarefree wheel W with at least one run of G nonunits. Such a wheel can be made without any analytic input: choose G distinct primes and set a common point to be congruent to −i modulo the i-th prime for i=1,…,G. For quantitative size one can instead use [Ford–Green–Konyagin–Maynard–Tao's covering method](https://arxiv.org/abs/1412.5029). Among the wheel units, join a point to the next unit if their difference is ≤G. The wheel breaks periodically into finitely many components, each a finite ordered list of positive-residue offsets. Any increasing sequence of unit values with jumps ≤G must lie wholly inside one component, even if it skips intermediate units. Let B be the largest number of units in one such component.
+
+For an actual consecutive-prime run starting above all the wheel primes, the condition is necessary. For a hypothetically admissible offset set, choose a common start avoiding the wheel primes by CRT; it likewise lies in a component. Thus searching subsets of the base components, and checking only primes p≤B, is exact for admissibility. This already gives a finite complete search, not a sequence of conjecturally stabilizing wheels.
+
+## Separator recursion avoids enumerating the final primorial
+
+Normalize a component S by subtracting its first site. If S covers every residue modulo some additional prime p, then every admissible subsequence avoids at least one of those p residue classes. For each choice of a missing class, delete it from S and split again at all gaps >G. A candidate run belongs entirely to one child. Recurse only on those children, and memoize by normalized offsets. Stop once S itself is admissible (only p≤|S| need checking). At that point all its subsets are admissible, so for the pure cap problem the optimum on that branch is the entire S. If there is an extra word predicate, retain its exact order and test only the subsets of these admissible leaves. This handles actual consecutivity correctly at the lift step rather than incorrectly requiring the target to occupy every available wheel unit.
+
+All branches strictly delete sites. Pruning whenever the remaining size is no larger than an existing witness therefore proves optimality. The recursion only uses arithmetic in the base-wheel interval; later primes act by deleting a single class in a finite list. Early prime exceptions can be handled by a direct finite scan: actual starts at primes ≤max(B, largest base wheel prime) may fail to be units at one tested prime. Scan each such run through its first gap >G. Termination follows from the repeated base-wheel barrier once the exceptional small primes have passed.
+
+## What the converse uses
+
+Let a finite admissible target have offsets h_i in [0,D]. For each unmarked integer offset in the interior, choose a distinct new prime >D and prescribe a residue for the starting point so that this offset is composite. None of these primes can divide a marked value in the chosen class. CRT combines the composite prescriptions. The surviving marked affine forms remain an admissible family: at a prime dividing the CRT modulus all marked constant terms are nonzero, and otherwise the modulus is invertible and the pre-existing admissibility passes unchanged. Dickson for just this one family of forms would give infinitely many starts with every marked value prime and all intermediate unmarked values composite. This is an exact conditional converse, not a proof of Dickson or of Gilbreath. It cannot be invoked without the fixed cap to give a finite universal search.
+
+Compare the [actual-prime adaptive-palette upper tail](https://github.com/eliottcassidy2000/math/blob/ddd5ff4da0faf76a8f50e46316f3a285dc23c532/research/gilbreath-actual-prime-runs-adaptive-palette-tail-and-gap-transfer.md): that theorem has no cap but counts exceptional starts. The finite reduction addresses the complementary pointwise question at each fixed cap.
