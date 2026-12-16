@@ -28,3 +28,9 @@ Take (Q/n\to1/4), (k\equiv1\pmod6), and primes (p\equiv136\pmod{315}), so (p\equ
 t>21/43+1/1032=505/1032.
 ]
 The period-one cutoff in this prime class is (1/3+(8/9)(1/4)=5/9). The period-two cutoff is (5/11+3/(44)=23/44), because its wider lower budget sees the residue (3p\bmod5=3). Hence on any closed subinterval strictly between 505/1032 and 85/171, these primes have a **genuine period-three unit phase** and neither earlier periodic orbit can realize it. The prime number theorem in the fixed class guarantees positive density along the chosen sequences. This is local unit-center feasibility; no common CRT upper bound or actual prime run follows.
+
+### Finite grid replay
+
+At k=13 and n=67,108,864, the prime p=32,953,231 provides a direct exact check. On its p-clock the allowed interval has cardinality 7,937,707, so the shift span may be at most 7,937,706. Take integer reciprocal phase (u_p=\lfloor38p/63\rfloor). The shift span is 7,879,295 (including the finite 1/2 displacement represented by (p+1)/2). Among the two adjacent grid points of each fixed and alternating center, the best span is 10,066,329. Four other primes in the same progression and normalized interval give the same strict separation. This is a check on the stated grid comparisons, not a replacement for the asymptotic proof.
+
+The [complete sub-half grid test](https://github.com/eliottcassidy2000/math/blob/b9c7f843d7d87ef9941fa90d6e986ac65972ac95/research/gilbreath-power-four-complete-prime-grid-test-below-half.md) justifies exhaustion by these periodic charts at separated asymptotic margins. The finite example above only makes the claimed comparison among the indicated named neighboring chart points.
