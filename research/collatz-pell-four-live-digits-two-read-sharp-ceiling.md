@@ -8,7 +8,7 @@ Retain the critical 41 and central 523 coarse marks of the one-prime setup. The 
 
 The unit orders of the two readers must together contain all four target prime factors. Otherwise advance e by the least common multiple of both orders and the guarded exponent period: the two reads stay fixed but an omitted digit changes. The excluded primes 2,3,5 and the slope-denominator prime P can be handled on the fixed branch by increasing the corresponding primary precision of the return; none introduces a missing target factor. In particular at P use the order dividing P−1, and lift to P² before dividing the affine formula by P.
 
-At least one of two readers must contain two or more target factors, and the order bearing 3162011 must itself bear another factor unless the companion bears all three others. That last alternative needs prime at least 2·523·3137·37643−1=123,327,651,185, already above the claimed ceiling. Through the claimed ceiling there are no primes of the form even multiples of 3162011·3137 or 3162011·37643 plus or minus one. The only primes of the corresponding form for 3162011·523 are
+At least one of two readers must contain two or more target factors, and the order bearing 3162011 must itself bear another factor unless the companion bears all three others. That last alternative needs prime at least 2·523·3137·37643−1=123,518,051,185, already above the claimed ceiling. Through the claimed ceiling there are no primes of the form even multiples of 3162011·3137 or 3162011·37643 plus or minus one. The only primes of the corresponding form for 3162011·523 are
 ```
 3307463507, 16537317529, 56226879601, 66149270119.
 ```
