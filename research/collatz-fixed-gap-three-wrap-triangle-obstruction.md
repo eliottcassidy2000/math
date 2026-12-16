@@ -20,3 +20,13 @@ For the remaining coloring question, keep the *absolute* height ranges of the th
 Use the exact product bound with wrap strips rather than approximate endpoints. A scale acting as a third-strip endpoint must have lower order <4m_*/3. A scale acting as a second-strip endpoint is <2m_*; on a 3/2 edge its lower order is >3m_*/2−12 and hence cannot act in strip three. A scale acting in strip one on a shared edge has lower order >2m_*−12. Because every lower order lies in the same progression, the only possible simultaneous membership on the boundary 2m_* would require the order to lie in [2m_*−12,2m_*). Such an order need not be absent solely from the interval condition, but its residue is fixed: since m_*≡r mod 1536, 2m_*−m≡r mod1536 for any lower order m. For r=297 or 1227 the difference cannot lie between 0 and 12. Thus first-strip endpoints are strictly above 2m_* and second-strip endpoints strictly below it.
 
 Now any triangle-free conclusion above remains valid, but bipartiteness of the full union graph requires another step: an order in the intermediate range can be the larger endpoint of a 3/2 edge and the smaller endpoint of a 2 edge, giving a three-tier graph instead of an immediate two-coloring. For the geometric application the proven conclusion here is triangle-freeness, not bipartiteness.
+
+## Role constraints and the remaining Petersen question
+
+Potential role constraints follow directly from product bound p<4m_*:
+
+- Strip three can occur only at m<4m_*/3.
+- Strip two in a shared read with strip three must have m>3m_*/2−12, and in a shared read with strip one it must have m<2m_*.
+- Strip one in a shared read requires p≥2m_* (the other strip is two or three), thus m>2m_*−12.
+
+The strip-three and shared-strip-two ranges for the pair (3,2) are disjoint for large m_*. However, a strip-two endpoint of a strip-one/strip-two read could have m<4m_*/3 and hence also use strip three on a different read. So these displayed ranges do not actually prove single-role assignment. The genuinely proven consequence remains the triangle-free result. A useful further restriction is that for any fixed cycle the product of approximate ratios must be exactly one at large m_*, by telescoping the actual ratios and taking the finite set of possible products; if x,y,z count signed uses of 3/2,2,3, this gives y=x and z=−x.
