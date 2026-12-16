@@ -61,3 +61,112 @@ if(A.length!==11||spans.size!==104||r?.length!==8||new Set([...old,...extraP]).s
 for(let i=0;i<20;i++)for(let j=0;j<i;j++)if(dist([...old,...extraP],i,j)<5)throw Error('distance');
 
 ```
+
+## Exact repair-product ceiling
+
+Among eight-read completions, the least possible largest **new** product is exactly **209564616094290258641**, the product in the bank above. The integer relaxation reaches eight at 209564616094290258634, seven units lower, but the seven successive products 209564616094290258633 through 209564616094290258639 do not split into factors in the square. Removing just those seven numbers, and still allowing every other integer as a relaxation, forces nine reads at ceiling 209564616094290258640. In particular the factorability penalty is exactly seven product units. The restriction is on new products, not the full bank including pinned products.
+
+Append this replay to the first one. The certificate rows give a prime, a Lucas witness, and the already certified prime factors of one less. Trial division or a probabilistic primality test is not needed.
+
+```js
+const primeRows=`
+3 2 2
+5 2 2 2
+7 3 2 3
+11 2 2 5
+13 2 2 2 3
+17 3 2 2 2 2
+19 2 2 3 3
+23 5 2 11
+29 2 2 2 7
+31 3 2 3 5
+37 2 2 2 3 3
+41 6 2 2 2 5
+43 3 2 3 7
+47 5 2 23
+53 2 2 2 13
+59 2 2 29
+61 2 2 2 3 5
+67 2 2 3 11
+79 3 2 3 13
+89 3 2 2 2 11
+113 3 2 2 2 2 7
+131 2 2 5 13
+163 2 2 3 3 3 3
+173 2 2 2 43
+179 2 2 89
+233 3 2 2 2 29
+277 5 2 2 3 23
+313 10 2 2 2 3 13
+317 2 2 2 79
+397 5 2 2 3 3 11
+467 2 2 233
+1879 6 2 3 313
+2351 13 2 5 5 47
+2441 6 2 2 2 5 61
+2729 3 2 2 2 11 31
+2797 2 2 2 3 233
+7757 2 2 2 7 277
+9859 2 2 3 31 53
+9871 3 2 3 5 7 47
+13913 3 2 2 2 37 47
+25409 3 2 2 2 2 2 2 397
+27337 5 2 2 2 3 17 67
+34231 6 2 3 5 7 163
+110951 11 2 5 5 7 317
+199081 17 2 2 2 3 3 5 7 79
+202933 2 2 2 3 3 3 1879
+325667 2 2 11 113 131
+332161 13 2 2 2 2 2 2 2 3 5 173
+615341 2 2 2 5 11 2797
+809423 5 2 41 9871
+1029563 2 2 37 13913
+1067179 2 2 3 7 25409
+1281541 14 2 2 3 5 13 31 53
+3321611 2 2 5 332161
+7928369 3 2 2 2 2 7 29 2441
+15856739 2 2 7928369
+18377087 5 2 7 13 37 2729
+29881013 2 2 2 7 1067179
+38745871 3 2 3 5 131 9859
+74281271 7 2 5 7 31 34231
+2279335169 3 2 2 2 2 2 2 2 2 11 809423
+4482151951 3 2 3 5 5 29881013
+10221851041 14 2 2 2 2 2 3 5 19 41 27337
+3801193955899 2 2 3 615341 1029563
+4896011943013 2 2 2 3 179 2279335169
+7804972357103 5 2 17 31 467 15856739
+12246262263409 7 2 2 2 2 3 199081 1281541
+19051328735844568967 5 2 11 110951 7804972357103
+`;
+const gcd=(a,b)=>{while(b)[a,b]=[b,a%b];return a<0n?-a:a;};
+const pow=(a,k,n)=>{let z=1n;for(;k;k>>=1n,a=a*a%n)if(k&1n)z=z*a%n;return z;};
+const prime=new Set([2n]);
+for(const line of primeRows.trim().split("\n")){
+ const [p,w,...g]=line.split(" ").map(BigInt);
+ if(g.some(d=>!prime.has(d))||g.reduce((a,b)=>a*b,1n)!==p-1n||
+    pow(w,p-1n,p)!==1n||g.some(d=>gcd(pow(w,(p-1n)/d,p)-1n,p)!==1n))throw Error('prime proof');
+ prime.add(p);
+}
+const ban=new Set();
+for(const [s,parts] of [["209564616094290258633",["3","3","13","37","59","67","12246262263409"]],["209564616094290258634",["2","7","7","2351","202933","4482151951"]],["209564616094290258635",["5","325667","3321611","38745871"]],["209564616094290258636",["2","2","3","23","74281271","10221851041"]],["209564616094290258637",["11","19051328735844568967"]],["209564616094290258638",["2","31","89","7757","4896011943013"]],["209564616094290258639",["3","18377087","3801193955899"]]]){
+ const p=BigInt(s),f=parts.map(BigInt),ds=[1n];
+ if(f.some(d=>!prime.has(d))||f.reduce((a,b)=>a*b,1n)!==p)throw Error('factorization');
+ for(const d of f)ds.push(...ds.slice().map(a=>a*d).filter(a=>a<=U));
+ if(ds.some(d=>d*U>=p))throw Error('factorable');
+ ban.add(p);
+}
+function bounded(cap,excluded){
+ const stock=new Map();
+ for(const [b,L] of spans){const q=[];
+  for(const [x,y] of L){for(let p=x;p<y&&p<=cap&&q.length<2;p++)if(!old.includes(p)&&!excluded.has(p))q.push(p);
+   if(q.length>=2)break;}
+  stock.set(b,q);
+ }
+ return solve(stock)?.length??Infinity;
+}
+if(bounded(209564616094290258633n,new Set())<=8||
+   bounded(209564616094290258634n,new Set())!==8||
+   bounded(209564616094290258640n,ban)<=8||
+   extraP.reduce((m,p)=>p>m?p:m,0n)!==209564616094290258641n)throw Error('exact physical ceiling');
+```
