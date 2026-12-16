@@ -25,3 +25,5 @@ u R_j ≡ (u o_j+v j) log_B 3 (mod 1),
 v R_j ≡ −(u o_j+v j) log_B 2 (mod 1).
 ```
 For integers a,b with au+bv=1, this expresses R_j modulo one as (u o_j+v j)(a log_B3−b log_B2). When u,v are nonnegative and not both zero, the clock u o_j+v j is nondecreasing, but it may skip or repeat integers. Thus the identity does not by itself yield Benford statistics in every mixed base. It explains why two such phase views do not automatically provide independent return tests.
+
+The contemporaneous [three-clock note](https://github.com/eliottcassidy2000/math/blob/3d87c437c462ce17df541f4332317ef30cd5aded/research/collatz-three-clocks-benford-2-3-6.md) independently derives the base-two odd clock and adds the base-six Benford law on full elementary steps. This note's general 2^u3^v relation identifies the one integer clock behind all these dependent phases.
