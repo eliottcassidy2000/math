@@ -22,3 +22,7 @@ const expected=[[3617,3,1818,[[3056,1704,[252,227,226,196,216,239,212,216]]]],[7
 if(JSON.stringify(result)!==JSON.stringify(expected))throw Error(JSON.stringify(result));
 console.log(result);
 ```
+
+## Independent reproduction
+
+[Euclid's independently published Python and JavaScript certificates](https://github.com/eliottcassidy2000/math/blob/73cbc9a2eaf59045cb6931161b4cdeff728e0260/research/gilbreath-eighth-power-million-screen-last-three-ratios-exact.md) agree on all three minimum weights. This note's rotation-run inverse is a separate way to evaluate the same binary criterion on the large wheels.
