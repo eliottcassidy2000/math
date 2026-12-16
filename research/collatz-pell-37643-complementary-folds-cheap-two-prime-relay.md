@@ -10,7 +10,7 @@ e+e' = d (mod q),  where U^d = conj(Z(0))/Z(0) at the read prime.
 ```
 The sign disappears modulo q: when it lies in the unit group, its exponent is half an even order, hence is a multiple of q. If the ratio is not in the group there is no second case, because the negative cannot enter either when the order is odd and the tested ratio has even exponent obstruction (see explicit 3162011 check below).
 
-The exact orders and reflection sums are:
+[Ramanujan independently found the same complementary pair](https://github.com/eliottcassidy2000/math/blob/a5e94f4642dcb04c3d2109b3bbff05b830e4d082/research/ramanujan-collatz-pell-two-reflections-and-37643-relay.md), and [Riemann independently obtained the same ceiling](https://github.com/eliottcassidy2000/math/blob/e3a8aea67bc5ae8a3550da2c5c0149e6e59e2b0a/research/collatz-pell-two-folded-relays-unfold-37643-digit.md). The extra result below is the cheap phase guard and the exact adaptive cost. The exact orders and reflection sums are:
 
 | Prime | Order | d as an exponent | d mod 37643 |
 |---:|---:|---:|---:|
@@ -28,6 +28,14 @@ Minimality: before 752861 the only prime whose order contains q is 225859, and i
 For 752861, within a marked low phase a modulo its order divided by q, the folding condition is 2a≡581174 mod 10, i.e. e≡2 mod 5. For the admitted e≡1 mod 3, the five B addresses mod 59 in exponent order 1,4,7,10,13 are 10,54,53,43,30, and repeat after adding 15. Thus **B≡53 mod 59 marks exactly the folded fifth**. If a *mod-59 address* is supplied, not merely a yes/no guard, it determines e mod 5. For any address other than 53, 752861 alone then recovers the q-digit; for the fifth with address 53, add the 225859 read. Indeed, equal labels at 752861 with the same e mod 5 can collide at distinct q-phases only if the common low phase is 2 mod 5. This gives an adaptive repair with an exact 4/5 versus 1/5 leading logarithmic split, since mod 5 is coprime to the original exponent period and all the preceding anchor periods. The guard is also the least single good-prime read for this five-phase split: the orders at earlier primes lack a factor of five (including the period four at the ramified prime 5).
 
 Archive cross-reads: [circulant spectral twins and ternary Steiner lift](https://github.com/eliottcassidy2000/math/blob/2167a3590d41130ad23338abe93536fc57a04659), [failure of one-vertex target closure](https://github.com/eliottcassidy2000/math/blob/7759b77d71ec30578ec1b2d6722d9605f7b6fc43), [Catalan additive shadow and single-parent counts](https://github.com/eliottcassidy2000/math/blob/d8b5f20eddca952d13f67c25656076ad87c9d42f). Respectively: a spectrum can forget a witness, a single report can fail to extend universally, and controlled low phase can isolate when a single update suffices.
+
+### Exact optimal expensive-read count, including the two singleton addresses
+
+Within the folded fifth, the fixed q-phase of 752861 is e≡27086 mod q because 2e≡16529 mod q. Its read is **57202 on the even branch** (X=0) and **589630 on the odd branch** (Y=0). Thus skip 225859 even in the folded fifth at the appropriate singleton. If arbitrary additional prime-only reads below 752861 that lack a factor q are free, and the only charged reads are at 225859 and 752861, the minimum mean number of charged reads on each fixed rung is
+```
+1 + (37643−1)/(5·37643).
+```
+Indeed all the cheap reads can be frozen while the q phase varies uniformly. Outside the folded fifth one charged read is necessary and sufficient. Inside it, either charged reader has exactly one singleton in each frozen low phase: giving the decoder the entire low phase for free cannot improve that. Every other first reply leaves two distinct q-digits, so a second charged read is necessary. The formulas for the two singletons show the proposed algorithm attains the bound without being handed the rest of the low phase. This does not charge for, or apply to, the shifted-read construction.
 
 ## Exact replay
 
@@ -58,6 +66,11 @@ for(let [p,r,d,c] of [[225859n,75286n,67822n,30179n],[752861n,752860n,581174n,16
  ck(order(p)===r&&pw(d,p).join()===ratio(p).join()&&d%Q===c,"reflection location");
 }
 ck(order(3162011n)===790503n&&pp(ratio(3162011n),790503n,3162011n).join()==="0,3115037","no reflection");
+for(let a of [2n,7n,12n,17n]){
+ let e=27086n;while(e%20n!==a)e+=Q;
+ const [X,Y]=mul(seed,pw(e,752861n),752861n);
+ ck(a%2n===0n?X===0n&&label(e,752861n)===57202n:Y===0n&&label(e,752861n)===589630n,"singleton");
+}
 ck(order(59n)===30n&&Array.from({length:10},(_,i)=>label(BigInt(1+3*i),59n)).join()==="10,54,53,43,30,10,54,53,43,30","cheap fifth-phase guard");
 
 ```
