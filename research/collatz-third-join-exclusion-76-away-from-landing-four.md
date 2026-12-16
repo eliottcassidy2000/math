@@ -14,6 +14,25 @@ For the fixed genuine **(32,32)** pair, [all landings of the initial repeated 11
 
 All other later landings have zero height-and-ternary passes. At lengths ≤75 use the whole-ascent certificate linked above. Neither proof removes the original two joins.
 
+## Later blocks extended through 86
+
+The same scan at every length from 77 through 86 rejects all landings in blocks q≥2. It neither skips nor imposes a seam on any Pell seed. Together with the separate [first-block landing-5 result through 86](https://github.com/eliottcassidy2000/math/blob/c555a67a59a2ec3f92e32823201b5240490b5cb8/research/collatz-landing-five-excluded-through-86.md), this leaves only landing 4 to search above the [whole-ascent cutoff of 76](https://github.com/eliottcassidy2000/math/blob/86553921ae808b6d967b3a6fddb5e32202c92131/research/collatz-third-fresh-square-join-exclusion-76-whole-ascent.md), through length 86.
+
+| Reverse length | Height + ternary | Dyadic | Shared through 127 | Ordinary checks | Mod-3⁵ | After full linked checks |
+|---:|---:|---:|---:|---:|---:|---:|
+| 77 | 14,373 | 104 | 1 | 0 | 0 | 0 |
+| 78 | 108,124 | 1,363 | 14 | 1 | 0 | 0 |
+| 79 | 125,579 | 1,533 | 40 | 8 | 0 | 0 |
+| 80 | 143,241 | 1,645 | 23 | 2 | 0 | 0 |
+| 81 | 953,647 | 15,831 | 192 | 49 | 0 | 0 |
+| 82 | 1,129,171 | 18,481 | 369 | 37 | 0 | 0 |
+| 83 | 4,924,167 | 96,551 | 1,309 | 129 | 0 | 0 |
+| 84 | 8,056,966 | 167,692 | 3,583 | 199 | 1 | 0 |
+| 85 | 9,606,660 | 193,407 | 3,979 | 458 | 1 | 0 |
+| 86 | 52,704,031 | 1,291,206 | 26,309 | 5,762 | 16 | 0 |
+
+For these later blocks, rerun the later-block generator at each indicated L, then run the same three filters and append the phase engine from the [65-step certificate](https://github.com/eliottcassidy2000/math/blob/b5dfbe1e93754fa23791bde9b5051b7cd79b505b/research/collatz-third-square-join-exclusion-65-marked-prefix.md) through `exactVeto`. Only the rows marked in the last nonempty column need `exactVeto(t,10002)`; all 18 fail. The height comparison is unchanged through 86: terms below the leading slope are uniformly bounded by 2^2000 under the geometric landing cutoff, far below the known seed lower bound. Exact slope equality is handled directly.
+
 ## What transfers
 
 The [Gilbreath shared input](https://github.com/eliottcassidy2000/math/blob/77bd18b5a62c1e2f430ad6db2742d9a893c99d5c/research/gilbreath-shared-phase-single-patch-finite-wedge-999983.md) and the [named same-subset Hall cut](https://github.com/eliottcassidy2000/math/blob/2038f12b741089d1d99fb7093b17084d215623d8/research/erdos600-omitted-cross-all-capacities-compressed-hall.md) suggest an economical early gate. Keep one of the four marked integrality exponent classes and one of the four marked dyadic exponent classes. Only eight pairs agree in parity. For each ordinary prime, compute a mask of the pairs on which its square test could succeed. Intersect the masks across all primes before discarding the pair labels. This is a *necessary* test: it does not require agreement of all remaining digits, and surviving masks need not correspond to an actual seed. Here it cuts 3,353 dyadic candidates to 72; the older individual/ternary filters reject those 72. No new expensive Pell-prime search is needed for these landings.
