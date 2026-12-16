@@ -1,4 +1,4 @@
-# Shift 30: common-start frontier through primes 79 and 83
+# Shift 30: common-start frontier through prime 89
 
 Extend [the cap-73 common-start result](https://github.com/eliottcassidy2000/math/blob/05f98d480f2c28cdb34375a9aa940a5d95e85e08/research/gilbreath-shift-thirty-common-start-cap73-pareto.md), keeping all twelve endpoints protected. Let x count unresolved odd sites on the eleven-endpoint window; let y count them on the full window. Counts are physical CRT starts, not merely distinct survivor sets.
 
@@ -7,8 +7,9 @@ Extend [the cap-73 common-start result](https://github.com/eliottcassidy2000/mat
 | 73 | (45,54): 1; (46,53): 26; (47,51): 8 |
 | 79 | (42,53): 1; (43,50): 7; (44,48): 6 |
 | 83 | (39,50): 1; (40,48): 8; (41,46): 17; (42,45): 19 |
+| 89 | (37,45): 1; (38,44): 34; (39,43): 33; (40,42): 7 |
 
-The unique old-window champion changes when appending 79, including its already committed choice mod 5 (excluded half-offset 3 at 73, but 1 at 79). The champion at 83 *does* extend the one at 79. Optimizing the old window alone therefore can both strand a start and subsequently preserve it. The full-window-optimal start has two old-window sites of regret at cap 79, but three at cap 83. None of this says which starts have prime endpoints; the [short-stride twelve-endpoint hits](https://github.com/eliottcassidy2000/abstract-structures/blob/97694e1e601412cd68399ed263cb516c34098f7f/abstract-concepts/gilbreath-shift-thirty-first-prime-endpoint-tuples-and-interior-obstructions.md) are independent and had extra primes.
+The unique old-window champion changes when appending 79, including its already committed choice mod 5 (excluded half-offset 3 at 73, but 1 at 79). The champion at 83 *does* extend the one at 79. Optimizing the old window alone therefore can both strand a start and subsequently preserve it. Appending 89 reverses the old-window winner again, back to the half-offset residue 3 mod 5. The four cap-89 points all satisfy x+y=82: any positive linear reweighting with unequal coefficients selects an extreme and misses all 67 interior policies. By comparison the middle cap-73 point is strictly above the lower convex envelope and is missed even by allowing ties. The full-window-optimal start has two old-window sites of regret at cap 79, but three at cap 83. None of this says which starts have prime endpoints; the [short-stride twelve-endpoint hits](https://github.com/eliottcassidy2000/abstract-structures/blob/97694e1e601412cd68399ed263cb516c34098f7f/abstract-concepts/gilbreath-shift-thirty-first-prime-endpoint-tuples-and-interior-obstructions.md) are independent and had extra primes.
 
 ## Three independent optimistic bounds
 
@@ -72,10 +73,10 @@ function solve(Q,seeds){
  }
  go(0,root,x0,I.length);return front.sort((a,b)=>a.x-b.x);
 }
-const P=[3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83];
+const P=[3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89];
 let seeds=[[1,1,3,4,12,4,18,14,9,23,33,27,7,8,29,20,43,2,39,44],
  [1,3,3,9,5,9,13,2,6,21,11,31,41,22,49,14,29,53,36,53]];
-for(const cap of [73,79,83]){
+for(const cap of [73,79,83,89]){
  const a=solve(P.filter(p=>p<=cap),seeds);seeds=a.map(z=>z.a);
  console.log(cap,a.map(z=>[z.x,z.y,z.w]));
 }
