@@ -40,3 +40,13 @@ for(const p of P.filter(p=>p>89)){
 }
 if(!(v/(u*u*(77/78))>1.01075))throw Error("ratio diagnostic");
 ```
+
+## Equal mean: balancing can improve clearance while destroying factorization
+
+[Shannon's two-survivor balancing identity](https://github.com/eliottcassidy2000/math/blob/5e24a33bef15c1d7c6c8a8854a6d5376fbb430e4/research/gilbreath-collision-free-equal-mean-wheel-majorization.md) has a complementary consequence. Start from a two-site collision prefix with both alive with probability h=8/9. Compare abstract eligible-class pairs (4,9) and (5,6), not claims about actual prime choices. Both have u=2/3. Their v/u² values are 7/8 and 9/10. The first is below h, the second above. The respective count probability vectors (from 0 through 2) are
+```
+(13,40,28)/81           and           (23,64,48)/135.
+```
+The first is Poisson-binomial and the second is not. Yet balancing has increased clearance by exactly 4/405 at the identical survivor mean 32/27. Real-rootedness is not a proxy for clearance optimization.
+
+More generally, with a two-site prefix, fix a total log-hazard H=−log u and n subsequent rates 0≤x≤1/2. The largest possible v is ((2u^{1/n}-1)^n), reached by equal rates. The smallest is (max(0,2u-1)), reached by concentrating all the hazard in one step up to the limit x=1/2, then allocating any excess arbitrarily. For the maximum use the concavity of log(2e^(−t)−1) in the individual log-hazard t. For the minimum, pair transfers to the extremes of [0,log 2], or use Shannon's product calculation with t₁+t₂ fixed; once one step has rate 1/2, v is zero. The condition (0\le H\le n\log2) is assumed. Consequently the exact two-site discriminant test compares these two extrema with (mu_0^2 u^2/(4 p_2)). At fixed mean the tail that best preserves or restores real roots is precisely on the opposite side of the majorization comparison from the tail that best promotes clearance. This is a result for abstract rates; the distinct-odd-prime restriction in the earlier proof is what gives the strict permanent obstruction in the physical example.
