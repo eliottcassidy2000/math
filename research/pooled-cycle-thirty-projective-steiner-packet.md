@@ -44,3 +44,7 @@ const cols=Array.from({length:9},(_,i)=>C.map(x=>x>>i&1).join(''));
 if(new Set(cols).size!==9||cols.includes('0'.repeat(30)))throw Error('cut collision');
 
 ```
+
+## Sharp maximum cut support
+
+At the optimal width nine, the minimum possible largest cut size is exactly **12**. Every signature coordinate is even by cycle closure. If all nine cuts had support below 12, each would meet at most ten cycle edges, so total incidence would be at most 90. But in a distance-three family on nine bits there is at most one word of weight zero, at most one of weight one, at most four of weight two (their supports must be disjoint), and at most twelve of weight three (each such triple consumes three distinct unordered pairs, and no pair can be reused). Taking all these upper bounds simultaneously would already force the total weight of thirty words to be at least 0+1+2·4+3·12+4·12=93. The projective construction meets 12 in every coordinate. This is a sharp peak support, not a claim that the total incidence 108 is minimal.
