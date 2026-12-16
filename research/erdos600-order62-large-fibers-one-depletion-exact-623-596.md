@@ -25,6 +25,7 @@ The adjacent columns are upper bounds; the dominating nonadjacent columns are at
 ## Standalone replay
 
 ```js
+const text = (x) => console.log(x), store = () => {};
 const local=function local(a,b,c){
  const P=1<<b,Q=1<<a, pop=Array.from({length:1<<Math.max(a,b)},(_,i)=>i?0:0);for(let k=1;k<pop.length;k++)pop[k]=pop[k>>1]+(k&1);
  const col=[];function perm(a,mask){if(a.length===b){col.push(a);return;}for(let i=0;i<b;i++)if(!(mask>>i&1))perm([...a,i],mask|1<<i);}perm([],0);
