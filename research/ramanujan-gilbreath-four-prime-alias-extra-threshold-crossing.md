@@ -1,6 +1,6 @@
 # The four-prime alias has either two or three threshold reversals
 
-The [tight-bank crossing theorem](https://github.com/eliottcassidy2000/math/blob/379776c86db9e5f69587931f07e499c73de732e3/research/gilbreath-tight-moment-alias-exact-threshold-crossings.md) counts roots of a derivative. For the [literal eight-prime, two-moment alias](https://github.com/eliottcassidy2000/math/blob/1346c4031392741fd36523c1b06240abc63f8be2/research/gilbreath-clean-prime-two-moment-alias-clearance-reversal.md) one more derivative is present. That extra term costs **exactly one additional threshold reversal precisely when the three/four clearance gate favors bank A**. This holds for any common Poisson–binomial prefix with positive probability of three or more survivors. Ties are skipped in counting reversals.
+The [tight-bank crossing theorem](https://github.com/eliottcassidy2000/math/blob/379776c86db9e5f69587931f07e499c73de732e3/research/gilbreath-tight-moment-alias-exact-threshold-crossings.md) counts roots of a derivative. For the [literal eight-prime, two-moment alias](https://github.com/eliottcassidy2000/math/blob/1346c4031392741fd36523c1b06240abc63f8be2/research/gilbreath-clean-prime-two-moment-alias-clearance-reversal.md) one more derivative is present. That extra term costs **exactly one additional threshold reversal precisely when the first nonzero threshold favors bank A**. This holds for any common Poisson–binomial prefix with positive probability of three or more survivors. Ties are skipped in counting reversals.
 
 ## Proof and criterion
 
