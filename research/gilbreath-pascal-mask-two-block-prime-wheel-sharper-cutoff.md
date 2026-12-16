@@ -21,3 +21,38 @@ This proves the bound. The sharper mask-specific obstruction is N>p−L. It coun
 For example, the legal b ceiling with p=5 is 12 (so b=16 already forces p|C, rather than b=32); with p=11 it is 56 (b=64 rather than b=512). These are sufficient cutoffs, not claims that all maxima are attained. At p=3 it reproduces b=8 as the first obstructed dyadic width. If there are at least p−1 marked cells, the same argument as in the source then forces p|K: on the unit source letter, successive marks would otherwise take every residue. Thus, for the concrete letters 1 and 3, C is divisible by the product of all odd primes simultaneously below the new threshold, and a dense mask incurs the same primorial in K. Gap parity is separate from this odd-prime obstruction. Neither divisibility alone rules out genuine prime gaps of arbitrarily large height.
 
 The [residue-tree atlas](https://github.com/eliottcassidy2000/abstract-structures/blob/main/concepts/residue-tree-precision/README.md) separates knowing the period from knowing the physical reads; here the new cost is the contiguous border interval carried into every period.
+
+## Exact cutoff for small primes
+
+Normalize C=1 modulo p, since C is a unit and scaling the cumulative addresses permutes residues. For each mask test each mark increment K; a start exists exactly when the cumulative address set, including the initial zero, is not all of F_p. For letters 1 and 3, intersect the viable increment set with its pullback under K↦3K. For unspecified distinct letters, zero increment is allowed for both if the filler-only block is already legal; otherwise there must be at least two viable increments, since K is a unit in this case. Enumerate the dyadic widths through the cutoff proved above. The first excluded dyadic widths (and no later widths are legal) are:
+
+| p | arbitrary distinct letters | fixed letters 1 and 3 |
+| --: | --: | --: |
+|3|4|2|
+|5|16|16|
+|7|32|16|
+|11|64|32|
+|13|64|64|
+|17|128|128|
+|19|128|128|
+
+For p=3 and letters 1 and 3 the earlier b=8 statement was sufficient, not sharp: the letter 3 itself gives only filler increments modulo 3, so b≥2 is already impossible. At p=7 and 11 some choices of two distinct source residues survive one more dyadic width than the specific pair 1 and 3.
+
+```js
+function scan(p,b){
+ let count=0,nmax=null,n6=0;
+ for(let f=0;f<b;f++)for(let j=0;j+f<b;j++){
+  let good=0;
+  for(let K=0;K<p;K++){
+   let x=0,S=1;for(let i=0;i<b;i++){let z=i-j; x=(x+1+(z>=0&&(z&~f)===0?K:0))%p;S|=1<<x;if(S===(1<<p)-1)break;}
+   if(S!==(1<<p)-1)good|=1<<K;
+  }
+  if((good&(good-1))!==0||(good&1)){count++;nmax=[f,j,good];}
+  if(Array.from({length:p},(_,K)=>K).some(K=>(good>>K&1)&&(good>>(3*K%p)&1)))n6++;
+ }return [count,n6,nmax];
+}
+for(const [p,x,y] of [[3,4,2],[5,16,16],[7,32,16],[11,64,32],[13,64,64],[17,128,128],[19,128,128]]){
+ const cap=Math.max(4*(p-2),...Array.from({length:p-2},(_,i)=>i+1).filter(u=>(u&(u-1))===0).map(u=>2*u*(p-u)));
+ for(let b=2;b<=cap;b*=2){const [n,m]=scan(p,b);if(Boolean(n)!==(b<x)||Boolean(m)!==(b<y))throw Error("cutoff");}
+}
+```
