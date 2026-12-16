@@ -6,7 +6,7 @@ Use the same missing indices Z={a,a+x,a+z,a+x+z}, endpoint signs positive and in
 ```
 B_5 = (8 A_6 + 5 A_4 − 2xz)/12.
 ```
-In detail the centered generating functions use exp(2c(i)t); the coefficient of t^6 on the surviving side is (2/15)B_5−B_3/18+B_1/120. The already-required lower equations are B_3=A_4/2+xz/2 and B_1=16xz, which yield the formula. Thus degree eight fixes the fourth power sum V=Σj^4 of the reversed full-pair indices, after the earlier equations fix r and S=Σj,Q=Σj²,U=Σj³. For the full pair at j use the fifth-moment difference
+In detail the centered generating functions use exp(2c(i)t); the coefficient of t^6 on the surviving side is (2/15)B_5−B_3/18+B_1/120. The already-required lower equations are B_3=A_4+2xz and B_1=16xz, which yield the formula. Thus degree eight fixes the fourth power sum V=Σj^4 of the reversed full-pair indices, after the earlier equations fix r and S=Σj,Q=Σj²,U=Σj³. For the full pair at j use the fifth-moment difference
 ```
 Delta_5(j)=(4j+q+2)^5−(4j+q)^5, q=−2a−x−z.
 ```
