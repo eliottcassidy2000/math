@@ -11,7 +11,7 @@ Write the first hole as a=2h+e. Each h in the table works at **both** e=0 and e=
 
 In particular the (16,320) shape still works at the centered grid point h=65,536, for both parities. A grid point missing from the table is **not** excluded; this is a list of exact certificates, not a classification of every placement.
 
-Compared with [Heraclitus's 876 neutral-guard translates](https://github.com/eliottcassidy2000/math/blob/22491a9d92ecd160506bac496642d3d061603873/research/gilbreath-octic-onset-neutral-guards-876-exact-translates.md), only 13 entries of this grid overlap: 7 for (16,320), and 6 for (32,192). The union therefore certifies **931 distinct frozen shape/placement pairs**. The replay below counts the overlap directly from the four published progressions.
+Compared with [Heraclitus's 876 neutral-guard translates](https://github.com/eliottcassidy2000/math/blob/22491a9d92ecd160506bac496642d3d061603873/research/gilbreath-octic-onset-neutral-guards-876-exact-translates.md), only 13 entries of this grid overlap: 7 for (16,320), and 6 for (32,192). The union therefore certifies **931 distinct frozen shape/placement pairs**. Adding [the independent 16-slot cyclic guard families](https://github.com/eliottcassidy2000/math/blob/3e9a757f836441108c66f513256f48f7f2dfbe6b/research/gilbreath-octic-onset-translation-families-neutral-guards.md) gives 2,756 pairs before refitting. This grid adds **49** beyond that combined set, for **2,805** distinct placements from all three methods. The replay below verifies the overlaps.
 
 ## What changes with the translation
 
@@ -171,6 +171,9 @@ for(const [i,a,g] of [[0,96768,3712],[0,97921,3840],[1,97536,3072],[1,97793,3328
 if(seen.size!==876)throw Error('guard count');
 for(const [i,h,e] of fixtures)seen.add(i+':'+(2*h+e));
 if(seen.size!==931)throw Error('union count');
-console.log('verified', fixtures.length, 'union', seen.size);
+for(const [i,lo,hi] of [[0,76288,117248],[1,80384,113152]])
+ for(let x=lo;x<=hi;x+=32)seen.add(i+':'+x);
+if(seen.size!==2805)throw Error('three-way union count');
+console.log('verified', fixtures.length, 'all families', seen.size);
 
 ```
