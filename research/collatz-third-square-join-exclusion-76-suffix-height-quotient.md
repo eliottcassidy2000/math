@@ -1,6 +1,6 @@
-# Third fixed-pair square join excluded through 76: suffix height on the same residue
+# Third fixed-pair square join excluded through 77: suffix height on the same residue
 
-A third fresh raw-square join from a smaller positive source is excluded through **76 inverses on the entire initial repeated 110 ascent** of the genuine fixed (32,32) pair, for every rung $k\ge7$. The original pair still survives. The [75 certificate](https://github.com/eliottcassidy2000/math/blob/620c27929ee902fe355287ad7da7a5915aabfd71/research/collatz-third-square-join-early-landings-shared-56-state-bank.md) covers lower lengths. The [independent length-76 later-landing scan](https://github.com/eliottcassidy2000/math/blob/2e9cad8c0ac5059a2fbfddba97b88f714284c7a3/research/collatz-third-join-exclusion-76-away-from-landing-four.md) covers every landing except 4. This note exhausts that one remaining landing. No table seam is required. This is not a result about other pairs or Collatz descent.
+A third fresh raw-square join from a smaller positive source is excluded through **77 inverses on the entire initial repeated 110 ascent** of the genuine fixed (32,32) pair, for every rung $k\ge7$. The original pair still survives. The [75 certificate](https://github.com/eliottcassidy2000/math/blob/620c27929ee902fe355287ad7da7a5915aabfd71/research/collatz-third-square-join-early-landings-shared-56-state-bank.md) covers lower lengths. The [later-block scan through 86](https://github.com/eliottcassidy2000/math/blob/785cae276a445de7bd798f9751038a98e9ed9a19/research/collatz-third-join-exclusion-76-away-from-landing-four.md) and [landing-5 scan through 86](https://github.com/eliottcassidy2000/math/blob/c555a67a59a2ec3f92e32823201b5240490b5cb8/research/collatz-landing-five-excluded-through-86.md) cover every landing except 4. This note exhausts that one remaining landing at lengths 76 and 77. No table seam is required. This is not a result about other pairs or Collatz descent.
 
 ## Two implementation changes with exact scope
 
@@ -12,8 +12,9 @@ For the 56-state prime veto, construct each Pell square table on the [quotient c
 |---:|---:|---:|---:|---:|---:|
 | 75 (regression) | 348436714 | 348416132 | 5155 | 14 | 0 |
 | 76 | 477080627 | 477055379 | 10578 | 37 | 0 |
+| 77 | 647540789 | 647510111 | 10210 | 16 | 0 |
 
-The 75 dyadic, mask and full-phase totals match the previous engine exactly. The new 76 visits all finish with primes at most 6803. The new height count is of rows **reached after** the suffix prefilter, not the older unfiltered height/ternary total. For the bit-width checks, the largest slope product is bounded by $16\cdot3^{75}$ at length 76, the conditional constants used for the two exact named landings obey the earlier huge-seed bound, and the implementation aborts before using an out-of-range dyadic shift.
+The 75 dyadic, mask and full-phase totals match the previous engine exactly. The 76 visits all finish with primes at most 6803; the 77 visits use at most 5119. The new height count is of rows **reached after** the suffix prefilter, not the older unfiltered height/ternary total. For the bit-width checks, the largest slope product is bounded by $16\cdot3^{76}$ at length 77, the conditional constants used for the two exact named landings obey the earlier huge-seed bound, and the implementation aborts before using an out-of-range dyadic shift.
 
 ## Replay
 
@@ -23,6 +24,8 @@ Compile the C++ block as `scan.cpp` with `g++ -O3 -std=c++17 scan.cpp -o scan`. 
 node veto.cjs tapes-75.tsv
 ./scan 76 76 > tapes-76.tsv
 node veto.cjs tapes-76.tsv
+./scan 77 77 > tapes-77.tsv
+node veto.cjs tapes-77.tsv
 ```
 
 ```cpp
