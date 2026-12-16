@@ -1,4 +1,4 @@
-# Two square-marked Collatz joins cannot share a seed through length 28
+# Two square-marked Collatz joins cannot share a seed through length 30
 
 [Shannon's raw-square horizons](https://github.com/eliottcassidy2000/math/blob/1aaf629926b15b7d2c948dae3a62624c511e3a68/research/collatz-first-two-landings-fresh-rival-raw-square-exact-horizons.md) give real square-sum rivals at the first and second landings, separately. The witnesses cannot be glued by assuming the same seed. In fact there is **no simultaneous pair of fresh smaller rivals through length 28 at both landings**, in either unit lane, for any k≥7 and admissible m. The obstruction uses only six or nine ternary digits of the same B=8^k m, after the individually necessary square tests.
 
@@ -11,6 +11,8 @@ B = 1 mod 3     9    9    9    9    8    0
 B = 2 mod 3   474  474  474  464  399  274   20    1    0
 `
 So the smallest separating depth *in this cylinder filter and horizon* is 6 or 9. The first landing has 113 square-eligible tapes in lane 1 and 4,702 in lane 2. The numbers in the table count second tapes, not distinct cylinders. The depth-8 survivor in lane 2 is eliminated by the next digit without selecting a new dyadic address.
+
+**Extension to length 30, including the nonunit lane.** A longer scan with an indexed prefix join rules out both fresh square chords at lengths at most 30 on a shared seed, for all three lanes B mod 3. There are (42,634,180), (375,17), (11,497,1,064) eligible tape counts at the respective landings in lanes 0,1,2. No pair survives the full ternary cylinders. The unit-lane length-28 incompatibility was also obtained independently in [Euler's concurrent note](https://github.com/eliottcassidy2000/math/blob/0dff6d39e5fbdcdd960ff18b121ce18f1d24de03/research/collatz-early-square-chords-incompatible-through-28.md). The sharper separating depths above refer to horizon 28.
 
 The negative result is specifically about both fresh square chords, not ordinary joins, first descent, or unbounded tape lengths. It demonstrates the need to keep the common seed in an integral comparison: each projection has infinitely many witnesses, yet the fibers over the shared seed are disjoint in this finite horizon.
 
@@ -63,4 +65,27 @@ for(let lane of [1n,2n]){
  if(String(a.map(row=>row[3]))!==String(want[Number(lane)-1]))throw Error(JSON.stringify(a));
 }
 
+```
+
+### Optional longer replay
+
+Keep the source definitions of scan and guard from above, and replace the length-28 invocation and checks by this block. It indexes the cheapest literal root and the cheapest descendant at every retained ancestor, rather than taking a product of the tape lists.
+
+```js
+const X=scan(7,3n,2n,30).filter(w=>w.r>1n&&!guard(w,1)),Y=scan(10,9n,4n,30).filter(w=>w.r>1n&&!guard(w,2)); 
+function pick(X,Y){
+ const pows=[1n];while(pows.at(-1)<=3n**30n)pows.push(pows.at(-1)*3n);
+ let depth=Object.fromEntries(pows.map((x,i)=>[String(x),i])); const G=new Map, R=new Map;
+ function put(map,key,v){const old=map.get(key);if(!old||v.l<old.l)map.set(key,v);}
+ for(const a of X){
+  const v=depth[String(a.r)];
+  put(G,v+":"+a.R,a);for(let k=0;k<=v;k++)put(R,k+":"+(a.R%pows[k]),a);
+ }
+ let best=null,hist={};for(const b of Y){const v=depth[String(b.r)];let a=R.get(v+":"+b.R);
+  for(let k=0;k<v;k++){let p=G.get(k+":"+(b.R%pows[k]));if(p&&(!a||p.l<a.l))a=p;}
+  if(a){let row=hist[b.l]??=Infinity;hist[b.l]=Math.min(row,a.l); let cand=[a.l+b.l,Math.max(a.l,b.l),a,b];if(!best||cand[0]<best[0])best=cand;}}
+ return {n:[X.length,Y.length],hist,best:best&&best.slice(2).map(a=>[a.l,a.w,String(a.R),String(a.r)])};
+}
+const want=[[42634,180],[375,17],[11497,1064]];
+for(let i of [0n,1n,2n]){const a=pick(X.filter(w=>w.R%3n===i),Y.filter(w=>w.R%3n===i));if(a.best!==null||String(a.n)!==String(want[Number(i)]))throw Error(JSON.stringify(a));}
 ```
