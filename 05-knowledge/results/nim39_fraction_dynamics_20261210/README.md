@@ -2,6 +2,18 @@
 
 The [research synthesis](SYNTHESIS.md) follows the maps from prime cycles and the five simplex ranks through Petersen, the rank-39 board, Snaky and the prime deadline.
 
+## Rule 30 through Nim
+
+The [dyadic difference table](RULE30-NIM-TABLE.md) recasts all three prize questions using $c(t)\oplus c(t+2^i)$. It gives an exact threshold for universally testing balance with sparse mask sets. [Two identities in Lean](Rule30NimCurrent.lean) locate the contribution from adjacent black cells.
+
+The [four-read test](RULE30-NIM-HESSIAN.md) would give nonperiodicity and balance together if its signed bias vanishes at growing digit widths. The first $2^{23}$ center bits give a bias of $0.00000911849$ on interleaved digits. The infinite cancellation remains open.
+
+| Question | Further results |
+|---|---|
+| Which clocks can the center follow? | [An eight-site observer](RULE30-NIM-RESETS.md) excludes exponentially many period words. [A reversible clock](RULE30-NIM-AREA.md) forces large cumulative disagreement east of any proposed periodic tail. |
+| What limits the color runs? | [Odd gaps and six parity tests](RULE30-NIM-SIX.md) constrain the distances between period doublings at the left edge. |
+| Which XORs retain enough information? | [Five queries](RULE30-NIM-QUERIES.md) recover an arbitrary bit from a specified family of Nim planes. The query lower bound applies to unknown tables. |
+
 ## Eight tests of one exceptional winner
 
 For source eight, the [prime packet tests](GILBREATH-EIGHT-FIVES.md) force five or more real payments through endpoint $10^{16}$. Just four height profiles survive. The [length and rank bounds](GILBREATH-EIGHT-WINDOWS.md) separate a compulsory payment from a compulsory free turn, and imply an 8,192-payment floor at all sufficiently large depths if the total time at odd heights through the last wall one is at most 67,108,864 rows.

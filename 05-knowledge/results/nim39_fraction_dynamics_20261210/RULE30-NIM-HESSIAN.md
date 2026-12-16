@@ -75,6 +75,8 @@ $$
 $$
 Indeed the four rows are at $v,v+h,v+l,v+h+l$. Add them using the current identity, then use $1+Q^{2^i}=z^h+z^{-h}$. There are just four off-center row reads, two off-center current reads and a difference of two scalar currents. For the linear rule with $N_t=0$ and the same seed, the four spatial terms cancel by reflection. The resulting all-ones matrix fails the test. Treating the nonlinear collisions as arbitrary independent noise would erase exactly the dependence to be proved.
 
+The coefficient identity (5) is verified as `Rule30Nim.plane` in [Lean](Rule30NimCurrent.lean). See [the dyadic table](RULE30-NIM-TABLE.md) for the build and axiom reports.
+
 Thus one physical target is to show that for a typical $k$-bit age the matrix from (5) has **no singular value comparable to $\sqrt{ab}$**. More precisely this means $\|H_t\|_{\rm op}/\sqrt{ab}\to0$ in probability. It is equivalent to $\eta_k\to0$ since the normalized fourth moment lies between the fourth and second powers of this ratio and the ratio lies in $[0,1]$. This is stronger than just counting the number of nonzero entries in the binary derivative matrix. It suffices to find two growing sets of scales where the cancellation holds.
 
 ## Relevance to the time question
