@@ -101,3 +101,7 @@ check(list.every((t,i)=>t.every((r,s)=>r>=-5&&r<=0&&r===list[i%30][s])),'exact c
 console.log('exact rational slope and 990 power residues checked');
 
 ```
+
+## Parallel results
+
+The [independent minimal ceiling formula](https://github.com/eliottcassidy2000/math/blob/a4005e8330a3dee0d5b66ffa8643cfe12e1d2cbc/research/collatz-widened-center-price-exact-period-thirty.md) gets the same residues with a twenty-endpoint sweep; [further cancellation](https://github.com/eliottcassidy2000/math/blob/43b9c94a7bc2a618fe456def7a0302dfac0249f3/research/weil-collatz-widened-center-cut-period-12012.md) gives width period 12,012. [Later integer certificates](https://github.com/eliottcassidy2000/math/blob/3d645c531022052e41affeea50977c6351d403c7/research/collatz-widened-center-cut-sharp-slope-and-new-integer-optima.md) attain the cut at widths 256 and 1024, among others. The sweep above is independent lower-certificate verification rather than the upper construction.
