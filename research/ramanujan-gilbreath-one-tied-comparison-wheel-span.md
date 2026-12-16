@@ -1,6 +1,6 @@
 # Width eight: the sharp span with exactly one tied comparison
 
-The [real consecutive-prime witness](https://github.com/eliottcassidy2000/math/blob/b92016c9200f798ceced0f7c8e2beb813d253ecb/research/fermat-gilbreath-three-sign-cubic-weak-prime-realizations.md) has one tie **among the three minority sites**, but there are twelve ties in all. Those two meanings of “one tie” have different answers. All coordinates below use increasing-gap orientation and zero-based columns; height one compares source gaps.
+The [real consecutive-prime witness](https://github.com/eliottcassidy2000/math/blob/b92016c9200f798ceced0f7c8e2beb813d253ecb/research/fermat-gilbreath-three-sign-cubic-weak-prime-realizations.md) has one tie **among the three minority sites**, but there are thirteen ties in all. Those two meanings of “one tie” have different answers. All coordinates below use increasing-gap orientation and zero-based columns; height one compares source gaps.
 
 | Requirement | Minimum endpoint-admissible span | Tied site | Minimizing gaps |
 |---|---:|---|---|
@@ -8,7 +8,7 @@ The [real consecutive-prime witness](https://github.com/eliottcassidy2000/math/b
 | Exactly one of the 28 comparisons tied; minority | **462** | (4,0), minority | (2,4,8,16,30,56,120,226) |
 | Sole tie required at a sixth-row minority site | **612** | (6,0), minority | (6,8,12,24,46,86,160,270) |
 
-All displayed optima are unique up to reversal. The first still has three genuine minority reversals; the other two have two. The [known consecutive weak window](https://github.com/eliottcassidy2000/math/blob/b92016c9200f798ceced0f7c8e2beb813d253ecb/research/fermat-gilbreath-three-sign-cubic-weak-prime-realizations.md) of span **96** is already optimal if only one *minority label* must tie and all majority ties remain permitted. Its increasing orientation is (2,4,6,8,10,12,20,34), with eleven extra ties. The finite certificate for that last minimum uses the same enumeration below while allowing majority zeros (the half-span bound is then 48). The [span-220 one-reversal tape](https://github.com/eliottcassidy2000/math/blob/5debe1e6fa443c60de5ff1afe401f941fe3f7da2/research/gilbreath-weak-cubic-exactly-one-reversal-wheel.md) answers a different predicate: it ties two minority labels.
+All displayed optima are unique up to reversal. The first still has three genuine minority reversals; the other two have two. The [known consecutive weak window](https://github.com/eliottcassidy2000/math/blob/b92016c9200f798ceced0f7c8e2beb813d253ecb/research/fermat-gilbreath-three-sign-cubic-weak-prime-realizations.md) of span **96** is already optimal if only one *minority label* must tie and all majority ties remain permitted. Its increasing orientation is (2,4,6,8,10,12,20,34), with twelve extra ties. The finite certificate for that last minimum uses the same enumeration below while allowing majority zeros (the half-span bound is then 48). The [span-220 one-reversal tape](https://github.com/eliottcassidy2000/math/blob/5debe1e6fa443c60de5ff1afe401f941fe3f7da2/research/gilbreath-weak-cubic-exactly-one-reversal-wheel.md) answers a different predicate: it ties two minority labels.
 
 ## Exact exhaustive bound
 
@@ -20,7 +20,7 @@ The only possible fourth-row orientation assignments are (+,−,−,+) and (−,
 
 When the only tied comparison is a fourth-row minority one, its index must be 0 in this orientation: all other fifth-row comparisons are strictly positive, so the fourth-row magnitudes strictly increase and only the first can vanish. If the sole tie is instead at the sixth row, the same argument at the seventh row forces column 0. These are the only possible single minority ties, so the two minority rows in the table cover all possibilities. For the permissive minimum, the replay drops the exactly-one-total constraint but keeps exactly two genuine minority reversals.
 
-Offsets of a viable tape must omit a residue modulo each of 3,5,7 (evenness handles 2 and nine points cannot cover a larger prime). This test requires all large endpoints to be prime; it does not test whether the unmarked interior positions are composite. The two shortest literal templates in the table are not claimed to be realized on consecutive primes. The sixth-row template already has prime endpoints at start 1277, but it contains extra primes, including 1279.
+Offsets of a viable tape must omit a residue modulo each of 3,5,7 (evenness handles 2 and nine points cannot cover a larger prime). This test requires all large endpoints to be prime; it does not test whether the unmarked interior positions are composite. The two shortest literal templates are not claimed to be realized on consecutive primes. [An independent 462-template sieve](https://github.com/eliottcassidy2000/math/blob/3e36b4c8272a1e2e97eef86e54ba1a04010835d3/research/fermat-gilbreath-one-minority-tie-sharp-span-96-versus-462.md) found no consecutive occurrence through 10^8. The sixth-row template already has prime endpoints at start 1277, but it contains extra primes, including 1279.
 
 ```js
 function census(cap){
