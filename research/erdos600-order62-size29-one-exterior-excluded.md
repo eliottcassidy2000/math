@@ -38,12 +38,12 @@ for(let a=1;a<=16;a++){
   if(!F.every(fn=>fn(w)>lim&&fn([b,a,c,x,V,U,E,J])>lim))continue;count[1]++;
   if(LPleanPlain(w)[0]<=lim)continue;count[2]++;
   if(LPlean(w)[0]<=lim)continue;count[3]++;
-  if(LP(w)[0]<=lim)continue;count[4]++;
+  if(LP(w)[0]<=lim)continue;count[4]++;nfinal++;
   const T=dual(w,lim,true),dm=deriveMin(w,T);
   if(!dm)continue;
   const [mins]=dm,z=LP(w,minType(w,T,mins),-1,-1,mins)[0];
   if(z>lim)throw Error('surviving reference');
-  hi=Math.max(hi,z);nfinal++;
+  hi=Math.max(hi,z);
  }
  if(String(count)!==String(want[a-9]))throw Error('reference ledger '+a);
 }
