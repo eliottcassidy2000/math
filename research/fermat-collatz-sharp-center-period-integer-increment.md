@@ -76,3 +76,62 @@ if(r!==1n)throw Error("width clock");
 The result resolves the limiting continuous-feasibility question and gives an integral, physically realizable extension on two classes of genuine powers. An inventory on another width is a separate question, as is crediting calibration cells to already occupied centers.
 
 The exact slope of the *true integer optimum* on **all** genuine widths is therefore 650831/2002, with a bounded error. For each of the finitely many width residues modulo P choose a feasible base of width on that residue; one may simply use the stock-dilation of the width-one read vector, since widening multiplies each mask stock. Those base inventories need not be sharp. Adding the period block gives the required upper bound with constant error, and the cut gives the lower bound. This supplies the exact common slope in the [eventual integer-period argument](https://github.com/eliottcassidy2000/math/blob/ebafc4d6d08b0d25d887a067c00698a7ab7e7e49/research/ramanujan_collatz_true_widened_center_optimum_eventual_period.md). It does not identify the ultimate minimal period of the true correction.
+
+## Independent width-256 bank, and eleven exact exponent classes
+
+The cut is attainable at D=256: 83,224 new centers on plus, 83,222 on minus, after the 18,432 forced centers. The independent verifier below buys every above-four center and uses every priced product on both rails. On plus the two units between the cut price required and the price purchased therefore do not come from throwing away a priced product. It does not pin the width-one mask vector.
+
+[Scholze's new integer inventories](https://github.com/eliottcassidy2000/math/blob/3d645c531022052e41affeea50977c6351d403c7/research/collatz-widened-center-cut-sharp-slope-and-new-integer-optima.md) establish sharp base widths through 4^12. Applying the exact period increment here to those base inventories proves cut attainment at **every exponent congruent to one of 2,3,…,12 modulo 990**, on both rails.
+
+```js
+const inventory=function boundary(s,D){
+D=BigInt(D);
+const Z=[[1,1,0],[21,11,102],[26,11,153],[27,22,51],[126,121,51],[156,121,357],[216,121,969],[336,121,2193],[16,11,51],[36,11,255]];
+const price=new Map([[3,4],[5,4],[9,2],[36,2],[48,4],[72,4],[208,4],[260,2],[386,4],[768,2]]);
+const M=s>0?373421865n:1536n*242n*2000n-373421865n-12n;
+const gcd=(a,b)=>b?gcd(b,a%b):a,K=242n*Z.reduce((t,[a])=>t*BigInt(a)/gcd(t,BigInt(a)),1n);
+const G=new Map();
+for(let i=0;i<10;i++)for(let j=1;j<=30;j++){const n=j*Z[i][0]*242/Z[i][1];if(n===31*242)throw Error("cap seam");if(n<31*242)G.set(n,(G.get(n)??0)|(1<<i));}
+const Q=[...new Set([...G.keys()].flatMap(n=>Array.from({length:n},(_,i)=>i+1).filter(q=>!(n%q))))];
+const A=Z.map(([a,b,d])=>{if(s<0)d=12*(a-b)-d;const u=K/BigInt(242*a);return [[(M*BigInt(a)+BigInt(d-s*b))*u,BigInt(s*b)*u],[(M*BigInt(a)+BigInt(d+(12-s)*b))*u,BigInt(s*b)*u]];});
+const I=A.map(row=>row.map(([a,b])=>a*D+b));const points=[...new Set(I.flat())].sort((a,b)=>a<b?-1:a>b?1:0);
+let S=0n,B=0n;const types=new Map(),base=new Map();
+const ce=(a,b)=>(a+b-1n)/b;
+for(const q of Q){
+const J=[...G].filter(([n])=>n%q===0),pre=[0];for(let i=0;i<q;i++)pre.push(pre.at(-1)+Number(gcd(i,q)===1));
+const z=BigInt(q),rank=x=>(x/z)*BigInt(pre[q])+BigInt(pre[Number(x%z)]);
+for(let j=0;j+1<points.length;j++){
+ const l=points[j],u=points[j+1], mask=I.reduce((v,[x,y],i)=>x<=l&&l<y?v|(1<<i):v,0);
+ const count=rank(ce(u*z,K))-rank(ce(l*z,K));if(!count)continue;
+ const p=J.reduce((t,[,m])=>t+(price.get(m&mask)??0),0);
+ 
+const T=J.map(([n,m])=>m&mask).filter(Boolean).sort((a,b)=>a-b);
+if(!T.length)continue;
+if(J.some(([n,m])=>n===4752&&(m&mask)===584)){S+=BigInt(p)*count;for(const m of T)base.set(m,(base.get(m)??0n)+count);}
+else {B+=BigInt(Math.max(0,p-4))*count;if(p>=4){const k=T.join();types.set(k,(types.get(k)??0n)+count);}}
+
+}}
+const maxCross=A.flat().reduce((x,[a,b],i,arr)=>arr.reduce((y,[c,d])=>{if(a===c||!(a>c&&d>b))return y;const r=(d-b)/(a-c)+1n;return r>y?r:y;},x),1n);
+return {base:[...base].map(([m,k])=>[m,Number(k)]),types:[...types].map(([t,k])=>[t.split(',').map(Number),Number(k)]),S:String(S),B:String(B),bound:String(ce(1872n*D-S-B,4n)),period:String(K),stable:String(maxCross)};
+};
+const W=[["minus",[8662,6144,12288,0,15914,3626,8662,6144,0,0,0,24576,18432,0,6144,0,6144,6144,6144,18432,0,3626,0,8662,18432,0,6144,6144,18432,18432],[[0,0],[4,93],[6,0],[9,0],[10,0],[11,0],[13,0],[14,0],[15,0],[16,0],[17,0],[18,0],[19,0],[20,0],[21,0],[22,0],[23,5575],[28,0],[29,0],[32,0],[34,0],[35,0],[36,0],[37,0],[38,0],[39,0],[40,11568],[41,0],[42,0],[43,0],[44,0],[45,0],[46,0],[48,0],[49,0],[50,0],[52,0],[53,0],[54,0],[55,0],[56,0],[57,0],[58,0],[59,0],[60,0],[61,0],[65,0],[66,0],[68,0],[69,0],[70,0],[71,0],[72,0],[74,0],[75,0],[76,0],[77,0],[78,0],[79,0],[80,0],[82,0],[83,0],[84,0],[85,0],[86,0],[87,0],[88,0],[90,0],[92,0],[93,0],[94,0],[95,0],[96,0],[97,0],[101,0],[102,0],[103,0],[104,0],[105,0],[107,0],[108,0],[109,0],[111,0],[114,0],[115,0],[117,0],[118,0],[120,3539],[121,0],[122,0],[123,0],[125,0],[126,0],[127,1241],[128,0],[129,2838],[130,0],[131,0],[134,0],[136,395],[138,0],[140,1604],[143,0],[144,0],[146,0],[151,11678],[153,1],[154,0],[155,0],[156,0],[157,0],[158,651]]],["plus",[8661,6144,12288,0,15915,3626,8662,6144,0,0,0,24576,18432,0,6144,1,6144,6143,6145,18431,0,3626,0,8661,18433,1,6144,6143,18432,18432],[[0,0],[4,94],[5,0],[9,0],[10,0],[11,0],[13,0],[14,0],[15,0],[16,0],[17,0],[18,0],[19,0],[20,0],[21,0],[22,0],[23,5576],[28,0],[29,0],[32,0],[34,0],[35,0],[36,0],[37,0],[38,0],[39,0],[40,11568],[41,0],[42,0],[43,0],[44,0],[45,0],[46,0],[48,0],[49,0],[50,0],[52,0],[53,0],[54,0],[55,0],[56,0],[57,0],[58,0],[59,0],[60,0],[61,0],[63,0],[65,0],[66,0],[68,0],[69,0],[70,0],[71,0],[72,0],[74,0],[75,0],[76,0],[77,0],[78,0],[79,0],[80,0],[82,0],[83,0],[84,0],[85,0],[86,0],[87,0],[88,0],[90,0],[92,0],[93,0],[94,0],[95,0],[96,0],[97,0],[101,0],[102,0],[103,0],[104,0],[105,0],[107,0],[108,0],[109,0],[111,0],[114,0],[115,0],[117,0],[118,0],[120,3540],[121,0],[122,0],[123,0],[125,0],[126,0],[127,1241],[128,0],[129,2838],[130,0],[131,0],[134,0],[136,415],[138,0],[140,1624],[143,0],[144,0],[146,0],[151,11658],[153,0],[154,0],[155,0],[156,0],[157,0],[158,651]]]];
+const A=[1,2,3,4,5,8,9,10,16,18,32,36,48,64,72,80,96,128,144,208,256,257,258,260,386,512,520,530,584,768],p=new Map([[3,4],[5,4],[9,2],[36,2],[48,4],[72,4],[208,4],[260,2],[386,4],[768,2]]);
+let test=0;
+for(const [rail,x,alter] of W){
+ const s=rail==="plus"?1:-1, I=inventory(s,256), base=new Map(I.base), mods=new Map(alter);
+ let n=0,optional=0;
+ for(const [T,k] of I.types){
+  const c=T.reduce((s,j)=>s+(p.get(j)??0),0);
+  const y=c>4?k:mods.get(optional++)??k;
+  if(c<4||y<0||y>k||!Number.isInteger(y))throw Error("stock");
+  n+=y;for(const j of T)base.set(j,(base.get(j)??0)+y);
+ }
+ const waste=A.reduce((s,j,i)=>s+(p.get(j)??0)*((base.get(j)??0)-x[i]),0);
+ if(n!==+I.bound||n!==(s===1?83224:83222)||waste!==0||
+ x.reduce((s,t)=>s+t,0)!==888*256||x.some((t,i)=>t<0||t>(base.get(A[i])??0)))throw Error("inventory");
+ const odd=x=>{x^=x>>8;x^=x>>4;x^=x>>2;x^=x>>1;return x&1;};
+ for(let v=1;v<1024;v++)if(x.reduce((s,t,i)=>s+t*odd(A[i]&v),0)<192*256)throw Error(v);
+ test++;
+}
+if(test!==2)throw Error(test);
+```
