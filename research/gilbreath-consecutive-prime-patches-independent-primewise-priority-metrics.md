@@ -1,0 +1,22 @@
+# One consecutive-prime Gilbreath patch can have incompatible primewise height trees
+
+This extends the [left-valuation/right-height construction](https://github.com/eliottcassidy2000/math/blob/1ef354165ddc5f8b029ef7d0a803aa044bf88892/research/gilbreath-consecutive-prime-patches-positive-distinct-exact-valuations.md) from one priority rule for all primes to independent priority rules on the **same** patch. At every marked prime the exact valuation of every difference of two cells is decoded, not just the valuation of each cell relative to zero.
+
+Fix m≥2, Q≥1, a finite list P of primes, and b≥1. Use K sufficiently large for m in [Banks–Freiberg–Turnage-Butterbaugh, Theorem 1](https://arxiv.org/pdf/1311.7003#page=2). For each p∈P assign the K shift indices an arbitrary priority permutation π_p and arbitrary named units u_(p,i) modulo p^b. Choose distinct exponents E_(p,i) increasing in π_p priority, with all gaps >m+b and all exponents at least max(1,v_p(Q)). There is a fixed patch from m consecutive primes, repeated infinitely often, with the following rules. The surviving subset of the shift indices is selected by the prime theorem, so the priority orders induced on that subset are not asserted to be arbitrary prescribed permutations of m. Taking each π_p increasing or decreasing does guarantee the chosen direction for every surviving subset.
+
+Let a_i be the signed finite-difference coefficient of a positive-height patch cell (zero off its named interval). For the difference of any two named cells use their coefficient-vector difference instead. The ordinary sign is the sign of the coefficient at the rightmost nonzero index. At each p let i_p be the nonzero index of least p-priority. Then the exact valuation and its next b unit digits are
+```
+v_p(value) = E_(p,i_p)+v_p(a_(i_p)),
+unit_p(value) ≡ [a_(i_p)/p^v_p(a_(i_p))]·u_(p,i_p)  (mod p^b).
+```
+Every cell is a positive multiple of Q and all cells are distinct.
+
+## Proof
+
+Impose h_i≡1+p^E_(p,i) u_(p,i) modulo p^(E_(p,i)+b) at marked primes and h_i≡1 at all primes up to K and modulo Q not already covered. The choices are compatible because E bounds v_p(Q). Let L be the common CRT modulus, and realize each shift by h_i=L B^i+c_i with 0≤c_i<L and B>2^(m+1). All h_i are 1 at primes up to K; outside that range the K shifts cannot fill all residues. They are also coprime to Q, so the consecutive-prime theorem supplies one fixed m-subset recurring under shifts Qn.
+
+In every positive-depth cell the coefficients sum to zero; therefore the common translation and the p-adic common 1 disappear. Each coefficient vector has ℓ1 norm ≤2^(m−1), and any difference of two has norm ≤2^m. In a nonzero zero-sum vector the last support index is at least 1. Its largest base-B term dominates both the earlier base-B terms and the bounded CRT perturbations, whose combined size is at most 2^(m+1) L B^(last−1). A single finite-difference cell therefore has positive signed value at every depth, and induction gives the same value under absolute differencing. Distinct named intervals have distinct coefficients (the support endpoints identify the interval) so there is no collision. At a marked prime the least-priority nonzero coefficient loses at most m valuations. The imposed gaps therefore ensure no other term contributes to the stated valuation or b-digit unit. They also ensure uncertainty in a CRT coefficient at precision p^(E+b) cannot affect the normalized unit, because it is multiplied by the same named coefficient. This proves the formulas simultaneously.
+
+## Four actual cells that require incompatible cluster trees
+
+Take m≥6 and two marked primes p,q. Make p prioritize indices from the left and q from the right. In any six selected consecutive primes, read the cells of intervals [0,3], [0,5], [2,3], [2,5], where endpoints are positions in the selected block. All four have odd depths. At p, the leading coefficient −1 cancels exactly in each pair with a common **left** endpoint, making those two pairs strictly closer than every cross-pair. At q, the leading coefficient +1 cancels exactly in each pair with a common **right** endpoint, making the opposite matching strictly closer. No single hierarchy of named clusters can represent the two clocks. The ordinary heights and signs remain fixed, and all four cells are distinct. This is a local patch repeating arbitrarily late at a fixed span depending on the desired board. It says nothing about a patch spanning the prime-2 wall or about a uniform span bound as m grows.
