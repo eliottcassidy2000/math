@@ -1,13 +1,13 @@
-# The exceptional maps at wrap 27 still do not give a raw pentagon
+# The exceptional maps through wrap 30 do not give a raw pentagon
 
-This raises the [raw five-cycle lower bound](https://github.com/eliottcassidy2000/math/blob/93a95d2d13092d5a8350636e3149ef62d67aeebe/research/collatz-isolated-five-cycle-fourteen-wraps-raw-gap.md) to **at least 28 wraps** on both rails; the pure flip-support threshold remains 14. The distinction is the same as in the [calibrated triangle](https://github.com/eliottcassidy2000/math/blob/764d7f21f1f09a764c366660fbb81601e966686f/research/collatz-fixed-gap-triangle-exact-eighteen-and-twenty-six-wraps.md) and [named 30-wrap bank](https://github.com/eliottcassidy2000/math/blob/9544811bb9439706a318a8e4f99478322c616055/research/collatz-30-wrap-named-support-raw-eight-fixed.md). No product or root-congruence filter is needed for this negative result.
+This raises the [raw five-cycle lower bound](https://github.com/eliottcassidy2000/math/blob/93a95d2d13092d5a8350636e3149ef62d67aeebe/research/collatz-isolated-five-cycle-fourteen-wraps-raw-gap.md) to **at least 31 wraps** on both rails; the pure flip-support threshold remains 14. The distinction is the same as in the [calibrated triangle](https://github.com/eliottcassidy2000/math/blob/764d7f21f1f09a764c366660fbb81601e966686f/research/collatz-fixed-gap-triangle-exact-eighteen-and-twenty-six-wraps.md) and [named 30-wrap bank](https://github.com/eliottcassidy2000/math/blob/9544811bb9439706a318a8e4f99478322c616055/research/collatz-30-wrap-named-support-raw-eight-fixed.md). No product or root-congruence filter is needed for this negative result.
 
 In centered units n=5(m+σ)/1536, plus-rail relations are affine maps n→(a n−c)/b with c=(5D+51(a−b))/1536 and D=a m−b m' in (−12a,12b), D≡297(a−b) mod1536. Include the inverse of every map. The minus rail negates c (and uses σ=9/5). A fixed edge signature that does not compose to the identity can close at at most one root value, so those finitely many signatures are irrelevant to sufficiently large orders. Four nonidentity vertices on the same affine path must be distinct as affine functions. Capped slopes cannot cross distinct rational wrap phases for sufficiently large roots, uniformly over these finite templates.
 
-For an exceptional walk with five steps, rotate it to begin with an exceptional map. Try its first three maps and look up the inverse of their composite in a table of two-step composites. There are 1,128 distinct rooted exceptional affine sequences after re-rooting at the minimum leading order, for the following enumeration. The purely centered census also finds no witness at 27 by running the earlier centered routine at 27. For the exceptional sequences, split each exact scaled phase at every strip endpoint. On each open interval, the active-pair histories flip and all others do not. Quotient parity before the lower wrap is j−1 and after it is j; at a nonintegral phase use its floor. Require the silent bits to be constant after a row complement, then require the *same* five baseline choices to finish every row. No sequence passes this test on either rail. At the cap slope the test permits offsets up to the cap computed from the chosen root, which can only over-admit if a different site with the same leading slope lies lower on the reflected rail.
+For an exceptional walk with five steps, rotate it to begin with an exceptional map. Try its first three maps and look up the inverse of their composite in a table of two-step composites. At caps 27, 28, 29, and 30 there are respectively 1,128, 4,700, 22,978, and 55,468 distinct rooted exceptional affine sequences after re-rooting at the minimum leading order. The purely centered census also finds no witness through 30 by running the earlier centered routine at 30 (93,854 centered sequences before exact support checks). For the exceptional sequences, split each exact scaled phase at every strip endpoint. On each open interval, the active-pair histories flip and all others do not. Quotient parity before the lower wrap is j−1 and after it is j; at a nonintegral phase use its floor. Require the silent bits to be constant after a row complement, then require the *same* five baseline choices to finish every row. No sequence passes this test on either rail. At the cap slope the test permits offsets up to the cap computed from the chosen root, which can only over-admit if a different site with the same leading slope lies lower on the reflected rail.
 
 ```js
-const W=27,g=(a,b)=>b?g(b,a%b):Math.abs(a);
+const W=30,g=(a,b)=>b?g(b,a%b):Math.abs(a);
 const N=(a,b,d)=>{const k=g(g(a,b),d);return[a/k,b/k,d/k]};
 const A=([a,b,d],[p,q,c])=>N(a*p,b*q,p*d+c*b);
 const T=new Map(),pair=new Map(),out=new Map();
@@ -34,6 +34,6 @@ function scan(zz,sign){
   }}
  return Array.from({length:32},(_,f)=>f).some(f=>menu.every((a,i)=>a.includes(f&want[i])));
 }
-if(out.size!==1128)throw Error(out.size);
+if(out.size!==55468)throw Error(out.size);
 for(const z of out.values())for(const sign of [1,-1])if(scan(z,sign))throw Error([z,sign]);
 ```
