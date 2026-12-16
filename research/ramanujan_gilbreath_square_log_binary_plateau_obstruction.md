@@ -2,7 +2,7 @@
 
 Assume RH. Put ell=log X and average integer starts L in [X,2X]. For H an integer let C_H(L)=(ell/H)(pi(L+H)−pi(L)). Uniformly for
 ```
-ell^(3/2) <<_g H <= ell^2,   meaning H/ell^(3/2) -> infinity,
+H/ell^(3/2) -> infinity, with H <= ell^2,
 ```
 there is an absolute c>0 such that
 ```
@@ -32,3 +32,13 @@ Take K=floor(A ell²), with A an absolute constant large enough below. The avera
 Since |J−1|≥1 pointwise, the same distance is at least 1−e−4 sqrt(sup_t Pr(J(L+t)!=J(L))). Choose h=floor(eta H²/K), with an absolute sufficiently small eta>0. There is no rounding problem because H/ell^(3/2) tends to infinity. Then Kh/H²≤eta and K ell/H²=o(1). If e is less than a sufficiently small constant times H/K, the displayed probability bound is arbitrarily small, contradicting the distance bound. Thus e is at least c H/ell². Passing to the fixed phase uses the chart's usual phase transfer: shifting starts by at most seven changes C_H pointwise by O(ell/H)=o(H/ell²) in this range; distance to {0,4} is 1-Lipschitz.
 
 A sharper connection to the first-moment endpoint would require a quantitative relation between the deficit at 12 and a read whose bandwidth approaches the square-log scale. The fixed-subband criterion does not supply that rate. The new obstruction says precisely where a binary plateau must break, even if it survives through all fixed subquadratic logarithmic exponents.
+
+## A logarithmically thin top band gives a quantitative ledger entry
+
+Put N=floor(ell²/2) and take the contribution of the actual harmonic kernel on [N,2N], normalized to have mean one. Call this read S. Its normalized weights are O(1/N), their interior differences for a shift h are O(h/N²), and truncation creates two end strips. The pair estimate bounds the increment in L² by O(h/N+sqrt(ell h)/N), just as for C_N: the end strips are unchanged in the argument, and the interior difference is bounded by O(h/N) times a normalized count on a band of length O(N). Averaging S over K starts is a positive convex combination of shifted C_K. The preceding proof therefore gives ||dist(S,{0,4})||_2>=c_0>0.
+
+Let alpha be its weight in the full normalized medium-band read B; alpha is comparable to 1/log ell. If D denotes the nonnegative part of the exact two-band ledger
+```
+D = E[dist(B,{0,4})²] + sum_i alpha_i E[(B_i−B)²],
+```
+then D>=c_0² alpha/(1+alpha). Indeed dist is 1-Lipschitz, so c_0<=||S−B||_2+||dist(B,{0,4})||_2, and Cauchy–Schwarz gives the claim. Thus the *positive ledger* loses Omega(1/log ell) at a square-log top band. The upper bound on the remaining signed sieve term and all reduction errors would have to be quantitative at that smaller scale to turn this into a numerical deficit for the original first moment; their known o(1) control is not sufficient.
