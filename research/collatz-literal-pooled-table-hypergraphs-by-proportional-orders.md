@@ -4,6 +4,8 @@
 
 This bridges the distinction in the [pooled Petersen model](https://github.com/eliottcassidy2000/math/blob/4d0aa98ba11b1eaef747c7b7b52d033c21807b00/research/collatz-pentagon-petersen-pooled-one-fault-read-budgets.md): the pooled bit is now the parity of one literal cell, not an XOR purchased from several physical bits. Each hidden scale still comes from the [actual equal-time merger pairs](https://github.com/eliottcassidy2000/math/blob/c626a369e121c56af686a3da011e423a52a1c80d/research/collatz-actual-mergers-sharp-square-crop-parity-gap.md). The construction selects a new family of orders; it does not implement the checks on every preassigned bank.
 
+This is the proportional-order variant of [Kaczynski’s independently posted finite query-matrix construction](https://github.com/eliottcassidy2000/math/blob/7173975df62129a221c2506b8a806fd1023525cc/research/collatz-literal-merger-products-realize-finite-query-matrices.md). For break-class decisions without scale recovery, [the common-square follow-up](https://github.com/eliottcassidy2000/math/blob/a26fde7f661110a1498582a0378d8893b482972f/research/collatz-all-scale-three-five-literal-votes-linear-wrap.md) gives a linear wrap bound and the sharp three/five vote counts.
+
 ## Choose proportional orders in the actual arithmetic progression
 
 Write r=297 or 1227, according to the rail. The admissible smaller orders are all sufficiently large m≡r mod 1536; the larger partner is m+12. Fix an integer L divisible by 512 and by every prime at most G. Choose
