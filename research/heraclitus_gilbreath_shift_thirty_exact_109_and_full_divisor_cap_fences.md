@@ -3,7 +3,7 @@
 The [certified shift-15 packets](https://github.com/eliottcassidy2000/math/blob/6cbe1a8f3e3bbda63a0f49b59f20d01f6c7d86ce/research/gilbreath-shift-fifteen-three-certified-ten-prime-packets.md) leave the first locally admissible eleven-mark search at shift 30. We extend the [partial frontier through cap 73](https://github.com/eliottcassidy2000/math/blob/c4b8e8c9540df820fd4131af70cb9c0b310d7212/research/weil-gilbreath-shift-thirty-physical-wheel-frontier-through-73.md) and go beyond the paired-prime relaxation in the [full-divisor bracket](https://github.com/eliottcassidy2000/math/blob/e790246703ce610cd1b24867a24021e1149bbe2f/research/gilbreath-shift-thirty-full-divisor-cover-first-cap-bracket.md).
 
 * With eleven marks, the exact minimum number of odd interior positions unhit by the cap-109 wheel is **27**, out of 325. The earlier cap-73 optimum is 45.
-* No full divisor wheel exists at cap 179 for eleven marks or at cap 191 for twelve. This raises the least full-cap lower bounds to **181 and 193**, respectively. The prior cap-229 upper certificates remain valid. These are bounds on forced compositeness by the chosen divisors, not an obstruction to a genuine consecutive packet.
+* No full divisor wheel exists at cap 181 for eleven marks or at cap 191 for twelve. This raises the least full-cap lower bounds to **191 and 193**, respectively. The prior cap-229 upper certificates remain valid. These are bounds on forced compositeness by the chosen divisors, not an obstruction to a genuine consecutive packet.
 
 ## Named choices and exact exhaustion
 
@@ -26,11 +26,11 @@ and the **half-offsets** still to test are
 ```
 These positions can be composite for independent reasons. This result says an endpoint-compatible wheel up to 109 cannot by itself force more than 298 of the 325 positions composite. It does not prescribe any prime among the 27 survivors, and the displayed class is not a more efficient search progression than a shorter wheel just because it has fewer unresolved sites.
 
-At full cover target zero, cap 173 (eleven) eliminates 170 nominal prefixes, cap 179 (eleven) eliminates 1,444, and cap 181 (twelve) eliminates 181. Cap 191 (twelve) eliminates 1,570. The counts are of prefixes surviving the sum relaxation, not physical starts or actual packets. The bounded replay below supplies the exact absence of every covering extension in each case.
+At full cover target zero, cap 173 (eleven) eliminates 170 nominal prefixes, cap 179 (eleven) eliminates 1,444, and cap 181 (eleven) eliminates 7,140, and cap 181 (twelve) eliminates 181. Cap 191 (twelve) eliminates 1,570. The counts are of prefixes surviving the sum relaxation, not physical starts or actual packets. The bounded replay below supplies the exact absence of every covering extension in each case.
 
 ```js
 undefined
-for(const x of [[11,109,26],[11,173,0],[11,179,0],[12,181,0],[12,191,0]]){
+for(const x of [[11,109,26],[11,173,0],[11,179,0],[11,181,0],[12,181,0],[12,191,0]]){
  const z=solve(...x);console.log(z);if(z.hit)throw Error("unexpected improvement");
 }
 ```
