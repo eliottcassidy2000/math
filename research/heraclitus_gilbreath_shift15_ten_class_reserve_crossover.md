@@ -10,7 +10,7 @@ Compare **ten distinct published** sharp cap-109 base classes: the six starts in
 | 4 | **563** | **4337** | 2 |
 | 5 | **724** | **5717** | 2 |
 
-The winner for one or two losses has 110 singly-covered sites. At four losses it takes **565** primes, not the pool optimum 563. The winners then are starts **105444218720505187697860336410884988326952133** and **115744111070402560080508270757486291531965543**. Their base multiplicities differ, but after three losses their optimal reserve counts agree. For every r≥4 their count is **161r−81**; the earlier winner's is **161r−79**. They protect more sites twice or more at the cost of leaving one or two additional singly-covered sites. Their one-loss costs are 103 and 104: eight useful double-hit primes versus ten in the one-loss winning class.
+The winner for one or two losses has 110 singly-covered sites. At four losses it takes **565** primes, not the pool optimum 563. The winners then are starts **105444218720505187697860336410884988326952133** and **115744111070402560080508270757486291531965543**. Their base multiplicities differ, but after three losses their optimal reserve counts agree. For every r≥4 their count is **161r−81**; the earlier winner's is **161r−79**. They have 232 original divisor incidences rather than 230, concentrated at higher multiplicities, even though they leave one or two additional singly-covered sites. Their one-loss costs are 103 and 104: eight useful double-hit primes versus ten in the one-loss winning class.
 
 ### Exact comparison rule
 
