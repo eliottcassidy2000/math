@@ -41,6 +41,6 @@ It has rank one over each F_p, for 55 independent contrasts on each side. In the
 ```
 Direct elimination gives rank three at both primes. This proves the additive constant 110+3=113.
 
-A small extra check: g_p≥55 at either prime. Put w and −w on two grid rows i,j with w total zero. If the image under H+8 is zero, then the direct row equation gives P_ij w=8w; at each outside row k, P_ki w=P_kj w. Transporting the latter back to i and summing gives (q−2)w=(J−P_ij)w=−8w. Since q+6=62 is a unit at 3 and 5, w=0. This uses the two-step row identity inherited from the Moore equation, not any color or automorphism assumption.
+A small extra check: g_p≥55 at either prime, and g_3≥56 by parity. Put w and −w on two rows, with w total zero. The exterior image of H+8 equals that of H there. The [two-row difference pencil](https://github.com/eliottcassidy2000/math/blob/aeda1ee58722e7bb875c594968696687903298f9/research/moore57-edge-grid-two-row-contrast-distance.md) reads every difference along the complete directed graph of columns except the diagonal and one direct matching. This graph is connected, so zero exterior image forces w constant. Since 56 is a unit here, total zero forces w=0.
 
 These tests tie different residue characteristics through an actual integral lattice. They exclude candidates violating the rank parity or the edge-to-edge form invariant. No such violation is proved for a general graph, and the degree-57 existence question is still open.
