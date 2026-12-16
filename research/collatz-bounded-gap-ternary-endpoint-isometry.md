@@ -23,6 +23,26 @@ For exact \(t\) and hop count \(o\), the word contains \((t-o)/2\) depth-three l
 \frac{\binom{o+2}{b-1}}{\binom{o}{b}}
 =\frac{(o+2)(o+1)b}{(o-b+3)(o-b+2)(o-b+1)}.
 \]
-It decreases with \(o\): the two first factors can be paired with denominator factors as \((o+i)/(o-b+i+1)\), each nonincreasing as \(o\) rises and \(b\) falls, while \(b/(o-b+1)\) decreases (or use the asymptotic uniform bound near and above the initial index). Its limiting supremum here is \(p/(1-p)^3<1\). Stirling at the left endpoint gives \(O(X^\beta/\sqrt{\log X})\).
+It decreases with \(o\): the two first factors can be paired with denominator factors as \((o+2)/(o-b+3)\) and \((o+1)/(o-b+2)\), each nonincreasing as \(o\) rises at fixed \(t\), while \(b/(o-b+1)\) decreases. Its limiting supremum here is \(p/(1-p)^3<1\). Stirling at the left endpoint gives \(O(X^\beta/\sqrt{\log X})\).
 
 For \(o<\alpha t-D\), group separately by \(t\) and \(o\), and charge images within the same stretch. The affine carry is \(O(X^{\log_2(3/2)})\), and the interval length at depth \(j\) below the cutoff is at most \(C X\,3^{-D-j}+O(X^{\log_2(3/2)})\). Injectivity is used only within each fixed-time cohort. Sum the short cohorts by induction at \(X^\eta\) for any fixed \(\eta\in(\log_2(3/2),1)\); the logarithmically many such costs are negligible. The longer intervals charge a constant times \(3^{-D\beta}\sum_{j\ge0}3^{-j\beta}\) of the induction budget (three possible times). Choose \(D\) to make this less than \(1/2\). This closes the induction exactly as in the [translated occupancy recursion](https://github.com/eliottcassidy2000/math/blob/f424d5cdf976e4ae06a9d949f4a7812c0aaeab7d/research/collatz-recursive-occupancy-entropy-threshold.md). All even intermediate states in the stretch are a union of at most three fixed dyadic multiples of its odd landing heights, so the same estimate holds for the full stretch. Neither the alphabet assumption nor its persistence is forced on arbitrary escaping orbits.
+
+## Exact residue replay
+
+```js
+for(const e of [-1,1]) for(let r=1;r<=8;r++){
+ const m=3**(r+1), mod=x=>(x%m+m)%m, inv2=(m+1)/2;
+ const pow=(x,k)=>{let v=1;while(k--)v=mod(v*x);return v};
+ const cols=[1,3,5].map(j=>pow(inv2,j));let A=[{y:mod(-e),w:""}];
+ for(let j=0;j<r;j++)A=A.flatMap(({y,w})=>cols.map((c,g)=>({y:mod((3*y+e)*c),w:w+g})));
+ const groups=Array.from({length:r+1},()=>new Map());
+ for(const {y,w} of A) for(let s=0;s<=r;s++){
+  const q=3**(s+1), k=y%q, w0=s?w.slice(-s):"";
+  const C=groups[s];
+  if(C.has(k)&&C.get(k)!==w0)throw Error("suffix ambiguity");
+  C.set(k,w0);
+ }
+ if(groups.some((C,s)=>C.size!==3**s))throw Error("wrong cylinder count");
+}
+console.log("All marked suffix partitions through eight gaps.");
+```
