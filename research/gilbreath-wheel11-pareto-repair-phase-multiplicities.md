@@ -12,7 +12,7 @@ Start with the [defect/cap frontier](https://github.com/eliottcassidy2000/math/b
 | 2 | 16 | 3 | 2 | 0 | 0 |
 | 2 | 17 | 3 | 25 | 18 | 1703 |
 
-In both zero-survivor rows the only prime that kills either remaining sequence is **13**. Thus the larger wheels do not need to combine to create those two corners: 13 already raises the four-defect cap from 12 to 13 and the three-defect cap from 16 to 17. For these wheel-only lower caps the values 12 and 16 can also be checked against the corresponding smaller caps; the table itself only states the boundary rejection and the minimizing all-prime caps.
+In both zero-survivor rows the only prime that kills either remaining sequence is **13**. Thus the larger wheels do not need to combine to create those two corners: 13 already raises the four-defect cap from 12 to 13 and the three-defect cap from 16 to 17. The caps 12 and 16 are the values immediately below the all-prime optima, not minima for wheel 1155 alone.
 
 At residue 1, cap 11, budget 3, the four tapes have respectively 140,84,56,40 allowed start classes modulo the product of all primes through 23. Two uniform joint phases agree on their gap tape with probability 31392/320² instead of 1/4 in a uniform sample of tapes. At residue 2, cap 13, budget 4, the weights are 25,48,48. This means the same repair frontier has nonuniform phase weights even when every witness has the same defect count and cap.
 
