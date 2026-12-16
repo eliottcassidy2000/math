@@ -1,6 +1,6 @@
 # The all-affected 36-link boundary forces one odd unicyclic component
 
-**PROVED, conditional on a degree-57 Moore graph.** In a balanced rooted marking, suppose all 57 branches participate and there are exactly 36 mixed matchings. Start from the four possibilities in the [named-rank census](https://github.com/eliottcassidy2000/math/blob/4825a94ed6d05c01d3bd3c9122c01c5bfb309fa2/research/moore57-36-seam-all-affected-rank-census.md). The only surviving possibility is **one 15-vertex unicyclic component whose cycle is odd, plus 21 isolated pairs**. No two leaves of that component share a parent. This does not assert realizability or nonexistence at unrestricted rank.
+**PROVED, conditional on a degree-57 Moore graph.** In a balanced rooted marking, suppose all 57 branches participate and there are exactly 36 mixed matchings. Start from the four possibilities in the [named-rank census](https://github.com/eliottcassidy2000/math/blob/4825a94ed6d05c01d3bd3c9122c01c5bfb309fa2/research/moore57-36-seam-all-affected-rank-census.md). The only surviving possibility is **one 15-vertex unicyclic component whose cycle is odd, plus 21 isolated pairs**. The unicycle is not the pure 15-cycle; no two leaves share a parent, and any leaf whose parent has degree two must be two steps from a vertex of degree at least four. This does not assert realizability or nonexistence at unrestricted rank.
 
 ## A common parent cannot host two mixed leaves
 
@@ -33,4 +33,12 @@ function dblCharge(n){
 for(let a=2;a<=7;a++)if(dblCharge(a)+dblCharge(15-a)>=57)throw Error(a);
 ```
 
-This is a named simultaneous comparison, not a rational spectrum-only exclusion. A lone odd unicycle with no twin leaves remains unexcluded by this certificate.
+## The odd unicycle needs a branch point
+
+For a vertex v of the unicycle, let t(v)=Σ_(j adjacent to v)(deg(j)−1) in the mixed-support graph. Its row in G−gI can have at most 1+t(v) nonzero entries, because off-diagonal Gram entries require a common mixed neighbor. Each such row annihilates all 42 clean comparison rows from isolated-pair vertices. Any at most three distinct comparison columns are independent by the sign argument above. Therefore
+```
+t(v)≤2  implies  the entire row of G−gI at v vanishes.
+```
+For a pure 15-cycle this holds everywhere. Then G=gI on all 57 sign lines and A satisfies its rational quadratic with discriminant (10829+(14−e)²)/49, where e is the exchange count of an isolated pair. The numerator lies strictly between 104² and 105² for every 1≤e≤14. An irreducible quadratic cannot act on a rational space of odd dimension 57. This excludes the pure cycle.
+
+If a leaf a has a degree-two parent j, its row vanishes by the same test, so their one edge contributes exactly g to a's diagonal. As j has another mixed edge its own diagonal is strictly greater than g; therefore t(j)≥3. If c is the other neighbor of j, t(j)=deg(c)−1 because a is a leaf. Thus deg(c)≥4. Both restrictions use the labeled sign comparisons, not just the adjacency spectrum.
