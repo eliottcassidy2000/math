@@ -51,3 +51,53 @@ for(let p=5;p<90;p+=2)if(isp(p)){
 Let W(p) be the largest product Ht of two powers of two with H,t≥2 and H+t≤p−1. The one-mark construction realizes W(p). Any large legal b from the upper proof is 2h·t with h+t≤p; here t≥4. If h≥2, the sum h+t is even, so the condition is exactly h+t≤p−1. Thus b≤2W(p). If h=1, then b=2t≤2(p−1); the ceiling b≥4(p−1) rules that case out.
 
 For p≥37 the lower width W(p) already exceeds 4(p−1): put H equal to the largest power of two at most (p−1)/2. If p−1<3H, take H²>(p−1)²/9. Otherwise take the pair (2H,H), yielding 2H²>(p−1)²/8. Both bounds use H≥2. Since p−1≥36, W(p)>4(p−1). It follows that for **every p≥37 the exact maximum width is either W(p) or 2W(p)**. Only the one candidate width 2W(p) requires a mask test; no larger search can change the result. This is a purely one-prime obstruction with independent starting residues allowed.
+
+## Exact test at the remaining candidate width
+
+There is a stronger constructive lower test, also obtained independently in [this one-mark proof](https://github.com/eliottcassidy2000/math/blob/9e7a3e37dc0f47b7c70b66d6ad8f5e146f1dae6e/research/gilbreath-pascal-wheel-one-mark-exact-quadratic-construction.md). Put the unique mark in each period P after one filler gap (P≥4). With net drift zero the visited interval has P residues. With net drift +1 its t translates and terminal endpoint occupy P+t−2 consecutive residues. Thus the doubled candidate 2W works whenever W=ht for powers of two h,t≥2 with **2h+t≤p+1**.
+
+I exhaustively checked the other direction for all **51 primes from 37 to 300**. The only doubled maxima in that range are **p=47,127,191**, and every one comes from the preceding sufficient condition. For example at 47 take width 512, period 16, 32 copies, and normalized marked steps 32 or 33; at 127 take width 4096, period 64, 64 copies, and marked steps 64 or 65. This suggests a stronger conjecture: the simple factor test is also necessary, so one mark per period always suffices at the optimum. The finite check is not a proof for arbitrary p.
+
+The scan needs not repeat all b physical gaps. At a candidate highest missing bit h, t=W/h, the only possible border lengths are h≤L≤min(p−t,2h−1). For each candidate L and return δ, the t−1 fully internal runs cover the circle unless the largest gap between their AP origins exceeds L+1. Only survivors need a full mask check. The check below constructs the prefix-residue bitmap of one period, rotates it by δ for each period, and adds the final endpoint explicitly. This is the same exact circular-gap simplification used for [noisy Rule 30 windows](https://github.com/eliottcassidy2000/abstract-structures/blob/2e357234cad682b9e18a840e0ae4eb0d3212a0cf/concepts/exact-vs-noisy-traces/rule30-one-anchor-noisy-consecutive-windows.md), but here the gap is between residue starts and there are no faults to correct.
+
+```js
+
+const md=(x,p)=>(x%p+p)%p;
+function W(p){let b=0;for(let h=2;h<p;h*=2)for(let t=2;h+t<=p-1;t*=2)b=Math.max(b,h*t);return b;}
+function first(p){
+ const b=2*W(p);
+ for(let h=2;h<p-1;h*=2){
+  const t=b/(2*h);if(t<2||!Number.isInteger(t)||t+h>p)continue;
+  const gaps=Array.from({length:p},(_,d)=>{let a=[...new Set(Array.from({length:t-1},(_,i)=>(i*d)%p))].sort((a,b)=>a-b);return Math.max(a[0]+p-a.at(-1),...a.slice(1).map((v,i)=>v-a[i]));});
+  for(let L=h;L<=Math.min(p-t,2*h-1);L++){
+   const low=2*h-1-L;
+   const patt=Array.from({length:2*h},(_,v)=>(v&~low)===0?1:0), m=patt.reduce((x,y)=>x+y,0);
+   const xs=Array.from({length:p},(_,x)=>x).filter(x=>gaps[md(m*x+2*h-m,p)]>L+1);
+   if(xs.length<2)continue;
+   for(let j=0;j<=L;j++){
+    let win=-1;
+    for(const a of xs){
+     const d=md(m*a+2*h-m,p);let r=0,S=0n;
+     for(let i=0;i<2*h;i++){S|=1n<<BigInt(r);r=(r+(patt[md(i-j,2*h)]?a:1))%p;}
+     const SAT=(1n<<BigInt(p))-1n;
+     let V=S, step=BigInt(d);
+     for(let k=1;k<t&&V!==SAT&&d;k++){S=((S<<step)|(S>>(BigInt(p)-step)))&SAT; V|=S;}
+     V|=1n<<BigInt(t*d%p);
+     if(V!==SAT){if(win>=0)return [h,t,L,j,win,a];win=a;}
+    }
+   }
+  }
+ }
+ return null;
+}
+
+const out=[];for(let p=37;p<=300;p++){
+ if(Array.from({length:Math.floor(Math.sqrt(p))-1},(_,i)=>i+2).some(d=>p%d===0))continue;
+ const w=W(p);let pred=false;for(let h=2;h<p-1;h*=2)if(w%h===0&&w/h>=2&&2*h+w/h<=p+1)pred=true;
+ const a=first(p);if(!!a!==pred)throw Error("criterion disagrees at "+p);
+ out.push([p,w,!!a,a]);
+}
+if(out.length!==51||out.filter(x=>x[2]).map(x=>x[0]).join()!=="47,127,191")throw Error("certificate");
+console.log(out);
+
+```
