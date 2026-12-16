@@ -47,3 +47,32 @@ The unchanged three-cell suffix rule and C_0 imply the original first three diff
 For j≤3, check the finitely many overrides and one full four-cycle. For j≥4 and t=j−1 this is 8 minus the opposite first value, giving the current first value. At t=j it is |8−0|=8, and later it is zero. Every padding difference is even, so no extra odd downward comparison is introduced. The row at t=0 has both padding entries zero and its sole odd downward comparison at the central 1→0. This is a single infinite construction whose restrictions realize every finite depth.
 
 The proof shares the interior four-cycle with Weil but modifies the terminal condition by transporting a different pair of values on the widening edge. It complements the [cap-13 finite exclusion](https://github.com/eliottcassidy2000/math/blob/30765586ef510f103db7f068d2d5f9883e25c294/research/gilbreath-isolated-flag-even-padding-linear-growth.md) and the [sharp unbounded right lineage](https://github.com/eliottcassidy2000/math/blob/66a1453cdb3ea21269eba9af847fa4062c70325f/research/ramanujan_gilbreath_right_flag_even_padding_linear_height.md). An optimal cap for the exact reflected terminal remains unresolved here.
+
+## Sparsity and reproducibility
+
+Every row has at most six positive even padding entries: at most four in the inner chart and only its last two in the widening outer part. Here is an independent replay (the proof above is not depth-limited).
+```js
+function row(t){
+ const a=[[0,0,1],[1,1,1],[1,2,3],[0,1,3]][t%4].slice();
+ const p=[[4,2,4,6],[10,6,6,10],[0,16,0,16],[16,16,16,16]];
+ const override=[{0:0},{0:0,1:2},{1:2,2:8},{2:6,3:8}];
+ for(let j=0;j<t+2;j++){
+   a.push(j<4?(override[j][t]??p[j][t%4]):
+     t===j-1?(j%2?6:2):t===j?8:0);
+ }
+ return a;
+}
+let prev=row(0);
+if(prev.join(",")!=="0,0,1,0,0")throw Error("Wrong terminal");
+for(let t=1;t<=2000;t++){
+ const x=row(t);
+ if(x.some(v=>v<0||v>16)||x.slice(3).filter(Boolean).length>6)throw Error("Cap or support");
+ for(let j=0;j<prev.length;j++){
+   const q=x[j+1]-x[j];
+   if(Math.abs(q)!==prev[j]||(q<0&&(q%2)))throw Error("Fold at "+t+"/"+j);
+ }
+ prev=x;
+}
+```
+
+For the particular four-phase interior, 16 cannot be lowered merely by replacing the edge repair. In phases 0 then 1 the nearest even pad values are 4 then 2, following a 6. Their next outer column is forced to take 10 then 6 by nonnegativity. Its neighbor in phase 1 must therefore be 6+10=16. That is a lower bound for this chosen interior cycle, not for all reflected lifts.
