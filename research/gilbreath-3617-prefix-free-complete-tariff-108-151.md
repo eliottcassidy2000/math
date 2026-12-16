@@ -14,7 +14,7 @@ Thus the prefix saves precisely one tile **except at 108 and 151**, where it sav
 
 ## The early endpoint resonance
 
-Without the prefix, lanes 0 and 7 demand exactly 2k distinct foreign tiles. All requested sites have the same parity; the displacement difference of those lanes is always odd. Translate the first deleted site to 6, since all incidences translate together in this prefix-free model. At every deleted site x, the standard pair is type 5 at x and type 1 at x+9. The sole missing contacts of that bank before k=109 are lane 7 at the first site and lane 5 at the last. One can always buy both separately (type 1 at 3 and type 6 at 6k−198), so the price is at most 2k+2.
+Without the prefix, lanes 0 and 7 demand exactly 2k distinct foreign tiles. All requested sites have the same parity; the displacement difference of those lanes is always odd. Translate the first deleted site to 6, since all incidences translate together in this prefix-free model. At every deleted site x, the standard pair is type 5 at x and type 1 at x+9. The sole missing contacts of that bank before k=109 are lane 7 at the first site and lane 5 at the last. One can always buy both separately (type 1 at 9 and type 6 at 6k−198), so the price is at most 2k+2.
 
 At k=108 a single type-1 tile at coordinate **9** covers both: its lane-7 hit is 6 and its lane-5 hit is 196, the final site 6·108 mod 452. For every later k the standard bank itself covers the last lane-5 site via a wrap from 108 rungs earlier. Thus the same tile at 9 offers the upper bound 2k+1 throughout 108–150.
 
@@ -64,7 +64,7 @@ for k in range(1,226):
     if k<=150:
         R=[6*i%N for i in range(1,k+1)]
         U={(5,x) for x in R}|{(1,(x+9)%N) for x in R}
-        U |= {(1,3),(6,(6*k-198)%N)} if k<108 else {(1,9)}
+        U |= {(1,9),(6,(6*k-198)%N)} if k<108 else {(1,9)}
         assert len(U)==2*k+(2 if k<108 else 1)
         assert {(j,x) for j in range(8) for x in R}<=hits(U)
 ```
