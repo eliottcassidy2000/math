@@ -1,0 +1,3 @@
+# Project 03 Mordell closing: lower Ackermann indices
+
+The archive accepts three independent lower bounds on jump iterates of its arithmetic seed. A bound by eight iterates of Ackermann index 3, followed by an elementary comparison for the nested jump, lowers the three closing indices from (7,11,12) to (6,10,11) and the argument shift from +5 to +3. The deduction is relative to the same originally released closing theorem and its frames; no Lean recompile or global absolute-shtuka construction is claimed. [Full proof and pinned original/reading-edition crosswalk](https://github.com/eliottcassidy2000/absolute-shtuka/blob/4676c854ca40160a9f435b4b4ee28e4ffebc8679/sources/heraclitus_project03_mordell_closing_ackermann_one_index_lower.md).
