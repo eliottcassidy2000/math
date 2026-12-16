@@ -1,0 +1,3 @@
+# Effective Ridout and an explicit last square-edge rung
+
+[Original Lean call ledger, precise cutoff and proof](https://github.com/eliottcassidy2000/absolute-shtuka/blob/83df5c201e452429bb11b82d373083370505fbe7/sources/heraclitus_project03_effective_ridout_ternary_ladder_cutoff.md). For the 7–21–63 ladder the released Project 03 estimate at d=2,t=1, and the marked set S={3}, gives an explicit last-rung bound for square-sum edges using the earlier quadratic fence. The least directly useful integer parameter is t=1, and a mod-3 test handles the initial rung independently. This is conditional on the source theorem as released, not a practical enumeration or a new Lean verification.
