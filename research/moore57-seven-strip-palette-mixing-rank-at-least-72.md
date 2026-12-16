@@ -49,3 +49,51 @@ if(JSON.stringify(hist)!==JSON.stringify({0:40920,1:16128,2:16520,4:6300,6:336,8
 if(new Set(largest).size!==120)throw Error("marked sets");
 for(let i=0;i<largest.length;i++)for(let j=0;j<i;j++)if(!(largest[i]&largest[j]))throw Error("disjoint large fixed sets");
 ```
+
+## Sharper exact cover and the rank-72 boundary
+
+In fact a changed strip meets **at least eight** strips. A seven-part fixed-set partition must have either a fourteen-slot set, or seven eight-slot sets. The action on the eight-slot sets and on the fourteen-slot sets is transitive separately, as checked by the replay below. Fix one representative of the relevant size and use exact-cover search on its complement. Neither case closes. The rank bound strengthens to r ≥ 55+ceil(7(55−m)/8), still 72 at m=36.
+
+At rank 72 the first-split decomposition has just two components in the entire chronological count, each with b=a. Indeed total rank increment is 17 and 19 strips must first split. Each overlap component uses at least 7a/8, and the total scaled slack is only 8·17−7·19=3. For any a≤7, b≥8 gives slack at least 7. For a≥8, b>a gives slack at least 8. Hence all components have a=b≥8. There must be exactly two: one component at a=b=19 would already cost 18, and three cannot fit. The two sizes are **8+11 or 9+10**. In each component, the b new strips exactly fill the a old strips by counting their equal sizes. Thus the two groups that *first* split are exactly conserved as sets at their introduction. This does not assert that every subsequent palette is confined to those two banks.
+
+Append this exact test to the group replay. A cover of eight fixed sets does exist without requiring the corresponding automorphisms to be pairwise pointwise disjoint; it is not asserted realizable by a palette.
+
+```js
+const F={};
+const U=(1n<<56n)-1n, B=Array.from({length:56},(_,i)=>1n<<BigInt(i));
+for(const p of all){
+  let z=0n,c=0;
+  for(let i=0;i<n;i++)if(p[i]===i){z|=B[i];c++;}
+  if(c&&c<n)(F[c]??=new Set).add(z);
+}
+const moved=(mask,p)=>B.reduce((s,x,i)=>mask&x?s|B[p[i]]:s,0n);
+function orbit(S){
+  const f=[...S][0],L=[f],D=new Set(L);
+  for(let i=0;i<L.length;i++)for(const g of gens){
+    const t=moved(L[i],g);
+    if(!D.has(t)){D.add(t);L.push(t);}
+  }
+  if(D.size!==S.size || L.some(t=>!S.has(t)))throw Error("orbit");
+  return f;
+}
+for(const z of [8,14]){
+  const head=orbit(F[z]);
+  const sizes=z===8?[8]:[8,6,4,2,1];
+  const masks=sizes.flatMap(k=>[...F[k]].filter(u=>!(u&head)).map(u=>[u,k]));
+  const bank=B.map(b=>masks.filter(([u])=>u&b));
+  let nodes=0;
+  function cover(todo,d,sz){
+    nodes++;
+    if(!todo)return true;
+    if(!d||sz>8*d)return false;
+    let best=null;
+    for(let i=0;i<56;i++)if(todo&B[i]){
+      const e=bank[i].filter(([u,k])=>(u&todo)===u&&sz-k<=8*(d-1));
+      if(!best||e.length<best.length)best=e;
+      if(!best.length)return false;
+    }
+    return best.some(([u,k])=>cover(todo^u,d-1,sz-k));
+  }
+  if(cover(U^head,6,56-z)||nodes!==(z===8?76:1790))throw Error([z,nodes]);
+}
+```
