@@ -47,3 +47,16 @@ for(const q of [41n,523n,3137n,37643n])if(bad(q)[1]!==1n)throw Error("base bank"
 ```
 
 Archive transfers: the [source-fixed aliquot/divisor atlas](https://github.com/eliottcassidy2000/math/blob/2ea0220b4d248e855358a60af07ecea3489bceb8/05-knowledge/results/session66_root27_aliquot_graph_interfaces_20261026/README.md) suggests keeping the marked carrier rather than equating distinct factorizations; the [two-way Zsigmondy clock](https://github.com/eliottcassidy2000/math/blob/0d0c1d2dbef46f48385bc0c46258ca547565e24b/05-knowledge/results/zsigmondy_two_way_clock_marked_63_paths_20261208.md) separates new order from actual injectivity; the [Gilbreath cover cost proof](https://github.com/eliottcassidy2000/math/blob/7aa42dda49f21b2e2c7e6a013bd8e46d55e38dee/research/gilbreath-composite-cover-all-prime-product-optima-and-53-trade.md) motivates keeping a product objective distinct from max prime. The new proof uses the same-center elimination and the primary S-unit theorem, not any analogy with prime-gap descent.
+
+### Three first-power readers exist already at q=37643
+
+The factor-free check also gives G=1 in each of the fixed order-4q, order-8q and order-16q banks at q=37643. The respective bank integers have 37,477, 74,953 and 149,905 decimal digits. Hence *every prime divisor* of each eligible bank is already injective on the full signed address at residue-field precision. Choosing one prime divisor from each yields three disjoint reports that correct one lie on branch and digit, with no additional dyadic address supplied. The check does not factor the three bank integers or specify the least usable primes.
+
+Append this to the replay above:
+
+```js
+for(const [r,expected] of [[2,37477],[3,74953],[4,149905]]){
+ const q=37643n,[W,G]=bank(q,r);
+ if(W.toString().length!==expected||G!==1n||gcd(W,30n*14755320499n*q)!==1n)throw Error("37643 bank");
+}
+```
