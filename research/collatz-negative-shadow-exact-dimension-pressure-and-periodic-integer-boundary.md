@@ -66,3 +66,11 @@ For a fixed positive integer unit root N not on a minus-rail cycle, every legal 
 L ≥ h log₂3 − (1/6) log₂(1+h) − log₂ N − O(1).
 ```
 In particular no positive integer non-cycle root has strictly subcritical liminf. Conversely every positive integer on a minus-rail cycle follows that cycle backward, and its inverse homogeneous multiplier per full loop is strictly below one: the positive affine corrections make the actual return equal to its input. Its cost rate is strictly below log₂3. Thus among positive integer unit roots the **strict** low-cost set consists exactly of periodic roots, even though it has the same Hausdorff dimension as the weak set. The critical equality case, including its relevance to the named root N=2, is not decided.
+
+### Depth-17 extension
+
+The same compact census at depth 17 gives the entries at costs 17 through 38:
+```
+1,17,136,816,3861,15298,52495,159658,435846,1074304,2389658,4761849,8361208,12600781,15760908,15836171,12514977,7687179,3441078,909538,86553,1110
+```
+Using weights 49025^j·100000^(21−j), write W for the total and T for the weighted sum of j. Exact comparisons give 9.944<T/W<9.9443 and 2^269443<3^170000. The inequality W^2000·100000^19888 > 100000^42000·49025^19888·3^30243 gives the improved certified dimension **greater than 0.8895**. All other bounds are unchanged.
