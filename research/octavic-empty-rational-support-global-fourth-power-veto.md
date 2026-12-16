@@ -37,3 +37,13 @@ If ±Z=T², this same product equals (T c(T))². Multiplying its square root by 
 For β=0 take W²=−2 and the reciprocal signs with XY+(XY)⁻¹=0, one of the two trace values 3−β±√δ. Then R=(XY)²=−1, so choosing its coefficient ratio −1 turns it into 1, while X⁴ and Y⁴ are already fourth powers. The [within-pair dyadic depth at β=0](https://github.com/eliottcassidy2000/math/blob/25c0a1b8b13f4f1fe85ebd271b00245086e7b250/research/octavic-even-address-sharp-rational-pair-power-depth.md) is two, excluding eighth powers even with arbitrary rational dyadic-unit ratios.
 
 No assertion about the full absolute shtuka construction follows.
+
+## Additional necessary condition with arbitrary rational support on the positive branch
+
+For positive β divisible by 8, allow an arbitrary rational dyadic-unit ratio C. Write q=−2/C. A fourth-power lift R/C=T⁴ forces q to be square in F, and ±sqrt(q)XY/W=T². Since q has odd dyadic valuation, its squareclass must be Δ or Δδ (δ is a unit). If q<0, complex conjugation at W>4 would force −q square in F, by the same norm that excluded the empty-support case. The only real quadratic subfield is Q(sqrt(Δ)). Comparing classes would make −δ=2β−9 a rational square, impossible because it is 7 mod 16. Therefore q>0, its class is Δ, and C is negative.
+
+Now use the involution swapping W and 2/W and swapping X and Y (the independent signs of the full D4 action allow this choice). It fixes XY and negates sqrt(q). Multiplying ±sqrt(q)XY/W by its image gives −q(XY)²/2. Since the original element was a square, −q/2 must be square in F. Its class is −2Δ, which is locally trivial at 2 but negative rational. The only possible nontrivial quadratic subfield class is therefore δ. In particular
+
+    −2(β²−8)(9−2β) must be a rational square.
+
+For β=8t this is the integer condition (8t²−1)(16t−9) square. The two factors have gcd dividing 49, and the first is 7 mod 8, so their common squarefree part must be 7. Hence the condition implies 8t²−1=7u² and 16t−9=7v² for integers u,v. This is necessary, not sufficient for a global lift. It excludes β=16 immediately; β=8 satisfies the necessary condition but still fails with empty support. A finite search of positive t<20,000,000 found only t=1 for this necessary condition; no finiteness or uniqueness assertion follows.
