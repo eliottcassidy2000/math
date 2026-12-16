@@ -20,6 +20,17 @@ At 2 the three collision pairs are {0,−2}, {−1,1}, {∞,−1/2}. Exactly one
 
 In particular at most f wrong whole-chart answers and e known missing answers can be corrected with exactly 3(2f+e+1) simultaneous rational reads under the fixed-bank model. Necessity is the binary ambiguity between a closest pair of codewords after erasing e positions and splitting their remaining disagreements between the two error budgets. This statement uses arbitrary wrong chart symbols and concerns identification of one of the six flags, not recovery of a source point on either cover. For erasures only with e=1, six reads suffice and five do not.
 
+
+## Adaptive contrast: one lie needs four reads, not nine
+
+If the prime is known and the next chart may depend on the answers, the exact worst-case budget at either 2 or 3 is **four** for one wrong whole-chart answer. At any good prime the budget is three, since any chart in the explicit bank is injective, and two arbitrary queries cannot distinguish two inputs under one lie.
+
+At 2 first read the ordinary w-chart, which names the pair without naming its member. Then read the chart for that claimed pair. An inside answer certifies the pair: otherwise both answers would have lied. Use up to two more member reads of that pair to get a majority. An outside answer proves the first two answers disagree about membership, spending the unique lie. Read the ordinary chart again, then the correct pair chart. Both paths take at most four.
+
+At 3 call the two cluster-decoding charts A and B. Read A. If it reports a member of A, read A again. Two identical inside answers certify the flag; two different inside answers spend the lie, and the third A reading is decisive. If the second instead reports outside, the lie is spent. Read B; an inside report identifies the flag, while outside certifies the original member of A. If the *first* A read reports outside, read B second. If B reports inside, both readings name the B cluster, so the cluster is certain; use two more B reads if necessary for the member majority. If both report outside, the lie is spent and read A, then B if necessary. This covers every response, including an unused residue symbol: map any unused answer to one fixed valid answer before applying the strategy.
+
+For the lower bound, the first chart at a bad prime cannot separate at least one sibling pair (there are at least two sibling clusters). Give its common truthful answer on those two possibilities. With only two further queries an adversary can keep the two labels compatible with at most one lie each: on the first query that separates them, use one label's true answer, and on a second separating query use the other's. When answers agree, use their common answer. This lower bound works even if the queries are over field extensions.
+
 ## Dictionary and replay
 
 - The [residue-tree precision atlas](https://github.com/eliottcassidy2000/math/commit/e89af5ec9fe113a652735599f5f2b884fe56a005) distinguishes collision excess from the ordering of digits. Here all hierarchy except the last branching layer is irrelevant to the global bank distance, though indispensable for the one-chart count.
