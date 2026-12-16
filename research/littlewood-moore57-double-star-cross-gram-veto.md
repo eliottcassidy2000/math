@@ -1,6 +1,6 @@
-# Moore-57: the cross-shore Gram equation excludes the 7+5 double star
+# Moore-57: no isolated nonspanning double-star component
 
-Conditional on a degree-57 Moore graph and the balanced marking model, use the [local carry and single-shore Gram screen](https://github.com/eliottcassidy2000/abstract-structures/blob/2c15c2072179c910d80c511e1803c342c87a03d9/abstract-concepts/moore57-double-star-leaf-budget-and-small-tree-veto.md). Its first remaining isolated nonspanning double star had k=7 and l=5 leaves. The **cross-shore** equations of the same commutator exclude it. With both shore planes and their sibling-contrast kernels included, the first candidate not excluded by these tests is (14,8), on 24 branches. The carry is local; odd exchange counts in other components are not assumed away.
+Conditional on a degree-57 Moore graph and the balanced marking model, use the [local carry and single-shore Gram screen](https://github.com/eliottcassidy2000/abstract-structures/blob/2c15c2072179c910d80c511e1803c342c87a03d9/abstract-concepts/moore57-double-star-leaf-budget-and-small-tree-veto.md). Its first remaining isolated nonspanning double star had k=7 and l=5 leaves. The **cross-shore** equations of the same commutator exclude it. With both shore planes and their sibling-contrast kernels included, (14,8) is the first candidate left by the local integrality tests. The spectral interval then excludes it **and all other remaining size profiles**. The carry is local; odd exchange counts in other components are not assumed away.
 
 ## The missing block of the commutator
 
@@ -23,7 +23,11 @@ At (k,l)=(7,5) the previous tests leave α=1/7, β=5/7 and u=+1. The left siblin
 
 ## The sibling kernels give another exact parity veto
 
-Use the local carry and all four entries of G_L M=M G_R, with the additional conditions |S|≤kl and S≡kl mod 2. The finite replay leaves 28 size profiles and 84 parameter tuples, every one with α=β, h_L=h_R=γ and S=0. In each surviving tuple the two Gram blocks have determinant klγ²>0. Hence both planes lie in the image of G. The upstream sibling differences are in the kernel of G, which is A-invariant. Therefore every row sum and every column sum of the k×l cross-shore clean-sign array is constant: for instance an A-image of a left sibling contrast is perpendicular to the normalized right leaf sum. Since S=0, all these sums must be zero. A ±1 row or column summing to zero has even length, so both k and l must be even. This lowers the 28 profiles to 16, of which (14,8) is the smallest. This test is not a certificate that (14,8), or any surviving profile, is realizable.
+Use the local carry and all four entries of G_L M=M G_R, with the additional conditions |S|≤kl and S≡kl mod 2. The finite replay leaves 28 size profiles and 84 parameter tuples, every one with α=β, h_L=h_R=γ and S=0. In each surviving tuple the two Gram blocks have determinant klγ²>0. Hence both planes lie in the image of G. The upstream sibling differences are in the kernel of G, which is A-invariant. Therefore every row sum and every column sum of the k×l cross-shore clean-sign array is constant: for instance an A-image of a left sibling contrast is perpendicular to the normalized right leaf sum. Since S=0, all these sums must be zero. A ±1 row or column summing to zero has even length, so both k and l must be even. This lowers the 28 profiles to 16, of which (14,8) is the smallest.
+
+## The spectral interval eliminates the final 16
+
+From G=56I−A−A²≥0, every eigenvalue of A lies in [−8,7]. For all remaining profiles the right-shore single-plane equation, with h_R=η=γ, gives the normalized right leaf sum Rayleigh quotient A_R=u(k−l+1). In the replay every remaining tuple has either (k−l,u)=(8,−1) or (6,+1). The first case gives A_R=−9. The second gives A_R=7, which would force the right leaf sum to be an eigenvector of A at its top spectral bound. But its coordinate at the left center is −u√l≠0. Both cases are impossible. Thus no isolated nonspanning double star remains. The spanning case is outside the local carry argument.
 
 ## Integer replay
 
@@ -68,4 +72,6 @@ if(z.W.some(([k,l,a,t,u,L,R,S])=>a!==t||L!==49-a*a||R!==L||S!==0))throw Error("p
 const fits=z.all.map(s=>s.split(",").map(Number)).filter(([k,l])=>k%2===0&&l%2===0);
 fits.sort((a,b)=>a[0]+a[1]-b[0]-b[1]||a[0]-b[0]);
 if(fits.length!==16||String(fits[0])!=="14,8")throw Error(JSON.stringify(fits));
+for(const [k,l,a,t,u] of z.W)if(k%2===0&&l%2===0)
+ if(!((k-l===8&&u===-1)||(k-l===6&&u===1)))throw Error("Rayleigh");
 ```
