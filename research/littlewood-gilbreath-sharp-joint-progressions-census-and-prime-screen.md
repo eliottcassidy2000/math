@@ -6,7 +6,7 @@ For each class take its least positive representative and the next 63 representa
 
 ## Counting proof
 
-Use the [22-site cover and 28-site complement](https://github.com/eliottcassidy2000/math/blob/f2672a7624e64bb91a58cf4c35b7c40ce006d3b8/research/littlewood-gilbreath-twelve-mark-joint-two-old-holes.md). Every chosen bucket must hit one complement site, the prime and complement columns must each be used exactly once, and the inside sites must each be hit at least once. Make a deterministic search by choosing an uncovered column with fewest options. For an inside column, choosing its ith eligible bucket additionally forbids all earlier buckets on that branch. This partitions by **the first selected bucket that covers the column**, so a wheel that hits an inside site twice is counted only once. For prime and complement columns, uniqueness already holds. Each complete assignment gives a distinct CRT class because a selected bucket is nonempty and determines its prime residue.
+Use the [22-site cover and 28-site complement](https://github.com/eliottcassidy2000/math/blob/f2672a7624e64bb91a58cf4c35b7c40ce006d3b8/research/littlewood-gilbreath-twelve-mark-joint-two-old-holes.md). Every chosen bucket must hit one complement site, the prime and complement columns must each be used exactly once, and the inside sites must each be hit at least once. Make a deterministic search by choosing an uncovered column with fewest options. For an inside column, choosing its ith eligible bucket additionally forbids all earlier buckets on that branch. This partitions by **the first selected bucket that covers the column**, so a wheel that hits an inside site twice is counted only once. For prime and complement columns, uniqueness already holds. Each complete assignment gives a distinct CRT class because a selected bucket is nonempty and determines its prime residue. The independent [joint census](https://github.com/eliottcassidy2000/math/blob/72641da12a2f26a186981d414de9387dccb7b1f5/research/gilbreath-shift-thirty-cap83-twelve-mark-233-exact-joint-census.md) gives the same class count.
 
 ## Replay
 
@@ -60,7 +60,7 @@ for path in solutions((1<<len(C))-1,(1<<106)-1,[]):
     late[tuple(g for j,k,o,g in path if Q[j]>223)] += 1
     # x + P0*t; use CRT basis for t modulo M/P0.
     T = M//P0
-    t = sum((-2*o-x)*pow(P0,-1,Q[j])*(crt[j]//P0)
+    t = sum((-2*o-x)*(crt[j]//P0)
             for j,k,o,g in path)%T
     B.append(x+P0*t)
 assert len(B)==len(set(B))==49344
