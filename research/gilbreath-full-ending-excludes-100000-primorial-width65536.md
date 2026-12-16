@@ -30,3 +30,5 @@ for (const [b,cap,w] of tasks) {
 }
 ```
 The narrow surviving direction at 65,536 and the larger survivor count at 16,384 explain why width alone does not predict how much work the first sieve saves.
+
+**First-veto audit for the sole pair below 50,000P at width 65,536.** In increasing prime order, 65,539 rejects 833 letters, 65,543 rejects 215 more, 65,551 rejects 54, 65,557 rejects nine, and 65,563 rejects the last six. The counts sum to 1,117. Only these five full wheel tests are needed after the pair filter in this case. The common residue of the full blocks is not itself a sieve certificate for the translated alternating lane.
