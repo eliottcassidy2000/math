@@ -1,6 +1,6 @@
 # Third fixed-pair square join: a shared 56-state veto for the early landings
 
-**The published (32,32) pair survives. A third fresh raw-square join from a smaller positive source is excluded through 74 reverse steps on its entire initial repeated 110 ascent, for every rung $k\ge7$.** The [69-layer proof](https://github.com/eliottcassidy2000/math/blob/fac9dd3cedb92a8b33d7832809c85f8493f7000c/research/collatz-third-fresh-square-join-exclusion-69.md) covers lower lengths and [the later-block certificate](https://github.com/eliottcassidy2000/math/blob/6610e56ecb71de5d9506eb987185a5796a653db5/research/collatz-third-square-join-later-blocks-excluded-through-75.md) covers all but landings 4 and 5 through 75. This note checks those two landings at each length 70–74. It does not settle other square pairs, later landings, general Collatz, or the next length.
+**The published (32,32) pair survives. A third fresh raw-square join from a smaller positive source is excluded through 75 reverse steps on its entire initial repeated 110 ascent, for every rung $k\ge7$.** The [69-layer proof](https://github.com/eliottcassidy2000/math/blob/fac9dd3cedb92a8b33d7832809c85f8493f7000c/research/collatz-third-fresh-square-join-exclusion-69.md) covers lower lengths and [the later-block certificate](https://github.com/eliottcassidy2000/math/blob/6610e56ecb71de5d9506eb987185a5796a653db5/research/collatz-third-square-join-later-blocks-excluded-through-75.md) covers all but landings 4 and 5 through 75. This note checks those two landings at each length 70–75. It does not settle other square pairs, later landings, general Collatz, or the next length.
 
 ## Two changes to the enumeration
 
@@ -8,7 +8,7 @@ The parameters and square test are exactly those in the [marked-prefix engine](h
 
 **Suffix filter, not a seam.** Modulo $2^b$ the endpoint of a reverse path is determined by its last b inverses: each reverse rule has an even linear coefficient and an odd denominator. For landing 4 use $b=20$ and for landing 5 use $b=19$. At $k=7$, the landing modulo $2^b$ equals $A2^{21-j}-d$, since $m\equiv1\bmod8$; at every $k\ge8$ it equals $-d$. Thus the normalized square numerator's endpoint-minus-d residue must be square itself or become square after translation by $A2^{21-j}$. The two banks have 174,768 and 87,389 accepting residues, respectively. This independent suffix read is only a prescreen; every retained tape still takes the ordinary exact dyadic test over finite rungs and its stable tail.
 
-**One branch across prime tests.** The Pell base clock has four integrality exponents mod $P-1$ and four projected dyadic exponents mod $2^{17}$. Parity compatibility leaves eight pairs. Append the exponent modulo 7 to get 56 states, with no table-seam hypothesis. For a prime $p\le1000$, enumerate the actual finite period of $(1+\sqrt6)(5+2\sqrt6)^e$ over the quadratic residue algebra. For each state, retain it only if one exponent residue in that period passes the raw square and agrees with all three labels modulo the appropriate gcds. Now intersect the state masks across the primes **before** reading the full ternary phase. Every genuine seed has one common state, so a zero mask rejects the tape. A nonzero mask does not show a common exponent exists: private digits are still relaxed. The final check is the existing exact ternary and linked prime veto bank, with a prime ceiling of 30000. Every remaining tape through 74 fails.
+**One branch across prime tests.** The Pell base clock has four integrality exponents mod $P-1$ and four projected dyadic exponents mod $2^{17}$. Parity compatibility leaves eight pairs. Append the exponent modulo 7 to get 56 states, with no table-seam hypothesis. For a prime $p\le1000$, enumerate the actual finite period of $(1+\sqrt6)(5+2\sqrt6)^e$ over the quadratic residue algebra. For each state, retain it only if one exponent residue in that period passes the raw square and agrees with all three labels modulo the appropriate gcds. Now intersect the state masks across the primes **before** reading the full ternary phase. Every genuine seed has one common state, so a zero mask rejects the tape. A nonzero mask does not show a common exponent exists: private digits are still relaxed. The final check is the existing exact ternary and linked prime veto bank, with a prime ceiling of 30000. Every remaining tape through 75 fails.
 
 This connects the [Gilbreath shared-middle boxes](https://github.com/eliottcassidy2000/math/blob/07ba33e1b2af1650cec32e71e68ee2816303a5d8/research/fermat-gilbreath-shared-middle-parity-box-ceiling-replay.md), the [same-incidence crown ledger](https://github.com/eliottcassidy2000/math/blob/f3c847ab11b546c293a179300cf17b8e40e949ea/research/gilbreath-thirteen-wheel-capacity-195-named-deficit-ledger.md), and the [shtuka shared-digit tree](https://github.com/eliottcassidy2000/math/blob/9eea732e7156c29d07722866a385f3e02186ab9b/research/collatz-common-exponent-shared-digit-tree-and-cycle-tests.md): the operation retained is intersection on a named interface, not the product of separate yes/no answers. Here the interface is finite and covers the unmarked seeds too. The [Moore singleton veto](https://github.com/eliottcassidy2000/math/blob/04c6e12f6af8bbc6bcad57122157b43f09981f93/research/moore57-mixed-four-shore-singleton-neighborhood-veto.md) uses the same retention in the other direction, applying both modular and integral tests to one supported row.
 
@@ -22,6 +22,7 @@ This connects the [Gilbreath shared-middle boxes](https://github.com/eliottcassi
 | 72 | 832749317; 326 | 52496425; 24 | 957 | 2 | 0 |
 | 73 | 1181905728; 2953 | 71422299; 299 | 1462 | 7 | 0 |
 | 74 | 1660936269; 3305 | 96274879; 324 | 1061 | 3 | 0 |
+| 75 | 5454198703; 3684 | 348416132; 350 | 5155 | 14 | 0 |
 
 Every common-mask survivor is at landing 4. The length-69 dyadic sum reproduces the earlier full-ascent count 2,772,580. The linked prime visits at the new lengths use no prime greater than 9601.
 
@@ -33,7 +34,7 @@ Save the blocks as `scan.cpp` and `veto.cjs`. Compile and run as follows. The st
 
 ```sh
 g++ -O3 -std=c++17 scan.cpp -o scan
-for l in 69 70 71 72 73 74; do
+for l in 69 70 71 72 73 74 75; do
   ./scan "$l" "$l" > candidates.tsv
   node veto.cjs candidates.tsv
 done
@@ -282,5 +283,6 @@ const file=process.argv[2];const by={};
  if(z==="open")rec.open.push(t);
  else rec.veto[z]=(rec.veto[z]??0)+1;
 }
+for(const v of Object.values(by))assert(v.open.length===0);
 console.log(JSON.stringify(by));})();
 ```
