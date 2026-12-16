@@ -45,3 +45,25 @@ for(const [k,v,s] of [[95,2,20959],[96,12,6763],[97,61,4453]])if(JSON.stringify(
 if(Math.min(...R.map(r=>r.minimum))!==95||R.reduce((a,r)=>a+tail(r,95),0)!==4||
  R.reduce((a,b)=>a.avg<b.avg?a:b).s!==4453)throw Error("optimum");
 ```
+
+## Validation on the deeper cap-73 census
+
+I replayed the [exact branch-and-bound cap-73 list](https://github.com/eliottcassidy2000/math/blob/c4b8e8c9540df820fd4131af70cb9c0b310d7212/research/weil-gilbreath-shift-thirty-physical-wheel-frontier-through-73.md) and projected all 78 optimal twelve-endpoint classes back to their physical starts modulo 30030. They come from **4453 (6), 21673 (28), and 20959 (44)**. For the middle row it is the residue tuple (1,1,3,4,12) in prime order (3,5,7,11,13).
+
+Exactly 44 of the 78 also reach 95 at cap 29. They all pass through the *same* cap-29 prefix, namely the excluded half-offset residues (1,3,3,9,5,9,13,2,6) in prime order (3,5,7,11,13,17,19,23,29). Of the 4 global optima at cap 29, only that prefix reaches a cap-73 optimum. So keeping just the lowest-mean cap-13 row would retain 6 optimal deeper rows, whereas selecting by the extreme lower-tail probability keeps 44. Keeping all four minimum-count cap-13 rows still misses every cap-73 optimum from 20959. These are wheel-class counts, not prime-tuple frequencies.
+
+After defining `compute` and `P` from the linked cap-73 replay:
+```js
+let last;
+for(let j=1;j<=P.length;j++)last=compute(12,P.slice(0,j),last?.example??[]);
+const prefixes=new Map(), target="1,3,3,9,5,9,13,2,6";
+let shared=0;
+for(const row of last.opts){
+ const k=row.slice(0,5).join();
+ prefixes.set(k,(prefixes.get(k)??0)+1);
+ if(row.slice(0,9).join()===target)shared++;
+}
+if(last.best!==51||last.opts.length!==78||shared!==44||
+ prefixes.get("1,1,3,1,3")!==6||prefixes.get("1,1,3,4,12")!==28||
+ prefixes.get("1,3,3,9,5")!==44)throw Error("cap-73 projections");
+```
