@@ -35,3 +35,14 @@ Each height is positive; therefore they are the **complementary least positive n
 This gives a reversible transfer between two scales for the marked words: for each next parity b, on each rail either keep r or add 2^k, according to whether the old endpoint parity already equals b. Their new endpoints are the shortcut step applied to y or y+3^s respectively. Exactly one rail shifts its representative if s≥1, since y_++y_− is odd. No independent representative may be chosen at the next stage.
 
 For a fixed positive plus seed n and k with 2^k>n, its complementary minus witness is exactly 2^k−n. Non-descent of the plus seed through step k is equivalent to that witness ending at most 3^s−n at that step. This turns the proposed height comparison into a single named integral inequality, with the same witness at each scale as dictated above. It does not prove that this inequality must fail at some k for every n>1; the Marked Table construction by itself does not prove Collatz.
+
+## A complete ternary return orbit on a fixed odd-prefix family
+
+Take any nonzero word w and append t even symbols, keeping its s odd steps unchanged. Let y_+(t), y_−(t) be the endpoints of the new least-positive representatives. The integer return identity gives
+```
+y_+(t) = least positive residue of 2^(−t) y_+(0) modulo 3^s,
+y_−(t) = 3^s − y_+(t).
+```
+Indeed the numerator offset C_w is unchanged; the new denominator is 2^(k+t). Each terminal height is a unit modulo 3: only the last odd-step term of C_w survives reduction mod 3. Doubling has exact order 2·3^(s−1) modulo 3^s. One proof starts from v_3(4−1)=1 and uses the binomial expansion (or LTE) to obtain v_3(4^d−1)=1+v_3(d); odd exponents of 2 are not 1 modulo 3. Thus the endpoints on either rail visit **every unit in the ternary clock** once per period. After precisely 3^(s−1) steps the two marked endpoints exchange (the unique element of order two is −1). There is one even-tail length t in each period for which the least plus seed ends at 1, and another half a period later for which the least minus seed ends at 1. These lengths are in [0,2·3^(s−1)−1] in the first period. In particular s=3 gives the 27-clock with period 18 and the complementary swap after nine scales.
+
+This is a finite descent certificate for a *chosen least seed* in every such parity-prefix family. Except when the least seed already has an even tail of that length, appending even symbols can move the seed itself. Thus it cannot be read backwards as a descent certificate for any fixed seed in the cylinder. That distinction is exactly why the modular return proof can certify a selected positive seed but not every positive seed.
