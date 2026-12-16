@@ -25,3 +25,15 @@ The left side lies in [−ρ,ρ]. The summands have common sign s and absolute v
 A violating gap must contain a height below Y. Since Y≤B, it is an interior height. The open excursions between consecutive visits are disjoint in time, and the orbit does not repeat, so each violating gap can be charged to a different height below Y. This proves the budget. In a time block the other gaps are at least K+1 apart, giving the stated bound.
 
 The [integer numerator veto](https://github.com/eliottcassidy2000/math/blob/364127c874fbbcb11002bea878caf45359dde534/research/collatz-dynamic-ternary-endpoint-occupancy-logarithmic-gain.md) controls individual short lags by the affine numerator. Here an excursion failing the phase test must instead expend a separate low landing, analogous to charging a [named carry across the table seam](https://github.com/eliottcassidy2000/math/blob/6ea08b352fbc58bff19fb41dc7b2075c5b470c40/research/collatz-two-sided-odd-tables-one-bit-seam-eighth-density.md). This controls the lag schedule on one orbit; it does not imply eventual return or convergence.
+
+## A stronger weighted budget across the whole orbit
+
+Sum the log-carry charges instead of just counting deep valleys. For the lags k_r between consecutive visits to I, the same signed product gives
+```
+Σ_r ( ||k_r α|| − ρ )₊ ≪ Σ_j 1/x_j ≪ 1.
+```
+Excursion interiors (with the starting endpoint included and the final endpoint excluded) are disjoint, and the reciprocal sum over the whole nonrepeating orbit is uniformly finite by dyadic occupancy. Thus if Δ_K>ρ, the number of gaps of length at most K is **O(1/(Δ_K−ρ))**, not just the weaker count from charging one deep valley per gap. In a time block of N steps the visits satisfy
+```
+# visits ≤ 1 + N/(K+1) + O(1/(Δ_K−ρ)).
+```
+If q is a convergent denominator for α and ρ≤1/(4q), take K=q−1. The preceding convergent is a best approximation of the second kind, so Δ_K>1/(2q). This gives O(N/q+q) visits along every such block. By contrast the valley-count version also tells where an exceptional excursion must go. The weighted version prices its magnitude and spends it only once per trip.
