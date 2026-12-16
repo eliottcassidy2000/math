@@ -5,11 +5,11 @@ The [two-error reserve frontier](https://github.com/eliottcassidy2000/math/blob/
 | Reserve primes | Located missing reports | Adaptive: two hidden losses | Adaptive: one each | Adaptive: two false alarms | Fixed, all three cases |
 |---:|---:|---:|---:|---:|---:|
 | 561 | 0 | 6 | 5 | **4** | 6 |
-| 561 | 1 | 12 | 10 | **8** | 12 |
+| 561 | 1 | 12 | 10 | **8** | 13 |
 | 562 | 0 | 3 | 3 | 3 | 3 |
 | 562 | 1 | 6 | 6 | 6 | 7 |
 
-The two 561-prime profiles tie at every adaptive entry, even though their fixed costs with a marked erasure are 13 and 12. These are exact **on the already optimized symmetric-two-error profiles**. No global storage lower bound for directional faults follows; additional profiles excluded by the symmetric problem could become viable. The outcome is a surviving CRT class, not the hidden set of actual losses.
+The two 561-prime profiles (zero-based rows 0 and 5 in the replay) tie at every adaptive entry and both have fixed cost 13 with a marked erasure. Fixed cost 12 occurs on rows 1 and 6, which each use 562 reserves. These are exact **on the already optimized symmetric-two-error profiles**. No global storage lower bound for directional faults follows; additional profiles excluded by the symmetric problem could become viable. The outcome is a surviving CRT class, not the hidden set of actual losses.
 
 ## Why the fixed costs forget direction and feedback does not
 
