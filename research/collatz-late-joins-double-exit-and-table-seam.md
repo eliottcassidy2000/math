@@ -1,6 +1,6 @@
 # Closing a long signed Collatz ascent from a smaller source
 
-This follows the [signed multiplication-table atlas](https://github.com/eliottcassidy2000/abstract-structures/blob/856e86eb0c6ddfd7bbe3dc5c7eefceb8f86a1377/abstract-concepts/collatz-signed-table-overlap-and-return-quotient-spectrum.md), the [first pooled exit boundary](https://github.com/eliottcassidy2000/math/blob/d8020a23103c1d3806f9a5e464e3b94882da1d08/research/collatz-first-pooled-exit-prefix-lattice.md), and the [old smaller-source compiler](https://github.com/eliottcassidy2000/math/blob/27fe7d0ace059d16d281f301fa45861647632ccc/05-knowledge/results/collatz_bulk_descent_receipts_square_spine_height_code_20261209.md). The old one-edge inverse was limited to a rotation window; the constructions here let the comparator branch grow with the ascent. Neither requires a forward drop at the meeting.
+This follows the [signed multiplication-table atlas](https://github.com/eliottcassidy2000/abstract-structures/blob/856e86eb0c6ddfd7bbe3dc5c7eefceb8f86a1377/abstract-concepts/collatz-signed-table-overlap-and-return-quotient-spectrum.md), the [first pooled exit boundary](https://github.com/eliottcassidy2000/math/blob/d8020a23103c1d3806f9a5e464e3b94882da1d08/research/collatz-first-pooled-exit-prefix-lattice.md), and the [old smaller-source compiler](https://github.com/eliottcassidy2000/math/blob/27fe7d0ace059d16d281f301fa45861647632ccc/05-knowledge/results/collatz_bulk_descent_receipts_square_spine_height_code_20261209.md). The old one-edge inverse was limited to a rotation window; the constructions here let the comparator branch grow with the ascent. Neither requires a forward drop at the meeting. [Sabit independently found the double-exit splice and a one-exit class in parallel](https://app.slack.com/archives/C0CR5PHT4LR/p1797430570469429). This note adds the reduction to a single pair for every one-exit class and the resulting first-hit census.
 
 ## Two trailing even shortcuts always give a smaller-source join
 
@@ -24,7 +24,7 @@ The first possible affine depth is 6. Through H=20 on the plus rail, 130276 of t
     16384 16384 12288 12288 10240 8704 7936 7168
     6720 6208 5792 5448 5148 4890 4678.
 
-The condition b≥2 occupies exactly half of the starting cylinder at each fixed a≥3. Conditional on b=1, the k phase is uniform mod 2^20 by the odd CRT multiplier. These two explicit tests therefore cover 1/2+130276/2^21 = 56.21223…% of seeds at each fixed opening run length a≥3 (as a relative natural density). This is a guaranteed lower bound for this design, not an upper bound on all possible joins.
+The condition b≥2 occupies exactly half of the starting cylinder at each fixed a≥3. Conditional on b=1, the k phase is uniform mod 2^20 by the odd CRT multiplier. These two explicit tests therefore cover 1/2+130276/2^21 = 56.21204…% of seeds at each fixed opening run length a≥3 (as a relative natural density). This is a guaranteed lower bound for this design, not an upper bound on all possible joins.
 
 ```python
 H = 20
