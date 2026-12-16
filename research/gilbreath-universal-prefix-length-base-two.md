@@ -31,3 +31,5 @@ The [joint-legality atlas](https://github.com/eliottcassidy2000/abstract-structu
 * [Flip-hierarchy archive](https://github.com/eliottcassidy2000/math/commit/88a3c7a0da32b37ccabd45f162b8fa3bbdddef4f) separates pair effects from full interaction layers. Here the freely chosen middle layer is what supplies the counting obstruction.
 
 The polynomial factor and the optimal cost for individual complexes remain open. Neither the encoding nor the constructions assert an occurrence among actual consecutive primes.
+
+**Later refinement.** The [unlabeled-incidence bound](https://github.com/eliottcassidy2000/math/blob/55b110bd20576c2211b6729e455c5b2925d97c28/research/gilbreath-universal-prefix-lower-bound-unlabeled-incidence.md) and [independent slot-entropy proof](https://github.com/eliottcassidy2000/abstract-structures/blob/8148e0aafdce6bedb1c66e6e7d943336cf19f201/concepts/guarded-computation/gilbreath-universal-prefix-slot-entropy-and-moment-code.md) strengthen the lower bound to Ω(M_n/log n) by retaining equality types of optional slots rather than labeling their residues. This improves the polynomial factor; the exact base-two rate above is unchanged.
