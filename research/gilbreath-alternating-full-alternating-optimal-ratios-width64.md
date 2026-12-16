@@ -1,6 +1,6 @@
-# Alternating–full–alternating Gilbreath seam: exact optimal ratios through width 64
+# Alternating–full–alternating Gilbreath seam: exact optimal ratios through width 128
 
-The [fixed-ratio three-block wheel](https://github.com/eliottcassidy2000/math/blob/85d270ea440e2d8d7468e5613494acd68673e83d/research/gilbreath-alternating-full-alternating-third-wheel.md) keeps the first depth-b hit and showed that varying the filler-to-mark ratio helps at width 8. Here is an exact divisibility reduction for arbitrary dyadic width and the optimal variable ratios through 64.
+The [fixed-ratio three-block wheel](https://github.com/eliottcassidy2000/math/blob/85d270ea440e2d8d7468e5613494acd68673e83d/research/gilbreath-alternating-full-alternating-third-wheel.md) keeps the first depth-b hit and showed that varying the filler-to-mark ratio helps at width 8. Here is an exact divisibility reduction for arbitrary dyadic width and the optimal variable ratios through 128.
 
 Take positive even filler C and scale K with 3∤C. On the first and third blocks of width b use (C+K,C) repeated b/2 times; the middle block is b copies of F=C+5K. Require the first hit above C+K to be at depth b, equivalently C<3K by the [mixed-seam calculation](https://github.com/eliottcassidy2000/math/blob/20881af7cd8963630150a9b01d18cf24f0ce8e5d/research/gilbreath-mixed-pascal-mask-common-first-hit-admissible.md). Let P be the product of the primes through b+1.
 
@@ -10,6 +10,7 @@ Take positive even filler C and scale K with 3∤C. On the first and third block
 | 16 | 13 | 14:5, 4:7 | 6,636,630 |
 | 32 | 12 | 11:5 | 2,406,725,881,560 |
 | 64 | 32 | 11:17 | 3,753,228,203,501,023,071,464,640 |
+| 128 | 351 | 178:175 | 351P |
 
 ## Why P divides the middle gap, and P/3 divides both other scales
 
@@ -25,7 +26,7 @@ function solve(b,L){
  const P=Array.from({length:b+2},(_,i)=>i).filter(prime).reduce((a,p)=>a*BigInt(p),1n);
  const Ps=Array.from({length:3*b+2},(_,i)=>i).filter(p=>p>b+1&&prime(p));
  const T=Ps.map(p=>{
-  let tab=new Uint8Array(p*p),seen=new Uint16Array(p),S=0;
+  let tab=new Uint8Array(p*p),seen=new Uint32Array(p),S=0;
   for(let f=0;f<p;f++)for(let n=0;n<p;n++){
    let c=(f-5*n+5*p)%p, x=0,h=1;S++;seen[0]=S;
    for(let j=0;j<3*b;j++){
@@ -48,7 +49,7 @@ function solve(b,L){
  }
  return {b,P:String(P),noneThrough:L};
 }
-const expected=[[8,13,[5]],[16,13,[5,7]],[32,12,[5]],[64,32,[17]]];
+const expected=[[8,13,[5]],[16,13,[5,7]],[32,12,[5]],[64,32,[17]],[128,351,[175]]];
 for(let [b,m,n] of expected){
  const res=solve(b,m);
  if(res.M!==m||res.n.join()!==n.join())throw Error("height or ratio at "+b);
