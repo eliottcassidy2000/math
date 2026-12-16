@@ -26,9 +26,9 @@ The fourth product adds 2R+1. On the minus rail the low k bits go from 1 to 2 wi
 
 Binary search that fourth cell at the inter-band guard bits, using ceil(log_2 G) bit reads, to nominate a band. Ask a locator for the nominated band at each of two distinct other cells. If the two locators are both 1 the nomination is correct, since both could not falsely activate an inactive band; now three independent class bits suffice. If the two replies split, the nomination is also correct: a wrong nomination would make the fourth cell faulty, leaving both verification cells clean and zero. Here the split identifies the bad verifier, and one clean class bit finishes. If both replies are zero, the nomination is wrong and the fourth cell is faulty; the other cells are clean, so one A-only bit per remaining band suffices. Consequently the plus adaptive cost is at most
 ```
-min(previous band-local bound, ceil(log_2 G)+max(5,G+1)).
+min(three-local-cell bound, ceil(log_2 G)+max(5,G+1)).
 ```
-It is at least G: fix the fourth cell as adversarial and follow the all-zero normalized transcript in all other cells; an untouched band leaves both classes possible. In particular the plus adaptive budget is G+O(log G), unlike the minus budget 2G at large G. The exact plus additive term is not claimed. The inter-band threshold does not affect the fixed 3G proof, which only uses the within-band class differences.
+The three-local-cell bound is 3, 5, or 2G respectively: the split case can read two different class bits in its single remaining clean cell, and the small replay also succeeds with just three cells. It is at least G: fix the fourth cell as adversarial and follow the all-zero normalized transcript in all other cells; an untouched band leaves both classes possible. In particular the plus adaptive budget is G+O(log G), unlike the minus budget 2G at large G. The exact plus additive term is not claimed. The inter-band threshold does not affect the fixed 3G proof, which only uses the within-band class differences.
 
 ## What transfers to the Moore and Platonic pictures
 
@@ -38,7 +38,7 @@ For diameter two the Moore count is 1+d+d(d-1)=1+d²; the degree-two example is 
 
 State 0 means no discrepancy for that candidate; states 1 through 4 name the cell that must be faulty; 5 means that candidate is impossible. An erroneous reply in any other cell eliminates it. The query function is A-only, B-only or common locator on the chosen band and cell.
 ```js
-function f(G,n){let Q=[];for(let j=0;j<G;j++)for(let c=0;c<4;c++)for(let t=0;t<3;t++)Q.push([j,c,t]);let memo=new Map(),calls=0;
+function f(G,n,C=4){let Q=[];for(let j=0;j<G;j++)for(let c=0;c<C;c++)for(let t=0;t<3;t++)Q.push([j,c,t]);let memo=new Map(),calls=0;
 function rec(S,n){calls++;let a=false,b=false;for(let i=0;i<S.length;i++)if(S[i]<5){if(i%2)b=true;else a=true;}if(!a||!b)return true;if(!n)return false;
 let k=n+"|"+S.join("");if(memo.has(k))return memo.get(k);
 for(let [j,c,t] of Q){let next=[[],[]];for(let i=0;i<S.length;i++){let u=S[i],v=(i>>1===j&&(t===2||i%2===t))?1:0;next[v][i]=u;next[1-v][i]=u===0?c+1:u===c+1?u:5;}if(next.some(x=>x.every((u,i)=>u===S[i])))continue;if(rec(next[0],n-1)&&rec(next[1],n-1)){memo.set(k,true);return true;}}
@@ -46,6 +46,6 @@ memo.set(k,false);return false;
 }
 return [G,n,rec(Array(2*G).fill(0),n),calls,memo.size];}
 for (const [g,d,w] of [[2,4,false],[2,5,true],[3,6,true]]) {
-  const row=f(g,d); if(row[2]!==w)throw Error(JSON.stringify(row)); console.log(row);
+  for(const cells of [3,4]) { const row=f(g,d,cells); if(row[2]!==w)throw Error(JSON.stringify(row)); console.log(cells,row); }
 }
 ```
