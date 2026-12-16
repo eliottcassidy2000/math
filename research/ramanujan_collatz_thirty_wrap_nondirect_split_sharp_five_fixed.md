@@ -1,6 +1,6 @@
 # The third 30-wrap pentagon split needs exactly five fixed raw reads
 
-The [two direct-vote splits](https://github.com/eliottcassidy2000/math/blob/e8ce32ff30a98503b8f7f4126fc4b664813eef6d/research/collatz-petersen-raw-parity-three-five-square-locators.md) need three reads for one fault. For the remaining pentagon {0,1,3,4,9} versus its complement, [the earlier eight-cell construction](https://github.com/eliottcassidy2000/math/blob/ca14abc1ab3d38a2699bb80cd5cc447bb6c4db92/research/ramanujan_collatz_petersen_thirty_wrap_raw_class_decoder.md) admits a sharper result: **five is the exact fixed budget for one wrong report**, on either rail for all sufficiently large roots of this 30-wrap placement. It does not test lower versus higher order, realize all fifteen Petersen edges, or settle the unrestricted adaptive budget.
+The [two direct-vote splits](https://github.com/eliottcassidy2000/math/blob/e8ce32ff30a98503b8f7f4126fc4b664813eef6d/research/collatz-petersen-raw-parity-three-five-square-locators.md) need three reads for one fault. For the remaining pentagon {0,1,3,4,9} versus its complement, [the earlier eight-cell construction](https://github.com/eliottcassidy2000/math/blob/ca14abc1ab3d38a2699bb80cd5cc447bb6c4db92/research/ramanujan_collatz_petersen_thirty_wrap_raw_class_decoder.md) admits a sharper result: **five is the exact fixed budget for one wrong report**, on either rail for all sufficiently large roots of this 30-wrap placement. It does not test lower versus higher order, realize all fifteen Petersen edges, 
 
 Index the 20 possible hidden orders by 2i (lower) and 2i+1 (upper). The class mask is 787407. Removing publicly known product parity turns each report into floor-quotient parity. Complementing an entire query word leaves distances unchanged. Its failure set is the collection of opposite-class pairs it does not separate. Four queries correcting one error would have pairwise disjoint failure sets. There is no empty failure set, so repeating a profile cannot help in four. The exact sweep includes even real products that may not admit square factors. Both rails give 374 normalized patterns, and the pairwise-disjoint graph has five triangles and no four-clique.
 
@@ -49,5 +49,24 @@ for(const [i,j] of P)
 for(const [m,a,b] of [[1048572,242,252],[1047612,297,312],[787404,6688,6720],[262128,7128,7176]]){
   const r=norm(T.reduce((s,[u,v],i)=>s|((Math.floor((a+b)*v/(2*L*u))&1)*3<<(2*i)),0));
   if(r!==m)throw Error('midpoint');
+}
+```
+
+## Sharp feedback budget: four
+
+Since no one raw profile completely separates the classes, any possible first query has opposite-class inputs with the same true bit. On that common first reply both can still use their one lie. Two more queries cannot distinguish them: if their next true bits agree, take that answer and spend a lie if necessary on the last answer; if they differ, take the true bit of the first input and then the true last bit of the second. This always admits a shared transcript. Thus depth three is impossible.
+
+The decision tree below uses the same four midpoint windows. A node is [normalized word, slope-window numerators, zero subtree, one subtree], with leaves class 0 and 1. The known baseline complement is determined by the publicly specified reference order m0, never by the hidden order. On repeat visits to one profile, pick the next diagonal square near its midpoint, not the earlier cell. A path uses at most four squares, so all lie in their windows for sufficiently large M. Replay all 20 boards with the lie on each possible queried position or no lie.
+
+```js
+const tree=[1047612,[297,312],[1048572,[242,252],1,[1047612,[297,312],1,[787404,[6688,6720],0,1]]],[787404,[6688,6720],[262128,[7128,7176],[262128,[7128,7176],1,0],0],[787404,[6688,6720],[787404,[6688,6720],0,1],1]]];
+for(let h=0;h<20;h++)for(let fault=-1;fault<4;fault++){
+  let t=tree,k=0;
+  while(Array.isArray(t)){
+    const [m,interval,z,o]=t;
+    const a=(m>>h&1)^(k++===fault);
+    t=a?o:z;
+  }
+  if(k>4||t!==(787407>>h&1))throw Error('decision tree');
 }
 ```
