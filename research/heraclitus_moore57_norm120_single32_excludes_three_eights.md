@@ -1,6 +1,6 @@
 # Three eight-vertex class components cannot sit in the norm-120 single-32 packet
 
-The single-32 [marked quotient census](https://github.com/eliottcassidy2000/math/blob/ecfc53da4fffe093714765493e2545086c7070e1/research/moore57-norm120-single32-class-component-signatures.md) leaves class signature 4+8+8+8 among six possibilities. **This signature is impossible at the binary level.** Each of the three size-eight word-deficiency components would be a cubic graph W with the adjacency list in the replay below. Their shared size-32 letter component would have to admit three jointly compatible covers of W. Every pairwise projected cover is legal and uniquely determined, but no triple can assemble to the required connected 32-vertex component.
+The single-32 [marked quotient census](https://github.com/eliottcassidy2000/math/blob/ecfc53da4fffe093714765493e2545086c7070e1/research/moore57-norm120-single32-class-component-signatures.md) leaves class signature 4+8+8+8 among six possibilities. **This signature is impossible at the binary level.** Each of the three size-eight word-deficiency components would be a cubic graph W with the adjacency list in the replay below. Their shared size-32 letter component would have to admit three jointly compatible covers of W. Each pairwise projected cover is locally legal and uniquely determined, but it has four connected components of size eight, not one connected component of size 32. The triple compatibility check also fails.
 
 The premises are conditional on the hypothetical Moore graph and its norm-120 integral −8 support; the conclusion only excludes this marked chart.
 
@@ -10,13 +10,13 @@ By the [binary 16-column screen](https://github.com/eliottcassidy2000/math/blob/
 
 A nonzero 8-by-8 contact block is a bipartite 2-regular graph. A component with 2l vertices projects on either shore to a cycle of length l, so its type A or B is the same seen from either shore. The diagram of which three word components meet which three class components is a six-cycle (simple two-regular on three vertices per shore). Each row and each column has both types, by the same local screen applied to the transposed incidence. Thus the types alternate around this six-cycle. At the shared class of each pair of word components, use type A from the first component and B from the next; reversing the order handles the other overall orientation. Independent relabeling of each word component puts its local pair exactly in the canonical form used below.
 
-## Pair covers and a forced third coordinate
+## The forced pair graph already excludes the case
 
 In the single-32 packet, the binary incidence from each size-eight word component to the size-32 letter component is an exact covering map from the letter deficiency graph to W: in that block the column degree is one and the intertwiner says every letter vertex sees its three neighbors mapped bijectively to the neighbors of its label. For any pair of word components every word pair needs exactly one common target neighbor. The only shared targets are their common size-eight class and the size-32 letters. Consequently align the two class graphs by one of their isomorphisms. The intended 32 paired letter labels are exactly those pairs of words that did not already meet in the shared class.
 
-There are 16 such isomorphisms. For each one, the 32 paired labels have pairwise-disjoint common-target incidence as required, and at every paired label (a,b) there is **exactly one** allowable matching of the three W-neighbors of a to the three W-neighbors of b that stays within the paired-label relation. The matchings reciprocate, so this uniquely determines each proposed pair-cover graph.
+There are 16 such isomorphisms. For each one, the 32 paired labels have pairwise-disjoint common-target incidence as required, and at every paired label (a,b) there is **exactly one** allowable matching of the three W-neighbors of a to the three W-neighbors of b that stays within the paired-label relation. The matchings reciprocate, so this uniquely determines each proposed pair-cover graph. In all 16 alignments this graph is a disjoint union of **four connected components of order eight** (the replay checks this directly). Since both projections together are injective on the 32 distinct letter labels and use exactly the listed 32 pairs, the projection is an isomorphism of the letter graph onto the forced pair graph, not a nontrivial covering. This already excludes a connected order-32 letter component.
 
-Now choose alignments for all three pairs. A possible letter vertex is a triple (a,b,c) whose three projections lie in the respective pair relations. Its neighbor over a specified adjacent (a',b') is forced: the b'-edge in the second pair cover gives c', and the third pair cover must close via the edge (c,a)–(c',a'). If this fails, the triple cannot occur. The optional triples have a symmetric proposed adjacency, with an absent required neighbor marked as a failure. A connected compatible 32-vertex cover would therefore be a whole 32-vertex component of this triple graph, free of absent-neighbor marks, and all three projections would be bijective on it.
+For an independent refinement, choose alignments for all three pairs. A possible letter vertex is a triple (a,b,c) whose three projections lie in the respective pair relations. Its neighbor over a specified adjacent (a',b') is forced: the b'-edge in the second pair cover gives c', and the third pair cover must close via the edge (c,a)–(c',a'). If this fails, the triple cannot occur. The optional triples have a symmetric proposed adjacency, with an absent required neighbor marked as a failure. A connected compatible 32-vertex cover would therefore be a whole 32-vertex component of this triple graph, free of absent-neighbor marks, and all three projections would be bijective on it.
 
 Over all 16³=4096 alignments, exactly half yield even a component with no missing neighbor and injective projections. In those alignments **every such component has only eight vertices**. No connected 32-vertex letter component exists.
 
@@ -53,6 +53,16 @@ return {align,summary,kept};
 const all=pair(data);
 if(all.align.length!==16||all.kept.length!==16||
  all.summary.some(s=>String(s)!=="1,1,32"))throw Error("pair ledger");
+for(const [z,W,Q] of all.kept){
+ const seen=new Set(),sizes=[];
+ for(let i=0;i<32;i++)if(!seen.has(i)){
+  const P=[i];seen.add(i);
+  for(let j=0;j<P.length;j++)for(let k=0;k<32;k++)
+   if((BigInt(Q[P[j]])>>BigInt(k)&1n)&&!seen.has(k)){seen.add(k);P.push(k);}
+  sizes.push(P.length);
+ }
+ if(String(sizes)!=="8,8,8,8")throw Error("pair connectivity");
+}
 function triple(in0){
 const R=in0.map(([z,W,Q])=>{
  const uid=new Int8Array(64).fill(-1);W.forEach(([a,b],j)=>uid[8*a+b]=j);
@@ -92,4 +102,4 @@ if(out.checked!==4096||out.non!==2048||out.max!==8||out.output!==0||
 console.log(out);
 ```
 
-The result identifies where the quotient loses information: every pair of contacts can be realized as a connected pair cover, but the third projected adjacency forces the wrong component sizes. The independent [exclusion of 4+12+12](https://github.com/eliottcassidy2000/math/blob/997bcda54a450ef35a7138332c2daa17c0486a68/research/moore57-norm120-single32-excludes-4-12-12.md) handles a different signature. Along with the binary class-16 obstruction, the single-32 chart is now narrowed to 12+16, 4+24, and 28 at this stage. Neither these survivors nor the ambient Moore graph have been constructed.
+The result identifies where the quotient loses information: every pair of contacts passes the local neighbor-matching check, but even its uniquely assembled pair graph has the wrong component sizes, as does the full triple test. The independent [exclusion of 4+12+12](https://github.com/eliottcassidy2000/math/blob/997bcda54a450ef35a7138332c2daa17c0486a68/research/moore57-norm120-single32-excludes-4-12-12.md) handles a different signature. Along with the binary class-16 obstruction, the single-32 chart is now narrowed to 12+16, 4+24, and 28 at this stage. Neither these survivors nor the ambient Moore graph have been constructed.
