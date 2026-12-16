@@ -46,3 +46,22 @@ For the adjacent apices at common depth t, the two jump supports are B_n and 1+B
 row-local interval reads, compared with 3^r+1 for independent banks. At depth eight: 23 versus 28. The shared savings tend to one quarter. These lower bounds are separate-row oracle bounds, not against joint reads across dynamically linked rows.
 
 This concerns the first two **bulk half-gap** apices and their simultaneous mod-four residue, not two independent odd walls. Euclid's one-report reduction applies to overlaps of the *unhalved* prime-difference row while the leftmost position remains the only odd entry; the absence of other odd overlaps there is not a constraint on the halved bulk rows. Also, [the actual prime-window flux collision](https://github.com/eliottcassidy2000/math/blob/6cfafaa73e8669bba6217acc56c07e00a9e33ad6/research/gilbreath-staggered-overlap-prime-window-collision.md) distinguishes apices 3 and 1, so a mod-four certificate distinguishes that pair without asking for the entire endpoint flux. This does not certify high-residue safety.
+
+## Closed form for Hadamard's mod-eight counts
+
+[Hadamard's computations](https://github.com/eliottcassidy2000/math/blob/10631edaa662950c48602951731663908c69ad2b/research/gilbreath-optimal-contiguous-pools-for-pascal-overlap.md) give 1,2,6,19,61,196,628. At dyadic depth 2^r the exact scalar count for r>=1 is
+```
+C_r = [1+(2r+19)3^(r-2)]/4,
+```
+with C_0=1. In fact C_r-C_(r-1)=(r+10)3^(r-3) for r>=2. Thus the extra modulus costs asymptotically a factor r/9 over the mod-four count, in this scalar model.
+
+Proof: work mod four on prefix coefficients and set A_n(X)=(1+X)^n, B_n(X)=(1-X)A_n(X). Write a_n,b_n for their numbers of nonzero coefficients, and a_n^odd,b_n^odd for their numbers of odd coefficients. The B_n coefficients are the padded jumps up to global sign, and reflection gives opposite pairs. Thus the row optimum is b_n/2, including when a nonzero residue is its own negative. Write eps=n mod 2. From A_(2n)=A_n(X^2)+2 eps X A_(n-1)(X^2), with the second term omitted for even n, obtain
+```
+a_(2n)   = a_n + eps a_(n-1)^odd,
+b_(2n)   = 2a_n if n even, 2b_(n-1) if n odd,
+a_(2n+1) = b_(2n),
+b_(2n+1) = b_n + eps b_(n-1)^odd.
+```
+For the middle identities, when n is odd substitute A_n=(1+X)A_(n-1): the two parity subsequences are signed copies of B_(n-1); when n is even they are signed copies of A_n. Also a_(2k)^odd=a_k^odd and b_(2k)^odd=2a_k^odd by the one-bit expansion mod two. The sum of a_k^odd over k<2^j is 3^j.
+
+Use T_r=sum_(n<2^r) a_n. The sum of a_(2n) for 0<=n<2^(r-1) equals T_(r-1)+3^(r-2) for r>=2. The sum of b_(2n) on that range is 2T_(r-1) because every consecutive even/odd input pair 2k,2k+1 contributes 2(a_(2k)+b_(2k))=2(a_(2k)+a_(2k+1)). Therefore T_r=3T_(r-1)+3^(r-2), giving T_r=3^r+(r-1)3^(r-2) from T_1=3. Summing the odd b identity adds sum_(n<2^(r-1)) b_n + 2·3^(r-2) to the even b sum. Dividing the result by two yields C_r=C_(r-1)+T_(r-1)+3^(r-2), with C_1=2, as claimed. No height conjecture enters.
