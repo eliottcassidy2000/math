@@ -29,3 +29,24 @@ Fix u=3/4. There is a unique positive solution t of R(t,u)=1 before either loop 
 For at most D debt, delete the at most D charged hops, each of duration ≤D+3, and choose their positions. The zero-debt blocks pay O(t^(−m)) at their respective durations; the product of the deleted-hop weights and duration factors is bounded by a D-dependent constant. This gives O_D((1+k)^D t^(−k)) for the weighted count. Each path with |o−αk|≤C has weight at least a constant times u^(αk), so its unweighted count is O_D((1+k)^D(t u^α)^(−k)). The exponent −log₂t−α log₂u is 0.511620007… and hence less than 0.511621. For an optional sharper numerical value, taking the single fixed tilt u=0.72413 instead gives exponent approximately 0.511421582; the same positive-root method proves its bound, without assuming a saddle-point limit theorem.
 
 Finally a named path fixes one input dyadic residue class (and also its head residue mod 45), so it contributes at most 1+L/2^k start heights in the interval. The proof does not guarantee a near return at the chosen lag and does not infer this smaller exponent for an orbit that keeps leaving its band.
+
+
+## Local saddle estimate: a square-root gain, and sharp formal entropy
+
+The duration k and the exact odd count carry a local point-mass cost. Let u₀ be the positive tilt satisfying
+```
+R(t₀,u₀)=1,     u₀ R_u(t₀,u₀)/(t₀ R_t(t₀,u₀)) = α.
+```
+It lies numerically near u₀=0.72412823 and t₀=0.85998990. More intrinsically, the ratio on the left is the expected odd count per expected duration under first-return weights p_(j,o)=[z^j u^o]R ·t₀^j u₀^o. It is continuous and strictly increasing as a function of ln u at the positive root: its derivative is the variance of o−(mean ratio)j divided by the expected duration. The variance is positive since duration six occurs with both four and five hops. The ratios at u=1/2 and u=1 are respectively below 0.55 and above 0.70 (by substitution of the positive roots), so there is a unique tilt between them giving α.
+
+Put η=−log₂t₀−α log₂u₀≈0.51142158. For at most D debt and |o−αk|≤C the correct upper bound for the number of admissible duration-k words is
+```
+O_(D,C)((1+k)^(D−1/2) · 2^(ηk)).
+```
+At D=0 and o the nearest integer to αk this is sharp in the **finite address language**. It need not be sharp for actual comparable-height returns on one fixed orbit.
+
+Here are the pole details of the local bound (cf. [Flajolet and Sedgewick, Chapter IX](https://ac.cs.princeton.edu/home/)). The hub transfer series is 1/(1−R). A zero of 1−R on |z|=t₀, |u|=u₀ would force every term of R to have phase zero, by equality in the triangle inequality. The supports (6,4) and (6,5), recording duration and odd count, first force the phase of u to vanish. Then (4,3) and (9,4) force the phase of z to vanish. Thus the pole is jointly aperiodic. The portions avoiding the hub have only the subcritical loop factors already described.
+
+Write T(v)=ln(t(e^v)). The positive pole extends analytically near v₀=ln u₀, and implicit differentiation gives T'(v₀)=−α and T''(v₀)=−σ², where σ²=E[(o−αj)²]/E[j]>0 under the return weights. Hence |t(u₀ exp(iψ))|≥t₀ exp(cψ²) for small ψ. The pole expansion there gives duration-k coefficients of size O(t₀^(−k) exp(−ckψ²)), plus an exponentially smaller remainder. Away from ψ=0 the joint aperiodicity and compactness give a uniform pole-free annulus beyond radius t₀. Fourier inversion in ψ now gives an O(k^(−1/2)t₀^(−k)) bound for an individual odd count after weighting by u₀^o. For the hub-to-hub series, the residue at ψ=0 is positive; when |o−αk| is bounded, scaling ψ by sqrt(k) gives a positive Gaussian integral and a matching asymptotic. These are actual finite CRT addresses, since the hub start determines the mod-45 mark and the named parity word fixes its dyadic class.
+
+For positive debt, fix the lengths and identities of deleted hops as before. One remaining zero-debt block has length Ω_D(k). Apply the single-count bound to that block, after all other blocks' odd counts are named; sum those other counts using their original weighted total bounds. This gains k^(−1/2) in every placement, so the old k^D placement cost remains. Multiplying by the per-word seed progression bound gives the corresponding improvement for actual near-return counts.
