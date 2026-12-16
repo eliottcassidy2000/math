@@ -34,4 +34,4 @@ check(82,2);check(20,4);
 
 Let u>=v denote the fractions of doubled rows and columns. Transpose if needed. Across doubled rows the total missing pairs (divided by the entire row population) is at most 28(1−v). The pointwise defect is at least **144−62k**, which at k=0,1,2 gives 144,82,20 and is negative thereafter. Thus
 `B(u,v)<=23284−3348u+5040v−max(0,144u−1736(1−v))`.
-It is increasing in v, and at v=u also increasing, so its maximum is 24832 at u=v=1. With n=56(55−m), centered Cauchy–Schwarz gives rank >= m+1+ceil((56n−3136)^2/(24832n−3136^2)). The minimum is 230 over m<=36, and 239 over m<=34. This does not decide existence and still requires both Gewirtz marks.
+It is increasing in v. At v=u the slope is positive before, and negative after, the breakpoint u=1736/1880. Thus its maximum is 23284+1692·1736/1880 = 24846.4. With n=56(55−m), centered Cauchy–Schwarz gives rank >= m+1+ceil((56n−3136)^2/(24846.4n−3136^2)). The minimum is 230 over m<=36, and 239 over m<=34. This does not decide existence and still requires both Gewirtz marks.
