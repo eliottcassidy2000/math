@@ -33,3 +33,28 @@ for(const P of [8,16,32,64,128]) {
   console.log(P,r[P-2]);
 }
 ```
+
+## Exact edit-depth and weak realization costs
+
+For P>=16 the full penultimate quotient first appears when edit gates of height P/4 are available; at P=8 the cutoff is 3. This equals the [midpoint edit-depth cutoff](https://github.com/eliottcassidy2000/math/blob/898ba30e49bc1568208ef9bde3ed2c8a12df3789/research/gilbreath-midpoint-rule90-sharp-quarter-depth.md), but the quotient measured at that cutoff is different. The boundary placement depth and the subsequent edit depth are separate budgets.
+
+Sufficiency: the adjacent binary swaps used in the within-slice proof have lifted heights 2,4,...,P/4; add the height-three four-source gates above. For necessity put H=P/2 and assume u<P/4. An even-height active gate is unchanged from the positive reference, and decomposes into adjacent-bit swaps at bit positions j,j+1 with 2^j<=u. Such swaps cannot cross the half cut because j+1<log2(H). An odd-height mask splits into adjacent pairs by the lowest bit of the submask. A pair can straddle the cut only if it is {H−1,H}. If it does, write i=H−1−s with s even, s a submask of u, and t=u−s odd. Here n−i=H−t and the factorial valuation formula gives valuation log2(H): the binary weights of n and i are respectively log2(P)−wt(u) and log2(H)−wt(s), while wt(H−t)=log2(H)−wt(t)+1. Thus it is not a one-carry response. Also (h−u)−i=H−1−t; both this number and i have the P/4 bit set since s,t<P/4. Their sum carries, so i is not a submask of h−u. This gate is inactive. Hence the low-half total parity is conserved below P/4, excluding the same-parity pair {1,H+1} which is present in the final quotient. At P=8 height two supplies just the two one-parity swap pairs; height three supplies the rest.
+
+There is also a **quadratic** sharp peak cost with ties allowed, versus the [exponential binomial weak cost at the midpoint](https://github.com/eliottcassidy2000/math/blob/1b53400faaa84e1b27ed2293c8e97fdba24bdb17/research/gilbreath-midpoint-negative-height-catalan-barrier.md). In positive integer source units, demand exactly one strictly negative right-minus-left comparison, at (P−2,0); all others are nonnegative. The least possible peak is **2 + C(P−2,2)**. Row P−2 has two entries, the first at least 1 from the negative mark, the second at least the first because their final comparison is nonnegative. Its predecessor of length three is at least [1,0,1] pointwise: with middle b>=0 and two entries x,y>=1 the predecessor is [b+x,b,b+y]. Choose [1,1] to attain the lower bound. Below that predecessor all inverses are prefix summations with independent nonnegative initial constants; minimize with constants zero except the source constant 1. The resulting source is nondecreasing. The last entry after P−3 summations is 1 from the source constant, plus C(P−2,P−4) from the unit at index 0 and C(P−4,P−4) from the unit at index 2. This only prices the weak integer reference; it is not a prime-gap height bound in the converse direction.
+
+Additional exact replay (depth cap and weak peak):
+
+```js
+function ranks(P,U){
+let C=[[1]];for(let n=1;n<P;n++)C.push(Array.from({length:n+1},(_,i)=>((C[n-1][i-1]??0)+(C[n-1][i]??0))&3));
+let gs=[];for(let u=1;u<=U;u++)for(let i=1;i<P-1-u;i++)if(!(C[P-1-u][i]&1)){let v=0n;for(let j=u;;j=(j-1)&u){v|=1n<<BigInt(i+j);if(!j)break;}gs.push([u,i,v,C[P-1-u][i]>>1]);}
+return [P-2].map(h=>{let b=[],r=0;for(let [u,i,v,q] of gs)if(q^(u<h&& (i&(h-u))===i?1:0)){while(v){let k=v.toString(2).length;if(!b[k]){b[k]=v;r++;break;}v^=b[k];}}return r;});}
+for (const P of [8,16,32,64,128,256]) {
+ const cap=Math.max(3,P/4);
+ let a=[1,0,1];
+ while(a.length<P){let x=a.length===P-1?1:0;a=[x,...a.map(v=>x+=v)];}
+ const peak=a.at(-1), marks=[];
+ for(let u=1;a.length>1;u++)a=a.slice(1).map((v,i)=>{if(v<a[i])marks.push([u,i]);return Math.abs(v-a[i]);});
+ if(peak!==2+(P-2)*(P-3)/2 || JSON.stringify(marks)!==JSON.stringify([[P-2,0]]) || ranks(P,cap)[0]!==P-4 || ranks(P,cap-1)[0]>=P-4)throw Error("cutoff");
+}
+```
