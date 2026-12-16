@@ -48,3 +48,14 @@ For fixed \(H\), the positive linear forms \(Mm+b+h\) are admissible: primes div
 For a length-\(n\) admissible four-phase rail with diameter \(W=\exp(\Theta(n))\), the protected count is \(k=n=O(\log W)\), so the result applies in the actual wheel growth regime. This supplies the reverse transfer from the local rail to an economical progression without claiming to solve its remaining simultaneous-prime problem.
 
 Archive routes: the [two-shoulder front](https://github.com/eliottcassidy2000/math/blob/e4239e02f0728fbbbae6b2c122f333019731987f/research/gilbreath_two_hot_boundaries_actual_primes_every_short_interval_20261214.md) uses a special smooth exceptional set; the [A203069 prime rectangle](https://github.com/eliottcassidy2000/math/blob/e4239e02f0728fbbbae6b2c122f333019731987f/research/a203069_analytic_bounded_displacement_prime_rectangle_bootstrap.md) separates positive tuple data from negative signs imposed by omitted positions; the [mod-192 Collatz inverse automaton](https://github.com/eliottcassidy2000/math/blob/800aff7c1ba909687fb7e56230d2d97531b7ca78/05-knowledge/results/collatz_procgen_20260924_inverse_tree_mod192.md) is a control for why the mark must be transported in a common residue frame.
+
+## Forward direction: use the dense interval theorem, not just its maximum gap
+
+There is also a stronger upper bound on the *span* of an actual run. Let a family of consecutive-prime templates have first prime \(x\), length \(n\) and a marked gap parameter \(g\). Suppose (as in the alternating and four-phase cases) that the first gap is \(2g\), the wheel forces \(g\ge\exp(cn)\) for a fixed \(c>0\) once \(n\) is large and small-prime exceptions have been ruled out, and the total span is at least \(2g(n-2)\). Then for all sufficiently large \(x\),
+\[
+ p_{\rm last}-x < x^{21/40},\qquad
+ \log g+\log\bigl(2(n-2)\bigr)<\frac{21}{40}\log x \quad(n>2).
+\]
+Indeed [Baker–Harman–Pintz, end of §5](https://www.cs.umd.edu/~gasarch/BLOGPAPERS/BakerHarmanPintz.pdf#page=31) gives more than \(0.09x^{21/40}/\log x\) primes between \(x\) and \(x+x^{21/40}\). One prime in that interval already gives \(2g=O(x^{21/40})\) and hence \(n=O(\log x)\) by the wheel. If the run reached the far end of that interval, all of its primes would have to be members of the run by consecutiveness, contradicting that logarithmic count. The mark matters: an admissible prime tuple need not contain every intervening prime, so this stronger span bound cannot be obtained from the tuple alone.
+
+In particular if \(G(n)\) is the exact wheel minimum for the marked family, one may now rule out every length with \(2(n-2)G(n)\ge x^{21/40}\), rather than just lengths with \(2G(n)>x^{21/40}\). This gains a factor of order \(n\) in the first-start height test. The leading constants in the logarithmic length caps are unchanged; no \(\log\log x\) second term is asserted independently of errors in the wheel minimum.
