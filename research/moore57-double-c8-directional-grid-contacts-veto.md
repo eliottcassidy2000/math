@@ -32,10 +32,10 @@ The fixed-grid conclusion also follows immediately from the *integer* grid match
 
 Pairs within each group already share D and thus cannot share a negative source other than D. They are disjoint from same-line pairs, because D has at most one grid neighbor on any row or column. Remove these eight marked packets from the generic source tariff. If D is negative it has weight one (its label is the same-sign degree minus one), contributes r_D hits and costs two. If D is not negative it contributes no negative hits. Hence the available pair charge falls by binom(r_D,2), and in the final cost the worst adjustment per group is
 ```
-q(r) = (2/5) binom(r,2) + min(0,2−r) ≥ (7r−34)/5
+q(r) = (2/5) binom(r,2) + min(0,2−r) ≥ (7r−32)/5
 ```
-for every nonnegative integer r. For r≥2 the gap is (r−6)(r−7)/5≥0; r=0,1 are immediate. Thus the eight groups raise the generic defect floor by at least (7·53−8·34)/5=19.8. There are also at least 2(53−45)=16 same-line pairs. Together the floor for 53 losing cells keeping their named footprints is
+for every nonnegative integer r. For r≥2 the gap is (r−6)(r−7)/5≥0; r=0,1 are immediate. Thus the eight groups raise the generic defect floor by at least (7·53−8·32)/5=23. There are also at least 2(53−45)=16 same-line pairs. Together the floor for 53 losing cells keeping their named footprints is
 ```
-35·53 − (2/5)[binom(53,2) − 16] + 19.8 = 1330,
+35·53 − (2/5)[binom(53,2) − 16] + 23 = 1333.2,
 ```
 above 1320. At most 52 of the 64 losing cells can retain the respective footprint. This forces at least twelve footprint changes on each shore even when the grid is allowed to move. The two shore sets need not be disjoint.
