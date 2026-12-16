@@ -67,3 +67,17 @@ if(front.slice(0,6).some(Boolean)||
 ```
 
 Archive draws: [Tate thickness versus coefficient primes](https://github.com/eliottcassidy2000/math/commit/861a3a86098bfba6b85fedb22d0408bcf4baff2e) suggests keeping an exact marked local order, here the first violated center bit; [Pollock's local product asymptotic](https://github.com/eliottcassidy2000/math/commit/a2195afef8d952724e9aca95c241e797c17dd0c9) separates local admissibility from actual positive realization, here resolved by the affine guard; [early rooted Burnside fibers](https://github.com/eliottcassidy2000/math/commit/a1e827f618dd6850052af16d097fe3044eed9bb3) suggest quotienting only the action that fixes the mark, here the initial copies of 110 rather than arbitrary words.
+
+## The three records have different periodic table seams
+
+Extend the [half-offset mod-19 seam](https://github.com/eliottcassidy2000/math/blob/d902da1e06afb9dd35bc995545dce4525fb8925d/research/collatz-table-overlap-along-arcs-and-the-mod19-seam.md) to offset ratio 1/q. Use positive table addresses N=4n+ε and M=4m+ε. At aligned fast-pair starts
+
+    N=qM+19(q−1)ε,    M'=(9M+19ε)/8.
+
+Thus d=gcd(N,M) is the odd part of gcd(M,19(q−1)). For q=4, the possible odd factors are 3 and 19; the 3 factor can appear at the initial alignment but drops out after one block, since M'≡2ε mod 3. For q=18 the factors are 17 and 19; mod 17 the recurrence is M'≡−M+13ε, so the 17 factor pulses every second block precisely on the two-phase orbit of zero. For q=81 the factors are 5 and 19; mod 5 the recurrence is M'≡3(M+ε), so the 5 factor pulses every fourth block precisely on the four-phase orbit of zero. The 19 factor is persistent once present in all three charts (the action there is multiplication by 13). Every initial residue in these odd registers occurs: after prescribing the dyadic tail guard, the smaller seed's offset varies by a power of two, times 8^L at block zero, which is a unit at 3,5,17,19.
+
+On the common address square, equality of least-residue products is equivalent to ik lying in one of the disjoint bands [j MN/d, j MN/d+M−1], with j≥0 (take n large enough that N>M). The exact number of nonempty bands is
+
+    1 + floor((M−1)^2 d/(MN)).
+
+Every band counted is met in the last row i=M−1: consecutive products there are spaced by M−1, no greater than the band width. For fixed d and large M this count is ceil(d/q) in the three charts (none of the possible d/q are positive integers). In particular, once 19 persists, the 1/18 splice alternates **2 and 18** bands on its pulsing phase; the 1/81 splice has a single literal band except for the fourth-step pulse, where it has **2**. These extra shared products do not identify the two orbit vertices or move their first meeting.
