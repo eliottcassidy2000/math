@@ -43,3 +43,22 @@ for(let n=1;n<=20;n++)for(let x=0;x<=n;x++)for(let y=0;y<=n;y++)for(let z=0;z<=n
  if(q>2*n+2)throw Error('completion cost');
 }
 ```
+
+## Extension: the complete four-world interpolation
+
+Let t≥1 and 0≤s≤t. The full family has s all-rival flags, b=t−s flags in each pair group, and s+1 flags in each private group. The exact unrestricted adaptive depth is
+```
+max(3t+2, t+3s+3),
+```
+and **at most three batches always suffice**.
+
+For the first lower bound, the two-rival proof above is unchanged: the two rivals share s+b=t flags. For the second lower bound, follow the fictitious transcript that answers one on all-rival flags and zero elsewhere. The baseline stays live because s≤t. A winning reader has a first query on this path after which every rival has been eliminated. Immediately before this decisive query, let c be the number of all-rival reads and X the number of other reads. Let i be any rival eliminated by the decisive query. It has exactly t discrepancies so far; the baseline has c. On the fictitious transcript including the decisive query, the rivals received at least 3(t+1) total discrepancies. No all-rival flag contributes to that total, and the only double charges are on the at most 3b pair flags. Thus X+1≥3(t+1)−3b=3s+3. Instead of following the fictitious last reply, keep the baseline and i both live for another t−c differing replies, answering truthfully for i and spending the baseline's remaining lies. Agreement replies can be truthful for both. The reader thus needs at least t−c+1 further reads, and its total is at least X+c+t−c+1≥t+3s+3. The chosen rival is determined by simulating only the deterministic fictitious path before branching.
+
+For the upper bound open all pair and all-rival flags, in 3t−2s reads. Keep the notation w,xᵢ,r from the halfway proof, with r now counting zeros among the s all-rival flags. The remaining budgets are
+```
+a = t − s − w + r,
+b_i = 2s − t + w − 2x_i − r .
+```
+The private pair demand is a+bᵢ+1=s−2xᵢ+1≤s+1. With one rival alive the tail costs at most s+1. With two it costs 2s+2−2(xᵢ+xⱼ)≤2s+2 in one batch. With three, the same two private batches cost at most a+Σ(bᵢ+1)=5s−2t−2r+3. Adding the opening gives the claimed maximum.
+
+Comparing with the [entire two-batch formula](https://github.com/eliottcassidy2000/math/blob/ceb38140e31ad6fe91c43f5f57be962f7af17df7/research/weil-four-world-entire-isometric-family-global-two-batch-optimum.md), the number of batches needed for the full-feedback optimum is **one** at s=t; **two** for s<t and 13s<6t; and **three** for s<t and 13s≥6t. At the pair-heavy endpoint s=0 this also closes the unrestricted lower bound that was separate from the [two-batch endpoint proof](https://github.com/eliottcassidy2000/abstract-structures/blob/26f9184233f7c65c6bd55fd85bf491cfc3ccbd8b/abstract-concepts/four-world-pair-heavy-endpoint-exact-two-batch-budget.md).
