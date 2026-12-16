@@ -21,3 +21,5 @@ Z ≥ 1 + S·R_b(2r+2).
 For the three arms from the prime pairs (5,19),(7,17),(11,13), the second target is 25, but a third common target could not occur below 2,343,745. This is only a necessary bound.
 
 The factor split is the native edge check, not a loose account of how many labels match. Compare [paired receipts that do not glue](aliquot-prime-core-pairwise-joins-do-not-glue.md), [the two-level Mersenne guard](aliquot-mersenne-receipts-and-collatz-square-seams.md), and [the side condition lost by taking a square shadow of a spill](collatz-first-spill-square-gap-and-opposite-rails.md).
+
+**Later sharpening for the sum-24 example:** [a valuation closure](https://github.com/eliottcassidy2000/abstract-structures/blob/effc2a8b86302e7224113517f6baa95201766336/abstract-concepts/aliquot-24-fan-no-third-landing-valuation-closure.md) rules out a third landing for all eight orientations. The elementary length bound above still applies to general odd-prime fans.
