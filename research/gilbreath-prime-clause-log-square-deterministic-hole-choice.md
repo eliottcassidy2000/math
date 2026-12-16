@@ -1,0 +1,13 @@
+# Derandomizing both stages of the near-square-log wheel bound
+
+The [bounded-differences span proof](https://github.com/eliottcassidy2000/math/blob/6d3afb018a9d431a3b158e0e41c285f26933f949/research/gilbreath-prime-clause-span-log-square-bounded-differences.md) yields a deterministic polynomial-time construction in p, with the same span Oε(p(log p)^(2+ε)), for either eligible arity. No claim is made about actual consecutive-prime realizations.
+
+In the intermediate stage, let B_i(t) be the current surviving count in bank i after t holes. Define the rational conditional terminal mean M_i(t)=B_i(t) times the product of 1−1/ℓ over still unused intermediate primes. Let μ=min_i M_i(0), T=μ/2, c_ℓ=4Y/ℓ, V=Σ c_ℓ², and λ=4(μ−T)/V (for the large-p range). Use this pessimistic estimator for all banks together:
+```
+Φ_t = Σ_i exp(λ(T−M_i(t)) + (λ²/8) Σ_(unused ℓ) c_ℓ²).
+```
+M_i(t) is the Doob martingale for the terminal size. At the next prime its possible incremental values have range at most c_ℓ, so the conditional Hoeffding lemma shows that the mean of Φ_(t+1) over the next hole is ≤Φ_t. The initial value is at most (p+1) exp(−2(μ−T)²/V)<1/4 for sufficiently large multiplier A in z. At the end a bank of size at most T would contribute at least 1.
+
+Try all residues for each next hole and pick one with the smallest computed potential. Approximate each candidate's total potential to absolute error 1/(100p); the chosen value exceeds the true minimum by at most 1/(50p). There are at most p primes, so the accumulated increase is at most 1/50. In particular every bank finishes above T. All rational parameters and exponent arguments have polynomial bit length and polynomial magnitudes in p: Y is polylogarithmic, the sums and products have at most p terms of O(log p) bits each before multiplication, and V≥(4Y/ℓ)²≥16 whenever a term exists. Standard rational Taylor interval arithmetic for exp computes the stated absolute precision in polynomial time (even allowing an argument of polynomial size). Thus no exact real oracle is being used.
+
+For primes above Y use the [previous exact inclusion–exclusion estimator](https://github.com/eliottcassidy2000/math/blob/085e8e90a1da294206760cbeae0e0aeb7bafb4a1/research/littlewood-gilbreath-visible-clause-uniform-near-linear-span.md#deterministic-choice-without-prime-tuple-search): each residue hits at most one site per bank, so the all-deleted probability for a surviving count r is the alternating sum over j of binom(r,j) times the product of (1−j/ℓ) over remaining primes. The total starts below 1/4, and exact conditional expectation never increases it. Thus no bank empties. The asymptotic algorithm can incorporate the earlier finite-prime CRT construction for the bounded exceptional range.
