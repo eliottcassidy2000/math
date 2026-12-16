@@ -1,0 +1,58 @@
+# Connected conflict expansion for the two Gilbreath packet trains
+
+The [mixed-wheel stride theorem](https://github.com/eliottcassidy2000/math/blob/3eb9a820542b708495a94f9eff4bff470a5eeed9/research/gilbreath-mixed-packet-wheel-density-and-first-conflict-term.md) isolates the unavoidable 12-mark matching. Counting *all* conflict edges next overestimates the necessary deletions because some edges share vertices. The first correction is one **17-mark triangle**, at types **6,3,6** and half-offsets **0,12,30**. After taking all pair densities exactly, that triangle improves the optimal mean stride by order (log y)^−3. A connected-motif expansion through four vertices has inverse-density error O((log y)^−30).
+
+## Notation and expansion
+
+Use E₃={0,3,8,18,29,32,53}, E₆={0,6,14,27,41,47,71}, phase 0 and 3 modulo 15 respectively, and the conflict cutoffs D=((60,63),(72,75)) in types 3,6. Two candidates are connected by a conflict edge if the positive displacement is less than D for the ordered types. Retain only locally admissible motifs, normalize the first start to 0, and for a motif Q let S_Q be the union of its translated mark sets. Write r_y(S)=product over 5<p≤y of (1−|S mod p|/p); the density of any normalized motif Q is r_y(S_Q)/15 by CRT. Count one copy anchored at its leftmost candidate.
+
+Let A=r_y(E₃)+r_y(E₆); let B be the sum of r_y(S_Q) over all conflict edges and C its sum over all connected triples. For a connected four-vertex motif Q, let e(Q) be its number of edges, t(Q) its number of connected induced triples, and τ(Q) its minimum vertex-cover size. Put K=sum of (τ(Q)−e(Q)+t(Q))r_y(S_Q) over these quadruples. If T_y is the optimal mean half-stride, then
+```
+15/T_y = A − B + C − K + O((log y)^−30).
+```
+Omitting K gives error O((log y)^−22). In particular if S* is the unique 17-mark triple below,
+```
+T_y = 15/(A−B) − 15 r_y(S*)/(A−B)^2 + O((log y)^−4).
+```
+The latter compares the real optimum to the **full** pair-only estimate, not just to the leading 12-mark truncation.
+
+## Why local counting gives the global optimum
+
+In a period, admissible candidate sets are independent sets of the conflict graph. The exact number of required deletions is τ, additive over components. It equals e−t on components up to three vertices: a connected triple with two or three edges costs one or two deletions respectively, so the pair count overstates by one. Adding the stated four-vertex weight makes the formula exact on every component up to four vertices.
+
+A larger component has each vertex in a connected set of five vertices: grow a tree from that vertex. Conflict degree is bounded by a constant independent of y, so edges, triples, quadruples and τ contributed by the larger components are all bounded by a constant times their vertex count. That count is at most five times the number of connected five-sets. The same argument with four-sets treats the expansion omitting K. For large y the period exceeds ten times the maximum edge displacement, so the bounded connected sets have unique line representatives up to translation even when they cross the period seam. Their normalized shapes are among the finite enumeration below. An admissible k-mark shape has density O((log y)^−k), since beyond its finite width all its residues are distinct.
+
+Every locally admissible connected quadruple has ≥22 distinct marks and every five-set ≥30. Exactly one connected triple has ≤17 marks, and its shape is
+```
+{0,6,12,14,15,20,27,30,36,41,44,47,57,65,71,77,101}.
+```
+All three pairs in that motif conflict. The motif is admissible, so its density is asymptotic to a positive constant times (log y)^−17. That proves the claimed nonzero first interaction term. The [earlier shared-owner distinction](https://github.com/eliottcassidy2000/abstract-structures/blob/59dbea8bb04d30d48341f2e9e608f81037a09655/abstract-concepts/gilbreath-shared-residue-cover-versus-consecutive-prime-realization.md) is relevant here: pairwise conflict counts are not additive when they charge a common physical start.
+
+## Exact overlap replay
+```js
+const E=[[0,3,8,18,29,32,53],[0,6,14,27,41,47,71]],D=[[60,63],[72,75]],ph=[0,3];
+const p=[7,11,13,17,19,23,29,31];
+const mod=(a,p)=>(a%p+p)%p;
+const clash=([a,h],[b,k])=>k-h<D[a][b];
+const shape=X=>[...new Set(X.flatMap(([a,h])=>E[a].map(i=>i+h)))].sort((a,b)=>a-b);
+const adm=S=>p.every(q=>q>S.length||new Set(S.map(x=>x%q)).size<q);
+const rows=[];
+function grow(X,k){
+ if(X.length===k){const S=shape(X);if(adm(S))rows.push([X,S]);return}
+ const hmax=Math.max(...X.map(([a,h])=>h+Math.max(...D[a])));
+ for(let a=0;a<2;a++)for(let h=X.at(-1)[1]+1;h<hmax;h++)
+  if(!mod(h-ph[a]+ph[X[0][0]],15)&&X.some(z=>clash(z,[a,h])))grow([...X,[a,h]],k);
+}
+const census=[];
+for(let k=2;k<=5;k++){
+ rows.length=0;for(let a=0;a<2;a++)grow([[a,0]],k);
+ const lo=Math.min(...rows.map(x=>x[1].length));
+ census.push([rows.length,lo,rows.filter(x=>x[1].length===lo).length]);
+ if(k===3&&JSON.stringify(rows.find(x=>x[1].length===lo)[0])!=="[[1,0],[0,12],[1,30]]")throw Error("triangle");
+}
+if(JSON.stringify(census)!=="[[12,12,1],[27,17,1],[19,22,1],[4,30,3]]")throw Error("census");
+```
+
+A connected sorted set has each newly appended vertex adjacent to a previous one: if one initial cut has no edge from the first new vertex to the left, the next starts of either type cannot jump back across that cut. More explicitly the resulting induction uses: starts of one fixed type occur 15 apart, and the type difference changes the left-to-right cutoff by only 3, so passing a start altogether cannot create a later edge into the same prefix. Thus the enumeration does not omit disconnected prefixes of a connected final set.
+
+These densities concern the finite-wheel optimum, not the existence or frequency of any corresponding train of consecutive primes.
