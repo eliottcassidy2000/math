@@ -1,0 +1,15 @@
+# Bootstrapping carry improves the Collatz drift barrier
+
+[Shannon's running-maximum entropy argument](https://github.com/eliottcassidy2000/math/blob/31d22086f81fa009b77e9a516ededcf80cc199f4/research/collatz-survivors-must-build-logarithmic-drift.md) and [the independent logarithmic-strip charge](https://github.com/eliottcassidy2000/math/blob/0989eb4e268954d01ed92c795014a1bc739aa54c/research/collatz-logarithmic-drift-strip-exclusion.md) start by charging O(N) normalized carry. The same read can be reused to charge much less carry, *without assuming a logarithmic drift upper bound*.
+
+Let x_t be a positive shortcut orbit, D_t=s_t log₂3−t, and A_t=x_t·2^(−D_t). Assume that D_t≥0 always. There are no repeated x_t, since every positive cycle has coefficient multiplier <1. Let alpha=log_3 2, H the binary entropy, and F(a,d)=(a+d)H(alpha·a/(a+d)). Write c₀=0.035856760034… for the first positive root F(1,c₀)=1, and a*=1/(1+c₀)=0.9653844417… .
+
+**Result.** For each ε>0, A_N=O(N^(a*+ε)). Consequently for every c<c₁, where F(a*,c₁)=1 at c₁=0.06070823038…, the running maximum of D_t over t≤N is >c log₂ N for all sufficiently large N. In particular 1/18 works. The constants are lower bounds for every surviving orbit, not claims of sharpness for actual Collatz.
+
+**Carry bootstrap.** By the exact affine recurrence,
+`A_{t+1}−A_t=e_t/(2·2^{D_{t+1}})`,
+where e_t is 0/1. Thus initially A_N=O(N), and A is nondecreasing. Suppose A_N=O(N^a). For d≥0 consider times 1≤t≤N with D_t≤d log₂ N. Their actual integers x_t lie below X=O(N^(a+d)). Read the next L=floor(log₂ X) bits at each such x_t. Since D_{t+L}≥0, each read has at least alpha(L−d log₂ N) odds. The dyadic cylinder bijection supplies one residue class per word modulo 2^L, and at most three integers up to X per class. When alpha·a/(a+d)>1/2, binomial entropy bounds the number of low-drift times by N^(F(a,d)+o(1)), since x_t are distinct. At all other times the carry increment is at most (1/2)N^(−d). Hence A_N=O(N^b) for every b>max(F(a,d),1−d). No upper control on D_{t+L} is used, even when the window goes past N.
+
+If a>a*, choose d strictly between 1−a and ac₀; then F(a,d)=aF(1,d/a)<a and 1−d<a. The threshold is still above 1/2. To make iteration explicit, take d=(1−a+ac₀)/2 and move a halfway towards max(F(a,d),1−d). Starting at a=1 this strictly decreases and never goes below a*: for d≤1−a* the term 1−d≥a*, while for d≥1−a* monotonicity in both a and d gives F(a,d)≥F(a*,1−a*)=a*. Continuity rules out any limit above a*. This proves the carry claim.
+
+Now use the same entropy count with a=a*+ε and d=c. For c<c₁ choose ε sufficiently small that F(a,c)<1 and the threshold is above 1/2. If every t≤N satisfied D_t≤c log₂ N, the count would force N≤N^(F(a,c)+o(1)), impossible for large N. Existence and uniqueness of the indicated roots on the threshold-above-half branches follow because F(a,d) is continuous and strictly increasing in d there (derivative −log₂(1−alpha·a/(a+d))). The argument needs no coefficient-stopping conjecture, but does not prove that a positive integer cannot sustain faster drift.
