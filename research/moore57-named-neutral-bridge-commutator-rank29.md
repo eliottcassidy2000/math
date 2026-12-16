@@ -1,0 +1,13 @@
+# The 30 neutral bridges have a full-rank 29-column paired commutator read
+
+**Conditional** on the saturated 30-negative-site, no-bank-excess Moore-57 chart. A bridge-to-bridge compression by itself vanishes. Pairing the bridge labels with the private sites at one named negative vertex gives a nonzero and full-rank read. This is not an existence test.
+
+Let z be the weight-two positive root, v one negative site, and y the bridge belonging to v. By the [named neutral bridge theorem](https://github.com/eliottcassidy2000/math/blob/1e74e11a967db4724ce5866f00b97bbda0d82415/research/moore57-core30-positive-root-negative-bridges-and-thirteen-crossings.md), the other 29 bridges b_i are distinct neighbors of z different from y. They fall on the private column side of the z,v nonedge chart. No b_i is adjacent to v, since z-y-v-b_i-z would be a four-cycle. Let a_i be the unique common neighbor of b_i and v, a member of N(v) other than y. The a_i are distinct, since otherwise two bridges and their common mate give a four-cycle with z. This is the distinguished private-site pairing of the punctured-grid chart.
+
+Let P_z,P_v denote the distance-two fiber-centering projectors, with [the same commutator convention as the rank calculation](https://github.com/eliottcassidy2000/math/blob/590ec282831c140b357355a825288e5baf357ac5/research/moore57-local-projector-commutator-rank-224.md). The compression of [P_z,P_v] to bridge rows and bridge columns is zero: P_z kills every bridge and has zero rows there. On bridge rows b_i and paired columns a_j, however, the scaled commutator has entries
+```
+56² [P_z,P_v](b_i,a_j) = δ_ij − 1.
+```
+Indeed, in this entry P_z P_v is zero. In P_v P_z, the column fiber containing b_i and row fiber containing a_j intersect in one grid site for i different from j and in no site for i=j. At the intersection each matrix entry is −1/56, and there are no other contributions because b_i is outside the row-fiber support and a_j is outside the column-fiber support. So the block is I_29−J_29. Its eigenvalues are 1 with multiplicity 28 and −28 once. Its determinant is a unit over Z[1/56], so the rank is 29 in every characteristic not dividing 56, including 3 and 5.
+
+The negative locations inside the paired column list are not anonymous. If b_i belongs to a negative w distinct from v, then a_i is negative exactly when v and w are adjacent in N: b_i has only one negative neighbor, w, so the paired a_i must then be w. Conversely adjacency of v and w makes w the unique common neighbor. Precisely 4+t(v) of the 29 paired columns are negative in the zero-crossing profile. Thus the one-bank compression loses everything, but the paired bank retains all addresses and directly marks the negative neighbors of the named v.
