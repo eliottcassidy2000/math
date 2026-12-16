@@ -102,3 +102,48 @@ const g=groups.get(19);
 if(policy(g,206,2,7).ok||fixed(g,8,206,5)||policy(g,70,2,8).ok)throw Error('19 lower');
 
 ```
+
+## Which prime can go first?
+
+Under the sharp depth-eight, cap-71 budget, **exactly 13 of the 17 primes p>5 up to 71 can be first** in the nine-motif, 19-mark class:
+```
+13, 17, 19, 23, 29, 31, 37, 41, 43, 53, 59, 61, 71
+```
+The four failures are **7, 11, 47, 67**. All four are nonconstant reports on this class; their failure is not a loss of information on the first move alone. Test each fixed first query against all first replies, then run the same solver at depth seven. Another [independent exact replay](https://github.com/eliottcassidy2000/math/blob/52be209aaea4d8b1d2ec9b0ac34293d0fb01b95a/research/heraclitus_gilbreath_sixty_four_motif_mixed_fault_feedback_20261216.md) confirms the budgets and also permits marked erasures.
+
+```js
+function firstPrimes(IDs,cap,e,depth){
+ const n=IDs.length,Q=J.map((p,j)=>({p,j:j+1})).filter(q=>q.p<=cap&&new Set(IDs.map(i=>A[i][q.j])).size>1);
+ const All=(1n<<BigInt(Q.length))-1n, T=(1<<n)-1, memo=new Map(), between=Array.from({length:n},()=>Array(n).fill(0n));
+ for(let i=0;i<n;i++)for(let j=0;j<i;j++)for(let k=0;k<Q.length;k++)if(A[IDs[i]][Q[k].j]!==A[IDs[j]][Q[k].j])between[i][j]|=1n<<BigInt(k);
+ const pc=x=>{let z=0;for(;x;x&=x-1n)z++;return z};
+ const R=Q.map(q=>[...new Set(IDs.map(i=>A[i][q.j]))].map(a=>IDs.reduce((u,i,j)=>u|(A[i][q.j]===a?1<<j:0),0)));
+ function win(S,L,k){
+  const alive=S.reduce((a,b)=>a|b,0);
+  if((alive&(alive-1))===0)return -2;
+  if(!k)return -1;
+  const key=S.join(',')+';'+L+';'+k;if(memo.has(key))return memo.get(key);
+  const errs=Array(n).fill(-1);
+  for(let i=0;i<n;i++)for(let j=0;j<=e;j++)if(S[j]&(1<<i))errs[i]=e-j;
+  for(let i=0;i<n;i++)if(errs[i]>=0)for(let j=0;j<i;j++)if(errs[j]>=0&&Math.min(k,pc(L&between[i][j]))<=errs[i]+errs[j]){memo.set(key,-1);return -1;}
+  const cand=[];
+  for(let i=0;i<Q.length;i++)if(L&(1n<<BigInt(i))){
+   const b=R[i].filter(z=>z&alive);if(b.length<=1)continue;b.push(0);
+   const states=b.map(z=>S.map((s,h)=>(s&z)|(h?(S[h-1]&~z):0)));
+   states.sort((s,t)=>pc(BigInt(t.reduce((a,b)=>a|b,0)))-pc(BigInt(s.reduce((a,b)=>a|b,0))));
+   cand.push([i,states,states.reduce((a,t)=>Math.max(a,pc(BigInt(t.reduce((a,b)=>a|b,0)))),0)]);
+  }
+  cand.sort((a,b)=>a[2]-b[2]);
+  for(const [i,states] of cand)if(states.every(s=>win(s,L^(1n<<BigInt(i)),k-1)!==-1)){memo.set(key,i);return i;}
+  memo.set(key,-1);return -1;
+ }
+ const S=[T,...Array(e).fill(0)],ans=[];
+ for(let i=0;i<Q.length;i++){
+  const b=R[i].concat(0),states=b.map(z=>S.map((s,h)=>(s&z)|(h?(S[h-1]&~z):0)));
+  states.sort((s,t)=>pc(BigInt(t.reduce((a,b)=>a|b,0)))-pc(BigInt(s.reduce((a,b)=>a|b,0))));
+  if(states.every(s=>win(s,All^(1n<<BigInt(i)),depth-1)!==-1))ans.push(Q[i].p);
+ }
+ return ans;
+}
+if(firstPrimes(groups.get(19),71,2,8).join()!=="13,17,19,23,29,31,37,41,43,53,59,61,71")throw Error("first-prime census");
+```
