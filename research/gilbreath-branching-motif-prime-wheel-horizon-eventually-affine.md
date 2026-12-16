@@ -22,7 +22,7 @@ For a finite R, scale only by the product of primes with (h(p)\le R): a unit sca
 364998899478142930
 3006734483307352379739278010890.
 ```
-They already include 2 and 5, so one divides them by 10 to get the additional multiplier of the original physical templates. At R=2, wheels 7,17,19,23 demonstrate why checking constant words alone cannot certify the union: at 17 both constant double words pass, but their joint branching wheel does not.
+They already include 2 and 5, so one divides them by 10 to get the additional multiplier of the original physical templates. At R=2 both constant double words pass at 17 when tested separately, but their union fills. At R=3, pooling the constant words still covers only 57 residues at each of 59 and 61; the mixed words fill both wheels.
 
 ## A finite integer-address test gives the eventual slope
 
