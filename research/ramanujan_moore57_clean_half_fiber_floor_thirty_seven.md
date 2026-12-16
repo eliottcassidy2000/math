@@ -1,0 +1,27 @@
+# With a clean branch, balanced half-fibers need at least 37 mixed matchings
+
+**Conditional on a degree-57 Moore graph.** Partition every rooted 56-leaf branch 28|28; call a matching mixed if it neither preserves nor swaps the two parts. If at least one branch touches no mixed matching, at least **37** matchings mix. Thus the only possible 36-matching profiles are all-affected. This does not prove or disprove existence of the graph.
+
+## A four-valent center cannot carry two low pairs
+
+Use the sign orientation by transport from a clean branch in the [clean-anchor paper](https://github.com/eliottcassidy2000/math/blob/40dab519d28990ddb9e72a314da0c12e98d666ae/research/moore57-clean-anchor-forbids-isolated-defect-cycles.md). A low vertex has mixed degree two. Adjacent lows have the same higher neighbor, and every low sees a higher neighbor. The [cubic-center veto](https://github.com/eliottcassidy2000/math/blob/970b0acbb348bacdf1dc9686a68f5b76f971d3e5/research/moore57-cubic-anchors-cannot-host-low-pairs-clean-floor-thirty-six.md) also gives this identity: for a paired pair of lows with signed direct correlation a, the two words u,v they transport to their shared center each have correlation −a with the center word, and their mutual correlation is −a. All correlations are normalized by 56. The identity uses 54 clean routes, so the sum of the two remaining route correlations is even, and its absolute value is strictly less than two.
+
+Suppose a center of mixed degree four hosts two low pairs. Its four incoming words sum pointwise to λ times the center word s; λ=0,±2, since ±4 makes the links clean. If λ=±2, set η=λ/2. Exactly one of the four incoming words disagrees with ηs at each slot. The disagreement sets of either pair u,v are disjoint, giving corr(u,v)=−1+η(corr(u,s)+corr(v,s))=−1−2ηa. As corr(u,v)=−a, this gives a=−1 or 1/3, both impossible (mixed correlations lie in (1/14)Z and strictly between −1 and 1).
+
+If λ=0, the sum of one pair of words is the pointwise negative of the other pair's sum. The agreement sets of the two pairs coincide, hence their mutual correlations −a and −b coincide. Taking the mean inner product of the four-word sum with s gives −2a−2b=0. Thus a=b=0. Now pick one low from each pair. Of their 56 routes, 53 are clean. Of the three remaining routes, those via the two respective low partners have correlation zero (direct low-pair correlation zero followed or preceded by a clean transport). The route through the center must cancel an odd sum, so its correlation is ±1. This holds for **every** choice of the two lows, which would make a word from one pair equal up to sign to both words from the other pair. That other pair has mutual correlation zero, contradiction.
+
+## Counting and the projector veto
+
+Let M be the mixed-edge count, t the affected count, u the number of low vertices, h=t−u the number of higher vertices, and p the number of lows in adjacent low pairs. We have
+[
+p\le 2\sum_{\text{higher }j}(d_j-3)=2(2M-2u-3h).
+]
+Indeed cubic centers take no paired lows; quartic centers take at most two; degree five takes at most four since paired lows come in twos; and for d≥6, d≤2(d−3).
+
+The remaining u−p lows touch two higher vertices, so higher degree sum is at least 2u−p. Substitution gives u≤3M−3t. Since higher degrees are at least three, 2M≥2u+3h, i.e. u≥3t−2M. Thus **5M≥6t**.
+
+Only M=36 needs checking by the previous floor. Then t≤30. If t≤28, the [star bound and cubic veto](https://github.com/eliottcassidy2000/math/blob/8bf2dee9e4feaf5d5100c1db35ca3f35dae36437/research/moore57-clean-half-fiber-floor-thirty-five.md) give minimum affected degree four, hence t≤18, excluded by that paper's clean-compression trace argument. The same paper records the 44-edge floor for t=29. Hence t=30, and the two inequalities on u force u=18. All twelve higher vertices are cubic. The mixed support is therefore the one-subdivision of a loopless cubic multigraph: all 18 lows touch two higher vertices, and no higher–higher edges remain.
+
+In fact no mixed support of maximum degree three is possible at M=36. In the [leaf projector notation](https://github.com/eliottcassidy2000/math/blob/0fb12b89c640b6943efae9e96bb7d28b24025dab/research/moore57-fractional-projector-marked-mixing-budget.md), let E be the orthogonal projector on the 7-eigenspace of the zero-sum leaf adjacency, P keep the 57 unit mark lines, A=PEP restricted to them, and L=(I−P)EP. Then A−A²=L*L and tr A=152/5. Each nonzero block of L has norm at most 1/15. The symmetric matrix of block norms has row sum at most 3/15, hence ||L||≤3/15. If x_i are the eigenvalues of A and d_i=min(x_i,1−x_i), then d_i≤2x_i(1−x_i)≤2/25. Integer rounding gives Σd_i≥2/5. Consequently tr(A−A²)≥(23/25)(2/5)=46/125, whereas 36 seams give tr(A−A²)=||L||_F²≤72/225=8/25, a contradiction.
+
+The two ingredients are distinct: signed three-route arithmetic rules out one local chart, and the fractional trace of an integral-rank projector rules out the remaining support shape. This parallels the archive's [Rule 90 marked gluing](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/berggren-tetrahedron-and-pentagonal-rule90-gluing.md), where the first valid stencil need not survive passage to marked integer data. For the all-affected case, see [Poincaré's independent 36 floor](https://github.com/eliottcassidy2000/math/blob/390728d4c19b340d53296fe75ff3d1fff8d5212e/research/moore57-all-affected-at-least-thirty-five-mixed.md).
