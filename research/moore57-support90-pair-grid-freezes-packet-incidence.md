@@ -1,0 +1,45 @@
+# The Moore-57 pair grid freezes the packet incidence near the edge budget
+
+2026-12-16. Extend [Hadamard's common pair-grid read](https://github.com/eliottcassidy2000/math/blob/a9e7ea7f1fb5d0904bbfd2defee9ad4ef7f02af0/research/moore57-support90-joint-packet-gram-on-pair-grid.md) for a hypothetical 90-site equality eigenword. Fix the named supports and cycle graphs C±, the support-to-five-packet incidences N±, the complete induced graph on both five-packet pools (U±,S), and the exact induced graph H on the named 45×45 two-packet grid. We show that with at least 27 same-sign five-packet edges per sign these data permit **at most one extension of the five-packet–grid incidence**. This is uniqueness of a particular step, not an exclusion or uniqueness of the whole Moore graph.
+
+## A vertex's missing coordinate slots are partitioned by its five-packets
+
+Let K± be the 90×2025 five-packet–grid incidences, and R± the indicator maps from the 45 support addresses to the corresponding grid rows or columns. The grid-to-support block of A²+A gives
+```
+K_+^T N_+^T = J − R_+^T(I+C_+) − H R_+^T,
+K_-^T N_-^T = J − R_-^T(I+C_-) − H R_-^T.
+```
+There are no other routes, because an anchor meets only its support cycle, five-packets of the same sign, and its named grid line. Thus for a grid cell p the right-hand side denotes its missing *eligible* row/column slots after excluding its own and its two cycle-neighbor coordinates; every entry is 0 or 1. On either sign it is partitioned into five-element anchor blocks, one per neighboring same-sign five-packet. Two distinct blocks of one sign meet in at most one anchor (girth). The common number a(p) of neighboring five-packets of each sign is read directly from the H-degree: deg_H(p)=42−5a(p).
+
+Two distinct partitions of the same set using these blocks must differ in at least **five** blocks on each side. To see this, remove common blocks. Any remaining new block needs five old points and meets each removed old block in at most one. Hence K± is uniquely determined in every column with a(p)<=4. For a=5 an ambiguity, if any, is precisely two transversal partitions of 25 named slots, every old block meeting every new block once.
+
+## A paired incidence trade must change at least twelve grid cells
+
+Fix one sign. Since the five-packet graph is also held fixed, both coordinate marginals for every five-packet are fixed by the support-to-five-packet blocks:
+```
+R_+ K_+^T = J−(I+C_+)N_+−N_+U_+,
+R_- K_+^T = J−N_- S^T.
+```
+The corresponding formulas for K_- come by swapping signs. Suppose two admissible K_+ extensions differ, and let D be the set of grid cells whose old and new five-packet sets differ. At each p in D at least five old packets are removed. For each of those packets, its fixed row and column marginals demand a gained cell q in p's row and a gained cell r in p's column. No two removed packets can choose the same pair (q,r), since they would share two grid neighbors in the new completion. Thus if d_R(p),d_C(p) count the other D-cells on p's row and column, then
+```
+d_R(p)·d_C(p)>=5
+```
+on every cell of D. In bipartite language every edge ij of the row–column incidence graph of D satisfies (deg i−1)(deg j−1)>=5.
+
+This forces |D|>=12. If the maximum row degree is at least six, its columns have degree at least two; if the maximum is four or five, every used column has degree at least three and there are at least four of them; if the maximum is three, every used column has degree at least four and there are at least three; if the maximum is two, every used column has degree at least six and there are at least two. Maximum one is impossible. At twelve edges equality in those counts forces a full 2×6 or 3×4 rectangle, up to transposition: the degree requirement at vertices on the lower-degree shore forces every higher-degree vertex to use all their columns.
+
+Finally use the [exact packet defect budget](https://github.com/eliottcassidy2000/math/blob/6bc0932b0be7cae180af063df15453d935005da8/research/moore57-mod-five-equality-five-packet-edge-budget.md): total defect is 1320−26e for e same-sign edges per sign, and every ambiguous two-packet has a>=5 and therefore costs (a−1)(a−2)>=12. A trade would spend at least 144. The stronger signed-neighbor count below gives a lower bound of 624 on the budget of any trade.
+
+The argument transfers the [static-port measurement](https://github.com/eliottcassidy2000/math/blob/389b910ddecabf9e3766927465d0819a462e0e06/research/moore57-grid-trade-static-projector-local-frozen-ports.md) to labeled five-block partitions, the [two-ended interval bank](https://github.com/eliottcassidy2000/math/blob/9e960092ed7e27bb2559abe63be65de57cdbbd7f/research/gilbreath-two-apex-distinct-interval-one-error-bank.md) to a simultaneous row/column defect, and the [octavic joint cross-pair test](https://github.com/eliottcassidy2000/math/blob/2a0ff4fe375c9de6046a105011f995be942b1de9/research/octavic-even-address-sharp-rational-pair-power-depth.md) to the requirement that one packet satisfy two named margins at once. None is an assumption of the hypothetical graph's existence.
+
+## Negative-source pairs increase the trade floor from 144 to 624
+
+Use [Parmenides's signed baseline](https://github.com/eliottcassidy2000/abstract-structures/blob/fc7f36aeb5b34aaed383805ba6c02d6abcced111/abstract-concepts/moore57-mod-five-packet-edge-boundary-negative-source-pair-veto.md): b=a−1 on five-packets and two-packets, b=a−2 on zero-packets, and b=0 at the support. At a two-packet, Ab=12−7a, so any target with a>=5 needs incoming negative weight at least 23. A negative source of weight w=1 or 2 costs c=2 or 6 in the defect budget, respectively. If such a source neighbors r chosen targets, the elementary inequality
+```
+w r <= c/2 + binom(r,2)
+```
+holds in both cases (for w=2 the difference is (r−2)(r−3)/2). Summing these binomial terms is a named pair count: any two targets share at most one source, and targets sharing a row or column already share their support anchor, so they cannot share a negative source.
+
+Let a proposed trade have t changed grid sites. Its targets themselves cost at least 12t; none is a negative source. If 12<=t<=16, use all t targets. There are at least ceil(5t/2) pairs on a common line, because each edge of the change-support graph has (deg i−1)+(deg j−1)>=5 and summing those endpoint contributions counts pairs twice. The negative-source cost is therefore at least 2[23t−binom(t,2)+ceil(5t/2)], and the total defect is at least 64t−t²>=624. If t>=17, use any twelve targets and ignore their common-line restriction: the negative-source cost is at least 2(276−66)=420 and 12t+420>=624. Thus **no trade at e>=27**, since 1320−26·27=618.
+
+A separate decoder consequence needs no assumptions about the five-packet adjacency U±,S: there are no grid cells of a>=5 when e=49. A single such target and its required incoming negative weight demand at least 12+2·23=58 units, exceeding the budget 46. For e=47 or 48 at most one grid cell has a>=5, since two targets would cost at least 24+2(46−1)=114. At e=46 or 45 there are at most two, since three would cost at least 36+2(69−3)=168. These are bounds on columns which can escape the purely geometric block-partition decoder, not proofs that those exceptional columns actually have multiple partitions.
