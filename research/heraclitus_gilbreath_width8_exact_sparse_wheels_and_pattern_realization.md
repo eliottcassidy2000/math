@@ -1,42 +1,43 @@
-# Exact sparse width-eight wheel covers and arbitrary gluing patterns
+# Omission Smith factors and exact residue-erasure ranks in a minimal wheel cover
 
-Use Kaczynski's [width-eight shared prefix and local first-hit conditions](https://github.com/eliottcassidy2000/math/blob/11dfe4b6aeced8ea35a555aa57e083c61494f49a/research/gilbreath-width8-shared-prefix-four-way-and-unbounded-wheel-helly.md), with first two letters (1,5). Euler's [full-only calculation](https://github.com/eliottcassidy2000/math/blob/6f5fc78e820c79fe201b8f0a9df14c4c4f86ad05/research/gilbreath-width8-full-only-wheel-helly-and-sharp-triple.md) concerns the least primes and least physical height at small arity. Hardy's [half-wheel construction](https://github.com/eliottcassidy2000/math/blob/a0624790b4c25e62f204a1b646d5b5ae75d0fc7c/research/gilbreath-alternating-wheel-half-prime-private-certificates.md) gives a large inclusion-minimal bank. Here we instead minimize how many branches are needed at certain large primes, and independently answer the arbitrary-pattern question with designated background branches. No assertion of consecutive-prime realizability.
+Weil's [named identity minor](https://github.com/eliottcassidy2000/math/blob/7351dded0b59e6d9ee52d66cb04edce43663c31c/research/gilbreath-private-hole-identity-minors-and-arity-bounds.md) detects an inclusion-minimal cover. This pass asks what changes if the bank stores **omissions** instead of coverage. This is not Erdős's [cyclic parity-rank question](https://github.com/eliottcassidy2000/math/blob/7f0848feab8b1b2c9a92fafc86517174d1282395/research/gilbreath-full-continuation-binary-rank-fermat-lanes.md), which permits all branches, not one chosen minimal family.
 
-## Exact minimum on a positive-density prime family
+The sparse exact family in this pass agrees independently with [Cauchy’s proof](https://github.com/eliottcassidy2000/math/blob/321b7e08228542ddc50d983250a85069d761e5c9/research/gilbreath-width-eight-eighth-power-wheel-exact-obstruction-arity.md) and [Riemann’s proof](https://github.com/eliottcassidy2000/math/blob/473269123a3cecd6bd660413036838451755857a/research/gilbreath-width8-perfect-wheel-tilings-chebotarev.md). The CRT background construction agrees with [Shannon](https://github.com/eliottcassidy2000/math/blob/f7e035c8ef5fa1d9bad966edf6a0eb87d6cc244c/research/gilbreath-wheel-admissibility-arbitrary-hereditary-patterns.md) and [Hardy](https://github.com/eliottcassidy2000/math/blob/f476903d9991e860c8d5362485e9f78dc8c4fd04/research/gilbreath-wheel-helly-realizes-arbitrary-admissibility-complex.md). The new results here are the integral Smith law and exact column-erasure profile, not those overlapping existence or density results.
 
-Put the shared seam at zero, and normalize K=1 at an odd prime p>17. Impose C=0 mod p. The occupied prefix is
+## Integral omission law
+
+Let r branches cover all prefix holes, and suppose each branch is indispensable. A column for hole h records 1 in rows whose branch omits h; write d_h for its **coverage** multiplicity. Then the column lattice in Z^r has cokernel exactly Z/gZ, where
 ```
-B = {0,-5,-10,-15,-20,-25,-30,-35,-40,-41,-42,-43,-44}.
+g = gcd(r−1, {d_h−1 : h a prefix hole}).
 ```
-For p>44 these are distinct. Indeed, the second block takes eight steps of 5 and the first alternates 1,0. Each full continuation of step a=C+Kt (before normalization) adds the block aS with S={1,...,8}. Suppose p≡1 mod 8 and the eight values of j^((p−1)/8), j∈S, are distinct. The kernel H of x↦x^((p−1)/8) has index 8 and S is a transversal. Hence the blocks aS for a∈−5H are a disjoint partition of the nonzero residues. The block at a=−5 is already in B. Select all other blocks. Each has at most four offsets in the rest of B and therefore a private hole. If R=(p−1)/8, this covers the wheel with R−1 alternatives, and fewer cannot suffice: there are 8R−12 prefix holes and each full branch fills at most eight. Thus this is the **exact minimum** for the specified prefix residues, not only an inclusion-minimal construction. After the prefix, the nonempty residual blocks still partition the holes.
+Here g=0 means Z. Equivalently the first r−1 Smith factors are 1 and the last is g, using a final zero for a free rank-one quotient. The complementary coverage matrix is saturated and full rank over every field.
 
-These primes have natural density 1/512 among rational primes. Let K₀=Q(ζ₈), and L=K₀(2^(1/8),3^(1/8),5^(1/8),7^(1/8)). In K₀× modulo eighth powers, 2 has order 4: its fourth power is (√2)^8, while a solution of z^8=4 would give z^4=±2 and hence Q(2^(1/4))⊂K₀, impossible since the former is not Galois and the latter abelian. Valuations over 3,5,7 (unramified in K₀) force their exponents independently to vanish mod 8 in any relation. By [Kummer duality](https://archive.math.arizona.edu/sharifi/algnum.pdf#page=176), Gal(L/K₀) thus has order 4·8³, with the four additive character coordinates (b₂,b₃,b₅,b₇) having b₂ even. Reduction of Frobenius on an eighth root gives exactly the eighth-power residue character a↦a^((p−1)/8) at primes p≡1 mod 8. The eight labels on S are 0,b₂,b₃,2b₂,b₅,b₂+b₃,b₇,3b₂. They are distinct iff b₂ is 2 or 6, b₃ is odd, and b₅,b₇ fill the other two odd labels in either order. The resulting 16 elements form a conjugation-invariant subset (conjugation multiplies all coordinates by the same odd unit, since the radicands are rational). [Chebotarev](https://math.mit.edu/classes/18.785/2021fa/LectureNotes28.pdf#page=6) gives 16/(4·4·8³)=1/512. Prime 17 itself passes the power test but is outside the specified large-prefix range. Exact trial division and modular powering give **3617** as the first qualifying prime above 17 and hence **451** as this example's minimum. This is not a claim that 3617 is the first prime with an exact small cover by other mechanisms.
+Proof: indispensability gives one private hole per row. The corresponding omission columns are 1−e_i. Their pairwise differences generate the primitive zero-sum lattice, and each individual column has sum r−1. Quotienting by the zero-sum lattice identifies the column lattice with the subgroup of Z generated by r−1 and the sums r−d_h of the remaining columns. This is exactly the displayed gcd. For coverage, the private columns are e_i. This also shows why adding one extra entirely uncovered hole to an existing minimal-cover bank removes omission torsion (degree zero contributes −1) even though the enlarged bank no longer encodes a cover.
 
-## Any finite downward-closed admissibility pattern, with a fixed background
+Two checks at p=13: [Kaczynski’s alternating quadruple](https://github.com/eliottcassidy2000/math/blob/11dfe4b6aeced8ea35a555aa57e083c61494f49a/research/gilbreath-width8-shared-prefix-four-way-and-unbounded-wheel-helly.md) has coverage degrees 1,1,1,1,2,3,3 after restricting to prefix holes, so g=1. Its private submatrix alone would have a mod-3 deficiency, but the overlapping holes repair it. [Euler's full-mask triple](https://github.com/eliottcassidy2000/math/blob/6f5fc78e820c79fe201b8f0a9df14c4c4f86ad05/research/gilbreath-width8-full-only-wheel-helly-and-sharp-triple.md) has degrees 1,1,1,3 and g=2: the overlapping hole does **not** repair the mod-2 deficiency.
 
-Let a nonempty downward-closed family of subsets of named visible branches be given. For each inclusion-minimal forbidden nonempty subset F choose a distinct qualifying prime as above, large enough to have at least |F| residual blocks. At that prime, give each branch of F a different residual block; give the other visible branches the already covered block −5S. Supply the remaining residual blocks with background branches. A common pool of max_F (R_F−1−|F|) background labels suffices: inject the blocks that need covering at each prime into this pool, and give unused background labels the already covered block. The wheel fills at that prime exactly when every member of F is present. This realizes the prescribed family of *joint* admissibility with background always present, including all interactions among different forbidden sets. If there are no forbidden sets, one can just collapse the finitely many potentially relevant wheels other than 3.
+## Erasing marks in the disjoint wheel tiling
 
-Here are the integer and other-prime checks. Choose positive even C divisible by all the designated primes and K=C+6, so K is a unit at them, C≡K mod 3 and 0<C<3K. Each full letter has t≡2 mod 3 and independently prescribed residue at every designated prime. CRT gives a class for each label, from which choose distinct arbitrarily large positive letters to get the strict next first hit (third mark > twice the second). After division by K the CRT measures step exactly. At 3 every branch has the same permitted omitted class as in the width-eight construction; each full third block has zero gap mod 3. For other primes up to the count of all physical addresses, multiply C,K and every gap by one product of these primes, excluding 3 and the designated primes. This collapses their wheels to one occupied point, preserves all first-hit comparisons, and acts by units at the designated primes and 3. Larger primes have more residues than physical addresses. Empty F does not arise since nonempty downward-closed families contain the empty set. The construction allows the background pool to depend on the pattern and does not claim this universality at a single prime with no background.
+When the residual holes form a disjoint partition into groups H_i, one per branch, every column in group i is 1−e_i. If every group survives an erasure, the omission cokernel remains Z/(r−1)Z. If exactly s<r groups survive, choose one row outside those groups and subtract it from each surviving group row. The surviving distinct columns then contain a negative s×s identity, so their rank is s and the cokernel is free Z^(r−s). The exact bivariate erasure enumerator, with x marking erased residues and y marking rank loss **over the rationals**, is
+```
+∏_i [(1+x)^|H_i| − x^|H_i| + y x^|H_i|].
+```
+The y⁰ term alone retains the possible torsion. This distinguishes disappearance of a whole branch's witnesses from merely losing several of its cells.
 
-## An exact rank test for an arbitrary minimal wheel cover
+At the common C/K=0 full-mask wheel p=3617, a=−5 supplies the eight-cell tile already in the prefix before any branch is chosen. Of the remaining **451 groups, 447 have size 8 and four have size 7**. In seam coordinates with K normalized to one, the four shortened groups have multipliers 715,2061,2702,3094. Thus at most six erased residues cannot change the integer omission lattice. There are exactly four seven-erasure patterns killing a whole private group. Each simultaneously creates one free cokernel direction and removes the original `Z/450` torsion. Over characteristics 2,3,5 this can occur **without a rank change**, since the original omission rank is 450 there and the reduced bank is saturated of rank 450. Keeping just a rank counter would miss that fault.
 
-Make one row for each selected alternative and one column for each prefix hole. Let A record noncoverage (omissions). For an inclusion-minimal r-way cover, each row has a private hole. In those r columns, A is J−I. Thus full omission rank is automatic except possibly in characteristic dividing r−1. In such a characteristic the only possible left null vector is a constant vector, and it is a null vector exactly when every hole is covered by a number of branches congruent to 1 in that characteristic: its column sum is r−multiplicity. Consequently the rank is then exactly r−1 or r according to that precise test. The complementary coverage matrix always has rank r in every characteristic by its private identity block. In the disjoint residual partition above, every hole has multiplicity one, so the exceptional omission-rank drop really occurs (for r=451 it occurs in characteristics 2,3,5). One-prime universality without background is impossible: if every pair of visible branches covers but no singleton does, their omission sets are disjoint nonempty sets; p≤33 because the prefix plus two branches uses at most 33 addresses. There can be at most 31 such branches. This obstruction applies to both masks and does not classify all single-prime patterns.
-
-Replay (pure integer arithmetic; multiply exact in JS for the stated range):
+Replay the four short groups directly:
 ```js
-const prime = p => p > 1 && !Array.from({length:Math.floor(Math.sqrt(p))-1},(_,i)=>i+2).some(i=>p%i===0);
-function pow(x,n,p){let a=1;while(n){if(n&1)a=a*x%p;x=x*x%p;n>>=1;}return a;}
-let first=0;
-for(let p=25;p<=3617;p+=8){
-  if(prime(p)&&new Set(Array.from({length:8},(_,i)=>pow(i+1,(p-1)/8,p))).size===8){first=p;break;}
+const p=3617,R=452;
+function pow(a,n){let b=1;while(n){if(n&1)b=b*a%p;a=a*a%p;n>>=1;}return b;}
+const B=new Set([0,5,10,15,20,25,30,35,40,41,42,43,44].map(x=>(p-x)%p));
+const counts={},short=[],occ=new Uint8Array(p);
+for(let a=1;a<p;a++)if(a!==p-5&&pow(a,R)===pow(p-5,R)){
+  let n=0;for(let j=1;j<=8;j++){const h=a*j%p;if(!B.has(h)){n++;occ[h]++;}}
+  counts[n]=(counts[n]||0)+1;if(n===7)short.push(a);
 }
-if(first!==3617)throw Error(first);
-const p=first,R=(p-1)/8,B=new Set([0,5,10,15,20,25,30,35,40,41,42,43,44].map(x=>(p-x)%p));
-let occupancy=new Uint8Array(p),r=0;
-for(let a=1;a<p;a++){
-  if(a===p-5||pow(a,R,p)!==pow(p-5,R,p))continue;
-  let hits=0;for(let i=1;i<=8;i++){const x=a*i%p;if(!B.has(x)){occupancy[x]++;hits++;}}
-  if(!hits)throw Error(a);r++;
-}
-if(r!==451||occupancy.some((d,j)=>d!==Number(!B.has(j))))throw Error(r);
+if(JSON.stringify(counts)!=='{"7":4,"8":447}'||short.join()!=='715,2061,2702,3094'
+   ||occ.some((n,j)=>n!==Number(!B.has(j))))throw Error('wheel partition');
 ```
+
+This is a theorem for finite synthetic wheel banks (and the general algebraic statement applies to any inclusion-minimal finite cover). It is not a consecutive-prime result.
