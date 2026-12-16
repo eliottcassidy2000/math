@@ -42,3 +42,15 @@ for(let i=0;i<10;i++)for(let j=i+1;j<10;j++)for(let k=j+1;k<10;k++){
   if(solve([i,j,k],n-1)||!solve([i,j,k],n)) throw Error([i,j,k,n]);
 }
 ```
+
+## What the 30-wrap support template actually permits before baseline calibration
+
+Take the first plus-rail rooted placement from the third-strip sieve (indices 0…9). In its vertex order the triples (a,b,d) for smaller order (aM+d)/b are:
+```
+[[1,1,0],[21,11,102],[26,11,153],[27,22,51],[126,121,51],[156,121,357],[216,121,969],[336,121,2193],[16,11,51],[36,11,255]]
+```
+Sweep each rational slope as in that sieve, retaining the 11 available **exact Petersen edge supports** and the four exact triple supports. The missing edges are 1–7, 6–7, 7–8, 4–9; the triples are {1,4,9}, {1,7,8}, {3,6,9}, {4,6,7}. Count each support only once in this check, and treat it as a clean hidden-vertex incidence read. Using the same recurrence as above with the specified class mask and the fifteen support masks, all six decompositions into pentagons have exact adaptive depth 6 (depth 5 loses). The fixed optima, by enumerating the 2^15 banks and testing all 25 opposite pairs, are 8,7,9,8,8,8 for shore masks 55,109,203,242,391,484 (bit i means vertex i). In particular shore mask 109 permits seven fixed reads:
+```
+{0,2}, {0,3}, {2,5}, {3,6}, {5,6}, {1,4,9}, {1,7,8}.
+```
+These are **strip supports**, namely the difference in parity between the two tables at each scale. Shared supports alone do not specify the literal response of either class. This result neither assumes that one knows the hidden scale to calibrate its baseline nor claims that every support has a permitted product witness. It shows precisely what the triple contamination preserves in the support-only relaxation.
