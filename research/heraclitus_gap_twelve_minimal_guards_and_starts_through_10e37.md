@@ -1,6 +1,6 @@
-# Cap-twelve prime runs: minimum odd guard banks and the 10^37 height exclusion
+# Cap-twelve prime runs: minimum odd guard banks and the 10^41 height exclusion
 
-The [December 14 rook-fiber audit](https://github.com/eliottcassidy2000/math/blob/268a60c8426c45d4c4419481bfc9be60c3fd0403/research/gilbreath_cap_twelve_165_site_rook_20261214.md) already proved the 165-prime wheel ceiling, 16 shapes up to reflection, and an actual exclusion through 10^33. The [independent 64-address replay](https://github.com/eliottcassidy2000/math/blob/ae84c2940eadd001daba4fa1d731752d74a4859d/research/heraclitus_gap_twelve_165_ceiling_and_64_start_classes.md) furnished the 32 oriented templates, CRT classes and an exclusion below 10^30, which was weaker than that archive result. The new height bound here is **below 10^37**, and the two odd guard banks below are sharp.
+The [December 14 rook-fiber audit](https://github.com/eliottcassidy2000/math/blob/268a60c8426c45d4c4419481bfc9be60c3fd0403/research/gilbreath_cap_twelve_165_site_rook_20261214.md) already proved the 165-prime wheel ceiling, 16 shapes up to reflection, and an actual exclusion through 10^33. The [independent 64-address replay](https://github.com/eliottcassidy2000/math/blob/ae84c2940eadd001daba4fa1d731752d74a4859d/research/heraclitus_gap_twelve_165_ceiling_and_64_start_classes.md) furnished the 32 oriented templates, CRT classes and an exclusion below 10^30, which was weaker than that archive result. The new height bound here is **below 10^41**, and the two odd guard banks below are sharp.
 
 ## Unique minimum sparse guard banks
 
@@ -13,7 +13,7 @@ In 30 templates each of those 14 primes has a private omitted site. In the remai
 
 ## New start-height exclusion
 
-For each of the 64 named residues a modulo M=61#, write the positive start as a+Mt. Translate each remaining prime wheel into a list of allowed t classes. Sort the local filters by increasing allowed density. Repeatedly extend the normalized CRT class of t by the next named prime; discard its least nonnegative representative as soon as it exceeds floor((10^37−1−a)/M), since further lifts add nonnegative multiples. As soon as the period exceeds that bound, at most one t in that class remains. Test it against the rest of the wheels. The recursion visits 489,050 states over the 64 classes. After eight primes on each branch there are 112,266 individual candidates left to test. The largest prime needed during this calculation is 149, and **none survive**. The small-prime exceptions are the initial 30-site block (including 2) and the 32-site block through 293, already shorter than 165. Thus the actual upper bound for starts below 10^37 is 164. The unconditional global upper bound is still 165.
+For each of the 64 named residues a modulo M=61#, write the positive start as a+Mt. Translate each remaining prime wheel into a list of allowed t classes. Sort the local filters by increasing allowed density. Repeatedly extend the normalized CRT class of t by the next named prime; discard its least nonnegative representative as soon as it exceeds floor((X−1−a)/M), since further lifts add nonnegative multiples. As soon as the period exceeds that bound, at most one t in that class remains. Test it against the rest of the wheels. At X=10^37 the recursion visits 489,050 states over the 64 classes. After eight primes on each branch there are 112,266 individual candidates left to test; prime 149 suffices. At X=10^41 the corresponding figures are 41,899,458 states, ten primes per branch, 11,286,706 candidates, and maximum prime 163. **None survive either calculation.** The small-prime exceptions are the initial 30-site block (including 2) and the 32-site block through 293, already shorter than 165. Thus the actual upper bound for starts below 10^41 is 164. The unconditional global upper bound is still 165.
 
 ## Full replay (JavaScript)
 
@@ -127,5 +127,7 @@ function heightCertificate(H){
 
 const ans=heightCertificate(10n**37n);
 assert(ans.checks===112266&&ans.nodes===489050&&ans.surv===0&&ans.depthHist[8]===64&&ans.maxScreen===149);
+const high=heightCertificate(10n**41n);
+assert(high.checks===11286706&&high.nodes===41899458&&high.surv===0&&high.depthHist[10]===64&&high.maxScreen===163);
 
 ```
