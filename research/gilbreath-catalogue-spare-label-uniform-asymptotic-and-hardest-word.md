@@ -49,7 +49,7 @@ D_d(d+1+r) = d^r y_d − (C_d−1)(d^r−1)/(d−1).
 ```
 Since (C_d-1=(d-1)y_d-g_{d+1}), the two gap expansions yield ((C_d-1)/y_d=\eta+O(1/d)). The factor (1-d^{-r}=1+O(1/d)) uniformly for all (r\ge1). Substitution gives (1+b) in the displayed correction, independently of r. It also yields (D_d(d+2+r)/D_d(d+1+r)=d-\eta d^{-r}(1+O(1/d))) uniformly over (r\ge1).
 
-Finally (W_d\sim (4e^{\pi/2}/\pi)(2/\pi)^d d!) by the secant-tangent generating function. Its additional exponential penalty disappears only when one compares the orientations on the same *deletion-safe* contract; the actual-prime application has not fixed either outcome.
+Finally (W_d\sim (4e^{\pi/2}/\pi)(2/\pi)^d d!) by the secant-tangent generating function. These are different contracts, not a ranking of orientation words under the same deletion guarantees.
 
 The [Smith critical-spacing archive](https://github.com/eliottcassidy2000/math/blob/a0d56c5607ce0fe302f6ffdbf00736310b995c67/05-knowledge/results/affine_smith_critical_defect_spacing_optimal_lattice_20261210.md) suggests checking a uniform error rather than only a leading term, the [staircase metric audit](https://github.com/eliottcassidy2000/math/blob/98f8f343610795f6fe5de3d2393cfebdbd0898ee/05-knowledge/results/staircase_paradox_s339.out) cautions against conflating two diameter contracts, and the [physical feedback bank](https://github.com/eliottcassidy2000/math/blob/559292886f577166491e272a29987494e2be869e/research/gilbreath-cap30-perfect-feedback-on-the-original-sixteen-depth-bank.md) motivates pricing the first extra coordinate separately. These are research analogies, not proof inputs.
 
