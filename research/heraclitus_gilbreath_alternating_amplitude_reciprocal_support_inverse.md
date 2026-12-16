@@ -22,7 +22,7 @@ d/a = h^(-1)−2.
 ```
 Pairing h and −h cancels their reciprocal terms and leaves −4 per pair, plus −2 from the special zero-step gap. The extra vertex in the odd case removes only h=−(j−1), so subtract its contribution −1/(j−1)−2 to obtain the third formula. At p=n, j=(p+1)/2 and the odd support has 2j−1=p phases, all of F_p; the formal h=1/2 excluded by the parametrization is precisely the removed phase of the interval description, not a physical gap address. The odd constant can vanish only when 2(j−1)=±1 mod p. In its range 2≤2(j−1)≤p−1 only p−1 is possible. This characterizes the stated exception without any census.
 
-A useful local inverse when p=n≥5: restoring start counts makes the special gap a=−d/2 the unique maximizer, with p−2 starts versus at most (p−1)/2 for all others. At p=n=3 all three gap counts are one for d≠0, so counts still cannot distinguish the sign of d. Reading the full marked joint set can do so there: the special zero-step gap a=−d/2 has allowed starting point d, whereas the nonsingular gap a=0 has allowed starting point −d (take x to be added to the displayed offsets).
+A useful local inverse when p=n≥5: restoring start counts makes the special gap a=−d/2 the unique maximizer, with p−2 starts versus at most (p−1)/2 for all others. At p=n=3 all three gap counts are one for d≠0, so counts still cannot distinguish the sign of d. Reading one named slice of the full joint set does distinguish them: at a=0 the offsets are {0,2d}={0,−d}, so the sole allowed starting point is x=−d.
 
 ## Carry and scope
 
