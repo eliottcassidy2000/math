@@ -187,3 +187,86 @@ for(let j=0;j<profiles.length;j++){
 if(good.join()!==expected.join()||good.reduce((n,j)=>n+profiles[j].mult,0)!==2418)throw Error("basis census");
 if(JSON.stringify(timing)!=="[[7,2,2,13],[9,2,2,13],[12,2,2,13],[16,2,2,13],[21,4,4,12],[24,4,4,12],[28,2,2,13],[30,2,2,13],[33,2,2,13],[39,2,2,13]]")throw Error("timing census");
 ```
+
+
+## Follow-up: two final successful reads are exactly enough in 928 pools
+
+If the protocol can redo the *plan* after the flagged erasure, but cannot use binary content to choose depths before 13 successful taps, exactly **23 profiles (928 physical pools)** work. Thus “wait until the final two successful replies” is sharp in those pools. This regime is genuinely distinct from the 11-basis plus one replacement architecture: the overlap is 13 profiles (742 physical pools). In particular 186 pools outside the earlier basis count nonetheless support a 16-read decoder. The two positive classifications together cover 2,604 minimum pools; these results do not classify arbitrary strategies on the remaining 722.
+
+At a rank-eleven 13-prefix the checks have two-bit syndrome. The no-error syndrome contains one pristine candidate, of weight three when two successful replies remain, so exactly one flip must have syndrome zero. The remaining twelve flips split as four per nonzero syndrome. Rank deficiency cannot work: two pristine candidates already weigh six. Translate by the provisional frame, then test each of the four local candidate sets with the exact two-success recursion. The no-flag case must retain a fallback on either final query; after an early flag disappears the two-success problem has no erasure left.
+
+For the flag-dependent prefix order there is a greedy *backward* certificate. Start with any robust 13-set Q (able to finish even with an erasure still available). A prospective last tap e is feasible exactly when some clean 13-set, one which can finish if the erasure has been spent, contains Q minus e and omits e. An erased e can then trigger the rest of that alternative set. Remove any feasible e and repeat. This is exact: moving such an e to the end of any feasible ordering only removes e from the prefix constraints of other taps, never adding a constraint. If no last tap is feasible, no order works. Unlike replacing just one fixed depth, this allows all later pre-feedback queries to change after the flag.
+
+One witness pool is 78, 94, 104, 106, 108, 110, 114, 118, 120, 122, 124, 126, 30, 77, 109, 84, 86, 93, 102, 116. Its nominal 13-tap order is 93, 86, 77, 30, 126, 124, 122, 114, 94, 118, 106, 78, 104. The replay returns the alternative 13-sets and checks every profile. Append this to the previous replay (it uses the same profile generator).
+
+```js
+function delayedTwo(pool,masks){
+ const N=pool.length,label=pool.map(t=>masks[t]),PC=Uint8Array.from({length:2048},(_,i)=>{let u=0;while(i){i&=i-1;u++;}return u;});
+ const cache=new Map(), choices=[];let reserve=0, clean=0, worstEarly=0;
+ function check(Q,omit,need){
+  const key=Q+((omit+1)<<20)+(need<<25);if(cache.has(key))return cache.get(key);
+  let p=new Int16Array(11),c=new Int16Array(11),base=[],tail=[];
+  for(let i=0;i<N;i++)if(Q>>i&1){let x=label[i],y=1<<base.length;
+   while(x){let j=31-Math.clz32(x);if(!p[j])break;y^=c[j];x^=p[j];}
+   if(x){let j=31-Math.clz32(x);p[j]=x;c[j]=y;base.push(i);}else tail.push(i);
+  }
+  if(base.length!==11){cache.set(key,false);return false;}
+  function coeff(x){let y=0;while(x){let j=31-Math.clz32(x);x^=p[j];y^=c[j];}return y;}
+  let groups=[[0],[],[],[]], C=tail.map(i=>coeff(label[i]));
+  for(let j=0;j<11;j++)groups[(C[0]>>j&1)|((C[1]>>j&1)<<1)].push(1<<j);
+  groups[1].push(0);groups[2].push(0);
+  if(groups[0].length!==2||groups.slice(1).some(x=>x.length!==4)){cache.set(key,false);return false;}
+  let taps=[];for(let j=0;j<N;j++)if(j!==omit&&!(Q>>j&1))taps.push(coeff(label[j]));
+  function enough(cl,sp,L,e,reads,used){
+    const total=cl|sp;if((total&(total-1))===0)return true;if(!L)return false;
+    for(let i=0;i<reads.length;i++)if(!(used>>i&1)){
+     const h=reads[i],A=cl&~h,B=cl&h,X=(sp&~h)|B,Y=(sp&h)|A,U=used|1<<i;
+     if(PC[X]+L*PC[A]!==1<<(L-1)||PC[Y]+L*PC[B]!==1<<(L-1))continue;
+     if(enough(A,X,L-1,e,reads,U)&&enough(B,Y,L-1,e,reads,U)&&(!e||enough(cl,sp,L,0,reads,U)))return true;
+    }
+    return false;
+  }
+  const value=groups.every((g,s)=>{
+   const reads=taps.map(x=>g.reduce((h,c,i)=>h|((PC[x&c]&1)<<i),0));
+   return enough(s?0:1,s?15:2,2,need-1,reads,0);
+  });
+  cache.set(key,value);return value;
+
+ }
+
+const good=[], robust=[];
+for(let Q=(1<<13)-1;Q<1<<20;){
+ if(check(Q,-1,1))good.push(Q);
+ if(check(Q,-1,2))robust.push(Q);
+ const u=Q&-Q,x=Q+u;Q=x|(((x^Q)>>>2)/u|0);
+}
+let stuck=0;
+for(const Q of robust){
+ let T=Q, order=[], replacements=[];
+ while(T){
+  let next=0,witness=0;
+  for(let b=T;b;b&=b-1){
+   const e=b&-b, forward=T^e;
+   const W=good.find(x=>!(x&e)&&(x&forward)===forward);
+   if(W!==undefined){next=e;witness=W;break;}
+  }
+  if(!next)break;
+  order.unshift(pool[31-Math.clz32(next)]);
+  replacements.unshift(pool.filter((_,i)=>witness>>i&1));
+  T^=next;
+ }
+ if(!T)return {good:good.length, robust:robust.length, order,replacements};
+ stuck=Math.max(stuck,order.length);
+}
+return {good:good.length,robust:robust.length,stuck};
+}
+const two = [];
+for(let j=0;j<profiles.length;j++){
+ const {bank,mult}=profiles[j],w=delayedTwo(bank,masks);
+ if(w.order)two.push(j);
+}
+if(two.join()!=="0,1,2,3,4,5,7,9,11,12,13,16,17,21,24,26,27,28,30,32,33,34,39"||
+ two.reduce((n,j)=>n+profiles[j].mult,0)!==928||
+ two.filter(j=>good.includes(j)).reduce((n,j)=>n+profiles[j].mult,0)!==742)
+ throw Error("two-success census");
+```
