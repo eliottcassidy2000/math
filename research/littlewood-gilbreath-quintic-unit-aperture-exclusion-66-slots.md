@@ -1,14 +1,14 @@
-# A literal 32-flip quintic unit needs at least 67 slots
+# A literal 32-flip quintic unit needs at least 68 slots
 
-No distinct-slot 32-flip mask in **66 consecutive slots** has all four lower Newton grades zero and grade-five payment ±1. Thus the minimum span is at least **66**, improving the [50-slot exclusion](https://github.com/eliottcassidy2000/math/blob/802cceb76f702650e17b4c700ec4315d4d2b6cde/research/gilbreath-quintic-50-slot-phase-extremum-excluded-by-quartic.md). A separate reflection search rejects every mirror-symmetric 32-flip unit through **span 75**. The [constructed span-247 unit](https://github.com/eliottcassidy2000/math/blob/ecbc7a8960a9ef04ff30e8059e11272f03d55e6d/research/littlewood-gilbreath-literal-newton-units-optimal-support-grades-five-eleven.md) is an upper bound, not asserted to have minimum span.
+No distinct-slot 32-flip mask in **67 consecutive slots** has all four lower Newton grades zero and grade-five payment ±1. Thus the minimum span is at least **67**, improving the [50-slot exclusion](https://github.com/eliottcassidy2000/math/blob/802cceb76f702650e17b4c700ec4315d4d2b6cde/research/gilbreath-quintic-50-slot-phase-extremum-excluded-by-quartic.md). A separate reflection search rejects every mirror-symmetric 32-flip unit through **span 75**. The [constructed span-247 unit](https://github.com/eliottcassidy2000/math/blob/ecbc7a8960a9ef04ff30e8059e11272f03d55e6d/research/littlewood-gilbreath-literal-newton-units-optimal-support-grades-five-eleven.md) is an upper bound, not asserted to have minimum span.
 
 ## Exact phase quota and moment matching
 
 At minimum odd support, P(−1) has absolute value 32, so all 16 additions are on one parity and the 16 drops on the other. Translate the least address to 0 and swap signs if necessary to make site 0 an addition. Let (h₀,h₁,h₂) be the signed mod-three counts. At a primitive cube root ω, P(ω) has exact (1−ω)-adic valuation five, because P=(X−1)^5Q and Q(1)=±1. Its coefficients in the basis 1,ω are h₀−h₂ and h₁−h₂. Both are divisible by nine, and after dividing by nine their sum is 0 mod 3. With h₀+h₁+h₂=0 this gives nine dividing h₂ and then all three hᵢ. Each is between −16 and 16, and they are not identically zero. They must therefore be a permutation of **(9,0,−9)**.
 
-For each phase permutation, enumerate the possible addition quotas across the three mod-three classes. The removal quotas are forced by subtracting the signed phase vector. List all choices within each of the six classes, locking site 0 in its class. Hash the five ordinary power sums of the resulting addition lists; test removal lists with the same first four and fifth shifted by ±120. These are exact integer keys, not modular equality surrogates. There are **48** quota charts and **5,728,032** addition versus **8,423,646** removal lists at width 66, with no match.
+For each phase permutation, enumerate the possible addition quotas across the three mod-three classes. The removal quotas are forced by subtracting the signed phase vector. List all choices within each of the six classes, locking site 0 in its class. Hash the five ordinary power sums of the resulting addition lists; test removal lists with the same first four and fifth shifted by ±120. These are exact integer keys, not modular equality surrogates. There are **54** quota charts and **16,688,122** addition versus **15,030,246** removal lists at width 67, with no match.
 
-If the masks are reflected copies, the span S must be odd for reflection to swap parity, and the center is S/2 after normalization. For an even selected address x write t=2x−S. Select 16 such doubled radii with sums of t and t³ zero and t⁵=±1920. The reflected list makes all even moment differences zero, and the fifth difference in ordinary addresses is the doubled-coordinate sum divided by 16. Split those selectable sites into two halves and match their signed Taylor data. Checking odd S=67,69,71,73,75, together with the global width-66 exclusion, rejects the whole mirror-symmetric range. It does not reject non-reflected masks at those larger spans.
+If the masks are reflected copies, the span S must be odd for reflection to swap parity, and the center is S/2 after normalization. For an even selected address x write t=2x−S. Select 16 such doubled radii with sums of t and t³ zero and t⁵=±1920. The reflected list makes all even moment differences zero, and the fifth difference in ordinary addresses is the doubled-coordinate sum divided by 16. Split those selectable sites into two halves and match their signed Taylor data. Checking odd S=67,69,71,73,75, together with the global width-67 exclusion, rejects the whole mirror-symmetric range. It does not reject non-reflected masks at those larger spans.
 
 ## Replay
 
@@ -48,10 +48,32 @@ function reflected(S){
   if(M.has(key+(1920-c))||M.has(key+(-1920-c)))hits++;});
  return hits;
 }
-const a=search(66);
-if(a.hits||String(a.stats)!=="48,5728032,8423646")throw Error("general exclusion");
+const a=search(67);
+if(a.hits||String(a.stats)!=="54,16688122,15030246")throw Error("general exclusion");
 for(let s=67;s<=75;s+=2)if(reflected(s))throw Error("reflection exclusion");
 console.log(a);
 ```
 
 Only small exact ordinary power sums occur in the replay; no floating-point tolerance is used. The phase restriction is a pruning lemma, not by itself a physical realization or exclusion.
+
+## Exact minimum for differencing one reflected quartic unit
+
+There is a separate sharp **upper-construction** result. If the quintic unit must be obtained by subtracting adjacent translates of the *same reflected 16-flip quartic unit*, the minimum span is exactly **247**. Reflected 16-site units have four even and four odd positive radii (the center cannot be selected because each side has even size). Their squared sums agree and fourth powers differ by ±12. Adjacent translates are disjoint precisely when no even radius and odd radius differ by one. Through radius 123 there are exactly two units up to exchanging signs: the known radius-79 pair, excluded because 35 and 36 are consecutive, and the radius-123 pair in the span-247 construction. This is not an upper-bound restriction on arbitrary fifth-grade masks.
+
+```js
+function adjacentSafe(H=123){
+const M=new Map(),n=1000000000;
+function sweep(p,put){
+ for(let a=p||2;a<=H;a+=2)for(let b=a+2;b<=H;b+=2)for(let c=b+2;c<=H;c+=2)for(let d=c+2;d<=H;d+=2){
+ const R=[a,b,c,d],s=R.reduce((t,x)=>t+x*x,0),q=R.reduce((t,x)=>t+x**4,0);put(n*s+q,R);
+ }}
+sweep(0,(k,R)=>{const t=M.get(k);if(t)t.push(R);else M.set(k,[R]);});
+const all=[],safe=[];sweep(1,(k,O)=>{for(const d of [-12,12])for(const E of M.get(k+d)??[]){
+ const x={E,O,sign:d/12,radius:Math.max(...E,...O)};
+ all.push(x);if(E.every(a=>O.every(b=>Math.abs(a-b)!==1)))safe.push(x);
+}});
+return {all,safe};
+}
+const a=adjacentSafe();
+if(String(a.all.map(t=>t.radius))!=="79,123"||String(a.safe.map(t=>t.radius))!=="123")throw Error("reflected derivative");
+```
