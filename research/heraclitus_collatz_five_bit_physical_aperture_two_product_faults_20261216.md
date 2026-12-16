@@ -24,3 +24,5 @@ Reserve eight distinct products per band, and reserve different products for dif
 - adaptive: \(3G\) for \(G\ge3\), or 5 and 8 for \(G=1,2\).
 
 This physically realizes the five-coordinate upgrade with additive aperture \(u=O(\sqrt G)\). In the original radius-\(R\) square all three class bits belong to one product and that fault model is not correctable even with one whole-product error. Here there are genuinely independent product sites, not transposed copies or rereadings. The lower bounds for the selected bank are exact; we do **not** claim the \(R+u\) aperture or its query budgets are optimal if arbitrary other cells and bits are allowed.
+
+An exact BigInt replay at G=1,2,3,5,10,20,40 checked 70,764 signed product/word cases: every product wraps once, all the bits in the displayed bands match the central residues, the lifted merger congruences hold, and none of the assigned product sites coincide.
