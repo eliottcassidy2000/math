@@ -1,11 +1,11 @@
-# Prime spacings lower the reflected-shelf padding bound to 61
+# Prime spacings lower the reflected-shelf padding bound to 49
 
 For the [height-14 reflected chart](https://github.com/eliottcassidy2000/math/blob/0617670cb2d0f8b8201b5cb376bd5be9ddc78c52/research/gilbreath-height-fourteen-reflected-primorial-shelf-obstruction.md), let L=t−6 be the long plateau's vertex count and let P_t be the product of odd primes at most L. Keep the previously computed least phase dilation λ. For all sufficiently large t the minimum positive admissible padding satisfies
 ```
-P_t ≤ B_min ≤ 61 P_t.
+P_t ≤ B_min ≤ 49 P_t.
 ```
 
-Only primes in (L,L+12] remain after the plateau forces P_t|B and the small-wheel obstructions have been absorbed in λ. There are in fact at most five primes in this window, rather than the six allowed odd positions alone: of any 12 consecutive integers there are four multiples of three, and two of them are odd, leaving at most four odd primes when the interval is above 3. Thus a better bound is **49 P_t**, not just 61 P_t.
+Only primes in (L,L+12] remain after the plateau forces P_t|B and the small-wheel obstructions have been absorbed in λ. Any 12 consecutive integers contain four multiples of three, two of them odd. So at most four of the six odd positions can be prime once the interval is above 3.
 
 For each prime in that window, use the prior sufficient test: normalize the plateau to 0,…,L−1 and require the residue L to remain absent. There are twelve outside vertices; each rules out at most one multiplier u in B=P_t u, 1≤u≤49, once t is large enough. Indeed a hit gives the linear equation
 ```
