@@ -1,0 +1,3 @@
+# Thick pencil probe budgets
+
+[Proof](https://github.com/eliottcassidy2000/absolute-shtuka/blob/5c0452dcb5b2e999879ca489ae4ad75014338ff5/sources/project04-thick-pencil-all-genus-fixed-adaptive-orders.md). Without knowing the residue direction, fixed and adaptive pencil probes at thickness N have orders q^(2N) and Nq², respectively, for fixed genus and sufficiently large finite residue field. Lift the finite triple bank to distinguish the first discrepant tangent digit. A single next-digit pencil test rules out no more than one q^(-2) portion of the current children, proving a matching adaptive lower bound. The canonical blind class is unchanged.
