@@ -53,3 +53,23 @@ One may absorb the global ordinary-edge price into either shore, adding s·y_edg
 0 ≤ r ≤ d,       m−d ≤ l−r ≤ 2(m−d).
 ```
 For nonnegative overlap price the maximizing choice inside this relaxation is r=min(d,l−(m−d)); this is feasible for l in the same old range [m−d,2m−d]. Thus add y_repeat·r to the column score when enumerating n₁,n₂, and remove y_repeat·E from the separate dual. The type's old lower bound on total overlap is still used when verifying its residual: replacing it by the actual overlap can only increase its weighted charge. Take the best of the four orientations for the two absorbed prices, optionally also keeping the old unabsorbed alternatives. This rule is proved valid; the numerical x=145 exclusion above already uses only the simpler common histogram.
+
+## Complete (14,17,31) scan
+
+On the full page, the common-histogram recertification alone reduces **88 to 16** relaxed records and the maximum upper bound **655 to 651**. That is independent of the optional absorption of edge or repeat prices described above; those were not used here. To replay all records, use the original page driver's single-axis filter F, obtain each old certificate from LP, and apply combined only when the old bound exceeds 648:
+```js
+records.length=0;anchored(14,17,31,648);
+const K=records.filter(w=>{
+ const [a,b,c,x,U,V,E,J]=w;
+ return F.every(fn=>fn(w)>648&&fn([b,a,c,x,V,U,E,J])>648);
+});
+let old=0,remain=0,cap=648;
+for(const w of K){
+ const [z,al,v]=LP(w);if(z<=648)continue;old++;
+ const t=v?combined(w,v[0],al):z;
+ if(t>z)throw Error("increased bound");
+ if(t>648){remain++;cap=Math.max(cap,t);}
+}
+if(String([K.length,old,remain,cap])!=="3506,88,16,651")throw Error([K.length,old,remain,cap]);
+```
+These are upper-bound certificates for relaxed reference records. They do not realize 651 or settle this page.
