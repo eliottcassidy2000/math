@@ -41,3 +41,15 @@ if(String(w)!=="282,174,353")throw Error(w);
 ```
 
 This improves the dual certificate layer, not the underlying candidate census. No claim of closing either page is made by the local example.
+
+## The x=145 slab is excluded
+
+On page (14,17,31) at precisely x=145, the original single-axis screen retains 134 records. Exactly two still passed the old LP: (U,V,E,J)=(7,10,10,60) and (7,10,11,59), with bounds 651 and 649. The common histogram bounds them at **643 and 644**. Filtering the anchor loop to x=145 and replaying the displayed combination on records with old bounds above 648 suffices. This closes that slab, not the entire page.
+
+## Further valid tightening: charge edge totals and overlap in the same histogram
+
+One may absorb the global ordinary-edge price into either shore, adding s·y_edges to F_s. The old separate contribution y_edges(2x−E) is then removed. The overlap price can also be absorbed on either shore, independently. In one column put m=a−h and let d be its reference edge count. For n₁ degree-one and n₂ degree-two ordinary incidences put l=n₁+2n₂. Let r be their number of incidences on the reference edges. The graph constraints give
+```
+0 ≤ r ≤ d,       m−d ≤ l−r ≤ 2(m−d).
+```
+For nonnegative overlap price the maximizing choice inside this relaxation is r=min(d,l−(m−d)); this is feasible for l in the same old range [m−d,2m−d]. Thus add y_repeat·r to the column score when enumerating n₁,n₂, and remove y_repeat·E from the separate dual. The type's old lower bound on total overlap is still used when verifying its residual: replacing it by the actual overlap can only increase its weighted charge. Take the best of the four orientations for the two absorbed prices, optionally also keeping the old unabsorbed alternatives. This rule is proved valid; the numerical x=145 exclusion above already uses only the simpler common histogram.
