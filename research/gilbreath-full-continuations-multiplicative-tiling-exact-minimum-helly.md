@@ -74,3 +74,30 @@ if(String(count)!=='190,187,2'||String(compatible)!=='388793,855713'||first!==36
  if(offs.filter(x=>modpow(p+x,(p-1)/2,p)===1).length!==7)throw Error('prefix sum');
 }
 ```
+
+## Addendum: the two remaining primes are also exact
+
+The same character-sum obstruction works after reducing the would-be exact-cover identity to an **auxiliary finite field**. For a nontrivial homomorphism χ:F_p*→F_ℓ*, the sum of χ over all nonzero residues is zero in F_ℓ. So a vanishing tile sum and nonvanishing prefix sum rule out the n−2 partition exactly as before. The characteristic need not be p.
+
+| p | primitive residue in F_p | auxiliary field | image of primitive residue | tile sum | prefix sum | exact minimum |
+|---:|---:|---:|---:|---:|---:|---:|
+| 388793 | 3 | F₄₇ | 43 | 0 | 27 | 48,598 |
+| 855713 | 3 | F₈₉ | 21 | 0 | 19 | 106,963 |
+
+In each row the image raised to p−1 is one and the image itself is nontrivial. The two finite-field characters distinguish the prefix even though the dyadic complex character tests do not. Thus **all 189 tiling primes in the scan above 480** now have the same exact formula (p−1)/8−1 for the equal-ratio prefix.
+
+The following replay reuses `modpow`, `prime`, and `offs` from above:
+```js
+for (const [p,ell,z,qidx] of [[388793,47,43,27],[855713,89,21,19]]) {
+ if(!prime(p)||!prime(ell)||z===1||modpow(z,p-1,ell)!==1)throw Error('character');
+ const I=new Int32Array(p).fill(-1);let x=1,w=1;
+ for(let j=0;j<p-1;j++){
+  if(I[x]!==-1)throw Error('generator');
+  I[x]=w;x=3*x%p;w=z*w%ell;
+ }
+ let a=0,b=0;
+ for(let j=1;j<=8;j++)a+=I[j];
+ for(const v of offs)b+=I[p+v];
+ if(a%ell||b%ell!==qidx)throw Error('sums');
+}
+```
