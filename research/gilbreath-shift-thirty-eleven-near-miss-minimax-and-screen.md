@@ -6,7 +6,7 @@ The [earlier targeted comparison](https://github.com/eliottcassidy2000/abstract-
 |:--|--:|:--|--:|--:|
 | Minimize maximum, then sum | 6,458,298,169 | 14,13,12,13,10,8,10,10,9,13,14 | 14 | 126 |
 | Minimize sum, then maximum | 3,558,090,859 | 13,15,10,12,11,8,11,9,10,12,13 | 15 | 124 |
-| Earlier four-mask minimax, smallest tied start | 4,535,951,743 | 12,12,12,11,17,12,5,13,21,18,11 | 21 | 154 |
+| Earlier four-mask minimax, smallest tied start | 4,535,951,743 | 12,12,12,11,17,12,5,13,21,18,11 | 21 | 144 |
 | Earlier four-mask minimum sum | 5,590,947,013 | 7,8,16,12,15,16,9,8,13,11,14 | 16 | 129 |
 
 The other tied four-mask minimax start, 5,428,323,223, also reaches maximum 21 when evaluated on all eleven. So the worst-mask score of 12 on the small catalogue did not transfer: its two minimizing progressions both rise to 21. The all-mask minimax drops that to 14, at the cost of allowing a worse first-four maximum.
