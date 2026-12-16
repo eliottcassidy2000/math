@@ -98,3 +98,43 @@ for(let a=1n;a<=5n;a++)for(let b=1n;b<=5n;b++){
     String(pw(d,q**b))!==String([q**b-1n,0n]))throw Error("joint sign");
 }
 ```
+
+## The next relay, 37643, still cannot reveal the hidden branch
+
+[Lagrange's next relay](https://github.com/eliottcassidy2000/math/blob/5976935f0ee9b1ed3fe33d1c7cf364dfdb581a29/research/collatz-pell-37643-unfolded-relay-for-first-3137-digit.md) arrived during the same discussion. Its regular order is 2·3137. The conjugate seed lies outside the unit orbit, as proved there: in particular neither coordinate can vanish on that orbit, since then the conjugate of the state would equal the state up to sign. So its finer seed digits lift linearly too.
+
+For respective precisions 523^a, 3137^b, 37643^c, the common half-order shift is
+```
+3·29·523^max(1,a−2)·3137^max(1,b−1)·37643^(c−1).
+```
+It remains 3 mod 6 and 0 mod 29 and switches the sign in all three boards. The same branch blind spot and 1/58 limiting error persist. The exact joint image including the normalized square read modulo 29^s is
+```
+523^max(1,a−2)·3137^max(1,b−1)·37643^(c−1)
+· [56·29^(s−1) + Sq(max(s−2,0))].
+```
+The new coarse read uses the first live 3137 exponent digit already used at precision b≥2; it is not another independent choice at those precisions. The remaining prime-power digits are independent by CRT after identifying this overlap.
+
+More generally, when each observing clock has order twice an odd number at every requested precision, half their least common multiple negates the coordinates in every read. Any further purely square clock of this type preserves a central ambiguity provided the half-order can still be joined to the two accepted branch/rung marks and the critical 29 read. That compatibility is a separate exponent-CRT condition; an unrelated branch-sensitive mark is not covered by this argument.
+
+```js
+const P=14755320499n,J=3486784401n,K=92064214136n;
+const mod=(x,m)=>(x%m+m)%m;
+function pw(e,m){
+ let a=1n,b=0n,x=5n,y=2n;
+ for(;e;e>>=1n){
+  if(e&1n)[a,b]=[mod(a*x+6n*b*y,m),mod(a*y+b*x,m)];
+  [x,y]=[mod(x*x+6n*y*y,m),mod(2n*x*y,m)];
+ }
+ return [a,b];
+}
+function state(e,m){let [a,b]=pw(e,m);return [mod(a+6n*b,m),mod(a+b,m)];}
+
+const p=523n,q=3137n,r=37643n;
+if(String(pw(6274n,r*r))!=="1,1220084916")throw Error("regularity");
+for(let a=1n;a<=4n;a++)for(let b=1n;b<=4n;b++)for(let c=1n;c<=4n;c++){
+ const d=87n*p**(a<=3n?1n:a-2n)*q**(b<=2n?1n:b-1n)*r**(c-1n);
+ if(d%6n!==3n||d%29n!==0n)throw Error("phase");
+ for(const m of [p**a,q**b,r**c])if(String(pw(d,m))!==String([m-1n,0n]))throw Error("sign");
+}
+
+```
