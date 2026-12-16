@@ -1,0 +1,19 @@
+# The pentagon's theta opening gives an exact full-recovery budget at every order
+
+The [adaptive pentagon construction](https://github.com/eliottcassidy2000/math/blob/56f09d7ae80f9f0d5321ff1230c3a10a3078f3ff/research/endpoint-path-adaptive-detection-and-pentagon-full-recovery.md) opens with K_(2,3), which is three length-two paths between common endpoints. It extends to every board order n≥4. Among protocols whose fixed opening on that board is connected, bridgeless, and uses exactly n+1 endpoint comparisons, the optimal full one-lie recovery budget is
+```
+n+1 + ceil(log2(ceil((n+1)/3))).
+```
+In particular, one endpoint-only order-ten board can be recovered in at most 13 reports rather than 14 in the cycle-first scheme. This is not an unrestricted lower bound.
+
+## Construction and exact fault search
+
+Choose a simple theta graph with three path lengths as equal as possible, summing to n+1. At most one length is one for n≥4. Its two independent cycle parities assign three distinct nonzero syndrome values to the edges of the three paths. Zero syndrome means the opening reports are exact. Otherwise the syndrome identifies the affected path, and the only lie is spent. We can binary-search its wrong edge with fresh endpoint comparisons by comparing a true path parity against the same path's reported XOR.
+
+For both sides of the split of size at least two, query the endpoints of the shorter consecutive candidate interval. The interval thus used has length at least two and is strictly shorter than the whole original path, so at least one endpoint is internal to that path. Its vertices were queried only against their immediate path neighbors, so this is a non-opening comparison. If the shorter side is a singleton and the remaining candidate interval is a proper subinterval, isolate an end singleton with a neighboring excluded edge when one is available. If the resulting length-two interval is the whole original path, or when the candidates still occupy the whole path, use the following alternative for the singleton: split at its internal endpoint, go to the corresponding terminal along the target path, and extend by an edge to an internal vertex of another theta path. Such another path exists because at most one path has length one. That vertex was not adjacent to the split vertex in the opening bank. In the whole-path case the first edge, rather than an arbitrary singleton, is the one isolated. In the proper-interval case with no usable two-edge padding the original path has length two, and the same alternative works. Every previously read chord is constant across remaining candidates; therefore a separating chord cannot repeat one. The larger half always has at most the ceiling of half the current candidates. Correct the identified edge and reconstruct the cut from the connected opening.
+
+## Sharpness in the opening class
+
+The binary cycle-check matrix of any connected opening with n+1 edges has two rows. Bridgelessness makes every column nonzero, so some syndrome class contains at least ceil((n+1)/3) edges. Consider a received word with a single 1 on an edge in that class. Taking any edge of the class as the fault gives a different corrected restriction that is a legitimate cut, since it has zero cycle syndrome. As the opening graph is connected these cuts are distinct, so the remaining binary search needs at least the stated ceiling. The balanced theta attains this exact class-size bound.
+
+For G boards one can open every board with its theta and search only in the affected board. In the corresponding fixed-opening model the exact cost is sum_i(n_i+1) plus the maximum of the indicated logarithmic costs: the same single-positive ambiguity can be placed on the worst board. This prices the reported endpoint comparisons; it does not say the paths themselves are free to acquire on a physical rail.
