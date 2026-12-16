@@ -26,3 +26,13 @@ More explicitly set (arepsilon=1000/\log\log n). Split any sufficiently large c
     O((kn/log n)·(k+log log n)) = O(kn log log n/log n),
 
 which is negligible compared with this power saving. So some positive x in an interval of length exp(O(kn/log log n)) passes all remaining primes. The interval can start at the integer just above 4^(k−1)/Q, to ensure the physical center is large enough. This overhead is exp(o(n)) in the stated regime. Finally nonmultiples of four are bounded by truncating or extending to the neighboring multiples of four using the same fixed amplitude set at that n; all constants above are uniform. The argument does not extend past the stated growth range merely by taking k to infinity in the fixed-set theorem.
+
+## At logarithmic tower length, a real discrete obstruction
+
+The fixed-set exponent cannot extend to all growth rates. Write (A=4^{k-1}). If (A/n\to\infty), then the least common center instead satisfies the unconditional lower bound
+
+    log g_min(n,k) ≥ (5/11−o(1)) n,
+
+strictly above the limit 3/7 of the fixed-set exponents. This is a *lower* bound in the taller-tower regime, not an assertion that 5/11 is sharp there.
+
+Indeed fix any positive η. For any odd p≤(5/11−η)n, a unit center would put the finite shifts into an arc strictly shorter than 1/5, after allowing O(1/p) to pass to the continuum representatives; primes too small for the interval already force zero. At the two directed carry signs of (x_{j+1}=4x_j+1/2\pmod1), the inequalities from their permitted lifted interval would sum to 5δ≥1. Thus all carries have the same sign. After reflection, the inverse recurrence forces (x_0=1/6+(x_{k-1}−1/6)/A). Since (x_0=1/2+u\pmod1), the grid point u must be within O(1/A), with an absolute constant, of either 1/3 or 2/3. But u lies on the p-point grid and p≠3, whose distance from either of those rationals is at least 1/(3p). With A/n→∞ this is impossible. The primes through ((5/11−η)n) then all divide g, and η can decrease to zero after the asymptotic. This uses the same short-arc geometry as the [exact finite clock window](https://github.com/eliottcassidy2000/math/blob/ffded6f8db4a45a8ab8d352b67a2738cbe897801/research/gilbreath-power-four-near-optimal-phase-window.md), but the missing rational grid point replaces the continuum optimizers. In particular, the window's small length alone is not used as a proxy for actual lattice feasibility.
