@@ -64,3 +64,12 @@ for(let i=0;i<4;i++)for(let j=0;j<2;j++){
 }
 return r;
 ```
+
+## Mixed rectangle frontier
+
+For adjacent depth rectangles (u 7-depths by v 349-depths), the minimal sizes that eliminate the all-loss pattern are **(1,7), (2,5), (3,2), (10,1)**. The one-dimensional covers bound the rectangle search to u≤10,v≤7. Place phases i·a−j·b on the circle, sort them, and check all consecutive gaps including wrap; the maximum must be strictly below L. All equality cases are excluded by the norm-13 endpoint test. After the declarations in the first replay and before its final return, the following gives the exact Pareto frontier:
+
+```js
+const P=[];for(let u=1;u<=10;u++)for(let v=1;v<=7;v++){const G=unique(words(alpha,u).flatMap(x=>words(inv(beta),v).map(y=>rs(x,y))));if(G.length>1&&G.every((x,i)=>angleCompare(rs(G[(i+1)%G.length],inv(x)),ell)<0))P.push([u,v]);}const frontier=P.filter(([u,v])=>!P.some(([s,t])=>s<=u&&t<=v&&(s<u||t<v)));
+if(JSON.stringify(frontier)!=="[[1,7],[2,5],[3,2],[10,1]]")throw Error("rectangle frontier");
+```
