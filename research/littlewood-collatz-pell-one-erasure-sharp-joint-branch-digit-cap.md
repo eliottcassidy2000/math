@@ -1,0 +1,22 @@
+# A single flagged erasure: sharp prime ceiling and joint branch budget
+
+For the **first fine digit at 37643**, in the critical 41 / central 523 blind cell of the genuine length-32 Pell joins, treat one chosen prime's raw reply as erased, with the erased prime named. The bank is fixed; each prime is read at most once, to any finite precision. Reading the target prime more finely than its supplied coarse digit is excluded. Keep the earlier coarse anchor marks.
+
+| Target | Least possible maximum prime | Least fixed reads at that ceiling |
+|---|---:|---:|
+| Fine digit, branch known | 2032721 | 3 |
+| Fine digit **and** branch | 2032721 | 4 |
+
+In particular the erasure budget does not require the first unfolded prime 3162011. This differs from the [one-wrong-report budget](https://github.com/eliottcassidy2000/math/blob/1e81b1d82decbbedce5317df5a81bfaa4452a8c9/research/collatz-pell-two-reflections-and-37643-relay.md), which needs 3162011 (and six fixed reads for the joint target at that ceiling).
+
+## Banks and why they work
+
+Use the three folded primes **225859, 752861, 2032721**. Their reflection centers modulo 37643 are respectively **30179, 16529, 13093**. If two distinct fine digits collide at a read, the sum of their exponent phases has to be that read's reflection center. Therefore **any two** of the three distinguish different digits. This argument concerns the exponent digit first; within the known branch and coarse target cell its lift to the fine seed digit is a bijection. For the joint target add **B mod 5**: it distinguishes the two branches, as does **B mod 752861**. One erasure cannot remove both branch readers, or reduce the three digit readers below two. These banks use only prime-field replies. See the [two-reflection proof](https://github.com/eliottcassidy2000/math/blob/a5e94f4642dcb04c3d2109b3bbff05b830e4d082/research/ramanujan-collatz-pell-two-reflections-and-37643-relay.md) and [raw mod-5 branch read](https://github.com/eliottcassidy2000/math/blob/7efef696c36ae60df78fb5f4a344a7632675ad2e/research/collatz-pell-live-3137-digit-two-prime-relay.md).
+
+## Sharpness, including arbitrarily fine prime-power readouts
+
+The [order scan](https://github.com/eliottcassidy2000/math/blob/586f9034389ad1bd746b40fab00dfc57371ee7aa/research/littlewood-collatz-pell-3162011-least-unfolded-relay.md) gives no other digit-active prime at or below 2032721. A bank with at most two such reads is vulnerable: erase one, and a reflection at the remaining folded prime can keep *all* digit-inactive reports equal while changing the digit. One may choose the colliding exponents, not require every fixed exponent to collide. At each odd factor shared with inactive reads choose the common exponent to be the midpoint of the lifted reflection. The older marked residue is compatible (225859 only fixes parity; 752861 fixes the branch's parity and leaves the factor 5 free; 2032721 has both branches at \(e\equiv1\bmod3\) and reflection center 2 mod 3, with higher powers of 3 free). At the target factor, choose a nonmidpoint. The [arbitrary-precision midpoint construction](https://github.com/eliottcassidy2000/math/blob/8acdf746003cd9068edd3530de8c79f63298e823/research/collatz-pell-one-lie-sharp-ceiling-at-all-raw-precisions.md) explains why fixing the nuisance factor does not fix the target. Thus all three folded reads are necessary, and the largest one establishes the ceiling.
+
+For the joint output, if only three reads are used at this ceiling, they must be the three folds. Erase 752861. The other two have odd **signed** periods, so one even-branch exponent and one odd-branch exponent can agree modulo both periods, even at any prescribed finite precision. In detail their signed periods at the residue-field level are \(37643\) and \(27·37643\); lifting only adds odd factors. Match also the old odd anchor phases. The old mod-28 critical mark and dyadic guard prescribe the separate branch residues, not a common parity; their odd components with the two surviving periods are compatible. The same original accepted odd phase can be imposed on both branches. CRT therefore gives opposite-branch exponents with identical surviving raw reports on the same rung and with the actual first meetings intact. The target branch differs, so three reads fail. The fourth read at 5 supplies precisely the missing redundancy.
+
+This is a fixed-bank lower bound. It does not claim an adaptive joint read-count optimum at that ceiling.
