@@ -41,7 +41,7 @@ There are only three compatible tape pairs after the individual **necessary** sq
 `
 For the first two, the constant has valuation one at the indicated prime, and the homogeneous equation modulo that prime forces both roots to be multiples of the prime (its slope ratio is a nonsquare). This contradicts the constant modulo the square of that prime. The last equation reduces to a nonsquare x² modulo 3. These joint obstructions do not require fixing k, finding real roots of each progression, or testing a finite range of starting seeds.
 
-The C++ enumeration below carries L,h,c for inverse map (2^L t−c)/3^h. It removes illegal prefixes modulo 3^{min(h,j)} because appending tape symbols cannot repair them. To prune from a branch that is never smaller than the seed for B≥2²¹, it tests the optimistic extension consisting entirely of odd inversions through the remaining budget: inverse even is never smaller than inverse odd on positive values, and all-odd steps decrease positive values. If that optimistic endpoint is still at least the seed, no shorter or mixed extension can be smaller. Its affine slope and value at 2²¹ establish the inequality on the entire ray. The necessary square guard factors 2^L+3^h by exact trial division and tests each prime-power residue, using only those necessary dyadic tests already decided from the constant term. Any unresolved higher dyadic precision is *retained*, never excluded. Reversing the ternary digits turns prefix cylinders into contiguous intervals; intersections are found by interval range plus ancestor lookup.
+The C++ enumeration below carries L,h,c for inverse map (2^L t−c)/3^h. It removes illegal prefixes modulo 3^{min(h,j)} because appending tape symbols cannot repair them. To prune from a branch that is never smaller than the seed for B≥2²¹, it tests the optimistic extension consisting entirely of odd inversions through the remaining budget: inverse even is never smaller than inverse odd on positive values, and all-odd steps decrease positive values. If that optimistic endpoint is still at least the seed, no shorter or mixed extension can be smaller. Its affine slope and value at 2²¹ establish the inequality on the entire ray. The necessary square guard factors 2^L+3^h by exact trial division and tests each prime-power residue, using only those necessary dyadic tests already decided from the constant term. Any unresolved higher dyadic precision is *retained*, never excluded. Tapes with h≤j cannot descend: their slope is at least 2 since L≥h+1, and c/2^L<3^h bounds the adverse affine offset per unit slope by d_j(2/3)^j+2^j<9. The optimistic all-odd suffix uses the fixed point −1: its exact expression is (2/3)^r(t+1)−1. Reversing the ternary digits turns prefix cylinders into contiguous intervals; intersections are found by interval range plus ancestor lookup.
 
 ## Replay
 
@@ -82,7 +82,7 @@ void dfs(int l,int h,U c,U word){
  }
  if(l==H)return;
  if(a>=den&&a*n0+b>=goal*den){
-  const I A=a*T[H-l], B=I(T[H-l])*(b-den)+den*P[H-l], D=den*P[H-l];
+  const I A=a*T[H-l], B=I(T[H-l])*(b+den)-den*P[H-l], D=den*P[H-l];
   if(A>=D&&A*n0+B>=goal*D)return;
  }
  dfs(l+1,h,2*c,word<<1);
