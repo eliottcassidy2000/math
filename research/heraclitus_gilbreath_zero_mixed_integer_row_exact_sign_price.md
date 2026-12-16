@@ -28,6 +28,14 @@ min(E*_left(+1)+E*_right(−1), E*_left(−1)+E*_right(+1)).
 
 This gives exactly the minimum: all earlier forced signs already pay the base lower bound, subsequent rows cannot help another block, and the independent orientations and local minimizers realize every choice. Invisible reference signs multiplying zero are never required at an optimum. In particular for complete cancellation (every B=0), the price is (3^{d-1}-P/2) plus the number of four-site blocks with A=C. This refines the unprescribed minimum: a constant coefficient row costs an additional P/4 signs, while minimum-cost rows are precisely repeated opposite-sign pairs in every block.
 
+The joint enumerator by minimum excess sign cost (X) and rank (Y) is the following polynomial to the power P/8, shifted by the fixed base cost:
+
+```
+(4X²+8X³+4X⁴) + Y(8X+32X²+24X³) + Y²(2+14X+30X²+18X³).
+```
+
+Each coefficient follows by enumerating the 12 choices in each of the two blocks in the displayed price test; no whole-board enumeration is required.
+
 ## Exact small replay
 
 Width eight has one pair of blocks and 144 distinct integer rows. Enumerate the 19 visible gate signs and the only relevant invisible signs in the last row; earlier invisible signs multiply zero if the mixed span is zero. The replay matches the sharp cost for every row.
