@@ -46,3 +46,17 @@ For sharpness in the other classes, replace one clock 3 by 9. On mod 5 that one 
 Therefore for **any** fixed trajectory, count Q such packets with (r\not\equiv2\bmod5) and disjoint interiors (the boundary 5-mark may be shared). The sharper total-time charge is `N + A_5 + 2 A_9 + 6Q`, replacing the previous bound. In a nonrepeating orbit it implies (A_5+2 A_9+6Q≤(\log_2 3−1)N+\log_2(x_0/x_N)+O(1)). This is an additional motif constraint; the earlier frequency-only triangle remains sharp in the finite language when mixed packets can be rare.
 
 Parallel work independently gives the [weighted budget and finite sharpness](https://github.com/eliottcassidy2000/math/blob/e9a7cdd2752fdb62afc0a2649a2bbb3e2273a966/research/collatz-joint-five-nine-mark-budget-sharp-finite.md) and strengthens the stationary control to an [exact two-hop lag law](https://github.com/eliottcassidy2000/math/blob/ae77fc25d6f5f4345c88423079cd9873a3e41c48/research/collatz-exact-joint-five-nine-clock-lag-law.md). The extra six-step motif tariff is a deterministic orbit constraint, distinct from the natural-density lag law.
+
+## Exact natural density of a whole mixed packet
+
+The stationary odd-seed density of the entire packet \(5,U,9^r,5\) is
+\[
+\frac4{75}\frac{32}{63}\left(\frac8{63}\right)^r\frac4{15}\,(v P^r)_0.
+\]
+Here \(v=(64\delta_4+\delta_3)/65\). The mod-5 transition \(P\) chooses the rotation \(x\mapsto x+3\) with probability \(64/65\) and reflection \(x\mapsto4-x\) with probability \(1/65\). After a 5-mark the bridge qualifies precisely for clock 1 mod 6 (mass \(32/63\)); its two clock classes 1 and 7 mod 12 produce \(v\). Each mod-9 hop next qualifies for clock 3 mod 6 (mass \(8/63\)), with the two clock classes 3 and 9 mod 12 giving \(P\). Finally, a 5-mark needs the mod-5 residue zero and an independent clock 2 mod 4 (mass \(4/15\)). The bridge is automatically unmarked: it is odd and its source was not divisible by 3. The terminal 5-mark also makes the preceding 9-run maximal.
+
+The parity of the rare reflection does **not** by itself determine the terminal mark. The nonconstant Fourier modes on the five-cycle split into two conjugate pairs, indexed by \(j=1,2\). Write \(a=64/65,b=1/65\). On the pair of modes \(j,-j\), rotation gives diagonal phases \(e^{\pm6\pi i j/5}\) and reflection swaps the modes with inverse unit phases. The block therefore has trace \(2a\cos(6\pi j/5)\) and determinant \(a^2-b^2=63/65\). Its roots are nonreal (\(a^2\sin^2(6\pi j/5)>b^2\)) and distinct. Thus
+\[
+(vP^r)_0=\frac15+O((63/65)^{r/2}).
+\]
+For example, \(r=1\) gives \(64/4225\) in the mod-5 factor: the bridge must be cheap and the 9-hop must reflect. This gives a joint finite-prefix law for all run lengths, beyond a one-time or a two-time stationary marginal. It is not a claim about frequencies along one escaping orbit.
