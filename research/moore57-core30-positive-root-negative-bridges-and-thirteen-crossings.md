@@ -1,4 +1,4 @@
-# The saturated 30-core chart has 30 named neutral bridges and at most 11 sign-crossing edges
+# The saturated 30-core chart has 30 named neutral bridges and at most 10 sign-crossing edges
 
 **Conditional; no bank excess.** Continue the [positive-core exclusion of sizes 28 and 29](https://github.com/eliottcassidy2000/math/blob/4a744d8fc2a4765f6429565f8f113e9d9cb29014/research/moore57-core28-excluded-by-positive-radius.md). Suppose there is a 397-coclique in the Moore edge grid, its negative support has 30 cells, and neither head bank has positive excess. This does not exclude that branch or the branches without a weight-two positive site.
 
@@ -45,4 +45,10 @@ At x=13 this says 78≥84. At x=12 all inequalities must be equalities (66=66). 
 
 A positive leaf cannot meet more than two negatives: every other negative neighbor of that leaf, besides a chosen x in X, furnishes another distinct allowable two-step destination from x not already reached in the induced negative core. That core leaves x at most one such slot. When two negatives share the positive leaf, neither can spend its only spare unit on a nontrivial t+k neighbor inside the negative core.
 
-Finally let c be the number of positive leaf incidences with clean lines, counting a leaf twice if it lies on both clean axes. The clean head equation gives c≤10 (on each axis the surplus above five negative sites per clean line equals the number of positive incidences). The leaf-induced positive graph has degrees 7 plus its clean-head count and its negative contact count. Its edge count is 315+(c+x)/2, hence between 315 and 325. These edges are exactly the five-cycles through z contained in P; the x crossing edges give a separate family of at most eleven five-cycles through the neutral bridges. The conclusion depends on the unique weight-two root and does not extend to the bank-excess size-30 or size-31 profiles.
+## Clean-line parity sharpens the bound to ten
+
+There are exactly five negative cells on each clean line, as proved above. Its signed sum must be −5, so it contains no positive cells at all. In particular every positive leaf has two dirty heads, and its degree in the induced leaf graph is 7 plus its number of negative neighbors. This gives 315+x/2 edges in the leaf graph, so x is even. With x≤11 from pair packing, **x≤10**. The leaf edges are exactly the positive five-cycles through z (315–320), and the x crossing edges give a separate family of at most ten five-cycles through the neutral bridges.
+
+The same head equation gives a compact coordinate-only footprint for P. Its root z is an isolated edge of the bipartite row–column incidence graph for positive cells. The 105 other positives are on the remaining 50 dirty rows and 50 dirty columns, with degree 2 plus the number of negative cells on each such line. This bipartite positive footprint has minimum degree two and exactly five excess degrees on each side. The footprint, which does not yet say where its leaves lie in the fifteen positive branches, is independent of the number of holes in the clean square.
+
+The proofs depend on the unique weight-two root and do not extend unchanged to the bank-excess size-30 or size-31 profiles.
