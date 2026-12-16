@@ -23,4 +23,11 @@ for(let i=0;i<64;i++)for(let j=0;j<i;j++)
  d=Math.min(d,code[i].filter((v,k)=>v!==code[j][k]).length);
 if(d!==7)throw Error(d);
 ```
-This is a 21-read certificate. Distances add under concatenation. The generators 4, 5, 6 and 7 give every d≥4, so all attain the lower bound 3d. For completeness d=2 has exact cost six: use two complementary-sign sums on each edge of a cross-family matching; on a changed pair, both reports change. The same six reads work at d=1, and the [affine adversary](moore57-six-star-first-parity-only-trade-six-by-twelve.md) makes this optimal. The d=3 cost is ten as in the linked proof.
+This is a 21-read certificate. Distances add under concatenation. The generators 4, 5, 6 and 7 give every d≥4, so all attain the lower bound 3d. At d=3 the lower bound of nine is attained by a Hamiltonian six-cycle with one query on each edge and an opposite-sign query on each alternating edge. Every cut has weight at least two. A cut of weight two encloses at least one whole doubled pair, and exactly one of the two opposite-sign queries on that pair changes upon flipping both endpoints. A global flip changes one query on each of three doubled pairs. This corrects the earlier ten-read claim: an interior sign penalty also applies to a doubled edge when its endpoints flip.
+
+At d=2 six queries would force a 2-regular multigraph, a union of cycles including possible double edges. On any component a global flip can be assigned signs violating at most one relation. Seven suffice by the explicit bank below.
+
+```js
+const seven=[[0,2,0],[2,4,0],[4,0,0],[0,3,0],[3,1,0],[1,5,0],[5,0,1]];
+```
+These are an odd unsigned triangle and a signed square with exactly one reversed sign, sharing vertex 0 only. Each has global frustration one, and their union has no cut of size one. Hence the bank has distance two. At d=1 six are necessary by the affine adversary and sufficient by three paired signed reads on a matching.
