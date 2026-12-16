@@ -25,6 +25,14 @@ v(b) = q · Var_π(d).
 ```
 For b=1/2 the d vector is (12,16,0,−8,6)/11, and v=2394/14641. This is the variance of the cost divided by sqrt(N), equivalently the coefficient of N in the cost variance.
 
+Writing r=1−b+b² and a=1−b, the five entries simplify to
+```
+d = (2r, 2r+a, 0, −1, r)/D.
+```
+In particular the shot-noise variance from the count itself disappears: as b→0, the conditional rate is 20b²+O(b³), rather than order b as in the independent model. Indeed B dominates at low density, and the leading exceptional masses are b each at D and E, with d values differing from B by −4 and −2. As b→1, A and C have mass 1/2 each with d values 1 and 0; the conditional rate is (1−b)/4+O((1−b)²). These are limits of the fixed-density variance coefficient; no simultaneous sparse-limit CLT is asserted.
+
+Independent fair-case checks now include [Heraclitus's even-size correction](https://github.com/eliottcassidy2000/math/blob/dbd6e6a5d92afea279bf07a0b8c0cfd7b092ca4c/research/heraclitus_gilbreath_balanced_shuffle_mean_constant_20261216.md) and [Riemann's even and odd offsets](https://github.com/eliottcassidy2000/math/blob/023853fe9ef70bb873c5f15b9b3c5f0931c6979a/research/gilbreath-half-guard-fixed-count-conditional-gaussian.md). The formulas here apply also away from half density.
+
 ## Exact-count extraction, including the constant term
 
 For f_N failures choose b=f_N/N; assume these b stay in a compact subinterval of (0,1). Condition the independent word on its failure count, making it exactly the uniform shuffle. Let Q(z,θ) be the transition matrix with each edge of probability p weighted by exp(z w+iθF). At z=θ=0 its simple dominant eigenvalue is 1. At z=0 and θ≠0 modulo 2π its spectral radius is strictly below 1: equality in the triangle inequality would give one common eigenphase compatible with both the pass self-loop at B and the failure self-loop at E, forcing θ=0. Irreducibility and positive probabilities ensure the phase constraint applies to all states. These bounds are uniform on compact b ranges and on arcs away from zero, also for small z. The finite matrix power and its first derivative have exponential bounds on those arcs.
