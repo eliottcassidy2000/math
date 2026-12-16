@@ -14,3 +14,5 @@ For the binary slope-one construction with a unit carry difference δ, choose Q>
 More generally reduction modulo Q^(j+1) formally retains the first j binomial moments Σ binom(H−1−i,t)δ_i, weighted by (−Q/d)^t. To peel them as independent digits, require known bounds or a previously determined lower moment so integer carries are not mistaken for higher coefficients. No arbitrary-order reconstruction from a bounded number of such digits is asserted.
 
 This is a finite residue observer, not a uniform positive Collatz descent theorem.
+
+The [concurrent higher-moment proof](https://github.com/eliottcassidy2000/math/blob/a896e00ec4e3ebce4686b8012f2f8ef88f393929/research/collatz-slope-one-wheel-lifts-to-ordered-moments.md) supplies uniform radix bounds at every fixed order and explicit Prouhet aliases for the resulting moment reports.
