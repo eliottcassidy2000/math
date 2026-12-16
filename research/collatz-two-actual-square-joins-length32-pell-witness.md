@@ -96,3 +96,61 @@ for i,P in enumerate(seqs):
 print('endpoints',N,L1,L2,arm[0][0],arm[1][0],sep='\n')
 
 ```
+
+## Stronger: the same pair works on every rung and any dyadic subprogression
+
+Peer [length-31 exhaustive replay](https://github.com/eliottcassidy2000/math/blob/f671ad9c63b6ff282cf53762a8ed17bcca8d123e/research/collatz-sharp-paired-square-join-horizon-32.md) completes the sharp cutoff **32**. The following strengthens the positive result: this pair works for *every* \(k\ge7\), and for every prescribed odd residue of \(m\) at any finite power of two (in particular the required \(m\equiv1\pmod8\)).
+
+Write \(x=2w\), \(r=3^{20}\), \(p=14755320499\), and \(d=11508026767\). Eliminating the ray parameter above gives the **same** raw square and paths at
+\[
+B=\frac{8(rw^2+d)}{p}.
+\]
+The winning tapes are legal for \(B\equiv2944409909\pmod {3^{20}}\), \(4\mid B\). Indeed the odd part of each inverse denominator is recorded by the residue above, and each intermediate inverse odd step checks its own division by 3. Equivalently, every affine path form in the replay has integer coefficients as a function of \(a=(B-B_0)/Q\), and on \(4\mid B\), \(B\equiv B_0\pmod{3^{20}}\) the denominator \(Q\) cancels against its coefficient (the path as a function of \(B\) has denominator dividing \(4\cdot3^{20}\) after reducing each coefficient on these particular tapes). The affine inequalities and nonintersection tests also hold for *every real* \(B\ge B_0\): in the replay remove the test that a crossing parameter is integral, so any real nonnegative crossing would fail. These checks use no fixed value of \(k\).
+
+The progression \(e=e_0+(p-1)i\), \(e_0=4920977179\), gives integer B and the required ternary residue: the two modular identities needed are verified by powering, and \(B\bmod r\) is \(8d/p\bmod r\). The matrix on \((w,y)\) is \(S=\left(\begin{smallmatrix}5&2\\12&5\end{smallmatrix}\right)\). For \(n\ge1\), write \(S^{2^n}=I+2^{n+1}K_n\). Direct squaring gives \(K_1\equiv\left(\begin{smallmatrix}0&1\\0&0\end{smallmatrix}\right)\pmod2\), and further squaring preserves this matrix modulo 2. Odd multiples of those powers preserve the same leading bit. Hence for unequal exponents of the same parity,
+\[
+v_2(w_e-w_f)=1+v_2(e-f).
+\]
+Here all exponents are odd, \(w_e\equiv3\pmod4\), so \(v_2(w_e+w_f)=1\). Since \(v_2(p-1)=1\), this gives the exact isometry
+\[
+ v_2(B_i-B_j)=6+v_2(i-j).
+\]
+All \(B_i\) are divisible by 64, since \(rw^2+d\equiv0\pmod8\). Therefore \(i\mapsto B_i/64\) permutes the residues at **every** dyadic precision. In particular, for fixed \(k\ge7\), exactly one progression of indices modulo \(2^{3k-3}\) yields \(B\equiv 8^k\pmod {8^{k+1}}\). Taking arbitrarily large indices on that progression makes \(B\ge B_0\) and proves infinitely many actual examples on each rung. The same argument gives any finer dyadic mark without changing the two tapes.
+
+For a short replay, the odd-congruence checks and finite-precision sample rungs are:
+```python
+# Reuse mat() for (x,y) coordinates from witness.py.
+from sympy.ntheory.modular import solve_congruence
+# Use mat() from the previous replay.
+from sympy.ntheory.modular import solve_congruence
+r=3**20;p=14755320499;d=11508026767
+e0=4920977179
+def xy(e,m):
+ a,b,c,d=mat(e,m);return (2*a+b)%m,(2*c+d)%m
+assert xy(p-1,2*p)==(2,1)
+x,y=xy(e0,2*p)
+assert x%2==0 and (r*(x//2)**2+d)%p==0
+assert (-d*pow(r,-1,8))%8==1
+assert 8*d*pow(p,-1,r)%r==2944409909
+def time(k,oddpart=1):
+ m=2**(3*k); target=((p*2**(3*k-3)*oddpart-d)*pow(r,-1,m))%m
+ # Pick the odd square root in the mod-4 class reached at odd times.
+ root=3
+ for i in range(3,3*k):
+  if (root**2-target)%2**(i+1):
+   root+=2**(i-1)
+ assert root%4==3 and root**2%m==target
+ e=1
+ for n in range(1,3*k-1):
+  if (xy(e,2**(n+3))[0]//2-root)%2**(n+2):
+   e+=2**n
+ assert ((xy(e,2*m)[0]//2)**2-target)%m==0
+ E,M=map(int,solve_congruence((e,2**(3*k-1)),(e0,p-1)))
+ x,_=xy(E+M,2*m*p);w=x//2
+ B=8*(r*w*w+d)
+ assert B%p==0 and (B//p)%2**(3*k+3)==oddpart*2**(3*k)
+ return E,M
+for k in [7,8,9,10,16,20,50]:
+ print(k,time(k))
+
+```
