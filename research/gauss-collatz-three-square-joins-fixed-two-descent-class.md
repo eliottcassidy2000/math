@@ -11,14 +11,14 @@ Put A=a1a2a3, e_i=Aρ_i, X=AB and Y=A√(L1 L2 L3). Then
 
     E: Y²=(X−e1)(X−e2)(X−e3).
 
-The roots e_i are distinct by Ramanujan's dyadic argument. If we only require Y to be rational, we have lost two bits of *which square classes* occur, not merely whether the product is positive. Away from the roots, three separate rational squares are equivalent to imposing the one full-two-descent label
+The roots e_i are distinct by Ramanujan's dyadic argument. If we only require Y to be rational, we have lost the two independent square-class coordinates, not merely whether the product is positive. Away from the roots, three separate rational squares are equivalent to imposing the one full-two-descent label
 
     ([X−e1],[X−e2],[X−e3]) = ([3P C],[2P C],[6]),
     C=2^j·3^(2q+r−h)·(2^l+3^h) in Q*/Q*².
 
 Indeed X−e_i=(A/a_i)L_i, J is a square, and (a1a2) has square class 6. Only two coordinates are independent since the product class is 1. In particular the **third coordinate always has class 6, for every retained tape and either landing**. The label depends on (j,l,h) but not the additive tape offset. The e_i still vary with that offset, so same label does not mean same elliptic curve.
 
-The usual [split full 2-descent map](https://math.bu.edu/people/drhast/Notes/Math844-elliptic-curves-notes.pdf#page=118) has kernel 2E(Q). Hence the acceptable E(Q) points are empty or exactly the non-torsion-coordinate part of a single coset of 2E(Q) (exclude X=e_i, and retain positivity/integrality afterward). Equivalently evaluate local solubility of the marked cover
+The usual [split full 2-descent map](https://math.bu.edu/people/drhast/Notes/Math844-elliptic-curves-notes.pdf#page=118) has kernel 2E(Q). Hence the acceptable E(Q) points are empty or exactly the part of one coset of 2E(Q) outside the branch points and infinity (retain positivity and integrality afterward). Equivalently evaluate local solubility of the marked cover
 
     (A/a1) u1² − (A/a2) u2² = e2−e1,
     (A/a1) u1² − (A/a3) u3² = e3−e1.
