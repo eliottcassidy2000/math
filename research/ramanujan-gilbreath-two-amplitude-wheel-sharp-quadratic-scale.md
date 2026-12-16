@@ -45,3 +45,9 @@ for(let p=5;p<90;p+=2)if(isp(p)){
 }
 
 ```
+
+## Dyadic refinement: only one possible extra width
+
+Let W(p) be the largest product Ht of two powers of two with H,t≥2 and H+t≤p−1. The one-mark construction realizes W(p). Any large legal b from the upper proof is 2h·t with h+t≤p; here t≥4. If h≥2, the sum h+t is even, so the condition is exactly h+t≤p−1. Thus b≤2W(p). If h=1, then b=2t≤2(p−1); the ceiling b≥4(p−1) rules that case out.
+
+For p≥37 the lower width W(p) already exceeds 4(p−1): put H equal to the largest power of two at most (p−1)/2. If p−1<3H, take H²>(p−1)²/9. Otherwise take the pair (2H,H), yielding 2H²>(p−1)²/8. Both bounds use H≥2. Since p−1≥36, W(p)>4(p−1). It follows that for **every p≥37 the exact maximum width is either W(p) or 2W(p)**. Only the one candidate width 2W(p) requires a mask test; no larger search can change the result. This is a purely one-prime obstruction with independent starting residues allowed.
