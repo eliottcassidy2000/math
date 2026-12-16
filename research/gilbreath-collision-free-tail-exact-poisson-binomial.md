@@ -44,3 +44,21 @@ for(let q=336;q<=4001;q++){
 const gap=m*(m-1)*(λ*λ-ρ),B=(1-λ)**m;
 console.log({clear:P[0],B,mean:m*λ,gap,bound:B*Math.exp(-gap/2)});
 ```
+
+
+## A birthday factor for short tails
+
+The [parallel factorization](https://github.com/eliottcassidy2000/math/blob/592417764730d9f68a13ad95f8375a0f3c44922b/research/gilbreath-collision-free-tail-exact-poisson-binomial-law.md) also gives the real-rooted law. A different comparison is more useful when there are barely enough primes to remove all m sites.
+
+Write xᵢ=1/aᵢ and s=Σxᵢ. Each prime selects at most one of the original m sites, with probability xᵢ per named site, or no site with probability 1−m xᵢ. The number of ways to assign to each named site a distinct prime that selected it is a nonnegative integer, positive exactly at clearance. Its expectation is m!eₘ(x). Restrict instead to exact outcomes where precisely m primes select any site and all selected sites are distinct. These outcomes are disjoint and give the lower bound
+```
+m! Σ_(|I|=m) (∏_(i∈I) xᵢ) (∏_(i∉I)(1−m xᵢ))
+    ≤ P(clear) ≤ m! eₘ(x).
+```
+The left side is at least (1−m s) times the right side whenever ms≤1, by the union bound. Thus, when ms is small, the entire leading loss relative to the binomial is a **birthday factor**: m!eₘ(x)/sᵐ is the probability that m independent draws of prime indices, weighted by xᵢ/s, are all distinct. For the equal-parameter comparison the clearance is (1−∏(1−xᵢ))ᵐ, which itself lies between (1−ms)sᵐ and sᵐ by the elementary union/Bonferroni bounds. If fewer than m primes remain, the birthday factor and the actual clearance are exactly zero, however large the equal-parameter prediction.
+
+At exactly m tail primes the probability is m!∏xᵢ. At precisely m+1 it is
+```
+m! (∏xᵢ) · (Σ aᵢ − m(m+1)/2).
+```
+Indeed a successful run has exactly one step that doesn't kill a currently live site. If it occurs at step i, the live count is m−i+1, so factoring out m!∏xᵢ leaves aᵢ−(m−i+1). This includes the last step, which always makes no kill if the first m cleared all sites. Summing gives the symmetric formula; no choice of prime order changes it. These are exact finite-wheel statements, not a guarantee that a short wheel realizes prime endpoints.
