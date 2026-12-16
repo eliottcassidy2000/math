@@ -6,7 +6,7 @@ This uses the archive's [legal common-future bridges](https://github.com/eliottc
 
 ## 1. First crossing after an ascent
 
-Use shortcut maps T_s: halve evens and send odd n to (3n+s)/2. Write H for one full block of two odd steps then one even step, ending at an odd number. On the plus rail H(n)=(9n+5)/8, so H(n)+5=9(n+5)/8. If H occurs k times in a row from odd n, then n+5 is a multiple of 2*8^k because the endpoint is odd. Conversely that congruence ensures those k full blocks, as each H step starts at 3 mod 16 and ends odd. All intermediate values during those blocks exceed the original n.
+Use shortcut maps T_s: halve evens and send odd n to (3n+s)/2. Write H for one full block of two odd steps then one even step, ending at an odd number. On the plus rail H(n)=(9n+5)/8, so H(n)+5=9(n+5)/8. If H occurs k times in a row from odd n, then n+5 is a multiple of 2*8^k because the endpoint is odd. Conversely that congruence ensures those k full blocks, as each H step starts at 11 mod 16 and ends odd. All intermediate values during those blocks exceed the original n.
 
 After H^k, take r=1 or r=2 odd steps, then divide j times, within the next even drain. Put Q=8^k, A=3^(2k+r), B=5A−(4*3^r+2^r)Q. The value is (An+B)/(Q*2^(r+j)). Thus the first height crossing is the first j for which
 
