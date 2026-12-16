@@ -68,3 +68,78 @@ for(const [i,d,n,forced] of [[0,12,90,[41,10200,10201,10400,10401,10402]],[5,11,
 }
 
 ```
+
+## Minimum menu size for a two-batch reader at both sharp prime caps
+
+The optimum at 561 reserves asks nine flags on any path but must offer **at least eleven different flags across its decision tree**: otherwise simply reading its entire menu at once would beat the fixed lower bound. Eleven suffices without raising either sharp prime cap, 4297 stored and [197 queried](https://github.com/eliottcassidy2000/math/blob/09d5b209722abb66c76a112fadeb6e5d27a34be4/research/heraclitus_gilbreath_561_reserve_nine_read_exact_label_cap.md).
+
+Use the double-hit prime 113 at 46 and 159, and 127 at 37 and 164, with the matching below. Put 173,179,181 at site 70 and 191,193,197 at site 64. Every minimum menu through 197 in this assignment consists of those six guards, plus 5, 41, 127, one of {3,17}, and one of {11,113}. Each of those **four eleven-flag menus** admits a two-batch policy of depth nine. On the full readable set, exactly **42 named first batches** can achieve that depth: the three site-70 flags, optionally 5, optionally one of 11 and 113, and any subset of size at most two of the site-64 flags. Each individual minimum menu retains **28** openings. This refines the [grouped opening census](https://github.com/eliottcassidy2000/math/blob/622cee7f2c104a8336857b61d84dce06bfe6e02c/research/gilbreath-shift-fifteen-561-reserve-two-batch-optimal.md) and shows exactly what can be shared without rereading a flag.
+
+```js
+function batches(model,total,e){
+ const {worlds,fail,groups}=model, n=worlds.length,M=groups.map(x=>x[0]),A=groups.map(x=>x[1].length), L=M.length;
+ const full=1<<n, C=Array.from({length:full},(_,s)=>fail.reduce((b,v,i)=>b|(s>>i&1?v:0),0)), bad=[];
+ for(let s=1;s<full;s++)if(C[s]===15&&fail.every((_,i)=>!(s>>i&1)||C[s^(1<<i)]!==15)){
+  const g=Array.from({length:n},(_,i)=>i).filter(i=>s>>i&1);if(g.length!==2)throw Error('not pair reducible');bad.push(g);
+ }
+ const S=bad.map(([i,j])=>M.map((b,k)=>((b>>i)^(b>>j))&1?k:-1).filter(k=>k>=0));
+ function suffix(R,need,k){
+  const u=need.map((v,i)=>[v,S[i]]).filter(([v])=>v>0);
+  function go(R,need,k,memo){
+   if(need.every(x=>x<=0))return true;if(!k)return false;
+   const key=R.join('')+':'+need.join();if(memo.has(key))return false;memo.add(key);
+   let b=-1,s=Infinity;for(let i=0;i<u.length;i++)if(need[i]>0){const a=u[i][1].reduce((z,j)=>z+R[j],0);if(a<need[i]||need[i]>k)return false; if(a/need[i]<s){b=i;s=a/need[i];}}
+   for(const j of u[b][1])if(R[j]){
+    R[j]--;const next=need.map((x,i)=>Math.max(0,x-(u[i][1].includes(j)?1:0)));
+    const ok=go(R,next,k-1,memo);R[j]++;
+    if(ok)return true;
+   }
+   return false;
+  }
+  return go(R,u.map(x=>x[0]),k,new Set());
+ }
+ const starts=[],byOpening=new Map(), Z=Array(L).fill(0);
+ function test(f,t){
+  const R=A.map((x,i)=>x-f[i]), slots=f.flatMap((x,i)=>Array(x).fill(i)), worldsW=worlds.map((_,j)=>slots.reduce((z,i,k)=>z|((M[i]>>j&1)<<k),0));
+  const badprefix=new Map(), C0=new Int8Array(n);
+  for(let w=0;w<1<<t;w++){
+   for(let i=0;i<n;i++){
+    let h=0,x=w^worldsW[i];while(x){x&=x-1;h++;}
+    C0[i]=h;
+   }
+   let v=0;for(let i=0;i<n;i++)if(C0[i]<=e)v|=1<<i;
+   if(C[v]!==15)continue;
+   const need=bad.map(([i,j])=>C0[i]<=e&&C0[j]<=e?2*e-C0[i]-C0[j]+1:0);
+   badprefix.set(need.join(),need);
+  }
+  for(const need of badprefix.values())if(!suffix(R,need,total-t))return false;
+  return true;
+ }
+ function visit(i,t){if(i===L){
+  if(test(Z,t)){starts.push(Z.slice());byOpening.set(t,(byOpening.get(t)??0)+1);}
+  return;
+ }
+ for(let k=0;k<=A[i]&&t+k<=total;k++){Z[i]=k;visit(i+1,t+k);}
+ }
+ visit(0,0);return {count:starts.length,byOpening:[...byOpening],first:starts[0]??null,starts};
+}
+const profile0=profiles[5], shape0=model(profile0);
+const pairs0=[[127,37,164],[167,1,168],[163,1,164],[157,1,158],[151,2,153],[149,2,151],[139,2,141],[137,4,141],[131,3,134],[113,46,159]];
+const single0=[[173,70],[179,70],[181,70],[191,64],[193,64],[197,64]];
+const used0=pairs0.map(([p,x])=>[p,x]).concat(single0),dem=X.map((x,i)=>{const j=W.findIndex(([y])=>x===y);return j<0?5-d[i]:profile0[j];});
+if(new Set(used0.map(z=>z[0])).size!==16||used0.some(([p,x])=>!prime(p)||!legal(p,x)))throw Error("named guards");
+let last=197;for(let i=0;i<X.length;i++){
+ const x=X[i], a=used0.reduce((s,[p,y])=>s+((x-y)%p===0),0);
+ if(a>dem[i])throw Error("too many named guards");
+ for(let k=a;k<dem[i];k++){while(!prime(++last)){}used0.push([last,x]);}
+}
+if(used0.length!==561||last!==4297)throw Error("storage cap");
+const G=shape0.groups.map(([z,L],i)=>[z,i===2?[11,113]:i===4?[41,127]:i===5?[191,193,197]:i===6?[173,179,181]:L.filter(p=>p<10000)]);
+const b0=batches({...shape0,groups:G},9,2),bin=(n,k)=>Array.from({length:k},(_,i)=>i).reduce((a,i)=>a*(n-i)/(i+1),1);
+function named(r,G){return r.starts.reduce((s,F)=>s+F.reduce((a,x,i)=>a*bin(G[i][1].length,x),1),0);}
+if(b0.count!==12||named(b0,G)!==42)throw Error("opening census");
+for(const p of [3,17])for(const q of [11,113]){
+ const K=G.map(([z,L])=>[z,L.filter(x=>x!==(p===3?17:3)&&x!==(q===11?113:11))]),r=batches({...shape0,groups:K},9,2);
+ if(K.reduce((s,[,L])=>s+L.length,0)!==11||named(r,K)!==28)throw Error("minimal hardware");
+}
+```
