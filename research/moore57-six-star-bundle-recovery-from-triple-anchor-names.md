@@ -12,6 +12,33 @@ The same data recover the independent direction slots once the star pairs are as
 
 ## Unknown star-pair assignment has a genuine extra cost
 
-For the explicit pair/triple-only Latin charts, after recovering the bundle partition but before assigning the six named stars, there are 90 assignments of the stars to three labeled unordered pairs. Thus there are 90·64=5,760 oriented states in the full chart and 90·8=720 in the punctured charts. At a triple, uniform relabeling of the stars makes the three occupied stars a uniform 3-subset. A carry query on a named star pair returns 1 for exactly one fifth of the states. At a private pair anchor it returns 1 for one fifteenth. A first nonconstant carry therefore has a branch of size at least four fifths of the state space, giving **14 and 11** as lower bounds on worst-case adaptive carry queries. These are lower bounds, not matching decoders, and explicitly assume no fourfold private anchors in these examples.
+For the explicit pair/triple-only Latin charts, after recovering the bundle partition but before assigning the six named stars, there are 90 assignments of the stars to three labeled unordered pairs. Thus there are 90·64=5,760 oriented states in the full chart and 90·8=720 in the punctured charts. At a triple, uniform relabeling of the stars makes the three occupied stars a uniform 3-subset. A carry query on a named star pair returns 1 for exactly one fifth of the states. At a private pair anchor it returns 1 for one fifteenth. A first nonconstant carry therefore has a branch of size at least four fifths of the state space, giving the initial 14 and 11 lower bounds. A three-query all-zero branch improves these to **15 and 12**. Indeed each affirmative event deletes at most one fifth of the initial states, even when its query was chosen after earlier zero answers. Thus at least two fifths survive three zeros: 2,304 or 288 candidates. They require twelve or nine more binary answers. This assumes the pair/triple-only examples with no fourfold private anchors.
 
 Three transfer cards: [named pair-orbit splitting](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/fermat-phase-quotient/weighted-pair-orbit-integer-split.md), [the marked-overlap geometry of matrix halves](https://github.com/eliottcassidy2000/abstract-structures/blob/main/concepts/marked-binary-matrix-halves/diagonal-frames-and-holonomy.md), and [read-before-pooling at two ends](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/pinned-end-seams-project-before-pooling.md) motivate separating the incidence partition from orienting its transfer pairs.
+
+## Joint carry upper bounds
+
+A greedy decision tree selecting the most even available split gives **16** queries for the 5,760 full states and **13** for the 720 punctured states. The two worst-case costs are therefore in {15,16} and {12,13}. The fixed owner-only assignment decoder and the mixed parity-plus-carry strategy are different read models. Replay (lexicographic query order breaks ties):
+
+```js
+function run(partial){let A=[];for(let a=0;a<6;a++)for(let b=a+1;b<6;b++)for(let c=0;c<6;c++)for(let d=c+1;d<6;d++){if(new Set([a,b,c,d]).size<4)continue;A.push([[a,b],[c,d],[0,1,2,3,4,5].filter(x=>![a,b,c,d].includes(x))]);}
+const m=partial?[5,10]:[5,6,9,10],st=[];for(const a of A)for(const x of m)for(const y of m)for(const z of m)st.push([a,[x,y,z]]);
+const phi=[0,2,3,1],Q=[];const add=(meta,pred)=>Q.push([meta,Uint8Array.from(st,pred)]);
+for(let u=0;u<6;u++)for(let v=u+1;v<6;v++){for(let g=0;g<3;g++)add([u,v,g],([A])=>A[g].includes(u)&&A[g].includes(v));for(let i=0;i<4;i++)for(let j=0;j<4;j++){if(partial&&j===phi[i])continue;const T=[i,j,i^j];add([u,v,i,j],([A,B])=>{const S=[0,1,2].map(g=>A[g][(B[g]>>T[g])&1]);return S.includes(u)&&S.includes(v)})}}
+
+let depth=0,leaves=0;
+function rec(S,d){
+  if(S.length===1){depth=Math.max(depth,d);leaves++;return;}
+  let best=0,V;
+  for(const [,q] of Q){
+    let n=0;for(const i of S)n+=q[i];
+    const g=Math.min(n,S.length-n);
+    if(g>best){best=g;V=q;if(g===Math.floor(S.length/2))break;}
+  }
+  if(!V)throw Error("indistinguishable");
+  const yes=[],no=[];for(const i of S)(V[i]?yes:no).push(i);
+  rec(yes,d+1);rec(no,d+1);
+}
+rec(st.map((_,i)=>i),0);return [leaves,depth];}
+if(String(run(false))!=="5760,16"||String(run(true))!=="720,13")throw Error("depth");
+```
