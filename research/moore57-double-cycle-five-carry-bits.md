@@ -1,0 +1,13 @@
+# Seven raw carry bits are sharp in the marked double-C8 corner
+
+Use the [double C8 local model](https://github.com/eliottcassidy2000/math/blob/4794901fa589ba1391f39260d63221c0c9bff6b3/research/moore57-parity-only-corner-trade-two-single-kernels.md), with both groups of four and the two changed rectangles known and all outside pooled contributions subtracted. **Exactly seven adaptive high-bit reads of ordinary pooled counts determine both C8 choices.** This is a sharp local readout result, not a claim that a full Moore graph realizes the model.
+
+A legal C8 in a marked rectangle has neighbors i in {r+s j,r+s j+1} modulo four for column j, with r=0,1,2,3 and s=±1. Indeed, each column's two row neighbors must be consecutive in the row disjointness square and each pair occurs exactly once. The four column-pair labels follow the square cyclically, in one of two directions, because the columns incident at each row are consecutive in the column disjointness square. Thus the two rectangles have 8²=64 states.
+
+Each cross-group pooled entry after subtraction gives x+y for any chosen entries x and y from the two rectangles: each anchor selects one packet in each group. Its high bit (the coefficient of 2) is x AND y. Any high-bit query is either such an AND or a fixed zero in this corner: if one anchor is a within-group anchor, it selects two opposite packets in a single group, and those packets are complementary on every opposing column. It then contributes exactly one or zero, depending on whether the other anchor meets the matching group. Therefore the first informative query partitions the 64 states into 16 ones and 48 zeros. A depth-six tree would leave at most 32 leaves in its zero branch, a contradiction.
+
+For the upper bound, choose a reference entry in each rectangle. The entry two columns away is always its complement. Query three of the four possible ANDs at these two complementary pairs. Exactly one of the four has answer one, so three queries locate a known one in each rectangle. Use those two ones as gates: any entry of either rectangle is now readable by ANDing it with the known one in the other.
+
+The three entries (0,0), (0,1), (1,0) give all eight different triples as (r,s) varies. By rotations of the row and column coordinates the same holds with any known one as the first entry. Two additional reads per rectangle therefore locate both states. The total is at most 3+2+2=7.
+
+The lower bound concerns raw carry queries only; other read types change the answer. The parity of x+y is x XOR y and preserves the simultaneous-complement ambiguity identified in the original corner analysis.
