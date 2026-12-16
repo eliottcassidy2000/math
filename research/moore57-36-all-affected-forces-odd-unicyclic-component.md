@@ -1,4 +1,4 @@
-# The all-affected 36-link boundary forces one odd unicyclic component
+# The all-affected 36-link boundary is impossible
 
 **PROVED, conditional on a degree-57 Moore graph.** In a balanced rooted marking, suppose all 57 branches participate and there are exactly 36 mixed matchings. Start from the four possibilities in the [named-rank census](https://github.com/eliottcassidy2000/math/blob/4825a94ed6d05c01d3bd3c9122c01c5bfb309fa2/research/moore57-36-seam-all-affected-rank-census.md). The only surviving possibility is **one 15-vertex unicyclic component whose cycle is odd, plus 21 isolated pairs**. The unicycle is not the pure 15-cycle; no two leaves share a parent, and any leaf whose parent has degree two must be two steps from a vertex of degree at least four. This does not assert realizability or nonexistence at unrestricted rank.
 
@@ -42,3 +42,16 @@ t(v)≤2  implies  the entire row of G−gI at v vanishes.
 For a pure 15-cycle this holds everywhere. Then G=gI on all 57 sign lines and A satisfies its rational quadratic with discriminant (10829+(14−e)²)/49, where e is the exchange count of an isolated pair. The numerator lies strictly between 104² and 105² for every 1≤e≤14. An irreducible quadratic cannot act on a rational space of odd dimension 57. This excludes the pure cycle.
 
 If a leaf a has a degree-two parent j, its row vanishes by the same test, so their one edge contributes exactly g to a's diagonal. As j has another mixed edge its own diagonal is strictly greater than g; therefore t(j)≥3. If c is the other neighbor of j, t(j)=deg(c)−1 because a is a leaf. Thus deg(c)≥4. Both restrictions use the labeled sign comparisons, not just the adjacency spectrum.
+
+
+## Two forced zero rows finish the exclusion
+
+Let T be the support of the nonzero rows of G−gI in the exceptional component. The perpendicular-to-g projection is supported inside T. For t=|T| its rank is at most t minus the rank of the restriction of the 42 isolated-pair comparison sign rows to T: the projection annihilates all these sign rows. For 1≤t≤13 the same rank lower bound and centered trace estimate as above give a charge less than 57/2 (use the same dblCharge function and check t=1,…,13; its largest rounded charge is 26). For t=0 the charge is zero. Therefore at most **one** row of G−gI in the 15-vertex component can vanish.
+
+Every leaf whose parent has degree at most three has a vanishing row by the t(v)≤2 rule. In a connected unicycle with l leaves, the total degree excess above two of its higher-degree vertices equals l. Thus at most floor(l/2) vertices have degree at least four. Because no two leaves share a parent, at least ceil(l/2) leaves have a parent of degree at most three and give distinct zero rows. If l≥3 this is impossible.
+
+- With one leaf there is just one degree-three vertex and no higher degree. It lies on the cycle, and the single attached path has even length (15 minus the odd cycle length). Its length is at least two, so the leaf's parent has degree two. The earlier pendant-path test requires a degree-four vertex two steps from that leaf, impossible.
+- With two leaves, two degree-three vertices would make both leaf rows vanish. Otherwise there is one degree-four vertex and no other high-degree vertex. It lies on the cycle and has two attached paths. Each path has length one or two: a longer path again violates the degree-four requirement two steps from its leaf. Their lengths have even sum. They cannot both have length one, since this would give sibling leaves. So both have length two, yielding two distinct zero rows, again impossible.
+- The case with no leaves is the already excluded pure cycle.
+
+This eliminates the last 36-link all-affected profile. Therefore **all-affected markings need at least 37 mixed links**. Together with the [independent clean-branch floor of 37](https://github.com/eliottcassidy2000/math/blob/931d26a0f65df357919673d1c9e1073cefcb3aa7/research/ramanujan_moore57_clean_half_fiber_floor_thirty_seven.md), every balanced marking needs at least **37**. This bound still concerns sparse half-fiber repair models, not existence in general.
