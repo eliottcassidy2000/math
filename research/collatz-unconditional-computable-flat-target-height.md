@@ -1,0 +1,9 @@
+# The smooth flat Collatz target is computable before Collatz
+
+The [continuous computable target](https://github.com/eliottcassidy2000/math/blob/850ff264190847802507777671f4f45547807568/research/collatz-computable-target-height-exact-hitting-value.md) can be made smooth and flat in the real inverse-height coordinate, with effective approximation in every derivative. Use the [same disjoint bump construction](https://github.com/eliottcassidy2000/math/blob/d0913fd6dfbf112f8458b80a89bf3b9f6686f0bd/research/collatz-marked-infinity-forces-flat-smooth-descent.md), but do not assume hitting occurs at all seeds.
+
+For a seed n that reaches {1,2}, put H(n)=max(T^i(n)+i : 0≤i≤τ(n)) for its first hitting time τ. Put amplitude −exp(−H(n)) on that seed, and zero if it never hits. Interpolate with a fixed computable C∞ bump (one at its center) on the intervals of radius 1/(10n²) about 1/n. Since H≥n, derivatives vanish at the common boundary. The value decreases strictly on the basin until it reaches {1,2}, and equals zero throughout its complement.
+
+To approximate in C^j uniformly, simulate all seeds n≤K for K steps and include only bumps at seeds known to hit. Every omitted nonzero amplitude has H>K, either because n>K or because τ>K. The jth derivative of its bump is at most C_j n^(2j) exp(−H), with a computable C_j depending only on the bump and j. Since n≤H and the supports are disjoint, the uniform error is bounded by C'_j exp(−K/2), by bounding H^(2j) exp(−H/2) over real H≥0. This also bounds every lower derivative by taking the maximum of their constants. The approximants are finite, so the entire smooth flat target is obtained effectively, with a uniform error bound in each derivative.
+
+The remaining burden is **pointwise nonvanishing at every positive marked seed**. Neither smoothness, flatness, nor effective computability supplies that; even an arbitrarily precise computation may fail to separate a given small value from zero.
