@@ -160,4 +160,12 @@ Interior rectangle cells have degree exactly four: only 19 other vertices differ
 * **h=2:** The one doubly dirty cell must see two or three wings. With two, it needs four rectangle neighbors, so its two wing neighbors must be of opposite type (two of the same type consume two slots on that clean axis). With three, its radius-two ball is full.
 * **h=3:** There are six single-axis wings, each with at least one wing neighbor and at most three; a third wing neighbor forces a saturated chart on all permissible sites. If another wing shares an additional dirty line with it, at most two wing neighbors are possible.
 
+### Exact saturation criterion
+
+For a cell v let t(v) be its number of dirty heads (0, 1 or 2), and let b(v) count other core cells sharing either coordinate with it. The number of eligible sites missed by its radius-two ball is exactly
+```
+11 − b(v) − 4 t(v) − sum_{w adjacent to v} t(w).
+```
+This follows by subtracting the sum of neighbor degrees from the 27−b(v) possible destinations. Thus an interior rectangle cell saturates at neighbor weight 3; a wing saturates at weight 3 minus the number of additional cells along its dirty line. A doubly dirty cell at h=1 saturates if it attaches to a wing, or if it has exactly one same-line cell and no attached wing. At h=2 the three-wing center always saturates; the two-wing center saturates exactly when one other core cell shares one of its coordinates. These criteria determine which exterior charts deserve an exact joint check without guessing an interior edge.
+
 The open cases at 28 have at least one hole. These local tests do not exclude any of those hole counts.
