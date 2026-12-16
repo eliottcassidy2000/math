@@ -1,0 +1,31 @@
+# Collatz first descent is invisible to every fixed-size order-aware motif deck
+
+Use the shortcut T(n)=n/2 for n even and (3n+1)/2 for n odd. Fix a check size k≥1. For arbitrarily large lengths L there are two admissible parity words U,V of the same length L with:
+
+- equal counts of every contiguous binary pattern of length at most k, and equal initial and terminal k-bit strings;
+- equal counts of every **scattered** binary pattern of length at most k (ordered increasing choices of positions, not necessarily consecutive);
+- positive starting integers that can share any prescribed odd congruence, and can be chosen arbitrarily close in ratio;
+- first descent at a time depending only on k for V, but no descent through L for U.
+
+This obstructs a size-only or local-motif-count descent rule, not a named, globally marked certificate. In particular, if a tournament puts one vertex at each address position and orients each edge by a fixed function of the two parity labels and their time order, then every induced tournament motif count up to order k agrees, even when the sampled vertices are kept in their relative order. The reason: the sampled binary subsequence determines all sampled arcs. The conclusion need not hold for absolute position labels, longer-range arithmetic marks, or named ordered overlapping charts.
+
+## The recursive two-word construction
+
+Use packets A=1^M 0^k and B=1^k 0^z, with z=k+ceil(k log₂(3/2))+1. Take M≥k so large that the log multiplier of A is greater than 2^(k−1) times the absolute log multiplier of B. There is no bound on how much larger M can be. Generate U_j,V_j by
+```
+U_0=A, V_0=B;
+U_(j+1)=U_j V_j,  V_(j+1)=V_j U_j.
+```
+Take j=k. Each macro word has 2^(k−1) copies of each packet. Every packet starts with k ones and ends with k zeros. A window of size at most k lies either inside one packet or crosses one boundary, and all boundaries look identical to that window. This proves the contiguous claims including the equal endpoint strings.
+
+For the scattered claims write E(W)=the ordered product of (1+X_b) over bits b in W, in the noncommuting polynomial ring over Z. The coefficient of a monomial is exactly its scattered count. The difference E(U_0)−E(V_0) has no constant term. If D=E(U_j)−E(V_j) starts at degree j+1, then E(U_(j+1))−E(V_(j+1))=[D,E(V_j)]=[D,E(V_j)−1] starts at degree j+2. This proves equality through degree k. The commutator can hide any fixed number of moments without hiding the first packet.
+
+For a parity prefix w of length t with o ones, exact transport is (3^o n+C_w)/2^t, with C_w≥0, obtained by the two affine updates. Its homogeneous multiplier is the product of 3/2 on ones and 1/2 on zeros. A starts with ones and has no prefix multiplier below one. It prepays all B packets on the U side: the lowest point of a B prefix is bounded below by the endpoint multiplier of B (or one), and after the first A all B losses together are strictly smaller than that first A gain. Therefore every prefix on the U side has multiplier at least one. On V the first packet is B, and the first multiplier below one occurs at k+floor(k log₂(3/2))+1. At that one cut, taking the seed sufficiently large makes the negative homogeneous contribution outweigh C_w/2^t. All earlier steps have multiplier at least one, so this is the first drop, for sufficiently large seeds in the word's cylinder.
+
+Finally, a length-L parity word fixes exactly one start residue mod 2^L: once the first j bits fix a residue mod 2^j, adding 2^j increases T^j at that start by the odd number 3^o, choosing the next parity. Each cylinder can therefore be combined by CRT with the same prescribed odd residue (or any fixed compatible list of odd table marks). Because these two CRT classes have the same period, choose representatives within one period of one another and arbitrarily large, proving the ratio claim. The common initial k bits give the same mod 2^k read as well. At k=3,M=40 this gives 208 bits; V drops at step five while U has no drop in the tape.
+
+## What to keep when moving from triangle to pentagon
+
+A triangle suffices to check exact composition of two named affine transports: (a₂,b₂)∘(a₁,b₁)=(a₂a₁,a₂b₁+b₂). A pentagon is useful when gluing charts adds genuine overlap data, as in the [Petersen face books](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/face-xor-and-petersen-pentagon-books.md); it is not a repair if it merely counts one more kind of small parity motif. The cycle C₅ already occurs in the degree-two Moore graph; restricting to five positions does not by itself import the degree-three Moore overlap structure.
+
+A directly usable replacement is a *named cut*: keep the integer n, a parity-valid path to this cut, and its exact signed slack (2^t−3^o)n−C_w. Positive slack certifies a strict drop. An odd-ring wedge can verify a congruence for the carry, but the sign needs an exact representative: e.g. an independent bound |slack|<M/2 and a congruence modulo M suffice via the centered lift. Compare [literal table overlap versus common quotient](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/literal-overlap-versus-ring-quotient-collatz-seams.md). The result explains what the additional tournament vertices must retain; it does not force such a cut on every positive orbit.
