@@ -1,0 +1,9 @@
+# The size-30 positive double pins the whole root pencil
+
+Conditional on a 397-coclique in a degree-57 edge grid, with 30 negative cells and no bank excess. By the [positive two-step proof](https://github.com/eliottcassidy2000/math/blob/4a744d8fc2a4765f6429565f8f113e9d9cb29014/research/moore57-core28-excluded-by-positive-radius.md), the unique positive double v sees 15 positive neighbors, each with six other positive neighbors and no negative neighbor. They exhaust the positive support.
+
+A heavy line cannot contain six negative sites: their closed neighborhoods in the core are disjoint and have size at least five, and at least one site is outside the five transverse heavy lines and thus has closed neighborhood size at least six. So each heavy line contains exactly five negatives. Its defect sum is −5, so it contains no positives.
+
+Let w be any of the other 40 grid neighbors of v. Its positive neighbor weight is exactly two (from v), as another positive contact would give a triangle or a second two-step route from v. On a zero site, including a member of the coclique, the grid contact equation gives `Hg(w)=3−b(w)`, where b is the sum of the two bank defects. For a coclique member, the full Moore identity gives `Ax=67−x−56·1_S=3` at x=8, and one just subtracts the two bank contacts. Thus w sees exactly b(w)−1 negatives. None meets two heavy lines. The ten neighbors on a heavy line see no negative, and the thirty neighbors on no heavy line see exactly one negative each. These are distinct by the no-four-cycle rule, so they exhaust the core. The exact root pencil has **15 six-positive branches, 10 uncharged branches, and 30 single-negative branches**.
+
+This is an equality structure, not an exclusion. The size-30 bank-excess and size-31 branches instead have no positive double.
