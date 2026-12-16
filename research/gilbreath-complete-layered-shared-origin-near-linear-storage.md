@@ -44,3 +44,27 @@ For clarity, if there are s_j relevant primes and at most D_j forbidden classes 
 For large j take H_j=exp(j/log log j). It is subexponential, H_(j+1)/H_j→1, and dominates the required search windows as well as every mark perturbation O_b(m_jδ_j+m_(j−1)δ_(j−1)). Use a central subinterval in [L·2^j−3H_j/2, L·2^j−H_j], far enough from its ends to retain all perturbations. This entire tube lies above twice the preceding tube for large j. Start late from a valid prefix whose normalized mark remains strictly below L by a fixed positive amount (take a prefix of a train with normalized limit <L). Then the first step into the tube also passes the first hit. All blocks thereafter pass the exact local rule of marked gaps more than doubling. Their common limit is L because H_j=o(2^j).
 
 Every choice of one color at each layer yields a distinct tape: its complete marked gaps recover the cumulative endpoints, and with fixed filler and mask the endpoints also recover every mark. Multiplying m_j gives the claimed counts. The storage efficiency has a matching information upper bound in such tubes: all layer-j endpoints lie in disjoint macroscopic bands for large j. Indeed their central increments are u_j L2^j+o(2^j), uniformly bounded below by a positive multiple of 2^j, and endpoint perturbations are o(2^j). Thus if a family in such tubes stores U_N addresses, its endpoint counts sum to at most U_N up to a fixed beginning. A tape injects into its endpoint vector, so AM–GM bounds its prefix count by (U_N/(N−O(1)))^(N−O(1)) times a fixed constant. This gives O(N) log prefixes at linear storage and at most N log m_N+O(N) at O(Nm_N) storage. The constructions match those bounds in order, including the leading coefficient in the growing case. No assumption about prime occurrences or Gilbreath's prime wall is used.
+
+## Exact finite replay of the address compression identity
+
+```js
+for(const b of [8,16,32,64])for(const alt of [false,true]){
+ const u=alt?b/2:b,C=10,E=1000000,x=121211;
+ for(const m of [2,5,11,37])for(const drift of [0,1]){
+  const d0=120*b,d1=(1+drift)*d0;
+  const U=Array.from({length:b},()=>new Set());
+  for(let r=0;r<m;r++)for(let s=0;s<m;s++){
+   const e=E+(s*d1-r*d0)/u;
+   let a=x+r*d0,q=0,a0=x;
+   for(let i=0;i<b;i++){
+    const marked=!alt||i%2===0;
+    a+=marked?e:C; a0+=marked?E:C; q+=Number(marked);
+    if(a!==a0+((u-q)*r*d0+q*s*d1)/u)throw Error('site');
+    U[i].add(a);
+   }
+   if(a!==x+u*E+(b-u)*C+s*d1)throw Error('endpoint');
+  }
+  if(drift===0&&U.some(S=>S.size>u*(m-1)+1))throw Error('compression');
+ }
+}
+```
