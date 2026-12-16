@@ -4,11 +4,11 @@ Conditional on a Moore graph of degree 57. Let E be the mod-five eigencode Af=2f
 
 ## Projective lines and pairs
 
-Normalize two distinct projective weight-90 words f,g to values 0,±1. Put m=|supp(f)∩supp(g)|; let m+ and m− count agreement and disagreement there. The two weights w(f±g) are 180−m−m∓, and w(f±2g)=180−m (neither slope ±2 cancels on the intersection). Thus m≤60 by adding the first two weight inequalities. At m=60 both ± slopes would have weight 90. Each would display both absolute value classes, from its 60 private sites of magnitude 1 and 30 retained common sites of magnitude 2. Therefore **m≤59**. The same single-sign-class test shows neither of the two ± slopes can have weight 90 at any m: if it reaches 90, both private and retained common sites must be present. The two remaining slopes have weight at least 121. Thus the projective minimum words form a cap: no third minimum word lies on the projective line through two.
+Normalize two distinct projective weight-90 words f,g to values 0,±1. Put m=|supp(f)∩supp(g)|; let m+ and m− count agreement and disagreement there. The two weights w(f±g) are 180−m−m∓, and w(f±2g)=180−m (neither slope ±2 cancels on the intersection). Thus m≤60 by adding the first two weight inequalities. At m=60 both ± slopes would have weight 90. Each would display both absolute value classes, from its 60 private sites of magnitude 1 and 30 retained common sites of magnitude 2. Therefore **m≤59**. There is one way to have a third minimum word on this projective line: all common sites cancel in one of the two ± slopes. A private site exists; the single-sign-class condition prohibits retaining a common site in a weight-90 sum. Thus m=45, the union has 135 sites, and the other slope has weight 135. The two slopes ±2 have weight at least 121.
 
 ## Triples: at least 128 sites, with an exact equality profile
 
-Any three distinct projective minimum words are independent by the cap property. Write a,b,c for the numbers of sites with respectively one, two, or three memberships in their supports, and n=a+b+c. Then a+2b+3c=270, and pair intersection totals give b+3c≤177, or c≤n−93.
+A dependent triple of distinct projective minimum words has union 135 by the preceding line calculation. For an independent triple, write a,b,c for the numbers of sites with respectively one, two, or three memberships in their supports, and n=a+b+c. Then a+2b+3c=270, and pair intersection totals give b+3c≤177, or c≤n−93.
 
 In the four signed sums f+εg+δh, one-member and three-member sites always survive (the sum of three ±1 values is never zero mod five). Two-member sites survive exactly twice. Consequently their total weight is 4n−2b≥360, so 2c≥450−3n. Combining gives 5n≥636 and **n≥128**.
 
@@ -17,6 +17,10 @@ At n=128, the two bounds give c∈{33,34,35}; moreover a=c−14>0 and a+c≤56. 
 If c=34, all four sums have weight 91. For each of the three pairs, let d_ij be its agreement-minus-disagreement count restricted to the sites belonging to exactly that pair. In the four signed sums these counts are the three nonconstant Walsh coefficients, up to the factor 1/2. Equal weights force all three d_ij=0. But the pairwise intersection sizes now sum to 176, are each at most 59, and therefore are 58,59,59. Subtracting 34 leaves two odd pair-only sizes, which cannot have zero signed imbalance. Hence c=35. Every pair intersects in 59, so each pair-only region has exactly 24 sites and each singleton region exactly seven.
 
 At this boundary the four signed-sum weights average 92, and the half-imbalances d_ij/2 are integers. Conditioning the signed sums on the sign of any one Walsh character shows each half-imbalance is −1, 0, or 1. Exactly two nonzero entries give a forbidden weight 90; three nonzero entries require positive product, to avoid weight 89. Thus the sorted weight profile is one of (92,92,92,92), (91,91,93,93), (91,91,91,95).
+
+## Dependent triples have a different three-block geometry
+
+For three collinear minimum words, write their respective integer lifts as x+y, -y+z, x+z, where x,y,z have disjoint 45-site supports. At a vertex of one block with internal degree d, the two words containing that block force exactly 2−d neighbors in each of the other blocks. The word omitting that block sees 4−2d neighbors, and its outside packet law only allows 0,2,5. Hence d is 1 or 2. Every vertex of degree one in its own block lies on a cycle of cross-block edges, with each step visiting the third block rather than immediately returning to the previous block. The signs of x,y,z on those cycles must agree along x–y and x–z edges and disagree along y–z edges, because within each minimum word edges are monochromatic. Every cross-block cycle therefore has length divisible by six. Thus the three blocks have the same even count of degree-one vertices. This is necessary, not a construction.
 
 ## Four words in the same minimum union
 
