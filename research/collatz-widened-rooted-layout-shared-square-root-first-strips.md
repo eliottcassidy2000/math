@@ -36,3 +36,34 @@ are literal integer cells, distinct, and all in that scale's first strip. The tw
 Every named factor is at most (sqrt(336/121)+ε)q(u+2e), and the minimum order is asymptotic to q²u². By choosing the initial approximation epsilon slightly smaller than the stated aperture allowance one absorbs the lower-order factor perturbations. The common square then has all products <4 min n_i for large u. For different scales, choose 2e+1 fresh diagonal cells for each adjacent scale just above both its orders and below the next scale, also below twice the smaller scale. The intervals have widths proportional to DM; the chosen products can be bounded below the approach to the largest first-strip slope and kept away from the finitely many narrow strips. They distinguish any two different scales by their *first-wrap* parities. Thus the whole bank distinguishes all 20 possibilities with e errors.
 
 Every square distinguishing the largest pair needs a product at least its smaller order, since both tables are unwrapped below it. Its limiting ratio to the root order is 336/121, proving the claimed aperture lower bound. This does not prove a square-root lift of the original narrow centers or recover the original Petersen incidence encoding under widening. It resolves the raw order readout on a transformed family of genuine finite Collatz mergers only.
+
+## Explicit two-fault replay
+
+The original root residues are 223017 (plus) and 148683 (minus) modulo 371712; substitution in all ten rows verifies their merger progressions. Taking f_i=5/3 for all i and g_i=3ρ_i/5 gives common factor denominator q=3630 and a bound (5/3+o(1)) times square root of the minimum order. The following BigInt replay uses D=4^20, checks both rails and every within-pair product, and verifies the full-square cap.
+```js
+const T=[[1n,1n,0n],[21n,11n,102n],[26n,11n,153n],[27n,22n,51n],[126n,121n,51n],[156n,121n,357n],[216n,121n,969n],[336n,121n,2193n],[16n,11n,51n],[36n,11n,255n]];
+const q=3630n,D=4n**20n,L=371712n,O=363n;
+const mod=(x,m)=>(x%m+m)%m;
+for(const s of [1n,-1n]){
+ const r=s===1n?297n:1227n,M0=s===1n?223017n:148683n, lo=(s===1n?8n:3n)*D;
+ const S=8n*q*q*O, C0=lo+16n*q*q+mod(q*q-D*M0-lo-16n*q*q,S), B=(D*M0+C0)/(q*q);
+ if(C0>=lo+D)throw Error("no slack");
+ let roots=[0n],h=1n,H=D*L/O;
+ while(h<H){ roots=roots.flatMap(x=>[x,x+h]).filter(x=>mod(x*x-B,2n*h)===0n);h*=2n; }
+ let u=roots[0];while(mod(u,O)!==1n)u+=H;u+=10n*H*O;
+ const M=(q*q*u*u-C0)/D;if(M%L!==M0)throw Error("root");
+ let R=0n;
+ for(const [a,b,d0] of T){
+  let d=s===1n?d0:12n*(a-b)-d0,old=(a*M+d)/b;
+  if((a*M+d)%b||old%1536n!==r)throw Error("old");
+  let n=D*old+(1n-D)*s;
+  for(let j=0n;j<5n;j++){
+   let x=(5n*q/3n)*(u-j),y=(3n*a*q/(5n*b))*(u+j);
+   if(x*y<n||x*y>=n+12n*D||x>=n||y>=n)throw Error("cell");
+   R=R>x?R:x; R=R>y?R:y;
+  }
+ }
+ if(R*R>=4n*(D*M+(1n-D)*s))throw Error("full square");
+ console.log(String(s),String(C0),String(R));
+}
+```
