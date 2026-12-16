@@ -1,0 +1,37 @@
+# Equal-ratio 3617: at least 31 replacements
+
+A rival overlapping minimum at the fixed equal-ratio width-eight stem at p=3617 now needs **at least 31 replacements**, extending the [clean-lane lower bound of 29](https://github.com/eliottcassidy2000/math/blob/dd7d9f96c619f7ce3b4c0612954acf9423c8f1d4/research/gilbreath-3617-clean-lane-joint-closure-excludes-22-through-28.md). This is a synthetic wheel result and not a uniqueness proof.
+
+Restore the prefix tile, and let R be the reference coordinates dropped. In each lane normalize invading step coordinates by their landing position in lane 0. In the clean lanes 4,5 the shifted invading coordinates must be permutations of R. In a dirty lane j some of the otherwise uncovered holes in R may instead be supplied by the extra prefix sites. If the prefix supplies at most c_j such sites, at least |R|−c_j invading hits must lie at *distinct* sites of R. In particular, **even if we ignore whether hits lie in R**, the number of repeats among the invading shifts cannot exceed c_j. This necessary inequality is translation invariant and monotone along a partial assignment. Thus it may be used in the original clean-lane propagation without fixing an absolute translate or assuming hit compatibility on the dirty lanes. The c_j for lanes 1,2,3,6,7 are 1,3,1,2,1, from the [normalized prefix](https://github.com/eliottcassidy2000/math/blob/da8e88da3e3741f7fc132954a511b5071cda776d/research/gilbreath-3617-minimum-overlap-needs-two-new-step-cosets.md).
+
+The two shift-sum congruences leave one merged count vector each at r=29,30. At 29, no proper joint-zero subvector exists, so the clean permutations' common orbit is connected. Split the merged types 2 and 4 again before pricing any collision: they have the same clean shifts and genuinely different dirty shifts. The three searches visit 58,202; 50,917; 43,650 states, respectively, and all fail. At 30, the only proper joint-zero subvector is half of the full count vector. The disconnected case would require a 15-object component of the already excluded clean type (0,1,3,4,6,1); included in the replay below, that direct clean solve visits 224 states. Therefore we may search just connected candidates. Their three splits visit 291,421; 100,753; 80,374 states and all fail.
+
+The count census uses a meet-in-the-middle sum on the 452×452 residue torus. The forward/reverse closure chooses one smallest legal obligation at a time, and the new per-lane occupancy counters simply veto a step that makes a dirty lane exceed its repeat allowance.
+
+## Exact replay
+```js
+const counts=(()=>{
+const N=452,a=[193,443,187,250,0,256], b=[391,187,385,189,446,198];
+function census(max){
+ const mod=x=>((x%N)+N)%N,B=new Map(),C=Array.from({length:max+1},()=>[]);
+ function go(i,end,v,w,u,d,path,cb){if(i===end){cb(v,mod(w),mod(u),path);return;}for(let z=0;z+v<=max;z++)go(i+1,end,v+z,w+z*a[i],u+z*b[i],d,path.concat(z),cb);}
+ go(3,6,0,0,0,0,[],(n,x,y,t)=>{let k=x+N*y;if(!B.has(k))B.set(k,[]);B.get(k).push([n,t]);});
+ go(0,3,0,0,0,0,[],(n,x,y,t)=>{for(const [k,u] of B.get(mod(-x)+N*mod(-y))??[])if(n+k<=max)C[n+k].push(t.concat(u));});
+ return C;
+}
+return census(30);
+})();
+if(JSON.stringify(counts.slice(29))!=='[[[2,2,4,10,11,0]],[[0,2,6,8,12,2]]]')throw Error('count census');
+const clean=new Function("const N=452,a=[193,443,187,250,0,256],b=[391,187,385,189,446,198], plus=(x,d)=>(x+d+N)%N;\nfunction solve(C,limit){\nlet left=C.slice(), M=left.reduce((s,x)=>s+x,0), board=new Int8Array(N).fill(-1),In=[new Uint8Array(N),new Uint8Array(N)],active=[],nodes=0,answer=null,trunc=false, shift=[a,b], cap=0;\nfunction make(x,i){return left[i]&&board[x]<0&&!In[0][plus(x,a[i])]&&!In[1][plus(x,b[i])];}\nfunction assign(x,i){\n let y=plus(x,a[i]),z=plus(x,b[i]),saved=active.length;\n for(let p of [x,y,z])if(board[p]<0&&!In[0][p]&&!In[1][p]&&!active.slice(saved).includes(p))active.push(p);\n if(active.length>M){active.length=saved;return;}\n board[x]=i;In[0][y]=1;In[1][z]=1;left[i]--;cap++;\n go();\n cap--;left[i]++;In[0][y]=0;In[1][z]=0;board[x]=-1;active.length=saved;\n}\nfunction go(){\n if(answer||trunc)return;\n if(++nodes>limit){trunc=true;return}\n if(cap===M){answer=active.map(x=>[x,board[x]]);return;}\n let best=null;\n for(const x of active){\n   if(board[x]<0){\n    let opts=[];for(let i=0;i<6;i++)if(make(x,i))opts.push([x,i]);\n    if(!opts.length)return;if(!best||opts.length<best.length)best=opts;\n   }\n   for(let j=0;j<2;j++)if(!In[j][x]){\n    let opts=[];for(let i=0;i<6;i++){let u=plus(x,-shift[j][i]);if(make(u,i))opts.push([u,i]);}\n    if(!opts.length)return;if(!best||opts.length<best.length)best=opts;\n   }\n }\n if(best)for(const [x,i] of best){assign(x,i);if(answer||trunc)return}\n}\nlet i=C.indexOf(Math.min(...C.filter(Boolean)));assign(0,i);\nreturn {nodes,answer,trunc};\n}\n;return solve")();
+const dirty=new Function("const N=452,FULL=[[0,195,193,195,193,391,449,397],[0,250,443,443,443,187,443,449],[0,198,446,189,187,385,187,391],[0,256,0,250,443,187,443,193],[0,2,256,2,250,189,443,195],[0,0,0,256,0,446,443,193],[0,2,0,2,256,198,250,195]],a=FULL.map(r=>r[4]),b=FULL.map(r=>r[5]), plus=(x,d)=>(x+d+N)%N;\nfunction solve(C,limit){\nconst dirty=[1,2,3,6,7], lim=[0,1,3,1,0,0,2,1], bucket=Array.from({length:8},()=>new Uint8Array(N)), waste=new Uint8Array(8);let left=C.slice(), M=left.reduce((s,x)=>s+x,0), board=new Int8Array(N).fill(-1),In=[new Uint8Array(N),new Uint8Array(N)],active=[],nodes=0,answer=null,trunc=false, shift=[a,b], cap=0;\nfunction make(x,i){for(const j of dirty)if(waste[j]===lim[j]&&bucket[j][plus(x,FULL[i][j])])return false;return left[i]&&board[x]<0&&!In[0][plus(x,a[i])]&&!In[1][plus(x,b[i])];}\nfunction assign(x,i){\n let y=plus(x,a[i]),z=plus(x,b[i]),saved=active.length;\n for(let p of [x,y,z])if(board[p]<0&&!In[0][p]&&!In[1][p]&&!active.slice(saved).includes(p))active.push(p);\n if(active.length>M){active.length=saved;return;}\n board[x]=i;In[0][y]=1;In[1][z]=1;left[i]--;cap++;\n for(const j of dirty){const u=plus(x,FULL[i][j]);if(bucket[j][u]++)waste[j]++;}\n go();\n for(const j of dirty){const u=plus(x,FULL[i][j]);if(--bucket[j][u])waste[j]--;}\n cap--;left[i]++;In[0][y]=0;In[1][z]=0;board[x]=-1;active.length=saved;\n}\nfunction go(){\n if(answer||trunc)return;\n if(++nodes>limit){trunc=true;return}\n if(cap===M){answer=active.map(x=>[x,board[x]]);return;}\n let best=null;\n for(const x of active){\n   if(board[x]<0){\n    let opts=[];for(let i=0;i<7;i++)if(make(x,i))opts.push([x,i]);\n    if(!opts.length)return;if(!best||opts.length<best.length)best=opts;\n   }\n   for(let j=0;j<2;j++)if(!In[j][x]){\n    let opts=[];for(let i=0;i<7;i++){let u=plus(x,-shift[j][i]);if(make(u,i))opts.push([u,i]);}\n    if(!opts.length)return;if(!best||opts.length<best.length)best=opts;\n   }\n }\n if(best)for(const [x,i] of best){assign(x,i);if(answer||trunc)return}\n}\nlet i=C.indexOf(Math.min(...C.filter(Boolean)));assign(0,i);\nreturn {nodes,answer,trunc};\n}\n;return solve")();
+for(const [n,expected] of [[29,[58202,50917,43650]],[30,[291421,100753,80374]]]){
+ const h=counts[n][0];
+ const small=counts.slice(1,n).flat().filter(x=>x.every((v,i)=>v<=h[i]));
+ if(JSON.stringify(small)!==JSON.stringify(n===29?[]:[[0,1,3,4,6,1]]))throw Error('connectedness');
+ if(n===30){const r=clean(small[0],4000000);if(r.nodes!==224||r.answer||r.trunc)throw Error('15 orbit');}
+ for(let i=0;i<=h[1];i++){
+  const c=[h[0],i,h[2],h[1]-i,h[3],h[4],h[5]],r=dirty(c,4000000);
+  if(r.answer||r.trunc||r.nodes!==expected[i])throw Error(JSON.stringify(r));
+ }
+}
+```
