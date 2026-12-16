@@ -1,0 +1,13 @@
+# Six mixed-band reads without arbitrary linear parities
+
+Take any positive number of pentagon boards and a tetrahedral board, with a nonzero cut on at most one board. A report may XOR one endpoint comparison from each board, or omit that board. The full tuple of chosen comparisons cannot be repeated, and at most one report lies. Exactly six adaptive reports are necessary and sufficient. This strengthens the pentagon/tetrahedron example in [the unrestricted pooled model](https://github.com/eliottcassidy2000/math/blob/2ea5845a4315849624ff50d7afe1a6757f1ab084/research/cross-band-pooled-parity-heterogeneous-bonus-and-spread.md); it still assumes a fault applies to the pooled report, not separately to each underlying cell.
+
+## Explicit bank
+
+On every pentagon read its five cyclic edges in order. Cut words are exactly the even-weight words, by assigning vertex labels recursively round the cycle. On the tetrahedron fix one reference at 0 and call the other three bits 1,2,4 in binary-mask notation. The six endpoint comparisons have masks 1,2,4,3,5,6. For the first five reports use tetrahedral masks (5,3,4,2,1), respectively, alongside the pentagon edges. The seven nonzero tetrahedral cut words, listing positions least-significant-bit first, have masks (19,10,25,5,22,15,28) in order of nonreference bit masks 1 through 7.
+
+A zero transcript or at least two positive answers decides immediately. For one positive at slot j, any nonzero rival has a true weight-two word through j and has spent the lie. Repeat the same endpoint comparison on each pentagon as in slot j, but replace the tetrahedral mask with (4,2,5,3,0)[j]. This is a fresh full tuple. The tetrahedral weight-two words have supports {2,4} and {1,3} (one-based). On these, the indicated replacements read 1 at both positions where needed. There is no tetrahedral rival at slot 5; omit that board. Thus the final report is 1 on every live rival and 0 on the all-zero state.
+
+The lower bound already holds with arbitrary linear reports on the four-dimensional cut space of one pentagon. Along the all-zero branch the response code needs minimum nonzero weight two, hence at least five rows. With exactly five, it is the length-five even code: a four-dimensional hyperplane omitting all five singletons. Changing the last reported zero to one then leaves both a zero input with a lie and a weight-two input with one other lie. A sixth read is necessary.
+
+Only endpoint comparisons appear: any internal path vertices cancel under XOR. The mixed-band gain therefore requires independent pooled outputs, not arbitrary higher-support parities within each board. It does not give six reads if each comparison is charged as a separate physical report, and is not a Collatz descent certificate.
