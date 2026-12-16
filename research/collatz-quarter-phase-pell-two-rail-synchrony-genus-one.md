@@ -27,6 +27,21 @@ The squarefree quartic has a smooth affine model of genus one (the double cover 
 
 The correction is a geometric version of the difference between shared local signatures and a common physical owner: the two separate genus-zero Pell covers do not remain genus zero when their arithmetic parameter is tied together. This is a comparison obstruction for the specified lifts, not evidence against Collatz descent.
 
+## Extension: every optimal fourteen-owner bank has to expose such a product
+
+It is not necessary to assume either bank uses a price-four strip. The quota E+H≥3, where E counts price-four products and H counts price-three scale-0 products, forces an **off-center** product in one of the four named strips on each rail. If E>0 a price-four product is off-center automatically, since its offset residue is nonzero. If E=0, there are at least three products in the two scale-0 price-three strips 7544 and 7708. At most one product per strip has offset zero, so one of the three is off-center.
+
+The additional four off-center menus are:
+
+| Rail and phase | Half-open δ interval | δ mod 4 |
+|---|---:|---:|
+| plus, 7544 | [−164,1804) | 0, excluding 0 |
+| plus, 7708 | [−376,1880) | 0, excluding 0 |
+| minus, 7544 | [−1804,164) | 0, excluding 0 |
+| minus, 7708 | [−1880,376) | 0, excluding 0 |
+
+The same discriminant check on these 2,108 additional offsets leaves all quadratics irreducible. Consequently the fixed-class obstruction applies to **any** design using fourteen owners on both rails, if each bank has a qualifying off-center product from a finite fixed square-class pool. More intrinsically, in any unbounded sequence of simultaneous optimal boards, take the minimum squarefree kernel among the four strips' qualifying off-center products actually read on each rail. The maximum of those two minima must tend to infinity. This conclusion is independent of the bank's other reads and their factorizations. It does not rule out synchronization using growing squarefree kernels.
+
 ## Exact offset and discriminant replay
 
 ```js
@@ -39,11 +54,11 @@ function isqrt(N){
  let r=1n<<BigInt(Math.ceil(N.toString(2).length/2));
  while(true){const s=(r+N/r)/2n;if(s>=r)return r;r=s;}
 }
-const expected=[[-1298n,1534n,2n],[-885n,1947n,3n],[-1534n,1298n,2n],[-1947n,885n,1n]];
+const expected=[[-1298n,1534n,2n],[-885n,1947n,3n],[-164n,1804n,0n],[-376n,1880n,0n],[-1534n,1298n,2n],[-1947n,885n,1n],[-1804n,164n,0n],[-1880n,376n,0n]];
 let t=0,n=0;
 for(const [r,j] of [[297n,4915n],[1227n,1229n]]){
  const d=A.map(a=>mod(a*j-4n*r,6144n));
- for(const y of [5546n,7611n]){
+ for(const y of [5546n,7611n,7544n,7708n]){
   const active=A.map((a,i)=>[a,i]).filter(([a])=>y%a===0n);
   const L=active.map(([a,i])=>-y/a*d[i]).reduce(max);
   const H=active.map(([a,i])=>y/a*(48n-d[i])).reduce(min);
@@ -51,11 +66,12 @@ for(const [r,j] of [[297n,4915n],[1227n,1229n]]){
   if([L,H,rem].some((x,i)=>x!==expected[t][i]))throw Error("strip "+t);
   t++;
   for(let c=L+mod(rem-L,4n);c<H;c+=4n){
+   if(c===0n)continue;
    n++;
    const a=2124n*y,b=(j-2124n)*y,D=b*b-4n*a*c,s=isqrt(D);
    if(D===0n||s>=0n&&s*s===D)throw Error("rational root "+t+","+c);
   }
  }
 }
-if(n!==2832)throw Error("offset count");
+if(n!==4940)throw Error("offset count");
 ```
