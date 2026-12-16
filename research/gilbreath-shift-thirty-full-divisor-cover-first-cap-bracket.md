@@ -2,7 +2,7 @@
 
 The [three exact ten-prime packets](https://github.com/eliottcassidy2000/math/blob/6cbe1a8f3e3bbda63a0f49b59f20d01f6c7d86ce/research/gilbreath-shift-fifteen-three-certified-ten-prime-packets.md) leave a next search at shift 30. This note separates its full divisor-cover bottleneck from the [partial-wheel frontier through 73](https://github.com/eliottcassidy2000/math/blob/c4b8e8c9540df820fd4131af70cb9c0b310d7212/research/weil-gilbreath-shift-thirty-physical-wheel-frontier-through-73.md) and from [optional-prime coexistence](https://github.com/eliottcassidy2000/abstract-structures/blob/1d7b16f2126911b22a17d2807a88c96c2cb9e947/abstract-concepts/gilbreath-optional-prime-conflict-hypergraph.md).
 
-**Bound:** a full start-wheel cover needs cap at least 173 for eleven or twelve marks, and cap 229 suffices for both. For twelve, the same cap-229 row simultaneously protects all twelve endpoints and covers the whole span. Neither is an actual prime packet yet.
+**Bound:** a full start-wheel cover needs cap at least 173 for eleven marks and at least 181 for twelve; cap 229 suffices for both. For twelve, the same cap-229 row simultaneously protects all twelve endpoints and covers the whole span. Neither is an actual prime packet yet.
 
 ## Physical problem and lower certificate
 
@@ -10,7 +10,7 @@ Read offsets in half units. Protect E=(0,30,62,99,137,167,215,245,275,305,335), 
 
 Enumerate every legal choice through p=19 (2,880 for eleven marks, 2,016 for twelve). Keep the exact remaining set U. For each remaining prime p, let h(p) be the largest number of U sites selectable in one safe residue. The deficit `sum h(p)−|U|` must be nonnegative. Improve this by grouping **disjoint pairs** of primes: replace h(p)+h(q) by the exact maximum size of a union of two masks, one from each prime. This is still an upper bound on cover size; using overlapping pairs without correction would not be valid. A single pass greedily takes only pairs that strictly decrease the bound.
 
-At cap 167, 31 eleven-mark roots first pass the separate-prime bound and none pass the paired bound. At 163 it is one and zero. At 173 the relaxed counts are 192 and six, so this particular certificate does not decide cap 173. A twelve-mark cover would restrict to an eleven-mark cover, giving the same lower bound without assuming any relation between optimal starts. The simpler separate-prime bound already leaves at least one of the 354 odd interior sites uncovered at cap 167 in the twelve-mark case.
+At cap 167, 31 eleven-mark roots first pass the separate-prime bound and none pass the paired bound. At 163 it is one and zero. At 173 the relaxed counts are 192 and six, so this particular certificate does not decide cap 173. For twelve marks the separate-prime and paired counts are (3,0) at cap 173, (47,0) at cap 179, and (243,20) at cap 181. Thus its lower cap is 181. The two bounds do not assume any relation between optimal starts.
 
 ## Upper certificates and an actual search calibration
 
@@ -80,6 +80,44 @@ function verify(e,a,step,cap,expected){
  const holes=Array.from({length:e.at(-1)},(_,i)=>i).filter(i=>!e.includes(i)&&!hit(i));
  if(holes.length!==expected)throw Error('holes');
  return holes;
+}
+{
+
+const E=[0,30,62,99,137,167,215,245,275,305,335,365], S=new Set(E), W=365;
+const P=Array.from({length:W-2},(_,i)=>i+3).filter(x=>{for(let d=2;d*d<=x;d++)if(x%d===0)return false;return true});
+const B=Array.from({length:W},(_,i)=>1n<<BigInt(i));
+let all=0n;for(let i=1;i<W;i++)if(!S.has(i))all|=B[i];
+const opt=p=>{let rows=[];for(let r=0;r<p;r++)if(!E.some(x=>x%p===r)){
+let mask=0n;for(let i=r;i<W;i+=p)mask|=B[i];rows.push([r,mask&all]);}return rows;};
+const O=Object.fromEntries(P.map(p=>[p,opt(p)]));
+const bytes=Array.from({length:65536},(_,i)=>i.toString(2).replace(/0/g,"").length);
+function pc(x){let a=0;while(x){a+=bytes[Number(x&65535n)];x>>=16n}return a;}
+const mod=(a,p)=>(a%p+p)%p;
+let states=[[all,[]]];
+for(const p of P){if(p>19)break;states=states.flatMap(([m,rr])=>O[p].map(([r,o])=>[m&~o,[...rr,r]]));}
+
+
+function pairbound(cap){
+let survive=0,active=0,maxDebt=-Infinity,profile={},p3=[];
+const ps=P.filter(p=>p>19&&p<=cap);
+for(const [m,rr] of states){
+const rows=ps.map(p=>{const ls=O[p].map(([r,o])=>[r,o&m,pc(o&m)]).filter(x=>x[2]).sort((a,b)=>b[2]-a[2]);return [p,ls[0]?.[2]??0,ls];});
+const total=rows.reduce((a,b)=>a+b[1],0);let d=total-pc(m);
+if(d<0)continue;
+active++;
+const used=new Set();
+for(let i=0;i<rows.length&&d>=0;i++)if(!used.has(i))for(let j=i+1;j<rows.length&&d>=0;j++)if(!used.has(j)){
+const [,A,U]=rows[i],[,B,V]=rows[j];if(!A||!B)continue;let b=0;
+for(const [,x,X] of U){if(X+B<=b)break;for(const [,y,Y] of V){if(X+Y<=b)break;const z=X+Y-pc(x&y);if(z>b)b=z;}if(b===A+B)break;}
+const loss=A+B-b;if(loss){used.add(i);used.add(j);d-=loss;break;}
+}
+if(d>=0){survive++;if(survive<=5)p3.push([d,rr]);}
+}
+return {cap,active,survive,p3};
+}
+const r=[173,179,181].map(c=>pairbound(c));
+console.log(r);
+if(r[1].active!==47 || r[1].survive!==0)throw Error('twelve-mark lower bound');
 }
 const E12=[...E,365];
 verify(E,'3750465599832549909863113958415937299500252206655219174836532683777297231155145479170630443','19078266889580195013601891820992757757219839668357012055907516904309700014933909014729740190',229,0);
