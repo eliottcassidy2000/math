@@ -13,9 +13,9 @@ If λ=0, the sum of one pair of words is the pointwise negative of the other pai
 ## Counting and the projector veto
 
 Let M be the mixed-edge count, t the affected count, u the number of low vertices, h=t−u the number of higher vertices, and p the number of lows in adjacent low pairs. We have
-[
+$
 p\le 2\sum_{\text{higher }j}(d_j-3)=2(2M-2u-3h).
-]
+$
 Indeed cubic centers take no paired lows; quartic centers take at most two; degree five takes at most four since paired lows come in twos; and for d≥6, d≤2(d−3).
 
 The remaining u−p lows touch two higher vertices, so higher degree sum is at least 2u−p. Substitution gives u≤3M−3t. Since higher degrees are at least three, 2M≥2u+3h, i.e. u≥3t−2M. Thus **5M≥6t**.
