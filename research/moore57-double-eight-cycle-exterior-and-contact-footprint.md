@@ -1,0 +1,21 @@
+# The double-eight-cycle alias forces a named exterior footprint
+
+This develops the [small-corner classification](https://github.com/eliottcassidy2000/math/blob/3cb22c587daf8eb1b81cdf937f60b1a35a59da93/research/moore57-support90-two-shore-parity-repair-clique-carrier.md) and the [exact pooled contrast](https://github.com/eliottcassidy2000/math/blob/4794901fa589ba1391f39260d63221c0c9bff6b3/research/moore57-parity-only-corner-trade-two-single-kernels.md). Work with two hypothetical named Moore-57 equality completions having the same support cycles and five-anchor blocks, and with the sole small parity trade on the cross-packet graph. The conclusions are conditional restrictions on an alternative completion, not an existence claim.
+
+## The 16 active packets are two induced eight-cycles
+
+Each 4-by-4 rectangle carries an eight-cycle. There is no edge across the two unmatched rectangles: each vertex already touches two packets of the matched group and every block of that group meets every block of the other group. An extra cross edge would therefore close a four-cycle through an anchor.
+
+On a fixed sign, any two active packets already have a common neighbor. Intersecting blocks have their common anchor. A disjoint pair is an edge of a disjointness square and has a common opposite packet in the matched eight-cycle. Consequently there is no edge within a sign on the active set (it would be a triangle), and any vertex other than these marked witnesses can touch at most one active packet on that sign. This is an actual exterior capacity boundary, not just a degree count.
+
+## Fixed exterior contacts can veto the alias
+
+Suppose additionally the same-sign packet edges and the five-to-zero packet edges are held fixed. For any cross pair in a changed rectangle, the contributions to its common-neighbor count through five-packets or zero-packets are fixed. For a five-packet witness of the same sign as the first endpoint, its edge to that endpoint is fixed; if the witness is active it cannot be adjacent to that endpoint at all, and if it is inactive its cross edge to the second endpoint is unchanged. The other sign is symmetric. A support point cannot touch two five-packets of opposite sign. Since every pair in the changed rectangles is an edge in exactly one candidate, **any fixed exterior common neighbor at any of these 32 pairs vetoes the entire trade**. If there is no such fixed common neighbor, each nonedge in a changed rectangle must instead have exactly one common grid neighbor in its completion.
+
+In particular, read just the marked endpoint labels of zero-packets that touch both signs of the active set. A named zero-packet connecting the two matched groups vetoes the comparison without forming the integer pooled grid at all. There is a second veto via an inactive five-packet with a same-sign attachment and a cross attachment into matched groups. These tests do not assert that either witness always exists.
+
+## Minimum edge changes into and inside the grid
+
+At one changed packet, the two lost and two gained opposite blocks are disjoint within each pair. Their intersection graph on the four blocks is two isolated edges, each connecting a lost block to a gained block. The two opposite-anchor unions therefore differ on exactly 16 labels (eight each way): each union has ten elements and their overlap has size two. For each such label, the named row or column of grid vertices of that anchor must switch between hitting and not hitting this packet. This follows from the unique common-neighbor rule between a packet and an opposite support point: the union of anchors reached through cross-packet neighbors and the labels covered through grid contacts are complementary. Each grid-to-five edge belongs to just one of these coverage slices for its five-packet endpoint. With 16 changed packets the comparison needs at least **256 changed grid-to-five edges**.
+
+Independently the grid-to-grid edge set needs at least **128 changed edges**, since the signed pooled contrast has 128 entries of magnitude two and each physical grid edge changes two entries by one. Thus a named comparison of two complete realizations would require at least **384 changed grid-related edges**, in addition to the changes in the packet graph. This is a lower bound, not a construction attaining it.
