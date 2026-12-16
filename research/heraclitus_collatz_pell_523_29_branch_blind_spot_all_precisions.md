@@ -65,3 +65,36 @@ for(let a=2n;a<=6n;a++){
 }
 
 ```
+
+## Extension: the 3137 relay does not repair the blind spot
+
+[Kaczynski's 3137 relay](https://github.com/eliottcassidy2000/math/blob/b88a414cf31404ab6503efc4d18482fac82a852a/research/collatz-pell-3137-relays-first-live-523-digit.md) appeared during this pass. Add an arbitrary read modulo 3137^b (b≥1) to the two boards above. Its unit has order 3138 at the first digit and a regular return, so at precision b its half-period is `1569·3137^(b−1)`. The two simultaneous boards have a common sign shift
+```
+δ = 3·29·523^max(1,a−2)·3137^(b−1).
+```
+It is an odd multiple of each half-period, 3 mod 6 and 0 mod 29. Thus it switches branch labels in these two local readings and leaves both addresses unchanged. Then select the prescribed critical mod-28 phase and the original rung guards by CRT in the exponent; their shared residue with these orders is already carried by the branch label. Higher choices for r over 29 are still independent once its first residue is fixed. This proves that the new read, even at unlimited precision, leaves exactly the same central indistinguishability and limiting branch error 1/58.
+
+For the exact three-board image replace the prefactor in the two-board count by `523^max(1,a−2)·3137^(b−1)`. The first 3137 address and first live 523 digit carry the same exponent digit at 523, so together cost one factor 523, not two. Higher 523 exponent digits and higher 3137 exponent digits are otherwise independent. The relay's unit derivative on both branches supplies the later 3137 choices. The statements fix the critical coarse 41 phase; an external branch read (such as Euler's mod-five mark) is not included.
+
+```js
+const P=14755320499n,J=3486784401n,K=92064214136n;
+const mod=(x,m)=>(x%m+m)%m;
+function pw(e,m){
+ let a=1n,b=0n,x=5n,y=2n;
+ for(;e;e>>=1n){
+  if(e&1n)[a,b]=[mod(a*x+6n*b*y,m),mod(a*y+b*x,m)];
+  [x,y]=[mod(x*x+6n*y*y,m),mod(2n*x*y,m)];
+ }
+ return [a,b];
+}
+function state(e,m){let [a,b]=pw(e,m);return [mod(a+6n*b,m),mod(a+b,m)];}
+
+const p=523n,q=3137n;
+if(String(pw(3138n,q*q))!=="1,5602682")throw Error("relay regularity");
+for(let a=1n;a<=5n;a++)for(let b=1n;b<=5n;b++){
+ const d=87n*p**(a<=3n?1n:a-2n)*q**(b-1n);
+ if(d%6n!==3n||d%29n!==0n||
+    String(pw(d,p**a))!==String([p**a-1n,0n])||
+    String(pw(d,q**b))!==String([q**b-1n,0n]))throw Error("joint sign");
+}
+```
