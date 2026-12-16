@@ -7,7 +7,7 @@ Primary source: [OpenAI, December 14, 2026 preprint](https://github.com/openai/m
 Use a common hexagon coordinate U, put r=U³, and write d=((r−1)/(r+1))², t=(r−i)/(r+i), x=t⁴. These are the base values for D and X in §3.1 at that same source point, not two independent arithmetic fibres.
 
 - The degree-six mirror r→1/r fixes d and sends x→1/x. So X cannot factor through D. The other mirror r→−1/r fixes x but sends d→1/d. Both share the order-three rotations of U. The two base readings together recover r generically: over a generic d the two r values are inverses, distinguished by x. Thus the joint read has degree three in U rather than six or twelve.
-- The exact common reading is `h=(x−1)²/x=−64d(1−d)²/(1+d)⁴`. Put s=r+1/r. Then t²+t⁻²=2−16/s² and h=−64(s²−4)/s⁴; also s=2(1+d)/(1−d). Equivalently h=−4u(1−u), u=4d/(1+d)². This composite of two quadratics makes the powers of two structural, not an observed match.
+- The exact common reading is `h=(x−1)²/x=−64d(1−d)²/(1+d)⁴`. Put s=r+1/r. Then t²+t⁻²=2−16/s² and h=−64(s²−4)/s⁴; also s=2(1+d)/(1−d). Equivalently h=−16u(1−u), u=4d/(1+d)². This composite of two quadratics makes the powers of two structural, not an observed match.
 - Recovering x means solving `x²−(2+h)x+1=0`. Its discriminant is
   `−256 d (1−d)²(d²−6d+1)²/(1+d)⁸`.
   The only genuine branch points of the normalized double cover over d are 0 and ∞. The two sheets give the same **observed** x also at d=1 and at d=3±2√2, without new branch points there. At the latter pair x=−1 and d=(√2±1)². This is a literal straight/crossed-sheet example: equality of the read is weaker than equality of the marked sheet. The √2 pair ties to the archive's reciprocal √2/Pythagorean charts by an actual quadratic identity, not by numerology.
