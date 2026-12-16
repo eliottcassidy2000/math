@@ -106,3 +106,28 @@ Append the following to the same original replay.
  if(16533308046n*17394824655n!==A+9n)throw Error("attaining product");
 }
 ```
+
+## Fixing the labelled triangle-plus-hexagon increases the displacement
+
+Fix the *labelled* first-nine twin graph in the displayed bank: triangle 0–1–3–0, hexagon 7–8–4–6–5–2–7. Relative to grid points kN for 1≤k≤1927, the exact maximum displacement required is **75573247780125934**, nearly double [Lagrange’s unrestricted radius](https://github.com/eliottcassidy2000/math/blob/3e1f5ea1bb6053266639ecb16718e3562feb29d1/research/collatz-two-error-exact-grid-displacement-radius.md) of 37786623890062949.
+
+The mandatory edge (4,8), coefficients 94 and 59, occurs only on [209564616094290258633,209564616094290259340] as a projection onto the first nine twins. Everything in that interval closer to the right center 1387N is still farther away than 75573247780125934, even without factoring. On the left-center side, the first seven products do not factor in the square, as proved by the [Lucas and divisor certificates for the pinned stock](https://github.com/eliottcassidy2000/math/blob/6b69dca17e34ccc23a7b9b9682db718af911e769/research/collatz-pinned-xor-reserve-eight-displaced-reads.md#L67-L156). The eighth product 209564616094290258640 is 12705512990 × 16493990936 at the quoted displacement. The rest of the displayed bank lies closer to the grid. Thus changing the 7611 product alone cannot remove this cost; the binding strip for these labels is 5546. The result does not restrict other labelings of the same abstract cycles.
+
+```js
+{
+ const N=v*U,T=[];
+ for(let p=1n;p<=U*U;){
+   const q=M.reduce((b,d)=>{const z=(p/d+1n)*d;return z<b?z:b;},U*U+1n);
+   const I=Array.from({length:9},(_,i)=>i).filter(i=>(p/M[i]^p/M[i+10])&1n);
+   if(I.join()==="4,8")T.push([p,q-1n]);p=q;
+ }
+ if(T.length!==1||T[0][0]!==209564616094290258633n||
+     T[0][1]!==209564616094290259340n)throw Error("mandatory interval");
+ const p0=12705512990n*16493990936n,R=p0-1386n*N;
+ if(1387n*N-T[0][1]<=R||T[0][0]<1386n*N||R!==75573247780125934n)throw Error("side comparison");
+ for(const z of [287593994427270674130n,136485285490908116540n,209564616094290258640n,184701017574628702535n,192107195857081080984n,285062290626636442777n,215534902668920237211n,282946239688792906070n,152355667524734641716n]){
+   const a=z%N,b=N-a,w=a<b?a:b,k=a<b?z/N:z/N+1n;
+   if(w>R||k<1n||k>1927n)throw Error("attaining radius");
+ }
+}
+```
