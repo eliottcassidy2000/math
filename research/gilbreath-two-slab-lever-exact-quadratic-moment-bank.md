@@ -1,0 +1,25 @@
+# Two short slabs produce a genuine quadratic moment lever
+
+Take two disjoint slabs of 2k slots each, starting at 0 and D≥2k. Impose k selected slots in each slab, and fix their combined first moment to the center value (the sum of a lower half and an upper half). Use the second binomial moment M₂=Σ binom(j,2). The exact fractional range has diameter **D k²**. Distinct subsets realize an arithmetic progression of the same diameter up to O(Dk), without changing either quota or the combined first moment. A separate short in-slab switch bank fills every residue when its cubic capacity reaches D−1. Thus grade two is already a real separated-slab gain: Θ(D L²) versus O(L³) in either single length-L slab preserving count and first moment. Degree one with fixed quotas gets no gain from D.
+
+## The joint zonotope and its first discrete hole
+
+Subtract λ times the first moment from M₂, with λ between the largest increment of binom(j,2) on the left slab and the smallest increment on the right. The adjusted objective decreases on the left and increases on the right. Maximizing it with the given individual quotas picks the left lower half and the right upper half; minimizing reverses both choices. Those extremes have the same combined first moment. The difference is exactly D times the difference k² of the two half-sums, since the local second moments cancel under exchange. Thus they are also the extrema in the joint fractional slice.
+
+The unguarded integer slice need not fill that interval. At the minimizing configuration, any different feasible subset transfers an equal positive amount Δ of first moment out of the left upper half and into the right lower half. Pair the removed and inserted positions within each slab. Each whole-binomial change for a swap i→j is (j−i)(i+j−1)/2. The two slope ranges give a total increase at least (D−k+1)Δ. If Δ=1 both swaps cross the central boundary by one, and the exact increase is D. If Δ≥2 the lower bound is at least D because the slabs are disjoint. Hence increments 1 through D−1 are genuinely missing at the lower endpoint, and by complementation at the upper one. A bare joint zonotope is not yet a discrete certificate.
+
+## Distinct switches that realize the lever
+
+Within the 2k active positions of each slab, make the same partition into pairs. Start with all larger endpoints selected on the left and all smaller endpoints on the right. For a named pair (i,j), i<j, reverse both selections. This is one physical switch, disjoint from every other named pair, that preserves both counts and the combined first moment. It increases M₂ by exactly D(j−i). The left and right local quadratic increments cancel; only the cross term in the translated slab remains.
+
+Pair (0,1) first and reflect the remaining 2k−2 positions into opposite endpoints. The distances are 1 followed by 1,3,5,…,2k−3 (for k≥2). Each distance is at most one plus the sum of the preceding ones, so subset sums fill all integers from zero to 1+(k−1)². This gives exactly D·{0,…,1+(k−1)²} as a realized subbank, with unused repetitions allowed only in the measured *distance*, never in a physical slot. Reversing the chart supplies the corresponding progression near the other end. The achieved diameter is asymptotically the full fractional diameter.
+
+## Fill the pitch by a physically disjoint local bank
+
+A grade-two unit switch exchanges {0,4,6} for {1,2,7}; both have size three and sum ten, and the binomial second moments differ by one. Start with sixteen such switches on disjoint 8-slot blocks. For s=1,2,4,…,R, with R dyadic, use an additional 4s-slot block: for each j=0,…,s−1 place the switch W^j(W^s−1)(W^(2s)−1), which pays 2s² and has four addresses. These s supports partition their block, so no slot is reused. Each new coin value is at most one plus the sum of all smaller coins (for s=1,2 check directly; for s≥4 use the geometric sum of the preceding block capacities). Thus a bank of 128+4(2R−1) slots realizes every integer from zero to
+```
+C_R = 16 + 2(8R³−1)/7.
+```
+Give the bank its own positions inside one of the two slabs and hold any other positions fixed. Its initial selected count is absorbed into the corresponding quota, and no activation changes that quota or either first moment. If C_R≥D−1, sums of a lever increment and a local adjustment fill every integer from zero to D(1+(k−1)²)+C_R. All mechanisms operate on distinct slots. In particular one can take L-sized slabs with k and R of order L, making a full quadratic repair interval of diameter Θ(DL²) for D up to a constant times L³. If D is larger the same physical bank yields the residue-marked progression, not a claim of contiguous coverage.
+
+This is a fixed-count, fixed-first-moment construction in the frozen repair problem; it does not preserve the third or later moments yet and does not certify a prime-gap stencil. The operative distinction from the [one-slab quota repair](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/reserve-refit-round-exact-slab-quotas-and-multiplicity.md) is that one may borrow and return the *first moment between* the slabs, not across different targets.
