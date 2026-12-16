@@ -22,6 +22,15 @@ Run a rational, centrally cut [ellipsoid volume search](https://www.mpi-inf.mpg.
 
 After rounding both axes, reconstruct the k named rectangles. Check positive dimensions, prescribed areas, containment, exact compressed-cell coverage, and the indicated seam incidences (merge touching collinear sides and compare their labels up to relabeling preserving the named rectangle sides). For Mondrian also check the unordered dimension pairs are distinct. The coverage test uses O(k²) compressed cells, each checked against k rectangles with integer arithmetic. If anything fails, no other integer solution can have been missed, since a valid layout would have forced both rounded vectors. This turns an approximate continuous search into an exact decision procedure despite irrational real examples.
 
+
+## Find the primitive side under a binary ceiling, without scanning side lengths
+
+A different input gives the two marked seam registers, the positive rational **area proportions** (sum one), and a binary bound B. Decide whether the profile has an integer realization at *some* side N≤B; if so recover its smallest N. This is also bit-polynomial. Normalize all coordinates by the unknown N, so the boundary labels are 0 and 1. If a qualifying integer layout exists, every coordinate has reduced denominator at most B, and every positive rectangle span or distance of an internal seam to the boundary is at least 1/B. Thus use the same domain and oracle, with each old margin 1/2 replaced by 1/(2B). Set `μ=min_i A_i/(m+1)^2` and `L=8 B² Σ_i A_i` (now the A_i are proportions). Use the gradient cutoff `||g||_∞≤μ/(8m B²)` and survive a ball of radius `min(1/(8B),μ²/(16m B² L²))`. The same dot-product proof shows this ball is kept whenever a qualifying layout exists, and any returned y is within 1/(8B²) of that solution. All log precision costs are polynomial in log B.
+
+Distinct reduced fractions of denominator at most B are separated by at least 1/B². For each approximate coordinate y_i, test for its unique fraction within 1/(8B²) with denominator ≤B. Any such fraction is a continued-fraction convergent of y_i by the classical criterion `|y_i−u/v|<1/(2v²)` (if equal, the number itself is included). Enumerate convergents by the Euclidean algorithm; no factoring or coordinate field is needed. Verify the reconstructed rational rectangles and exact proportions. The least integer side for this normalized profile is the lcm of all reduced coordinate denominators, since scaling by N clears every coordinate iff each such denominator divides N. Reject if it exceeds B. If both axis registers were correct, rigidity gives uniqueness of the normalized result, so the successful lcm is genuinely minimal, not just the first side visited by a search.
+
+The method also works when only the horizontal incidence graph and the left-to-right rectangle orders on both sides of each horizontal seam are supplied. After recovering heights, compute exact widths from areas. Give every seam a variable for its left end. The left end of a rectangle equals the left end of either incident seam plus the sum of the widths of preceding rectangles on that side. These are integral (or rational) difference constraints. Anchor the two horizontal boundary seams at x=0 and propagate through the seam–rectangle graph, rejecting inconsistent cycles or side lengths. This version does not assume planarity in the solver; the final geometry check certifies it. For the published layout this reconstructs every horizontal coordinate from 22 horizontal seam labels and 84 rectangle-side incidences, with no supplied vertical coordinates or incidence graph. The existing planar-dual construction gives another route for an embedded graph. This result does not decide unbounded rational realizability when no denominator ceiling is known.
+
 ## Consequences for search and SAT
 
 With only N and a specified piece count k, enumerate labels for the 2k rectangle sides on each axis, reserving boundary labels. At most `2k+2` labels are needed per axis, so the resulting exact decision/recovery algorithm takes `2^{O(k log(k+1))} poly(k,log N)` bit operations for equal areas (reject nonintegral `N²/k` directly). This is fixed-parameter tractability in k, not a polynomial-time result with unrestricted k. A polynomial-time SAT reduction to the *fully marked* problem would now suffice to prove P=NP, but no such reduction is supplied by the 42-rectangle existence proof. A reduction to the problem with unknown registers must still confront the combinatorial search.
@@ -68,4 +77,42 @@ function axis(R,N,swap){
 const R=[[0,357772800,62092800,1073318400],[62092800,357772800,180633600,732582400],[0,0,124185600,357772800],[884352000,196355775,1012802560,542249400],[180633600,357772800,312345600,695101440],[124185600,35777280,262169600,357772800],[836183040,905612400,977478656,1220061150],[62092800,766656000,206976000,1073318400],[312345600,357772800,462873600,652935360],[1214653440,122984400,1366041600,416469900],[0,1073318400,151782400,1366041600],[262169600,76026720,419865600,357772800],[206976000,804988800,372556800,1073318400],[1199514624,1019957400,1366041600,1286762400],[151782400,1073318400,325248000,1329451200],[462873600,357772800,643507200,603741600],[419865600,122984400,609100800,357772800],[372556800,849710400,571253760,1073318400],[1012802560,196355775,1214653440,416469900],[325248000,1073318400,533406720,1286762400],[977478656,1019957400,1199514624,1220061150],[643507200,357772800,884352000,542249400],[571253760,905612400,836183040,1073318400],[609100800,196355775,884352000,357772800],[533406720,1073318400,836183040,1220061150],[1012802560,416469900,1366041600,542249400],[977478656,905612400,1366041600,1019957400],[609100800,122984400,1214653440,196355775],[533406720,1220061150,1199514624,1286762400],[643507200,542249400,1366041600,603741600],[571253760,849710400,1366041600,905612400],[462873600,603741600,1366041600,652935360],[419865600,76026720,1366041600,122984400],[372556800,804988800,1366041600,849710400],[325248000,1286762400,1366041600,1329451200],[312345600,652935360,1366041600,695101440],[262169600,35777280,1366041600,76026720],[206976000,766656000,1366041600,804988800],[180633600,695101440,1366041600,732582400],[151782400,1329451200,1366041600,1366041600],[124185600,0,1366041600,35777280],[62092800,732582400,1366041600,766656000]];
 const H=axis(R,1366041600,false), V=axis(R,1366041600,true);
 if(String(H)!=='22,20,34073600'||String(V)!=='23,21,62092800')throw Error('axis audit');
+```
+
+## Replay of single-axis coordinate recovery
+
+```javascript
+function reconstructX(R,N){
+ const K=R.length,groups=new Map();
+ for(let i=0;i<K;i++){
+  const [l,b,r,t]=R[i];
+  for(const [h,side] of [[b,0],[t,1]]){
+   if(!groups.has(h))groups.set(h,[]);
+   groups.get(h).push([l,r,i,side]);
+  }
+ }
+ const seams=[];
+ for(const [h,L] of groups){
+  L.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);let at=-1,end=-1;
+  for(const [l,r,i,j] of L){
+   if(l>end){at=seams.length;seams.push({h,orders:[[],[]]});end=r;}
+   end=Math.max(end,r);seams[at].orders[j].push(i);
+  }
+ }
+ const M=seams.length,G=Array.from({length:M+K},()=>[]),width=R.map(([l,b,r,t])=>Number(44430229831680000n/BigInt(t-b)));
+ for(let s=0;s<M;s++)for(const O of seams[s].orders){
+  let p=0;
+  for(const i of O){G[s].push([M+i,p]);G[M+i].push([s,-p]);p+=width[i];}
+ }
+ const values=Array(M+K).fill(null),Q=[];
+ for(let s=0;s<M;s++)if(seams[s].h===0||seams[s].h===N){values[s]=0;Q.push(s);}
+ for(let j=0;j<Q.length;j++){const v=Q[j];for(const [w,d] of G[v]){
+  const z=values[v]+d;if(values[w]===null){values[w]=z;Q.push(w);}else if(values[w]!==z)throw Error("cycle");
+ }}
+ if(Q.length!==M+K)throw Error("unanchored");
+ for(let i=0;i<K;i++)if(values[M+i]!==R[i][0]||values[M+i]+width[i]!==R[i][2])throw Error("coordinate");
+ return [M,K,G.reduce((n,L)=>n+L.length,0)/2];
+}
+const R=[[0,357772800,62092800,1073318400],[62092800,357772800,180633600,732582400],[0,0,124185600,357772800],[884352000,196355775,1012802560,542249400],[180633600,357772800,312345600,695101440],[124185600,35777280,262169600,357772800],[836183040,905612400,977478656,1220061150],[62092800,766656000,206976000,1073318400],[312345600,357772800,462873600,652935360],[1214653440,122984400,1366041600,416469900],[0,1073318400,151782400,1366041600],[262169600,76026720,419865600,357772800],[206976000,804988800,372556800,1073318400],[1199514624,1019957400,1366041600,1286762400],[151782400,1073318400,325248000,1329451200],[462873600,357772800,643507200,603741600],[419865600,122984400,609100800,357772800],[372556800,849710400,571253760,1073318400],[1012802560,196355775,1214653440,416469900],[325248000,1073318400,533406720,1286762400],[977478656,1019957400,1199514624,1220061150],[643507200,357772800,884352000,542249400],[571253760,905612400,836183040,1073318400],[609100800,196355775,884352000,357772800],[533406720,1073318400,836183040,1220061150],[1012802560,416469900,1366041600,542249400],[977478656,905612400,1366041600,1019957400],[609100800,122984400,1214653440,196355775],[533406720,1220061150,1199514624,1286762400],[643507200,542249400,1366041600,603741600],[571253760,849710400,1366041600,905612400],[462873600,603741600,1366041600,652935360],[419865600,76026720,1366041600,122984400],[372556800,804988800,1366041600,849710400],[325248000,1286762400,1366041600,1329451200],[312345600,652935360,1366041600,695101440],[262169600,35777280,1366041600,76026720],[206976000,766656000,1366041600,804988800],[180633600,695101440,1366041600,732582400],[151782400,1329451200,1366041600,1366041600],[124185600,0,1366041600,35777280],[62092800,732582400,1366041600,766656000]];
+if(String(reconstructX(R,1366041600))!=='22,42,84')throw Error('one-axis reconstruction');
 ```
