@@ -6,7 +6,7 @@ In the same cap-two Schläfli construction for [Erdős #600](https://www.erdospr
 
 Fix one largest fiber of size b at line 0. The two depleted lines and the largest line form an ordered triple. The checked automorphisms give the following orbit representatives (listed as the two depleted positions, keeping the largest at 0): (1,2), (1,6), (1,7), (1,8), (7,1), (7,2), (7,8), (7,12). The sizes are respectively 4320, 2160, 2160, 2160, 2160, 2160, 2160, 270 and sum to 27·26·25. Keeping both orders of the two equal singleton fibers is harmless. This is the joint mark absent from a one-depletion calculation. It is analogous to [older 969-edge lift sphere checks](https://github.com/eliottcassidy2000/abstract-structures/blob/c14b3790cc4c3aa687e55ec82cc9ddf1aad98ce1/abstract-concepts/schlafli-81-unequal-fiber-exact-969.md), which keep where the named fibers meet a page, not only the fiber-size histogram.
 
-On the remaining 24 lines start from size two and distribute 12−b increments, never exceeding b on a line. The page scores then sum independently. The witness in the double-six indexing has size six at 0, singleton lines 1 and 6, and size-three lines 2,7,9,10,13,24. Every other line has size two. Its local page histogram is 4·236, 226, 112, 5·122, 2·123, 133, 6·233, 10·223, 15·222. The 233 page score is **18**: take all six edges to the first of the three-sided fibers and give each vertex of the other three-sided fiber the two singleton-side links and a different pair on the first three-sided fiber. Equivalently on the 2×3 board put all six edges and use the three distinct pairs of columns as the three links. The check below replays the resulting graph rather than trusting the sum.
+On the remaining 24 lines start from size two and distribute 12−b increments, never exceeding b on a line. The page scores then sum independently. The witness in the double-six indexing has size six at 0, singleton lines 1 and 6, and size-three lines 2,7,9,10,13,24. Every other line has size two. Its local page histogram is 4·236, 226, 112, 5·122, 2·123, 133, 6·233, 10·223, 15·222. The 233 page score is **18**: put all six edges on the 2×3 board and use the three distinct pairs of columns as the links of the remaining three vertices. The check below replays the resulting graph rather than trusting the sum.
 
 ## A cheap upper bound avoids the difficult local pages
 
@@ -147,7 +147,7 @@ prep();const out=run(1,1);if(set.size!==27*26*25||out.gbest!==617||out.gex!==617
 ```js
 const verify=()=>{
 const P=new Map;
-[6,1,3,2,2,2,1,3,2,3,3,2,2,3,2,2,2,2,2,2,2,2,2,2,3,2,2],A=Array.from({length:62},()=>new Uint8Array(62));let n=0;const ix=sz.map(k=>{let i=n;n+=k;return i;});
+const sz=[6,1,3,2,2,2,1,3,2,3,3,2,2,3,2,2,2,2,2,2,2,2,2,2,3,2,2],A=Array.from({length:62},()=>new Uint8Array(62));let n=0;const ix=sz.map(k=>{let i=n;n+=k;return i;});
 
 function add(i,j){if(A[i][j])throw Error("duplicate");A[i][j]=A[j][i]=1;}
 let hist={};
