@@ -65,3 +65,12 @@ if(checks.some(([ok,w])=>!ok||w<1734)||Math.min(...checks.map(r=>r[1]))!==1734)t
 ```
 
 This is a synthetic wheel certificate; five through eight excess hits are not ruled out by this replay.
+
+## Addendum: five excess hits are excluded too
+
+Run the above audit with test(5) in place of test(4), and replace the final two assertions by the following. At size five there are 144 ordered tuples after the moment sieve; the smallest binary-mask weight is 1680. Thus an overlapping equal-ratio rival needs **six, seven, or eight excess hits** after restoring the reference tile. This extension is independent of the separate replacement-count bound.
+```js
+if(audit.out.slice(1,6).map(t=>t[2]).join()!=="0,0,2,7,144")throw Error("moment tally");
+const checks=audit.wins.map(([h,y])=>binary(h,y));
+if(checks.some(([ok,w])=>!ok||w<1680)||Math.min(...checks.map(r=>r[1]))!==1680)throw Error(checks);
+```
