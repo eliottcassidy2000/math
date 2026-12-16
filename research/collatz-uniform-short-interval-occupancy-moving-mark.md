@@ -17,3 +17,11 @@ starting at (3^o/2^k)B−(3/2)^k. This uses the same bound on the signed affine 
 Keeping the exact odd count until the endpoint interval is formed is essential: origins of images at different slopes can separate by amounts proportional to B. This is the same named-comparison principle as the [two-rail gluing](https://github.com/eliottcassidy2000/math/blob/7c37ec7619fa6a6e2bc037d5e98e0f2e86a4cca7/research/collatz-two-table-overlap-reflected-parity-transport.md).
 
 Consequently if N distinct orbit states lie in one interval, its diameter is Ω(N^(1/γ)). The result does not assert that any orbit diverges or that every positive orbit contracts.
+
+## The multiplier exceeds every subcritical power on a density-one set
+
+Even the global occupancy bound, combined with the [summable drift](https://github.com/eliottcassidy2000/math/blob/443c6f280fd9e2716fa8c550fa14a19dcd9f0d61/research/collatz-moving-table-label-summable-drift.md), strengthens the separate [density-one power test](https://github.com/eliottcassidy2000/math/blob/da8a79e86c792d9ae38a858b734e7b82d7d1980c/research/collatz-nonperiodic-plus-rail-logarithmic-surplus-frequency.md). For a nonrepeating orbit on either rail, table height M_j=4x_j+s is bounded above by a seed-dependent constant times A_j=3^o_j/2^j. For every β>0,
+```
+#{j≤J : A_j≤j^β} = O_seed(J^(βγ)).
+```
+Indeed all such distinct x_j lie below a constant times J^β. Thus A_j>j^β on a density-one set for every β<1/γ≈1.03586, on **both** rails. For β=1 specifically, at most O_seed(J^γ) prefixes through J have A_j≤j. The proof does not claim pointwise polynomial growth or a nonrepeating orbit's existence.
