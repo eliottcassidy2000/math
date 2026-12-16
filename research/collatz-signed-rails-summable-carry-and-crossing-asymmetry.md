@@ -32,3 +32,9 @@ The exponent 1/H=1.0526808586… is shared across both signs.
 ## What the sign changes at a marked crossing
 
 For b<0, any p_i<1 already gives x_i<n, because A_i≤n. For b>0, the carry can delay the drop; the taper bound applies while the segment is nonrepeating and remains above the seed. So agreement of the finite parity banks does **not** make their first-drop certificates identical. The same asymmetry appears on a positive cycle with some odd steps: since A returns with the opposite coefficient factor, a plus cycle must have block multiplier below one, and a minus cycle must have block multiplier above one. No conclusion here excludes escape or additional cycles on either rail.
+
+### A coefficient-only criterion for boundedness on the plus rail
+
+For b>0, **every positive orbit is bounded if and only if every positive seed has some contracting coefficient prefix**. In the bounded direction the actual orbit eventually cycles, and that cycle's block coefficient is strictly below one by the positive affine term. Repeating it eventually makes the whole prefix coefficient less than one, even for a seed not on the cycle. In the other direction an escaping orbit would have a coefficient-survivor tail by the finite-minimum argument above. This contradicts the universal prefix assertion. Thus proving the universal assertion would settle boundedness even if a first coefficient contraction were sometimes too small to give a first drop. Excluding nontrivial bounded cycles would still be necessary.
+
+The sign is essential: the bounded minus orbit 5→7→10→5 has coefficient multiplier 9/8 each lap and all its prefix coefficients starting at 5 are at least one. That example prevents transfer of the boundedness-to-crossing implication to the minus rail, despite identical finite signed parity-bank compatibility.
