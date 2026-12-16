@@ -263,3 +263,97 @@ on all windows through gap 15 and selected windows for every larger
 gap. The seed update is checked against signed-site evolution for
 128 ticks. The graph test checks all windows at every stated gap.
 This is a finite integer computation, without a Lean formalization.
+
+## Repeated center observations and a logarithmic factor surplus
+
+The next results concern the same seed at **all** ages. Keep one
+extra bit when the center is white,
+\[
+ c_t=x_t(0),\qquad m_t=(1-c_t)x_t(1),\qquad W_t=(c_t,m_t).
+\]
+Let \(p_W(n)\) count distinct length-\(n\) words anywhere in this
+one infinite sequence. Then
+\[
+ \boxed{p_W(n)\ge n+24\lfloor\log_2 n\rfloor+38
+                             \qquad(n\ge65{,}536).}              \tag{7}
+\]
+This quantifies the bounded-deficit obstruction used in the
+[clock near-square argument](https://github.com/WolframInstitute/Rule30PrizeKit/blob/main/lean/Ruliology/CellularAutomata/Rule30ClockNearSquares.lean)
+and in [R30-20261130-ecf4e1](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261130-ecf4e1).
+
+First suppose length-\(L\) windows of \(W\) agree at \(a<b\), with
+\(p=b-a\). Then
+\[
+ L\le b,\qquad L+24\lfloor\log_2p\rfloor+86\le b
+                                  \quad(p\ge16384).             \tag{8}
+\]
+Indeed, \(x_t(-1)=c_{t+1}\oplus c_t\oplus m_t\). Inverting
+successive columns, shortening the known interval by one tick at
+each step, shows that the rows at \(a,b\) agree at every physical
+position \(0,-1,\ldots,-(L-1)\). Agreement at \(-b\) is impossible
+because only the later row has reached that far. This proves the
+first bound and also rules out eventual periodicity of \(W\).
+
+For the second bound choose \(c,P,j,H\) as in the derivation of
+(1), using \(p\) instead of the run start. Thus \(p\ge64P^2\),
+\(H\le28P^2\), and \(j\ge24\lfloor\log_2p\rfloor+86\).
+If \(L>b-j\), row \(b\) is entirely white on depths
+\([j,p-1]\), by comparison with sites strictly west of row \(a\)'s
+left edge. Let \(M\ge p\) be the first succeeding black depth.
+It exists since \(D_{2b}(b)=1\). Apply the white-interval
+predecessor argument to depths \([j,M-1]\) at age \(b\).
+Even if the physical position of the marker is negative, the same
+proof applies. The depth \(M>0\) of the marker stays fixed through
+every backward white enlargement, so enlargement cannot reach time
+zero. Thus at some \(s\) with \(2s\ge M-2\) the depths
+\([j-2,M-3]\) are all black.
+
+Here \(s\ge p/2-1\ge H+2P^2\) and \(M-3\ge j+2P\).
+The resets therefore give depth \(j+2P\) period \(P\) from at
+most \(s\). At \(s+P\) it must instead be white by the black
+interval at \(s\) and (2). This proves (8).
+
+For (7), set \(k=\lfloor\log_2n\rfloor\) and
+\(K=24(k-2)+86=24k+38\). Since \(W\) is not eventually periodic,
+\(p_W(l+1)\ge p_W(l)+1\). Otherwise every length-\(l\) word
+would have a unique successor and the finite set of words would
+force eventual periodicity. If \(p_W(n)<n+K\), then
+\(p_W(l)\le l+K-1\) for both \(l=n\) and \(l=m=n-K\).
+The first repeated word at length \(l\) has occurrences at starts
+\(a_l<b_l\) with
+\[
+                   l\le b_l\le l+K-1
+\]
+by (8) and pigeonholing. Its lag \(d_l=b_l-a_l\) is less than
+\(n/4\). Otherwise \(d_l\ge2^{k-2}\ge16384\), and (8) gives
+\(l+K\le b_l\).
+
+The intervals \([a_l,b_l+l)\) have respective periods \(d_l\).
+They overlap for at least \(n-3K\ge n/2\) ticks, since both
+contain \([n+K,2m)\). Thus the overlap is longer than
+\(d_m+d_n\). Period \(d_m\) extends over the union. To verify this
+on the second interval, translate any pair of sites at distance
+\(d_m\) together by a multiple of \(d_n\) into the overlap. Such
+a translate exists by its length, and the second period preserves
+both readings. A pair at distance \(d_m\) in the union is contained
+in one of the intervals because their overlap is longer than
+\(d_m\). Since \(b_m\le n-1\) and the union reaches at least
+\(b_n+n\), this gives a length-\(n\) repeat at \(b_m<n\), contrary
+to (8). This proves (7).
+
+**Consequence for an arbitrary proposed center period.** Suppose
+the center has period \(q\ge1\) from \(T\). Form the word \(V\)
+whose letter at \(i\) is the vector of the \(m_t\) bits in the
+\(i\)-th consecutive \(q\)-tick block from \(T\), deleting all
+black phases. A length-\(qn\) factor of \(W\) starting at or after
+\(T\) is determined by its starting phase and at most \(n+1\)
+consecutive letters of \(V\). Hence
+\[
+ p_V(n+1)\ge n+
+   \frac{24\lfloor\log_2(qn)\rfloor+38-T}{q}
+                       \qquad(qn\ge65{,}536).
+\]
+In particular an alternating center forces logarithmically growing
+complexity excess on the single visible phase. This is compatible
+with a sufficiently complicated eastern neighbor and does not prove
+that the center itself has unbounded factor complexity.
