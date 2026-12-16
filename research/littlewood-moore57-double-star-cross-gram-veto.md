@@ -75,3 +75,22 @@ if(fits.length!==16||String(fits[0])!=="14,8")throw Error(JSON.stringify(fits));
 for(const [k,l,a,t,u] of z.W)if(k%2===0&&l%2===0)
  if(!((k-l===8&&u===-1)||(k-l===6&&u===1)))throw Error("Rayleigh");
 ```
+
+## Spanning case: the carries follow from the odd sum of the shores
+
+The spanning tree has k+l=55 and a disconnected far graph (both centers are isolated there). Nevertheless the two carry digits vanish using only equations within this double star. For either digit, put z_e=e_ij mod 2 at the first stage, and z_e=e_ij/2 mod 2 at the second stage after establishing the first. For each vertex i let d_i be the sum of its incident digits. For any pair with no common mixed neighbor the [two-carry route identity](https://github.com/eliottcassidy2000/math/blob/4e9fe245e817e5e810066aab472bf02dec2ceedb/research/moore57-balanced-matchings-two-carry-parity-gate.md) says z_ij+d_i+d_j=0, with z=0 on nonedges.
+
+- Applying it to all opposite leaf pairs forces one common leaf-edge digit z.
+- Applying it to a leaf and its own center forces that center's incident sum zero, since the leaf digit occurs twice.
+- Applying it to the center pair now forces the center-edge digit zero.
+- Hence kz=lz=0 in F₂, and k+l=55 is odd. Thus z=0.
+
+This proof applies successively to both digits without any far-graph connectivity or unrelated carry assumption. So all exchange counts are divisible by four, and α,β have odd numerators over seven. The same cross-shore replay now applies with k+l=55 and only odd a. It leaves only (28,27), with α=β, h_L=h_R=γ, S=0, and a∈{1,3,5}. Its Gram blocks have positive determinant, so the sibling-contrast argument forces both shore sizes even. Their odd sum contradicts this.
+
+For the spanning-only replay, change `k+l<=54` to `k+l<=55` in the preceding code and replace its assertions by:
+```js
+const span=scan().W.filter(([k,l,a])=>k+l===55&&a%2===1);
+if(JSON.stringify(span)!=="[[28,27,1,1,-1,48,48,0],[28,27,3,3,-1,40,40,0],[28,27,5,5,-1,24,24,0]]")
+ throw Error(JSON.stringify(span));
+```
+Together the two cases rule out **all double-star components**, spanning or not, in this balanced-marking model. They do not rule out the Moore graph.
