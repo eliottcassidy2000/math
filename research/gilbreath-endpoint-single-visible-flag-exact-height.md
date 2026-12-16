@@ -22,3 +22,15 @@ A positive half-gap template is obtained by adding M to every seed entry. This d
 All offsets are even. At each odd prime dividing M they occupy at most two residue classes: all gaps except the initial one are divisible by that prime. At any larger prime not dividing M there are fewer offsets than residue classes. So the translated prime pattern is admissible. To require consecutiveness within its span, choose a separate auxiliary prime larger than the span for every unmarked offset. Use CRT to place the start in a progression making each such offset composite (ignore finitely many small starts). The marked forms are nonzero modulo these auxiliary primes, and remain admissible at every other prime. The [Dickson prime-tuples conjecture for admissible linear forms](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/B49458BB98CB2D9C93ACF3BB09D7F2393E578A/S0010431X16007296a.pdf/dense_clusters_of_primes_in_subsets.pdf) consequently predicts infinitely many consecutive-prime realizations at each fixed h,m. This is **conditional**. It does not produce actual prime windows or a uniform estimate as h and m vary. The synthetic height M result does not need that wheel enlargement.
 
 The [bounded-height dyadic stretch example](https://github.com/eliottcassidy2000/abstract-structures/blob/309877f5279e5750b03822ffd95cbef9e3e5a332/abstract-concepts/moore57-grid-physical-fault-tariff-typed-cycles-and-gilbreath-stretch.md) coexists with many early flags and distinguishes an aggregate. The construction here isolates *one nominated visible flag*, but only at the endpoint. The next question is whether every interior address can be isolated at comparable height.
+
+## Actual-prime finite check
+
+Sieved all primes from 3 through 12,000,000. For each indicated (M,h), tested every complete window of 2h+1 consecutive half-gaps for the stated flag residues. Three examples achieving an actual final unit flag are:
+
+| M | h | matching windows | minimum height | first prime of a minimum witness | last prime |
+|---|---|---|---|---|---|
+| 2 | 8 | 1 | 17 | 2,556,689 | 2,556,997 |
+| 4 | 4 | 3 | 13 | 4,339,169 | 4,339,289 |
+| 8 | 3 | 7 | 9 | 2,514,257 | 2,514,331 |
+
+For M=2,h=8 the half-gaps are [12,13,11,15,1,5,9,9,9,7,3,15,3,15,17,7,3], tiny compared with the literal bound of 5,005. No window matched at (2,9), (4,5), or (8,4) in this finite prefix. These are not realizations of the synthetic two-pulse template, nor a bound on occurrence at deeper rows. To replicate the filter on any window: for each row t<h, test every drop d>0, reject d mod M nonzero except at t=h−1 and address zero, where the drop must be positive and congruent to 1; replace the row by adjacent absolute differences. The table tests residue 1; the three displayed witnesses also have integer drop exactly 1.
