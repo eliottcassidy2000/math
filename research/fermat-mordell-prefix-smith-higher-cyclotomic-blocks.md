@@ -73,3 +73,43 @@ for(const [js,expect] of [[[2,14,32],"0,0,3"],[[2,18,20],"0,1,2"]]){
 ```
 
 This supplies local integral information for a marked signed comparison. It controls neither coefficient choices across every branch nor the final Mordell height estimate, and it is not a global absolute-shtuka model. Modulo p the underlying substitution is just Frobenius u→u^(p^k); the integral residue blocks retain how much each invisible direction costs.
+
+## Ramified raw jets before the first Frobenius break
+
+One nonunit case can be priced exactly rather than normalized away. Suppose q≠1 is a root of unity with q^L=1, δ=v_π(q−1)>0, and e=v_π(p). Put α=e v_p(L). Assume the other factors and the initial coordinate change are integral units. For depths **1≤m<p**, the actual jet matrix with its geometric denominator retained has Smith exponents
+```
+α−mδ, 2α, 3α, …, mα .
+```
+These are valuations in the ramified uniformizer. In particular, for q=ζ₃ and L=3 at depth two, the exponents are (0,4), not the normalized (2,4).
+
+Indeed, put w=F_L(u)/L truncated through degree m. Through this depth all binomial coefficients of F_L are divisible by L, and w is a unit integral change of parameter. Write u=u(w) for its inverse, and w₀=w(q⁻¹−1). Then v_π(w₀)=δ and q(1+u(w))−1 is (w−w₀) times a power-series unit: divide u(w)−u(w₀) by w−w₀, whose constant coefficient reduces to 1 modulo π. The raw difference columns, after the Pascal column change and removing only integral units, are (Lw)^j/(w−w₀). Thus the inverse of the raw matrix on the truncated positive powers is the diagonal matrix with entries L^(−j) times multiplication by w−w₀. It is lower bidiagonal, with diagonal valuations δ−jα and subdiagonal in row j of valuation −jα.
+
+For an inverse minor of order r<m, the sum of the r smallest row minima is −α[m+(m−1)+…+(m−r+1)], and the subdiagonal minor on those rows attains it. No other minor can have smaller valuation, by expanding it as products of one entry per row. The full determinant has valuation mδ−αm(m+1)/2. Differences of consecutive minor valuations, negated and reversed, give the asserted raw exponents. In particular all of the denominator's mδ improvement is concentrated in one Smith direction through this depth, not spread over the m directions. This argument does not describe depths at or beyond p in the ramified raw chart.
+
+The following direct check uses the Eisenstein basis in Z[ζ_(p^d)−1], with its exact coefficient valuation, and enumerates minors after clearing π^m; it is independent of the bidiagonal calculation.
+```js
+const bin=function bin(n,k){n=BigInt(n);let b=1n;for(let i=1;i<=k;i++)b=b*(n-BigInt(i-1))/BigInt(i);return b;};
+const run=function run(p,d,k,m,bin){
+const n=p**(d-1), e=(p-1)*n, L=BigInt(p)**BigInt(k);
+const f=Array.from({length:e+1},(_,i)=>Array.from({length:p},(_,j)=>bin(j*n,i)).reduce((a,b)=>a+b,0n));
+const zero=()=>Array(e).fill(0n), one=zero();one[0]=1n;
+const add=(a,b)=>a.map((x,i)=>x+b[i]), scalar=(a,z)=>a.map(x=>x*z);
+function mult(x,y){const a=Array(2*e-1).fill(0n);for(let i=0;i<e;i++)for(let j=0;j<e;j++)a[i+j]+=x[i]*y[j];for(let i=2*e-2;i>=e;i--)if(a[i])for(let j=0;j<e;j++)a[i-e+j]-=a[i]*f[j];return a.slice(0,e);}
+const pow=(a,n)=>Array.from({length:n}).reduce(x=>mult(x,a),one);
+let pi=zero();if(e===1)pi[0]=-f[0];else pi[1]=1n;
+const q=add(one,pi), nk=scalar(q,-1n);
+const T=Array.from({length:m},(_,i)=>Array.from({length:m},(_,j)=>{
+ const s=i+1;let a=zero();for(let r=1;r<=s;r++)a=add(a,scalar(mult(pow(pi,m-1-s+r),pow(nk,s-r)),bin(L*BigInt(j+1),r)));return a;}));
+function det(A){if(!A.length)return one;let s=zero();for(let j=0;j<A.length;j++)s=add(s,scalar(mult(A[0][j],det(A.slice(1).map(r=>r.filter((x,i)=>i!==j)))),j%2?-1n:1n));return s;}
+function val(x){let m=Infinity;for(let j=0;j<e;j++)if(x[j]){let y=x[j],v=0;while(y%BigInt(p)===0n){v++;y/=BigInt(p);}m=Math.min(m,v*e+j);}return m;}
+const part=[0];for(let r=1;r<=m;r++){const comb=[];function rec(i,a){if(a.length===r){comb.push(a);return;}for(let j=i;j<m;j++)rec(j+1,[...a,j]);}rec(0,[]);let low=Infinity;for(const I of comb)for(const J of comb)low=Math.min(low,val(det(I.map(i=>J.map(j=>T[i][j])))));part.push(low-m*r);}
+return part.slice(1).map((x,i)=>x-part[i]);
+};
+let n=0;
+for(const p of [2,3,5])for(const d of [1,2,3])for(const k of [d,d+1,d+2])for(let m=1;m<p;m++){
+ const e=(p-1)*p**(d-1),a=run(p,d,k,m,bin);
+ const v=Array.from({length:m},(_,i)=>(i+1)*e*k-(i===0?m:0));
+ if(a.join()!==v.join())throw Error([p,d,k,m,a,v]);n++;
+}
+if(n!==63)throw Error(n);
+```
