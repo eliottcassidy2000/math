@@ -18,3 +18,17 @@ By the [named agreement-set floor](https://github.com/eliottcassidy2000/math/blo
 Because S is PSD, Cauchy–Schwarz on its nonzero eigenvalues gives rank(S)≥(tr S)²/tr(S²). Restoring the shared constant line yields the claimed rank bound. Since a nonconstant bank must have k≥10, the denominator is positive. For k=10,11,12,13,14,15 the exact rounded lower bounds are respectively 50,39,35,32,31,31, all larger than 2k−1. Two palettes share the constant line and so span at most 2k−1.
 
 The bank support must be permanent in this argument, and orthogonal projectors limit this to characteristic zero. The exact fixed-point census is pulled back from the permutation action, not treated as an arbitrary double stochastic matrix. This is a rank test for a specified packet, not an exclusion of the surviving general rank-73 completion.
+
+## Localize the two-repeat count: two changing banks force rank at least 257
+
+The later [two-star repeat cap](https://github.com/eliottcassidy2000/math/blob/5bbfedb030b1dab62814da15a031157afa96b13e/research/moore57-double-gewirtz-stabilizer-orbits-rank-157.md) says that a nonpersistent strip occurs in at most two row stars. The [448 overlap cap](https://github.com/eliottcassidy2000/math/blob/f5733b82e8dc58e47e158663cfa64fa5639d8ed0/research/moore57-double-gewirtz-real-reshuffle-rank-at-least-150.md) was also independently obtained for the global Gram calculation. Applying both separately to a permanent bank gives an additive obstruction distinct from their global rank bound.
+
+Remove the persistent strips from a nonconstant permanent bank, so its remaining size k still has k≥10 and all its strips are nonpersistent. Now use all 56 row palettes, with repeated palettes kept as repeated projectors. Across **ordered distinct rows** the sum of the common-strip counts is at most 56k: a strip occurring once contributes zero, and a strip occurring twice contributes two (one per ordered row pair), at most its incidence count. Thus with the same centered projectors,
+`tr(S)=56(k−1),   tr(S²)≤56(k−1)+56·55(k/7−1)+(6/7)·56k=544k−3136.`
+It follows that this bank alone has rational rank at least
+`R(k)=1+ceil(3136(k−1)²/(544k−3136)).`
+This sharpening also permits the test without knowing the number of distinct palettes.
+
+If there are two disjoint nonconstant permanent banks, removing their persistent supports as above gives sizes a,b≥10 with a+b≤55. The span from the two bank supports is a direct sum. On the complement support, any one row supplies 55−a−b further disjoint indicators. Hence the full rational rank is at least
+`55−a−b + R(a)+R(b) ≥ 257.`
+The last inequality is an exact finite arithmetic test: for 10≤a≤b and a+b≤55, evaluate the displayed ceiling by (numerator+denominator−1) integer-divided by the positive denominator. The minimum occurs at (11,11), (11,12) and (12,12). This does **not** raise the single-bank global floor and does not claim a low-rank edge actually decomposes into banks; it rules out *two* permanent changing banks below rank 257.
