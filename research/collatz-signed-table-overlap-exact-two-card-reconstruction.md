@@ -54,3 +54,11 @@ for (const e of [-1,1]) for (let n=2;n<=20000;n++){
 }
 console.log("Exactly verified cells, areas, reconstruction, and odd prefixes.");
 ```
+
+## The two residue charts have a divisor-shell seam
+
+Let the *integer* core of modulus \(m\) consist of coordinates whose ordinary product already lies in its centered residue interval. The cores of \(4n-1\) and \(4n+1\) are nested. The latter adds four new axis cells plus the four signed copies of every positive factorization \(ij=2n\). Thus the exact shell length is
+\[
+F(2n)-F(2n-1)=4(1+\tau(2n)).
+\]
+The transposition of the positive factor pairs is free except at the square root. The shell length is consequently \(0\bmod 8\) exactly at \(n=2k^2\); otherwise it is \(4\bmod 8\). This connects the opposite-residue charts to the diagonal involution in the divisor Ferrers picture and supplies a square detector without preserving every cell. This square detector is not an orbit invariant or a descent statistic.
