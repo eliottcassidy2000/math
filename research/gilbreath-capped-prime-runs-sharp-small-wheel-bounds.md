@@ -9,7 +9,7 @@ The exact maxima over primes >11 for G=2,4,6 are respectively **2,6,19**. The fi
 - G=4: 97,101,103,107,109,113;
 - G=6: 13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89.
 
-For all heights the exact maxima are instead **3,9,24**. Any run containing a prime ≤11 either stops before 13 or has its suffix in the component containing 13. For gap cap 2 the initial prime gap >2 after 3,5,7 is 7→11, giving largest early count 3; all later runs cap at two (the wheel mod 6 applies above 3). For gap cap 4 the prefix 2 through 23 is consecutive with maximum gap 4, then 23→29 cuts it; it has nine primes, including 2. For gap cap 6 the same prefix extends through 89, and 89→97 cuts it. Including 2, its count is 24. The split at 11 is only needed for G=6; none of these statements extrapolates from a search up to some large X.
+For all heights the exact maxima are instead **4,9,24**. Any run containing a prime ≤11 either stops before 13 or has its suffix in the component containing 13. For gap cap 2 the initial prime gap >2 after 2,3,5,7 is 7→11, giving largest early count 4; all later runs cap at two (the wheel mod 6 applies above 3). For gap cap 4 the prefix 2 through 23 is consecutive with maximum gap 4, then 23→29 cuts it; it has nine primes, including 2. For gap cap 6 the same prefix extends through 89, and 89→97 cuts it. Including 2, its count is 24. The split at 11 is only needed for G=6; none of these statements extrapolates from a search up to some large X.
 
 Reproducible wheel certificate (scan only the fixed periods):
 ~~~js
