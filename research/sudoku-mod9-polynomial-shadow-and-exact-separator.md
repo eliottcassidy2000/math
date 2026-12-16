@@ -1,0 +1,33 @@
+# The Sudoku offset separator, a 64-fold mod-9 shadow, and two transfers
+
+The [solver guide](https://github.com/archie-mckenzie/subexponential-sudoku/blob/main/docs/offset-algorithm.md) gives an exact compressed gluing operation. The [main theorem](https://github.com/archie-mckenzie/subexponential-sudoku/blob/main/verification/Sudoku/Offset/OffsetSolver.lean) is for one deterministic bit machine, deciding and recovering one solution for boards with N=b^4 cells, with log runtime O(N sqrt(log log N/log N) log log log N). This note reads the source and guide, not an independent kernel rebuild. The algorithm is asymptotic: the proved implementation switches away from exhaustive search only at b≥2^(2^138).
+
+## What the two markers do
+
+Each band obeys row and box constraints already. Joining bands asks that all column-symbol requests form a permutation. The squared determinant acknowledges both mismatched payloads and duplicate targets. The first marker punishes reductions from allowed bitwise output words y to y'≤y: the prescribed total weight is attained only with no lost bits. Once g (word and monomial index) is fixed, the integer identity
+    g²+2go+(j'+K−o)² = 2g(j'+K)+(g+o−j'−K)²
+makes the sum of mixed first terms constant over determinant permutations. The second marker then rules out every wrong offset by a nonnegative integer square; the remaining tag is uniquely determined. Squaring prevents signs from cancelling. The complexity gain does not follow just from a determinant encoding: sparsification limits requests, then the multiscale interpolation controls correction degree across site splits. Recovery deletes one allowed placement at a time whenever feasibility is unchanged.
+
+## All polynomial mod-9 reports still admit exactly 64 columns
+
+Use symbols 0 through 8. Describe a column multiset by c_(r,t), the multiplicity of r+3t, r,t in {0,1,2}. Put N_r=Σ_t c_(r,t), M_r=Σ_t t c_(r,t). The vector of Σ f(symbol) mod 9 over **all integer polynomials f** agrees with that of a valid column if and only if
+    N_r=3, M_r=0 mod 3 (all r).
+In fact f(r+3t)≡f(r)+3t f'(r) mod 9. Conversely E_r(x)=1−(x−r)^6 is an exact indicator of residue class r modulo 3, with values 0 or 1 modulo 9, by the order of the unit group modulo 9. E_r(x)(x−r) gives 3M_r mod 9. Since the column has size 9, N_r≡3 mod 9 means literal equality. For total multiplicity three and vanishing moment mod 3, the three possibilities are either all different or all identical (three choices of repeated symbol). The three residue classes therefore have 4³=64 possibilities; 63 are not permutations. The count is of unordered column multisets, not boards.
+
+This is not just an artificial column. Form a complete Sudoku using
+    B[r,c]=P[(3r+floor(r/3)+c) mod 9], P=(0,3,6,1,4,7,2,5,8).
+Before relabeling by P the cyclic construction has row, column and box permutations. Each column’s triple inside a band has indices a,a+3,a+6 modulo 9, hence after P it is {0,1,2}, {3,4,5}, or {6,7,8}. Each original band contributes a common t in all three residue classes in a given column.
+
+To get a board-wide, genuinely invisible corruption, use the following valid row-and-box modification instead: in each of the three bands *independently* relabel symbols y by y+3s_b mod 9, with s_b=(1,0,2). Every column has N_r=3 and the shifts add Σ_b s_b=0 mod 3, so every polynomial report agrees. At column 0 the three band triples were {0,1,2}, {3,4,5}, {6,7,8}; after relabeling they are all {3,4,5}. Thus the ambiguity survives the actual Sudoku band constraints. The small exact repair is to retain whether each three-request fiber occupies three distinct t values. For a column already passing the polynomial test, these three Boolean marks completely decide Sudoku legality. A single combined integer energy also works: Σ_(r,t)(c_(r,t)−1)²=0. Unlike its residue, the integer sum cannot accept cancellation.
+
+## Tournament arrangements rather than just satisfiability
+
+Fix a labeled tournament, and divide the n positions of a Hamiltonian ordering into prescribed consecutive lengths. Each band catalog contains oriented paths of exactly its length, initially allowed to repeat vertices used outside that band. Record its two endpoint vertices and its vertex-incidence vector. The exact gluing tests are (i) orient each successive endpoint seam correctly and (ii) make every total vertex-incidence count equal one. This is a bijection with Hamiltonian paths, not just existence. Sum a squared incidence determinant over band tuples passing the seam test: each request row is the coordinate vector of the named vertex. It contributes exactly one if the whole tuple uses each vertex once and zero otherwise. This also works with a prescribed route, a mandatory arc, or separately flipped arcs by restricting the band catalogs and seam tests. A count-only packet forgets the seam; an endpoint-only packet forgets the collision constraint. This is a transfer of the exact gluing interface, not a new subexponential Chan–Pak algorithm.
+
+## Collatz: the mod-9 vortex forgets earlier affine translations
+
+For the signed shortcut T_s(x)=x/2 on even integers and (3x+s)/2 on odd integers, a parity tape of length m with k odds at zero-based positions i_1<⋯<i_k gives
+    2^m T_s^m(x)=3^k x+s C,   C=Σ_(j=1)^k 3^(k−j)2^(i_j).
+This is an exact affine gluing law. The integer tape imposes one residue class on the starting value modulo 2^m. Modulo 3^a, only the last a odd positions can affect C. Thus mod 9 records at most the last two odd positions' contributions. Already at length four, for time-order tapes 1100 and 0101, C is 5 and 14 respectively: both agree mod 9 with the same odds count, but not mod 27. For s=+1 and a shared endpoint 2+9h, the exact two roots are 3+16h and 2+16h. Direct affine replay validates every step for h≥0. Different affine payloads therefore have actual, legal preimages with a one-unit root difference; neither the common endpoint nor the same mod-9 phase allows one to identify the preimages. This extends the separation of marks in the [7–21–63 square-sum ladder](https://github.com/eliottcassidy2000/math/blob/b07f5ab23369796ae7a2296de2d665d165e277db/research/seven-twenty-one-sixty-three-ladder-square-sum-quadratic-fence.md).
+
+The reusable offset repair for a finite forward or reverse tape bank is to force equality with an integer residual, e.g. extract degree zero from powers of Z weighted by (3^k x+sC−2^m z)². For joins of several arms use a sum of squared residuals and keep named incoming-edge marks for freshness. As in Sudoku, a finite counting circuit is not a termination theorem: an all-seed Collatz descent would additionally need a uniform coverage or height argument.
