@@ -26,3 +26,16 @@ if(!gt(beta,F(11n,10n**9n)) || !gt(F(13n,10n**9n),beta)
 ```
 
 For a stronger synchronized bank needing a genuinely different positive normalized wrap on the same rail, either choose a different auxiliary conic admitting two positive roots for that rail, make the extra row a proportional copy with separately checked divisibility and quotient word, or change the norm construction. None of these routes is ruled out, and the theorem does not concern global Collatz or all parametrizations of balanced factors.
+
+## Stronger obstruction: changing the conic cannot help for nearby wraps
+
+Put κ=ℓ/U. If a common normalized affine-square conic represents **two distinct** shapes on the same rail, their positive coordinates u₁,u₂ are the roots of the displayed equation, so Vieta forces
+```
+β = 2κ − (u₁+u₂)/2,
+α = κ² − κ(u₁+u₂)/2 + (u₁−u₂)²/16.
+```
+In particular if both coordinates belong to [3κ,5κ], the last formula gives α≤−7κ²/4<0. The conic has no real points for arbitrarily large positive x, let alone a Pell lift. This bound uses **no** special slope or conic from the published synchronized witness.
+
+On either original rail, even the generous rational range |δ/y|≤1000 lies inside the stated coordinate interval. The exact two endpoint checks are
+`3ℓ(N(v₀)+1000) < U² < 5ℓ(N(v₀)−1000)`
+with the parameters above. Thus within that range, any additional nonproportional same-rail wrap requires a method beyond a single shared conic with normalized affine-square factors. The obstruction is not about proportional rows, separate conics, a non-affine square term, or other norm models.
