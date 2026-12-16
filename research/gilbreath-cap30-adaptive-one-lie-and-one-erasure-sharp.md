@@ -38,7 +38,7 @@ for(let x=0;x<2048;x++){
 }
 // Node [physical depth, relative zero, relative one, optional erasure].
 // Integer leaves are markers; recover the candidate from the verifier state.
-const single=[[62,100,46,77,86,82,119,108,122,110,106],[94,[124,[114,0,[118,0,0]],[116,[104,0,0],[20,0,0]]],[20,[78,[87,0,0],[114,0,0]],[13,[69,0,0],[32,0,0]]]]];
+const single=[[77,92,61,122,112,91,108,118,58,78,54],[110,[20,[104,1,[120,1,128]],[80,[22,1,4],[32,32,512]]],[114,[106,[94,1,1024],[20,16,64]],[62,[69,256,2],[13,2048,8]]]]];
 const mixed=[[56,93,14,104,28,52,84,124,126,106,94],[102,[110,[114,1,[118,1,512,[122,1,512,0]],[118,1,[122,1,512,0],0]],[78,[114,1,1024,[118,1,1024,0]],[32,2048,2,[34,2048,2,0]],[114,[32,1,2,0],[122,1024,2048,0],0]],[114,[32,1,[34,1,2,0],0],[122,[118,1,1024,0],[78,512,2048,0],0],0]],[78,[77,[13,1,8,[29,1,8,0]],[80,4,128,[82,4,128,0]],[86,[69,1,128,0],[13,4,8,0],0]],[116,[108,256,16,[120,16,256,0]],[20,64,32,[22,64,32,0]],[120,[20,16,32,0],[54,256,64,0],0]],[92,[77,[13,1,8,0],[80,4,128,0],0],[116,[108,256,16,0],[20,64,32,0],0],0]],[77,[114,[13,1,[29,1,8,0],0],[110,[118,1,512,0],[78,1024,2048,0],0],0],[88,[80,[69,1,4,0],[20,128,32,0],0],[122,[32,64,2,0],[108,256,16,0],0],0],0]],[[32,[77,[114,[13,1,[29,1,4,0],0],[110,[118,1,256,0],[78,512,1024,0],0],0],[88,[80,[69,1,2,0],[20,64,16,0],0],[122,[34,32,2048,0],[108,128,8,0],0],0],0]],[69,[110,[118,[13,1,[29,1,4,0],0],[86,[114,1,256,0],[70,64,2048,0],0],0],[88,[78,[114,1,512,0],[20,1024,16,0],0],[122,[32,32,2,0],[108,128,8,0],0],0],0]],[13,[77,[114,[29,1,[30,1,2048,0],0],[110,[118,1,256,0],[78,512,1024,0],0],0],[88,[80,[69,1,4,0],[20,64,16,0],0],[122,[32,32,2,0],[108,128,8,0],0],0],0]],[77,[108,[114,[13,1,[29,1,8,0],0],[110,[118,1,256,0],[78,512,1024,0],0],0],[88,[122,[120,1,128,0],[32,32,2,0],0],[80,[69,4,2048,0],[20,64,16,0],0],0],0]],[20,[77,[114,[13,1,[29,1,8,0],0],[110,[118,1,256,0],[78,512,1024,0],0],0],[88,[80,[69,1,4,0],[22,64,2048,0],0],[122,[32,32,2,0],[108,128,16,0],0],0],0]],[54,[77,[114,[13,1,[29,1,8,0],0],[110,[118,1,256,0],[78,512,1024,0],0],0],[88,[80,[69,1,4,0],[20,64,32,0],0],[122,[32,2048,2,0],[108,128,16,0],0],0],0]],[69,[80,[110,[114,1,[118,1,256,0],0],[78,[114,1,512,0],[20,1024,32,0],0],0],[78,[77,[82,1,4,0],[13,2048,8,0],0],[122,[32,64,2,0],[108,128,16,0],0],0],0]],[77,[118,[120,[54,1,[60,1,64,0],0],[88,[108,1,16,0],[20,4,32,0],0],0],[110,[46,[114,1,256,0],[13,2,8,0],0],[86,[78,512,1024,0],[69,128,2048,0],0],0],0]],[114,[86,[122,[78,1,[110,1,1024,0],0],[118,[110,1,512,0],[69,2048,128,0],0],0],[88,[30,[69,1,4,0],[13,32,8,0],0],[118,[32,64,2,0],[108,256,16,0],0],0],0]],[110,[77,[118,[78,1,[122,1,1024,0],0],[114,[13,1,8,0],[122,2048,512,0],0],0],[88,[80,[69,1,4,0],[20,128,32,0],0],[122,[32,64,2,0],[108,256,16,0],0],0],0]],[78,[77,[114,[13,1,[29,1,8,0],0],[110,[118,1,512,0],[122,1024,2048,0],0],0],[88,[80,[69,1,4,0],[20,128,32,0],0],[122,[108,256,16,0],[32,64,2,0],0],0],0]]]];
 function verify(B,T,ban,e,d){
  let W=[0];for(const t of B)W=W.concat(W.map(x=>x^M[t]));
@@ -66,8 +66,23 @@ const C=mixed[2].map(([t,T],i)=>{
  const erased=mixed[0][i]; if(mixed[0].includes(t))throw Error("reread");
  return verify(mixed[0].filter((_,j)=>i!==j).concat(t),T,[erased],0,4);
 });
-if(A.join()!=="15,4"||B.join()!=="74,5"||C.some(v=>v.join()!=="15,4"))
+if(A[1]!==4||B.join()!=="74,5"||C.some(v=>v.join()!=="15,4"))
  throw Error("certificate");
 ```
 
 These certificates recover only the seam of this synthetic wheel family, not the hidden gap tape or the prime-2 wall.
+
+## Sharp last available depth
+
+The single-lie strategy above uses no tap later than depth **122**. The mixed strategy uses no tap later than **126**. These are the earliest possible last available depths, even with an unlimited number of earlier taps. The entire physical prefix through 121 has a difference of weight 2, and through 125 it has a difference of weight 3. Erase one disputed depth in the latter case, and distribute the two remaining disputed answers as one lie per hypothesis. In both cases an adaptive strategy sees the same transcript for two distinct seams; changing the query order cannot help.
+
+For direct replay, using the code above:
+```js
+function prefixDistance(t){
+ return Math.min(...Array.from({length:2047},(_,i)=>
+  M.slice(0,t+1).reduce((a,m)=>a+(pc((i+1)&m)&1),0)));
+}
+if([121,122,125,126].map(prefixDistance).join()!=="2,3,3,4")
+ throw Error("prefix distance");
+```
+A [parallel proof](https://github.com/eliottcassidy2000/math/blob/0681b0096de3308c1ae7de8351d6bec46773bb29/research/gilbreath-cap30-adaptive-seam-complete-mixed-fault-budgets.md) independently obtains the 15/16 global tap counts. The earliest-last-depth result additionally optimizes when a successful physical reading bank can stop waiting for future depths. The index cap concerns which depths may be queried, not whether the adaptive strategy must query them in increasing order.
