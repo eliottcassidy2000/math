@@ -43,3 +43,13 @@ For f failures set q=f/n. Uniformly for q in a compact subinterval of (0,1), wit
     E[M_n | F_n=f] = n μ(q) + β(q) − q(1−q) μ''(q)/2 + o(1).
 
 One need not handle the asymmetry of the Fourier kernel by hand. Set z=qw/(1−q+qw) and project with the coefficient of w^f of (1−q+qw)^n. After normalization the projected value of z is f/n=q, and of z² it is f(f−1)/(n(n−1)). This follows by canceling one or two factors of the binomial generating function. Thus the linear term of μ(z) vanishes exactly, and the quadratic term contributes −q(1−q)μ''(q)/2+o(1). The cubic Taylor remainder near the saddle is O(n^(-3/2)) after normalizing by the binomial point probability, since |z−q|=O(|θ|) and the absolute coefficient kernel is Gaussian on scale n^(-1/2). For the tails, the same two self loops give a uniform spectral gap on compact q-intervals. This explains why the sign and size of the mean correction come from the curvature of the leading rate, not from the independent-word variance.
+
+### Closed offset and uniform error
+
+Write p=1−q, D=1+q−q²+q³, k=μ(q)−q, and π=(q²,p,q³,pq,pq)/D. The independent-word offset is explicitly
+
+    β(q) = π_c + 2π_d − π·h,
+    h_a=0, h_b=(1+q)k/p−q, h_c=p−k,
+    h_d=h_b+k/q, h_e=h_b−k/p.
+
+Substitution in h−Ph=mean outgoing cost−μ verifies the formula; the initial state a contributes no bias because h_a=0. The fixed-count correction above thus gives an explicit rational function at every fixed density, not only at q=1/2. Also the error there improves to O(1/n), uniformly on compact density intervals. The projected third centered power of z is O(n^(-2)) by the same falling-factorial formula for z³. Keep the cubic term of μ and bound its fourth-order remainder in absolute value by O(n^(-2)) using the Gaussian kernel. Multiply each by n. For β the linear projection vanishes, and the absolute quadratic bound gives O(1/n).
