@@ -36,3 +36,9 @@ for(let a=0;a<=5;a++)for(let b=0;a+b<=5;b++)
   }
 console.log(test);
 ```
+
+## A universal binary-and-odd-prime bank, with erasures not yet named
+
+If the four erased blocks are already named, a *single raw* pooled entry at two distinguishing anchors has coefficient +1 or −1 on the corner parameter, so works over every characteristic. That is the adaptive-in-the-labels patch. A single fixed base-field scalar cannot do this for all possible erased addresses: fix a negative pair, then the fixed weight array gives each of 90 positive blocks one tag in the base field; those tags would all have to be distinct.
+
+For a small common bank chosen before the erased addresses, run the same 800-forbidden-values greedy argument over F_(2^10) and F_(7^4). For each field, both banks' block tags are injective and the tensor read changes by the product of two nonzero tag differences times the switch parameter. Expand the product weights into base-field coordinates. This gives ten binary scalar rows and four modulo-seven scalar rows (pad the latter with six zero rows). Pair their corresponding coefficient arrays by CRT: **ten scalar reads modulo 14** serve both versions with the same fixed bank. The construction works for any odd prime p in place of seven by using degree ceiling(log_p 801), at most seven. A counting lower bound is seven shared scalar rows: for a fixed opposite pair they must assign 90 distinct binary tag vectors. Thus the guaranteed universal budget is between seven and ten; we have not identified its precise value. This is a perfect-reader guarantee with no physical grid flips, not the noisy raw-grid-patch problem.
