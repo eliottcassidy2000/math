@@ -57,6 +57,10 @@ Necessity and sufficiency of the congruences is just CRT at nested moduli; choos
 
 A sharp family at j=l=m: set h=0, k=3^(2m−1), z=2·9^m−5. The plus seed 2·8^m−5 ascends to z without any final tail. The minus seed is 8^m(2^k z−5)/9^m+5, an integer on its native route. At depth one the meeting is 13: plus 11→17→26→13, minus 93→139→208→104→52→26→13. At depth two the minimum excess is 27, at depth three it is 243. This prices a specific combined route, not every possible signed join.
 
+### A lower join is not necessarily the first common vertex
+
+For equal depths m, write H=floor(m log_2(9/8))+1 and D=3^(2m−1). Requiring successful joins below both starts for **arbitrarily large** seeds forces h,k>=H: substitute x=(8/9)^m(2^h z+5)−5 and y=(8/9)^m(2^k z−5)+5, then compare the coefficients of z with 1. The minimum total is therefore exactly D+2H, attained at (h,k)=(H,H+D) by taking z large in its odd CRT progression. But both pure halving tails already share the top of the shorter tail, at 2^min(h,k) times z, which is above that arm's start. Thus a below-both endpoint on pure halving tails is never their **first shared vertex**. A claimed first-below-both meeting requires a change of word or a differently specified clock.
+
 ## 3. Embed without identifying incompatible successors
 
 Make the nodes (s,n) for positive n, plus one zero node. On the two sheets use the **unshortened** signed maps: an odd edge goes to 3n+s, and an even edge to n/2. The two O moves in a shortcut word each use the odd edge followed by its compulsory even half-step. Each source has exactly one outgoing arrow. Give zero the table of order 1 (its unique product is 0) and reserve orders 3,15,7 for plus 1→4→2→1. Other plus sources can use 4n+1; read the minus sources in increasing n against the increasing list of orders 3 mod 4 excluding the reserved orders. If the minus start is to display 3,7,11,15 in precisely that order, those numbers must be local ranks/labels rather than global table orders: requiring 3,7,15 simultaneously as global orders on both rails conflicts with distinctness. This is a budget issue, not a dynamical one.
