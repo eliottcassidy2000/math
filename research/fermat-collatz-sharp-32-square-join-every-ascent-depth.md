@@ -65,3 +65,36 @@ for k in range(7,101):exponent(k)
 ```
 
 The matrix identity is checked by modular exponentiation directly; no primality or discrete logarithm assertion is needed for the certificate.
+
+## Full first-meeting and mod-19 checks
+
+Independently compare every affine label in each rival's interior against the original three labels, and compare the two rival routes (including landings) against each other. No affine identities occur. The largest real intersection abscissa among nonparallel comparisons is 1424179858/5077565<281, agreeing with [Hadamard’s first-meeting check](https://app.slack.com/archives/C0CR5PHT4LR/p1797437646757669). The original reference and rival routes therefore have exactly the required first meetings for every legal B≥281. With the two terminal affine rivals below, positivity and the smaller-rival inequalities hold for B≥2^21.
+
+The same construction leaves a tunable 19 mark. At any fixed k, add multiples of P=O·2^(3k+3) to a legal exponent produced above. This preserves the mod-A and dyadic conditions: T is the identity mod 2 and its order mod 2^s divides 2^(s−1). Since gcd(P,18)=6 and the lift preserves e≡1 mod 6, the exponent modulo 18 can run over 1,7,13. The corresponding B residues modulo 19 are **3,2,9**, respectively. All three occur infinitely often at each k. This is the exact range within the named exponent class, not a classification of other Pell orbits or a claim that a specific table seam is present.
+
+```python
+from fractions import Fraction as F
+from itertools import product
+words=["00100011011011011111111111001011",
+       "00001011111111101111111100001011"]
+def path(j,w):
+    a,b=F(3,2)**j,F(-[7,10][j-1]); out=[(a,b)]
+    for bit in w:
+        if bit=="0": a,b=2*a,2*b
+        else: a,b=2*a/3,(2*b-1)/3
+        out.append((a,b))
+    return out
+p,q=[path(j,w) for j,w in enumerate(words,1)]
+orig=[(F(1),F(-5)),p[0],q[0]]
+bounds=[]
+for S,T in [(p[1:],orig),(q[1:],orig),(p,q)]:
+    for (a,b),(c,d) in product(S,T):
+        assert (a,b)!=(c,d)
+        if a!=c: bounds.append((d-b)/(a-c))
+assert max(bounds)==F(1424179858,5077565)<281
+for a,b in [p[-1],q[-1]]:
+    assert 0<a<1 and 0<a*2**21+b<2**21-5
+assert mat(18,19)==(1,0,0,1) and O%9!=0
+assert [(R+Q*(2*xy(e,19)[0]**2-C)*pow(A,-1,19))%19
+        for e in [1,7,13]]==[3,2,9]
+```
