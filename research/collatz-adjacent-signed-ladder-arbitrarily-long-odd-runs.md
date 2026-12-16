@@ -1,0 +1,7 @@
+# The 3/4, 10/11, 31/32 signed ladder visits arbitrarily long rising shadows
+
+Starting with (3,4), repeat (a,b)→(3a+1,3b−1). The gap remains 1, and at rung k the pair is ((7·3^k−1)/2,(7·3^k+1)/2). Thus the next two rungs are exactly (10,11) and (31,32).
+
+At even rung k=2r the lower entry is odd, and its initial all-odd shortcut run has length exactly v₂(a+1)=v₂(7·9^r+1)−1. Indeed, as long as it stays odd, T^j(a)+1=3^j(a+1)/2^j; dividing until the shifted value becomes odd gives the first even entry. For every h≥2 the run has length at least h iff 9^r ≡ −1/7 mod 2^(h+1). The right side is always in 1+8ℤ₂. In (ℤ/2^(h+1)ℤ)× the cyclic subgroup 1+8 has size 2^(h−2) and 9 generates it: repeated squaring gives v₂(9^(2^j)−1)=j+3. So at each h there is exactly one class of r mod 2^(h−2); in the next precision precisely one of its two lifts remains, and the other has a run of exactly h. For h=2,3,4,5,6 the classes are respectively 0 mod 1, 1 mod 2, 1 mod 4, 1 mod 8, 9 mod 16. The even partner descends immediately at all these rungs.
+
+An arbitrarily long first rise therefore occurs in this very same adjacent-pair ladder, no need to switch to unrelated Mersenne examples. Every odd step strictly increases positive height, so no fixed number of steps can certify a first descent on the whole ladder. The extremal branch is a single compatible 2-adic rung address, but the respective integer rungs witnessing finite rises can be arbitrarily large. This does not imply an infinite rising positive orbit.
