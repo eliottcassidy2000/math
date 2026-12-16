@@ -1,6 +1,6 @@
 # Collatz: what a marked height boundary sees that a smoothing does not
 
-Use the shortcut map T(n)=n/2 for even n and T(n)=(3n+1)/2 for odd n. All times below use this convention. The direct comparison is with the [marked strong-tournament horned-sphere construction](hadamard_horned_sphere_metagraph_20261213.md), the [first-crossing versus meeting thread](https://app.slack.com/archives/C0CR5PHT4LR/p1797430939767039), and [Bernstein–Lagarias's parity conjugacy](https://doi.org/10.4153/CJM-1996-060-x). [Alexander's original example](https://pmc.ncbi.nlm.nih.gov/articles/PMC1085500/) concerns a *wild embedding*, not exotic differentiable structures on the intrinsic sphere. The transferable distinction is between a coarse invariant and a marked embedding/transition, not an identification of the two geometries.
+Use the shortcut map T(n)=n/2 for even n and T(n)=(3n+1)/2 for odd n. All times below use this convention. The direct comparison is with the [marked strong-tournament horned-sphere construction](hadamard_horned_sphere_metagraph_20261213.md), the [directed boundary-circle model](https://github.com/eliottcassidy2000/math/blob/90547756b13bd021bdd3b2cf0c02693b37093260/research/collatz-directed-boundary-circles-and-smooth-descent.md), and [Bernstein–Lagarias's parity conjugacy](https://doi.org/10.4153/CJM-1996-060-x). [Alexander's original example](https://pmc.ncbi.nlm.nih.gov/articles/PMC1085500/) concerns a *wild embedding*, not exotic differentiable structures on the intrinsic sphere. The transferable distinction is between a coarse invariant and a marked embedding/transition, not an identification of the two geometries.
 
 ## 1. Attach the Archimedean end without collapsing the parity boundary
 
@@ -49,3 +49,5 @@ On X the obstruction gives a precise specification for a possible geometric proo
 V(n)=1−1/(M(n)+1) + (1/(M(n)+1)−1/(M(n)+2))(1−2^(−τ(n))).
 ```
 The M-bands are ordered and disjoint, τ drops if M stays fixed, and M(n)≥n gives continuity across the boundary. This equivalence does not manufacture the desired V without Collatz. A possible independent route would construct a marked height-sensitive certificate with this boundary condition from geometric data, rather than smooth a parity-only model or treat the existence of a smoothing as a descent theorem.
+
+An [independent calculation of the cylinder residual](https://github.com/eliottcassidy2000/math/blob/381096e60b5b80a1a1f5cd78e31ed29d7a30a3f0/research/collatz-certified-cylinder-residual-exact-dimension.md) obtains the same dimension and adds vanishing Hausdorff measure at the critical dimension.
