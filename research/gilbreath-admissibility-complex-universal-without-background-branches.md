@@ -16,7 +16,7 @@ Assign |F| members of this cover, one each, to the labels of F. The remaining r_
 
 Place all loops on B=max_F(r_F−|F|) shared slots, independently across primes, assigning a zero return and zero forward step for every unused slot. The common prefix has 2+2B blocks. Let J=17+16B+8n, an upper bound on physical addresses even when every branch is included. For all primes ≤J not assigned to a forbidden set, each inserted or optional mark is zero modulo p. At primes 2 and 5 this is automatic from E≡10 mod 40. At every other prime it is an independent constraint, compatible by CRT. Include every assigned prime in the congruence list. At p=3 all new full blocks are stationary, as required by the unit-filler rail.
 
-For each full block choose E in the CRT class with E>2 times its predecessor; do this separately for each optional last block. Thus E=10+40t with t≡2 mod 3 and positive t. The left-edge cone of length nine reads the old mark at depth zero and the mark difference at depth eight; all intermediate entries are zero except the original alternating predecessor's first difference, which is 40. The strict doubling rule gives each prescribed first exceedance. Every undesignated wheel through J sees just the original legal stem and stationary offsets. Above J, cardinality suffices. At each designated prime the prefix alone misses the private holes of its reserved branches, so the prefix itself is admissible.
+For each full block choose E in the CRT class with E>2 times its predecessor; choose the optional last marks pairwise distinct in their unbounded progressions, each above twice the shared final mark. Thus E=10+40t with t≡2 mod 3 and positive t. The left-edge cone of length nine reads the old mark at depth zero and the mark difference at depth eight; all intermediate entries are zero except the original alternating predecessor's first difference, which is 40. The strict doubling rule gives each prescribed first exceedance. Every undesignated wheel through J sees just the original legal stem and stationary offsets. Above J, cardinality suffices. At each designated prime the prefix alone misses the private holes of its reserved branches, so the prefix itself is admissible.
 
 ## Why a bounded common prefix is a real restriction
 
@@ -61,7 +61,7 @@ const tape=[...base]; let previous=210n;
 for(let i=0;i<B;i++)for(const sign of [1,-1]){
  previous=mark(m=>sign*(m.B[i]??0),previous);tape.push(...Array(8).fill(previous));
 }
-const vars=Array.from({length:N},(_,j)=>mark(m=>m.vars[j],previous));
+const vars=[];for(let j=0;j<N;j++)vars.push(mark(m=>m.vars[j],vars.at(-1)??previous));
 const locations=offsets(tape),X=locations.at(-1);
 for(let bits=0;bits<1<<N;bits++){
  const W=new Set();for(const p of P){
