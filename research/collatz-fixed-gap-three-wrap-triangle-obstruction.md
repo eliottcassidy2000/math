@@ -8,8 +8,15 @@ If a<b<c form a triangle, multiply the approximate ratios b/a and c/b and compar
 
 Three intervals cannot each exhibit a product lying in exactly a selected pair and outside the third. To see this, order the three putative witness products. The window containing the two extremes must contain the middle point as well, but the other edge must omit it there. This argument works on the discrete set of attainable multiplication products and does not need every integer in a strip to be attainable. Therefore no triangle is possible. The stronger argument below also rules out Petersen itself.
 
-## A necessary condition for longer cycles
 
-Orient any cycle traversal and attach to each edge the approximate ratio of next order to previous order, one of 3/2, 2, 3 or their reciprocals. For any fixed cycle length their product approaches one as m_* increases, since the actual ratios telescope. The possible products form a finite set, so at sufficiently large m_* the approximate product is exactly one. Let x,y,z be the signed counts of ratios 3/2, 2, 3 respectively. Unique factorization gives (y−x,x+z)=(0,0), hence y=x and z=−x.
+## Three tiers for the remaining Petersen question
 
-A ratio-3 edge must use strip three at its smaller endpoint and strip one at its larger. With product below 4m_*, its smaller endpoint is below 4m_*/3 and its larger endpoint is at least 3m_*−36. The same high region is also where ratio-2 or ratio-3/2 edges may enter, so this parity relation does not by itself rule out all odd cycles. One can, however, check every five-edge pattern in the bounded ratio interval and retain their actual strip assignments. That finite question is separate from the triangle proof above.
+For the remaining coloring question, keep the *absolute* height ranges of the three edge types. In units of m_* and ignoring O(1/m_*) endpoint errors, their domains are:
+```
+3/2: lower in [1,4/3], upper in [3/2,2];
+2:   lower in [1,2],   upper in [2,4];
+3:   lower in [1,4/3], upper in [3,4].
+```
+Use the exact product bound with wrap strips rather than approximate endpoints. A scale acting as a third-strip endpoint must have lower order <4m_*/3. A scale acting as a second-strip endpoint is <2m_*; on a 3/2 edge its lower order is >3m_*/2−12 and hence cannot act in strip three. A scale acting in strip one on a shared edge has lower order >2m_*−12. Because every lower order lies in the same progression, the only possible simultaneous membership on the boundary 2m_* would require the order to lie in [2m_*−12,2m_*). Such an order need not be absent solely from the interval condition, but its residue is fixed: since m_*≡r mod 1536, 2m_*−m≡r mod1536 for any lower order m. For r=297 or 1227 the difference cannot lie between 0 and 12. Thus first-strip endpoints are strictly above 2m_* and second-strip endpoints strictly below it.
+
+Now any triangle-free conclusion above remains valid, but bipartiteness of the full union graph requires another step: an order in the intermediate range can be the larger endpoint of a 3/2 edge and the smaller endpoint of a 2 edge, giving a three-tier graph instead of an immediate two-coloring. For the geometric application the proven conclusion here is triangle-freeness, not bipartiteness.
