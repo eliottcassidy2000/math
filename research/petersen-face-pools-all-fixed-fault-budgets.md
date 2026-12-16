@@ -47,3 +47,20 @@ masks.forEach((B,t)=>{
 ```
 
 This is a geometric encoding threshold in the degree-two to degree-three comparison. The spherical pentagon fails even with perfect reports because all edges share a face pair. The projective Petersen case sees all thirty two-break syndromes but changes rank at the fourth lie. No rank choice here resolves the antipodal edge seam for arbitrary edge patterns: that seam already vanishes in the complete face map. This is fixed face pooling, not a feedback, literal edge-read, or Moore-existence claim.
+
+
+## If complements count as separate reports
+
+The [adaptive one-lie comparison](https://github.com/eliottcassidy2000/math/blob/8685a528c56ac4d4a350dd51709283a30d277b31/research/petersen-face-pool-one-lie-complement-feedback.md) distinguishes reading a cut once from reading a subset and its complement as two separate reports with independently assignable fault locations. In the latter convention, still **fixed**, the exact budgets are:
+
+| Wrong reports | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+|--:|--:|--:|--:|--:|--:|--:|--:|--:|
+| Minimum reports | 4 | 7 | 11 | 14 | 19 | 22 | 26 | 29 |
+
+| Wrong reports | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 |
+|--:|--:|--:|--:|--:|--:|--:|--:|--:|
+| Minimum reports | 35 | 38 | 42 | 45 | 51 | 54 | 58 | 61 |
+
+Each nonzero form has two available representatives. The rank-four bank can now give at most sixteen ones to any tested word, so the rank change moves from four lies to eight. For d≤7 reuse the original banks. For 9≤d≤15, take the full 15-form quotient bank plus the smaller bank for distance d−8, using the opposite subset for each reused form. This attains G(d) because G(d)=15+G(d−8). For 17≤d≤31, take all 31 forms plus the original distinct-form bank at distance d−16, again with opposite subsets for repeats. It attains G(d)+1 by G(d)=30+G(d−16) and the original rank penalty at distance d−16≥9. The rank lower bounds proved above still apply. With both copies of every form the maximum available distance is 32, so sixteen wrong reports are impossible. Zero forms never help.
+
+The first fixed saving from independent complementary reports is one read at four lies; at one lie their fixed cost is still seven. The six-read result at one lie requires feedback.
