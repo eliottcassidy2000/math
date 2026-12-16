@@ -16,7 +16,7 @@ A single collided pair gives `1/f`; a three-way collision gives `(a−1)/a`. All
 
 ## Permanent census
 
-At cap 2011 the complete wheel has strictly positive covariance for exactly 52 of the 741 pairs, the ones with a legal collision, and negative covariance for the remaining pairs. All 52 stay positive after *every finite choice of later primes*. Indeed q>2011 has a=q−11. The total remaining damping for pairs is bounded below using every integer k≥2000 in the telescoping product `prod(1−1/k^2)=1999/2000`. All comparisons are exact.
+At cap 2011 the complete wheel has strictly positive covariance for exactly 52 of the 741 pairs, the ones with a legal collision, and negative covariance for the remaining pairs. All 52 stay positive after *every finite choice of later primes*. Indeed q>2011 has a=q−11. The total remaining damping for pairs is bounded below using every integer k≥2000 in the telescoping product `prod(1−1/k^2)=1999/2000`. All comparisons are exact. There is a stronger statement despite unequal marginal probabilities: exactly the same 52 two-site count laws have no real-rooted probability polynomial and clear both sites more often than their same-mean binomial, even after any later finite bank. Writing their marginal survivals as u,v and joint survival as w, the discriminant is (u+v)^2−4w and the clearance excess is w−((u+v)/2)^2. A clean prime scales 4w/(u+v)^2 by f again.
 
 There are 9,139 triples. At cap 2011 exactly 1,587 have Theta>1 and 7,552 have Theta<1. Of the positive ones, 1,572 are certified immediately against every later prime, and 14 more are certified with a finite pass through 100,000. The remaining triple, half-offsets **(69,104,303)**, crosses down at **2683** if all clean primes are used in increasing order. Thus 1,586 triple ratios provably remain above one after any later finite extension of the cap-2011 wheel. Every negative ratio stays below one. The remaining one is genuinely sensitive to the chosen subset of later primes.
 
@@ -51,7 +51,14 @@ for(let i=0;i<R.length;i++)for(let j=0;j<i;j++){
   else mul(P,...f(a));
  }
  const [x,y]=P;
- if(hits){must(x*1999n>y*2000n);pairs++;}
+ if(hits){
+  must(x*1999n>y*2000n);pairs++;
+  let u=1n,v=1n,w=1n,d=1n;for(const {a,b,s} of active){
+   const x=BigInt(!b[i]),y=BigInt(!b[j]),c=BigInt(x>0n&&y>0n&&s[i]===s[j]);
+   u*=a-x;v*=a-y;w*=a-x-y+c;d*=a;
+  }
+  must(4n*w*d*F[0]*1999n>(u+v)**2n*F[1]*2000n);
+ }
  else must(x<y);
  for(let k=0;k<j;k++){
   let V=G.slice();
