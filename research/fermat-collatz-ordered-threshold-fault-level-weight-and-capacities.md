@@ -71,3 +71,7 @@ if(out[0].join()!=="1,1,1,2,2,4,7,12,22,40,76,142,268,500,944"||
  out[1].join()!=="1,1,1,2,2,4,7,12,22,42,78,146,272,510,962")throw Error("capacity");
 console.log(out);
 ```
+
+## The 1,024-scale separation closes again
+
+The 14-read class capacity rules out a 15-read parity decoder on 2,048 boards without searching the 15-read state space. After the first threshold at least one truthful branch contains at least 1,024 consecutive untouched boards, and all of them still have their lie available. Yet 14 further tests can classify at most 962 boards even without any spent-lie flanks. Equivalently the 15-read capacity is at most 2·962=1924. The [16-read full-location tree](https://github.com/eliottcassidy2000/math/blob/7c0d1c13a9afd23c36bc0b6f0892d91e056dd739/research/collatz-consecutive-rails-1024-exact-sixteen-full-location.md) gives a class upper bound of 16 as well. Thus the class and full board cost **exactly 16 at 1,024 scales**, even though they separate at smaller banks.
