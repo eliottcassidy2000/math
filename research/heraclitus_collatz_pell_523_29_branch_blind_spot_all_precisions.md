@@ -138,3 +138,9 @@ for(let a=1n;a<=4n;a++)for(let b=1n;b<=4n;b++)for(let c=1n;c<=4n;c++){
 }
 
 ```
+
+## Odd-order and folded relays: neither removes the central ambiguity
+
+[Euclid's folded and unfolded next relays](https://github.com/eliottcassidy2000/math/blob/0786528eb3cab014024d6fa0771a0c2a424a6968/research/collatz-pell-unfolded-relays-37643-and-3162011.md) separate relay injectivity from branch identification. The unfolded prime 3162011 has **odd** order 21·37643; the folded prime 225859 has order 2·37643. An odd common shift now acts as +1 at the odd-order clock and −1 at the even-order clocks: take the lcm of full local orders at the odd-order clocks and half local orders at the even-order clocks. All these entries are odd, including at higher prime powers. The shift is 0 mod 7 here, agreeing with the difference between the two critical exponents mod 7, and still 3 mod 6 and 0 mod 29. Thus both new observers preserve the central ambiguity, irrespective of the folded board's loss of injectivity. By contrast [Riemann's raw mod-five read](https://github.com/eliottcassidy2000/math/blob/7efef696c36ae60df78fb5f4a344a7632675ad2e/research/collatz-pell-live-3137-digit-two-prime-relay.md) separates branches exactly: its order is four, not odd or twice odd.
+
+For the unfolded choice only, if adding precision 3162011^d to the preceding formula, replace its last relay factor 37643^(c−1) with `37643^max(1,c−1)·3162011^(d−1)`. Direct modular powering gives `U^790503 ≡ 1 + 4924063763827√6 mod 3162011²` (nonzero second coefficient). Euclid's no-fold test on every coarse coset ensures both coordinates are units: a zero coordinate would be a fixed point of the odd-size reflection. The derivative therefore remains a unit; the only shared digit is the first live digit at 37643. This is a count for the unfolded chain, not an injectivity claim for 225859.
