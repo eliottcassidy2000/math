@@ -60,3 +60,29 @@ if(String(verify(11,176,true))!=="176,44")throw Error("potential");
 ```
 
 A useful next experiment is to compress the finite potential by ternary suffix equivalence and check whether paying for a variable number of revealed digits improves the ceiling. The analogy to the Gilbreath cap-three and cap-four first-turn ledgers is the preservation of a terminal mark under truncation, not an identification of the negative tree with actual consecutive-prime differences. The higher alias layers in the mod-19 table likewise do not supply the withheld ternary digit.
+
+## The shortest endpoint fiber is not always free
+
+A separate exact enumeration answers the finite end of the question about shortest paths: for odd depths 19≤h≤54 a shortest shadow has an uncharged terminal except at **h=42 and h=52**. Those two shortest lengths are 77 and 94, with respective unique endpoints 2833 and 6289, both 1 mod 3. Here "uncharged" permits residue 0 at the last negative shadow boundary, since the following positive inverse uses the supplied ternary unit; the online policy above uses the stronger requirement of unit endpoints. At h=41 a charged endpoint 4249 and a free endpoint 4241 coexist at length 76, so testing the first minimizing witness alone can give the wrong result.
+
+To replay, enumerate the compositions of L into h positive costs, taking only the next a of the appropriate parity and rejecting intermediate multiples of 3. At the first nonempty L, gather all terminal residues and take the indicator for the mask {1}. It suffices to start L at the least integer with 2^L≥3^h by the cited coefficient floor; the largest relevant L−h in this check is 43. Integer safety in the loop follows from (2^a N+1)/3≤2^(a−1)N for N≥1, so any multiplication before division is at most 2^(L−h+2).
+
+```js
+const charged=[];
+for(let h=19;h<=54;h++) {
+  let L=0;while((1n<<BigInt(L))<3n**BigInt(h))L++;
+  for(;;L++) {
+    let mask=0,count=0,one=0;
+    function visit(N,i,left) {
+      if(i===0){if(left===0){mask|=1<<(N%3);count++;one=N;}return;}
+      const r=N%3;if(!r)return;
+      for(let a=r===1?1:2;a<=left-i+1;a+=2)visit((N*2**a+1)/3,i-1,left-a);
+    }
+    visit(2,h,L);
+    if(mask){if(mask===2)charged.push([h,L,count,one]);break;}
+  }
+}
+if(JSON.stringify(charged)!=="[[42,77,1,2833],[52,94,1,6289]]")throw Error("gate");
+```
+
+The [nine-digit 9/4 stationary policy](https://github.com/eliottcassidy2000/math/blob/49eda4283f3d1a6a01c32f37106dd79e9a930901/research/collatz-negative-shadow-nine-digit-potential-nine-quarter-upper-bound.md) independently takes the same min–max order. The [uniform entropy obstruction](https://github.com/eliottcassidy2000/math/blob/5b262fab246d4d8ba12cfe464156ed2080afd503/research/collatz-negative-shadow-uniform-entropy-obstruction.md) constrains any all-unit policy but not optimal growth from the fixed root −2. The new bounds are upper certificates, not a claim that either observation width is optimal.
