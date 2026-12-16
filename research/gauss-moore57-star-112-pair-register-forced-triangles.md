@@ -1,0 +1,19 @@
+# A 112-site remote star component forces three-color interference
+
+Extend the [56-site veto](https://github.com/eliottcassidy2000/math/blob/f4929206eb8043269edf28de38076e9cb5c060c7/research/gauss-moore57-star-no-56-remote-component.md) and the [exact remote code](https://github.com/eliottcassidy2000/math/blob/819faaffb86024218c2dcea9908176d7304474e0/research/ramanujan_moore57_minimal_sign_support_star_remote_components.md). For a putative degree-57 Moore graph, suppose a 49-leaf star has a connected remote component on 112 sites. The exterior pair register is connected, nonbipartite, and necessarily contains triangles. Each such triangle is an **induced six-cycle in the original graph**, alternating three remote sites with three witness leaves from three different chosen branches. In fact at least 33 such cycles arise around the edges of any one pair-register triangle. This gives an exact necessary signature of the next possible star sign support; it does not exclude it.
+
+## Pair graph and exact complement spectrum
+
+Let H be the 7-regular adjacency of this component, a cover of K8 on eight 14-site fibers, and D the diagonal-inclusive same-fiber matrix. Each chosen-side depth-two vertex has exactly two component contacts by the remote-code proportion. Put an edge between those two contacts in F. A pair has at most one common neighbor in a Moore graph, so no multiedges occur; no edge of F lies in H or in a common fiber. Each component vertex has one neighbor in each of the 49 named chosen-side branches, so F is exactly 49-regular and the 49 branches give an edge coloring by 49 perfect matchings. All other exterior common neighbors of component sites are their shared remote-head vertices. Thus unique two-step routing says
+```
+H²+H+F=7I+J−D.
+```
+In particular each vertex has exactly seven F-neighbors in each *other* remote fiber: on the fiber-constant space H is J8−I and F is 7(J8−I).
+
+On the orthogonal fiber-contrast space F=7I−H²−H. As H is connected and 7-regular, its eigenvalues there lie in [−7,7), so F's eigenvalues on that space are all strictly above −49, and at most 29/4. On fiber constants the eigenvalues are 49 once and −7 seven times. Thus F is connected (49 simple) and nonbipartite (−49 absent). In particular, no single balanced two-color rail can exchange the two sites in all 49 matchings.
+
+## The forced triangle and the induced six-cycle
+
+Take a shortest odd cycle of F, of length l. If F has no triangle then l≥5. Every vertex has at most two neighbors on that cycle. Indeed there are no chords of a shortest odd cycle, and for an outside vertex three or more cycle neighbors have cyclic spacings at least two. At least one spacing is odd, and is at most l−4, giving a shorter odd cycle through the outside vertex. Summing the degrees of the cycle vertices now gives 49l≤2·112, impossible. Hence l=3.
+
+For any pair triangle with vertices a,b,c, label its outside witnesses w_ab,w_bc,w_ca. They are distinct since each has exactly two component contacts. The remote sites are pairwise nonadjacent in H. No two witnesses can be adjacent because any two share a contact, and there are no extra witness–remote chords by their exact two contacts. The resulting alternating six-cycle is induced. Its witness colors are distinct because each branch gives a perfect matching of F. All remote vertices of a pair triangle lie on three different remote fibers. Finally, for a triangle T in F, summing its degrees gives 147, while the number of vertices with at least one incidence to T is at most 112. Thus the sum of the common-neighbor counts over the three edges of T is at least 35, by binom(k,2)≥k−1 for k≥1. This counts the original triangle three times and all others meeting an edge once; there are at least 33 distinct triangles. Distinct pair triangles give distinct induced six-cycles.
