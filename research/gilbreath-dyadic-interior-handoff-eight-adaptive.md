@@ -12,6 +12,12 @@ Measure positions in eighths of the hull; a query ab is the edge parity between 
 
 The branches cost 8, 7 and 8 respectively. The starting edge 01 is not wasted: it belongs to the fallback path on an odd square, and to the fault-detecting triangle on an even square. The decisive state is where the lie was spent, not the full seed. Scaling multiplies each endpoint by T/8, so all queried lengths remain positive powers of two.
 
+## Seven is a universal lower bound, even with deeper menus
+
+Follow the all-zero transcript and truncate it at the earliest valid stopping point. Its queried graph must already contain two edge-disjoint terminal paths. At five edges there is exactly one such menu, the cycle made by paths (0,4,8) and (0,2,6,8), in eighths: a two-edge path must use both half steps, and the disjoint three-edge path must therefore use both quarter endpoint steps and the half step between them. Without a two-edge path the total is at least six.
+
+Suppose the last all-zero report, on e, is changed to a one. Any successful completion along further zeros has to leave two terminal-disjoint paths **after deleting e**. Indeed all separating cuts in the already-complete all-zero menu have size at least two. The one-positive transcript still fits the zero seed with one lie, and excluding a seed of terminal parity one now requires at least three queried edges in each separating cut containing e. The other cuts already have at least two. If the all-zero path takes six reads, a six-read strategy cannot do this: deleting e would make the earlier stopping point valid. If it takes five reads, one extra edge is also insufficient: deleting e would leave at most five, but the unique five-edge menu contains e. Thus at least seven reads are necessary at every width. The only unresolved unrestricted budget at wider widths is seven versus eight.
+
 ## Exact seven-read exclusion for three depth rows
 
 At T=8 there are exactly twenty possible edges, and the terminal graph is on vertices 0,…,8. After any transcript, try leaving the reports as given or flipping exactly one of its reports. Each surviving case is a system b_a XOR b_b=y_ab. A connected component admits an assignment iff all its cycle XORs vanish, and the terminal difference is forced exactly when 0 and 8 are connected. So the union of possible terminal bits is obtained by a parity union-find with one trial per possible lie location plus the no-lie case.
