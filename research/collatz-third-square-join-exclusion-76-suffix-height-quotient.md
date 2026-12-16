@@ -1,6 +1,6 @@
-# Third fixed-pair square join excluded through 77: suffix height on the same residue
+# Third fixed-pair square join excluded through 78: suffix height on the same residue
 
-A third fresh raw-square join from a smaller positive source is excluded through **77 inverses on the entire initial repeated 110 ascent** of the genuine fixed (32,32) pair, for every rung $k\ge7$. The original pair still survives. The [75 certificate](https://github.com/eliottcassidy2000/math/blob/620c27929ee902fe355287ad7da7a5915aabfd71/research/collatz-third-square-join-early-landings-shared-56-state-bank.md) covers lower lengths. The [later-block scan through 86](https://github.com/eliottcassidy2000/math/blob/785cae276a445de7bd798f9751038a98e9ed9a19/research/collatz-third-join-exclusion-76-away-from-landing-four.md) and [landing-5 scan through 86](https://github.com/eliottcassidy2000/math/blob/c555a67a59a2ec3f92e32823201b5240490b5cb8/research/collatz-landing-five-excluded-through-86.md) cover every landing except 4. This note exhausts that one remaining landing at lengths 76 and 77. No table seam is required. This is not a result about other pairs or Collatz descent.
+A third fresh raw-square join from a smaller positive source is excluded through **78 inverses on the entire initial repeated 110 ascent** of the genuine fixed (32,32) pair, for every rung $k\ge7$. The original pair still survives. The [75 certificate](https://github.com/eliottcassidy2000/math/blob/620c27929ee902fe355287ad7da7a5915aabfd71/research/collatz-third-square-join-early-landings-shared-56-state-bank.md) covers lower lengths. The [later-block scan through 86](https://github.com/eliottcassidy2000/math/blob/785cae276a445de7bd798f9751038a98e9ed9a19/research/collatz-third-join-exclusion-76-away-from-landing-four.md) and [landing-5 scan through 86](https://github.com/eliottcassidy2000/math/blob/c555a67a59a2ec3f92e32823201b5240490b5cb8/research/collatz-landing-five-excluded-through-86.md) cover every landing except 4. This note exhausts that one remaining landing at lengths 76–78. No table seam is required. This is not a result about other pairs or Collatz descent.
 
 ## Two implementation changes with exact scope
 
@@ -13,8 +13,9 @@ For the 56-state prime veto, construct each Pell square table on the [quotient c
 | 75 (regression) | 348436714 | 348416132 | 5155 | 14 | 0 |
 | 76 | 477080627 | 477055379 | 10578 | 37 | 0 |
 | 77 | 647540789 | 647510111 | 10210 | 16 | 0 |
+| 78 | 2313155976 | 2313009278 | 23761 | 41 | 0 |
 
-The 75 dyadic, mask and full-phase totals match the previous engine exactly. The 76 visits all finish with primes at most 6803; the 77 visits use at most 5119. The new height count is of rows **reached after** the suffix prefilter, not the older unfiltered height/ternary total. For the bit-width checks, the largest slope product is bounded by $16\cdot3^{76}$ at length 77, the conditional constants used for the two exact named landings obey the earlier huge-seed bound, and the implementation aborts before using an out-of-range dyadic shift.
+The 75 dyadic, mask and full-phase totals match the previous engine exactly. The 76 visits all finish with primes at most 6803; the 77 and 78 visits use at most 5119 and 8747 respectively. The new height count is of rows **reached after** the suffix prefilter, not the older unfiltered height/ternary total. For the bit-width checks, the largest slope product is bounded by $16\cdot3^{77}$ at length 78, the conditional constants used for the two exact named landings obey the earlier huge-seed bound, and the implementation aborts before using an out-of-range dyadic shift.
 
 ## Replay
 
@@ -26,23 +27,25 @@ node veto.cjs tapes-75.tsv
 node veto.cjs tapes-76.tsv
 ./scan 77 77 > tapes-77.tsv
 node veto.cjs tapes-77.tsv
+./scan 78 78 > tapes-78.tsv
+node veto.cjs tapes-78.tsv
 ```
 
 ```cpp
 #include <bits/stdc++.h>
 using namespace std;
 using I=__int128_t;using U=__uint128_t;
-I P2[125],P3[78];
+I P2[125],P3[79];
 string st(I x){if(!x)return "0";bool neg=x<0;if(neg)x=-x;string s;while(x){s+=char('0'+x%10);x/=10;}if(neg)s+='-';reverse(s.begin(),s.end());return s;}
 I mod(I a,I m){I z=a%m;return z<0?z+m:z;}
 I inv(I a,I m){I b=m,x=1,y=0;for(a=mod(a,m);b;){I q=a/b,c=a%b,z=x-q*y;a=b;b=c;x=y;y=z;}if(a!=1)abort();return mod(x,m);}
 bool loc(I n,int N,I H){if(!n)return true;int v=0;for(;!(n&1);v++)n>>=1;return !(v&1)&&((U(n)*U(H))&(U(P2[min(3,N-v)])-1))==1;}
-int L,j,r,g,t0,bits,d;I A,D,Bmark, m0,rhs[78][78],mm[78];bool cut[78][78],below[78][78];unsigned long long nheight,ndyad,nmask;
-vector<bool> smask;I inv3[78];
+int L,j,r,g,t0,bits,d;I A,D,Bmark, m0,rhs[79][79],mm[79];bool cut[79][79],below[79][79];unsigned long long nheight,ndyad,nmask;
+vector<bool> smask;I inv3[79];
 
 struct Prime{int p;vector<pair<int,uint64_t>>x;vector<bool>S;};
 vector<Prime> bank;
-vector<vector<uint64_t>> tabgate[78];
+vector<vector<uint64_t>> tabgate[79];
 void make_bank(){
  const long long E[]={4920977179LL,13043710528LL,5666050279LL,12298637428LL}, ES[]={23573,64920,89109,130456};
  for(int p=5;p<=1000;p+=2){
@@ -83,7 +86,7 @@ bool gate(int h,I ca,I co){
 
 unsigned long long remain;
 static signed char best[79][65536];
-unsigned norm3[78];
+unsigned norm3[79];
 int floorH;
 void build(){
  const unsigned M=65536, R=M-1, inv3=43691;
@@ -120,7 +123,7 @@ void dfs(int l,int h,I c,U word){
  if(h>=g+22||mod(c1,mm[h+1])==rhs[l+1][h+1])dfs(l+1,h+1,c1,(word<<1)+1);
 }
 int main(int argc,char**argv){
- P2[0]=P3[0]=1;for(int i=1;i<125;i++)P2[i]=2*P2[i-1];for(int i=1;i<78;i++)P3[i]=3*P3[i-1];
+ P2[0]=P3[0]=1;for(int i=1;i<125;i++)P2[i]=2*P2[i-1];for(int i=1;i<79;i++)P3[i]=3*P3[i-1];
  make_bank();
  for(L=atoi(argv[1]);L<=atoi(argv[2]);++L)for(r=1;r<=1;++r){
   j=3+r;g=2+r;D=P2[j];A=P3[g];d=r==1?7:10;t0=21-j;bits=t0+3;
