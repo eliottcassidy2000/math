@@ -1,0 +1,11 @@
+# The 4-by-13 tree at 36 mixed links is impossible
+
+**Conditional on a degree-57 Moore graph.** In the [all-affected 36-link classification](https://github.com/eliottcassidy2000/math/blob/4825a94ed6d05c01d3bd3c9122c01c5bfb309fa2/research/moore57-36-seam-all-affected-rank-census.md), discard the tree with shores 4 and 13. The exceptional-component profiles containing a unicyclic component are not excluded here.
+
+Write A for the unshifted 57-line compression and G=56I−A−A² for the leakage Gram. At this profile, all other components are isolated mixed pairs. They have one common positive leakage scalar g by the [isolated-pair comparison](https://github.com/eliottcassidy2000/math/blob/390728d4c19b340d53296fe75ff3d1fff8d5212e/research/moore57-all-affected-at-least-thirty-five-mixed.md). The tree has no shared mixed neighbor across shores, so G splits into shore blocks G4 and G13. Reciprocity of the leaf leakage norms gives tr(G4)=tr(G13), each at most 16 because the tree has 16 edges and each contributes at most 1 to each shore.
+
+The 40 isolated-pair vertices furnish signs as in the census. They force the g-eigenspace on the small shore to have dimension at least 3 and on the large shore at least 5. If the small shore had four g-directions, equal trace would force 4g≥5g, impossible. Thus its eigenvalues are g,g,g,μ, with μ≥2g. If μ occurred on the large shore, its trace would be at least 5g+μ, greater than the exact 3g+μ on the small shore. On other components the only eigenvalue is g. Consequently the full μ-eigenspace is one-dimensional and supported on the small shore.
+
+Since A commutes with G, A preserves that line. Its eigenvalue λ there has |λ|≤3: the small-shore principal block has size four, zero diagonal, and entries of modulus at most 1. Consequently μ=56−λ−λ²≥44. The trace bound μ≤tr(G4)≤16 is contradictory.
+
+The argument uses equal shore trace twice, first to find the exceptional eigenvalue and then to prevent it from escaping its shore. This is a spectral transport obstruction, not the saturation index of the distinct 29-row edge-grid plane. The [clean-anchor floor 37](https://github.com/eliottcassidy2000/math/blob/931d26a0f65df357919673d1c9e1073cefcb3aa7/research/ramanujan_moore57_clean_half_fiber_floor_thirty_seven.md) addresses the complementary case.
