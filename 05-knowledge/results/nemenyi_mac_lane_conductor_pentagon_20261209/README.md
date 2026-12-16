@@ -26,3 +26,9 @@ Group the five prescribed steps into four consecutive blocks of lengths (1,1,1,2
 In the discrete Dirichlet formulation u_(j+1)=x u_j−u_(j−1), an interval of m steps can be eliminated from its two endpoint values using the unit C_m(x) when it is invertible; here C_m is the second-kind polynomial with C_m(2)=m. Near the mod-5 conductor every proper consecutive block has m≤4, so in B_5/5^k all intermediate eliminations in all five parenthesizations are regular. But on the complete interval C_5=f_5(x) is a nonunit. The final boundary-value compression is a *relation*, not an everywhere-defined graph of a Dirichlet-to-Neumann function. Keeping adjacent samples through the pentagon avoids this failure. The pressure slope is the simplest real example of the state that must stay marked.
 
 There are three different fives: Neményi's local family of stress parameters, the five spatial steps in the angular sample, and the five bracketings of four transfers. The bridge is the explicit pressure/deviator transport and named shared states, not equality of those fives.
+
+
+## Later exact extensions
+
+- [Three actual pressure periods in one globally injective isothermal chart](https://github.com/eliottcassidy2000/math/blob/55323e9ec797480056f27359de1d94a88b983b16/research/nemenyi-three-hole-pressure-period-rank.md): global pressure reduces five local parameters to two, even though marked translations satisfy the pentagon.
+- [One marked digit for the arithmetic associator gauge](https://github.com/eliottcassidy2000/math/blob/474861eeaf3ab5637752065c85d55827e2f149f6/research/nemenyi-mac-lane-conductor-refinement-gauge-depth.md): the full conductor clock trivializes the five coarse classes, with an exact pressure-precision cost for reading the correction.
