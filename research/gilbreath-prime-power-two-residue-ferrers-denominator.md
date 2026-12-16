@@ -1,0 +1,11 @@
+# Exact prime-power refinement of the two-residue Newton obstruction
+
+The [prime-level Ferrers denominator](https://github.com/eliottcassidy2000/math/blob/46ecdda2702931491d3701b80740952ed31e1ac2/research/gilbreath-two-residue-newton-exact-ferrers-denominator.md) extends to any prime-power address clock. Suppose two lists lie in the respective single classes a,b modulo p^m, with t=v_p(a−b)<m. If their moments agree through grade L inclusive and their common cardinality is n, then
+```
+v_p(n) ≥ (m−t) ceil(L/2) + v_p(L! / floor(L/2)!).
+```
+This is also sufficient for the relaxed signed-coefficient Newton-jet problem. It is not sufficient for distinct lists.
+
+Indeed after translation compare A(z^(p^m)) with z^(b−a)B(z^(p^m)) and use the local coordinate T=z^(p^m)−1. The exponent in the intervening binomial series is ξ=(b−a)/p^m, of valuation −(m−t). At every other prime ξ is integral, so its binomial coefficients have no denominators there. The same two Toeplitz lattices, with and without the column for the constant n, compute its precise possible values. In the hook–content valuation of a straight Schur shape, each content numerator ξ+c still has valuation exactly −(m−t), because each content c is integral. Thus the negative valuation becomes (m−t) times the area plus the sum of hook valuations. The linked rectangle dominance proof applies unchanged to the hook term, and balancing the rectangle still increases both the area and hook product. Subtracting the two extremal rectangular values gives the displayed formula. Integer representatives modulo a large p-power give sufficiency in the signed-coefficient model just as at prime level.
+
+Example: two classes that already agree modulo 3 but separate modulo 9 have the same bound as classes 0,1 mod 3. Classes still separated modulo 3, if each occupies a single class mod 9, cost an extra ceil(L/2) powers of three. For L=8 the three cases of separations of p-adic depths 1, 2, 3 at p=3 give respectively 3^6=729, 3^10=59049, and 3^14=4782969 as exact relaxed common-size divisors. Thus the relevant datum for a nested Ferrers or CRT address is the **depth at which the named residues first separate**, not the final precision alone.
