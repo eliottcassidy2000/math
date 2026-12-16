@@ -33,11 +33,11 @@ A_1 = nk − max{0, k−v(n), 2k−v(n(n−1))}
 A_2 = (2n+L)k − max{k, 2k−v(n+m−1), 3k−v(nm)}
 A_3 = (3n+3L−3)k.
 ```
-The first line evaluates the first column. The two-column integer minors, up to sign, are L, L(n+m−1)/2 and Lnm/2 from the derivative row pairs (0,1), (0,2), (1,2). Since p is odd the denominators are units. The three-column determinant is a unit times d^(3n+3L−3). The extra half-step at p=3 is not removable by a rephasing: at marks 0,3,−3 the full length-three list is
+The first line evaluates the first column. The two-column integer minors, up to sign, are L, L(n+m−1)/2 and Lnm/2 from the derivative row pairs (0,1), (0,2), (1,2). Since p is odd the denominators are units. The three-column determinant is a unit times d^(3n+3L−3). At p=3, at marks 0,3,−3, the full length-three list is
 ```
 0, 0, 0, 2, 3, 4, 5, 6, 7.
 ```
-For n=3 the minimum first-column entry comes from derivative row 2, but the minimum two-column minor uses rows *0 and 2*, not the bottom pair. The Fourier shells themselves are exact; the cheapest row cut is not fixed as the minor order changes.
+At q=3 and n=3, rows (0,2) tie the bottom pair for the minimum 2-minor. At q=9 and n=9 with k=1, the minimum 2-minor uses rows (0,2) *strictly*: its valuation is one lower than that of the bottom pair. The Fourier shells themselves are exact; the cheapest row cut cannot always be taken at the bottom.
 
 **Replay.** Direct exact integer enumeration of every minor in each character block agreed with the first-column restriction at (p,q,r,k)=(2,4,2,1),(3,3,3,1),(3,9,3,1),(5,5,4,1),(5,25,5,1),(7,7,7,1). This is only a check of the general proof above.
 
