@@ -31,3 +31,5 @@ v_p(q^Δb−1) = v_p(A)−v_p(B)+a_first,
 v_q(p^Δa−1) = v_q(B)−v_q(A)+b_first.
 ~~~
 These are the closest analogues here of the two guard registers in the Collatz compiler. They restrict candidate distances using multiplicative orders; the exact integer difference and the height comparison still have to be checked. When the same prime drives both towers, the smaller unequal exponent can instead be fixed directly by the valuation of the intercept difference, allowing the sharper two-meeting cap. Neither theorem makes general aliquot behavior periodic.
+
+See also the [independent concurrent calculation](https://github.com/eliottcassidy2000/math/blob/3e943a3edb118f8b3f145c125ef9cf53af7c5256/research/aliquot-distinct-prime-fixed-core-towers-sharp-three-meetings.md), which arrives at the same example and bound.
