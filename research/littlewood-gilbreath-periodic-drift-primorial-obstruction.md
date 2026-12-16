@@ -2,7 +2,7 @@
 
 This extends the [fixed-wheel spectral calculation](https://github.com/eliottcassidy2000/math/blob/715a3c18e8f7a7132d09f9f4f73abed1ec63495c/research/littlewood-gilbreath-wheel1155-recurrent-core-and-transient-obstruction.md). The earlier balanced words have drift zero and are not excluded. Here the comparison signs repeat indefinitely and the half-gaps may drift. A prime passes if some starting phase avoids zero at every position. The phase is allowed to depend on the prime. This is modular admissibility, not a theorem about actual prime runs.
 
-**Theorem (finite-exact certificate with a proof for arbitrary period).** If a mixed sign period passes the odd wheels through 29, its signed drift is divisible by **3,234,846,615**, the product of the odd primes through 29. In particular a mixed nonzero-drift period has length at least **3,234,846,617**. A mixed sign period has both signs, so its length exceeds absolute drift by at least 2. The certificate does not observe or enumerate periods up to this size.
+**Theorem (finite-exact certificate with a proof for arbitrary period).** If a mixed sign period passes the odd wheels through 37, its signed drift is divisible by **3,710,369,067,405**, the product of the odd primes through 37. In particular a mixed nonzero-drift period has length at least **3,710,369,067,407**. A mixed sign period has both signs, so its length exceeds absolute drift by at least 2. The certificate does not observe or enumerate periods up to this size.
 
 ## One discriminant coordinate replaces starting-gap search
 
@@ -36,7 +36,7 @@ There is only the alternating A,B cycle. Any mod-3 phase that works for an infin
 
 Because 105|S, a valid starting phase at each of 3,5,7 is periodic with period q in the ordered-pair graph: the gaps return, and any nonzero linear step in the position would hit zero on repeated laps. CRT combines their phases to give a closed walk on the 105 wheel, with each transition signed as above. For each new prime p and each r=1,...,(p−1)/2, take its synchronized product with the discriminant graph. A periodic tape with p not dividing S must live in a strongly connected component with both signs and with a closed walk whose signed weight is nonzero mod p. The latter condition fails exactly when the edge signs are a difference of vertex potentials. To test this, pick a root and assign potentials along one reverse spanning tree, then check all internal edges. This potential test does not require a loop length bound. Reversing the signs sends the wheel states to their negatives and r to −r, so the stated residue range suffices.
 
-For p=11, 13, 17, 19, 23, 29, the replay returns no component with both signs and nonzero drift mod p, in any permitted ratio. All these primes must therefore divide S. The signs may be mixed and the drift zero; and arbitrary finite, aperiodic, or eventually changing signs are not restricted by this period certificate.
+For p=11, 13, 17, 19, 23, 29, 31, 37, the replay returns no component with both signs and nonzero drift mod p, in any permitted ratio. All these primes must therefore divide S. The signs may be mixed and the drift zero; and arbitrary finite, aperiodic, or eventually changing signs are not restricted by this period certificate.
 
 ## Replay
 
@@ -62,8 +62,10 @@ function mixedNonzero(p,r,w){
  }return null;
 }
 const w=make(105);
-for(const p of [11,13,17,19,23,29]) {
+for(const p of [11,13,17,19,23,29,31,37]) {
  for(let r=1;r<=(p-1)/2;r++) if(mixedNonzero(p,r,w)) throw Error("surviving mixed drift: "+[p,r]);
  console.log("drift must vanish modulo",p);
 }
 ```
+
+The discriminant/linear criterion was independently compared with direct iteration of p complete periods on all binary sign words of lengths 1 through 7 at p=3,5,7,11 (1,016 cases). The 105-wheel product test no longer excludes p=41: the mixed nonzero-weight test has witnesses in ratios 13 and 18 (and their negatives). This is a limit of this choice of product factors, not an admissible word on the full wheel through 41.
