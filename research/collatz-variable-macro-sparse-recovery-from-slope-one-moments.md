@@ -1,0 +1,17 @@
+# A single Collatz receipt recovers all sparse break positions without knowing macro lengths
+
+Extend the [fixed-point-centered variable-clock centroid](https://github.com/eliottcassidy2000/math/blob/68433217843300199338f1d6d2db2785abc56552/research/collatz-slope-one-variable-clock-centroid-without-duration.md). The macro indices i_j are 0,1,2, standing for 0,2,4 broken gaps. The macro lengths may vary without being reported. Let R_j be the cumulative number of length-ell units from the start of macro j to the end; these positions are distinct. The output recovers the marked break counts as a function of these **elapsed positions**, not the invisible partition of the neutral gaps.
+
+In the same modular height coordinate z centered at x_*=s·601/1805, put a=1−Qκ and u=delta/q, both known (κ and u are units mod Q). Constrain the supplied starting receipt by z_start=0 mod Q^d; this remains compatible with every prescribed finite dyadic word by CRT. The actual total duration T then disappears modulo Q^d, and
+```
+D = u^(-1) z_end = sum_j i_j (1−Qκ)^(R_j)  mod Q^d.
+```
+Write W_l=sum_j i_j binom(R_j,l). The binomial theorem gives D=sum_(l=0)^(d−1) (−Qκ)^l W_l mod Q^d. If Q exceeds known upper bounds on the W_l, extract W_0 as the least residue mod Q. Subtract its full contribution, divide by −Qκ, and repeat at the next lower precision. This is a triangular recovery, not an assumption that modular digits have no carries. The result is the first d **exact** binomial moments even when T and the individual macro lengths were not reported. A fixed bound M>=T gives W_l<=2M binom(M,l) so for fixed d one can choose Q of logarithmic bit size in M within the explicit wheel family.
+
+## Sparse exact recovery
+
+Assume at most r macros have nonzero symbols. Then **d=2r layers** suffice for all their elapsed positions and symbols. The recovered binomial moments span the ordinary moments through degree 2r−1, since binom(X,l) is a polynomial of degree l with nonzero leading coefficient. If two candidate weighted configurations of support at most r had the same moments, subtract them and collect their nonzero signed coefficients at distinct positions. There are at most 2r such positions. On each take a Lagrange polynomial of degree at most 2r−1 that is 1 at that position and zero at the others. Moment agreement would make that nonzero coefficient vanish. Hence the solution is unique. One may reconstruct it by enumerating supports within the supplied bound; the statement concerns precision, not an optimized algorithm.
+
+At r=2 the four-layer bound is **sharp** for these symbols. Compare a unit at reverse position 1 and a double at 4, against a unit at 5 and a double at 2. Both have total weight 3, first moment 9 and second moment 33, but the third differs. These are actual variable-clock schedules: take a macro of one length-ell unit at each position from 5 down to 1 and set the other symbols to zero. With the same centered starting receipt the two paths have identical endpoints mod Q³ for every such Q. Both lift to genuine finite paths by the parity cylinder and CRT, and a common preliminary buffer can enforce a finite no-descent test.
+
+For unrestricted support the higher moments do not recover arbitrary order at fixed d. The useful distinction is that the same receipt really does locate *all* nonzero macros when their support is sparse, without replacing unknown durations by an assumed fixed grid of ordinal positions. No fixed-seed Collatz convergence claim follows.
