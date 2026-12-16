@@ -1,0 +1,3 @@
+# Full-index precision with unreliable whole jets
+
+[Proof and sharp thickness frontier](https://github.com/eliottcassidy2000/absolute-shtuka/blob/9b36451e3ef9892996676a5ec4d610115c2aebf0/sources/project04-faulty-full-index-sharp-total-thickness.md). Remove the largest 2t+h lengths from a fixed bank, for t wrong jets and h erased jets. The remaining sum must exceed the degree, or equal it with every remaining length divisible by the prime-to-characteristic radical of the degree. Balance the smallest lengths before paying for the largest k, and compare the strict-volume and exact-volume optima. No specialization claim.
