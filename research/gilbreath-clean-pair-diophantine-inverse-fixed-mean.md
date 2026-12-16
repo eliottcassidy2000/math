@@ -45,3 +45,8 @@ if(integerRows!==13||out.map(row=>row.slice(0,2).join(",")).join(";")!==
 if(115*out[0][2]*out[0][3]!==217*out[3][2]*out[3][3])throw Error("ratio");
 console.log(out);
 ```
+
+
+## The later 29/5 comparison also exhausts its mean
+
+For the [through-10,000 best swap](https://github.com/eliottcassidy2000/math/blob/fa0af6598fe5e1c001ce958cbfb416d84e5af019/research/gilbreath-clean-tail-equal-mean-prime-pairs-through-ten-thousand.md), substitute u=25, v=9072 in the exact procedure above. There are five allowed-count divisor pairs. Only (378,9048) and (546,1080) give clean prime pairs on this row: (389,9059) and (557,1091). Consequently 29/5 is also global at **that** survival, 9047/9072, with no cutoff in the prime sizes. This makes no assertion about how large the ratio can get at a different mean.
