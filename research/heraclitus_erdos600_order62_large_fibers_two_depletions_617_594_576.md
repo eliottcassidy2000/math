@@ -177,3 +177,29 @@ const W=[[6,1,3,2,2,2,1,3,2,3,3,2,2,3,2,2,2,2,2,2,2,2,2,2,3,2,2],[6,1,2,2,2,2,0,
 const want=[[62,617,142,475],[62,594,108,486],[62,576,84,492]];
 for(let i=0;i<W.length;i++)if(String(verifyGraph(W[i]))!==String(want[i]))throw Error("attainment");
 ```
+
+## Further local sharpening: the (6,6,6) maximum is 72 or 73
+
+The 76 upper bound suffices for the global table. Link non-isolation and the geometry of the missing board edges give the stronger bound 73. Write T for the largest board edge count and look at the six vertices on the opposite fiber. Their link shore sizes i,j satisfy max(i,j)≤2min(i,j), by minimum degree one and maximum degree two in each nonempty link. In particular, if an opposite vertex has degree 7, its link has shores (3,4); if it has degree 8, its shores are (3,5), (4,4), or (5,3). Call a row or column of the chosen board heavy if it has at least two missing edges.
+
+* If T≤24, the total is ≤72. If T≥29, the earlier board bound gives opposite degrees ≤7. A degree-seven link would have shores (3,4) and forces T≤30. Thus at T=29 or 30 the bound is ≤72, and at T≥31 degree ≤6 also gives ≤72.
+* If T=28, a degree-eight link must use a 4×4 rectangle containing all eight missing edges, exactly two in each row and column. Those same four rows and columns are forced for every degree-eight link; any occupied edge of the rectangle permits at most two such links. The opposite degrees therefore sum to ≤44 and the total to ≤72.
+* If T=27 and the total were ≥74, at least five opposite vertices would have degree eight. A 3×5 link must contain all nine missing edges, at least three per selected row. This rules out 4×4 degree-eight links (no other heavy row) and the opposite 5×3 type (the common 3×3 rectangle would consist entirely of missing edges, leaving isolated link columns). All degree-eight links would then have the same orientation, so five provide 25 edges to one board shore; the last vertex, of degree at least seven, has at least three neighbors there. This contradicts that every board has ≤27 edges. If there is no 3×5 or 5×3 type, the 4×4 links all use the same heavy rows and columns (there are at most four of each with nine missing edges), so at most two of them are possible. Thus the total is ≤73.
+* If T=26 and the total were ≥74, all six opposite vertices would have degree eight. A 3×5 link contains at least nine of the ten missing edges, at least three per selected row. This again prevents 4×4 links. If both orientations 3×5 and 5×3 occurred, their intersection 3×3 rectangle would contain at least eight missing edges. At least two of its columns would be wholly empty on these three rows; the 3×5 link can omit only one of the six columns, a contradiction to non-isolation. All six links would consequently have one orientation, giving 30 edges to one shore. In the remaining case all links are 4×4. There are at most five heavy rows and five heavy columns. If either side has only four heavy positions, all links share that set, and any used opposite-side position can appear in at most two links (it then has the same nonempty neighborhood). This would give at most ten selections, instead of the required 24. If both sides have five heavy positions, the ten missing edges give each of those positions degree exactly two in the missing graph. A 4×4 link would omit one heavy column; its two missing neighbors cannot both be in the single omitted heavy row. At least one selected row would then have degree >2 in the link. This excludes 74.
+* At T=25, degree ≤8 gives at most 73 directly.
+
+For 72 edges, label all three shores mod 6. The allowed differences from the first shore to each of the other two are {0,1,3,4}, and the differences from the second to the third are {1,2,4,5}. All 72 edges lie in exactly two triangles, as the following verifies. This lower construction and the upper bound do not decide 72 versus 73. Neither changes any of the exact global two-depletion caps above.
+
+```js
+const mod=x=>(x%6+6)%6,A=[0,1,3,4],B=[1,2,4,5];
+const E=new Map();
+for(let i=0;i<6;i++)for(let j=0;j<6;j++){
+ if(A.includes(mod(j-i))){E.set(`0,${i},1,${j}`,0);E.set(`0,${i},2,${j}`,0);}
+ if(B.includes(mod(j-i)))E.set(`1,${i},2,${j}`,0);
+}
+for(let i=0;i<6;i++)for(let j=0;j<6;j++)for(let k=0;k<6;k++){
+ const T=[`0,${i},1,${j}`,`0,${i},2,${k}`,`1,${j},2,${k}`];
+ if(T.every(e=>E.has(e)))for(const e of T)E.set(e,E.get(e)+1);
+}
+if(E.size!==72||[...E.values()].some(t=>t!==2))throw Error("circulant page");
+```
