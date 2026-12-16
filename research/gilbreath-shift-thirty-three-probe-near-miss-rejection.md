@@ -56,3 +56,18 @@ for(const [a,x] of A)for(const [b,y] of A)if(a!==b)
  }
 if(count!==12||best!==22||orders.length!==2)throw Error("menus")
 ```
+
+## Certificate-only postscript
+
+The [completed large-start screen](https://github.com/eliottcassidy2000/math/blob/f4d8313f7d79e43e42b911e01c56396b4ad1dbf2/research/gilbreath-shift-thirty-four-completed-screen-union-and-near-miss-certificates.md) adds two large starts with published primality certificates at offsets 64 and 16 respectively. If the two high rows use **only these published certificates**, both probes are mandatory. Together they hit low rows 2 and 8 (one-based); no two other probes cover the remaining low rows. There are 81 three-probe completions, so this certificate-only catalogue costs exactly five probes, e.g. (16,64,4,184,388). It has thirteen rows rather than twelve and does not rely on probable-prime status. This is optimal for the published masks, not a claim that there are no other prime offsets at those two starts.
+
+```js
+const marked=M[I.indexOf(16)]|M[I.indexOf(64)]
+let two=0,three=0
+for(let i=0;i<I.length;i++)for(let j=i+1;j<I.length;j++){
+ if([I[i],I[j]].some(x=>x===16||x===64))continue;
+ const z=marked|M[i]|M[j];if(z===2047)two++
+ for(let k=j+1;k<I.length;k++)if(I[k]!==16&&I[k]!==64&&(z|M[k])===2047)three++
+}
+if(marked!==130||two!==0||three!==81)throw Error("certificate-only catalogue")
+```
