@@ -90,3 +90,30 @@ for(let e=30;e<=35;e++){
 }
 ```
 Thus the grid-only uniqueness cutoff in this proof is **30** internal packet edges per sign. For e=29 the budget permits twelve ambiguous columns, exactly where the same-shore six-cycle obstruction no longer follows from the number of occupied rows. This is a new surviving comparison case, not a counterexample.
+
+## The twelve-cell frontier at e=29 is also rigid
+
+At e=29 the budget is 566 and at most twelve cells have a>=5 (thirteen need 598). If at most eleven are ambiguous the preceding structural arguments still apply: for U the bounds e<=31 and at most six weak rows suffice, and for S the one-weak-shore arithmetic loop can include e=29 as well. In that loop the only extra cases after l>=2 are (7,2), (8,2), (8,3), (9,2), (9,3). Each is impossible because every changed row loses at most floor(l/2) edges, whereas the l strong columns need 5l losses.
+
+It remains to treat exactly twelve ambiguous sites. Degrees still agree: five gaining (or losing) packets would need a union of at least fifteen sites, and any degree change therefore gives one to four gaining/lost five-blocks on each sign; the equality N ΔK=0 rules that out as before. A weak packet has at least four lost grid neighbors, and there are at most nine weak packets per sign: ten four-subsets in twelve cells must share at least 48 pairs counted with multiplicity (eight cells of multiplicity three and four of multiplicity four minimize this), more than the 45 distinct packet pairs. All twelve high targets cost at least 144, and their negative sources cost at least 420, leaving just two defect units for other expenses. A strong U row would have a>=5 and itself cost at least 12, impossible. A weak U row with k>=2 lost entries would have a>=2 (positive b), and would have at least four old contacts to the high grid sites. Their required negative mass would then exceed 276 by at least four, forcing at least eight more defect units, also impossible. Consequently any U trade reduces to alternating cycles of single losses and gains on at most nine packets.
+
+The four-cycle argument still applies, since it needs only t<14. A six-cycle forces at least twelve occupied coordinate lines by its three-block projection. An eight-cycle actually needs more than twelve: the four blocks of an alternating shore have union of size at least 20−6=14 if no common point is outside the occupied lines; if one common point is outside, all four pairwise intersections are exhausted and the sixteen other points are distinct. Thus only the six-cycle could survive, with all twelve grid cells in distinct coordinate lines. In that case the margin difference on a coordinate line is a cyclic difference of three membership bits on each parity shore, so it has at most one negative entry per parity shore, hence at most two lost five-packets at the grid cell on that line. Any changed K column needs at least five losses. This contradiction freezes U.
+
+For S call a changed row weak when it loses fewer than five neighbors. If weak packets are present on both shores, then D occupies exactly eight row labels and eight column labels: each weak packet has an opposite margin varying on at least eight labels, while its fixed own margin pairs at least eight cells into four same-coordinate pairs, leaving at most eight distinct labels in that direction. There are therefore singleton coordinate lines in both directions. A changed cell on a singleton row cannot change its plus-packet set (U+ is fixed); any minus packet changing there must be an altered S-column, since otherwise its opposite-anchor margin on that singleton row could not change. Thus there must be at least five altered S-columns. Likewise there must be at least five altered S-rows. However each shore has at most two weak packets: the four doubled coordinate lines (and four singleton lines) are forced by equality in the bound of eight distinct labels, so their weak packets choose one cell from each of four pairs. Two such choices can agree in at most one pair (no four-cycle); among three choices on four binary pairs at least four pair agreements would result, exceeding the three allowed. The integer pair census with w=2 on both shores allows only changed banks of size at most two, impossible.
+
+If there are weak packets on at most one shore, use w=9 on that shore and w=0 on the other. The same integer inequalities at e=29, with l>=2 and the degree condition 5l<=k floor(l/2), leave only (k,l)=(10,4). In that case every one of the ten changed rows must lose exactly two entries, since the four strong columns require at least twenty losses and there are at most two per row. Thus all ten rows would be weak, exceeding nine. This fixes S and hence K at 29 as well. Both terminal checks are reproduced by:
+```js
+const B9=(x,w)=>2*x*x+18*x
+ -9*Math.max(0,2*x-2*w-29)-9*Math.max(0,25*x-6*w-955);
+for(const [w,v] of [[2,2],[9,0]]){
+ const z=[];
+ for(let k=1;k<=29+w;k++)for(let l=1;l<=29+v;l++){
+  if(90*(l-v)>B9(k,w)||90*(k-w)>B9(l,v))continue;
+  if(v===0&&(l<2||5*l>k*Math.floor(l/2)))continue;
+  z.push([k,l]);
+ }
+ const want=v?[[1,1],[1,2],[2,1],[2,2]]:[[10,4]];
+ if(JSON.stringify(z)!==JSON.stringify(want))throw Error([w,v,z]);
+}
+```
+Therefore the grid-only reconstruction now holds for e>=29. The gain uses the negative-source budget twice: it limits the number of candidate cells, and at the twelve-cell frontier it also prevents the higher-degree packet switches that a bare positional decoder would allow.
