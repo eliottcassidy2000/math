@@ -1,0 +1,19 @@
+# The next Gilbreath sign digit transports within Hamming slices
+
+[The Boolean face ledger](https://github.com/eliottcassidy2000/math/blob/f7ea3b6ee00f2f747dd41e1dfbe4c061f69fcb0d/research/heraclitus_gilbreath_dyadic_wall_sign_ledger_boolean_face_ranks_20261214.md) describes the mod-four perturbations of the frozen sign coefficient row for P=2^r source cells and P−1 comparison steps. A gate with even downstream path count is invisible there. At the next digit, the isolated perturbations of these invisible gates span a different geometry: the even masks **on each Hamming-weight slice**, of exact rank 2^r−r−1.
+
+## One toggle at an invisible gate
+
+Fix any reference signs (including actual signs if measured); compare them to the signs with just gate (u,i) toggled, at step u from the sources. The coefficient difference is minus twice the signed downstream path count times the signed incoming coefficient row of that gate. The unsigned downstream count is N=binom(P−1−u,i). Its parity is independent of the signs. If N is even, the entire individual coefficient difference is divisible by four. Divide by four and reduce modulo two to read the next digit.
+
+For a general reference sign assignment, the signed downstream count S need not equal N modulo four. Thus the result below is first stated for the all-positive transport, then transferred relative to a measured reference with the exact caveat. For the all-positive transport the individual divided mask is zero unless v₂(N)=1, and in that case is the coefficient mask of z^i(1+z)^u over F₂. The all-positive reference here means all *transport edge* signs are positive, or any reference related to this by endpoint/node sign changes, not an assertion about which comparisons occur on a prime array.
+
+## One carry equals one adjacent swap
+
+Write n=P−1−u, so its r bits complement those of u. By the factorial valuation formula, v₂(binom(n,i)) is the number of carries when i and n−i are added in binary. Exactly one carry must be created at some position j and stopped at j+1. At j, n_j=0 and i_j=1, so u_j=1. At j+1, n_(j+1)=1 and i_(j+1)=0, so u_(j+1)=0. Away from these positions i has ones only where u has zeros.
+
+The monomials of z^i(1+z)^u are indexed by i+b for submasks b of u. Fix all bits of b other than b_j. The two remaining indices differ precisely by replacing 10 with 01 at the adjacent positions j,j+1, read in increasing bit order. All other bits of the index are identical. Thus each mask consists of disjoint adjacent-swap edges. Conversely, every adjacent swap occurs on its own by taking u=2^j and choosing the remaining fixed bits of i arbitrarily. Those edges connect all words of each Hamming weight (move the ones successively into sorted position). Edge vectors on a connected component span exactly its even-weight binary masks: sum the edges along a path to toggle just its endpoints. There are r+1 components, so the rank is P−r−1. This is a statement about the span of single-gate responses, not about toggling many gates nonlinearly.
+
+## What changes for actual frozen signs?
+
+For an invisible gate and an arbitrary reference, the individual response mask is the same z^i(1+z)^u multiplied by S/2 modulo two. This follows because the signed incoming coefficients have unchanged parity. In other words, the *shape* of a single-gate response is still fixed, but its activation now needs the next digit of the downstream return. The quotient S/2 mod 2 equals N/2 plus the parity of the number of negative downstream paths. In particular the Hamming-slice law applies to the all-positive reference, not unconditionally to the actual primes; nor does it say that frozen sign changes can be implemented by a prime tape. This isolates exactly which downstream datum is needed to test where the apparent transport between slice weights can enter.
