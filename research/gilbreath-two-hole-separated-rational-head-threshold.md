@@ -1,0 +1,11 @@
+# Two holes can cost an extra head slot
+
+The [single-hole modular programming result](https://github.com/eliottcassidy2000/math/blob/179aff7602d7e320f5ad1de0765eb520ae17a6e5/research/gilbreath-constant-tail-arbitrary-fringe-multiplier-programmability.md) lets the head depend on the prime. Here the head is fixed over Q and strictly increasing below its plateau. For two named holes, simultaneous programming has a different exact budget.
+
+Let h be head length, and let w_1>…>w_k>0 be prescribed rational numbers with w_i/w_(i+1)>h. The desired forbidden slopes are −w_i (the assertion is containment, not that no other slopes are forbidden). For a head with positive strictly decreasing deficits D_0>…>D_(h−1)>0 relative to the plateau, a hole at j=h−2 or h−1 is filled at slope −w precisely when D_u=w(j−u). Then all k slopes can be made to fill both holes exactly when **h≥2k+2**.
+
+**Proof.** The two holes for a slope require distinct head slots and can only use positions u<h−1. A slot used by w_i cannot also serve w_l, since the positive denominator j−u is an integer in [1,h−1] and the slopes are separated by more than h. Moreover all used deficits for w_i are larger than every used deficit for w_(i+1), so the k pairs appear in that order. This already rules out h≤2k. At h=2k+1 the first h−1 slots must all be used. The last slope must use u=h−3,h−2; at u=h−2 only j=h−1 works. That forces j=h−2 at u=h−3, and the two deficits tie, violating strictness.
+
+For h≥2k+2, use consecutive pairs u=2i,2i+1, indexed i=0,…,k−1, in descending order of w. Use j=h−1 in the even slot and j=h−2 in the odd slot. Both deficits are positive and they fall by 2w within each pair. Across pairs the separation guarantees strict decrease. Fill unused positions with any strictly decreasing positive continuation. Rational data can be scaled to integers. Conversely, for any fixed data, its exact equality tests survive reduction at all but finitely many primes (clear denominators and exclude the primes dividing nonzero differences).
+
+If a nondecreasing head is allowed, the marginal h=2k+1 works by permitting the single final tie. Thus the extra slot is a real cost of monotonicity at the final pair, not an artifact of CRT. This does not claim a restriction on heads that are allowed to vary with p. It does not produce a prime packet.
