@@ -22,3 +22,7 @@ Distinct formal switches really are distinct after lifting to K in this model: t
 ## A smaller bound without the separable-read restriction
 
 There are 16,040,025 formal switches. For an arbitrary pooled binary linear sketch, take m independent uniform linear functionals of the 45×45 grid. Every nonzero grid difference survives unless all m answers vanish, an event with probability 2^(−m). Including zero among the desired codes leaves binom(16040025+1,2) possible collisions, which is less than 2^47. Thus a **47-bit** fixed linear sketch exists. The method of conditional expectations also gives a deterministic construction: assign the binary entries of the read vectors one at a time to avoid increasing the expected number of collisions, which starts below one. This bound concerns arbitrary linear reads; the 52-bit construction above gives a small number of explicit separable field evaluations.
+
+## Concurrent improvement
+
+[The universal Frobenius sketch](https://github.com/eliottcassidy2000/math/blob/88ad5532cae470247eea660737ee438e7a5787d5/research/moore57-two-switch-universal-frobenius-sketch.md) gives the stronger universal upper bound of 44 bits. The 24-bit counting lower bound above still applies; the larger constructions are retained as alternate proofs only.
