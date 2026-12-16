@@ -49,3 +49,25 @@ Here x and y are the possible vertices after zero and one lies respectively. Eac
 There is a second, independent exact 3→5 in regular geometry. For a regular face/vertex symbol {p,q}, with p,q≥3, the Euclidean condition 1/p+1/q=1/2 gives (3,6),(4,4),(6,3). The spherical condition >1/2 gives (3,3),(3,4),(4,3),(3,5),(5,3). Duality leaves one item fixed and swaps two pairs in the spherical list. The triangular and hexagonal flat pair becomes the triangle/valence-five and pentagon/valence-three pair; along the q=3 edge, the square and triangle give the cube and tetrahedron. These are Euler-curvature constraints, not properties of the query recurrence. Petersen is not the edge graph of a Platonic solid. Its five spokes and the five spherical symbols are different exact fives.
 
 The useful shared principle is to preserve **which two witnesses overlap**. For the independent physical Collatz bands the overlap data are absent and the costs are 3G fixed and 2G adaptive for G≥3. For a cubic graph the geometric overlap is intentional; the distance formula prices it, and feedback dispenses with some of the fixed-bank edges. This gives a clean model for asking which overlaps could be realized by actual table cells, not a proof that those overlaps exist.
+
+## Fixed spoke-label budget: eleven, not twelve
+
+For the spoke label, only pairs from different spokes need distance three. The exact fixed optimum is checked by the following full 15-position enumeration.
+
+```js
+let best=16, minimumBanks=0;
+for(let mask=0;mask<1<<15;mask++){
+ const k=pop(mask); if(k>best)continue;
+ const words=Array(10).fill(0);
+ for(let j=0;j<15;j++)if(mask>>j&1){
+  const [a,b]=E[j];words[a]|=1<<j;words[b]|=1<<j;
+ }
+ let ok=true;
+ for(let a=0;a<10;a++)for(let b=0;b<a;b++)
+  if(a%5!==b%5&&pop(words[a]^words[b])<3)ok=false;
+ if(!ok)continue;
+ if(k<best){best=k;minimumBanks=0;} minimumBanks++;
+}
+if(best!==11||minimumBanks!==5)throw Error([best,minimumBanks]);
+```
+Thus the two read tariffs are 11 fixed versus 9 adaptive for the spoke, and 12 fixed versus 10 adaptive for the full vertex. This is not a comparison with the separate [tetrahedral holonomy](https://github.com/eliottcassidy2000/math/blob/cedf7055d94ffce1c82f723c2e4cc4d769c8962b/research/weil-moore-tetrahedral-five-distinct-holonomy-reads.md) or [cut-check model](https://github.com/eliottcassidy2000/math/blob/3c93901903d0352656f87677585f674bdd05b78c/research/moore-cycle-to-petersen-one-fault-cut-checks.md), which have different legal queries.
