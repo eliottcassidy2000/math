@@ -61,3 +61,23 @@ Distinct reduced fractions with denominators ≤n differ by at least 1/n². Each
 The two mechanisms are distinct: the first checks grid distances to finitely many rational centers, while the second counts all possible finite carry addresses even when the phase set is no longer a pair of windows. None of this estimates the number of actual prime runs.
 
 Archive comparisons: the [signed Collatz compactification](https://github.com/eliottcassidy2000/math/blob/main/research/collatz-split-compactification-survivor-boundary.md) keeps a long itinerary separate from the integer actually reaching the boundary; the [renormalized Witt clock](https://github.com/eliottcassidy2000/math/blob/406ab9e46159bfd6916bab3a6542228e347463bd/research/rh-witt-moving-cutoff-renormalized-integral-clocks.md) explains why the retained degree scale must move with precision; and the [24/25 signed clock atlas](https://github.com/eliottcassidy2000/math/blob/6d16e1d2af57e159d30215de22db2308337aaaf6/05-knowledge/results/twenty_four_twenty_five_signed_clocks_20261209/README.md) separates a continuous sign margin from what a discrete knot can certify.
+
+## Interpolation in the height exponent: an explicit entropy staircase
+
+The Farey proof also gives quantitative intermediate lower bounds, rather than only the two endpoints. For integer r≥2 define
+
+    δ_r = (1/3)(1−4^(−r))/(1+4^(−r)),
+    t_r = 1/(3−4δ_r),
+    d_r = log(λ_r)/log 4,
+
+where λ_r is the unique number in (1,2) satisfying (\lambda_r^r=1+\lambda_r+···+\lambda_r^{r-1}). If
+
+    liminf log(Q)/log(n) > 1/(1−d_r),
+
+then the forced primorial lower exponent is at least t_r. The same conclusion holds at equality if (Q≥n^{1/(1-d_r)}(\log n)^C) with (C>1/(1-d_r)).
+
+Indeed an arc shorter than δ_r forbids an r-run of one carry sign. Binary strings avoiding a prescribed r-run grow at rate λ_r: divide at the occurrences of the opposite letter, with each new block having any length 1 through r, which gives the r-step Fibonacci recurrence (initial/final incomplete blocks only change a constant). Therefore the cover of allowed phases has O_r(Q'^d_r) intervals of length O(1/Q'), with (Q'\) the retained tower height, truncated to scale n² if necessary. The number of eligible prime denominators through n is at most
+
+    O_r(Q'^d_r (1+n²/Q')).
+
+For Q'≤n² this is O_r(n² Q'^(d_r−1)), which is o(n/log n) under either displayed growth condition. The fixed-cutoff prime number theorem then forces the exponent t_r by allowing the normalized prime threshold to approach it from below. For r=2 this gives exponent 17/31 already above tower-height power (1/(1-\log_4\varphi)≈1.532); for r=3 it gives 65/111 above power about 1.784. As r increases, the thresholds approach the quadratic scale and 3/5. These bounds are lower bounds for actual prime-grid phases, not just a count of continuum components.
