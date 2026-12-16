@@ -1,4 +1,6 @@
-# Deleting two Moore rows reveals the entire hidden matching cycle type
+# Two erased Moore rows: exact 3- and 5-primary compression by matching cycles
+
+The two-row spectral identity below was independently obtained in parallel in [this proof](https://github.com/eliottcassidy2000/math/blob/84ecec1596886e9581da1d5454320298ef635c70/research/moore57-two-deleted-rows-marked-resolvent-cycle-type.md); it is the baseline for the separate local Smith calculation here.
 
 Assume a degree-57 diameter-two Moore graph exists. In the [56×56 edge-rooted grid](https://github.com/eliottcassidy2000/math/blob/965b89aa4c6c0a3ce97db39319bbb6ffe21c517f/05-knowledge/results/moore_fixed_order_spectra_20261124/EDGE-ROOTED-GRID-AND-NATIVE-WINDOW.md), choose any pair of rows. Identify their 56 cells using the common column labels and let P be the direct matching permutation. Let D be adjacency on the 3,024 cells left after erasing both rows. Then
 `det(zI−D)=(z−53)(z+1)^53(z−7)^1507(z+8)^1298 · det_{1^⊥}(((z+1)^3−3(z+1))I+P+P⁻¹).`
