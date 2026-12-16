@@ -1,0 +1,15 @@
+# A physically marked interior return breaks the padded macro swap
+
+The [equal-duration endpoint alias](https://github.com/eliottcassidy2000/math/blob/c739496ec787904876d99b44846095bbab4e240e/research/collatz-variable-macro-order-padding-obstruction.md) hides a swap outside every fixed bank of start/end residues. An interior marker can separate it without recovering either macro length or the full order. On the [0/2/4 break alphabet](https://github.com/eliottcassidy2000/math/blob/05a092e77c645b19b5119076e127cc750797f2b4/research/collatz-ternary-break-counter-common-modulus-unequal-macros.md), take the **first return to the initial table residue mod five at a core boundary**, after the named beginning of the swapped pair. At that boundary, **one mod-seven receipt** identifies the first symbol. This works whenever the first macro has at least five cores, including the arbitrarily padded endpoint-alias construction. One needs the mod-seven starting receipt, not the initial height.
+
+## The marker ignores the symbol; the read keeps it
+
+The neutral core on magnitudes is F(x)=(243x+s·601)/2048 with sign s. Its alternatives are F_i(x)=F(x)+iδ for i=0,1,2, where δ=s·1140/2048. Write λ=243/2048. Modulo five, λ=1, δ=0, and the neutral intercept is 2s. Hence *every* core endpoint adds 2s to the magnitude or 8s to its table size 4x+s. At core boundaries the first positive return to the initial table residue mod five is at the fifth core, independent of the chosen symbol and all later padding. Core boundaries are part of the named read: each core has five odd hops, and the claim is not about scanning arbitrary intermediate odd states for an unmarked return.
+
+Because the symbol occurs at the first core of the macro, the state at that first mod-five return is
+```
+x_5 = F^5(x_0) + i δ λ^4.
+```
+Modulo seven, both δ and λ are units. The initial mod-seven table receipt determines x_0 mod seven, so the three possibilities are distinct and decoding i is immediate. This distinguishes 0,1,2 from 0,2,1 at the named onset of their differing pair, with no need for the second macro's length, total duration, or position moments. A combined mod-35 register can implement both the marker and the query, but only the marked interior observation needs to report the mod-seven value.
+
+This is not in conflict with the endpoint impossibility: the two histories are queried **before** the later symbol commutes away the difference. It also does not supply the location of the first differing macro when no interior comparison has been named. It bridges the [unknown-duration elapsed moments](https://github.com/eliottcassidy2000/math/blob/e72784cbf28ea2bd3313bcb948b5c140dbf49db2/research/collatz-unknown-macro-lengths-physical-moments-from-one-receipt.md) and the [prime sparse-order read](https://github.com/eliottcassidy2000/math/blob/5dabbf9db1873ac07b63f28ab5aed2eaae5d4599/research/collatz-single-prime-sparse-packet-location.md): a physically named return can replace a duration bound for this local two-candidate question.
