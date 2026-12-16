@@ -1,0 +1,14 @@
+# Sparse binary cycle nullities recover the doubling census, not the odd units
+
+**Conditional on the 90-site equality chart.** The [bare named grid recovers the two support-cycle graphs](https://github.com/eliottcassidy2000/math/blob/e019afb6773f5679d5332b6777303ebd0dbb8b90/research/weil-moore57-pair-grid-recovers-both-support-cycle-graphs.md) by its zero between-strip counts. Here once one sign's sparse cycle adjacency C is available, there is no need to form the 45-by-45 five-packet Gram or enumerate the full list of cycle lengths to obtain its dyadic doubling census. No minimum grid-read count is claimed.
+
+Let c be the number of cycle components (available by the rank of the sparse vertex-edge incidence). Over F2 let
+```
+a_0 = c;  a_j = nullity(C^(2^(j−1)))                     for j>=1;
+b_j = nullity((C+I)^(2^j))/2                              for j>=0.
+```
+For a cycle of length l with d=v₂(l), these terms contribute min(2^j,2^d) to a_j and, if 3 divides l, to b_j; otherwise its b_j contribution is zero. Indeed on that cycle use the shift S, with C=S+S^(-1). In characteristic two C=(S+1)^2/S and C+I=(S²+S+1)/S. The polynomial S^l−1 contains the factor S+1 with multiplicity 2^d, and the quadratic factor with multiplicity 2^d exactly when 3 divides l. Taking nullities is the polynomial gcd degree in F₂[S]/(S^l−1). The formula for a_0 uses the number of components rather than a fractional operator power.
+
+Thus (a_j−a_(j−1))/2^(j−1) counts the cycles with d>=j, and (b_j−b_(j−1))/2^(j−1) counts those also divisible by 3. Also b_0 counts all cycles divisible by 3. Successive differences give the exact counts at each d. Perform this independently on both shores if the sign-specific profiles are wanted. For 45 vertices per shore only a handful of exponents can occur. These profiles suffice for the [full joint dyadic Smith list and determinant valuation](https://github.com/eliottcassidy2000/math/blob/c121752981be87b7ad191652b3d4388eb9f71827/research/moore57-support90-joint-exterior-gram-smith-at-two-and-seven.md), including its constant correction. The procedure extracts a census without retaining each cycle's length, not a claim that the full graph could not recover more.
+
+They **do not** determine the determinant unit asked about in [the normalized integer recurrence](https://github.com/eliottcassidy2000/math/blob/eee62279385bd4ecdbcc46179f6121ee11b7f8d8/research/moore57-support90-normalized-determinant-unit-at-target-precision.md). The one-sign cycle lists (5,13,27) and (5,19,21) give identical a_j,b_j for all j. Both marked-sign determinants have valuation 8, but their odd parts are 31 and 15 modulo 32. Indeed, with R_0(t)=2, R_1(t)=t and R_(n+1)=tR_n−R_(n−1), the determinant is 19/10 times the product of (R_l(7)−2)(R_l(8)−2(−1)^l) over lengths. The odd starts themselves carry information beyond the counts of doublings. These are symbolic allowed profiles, not actual Moore realizations.
