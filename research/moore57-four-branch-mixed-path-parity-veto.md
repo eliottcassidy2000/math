@@ -1,0 +1,14 @@
+# A four-branch mixed path is impossible before forming its Gram block
+
+Following the [three-branch cancellation](https://github.com/eliottcassidy2000/abstract-structures/blob/ca51ab156e3989db12475dbac5062d6c80eb4b46/abstract-concepts/moore57-three-branch-conjugate-cancellation-floor-forty-four.md), take the same balanced sign marking of the 57 branches of a hypothetical degree-57 Moore graph. Let B be the zero-sum leaf adjacency, with B²+B=56I. For distinct branches i,j, the marked inner product of B²+B is the sum of the direct correlation and the 55 two-step route correlations, hence zero. A clean step maps the marked sign exactly to the other marked sign up to ±1. A two-step route having one clean step therefore has the correlation of the other step times that clean sign. The correlations are real.
+
+Suppose a–b–c–d is a **connected component** of the mixed support. Write α, β, δ for the three successive mixed correlations (all strictly between −1 and 1), and write u,v∈{−1,1} for the clean signs on a–c and b–d.
+
+- Between a and d the two exceptional routes are via b and via c; the other 54 terms are clean and sum to an even integer. The exceptional sum αv+δu lies strictly in (−2,2). Therefore αv+δu=0, equivalently αu+δv=0 after multiplying by uv.
+- Between b and c the exceptional terms are the direct correlation β, the route via a (αu), and the route via d (δv). The other 53 terms are clean and sum to an odd integer. But the exceptional sum is β by the first equation, and a mixed correlation cannot cancel an odd integer.
+
+Thus there is no four-vertex path component. This is a constraint on support itself, independent of the current total mixed count and independent of the spectrum of the component.
+
+The other four-vertex tree, a star, does have automatic conjugate cancellation. Each pair of leaves has only one two-step route with mixed steps, through the center; the other 55 terms are odd in total, so the transported leaf signs agree up to phase. All three incident correlations have a common magnitude a/14, 0≤a≤13. Write γ=1−a²/196. The unscaled leakage Gram has eigenvalues 0,0,3γ,3γ: the three leaf leakage vectors all lie on the same line with equal norm, and the center leakage vector is orthogonal with squared norm 3γ. For the full rational Gram eigenspace at 3γ, the two projector eigenvalues solve X²−X+3γ/225=0 and have discriminant numerator 10437+3a² over denominator 105². It lies strictly between 102² and 105² and is divisible by 3, unlike 103² and 104². So the conjugate pair occurs equally often, contributing no net rounding error. This includes any coincident copy of the same rational Gram eigenvalue, counted only once.
+
+Together these facts dispatch the four-vertex *trees* for rounding purposes (not the triangle or four-cycle). They do not alone raise the global all-affected floor of 44 or decide Moore-57 existence.
