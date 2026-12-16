@@ -26,3 +26,51 @@ feedback     2   4   5   7   8    10
 root mask    3   3   11  43  43   171
 ```
 The search uses all nonzero XOR masks, drops a split if either branch exceeds the remaining binary leaf budget, tries nearest-balanced splits then smaller masks first, and recurses on each branch. This finite check does not assert information-optimal feedback for every odd cycle.
+
+<details><summary>Exact parity-tree replay</summary>
+
+```js
+function tree(n){
+ const B=1<<n, P=Uint8Array.from({length:B},(_,q)=>{
+   let p=0;for(;q;q&=q-1)p^=1;return p;
+ });
+ const U=Array.from({length:B},(_,x)=>x)
+   .filter(x=>!(x&(x<<1))&&!(x&1 && x>>(n-1)&1));
+ const failed=new Set();
+ function go(S,d){
+   if(S.length===1)return S[0];
+   if(!d||S.length>1<<d)return null;
+   const key=S.join()+"/"+d;
+   if(failed.has(key))return null;
+   let opts=[];
+   for(let q=1;q<B;q++){
+     let k=0;for(const x of S)k+=P[q&x];
+     if(k&&k<S.length&&Math.max(k,S.length-k)<=1<<(d-1))
+       opts.push([Math.abs(2*k-S.length),q]);
+   }
+   opts.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
+   const seen=new Set();
+   for(const [,q] of opts){
+     let C=[[],[]];for(const x of S)C[P[q&x]].push(x);
+     const partition=C[P[q&S[0]]].join();
+     if(seen.has(partition))continue;
+     seen.add(partition);
+     const x=go(C[0],d-1);if(x===null)continue;
+     const y=go(C[1],d-1);if(y!==null)return [q,x,y];
+   }
+   failed.add(key);return null;
+ }
+ const d=Math.ceil(Math.log2(U.length)), T=go(U,d);
+ if(!T) throw Error("no tree");
+ for(const x of U){
+   let t=T,k=0;
+   while(Array.isArray(t)){t=t[1+P[x&t[0]]];k++;}
+   if(t!==x||k>d)throw Error("bad tree");
+ }
+ return [U.length,d,T[0]];
+}
+const rows=[3,5,7,9,11,13].map(tree);
+if(JSON.stringify(rows)!=="[[4,2,3],[11,4,3],[29,5,11],[76,7,43],[199,8,43],[521,10,171]]")
+ throw Error("unexpected replay");
+```
+</details>
