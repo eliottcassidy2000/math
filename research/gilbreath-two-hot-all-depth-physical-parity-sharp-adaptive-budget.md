@@ -5,7 +5,7 @@ The [two-hot stencil](https://github.com/eliottcassidy2000/abstract-structures/b
 d+2 if n+1 ≤ 2^d−d;
 d+3 otherwise.
 ```
-Thus the last d−1 widths in each dyadic address group need an extra read; n=8 needs 6, while n=15 needs 7. The [terminal-wall test](https://github.com/eliottcassidy2000/math/blob/9e5bb79c6a6eecb371d51de0879a6e334ef3943b/research/littlewood-gilbreath-two-hot-terminal-adaptive-parity.md) is a different decision problem. These are pooled reports, not literal named cells.
+Thus the last d widths in each dyadic address group need an extra read; n=8 needs 6, while n=15 needs 7. The [terminal-wall test](https://github.com/eliottcassidy2000/math/blob/9e5bb79c6a6eecb371d51de0879a6e334ef3943b/research/littlewood-gilbreath-two-hot-terminal-adaptive-parity.md) is a different decision problem. These are pooled reports, not literal named cells.
 
 ## Lower bound: the zero transcript asks for two colorings
 
