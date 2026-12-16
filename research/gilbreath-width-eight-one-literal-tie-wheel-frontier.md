@@ -107,3 +107,18 @@ function run(max){
 const check=run(1000000000);
 if(check.map(t=>t.hits).join()!=="4,7,13,13"||check.some(t=>t.clean)||check.map(t=>t.min).join()!=="12,17,14,14")throw Error("prime replay");
 ```
+
+## Keep as much of the actual prime witness as possible
+
+The known witness in increasing half-gap units is (1,2,3,4,5,6,10,17). Among wheel-admissible tapes with one literal tie, at least **five gaps must change**, and the exact shortest tape with just five changes has span **542**, uniquely up to reflecting the original and repaired tape together. It is
+
+```
+(1,2,3,7,15,32,72,139) in half-gap units,
+(0,2,6,12,26,56,120,264,542) in prime endpoint offsets.
+```
+
+The tie is (2,0), so all three genuine minority reversals remain. Its frozen reference is also the original witness's normalized reference, namely outer row-four negatives and the row-six negative at column 1. Thus the same 542 minimum applies if the reference may not be changed. Allowed starting residues modulo 3,5,7 are respectively 2,2,3; together with oddness this is 17 mod 210 for the increasing orientation. This is an admissible repair, not a consecutive-prime occurrence.
+
+**Why at most three old gaps can remain.** If the sole tie is in comparison row one, monotonicity forces its first comparison to be the tie. The starting half-gaps are equal, and the minimal remaining sequence comes from strict inverse summation: (1,1,2,5,11,21,36,57). From index three onward it already exceeds the old tape. If the sole tie is in row two it too must be at column zero, and the componentwise floor is (1,2,3,5,9,16,27,43). Only the first three gaps can survive. In any other row all three starting entries x,y,l are positive, and row three can contain at most one zero. Putting that zero as early as possible gives the componentwise floor (1,2,4,7,12,20,32,49), so at most the first two gaps can survive. These are elementary lower bounds before any wheel. To audit the wheel minimum with three gaps retained, in the first replay replace `if(zz.length===1)` by `if(zz.length===1 && zz[0]==="2:0" && x===1 && y===1)`, and replace the final assertions by `if(by["2:0"]?.[0]!==542 || by["2:0"]?.[1].length!==1) throw Error("five-edit frontier");`. The original cutoff 602 is sufficient.
+
+If no old gaps need be retained but the *frozen reference* is held fixed, the sharp one-total-tie span is **462**, with two normalized tapes. Besides the row-four minority tie in the main table, the equal-span majority-tie tape has increasing prime-unit gaps (2,6,12,22,36,60,116,208), with the sole tie at (3,1), and retains all three live minority reversals. This is why one must distinguish changing the reference, changing the true comparisons, and changing the physical gaps.
