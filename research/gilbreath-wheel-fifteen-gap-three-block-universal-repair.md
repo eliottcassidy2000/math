@@ -64,13 +64,15 @@ For any p≥7, one block can be realized from any nonzero starting point, since 
 
 The word-dependent seam positions are fixed before any prime other than 5 is handled. This is what makes CRT glue the physical finite tape rather than a family of differently cut words.
 
-## Sharper 21-gap window: four blocks, asymptotic rate 4/21
+## Sharper windows: 21 gaps in four blocks and 27 gaps in five blocks
 
 The same exact state test actually handles 21 eligible gaps in four blocks of length at most six, from every nonzero initial residue mod 5. This lowers the universal bound to
 
     4 floor((n−1)/21) + min(4, ceil(((n−1) mod 21)/4)) − 1
 
 defects. Concatenate 21-gap windows and take either the direct length-four packing or a truncated extension for the tail. The asymptotic upper coefficient is 4/21. The scan found 56,804 distinct increment words. The proof code below precomputes the exact transition of each block and each subset of its possible initial residues. Pruning a partial split when even filling every remaining block with six gaps cannot reach the endpoint is only a speed improvement. For 22 gaps four such blocks are **not** universal from a fixed nonzero start: the eligible word 11221211221121121121121 fails from x=1. This counterexample concerns this finite-window lemma, not the ultimate density of repairs with unrestricted block lengths.
+
+The next verified window improves the rate further: **27 eligible gaps always fit in five blocks of length at most six**, from any nonzero initial residue mod 5. The exact test checked 1,026,412 different increment words. The resulting ceiling is 5 floor((n−1)/27)+min(5,ceil(((n−1) mod 27)/4))−1 defects, hence asymptotic coefficient 5/27. A window of 28 gaps with five such blocks does fail: 11212121221121221121211212121 from x=2.
 
 ```js
 function search(n,K){
@@ -88,4 +90,7 @@ const good=search(21,4);
 if(good.failure || good.cnt!==56804)throw Error(JSON.stringify(good));
 const bad=search(22,4);
 if(!bad.failure)throw Error("expected failed longer window");
+const good27=search(27,5);
+if(good27.failure || good27.cnt!==1026412)throw Error(JSON.stringify(good27));
+if(!search(28,5).failure)throw Error("expected a 28-gap obstruction");
 ```
