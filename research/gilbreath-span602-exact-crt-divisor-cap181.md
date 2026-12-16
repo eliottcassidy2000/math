@@ -88,3 +88,30 @@ int main(int argc,char**argv){
 }
 
 ```
+
+## Finite endpoint screen on the cap-181 progression
+
+For indices 0≤j<2^22, trial division through 2011 leaves 152,425 candidates; just two pass strong base two at the first five endpoints, and none passes the first six. These are necessary tests for primality here, so no index in this finite scan is a witness. As before, this is not an exclusion for the entire progression (or for other cap-181 progressions).
+
+```js
+function screen(E,n,W,K){
+ const Z=new Uint8Array(K),P=[];
+ for(let p=2;p<=2011;p++)if(P.every(q=>q*q>p||p%q))P.push(p);
+ for(const p of P){const q=BigInt(p),w=Number(W%q),b=Number(n%q);if(!w)continue;
+  let inv=1;while(inv*w%p!==1)inv++;
+  for(const h of new Set(E.map(e=>(p-(b+2*e)%p)%p*inv%p)))for(let i=h;i<K;i+=p)Z[i]=1;
+ }
+ function strong(n){let x=1n,a=2n,d=n-1n,s=0;while(d%2n===0n){d/=2n;s++}
+  for(;d;d>>=1n){if(d&1n)x=x*a%n;a=a*a%n;}
+  if(x===1n||x===n-1n)return true;
+  for(let i=1;i<s;i++){x=x*x%n;if(x===n-1n)return true;}return false;
+ }
+ const count=Array(E.length+1).fill(0);
+ for(let j=0;j<K;j++)if(!Z[j]){const a=n+BigInt(j)*W;count[0]++;for(let i=0;i<E.length&&strong(a+2n*BigInt(E[i]));i++)count[i+1]++;}
+ return count;
+}
+
+const E=[0,4,9,16,28,49,88,165,301];
+const a=2279817609982243185748964345720707588279974837960989810509510046286755951n, W=5397346292805549782720214077673687806275517530364350655459511599582614290n;
+if(screen(E,a,W,2**22).join()!=="152425,11482,826,57,6,2,0,0,0,0")throw Error("endpoint screen");
+```
