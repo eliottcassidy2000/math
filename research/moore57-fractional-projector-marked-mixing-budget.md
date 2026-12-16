@@ -47,6 +47,12 @@ The implication uses e(28−e)≤27e for nonnegative integer e, and each L_ij≤
 
 There is an independent combinatorial check on the locations of the offending matchings. For a pair of branches the direct transport and its 55 two-step transports sum to the all-ones matrix. Their sign-vector correlations therefore sum to zero. If only one route mixed the colors, the other 55 correlations would be ±1, with odd integer sum; the one mixed correlation is strictly between −1 and 1 and cannot cancel it. In particular, if any branch touches no mixed matching, every branch touching a mixed matching has mixed degree at least two: an isolated branch compared with a mixed degree-one branch would give exactly one mixed route. This gives a simple exact propagation check in addition to the energy budget.
 
+The other direction of this estimate is useful. Let M be the number of mixed matchings and T the sum of the e_ij. With M fixed the largest possible budget for that T has e values differing by at most one, since transferring one from the larger of two values to one at least two smaller strictly increases the sum of e(28−e). Writing T=Ms+u, 0≤u<M, the necessary condition is
+```
+28T−[(M−u)s²+u(s+1)²] > 5292.
+```
+In particular [Neményi's separate combinatorial bound M≥29](https://github.com/eliottcassidy2000/math/blob/bf9f7c51663c0c8faa7ff72e69d99ac1a5927e7c/research/moore57-approximate-block-systems-29-broken-matchings.md) is compatible with this budget, but an extremizer M=29 needs **T≥301**, i.e. at least 602 individual mismatched edges. At T=300 the largest possible left side is only 5290, with 19 values 10 and 10 values 11. The left side is increasing for T≤14M, so all smaller totals also fail. This is not a claim that either equality profile can be realized.
+
 ## Scope and source transfers
 
 The [current structural-obstruction preprint](https://mathdiscoveries.org/results/moore-graph-57) already treats exact half-fiber and other imprimitivity obstructions. The marked leakage bound here is an independent projector calculation, keeping the errors rather than setting them to zero. [Less is Moore](https://arxiv.org/abs/2610.04815) gives the permutation search context. The tests apply to a hypothetical solution or any search model retaining these rooted transport identities; they do not close the unrestricted problem. A search using them needs a genuine upper bound on *its own* remaining leakage, not a guessed choice of half-fibers.
