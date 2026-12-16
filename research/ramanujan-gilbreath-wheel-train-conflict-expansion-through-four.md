@@ -56,3 +56,15 @@ if(JSON.stringify(census)!=="[[12,12,1],[27,17,1],[19,22,1],[4,30,3]]")throw Err
 A connected sorted set has each newly appended vertex adjacent to a previous one: if one initial cut has no edge from the first new vertex to the left, the next starts of either type cannot jump back across that cut. More explicitly the resulting induction uses: starts of one fixed type occur 15 apart, and the type difference changes the left-to-right cutoff by only 3, so passing a start altogether cannot create a later edge into the same prefix. Thus the enumeration does not omit disconnected prefixes of a connected final set.
 
 These densities concern the finite-wheel optimum, not the existence or frequency of any corresponding train of consecutive primes.
+
+## All orders: alternating unit weights from proper intervals
+
+The entire connected-motif coefficient sequence is simpler than the separate four-vertex expression suggests. Encode type 3 by a=0 and type 6 by a=1, and write a start as h=15z+3a after the common shift. Since D_ab=60+12a+3b, the directed conflict condition is exactly z_b−z_a<4+a. Thus candidates are intervals [z,z+4+a), and edges are overlaps. Left-end order is the actual start order (type 3 comes first at a tie); right endpoints are nondecreasing in that order. This is why removing the leftmost candidate from a connected motif leaves it connected and why greedy selection of the leftmost candidate is maximum: it removes the fewest potential later selections among all possible first choices.
+
+For a fixed ordered motif S, define the induced-subset coefficient of a statistic F by
+```
+m_F(S) = sum over U ⊆ S of (−1)^(|S|−|U|) F(U).
+```
+For disconnected S, the coefficient of either independence number α or deletion number τ is zero by component additivity. For connected |S|≥2, let v be the leftmost candidate; it has a neighbor. On all subsets U containing v the greedy rule gives α(U)=1+α(U minus v and all its neighbors). This expression is independent of including or omitting any fixed neighbor of v; their two terms cancel in m_α. The terms not containing v give −m_α(S minus v). The latter graph is connected, and a singleton has coefficient one. Hence **m_α(S)=(−1)^(|S|−1)**, and **m_τ(S)=(−1)^|S|** for connected |S|≥2. In particular all quadruples have weight +1.
+
+For any fixed truncation order k, replace the deletion contribution by the alternating sum over connected motif densities through k. The error is bounded by a constant (depending on k) times the density of connected (k+1)-sets, exactly as in the four-vertex proof. This is an asymptotic expansion at each fixed order, not an assertion of convergence of an infinite sum on the circular wheel.
