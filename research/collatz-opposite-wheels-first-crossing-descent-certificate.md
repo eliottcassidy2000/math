@@ -52,3 +52,9 @@ if(cap(37)!==32n||(3n**4n*27n+C)%(1n<<BigInt(S+1))!==(1n<<BigInt(S))
 - [Prime-layer necklace gluing](https://github.com/eliottcassidy2000/math/commit/9f052ff5326c397f2ad4acab752b682d805f5923): the two moduli are not forced to agree as residues of one rotation; one applies to the input, the other to the output, then the height wedge joins them.
 - [Guarded five-bit Zeckendorf tape edits](https://github.com/eliottcassidy2000/math/commit/fff9930459e1c9ab223e63611e0635954f6c2209): explicit guards preserve which side of a local move the address came from. Here the guards are the exact valuations on the end cylinders.
 - [Signed ternary Golay-centroid stabilizer](https://github.com/eliottcassidy2000/math/commit/c275ecc75826257b8c213ef6e4a1d746eff3e265): do not quotient by independent signs if they change whether two observations can meet. In the present graph the sign of y−x is the target, not a gauge.
+
+## Stronger 27 reads: five valuations, in two different layouts
+
+The prefix (1,2,1) gives x≡27 mod 32. The suffix (4,3) gives y≡5 mod 9. The only possible positive input within H_37=32 is 27; no odd integer in [27,32] is 5 mod 9. So *three prefix and two suffix valuations* suffice at all S_37.
+
+Alternatively, use only the suffix (4,2,2,4,3). It pins y≡23 mod 243. If S_37=59 the fixed-tail mechanical maximum above gives H=22: S_32=44, with the ceiling min(b_i,44−(32−i)) before index 32, and the remaining cumulative exponents fixed. If S_37≥60, the unconditional numerator A_37 and the larger denominator already give H≤5. Neither branch permits the positive endpoint residue 23. Thus five readings from one end alone also work, by spending the conditioned height bound instead of a source read. These are additive certificates about a known first crossing, not an algorithm to find a crossing for an arbitrary seed.
