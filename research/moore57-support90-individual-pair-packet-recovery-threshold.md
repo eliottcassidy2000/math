@@ -18,3 +18,9 @@ The two signs have the **same** number m of five-packet neighbors at a given gri
 If all grid cells pass this test, both deck-to-grid maps K± are recovered and the next read becomes individual again: for the cross-sign adjacency S from G+ to G−,
 `N+ S=J−R+ K-^T` and `N- S^T=J−R- K+^T`.
 The same disjoint-block argument applies to each column of S with at most four neighbors. This is a threshold result for marked reconstruction, not a claim that all cells or columns satisfy the threshold.
+
+## At most 46 two-packets escape the exact individual read
+
+Use the [joint second moment](https://github.com/eliottcassidy2000/math/blob/365ba28865c781ffd144f133a03d05fd17b8f76e/research/moore57-support90-joint-signed-packet-second-moment.md) with t the sum of same-sign five-packet degrees on either sign (0≤t≤100). Let M(a,b) be the least square sum of b nonnegative integers with total a. For the two-packets, the sum of m is 2700−5t, between 2200 and 2700. Thus their balanced square sum is 3(2700−5t)−2·2025. The amount available above that baseline is at most
+`L(t)=3780−2M(t,90)−M(1710+3t,955)+8t`.
+The piecewise-linear convex interpolation of M has slope at least 1 on t≥0 and at least 3 on a≥1710 for b=955. Consequently L decreases with t (its slopes are at most −3), and L(0)=560. Every two-packet with m≥5 spends at least (5−1)(5−2)=12 of this slack. Therefore at most floor(560/12)=46 two-packets escape the four-block threshold. Given the labeled five-block systems, **at least 1,979 of 2,025 pair stars recover both packet-neighbor lists exactly**. If t=100, L(100)=20 and at most one site escapes. This applies also when additional high-degree stars happen to decode uniquely; the stated counts are conservative certified lower bounds.
