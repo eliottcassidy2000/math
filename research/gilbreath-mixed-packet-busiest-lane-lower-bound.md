@@ -1,0 +1,11 @@
+# The busiest mod-15 lane prices every mixed packet train
+
+This is the all-length complement to the [exact finite-wheel cycle calculation](https://github.com/eliottcassidy2000/math/blob/bb828fadbd7ffc25cc2ace231280419c008c051e/research/gilbreath-mixed-packet-tight-seam-and-minimum-wheel-cycle.md). Normalize the common missed residues at 3 and 5 to 0. In half-offset units, packet starts of type 3 then lie at 14 mod 15, and type 6 at 2 mod 15. At lane 2, a type-3 packet uses two sites and a type-6 packet one. At lane 13, type 3 uses one and type 6 two. All used sites are distinct for disjoint packets.
+
+Take any finite set Q of extra primes and let M=product(Q), delta=product(1−1/p, p in Q). Normalize the unused residue 0 independently at every extra prime, or leave the unused residue arbitrary: in one fixed lane mod 15 precisely M delta of each 15M consecutive sites are allowed. For r packets with a fraction f of type 3 inside an interval of L half-offset positions,
+```
+r max(1+f,2−f) <= delta L/15 + M delta.
+```
+This follows by counting the busier of the two lanes; the error term is one partial block. Therefore every arbitrarily long Q-admissible train has lower limiting mean half-stride at least (15/delta)max(1+f,2−f) along any subsequence with limiting f. Even the best mix costs at least 45/(2 delta). A pure train costs at least 30/delta. For an exact periodic wheel cycle the additive error drops out: count complete periods of the cycle and of the wheel.
+
+In particular the optimal mean stride cannot stay bounded as progressively more primes are imposed, even when every shift type and every seam may vary. The elementary reason delta tends to zero is the harmonic-series Euler product: the reciprocal product over primes up to y is at least the harmonic sum up to y. For a train of r actual prime packets this also gives a uniform statement as r tends to infinity, even if the train's first prime varies. One may discard every packet starting below the largest fixed sieve prime, at most O_Q(1) packets, then use the inequality on the rest. Only after taking the lower limit in r need one grow Q. No appeal to prime distribution in short intervals or to Dickson is required. The result does not forbid arbitrary long trains with growing seams or settle the infinite Gilbreath wall.
