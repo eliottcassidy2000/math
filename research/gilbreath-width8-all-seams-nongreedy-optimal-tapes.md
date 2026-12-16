@@ -75,3 +75,8 @@ for(let n=3;n<=9;n++){
 }
 
 ```
+
+
+## Further exact variable-ratio checks
+
+Running the same search with (n,cap)=(10,251930) and (11,538010) likewise gives unique winners at C=10,K=40. Append the letters 6298 and 13450, respectively, to the nine-block winner. To replay, add 83,89 to the prime list if absent, extend `want` by those caps, extend the loop through 11, and only run the frozen-prefix branch when n≤9. These agree with [Littlewood's fixed-ratio caps](https://github.com/eliottcassidy2000/math/blob/f557c8a9bfde041738579fe338cd015d64aa7333/research/littlewood-gilbreath-frozen-pair-first-hit-every-seam.md); the extra check excludes improvements from other ratios. No variable-ratio result at length 12 is asserted here.
