@@ -27,6 +27,16 @@ with x allowed only when h−x and l−x are nonnegative even, and with (−1)!!
 
 For example at overlap modulus 8, n=13,14,15 have q=4 and respectively R=4,2,1. The optimal packet partitions increase from 1 to 9 to 105 without changing the row's report count. At n=15 all matchings on the eight doubled-period addresses are legal. At overlap modulus 16, n=15 still has the unique coset partition.
 
+## Shortest total span at the minimum report count
+
+The same classification prices locality without increasing the number of reads. Let L=n+k be the number of prefix sites, s=2q, and let H=L mod s be the number of heavier residue classes. Let U be the number of cliques with an odd number of heavier residues. Then the minimum sum of interval lengths, among menus with the minimum report count, is
+```
+q(L−2q) + qR + U(q−R).
+```
+In fact a tree joining an ordered set of sites has total length at least its span, achieved by joining consecutive sites. For a residue r let ℓ_r be its length from first to last occurrence. Two residues of the same weight, at distance d within the period, span (ℓ_r+ℓ_j)/2+d. One heavy and one light residue span (ℓ_r+ℓ_j)/2+q, since all heavy residues precede all light residues in the period. So each same-type pair costs at least R above the half-span baseline and each mixed pair costs q≥R. In a clique, both weight classes occupy contiguous runs in the sorted residue list. Pair adjacent equal-weight residues, leaving one mixed pair exactly if the heavy count is odd; that simultaneously attains every lower bound. Sum the half-spans to get s(L−s)/2. More explicitly, if H=aR+b with 0≤b<R, then U=b for even a and U=R−b for odd a.
+
+At row 15, overlap modulus 8 and width 64, L=79, q=4 and R=1. All 105 packet partitions use 75 intervals, but the minimum total span is 291. The canonical antipodal packets cost total span 300. This is a difference in locality, not report count or numerical precision.
+
 ## Totals at dyadic depth
 
 For a dyadic depth N≥2 set L to the largest power of two at most N/(m+1), floored at 1. Summing row components gives
