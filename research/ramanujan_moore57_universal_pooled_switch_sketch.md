@@ -1,0 +1,19 @@
+# A fixed pooled sketch detects every four-mask switch
+
+In the [degree-aware pivot patch](https://github.com/eliottcassidy2000/abstract-structures/blob/49a1913eca432715231def4c119ea7e641913b35/abstract-concepts/moore57-support90-degree-aware-pivot-patch.md), one selected grid entry suffices **after** the four erased packets are known. Here select a single bank from the named five-block layouts **before** the erasures. A bank of 11 pooled integer linear reads, reduced modulo 14, detects every nonzero unit switch separately in both characteristic two and characteristic seven. With only characteristic seven, five scalar reads suffice. At least seven binary reads (three characteristic-seven reads) are needed in the unrestricted four-packet switch model. The result does not claim these upper bounds are optimal, or that a switch is another Moore completion.
+
+## Avoid the difference directions
+
+On each sign there are 90 distinct named five-block columns in the 45-dimensional anchor space. For a prime p consider their reductions over F_p. There are at most binomial(90,2)=4005 projective difference directions. While the ambient dimension d has (p^d−1)/(p−1)>4005, choose a projective direction not in this difference set and quotient by that line. This preserves distinct labels and cannot increase the number of difference directions. Recalculate the directions in the new quotient and repeat. This is constructive: sort or hash the forbidden projective directions and scan until one is absent. At p=2 the last guaranteed quotient is from dimension 12 to 11 (4095 available); at p=7 the last is from dimension 6 to 5 (19608 available). Write the resulting linear maps as L₊,L₋ and identify each codomain with the appropriate extension field F_(p^k), where k=11 or 5. This is only a linear identification; the prescribed field multiplication happens at the next step.
+
+## Multiply the two marked differences
+
+The possible change in the pooled grid is M=(a−a′)(b−b′)ᵀ, up to its nonzero switch amplitude in the field. Here a,a′ are any two positive five-block columns and b,b′ any two negative columns. There is a linear map on all 45×45 pooled matrices given in extension-field notation by
+```
+Q(M) = sum_(i,j) M_ij L₊(e_i) L₋(e_j).
+```
+On a switch it is the product of two nonzero label differences. No zero divisors means that the k scalar coefficient reads detect the switch. Use the Chinese remainder theorem entry by entry to combine the 11 binary and five septenary coefficient matrices into **11 integer measurement matrices modulo 14**, padding the shorter bank with zero coefficient matrices modulo seven. This statement concerns switch amplitudes that are units in both characteristics, in particular ±1. It is not a claim for arbitrary fractional LP perturbations or for aggregate errors on the physical graph.
+
+For the lower bound, fix any one positive block pair. For any linear detecting bank, contracting by its fixed difference gives a linear code of the 90 negative blocks. They must have distinct labels or a negative pair would furnish an invisible switch. Hence p^k≥90. This is a bound for the whole abstract family of pair choices; imposing additional true adjacency data may reduce that family.
+
+The methodological link is the older [Farey packing audit](https://github.com/eliottcassidy2000/math/blob/df7a33e5f03a97788c3a8882dde911e39fe8c3fe/05-knowledge/results/affine_smith_farey_ceiling_exact_logarithmic_packing_measure_20261210.md): keep the address separation before applying a coarse read. Here the map is literal linear compression, and the omitted projective direction rather than an interval radius certifies separation. Named rows chosen after erasures, a fixed pooled sketch, and a decoder robust to physical grid flips are three different measurement models.
