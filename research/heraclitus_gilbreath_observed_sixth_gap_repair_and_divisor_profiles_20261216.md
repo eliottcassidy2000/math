@@ -26,3 +26,26 @@ for(let y=3;y<=X;y+=2)if(!A[y>>1]){
 const hit=records.filter(r=>r[4]===0),clear=records.filter(r=>r[5].length===0);
 if(records.length!==36||JSON.stringify(hit)!==JSON.stringify([[793123,3,793187,793229,0,[2,20],271],[5246503,3,5246567,5246609,0,[6,14],563],[13574593,3,13574657,13574699,0,[32],1579],[58155703,3,58155767,58155809,0,[24,36],6143],[70666663,3,70666727,70666769,0,[6],7879],[79837789,6,79837883,79837931,0,[26,38],7879],[86710633,3,86710697,86710739,0,[12],6131],[94206823,3,94206887,94206929,0,[14,20,26],5437]])||JSON.stringify(clear)!==JSON.stringify([[12966433,3,12966497,12966539,37,[],827],[20608213,3,20608277,20608319,83,[],409],[27767323,3,27767387,27767429,3989,[],3691],[30604963,3,30605027,30605069,11,[],1741],[44379493,3,44379557,44379599,11,[],499],[58176793,3,58176857,58176899,11,[],4721],[97334863,3,97334927,97334969,4349,[],4549]]))throw Error("profile");
 ```
+
+## Exact small-start exclusion for the seventh gap at shift 6
+
+A separate segmented odd sieve finds **411** starts through 15,000,000,000 whose eight marked shift-6 points are all prime (118 through 2,500,000,000 and 293 after that). **None** clears all seven interiors. The cutoff is on the start, and the sieve checks through the final offset +154. Thus the least start for this pattern exceeds 15 billion; this does not conflict with the [existing much larger certificate](https://github.com/eliottcassidy2000/math/blob/49047eee1ffcc9d08ab2d11e5bba5d6997f4388b/research/ramanujan-gilbreath-seventh-gap-exact-maxima-shifts-3-6.md) and it does not apply to other shifts.
+
+The scan skips starts ≤7 by using the wheel; they cannot be witnesses: the only odd primes there are 3, 5 and 7, and their required marks include a composite. The buffer contains the full tail. In the run used for the counts, padding by 144 rather than 154 was already sufficient: segment starts are 1 modulo 30, every eligible shift-6 start is 19 modulo 30, and the last possible such start in each full segment is 12 before its right-exclusive endpoint. The portable replay below uses the generous padding. For each possible start, sieve marking is exact because every composite ≤ max+154 has a prime factor ≤ its square root.
+
+```js
+function scan(xmax,lo=5){
+const root=Math.floor(Math.sqrt(xmax+154)),s=new Uint8Array(root+1),P=[];
+for(let p=3;p<=root;p+=2)if(!s[p]){P.push(p);if(p*p<=root)for(let j=p*p;j<=root;j+=2*p)s[j]=1;}
+const E=[[0,6,16,36,58,64,106],[0,12,28,54,82,94,142,154]];
+const W=E.map(A=>Array.from({length:210},(_,i)=>i).filter(i=>A.every(z=>(i+z)%2&&(i+z)%3&&(i+z)%5&&(i+z)%7)));
+const L=2_000_010, S=new Uint8Array((L+154)>>1), hits=[null,null],tuple=[0,0];
+for(let left=Math.max(1,Math.floor(lo/L)*L+1);left<=xmax;left+=L){let hi=Math.min(xmax,left+L-1),len=((hi-left+154)>>1)+1;S.fill(0,0,len);
+for(const p of P){if(p*p>hi+154)break;let e=Math.max(p*p,Math.ceil(left/p)*p);if(e%2===0)e+=p;for(let j=(e-left)>>1;j<len;j+=p)S[j]=1;}
+for(let a=1;a<2;a++){if(hits[a])continue;starts: for(let J=Math.floor(left/210)*210;J<=hi;J+=210)for(const w of W[a]){let x=J+w;if(x<left||x<=7||x<lo||x>hi)continue;let k=(x-left)>>1; if(E[a].some(z=>S[k+(z>>1)]))continue;tuple[a]++;if(E[a].slice(1).every((z,i)=>{for(let u=E[a][i]+2;u<z;u+=2)if(!S[k+(u>>1)])return false;return true;})){hits[a]=E[a].map(z=>x+z);break starts;}}}
+if(hits[1])break;
+}
+return {hits,tuple,W};}
+const a=scan(2500000000),b=scan(15000000000,2500000001);
+if(a.tuple[1]!==118||b.tuple[1]!==293||a.hits[1]||b.hits[1])throw Error([a,b]);
+```
