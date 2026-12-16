@@ -1,6 +1,6 @@
-# Shared mod-3 and mod-5 top cones leave 78 wedge cells
+# Shared mod-3 and mod-5 top cones certify the finite slope-three wedge
 
-In the positive half-gap parity-box model, keep **one admissible starting phase per prime for an entire initial cone**, not a separately optimized phase for each adjacent pair. With arithmetic top cones only through depth six and the usual shared-middle update thereafter, the left wall is certified through prime 199,999, and only **78 envelope cells** inside the slope-three wedge remain undecided. All 78 are false positives when checked against the true finite half-gap array. The envelope itself never sees any true folded value. This is a finite comparison of methods, not a global Gilbreath proof.
+In the positive half-gap parity-box model, keep **one admissible starting phase per prime for an entire initial cone**, not a separately optimized phase for each adjacent pair. With arithmetic top cones only through depth six and the usual shared-middle update thereafter, the left wall is certified through prime 199,999, and only **78 envelope cells** inside the slope-three wedge remain undecided. Extending the exact check to depth eight only on cones whose last input index is at most 267 removes every one of those cells. Thus this envelope certifies that no height exceeds one at `i<3t` on this entire finite prefix. All 78 are false positives when checked against the true finite half-gap array. The envelope itself never sees any true folded value. This is a finite comparison of methods, not a global Gilbreath proof.
 
 This extends [Littlewood's positive, pairwise seed](https://github.com/eliottcassidy2000/math/blob/5312db836cbd63b5f5afff4df642e2f0c3b28969/research/littlewood-gilbreath-positive-gap-mod3-parity-box-seed.md). For the common prefix through 99,991 the undecided wedge count falls from 10,432,655 to 26,582 by arithmetic at depth two, then to 78 by depth six. On the prefix through 199,999, the previously reported [five-input and ceiling test](https://github.com/eliottcassidy2000/math/blob/4a183928b3f33686d4ddc989a4650a94849884ec/research/gilbreath-four-five-input-parity-box-actual-wall-199999.md) had 1,309,463 undecided wedge cells.
 
@@ -37,15 +37,15 @@ function arithmetic(a,use3,use5){
  }
  dfs(0,0,0,1,1);if(peak<0)throw Error(k);cache.set(k,peak);return peak;
 }
-function run2(g,max,mod5){
+function run2(g,max,mod5,extra=max){
  const n=g.length;let A=Uint8Array.from(g),B=A.slice(),Z=A.slice(),wall=0,cold=0,wedge=0,seams=[];
  for(let t=1;t<n;t++){let h=0, cuts=0;for(let i=0;i<n-t;i++){
    const x=A[i],y=A[i+1];let v=Math.max(x-(y&1),y-(x&1));
    if(t>=2&&v>1)v=Math.min(v,two(B[i],B[i+1],B[i+2]));
-   if(t<=max&&v>1){const w=arithmetic(g.slice(i,i+t+1),i>0,mod5&&i>1);if(w<v)cuts++;v=Math.min(v,w);}
+   if((t<=max || (t<=extra && i+t<=267))&&v>1){const w=arithmetic(g.slice(i,i+t+1),i>0,mod5&&i>1);if(w<v)cuts++;v=Math.min(v,w);}
    Z[i]=v;h=Math.max(h,v);if(v>1){if(i===0&&!wall)wall=t;if(i<3*t)wedge++;}
  }
- if(t<=max)seams.push(cuts);
+ if(t<=extra)seams.push(cuts);
  [B,A,Z]=[A,Z,B];if(h<=1){cold=t;break;}
  }return {wall,cold,wedge,seams}
 }
@@ -54,6 +54,9 @@ for(const [n,last,cold] of rows){
  const [g,p]=sieve(n), a=run2(g,4,true), b=run2(g,6,true);
  if(p!==last||a.wall||b.wall||a.wedge!==84||b.wedge!==78||b.cold!==cold)throw Error(JSON.stringify([p,a,b]));
 }
+const [large]=sieve(200000);
+const seven=run2(large,6,true,7), eight=run2(large,6,true,8);
+if(seven.wedge!==6 || eight.wedge!==0 || eight.wall || eight.cold!==1194)throw Error(JSON.stringify({seven,eight}));
 ```
 
 For the separate check against the true array, keep a copy of the input row and update it in place at each t by replacing its entries from left to right by consecutive absolute differences. At every undecided wedge cell, the true value was exactly the output parity, never orange. No part of that comparison is needed to run or certify the envelope itself.
