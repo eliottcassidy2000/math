@@ -29,6 +29,15 @@ In the particular construction the density is
 `
 To count, the base degree is 2^(b+1)(ℓ−1)φ(D). The extension above it has degree 2ℓ² rad(Q). There are (ℓ−1)Π_(q|Q)(q−1) desired lifts of the specified base automorphism. Dividing yields the displayed density.
 
+## A uniform cubic optimization
+
+[Euler's cubic relay](https://github.com/eliottcassidy2000/math/blob/ecfeefc198419adab69e5d6f9b276be5b4db40d2/research/collatz-pell-cubic-chebotarev-relay-density.md) improves the auxiliary seventh-power condition when 3 is not a target. The same optimization works even when it is a target, by separating the first and second cubic layers. Write Q=3^a Q_0 with 3∤Q_0.
+
+* If a=0, use base conductor 2^(b+2)·3·Q_0. Let U be a cube and R a noncube; the two cube-root actions are independent as above (the valuations at 5 are nonzero mod 3). The density is 1/(2^(b+2)·9Q), recovering Euler's 1/(72Q) at b=1.
+* If a≥1, use base conductor 2^(b+2)·3^(a+1)·Q_0. It contains the ninth roots of unity. On U^(1/9) choose multiplication by ζ_9^3 or ζ_9^6, so U is a cube but not a ninth power. On R^(1/3) choose a nontrivial action. The cyclic degree-nine extension for U exists because U is not a cube in the abelian base. It is unramified above 5, so R, whose valuation there is prime to 3, is still not a cube after that extension. The two actions can therefore be chosen independently. The order of U now has 3-adic depth at least a, as required, while the reflection is still excluded. Keeping the same fourth-root condition and the other prime conditions gives density 1/(2^(b+1)·27Q): there are four favorable cubic lifts out of the degree-27 extension, and the base contains the extra factor of 3.
+
+Thus the branch and arbitrary finite dyadic and odd prime-power digits can be read from one seed residue even with the cubic fold guard. These densities describe the displayed sufficient sets, not the density of every possible reader.
+
 ## Example and exact unrestricted budget
 
 For M=16·37643 and ℓ=7, the prime **53071209409** meets the conditions. It is 65 mod 128, is 1 mod 21·37643, and the Pell unit order is 3790800672, with half-period 1895400336 divisible by M. In coefficient-pair arithmetic the seventh-power check on U is (1,0), the corresponding check on R is (51934747567,28232787088), the 37643-th power check on U is (17766080307,6525510755), and U^((p−1)/4)=(−1,0). Trial division proves primality at this size. The example is not a least-prime assertion.
