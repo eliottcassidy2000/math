@@ -17,3 +17,20 @@ If |S|≥3k, choose a regular page with precisely three first edges. Such a page
 The only remaining size is |S|=3k−1. There must be one deficient page with two first edges, the other pages regular with exactly three and no common edge queried. The two edges of the deficient page have to form a stub, say u−a−b: any other two omit the middle and leave both private degrees at most one, requiring all five edges on the zero branch, beyond budget. Report a lone one at a−b. The singleton {b} agrees with the first report without a lie, and hence must be distinguished from the constant frame by reading its two remaining edges b−u and b−v. The singleton {a} agrees with that first report after hiding the true break at u−a; both proposed second edges report zero under it, just as under the constant frame that has spent its lie at a−b. Hence a third second-batch edge is needed. This again exceeds 3k+1.
 
 The proof locates a literal batch cost without assuming a Collatz table has these shared physical reads. For k=2 the three-path parity argument above does not apply; the theorem does not price that two-batch case.
+
+## Two pages are already attainable in two batches
+
+For k=2, open with ub, va, ab in the first page. On all-zero replies read all five private-incident edges in the second page. On a sole one at ub or va, use ua, vb, ud, vd, cd (second private pair c,d). On a sole one at ab use ua, vb, vc, vd, cd. These menus do not use the common edge and all have five reads. With at least two reported ones stop. The [full-feedback lower bound of eight](https://github.com/eliottcassidy2000/math/blob/05e285d45098e60fdc8cacf2f8c79c88bd881da5/research/tournament-one-lie-shared-edge-tetrahedral-book.md) then matches this two-batch construction. This verifies the exact small case independently of the k≥3 argument:
+
+```js
+const E=[[0,2],[0,3],[1,2],[1,3],[2,3],[0,4],[0,5],[1,4],[1,5],[4,5]]
+const S=22, menus=[[0,992],[2,841],[4,841],[16,905]]
+const pop=x=>x?1+pop(x&(x-1)):0
+for(let v=1;v<32;v++){
+ const z=E.reduce((s,[a,b],i)=>s|((((v>>>(a-1)&(a?1:0))^(v>>>(b-1)&1))&1)<<i),0)
+ for(const [report,tail] of menus){
+  const err=pop((z&S)^report)
+  if(err<=1&&pop(z&tail)<3-pop(report)-err)throw Error("ambiguous one-lie transcript")
+ }
+}
+```
