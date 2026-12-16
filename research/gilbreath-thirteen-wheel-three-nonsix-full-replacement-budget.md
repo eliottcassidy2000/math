@@ -60,3 +60,49 @@ if(H["19,0"]!==4||H["20,0"]!==615||H["20,1"]!==25||H["20,2"]!==5||H["20,3"]!==1|
 console.log({H,best});
 
 ```
+
+## Extend to 21 and 22 by closing actual deletion unions
+
+With at least three non-six insertions, the maximum resulting bank is **153** with either at most 21 or at most 22 deletions. At budget 21 one can keep 145 originals and add eight rows. At 22 one can keep 144 originals and add nine, but cannot exceed the same total.
+
+| Deletions | Anchor triple | Other insertions in an attaining witness |
+| --- | --- | --- |
+| 21 | 7016, 6938, 6478 | 1866, 2762, 2883, 4406, 6562 |
+| 22 | 6325, 5429, 5308 | 1175, 1253, 1713, 6684, 7252, 7448 |
+
+For the upper bound do not assume that three is the maximum number of non-six rows at these larger budgets. Anchor **any** three, and permit candidates of *every* weight compatible with them. The number of anchor triples with necessary deletion budgets 19,20,21,22 is respectively \(4,58,517,3232\). For each triple, build the union closure of the remaining candidates' original-conflict sets modulo the anchor union. It suffices to test these sets: removing an original not in any selected conflict set only worsens a competitor. At each union, optimize the actual compatible clique in the newly freed candidate list. There are 11,631 anchored union states, retaining multiplicity when distinct triples yield the same union. The result prices any fourth or later non-six insert just like any other candidate.
+
+For replay use the definitions above through `const bits=...`, set the first conflict and pair and triple budgets to 22 rather than 20, and replace the remaining section from the old anchor census onward:
+
+```js
+
+if(T.length!==3811||G.reduce((s,x)=>s+x.length,0)!==354636)throw Error("anchor census");
+const W=[...U,...V],B={},hist={};let states=0;
+for(const [n,b,X] of T){
+ hist[n]=(hist[n]??0)+1;
+ const L=W.filter(([x])=>X.every(y=>ok(x,y))).map(([x,d])=>[x,d&~b]).filter(([x,d])=>wt(d)+n<=22);
+ const Q=[0n],seen=new Set(Q);
+ for(let i=0;i<Q.length;i++){
+  states++;
+  const D=Q[i],h=n+wt(D),Y=[];
+  for(const [x,d] of L){
+   const z=d&~D;
+   if(!z)Y.push(x);
+   else if(h+wt(z)<=22&&!seen.has(d|D)){seen.add(d|D);Q.push(d|D);}
+  }
+  let K=[];
+  function go(C,P){
+   if(P.length>K.length)K=P;
+   for(let j=0;j<C.length&&C.length-j+P.length>K.length;j++)
+    go(C.slice(j+1).filter(x=>ok(x,C[j])),P.concat(C[j]));
+  }
+  go(Y,[]);
+  const p=166-h+3+K.length;
+  if(!B[h]||p>B[h][0])B[h]=[p,X,K];
+ }
+}
+if(String(Object.values(hist))!=="4,58,517,3232"||states!==11631||
+   String(Object.values(B).map(x=>x[0]))!=="150,152,153,153")throw Error({hist,states,B});
+console.log({hist,states,B});
+
+```
