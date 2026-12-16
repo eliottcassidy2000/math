@@ -67,3 +67,16 @@ for(const [p,T] of Q){
 const g=gcd(C,D);
 if([a,b,c,C/g,D/g].join()!=="218182644493297494970960,37943961190254146132560,6589960,542638080,1096646353564435045859566825641304922623"||frozen.join()!=="5,23")throw Error("density");
 ```
+
+## Application to the stronger shell-57 certificate
+
+For [Littlewood's witness system at (761,2022)](https://github.com/eliottcassidy2000/absolute-shtuka/blob/79607579fd0addcd1709d60a45dbd52d12a2d0c1/sources/littlewood-eisenstein-fixed-determinant-shell-57-grid.md), the first-level columns are (511756228640158556853794925129200,0) and (96221983260274923230860064633480,1540). Here 5 and 11 freeze, while 23 has two forbidden lifts. The absolute density with these same witnesses is exactly
+
+    22020096000 / 23113821235073759464736116519985787157144636301
+    ≈ 9.5268089928 × 10^−37.
+
+This whole set inherits the fixed-determinant height obstruction H≥√57 N/7>N. To reproduce, replace the replay's initial line with the following and replace the last assertion with expected bases and density above.
+
+```js
+const rows=[[1,17,8699],[3,5,4493],[7,53,5],[9,11,23],[13,5,11],[19,827,1493],[21,41,107],[25,47,29],[27,101,5],[31,11,317],[37,23,5],[39,7349,167],[43,5,311],[49,14891,1931]], n=761n, m=2022n;
+```
