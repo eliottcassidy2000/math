@@ -5,7 +5,7 @@ This is the same [14-swap cap-30 wall-and-seam fiber](https://github.com/eliottc
 | Additional read model | Clean | Correct one wrong extra reply |
 |---|---:|---:|
 | Fixed physical gap taps, no physical reread | 6 | 11 |
-| Adaptive physical gap taps | 5 | Not decided here |
+| Adaptive physical gap taps, no physical reread | 5 | **9** (see addendum) |
 | Fixed parity replies | 6 | 10 |
 
 Fixed parity here means the same bank in all side-information fibers. A parity may read one site from each selected swap pair; the opposite site's bit differs by a known constant. Physical taps may read both distinct sites of a swap, but may not reread a site. Unchanged positions are constant and never help. Feedback in the clean row uses the already-known fiber.
@@ -85,4 +85,43 @@ function result(a){
 }
 for(const [k,a] of F){const [b,d,Q]=result(a);histFix[b]=(histFix[b]||0)+1;histAd[d]=(histAd[d]||0)+1;witnessFix[b]??=[k,a.length,Q];witnessAd[d]??=[k,a.length,Q];}
 if(Object.values(histFix).join()!=="640,320,416,428,374,382,90"||Object.values(histAd).join()!=="640,320,468,496,512,214"||calls!==496632)throw Error([histFix,histAd,calls]);
+```
+
+## Addendum: adaptive raw one-lie optimum is nine, without a physical reread
+
+The 30-candidate fiber forces at least nine reads: for each candidate a depth-eight adaptive protocol can produce the honest transcript and eight distinct single-lie transcripts (pad shorter branches for the count). Thus it would need at least 30·9>2⁸ leaves. The exact weighted branching search below attains nine on **every** fiber using at most the two different physical positions of each swap. In particular fixed parity with one lie costs ten, while *adaptive physical* reads cost nine. This does not claim fixed and adaptive pooled parity agree.
+
+The state keeps two disjoint candidate sets (lie still available, lie spent), plus the number of sites already read for each swap. For a prospective answer, move inconsistent honest-layer candidates to the spent layer, and discard inconsistent spent-layer candidates. With r remaining reads, a state needs at least (r+1)|honest|+|spent| leaves; the search prunes above 2^r. Each possible raw query is tried unless one branch is empty, in which case skipping it dominates. The minimax algorithm supplies a tree, not simply a distance bound. The replay visits 86,716 nontrivial states across the 2,650 fibers with the specified search order.
+
+Append to the preceding replay:
+
+```js
+function adaptive(a,t){
+ const H=J.map((_,i)=>a.reduce((s,x,j)=>s+((x>>i&1)*2**j),0)>>>0), pm=J.map((_,i)=>3**i), memo=new Map();
+ const pc=x=>{let n=0;for(;x;x=(x&(x-1))>>>0)n++;return n;};
+ let states=0;
+ function go(A,B,r,u){
+  const x=(A|B)>>>0;if(!(x&(x-1)))return true;
+  if(!r||pc(A)*(r+1)+pc(B)>2**r)return false;
+  const k=A+','+B+','+r+','+u,old=memo.get(k);if(old!==undefined)return old;
+  states++;let children=[];
+  for(let i=0;i<14;i++)if(Math.floor(u/pm[i])%3<2){
+   const h=H[i],A1=(A&h)>>>0,A0=(A^A1)>>>0,B1=((B&h)|A0)>>>0,B0=((B&~h)|A1)>>>0;
+   if(!A0&&!B0||!A1&&!B1)continue;
+   const z0=pc(A0)*r+pc(B0),z1=pc(A1)*r+pc(B1);
+   if(z0<=2**(r-1)&&z1<=2**(r-1))children.push([Math.max(z0,z1),i,A0,B0,A1,B1,z0>=z1]);
+  }
+  children.sort((a,b)=>a[0]-b[0]);
+  for(const [_,i,A0,B0,A1,B1,first] of children){
+   const U=u+pm[i];if((first?go(A0,B0,r-1,U)&&go(A1,B1,r-1,U):go(A1,B1,r-1,U)&&go(A0,B0,r-1,U))){memo.set(k,true);return true;}
+  }
+  memo.set(k,false);return false;
+ }
+ return [go(2**a.length-1,0,t,0),states];
+}
+let total=0,bad=[],mx=0,maxkey="";
+for(const [k,a] of [...F].sort((x,y)=>y[1].length-x[1].length)){
+ const [ok,n]=adaptive(a,9);total+=n;if(n>mx){mx=n;maxkey=k;}if(!ok)bad.push(k);if(bad.length===5)break;
+}
+if(bad.length||total!==86716||mx!==237)throw Error([bad,total,mx,maxkey]);
 ```
