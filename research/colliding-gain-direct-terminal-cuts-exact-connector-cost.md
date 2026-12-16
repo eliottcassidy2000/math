@@ -21,7 +21,7 @@ $$
 $$
 For p≥5 and l≥2, A_(l+1)>2 A_l: write A_(l+1)=(p−1)^l−A_l and use A_l≤((p−1)^l+1)/p. Thus pairwise distinct moving lengths l_i≥2 give absolute weights with adjacent ratios >2 when ordered by size. Their signed subset sums are distinct: the highest differing weight exceeds the sum of all smaller weights. The one count decodes all placement bits. For r≥2 zero connector edges cannot work: if at most one path chooses h, every occupied gain is distinct and the original totals agree. This establishes the exact one-edge cost. The precision-two private-slot realization applies when there are enough names and 2+Σ_i l_i≤p−2. The count itself must be exact; the construction is not a single Boolean output bit.
 
-At p=11 use the fixed gain 1, shared name 2 and alternate names 3 and 4 for the paths of lengths 2 and 3. In the same placement order, now with x,y indicating *shared* position, read 7453, 7462, 7362, 7371. These fit seven private slots. The four profiles include the three-path coincidence sector of the underlying gluing model; deleting the one possible multi-path overlap makes its contribution unnecessary for these decoding tasks.
+At p=11 use the fixed gain 1, shared name 2 and alternate names 3 and 4 for the paths of lengths 2 and 3. In the same placement order, now with x,y indicating *shared* position, read 7453, 7462, 7362, 7371. These fit seven private slots. The four profiles include the sector where the second and third paths coincide; deleting the one possible multi-path overlap makes its contribution unnecessary for these decoding tasks.
 
 ## A general lower bound: count path gains, not just edges
 
