@@ -79,3 +79,14 @@ for(let x=1;x<50000;x++){
 }
 if(cases!==1995640)throw Error('census');
 ```
+
+## Both branches with four safe primes on genuine rooted data
+
+The same finite collar replay gives two adjacent rooted examples. Through root **31**, the safe set is **37,41,43,47**: all four possible prime classes modulo 12 occur. The aperture is **141** and the exact costs are four adaptive or twelve fixed. Through root **37**, the safe set is **41,43,47,53**. The primes 41 and 53 share a class; both are above three quarters of 53. At the minimum aperture **159** the exact costs are five adaptive or twelve fixed. These give an actual rooted transition between four and five with the same number of safe candidates.
+
+Using the replay's prime prefix P through 29, the two additional certificates are:
+
+```js
+if(safePrimes([...P,31]).join()!=="37,41,43,47")throw Error("root 31");
+if(safePrimes([...P,31,37]).join()!=="41,43,47,53")throw Error("root 37");
+```
