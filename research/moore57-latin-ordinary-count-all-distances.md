@@ -1,8 +1,10 @@
 # Exact ordinary-count error distances for the full six-bit Latin carrier
 
+**Correction at distance three:** nine fixed ordinary reads are sharp, not ten. An alternating doubled six-cycle gives the corrected construction; see the [ordinary correction](https://github.com/eliottcassidy2000/math/blob/65804c77f947074101d987d3ec729e8dad0b74cc/research/moore57-latin-ordinary-distance-multiples-and-gap.md) and the [sharp six-signed/three-parity version](ramanujan_moore57_joint_parity_and_signed_count_budget.md).
+
 Answer the [distance-four question](https://github.com/eliottcassidy2000/math/blob/aaefac28e740bbeebb1937a7fdd863a9a0be1da7/research/moore57-latin-ordinary-count-one-error-exact-ten.md) and extend it. With six unknown directions and the named full 16-anchor carrier, allow distinct **ordinary integer** pooled queries after the fixed outside contributions are subtracted. The minimum fixed number of reads at distance d is
 ```
-d=1: 6;   d=2: 7;   d=3: 10;   4≤d≤64: 3d.
+d=1: 6;   d=2: 7;   d=3: 9;   4≤d≤64: 3d.
 ```
 For e erroneous and s erased reports take d=2e+s+1. Beyond 64 even the full bank cannot work. This recovers absolute orientation, unlike the [parity-only budget](https://github.com/eliottcassidy2000/math/blob/294e918bd48d0222f4ef87833c4c7f8d5ce981f5/research/moore57-six-star-latin-optimal-noisy-parity-read-bank.md). It is a named local measurement result, not a second Moore completion.
 
@@ -15,7 +17,7 @@ When an input changes on a vertex subset S, all queries crossing the cut change.
 ## Exact constructions
 
 * At d=2, six reads would force a connected 2-regular graph, hence one cycle. Any signing of a cycle allows a bit assignment with at most one changed answer under global complement. Seven suffice with a triangle and a square joined at one vertex, each signed so that its zero-change equations are inconsistent. The union has minimum cut two, and each edge-disjoint cycle contributes at least one global change. This fits K_(2,2,2).
-* The d=1 and d=3 values are the known six-count and ten-count results.
+* At d=1 six counts suffice and are necessary. At d=3 nine counts suffice and are necessary by the corrected alternating-cycle argument above.
 * At d=4, read every edge of K_(2,2,2) in plus form once. Proper cuts have size at least four. A global reversal changes each monochromatic edge, and a cut of K_(2,2,2) has at most eight of its twelve edges. Thus at least four global answers change.
 * For d=5,6,7, add respectively a perfect matching, Hamiltonian cycle, or triangular prism to that graph and use the explicit sign masks checked below. The topology supplies the proper cut floors; the sign masks force at least d changed answers on global reversal. The linked replay checks all pairs, not just global reversal.
 * For 8≤d≤56, combine a 4,5,6,7 bank with enough switched copies of the distance-four bank. A switched copy flips input bits on selected bundles: this swaps query signs on edges crossing those bundles, preserving distance. Cycle through all four choices of which of the second and third bundles to flip, keeping the first unchanged. Every logical edge gets two plus and two minus forms per four copies. In a partial batch no form occurs more than twice, and the base uses at most two of a form. Thus copies can be taken with distinct named positions. For d=56 the base is the simple distance-four bank, using only one of any form.
