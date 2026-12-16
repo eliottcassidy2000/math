@@ -36,15 +36,15 @@ if([11,13,17,19].map(p=>size([...C,...H],p)).join()!=='9,10,9,13')throw Error('u
 
 ## Sharp step at short probe counts as well
 
-For L≥7 the exact minimum steps for r=1,2,3,4 are **1,6,30,210**. Monotonicity and the 210 construction give 210 for every r≥4. For the minimality check, at p=3,5,7 the long bulk forces A=0, and the union of endpoint and midpoint residues rules out B=0. Rescale B to one when selecting the residue of a_j. At p=2 the parity of A shifts all midpoints together; because both midpoint parities occur, the existence test is unchanged by setting A=0. For each (s,r,p), choose x avoiding the marked residues and test whether each gap has some starting multiplier y such that all r residues y+ks avoid both forbidden signs. Beyond p=7 the previous A=B=0 witness works. CRT and the same nonparallel-forms proof turn all of these local minima into genuine constructions.
+For L≥7 the exact minimum steps for r=1,2,3,4 are **1,6,30,210**. Monotonicity and the 210 construction give 210 for every r≥4. For the minimality check, at p=3,5,7 the long bulk forces A=0, and the union of endpoint and midpoint residues rules out B=0. Test every nonzero residue of B: the effective multiplier step is sB. At p=2 the parity of A shifts all midpoints together; because both midpoint parities occur, the existence test is unchanged by setting A=0. For each (s,r,p), choose x avoiding the marked residues and test whether each gap has some starting multiplier y such that all r residues y+ks avoid both forbidden signs. Beyond p=7 the previous A=B=0 witness works. CRT and the same nonparallel-forms proof turn all of these local minima into genuine constructions.
 
 Append this to the finite replay:
 ```js
 const range=n=>Array.from({length:n},(_,i)=>i);
 function allowed(s,r,p){
  return range(p).some(x=>C.every(z=>mod(x+z,p)!==0)&&
-  H.every(c=>range(p).some(y=>range(r).every(k=>
-    mod(x+c+y+k*s,p)!==0&&mod(x+c-y-k*s,p)!==0))));
+  range(p).slice(1).some(B=>H.every(c=>range(p).some(y=>range(r).every(k=>
+    mod(x+c+y+k*s*B,p)!==0&&mod(x+c-y-k*s*B,p)!==0)))));
 }
 for(const [r,s] of [[1,1],[2,6],[3,30],[4,210]]){
  const first=range(210).map(x=>x+1).find(s=>[2,3,5,7].every(p=>allowed(s,r,p)));
