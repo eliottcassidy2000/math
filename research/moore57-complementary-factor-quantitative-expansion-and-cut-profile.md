@@ -54,3 +54,29 @@ if(v[0]!==26410||v[1]!==26403)throw Error("minimum");
 for(const x of v)for(const y of v)if(x+y<=52800)throw Error("bad pair");
 console.log(v,at);
 ```
+
+## The same factor has a pointwise profile
+
+In fact one of the two factors has c(S)−2c_F(S)≤26400 simultaneously for every S. If not, choose a shore with deficit >26400 in each factor; the overlap tax contradicts the uniform bound of 52800. The argument only requires the two 29-factors to cover G. With L(s) as above the chosen factor then satisfies
+
+```
+c_F(S) ≥ max(L(s)−28s, (L(s)−26400)/2), rounded up to parity s.
+```
+
+The same factor has at least **5,228** edges on every cut with smaller shore at least 301. The envelope attains that lower bound at s=1130, and its expansion ratio is smallest at s=1625. Compare the [independent common-cut margin](moore57-factor-common-cut-spectral-margin.md). This is an envelope, not a claim that any cut actually has as few as 5,228 edges.
+
+```js
+const N=3250,profile=[];
+for(let s=1;s<=1625;s++){
+  let L=Math.ceil(50*s*(N-s)/N);
+  if((L-s)%2!==0)L++;
+  let cut=Math.max(L-28*s,Math.ceil((L-26400)/2));
+  if((cut-s)%2!==0)cut++;
+  profile.push({s,cut});
+}
+if(profile.some(x=>1625*x.cut<7113*x.s)) throw Error("expansion");
+if(profile[1624].cut!==7113) throw Error("bisection");
+const min=profile.slice(300).reduce((a,b)=>a.cut<b.cut?a:b);
+if(min.s!==1130||min.cut!==5228) throw Error("intermediate margin");
+console.log(min,profile.at(-1));
+```
