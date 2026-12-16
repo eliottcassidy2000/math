@@ -1,0 +1,19 @@
+# The central mixed puncture holds at most 81 rows
+
+In the [195-row central-weight frontier](https://github.com/eliottcassidy2000/math/blob/25cd615e03b95b77adbf14c8c25fb080653ac6cb/research/gilbreath-crown-puncture-four-forces-four-central-weights.md), a named coordinate lies in at most **81** low rows and is missing from at most **81** high rows. Thus every one-coordinate separator misclassifies at least **33** rows. The [earlier cap of 84](https://github.com/eliottcassidy2000/math/blob/a5e11616c54d820c695151685eb6eea2194cf42c/research/heraclitus_gilbreath_crown_punctured_84_cap_and_named_deficit.md) did not use the exact constant-weight packing number. The present proof concerns punctured sizes four and five only; it does not claim that 81 is attainable or lower the unrestricted 166–195 bracket.
+
+## Counting before completing
+
+After puncturing the marked name from the chosen low rows, the remaining supports have size four or five and both directed differences are still at least two. For the chosen high rows use complement first. Suppose there is a punctured subfamily of 82 rows. Denote its number of four-sets by d and its number of five-sets by f.
+
+For a named pair Q, let h_Q and g_Q be the numbers of four- and five-sets containing it. The ten triples through Q each have room for at most four five-sets, or one four-set which uses the entire capacity. Hence 3g_Q+8h_Q≤40. The integral loss 13−floor((40−8h_Q)/3) is at least 5h_Q/2 for each possible h_Q=0,…,5. Sum over all 66 pairs to get 10f+15d≤858, so d≤7.
+
+At a named point, write h for the number of four-sets through it. For h≤3, these four-sets would individually charge three losses on each of three incident pairs. Two four-sets through the point can share at most one of those pairs. The total loss is therefore at least 9h−binom(h,2), since for up to three charges at any pair the savings against three per charge are bounded by the number of pairs of charges. It follows that the five-set degree at the point is at most 35−2h for h≤3. For h=4,5,6,7, using the weaker loss ceil(15h/2) gives corresponding caps 28,26,24,22. Every degree is therefore at most 35−7h/4. Summing over twelve points gives 5f+7d≤420, hence d≤5.
+
+## Simultaneous augmentation
+
+For each of the d four-sets independently choose one of its eight outside elements uniformly and add it. A former four-set meets an old five-set in at most two points and therefore still meets it in at most three. Two former four-sets can only cause a bad intersection if they originally met in two points and **each** chooses one of the two points exclusive to the other. This has probability 1/16 for that pair. The probability of any bad pair is at most binom(5,2)/16<1. Some simultaneous augmentation thus makes 82 distinct five-sets with directed differences at least two.
+
+But [Östergård's constant-weight classification](https://doi.org/10.1109/TIT.2010.2050922) gives A(12,4,5)=80, a contradiction. This proves the cap of 81. The same counting at total 81 gives d≤7, while augmentation still works for d≤6 (at most 15 pairs). Therefore a hypothetical 81-row punctured family must have exactly seven four-sets and 74 five-sets. It must also have at least 16 pairs of four-sets meeting in exactly two points; otherwise the same union bound again completes all rows. These are necessary conditions, not a witness. For the d≤7 counting at total 81: the first pair bound gives d≤9; h=8,9 give point caps 20,18 and satisfy the same 35−7h/4 inequality; the second bound then gives d≤7.
+
+The mark here is literal: it names the rows whose weights drop after puncturing. Compare the [marked register atlas](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/marked-register-cross-topic-index.md), which keeps consumed incidences separate from features a support merely could have used.
