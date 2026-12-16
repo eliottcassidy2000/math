@@ -4,6 +4,10 @@
 statements so future agents do not repeat them. Search this ledger before using
 a historical synthesis or promoting computational evidence.
 
+## 2026-12-15 — Fourth-power precision in the two named product readings
+
+The first [twin-path argument](../05-knowledge/results/nim39_fraction_dynamics_20261210/GILBREATH-TWIN-PATH.md) added three to the 2-adic valuation of the difference of two odd ratios equal modulo four. Taking 1 and 5 gives 624 of valuation four from a difference of valuation two. The two residual factors after removing the difference each have valuation one, so the increment is two. The claimed moduli 32 and 64 still give the stated recoveries. The [Petersen repair](../05-knowledge/results/nim39_fraction_dynamics_20261210/GILBREATH-PETERSEN-REPAIR.md) retains the class modulo four and gives the exact precision at all widths.
+
 ## 2026-12-11 — Snaky's distance graph can connect independent threats
 
 The tenth-deadline four-turn census missed the two horizontal triples at columns $0,1,2$ and $10,11,12$. Their nearest stones have Chebyshev distance eight, so the coarse graph calls the six-set connected. Their tactical regions are disjoint. Breaker can deny the immediate extension of at most one triple and all five-stone subsets lose. The failed implication was to classify every independent winning pair with the *disconnected* old-stone graph cases. Separation beyond eight suffices for independence; its converse fails. The missing input is the actual support of live targets. Include every geometric union of two urgent triples that is connected at the coarse threshold, then apply the marked game and minimality tests. Recompute every successor catalogue depending on six-stone/four-turn completeness. The independent lower bound through nine moves and proof for separated triples survive. [Witness, affected estimates and repair](../05-knowledge/results/nim39_fraction_dynamics_20261210/SNAKY-TEN.md)

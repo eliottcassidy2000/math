@@ -2,6 +2,23 @@
 
 The [research synthesis](SYNTHESIS.md) follows the maps from prime cycles and the five simplex ranks through Petersen, the rank-39 board, Snaky and the prime deadline.
 
+## Eight tests of one exceptional winner
+
+| What is observed | What survives the test |
+|---|---|
+| Actual payments | The [2 and 42 exchange and the four-payment twins](GILBREATH-TWIN-PATH.md) separate the source size from the terminal bill. |
+| Named product ratios | [Fifteen Petersen comparisons](GILBREATH-PETERSEN-REPAIR.md) recover all nine half-gaps modulo four despite one wrong edge. |
+| Wall parity | [Two forbidden windows and a positive lift](GILBREATH-ORIENTATION-LIFT.md) identify exactly when arbitrary integer inputs can imitate the prime signs through a switch. |
+| Fixed prime bins | [Three possible seeds](GILBREATH-THREE-SEEDS.md) suffice for both six-origin routes through four. Each next sign chooses one Collatz parity lift. |
+| Consecutive prime packets | The [stride-four grid](GILBREATH-STRIDE-FOUR.md) excludes **every source through seven** at every entrance depth through prime endpoint $10^{16}$. |
+| Binary cut ranks | [Rank 16,381 on the odd driver](GILBREATH-ALL-ENTRANCES.md) is uniform in the final zero run under the stated entrance conditions. The [all-width asymptotic](GILBREATH-CUT8.md) uses an additional zero-density hypothesis. |
+| Direction and digit complexity | [One sign error on every dyadic scale](GILBREATH-SIGN-PRICE.md) bounds how well automatic directions can fit the actual terminal signs, uniformly in the entrance depth. |
+| Rule 30 | [Both ends of a quiet interval](RULE30-RETURN8.md) give a [center versus eastern disagreement bound](RULE30-TRADE8.md). A large eastern peak remains possible. |
+
+The common obstruction is localization. A parity mismatch can be carried by a free turn on the selected path. In Rule 30 many simultaneous discrepancies can lie east of the observed column. Both problems still require a way to force a cost at the specified location.
+
+## Related results
+
 The [last-digit tests](DECIMAL-TESTS.md) distinguish one missing letter, the signed sheet, a histogram and an ordered word. The [labels 1, 3, 19, 37](DECIMAL-SHEETS.md) connect the Collatz divisor calculation to the [triangular reading and its pole chain](DECIMAL-POLES.md). The [binary merge theorem](DECIMAL-MERGES.md) gives the exact extra memory for Petersen and all five Platonic graphs. A [consecutive-prime exchange](GILBREATH-DECIMAL-PRODUCT.md) shows why even an invertible last digit can miss a change from height 2 to 42.
 
 The [Gilbreath proof routes](GILBREATH-PROOF-ROUTES.md) connect the first bad wall cell to a chain of positive intervals. Every sufficiently late failure would require at least 2,048 minority sites and 2,731 parity switches on the selected chain. The [merger bounds](GILBREATH-PROOF-ROUTES.md#which-losses-transfer-when-ancestors-merge) show when several runs force a loss on one winner and when they require many distinct top gaps.
