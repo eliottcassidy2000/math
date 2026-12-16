@@ -16,3 +16,12 @@ log₃(x_(t+k)/x_t) = r − αk + ε_(t+k)−ε_t.
 Hence both phase requirements test the **same** residual r−αk, with the base-two version scaled by β. They cannot be treated as independent tests or multiplied as two Bohr densities. Once log₃ ratio uncertainty plus the carry uncertainty is below 1/2, the first clock determines at most one r for each k. A second independent return restriction would need a genuinely different mark, for example a congruence on the named odd subsequence.
 
 The normalization here is conditional on nonrepetition; it neither establishes such an orbit nor forces its descent.
+
+## Bases on the same logarithmic lattice
+
+Take B=2^u3^v>1 with coprime integers u,v. Set R_j=(o_j log 3−j log 2)/log B; the actual log phase differs from R_j by an asymptotically constant shift. Since u log_B2+v log_B3=1,
+```
+u R_j ≡ (u o_j+v j) log_B 3 (mod 1),
+v R_j ≡ −(u o_j+v j) log_B 2 (mod 1).
+```
+For integers a,b with au+bv=1, this expresses R_j modulo one as (u o_j+v j)(a log_B3−b log_B2). When u,v are nonnegative and not both zero, the clock u o_j+v j is nondecreasing, but it may skip or repeat integers. Thus the identity does not by itself yield Benford statistics in every mixed base. It explains why two such phase views do not automatically provide independent return tests.
