@@ -27,6 +27,16 @@ An actual run starting above 113 is directly admissible for all tested primes up
 
 Two consecutive lengths show the discontinuity. An attaining 70-site template spans 390 and has gap counts (14,12,25,8,10) in the order (2,4,6,8,10); one attaining 71 sites spans 438 with counts (9,13,20,16,12). The jump is a budget result, not a claim that every 70-site witness extends, or that a Gilbreath first difference stays large.
 
+## Automatic composite guards at jumps of the budget
+
+Let f(n) denote the minimum in the table (and f(76)=infinity). Inserting a skipped site inside a capped gap never increases the 10-gap count, and decreases it by one if the split gap was exactly 10. Consequently:
+
+- If f(n+1)>f(n), **every** optimizer of size n has automatic interior guards. Otherwise adding any one skipped interior site would yield an admissible template at size n+1 and cost at most f(n). The guarded sizes in this table are 58, 62, 64, 66, 69, 70, 74 and 75.
+- At *every* optimizing size covered by the table, every skipped site inside any 10-gap has an automatic guard. Adding it would cost f(n)−1 at size n+1, whereas f(n+1)≥f(n) by taking a prefix.
+- At an arbitrary cost b, if r extra prime sites appear in the interior and touch t distinct ten-gaps of the original set, a necessary condition is b−t≥f(n+r). The count is by touched gaps, not by inserted sites: two inserts into one 10-gap remove only one costly edge.
+
+Indeed, whenever the enlarged offset set is inadmissible it fills all classes of some prime p≤n+1 for one insertion (or p≤n+r for r insertions). If the marked values are prime and the start exceeds that cutoff, the sole newly filled class forces that inserted value, or at least one of the inserted values in the multiple-insert case, to be composite. This is the weighted extension of the [unweighted ceiling guard](https://github.com/eliottcassidy2000/math/blob/ce9bb71bc66c75b5e8ab8c173350a9120d895713/research/prime-run-extremal-admissibility-automatic-interior-guards.md). In particular at guarded sizes Dickson need only be applied to the marked tuple itself; e.g. a 70-site template with ten 10-gaps already forces full consecutiveness, not just local consecutiveness across its largest gaps.
+
 ## Replay
 
 ~~~js
