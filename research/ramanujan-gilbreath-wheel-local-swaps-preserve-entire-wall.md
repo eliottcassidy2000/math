@@ -58,3 +58,63 @@ function exhaustion(W,p) {
 const V=W14.slice(); [V[15],V[16]]=[V[16],V[15]];
 if(exhaustion(W14,19)!==24||exhaustion(V,19)!==39||exhaustion(V,13)!==24)throw Error("larger wheels");
 ```
+
+
+## Addendum: 105 independent swaps on the 13-wheel, and moment aliases
+
+The same cone certificate, applied to the [larger 2048-gap cap-22 word](https://github.com/eliottcassidy2000/math/blob/fa82cdd4534b4ec671760a17677e5b7dc0c5b697/research/gilbreath-thirteen-wheel-sharp-22-30-78-and-2048-wall.md), gives **105 independent swaps per block** on the 3·5·7·11·13 wheel, preserving its whole wall trace and its multiset. The earliest certified swap in this bank is at gap index 42, too late to change the [published exhaustion at gap 38 mod 17](https://github.com/eliottcassidy2000/math/blob/d26e93084ad658a9830930e87913328550ad630c/research/gilbreath-cap22-next-wheel-exact-horizons-and-actual-prime-audit.md). Once again the source of nonuniqueness is not a prime construction.
+
+On any of the three banks even a fixed list of exact integer power moments cannot give bounded ambiguity. On n gaps, the kth moment lies between 0 and B n^(k+1) for cap B; a fixed bank has only polynomially many possible transcripts. Thus a single moment transcript still contains exponentially many prefixes. There is an explicit pair, too. Fix one swap j per period P. Its change to the moment of degree k in block b is the gap difference times (bP+j)^k−(bP+j+1)^k, a polynomial in b of degree at most k−1. Toggle that swap at the even-popcount block indices on one tape and odd-popcount indices on the other, in 2^d successive blocks. The signed generating polynomial is the product of (1−z^(2^r)) for 0≤r<d; it vanishes to order d at 1, killing all polynomial moments of the block index of degree <d. Thus the two prefixes, and the infinite tapes obtained by making no more modifications, agree on the entire wall and every gap-position moment through degree d. This transports the [alternating-collar Prouhet mechanism](https://github.com/eliottcassidy2000/math/blob/d10d2ff436ebe7b570348b411ce8345b494e209f/research/gilbreath-alternating-collar-moment-aliases-and-sharp-raw-banks.md) from its free-input setting to an actual infinite wheel-compatible family. The count of each gap and the wall can therefore be identical even though the obstruction to a candidate endpoint pattern changes.
+
+```js
+const M=15015,P=[3,5,7,11,13];
+const ok=Uint8Array.from({length:M},(_,x)=>P.every(p=>x%p));
+const N=2048,s=23*(M+1)/2%M,A=[3,6,7,9,11];
+const Q=new Int16Array((N+1)*M).fill(-1);
+let cur=[(s+3)%M];Q[M+cur[0]]=s;
+for(let t=2;t<=N;t++){
+ const nxt=[];
+ for(const x of cur)for(const d of A){const v=(x+d)%M;
+  if(ok[v]&&Q[t*M+v]<0){Q[t*M+v]=x;nxt.push(v);}
+ }
+ cur=nxt;
+}
+let u=s,W=[];
+for(let t=N;t>=1;t--){
+ const z=Q[t*M+u];if(z<0)throw Error("closed word");
+ W.push((u-z+M)%M);u=z;
+}
+W.reverse();
+if(u!==s||W[0]!==3||W.reduce((a,b)=>a+b,0)!==M||
+ A.map(a=>W.filter(b=>b===a).length).join()!=="356,427,300,665,300")
+ throw Error("word data");
+
+const wheel=x=>[3,5,7,11,13].every(p=>x%p);
+const D=v=>v.slice(1).map((x,i)=>Math.abs(x-v[i]));
+function certify(W,start,S,hot) {
+ const P=W.length,step=(i)=>W[(i%P+P)%P], end=[start];
+ if(!wheel(start-4)||W[0]!==6)throw Error("collar");
+ for(const g of W){end.push(end.at(-1)+g);if(!wheel(end.at(-1)))throw Error("wheel");}
+ if(end.at(-1)!==start+30030)throw Error("sum");
+ for(const [j,d] of S){
+  if(j<d||j+1>=P||!wheel(end[j]+W[j+1]))throw Error("patch endpoint");
+  let a=Array.from({length:2*d+2},(_,k)=>step(j-d+k)),b=a.slice();
+  [b[d],b[d+1]]=[b[d+1],b[d]];
+  for(let t=0;t<d;t++){if(a.join()===b.join())throw Error("not first "+j); a=D(a); b=D(b);}
+  if(a.join()!==b.join())throw Error("not dead "+j);
+  for(const [i,e] of [...S,...S.map(([k,t])=>[k+P,t])])
+   if(i>j&&i-j<Math.min(d,e)+2)throw Error("overlap");
+ }
+ let h=W.slice(),a=4,w=[1,3,5,7],marks=[];
+ for(let t=1;t<=P;t++){
+  w=w.map(x=>Math.abs(x-a));
+  if(t>=2&&w.some(x=>x!==w[0]||(x!==1&&x!==3)))throw Error("wall");
+  if(t>=2&&w[0]===3)marks.push(t);
+  a=Math.abs(a-h[0]);h=h.map((x,i)=>Math.abs(x-h[(i+1)%P]));
+ }
+ if(h.some(Boolean)||a!==2||w[0]!==1||!hot(marks))throw Error("tail");
+}
+const S=[[42,17],[89,34],[100,9],[122,13],[150,27],[182,31],[207,16],[241,16],[269,10],[301,24],[309,1],[362,21],[405,18],[462,37],[482,14],[533,12],[562,20],[592,20],[622,29],[681,10],[707,19],[728,7],[737,13],[753,11],[767,10],[780,7],[790,14],[807,13],[825,11],[839,7],[853,11],[867,11],[884,10],[902,11],[921,11],[930,7],[939,7],[954,9],[965,7],[983,15],[1000,5],[1014,9],[1026,11],[1038,9],[1063,10],[1079,19],[1090,9],[1110,7],[1119,10],[1140,11],[1158,10],[1180,7],[1197,13],[1226,11],[1246,6],[1257,7],[1266,12],[1283,15],[1295,7],[1316,7],[1323,5],[1341,7],[1362,11],[1381,7],[1395,7],[1414,11],[1432,11],[1449,15],[1470,11],[1489,11],[1509,11],[1522,11],[1549,15],[1568,6],[1588,7],[1597,11],[1607,7],[1618,7],[1636,14],[1647,5],[1664,13],[1685,11],[1697,7],[1710,5],[1723,15],[1748,23],[1773,11],[1786,3],[1797,14],[1814,11],[1830,11],[1847,9],[1872,3],[1879,7],[1891,11],[1909,15],[1918,6],[1929,13],[1941,7],[1958,6],[1969,5],[1985,7],[1995,15],[2014,7],[2032,8]];
+if(S.length!==105)throw Error("choice count");
+certify(W.map(g=>2*g),23,S,a=>a.join()==="3,8,10");
+```
