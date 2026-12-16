@@ -2,7 +2,7 @@
 
 **Conditional on a 90-site mod-five equality word.** Use the two monochromatic 45-site supports, their named cycles, the two banks of 90 five-packets (with their five support sites marked), and the 2,025 two-packets with their names (u,v) in the 45×45 grid. In addition to those marks, retain which grid cells are adjacent to each five-packet. This is finer data than the [32-plus joint grid compression](https://github.com/eliottcassidy2000/math/blob/d30883fce6a95cd924e81210dd31d4e77a91cbee/research/moore57-support90-cross-packet-and-grid-compression.md), which sees the cross operator only after multiplication by both support incidence matrices.
 
-**Result.** The finer read reconstructs every edge within either same-sign five-packet bank by deterministic peeling. Any remaining ambiguity between two cross-sign edge sets with the same read would require at least **21 changing packets on each sign and 105 deleted edges and 105 inserted edges** in the cross graph. In particular if the common number e of same-sign edges per sign is at most 20, the finer read reconstructs the entire graph on the 180 five-packets. These are conditional readout results, not proofs that the equality word exists or fails to exist.
+**Result.** The finer read reconstructs every edge within either same-sign five-packet bank by deterministic peeling. The only edge budgets in which the cross-sign graph could remain ambiguous are **e=42, 43, or 44**, where e is the number of same-sign edges per sign. In the first possible size of a trade, **41×41**, all changed packets lose exactly five edges and gain exactly five. This removes the degree-six boundary of the [41-packet pair bound](https://github.com/eliottcassidy2000/abstract-structures/blob/ca0a31cc15a3e33885d05b1a70cf090527b16419/abstract-concepts/moore57-support90-cross-packet-hidden-trade-41-and-gilbreath-carry.md). These are conditional readout results, not proofs that the equality word exists or fails to exist.
 
 ## Turn grid endpoints into packet unions
 
@@ -18,9 +18,30 @@ An equivalent uniqueness check: for two candidates with the same read, any row t
 
 ## Cross-sign ambiguity has a girth bill
 
-For two compatible cross-sign graphs, use only edges deleted from the first. Each nonisolated vertex has degree at least five by the same lost-block argument (and likewise in the graph of inserted edges). There are no four-cycles in the deleted bipartite subgraph. A root on either sign has five opposite neighbors, each with at least four additional neighbors in the root sign, all distinct. Each sign therefore has at least 21 changing vertices, giving at least 105 deleted edges. Since each changed packet had opposite degree at least five to start with, it has same-sign degree at least two by the exact signed eigenword identity: opposite degree equals same-sign degree plus three. Thus 2e is at least 42 within each sign if there is a cross ambiguity.
+For two compatible cross-sign graphs, use only edges deleted from the first. Each nonisolated vertex has degree at least five by the same lost-block argument (and likewise in the graph of inserted edges). There are no four-cycles in the deleted bipartite subgraph. A root on either sign has five opposite neighbors, each with at least four additional neighbors in the root sign, all distinct. First this gives at least 21 sites on each sign.
 
-One can also peel the cross graph; if e≤20, at most 20 packets on each sign survive its first pass, and the same bipartite counting rules out a stall. Above that threshold one can still report the unpeeled core without declaring different realizations possible.
+There is a stronger restriction because five-packet marks live on only 45 support sites per sign. Write n for the smaller changed side and m for the larger. A pair of changed packets on the smaller side can share at most one deleted neighbor. If the two marks meet at a support site, the pair cannot share even one deleted neighbor: that site would be another common neighbor. Distinct meeting pairs are counted exactly once by the support points, since two blocks meet in at most one point. For support-point multiplicities d_i on the smaller side, the other side must therefore satisfy
+```
+10m <= sum_over_other_side binom(deleted_degree,2)
+    <= binom(n,2) - sum_(i=1)^45 binom(d_i,2).
+```
+The d_i sum to 5n. Convexity over integers minimizes the subtracted term at 45-r values b and r values b+1, where b=floor(n/9), r=5n−45b. Subtracting 10n too, the available budget is negative for every n=21,...,35: the values are −75, −74, −72, −69, −65, −60, −54, −52, −49, −45, −40, −34, −27, −19, −10. It first reaches zero at 36. Hence both signs have at least 36 changed packets, giving at least 180 deletions, and the same independently for insertions. If one side has exactly 36, so does the other; each support point then lies in exactly four changed marks on its sign, every deleted or inserted degree is five, and every disjoint pair of changed marks has precisely one common deleted neighbor and one common inserted neighbor.
+
+Each changed packet had opposite degree at least five to start with, so it has same-sign degree at least two by the exact signed eigenword identity: opposite degree equals same-sign degree plus three. Thus 2e is at least 72 within each sign if there is a cross ambiguity. One can also peel the cross graph; if e≤35, at most 35 packets on each sign can survive its first pass, and the sharper bipartite argument rules out a stall: use the residual actual edges as the candidate deleted subgraph, with minimum degree five and the same pair veto. Above that threshold one can still report the unpeeled core without declaring different realizations possible.
+
+## The global defect pins an ambiguous cross budget to 42–44
+
+For this refinement combine both sign banks and use the existing [41-packet bound](https://github.com/eliottcassidy2000/abstract-structures/blob/ca0a31cc15a3e33885d05b1a70cf090527b16419/abstract-concepts/moore57-support90-cross-packet-hidden-trade-41-and-gilbreath-carry.md). It also applies to a cross-peeling stall, since it counts the residual actual edges with minimum degree five, not the added edges. Let k,l be the numbers of changed packets (or packets in a stalled cross-core), so each is at least 41. Write a for the degree into one's own sign on the five-packet banks and use the definitions of a on other sites from the [integer budget](https://github.com/eliottcassidy2000/math/blob/6bc0932b0be7cae180af063df15453d935005da8/research/moore57-mod-five-equality-five-packet-edge-budget.md). On a sign with k changed packets, the changed packets consume at least 2k of its 2e same-sign degree sum. At most 2e−2k unchanged packets can have positive same-sign degree. Consequently at least 90+k−2e five-packets on that sign have a=0. Each contributes two to the nonnegative defect sum (a−1)(a−2) on T and H. The Z term (a−2)(a−3) is also nonnegative. Thus
+```
+1320 − 26e >= 2(180+k+l−4e) >= 524−8e.
+```
+This forces e≤44. In particular 45 through 49 cannot have an ambiguous cross graph under the same read.
+
+At the lower end e≥k,l≥41. For a changed bank of size k, at least 2k−e same-sign edges are internal to that set: sum its degrees, charging each same-sign edge once and internal edges a second time. Each such pair is another banned pair in the pair ledger, disjoint from the common-support banned pairs (triangle-freeness). At k=41, the 41 marks contain 205 point incidences, so the convex common-support charge is at least 45·6+25·4=370. Thus the capacity for deleted-neighbor pairs on that bank is
+```
+binom(41,2) − 370 − (82−e) = 368+e <= 412.
+```
+If e=41 the capacity is 409, too small to serve the other bank's 410 pairs. This proves e≥42. At k=41, 412 rules out a larger other bank, and leaves only two spare pairs above 410. One deleted degree of six would cost five spare pairs. It is impossible on either side. The same reasoning applies to the inserted graph, since the named unions give equal deleted and inserted degrees at each vertex. Thus the 41×41 trade, if realizable for e in {42,43,44}, must replace precisely 205 edges with 205.
 
 ## Why this read is different
 
