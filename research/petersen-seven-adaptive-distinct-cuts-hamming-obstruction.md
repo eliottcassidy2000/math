@@ -4,7 +4,7 @@ In the [shared-edge cut model](https://github.com/eliottcassidy2000/math/blob/ca
 
 ## The adaptive obstruction at 2^k−1 edges
 
-Let X be a nonbipartite graph on 2^k−1 edges, k≥2. In the distinct-cut model no depth-(k+2) strategy works. If a graph does not have that many distinct cuts, the strategy can be padded by legal cuts up to that number if stock allows; in the low-stock case the same contradiction is seen on its shorter all-zero branch by padding with zero coordinates for the distance bound. For Petersen the full stock is larger than the claimed depth.
+Let X be a nonbipartite graph on 2^k−1 edges, k≥2. In the distinct-cut model no depth-(k+2) strategy works. To discuss full-depth transcripts, pad early-stopping branches with ignored constant-zero dummy queries. This only enlarges the model. A constant dummy cannot be the final distinguishing cut in the obstruction below.
 
 Follow the all-zero transcript through the first k+1 queries. The no-mark hypothesis has spent no error. A final single query cannot separate it from any still-possible alternative, because under no marks either last bit is allowed. Thus the k+1 fixed cuts on that prefix must give the 2^k−1 edges signatures of pairwise distance at least two.
 
