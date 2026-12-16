@@ -1,0 +1,54 @@
+# Crown budgets through 132 and the hidden K12 in the Witt bank
+
+Continue the [36-row physical crown compiler](https://github.com/eliottcassidy2000/math/blob/4bec76278348ca1f8a25542367cf8a7baa40e766/research/gilbreath-crown-two-witnesses-through-thirty-six.md). A bank of \(m\) cuts with \(d\) witnesses per ordered pair is exactly a \(d\)-diffbounded family of subsets of \([m]\): each mask must differ from each other mask in at least \(d\) coordinates in each direction. This is the fault-tolerant contact-decoder invariant studied by [Chee and Ling, Table 3 and §8.2](https://arxiv.org/abs/0901.4694). In particular the **mixed-weight** capacities for \(d=2\) at \(m=10,11,12\) are \(36,66,132\), respectively. This supplies the previously missing upper bound on the ten-prime mixed-weight capacity and proves the exact next intervals: **11 primes for 37–66 pairs, 12 for 67–132**. These capacities are published; the contribution below is a single nested physical bank and an additional incidence dictionary.
+
+## One bank, three budgets, and an exact K12 dictionary
+
+Take the symmetric conference matrix on \(\{\infty\}\cup\mathbf F_5\); its first-row and first-column off-diagonal entries are 1, and the other off-diagonal entries are \(\chi(i-j)\). Over \(\mathbf F_3\) take words \((u,Cu)\) and keep the distinct supports of weight six. This is the usual extended ternary Golay model. The replay below checks 132 supports, minimum directed distance 2, and 66 supports through the first coordinate. Deleting that common coordinate keeps the directed distance and gives the 11-prime 66-pair bank.
+
+Inside the same 132 supports, the maximum subbanks with **three** directed witnesses have 22 rows. There are exactly **12** such subbanks. They are complement-closed, any two share one complementary support pair, and each pair belongs to exactly two of the twelve subbanks. Shorten any one subbank at a fixed coordinate: one support per complementary pair contains that coordinate, giving 11 rows on 11 primes, again with three witnesses. These counts also attain the corresponding mixed-weight optima in Chee–Ling.
+
+The complete orthogonality dictionary is finer. Identify the 66 complementary support pairs with the **edges of a K12**, assigning a pair to the two 22-row subbanks containing it. Two nonopposite pairs have support-intersection size three (equivalently zero signed dot product) exactly when their K12 edges share an endpoint. Thus the phase graph is \(L(K_{12})\), and its complement is the disjoint-edge graph \(KG(12,2)\). The twelve third-witness budgets are literally its twelve stars, not twelve arbitrary choices of orthogonal rows. Fixing opposite signs before counting makes that assertion independent of the chosen representative of each support pair.
+
+## Why the search covers all 22-row subbanks
+
+Map every weight-six row to its balanced sign vector in dimension eleven and normalize to unit length. At distance at least three in each direction, distinct Gram entries are nonpositive. For a bank of \(s\) such vectors the sum of all off-diagonal entries is at least \(-s\), by positive semidefiniteness applied to the all-ones vector. Because \(x^2\le -x\) on \([-1,0]\), the squared Frobenius norm of the Gram matrix is at most \(2s\), so its rank is at least \(s/2\) by Cauchy–Schwarz. Hence \(s\le22\). Equality forces all off-diagonal entries to be 0 or \(-1\), and each row has precisely one opposite row (there must be exactly \(s\) ordered \(-1\) entries). Thus enumerate only 11-cliques on the 66 pairs; no maximal bank can be missed by this reduction.
+
+Archive bridges: [Petersen deletion seams](https://github.com/eliottcassidy2000/math/blob/ef1b627513fbd9228a67a4105f2ef86400e165f2/research/erdos600-order62-size31-closed-reference-shape-and-matching-cap.md) retain actual shared pairs rather than cardinality, [Golay pair shells](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/clebsch-gewirtz-pair-shell-golay-flag-bridge.md) keep their marked endpoints, and [six-fiber crown monodromy](https://github.com/eliottcassidy2000/abstract-structures/blob/main/concepts/coherence-vs-cost/six-fiber-crown-twin-hole-pairs.md) separates named coordinates from joint witness multiplicity.
+
+## Standalone replay
+
+```js
+
+const wt=x=>x.toString(2).replace(/0/g,"").length, md=(x,p)=>(x%p+p)%p;
+const chi=x=>x===0?0:x===1||x===4?1:-1;
+const C=Array.from({length:6},(_,i)=>Array.from({length:6},(_,j)=>
+ i===j?0:!i||!j?1:chi(md(i-j,5))));
+const A=new Set(),hist=Array(13).fill(0);
+for(let n=0;n<729;n++){
+ const u=Array.from({length:6},(_,j)=>Math.floor(n/3**j)%3),
+ v=C.map(r=>md(r.reduce((s,a,j)=>s+a*u[j],0),3)),
+ h=u.concat(v).reduce((s,x,j)=>s+(x?1<<j:0),0);
+ hist[wt(h)]++;if(wt(h)===6)A.add(h);
+}
+if(A.size!==132||hist[6]!==264||[...A].some(x=>!A.has(4095^x)||
+ [...A].some(y=>x!==y&&wt(x&~y)<2)))throw Error("Witt bank");
+const B=[...A].filter(x=>x&1), banks=[];
+if(B.length!==66)throw Error("shortening");
+function go(V,S){
+ if(S.length===11){banks.push(S);return;}
+ for(let i=0;i<V.length&&V.length-i+S.length>=11;i++){
+  const x=V[i];go(V.slice(i+1).filter(y=>wt(x&y)===3),S.concat(x));
+ }
+}
+go(B,[]);
+if(banks.length!==12)throw Error("not twelve");
+const endpoints=B.map(x=>banks.flatMap((s,i)=>s.includes(x)?[i]:[]));
+if(endpoints.some(e=>e.length!==2)||new Set(endpoints.map(String)).size!==66)throw Error("K12");
+for(let i=0;i<B.length;i++)for(let j=0;j<i;j++){
+ if((wt(B[i]&B[j])===3)!==endpoints[i].some(x=>endpoints[j].includes(x)))throw Error("line graph");
+}
+console.log({twoWitness: A.size, shortened: B.length, threeWitnessBanks:banks.length, sample:banks[0]});
+```
+
+This is an exact result for the disjoint-tile wheel compiler, not for arbitrary prime-gap realizations.
