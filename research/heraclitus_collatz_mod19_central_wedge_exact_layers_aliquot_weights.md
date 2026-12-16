@@ -31,6 +31,16 @@ The ceiling errors cancel in the main term. Indeed, for either Q or Q+M the phas
 
 The square-sum 2/8 relationship also has a literal all-cell refinement. Doubling *both* coordinates maps a layer-2 pair with remainder less than M/4 to an even-even pair in full-square layer 8. Conversely every even-even pair in full-square layer 8 comes from that exact truncated subband of the centered layer 2; dividing both coordinates by two divides the product and remainder by four. Thus the physical shared read is an **exact quarter-thickness correspondence**, not a claim that all of layer 2 doubles into layer 8 or that a shifted orbit meets there. The 8 in the wedge constant comes from the squared half-width and the 2:1 page scaling; the nine wrapped bands of the full square are a different count.
 
+## Weighted contrast: a thin layer need not have small divisor mass
+
+Give every layer the same unoriented factor-pair weight a+b (counting a square root once on the diagonal). The two wrapped layers together carry `(7/19)M²+o(M²)` weight even though the count is only linear. Individually their leading constants are **11/38** and **3/38**. In row a, replace b by Q/a, which changes each individual weight by O(1) on these bands. The new weight a+Q/a is O(M) and has total variation O(M) over the row interval. Partial summation of the same uniform discrepancy bound gives error O(M^(5/3)). The length-times-weight term becomes
+~~~
+M Σ_(Q/H≤a≤sqrt(Q)) (1+Q/a²)
+  = M² ∫_(2λ)^(sqrt λ) (1+λ/x²) dx + O(M)
+  = M²(1/2−2λ) + O(M).
+~~~
+The clipped rows and finitely many diagonal points cost O(M). For the unwrapped layer the uncorrected pair mass is Σ_(p≤2H)σ(p) − Σ_(H<p≤2H)(p+1), hence `(π²/12−3/8)M²+O(M log M)`. The divisor-sum estimate follows by summing the triangular sums over multiples. Thus the wrapped layers are negligible as a fraction of cell *count*, but not as a fraction of *divisor weight*. This is independent of the separate change of measure in [the aliquot-weighted receipt compiler](https://github.com/eliottcassidy2000/math/blob/217d535d87a9cb4262e561b302064081a5affa58/research/aliquot-weighted-collatz-receipt-compiler.md).
+
 ## Finite checks
 
 ~~~js
