@@ -26,3 +26,34 @@ For the complementary range, use the last core and add r pairs of F0, t pairs of
 To cover all odd m≥5 let K be the largest power of two not exceeding m. If the first interval misses 2K, then m≤(4K−3)/3. For K≥4, (4K−3)/3 ≤3K/2−1, so the second construction with P=K/2 applies; m≥K+1 because it is odd. Orders one and three can use just F0. At even order the original integer-grid cancellation and R=1 work unchanged. No new read locations are introduced by the core choices.
 
 The useful transfer from typed cycle reads is to preserve the cyclotomic component and its dyadic multiplicity separately, then reuse the *same marked factor* in two roles. Here F5 supplies Phi together with two factors of S; it turns the last core into a tunable ternary stride without an extra lift type.
+
+## Four types are also necessary for a fixed alphabet
+
+For the eight formal choices Q_i with coefficient bits i=0,…,7, every three-element subset fails at some odd order at most 19. This includes smaller subsets by embedding them in a triple. The only odd half-grid terms come from the F-product, so the freely chosen integer-grid R cannot repair the failure. Here is a complete BigInt replay with bit j of a polynomial representing U^j.
+
+```js
+const F=Array.from({length:8},(_,i)=>10n^BigInt((i&1)|((i&2)<<1)|((i&4)<<2)));
+function mul(x,y){let z=0n;while(y){if(y&1n)z^=x;y>>=1n;x<<=1n;}return z;}
+function possible(m,L){
+ function rec(k,i,x){
+  if(!k){
+   x^=x<<2n;
+   let w=0;
+   for(let j=1n;x>>j;j+=2n)w+=Number((x>>j)&1n);
+   return w===2;
+  }
+  for(let j=i;j<L.length;j++)if(rec(k-1,j,mul(x,F[L[j]])))return true;
+  return false;
+ }
+ return rec(m,0,1n);
+}
+let maxFail=0;
+for(let i=0;i<8;i++)for(let j=i+1;j<8;j++)for(let k=j+1;k<8;k++){
+ let m=1;
+ while(m<=19&&possible(m,[i,j,k]))m+=2;
+ maxFail=Math.max(maxFail,m);
+}
+if(maxFail!==19)throw Error(maxFail);
+```
+
+This lower bound is for the two-half-grid-bit target at odd orders. It does not rule out three types if two integer-grid bits are allowed instead at orders whose half-grid part vanishes.
