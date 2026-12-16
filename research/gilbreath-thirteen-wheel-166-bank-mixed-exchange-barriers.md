@@ -73,3 +73,47 @@ if(anchors!==880||total!==92876||best!==-4)throw Error([anchors,total,best]);
 console.log({matching:166,anchors,total,best});
 
 ```
+
+## Sharp cost inside the two-bank union: a genuine mix has at most 160 rows
+
+Keep the contracted directed graph \(G\) above, with loop arcs omitted. For a nonempty choice \(S\) of left rows, identify the right labels via the matching. The right vertices forbidden by \(S\) are exactly \(S\cup\partial^+S\). Thus a mix has at most \(166-|\partial^+S|\) rows. If a right row is actually chosen its matched label is outside \(S\cup\partial^+S\); the boundary is a directed vertex separator from \(S\) to that label.
+
+The vertex-cut test below certifies that no such separator has size below six. Testing only the first six roots suffices: a smaller separator misses one root, which must be either on the selected side or on the residual side. Bound its flow to or from the opposite side by the separator. Splitting every vertex into in/out copies gives independent unit capacities at interior vertices. Direct arcs are automatically safe, and the remaining **1,853** root-pair flow tests reach six. This proves the upper bound of 160. It is attained by the left row at zero-based index 54 (unique left degree seven), with all 159 nonconflicting right rows.
+
+Append to the standalone replay:
+
+```js
+
+function vertexFlow(a,b,K){
+ const n=G.length,g=Array.from({length:2*n},()=>[]);
+ function arc(i,j,c){
+  const u=[j,c,g[j].length],v=[i,0,g[i].length];g[i].push(u);g[j].push(v);
+ }
+ for(let i=0;i<n;i++)arc(2*i,2*i+1,(i===a||i===b)?K:1);
+ for(let i=0;i<n;i++)for(const j of G[i])if(i!==j)arc(2*i+1,2*j,K);
+ const source=2*a+1,sink=2*b;let f=0;
+ while(f<K){
+  const Q=[source],P=new Int16Array(2*n).fill(-1),Z=new Int16Array(2*n);P[source]=source;
+  for(let k=0;k<Q.length&&P[sink]<0;k++){
+   const i=Q[k];for(let t=0;t<g[i].length;t++){
+    const [j,c]=g[i][t];if(c>0&&P[j]<0){P[j]=i;Z[j]=t;Q.push(j);}
+   }
+  }
+  if(P[sink]<0)return f;
+  let w=K-f;
+  for(let j=sink;j!==source;j=P[j])w=Math.min(w,g[P[j]][Z[j]][1]);
+  for(let j=sink;j!==source;j=P[j]){const q=g[P[j]][Z[j]];q[1]-=w;g[j][q[2]][1]+=w;}
+  f+=w;
+ }
+ return f;
+}
+let pairs=0;
+for(let i=0;i<6;i++)for(let j=0;j<G.length;j++)if(i!==j){
+ for(const [a,b] of [[i,j],[j,i]])if(!G[a].includes(b)){
+  pairs++;
+  if(vertexFlow(a,b,6)!==6)throw Error("small separator");
+ }
+}
+if(pairs!==1853||E.findIndex(z=>z.length===7)!==54)throw Error("sharp example");
+
+```
