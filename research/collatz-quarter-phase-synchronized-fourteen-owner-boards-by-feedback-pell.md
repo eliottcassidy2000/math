@@ -1,6 +1,6 @@
 # Simultaneous 14-owner quarter-phase boards on the original rails
 
-**Both original rails have optimal 14-distinct-product banks at infinitely many *common* parameters T.** Keep the thirteen center phases and the phase-5546 literal offsets from the [growing-class feedback construction](https://github.com/eliottcassidy2000/math/blob/0c31f132daee2a45698ecafefac0e75331abfc2c/research/weil-collatz-quarter-phase-growing-squarefree-factor-feedback.md). The previous feedback maps were disjoint mod 71². We normalize two different feedback maps to share a seed and decouple the integral factor scaling from the feedback coefficient. Their parameter curves then meet on an indefinite Pell conic. This is not a Collatz descent claim.
+**Both original rails have 14-distinct-product banks at infinitely many *common* parameters T.** Keep the thirteen center phases and the phase-5546 literal offsets from the [growing-class feedback construction](https://github.com/eliottcassidy2000/math/blob/0c31f132daee2a45698ecafefac0e75331abfc2c/research/weil-collatz-quarter-phase-growing-squarefree-factor-feedback.md). The previous feedback maps were disjoint mod 71². We normalize two different feedback maps to share a seed and decouple the integral factor scaling from the feedback coefficient. Their parameter curves then meet on an indefinite Pell conic. This is not a Collatz descent claim.
 
 ## Feedback with a shared integral seed
 
