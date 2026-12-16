@@ -2,7 +2,7 @@
 
 The [exact mixed-packet conflict census](https://github.com/eliottcassidy2000/math/blob/ae7e6daf56be340f25dd69793f5b4f980806413f/research/fermat-gilbreath-exact-conflict-series-terminates-at-five.md) gives 64 normalized motifs in the stable sieve. Give the observer the mark count |S| without error and allow distinct prime queries p>5 reporting |S mod p|. These are numerical CRT reports, not raw bits. An error is one arbitrary wrong numerical report. The target is the hidden motif, not only its density. No correspondence with the 64 tournament tilings is assumed.
 
-| Minimum distance within each mark count | Optimal distinct reads | Least largest prime at that read count | One optimal bank |
+| Minimum distance within each mark count | Optimal universal distinct reads | Least largest prime at that read count | One optimal bank |
 | --- | ---: | ---: | --- |
 | 1 | 3 | 23 | 11,17,23 |
 | 2 | 5 | 31 | 11,17,19,23,31 |
@@ -69,4 +69,60 @@ for(let d=1;d<=5;d++){
  const ans=solve(d,n)[0];
  if(!ans||new Set(ans).size!==n||V.some(([i,j])=>ans.filter(p=>A[i][J.indexOf(p)+1]!==A[j][J.indexOf(p)+1]).length<d))throw Error("bank");
 }
+```
+
+## Choosing a bank after the trusted count is announced
+
+The table above is for **one universal fixed list of primes**. If the observer may use the mark count to choose a fixed bank, the worst-case costs drop to two reads without errors and five with one wrong report. Full feedback does not improve that worst case, although it can help some counts (e.g. count 18 needs five on a fixed count-specific list but four with feedback). Counts 13 and 19 force five even for adaptive strategies.
+
+The exact decision-state has disjoint sets of words with zero and exactly one previous disagreement. At prime p, any true-label class H, or the empty class for an out-of-alphabet reported value, induces (U,V)→(U∩H,(V∩H)∪(U\H)). A node with at most one surviving word succeeds. Each admissible query must succeed for all returned classes in one fewer remaining read, and the used-prime mask prevents rereads. Queries constant on the whole known class can safely be skipped: the adversary may answer truthfully and leave the state unchanged.
+
+Append this code to the preceding replay:
+```js
+function feedback(A,J,indices,e,dep){
+ const n=indices.length,F=(1<<n)-1;
+ const Q=J.map((p,k)=>{const b=new Map();indices.forEach((i,j)=>{const r=A[i][k+1];b.set(r,(b.get(r)??0)|(1<<j));});return [p,[...b.values()]];}).filter(x=>x[1].length>1);
+ const seen=new Set();
+ function f(u,v,M,d){
+ if((((u|v)&((u|v)-1))===0))return [];
+ if(!d)return null;
+ const key=[u,v,M,d].join();
+ if(seen.has(key))return null;
+ const opts=[];for(let i=0;i<Q.length;i++)if(!(M>>BigInt(i)&1n)){
+  const [p,h]=Q[i];
+  const next=h.concat(e?[0]:[]).map(b=>e?[u&b,(v&b)|(u&~b)]:[u&b,0]);
+  if(next.some(([x,y])=>x===u&&y===v))continue;
+  opts.push([i,next,next.reduce((m,[x,y])=>Math.max(m,pop(x|y)),0)]);
+ }
+ opts.sort((a,b)=>a[2]-b[2]);
+ for(const [i,next] of opts){
+  const r=[];let ok=true;
+  for(const [x,y] of next){const z=f(x,y,M|1n<<BigInt(i),d-1);if(!z){ok=false;break;}r.push(z);}
+  if(ok)return [Q[i][0],r];
+ }
+ seen.add(key);return null;
+ }
+ const pop=x=>{let n=0;for(;x;x&=x-1)n++;return n;};
+ return [f(F,0,0n,dep),seen.size];
+}
+const classes=new Map();
+for(let i=0;i<A.length;i++){const k=A[i][0];if(!classes.has(k))classes.set(k,[]);classes.get(k).push(i);}
+let mx0=0,mx1=0;
+for(const [k,I] of classes){
+ const z=[0,1].map(e=>[0,1,2,3,4,5].find(t=>feedback(A,J,I,e,t)[0]!==null));
+ if(z.includes(undefined))throw Error("feedback upper");
+ mx0=Math.max(mx0,z[0]);mx1=Math.max(mx1,z[1]);
+ if(k===13&&z[1]!==5||k===18&&z[1]!==4||k===19&&z[1]!==5)throw Error("conditional adaptive cost");
+}
+if(mx0!==2||mx1!==5)throw Error("worst case");
+const fixedBanks=[[7,[11],[11,13,19]],[12,[],[]],[13,[41,7],[41,11,17,19,7]],[14,[13,7],[13,19,11,23]],[17,[],[]],[18,[17,13],[17,23,13,41,59]],[19,[23,17],[23,37,31,41,17]],[20,[17,23],[17,23,41,31]],[21,[13],[13,17,19]],[22,[],[]],[23,[19],[19,13,37,11]],[24,[53],[53,59,67]],[25,[31],[31,89,23,13]],[26,[31,13],[31,23,37,29]],[27,[],[]],[30,[17],[17,41,43]],[32,[],[]]];
+function sep(I,jumps,d){
+ for(let i=0;i<I.length;i++)for(let j=0;j<i;j++)
+  if(jumps.filter(p=>A[I[i]][J.indexOf(p)+1]!==A[I[j]][J.indexOf(p)+1]).length<d)return false;
+ return true;
+}
+for(const [k,b,c] of fixedBanks)if(b.length>2||c.length>5||!sep(classes.get(k),b,1)||!sep(classes.get(k),c,3))throw Error("conditional fixed upper");
+const I18=classes.get(18);
+for(let a=0;a<J.length;a++)for(let b=a+1;b<J.length;b++)for(let c=b+1;c<J.length;c++)for(let d=c+1;d<J.length;d++)
+ if(sep(I18,[J[a],J[b],J[c],J[d]],3))throw Error("18 fixed lower");
 ```
