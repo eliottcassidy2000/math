@@ -15,11 +15,15 @@ For a packet A=(a_1,...,a_k) define its total S and defect
 
 For composable packets A,B the exact summary of their concatenation is
 `S_AB=S_A+S_B, D_AB=max(D_B,D_A−S_B)`.
-This is a lossless summary for *worst-case clamp excess*, not for the full transfer function. For instance the words (3,1) and (0,3,1) act identically, while (3,1) and (1,2,1) have the same S=4 but defects 1 and 0. In original odd height units, the exact maximum excess is 2D and the ideal clamp is max(1,h−2S).
+This is a lossless summary for *worst-case clamp excess*, not for the full transfer function. For example (2,2) and (3,1) both have (S,D)=(4,1), but their outputs at n=0 are respectively 0 and 1. In original odd height units, the exact maximum excess is 2D and the ideal clamp is max(1,h−2S).
 
 Any appended packet that repairs A must have defect zero and charge ≥D. These conditions are sufficient as well. Appending D unit controls is one option. With individual appended controls bounded by M≥1, the least possible **number** is the first k with C_k≥D, where C_0=0 and
 `C_(k+1)=C_k+min(M,C_k+1)`.
 This is because a newly prepended control in a zero-defect tail cannot exceed one plus its existing charge, and the greedy recurrence attains the bound. For the first k that attains D, the leftmost control can be reduced to give total charge exactly D. With no individual cap the least number is ceil(log_2(D+1)), attained by the descending binary bank with the leading control trimmed if needed.
+
+## The order effect already occurs on actual prime blocks
+
+The consecutive primes (7,11,13) give half-gaps (2,1) and controls (2,1), while (29,31,37) give half-gaps (1,3) and controls (1,2). These have the same total and the same control multiset, but D=0 and D=1. Both send an incoming height 1 to 1; height 3 separates them, with outputs 1 and 3. Neither is a wall anchored at prime 2.
 
 ## When reordering is allowed
 
