@@ -1,0 +1,17 @@
+# A two-sided pinned permutation representation for double-32 charts
+
+Consider the three surviving [single-32 signatures with an opposite tetrahedron](https://github.com/eliottcassidy2000/math/blob/ecfc53da4fffe093714765493e2545086c7070e1/research/moore57-norm120-single32-class-component-signatures.md) after the [split cover exclusion](https://github.com/eliottcassidy2000/math/blob/997bcda54a450ef35a7138332c2daa17c0486a68/research/moore57-norm120-single32-excludes-4-12-12.md). Name the four colors on each 32-component by the opposite tetrahedron. Their mutual incidence X is a 4-by-4 array of 8-by-8 permutation matrices P_ij. Indeed every vertex in either 32-component must share exactly one support neighbor with each of the opposite tetrahedron's four vertices on its own shore. Those neighbors are confined to the other 32-component. Thus X meets every opposite fiber exactly once and the same holds for its transpose.
+
+Relabel sheets independently in the eight fibers, retaining their colors. The first block row and first block column can be set to identity simultaneously: these seven blocks form a spanning tree in the color bipartite graph K_(4,4). This leaves nine permutations, with simultaneous sheet relabeling as residual gauge. In particular no 32-by-32 unrestricted Boolean search is needed.
+
+Let A_ih and B_kj denote the permutation matrices of the deficiency matchings between distinct named fibers in the source and target 32-components. Writing the global intertwiner on this pair of components gives the sixteen named identities
+```
+Σ_(h≠i) A_ih P_hj = Σ_(k≠j) P_ik B_kj.
+```
+The absence of incidence four-cycles gives another early rejection rule: for any two different source fibers i,h the four permutation matrices P_ij P_hj^T, as j varies, have disjoint support. Likewise for target fibers. The forbidden matching A_ih must be disjoint from their union. This means each pair of source fibers still has precisely three unused allowed matchings' worth of contacts (a 3-regular residual bipartite graph); they must come from outside the 32-component. The transposed statement pins the target residual. Within one fiber, the incidence inside the 32-component gives zero off-diagonal contacts, so all seven same-fiber neighbors in the Gram must come from outside.
+
+There is a useful independent factor identity on a 28-dimensional space. Let U and V be the 32-by-24 and 24-by-32 incidence blocks between one 32-component and the other shore's remaining vertices, with the opposite tetrahedron excluded. The row sums of U and the column sums of V are three: four contacts in the 32-component and one in the opposite tetrahedron leave three. No regularity of a particular 24-side internal component is assumed. On the direct sum of the four fiberwise zero-sum spaces, the row Gram equation is
+```
+X X^T + U U^T = 7I − A,
+```
+with A the full cubic adjacency on the source 32-component; the opposite tetrahedron contributes the fiberwise all-ones blocks, which vanish there. Similarly X^T X+V^T V=7I−B on the target zero-sum spaces. In particular the two residual Gram forms must be positive semidefinite and have rank at most 23 on those subspaces: U^T and V send vectors orthogonal to the all-ones vector to the centered 24-dimensional space, since the rows of U and the columns of V each sum to three. Thus each projected residual has at least a five-dimensional kernel. This is a spectral rejection rule on the nine-permutation quotient, not a sufficiency test or a proof of graph existence.
