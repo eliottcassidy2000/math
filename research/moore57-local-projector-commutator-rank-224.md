@@ -27,7 +27,7 @@ In the named column list $W=(U,V,a,b)$, this is $WKW^t$. The coefficient matrix 
 
 On $N(y)$, write $s=e_x,t=e_z$, and $k=\sum_{w\in N(y)\setminus\{x,z\}} e_w$. The first projector centers on $N(y)\setminus\{x\}$, the second on $N(y)\setminus\{z\}$. Direct multiplication gives
 $$
-m^2[P_x,P_z]=(s-t)\wedge(k-$m-1$t),\qquad u\wedge v=uv^t-vu^t.
+m^2[P_x,P_z]=(s-t)\wedge(k-(m-1)t),\qquad u\wedge v=uv^t-vu^t.
 $$
 The two columns are independent, so the remaining rank is two. In odd characteristic dividing $m-1$ or $m+1$, this same block has one nilpotent block of size three and the rest zero: the Gram matrix of the two wedge columns is `[[2,m-1],[m-1,m$m-1$]]`, with rank one and determinant $m^2-1$. Consequently the commutator on this sector has square of rank one, cube zero. For $m=56$ this holds at 3, 5, 11 and 19. Thus even the *marked sector* exhibits loss of spectral information without loss of the actual commutator. All field rank assertions give the localized Smith assertion by reduction at each prime not dividing $m$.
 
