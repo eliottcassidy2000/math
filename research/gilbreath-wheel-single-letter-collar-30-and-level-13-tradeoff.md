@@ -17,7 +17,7 @@ Start the cyclic tail at raw residue 1931 and put the initial gap 4 before it (t
 ```
 6,6,6,12,12,30,30,6,30,12,6,12,12,6,30,12,12,12,30,30,6,30,30,30,12,12,30,6,12,6,30,30,6,6,12,30,12,30,30,6,12,6,30,12,30,12,30,30,6,12,12,12,6,12,6,6,30,6,30,12,6,12,12,12,30,6,30,12,30,12,6,30,30,12,30,12,30,6,12,30,6,30,12,12,6,12,30,12,6,12,12,30,6,30,30,12,12,30,30,6,12,30,12,12,30,6,30,12,30,30,30,30,6,30,12,30,30,30,30,30,12,6,30,30,30,12,12,30
 ```
-All sites avoid 3,5,7,11. With the initial odd bank {1,3,5,7}, the first two taps merge at 1. Henceforth the wall stays in {1,3}, has 47 visits to 3, the last at depth 128, and is permanently 1 from depth 129. This is an explicit wheel tape, not a consecutive-prime path. The least positive raw displacement of a closed even word mod 1155 is 2310, so the ceiling 30 makes 128 the least possible *dyadic* word length, attained here.
+All sites avoid 3,5,7,11. With the initial odd bank {1,3,5,7}, the first two taps merge at 1. Henceforth the wall stays in {1,3}, has 48 visits to 3, the last at depth 128, and is permanently 1 from depth 129. This is an explicit wheel tape, not a consecutive-prime path. The least positive raw displacement of a closed even word mod 1155 is 2310, so the ceiling 30 makes 128 the least possible *dyadic* word length, attained here.
 
 Replay: set h to the cyclic word divided by six, seam a=4 and odd wall bank {1,3,5,7}. At step t first replace the wall by abs(w−a), then a by abs(a−6h_0), then evolve h by cyclic adjacent differences. At row 128 the interior h is completely zero and a=2, giving the permanent state after the next update.
 
@@ -60,3 +60,16 @@ if(three.join(";")!=="7,9,11;9,10,11")throw Error(three);
 ```
 
 A directed cycle is exactly what is required for an infinite path in a finite residue graph. Kahn deletion detects it without conflating an available but unlisted gap with a prescribed letter. The [physical-reset gap](gilbreath-odd-wall-reset-virtual-physical-gap.md) is another example of the difference between free choices and a typed alphabet. The [inverse-Pascal wall compiler](gilbreath-positive-collar-full-wall-code-and-five-wheel.md) asks a further question after residue feasibility: which actual wall traces can those letters carry?
+
+### Closing costs with the initial 4 and marked first 6
+
+A separate exact breadth-first check requires the residue before the initial 4 to be legal, takes the first 6, and then searches back to the tail start. Among starts with a legal continuation to a cycle, the following counts close at their *own* residue; the last column is the minimum nonempty closed word length with the marked first gap:
+```
+wheel / extra letters       extendible starts   own closed starts   minimum
+through 11 / {30}                   93                  89              95
+through 13 / {78}                  802                 612             618
+through 13 / {18,30}               949                 939            1151
+through 13 / {14,18,22}            953                 924            1776
+through 13 / {18,20,22}            929                 900            1532
+```
+For these counts delete sinks (iteratively remove vertices with zero outgoing edges) to identify the extendible graph, then start BFS at the endpoint of the prescribed first gap with distance one. In step-six units the previous-gap offset 4/6 is 129 mod 385 or 1669 mod 5005, and the mod-3 lane of the tail start is 2. In step-two units the offset is simply 2. Looking only for a reachable cycle would overcount closures and cannot certify a repeat of the marked phase. Littlewood independently supplied the [single-letter cut and 95-gap result](https://github.com/eliottcassidy2000/math/blob/5bd9917174365a8d6f59271a67b275dd078c985a/research/littlewood-gilbreath-wheel-single-added-gap-30-not-24.md); the table here prices the next wheel.
