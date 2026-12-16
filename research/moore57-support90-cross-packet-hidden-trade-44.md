@@ -1,0 +1,13 @@
+# Two-step same-sign routes raise the hidden cross-packet trade floor to 44
+
+2026-12-16. This strengthens [the 41-packet bound](https://github.com/eliottcassidy2000/abstract-structures/blob/ca0a31cc15a3e33885d05b1a70cf090527b16419/abstract-concepts/moore57-support90-cross-packet-hidden-trade-41-and-gilbreath-carry.md) in the conditional 90-site Moore-57 equality model. Keep the same two incidence matrices and both separate named coverage banks. Neither bare-grid nor pooled-Gram uniqueness is claimed.
+
+Let k be the smaller affected bank, l the larger. At any affected packet at least five cross edges are lost and five gained, because a removed 5-set meets a distinct inserted 5-set in at most one anchor. The old cross degree is therefore at least five and its same-sign degree at least two by the signed eigenword relation. Let e be the number of same-sign edges induced by the smaller affected bank. The full same-sign bank has at most 49 edges, so e >= max(0,2k-49).
+
+The l opposite centers charge at least 10l distinct smaller-bank pairs via lost edges. They cannot use a pair already joined directly, sharing a support anchor, **or having a common same-sign packet neighbor in the affected bank**. The last exclusion charges every two-step path in the induced same-sign graph. It is disjoint from the other two exclusions (there are no triangles or four-cycles), and distinct centers cannot charge the same pair. If d_v denotes induced same-sign degree, this additional cost is sum_v binom(d_v,2) >= max(0,2e-k). Thus, with 5k=45q+r, 0<=r<45,
+
+    10l <= binom(k,2) - 45 binom(q,2) - rq - e - max(0,2e-k).
+
+The upper bounds at k=40,41,42,43,44 are 377,392,408,425,443. The previous result already rules out k<41. Therefore both shores have at least 44 affected packets. At k=44 the inequality forces l=44; on either shore a single lost degree six already costs five additional pairs, exceeding the three available. Thus the first possible size is exactly 5-regular on both lost and gained cross graphs: 220 edges are removed and 220 are inserted. At most three pairs in either shore are not accounted for by the three forbidden pair types and the lost-neighbor pairs. The same inequality forces 39<=e<=40 on each shore. These are necessary conditions, not a trade construction.
+
+The transfer is to account for omitted routes on the same named pairs, as in [the common exterior walk calculation](https://github.com/eliottcassidy2000/math/blob/504d4c6ecf313e0237624a38df89d0df32f4daa4/research/moore57-support90-common-exterior-cycle-spectrum.md): totals over all routes hide exactly the distinction needed here.
