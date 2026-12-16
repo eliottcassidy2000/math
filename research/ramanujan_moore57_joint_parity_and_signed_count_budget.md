@@ -54,7 +54,7 @@ for(const b of [12,14])for(let d=1;d<=6*b;d++){const p=[0,1,2].map(i=>Math.floor
 let graphs=0,good=0,signs=0;
 function rec(a,m,deg){
  if(a===12){if(deg.some(x=>x!==0))return;graphs++;const E=K.flatMap(([i,j],k)=>Array.from({length:m[k]},()=>[i,j]));let ok=0;
- function mask(k,B){if(k===12){if(dist(6,B)===3)ok++;return;}const [i,j]=K[k];for(let v=0;v<=m[k];v++)mask(k+1,B.concat(Array.from({length:m[k]},(_,r)=>[i,j,r<v?0:1])));}
+ function mask(k,B){if(k===12){if(dist(6,B)===3){for(let z=0;z<12;z++) if(m[z]===2){const E=B.filter(q=>canon(q)===canon(K[z]));if(E[0][2]===E[1][2])throw Error('unpaired double');}ok++;}return;}const [i,j]=K[k];for(let v=0;v<=m[k];v++)mask(k+1,B.concat(Array.from({length:m[k]},(_,r)=>[i,j,r<v?0:1])));}
  mask(0,[]); if(ok){good++;signs+=ok;if(ok!==8||m.filter(x=>x===2).length!==3||m.filter(x=>x===1).length!==3)throw Error(m);} return;}
  const [i,j]=K[a];
  for(let v=0;v<=Math.min(deg[i],deg[j]);v++){deg[i]-=v;deg[j]-=v;rec(a+1,m.concat(v),deg);deg[i]+=v;deg[j]+=v;}
