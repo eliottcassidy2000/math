@@ -51,3 +51,26 @@ for j in range(2,40):
     d = j*(j-1)*(x1*y1-x*y)
     assert [a-b for a,b in zip(law(x1,y1),law(x,y))] == [d,-2*d,d]
 ```
+
+## Exhaustive physical two-prime census through 2011
+
+Examine all 28,203 unordered pairs of distinct primes in (335,2011], a range of 238 primes. There are 28,188 distinct exact survival factors: 11 occur twice and two occur three times. Among those equal-mean groups the largest clearance multiplier is uniquely achieved by swapping (389,1867) for (587,701), both with survival 3445/3456. The third pair in the group is (467,1019). The optimal multiplier is 701568/397440 = 203/115, approximately 1.76522. An intervening common tail changes the absolute gain only by the probability of reaching two survivors; it does not change this ratio *conditional on two*. The optimality is just among two-prime comparisons in the indicated range.
+
+```python
+from collections import defaultdict, Counter
+from itertools import combinations
+from fractions import Fraction as F
+from math import isqrt
+ps = [p for p in range(336,2012) if all(p%d for d in range(2,isqrt(p)+1))]
+rows = defaultdict(list)
+for p,q in combinations(ps,2):
+    a,b = p-11,q-11
+    rows[F((a-1)*(b-1),a*b)].append((a*b,p,q))
+assert (len(ps),len(rows)) == (238,28188)
+assert Counter(map(len,rows.values())) == {1:28175,2:11,3:2}
+w = sorted((F(max(v)[0],min(v)[0]),s,sorted(v))
+           for s,v in rows.items() if len(v)>1)
+assert w[-1][0] > w[-2][0]
+assert w[-1][1:] == (F(3445,3456),[(397440,587,701),
+                                    (459648,467,1019),(701568,389,1867)])
+```
