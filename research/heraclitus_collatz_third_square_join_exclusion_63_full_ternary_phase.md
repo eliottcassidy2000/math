@@ -31,7 +31,7 @@ The tape fixes v² mod 3^(h−20−g), with g=2 floor(j/3)+(j mod 3). Indeed wit
 
 ## Replay
 
-Run the linked census with `const L=63` and replace its final assert on `open.length` with a print of `open`. The returned three tapes are the seeds of this independent final check. This check reconstructs the full ternary phases and tests the three claimed vetoes directly. The digit inverse was additionally compared with full finite orbits for every square-residue address through depth 8, and checked on witnessed phases up through depth 80 (9,912 tests total).
+Run the linked census with `const L=63` and replace its final count assertion by `assert(result.counts.join() === '6112806,273145')` and its assertion on `open.length` by a print of `open`. The returned three tapes are the seeds of this independent final check. This check reconstructs the full ternary phases and tests the three claimed vetoes directly. The digit inverse was additionally compared with full finite orbits for every square-residue address through depth 8, and checked on witnessed phases up through depth 80 (9,912 tests total).
 ```js
 const mod=(v,n)=>(v%n+n)%n;
 const mul=([u,v],[x,y],p)=>[mod(u*x+6n*v*y,p),mod(u*y+v*x,p)];
