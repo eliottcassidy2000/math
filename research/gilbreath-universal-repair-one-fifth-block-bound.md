@@ -62,3 +62,53 @@ if(check(L,3)!==0 || check(16,3)!==1008)throw Error("block cover");
 The 16-gap failure count is for arbitrary prescribed signs and a fixed entering phase. It is **not** a lower bound on the best possible global defect density, since the choice of incoming state and longer runs can change the problem.
 
 This is a universal statement about all-prime admissible integer tapes with unrestricted gap height, not a consecutive-prime existence result. The [one-defect cap computation](https://github.com/eliottcassidy2000/math/blob/1752029e29f3f9de21b6369f4254fa85c98c6bee/research/gilbreath-wheel1155-word-minimum-cap-versus-one-defect.md) optimizes another resource. The [blocking-set geometry](https://github.com/eliottcassidy2000/abstract-structures/blob/90a3e2975911e6ad2cd2d038240f41580b8c022a/concepts/guarded-computation/prime-wheel-affine-blocking-set.md) and the [Sudoku 64-state seam](https://github.com/eliottcassidy2000/math/blob/ae9ae8918e5037bc79f838022b224c5a9336ba86/research/sudoku-tournament-64-seam-seven-state-and-binary-rank.md) each illustrate why the entering phase must stay named.
+
+## The eligible-word condition improves the ratio to 4/21
+
+The sign-string check above deliberately handles more inputs than an eligible mod-three word supplies. Restrict to eligible words and a macro of **21 gaps**. All **28,657** words of 22 letters starting at 1, at every nonzero entering phase mod 5, admit a split into four runs of lengths ≤6. Words starting at 2 follow by letter exchange, which negates the signs and the entering phase in the mod-5 test. The same shared-seam proof therefore yields the stronger asymptotic upper density **4/21**. For a finite n, writing n−1=21q+r, the exact constructive bound from this certificate is 4q+ceil(r/4)−1; take the better of this, the 15-gap formula, and the four-gap bound. This is still only an upper bound, and does not determine the sharp universal rate.
+
+Replay of the restricted finite lemma, with a four-step endpoint dynamic program:
+```javascript
+const L=21, C=[];
+let words=0, fail=0;
+function visit(w) {
+ const i=w.length;
+ if(i<L+1) {
+  for(let a=1;a<=(i?2:1);a++) {
+   if(i>=2 && a===+w[i-1] && a===+w[i-2])continue;
+   if(i>=2)C[i-2]=((+w[i-1]+ +w[i-2]+a)%3===2?1:-1);
+   visit(w+a);
+  }
+  return;
+ }
+ words++;
+ const A=[];
+ for(let t=0;t<L;t++){
+  A[t]=[];
+  for(let len=1;len<=Math.min(6,L-t);len++){
+   const R=[0,0,0,0,0];
+   for(let x=1;x<=4;x++)for(let y=0;y<5;y++){
+    let u=x,g=y;
+    for(let z=0;z<len;z++){
+     u=(u+2*g+20)%5;if(!u)break;
+     if(z===len-1)R[x]|=1<<u;else g+=C[t+z];
+    }
+   }
+   A[t][len]=R;
+  }
+ }
+ for(let x=1;x<=4;x++){
+  let D=[1<<x];
+  for(let j=0;j<4;j++){
+   const E=[];
+   for(let t=0;t<L;t++)if(D[t])for(let l=1;l<=Math.min(6,L-t);l++)
+    for(let y=1;y<=4;y++)if(D[t]>>y&1)
+     E[t+l]=(E[t+l]??0)|A[t][l][y];
+   D=E;
+  }
+  if(!D[L])fail++;
+ }
+}
+visit("");
+if(words!==28657 || fail!==0)throw Error([words,fail]);
+```
