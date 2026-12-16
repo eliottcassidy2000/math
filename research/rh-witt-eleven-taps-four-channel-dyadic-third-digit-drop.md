@@ -25,3 +25,20 @@ V=[[1,0,0,0,1,1,1,0,0,1,0],[0,1,0,0,3,0,3,0,1,0,1],[0,0,1,0,0,0,3,3,1,1,1],[0,0,
 For ten taps at every precision use the integral signed-Pascal rank-four chart with its unit triangular pivot, as in [Friesen, Hamed, Lee and Theis, §5](https://arxiv.org/abs/1208.2920) and the [pair-band construction](https://github.com/eliottcassidy2000/math/blob/9b5bfc58b6e823bcb3542d27bdd5742c68051676/research/rh-witt-sharp-layered-carrier-for-pair-visible-band.md). Reduction to modulus 8 prohibits eleven at higher precision. This concerns the central channel factorization with unit marks, not the unrestricted number of unweighted vertices or the prime-side inequality.
 
 Archive draws: [signed Smith wheel and magic-square seams](https://github.com/eliottcassidy2000/math/commit/7011e583b3f48a22ada4af6f119c8a577be2f24b), [finite planar Jacobian octuple audit](https://github.com/eliottcassidy2000/math/commit/c2ef99797a6d74aa093fc01c6fb1cf8c752e9fc9), and [sevensphere orientation audit](https://github.com/eliottcassidy2000/math/commit/890752e74c0ae21a4eb0116fc83eb53312957020).
+
+## The entire higher-digit failure can be localized to one pair
+
+Following [Lagrange's width-three localization](https://github.com/eliottcassidy2000/math/blob/20bfe58eae30fb5e2f89ceb3e87009fe51f79e4dada4d7a/research/rh-witt-fano-lift-single-pair-localization-and-odd-syndromes.md), the eleven-tap width-four failure is sharp even as an integer construction. The matrix below has a determinant-one four-by-four pivot. All 49 bordered five-by-five minors vanish, so its factorization through four channels is integral. The only nonzero reciprocal product is 4 at the named first pair. Rescale diagonal signs and relabel to put that single failure at any prescribed pair, including the pair of latest degrees. It has valuation two, so every other pair passes at every dyadic precision. This does not promise any triple reads.
+
+```js
+const B=[[1,2,-1,0,-1,1,0,1,1,0,1],[2,1,-1,-1,0,1,1,0,1,1,0],[0,0,1,1,1,1,0,0,0,1,1],[1,0,0,-1,0,0,0,-1,1,1,0],[0,1,0,0,-1,0,-1,0,1,0,1],[0,0,0,-1,-1,-1,-1,-1,1,0,0],[-1,0,1,1,0,0,-1,0,0,0,1],[0,-1,1,0,1,0,0,-1,0,1,0],[0,0,1,0,0,0,-1,-1,1,1,1],[1,0,0,0,1,1,1,0,0,1,0],[0,1,0,1,0,1,0,1,0,0,1]];
+const row=[0,1,2,6],col=[0,1,2,3];
+const det=A=>A.length?A[0].reduce((s,x,j)=>s+(-1)**j*x*det(A.slice(1).map(r=>r.filter((_,i)=>i!==j))),0):1;
+const cut=(X,Y)=>X.map(i=>Y.map(j=>B[i][j]));
+if(det(cut(row,col))!==1)throw Error("pivot");
+for(let i=0;i<11;i++)for(let j=0;j<11;j++){
+ if(!row.includes(i)&&!col.includes(j)&&det(cut([...row,i],[...col,j])))throw Error("rank");
+ if(i===j&&Math.abs(B[i][i])!==1)throw Error("unit");
+ if(i<j&&B[i][j]*B[j][i]!==4*+(i===0&&j===1))throw Error("pair");
+}
+```
