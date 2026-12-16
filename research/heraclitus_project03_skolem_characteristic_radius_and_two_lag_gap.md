@@ -1,0 +1,3 @@
+# Exact signed test at the Skolem characteristic radius
+
+[Pinned Lean source and proof](https://github.com/eliottcassidy2000/absolute-shtuka/blob/2b4d9ec33908c7f3f963e79a5be7f1b692929aa5/sources/heraclitus_project03_skolem_characteristic_radius_and_two_lag_gap.md). The sharp unsigned bound at fixed order is the positive radius for the absolute-coefficient recurrence, strictly below H+1. The outer circle is attained exactly when the signs are consistent after dividing lags by their gcd. Two lags certify every failure and give a quantitative inward gap. This is a bound on characteristic roots, not an effective Skolem cutoff.
