@@ -1,12 +1,14 @@
-# The 39-seam marking must affect 30 branches; all-affected needs 41
+# Balanced Moore-57 mixing needs 40 seams; all-affected needs 41
 
 This is conditional on degree 57, not an existence claim. Adopt the notation and trace constraints of the [39-seam support-spectrum floor](https://github.com/eliottcassidy2000/math/blob/df51beaaf69638d0a542bbaa258350e6674f3f05/research/ramanujan_moore57_balanced_mixing_floor_thirty_nine.md). Write F for the mixed support, M for its size, B for its adjacency, t for the affected count, and D_i=min(x_i,1−x_i) for the distances of the compressed projector's eigenvalues from the integers.
 
-## With 39 seams and a clean branch, t=30
+## With a clean branch, M≤39 is impossible
 
-At M=39, the clean census and 5M≥6t give t=30,31,32. A necessary condition is ρ(B)^2≥26: any smaller value forces every D_i<2/15 and hence leakage trace greater than 78/225. If t=32, the higher-degree surplus above three is S=78−3t+u≤3, since u≤3M−3t. Thus maximum degree is at most six, and B² has row sums at most 78−2t+2+6=22.
-
-If t=31, then u≤24 and S=u−15≤9. At any vertex of degree d≥6, the paired-low capacity inequalities give d≤min(u−12,54−2u), hence d≤10. If no vertex has degree at least eight, B² has row sums at most 25. Otherwise there is just one such vertex v (each would spend at least five surplus units). Give v weight 9/8 and all others weight 1. The weighted B² row ratio at v is at most (28+10/8)/(9/8)=26. The other ratios are at most 25+7/8<26, because (B²)_{wv} counts common neighbors and deg(w)≤7. Any nontrivial connected block of B² containing v therefore has spectral radius strictly below 26, by positive left Perron vectors; a singleton block at v has diagonal at most ten. All other blocks have strict row bounds as well. Thus t=31 is impossible. The remaining t=30 is not asserted feasible.
+The clean census gives t≥30 in this range: t≤28 would have minimum affected degree four, hence t≤19 and the [clean compression trace veto](https://github.com/eliottcassidy2000/math/blob/8bf2dee9e4feaf5d5100c1db35ca3f35dae36437/research/moore57-clean-half-fiber-floor-thirty-five.md) applies. The same source records the 44-edge floor at t=29. Every affected vertex has degree at least two. Work on the induced graph of these t vertices. Its squared-adjacency row at v has sum at most 2M−2t+2+deg(v), by charging degree two to nonneighbors outside the closed neighborhood. Subtract the row of B, not the maximum degree:
+```
+(B²−B)1 ≤ (2M−2t+2)1 ≤ 20·1.
+```
+Multiply by a nonzero nonnegative left Perron vector of B; it gives ρ²−ρ≤20, hence ρ≤5. No sign assumption on the entries of B²−B is needed. This forces every D_i<2/15, since 225(2/15)(13/15)=26>25. Therefore tr(A−A²)>(13/15)(2/5)=78/225, contrary to M≤39.
 
 ## With every branch affected, M=40 is impossible
 
