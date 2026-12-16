@@ -1,6 +1,6 @@
 # A constant positive tail can hide an arbitrarily long odd-wall clock
 
-The [positive-tail reheat construction](https://github.com/eliottcassidy2000/math/blob/bdd047677680ccf1f35c33ecd000af2d8e2bc35d/research/gilbreath-positive-tail-all-cap-sharp-reset-then-reheat-deadline.md) separates a first reset at 1 from permanence. Here the tail is **eventually constant**, and the entire eventual wall period is classified at cap six. This neither assumes that the actual prime-gap tail is capped nor supplies a leading-wall bound.
+The [positive-tail reheat construction](https://github.com/eliottcassidy2000/math/blob/bdd047677680ccf1f35c33ecd000af2d8e2bc35d/research/gilbreath-positive-tail-all-cap-sharp-reset-then-reheat-deadline.md) separates a first reset at 1 from permanence. Here the tail is **eventually constant**, and the entire eventual wall period is classified at cap six. This complements the [cap-eight post-reset clocks](https://github.com/eliottcassidy2000/math/blob/23b24e8c18944635bfb833a35fa68c8f959c11a6/research/gilbreath-cap-eight-unbounded-post-reset-pascal-periods.md): cap six gives unbounded periods for a marked start, not after a forced merger. It neither assumes that the actual prime-gap tail is capped nor supplies a leading-wall bound.
 
 ## At any finite cap, the eventual wall period is dyadic
 
@@ -10,7 +10,7 @@ After one difference row, an eventually constant top tail becomes zero past a fi
 
 Let the positive even top entries be a_i∈{2,4,6}. After the first row put b_j=|a_(j+1)−a_j|, j≥1, and write X for the odd wall at that row. Then b∈{0,2,4} and eventually vanishes. At later time t≥1 the driver c_t is the apex of b_1,…,b_t.
 
-**Case 1: some b_j is 2.** Once its index enters the top prefix, that prefix cannot have apex 4. A maximal value 4 in a cap-four difference triangle requires one parent 4 and one 0. Use the [maximal colour lemma](https://github.com/eliottcassidy2000/math/blob/449d1f2769dfd4410faec4918ea37ab25f6ce/research/gilbreath-cap-four-maximal-colour-and-odd-wall-reset.md): a maximal value requires a whole top interval of zeros and maxima. Thus c_t is 0 or 2 thereafter. The parity of c_t/2 is the Pascal read of the finite mask b_j=2:
+**Case 1: some b_j is 2.** Once its index enters the top prefix, that prefix cannot have apex 4. A maximal value 4 in a cap-four difference triangle requires one parent 4 and one 0. Use the [maximal colour lemma](https://github.com/eliottcassidy2000/math/blob/449d1f2769dfd4410faec4918ea37ab25f6ea51a/research/gilbreath-cap-four-maximal-colour-and-odd-wall-reset.md): a maximal value requires a whole top interval of zeros and maxima. Indeed, in the scaled alphabet {0,1,2}, the maximal parent already has an even top interval by induction. The zero sibling overlaps it except at one endpoint, and its parity equals the parity of that last endpoint by the extreme coefficient of Pascal's rule. So that endpoint is even too. Thus c_t is 0 or 2 thereafter. The parity of c_t/2 is the Pascal read of the finite mask b_j=2:
 ```
 c_t/2 ≡ Σ_(j≥1) 1_{b_j=2} binom(t−1,j−1) (mod 2).
 ```
