@@ -49,3 +49,52 @@ for(const vals of V)for(const a of vals)for(const b of vals)for(const c of vals)
 }
 if(got.size!==want.size||[...got].some(s=>!want.has(s)))throw Error("11-wheel roster");
 ```
+
+
+## A finite all-wheel lower bound: three joined blocks need a gap above 10,500,000
+
+The common physical height for a joined sequence of three distinct width-64 alternatives is **strictly larger than 10,500,000**. This cap contains 50,000 scaled values since all four physical gap sizes must be multiples of 210. The divisibility at p=2,3,5,7 holds even for each block individually, by the existing small-wheel obstruction; the other independent-start tests through 61 are safe filters. At p=11,13 each individual legal block with unit filler must have zero period return (its width violates the nonzero-return threshold); hence its marked gap is −7 times the filler there. This gives the CRT prefilter modulo 143. Then form a directed edge for each *actual joined* ordered pair whose union misses a residue on every wheel through 129. A feasible triple must be a directed length-two path with distinct marks. Finally check the triple's full union directly through 193; all larger primes have more residues than the number of sites.
+
+The exact scan leaves only **59** candidate paths, up to reflection (reverse block order and replace offset j by 7−j). Every one fails an actual joined wheel. The cutoff is finite but exhaustive; no sharp minimum is claimed. This is separate from the lower height achieved by independently restarted palettes.
+
+```js
+const Ps=[];for(let p=2;p<=257;p++)if(Ps.every(q=>p%q))Ps.push(p);const Q=Ps.filter(p=>p>=11),small=Q.filter(p=>p<=65);
+const T={};
+for(const p of small){const A=new Uint8Array(p*p);const seen=new Uint16Array(p);let stamp=0;
+ for(let f=0;f<p;f++)for(let a=0;a<p;a++)for(let j=0;j<8;j++){
+  stamp++;let z=0,n=1;seen[0]=stamp;for(let i=0;i<64&&n<p;i++){z=(z+(i%8===j?a:f))%p;if(seen[z]!==stamp){seen[z]=stamp;n++;}}if(n<p) A[f*p+a]|=1<<j;
+ }T[p]=A;}
+const cuts=Array.from({length:143},(_,f)=>Array.from({length:143},(_,a)=>a).filter(a=>(f%11===0||(a+7*f)%11===0)&&(f%13===0||(a+7*f)%13===0)));
+const seen=new Uint32Array(258);let stamp=0;
+function ok(f,seq,j){
+ for(const p of Q){if(p>64*seq.length+1)break;stamp++;let z=0,n=1;seen[0]=stamp;const fc=f%p;
+ for(const aa of seq){const a=aa%p;for(let i=0;i<64&&n<p;i++){z=(z+(i%8===j?a:fc))%p;if(seen[z]!==stamp){seen[z]=stamp;n++;}}if(n===p)return false;}
+ }return true;
+}
+function census(H,need){
+ let best=H+1,ws=[],candidate=0,paths=0,pairs=0;
+ for(let f=1;f<=H;f++){
+  if(f>best)break;
+  const ls=Array.from({length:8},()=>[]),r=cuts[f%143],g=small.map(p=>f%p*p);
+  const cap=Math.min(H,best);
+  for(let h=0;h<=cap;h+=143)for(const t of r){const a=h+t;if(!a||a>cap)continue;
+   let mask=255;for(let i=0;i<small.length&&mask;i++){const p=small[i];mask&=T[p][g[i]+a%p];}
+   for(let j=0;j<8;j++)if(mask>>j&1)ls[j].push(a);
+  }
+  for(let j=0;j<4;j++){
+   const v=ls[j];if(v.length<need)continue;candidate++;
+   const A=v.map(()=>[]);
+   for(let i=0;i<v.length;i++)for(let z=0;z<v.length;z++)if(i!==z){pairs++;if(ok(f,[v[i],v[z]],j))A[i].push(z);}
+   function step(P){if(P.length===need){paths++;const s=P.map(i=>v[i]),h=Math.max(f,...s);
+     if(h<=best&&ok(f,s,j)){if(h<best){best=h;ws=[];}ws.push([f,j,s]);}return;}
+    for(const i of A[P.at(-1)])if(!P.includes(i)&&v[i]<=best)step([...P,i]);
+   }
+   for(let i=0;i<v.length;i++)if(v[i]<=best)step([i]);
+  }
+ }
+ return {H,need,best,ws,candidate,paths,pairs};
+}
+
+const q=census(50000,3);
+if(q.ws.length||q.paths!==59||q.pairs!==137644)throw Error("joined height census");
+```
