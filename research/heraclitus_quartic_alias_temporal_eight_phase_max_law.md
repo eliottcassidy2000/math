@@ -21,7 +21,7 @@ for(let h=0;h<Q;h++)if(D.every(d=>hit(h+d,5))){
  H.push([h,E.map((e,i)=> ((((255^e)&x)===(255^e))&&((e&y)===e))?i:-1).filter(i=>i>=0)]);
 }
 const cl=[12012,7007,15015,10010],target=E.map(e=>Math.max(1155,...cl.filter((_,i)=>((e|e>>4)>>i)&1)));
-const max=new Uint16Array(E.length),at=E.map(()=>[]),gapData=E.map(()=>new Map()),S=E.map(()=>[]),B=[];
+const max=new Uint16Array(E.length),at=E.map(()=>[]),gapData=E.map(()=>new Map()),B=[];
 for(let b=0;b<Q;b++){
  const sorted=[]; for(const [h,L] of H)for(const j of roots[mod(h-b)])sorted.push([j,L]);
  sorted.sort((a,b)=>a[0]-b[0]);
