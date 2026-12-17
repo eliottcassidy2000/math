@@ -64,7 +64,7 @@ function scan(max){
   const m=Q/n;if(gcd(m,n)>1)continue;
   for(let s=1;2*s<=Q;s++)if(gcd(s,Q)===1){
    const A=bank(Q,m,n,s),v=p2(A);total++;
-   const a=rank(A);if(v.length!==a&&v.length!==Math.max(a,rank(A,1000033)))throw Error('precision '+JSON.stringify([Q,m,n,s,v]));
+   if(v.length!==Math.max(rank(A),rank(A,1000033)))throw Error('precision '+JSON.stringify([Q,m,n,s,v]));
    for(let i=1;i<=Math.max(0,...v);i++)if(v.some(x=>x>=i)){
     const hit=[Q,m,n,s,v];if(!data["valuation>="+i])data["valuation>="+i]=[hit];else if(Q===data["valuation>="+i][0][0])data["valuation>="+i].push(hit);
    }
