@@ -37,3 +37,29 @@ if(b.hits.length!==1||b.hits[0].q!==73||b.hits[0].o.join()!=="59,67"||
    !b.hits[0].adjacent)throw Error("two deletions");
 if(c.hits.length!==1||c.hits[0].q!==31||c.hits[0].o.join()!=="13,17,23")throw Error("three deletions");
 ```
+
+
+## Larger independent one-omission scan
+
+An in-place right-edge replay extends the one-omission scan through **9,973**, the last prime below 10,000. There are 747,256 traversed surviving appends with a deletion, before restricting to histories that meet the cap throughout. The four first wall failures without the cap are (omission, failed endpoint) = (5,7), (7,11), (11,13), (23,29). None meets the cap history. Among cap-legal histories the only deficient edge remains (omit 31, end 37) above. The loop drops any trajectory after its first nonunit wall value, so it cannot count the repeated or recovered value of an already-broken history as a fresh outcome.
+
+```js
+const check=M=>{
+const c=new Uint8Array(M+1),P=[];for(let i=2;i<=M;i++)if(!c[i]){P.push(i);if(i*i<=M)for(let j=i*i;j<=M;j+=i)c[j]=1;}
+const n=P.length;let core=new Int32Array(n+1),A=Array(n),S=new Int32Array(n),ok=new Uint8Array(n),first0=Array(n).fill(0),fw=null,df=null,dfcount=0,nd=0;const raw=[];
+core[0]=3;core[1]=1;let C=4;
+for(let i=2;i<n;i++){const q=P[i];for(let o=2;o<i;o++){const a=A[o];if(!a)continue;const pc=S[o]+1;if(q>pc)ok[o]=0;
+ let x=q,sum=q;for(let j=0;j<i-1;j++){const old=a[j];a[j]=x;x=Math.abs(x-old);sum+=x;}a[i-1]=x;S[o]=sum;
+ if(x!==1){raw.push([P[o],q,x,!!ok[o]]);if(ok[o]&&!fw)fw=[P[o],q,x,first0[o],pc];A[o]=null;continue;}
+ if(ok[o]){let u=2;for(let j=i-2;j>=1;j--){if(a[j]>u){if(!first0[o]){first0[o]=q;dfcount++;}if(!df)df=[P[o],q,j,a[j],u];break;}u+=a[j];}}
+ nd++;
+ }
+ A[i]=core.slice();S[i]=C;ok[i]=1;
+ let x=q;C=q;for(let j=0;j<i;j++){const v=core[j];core[j]=x;x=Math.abs(x-v);C+=x;}core[i]=x;
+}
+return {M,last:P.at(-1),n,fw,df,dfcount,nd,raw};};
+const v=check(10000);
+if(v.last!==9973||v.nd!==747256||v.fw!==null||v.dfcount!==1||
+ v.df.join()!=="31,37,1,8,6"||
+ JSON.stringify(v.raw)!=="[[5,7,3,false],[7,11,3,false],[11,13,3,false],[23,29,3,false]]")throw Error("large one-deletion audit");
+```
