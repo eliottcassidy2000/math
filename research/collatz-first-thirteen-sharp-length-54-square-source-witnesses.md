@@ -131,3 +131,18 @@ function check(o){
 }
 if(String(rows.map(check))!=="14,14,14,12")throw Error("pins");
 ```
+
+## Mod 13 vetoes a second square chord on the exhibited pin-12 family
+
+Only the fourth displayed family is on pin 12, the pin where a simultaneous 5/13 chord is possible in general. Its step-13 chord is **5 modulo 13**, a nonsquare. The progression's unit stride is the identity mod 13. This excludes the simultaneous chord on this family, not on all possible lifts of the length-54 reverse tapes.
+
+```js
+const o=rows[3], p=13n,D=BigInt(o.D),[a,b]=o.beta.map(BigInt);
+function unit13(n){let [v,w]=o.U.map(BigInt),x=1n,y=0n;
+ for(;n;n>>=1n,[v,w]=[mod(v*v+D*w*w,p),mod(2n*v*w,p)])if(n&1n)[x,y]=[mod(x*v+D*y*w,p),mod(x*w+y*v,p)];
+ return [x,y];}
+if(String(unit13(BigInt(o.p)))!=="1,0")throw Error("mod-13 period");
+const [c,d]=unit13(BigInt(o.a)),q=mod((a*c+D*b*d)*inv(2n**27n,p),p);
+const x=mod((32n*q*q-85n)*inv(113n,p),p), chord=mod((27875n*x+44143n)*inv(8192n,p),p);
+if(chord!==5n)throw Error("step 13");
+```
