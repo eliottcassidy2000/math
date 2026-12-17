@@ -10,7 +10,7 @@ k       2    3    4    5    6    7     8
 q       5   13   17   51  157  431  1033
 s       7    9   15   19   21   25    30
 ```
-The composite modulus 51 is genuinely optimal at five bits. Four reads first work modulo 11 at five bits and modulo 17 at six bits, with banks
+The composite modulus 51 is genuinely optimal at five bits. The five- and six-bit numerical thresholds were also found independently in [Hardy's census](https://github.com/eliottcassidy2000/math/blob/480ed2d82f9bccdc66dc01cdc506def749c4eadc/research/hardy-gilbreath-five-six-mask-modulus-thresholds.md). Four reads first work modulo 11 at five bits and modulo 17 at six bits, with banks
 ```
 k=5: (13,15), (17,21), (17,30), (19,27)
 k=6: (13,11), (21,61), (23,54), (23,63)
@@ -21,7 +21,7 @@ For a single row to be injective all guard bits must be active, and the last fac
 ```
 2,6,10,…,4k−2;   3,7,11,…,4k−1;   4,8,12,…,4k.
 ```
-The last set collides already at k=6 by 4·24=8·12. The first collides by k=8 via 2·30=6·10. The middle collides by k=9 via 3·35=7·15. These are equalities over the integers, so changing the ring cannot help. Therefore for **k≥9 no three-read bank can work at any modulus**. If the three rows must instead be distinct as functions on the masks, impossibility already holds for k≥6. For k=2,3,4,5, the first moduli with three distinct injective rows are 13,34,43,113. Distinctness of the three address rows at each of those witness moduli is checked by their different singleton values.
+The last set collides already at k=6 by 4·24=8·12. The first collides by k=8 via 2·30=6·10. The middle collides by k=9 via 3·35=7·15. These are equalities over the integers, so changing the ring cannot help. Therefore for **k≥9 no three-read bank can work at any modulus**. This also rules out three adaptive reads: without an injective first read, two masks share an honest first answer and two remaining reads cannot separate two candidates when one further lie is allowed (answer the second report as one candidate, then the third as the other). If the three rows must instead be distinct as functions on the masks, impossibility already holds for k≥6. For k=2,3,4,5, the first moduli with three distinct injective rows are 13,34,43,113. Distinctness of the three address rows at each of those witness moduli is checked by their different singleton values.
 
 At modulus 2^k there is another general lower certificate. If all retained factors are odd, their products use at most 2^(k−1) residues. If they are even, the k+1 subsets of size at least k−1 all give one of the two residues 0,2^(k−1), for k≥2. Inactive guards and clipped factors have already been excluded.
 
@@ -31,7 +31,7 @@ The integer product of *all* factors in any row divides (4k)!, since the unclipp
 ```
 log τ((4k)!) = O(k/log k).
 ```
-For primes p≤√(4k), use O(√k log k) by bounding each exponent by 4k. For the remaining primes v_p((4k)!)≤O(k/p); in dyadic bins p≈k/2^j, the elementary prime-counting upper bound gives O(k 2^(−j)/log k) primes, and each log contribution is O(j+1). Summing the bins proves the estimate. If r reads correct one adversarial error then every projection after deleting two coordinates separates all 2^k masks. Thus (r−2) log τ((4k)!)≥k log 2, and **r=Ω(log k)** even with no modulus size restriction. This is an observer limitation, not something about the distribution of prime masks.
+For primes p≤√(4k), use O(√k log k) by bounding each exponent by 4k. For the remaining primes v_p((4k)!)≤O(k/p); in dyadic bins p≈k/2^j, the elementary prime-counting upper bound gives O(k 2^(−j)/log k) primes, and each log contribution is O(j+1). Summing the bins proves the estimate. If r reads correct one adversarial error then every projection after deleting two coordinates separates all 2^k masks. Thus (r−2) log τ((4k)!)≥k log 2, and **r=Ω(log k)** even with no modulus size restriction. The same order lower bound holds for adaptive trees, whose clean branches each have at most τ((4k)!) children. This is an observer limitation, not something about the distribution of prime masks.
 
 ## Exact replay
 
