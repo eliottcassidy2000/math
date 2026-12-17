@@ -10,6 +10,8 @@ Indeed the shorter side is Bv on the positive line and Au on the negative. On th
 
 At d=1 set D=1+A p² t, 0<=t<B. The congruence for t is (A p²)t≡−2 mod B. The two inequalities D<T or D>L−T give adjacency and for p>B neither is possible because t≠0 and t≤B−1. Checking primes 29 through 271 gives only **p=31 and p=47**, with t=269 and t=1 respectively. These are exceptions for d=1, not for all signed gaps.
 
+The d=1 prime census independently agrees with [Ramanujan's classification](https://github.com/eliottcassidy2000/math/blob/a12483d28966664198a1f4176a4769902a94826a/research/ramanujan-mondrian-gap-one-adjacent-prime-deletions.md) and [Weil's all-depth analysis](https://github.com/eliottcassidy2000/math/blob/6269caf335ecdf4a33e344b4e8b5e81314f2bc9a/research/mondrian-valuation-deletion-adjacency-all-primes-and-depths.md). The new pooled statistic below does not require d=1.
+
 ## Pooling over marked absolute gaps
 
 If d runs uniformly through a full residue period mod L subject to p∤d, the CRT sign map is bijective on the same set, and conditional on g the p lifts D=g+jT, j=0,...,p−1 are exactly uniform. Thus adjacency has probability **2/p**, with each of the two merged-arc types having probability 1/p. This statement averages across fixed-gap families, not across the best-aspect choice.
@@ -22,7 +24,7 @@ Across uniform g mod T with p∤g, the ordinary cubic finite sums give E[gh]=(T�
 ```
 (T²+p)/(3pT) + (2T²−p)/(3p²T).
 ```
-The baseline mean is (2T²−p)/(6T). This weights each gap family equally and the real shorter-side phase uniformly within its period. Finite shape exclusions do not affect these eventual periodic means.
+The baseline mean is (2T²−p)/(6T). These formulas also hold at exact horizontal valuation e>=1 by taking T=ABp^e and L=pT. The weaker mark is p^e|u, the two deleted residues satisfy the CRT congruences with Ap^(e+1), and the p lifts of each weak residue remain uniform. This weights each gap family equally and the real shorter-side phase uniformly within its period. Finite shape exclusions do not affect these eventual periodic means.
 
 ## Replay for the only-adjacent-primes assertion
 
