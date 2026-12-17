@@ -112,3 +112,21 @@ for j in range(24576):
  x,y=(U*x+K*V*y)%M,(V*x+U*y)%M
 assert (x,y)==(X%M,Y%M) and Z==[494]
 ```
+
+## Exact cooling length and a checked full trajectory
+
+On the same marked Pell ray, refine the modulus to 589824. Its representative still has residue (211240,245109), the unit reduces to (279035,555954), and the refined ray period is 49152. The phase 494 gives c odd and 25070 gives c even. Because 3^20 and D are both 1 mod16, the chord identity gives u≡9 mod16 when c is odd, and u≡5 mod8 when c is even. Thus the first phase has exactly three cooling halvings and the second **exactly two**. The sharp 29-step arm in this note enters the second cooling landing on both classes, in particular infinitely often at the terminal odd landing itself.
+
+An exact integer replay on exponent 494 verified all 22 forward moves, the distinct incoming edges, the square chord and square rival, and every inverse step. Its positive seed is 18,967,239 bits long. The phase proof does not require printing this integer or approximating it by a decimal.
+
+```python
+M=589824
+assert (X%M,Y%M)==(211240,245109)
+assert (U%M,V%M)==(279035,555954)
+x,y=X%M,Y%M
+good=[]
+for j in range(49152):
+ if x%65536==y%9==0:good.append(j)
+ x,y=((U%M)*x+K*(V%M)*y)%M,((V%M)*x+(U%M)*y)%M
+assert (x,y)==(X%M,Y%M) and good==[25070]
+```
