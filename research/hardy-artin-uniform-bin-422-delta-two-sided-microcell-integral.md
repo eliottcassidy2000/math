@@ -21,3 +21,7 @@ With g=|G|, the resulting excess is at most
 Both coefficients in the first numerator are individually below 422, and 320q<422. In particular `640·(411/250)·(401/1000)=421.91616`, so the usual `(g+1)(1/c1²+1/c1)H` form gives the claimed 422Δ. The additive residual is separately charged to the +1; adding both constants before multiplying by g is unnecessary.
 
 This is a source-linked paper bound for the actual uniform-bin inequality, not a kernel-checked Lean change, a nonuniform substitution, or a new prime theorem.
+
+## Combining the sharper rational kernel
+
+The [447Δ refinement](https://github.com/eliottcassidy2000/absolute-shtuka/blob/bc9c330a8b3f4aa1e7898a5991757939aad7dc5c/research/artin-uniform-bin-447-delta-trapezoid-kernel.md) reduces the summed envelope independently to (819/500)H. The same rational sinh estimate above actually gives qρ<40053/100000. Therefore `640·(819/500)·(40053/100000)=419.8836096<420`, with the two stand-alone residual coefficients also below 420. Together the two arguments give **420Δ** on the pinned grid.
