@@ -98,3 +98,34 @@ int main(){
 }
 
 ```
+
+
+## Pointwise cancellation after reanchoring
+
+The cancellation can be checked **mask by mask**, not just by comparing histogram totals. Pair old phases 2→3, 23→24 and 44→45, using old site 1 as the second anchor. This sends every other marked position j to j−1; the hit controlled by 103 is exactly the former slot 48 in both descriptions, now slot 47 in the reanchored frame. The same five ordinary hit masks correspond bijectively. The two input half-gap lists have identical entries except the first one, changed by the old first half-gap; their subsequent exposed-edge updates therefore see exactly the same neighboring drive.
+
+For each mask compute both terminal values, with the last controlled slot kept or deleted. The two anchors have the **same signed two-atom change** for all 1,086,008 masks in each of the three pairings. In the first pairing the two terminal values themselves always agree. In the second and third they disagree on 17 and 354 masks, respectively, but then toggling the controlled slot moves neither value, so both signed changes are zero. This is a finite reanchoring bijection, not an assumption that translating the anchor always preserves the absolute-difference edge.
+
+Replace the existing `main` with the following independent paired replay (keep `read` above it). Its three lines are `2 1086008 1086008 0`, `23 1086008 1085991 0`, and `44 1086008 1085654 0`.
+
+```cpp
+int main(){
+ std::vector<int> p;for(int i=1;i<210;i++)if(std::gcd(i,210)==1)p.push_back(i);
+ unsigned long long disagree[48]{},same[48]{}, pairs[48]{};
+ #pragma omp parallel for schedule(dynamic)
+ for(int s:std::array<int,3>{2,23,44}){
+  int v[50],u[50];for(int j=0;j<=49;j++){v[j]=(p[(s+j)%48]+210*((s+j)/48)-1)/2;u[j]=(p[(s+1+j)%48]+210*((s+1+j)/48)-1)/2;}
+  uint64_t forced=1ull|2ull|(1ull<<46), slots=((1ull<<47)-1)&~forced, end=1ull<<__builtin_popcountll(slots),extra=1ull<<47;
+  for(uint64_t m=31;m<end;){
+   uint64_t d=_pdep_u64(m,slots)|forced;
+   int x=read(v,d),y=read(v,d|extra),a=read(u,d>>1),b=read(u,(d|extra)>>1);
+   if(!((y==x&&a==b)||(y==b&&a==x)))disagree[s]++;
+   if(x==a&&y==b)same[s]++;
+   pairs[s]++;
+   const uint64_t c=m&-m,r=m+c;m=(((r^m)>>2)>>__builtin_ctzll(c))|r;
+  }
+ }
+ for(int s:std::array<int,3>{2,23,44})printf("%d %llu %llu %llu\n",s,pairs[s],same[s],disagree[s]);
+}
+
+```
