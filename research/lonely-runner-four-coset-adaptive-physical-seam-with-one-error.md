@@ -59,3 +59,33 @@ for (const decision of [true,false]) {
 ```
 
 The [three-bit physical table bank](https://github.com/eliottcassidy2000/math/commit/a579ec3cc517e62d9434e9a25160ad2f9de0dbdf) motivates pricing a first distinguishing read rather than merely decoding a final class; the [marked read atlas](https://github.com/eliottcassidy2000/abstract-structures/blob/main/atlas/2026-12-12-shannon-marked-reads-and-common-witnesses.md) motivates distinguishing exact labels, robust labels, and restricted queries; and the [noisy marked lattice overlap](https://github.com/eliottcassidy2000/math/commit/862b839e60b1846e3aae058d7b78e77d95feae4d) motivates the distance-three fixed-bank check. This is a finite seam theorem, not an unrestricted lonely-runner claim.
+
+## More than one wrong response
+
+For e wrong responses, the fixed optimum is (2e+1) times the truthful fixed budget, by the same disjoint discrepancy groups and repetitions. The adaptive lower bound is 5e+4 for either target. On the all-zero path the policy must read each of the four groups at least e+1 times. At the first moment all groups have reached that mark, the last group has exactly e earlier zero reports on its support. Change that final reply to the nonzero row's value. That row is compatible but has spent all e errors. Continuing to answer as this row keeps the zero row possible until another e queries on that same group have been made, since the changed reply spent only one error for the zero row. Thus at least e further queries are necessary.
+
+The bound is attained for e=0,1,2,3,4,5, giving depths 4,9,14,19,24,29 in both modes. This is checked by keeping one candidate bitset per exact error count. An all-e adaptive upper bound is not claimed.
+
+```js
+// Use A and P from the first replay.
+for(const dec of [true,false]) {
+ const R=[...new Map(A.map(x=>{const r=dec?x.map(z=>+!!z):x;return [r.join(),r];})).values()];
+ const C=P.map((_,j)=>[...new Set(R.map(r=>r[j]))].map(x=>
+  R.reduce((s,r,i)=>s|(x===r[j]?1<<i:0),0)));
+ const full=(1<<R.length)-1;
+ for(let e=0;e<=5;e++) {
+  const M=new Map();
+  function f(d,S) {
+   const U=S.reduce((a,b)=>a|b,0);
+   if(!(U&(U-1)))return true;
+   if(!d)return false;
+   const k=d+"|"+S.join();
+   if(M.has(k))return M.get(k);
+   const ok=C.some(col=>[...col,0].every(c=>
+    f(d-1,S.map((x,j)=>(x&c)|((S[j-1]??0)&~c)))));
+   M.set(k,ok);return ok;
+  }
+  if(!f(5*e+4,[full,...Array(e).fill(0)]))throw Error("upper depth "+e);
+ }
+}
+```
