@@ -13,6 +13,12 @@ Thus there are exactly 81 size-four effective banks; for example {23,144,557,112
 
 **Mixed faults at that radius.** With up to t completely arbitrary replacement reports and s visible erasures, every other count allowed error at most 21, put m=2t+s+1. For distinct effective phases the fixed cost is precisely **4m** for m≤3, with (\binom{3}{m}^4) optimum banks; above 3 there is no such bank. With distinct full CRT intercepts, counting each of the seven representatives as a different physical query, replace 3 by 21: the cost is 4m and the count is (\binom{21}{m}^4) for m≤21. In particular allowing one arbitrary replacement while all other reports can still err by 21 uses exactly twelve effective phases, namely the union of the four rows. The CRT variants do not count as new information in the noiseless model; their role here is redundancy against report faults.
 
+## Feedback still needs four reads at radii 12 through 21
+
+Restrict to the sixteen settings requesting exactly one member from each opposite pair. They form a four-bit cube. By the [additive count law](https://github.com/eliottcassidy2000/math/blob/13494f96cfa567ef765d3bf14afbd2e7c4b80eda/research/gilbreath-quartic-alias-two-count-palette-decoder.md), each count on that cube is a constant plus four signed coefficients, one per bit. They are exactly the differences of the corresponding singleton counts. The replay checks that for **every** phase the sum of the three smallest absolute coefficients is at most 24.
+
+Maintain a subcube of possible settings. On the next query fix a free bit with the largest absolute coefficient. The range of true counts over the remaining subcube is at most 24, so all remaining settings admit a common integer report at radius at least 12. If the global largest coefficient was already fixed before this query, all free coefficients lie among the three smaller ones, so the same bound applies. This adaptive adversary maintains at least one free bit after three queries. Thus even feedback needs four reads at radius 12–21, where the fixed radius-21 witness works. No upper or lower statement for the unresolved intermediate radii is inferred from this argument.
+
 ## Exact finite structural certificate
 
 Say that a row separates two settings strongly if their true counts differ by at least 43. The four opposite singleton pairs are strongly separated on exactly the displayed disjoint triples, and the separation there is 44. For example the +60 and −30 counts at 144 are 142 and 98. These same two settings have difference at most 44 at **every** intercept. At radius 22 an adversary can always return an integer in the intersection of their two permitted intervals, preserving ambiguity even under adaptive choices.
@@ -59,6 +65,8 @@ for(let i=0;i<4;i++){
  const t=R.map(r=>Math.abs(r[x]-r[y]));
  if(Math.max(...t)!==44||t.flatMap((d,j)=>d>=43?[j]:[]).join()!==b[i].join())throw Error(i);
 }
+const coefficients=R.map(r=>Array.from({length:4},(_,i)=>Math.abs(r[E.indexOf(1<<i)]-r[E.indexOf(1<<(i+4))])));
+if(Math.max(...coefficients.map(r=>r.sort((x,y)=>x-y).slice(0,3).reduce((a,b)=>a+b,0)))!==24)throw Error("cube widths");
 let min=Infinity;
 for(let i=0;i<81;i++)for(let j=0;j<i;j++){
  const D=k=>Math.abs(R[k][i]-R[k][j]);
