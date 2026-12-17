@@ -4,11 +4,11 @@ The [four-mask modulus thresholds](https://github.com/eliottcassidy2000/abstract
 
 * **Eight bits:** the least modulus allowing three reads with one adversarial report error is **1033**. At address s=30 the row (31,27,23,19,15,11,7,3) has 256 distinct subset products modulo 1033. Three separate repetitions therefore work.
 * **Nine or more bits:** three reads are impossible at **every modulus**, even with arbitrarily large symbols. The obstruction is collision over the integers, not output capacity.
-* **Sixteen bits:** four reads are optimal, attained modulo 1,000,003. Use (address,guard mask) equal to (61,65535), (62,65535), (62,43690), (62,21845). Every pair projection distinguishes all 65,536 inputs.
+* **Sixteen bits:** four reads are optimal even with feedback, attained nonadaptively modulo 1,000,003. Use (address,guard mask) equal to (61,65535), (62,65535), (62,43690), (62,21845). Every pair projection distinguishes all 65,536 inputs.
 
 ## Why the jump is absolute
 
-Three reports correct one wrong symbol only if each single report is injective (distance three). An injective row cannot guard out any bit. At s≤4k−4 its final factor is 1. There are therefore just three address types left, with consecutive site factors in one of the progressions below. Each has a distinct-subset product identity by k=9:
+For a fixed bank, three reports correct one wrong symbol only if each single report is injective (distance three). The first report must also be injective for any adaptive three-read strategy. Otherwise give a common true first answer for two candidate masks. Of the two remaining answers, pick the second query's truthful answer for the first mask and the third query's truthful answer for the second mask. The shared transcript costs each mask at most one lie. Thus feedback cannot circumvent failure of all single rows. The eight-bit threshold 1033 was obtained independently in [Lagrange's one-ratio calculation](https://github.com/eliottcassidy2000/math/blob/377dd4f56f6cf19ce3d89850facc8eebb5833dad/research/gilbreath-one-ratio-capacity-eight-bit-threshold.md). An injective row cannot guard out any bit. At s≤4k−4 its final factor is 1. There are therefore just three address types left, with consecutive site factors in one of the progressions below. Each has a distinct-subset product identity by k=9:
 
 | Address | Ascending factors begin | Collision |
 |---|---|---|
