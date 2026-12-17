@@ -58,3 +58,19 @@ Three archival mechanisms:
 * [Beal octal nodal tubes and aliquot monodromy](https://github.com/eliottcassidy2000/math/commit/681badb517db09eaeaa861b49cfc6ca892da12f7): split node tubes uv=0 contain nontrivial zero products beyond their normalized branches; a pair of truncated valuations e,f may lift through precisions e+f but not e+f+1. Here the last-digit 2/3 phases similarly do not lift coherently, while degree-two free directions do.
 
 The arithmetic boundary is unchanged: even a complete integral write/read dictionary for these explicit incidence boards supplies no sign estimate for Chowla or the Hardy–Littlewood triangle deficit. For the absolute-shtuka investigation, it is a warning that a family of independent-looking local cycles can lose free directions on refining the carriers; the characteristic-2 and characteristic-3 phase constraints are separate and explicit.
+
+## Addendum: mixed write lattice and optimal clean tree calibration
+
+[Euclid's concurrent thin-pencil theorem](https://github.com/eliottcassidy2000/abstract-structures/blob/c5840c69512e3b4803c62138beeb506535a3e244/abstract-concepts/hexagon-saturation-with-thin-lines-pencil-matching.md) obtains the same free/torsion split under its pencil matching condition. The block-refinement proof here guarantees it without rechecking the comparison graph after any sequence of splits.
+
+The dual mixed-degree write lattice is **exactly** the integer vectors z satisfying all three conditions:
+
+1. The two flags on each 2-point line have equal coordinates (as integers, not merely mod 2).
+2. Every vertex has even incident coordinate sum.
+3. The sum of all coordinates is divisible by 3.
+
+To see sufficiency, annihilate the homogeneous Q/Z phases from Section 2. Free z_ab requires equal flag coordinates; the half-potentials are precisely the binary point and large-line boundaries (the two-point line's boundary is automatically even); the constant c tests the sum mod 3. The annihilator of this full kernel is exactly the integer row lattice, by Smith normal form. Hence no additional hidden write obstruction appears. Adding an original noncollinear quadrilateral's octagon removes condition 3 even after any block splitting. Every closed path uses both flags of each internally traversed thin line, so no closed circuit reads the opposite free direction.
+
+A spanning tree of the refined incidence graph still repairs all ambiguity, and needs exactly V−1 reads, V=v+b2+b3. Lower bound: the homogeneous kernel mod2 has dimension b2+(v−1+b3)=V−1. For the upper bound, every thin line has at least one edge in the tree. If both edges are in the tree their sum fixes s_a+s_b+2c=0; every large-line tree edge gives s_a+t_L+c=0. Either type implies c=0 because its other term is killed by 2 and c by 3. If all lines are thin, there must be a thin line with both edges in the tree because the tree connects distinct points. Contract thin degree-two vertices with both edges, prune thin leaves, and the remaining connected tree forces all point and large-line potentials to coincide. A single observed flag then fixes each free opposite shift. Thus all phases are zero. This extends the clean repair, but the noisy-path result in §3 was for large lines only; arbitrary free thin-line shifts require retaining path incidence on those lines, not solely endpoint cuts.
+
+Independent mixed-design replay: all 128 subsets of the seven Fano lines were split into 2-point lines and checked by modular elimination. Empty split ranks mod2,3,5 = (8,20,21); one split = (9,20,21); all split = (15,20,21). Every case agreed with the three exact constraints and the classified free/torsion multiplicities (the modulo-5 rank checks the expected rational rank, not by itself the full lattice index).
