@@ -1,0 +1,48 @@
+# Remove the zero mode: the twin-prime bound as a Möbius-weighted inverse discrepancy
+
+The [determinant-two reduction](https://github.com/eliottcassidy2000/math/blob/1818afa771ead69e3c927bed929d6ea37a9ad0cf/research/hardy-littlewood-deficit-selberg-determinant-two-mobius-rays.md) removes the prime weights and leaves a sum over moving quotient pairs. Reverse the perspective: keep the signed divisors a,b and vary the marked position. The resulting **continuous occupancy term contributes o(X) unconditionally**. Only a concrete nonuniformity of the least representatives of modular inverses remains.
+
+Let D=floor(X/(log X)^B) as in the determinant reduction. Sum below over odd a≤2X, odd b≤2X+2, (a,b)=1, D<ab. Use
+
+    w_d(t)=log²(t(t+2)/d),
+    r/(2ab) ≡ 1/2 − inverse(a modulo b)/b  (mod 1),
+    E_(a,b)(t) = { X/(2ab) − r/(2ab) } − { t/(2ab) − r/(2ab) }.
+
+For b=1 take the inverse term to be zero modulo 1. Braces are fractional part using the usual floor convention. The h=2 triangle deficit is subquadratic **iff**
+
+    Σ_(a,b) μ(a)μ(b) [
+       w_(ab)(2X) E_(a,b)(2X) − ∫_X^(2X) E_(a,b)(t) w'_(ab)(t) dt
+    ] = o(X).
+
+A sufficient independent estimate on this signed inverse bank is
+
+    sup_(X≤t≤2X, D<Z≤(2X)(2X+2))
+    |Σ_(a,b; ab≤Z) μ(a)μ(b) E_(a,b)(t)| ≪ X/(log X)^(2+ε).
+
+It specifies exactly which **nonzero modes** need a new estimate. This is not the claim that bounding ordinary Kloosterman sums or asserting equidistribution separately for each modulus supplies the estimate.
+
+## The same determinant, viewed from its divisor side
+
+The earlier variables satisfy au=n, bv=n+2 and all four are odd. Fixing a,b determines the unique odd residue n=r modulo 2ab. In fact u≡b−2 inverse(a modulo b) (mod 2b), so the marked inverse enters the phase r/(2ab). Meanwhile uv=n(n+2)/(ab), yielding the stated weight. Counting the marked residue in (X,t] gives exactly (t−X)/(2ab)+E_(a,b)(t) by subtraction of two floors. Partial summation gives the displayed discrepancy from the nonconstant part and a continuous term
+
+    Σ_(a,b) μ(a)μ(b)/(2ab) ∫_X^(2X) w_(ab)(t) dt.
+
+For the sufficient condition, partial summation in the product d=ab bounds the boundary term by O(log² X) times the displayed prefix supremum. The same step for w'_d(t) costs O(log X/X) times that supremum, and integration over X≤t≤2X costs only O(log X). Indeed these weight functions, as functions of log d, are respectively a quadratic and an affine function with these total-variation bounds. Thus the condition implies an o(X) discrepancy.
+
+## Unconditional cancellation of the continuous term
+
+The elementary uniform fact needed is that for a≤3X and U≥X^c with any fixed c>0,
+
+    Σ_(m≤U, (m,a)=1) μ(m) ≪_(c,A) U/(log X)^A
+
+for every fixed A. To see this, convolve μ with the indicator of integers composed only of primes dividing a. For those auxiliary divisors d≤sqrt(U) use the classical zero-free-region Möbius bound on M(U/d). Their harmonic mass is at most a fixed power of log X, by the Euler product ∏_(p|a)(1−1/p)^(-1). For d>sqrt(U), the harmonic tail is at most U^(-1/4)∏_(p|a)(1−p^(-1/2))^(-1). The latter product is ≤exp(O(sqrt(log X))) by ordering the distinct prime factors and using their number O(log X). This gives the uniform estimate. The oddness restriction is absorbed by using 2a.
+
+Split the continuous double sum by b≥a and a>b. In each part the larger variable exceeds sqrt(D), so is ≥X^c for a fixed c<1/2 eventually. For fixed smaller variable, partial summation in the larger one gives arbitrary log savings using the estimate above: the weight as a function of the larger variable x is x^(-1) times a quadratic in log x, uniformly O(log² X/x) with derivative O(log² X/x²). The outside integral contributes X and the harmonic sum over the smaller variable contributes only another log. This proves the continuous term is o(X).
+
+Consequently the determinant problem is neither missing a constant nor missing cancellation on a smooth two-dimensional region. Its remaining issue is a signed modular-inverse distribution observed on intervals whose lengths can be shorter than the CRT modulus.
+
+## Archive routes
+
+- [Tetrahedral prime-ending current](https://github.com/eliottcassidy2000/math/blob/c52976e529b842c9faaafb1ae74cb1c4041688f5/05-knowledge/results/prime_ending_braid_wheel_magic_ghost_20261209.md) keeps an oriented comparison that pair marginals cannot replace. Here removing the zero mode makes the inverse phase the analogous living mark.
+- [All peak addresses at gap twenty](https://github.com/eliottcassidy2000/math/blob/c52976e529b842c9faaafb1ae74cb1c4041688f5/05-knowledge/results/littlewood_gap20_preserve_all_peak_addresses_20261212.md) distinguishes physical addresses from their images. The fractional-part read keeps the actual least-residue phase instead of counting only one allowed class per divisor pair.
+- [A203069 cluster Fourier sieve](https://github.com/eliottcassidy2000/math/blob/c52976e529b842c9faaafb1ae74cb1c4041688f5/research/littlewood_a203069_cluster_singular_series_and_fourier_sieve_20261213.md) separates an evaluable singular-series constant from realization of the actual prime pattern. The continuous cancellation is exact at this scale; the nonzero-mode bound is still open.
