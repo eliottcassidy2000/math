@@ -54,3 +54,7 @@ Ninety-four of the 4,065 disjoint width-86 prefixes are complete. Since the init
 ## Dec 17, 23:07 UTC checkpoint
 
 153 of the 4,065 prefixes are complete. The 16 new disjoint shards contribute 167,785 coefficient rows and 392 full linked tests, with zero unresolved in the completed shards. Independent coefficient replay gives SHA-256 `387d79044b531d5216d8414cc4e03bd89d25777161e167ffc2b36454b0fa2fa8`. This brings the cumulative totals to 1,631,045 rows and 3,825 full linked tests. Width 86 remains open outside these prefixes; the previously verified pair is unchanged.
+
+## Dec 17, 23:37 UTC checkpoint
+
+173 of the 4,065 prefixes are complete. The 20 new disjoint shards contribute 208,912 coefficient rows and 493 full linked tests, with zero unresolved in the completed shards. Independent coefficient replay gives SHA-256 `caed5340f6c74c0aafa030fccff71456050ea8873d4d7b7648426af2b1bd7963`. This brings the cumulative totals to 1,839,957 rows and 4,318 full linked tests. Width 86 remains open outside the completed prefixes; the previously verified pair is unchanged.
