@@ -35,3 +35,22 @@ P=(3 77276 3 77275 3 96682 3 96683 1 112703 31 224639 31 224642 31 224640 3 1520
 ```
 
 Each singleton is forced for **any** bank: a bank omitting it cannot price any toll on that witnessing path above the price already paid there. The lower-bound clauses before this endpoint remain valid and the last split-envelope run proves sufficiency, independently confirming twelve minimum fourteen-read banks at this endpoint. Unlike a parity-code readout, the envelope packs exact full-toll bank replays; neither mechanism proves the all-prime conjecture.
+
+## New exact jump: 18 to 20 at 6,553,909
+
+[Euclid's eighteen-read frontier](https://github.com/eliottcassidy2000/math/blob/a52cad3bf788624c0edc6489e779e94a597efd61/research/gilbreath-five-bit-reverse-budgets-six-million-repair-jumps.md) proves that the toll (31,224632)=32 is forced at 6,553,909. After paying it, a path with score two and just one unpaid toll forces (31,224631)=32. After paying both, use the eighteenth-read option (29,224653) instead of (31,224651): another path with score two has sole unpaid toll (31,224651)=33. That last toll therefore replaces the previous three-way choice; it is not a third extra slot. All three singletons are mandatory regardless of the bank used to exhibit a path, by the same path comparison above.
+
+The lower bound is 20: sixteen fixed cells from the prior fourteen fixed cells and the two new singleton slots, the now forced former option, and one from each of the three earlier groups. The split envelope verifies every one of the resulting **12 optimal banks** at 6,553,909 in a single tail. The minimum is exactly **20**, with no size-19 bank.
+
+```bash
+# Continue from the earlier P in this note, which contains one choice from A,B,C.
+Q=("${P[@]}" 31 224638 31 224643 31 224644 31 224645 31 224633 31 224650)
+./toll 6553909 "${Q[@]}" 31 224651 31 224632
+# FAIL ..., MISSING 31 224631 32
+./toll 6553909 "${Q[@]}" 29 224653 31 224632 31 224631
+# FAIL ..., MISSING 31 224651 33
+./split_toll 6553909 11 31 224638 31 224643 31 224644 31 224645 31 224633 31 224650 31 224632 31 224631 31 224651
+# CERT 6553909 6553909 130 12 409625
+```
+
+[Updated split replay](https://github.com/eliottcassidy2000/math/blob/afe11e4258f9d47cebea2250a0b5c59ef0794fd1/research/code/gilbreath-five-bit-split-bank-envelope.c). Bounded computation on actual consecutive primes, not a conjecture resolution.
