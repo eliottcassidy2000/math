@@ -83,3 +83,31 @@ if(JSON.stringify(bills)!=='[["693064755647",5,73,78],["693064755647",13,79,null
 ```
 
 Archive routes: [the residue-tree precision ledger](https://github.com/eliottcassidy2000/abstract-structures/blob/main/concepts/residue-tree-precision/README.md) suggested normalizing before a read; [the exact Pell-cycle obstruction](https://github.com/eliottcassidy2000/math/blob/1df3f1ee0f057014879f198803c008a23ae0598c/research/collatz-65-first-shared-square-chords-integral-pell-obstruction.md) keeps full integer solvability separate from local gates; [the three-digit trace lift](https://github.com/eliottcassidy2000/math/blob/dd3c16c0e1c1d05a1fa292fef8b79d6814be5f75/research/collatz-8191-square-sharp-degree312-three-digit-lift.md) distinguishes preserving a label from preserving the coordinate. The smallest surviving length is a local-search frontier, not a square-rival witness.
+
+## Follow-up: a three-prime bank excludes all square rivals through 80 on the named ray
+
+[Hardy's stationary seed ledger](https://github.com/eliottcassidy2000/math/blob/90b505bf80d8f515a806b03fc23de5a07063308b/research/hardy-collatz-71-shared-join-square-source-extensions-through-15.md) holds on the specific integral 5/13 ray used for all corridor words. Intersect it with the all-word scan above, rather than just scanning descendants of the four displayed joins. Exactly 47 formal words across both cylinders and both landings survive the free local tests through 80. **All 47 are excluded on this named ray by the stationary primes 13, 47, 59.** Among the 21 published stationary primes this three-prime bank is the unique minimum. Across other integral rays the earlier, orbit-free qualifications still apply.
+
+In particular the length-73 word on the second cylinder equals its displayed length-71 landing-5 word followed by EO. The ternary and dyadic coordinates above are fully responsive, but on this named ray x≡11 mod 13 and the length-73 endpoint is 8 mod 13, a nonsquare. The favorable local root disk at 2 and free register at 3 do not bypass the ordinary stationary prime.
+
+For the replay, accumulate both results of `analyze(V,C)` in `report` and retain all rows with a null final field. Import the 21 (prime,seed) entries from Hardy's pinned ledger (its replay verifies them against the marked norm and unit). Then:
+
+```js
+const modp=(a,p)=>(a%p+p)%p;
+const live=report.filter(t=>t.at(-1)===null);
+const bank=entries.map(([p,x])=>[BigInt(p),BigInt(x),new Set(Array.from({length:p},(_,i)=>BigInt(i*i%p)))]);
+const masks=live.map(([, , ,aa,bb,dd])=>{
+ const [a,b,d]=[aa,bb,dd].map(BigInt);
+ return bank.reduce((m,[p,x,S],i)=>{
+  let u=1n;while(modp(d*u,p)!==1n)u++;
+  return S.has(modp((a*x+b)*u,p))?m:m|1<<i;
+ },0);
+});
+const covered=m=>masks.every(v=>m&v);
+const ans=[];
+for(let i=0;i<bank.length;i++)for(let j=i+1;j<bank.length;j++){
+ if(covered((1<<i)|(1<<j)))throw Error("two primes");
+ for(let k=j+1;k<bank.length;k++)if(covered((1<<i)|(1<<j)|(1<<k)))ans.push([i,j,k].map(t=>String(bank[t][0])).join());
+}
+if(live.length!==47||ans.join(";")!=="13,47,59")throw Error("named orbit frontier");
+```
