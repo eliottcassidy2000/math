@@ -1,0 +1,18 @@
+# Same tournament, Grams and every Smith factor; different nonabelian reads
+
+The [Latin-sheet Smith construction](https://github.com/eliottcassidy2000/math/blob/4edb80768067233e5506e9a0c51bfe11097da14e/research/fermat-latin-tournament-gram-blind-smith-depth-and-pressure-return.md) can lose more than higher p-adic digits. Replace the additive abelian table by any finite group G of order k. Mark the triangles `(A_i,B_j,C_ij)` on the same tournament with three transitive fibres and cyclic arcs between them. Label the ordered strands with generators a_i,b_j,c_j and impose the named relations `a_i b_j=c_ij`. This is a **multiplicative refinement of the incidence presentation**, not an assertion about undecorated triangle-boundary homology.
+
+## Exact universal return group
+
+From the two axes, c_e=a_e b_e, a_i=c_i b_e^(-1), b_j=a_e^(-1)c_j. With x_i=c_e^(-1)c_i the remaining relations are precisely x_i x_j=x_ij. Thus the presentation is the free product F(a_e,b_e)*G. If additionally marking sheets with right shifts ijd, their relations are equivalent to killing x_d, one representative per shift. The oriented incidence cokernel (or the unsigned one after changing C signs) is the abelianization, Z²⊕G_ab, or Z²⊕(G/normal_closure(shifts))_ab in the shifted case. These are reversible eliminations, not just rank bounds.
+
+Each multiplication table is Latin, so every pair of labels on distinct legs occurs once. The vertex incidence Gram has k on its diagonal and 1 across different fibres, with zero distinct same-fibre entries. Every one-leg indicator-tensor Gram is kI. Consequently these Grams depend only on k, and the whole additive integral Smith list depends only on G_ab as well as the common sizes. In particular the order-eight dihedral group D8 and quaternion group Q8 give one 24-vertex tournament with two marked sheets having identical Grams, identical Smith lists, and identical counts in **every additive prime-power read**. Both cokernels are Z²⊕(Z/2)². The nonabelian relation counts need not agree.
+
+## A sharp four-port read
+
+Normalize the two free axis matrices to identity, and use permutation matrices on n named ports. The solution count is |Hom(G,S_n)|. For n≤3, any image of these order-eight groups is trivial or of order two, and hence depends only on the common abelianization. At n=4:
+- Every noninjective map from either group factors through the common quotient C2²: a nontrivial normal subgroup contains the center. For D8 any normal subgroup containing a reflection also contains its conjugate by the quarter-turn, hence the central half-turn; for Q8 every nonidentity element either generates or equals the central involution.
+- In S4 the allowed image of the first C2 generator is identity (10 choices for the second), a transposition (6 choices of first, 4 allowed second), or a double transposition (3 choices of first, 6 allowed second). Thus the common contribution is 52.
+- All Sylow 2-subgroups of S4 are D8; there are three, and each admits eight isomorphisms from D8. There are no copies of Q8. Totals are 76 versus 52. Without axis normalization multiply both by (4!)².
+
+Exhaustive replay of generator images in S_n gives D8/Q8 counts 1/1, 4/4, 10/10, and 76/52. It uses presentations a⁴=1, b a b⁻¹=a⁻¹, and b²=1 or a² respectively. The same test can use ordinary binary permutation matrices. It is an exact limitation of additive pressure-translation and Smith data: they cannot recover this noncommutative multiplication register. It does not claim one fixed Neményi field realizes the permutation connection or that these relations construct geometric descent.
