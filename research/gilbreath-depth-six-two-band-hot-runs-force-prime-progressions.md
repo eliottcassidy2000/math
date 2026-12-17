@@ -94,3 +94,7 @@ for(let j=0;j<6**7;j++){
  }
 }
 ```
+
+## Transfer to the one-parity-bit bound
+
+The [independent one-parity-bit extension](https://github.com/eliottcassidy2000/math/blob/ae716cbd4a0b83c0400a39588c044bdde33f88bf/research/littlewood-gilbreath-depth-six-one-parity-bit-two-offset-bound.md) pools the two offset classes of each parity and needs at most two phase offsets. It was stated for H≥20. The low-H check above applies **before** either the mod-4 or mod-2 grouping, so every actual hot window for H=1,…,19 lies in exactly the correct one-parity supergraph too. No wheel counts or stride argument change. Thus that O(log²(2+B+H)) bound holds for all positive H, under the same two-band and fixed-output-parity assumptions. In particular H≤8 yields no hot window at all. This is a scope extension, not another graph census or a bound for arbitrary actual prime-gap tapes.
