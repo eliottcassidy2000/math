@@ -6,7 +6,7 @@ For n=2^k m−1 and cooling landing y=(3^k m−1)/2^r, an integral landing gives
 ```
 2^r(n+y) = (2^(k+r)+3^k)m − (2^r+1).
 ```
-Modulo 17, 2 has order 8 and 3 has order 16. The slope vanishes exactly when k+2r≡8 mod16: for example 2/3 has order 16 and (2/3)^2=2⁻¹ modulo 17, so (2/3)^k·2^r=−1 is precisely that congruence. For even r, the four slope-zero phases give
+Modulo 17, 2 has order 8 and 3 has order 16. The slope vanishes exactly when k+6r≡8 mod16: for example 2/3 has order 16 and (2/3)^6=2 modulo 17, so (2/3)^k·2^r=−1 is precisely that congruence. For even r, the four slope-zero phases give
 ```
 r mod 8    k mod 16    fixed chord mod 17
   0           8                15  square
