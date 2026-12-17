@@ -1,0 +1,7 @@
+# The exact forward-only prime-power square-chord filter
+
+Generalize the [mod-17 cooling veto](collatz-mod17-cooling-square-chord-exact-phase-veto.md). Write the shortcut iterate after the marked forward word as y=(3^s n+C)/2^i on the dyadic cylinder n≡n₀ mod 2^i. Then the raw chord n+y on that cylinder is b+Qz, where n=n₀+2^i z, b=n₀+T^i(n₀), and Q=2^i+3^s is odd. Thus there are arbitrarily large chord-only witnesses if and only if C·2^(−i) is a square modulo Q. All words with the same (i,s) reuse the same factor bank; only C changes.
+
+For ℓ^k exactly dividing Q, let v=min(v_ℓ(b),k). If v=k, the local test passes and gives ℓ^floor(k/2) root residues. Otherwise it passes precisely when v is even and b/ℓ^v is a nonzero square mod ℓ, and gives 2ℓ^(v/2) root residues. This is the valuation of a square followed by the ordinary unit root lifting (2 times the root is a unit). CRT glues the local root residues. Every global root v₀ produces infinitely many positive seeds by z=((v₀+Qh)^2−b)/Q. A zero mod ℓ is not by itself a passing result at ℓ^k. A veto at any one factor can be applied before reverse-word enumeration.
+
+This test concerns the raw chord alone. Freshness, smaller-source height, pre-drop inequalities, and a square rival on the same seed remain independent constraints. A small-prime scan that has not vetoed a landing is not evidence of a global lift unless its remaining prime-power factors are checked or one square-root residue is exhibited.
