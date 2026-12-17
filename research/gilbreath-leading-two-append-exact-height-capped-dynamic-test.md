@@ -17,7 +17,7 @@ This improves the sufficient matching test strictly. For example (3,1,0,1,0) has
 ### Rolling replay (returns one bad depth and hypothetical half-gap, or null)
 
 ```js
-function veto(a,H=Math.max(1,...a)){
+function veto(a,H=a.reduce((m,v)=>Math.max(m,v),1)){
  let F=Uint32Array.from({length:H+1},(_,x)=>x);
  let m1=0,m2=0,w1=0,w2=0,S=0;
  const total=a.reduce((s,x)=>s+x,0);
