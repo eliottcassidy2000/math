@@ -11,18 +11,13 @@ Choose distinct primes p₁,…,pₙ and put M=∏pᵢ. Index a source period by
 ## The same elementary sources are tournament switches
 
 Order the n vertices. For a subset S, switch the base transitive tournament by reversing exactly the edges crossing S and its complement. Start with v₁=(1,0), v_i=(n−i,1) for i≥2, and multiply v_i by −1 for i∈S. All determinants are nonzero. Their signs give precisely the switched tournament; their absolute values are independent of S. Before switching, consecutive minors and the (1,n) minor are 1, and the minors are positive integers. They give the same positive frieze after taking absolute values for every S. It is the **edge sign**, not an unsigned Plücker magnitude, that records i,j's disagreement. S and its complement give the same switched tournament; with fair one-bit marginals, the disagreement d_ij determines the whole pair table:
-[
- Pr(00)=Pr(11)=(1-d_{ij})/2,qquad
- Pr(01)=Pr(10)=d_{ij}/2 .
-]
+`Pr(00)=Pr(11)=(1−d_ij)/2` and `Pr(01)=Pr(10)=d_ij/2`.
 Any cut distribution can be symmetrized under complementation to obtain these fair marginals without changing d. Consequently nonnegative rational feasibility of fair pair reports, up to common scaling, is **exactly membership in the convex hull of cut vectors** of the simplex edges. Three vertices give the simplex with corners 000, 110, 101, 011 in disagreement coordinates. Local frieze consistency survives in every elementary switch; it does not certify that a shared positive mixture exists.
 
 ## A sharp failure on all odd simplex sizes
 
 Set n=2k+1. On every 2k-vertex face use all its k-subsets equiprobably. For every retained pair this supplies fair marginals and disagreement
-[
- d_*=rac{k}{2k-1}.
-]
+`d_* = k/(2k−1)`.
 The full face lifts can use mass M on each k-subset, so all reports have the same total mass L=M binom(2k,k), and the smaller faces inherit lifts. A putative full lift would give a distribution on cuts of K_(2k+1); any such cut crosses at most k(k+1) edges. The desired reports sum to binom(2k+1,2) d_* = k(k+1)+k/(2k−1), which is larger. This proves nonexistence even with nonnegative real coefficients. The reports agree at all common least returns: the remaining coordinates on any overlap are zero, one or two fair bits with the same table. The signed projectors therefore still give a signed integral lift.
 
 For n=5 one may use primes 2,3,5,7,11 and total mass 13,860. Each pair requires masses 2310(1,2,2,1) in the four binary buckets. Every tetrahedral face has six equiprobable two-versus-two cuts, but a five-vertex switch crosses at most six edges and the ten reports demand 20/3. So even checking all tetrahedra is not enough. Direct cycle-return replay gives face-table integer counts (1,2,2,1), (4,6,6,4), (15,20,20,15) at n=5,7,9, respectively.
