@@ -40,3 +40,56 @@ const results=P.map(p=>generic(p,p%64===1?1:2)), bad=results.filter(x=>x.bad);
 if(results.length!==91||bad.length!==1||bad[0].p!==7937||bad[0].bad.join()!=="149625294,15")throw Error(JSON.stringify({count:results.length,bad}));
 console.log(bad);
 ```
+
+## The first two fixed patterns cannot be repaired by replacing just the third
+
+Restrict to the 155 translation classes of genuine triples with three distinct offsets; a translated shape changes the evaluated correlator only by a nonzero root factor, and changing an offset by 32 only changes a sign. A pattern with repeated offsets reduces to the singleton up to a shift and cannot help. Now fix (1,2) and (1,4). For every singleton-zero mask in each residual field, at each transported root where both fixed cubics vanish, discard every possible third class that also vanishes. The first eliminations among the 155 classes are: 31 at p=31, 34 at p=191, 80 at p=193, 5 at p=257, 1 at p=449, and the last 4 at p=7937. It suffices to consider those six fields for the impossibility; other characteristics cannot repair a failed bank.
+
+For the final four, the exact direct witnesses are:
+```
+[[3,22],7083,3691134904,[0,0,15874,15874]]
+[[5,11],6230,158878290,[-15874,47622,47622,-31748]]
+[[5,12],6230,762010194,[0,-15874,-31748,0]]
+[[8,18],3604,1251322710,[0,15874,0,15874]]
+```
+Each row is [third offsets, root, mask, raw sums for singleton/first/second/third].
+
+To replay the elimination, use the same field and translate enumeration as above, replacing the last test with a loop over surviving third classes whenever the first pair is zero. Run the following independently:
+
+```javascript
+
+const twist=(m,a)=>(m>>>a)|(~m<<(32-a)), mod=(a,p)=>(a%p+p)%p;
+function generic(p,d,alive){
+ let n=2;const pow=(a,k)=>{let v=1;for(;k;k>>=1,a=a*a%p)if(k&1)v=v*a%p;return v};while(pow(n,(p-1)>>1)!==p-1)n++;
+ const mul=([a,b],[c,d])=>[(a*c+n*b*d)%p,(a*d+b*c)%p];
+ const P=(a,k)=>{let v=[1,0];for(;k;k>>=1,a=mul(a,a))if(k&1)v=mul(v,a);return v};
+ let z;
+ if(d===1){for(let a=2;!z;a++)if(pow(a,32)===p-1)z=[a,0]}
+ else for(let j=2;!z;j++){const x=P([j%p,Math.floor(j/p)+1],(p*p-1)/64),v=P(x,32);if(v[0]===p-1&&v[1]===0)z=x}
+ const w=[[1,0]];for(let j=1;j<32;j++)w.push(mul(w.at(-1),z));
+ const tt=[0,1].map(j=>w.reduce((s,x)=>s+x[j],0)*((p+1)>>1)%p);
+ const tab=Array.from({length:2},()=>[new Uint16Array(65536),new Uint16Array(65536)]);
+ for(let k=0;k<2;k++)for(let b=1;b<65536;b++){const u=b&-b,i=k*16+31-Math.clz32(u);for(let j=0;j<2;j++)tab[k][j][b]=(tab[k][j][b^u]+w[i][j])%p;}
+ const [A,B]=tab, G=new Map();for(let b=0;b<32768;b++){const k=B[0][b]+p*B[1][b];if(!G.has(k))G.set(k,[]);G.get(k).push(b)}
+ const isZero=m=>[0,1].every(j=>(A[j][m&65535]+B[j][m>>>16])%p===tt[j]);
+ const bank=Array.from({length:16},(_,i)=>[[1,2],[1,4],[3,22]].map(([a,b])=>[a*(2*i+1)%32,b*(2*i+1)%32]));
+ const shift=new Int32Array(32);let count=0, collisions=0;
+ for(let a=0;a<65536;a++)for(const b of G.get(mod(tt[0]-A[0][a],p)+p*mod(tt[1]-A[1][a],p))??[]){
+  const m=a|(b<<16);let ok=true;for(let s=1;s<32;s++){let x=twist(m,s);shift[s]=x;if(x<0)x=~x;if(x<m){ok=false;break}};
+  if(!ok)continue;count++;
+  for(let i=0;i<16;i++)if(bank[i].slice(0,2).every(([a,b])=>isZero(m^shift[a]^shift[b]))){
+   collisions++;const h=2*i+1;
+   for(const x of alive)if(x[2]===0&&isZero(m^shift[x[0]*h%32]^shift[x[1]*h%32]))x[2]=p;
+  }
+ }
+ return {p,z,count,collisions};
+}
+
+function rep(a,b){return Math.min(a*32+b,(b-a)*32+32-a,(32-b)*32+32-b+a)}
+const S=new Set();
+for(let a=1;a<32;a++)for(let b=a+1;b<32;b++)S.add(rep(a,b));
+const alive=[...S].sort((a,b)=>a-b).map(x=>[x>>>5,x&31,0]);
+for(const p of [31,191,193,257,449,7937])generic(p,p%64===1?1:2,alive);
+const hist=alive.reduce((C,x)=>(C[x[2]]=(C[x[2]]??0)+1,C),{});
+if(JSON.stringify(hist)!=='{"31":31,"191":34,"193":80,"257":5,"449":1,"7937":4}')throw Error(JSON.stringify(hist));
+```
