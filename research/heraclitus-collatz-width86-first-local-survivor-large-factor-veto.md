@@ -46,3 +46,7 @@ Ninety-four of the 4,065 disjoint width-86 prefixes are complete. Since the init
 ## Dec 17, 22:07 UTC checkpoint
 
 122 of 4,065 prefixes are complete. The 16 additional disjoint shards contain 164,533 rows and 411 full linked checks, with zero unresolved in those shards. Independent coefficient replay gives SHA-256 `c227e819633dfdd6ab73dd1dcdd9fc079926254b372c1764ebaeb0fb5ca0a2f0`. This batch records 2,993 and 1,453 vetoes at 2,231,461 and 196,569,377, respectively. Cumulative: 1,307,945 rows and 3,057 full linked checks. The width-85 exclusion and genuine pair are unchanged, and no width-86 conclusion is made outside the completed prefixes.
+
+## Dec 17, 22:37 UTC checkpoint
+
+137 of the 4,065 prefixes are complete. The 15 newly snapshotted shards contain 155,315 coefficient rows, including 376 that required the full linked check; none remains unresolved after the linked and large-factor vetoes. An independent coefficient replay checked the added file, SHA-256 `a65848093eaa8bd8348cafc57aa70308f7411a55469f76fde52ef3f0f6bbef09`. Cumulative: 1,463,260 rows and 3,433 full linked checks. This does not close width 86 or change the previously verified genuine pair.
