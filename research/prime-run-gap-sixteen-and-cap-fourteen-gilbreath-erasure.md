@@ -46,6 +46,10 @@ assert (min(binary),max(binary),binary[340],max(h256)) == (264,340,4,32)
 ```
 - Conditional sharpness: N primes need at least ceiling(N/253)−1 gaps above 14, and Dickson makes the bound attainable. Choose consecutive fragments of the extremal offset sets, independently place each arm in a unit phase at each prime ≤N, and use CRT to fix each relative translation. Increase successive translations by primorial multiples to make the seams arbitrarily large. Above N admissibility is automatic. Assign each skipped offset a fresh prime above the diameter and use CRT to force it composite; apply Dickson to the wanted forms. This also realizes every ordered arm pair conditionally. Neither apex bit is excluded, and this is not a wall result anchored at prime 2.
 
+## Independent replay checksum
+
+The independent 17# equality traversal visited 278,382 distinct states (normalized block and next-prime index); it reproduced both diameter counts. The 19# exclusion traversal started from a rough-wheel maximum of 595 and visited 149,554 distinct states with no surviving 392-site leaf, with its last occupied-class split at 109. Sorting the 554 templates lexicographically by their offset vectors, then reading their half-gaps as bytes in order, gives FNV-1a-64 `c55a57f7c3a4d61d` (standard offset basis and prime). A separate 13# cap-14 replay and in-place integer slope calculation reproduced threshold 162, both apex counts, and the depth-340 maximum.
+
 ## What changes with two exceptions
 
 [Two-seam calculation](https://github.com/eliottcassidy2000/math/blob/35a8d04ebd999467b4893cd8060f4fb6fb7b40e0/research/gilbreath-cap-fourteen-two-seam-ray-obstruction.md): a common increase of both gaps disappears first at depth 511, but the direction (17,11) reaches the apex with coefficient 2. The two-seam extension cannot use only the binary recursion.
