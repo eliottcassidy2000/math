@@ -43,3 +43,51 @@ if(K!==90 || total>=90n*U)throw Error('entropy certificate failed');
 ```
 
 This transfers the [large-prime entropy idea](https://github.com/eliottcassidy2000/abstract-structures/blob/2fc432708312ebfbf7a30bad582033b419bd49a6/abstract-concepts/gilbreath-guard-entropy-adaptive-menu-strong-converse.md) to a finite all-guards obstruction. It uses neither an average error criterion nor an assumption about the primality of any modeled prime gap.
+
+## Conditioning on the 2-adic valuation lowers the ceiling to 144
+
+Use the same cutoffs on largest prime factors but restrict to m≤144. There are 87 active independent bits. This time compare to the entropy of each **whole unguarded row** first. A guard removes independent summands from the entire valuation vector, hence cannot increase its joint entropy. Within an unguarded row, write A=v₂ and B_p=v_p for odd primes. Conditional subadditivity bounds joint entropy by H(A)+sum_p H(B_p|A), or sum_p H(A,B_p)−(number of odd primes−1)H(A). Summed across both rows this is about 86.555515 bits.
+
+It is important to apply the conditional estimate to the unguarded rows, rather than assume that deleting factors can only decrease conditional entropy. The first assertion follows from entropy of independent-vector addition; the second need not hold. For the exact certificate, encode a pair (A,B) by A·(1+maximum possible B)+B in the subset-sum dynamic program. Rounding the logarithms down as in the original proof gives an entropy upper bound; subtract 1/1024 to get a lower bound before using a negative coefficient.
+
+```js
+function fact(n) {
+ const a=[]; for(let p=2;p<=n;p++)while(n%p===0){a.push(p);n/=p;}return a;
+}
+const G=[[],[]];
+for(let m=1;m<=144;m++){
+ const a=fact(2*m-1),b=fact(m);
+ if((a.at(-1)??1)>83||(b.at(-1)??1)>47)continue;
+ for(const [j,F] of [[0,[2,...a]],[1,[2,2,...b]]]){
+  const v=new Map();for(const p of F)v.set(p,(v.get(p)??0)+1);
+  G[j].push(v);
+ }
+}
+const K=G[0].length, U=1024n*(1n<<BigInt(K)), cache=new Map();
+function interval(A,B){
+ const L=1+B.reduce((a,b)=>a+b,0);
+ let C=[1n],k=0;
+ for(let i=0;i<A.length;i++){
+  const w=A[i]*L+B[i];if(!w)continue;k++;
+  const D=Array(C.length+w).fill(0n);
+  for(let i=0;i<C.length;i++)if(C[i]){D[i]+=C[i];D[i+w]+=C[i];}
+  C=D;
+ }
+ let t=0n;
+ for(const c of C)if(c){
+  if(!cache.has(c))cache.set(c,BigInt((c**1024n).toString(2).length-1));
+  t+=c*cache.get(c);
+ }
+ const upper=BigInt(k)*U-(t<<BigInt(K-k));
+ return [upper-(U/1024n),upper];
+}
+let total=0n;
+for(const V of G){
+ const A=V.map(v=>v.get(2));
+ const P=[...new Set(V.flatMap(v=>[...v.keys()]))].filter(p=>p!==2);
+ const [lo]=interval(A,A.map(()=>0));
+ for(const p of P)total+=interval(A,V.map(v=>v.get(p)??0))[1];
+ total-=BigInt(P.length-1)*lo;
+}
+if(K!==87||total>=87n*U)throw Error('star entropy certificate failed');
+```
