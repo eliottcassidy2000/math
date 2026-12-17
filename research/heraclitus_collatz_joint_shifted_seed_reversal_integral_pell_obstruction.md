@@ -36,3 +36,59 @@ for(let y=0;y<193;y++){
 if(String(hits)!=="100,11,368,145"||lists.some(x=>x.length!==6||x.includes(0)))throw Error("orbit");
 console.log({hits,lists});
 ```
+
+## Parity of the reversal length changes the integral problem
+
+For odd m≥9 put A=3^((m+1)/2), B=2^((m+5)/2), C=3^(m+1)−95·2^m>0. The two shifts require the **split** equation
+```
+(Aa−Bb)(Aa+Bb)=C.
+```
+Writing the factors as s≤t=C/s gives a=(s+t)/(2A) and b=(t−s)/(2B). Require both integral, b≡±9 mod 32 (equivalent to b²≡17 mod 64), and u=(a²−1)/2^m>0. These conditions are sufficient as well: the elimination identity gives 32(b²−3)+1=3^(m+1)u, and b²≡17 fixes the marked address. So each odd m has a finite sharp divisor test, with u≤(floor((C+1)/(2A))²−1)/2^m. The exact scan below rejects every odd m from **9 through 75** for the two shifts. Factorization is supplied by a library, but independently certified by recursive factorization of q−1 and a full-order modular witness for each purported prime q.
+
+For even m the equation is instead a genuine Pell norm,
+```
+X²−6Y² = 2(95·2^m−3^(m+1)),
+X=2^((m+6)/2)b,       Y=3^(m/2)a.
+```
+If one integral solution realizes both marks, there are infinitely many: take a power of 5+2√6 whose matrix is the identity modulo 2^((m+6)/2+5)·3^(m/2). Every such powered iterate preserves the two divisibility marks and b≡±9 mod 32, hence the same Collatz address. Choose the positive sign of the real embedding in the norm orbit, then sufficiently large forward powers give unbounded positive u. This does not show any even m succeeds; m=8 is the exact negative example above. It cleanly separates finite split-norm exclusion from an integral Pell orbit meeting a specified sublattice.
+
+```python
+from math import gcd
+from sympy import factorint
+from functools import lru_cache
+@lru_cache(None)
+def verified_factor(n):
+ f={int(p):int(j) for p,j in factorint(n).items()}
+ a=1
+ for p,j in f.items(): a*=p**j
+ assert a==n
+ for p in f:
+  if p==2:continue
+  assert p>2 and p%2
+  q=verified_factor(p-1)
+  w=next((a for a in range(2,10000) if pow(a,p-1,p)==1 and all(gcd(pow(a,(p-1)//r,p)-1,p)==1 for r in q)),None)
+  assert w is not None,(p,q) 
+ return f
+def divisors(n):
+ Q=[1]
+ for p,k in verified_factor(n).items():Q=[a*p**j for a in Q for j in range(k+1)]
+ return Q
+rows=[]
+for m in range(9,76,2):
+ P=3**(m+1); E=2**m; C=P-95*E; S=3**((m+1)//2);B=2**((m+5)//2)
+ cand=[]
+ for s in divisors(C):
+  t=C//s
+  if s>t:continue
+  U=(t-s)//2;V=(t+s)//2
+  if U%B or V%S:continue
+  b,a=U//B,V//S
+  if b%32 not in (9,23):continue
+  assert (a*a-1)%E==0
+  u=(a*a-1)//E
+  assert u*P%2048==449
+  if u>0:cand.append((u,a,b))
+ assert not cand,(m,cand)
+ rows.append((m,len(divisors(C))))
+print(rows)
+```
