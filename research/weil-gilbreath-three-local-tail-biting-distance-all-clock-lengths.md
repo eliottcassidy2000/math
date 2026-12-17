@@ -81,3 +81,12 @@ const expected=[{"L":13,"B":56,"excursion":5,"low":[[3,2],[6,2],[9,3],[12,4],[15
 if(JSON.stringify(got)!==JSON.stringify(expected))throw Error(JSON.stringify(got));
 console.log(got);
 ```
+
+## One replacement stencil covers every multiple of three from 18
+
+The [individual repairs at 18 and 30](https://github.com/eliottcassidy2000/math/blob/7f00f38c9d4780dc3f8dada65d9f95d0f9d41422/research/ramanujan-gilbreath-cyclic-distance-five-repair-at-18-and-30.md) use the punctured stencils (4,11) and (1,8), respectively. In fact the **same** second stencil (4,11), with the whole (1,3) cycle retained, works for **every** m divisible by 3 with m≥18. The offsets 0,4,11 give the balanced phase counts. The same trellis gives bound 56 and excursion cost five; the only avoiding-zero sub-target lengths are 3,6,9,12,15. Thus no arithmetic exception remains for this replacement stencil, and no separate local inversion at each new length is needed. The original (1,11) stencil's exception list above is unchanged.
+
+```js
+const replacement=examine([[1,3,7],[4,11,6]],5,3);
+if(JSON.stringify(replacement)!=='{"L":13,"B":56,"excursion":5,"low":[[3,2],[6,2],[9,3],[12,4],[15,4]]}')throw Error(JSON.stringify(replacement));
+```
