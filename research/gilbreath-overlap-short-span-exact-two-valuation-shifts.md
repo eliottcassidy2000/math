@@ -4,7 +4,7 @@ The [maximal-overlap construction](https://github.com/eliottcassidy2000/math/blo
 ```
 (1,2,q+5,1,2,5,q+1,2).
 ```
-The first and fourth starts give the two five-gap windows. Before scaling their unsigned left edges are (1,1,q+2,q+1,1) and (1,1,2,q−9,1), with positive first drops at depths 3 and 4. The valuation triangle agrees exactly; before scaling its rows are (0,1,0,0,1), (0,0,2,0), (1,0,1), (0,1), (0). The two variable top positions differ by exactly q. The first two and last gaps and the sums agree.
+The first and fourth starts give the two five-gap windows. Before scaling their unsigned left edges are (1,1,q+2,q+1,1) and (1,1,2,q−9,1), with positive first drops at depths 3 and 4. The valuation triangle agrees exactly; before scaling its rows are (0,1,0,0,1), (0,0,2,0), (1,0,0), (0,1), (0). The two variable top positions differ by exactly q. The first two and last gaps and the sums agree.
 
 The nine prefix sums before scaling and converting from half-gaps are (0,1,3,q+8,q+9,q+11,q+16,2q+17,2q+19). Full offsets multiply this list by 6, automatically passing 2 and 3. For q≡2 or 4 mod 5 the list occupies three or four residues respectively. At 7, as q runs through the six nonzero residues, the occupancy counts are 5,6,6,6,5,3. Larger primes exceed nine. Thus the full joint physical span is **12q+114**.
 
