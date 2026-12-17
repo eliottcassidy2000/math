@@ -60,3 +60,16 @@ for(const [a,b,V0] of keep.values()){
  }
 }
 ```
+
+### Two exceptions are necessary at period 15
+
+For any bit agreeing with some period-15 bit off a finite exception set, at least two exceptional inputs are necessary. The actual conflict path 12—6—8—27 forces opposite bits at its endpoints. They are congruent mod 15, so at least one of 12,27 is exceptional. Separately, the conflict edge 16—61 joins another congruent pair, forcing an exception in that disjoint pair. These are constraints on the readings of whole actual half-gap values, not on the four ordered bins. The bit above attains both lower bounds at once, with exceptions 12 and 16.
+
+Witness rows, in path order and then for the separate edge; the last two numbers in each row are its two first-failure depths:
+     
+    [[1,2,4,8,6,12,12,12,6,12,12,6,40],[1,2,4,8,6,12,12,6,12,12,12,6,40],13,12]
+    [[1,2,4,8,6,6,6,85,8,6,6,85,2],[1,2,4,8,6,6,85,8,6,6,6,85,2],7,6]
+    [[1,2,4,8,10,8,10,8,27,10,8,10,2],[1,2,4,8,10,8,27,10,8,10,8,10,2],8,6]
+    [[1,2,4,8,16,2,4,8,61,2,4,8,1],[1,2,4,8,61,2,4,8,16,2,4,8,1],6,4]
+
+Each pair has the same pinned four-gram record and common admissibility at every prime. Check cumulative offsets modulo 2,3,5,7,11,13,17,19,23; the union has fewer than 29 sites and hence needs no larger check.
