@@ -4,7 +4,7 @@
 
 On the [unrestricted ternary 5/13 corridor ray](https://github.com/eliottcassidy2000/math/blob/d60cc5916eda6c562cfed677f784c2b1762798f6/research/collatz-landing13-all-square-sources-excluded-through80-on-shared-chord-ray.md), use index t in the actual marked stride H/8192. The stride unit modulo 31 is (0,18), of order four, and the seeds at t=0,1,2,3 are 21,24,21,24. Mod 31² its fourth power is **(1,744)=(1,24·31)** in scalar/imaginary coordinates. The seed's leading change divided by 31 at each fourth step is **4,27,4,27** on the four index phases. All are units.
 
-Each phase therefore fills the whole seed disk in Z₃₁ above its mod-31 address. To see this, the r-th lifted stride ((1+31W)^{31^r}) is (1+31^{r+1}Wmod31^{r+2}). Its leading imaginary coefficient stays 24 and the two point coordinates were units mod 31. Squaring the chord root to recover the seed contributes another unit derivative. Thus an index digit can always be chosen to steer the next seed digit, without removing any finite ternary refinement or dyadic address: those exponent clocks have power-of-3 and power-of-2 refinements, coprime to 31 and compatible with the four phase checks already imposed. In particular fixing a ternary address does not freeze the mod-31 choice.
+Each phase therefore fills the whole seed disk in Z₃₁ above its mod-31 address. To see this, the r-th lifted stride ((1+31W)^{31^r}) is (1+31^{r+1}Wmod31^{r+2}). Its leading imaginary coefficient stays 24 and the two point coordinates were units mod 31. Squaring the chord root to recover the seed contributes another unit derivative. Thus an index digit can always be chosen to steer the next seed digit, without removing any finite ternary refinement or any dyadic address already compatible with that phase: increasing the 31-adic precision introduces only a power-of-31 clock, coprime to the ternary and dyadic refinements. In particular fixing a ternary address does not freeze the mod-31 choice.
 
 Every named reverse source here is affine with 31-unit slope (only powers of 2 and 3 occur). The exact square-existence screen over Z₃₁ on each of the two source disks is therefore just whether the corresponding endpoint is a square residue mod 31, **including zero**. If it is a nonzero square, the full disk consists of squares; if zero, the full disk includes squares. Consequently mod 31² alone cannot veto a word that still passes one of the two mod-31 seed reads. To strengthen the check, a second prime must constrain the *same exponent phases*, or one must go to a global square equation. For two or more endpoints one compares them at the same disk and, in a common zero disk, their leading units after lifting; separate successful reads do not suffice.
 
@@ -64,4 +64,37 @@ for(const {d,states} of t.tab)for(const s of states)if(s.hits.length){
 if(board.join()!=="0,8,8,0")throw Error("marked phase counts");
 const evals=[11n,31n].map((p,i)=>T.map(([a,b,c])=>mod((a*[6n,7n][i]+b)*inv(c,p),p)).join()).join(";");
 if(evals!=="2,4,2,5;19,24,21,13")throw Error("veto board");
+```
+
+## Length 81 on the entire named 5/13 ray
+
+The [through-80 scan](https://github.com/eliottcassidy2000/math/blob/d60cc5916eda6c562cfed677f784c2b1762798f6/research/collatz-landing13-all-square-sources-excluded-through80-on-shared-chord-ray.md) excludes every smaller fresh square source through **81** on the named ray, without selecting a ternary cylinder. At length 81, using every prime from 7 to 199 with at most four distinct marked seed residues, the scan leaves two of **2,893,743** emitted words. Their source triples (A,C,D) in the leaf order are:
+
+```
+47590573814949492091483324416 14838072981645753842720514048 52929182836544907664852918272
+47590573814949492091483324416 833831010882531172402274304 52929182836544907664852918272
+```
+
+Prime 241 has fixed seed 118 and rejects the first endpoint (73 mod 241). Prime 227 has fixed seed 101 and rejects the second (193 mod 227). Both lists use the unchanged marked stride. This is a bound at landing 13 on the named integral orbit only.
+
+Replace the bank, leaf, and final assertions of the through-80 replay with:
+```js
+const bank=[];
+for(let q=7;q<=199;q++){
+ if(Array.from({length:Math.floor(Math.sqrt(q))-1},(_,i)=>i+2).some(d=>q%d===0))continue;
+ const p=BigInt(q),{seeds}=orbit(p);if(seeds.size>4)continue;
+ const S=new Set;for(let i=0n;i<p;i++)S.add(i*i%p);
+ bank.push([p,[...seeds],S]);
+}
+let n=0,miss=[];
+function leaf(L,w,A,C,D){
+ n++;if(!bank.some(([p,x,S])=>x.every(z=>!S.has(mod((A*z+C)*D,p)))))
+  miss.push([A,C,D]);
+}
+run("1101101101011",[13],81,81);
+if(n!==2893743||miss.length!==2)throw Error("census");
+for(const [i,p] of [241n,227n].entries()){
+ const sq=new Set;for(let j=0n;j<p;j++)sq.add(j*j%p);
+ const [A,C,D]=miss[i];if([...orbit(p).seeds].some(x=>sq.has(mod((A*x+C)*D,p))))throw Error("tail");
+}
 ```
