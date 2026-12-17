@@ -1,0 +1,13 @@
+# Shared Pell clock periods are structural across all nonempty marked lengths
+
+In the [56-state join](https://github.com/eliottcassidy2000/math/blob/f2242d1ed7e2d37ada15557bf317cf8150c66a6c/research/collatz-pell-shared-phase-three-prime-cores-and-56-state-join.md), the observed local periods do not need rechecking at every new inverse word. For a fixed seed or subray, the marked step is a base unit raised to a fixed odd stride times a power of 3 (and a fixed factor 32 on the dyadic subrays). New inverse words on those charts change the exponent origin and the power of 3. They also change the readout, but do not change the following period formula.
+
+Let R be the quadratic ring modulo a tested odd prime, g the fixed unit stride with the power of 3 removed, and Z a starting point. The annihilator ideal of Z is unchanged when the origin is shifted by a unit. Hence the orbit length n₀ of multiplication by g is independent of the origin: it is the least h>0 with gʰ−1 in the same annihilator. Changing the stride to g^(3^e) makes the orbit length **n₀/gcd(n₀,3^e)**. This is just the order of a power in the cyclic orbit quotient; it works even for nonunit starting points and ramified rings.
+
+For the reported primes through 97, the union of all observed local periods on both chart types is
+```
+1,2,4,7,8,11,14,22,29,31,41,49,52,62,74 .
+```
+All are coprime to 3. Therefore observing any one marked word with period n determines the parent period up to an unobserved 3-primary factor, and observing a word of the smallest *attainable mark precision* pins the maximal period for every weaker-to-stronger continuation of that mark. In particular any stronger ternary refinement preserves the period exactly. The same applies to its translates, since the origin does not affect annihilators. Thus on refinements of the existing marks, the 56-state gluing architecture remains exact beyond the enumerated lengths; only the sets of allowed phases can change. This does *not* assert that every wholly new word must require at least the existing mark precision, that additional primes give the same architecture, or that minimal incompatible subsets remain size three.
+
+There is also an unconditional uniformity once a baseline period has been checked: if a baseline mark has exponent precision e=0, or the unshortened stride is tested once, every later ternary mark inherits the same period whenever it is prime to 3. That gives a very small initial verification in place of repeated period censuses.
