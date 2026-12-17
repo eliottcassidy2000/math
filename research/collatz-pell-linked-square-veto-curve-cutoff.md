@@ -38,16 +38,16 @@ let checked=0,tight=Infinity;
 for(let p=7;p<=271;p++)if(prime(p)){
  const S=new Set;for(let a=1;a<p;a++)S.add(a*a%p);
  const n=p-(S.has(6)?1:-1),orbit=[];let u=1,v=1;
- do{orbit.push(v*v%p);[u,v]=[(5*u+12*v)%p,(2*u+5*v)%p];}while(u!==1||v!==1);
+ do{orbit.push([v*v%p,((u*u+6*v*v)%p)*p+(2*u*v)%p]);[u,v]=[(5*u+12*v)%p,(2*u+5*v)%p];}while(u!==1||v!==1);
  if(n%orbit.length)throw Error("order");
  for(let g=1;g<=7;g++){
   const d=gcd(orbit.length,g),H=orbit.length/d,J=(n/H)*gcd(H,2);
   for(let e=0;e<d;e++)for(let m=1;m<=2;m++)for(let b=1;b<=7;b++){
    const beta=Array.from({length:m},(_,i)=>b+i);if(beta.some(b=>red(b*(5+6*b),p)===0))continue;
-   const roots=orbit.filter((z,i)=>i%d===e&&beta.every(b=>S.has((z+b)%p)));
+   const roots=new Set(orbit.filter(([z],i)=>i%d===e&&beta.every(b=>S.has((z+b)%p))).map(row=>row[1]));
    const G=1+2**(m-1)*(J*m-2),out=S.has(6)?2**(m+1):0;
    const lower=(p+1-2*G*Math.sqrt(p)-out-(2**m)*J*m)/(2**m*J);
-   if(roots.length+1e-8<lower)throw Error([p,g,e,b,roots.length,lower]);tight=Math.min(tight,roots.length-lower);checked++;
+   if(roots.size+1e-8<lower)throw Error([p,g,e,b,roots.size,lower]);tight=Math.min(tight,roots.size-lower);checked++;
   }
  }
 }
