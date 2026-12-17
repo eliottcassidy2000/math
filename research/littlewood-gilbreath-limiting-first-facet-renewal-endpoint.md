@@ -6,7 +6,7 @@ The [marked growing-wheel support law](https://github.com/eliottcassidy2000/math
 0.16891178212 < δ_* < 0.16891178227 .
 ```
 
-Here δ_* is the largest defect density on the limiting support line r−2δ=1/2. It is the right derivative at ε=0 of the optimal score g(2−ε). This does not, by itself, prove convergence of the far endpoints of the *individual* finite wheels.
+Here δ_* is the largest defect density on the limiting support line r−2δ=1/2. It is the right derivative at ε=0 of the optimal score g(2−ε). The same reset also proves convergence of the individual finite-wheel endpoints.
 
 ## Four-letter renewal
 
@@ -25,6 +25,14 @@ Partition the iid input into disjoint four-letter blocks. Reset occurs independe
 Indeed the last reset has geometric age, and dividing the score per block by four gives the factor 512. The quantity is the derivative of the long-run support value because the series of derivatives is dominated absolutely: the unnormalized starting vector has slopes 0 or 1, and after n letters every path slope is between 0 and 1+2n. A block increment at age t consequently has derivative of absolute value at most 8t+9. This also controls difference quotients at zero, so differentiation commutes with the renewal average.
 
 The primal interpretation is elementary convex support duality: for points with maximal r−2δ, the derivative when the price is decreased selects the largest δ among those points. The bounded set of density pairs has compact closed convex hull after taking limiting attainable pairs; the support values of its upper boundary are those of the growing-wheel limit. Greedy plus the two-deletion upper bound gives g(2)=1/2. Thus the exact series locates the endpoint of that supporting face, rather than only giving a lower bound from selected local edits.
+
+## The finite-wheel endpoints converge too
+
+First, the empirical frequency of every fixed consecutive color word in the eligible-site order tends to its iid fair frequency. To see this, count complete occurrences in a random integer window of scaled length L. Counting only those occurrences that fit inside differs from counting all starts inside by at most word length minus one. The expectation of the latter equals Hρ_y times the empirical eligible-site frequency. Pass to the marked Poisson limit at fixed L, then let L→∞ to remove the boundary error. For the Poisson word the expectation is its fair probability times L up to the same fixed boundary error.
+
+The number of eligible sites in our full mod-4 wheel period is divisible by four. For each of the four cyclic block alignments, separate the periodic color tape into excursions from one reset to the next, allowing the alignment to look through the period boundary. Eventually all four alignments have resets: an alignment without any would contribute at least 1/4 to the mean probability of seeing no reset in T successive blocks, whereas the fixed-word frequency limit is (7/8)^T. Resetting the normalized state eliminates the incoming prefix, so the long-run score over a full period is the sum of completed excursion gains. Its right derivative at zero is likewise the sum of their derivatives, divided by the number of eligible sites. This is the finite-wheel far endpoint on its slope-two supporting line by the same support argument.
+
+Average those four equivalent endpoint formulas. Excursions of length at most 2T+2 blocks give a bounded function of fixed consecutive color words, hence their normalized contributions converge to the corresponding iid contributions. A longer excursion has at most 1+8ℓ derivative over its entire ℓ blocks, because there are at most two units of path slope per letter and one unit from the post-reset starting vector. Moreover each of its block positions has at least T consecutive nonreset blocks strictly before it or strictly after it. Thus their total contribution per letter is bounded by a constant times the averaged fraction of these positions, whose limsup is at most 2(7/8)^T. Sending T→∞ shows convergence to the same renewal derivative. The proof uses fixed-word frequencies and bounded total excursion slope; it does not need an estimate for the longest reset-free stretch on an individual wheel.
 
 ## Integer replay
 
