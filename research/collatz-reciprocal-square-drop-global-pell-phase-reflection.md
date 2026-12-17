@@ -27,3 +27,24 @@ eq(mul(A,B),eps.map(x=>23n*x));
 eq(mul(a,b),U.map(x=>23n*x));
 for(let h=-16;h<=16;h++)eq(mul(b,power(U,h)),signConj(mul(a,power(U,-1-h))));
 ```
+
+
+## The other reciprocal conic has the same reflection, with the opposite sign
+
+The norm-754 raw-chord/square-drop rays from the [two-orbit classification](https://github.com/eliottcassidy2000/math/blob/e027ed462771fd44874fd7852e693527fffa7f92/research/collatz-earliest-square-chord-square-drop-two-pell-orbits.md) have reduced points c0=58+3√290 and d0=4002+235√290. Their product is
+`c0*d0 = 436566 + 25636 sqrt(290) = 754*(579+34 sqrt(290))`.
+Here the marking exponents are 4 and 1. Again, 4+1+1=6 is exactly the stride, so the marked starts c,d satisfy cd=754 V for the sixth power V of the fundamental unit. But the norm is now **positive**, giving
+`d V^h = conj(c V^(-1-h))`,
+without the leading minus sign. The real coordinate is 58 times the drop root, so that root is unchanged under this ordinary conjugation. The omitted ordinary-rival sum is thus the identical integer on the reflected orbit, and every modular observation of it transports. In particular the two through-60 passing witnesses from the sharp mod-61 test are not independent, and checking both rays is unnecessary. The same transport applies to any statistic that depends only on this drop root.
+
+The common algebra is this: for two marked starts of the same absolute norm whose product is its absolute value times one unit step, the sign of the norm dictates whether to use ordinary or negative conjugation. The read survives when that conjugation fixes the marked coordinate. Although both conics have the same exponent center −1, their root coordinates occupy different components and the two conics are not identified.
+
+```js
+const mul290=([a,b],[c,d])=>[a*c+290n*b*d,a*d+b*c];
+const e290=[579n,34n],C=[58n,3n],D0=[4002n,235n];
+const p290=(k)=>{let z=[1n,0n],u=k<0?[e290[0],-e290[1]]:e290;for(let j=0;j<Math.abs(k);j++)z=mul290(z,u);return z;};
+eq(mul290(C,D0),e290.map(x=>754n*x));
+const c=mul290(C,p290(4)),d=mul290(D0,p290(1));
+eq(mul290(c,d),p290(6).map(x=>754n*x));
+for(let h=-16;h<=16;h++){const [x,y]=mul290(c,p290(6*(-1-h)));eq(mul290(d,p290(6*h)),[x,-y]);}
+```
