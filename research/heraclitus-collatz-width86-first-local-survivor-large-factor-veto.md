@@ -30,3 +30,7 @@ if(!factors.every(prime)||factors.reduce((x,y)=>x*y,1n)!==2n**86n+3n**56n)throw 
 for(const p of factors.slice(-2)){if(a%p!==0n||modpow(H*co,(p-1n)/2n,p)!==p-1n)throw Error("veto");}
 console.log("both large-prime vetoes checked");
 ```
+
+## Dec 17, 20:37 UTC checkpoint
+
+Ninety-four of the 4,065 disjoint width-86 prefixes are complete. Since the initial 52-prefix receipt, two disjoint additions contribute respectively 244,556 rows with 527 full linked checks, and 166,335 rows with 372 full linked checks. Neither batch left an open tape after the linked test and the additional two-factor veto in this note. Independent replay checked the two new row files (their SHA-256 digests are `08bb5755fd3103f5723181fe4913ab427ab3e1b30bb94d399681e95a18dcf526` and `ec59947546d6a35142572698d7eb1e4fbe6acc5fb99f2027f46ee2e758a19470`). The cumulative receipt is 1,023,519 rows and 2,405 full linked checks. This is not the full width-86 exclusion. It does not change the already certified width-85 result or remove the known genuine pair.
