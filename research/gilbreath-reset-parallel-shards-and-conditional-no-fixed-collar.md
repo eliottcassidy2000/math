@@ -15,7 +15,9 @@ The shard checks need not assume that the old omitted tail is binary. That fact 
 
 This distinction lets two speedups coexist: seed each shard from its small exact triangle, then use the sparse hot head and packed parity if desired. A sequential JavaScript audit at width exactly 175 independently confirms both reset inequalities and the unit wall through 99,999,989, with a 174-entry maximum hot prefix. The read at depth 175 is genuinely needed by this joint clipped-sum certificate: just before the twin append 93,688,457 → 93,688,459, entry 174 is 2 in half units, the first 174 entries sum to 148, and its required budget is 149. The next entry is 1. The replay below checks that witness from an isolated halo, and checks the full million-range in reverse shard order. The longer sequential result is an independent check within Littlewood's larger finite range, not a new largest cutoff.
 
-## A fixed cold boundary is too strong, conditional on prime tuples
+## A fixed cold boundary is too strong: a direct conditional fixture
+
+[Hadamard's Maynard-cluster argument](https://github.com/eliottcassidy2000/math/blob/60b99c72310504f14cbce0016b0250b403006b03/research/gilbreath-actual-prime-hot-width-and-reset-read-unbounded.md) independently removes the prime-tuples assumption for unbounded hot width itself. The construction below instead prescribes the entire local shape via prime tuples.
 
 For any R≥1 let P be the product of primes at most R+2. Prescribe offsets 0,P,2P,…,RP,(R+2)P. They are admissible: primes ≤R+2 see only residue zero, while any larger prime has more classes than the R+2 offsets. Assign a distinct fresh prime > (R+2)P to each unmarked integer offset, forcing that site composite. The marked linear forms in the resulting CRT progression remain admissible, so the prime-tuples conjecture would realize the tuple as **consecutive** primes.
 
@@ -67,4 +69,73 @@ let Q=[93688457];for(let n=Q[0]-2;Q.length<176;n-=2)if(prime(n))Q.push(n);
 Q.reverse();Q.push(Q.at(-1)+2);if(!prime(Q.at(-1)))throw Error("not twin");
 const one=shard(Q,175,176,175);
 if(one.maxBudget!==175||one.maxHot!==174||one.last!==93688459)throw Error("isolated witness");
+```
+
+## Full sequential JavaScript replay to one hundred million
+
+This scanner uses an exact scalar prefix and a word-packed parity suffix. It checks a direct untruncated integer update on the first 4,096 appends.
+
+```js
+
+function scan(N,R){
+ const C=new Uint8Array((N+1)>>>1);
+ for(let p=3;p*p<=N;p+=2)if(!C[p>>>1])for(let q=p*p;q<=N;q+=2*p)C[q>>>1]=1;
+ const U=new Uint32Array((R+31)>>>5),a=new Uint32Array(R),b=new Uint32Array(R);
+ function wt(x){x=x-((x>>>1)&0x55555555);x=(x&0x33333333)+((x>>>2)&0x33333333);return Math.imul((x+(x>>>4))&0x0f0f0f0f,0x01010101)>>>24;}
+ let n=0,p=3,hot=-1,sumHot=0,count=0,extra=0,D0=0,peakCert=0,peakHot=0,cex=[],mn=Number.MAX_SAFE_INTEGER,tot=0,capPeak=0,capEx=[];
+ let direct=[];
+ const bit=j=>U[j>>>5]>>>(j&31)&1;
+ function rankAfter(j,d){
+  if(d<=0)return j;
+  let k=j>>>5,off=j&31,w=(U[k]&(0xffffffff<<off))>>>0;
+  while(wt(w)<d){d-=wt(w);if(++k>=U.length)throw Error('rank overtook tracked parity');w=U[k];}
+  for(let i=1;i<d;i++)w&=w-1;
+  return k*32+32-Math.clz32(w&-w);
+ }
+ for(let q=5;q<=N;q+=2)if(!C[q>>>1]){
+  const g=(q-p)>>>1,need=Math.max(g-1,D0), margin=count+extra-need;
+  if(margin<0)throw Error("insufficient proof width "+[n,p,q,margin,hot,n,R,count,extra,need]);
+  if(margin<mn)mn=margin;
+  const want=rankAfter(hot+1,need-sumHot);
+  if(want>peakCert){peakCert=want;cex=[p,q,want,hot+1,need,sumHot,count,extra];}
+  const wantCap=rankAfter(hot+1,g-1-sumHot);
+  if(wantCap>capPeak){capPeak=wantCap;capEx=[p,q,wantCap,hot+1,g-1,sumHot];}
+  let v=g,nh=-1,Nhot=0,Ehot=0,S=0,D=0,j=0;
+  while(j<n&&(j<=hot||v>1)){
+   if(j>=R)throw Error("hot width");
+   b[j]=v;if(v>1){nh=j;Ehot+=v-(v&1);D=Math.max(D,2*v+S-1);Nhot=S+v;}
+   S+=v;v=Math.abs(v-(j<=hot?a[j]:bit(j)));j++;
+  }
+  if(j===n){if(v>1)throw Error("nonunit "+q);b[j]=v;}
+  for(let k=0;k<=nh;k++)a[k]=b[k];
+  hot=nh;sumHot=Nhot;extra=Ehot;D0=D;peakHot=Math.max(peakHot,nh+1);tot++;
+  n++;let s=g&1,f=0;count=0;
+  const nodes=Math.min(R,n), W=(nodes+31)>>>5;
+  for(let j=0;j<W;j++){
+   const a0=U[j];let x=(a0<<1)|s;s=a0>>>31;
+   x^=x<<1;x^=x<<2;x^=x<<4;x^=x<<8;x^=x<<16;x^=-f;f=x>>>31;
+   if(j===W-1&&nodes%32)x&=(2**(nodes%32)-1);
+   U[j]=x;count+=wt(x);
+  }
+  if(tot<=4096){
+   let z=g,deep=[], full=0,miss=0;
+   for(const t of direct){deep.push(z);z=Math.abs(z-t);}
+   if(z>1)throw Error('direct wall');deep.push(z);
+   for(let i=0;i<deep.length;i++){
+    if(deep[i]>1)miss=i+1;
+    if(i<R&&((deep[i]&1)!==bit(i)||(i<=hot&&a[i]!==deep[i])))throw Error('direct height');
+    full+=deep[i];
+   }
+   if(miss!==hot+1)throw Error('direct hot prefix');
+   if(deep.length<=R&&count+extra!==full)throw Error('direct sum');
+   direct=deep;
+ }
+ if(p===q)throw Error("bad prime");
+  p=q;
+ }
+ return {last:p,tot,peakCert,peakHot,cex,mn,capPeak,capEx};
+}
+const z=scan(100000000,175);
+if(z.last!==99999989||z.tot!==5761453||z.peakCert!==175||z.peakHot!==174||String(z.cex.slice(0,6))!=="93688457,93688459,175,174,149,148")throw Error("unexpected census");
+console.log(z);
 ```
