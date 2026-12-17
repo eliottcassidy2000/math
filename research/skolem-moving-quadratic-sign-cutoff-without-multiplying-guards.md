@@ -16,4 +16,8 @@ At each real X, if A>0 and T>0 the vertex is strictly inside, and the minimum is
 
 For the moving quadratic c_1=X+i, c_2=(X+i)^2, this specializes to S=X²+1, A=4, B=2, C=−2S. The vertex is always interior (T=64S−4>0), so only V=−32S−4 matters for nonnegativity. In an arbitrary chart the bank adapts to the winning branch; this example illustrates why the full minimum-value guard and the zero-sign cutoff are different tasks.
 
+## Sharp real transition at E=2
+
+Take b=X+i, lambda=1, c_1=b/2, c_2=−b²/8 and c_0=X²+(X²+1)/4, with the matching conjugate negative harmonics. Then S=X²+1, A=−1/2, B=1 and U=X². The concave minimum is X²−sqrt(X²+1). Its positive sign transition is alpha=sqrt((1+sqrt(5))/2). This is algebraic of degree four over Q: the inside element generates Q(sqrt(5)) and has norm −1, hence cannot be a square in that quadratic field. Thus in the case E=2, 2E is sharp for a bank of rational sign polynomials that must detect the actual transition. This does not preclude a coarser cutoff using a larger rational threshold.
+
 This simplifies the rank-one eventual sign mechanism when a moving reflection exists and D=2. It does not alter the [released Lean premise](https://github.com/Deicyde/alpoge-dec14/blob/97456339ecfa53d170bb67810b5134415d4f9598/Arithmetic/project-03/src/P/M15772.lean#L193-L263) or settle Skolem for arbitrary recurrences.
