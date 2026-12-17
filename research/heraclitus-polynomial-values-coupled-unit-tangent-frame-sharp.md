@@ -1,0 +1,5 @@
+# A sharp coupled unit tangent frame in the Polynomial Values source
+
+The original finite-place argument selects unit-valued coordinates with determinant one. Its cancellation still holds whenever the log tangent determinant is a unit. In particular, x,y with the auxiliary forms 1+2x+3y and 1+3x+4y admits a unit tangent basis at every rational prime, for every integral point. Two auxiliary affine coordinates are necessary. Bound 4 for the maximum absolute linear coefficient is sharp if the normalized additional frame is not a signed permutation; a finite small-prime census plus the direct all-prime proof verifies this. The degree sum of the substitutions is unchanged, not their coefficient heights.
+
+[Proof, replay, and the original Lean crosswalk](https://github.com/eliottcassidy2000/absolute-shtuka/blob/08213f7c56485521a0faa85ff7990cdb5c234c55/research/heraclitus-polynomial-values-coupled-unit-tangent-frame-sharp.md). This is a local replacement for the selector argument, not a new proof of the imported Jacobian height bound or absolute descent.
