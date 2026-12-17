@@ -90,3 +90,29 @@ for(const a of [2,4]){
 ```
 
 The guard exclusions concern an abstract mask oracle. They do not assert that primes realize the masks or give the cap and reentry estimates needed for Gilbreath.
+
+## A width ceiling for any four fixed distinct addresses
+
+At **width 305 or higher**, no four fixed distinct-address reads can correct one wrong report, even with arbitrary guards, mixed moduli, or exact integer replies. Flipping only site 0 must change three reports. Only the last three addresses can do so, hence rows 2 and 4 are mandatory irrespective of the fourth address. Their pair must be injective.
+
+Use only those sites (i=m-1), (1\le m\le305), where (2m-1) has no prime factor above 149 and (m) has no prime factor above 73. Set all other input bits to zero. There are 171 such sites. In each row every possible output divides the product of its **unguarded** factors over these sites, even after arbitrary guard choices. If (e) runs over prime exponents in both unguarded totals, the pair alphabet has at most `prod(e+1)` symbols. This number is strictly below (2^{171}), by the exact check below, so some pair of inputs collides. Reducing either report modulo anything cannot remove the collision. The same low-factor sites embed unchanged into every larger width. This is a ceiling, not a claim of failure at every width above 41.
+
+```js
+const factor=n=>{
+  const L=[];
+  for(let p=2;p<=n;p++)while(n%p===0){L.push(p);n/=p;}
+  return L;
+};
+const A=new Map(),B=new Map();let count=0;
+for(let m=1;m<=305;m++){
+ const u=factor(2*m-1),v=factor(m);
+ if((u.at(-1)??1)>149 || (v.at(-1)??1)>73)continue;
+ count++;
+ for(const p of [2,...u])A.set(p,(A.get(p)??0)+1);
+ for(const p of [2,2,...v])B.set(p,(B.get(p)??0)+1);
+}
+const bound=[...A.values(),...B.values()].reduce((s,e)=>s*BigInt(e+1),1n);
+if(count!==171 || bound >= (1n<<BigInt(count)))throw Error('alphabet bound');
+```
+
+[An independent computation](https://github.com/eliottcassidy2000/math/blob/aca76ce9eedb2ad76a9a7c5217d58983af7a5c92/research/gilbreath-four-last-addresses-sharp-guard-omission-thresholds.md) finds a different three-exclusion bank through 41 and needs four exclusions at 42. The width-305 ceiling is for all guards and all fourth addresses, rather than a particular guard budget.
