@@ -14,8 +14,8 @@ Indeed the two numerators are n+e_p and n+h+f_p; after dividing them by p^k they
 
 Writing ν_p for these counts, put ρ=∏_(p odd)(1−ν_p/p²). Uniformly ρ≥∏_(p odd)(1−4/p²)>0. For a fixed integer M≥3, sieve the primes up to M by CRT, with period P_M=∏_(3≤p≤M) p² over primes. Any discarded bad prime exceeds M and is ≤sqrt B. There are at most four corresponding classes for each prime, so the exact gated count on the octave is
 
-    ρ T + O(T/M + P_M + sqrt B),
+    ρ T + O(T/M + P_M + π(sqrt B)),
 
-with an absolute constant. In particular, for any fixed c>0, if all four named factors are at least c sqrt q and |h|≤X/2, then B≤(2/c) X/sqrt q and T=X/(2q)+O(1) up to absolute factors. A fixed positive fraction survives for X≥C(c) q^(3/2), and the product gives a uniform asymptotic whenever X/q^(3/2)→∞. Thus the squarefree-modulus restriction can be dropped entirely and the result also applies away from the cubic family. No Möbius sign cancellation is estimated.
+with an absolute constant. Keeping the prime count rather than bounding it by sqrt B gives the Chebyshev saving O(sqrt B/log(2B)). In particular, for any fixed c>0, if all four named factors are at least c sqrt q and |h|≤X/2, then B≤(2/c) X/sqrt q and T=X/(2q)+O(1) up to absolute factors. A fixed positive fraction survives for X≥C(c) q^(3/2), and the product gives a uniform asymptotic whenever X/q^(3/2)→∞. Thus the squarefree-modulus restriction can be dropped entirely and the result also applies away from the cubic family. The Chebyshev saving gives the enlarged uniform range q≤c₁(c) X^(2/3)(log X)^(4/3), for c₁ sufficiently small; indeed B is also bounded below by a constant times X/sqrt q since the opposite factor of every named divisor is at least c sqrt q. No Möbius sign cancellation is estimated.
 
 The two-digit test is a direct relative of the [valuation-step gluing rule](https://github.com/eliottcassidy2000/math/blob/2d84add80375edd91c9bf712118b875bad7265b4/research/twin-quotient-mobius-squarefree-gate-gluing-and-random-gram.md). In this two-start version the named shores may switch, so the additional digits belong to the signed offset h+f_p−e_p, not to h unconditionally.
