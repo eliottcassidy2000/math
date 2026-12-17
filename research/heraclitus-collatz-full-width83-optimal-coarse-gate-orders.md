@@ -49,3 +49,7 @@ assert all((c+t>=2828356 or f>=775357) for c,t,f in L.values())
 assert sum(min(c+t for c,t,f in ledger(H).values())
            for H in data["byH"].values())==2826561
 ~~~
+
+## One bit of odd-count routing
+
+For this million-row population, the best threshold bit is h≤55, with **2,827,005** verdicts. Parity gives **2,827,274**. Allowing an arbitrary Boolean function of the odd count instead of a threshold saves only **two more**, reaching **2,827,003**. One attaining partition puts h=56,57,58,59,60 on one side and all other counts on the other. The optimum follows by enumerating 2^9 unordered binary partitions (including the constant bit), and all 24 verdict orders on each side. For the threshold comparison, test the nine splits between consecutive observed counts. This comparison is over the full population, not the separately studied 336-suffix subproblem.
