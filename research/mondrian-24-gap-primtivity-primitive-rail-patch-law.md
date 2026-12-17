@@ -1,0 +1,11 @@
+# Every finite coprimality pattern occurs on Mondrian Bézout rails
+
+The [unbounded initial wait theorem](https://github.com/eliottcassidy2000/math/commit/c44f36604bc9e90f9f3e6e736da8e5be70f0aedb) constructs long nonprimitive initial intervals. At fixed 24-piece geometry, one can prescribe **any** finite binary word of primitive versus nonprimitive pairs along consecutive positive Bézout candidates, when its positive starting pair is free.
+
+Here is the unrestricted placement statement, which does not require guessing good primes in a fixed arithmetic progression. The signed algebraic rail is (u_i,v_i)=(u₀+275i,v₀+672i). For a binary word of length h pick distinct primes q_i>max(h,672) for the indices i requested **nonprimitive**, and prescribe
+`v₀ ≡ −672i (mod q_i)`
+at those primes. Choose a positive such v₀ large enough to put the entire tested interval in positive vertical scales. For each other prime ℓ dividing v_j at a position requested **primitive**, choose u₀ to avoid −275j modulo ℓ for all such positions. This last plan could fail if those forbidden classes fill a small prime, so handle all small primes not dividing 672 by choosing u₀ via the relation:
+`672u₀−275v₀ ≡ 1 (mod ℓ)`
+for each ℓ≤h. If ℓ divides 672, no condition on u₀ is needed, and v₀ is chosen with −275v₀≡1 (mod ℓ), possible since gcd(672,275)=1. This fixes an admissible vertical residue before applying CRT. For the primes q_i use u₀≡−275i. A q_i cannot divide v_j at a distinct j in the interval because q_i>h and q_i∤672. For every remaining prime ℓ>h dividing any primitive v_j, at most h classes are forbidden, so one allowed class remains. These are finitely many prescriptions, and CRT chooses u₀; taking it arbitrarily large ensures that the affine ratio at every tested index avoids the finite wall list. Thus the pattern is exact, not probabilistic, with all inspected canvases proper and positive.
+
+In particular no additional finite local obstruction to mixing primitive and nonprimitive marks survives if one can position the test window freely. It does not imply that one can prescribe every word starting at the first positive candidate: there v₀ must lie in a fixed set of 672 representatives, removing our freedom to choose it.
