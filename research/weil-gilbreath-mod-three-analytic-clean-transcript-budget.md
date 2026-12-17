@@ -4,7 +4,7 @@ For the four-bit [guarded palette](https://github.com/eliottcassidy2000/abstract
 ```
 C(t)=2(t+1)+ceil(3(t+1)/2).
 ```
-This optimizes clean length without imposing a tight worst-case cap. For t≥1 every protocol has worst-case length at least C(t)+1. At t=1 both bounds are simultaneously attained, so **seven clean and eight worst** admit a proof without the earlier full decision-tree search. This differs from the [mod-five two/three-error clean-budget result](https://github.com/eliottcassidy2000/abstract-structures/blob/83fc7fa06a6cfcf9d015145772bc9bad8f71f8b2/research/gilbreath-mod-five-four-mask-adaptive-two-three-fault-budgets.md), which imposes an optimal worst-case cap.
+This optimizes clean length without imposing a tight worst-case cap. For t≥1 every protocol has worst-case length at least C(t)+t. At t=1 both bounds are simultaneously attained, so **seven clean and eight worst** admit a proof without the earlier full decision-tree search. This differs from the [mod-five two/three-error clean-budget result](https://github.com/eliottcassidy2000/abstract-structures/blob/83fc7fa06a6cfcf9d015145772bc9bad8f71f8b2/research/gilbreath-mod-five-four-mask-adaptive-two-three-fault-budgets.md), which imposes an optimal worst-case cap.
 
 ## Lower bound: count on one truthful path, not across the full tree
 
@@ -12,7 +12,9 @@ Follow the truthful transcript of the all-one mask. Use three families of rivals
 
 In an allowed row, unguarded zero factors lie on one shore and unguarded factors equal to −1 lie on another. If zero factors are present, only the zero-factor shore can distinguish any anchored rival (changing other shores leaves a zero in place). Within the zero shore an answer differs only when every zero-factor bit there is switched off; the sign part is then fixed. If there are no zero factors, only the sign shore is informative, by a binary parity. This is the [three-shore fixed-bank obstruction](https://github.com/eliottcassidy2000/abstract-structures/blob/265714261e8f499f5dabffccaa871c0fdbc2fae9/abstract-concepts/gilbreath-mod-three-zero-reports-do-not-save-reads.md) applied to a single path. A row on the two-bit shore separates at most two of that shore's three rivals, and a singleton shore needs r rows. Therefore the truthful all-one path takes at least C(t).
 
-For the additional worst-case read, suppose the entire protocol had depth C(t). Its all-one path must hit equality in all three allocations, with no query wasted. At least one rival separated by the last query has **exactly r** disagreements on the path. For a singleton last query this is immediate. For a two-bit last query, the total excess separation over 3r is at most one. If that query separates two rivals, at most one of them has excess; if it separates just one, its missing separation uses the entire possible slack and there is no excess for anyone. Now change just the last answer to this rival's truthful answer. The reference mask used one lie; the rival used r−1=t. Both are feasible, and a further query is needed. This uses path-wise indistinguishability, not an assumption that a fixed distance is required of an adaptive tree.
+For the worst-case lower bound, follow the truthful all-one path for C(t)−1 queries. By the same count, some rival differs at most t times, so still survives. The all-one reference has its full allowance of t left. For the next t queries return the rival's exact answer on whichever query the protocol selects; the rival spends no further lies, while the reference can absorb all t queries. Thus both survive at depth C(t)−1+t, and the worst-case depth is at least **C(t)+t**. This is the same delayed-conflict principle as the [binary OR endpoint](https://github.com/eliottcassidy2000/math/blob/a2e5c8d15b4844606408407ec968144c355d3535/research/ramanujan-binary-guarded-mask-adaptive-all-faults.md), but the two-bit shore is charged by three rivals rather than by singletons.
+
+The replay also attains both lower bounds for t=2 and t=3, at (clean,worst)=(11,13) and (14,17). The verified trees have 4,552 and 77,374 possible terminal plays respectively. Simultaneous attainment for arbitrary t≥4 is not shown here.
 
 ## Upper bounds
 
@@ -70,6 +72,8 @@ for(let j=0;j<W.length;j++){
    ||audit(j+2,W[j],1,C[j]-1).possible
    ||!audit(j+2,W[j],1,C[j]).possible)throw Error("budget");
 }
+for(const [t,c,d] of [[2,11,13],[3,14,17]])
+ if(!audit(3,d,t,c).possible)throw Error("higher-fault budget");
 ```
 
 AI-assisted proof and finite replay.
