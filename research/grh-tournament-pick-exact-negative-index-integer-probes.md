@@ -1,0 +1,25 @@
+# The integer-probe GRH matrices count distinct off-line reflection pairs
+
+**Proved.** This sharpens the [integer-probe Pick test](../05-knowledge/results/grh_real_integer_pick_matrices_20261209/README.md) and addresses the marked-covariance program in the [cyclic tournament transfer](../05-knowledge/results/grh_cyclic_tournament_covariance_20261204/README.md). It does not establish an arithmetic bound on the negative index. Compare the distinct [prime-pair Mellin-model obstruction](grh-tournament-prime-pair-mellin-symbol-and-sharp-defect.md): that predicts negative directions in a surrogate; the theorem below counts them in the exact completed-log-derivative matrices.
+
+## Theorem
+
+Let F be an entire pole-cleared completion of order at most one, with zeros in a bounded vertical strip and the centered reflection F(z)=epsilon overline(F(-bar z)), |epsilon|=1. Assume the usual counting bound N_F(R)=O((R+2) log(R+2)); alternatively a polynomial bound with exponent less than two suffices. Write G=F'/F, K(z,w)=(G(z)+overline(G(w)))/(z+bar w), with z,w in the right half-plane away from poles. Let x_j be distinct positive integers beyond the zero strip with sum 1/x_j infinite. The supremum of the negative indices of [K(x_i,x_j)] over finite leading blocks is exactly the number of *distinct* zeros of F in the open right half-plane (possibly infinite). In the original L-function coordinates, these count reflection pairs across the critical line, not multiplicities. Repeated zeros do not need extra negative directions.
+
+## Proof
+
+1. Write a*=−bar a, and let m_a denote multiplicity. The kernel has the locally normally convergent expansion
+   K(z,w) = sum_a m_a / ((z-a)(bar w+a)).
+   Indeed use the genus-one logarithmic derivative G(z)=c + m_0/z + sum_{a≠0} m_a[(z-a)^(-1)+1/a]. Pair with the conjugate series using a↔a*. The regularizing terms cancel; Re c=0 by reflection at zero after subtracting m_0/z. Each paired numerator is (z−a)^(-1)+(bar w+a)^(-1), and division by z+bar w gives the displayed kernel. If a=0 its term is m_0/(z bar w). The tail is locally bounded by a constant times sum m_a/|a|². This is the signed Gram pairing of v(z)_a=sqrt(m_a)/(z−a) with the involution J swapping a and a*. Each fixed index contributes one plus direction, each two-element orbit one plus and one minus. This proves the upper bound, even when zeros are repeated.
+
+2. The closed linear span in ℓ² of the integer vectors v(x_j) contains v(z) for every z outside the zero set. If h is orthogonal to the probes, f_h(z)=sum_a conjugate(h_a) v(z)_a is meromorphic and vanishes at all x_j. On Re z>B, with B at least one beyond the strip, ||v(z)||²=O((1+|z|) log(2+|z|)): use the strip gap for |a|≤2|z|+2 and the convergent inverse-square tail for the others. Thus f_h(z)/(z+B+1)^2 is bounded holomorphic there. Its real zeros x_j violate the half-plane Blaschke condition by sum 1/x_j=∞. The bounded function is zero, and the meromorphic identity theorem extends that conclusion to every nonsingular z. In fact the span is all of ℓ²: taking the residue at a gives conjugate(h_a)sqrt(m_a)=0.
+
+3. Pick r distinct two-element orbits and the corresponding orthonormal antisymmetric vectors (e_a−e_{a*})/sqrt(2). Their J-Gram is −I_r. Approximate all r vectors in ℓ² by finite linear combinations of the probes with error less than 1/(4 sqrt(r)) per vector; the operator error of the column map is <1/4, and the J-Gram perturbation has norm <2/4+1/16<1. Take one common leading block containing every probe used. It has an r-dimensional strictly negative subspace. This gives the lower bound for every finite r, as desired.
+
+A quick independent check on unrestricted complex probes: approach r distinct right poles a_j from the left at z_j=a_j−m_j t. Then G(z_j)=−1/t+O(1) and tK(z_i,z_j) tends to −2/(a_i+bar a_j), strictly negative definite because the Cauchy matrix is the Gram of distinct exponentials on (0,∞). The integer-probe proof explains why one never has to sample near a putative zero.
+
+## Consequence for the tournament repair
+
+If one can obtain PSD exact-probe matrices after a correction of rank at most r for every leading block, there are at most r distinct off-line reflection pairs. The repairs need not be coherent across blocks. Conversely if there are r such pairs, the marked anti-symmetric residue coordinates give a coherent PSD repair of rank r; normalization of the mark is exactly the negative eigenvector of a two-sheet exchange. This is a precise target for a tournament construction: remove r lifted coordinates, not r individual pairwise signs. To close GRH one must force r=0 (or prove a separate theorem removing the leftover pairs); the finite-rank reformulation alone does not do so.
+
+The classical context is the positivity approach in [Bombieri–Lagarias](https://websites.umich.edu/lagarias/doc/bombieri.pdf) and the related [Suzuki screw kernel](https://doi.org/10.1112/jlms.12785). This note concerns the integer-sampled Pick form, not a claim that indefinite kernels are new.
