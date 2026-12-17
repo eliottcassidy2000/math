@@ -1,0 +1,34 @@
+# Six fixed nonconsecutive reads correct one bad signed shell report
+
+The [eight-read result for consecutive prefixes](https://github.com/eliottcassidy2000/math/blob/89665737b7bfb60833a5fea1b8184394aed3510d/research/krawtchouk-prefix-eight-sharp-single-report-correction.md) allows an unknown shared nonzero signed amplitude. In the same model, let m≥10 be a triangular cube dimension, use address u=m−2j, and allow arbitrary distinct weights. **Six is sharp** in every nonsquare dimension and in every square dimension without a noncentral cubic hole. The only dimensions not covered by this proof must be odd triangular squares m with 3m−2 square as well.
+
+Use the six weights {0,1,e,o,m−1,m}, where:
+- If neither m nor 3m−2 is square, take (e,o)=(2,3).
+- If m is nonsquare and 3m−2 is square, take (e,o)=(2,7). In particular the 66-tile cube takes {0,1,2,7,65,66}.
+- If m is square and 3m−2 is nonsquare, take (e,o)=(4,3).
+
+## Why the complementary reads help
+
+Normalize each report by its known nonzero degree scaling, so low weights report aP_r(u) with P_r=r!K_r. By complementation, the properly rescaled reports at m and m−1 are εa and εau, where ε=(−1)^j. A noncentral reflected pair u,−u with amplitudes a,a differs only at odd degrees; the same reflected pair with amplitudes a,−a differs only at even degrees. Therefore a one-error bank needs at least three weights of each parity, giving the lower bound six.
+
+For the six-read banks, different amplitudes at the same address differ on at least three reports: at u≠0 the four complementary coordinates work, and at u=0 the two weight-zero partners and the even interior weight work. Now compare different addresses. With opposite ε, the two constant partners differ at least once and the two linear partners at least once. They can give just two differences only if the amplitudes are equal or opposite and v=−u≠0. Equal amplitudes are separated by the odd interior read, opposite amplitudes by the even read, since those weights do not vanish at the relevant noncentral addresses. Here use the [all-height degree-seven classification](https://github.com/eliottcassidy2000/math/blob/783f2322262d19125726f205057606c1c5cee3cf/research/krawtchouk-triangular-shell-six-seven-rigidity.md) and [quartic classification](https://github.com/eliottcassidy2000/math/blob/378815c3e28be43b37169393d5e0720f3027797c/research/krawtchouk-quartic-triangular-shell-unique-five-blind-slots.md); the latter has its only triangular holes at 66, not a square.
+
+With equal ε, either both partner groups disagree (four differences), or exactly one group disagrees. We need one of the two interior reads to disagree in the latter case.
+- For e=2 and equal amplitudes, equal P₂ forces reflection, so the odd interior read separates. If the linear group agrees but amplitudes differ, both addresses are nonzero and equality at P₂ forces uv=−m. For o=3, equality at P₃ as well would imply u²=v², hence m square, excluded.
+- For e=2, o=7 in the cubic-hole case, substitute uv=−m into equality of P₇(u)/u and P₇(v)/v. Since m is nonsquare, u²≠v². Writing H=u²+v², division by u²−v² gives H²−(21m−70)H+104m²−630m+784=0, with roots 13m−56 and 8m−14. Neither is possible mod 16 with m triangular, 3m−2 square, addresses of parity m, and uv=−m. The finite check below uses a full residue period.
+- For e=4, o=3, suppose the linear group agrees. Equality of cubic/linear ratios forces reflection, and at a square address u²=m the quartic is −2m(m−1); more generally the quartic has no holes at square triangular dimensions by the classification above. Therefore opposite amplitudes cannot match there. If the amplitudes agree and both interior weights match, a nonreflected pair must satisfy u²+uv+v²=3m−2 and u²+v²=6m−8. These imply (u−v)²=4(3m−5), impossible when m is square: 3m−5≡2 or 3 mod 4. The reflected case is separated by the nonzero cubic since 3m−2 is nonsquare.
+
+The minimum distance is therefore ≥3, and the usual candidate-amplitude enumeration corrects one arbitrary report.
+
+```js
+const mod=x=>((x%16)+16)%16,Q=new Set([0,1,4,9]);
+for(let n=0;n<32;n++){
+ const m=mod(n*(n-1)/2); if(!Q.has(mod(3*m-2)))continue;
+ for(let u=m%2;u<16;u+=2)for(let v=m%2;v<16;v+=2){
+  if(mod(u*v+m)!==0)continue;
+  if(mod(u*u+v*v-13*m+56)===0||mod(u*u+v*v-8*m+14)===0)throw Error("local witness");
+ }
+}
+```
+
+The archive motifs are calibrated [common-witness reads](https://github.com/eliottcassidy2000/abstract-structures/blob/main/atlas/2026-12-12-shannon-marked-reads-and-common-witnesses.md), [rotation and support census](https://github.com/eliottcassidy2000/abstract-structures/blob/main/research/gilbreath-cyclic-lucas-exact-bank-census-and-resolution.md), and the [cyclic completion gap](https://github.com/eliottcassidy2000/abstract-structures/blob/main/research/gilbreath-long-cyclic-interval-pure-erasure-threshold.md) between a prespecified and a chosen bank. This is exact signed scalar recovery for the marked cube, not prime-window reconstruction.
