@@ -23,7 +23,7 @@ For every available right-edge block with power-of-two start D≥256 and authent
 | 32 | 2 | 8 |
 | 64 | 11 | 3 |
 
-The three minimum 64-blocks have (D,terminal prime) equal to (2048,38,231,549), (16384,50,513,921), and (65536,69,670,649). Thus **any entering carry ≤12 cools inside every scanned 64-block**, and 12 is sharp for that universal finite assertion: entering one of these minimizing blocks with height 13 leaves height 2. No claim is made that a genuine prime append actually enters with one of these worst heights, or that all runs at arbitrary (not power-of-two) starts have the same bounds. The replay uses an odd sieve and a two-word Pascal transform, and checks all extremizing blocks directly with ordinary integer differences.
+The three minimum 64-blocks have (D,terminal prime) equal to (2048,38,231,549), (16384,50,513,921), and (65536,69,670,649). Thus **any entering carry ≤12 cools inside every scanned 64-block**, and 12 is sharp for that universal finite assertion: entering one of these minimizing blocks with height 13 leaves height 2. No claim is made that a genuine prime append actually enters with one of these worst heights, or that all runs at arbitrary (not power-of-two) starts have the same bounds. The replay uses an odd sieve and a two-word Pascal transform, and checks the extremizing blocks independently by scalar Lucas reads, plus ordinary integer differences at D≤2048.
 
 The unresolved all-height task becomes an arithmetic restriction on transformed distances of separated prime-ending windows, together with a bound on the last nonbinary driver. This measurement does not prove either restriction for arbitrary N and does not resolve Gilbreath.
 
@@ -51,7 +51,9 @@ for(let D=256;D<used;D*=2){
    if(v<min64){min64=v;at64=[[D,n,P[n]]]}else if(v===min64&&at64.length<20)at64.push([D,n,P[n]]);
  }
 }
-function literal(D,n,L){const a=Array.from(P.slice(n-D-L+1,n+1));let count=0;
+function literal(D,n,L){
+ if(D>2048){let count=0;for(let i=D;i<D+L;i++){let v=0,j=i;for(;;){v^=B[n-j];if(!j)break;j=(j-1)&i}count+=v;}return count;}
+ const a=Array.from(P.slice(n-D-L+1,n+1));let count=0;
  for(let i=1;i<D+L;i++){for(let j=0;j<a.length-i;j++)a[j]=Math.abs(a[j+1]-a[j]);
  if(i>=D){const v=a[a.length-1-i]/2;if(v!==0&&v!==1)throw Error("witness not cold");count+=v;}}
  return count;
