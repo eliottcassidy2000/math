@@ -84,3 +84,16 @@ if(Math.max(...[...J].map(([k])=>pc(k&127)))!==5||Math.max(...[...J].map(([k])=>
 ```
 
 This result is an exact observer on marked Walsh shells. It is not recovery of a prime window or a result about the prime-2 Gilbreath wall.
+
+## No smaller universal bank inside the eight available weights
+
+Every seven-weight subset of {2,…,9} fails at some triangular dimension. For each deleted weight the indicated reflection pair leaves at most two differing reports:
+
+| Deleted weight | m | addresses | amplitudes |
+| --- | ---: | --- | --- |
+| 2 | 66 | ±6 | opposite |
+| 3,7,9 | 10 | ±4 | equal |
+| 4,6,8 | 36 | ±6 | opposite |
+| 5 | 66 | ±14 | equal |
+
+The relevant zero is respectively quartic, quintic, quadratic, or cubic. On the parity where those witnesses can differ, the surviving zero leaves at most two nonzero coordinates. Thus eight is sharp uniformly within the band 2–9, not merely within its consecutive prefixes.
