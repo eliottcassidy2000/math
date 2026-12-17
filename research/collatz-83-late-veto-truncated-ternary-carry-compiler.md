@@ -17,7 +17,7 @@ Thus 4 and 8 are **sharp for these respective late primes and fixed other marks*
 ## Carry implementation
 
 Use the [linked verifier's](https://github.com/eliottcassidy2000/math/blob/620c27929ee902fe355287ad7da7a5915aabfd71/research/collatz-third-square-join-early-landings-shared-56-state-bank.md) notation J=3^20, P=14755320499, K=92064214136, R=2944409909. For landing 4, length L=83, odd count h≥53 and carry c, put C_a=27(2^L+3^h), C_o=c−7·3^h. The linked ternary address is
-`z=−[(C_a R+16 C_o)/3^23](C_a/27)^−1;quad x=((PR−K)/J+Pz)/8`
+`z=−[(C_a R+16 C_o)/3^23](C_a/27)^−1; x=((PR−K)/J+Pz)/8`
 mod 3^t, with the quotient taken **before** modular inversion. For t=4 or 8, the terms containing 3^h vanish even modulo 3^(23+t). So the quotient uses only c mod 3^27 or 3^31, respectively: its numerator there is 27·2^83R+16c and the inverse of C_a/27 is simply that of 2^83. The endpoint residue still needs c mod the corresponding late prime and h. Both registers update in the existing suffix scanner by c↦2c or c↦2c−3^h. At a completed tape, this provides a constant-size-state prefilter (fixed modulus, no full 3-adic lift) before the expensive linked checks. We have not measured its rejection count across all 1,034,534 tapes. A prefix can only be rejected with an additional bounded-suffix reachability check, not just by testing it as a completed tape.
 
 ## Exact replay
@@ -85,3 +85,14 @@ return [h,pass.length,pass.filter(x=>x[3]).length];
 return R.map(r=>[[82241,82242],[139969,139968]].map(([p,d])=>ledger(r,p,d)));
 }
 ```
+
+## Dropping the redundant marks at the same cutoffs
+
+[Riemann's independent mark analysis](https://github.com/eliottcassidy2000/math/blob/8853842f1a7f95d962b31045e522cc129e52ca7f/research/collatz-fixed-32-pair-length83-two-minimal-phase-vetoes.md) retains only the original-Pell mark at 82,241, and only the dyadic mark at 139,969, alongside the ternary mark. Combining those deletions with the short ternary read preserves the exact same cutoffs and counts from t=2 onward, including 12/2 → 4/0 and 6/3 → 2/0. For the second prime at t=0 and t=1 it instead gives 4374/2200 and 2916/1461. To replay this variant, replace the condition that pushes the compatible pair with:
+
+```js
+if ((p!==82241||same(em,[u,N])) && (p!==139969||same(em,[BigInt(f),D2])))
+  compatible.push(p===82241?[[u,N]]:[[BigInt(f),D2]]);
+```
+
+[Hardy's independent short-precision replay](https://github.com/eliottcassidy2000/math/blob/c4fa0c28cc525d8c046879a11ca268a0c50b93a6/research/hardy-collatz-83-late-vetoes-short-ternary-registers.md) also gives the same cutoffs with the full marks. Combining both compressions is safe for these tapes; no claim about all scanner prefixes follows.
