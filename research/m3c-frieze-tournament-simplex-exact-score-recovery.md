@@ -25,6 +25,14 @@ The volume is (1+Q)/n!, and the origin-anchored Gram matrix has just two eigenva
 
 Conversely the labelled pair-distance array recovers every |z_i−z_j|. Pick a diameter pair, put its endpoints at 0 and its length, and read the coordinates as distances from the first endpoint. Thus it recovers scores up to translation and reflection; marking which diameter endpoint comes first recovers every arc and every signed frieze transport. Without that mark the converse has identical metric. No such recovery follows merely from simplex volume or the modular cycle type.
 
+## An exact marked transfer to rank-three Max-Cut
+
+Normalize z_i affinely to rational t_i in (0,1), retaining the affine scale and offset. Choose three named orthogonal unit anchors e₁,e₂,e₃ and place the score vectors at
+```
+q_i = (2t_i/(1+t_i²), (1−t_i²)/(1+t_i²), 0).
+```
+All prescribed Gram entries are rational, the full Gram has rank three, and no distinct pair is equal or antipodal. The [existing positive-weight rational Gram probes](https://github.com/eliottcassidy2000/math/blob/2f1bc0082ab8429e96317d06114f954bc50d55e3/research/marked_frieze_wedge_mc3_rational_gram_and_quantifier_transfer_20261215.md) therefore enforce this configuration up to orthogonal motion in rank-three Max-Cut. Read t_i=(q_i·e₁)/(1+q_i·e₂), then recover z_i, the frieze transports, and the tournament simplex distances. This genuinely transports the marked score data into the *cut* version of MC3, but as a calibrated optimum with the Gram already prescribed. It need not preserve the Euclidean distances of the n-dimensional simplex in three dimensions or solve a free cut-search instance.
+
 ## A sharp unweighted obstruction
 
 For n≥2, compare any transitive unit skew chart with an additive weighted chart of the same order. If every positive arc margin is to approximate 1 with uniform error δ, the n−1 adjacent intervals are at least 1−δ, while the diameter is at most 1+δ. Hence δ≥(n−2)/n, and evenly spaced scores with step 2/n attain it. On four vertices a stronger rank diagnostic does not even require transitivity: every ±1 skew chart has nonzero four-point Pfaffian, a sum of three odd units with signs, whereas every determinant chart from two rows has zero four-point Pfaffian. Thus sign normalization destroys the two-row frieze relation from order four onward. Treating the sign mesh itself as an SL₂ frieze or reading a direction from a Gram without a mark would lose information.
