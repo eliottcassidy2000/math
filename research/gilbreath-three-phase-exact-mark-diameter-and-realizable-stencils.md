@@ -62,3 +62,69 @@ console.log(census(8));
 ```
 
 Archive transfers: [the marked four-vertex line graph](https://github.com/eliottcassidy2000/math/commit/4a4913a5531c24b8aa9029a97034142a98e39cfb) keeps comparison directions when compressing to XOR, [guarded Fibonacci tape updates](https://github.com/eliottcassidy2000/math/commit/fff9930459e1c9ab223e63611e0635954f6c2209) suggest backward integration for realizing a prescribed transcript, and the [signed matrix phase algebra](https://github.com/eliottcassidy2000/math/commit/eed957ff3c94dde33acc5c89646b84591598d1fc) distinguishes a working residue clock from the integral cost of making it scalar.
+
+## Depth nine by compressing the last physical row
+
+At depth **nine** the exact minimum diameter is **43**, with sorted marks (0,4,43) and (0,39,43); imposing a unit gap raises it to **45**. The compression is exact: the last free sign choice is already componentwise, so within each physical phase compute its signed sums independently. After that choice there are just two transpose differences. They commute with summing over cyclic phases, and the resulting grouped triple for sums (a,b,c) is (a+b−2c,b+c−2a,c+a−2b). Do not project *before* the last independent sign choice. The replay returns 5,040 distinct depth-nine grouped rows (with one physical normalization) and 4,223 distinct forbidden ratios across depths 2…9.
+
+[The AP Euclid clock](https://github.com/eliottcassidy2000/math/blob/2f03cefacb35d3c1c29ee45b0b9c745b44eabdf6/research/gilbreath-three-phase-arithmetic-progression-euclid-clock.md) gives first zero at depths 16 and 17 for (0,4,21) and (0,4,43), respectively. But the first possible zero on arbitrary tapes comes at depths 9 and 10, respectively. Here are explicit witnesses with no earlier zero at sufficiently large D. In the first row use rotation 2 of the marks, i.e. start at index 2 of (0,4,21); in the second start at index 0 of (0,4,43).
+
+```
+R=9:  1,143,287,427,587,709,751,949,951,1141
+R=10: 1,1999,3999,6003,8217,10931,12857,15331,17083,17875,17877
+```
+
+For example Q=105 and D=1,050,000,001 suffice. This goes beyond a worst-case size estimate: it gives a test that separates the Euclidean AP toy model from the general signed folds.
+
+```js
+function depthNineRatioBank() {
+  const diff=w=>[-w[0], ...w.slice(1).map((v,i)=>w[i]-v), w.at(-1)];
+  const gcd=(a,b)=>b?gcd(b,a%b):a;
+  let state=[[-1,1]];
+  const forbidden=new Set();
+  const record=(c)=>{
+    for(let j=0;j<3;j++) {
+      const b=c[j],d=c[(j+1)%3];
+      if(b*d<0) {
+        const s=gcd(Math.abs(b),Math.abs(d));
+        forbidden.add(Math.abs(b)/s+'/'+Math.abs(d)/s);
+      }
+    }
+  };
+  for(let n=2;n<=8;n++) {
+    for(const w of state) {
+      const c=[0,0,0]; diff(w).forEach((v,j)=>c[j%3]+=v);
+      record(c);
+    }
+    if(n===8) break;
+    const next=new Map();
+    for(const w of state) for(let k=0;k<2**(n-1);k++) {
+      let v=diff(w.map((x,j)=>j && ((k>>(j-1))&1) ? -x : x));
+      if(v[0]<0) v=v.map(x=>-x);
+      next.set(v.join(','),v);
+    }
+    state=[...next.values()];
+  }
+  const seen=new Set();
+  for(const w of state) {
+    const C=[[w[0]],[0],[0]];
+    for(let j=1;j<8;j++) C[j%3]=C[j%3].flatMap(x=>[x+w[j],x-w[j]]);
+    for(const a of C[0]) for(const b of C[1]) for(const c of C[2]) {
+      const x=a+b-2*c, y=b+c-2*a, z=c+a-2*b;
+      const key=x+','+y;
+      if(!seen.has(key)) { seen.add(key); record([x,y,z]); }
+    }
+  }
+  let M=1, a=[];
+  while(!a.length) {
+    M++;
+    for(let A=1;A<M;A++) {
+      const q=gcd(A,M);
+      if(!forbidden.has(M/q+'/'+A/q)) a.push(A);
+    }
+  }
+  let unit=2; while(forbidden.has(unit+'/1')) unit++;
+  return {M,a,unit,grouped:seen.size,forbidden:forbidden.size};
+}
+console.log(depthNineRatioBank());
+```
