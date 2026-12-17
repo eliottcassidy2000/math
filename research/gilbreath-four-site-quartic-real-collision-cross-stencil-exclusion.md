@@ -76,3 +76,43 @@ e s³+f s′³ = 54+18ef y²−4x ef y³;
 e³s+f³s′   =  6+18x²+4x ef y.
 ```
 Their sum must be 108, so x ef y(1−y²)=0. Since ef=1−x²>0, the cubic equation forces |y|>1. Consequently x=0, e=f=1, and the linear moment is zero. Thus a nonzero-linear counterexample must change **both** the middle gap and the terminal offset; anchoring either one makes four moments sufficient over Q.
+
+## Finite rational-height calibration for integral offsets
+
+At integer terminal offsets at most 1,000, no quartic collision occurs. The all-height result reduces this scan to opposite-raw-sign alternating shapes with nonzero linear moment. For an integer collision both endpoints and raw linear moments are multiples of three as above. Bucket by |m₁|/3, collect the positive raw sign using the second and third moments as an exact key, and look up their negatives on the opposite side. The fixed-sign three-moment theorem ensures no ambiguity within a key. The scan examines 12,308,568 positive and 6,126,562 negative shapes before the join. Exactly 54 opposite cubic pairs survive; their fourth differences are all nonzero, with least absolute difference 86,400 units. This is an integer-offset search, not a bound on rationals with unbounded denominator.
+
+```js
+function scanFence(C){
+ const B=3*C**3+1,F=2*C**3,A=2*C**2;let triples=0,positive=0,negative=0,min=Infinity,near=null;const hits=[];
+ const key=(u,v)=>(u+A)*B+v+F;
+ for(let K=1;K<=Math.floor(C/3)-1;K++){
+  const map=new Map();
+  for(let e=1;3*(e+K)<=C;e++){
+   const c=3*(e+K),c2=c*c,c3=c2*c;
+   for(let a=1;a+e<c;a++){
+    const b=a+e,f=c-b;if((e-a)*(f-e)<0)continue;++positive;
+    const k=c2-3*e*(a+b),l=c3-3*e*(a*a+a*b+b*b);
+    map.set(key(k,l),a*C*C+b*C+(c-1));
+   }
+  }
+  for(let e=K+1;3*(e-K)<=C;e++){
+   const c=3*(e-K),c2=c*c,c3=c2*c;
+   for(let a=1;a+e<c;a++){
+    const b=a+e,f=c-b;if((e-a)*(f-e)<0)continue;++negative;
+    const k=3*e*(a+b)-c2,l=3*e*(a*a+a*b+b*b)-c3;
+    if(k> C*C||k< -2*C*C||l>C**3||l< -2*C**3)continue;
+    const q=map.get(key(k,l));if(q===undefined)continue;
+    const u=Math.floor(q/(C*C)),v=Math.floor(q/C)%C,w=q%C+1;
+    const h=c**4+w**4+3*(a**4+u**4-b**4-v**4);triples++;
+    if(!h)hits.push([[a,b,c],[u,v,w]]);
+    else if(Math.abs(h)<min){min=Math.abs(h);near={K,first:[a,b,c],second:[u,v,w],h};}
+   }
+  }
+ }
+ return {C,positive,negative,triples,hits,min,near};
+}
+const Z=scanFence(1000);
+if(Z.triples!==54||Z.hits.length||Z.min!==86400)throw Error("census");
+console.log(Z);
+```
+The packed nonnegative key is below 2^53 at C=1000 by the stated moment box (use sparse pair keys for larger C).
