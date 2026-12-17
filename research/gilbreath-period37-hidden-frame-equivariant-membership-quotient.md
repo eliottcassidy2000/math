@@ -69,3 +69,15 @@ assert all((m&0x15555).bit_count()%2==0
            for m in orbit(9282))
 ```
 This is an equivariant separation law for an auxiliary finite observation. No invariant scalar, arithmetic Frobenius lift, or prime-gap recovery follows from it.
+
+## Nonlinear invariant comparison
+
+The four-bit transport price is specific to a **linear** map of membership. One invariant Boolean function of the entire support suffices for clean recovery. Use vertex-order bit masks (not doubling order in this subsection), and replace a support by the least integer mask in its Frobenius orbit. The 36 clean collision edges form a matching on 72 different supports. On the orbit representatives they give just two edges, 523–774 and 85–531. The invariant Boolean function that selects representatives 523 or 531 separates both. Zero added bits cannot separate any collisions.
+
+The same idea also resolves noisy reads if the nonlinear output can be repeated in independently faultable wires. Use all 486 ambiguous color bags, recording the smallest sign distance on each pair of support orbits. All pairs (including those at sign distance 1 or 2) yield a forest on 30 vertices, with 17 edges: ten isolated edges, two three-vertex trees, and a four-vertex tree. One bipartition class is
+
+`184,216,270,278,418,523,531,610,786,808,928,1043,1052,1059,1185`.
+
+The Boolean function selecting these representatives disagrees on every pair that could share colors. To correct e wrong bits and h flagged erasures across all sign and sidecar bits, repeat this output on 2e+h+1 wires. That is sharp for arbitrary binary sidecars, since a distance-zero pair cannot differ on more than the number of extra wires. This is a nonlinear observable of a full support; computing it from raw individual membership queries is a different cost model.
+
+Replay from R and its source dictionary D in the hidden-frame census: compute the four frame distances before dropping the two underlying supports in each row. For each row with two candidates, put an edge between the orbit minima of its two support masks. Check that the minima are distinct, that the edge crosses the displayed bipartition, and that the deduplicated edge count is 17. For distance zero alone, check the two listed edges; their orbit sizes are 18, and the four endpoint orbits are disjoint.
