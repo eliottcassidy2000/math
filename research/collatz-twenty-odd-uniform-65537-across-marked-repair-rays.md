@@ -16,3 +16,10 @@ const M=589824n,[,UF]=unit([M]),G=pow(UF[0],24576n,M);
 if(String(G)!=="1,147456"||D*G[1]%65536n!==32768n||G[1]%9n!==0n||
    N%4n!==2n||D%4n!==2n)throw Error("uniform toggle");
 ```
+
+
+## One calibrated bit at the separating prime
+
+At a prime where F has order eight and F⁴=−1, define R=2X²−N. On the displayed split prime, F=(a,b) has a²=1/2 and Kb²=−1/2, since F² has order four and real coordinate zero. Direct substitution into X'=aX+KbY gives R'=4aKbXY. Therefore
+`R² + (R')² = N²`,
+and F² sends R to −R. It follows that the single bit **“is (2X²−N)² equal to its value at the marked starting point?”** sees index parity. The two constant values are distinct: if they agreed, R at one step would be ±R at the other. Together with the sign reversal at two steps that would give a cross-phase equality of X², already excluded. The seed determines X², so only an equality test on a quadratic polynomial in the seed residue is needed, calibrated once per marked ray. This is not a claim that one uncalibrated character bit works across unrelated norms.
