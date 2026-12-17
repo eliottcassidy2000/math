@@ -28,3 +28,7 @@ console.log({n:q.n,total:q.total,maxSeen:q.maxSeen,settled:q.settled,stats:q.sta
   longest:q.delayed.filter(x=>x[5]===32)});
 ```
 This applies the same marked first-crossing discipline as the earlier first-crossing wedge in the Collatz work: solve for the first admissible checkpoint before using later agreement. Here the integer absolute fold, not a Rule 90 parity label, controls its inverse.
+
+## Extension through the last prime below 3000
+
+The same cutoff-free computation gives 24,744 first-survivor edits (largest shock 548), with 13,034 exact merges. The failure counts at delays 2,4,8,10,16,32 are respectively 14,16,10,1,2,1. Thus **even when the unedited prefix is genuinely prime, the dyadic pattern through 997 already fails farther out**: add 388 to the gap 2467→2473. The next ten appends preserve one and the first failure is three at underlying prime 2579 (shifted label 2967). Independently replaying just this edit needs no inverse search. To reproduce the exhaustive extension run census(3000) in the same code.
