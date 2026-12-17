@@ -50,3 +50,12 @@ for(let [x,y] of reps){
  if(JSON.stringify([odd,ternary])!==JSON.stringify(ex))throw Error("phase");
 }
 ```
+
+## Converting the alternative Pell representatives
+
+The [independent extra-mark computation](https://github.com/eliottcassidy2000/math/blob/7faa85abfa39085b0d4e4ddd5df463faf7bf04aa/research/collatz-step-five-29-square-rival-four-rays-and-extra-mark-veto.md) lists four equivalent phase descriptions. In counting seeds, these are two distinct rays, not four: directly,
+```
+(783352−51459√226) ε = 4399732+292551√226,
+(4399732−292551√226) ε = 783352+51459√226.
+```
+Thus exponent 18449233 on the positive 4399732 representative is exactly exponent 18449234 on the negative 783352 representative. Exponent 17382575 on the negative 4399732 representative is exactly exponent 17382574 on the positive 783352 representative. Shifting representatives preserves the extra-mark veto from that computation but must not double the logarithmic count here.
