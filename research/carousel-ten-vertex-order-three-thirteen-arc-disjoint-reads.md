@@ -1,0 +1,14 @@
+# Thirteen arc-disjoint reads of the same carousel order-three return
+
+The [single face 012](https://github.com/eliottcassidy2000/math/blob/c218a5cefff83f0e483738b5d7c20084226123df/research/carousel-order-three-single-face-ternary-precision.md) measures the primitive element of the [ten-vertex full cyclic filling](https://github.com/eliottcassidy2000/abstract-structures/blob/76c311e2a3ea062ea21c2fd4866641fde66dd818/research/carousel-cyclic-face-loop-group-and-sharp-three-torsion.md). Can it be replicated on other physical triangles without sharing any arc? The exact maximum is **13**, including 012. These are comparisons on transitive triangles, not imposed directed triangle relations.
+
+Label the old vertices 0,…,8 and the apex 9; its out-neighbors are 0,3,6. As the based loop group is C₃, the primitive class can be read by a flat marking into Z/3 written additively. Give each directed old arc weight −1 and its reverse +1. On a traversal from 9 to i give weight 1 for i∈{0,3,6} and 0 otherwise; reverse traversal negates the weight. Each directed old triangle has weight −3. A cyclic triangle through 9 must be 9→i→j→9 with i in the apex's out-set and j outside it, and its weight is 1−1−0=0. Thus the marking is flat on the chosen complex. Since 012 reads −1, it identifies the loop group with Z/3. To compare based group values at different triangles, transport them to one basepoint; abelianity of the loop group makes the resulting class independent of the basing path.
+
+Here are thirteen oriented walks (close each to its first vertex):
+```
+012 245 369 135 238 578 167
+468 056 347 297 089 149
+```
+All have weight −1 mod 3 and no repeated unoriented edge between walks. This is independently checkable from the formula above. The leftover edges are 03,04,07,18,26,59. Conversely a disjoint union of triangles has even degree at each vertex, while K10 has degree 9 everywhere. At least five unused edges are necessary; 14 triangles would leave just three. Hence 13 is optimal.
+
+The first three physical comparisons suffice to correct one wrong report by majority; the full bank corrects six arbitrary erroneous face reports in the repetition model. If the failure is instead one corrupted *arc*, it can affect at most one of these comparisons, independent of the choice of ternary or permutation implementation. This assumes the basing or the identity-versus-nonidentity test is trusted; it does not protect a shared auxiliary measuring device from simultaneous errors. The result is separate from [saving physical triangle reads for the circular word](https://github.com/eliottcassidy2000/abstract-structures/blob/fc7486bd578dfe3fc1f10735a4272b41c9f60962/research/carousel-fixed-triangle-banks-induced-pentagon-packing.md), where the targets differ across triangles and a repetition code is not available.
