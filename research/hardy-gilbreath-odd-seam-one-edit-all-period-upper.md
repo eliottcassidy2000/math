@@ -6,7 +6,7 @@ For m=2k+1, k>=3, write P=10, Q=100, A=P^(k-1)Q, D=Q P^(k-2) Q. Then
 
     00 A D^(k-2) Q A
 
-resets after any one substitution or deletion. Its length is (m²+7)/2.
+resets after any one substitution or deletion. Its length is (m²+5)/2: 2+(2k+1)+(k-2)(2k+2)+3+(2k+1), as [Heraclitus independently counted](https://github.com/eliottcassidy2000/math/blob/0608f0108926a8a78341852f70b0e7f49cb600a7/research/heraclitus-gilbreath-odd-seam-one-edit-reset-uniform-proof.md).
 
 ## Clock and one-edit bounds
 
