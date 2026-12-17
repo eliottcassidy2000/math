@@ -74,3 +74,32 @@ for(const [d,n,h] of E){
  if(!search(n,d,h)||search(n,d,h-1)||search(n-1,d,p-1))throw Error("frontier "+d);
 }
 ```
+
+## A raw-seed polynomial character needs degree at least 42
+
+This is a different degree from the minimum degree of an ordinary interpolating polynomial. The polynomial is now fed the raw seed residue in F_8191, and its *ternary quadratic character* is the only report. It must assign one whole digit fiber zero. The two fibers of size 78 therefore cannot be its zero set if the degree is below 78. The remaining 39-point fiber forces the factor P(x), the monic product of its 39 distinct linear roots. Up to a nonzero scalar, every candidate through degree 41 is consequently P times a monic polynomial of degree at most two. Directly checking those 1+8191+8191² possibilities yields none. The degree-78 composition in the main result gives an upper bound. The sharp raw-seed degree is not determined.
+
+To replay, obtain F = [list4, list9, list19] from the [unsigned trace audit](https://github.com/eliottcassidy2000/math/blob/6e64746689d496cedfc799f8431ed6eb0c0cf6b7/research/hardy-collatz-8191-reads-next-five-adic-pell-digit.md), retaining its ordering. Then run:
+
+```js
+const p=8191,sq=new Int8Array(p);
+for(let x=1;x<p;x++)sq[x*x%p]=1;
+for(let x=1;x<p;x++)if(!sq[x])sq[x]=-1;
+const chi=x=>sq[(x%p+p)%p];
+const A=F.slice(0,2).map(S=>S.map(x=>[x,chi(F[2].reduce((s,y)=>s*(x-y)%p,1))]));
+const Z=[];
+for(let k=0;k<78;k++) Z.push([A[0][k][0],A[0][k][1]],[A[1][k][0],-A[1][k][1]]);
+function works(f){const T=Z.map(([x,w])=>w*chi(f(x)));return T[0]!==0&&T.every(v=>v===T[0]);}
+if(works(x=>1))throw Error("degree 39");
+for(let b=0;b<p;b++)if(works(x=>x+b))throw Error("degree 40");
+const r=new Int32Array(Z.length);
+for(let a=0;a<p;a++){
+ for(let i=0;i<Z.length;i++){const x=Z[i][0];r[i]=(x*(x+a))%p;}
+ for(let b=0;b<p;b++){
+  const y=r[0]+b, t=Z[0][1]*sq[y>=p?y-p:y];if(!t)continue;
+  let i=1;
+  for(;i<Z.length;i++){const y=r[i]+b;if(Z[i][1]*sq[y>=p?y-p:y]!==t)break;}
+  if(i===Z.length)throw Error("degree 41");
+ }
+}
+```
