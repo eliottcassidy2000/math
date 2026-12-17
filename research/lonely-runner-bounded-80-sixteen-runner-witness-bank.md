@@ -1,6 +1,6 @@
 # Exact bounded Lonely Runner certificates at sixteen, seventeen, and eighteen runners
 
-For **sixteen total runners**, every set of at most fifteen distinct positive integer speeds in [1,80] has a lonely time at radius 1/16. The same exact procedure gives the **seventeen- and eighteen-runner** thresholds for respectively sixteen and seventeen positive speeds in [1,72]. Negative relative speeds can be replaced by their absolute values, and common speed factors can be canceled. This is unconditional in these bounded boxes: the certificates do not assume the lower runner cases.
+For **sixteen total runners**, every set of at most fifteen distinct positive integer speeds in [1,88] has a lonely time at radius 1/16. The same exact procedure gives the **seventeen- and eighteen-runner** thresholds for respectively sixteen and seventeen positive speeds in [1,72]. Negative relative speeds can be replaced by their absolute values, and common speed factors can be canceled. This is unconditional in these bounded boxes: the certificates do not assume the lower runner cases.
 
 This is a complementary direction to the [conditional sixteen-runner global product reduction](https://github.com/eliottcassidy2000/math/blob/2a9924cedca1f7e1a2665d4363835eb446efb2ff/research/lonely-runner-sixteen-largest-speed-ellipsoid-flag-bound.md) and [the above-capacity endpoint test](https://github.com/eliottcassidy2000/math/blob/666b0eda576d9637ae488bfb8972f3946222ffb3/research/lonely-runner-synchronized-endpoints-beat-shift-capacity.md). For context, [Peng’s near-2n preprint](https://arxiv.org/abs/2612.20846) is an asymptotic bounded-speed family; the small runner counts and the exact larger caps above are from the replay here.
 
@@ -23,6 +23,7 @@ The definitive runs returned no hitting set:
 
 | moving k | cap M | reduced masks | search nodes |
 |---:|---:|---:|---:|
+| 15 | 88 | 1140 | 3,557,846 |
 | 15 | 80 | 943 | 1,292,482 |
 | 16 | 72 | 749 | 385,370 |
 | 17 | 72 | 744 | 472,910 |
@@ -31,7 +32,7 @@ The smallest hitting set in each box is exactly k+1: absence up to k is above, a
 
 ## Replay
 
-Save as C++ and run, e.g., g++ -O3 -std=c++17 verify.cpp -o verify; ./verify 80 15; ./verify 72 16; ./verify 72 17. This code uses the GCC/Clang 128-bit unsigned integer extension and expects M≤128. Exact integers and bitmasks only.
+Save as C++ and run, e.g., g++ -O3 -std=c++17 verify.cpp -o verify; ./verify 88 15; ./verify 72 16; ./verify 72 17. This code uses the GCC/Clang 128-bit unsigned integer extension and expects M≤128. Exact integers and bitmasks only.
 
 ```cpp
 #include <bits/stdc++.h>
