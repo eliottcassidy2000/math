@@ -61,3 +61,23 @@ for(const [i,t] of S.entries()){
 }
 
 ```
+
+## Larger bound with one free terminal gap
+
+For the five original shared cores (one end point omitted in each original window), the same bit-packed sieve reaches **10^17**. The wheel through 31 is used for the two shorter cores, and the wheel through 41 for the three longer ones. The 9,555,374,567 starts counted after these wheels are counts across marked core classes, not distinct starts. Seven candidates survive tests through prime 3000; each exhibits a composite at an offset that remains in the core. In the first class the new candidate fails at its second required site: 27,215,125,354,783,277 + 2 = 3,617 × 7,524,225,975,887.
+
+This larger bound does not claim that both terminal gaps can still be left free up to 10^17. That stronger prefix truncation has been checked through 10^16 as above.
+
+```js
+const J=[{"wheel":31,"phases":5280,"tested":2632622216,"k0passed":48624423,"left":["27215125354783277"]},{"wheel":31,"phases":13000,"tested":6481834990,"k0passed":105481885,"left":["10978028437088807","82523573008349567","28367362000050167","53608424047161077","17797793033203277","34696041785718407"]},{"wheel":41,"phases":112320,"tested":36916933,"k0passed":777358,"left":[]},{"wheel":41,"phases":228480,"tested":75096135,"k0passed":1508706,"left":[]},{"wheel":41,"phases":1000692,"tested":328904293,"k0passed":7997757,"left":[]}];
+const B=[[0,"27215125354783277",2,"3617","7524225975887"],[1,"10978028437088807",0,"24967","439701543521"],[1,"82523573008349567",2,"7369","11198747863801"],[1,"28367362000050167",14,"23063","1229994449987"],[1,"53608424047161077",14,"151423","354030920317"],[1,"17797793033203277",0,"6907","2576776173911"],[1,"34696041785718407",6,"71471","485456224003"]];
+for(const [i,t] of T.entries()){
+ const r=run(t,10n**17n,3000,J[i].wheel);
+ if(JSON.stringify(r)!==JSON.stringify(J[i]))throw Error("deep census");
+ for(const s of r.left){
+  const b=B.find(([j,z])=>j===i&&z===s);
+  if(!b||!t.includes(b[2])||BigInt(s)+BigInt(b[2])!==BigInt(b[3])*BigInt(b[4]))throw Error("deep factor");
+ }
+ // The smaller core S was checked separately through 3000 above.
+}
+```
