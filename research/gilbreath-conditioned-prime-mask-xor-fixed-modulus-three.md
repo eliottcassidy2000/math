@@ -1,0 +1,22 @@
+# Prime-mask XOR needs only modulus three, with a three-shore price
+
+[Euler's Jacobi reader](https://github.com/eliottcassidy2000/abstract-structures/blob/bbd278d49eb296d5a458b390485d47af9e386aae/abstract-concepts/gilbreath-conditioned-prime-mask-jacobi-xor.md) gives a single XOR report at a large CRT modulus. There is an alternative with **fixed modulus three**: at most three unit-valued ratio reads compute any XOR. This uses only near-dyadic lengths and the [complement lcm conditioning](https://github.com/eliottcassidy2000/math/blob/3b2121a5bbecbd665707f8bbe360f22fdae0f1d9/research/gilbreath-conditioned-apex-ratios-one-bit-prime-mask.md). For this restricted modulus, the optimal one-error bank splits exactly into three residue shores.
+
+Let P=2^k≥4, M=P/4, and p_j=P+1−2j for 0≤j<M. At length n=2P−4a−1 (0≤a<M), the conditioned ratio is the product of 4(a−j)+2 over unguarded prime sites j≤a. Modulo three the three kinds of factors are
+```
+a−j mod 3:    0    1    2
+factor mod 3:  2    0    1 .
+```
+For a chosen group S, split it by j mod 3 into S_0,S_1,S_2. For each nonempty S_t take a_t to be the largest candidate index in residue class t, and impose the lcm guard on all candidates outside S_t. Every member of S_t then lies in the prefix and gives factor 2. A prime inside S_t cannot divide that complement lcm because all candidates lie between (P+1)/2 and P+1. Thus the ratio is always a unit modulo three and equals (-1) to the power of that shore’s number of primes in the group. Multiplying the at most three residues gives the XOR of S. All coefficients and guards are chosen without deciding any primality bit.
+
+## Optimal restricted one-error cost
+
+Allow any n in the same dyadic interval, divisibility guards chosen in advance, and only those mod-three reads which must be units for **all abstract masks**. The contributing factor at site j is max(1,s+1−4j) with s=2P−n. Among the active factors (>1), a fixed n has just one residue class of j giving 2 modulo three, while a different class would give zero and must be guarded for unit-only reads. Thus every valid read is a linear parity on just one of the three fixed shores j mod 3. Conversely the construction above realizes any chosen parity on each shore. In particular a single XOR of the whole mask can require three reads: on the all-zero transcript, a parity involving one site on each shore requires a read involving each of those sites (otherwise a corresponding singleton mask agrees with the transcript).
+
+Write M_t for the number of sites on shore t, and let N(K) be the least integer n with 2^(n−K)≥n+1, with N(0)=0. The **sharp fixed budget with one adversarial erroneous report** in this unit-only mod-three model is
+```
+N(M_0)+N(M_1)+N(M_2).
+```
+Indeed each shore’s report block must itself have minimum Hamming distance three: otherwise two masks differing only on that shore cannot be distinguished with one error. The radius-one packing bound gives N(M_t). Conversely use a shortened Hamming generator on each shore and implement its row supports by the displayed guards. Their direct product has distance three and recovers every mask after one error anywhere. For example at M=4 the shores have sizes 2,1,1. The fixed small modulus costs 5+3+3=11 unit reports, while the large Jacobi modulus can mix all four coordinates and costs 7. The comparison is about report cost at fixed modulus, not total effort to evaluate the ratios.
+
+This is a literal trade between the ability to combine binary marks and the coefficient ring: the [K4,4 rectangle seam](https://github.com/eliottcassidy2000/math/blob/c0fb9b6ab1a9b2ee5537f3df58a34900c179d8f8/research/k44-rectangle-perimeter-lattice-seam-and-fault-distance.md) has a different geometry but likewise charges marks according to which channels can meet; the [Fermat bit and triangular prime mask](https://github.com/eliottcassidy2000/math/blob/b90648492bdadb3802987f1ec709a1aaf0d872a9/research/gilbreath-apex-density-ratios-read-fermat-and-prime-mask.md) supply the address family; [Petersen optimal read banks](https://github.com/eliottcassidy2000/math/blob/c38a258a31dcd0e19b212d7064186b6e5f932eea/research/petersen-optimal-closed-bank-rigidity-and-stable-multiplicities.md) provide another instance where admissible local report supports change the fault budget. This dictionary does not assert a prime occurrence or prove a Fermat or Gilbreath conjecture.
