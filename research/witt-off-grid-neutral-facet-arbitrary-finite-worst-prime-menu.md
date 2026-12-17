@@ -2,6 +2,8 @@
 
 The [oblique cutoff expansion](https://github.com/eliottcassidy2000/absolute-shtuka/blob/15e083335b58d53041c89c46b1636c60e07b5422/sources/effective-ridout-witt-oblique-facet-primitive-score.md) gives separate carry and strict endpoint terms. In the grid-aligned phase diagram the worst prime changes when the geometry changes. Here the geometry, normal, depth, and continuous proportion are **all fixed**, yet by changing only e's residue one can prescribe the unique worst prime from any given finite menu. This is a local asymptotic statement in the off-grid rational model, not a claim about the original integer-cutoff gate or absolute shtuka descent.
 
+A concurrent [fixed-depth selector](https://github.com/eliottcassidy2000/absolute-shtuka/blob/00ff3f60a218822a88a45c8a08fde8499ba4d6f5/sources/ramanujan-witt-off-grid-selects-any-prescribed-prime.md) works already at depth two by ranking positive and negative scores. The CRT version here instead enforces a stronger sign separation: the selected prime is the **only** one with a positive first-order score. It uses a depth chosen for the menu.
+
 ## Construction
 
 Let Q be any nonempty finite set of primes and choose one auxiliary prime h≥5 outside Q. Take M=h·∏_(q∈Q)q and m=M slots. Fix an exponent r divisible by every q−1 (q∈Q∪{h}), with weights 1,p,…,p^r. Keep the same single strict facet s₁<1/M for every degree. Its primitive normal is the first coordinate and its flux multiplier is 1−m/M=0. The true count fraction expands as
