@@ -1,6 +1,6 @@
 # Linked Pell square fibers at prime powers: reduced clocks and one common free kernel
 
-Combine the [prime-power square fiber calculation](https://github.com/eliottcassidy2000/math/blob/88c4913da79d0c3353c3d7059272901347870b44/research/hardy-collatz-pell-square-shadow-all-prime-power-fibers.md) with the [field-level linked component law](https://github.com/eliottcassidy2000/math/blob/fa255ff9fc56c326288136c1a04c44bbdc340709/research/ramanujan-collatz-linked-reflection-fibers-exact-component-law.md). For already specified observations of an exponent e, every local prime-power fiber is **one or two complete residue classes modulo one reduced clock**. Glue those reduced clocks first; all unobserved high digits then form a single shared kernel, not independent per-report multiplicities.
+Combine the [prime-power square fiber calculation](https://github.com/eliottcassidy2000/math/blob/88c4913da79d0c33/research/hardy-collatz-pell-square-shadow-all-prime-power-fibers.md) with the [field-level linked component law](https://github.com/eliottcassidy2000/math/blob/fa255ff9fc56c326288136c1a04c44bbdc340709/research/ramanujan-collatz-linked-reflection-fibers-exact-component-law.md). For already specified observations of an exponent e, every local prime-power fiber is **one or two complete residue classes modulo one reduced clock**. Glue those reduced clocks first; all unobserved high digits then form a single shared kernel, not independent per-report multiplicities.
 
 ## Reduced local clocks
 
