@@ -42,3 +42,12 @@ For a union over integer lengths T≤N≤2T, with 2T≤√X/10, choose one commo
 ≪_C T² sqrt(log(2z_0)) · 4^(−π(z_0)).
 ```
 There is no further independence hypothesis. The result bounds the frequency of the near-minimum gate; it does not prove it cannot occur or address the Gilbreath wall.
+
+## Sharpening with the deterministic grid
+
+[Weil's fixed anchor grid](https://github.com/eliottcassidy2000/math/blob/06d5474c677caf9dd6e363239262d0d3ff0d2167/research/gilbreath-near-minimum-deterministic-anchor-grid.md) gives a further reduction. In the middle half, split the indices into one more disjoint interval than the uniform bound on bad transitions. For at least one preselected interval the full run is regular. Its first prime is at a fixed rank offset depending on N and the grid choice, so it is injective as a function of the starting prime. At each of the O_C(1) fixed indices, the affine formulas leave only O_C(1) anchor profiles. The weighted prime-to-prime bound above therefore holds with the leading N removed entirely, still with exactly the same short discriminant menu and inert-prime weights. Across the dyadic band the selected grid can depend on the length; injectivity is applied **before** summing over lengths. The same divisor average now yields the sharper union fraction
+```
+≪_C T sqrt(log(2z_0)) · 4^(−π(z_0)),
+     z_0=floor(min(c_C T,(log X)/4)),   T≤N≤2T≤√X/10.
+```
+This combines the fixed-grid normalization and the weighted divisor average. In particular the fixed-length factor is subpower, but summing that coarse bound alone would give T^(1+o(1)); the short affine register is what retains a half-log precision after the union.
