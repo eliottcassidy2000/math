@@ -19,6 +19,8 @@ On odd j let u=(4c²+5)/P, n=2^14u−1, and let w=(3^14u−1)/8 be the odd termi
 ```
 The second equation includes the required w≡1 mod 4. Its right-hand square target −62784805/3^15 is a 2-adic unit congruent to 1 mod 8. It has four roots modulo 2^(h+3), so the exact fraction within odd j is 4/2^(h+2)=2^(−h). Starting from −1 mod 2^h fixes h consecutive odd shortcut bits. Before that run, (3w+1)/4=(3^15u+5)/32 stays above the original seed for every positive u. Every further odd step increases the actual positive height. No second choice of the seed or rival was made.
 
+In fact **every** finite parity word after the two-step bridge can be prescribed. The bridged height is (3^15(4c²+5)+5P)/(32P). Given any target residue for that height modulo 2^t, solving for c² gives one residue modulo 2^(t+3), and that residue is always 1 mod 8. Hence the height ranges over all 2-adic residues as c ranges over the odd classes, with equal multiplicity; the finite shortcut parity coding is a bijection on residues. In particular, prescribe h odds followed by sufficiently many evens to force a strict drop for all sufficiently large lifts in that cylinder. This makes the unboundedness a statement even about the **finite** first-drop times, not merely longer certified prefixes.
+
 ## Modular replay of the first seven corridor lengths
 
 ```js
