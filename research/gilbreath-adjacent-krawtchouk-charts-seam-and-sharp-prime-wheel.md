@@ -10,7 +10,7 @@ The two centered jets recover the two normalized tracks E=(x_(2j)−x_0)_j and O
 
 Use E and O also for their offset residue sets modulo p. If either track covers the whole field, no separation works. Otherwise let A=F_p∖E, B=F_p∖O. A separation h is allowed at p precisely when h is in A−B: a residue outside both translated tracks must have the form a=h+b. This is a difference of the **omitted residue sets**, not a test of either track separately.
 
-Only primes p≤2q matter. For each such p the count is at least max(1,2(p−q)−1), since the [Cauchy–Davenport inequality](https://doi.org/10.1112/jlms/s1-10.1.30) gives min(p,|A|+|B|−1) and |A|,|B|≥max(1,p−q). The CRT gives the exact density as the product of the local counts divided by p, and in particular the sharp lower bound
+Only primes p≤2q matter. For each such p the count is at least max(1,2(p−q)−1), since the [Cauchy–Davenport inequality](https://doi.org/10.1112/jlms/s1-10.37.30) gives min(p,|A|+|B|−1) and |A|,|B|≥max(1,p−q). The CRT gives the exact density as the product of the local counts divided by p, and in particular the sharp lower bound
 ```
 product_{p<=2q} max(1, 2(p-q)-1) / p .
 ```
