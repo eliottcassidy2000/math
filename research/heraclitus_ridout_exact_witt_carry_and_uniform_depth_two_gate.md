@@ -32,6 +32,21 @@ A slot of scaled weight t has floor(t/p)+1 exponents. Write t=qp+r. For r=0 the 
 
 For (n,e,ν,d)=(2,4,1,5), the counts are 20p+15 and 4p+1, so the gate passes uniformly although the original sufficient analytic bracket is 810/64>1. At arbitrary n, slot interchange gives A=2R+M when e=2ν. The midpoint count M is positive (the lowest-weight coordinate in either slot can realize the midpoint weight), so d=2 passes uniformly there too, while the analytic bracket is (1+4/e)^(2n−1)>1. These are new checks on the dimension step and not claims about the final effective Ridout parameters, missing specialization, or geometric absolute-shtuka descent.
 
+## Depth three: a finite all-prime decision, but the limiting prime can be misleading
+
+At n=3, a single slot of cleared weight t=q p²+r has exact count (q+1)(q p/2+floor(r/p)+1), by summing the number of (1,p)-weighted pairs over the exponent of p². For r=0 the second-slot quotient is e−q. For r>0 it is e−q−1. Split r into jp for 1≤j≤p−1, and jp+k for 0≤j≤p−1, 1≤k≤p−1. In the first class the two remainder floors are j and p−j; in the second class they are j and p−1−j. The strict restriction q<ν is unchanged. For fixed e,ν each group sums a degree-two polynomial in p,j, and the nonzero-k class has the extra factor p−1. Thus A and R are rational polynomials of degree at most four in p, for every integer p≥2. Five evaluations by the integer counter determine them exactly. To check any proposed uniform d, form P(p)=A(p)−dR(p). If it is identically zero or has negative leading coefficient, the strict all-prime test fails. Otherwise a Cauchy bound for its roots gives a finite search over primes, including any endpoint at the bound. This provides a terminating uniform check at depth three without supposing monotonicity or scanning unbounded primes.
+
+Here is a substantive failure of replacing the worst prime by the large-p limit. At (e,ν)=(7,1) the exact polynomials are
+```
+A = 266p^4 + 168p^3 + 196p^2 + 126p + 36,
+6R = 70p^4 + 84p^3 + 35p^2 + 21p + 6.
+```
+Their limiting ratio is 114/5. But at p=2 it is 6672/330<21. Conversely at z=p−2≥0,
+```
+3(A−20R) = 98z^4 + 448z^3 + 574z^2 + 224z + 216 > 0.
+```
+So the sharp all-prime gate is d=20, not 22. The large-prime obstruction and the exact low-prime witness are genuinely different at depth three; the clean limiting rule in the depth-two calculation does not transfer.
+
 ## Independent integer replay
 
 ```js
@@ -104,4 +119,4 @@ for(const p of [2,3,5])for(const n of [2,3,4]){
  console.log("large digits",count(2,30,10n**40n,10n**39n).map(x=>String(x).length));
 ```
 
-[Source ledger mirror](https://github.com/eliottcassidy2000/absolute-shtuka/blob/4d630b32809558e6122b3da5d2b30bc91238ad99/sources/effective-ridout-witt-carry-exact-dimension-gate.md).
+[Source ledger mirror](https://github.com/eliottcassidy2000/absolute-shtuka/blob/3122bdeaac69a30b5a88fbeadbe751a075e978d2/sources/effective-ridout-witt-carry-exact-dimension-gate.md).
