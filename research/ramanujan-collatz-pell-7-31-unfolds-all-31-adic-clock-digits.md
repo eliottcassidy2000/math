@@ -48,3 +48,7 @@ for(let b=1n;b<=3n;b++){
  if(BigInt(both.size)!==d||BigInt(sole.size)!==d/2n)throw Error("fiber size");
 }
 ```
+
+## When the raw mod-7 read may be replaced by one square flag
+
+A mod-7 flag that reports whether aY²+b is a square (including zero), with a≠0, splits both reflected pairs iff b/a is 2 or 3. A reflection exchanges square values 1 with 2 and 0 with 1, so the required pattern on Y²=0,1,2 is 101 or 010. Divide by a. If a is a square, membership is in {0,1,2,4}, so testing the seven starts of a length-three run gives offsets 2 and 3. If a is nonsquare, membership is instead in {0,3,5,6}; testing cyclic starts gives the same two offsets, with the patterns exchanged. This suffices across every 31-adic lift, since only the phase mod 4 is used. It does not assert that an arbitrary 7/31 Boolean-flag pair has the information of a full 31-power residue.
