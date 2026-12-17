@@ -29,3 +29,13 @@ The certificate is especially small at n=3: depth three below the first missing 
 - [Gaussian CRT pressure origin](https://github.com/eliottcassidy2000/math/blob/8d01f47a70ac7eb8604bbcbd7fd0cc8137dd1fa3/research/nemenyi-global-integral-origin-gaussian-crt-sharp-height.md) yields a Euclidean coset bound for a *linear* pressure condition. The present nonlinear norm condition has sharp exceptional depths.
 - [Two-column frame height](https://github.com/eliottcassidy2000/math/blob/db594917c98c703acb48d055f28c3e54d8cf491c/research/shtuka-classical-transport-exact-frame-height-tradeoff.md) keeps the original columns while charging height. Here one cannot remove c by allowing separate local gauges at each precision.
 - [Frobenius probe fibers](https://github.com/eliottcassidy2000/math/blob/3a369c6d04722144aa3e65c51f89c98f6c51a76c/research/frobenius-probe-fibers-gram-and-fractal-tensor-budgets.md) distinguish tensor multiplication of actual coefficients from a coarse numerical summary. The Fermat packet multiplies actual coefficients, not only the local success bits. Mac Lane licenses rebracketing those products; it does not explain away the real norm floor.
+
+## The next quaternion rung really removes the depth-three jump
+
+With z=ζ₁₆ in Z[z], take the coefficient vector of c in degrees zero through seven to be
+
+    (−1,−1,−1,0,−1,1,−1,−1).
+
+Then c conj(c)=7 exactly, by reducing the product modulo z⁸+1. More explicitly all seven nonconstant negacyclic correlation coefficients vanish and the constant coefficient is the sum of seven squares. This certifies height √7 at depth three in the Q32 primitive frame, attaining the general first floor there (the same totally positive defect argument still forces H≥√(2^n−1)). The witness uses seven nonzero coefficients, not a change in the archived Q16 rank. Since 2^j+1 is the norm of 1+i·2^(j/2) for j even and of 1+i√2·2^((j−1)/2) for j odd, the factorization 2^(2j)−1=(2^j−1)(2^j+1) propagates this equality to every n=3·2^r.
+
+The jump has not disappeared for all depths. At n=5, equality would require norm 31. Since 31≡−1 mod 16, it splits completely in the real subfield and is unramified inert in the relative quadratic extension at each real-subfield prime above it. Its valuation one forbids the norm. Both cases hold at all finite approximation depths specified by the comparison, and neither gives a rational norm of −1.
