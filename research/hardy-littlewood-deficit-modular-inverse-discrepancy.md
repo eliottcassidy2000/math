@@ -78,3 +78,24 @@ If aL≤X, partial summation in each class costs O(X/(aL)) variation; Cauchy–S
     O_ε(X^(3/4+α/2+ε) + X^(2/3+5α/6+ε)).
 
 For α<2/5 both exponents have a strict saving after choosing ε small. This proof needs no conjectured cancellation of terms across different small a. It still does not touch the whole balanced-divisor core, so does not imply the triangle bound from GRH.
+
+## Marked maximal estimate clears the shores right up to the square-root scale
+
+The previous 2/5 bound can be sharpened by keeping **which** interval maximizes each residue class, rather than estimating all class-interval pairs in both bounds. Under the same Dirichlet GRH, for any fixed η>0 the contribution with min(a,b)≤X^(1/2−η) is O_(η)(X^(1−cη)).
+
+For a specified set of M≤q relevant reduced residue classes, choose, separately for each class c, one prefix attaining J_c. Its dyadic decomposition uses at most one interval I_(c,j) at a given level j. Thus the maximal argument requires only
+
+    Σ_(c relevant) |S_c(I_(c,j))|²
+        ≪ min( 2^j L^(1+ε), M(1+L/(q·2^j))² ).
+
+The first estimate still uses Parseval and GRH, pooling all classes at each interval before summing over intervals. The second counts sites **only in the one chosen interval for each class**. Put R=ML/q². For R≥1 the estimates meet at 2^j on the order of R^(1/3), which is at most order L/q since M≤q≤L. Summing the geometric bounds up to that meeting point and afterwards, and absorbing the M contribution from the smallest intervals and the maximal-decomposition logarithms, gives
+
+    Σ_(c relevant) J_c² ≪_ε L^(1+ε) R^(1/3).
+
+For R<1 the trivial total |J_c|≪L/q is already sufficient and gives the same final bound below. By Cauchy–Schwarz in the GRH range (and the trivial bound in the short range), in all cases
+
+    Σ_(c relevant) J_c ≪_ε L^ε (M L)^(2/3) q^(−1/3).
+
+This is a physical marked-read gain: the second bound must use just one selected interval at every level per residue; counting every dyadic interval would stop at 2/5.
+
+Apply it with q=2a. For aL≤X use M≪a and variation O(X/(aL)), giving O_ε(X a^(−2/3) L^(−1/3+ε)), hence O_ε(X^(2/3+ε) a^(−1/3)) since L≳D/a. For aL≥X use M≪X/L+1 and bounded variation, giving the same last bound directly. Multiply by allowed log weights and sum over a≤X^α and the dyadic blocks to obtain O_ε(X^(2/3+2α/3+ε)). Every α<1/2 therefore gives a power saving. At the square-root scale the exponent reaches one: this is an actual remaining precision threshold of the method, not a fixed-gap proof from GRH.
