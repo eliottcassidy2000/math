@@ -21,6 +21,10 @@ For r<s, give both histories the same suffix consisting of 5−s copies of (M Q 
 
 An even earlier two-history version works from the initial board itself. Repeat B A B four times, versus B A E A B twice: both finish on the initial board after 16 quiet plies, but only the first is an automatic draw. No fivefold draw can occur before ply 16: between identical positions the side-to-move agrees and a two-ply cycle cannot restore each side's moved piece, with capture or promotion irreversible. Thus this two-history terminal alias occurs at the earliest possible fivefold horizon.
 
+## Even the current position's repetition count is not enough
+
+Make two histories with four visits to M: use the one B–A–B delay and then, after first arriving at M, do three excursions M–F–M in one history or three M–Q–M in the other. The current M count and both move counters now also agree. Continue M→F→Z→F, where Z is a5 on the left wing or h5 on the right, with the corresponding reflected Black squares. This is a normal quiet paired continuation; Z has not occurred previously. At its end F occurs for the fifth time in the first history, but just the second time in the other. No previous state has become a fivefold draw in either. Thus the additional history must concern positions other than the current one as well, even if the immediate terminal rule is computed from the current count.
+
 This makes the boundary of the earlier [39-line opening audit](https://github.com/eliottcassidy2000/math/blob/41bef8a6f2425be9411f6af31979193173aec640/research/chess-opening-nim-obstruction-and-fortress-mirror-audit.md) explicit. A scan or even a complete current board can carry neither the terminal predicate nor these short distinguished futures. Likewise a fortress certificate that relies on automatic repetition must name the history that the defender can actually force; a collaboration-only loop is not such a certificate.
 
 ## Archive draws
@@ -86,5 +90,21 @@ for(const opening of first){
  boards++;
 }
 
+
+for(const opening of first){
+ const right=opening.some(i=>(i&7)<3);
+ const [b,m,f,alt,q,z]=right?["g1","h3","f4","f3","g5","h5"]:["b1","a3","c4","c3","b5","a5"];
+ const H=[f,q].map(site=>{
+   const s=stateAfterOpening(opening);
+   paired(s,b,alt); paired(s,alt,b); paired(s,b,m);
+   let ct=0;
+   for(let a=0;a<3;a++){paired(s,m,site);ct=paired(s,site,m);}
+   if(ct!==4||s.draw||s.ply!==20)throw Error("current count");
+   return s;
+ });
+ if(H[0].B.join()!==H[1].B.join()||H[0].half!==H[1].half)throw Error("matched counters");
+ for(const s of H){paired(s,m,f);paired(s,f,z);paired(s,z,f);}
+ if(!H[0].draw||H[1].draw)throw Error("remote count");
+}
 console.log({boards,pairs});
 ```
