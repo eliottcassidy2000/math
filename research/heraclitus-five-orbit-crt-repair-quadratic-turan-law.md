@@ -6,7 +6,7 @@ Let a binary bank have a common all-ones row, plus m ordinary rows. Fix a set of
 
 ## 1. Exactly one possible obstruction shape
 
-Every set of at most four of these columns is already independent in every characteristic: extend the common row to a row basis mod 2 on the chosen columns, subtract the first column from the others, then flip signs of any rows that became nonpositive. The leftover binary determinant has size at most 3, absolute value at most 2, and odd parity, so it is a unit.
+Every set of at most four of these columns is already independent in every characteristic: extend the common row to a row basis mod 2 on the chosen columns, subtract the first column from the others, then flip signs of any rows that became nonpositive. The leftover binary determinant has size at most 3, absolute value at most 2, and odd parity, so it is a unit. See also [Gauss's universal cube bank](https://github.com/eliottcassidy2000/math/blob/220df77433f84225e694b3fd6154bc0118c202c2/research/gauss-orbit-selective-repair-universal-small-prime-and-cube-banks.md), which uses every pair intersection to handle up to seven distinct labels; the problem below is the sharp sparse augmentation under the stronger five-column binary-independence hypothesis.
 
 Similarly for five columns, some full minor using the common row reduces to an odd 4-by-4 binary determinant. Every 4-by-4 binary determinant has absolute value <=3: border its sign transform by a first row and column of ones to obtain a 5-by-5 sign matrix whose determinant has absolute value 16 times the original determinant; Hadamard gives 5^(5/2)/16 <4. Thus only p=3 can fail and, if it does, the mod-3 nullspace is one-dimensional (every four columns remain independent).
 
@@ -20,7 +20,7 @@ Describe a fixed bank of ANDs by a graph E on the m ordinary row positions. A us
 - If E works but has four independent vertices, put the four distinct weight-three types only on those vertices and make all other rows zero. This is a legitimate full-binary-rank input and every prescribed AND misses its defect.
 - If E has no independent four-set, choose one representative of each of the four nonzero types in any obstruction. At least two representatives are joined, and their AND repairs it. This also works simultaneously for every five-column restriction of a larger bank, without knowing the active orbit orders in advance.
 
-By [Turán's theorem](https://doi.org/10.1017/CBO9780511801123), the minimum number of fixed AND reads is attained by the union of three balanced cliques. For m=3s+r, 0<=r<3, it is exactly
+By [Turán's theorem](https://www.renyi.hu/~p_erdos/1971-01.pdf#page=1), the minimum number of fixed AND reads is attained by the union of three balanced cliques. For m=3s+r, 0<=r<3, it is exactly
 `
 (3-r) binom(s,2) + r binom(s+1,2).
 `
