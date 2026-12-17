@@ -28,6 +28,11 @@ For a residue step d in one axis, write each potential as its published value pl
 
 At d=8,192 both graphs force all shifts zero by these short paths. At q=4,096 in the half-height model, height uses d=8,192 and is fixed; width uses d=4,096. Every width shift is nonnegative, and only four coordinates are not also forced nonpositive. The complete positive width enumeration consists of the reference and four nontrivial candidates. They shift a nonempty suffix of (2,048,3,456,5,040,6,888) right by 4,096 and leave everything else fixed. Their maximum area errors, from one shifted coordinate to four, are 19,660,800; 22,937,600; 25,804,800; 28,385,280. Every candidate also passes the geometric partition test. In particular the smallest comes from shifting just 6,888 to 10,984.
 
+
+## Scope correction: named incidences versus the full adjacency list
+
+The numbers in the table use fixed **side-to-coordinate incidences**, positivity, and rectangular partition. The attaining witnesses through q=2,048 in both conventions also preserve every pairwise tile adjacency. At q=4,096 full-side residues, the displayed 3,465q witness loses the named contact 14→12 and gains 11→18; it is not a realization of the stronger, fully marked adjacency diagram. [The stricter full-side result](https://github.com/eliottcassidy2000/math/blob/8eb22a8627f8520a480d04f16e6871eb0e5203bf/research/mondrian-24-sharp-congruence-stability-all-scales-and-free-boundary-veto.md) rules out any distinct realization at this step. At q=4,096 with half-height residues, **all four** nontrivial positive candidates lose the horizontal contact 13/16 and gain 8/17, including the cheapest 19,660,800 proposal. Thus there is no distinct fully adjacency-preserving realization at q=4,096 in the half-height convention either. This leaves the incidence-model counts unchanged.
+
 ## Exact replay
 
 Coordinates are the [published certificate](https://github.com/FreemanSlaughter/perfect-mondrian-rectangle/blob/main/construction/rectangular24_coordinates.csv), also recorded in the pinned [contact pairing check](https://github.com/eliottcassidy2000/math/blob/43ebc28c968331cbd4e843b322c5d3a111e504f6/research/mondrian-24-positive-rival-eleven-percent-area-defect.md).
@@ -79,5 +84,23 @@ let M=new Map,e=[];function scan(i){
  e.push(certify(S));
 }scan(0);
 if(e.join()!=="19660800,22937600,25804800,28385280")throw Error("enumeration");
+
+function contacts(T){
+ const s=[];
+ for(const [i,x,y,w,h] of T)for(const [j,a,b,W,H] of T)if(i!==j){
+  if(x+w===a&&Math.min(y+h,b+H)>Math.max(y,b))s.push(i+">"+j);
+  if(y+h===b&&Math.min(x+w,a+W)>Math.max(x,a))s.push(i+"^"+j);
+ }
+ return s;
+}
+const standard=contacts(T).join();
+for(let q=1;q<=2048;q*=2){
+ if(contacts(change(T,id,y=>y===7890?y-q:y)).join()!==standard)throw Error("height adjacency");
+ if(contacts(change(T,x=>x===5376||x===7168?x+q:x,id)).join()!==standard)throw Error("width adjacency");
+}
+for(let j=0;j<4;j++){
+ const set=t.hi.slice(j), c=contacts(change(T,x=>set.includes(x)?x+4096:x,id));
+ if(c.includes("13^16")||!c.includes("8^17"))throw Error("strict-model exclusion");
+}
 
 ```
