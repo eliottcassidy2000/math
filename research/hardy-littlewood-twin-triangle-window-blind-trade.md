@@ -8,7 +8,7 @@ Let a_n be 1 at primes and 0 otherwise, and put M_h(X)=Σ_{n=1}^X (a_n+...+a_{n+
 ```
 M_3 − 2M_2 + M_1 = 2A(X) + 2a_X a_(X+1) + a_(X+2) − a_(X+1).
 ```
-Thus the asserted triangle bound is equivalent to a microscopic short-interval second-moment curvature of 4C₂X/(log X)² plus o(X/(log X)²). The centered version (subtract a common density times h before squaring) differs by −2X times density squared, up to edge terms. On a cyclic tape the expansion is exactly twice the lag-two correlation, with no edges. Signs and the microscopic error scale matter: a leading-order variance estimate does not see this curvature. For the distinct mesoscopic zero-correlation problem, see [Montgomery–Soundararajan, Primes in short intervals](https://arxiv.org/abs/math/0409258) and [Gorodetsky, §1.1](https://link.springer.com/article/10.1007/s00209-024-03601-w).
+Thus the asserted triangle bound is equivalent to a microscopic short-interval second-moment curvature of 4C₂X/(log X)² plus o(X/(log X)²). The centered version (subtract the empirical density (Σ_{n=1}^X a_n)/X times h before squaring) differs by −2X times density squared, up to edge terms. On a cyclic tape the expansion is exactly twice the lag-two correlation, with no edges. Signs and the microscopic error scale matter: a leading-order variance estimate does not see this curvature. For the distinct mesoscopic zero-correlation problem, see [Montgomery–Soundararajan, Primes in short intervals](https://arxiv.org/abs/math/0409258) and [Gorodetsky, §1.1](https://link.springer.com/article/10.1007/s00209-024-03601-w).
 
 ## A countermodel retaining full long-window count laws
 
