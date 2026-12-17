@@ -42,6 +42,22 @@ Let V=U+span{1}. Its minimum weight is two; every weight-two word is in 1+U, sin
 
 These are two actual maps of a square-grid quotient with a physical edge register, plus exact finite decoding properties. None asserts a packet law for deterministic Liouville.
 
+## All rectangular sizes and the nested-tensor shortcut
+
+For m,n≥3 put u_s=s−1 and v_s=min(u_s, binom(floor(s/2),2)+binom(ceil(s/2),2)). The rectangle code distances in every size are
+
+    mod 2:  u_m u_n;
+    mod 4:  min(u_m v_n, v_m u_n);
+    every other modulus >2: v_m v_n.
+
+Indeed the zero pair sums of a scalar word form a disjoint union of complete graphs on self-negative value classes and complete bipartite graphs between opposite distinct value classes. If there are two or more components at least s−1 pair sums are nonzero. A single self-negative class is the zero-syndrome case, and a single bipartite component leaves exactly the two parallel cliques as nonzero locations, minimized by a balanced split. This gives the lower bounds u_s (binary) and v_s (general) on nonzero pair-word weight. For moduli other than two and four, use factors that are either a single 1 or a balanced ±1 split as appropriate. All resulting nonzero products are among ±1, ±2, ±4, and none vanish in those moduli.
+
+For mod four, let U_s be the binary cut code and V_s=U_s+span{1}. Its nontrivial coset consists of complementary cuts, so d(V_s)=v_s. Odd report arrays reduce to the binary product code and have weight at least u_m u_n. The syndrome divided by two for an even report array lies in
+
+    (U_m⊗V_n) + (V_m⊗U_n).
+
+This is the entire code of halved even syndromes, by the row/column lift argument. For any nested U_m⊂V_m and U_n⊂V_n, that sum has exact distance min(d(U_m)d(V_n),d(V_m)d(U_n)). To prove the lower bound, project columns to V_m/U_m. If the result vanishes then we have the first product code. Otherwise some linear functional on that quotient gives a nonzero word of U_n, so at least d(U_n) columns are nonzero and each has V_m weight at least d(V_m). Products of minimum words attain the two bounds. This also proves the exceptional mod-four line without a low-weight enumeration.
+
 ## Archive links
 
 - [Heawood's Fano repair count](https://github.com/eliottcassidy2000/math/blob/dab347d8c99b02aaeb8ad229b0b0a1906f593672/research/heawood-distance-two-385-by-fano-incidence.md) distinguishes a named physical repair from a quotient shape. The two square face banks here have isomorphic duals yet together add a real new read on the same physical edges.
