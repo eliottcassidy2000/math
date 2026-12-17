@@ -78,3 +78,18 @@ $$
 For all $z\ge2$, the $\gamma v^2$ term alone exceeds $2.36$. By continuity, the strict winners persist on open phase arcs, and the $O(B^{-4})$ error cannot reverse them on smaller closed arcs. Here $1/(1+r_0)=(3-\sqrt3)/2$ is irrational, so even restricting $B$ to a fixed arithmetic progression leaves these phases dense mod 1. Thus no finite modulus governs this first-blank decision.
 
 At $\alpha=1$ the same quadratic instead uses phase $\{2B/3\}$; a numerical check recovered the independently proved critical values $7,5,6$. No grid or source-theorem hypothesis has been changed by this calibration model.
+
+## Exact budget density at the square-root exponent
+
+At the fixed setting above, the relative natural density of one-blank optima in every fixed arithmetic progression is
+$$
+\frac{1475-835\sqrt3}{92}=0.312364953\ldots.
+$$
+The remaining budgets have zero blanks, apart from a density-zero set where the leading comparison may tie or may be too close to decide.
+
+Indeed, put $h=4(1+r_0)/\theta_*^2=12-20\sqrt3/3$, $\delta=\gamma(1-2h)>0$, and re-center the phase coordinate to $t=\phi-4/\theta_*^2+\beta h$ mod $1$, represented in $[-1/2,1/2]$. Compared with no blank, one blank raises the phase-independent cost by $\delta$ and moves the best lattice center from 0 to $\beta$ on the circle. Thus it wins precisely where $t^2-\operatorname{dist}(t-\beta,\mathbf Z)^2>\delta$ at leading order. The nearest center is $\beta-1$ on the left of $\beta-1/2$, and $\beta$ on the right. Subtracting the squared distances gives the two strict intervals
+$$
+ t<-\frac{1-\beta}{2}-\frac{\delta}{2(1-\beta)},\qquad
+ t>\frac{\beta}{2}+\frac{\delta}{2\beta}.
+$$
+The first boundary lies between $-0.331$ and $-0.330$, the second between $0.357$ and $0.358$; the earlier $z\ge2$ lower bound is uniform in phase, and the $z=0$ cost is always $\le 1/4+0.204$. Their total length simplifies to $1/2-\delta/[2\beta(1-\beta)]$, the claimed number. Irrational rotation is uniformly distributed along every arithmetic progression (each nonconstant Fourier mode is a bounded geometric sum); exclude arbitrarily small neighborhoods of the two boundaries to make the asymptotic sign uniform. This same phase-counting idea appears in the concurrent [exact grid site-count density](https://github.com/eliottcassidy2000/math/blob/5827674705e7e5778e79109b9166c1c6d4edc958/research/ramanujan-artin-resonance-grid-exact-three-site-density.md). Its phase measures frequency locations; here it measures replication quotas on continuous sites. The densities are unrelated.
