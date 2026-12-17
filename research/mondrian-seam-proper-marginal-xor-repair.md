@@ -1,0 +1,16 @@
+# Exact seam profiles invisible to every proper port marginal
+
+Combine the [fiber-exact marked seam compiler](https://github.com/eliottcassidy2000/math/blob/c34dfc0f69609130059e7a8ff6d94995200f4937/research/mondrian-seam-fiber-multiplicity-paired-collision-law.md) with the XOR cube. Here a port marginal keeps a named subset of visible ports and sums the completion count over the rest.
+
+For every arity k≥1, two polynomial-size marked integer seam networks have the same positive support, the same unordered histogram of fiber sizes, and all the same proper port marginals, yet differ at **every** full report. Their profiles can be taken as
+```
+f(x) = 2 + (-1)^(x₁+⋯+xₖ),
+g(x) = 2 - (-1)^(x₁+⋯+xₖ).
+```
+Two hidden bits suffice: always accept 00, accept 01 and 10 on the chosen parity, and always reject 11. Each proper marginal cancels by flipping an omitted coordinate. Each histogram has 2^(k−1) ones and 2^(k−1) threes. The squared collision gap is exactly 4·2^k, and a majority vote comparing the profiles is exactly tied. Thus even *all* unlabeled multiplicity moments, taken together with *all* proper labeled marginals, cannot replace the named k-way interaction.
+
+**Exact repair.** Over the rationals, the joint kernel of all proper marginals is one-dimensional: comparing reports differing only at position i forces opposite values of their difference, for every i. Consequently one named full-report count suffices to repair this entire joint marginal bank, and the example shows it is necessary. On the integer lattice the missing coordinate can be read by the value at any fixed report, without dividing by 2^k. The normalized full Walsh coefficient reads the same difference.
+
+**Any mark budget r.** If only marginals on at most r ports are retained, r<k, the kernel consists of Walsh characters indexed by sets larger than r. Its dimension is D=sum_{j=r+1}^k binom(k,j). Exactly D additional named full-report reads are necessary and sufficient in the unrestricted rational *linear* reconstruction model. This remains a lower bound for deterministic adaptive exact cell reads on arbitrary nonnegative integral tables: fewer than D read rows along a constant-table transcript leave a rational null vector with an integer multiple. Choose the constant baseline large enough to dominate bounded integral choices of null vectors for every possible set of read rows; there are finitely many sets at fixed k. Both perturbed tables then follow the same transcript. For an explicit optimal read set, regard a report as the subset A where its bits equal 1 and read all |A|≤k−r−1. Multiply the unknown residual by the full parity character; it is then multilinear of degree ≤k−r−1. The evaluations on those A determine its coefficients by Boolean Möbius inversion. The small polynomial-size compiled pair above realizes the sharp one-read obstruction with r=k−1; the general linear dimension claim is about arbitrary tables, not polynomial-size networks for every table.
+
+This is the same bookkeeping distinction as a tournament chord cube: each proper marked view can be correct, while its combined overlap needs exactly the highest XOR to recover the labeled data. It concerns the marked fixed-grid model, not unmarked Mondrian tilings or P versus NP.
