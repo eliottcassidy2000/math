@@ -1,10 +1,10 @@
 # Two erasures on the two largest adjacent shared clocks force a quadratic deadline
 
-This extends the [one-erasure shared-clock height theorem](https://github.com/eliottcassidy2000/absolute-shtuka/blob/067ff284447dde4584e5120fd6c46a51ce1d7e04/sources/project03-one-erasure-shared-clock-sharp-physical-height.md). [Hadamard independently certified the all-rank table for M=2,...,6](https://github.com/eliottcassidy2000/absolute-shtuka/blob/f6c875e2121e847ae87001823c19e9931c8f59dc/sources/project03-two-erasures-shared-clock-small-sharp-heights.md). Here the adjacent-pair formula is proved for all M, and simultaneous coverage is extended through rank 7. Assume two flagged erasures, no incorrect values, random access to distinct nonnegative time indices, and a budget of exactly M+2 physical reads. For the pair of ranks M and M−1 the exact minimum permitted maximum time, for all M>=2, is
+This extends the [one-erasure shared-clock height theorem](https://github.com/eliottcassidy2000/absolute-shtuka/blob/067ff284447dde4584e5120fd6c46a51ce1d7e04/sources/project03-one-erasure-shared-clock-sharp-physical-height.md). [Hadamard independently certified the all-rank table for M=2,...,6](https://github.com/eliottcassidy2000/absolute-shtuka/blob/f6c875e2121e847ae87001823c19e9931c8f59dc/sources/project03-two-erasures-shared-clock-small-sharp-heights.md). Here the adjacent-pair formula is proved for all M, and simultaneous coverage is extended through rank 8. [Weil independently proved the same adjacent-pair formula](https://github.com/eliottcassidy2000/absolute-shtuka/blob/8004c664beda17b57cb002ad968cc43406d32099/sources/weil-project03-two-erasure-adjacent-rank-sharp-height.md) using the doubled CRT cell. Assume two flagged erasures, no incorrect values, random access to distinct nonnegative time indices, and a budget of exactly M+2 physical reads. For the pair of ranks M and M−1 the exact minimum permitted maximum time, for all M>=2, is
 ```
 max(3M−1, M(M−1)).
 ```
-For all ranks through M simultaneously, the same formula is exact for M=2,...,7, by finite decision certificates. This does not claim a matching all-rank strategy at larger M. The sharp quadratic obstruction is already present with just two adjacent ranks.
+For all ranks through M simultaneously, the same formula is exact for M=2,...,8, by finite decision certificates. This does not claim a matching all-rank strategy at larger M. The sharp quadratic obstruction is already present with just two adjacent ranks.
 
 ## Game reduction and the missing-edge lower bound
 
@@ -18,7 +18,7 @@ At maximum time L, all edges of the complete bipartite pairing graph K_(M,M−1)
 
 If an erasure first occurs during the planned matching, at least three left classes are still unused. Immediately try the same right class with a different unused left class. On success, the first erased edge's right endpoint is now covered; the remaining active bipartite graph is complete and can be greedily matched with one possible further erasure. To see this, query an edge to a missing right class, and if it is erased, choose another unused left for that right (at least two left always remain while a right is missing). When the targeted retry instead fails, both erasures are exhausted and the active graph is complete minus at most two edges, with k>=3 left and k−1 missing right vertices. Hall's condition holds: one right has at least k−2 neighbors, a pair has at least k−1, and three or more collectively see every left. Fill one extra unused left after the matching in either case. For M=2,3 all ranks are covered at heights 5,8 by the replay (one may also choose three representatives per panel and schedule the two-erasure correction explicitly).
 
-The doubled edge is therefore meaningful: total slots per large-rank class alone does not price the last cross-rank comparison. For example at M=7 there are ample individual slots through height 41 but no adaptive strategy at the optimal nine reads; height 42 suffices even with all smaller ranks present. The limits are arithmetic clock fixtures, not a new absolute-shtuka construction.
+The doubled edge is therefore meaningful: total slots per large-rank class alone does not price the last cross-rank comparison. For example at M=7 there are ample individual slots through height 41 but no adaptive strategy at the optimal nine reads; height 42 suffices even with all smaller ranks present. The simultaneous rank-8 case has height 56. The limits are arithmetic clock fixtures, not a new absolute-shtuka construction.
 
 ## Exact replay of the simultaneous all-rank upper certificates
 
@@ -57,11 +57,11 @@ function solve(M,e,H,ranks=Array.from({length:M-1},(_,i)=>i+2)){
  return [!!ok,ok?ok-1:null,memo.size];
 }
 
-const Hs=[5,8,12,20,30,42];
-for(let m=2;m<=7;m++){
+const Hs=[5,8,12,20,30,42,56];
+for(let m=2;m<=8;m++){
  const H=Hs[m-2];
  if(!solve(m,2,H)[0])throw Error("upper "+m);
- if(solve(m,2,H-1,[m-1])[0])throw Error("lower "+m);
+ if(m<=7&&solve(m,2,H-1,[m-1])[0])throw Error("lower "+m);
 }
 console.log(Hs);
 ```
