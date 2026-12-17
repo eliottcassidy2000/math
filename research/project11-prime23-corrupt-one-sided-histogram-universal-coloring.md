@@ -110,3 +110,36 @@ for(const [[a,b],K] of cliques){
 }
 
 ```
+
+## Exact alphabet versus menu tradeoff
+
+For two candidate sites, **six** colors are necessary and sufficient. The forced cliques above already rule out four, but are not the full five-color obstruction on most menus. For each raw-feasible pair, retain every histogram's list of possible injective sites. In a partial coloring reject a histogram when, at every site in its list, some already-colored pair agrees. This exact search rules out five colors for all six menus without hitting its safety cutoff. A six-color lookup works on {2,11}: the code below verifies it directly. Thus the Pareto choices are **two possible sites and six symbols**, or **three possible sites and four symbols**, followed by only one actual authenticated read. There is no one-site solution even with full field values.
+
+Append this to the first replay block (not the second):
+```js
+
+const R=[...groups.values()].map(s=>[null,...U.map(x=>{const a=s.map(i=>rows[i].q[x]);return new Set(a).size===a.length?a:null;})]);
+const calc=(menu)=>{
+ const sets=R.map(s=>menu.map(x=>s[x]).filter(Boolean));if(sets.some(a=>!a.length))return null;
+ const adj=V.map(()=>new Set());for(const s of sets)if(s.length===1){const a=s[0];for(let i=0;i<a.length;i++)for(let j=i+1;j<a.length;j++){adj[a[i]].add(a[j]);adj[a[j]].add(a[i]);}}
+ const C=V.map(()=>-1);let calls=0,cut=false;
+ const viable=(a)=>a.every((x,i)=>a.slice(i+1).every(y=>C[x]<0||C[y]<0||C[x]!==C[y]));
+ function run(done,used){
+  if(++calls>50000){cut=true;return null;}if(!sets.every(s=>s.some(viable)))return null;if(done===23)return C.slice();
+  let best=-1,v=-1;for(const z of V)if(C[z]<0){const sat=new Set([...adj[z]].map(x=>C[x]).filter(x=>x>=0));const w=sat.size*30+adj[z].size;if(w>v){v=w;best=z;}}
+  for(let j=0;j<Math.min(used+1,5);j++){
+   if([...adj[best]].some(x=>C[x]===j))continue;C[best]=j;const r=run(done+1,Math.max(used,j+1));if(r)return r;C[best]=-1;if(cut)return null;
+  }
+  return null;
+ }
+ return {menu,col:run(0,0),calls,cut};
+};
+
+const twoMenus=[[2,11],[2,21],[4,5],[11,16],[11,22],[18,21]];
+for(const m of twoMenus){
+ const r=calc(m);if(!r||r.cut||r.col)throw Error("five-color check");
+}
+const six=[0,4,2,1,3,3,3,4,0,2,2,1,0,2,5,1,2,1,4,3,5,4,4];
+for(const S of R)if(![2,11].some(x=>S[x]&&new Set(S[x].map(y=>six[y])).size===S[x].length))throw Error("six-color witness");
+
+```
