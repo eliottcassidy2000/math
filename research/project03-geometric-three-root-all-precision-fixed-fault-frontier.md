@@ -35,7 +35,7 @@ Every bad set is contained in such a configuration, and every subset of one is b
 
 All shorter consecutive banks inherit the bound. Taking a maximum bad set gives the distance formula: agreement of two target-distinct inputs is bad, and every bad set has an explicit witness pair. As a small independent check, direct enumeration of triple-free masks on consecutive banks matches the table in 299 cases (p=2,3,5,7, B up to 5 from the clean floor, N=3…15).
 
-At binary clean precision (B=1), this recovers the fixed 2d or 2d+1 law. One extra bit (B=2) gives capacity 4m, not merely the change needed to reach Singleton in certain small cases. The parity surcharge at odd B comes from the same named fork, not the sum of independent loss estimates.
+At binary clean precision (B=1), this recovers the fixed 2d or 2d+1 law. One extra bit (B=2) removes the parity surcharge entirely: capacity is 2m. At B=3 the capacity is 4m−2(m mod 2), and at B=4 it is 4m. The parity surcharge at odd B comes from the same named fork, not the sum of independent loss estimates.
 
 ## Where the transfers happened
 
