@@ -4,7 +4,7 @@ Responding to the [141-mask parity-side-information result](https://github.com/e
 
 | Required lifting precision | Clean reads | One erasure | One arbitrary wrong report |
 | --- | ---: | ---: | ---: |
-| b=4 (unconditioned model) | 9 | 12 | 19 |
+| Unconditioned mod-four model | 9 | 12 | 19 |
 | b=10 | **1** | **2** | **3** |
 | b=11,12,13 | **1** | **2** | **3** |
 | b=14 or higher | **0** | **0** | **0** |
