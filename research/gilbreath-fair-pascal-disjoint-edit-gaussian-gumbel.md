@@ -1,6 +1,6 @@
 # Gaussian and Gumbel scales for disjoint fair-Pascal edits
 
-Combine the [sharp disjoint-edit constant](https://github.com/eliottcassidy2000/math/blob/193dd078c7f31efa32e6a2f314e8ba773507186a/research/gilbreath-fair-pascal-disjoint-two-bit-multi-edit-extreme.md) with [Noether's one-edit Gaussian/Gumbel separation](https://github.com/eliottcassidy2000/math/blob/a0de3a4caf75cc264c4766b004204867c7aaa283/research/gilbreath-fair-pascal-one-edit-gaussian-gumbel.md). For fixed m the entire signed-extreme law extends to banks of m disjoint two-digit edits, including the dependence between the positive and negative maxima. This is a fair-parity model at one dyadic endpoint; it is not an actual-prime limit.
+Combine the [sharp disjoint-edit constant](https://github.com/eliottcassidy2000/math/blob/193dd078c7f31efa32e6a2f314e8ba773507186a/research/gilbreath-fair-pascal-disjoint-two-bit-multi-edit-extreme.md) with [the one-edit Gaussian/Gumbel separation](https://github.com/eliottcassidy2000/math/blob/a0de3a4caf75cc264c4766b004204867c7aaa283/research/gilbreath-fair-pascal-one-edit-gaussian-gumbel.md). For fixed m the entire signed-extreme law extends to banks of m disjoint two-digit edits, including the dependence between the positive and negative maxima. This is a fair-parity model at one dyadic endpoint; it is not an actual-prime limit.
 
 ## Statement
 
