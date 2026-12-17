@@ -1,6 +1,6 @@
 # Vanishing order on minimum three-bit Lucas supports
 
-Continue the [two-bit classification](https://github.com/eliottcassidy2000/math/blob/9cd5b4f50906b5a2046adfd2844be8e4dc23efb0/research/gilbreath-optimal-apex-stencil-two-bit-classification-and-nine-primes.md). Let the depth be d=a+b+c for increasing powers of two. A minimum-support stencil uses exactly the eight Lucas sites with odd integer coefficients, and its endpoints have absolute weight one. Its vanishing order at z=1 is **at most five for nonconsecutive bits**, and the sharp maximum for consecutive bits is **seven**. In the nonconsecutive case with an adjacent lower pair the sharp maximum is **four**. With an adjacent upper pair it is also **four**, except that the family (a,4a,8a) is left with a 4–5 bracket by this argument. With no adjacent pair the bracket is 3–5, subject to the further gcd veto below.
+Continue the [two-bit classification](https://github.com/eliottcassidy2000/math/blob/9cd5b4f50906b5a2046adfd2844be8e4dc23efb0/research/gilbreath-optimal-apex-stencil-two-bit-classification-and-nine-primes.md). Let the depth be d=a+b+c for increasing powers of two. A minimum-support stencil uses exactly the eight Lucas sites with odd integer coefficients, and its endpoints have absolute weight one. Its vanishing order at z=1 is **at most five for nonconsecutive bits**, and the sharp maximum for consecutive bits is **seven**. In the nonconsecutive case with an adjacent lower pair the sharp maximum is **four**. With an adjacent upper pair it is also **four**, except that the family (a,4a,8a) has sharp maximum **five**. With no adjacent pair the bracket is 3–5, subject to the further gcd veto below.
 
 ## Six and seven moments
 
@@ -34,5 +34,22 @@ This only qualifies the weight vector, not the sign-chamber realization. At (x,y
 ## Attainment
 
 The [strict signed-block construction](https://github.com/eliottcassidy2000/math/blob/ffbf68affc6260cfb8bc971d3a575bd25d2b7c24/research/heraclitus_gilbreath_strict_apex_sharp_lucas_support_all_widths.md) builds these products while keeping the first two ordinary difference stages. For consecutive bits use (1−z^a)^7, with all eight binomial weights odd. For an adjacent lower pair and separated upper bit use (1−z^a)^3(1−z^c); for an adjacent upper pair use (1−z^a)(1−z^b)^3. The factors' supports give the eight distinct Lucas sites in each case. The degree is the depth, and the order-four bound is sharp in the families where the modular veto proves it. For all other triples the flat product over the three strides attains three.
+
+## The exceptional family has order five
+
+Both candidate weights at a=1 are realized. To find the sign chains, divide the target by z−1. The first quotient is forced because the starting tape is increasing. In each subsequent quotient choose signs preserving its coefficient magnitudes, require coefficient sum zero, and continue to the scalar 1. Reverse the recovered sign arrays by cumulative integration with a positive common shift at each row. This gives these explicit, independently checkable witnesses:
+
+```js
+const cases=[[[0,998,2667,3928,4893,5708,6621,7487,8187,9055,9922,10439,10440,10956],[1,-5,0,0,51,-71,0,0,71,-51,0,0,5,-1]],[[0,1729,3726,5636,7369,8836,10153,11471,12905,14066,14861,15291,15292,15694],[1,5,0,0,-103,149,0,0,-149,103,0,0,-5,-1]]];
+for(const [x,w] of cases){
+ let a=x.slice(), rows=[];
+ while(a.length>1){const z=a.slice(1).map((u,i)=>u-a[i]);if(z.some(u=>!u))throw Error('tie');rows.push(z.map(Math.sign));a=z.map(Math.abs);}
+ let v=[1];for(const s of rows.reverse()){const q=v.map((x,i)=>x*s[i]);v=[-q[0],...q.slice(0,-1).map((x,i)=>x-q[i+1]),q.at(-1)];}
+ if(v.join()!==w.join()||a[0]!==1)throw Error('stencil');
+ for(let k=0;k<=5;k++){const m=w.reduce((s,u,i)=>s+u*i**k,0);if((m===0)!==(k<5))throw Error('moment order');}
+}
+```
+
+For a=2^r replace every signed unit-stride stage of either witness by a signed stride-a difference. The first two stages have product S₂(E^a−1)² (the original first-stage sign is positive), so form that pair using the two ordinary initial stages and the subsequent dyadic plus factors. All remaining stride-a stages can append their chosen sign arrays. Specify the original witness's signs on the multiples-of-a sublattice and pick arbitrary signs on the others; the apex only depends on that sublattice, and backward positive integration realizes the full schedule. The resulting stencil is W(z^a) and retains order five.
 
 This is an index-stencil theorem in strict formal chambers, not a statement that prime blocks attain all these chambers or a prime-2 wall bound.
