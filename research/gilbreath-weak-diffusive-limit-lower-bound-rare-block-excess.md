@@ -1,0 +1,21 @@
+# Weak diffusive limits give a one-sided wall bound, sharply
+
+[Euler's diffusive block transfer](https://github.com/eliottcassidy2000/abstract-structures/blob/96b4e12a5efc056111a55a280c39993fbf1290fd/abstract-concepts/gilbreath-diffusive-block-invariance-transfer.md) uses weak convergence plus uniform integrability. Weak convergence alone supplies a lower bound. Its missing upper bound cannot be recovered by also requiring every fixed local sign pattern to have the fair density.
+
+For integer walls ±h, suppose that for each fixed T>0 the empirical polygonal partial-sum paths on full blocks of length L=⌊Th²⌋, scaled in space by h, tend weakly to Brownian motion of variance rate v. Assume N/h²→∞ on the observed strips. Then
+```
+liminf_(h→∞) h O_h/N ≥ v/2.
+```
+There is no extra moment or remainder assumption for this direction. Indeed the nonnegative continuous switching functional W of the source note has limiting Brownian expectation Tv/2+O(1). Apply weak convergence to min(W,A) and increase A: the asymptotic inferior of the full-block mean is at least that Brownian mean. Pasting the block optima loses at most 2h per seam, and removing the final |Y| costs at most h. A partial final block cannot reduce the overflow already counted on the full-block prefix; its length fraction is o(1). Divide by N/h and let T tend to infinity. This is a lower bound for the ideal parity switch, not for the full integer Gilbreath wall.
+
+## Any nonnegative excess with the same diffusive law
+
+Fix α≥0. For each h construct a word by taking a very long fair benchmark prefix of length N₀ and appending two constant slabs of equal length, one all plus and one all minus, with combined length ⌊αN₀/h⌋ up to rounding. Choose N₀ so large that N₀/h²→∞, the prefix has h O_h/N₀→1/2, and the usual empirical weak diffusive law on every fixed T. Such deterministic prefixes exist: for each h enforce empirical agreement, on a finite window of block lengths [h²/j,jh²] with j→∞, with the corresponding iid block laws on growing finite bounded-Lipschitz test lists. For each individual mesh length the disjoint fair blocks are iid; finitely many simultaneous conditions follow by the law of large numbers on a sufficiently long fair prefix. The same argument at fixed h applies to overflow by the ergodic theorem for the reflected finite-state walk, or to independent long blocks plus the restart bound. The reference iid block laws converge in the supremum topology by the same functional CLT used in the source.
+
+Appending changes the empirical diffusive laws by total variation at most α/h+o(1), including a block cut by a seam. Every fixed finite sign-pattern density is unchanged in the limit, since only an o(1) fraction of starting sites are added. The two slabs contribute their full combined length minus at most 4h overflows, independently of the entrance height: the first reaches its boundary within 2h, then the sign reversal traverses the distance 2h. Thus
+```
+h O_h/N → 1/2 + α.
+```
+This includes exact harmless zero-bias addition at the two slabs combined. For α>0 the tails of W are not uniformly integrable despite the unchanged path limit; along the constant slabs W is of order h at mass of order 1/h. This shows precisely why a tail test cannot be replaced by any number of fixed-pattern marginals. It also shows that a lower-bound argument can avoid that test altogether.
+
+Separate archive mechanisms: [prime run caps](https://github.com/eliottcassidy2000/math/blob/d31093b55768b9f602cb07840c882b2267a4bb1e/research/gilbreath-full-gap-four-six-exact-prime-run-maxima.md) illustrate a pointwise arithmetic bound that could restrict bad strips, although a small gap cap is not the same as a long sign slab; [root-conditioned long lags](https://github.com/eliottcassidy2000/math/blob/b3d1ddb827bf57beb54ac3be6aa622f2eb8b30f5/research/twin-chowla-prefix-energy-long-lags-four-point-crt.md) supply another example where the overall energy cannot be read from fixed local lags; [cycle-code weighted Elias bounds](https://github.com/eliottcassidy2000/math/blob/0310b221891eb911d5c5b109639cef89b5dfcf98/research/parity-holder-nullity-weighted-elias-bassalygo.md) separate a weighted tail test from uniform type counting. None of these is a prime invariance principle.
