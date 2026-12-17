@@ -11,7 +11,7 @@ Extend the [first depth-eight prime cutoff](https://github.com/eliottcassidy2000
 | 12 | 36137987 | 57395627 | 73338857 |
 | 13 | 86093443 | 175375531 | 223205219 |
 
-At depth 9 the first three high rows are each injective on the lane, so one error needs no extra reflection guard. At depth 12 six of the first eight high rows admit a lane reflection; nevertheless **no two can hide the same distinct ternary addresses**, because no two of their marked centers agree on their overlap. This is an observation result; no inverse Collatz horizon changes.
+At depth 9 the first three high rows are each injective on the lane, so one error needs no extra reflection guard. At depth 12 five of the first eight high rows admit a lane reflection; nevertheless **no two can hide the same distinct ternary addresses**, because no two of their marked centers agree on their overlap. This is an observation result; no inverse Collatz horizon changes.
 
 ## The center clique rule
 
