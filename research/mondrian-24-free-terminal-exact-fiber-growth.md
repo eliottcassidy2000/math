@@ -9,20 +9,18 @@ Keep the labeled 24-tile width/half-height chart, four odd widths and six odd ha
 Put (n=k-9). On each axis take a maximum-weight spanning tree, with edge valuations as weights. On the cut of a tree edge of valuation (v), varying its potential by (2^{v+1}t) preserves all edge valuations: no edge crossing the cut has weight exceeding (v). These cuts give independent tree coordinates for all assignments with the known valuation word, by comparing differences on the tree to the published assignment.
 
 After dividing each tile's width and half-height by its authentic powers of two, the normalized sides are (X_i+2a_i(t)) and (Y_i+2b_i(t)), where (a_i,b_i) are integer linear forms on the 25 tree variables. Then the area condition is just
-[
+
+$
  F_i(t)=Y_i a_i(t)+X_i b_i(t)+2a_i(t)b_i(t)=0\pmod {2^n}.
-]
+$
 Tree variables beyond this (n)-bit precision give an additional (2^{80}) assignments: the sum of (8-v) over both trees is 80.
 
 Tile 11 has odd width. Fix that width to the published value mod (2^{n+1}) by requiring (a_{11}(t)=0\pmod{2^n}). This is a gauge normalization, not an extra physical constraint. Unit scaling acts freely and transitively on the possible values of that odd width mod (2^{n+1}), so undoing the condition multiplies the count by (2^n). Scaling and inverse scaling preserve both the valuation-word chart and the exact area congruences.
 
 The gauged system has 25 equations in 25 variables. Its Jacobian mod 2 is constant, of rank 17. Lifting a solution mod (2^j) to mod (2^{j+1}) solves one binary system using that fixed matrix; a soluble right-hand side gives (2^8) lifts. Exact replay gives the following counts:
-[
-\begin{array}{c|rrrrrrrr}
- n&1&2&3&4&5&6&7&8\\
- \#&256&2048&4096&8192&8192&8192&8192&8192
-end{array}
-]
+| n | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Gauged solutions | 256 | 2048 | 4096 | 8192 | 8192 | 8192 | 8192 | 8192 |
 Crucially **every solution at (n=8) is zero modulo 16**, even though at (n=7) another class modulo 16 is still present. Observing the equal counts alone would not prove a plateau.
 
 ## Why the count never changes again
