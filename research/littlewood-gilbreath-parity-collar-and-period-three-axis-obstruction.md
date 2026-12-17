@@ -26,4 +26,10 @@ Let f have period 3 with f(0)=0 and f(1)=f(2)=1. On the coordinate grid set s(i,
 
 One exact consequence of the XOR update is that an odd terminal has a **unique** all-odd path back to one of the two boundaries: at each odd cell precisely one parent is odd. So a certified odd terminal necessarily traces to a cool boundary if using this envelope; proving rows and columns look well mixed does not identify that boundary. The right replacement target is to control where these named paths enter and, for paths that change parity, their minimum charge. An aspect ratio can matter: in the period-three example a zero-charge odd path needs the two move directions in near balance.
 
+## Why the all-odd path has an exact fair-bit benchmark
+
+In an absolute-difference triangle, each cell parity is a Pascal linear form in the base gap bits, with coefficient one on both extrema of its supporting interval. Follow any fixed backward path: at each step one endpoint of that interval disappears. The parity forms on the path are linearly independent. To see it, inspect the endpoint removed on the first move; it occurs in the first form and none of the subsequent forms. Remove that form and repeat.
+
+Therefore for an iid fair base, conditional on an odd terminal, any specified sequence of r backward moves has probability 2^(−r) of being its all-odd ancestry. Indeed the event is exactly that all r+1 forms on that path equal one, and such ancestry is unique. With vertical distance L and horizontal distance j to the two boundaries, the probability that this odd ancestor reaches the top before the left is exactly P(Bin(L+j−1,1/2)≥L). This is a precise synthetic benchmark, not an assumption about the prime bits. An arithmetic transfer needs control of the named Pascal path parities at varying depths, and bounding the all-odd paths does not alone bound paths with several allowed parity changes.
+
 The certificate is finite and does not force a binary entrance at arbitrarily large prime anchors.
