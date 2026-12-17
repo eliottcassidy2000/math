@@ -35,3 +35,7 @@ for(let q=1;q<D;q+=2){
 if(stats[2]!==65536||Object.values(stats).reduce((x,y)=>x+y,0)!==72418||min!==3482590094n)throw Error(JSON.stringify(stats));
 console.log(stats);
 ```
+
+## Join with the complementary nine-gate
+
+[Weil’s one-halving spill certificate](https://github.com/eliottcassidy2000/math/blob/6fc0cb68a38bf8ed997580ada173593aadbd2978/research/collatz-one-cooling-spill-exact-fresh-length-and-nine-gate.md) applies on the plus rail for ℓ≥5 whenever u≡0 mod 9 and q≡1 mod 4. Every odd dyadic class omitted by the 18-step companion bank already has q≡1 mod 4 (the entire q≡3 mod 4 half is covered). Since q=3^(ℓ−1)u and multiplication by 3^(ℓ−1) is invertible mod 2^18, each omitted class splits into exactly nine original u classes mod 9, with one new certificate. On the plus rail for every ℓ≥20, the union therefore certifies precisely **710,416 of the 1,179,648 odd u classes modulo 9·2^18** (about 60.22%), as a count of these two receipts, without assuming independence of events along an orbit. The independence needed is just CRT on the one original u address.
