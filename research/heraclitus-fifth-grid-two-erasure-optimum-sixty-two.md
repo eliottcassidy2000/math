@@ -1,6 +1,6 @@
 # The sharp two-erasure separation takes exactly 62 fixed times
 
-For the normalized nine-mover family failing the four earlier grids at threshold 1/16, the [full fifth-grid erasure curve](https://github.com/eliottcassidy2000/math/blob/32ebc74272acf3a228439b706f9e4c73df49fcf1/research/lonely-runner-fifth-grid-erasure-margin-curve-and-matching-bank.md) gives sharp numerator margins 36, 35, 33 under two, three, four erasures, respectively. The denominator is 512 throughout. The exact two- and four-erasure bank optima are **62** and **72**, respectively. For three erasures the fixed bank is bracketed at **62–64**. These statements are for the normalized family, not the unnormalized clock or the general conjecture.
+For the normalized nine-mover family failing the four earlier grids at threshold 1/16, the [full fifth-grid erasure curve](https://github.com/eliottcassidy2000/math/blob/32ebc74272acf3a228439b706f9e4c73df49fcf1/research/lonely-runner-fifth-grid-erasure-margin-curve-and-matching-bank.md) gives sharp numerator margins 36, 35, 33 under two, three, four erasures, respectively. The denominator is 512 throughout. The exact two- and four-erasure bank optima are **62** and **72**, respectively. For three erasures the fixed bank is bracketed at **63–64**. These statements are for the normalized family, not the unnormalized clock or the general conjecture.
 
 ## A counting certificate with overlap credits
 
@@ -14,7 +14,7 @@ Select a short list of these true residual constraints. Let w_i count how often 
 `
 Thus all three terms are independent, nonnegative expenditures. The selected lists below have 24,25,17 constraints and yield total lower bounds 60,59,70 respectively, including the forced names. This is stronger than the lower bound from the pair graph alone: in the 36 case that graph yields only 46 even when all zero-slack pairs are extracted from every residual constraint of slack one.
 
-At equality, all weighted-overlap points are chosen and no point outside the selected supports is chosen. Every selected constraint is tight. At one above K there are only three possible changes to those equalities: one support may get one extra hit, one point of weight two may be omitted, or one point of weight zero may be added. Use those cases plus the equality case. For numerator 36, all 51 modes are impossible: the check visits a total of 75 branching nodes, because forced cardinalities settle almost every mode. Then the literal 62-time bank in the replay meets every three-hit requirement. At 33, one unit of slack also fails, in 45,423 nodes across 47 modes, so 72 is sharp. At 35, two units of slack already fail (7,777 nodes in 1,979 modes), which proves a lower bound of 62. The general mode generator distributes these two units among the same three nonnegative terms: outside points and overlaps choose 0 or their actual weight, and support excesses are nonnegative integers. The displayed upper banks are verified on every actual lift, not just on the short constraints used in the lower certificate.
+At equality, all weighted-overlap points are chosen and no point outside the selected supports is chosen. Every selected constraint is tight. At one above K there are only three possible changes to those equalities: one support may get one extra hit, one point of weight two may be omitted, or one point of weight zero may be added. Use those cases plus the equality case. For numerator 36, all 51 modes are impossible: the check visits a total of 75 branching nodes, because forced cardinalities settle almost every mode. Then the literal 62-time bank in the replay meets every three-hit requirement. At 33, one unit of slack also fails, in 45,423 nodes across 47 modes, so 72 is sharp. At 35, two units of slack fail (7,777 nodes in 1,979 modes), and three units still fail (168,143 nodes in 41,349 modes), proving a lower bound of 63. The general mode generator distributes the at most three units among the same three nonnegative terms: outside points and overlaps choose 0 or their actual weight, and support excesses are nonnegative integers. The displayed upper banks are verified on every actual lift, not just on the short constraints used in the lower certificate.
 
 ## Replay
 
@@ -160,7 +160,7 @@ for (const [n,d,bank,B] of data){
  const raw=new Set(P.filter(v=>pop(v&F)<d).map(v=>(v&~F).toString()+":"+(d-pop(v&F))));
  if(B.some(([v,k])=>!raw.has(v+":"+k)))throw Error("unbacked certificate");
  const args={F:F.toString(),A:A.map(([v,k])=>[v.toString(),k]),P:P.map(v=>v.toString())};
- const r=n===35?extraModes(args,{B},d,2):one(args,{B},d);
+ const r=n===35?extraModes(args,{B},d,3):one(args,{B},d);
  const e={36:[60,62],35:[59,64],33:[70,72]}[n];
  if(r.abort||r.answer!=="0"||r.base!==e[0]||pop(S)!==e[1])throw Error(JSON.stringify(r));
  console.log(n,r,pop(S));
