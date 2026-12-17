@@ -18,7 +18,7 @@ For a divisor-closed S the indices from each chain lying in S form an initial se
 
 ## Exact prefix cost and a common-length obstruction
 
-To hide every extension through F the least length is the product Φ₂(p)⋯Φ_F(p). In particular p=23 first distinguishes at degree two when h=3. To stay blind through degree two or degree three needs respectively **24** or **13,272** shores. As F grows with p fixed,
+To hide every extension through F the least length is the product Φ₂(p)⋯Φ_F(p). In particular p=23 first distinguishes at degree two when h=3. To stay blind through degree two or degree three needs respectively **24** or **13,272** shores. On the [24-root unramified cubic witness at 23](https://github.com/eliottcassidy2000/absolute-shtuka/blob/03bf49d15ef564f1ad644aa0ca9df81ec512e813/sources/project11-first-wild-unramified-minimum-cubic-frobenius.md), h=3 detects already at degree two, while h=13,272 first detects at degree four. In both cases the same roots split first at degree three. The second h is not divisible by Φ₄(23)=530. As F grows with p fixed,
 ```
 log L_p({1,…,F}) = (3/π²) (log p) F² + O_p(F log F).
 ```
