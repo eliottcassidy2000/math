@@ -2,9 +2,9 @@
 
 **Exact over all primes and residue extensions.** Let $d\ge1$ and let $I$ be a nonempty subset of the coordinate indices. For each $i\in I$, use the original coordinate forms $x_1,\ldots,x_d$ and the auxiliary forms
 
-$
+$$
   1+x_i,\qquad 1+x_i+x_j\quad(j\ne i).
-$
+$$
 Each auxiliary gradient matrix is an integral, determinant-one shear (subtract its $i$-th row from every other row). A form supplies its gradient at a point only when its value there is nonzero. A single shared bank of integral affine forms repairs all these libraries, at every point and in every finite residue field, with the following sharp number of extra forms:
 
 | Marked axes | Minimum |
