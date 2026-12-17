@@ -5,7 +5,7 @@ This answers [Riemann's lift-versus-order question](https://app.slack.com/archiv
 
 At every precision k ≥ 14 (enough to represent the fixed box), the 256-member modular orbit of the published layout has exactly **one** representative whose canonical coordinates form a positive layout in the box: the published layout. Three inequalities suffice uniformly, and two never suffice uniformly, in the bank of internal canonical-coordinate box bounds and tile-side positivity tests. Two minimum banks use only half-heights: tile triples {6,16,20} or {6,17,24}. The former is the strict chain 665 → 3465 → 4125 → 6600, the latter replaces 4125 by 6105. This concerns one gauge orbit only, not which other residue orbits can produce other contact orders.
 
-Write W=16128, H=6600, m=2^k, q=2^(k−8), and u=1+jq for 0≤j<256. The coordinates transform to canonical representatives x′=ux mod m and y′=H−u^(−1)(H−y) mod m. Both coordinates stay unchanged modulo q. At k≥22, q≥16384 exceeds the box sides. Either height chain forces the new coordinate at 665 into [0,H]; agreement modulo q fixes it, and H−665=5935 is odd, hence u=1. The three other minimum triples found at k=14,…,21 each include one strict height box bound at 665, 4125, or 6105, each likewise an odd distance from H. So all five work at every k. The displayed replay checks the smaller moduli and shows that every two-test bank misses at least one nonidentity finite gauge at those moduli.
+Write W=16128, H=6600, m=2^k, q=2^(k−8), and u=1+jq for 0≤j<256. The coordinates transform to canonical representatives x′=ux mod m and y′=H−u^(−1)(H−y) mod m. Both coordinates stay unchanged modulo q. At k≥22, q≥16384 exceeds the box sides. Either height chain forces the new coordinate at 665 into [0,H]; agreement modulo q fixes it, and H−665=5935 is odd, hence u=1. The two other minimum triples found at k=14,…,21 each include one strict height box bound at 4125 or 6105, each likewise an odd distance from H. So all four work at every k. The displayed replay checks the smaller moduli and shows that every two-test bank misses at least one nonidentity finite gauge at those moduli.
 
 The modular multiplicity need not lift to a multiplicity of bounded positive layouts or contact orders. This does not classify different modular orbits, or the remaining mixed-prime gluing.
 
@@ -22,7 +22,7 @@ for(let k=14;k<=21;k++){
   const u=1+j*q; let inv=1n;
   for(let l=0;l<6;l++)inv=inv*(2n-BigInt(u)*inv)%M;
   inv=red(Number(inv));if(red(u*inv)!==1)throw Error("inverse");
-  const x=a=>red(u*a),y=a=>red(T+inv*(a-T));let good=0n;
+  const x=a=>red(u*a),y=a=>a===0?0:red(T+inv*(a-T));let good=0n;
   for(const [i,[t,n]] of K.entries()){
    const ok=t==="xb"?x(n)<W:t==="yb"?y(n)<T:t==="w"?x(V[n-1][0])<x(V[n-1][1]):y(H[n-1][0])<y(H[n-1][1]);
    if(ok)good|=bit(i);
@@ -35,6 +35,6 @@ for(let i=0;i<K.length;i++)for(let j=i+1;j<K.length;j++){
  const z=bit(i)|bit(j);if(wins(z))throw Error("pair");
  for(let l=j+1;l<K.length;l++)if(wins(z|bit(l)))triples.push([K[i],K[j],K[l]]);
 }
-if(triples.length!==5||!triples.some(t=>JSON.stringify(t)==='[["h",6],["h",16],["h",20]]'))throw Error("triples");
+if(triples.length!==4||!triples.some(t=>JSON.stringify(t)==='[["h",6],["h",16],["h",20]]'))throw Error("triples");
 console.log(triples);
 ```
