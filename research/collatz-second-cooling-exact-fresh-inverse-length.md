@@ -1,0 +1,21 @@
+# Second cooling after a long odd run has exact fresh length m
+
+Work with the shortcut Collatz map. Write x=2^m u−1 with odd u>0, so the initial odd run lasts exactly m, and assume m≥5. The second cooling landing exists on exactly one of the two odd residue classes modulo 4, namely 3^m u≡1 mod 4. Then the landing is y=(3^m u−1)/4, strictly above x and before any height drop. At this specific landing the **shortest fresh reverse arm to a smaller seed has length exactly m**, for **every** positive lift. Its source is
+```
+z = 3·2^(m−2)u−1 = 3(x+1)/4−1.
+```
+Here fresh means that the incoming edge at y is different from the named orbit's incoming edge. The result places no lower bound on arms entering other landings, and does not exclude a different meeting elsewhere.
+
+## Proof
+
+Use shifted height w=n+1 at reverse vertices. The odd inverse O acts by w↦2w/3, requiring 3|w (then the unshifted predecessor is odd); the even inverse E acts by w↦2w−1. The original incoming edge at y is even, so freshness forces O. It gives shifted height (3^(m−1)u+1)/2, larger than 2^m u for m≥5 and not divisible by 3. Another O is therefore illegal: E is forced next. This produces the pure shifted height 3^(m−1)u, with exactly the required powers of 3 to run at least m−1 further O steps. After q successive O moves its height is 2^q·3^(m−1−q)u. At q=m−3 this is 9/8 of x+1; at q=m−2 it is 3/4. The first two forced moves followed by O^(m−2) thus yield the advertised length and source. At each of the preceding budgets, replacing an O by E can only increase the result, since both affine functions increase and E(w)≥O(w) for w≥1. The greedy all-O suffix is legal throughout this budget, proving sharpness against all fresh reverse paths at this landing. The forward orbit increases through the odd run and halves to y>x; no earlier drop is possible.
+
+For example, 383 makes seven odd shortcuts, then two halvings to 1640. Its shortest fresh arm back to a smaller seed has length seven and starts at 287 (reverse word OEOOOOO). For m≥5 the optimal smaller source is 7 mod 8, hence is not itself a square. Requiring a square rival is a separate problem. The certificate covers precisely the half of each exact initial-run class where the second cooling landing exists, not every positive integer.
+
+## A general lower bound at other cooling heights
+
+For any even numbered cooling landing y≥x let a be the least integer with (2/3)^a(y+1)<x+1. Every reverse arm that reaches below x needs at least a odd moves, since E(w)≥w. The purely odd prefix is legal through min(m, v₃(y+1)) steps; before truncation at m the valuation comes from the landing index ℓ via v₃(2^ℓ−1)=1+v₃(ℓ) for even ℓ. This is the [all-odd phase test](https://github.com/eliottcassidy2000/math/blob/491e622d6e1fe4600bd6c357d8b10e45f508f057/research/collatz-even-cooling-all-odd-fresh-arms.md).
+
+If the all-odd prefix of length a is not legal, **no reverse arm of length ≤a+1 works** at that landing for x≥2. The only extra case is a odd moves and one even move. Its output shifted height is at least 2(2/3)^a(y+1)−1, regardless of the position of E. By the minimality of a, this is at least (4/3)(x+1)−1≥x+1. Thus a failed all-odd test costs at least two steps, even allowing mixed reverse words. This bound is local to a specified landing; the exact second-cooling result is often stronger.
+
+Archive pointers: [first common future vs first drop](https://github.com/eliottcassidy2000/abstract-structures/blob/main/concepts/guarded-computation/first-drop-first-join-ferrers-frontiers.md) motivates the target-specific comparison; [the signed table splice](https://github.com/eliottcassidy2000/math/blob/6ea08b352fbc58bff19fb41dc7b2075c5b470c40/research/collatz-two-sided-odd-tables-one-bit-seam-eighth-density.md) retains the actual incoming edge; [short reflection relations](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/pell-short-reflection-relations-and-disjoint-dyadic-banks.md) suggest removing an offset before pricing the size. Contrast the [third cooling square that has no fresh entry](https://github.com/eliottcassidy2000/math/blob/1879b7075c18679141eacf634d87860b56ae0e6f/research/collatz-shifted-square-third-cooling-live-square-dead-join.md). These are inherited test designs, not a proof of global descent.
