@@ -140,3 +140,7 @@ const [S,a,b,L]=run();
 if(S.join()!=='0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,2,2,4'||a!==31||b!==41||
  L.counts.join()!=='256,2048,4096,8192,8192,8192,8192,8192')throw Error('lift/Smith census');
 ```
+
+## Exact free-terminal points
+
+At infinite precision the terminal width still has valuation eight, so an odd unit scales it to the published width. Inversely scaling the heights preserves every tile area. The terminal height is then forced by the exact product equality, and fixed-terminal uniqueness just proved applies. Thus all exact free-terminal points in these two odd-side counts form **one odd-unit scaling orbit** of the published point. The mod-(2^K) translation of all nonsource heights used to connect terminal fibers at finite precision disappears as an independent exact direction: its shift is required to lie in every (2^{K-8}mathbb Z_2).
