@@ -43,3 +43,16 @@ On a specified refinement t≡t₀ mod 2^d, retain the two conditions on the **s
 These are necessary and sufficient by CRT because A is odd; every pair of local root classes gives a positive ray of roots, preserving the entire tape and the coarse or refined seed class. The exact prime-power count above applies with −2^(−r)B replaced by C. The dyadic test is truly independent only at the root level, not at the rival level. If a tape has all forward slopes >1, each produced sufficiently large seed stays above its starting height throughout. For a slope equal to 1 use the actual signed additive numerator instead.
 
 This isolates the forward read in the [depth-64 step-five census](https://github.com/eliottcassidy2000/math/blob/c44d62d6861101b7b82433ade2a8c22fdaba045b/research/collatz-depth64-earliest-chord-five-all-classes-square-rival-exclusion.md). It also separates the square chord of a free forward tape from [Hardy's fresh-meeting mod-3 obstruction](https://github.com/eliottcassidy2000/math/blob/9ea5c65f0c55296eb6569e56ce1a2bdb6ef6efe3/research/collatz-minus-adjacent-square-seed-companion-chord-mod3.md): introducing the already fixed square seed and square companion adds constraints this free-root lemma does not preserve.
+
+## Two signed shores: exact simultaneous count
+
+Following [Euler's signed same-address examples](https://github.com/eliottcassidy2000/math/blob/f701b847f8e7364cc2909ef4a28a4381b311808e/research/collatz-signed-raw-chord-exclusion-same-address.md), pair reflected dyadic cylinders. For a plus seed n≡n₀ mod 2^(h+d), require the minus seed to be ≡−n₀ there. Their chord residues are opposite modulo M=A·2^d in the coordinates of the preceding section: reflection sends the signed affine map and the chord to their negatives, and shifting either seed by 2^(h+d) changes its chord by M. The two nonnegative seeds can be chosen independently in the paired cylinders; they are not asserted to be literal negatives as positive integers.
+
+The number of pairs of root residues mod M is the product of these factors. For odd p^v exactly dividing A and w=v_p(C):
+     
+- if w≥v, the joint factor is p^(2floor(v/2));
+- otherwise it is 4p^w precisely when w is even, p≡1 mod4 and (C/p^w | p)=+1, and zero otherwise.
+     
+For the 2-part, if C=0 mod 2^d the factor is 2^(2floor(d/2)); if C=2^(d−1) mod 2^d and d is odd it is 2^(d−1); otherwise it is zero. Indeed when v₂(C)<d, strip the common valuation, which must be even; simultaneous unit roots of b and −b are possible only at remaining precision one since odd squares are 1 mod 4. This includes d=0 via the zero case. A modulus on the chord may equivalently be read using another refinement of the seed coordinate, but must not be mistaken for that seed modulus.
+
+Consequently if h and o are both even, A is a sum of squares with relatively prime bases, so every odd prime divisor is 1 mod 4 and the odd-prime two-shore gate is exactly the single-shore gate. The dyadic factor can still split the signs. In the k=4,r=2 example both unrefined signed rails genuinely survive: plus chord endpoints 1103 and 1397 give 50²; minus endpoints 177 and 223 give 20² (m=11). This does not retain the rival square mark.
