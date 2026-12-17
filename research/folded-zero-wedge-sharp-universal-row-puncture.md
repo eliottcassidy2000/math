@@ -1,0 +1,11 @@
+# Exactly half the universal folded-row core must be punctured, up to one row
+
+For target distance d≥2, let the universal core be all labels 2,…,4d−4 (all can be proper divisors of a single sufficiently divisible modulus). By the [finite-core result](https://github.com/eliottcassidy2000/math/commit/d46b705399c4961e91738ee2731f0d05db92b5fa), larger labels never conflict with any label at target d. Within the universal core the largest simultaneously recoverable family has **2d−2 rows**. Thus the worst-case number of row deletions, over all moduli using their full folded column bank, is exactly **2d−3**.
+
+Write D(a,b)=floor(a/2)+floor(b/2)−2 floor(gcd(a,b)/2). A conflict is D<d. Labels below d form a clique, so at most one survives. Among labels d,…,4d−4 there are d−1 disjoint conflicting pairs (b,2b) with d≤b≤2d−2, since D(b,2b)=ceil(b/2)≤d−1. Alone these upper labels can therefore supply at most 2d−2 survivors. To include any low survivor a<d, at least one additional upper slot must be lost.
+
+Take the least multiple m of a with m≥2d−1. Then m≤2d+a−2. If m is odd, it is a singleton outside the paired slots: it exceeds 2d−2 and is not an even double. It is within the core for d≥3, and D(a,m)=floor(m/2)−floor(a/2)<d. If m=2b, then d≤b≤2d−2 and D(a,2b)=b−floor(a/2)<d. Moreover gcd(a,b)≥a/2, so D(a,b)≤floor(b/2)+1≤d−1 for d≥4 using b≤(3d−3)/2. At d=3 the only low label is a=2 and m=6, and D(2,3)=1. Thus the entire (b,2b) slot is unavailable. At d=2 there are no low labels and the paired-slot bound already applies.
+
+The upper bound is attained by {2,2d−1} together with every integer from 2d+1 through 4d−4. Among labels at least 2d−1 none divides a larger one in that interval, and every larger label is at least 2d+1, giving D≥d. Row 2 conflicts with none of them: for odd b its distance is 1+floor(b/2), and for even b the distance is b/2−1. The displayed family has 2d−2 members, including the case d=2.
+
+For an arbitrary modulus, discard the core labels outside this explicit family, retaining every available larger label. The number discarded is at most 2d−3. For a modulus in which all core labels are proper divisors, the upper bound on independent sets forces all 2d−3 deletions. This optimizes row count with the *full* folded read bank; optimizing a smaller selected column bank remains a different problem.
