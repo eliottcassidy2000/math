@@ -6,7 +6,7 @@ Normalize a symmetrized draw by sqrt(2) to have variance one. Put X=(U²−1/3)/
 
     sqrt(1−τ) G + sqrt(τ/m) (W_1+⋯+W_m).
 
-These are permissible profiles: zero retained weights versus m equal surviving weights, with Gaussian shares 1 and 1−τ. All displayed summands are independent. An estimator of the Gaussian share to error less than τ/2 with success probability bounded above one half would give a test of this pair.
+These are permissible profiles: zero retained weights versus m equal surviving weights, with Gaussian shares 1 and 1−τ. All displayed summands are independent. An estimator of the Gaussian share to error less than τ/2 with success probability bounded away from one half on the successful side would give a test of this pair.
 
 ## Lower bound by smoothed replacement
 
