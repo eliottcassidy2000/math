@@ -9,7 +9,7 @@ Let q be the least prime factor and H=N/q. Exactly these lines require height H:
 [1:kH] and [kH:1] for k=1,...,q−1;
 and, only if q∤H, [q:H] and [H:q].
 ```
-Thus the count is 2(q−1) if q² divides N and 2q otherwise. In particular among the p^h+p^(h−1) lines at p^h, h≥2, only 2(p−1) are extremal.
+Thus the count is 2(q−1) if q² divides N and 2q otherwise. In particular among the p^h+p^(h−1) lines at p^h, h≥2, only 2(p−1) are extremal. That prime-power count also appears independently [here](https://github.com/eliottcassidy2000/absolute-shtuka/blob/0dd3801e033e1e05307f8a1c09694bf9e5fd9d69/sources/project11-fixed-product-sharp-direction-basis-height.md); the mixed composite lines and determinant-pair count are distinct extensions.
 
 **Single chart.** Suppose x is a unit at all primes, so y≡c x mod N. Inspect the q residues 0,c,...,(q−1)c around the circle. If a pair coincides, choose its index difference and y=0. Otherwise, unless all circular gaps are exactly H, two residues are separated by less than H. The index difference is positive, below q, hence a unit modulo N; the signed circular difference gives y. Dividing their common gcd preserves the line. Since q−1<H, this yields height <H. Equal circular gaps mean the set is the subgroup of order q (it contains zero), and c=kH with 1≤k<q. All allowed y are then nonzero multiples of H, and one can attain y=H by choosing x inverse to k mod q. The same argument works interchanging x and y. The two extremal lists are disjoint.
 
