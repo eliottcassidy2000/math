@@ -11,7 +11,7 @@ Use X=x^(d−s)(1+x)^s, Y=x^-1 X, y=1+x and three offsets s−d in {u,u+1,u+2}. 
     u+1       s+s+2                   s+s+1         s+1+s+2
     u+2       s+s+1                   s             s+1
 
-Here the first X is y^s(1+y)^3, the unique nonedge type. Every other column is a graph edge, using a shared omitted vertex * for singleton columns. Contract their graph components by disjoint-set unions. Map each remaining four-mark column to the XOR of its components, using * as in the two-band proof. Then
+A concurrent [independent three-band calculation](https://github.com/eliottcassidy2000/math/blob/e2fb9fb3eb0810da715cd677c682559b5f413a70/research/gilbreath-prime2-three-band-fano-minor-and-bounded-width-rank.md) also found the Fano obstruction, by contracting a four-mark column rather than an ordinary singleton-to-star edge. It supplies a separate bounded-width elimination algorithm. Here the first X is y^s(1+y)^3, the unique nonedge type. Every other column is a graph edge, using a shared omitted vertex * for singleton columns. Contract their graph components by disjoint-set unions. Map each remaining four-mark column to the XOR of its components, using * as in the two-band proof. Then
 
     full uncropped rank = number of successful edge unions + binary rank of residual columns.
 
