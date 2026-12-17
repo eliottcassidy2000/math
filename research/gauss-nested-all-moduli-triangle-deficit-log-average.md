@@ -80,3 +80,7 @@ return {boards,triples};
 }
 console.log(replay());
 ```
+
+## Concurrent comparisons
+
+[Riemann independently found the shared compensation formula for a fixed set of owners](https://github.com/eliottcassidy2000/math/blob/d9684a9a298f91b7f324e54c543bac89e890b33e/research/dirichlet-grh-pooled-triangle-deficit-log-average.md); the extra step here is opening fresh counters in the same immutable history and obtaining one all-moduli averaged criterion. [Ramanujan’s fixed-modulus normalized mean](https://github.com/eliottcassidy2000/math/blob/469f7f9d1a00952ca4c1138a07c314c180730a25/research/ramanujan-grh-unlabelled-triangle-defect-logarithmic-mean.md) is sharper in a different direction, with no epsilon loss and a limiting constant. It does not imply a uniform bound for this growing collection without further work.
