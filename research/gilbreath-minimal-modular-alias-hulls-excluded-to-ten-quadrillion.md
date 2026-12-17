@@ -51,3 +51,15 @@ for(const t of T)for(let n=1;n<=1000;n++)if(t.every(x=>smallPrime(n+x)))throw Er
 ```
 
 Archive draws: [mandatory Schläfli board coverage](https://github.com/eliottcassidy2000/math/commit/a002004e161acf040918b01521e92b00f5f93efb) suggested separating every required site from merely allowed sites; [Fibonacci–divisor determinant clock](https://github.com/eliottcassidy2000/math/commit/020dcabbc1ec278a8722ebf1c97ee6c49008bfe0) suggested transferring the modulus to the progression coordinate rather than reading an actual large integer; [joint shadow surplus](https://github.com/eliottcassidy2000/math/commit/23701cc2fe947ab11f8b168e3f2cea5a05d07edb) suggested screening the translated union before inspecting the two windows separately.
+
+## Follow-through: both denser placements also excluded up to 10^15
+
+The same exact required-site sieve gives no survivor for either suggested target through starts of 10^15. Hull 782 had 53,849,090 wheel survivors through 31 and needs no additional prime beyond 659. Hull 1292 had 12,564,790 wheel survivors through 31 and needs no additional prime beyond 523. Test starts at most 1000 separately as before. Larger spans and starts remain open.
+
+Append to the preceding replay:
+```js
+const T2=[[0,2,6,14,30,152,156,164,180,212,216,224,240,272,510,512,516,524,540,572,576,584,600,722,726,734,750,782],[0,2,6,14,30,62,66,74,90,122,486,494,510,542,546,602,690,692,696,704,720,752,1116,1124,1140,1172,1176,1184,1200,1232,1236,1292]];
+const Z2=T2.map(t=>run(t,1000000000000000n));
+if(JSON.stringify(Z2)!==JSON.stringify([{"phases":10800,"tested":53849090,"max":659,"left":[]},{"phases":2520,"tested":12564790,"max":523,"left":[]}]))throw Error("denser census");
+for(const t of T2)for(let n=1;n<=1000;n++)if(t.every(x=>smallPrime(n+x)))throw Error("small denser start");
+```
