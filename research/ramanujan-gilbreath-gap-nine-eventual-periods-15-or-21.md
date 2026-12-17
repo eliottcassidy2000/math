@@ -19,6 +19,13 @@ At period 21, pump the common-wheel edges 4↔67 and 16↔121 by multiples of L.
 
 This is a wheel-admissible tape result, not a consecutive-prime realization or a proof of Gilbreath.
 
+
+### The minimum period with one exception
+
+The least shared-start period permitting a single exception is **105**: report 1 on residues 1,3,4,8 mod 15 and on residue 12 mod 105, except report 0 at actual 16. Substitute `x=>x!==16&&(x%105===12||[1,3,4,8].includes(x%15))` for bit in the same replay.
+
+If a working period m<105 is divisible by 15, then gcd(m,L)=15, so the pumped 8↔27 and 16↔61 edges still force both 12 and 16 to be exceptions. If 21 divides m, gcd(m,L)=21 and all three lower bounds still apply. Zero exceptions are impossible at any period by the [16↔x all-moduli family](https://github.com/eliottcassidy2000/math/blob/70c37dbcafbe677a47eeea0730cc4de4464c2744/research/gilbreath-fourgram-gap-nine-no-periodic-read.md). The period/exception Pareto frontier is therefore (15,2) and (105,1).
+
 ### Replay
 
 Append to the linked generator with `keep` and `ex`.
