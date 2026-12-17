@@ -58,3 +58,56 @@ for(const [a,b,V] of keep.values()){
 }
 if(!residual)throw Error("missing residual check");
 ```
+
+## Sharp eventual period and the two forced exceptional values
+
+Two independent simplifications found the same economical rule: return 1 on residues
+{1,3,4,8} mod 15, flip actual 12 to 1 and actual 16 to 0 (see [independent proof](https://github.com/eliottcassidy2000/math/blob/c9d85f131681d2eba5387aa3207f4afbed0947c7/research/hardy-gilbreath-one-bit-nonmonotone-gap-nine-coloring.md)). The preceding residual replay also verifies that rule if substituted for bit.
+
+**15 is the smallest eventual period** of any universal binary slot-9 sensor. And when the eventual period is 15, **12 and 16 must both be exceptions**. These are lower bounds even against completely arbitrary finite exception sets; the witnesses below require a shared wheel start.
+
+Write L=111546435, the product of the odd primes through 23. In a witness with ninth-gap values a and b, replace every occurrence of its larger value b by b+L·t, t≥1. For the moving rows in the replay this gives compatible ambiguous records at every t: the deck identity is symbolic, the prime wheels through 23 see no change, and there are at most 28 sites in the union for every larger prime. Opposite first-hit depths along each ray are checked by formal affine folding on t≥1. Thus a witness a↔b gives a literal infinite progression of adjacent values for a.
+
+Two anchor values joined to progressions b and c must have the same bit if gcd(m,L) divides b−c and the bit is eventually m-periodic. The progressions then hit a common residue mod m with arbitrarily large values, where finite exceptions cannot help. For m from 1 through 14 the possible gcd values are 1, 3, 5, 7, 11 and 13. In all cases this forces 4 and 10 to have the same bit, contradicting the literal 4↔10 witness:
+
+| gcd | progressions inducing equal anchor bits |
+|---|---|
+| 1 or 3 | 4↔67 and 10↔79 |
+| 5 | 4↔67 and 8↔27; 8↔69 and 10↔79 |
+| 7 | 4↔97 and 8↔27; 8↔9 and 10↔79 |
+| 11 | 4↔97 and 8↔9; 8↔69 and 10↔124 |
+| 13 | 4↔97 and 10↔19 |
+
+For m=15, the 16↔61 progression stays in 16's own residue class, forcing an exception at 16. The literal edges 6↔8 and 6↔12 force actual 8 and 12 to agree. The 8↔27 progression has residue 12, forcing actual 12 to disagree with its eventual residue color. These two arguments do not assume any particular bits assigned to the anchors.
+
+```js
+const rows=[["4,10",[1,2,4,8,10,8,10,23,4,8,10,23,1],[1,2,4,8,10,23,4,8,10,8,10,23,1]],["4,67",[1,2,4,8,16,2,4,8,67,8,16,2,4],[1,2,4,8,67,8,16,2,4,8,16,2,4]],["10,79",[1,2,4,8,10,8,10,8,79,8,10,8,1],[1,2,4,8,10,8,79,8,10,8,10,8,1]],["8,27",[1,2,4,8,10,8,10,8,27,10,8,10,2],[1,2,4,8,10,8,27,10,8,10,8,10,2]],["8,69",[1,2,4,8,10,8,10,8,69,10,8,10,2],[1,2,4,8,10,8,69,10,8,10,8,10,2]],["4,97",[1,2,4,8,16,2,4,8,97,8,16,2,4],[1,2,4,8,97,8,16,2,4,8,16,2,4]],["8,9",[1,2,4,8,10,8,10,8,9,10,8,10,8],[1,2,4,8,10,8,9,10,8,10,8,10,8]],["10,124",[1,2,4,8,10,8,10,8,124,8,10,8,4],[1,2,4,8,10,8,124,8,10,8,10,8,4]],["10,19",[1,2,4,8,10,8,10,8,19,8,10,8,4],[1,2,4,8,10,8,19,8,10,8,10,8,4]],["16,61",[1,2,4,8,16,2,4,8,61,2,4,8,1],[1,2,4,8,61,2,4,8,16,2,4,8,1]],["6,12",[1,2,4,8,6,12,12,12,6,12,12,6,40],[1,2,4,8,6,12,12,6,12,12,12,6,40]],["6,8",[1,2,4,8,6,6,6,85,8,6,6,85,2],[1,2,4,8,6,6,85,8,6,6,6,85,2]]];
+const L=111546435, P=[2,3,5,7,11,13,17,19,23];
+const deck=w=>JSON.stringify([w.slice(0,4),w.slice(-4),w.slice(3).map((_,i)=>w.slice(i,i+4).join()).sort()]);
+function depth(w){let i=0;while(w.length&&w[0]===1){i++;w=w.slice(1).map((x,j)=>Math.abs(x-w[j]));}return i;}
+function affineDepth(w,b){
+ let v=w.map(x=>[x===b?L:0,x]),d=0;
+ while(v.length){
+   const [a,c]=v[0];
+   if(a===0&&c!==1)return d;
+   if(a!==0){if((a+c-1)*a<=0)throw Error("wall root");return d;}
+   d++;
+   v=v.slice(1).map(([u,z],j)=>{let s=u-v[j][0],p=z-v[j][1];
+    const k=Math.sign(s+p)||Math.sign(s);if(k*s<0)throw Error("sign changes");
+    return [k*s,k*p];});
+ }
+ return d;
+}
+const forever=[];
+for(const [k,u,v] of rows){
+ const [a,b]=k.split(",").map(Number);
+ if([u[8],v[8]].sort((a,b)=>a-b).join()!==k||deck(u)!==deck(v)||depth(u)===depth(v))throw Error("pair");
+ const offs=w=>w.reduce((s,x)=>[...s,s.at(-1)+2*x],[0]);
+ const X=offs(u).concat(offs(v));
+ if(P.some(p=>new Set(X.map(x=>x%p)).size===p))throw Error("wheel");
+ if(["4,10","6,12","6,8"].includes(k))continue;
+ if(affineDepth(u,b)===affineDepth(v,b))throw Error("no infinite edge");
+ forever.push([a,b]);
+}
+if(forever.length!==9)throw Error("ray count");
+```
