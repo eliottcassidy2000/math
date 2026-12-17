@@ -27,3 +27,10 @@ They leave all marked forms nonzero mod their guard primes: each marked differen
 Apply the finite-complexity prime-pattern asymptotic of [Green–Tao](https://annals.math.princeton.edu/2010/171-3/p08), with the [Green–Tao–Ziegler inverse theorem](https://annals.math.princeton.edu/2012/176-2/p11) and [Green–Tao Möbius orthogonality](https://annals.math.princeton.edu/2012/175-2/p03). In the two fresh progression variables the slopes remain pairwise nonproportional. In a box [X,2X]² the forms are positive of order X (for the fixed word and buffers). The prime count is asymptotic to a positive constant times X²/(log X)^n; prime powers do not affect this count, since a fixed form taking prime-power values contributes O(X^(3/2)log X) lattice points at most. For large X all guarded values are larger than their fixed divisors, so are composite. This proves the claimed realization for every word, including the entire 2^(m−1) family at length 4m, one fixed word at a time.
 
 The crucial cost is that the total span grows with Q, while the guards cover only finitely many named offsets from the marked primes. The argument cannot hold Q fixed (the prime forms would become parallel), nor does it fill the growing interiors with composite guards. The [consecutive lift by Dickson](https://github.com/eliottcassidy2000/abstract-structures/blob/6b41d7c168a7fbe14730c665de391c36ede735c7/research/gilbreath-two-return-words-admissible-at-every-prime.md) addresses exactly the step this theorem leaves open.
+
+## Checked examples with B=3
+
+- `+--+`, Q=15: 14699, 14759, 14821, 14851, 14879, 14939. The first marked interval has 8 extra primes.
+- `++----++`, Q=5985: 1640741, 1664681, 1688623, 1724537, 1760449, 1784389, 1808327, 1820293, 1832261, 1856201. The first marked interval has 1656 extra primes.
+
+Trial division checks both the marked primes and each of their six buffered neighbors. These are examples, not earliest-start claims.
