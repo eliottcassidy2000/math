@@ -20,6 +20,8 @@ Here the first free coordinate is the pressure anchor in both, the second in rot
 
 **Proof.** The reference rotation row forces conj(b)=−at. Every other row then reads aE. The translation contraction, retaining the same reference and substitution, is aV+cW. Its chosen real coordinate gives c=−ηa and the remaining reads are aL. The simultaneous tests reduce to exact scalar annihilator ideals. Changing the chosen unit coordinate of W cannot change s: it computes the divisibility of the class of V in the free quotient S^loops/RW. Divisibility in a quotient does not require discarding the named representative used in the elimination.
 
+On a channel with cutoff d, reduction from N+u to N multiplies the normalized a-coordinate by p^[max(N+u−d,0)−max(N−d,0)], then reduces in R/p^min(N,d). This is read directly from the marked embedding. Thus even when the cyclic group has stabilized in size, the precision transition is multiplication by p^u, not the identity. The literal map matters, not just the two invariant-factor lists.
+
 ## Both delays can be independently prescribed while pressure stays identical
 
 For any prescribed r,s≥0, use three marked loops and set
