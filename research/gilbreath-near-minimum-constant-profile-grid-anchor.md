@@ -27,3 +27,13 @@ Here δ=8(1−R) or 8(1+R) according to orientation; its odd factors are those o
 One can also retain the [inert-prime correction](https://github.com/eliottcassidy2000/math/blob/b274f6b3cdc8fa76ef9287287de274007ee5ddcb/research/gilbreath-quarter-wheel-inert-prime-log-saving.md) before maximizing the exceptional factor. At nonexceptional p≡3 mod4 its multiplier is θ_p=(p−3)/(p−1), while elsewhere use θ_p=1. Thus a sharper bound keeps a factor 1/√log(2z) outside and replaces the max by max_(|s|≤D_C) ∏_(7≤p≤z,p|3q+s)(2/θ_p). This uses exactly the same profiles; it does not require an average over the exceptional register.
 
 The key distinction is that ordinal markers carry a useful inverse constraint once the first low half-gap is named. Picking one of a fixed grid of physical gap levels can replace broad anchor charging, while preserving arithmetic tests on a real prime anchor. None of this controls arbitrary prime-gap arrays or the wall at prime 2.
+
+## Allowing the opening length to vary on a dyadic interval
+
+For openings of any integer length T≤N≤2T, use a common cutoff z=floor(min(c_C T,log X/4)). Summing the constant-profile bound gives
+```
+O_C(T √log(2z) · 4^(−π(z)))
+```
+for the fraction of starts admitting at least one such length. The extra payoff over summing a worst-case exceptional register is obtained by the [bulk-discriminant divisor average](https://github.com/eliottcassidy2000/math/blob/4866e03d06481a686eca7fc0eb2909165791b605/research/heraclitus_near_minimum_opening_bulk_discriminant_lock.md), now with *no earlier profile factor T*. Indeed the maximum over the constant list of s is bounded by its sum. Fix a shift s. As q ranges over O(T) consecutive integers, each admissible squarefree divisor d of 3q+s restricts q to a single residue class mod d (all its primes are ≥7). When expanding the weight product, only d=O_C(T) can occur, since 3q+s is nonzero of that size. Thus the number of q is O_C(T/d), absorbing the endpoint term. The weighted average is at most O_C(T) ∏_(7≤p≤z)(1+(2/θ_p−1)/p)=O_C(T log(2z)). Multiplying by the inert-prime inverse square root proves the bound. There are at most two N for each q, which changes only the constant.
+
+The independent [deterministic grid of prime ranks](https://github.com/eliottcassidy2000/math/blob/06d5474c677caf9dd6e363239262d0d3ff0d2167/research/gilbreath-near-minimum-deterministic-anchor-grid.md) removes the same fixed-length factor in another way: it chooses among a constant list of ordinal indices. The grid here is in the physical half-gap sum, then uses the first affine estimate to recover bounded ordinal uncertainty. Either construction combines with the divisor average for the same variable-length result.
