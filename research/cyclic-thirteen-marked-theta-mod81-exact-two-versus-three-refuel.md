@@ -41,7 +41,7 @@ function lift(B,M,L){
  const er=B.map(w=>w.reduce((z,x)=>z+x)).concat(sch(B,3*M));
  if(er.some(x=>x%M))throw Error("prior precision");
  const T=er.map(x=>m(-x/M,3)),basis=[];
- const red=(v,w)=>{v=v.slice();for(const b of basis){const x=v[b.k];if(x){for(let i=b.k;i<v.length;i++)v[i]=m(v[i]-x*b.v[i],3);if(w)for(let i=0;i<w.length;i++)w[i]=m(w[i]-x*b.w[i],3);}}return v;};
+ const red=(v,w)=>{v=v.map(x=>m(x,3));for(const b of basis){const x=v[b.k];if(x){for(let i=b.k;i<v.length;i++)v[i]=m(v[i]-x*b.v[i],3);if(w)for(let i=0;i<w.length;i++)w[i]=m(w[i]-x*b.w[i],3);}}return v;};
  L.forEach((x,i)=>{const w=L.map((_,j)=>+(i===j)),v=red(x.col,w),k=v.findIndex(Boolean);if(k>=0){const t=v[k];basis.push({k,v:v.map(x=>m(t*x,3)),w:w.map(x=>m(t*x,3))});basis.sort((a,b)=>a.k-b.k);}});
  const rest=C.filter(x=>!L.includes(x));const choose=(extra)=>{
   const t=T.slice();for(const [i,c] of extra)for(let j=0;j<t.length;j++)t[j]=m(t[j]-c*rest[i].col[j],3);
