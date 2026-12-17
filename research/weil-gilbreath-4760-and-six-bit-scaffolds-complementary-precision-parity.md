@@ -39,7 +39,7 @@ const pf=x=>x.reduce((a,v)=>[...a,a.at(-1)+v],[0n]);
 const val=x=>x===0n?99:(x<0n?val(-x):(x&-x).toString(2).length-1);
 function rows(X,Y){const R=[];while(X.length){R.push(X);const A=[],B=[];
  for(let i=1;i<X.length;i++){
-  const dx=X[i]-X[i-1],dy=Y[i]-Y[i-1];if(dx*dy<0n||(!dx&&dy))throw Error("unstable sign");
+  const dx=X[i]-X[i-1],dy=Y[i]-Y[i-1];if(dx*dy<0n||(!dx&&dy)||(dy-dx)*dx<0n)throw Error("unstable sign");
   A.push(dx<0n?-dx:dx);B.push(dy<0n?-dy:dy);
  } X=A;Y=B;
 }return R;}
@@ -48,7 +48,8 @@ for(let i=0;i<2;i++){
  const R=mk(i,q0).map((w,j)=>{
   const A=rows(w,mk(i,2n*q0)[j]), B=rows(mk(i,2n*q0)[j],mk(i,4n*q0)[j]);
   const left=A.map(r=>r[0]);
-  if(left.findIndex((x,j)=>j&&x<left[j-1])!==2+j)throw Error("drop");
+  const later=B.map(r=>r[0]), f=2+j;
+  for(let t=1;t<=f;t++){const x=left[t]-left[t-1],y=later[t]-later[t-1];if(t<f?(x<0n||y<x):(x>=0n||y>x||left[t]<=0n||later[t]<left[t]))throw Error("drop");}
   return A.flatMap((r,k)=>r.map((x,l)=>{
    const a=(B[k][l]-x)/q0,b=x-q0*a;
    if(B[k][l]-x!==q0*a||b<=-q0||b>=q0)throw Error("affine");
