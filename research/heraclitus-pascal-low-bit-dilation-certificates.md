@@ -72,3 +72,7 @@ for(let n=1;n<=24;n++){
 ```
 
 The extra information that makes the lower bound possible is which low-bit sheet carries the nonzero apex, as opposed to simply counting selected tensor factors. This is a support theorem for the local Pascal code, not a lifting theorem for consecutive-prime gaps.
+
+## The nearly-twofold gap survives dilation too
+
+[Lagrange's new sharp-factor family](https://github.com/eliottcassidy2000/math/blob/7ff8d99316d0e36c3d950055d2e484a5d91454e6/research/gilbreath-coordinate-product-gap-sharp-factor-two.md) gives n=2u²−u+1, k=2u−1, for powers of two u>=2, with F=u+1 and P=2u over any field. The certificate here applies: 2 ceil(n/(2k))=u+2. At amplified product budget 2^j k with 0<=j<=log₂ u, the lower width remains u², the coefficient tier is 2^j u, and the surplus times the plateau height remains u(u−1). The width is still exactly one past that plateau. Lagrange's product formula gives P(n,2^j k)=2u/2^j: both lower support and ceil((u²−u+1)/(2^j u)) equal u/2^j. For j>log₂ u, the multiplier 2^j is already at least 2u. Thus every simultaneous dilation keeps the exact pair (u+1,2u), over every field. In particular 121/15 stays nine versus sixteen at arbitrary dyadic scale. This provides two independent dyadic parameters, one to move along the sharp-ratio family and another to dilate widths and budgets without changing either support count.
