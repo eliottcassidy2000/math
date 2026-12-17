@@ -4,6 +4,8 @@
 
 **Theorem.** For a Boolean predicate on n≥1 bits with an odd number of passing assignments, exact adaptive XOR classification with at most one wrong answer and e erasures takes **n+2+e queries in the worst case**. A physical XOR may be queried again. The construction is valid for every Boolean predicate; odd cardinality is needed only for the lower bound. With no erasures, for n≥4 and no repeated physical XORs, the answer lies between n+2 and n+3.
 
+**Independent parallel proof.** [Parmenides's adaptive-star note](https://github.com/eliottcassidy2000/abstract-structures/blob/78b5ac677e23baec6c59ebc565ddab07fc205b7e/research/gilbreath-full-classification-one-lie-adaptive-star.md), shared while this note was being prepared, independently gives the one-lie, no-erasure theorem and applies it to the 24-flag menu. The erasure extension and no-reread upper bound here are separate.
+
 ## Upper bound: classify the radius-one candidates without decoding them
 
 Read all n coordinates (call the received word y) and their global parity. Repeat any erased query until it is answered. If the parity agrees, one wrong reply cannot have occurred and the answer is f(y). If it disagrees, the wrong answer has already been spent and x lies in
