@@ -31,3 +31,19 @@ At binary collar width n, use the initial segment I=[0,n−1] with binary-subset
 2^floor(r/2) + 2^ceil(r/2) − 2.
 ```
 Indeed the staircase minimizes C+V at a power-of-two corner, and the balanced coordinate products attain this corner. For example the marked apex-one branch cannot appear below deficit 10 at width 32 or deficit 22 at width 128. Thus many top contact shells come wholly from a homogeneous apex-zero code, not from two independent edge tests. This is a local binary-collar theorem, not an estimate on prime occurrences.
+
+## Equality on every downset: coordinate factorization
+
+The product inequality is an equality precisely when the coordinates split as S and its complement, the downset is a Cartesian product I=K×J along that split, and the function on I is the indicator of the empty K coordinate. Indeed the coefficient vector then has coefficients (−1)^|s| on K×{empty} and no others, while the value vector is supported on {empty}×J. The set S can be chosen to consist of the coordinates appearing as nonzero singleton coefficients; unused coordinates can be dropped.
+
+For necessity, use the same induction. If the upper constant does not cancel, equality forces B=0 (the lower values are nonempty). The upper restricted input must retain all A nonzero coefficients, and both slices must attain equality. Their sets S are the same, since the same coefficient support survives. Their K factors are also the same, since the induction identifies K with that coefficient support. Gluing the two complementary-coordinate factors gives the asserted product.
+
+If the upper constant cancels, equality forces the upper output to vanish and the lower output to be supported inside I_1. In particular a_1=−a_0 restricted. Write the lower equality split as I_0=K_0×J_0 on coordinates S_0 and its complement. The upper support split uses S_1⊆S_0; any coordinate in S_0 outside S_1 is absent from I_1, because otherwise its singleton would survive restriction. The upper slice contains {empty}×J_0 and is contained in I_0, so its complementary factor is precisely J_0. Thus both slices have the same J factor. The new S comprises S_0 plus the splitting coordinate; the function remains an indicator of the empty S coordinate. The empty-upper-slice case just discards an unused variable.
+
+For the prefix I=[0,n−1], write n=2^t w with w odd. The t low coordinates are free. If w>1 all active coordinates of the odd core belong to **one indecomposable factor**. To see that, put m=w−1. For every zero bit i below the most significant bit of m, the mask consisting of i and all set bits of m above i is a minimal forbidden set. It contains the most significant bit. In particular the forbidden set at i=0 gathers **all** set bits of m, since m is even. Every other active core coordinate is therefore connected to that set through a forbidden set. A minimal forbidden set in a Cartesian product must stay on one factor. This proves indecomposability.
+
+Consequently the complete list of equality support-size pairs at width n is
+```
+(2^j, w·2^(t−j)) and its reverse, 0≤j≤t.
+```
+For odd widths this gives only (1,n) and (n,1); for width 24 it gives (1,24),(2,12),(4,6),(8,3) and their reverses. At width 24 the last pair is unbalanced compared with (4,6), which is the equality split with smallest sum. This is an exact factorization of a Pascal support budget, not a geometric explanation of a 24-piece tiling.
