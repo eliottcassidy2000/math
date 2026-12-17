@@ -28,6 +28,14 @@ To verify the tapes, until time r the leftmost half-height is zero after the ini
 
 For a version where the entire meeting row has arbitrary width, begin with complementary half-gap tails in {1,2}, starting (1,2) and (2,1). Their D-rows are identical. Apply r times the inverse I defined by I(a)_0=1 and I(a)_(i+1)=I(a)_i+a_i, so D I(a)=a. Prepend the common odd wall input 1 after doubling each half-gap tail. Before lateral time r both inputs to a healthy wall are 2. At time r one fails, and the common lateral 2 at time r+1 resets both walls to 1. The entire meeting row is identical and may have any finite width or be infinite. The price for this wide-seam construction is no uniform top cap as r varies. Neither synthetic family is claimed prime-realizable.
 
+## The smallest local consecutive-prime seam: a mod-3 veto and a survivor
+
+For this separate *interior* model, use the normalized half-gaps of four actual consecutive primes. Start with (1,b,c), where b and c are positive even numbers; the odd left entry is normalized height 1. The next row is (b−1,|b−c|). If b=2, a safe last height of 1 forces c=2 or 4. The case c=2 has offsets 0,2,6,10, exhausting mod 3 (and the exceptional start at 3 includes 9). Thus every healthy four-prime tape of this shape with a final 1 has c=4 and right parent 2.
+
+A crossing tape with that **same** right parent 2 and final 1 would have b=4, since b−1 must be 3. But the first three offsets 0,2,10 exhaust mod 3 already. The exceptional start at 3 skips intervening primes, so a shared right-height-2 gluing obstruction is impossible for actual consecutive primes at this shortest size.
+
+If only the terminal 1 is shared, a real rival survives. The lower bound b≥6 after the mod-3 veto and c≥2 gives span at least 18; `659,661,673,677` attains it, with half-gaps (1,6,2), then (5,4), then (1). The healthy tape `1997,1999,2003,2011` has half-gaps (1,2,4), then (1,2), then (1), attaining its necessary span 14. Primality and consecutivity of these rows are directly verified by trial division of the integers in the two spans. These are interior normalized tapes, not late failures at the prime-2 wall.
+
 ## What to glue
 
 A contiguous block that is entered with a certified clean wall needs only a nullable first-danger address for its lateral trace: the first t in the block with B_t≥4. Gluing two such block summaries chooses the leftmost non-null address, shifted onto the common clock, and adds one wall step. Validate shared seam entries at their named addresses; matching endpoints alone is not a check of the inputs. At an already-certified matching seam, one additional past-failure bit is necessary and sufficient for the yes/no survival question; retain the first failure address, rather than just the bit, if a later certificate must return its exact position. This uses the live-state invariant W=1, not a claim that the prime lateral trace is always safe.
