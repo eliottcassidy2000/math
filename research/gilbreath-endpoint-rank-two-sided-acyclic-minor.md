@@ -55,3 +55,42 @@ const A=[7,3,4];if(Math.abs(score(A).W-2)>1e-9)throw Error("sharp");
 console.log({nchecked,orderChecks});
 if(nchecked!==4165||orderChecks!==98697)throw Error("census");
 ```
+
+## Combine both methods on one marked minor
+
+One can improve on taking the larger bound, by measuring adjacent-swap activity of the **two-sided** rule rather than the original one-sided rule. Let W be its expected count. For each pair i,j, conditional on adjacency, let η' be the chance that the orientation changes the count. Then
+```
+r >= W + sum_(i<j) η'_(i,j)/(2m).
+```
+The proof is the same disjoint-pair orientation argument, now applied to this new minor: each pair orientation can change only the total of its own two contributions, because the earlier index sets of all other positions are unchanged. Optimizing disjoint adjacent pairs simultaneously, then averaging the two pair partitions, gives the bound. This is not an addition of previously computed surcharges.
+
+Each η' is an explicit four-set calculation. Remove {i,j} from the two in/out supports at each vertex. The four unblocked indicators are 1 when the paired slot precedes all members of the respective sets. The orientation loss of putting i second is that i was previously a winner but both its ways of winning are now blocked by j or by earlier outsiders; analogously for j. The swap changes the total exactly when the two losses differ. Expand that Boolean function of four indicators by subset Möbius inversion. The expected product for any index subset is 1/(1+size of the union of those supports), because the pair is contracted into one uniform ordering item. The replay finds 3,468 supports through size four where this bound strictly improves both predecessors as real-valued inequalities (their ceilings need not differ).
+
+```js
+// Run after the preceding replay, or with its definitions of pop, rank and score.
+function eta2(A,B,i,j){
+ const n=A.length,C=(1<<i)|(1<<j),a=A[i]&~C,b=B[i]&~C,c=A[j]&~C,d=B[j]&~C;
+ // Each indicator is a Boolean function of four "unblocked" tests.
+ const lose=(test,x,y,inOther,outOther)=>(test>>x&1||test>>y&1)&&!((test>>x&1&&!outOther)||(test>>y&1&&!inOther));
+ let F=Array.from({length:16},(_,x)=>Number(!!lose(x,0,1,B[i]>>j&1,A[i]>>j&1)!==!!lose(x,2,3,B[j]>>i&1,A[j]>>i&1)));
+ for(let k=1;k<16;k*=2)for(let x=0;x<16;x++)if(x&k)F[x]-=F[x^k];
+ let v=0;for(let x=0;x<16;x++){const U=(x&1?a:0)|(x&2?b:0)|(x&4?c:0)|(x&8?d:0);v+=F[x]/(pop(U)+1);}
+ return v;
+}
+let tight=[],strict=0,checked=0;
+for(let n=1;n<=4;n++)for(let z=0;z<2**(n*(n-1));z++){
+ let A=Array.from({length:n},(_,i)=>1<<i),t=0;
+ for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(i!==j)A[i]|=(z>>t++&1)<<j;
+ const g=score(A),r=rank(A);
+ let sum=0,old=0;for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){
+   sum+=eta2(A,g.B,i,j);
+   const a=A[i],b=A[j],x=a>>j&1,y=b>>i&1;
+   if(x)old+=1/(pop(a)-1);if(y)old+=1/(pop(b)-1);if(x&&y)old-=2/(pop(a|b)-1);
+ }
+ let bound=g.W+sum/(2*n);if(bound>r+1e-8||sum<-1e-8)throw Error([n,z]);
+ if(bound>Math.max(g.W,g.V+old/(2*n))+1e-9){strict++;if(tight.length<4)tight.push({A,r,V:g.V,W:g.W,old:g.V+old/(2*n),bound});}
+ checked++;
+}
+console.log({checked,strict,tight});
+if(checked!==4165||strict!==3468)throw Error("combined replay");
+```
