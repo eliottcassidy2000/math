@@ -20,3 +20,5 @@ if(!ok)throw Error("certificate");
 ```
 
 Assign residue r at p by start ≡−2r mod p. These guards all coexist by CRT; for large starts, divisible sites are composite. The chosen prime sites still require a separate prime realization.
+
+**Concurrent improvement:** [Kaczynski's certificate](https://github.com/eliottcassidy2000/math/blob/2a70d67f99ad04f77cd3d9b64c03e3ef95a3c444/research/gilbreath-cap144-optimal-40-guard-cutoff-223-and-rigidity.md) reduces the largest prime to 223 at the same guard count. The 233 witness remains an independent certificate, not the frontier.
