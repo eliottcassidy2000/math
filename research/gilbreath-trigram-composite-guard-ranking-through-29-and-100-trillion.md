@@ -89,3 +89,29 @@ const R=C.flatMap(x=>search(x,1e14));
 if(String(R.map(x=>x.total))!=="61826,417329,123656,123656,92739,231851"||
    String(R.map(x=>x.sieved))!=="462,3148,1081,1068,4,13"||R.some(x=>x.prob))throw Error("sweep");
 ```
+
+## The next guard budget breaks an equal-score tie
+
+The [wheel through 31 result](https://github.com/eliottcassidy2000/math/blob/1d8c30a2325c26a810920311c2962044056b1a35/research/gilbreath-trigram-wheel-31-sharp-composite-coverage-and-separation.md) reaches 83 of 96 at separation 180. The two exact maximizing starts mod 200,560,490,130 are 50,497,832,237 and 198,279,246,017. They are **not** equivalent as guard starts: optimally finishing the residual mask takes **10** more primes at the first but **9** at the second.
+
+For each unused prime q up to the total span 296, form every allowed mask that covers at least two remaining holes; these are determined by a single residue and must miss all required positions. Dynamic programming stores, for each union mask, the minimum number of primes used, advancing each prime once. Minimize this count plus the number of uncovered sites. The uncovered sites can each be guarded by a different fresh prime above 296; conversely any guard that covers only one site can be replaced by one of those fresh primes, without losing coverage elsewhere. This proves the exact additional cost for these two tied wheel residues (not a global optimum over lower-scoring residues).
+
+For the nine-prime plan, use start residues 21 mod 41, 34 mod 53, 21 mod 101 and 51 mod 107. The five remaining singleton offsets measured from the first start are 30, 42, 212, 216 and 276. At the other phase, one optimal plan uses 41, 43 and 101 for the multiple hits and leaves seven singleton offsets. Thus selecting the smallest maximizing residue would spend one more guard prime.
+
+Run this block after the one above for the exact continuation certificate.
+```js
+function finish(O,holes,Q){let tab=new Map([[0,[]]]);
+const N=Math.max(...O)-Math.min(...O);
+for(let p=Q+1;p<=N;p++){
+ if(Array.from({length:Math.floor(Math.sqrt(p))-1},(_,j)=>j+2).some(q=>p%q===0))continue;
+ const L=Array.from({length:p},(_,a)=>a).filter(a=>O.every(z=>(a+z)%p)).map(a=>[a,holes.reduce((m,z,i)=>m|(((a+z)%p===0)<<i),0)]).filter(z=>z[1]&&(z[1]&(z[1]-1)));
+ let cur=new Map(tab);for(const [s,v] of tab)for(const [a,m] of L)if(!cur.has(s|m)||cur.get(s|m).length>v.length+1)cur.set(s|m,v.concat([[p,a]]));tab=cur;
+}
+let best;
+for(const [s,l] of tab){const rest=holes.filter((x,i)=>!(s>>i&1));if(!best||l.length+rest.length<best[0])best=[l.length+rest.length,l,rest];}
+return best;}
+const K=calc([0,1],31,{shifts:[0,180]});
+if(K.score!==83||K.countMax!==2)throw Error("wheel tie");
+const G=K.top.map(([r,h])=>[r,finish(K.O.flat(),h.flat(),31)[0]]).sort((a,b)=>a[0]-b[0]);
+if(JSON.stringify(G)!=="[[50497832237,10],[198279246017,9]]")throw Error("continuation");
+```
