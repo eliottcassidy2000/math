@@ -92,3 +92,13 @@ for(let iter=0;iter<240;iter++){
 }
 if(c!==240)throw Error(c); console.log(c);
 ```
+
+## Whole-cycle symmetry survives even when no marked vertex can lift
+
+The converse obstruction in degree zero does **not** obstruct the graph cycle register. In fact the projection on binary graph cycles has a linear section equivariant under the **entire group of marked automorphisms and anti-automorphisms**, at every blow-up size. This extends the individual invariant lifts noted in the even doubled triangle to arbitrary tournaments and all binary cycles.
+
+First take an anti-automorphism involution g. It fixes at most one coarse vertex, since two fixed vertices would force the arc between them to reverse without moving. For all 2-orbits of coarse vertices choose fiber representatives equivariantly. If there is a fixed coarse vertex v and a fixed refined point above it, also use that point. The ordinary representative lift then works.
+
+Otherwise choose one swapped pair a,b above v. For every 2-orbit {i,gi} of other coarse vertices, lift the edge vi to the edge from a to the chosen representative above i and v(gi) to the edge from b to its partner above gi, choosing either naming within the orbit once. Edges away from v lift by representatives. This edge lift is equivariant, and the lift of a binary cycle has even degree everywhere except possibly at a,b. Their parities are equal because the degree of the coarse cycle at v is even. Add the edge ab precisely when those common parities are odd. The correction is linear and equivariant, and ab collapses to zero. Thus the output is a true cycle, maps to its exact original, and uses only its marked coarse fibers.
+
+For the full group, the orientation-preserving subgroup H is normal of odd order. If there is no reversing element, average an arbitrary cycle section over H. Otherwise Cauchy's theorem gives an involution, necessarily reversing. Start with the section for this g and average its conjugates over H. Reduction of each conjugated section is the identity and |H| is odd; the average is still a section. Conjugation by g permutes the summands, so this section commutes with both H and g and hence with the full group. The cycle correction does not define a vertex-chain lift when no invariant augmentation-one 0-chain exists. This distinction is exactly why the geometric midpoint obstruction cannot be transferred wholesale to the tournament's coarse cycle register.
