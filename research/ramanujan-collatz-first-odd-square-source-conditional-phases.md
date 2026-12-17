@@ -65,3 +65,27 @@ function run(L){
 }
 for(let L=1;L<=10;L++)run(L);
 ```
+
+## Neither shortest receipt permits a square chord at the same meeting
+
+Keep the source equal to v² and require n+y=z² at its landing. For the prefix 1, elimination gives 1024z²=3645v²+5307, hence z²≡3 mod5, impossible. For prefix 1101 the corresponding equation is 1024z²=3483v²+4525. Set X=32z, Y=9v. The equation is X²−43Y²=4525. The positive norm-one unit ε=3482+531√43 reduces every positive solution to a representative with √4525≤X+Y√43<ε√4525: divide by ε until reaching that interval. Each representative still has nonnegative Y and satisfies Y<6965·68/13<37000. Exact enumeration gives only (2165,330) and (3640,555) in this entire search range. Modulo 288 each orbit has period 16. When X=0 mod32, the first orbit has Y=3 mod9 and the second has Y=6 mod9, so neither gives a shared state. This is a global reduction to two orbits, not an assertion that the bare Pell conic has no points.
+
+This extension answers the same-address question for these *two named shortest tapes*. It does not exclude either square on another landing or another inverse word.
+
+```js
+const bases=[];let x=0n;
+for(let y=0n;y<=37000n;y++){
+ const N=4525n+43n*y*y;
+ while(x*x<N)x++;
+ if(x*x===N)bases.push([x,y]);
+}
+if(bases.map(a=>a.join(",")).join(";")!=="2165,330;3640,555")throw Error("Pell representatives");
+for(const [X,Y] of bases){
+ let x=X%288n,y=Y%288n,k=0;
+ do{
+  if(x%32n===0n&&y%9n===0n)throw Error("shared square phase");
+  [x,y]=[(3482n*x+22833n*y)%288n,(531n*x+3482n*y)%288n];k++;
+ }while(x!==X%288n||y!==Y%288n);
+ if(k!==16)throw Error("period");
+}
+```
