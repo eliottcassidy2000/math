@@ -20,7 +20,7 @@ Build the seven-bit and eight-bit column cost tables by the same one-boundary sp
 | 81,920 | 12,081 | 12,179 |
 | 98,304 | 7,924 | 8,019 |
 
-The smaller anchor through prime 386,117 gives 9,941 total and 1,969 at depth 24,576, versus 9,892 and 1,924 without the partial block. Later/hotter drivers and the true next-gap bound remain open.
+The smaller anchor through prime 386,117 gives 9,941 total and 1,969 at depth 24,576, versus 9,892 and 1,924 without the partial block. On the unchanged larger anchor through **3,681,149**, the seven-block total of 79,769 rises to **80,067**, and the tail at depth 196,608 or later rises from 16,007 to **16,135**. Later/hotter drivers and the true next-gap bound remain open.
 
 ## Exact replay
 ```js
@@ -75,7 +75,8 @@ function partial(P,limit){
 
 for(const [P,L,q,expected] of [
  [4096,500000,386117,[9941,8584,7313,6069,4517,3032,1969,0,0]],
- [16384,1800000,1742539,[39940,34611,29491,24363,18263,12179,8019,0,0]]
+ [16384,1800000,1742539,[39940,34611,29491,24363,18263,12179,8019,0,0]],
+ [32768,4000000,3681149,[80067,69221,59061,48744,36527,24437,16135,0,0]]
 ]){
  const r=partial(P,L);
  if(r.prime!==q||r.z.join()!==expected.join())throw Error(JSON.stringify(r));
