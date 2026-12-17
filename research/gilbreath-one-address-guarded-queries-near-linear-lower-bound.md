@@ -15,3 +15,16 @@ For the asymptotic scale, log K≥d(log m−log d)=log M−d log log M−O(d), s
 log r ≥ log M − d log log M − (log M)/d − O(d + log log M),
 ```
 which yields the stated coefficient. For fixed d alone the same proof gives a power lower bound M^(1−1/d) up to log factors. This does not contradict the address-moving log-square cover: different shifts move these same coordinates to new arithmetic factors. The result explains why repeatedly changing guards at one fixed address cannot match that cover at small fault budgets. No runtime estimate for evaluating a singular series, nor a prime-occurrence statement, is involved.
+
+## Smooth numbers improve the leading exponent to √2
+
+The elementary distinct-prime construction above gives the constant 2. Using all smooth factors strengthens it to
+```
+r ≥ M exp(−(√2+o(1)) sqrt(log M · log log M)).
+```
+Write L=log M, choose log Y=sqrt(L log L/2), and put u=L/log Y. The uniform smooth-number estimate and Dickman asymptotic in [Hildebrand–Tenenbaum's survey, §1 and (2.6)](https://jtnb.centre-mersenne.org/articles/10.5802/jtnb.101/) apply at this Y and give
+```
+log Ψ(M,Y) = L−u(log u+O(log log u))
+           = L−(1/√2+o(1)) sqrt(L log L).
+```
+At least Ψ(M,Y)/(1+log₂ M) of these integers are represented by distinct odd smooth parts, since each odd part has at most 1+log₂ M possible powers of two. Map these odd parts into the required progression: multiply by 2 or 4 for the two even classes; for an odd class, leave an already matching part unchanged and multiply the other class by 3. The latter map has at most two preimages at a factor. All chosen factors lie below the row's top (and omitting a clipped unit costs at most one). Hence log K has the same displayed lower bound. The allowed prime support now has size at most π(Y), so the log-alphabet budget remains O(π(Y) log M). Subtracting log π(Y)+O(log log M) from log K charges another (1/√2+o(1)) sqrt(L log L), proving the result. More generally log Y=c sqrt(L log L) gives coefficient c+1/(2c), optimized at c=1/√2. Neither coefficient certifies optimality for arbitrary fixed-address algorithms.
