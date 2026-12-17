@@ -37,3 +37,14 @@ assert len(two) == 13 and max(map(sum,two)) == 8
 assert all(b < 4 and d < 4 for a,b,c,d in two)
 assert w(word(3,1,3,1)) == 4
 ```
+
+## Two nonzero residue-class punctures at distance five
+
+The incidence bound is also attained at m=14 (24 queries) and m=26 (44 queries). Write C(a,b)_i=x_i⊕x_(i−a)⊕x_(i−b); the removed indices below are zero-based within their own bank. All remaining queries have width three and distinct support.
+
+| m | Bank A | A removed | Bank B | B removed | Weight-five words |
+|--:|:--|:--|:--|:--|--:|
+|14|C(1,3)|0,7|C(1,5)|3,10|48|
+|26|C(1,3)|none|C(4,9)|0,1,2,3,13,14,15,16|26|
+
+For exact replay, encode the tape as an m-bit integer x and C(a,b) as x xor rot(x,a) xor rot(x,b), with rot a circular left rotation. For each nonzero x, clear the separately listed bits from the two answers and add their population counts. Exhaustive verification gives minima 5 and the displayed multiplicities. These two sizes do not settle the remaining nonzero residue classes.
