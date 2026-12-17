@@ -51,7 +51,7 @@ function solve(holes,H){
  function rec(j,k){
   if(j===S.length){
    if(bad||k+miss>best)return;
-   if(k+miss<best){best=k+miss;dist=new Map();}
+   if(k+miss<best){best=k+miss;dist=new Map();seen=0;}
    let ways=1n,pairs=new Set();
    for(let i=0;i<arr.length;i++){
     let n=Math.max(0,2-active[i]);ways*=choose(priv[i].length,n);
