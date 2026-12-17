@@ -81,5 +81,5 @@ for(const {a,r,H,n,d} of rows){
  const [x,y]=bound,f=BigInt(d)*P[a+1];bound=[x*f+y*2n*BigInt(n),y*f];
 }
 if(bound[0]*10000000n>=34564n*bound[1])throw Error("bound");
-console.log(Number(bound[0])/Number(bound[1]));
+console.log(Number(bound[0]*10n**15n/bound[1])/1e15);
 ```
