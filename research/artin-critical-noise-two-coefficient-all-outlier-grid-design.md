@@ -1,0 +1,15 @@
+# All outlier budgets at the critical two-coefficient noise power
+
+At p=2 in the [reversed polynomial calibration](https://github.com/eliottcassidy2000/math/blob/c6360492aff3c26d0447c06bc1e18efd26fc99c2/research/artin-multigrid-fine-end-chebyshev-switch-at-high-noise-power.md), an observation of a₁t+a₂t² divided by t² is a linear function of z=τ/t over [τ,1], with constant term a₂ and absolute noise at most η. Keep the [outlier model](https://github.com/eliottcassidy2000/math/blob/a912e11dadc3fc7ec9fdd9a766a9ca036d9a4a42/research/heraclitus-artin-anchored-calibration-outliers-exact-design.md): at most s of N reads can be arbitrary, independently of the bounded errors on the others. No arithmetic-grid claim is made.
+
+For **every** N≥2s+2, let w=N−2s−1 and q=floor((N−1)/w). The sharp fixed-design minimax error, allowing repeated resolution slots, is
+```
+η coth(log(1/τ)/(2q)).
+```
+For N≤2s+1 there is no finite uniform error bound. At the minimum feasible N=2s+2 the nodes are equally spaced in log z, exactly. For larger N place jumps of length log(1/τ)/q in log z after reads w,2w,…,qw, and use no gap elsewhere. If distinct resolutions are required this remains the sharp infimum; it is attained with distinct nodes exactly when w divides N−1. The clean two-node constant is recovered exactly when N≥4s+2.
+
+## Why only the shortest surviving log window matters
+
+For two inlier resolutions z_low<z_high the worst intercept noise factor is (z_high+z_low)/(z_high−z_low), by interpolation with opposite signs at the endpoints. For any larger retained set, the extreme pair still gives the exact penalty: a linear difference taking the two opposite limiting values lies in the bounded noise band at every intermediate resolution. If two parameter points are consistent with the same corrupted data they share at least N−2s inlier slots. The smallest ratio between extreme resolutions of any such subset is achieved by a contiguous sorted window of N−2s slots. This gives the upper bound using the midpoint of the feasible intercept range. For necessity choose the extremal window and two lines with opposite allowed differences on it; split the other 2s slots into two disjoint outlier sets of s, and complete a single transcript on their respective good slots. With fewer than two common points a line can have an arbitrarily large intercept, giving the infeasible regime.
+
+In log z coordinates the design problem is to maximize the smallest sum of w consecutive nonnegative gaps whose total is at most B=log(1/τ). There are q disjoint full windows, so this minimum is at most B/q. The jump pattern above reaches it: every w-gap window contains exactly one marked jump. If w divides N−1 the equally spaced log design has all gaps positive and reaches B/q. Otherwise equality for the q disjoint windows forces every trailing leftover gap to be zero, so strictly distinct nodes can only approach the optimum. Finally q=1 is equivalent to N≥4s+2. This is a finite exact result for the reversed two-coefficient model, not for unmodeled higher-order terms in the mesh expansion.
