@@ -130,3 +130,9 @@ for j in range(49152):
  x,y=((U%M)*x+K*(V%M)*y)%M,((V%M)*x+(U%M)*y)%M
 assert (x,y)==(X%M,Y%M) and good==[25070]
 ```
+
+## A four-state replacement for the mod-72 rejection
+
+The length-27 candidate of norm (X²-6,981,957,410Y²=1,277,362,661,710) is already killed on its actual Pell rays by the **weaker requirement** (8|X, 3|Y). The norm-one unit coordinates are (3,2) mod24. The two reduced representatives are (4,9) and (0,5) mod24; taking the conjugate changes only the sign of the second coordinate. On either ray, modulo8 the transition preserves odd Y and toggles X between 4 and 0, since X advances to 3X+4Y. Modulo3 the transition swaps which coordinate is divisible by 3: X advances to Y and Y advances to 2X. There is exactly one divisible coordinate, by the norm congruence (X²+Y²=1) mod3. Both representatives start with (X=0) mod8 precisely when (Y) is a unit mod3, and the synchronous toggles preserve that opposite pairing. Conjugation and overall sign do not affect it. The period modulo24 is four instead of twelve modulo72 (and far below the full divisibility period).
+
+This shrinks the **phase test after finding the reduced representatives**, not the norm classification or the bounded reverse-word search. In fact the bare norm passes even the original joint congruence: (X,Y)=(65536,5661) modulo147456 solves it with (16384|X, 9|Y). Thus replacing the marked orbit by the unmarked local norm would lose the obstruction.
