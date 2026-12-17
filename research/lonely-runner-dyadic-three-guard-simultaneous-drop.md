@@ -30,6 +30,17 @@ for(let r=1;r<N;r+=2)
 if(rr.join()!=="9,23"||v.length!==31||!v.every(b=>safe(b,73)))throw Error("witness");
 ```
 
+## All saturated continuations after the first two tiers
+
+For N≥32 take exactly one marked guard at valuation 2, exactly one at 3, and any others at 4 or above. If the bad-phase proportions sum to at most one, the entire collection clears together **except** for the following precisely specified equality bank:
+
+1. Normalize the valuation-2 guard to odd part 1. The valuation-3 guard then has folded odd part N/2−1.
+2. Every other guard has valuation h−1. Their normalized inverse odd parts, folded by sign, occur exactly once each across the positive odd integers in the interval (N/4,3N/8).
+
+In particular the number of guards in the exceptional bank is exactly 2+N/16. At N=32 the valuation sequence (2,3,4,4) fails only with the normalized valuation-3 odd part 15 and the valuation-4 odd parts {3,7} after folding signs. At N≥64 every (2,3,4,4) bank clears.
+
+Proof: strict slack is immediate. At equality every band must be disjoint and the valuation-3 band must lie in S. The containment classification proved above forces the unique central band. Folding sign, its removal from S leaves precisely the odd interval (N/4,3N/8). Each remaining band's inverse odd part w must itself lie in this annulus (test x=1). If its band contains x=3, then 3w lies in (3N/4,9N/8) and has folded distance less than N/4, which is outside the annulus. So each remaining band must contain just one folded point; this is precisely valuation h−1. The exact partition is now equivalent to reading every odd annulus point once. Conversely those singleton bands and the first two bands partition the physical phase set. This classifies the saturation case without enumerating increasingly large guard tuples.
+
 ## Transfer notes
 
 The [Gilbreath weighted guard ledger](https://github.com/eliottcassidy2000/math/blob/684f453dead4abca07652ecd56b341ad94d1bf19/research/gilbreath-cap108-guard-budget-weighted-overlap-32-36.md) suggests looking for a forced exact partition at equality rather than stopping at a union estimate. The [Paley chart phase bank](https://github.com/eliottcassidy2000/math/commit/fb335bd639a9dc765c7156baa89b84d910030f5c) suggests normalizing one coordinate by a common unit without discarding relative phases. The [marked periodic Witt comparison](https://github.com/eliottcassidy2000/math/commit/15b5f16216c4bddb104b80ee92c3ef455274d638) supplies the general caution: compatibility belongs to a common level or phase, not to unrelated local witnesses. Here that principle is implemented by the single r and the rigidity of containment. No assertion is made for arbitrary speed sets, or for the p=31 gate.
