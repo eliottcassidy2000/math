@@ -6,11 +6,11 @@ Read the twenty starts as the legal first moves of standard chess, per the [FIDE
 
 A position of finite ordinary Nim has total outdegree equal to the sum of its heap sizes. Every child has strictly smaller outdegree. Moreover if every child has outdegree exactly one less, all positive heaps are singletons, and every grandchild has outdegree exactly two less.
 
-The chess root has twenty legal moves, and after **each** one Black still has twenty legal replies. Thus the root fails immediately. At 17 of the 20 positions after White's first move, Black has a reply after which White can make at least twenty moves. Those 17 fail at the next degree comparison. One may take ...a6 except after a3, f3, h3; all those remaining three have exactly 19 White moves after each of Black's 20 replies. If any were Nim it would have to be twenty size-one heaps. But after ...a6 and White Nf3, Black has 19 legal continuations, not 18, at all three of those starts. This rules out exact rooted move-graph isomorphism and any quotient that must distinguish all legal options at the levels used. It does not exclude a many-to-one strategic quotient, normal-play analogies on a separate game, or a win/draw classification. As a replay control the legal leaf counts through depth four are 1,20,400,8902,197281.
+The chess root has twenty legal moves, and after **each** one Black still has twenty legal replies. Thus the root fails immediately. At 17 of the 20 positions after White's first move, Black has a reply after which White can make at least twenty moves. Those 17 fail at the next degree comparison. One may take ...a6 except after a3, f3, h3; all those remaining three have exactly 19 White moves after each of Black's 20 replies. If any were Nim it would have to be twenty size-one heaps. But after ...a6 and White Nc3, Black has 19 legal continuations, not 18, at all three of those starts. This rules out exact rooted move-graph isomorphism and any quotient that must distinguish all legal options at the levels used. It does not exclude a many-to-one strategic quotient, normal-play analogies on a separate game, or a win/draw classification. As a replay control the legal leaf counts through depth four are 1,20,400,8902,197281.
 
 ## The obvious mutual-fortress candidate fails from every start
 
-Rank reflection together with color swap respects movement and conservation of castling sides. It does not supply a strategy. After every initial White move, Black can play its reflected move once. If Black then insists on reflection forever, White can force a failure by White's fourth move in every case. The listed move pairs are legal. In particular a reflected capture may try to move a piece that White has just captured, even if there is no check. At a check witness, the reflected move ignores check.
+Rank reflection together with color swap respects movement and conservation of castling sides. It does not supply a strategy. After every initial White move, Black can play its reflected move once. If Black then insists on reflection forever, White can force a failure by White's fourth move in every case. The listed move pairs are legal. In particular White's move can block the ray of the intended reflected reply without giving check. At a check witness, the reflected move ignores check.
 
 | White's start | Continuation, beginning with Black | Illegal reflected response | Reason |
 |---|---|---|---|
@@ -19,15 +19,15 @@ Rank reflection together with color swap respects movement and conservation of c
 | g1f3 | g8f6 b1a3 b8a6 a3b5 a6b4 b5c7 | b4c2 | ignores check |
 | g1h3 | g8h6 b1a3 b8a6 a3b5 a6b4 b5c7 | b4c2 | ignores check |
 | a2a3 | a7a6 b1c3 b8c6 c3b5 c6b4 b5c7 | b4c2 | ignores check |
-| a2a4 | a7a5 a1a3 a8a6 a3b3 a6b6 b3b5 | b6b4 | reflects a captured piece |
+| a2a4 | a7a5 a1a3 a8a6 a3b3 a6b6 b3b5 | b6b4 | ray now blocked |
 | b2b3 | b7b6 b1a3 b8a6 a3b5 a6b4 b5c7 | b4c2 | ignores check |
 | b2b4 | b7b5 b1a3 b8a6 a3b5 a6b4 b5c7 | b4c2 | ignores check |
-| c2c3 | c7c6 d1b3 d8b6 b3b5 | b6b4 | reflects a captured piece |
-| c2c4 | c7c5 d1b3 d8b6 b3b5 | b6b4 | reflects a captured piece |
+| c2c3 | c7c6 d1b3 d8b6 b3b5 | b6b4 | ray now blocked |
+| c2c4 | c7c5 d1b3 d8b6 b3b5 | b6b4 | ray now blocked |
 | d2d3 | d7d6 c2c4 c7c5 d1a4 | d8a5 | ignores check |
 | d2d4 | d7d5 d1d3 d8d6 d3b5 | d6b4 | ignores check |
-| e2e3 | e7e6 d1f3 d8f6 f3f5 | f6f4 | reflects a captured piece |
-| e2e4 | e7e5 d1f3 d8f6 f3f5 | f6f4 | reflects a captured piece |
+| e2e3 | e7e6 d1f3 d8f6 f3f5 | f6f4 | ray now blocked |
+| e2e4 | e7e5 d1f3 d8f6 f3f5 | f6f4 | ray now blocked |
 | f2f3 | f7f6 b1a3 b8a6 a3b5 a6b4 b5c7 | b4c2 | ignores check |
 | f2f4 | f7f5 e2e3 e7e6 d1h5 | d8h4 | ignores check |
 | g2g3 | g7g6 f1h3 f8h6 h3d7 | h6d2 | ignores check |
@@ -105,7 +105,7 @@ if(C.some(a=>a[1]!==20)||C.filter(a=>a[5]<20).map(a=>a[0]).join()!=="a2a3,f2f3,h
  throw Error("reply profile");
 for(const a of ["a2a3","f2f3","h2h3"]) {
   let B=base,W=true;
-  for(const z of [a,"a7a6","g1f3"]){
+  for(const z of [a,"a7a6","b1c3"]){
     B=ap(B,legal(B,W).find(m=>lab(m)===z));W=!W;
   }
   if(legal(B,false).length!==19)throw Error("singleton Nim check");
