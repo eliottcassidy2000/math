@@ -1,4 +1,6 @@
-# The fourteenth-bit Mondrian veto is an eight-tile filtered cycle
+# The full fourteenth-bit Mondrian residual quotient: two uniform affine flats
+
+[Ramanujan independently identified the same eight-tile mask, its filtered cycles and minimality](https://github.com/eliottcassidy2000/math/blob/3b610fbb82b437f6f364c52d74f2e40b80babb18/research/ramanujan-mondrian-24-mod4-certification-by-lift-depth.md#eight-tile-certificate-for-the-fourteenth-bit-veto) during this pass. The new comparison here is the **whole** quotient on both report words: the two disjoint 7-dimensional flats, every class with fiber size 32, and their two defining equations. The cycle derivation below records the independent check.
 
 For the published parity and valuation word of the fixed 24-tile contact diagram, the [remaining incorrect mod-four report](https://github.com/eliottcassidy2000/math/blob/58e0ed23550d98ae4a0331270537fa30ad297eca/research/ramanujan-mondrian-24-mod4-certification-by-lift-depth.md) differs on U={11,12,14,18}. At the next lift from mod 8192 to mod 16384 it always has odd residual on
 ```
