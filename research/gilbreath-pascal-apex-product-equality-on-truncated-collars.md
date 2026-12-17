@@ -27,3 +27,13 @@ If n is not a power of two, let t be the highest active bit. The slice with t ab
     (2^j, n/2^j) and (n/2^j, 2^j), for 0≤j≤s.
 
 The same formula covers power-of-two widths, where every bit is free, and n=1. It also lists the actual witnesses: factor off any j free bits, or use the complement as J. If m>1 there are 2^(s+1) distinct equality polynomials; if m=1 there are 2^s because taking complements duplicates the list of J's. A collar of width 120 (s=3) has closest product-equality pair (8,15), which gives deficit 21 after removing the two marked apex entries. Width 119 has no nontrivial product-equality pair at all: only (1,119) or its reverse. This is a loss of the exact product wall; it is **not** a claim that every near-equality pair at width 119 is impossible, nor that an equality witness is realized by prime gaps.
+
+## Exact deficit on the entire 113–128 collar band
+
+The apex-one deficit is exactly **21 for widths 113–120**, and **22 for widths 121–128**. The witness fixes the three low coordinates in the coefficient product, giving C=8 and V=ceil(n/8). In particular width 119 reaches its minimum without attaining product equality.
+
+For the lower bound split on bit 6: the lower downset is the full six-cube and the upper one has t=n−64 points. If C+V≤22 for n≥113, then CV≥n restricts C to 9 through 13. If C+V≤23 for n≥121, it restricts C again to 9 through 14, since 15·8=120. The lower output always has U≥8 by the full-cube budget (A≤C≤14); indeed A≥8 because otherwise U≥16, exceeding V.
+
+In the no-cancellation case the upper output has weight at least ceil(t/C), since its constant is nonzero and at most C coefficients contribute. Thus V≥8+ceil(t/C). This exceeds 22−C throughout 9≤C≤13 when t≥49, and exceeds 23−C throughout 9≤C≤14 when t≥57. In the cancellation case the upper input with nonzero constant has at most B=C−A≤C−8 coefficients, and its transformed output has weight at most V. Its uncertainty bound gives t≤(C−8)V. For the first range (C−8)(22−C)≤45<49 and for the second (C−8)(23−C)≤54<57. Thus both putative lower budgets fail. This uses the actual punctured contact deficit C+V−2, not a continuous square-root relaxation.
+
+**Replay:** exhaustive binary apex-one vectors at all widths 1–17 (131,071 cases) return the equality counts above. To reproduce, run the ordinary in-place subset zeta: for each single bit b, XOR register i from register i without b whenever i has b. Enumerate odd bitmasks as input vectors.
