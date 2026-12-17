@@ -2,7 +2,7 @@
 
 [Euler's overlapping-square table](https://github.com/eliottcassidy2000/abstract-structures/blob/f6e7ad5a13ace7f2b1c34c0b0dc72cd5bdec4352/research/golden-geodesic-two-overlapping-scale-dependent-read-squares.md) shows that F−1 extra *parity reports* suffice to recover the other route across F coarse face orbits. What if the extra read is restricted to one actual fine triangle, with no independently supplied row parity?
 
-Fix F≥2, identical nonempty binary masks A,B on each old face, and fine potentials modulo their common constant. Assume both masks have odd weight, as in the geodesic model. The known data are the coarse A potential modulo its constant. Fix one global fine gauge for the physical probes; flipping the gauge changes neither coarse output. Then the exact minimum number of clean individual fine-triangle reads needed to recover the coarse B output is
+Fix F≥2, identical nonempty binary masks A,B on each old face, and fine potentials modulo their common constant. Assume both masks have odd weight, as in the geodesic model. The known data are the coarse A potential modulo its constant. The physical oracle answers in one consistent raw representative, with no known, pinned fine coordinate supplied for free. Flipping that representative by a global constant changes neither coarse output. Then the exact minimum number of clean individual fine-triangle reads needed to recover the coarse B output is
 
     F · min(|B|, |A symmetric-difference B|).
 
