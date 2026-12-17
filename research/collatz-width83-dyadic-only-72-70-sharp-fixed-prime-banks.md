@@ -11,7 +11,7 @@ Price [Riemann's width-83 sharp cuts 72/70](https://github.com/eliottcassidy2000
 | Both / 54 | 97 | 11 | 131,071 | 5, 127, 2017, 2521, 3583, 4801, 5119, 8191, 51199, 52609, 131071 |
 | Both / any | 336 | 14 | 131,071 | 7, 29, 31, 127, 769, 2017, 2377, 2521, 3583, 4801, 5119, 51199, 52609, 131071 |
 
-The second branch alone separates ceiling from cardinality: cap 51,199 needs **8 fixed-54 or 13 free-count primes**; adding 52,609 lowers those to 7 and 12 respectively. At the joint free-count cut only 227 primes have any veto, and inclusion dominance leaves 60 distinct maximal masks. Every listed bank is checked against the same suffix words on both branches. The old predecessor witnesses pass the full menu, so no such sub-bank moves the cuts any earlier. No claim about other prefixes or Collatz itself.
+The second branch alone separates ceiling from cardinality: cap 51,199 needs **9 fixed-54 or 13 free-count primes**; adding 52,609 lowers those to 8 and 12 respectively. At the joint free-count cut only 227 primes have any veto, and inclusion dominance leaves 60 distinct maximal masks. Every listed bank is checked against the same suffix words on both branches. The old predecessor witnesses pass the full menu, so no such sub-bank moves the cuts any earlier. No claim about other prefixes or Collatz itself.
 
 ## Exact replay
 
