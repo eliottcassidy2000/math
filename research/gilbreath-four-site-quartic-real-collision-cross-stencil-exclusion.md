@@ -63,3 +63,16 @@ Thus s³+s′³=[3(s+s′)(s²+s′²)−(s+s′)³]/2. Inserting this into the 
 Both terminal offsets are positive, so u<9 and fourth-moment cancellation forces t=0. Consequently any rational/integer collision must have **unequal middle gaps**, as well as nonzero linear moment.
 
 For an integer candidate, cancellation at degree two implies c²+c′²≡0 mod 3, so 3 divides each terminal offset c,c′. Write e,e′ for the middle gaps. Linear cancellation gives c+c′=3(e+e′). Divide degree-three cancellation by 3 and reduce mod 3; since b³−a³≡b−a=e mod 3, this gives e+e′≡0 mod 3, and hence c+c′≡0 mod 9. Dividing degree-two cancellation by 3 gives e(a+b)+e′(a′+b′)≡0 mod 3. Thus either both middle gaps are multiples of 3, or the two middle endpoint pairs are swapped modulo 3. For consecutive-prime shapes these are extra named positional restrictions, not a standalone contradiction.
+
+## A shared terminal offset also forces zero linear moment
+
+There is a complementary real exclusion: if the two terminal offsets agree, then opposite-sign alternating quartic equality forces the middle gaps to agree. Scale the common endpoint to c=3, let middle gaps be e,f and middle endpoint sums be s,s′. At the first two degrees cancellation gives e+f=2 and e s+f s′=6. Write e=1+x, f=1−x, s=3+fy, s′=3−ey. Cubic cancellation is exactly
+```
+ef y²+x²=8/3.
+```
+For the fourth degree, use
+```
+e s³+f s′³ = 54+18ef y²−4x ef y³;
+e³s+f³s′   =  6+18x²+4x ef y.
+```
+Their sum must be 108, so x ef y(1−y²)=0. Since ef=1−x²>0, the cubic equation forces |y|>1. Consequently x=0, e=f=1, and the linear moment is zero. Thus a nonzero-linear counterexample must change **both** the middle gap and the terminal offset; anchoring either one makes four moments sufficient over Q.
