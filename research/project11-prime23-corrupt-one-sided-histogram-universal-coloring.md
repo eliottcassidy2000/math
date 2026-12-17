@@ -2,7 +2,7 @@
 
 The [one-sided physical-overwrite audit](https://github.com/eliottcassidy2000/absolute-shtuka/blob/41b3cd1ad309ae43de11dd7360688a2b7767bdf9/sources/project11-prime23-one-sided-fault-authenticated-fragment.md) gives one adaptive authenticated charge with four symbols if both its site and its value encoding can depend on the histogram. **The encoding can actually be fixed in advance** at the same optimal alphabet size. Only the site must adapt.
 
-Normalize the oriented displacement to 1. Keep the same observer: omit {0,1}, allow one arbitrary nonzero-site overwrite in the histogram, and authenticate the true charge at the chosen site. Use this one global lookup on F₂₃:
+Normalize the oriented displacement to 1. Keep the same observer: omit {0,1}, allow one arbitrary nonzero-site overwrite in the histogram, and authenticate the true charge at the chosen site. Here is one global lookup on F₂₃ (a sharper menu appears at the end):
 
 | Symbol | Normalized charge values |
 |:--:|:--|
@@ -75,3 +75,38 @@ if(groups.size!==488||four!==2||budget!==22||Q.length!==27||best!==6||sol.size!=
 ```
 
 This is a finite improvement in which the decoder controls *where* to read but not *how* the encoder color-codes that value. It is not terminal Witt reconstruction.
+
+## The globally optimal menu under a universal four-color lookup has three sites
+
+The six-site menu was only optimal for its particular lookup. Another four-color lookup and the menu **{2,3,5}** work, and two sites cannot suffice under *any* single four-color lookup. For the new lookup, the color-table entries in order of residue 0 through 22 are
+
+```
+0,3,1,2,2,3,1,1,0,1,2,1,3,2,0,3,3,3,2,2,2,1,2
+```
+
+To prove the lower bound, first allow completely uncompressed raw values. Exactly six two-site menus even allow an injective single-site choice separately in each first-report fiber: {2,11}, {2,21}, {4,5}, {11,16}, {11,22}, {18,21}. If a fiber has only one injective site in a particular menu, that site's charges must all have distinct colors. Collect these mandatory pairwise conflicts across fibers. Each of the six menus has a forced five-clique, so four colors cannot work. This argument also excludes all singleton menus since adding a site would preserve their success. Under per-fiber encodings a two-site menu can work, so the common lookup has a sharp menu cost of one additional allowed site. As before, only **one** authenticated query is actually made.
+
+```js
+
+// Append to the preceding replay.
+const c3=[0,3,1,2,2,3,1,1,0,1,2,1,3,2,0,3,3,3,2,2,2,1,2], menu3=[2,3,5];
+const R=[...groups.values()].map(s=>U.map(x=>s.map(i=>rows[i].q[x])));
+const inject=a=>new Set(a).size===a.length;
+for(const S of R)if(!menu3.some(x=>inject(S[x-1].map(y=>c3[y]))))throw Error("three-site menu");
+const cliques=[[[2,11],[0,4,13,17,22]],[[2,21],[0,6,7,11,19]],[[4,5],[0,1,10,11,21]],[[11,16],[0,1,3,5,16]],[[11,22],[0,2,3,5,11]],[[18,21],[2,6,9,12,13]]];
+const rawPairs=[];
+for(let a=1;a<=22;a++)for(let b=a+1;b<=22;b++)
+ if(R.every(S=>inject(S[a-1])||inject(S[b-1])))rawPairs.push([a,b]);
+if(JSON.stringify(rawPairs)!==JSON.stringify(cliques.map(x=>x[0])))throw Error("raw pairs");
+for(const [[a,b],K] of cliques){
+ const E=new Set();
+ for(const S of R){
+  const J=[S[a-1],S[b-1]].filter(inject);
+  if(J.length!==1)continue;
+  const A=J[0];
+  for(let i=0;i<A.length;i++)for(let j=0;j<i;j++)E.add(23*Math.min(A[i],A[j])+Math.max(A[i],A[j]));
+ }
+ for(let i=0;i<K.length;i++)for(let j=0;j<i;j++)if(!E.has(23*K[j]+K[i]))throw Error("forced edge");
+}
+
+```
