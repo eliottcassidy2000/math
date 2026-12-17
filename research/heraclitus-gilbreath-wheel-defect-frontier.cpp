@@ -54,6 +54,7 @@ int main(int argc,char**argv){
   }
   cache[key]=ret;return ret;
  };
+ if(argc>3){auto r=scan(stoll(argv[2]),stoll(argv[3]));cout<<W<<" "<<F<<" "<<r.r<<" "<<r.k<<" "<<r.e<<" "<<r.len<<" "<<r.state<<"\\n";return 0;}
  vector<Result> H;
  auto hull=[&](auto&& self,Result l,Result r)->void{
   L A=r.e*l.len-l.e*r.len,B=r.k*l.len-l.k*r.len;
