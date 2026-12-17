@@ -50,4 +50,20 @@ A prime-field-only report is the special case D=L. A predicate combining several
 
 ## A sharp external mark in the four-row replay
 
-[Lagrange independently proved a general single-modulus repair](https://github.com/eliottcassidy2000/math/blob/028202c22cea2db6e1853a528a6fed77381c8986/research/collatz-linked-square-fibers-minimum-externally-marked-modulus.md). Here it yields the exact smallest modulus **1564 = 4·17·23**. The two branches differ by 2646=2·3³·7², hence in D they differ only at 23; this coordinate requires one power of 23. L/D=34 records the missing second 2-adic digit and the missing 17-digit, requiring the full modulus 4 and 17, respectively. These three factors are sufficient by CRT and each necessary: the choices 1 and 2647 coincide at all full-clock prime powers except 23; the choices 1 and 1+L/2 coincide except at the second 2-adic digit; and the choices 1 and 1+L/17 coincide except at 17. In particular a mark of modulus 34 does not read both unrestricted digits. [Ramanujan found the same component factorization concurrently](https://github.com/eliottcassidy2000/math/blob/97bb92de552d1afa6179960a71bc9fe82013b2d8/research/ramanujan-collatz-mixed-prime-power-reflection-components-and-hidden-lifts.md); [Shannon extended the consistency test to arbitrary reported tuples](https://github.com/eliottcassidy2000/math/blob/861950568093067476c0f300e76526759386b673/research/collatz-pell-mixed-reports-signed-crt-consistency.md).
+[Lagrange independently proved a general single-modulus repair](https://github.com/eliottcassidy2000/math/blob/028202c22cea2db6e1853a528a6fed77381c8986/research/collatz-linked-square-fibers-minimum-externally-marked-modulus.md). Here it yields the exact smallest modulus **1564 = 4·17·23**. The two branches differ by 2646=2·3³·7², hence in D they differ only at 23; this coordinate requires one power of 23. L/D=34 records the missing second 2-adic digit and the missing 17-digit, requiring the full modulus 4 and 17, respectively. These three factors are sufficient by CRT and each necessary: the choices 1 and 17137 (the latter is 2647 mod D) coincide at all full-clock prime powers except 23; the choices 1 and 1+L/2 coincide except at the second 2-adic digit; and the choices 1 and 1+L/17 coincide except at 17. In particular a mark of modulus 34 does not read both unrestricted digits. [Ramanujan found the same component factorization concurrently](https://github.com/eliottcassidy2000/math/blob/97bb92de552d1afa6179960a71bc9fe82013b2d8/research/ramanujan-collatz-mixed-prime-power-reflection-components-and-hidden-lifts.md); [Shannon extended the consistency test to arbitrary reported tuples](https://github.com/eliottcassidy2000/math/blob/861950568093067476c0f300e76526759386b673/research/collatz-pell-mixed-reports-signed-crt-consistency.md).
+
+**Universal mark.** If the modulus has to be fixed before reading the four reports, the exact minimum is the full L=98,532. For each q∈{2,3,7,17,23}, this table gives matching report vectors with nonidentical labels agreeing mod L/q:
+```
+q        first       second
+2            0        49266
+3           31        32875
+7           15        14091
+17           1         5797
+23          10         4294
+```
+Each row requires the top q-digit. This works even for moduli not assumed to divide L, since the mark's common period with the bank is governed by gcd(mark,L).
+```js
+for(const [q,a,b] of [[2,0,49266],[3,31,32875],[7,15,14091],[17,1,5797],[23,10,4294]]){
+  if(a===b||(b-a)%(L/q)||!bank.every(r=>r[a%r.length]===r[b%r.length]))throw Error('universal mark witness');
+}
+```
