@@ -10,7 +10,7 @@ Each alone repairs a failed singleton at every short-base characteristic. At cha
 ```
 (2,14) with (2,20);       (4,10) with (4,26).
 ```
-They are disjoint. Each fails at eight odd images of the chosen root, each with exactly 64 common-zero words modulo overall sign. Thus no three of the eight cubics can vanish together at a singleton failure, but two can.
+They are disjoint. Each fails at eight of the sixteen multiplier representatives modulo 32, each with exactly 64 common-zero words modulo overall sign. Thus no three of the eight cubics can vanish together at a singleton failure, but two can.
 
 ## Exact deletion budgets
 
