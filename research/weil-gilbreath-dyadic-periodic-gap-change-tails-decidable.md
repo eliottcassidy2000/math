@@ -19,6 +19,18 @@ For n≥1 the half-gap apex on g_0,…,g_n is (D^(n−1)w)_0. After the above fi
 
 The last nonzero slot u_(L−1) is constant. Work upward: once the next coordinate is periodic with period Q, the Poincaré map of the current coordinate is the composition of Q maps x↦|x−a|, with periodic fixed drivers a. The interval of integer values from 0 to the inherited height cap is invariant and finite. Every map in the composition is 1-Lipschitz. On a periodic orbit of any such self-map the distances are preserved: apply the same inequality around one common orbit period to get equality in each step. A finite isometry of a subset of the real line has order at most two, since it must fix or swap the endpoints and then every point is determined by distance to an endpoint. Thus the current coordinate eventually has period dividing 2Q. This proves the stated 2^L bound (in fact 2^(L−1) suffices when L≥1). The same argument includes L=0, where the tips are eventually all zero.
 
+## A sharper bound: the fourth slot cannot double period four
+
+For L≥4, improve the tip bound to 2^(L−2) and the odd-boundary bound to 2^(L−1). It suffices to exclude period eight at the fourth slot from the right. If the third slot has settled to period at most two, our general doubling lemma already gives this. Otherwise its forcing is the period-two pair b,c with b≤c, since the second slot alternates by the constant rightmost driver; choose the time origin with b first.
+
+Put A=b+c. The period-two return map for the third slot is x↦||x−b|−c|, whose only decreasing interval is [b,A]. A nontrivial two-cycle must lie in that interval: equality in the Lipschitz bound between the two cycle points requires slope −1 all the way between them. The two values therefore sum to A and each is in [b,c]. The third slot's four outputs take the form
+
+    a, a−b, A−a, (A−a)−b,       a∈[b,c].
+
+For the fourth slot, a pair of drivers u,u−b acts by F_u(x)=||x−u|−(u−b)| with u≥b. If x≤u then F_u(x)=|x−b|; if x≥u then F_u(x)=|x−(2u−b)|. In both cases F_u(x)≤max(b,x−b). If b>0, after enough pairs the fourth slot lies in [0,b] and each pair simply applies x↦b−x. The two successive pairs restore the exact value, so there is no doubling at period four. If b=0 each pair is nonincreasing along the orbit; integer values eventually stabilize. Each further slot can at most double as before.
+
+The exponential-in-width phenomenon is not just an upper-bound artifact: the finite row (394,466,160,202,113,195,59,391), with zero tail, has first-coordinate eventual period exactly 64, attaining the sharpened tip bound at L=8. Direct iteration of its eight-coordinate map returns to the first repeated state at steps 220 and 284; the first-coordinate word has no smaller period. This is a finite-row example (equivalently a half-gap change word followed by zeros), not a statement about periodicity of the actual prime sequence.
+
 ## Finite decision for the physical boundary
 
 The true odd apex A updates by A↦|A−2T| when the next half-gap tip is T, as in the recovery theorem. With T bounded, A is bounded after any fixed initial prefix: if A exceeds 2 max T it cannot increase, and otherwise it stays within that bound. Apply the same one-dimensional Poincaré argument to the eventual tip period. This gives the extra factor of at most two.
