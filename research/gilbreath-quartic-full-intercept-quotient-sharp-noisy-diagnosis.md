@@ -74,3 +74,47 @@ for(let d=1;d<=15;d++){
 ```
 
 Archive cues: [multiplicative Lonely Runner’s six-level miss spectrum](https://github.com/eliottcassidy2000/math/commit/5eb65d3e3716ca6a7529093459a542300c2deb61), [converse-blind tournament automata](https://github.com/eliottcassidy2000/math/commit/02d31de51e61ced69991bc3d718a8c03fe27d2b2), and [Hadwiger named even-denominator banks](https://github.com/eliottcassidy2000/math/commit/00153b1f5708f2b0b51e8f79cfd52baa86217322). Here the six levels are observed local classes, not numeric magnitudes.
+
+## Clean adaptive diagnosis is also exactly twelve
+
+The information bound rounds to eleven (1,296 fingerprints), but eleven are impossible even with arbitrary feedback and including all 154 jointly sensitive local-blind phase types. Here is a finite decision-tree certificate. A state is a subset X of the 1,296 canonical tuples; after querying a phase it becomes one of the two intersections with that phase's pass/fail classes. Discard queries constant on X, identify queries inducing the same unordered split, and discard a split if either child has more than 2^(remaining depth − 1) states. The recursion tries every remaining split and memoizes only certified failures. At the root and depth 11, it terminates with a failure (3,584 distinct failed states under the indicated tie ordering). The fixed 12-phase bank gives the matching upper bound. No selected phase needs rereading, since on a descendant of its own query the phase is constant.
+
+Append this to the preceding replay:
+
+```js
+const Ntuple=6**4, reps=Array.from({length:Ntuple},(_,z)=>
+ U.reduce((t,_,j)=>j<4?t|embed(U[Math.floor(z/6**j)%6],j):t,0));
+const tests=[...G.values()].map(({M})=>reps.reduce((s,x,j)=>M.some(y=>(x&y)===x)?s|1n<<BigInt(j):s,0n));
+const all=(1n<<BigInt(Ntuple))-1n, fail=new Set();
+function count(X){
+ let t=0;
+ while(X){
+  let y=Number(X&0xffffffffn)>>>0;
+  y-=((y>>>1)&0x55555555);
+  y=(y&0x33333333)+((y>>>2)&0x33333333);
+  t+=Math.imul((y+(y>>>4))&0x0f0f0f0f,0x01010101)>>>24;
+  X>>=32n;
+ }
+ return t;
+}
+function possible(X,d,c){
+ if(c<=1)return true;
+ if(!d||c>2**d)return false;
+ const key=d+":"+X.toString(36);
+ if(fail.has(key))return false;
+ const list=[],seen=new Set(),cap=2**(d-1);
+ for(const t of tests){
+  const Y=X&t,Z=X^Y; if(!Y||!Z)continue;
+  const u=Y<Z?Y:Z;
+  if(seen.has(u))continue;seen.add(u);
+  const h=count(Y);
+  if(h<=cap&&c-h<=cap)list.push([Math.max(h,c-h),h,Y,Z]);
+ }
+ list.sort((a,b)=>a[0]-b[0]);
+ for(const [,h,Y,Z]of list)
+  if(possible(Y,d-1,h)&&possible(Z,d-1,c-h))return true;
+ fail.add(key);return false;
+}
+if(possible(all,11,Ntuple)||fail.size!==3584)throw Error("eleven-read search");
+```
+The state set ranges over all observable classes, not just the legal marking and eight minimal owner conflicts. In particular this lower bound does not follow from the eight-intercept legality argument.
