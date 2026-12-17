@@ -1,0 +1,17 @@
+# Ramified evaluations read the signed endpoint histogram without scanning digits
+
+The [full-profile theorem](https://github.com/eliottcassidy2000/math/blob/6a6a0efce0b625175ecb6799dbecd826ce302a4f/research/gilbreath-mixed-signed-packet-depth-profile-recovers-valuation-histogram.md) recovers a histogram from all signed lift depths, but two packets can agree through arbitrarily many consecutive precisions. Changing the physical observation helps: one exact valuation at a suitable Eisenstein point reads an entire affine piece of the marked Newton polygon. A sparse histogram can be recovered by logarithmic search in its phase range, without a digit-by-digit scan. These are stronger readouts than the compact-lift depths, not a faster algorithm using the old oracle.
+
+For a packet F(Y) with marks ell_i, let r be the count, c_j the number of v_p(ell_i)≥j, and D_j=p^(j−1)(p−1). Assume public bounds A≥max v_p(ell_i) and B≥deg F; one can take B to be a bound on the total length. The actual valuations and coefficients need not be provided to the decoder. The weighted Newton function is
+```
+W(t)=(r−1)t+∑_j c_j min(1,D_j t).
+```
+At a nonbreakpoint t=b/e, with gcd(b,e)=1, take π satisfying π^e=p and read h=v_π(F(π^b)), normalizing v_π(π)=1. This is an ordinary scalar evaluation in an Eisenstein extension of Q_p. The cyclotomic factor Φ_(p^j)(1+Y) is monic, has constant p, and all intermediate coefficients divisible by p. At π^b its leading or constant term is strictly minimal, because bD_j≠e. Each discarded unit factor has unit value at π^b. Hence h=eW(b/e), with no cancellation in any packet factor.
+
+On that band write W(t)=I+Mt. Then h=eI+bM. If e>B, recover the slope as the least nonnegative residue M=b^(-1)h mod e, since 0≤M≤B; the same read gives I=(h−bM)/e. In particular evaluate once for each needed band, with b>B+2 fixed and e=bD_j+1 for band j≥1. This puts D_j<e/b<D_(j+1); for band zero take e=b−1, giving t>1/D_1. All denominators exceed B, are coprime to b, and need no prime search. Denoting the resulting slopes M_j gives
+
+    M_0=r−1,    M_j=r−1+∑_(i≤j) c_i D_i.
+
+One can already recover c_j by differencing slopes. For sparse recovery, use instead the accessible intercepts I_j=∑_(i>j)c_i. A block of histogram locations with no change in c_i corresponds to an affine segment of the discrete sequence I_j, whose successive backward differences c_j are nonincreasing. Thus if an endpoint chord agrees with I at its interior midpoint, all of the differences in that interval are equal (discrete convexity). Split only where the midpoint fails the chord test; adjacent endpoints require no midpoint. Starting at 0 and A, each depth has at most k nonstraight intervals, where k is the number of positive valuations that occur with nonzero multiplicity. This gives O(1+k log(A+1)) valuation reads, including the endpoint reads. If A=0, the single band-zero slope gives r. Finally the multiplicity at valuation zero is r−c_1 and positive multiplicities are c_j−c_(j+1), taking c_(A+1)=0.
+
+The procedure uses large ramification degrees and exact output valuation; it claims a query bound, not a bit-complexity speedup. The analogue of the [marked winding comparison](https://github.com/eliottcassidy2000/math/blob/235c219778c7dcc0bf7f0acc3833e0cfcc467943/research/lonely-runner-complement-distance-cut-versus-winding.md) is to choose the evaluation coordinate before taking the scalar reading, so valuation and degree are both retained in that reading. This still does not control nonlinear absolute differences at the prime-2 boundary.
