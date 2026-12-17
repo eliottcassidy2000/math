@@ -1,6 +1,6 @@
 # Four exact Pell rays for the eleven-odd terminal square-rival join
 
-Littlewood's [sharp 29-step result](https://github.com/eliottcassidy2000/math/blob/c1be31b0525efedf46f660ece1373c334fffbbec/research/collatz-eleven-odd-terminal-square-chord-sharp-29-square-rival.md) answers existence in Ramanujan's eleven-odd, six-halving chord family. An independent reverse audit [in the replay below] runs through length 29. The following classifies **all** its shortest square-rival lifts: four Pell rays, each with one phase modulo **442368**.
+Littlewood's [sharp 29-step result](https://github.com/eliottcassidy2000/math/blob/c1be31b0525efedf46f660ece1373c334fffbbec/research/collatz-eleven-odd-terminal-square-chord-sharp-29-square-rival.md) answers existence in Ramanujan's eleven-odd, six-halving chord family. An independent reverse audit in the replay below runs through length 29. The following classifies **all** its shortest square-rival lifts: four Pell rays, each with one phase modulo **442368**.
 
 ## Four rays, one mark on each
 
@@ -65,7 +65,6 @@ if(Aaudit.length!==29||Aaudit.slice(0,27).some(z=>z[2])||Aaudit[27][2]!==1||Aaud
 function isqrt(n){if(n<0n)return -1n;if(n<2n)return n;let x=1n<<BigInt(Math.ceil(n.toString(2).length/2));while(true){let y=(x+n/x)>>1n;if(y>=x)return x;x=y;}}
 function unit(D){const a0=isqrt(D);if(a0*a0===D)return null;let m=0n,d=1n,a=a0,x0=0n,x=1n,y0=1n,y=0n;for(let k=1;k<=10000;k++){[x0,x]=[x,x*a+x0];[y0,y]=[y,y*a+y0];if(x*x-D*y*y===1n)return[x,y,k];m=d*a-m;d=(D-m*m)/d;a=(a0+m)/d;}return null;}
 const C=7543928026n,D=616438n,[A,B]=unit(D),cap=A*(isqrt(C)+1n);
-const mod=(x,m)=>(x%m+m)%m;
 function inv(x,m){let a=x,b=m,u=1n,v=0n;while(b){let q=a/b;[a,b]=[b,a-q*b];[u,v]=[v,u-q*v];}if(a!==1n)throw Error('inv');return mod(u,m);}
 const fs=[2n,1181n,3193873n],roots=fs.map(p=>{let a=[],N=Number(p),d=Number(D%p);for(let i=0;i<N;i++)if(i*i%N===d)a.push(BigInt(i));return a;});
 const rs=[];for(const a of roots[0])for(const b of roots[1])for(const c of roots[2])rs.push(mod([a,b,c].reduce((s,r,i)=>{let m=C/fs[i];return s+r*m*inv(m%fs[i],fs[i]);},0n),C));
