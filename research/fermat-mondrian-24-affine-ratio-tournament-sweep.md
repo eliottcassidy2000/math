@@ -50,3 +50,20 @@ eq([1,2,3].map(n=>P.filter(([,v])=>v.length===n).length).join()==="208,28,4");
 eq([...F.keys()].filter(k=>k.endsWith("/1")).map(k=>+k.split("/")[0]).sort((a,b)=>a-b).join()==="1,5,7,11,12,16,22");
 eq([...F.keys()].filter(k=>k.startsWith("1/")).map(k=>+k.split("/")[1]).sort((a,b)=>a-b).join()==="1,2,3");
 ```
+
+## A six-label obstruction to gluing valid local orders
+
+Every scalar midpoint sweep orders the pairs for i<j<k as ij < ik < jk. The following list obeys all those triple checks, and is a sequence of adjacent transpositions reversing 123456:
+
+`12 13 14 15 23 24 25 16 26 34 35 36 45 46 56`.
+
+Nevertheless no six real points x₁<⋯<x₆ can realize it by sorted midpoint events. Put g_i=x_{i+1}−x_i. The list contains 14<23, 36<45 and 25<16. Subtract the pair sums: these are g₃<g₁, g₅<g₃ and g₁<g₅. Summing gives 0<0. Thus no real scalar stretch supplies this comparison tape, even though all local swaps and all triples are valid. This is not a smallest-label claim.
+
+```js
+const o=[12,13,14,15,23,24,25,16,26,34,35,36,45,46,56],s=[1,2,3,4,5,6];
+for(const a of o){const i=s.indexOf(Math.floor(a/10)),j=s.indexOf(a%10);
+ if(j!==i+1)throw Error(a);[s[i],s[j]]=[s[j],s[i]];}
+if(s.join("")!=="654321")throw Error(s);
+for(let i=1;i<=6;i++)for(let j=i+1;j<=6;j++)for(let k=j+1;k<=6;k++)
+ if(!(o.indexOf(10*i+j)<o.indexOf(10*i+k)&&o.indexOf(10*i+k)<o.indexOf(10*j+k)))throw Error([i,j,k]);
+```
