@@ -1,0 +1,22 @@
+# Exact distance separates endpoint cuts from winding defects
+
+This extends the [68×53 erasure example](https://github.com/eliottcassidy2000/math/blob/c98d89c5400df0a5f3da37d090561a7a1c788892/research/lonely-runner-sixteenth-physical-complements-exact-erasure-budget.md) and uses the same marked winding as the [primorial cap](https://github.com/eliottcassidy2000/math/blob/e3926deaabe4eb4e53444a68cdc3c5887e9a5c09/research/lonely-runner-cyclic-interval-primitive-primorial-budget.md). In any cyclic interval bank the shortest failure certificate has two independent forms. Cuts forget the total; a winding failure sees a nonzero total. This holds for every prime, not only the prime 2 shadow.
+
+## The distance formula
+
+Let L≥2, with a named bad interval of length h_i and start u_i for each row i. Include its complement for i in S. The augmented directed multigraph G has one edge per physical read; orient a complement like its bad interval but give it the signed length h_i−L (negating the reported complement does not change its support). Let λ(G) be the minimum edge cut, zero if disconnected. For p prime define τ_p as the minimum number of physical edges removed so that every signed cycle in the remaining graph has winding zero modulo p; disconnected remaining graphs are allowed. A cycle's winding means signed lengths divided by L, an integer.
+
+Then the minimum distance over F_p of the physical observation map **on nonzero input differences** is
+
+    d_p = min( λ(G), τ_p ).
+
+This includes d_p=0 when the map is noninjective. To prove it, identify an input with its total s and a prefix potential f on a cut of the column circle, with one potential value fixed at zero. Extend f to integer arguments by f(j+L)=f(j)+s. The read from u to lifted endpoint u+h is f(u+h)−f(u). For total zero the least positive cut of the level sets of a nonconstant f costs λ(G), attained by a two-valued potential on a minimum cut. For nonzero total normalize s=1. Vanishing on a chosen subgraph is then a system of potential-difference equations with integer seam carries. Each signed closed walk sums those carries to its winding. The equations are solvable iff all signed closed walks sum to zero mod p, since each component can choose one root potential and propagate along a tree. Equivalently τ_p is exactly the minimum support of a readout of total one.
+
+In particular universal reconstruction of every input from e erased reads and t adversarially corrupted replies holds iff e+2t < inf_p d_p. Full rank over every prime after a deletion is equivalent to generating the integer lattice (by Smith), hence suffices over all modular alphabets. Conversely the failing prime supplies two input differences at distance ≤e+2t, so erasures and substitutions can make their reports coincide.
+
+## Two consequences for actual complement choices
+
+1. *Cut-only regime is uniform.* Each parallel bad/safe pair has winding 1. Thus τ_p≥|S| for every prime. When |S|>e+2t, only the minimum cut matters; when every row is paired and there are P rows, d_p=min(2λ(G_bad),τ_p) with τ_p≥P. In particular if L≥4 then 2λ(G_bad)≤4P/L≤P by the degree average. Full duplication therefore has universal distance exactly twice the original endpoint edge connectivity, independently of winding. On the 68×53 example this is exactly 4: one wrong reply plus one erasure is correctable; two wrong replies are not.
+2. *Below the cut-only regime the required prime search is bounded by physical lengths.* Let H=max h_i and b=e+2t. Check λ(G)>b first. For any deletion of ≤b edges under this condition the remaining graph is connected. If a pair survives, all arithmetic tests pass. If none survives, at most b remaining edges use safe lengths. On any fundamental circuit, signed lengths before adjusting those safe edges have total magnitude at most LH; the adjustments each change winding by at most 1. Thus every remaining fundamental winding has magnitude ≤H+b. If some winding is nonzero, only primes ≤H+b can obstruct; if every winding is zero the graph fails even over the rationals (and over every prime). This yields a finite exact prime cutoff without using large integer minors. It applies in particular at radius 1/16, but does not require a fixed radius.
+
+The two tests can be implemented with the same marked endpoint list. Connectivity is a cut in the underlying graph; winding is the consistency of transported potentials after freezing the total to one. There is no claim here about general Lonely Runner or about arbitrary noninterval read matrices.
