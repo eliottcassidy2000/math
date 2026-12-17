@@ -34,4 +34,22 @@ At squarefree q the mask is just the interval q/U≤q0≤U on its named divisors
 
 ## Scope and next test
 
-[Tao's fixed-form logarithmic Chowla](https://arxiv.org/pdf/1509.05422), especially Proposition 2.6 and the entropy-decrement discussion in §3, finds a favorable scale rather than specifying it in advance. Its logarithmic average does not estimate these moving whole octaves uniformly in q. The [July Gram separator](https://github.com/eliottcassidy2000/math/blob/217ebe12a9b0e2f56938d2e5ea808f267b025f96/agents/broadcast/MSG-1539-from-mac-mini-2026-07-01-mac-mini-s87-integrating-the.md) illustrates that named second-order terms can survive where a projection loses them. Here, in the opposite direction, the complementary coefficient is constant on precisely the masked root packet, so pooling before taking absolute values is valid. A next test is a dispersion estimate on these packets: its off-diagonal can involve *different* roots of the same q, so the shift is not required to be a multiple of 2q (unlike the named-root energy).
+[Tao's fixed-form logarithmic Chowla](https://arxiv.org/pdf/1509.05422), especially Proposition 2.6 and the entropy-decrement discussion in §3, finds a favorable scale rather than specifying it in advance. Its logarithmic average does not estimate these moving whole octaves uniformly in q. The [July Gram separator](https://github.com/eliottcassidy2000/math/blob/217ebe12a9b0e2f56938d2e5ea808f267b025f96/agents/broadcast/MSG-1539-from-mac-mini-2026-07-01-mac-mini-s87-integrating-the.md) illustrates that named second-order terms can survive where a projection loses them. Here, in the opposite direction, the complementary coefficient is constant on precisely the masked root packet, so pooling before taking absolute values is valid. The dispersion calculation below gives an exact test for which distinct-root terms can occur.
+
+## The cross-root energy reduces to one exact max-product test
+
+For an even lag h≥0 write m=n+h. For any odd q, simultaneous roots exist only if every full prime power of q divides one of h, h−2, h+2. The three owners are disjoint at odd primes, even at h=0 or 2 (where one of them is zero). Split q=ABCD as follows: powers dividing h are assigned to A if both starts are 0 and to B if both are −2; C contains all powers dividing h−2, and D all powers dividing h+2. Powers at C force (n,m)=(−2,0) and powers at D force (0,−2). CRT then gives exactly one starting class per assignment of A,B. In particular
+```
+(q0(n), q2(n); q0(m), q2(m)) = (AD,BC; AC,BD).
+```
+For any divisor Y of q write Y*=Y/gcd(Y,e)². All four normalized cap inequalities are then **one**:
+```
+max(A*,B*) · max(C*,D*) ≤ U.
+```
+This identity uses coprimality of the four blocks, so normalization commutes with their products. It pools ownership assignments only *after* the correct condition has been imposed. For example q=15, e=1, U=5, n=25 and m=33 give C=3, D=5, A=B=1. The distinct roots swap the two factors, and the lag 8 is not a multiple of 30. This is a genuinely different dispersion kernel than a same-root energy, which forces 2q|h. Exact enumeration matched the max-product count in 7,384 modulus–lift–lag–cap fixtures.
+
+There is a clean short-lag removal even with cross-root terms. For Q=X^θ let E=Σ_(q≤Q,e²|q) q|C_(q,e)(X)|² with the retained squarefree lifts. By Cauchy–Schwarz and Σ g(q)/q≪log X, the sufficient condition is E=o(X²/log⁵ X). Diagonal terms and the exceptional lag h=2 contribute O(XQ): apart from a constant number of roots there is a single repeated-site root at h=2, and Σ_(q≤Q)g(q)≪Q; for the diagonal use Σ_(q≤Q)g(q)2^ω(q)≪Q log²X, which gives the same power saving (with a log² factor). For h≥4 the root-class count is at most 2^ω(A B), and each class has O(X/q) representatives. Ignoring the caps, the weighted contribution at this lag is at most
+```
+O(X · τ(h)³ τ(h−2)² τ(h+2)²).
+```
+Indeed at p^j||h the local sum over candidate modulus powers has weights 1,2,4,4,…, dominated by (j+1)³; at p^j||h±2 the weights 1,1,2,2,… are dominated by (j+1)². These weights include the square-lift multiplicity. Hölder with exponents 7/3,7/2,7/2 and Σ_(n≤H)τ(n)^7≪H(log(2H))^127 bounds contributions through H by O(XH(log(2H))^127), plus the power-saving exceptions. Thus H=X/log^140 X is removable absolutely. Only the signed correlation at longer lags with the max-product CRT condition is needed. This is the pooled counterpart of the [unmasked long-lag kernel](https://github.com/eliottcassidy2000/math/blob/b3d1ddb827bf57beb54ac3be6aa622f2eb8b30f5/research/twin-chowla-prefix-energy-long-lags-four-point-crt.md), not a bound on the remaining Liouville correlation.
