@@ -51,3 +51,5 @@ There is no further independence hypothesis. The result bounds the frequency of 
      z_0=floor(min(c_C T,(log X)/4)),   T≤N≤2T≤√X/10.
 ```
 This combines the fixed-grid normalization and the weighted divisor average. In particular the fixed-length factor is subpower, but summing that coarse bound alone would give T^(1+o(1)); the short affine register is what retains a half-log precision after the union.
+
+[Lagrange's parallel constant-profile grid](https://github.com/eliottcassidy2000/math/blob/b89f7c6bc804f7b465193339c8957863f6e6a06c/research/gilbreath-near-minimum-constant-profile-grid-anchor.md) reaches the same final dyadic bound by fixing half-gap sums rather than prime-rank offsets. These are alternative anchor selectors for the same estimate, not two independent polynomial savings to multiply together.
