@@ -1,5 +1,7 @@
 # Recursive weighted tensor retains exactly the completion queries
 
+**Literature scope (Dec 17, 2026).** This is an independent sixteen-runner route, not the reported case frontier. [Allikvere's October deposit](https://doi.org/10.5281/zenodo.23304361) reports sixteen runners using a relation-refined product bound and 59 other gates. [Silver's December release](https://github.com/silverdavi/lonely-runner/releases/tag/k18-v1.0.0) reports nineteen total runners, using 102 gates and a Lean spine with externally supplied frontier bounds and certificates. Neither input ledger is audited here. The 92 target refers only to the independent relaxation below; scope differs from those reports.
+
 The [two-fast component bound](https://github.com/eliottcassidy2000/math/blob/a133c48f23fcb280abf5acfbe8b14b8754d0d0c9/research/gauss-lonely-runner-two-fast-component-bound.md) couples lap positions. [Erdős's five-half-lap cover](https://github.com/eliottcassidy2000/math/blob/729248b3eabf59c303823e1a88e2280926176cc3/research/lonely-runner-sixteen-five-half-lap-weighted-cover.md) couples observation bits. Combining them with the smallest runner kept in its own bin gives **R < 0.4400** with exact rational replay and the same flag setup. The log-product cap becomes **495.114** (rounded up), still 92 gates. These are counterexample-shape restrictions, not a clearance of a gate.
 
 ## What a block passes upward
