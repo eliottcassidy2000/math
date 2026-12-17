@@ -27,6 +27,14 @@ bag:                       70844       105457
 
 If physical calibration is impossible, one can retain the native signs and add raw vertex-membership reads. Their exact fixed-bank sizes for zero faults, one erased membership, or one incorrect membership are respectively **5,8,13** with order and **6,10,14** without. Only the 45/73 native signed collisions constrain the bank, giving 24/40 distinct nonzero vertex symmetric differences. An optimal bank intersects each such difference in at least 1, 2 or 3 places respectively. A single vertex XOR cannot even repair the clean system: the three difference masks {1,5,6,11}, {1,2,6,18}, {2,5,11,18} sum to zero, but their three desired XORs sum to one.
 
+## Frobenius exchanges the two perfect bag gauges
+
+On the doubled directions Frobenius sends i to 2i mod 37. On the chosen representatives 1,...,18, write j=2i mod 37, pi(i)=min(j,37−j), and c_i=1 when j>18. The action on g, before normalization, is g'_{pi(i)}=g_i+c_i. The signs are still compared in a transported frame, and color labels are doubled modulo 171.
+
+For a general sheet permutation pi with transition signs c_i, a gauge class fixed *modulo global reversal* must satisfy g' = g+b for one common b∈F₂. Multiplying around each cycle (adding over F₂) gives exactly Lb=sum(c_i) for every cycle of length L. These conditions are sufficient by propagating once around each cycle. For each permitted b and k cycles they give 2^(k−1) classes. This tests fixed frames, not whether a carrier with nontrivial transport descends.
+
+Here quotient Frobenius has one 18-cycle and lifts to a 36-cycle, since 2^18=−1 mod 37. Thus 18b=1 is impossible: **no sheet gauge at all is fixed modulo reversal by Frobenius**. For Frobenius squared there are two 9-cycles, each accumulating a sheet flip, so b=1 works and there are exactly two fixed classes. They are precisely the perfect bag gauges 70844 and 105457, exchanged by Frobenius. The other six perfect cyclic gauges form one orbit, in the order 29726,70333,56307,70896,113489,105916. In this example retaining the unordered signed bag without location loss forces a frame that is fixed by the square but not by one Frobenius. It does not obstruct the signed cover itself, which still carries the indicated transport.
+
 ## Replay
 
 Use the Python field setup from the [sharp nine-bit field certificate](https://github.com/eliottcassidy2000/math/commit/35dc82992bdc584e1b274030b123fc946877355f), followed by the definition of `colors` from the [negative-digon certificate](https://github.com/eliottcassidy2000/math/blob/b2c9d5aa08d2b32ddc49b43bf29a32684c2317f6/research/gilbreath-37-clock-antipodal-color-switches-and-three-42-prisms.md). Append:
