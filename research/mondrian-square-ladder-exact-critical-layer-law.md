@@ -1,6 +1,6 @@
 # Exact lowest-layer law for the Mondrian square ladder
 
-[Gauss's folded-normal result](https://github.com/eliottcassidy2000/math/blob/f5e891e0518ab5ef14d22f6815b1fa2838823720/research/mondrian-square-ladder-folded-normal-prime-precision.md) studies excess of order √J. At fixed distance from the floor, the extra v_p(n) digit cannot be dropped: it changes the leading constant. The axis count and this digit are not independent at finite J, but they have an exact common two-state transfer.
+[Euler's folded-normal result](https://github.com/eliottcassidy2000/math/blob/f5e891e0518ab5ef14d22f6815b1fa2838823720/research/mondrian-square-ladder-folded-normal-prime-precision.md) studies excess of order √J. At fixed distance from the floor, the extra v_p(n) digit cannot be dropped: it changes the leading constant. The axis count and this digit are not independent at finite J, but they have an exact common two-state transfer.
 
 Fix p>24 prime and take n uniformly in p^J<n<p^(J+1). Write E=v_p(M_n), B=b_p(m), m the odd element of (n−1,n), and V=v_p(n). The [stage formula](https://github.com/eliottcassidy2000/math/blob/86b885fc951db3f3d24b1081f48cb1ec3781d1e9/research/mondrian-square-strip-ladder-minimum-normalized-side.md) is E=max(B,J+V−B).
 
