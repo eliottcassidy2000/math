@@ -73,3 +73,24 @@ surplus(3,0);if(tested!==84||valid!==84)throw Error([tested,valid]);
 ```
 
 An exact local cover and a global switching certificate are checked separately. The comparison is with [the four-chart erasure question](https://github.com/eliottcassidy2000/math/blob/e0db18b21b4293db86e3eea1a4c86a69b6d22e86/research/fano-heptagon-four-charts-sharp-erasure-recovery.md), [the marked Paley periods](https://github.com/eliottcassidy2000/abstract-structures/blob/484478eaddb43fd1a0fdf49ab794381df6adf7a1/abstract-concepts/paley-seven-fano-frieze-two-integral-periods.md), and [the private quartic phases](https://github.com/eliottcassidy2000/math/blob/c9e8eef19c0b69e294add998edb8cd97017ea031/research/gilbreath-quartic-intercept-fixed-fault-budget.md). It neither prices constructing the necessary pages nor transfers a finite wheel certificate to actual prime runs.
+
+## How many pages actually make an optimal selective bank available?
+
+Count the seven Fano lines as already supplied. For the remaining selected triangles, ask for the smallest collection of whole triangulations whose face union **contains** those triangles (no need to query other faces). Minimizing physical reads first, the minimum offering-page counts are **four for one erasure and six for two**. These minima hold in each of the three dihedral Fano types. In particular five pages do not offer an optimal 22-report bank, even when some of their faces may be left unread. They may still offer a bank of greater size; this table does not address that mixed tradeoff.
+
+Choose representatives by relabelling the Fano system in the displayed witness with the following lists (the entry in position i replaces vertex i). Each row lists page-cover minimum → number of optimal selective read masks, not number of different page covers.
+
+| Fano relabelling | 16-report banks | 22-report banks |
+|---|---|---|
+| 0,1,2,3,4,5,6 | 4→48, 5→236, 6→153, 7→11 | 6→38, 7→20, 8→25, 10→1 |
+| 0,1,2,3,5,4,6 | 4→41, 5→198, 6→182, 7→26, 8→1 | 6→24, 7→14, 8→46 |
+| 0,1,3,2,6,4,5 | 4→35, 5→168, 6→203, 7→35, 8→7 | 6→28, 7→14, 8→28, 10→14 |
+
+For verification, retain the lists of extra triangle masks `[...A,...L]` when the one-erasure test passes and `L.map(i=>T[i])` when the two-erasure test passes in the preceding replay. Relabel the vertices in both the Fano system and those lists by the indicated permutation (leave the polygon order itself unchanged). For each list let `S` be its current supplied subset. Select one unsupplied triangle, then recurse over the 42 pages containing that triangle:
+
+```
+d(S) = 1 + min_{page P containing the selected missing triangle} d(S ∪ (P ∩ target));
+d(target) = 0.
+```
+
+Every page cover must include at least one page through that named triangle, so the recursion is exact. Memoize by the target-face mask (at most 15 bits). The three types can be independently verified by assigning the seven nonzero binary vectors to the seven labels, deduplicating the 30 resulting line sets, and reducing those sets under all 14 polygon rotations and reflections. Thus no circular placement is missing. This extra check distinguishes an optimal number of physical reports from an optimal number of charts making those reports possible.
