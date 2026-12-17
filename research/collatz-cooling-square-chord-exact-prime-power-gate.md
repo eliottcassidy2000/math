@@ -29,3 +29,17 @@ Two exact reasons to keep the factors separate:
 A useful modular pre-pass on each landing: first test residue units at the primes dividing A; if the residue is zero, don't accept the field result until comparing valuations of B and A. Further square-rival tests must restrict to the surviving root progressions, not choose a different m. The infinitude and counting statements here are for chords alone.
 
 Archive transfers: [Fermat/Bott integer lift](https://github.com/eliottcassidy2000/math/commit/8ee13e71f68aed5d2cf78c50dd4e42897061bfed); [prime-layer phase gluing](https://github.com/eliottcassidy2000/math/commit/9f052ff5326c397f2ad4acab752b682d805f5923); [Frobenius cluster precision](https://github.com/eliottcassidy2000/math/commit/7b8787b0eae60110eb4879d02ce655249e1165bd). The first suggests keeping the integral lift, the second not aggregating local signs, and the third testing at the first nonzero digit rather than at the special fiber.
+
+## Transfer to every finite parity tape, in its actual dyadic lift
+
+On either signed rail T_s(x)=x/2 for even x and (3x+s)/2 for odd x, fix any nonempty binary tape of length h with o odd steps. Its admissible seeds form one class mod 2^h: inductively extending a tape by one bit chooses one of the two lifts because the inherited numerator has odd leading coefficient. On the class n=n₀+2^h t the actual endpoint is y=y₀+3^o t. Thus the chord is precisely
+
+    n+y=C+A t,  C=n₀+y₀,  A=2^h+3^o (odd).
+
+On a specified refinement t≡t₀ mod 2^d, retain the two conditions on the **same root**:
+
+    z²≡C mod A,   z²≡C+A t₀ mod 2^d.
+
+These are necessary and sufficient by CRT because A is odd; every pair of local root classes gives a positive ray of roots, preserving the entire tape and the coarse or refined seed class. The exact prime-power count above applies with −2^(−r)B replaced by C. The dyadic test is truly independent only at the root level, not at the rival level. If a tape has all forward slopes >1, each produced sufficiently large seed stays above its starting height throughout. For a slope equal to 1 use the actual signed additive numerator instead.
+
+This isolates the forward read in the [depth-64 step-five census](https://github.com/eliottcassidy2000/math/blob/c44d62d6861101b7b82433ade2a8c22fdaba045b/research/collatz-depth64-earliest-chord-five-all-classes-square-rival-exclusion.md). It also separates the square chord of a free forward tape from [Hardy's fresh-meeting mod-3 obstruction](https://github.com/eliottcassidy2000/math/blob/9ea5c65f0c55296eb6569e56ce1a2bdb6ef6efe3/research/collatz-minus-adjacent-square-seed-companion-chord-mod3.md): introducing the already fixed square seed and square companion adds constraints this free-root lemma does not preserve.
