@@ -29,6 +29,10 @@ CRT registers     c  g   rational rank   exceptional rank
 
 The last two rows separate an odd-prime loss invisible in the binary tensor and two different integral depths with the same binary loss. Exact modular elimination on the original indicator matrices independently confirmed the listed drops. This is a single-speed CRT tensor theorem; it neither factorizes the shared-time cover test nor clears a Lonely Runner prime gate.
 
+## All multiples of the threshold register
+
+Independently and concurrently, Euler obtained the [same winding rule and the doubled-register rank 30](https://github.com/eliottcassidy2000/math/blob/c0aa1dabc18a6cec8c76bcd2761d108475b51eb6/research/lonely-runner-crt-interval-tensor-smith-winding.md). The argument extends to every L=kN with even N≥4 and coprime p>L: **rank is kN−2k+2 in every characteristic**, with all Smith factors equal to one. Indeed m=kp−1. The rows a=1,…,p−1 have length 2k and their starts cover every column, because the starts are a·p^−1−k mod L. Step 2k gives 2k disjoint directed cycles each winding once. The zero row has length 2k−1 and merges exactly two components. Thus c=2k−1 and g=1. At threshold 1/16 the ranks through register sizes 16,32,48,64,80 are 16,30,44,58,72 respectively. The genuinely nonunit examples above require a different seam than simply taking more multiples of 16.
+
 ## Replay (p,L,m)
 
 ```js
