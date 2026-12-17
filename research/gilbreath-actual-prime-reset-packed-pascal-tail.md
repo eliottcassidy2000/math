@@ -53,3 +53,9 @@ const r=audit(250000);
 if(r.p!==249989||r.d!==22043||r.peak!==64||r.words!==7557336||r.scalar!==1079109)throw Error('census');
 console.log(r);
 ```
+
+## Extended packed pass
+
+The same state update independently passes through **1,999,993** (append depth **148,932**). The largest observed hot index is **112**, first reached at the prime 1,896,871. The census processes 346,331,455 packed words and 7,540,355 scalar interior folds, so 99.93% of all old interior cells use the packed update. In an independent scalar state cross-check through 29,989 each packed right-edge cell, not just the final apex, matched its raw integer value.
+
+To reproduce the extended count, change the argument to `audit(2000000)` and replace the assertion with `r.p===1999993 && r.d===148932 && r.peak===112 && r.words===346331455 && r.scalar===7540355`. The terminal cutoff agrees with the prior scalar audit. The 112 and 99.93% are properties of this finite run only.
