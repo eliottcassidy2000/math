@@ -27,3 +27,17 @@ When L=2 the sharp adaptive budget is 3e+h+2 (even if a>0). The same class-suppo
 For example, x=3 and y=5 have D=1 and B0=3. With one lie and no erasures, a=0,1,2 all require six fixed reads or five adaptive. With a=3 there are four classes and four reads suffice even without feedback. In the opposite-sign limit x=−y, the budget stays at the two-class value forever. The intermediate adaptive regime 2<L<d+1 is not settled here.
 
 Direct determinant replay checked 67,200 combinations of time pairs on seven root profiles, including p=2 in both valuation regimes and x=−y, and p=3,5, each at six levels of extra precision.
+
+## Closing the one-wrong-reply adaptive gap
+
+For any e, h flagged erasures cost **exactly h additional adaptive reads** in this fresh-time model: erase the first h for the lower bound; for the upper bound implement the no-erasure strategy, replacing each flagged read by a fresh time with the same normalized row modulo the read precision. Thus, for any e, the clean-erasure argument above already gives 2e+h+2 whenever L≥2e+2, rather than requiring L≥2e+h+2.
+
+For one wrong reply the complete adaptive budget is **h+5 when L=2 or 3, and h+4 when L≥4**. Only L=3 needs a new argument. This means p=3 and a=0. Restrict the coefficients to
+```
+(A,B)=(3^(t+D−1)c−3^(t−1)b, 3^(t−1)b),   b,c in {0,1,2}.
+```
+The normalized read at time n is then 3^(t+D−1) times c+ηbn mod 3, with η=(q−1)/3^D mod 3 nonzero. Different slopes give different targets. Thus the finite field adversary below lifts exactly to *full physical replies*, not only to a reduced surrogate.
+
+By erasing first, reduce to h=0. Return zeros to the first two reads. If the third visits a new class completing all three, give it a nonzero value. The reported values are noncollinear. For the fourth read, give the previously reported value at that class: two of the three pairwise interpolating lines pass through that point, each has spent at most one lie, and their slopes are distinct. Otherwise give another zero at the third read. The first three replies then occupy only one class or two classes with counts 2 and 1. In the two-class case, take any nonzero slope line vanishing on the class with two reads, and answer its value on the fourth read. It has one prior mismatch, and the zero target has at most one new mismatch. In the one-class case use the same argument with a line vanishing at the sole class, so there are no prior mismatches. This proves that four reads cannot suffice. Five are enough by using the two-class sequential certification strategy on any two distinct classes: it does not need to use the third one.
+
+For example, at L=3 with one wrong plus three erased replies, the adaptive budget is eight, versus nine fixed. This is an exact two-root lift of a small affine adversary, not an adaptive upper bound for a general rectangular cluster.
