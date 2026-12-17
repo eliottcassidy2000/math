@@ -38,5 +38,7 @@ const runs=[];for(let B=Math.ceil(Math.log2(P.length))+1;B<=ub;B++){const q=f(st
 return runs;}
 return [4,8,16,32].map(n=>[n,solve(n)]);
 };
-if(String(run().map(([n,a])=>a.at(-1)[0]))!=="4,6,9,11")throw "erasure depths";
+const out=run();
+if(String(out.map(([n,a])=>a.at(-1)[0]))!=="4,6,9,11" ||
+   out.some(([n,a])=>!Array.isArray(a.at(-1)[1])||a.slice(0,-1).some(r=>r[1]!==-1)))throw "erasure depths";
 ```
