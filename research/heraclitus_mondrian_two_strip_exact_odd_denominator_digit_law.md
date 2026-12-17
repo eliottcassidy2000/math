@@ -2,6 +2,8 @@
 
 The [two-strip grid-growth theorem](https://github.com/eliottcassidy2000/math/blob/7bff76e22f904f9f4821df491ee2c2721367ab30/research/ramanujan-mondrian-two-frame-grid-exact-exponential-growth.md) establishes the exponential rate of the primitive side. Here is an exact local read of each odd prime power, which shows why replacing the odd part by a full lcm can overcount even among large primes.
 
+The [concurrent independent parity calculation](https://github.com/eliottcassidy2000/math/blob/528fbfc9faea1675897ce946071ce099/research/mondrian-two-strip-exact-odd-prime-denominator-digit-parity.md) obtained the same clean-prime law. Here the inherited seed terms and the finite interval formula also cover the exceptional range directly.
+
 Fix a rational seed with m tiles and grow by the standard two-strip move to n≡m mod 2. Let D_n be the primitive integer side of this marked profile, and let p be odd. For t≥0 set
 ```
 A_p(t) = number of j≥1 with floor(t/p^j) odd.
