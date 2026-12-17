@@ -10,7 +10,7 @@ For any polynomial f with positive leading coefficient, the eventual apex after 
 ```
 sum over x of μ({x}) f(P+x)           for all sufficiently large P.
 ```
-Indeed, for any signed measure ν and polynomial f of degree d, the leading nonzero term of the translated polynomial integral is the lowest nonzero moment of ν through d times a positive constant. If all these moments vanish, the polynomial is identically zero. Projection to the first d moments therefore commutes with the absolute-sign rule, even at a tie. Negative leading coefficient is immaterial since all differences are absolute; a constant gives zero. In particular equal signed measures are necessary and sufficient for agreement on every polynomial transform. Across any two n-site blocks, at most 2n support sites are involved, so **one polynomial jet of degree 2n−1** detects any difference between their full signed measures. Here a jet means the eventual polynomial's coefficients, not one noisy numerical evaluation.
+Indeed, for any signed measure ν and polynomial f of degree d, the leading nonzero term of the translated polynomial integral is the lowest nonzero moment of ν through d times a positive constant. If all these moments vanish, the polynomial is identically zero. Projection to the first d moments therefore commutes with the absolute-sign rule, even at a tie. Negative leading coefficient is immaterial since all differences are absolute; a constant gives zero for n≥2. In particular equal signed measures are necessary and sufficient for agreement on every polynomial transform. Across any two n-site blocks, at most 2n support sites are involved, so **one polynomial jet of degree 2n−1** detects any difference between their full signed measures. Here a jet means the eventual polynomial's coefficients, not one noisy numerical evaluation.
 
 ## Lucas gives the dyadic distinction
 
@@ -27,7 +27,7 @@ For the first sequence the coefficient vector is (−1,0,4,−4,1); for the seco
 ```
 μ=−δ₀+4δ₆−4δ₁₀+δ₁₆.
 ```
-Thus after putting the shapes at the same *formal* starting coordinate P, the eventual apex of **every** polynomial transform agrees. For example the ordinary apex is 0 and the squared apex (scaled as x²−1) is 0 as well; the cubic transform x³−x yields 1536. The two actual starts 13 and 31 are different, and the theorem does not say the original uncentered prime blocks have equal numerical echoes.
+Thus after putting the shapes at the same *formal* starting coordinate P, the eventual apex of **every** polynomial transform agrees. For example the ordinary apex is 0 and the squared apex (scaled as x²−1) is 0 as well; the cubic transform x³−x yields 960. The two actual starts 13 and 31 are different, and the theorem does not say the original uncentered prime blocks have equal numerical echoes.
 
 No collision between distinct normalized shapes occurs at a smaller width. Widths 1,2,4 are dyadic. At width 3 the first differences are monotone signs from increasing inputs, so the signed coefficient vector is ±(1,−2,1), with all sites visible. The five-site example is therefore the first possible loss across strictly increasing shapes. Together with the [eleven-site cubic read](https://github.com/eliottcassidy2000/math/blob/31f8dddc2842d08bd82312ff6f3a167df151e3bd/research/gilbreath-eleven-site-cubic-apex-blind-start-formal-separation.md), this separates a menu where one more degree repairs a collision from a menu where **no polynomial degree** does.
 
