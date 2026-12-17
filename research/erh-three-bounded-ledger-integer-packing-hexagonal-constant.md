@@ -10,7 +10,7 @@ In particular W(B)/B² tends to 3. The bounds apply coordinatewise when each led
 
 Set m=B and use weights
 ```
-(3m²+3m, 3m²+4m+1, 3m²+3m+1).
+(3m²+2m, 3m²+4m+1, 3m²+3m+1).
 ```
 They are the cross product of v=(2m+1,−m,−m) and w=(m,m+1,−2m−1). Since the second and third weights differ by m and the third is 1 modulo m, their gcd is one; the primitive kernel lattice is exactly the integer span of v,w. To see primitivity directly, Bézout gives an integer vector pairing to 1 with v×w, so adjoining that vector gives determinant one.
 
