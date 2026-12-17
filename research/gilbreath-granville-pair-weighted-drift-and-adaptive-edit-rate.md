@@ -32,6 +32,16 @@ All subsequent steps of the quantitative argument apply unchanged: independence 
 
 Use the [sparse-edit Walsh argument](gilbreath-granville-parity-normality-under-adaptive-sparse-edits.md) with M≈2^k/k available raw coordinates. For each deterministic mask of weight at most m the predictable bias is bounded by the same total absolute drift; changing the mask just supplies deterministic signs to martingale differences. There are at most exp(C m log(eM/m)) such masks, at most 2^(k+1) physical endpoints, and M+1 budgets. A sufficiently large constant in the maximal Azuma threshold sqrt(M (k + m log(eM/m))) pays all these unions with a summable remainder. On the almost sure eventual rank comparison n≈M this gives the displayed rate. In particular m=O(n (log log n)^2/log n) still fits the unedited error order. No independence is assumed between the eventual chosen edit and the sample.
 
+### Growing and edited words together
+
+The [last-letter recurrence](https://github.com/eliottcassidy2000/math/blob/57d7bb6404e7be73ec53349bcdab6cb95409bdd5/research/gilbreath-granville-growing-words-last-letter-recursion.md) makes both bounds uniform over words of length b≤C log n for fixed C, with constants depending only on C, not on b. Fix a deterministic edit mask; the edited first b−1 letters are measurable before the final sign arrives. The edited final sign is the old one times a deterministic sign, so the same absolute drift bound applies. Add all exp(O_C(k)) words to the union bound, already paid up to a constant by the k term. The discrepancies at the same number of complete start positions obey the factor-1/2 recurrence; consequently there is no multiplicative b loss. For the unedited integer word counts, multiplying the nonbinary-strip cardinality by b is still negligible.
+
+In particular, put L=log₂ log n. With m=O(n (log log n)^2/log n), the full-antidiagonal frequencies, even after arbitrary edits, have relative error o(1) simultaneously for every word of length
+```
+b ≤ (1/2)L − (3/2)log₂ L − ω(n),
+```
+whenever ω(n)→∞. At that scale the expected frequency is larger than the error by a factor of order at least 2^ω(n). For a measurable consequence, such edits cannot remove any word in this range at any sufficiently late endpoint. This is robustness of a growing-window binary statistic; it is not robustness of the integer Gilbreath wall.
+
 ## Three older source moves
 
 - [Stern–Brocot versus denominator truncations](https://github.com/eliottcassidy2000/math/blob/e9b72077269fd81d6972a158a510d145484bd1e6/04-computation/experiments/farey_mandelbrot_20261019/singular_series_farey.py): keep the gap’s prime factors while changing the summation order. Here their exact overlap enters the Abel difference, not merely the beginning and end of a wheel epoch.
