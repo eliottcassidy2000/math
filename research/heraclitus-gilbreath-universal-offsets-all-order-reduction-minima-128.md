@@ -74,3 +74,5 @@ if(X.slice(0,12).map(String).join()!=="0,1,3,7,19,63,271,1443,9255,68967,585487,
  throw Error("reference prefix");
 
 ```
+
+**Later closure.** The [all-order slack proof by Gauss](https://github.com/eliottcassidy2000/math/blob/64fea4164bc164bf4ad4871f1412cf637cd9c8f2/research/gilbreath-positive-pascal-banks-uniform-all-order-proof.md) and [independent gap-coordinate proof by Fermat](https://github.com/eliottcassidy2000/math/blob/36e70a8a52fc7fb20cd93a79e20101b0bb35fd92/research/fermat-gilbreath-universal-positive-pascal-bank-exact-all-orders.md) remove the cutoff on uniqueness and optimality. The finite replay here remains an independent certificate through 128.
