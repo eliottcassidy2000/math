@@ -77,3 +77,77 @@ if(n!==1068)throw Error(n);
 for(let r=4n;r<=100n;r++)for(let s=1n;s<r;s++)
  if((2n*r-s)*((1n<<s)-1n)>=s*((1n<<r)-1n))throw Error([r,s].map(String));
 ```
+
+## Actual-prime audit: matching optimality is not a deterministic theorem
+
+A contemporaneous [disjoint-bank fluctuation proof](https://github.com/eliottcassidy2000/math/blob/51bd04636d652c4e313b1621e6d91e960feeb2a0/research/gilbreath-fair-pascal-disjoint-edit-gaussian-gumbel.md) obtains the fair Gaussian–Gumbel law within matching banks. The distinction here is the competition against **all** low-degree banks and the exact correlation for a specific pair. The following audit checks whether the fair asymptotic optimization has a deterministic counterpart on the prime tape.
+
+Start with half-gaps from 3 and use the initial N=2^k true half-gaps at each listed endpoint, reversed at the endpoint. Transform their parities and compute the full Walsh vector. If A_u is the signed sum over output addresses containing every bit of u, then the updated signed sum for two distinct raw flips is exactly S−2A_u−2A_v+4A_(u∨v). An exhaustive search over all pairs of addresses of weights 0, 1 or 2, plus zero or one flip, gives:
+
+| k | Last prime | Unedited S | Max absolute, all low-degree banks | Max absolute, matching banks |
+|--:|--:|--:|--:|--:|
+| 12 | 38,903 | -98 | 274 | 274 |
+| 13 | 84,053 | 54 | 306 | 286 |
+| 14 | 180,533 | 270 | 458 | 458 |
+| 15 | 386,119 | -310 | 610 | 602 |
+| 16 | 821,651 | 130 | 1078 | 1078 |
+| 17 | 1,742,563 | -66 | 1242 | 1242 |
+| 18 | 3,681,151 | -694 | 1902 | 1754 |
+| 19 | 7,754,113 | 78 | 2902 | 2902 |
+| 20 | 16,290,089 | 1838 | 3818 | 3290 |
+
+At 16,290,089 the maximizing raw addresses 68 and 16,388 share the bit 4: the edited signed sum is 3,818, versus a maximum of 3,290 in absolute value over disjoint two-bit banks. Across these nine nested prefixes the matching maximum is strictly smaller in four cases. A finite sample neither rejects the fair *asymptotic* claim as an approximation to prime data nor demonstrates it. It does show that an actual-prime proof cannot discard all overlaps by a deterministic comparison. This complements the [local-normality countermodel](https://github.com/eliottcassidy2000/math/blob/c758b90edfa7eb9bdac5eac8ba30fae33c438742/research/littlewood-gilbreath-polylog-local-normality-late-failure.md), where local raw signs and deep Pascal signs can differ sharply.
+
+```js
+
+const X=16500000,L=1<<20, z=new Uint8Array((X>>4)+1), raw=new Uint8Array(L), ends=new Map();
+function mark(x){return z[x>>4]&(1<<((x>>1)&7));}
+for(let p=3;p*p<=X;p+=2)if(!mark(p))for(let v=p*p;v<=X;v+=2*p)z[v>>4]|=1<<((v>>1)&7);
+let n=0,last=3;for(let p=5;p<=X&&n<L;p+=2)if(!mark(p)){raw[n++]=((p-last)>>1)&1;last=p;if((n&(n-1))===0)ends.set(n,p);}
+if(n!==L)throw Error(n);
+function summarize(k){
+ const N=1<<k,v=new Int32Array(N);
+ for(let i=0;i<N;i++)v[i]=raw[N-1-i];
+ for(let b=1;b<N;b<<=1)for(let i=0;i<N;i++)if(i&b)v[i]^=v[i^b];
+ for(let i=0;i<N;i++)v[i]=1-2*v[i];
+ const signs=v.slice();
+ for(let b=1;b<N;b<<=1)for(let i=0;i<N;i+=2*b)for(let j=i;j<i+b;j++){
+  const x=v[j],y=v[j+b];v[j]=x+y;v[j+b]=x-y;
+ }
+ const A=new Map(),S=v[0],p=(x)=>{let c=0;while(x){x&=x-1;c++;}return c;};
+ function read(a){
+  if(A.has(a))return A.get(a);
+  let w=0;for(let j=a;;j=(j-1)&a){w+=p(j)%2?-v[j]:v[j];if(!j)break;}
+  const x=w/2**p(a);if(!Number.isInteger(x))throw Error("integer");A.set(a,x);return x;
+ }
+ const bank=[0,...Array.from({length:k},(_,i)=>1<<i)],quadratics=[];
+ for(let i=0;i<k;i++)for(let j=i+1;j<k;j++){const a=(1<<i)|(1<<j);bank.push(a);quadratics.push(a);}
+ let max=[Math.abs(S),[null,null]],mm=[0,[null,null]],apos=[-Infinity,[]],amin=[Infinity,[]],cmax=-Infinity;
+ function check(x,a,b){
+  if(Math.abs(x)>max[0])max=[Math.abs(x),[a,b]];
+  if(x>apos[0])apos=[x,[a,b]];
+  if(x<amin[0])amin=[x,[a,b]];
+ }
+ for(let i=0;i<bank.length;i++){
+  const a=bank[i];check(S-2*read(a),a,null);
+  for(let j=i+1;j<bank.length;j++){
+   const b=bank[j],x=S-2*read(a)-2*read(b)+4*read(a|b);
+   check(x,a,b);
+   if(p(a)===2&&p(b)===2&&!(a&b)){
+    if(Math.abs(x)>mm[0])mm=[Math.abs(x),[a,b]];
+    cmax=Math.max(cmax,Math.abs(x-S/4));
+   }
+  }
+ }
+ for(const [val,[a,b]] of [apos,amin]){
+  let direct=0;
+  for(let x=0;x<N;x++)direct+=signs[x]*((Number(a!==null && (x&a)===a)^Number(b!==null && (x&b)===b))?-1:1);
+  if(direct!==val)throw Error("direct Walsh mismatch");
+ }
+ return {k,end:ends.get(N),S,max,mm,apos,amin,cmax};
+}
+const got=[12,13,14,15,16,17,18,19,20].map(summarize);
+const want=[[38903,-98,274,274,249.5],[84053,54,306,286,299.5],[180533,270,458,458,390.5],[386119,-310,610,602,551.5],[821651,130,1078,1078,1045.5],[1742563,-66,1242,1242,1258.5],[3681151,-694,1902,1754,1687.5],[7754113,78,2902,2902,2882.5],[16290089,1838,3818,3290,3173.5]];
+if(JSON.stringify(got.map(r=>[r.end,r.S,r.max[0],r.mm[0],r.cmax]))!==JSON.stringify(want))throw Error(JSON.stringify(got));
+
+```
