@@ -29,6 +29,10 @@ Use the [prime-power Neményi sample rule](https://github.com/eliottcassidy2000/
 
 This gives an archive-backed stress test for the two proposed unifying directions: the braid needs marked transport, the arithmetic tensor needs the same registered interface, and even a coherent integral object can project onto a disconnected graph of endpoint charts.
 
+### The same disconnected example exists at every odd prime
+
+Regularity depends only on **equality of cumulative residues**, not on their numeric values separately. Thus relabel any used residue set by an injective map into another residue field, carrying the base residue to zero; take each new block residue to be the difference of successive labels. This preserves the entire regular flip graph. Positive representatives of the differences can be chosen and the final length raised to a sufficiently large power of the new prime by adding a multiple of that prime to one block. In particular at p=5, the 25-step sample (18,1,1,3,1,1) has cumulative residues 0,3,4,0,3,4,0 and exactly the same two path components of sizes 2 and 4. This is an embedded three-residue obstruction. It says nothing about whether disconnected examples persist when every available phase is required to occur.
+
 ## Replay
 ```js
 const out=(()=>{
