@@ -28,7 +28,7 @@ function run(P,H){
   const period=2**Math.ceil(Math.log2(j+1));
   for(;;){
    const i=L-2, bit=+(i===0)^+((i&j)===j), delta=3*bit;
-   const key=(i%period)+':'+[...cur].sort((a,b)=>a-b).join();
+   const key=+(i===0)+':'+(i%period)+':'+[...cur].sort((a,b)=>a-b).join();
    if(seen.has(key))return Infinity;seen.add(key);
    let nxt=new Set();
    for(let k of cur){let d=k%5,q=(k-d)/5,g=q%6,x=(q-g)/6;
