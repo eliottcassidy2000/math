@@ -62,3 +62,43 @@ return {trials,tables,bits};
 }
 console.log(replay());
 ```
+
+## Actual consecutive primes: the first width-eight hit
+
+The synthetic result does not control how often the selected boundary words occur. The earlier replay found no width-eight pair below ten million. Scanning through 200,000,000 instead gives **11** pairs of zero source words and **4** with even hidden parity, among 11,078,936 odd primes (11,078,802 eligible starts with both words inside the cutoff).
+
+| Case | First source word starts | Second source word starts | Last prime in both-window span | Ones in hidden gap | Eight entries in the absolute half-gap row |
+|---|---:|---:|---:|---:|---|
+| First pair of zero source words | 62,312,617 | 62,314,781 | 62,314,933 | 57 | eight ones |
+| First pair also passing the parity test | 71,475,221 | 71,477,557 | 71,477,669 | 60 | eight zeros |
+
+Primality and consecutivity of each named span were checked separately by trial division over the entire closed interval. Each span has 135 odd primes. The integer row is formed by taking half-gaps once and then 126 absolute difference steps; the total difference depth measured from the prime-sign tape is 127. Neither row is the leading Gilbreath edge starting from 2, so the eight zeros are not a counterexample to the conjecture. The four parity passes are not automatically four integer-zero rows, and the table asserts the integer fold only at the two named examples.
+
+```js
+function scan(limit,width=8,D=127){
+const m=((limit-1)>>1)+1,isComp=new Uint8Array(m);
+for(let p=3;p*p<=limit;p+=2)if(!isComp[p>>1])for(let k=p*p;k<=limit;k+=2*p)isComp[k>>1]=1;
+let bits=0,par=0,i=-1, fits=0,passes=0,first=null,firstPass=null;
+const mask=(1<<width)-1, tape=new Uint8Array(256),px=new Uint8Array(256),pr=new Uint32Array(256);
+for(let p=3;p<=limit;p+=2)if(!isComp[p>>1]){
+  ++i;const b=(p>>1)&1;bits=((bits<<1)|b)&mask;par^=b;tape[i&255]=bits;px[i&255]=par;pr[i&255]=p;
+  if(i<D+width-1||bits||tape[(i-D)&255])continue;
+  ++fits;const full=(px[(i-width)&255]^px[(i-D)&255])===0;
+  const j=i-D-width+1;
+  const row=()=>({index:j,p0:pr[j&255],p1:pr[(j+width-1)&255],q0:pr[(j+D)&255],q1:p});
+  if(!first)first={...row(),full};
+  if(full){++passes;if(!firstPass)firstPass=row();}
+}
+return {limit,width,D,oddPrimes:i+1,fits,passes,first,firstPass};
+}
+function fold(a,b,D=127){
+ const prime=p=>{if(p===2)return true;if(p<2||p%2===0)return false;for(let d=3;d*d<=p;d+=2)if(p%d===0)return false;return true;};
+ const p=[];for(let t=a;t<=b;t+=2)if(prime(t))p.push(t);
+ const signs=p.map(x=>((x-1)/2)%2),hidden=signs.slice(8,D);
+ let row=p.slice(1).map((x,i)=>(x-p[i])/2);
+ for(let j=1;j<D;j++)row=row.slice(1).map((x,i)=>Math.abs(x-row[i]));
+ return {count:p.length,first:p.slice(0,8),last:p.slice(D,D+8),hiddenOnes:hidden.reduce((a,b)=>a+b,0),integerRow:row};
+}
+console.log(scan(200000000));
+console.log(fold(62312617,62314933), fold(71475221,71477669));
+```
