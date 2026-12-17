@@ -9,7 +9,7 @@ Exact minimum span: **32**. All five palettes:
 - 0, 2, 8, 10, 18, 22, 28, 30, 32
 - 0, 2, 8, 12, 18, 26, 28, 30, 32
 
-The first and last, and second and fourth, are reflections; the third is self-reflected. There are 12,870 candidates up to span 32 (choose eight from sixteen positive slots); 6,435 have smaller span. For the first palette at b=605 the unique tuple of killed subsets in prime order is {4}, {0,20,30}, {0,14}, {2,24}, {6,32}. In particular 6 and 32 cannot be assigned elsewhere. The reflected pair 0,26 on the last palette is forced at b=1306 by a separate mask check; reflection of the offsets does not in general reflect the quartic image or the intercept. In the middle three palettes, no intercept forces *two exclusively assigned* tracks at 13 at once; this does not mean every phase admits a singleton 13 mask.
+The first and last, and second and fourth, are reflections; the third is self-reflected. There are 12,870 candidates up to span 32 (choose eight from sixteen positive slots); 6,435 have smaller span. For the first palette at b=605 the unique tuple of killed subsets in prime order is {4}, {0,20,30}, {0,14}, {2,24}, {6,32}. In particular 6 and 32 cannot be assigned elsewhere. The reflected pair 0,26 on the last palette is forced at b=1306 by a separate mask check; reflection of the offsets does not in general reflect the quartic image or the intercept. For the middle three palettes, every phase has a cover leaving exactly one track exclusively to 13. For each outer palette this holds on 2144/2145 phases, with respective unique exceptions 605 and 1306, where two tracks are necessary. None of the five palettes has a four-prime cover at even one phase. An exclusive count of one does not mean the 13 mask itself is a singleton.
 
 ## Exact checker
 
@@ -66,10 +66,11 @@ function covers(D,b) {
 const display=(D,b)=>covers(D,b).map(z=>z.map(m=>D.filter((_,i)=>m>>i&1)));
 if(JSON.stringify(display(expected[0],605))!=="[[[4],[0,20,30],[0,14],[2,24],[6,32]]]"
  ||JSON.stringify(display(expected[4],1306))!=="[[[28],[2,12,32],[18,32],[8,30],[0,26]]]")throw Error("forced pairs");
-for(const D of expected.slice(1,4))for(let b=0;b<2145;b++){
- const C=covers(D,b),full=511;
- const exclusive13=C.reduce((m,[a,c,d,e,f])=>m&f&~(a|c|d|e),full);
- if(exclusive13&(exclusive13-1))throw Error("exclusive pair");
+for(const [i,D] of expected.entries())for(let b=0;b<2145;b++){
+ const w=x=>x.toString(2).replace(/0/g,"").length;
+ const min=Math.min(...covers(D,b).map(([a,c,d,e,f])=>w(f&~(a|c|d|e))));
+ const want=(i===0&&b===605)||(i===4&&b===1306)?2:1;
+ if(min!==want)throw Error("exclusive count");
 }
 ```
 
