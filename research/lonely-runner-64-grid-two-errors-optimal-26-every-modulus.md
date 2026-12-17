@@ -55,3 +55,23 @@ if(tests!==14950)throw Error("test count");
 ```
 
 The exact gcd tests, not the heuristic that found the replacement, certify all arithmetic precisions. The theorem is for the named 64-grid tensor, not a bound on required denominators for the Lonely Runner conjecture.
+
+## The one-row repair is unique in the full physical closure
+
+The earlier bank has 75 nonzero binary words of Hamming weight five. When deleting row i, every weight-five word that was one at i must read one on the replacement row. This condition is also sufficient to preserve binary distance five, since deleting one row cannot take a heavier word below five. Testing all 353 distinct nonzero physical intersections (including all higher degrees) leaves just one unused replacement across the 26 positions: (11,19) for singleton 25. So the repair is forced in the one-swap neighborhood even before looking at the ternary witness.
+
+```js
+const old=[[],[1,3,5],[5],[1,5],[25],[1,25],[61],[1,61],[3,5],[1,49],[53],[1,53],[9],[1,9],[45],[1,45],[17,21,23],[17,21,31],[7,13,15],[3,17,21],[15,23,27],[7,9],[7,13,23],[21,27,31],[17,25,31],[5,21,25]];
+const bit=R=>R.reduce((s,b,i)=>s+(b<<i),0),V=old.map(x=>bit(row(x)));
+function row(L){return Array.from({length:16},(_,i)=>+(L.every(u=>{const r=u*(2*i+1)%64;return r>16&&r<48;})));}
+const U=Array.from({length:16},(_,i)=>2*i+1), tags=[[],[1],[5],[1,5],[25],[1,25],[61],[1,61],[49],[1,49],[53],[1,53],[9],[1,9],[45],[1,45]];
+const reps=new Map([[65535,[]]]);
+for(const u of U){const Q=[...reps];const R=bit(row([u]));for(const [m,L] of Q)if((m&R)&&!reps.has(m&R))reps.set(m&R,[...L,u]);}
+const A=[...reps].filter(([m])=>!V.includes(m));
+const par=new Uint8Array(65536);for(let i=1;i<65536;i++)par[i]=par[i>>1]^(i&1);
+const T=[[],[],[],[],[],[],[],[]];
+for(let x=1;x<65536;x++){let y=0,k=0;for(let i=0;i<V.length;i++)if(par[x&V[i]]){y|=1<<i;k++;}if(k<8)T[k].push([x,y]);}
+const ans=[];
+for(let i=0;i<26;i++){const xs=T[5].filter(([x,s])=>s>>i&1);for(const [z,L] of A)if(xs.every(([x])=>par[x&z]))ans.push([i,L]);}
+if(A.length!==327||T[5].length!==75||JSON.stringify(ans)!=="[[4,[11,19]]]")throw Error("swap census");
+```
