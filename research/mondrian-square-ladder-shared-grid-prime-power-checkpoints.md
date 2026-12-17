@@ -1,0 +1,15 @@
+# One square grid for successive Mondrian stages: exact prime-power costs
+
+The [square-normalized ladder](https://github.com/eliottcassidy2000/math/commit/c19c9260e5178d199ef82169b0ed1d751acbcc0e) has a direct common-grid solution. Let G_N be the least integer side for which every square-normalized drawing from 24 to N fits on the same integer grid. Use the horizontal-first exceptional 25 drawing. Then for every prime p>24,
+`v_p(G_N)=floor(log_p N)`.
+Also v₂(G_N)=N+O(log N), and `log G_N=(1+log 2)N+o(N)`. Thus a common grid pays the asymptotic scale cost once at the terminal size, rather than multiplying fresh scale factors across a sequence of growing normalized drawings. It does not keep the individual old tile dimensions unchanged: changing n in a fixed square changes the common tile area.
+
+## Proof
+
+For the alternating-strip rectangle, write W_k,H_k for the two outer boundaries at count k. Stage n contains only original coordinates and previously created boundary coordinates, and its normalized coordinates divide the horizontal and vertical values by W_n and H_n respectively.
+
+Fix p>24 and one prime-power level p^j. The first multiple is odd, occurring in the width numerator at that count and in the height denominator at the next count. Subsequent multiples alternate parity. At each stage, the contribution at that level to v_p(W_k) is 0 or 1, and to v_p(H_k) is 0 or −1. Thus dividing any earlier same-axis boundary by the current one costs at most one per level. Original coordinates cannot increase that bound: the original widths W_24 and H_24 are p-units and every original coordinate is integral. For optimality let k=p^J where J=floor(log_p N)>0. The number of multiples of p^j observed by the width update is odd for every 1≤j≤J, so v_p(W_k)=J. The old coordinate x=768 is a p-unit. Its normalized value x/W_k forces the full p^J in the common grid. The exceptional 25 square has side 110880000 with no prime factor above 24, and so it causes no exception to the formula.
+
+On the width rail the 2-adic valuations decrease. On the height rail they increase, with v₂(H_n)=n+O(log n) by the double-factorial recurrence and Legendre's formula. The old horizontal seam coordinate y=11550 has valuation one in the displayed coordinates. It forces v₂(G_N)≥v₂(H_N)−1. For the reverse bound, earlier boundaries have heights of valuation at least v₂(H_24) and widths of valuation at least v₂(W_N) at all n≤N, while all original coordinates are integral. Thus the maximum dyadic loss is at most v₂(H_N)+O(1). The finite exceptional stage has fixed cost. Every fixed odd prime p≤24 contributes O(log N), by the same parity alternation with an initial finite segment removed. The p>24 contribution is the Chebyshev psi function up to O(log N), and hence N+o(N).
+
+This is a common coordinate grid for the named geometric ladder, not a bound for arbitrary perfect partitions, a new proof of the minimum piece count, or a fixed-square tiling that retains all old tile shapes after increasing n.
