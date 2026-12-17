@@ -1,0 +1,32 @@
+# Stride-eight CRT ranking must eventually return to the raw tuple ranking
+
+The [counted certificate reversal](https://github.com/eliottcassidy2000/math/blob/a8b311e0d805d8f9605e4e1b75382484319aec6c/research/heraclitus_gilbreath_stride8_counted_crt_consecutivity_density_reversal.md) distinguishes conditional yield among certified starts from raw tuple score; a [marked-site sieve](https://github.com/eliottcassidy2000/math/blob/a8ad559419f56cd223f98fe22148d5015f704660/research/gilbreath-stride-eight-sharp-43-guard-residue-classes-no-prime-through-million-periods.md) separately rules out the particular 43-guard progressions through a large finite height. Here there is a simple exact law for extending the allowed guard set *beyond the physical span*. It shows the finite-cutoff ranking reversal cannot persist indefinitely. This does not find a prime run.
+
+## Full extension law from the number of uncovered holes
+
+Fix any admissible translated tuple of k named even offsets and scale all relative addresses by one half. Let L be the resulting integer span and call an unselected address inside that span a hole. Fix a base prime bank (for example the odd primes through 47). Conditional on keeping the k selected sites units at all its primes, let A_h denote the probability exactly h holes are not yet covered. These are rational with explicit denominators, obtainable by a finite mask DP. Old primes that cover no hole still count among legal residue choices. Now add any finite set of further primes q>L, excluding old primes. At each q all addresses are distinct mod q, and among the q−k allowed residues exactly one covers a specified hole. One prime cannot cover two holes. CRT independently chooses these allowed residues across primes, even after conditioning on the old class. Therefore the full conditional covered proportion becomes
+```
+sum_h A_h sum_(j=0)^h (-1)^j binom(h,j) product_q(1−j/(q−k)).
+```
+The inner formula is inclusion-exclusion on the event that every formerly uncovered hole receives some guard: a named j-set stays uncovered with probability product_q(1−j/(q−k)). In particular, **the distribution of the number of uncovered holes, without their names, is a sufficient integer register for all subsequent large guards**. The distribution is not sufficient before q exceeds the span, because one residue can cover several holes. Equivalently a new q sends each state h to h−1 with probability h/(q−k), otherwise leaves h unchanged. The corresponding operators for different large primes commute.
+
+If the number of available fresh guards is fixed and no extra restriction is imposed, taking the smallest such primes maximizes covered proportion. To couple a guard at q with one at a smaller allowed prime, split its choice into a Bernoulli trial that selects a hole anywhere in the full list and, upon success, a uniformly selected hole identifier. Increasing its success probability does not destroy any previously covered hole. This comparison is at a common base bank and common tuple, not a statement about the exact least CRT modulus that covers a given small set of holes.
+
+## Saturation and a sufficient bound for restoration of the raw winners
+
+The complement of the coverage fraction is at most
+```
+(number of holes) product_q(1−1/(q−k)).
+```
+Indeed the probability any specified hole remains uncovered from all large guards is that product, even if it was already covered in the old class (an upper bound). Over all allowed primes through a growing cutoff, this bound tends to zero by divergence of the prime reciprocal sum. Thus for any finite menu of templates the conditioned coefficients (raw Hardy–Littlewood coefficient times covered fraction) converge uniformly to the raw coefficients. The maximizing raw reflection pair must eventually be the certified winner again, whenever it is strictly separated from all other templates. This is a coefficient comparison, not an unconditional assertion about how many primes occur.
+
+For the 27-mark and 25-mark menus, using the [endpoint enumeration](https://github.com/eliottcassidy2000/math/blob/86f2375fe2d2ec46518bd3276028efd9b7e08010/research/gilbreath-stride-eight-fourteen-actual-primes-and-extremal-template-census.md), the next distinct raw score divided by the maximum is exactly 243089/243984 and 441/544, respectively. The raw winners have 78 and 74 holes. Consequently sufficient strict conditions on the fresh-prime product above are, respectively,
+```
+product_q(1−1/(q−27)) < 895/19030752;
+product_q(1−1/(q−25)) < 103/40256.
+```
+These are rigorous restoration criteria, not claims that the least cutoff satisfies these very conservative thresholds. For a fixed menu the score ratio is exactly the ratio of the products of p−ν_p through any cutoff larger than the full span, because the remaining factors are common. Replaying the 136 unrestricted and 24 no-jump templates through primes <=212 gives the stated ratios and the hole counts on both raw-winning reflections. Sorting scores exactly as integers avoids nearly tied rounding errors; divide the greatest score smaller than the maximum by the maximum.
+
+## Archive connections
+
+[Prime-ending flow](https://github.com/eliottcassidy2000/abstract-structures/blob/main/concepts/prime-ending-circulation/README.md) distinguishes what a closed wheel can conserve from actual prime behavior. Here no primes are assumed to occur: the transition is on CRT classes. The [modular table prime-power thresholds](https://github.com/eliottcassidy2000/math/blob/8df9805b62ff6143f7b16bbdd4cf23e8b88b5da7/research/zero-wedge-proper-row-general-modulus-prime-power-surcharge.md) emphasize the threshold at which each observation has only one private address; here it is the strict guard-span cutoff. The [Pell/linear study of which signed gaps are pooled](https://github.com/eliottcassidy2000/math/blob/8e4420fd9dbc327e52983edc6bf1ed51e91a8467/research/mondrian-multiprime-pooled-rounding-tail-and-mean.md) has the same one-choice-per-prime inclusion-exclusion but separates the two signs only *after* its gap/phase averaging. The [old October port census](https://github.com/eliottcassidy2000/math/blob/b5b09a744ed4a02ee4768b15fcf8f325923ffc1a/05-knowledge/results/square_sum_ports_20261023/README.md) illustrates why names cannot be dropped if later extensions distinguish them. None supplies the missing implication from actual Gilbreath wall failure to a bounded drift family.
