@@ -37,6 +37,25 @@ for(const [a,b,V,j] of K)for(const o of perm(V.map((_,i)=>i))){
  candidates(0,0);
 }
 const best=[];for(let i=0;i<Q.length;i++)for(let j=i+1;j<Q.length;j++){let mask=(1n<<BigInt(i))|(1n<<BigInt(j)),bad=[...M.keys()].filter(m=>!(m&mask));best.push([bad.length,i,j]);}
-best.sort((a,b)=>a[0]-b[0]);return [M.size,best.slice(0,16).map(([z,i,j])=>[z,Q[i],Q[j],[...M].filter(([m])=>!(m&((1n<<BigInt(i))|(1n<<BigInt(j))))).flatMap(w=>w[1])])];
+best.sort((a,b)=>a[0]-b[0]);return [M.size,best.filter(x=>x[0]===0).map(([z,i,j])=>[z,Q[i],Q[j],[...M].filter(([m])=>!(m&((1n<<BigInt(i))|(1n<<BigInt(j))))).flatMap(w=>w[1])])];
 }
+```
+
+## Exact list of minimal banks
+
+There are **16** minimum banks, counting an unordered pair of tests and identifying complementary questions. For each slot pair (i<j), the canonical questions are (g_i>g_j), (g_i<g_j), and (g_i=g_j). The output above lists all 16. To see that none were unnecessarily discarded by the relaxation, these **five** numerical records rule out every other bank. Separate wheel starts are allowed, so it is enough to check each tape modulo 3,5,7,11,13; a tape has just 14 offset sites and mod 2 is automatic on doubled gaps. Comparing the two returned lists (without the outer metadata) gives exact equality.
+
+```js
+
+const witnesses=[[[1,2,4,8,16,2,4,8,31,2,4,8,1],[1,2,4,8,31,2,4,8,16,2,4,8,1],6,4],[[1,2,4,8,10,8,10,8,9,10,8,10,3],[1,2,4,8,10,8,9,10,8,10,8,10,3],8,6],[[1,2,4,8,10,8,10,8,19,8,10,8,4],[1,2,4,8,10,8,19,8,10,8,10,8,4],8,6],[[1,2,4,8,10,8,10,23,4,8,10,23,1],[1,2,4,8,10,23,4,8,10,8,10,23,1],7,5],[[1,2,4,8,6,12,12,12,6,12,12,6,40],[1,2,4,8,6,12,12,6,12,12,12,6,40],13,12]];
+const hist=w=>[w.slice(0,4),w.slice(-4),w.slice(3).map((_,i)=>w.slice(i,i+4).join(",")).sort()].join("|");
+function depth(w){for(let d=0;w.length;d++){if(w[0]!==1)return d;w=w.slice(1).map((x,i)=>Math.abs(x-w[i]));}return 13;}
+function wheel(w){return [3,5,7,11,13].every(p=>{let s=0;return new Set([0,...w.map(x=>s=(s+x)%p)]).size<p;});}
+for(const [a,b,d,e] of witnesses)if(hist(a)!==hist(b)||depth(a)!==d||depth(b)!==e||d===e||!wheel(a)||!wheel(b))throw Error("witness");
+const Q=[];for(let i=0;i<13;i++)for(let j=i+1;j<13;j++)for(let d of [1,-1,0])Q.push([i,j,d]);
+const f=(w,[i,j,d])=>Math.sign(w[i]-w[j])===d;
+const exact=[];
+for(let i=0;i<Q.length;i++)for(let j=i+1;j<Q.length;j++)if(witnesses.every(([a,b])=>f(a,Q[i])!==f(b,Q[i])||f(a,Q[j])!==f(b,Q[j])))exact.push([Q[i],Q[j]]);
+if(exact.length!==16)throw Error("lower census");
+
 ```
