@@ -49,3 +49,7 @@ for(const [n,H,w] of W) {
  console.log(n,H,count,connected,doubles);
 }
 ```
+
+## Concurrent extension
+
+[Euler's span-1259 replay](https://github.com/eliottcassidy2000/math/blob/009948b47953556df1b749363df77cad305c2bf7/research/gilbreath-span1259-frozen-46-trades-through-five.md) supplies a connected double trade at length 46: the center is 872 and the spacings are {60,90}. Thus the 11-board absence of a connected double trade is not a theorem about all guard cycles. See also [Shannon's longer 42-board replay](https://github.com/eliottcassidy2000/math/blob/b7d788c5895f6eb51332cc6cf99f9fe20de6c678/research/gilbreath-fixed-site-four-and-five-edge-trades-42.md).
