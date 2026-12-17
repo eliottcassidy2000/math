@@ -27,3 +27,14 @@ The B indicator must equal one at x=mQ: otherwise all of its block would be zero
 Choose e=2^v₂(m) and select j consecutive bits starting with the bit e. The lower product then has Q coefficients and Q outputs. Its upper-sheet B indicator consists of e ones at the beginning of each block of length eQ. Since mQ is a multiple of eQ, the prefix before it contains exactly m ones and the tail begins with e ones. Add the single coefficient −1 at upper address mQ, cancelling the first s≤e sites, affecting nothing earlier. This attains the pair.
 
 I also enumerated every j-bit selected set and disjoint cone corner in the upper cube for Q=4,8,16,32 (all prefix lengths reused incrementally). The maximum admissible s was exactly the low set bit of m in every case.
+
+
+## Exact witness census
+
+Let v=v₂(m) and a=ceil(log₂ s). With Q+1 coefficients on the input side, the number of normalized witnesses is exactly
+
+    binom(j−a+v, j),
+
+interpreted as zero when the top is smaller than j. To see this, the clearing-map equality B₀=m occurs exactly when all its high selected bits are among the v trailing zero bits of m. Indeed each B-high address below m must have its full fiber below m. If bit b≥v is selected and the bit of m there is one, the fiber containing m crosses the seam by clearing bit b. If bit b≥v is selected and the bit of m there is zero, then b>v, so the b-block containing m is cut at a strictly positive offset. Its origin lies below m and toggling bit b at that origin lands above m. After clearing any other selected bits at these two sites, the same fiber contains a site below m and a site above the prefix cutoff. Conversely if every selected high bit lies below v, toggling any of them preserves the aligned prefix. The bit choices for the lower part are independently restricted to indices a through j−1 by the tail condition s≤e. Thus choose j bits from j−a+v candidates. At least one is low since v<j. Every selection satisfying these inequalities works with the unique coefficient −1 at upper address mQ, and the proof already excluded any other corner.
+
+At the final surviving width s=2^v, there is precisely one normalized witness in the chosen orientation. The reverse orientation gives the same census by signed inverse and does not duplicate the first orientation since m≥2.
