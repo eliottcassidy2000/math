@@ -6,7 +6,7 @@ R = Z/p^k,   u = p^v_p(Q),   l = u(p−1),   d≥1.
 number of labelled tapes with input period dividing pQ
 and corrected depth-d row period dividing Q = p^[kQ + min(d,k l)].
 ```
-The period convention includes all proper divisors, and we do not identify different cyclic starting positions. Exactly p^[kQ + min(d,k l)]−p^{kQ} of these tapes need a p-part of period strictly greater than that of Q. Indeed among divisors of pQ the complementary class is exactly period dividing Q; all p^{kQ} tapes of that period automatically pass. The fraction of all pQ-periodic input tapes passing is p^[min(d,k l)−k l], and it first becomes one at d=k l. This is a census, not a typical-period claim for prime gaps.
+The period convention includes all proper divisors, and we do not identify different cyclic starting positions. Exactly p^[kQ + min(d,k l)]−p^{kQ} of these tapes need a p-part of period strictly greater than that of Q. Indeed among divisors of pQ the complementary class is exactly period dividing Q; all p^{kQ} tapes of that period automatically pass. The fraction of all pQ-periodic input tapes passing is p^[min(d,k l)−k Q(p−1)]. The count saturates at depth k l; the fraction then reaches one only if Q is a power of p. With a nontrivial prime-to-p part of Q, the noncentral phases never acquire extra modes (see the [multiple-extension saturation theorem](https://github.com/eliottcassidy2000/math/blob/2b31eb750e3e38ccfe00f696fee71603cc148d38/research/gilbreath-corrected-phase-multiple-prime-extensions-sharp-saturation.md)). This is a census, not a typical-period claim for prime gaps.
 
 ## Cyclotomic count
 
