@@ -37,7 +37,6 @@ function two(cap){
  }
  return {n,shapes,flags};
 }
-}
 const {n,shapes,flags}=two(110000000), p=193,z=11,w=[1];
 for(let i=1;i<32;i++)w[i]=w[i-1]*z%p;
 if(w[31]*z%p!==192)throw Error("root");
