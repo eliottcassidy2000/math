@@ -81,3 +81,47 @@ for(let q=2;q<=10;q++)for(let k=2;k<=q;k++){
 }
 if(exact!==37||count!==330)throw Error([exact,count]);
 ```
+
+## Finite consecutive-prime audit through 10,000,000
+
+On the actual half-gaps from prime 3, I checked every endpoint for which all 56 bands fit in the prefix. A band is active exactly when the associated rolling word has an odd bit (the low Pascal transform is invertible). The narrower bank is the optimal 40-address family above, using l=4 and keeping the same eligibility for a direct comparison. The table reports minima over endpoints, not averages. The last prime is 9,999,991.
+
+| Width P | Eligible prime endpoints | Minimum active of 56 | Minimum active of 40 |
+|--:|--:|--:|--:|
+| 4 | 663,678 | 41 | 28 |
+| 8 | 662,778 | 51 | 36 |
+| 16 | 660,978 | 54 | 39 |
+| 32 | 657,378 | 56 | 40 |
+| 64 | 650,178 | 56 | 40 |
+| 256 | 606,978 | 56 | 40 |
+
+At width 16 the retained bank can lose one band (first at 68,639); at width 32 and all larger tested widths no retained or discarded band is ever empty in this range. In particular all 40 retained bands are active at every one of 606,978 eligible endpoints at width 256. This verifies the finite sign supply on the same bank whose all-even conditioning can hide from seven-site marginals for 769 scans. It supplies no uniform arithmetic lower bound at growing P and does not control the height folds.
+
+```js
+
+const X=10000000, B=new Uint8Array((X>>4)+1),a=[],pr=[];let last=3;
+const mark=n=>B[n>>4] & (1<<((n>>1)&7));
+for(let p=3;p*p<=X;p+=2)if(!mark(p))for(let j=p*p;j<=X;j+=2*p)B[j>>4]|=1<<((j>>1)&7);
+for(let p=5;p<=X;p+=2)if(!mark(p)){a.push(((p-last)>>1)&1);pr.push(p);last=p;}
+const pc=x=>{let k=0;for(;x;x&=x-1)k++;return k;};
+const run=(P,q,k)=>{
+ const A=Array.from({length:1<<q},(_,i)=>i).filter(x=>pc(x)===k),mask=A.at(-1);
+ const start=(mask+1)*P-1, N=a.length, active=new Uint8Array(N), kept=new Uint8Array(N), h=new Uint8Array(N);
+ for(const v of A){
+  const l=v&3, safe=l===0||(pc(l)===1&&!(v&4));
+  const sub=[];for(let j=v;;j=(j-1)&v){sub.push(j*P);if(!j)break;}
+  h.fill(0);let n=0;
+  for(let e=v*P;e<N;e++){let b=0;for(const j of sub)b^=a[e-j];h[e]=b;n+=b-h[e-P];
+    if(e>=start&&n>0){active[e]++;if(safe)kept[e]++;}
+  }
+ }
+ const min=[A.length,40],at=[null,null];
+ for(let e=start;e<N;e++){if(active[e]<min[0]){min[0]=active[e];at[0]=pr[e];}
+  if(kept[e]<min[1]){min[1]=kept[e];at[1]=pr[e];}}
+ return {P,end:pr.at(-1),N:N-start,min,at};
+};
+const actual=[4,8,16,32,64,256].map(P=>run(P,8,3));
+const expected=[{"P":4,"end":9999991,"N":663678,"min":[41,28],"at":[8890243,9854717]},{"P":8,"end":9999991,"N":662778,"min":[51,36],"at":[2008781,446009]},{"P":16,"end":9999991,"N":660978,"min":[54,39],"at":[3989683,68639]},{"P":32,"end":9999991,"N":657378,"min":[56,40],"at":[null,null]},{"P":64,"end":9999991,"N":650178,"min":[56,40],"at":[null,null]},{"P":256,"end":9999991,"N":606978,"min":[56,40],"at":[null,null]}];
+if(JSON.stringify(actual)!==JSON.stringify(expected))throw Error(JSON.stringify(actual));
+
+```
