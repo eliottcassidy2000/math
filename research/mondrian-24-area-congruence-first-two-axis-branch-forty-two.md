@@ -15,9 +15,13 @@ The width seam changes only tiles {11,12,14,18}; the largest opposing height is 
 
 For exact reports of a queried tile's two sides, one read on either named support determines the corresponding coordinate displacement, and all other reads are constant. At rung 42, the sharp fixed budgets are **2 / 4 / 6** for clean, one flagged erasure, and one wrong report. These follow by identifying each coordinate with its own disjoint reporting sites. The sharp adaptive budgets are **2 / 3 / 5**: one flagged erasure can be replaced by an unused reporting label; with one error, read both coordinates twice, then audit the one that disagrees. The original all-clean path must read each coordinate twice to rule out a hidden lie. A four-read strategy would therefore read both exactly twice; changing the last reply yields the same transcript for a pure one-axis variation and the original, each with one wrong report. For the exact rung-41 model only the width support exists, and the three budgets are 1 / 2 / 3 in either mode. These are sharp even for simply certifying the reference. This is a concrete higher-precision example of the [two-cut read spectrum](https://github.com/eliottcassidy2000/math/blob/6f659512e4fc5a44f1088f74d6f04a55b87a15bf/research/mondrian-geometric-read-budgets-by-two-cut-graphs.md), beyond that paper's disjointness-by-small-cap proof.
 
+## The two top bits
+
+The same test at e=17 leaves 7 layouts at rung 41 and 14 at rung 42. The width steps still range from −3 to 3; the horizontal move can now only go down or stay put, since going up leaves the box. The two disjoint supports and both read-budget formulas are unchanged there. At e=18 this particular transition closes: both caps admit only the original and the two width-only steps ±D. This last statement does not classify higher caps at e=18.
+
 ## Exact replay and lower certificate
 
-Use the published equality-census endpoint filter: factor all area values in range, keep paired side differences satisfying parity, use the cut–flow bound to discard impossible negative products, impose fixed-boundary interval bounds, and branch only after no more unsupported coordinate values can be dropped. Test caps 41 and 42, not each intermediate cap: all lower candidates are subfamilies of the cap-41 list by monotonicity. The solver intentionally ignores geometric contact order until the final check. Hence its exhaustive lists also exclude hidden mixed-axis moves in the larger positive-incidence relaxation. The final pairwise overlap/adjacency check certifies every survivor as an actual layout of the exact named diagram.
+Use the published equality-census endpoint filter: factor all area values in range, keep paired side differences satisfying parity, use the cut–flow bound to discard impossible negative products, impose fixed-boundary interval bounds, and branch only after no more unsupported coordinate values can be dropped. A safe gcd/lcm pass also propagates the exact divisibility of contact differences before opening large coordinate domains: an edge with all increments divisible by g transmits gcd(g,k) from a vertex known to be a multiple of k, and incoming constraints combine by lcm. Test caps 41 and 42, not each intermediate cap: all lower candidates are subfamilies of the cap-41 list by monotonicity. The solver intentionally ignores geometric contact order until the final check. Hence its exhaustive lists also exclude hidden mixed-axis moves in the larger positive-incidence relaxation. The final pairwise overlap/adjacency check certifies every survivor as an actual layout of the exact named diagram.
 
 ```js
 const H=[[0,11550],[0,6930],[0,630],[630,6930],[630,1330],[1330,6930],[1330,2130],[2130,6930],[2130,3282],[2130,7890],[3282,4818],[3282,7890],[4818,6930],[4818,10450],[6930,11550],[6930,8250],[6930,12210],[7890,10450],[8250,11550],[8250,13200],[8250,12210],[10450,12210],[11550,13200],[12210,13200]];
@@ -37,6 +41,22 @@ const edge=V.map(([a,b],i)=>[X.indexOf(a),X.indexOf(b),Y.indexOf(H[i][0])+X.leng
 const fixed=[0,X.length-1,X.length,nv-1];
 const U=Array(nv).fill(Infinity);fixed.forEach(i=>U[i]=0);
 for(let q=0;q<nv;q++)for(let i=0;i<24;i++)for(let d=0;d<=1;d++){const [a,b]=edge[i].slice(2*d,2*d+2),c=Math.max(...t[i].map(z=>Math.abs(z[d])));U[a]=Math.min(U[a],U[b]+c);U[b]=Math.min(U[b],U[a]+c);}
+
+const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a), lcm=(a,b)=>a&&b?a/gcd(a,b)*b:0;
+const M=Array(nv).fill(1); fixed.forEach(i=>M[i]=0);
+const G=t.map(a=>[0,1].map(d=>a.reduce((z,p)=>gcd(z,p[d]),0)));
+let ch=true;while(ch){ch=false;for(let i=0;i<24;i++)for(let d=0;d<2;d++){
+ const [a,b]=edge[i].slice(2*d,2*d+2);
+ for(const [u,v] of [[a,b],[b,a]]){const q=lcm(M[u],gcd(M[v],G[i][d]));if(q!==M[u]){M[u]=q;ch=true;}}
+}}
+function domains(){
+return U.map((u,i)=>{
+ if(!M[i])return new Set([0]);
+ const axis=i<X.length?0:1,o=axis?Y[i-X.length]:X[i],step=axis?4:2,hi=axis?13200:16128;
+ const a=Math.ceil(Math.max(-u,-o/step)/M[i]),b=Math.floor(Math.min(u,(hi-o)/step)/M[i]);
+ return new Set(Array.from({length:b-a+1},(_,k)=>(a+k)*M[i]));
+});
+}
 let calls=0;const hits=[];
 function f(D,active){
  calls++;
@@ -60,9 +80,10 @@ function f(D,active){
  for(const z of D[x]){const Q=D.slice();Q[x]=new Set([z]);const v=f(Q,active.slice());if(v)return v;}
  return null;
 }
-const v=f(U.map(e=>new Set(Array.from({length:2*e+1},(_,j)=>j-e))),t);
+const v=f(domains(),t);
 return {e,E,calls,hits,x:X,y:Y};
 }
+
 const step=e=>2**(e+1);
 function contacts(X,Y){
  let k=[],area=0;
@@ -80,7 +101,7 @@ function contacts(X,Y){
  return area===16128*13200?k.flat().join(","):null;
 }
 const ref=contacts(V,H);
-for(let e=10;e<=16;e++)for(let t of [41,42]){
+for(let e=10;e<=18;e++)for(let t of [41,42]){
  const q=exact(e,t*step(e)),dx=2**(e-8);
  const got=[];
  for(const u of q.hits){
@@ -94,7 +115,7 @@ for(let e=10;e<=16;e++)for(let t of [41,42]){
   if(err.some(v=>v%step(e)||Math.abs(v)>t*step(e)))throw Error("area");
   got.push([ax/dx,ay/(4*dx)].join(":"));
  }
- const want=[];for(let x=-3;x<=3;x++)for(let y of t===41?[0]:[-1,0,1])want.push([x,y].join(":"));
+ const want=[];for(let x=(e===18?-1:-3);x<=(e===18?1:3);x++)for(let y of t===41||e===18?[0]:e===17?[-1,0]:[-1,0,1])want.push([x,y].join(":"));
  if(got.sort().join()!==want.sort().join())throw Error("not exact");
 }
 ```
