@@ -14,6 +14,16 @@ Because d_j are integers, the named local obstruction either vanishes for **ever
 
 If U is the image of N_G(H) in (Z/m)^×, conjugation permutes the cyclic Hecke factors and forces d_j=d_(uj) for u∈U. The observable rational vector space has dimension φ(m)/|U|: evaluation lands in Q(ζ)^U and is onto it after rational averaging of a coefficient preimage over U. Summing over distinct generator classes, rather than over each generator, just divides the trace by |U|. This normalizer collapse is exact, but it does not turn a nonzero cyclotomic coordinate into a nonzero rational trace.
 
+## Reconciling all orders within one cyclic carrier
+
+Use the *same* H and E, not a fresh fixed field at each power. The cyclic projection argument applies to any h=g^a in H, even if h does not generate H: each rational prime of its G-class has |C_G(h)|/|H| degree-one witnesses with relative Frobenius exactly h. Multiplying the marked log coefficient by |C_G(h)| therefore gives M(ζ^(−a)). For each divisor d of m choose just one h of order d; the precise algebraic read is the image of M modulo Φ_d (conjugating its root if necessary). All d together reconstruct the integer vector uniquely, by polynomial CRT over Q. Every order is necessary in the unrestricted ledger: if one order is omitted, the product of the other Φ_d gives a nonzero invisible integer difference of degree <m. Adding a sufficiently large common positive vector realizes that difference between nonnegative ledgers.
+
+The span of all integer vectors in the product of the cyclotomic integer rings has finite index, not necessarily one. From the power bases the determinant is the full Vandermonde on all m roots divided by each within-order Vandermonde, so its magnitude is the product of the absolute pairwise cyclotomic resultants. For m=p^k this index is exactly
+
+    p^((p^k−1)/(p−1)).
+
+Indeed for i<j and α primitive of order p^i, every term of Φ_(p^j)(α) is 1, so that pair contributes p^φ(p^i). Summing over i<j gives Σ_(j=1)^k p^(j−1). At m=p the one missing compatibility is particularly concrete: the total d=M(1) and the named value M(ζ) must agree modulo (1−ζ), because both reduce to the sum of the coefficient digits mod p. This holds for any actual ledger and is sufficient for an integer ledger (the CRT index is p, and this congruence itself has index p). Positivity, of course, is a separate check. This explains why reconstructing over Q is weaker than accepting independently supplied integer reads.
+
 ## Prime powers and A5
 
 For m=p^k, write Φ_m(T)=1+T^(p^(k−1))+⋯+T^((p−1)p^(k−1)). Cancellation is equivalent to d_j being constant on each fiber of reduction modulo p^(k−1); the quotient polynomial has degree <p^(k−1), so the fibers have disjoint columns. At prime order this simply says all d_j are equal.
