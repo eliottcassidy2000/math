@@ -36,3 +36,7 @@ The pair bound uses 2·6141−3·1104. Its value is not an improvement on the en
 If none of the ordinary atoms can charge two in the mixed bank, then M>=2519, instead of the unconditional phase-veto floor 1966 on this ribbon. The analogous implications use nonwrapping phase 01 for even and 11 for odd. These formulas allow measured toll phases or an exact joint high span over free and ordinary directions to strengthen the test without assuming the three views are independent.
 
 This is the same contraction discipline as the tensor rank examples: ordinary components can be identified first, but residual arity four cannot be treated as four independent directions or as a single ordinary graph edge.
+
+## Sharper tariff after exact ordinary cancellation
+
+The subsequent [one-atom-per-even-toll proof](https://github.com/eliottcassidy2000/math/blob/6f2ccd0b00d684b9f41117a57ace82bb44f87108/research/gilbreath-prime2-one-ordinary-atom-per-even-toll.md) replaces T<=1104 by T<=736. Its cancellations and paired-corner replacements give literal ordinary atoms before any of the three views, so apply the phase table to their **new** shifts and degrees, not the deleted tags. This now gives r_i+r_j>=10074 and the single-bank condition 2M+T_mixed>=5405. In particular with no surviving potentially double mixed tolls the exceptional-cell count must be at least **2703**. The all-bank lower bound is now 15480 by that proof. The corresponding individual and paired inequalities apply beside it.
