@@ -71,3 +71,5 @@ for(const n of [32,64,128,256]){
  console.log(n,(z-eta+eta*eta/n)*n*n);
 }
 ```
+
+**Parallel normalization.** [Lagrange's generating-function derivation](https://github.com/eliottcassidy2000/math/blob/f4012e8664443f2b4a113e5fefb04687bbe19e33/research/gilbreath-pascal-bank-exact-factorial-constant.md) identifies the common constant A by a positive integral and independently obtains B1. The second correction above uses the recurrence directly.
