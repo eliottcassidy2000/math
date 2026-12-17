@@ -39,3 +39,27 @@ If the companion stencil is a strict increasing tape from the alternating-row co
 ## Archive crosswalk
 
 The [Krawtchouk coordinates notebook](https://github.com/eliottcassidy2000/math/blob/4f039623dce15b7c27a0931d7e8bc72a2dc9d3b7/07-reflections/krawtchouk-coordinates-of-tournament-space.md) supplies the cube's shell convention; no equality to Hamilton path counts on the unlabeled tournament is asserted. The [exchangeable-shell card](https://github.com/eliottcassidy2000/abstract-structures/blob/19e0bcf69de84521371160f3aa9b9995b0394fa3/abstract-concepts/exchangeable-spare-marks-and-krawtchouk-capacity.md) is why zeros should be studied before pooling the shells. The [Mondrian Pell-address example](https://github.com/eliottcassidy2000/math/blob/3977c8f92222ad6ce3e3e1100070982e77edeb83/research/mondrian-pell-minimum-gap-all-four-59-adic-addresses.md) distinguishes two signed coordinates at identical norm: here two characters at the same shell have complementary blindness even when one has zero sum. The [dyadic dilation theorem](https://github.com/eliottcassidy2000/math/blob/0ef13fa6d51aaac0f2c97ed92142f3792133c043/research/gilbreath-universal-dyadic-stencil-dilation-and-midpoint-erasure.md) concerns a larger stencil class and must not be inferred from this triangular filter.
+
+## Modular contrast: a two-probe digit test and an exact surviving-shell count
+
+The all-height integral conclusions above were obtained in parallel by [the quartic shell note](https://github.com/eliottcassidy2000/math/blob/378815c3e28be43b37169393d5e0720f3027797c/research/krawtchouk-quartic-triangular-shell-unique-five-blind-slots.md) and [the sextic/septic shell note](https://github.com/eliottcassidy2000/math/blob/783f2322262d19125726f205057606c1c5cee3cf/research/krawtchouk-triangular-shell-six-seven-rigidity.md). Over a residue field the no-shared-zero rule changes. The following exact criterion and digit recursion hold for **every** dimension, triangular or not.
+
+Fix a prime p≥5, write a=j and b=m−j, and let a_i,b_i be their base-p digits. For a fixed k≥1 the simultaneous reads
+
+    K_(3p^i)(j;m) ≡ K_(4p^i)(j;m) ≡ 0 (mod p),  i=0,…,k−1
+
+hold if and only if **a_i+b_i≤2 for every i<k**. Thus writing m_i for the digits of m, the exact number of shells surviving those reads is zero if any m_i>2 below k; otherwise it is
+
+    (floor(m/p^k)+1) · product_(i<k)(m_i+1).
+
+The dimension test alone does not name a shell: when m_i≤2, surviving shell digits can independently be any j_i from 0 through m_i below k, with any allowable high part.
+
+To prove the first-digit test, the recurrence gives 4K_4=uK_3−(m−2)K_2, where 2K_2=u²−m and 6K_3=u(u²−3m+2). If m≠2 mod p, a common zero forces u²=m and then u(1−m)=0, giving (m,u)=(0,0),(1,±1). If m=2 the roots of K_3 are u=0,±2, all with K_4=0. Translating by a_0=(m−u)/2, b_0=(m+u)/2 in F_p, the corresponding digit pairs are exactly the six pairs with integer total at most two.
+
+For subsequent digits use the characteristic-p factorization
+
+    (1−z)^a(1+z)^b = product_i (1−z^(p^i))^(a_i) (1+z^(p^i))^(b_i).
+
+Once all preceding digit tests passed, the factors below i have total degree at most 2(1+p+…+p^(i−1))<p^i and constant coefficient one. Only that constant can feed a coefficient whose index is divisible by p^i. The two tested coefficients at i therefore reduce to the same first-digit test on a_i,b_i, with higher factors unable to contribute since 4<p. This is a conditional no-carry argument; in a failed digit branch those lower factors cannot simply be discarded. The shell count follows because a_i+b_i≤2 forbids carries in addition below k, or equivalently borrows in computing b=m−j. This is a modular coefficient test, not a statement about lifting its vanishing to powers of p or a proof of absolute-shtuka.
+
+At order 13 (m=66) the first pair of probes leaves **28, 7, 12** shells mod 5, 11, 13, respectively, and none mod 7. In each of the first three cases the next pair resolves every remaining shell. At fixed p, the worst case for the two-probe protocol is exactly a dimension with every digit ≤2; then some shells remain blind to all these pairs. The no-carry criterion names them instead of treating this as an unexplained loss of precision.
