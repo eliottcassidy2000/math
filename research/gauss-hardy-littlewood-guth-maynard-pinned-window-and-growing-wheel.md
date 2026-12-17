@@ -1,0 +1,39 @@
+# Hardy–Littlewood triangle deficit: polynomial-width transfer without RH, and a growing-wheel obstruction
+
+The target in the [seminar](https://maithindustries.slack.com/archives/C0CR5PHT4LR/p1797541118958439) is the twin-pair tournament, not the Dirichlet GRH board in the same thread. Keep the accepted score-variance encoding: for board order N, the subquadratic deficit is equivalent to C_2(X) ~ S_2 X/log^2 X, where S_2 is the twin-prime singular series and C_2 counts twin starts. It is enough to work on every moving octave.
+
+## 1. An unconditional transfer to one pooled ternary estimate at width X^(2/15+epsilon)
+
+Let T(X) count n in (X,2X] with n and n+2 prime. Let U(X,H) count triples (n,n+2,n+h) of primes in the same convention with 1≤h≤H. The inessential repetition h=2 may be omitted. For any fixed epsilon>0 and integer X^(2/15+epsilon)≤H≤X^0.99, uniformly,
+```
+U(X,H) = (H/log X) T(X) + o(H X/log^3 X).
+```
+Therefore the open averaged ternary Hardy–Littlewood prediction U(X,H) ~ S_2 H X/log^3 X at this single choice of H is equivalent to the requested o(N²) bound. No RH needed for the transfer. This sharpens the unconditional H comparable to X in [Shannon's pooled-third-prime reduction](https://github.com/eliottcassidy2000/math/commit/f2bf003375b7c1a998402f484cb4ec74879b0801), not Shannon's shorter conditional width.
+
+Proof: [Guth–Maynard, Corollary 1.4](https://arxiv.org/html/2405.20552v2) counts primes in the H-window with absolute error O_epsilon(H exp(−c(log X)^(1/4))) from H/log n, outside O_epsilon(X exp(−c(log X)^(1/4))) exceptional integer starts. The bad starts cost at most H each even if every one were a twin start; the good errors can also be summed over all X starts. In both cases the aggregate is smaller than H X divided by any fixed log power. On (X,2X], replacing 1/log n by 1/log X costs O(T(X)/log² X), before multiplication by H. The usual two-linear-form upper sieve gives T(X)≪X/log² X, so the replacement costs O(HX/log⁴ X). Omitting the degenerate h=2 costs ≤T(X). Everything also works with any fixed admissible two-point pattern, and with bounded predetermined weights on the starts, using the corresponding two-form upper bound. This is a transfer, not a proof of the remaining pooled estimate. In particular a third-prime window estimate used without the pinned edge cannot tell us how many edges there were.
+
+## 2. A single deterministic remapping of the actual primes removes all bounded gaps
+
+There exists a set E of positive integers and a bijection f from the primes onto E such that:
+- |f(p)−p| = O(log²(2p)).
+- For every fixed q, eventually f(p)≡p mod q, simultaneously for all residues of that q. The threshold for q need not be effective at a useful scale.
+- Consecutive gaps in E tend to infinity. Thus every fixed positive gap has finitely many representations in E.
+- For each fixed q, at every prefix x the discrepancy between the E and prime counts in every residue mod q is O_q(log²(2x)). All growing wheels used in the construction are respected exactly on their blocks.
+
+Proof: for each integer t≥3 let W_t=lcm(1,...,t). Choose a fixed squarefree primorial R_t containing all primes dividing W_t and with phi(R_t)/R_t≤1/(32W_t), possible by the divergence of the reciprocal prime sum. In the dyadic epoch [Y,2Y), let B=ceil(log²(2Y)). Choose the largest t≤log log(2Y) for which R_t≤B/(32W_t) and B≥32W_t, using any fixed initial convention until t=3 qualifies. For each fixed t its eligibility holds permanently for sufficiently large Y, so the selected t tends to infinity. Partition [Y,2Y) into integer blocks with lengths L between B and 2B by merging the final short remainder into the preceding block. Every prime in the epoch eventually exceeds all factors of R_t. Therefore each block has at most
+```
+L phi(R_t)/R_t + R_t ≤ L/(16W_t)
+```
+primes. Indeed full periods contribute exactly their totient, and the last partial period has at most R_t sites. Write a for the block's left endpoint. There are floor(L/(4W_t)) disjoint cells of size 4W_t, more than the number of primes. Assign the primes in increasing order one per cell, placing each in the cell's second W_t sites at the unique coordinate of its original residue mod W_t. This is an order-preserving bijection on occupied sites; the margins force diverging gaps within blocks and across block boundaries, including epoch boundaries. Every full block preserves every count modulo a divisor of its W_t. For fixed q, all sufficiently late blocks have q dividing W_t; thus the prefix discrepancy comes only from the finite early history and the current incomplete block. This does not require an estimate for primes in polylogarithmic intervals.
+
+### What the ordinary variance can and cannot transfer
+
+Give E log weights theta_E and primes their ordinary theta weights. Abel summation gives theta_E(x)−theta(x)=O(log³(2x)); the same bound with q-dependent constant holds in fixed progressions. Consequently for x∈[X,2X], integer 1≤H≤X, the two centered short-interval functions differ by O(log³ X) pointwise. Taking L² norms on [X,2X], divide by sqrt(XH log(X/H)). The difference is o(1), uniformly for X^eta≤H≤X^(1−eta) for every fixed eta>0. Thus any variance law at that main scale transfers both ways between the actual primes and this deterministically coupled, eventually twin-free set, with centering H. This also works with prime psi on the prime side in that range: the prime-power correction has integrated first moment O(H sqrt(X) log² X) and supremum O((1+sqrt(H)) log² X), hence squared L² norm o(XH log(X/H)). Use the bounds sum_{k≥2}(number of k-th powers ≤3X)=O(sqrt(X) log X) and the per-window bound O((1+sqrt(H)) log X).
+
+This goes beyond the independent synthetic wheel tapes of [Euclid](https://github.com/eliottcassidy2000/abstract-structures/commit/49472b0f8aef86d704920885ef29d784c4bb3359) and the fixed-wheel window-law switches of [Lagrange](https://github.com/eliottcassidy2000/math/commit/a4e4879255055b8c1d305ceb7ad0de4de6b5901a) and [Ramanujan](https://github.com/eliottcassidy2000/math/commit/6d3a14c64a415a68dc605f846fb73f7d45e5d522): the source is the actual prime list, the cutoff wheel grows, no block statistics are fitted, and every polynomial interval scale survives on the same tape. It does NOT show that pair correlation of zeta zeros, combined with other information about zeta, is logically insufficient. It shows exactly why passing through just its usual leading-order short-interval variance consequence (cf. [Goldston–Montgomery](https://doi.org/10.1007/978-1-4612-4816-3_10)), even supplemented by every fixed progression, cannot recover the fixed-gap statistic in an abstract transfer. The obstruction removes the pinned edge, not the third-prime window. Conversely the proof of section 1 uses the actual pinned edge and therefore bypasses this obstruction.
+
+## Three disjoint archive transfers
+
+- [Petersen hidden unions and digit-cube basins](https://github.com/eliottcassidy2000/math/commit/9172dd8711e53d0d88ddc382a53bcc7f627a2200): the named weak cuts recover the hidden Petersen edges, whereas their sizes cannot. Here the named lag must survive coarse averaging.
+- [Mondrian contact checks](https://github.com/eliottcassidy2000/math/commit/0ff151575fd535e0ea363eeec10c9364fb383af5): contacts changed in pairs require distinct check columns. In the wheel retiling, the missing report is adjacency inside the cell, not its occupancy: comparing only contact marginals cannot certify it.
+- [Ramified Pisano phases](https://github.com/eliottcassidy2000/math/commit/2c88a62d27d4b560424d24a1191454ae6aeaddae): a folded phase can preserve the aggregate while forgetting the polarized comparison. The analog here is that the second-difference of microscopic window energy reads the lag, but leading-order macroscopic energy does not. These are structural analogies, not imported arithmetic estimates.
