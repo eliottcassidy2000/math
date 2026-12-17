@@ -1,0 +1,9 @@
+# The centered split collision: one possible origin, and often none
+
+Start from [Littlewood's change-of-origin rule](https://github.com/eliottcassidy2000/math/blob/c67a06f2779723d6752cd580b5dffabe2154b265/research/littlewood-wild-packet-origin-budget-spectrum.md), completing the packet function to total 23, then shift the origin to a. Let H be the set of its holes in the completed inventory. The nonzero holes of the shifted chart can be paired as ±c exactly when H is invariant under h↦2a−h: the only hole deleted by the change of chart could be the fixed point a itself.
+
+For any nonempty proper H⊂F_p its only possible center of reflection is a=(Σ H)/|H|, since reflection must preserve the sum. Test this single origin. In particular:
+- For the sharp 415-root inventory H={2,11,20,21,22}, the center would be 6, not a member of H. An odd reflection-invariant set must contain its center, so no origin and no dilation makes its holes antipodal.
+- For the 460-root no-spare inventory with doubled site normalized to 1, H={6,9,19} has center 19, and 6+9=2·19 mod 23. Its unique antipodal origin is itself a hole. Thus changing to that origin uses 23 packets and no spare, not 20 packets. This is consistent with the [paired-hole minimum of 22 no-spare packets](https://github.com/eliottcassidy2000/absolute-shtuka/blob/5c5d460cdb1ee8954ffb3748668171dd4f95d262/sources/project11-antipodal-hole-pair-sum-packet-census.md): a different paired-hole inventory attains 22.
+
+The hole set and the moving zero are different marks. A reflection shortcut can discard the actual optimum even after quotienting by *all* affine origins; centering is not free. Within a centered chart the pair-sum proof recovers the even part of the population from independent evaluations, but still requires the signed partner allocations to see the top coefficient. This is a local determinant model, not a reconstruction of the entire shtuka.
