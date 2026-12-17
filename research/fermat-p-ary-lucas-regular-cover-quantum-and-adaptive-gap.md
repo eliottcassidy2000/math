@@ -7,6 +7,8 @@ Let N=p^k and let d have digits d_i in base p. The coefficient of offset x in th
 
 Let F be the set of **full digits** d_i=p−1, f=|F|, and let K=∏_(i∉F)(d_i+1). Thus |S|=p^f K, where K is coprime to p. A half-full digit counts towards K but does *not* behave like a binary set bit.
 
+Weil independently derives the [prime-radix regular-cover quantization](https://github.com/eliottcassidy2000/math/blob/a7548afc89a63f3f8d6c2f9918b8e499f3c267b4/research/gilbreath-prime-radix-lucas-cyclic-cover-quantization.md). This note additionally handles unavailable starts, proves the general adaptive double-cover law, and gives a ternary case where even the *rounded* fixed counting bound fails.
+
 ## Exact regular covers and unavailable starts
 
 A bank has uniform coverage iff, in its low-digit-first p-ary trie, every split at i∉F has equal leaf counts in its p children. No equality is imposed at a full digit. Consequently:
