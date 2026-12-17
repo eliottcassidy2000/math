@@ -1,0 +1,24 @@
+# Rigidity windows and exact optimizer counts at aligned Pascal widths
+
+In the marked subset-zeta model over any field, let C,V be the two unpunctured supports. Use [the all-width minimum sum](https://github.com/eliottcassidy2000/math/blob/952e14f9cc8c269e71b7b191f70ed16eeb0720b8/research/gilbreath-pascal-apex-exact-deficit-all-prefix-widths.md) and [the product-equality classification](https://github.com/eliottcassidy2000/math/blob/6acaa05b1f63b35a774e3db4f4ec638cb48979a8/research/gilbreath-pascal-apex-product-equality-all-truncated-widths.md). Put r=floor(log₂ n), Q=2^ceil(r/2), M=ceil(n/Q), and s=QM−n. Among minimum-sum vectors C+V=Q+M, the possible *splits* have extra constraints:
+
+- **Odd r.** Some shore has size at least Q. Up to exchange write the pair (M−j,Q+j), j≥0. It is necessary that s≥j(Q−M+j). In particular the last Q−M+1 widths of the current Q-step, where present, force the endpoint split (M,Q).
+- **Even r.** Both shores have size at least Q. Put (C,V)=(Q+x,Q+y), where x+y=M−Q=k. It is necessary that s≥min(x,y)(Q−max(x,y)). If k≥2 this forces the endpoint split (Q,M) up to exchange whenever s<Q−k+1. The case k<2 already has only the endpoints.
+
+Neither slack inequality is asserted sufficient in general, but equality occurs with genuinely nonendpoint splits at infinitely many widths, in both parities.
+
+## Lower bounds for splits
+
+The transformed word can be exchanged with the coefficient word up to harmless coordinate signs: the signed zeta operator a↦(-1)^|S|(Za)_S is an involution. The full-cube marked staircase is therefore available in either orientation. In an odd band, if both shores were <Q, restricting the coefficient vector to the lower full cube of size Q²/2 gives at least Q output sites there, impossible. Now expand CV=(M−j)(Q+j) and use CV≥n.
+
+For even r write N=Q², t=n−N=Qk−s. The case t=0 follows directly by the product bound. If C<Q, the lower full cube forces V≥2Q and so C≤k. When k<Q this gives CV≤2Qk, strictly below n because s≤Q−1. When k=Q even C=Q−1 gives product only 2Q²−Q−1, again below n. Exchange gives V≥Q. In the highest-bit split write lower/upper coefficient weights A,B and output weights U,V₁. If x or y is zero the claimed restriction is trivial, and if both are positive they are strictly less than Q. The lower staircase then gives A≥Q and U≥Q. If the upper apex stays nonzero, its product bound gives t≤C V₁≤(Q+x)y. If it cancels, the upper coefficient slice has a nonzero apex; its transform is the difference of the upper output and restricted lower output, giving t≤BV≤x(Q+y). The greater of these two bounds is Qk−min(x,y)(Q−max(x,y)), as claimed. For x,y positive and x+y=k≤Q the subtracted term is at least Q−k+1.
+
+## Infinite nonendpoint calibrations
+
+At n=10 the coefficient support {0,1} with a₁=−1 gives V=5. It has Q=4, M=3, s=2, j=1. At n=21 the polynomial (1−x₂)(1−x₃)−x₄ gives supports (5,5): on sites 0,…,15 the four outputs are 0,1,2,3 and the only upper output is 20. Here Q=4, M=6, s=3, x=y=1. Both attain equality in the relevant slack inequality. Replace n by n·4^b, put the original variables above 2b new low digits, and select any b of those low digits in a product of factors (1−x_i). The index set is the old collar times a full low cube. Both support weights, Q and M scale by 2^b, and the slack scales by 4^b. Thus both examples lift indefinitely over every field.
+
+## Exactly aligned widths: all minimizers and counts
+
+If Q divides n, the split restrictions force the endpoint pairs and hence product equality. Put q=log₂Q, v=v₂(n). If Q≠M there are exactly 2·binom(v,q) normalized minimizing coefficient vectors, one binomial family in each orientation. If Q=M there are exactly binom(v,q). Indeed, at C=Q the product-equality classification allows precisely products over q of the lowest v coordinates. The odd-core delta family can have power-of-two coefficient size only when that core is 1, in which case it is already included among the products. The other orientation follows by the signed involution. These are counts of vectors, not merely supports. Thus width 24 has six minimizers and width 128 has seventy. This is exact local rigidity, not a prime realization.
+
+Archive moves: [address derivative](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/pascal-address-derivative-and-sharp-corner-reads.md) keeps low marked bits when tensoring; [Ferrers null reserve](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/ferrers-null-reserve-and-exact-coefficient-carry.md) separates canceling a chart from paying its carry in the whole record; and [mass-lattice dead zone](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/adaptive-mass-lattice-third-order-dead-zone.md) suggests a sharp stable zone in which a discrete rebalance cannot yet appear.
