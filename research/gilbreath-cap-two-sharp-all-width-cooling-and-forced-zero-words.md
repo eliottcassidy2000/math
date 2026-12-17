@@ -21,3 +21,17 @@ As a check, an independent longest-path relaxation over all states {0,1,2}^d thr
 ## Every even maximum has the same sharp first-layer bound
 
 For any even H≥2, start in [0,H]^d. Exactly the same backward argument applies to a surviving value H: its two inputs have to be H and 0, and H is parity-zero, so the forcing-word suffix bookkeeping is unchanged. Thus d drive ones eliminate every occurrence of **the top value H**, reducing the whole state to [0,H−1]. This is sharp using a single H in the last column and binary predecessors whose forcing word begins with d−1 ones. The full prefix equivalence need not hold for H>2: other positive even heights are now possible inputs to a marked H, and they can destroy it without producing an earlier H. This is a first-layer elimination theorem, not a bound for removing the odd cap that follows.
+
+## Odd maxima: a Pascal packet along a marked ancestry
+
+There is also a subquadratic all-width bound for removing just one **odd** maximum H≥3. Give each column its actual parity and let u=1+z over F₂, with z exponents indexing the fresh drive bits starting from the next time. The forcing word of a marker at position i is the polynomial
+```
+W_i(p)=Σ_(k=1)^(i−1) p_k u^(k−1).
+```
+This follows by eliminating the output generating functions of the binary prefixes one column at a time: if Y_k encodes its future values, then uY_k=Y_(k−1)+p_k, and set Y_(i−1)=0.
+
+Trace a final H back to its old ancestor as above. On any one step the ancestor may travel from old position i to new position j≥i with all intervening old input heights zero. The word W_i loses its initial bit b (the actual current drive), leaving the shifted suffix. If j>i, the newly crossed positions i,…,j−1 have value H and parity one, so the new W_j equals that suffix plus the packet
+```
+Σ_(k=i)^(j−1) u^(k−1).
+```
+The weight can increase by at most Σ_(k=i)^(j−1) 2^popcount(k−1). Each column boundary is crossed at most once along a marked ancestry. Its starting forcing word has weight at most i₀−1 for starting position i₀. It follows that a surviving H permits at most Σ_(r=0)^(d−2) 2^popcount(r) base-drive ones: replace each of the i₀−1 starting units by the corresponding missing Pascal-tap bound. Thus 1 plus this sum removes an odd top layer; for d=2^m this is 1+3^m−d. Combining this with d per even layer eliminates all values above one without the quadratic startup term. This is not sharp in the small odd-cap cases: exact finite relaxations through width 9 at H=3 also give only d ones to eliminate the top value. Proving the sharp odd-layer law in general is left open.
