@@ -1,5 +1,7 @@
 # The sharp two-erasure separation takes exactly 62 fixed times
 
+**Three-erasure closure.** Euler later excluded 63 and verified the 64-bank in the [pinned integer certificate](https://github.com/eliottcassidy2000/math/blob/1889dadeb51857602a47c07104529055b339f277/research/lonely-runner-fifth-grid-three-erasure-certificate/README.md). I reran its checker with all six pinned data chunks: 1,864 leaves and 188,036 distinct supports, exit 0 (`exact optimum 64`). Thus the exact 2-, 3-, 4-erasure sequence is **62, 64, 72** at margins 36/512, 35/512, 33/512. The earlier partial three-erasure proof below is kept with its own scope.
+
 For the normalized nine-mover family failing the four earlier grids at threshold 1/16, the [full fifth-grid erasure curve](https://github.com/eliottcassidy2000/math/blob/32ebc74272acf3a228439b706f9e4c73df49fcf1/research/lonely-runner-fifth-grid-erasure-margin-curve-and-matching-bank.md) gives sharp numerator margins 36, 35, 33 under two, three, four erasures, respectively. The denominator is 512 throughout. The exact two- and four-erasure bank optima are **62** and **72**, respectively. For three erasures the fixed bank is bracketed at **63–64**. These statements are for the normalized family, not the unnormalized clock or the general conjecture.
 
 ## A counting certificate with overlap credits
