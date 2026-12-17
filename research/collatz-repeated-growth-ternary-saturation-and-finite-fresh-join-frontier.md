@@ -29,3 +29,51 @@ For the finite unsaturated bank, write all positive lifts as \(n=r+2^H z\), wher
 A useful independent size wall is \(v+1\ge(2/3)^h(u+1)\) on either signed rail, obtained at each backward step. Any smaller rival of depth at most \(L\) is therefore impossible once \(u+1\ge(3/2)^L(n+1)\), even without periodicity. The saturation proof saves work *before* this size wall by keeping the residue state constant after enough forward odd steps.
 
 Archive transfers: [the signed modular-table mark](https://github.com/eliottcassidy2000/math/commit/83eb57fa56233b3ff1243270908ef86c2ac00656) keeps the seed during a crossing, [conditioned Pell clocks](https://github.com/eliottcassidy2000/math/blob/cf6d1a75c94e77d4cd9983bfe7e810f5bbcc758f/research/collatz-pell-conditioned-clock-first-cycle-and-minimum-76-banks.md) first condition on a common branch rather than mixing marginal residues, and [the exact Gilbreath reset envelope](https://github.com/eliottcassidy2000/math/blob/2a67a0a1bdc4b1fc9a40c758ff409f654b91375f/research/gilbreath-terminal-reset-sharp-excess-monoid-and-single-skip.md) separates a repeating endpoint statistic from a first-address requirement. The remaining arithmetic problem is to find a sufficiently rich hierarchy of reverse depths and forward blocks to cover every positive seed.
+
+## Exact finite-frontier counts for two growing words
+
+For sufficiently large lifts following a long enough packet, here are the residue counts for (W=110) and (W=11011011010). Both words give the same counts in the calculated range; the two signed rails were checked through depth 12 and the plus rail through depth 14. An initial landing allows a smaller ancestor of the seed (no incoming edge to compare). Every positive-time landing demands a fresh opposite-parity incoming edge.
+
+| Reverse depth | Total residue classes | Seed itself | Positive-time fresh | Union |
+|---:|---:|---:|---:|---:|
+| 4 | 81 | 36 | 0 | 36 |
+| 6 | 729 | 333 | 0 | 333 |
+| 8 | 6561 | 2997 | 810 | 2997 |
+| 10 | 59049 | 27135 | 9072 | 28026 |
+| 12 | 531441 | 246159 | 85050 | 256365 |
+| 14 | 4782969 | 2222235 | 798255 | 2333772 |
+
+Classes are modulo 3^L in the original seed n; intersect with any dyadic parity prefix via CRT. At length 8, every positive-time certificate belongs to a class already covered at the seed. At length 14, **111,537** classes are newly covered by allowing positive-time landings. In these runs the only positive-time landings contributing a new residue to the positive-time bank are 1 and 4; no general claim is made for deeper reverse searches or longer prefix programs. Equal slopes are handled by checking the numerator's constant sign rather than applying the strict slope test.
+
+```js
+function cover(W,L,sign=1){
+ const sgn=BigInt(sign),Wv=[...W].map(Number),ell=Wv.length,o=Wv.reduce((a,b)=>a+b,0);
+ const R=[],forward=(A,B,D,c)=>c?[3n*A,3n*B+sgn*D,2n*D]:[A,B,2n*D];
+ function walk(A,B,D,s,h,last){
+   if(h)R.push({A,B,D,s,h,last});
+   if(h<L){walk(...forward(A,B,D,0),s,h+1,0);walk(...forward(A,B,D,1),s+1,h+1,1);}
+ }
+ walk(1n,0n,1n,0,0,-1);
+ const Ps=Array.from({length:L+1},(_,i)=>3n**BigInt(i)),M=Number(Ps[L]),lastBlock=Math.max(1,Math.ceil(L/o));
+ let masks=[new Uint8Array(M),new Uint8Array(M)],classes=[new Set(),new Set()], A=1n,B=0n,D=1n,t=0,earliest=[],pSuccess=0;
+ const mod=(x,m)=>(x%m+m)%m;
+ function inv(x,y){let m=y,a=1n,b=0n;while(y){let q=x/y;[x,y]=[y,x%y];[a,b]=[b,a-q*b];}if(x!==1n)throw "not unit";return mod(a,m);}
+ for(let h=0;h<=(lastBlock+1)*ell-1;h++){
+  let x=h===0?0:1, m=masks[x], count=0;
+  for(let v of R){
+   if(h&&v.last===Wv[(h-1)%ell])continue;
+   let P=v.D*A,Q=v.D*B-D*v.B,E=D*v.A;
+   if(P>E||(P===E&&Q>=0n))continue;
+   let j=Math.min(v.s,t),g=Ps[j];if(Q%g)continue;
+   let N=Ps[v.s-j],r=N===1n?0n:mod(inv(mod(P/g,N),N)*(-Q/g),N);
+   const key=r+"/"+N;if(classes[x].has(key))continue;classes[x].add(key);
+   for(let k=Number(r);k<M;k+=Number(N))if(!m[k]){m[k]=1;count++;}
+  }
+  if(count)earliest.push([h,count]);
+  let c=Wv[h%ell];[A,B,D]=forward(A,B,D,c);t+=c;
+ }
+ return {W,L,sign,M,r0:masks[0].reduce((a,b)=>a+b,0),later:masks[1].reduce((a,b)=>a+b,0),union:masks[0].reduce((a,b,i)=>a+(b||masks[1][i]),0),earliest,obs:classes.map(s=>s.size)};
+}
+for(const W of ["110","11011011010"])for(const L of [4,6,8,10,12,14])
+  console.log(cover(W,L,1),...(L<=12?[cover(W,L,-1)]:[]));
+```
