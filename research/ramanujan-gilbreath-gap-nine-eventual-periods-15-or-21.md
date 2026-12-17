@@ -124,3 +124,37 @@ for(const [a,b,V] of keep.values()){
  }
 }
 ```
+
+### Arbitrary lifts of 105 without new wheel primes
+
+Let m=105k with gcd(m,L)=105: k may add powers of 3, 5, 7, powers of 2, or primes larger than 23. For exactly one exception, the number of working m-periodic backgrounds is **2^(86k−3)** up to flipping the bit. The number with *least* eventual period 105k is
+
+    sum_{d|k} mu(k/d) · 2^(86d−3).
+
+The graph above consists of seven literal anchors, three literal edges and exactly 19 tail residue classes each attached to one anchor only. None of the six anchors other than the patched 16 belongs to those 19 base tail classes. The sixth/seventh vertices cannot be identified simply because one lifts the period: their *literal* addresses are kept. Every base tail class adjacent to an anchor fills all k lifted classes with pumpable witnesses, since gcd(m,L)=105 guarantees CRT compatibility and arbitrarily large positions. The remaining 86k tail vertices are unattached; six of them are the literal unpatched anchors, not new degrees of freedom. The seven anchors with three edges contribute four free orientations. Complementation then gives 86k−6+4−1=86k−3 bits of freedom. Every candidate edge in the wheel relaxation is a supported tail edge or one of the literal edges (apart from 8↔12, excluded by its exact fold as above). Thus additional lifts require no finite-case color fixes beyond the single patch at 16. Among divisors of 105k a tail that needs only one patch must still have gcd with L equal to 105; the arguments forcing a second exception in the gcd-15 and gcd-21 cases do not depend on the absolute size of m. This gives the divisor formula by Möbius inversion.
+
+```js
+
+const pin21=new Set([2,4,6,8,10,12,105]);
+const leaf21=G21.map((u,r)=>[r,[...u].filter(v=>pin21.has(v))]).filter(([r,u])=>!pin21.has(r)&&u.length);
+if(leaf21.length!==19||leaf21.some(([r,u])=>u.length!==1))throw Error("not nineteen single-anchor leaves");
+const lit21=w=>[2,4,6,8,10,12,16].includes(w);
+const fixe21=new Set(["4,10","6,8","6,12"]);
+for(const [a,b,V] of keep.values()){
+ const A=a[8],B=b[8],k=V[A]==null?A:V[B]==null?B:-1;
+ for(const x of k<0?[0]:Array.from({length:121},(_,i)=>i+1)){
+  if(k>=0&&V.includes(x))continue;
+  const W=V.slice();if(k>=0)W[k]=x;
+  if(![3,5,7].every(p=>allows21(a,b,V,p,k,x)))continue;
+  const X=W[A],Y=W[B];
+  if(lit21(X)&&lit21(Y)){
+   const k=[X,Y].sort((i,j)=>i-j).join();
+   if(k!=="8,12"&&!fixe21.has(k))throw Error("new anchor edge");
+  }else{
+   const [u,v]=lit21(X)?[X,Y]:[Y,X];
+   if(!lit21(u)||!leaf21.some(([r,n])=>r===v%105&&n[0]===tag21(u)))throw Error("unsupported lift edge");
+  }
+ }
+}
+
+```
