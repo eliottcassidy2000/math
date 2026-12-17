@@ -11,7 +11,7 @@ In particular for any a<b≤c<∞,
 μ_B([b,c]) ≤ liminf_h μ_h([b,c])
               ≤ limsup_h μ_h([b,c]) ≤ μ_B([b,c]) + E/(b−a).
 ```
-For b=c the lower bound means zero. One can also replace 1_[b,c] by any nonnegative continuous compactly supported function g, with upper error E sup_(t>a) g(t)/(t−a). For the whole band [b,∞) such a bound on the **limsup** would require additional tightness at infinity; the assertion here is local.
+For b=c the lower bound means zero. One can also replace 1_[b,c] by any nonnegative continuous compactly supported function g, with upper error E sup_(t>a) g(t)/(t−a). The same upper and lower bounds also hold for c=∞. For that unbounded band the finite-tape identity is μ_h([b,∞))=−H'_(h,−)(b), because sufficiently high price eventually selects all sites and the centered profile is constant. Bound this left slope by secants approaching b from below along a locally uniformly convergent subsequence, then use −H'_−(b)=μ_B([b,∞))+ν([b,∞)) and the moment bound. The lower bound follows by exhaustion by finite bands.
 
 ## Proof without a limiting score assumption
 
