@@ -1,0 +1,24 @@
+# A provable length for the first edge of the alternating-wheel defect frontier
+
+On the wheel of integers coprime to the primes through y, read an increasing subsequence and compare its half-gap parity with alternating target gaps. Write ρ_y=∏_(p≤y)(1−1/p). Densities below are per unit of integer span, with long run taken at each fixed wheel first. The [four-state finite-wheel computation](https://github.com/eliottcassidy2000/abstract-structures/blob/9a4395e68d62897b584fbe25c68846c00c4f1a84/abstract-concepts/half-gap-wheel-defect-frontier-four-state-lap-transfer.md) sees two extra selected gaps per permitted defect on the first edge. The following proves that slope and gives a uniform asymptotic lower bound for how long the edge lasts.
+
+**Result.** Fix 0≤δ<1/12. With at most δρ_y defects per unit span, the optimal selected-gap density, divided by ρ_y, tends to **1/2+2δ** as y→∞. The endpoint δ=1/12 follows by taking the left limit (the statement does not assert that the first edge stops there).
+
+## Deterministic local move
+
+Run the zero-defect greedy matcher from any allowable anchor/phase. When the next required half-gap bit is 1, it waits for a change of color mod 4. If F consecutive candidates have the same color as the selected anchor before the opposite color is found, all F are normally skipped. Use any of the floor(F/2) disjoint adjacent pairs among them instead: this inserts two zero gaps in place of two skips. Their expected bits are 1,0, so exactly the first is wrong, and advancing by two restores the original next expected bit. The original next selected point and every later greedy decision are unchanged. Multiple pairs can be inserted independently.
+
+Thus at any wheel the actual initial linear tradeoff is attained up to at least the density of these pairs on a perfectly greedy run. Conversely, the [two-deletion repair](https://github.com/eliottcassidy2000/abstract-structures/blob/6815dfddd89c26d37d52da1b187b521b133c9353/concepts/exact-vs-noisy-traces/weighted-four-phase-wheel-matcher.md) turns any sequence with E wrong half-gaps into an alternating subsequence by losing at most 2E selected gaps (up to an immaterial endpoint constant). This gives the matching upper slope, independently of the insertion construction.
+
+## Count pairs without assuming a random wheel globally
+
+By the [marked local primorial Poisson law](https://github.com/eliottcassidy2000/math/blob/d686a99094669466eafe37b95a6c6fb37913b52a/research/littlewood-gilbreath-growing-wheel-marked-poisson-clock.md), a uniformly translated block of length floor(λ/ρ_y) has, for fixed λ and growing y, the local law of a Poisson stream with independent fair colors. Start the greedy matcher in any of its four states at the block boundary. In a fair color stream the failure counts F before consecutive greedy successes are independent with P(F≥j)=2^(−j), since each current target is fixed by the past. Every other successful gap is a color change. Hence among N candidates, the supply of insertable pairs per candidate converges almost surely to
+```
+(1/2 successes per candidate) × (1/2 color changes per success)
+× E floor(F/2) = (1/2)(1/2) Σ_(j≥1) 2^(−2j) = 1/12.
+```
+This holds for each of the four initial states, and therefore for the minimum over those states as λ grows. Count only completed waits starting and ending inside a block; discarding the initial wait and partial final wait does not change the rate. For each fixed λ the expected minimum supply converges to its Poisson value: it is a functional of the ordered color word bounded by the candidate count, and the latter has bounded second moment in that limit.
+
+To turn this local statement into a statement on the periodic wheel, divide a long scan into H-blocks and count only pairs wholly internal to each block. A block contributes at least its minimum over the four entering phases. Average over all integer starting positions mod the full wheel period: the mean of those minima per H-block is exactly the uniform-translation expectation, even if H and the period are not coprime. At least one starting position has at least this supply rate along its recurring block positions. Greedy's asymptotic zero-defect selected density is independent of start, so the same scan can attain both the zero-defect density and this lower bound for its pair supply. First let y grow at fixed λ, then let λ grow to prove a pair supply of (1/12−o(1))ρ_y. Select any smaller density of pairs. The two-deletion upper bound, together with the zero-defect rate (1/2+o(1))ρ_y, proves the claimed frontier segment.
+
+The budget concerns half-gap bit errors, not direct residue errors. All witnesses for optimality are wheel subsequences. Real primes obey the same fixed-wheel upper constraints, but no density of realizable prime witnesses or uniform prime-run bound is established here.
