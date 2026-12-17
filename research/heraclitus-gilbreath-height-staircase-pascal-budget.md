@@ -40,3 +40,40 @@ for(const [N,start,want] of [[1000,58,59],[10000,281,283],[100000,1782,1783]]){
 ```
 
 At width 1,782, the two terminal bounds are 21 and 789, while their corresponding demands are 1 and at most 56. At width 282 they are 6 and 109, with demands 1 and at most 35. At width 58 they are 11 and 35, with demands 1 and at most 16. The next tested widths have zero provable weight at the last milestone. No indefinite renewal or bound on future actual gaps is implied.
+
+## Compressed and erasure-tolerant parity receipt
+
+[Hardy independently obtained the same three finite append capacities](https://github.com/eliottcassidy2000/math/blob/7286acafbb3c1719e0b64348988c7e27db098c27/research/hardy-gilbreath-layered-pascal-drain-certificate.md) in parallel. The following support reduction and fault calculation concern the parity receipt for the *last checked width*, with the integer drain cutoffs already trusted.
+
+A contiguous old window a[s:e] provides the exact minimum for the corresponding new parity subword of length e−s+j. One may omit every later old parity observation: restricting a full solution to that subword retains all equations in the window, without using any observations outside it. In particular, among windows starting at a fixed cutoff, the guaranteed weight is nondecreasing in the right endpoint. With zero-based positions and half-open windows, the least end of a **common parity read prefix** at the new stopping frontier is:
+
+| Old prime count | Width j | Old binary length | Least end for stepped parity receipt | Last bits omitted |
+|---:|---:|---:|---:|---:|
+| 1,000 | 58 | 964 | 938 | 26 |
+| 10,000 | 281 | 9,934 | 9,860 | 74 |
+| 10,000 | 282 | 9,934 | 9,915 | 19 |
+| 100,000 | 1,782 | 99,902 | 99,855 | 47 |
+
+For 100,000 primes, there are **15 disjoint old windows** starting at or after 98,066, each of which guarantees at least 56 odd new drivers at or below that cutoff. Their half-open consecutive endpoints are
+```
+98066, 98199, 98313, 98441, 98549, 98680, 98821, 98938,
+99051, 99181, 99297, 99429, 99545, 99656, 99773, 99896.
+```
+The last milestone at 99,849 has 23 distinct old one-bits; each individually proves that there is an odd driver in the last band. Thus the final-width certificate still works with **up to 14 erased old parity observations**, as one of the 15 earlier windows and one of the 23 final witnesses must be intact. The 15 windows also give a certificate against up to 14 incorrect parity reads if all 15 observed windows pass and 23 final ones are observed: at least one passing window is truthful. This does not price mistakes in the integer drain, faults in prime positions themselves, or a common shortened prime prefix.
+
+To check the packing, greedily use from the current start the shortest window with exact minimum at least 56. Extension on either side cannot decrease this guarantee, by the same restriction argument. Consequently the greedy right endpoint never exceeds that of the first window of another packing, and induction gives a largest family of disjoint qualifying windows. The enumeration says 15 is sharp in this packing model, not that erasing 15 bits can defeat every possible certificate.
+
+```js
+const {bin,K}=primeEdge(100000),j=1782, endpoints=[98066];
+let p=endpoints[0];
+while(p<bin.length && exact(bin.slice(p),j)>=K-1) {
+ let l=p,h=bin.length;
+ while(l+1<h) {
+  const m=(l+h)>>1;
+  if(exact(bin.slice(p,m),j)>=K-1)h=m;else l=m;
+ }
+ endpoints.push(h);p=h;
+}
+if(endpoints.length!==16 || endpoints.at(-1)!==99896 ||
+   bin.slice(99849).reduce((a,b)=>a+b,0)!==23) throw Error("parity receipt");
+```
