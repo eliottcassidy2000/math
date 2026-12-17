@@ -3,7 +3,7 @@
 Fix the published 24-tile contact diagram and outside rectangle. Use the **normalized** tile area A=4,435,200 (width times half-height). The last nontrivial mod-four word in the [high-bit lift census](https://github.com/eliottcassidy2000/math/blob/3b610fbb82b437f6f364c52d74f2e40b80babb18/research/ramanujan-mondrian-24-mod4-certification-by-lift-depth.md) differs from the published report on U={11,12,14,18}. Those are precisely the odd widths. In that word each of the four width residues shifts by 2 mod 4, and all half-height residues mod 4 are unchanged. There are two distinct geometric scales:
 
 * **Without any area congruence**, the sharp maximum error for this exact competing word is 11,264 in full area, or 5,632 in normalized area. The layouts obtained by moving vertical cut 12,663 by ±2 both realize it.
-* **With each normalized area required to match mod 1024**, any positive integer realization of the competing word has normalized maximum error at least **965,632** (over 21.75 percent of A). At the last surviving lift, mod 8192, rounding strengthens this to **966,656**. This is a lower bound, not an attaining realization. It concerns the *same-parity* competitor rather than the other placement treated in the [earlier mod-1024 energy bound](https://github.com/eliottcassidy2000/math/blob/08fd24e51e7592f08ed319e350e69823c01bca8a/research/fermat-mondrian-24-mod1024-rival-positive-area-energy-gap.md).
+* **With each normalized area required to match mod 1024**, any positive integer realization of the competing word has normalized maximum error at least **1,026,048** (over 23.1 percent of A), using the exact integer certificate below. A separate square-root proof gives 965,632 directly and applies without enumerating the local integer sets. This is a lower bound, not an attaining realization. It concerns the *same-parity* competitor rather than the other placement treated in the [earlier mod-1024 energy bound](https://github.com/eliottcassidy2000/math/blob/08fd24e51e7592f08ed319e350e69823c01bca8a/research/fermat-mondrian-24-mod1024-rival-positive-area-energy-gap.md).
 
 ## The small exact threshold
 
@@ -78,4 +78,39 @@ for(let t=0;t<16;t++){
  }
  if(!lt(M,add(L,div(sq(T),R))))throw Error("energy survives");
 }
+```
+
+
+## Integer improvement at mod 1024: 1,026,048
+
+The concurrent [separable integer certificate at mod 8192](https://github.com/eliottcassidy2000/math/blob/83a6b9d3c6ca73dc4ddbe545f61ca92df4ed1e9a/research/mondrian-24-last-mod4-rival-area-defect-separable-dual.md) gives the stronger bound 1,032,192 at that precision. Its method works even at the lower precision if the price is retuned. Write (w,h) for a published tile and (x,y) for its candidate, with heights normalized. At **mod 1024**, use the integer price
+
+    500 xh + 507 yw − 507 xy.
+
+The required total is 24·500A by the three conserved crossed-area totals, and the sum of independent tile minima under error cap 1,025,024 exceeds that by exactly **423,232**. Rounding to the next multiple of 1024 gives **1,026,048** (over 23.1% of A). At fixed y the feasible x form one arithmetic progression intersected with an interval: the period is 1024/gcd(y,1024) and is at least 4 whenever gcd(y,1024) divides A. The price is affine on that progression, so only its correct endpoint is needed. This is an uncalibrated upper relaxation of the local feasibility sets, not a construction attaining the resulting lower bound.
+
+```js
+const W=[768,1280,14080,1408,12672,1584,11088,1848,7700,1540,5775,1925,4200,1575,1920,6720,1680,3465,2688,1792,2240,5040,5376,8960];
+const H=[5775,3465,315,3150,350,2800,400,2400,576,2880,768,2304,1056,2816,2310,660,2640,1280,1650,2475,1980,880,825,495];
+const A=4435200n,E=1025024n,U=new Set([11,12,14,18]);
+const ceil=(a,b)=>a>=0n?(a+b-1n)/b:a/b;
+const floor=(a,b)=>a>=0n?a/b:(a-b+1n)/b;
+function inv(a,m){let v=1n;for(let q=2n;q<=m;q*=2n)if(a*v%q!==1n)v+=q/2n;return v;}
+let total=0n;
+for(let i=0;i<24;i++){
+ const w=BigInt(W[i]),h=BigInt(H[i]),mark=(w+(U.has(i+1)?2n:0n))%4n;
+ if(w*h!==A)throw Error("fixture");
+ let best=null;
+ for(let y=h%4n||4n;y<=6600n;y+=4n){
+  const g=y&-y;if(A%g)continue;
+  const p=1024n/g,k=(A/g*inv(y/g,p))%p;if(k%4n!==mark)continue;
+  const lo=ceil(A-E,y),hi=floor(A+E,y),limit=hi<16128n?hi:16128n;
+  const x0=k+p*ceil(lo-k,p),x1=k+p*floor(limit-k,p);if(x0>x1)continue;
+  const slope=500n*h-507n*y,x=slope<0n?x1:x0,d=slope*x+507n*y*w;
+  if(best===null||d<best)best=d;
+ }
+ if(best===null)throw Error("local piece impossible");
+ total+=best;
+}
+if(total-24n*500n*A!==423232n||E+1024n!==1026048n)throw Error("dual price");
 ```
