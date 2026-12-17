@@ -2,7 +2,7 @@
 
 Extend the [step-five chord classification and length-20 audit](collatz-depth64-earliest-chord-five-all-classes-square-rival-exclusion.md), retaining the full benchmark, not just phases new against the root bank. All contracting fresh incoming words through length 24 fail the same prime-square tests with the same chord root q (odd and ±18 mod 113). The exact last five contracting-tape counts, for lengths 20 through 24, are 16,664; 21,700; 82,160; 110,056; 390,656. The 390,656 length-24 instances are all excluded.
 
-The equal-slope case remains length 5 with four odd steps, and the original unfavorable offset check still applies. The expanding-slope bound in the earlier note increases to 32·3^24 = 9,037,745,495,392, still below the least depth-64 representative 27,584,393,904,123. In fact the weaker upper bound 10^13 is sufficient here. Thus no expanding word has to be added at this horizon. This is an exclusion at the marked fifth landing only.
+The equal-slope case remains length 5 with four odd steps, and the original unfavorable offset check still applies. The expanding-slope bound in the earlier note increases to 32·3^24 = 9,037,745,167,392, still below the least depth-64 representative 27,584,393,904,123. In fact the weaker upper bound 10^13 is sufficient here. Thus no expanding word has to be added at this horizon. This is an exclusion at the marked fifth landing only.
 
 The replay caches only a local square image, indexed by p and the reduced coefficient A. It must not cache the verdict when B or C changes. Reducing the coefficients before multiplying the square residues keeps the JavaScript computations exact. At 113, enumerate *all* square classes from roots lifting ±18, not only their least representatives.
 
