@@ -77,3 +77,50 @@ for(const [i,[k,a,b]] of exceptions.entries()){
  if(i<3&&(af21(a,y)===af21(b,y)||y%21!==[4,16,12][i]))throw Error('exception ray');
 }
 ```
+
+### Exact number of minimum-patch rules at 105
+
+There are **2^83** such rules up to flipping the bit. This counts all functions, not just rules with a sparse formula. Form the vertex set with 105 residue addresses and a separate address for the actual value 16. Add an edge between an anchor and every residue class attainable by one of its pumpable ambiguous mates. The affine fold at large x identifies templates whose two twelve-letter prefixes have different first depths, and therefore keep opposite depths for any admissible final letter: if one prefix is still live it cannot fail earlier when the final letter is added. The local tests for the free x and any common final letter are independent across primes; choose both by CRT and take a sufficiently large lift. Hence each such edge really forces a color difference. Add the three literal finite edges and the exception edge between actual 16 and its own residue, which is forced by pumping.
+
+There are **84 components**: 80 isolates and four of sizes 4, 4, 7, 11. The graph is bipartite. To verify sufficiency of *every* component flip, run a second scan through the 36 templates. Each potential ambiguity even in the relaxed 3/5/7 residue test falls across opposite sides of a single connected component. Thus there is no untested linkage between components or required finite check at large heights. Each component orientation is independent; quotienting global complementation gives 2^83. All these tails have least period 105, since a smaller period would realize one exception sooner.
+
+```js
+// Append after the preceding replay; P and allows21 are already defined.
+function limiting21(ids,V,x){
+ let w=ids.map(i=>i===x?[1,0]:[0,V[i]]),t=0;
+ while(w.length&&!w[0][0]&&w[0][1]===1){
+   t++;w=w.slice(1).map(([a,b],j)=>{const c=a-w[j][0],d=b-w[j][1];return (c||d)<0?[-c,-d]:[c,d];});
+ }
+ return t;
+}
+const tag21=x=>x===16?105:x%105,G21=Array.from({length:106},()=>new Set);
+function edge21(i,j){G21[i].add(j);G21[j].add(i);}
+for(const [a,b,V] of keep.values()){
+ const A=a[8],B=b[8],k=V[A]==null?A:V[B]==null?B:-1;
+ if(k<0)continue;
+ if(V.some((v,i)=>v==null&&i!==k&&!(a[12]===i&&b[12]===i)))throw Error("unbound interior");
+ if(limiting21(a.slice(0,12),V,k)===limiting21(b.slice(0,12),V,k))continue;
+ if(!P.every(p=>Array.from({length:p},(_,r)=>r).some(r=>allows21(a,b,V,p,k,r))))continue;
+ for(let r=0;r<105;r++)if([3,5,7].every(p=>allows21(a,b,V,p,k,r)))edge21(tag21(V[A]??V[B]),r);
+}
+for(const [i,j] of [[6,8],[6,12],[4,10],[16,105]])edge21(i,j);
+const col21=Array(106).fill(-1),cmp21=col21.slice(),sz21=[];
+for(let i=0;i<106;i++)if(col21[i]<0){
+ const Q=[i],k=sz21.length;col21[i]=0;cmp21[i]=k;
+ for(const j of Q)for(const h of G21[j]){
+  if(col21[h]<0){col21[h]=1-col21[j];cmp21[h]=k;Q.push(h);}
+  else if(col21[h]===col21[j])throw Error("odd cycle");
+ }sz21.push(Q.length);
+}
+if(sz21.length!==84||sz21.filter(s=>s>1).sort((a,b)=>a-b).join()!=="4,4,7,11")throw Error("component count");
+for(const [a,b,V] of keep.values()){
+ const A=a[8],B=b[8],k=V[A]==null?A:V[B]==null?B:-1;
+ for(const x of k<0?[0]:Array.from({length:121},(_,i)=>i+1)){
+  if(k>=0&&V.includes(x))continue;
+  const W=V.slice();if(k>=0)W[k]=x;
+  if(![3,5,7].every(p=>allows21(a,b,V,p,k,x)))continue;
+  const u=tag21(W[A]),v=tag21(W[B]);
+  if(cmp21[u]!==cmp21[v]||col21[u]===col21[v])throw Error("unforced edge");
+ }
+}
+```
