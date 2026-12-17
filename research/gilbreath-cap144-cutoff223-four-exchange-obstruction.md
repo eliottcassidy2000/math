@@ -1,6 +1,6 @@
-# Lowering the pinned cap-144 cutoff below 223 needs at least five replacements
+# Lowering the pinned cap-144 cutoff below 223 needs at least six replacements
 
-The [223-cutoff optimal 40-guard bank](https://github.com/eliottcassidy2000/math/blob/2a70d67f99ad04f77cd3d9b64c03e3ef95a3c444/research/gilbreath-cap144-optimal-40-guard-cutoff-223-and-rigidity.md) already excludes all repairs removing the 223 guard together with at most two others. The next size is also impossible: all **9,139** choices of 223 together with three other removals fail with replacement primes at most 211. The exact search has **48,507** residual nodes. Thus any smaller-cutoff optimum differs from this pinned bank in at least five guard choices. This does not settle the unrestricted cutoff.
+The [223-cutoff optimal 40-guard bank](https://github.com/eliottcassidy2000/math/blob/2a70d67f99ad04f77cd3d9b64c03e3ef95a3c444/research/gilbreath-cap144-optimal-40-guard-cutoff-223-and-rigidity.md) already excludes all repairs removing the 223 guard together with at most two others. The next size is also impossible: all **9,139** choices of 223 together with three other removals fail with replacement primes at most 211. The exact search has **48,507** residual nodes. The five-removal shell also fails: all **82,251** choices of 223 plus four others were exhausted, in **909,414** residual nodes. Thus any smaller-cutoff optimum differs from this pinned bank in at least six guard choices. This does not settle the unrestricted cutoff.
 
 The pruning adds the top k individual marginal gains of still legal replacement actions. It deliberately allows the same prime to contribute twice to that upper bound and gives full credit to overlaps. This can only overestimate capacity, so it is safe. The exact residual recursion restores both constraints: choose a least-supported actual site and test its unique possible residue at each available prime; once selected, reserve that prime and remove precisely its covered sites. At the last guard, reject every residue that does not cover the entire remainder. Singletons are allowed under the stated cutoff.
 
@@ -27,9 +27,12 @@ const must=bank.findIndex(([p])=>p===223);
 const as=bank.map(([p,h])=>X.reduce((m,x,i)=>x%p===h?m|(1n<<BigInt(i)):m,0n)),full=(1n<<BigInt(X.length))-1n;
 const opts=P.flatMap(p=>Array.from({length:p},(_,r)=>r).filter(r=>legal(p,r)).map(r=>({p,r,m:X.reduce((m,x,i)=>x%p===r?m|(1n<<BigInt(i)):m,0n)})).filter(a=>a.m));
 const bits=X.map((_,i)=>1n<<BigInt(i)),I=bits.map(b=>opts.filter(a=>a.m&b));const pop=x=>{let n=0;for(;x;x&=x-1n)n++;return n;};
+for(const K of [4,5]){
 let total=0,nodes=0,hist={},solution=null;
-for(let i=0;i<40&&!solution;i++)if(i!==must)for(let j=i+1;j<40&&!solution;j++)if(j!==must)for(let k=j+1;k<40&&!solution;k++)if(k!==must){
- const drop=new Set([i,j,k,must]),used=new Set();let u=0n;
+const D=[must];
+function scan(start){
+ if(D.length<K){for(let j=start;j<40&&!solution;j++)if(j!==must){D.push(j);scan(j+1);D.pop();}return;}
+ const drop=new Set(D),used=new Set();let u=0n;
  for(let b=0;b<40;b++)if(!drop.has(b)){used.add(bank[b][0]);u|=as[b];}
  u=full^u;const cand=opts.filter(a=>!used.has(a.p)&&a.m&u).map(a=>({...a,m:a.m&u}));const rows=bits.map(b=>cand.filter(a=>a.m&b));const stack=[];total++;hist[pop(u)]=(hist[pop(u)]??0)+1;
  function go(v,n){nodes++;if(!v)return true;if(!n)return false;
@@ -37,8 +40,11 @@ for(let i=0;i<40&&!solution;i++)if(i!==must)for(let j=i+1;j<40&&!solution;j++)if
   let r=null;for(let q=0;q<bits.length;q++)if(bits[q]&v){const c=rows[q].filter(a=>!used.has(a.p)&&(n>1||!(v&~a.m)));if(r===null||c.length<r.length)r=c;if(!c.length)break;}
   for(const a of r){used.add(a.p);stack.push(a);if(go(v&~a.m,n-1))return true;stack.pop();used.delete(a.p);}return false;
  }
- if(go(u,4))solution={drop:[...drop].map(i=>bank[i]),add:stack.map(a=>[a.p,a.r])};
+ if(go(u,K))solution={drop:[...drop].map(i=>bank[i]),add:stack.map(a=>[a.p,a.r])};
 }
-if(total!==9139||nodes!==48507||solution)throw Error(JSON.stringify({total,nodes,hist,solution}));
+scan(0);
+const want=K===4?[9139,48507]:[82251,909414];
+if(total!==want[0]||nodes!==want[1]||solution)throw Error(JSON.stringify({total,nodes,hist,solution}));
+}
 
 ```
