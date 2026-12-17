@@ -1,0 +1,15 @@
+# Every largest mixed carousel parity bank has a single exceptional label
+
+The [mixed-parity ceiling](https://github.com/eliottcassidy2000/math/commit/f2ef5997bb33fd81365d10e375e045bc7c1d8634) says that a distance-two label code in the r-cube that meets both parity classes has size at most 2^(r−1)−r+1. For **r≥4**, every maximizer is obtained by taking one exceptional label x and all labels of opposite parity not adjacent to x. Thus there are exactly 2^r extremal label sets. In the bypassed-carousel model, with n=2^(r−1)−r+1 named vertices, these give exactly **n!/r!** parity banks modulo reordering and complementing the read supports (among the mixed banks).
+
+## The separator has an exact equality case
+
+For d≥3, deleting exactly d vertices of Q_d can disconnect it only by isolating one vertex. Split into the two copies of Q_(d−1) across one coordinate. If both sides lose at most d−2 vertices, each is connected by (d−1)-vertex-connectivity, and a cross matching edge survives because 2^(d−1)>d. If all deletions are in one side, every survivor there has a mate in the intact side. In the remaining case one side loses d−1 and the other loses one. The latter is connected, and every survivor in the former except possibly the mate of that one deleted vertex connects directly to it. Thus the only separate component is a singleton. The separated vertex has all d neighbors deleted. This argument also proves Q_d minus that neighbor set has exactly two components in the disconnecting case, one of them the singleton.
+
+Now delete one coordinate to identify each side of the r-cube with Q_(r−1). Let B be the selected labels from one parity, and C from the other in this projection. The unselected separator is the external boundary of B. At equality it has size r−1, and C consists of all vertices not in B or its boundary. Thus B and C are exactly the two components after deleting this minimum separator, one a singleton. In the full cube this gives the claimed extremizers. The distance-two property follows directly from omitting every neighbor of the singleton. At r=3 the maximum mixed set is an opposite-parity antipodal pair, so the singleton designation is not unique.
+
+## Named banks
+
+Translate the unique exceptional label to zero by complementing the corresponding coordinates. The majority set is now all odd labels of weight at least three. Coordinate permutations preserve this normalized set and act freely on its named labelings: any permutation fixing all weight-three subsets individually fixes each coordinate (for r≥4, each coordinate is the intersection of two or more such subsets containing it). The translated exceptional label remains the unique singleton, so no further common translations preserve the normalized set. This leaves n!/r! labeled designs, without permuting the named vertices.
+
+The count concerns label sets meeting both parities and attaining the mixed ceiling, not all maximal independent sets of the cube or all optimal banks at the 42-vertex size.
