@@ -3,9 +3,9 @@
 The [explicit depth-2/4 family](https://github.com/eliottcassidy2000/math/blob/2807fafc7dbce456516beadee54b64d67567c14f/research/gilbreath-admissible-depth-two-four-exact-transfer-family.md) can be optimized exactly within its marked type. Retain the five-gap controls, require exact transfer q=2^s, and require the middle entry in the second difference row to be zero on both sides. Allow any physical separation. For s>=14, the optimum **jointly admissible half-span** is
 
     9q/2 + C[s mod 12],
-    C = (18,36,42,54,18,36,42,30,18,36,30,30).
+    C = (18,33,30,39,18,33,36,30,18,35,30,30).
 
-Thus the 9/2 slope is forced by this zero flag, and the original +18 is optimal wherever it is admissible. Different endpoint marks extend the construction to *all* phases. No optimum has a bridge or a shared gap. No assertion is made about pairs without the common zero, or actual consecutive prime occurrence.
+Thus the 9/2 slope is forced by this zero flag, and the original +18 is optimal wherever it is admissible. Different endpoint marks extend the construction to *all* phases. No optimum shares a gap. A bridge strictly improves the common-site optimum in phases 1, 2, 3, 5, 6 and 9; phase 10 admits both kinds at the same cost. No assertion is made about pairs without the common zero, or actual consecutive prime occurrence.
 
 ### Two algebraic branches
 
@@ -21,7 +21,7 @@ Exactly two branches remain:
 
 In branch 2 each row sum is S=a+3b-3r+e. With no shared gap the span exceeds 6q; sharing one gap requires e=a and still exceeds 6q. Sharing two gaps requires e=b and the fourth gap of the first row to be a; B cannot be first since its fourth gap is b>a, while if A is first the span is 2S-a-b=a+7b-6r>6q. Starts at distances 1 or 2 are excluded by the [positive-drop overlap ceiling cited here](https://github.com/eliottcassidy2000/math/blob/3fc78eade57431864e843be125b9abfdfbd02fcd/research/gilbreath-first-drop-minimum-span-over-all-physical-shifts.md). So branch 2 cannot compete with any value in the table.
 
-In branch 1, f=b-a is the first left difference in both rows. The next is |3r-f| versus |r-f|. A strictly dropping at depth 2 would force B to drop there too; the valid ordering therefore requires B at depth 2, and f>r/2. Write f=r/2+k, k>=1. A cannot share two gaps with B in either chronological order, since their fourth gaps are >=b>a. Sharing one gap requires e=a; then A has equal depth-three entries and a zero apex, contrary to the positive depth-four drop. A positive bridge cannot shorten a feasible pair: collapsing to a shared endpoint removes sites in the old bridge but slides the entire second window, so this needs an explicit admissibility check, given below.
+In branch 1, f=b-a is the first left difference in both rows. The next is |3r-f| versus |r-f|. A strictly dropping at depth 2 would force B to drop there too; the valid ordering therefore requires B at depth 2, and f>r/2. Write f=r/2+k, k>=1. A cannot share two gaps with B in either chronological order, since their fourth gaps are >=b>a. Sharing one gap requires e=a; then A has equal depth-three entries and a zero apex, contrary to the positive depth-four drop. A positive bridge may improve the cost of the *best admissible* pair by changing the sieve residues relative to a common-site join. It is therefore essential to include both forms.
 
 ### Finite optimization, including bridges
 
@@ -41,6 +41,7 @@ if(score+g<best){best=score+g;out=[];}out.push([a,k,e,order,g]);}}
 return [best,out];}
 for(let s=14;s<74;s++){
  const [m,W]=test(s,54);
+ if(m!==[18,33,30,39,18,33,36,30,18,35,30,30][s%12]) throw Error(s);
  console.log(s%60,m,W);
 }
 ```
