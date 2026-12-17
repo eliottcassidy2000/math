@@ -1,0 +1,19 @@
+# A primorial cap on physical interval-bank oversampling
+
+The [68 by 53 physical example](https://github.com/eliottcassidy2000/math/blob/e518e2d3695a0e7a28d5a9e6c66d6a6e14f8a660/research/lonely-runner-fixed-sixteenth-physical-primitive-bank-no-unit-minor.md) needs one more physical row than its dimension. The [one-common-row abstract example](https://github.com/eliottcassidy2000/math/blob/489eeef25aa702b42b1b53fb07feeb4e343ad2c9/research/lonely-runner-primitive-bank-linear-oversampling.md) can need a linear number. A single-runner cyclic-interval bank cannot have that behavior: its excess is at most logarithmic divided by log-log, even for arbitrary named row restrictions.
+
+## The certificate
+
+Take any bank of proper cyclic intervals on L columns that spans Z^L and whose longest interval has length H. Empty rows can be dropped. Choose **any** spanning tree of its endpoint graph, which is connected because the row lattice is full. For each nontree row record its signed fundamental winding w. The absolute value of w is at most H, since its fundamental circuit has at most L edges, every edge length has magnitude at most H, and winding divides their signed sum by L. As in the physical example, tree rows plus some nontree rows span integrally if and only if the gcd of the selected fundamental windings is one. This follows from the circular-difference map: the tree already generates the zero-sum boundary lattice, and each nontree row contributes one multiple of the constant vector after its boundary is canceled by tree rows.
+
+Keep an inclusion-minimal subcollection of nontree rows with gcd one. If it has size r≥2, each selected winding w_i has a witness prime p_i dividing every w_j with j≠i but not w_i. Indeed deletion leaves gcd greater than one; none of the minimal selected windings is zero. These primes are distinct, and the full product of all but p_i divides |w_i|. Order the witness primes increasingly. The winding whose witness is smallest must have magnitude at least q_2 q_3 … q_r, where q_i is the i-th prime. Therefore
+
+    q_2 q_3 … q_r ≤ H.
+
+For r=1 use the empty product 1. This proves a physical bank of size L−1+r suffices, and the same bound holds for every inclusion-minimal primitive bank: pick a spanning tree inside it and minimality forces every nontree row retained. In particular H<3 implies a unit square subbank; an excess ≥2 requires H≥15; excess ≥3 requires H≥105; excess ≥4 requires H≥1155. Since q_i≥i+1, the asymptotic excess is O(log H/log log H).
+
+For a single speed coprime to its CRT clock PL at radius 1/16, multiplying the row and column labels by the speed reduces to the speed-one mask. Consecutive signed bad times comprise 2 floor((PL−1)/16)+1 integers. Thus H≤ceil((2 floor((PL−1)/16)+1)/P), and all proper interval subbanks of such a clock obey the same cap. This is a restriction on literal row choices, not on arbitrary linear combinations or multi-speed unions. It does not assert that the physical cap is attained.
+
+## Recursion and transfer
+
+Each retained fundamental circuit has a prime that witnesses only its necessity. This is stronger than merely keeping the gcd: the witnesses force a product budget on the length of an actual circuit. One can construct the bank by deleting redundant chords while leaving the tree fixed, with the number of retained chords as a decreasing counter. This reuses the distinction between a recursive selector and its termination proof from the [Kleene endpoint compiler](https://github.com/eliottcassidy2000/math/blob/301618c97622f205216bee5b29c68e175eff3b4d/research/lonely-runner-p31-kleene-arithmetic-endpoint-tensor.md), and the [one-height atlas card](https://github.com/eliottcassidy2000/abstract-structures/blob/main/cards/kaczynski-observation-gluing-atlas.md): the local witnesses must all fit into the same integer winding bound.
