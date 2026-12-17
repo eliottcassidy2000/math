@@ -1,11 +1,12 @@
-# The cap-108 near-cover is four-swap rigid
+# The cap-108 near-cover is five-swap rigid
 
-The [35-guard near-cover](https://github.com/eliottcassidy2000/math/blob/1bb10f5e15e48f7fd54478f8f92a14b8c847ea81/research/gilbreath-cap108-35-guard-neighborhood-is-exactly-two-swap-rigid.md) misses slot 181 and previously resisted one or two replacements. It also resists **every three- or four-guard replacement**, even allowing arbitrary unused-prime singleton guards. Thus a complete 35-guard cover would have to discard at least five of the original guards, counting a change of hole at the same prime as a replacement. This is local rigidity; the global **32–36** bracket is unchanged.
+The [35-guard near-cover](https://github.com/eliottcassidy2000/math/blob/1bb10f5e15e48f7fd54478f8f92a14b8c847ea81/research/gilbreath-cap108-35-guard-neighborhood-is-exactly-two-swap-rigid.md) misses slot 181 and previously resisted one or two replacements. It also resists **every three-, four-, or five-guard replacement**, even allowing arbitrary unused-prime singleton guards. Thus a complete 35-guard cover would have to discard at least six of the original guards, counting a change of hole at the same prime as a replacement. This is local rigidity; the global **32–36** bracket is unchanged.
 
 | Original guards discarded | Subsets tested | Residual decision nodes | Complete repairs |
 |---:|---:|---:|---:|
 | 3 | 6,545 | 29,615 | 0 |
 | 4 | 52,360 | 489,900 | 0 |
+| 5 | 324,632 | 6,204,773 | 0 |
 
 ## Why the residual recursion is exact
 
@@ -51,6 +52,6 @@ function solve(k){let cases=0,ans=null,c0=nodes;
  return false;}
  go(0,[],0n,0n);return {k,cases,nodes:nodes-c0,ans};
 }
-console.log(solve(3),solve(4));
+console.log(solve(3),solve(4),solve(5));
 ```
 The example reuses the [shared-incidence atlas](https://github.com/eliottcassidy2000/abstract-structures/blob/main/cards/kaczynski-observation-gluing-atlas.md) principle: a local move has to carry the actual leftover sites and the unused prime coordinates together. None of these guard counts establishes a consecutive-prime occurrence.
