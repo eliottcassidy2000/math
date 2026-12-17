@@ -1,6 +1,6 @@
 # The fifteen narcissistic counts: digit strata, Gaussian fibers, and the twin-count analogy
 
-The sequence supplied by Eliott is the number of **positive** Armstrong/narcissistic numbers by base, starting at base 2. These are base-wise counts, not an ordered list of base-ten fixed points. A number with d digits is fixed when it equals the sum of its digits to the d-th power. The supplied counts agree with the published base table in [Pickover’s Keys to Infinity](https://www.scribd.com/document/106712898/Keys-to-Infinity-Clifford-a-Pickover) and the [Winter/Myers OEIS lists](https://oeis.org/A161949), including [201 in base 13](https://oeis.org/A161950) and [293 in base 16](https://oeis.org/A161953). We use those published full censuses as inputs, not a fresh exhaustive search of long digits.
+The sequence supplied by Eliott is the number of **positive** Armstrong/narcissistic numbers by base, starting at base 2. These are base-wise counts, not an ordered list of base-ten fixed points. A number with d digits is fixed when it equals the sum of its digits to the d-th power. The supplied counts agree with the [Winter/Myers lists](https://www.deimel.org/rec_math/dik2.htm) except at base 15: [OEIS A161952](https://oeis.org/A161952) has 202 positive entries, or 203 if zero is included. The other bases in this table exclude zero. The published lists include [201 in base 13](https://oeis.org/A161950) and [293 in base 16](https://oeis.org/A161953). We use those published full censuses as inputs, not a fresh exhaustive search of long digits.
 
 ## All terms, with the digit-length layers separated
 
@@ -21,8 +21,8 @@ The sequence supplied by Eliott is the number of **positive** Armstrong/narcissi
 | 12 | 87 | 3·29 | -47 | 2 | 74 | none |
 | 13 | 201 | 3·67 | +114 | 6 | 183 | none |
 | 14 | 103 | 103 | -98 | 0 | 90 | none |
-| 15 | 203 | 7·29 | +100 | 2 | 187 | none |
-| 16 | 293 | 293 | +90 | 0 | 278 | 138 |
+| 15 | 202 | 2·101 | +99 | 2 | 186 | none |
+| 16 | 293 | 293 | +91 | 0 | 278 | 138 |
 
 The declines 62→58, 134→87, and 201→103 come predominantly from the higher-digit layer, which changes by −5, −48 and −93 respectively. The two-digit layer stays at 2 in each of the first two drops, and falls from 6 to 0 in the third; the one-digit layer always gains one. The largest gain in this prefix, 87→201, includes a gain of 109 in the longer layer. Among the count values, only 5,17,62,58,134,293 are themselves nontrivial Armstrong numbers: examples are 17=122 in base 3 and 14 in base 13, 62=332 in base 4, 58=37 in base 17, 134=251 in base 7, and 293 has digits (2,17) in base 138. These are equalities in the indicated digit systems, not equalities of census mechanisms across bases.
 
