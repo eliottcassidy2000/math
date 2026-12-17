@@ -26,3 +26,13 @@ for(let j=0;j<2;j++){const N=11+j;let a=Infinity,b=Infinity;
 ```
 
 These are certification costs for a normalized periodic calibration, not tests for primality or for Gilbreath's first fold.
+
+## Every mixture of wrong and erased pair reports
+
+For \(t\) wrong reports and \(s\) flagged erasures, the required distance is \(d=2t+s+1\). With only singles and distinct pair XORs on \(N=12\) or \(13\) vertices including the reference, the exact cost is \(\lceil Nd/2\rceil\) for \(2\le d<N\), and impossible from \(d=N\) onward. At \(d=1\) it is \(N-1\), because the graph must be connected. The lower bound for \(d\ge2\) counts degrees. For the upper bound arrange the vertices cyclically, join each to its first \(\lfloor d/2\rfloor\) neighbors on each side, and at odd \(d\) add the indicated farthest chords. The finite cut replay verifies all 23 cases (one representative of each complementary cut). This does not allow two physical reports on the same edge.
+
+```js
+function edges(n,d){if(d===1)return Array.from({length:n-1},(_,i)=>[i,n-1]);const r=[],f=Math.floor(d/2);for(let i=0;i<n;i++)for(let k=1;k<=f;k++)r.push([i,(i+k)%n]);if(d%2)for(let i=0;i<Math.ceil(n/2);i++)r.push([i,i+Math.floor(n/2)]);return r;}
+function verify(n,d){const r=edges(n,d);if(r.length!==(d===1?n-1:Math.ceil(n*d/2))||new Set(r.map(([x,y])=>x<y?`${x}:${y}`:`${y}:${x}`)).size!==r.length)throw Error("count");let found=n;for(let x=1;x<1<<(n-1);x++){let actual=0;for(const [i,j] of r)actual+=((x>>i)^(x>>j))&1;found=Math.min(found,actual);}if(found!==d)throw Error(`cut:${n},${d},${found}`);}
+for(const n of [12,13])for(let d=1;d<n;d++)verify(n,d);
+```
