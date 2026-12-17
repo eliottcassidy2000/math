@@ -48,3 +48,19 @@ if(n!==270680||same!==165577||JSON.stringify(count)!=='{"1":2247,"3":104,"9":34,
    JSON.stringify(best)!=='{"1":5,"3":5,"9":29,"11":69}'||
    maxRect!==71||rect.length!==2||forever.length!==9||maxFail!==119||late!==22)throw Error("census");
 ```
+
+
+## Actual-prime exclusion through 10^17
+
+None of either independent-optimum word's two orientations can occur starting at an actual prime up to 10^17. Thus actual 34-gap blocks under these apex-six hypotheses cannot guarantee independent two-ended cancellation through odd height 69 there; the upper bound in this range is **67**. This does not assert sharpness at 67.
+
+Use the [one-ended champion sieve](https://github.com/eliottcassidy2000/math/blob/0aa1a8129b649cfb4f456f956bf2c91ff44bef2b/research/gilbreath-apex-six-cooling-127-actual-start-sieve.md) independently on all four oriented words. Each span is 330. Trial-divide all required sites for each prime start at most 997; none passes. For larger starts retain classes in the 41# wheel, then keep starts through 10^17 that also pass 43. The table gives their count and the largest least divisor needed in the remaining sieve.
+
+| Half-gap word | 41# classes | Starts through 43 | Largest least divisor |
+| --- | ---: | ---: | ---: |
+| `1891234323456787876636563616545672` | 15708 | 2041272 | 313 |
+| `2765456163656366787876543234321981` | 15708 | 2041031 | 463 |
+| `1891234323456787876654563618345672` | 22176 | 3220716 | 283 |
+| `2765438163654566787876543234321981` | 22176 | 3220616 | 269 |
+
+Replay by substituting each row's half-gap word for `w` in the linked sieve, building the bank through 41 as there, and replacing the final assertions with the row's counts and largest divisor. For a common small-start cutoff one may extend the trial division to all prime starts at most 997 and the outer sieve to all primes at most 997; every 41# address in each run already exceeds 997. Take masks on all 35 offsets, not just the large gap, and use integer division to bound the number of periods before 10^17. Each test is a necessary-prime exclusion; no composite guards on the unlisted positions are required.
