@@ -42,3 +42,24 @@ Put F(b)=b²+1 and E=F(b+h)-F(b). Then
 So a prime occurring in both marked polynomials must divide h or h²+4. At h=2 the gcd is exactly 1 for even b and exactly 2 for odd b: an odd common divisor would divide 4(b+1) and then divide 2. For h=4 the odd overlap can only be 5 (once in the gcd); for h=8 it can only be 17. Thus prime ownership is a concrete local rule tied to the *named shift*, not the total number of digits or representations.
 
 This is the honest connection to the [twin marked-root/quotient-energy reduction](https://github.com/eliottcassidy2000/math/blob/7d99825ad774fed886b1a72c696158c46971b2a7/research/hardy-twin-chowla-fixed-cut-four-mobius-dispersion.md). On the digit side, once the CRT root packet is fixed, the payload is an unsigned divisor indicator; summing over a residue class has an O(1) endpoint error. On the twin side the payload after marking the roots still includes signed quotient terms, e.g. mu(n/u)mu((n+2)/v). CRT only addresses those terms; it does not cancel them. The transfer is a diagnostic: isolate the root ownership and test the signed payload separately. Finite digit histograms, even perfectly reconstructed, supply neither this cancellation nor the actual four-prime rectangle estimate.
+
+
+## A true shifted correlation in the unsigned comparison model
+
+Let T_Y(b)=sum_{q<=Y} 1_(q divides b²+1), the truncated Gaussian divisor register. The shared-root law above gives an unconditional counterpart of the parallel-twin shift calculation:
+```
+sum_{2<=b<=X} T_Y(b) T_Y(b+2)
+ = [5/(2*pi²) · product_{p ≡ 1 (mod 4)} (1-4/(p+1)²)] X(log Y)²
+   + O(X log(2Y)+Y²),     2<=Y<=X.
+```
+This is asymptotic, for example, when Y tends to infinity and Y<=sqrt(X). It is about truncated divisors, not about primality of the quadratic values.
+
+Proof: write the two divisors as 2^i d and 2^j e with d,e odd. Nonzero root packets require i,j in {0,1} and (d,e)=1. For each admissible pair CRT gives rho(d)rho(e) classes modulo 2^max(i,j)de; each class costs O(1) endpoint error. Summing errors costs O(Y²) by the bound for sum rho above. Summing the four powers of 2 gives the factor 1+1/2+1/2+1/2=5/2. The cutoffs Y/2 when a power of 2 is picked change the log-square term only by O(log(2Y)).
+
+For the odd parts, the independent one-variable harmonic residue is 1/pi. The coprimality correction to their two-variable Dirichlet series has a local factor at p=1 mod 4 equal to
+```
+1 - 4*p^(-s-t)/[(1+p^(-s))(1+p^(-t))],
+```
+because no term can use p in both divisors. At s=t=1 this gives 1-4/(p+1)². The correction has an absolutely convergent double coefficient series in a neighborhood of (1,1), including arbitrary fixed logarithmic moments of the coefficients there. Convolving it with the two odd root harmonic sums, each (1/pi) log Y+O(1), proves the log-square main term and its O(log(2Y)) error. In the even-b subfamily only i=j=0 survives, with half the odd-modulus classes; in the odd-b subfamily all four selections survive with half their odd-modulus classes. Thus their leading weights are 1/2 and 2 respectively, a fourfold split for the paired statistic.
+
+This controls a complete nontrivial two-mark correlation in the digit-side surrogate. Its transferable part is the local compatibility calculation and the two-variable coprimality factor. The first step that does not transfer is the O(1) per labeled class discrepancy for a *signed* quotient weight: that is exactly the arithmetic gain the twin bound still needs.
