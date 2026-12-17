@@ -11,7 +11,7 @@ Take even q≥10 and coprime r≥q+5, with speeds 1 and v≡−1 mod q, v≡1 mo
 | 2 | Z/(h−1) | Z/h |
 | 3 | 0 | 0 |
 
-In particular the 14×47 reflected chart first saturates at **50/658**, already before the complete two-length band; its rational rank is unchanged from 49/658. At q=4h≥12 the integral lattice gains order-(h−1) torsion at s=2 despite having none at s=1.
+In particular the 14×47 reflected chart first saturates after the aligned threshold 47/658 at **50/658**, already before the complete two-length band; its rational rank is unchanged from 49/658. At q=4h≥12 the integral lattice gains order-(h−1) torsion at s=2 despite having none at s=1.
 
 **Proof.** At s=0 all excluded 2-windows occur and physical column y=0 gives an extra 1-window at orbit zero. At s=1,2,3 the short 2-window slab covers every start since its physical width r−2s+1≥q. Longer 3-windows occur precisely at y=0 and ±j for 1≤j<s. In the row coordinate scaled by r⁻¹ their centers are r⁻¹y. The triple at 0 folds to an already available short path interval {0,1}. The ordinary 2-window quotient has one even generator E and one odd generator O by adjacent-window subtraction. Its relation is hE+(h−1)O if q=4h; hE+hO if q=4h+2. This is the [aligned path formula](https://github.com/eliottcassidy2000/math/blob/10d88cbf0016e20d4b1585ce1a75edb8c0bba589/research/lonely-runner-reflected-crt-all-aligned-thresholds.md) without its exceptional mark. At s=0 that 1-window kills O by comparison with {0,1}. For j=1,2 the center c=r⁻¹j is neither fold turn, since its gcd with q is 1 or 2. The 3-window folds to three distinct rows, and matching it to a short window kills the added endpoint orbit. Fold preserves parity, so the j=1 pair kills E and the j=2 pair kills O. This gives the table.
 
