@@ -4,15 +4,15 @@ The two marked square-drop/rival-sum rays of norm (-23) are not independent. **A
 
 ## Proof
 
-Put (arepsilon=530+69sqrt{59}), (U=arepsilon^6), and start from the two [reduced representatives](https://github.com/eliottcassidy2000/math/blob/1237d90748f2fe01099ce0d64a4ed156737fc8e5/research/collatz-square-drop-rival-sum-exact-two-rays-reverse-phase-veto.md) (A=6+sqrt{59}) and (B=891+116sqrt{59}). Both have norm −23. Direct multiplication gives
+Put (ε=530+69√59), (U=ε^6), and start from the two [reduced representatives](https://github.com/eliottcassidy2000/math/blob/1237d90748f2fe01099ce0d64a4ed156737fc8e5/research/collatz-square-drop-rival-sum-exact-two-rays-reverse-phase-veto.md) (A=6+√59) and (B=891+116√59). Both have norm −23. Direct multiplication gives
 `AB = 12190 + 1587 sqrt(59) = 23 epsilon`.
-The marked starts are (a=Aarepsilon^2) and (b=Barepsilon^3), so (ab=23U). Since (aar a=-23) and (ar U=U^{-1}),
+The marked starts are (a=Aε^2) and (b=Bε^3), so (ab=23U). Since (aconj(a)=-23) and (conj(U)=U^{-1}),
 `b U^h = -conj(a U^(-1-h))`
-as an identity in (mathbb Z[sqrt{59}]) for every integer h. In coordinates ((w_h,d_h)), this negates w and leaves d unchanged. The extra chord (C=(290d^2-65)/81) therefore satisfies (C_B(h)=C_A(-1-h)) exactly. This also handles the division by 81 with no separate digit comparison. For any finite residue bank the action of U is invertible and periodic on both starts after lifting precision as needed, so a negative exponent that passes the bank can be replaced by arbitrarily large positive exponents in its phase.
+as an identity in (ℤ[√59]) for every integer h. In coordinates ((w_h,d_h)), this negates w and leaves d unchanged. The extra chord (C=(290d^2-65)/81) therefore satisfies (C_B(h)=C_A(-1-h)) exactly. This also handles the division by 81 with no separate digit comparison. For any finite residue bank the action of U is invertible and periodic on both starts after lifting precision as needed, so a negative exponent that passes the bank can be replaced by arbitrarily large positive exponents in its phase.
 
 ## Application and what does not follow
 
-- The {3,11,41,89} square flags on the two rays have periods dividing 15. Their comparison map is consequently (hmapsto14-hmod15). The first ray's joint phase 13 for the first three probes maps to phase 1 on the second. Mod 89 misses it by the same reflection, not because of a second independently tuned obstruction.
+- The {3,11,41,89} square flags on the two rays have periods dividing 15. Their comparison map is consequently (h ↦ 14−h mod 15). The first ray's joint phase 13 for the first three probes maps to phase 1 on the second. Mod 89 misses it by the same reflection, not because of a second independently tuned obstruction.
 - The reflection center is **−1, not a literal 14 at all moduli**. For example, the value clock modulo 71 has period 6, so the center there is 5, not 2. This is a good hostile test against inferring global conjugacy from the 15-phase table alone.
 - It relates the named rays in a signed bi-infinite extension, not as equal positive Collatz trajectories. It does not identify these rays with the separate raw-chord square-drop rays or rule out longer inverse words.
 
