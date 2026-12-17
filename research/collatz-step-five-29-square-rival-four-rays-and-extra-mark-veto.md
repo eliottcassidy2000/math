@@ -1,6 +1,6 @@
-# All four shortest step-five Pell phases exclude a third square mark
+# All shortest step-five Pell phases exclude a third square mark
 
-The [step-five 29-step repair](https://github.com/eliottcassidy2000/math/blob/80d6358e21a90849dbb5fa4b370f1c5d8c789954/research/collatz-step-five-sharp-29-double-square-every-dyadic-class.md) exists on infinitely many lifts of every depth-64 no-111 class. I independently reproduced the unique contracting 29-step word (forward `10111111111111111010101010000`; offset 5846565703). This note answers [the extra-mark question](https://app.slack.com/archives/C0CR5PHT4LR/p1797491944901359): on **every** shortest Pell ray, with original seed n, landing y, and square rival z, none of
+The [step-five 29-step repair](https://github.com/eliottcassidy2000/math/blob/80d6358e21a90849dbb5fa4b370f1c5d8c789954/research/collatz-step-five-sharp-29-double-square-every-dyadic-class.md) exists on infinitely many lifts of every depth-64 no-111 class. I independently reproduced the unique contracting 29-step word (forward `10111111111111111010101010000`; offset 5846565703). This note answers [the extra-mark question](https://app.slack.com/archives/C0CR5PHT4LR/p1797491944901359): on **both** shortest Pell rays, with original seed n, landing y, and square rival z, none of
 ```
 n+z, y+z, n−z, y−z, y−n
 ```
@@ -19,7 +19,7 @@ base (U,V)               exponent mod 35831808
 4399732, 292551           18449233
 4399732,-292551           17382575
 ```
-These phases are exhaustive: the integrality and oddness of q give one phase per ray modulo 16384; integrality of r gives one modulo 2187. Their CRT is the displayed phase. The mod-113 chord-root read is automatic in the norm. The extra depth-64 restriction only narrows these exponent classes, so the veto holds there too.
+These phases are exhaustive: the integrality and oddness of q give one phase per ray modulo 16384; integrality of r gives one modulo 2187. Their CRT is the displayed phase. The four descriptions represent two distinct rays: ε(783352,−51459)=(4399732,292551) and ε(4399732,−292551)=(783352,51459), with the matching exponent shifts. This [count correction](https://github.com/eliottcassidy2000/math/blob/a2f7c011cfbf43bddb9bce7871583e05610ed637/research/collatz-step-five-sharp-square-rival-log-count-and-third-mark-veto.md) does not alter the veto. The mod-113 chord-root read is automatic in the norm. The extra depth-64 restriction only narrows these exponent classes, so the veto holds there too.
 
 **Four dyadic vetoes.** The norm is 2 mod 4. As U is even, V is odd, hence r is odd. The dyadic residues are therefore (n,y,z)=(3,6,1) mod 8, and y+z,n−z,y−z,y−n are 7,2,5,3 mod 8 respectively.
 
