@@ -49,3 +49,27 @@ for(const n of [4,5]){
     throw Error("facet census");
 }
 ~~~
+
+## Six vertices: five exact integral clocks, but not path totals
+
+Every six-vertex tournament contains a unimodular four-vertex face by the five-vertex argument. After splitting off that alternating integral block, one two-dimensional block remains. Since the full matrix is nonsingular, its ordinary Smith form is (1,1,1,1,d,d), with d the absolute six-vertex Pfaffian. The exact d-census over all 32,768 presentations is:
+
+| d | 1 | 3 | 5 | 7 | 9 |
+|---|---:|---:|---:|---:|---:|
+| labeled presentations | 15,360 | 7,680 | 4,608 | 3,840 | 1,280 |
+
+In particular a six-vertex frame supports a pair of order-seven Smith clocks. This **does not** produce seven Hamiltonian paths; the integral seam and the path total require different data. At d=9 the lift from mod 3 to mod 9 increases the kernel from 9 to 81; at d=3 it stays 9. The five-vertex face computation is what guarantees that these are two order-nine factors rather than a combination with more order-three factors.
+
+To replay the census with pf from above:
+~~~js
+const C={};
+for(let mask=0;mask<32768;mask++){
+ const A=Array.from({length:6},()=>Array(6).fill(0));let e=0;
+ for(let i=0;i<6;i++)for(let j=i+1;j<6;j++){
+  A[i][j]=(mask>>e++&1)?1:-1;A[j][i]=-A[i][j];
+ }
+ const d=Math.abs(pf(A,[0,1,2,3,4,5]));C[d]=(C[d]||0)+1;
+}
+if(JSON.stringify(C)!==JSON.stringify({1:15360,3:7680,5:4608,7:3840,9:1280}))
+ throw Error("six-clock census");
+~~~
