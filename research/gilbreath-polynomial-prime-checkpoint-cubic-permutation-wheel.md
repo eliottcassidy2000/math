@@ -22,6 +22,6 @@ Check p=2,3 by their finite tables. At any other prime dividing a, the reduced p
 
 - x³−x has no permutation prime: mod 2 and 3 it is zero as a function, and D=3 excludes other primes. Every finite increasing checkpoint list is admissible.
 - x³+x permutes mod 3 (it is 2x there), but not mod 2 or any other prime. An exact prime run past 3 has length at most two. The bound is achieved on the first two indices with beta=5: 5,7.
-- 4x³ has infinitely many permutation primes (all p>3 with p≡2 mod 3), so any fixed finite offset list has a uniform wheel cap. For a singleton the least obstruction is p=5. Compare 4x², which has no permutation prime. Thus the scope boundary is not between linear and nonlinear as such: the presence of suitable residue permutations is decisive.
+- 4x³ has infinitely many permutation primes (all p>3 with p≡2 mod 3), so any fixed finite offset list has a uniform wheel cap. For a singleton the least obstruction is p=3, since x³=x over F3. Compare 4x², which has no permutation prime. Thus the scope boundary is not between linear and nonlinear as such: the presence of suitable residue permutations is decisive.
 
 This is a local obstruction for marked prime checkpoints. It does not say the primes are consecutive or that Gilbreath hot runs follow a polynomial rail.
