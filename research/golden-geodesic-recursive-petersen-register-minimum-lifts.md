@@ -1,6 +1,6 @@
 # A recursive Petersen register preserves exact projected write weight
 
-Gurwell's [Golden Geodesic, §2–3](https://maithindustries.slack.com/files/U0CQYJ5AA2Z/F0CTSTTMV5J/golden_geodesic_spherical_computer_integrated.pdf) expands each Petersen vertex into a six-edge ring with three alternating bridge ports. This is its 75-edge coarse register, distinct from the fine projective quotient and the paper's coarse-to-fine write map. Here is a different infinite graph refinement that repeats the *coarse* register operation, with an exact compositional weight law.
+Gurwell's [Golden Geodesic, §2–3](https://zenodo.org/records/25079272) expands each Petersen vertex into a six-edge ring with three alternating bridge ports. This is its 75-edge coarse register, distinct from the fine projective quotient and the paper's coarse-to-fine write map. Here is a different infinite graph refinement that repeats the *coarse* register operation, with an exact compositional weight law.
 
 For any graph G of degree two or three, replace every vertex of degree d by a 2d-cycle whose d ports alternate with spacers. Reattach old edges at their named ports. Call the expanded graph R(G). A binary even-edge word on R(G) projects to the bridge word on G. Every projected word is even at each old vertex, and every even word lifts.
 
