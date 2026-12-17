@@ -8,7 +8,7 @@ Write K=672·275, X for the scale-product budget, and `Y(X)=√(KX)·(best aspec
 
 - Support [32, **6647.598150182435…**]. The exact upper endpoint is bᵢ on the arc beginning at the signed-gap +5773 seed (756916372,1183221871); it is **not** 5773. All 66 bᵢ are compared in Q(√K), not via a floating-point maximum. There are no support holes because h grows continuously between arrivals and the only jumps are downward; following the circle from a minimum to a supremum crosses every intermediate level.
 - Mean `Σ(bᵢ−aᵢ)/(2ℓ)` = **1081.4316478301…**.
-- Log-budget share where the best board is taller than wide: **56.7455397817…%**, the sum of arc lengths for dᵢ<0 divided by ℓ. Aspect ties or arrival boundaries are null for this share. The exact opposite-sign tie at one nonrecord stage does not need the orientation counted twice.
+- Log-budget share selecting the taller board when the smaller-budget optimizer breaks a tie: **56.7455397817…%**. One recurring positive-length arc admits optimal boards in both directions: the +672 tie stage (202119548401,315956001312) has the same aspect as the preceding −275 record. This equality is exact, since the two root ratios multiply to 275/672. The tie lasts until the next +397 record and occupies **1.8503763263…%** of log budget. Breaking ties toward the wider board instead gives taller share **54.8951634554…%**. The error law itself is unchanged.
 - Tail above scaled error 5000: **3.3424429192…%**, from `Σ[log(bᵢ/max(5000,aᵢ))]₊/(2ℓ)`. As a check the gap-32 arc share reproduces 19.71288634…%.
 
 ## A uniform integer budget has no single limit
@@ -73,6 +73,10 @@ for(let i=0;i<R.length;i++){
  above+=Math.max(0,Math.log(upper/Math.max(5000,d)));
 }
 if(R[top.i].d!=="5773"||R[top.i].n!==15||R[top.i].t!==13)throw Error("maximum");
-return {mean:sum/(2*ell),sup:num(top.num)/num(top.den),tall:tall/ell,above5000:above/(2*ell),minGapShare:small/ell};
+const ti=base.filter(x=>x.k===1&&x.tie);
+if(ti.length!==1||ti[0].d!=="672")throw Error("tie");
+const after=R.find(x=>x.n===21&&x.t===2), tie=Math.log(num(z(after))/num(z(ti[0])))/ell;
+return {mean:sum/(2*ell),sup:num(top.num)/num(top.den),earlierTieTall:tall/ell,
+        tie,towardWideTall:tall/ell-tie,above5000:above/(2*ell),minGapShare:small/ell};
 })());
 ```
