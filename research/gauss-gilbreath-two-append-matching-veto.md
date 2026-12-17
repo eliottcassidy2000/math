@@ -16,6 +16,8 @@ The final entry z_L is ≤1. This proves exactly the new dominance inequalities.
 
 **Stronger after a fixed anchor.** The parity-rank proof in the cited source uses only its finite raw-prefix bits. Therefore it also applies to every synthetic extension of that same prefix, at every later endpoint. In particular apply its tail count directly to the new z-edge at depth i+2, without the loss of two from choosing a matching. For old drivers satisfying i+a_i≤2047, the one-step excess z_i−sum_(j>i)z_j≤a_i−sum_(j≥i+2)z_j≤1 follows for **every** proposed append. This still requires z_L≤1 for the terminal driver and says nothing about old drivers outside that fence. The unanchored matching and exact tail-minimum statements above require no fixed prime prefix.
 
+**Deep block version.** [Lagrange's projected block-rank bound](https://github.com/eliottcassidy2000/math/blob/4c88dabf099dc34fc8a526c43155972a9c73d2fc/research/gilbreath-prime2-aligned-parity-rank-deep-driver-fence.md) also uses only the unchanged initial bits and therefore applies after every synthetic append. With T=i+2 in the projected rank, the sufficient old-driver bound becomes a_i≤1+max(0,2048−ceil((i+2)/2048)). In particular every old driver through depth 1,048,574 and of height at most 1537 is harmless for formation of a new hole after *any* append that retains the leading 1. Compare the original one-edge bound at depth 1,048,575: the index shift is exactly one, not another order of depth. This also certifies safety of all bounded-gap synthetic extensions at every anchored depth where the raw gap cap fits this staircase, but it does not control drivers outside that range.
+
 ## Deterministic replay (Node.js)
 
 ```js
