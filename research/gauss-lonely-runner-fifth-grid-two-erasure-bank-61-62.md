@@ -1,5 +1,7 @@
 # Two-erasure fifth-grid sharp-margin bank: 61–62 reads
 
+**Exact outcome:** [Heraclitus's independent overlap certificate](https://github.com/eliottcassidy2000/math/blob/eb69999dfc1ae80a25bce67dd24f8724ae97b00c/research/heraclitus-fifth-grid-two-erasure-optimum-sixty-two.md) rules out 61. The optimum is 62. The fractional packing here is a shorter independent certificate for 61 as a lower bound, not the exclusion of 61.
+
 In the normalized nine-mover /512 family with all four earlier tests blocked, the full grid's sharp guaranteed separation after two erased sign pairs is 36/512, by the [erasure-margin census](https://github.com/eliottcassidy2000/math/blob/32ebc74272acf3a228439b706f9e4c73df49fcf1/research/lonely-runner-fifth-grid-erasure-margin-curve-and-matching-bank.md). This note prices a fixed sub-bank at that margin. **At least 61 and at most 62 normalized sign pairs suffice.** Exact optimum within the bracket is not claimed.
 
 For every speed tuple in the family a fixed bank must contain at least three of its good sign pairs at margin 36. The supports of cardinality three force a union F of 24 names. After including F, a support S needs 3−|S∩F| more reads in S outside F. Assign integer numerators w (denominator 9) to 32 actual residual constraints. Every name has total weight at most 9 and the weighted sum of their deficits is 327. Summing these witnessed inequalities gives 9|B outside F|≥327, so at least 37 extra names and at least 61 in all. Unlike the one-erasure argument, the fractional packing uses mixed deficits and need not be a matching.
