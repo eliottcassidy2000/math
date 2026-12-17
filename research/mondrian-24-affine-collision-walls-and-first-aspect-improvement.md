@@ -23,6 +23,17 @@ The mechanism is reflection on the log-width line, not spatial reflection of the
 
 Measure aspect ratio by longer side / shorter side. The published (a,b)=(1,2) gives 336/275. To strictly improve it, b/a must lie strictly between 2 and 225792/75625 (<3). If ab<24 there are only two possibilities: (2,5) and (3,7). The first would make tiles 11 and 15 a rotated pair; the second has three simultaneous rotated pairs. At **ab=24**, (3,8) is legal and gives aspect **275/252**. This second 24 is an exact observation about this scaffold, aspect objective and product cost, not a new proof of the 24-piece minimum. The square occurs at the primitive scales (275,672), with product 184800.
 
+## The last two nonsquare records follow from Bézout, not search
+
+Normalize the scaled sides to X=672a and Y=275b; the exact square first has scale product 184800. The relative excess over a square is |X−Y|/min(X,Y). The two positive Bézout pairs of least size are (a,b)=(133,325) for X−Y=1 and (142,347) for X−Y=−1. Along either sign every further positive solution adds (275,672); none of those further solutions fits before the exact square. Both first pairs are legal because their slopes belong to the open wall-free interval (9/4,315/128).
+
+Thus:
+- If 43225 ≤ ab-budget < 49274, no legal shape beats (133,325), whose aspect is 1+1/89375. In fact a gap ≥2 beating it would force min(X,Y)>178750, hence ab=X*Y/184800 > 49274.
+- If 49274 ≤ ab-budget < 184800, (142,347) is optimal, with aspect **1+1/95424**. A gap ≥2 beating or tying it would force min(X,Y)≥190848, hence ab>184800. The only other first gap-one pair has smaller denominator and is worse.
+- At budget 184800 the legal exact square enters.
+
+These plateaux are about positive integer scales of this one layout, not about all 24-piece rectangular partitions. They are the same kind of observer distinction that arises in the modular wedge: a residue ±1 is necessary here in the specified high-budget windows, but the sign and actual integer lift still matter.
+
 A short exact replay for the spectrum and the first improvement (take the widths above as w):
 ```js
 const A=4435200, W=16128, H=6600, M=new Map();
