@@ -6,7 +6,7 @@ All three 3-bit span-116 tapes have been tested at **every** phase in which the 
 |---|---:|---:|---:|---:|---:|
 | 1 | 518,295 | 247,091,116,451 | 84,290,701 | 100,035 | 0 |
 | 2 | 326,328 | 1,659,399,093,371 | 53,070,927 | 63,338 | 0 |
-| 3 | 218,311 | 1,383,403,571,051 | 35,504,104 | 42,320 | 0 |
+| 3 | 218,311 | 1,383,407,729,051 | 35,504,104 | 42,320 | 0 |
 
 The modulus is 614889782588491410. In total this is 1,062,934 tape/phase pairs and 172,865,732 tape/start pairs. The 43-wheel phases account for exactly 320,670 of them at the phase level: every previously preblocked phase has 35 eligible lifts modulo 47, since the 12 marked residues there are distinct. Thus 742,264 phase pairs are new. The farthest base-2 screen progress was tape 2, with two starts passing its first nine marks before failing the tenth.
 
