@@ -1,21 +1,21 @@
-# A 41-prime guard bank for the cap-144 twelve-site word
+# Exactly 40 additional CRT guards for the cap-144 twelve-site word
 
-Combine the [proved lower bound of 40](https://github.com/eliottcassidy2000/math/blob/3a9849bd0325db4cc6e29d2f6a189f0612d51c71/research/gilbreath-cap144-rainbow-matching-guard-budget-40-42.md) with the bank below: the exact additional CRT guard minimum after 3,5,7 is within **40–41**. This improves the [42-prime upper certificate](https://github.com/eliottcassidy2000/math/blob/c058e7db09fe75033989f28a69abd64cb1c24ba4/research/heraclitus-gilbreath-cap144-42-prime-crt-guard-bank.md). No claim of consecutive prime occurrence is involved.
+The [published rainbow-matching lower certificate](https://github.com/eliottcassidy2000/math/blob/3a9849bd0325db4cc6e29d2f6a189f0612d51c71/research/gilbreath-cap144-rainbow-matching-guard-budget-40-42.md) rules out 39 additional guards after 3,5,7. The direct certificate below supplies **40**. Thus the modular preblocking minimum is exact. This does not prove the marked slots occur as actual consecutive primes.
 
-Running the published promotion/matching verifier at budget 41 finds 19 promotions and 22 residual guards. There are 43 uncovered sites after promotion: 21 disjoint matched pairs and one singleton at slot 158. Assign that singleton to the fresh prime 347, above the full span 341. This illustrates why a sharp certificate can require a singleton even when an earlier bank uses only nonsingletons; it is not a proof that a 41-prime all-nonsingleton bank is impossible.
+Run the cited promotion and matching enumeration at budget 40. It finds 17 promotions leaving 46 sites, then a perfect matching on those sites with 23 distinct unused guard primes. There are **no singleton guards**. The first valid branch in the stated enumeration appears at node 2,724,047, but verification of the bank uses neither search counts nor a solver.
 
-Exact replay independent of the search:
 ```js
 const W=[0,12,18,36,90,162,227,257,305,323,335,341], F=[[3,1],[5,4],[7,2]];
 const U=Array.from({length:342},(_,i)=>i).filter(i=>!W.includes(i)&&!F.some(([p,h])=>i%p===h));
-const B=[[11,6],[13,7],[17,15],[19,7],[23,11],[29,5],[31,17],[37,4],[41,9],[43,38],[47,42],[53,47],[59,54],[61,3],[67,21],[71,4],[73,23],[83,77],[89,35],[127,4],[151,101],[103,40],[109,71],[137,108],[101,19],[157,4],[97,91],[241,56],[191,60],[181,95],[139,53],[223,68],[163,62],[79,43],[199,8],[347,158],[197,123],[107,58],[113,87],[131,16],[233,27]];
+const B=[[11,6],[13,7],[17,15],[19,7],[23,11],[29,27],[31,17],[37,4],[41,38],[43,38],[47,37],[53,47],[61,3],[67,21],[71,42],[79,53],[89,35],[149,96],[97,95],[191,60],[113,108],[137,63],[173,87],[197,123],[151,146],[131,16],[157,101],[83,75],[59,6],[181,71],[103,77],[73,27],[101,64],[127,61],[313,5],[107,62],[109,13],[139,68],[277,8],[199,92]];
 const isPrime=p=>{for(let q=2;q*q<=p;q++)if(p%q===0)return false;return p>1;};
-const promoted=B.slice(0,19), residual=U.filter(x=>!promoted.some(([p,h])=>x%p===h));
-if(B.length!==41||new Set(B.map(t=>t[0])).size!==41||U.length!==145||residual.length!==43||
+const promoted=B.slice(0,17), residual=U.filter(x=>!promoted.some(([p,h])=>x%p===h));
+if(B.length!==40||new Set(B.map(t=>t[0])).size!==40||U.length!==145||residual.length!==46||
    B.some(([p,h])=>!isPrime(p)||h<0||h>=p||W.some(x=>x%p===h))||
    U.some(x=>!B.some(([p,h])=>x%p===h)))throw Error("invalid bank");
-const tail=B.slice(19);
-if(tail.map(([p,h])=>residual.filter(x=>x%p===h).length).filter(n=>n===2).length!==21
+const tail=B.slice(17);
+if(tail.length!==23||tail.some(([p,h])=>residual.filter(x=>x%p===h).length!==2)
    || residual.some(x=>tail.filter(([p,h])=>x%p===h).length!==1))throw Error("residual matching");
 ```
-The [colored-matching gluing](https://github.com/eliottcassidy2000/math/blob/8132485654735bdc07cf71283e31a8408292ca11/research/gilbreath-two-hit-primes-matching-reduction-and-residue-cycle.md) retains the named prime at each pair; a mere residual site count would not certify that each of these 21 labels is available. CRT assigns start congruence −2h at each selected prime.
+
+The [colored-matching gluing](https://github.com/eliottcassidy2000/math/blob/8132485654735bdc07cf71283e31a8408292ca11/research/gilbreath-two-hit-primes-matching-reduction-and-residue-cycle.md) retains the actual prime on each pair. CRT assigns start congruence −2h at every selected (p,h) and applies the same rule to the fixed small guards. Taking a sufficiently large odd start ensures those divisibilities make the unmarked odd slots composite. The remaining marked prime event is a separate problem.
