@@ -57,3 +57,43 @@ function first(X,Y){
 }
 if(first(A,B)!==180||first(B,A)!==450)throw Error("separations");
 ```
+
+## Prime tuples versus consecutive windows below 10^11
+
+A separate exhaustive search for just these four extremal templates found no consecutive realization through a final prime of 10^11. The prescribed endpoints did occasionally all hit primes:
+
+| Word | Starts with every prescribed site prime | Consecutive windows |
+|---|---:|---:|
+| A_18 | 1 | 0 |
+| B_18 | 0 | 0 |
+| A_33 | 6 | 0 |
+| B_33 | 7 | 0 |
+
+The span-116 near-hit starts at 4,765,372,877, with extra primes at offsets 20, 56, 72. Counting only prescribed endpoints would therefore give a false consecutive-prime witness. The search uses a residue wheel over 2–19, divisibility masks over 23–97, base-2 Fermat filtering, and exact trial division for any full tuple passing those filters and for all intervening sites of genuine tuples. This is a finite negative search on four words, not a limit on larger patterns.
+
+```js
+
+function exact(x){if(x<2)return false;if(x%2===0)return x===2;for(let d=3;d*d<=x;d+=2)if(x%d===0)return false;return true;}
+function f2(n){let p=BigInt(n),e=p-1n,a=2n,v=1n;while(e){if(e&1n)v=v*a%p;a=a*a%p;e>>=1n;}return v===1n;}
+function scanOne(W,limit){
+ const H=[0];for(const d of W)H.push(H.at(-1)+2*d);
+ const C=new Set(H),others=[];for(let i=1;i<H.at(-1);i++)if(!C.has(i))others.push(i);
+ const primes=Array.from({length:96},(_,i)=>i+2).filter(exact),mask=p=>{const a=new Uint8Array(p);for(const h of H)a[(p-h%p)%p]=1;return a;};
+ let R=[0],M=1,windows=[],tuple=[];
+ const check=n=>{if(!H.every(x=>f2(n+x)))return;if(!H.every(x=>exact(n+x)))return;tuple.push(n);if(!others.some(x=>exact(n+x)))windows.push(n);};
+ for(let n=3;n<=97;n+=2){if(H.every(x=>exact(n+x))){tuple.push(n);if(!others.some(x=>exact(n+x)))windows.push(n);}}
+ for(const p of primes.filter(p=>p<=19)){const b=mask(p),A=[];for(const r of R)for(let k=0;k<p;k++)if(!b[(r+M*k)%p])A.push(r+M*k);R=A;M*=p;}
+ const P=primes.filter(p=>p>19),B=P.map(mask);
+ let checked=0;
+ for(let v=0;v<=limit-H.at(-1);v+=M)for(const r of R){
+  const n=v+r;if(n<=97||n+H.at(-1)>limit)continue;
+  let j=0;for(;j<P.length;j++)if(B[j][n%P[j]])break;
+  if(j!==P.length)continue;checked++;check(n);
+ }
+ return {H,limit,checked,tuple,windows};
+}
+
+for(const b of [18,33])for(const w of [
+ [1,2,4,6,b,2,4,b,2,1],[1,2,4,b,2,4,6,b,2,1]
+])console.log(scanOne(w,100000000000));
+```
