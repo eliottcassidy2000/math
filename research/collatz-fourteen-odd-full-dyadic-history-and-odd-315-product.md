@@ -88,3 +88,12 @@ for(const [R,h,mark11] of [[A0,2684,"8,1,5,2,4"],[B0,3057,"3,0,4,0,7"]]){
 ## The fresh incoming parent is never itself square
 
 This is a different square mark from the square rival 22 steps upstream. For the *named one-step odd predecessor* P=(2y−1)/3, the dyadic screen is immediate: 3^14 and 4848505 are both 25 mod 32, hence y≡c²+1 mod 8. When c is even, P≡3 mod 4 excludes a square. When c is odd, P≡1 mod 8, so every two-adic precision passes. For these odd-c (three-halving) lifts, the remaining sharp veto is **13 on family A and 11 on family B**. Applying the same modular cycle replay gives P≡11 mod 13 on A and P≡7 mod 11 on B, both nonsquares. The earlier table gives P≡301 mod 315, which is a square modulo 315; A also has P≡4 mod 11. Combining with the dyadic square at 8 proves that, on the odd-c lifts, all moduli smaller than the stated veto pass simultaneously. The reflected partners agree because the incoming parents themselves are unchanged. This does not veto the existing 22-step square rival, nor does it generalize to other landings.
+
+To check the one-step vetoes, append to the main replay:
+
+```js
+const parent=(R,h,m)=>[...new Set(readings(R,h,m).map(x=>x.split(",").at(-1)))].join();
+if(parent(A0,2684,13n)!=="11" || parent(B0,3057,11n)!=="7")throw Error("odd veto");
+if(3n**14n%32n!==25n || 4848505n%32n!==25n)throw Error("dyadic gate");
+for(const [x,m] of [[301,315],[4,11]])if(!Array.from({length:m},(_,i)=>i).some(i=>i*i%m===x))throw Error("smaller bank");
+```
