@@ -4,7 +4,7 @@ This extends the [capacitated zero-run veto](https://github.com/eliottcassidy200
 
 Let a be the old right edge and write z_0=x, z_(i+1)=|z_i−a_i|. To keep the new ceiling hole-free it is sufficient, for every i, that a_i≤1+Σ_(j≥i+2) z_j, because z_i−z_(i+1)≤a_i. The certificate lower-bounds the sum over all x, so it also works for any locally passing first gap. The locally passing condition protects the last new edge entry, which has no associated old driver.
 
-**Rooted synthetic witness.** Starting with 2,3, append the ten odd half-gaps `(1,1,2,1,4,9,8,1,4,8)`. The right edge becomes `(8,4,1,3,1,1,1,1,1,0)`, which is hole-free and has ceiling 22. The grouped matching budget from depth 2 is **6**, one short of what driver 8 needs. Exact tiles of at most **four orbit values** raise it to **7** and protect every gate. Tiles of at most three do not suffice on this witness. All first half-gaps 0,…,22 pass, and every second half-gap within its resulting ceiling passes. This is a synthetic rooted example; its appended entries are not required to be prime.
+**Rooted synthetic witness.** Starting with 2,3, append the ten half-gaps `(1,1,2,1,4,9,8,1,4,8)`. The right edge becomes `(8,4,1,3,1,1,1,1,1,0)`, which is hole-free and has ceiling 22. The grouped matching budget from depth 2 is **6**, one short of what driver 8 needs. Exact tiles of at most **four orbit values** raise it to **7** and protect every gate. Tiles of at most three do not suffice on this witness. All first half-gaps 0,…,22 pass, and every second half-gap within its resulting ceiling passes. This is a synthetic rooted example; its appended entries are not required to be prime.
 
 ## Tile calculation
 
