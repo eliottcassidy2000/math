@@ -26,6 +26,15 @@ For the skip and reduction steps the input to the earlier sum has degree <a. To 
 
 Raw (E,c) at width 4: (28,5), (37,7), (40,10), (48,18), (50,20). Every increment obeys 0≤Δc≤ΔE. The (S,m,D) triples are (1,5,7), (1,7,10), (4,6,12). Their spaces have dimensions 2,3,3, with pairwise intersection zero by the degree of the least common factor. But x⁶y⁴−x⁶y belongs to run two and x⁶y belongs to run one. So the union has rank 7, not 8. The three offsets are −8, −7 and −6; the [two-band incidence graph](https://github.com/eliottcassidy2000/math/blob/9be703a462fd3a441e60899e0ade55764c436608/research/gilbreath-prime2-phase-register-two-band-graph-rank.md) is a complementary exact tool that also respects selective phase masks, unlike the full-row test here.
 
+
+## Exact low-mask test for one high circuit
+
+A contemporaneous [linear-time stack](https://github.com/eliottcassidy2000/math/blob/4f61e1e0beaf86b206c6a2cdae4b61bc4ae1955e/research/gilbreath-prime2-skipped-bands-exact-rank-stack.md) is preferable for unmarked rank at scale. The backward derivation above exposes the actual circuit vectors needed for the following marked test.
+
+Let H_i be the high-row spaces before restrictions, H the common ambient high space, and L the common low space. Suppose the kernel of the summation map from ⊕H_i to H is one-dimensional, with generator (h_i). For arbitrary coupled marked spaces M_i ⊂ H_i ⊗ L (not necessarily tensor products), define the low slice W_i(h_i)={w∈L : h_i⊗w∈M_i}. If h_i=0, this convention gives all of L. Then the **exact rank saving** when combining the M_i, compared to summing their separate dimensions, is dim(⋂W_i(h_i)). Indeed tensoring the high summation map with L yields kernel consisting just of (h_i⊗w)_i; intersecting with ⊕M_i imposes the stated slices. The test is applied separately to each view; if cropping introduces new high relations, the one-dimensional-kernel hypothesis has to be checked again.
+
+In the three-run witness the high circuit vectors are x⁶y, x⁶(y⁴+y), and x⁶y⁴, in run order. Take L with basis a,b,c and independently use product masks W_1=span(a,b), W_2=span(b,c), W_3=span(a,c). Every pair of low masks shares a line, but all three together share zero, so the high refund disappears altogether: the marked sum has dimension 16, not 14. Taking every W_i=span(a,b) instead makes the saving exactly 2. These are synthetic mask tests, not realizability claims for the low selectors of actual primes.
+
 ## Scope
 
 This is exact before cropping and when both high rows are included. It upper-bounds the rank after restrictions, not necessarily sharply. Keep the [marked low-address sharing](https://github.com/eliottcassidy2000/math/blob/472554d5025cedc9c1bfbbdf19a8ad1181f4e74c/research/hardy-gilbreath-three-view-nondyadic-low-address-mergers.md) separate until evaluated on the actual joint register. The next useful test is whether the replacement relation is present with matching low masks in each physical view, not just in the full high span. No assertion about consecutive-prime route realizability.
