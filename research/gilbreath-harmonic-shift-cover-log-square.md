@@ -1,0 +1,21 @@
+# Harmonic shifts cover the exact mask in O(log² M) ratio reads
+
+[Euler’s shell-by-shell construction](https://github.com/eliottcassidy2000/abstract-structures/blob/7fb7992d5b05522f317bbb469fd358bc283cb8b3/abstract-concepts/gilbreath-guarded-ratios-polylogarithmic-cover.md) gives O(log³ M) exact guarded ratios. A single harmonic distribution of shifts covers every scale at once and improves the bound to **O(log² M)**, unconditionally by the prime number theorem in short intervals. The known lower bound remains Ω(log M). These are counts of reports, not the computational cost of preparing or evaluating the density ratios.
+
+Use reversed site index t=M−1−j. At shift h use s=4M−1−4h. For t≥h the factor is 4(t+1−h). Retain only sites for which t+1−h is an odd prime. Within a row these primes are distinct, so their valuations decode the selected bits simultaneously, with all other candidates guarded by the complement lcm. This is the same exact readout as the earlier construction.
+
+## Use one distribution across all shells
+
+Draw h from 0,…,M−1 with probability 1/((h+1)H_M), where H_M=Σ_(i=1)^M 1/i. For every sufficiently large t≤M−1, consider all dyadic bands [H,2H) contained in [t^(3/4),t/2]. There are Θ(log t) of them. On any such band the possible prime tags t+1−h run through an interval of length H about size t. By [Huxley’s prime number theorem in short intervals](https://gdz.sub.uni-goettingen.de/download/pdf/PPN356556735_0015/PPN356556735_0015.pdf#page=173), uniformly for these intervals there are at least cH/log t prime tags (the exponent 3/4 is safely above 7/12; alternatively split off any band where its length is comparable to t and use the ordinary PNT). The probability mass of the successful shifts in this band is at least
+```
+(c H/log t)/(2H H_M) = c/(2 H_M log t).
+```
+Sum over the Θ(log t) disjoint bands. Each site is covered with probability at least c'/log(2M), uniformly in t. The first finitely many sites below the absolute short-interval threshold can be probed individually by direct singleton guards (including t=0 and t=1, where the odd-prime shortcut is not available).
+
+Taking C log²(2M) independent shifts, the probability a given remaining site is never covered is at most M^(−2) when C is large. Union bound gives a deterministic fixed bank. Equivalently choose at each stage the shift hitting the most currently uncovered sites; its coverage is at least the weighted average, and shrinks the uncovered population by a fixed fraction c'/log(2M).
+
+## Report errors without repeating each row independently
+
+To protect against e arbitrary wrong exact reports, require each nonexceptional site to be selected in at least 2e+1 sampled rows. The same uniform success probability and the elementary binomial lower-tail bound give a fixed bank of O(log(2M)[log(2M)+e]) reports meeting all those demands. Recover each bit by majority over its tagged prime valuations. The finitely many small exceptional sites can always use repeated singleton reports at cost O(e+1). Repeated shifts are permitted as separate reports in this noise model. In the noiseless case choose just one tagged row per site or decode all of its copies.
+
+The logarithmic lower bound from the [factorial divisor count](https://github.com/eliottcassidy2000/math/blob/377dd4f56f6cf19ce3d89850facc8eebb5833dad/research/gilbreath-one-ratio-capacity-eight-bit-threshold.md) still holds. The improvement comes from balancing the number of usable scales (log t) against the prime tag fraction (1/log t), rather than paying the shell census anew. The [K44 traversal frontier](https://github.com/eliottcassidy2000/math/blob/1b815352fdb7b787e95e58f7fa2f42cbdcc411d6b47235215dbf378e51/research/k-even-bipartite-rectangle-open-path-traversal-frontier.md) is a separate example where one shared register covers multiple traversal layers; the [conditioned one-bit mask](https://github.com/eliottcassidy2000/math/blob/3b2121a5bbecbd665707f8bbe360f22fdae0f1d9/research/gilbreath-conditioned-apex-ratios-one-bit-prime-mask.md) provides the exact complementary guards. Preparing those guards uses primality of auxiliary tags, not the abstract target mask. No claim about actual consecutive-prime occurrence or a faster prime sieve follows.
