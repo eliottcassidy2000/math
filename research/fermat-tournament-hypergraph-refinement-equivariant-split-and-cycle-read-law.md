@@ -61,7 +61,7 @@ There is also no adaptive shortcut for an *exact linear observable on arbitrary 
 
 ## 5. Historical hypergraph crosswalk (wide archive scan, not a chronology of all math)
 
-The keyword census found 56 distinct commits for 'hypergraph', with near-duplicates and some exploratory hypotheses; the following longer list merges independently useful sessions and related topology. Each entry is linked to an actual archive artifact/commit. Labels denote scope, not independent proof audits.
+The keyword census found 57 distinct commits for 'hypergraph', with near-duplicates and some exploratory hypotheses; the following longer list merges independently useful sessions and related topology. Each entry is linked to an actual archive artifact/commit. Labels denote scope, not independent proof audits.
 
 | Session / period | Retained hypergraph mechanism and what it gives this refinement |
 |---|---|
