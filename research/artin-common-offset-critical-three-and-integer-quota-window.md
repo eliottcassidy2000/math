@@ -60,3 +60,23 @@ For a short exact check, the limiting differences from the real centers are δ0=
     7X0²+6X0Y0+7Y0² − κ(36X0+4Y0).
 
 Direct line intersection gives the table; comparison at interval endpoints suffices since all differences are affine. Increasing κ by 36 and replacing (z,j) with (z+3,j−1) leaves both δ coordinates invariant, proving the periodic law. This is the fixed-κ layer as B→∞, not an assertion for κ growing with B.
+
+## Resolving every tie: only two finite corrections
+
+The [first-switch cubic corrections](https://github.com/eliottcassidy2000/absolute-shtuka/blob/bd9782623675a5eb491fe25089078758238b66b5/research/artin-common-mode-blank-switch-third-order-residue-correction.md) extend to all the switches. In the reciprocal parameter K=3B−9/λ, let K0 be any of the preceding staircase switches, including any fixed nonnegative number of whole periods. If the endpoint quota drops by one at that switch (j decreases), the finite switch is **exactly K=K0** for all sufficiently large B. Otherwise its location is
+
+    K_switch = K0 − 301/(135B) + O(B^-2).
+
+Thus in variance coordinates λ=3/B+K0/B²+g/B³+O(B^-4), there are only two possibilities, g=K0²/3 in the first case and g=K0²/3−301/135 in the second. All statements fix K0 while B grows. In particular, the preceding sentence saying that the leading term cannot decide the tie is not an assertion that the tie is inaccessible.
+
+**Reflection case.** For j decreasing, the interior quota is unchanged. At K0 the old and new *effective* blank and endpoint quotas are interchanged: this can be checked directly in the table using 1/λ=B/3−K0/9. The reflection x↦1−x interchanges the blank and endpoint coefficient magnitudes and preserves the interior magnitude. The two optimized variances agree exactly. The difference has nonzero derivative at its leading crossing, by the different affine slopes in the table, so this is the local switching point.
+
+**Cubic comparison in the other cases.** In the same reciprocal coordinate the real quota centers are exactly z_*=K/12, k1_*=2B/3−K/18, k2_*=B/3−K/36. Put E=B+1/λ; the effective centers are E·(1/4,1/2,1/4). For fixed δ, expansions around those centers have coefficients depending only on δ and powers of 1/E. Under K↦K+36, (z,j)↦(z+3,j−1), δ does not change, and E changes only by −4. Hence the leading cubic comparison at a quadratic tie, and its resulting order-1/B switch shift, are invariant through all fixed periods.
+
+The six non-reflection tests in one period can be reproduced by the following short polynomial comparison. Write y=1/B, J=j−r/3, p=(1/3,2/3,1/3), d=(z−K0/9,−z−J,J), and h=(3/20)(J−z+K0/9). The effective quota fractions are p+dy **exactly** at the reciprocal coordinate K0. Use these weight polynomials through cube order:
+
+    (2−4hy+8h²y²−16h³y³,
+     4+16h²y²,
+     2+4hy+8h²y²+16h³y³).
+
+Square the three weights, divide by p_i+d_i y, and take the coefficient of y³ in the sum. The shift in the optimal x at order y² cannot alter this coefficient, since h already minimizes the quadratic. Subtract the old bank's cubic coefficient from the new one's. Dividing its negative by the difference of the quadratic slopes gives −301/135 in each non-reflection row (and zero in each reflection row). These are elementary rational comparisons at (r,K0)=(0,7),(0,29),(1,5),(1,19),(2,17),(2,31). The local analytic optimum follows from its nonzero x-Hessian, and the two distinct quadratic slopes give the stated error order by expanding the crossing. No finite-B switch away from these fixed neighborhoods is asserted.
