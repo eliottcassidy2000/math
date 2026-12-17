@@ -1,10 +1,10 @@
 # Depth-seven two-band hot runs still force prime progressions
 
-**Restricted result.** Let B≥1, H≥28 and consider consecutive actual primes greater than 5 with half-gaps in {B,B+1,B+2,B+H,B+H+1,B+H+2}. If the seventh absolute differences of the half-gap tape stay above **14** and in one class modulo 4, the number of consecutive such cells is **O(log(2+B+H))**. The underlying gap word can branch. This is a depth-seven extension of the [depth-six two-band result](https://github.com/eliottcassidy2000/math/blob/1425f6b4a1313ed48be0cc0d0cdc7334dbeda169/research/gilbreath-depth-six-two-band-hot-runs-force-prime-progressions.md), not an unqualified Gilbreath theorem.
+**Restricted result.** Let B,H≥1 and consider consecutive actual primes greater than 5 with half-gaps in {B,B+1,B+2,B+H,B+H+1,B+H+2}. If the seventh absolute differences of the half-gap tape stay above **14** and in one class modulo 4, the number of consecutive such cells is **O(log(2+B+H))**. The underlying gap word can branch. This is a depth-seven extension of the [depth-six two-band result](https://github.com/eliottcassidy2000/math/blob/1425f6b4a1313ed48be0cc0d0cdc7334dbeda169/research/gilbreath-depth-six-two-band-hot-runs-force-prime-progressions.md), not an unqualified Gilbreath theorem.
 
 ## Local reduction and finite graph
 
-Encode a letter as (upper-band bit, offset in {0,1,2}). In each eight-letter window evaluate the seven folds as formal affine functions of H. Equal-slope subtraction becomes the absolute difference of the offsets. Otherwise the sign of the slope determines the new affine expression. The maximum adverse offsets at successive steps are **2,4,6,10,14,20,28**. Thus H≥28 guarantees the formal calculation is exact (zero at the boundary is harmless). The final slope-zero offsets lie in [0,14], and the slope-one offsets in [−28,2]. The hot window must have slope one, with a common formal offset modulo 4.
+Encode a letter as (upper-band bit, offset in {0,1,2}). In each eight-letter window evaluate the seven folds as formal affine functions of H. Equal-slope subtraction becomes the absolute difference of the offsets. Otherwise the sign of the slope determines the new affine expression. The maximum adverse offsets at successive steps are **2,4,6,10,14,20,28**. Thus H≥28 guarantees the formal calculation is exact (zero at the boundary is harmless). The final slope-zero offsets lie in [0,14], and the slope-one offsets in [−28,2]. The hot window must have slope one, with a common formal offset modulo 4. When H≤12 the entire tape has range at most 14, and positive-depth differences cannot exceed its range. For each integer H=13,…,27 the literal finite replay below checks all eight-letter windows: whenever the literal value exceeds 14 it again equals the slope-one formal value. Hence the same wheel covers **every H≥1**, including overlapping bands.
 
 Track the last seven input letters and first prime residue mod 15. Append the eighth letter only if the formal output has slope one, its offset lands in the specified class, and all nine prime residues are units modulo 15. The graph can admit extra windows since we drop the strict physical output inequality after this reduction. This is legitimate for an upper bound.
 
@@ -18,7 +18,7 @@ In each branching component sample the aligned phase; in each simple cycle sampl
 
 ## Exact replay
 
-The routine is the public depth-six replay with its depth parameter set to seven. Only the band and residue tests are used; the low-H cases are not needed for the theorem stated here.
+The routine is the public depth-six replay with its depth parameter set to seven. The low-H replay below is independent of the graph and checks the transfer to the same symbolic window alphabet.
 
 ```js
 function run(d){
@@ -80,4 +80,27 @@ if(w.count!==30612 || w.nC!==3 || w.nA!==41 ||
    w.outlo.join()!=="0,-28" || w.outhi.join()!=="14,2" ||
    Object.entries(w.cyc).some(([k,v])=>v>(w.branch[k]??0)&&![8,16,24].includes(+k)))
   throw Error("depth-seven wheel");
+```
+
+## Small-band-separation replay
+
+```js
+const a=new Int8Array(8), b=new Int16Array(8), t=new Int8Array(8);
+const z=new Int16Array(8);
+for(let n=0;n<6**8;n++){
+  let m=n;
+  for(let j=7;j>=0;j--){
+    const k=m%6;t[j]=k;a[j]=+(k>=3);b[j]=k%3;m=(m-k)/6;
+  }
+  for(let layer=0;layer<7;layer++)for(let j=0;j<7-layer;j++){
+    const u=a[j]-a[j+1],v=b[j]-b[j+1];a[j]=+(u!==0);
+    b[j]=u?u*v:Math.abs(v);
+  }
+  for(let H=13;H<=27;H++){
+    for(let j=0;j<8;j++) z[j]=t[j]%3+H*(t[j]>=3);
+    for(let layer=0;layer<7;layer++)for(let j=0;j<7-layer;j++)
+      z[j]=Math.abs(z[j]-z[j+1]);
+    if(z[0]>14 && (!a[0] || z[0]!==H+b[0])) throw Error([n,H]);
+  }
+}
 ```
