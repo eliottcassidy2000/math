@@ -1,6 +1,6 @@
 # Eight adaptive marked reads correct two wrong points at order 13 over F₂₅
 
-The [sharp fixed budgets](https://github.com/eliottcassidy2000/math/blob/f922ecdeeba1468423906fc52fc1c9e46808ae9c/research/chebotarev-order13-characteristic5-coherent-error-correction.md) require ten marked slots for two arbitrary wrong points. With adaptive queries the exact budget over F₂₅ is **eight**, using **0,1,2,4** as the first four slots. The previous one-error result needed only its last choice adaptive; here no fixed seven-slot prefix can always finish with one chosen eighth slot, and no fixed six-slot prefix can always finish with two choices. The proof here is for points reported in F₂₅; it does not promote the eight-read upper bound to arbitrary extension fields.
+The [sharp fixed budgets](https://github.com/eliottcassidy2000/math/blob/f922ecdeeba1468423906fc52fc1c9e46808ae9c/research/chebotarev-order13-characteristic5-coherent-error-correction.md) require ten marked slots for two arbitrary wrong points. With adaptive queries the exact budget over F₂₅ is **eight**, using **0,1,2,4** as the first four slots. The previous one-error result needed only its last choice adaptive; here no fixed five-slot prefix can always finish with three adaptive choices. Thus the fifth query is the latest possible start of feedback in an optimal worst-case protocol. The proof here is for points reported in F₂₅; it does not promote the eight-read upper bound to arbitrary extension fields.
 
 ## Protocol and lower bound
 
@@ -28,7 +28,7 @@ const S=Array.from({length:6},(_,i)=>s.map((_,j)=>s[(i+1)*j%L]));
 
 const tbl=new Map();
 function tr(a,b,c){let k=(a*26+b)*26+c;if(!tbl.has(k))tbl.set(k,Uint8Array.from({length:26},(_,i)=>norm(i,a,b,c)));return tbl.get(k);}
-function test(F,details=false){
+function test(F,D=8-F.length,details=false){
  const left=Array.from({length:13},(_,i)=>i).filter(i=>!F.includes(i)), groups=new Map();
  for(let c=0;c<S.length;c++){
  const seq=F.map(i=>S[c][i]), raw=seq.slice();
@@ -68,14 +68,14 @@ function test(F,details=false){
  }
  for(const [key,g] of groups){
  if(cls(g))continue;amb++;
- if(!won(g,0,4)){fail++;throw {F,key,fail};}
+ if(!won(g,0,D)){fail++;if(!details)return {F,key,fail};}
  }
 
  return {F,groups:groups.size,amb,stats,fail};
 }
-
-console.log(test([0,1,2,4],true));
-if(new Set(S.map(s=>norm(s[7],s[3],s[5],s[6]))).size!==6)
- throw Error("duplicate-prefix cleanup quartet");
+function failures(k){let seen=new Set(),rows=[];for(let q=0;q<8192;q++){const F=Array.from({length:13},(_,i)=>i).filter(i=>q>>i&1);if(F.length!==k||seen.has(q))continue;for(let a=1;a<13;a++)for(let b=0;b<13;b++){let z=0;for(const i of F)z|=1<<((a*i+b)%13);seen.add(z);}rows.push(test(F));}return rows;}
+console.log(test([0,1,2,4],4,true));
+for(const k of [5,6,7]){const z=failures(k);console.log(k,z.length,z.filter(v=>!v.fail).length);if(z.some(v=>!v.fail))throw k;}
+if(new Set(S.map(s=>norm(s[7],s[3],s[5],s[6]))).size!==6)throw Error('cleanup quartet');
 ```
-The declared output has 29 groups, 29 ambiguous prefixes, and zero failures. For independent short-prefix exclusion, apply the same candidate enumeration to all six- or seven-element prefixes, then run the same exact recurrence with two or one remaining queries respectively. Affine permutations of the 13 indices preserve the model up to permuting classes and projectivities, leaving 14 prefix orbits in each case; none succeeds under those restrictions. This uses the same per-model error budget after every report, rather than merely finding bad quartets. This is marked observation on a finite projective line, not an extraction of those marks from Chebotarev splitting types.
+The output gives 29 normalized groups, all ambiguous and all solvable by four more reads. It also gives (prefix size, affine orbits, successful orbits) = (5,10,0), (6,14,0), (7,14,0). Here a single losing transcript in each affine orbit rules out the whole prefix; all loss witnesses have at least three distinct reports and hence do not require handling an undefined normalization. This uses the same per-model error budget after every report, rather than merely finding bad quartets. It is a marked finite-line result, not an extraction of those marks from Chebotarev splitting types.
