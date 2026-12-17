@@ -32,6 +32,16 @@ If the observed |G|≤ε on [t−S,t+1] and |G|≤B on its earlier history, the 
 
 Since A is nondecreasing and log V(e^t) has bounded derivative at late t, the forward mean of 1+f is at least e^(−Ch)(1+f(t)), and its backward mean is at most e^(Ch)(1+f(t)). These bound f(t) by O(h+h^(−β)(ε+B e^(−κS))). Optimize h=(ε+B e^(−κS))^(1/(1+β)) when the error is small. The converse needs only the finite support of K. Choosing S of order log t makes the initial history negligible for the qualitative equivalence.
 
+## Mean-power errors also improve
+
+The same fractional inverse works with the [sliding mean-power observation norm](https://github.com/eliottcassidy2000/abstract-structures/blob/a526f1b0306289c106b22104050e1728c01eea45/abstract-concepts/hardy-littlewood-compact-window-sharp-mean-power-inverse.md). Let 1≤p≤∞ and suppose the discounted L^p norm of G up to t+1 is at most ε (use weight e^(−κ(t+1−s)) on G before taking the norm, with κ>0 sufficiently small). Then
+```
+|f(t)| ≪ ε^(1/(1+β+1/p)).
+```
+Replace the box B_h by a smooth nonnegative unit-mass bump supported in [0,h]. With q conjugate to p, the weighted L^q norm of B_h∗(D+1)g_(1−β) is O(h^(−β−1/p)): on u≤2h, estimate the derivative by B'_h∗g_(1−β), whose magnitude is O(h^(−1−β)); for u>2h differentiate the gamma kernel away from zero, giving O(e^(−u)(u^(−1−β)+u^(−β))) up to fixed constants. The undifferentiated part is no larger at scale h≤1. Convolving with M preserves the norm by its weighted mass bound. Hölder controls the short one-sided averages by O(ε h^(−β−1/p)); monotonicity adds O(h), giving the exponent. Cancellation of local L^p mass in every sliding interval of a fixed length also suffices for the qualitative conclusion for p<∞: the discounted norm goes to zero by a geometric sum and the polynomial initial bound. At β=1/2 and p=2, the count error is O(ε^(1/2)) and the normalized deficit is O(ε), up to the floor error.
+
+The mean-power exponent is sharp as well. Use a smooth sign-changing bump f_h of height comparable to h and width h, with zero integral and slope uniformly small, in a late monotone count model. The response is O(h^(1+β)) on an O(h) recent interval. For 2h≤u≤H−2h after the bump, subtract the constant kernel value using its zero integral: the response is O(h³ u^(β−2)), with exponential damping at larger scales. The far endpoint of the compact window gives only O(h²) on another O(h) interval. The total L^p norm is O(h^(1+β+1/p)), including p=1 and p=∞. Taking the model sufficiently late again permits flooring. This separates the derivative order of the chosen observable from the loss due to reading it in mean rather than in sup norm.
+
 ## Sharpness for this window
 
 Take synthetic monotone counts V(e^t)(1+c cos(ωt)/ω), with fixed small c>0. They are increasing for sufficiently large t because the derivative of log V(e^t) is bounded away from zero and the oscillation has uniformly small slope. Count error has peaks of amplitude c/ω. The window error is O(ω^(−1−β)), by the multiplier relation. Flooring a late count model changes its normalized values by O(1/V) and does not affect the power barrier. Thus the exponent cannot be improved for this fixed kernel under monotonicity alone. The sharper inverse is purchased by emphasizing the most recent twin count more strongly, not by weakening the arithmetic hypothesis.
