@@ -1,8 +1,8 @@
-# Explicit modulus-four stabilization by distance 164
+# Explicit modulus-four stabilization by distance 284
 
-The [eventual extraction theorem](https://github.com/eliottcassidy2000/abstract-structures/blob/00a011ca22118a6fa9ffe3557c06ad21004b935b/abstract-concepts/gilbreath-mod-four-eventual-primitive-block-extraction.md) does not specify how far to go. **Every optimal bank at D>=164 contains the primitive 42-report block and remains feasible at D-24 after its removal.** This is a sufficient threshold, not a claim of earliest onset. It reduces any remaining all-distance budget or optimal-bank catalog to a finite range below 164.
+The [eventual extraction theorem](https://github.com/eliottcassidy2000/abstract-structures/blob/00a011ca22118a6fa9ffe3557c06ad21004b935b/abstract-concepts/gilbreath-mod-four-eventual-primitive-block-extraction.md) does not specify how far to go. **Every optimal bank at D>=284 contains the primitive 42-report block and remains feasible at D-24 after its removal.** This is a sufficient threshold, not a claim of earliest onset. It reduces any remaining all-distance budget or optimal-bank catalog to a finite range below 284.
 
-The [multiple-four banks](https://github.com/eliottcassidy2000/math/blob/d61f8a86e2ec9d4cfa2647a81c36a650e5a4e138/research/gilbreath-mod-four-exact-multiple-four-read-budgets.md) cost at most 7D/4+1. Each extra unit of distance can be bought with a two-report injective bank (use clipped counts on two disjoint pairs). Thus every D has excess at most 7/4 over 7D/4. The proof below works for any bank with that excess bound, not just an optimum.
+The [multiple-four banks](https://github.com/eliottcassidy2000/math/blob/d61f8a86e2ec9d4cfa2647a81c36a650e5a4e138/research/gilbreath-mod-four-exact-multiple-four-read-budgets.md) cost at most 7D/4+1. For remainders 1, 2, 3, use 4, 5, 7 reports respectively, with the exact banks verified below. Thus every D has excess at most 13/4 over 7D/4. The proof below works for any bank with that excess bound, not just an optimum.
 
 ## A strictly positive witness on all six tight orbits
 
@@ -10,9 +10,9 @@ Use per-pair weights (3,4,8,3,5,3) on the six tight orbits (110,120,220,232,332,
 
     sum_i weight_i*y_i + sum_j gap_j*x_j <= 96*(7/4) = 168.
 
-For the supported row deviations from D/24 times the primitive multiplicities, the tight-pair equations are a real linear system M z = y - A_out x_out. The replay constructs and verifies a rational left inverse B/10944. Any linear functional of the deviations, including the direct effect of the outside rows, is now bounded by 168 times the largest absolute ratio of an error coefficient to its budget weight.
+For the supported row deviations from D/24 times the primitive multiplicities, the tight-pair equations are a real linear system M z = y - A_out x_out. The replay constructs and verifies a rational left inverse B/10944. Any linear functional of the deviations, including the direct effect of the outside rows, is now bounded by 312 times the largest absolute ratio of an error coefficient to its budget weight.
 
-For each supported coordinate the checked bound guarantees nonnegative multiplicity after extraction for D>=127. For each nontight pair, whose primitive-block distance is g>24, the verified error bound is at most (164-24)(g-24)/24. Thus its distance after extraction is at least (D-24)g/24 minus that error, at least D-24 for D>=164. Tight pairs lose exactly 24. Adding the block to a better bank at D-24 would contradict optimality, giving the claimed bijection.
+For each supported coordinate the checked bound guarantees nonnegative multiplicity after extraction for D>=215. For each nontight pair, whose primitive-block distance is g>24, the verified error bound is at most (284-24)(g-24)/24. Thus its distance after extraction is at least (D-24)g/24 minus that error, at least D-24 for D>=284. Tight pairs lose exactly 24. Adding the block to a better bank at D-24 would contradict optimality, giving the claimed bijection.
 
 ## Exact checks
 
@@ -49,17 +49,19 @@ const prim=F.slice(0,15).map((_,j)=>[0,1,4,3,2][pc(j+1)]);
 if(w.reduce((s,x)=>s+x,0)!==168||gap.some((x,j)=>j<15?x!==0:x<=0))throw Error("dual");
 function test(v,z,num){ // require 24*maximum absolute deviation <= num
  for(let k=0;k<v.length;k++)
-  if(24*168*Math.abs(v[k])>num*den*w[k])throw Error("pair coefficient");
+  if(24*312*Math.abs(v[k])>num*den*w[k])throw Error("pair coefficient");
  for(let j=15;j<F.length;j++){
   let t=v.reduce((s,x,k)=>s+x*A[I[k]][j],0);
-  if(24*168*Math.abs((z[j]||0)*den-t)>num*den*gap[j])throw Error("row coefficient");
+  if(24*312*Math.abs((z[j]||0)*den-t)>num*den*gap[j])throw Error("row coefficient");
  }
 }
-for(let j=0;j<15;j++)test(B[j],[],(127-24)*prim[j]);
+const small=[[],[0,1,3,7],[8,5,2,12,9],[11,2,4,9,10,5,25]];
+for(let d=1;d<=3;d++)if(A.some(z=>small[d].reduce((s,j)=>s+z[j],0)<d))throw Error('remainder');
+for(let j=0;j<15;j++)test(B[j],[],(215-24)*prim[j]);
 for(const z of A){
  let g=prim.reduce((s,x,j)=>s+x*z[j],0);
  if(g<24)throw Error("primitive distance");
- if(g>24)test(I.map((_,k)=>B.reduce((s,r,j)=>s+z[j]*r[k],0)),z,(164-24)*(g-24));
+ if(g>24)test(I.map((_,k)=>B.reduce((s,r,j)=>s+z[j]*r[k],0)),z,(284-24)*(g-24));
 }
 ```
 
