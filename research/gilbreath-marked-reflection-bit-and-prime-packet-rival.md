@@ -19,7 +19,7 @@ At depth 2 such a pair is impossible: survival at depth 1 forces g1=2; then term
 At depth 8 a wheel-admissible pair is (2,4,6,2,6,4,2,6) and (2,4,6,2,6,4,2,10). These are wheel witnesses only; actual prime realization is not asserted. In the class of copies sharing the first n−1 even gaps and increasing the last by four, the unique minimum larger span is 24 at depth 4 and 36 at depth 8. The following exhaustive replay counts both orientations of the good/bad output, checks all necessary local wheels on a freely translated odd packet, and retains survival at every earlier depth.
 
 ```js
-function winners(n, maxSpan) {
+function winners(n, maxSpan, common=false) {
   let best = Infinity, pairs = [];
   function valid(w) {
     for (let p of [3,5,7].filter(p => p <= n+1)) {
@@ -42,6 +42,12 @@ function winners(n, maxSpan) {
       for (let t=6; s+t<=Math.min(best,maxSpan); t+=2) {
         let a=[...w,t-4], b=[...w,t], x=run(a), y=run(b);
         if (x+y!==4 || x===y || !valid(a) || !valid(b)) continue;
+        if (common) {
+          const offsets = w => w.reduce((v,d) => [...v,v.at(-1)+d], [0]);
+          const u = [...new Set([...offsets(a),...offsets(b)])];
+          if ([3,5,7,11].filter(p => p<=u.length)
+              .some(p => new Set(u.map(d => d%p)).size===p)) continue;
+        }
         if (s+t<best) { best=s+t; pairs=[]; }
         pairs.push([a,b]);
       }
@@ -57,6 +63,12 @@ for (const [n,b,k] of [[4,24,24],[8,36,36]]) {
   const a=winners(n,b);
   if(a.best!==k || a.pairs.length!==1) throw Error(JSON.stringify(a));
 }
+const common = winners(8,60,true);
+if(common.best!==60 || common.pairs.length!==35) throw Error(JSON.stringify(common));
 ```
 
 The result rules out a translation-invariant proof that uses only the odd-prime wheel and the two coarse tapes, even on real consecutive prime gaps. The arithmetic of the actual anchor at 2, or a read that retains the missing signed contact, matters.
+
+## A common wheel phase is more expensive at eight
+
+The depth-four minimum pair admits one common starting residue for every prime: its union is {0,2,6,12,20,24}, missing residues modulo 2,3,5, and automatically all larger primes. The depth-eight span-36 winner fails specifically modulo 7 on the union, despite both words being separately admissible. Requiring the common phase raises the larger span from **36 to 60**, with exactly **35** minimum pairs in the same single-terminal-edit class. One uses the shared prefix (2,4,2,4,6,2,10) and end gaps 26 and 30. The replay above checks the union criterion; since the union has ten offsets, 3,5,7 are the only nontrivial odd primes. A shared *phase* does not mean two consecutive-prime packets can start at the very same integer.
