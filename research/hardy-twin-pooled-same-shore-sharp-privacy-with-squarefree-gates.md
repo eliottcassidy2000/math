@@ -1,0 +1,16 @@
+# The pooled same-shore privacy constant survives all squarefree gates
+
+[Parmenides' same-shore cutoff](https://github.com/eliottcassidy2000/abstract-structures/blob/c7d9d450b6f33e78ea9db1246b4424a79d601082/concepts/exact-vs-noisy-traces/affine-four-type-pascal-and-pooled-same-shore-privacy.md) proves that q≥T³/8 prevents a live prime from appearing twice on the same shore, where T=(2X+2)/Y. Its sharpness construction uses a≡3 mod 4, b=2a−1, c=(a−1)/2, q=abc. The obstruction still approaches 1/8 with **squarefree q and every primitive quotient gate active**, and the qualifying carrier primes have a positive limiting fraction in the construction's progression for each fixed a.
+
+The factors a,b,c are odd and pairwise coprime. A positive proportion have q squarefree: after writing a=4j+3 these are three primitive linear polynomials with at most three forbidden residues mod ℓ² at each odd prime. Finite CRT gives the positive local product and the elementary large-square union bound closes the limit. Fix such an a≥3, and choose carrier primes p in the unit class mod 2q satisfying bp≡−2 mod a, ap≡−2 mod b, ap≡−2 mod c. Since b−a=2c this admits both starts ap and bp. Their four primitive quotients are p, (ap+2)/(bc), p, (bp+2)/(ac). As p moves in the progression, the two nontrivial quotients are affine polynomials with step coefficients 2a² and 2b².
+
+## Exact gate density among the carrier primes
+
+At ℓ|a, the first quotient is a unit at ℓ and the second forbids one progression-parameter class mod ℓ². At ℓ|b, the roles reverse. At ℓ|c both forbid one each, with distinct classes: a collision would require vℓ(b−a)≥vℓ(c)+2, whereas b−a=2c. At odd ℓ∤q, the two classes of p modulo ℓ² are distinct reduced classes since ℓ∤ab and ℓ²∤(b−a). Conditional on p being prime, their relative count is 2/φ(ℓ²). At ℓ=2 both quotients are odd. The surviving limiting fraction is therefore
+
+    ∏_(ℓ|ab) (1−1/ℓ²) · ∏_(ℓ|c) (1−2/ℓ²)
+          · ∏_(odd ℓ∤q) (1−2/[ℓ(ℓ−1)])  > 0.
+
+For finitely many primes this follows from the prime number theorem in fixed progressions. To remove the prime cutoff M, for M<ℓ≤p_max^(1/4) (and M beyond the fixed prime factors of 2q) use the [Brun–Titchmarsh inequality](https://www.math.columbia.edu/~goldfeld/Brun-Titchmarsh.pdf) on each of the at most two reduced classes modulo 2qℓ². Summing their bounds gives O_q(p_max/[M log p_max]). For ℓ>p_max^(1/4), ignore primality and use the at-most-two residue classes in the progression parameter: summation of O_q(p_max/ℓ²+1) up to O_q(√p_max) costs O_q(p_max^(3/4)+√p_max). This is negligible compared to the prime progression count. Thus p can be arbitrarily large even after all quotient gates are imposed.
+
+Take X=(bp+1)/2 and Y=p−1. Then both starts lie in the octave, both reuse p on the same shore, and T→b as p grows; subsequently q/b³→1/8 along the squarefree a subfamily. This is sharpness of same-shore reuse even after the primitive gates. It does not assert three-row reuse, and it is not a deterministic cancellation statement. Compare the [squarefree sharp cross-root lag](https://github.com/eliottcassidy2000/math/blob/90bfff2c428b1316ce375cf0c68c81504cebf100/research/hardy-twin-chowla-squarefree-sharp-lag-with-primitive-gates.md), where the varying parameter need not be prime.
