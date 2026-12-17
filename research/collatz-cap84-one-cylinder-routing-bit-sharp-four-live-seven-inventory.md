@@ -1,0 +1,19 @@
+# A single cylinder bit makes four live prime tests sufficient through cap 84
+
+On the [9,538 marked rows through cap 84](https://github.com/eliottcassidy2000/math/blob/25bb1b0e0163b2eb5785480e9449e4d4b1bd602f/research/collatz-shared-prefix-double-square-exclusion-through84.md), five coarsely chosen primes are necessary if the same fixed bank must serve every row. This note allows one Boolean function of the **already known original cylinder**, not of a computed residue verdict. Reports are the original joint residue-field masks, with the same-exponent CRT; the menu is the 22 smaller primes and the first shortening prime.
+
+There is exactly one successful cylinder dichotomy up to flipping the bit if each route may use at most four primes. Group A comprises both 5/13 cylinders and 12/13 cylinder 486557943308; group B is the other three 12/13 cylinders. The chart bit by itself cannot do it. On group A use {7,19,41,89}; on group B use {11,47,89,19131877}. Each row then needs at most four prime reports. The stored inventory is **seven** primes, and that is sharp for the budget of four live reports with one cylinder bit. At minimum inventory the B bank is unique and the A bank has three choices: {7,19,41,89}, {7,19,79,89}, and {19,79,89,97}. All share only 89 with the B bank.
+
+These are fixed mask sets per route and do not optimize sequential early stopping, mixed-depth reports, or the cost of reconstructing a lost cylinder label. The distinction is the same as the existing [finite prime-order routing experiment](https://github.com/eliottcassidy2000/math/blob/c2baa19910f3cab6104941c7602b6c73ceeb118e/research/collatz-width84-side-label-ordered-row-and-parity-costs.md), but the targets differ: here the known cylinder actually changes the bank, not just the order of a shared bank. Three archive transfers from the [observation atlas](https://github.com/eliottcassidy2000/abstract-structures/blob/main/cards/kaczynski-observation-gluing-atlas.md): the rooted tournament fiber label (B07) is not the coarse chart type, the covered-strip deficit (C12) is charged across all named groups, and the mixed-cut comparison (A06) retains the inventory after selecting the local optima.
+
+## Exact replay
+
+Enumerate the four-element subbanks once. For each bank and each cylinder mark one bit iff every row in that cylinder is excluded by testing the actual joint masks with generalized CRT. By monotonicity, a route with fewer than four primes may be extended to four for testing the dichotomies. List exact coverage sets, not all their subsets. In the order
+```
+693064755647, 7208444259323, 1525968851543, 2223648235511, 486557943308, 1533077019260
+```
+the 64 bank counts indexed by binary coverage mask, bit 0 first cylinder, are
+```
+7318,439,486,51,84,0,14,0,2,0,0,0,1,0,0,0,248,21,35,3,84,5,8,0,1,0,1,0,0,0,0,0,25,1,10,0,1,0,0,0,0,0,0,0,1,0,0,0,11,0,0,0,4,0,1,0,0,0,0,0,0,0,0,0
+```
+The only proper bipartition coverable by two such masks is mask 19 and its complement 44. The masks 19 and 44 themselves occur respectively three and one times. There are no strict supersets of 44 in the table; the strict superset 51 of 19 occurs zero times (and all other strict supersets also occur zero times). Thus the displayed three and one banks are all possibilities for that dichotomy. In particular neither route can use three primes: it could then be padded to four distinct primes in at least 20 distinct ways while still excluding its whole shore, more than the three or one permitted. Comparing every pair gives inventory seven. This is a finite optimization on the named atlas, not a Collatz descent proof.
