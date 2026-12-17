@@ -1,0 +1,21 @@
+# Fault distance of a complete directed twin-window bank
+
+Use the [cycle-gain criterion](https://github.com/eliottcassidy2000/math/blob/82a969567b4d71ef71f0c100e11e45d4ca60bf07/research/hardy-littlewood-directed-window-holonomy-tournament.md). There is one tapered probe in the chosen direction on every pair of distinct increasing log marks x_0,…,x_(n−1). The distance d is the smallest number of whole channels that can hide a nonzero discrepancy at a named vertex v, where common good readings are given on nearby starts. It is also the smallest erasure set disconnecting v or leaving its component balanced.
+
+Let R,L count right-going and left-going arrows. Then
+    min(n−2,R,L) ≤ d ≤ min(n−1,R,L).
+For n≥5 the following closes the one-unit gap:
+* If min(R,L)≤n−2, then d=min(R,L).
+* Otherwise d=n−1, except when some n−1 vertices are entirely right-going and all arrows incident with the remaining vertex are left-going, or the reflected case. In those exceptions d=n−2.
+
+## The rectangular proof
+
+Isolating a vertex costs n−1 channels; dropping all arrows of one sign costs their number. If fewer than n−1 channels are removed the surviving graph is connected, so any undetectable endpoint vector must have no zero entry. Along surviving arcs all endpoint signs agree, so take positive amplitudes c_i and set y_i=log c_i. Define two coordinates U_i=y_i−x_i, V_i=y_i+x_i. A right arrow passes exactly if its endpoints have equal U; a left arrow passes exactly if equal V. No pair can agree in both coordinates because the log marks differ. Thus the undetectable pattern is a rook placement in a grid of U- and V-levels, with direction selecting the required line.
+
+If a line contains all vertices, at least min(R,L) deletions are needed. Otherwise take a largest line of size k. For k≥2, an outside vertex can share its other coordinate with at most one vertex of the line. So at least (k−1)(n−k) pairs fail. This is at least n−2, with equality only for k=2 or k=n−1. If k≤2, there are at most n passing pairs (two neighbors per vertex); for n≥5 this gives strictly more than n−2 misses. In the remaining equality case the size n−1 line has to be entirely one sign and the outsider has at least one incident arrow of the other sign. Under min(R,L)≥n−1, all its incident arrows must in fact be of that other sign. Choose one of them to keep: position the outsider on the matching V- or U-line (the value y_i at the outsider is free). All n−2 other outward comparisons can then be deleted.
+
+## Best tournament and fault criterion
+
+For every n≥5 choose the two sign counts as evenly as possible. Both then exceed n−1, so d=n−1 at *every* named mark, for arbitrary spacings. This is also attainable at n=4: take right pairs 03,12,01 and the other pairs left. Neither sign contains a triangle. A putative two-deletion balanced graph would need a rectangle whose right sides are the unique right perfect matching, 03 and 12. Opposite sides of this rectangle must have equal mark differences, impossible since 03 strictly contains 12. The optimal distance at n=3 is 1: a triangle with both signs works, but deleting its minority sign hides the endpoint.
+
+With t adversarial whole-channel errors and e named erasures, the named value is sharply recoverable precisely when 2t+e<d. For sufficiency any two fits intersect on a bank with at most 2t+e missing channels. A detecting cycle on that intersection gives the same local square-root estimate via the one-sided averages, applied separately to the monotone fits (their difference need not be monotone). More explicitly each fit's average differs by O(ε/δ) on both sides, and the forward/backward sandwiches compare their point values with O(δ) times a local count-ratio bound; the usual bounded ratio assumption suffices. For necessity take a minimum hiding bank. Use the smooth window alias construction for the surviving channels, erase up to e hiding channels and split the rest into two sets of at most t, making one received word consistent with both alternatives. Integer rounding at late scales changes good channels by a vanishing amount, so no uniform recovery bound can survive. This model corrupts named window channels, not individual prime indicators, and does not settle cancellation for actual twins.
