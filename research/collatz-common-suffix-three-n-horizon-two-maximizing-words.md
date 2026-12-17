@@ -50,3 +50,43 @@ function check(n){
 }
 for(const n of [2,3,4])if(String(check(n))!=="16,12")throw Error("mod-256 check");
 ```
+
+## Classification at horizon \(3n+2\)
+
+There are exactly three maximizing words (again \(n\ge2\)):
+
+| Pass word | Condition |
+|---|---|
+| \((011)^n01\) | \(Z\equiv-23\bmod2^{3n+4}\) and \(x_{3n+2}+y\) is a square |
+| \((101)^n10\) | \(Z\equiv-15\bmod2^{3n+5}\) |
+| \(10(011)^n\) | \(3Z+29\equiv0\bmod2^{3n+6}\) |
+
+First note that a passing odd landing must be \(5,21,\) or \(25\bmod32\), from the three square residues \(0,4,16\) of \(x+y\bmod32\). For the first two cases \(T^2(x)\) is \(4\) or \(0\bmod8\), so cannot pass. For 25 the next landing passes and the one after it fails. In particular an odd singleton cannot be followed by another singleton with just one failure between them.
+
+If the first \(3n\) entries already have \(2n\) passes, use the two words classified above. A prefix \((011)^n\) ends in a pair, so the next entry fails and the last needs a terminal square. A prefix \((101)^n\) ends in an odd pass; the preceding observation says an extra pass can only be the next entry. This is precisely the middle-horizon maximizing class, after which the very last entry fails.
+
+Otherwise the first \(3n\) entries need exactly \(2n-1\) passes and the final two must form a pair. If the first spill fails, the remaining word needs \(2n+1\) passes in \(3n+1\) positions. It must use \(n\) pairs and one singleton with just one failure between runs. The singleton must be odd if it starts at \(x_2\) or immediately after an earlier pair-block. So it cannot precede a pair and must be terminal, contrary to the stipulated final pair.
+
+Thus the first spill passes and the third landing \(x_3\) is odd. The last \(3n\) entries have \(2n\) passes and end with a pair. They either consist of \(n\) pairs with one spare failure, or \(n-1\) pairs and two singleton runs with no spare failure. In the first case the spare failure cannot lie between pairs: the first landing after the preceding pair-block is \(1\bmod4\), so its next landing is even and cannot start the next pair. It must instead be at the beginning, giving \(10(011)^n\). In the second case, the last singleton must precede a pair and so cannot be odd. It cannot follow a pair-block, nor begin the tail (at odd \(x_3\)). It would have to follow the other singleton, which must itself be odd, a contradiction by the first observation.
+
+For the remaining word \(10(011)^n\), the first pass implies \(x_3\) odd, whence \(x_4=(9Z-25)/16\). The pair-block criterion at \(x_4\) becomes \(3Z+29\equiv0\bmod2^{3n+6}\). Conversely that congruence implies \(Z\equiv33\bmod64\), so the first spill passes, the second fails, and \(x_3\equiv3\bmod8\) fails. All \(n\) pairs then pass. This proves the table.
+
+For the first word, \(x_{3n+2}+7=9^n(Z+23)/2^{3n+2}\), again uniform on \(4\mathbb Z_2\) after adding a fixed carry with the prescribed low bits to \(x_{3n+2}\). The conditional terminal square probability is \(1/6\). With fixed representatives on the low seed classes, the total relative seed density of these three words is \((11/3)2^{-3n-3}\). An adversarial or otherwise seed-dependent high carry is not assumed independent in the table of exact criteria.
+
+```js
+function after(n){
+ const L=3*n+2,M=2**(L+8),K=2**(3*n+4),H=2**(3*n+5),J=2**(3*n+6),mod=(x,m)=>(x%m+m)%m;
+ const sq=new Set(Array.from({length:256},(_,j)=>j*j%256)),C=[0,0,0];
+ for(let Z=1;Z<M;Z+=8){
+  const y=mod(23-172*Z,128);let x=Z-5,w="";
+  for(let j=0;j<L;j++){x=x%2?(3*x+1)/2:x/2;w+=sq.has(mod(x+y,256))?"1":"0";}
+  const a=mod(Z+23,K)===0&&sq.has(mod(x+y,256)),b=mod(Z+15,H)===0,c=mod(3*Z+29,J)===0;
+  const hits=w.split("1").length-1;
+  if(hits>2*n+1||(hits===2*n+1)!==(a||b||c)||(a&&w!=="011".repeat(n)+"01")||
+    (b&&w!=="101".repeat(n)+"10")||(c&&w!=="10"+"011".repeat(n)))throw Error(JSON.stringify([n,Z,w,a,b,c]));
+  if(a)C[0]++;if(b)C[1]++;if(c)C[2]++;
+ }
+ return C;
+}
+for(const n of [2,3,4])if(String(after(n))!=="12,32,16")throw Error("mod-256 check");
+```
