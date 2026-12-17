@@ -48,3 +48,41 @@ if(JSON.stringify(run())!=="[[1,[0],3],[5,[0,3,24,42,60],3473],[9,[0,3,18,24,36,
 ```
 
 For the exhibited maximizing sets all starts happen to be multiples of three. A quotient proof of optimality would have to allow repeated projected starts, because distinct physical starts can occupy the same coarse position. This is the [same distinction between retaining and projecting labels](https://github.com/eliottcassidy2000/abstract-structures/blob/4f282875ff01e1027aeb5ddb4ede62ad8cb4a73d/abstract-concepts/sticky-versus-refreshed-fibers-under-symmetric-compression.md) that changes fault identifiability in the Witt model. These are indexed window budgets, not consequences about consecutive prime gaps or the fixed prime-2 wall.
+
+## Two more width-42 tiers by projecting only the top low-digit layer
+
+The exact budgets at coverage 20 and 19 are **68 and 66**. At 20, omit the 13 starts 0,6,…,72. This meets the incidence upper bound 13 on omissions. At 19, one feasible 15-start omission set is
+
+    0,1,4,7,15,19,21,25,33,39,45,49,61,64,67.
+
+To exclude 16 omissions, write A={0,1,2}+3D where D is the set of ternary submasks of (111) on the 27-site circle. At target site 3x+2, a start 3u+i hits exactly when x−u belongs to D, independently of i=0,1,2; the units digit never borrows. Thus the projection of an admissible omission bank is a **multiset** on 27 sites, with at most three copies per start and at most five hits at each site. The exact search below excludes 16 tokens even in that relaxed projection. The exhibited 15-start set verifies the opposite direction on the physical circle; it need not be inferred from a projected witness. This is one more instance where forgetting the phase simplifies an exclusion but cannot justify an existence claim.
+
+```js
+const search=()=>{
+const Z=Array.from({length:27},(_,i)=>i),A=Z.filter(i=>i%3<=1&&Math.floor(i/3)%3<=1&&Math.floor(i/9)<=1),B=Z.map(x=>A.reduce((m,a)=>m|(1n<<BigInt((x+a)%27)),0n));
+const out=[];
+for(const t of [5]){
+ let counter=0;
+ function go(H,can,lo,left,path){
+  counter++;if(!left)return path;if(3*can.length<left)return null;
+  for(let i=lo;i<can.length;i++){
+   const a=can[i],b=B[a];if(b&H[t-1])continue;
+   const r=H.map((x,r)=>r?x|(b&H[r-1]):x|b);
+   const again=path.filter(x=>x===a).length<2;
+   const C=can.slice(i+(again?0:1)).filter(x=>!(B[x]&r[t-1]));
+   const z=go(r,C,0,left-1,[...path,a]);if(z)return z;
+  }
+  return null;
+ }
+ const H=[B[0],...Array(t-1).fill(0n)];
+ for(let k=Math.floor(t*27/8);k>=1;k--){const w=go(H,Z,0,k-1,[0]);if(w){out.push({t,k,w,counter});break;}}
+}
+return out;
+};
+const t=search()[0];
+if(t.k!==15||t.counter!==40998435)throw Error("projected upper bound");
+const S=Array.from({length:81},(_,i)=>i).filter(x=>Math.floor(x/3)%3<2&&Math.floor(x/9)%3<2&&Math.floor(x/27)<2);
+for(const [omitted,cap] of [[Array.from({length:13},(_,j)=>6*j),4],[[0,1,4,7,15,19,21,25,33,39,45,49,61,64,67],5]]){
+ for(let x=0;x<81;x++)if(omitted.filter(b=>S.includes((x-b+81)%81)).length>cap)throw Error("physical lift");
+}
+```
