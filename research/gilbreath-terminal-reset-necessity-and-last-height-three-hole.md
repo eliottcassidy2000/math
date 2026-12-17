@@ -39,3 +39,28 @@ const x=certify([29,10,2,2,0,0,1]);
 if(x.top!==45||x.last!==31||x.R!==6)throw Error("example");
 
 ~~~
+
+## Extended anchored census
+
+The full reset certificate and the endpoint inequality both pass at every genuine append depth 2 through 56,542, ending at prime 699,967 (in the sieve through 700,000). Once the backward radius reaches the largest prime gap already in the prefix, no earlier off-wall edge can fail: absolute differences on the nonnegative off-wall gap triangle never exceed their original maximum. Thus at most 159 entries of the backward list were examined per tested prefix; the longest test was for the append of 671,501. The exact forward right-edge update still uses quadratic time. This extends a finite check, not either of the all-height inequalities.
+
+~~~js
+const N=700001,C=new Uint8Array(N);
+for(let p=2;p*p<N;p++)if(!C[p])for(let q=p*p;q<N;q+=p)C[q]=1;
+const P=[];for(let p=2;p<N;p++)if(!C[p])P.push(p);
+let R=new Int32Array(P.length),T=new Int32Array(P.length);
+R[0]=2;let gapmax=1,sum=2,maxScan=[0];
+for(let d=1;d<P.length;d++){
+ if(d>=2){
+  let a=2,i=d-2;
+  for(;i>=1&&a<gapmax;i--){if(R[i]>a)throw Error("suffix at "+d);a+=R[i];}
+  const scans=d-2-i;if(scans>maxScan[0])maxScan=[scans,d,P[d]];
+  if(P[d]>sum+1)throw Error("endpoint at "+d);
+ }
+ let x=P[d];T[0]=x;sum=x;
+ for(let j=1;j<=d;j++){x=Math.abs(x-R[j-1]);T[j]=x;sum+=x;}
+ if(x!==1)throw Error("wall at "+d);
+ [R,T]=[T,R];gapmax=Math.max(gapmax,P[d]-P[d-1]);
+}
+if([P.length,P.at(-1),...maxScan].join()!=="56543,699967,159,54422,671501")throw Error("census");
+~~~
