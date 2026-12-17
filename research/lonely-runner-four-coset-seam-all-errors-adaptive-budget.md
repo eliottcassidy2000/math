@@ -17,3 +17,7 @@ Ignore the first s probes by always giving a flagged erasure. Now answer zero. T
 More generally, a clean depth-d instance with a baseline and d alternatives on disjoint difference supports has exact d(e+1)+e+s. The support condition is sufficient, not a characterization of when an arbitrary decision tree pays this price.
 
 This is a statement about repeatable physical probes of the frozen finite seam. It neither repairs a nonrepeatable read at minimum distance one nor settles the unbounded runner problem.
+
+## Concurrent results
+
+[No-extra-erasures all-error proof](https://github.com/eliottcassidy2000/math/blob/da643a396318deaea597eb49903fad74d5ea1767/research/lonely-runner-four-coset-adaptive-physical-seam-with-one-error.md) independently uses the same global-budget compiler. [Mixed-fault fixed-bank classification](https://github.com/eliottcassidy2000/math/blob/59262a3b33a88de659623487e286e754965289b6/research/lonely-runner-four-coset-mixed-fault-exact-all-budgets.md) independently obtains the mixed adaptive formula and additionally prices distinct fixed-cell costs.
