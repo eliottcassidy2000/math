@@ -1,5 +1,5 @@
 // Split-envelope verifier adapted from the earlier binary-tail checker.
-// Usage: ./split_toll inclusive_prime_bound bank_size (9 or 11) [extra_depth extra_column]... .
+// Usage: ./split_toll inclusive_prime_bound bank_size (9, 11 or 18) [extra_depth extra_column]... .
 #include <stdio.h>
 #include <stdint.h>
 #include <stdlib.h>
@@ -19,7 +19,7 @@ static int b(U *p,int j){ return (int)((p[j>>6]>>(j&63))&1); }
 static void put(U*p,int j){p[j>>6]|=UINT64_C(1)<<(j&63);}
 static U shr(U*a,int w){return(a[w]>>1)|(a[w+1]<<63);}
 int main(int argc,char**argv){
- if(argc<3 || argc%2==0 || argc>3+2*(MAXFIX-12))return 2;
+ if(argc<3 || argc%2==0 || argc>3+2*(MAXFIX-15))return 2;
  int N=atoi(argv[1]), N0=N;if(N<5||N>100000000)return 2;
 
  unsigned char *z=calloc(N+1,1);
@@ -31,12 +31,13 @@ int main(int argc,char**argv){
  for(int i=0;i<n;i++)raw[i]=f[i]=g[i]=(p[i+1]-p[i])/2-1;
  int r=0,L=n, hmax=0,hit=-1,score=0;
 
- int window=atoi(argv[2]),groups=window==9?4:3;
- if(window!=9&&window!=11)return 2;
- struct Fix core[]={{3,77276},{3,77275},{3,96682},{3,96683},{1,112703},{31,224639},{31,224642},{31,224640}};
+ int window=atoi(argv[2]),groups=window==11?3:4;
+ if(window!=9&&window!=11&&window!=18)return 2;
+ struct Fix core[]={{3,77276},{3,77275},{3,96682},{3,96683},{1,112703},{31,224639},{31,224642},{31,224640},{31,224638},{31,224643},{31,224644},{31,224645},{31,224633},{31,224650}};
  struct Fix optional[4][3]={{{3,152064},{4,152065}},
    {{7,209984},{8,209983},{11,209984}},{{1,218231},{0,218232}},
    {{31,224640},{30,224641},{15,224649}}};
+ if(window==18){optional[3][0]=(struct Fix){31,224651};optional[3][1]=(struct Fix){29,224653};optional[3][2]=(struct Fix){27,224655};}
  int ranks[]={2,3,2,3};
  int R=32;
  int *all=malloc(n*sizeof(int));
@@ -54,7 +55,7 @@ int main(int argc,char**argv){
   }
   for(int a=0;a<(group<0?1:ranks[group]);a++){
    memcpy(f,raw,n*sizeof(int));memcpy(g,raw,n*sizeof(int));
-   memcpy(fix,core,sizeof core);nf=window==9?5:8;
+   memcpy(fix,core,sizeof core);nf=window==9?5:window==11?8:14;
    for(int i=3;i<argc;i+=2){
     int row=atoi(argv[i]),col=atoi(argv[i+1]);
     if(row<0 || row>=R || col<0 || col>=n-row)return 3;
