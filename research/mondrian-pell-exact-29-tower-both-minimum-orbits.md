@@ -1,0 +1,17 @@
+# The 29-adic digits on both minimum Mondrian Pell orbits
+
+The [one-branch depth-one result](https://github.com/eliottcassidy2000/each-problem/blob/05714a1f4de40fc294454135c29c5828618a4ef7/mondrian/square-axis-pell-exact-29-mark-log-rounding.md) extends to every depth and both branches, without recursive searches. On the taller minimum gap 768, take the two complete seeds (±87,136) and the common integral Pell unit E=202119548401+470172621√184800. Number the steps by j, keeping the positive-root tail. Then
+
+    v29(x_j) = 1 + v29(4j ± 1),    v29(y_j)=0.
+
+Thus the square scale x_j² always has *even* valuation. Exact depth 2r (r>=1) retains one progression modulo 29^(r−1) on each branch and deletes one of its 29 refinements. On the plus branch the root of 4j+1 modulo 29^m is (29^m−1)/4 (its whole base-29 word is 7s); on the minus branch use its negative. At depth one the deletions are 7 and 22 mod 29. On the two wider-minimum seeds (7008,±10955), neither has the 29-mark at any step, because E acts as identity mod 29 and 7008 is a unit.
+
+## Why all digits are forced
+
+Use W=√(672/275) over the unramified 29-adic quadratic algebra (or its split form), and let y0 be the 29-adic square root of 32/275 congruent to 136. Hensel applies since 136 is a unit and 275·136²−672·87²=32. Set α=(136+87W)/y0. Its conjugate is α^−1. Also 136−y0 has valuation exactly two since (136−y0)(136+y0)=W²·87²; hence v29(α−1)=1. Direct binomial expansion gives **E=α⁴**, interpreting √184800=275W. On the two seed orbits the normalized torus coordinate is α^(4j+1) or α^(4j−1). Extracting the difference with its conjugate gives the x coordinate, up to a unit. The binomial lifting identity v29(α^m−1)=1+v29(m) for nonzero integers m, also applied to 2m, proves the formula. The sum with the conjugate gives y≡136 mod29. This is the exact algebra behind the repeated digit, not a numerical extrapolation.
+
+## Both-branch rounding law
+
+In log area-budget units let L0=4·29^(r−1) log E. Before deleting the exact-depth holes, the two branches give two arrival marks per L0 with complementary spacings δ and L0−δ. Repeating this weak bank 29 times and enforcing exact depth removes **two nonadjacent marks**, not a merged pair. For r=1 their copy indices are 7 and 22; for r>=2 the two base residue representatives are n=(29^(r−1)−1)/4 and 29^(r−1)−n, and the deletions fall in copies 7 and 21. Thus the final period 29L0 has 27 gaps δ, 27 gaps L0−δ, and two gaps L0. The mean log wait is [27δ²+27(L0−δ)²+2L0²]/(58L0). This is the rounding law restricted to the two minimum-gap packets; it does not describe which competing larger-gap packets win the whole frontier.
+
+Related proof moves: the [Collatz mod-19 Pell receipt](https://github.com/eliottcassidy2000/abstract-structures/blob/main/concepts/guarded-computation/collatz-square-join-pell-mod19-three-realized-cells.md) marks an exponent rather than evaluating huge coordinates; the [finite named Paley windings](https://github.com/eliottcassidy2000/math/blob/1927d6b7aba3d6a5c886eb3219130659a818eeda/research/paley-seven-selected-winding-all-integral-directions-and-large-moduli.md) distinguish genuine missing directions from a folded read; and the [affine 29 rounding](https://github.com/eliottcassidy2000/math/blob/659f81e75d0c653e77940661b19f1e9e4d9b0ed3/research/mondrian-prime-frontier-two-deletion-rounding-law.md) provides the contrasting additive clock. No global shtuka descent is inferred.
