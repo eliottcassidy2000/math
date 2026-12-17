@@ -28,6 +28,14 @@ For any larger prime q, the ramp uses at most (q+1)/2 residues of the quadratic 
 
 For either tape, reserve one distinct auxiliary prime larger than the span for each undesired odd position inside the window. Force the start by CRT so that this position is divisible by its reserved prime. No designated offset collides with one of those positions modulo its assigned prime. Together with the wheel residues, this gives one progression for the start. Its designated linear forms have no fixed prime divisor: outside the CRT modulus this follows from all-prime admissibility, and inside it follows from the reserved nonzero residues. The prime-tuples conjecture would give infinitely many starts with all designated forms prime; for sufficiently large starts every reserved position is composite. Thus the conditional windows really are consecutive. This does not establish primality or consecutivity unconditionally.
 
+## Stronger form: joint admissibility at a fixed separation
+
+[An independent 11-gap trigram example](https://github.com/eliottcassidy2000/math/blob/07537d57e0212366d3b74de95970f5d6ea633a47/research/littlewood-gilbreath-trigram-alias-common-all-prime-wheel.md) has a joint all-prime wheel. The ramp also has a joint version for **every k and d**. Replace W by the product of odd primes ≤8L+13 and put the second window at any positive separation D divisible by 2W and exceeding the common span. At wheel primes the common start residues still work. At 2 all offsets are even.
+
+At a larger odd prime q, the two ramp images are contained in two translates of the full quadratic image (z²+3)/2. A point outside both images corresponds to simultaneous nonsquares x and x−2D. If 2D=0 modulo q the missing count is (q−1)/2. Otherwise the sum over all x of (1−χ(x))(1−χ(x−2D))/4 is (q−1)/4: the two linear character sums vanish and the cross sum is −1. For that cross sum, write the equation y²=x(x−2D) as (x−D−y)(x−D+y)=D²; there are q−1 ordered factor pairs. At most 1 in total in the indicator sum comes from the two zero arguments, so at least (q−5)/4 residues lie outside both images. Adding both initial points and both tails uses at most 2(L+1) extra residues, strictly fewer than (q−5)/4 because q>8L+13. Thus the **union** of the two translated designated sets is admissible at every prime.
+
+Reserve composite positions in both disjoint windows simultaneously using distinct auxiliary primes greater than D plus the span. The prime-tuples conjecture applied once to the whole union then produces paired consecutive-prime windows at the *fixed* separation D. It is still conditional, and is not an unconditional actual-prime construction.
+
 ## Exact small replay
 
 ```js
