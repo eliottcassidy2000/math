@@ -1,0 +1,37 @@
+# Ordered permutation counts recover every Heisenberg field partition
+
+Extend the [two-pencil Latin trade](https://github.com/eliottcassidy2000/math/blob/9cba91573b4847bfc14e671d95138627f7d54b32/research/latin-tournament-same-smith-and-order-spectrum-heisenberg-pencil.md). The [older signed exterior comparison](https://github.com/eliottcassidy2000/math/blob/6488ce4cb286608f51df08e5f563d335ffe260c7/research/ramanujan-regular-exterior-defects-recover-even-order-spectrum.md) sees element-order counts; the [ordered multiplication register](https://github.com/eliottcassidy2000/math/blob/7ae56c61cfc729c23f46d8ebd724d43b2a7fac88/research/heraclitus-latin-tournament-nonabelian-return-invisible-to-all-smith-tests.md) sees more. Here that extra information is priced for every pair of field partitions, not just split versus irreducible in degree two.
+
+Fix an odd prime p, total D, and a partition λ=(d₁,…,d_l) of D. Put G_λ=∏ UT₃(F_(p^d_i)). All groups here have order p^(3D), exponent p, and abelianization C_p^(2D). Thus their normalized selected Latin sheets share the additive Smith data and numerical regular-exterior layers of the original comparison (also after adjoining C₂, which makes the common dyadic exterior defects nontrivial). Write H_λ(N)=|Hom(G_λ,S_N)| for actions on named ports.
+
+## First differing action size and exact signed gap
+
+For two different partitions of the same D let a be the smallest part size whose multiplicity differs, and let Δ be that multiplicity in λ minus its value in μ. Then H_λ(N)=H_μ(N) for N<p^(a+1), and at N=p^(a+1) the signed difference is exactly
+`Δ · ((p^a−1)/(p−1)) · p^(2D−a) · ∏_(j=1)^a (p^j+1) · (p^(a+1)−1)!`.
+The same first difference and same size hold after adjoining C₂. For example over F₃, degrees (2,2) versus (4) first separate on **27** ports, with 233,280 extra based stabilizers on the split side (multiply by 26! for named actions). This is not the previous nine-port first gap: that one exposes degree-one factors.
+
+### Proof
+
+Write W=∏ F_(p^d_i) additively for the center and commutator, and V=G/W of dimension 2D. Use the alternating determinant group law with the commutator divided by two. For H≤G let L=(H∩W)^⊥⊂W*, t=dim L, and U the projection of H to V. Then the index exponent k satisfies `k=t+codim U`. Every ℓ∈L defines an alternating form ℓb which vanishes on U. If ℓ has nonzero components on factors indexed by J, that form has rank 2∑_(i∈J)d_i: on one active factor the determinant in its second variable ranges over its entire field for each nonzero first variable, so a nonzero functional gives a nondegenerate pairing there. Consequently `codim U≥∑_(i∈J)d_i`.
+
+For k≤a, every such stabilizer must therefore contain the centers of **all factors of degree ≥a**. The quotient by these centers is the common product of the unchanged smaller factors and a fixed elementary abelian group, so all these actions coincide in number. The same common quotient counts the actions at p^(a+1) that still kill those centers. Any additional actions at p^(a+1) must have one transitive p^(a+1)-orbit; all smaller orbits kill those centers. On that orbit the codimension inequality forces t=1 and ℓ supported on **one degree-a factor**, with U maximal isotropic for ℓb. For each such factor there are (p^a−1)/(p−1) lines of ℓ. Each U contains the radical of dimension 2D−2a, and is determined by a Lagrangian in the active 2a-dimensional symplectic space. There are ∏_(j=1)^a(p^j+1) such Lagrangians: count pairs of a line in a Lagrangian in two ways, quotient by that line inside its orthogonal complement, and induct. Over each U, the subgroups with given H∩W are graphs of arbitrary linear maps U→W/(H∩W), since the projected commutator term vanishes there. This contributes p^(2D−a). A transitive action on named ports with a given stabilizer of port 1 has (N−1)! labelings. For C₂×G, any new action restricts to a transitive G-action on p^(a+1) points; its permutation centralizer acts freely and hence has odd order, so the extra C₂ acts trivially. This proves the formula.
+
+## Exact faithful permutation degree
+
+For completeness the least degree of a faithful permutation action of G_λ is `Σ_i d_i p^(d_i+1)`. To attain it, use one independent center functional at a time, grouped into bases of the duals of the field factors, and for a functional supported on factor i use the maximal isotropic construction of index p^(d_i+1). The resulting action is faithful since its kernel meets W trivially and every nontrivial normal subgroup of a finite p-group meets the center (use the class equation on that subgroup).
+
+For the lower bound the spaces L_j from the orbit stabilizers must span W*. Select a basis from their union. For each orbit with t_j=dim L_j>0 let b_j be the largest field degree appearing in any vector of L_j. From the isotropic bound, the orbit costs at least p^(t_j+b_j), which is ≥t_j p^(b_j+1). So its cost covers p^(degree+1) for each chosen basis vector from L_j, where degree of a vector means the maximum degree of an active factor. For any degree cutoff b, at least the dimension of the factors of degrees ≥b many basis vectors have degree ≥b (project to that space). Taking the weighted sum over cutoffs shows the basis costs at least Σ_i d_i p^(d_i+1). This lower bound covers orbits that kill several central coordinates at once.
+
+## Frobenius and the limit of the comparison
+
+Upon scalar extension of the marked commutator algebra to F_(p^r), a degree-d part splits into gcd(d,r) parts of degree d/gcd(d,r) over the new base. This follows by the r-th Frobenius on the d embeddings, whose cycles are those exact lengths. Apply the same theorem with base prime power p^r by describing actions for the resulting group over its prime field, i.e. replacing each resulting degree e by the **absolute** degree re and keeping p in the formula. The new ordinary permutation action is on the scalar-extended group, not just a relabeling of the original one. The first separating read therefore detects the first differing field factor size, not just the presence of a generic noncommuting loop. This is a finite registered dictionary; it does not supply cross-place gluing or a physical pressure realization.
+
+The lightweight replay checks the location of the first differing commutator-rank coefficient using ∏_i(1+(p^(d_i)−1)z^(d_i)) for 5,166 partition comparisons, and checks the two stated stabilizer gaps. It is not an exhaustive search of full permutation groups.
+
+```js
+function parts(n,a=1){return n===0?[[]]:Array.from({length:n-a+1},(_,i)=>a+i).flatMap(x=>parts(n-x,x).map(w=>[x,...w]));}
+function rankHalfCounts(p,d){let a=[1n];for(const k of d){const w=BigInt(p)**BigInt(k)-1n,b=Array(a.length+k).fill(0n);for(let j=0;j<a.length;j++){b[j]+=a[j];b[j+k]+=w*a[j];}a=b;}return a;}
+function loss(p,D,a,delta){let q=BigInt(p),b=(q**BigInt(a)-1n)/(q-1n)*q**BigInt(2*D-a)*BigInt(delta);for(let j=1;j<=a;j++)b*=q**BigInt(j)+1n;return b;}
+let pairs=0;for(const p of [3,5,7])for(let D=2;D<=10;D++){let P=parts(D), V=P.map(d=>rankHalfCounts(p,d));for(let i=0;i<P.length;i++)for(let j=0;j<i;j++){let a=1;while(P[i].filter(x=>x===a).length===P[j].filter(x=>x===a).length)a++;for(let b=0;b<a;b++)if(V[i][b]!==V[j][b])throw Error("earlier coefficient");let t=P[i].filter(x=>x===a).length-P[j].filter(x=>x===a).length;if(V[i][a]-V[j][a]!==BigInt(t)*(BigInt(p)**BigInt(a)-1n))throw Error("first coefficient");pairs++;}}
+if(loss(3,4,2,2)!==233280n||loss(3,2,1,2)!==216n)throw Error("gap examples"); console.log({pairs});
+```
