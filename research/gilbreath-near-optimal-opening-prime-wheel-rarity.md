@@ -29,4 +29,16 @@ For each odd p≤z, the range of j contains a full residue system. Since Y≥X a
 
 For the stated density conclusion, π(z)≫z/log z, which dominates log log X when z grows faster than (log log X)(log log log X), whereas log(N³ log X)=O_A(log log X). This is compatible with full wheel admissibility: there are admissible classes, but their fraction shrinks exponentially in the number of tested primes.
 
-A further refinement would retain the midpoint polynomial too. Away from primes dividing its discriminant difference with the endpoint polynomial, its simultaneous nonresidue test removes about three quarters of the classes instead of half. Uniform treatment of the primes dividing that marked difference and the profile count is a separate step. None of the bounds reaches the prime-2 wall.
+The next section retains the midpoint polynomial too and averages the primes that divide the marked difference. None of the bounds reaches the prime-2 wall.
+
+## Keeping both quadratic tracks gives a quarter-density wheel
+
+The midpoint polynomial improves the exponential base. The refined bound, with the same range and z, is
+```
+O_C(N³ log(2N) log X · 4^(-π(z))).
+```
+For a low-first block the midpoint polynomial is Y+2L+j²+(2(L+H)−3)j. For high-first it is Y+2H+j²+(2(L+H)+3)j. Their respective discriminant differences from the pair endpoints are δ_−=8(1−2L−H) and δ_+=8(1+2L+H). Both are nonzero and O_C(N). At every p≥7 with p≤z, both tracks traverse a complete residue system by the choice of c_C. If p∤δ, the [exact simultaneous nonresidue count](https://github.com/eliottcassidy2000/math/blob/82557bb45f6c483fb0c631f821e0e75718240496/research/gilbreath-dyadic-opening-gate-fully-admissible-sharp-span.md) is (p−3+χ(δ)+χ(−δ))/4 ≤ p/4. At a prime dividing δ the local fraction is at most 1/2. Omitting 2,3,5 changes the product only by an absolute constant. Thus the CRT fraction is at most O(4^(−π(z))·2^ω(|δ|)) for a given orientation and ordered pair L,H.
+
+This divisor penalty can be summed over the profiles rather than bounded by its worst value. For each δ/8 there are O_C(N) ordered pairs giving it, and Σ_(n≤cN)2^ω(n) ≤ Σ_(d≤cN)floor(cN/d) = O_C(N log(2N)), by counting squarefree divisors and then dropping the squarefree condition. Hence all profiles together contribute O_C(N² log(2N)) in divisor weights. The interval endpoint factor and the O(N) possible original starts per marked stretch are unchanged. This proves the quarter-density bound without modeling any statistical independence of nearby primes.
+
+The two bounds are complementary at small z, where the original estimate need not pay the logarithmic divisor weight. At growing z the refined estimate captures both quadratic tracks and discounts only the explicitly exceptional primes. It remains a rarity theorem, not an exclusion of the near-minimum shape.
