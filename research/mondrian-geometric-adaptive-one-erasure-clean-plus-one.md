@@ -108,3 +108,25 @@ return critical.map(c=>{
 const T=replay();
 if(T.map(x=>x[2]).join()!=='0,2,3,3,3,4,5,6,7,8,8,9,9,10,10'||T.slice(1).some(x=>x[2]!==x[1]+1))throw Error('adaptive erasure spectrum');
 ```
+
+## Same feedback gain for uncapped residue reads
+
+With width/half-height reports mod 8192 and no area cap, use the full two terminal-collapsed contact graphs. The [fixed-bank theorem](https://github.com/eliottcassidy2000/abstract-structures/blob/11724ed80d8235211961fbcf53540d736492a839/research/mondrian-24-sparse-residue-reads-versus-directed-certificates.md) identifies their cut generators and proves 12 clean reads are necessary and sufficient, versus 15 fixed with an erasure. Exactly the same replacement criterion gives **13 adaptive**, sharp by the one-erasure lower bound. In the replay above replace the filtered cut family by `const D=minimal([...X.keys(),...Y.keys()]);`, then check `adaptive(D,12)`. It yields 21504 minimum clean banks and this successful order:
+```
+1,3,5,7,9,10,11,14,15,16,19,21
+```
+Verifiable fallback list, in the same notation as above:
+```
+1     2,4,6,7,9,10,11,14,15,17,19,20
+3     4,6,7,9,10,11,14,15,17,19,20
+5     6,7,9,10,11,14,15,17,19,20
+7     8,9,10,11,14,15,17,19,20
+9     10,11,12,14,15,17,19,20
+10     11,14,15,17,18,19,20
+11     13,14,15,17,19,20
+14     15,17,19,20,22
+15     16,17,19,20
+16     17,19,20
+19     20,21
+21     24
+```
