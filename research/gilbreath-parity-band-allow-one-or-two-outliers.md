@@ -26,7 +26,7 @@ For all eligible endpoints through 1,000,000, with P=256 and eight high blocks:
 | [768,1792) | 356 | 337 | 47,521 |
 | [1024,2048) | 455 | 434 | 993,893 |
 
-For the last row at its relaxed minimizer, the exact-colour cost would be 464. Retaining just one output exception, at depth 6·256+16=1552, saves 30 raw reads there; subtracting the minima from different endpoints would hide this. The script checks 3,376 small bands/tapes against exhaustive physical edit search for zero, one, and two allowed outliers. The large census is for one outlier only.
+For the last row at its relaxed minimizer, the exact-colour cost would be 464. Retaining just one output exception, at depth 6·256+16=1552, saves 30 raw flips there; subtracting the minima from different endpoints would hide this. The script checks 3,376 small bands/tapes against exhaustive physical edit search for zero, one, and two allowed outliers. The large census is for one outlier only.
 
 ## Replay
 
