@@ -1,0 +1,28 @@
+# What every exterior orientation defect knows about a finite group
+
+The [dyadic exterior-face law](https://github.com/eliottcassidy2000/math/blob/36b30433dd8e0c71b0212da09e0800bc4f132308/research/tournament-exterior-face-orientation-dyadic-invariant-defect.md) determines the lost invariant orientations of regular 2-groups. The orbit-level read extends to *every* finite group. It recovers the entire even-order element spectrum, but cannot recover named multiplication. The distinction is useful in the Latin tournament dictionary: the determinant sign is part of the marked carrier, but is not by itself the ordered transport register.
+
+## Signed orbit difference and exact inverse
+
+Let G act regularly on itself, N=|G|, and a_d be its number of elements of order d. For k-subsets, let U_k count all unoriented orbits, R_k denote the rank of the G-invariants in the exterior power ∧^k Z[G], and B_k=U_k−R_k. Each good orbit contributes an integral signed orbit sum to R_k. A bad orbit has an orientation-reversing stabilizer and contributes zero there. Over Z/2^j it contributes one extra Z/2 for every j≥1, since a sign-changing coefficient is killed by multiplication by 2. The extra coefficient at precision j+1 reduces to zero at j. Thus B_k has an actual precision interpretation.
+
+Over Q the invariant rank is the average trace; ordinary orbit count is the average unsigned fixed-face count. A group element of order d has N/d equal cycles of size d. It fixes a k-subset only when d|k, in which case there are binom(N/d,k/d) choices, each with orientation sign (−1)^(k−k/d). Thus
+```
+ U_k = (1/N) Σ_{d|gcd(N,k)} a_d binom(N/d,k/d),
+ B_k = (2/N) Σ_{d|gcd(N,k), d even, k/d odd} a_d binom(N/d,k/d).
+```
+At k=0 all face stabilizers are harmless. Equivalently the B generating polynomial is the average, over even-order elements only, of (1+z^d)^(N/d)−(1−z^d)^(N/d). This is a signed specialization of the cycle-index move: compare [Royle et al., Lemma 3.1](https://arxiv.org/pdf/2204.01947), which follows a vertex cycle to an arc-reversing orbit, and the archive's [October twisted Burnside and Sylow refinement](https://github.com/eliottcassidy2000/math/blob/d5c80ed23f810a0f78387a2a5ee5a3ba81291328/01-canon/theorems/THM-4721-twisted-burnside-on-odd-fixed-point-sets-sylow-refinement-of-even-graphs-and-tournaments-components-walsh-basis.md). The averaging here is for exterior faces of a fixed regular action, not an enumeration of all unlabelled tournaments.
+
+For even divisors k of N in increasing order, the coefficient multiplying a_k in B_k is 2/k. Subtract the contributions from proper divisors and solve. Hence given N, the whole dyadic defect sequence is **equivalent information to the even-order element histogram**. If U is also read, all the a_d are recovered by the same triangular inversion, now with multiplier 1/k. No selection or pairing of group elements is required.
+
+There is also a complement test: if the Sylow 2-subgroup is not cyclic, then every element acts evenly on the full regular vertex set, so taking complements preserves the orientation sign of every fixed face and B_k=B_{N−k}. If N is even and the Sylow 2-subgroup is cyclic, one element acts oddly on the full regular set, and B_0=0 but B_N=1. The same palindrome holds automatically at odd N.
+
+## Do not confuse physical faces with orbits
+
+For general N a bad face may be fixed by several cyclic 2-subgroups of order 2^v₂(k). The physical count, if wanted, is the union of their fixed-face families. Indeed the 2-primary part of any bad stabilizer element also reverses the orientation. Intersections of fixed-face families are the fixed faces of the generated subgroup H, and number binom(N/|H|,k/|H|) if |H| divides k and zero otherwise. This gives exact finite inclusion-exclusion, not the dyadic product formula. In regular S₃ at k=6 the whole face is bad once, not three times as a sum over the three involutions would suggest. Exhaustive subset-orbit checks for regular S₃, A₄ and the order-12 dihedral group agree with the trace formula.
+
+## Identical exterior and precision reads, different multiplication
+
+Compare G₁=C₂×C₃³ and G₂=C₂×UT₃(F₃), where UT₃ is the upper unitriangular group of rank three. The two order-27 factors both have exponent three and hence 1 identity and 26 elements of order three. After taking the product with C₂ both histograms are a₁=1, a₂=1, a₃=26, a₆=26, all others zero. Consequently every U_k and R_k agrees, as does the count and next-precision vanishing of all the extra dyadic bits in every degree. This is agreement of the numerical exterior reads, not a claimed equivariant identification of all marked face bases.
+
+But retaining the ordered relations and asking for actions on three named permutation ports separates them. Any homomorphism sends the C₂ generator to the identity or to a transposition. In the identity case, the order-27 factor must land in the unique C₃ inside S₃. The two abelianizations are C₃³ and C₃², so this contributes 27 versus 9. For each transposition, its centralizer is C₂ and the order-27 factor must be killed, giving three more in either case. The exact counts are **30 versus 12**. With two named ports each count is two, so three is the first separating size for this example. This complements the [selected Latin-sheet dihedral/quaternion comparison](https://github.com/eliottcassidy2000/math/blob/7ae56c61cfc729c23f46d8ebd724d43b2a7fac88/research/heraclitus-latin-tournament-nonabelian-return-invisible-to-all-smith-tests.md): even adding *all* numerical exterior-defect layers to the shared order data still does not give a substitute for named ordered relations. This is a finite regular-action model, not a physical realization by Neményi stresses.
