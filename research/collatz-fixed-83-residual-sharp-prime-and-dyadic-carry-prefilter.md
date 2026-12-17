@@ -97,3 +97,26 @@ for(const [i,p,d,H,V,W] of [[0,131071,131072,131072,[70302,92265],32767],[1,5119
  if(count!==W||V.some(z=>sq[(f*z+g+h*md(co))%p]))throw Error("carry gate");
 }
 ```
+
+## Prefix pruning with only the known final odd count
+
+The two carry gates together reject both residual prefixes by length **80** if we impose final odd count 54 and range over all suffixes, even those not known to be integrally legal. At length 79 each prefix has four completions with that count. The two gates reject three completions of the first prefix and two of the second, so neither prefix can be pruned using only this relaxed suffix test at 79. The length-80 case is degenerate but useful: the three remaining moves are all forced even by the final odd count. No assertion about pruning earlier after reimposing other tape constraints is needed.
+
+```js
+const maker=(i,p,V)=>{
+ const q=BigInt(p), md=x=>Number((x%q+q)%q),F=BigInt(R[i].F),ca=BigInt(R[i].t[6]),P=14755320499n;
+ const a=md(F*BigInt(R[i].A)),b=md(F*ca*92064214136n),d=md(F*16n*P);
+ const S=new Uint8Array(p);for(let j=0;j<p;j++)S[j*j%p]=1;
+ return c=>V.every(y=>!S[(a*y+b+d*md(c-7n*3n**54n))%p]);
+};
+const gates=[maker(0,131071,[70302,92265]),maker(1,51199,[16494,10296])];
+function prefix(w,z){
+ let c=-14n,h=0;for(const bit of w.slice(1,z)){c*=2n;if(bit==="1")c-=3n**BigInt(h++);}
+ let n=0,r=0;
+ function go(j,h,c){if(h>54||h+83-j<54)return;
+   if(j===83){n++;if(gates.some(f=>f(c)))r++;return;}
+   go(j+1,h,2n*c);go(j+1,h+1,2n*c-3n**BigInt(h));}
+ go(z,h,c);return [n,r];
+}
+if(String(R.flatMap(t=>[prefix(t.t[4],79),prefix(t.t[4],80)]))!=="4,3,1,1,4,2,1,1")throw Error("prefix");
+```
