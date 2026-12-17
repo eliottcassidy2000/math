@@ -68,3 +68,31 @@ for(const [k,n,c] of [["1010",60,84],["1001",58,139],["1100",66,-224]]){
 }
 console.log("twenty-odd",B.slice(0,8),"fourteen-odd",Object.fromEntries(Object.entries(A).map(([k,a])=>[k,a.length])));
 ```
+
+## Cross-prime calibration and an arithmetic checksum
+
+Using the same shift at both 65,537 and 8,191, the minimum absolute shift is −467, when each read may have its own polarity. At −467, square means three halvings at 65,537, but two at 8,191. If the polarity must agree, the first shift is +2527 and square means two halvings at both. The count 8,193 at 65,537 is for strict nonzero characters; counting zero as nonsquare adds exactly the shifts 38,610 and 47,332.
+
+A check on the seed reconstruction at 65,537 is that the inverse of 3,490,978,705 is **19,577**: reduce the base before exponentiating if using binary64 arithmetic. Beginning the repeated squaring with the unreduced integer loses exactness. The stated tables use BigInt throughout the Pell and inverse computation.
+
+```js
+const P=[65537,8191];
+const G=[[[7615,37517],[18205,26927]],[[4415,5022,3518,5919],[220,1026,217,1029]]];
+const T=P.map(p=>new Set(Array.from({length:p-1},(_,i)=>(i+1)**2%p)));
+const chi=(i,x)=>{let p=P[i],r=(x%p+p)%p;return r===0?0:T[i].has(r)?1:-1;};
+if(3490978705n*19577n%65537n!==1n)throw Error("inverse");
+function flag(i,s,weak=false){
+ const [a,b]=G[i].map(R=>R.map(x=>weak?(chi(i,x+s)===1?1:-1):chi(i,x+s)));
+ return a[0]&&a.every(x=>x===a[0])&&b.every(x=>x===-a[0])?a[0]:0;
+}
+const found={};
+for(let j=0;j<=4473;j++)for(let s of j?[j,-j]:[0]){
+ const [a,b]=P.map((_,i)=>flag(i,s));
+ if(a&&b)found[[a,b]]??=s;
+}
+if(found["-1,1"]!==-467||found["1,-1"]!==2200||found["1,1"]!==2527||found["-1,-1"]!==4473)
+ throw Error("common shifts");
+const extra=[];
+for(let s=0;s<P[0];s++)if(flag(0,s,true)&&!flag(0,s))extra.push(s);
+if(extra.join()!=="38610,47332")throw Error("zero convention");
+```
