@@ -1,0 +1,19 @@
+# A binary drive flushes its maximum carry up to the last-one depth
+
+This extends the [cap-two gated circuit](https://github.com/eliottcassidy2000/math/blob/59b099c85fcb41da4a193f4a17df4405cad27c16/research/gilbreath-cap-two-exact-linear-carry-cap-three-switch.md) without requiring conditional linearity, and complements the [integer cascade ones budget](https://github.com/eliottcassidy2000/math/blob/109d2729448e789d5cd4a9254d134371571deb13/research/gilbreath-integer-cascade-binary-flush-pascal-ones-budget.md). Consider D cumulative absolute-difference passes, with arbitrary initial register values in {0,...,H}, H≥2, and a finite binary drive. Write
+```
+a_j(t) = |a_j(t−1) − a_(j−1)(t)|,  a_0(t)=x_t in {0,1}.
+```
+Number input columns from 1. Let L be the last position of a 1 in the drive, or zero if there is none. At the end, every register through depth min(L,D) is guaranteed ≤H−1. If L<D, there is an initial state for which register L+1 still equals H. Thus this is an exact worst-case prefix theorem. At H=2 it gives a sharp universal binary reset: the word must contain a 1 at or after position D. At general H, a succession of H−1 ones, each at least D positions after the previous designated one and the first at position ≥D, is enough for a binary reset; no optimality is claimed for that multi-rung bound.
+
+## Upper bound: a corridor of multiples
+
+All values stay ≤H. An output equal to H can only come from predecessors H and 0. Follow the H predecessor back from any occurrence of H in column t to an initial register at time zero, since a binary input cannot itself supply H. This gives a forward monotone path of H's. Let R_s be the greatest depth it reaches in column s, including any vertical moves after entering that column. The horizontal entry to column s takes place at depth R_(s−1). The other predecessor there is zero. Hence the current values from depth R_(s−1)−1 to R_s are all multiples of H: the first is zero and the rest are on the path.
+
+Induct on s to show that **every** value at depths max(0,R_s−s) through R_s in column s is a multiple of H. For s=0 this is the source. For the induction, start at current depth R_(s−1)−1. Whenever the old and current values at depth j are both multiples of H, so is the current input from depth j−1, by the absolute-difference equation. The preceding column's corridor therefore extends the current block downward at least to max(0,R_(s−1)−s), which is no higher than max(0,R_s−s). In particular, if t≥R_t, the input x_t would be a multiple of H. It cannot be 1. At column L no H can occur in the first L registers; that prefix stays below H on later binary updates, since each absolute difference only uses the same prefix. This proof uses integer divisibility, not the parity of H or the parity of a path count.
+
+## Sharpness: a retained maximum
+
+If L<D, use binary initial values in the first L registers and choose them so that their states are all zero immediately after column L. This is possible: the binary update is an invertible affine map on the previous register vector. In its backwards form, a value at depth j can feel the input row only after j backward steps. More explicitly, at k backward steps from the zero column L, all depths greater than k are still zero, by a one-step induction. Hence the output of the L-th register is zero throughout columns 1,...,L. It remains zero thereafter under the all-zero suffix. Initialize register L+1 to H. It only sees zeros from below and keeps H to the end. If L=0, use the zero drive directly with the first register initialized to H.
+
+Replay tested 1,702,398 word/state cases, using H=2,...,5, D=1,...,5, and every word of length 0 through D+1. All guaranteed prefixes were free of H; every shorter last-one depth admitted the claimed retained H on the following register. This is a statement about the supplied finite binary drive. Real prime gaps are not asserted to supply such a drive or its requisite timing.
