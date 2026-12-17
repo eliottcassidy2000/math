@@ -55,3 +55,25 @@ At lag 1024 the cyclic count stays 24, which is close to this fixed-marginal ref
 18, 25, 27, 24, 20, 16, 22, 23, 24, 28, 29, 38, 33, 27, 22, 22, 16
 ```
 The wrap is an artificial control, not a claim about additional consecutive prime windows. Equality of even the full word marginals does not give equality of named-lag counts. Conversely this narrow set of lags and their mean do not show any asymptotic mixing or a special lag-1024 effect. At h=0 this control applies directly to the triple-zero event because C=A XOR B; when h>0 it controls only the two source windows, and a separate conditional boundary-strip test is needed.
+
+## Controlling the boundary fingerprints as well as the word marginals
+
+For a length-(w+h) word U define its width-w fingerprint F(U)=Δ^h U. At every i use the fat word U at i and V at i+P. The three-window event is exactly
+```
+first_w(U)=0,   last_w(V)=0,   F(U)=F(V).
+```
+This uses the dyadic factorization directly, so it also holds when the source and boundary strips overlap. For unrestricted cyclic rotations of V's origin through the same finite tape of M sites, let L_f count fat words whose first w bits are zero and fingerprint is f, and R_f count those whose last w bits are zero and fingerprint is f. The exact mean over all rotations is Σ_f L_f R_f/M, because each eligible ordered pair is counted once across all displacements. The rotation preserves both fat-word histograms, including their boundary conditionals. This is not a stochastic assertion about actual prime arrivals.
+
+If 2h≤w and w+h≤P, the condition simplifies further: **both fat words must be all zero**. Indeed under the prefix condition F(U) is supported in the last h places, and under the suffix condition F(V) is supported in the first h. These supports are disjoint. Each remaining boundary-to-fingerprint map has a unit triangular minor, so zero fingerprints force both boundaries zero. Thus the reference in this range is S_(w+h)^2/M, where S_j is the count of zero words of length j. The exact nonempty match is not a test for unbiased residue signs. On the actual odd-prime tape fixed P,w,h allow infinitely many such matches; one sufficient case is a single homogeneous run of length P+w+h, which is provided by [Shiu](https://doi.org/10.1112/S0024610799007863). The finite comparison below addresses abundance at named lags rather than mere occurrence. The [all-width rank formula](https://github.com/eliottcassidy2000/math/blob/839cd5dd7bef97cc219ddfe700ee922925f8ecc6/research/gilbreath-three-window-rank-all-widths-complementary-dyadic-cap.md) handles linear dependencies outside the disjoint-boundary range; it is separate from matching these empirical fingerprints.
+
+Reusing the 664,578-site finite cyclic control above, P=1024, w=6:
+```
+h   actual cyclic matches   mean preserving both fat-word histograms
+0    24                     20.266846
+1     2                     2.832450
+2     0                     0.362758
+3     0                     0.039979
+4     0                     0.200630
+5     0                     0.382419
+```
+Replay each fat word by submask XOR for F, tabulate L_f and R_f, then dot the two histograms. The bare fair-bit comparison predicted over ten matches at h=2, whereas the fixed-fat-word mean is below one. The observed zero is not evidence for additional avoidance after this control. The mean is not monotone for h≥4: the two fingerprint supports overlap, allowing some equal *nonzero* fingerprints. This comparison cannot infer uniformity in the prime height, in P, or in h.
