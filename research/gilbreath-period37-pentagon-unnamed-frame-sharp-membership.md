@@ -2,7 +2,7 @@
 
 The [best single-frame pentagon bags](https://github.com/eliottcassidy2000/abstract-structures/blob/1357d6be325ee9d5cbc0b4b3881502ab7c07979f/research/gilbreath-period37-pentagon-location-gauge-floor.md) have 315 collisions. Unlike [quadrilaterals](https://github.com/eliottcassidy2000/math/blob/72a61804f39c7948487c02493c5d5d730c1a40e3/research/gilbreath-period37-frobenius-unordered-ternary-frame.md), pentagons cannot be completely decoded by the ternary sign sums from the two Frobenius-swapped frames. But the two-frame read has an exact repair using just named vertex memberships.
 
-Of 3,290,112 signed simple pentagons, the agreement-flag bag leaves 4,482 two-candidate fibers; the ternary sum bag leaves 252; and 108 still collide if the two whole signed bags are kept but the ordering of the frames is forgotten. To see the last count, restricting to ternary collisions is sufficient: the pair of whole bags always determines the ternary bag because each ambiguous case has five distinct colors. The replay also verifies that all 252 ternary-collision pairs have different vertex supports, so clean feedback can resolve each with one extra read. For fixed banks, the exact budgets for zero faults, one erasure, and one wrong membership are **6, 9, 12**. Example optimal masks are 1613, 5095, 21503 (the low bit is vertex 1).
+Of 3,290,112 signed simple pentagons, the agreement-flag bag leaves 4,482 two-candidate fibers; the ternary sum bag leaves 252; and 108 still collide if the two whole signed bags are kept but the ordering of the frames is forgotten. For five distinct colors the pair of whole bags determines the ternary bag, so the last count can be checked on the ternary collisions. The 96,336 pentagons with repeated colors are checked separately: none collide in the whole-bag model. The replay also verifies that all 252 ternary-collision pairs have different vertex supports, so clean feedback can resolve each with one extra read. For fixed banks, the exact budgets for zero faults, one erasure, and one wrong membership are **6, 9, 12**. Example optimal masks are 1613, 5095, 21503 (the low bit is vertex 1).
 
 The enumeration uses exact 50-bit packed keys for sorted color-sign pairs, below the 53-bit exact-integer threshold. Locate all duplicate ternary keys, replay their candidates, and retain the symmetric differences of supports (126 distinct masks). The exact lower and upper bounds come from requiring every mask to be hit 1, 2 or 3 times. Change the main loop to kinds 0–2 to obtain the gauge-only, ternary, and agreement-only fiber counts; the detailed replay is for kind 1 only. This is an auxiliary-clock calculation, not a claim about prime gaps.
 
@@ -50,5 +50,21 @@ const wt=m=>m.toString(2).replace(/0/g,'').length;
 let costs=[];if(!zero)for(let d=1;d<=3;d++){let k=19,w;for(let m=1;m<1<<18;m++)if(wt(m)<k&&[...U].every(x=>wt(x&m)>=d)){k=wt(m);w=m}costs.push([k,w])}
 if(anon!==108||zero||repeated||U.size!==126||costs.map(x=>x[0]).join()!=="6,9,12")throw Error("certificate mismatch"); console.log({anon,zero,repeated,U:U.size,costs});
 }
+
+```
+
+### Repeated-color check
+
+Use the same setup through `edges`, before the first `const N`, and append:
+
+```js
+const M0=new Map();let n=0;
+for(let P of edges)for(let s=0;s<32;s++){
+ let W=P.map(([m,c0,c1],i)=>{let b=s>>i&1;return [b?c1:c0,b^p(F[0]&m),b^p(F[1]&m)]});
+ let c=W.map(x=>x[0]).sort((a,b)=>a-b);if(c.every((x,i)=>i===0||x!==c[i-1]))continue;
+ let xy=[1,2].map(i=>W.map(x=>2*x[0]+x[i]).sort((a,b)=>a-b).reduce((a,b)=>512*a+b,0)).sort((a,b)=>a-b).join(" ");
+ M0.set(xy,(M0.get(xy)||0)+1);n++;
+}
+if(n!==96336||M0.size!==n)throw Error('repeated-color verification failed');
 
 ```
