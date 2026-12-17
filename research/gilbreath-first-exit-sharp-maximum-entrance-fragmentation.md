@@ -29,3 +29,11 @@ for(let M=3;M<=1024;M++){
  }
 }
 ```
+
+## Exact maximum when all exits have the same last address
+
+Suppose every entrance survives until the last driver (the rejected entrances may fail there). Then the maximum number of live components is **floor(M/4)+1** for every M≥1. This extends the dyadic example in the motivating note to arbitrary domain size, and shows the common exit address costs fragmentation.
+
+A composition of the half-integral folds sends any consecutive triple either to a consecutive monotone triple, possibly reversed, or to a triple with adjacent equal entries. Once two adjacent entries coincide, all later maps keep them equal. The predicate after the last driver, on its incoming live domain, is a suffix (or the full or empty mask): for d≤M all inputs survive; for d>M the condition is x≥d−M. Therefore neither 101 nor 010 can occur on the original domain. Every interior live run and every separating zero run has length at least two. If there are c≥2 components, count one point at each outside live run, two at each interior live run, and two in each gap: M≥4c−4. The corresponding bound is trivial for c=1.
+
+For sharpness when M≥4, take d=2 followed by the one final test d=M+1. On the first four positions this produces 1001. Prepend d=4,8,16,… up to the largest such fold <M, in reverse temporal order; each backward step reflects the preceding copy from [0,d) and then repeats it on [d,2d), clipping to the input domain. Reflection preserves the block 1001, so the full pattern is periodic 1001, truncated to M. Each of the preparatory folds has d≤M and cannot cause any early failure. For M≤3 the trivial one-component case attains the bound.
