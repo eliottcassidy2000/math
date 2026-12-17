@@ -51,3 +51,17 @@ proj.push([...masks].sort((a,b)=>a[0]-b[0]));
 ```
 
 The exact replay yields mask identifiers 142336 (U), 146400 (V), and 147424 (V plus tile 11). This identifies where the binding constraints actually disappear, rather than how many alternatives were removed. A complementary example is the [odd-shell quartic/septic collision](https://github.com/eliottcassidy2000/math/blob/6ed5fa09c2292f0246ecc7c8030c1ecf669db71f/research/ramanujan-krawtchouk-quartic-septic-odd-dyadic-collision-locus.md), where a two-element fiber persists at *every* dyadic precision but fails the real discriminant.
+
+
+## Eight-tile certificate for the fourteenth-bit veto
+
+The same-parity rival at b=13 can be discarded with a single syndrome bit. In its 4,096 surviving tree-coordinate branches, **sum the next normalized area equations on tiles {1,2,3,4,5,20,23,24}**. The residual is always 32 mod 64. The next-bit moves change it by zero.
+
+Here is the invariant directly in the contact graph. At each valuation contract every edge of strictly higher valuation, and identify the terminals (their perturbations are both zero). As in the [filtered cycle interpretation of the other rival](https://github.com/eliottcassidy2000/math/blob/4c942afd9ed5833f5ced034c7524e7048f5bb862/research/mondrian-24-eight-tile-witness-filtered-cycles.md), the selected edges at their own valuation are even at every resulting vertex:
+
+- Width level 7: the parallel pair 4,5.
+- Width level 8: the triangles 1,2,3 and 20,23,24.
+- Half-height level 0: six parallel edges 1,2,3,20,23,24.
+- Half-height level 1: the parallel pair 4,5.
+
+The invariant does **not** come from a cycle or cut in either unfiltered graph. It is a sum of cycles after valuation-specific contraction. For the residual check in the linked lift replay, immediately after computing s from the old state's normalized products at k=4, form the tile disagreement mask of this old state using the same mod-four projection. If that mask is U, check that `parity(s & mask([1,2,3,4,5,20,23,24]))===1`. This is true across all 4,096 branches (3,584 distinct s values). Among nonzero binary linear invariants independent of next-bit moves, the only ones uniformly detecting these branches are the eight-tile mask and its complement; the smallest is the one given above.
