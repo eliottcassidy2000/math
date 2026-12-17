@@ -8,7 +8,7 @@
 | 5 | 13 | 11 |
 | 6 | 17 | 17 |
 | 7 | 29 | 25 |
-| 8 | 41 | between 38 and 41 |
+| 8 | 41 | either 40 or 41 |
 
 For five bits, the only two-modulus menu at the sharp fixed cap 11 is {8,11}. For seven bits, no two-modulus menu attains the sharp cap 25; the displayed bank uses exactly {19,23,25}. The two-modulus menus for four bits are {q,11} with q∈{5,7,8,9,10}. At six bits the mixed and common caps agree, even though [Hardy's adaptive distinct-address tree](https://github.com/eliottcassidy2000/math/blob/a9876dad06a4b82db0967ccaaa93e6af84fe01ad/research/hardy-gilbreath-six-mask-distinct-address-and-clean-latency.md) already works at 11. Thus that drop really needs feedback, not just permission to mix fixed moduli. For seven bits the mixed optimum is composite, despite its nearest prime competitor being smaller than the common optimum.
 
@@ -38,7 +38,7 @@ const test=(a,b,c,d)=>[a,b,c,d].map(({q,s,g})=>[q,s,g]);
 const [E,A,B,C]=G;for(const a of A)for(const b of B)if(ok(a,b))for(const c of C)if(ok(a,c)&&ok(b,c))for(const d of E)if(ok(a,d)&&ok(b,d)&&ok(c,d))return {bank:test(a,b,c,d),sizes:G.map(x=>x.length)};
 return {bank:null,sizes:G.map(x=>x.length)};
 }
-if(solve(8,37,true).bank)throw Error("mixed ceiling 37");
+if(solve(8,39,true).bank)throw Error("mixed ceiling 39");
 const targets=[[4,false,13,[[13,13,14],[13,14,15],[13,15,13],[13,5,3]]],[4,true,11,[[7,13,12],[8,14,15],[7,15,11],[11,9,7]]],[5,false,13,[[13,17,29],[13,18,27],[13,19,23],[13,13,14]]],[5,true,11,[[11,17,23],[8,18,30],[11,19,25],[11,13,15]]],[6,false,17,[[17,21,61],[17,22,54],[17,23,63],[17,15,15]]],[6,true,17,[[13,21,56],[13,22,63],[17,23,55],[17,15,15]]],[7,false,29,[[29,25,127],[29,26,124],[29,27,111],[29,17,27]]],[7,true,25,[[19,25,119],[23,26,125],[25,27,75],[23,23,62]]],[8,false,41,[[41,29,255],[41,30,190],[41,31,255],[41,25,85]]]];
 for(const [k,mix,Q,bank] of targets){
   // Mixed ceilings are monotone; common ones are not.
