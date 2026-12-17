@@ -1,0 +1,11 @@
+# One common-origin read recovers the parity seam, at a sharp degree
+
+Use the [two centered parity charts](https://github.com/eliottcassidy2000/math/blob/152f9363421c804ec39589adece076fa5edee763/research/gilbreath-adjacent-krawtchouk-charts-seam-and-sharp-prime-wheel.md). They recover E and O but not h, the difference of their origins. Give the odd track its known normalized stencil weights w_j, j=0,…,r, and write M_i=Σ_j w_j O_j^i. In particular M₀=0. Let s be the first nonzero M_i. **One odd-track moment evaluated in the even track’s origin, at degree s+1, gives h exactly**:
+```
+T_(s+1) = Σ_j w_j(O_j+h)^(s+1) = M_(s+1) + (s+1) h M_s.
+```
+All common-origin moments through degree s are independent of h. Thus no amount of precision at those degrees substitutes for the one higher mixed read. As the odd support has r+1 distinct sites and nonzero weights, Vandermonde ensures s≤r. The formula is valid for formal signed jets with the stencil protected by the same strict chamber. If T carries absolute normalization, the first nonzero eventual moment fixes the sign before using the formula.
+
+The bound r+1 for the seam degree is sharp even inside a strict double-window chamber. Choose an arithmetic odd track O_j=jL, so its binomial stencil has M_i=0 for i<r and M_r≠0. To place it in a simultaneous channel, use small even-track perturbations with ordinary even gaps near L, and make odd positions interleave. More generally, within the strict model the arithmetic-track sign of the eventual jet can be protected with an increasing transform rather than assuming that the raw alternating fold is strict. Thus the unconditional sharpness claim here is for the algebraic centered-chart observer, and realizability of deepest cancellation under additional raw strictness hypotheses must be checked separately. In particular the example alone does not prove sharpness among consecutive primes.
+
+If absolute height P=x₀ is already marked, the same read may use the uncentered odd track: it recovers P+h instead, so subtract P. If P is unknown and shared uncentered reads are permitted, one such read per track recovers both origins separately; the two centered jets by themselves cannot do either. This cleanly distinguishes a common reference from the square-eta numerical value of an unmarked translate.
