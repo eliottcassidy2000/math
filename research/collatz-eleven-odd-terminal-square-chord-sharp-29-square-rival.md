@@ -32,7 +32,7 @@ The reverse word is `OEEOEEEOOEOOEOOEOOEOOOOOOOOEO` with O odd inverse and E eve
 ```
 X²−616438Y²=7543928026,   X=32768q,   Y=81w.
 ```
-Let ε be the least positive norm-one unit greater than one in Z[√616438]. A solution Z is the 85-digit pair in the replay. I found it by the [LMM continued-fraction procedure](https://cjhb.site/Files.php/Books/math/B3.4/pell.pdf), but the existence certificate only needs to verify its norm and an explicit unit power. Use
+Let ε be the least positive norm-one unit greater than one in Z[√616438]. A solution Z is the pair in the replay. I found it by the [LMM continued-fraction procedure](https://cjhb.site/Files.php/Books/math/B3.4/pell.pdf), but the existence certificate only needs to verify its norm and an explicit unit power. Use
 ```
 X+Y√616438 = Z ε^j,    j≡25186 (mod 14495514624),    j≥25186.
 ```
