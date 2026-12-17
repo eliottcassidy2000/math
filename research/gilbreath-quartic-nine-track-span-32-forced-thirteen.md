@@ -9,7 +9,7 @@ Exact minimum span: **32**. All five palettes:
 - 0, 2, 8, 10, 18, 22, 28, 30, 32
 - 0, 2, 8, 12, 18, 26, 28, 30, 32
 
-The first and last, and second and fourth, are reflections; the third is self-reflected. There are 12,870 candidates up to span 32 (choose eight from sixteen positive slots); 6,435 have smaller span. For the first palette at b=605 the unique tuple of killed subsets in prime order is {4}, {0,20,30}, {0,14}, {2,24}, {6,32}. In particular 6 and 32 cannot be assigned elsewhere. Reflection gives the corresponding forced pair 0,26 on the last palette at b≡−605−32 (mod 2145), namely 1508; 1306 is another explicit phase forcing the same pair. In the middle three palettes, no intercept forces *two exclusively assigned* tracks at 13 at once; this does not mean every phase admits a singleton 13 mask.
+The first and last, and second and fourth, are reflections; the third is self-reflected. There are 12,870 candidates up to span 32 (choose eight from sixteen positive slots); 6,435 have smaller span. For the first palette at b=605 the unique tuple of killed subsets in prime order is {4}, {0,20,30}, {0,14}, {2,24}, {6,32}. In particular 6 and 32 cannot be assigned elsewhere. The reflected pair 0,26 on the last palette is forced at b=1306 by a separate mask check; reflection of the offsets does not in general reflect the quartic image or the intercept. In the middle three palettes, no intercept forces *two exclusively assigned* tracks at 13 at once; this does not mean every phase admits a singleton 13 mask.
 
 ## Exact checker
 
