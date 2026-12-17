@@ -1,0 +1,13 @@
+# Bounded Frobenius ledgers can be packed with integer weights
+
+The [algebraic window packer](https://github.com/eliottcassidy2000/math/blob/df06550129787593f924eba28c14bca92120e69f/research/erh-algebraic-packed-frobenius-window-finite-precision.md) uses fixed irrational weights and works for every multiplicity bound simultaneously. If a **finite bound B is supplied before choosing the bank**, positive integer weights suffice and keep the packed value in the original cyclotomic field. The largest weight grows as B^(r−1) for r class coordinates, and that exponent is optimal for universal integer-weight packing. This is a finite-precision statement about analytic coefficients, not about estimating them from prime samples.
+
+Let K be the cyclotomic character field of degree d and O its integer ring. Fix an integral basis b_1,…,b_d with trace-dual basis b_1*,…,b_d*. Suppose each normalized class coefficient β_i is in O and bounded by B in all embeddings. Write β_i=Σ c_ij b_j. Since c_ij=Tr(β_i b_j*), each coordinate is in [−H,H]∩Z for
+```
+H = ceil(B max_j Σ_σ |σ(b_j*)|).
+```
+Take base L=2H+1 and weight class i by its centralizer size times L^i (i=0,…,r−1). Then the packed coefficient is Z=Σ L^i β_i; for each j its basis coefficient is the balanced base-L representation of the integers c_ij. Exact balanced digit division therefore recovers all the original β_i. Equivalently, in a difference of two packed ledgers, reducing mod L forces the first integer coefficient difference to vanish in every basis coordinate, and induction forces all the rest to vanish.
+
+If two packed ledgers differ, the difference has nonzero integral norm and every conjugate has magnitude at most 2rB L^(r−1). Their separation in any specified embedding is therefore at least (2rB L^(r−1))^(1−d). This puts the norm estimate in degree d rather than degree rd. The weights depend on B; there is no unconditional fixed integer packing in this construction.
+
+The exponent r−1 in the largest weight cannot be improved for universal integer-weight packing. The available cube contains the integer subcube β_i∈[−⌊B⌋,⌊B⌋]. If the largest weight is W, the integer packed values on this subcube lie in an interval of at most 2r⌊B⌋ W+1 integers. Injectivity on (2⌊B⌋+1)^r inputs forces W=Ω_r(B^(r−1)). This is a lower bound for unrestricted formal ledgers, not an assumption that actual zeros realize all these integer tuples.
