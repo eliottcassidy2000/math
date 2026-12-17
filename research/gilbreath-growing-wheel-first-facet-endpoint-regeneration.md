@@ -5,7 +5,7 @@ The [two-wait construction](gilbreath-growing-wheel-first-defect-edge-two-wait-i
 δ_* = E D / 21,
 0.16891032 < δ_* < 0.16891875.
 ```
-Here D is defined below by a first-occurrence computation with fair bits. This describes the endpoint of the **limiting tradeoff**, not the convergence of exact finite-wheel facet endpoints and not attainment by consecutive primes.
+Here D is defined below by a first-occurrence computation with fair bits. A concurrent [shorter-reset certificate](https://github.com/eliottcassidy2000/math/blob/ca699e8e4701c451b626ffd071d53675bea04a2c/research/littlewood-gilbreath-limiting-first-facet-renewal-endpoint.md) gives the sharper numerical interval and proves convergence of the exact finite-wheel endpoints. This describes the endpoint of the **limiting tradeoff**, not the convergence of exact finite-wheel facet endpoints and not attainment by consecutive primes.
 
 ## Reset the full score, including defect tiebreaks
 
@@ -66,3 +66,25 @@ for(let t=0;t<240;t++){
 console.log(P.toString(),D.toString());
 ```
 The reset is in the *observer's dynamic scores*, not in the integer Gilbreath array. It converts an unbounded lexicographic-state search into a regenerative series with explicit error control.
+
+## There is an exponentially flat, but nonzero, turn past the first facet
+
+Let S(λ) be the limiting support reward and use ε=2−λ>0. Write
+```
+g(ε)=S(2−ε)−1/2−δ_*ε .
+```
+There are positive absolute constants c,C such that, for all sufficiently small ε,
+```
+exp(−C/ε)  ≤  g(ε)  ≤  exp(−c/ε).
+```
+In particular the support is not affine on any interval just to the left of price 2, although every polynomial order of curvature at that price vanishes from that side. This is distinct from merely bracketing the endpoint.
+
+For the upper bound, on a cycle of length τ the primary intercepts are integers and the slopes are between 0 and τ+1. So the lexicographic optimum is still exact while ε(τ+1)<1. On all other cycles the gain above the lexicographic affine line is at most ε(τ+1). The waiting time has an exponential tail (each disjoint five-letter trial hits one of the two reset words with probability 1/16). Taking expectations and dividing by 21 gives the upper bound, with a possibly smaller c absorbing constants.
+
+For the lower bound, a cycle can be exactly `01 0^(2N) 1 00110`, for any N≥1: neither reset occurs before the final five letters. With initial normalized state R its lexicographic optimum is (8,0), whereas it has a feasible line (4,N+2). One can check this with the same four-state recurrence. After "01" the score vector is ((0,0),(1,0),(2,0),(−1,1)). After 2N zeros it is ((0,N+1),(1,N),(2,0),(−1,1)); taking two more zeros verifies the induction. The suffix "100110" yields optimum (8,0), and restricting its start to the two color-zero states yields (4,N+2). Choosing N=ceil(5/ε) makes the latter line exceed the lexicographic optimum by at least one. The cycle has probability 2^(−2N−8), and the gain above the lexicographic line is nonnegative on all other cycles. This proves the lower bound.
+
+Equivalently, at defect density δ_*+h just beyond the end of the slope-two segment, the optimal retained density is below the continuation of that line by
+```
+Θ(h / log(1/h)).
+```
+Indeed the shortfall is sup_(ε≥0) (εh−g(ε)) by the usual support-line description; prices above 2 cannot contribute. At small h, prices bounded away from 2 cannot contribute either, since g(ε)/ε is nondecreasing and already positive for each small fixed ε. For the lower bound choose ε=c/(2 log(1/h)) and use the exponential upper bound. For the upper bound, ε≥2C/log(1/h) makes g(ε) dominate εh by the exponential lower bound, and all smaller ε contribute O(h/log(1/h)). This quantifies the turn beyond the limiting facet, with no model of prime independence assumed.
