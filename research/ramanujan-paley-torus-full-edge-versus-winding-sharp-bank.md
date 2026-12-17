@@ -81,3 +81,17 @@ console.log(out);
 ```
 
 Related distinctions: [independent triangle sums](https://github.com/eliottcassidy2000/math/commit/972c87a1e200a20ebe9e41183d267def6c87ff39) have a different physical fault geometry, and the [full edge syndrome](https://github.com/eliottcassidy2000/math/commit/5160624691a31c930a388e1bf0b788b7f83e67c6) is the unsparsified case. A useful next move is to prove the small minimum bank counts from primal/dual structure without listing all subsets.
+
+## Contracting the unread forest: a structural version of the budget
+
+For full cochain recovery at any positive distance, the unread dual edges must form a forest F: a full omitted dual cycle would itself be a nonzero invisible cochain whether or not its periods vanish. Contract that forest in the Heawood graph, keeping every retained edge, including loops and parallel pairs. The full-cochain distance of the retained bank is exactly the girth of this **multigraph** (a loop has length one, parallel edges form length two). A flow supported on a forest is zero, by leaf elimination. Any flow on the quotient lifts uniquely through the omitted trees by solving their divergences from the leaves; conversely contraction takes any full flow to a conserved quotient flow. Hence its minimum positive retained weight is exactly the length of a shortest quotient cycle. This argument needs no coefficient field and explains why it is not necessary to explicitly trust the face readings.
+
+For m retained edges the quotient has m−7 vertices. A component with u original dual vertices gives a quotient vertex of degree u+2, counting multiplicities. Several lower bounds now follow without subset enumeration:
+
+* Cleanly the largest possible unread forest is a dual spanning tree, consuming 13 edges. Thus m=8. The Heawood incidence operator has bipartite off-diagonal block B with BB^T=2I+J for the Fano plane, so the nonzero Laplacian spectrum is 6 and 3±√2, each of the latter with multiplicity six. The matrix-tree theorem gives 6·7^6/14=50,421 clean minimum banks.
+* Distance two needs a loopless quotient, so at least two forest components and m≥9. At m=9 the viable banks are exactly the complements of partitions of the dual graph into two induced trees; the table counts 385 such partitions.
+* Distance three requires a simple quotient; with 12 retained edges it would have five vertices and at most ten edges. Thus m≥13.
+* Distance four additionally requires triangle-free. With 14 retained edges the seven-vertex quotient can have at most twelve by Mantel, so m≥15.
+* Distance six requires a simple graph of girth at least six with minimum degree at least three. A breadth-two expansion from each endpoint of an edge, excluding that edge, produces 2(1+2+4)=14 distinct vertices. Thus m≥21. This is the same Moore-style local exclusion that forces the full set in the strongest fault regime.
+
+Existence at each bound, plus the distance-five count, is certified by the replay. These analytic arguments also separate the role of dual local geometry in full recovery from the topological constraint for winding alone.
