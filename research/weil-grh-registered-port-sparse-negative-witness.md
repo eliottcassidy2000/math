@@ -37,3 +37,17 @@ These are observation-layer restrictions. A principal port block is not a charac
 - [The marked APB seam](https://github.com/eliottcassidy2000/math/blob/main/05-knowledge/results/ramanujan_tournament_frobenius_registered_seam_tensor_20261212.md) keeps the middle port name before contraction; projecting onto averaged ports in the Weil board keeps only the trivial sector.
 - [Exact/noisy trace atlas](https://github.com/eliottcassidy2000/abstract-structures/tree/main/concepts/exact-vs-noisy-traces) motivates checking the exact observation operator before asking for error bounds. Here one-port/ two-port inclusion counts, not raw board size, control the guarantee.
 - [The score compiler's triangle-invisible modes](https://github.com/eliottcassidy2000/math/blob/main/05-knowledge/results/grh_triangle_invisible_score_compiler_20261203/README.md) and the [Cayley multiradius pencil](https://github.com/eliottcassidy2000/math/blob/main/research/grh-cayley-tournament-multiradius-pencil-and-multiplicity.md) split compression from phase retention. The sparse threshold is a third case: how much retained phase can ever be used in a local test.
+
+## Exact extension for a conjugate pair
+
+Suppose χ is nonreal and the identical exceptional block A is used at χ and its conjugate, with all other blocks B PSD. The restricted two-column port matrix has Gram eigenvalues
+```
+λ±(S) = (s ± |Σ_(g∈S) χ(g)²|)/m.
+```
+This follows because its diagonal entries are s/m and its cross entry is the restricted squared-character sum divided by m. The most dangerous direction is λ+: if (1−λ+)B+λ+A is PSD, then the same holds for every smaller λ by convexity with B. Arbitrary conjugate-but-not-identical exceptional matrix blocks do not fall under this formula.
+
+Let ζ=exp(2πi/h), where h is the order of χ², and t=m/h. Each of the h squared phases occurs t times. Write s=tℓ+r with 0≤r<t. The maximum over all size-s port subsets of the absolute squared-character sum is exactly
+```
+| t Σ_(j=0)^(ℓ−1) ζ^j + r ζ^ℓ |.
+```
+To maximize the norm, project onto the direction of an optimal sum. An optimal projection chooses the closest phase blocks in angular distance, up to capacity t. These occupy a consecutive circular interval. A tie at its two ends may be resolved by filling one end first: changing the allocation between the two tied bins traces a line segment on which the norm is convex, so an endpoint is optimal. A rotation and, if necessary, conjugation put the partial bin on the right. Conversely every such block allocation is attainable. Thus for scalar A=−δ and B=b>0 the exact witness condition is that s plus the displayed maximum exceed m b/(b+δ). I checked the formula by enumerating all port subsets for the 18 cyclic group/character-order cases with m≤13 and nonreal characters (one case per order).
