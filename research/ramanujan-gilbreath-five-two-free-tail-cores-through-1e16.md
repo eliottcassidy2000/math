@@ -81,3 +81,17 @@ for(const [i,t] of T.entries()){
  // The smaller core S was checked separately through 3000 above.
 }
 ```
+
+### Independent wheel boundary cross-check
+
+The final three rows were independently replayed using wheel 31 instead of 41, giving the same empty residue sets through 3000. Thus the moved CRT/sieve boundary agrees in overlap. The uniform wheel-31 run has the following exact results (the first two rows are the ones used above):
+
+```js
+const Q31=[{"phases":5280,"tested":2632622216,"k0passed":48624423,"left":["27215125354783277"]},{"phases":13000,"tested":6481834990,"k0passed":105481885,"left":["10978028437088807","82523573008349567","28367362000050167","53608424047161077","17797793033203277","34696041785718407"]},{"phases":540,"tested":269245450,"k0passed":2174552,"left":[]},{"phases":960,"tested":478658588,"k0passed":4192757,"left":[]},{"phases":2772,"tested":1382126657,"k0passed":23354303,"left":[]}];
+for(const [i,t] of T.entries()){
+ const r=run(t,10n**17n,3000,31);
+ if(JSON.stringify(r)!==JSON.stringify({...Q31[i],wheel:31})&&
+    JSON.stringify({phases:r.phases,tested:r.tested,k0passed:r.k0passed,left:r.left})!==JSON.stringify(Q31[i]))
+  throw Error("31/41 boundary cross-check");
+}
+```
