@@ -120,3 +120,48 @@ function prefix(w,z){
 }
 if(String(R.flatMap(t=>[prefix(t.t[4],79),prefix(t.t[4],80)]))!=="4,3,1,1,4,2,1,1")throw Error("prefix");
 ```
+
+## Fewer dyadic exponent bits, and improved prefix depths 78 and 75
+
+For the two dyadic-only prime checks the exact minimum precisions are **16 bits at 131,071** and **10 bits at 51,199**. The missing bit in each case can be dropped without changing the two possible squared-coordinate values. Reducing by one more bit restores a square phase. In fact no prime from 5 through 150,000 makes a dyadic-only cut with fewer bits for either tape. This bounds dyadic-only reads at that prime cap; the other published primes trade dyadic bits against ternary or integrality data.
+
+Reimpose the original 20-bit endpoint screen but continue to omit all ternary phase information from the two new prime lookups. For final odd count 54, both named branches now cut earlier: at prefix **78** for the first and **75** for the second. At depths 77 and 74 the suffixes `001011` and `101101011` respectively pass the relaxed checks. If every possible final odd count is included, both cut at **79**; at 78 the odd-count-53 suffixes `01000` and `01011` pass. These are sharp prefix depths for the stated bank and relaxation, not lower bounds on all possible arithmetic screens.
+
+```js
+{
+const G=[{"p":131071,"d":131072,"S":[70302,92265],"rawCarry":73637,"accept":98304,"reject":32767,"endpoint":[119289,99099],"verify":true},{"p":51199,"d":51200,"S":[16494,10296],"rawCarry":28299,"accept":38400,"reject":12799,"endpoint":[6376,17369],"verify":true}];
+const P=14755320499n,K=92064214136n,J=3n**20n,M=1n<<20n;
+function mod(a,m){return (a%m+m)%m}
+function inv(a,b){let orig=b,x=1n,y=0n;for(;b;){let q=a/b;[a,b]=[b,a%b];[x,y]=[y,x-q*y];}return mod(x,orig);}
+const Sq=new Uint8Array(Number(M));for(let j=0n;j<M;j++)Sq[Number(j*j%M)]=1;
+const del=27n*2n**17n;const banks=G.map(({p,S})=>{
+ let q=BigInt(p), sq=new Uint8Array(p);for(let j=0;j<p;j++)sq[j*j%p]=1;
+ return [q,S,sq];
+});
+const MM=[];
+for(let h=0;h<=83;h++){let Q=3n**BigInt(h),ca=27n*(2n**83n+Q),F=Q*16n*P;
+ MM.push([Q,inv(Q,M),banks.map(([p,S,sq])=>[Number(p),S,sq,Number(8n*J*ca*F%p),Number(ca*K*F%p),Number(16n*P*F%p)])]);
+}
+function scan(w,z,count){
+ let h=0,c=-14n;for(const bit of w.slice(1,z)){c*=2n;if(bit==="1")c-=3n**BigInt(h++);}
+ let out=[];
+ function go(i,h,c,s){
+  if(count!==null&&(h>count||h+83-i<count)||h+83-i<53)return;
+  if(i<83){go(i+1,h,2n*c,s+"0");go(i+1,h+1,2n*c-3n**BigInt(h),s+"1");return;}
+  let [Q,i3,B]=MM[h],co=c-7n*Q,x=co*i3;
+  if(!Sq[Number(mod(x,M))]&&!Sq[Number(mod(x+del,M))])return;
+  for(const [p,S,sq,a,b,d] of B)if(!S.some(y=>sq[(a*y+b+Number(mod(co,BigInt(p)))*d)%p]))return;
+  out.push([h,s]);
+ }go(z,h,c,"");return out;
+}
+for(const [i,d,tail,e,tail2] of [[0,78,"001011",79,"01000"],[1,75,"101101011",79,"01011"]]){
+ const w=R[i].t[4];
+ if(scan(w,d,54).length||!scan(w,d-1,54).some(([h,s])=>h===54&&s===tail))throw Error("fixed odd count");
+ if(scan(w,e,null).length||!scan(w,e-1,null).some(([h,s])=>h===53&&s===tail2))throw Error("all odd counts");
+}
+}
+```
+
+For the bit minima, in the first replay replace the dyadic-only marks by
+`[23573,64920,89109,130456].map(e=>[[e % 2**bits, 2**bits]])`.
+At bits 15 and 9 the corresponding tape has no veto at any scanned prime; at bits 16 and 10 the first vetoes are 131071 and 51199 respectively. Monotonicity in bit precision rules out every lower setting.
