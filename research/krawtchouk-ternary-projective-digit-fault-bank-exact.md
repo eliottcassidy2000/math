@@ -5,7 +5,7 @@ Take m=3^k−1 with k≥1. A distinct physical query chooses one weight w and re
     (k+1)r  if r≤2^(k−1);
     impossible even using all weights otherwise.
 
-This extends the [calibrated digit decoder](https://github.com/eliottcassidy2000/math/blob/385e2cd017e9b4ba108a627ce12de9fb2bf0629b/research/krawtchouk-modular-adjacent-tests-and-carry-decoder.md) to an uncalibrated address with adversarial faults, in a restricted ternary family. The optimal bank also recovers λ. With known factor instead, remove the one calibration class: the exact number is kr, with the same feasibility cutoff. In particular, on 26 tile coordinates, one wrong read costs twelve fixed queries with unknown scale or nine with known scale. On eight coordinates the two-error-distance requirement of one wrong report is impossible, even reading the entire vector.
+This extends the [calibrated digit decoder](https://github.com/eliottcassidy2000/math/blob/385e2cd017e9b4ba108a627ce12de9fb2bf0629b/research/krawtchouk-modular-adjacent-tests-and-carry-decoder.md) to an uncalibrated address with adversarial faults, in a restricted ternary family. The optimal bank also recovers λ. With known factor instead, remove the one calibration class: the exact number is kr, with the same feasibility cutoff. In particular, on 26 tile coordinates, one wrong read costs twelve fixed queries with unknown scale or nine with known scale. On eight coordinates the distance-three requirement for one wrong report is impossible, even reading the entire vector.
 
 ## The digit classes
 
