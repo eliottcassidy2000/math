@@ -2,6 +2,8 @@
 
 The [marked critical-layer count](https://github.com/eliottcassidy2000/math/blob/2c19427d3b656a2df6f8338b4cb73e54410ec5d3/research/mondrian-square-ladder-exact-critical-layer-law.md) gives the probability of being cheap. This note retains the valuation and both unused pieces of the independent axis budgets **after conditioning on cheapness**. The [expensive-tail rate](https://github.com/eliottcassidy2000/math/blob/0942296d9145cb24992f365ced9d4da710e63e25/research/mondrian-square-ladder-prime-precision-large-deviations.md) and the [exact prescribed-valuation side gaps](https://github.com/eliottcassidy2000/each-problem/blob/d6a61651a1d2e08641629a907259c24692fb2fdf/mondrian/exact-side-gap-with-prescribed-axis-valuations.md) are different questions: here the board is already square and the probability is over the ladder's tile count.
 
+An independent [fixed exact-layer calculation](https://github.com/eliottcassidy2000/math/blob/8877d659841ad1b9a51995456dca54388ec0f925/research/mondrian-square-ladder-marked-valuation-at-the-optimal-layer.md) gives the same odd-floor tie law. The new scope here is the entire cumulative triangle of both slacks, with a total-variation approximation uniform even when the critical window grows.
+
 ## The law
 
 Fix p>24. Use the earlier notation: J is digit depth, B is the first axis exponent, V=v_p(n) is the marked extra exponent, and the other exponent is J+V-B. Take h=(J+r)/2 integral, with 0<=r=o(sqrt(J)). On E<=h let U=h-B and W=h-(J+V-B). The triple (V,U,W) lies on V+U+W=r, all nonnegative. Its conditional law, in total variation, tends to the probability bank
