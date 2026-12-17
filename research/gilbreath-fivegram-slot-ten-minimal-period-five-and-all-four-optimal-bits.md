@@ -72,3 +72,7 @@ for(let a of [0,1])for(let d of [0,1]){
 }
 
 ```
+
+## All period-15, one-exception rules
+
+The same five rays also give the exact number on the other frontier point of [Hardy's tradeoff](https://github.com/eliottcassidy2000/math/blob/145ebe5363e76e7349b9a41b9d3cd716a328d69e/research/hardy-gilbreath-fivegram-eventual-period-exception-frontier.md): **512 rules up to flipping the bit, or 1024 with named outputs**. The only exception must be at 2. Normalize the output at 10 to 1. The fixed 4–10 edge and the rays force the background values b4=b9=0, b6=b10=1, b14=1−b8, and b0=1−b1. The actual read at 2 must be 1−b2. Therefore the nine free background residues are 1,2,3,5,7,8,11,12,13. All assignments work by the same necessary table. This counts actual readout functions, since the background is uniquely determined by the eventual tail.
