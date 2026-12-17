@@ -33,7 +33,7 @@ The half-span excess is `6B_0+2a+2e` at shift five; subtract a at shift four whe
 
 ## Exact residue replay
 
-For excess ≤39 all constants are in a bounded box. In a fold of depth r≤4 every constant term after separating q/4 has absolute value ≤2^r·39. Therefore all absolute signs, ordering tests and valuation comparisons stabilize when q/4≥1024. The prime sieve depends on (q/4) mod 3,5,7,11, so an exponent period of 60 suffices. The output compresses to 12.
+For excess ≤39 each of a, B_0 and e is at most 19 from the excess formula and B_0≥a+1. In a fold of depth r≤4 every constant term after separating q/4 has absolute value ≤2^r·19; a comparison of two such affine expressions has constant term at most 608 in magnitude. Thus all absolute signs, ordering tests and valuation comparisons stabilize when q/4≥1024. The prime sieve depends on (q/4) mod 3,5,7,11, so an exponent period of 60 suffices. The output compresses to 12.
 
 ```js
 const R=1024,cap=39,H=[18,33,30,39,18,33,36,30,18,35,30,30];
