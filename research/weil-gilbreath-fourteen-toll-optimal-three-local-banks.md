@@ -32,3 +32,14 @@ function check(T){for(const {m,d,n,A,rows} of T){if(A.length!==n||new Set(A).siz
 for(let j=1;j<1<<m;j++){let z=j^(j>>1);y^=B[31-Math.clz32(z^last)];last=z;let x=y,w=0;for(;x;x&=x-1)w++;wmin=Math.min(wmin,w);}if(wmin!==d||Math.max(...deg)!==3)throw Error([m,d,wmin,deg]);}return T.map(t=>[t.m,t.d,t.n]);}
 console.log(check(tables));
 ```
+
+## Later plateau: full classification on 24 flags
+
+The [eighteen-read plateau](https://github.com/eliottcassidy2000/math/blob/a52cad3bf788624c0edc6489e779e94a597efd61/research/gilbreath-five-bit-reverse-budgets-six-million-repair-jumps.md) ends at prime 6,553,903 and has full dimension 24. With three-flag checks the exact full-classification counts are **29** at distance three and **32** at distance four. The former again meets the unrestricted sphere bound. The unrestricted distance-four optimum is 30 (parity extension of a suitable shortened Hamming code; puncturing and the sphere bound exclude 29). But a three-local distance-four bank needs at least 24·4=96 incidences, hence at least 32 queries: this is the first of the listed full-classification cases where width three no longer attains the unrestricted bound. The exhibited 32-query bank attains equality, with all query fan-ins three and every input appearing exactly four times. The corresponding systematic optima are 40 and 48 by the same cycle/matching and cyclic triples constructions.
+
+Here are both additional circuit bases; the same check function accepts them (32-bit masks can be signed in JavaScript, but the XOR and popcount still work).
+
+```js
+const plateau=[{"m":24,"d":3,"n":29,"A":[24,8,26,14,31,1,17,29,23,18,11,9,4,5,13,10,15,7,27,16,21,28,19,6,12,2,30,25,3],"rows":[[9,24,26],[2,27,28],[5,12,13],[11,20,21],[10,14,23],[0,8,16],[6,22,25],[4,7,25],[3,19,26],[14,15,17],[1,18,22],[3,11,17],[19,21,24],[2,6,10],[0,7,13],[4,15,20],[1,12,24],[11,16,23],[3,8,27],[6,9,28],[2,5,18],[1,13,14],[19,22,28],[7,18,23]]},{"m":24,"d":4,"n":32,"A":[50,37,61,58,55,60,32,46,49,42,39,63,40,35,36,45,41,59,56,48,47,53,43,62,38,44,33,52,57,34,51,54],"rows":[[0,4,10,29],[1,6,13,24],[2,3,9,15],[11,12,16,23],[5,17,22,25],[14,19,21,26],[7,8,24,28],[12,20,27,30],[8,11,18,31],[0,1,17,25],[14,16,18,21],[5,10,28,29],[3,4,6,15],[13,22,23,31],[19,20,25,30],[2,12,26,27],[7,8,9,21],[2,9,13,27],[1,3,19,20],[10,11,23,24],[4,7,18,26],[6,16,22,29],[5,28,30,31],[0,14,15,17]]}];
+console.log(check(plateau));
+```
