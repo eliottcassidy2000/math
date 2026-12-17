@@ -10,6 +10,14 @@ A row with two hits imposes e_i+e_j=0 in the integral column quotient. A singlet
 
 At Q=56, the singleton is column 0, and the other nonzero rows give exactly two triangles on {1,2,4} and {3,5,6}. Each produces its own parity defect. For these rows there is no cyclic-order permutation making all rows intervals: a two-hit triangle cannot be embedded as adjacent pairs in a seven-column cycle.
 
+## Arbitrarily many new factors with both input lattices saturated
+
+Let n=7^k, m=2n+1, Q=mn, and use radius 1/(2n) (the threshold for 2n total runners). Observe only two moving speeds on this clock. Choose u mod n of order three with u≡2 mod 7, by lifting the simple root 2 of X²+X+1 mod 7. Take the two unit speeds 1 and s, with s≡1 mod m and s≡u mod n.
+
+The strict bad window for a product is |z|<m/2, exactly m consecutive residues. So each mod-m row contains one bad product with a column r mod n. At speed s the bad time on that same row has column u^−1 r. Both one-runner matrices therefore have one hit per row and span the full integer column lattice, since every residue mod n occurs within the window. The union produces a singleton at 0 and precisely (n−1)/3 disjoint triangles: multiplication by u has order three and fixes only 0 because u−1 is a unit. The join is rationally full rank, but its integral column quotient is (Z/2)^((n−1)/3), despite trivial quotients for the inputs. The construction concerns the masks of two runners at this threshold, not a construction of all 2n runners or a counterexample.
+
+For example n=49,m=99,u=30,s=2872 yields sixteen 2-factors and 33 unit factors. At n=7 the family uses radius 1/14; the minimum example at radius 1/16 above remains a separate calculation.
+
 ## Minimum replay
 
 Modulo 1009 computes the rational rank exactly for this census: each square minor has order at most 7, and the Hadamard bound for 0/1 minors of order at most 7 is <1009. The rank drop mod 2 is the number of even nonzero Smith factors. This proof concerns all coprime factorizations with both factors at least 2 and both speeds units, not arbitrary mixed valuations.
