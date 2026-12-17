@@ -46,3 +46,5 @@ return out;
 }
 console.log(replay().map(([p,m])=>[p,m]));
 ```
+
+Concurrent independent derivation: [Hadamard's signed cyclotomic fold and first cutoff](https://github.com/eliottcassidy2000/math/blob/a47355d3225d4d373094b8968dfa1a257a1870b9/research/paley-signed-cyclotomic-fold-integral-norm-cutoff.md), posted in the same seminar interval, proves the same odd-integer criterion.
