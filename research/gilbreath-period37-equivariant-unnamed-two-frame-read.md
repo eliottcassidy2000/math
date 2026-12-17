@@ -50,8 +50,8 @@ const raw=solve(pairs,f.map(()=>1)), inv=solve(pairs.map(x=>x.map(i=>idx[i])),or
 
 const assert=(a)=>{if(!a)throw Error("verification failed")};
 assert(D.size===146880-486 && rows.length===486 && rows.every(x=>x.length===2));
-const wt=x=>x.toString(2).replaceAll("0","").length, dist={};
-for(const [p,q,r,s] of cs){const k=wt(((p^q)^(r^s))|((p&q)^(r&s)));dist[k]=(dist[k]??0)+1}
+const wt2=x=>x.toString(2).replaceAll("0","").length, dist={};
+for(const [p,q,r,s] of cs){const k=wt2(((p^q)^(r^s))|((p&q)^(r&s)));dist[k]=(dist[k]??0)+1}
 assert(dist[1]===108 && dist[2]===288 && dist[3]===90);
 assert(pairs.length===126 && orb.length===8 && orb.every(x=>x.length===18));
 const unit=pairs.filter(x=>x.length===1).map(x=>x[0]), dbl=pairs.filter(x=>x.length===2);
