@@ -13,7 +13,7 @@ Fix the [415-root optimal orbit](https://github.com/eliottcassidy2000/absolute-s
 | 26 | 4 | 1,4,5,7,14,15,16,17,19 (12 total) |
 | ≥27 | B−22 | full-support construction |
 
-Below 20 the global census excludes every no-spare inventory. The sharp cost is **not monotone near 21–23**: paying one extra packet above 21 forces an extra edit, and the original chart is again the only winner at 23. The 24-packet optimum makes one deletion and three additions from origin 10, rather than just adding. In new coordinates it deletes 15 and adds 1, 7 and 13. The 25- and 26-packet optima are additive at their respective chosen origins.
+Below 20 the global census excludes every no-spare inventory. The sharp cost is **not monotone near 21–23**: paying one extra packet above 21 forces an extra edit, and the original chart is again the only winner at 23. The 24-packet optimum makes one deletion and three additions from origin 10, rather than just adding. In new coordinates it deletes 21 and adds 1, 11 and 12. The 25- and 26-packet optima are additive at their respective chosen origins.
 
 For B≥27, no eligible source has more than 22 packets, so at least B−22 edits are necessary. Origin 6 has five holes and excess multiplicity 4 at residue 17 and 1 at residue 2. Add one at each hole; the top mark becomes 4·17+2≡1. Full support makes the displacement matrix the invertible scaled Vandermonde. For subsequent additions choose a label other than the negative of the current top mark, and retain full support. This pays precisely the lower bound. Dilation changes neither eligibility nor distances. The result concerns the local split determinant at every cluster depth via the cited lift, not arbitrary interleaving of origin changes and edits.
 
