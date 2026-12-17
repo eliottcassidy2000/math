@@ -1,0 +1,11 @@
+# The square-sum graph of an odd Collatz run is a two-star forest
+
+Consider a maximal string x_0,…,x_{R−1} of positive odd values on either shortcut rail x↦(3x+s)/2, s=±1, with first even successor x_R. Exclude the fixed minus seed 1 (which does not give a finite maximal run when used as a start). The vertices here are distinct: apart from that fixed point, the odd branch strictly increases. Combine [all-length chord divisibility](https://github.com/eliottcassidy2000/math/commit/7c7238563f286ed72f27eb7f790aecdc49abef71) and [the end-of-run valuation](https://github.com/eliottcassidy2000/math/commit/1b3962fbf5112979c6a9684eae8df65d10820995).
+
+**On the plus rail**, the induced square-sum graph on these R+1 vertices is a disjoint union of isolated vertices and at most two stars, centered at x_(R−1) and x_R. The first star can only use earlier indices i≡R−1 (mod 4) and the second can only use i≡R (mod 4). A square root at the odd center is even; one at the even center is odd. In particular no two stars share a leaf, neither center is adjacent to the other, and a square-sum path inside this entire set has at most three vertices.
+
+**On the minus rail**, the same induced graph has at most one edge. Every x_i with i≥1 is 1 mod 3, including x_R, because each is the result of an odd shortcut step. A pair of such vertices sums to 2 mod 3, so cannot be a square. Any edge must come from x_0, which by the first rule can have at most one edge in this set. The bound is attained by x_0=33: the five-step run has x_4=163 and 33+163=14². However long that run is, its interior does not contain any square-sum path through two edges.
+
+## Proof of the two-star structure
+
+For any i<j≤R, all j−i steps from x_i to x_j are odd steps. If their sum is square, the end-of-run valuation shows that j is R−1 or R; the earlier repeat theorem shows that 4 divides j−i. Thus the two allowable source classes are disjoint, and the two candidate centers, consecutive in time, cannot be joined by an edge. The root parity follows from the same end-of-run valuation. This graph result imposes no global stopping-time bound: the square-sum chord records the end of an ascent, not a descent, and cycles in square-sum labels need not occur within one odd Collatz run.
