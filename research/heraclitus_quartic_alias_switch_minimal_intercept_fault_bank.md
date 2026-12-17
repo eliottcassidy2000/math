@@ -15,6 +15,8 @@ The precise first representatives of the eight owner supports, in owner order 0,
 `94,92,88,86,154,152,148,146`.
 There are 15 choices within each support, so the exact number of phase-based minimum fixed no-error banks is 15^8 (unordered choices, one from each support). A full set of requests can fail some additional phases even beyond the union of the false-report supports of its minimal conflicts. We do not assume otherwise.
 
+The [independent no-error census](https://github.com/eliottcassidy2000/math/blob/86a2304ce85261fb83d4eaefa179ea7ddacd3d8e/research/gilbreath-quartic-alias-conflicts-eight-intercept-certificate.md) agrees on eight and the exact bank count. The noisy bounds below are the new step.
+
 ## Proof of the read counts
 
 With no errors, every owner support must be hit: testing the minimal setting for that owner agrees with a valid setting everywhere else. Conversely any invalid setting contains one of the twelve minimal conflicts, and every cross-pair conflict is detected by both associated owner supports. One per owner suffices, hence exactly eight. The lower bound also applies on the all-yes path of an adaptive verifier.
@@ -22,6 +24,8 @@ With no errors, every owner support must be hit: testing the minimal setting for
 With one adversarial bit wrong, every fixed bank must hit each support at least three times: otherwise the report strings for a valid setting and for the associated minimal conflict have distance at most two, and a possible received string lies within one error of both. Three per owner work since every invalid setting has at least three genuine no answers and every valid one has zero.
 
 For the adaptive upper bound, read two distinct phases per owner support. Zero reported no answers implies a valid setting. Two or more imply invalidity. If exactly one no is reported, any still-possible invalid setting must have a minimal owner conflict at that one support: its own two guaranteed no answers could be reduced to one by the lie, while a cross-pair conflict alone guarantees four no answers. The lie has been spent in either hypothesis (valid, or still-possible invalid). A fresh third read in that same support decides. This does not assume that other phases of an invalid setting return the same bit. For the lower bound, a purported 16-read adaptive verifier must on the all-yes path visit each owner support twice, or a minimal conflict is indistinguishable. Its last read is the second visit to one support. Make only this last answer no. A valid setting can fake it with one lie, and the minimal conflict in that support can follow the same transcript by lying once on the earlier visit. Thus 16 cannot suffice.
+
+**With visible erasures as well.** With at most one wrong bit and at most e visibly erased replies, for 0≤e≤12 the fixed budget is exactly 8(e+3), and the adaptive budget is exactly 17+e. For fixed, concentrating all e erasures in one support leaves at least three retained reports there as the necessary distance test; taking e+3 per support attains this. For adaptive, count only retained reads in the preceding algorithm and skip erased phases; every support has enough fresh phases. The lower bound already holds when the adversary erases the first e answers, leaving the no-erasure decision problem with one lie and at most 16 further reads if the budget were 16+e. These are worst-case budgets, not assumptions that erasures are random.
 
 ## Exact phase replay
 
