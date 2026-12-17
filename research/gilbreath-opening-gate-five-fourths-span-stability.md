@@ -2,7 +2,7 @@
 
 The [mod-3 tax](https://github.com/eliottcassidy2000/math/blob/284a7c303778ea0b1db7eef89de74feb7ffd3f81/research/gilbreath-prime-opening-gate-mod-three-span-premium.md) gives sharp leading constant 5/4 for the alternating opening gate. The [all-wheel construction](https://github.com/eliottcassidy2000/math/blob/82557bb45f6c483fb0c631f821e0e75718240496/research/gilbreath-dyadic-opening-gate-fully-admissible-sharp-span.md) shows larger primes cannot improve that coefficient. But equality at leading order still forces a rigid shape. The same eight-state certificate gives a stability estimate for every near-optimal tape.
 
-Let N increasing prime gaps, or N gaps of a tape of odd integers avoiding 3, have strictly alternating changes of strictly increasing magnitude. Pair the first 2q gaps where q=floor(N/2). In each pair write low and high **half-gaps** L_j,H_j. The low track strictly decreases, the high track strictly increases, and all lows are below all highs. Put a_j=L_j−L_(j+1)−1, b_j=H_(j+1)−H_j−1, and w_j=q−1−j (0≤j≤q−2). For the inherited orientation-specific potential φ on the mod-3 states, define
+Let N gaps of an increasing block of primes above 3, or N gaps of a tape of odd integers avoiding 3, have strictly alternating changes of strictly increasing magnitude. Pair the first 2q gaps where q=floor(N/2). In each pair write low and high **half-gaps** L_j,H_j. The low track strictly decreases, the high track strictly increases, and all lows are below all highs. Put a_j=L_j−L_(j+1)−1, b_j=H_(j+1)−H_j−1, and w_j=q−1−j (0≤j≤q−2). For the inherited orientation-specific potential φ on the mod-3 states, define
 ```
 δ_j=a_j+b_j−1−(φ_(j+1)−φ_j) ≥0.
 ```
