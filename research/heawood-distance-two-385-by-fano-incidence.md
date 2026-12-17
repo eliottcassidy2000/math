@@ -1,0 +1,12 @@
+# Why the Heawood distance-two full-repair count is 385
+
+The [quotient-girth calculation](https://github.com/eliottcassidy2000/math/blob/53c99467b3e90eee982ad3cf7d35aec310b8a393/research/ramanujan-paley-torus-full-edge-versus-winding-sharp-bank.md) gives nine retained edges at distance two. At this size the twelve unread edges form a forest with two components in the 14-vertex Heawood graph. The quotient must have no loop, so the two components are induced trees and the retained bank is their cut. Conversely, any such bipartition yields a two-vertex quotient with nine parallel edges and hence distance two.
+
+**Incidence count, no edge-subset enumeration.** The cubic degree sum on one side with v vertices is 3v=2(v−1)+9, hence v=7. Color the side with fewer Fano points red, so it has k≤3 points and 7−k lines. There is no tie. A red tree has exactly six point-line incidences.
+
+- k=0 or 1: impossible, since no point has degree six.
+- k=2: only their five incident lines may be red, so the choice is forced. They give a red tree: their common line joins the points, and the other four are leaves. The two remaining lines meet in a blue point and their union contains all five blue points, making a blue tree. Contribution C(7,2)=21.
+- k=3 collinear: there are seven point triples of this type. The common line must be red since all other lines contain only one red point. Any three of the remaining six red lines become leaves. The blue graph is obtained by subdividing three edges on the four noncollinear-complement points; the six available edges form K4. Exactly four of its twenty three-edge sets are triangles, and the other sixteen are trees. Contribution 7·16=112.
+- k=3 noncollinear: there are C(7,3)−7=28 such triples. There are three secants, three tangents, and one exterior line. The red side must choose four incident lines with six incidences, hence two secants and two tangents. These make a tree because the two secants connect all three red points. To check the other side, represent the red points by independent vectors a,b,c in F₂³. The blue exterior line meets all three pair sums; its blue secant adds a leaf at one of them; its blue tangent attaches the fourth blue point a+b+c to one pair sum. Every one of the 3·3 choices is valid. Contribution 28·9=252.
+
+Thus the optimal labeled cut count is 21+112+252=385. The incidence proof distinguishes two geometrically different three-point types rather than counting an aggregate matching pattern.
