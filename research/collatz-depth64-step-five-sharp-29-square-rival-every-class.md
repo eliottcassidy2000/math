@@ -71,3 +71,14 @@ const b=cycle(226,451,30,783352,-51459,6561,(x,y)=>!y);
 if(String(a)!=="16384,850"||String(b)!=="2187,1889")throw Error("CRT");
 ```
 The finite checks use exact safe integers (the largest tested squares lie below 2^53); the reverse scan uses BigInt. The construction keeps the original seed address, the chord root, the source's integrality, and its square simultaneously.
+
+
+## Dropping the rival's square does not remove the ternary address
+
+No **single** reverse word integral on an entire depth-64 dyadic cylinder can give a smaller rival at step five on every lift, even if the rival needn't be square. Indeed the step-five coefficient has ternary valuation four; if the word is integral on adjacent dyadic lifts, its number o of odd inverses is at most four. The landing is 2 mod 3, so freshness first takes E, giving 1 mod 3, and the next inverse is forced E. With those two even inverses, the slope relative to the seed is at least (81/32)·4·(2/3)^o≥2. Its affine carry cannot make it smaller on arbitrarily large lifts.
+
+The finite bank is stronger: through 21 inverses no ordinary smaller rival is possible. At 22 the first one uses `0000101010111111111111` and requires u=15774 mod 177147. Through 29 inverses the union of **all** admissible contracting words covers exactly 204 of the 3^14 ternary residues of u, for sufficiently large lifts (about 0.0043%). This is a density within each prescribed dyadic cylinder, not a density of all Collatz seeds. The same finite scan shows there are no equal-slope or expanding competitors above the least corridor seed in this range.
+
+In particular u=1 mod 3^14 survives every ordinary reverse test through 29 **even if the seed has a square chord**. The chord 1793+1808u is then 3601 mod 3^14, a square unit because it is 1 mod 3. Choose a root at 3^14, either root at 113, and the appropriate odd dyadic square root for the chosen seed class. CRT gives infinitely many actual square chords on that missed class. This does not rule out longer reverse words or other landing times.
+
+For the exact replay, in the first code block save every word passing the height guard instead of applying `ok`. This gives the ternary residues as the last two fields of the output rows. Deduplicate by (r,M), sort by increasing M, and omit residues contained in any earlier one (the moduli are powers of three). Summing 3^14/M for the retained disjoint cylinders gives 204. No retained class contains 1. Checking `a < 512*M` for every counted row also verifies the strict slope assertion.
