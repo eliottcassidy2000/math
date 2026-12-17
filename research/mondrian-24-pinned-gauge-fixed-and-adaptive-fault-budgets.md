@@ -35,7 +35,7 @@ For one wrong result, the following is a seven-test schedule. Proceed down the f
 | H(16) | Y(6105), H(17) |
 | H(6) | H(13) |
 
-For any rival mask, let a be the number of earlier positive-path tests it disagrees with. At the first negative test, if the rival also disagrees, its fallback must hit it at least 2−a times. If the rival agrees there and a=0, the fallback must hit it once. Otherwise the rival has used more than one error already. The table is checked against every minimal mask: each inequality is monotone under enlarging the mask. Six adaptive tests cannot suffice: the all-positive path needs a two-hit bank and so has length at least six. Removing its last test leaves a rival hit just once in the first five. A negative last report is then consistent with both the published layout (one error on the last test) and that rival (one earlier error). A seventh report is necessary.
+For any rival mask, let a be the number of earlier positive-path tests it disagrees with. At the first negative test, if the rival also disagrees, its fallback must hit it at least 2−a times. If the rival agrees there and a=0, the fallback must hit it once. Otherwise the rival has used more than one error already. The table is checked against all 1,138 masks; in this adaptive calculation the first negative test itself changes which inequality applies. Six adaptive tests cannot suffice: the all-positive path needs a two-hit bank and so has length at least six. Removing its last test leaves a rival hit just once in the first five. A negative last report is then consistent with both the published layout (one error on the last test) and that rival (one earlier error). A seventh report is necessary.
 
 ## Exact replay
 
@@ -107,7 +107,7 @@ let S=0n;
 for(const [lab,bank] of tape){
  const q=B(lab),Z=masksOf(bank);
  if(Z&(S|q)||bank.length+pop(S)+1>7)throw Error("distinct reads");
- for(const x of A){
+ for(const x of P){
    const a=n2(x&S),need=x&q?2-a:a?0:1;
    if(n2(x&Z)<need)throw Error("lie audit");
  }
