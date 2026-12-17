@@ -48,3 +48,18 @@ This follows by expanding the five-by-five Sylvester determinant of the displaye
 - [Pell aspect frontiers](https://github.com/eliottcassidy2000/math/commit/b8ef0c36bb9c2d1ba6a67b27983a6fd0e526aab3) suggest separating a real quadratic orientation from its rational-lattice realizability; the resultant here certifies that distinction across the entire zero-linear boundary.
 
 Nonzero-linear rational/integer alternating–alternating collisions remain open here. No prime realization is assumed.
+
+## Two additional exact restrictions: middle gaps and the 3-adic fence
+
+If the two middle gaps are equal, scale both to one. Put t equal to the first raw linear moment; the two terminal offsets must be c=3+t and c′=3−t. Let s=a+b, s′=a′+b′, u=t². Cancellation at degrees two and three gives
+```
+s+s′=6+2u/3,       s²+s′²=70/3+8u.
+```
+Thus s³+s′³=[3(s+s′)(s²+s′²)−(s+s′)³]/2. Inserting this into the sum of raw fourth moments simplifies it to
+```
+(3+t)^4+(3−t)^4 − (3/2)(s³+s′³+s+s′)
+ = (2/9)u(u−9)².
+```
+Both terminal offsets are positive, so u<9 and fourth-moment cancellation forces t=0. Consequently any rational/integer collision must have **unequal middle gaps**, as well as nonzero linear moment.
+
+For an integer candidate, cancellation at degree two implies c²+c′²≡0 mod 3, so 3 divides each terminal offset c,c′. Write e,e′ for the middle gaps. Linear cancellation gives c+c′=3(e+e′). Divide degree-three cancellation by 3 and reduce mod 3; since b³−a³≡b−a=e mod 3, this gives e+e′≡0 mod 3, and hence c+c′≡0 mod 9. Dividing degree-two cancellation by 3 gives e(a+b)+e′(a′+b′)≡0 mod 3. Thus either both middle gaps are multiples of 3, or the two middle endpoint pairs are swapped modulo 3. For consecutive-prime shapes these are extra named positional restrictions, not a standalone contradiction.
