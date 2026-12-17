@@ -38,6 +38,16 @@ if (capCount(1n,15n,4n,4n)!==3n ||
     capCount(1n,7n,3n,3n)!==1n) throw Error('incorrect tail');
 ```
 
+## Two-sided width bounds, and a cap threshold that reads the hidden scale
+
+If every width lies in [m,H], with 0<m≤H and Rm≤X≤RH, any optimum has a prefix of width m, a middle equal-log run, and a suffix of width H. Besides the cap argument above, a free cell cannot precede a minimum-width cell: the former's log increment is larger, and shifting the common wall left is admissible and improves the sum. Equal log increments on the remaining free run follow by varying each internal cut. This includes cases with no free cell. For m=H the answer is forced by feasibility. Otherwise enumerate the two saturated counts k,l with k+l≤R. For n=R−k−l>0 put U=u+km and V=u+X−lH. The only candidate in that chart uses n equal log increments between U and V. Retain it iff the first and last middle widths lie in [m,H]; if n=0 instead require km+lH=X. Evaluate the corresponding costs and take the least. This exhaustive O(R²) candidate formula gives the true minimum; it does not assert a general nonlinear-mesh uniqueness result under both bounds. It complements [minimum-width and seam asymptotics](https://github.com/eliottcassidy2000/absolute-shtuka/blob/f01443ce020fc8af55d920ad2dfdf82102ab2d4f/research/artin-adaptive-bin-integer-seam-rounding-and-minimum-width.md) for the single inverse-square component.
+
+A physical cap distinguishes envelopes whose equally spaced mass-coordinate tapes do not. For fixed X and R≥2, the first binding threshold is
+
+    H_*(u)/X = (1-q^(1/R))/(1-q),  q = u/(u+X).
+
+It decreases strictly from 1 to 1/R as u increases: it is the chord slope from q to 1 of a strictly concave function q↦q^(1/R). So a single *exact threshold value* identifies u uniquely, regardless of the coefficient D. This is not a single yes/no test at a prescribed cap, and cannot identify D. It restores exactly the spatial scale lost in the [mass-tape inverse-square degeneracy](https://github.com/eliottcassidy2000/math/blob/ec53b70449f162400e245f95196881fd57dd8eae/research/artin-optimal-bin-tape-reconstructs-centered-slope.md).
+
 ## Scope at the formal interface
 
 The original proof's common normalization B and same-bin rule are tied to a single grid. Even demanding every adaptive cell be contained in a source cell cannot retain any freedom at the same budget: with R uniform source cells and R adaptive cells covering the same interval, each source cell needs at least one adaptive cell, hence the meshes must coincide. Unequal bins would need a new local normalization or a proof that the bin membership comparisons still compose. The scalar gain above does not establish either requirement, and the inverse-square term alone must not be substituted for the rest of the positive envelope.
