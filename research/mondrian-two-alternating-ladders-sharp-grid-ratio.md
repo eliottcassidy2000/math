@@ -17,7 +17,7 @@ v_p(M') = max(C_x−x,C_y−y,d_y−x,d_x−y).
 ```
 Widths and heights give all coordinate denominators: scan across each cut coordinate on a generic horizontal or vertical line, expressing that coordinate as a sum of tiles' lengths. Conversely lengths are differences of coordinates. Thus there is no dependence on which side each strip was inserted.
 
-The original axis denominator lcms are exactly 16,128 and 13,200, since the respective coordinate size lists have gcd 1. Their prime data are
+The original axis denominator lcms are exactly 16,128 and 6,600: the raw dimensions of the board are 16,128 and 13,200, while the gcds of the respective tile side lists are 1 and 2. Their prime data are
 ```
 p      2  3  5  7 11
 d_x    8  2  0  1  0
