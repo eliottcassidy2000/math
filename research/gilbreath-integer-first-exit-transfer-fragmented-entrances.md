@@ -20,6 +20,10 @@ followed by H+3. All intermediate folds stay within [1,H] on odd entrances. Afte
 ```
 with exactly M/4+1 interval components. All these first exits occur at one specified final address, not at arbitrarily reassigned depth. This is a literal dyadic/Ferrers distinction: a compact bend rule can encode many distinct entrance intervals, but the convex hull would restore prohibited states.
 
+## Realization as a prime-admissible gap template
+
+Any strictly positive supplied even driver list b_0,…,b_(l−1) is a literal left column of an even absolute-difference triangle. Put g_i=Σ_(j≤i) binom(i,j)b_j. At the t-th level the input at position i is Σ_(j≤i) binom(i,j)b_(t+j), by Pascal's identity and nonnegativity. Thus b_t occurs at the required physical position i=0. Apply this to the fragmented block above. Dilate the gaps, safety height and chosen entrances by an odd product of all odd primes up to the number l+1 of marked odd sites. Every small wheel then sees just one residue among the marked sites; larger primes automatically omit one. So the fragmented map occurs on a genuine integer gap template that passes every prime wheel. Each entrance here corresponds to a different synthetic initial wall mark to the left of that same gap tape. This last step asserts admissibility, not unconditional occurrence as consecutive primes.
+
 The case H=1 is exceptional in a useful way: there is only one live state, so the first nontrivial driver threshold can be carried without retaining an entrance distribution. This explains why the exact first crossing at the original wall can be attached to an address directly, while a proof that changes the entrance chart at a larger height cannot merely reuse the binary checksum.
 
 ```js
