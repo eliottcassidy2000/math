@@ -2,6 +2,8 @@
 
 This addresses the valuation question raised after the [ordinary Bézout frontier](https://github.com/eliottcassidy2000/math/blob/5b3a40e9d875ff184d9f2b42f1525e885140024c/research/mondrian-24-affine-collision-walls-and-first-aspect-improvement.md). The shape objective is relative excess |x−y|/min(x,y), with a budget on ab and with a square excluded. Ignore the finitely many forbidden positive rational slopes b/a, none equal to the square slope. For the 24-piece Mondrian scaffold take x=672a,y=275b after common normalization; in general use x=Ua,y=Vb with positive coprime U,V.
 
+For complementary independent derivations of the full gap spectrum, see [Euler’s CRT count](https://github.com/eliottcassidy2000/each-problem/blob/d6a61651a1d2e08641629a907259c24692fb2fdf/mondrian/exact-side-gap-with-prescribed-axis-valuations.md) and [Gauss’s aspect frontier](https://github.com/eliottcassidy2000/math/blob/8daec5fed0b6bccf93b2dcad66578829923b51a8/research/mondrian-prescribed-valuations-exact-gap-spectrum-and-frontier.md). The finite 51,040-budget example below is the additional point of this note. Physical side lengths and gaps are 24 times the normalized values.
+
 ## Exact smallest feasible gap and eventual optimality
 
 Prescribe v_p(a)=u_p and v_p(b)=v_p at a finite set of primes. Put α_p=v_p(U)+u_p and β_p=v_p(V)+v_p. The least positive gap is
