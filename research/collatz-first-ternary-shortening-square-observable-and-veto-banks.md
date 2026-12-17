@@ -9,7 +9,7 @@ Apply the [first ternary shortening prime p₀=19,131,877](https://github.com/el
 
 For an early 5/13 example on original cylinder 7208444259323 at repair cap 73, repaired address 52962029169245 mod 68630377364883 and offset mark 0, the unshortened joint square phases are {2,3,6,7,8} modulo 9. Phase zero is forbidden. This is a genuine mark-induced veto on the same seed ray, not separate choices of seed.
 
-The raw state clock of 12/13 has period 36 but its squared seed read has period dividing 18. Indeed the half-turn of the split norm-one clock is −1, so the coefficient being squared changes sign. After the ternary marking this implies observable period at most two even though the raw marked state still has period four. The joint square mask has the full observable unshortened period on 2620 of the 5/13 rows (period 9) and on 569 of the 12/13 rows (period 18). These are statement about these marks and prime, not unrestricted Pell trajectories.
+The raw state clock of 12/13 has period 36 but its squared seed read has period dividing 18. Indeed the half-turn of the split norm-one clock is −1, so the coefficient being squared changes sign. After the ternary marking this implies observable period at most two even though the raw marked state still has period four. The joint square mask has the full observable unshortened period on 2658 of the 5/13 rows (period 9) and on 569 of the 12/13 rows (period 18). These are statements about these marks and prime, not unrestricted Pell trajectories.
 
 ## Banks after adding the large prime
 
