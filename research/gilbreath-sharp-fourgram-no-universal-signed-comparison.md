@@ -38,3 +38,7 @@ if(candidates.length)throw Error("one fixed sign survives");
 The witnesses come from matching four-gram positions by index, deciding the last shared safe prefix via the exact fold inverse, and then varying the remaining free letters. Bounds used to find the witnesses are not assumptions in the proof.
 
 Archive pulls: [Rule 30 physical seam](https://github.com/eliottcassidy2000/math/commit/830a3e0a544bacc63ea0ad4ff0d84c9bc95952f7) for addressed cross-fold reads; [eight–nine square-sum octagons](https://github.com/eliottcassidy2000/math/commit/5c7c02f80604e60d0145f623c6cc757cc2cddd8a) for the distinction between a common clock and an individual orbit; [smoothing-cut selection](https://github.com/eliottcassidy2000/math/commit/6084f3b0f7c77b1e89286fcffa84c32f995aa89d) for why local witnesses need not admit a global uniform selection.
+
+## Stronger shallow-read obstruction
+
+The last pair in the certificate, the one with failures 6 versus 4, has **identical entire comparison-sign tapes in comparison rows 0 and 1**, including every tie. Indeed the first two rows have 12+11=23 comparison addresses and none are in that pair's difference mask. Thus even adaptive access to all comparisons in the first two rows cannot resolve first failure, including when the query depends on the record. This does not rule out a single deeper comparison chosen using that record. The same replay verifies it by checking `geometry(cert[3][0])[1].slice(0,23)` equals the corresponding slice for `cert[3][1]`.
