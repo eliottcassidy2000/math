@@ -28,6 +28,18 @@ Sieve every odd prime through 200,000,000 and form every complete nine-prime win
 
 All prime sightings refer to complete windows below the finite cutoff. In particular the lack of mod-16 actual aliases here does not refute their admissibility at larger starts. The earlier unconditional family at arbitrary precision is a statement about supplied shapes, not about prime occurrence.
 
+## One marked raw comparison resolves every observed alias
+
+At the 200-million cutoff the three mod-eight aliases have these differing sign addresses, zero-indexed by input row before the fold and left parent column:
+
+| Spans and heights | Differing comparisons |
+| --- | --- |
+| 66; 1/17 | (0,4), (0,6) |
+| 86; 1/25 | (0,5), (0,6), (1,5), (2,4), (3,3) |
+| 86; 1/9 | (0,6), (0,7) |
+
+In this finite actual-prime universe, a **single fixed sign read at (0,6)** distinguishes clean from rival after the residue report. It is the unique one-read fixed bank. One flagged erasure requires **four fixed** reads for all three pairs: (0,6) plus one private address from each difference set; excluding that shared read cannot improve the budget. When requiring a common wheel, there are only the two span-86 pairs and the fixed erasure budget is three. With feedback, after seeing the residue report, two reads suffice under one flagged erasure in either model, since the three pairs occupy distinct residue keys. One wrong sign cannot be corrected even with the whole bank, since a pair at distance two survives the common wheel. This differs from the [11 fixed / 6 report-dependent comparison budget on supplied templates](https://github.com/eliottcassidy2000/abstract-structures/blob/7b156b735fbe5d8b2ecfbe94ead3222897816b2e/research/gilbreath-depth-eight-mod-eight-sharp-sign-bank-and-real-prime-pairs.md). That work also verifies the theoretical span minimum 62 on actual prime windows when the cap is lifted just past 202 million. The present certificate is cutoff-dependent. The address tables can be replayed by collecting the signs of each row's consecutive differences for the exact raw words in the table (the finite census returns those words in order).
+
 ## Exact replay
 
 ```js
