@@ -1,6 +1,6 @@
 # Sharp coefficient height for Project 03 affine marks
 
-The [affine tangent criterion](https://github.com/eliottcassidy2000/absolute-shtuka/blob/8730d1547dfe8417dfa8ff8c7361175b4025e36f/sources/project03-affine-tangent-marks-projective-palette.md) reports whether uP+vQ=0 mod q at arbitrarily good marked approximants on a specified side. Here the allowed mark ((uα+v)/q) has coefficient height max(|u|,|v|). The optimal height needed to recover an arbitrary projected palette at one modulus is
+The [affine tangent criterion](https://github.com/eliottcassidy2000/absolute-shtuka/blob/8730d2425be368faf35b967ac98a540f7005bddf/sources/project03-affine-tangent-marks-projective-palette.md) reports whether uP+vQ=0 mod q at arbitrarily good marked approximants on a specified side. Here the allowed mark ((uα+v)/q) has coefficient height max(|u|,|v|). The optimal height needed to recover an arbitrary projected palette at one modulus is
 
     H(p) = floor(sqrt(p)),
     H(p^k) = p^(k−1) for k≥2.
