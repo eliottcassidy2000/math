@@ -32,6 +32,16 @@ Indeed, keep the e expansion complete on the interior so the cancellation is lit
 
 For clarity, the explicit region actually tested by H_q can be intersected with q₀≤3X^(1/2+δ)log^(2K) X, q₂≤3X^(1/2+δ)log^(2K) X, q≤5X^(2−s)log^(2K) X. The noninterior qualification means at least one of the three lower thresholds X/A, (X+2)/A, X(X+2)/D has been crossed. There is no claim that three squared primes vanish there: even with only the product gate active, a cutoff between q/9 and q for q=3²5²7² keeps every nonempty subset but excludes the empty subset. The weight is then −log²q rather than zero. The gate's order relative to summing the subsets is decisive.
 
+## Root-summed log budget
+
+The [single-log-budget estimate](https://github.com/eliottcassidy2000/math/blob/af1935a7a8427da12ba0196a4ded5bfb84a13006/research/hardy-littlewood-marked-chowla-single-log-budget.md) also combines with the interior cancellation. Replace H_q by the sum of the prefix maxima over the eligible boundary roots. It then suffices for the two sums together to be O(X/log^(2+ε) X) for any fixed ε>0. To see this, let W(q)=2^|S(q)|. For a particular named root there are at most W(q) expansions, and its prefix error M_(q,r) is O(X/q). For each fixed integer k≥2,
+
+    Σ_(q≤X^θ) Σ_(eligible boundary r) W(q)^k M_(q,r)
+      ≪ X Σ_(q≤X^θ) 2^ω(q) W(q)^k / q
+      ≪_k X log² X.
+
+The Euler factor differs from that for ζ(s)² only at prime-square order, since W(p)=1. Hölder therefore bounds the W-weighted first moment by O(X log^{−2−ε+(4+ε)/k} X). Choose k>(4+ε)/ε and absorb the quadratic log cost. On the interior there is no W loss at all: the scalar coefficients are O(log² X) and the root bundles are already pooled. This retains the 2+ε budget while removing every read on the three-square interior and every prefix maximum on the rest of the interior.
+
 ## Finite check
 
 For odd n=77,79,…,151 and A∈{1,2,4,8}, D∈{1,3,13,61,229}, direct enumeration of a,b and independent enumeration of q|n(n+2), e²|q agreed to 10^−8 in all 760 cases. This checks the switch and its strict endpoints; the argument above, not that finite window, proves cancellation for arbitrarily many squared primes.
