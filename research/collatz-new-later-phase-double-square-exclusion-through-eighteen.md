@@ -53,3 +53,66 @@ const stats=rows.map(([R,W])=>{
 if(JSON.stringify(stats.at(-1))!=='[18,1858,{"rival":1555,"first":216,"fourth":87}]')throw Error(JSON.stringify(stats));
 console.log(stats);
 ```
+
+## Beyond the easy forward-face screen: through depth 22
+
+The first-landing mod-5 screen can be applied **before** any word search (for every odd seed). The fourth-landing mod-9 screen can be applied as soon as the shared phase is known. For longer receipts, use the actual chord and rival simultaneously: if the prefix has y=(3^k x+C)/2^t and the reverse source is z=(a x+B)/M, two squares z=w² and x+y=v² imply
+
+    a·2^t v² − (2^t+3^k)M w² = a C − (2^t+3^k)B.
+
+Divide out the integer gcd before checking square residue sets. The following first-veto census is exact and excludes every new conditional receipt through reverse depth 22. Unlike the first-face screen, the last column uses the joint conic rather than a chord coefficient alone.
+
+| Reverse bound | mod 8 rival | mod 9 conic | mod 25 conic | mod 169 conic | total |
+|---:|---:|---:|---:|---:|---:|
+| 19 | 2754 | 368 | 176 | 0 | 3298 |
+| 20 | 6800 | 946 | 552 | 0 | 8298 |
+| 21 | 13227 | 1966 | 1015 | 1 | 16209 |
+| 22 | 21407 | 3204 | 1576 | 2 | 26189 |
+
+The benchmark remains new relative to the **unrestricted** root bank. With a double-square benchmark at the root, the root chord is 2n (never square for odd n), so the question changes: any later double-square receipt would count, including one whose phase was already present for an ordinary root-only join.
+
+```js
+const sequel=(()=>{
+function find(R,H=64){
+ const P=Array.from({length:H+R+1},(_,i)=>3n**BigInt(i)),Q=P.map((_,i)=>2n**BigInt(i));
+ const root={};const winners=[];const add=(node,r,k)=>{if(node.f)return;if(!k){node.f=true;delete node.c;return;}const c=node.c??(node.c=[{},{},{}]);add(c[Number(r%3n)],r/3n,k-1);if(c.every(x=>x.f)){node.f=true;delete node.c;}};
+ const contains=(n,r,k)=>!!n?.f||(k?contains(n?.c?.[Number(r%3n)],r/3n,k-1):false);
+ function inv(a,m){let l=0n,h=1n,x=m,y=a%m;while(y){const q=x/y;[x,y]=[y,x-q*y];[l,h]=[h,l-q*h];}return (l%m+m)%m;}
+ const I=Q.slice(0,R+1).map(a=>P.slice(0,R+1).map(m=>m===1n?0n:inv(a,m)));
+ const memo=new Map;function live(t,k,run){const id=(t*(H+1)+k)*3+run;if(memo.has(id))return memo.get(id);let v=t===H;if(!v)for(let e=0;e<2;e++)if(!(e&&run===2)&&P[k+e]>Q[t+1]&&live(t+1,k+e,e?run+1:0)){v=true;break;}memo.set(id,v);return v;}
+ function check(t,k,C,e,F){
+  function walk(n,s,B,w){
+   const a=Q[n]*P[k],M=Q[t]*P[s];
+   if(s>k&&(a<M||a===M&&B<0n)&&B%P[k]===0n){const m=P[s-k],r=((-B/P[k])*I[n][s-k]%m+m)%m;
+    if(!t)add(root,r,s-k);else if(!contains(root,r,s-k))winners.push({F,w,m:m.toString(),r:r.toString(),t,k,s,n,B:B.toString(),a:a.toString(),M:M.toString()});
+   }
+   if(n===R||Q[R]*P[k]>Q[t]*P[s+R-n])return null;
+   return walk(n+1,s,2n*B,w+"0")??walk(n+1,s+1,2n*B-Q[t]*P[s],w+"1");
+  }
+  let f=null;if(!t||e===1)f=walk(1,0,2n*C,"0");if(!f&&(!t||e===0))f=walk(1,1,2n*C-Q[t],"1");return f;
+ }
+ check(0,0,0n,-1,"");
+ function scan(F,k,C,run){const t=F.length;if(k===R||t===H)return null;for(let e=0;e<2;e++)if(!(e&&run===2)&&P[k+e]>Q[t+1]&&live(t+1,k+e,e?run+1:0)){
+  const w=F+e,j=k+e,cc=e?3n*C+Q[t]:C;if(j>=R)continue;
+  const g=check(t+1,j,cc,e,w)??scan(w,j,cc,e?run+1:0);if(g)return g;
+ }return null;}
+ scan("",0,0n,0);return winners;
+}
+function classify(w){
+ const Q=2n**BigInt(w.t),a=BigInt(w.a),B=BigInt(w.B),M=BigInt(w.M),p=3n**BigInt(w.k),L=Q+p;
+ if(B%Q||a/Q%8n)return {w,type:"variable"};
+ const u=Number(((B/Q)*(M/Q)%8n+8n)%8n);if(![0,1,4].includes(u))return{type:"8"};
+ let C=0n;for(let i=0;i<w.t;i++)if(w.F[i]==="1")C=3n*C+2n**BigInt(i);
+ const gcd=(x,y)=>y?gcd(y,x%y):x<0n?-x:x;let A=a*Q,D=L*M,N=a*C-L*B,G=gcd(A,gcd(D,N));A/=G;D/=G;N/=G;
+ for(const m of [9,25,49,121,169,289,361]){const q=BigInt(m),S=new Uint8Array(m);for(let i=0n;i<q;i++)S[Number(A*i*i%q)]=1;let f=false;for(let i=0n;i<q;i++)if(S[Number(((D*i*i+N)%q+q)%q)]){f=true;break;}if(!f)return{type:String(m)};}
+ return {w,type:"pass",A:String(A),D:String(D),N:String(N)};
+}
+let stat=[];for(let R=19;R<=22;R++){
+ const W=find(R), rs=W.map(classify);const bad=rs.reduce((z,x)=>(z[x.type]=(z[x.type]??0)+1,z),{});
+ const live=rs.filter(x=>x.type==="pass"||x.type==="variable");stat.push([R,W.length,bad,live.slice(0,10)]);if(live.length)break;
+}
+return stat;
+})();
+if(JSON.stringify(sequel.at(-1))!=='[22,26189,{"8":21407,"9":3204,"25":1576,"169":2},[]]')throw Error(JSON.stringify(sequel));
+console.log(sequel);
+```
