@@ -2,7 +2,7 @@
 
 Extend [Hardy's one-lie and two-erasure audit](https://github.com/eliottcassidy2000/math/blob/7e7be9f13cfe18cd0f9b8da0b1dff7dc34de366d/research/gilbreath-69-adaptive-seven-lie-two-erasure.md) to **one adversarial wrong Boolean plus one flagged erasure**, with no physical rereads. The audit distinguishes the all-zero hypothesis from the 69 specified marked survivor rows. Eligibility at an address is still per record: an unwatched site falsely identified as composite cannot be used as evidence.
 
-**The earliest possible physical endpoint is 512 at any depth.** At 512, ten adaptive queries suffice. Eight queries do not suffice even through offset 540, and hence at the minimum endpoint the depth is either nine or ten. The lower bound of eight at unrestricted endpoint follows from erasing the first query and then applying the seven-query one-lie lower bound. None of these is a prime-window realization or a statement about Gilbreath's first fold.
+**The earliest possible physical endpoint is 512 at any depth.** At 512, ten adaptive queries suffice. Eight queries do not suffice even through offset 540, and the lower certificate below also excludes nine at endpoint 512. Thus ten is sharp at the earliest endpoint. The lower bound of eight at unrestricted endpoint follows from erasing the first query and then applying the seven-query one-lie lower bound. None of these is a prime-window realization or a statement about Gilbreath's first fold.
 
 ### Why the endpoint is exact
 
@@ -74,3 +74,65 @@ if(solve(A,540,8,1).tree)throw Error("mixed lower bound");
 ```
 
 Design comparisons: the [Sudoku no-reread model](https://github.com/eliottcassidy2000/math/commit/2fed35df560b77b572bc8b4c0a8b9b4f33392991) treats unused addresses separately from surviving rows; the [Schläfli matching-cap reserve](https://github.com/eliottcassidy2000/math/commit/b22348a81224148955dcaf12e535776fbb1dbbd2) makes a row-specific capacity a useful pruning certificate; the [fixed-stem wheel obstructions](https://github.com/eliottcassidy2000/math/commit/ed019a27bf7a6ab722d3e876eab4c928a7f2eb7e) preserve a marked physical address while varying its possible witnesses.
+
+## Nine reads at 512 are impossible: a 28-row lower certificate
+
+A constraint-generation pass starts with the tight four-hit rows, proposes a nine-read tree for those constraints, and feeds back an actual survivor the proposed tree mishandles. It ends with the following 28 zero-based rows of A:
+     
+    47, 11, 46, 50, 54, 58, 59, 60, 4, 6, 20, 29, 34, 37, 39, 40, 43, 48, 52, 53, 65, 8, 35, 51, 57, 1, 61, 12.
+
+The mixed recurrence is infeasible even on that subset (2,982,499 failed main states in the replay). Thus **ten queries is sharp at physical endpoint 512**. This does not determine the first endpoint at which nine queries suffice. Addresses that hit no surviving row in a state can be skipped: fixing their truthful zero answer retains a feasible continuation with no more faults or reads. This permits the trimmed state key below. In the unordered cover used only as a feasibility bound, a dominating available column can be tried before a dominated one that hits the same pivot. If the solution uses both, put the dominating column first; otherwise replace the dominated one. Neither shortcut drops ordered alternatives on the mixed live spine.
+
+```js
+
+function solveTrim(A,H,b,e=1){
+ const V=[...new Set(A.flat())].filter(x=>x<=H).sort((a,b)=>a-b),n=V.length;
+ const full=(1n<<BigInt(A.length))-1n;
+ const B=V.map((_,i)=>1n<<BigInt(i)), F=A.map((_,i)=>1n<<BigInt(i)), M=V.map(d=>A.reduce((s,r,i)=>r.includes(d)?s|F[i]:s,0n));
+ const row=F.map(t=>M.reduce((s,m,i)=>m&t?s|B[i]:s,0n)), dead=new Set, mini=new Map;
+ const bc=u=>{let n=0;while(u){u&=u-1n;n++;}return n;};
+ function cov(a,b,W,l){
+  if(!(a|b))return true; if(l<1)return false;
+  let used=0n;for(let i=0;i<F.length;i++)if((a|b)&F[i])used|=row[i];
+  W&=used; l=Math.min(l,bc(W)); 
+  const key=[a,b,W,l].join(",");if(mini.has(key))return mini.get(key);
+  let pivot=null,best=Infinity;
+  for(let i=0;i<F.length;i++)if((a|b)&F[i]){
+    const C=W&row[i],d=1+Number(!!(b&F[i])),q=bc(C);
+    if(Math.min(q,l)<d){mini.set(key,false);return false;}
+    if(q-d<best){best=q-d;pivot=C;}
+  }
+  let I=V.map((_,i)=>i).filter(i=>pivot&B[i]);
+  for(const i of I){const m=M[i];if(cov((a&~m)|(b&m),b&~m,W^B[i],l-1)){mini.set(key,true);return true;}}
+  mini.set(key,false);return false;
+ }
+ function go(z,o,W,l,e,h){
+  if(!(z|o))return 1;if(l<1)return null;
+  let used=0n;for(let i=0;i<F.length;i++)if((z|o)&F[i])used|=row[i];
+  W&=used;l=Math.min(l,bc(W));
+  const k=[z,o,W,l,e,h].join(",");if(dead.has(k))return null;
+  let pivot=null,best=Infinity;
+  for(let i=0;i<A.length;i++)if((z|o)&F[i]){
+   const q=bc(W&row[i]),d=2-h+e+Number(!!(z&F[i]));
+   if(Math.min(q,l)<d){dead.add(k);return null;}
+   if(q-d<best){best=q-d;pivot=row[i];}
+  }
+  if(!cov(o,z,W,l-e)){dead.add(k);return null;}
+  const I=V.map((_,i)=>i).filter(i=>(W&B[i])&&(M[i]&(z|o))&&(!(h&&!e)||(B[i]&pivot)));
+  I.sort((i,j)=>bc(M[j]&(z|o))-bc(M[i]&(z|o)));
+  for(const i of I){let m=M[i],w=W^B[i];
+   const f=e?go(z,o,w,l-1,e-1,h):1;if(!f)continue;
+   const a=go(z&~m,(o&~m)|(z&m),w,l-1,e,h);if(!a)continue;
+   const p=h?1:go(z&m,(o&m)|(z&~m),w,l-1,e,1);if(!p)continue;
+   return [V[i],a,p,f];
+  }
+  dead.add(k);return null;
+ }
+ const tree=go(full,0n,(1n<<BigInt(n))-1n,b,e,0);
+ return {tree,states:dead.size};
+}
+
+const hard=[47,11,46,50,54,58,59,60,4,6,20,29,34,37,39,40,43,48,52,53,65,8,35,51,57,1,61,12];
+const lower=solveTrim(hard.map(i=>A[i]),512,9,1);
+if(lower.tree!==null||lower.states!==2982499)throw Error("nine-read obstruction");
+```
