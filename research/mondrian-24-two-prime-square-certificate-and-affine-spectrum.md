@@ -47,3 +47,17 @@ bank = [2,3,5,7,11]
 assert [sum(val(u*v,p)==val(target,p) for u,v in pairs) for p in bank] == [8,54,45,153,91]
 assert not any(all(val(u*v,p)==val(target,p) for p in (2,5)) for u,v in pairs)
 ```
+
+## Fault tolerance, and the eta character
+
+A read at p returns whether v_p(w_i w_j) equals the target valuation. Across the 300 pairs including self-pairs, the inclusion-minimal disagreement supports are exactly {2,3}, {2,5}, {3,5}, {2,11}, {5,7,11}, witnessed respectively by (19,19), (13,14), (16,19), (7,8), (5,16). Thus {2,5} is the unique optimal clean bank. Every two-element support must be read in full to withstand one visible erasure; their union {2,3,5,11} also reads two elements of the last support. This is the unique optimal fixed bank.
+
+Even with feedback, one visible erasure requires four reads in the worst case. If the first read is 2, erase it: the residual supports force 3, 5 and 11. If it is 5, erase it: the residual supports force 2, 3 and at least one of 7 or 11. If the first is neither 2 nor 5, return agreement and erase read two. A final single read could finish only if the first and last formed a two-prime clean bank, and there is no such bank. Four fixed reads suffice, so the adaptive bound is sharp. One wrong report cannot be corrected even with all five primes: a candidate at distance two from the target shares a transcript with it after one error each. Off-support primes cannot help. These are tests against the width-product catalog, not robustness of a physically altered layout.
+
+```python
+supports = {frozenset(p for p in bank if val(u*v,p) != val(target,p)) for u,v in pairs}
+mins = {s for s in supports if not any(t < s for t in supports)}
+assert {tuple(sorted(s)) for s in mins} == {(2,3),(2,5),(3,5),(2,11),(5,7,11)}
+```
+
+Two independent cross-checks from the Slack discussion: (i) at fixed ratio the bad off-diagonal pairs form a matching, because each width has at most one reciprocal partner; (ii) the weight-4 eta^8 character gives a direct group-to-forms bridge, trivial on S and taking T to a primitive cubic root. Modulo 3 followed by the quotient SL(2,F3)/Q8 gives exactly that character up to choice of cubic root: S lies in the quaternion subgroup and T maps to a nontrivial cubic class. Cubing the eta^8 character kills it and produces Delta=eta^24. No assignment of group elements to tiles is needed.
