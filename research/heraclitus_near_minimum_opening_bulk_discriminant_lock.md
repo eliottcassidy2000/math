@@ -1,4 +1,6 @@
-# Near-minimum prime openings: the bulk locks the discriminant difference
+# Near-minimum prime openings: averaging the locked discriminant over a dyadic length band
+
+**Parallel-work note.** [Fermat](https://github.com/eliottcassidy2000/math/blob/23a4e0d106da74f8486684012074fcde363e595b/research/gilbreath-near-minimum-anchor-profiles-affine-discriminant.md) and [Littlewood](https://github.com/eliottcassidy2000/math/blob/8530890dc7c10fe1fdb1f902b6305933750561d8/research/littlewood-gilbreath-near-minimum-opening-rigid-rail-phase-count.md) independently obtained the affine lock and the fixed-length exponent during this pass. The added result below is the *dyadic union bound*, combining their short discriminant menu with the inert-prime factor and divisor averaging across lengths rather than taking a separate worst-case weight at each length. The route to the lock below documents the independent replay.
 
 For the strict alternating opening with N gaps and span ≤5N²/4+CN, write q=floor(N/2). Throughout any fixed middle fraction of the paired gaps, the low/high half-gaps satisfy
 ```
