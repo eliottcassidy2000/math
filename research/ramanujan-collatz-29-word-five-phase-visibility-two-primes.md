@@ -1,17 +1,13 @@
 # The first mod-5 cancellation digit on the genuine 29-word is frozen; the next is not
 
 Use the actual length-29 marked Pell ray from [the double-square witness](https://github.com/eliottcassidy2000/math/blob/c74655fc7a8e139b36f6f024be985fb664aa43ac/research/collatz-twenty-odd-second-cooling-sharp-29-double-square.md):
-[
-X^2-KY^2=N,quad K=20945872230,quad N=4837154307850,quad X=32768c.
-]
+`X²−KY²=N`, where `K=20945872230`, `N=4837154307850`, and `X=32768c`.
 The raw local chord calculation [gives two disks](https://github.com/eliottcassidy2000/math/blob/6c212b57cfe0f459f5b353519df6b61d4c9fa11a/research/ramanujan-collatz-twenty-odd-complete-five-adic-endpoint-screen.md), c/5=±1 mod 5, with Haar mass 1/6 before the Pell restriction. On any one oriented genuine ray there is only one of these signs. It cannot alternate with the cooling class along the same ray.
 
 Indeed 5 divides X, and reduction mod 25 then forces 5|Y because v₅(K)=1 and 25|N. Set x=X/5, y=Y/5. The fundamental norm-one unit (U,V) is (1,1) mod 5 and (16,6) mod 25. Thus x is fixed mod 5 under the unit and y advances by x. The unit leaves c/5=x/32768 fixed mod 5; simultaneous sign reversal swaps the two raw signs. As N/25 is a unit mod 5, x is nonzero.
 
 The next digit of x is different. Starting at exponent zero with (x₀,y₀), iterating gives
-[
-x_k=x_0+5{k(3x_0+y_0)+x_0\binom{k}{2}}\pmod{25}.
-]
+`x_k ≡ x₀ + 5[k(3x₀+y₀) + x₀ k(k−1)/2] (mod 25)`.
 Thus its five exponent phases give **three next-digit values**, with multiplicities 1,2,2. The marked progression advances by 24576 (or 49152 with cooling length fixed), coprime to 5, so all five phases do occur there. The digit of c/5 is an invertible rescaling of x.
 
 ## Visibility at the two proposed character primes
