@@ -21,6 +21,10 @@ If values can reach 3, write a=p+2b and c=q+2d as before. For p=q the high bit r
 
 The result is forward and inverse for the stated capped fold diamond. [A separate synchronization bound](https://github.com/eliottcassidy2000/math/blob/109d2729448e789d5cd4a9254d134371571deb13/research/gilbreath-integer-cascade-binary-flush-pascal-ones-budget.md) puts all registers into the binary alphabet after enough ones in a binary drive. Neither result says that an actual prime-gap tail is globally capped. A possible actual-prime use is to mark excursions beyond two as defects, then try to prove their live path contributions cancel at the first leading wall; that requires arithmetic information not present here.
 
+### The nonlinear degree grows already in one pass
+
+Take f_1(−1)=0 and every input odd, x(i)=1+2d_i with d_i∈F_2 arbitrary. Parity alternates. The high bit therefore satisfies b_(−1)=0, b_i=(1+b_(i−1))d_i on even i, and b_i=b_(i−1)+d_i on odd i (over F_2). At each even step the fresh variable multiplies the prior highest-degree part, while at odd steps the fresh XOR does not cancel it. Thus the reduced Boolean carry polynomial at i has degree floor(i/2)+1. This excludes uniformly bounded conditional polynomial degree already at cap three; it is not a time lower bound, since the recurrence still computes it in linear time.
+
 ## Archived comparisons
 
 - [The degree-seven Moore/Pollock solid axes](https://github.com/eliottcassidy2000/math/blob/237f83452c9d0b7423996eb2b4014772ce6742b8/05-knowledge/results/paley27_moore7_pollock_three_five_20261209/SOLID_AXES.md) separate local thresholds from any claimed implication between unrelated carriers. The cap-two-to-three transition here is an exact threshold in conditional linearity, not a Moore-graph classification.
