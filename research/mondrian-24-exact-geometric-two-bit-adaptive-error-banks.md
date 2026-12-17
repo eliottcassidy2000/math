@@ -48,7 +48,7 @@ function cuts(G,opp){
 }
 const A=cuts(V,h),B=cuts(H,w),C=[];
 for(const a of A)for(const b of B)if(!(a.m&b.m)&&(a.m|b.m))
- C.push({m:a.m|b.m,e:Math.max(a.e,b.e)});
+ C.push({a,b,m:a.m|b.m,e:Math.max(a.e,b.e)});
 const levels=[...new Set(C.map(x=>x.e))].sort((a,b)=>a-b);
 const assert=(a,b)=>{if(JSON.stringify(a)!==JSON.stringify(b))throw Error(JSON.stringify(a));};
 assert([bound,A.length,B.length,C.length],[8436,256,2,259]);
