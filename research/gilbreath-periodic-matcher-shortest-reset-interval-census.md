@@ -1,10 +1,10 @@
 # Shortest parity resets can require quadratically many marks
 
-The [prime-wheel reset proof](https://github.com/eliottcassidy2000/math/blob/540b824f76fd313cf12a3cb968ec576563327db6/research/gilbreath-every-periodic-parity-tape-has-a-wheel-reset.md) gives a general reset of length m(m−1) for a primitive binary tape of period m. This is the right order in the worst case even if one may use arbitrary input words. For odd m=2k+1 take w=(01)^k0, the alternating circular tape with one doubled 0 seam. Its shortest reset length R satisfies
+The [prime-wheel reset proof](https://github.com/eliottcassidy2000/math/blob/540b824f76fd313cf12a3cb968ec576563327db6/research/gilbreath-every-periodic-parity-tape-has-a-wheel-reset.md) gives a general reset of length m(m−1) for a primitive binary tape of period m. This is the right order in the worst case even if one may use arbitrary input words. For odd m=2k+1 take w=(01)^k0, the alternating circular tape with one doubled 0 seam. Its shortest reset length is exactly
 ```
-m(m-4)/2 <= R <= m(k-1)+2 = (m²-3m+4)/2.
+R = m(k-1)+2 = (m²-3m+4)/2.
 ```
-Thus R/m² tends to 1/2 in this family. Exact interval search achieves the upper bound for every odd m through 17. The matching all-m lower-order constant is not established here.
+Thus R/m² tends to 1/2 in this family. Exact interval search also confirms the formula through period 17.
 
 ## Exact interval search
 
@@ -28,13 +28,19 @@ while Q:
 
 Trace the two inverse interval endpoints as integer lifts, each moving left by at most one per symbol. Call a step a growth when the interval length increases. From a singleton to full length m there must be at least m−1 growths, regardless of shrinks.
 
-Just before a growth the two inspected letters (at the predecessors of the endpoints) differ. Only the left endpoint moves. If that move does not traverse the unique seam between the equal zeros, the inspected left letter flips, so the two inspected letters then agree. While they agree both endpoints move together or neither moves. Agreement cannot break until at least one inspected position traverses the seam. Therefore between each growth's starting step and the next growth's starting step, with the former included and the latter excluded, at least one seam crossing occurs. There are at least m−2 seam crossings. An endpoint moving at most T times can traverse its one seam at most 1+T/m times, so T>=m(m−4)/2.
+Just before a growth the two inspected letters (at the predecessors of the endpoints) differ. Only the left endpoint moves. If that move does not traverse the unique seam between the equal zeros, the inspected left letter flips, so the two inspected letters then agree. While they agree both endpoints move together or neither moves. Agreement cannot break until at least one inspected position traverses the seam. Therefore between each growth's starting step and the next growth's starting step, with the former included and the latter excluded, at least one seam crossing occurs. There are at least m−2 seam crossings; if the initial singleton straddles the seam, there must also be one before the first growth, because its inspected letters initially agree.
+
+For the exact bound distinguish the two endpoint counters. Let i,j=i+1 be the starting inspected positions, with 0<=i<m. At the stopping time write i',j'=i'+m for their integer lifts. A leftward step crosses the seam exactly when moving from 0 mod m to m−1 mod m. Thus the difference of the two crossing counts is
+```
+C_left − C_right = floor(i/m) − floor(j/m) + 1.
+```
+If the singleton does not straddle the seam, this is one, and the at least m−2=2k−1 total crossings force C_left>=k. If it straddles the seam, the difference is zero and the at least m−1=2k total crossings again force C_left>=k. The kth left crossing takes at least i+1+(k−1)m left moves. The final growth cannot be a left seam crossing: just before that growth the inspected positions differ by m−1, so if the left one is 0 mod m then the right one is m−1 mod m and both read zero. Therefore at least one further left move is needed, giving T>=m(k−1)+2 as claimed.
 
 ## Upper bound and exact finite census
 
 The word 0 w^(k−1) 0 resets. After the first 0 the phases are {0,1,3,…,m−2}. Reading w fixes 0, sends 1 to 0, and moves each odd j>=3 to j−2. In detail, starting at an odd phase misses the initial 0, then matches up to the doubled zero; if any input remains after that seam it misses one more bit and matches the rest. Each copy of w removes the highest remaining odd phase. The final 0 merges {0,1}.
 
-The table gives the **maximum of the shortest** reset lengths over all primitive binary tapes of the given period. We tested one of each complementary pair; conjugating both input and tape by complement preserves reset length. Rotation duplicates were left in the census. In particular, period 16 is not maximized by just one doubled symbol on an otherwise alternating circle.
+The table gives the **maximum of the shortest** reset lengths over all primitive binary tapes of the given period. We tested one of each complementary pair; conjugating both input and tape by complement preserves reset length. Rotation duplicates were left in the census.
 
 | Period | Complement representatives | Maximum shortest reset | Example maximizer |
 |---:|---:|---:|:---|
