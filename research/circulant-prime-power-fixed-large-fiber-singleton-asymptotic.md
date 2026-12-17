@@ -1,0 +1,21 @@
+# Fixed large cyclic metric fibers are dominated by singleton shells
+
+For a uniformly chosen marked cyclic tournament at order p^e, p fixed odd, the [shell-lock theorem](https://github.com/eliottcassidy2000/math/blob/a0607c4defc0c617871be94254c64f5e62fe746c/research/circulant-tournament-all-prime-power-fibers-shell-connectivity.md) makes the fiber size 2 to the number of lock components. The [fixed-threshold rate paper](https://github.com/eliottcassidy2000/math/blob/498bec5f936e20718337fd60501e2fa7476edbd5/research/circulant-prime-power-large-fiber-leading-rate-shell-tail.md) finds the leading negative log cost for at least 2^(r+1) charts for every fixed r. It also yields a stronger structural conclusion and an asymptotic equivalent for the probability, extending [one-shell dominance](https://github.com/eliottcassidy2000/math/blob/0112e50215257883b0ba9acdb651d301578040fa/research/circulant-prime-power-shell-isolation-dominates-metric-exceptions.md).
+
+Let I_J be the event that every level in the set J is a singleton (isolated vertex of the lock graph), and Q_r the probability of a fiber of size at least 2^(r+1). Then
+```
+Q_r = (1+o_(p,r)(1)) Σ_(|J|=r) Pr(I_J).
+```
+Conditional on this fiber threshold, with probability tending to one the graph is a single large component plus exactly r isolated shells. It is not enough just to know that the total number of components is r+1: the r small components are themselves single vertices.
+
+## The stronger event controlled by the rate proof
+
+Take the main component containing level e and the central window from the fixed-threshold proof. Outside an event of probability exp(−ω(√(e p^e))), every level outside the window attaches to this component. In the window the proof bounds **any** m chosen shells that are outside the main component, regardless of whether they connect to one another. Their required missing edges into early levels and out to levels beyond the window furnish a total cost of at least the sum of the m cheapest shell costs, minus o(√(e p^e)). This is the same named rank calculation from its upper bound; it never used distinct small components. Let F_m be that sum in normalized units. The normalized single-shell cost has a strictly positive global minimum (the two-term AM–GM minimum), so F_(r+1)−F_r≥c_p>0.
+
+On the event counted by Q_r, if more than r shells are outside the main component, that stronger bound with m=r+1 incurs the gap c_p. The lower bound for Q_r from the fixed-threshold paper then implies that this case has exponentially small relative weight. Otherwise r additional components require exactly r outside vertices, each isolated. Finally any two different r-sets J,J' satisfying I_J and I_J' give at least r+1 isolated vertices outside the main component, except on the negligible outer-attachment failure. A union bound over e^(2r) ordered pairs still costs negligible relative weight. This proves the equivalent.
+
+## The terms are exact finite counts, not rate approximations
+
+For each shell i choose the q=(p−1)/2 independent opposite root-coset representatives. Its independent sign tree has p^(e−i) leaves. If i∈J impose complete constancy on each tree: its exact factor is 2^(−q(p^(e−i)−1)). If i∉J impose child-count equality at all relative levels j−i with j∈J and j>i. Use the [child-sum polynomial recursion](https://github.com/eliottcassidy2000/math/blob/b1d78bdc0ded3a788f153cf703fb4233467602b2/research/circulant-tournament-shell-fiber-census-via-child-sum-polynomials.md) to count allowed positive-sign totals. Evaluating the polynomial at 1 gives the one-tree count; divide by 2^(p^(e−i)) and raise to q. Multiply across i (independent source shells) to obtain Pr(I_J). This treats simultaneous edges in the same tree jointly, not as independent.
+
+This refines the large-fiber tail without resolving the growing-r regime. It is a result about a random labelled cyclic tournament and makes no statistical assumption about actual primes. The same bookkeeping principle distinguishes a handful of independently marked failures from a single correlated cluster, as in the [marked prime-run outlier partition](https://github.com/eliottcassidy2000/math/blob/923291fed6e5294f5c8b7617ad0068f7d3a3789b/research/gilbreath-real-stride-prime-run-sparse-outlier-bound.md); the actual probability computations do not transfer between domains.
