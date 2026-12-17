@@ -43,3 +43,64 @@ suffices to rule it out, since sqrt(m'(m'+d*))≤m+H+d*. Thus the minimum-gap li
 - Require s odd and v₂(t)=5. Now the levels are (5,5), and d*=2^6=64 (physical gap 1536). For the negative sign solve 21s−275(t/32)=−2: (13,32) is already legal. Normalized gap 1 would require a difference of two odd integers to be odd and is impossible, regardless of layout. The [public coordinate certificate](https://github.com/FreemanSlaughter/perfect-mondrian-rectangle/blob/main/construction/rectangular24_coordinates.csv) confirms 9/22 is a wall, while 541/1322 and 13/32 are not.
 
 Equal valuation is exactly where a parity mark becomes indispensable: mere divisibility certifies the same gcd but not the set of outcome gaps. This is the two-coordinate affine analogue of keeping the extra parity states in the ladder. There is no implication that actual consecutive prime-gap streams realize these affine residue choices, or that they yield a Gilbreath proof.
+
+## Exact onset of the winning minimum-gap tail
+
+The feasible-gap argument also appeared independently in the [Mondrian docket](https://github.com/eliottcassidy2000/each-problem/blob/d6a61651a1d2e08641629a907259c24692fb2fdf/mondrian/exact-side-gap-with-prescribed-axis-valuations.md) and [another frontier analysis](https://github.com/eliottcassidy2000/math/blob/3dd232bb893c9023e99db6f252c5bb3a2e96f1ca/research/mondrian-bezout-frontier-prescribed-prime-valuations.md). Here is a stronger, exact budget handoff for the two dyadic examples above.
+
+| Vertical valuation, with horizontal odd | Last optimum immediately before handoff | First budget from which a minimum-gap canvas always wins |
+|---|---|---:|
+| 1 | (523,1278), gap 6 | 715,202, at (541,1322), gap 2 |
+| 5 | (511,1248), gap 192 | 704,544, at (537,1312), gap 64 |
+
+For valuation 1 there are exactly **23** successive record improvements with error below 1/1000 up through the handoff. They are (145+18j,354+44j), j=0,…,22; the gap falls from 90 to 2 in steps of four. For valuation 5 there are exactly four records below that threshold, at (249,608), (301,736), (511,1248), and (537,1312).
+
+After the indicated handoffs, consecutive minimum-gap sites are interleaved copies of the two sign families:
+```
+v2=1: (541,1322), (559,1366), then add (550,1344) to each for the next pair.
+v2=5: (537,1312), (563,1376), then the same step.
+```
+All four starting sites and subsequent members are legal: among reduced wall ratios, only 9/22 can contribute a gap-2 solution with the first marks, and 9/22 is before the handoff; no reduced wall ratio gives a gap-64 solution with the second marks. This is checked by substituting every feasible integer multiple of a reduced wall ratio; see below. The largest consecutive short-side mark jumps are 357502 and 352064 respectively, below the first mark in each family even after adding d*. In particular m'+d*≤2m between successive sites. Since any larger admissible gap is at least 2d* in both examples, the square-root comparison forbids a later loss. The finite sweep just below each handoff shows it cannot begin earlier.
+
+Replay, given `walls` from the companion ratio audit:
+```python
+from fractions import Fraction
+from math import prod
+
+def small_records(k, cap):
+    p = 2**k
+    rows = []
+    s = 1
+    # Relative error < 1/1000 forces this bound on s.
+    while 672*1000*s*s < 275*1001*cap:
+        for t in range(p, cap//s+1, 2*p):
+            m = min(672*s,275*t)
+            d = abs(672*s-275*t)
+            if 0 < 1000*d < m and Fraction(s,t) not in walls:
+                rows.append((s*t,Fraction(d,m),s,t))
+        s += 2
+    best = Fraction(1,1000)
+    result = []
+    for _,error,s,t in sorted(rows):
+        if error < best:
+            best=error
+            result.append((s,t))
+    return result
+
+assert small_records(1,715202) == [(145+18*j,354+44*j) for j in range(23)]
+assert small_records(5,704544) == [(249,608),(301,736),(511,1248),(537,1312)]
+
+def wall_hits(k, gap):
+    out = []
+    for r in walls:
+        a,b = r.numerator,r.denominator
+        d = abs(672*a-275*b)
+        if d and gap % d == 0:
+            x,y = gap//d*a,gap//d*b
+            if x % 2 and y % (2**(k+1)) == 2**k:
+                out.append((x,y))
+    return sorted(out)
+
+assert wall_hits(1,2) == [(9,22)]
+assert not wall_hits(5,64)
+```
