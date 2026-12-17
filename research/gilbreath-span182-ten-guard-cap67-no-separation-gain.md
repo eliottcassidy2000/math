@@ -26,7 +26,7 @@ In particular, only 43, 59, 61, or 67 can be omitted. The seven others are manda
 
 The old proof gives exactly one A base phase and sixteen B base phases that can work with at most ten guards. Every tested name set has exactly ten guards, even when the cap increases, so this is still an exhaustive input list. For each omitted prime, run that proof's residue-cover enumeration on the other ten. The residue classes of A and B may differ, but the allowed names must agree. Once all extras are covered, unassigned guard residues must still be enumerated since they can shift the phase. For each pair of completed phases take the smallest positive difference in the specified direction congruent to their CRT difference, requiring disjoint intervals. Comparing all eleven finite catalogues yields the displayed frontier.
 
-This is about composite guards. It does not verify that the required sites are prime. The result does not address spending **eleven** guard names or increasing the cap past 67.
+This is about composite guards. It does not verify that the required sites are prime. The next section treats spending eleven guard names at cap 67.
 
 ## Replay patch
 
@@ -50,4 +50,28 @@ for(const j of [3,4]){
  if(min[0]!==67)throw Error("new cap improves separation");
 }
 return rows;
+```
+
+
+## Spending the eleventh guard instead
+
+Using **all eleven names** through 67 changes the answer. There are 43 allowable A base phases and 148 B base phases under the at-most-eleven lower-bound filter; they produce **4,028** and **63,777** complete phases modulo 7858321551080267055879090. The exact minima are:
+
+- **A first:** 2,177,079,885,733,740, from starts 1223302090746310065480257 and 1223302092923389951213997 (A then B). This is over 16,800 times shorter than at ten guards.
+- **B first:** 16,199,482,720,841,160, from starts 3311004723104915671997417 and 3311004739304398392838577 (B then A).
+
+The enumeration is the same, except that all allowable A base phases enter and the complete name list is fixed. For each A phase, the target B phase is the first B residue at or after A+183 in the periodically repeated sorted list; $183$ enforces disjoint span-182 intervals. Binary search plus wraparound suffices. Do the same with A and B exchanged. These starts also pass a direct check: every unwanted even offset hits a guard divisor, and every required offset avoids all guards. This does not certify the required sites as prime.
+
+**Eleven-name replay changes:** In the pinned source use `if(k<=11)`, remove its assertion of the ten-budget base counts, use `P=[23,29,31,37,41,43,47,53,59,61,67]` inside `catalogue`, and replace `all(A,R[0])` by `R.flatMap(s=>all(A,s))`. Replace the nested phase-pair loops, starting at `let b1=null` and stopping before the return, by:
+
+```js
+function min(A,B){
+ B=B.slice().sort((x,y)=>x<y?-1:x>y?1:0);let best=null,w;
+ for(const a of A){let goal=a+183n,wrap=goal>=M;if(wrap)goal-=M;let lo=0,hi=B.length;
+ while(lo<hi){const mid=(lo+hi)>>1;if(B[mid]<goal)lo=mid+1;else hi=mid}
+ let b=B[lo===B.length?0:lo], d=(b-a+M)%M;if(d<183n)d+=M;
+ if(best===null||d<best){best=d;w=[a,b];}}
+ return [best,w];
+}
+const [b1,v1]=min(AA,B1),[b2,vv]=min(B1,AA),v2=vv?.slice().reverse();
 ```
