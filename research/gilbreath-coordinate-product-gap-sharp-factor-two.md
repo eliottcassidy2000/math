@@ -1,0 +1,16 @@
+# Coordinate products can cost almost twice the true Pascal support
+
+The [three-times-dyadic budget](https://github.com/eliottcassidy2000/math/blob/d9c7cdfc1711a04f4498709e42c3938cfc55bb38/research/ramanujan-gilbreath-three-times-dyadic-budget-all-widths.md) has worst product loss tending to 3/2. Across *all* budgets the sharp supremum is 2. The first site past the [general plateau](https://github.com/eliottcassidy2000/math/blob/5f8956842d0b20be8375bf9ae8344cb71c0dbc5a/research/gilbreath-truncated-pascal-every-budget-plateau-and-dyadic-frontier.md) suffices to see it.
+
+Let n=N+t with N a power of two, 0≤t<N, and write the coefficient budget k=d+s with d a power of two, 0≤s<d and d≤N. Put u=N/d. For normalized apex-one products of factors (1−x_i), restricted to the width-n prefix, the exact minimum unpunctured output is
+
+    u                      if t≤s u,
+    u + ceil(t/d)          if t>s u.
+
+If the N-bit is not among the factors, a product can select at most log₂ d low bits. The output count is minimized by selecting the lowest log₂ d bits, making the outputs the multiples of d. Indeed sorted submasks of the free bits move entrywise up as any free position moves up. If the N-bit is selected and there are log₂ d other factors, the upper coefficient count is minimized by putting these other factors at the highest low-bit positions, so upper coefficients appear at multiples of u. They need ceil(t/u) terms, which fit exactly when t≤su; the upper output is zero. After the plateau that branch can select at most log₂ d−1 low bits, giving at least 2u outputs, no better than u+ceil(t/d). For d=1 the latter branch simply cannot then fit. These comparisons include t=0 by ignoring the absent upper bit.
+
+**Exact first post-plateau column.** Whenever t=su+1<N, the unrestricted minimum is u+1. The plateau result gives the lower bound. For the upper bound take the lower polynomial P on the highest log₂ d low bits as above. Its coefficient addresses are 0,u,2u,…,(d−1)u and its output is supported on the first u addresses. In the upper coefficient sheet take the negative of the s terms of P with addresses strictly below su. The merged upper polynomial then has just one surviving term on the prefix of length su+1, at address su. The zeta image of that term has exactly one point in this prefix. Total coefficient count d+s is legal and total output count is u+1. The case s=0 simply leaves the first upper output without cancellation.
+
+**Sharp factor.** Every unrestricted board needs at least u lower outputs by the [full marked staircase](https://github.com/eliottcassidy2000/math/blob/1fbebd65e0f0ff03f0d3578fdd9b70bd07b9af64/research/littlewood-gilbreath-pascal-contact-apex-sparsity-uncertainty.md), and the product count is at most 2u. Equality of their ratio with 2 is impossible: on the plateau the ratio is 1, and off it the denominator is at least u+1. Take d=u=2^r≥2, s=d−1 and t=(d−1)u+1. Product output is 2u, unrestricted output is u+1, and 2u/(u+1) tends to 2. At d=u=8 this is width 121 and budget 15: product output 16 versus exact unrestricted output 9.
+
+This is the fixed-budget local support problem over any field; it does not contradict exact product optimality for the minimum *sum* and does not imply a prime-wall bound.
