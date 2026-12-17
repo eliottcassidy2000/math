@@ -25,24 +25,48 @@ function certificate(k,side){
  }}
  return {V,E,G,critical};
 }
-const assert=require("node:assert/strict");
-function slope(q){
- const {V,E,G}=q,N=V.length;const abs=x=>x<0n?-x:x;
- function gcd(a,b){return b?gcd(b,a%b):abs(a);}
- const f=(a,b=1n)=>{assert(b!==0n);const d=(b<0n?-1n:1n)*gcd(a,b);return [a/d,b/d];};
- const add=([a,b],[c,d])=>f(a*d+b*c,b*d),mul=([a,b],[c,d])=>f(a*c,b*d);
- const M=V.map((_,i)=>[...V.map((_,j)=>f(BigInt(i===N-1?1:E[j].filter(x=>x===i).length-2*(i===j)))),f(i===N-1?1n:0n)]);
- for(let i=0;i<N;i++){const j=M.findIndex((r,k)=>k>=i&&r[i][0]);assert(j>=0);
-  [M[i],M[j]]=[M[j],M[i]];const [a,b]=M[i][i];M[i]=M[i].map(z=>mul(z,f(b,a)));
-  for(let k=0;k<N;k++)if(k!==i&&M[k][i][0]){const [u,v]=M[k][i];M[k]=M[k].map((z,j)=>add(z,mul(f(-u,v),M[i][j])));}
+const abs=x=>x<0n?-x:x,gcd=(a,b)=>b?gcd(b,a%b):abs(a);
+const f=(a,b=1n)=>{if(!b)throw Error("zero");const d=(b<0n?-1n:1n)*gcd(a,b);return [a/d,b/d];};
+const add=([a,b],[c,d])=>f(a*d+b*c,b*d),mul=([a,b],[c,d])=>f(a*c,b*d),neg=([a,b])=>[-a,b];
+const zero=[0n,1n];
+function stationary(q){
+ const {V,E,G}=q,N=V.length, rows=[],cols=Array.from({length:N+1},()=>new Set);
+ function set(i,j,z){
+   if(z[0]){rows[i].set(j,z);cols[j].add(i);}else {rows[i].delete(j);cols[j].delete(i);}
  }
- const s=V.reduce((s,_,i)=>add(s,mul(M[i][N],f(BigInt(G[i][0][0]+G[i][1][0]),2n))),f(0n));
- const g=V.reduce((s,_,i)=>add(s,mul(M[i][N],f(BigInt(G[i][0][1]+G[i][1][1]),2n))),f(0n));
- return {s:s.join("/"),g:g.join("/")};
+ for(let i=0;i<N;i++){
+  rows.push(new Map);
+  if(i>0)set(i,i,f(2n));
+  for(const j of E[i])if(j>0)set(i,j,add(rows[i].get(j)??zero,f(-1n)));
+  set(i,N,f(2n));
+ }
+ const B=G.map(r=>[f(BigInt(r[0][0]+r[1][0])),f(BigInt(r[0][1]+r[1][1]))]);
+ for(let n=N;n>1;n--){
+  let best=Infinity,j=-1;
+  for(let l=1;l<N;l++)if(cols[l].size){
+   const h=Math.min(...Array.from(cols[l],i=>rows[i].size));
+   const v=(h-1)*(cols[l].size-1);if(v<best){best=v;j=l;if(!v)break;}
+  }
+  if(j<0)throw Error("rank");let p=-1,v=Infinity;
+  for(const i of cols[j])if(rows[i].size<v){v=rows[i].size;p=i;}
+  const R=rows[p], [x,y]=R.get(j), inv=f(y,x);
+  for(const i of [...cols[j]])if(i!==p){
+   const z=neg(mul(rows[i].get(j),inv));
+   for(const [l,u] of R)set(i,l,add(rows[i].get(l)??zero,mul(z,u)));
+   B[i]=B[i].map((a,l)=>add(a,mul(z,B[p][l])));
+  }
+  for(const l of [...R.keys()])set(p,l,zero);
+ }
+ if(cols[N].size!==1)throw Error("final rank");const p=[...cols[N]][0],[x,y]=rows[p].get(N);
+ return B[p].map(z=>mul(z,f(y,x)));
 }
-const left=slope(certificate(4,-1)),right=slope(certificate(4,1));
-assert.deepEqual(left,right);assert.equal(right.s,"766/775");
-assert.equal(right.g,"-619/1550");
-let states=0;
-for(let k=4;k<=100;k++)for(const side of [-1,1]){const r=certificate(k,side);assert.equal(r.critical.length,0);states+=r.V.length;}
-console.log({left,right,states});
+let n=0;
+for(let k=4;k<=100;k++)for(const side of [-1,1]){
+ const r=certificate(k,side);if(r.critical.length)throw Error("cell predicate");
+ const K=BigInt(k),D=(6n*K+1n)*(6n*K+7n);
+ const ans=stationary(r),s=f(D-9n,D),g=f(-D+36n*K+12n,2n*D);
+ if(ans[0].join()!==s.join()||ans[1].join()!==g.join())throw Error(JSON.stringify([k,side,ans.map(z=>z.map(String))]));
+ n+=r.V.length;
+ if(k%20===0&&side===1)console.log({k,n});
+}
+console.log({n});
