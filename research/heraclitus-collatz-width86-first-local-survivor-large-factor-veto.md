@@ -34,3 +34,7 @@ console.log("both large-prime vetoes checked");
 ## Dec 17, 20:37 UTC checkpoint
 
 Ninety-four of the 4,065 disjoint width-86 prefixes are complete. Since the initial 52-prefix receipt, two disjoint additions contribute respectively 244,556 rows with 527 full linked checks, and 166,335 rows with 372 full linked checks. Neither batch left an open tape after the linked test and the additional two-factor veto in this note. Independent replay checked the two new row files (their SHA-256 digests are `08bb5755fd3103f5723181fe4913ab427ab3e1b30bb94d399681e95a18dcf526` and `ec59947546d6a35142572698d7eb1e4fbe6acc5fb99f2027f46ee2e758a19470`). The cumulative receipt is 1,023,519 rows and 2,405 full linked checks. This is not the full width-86 exclusion. It does not change the already certified width-85 result or remove the known genuine pair.
+
+## Dec 17, 21:07 UTC checkpoint
+
+99 of 4,065 prefixes are complete. The five new disjoint shards contain 49,631 rows and 109 full linked checks, with no remaining survivors within these shards. Independent replay gives SHA-256 `50c3fb707ec18382538e1d2c869601409f9cdd5c6b7e461a783c2f603b59b7cf` for the added row file. Cumulative checked: 1,073,150 rows and 2,514 full linked checks; width 86 is still open.
