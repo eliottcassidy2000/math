@@ -1,12 +1,12 @@
 # The odd single-seam one-edit reset works at every odd period
 
-[Gauss's finite calculation](https://github.com/eliottcassidy2000/math/blob/136d35470f13c50ea4bc14c3cee3a26e5dfee898/research/gauss-gilbreath-odd-seam-one-edit-reset.md) proposes one word of length (m²+7)/2 that tolerates a substitution or deletion for the greedy matcher of the target w=(01)^k0, m=2k+1. Here is an all-order proof for k≥3. This is an upper bound; the all-order lower bound and uniqueness of the optimum are not claimed.
+[Gauss's finite calculation](https://github.com/eliottcassidy2000/math/blob/136d35470f13c50ea4bc14c3cee3a26e5dfee898/research/gauss-gilbreath-odd-seam-one-edit-reset.md) proposes one word that tolerates a substitution or deletion for the greedy matcher of the target w=(01)^k0, m=2k+1. Here is an all-order proof for k≥3. This is an upper bound; the all-order lower bound and uniqueness of the optimum are not claimed.
 
 In a target phase i, a matching input advances i by one mod m and any other letter leaves i fixed. Write B=10, Z=0, C=BZ=100, A=B^k Z, and D=C B^(k−1) Z. The proposed input is
 ```
 U = 00 A D^(k−2) C A.
 ```
-These notations give exactly Gauss's proposed word: D=100(10)^(k−2)100. The length is 2k²+2k+4=(m²+7)/2.
+These notations give exactly Gauss's proposed word: D=100(10)^(k−2)100. The literal word has length 2k²+2k+3=(m²+5)/2, matching the proposed examples 27, 43 and 63. The prose formula (m²+7)/2 in the earlier note is one too high.
 
 ## A coordinate that makes the B steps literal rotations
 
