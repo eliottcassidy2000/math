@@ -20,3 +20,11 @@ For r≥3 the source's closed formula gives the first-digit cost unchanged. For 
 If n=pq with two distinct primes, the only proper nontrivial rows are the two singletons, so there is just the two-singleton constraint and the optimum is d when feasible. If n=p^e, the proper rows form a chain: the only forced thresholds are p^k for 2≤k≤e−1, at d copies each; a singleton or empty row set is trivial. At 42 the squarefree calculation permits distance two, whereas at 24 the single available p²=4 column is already an absolute obstruction to any erasure tolerance. At 18 the exact distance-two cost is five. Small exhaustive folded-column counts agree: for n=12,18,20,24,28,36,40, the distance-one minima are 3,3,3,4,3,4,4, and only 18 among these reaches distance two.
 
 This exact separation of a forced higher-precision bill from the low mixed-prime problem does not reconstruct factoring from a compressed unmarked board, or extend to a global shtuka.
+
+## Counting every optimal physical bank
+
+The [concurrent general-modulus proof](https://github.com/eliottcassidy2000/math/blob/8df9805b62ff6143f7b16bbdd4cf23e8b88b5da7/research/zero-wedge-proper-row-general-modulus-prime-power-surcharge.md) independently gives the same cost and capacity cutoffs. Every optimum has exactly d choices at each higher power, no unnecessary thresholds, and tight pair quota bᵢⱼ=d−min(aᵢ,aⱼ). For every minimizing labelled first-digit allocation a, multiply C(c(pᵢ),aᵢ) over singletons, C(c(pᵢpⱼ),bᵢⱼ) over pairs, and C(c(pᵢ^k),d) over higher thresholds; then sum over all such allocations. This counts physical banks without identifying permutations of primes of equal capacity. A strict excess in a pair or higher-power quota would allow a deletion with unchanged distance, proving the converse classification.
+
+- 18 at distance two: three optimal five-column banks, from choosing two of the three threshold-9 columns.
+- 42 at distance two: 54 optimum six-column banks. The singleton counts must all be one (capacities 1,1,3), and one from each pair type gives factors 1,3,6. Total 1·1·3·1·3·6=54.
+- 225 at distance three: 720 optimum eleven-column banks. The singleton counts are 1,2; choose two of four threshold-15 columns, all three threshold-9 columns, and three of ten threshold-25 columns: 6·1·120=720.
