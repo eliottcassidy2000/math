@@ -132,3 +132,39 @@ for(const i of [0,1,2])for(const f of [true,false]){
 if(JSON.stringify(runs)!==JSON.stringify([[8,131071,[7,127,1279,4801,8191,51199,52609,131071]],[11,131071,[5,29,31,317,769,1279,3583,4801,5119,52609,131071]],[8,52609,[127,2017,2521,3583,4801,5119,51199,52609]],[12,52609,[11,29,127,769,2017,2377,2521,3583,4801,5119,51199,52609]],[11,131071,[5,127,2017,2521,3583,4801,5119,8191,51199,52609,131071]],[14,131071,[7,29,31,127,769,2017,2377,2521,3583,4801,5119,51199,52609,131071]]]))throw Error(JSON.stringify(runs));
 if(census.R.length!==336||census.V.length!==227)throw Error("census");
 ```
+
+## Exact ordered cost on these minimum banks
+
+[Riemann's independent census](https://github.com/eliottcassidy2000/math/blob/9800fa6cb02d5834abf02c998d3d6fe1481134ed/research/collatz-83-prefix-72-70-minimum-dyadic-only-prime-banks.md) also finds the joint 14-prime free-count bank unique. With stop-on-first-rejection, its best ordering takes **1,079 tests** over the 336 suffixes, instead of 4,704 if every suffix reads every prime. On the displayed two separate free-count banks, exact best costs are **510 and 512**, so keeping the branch label saves 57 tests on these banks while requiring different banks. For fixed count 54 the displayed banks take 142 and 126 separately, versus 288 jointly. The separate optima are conditional on the displayed bank; we do not optimize over all minimum banks or over larger banks.
+
+For a subset S of already-used primes, live(S) counts rows whose mask misses S. The exact recurrence is cost(S)=live(S)+min cost(S∪{p}), with zero on empty survivor sets. The subset zeta transform computes every live(S) as the total weight on masks contained in the complement of S.
+
+```js
+function order(ids,rows,bank){
+ const masks=ids.map(i=>bank.reduce((a,p,b)=>a|(rows.get(p).has(i)?1<<b:0),0)),T=1<<bank.length,max=T-1;
+ const live=new Uint32Array(T);
+ for(const m of masks)live[m]++;
+ for(let b=1;b<T;b<<=1)for(let s=0;s<T;s++)if(s&b)live[s]+=live[s^b];
+ const dp=new Int32Array(T),next=new Int8Array(T);
+ for(let s=max-1;s>=0;s--){
+  const rem=max^s, n=live[rem];if(!n)continue;
+  let b=-1,z=0x7fffffff;
+  for(let i=0;i<bank.length;i++)if(rem&(1<<i)){
+    const v=dp[s|(1<<i)];if(v<z){b=i;z=v;}
+  }
+  dp[s]=n+z;next[s]=b;
+ }
+ if(live[0])throw Error('uncovered');
+ let s=0,k=[],costs=[];
+ while(live[max^s]){const i=next[s];k.push(bank[i]);costs.push(live[max^s]);s|=1<<i;}
+ return [dp[0],k,costs];
+}
+// Use census from the first replay above.
+const rowSets=new Map(census.V.map(([p,rs])=>[p,new Set(rs)]));
+const actualOrders=[];
+for(const i of [0,1,2])for(const f of [true,false]){
+ const ids=census.R.map(([b,s,h],k)=>(i===2||b===i)&&(!f||h===54)?k:-1).filter(k=>k>=0);
+ actualOrders.push(order(ids,rowSets,[[7,127,1279,4801,8191,51199,52609,131071],[5,29,31,317,769,1279,3583,4801,5119,52609,131071],[127,2017,2521,3583,4801,5119,51199,52609],[11,29,127,769,2017,2377,2521,3583,4801,5119,51199,52609],[5,127,2017,2521,3583,4801,5119,8191,51199,52609,131071],[7,29,31,127,769,2017,2377,2521,3583,4801,5119,51199,52609,131071]][actualOrders.length]));
+}
+if(JSON.stringify(actualOrders)!==JSON.stringify([[142,[51199,4801,8191,1279,52609,7,127,131071],[53,34,23,14,9,5,3,1]],[510,[4801,5119,3583,769,317,131071,31,5,1279,52609,29],[166,115,78,52,37,25,17,10,6,3,1]],[126,[51199,4801,3583,5119,127,52609,2017,2521],[44,31,22,14,8,4,2,1]],[512,[29,5119,3583,51199,127,769,11,4801,2377,52609,2017,2521],[170,115,76,52,35,24,16,11,6,4,2,1]],[288,[51199,4801,5119,127,3583,8191,52609,5,2017,2521,131071],[97,65,45,31,20,12,8,4,3,2,1]],[1079,[5119,4801,3583,2377,127,51199,52609,7,29,31,769,131071,2017,2521],[336,236,163,110,75,53,38,25,18,11,7,4,2,1]]]))throw Error('order');
+```
