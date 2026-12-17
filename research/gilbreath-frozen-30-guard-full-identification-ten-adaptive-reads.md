@@ -1,10 +1,10 @@
 # Ten adaptive edge reads identify any of the 62 frozen 30-cycles
 
-The [six-read recognition protocol](https://github.com/eliottcassidy2000/math/blob/bdf395aa4499b5d5a02e4b29c20604a972f007c7/research/gilbreath-frozen-30-guard-optimal-adaptive-six-read-recognition.md) distinguishes the original from its rivals with one wrong answer. Identifying **which** of the [62 connected edge sets](https://github.com/eliottcassidy2000/math/blob/5546c51f7727fd78ba6b57a88f88cf0b1a48a31b/research/gilbreath-frozen-guard-full-fibers-and-30-edge-mark-budget.md) is present takes exactly **10** adaptive binary edge reads with one wrong answer, or exactly **6** with truthful answers. No edge is reread. The one-error tree found below begins with edge (48,617).
+The [six-read recognition protocol](https://github.com/eliottcassidy2000/math/blob/bdf395aa4499b5d5a02e4b29c20604a972f007c7/research/gilbreath-frozen-30-guard-optimal-adaptive-six-read-recognition.md) distinguishes the original from its rivals with one wrong answer. Identifying **which** of the [62 connected edge sets](https://github.com/eliottcassidy2000/math/blob/5546c51f7727fd78ba6b57a88f88cf0b1a48a31b/research/gilbreath-frozen-guard-full-fibers-and-30-edge-mark-budget.md) is present takes exactly **10** adaptive binary edge reads with one wrong answer, exactly **13** with two wrong answers, or exactly **6** with truthful answers. No edge is reread. The one-error tree found below begins with edge (48,617).
 
 ## Sharpness by counting adaptive transcripts
 
-Pad any bounded-depth binary tree to depth q. For each fixed unknown cycle, the no-error transcript and each of the q single-error transcripts are distinct: the first differing error position is a stage where both executions have so far seen the same history and queried the same edge. Different cycles require disjoint transcript sets. Thus 62(q+1)≤2^q, which fails at q=9; with no error the bound 62≤2^q gives q≥6. The same count by itself only gives a lower bound with two errors; no optimal two-error tree is asserted here.
+Pad any bounded-depth binary tree to depth q. For each fixed unknown cycle, the no-error transcript and each of the q single-error transcripts are distinct: the first differing error position is a stage where both executions have so far seen the same history and queried the same edge. Different cycles require disjoint transcript sets. Thus 62(q+1)≤2^q, which fails at q=9; with no error the bound 62≤2^q gives q≥6. At two errors the same argument gives 62[1+q+q(q−1)/2]≤2^q. This fails at q=12 and the matching depth-13 construction is below.
 
 ## Finite construction and independent checking
 
@@ -57,4 +57,38 @@ const plain=D(0n,FULL,0n,6),err=D(FULL,0n,0n,10);
 if(N!==62||plain===-2||err===-2||err[0]!==93)throw Error("search");
 console.log(verify(plain,6,0),verify(err,10,1));
 
+```
+
+## Two wrong reports: the sphere bound is attained again
+
+Keep three candidate layers, indexed by 0, 1 or 2 mismatches. With r reads left, a candidate with j mismatches consumes at least Σ_(i=0)^(2−j) binom(r,i) leaves. Apply the same capacity test and physical-query branching. The returned tree starts again at edge (48,617). The independent leaf verifier checks 4153 leaves and uses no rereads. Append this to the prior replay; the construct-and-check search takes longer than the one-error version.
+
+```js
+function solve(t,depth){
+ let calls=0; const memo=new Set();
+ function W(A,r){let x=0,w=1;for(let j=t;j>=0;j--){x+=w*pc(A[j]);let z=t-j;w+=z===0?r:z===1?r*(r-1)/2:0;}return x;}
+ function rec(A,used,r){calls++;const S=A.reduce((a,b)=>a|b,0n);
+  if(!S||(S&(S-1n))===0n)return -1;
+  if(!r||W(A,r)>2**r)return -2;
+  let key=A.join()+"/"+used+"/"+r;if(memo.has(key))return -2;
+  const patterns=new Set(),choices=[];
+  for(let e=0;e<masks.length;e++)if(!(used&bt[e])){
+   const T=S&masks[e],U=S^T;if(!T||!U)continue;
+   const canonical=T<U?T:U;if(patterns.has(canonical))continue;patterns.add(canonical);
+   const x=A.map((V,i)=>(V&U)|(i?A[i-1]&T:0n)),y=A.map((V,i)=>(V&T)|(i?A[i-1]&U:0n));
+   const p=W(x,r-1),q=W(y,r-1);if(Math.max(p,q)>2**(r-1))continue;
+   choices.push([Math.max(p,q),e,x,y,q>p]);
+  }
+  choices.sort((a,b)=>a[0]-b[0]);
+  for(const [,e,x,y,flip] of choices){const u=used|bt[e];
+   const a=rec(flip?y:x,u,r-1);if(a===-2)continue;const b=rec(flip?x:y,u,r-1);if(b===-2)continue;
+   return flip?[e,b,a]:[e,a,b];}
+  memo.add(key);return -2;
+ }
+ const d=rec([FULL,...Array(t).fill(0n)],0n,depth);return {depth,t,d,calls};
+}
+
+const twice=solve(2,13);
+if(twice.d===-2||twice.d[0]!==93||verify(twice.d,13,2)!==4153)throw Error("two-error decoder");
+console.log(twice.calls);
 ```
