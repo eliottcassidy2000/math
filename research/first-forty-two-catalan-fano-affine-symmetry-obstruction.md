@@ -1,0 +1,21 @@
+# Forty-two triangulations are not a 42-element torsor
+
+There are C_5=42 triangulations of a labelled convex heptagon. The heptagon's cyclic and dihedral actions are natural. The affine group AGL(1,7) also has order 42 and contains the same abstract dihedral group D_14 (translations and multiplier −1). The number match has a precise obstruction, and a nontransitive extension does exist.
+
+## The actual heptagon action
+
+No nonidentity rotation can fix a triangulation: a nonidentity rotation has order seven, acts freely on the diagonals, and a triangulation has four diagonals. Thus there are six rotation orbits. Each reflection fixes precisely two triangulations. Indeed its invariant opposite edge belongs to an invariant triangle; the third vertex must be the unique fixed vertex. The two remaining quadrilaterals are exchanged, so independently choose the triangulation of just one, giving two possibilities.
+
+A triangulation cannot be fixed by two distinct reflections, because their product would be a nonidentity rotation. Thus exactly 14 triangulations have reflection symmetry. The dihedral orbit sizes are exactly 7,7,14,14.
+
+## The affine comparison
+
+An action of a group of order 42 on 42 objects that is transitive must be free. An extension of the actual dihedral action therefore cannot be transitive, since reflections fix triangulations. More strongly, every extension to AGL(1,7) has exactly the same four orbit sizes 7,7,14,14.
+
+Proof: the normal translation group acts freely, so any point stabilizer injects into the cyclic multiplier group of order six. Stabilizer sizes can only be 1,2,3,6. Every stabilizer of size greater than one fixes a unique affine point (a generator of the cyclic projection has a nontrivial multiplier and a unique fixed point); conjugate it to the corresponding pure multiplier subgroup. On a coset orbit with stabilizer of even order s, a given reflection fixes 6/s points: its centralizer has size six, and there is exactly one involution in that stabilizer. No odd-order stabilizer contributes fixed points. Thus each size-7 orbit contributes one and each size-21 orbit contributes three. The fixed count two forces two size-7 orbits and no size-21 orbits. The remaining 28 points force two size-14 orbits. Conversely two copies each of G/C6 and G/C3 give a G-set whose restriction to D_14 has exactly the heptagon's two reflection-stabilized orbits and two free orbits. All reflections of D_14 are conjugate, so this restriction is isomorphic to the heptagon action. The extension requires a choice of such an isomorphism, not a canonical affine action on the triangulations.
+
+## The same obstruction has a Fano companion, with a different reason
+
+On the seven Fano points, identified with the nonzero elements of F8, multiplication by a generator gives a Singer 7-cycle. Its normalizer in GL(3,2) has order **21**, not 42. If a linear map normalizes that cycle, composing by a multiplication lets it fix 1. It then sends every power of a generator to the corresponding power of its image, so it is additive as well as multiplicative: a field automorphism. Exactly the three Frobenius powers occur. In particular affine inversion of the seven labels is not a Fano collineation normalizing the Singer cycle. The same factor two therefore fails for two distinct reasons: fixed triangulations in the first action, and additivity in the second.
+
+Archive imports: [frieze-sign rotation and marked simplex faces](https://github.com/eliottcassidy2000/abstract-structures/blob/4c32ca07409a9656d92ad367a768795117e87897/abstract-concepts/frieze-tournament-simplex-rotation-return.md) supplies the distinction between a genuine rotation and a preserved statistic; [the wedge/frieze/MC3 dictionary](https://github.com/eliottcassidy2000/abstract-structures/blob/458f52ea27d27f6e8371b9407309e825eaf98dbf/abstract-concepts/wedge-frieze-cycle-return-gcd-certification.md) separates a marked return from a global carrier; [the first perfect integer Mondrian count used by the ladder](https://github.com/eliottcassidy2000/math/blob/6a4ae5ca05bd35865282086ccafb6d9a262a083f/research/mondrian-integer-perfect-square-for-every-tile-count-at-least-42.md) is another occurrence of 42, with no demonstrated bijection to triangulations. In particular none of the action counts proves minimality of the Mondrian seed.
