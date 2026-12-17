@@ -84,3 +84,44 @@ for(const [n,d,G] of banks){
 }
 
 ```
+
+## Refinement: keep the 32 checks, but minimize the shortest response differences
+
+[Weil's independent optimal three-local banks](https://github.com/eliottcassidy2000/math/blob/b1b01478d5853161d6de6c904082558f65768973/research/weil-gilbreath-fourteen-toll-optimal-three-local-banks.md) agree on all of the preceding length bounds. The lengths and distances do **not** specify how many differences are at minimum distance. His 24-flag mixed-fault bank has **288** weight-four response words. Rewiring pairs of affine planes, preserving all incidences and full rank, gives a different optimal-length bank with **276**. Both still correct one wrong reply and one erasure. The new count distinguishes the banks under faults beyond that guarantee; it is not by itself a failure probability.
+
+**An affine-class lower bound is 268.** This applies to codes C of dimension 24 contained in the extended Hamming code on the 32 coordinates x∈F₂⁵, with an optimal three-local generator of 32 replies. It is not a universal lower bound on non-affine codes. Incidence saturation means each reply touches exactly three flags, so the all-ones response lies in C. Inside the affine parity-check code, impose two further binary checks f₁,f₂ on the points, well-defined up to addition of affine functions and basis change. All three nonzero combinations f are even-weight, since they annihilate the all-ones response.
+
+In each of the 31 nonzero directions a, the 16 disjoint pairs {x,x+a} have four types according to the difference of their two check bits. If type c occurs n_c(a) times, any two pairs of the same type form a weight-four codeword. Each such word is counted along its three directions. Write C_f(a)=Σ_x (−1)^(f(x)+f(x+a)). Four-point Fourier inversion on the type counts (their three nontrivial transforms are C_f(a)/2) gives the exact identity
+```
+A₄ = 248 + (1/96) Σ_(f=f₁,f₂,f₁+f₂) Σ_(a≠0) C_f(a)².
+```
+For example, the contribution before dividing by three at one direction is Σ_c binom(n_c(a),2)=24+Σ_f C_f(a)²/32.
+
+For each even-weight f, write its Walsh coefficients as 4v_ω. Parseval gives Σ v²=64 and the autocorrelation energy off the origin is 8Σ v⁴−1024. Each off-origin autocorrelation is divisible by eight: the number of mismatches among the 16 opposite pairs has the parity of the Hamming weight of f. We claim Σ v⁴≥208. If |v|≥4, one term already contributes at least 240 to Σ(v⁴−v²). If at least two coefficients have |v|=3, their excess is at least 144. If exactly one has magnitude three and none is larger, writing a for the number of magnitude-two coefficients and using at most 32 nonzero coefficients gives 8+3a≥32, so 72+12a≥168. Finally, with magnitudes at most two, a≥11 by the same count. The autocorrelation energy 96a−512 is a multiple of 64, so a is even and a≥12. In every case Σ(v⁴−v²)≥144. Each energy is therefore at least 640, giving A₄≥248+3·640/96=268.
+
+Thus the sharp length leaves a separate, finite optimization problem with **268≤A₄≤276** in the affine class. The count uses the actual check labels, not the total number of shortest syndromes or a random fault approximation. Nothing in it extends the certified prime prefix.
+
+```js
+
+const choices=[[[19,5,4,18],[26,27,0,1],[31,29,28,30],[24,15,5,18],[10,25,14,29],[21,30,9,2],[8,1,26,19],[20,10,18,12],[20,2,24,14],[21,11,22,8],[16,4,22,2],[27,23,7,11],[9,17,16,8],[15,17,3,29],[5,6,26,25],[15,21,23,13],[27,30,28,25],[1,12,10,7],[22,31,24,17],[13,0,6,11],[4,9,3,14],[6,13,12,7],[16,28,19,31],[3,20,23,0]],[[18,23,7,2],[5,0,3,6],[29,26,10,13],[31,8,9,30],[28,27,11,12],[4,16,21,1],[14,17,6,25],[8,15,20,19],[17,31,24,22],[18,5,27,12],[4,9,24,21],[28,7,25,2],[26,23,0,13],[3,11,30,22],[16,15,12,19],[29,8,1,20],[14,17,10,21],[29,10,3,20],[5,26,16,15],[7,31,30,6],[23,14,24,1],[0,9,11,2],[28,25,19,22],[18,4,13,27]]];
+function audit(E){
+ const R=new Uint8Array(32),B=[],S=[];
+ function red(x){for(let i=31;i>=0;i--)if(B[i]&&(x>>>i&1))x^=B[i];return x;}
+ for(const z of E){let x=0,c=0; if(z.length!==4||new Set(z).size!==4)throw Error("not quad");
+  for(const v of z){x^=1<<v;c^=v;R[v]++;}if(c)throw Error("not plane");
+  const y=red(x);if(!y)throw Error("rank");B[31-Math.clz32(y)]=y;
+ }
+ if(R.some(x=>x!==3)||E.length!==24)throw Error("incidence");
+ const V=Array.from({length:32},(_,i)=>red(1<<i));let count=0, totals=[];
+ for(let a=1;a<32;a++){
+  const M=new Map();
+  for(let x=0;x<32;x++)if(x<(x^a)){
+   const v=V[x]^V[x^a], q=M.get(v)??0;M.set(v,q+1);count+=q;
+  }
+  totals.push([...M.values()]);
+ }
+ if(count%3)throw Error("plane count");return count/3;
+}
+if(choices.map(audit).join()!=="276,288")throw Error("weight-four counts");
+
+```
