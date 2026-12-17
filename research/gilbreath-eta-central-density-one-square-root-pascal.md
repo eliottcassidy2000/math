@@ -23,3 +23,17 @@ Across all starts in [X,2X], for each fixed i the sum of g_i over those starts t
 ## What transfers
 
 The [marked lattice card](https://github.com/eliottcassidy2000/abstract-structures/blob/main/concepts/marked-integral-lattice/README.md) motivates retaining one common physical scale across the cone. The earlier [interval-dual proof](https://github.com/eliottcassidy2000/math/blob/f67dc5bfe5170483a5c4b437c53f335aa9c3e2ea/research/gilbreath-three-offset-actual-prime-switches-and-interval-dual.md) suggests accounting for shared supports before summing local costs. The [November genesis audit](https://github.com/eliottcassidy2000/math/blob/3fb5a364f6e8acbcbef9dcf2bfc3940db2514941/05-knowledge/results/genesis_20261109/README.md) separates the identity of first creators from pooled counts; here the index of the middle mark, not a histogram of gaps, determines which pairs are closer. The [adjacent gap comparison](https://github.com/eliottcassidy2000/math/blob/65b19fe9f76dd06fcfaf9edb0ebf624edbe4a183/research/eta-prime-square-preserved-gap-order-through-64-bit.md) and [dyadic row parity](https://github.com/eliottcassidy2000/math/blob/93e2420f0b7a78ee91557c6d7f2bb79708e04c78/research/littlewood-gilbreath-eta-square-dyadic-lattice-parity.md) are separate observations: neither provides this integer read, and this density estimate requires neither comparison-sign nor dyadic-lattice hypotheses. The deterministic inequality was independently checked on 197,120 synthetic cell instances; the proof is exact and the density statement is analytical.
+
+## Sparse-strip tradeoff: mark only one prime every h indices
+
+Littlewood [independently obtained the exact-center depth](https://github.com/eliottcassidy2000/math/blob/106feb6d79685db878bb1b62d7859b610aa24a36/research/littlewood-gilbreath-central-eta-density-one-multiscale-depth.md) by controlling nested spans instead of the single square-root weighted statistic. The latter also gives a variable-spacing extension. Mark every h-th prime by index, with 1≤h≤max(1,floor(t/2)). For each cone choose the mark p_j nearest the central index. Then the same exceptional fraction O(1/B) suffices provided
+
+    2^t B² (log X)² (√t + h) ≤ c X
+
+with an absolute sufficiently small c. No individual prime-gap cap is needed. In particular h of order √t incurs no asymptotic depth penalty, and h of order t needs one mark per order-log X primes and gives coefficient 3 instead of 5/2. The formula concerns the fraction of **starting positions for which every cell** is decoded from the supplied strip; it does not assert all-start guarantees or that these mark spacings are optimal.
+
+Indeed the first-row error envelope for S'=2p_j differs from the one for S=2p_m by at most 2|p_j−p_m|g_i at gap i. Propagation with the same global Pascal bank therefore yields the error majorant
+
+    W_-²+W_+² + 2 |p_j−p_m| Σ_i w_i g_i
+
+simultaneously at all interior cells. The weighted sum Σw_i g_i has mean O(2^t log X). The displacement |p_j−p_m| is at most the span of the fixed index window of radius h centered at m (clipped to the full cone), so its mean is O(h log X) by summing each gap over translated windows. Markov on these two quantities and on W_-+W_+, with the same factor B, yields the displayed guarantee, and S'≥2X. The center is only a comparison point in this proof; **the decoder does not need to read it**. The mark bank is a predetermined index progression, not a postselection using the numerical prime gaps.
