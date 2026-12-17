@@ -113,3 +113,24 @@ The executable replay used 193 exact objective calls at W=9,699,690. Its full ou
 ```
 
 All attainable examples are wheel-compatible integers. For actual consecutive-prime strips above 19 the corresponding lower bounds apply, but the attaining strips are not asserted to consist of primes.
+
+## First facet through 23 and sharp finite intercepts
+
+Running the same [direct support query](https://github.com/eliottcassidy2000/math/blob/f0de00ef20f5a312ad267c67674b920faf531c01/research/heraclitus-gilbreath-wheel-defect-frontier.cpp) at A:B=1:2 on the wheel through 23 (W=223,092,870; 36,495,360 units) gives maximum k−2e=21,542,138. Among ties the maximum k is **30,724,706** with **4,591,284** defects, attained by the normalized one-lap loop at state zero. This identifies the exact far endpoint of the first facet at this wheel: about 0.298866 defects per selected pair or 0.125805 per eligible site. The zero-defect endpoint is the independent [Hardy scan](https://github.com/eliottcassidy2000/math/blob/a7cd04c6ea0e5e9df79cbb755cae60e1b5a72301/research/hardy-gilbreath-alternating-half-gap-wheel-through-23-streaming.md). It does not imply that the limiting first facet has the same endpoint.
+
+A separate [finite intercept replay](https://github.com/eliottcassidy2000/math/blob/8bca290de04c70b05c6e4ba3d9851cf514705852/research/heraclitus-gilbreath-wheel-finite-defect-intercept.cpp) proves, for each of the objectives listed below, the **sharp** finite inequality
+```
+rho S ≥ W(A k − B E) − C,
+```
+where S is spatial span, k is an even number of selected gaps, and E counts mismatches. Unlike a generic bounded transient, C is the best constant valid for all such wheel strips. All entries below are exact. The last four columns describe a maximizing accepted path, with a consistent initial phase.
+
+```
+W          A     B  rho         C             start     end        k          E
+9699690    1     2  988242      4010083104    625099    47873347   6827640    1006696
+9699690    1565  2  2594489114  249055431632  3996191   41096623   6345080    3169824
+223092870  1     2  21542138    337124695272  186820163 928644179  102164816  15265906
+```
+
+To see why five laps suffice in the finite scan, place the starting unit in lap zero by translation and normalize the previous-residue bit at every boundary. In the adjusted score W(Ak−BE)−rho S every cycle of complete laps has nonpositive score by the exact support bound. If a normalized state repeats within the complete interior laps, delete that cycle and translate the remaining suffix by its length. The splice leaves both the alternating phase and the residue rule valid and cannot lower the adjusted score. The remaining complete interior path amongst four states has at most three arcs; two partial boundary laps give a five-lap search. For each possible starting phase, the finite scan simply stores the largest W(Ak−BE)+rho·start amongst active paths, then subtracts rho·end at a possible last unit and checks that the phase returned. Starting points are allowed only in lap zero. Backtracking is not needed for attainability: each selected maximum of the finite recurrence is an actual path, and the scan also carries its endpoints and counts.
+
+The first-facet constants agree with the zero-defect intercepts after normalization, as implied by the endpoint deletion transfer. The last-facet intercept through 19 supplies an exact finite bound outside the range of that transfer.
