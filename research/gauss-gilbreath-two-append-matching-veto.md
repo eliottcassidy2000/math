@@ -14,6 +14,8 @@ The final entry z_L is ≤1. This proves exactly the new dominance inequalities.
 
 **Transfer to the later-prime rank certificate.** From [Kaczynski's root-aligned parity floor](https://github.com/eliottcassidy2000/math/blob/401ea0161e313fb06e56e8e5883113570c5208dd/research/gilbreath-prime2-every-later-edge-2048-parity-budget.md), there are at least 2048−(i+2) odd old drivers in the suffix starting at i+2 after its prime anchor. One of the two alternating matchings takes at least half (rounded up) of them. Thus each old driver with i+2a_i≤2048 cannot cause a hole on the *next* edge for any subceiling append, independently of the other drivers (provided the current append did preserve the leading 1). This is a two-append fence; the deeper/higher drivers and actual gap ceiling remain uncontrolled.
 
+**Stronger after a fixed anchor.** The parity-rank proof in the cited source uses only its finite raw-prefix bits. Therefore it also applies to every synthetic extension of that same prefix, at every later endpoint. In particular apply its tail count directly to the new z-edge at depth i+2, without the loss of two from choosing a matching. For old drivers satisfying i+a_i≤2047, the one-step excess z_i−sum_(j>i)z_j≤a_i−sum_(j≥i+2)z_j≤1 follows for **every** proposed append. This still requires z_L≤1 for the terminal driver and says nothing about old drivers outside that fence. The unanchored matching and exact tail-minimum statements above require no fixed prime prefix.
+
 ## Deterministic replay (Node.js)
 
 ```js
