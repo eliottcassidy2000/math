@@ -1,0 +1,17 @@
+# Cyclic order pq: simplex metrics have at most four charts
+
+Let p and q be distinct odd primes. For a marked cyclic tournament write its sign word on Z/p × Z/q as f(x,y), odd, ±1 away from the origin and zero there. A marked simplex metric is the labelled metric of its skew-sign rows.
+
+**Classification.** Besides the word and its converse, there are two extra charts iff either (i) each nonzero x-row is constant, or (ii) each nonzero y-column is constant. The two criteria are mutually exclusive. In case (i) the extra generator reverses the nonzero rows, leaving the central row fixed; case (ii) is the transpose. There are exactly 2^((p+q−4)/2) four-chart labelled metrics and 2^((pq−3)/2) − 2^((p+q−2)/2) converse-pair metrics. No eight-chart labelled metric occurs.
+
+**Proof.** Let R(x) and C(y) be the row and column means, both zero at index zero and nonzero at every nonzero index by odd cardinality. The three nonconstant Fourier packets have orders p, q, pq and are R, C, and M=f−R−C. Matching metrics match all autocorrelations (the row centroid is zero); since the symbols are odd every Fourier coefficient is imaginary, and rational conjugacy forces a single choice of sign on each packet. The mixed packet is nonzero: M=0 would imply, on the axes, R(x),C(y)∈{±1} away from zero, and for a same-sign pair f(x,y)=±2. Each of R and C takes both signs by oddness, so such a pair exists.
+
+Normalize the mixed sign to plus by an overall converse. Flipping just R yields f−2R. At (x,0) its value must remain a unit sign, forcing R(x)=f(x,0)∈{±1} for every nonzero x. This is exactly the constant-row criterion and is sufficient. The column argument is symmetric. A simultaneous flip also forces R(x), C(y) to be ±1 on their respective axes. That would force all nonzero rows and columns to be constant, yet R and C each take both signs. An intersection of a plus row and a minus column is impossible. Thus there are at most four charts.
+
+Each constant-row chart is determined by (p−1)/2 choices of nonzero antipodal row signs and (q−1)/2 choices on the central row; similarly for columns. The two disjoint kinds each have 2^((p+q−2)/2) charts, and each exceptional metric has four. Subtract those charts and divide the remainder by two. This counts metrics on the fixed cyclic labels, not unlabelled simplicity or physical friezes.
+
+For an exceptional metric, an arrow in the noncentral band reads the quotient sign, and an arrow on the central axis reads the local sign; this is a pair of independent reads, not two arbitrary arrows. The same minimum-distance argument as for [prime-power shell locks](https://github.com/eliottcassidy2000/math/commit/2a413b3cab44b1f72b70b6016a813f993b7329d9) gives 2t+s+1 distinct arrows from each band when that many are available. Proof mechanism: here the two exact coordinate axes forbid conflicting flips; local averaging in a single coset tree is not needed. In particular one cannot simply multiply the sizes of the two apparent quotient sign banks.
+
+## Replay
+
+Enumerate positive half-words on Z/n, reflect the remaining signs, and hash the exact autocorrelation vector (`sum_x sign[x] * sign[(x+j) % n]`) over 1≤j≤(n−1)/2. Test the two predicted conditions by summing signs in each nonzero residue class modulo p and q. For n=15 all 128 words give 56 pairs and 4 four-chart metrics (8 eligible words on each axis). For n=21 all 1024 words give 496 pairs and 8 four-chart metrics (16 eligible words on each axis). Both whole-metric counts match the predicted fiber size word by word.
