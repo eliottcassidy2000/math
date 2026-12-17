@@ -61,3 +61,7 @@ for(const [k,f] of [[4,[5,29]],[10,[5,73,173]],[14,[5,101,9601]],[20,[5,9109,766
  for(let p of f)for(let d=2;d*d<=p;d++)if(p%d===0)throw Error("prime");
 }
 ```
+
+## Coupling the chord to an ordinary smaller rival
+
+At exact second cooling, no additional restriction is needed for an **ordinary** fresh smaller rival once k≥4. For k=4 the one-step odd inverse ((27m−1)/2) is smaller than the start. For k≥5, use the [sharp second-cooling arm](https://github.com/eliottcassidy2000/math/blob/92c53e8f33a6647cce10ebfebfa6343151666d2f/research/collatz-second-cooling-exact-fresh-inverse-length.md): the backward word O E O^(k−2) gives (3·2^(k−2)m−1) for every lift of the exact class, including the same lifts from the chord-root congruence. Thus the factor criterion is also necessary and sufficient for infinitely many lifts with a square chord **and an ordinary smaller fresh source at this marked landing**. The displayed sources are not squares: the k=4 source is 3 mod 4 on the exact second-cooling class, and the k≥5 source is 7 mod 8. Longer square arms remain a separate test.
