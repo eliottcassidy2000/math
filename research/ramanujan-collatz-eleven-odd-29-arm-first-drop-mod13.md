@@ -36,3 +36,53 @@ if((16n*M*8n-9n*A*q*q-9n*C-7n*M)%13n)throw Error("drop residue");
 for(let z=0n;z<13n;z++)if(z*z%13n===8n)throw Error("8 square");
 
 ```
+
+## All four shortest-arm rays: the square-drop veto is complete
+
+The [four-ray classification](https://github.com/eliottcassidy2000/math/blob/e08d72d675a1d1b0e9948260515a5670e20afb4a/research/collatz-eleven-odd-terminal-29-square-rival-four-pell-rays.md) gives one marked exponent modulo 442368 on each ray. On these **entire four rays**, q≡2 mod4 gives y≡5 mod8 and the forward word after the meeting is `100`: at its third step the height is (3y+1)/8, below n since the signed numerator is −517135 q²+2234308, while the previous two heights are the positive rows above. That drop is 2 mod3. For q≡0 mod4, y≡1 mod16 and the existing four-step calculation applies.
+
+In the table order of that classification, on rays 1 and 2 the odd number of strides gives q≡0 mod4, and on rays 3 and 4 the even number does. Doubling the stride preserves the marked dyadic states mod 131072. The doubled stride is also the identity mod31. In the four q≡0 branches the first drop residues mod31 are consequently **24,27,27,24**, all nonsquares. Thus the only two first-drop times for shortest-arm seeds are step 20 and step 21 from the original seed, each in half of the exponent positions on each ray; neither drop can be square. This closes the full classified shortest-arm family, not longer rival tapes.
+
+Replay of the shared phase (based on the four-ray paper's reduction and continued fractions):
+
+```js
+const mod=(x,m)=>(x%m+m)%m;
+function isqrt(n){if(n<0n)return -1n;if(n<2n)return n;let x=1n<<BigInt(Math.ceil(n.toString(2).length/2));while(true){let y=(x+n/x)>>1n;if(y>=x)return x;x=y;}}
+function unit(D){const a0=isqrt(D);if(a0*a0===D)return null;let m=0n,d=1n,a=a0,x0=0n,x=1n,y0=1n,y=0n;for(let k=1;k<=10000;k++){[x0,x]=[x,x*a+x0];[y0,y]=[y,y*a+y0];if(x*x-D*y*y===1n)return[x,y,k];m=d*a-m;d=(D-m*m)/d;a=(a0+m)/d;}return null;}
+const C=7543928026n,D=616438n,[A,B]=unit(D),cap=A*(isqrt(C)+1n);
+function inv(x,m){let a=x,b=m,u=1n,v=0n;while(b){let q=a/b;[a,b]=[b,a-q*b];[u,v]=[v,u-q*v];}if(a!==1n)throw Error('inv');return mod(u,m);}
+const fs=[2n,1181n,3193873n],roots=fs.map(p=>{let a=[],N=Number(p),d=Number(D%p);for(let i=0;i<N;i++)if(i*i%N===d)a.push(BigInt(i));return a;});
+const rs=[];for(const a of roots[0])for(const b of roots[1])for(const c of roots[2])rs.push(mod([a,b,c].reduce((s,r,i)=>{let m=C/fs[i];return s+r*m*inv(m%fs[i],fs[i]);},0n),C));
+const floor=(x,y)=>{let q=x/y;return y*q===x||((x<0n)===(y<0n))?q:q-1n;};
+function reps(r){let P=-r,Q=C,k0=0n,k1=1n,y0=1n,y1=0n,ans=[];const s=isqrt(D);
+ for(let i=0;i<10000;i++){let a=floor(s+P,Q);if(Q<0n&&(s+P)%Q===0n)a--;
+ [k0,k1]=[k1,a*k1+k0];[y0,y1]=[y1,a*y1+y0];if(y1>cap)return ans;
+ let x=r*y1+C*k1;if(y1>0n&&x>0n&&x*x-D*y1*y1===C)ans.push([x,y1,r,i]);
+ P=a*Q-P;Q=(D-P*P)/Q;
+ }throw Error('CF');}
+function step(x,y,m){return [mod(A*x+D*B*y,m),mod(B*x+A*y,m)];}
+function clock(x,y,m,pass){let u=mod(x,m),v=mod(y,m),i=0,h=[];const p=u,q=v;do{if(pass(u,v))h.push(i);[u,v]=step(u,v,m);i++;if(i>3000000)throw Error('clock');}while(u!==p||v!==q);return [i,h];}
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+
+
+function mm(u,v,D,m){return [(u[0]*v[0]+D*u[1]*v[1])%m,(u[0]*v[1]+u[1]*v[0])%m];}
+function pm(a,j,D,m){let b=[1n,0n];for(;j;j>>=1n,a=mm(a,a,D,m))if(j&1n)b=mm(b,a,D,m);return b;}
+
+const U=[A,B],ph=[417181n,286778n,155589n,25186n],Z=rs.flatMap(reps),dy=131072n,p=31n;
+const stride=442368n, S2=pm(U,2n*stride,D,dy), S31=pm(U,2n*stride,D,p);const out=[];
+if(String(S31)!=="1,0")throw Error("prime stride");
+for(const [i,[x,y]] of Z.entries()){
+ const a=mm([x,y],pm(U,ph[i],D,dy),D,dy);
+ if(String(mm(a,S2,D,dy))!==String(a))throw Error("dyadic period");
+ for(let j=0;j<2;j++){
+  const exp=ph[i]+BigInt(j)*stride,q4=mm([x,y],pm(U,exp,D,dy),D,dy)[0]/32768n;
+  if(q4!==0n&&q4!==2n)throw Error("root parity");
+  if(q4!==0n)continue;
+  const [b]=mm([x,y],pm(U,exp,D,p),D,p),q=mod(b*inv(32768n%p,p),p);
+  const d0=mod((1594323n*q*q+3733424n)*inv(16n*308219n%p,p),p);
+  if(Array.from({length:31},(_,k)=>BigInt(k*k)%p).includes(d0))throw Error("square drop");
+  out.push([i,j,Number(q),Number(d0)]);
+ }
+}
+if(JSON.stringify(out)!=="[[0,1,8,24],[1,1,25,27],[2,0,25,27],[3,0,8,24]]")throw Error("phases");
+```
