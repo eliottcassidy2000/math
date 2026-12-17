@@ -42,13 +42,13 @@ const U=common.map(c=>[...new Set(c.map(x=>(x%210)))].sort((a,b)=>a-b));
 function finite(q,ci){
  let dist=Array.from({length:q},()=>[-1,-1]);
  const inv=Array.from({length:q},(_,i)=>i).find(i=>210*i%q===1);
- const reasons=Array.from({length:q},(_,i)=>i).filter(i=>U[ci].some(x=>(x+i)%q===0));
+ const reasons=Array.from({length:q},(_,i)=>i).filter(i=>common[ci].some(x=>(x+i)%q===0));
  for(let t=1;t<=q;t++){
  const m=((reasons[0]-210*t)%q+q)%q, s=(m+210)%q;
  for(let i=0;i<2;i++)dist[m][i]=Math.max(0,...E[ci][i].filter(e=>e.p.every(x=>(x+m)%q!==0)).map(e=>1+dist[s][e.to]));
  }
  const best=Math.max(...dist.flat());
- const mandatory=Array.from({length:q},(_,i)=>i).filter(i=>U[ci].some(x=>(x+210*i)%q===0));
+ const mandatory=Array.from({length:q},(_,i)=>i).filter(i=>common[ci].some(x=>(x+210*i)%q===0));
  const gap=Math.max(...mandatory.map((a,i)=>(mandatory[i+1]??mandatory[0]+q)-a))-1;
  return [best,gap,dist.flat().filter(x=>x===best).length];
 }
