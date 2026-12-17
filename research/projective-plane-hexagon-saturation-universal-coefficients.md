@@ -22,6 +22,14 @@ For any bank of extra walk sums (repeated edges counted), the half-cut contribut
 
 The type of reading matters: changing cycle length can remove the constant phase while leaving all cut phases perfectly hidden. This is an exact scope limit for using cycle-perimeter tests as proxies for the fixed-prime sign problem. It does not imply Hardy–Littlewood cancellation.
 
+## Sharp fault budgets using only two- and three-edge path sums
+
+Assume the hexagon data are trusted, and permit arbitrary errors only in the extra readings. For each nonzero difference of fractional assignments, the nonzero responses lie on the union of two sets: the corresponding cut of the endpoint graph and, if its 3-phase is nonzero, the measurements of length not divisible by 3. The two contributions cannot cancel since their orders are coprime. Thus the exact distance is the minimum of endpoint edge-connectivity and the number of lengths not divisible by 3. An unflagged error requires distance three, and an erasure requires distance two.
+
+A pair on the same shore always has a two-edge path (via its unique joining line or intersection point). The point–line **nonincidence** graph is q²-regular on equal shores, hence has a perfect matching by the degree count in Hall's condition. Every such matched pair has a three-edge path: go through a point of the matched line and its joining line to the starting point. Number the matched pairs 1,…,v. Form an endpoint prism: one cycle on the points, the identically ordered cycle on the lines, plus the matching. It has 3v reads, of which 2v have length two. Each proper nonempty cut crosses at least three edges: splitting both rings already crosses at least four, splitting just one crosses at least two cycle edges and a matching edge, and separating the intact rings crosses the whole matching. Conversely, distance three requires every endpoint degree to be at least three, so 3v is optimal. For one erasure, go along the two opposite shore paths and use only the first and last matched rungs, a Hamilton cycle of the endpoint graph with 2v reads. Deleting one rung gives the noiseless tree with 2v−1 reads. The degree and connectivity lower bounds give equality in all three models without any singleton edge reads.
+
+At q=2 the three optimal budgets are 13, 14 and 21. They agree with the known physical-edge budgets in that case but use a different measurement bank and do not require a Hamilton cycle in the incidence graph itself.
+
 ## Independent finite check
 
 Enumerate normalized nonzero triples in F_p^3 as points and dual line normals. Use vanishing dot product for incidence, and for every noncollinear triple set the six bits of its three two-flag paths. Modular row elimination gave:
