@@ -7,7 +7,7 @@ Fix 37/38 < θ < 1 and κ>0. Take odd coprime ordered pairs (r,s) with q=rs≤X^
     I_(r,s) = (1/X) ∫_X^(2X) |S_(r,s)(t)|² dt,
     E(X) = Σ_(r,s) rs I_(r,s).
 
-Then **Dirichlet GRH and E(X)=o(X²/log^10 X) imply the full Hardy–Littlewood twin asymptotic**, hence the subquadratic triangle deficit. No maximum over endpoints or roots occurs in E.
+Then **Dirichlet GRH and E(X)=o(X²/log^10 X) imply the full Hardy–Littlewood twin asymptotic**, hence the subquadratic triangle deficit. No maximum over endpoints or roots occurs in E. The smooth variant below improves the log exponent from ten to six.
 
 ## The discrete persistence inequality
 
@@ -51,3 +51,20 @@ For any fixed actual Gilbreath row, let B_i be 1 when its chosen parity or odd-d
 This follows by subtracting the run's mean and summing the centered squares. Thus integrated *centered prefix* energy is a sufficient observer for run exclusion, unlike the density of the row alone. For a block of M cells with energy O(MB) one gets L≪(MB/c²)^(1/3), uniformly in depth and modulus to the extent the energy estimate is uniform. To test runs of divisibility by an odd prime p, setting β=1/p does not assert that this is the actual row density; it just sets the comparison used to price the run. Nothing here bounds that energy on actual primes or gives a Cramér-scale gap bound.
 
 The archived [registered repunit CRT columns](https://github.com/eliottcassidy2000/abstract-structures/blob/main/concepts/repunit-crt-columns/archive-notes.md) keep track of which prime owns each congruence, as do (r,s). The [fixed-support divisor/unit quotient](https://github.com/eliottcassidy2000/abstract-structures/blob/main/concepts/divisor-symmetry-unit-quotient/README.md) likewise warns against treating an unlabelled valuation collection as a marked factorization; here the allowed square refinements are priced by their lcm, not by the total number of divisors. The [Gilbreath phase-port atlas](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/gilbreath-disjoint-triangles-odd-phase-colors.md) distinguishes a physical weighted interval from a bare phase label. Prefix energy is an exact additional measurement, not a consequence of those colors.
+
+## Smooth improvement: one log-six estimate suffices
+
+The concurrently posted [signed-root smooth test](https://github.com/eliottcassidy2000/math/blob/ec0887abdef72058dc8e290e0e176deb8cd48d4f/research/littlewood-hardy-littlewood-from-signed-root-mean-square.md) suggests smoothing all three ends while **still** keeping only the short named factors. This strengthens the sufficient condition above to **E(X)=o(X²/log⁶ X)**, with the same θ,κ and GRH.
+
+Take a smooth test ψ(t/X) compactly supported inside (1,2). On the remainder use smooth high-pass cutoffs at a>A, b>A, ab>X^ρ, where A=X^(1/2−δ) with 0<δ<κ/4 and 2−θ<ρ<39/38. Each high-pass function is zero below its threshold and one at twice that threshold. Replacing the three hard cuts changes only bands covered, with slack, by the inherited small-product discrepancy estimate and thin-shore raw estimate. For the two thin-shore bands the original larger-divisor interval and product-prefix estimates allow smooth cutoffs by partial summation; for the product band there is only the product transition when comparing before thin-shore removal. The continuous correction on product bands is negligible by the inherited coprime Möbius zero-mode estimate. The squarefree-gate truncation is unchanged.
+
+For fixed u,v,e_0,e_2 the resulting weight on the named prefix S is
+
+    ψ(t/X) χ(t/(u A)) χ((t+2)/(v A)) η(t(t+2)/(uv X^ρ)).
+
+This vanishes at both endpoints and has derivative O_ψ(1/X) independently of all four divisors: on each nonconstant cutoff its argument lies between one and two and its logarithmic derivative is O(1/X). Thus the inner sum costs O_ψ(I^(1/2)) by integration by parts. The outer bank now costs
+
+    O_ψ(log² X · E(X)^(1/2) · (Σ m²/q)^(1/2))
+      = O_ψ(log³ X · E(X)^(1/2)).
+
+This is o(X) under the stated log-six hypothesis. Smooth convergence on compactly supported positive-height tests implies the unsmoothed asymptotic by upper and lower smooth approximations and positivity of the original Λ(n)Λ(n+2) measure. Tests supported in rescaled copies of (1,2) cover all compact positive intervals; summing geometric blocks then covers the initial segment. Unlike the signed all-root test, this estimate never requests long single-shore roots; unlike the hard-cut estimate, it needs no cubic loss at the cut. The two mean squares are not directly comparable: squaring before summing prevents cancellation across named roots, but drops roots outside the named banks.
