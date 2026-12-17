@@ -40,3 +40,13 @@ For Re s>1, termwise integration gives
 The estimate makes the left holomorphic for Re s>1/2, whereas a nontrivial zero with real part greater than 1/2 would give a genuine pole on the right: the kernel has no zeros there, and the subtracted pole at 1 cannot cancel it. The functional equation gives GRH for each K. The proof also shows that if a field violates GRH, the triangle test fails infinitely often in **that field's own progression**.
 
 Dirichlet GRH follows as a subcase by cyclotomic factorization, without any assertion about Artin holomorphy or general automorphic L-functions. A finite list of passing boards does not prove GRH. Clipping preserves this fixed-threshold test but intentionally loses the off-line growth exponent. Dropping clipping recovers the single-pair version with board size depending on |d0|. The separate [primitive conductor port test](https://github.com/eliottcassidy2000/math/blob/60f6dbdf06addc2600905e2f5fdb4c3d2341d54e/research/dirichlet-grh-primitive-port-cycles-and-erasure-threshold.md) retains character support information that no single score pair claims to recover.
+
+## The logarithmic average test also works, but remove clipping first
+
+Let Δ̃_X=d0(X)² be the unmarked triangle deficit of the same single-pair compiler with m=|d0(X)|+3. Then all Dedekind GRH is also equivalent to
+```
+Σ_(3≤X≤Y) Δ̃_X/X = O(Y).
+```
+The direct implication is termwise. Conversely the summands are nonnegative, so for each fixed K the sum restricted to its own arithmetic progression obeys the same bound. For real x use the previous sample X on that progression. The derivative bound and rounding give |E_K(x)|≤A_K |d0(X)|+O_K(log(2x)); each interval has length 2^i, with weight dx/x at most 2^i/X. Squaring and summing intervals gives ∫_1^Y |E_K(x)|² dx/x=O_K(Y) (the rounding/interpolation contribution is O_K(log³(2Y))). On dyadic shells [2^j,2^(j+1)], Cauchy–Schwarz now bounds the absolute Mellin integral by O_K(2^{j(1/2−Re s)}). The sum is locally uniformly convergent in Re s>1/2 and excludes the same zeta poles. In contrast, applying the average test to the *clipped* board gives O(Y) unconditionally, since every term Δ_X/X≤4. Sparsity in x and saturation of the observable have different consequences.
+
+As a finite combinatorial replay, direct triple enumeration for all signed displacements |d|≤m−3 and 6≤m≤15 verified the exact d² deficit in 160 boards.
