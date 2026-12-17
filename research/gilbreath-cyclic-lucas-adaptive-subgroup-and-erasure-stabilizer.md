@@ -39,3 +39,27 @@ The adversary in the general mixed lower bound also gives **ceil((e+1)N/s)+e+f**
 The exact adaptive cost becomes 4+f for e=1 and 0≤f≤2, and 7+f for e=2 and 0≤f≤1. To retain the initial e clean copies of each support, replace each erased trial by another physical start of that support; the cap of three suffices because e+f≤3. An ambiguous site again exhausts the substitution budget under each possible value. Query unused starts through that site until receiving one nonerased answer. There are enough because each site has six possible starts and at most 2e+f have been used by the time its final clean reply is needed. The lower bound above increases by f verbatim. No claim is made here for e=1,f=3.
 
 [Gauss's parallel binary results](https://github.com/eliottcassidy2000/math/blob/6a20ae676e6ebcbb3af4502cabf6e576a74b3/research/gilbreath-cyclic-lucas-adaptive-lower-bound-and-stabilizer-optimum.md) independently obtain the binary lower bound and a broader mixed-case sufficiency condition using identical-support copies. His [next erasure threshold](https://github.com/eliottcassidy2000/math/blob/fbd4a4132963a1edd7f2364aaa0589709060d531/research/gilbreath-cyclic-lucas-erasures-at-the-window-stabilizer-threshold.md) extends the one-erasure trivial-stabilizer jump to any stabilizer size. The nonintegral ternary adaptive counts above are a separate case.
+
+### Closing the last feasible mixed tier
+
+With one wrong report and three flagged erasures, depth 7 on nine ternary sites takes exactly **eight adaptive reads**, rather than the general lower bound seven. For the upper bound, obtain one nonerased report of each type, retrying erased starts. If every type survives, the usual one-dispute read costs at most seven in total. If a type is exhausted, all three erasures were spent there. Treat the two surviving supports as two vector-valued symbols; their overlap only helps. The sequential two-symbol strategy above uses at most five nonerased reports in total, including those already received from those types, giving eight.
+
+For the lower bound restrict to binary tapes constant on each of the three residue classes. A query reads the two bits outside its omitted class. The minimax below stores each possible tape and its separately spent error and erasure counts, and tries every answer under each remaining query type. Physical starts of the same support are interchangeable; each type begins with three. Encoded state is 8*tape+4*errors+erasures. The root result is eight; since the restriction only helps the decoder this lower bound holds for arbitrary tapes.
+```js
+const solve=()=>{
+const memo=new Map();
+function rec(S,C){let tape=S[0]>>3;if(S.every(x=>x>>3===tape))return 0;
+const ky=S.join(",")+"|"+C.join("");if(memo.has(ky))return memo.get(ky);
+let best=99;
+for(let j=0;j<3;j++)if(C[j]){const T=C.slice();T[j]--;let f=Array.from({length:5},()=>[]);
+for(const x of S){const a=x>>3,e=x>>2&1,b=x&3;const idx=[0,1,2].filter(k=>k!==j), v=(a>>idx[0]&1)+2*(a>>idx[1]&1);
+for(let i=0;i<4;i++)if(i===v||!e)f[i].push(x+4*(i!==v));if(b<3)f[4].push(x+1);}
+let w=0;for(const a of f)if(a.length){w=Math.max(w,rec(a,T));if(w+1>=best)break}best=Math.min(best,w+1);}
+memo.set(ky,best);return best;
+}
+const S=Array.from({length:8},(_,i)=>i*8);return [rec(S,[3,3,3]),memo.size];
+};
+const out=solve();
+if(out[0]!==8) throw Error(out);
+console.log(out);
+```
