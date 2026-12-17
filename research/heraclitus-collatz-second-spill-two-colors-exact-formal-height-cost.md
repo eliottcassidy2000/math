@@ -26,3 +26,7 @@ for(const [Z,y,w] of [[105,907,"11111001011"],[281,1739,"11110001011"]]){
 }
 if([L(7n,4n),L(7n,5n),L(9n,4n),L(9n,5n)].join()!=="14,17,15,17")throw Error("height");
 ~~~
+
+## Why a common full word cannot be promoted unchanged
+
+At the two early landings the difference of the starting values is Y_5−Y_4=27B/32−3, of exact 3-adic valuation one. While both paths use the same inverse prefix with a moves and b odd moves, their difference is 2^a(Y_5−Y_4)/3^b. Thus two common odd inverses already make simultaneous integer legality impossible. A genuine shared *terminal suffix* with several odd moves must have preceding branches that separate before a second common odd inverse. The formal common words above make the height comparison simple, but actual candidates cannot use those full words at both early landings.
