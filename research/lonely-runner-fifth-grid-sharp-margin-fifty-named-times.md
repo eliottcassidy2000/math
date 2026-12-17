@@ -64,3 +64,5 @@ console.log(A.filter((_,i)=>(forced>>BigInt(i))&1n));
 ```
 
 The cost is for fixed physical times on the stated conditional family. It is neither a lower bound on arbitrary adaptive probe cost nor a proof of the runner conjecture.
+
+[Concurrent independent census](https://github.com/eliottcassidy2000/math/blob/821d18f7bbb3d652fdd737bf475704146c4bfd49/research/lonely-runner-fifth-grid-sharp-margin-fixed-bank-fifty.md) also obtains 50 and the unnormalized 128, and additionally classifies all 36 minimum 41-margin banks and the unique eight-time 40-margin bank. The minimum-cardinality threshold-32 bank margins above price a different point on this frontier.
