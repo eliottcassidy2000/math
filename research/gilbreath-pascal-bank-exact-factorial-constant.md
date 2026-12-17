@@ -41,3 +41,11 @@ A = K E(1)/Γ(b)
 For stable quadrature near zero, substitute w=u^(1/b). To extract coefficients, E(z)=E(1)[1+a(1−z)+O((1−z)^2)]. Apply the [Flajolet–Odlyzko transfer theorem](https://epubs.siam.org/doi/10.1137/0403019) on the slit domain, or expand the leading two terms using the generalized binomial formula. At coefficient z^(n−1) the Gamma ratio of the leading term contributes a(1+a)/(2n). The next singular term contributes a(b−1)/n=−a²/n. Their sum is (a−a²)/(2n). The exact recurrence gives y_(n−1)/y_n=1/n+O(n^−2), and the remaining earlier gaps are O(y_n/n²); this yields the correction for x_n. For higher orders one Taylor-expands the same E(z) to the desired degree and transfers the explicit binomial powers. An independent integer replay to n=501 gives n(y_n/[A(n−1)!n^(−a)]−1)≈0.116203, approaching (a−a²)/2≈0.116272.
 
 The reciprocal e here is the value at z=1 of the exponential symbol of the binomial transform. This is a generating-function statement about the optimal preselection offsets, not a bound on prime occurrence or the leading Gilbreath column.
+
+## Cross-check from the offset series
+
+The [parallel offset-series solution](https://github.com/eliottcassidy2000/math/blob/200ee5c0a947f821d2424d843ebe74997adf487d/research/gilbreath-positive-pascal-unrestricted-factorial-asymptotic.md) gives G(1)=e(e+1) for G(z)=Σ x_n z^n/n!. The two equations agree exactly via F=G'−G: eliminating F gives (1−z)G'=(1−z−e^(−z))G+e^z+z. The nonanalytic term of G is −K E(1)(1−z)^a/a, consistent with the same amplitude after Γ(1−a)=−aΓ(−a).
+
+One consequence of the explicit correction is the rate of convergence of this exact sum. With c=1+(a−a²)/2, summation of the two power terms gives
+`Σ_(n>N) x_n/n! = (A/a)N^(−a) + A[c/(1+a)−1/2]N^(−1−a) + O(N^(−2−a))`.
+In particular the normalized nonnegative coefficients form a probability law with infinite mean; its moment of order r≥0 is finite exactly for r<a. It is a law on the preselection offsets' coefficient index, not a distribution of prime gaps.
