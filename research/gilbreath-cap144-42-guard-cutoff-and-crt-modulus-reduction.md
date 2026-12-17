@@ -2,7 +2,7 @@
 
 The [42-guard certificate](https://github.com/eliottcassidy2000/math/blob/c058e7db09fe75033989f28a69abd64cb1c24ba4/research/heraclitus-gilbreath-cap144-42-prime-crt-guard-bank.md) can lower its largest prime from **283 to 251** while retaining two or more hits at every guard. All that changes is (283,35) → (193,35): the guard loses 318, which was already covered, and takes 35 and 228. All 145 targets are still covered: 135 once and ten twice. The CRT period is multiplied by 193/283.
 
-If singleton guards are permitted, replace instead (283,35) and (211,110) by (167,35) and (173,110). The cutoff is still 251, but the period is now **28891/59713** times the original (less than half). The two plans serve different secondary objectives at the same guard count. The [global 40–42 budget](https://github.com/eliottcassidy2000/math/blob/3a9849bd0325db4cc6e29d2f6a189f0612d51c71/research/gilbreath-cap144-rainbow-matching-guard-budget-40-42.md) is unchanged.
+If singleton guards are permitted, replace instead (283,35) and (211,110) by (167,35) and (173,110). The cutoff is still 251, but the period is now **28891/59713** times the original (less than half). The two plans serve different secondary objectives at the same guard count. The total cost optimum is now known to be 40; see the independent comparison below.
 
 ## What would be required to lower the cutoff again
 
@@ -55,4 +55,47 @@ function verified(changes,multi){
 verified([[283,193,35]],true);
 verified([[283,167,35],[211,173,110]],false);
 const r=cover(241,42,2);if(r.ans||r.nodes!==329070)throw Error("local cutoff replay");
+```
+
+## Comparison after the exact 40-guard result
+
+A [concurrent 40-prime matching certificate](https://github.com/eliottcassidy2000/math/blob/c14c407cae6f6e6dcff74d50154a2f8b83e47631/research/gilbreath-cap144-exact-40-crt-guards.md) closes the guard-count minimum. The 42-row results above price a different objective: using smaller **largest** primes. For the published 40-row certificate, fix its 17 promoted guards and enumerate the rainbow perfect matchings on the residual 46 sites. There are exactly five. Every matching needs prime 313 or larger, and 313 is sufficient. In this enumeration only differences ≤341 matter, so all possible pair colors are included. The smallest-product matching uses 313 and changes just two guards relative to the published certificate: (277,8),(199,92) → (283,8),(193,92). This multiplies the 40-row modulus by 54619/55123. Even the 42-row plan with the two singleton replacements has about 23,399 times this improved 40-row modulus. The smaller largest prime is therefore not a smaller product. Neither the 313 cutoff nor the optimized 40-row modulus is asserted globally: the 17 promoted guards were fixed.
+
+```js
+
+const H=[0,12,18,36,90,162,227,257,305,323,335,341],F=[[3,1],[5,4],[7,2]],A=[[11,6],[13,7],[17,15],[19,7],[23,11],[29,27],[31,17],[37,4],[41,38],[43,38],[47,37],[53,47],[61,3],[67,21],[71,42],[79,53],[89,35]],P=[[149,96],[97,95],[191,60],[113,108],[137,63],[173,87],[197,123],[151,146],[131,16],[157,101],[83,75],[59,6],[181,71],[103,77],[73,27],[101,64],[127,61],[313,5],[107,62],[109,13],[139,68],[277,8],[199,92]];
+const U=Array.from({length:342},(_,x)=>x).filter(x=>!H.includes(x)&&![...F,...A].some(([p,r])=>x%p===r));
+const prime=p=>{if(p<2)return false;for(let d=2;d*d<=p;d++)if(p%d===0)return false;return true;};
+const Q=Array.from({length:342},(_,i)=>i).filter(p=>p>7&&prime(p)&&!A.some(x=>x[0]===p));
+const C=U.map(()=>[]);
+for(let i=0;i<U.length;i++)for(let j=i+1;j<U.length;j++)for(let k=0;k<Q.length;k++){let p=Q[k];if((U[j]-U[i])%p||H.some(x=>x%p===U[i]%p))continue;C[i].push([j,k]);C[j].push([i,k]);}
+function search(cap){
+ const full=(1n<<BigInt(U.length))-1n, used=new Set(),R=[];let nodes=0;
+ const bit=U.map((_,i)=>1n<<BigInt(i));
+ function go(M){nodes++;if(!M)return true;
+ let best=null,i0=-1;
+ for(let i=0;i<U.length;i++)if(M&bit[i]){
+ const S=C[i].filter(([j,k])=>Q[k]<=cap&&(M&bit[j])&&!used.has(k));if(!S.length)return false;
+ if(best===null||S.length<best.length){best=S;i0=i;if(best.length===1)break;}}
+ for(const [j,k] of best){used.add(k);R.push([Q[k],U[i0]%Q[k]]);
+ if(go(M^bit[i0]^bit[j]))return true;R.pop();used.delete(k);}
+ return false;
+ }
+ return [go(full),R,nodes];
+}
+
+const bits=U.map((_,i)=>1n<<BigInt(i)),M=(1n<<BigInt(U.length))-1n,seen=new Set(),T=[];
+let ways=0, best=P.reduce((z,[p])=>z*BigInt(p),1n);
+function enumerate(m,prod){
+ if(!m){ways++;if(prod<best)best=prod;return;}
+ let i0=-1,V=null;
+ for(let i=0;i<U.length;i++)if(m&bits[i]){
+  const v=C[i].filter(([j,k])=>(m&bits[j])&&!seen.has(k));
+  if(!v.length)return;
+  if(!V||v.length<V.length){V=v;i0=i;if(v.length===1)break;}
+ }
+ for(const [j,k] of V){seen.add(k);enumerate(m^bits[i0]^bits[j],prod*BigInt(Q[k]));seen.delete(k);}
+}
+enumerate(M,1n);
+if(search(311)[0]||!search(313)[0]||ways!==5||best*55123n!==P.reduce((z,[p])=>z*BigInt(p),1n)*54619n)throw Error("matching objectives");
 ```
