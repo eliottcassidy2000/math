@@ -10,7 +10,7 @@ Extend the [one-wrong-report result](https://github.com/eliottcassidy2000/abstra
 |3|19|19|42|56|
 |4|24|24|54|72|
 
-The adaptive entries are exact through four only. At every positive tested error budget, all first probes except 02 and 13 are optimal for both targets. Thus allowing noise changes which first read is optimal for counts, not just the total budget. Note that the third/fourth-error fixed banks need not repeat the same optimal noiseless bank; repetitions may be divided within each interchangeable pair.
+The adaptive entries were independently replayed through four. [The concurrent all-error proof](https://github.com/eliottcassidy2000/math/blob/da643a396318deaea597eb49903fad74d5ea1767/research/lonely-runner-four-coset-adaptive-physical-seam-with-one-error.md) proves the formula 5e+4 for every e. At every positive tested error budget, all first probes except 02 and 13 are optimal for both targets. Thus allowing noise changes which first read is optimal for counts, not just the total budget. Note that the third/fourth-error fixed banks need not repeat the same optimal noiseless bank; repetitions may be divided within each interchangeable pair.
 
 **Fixed budget, all e:** the exact distance requirement is 2e+1, counting repeats. The [disjoint discrepancy groups](https://github.com/eliottcassidy2000/math/blob/7041e14071dba5f733da3d323ff5a248ae57127f/research/lonely-runner-four-coset-seam-physical-probe-budgets.md) each occur as the entire disagreement support of an actual pair. Thus each group needs at least 2e+1 total visits. The lower bound is met by repeating any optimal noiseless bank 2e+1 times. In fact any split of those 2e+1 visits within each group works: every nonempty disagreement set must contain an entire mandatory group, since otherwise a choice of one position per group could miss it, contrary to the verified characterization of noiseless banks. There are (2e+2)^4 optimal fixed decision banks and (2e+2)^2 optimal fixed count banks.
 
@@ -41,4 +41,4 @@ function budget(U,e) {
 }
 ```
 
-The apparent rule 5e+4 beyond e=4 remains unproved. These are read budgets on a four-coset tensor, not Lonely Runner proof bounds.
+These are read budgets on a four-coset tensor, not Lonely Runner proof bounds.
