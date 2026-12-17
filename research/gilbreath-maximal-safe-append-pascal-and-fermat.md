@@ -15,7 +15,7 @@ On appending x=U, the new reverse driver list satisfies
 b'_0=1,     b'_(k+1)=1+sum_{j<=k} b_j.
 e'_0=0,     e'_(k+1)=sum_{j<=k} e_j.
 ```
-The first line is direct forward subtraction, listed in reverse. The second follows upon subtracting 1 and the preceding b' entries: the contribution from b_j in that subtraction is k−j−1 for j<k. In particular a maximal append preserves a hole-free edge. There is no corresponding implication for every currently safe input: for chronological drivers (2,1) the ceiling is 4, but appending 3 gives (3,1,0), which has a hole at 0.
+The first line is direct forward subtraction, listed in reverse. The second follows upon subtracting 1 and the preceding b' entries: the contribution from b_j in that subtraction is k−j for j<k. In particular a maximal append preserves a hole-free edge. There is no corresponding implication for every currently safe input: for chronological drivers (2,1) the ceiling is 4, but appending 3 gives (3,1,0), which has a hole at 0.
 
 The excess operation is multiplication by z/(1−z), truncated to the new length. After r>=1 such appends, the coefficient at r+m is
 ```
