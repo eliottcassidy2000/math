@@ -1,0 +1,24 @@
+# Later uniform folds give a binomial cost for an alternating prime chamber
+
+[Littlewood's prime-run bound](https://github.com/eliottcassidy2000/math/blob/5f6de60f13926648471aca5bdcb8b08b59f66f86/research/littlewood-gilbreath-alternating-chamber-prime-run-length.md) imposes strictly decreasing magnitudes on the first alternating row, giving a span cost of order L^r for L gaps when alternation starts at fold r. In [Ramanujan's translated chamber](https://github.com/eliottcassidy2000/math/blob/408682506e326e6cea2884fe11f1fd203d592d46/research/ramanujan-gilbreath-krawtchouk-chambers-and-triangular-pell-shells.md) **every subsequent signed comparison** is negative. Keeping this stronger sign information has a much greater integer cost.
+
+Assume a block of L full prime gaps has positive comparisons up to fold r−1, strict alternating comparisons at fold r, and q consecutive all-negative comparison rows immediately afterward, where 1≤q≤L−r. Scale by two, so all positive-depth rows on odd primes are integral. Let h denote the positive r-th row after absolute value, of length N=L−r+1. Then the pointwise minimum possible h is the reversed truncated Pascal sum
+
+    h_i ≥ F_q(N−1−i),       F_q(t)=Σ_(j=0)^q binom(t,j).
+
+This is exact for arbitrary positive integer h subject to those q negative rows. In particular, when *all* later comparisons remain negative, h_0≥2^(L−r). Already this forces some full gap in the block to be at least 2^(L−r+1), since absolute differencing nonnegative inputs cannot increase their maximum. A gap cap G restricts the full translated chamber to L≤r−1+log₂ G, sharper than any power-law bound as G grows. Unconditionally, among prime starts in [X,2X] the fraction of such full chambers is O_r(L log X / 2^L) for L≤X/(10 log X). This bounds the sign chamber rather than all inputs with the same final stencil.
+
+## Exact minimum and two consequences
+
+Write h^(k) for the k-th later unsigned row. The prescribed signs say h^(k)_i=h^(k)_(i+1)+h^(k+1)_i whenever k<q. The right-most element of each row is at least one and the entirety of the q-th row is at least one. Those boundary data, the displayed recurrence, and Pascal's identity give the pointwise minimum F_(q−k)(N−k−1−i) for row k. Setting every boundary entry to one attains the minimum, with strict comparisons in all q rows. For q=N−1 the bounds coincide with the entries of a positive decreasing geometric row of ratio 1/2. One can also realize the earlier signs on an increasing integer tape by backward integration, starting with this minimal h. At fold r use alternating signs for increments. At each earlier stage use positive increments. Add an integer constant at each step to keep the entire intermediate row positive. This statement is about the sign model, not prime realization.
+
+For fixed q, the power-law part also strengthens. Let g_i be the half-gap sequence and u=Δ^(r−2)g. Up to an overall alternating orientation, u_(i+2)−u_i = (−1)^i h^(1)_i. On the middle half of the available h^(1) indices the exact formula gives h^(1)_i ≫_q L^(q−1). As in the one-negative-row argument, one parity of u grows and the other decreases, both staying positive. Thus throughout a fixed positive fraction of the middle indices, both parities of u are ≫_q L^q (sum a positive fraction of the parity increments to the left or right respectively). Repeated summation through the positive lower rows gives
+     
+    max gap ≫_(r,q) L^(r+q−2),
+    span ≫_(r,q) L^(r+q−1).
+
+Both powers are attained in the relaxed integer model: choose minimal h, which is O_q(L^q), and alternate its signs when integrating once. Partial alternating sums of a decreasing sequence have magnitude at most its first term, so a suitable translation gives u=O_q(L^q) everywhere. Integrating r−2 more times with initial value one gives g=O_(r,q)(L^(r+q−2)). This yields an increasing integer tape with the prescribed signs and the claimed span upper bound. For q=1 these are exactly the earlier exponents.
+
+For either density estimate, sum spans over the marked length-L blocks starting in [X,2X]. Each source gap occurs in at most L blocks and the union lies below 3X for the stated L by the prime number theorem for large X. The aggregate is O(LX). Divide by the pointwise span bound and the number of starts, asymptotic to X/log X. In the full case the largest-gap bound alone suffices; at fixed q the exceptional fraction is O_(r,q)(log X/L^(r+q−2)). None of these density bounds controls the fixed starting index 2.
+
+The [curried Pascal defect horizon](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/curried-pascal-zero-defect-horizon.md) gives the old lattice summation move. The extra ingredient here is to distinguish the alternating row from the number of later sign rows actually retained. A zero of the final stencil doesn't itself force those later rows to stay negative.
