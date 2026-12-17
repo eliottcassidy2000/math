@@ -33,3 +33,14 @@ Frobenius factorization makes K_P = B_i + b_i−a_i, because only the degree-P t
 For m≥1 the first ceil(log_p(m+1)) such probes identify j exactly, all at weights ≤m. This number of single F_p reports is optimal even among arbitrary adaptive queries with p possible answers: fewer reports give fewer than m+1 transcripts. The lower bound is clean and assumes the signed outputs are given modulo p with their scale calibrated. This does not settle wrong-report budgets, unknown common amplitude, or the cost of implementing a modular Krawtchouk read on an unmarked tournament.
 
 Both the adjacent-pair criterion (13,749 low-digit cases) and the reconstruction (29,520 indexed shell cases) were independently checked in small prime fields. The claims concern the marked generating polynomial, not prime occurrences or the Gilbreath wall.
+
+## Both carries can be updated without expanding a long prefix
+
+Let f_i(z)=(1−z)^(a_i)(1+z)^(b_i), and let B_i be the coefficient carry above (start B₀=0). The lower-prefix polynomial has degree <2p^i, so to contribute to degree p^(i+1) after multiplying by f_i(z^(p^i)), its only possible degrees are 0 and p^i. Hence the exact updates are
+```
+B_(i+1) = [z^p] f_i + B_i [z^(p−1)] f_i      (mod p),
+c_(i+1) = floor((a_i+b_i+c_i)/p).
+```
+The algorithm only needs these two states, an accumulating output, the next digit of m, and the next modular read. At fixed p a table of at most p² entries gives the two local coefficients in the first update; the number of arithmetic steps is linear in the number of digits. The coefficient carry B_i must not be confused with the ordinary addition carry c_i: the former is a field value and encodes a contribution from the preceding generating polynomial.
+
+The adjacent-threshold lemma was obtained independently in [the digit-threshold note](https://github.com/eliottcassidy2000/math/blob/c18ebd61fddbe3f424506e4221a71ebd0a396ced/research/littlewood-krawtchouk-two-probe-all-digit-thresholds.md), which also treats the one-probe boundary threshold p−1. The scalar digit reconstruction above uses signed coefficient values rather than zero/nonzero reports.
