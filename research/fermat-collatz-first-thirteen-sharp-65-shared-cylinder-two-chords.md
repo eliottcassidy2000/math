@@ -2,11 +2,11 @@
 
 Fix the first-thirteen experiment and notation of [Hadamard's joint dyadic gates](https://github.com/eliottcassidy2000/math/blob/b6f898417098517e5a23e792e5f487bee3de39f5/research/collatz-missed-phase-first-thirteen-joint-dyadic-chord-gates.md). Use shortcut (T), (x\ge27584393904123), and (x=1019+512\cdot3^{14}(r+16v)), with (r=12,14). For each allowed landing, ask which ternary seed phases have an ordinary smaller source with a fresh incoming edge and at most (R) reverse steps. A named square chord is (x+T^j(x)). The rival itself need not be square.
 
-**After the odd-prime chord locks, the retained landings have pairwise disjoint ternary hit sets through (R=64). At (R=65) the only overlap is the pair of landings 5 and 12 on branch (r=12), on exactly two residues (v=195256728181,259479247267\pmod{3^{24}}). Both survive a joint square-chord test at every prime.** This is local solvability, not an integer double-square example or a Collatz proof.
+**After the odd-prime chord locks, the retained landings have pairwise disjoint ternary hit sets through (R=64). At (R=65) the only overlap is the pair of landings 5 and 12 on branch (r=12), on exactly two residues (v=195256728181,259479247267 mod {3^{24}}). Both survive a joint square-chord test at every prime.** This is local solvability, not an integer double-square example or a Collatz proof.
 
 ## Why the two tests must be kept separate
 
-With just the earlier dyadic landing shortlist, the first overlaps are at (R=62), exactly two residues on each branch: (2,12) on (r=12), and (2,13) on (r=14). Those shared addresses even pass the local square tests at 2 and 3, but they cannot give two square chords: at landing 2 the chord is ((13x+5)/4\equiv11\pmod{13}). The [odd locks of the parallel session](https://github.com/eliottcassidy2000/math/blob/c93d48a49b1d4d4d08be75f130592d98f604a399/research/collatz-first-thirteen-odd-chord-locks-all-length-under-032-percent.md) also remove 11 mod 8609 and 13 mod 5 from branch 14; i.e. they remove the *landing* 11 or 13 using that stated modulus. Retained lists are (5,10,12,13) and (5,8,10), respectively.
+With just the earlier dyadic landing shortlist, the first overlaps are at (R=62), exactly two residues on each branch: (2,12) on (r=12), and (2,13) on (r=14). Those shared addresses even pass the local square tests at 2 and 3, but they cannot give two square chords: at landing 2 the chord is ((13x+5)/4\equiv11 mod {13}). The [odd locks of the parallel session](https://github.com/eliottcassidy2000/math/blob/c93d48a49b1d4d4d08be75f130592d98f604a399/research/collatz-first-thirteen-odd-chord-locks-all-length-under-032-percent.md) also remove landing 11 (mod 8609) and landing 13 (mod 5) from branch 14. Retained lists are (5,10,12,13) and (5,8,10), respectively.
 
 For the longer pair on branch 12 the two minimal-certificate row pairs read:
   
@@ -78,7 +78,7 @@ function audit(R,r,scan) {
 }
 for(const r of [12,14]){
  if(audit(61,r,census).length)throw Error("raw 61");
- const raw62=audit(62,r,census);if(raw62.length!==2||raw62.some(q=>q[0]!==2||q[1]!==r))throw Error("raw 62");
+ const raw62=audit(62,r,census);if(raw62.length!==2||raw62.some(q=>q[0]!==2||q[1]!==(r===12?12:13)))throw Error("raw 62");
  if(audit(64,r,real).length)throw Error("filtered 64");
  const a=audit(65,r,real);
  if(r===14&&a.length)throw Error("branch 14");
