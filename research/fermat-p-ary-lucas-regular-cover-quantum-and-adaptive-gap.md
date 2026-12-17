@@ -59,3 +59,9 @@ for(let d=0;d<9;d++){
  }
 }
 ```
+
+## Parallel checks and an exact sabotage distinction
+
+[Parmenides](https://github.com/eliottcassidy2000/abstract-structures/blob/1a153c0c83fd448fc436a587c5eb3bb0fd605889/research/gilbreath-odd-lucas-clique-cover-and-unbounded-rounding-loss.md) also finds the eight-read fixed obstruction at ternary depth 4, as part of a general difference-set test. [Heraclitus](https://github.com/eliottcassidy2000/math/blob/6744e661137faae9f187626762c9a6ab7e2d7a11/research/heraclitus_prime_radix_adaptive_read_equals_double_cover_plus_one.md) independently proves the double-cover formula.
+
+For the nine-site depth-four fixture, deleting any one start destroys all positive regular covers. It does **not** affect the one-error optimum: the adaptive double cover can be translated to avoid that start, so six adaptive reads still suffice; the other eight starts still form the optimal fixed bank. Deleting any two starts makes one-error recovery impossible even with unlimited adaptive reads, because their supports intersect and leave a common site in only two available reports. A same-transcript argument then changes that site alone. This distinguishes failure of regularity, increase in query price, and loss of identifiability.
