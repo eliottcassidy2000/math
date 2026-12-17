@@ -168,3 +168,45 @@ for(const i of [0,1,2])for(const f of [true,false]){
 }
 if(JSON.stringify(actualOrders)!==JSON.stringify([[142,[51199,4801,8191,1279,52609,7,127,131071],[53,34,23,14,9,5,3,1]],[510,[4801,5119,3583,769,317,131071,31,5,1279,52609,29],[166,115,78,52,37,25,17,10,6,3,1]],[126,[51199,4801,3583,5119,127,52609,2017,2521],[44,31,22,14,8,4,2,1]],[512,[29,5119,3583,51199,127,769,11,4801,2377,52609,2017,2521],[170,115,76,52,35,24,16,11,6,4,2,1]],[288,[51199,4801,5119,127,3583,8191,52609,5,2017,2521,131071],[97,65,45,31,20,12,8,4,3,2,1]],[1079,[5119,4801,3583,2377,127,51199,52609,7,29,31,769,131071,2017,2521],[336,236,163,110,75,53,38,25,18,11,7,4,2,1]]]))throw Error('order');
 ```
+
+## Unrestricted order over the entire prime menu
+
+Allow different inventories, not necessarily minimal cardinality. The exact free-count minima are **1,066** jointly and **510+493=1,003** with separate branch orders. The joint optimum below uses 15 primes: minimizing number of stored primes and minimizing actual first-rejection work are different objectives. The second branch still uses 12 but benefits from different primes.
+
+The exact search treats the surviving suffix mask as the whole state. A prime whose current hit set is contained in another need never go first: replace it by its superset, then skip repetitions; every row rejects weakly earlier. Dominance remains safe for lower bounds on cumulative coverage, since any set of k queries can be enlarged by ≤k inclusion-maximal current masks. Thus the sum of the k largest maximal hit counts is an optimistic coverage bound even when those hits overlap, and summing the resulting live-row lower bounds gives a safe lower bound for every continuation. Memoize the least cost at a residual survivor mask; a more expensive revisit cannot improve an extension. The three searches visit 75694, 13564, 25280 states counting revisits.
+
+```js
+function globally(rows,universe,upper,first){
+ const pop32=z=>{z=z>>>0;z=z-((z>>>1)&0x55555555);z=(z&0x33333333)+((z>>>2)&0x33333333);return Math.imul((z+(z>>>4))&0x0f0f0f0f,0x01010101)>>>24;};
+ const cnt=x=>{let z=0;while(x){z+=pop32(Number(x&0xffffffffn));x>>=32n;}return z;};
+ const F=universe.reduce((p,i)=>p|1n<<BigInt(i),0n);
+ const raw=rows.map(([p,x])=>[p,x.reduce((a,i)=>a|1n<<BigInt(i),0n)&F]).filter(([,m])=>m);
+ const G=raw.filter(([p,x],i)=>!raw.some(([q,y],j)=>j!==i&&(x&y)===x&&(x!==y||q<p)));
+ let best=upper,path=first,nodes=0;
+ const memo=new Map();
+ function dfs(u,c,prefix){
+  nodes++;
+  if(!u){if(c<best){best=c;path=prefix;}return;}
+  if(c+cnt(u)>=best||(memo.get(u)??Infinity)<=c)return;memo.set(u,c);
+  const live=cnt(u),rest=G.map(([p,m])=>[p,m&u]).filter(([,m])=>m).map(([p,m])=>[p,m,cnt(m)]).sort((a,b)=>b[2]-a[2]);
+  const cuts=rest.filter(([p,m,s],i)=>!rest.slice(0,i).some(([,r,t])=>t>=s&&(m&r)===m));
+  let left=live,lb=0;for(const [,,s] of cuts){if(left<=0)break;lb+=left;left-=s;}
+  if(c+lb>=best)return;
+  for(const [p,m,k] of cuts)dfs(u&~m,c+live,[...prefix,p]);
+ }
+ dfs(F,0,[]);return {best,path,nodes};
+}
+const globalRuns=[];
+for(const i of [2,0,1]){
+ const ids=census.R.map(([b],k)=>i===2||b===i?k:-1).filter(k=>k>=0);
+ const j=i===2?5:i===0?1:3;
+ const upper=actualOrders[j];
+ const v=globally(census.V,ids,upper[0],upper[1]);
+ globalRuns.push(v);
+ // Independently check the incumbent's first-hit objective and total coverage.
+ const masks=new Map(census.V.map(([p,is])=>[p,new Set(is)]));
+ let live=ids,cost=0;for(const p of v.path){cost+=live.length;live=live.filter(k=>!masks.get(p).has(k));}
+ if(cost!==v.best||live.length)throw Error('invalid optimum schedule');
+}
+if(JSON.stringify(globalRuns.map(x=>x.best))!=='[1066,510,493]')throw Error('global order');
+```
