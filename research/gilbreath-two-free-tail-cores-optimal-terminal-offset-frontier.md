@@ -104,3 +104,37 @@ if(bank.some(h=>covers([h])) || JSON.stringify(pairs)!=="[[30,216]]" ||
  R.cap!==14 || !covers([2,6,14]))throw Error("frontier");
 console.log(R);
 ```
+
+## Comparison: the 804/860 full-series placements
+
+The [full-series sweep through starts of 8×10^15](https://github.com/eliottcassidy2000/math/blob/2d7f9010ac7b25e78a9b7a71ee92f36183b0bf38/research/gilbreath-full-series-hulls-804-and-860-excluded-through-eight-quadrillion.md) leaves five starts after the sieve through 997. Its original code reproduces their identities by recording `x` immediately after `surv[1]++`. These five starts have a different frontier: the earliest three-read bank is {0,2,6}, the earliest two-read bank is {6,14}, and the earliest one-read bank is {240}. The complete set of singleton offsets is {240,516,572,600}. At 240 the five respective proper factors (in order below) are 153021601, 1049, 156257, 133277, and 1877. Both {2,6,14} and {30,216} still work when these five starts are added to the eleven above, so the combined frontier is unchanged. These differences concern named terminal reads after each specific sieve, not the sieve cutoff or the underlying prime question.
+
+Append to the replay:
+
+```js
+const off=w=>w.reduce((a,x)=>[...a,a.at(-1)+2*x],[0]);
+const wide=z=>off([1,2,4,8,61,2,4,8,16,2,4,8,z]).concat(off([1,2,4,8,16,2,4,8,61,2,4,8,z]).map(h=>h+510));
+const E=[[55,["4062928096430297","6010117083143267","4646384967627497"]],[27,["2115544916608217","5798714563404857"]]].map(([z,s])=>[wide(z),s]);
+function minima(rs,caps){
+ const f=rs.all.map(z=>z[3]);const F=(1<<f.length)-1;
+ return caps.map(c=>{
+  const H=[...new Set(f.flat())].filter(h=>h<=c);
+  let D=new Map([[0,0]]);
+  for(const h of H){
+   const m=f.reduce((a,b,i)=>a|((b.includes(h)?1:0)<<i),0);
+   for(const [x,v] of [...D])if((D.get(x|m)??Infinity)>v+1)D.set(x|m,v+1);
+  }
+  return D.get(F)??null;
+ });
+}
+const W=analyze(E);
+const single=W.all[0][3].filter(h=>W.all.every(r=>r[3].includes(h)));
+if(JSON.stringify(single)!=="[240,516,572,600]" ||
+ JSON.stringify(minima(W,[5,6,13,14,239,240]))!=="[null,3,3,2,2,1]")throw Error("wide");
+for(const [i,p] of [153021601n,1049n,156257n,133277n,1877n].entries()){
+ const n=BigInt(W.all[i][0])+240n;
+ if(n<=p||n%p)throw Error("factor");
+}
+for(const B of [[0,2,6],[6,14],[30,216],[2,6,14]])
+ if(!W.all.every(r=>B.some(h=>r[3].includes(h))))throw Error("bank");
+```
