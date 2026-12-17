@@ -27,3 +27,11 @@ Scale every local weight by the same 1/qβ. As in the 2980Δ proof this raises t
 At the displayed rational cap, the two g-coefficients are strictly below 2800 and 137, respectively, and the standalone coefficient is below 2. Therefore the same source expression with coefficient **2800Δ** is valid. The parameter-dependent bound is stronger than this uniform round number. The Riemann bound on the exponential start sum itself becomes tight as η and β tend to zero at fixed Δ (take x=0 and let the mesh fill the interval); this does not claim sharpness for the probability mass or final correlation error.
 
 This is the retained [left-endpoint versus integrated-mass distinction](https://github.com/eliottcassidy2000/math/blob/7c194e107d01a5fd98f060cde785fb1ab7dbcc50/research/heraclitus-artin-bin-mesh-factor-and-sharp-envelope.md) applied before the common normalizer is chosen, rather than a variable-width reuse of the uniform proof. No arithmetic hypothesis is weakened and no shtuka is reconstructed.
+
+## A cell-specific mass mark with a uniform common normalizer
+
+Before the last comparison W≤2bΔ, the same source line gives cc·n·c1≤8Wη/Δ. Thus the exact profile integral W in each cell can be retained as the factor W/(2bΔ) multiplying the geometric-lattice bound for that cell. If W is not explicitly evaluated, integrate the pointwise bound 2u/(u+t), with u=2εT, over the cell [x,x+Δ]. This replaces that factor by
+
+    ((u+x)/Δ) log(1+Δ/(u+x)) < 1.
+
+The factor increases with x (integrate (u+x)/(u+x+t) for t in [0,Δ]), so even the unevaluated uniform choice may retain its largest value at x=(R−1)Δ for R≥1. If actual profile integrals are known, take the maximum of the resulting cell bounds across r and τ instead. The multiplier must still be common; independently normalizing all cell weights would generally change the assembled profile. For R=0 the bin sum is empty; the qβ-bound above already suffices without a maximum.
