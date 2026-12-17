@@ -1,0 +1,10 @@
+# Four-exception thirteen-site exclusion through fifty trillion
+
+For consecutive primes in the full-gap alphabet {6,12} with at most four gaps of size 12, the exact maximum for starts at or below **50 trillion is still twelve primes**. The [previous finite cutoff](https://github.com/eliottcassidy2000/math/blob/14a62dcf00767d55e19f38611b555d0c1a489af6/research/fermat-gilbreath-thirteen-site-exclusion-through-thirty-five-trillion.md) covers through 35 trillion. On the closed interval [35,000,000,000,001, 50,000,000,000,000], none of the four possible thirteen-site templates even had all its named sites prime. No consecutivity filter was needed. The [known twelve-prime witness](https://github.com/eliottcassidy2000/math/blob/2f00e0ebf9e96bdf427e16cc7711d2f34a981e7e/research/fermat-gilbreath-actual-twelve-four-exception-five-trillion.md), starting at 3,009,013,774,379, still attains the maximum. The all-height bracket remains 12–14; this is not a result at prime 2.
+
+Use the [optimized cached wheel](https://github.com/eliottcassidy2000/math/blob/c51d01e199817c4980598e2ff72ee95474c04055/research/littlewood-gilbreath-four-exception-thirteen-through-twenty-trillion.md), importing its linked seven-base deterministic primality routine and replacing only the range in the final line:
+```js
+const observed=L.map(x=>fast(x,35000000000001,50000000000000));
+if(JSON.stringify(observed)!=='[[],[],[],[]]')throw Error(JSON.stringify(observed));
+```
+The four exact 23# wheel candidate counts, in the same template order, are 96,820,665; 129,094,219; 129,094,221; and 96,820,661. The largest possible tested site is 50,000,000,000,096, inside the seven-base deterministic range. The filter tests explicit local divisibility before exact primality on the remaining marked sets; it does not model prime randomness. The separate [raw-versus-conditional guard ordering](https://github.com/eliottcassidy2000/math/blob/29ab7219bf88d334db87ce0a8020f0ee7624a440/research/littlewood-gilbreath-thirteen-site-guard-raw-versus-conditioned.md) does not predict the observed cutoff.
