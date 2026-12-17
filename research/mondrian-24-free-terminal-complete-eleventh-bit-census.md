@@ -17,13 +17,29 @@ Fix the two source potentials at zero. Enumerate parity cuts of the given edge s
 
 A valuation word specifies the first differing bit on each of two directed edges. The first extra bit of a normalized odd difference at valuation k is the XOR of its two level-(k+1) bits and the source level-k bit. The product criterion mod 4 on odd units is equality of those extra bits. Each assigned tile therefore contributes only linear equations, so inconsistent partial valuation words can be pruned. This gives 11,886 recursive nodes after the initial screens, and exactly the 38 words above.
 
-At mod 8 every odd unit is its own inverse. Thus the next area equation is *linear in the normalized odd differences*: y=Cx mod 8 for odd target unit C. For a fixed valuation word, choose a maximum spanning tree on each axis, edge weights being valuations. Independently changing the potential across a tree edge of valuation k by 2^(k+1) preserves every exact valuation: every edge crossing the induced tree cut has valuation ≤k. Conversely the tree edges freely parameterize all solutions with those valuations. After dividing each linear odd-unit equation by 2, the remaining system is over Z/4, solved with odd pivots, then even residual equations over F₂. The result is independent of odd C: scale the entire height axis by an odd unit to pass between values of C.
+At mod 8 every odd unit is its own inverse. Thus the next area equation is *linear in the normalized odd differences*: y=Cx mod 8 for odd target unit C. For a fixed valuation word, choose a maximum spanning tree on each axis, edge weights being valuations. Independently changing the potential across a tree edge of valuation k by 2^(k+1) preserves every exact valuation: every edge crossing the induced tree cut has valuation ≤k. Conversely the tree edges freely parameterize all solutions with those valuations. After dividing each linear odd-unit equation by 2, the remaining system is over Z/4, solved with odd pivots, then even residual equations over F₂. The result at a given modulus is independent of odd C: scale the entire height axis by an odd unit to pass between values of C.
 
 The one surviving word has **2^93 coordinate assignments** for C=5 modulo 2048. In the Z/4 system the odd rank is 16 and the residual even rank is 5; the high tree digits supply the other factors. Its exact terminal image is
 ```
 W ≡ 256 (mod 512),   H ≡ 0 (mod 8)      mod 2048.
 ```
 The width path through tiles 1,2,3 consists of three exact-valuation-eight edges, so W/256 is odd. The identity WH=24A then forces H divisible by eight. Conversely scale widths by any odd unit and heights by its inverse to obtain any of the four allowed W residues from the published witness. Adding 8 to every non-source height changes only tiles 1,2,3, whose width valuations are eight; hence the area equations remain valid mod 2048 and H can reach every allowed residue. The affine tree-coordinate map and this onto image give exactly **2^83 assignments per terminal pair**, recovering the [pinned-boundary count](https://github.com/eliottcassidy2000/math/blob/211431ac07f1cd60ff1af36d1c3b4f3970787ee5/research/mondrian-24-eleventh-bit-four-tile-obstruction.md).
+
+
+### Earlier free-terminal checkpoint
+
+At modulus 512, eight parity profiles have 42,052 valuation words. All eight already force both terminal lengths even. For this check rerun the same valuation DFS with `ok()` replaced by the two graph seed/colorability tests at levels 0 through 8, and count all leaves without the mod-8 screen. The exact profile totals are:
+
+| Odd widths | Odd normalized heights | mod-512 words | mod-1024 words |
+|---|---|---:|---:|
+| 7,8,10,12 | 1,2,14,15,16,21 | 15435 | 0 |
+| 7,8,10,12 | 1,2,14,15,20,23 | 15435 | 24 |
+| 7,8,10,12 | 1,2,14,18,19,23 | 5145 | 0 |
+| 7,8,10,12 | 1,2,19,22,23 | 441 | 1 |
+| 10,11,13,17 | 1,2,14,15,16,21 | 1225 | 0 |
+| 10,11,13,17 | 1,2,14,15,20,23 | 2793 | 12 |
+| 10,11,13,17 | 1,2,14,18,19,23 | 1421 | 0 |
+| 10,11,13,17 | 1,2,19,22,23 | 157 | 1 |
 
 ## Replay
 
