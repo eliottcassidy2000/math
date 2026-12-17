@@ -1,6 +1,6 @@
 # Project 03: fixed-precision reverse digits for sparse huge grade gaps
 
-**Proved local algorithm.** The [carry-pruned reverse recursion](https://github.com/eliottcassidy2000/absolute-shtuka/blob/75fcc14a51619681a90839d148172fa23bf58551/research/project03-wild-jet-higher-digit-carry-pruning.md) needs few intermediate grades for a prime-power gap, but directly computing its coefficients can still require a product with length comparable to that gap. Both the grades and the coefficients can be generated without that product. For fixed prime, precision and number of branches, the resulting marked inverse-block oracle takes time polynomial in the bit length of the target gap if its base-p expansion has bounded support. In particular this applies to a gap p^A with unbounded A and arbitrarily ragged lengths.
+**Proved local algorithm.** The [carry-pruned reverse recursion](https://github.com/eliottcassidy2000/absolute-shtuka/blob/75fcc14a51619681a90839d148172fa23bf58551/research/project03-wild-jet-higher-digit-carry-pruning.md) needs few intermediate grades for a prime-power gap, but directly computing its coefficients can still require a product with length comparable to that gap. Both the grades and the coefficients can be generated without that product. For fixed prime, precision and number of branches, the resulting marked inverse-block oracle takes time polynomial in the bit length of the target gap, apart from reading and comparing the given grade and branch-length metadata, if its base-p expansion has bounded support. In particular this applies to a gap p^A with unbounded A and arbitrarily ragged lengths.
 
 ## Generate the participating grades
 
@@ -16,7 +16,7 @@ Thus direct enumeration through these digit constraints is polynomial in b for f
 
 At a transition of gap d0, the integral block uses a falling product of factors a−i p^δ/λ for 0<=i<d0 (a is the offset column, not the number A). Here δ>=1, and λ is a rational p-adic unit in the source formula. Modulo p^m these factors are periodic in i with period p^max(0,m−δ). Cache the product of one full period and every prefix. Divide d0 by the period and use modular powers of the full-period product for the quotient. This does not require division by any factor or assume the product is a unit. The needed alpha powers are taken from the existing finite offset labels and the active Vandermondes are invertible at the relevant precision.
 
-Binomials at enormous arguments also avoid factorial-size work. For Q=p^m use F(x)=product of the integers 1<=i<=x not divisible by p modulo Q. Its block products repeat with period Q and all are units. If U(x) is x! with the exact p-power removed, then U(x)=F(x)U(floor(x/p)), since stripping one p from the multiples leaves a factorial of size floor(x/p). This computes the unit parts of n!,t!, and (n−t)! in O(log_p n) reduction steps using precomputed modular block prefixes. Legendre's valuations give the residual p-power. Reduction from p^m to the needed uniformizer power is exact because mρ>=M. The digit pruning formula for each intermediate grade still governs its own precision. Together these rules replace each long coefficient product by O(log n) modular exponentiation steps plus fixed-size caches. With grade count S the normalized block recursion uses at most S² grade transitions and S unit Vandermonde solves; for fixed p,m and branch count this gives the stated polynomial bound. It does not turn a scan of *all* blocks of a huge bank into a polynomial-time problem.
+Binomials at enormous arguments also avoid factorial-size work. For Q=p^m use F(x)=product of the integers 1<=i<=x not divisible by p modulo Q. Its block products repeat with period Q and all are units. If U(x) is x! with the exact p-power removed, then U(x)=F(x)U(floor(x/p)), since stripping one p from the multiples leaves a factorial of size floor(x/p). This computes the unit parts of n!,t!, and (n−t)! in O(log_p n) reduction steps using precomputed modular block prefixes. Legendre's valuations give the residual p-power. Reduction from p^m to the needed uniformizer power is exact because mρ>=M. The digit pruning formula for each intermediate grade still governs its own precision. Together these rules replace each long coefficient product by a number of modular operations polynomial in log n, plus fixed-size caches. With grade count S the normalized block recursion uses at most S² grade transitions and S unit Vandermonde solves; for fixed p,m and branch count this gives the stated polynomial bound. It does not turn a scan of *all* blocks of a huge bank into a polynomial-time problem.
 
 ## Exact check and source discipline
 
@@ -25,7 +25,7 @@ For p=3, d=3, offset step 1, roots +1 and −1, take input grade 0, gap g=3^1000
 ### Replay
 
 ```js
-
+console.log((()=>{
 const mod=(x,Q)=>(x%Q+Q)%Q;
 function pow(x,n,Q){let a=1n;for(;n;n>>=1n,x=x*x%Q)if(n&1n)a=a*x%Q;return a;}
 function inv(x,Q){for(let i=1n;i<Q;i++)if(mod(x*i,Q)===1n)return i;throw Error('unit');}
@@ -48,5 +48,5 @@ function go(a, h, direct=false){
   }return [st.length,st.at(-1)[1].map(row=>row.map(String))];}
 for(let a=1;a<=4;a++)for(let h=1;h<=3;h++){const p=go(a,h),r=go(a,h,true);if(JSON.stringify(p[1])!==JSON.stringify(r[1]))throw Error([a,h,p,r]);}
 return {smallChecks:12,gap1000:go(1000,2),gap1000third:go(1000,3)};
-
+})());
 ```
