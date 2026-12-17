@@ -56,3 +56,8 @@ for(const [m,w] of [[67n,"259,814"],[7875n,"370,415"]]){
  if(A.join()!==w)throw Error("blind pair");
 }
 ```
+
+
+## A quintic replacement removes the local exception
+
+Let F(U)=P_5(u)/u=U²−(10m−20)U+15m²−50m+24. On any quartic alias its secant factor is U+V−(10m−20)=−4(m−3). Hence (Q,F) is injective on the full odd squared disk for every odd integral m≥7. At the exceptional quartic–septic pair the quintic exposes a difference at valuation v_2(m−3)+5. The even sextic separates it two bits later: subtract the septic secant from the sextic secant, using U+V=6m−8, to get −24(m−3)(m−5), then multiply by U−V of valuation 3. This is normalized precision, not the number of physical reports; quintic injectivity does not imply that the quintic never vanishes.
