@@ -18,6 +18,12 @@ For each fine face τ, the detail cycle is ∂τ+sd(∂Rτ); it lives inside its
 
 On the projective quotient there are 10f² old faces, giving 10f²(k²−1) independent detail bits, all boundaries. The old sheet-change class survives since subdivision and R identify the underlying first homology and every detail is a boundary. This does not assert that arbitrary choices for R already coincide across different factorizations of a dilation. Along a chosen refinement tower one uses the composite reversed maps; each step preserves the marked state and the chosen common symmetry.
 
+## Marked flat coefficients survive every recursive step
+
+The same construction is natural in **any flat local system of binary vector spaces** on K, not just the constant binary memory. Pull it back to K'. On the contractible simplex carrying a queried cell, trivialize the coefficient system by parallel transport, apply the displayed reverse on the chain factor and the identity on the coefficient factor, then undo the trivialization. It is independent of that choice: any change of trivialization is one linear map applied to every summand and commutes with the reverse. On a shared edge the construction stays in the edge, so the two parent trivializations agree after the actual marked restriction. The identity `R∘sd=id` is consequently an identity with coefficients, and it commutes with any compatible symmetry action on the local system. The same argument works for an R-linear local system over any characteristic-two ring, including coefficients with a commuting semilinear operation.
+
+Inside each old face σ the kernel contribution is `M_σ^(k²−1)`: each of the k² child-face boundaries carries its transported coefficient, with the unique same-coefficient sum relation across the children. This follows by comparing the coefficients on internal edges, and applies to a local system with nontrivial global monodromy. Thus the theorem preserves marked transport it is given; it does **not** manufacture transport from the unmarked face complex. Over the projective quotient it preserves any such loaded coarse return, not just the single unweighted sheet bit.
+
 ## Ten months of hypergraph mechanisms, and what actually transfers
 
 | Archive | What it contributes to this comparison |
