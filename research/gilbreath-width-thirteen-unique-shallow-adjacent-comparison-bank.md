@@ -68,3 +68,40 @@ if(JSON.stringify(good)!=='[["1:6","2:6"]]')throw Error(good);
 ```
 
 The key distinction is between where one may place a sensor and how much it reads. Two local folded comparisons can substitute for two distant raw comparisons, but only after using the extra fold depth.
+
+
+## One flagged erasure: the unique fixed bank has four adjacent bits
+
+In this same shallow local sensor model, **four** fixed bits are necessary and sufficient to tolerate one flagged erasure. The unique minimum bank is (1,6), (2,2), (2,3), (2,6), all strict [right>left]. The lost address is known and no sensor is reread. For comparison, [two record-chosen folded reads](https://github.com/eliottcassidy2000/math/blob/7955d87e54c8dcf3ddebe9cad34d36644bc95089/research/fermat-gilbreath-width-thirteen-sharp-fold-depth-under-noisy-comparisons.md) already handle one erasure; this result measures the cost of fixing the addresses before seeing the record. Unlike [distinct raw gap comparisons](https://github.com/eliottcassidy2000/math/blob/4a85f5a0c0a14ac575bfedff18b118123d0a8be3/research/gilbreath-fourgram-one-adaptive-signed-comparison.md), folding gives more than one separating local address on the swapped-gap record.
+
+Run the following after the first replay block. A bank tolerates one erasure if every opposite-answer pair differs on at least two of its bits. The same finite-domain and stable-ray certificate proves the upper bound. The first two witnesses already disqualify every bank of size at most three; three extra records leave exactly one four-bank. Moreover one wrong bit is impossible in this shallow sensor model: the first witness differs at only two of the 33 available bits, so an adversary can produce a common corrupted transcript even if all sensors are read.
+
+```js
+const bank=["1:6","2:2","2:3","2:6"];
+function count(a,b,K){return K.filter(k=>(a.get(k)>0)!==(b.get(k)>0)).length;}
+for(const [A,B,V] of T)for(let x=1;x<=129;x++){
+ const a=A.slice(0,12).map(i=>V[i]||x),b=B.slice(0,12).map(i=>V[i]||x);
+ if(a.join()===b.join()||x<129&&[3,5,7].some(p=>!wheel(a,p)||!wheel(b,p)))continue;
+ if(count(report(a)[0],report(b)[0],bank)<2)throw Error("erasure upper");
+}
+const examples=[[[1,2,4,8,16,2,4,8,61,2,4,8,1],[1,2,4,8,61,2,4,8,16,2,4,8,1]],[[1,2,4,8,10,8,10,8,19,8,10,8,4],[1,2,4,8,10,8,19,8,10,8,10,8,4]],[[1,2,4,8,10,8,10,8,9,10,8,10,3],[1,2,4,8,10,8,9,10,8,10,8,10,3]],[[1,2,4,8,6,6,6,70,8,6,6,70,3],[1,2,4,8,6,6,70,8,6,6,6,70,3]],[[1,2,4,8,16,2,4,8,22,8,16,2,3],[1,2,4,8,22,8,16,2,4,8,16,2,3]]];
+const masks=[];
+for(const [a,b] of examples){
+ const [s,d]=report(a),[t,e]=report(b),U=new Set([...off(a),...off(b)]);
+ if(d===e||record(a)!==record(b)||U.size>=29||
+    [2,3,5,7,11,13,17,19,23].some(p=>new Set([...U].map(x=>x%p)).size===p))
+   throw Error("erasure witness");
+ masks.push(new Set(addresses.filter(k=>(s.get(k)>0)!==(t.get(k)>0))));
+}
+if(masks[0].size!==2)throw Error("wrong-bit lower");
+function meet(k,F){
+ const out=[];
+ function walk(i,A){
+  if(A.length===k){if(F.every(S=>A.filter(x=>S.has(x)).length>=2))out.push(A);return;}
+  for(let j=i;j<=addresses.length-(k-A.length);j++)walk(j+1,[...A,addresses[j]]);
+ }
+ walk(0,[]);return out;
+}
+if(meet(3,masks.slice(0,2)).length||
+   JSON.stringify(meet(4,masks))!==JSON.stringify([bank]))throw Error("erasure lower");
+```
