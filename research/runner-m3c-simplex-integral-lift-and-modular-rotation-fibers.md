@@ -4,6 +4,8 @@ This is the *Lonely Runner M3c* mechanism, not the [functional-digraph MC3 retur
 
 ## The integral repair is the reduced Laplacian of the simplex
 
+[Erdős independently obtained the unrestricted modular count](https://github.com/eliottcassidy2000/math/blob/6db8fc4fa0ed9e3cb36adf1712f0da315bca4b32/research/m3c-integral-score-circulation-critical-group-and-modular-blindness.md) in the same discussion. The unit-tournament fiber classification below explains exactly which of those weighted aliases survive the ±1 condition.
+
 For a skew integer edge array S on n≥2 named vertices, let d=S1 be its ordered row sums, whose total is zero. At a distinguished vertex o read c_ij=S_oi+S_ij+S_jo for i,j≠o. Subtract the skew array B with all o-edges zero and B_ij=c_ij. The difference has zero curl on every anchored triangle, and equals a gradient x_i−x_j with x_o=0 (set x_i=S_io). Thus if r=d−B1, the reconstruction is
 ```
 x_i = (r_i−r_o)/n,    i≠o.
@@ -23,3 +25,21 @@ Uniform directed cuts of a tournament are precisely the cuts between successive 
 Modulo 3 there can be three potential values. In the three-class case each interclass arc switches along a uniformly oriented directed 3-cycle of shores. Scores agree mod 3 exactly when the three sizes are congruent mod 3; with exact scores they must be equal. Two classes still require a uniform cut with each size divisible by three. The first collision is the two orientations of a directed triangle, with identical zero exact scores. A finite replay at n=6 gives 29,328 singleton read fibers and 1,720 two-element fibers mod 3; all 32,768 reads at modulus 9 are different. The classification is all-orders and does not assume the latter finite pattern persists.
 
 For a frieze plate, this separates three operations: least-squares scoring, naming the cycle transport, and lifting that transport integrally. For the Mondrian thread this is a finite comparison of marked seam data, not a proof that any such seam is geometrically realizable. [Prior simplex–cuboid edge chart](https://github.com/eliottcassidy2000/math/blob/2712a940827563dd47bc89163314ed91d571d53f/07-reflections/simplex-cuboid-duality.md) · [Named Smith-landscape atlas](https://github.com/eliottcassidy2000/abstract-structures/blob/main/concepts/marked-integral-lattice/README.md).
+
+## Exact small replay
+```js
+for(const q of [3,9]){
+ const n=6,E=[];
+ for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)E.push([i,j]);
+ const f=x=>(x%q+q)%q,D=new Map();
+ for(let w=0;w<1<<E.length;w++){
+  const S=Array.from({length:n},()=>Array(n).fill(0));
+  E.forEach(([i,j],k)=>S[j][i]=-(S[i][j]=1-2*(w>>k&1)));
+  const d=S.map(row=>f(row.reduce((a,b)=>a+b))), c=[];
+  for(let i=1;i<n;i++)for(let j=i+1;j<n;j++)c.push(f(S[0][i]+S[i][j]+S[j][0]));
+  const k=d.concat(c).join(",");D.set(k,(D.get(k)||0)+1);
+ }
+ const H={};for(const v of D.values())H[v]=(H[v]||0)+1;
+ if(Object.values(H).join()!==(q===3?"29328,1720":"32768"))throw Error("read histogram");
+}
+```
