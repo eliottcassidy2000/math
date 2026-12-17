@@ -92,3 +92,30 @@ for m in range(9,76,2):
  rows.append((m,len(divisors(C))))
 print(rows)
 ```
+
+## Positive complement: both marks coexist on the 39-step arm
+
+At m=28 one integral Pell orbit **does** meet both marks. Set ε=5+2√6, X₀=2,862,920, Y₀=4,922,839. Their norm is −137,209,751,993,126=2(95·2^28−3^29). Use
+```
+X+Y√6 = (X₀+Y₀√6) ε^(t+sQ),     s=0,1,2,…,
+t=200453274622,                   Q=1671768834048.
+```
+Direct modular powering gives X≡1,179,648=9·2^17 modulo 2^22, and Y≡0 modulo 3^14. The Q-power sends (X₀,Y₀) back to itself modulo each of 2^22 and 3^14, so both congruences hold for every s. Therefore b=X/2^17 is integral and b≡9 mod 32, and a=Y/3^14 is integral. Put u=(a²−1)/2^28. The norm equation implies u=(32b²−95)/3^29 and requires 2^28|a²−1; the identity gives **3^29 u≡449 mod 2048** because b²≡17 mod 64 and 32·17−95=449. The original seed and reversal thus satisfy x+2=a² and L+3=b² simultaneously on one marked u. The positive u are unbounded, and deleting the finitely many asymmetric earlier meetings preserves infinitely many 39-step first joins before any strict drop.
+
+The congruences are checked using only small modular arithmetic, not by expanding an enormous square root. This positive family is complementary to the 19-step obstruction and does not impose a raw square-sum on both arms or prove general descent.
+
+```js
+function apply(t,M){
+ const r=x=>(x%M+M)%M;
+ let a=1n,b=0n,x=5n,y=2n;
+ for(;t;t>>=1n){
+  if(t&1n)[a,b]=[r(a*x+6n*b*y),r(a*y+b*x)];
+  [x,y]=[r(x*x+6n*y*y),r(2n*x*y)];
+ }
+ return [r(a*2862920n+6n*b*4922839n),r(b*2862920n+a*4922839n)];
+}
+const t=200453274622n,Q=1671768834048n,p=3n**14n,d=2n**22n;
+if(2862920n**2n-6n*4922839n**2n!==2n*(95n*2n**28n-3n**29n))throw Error("norm");
+if(apply(t,d)[0]!==9n*2n**17n||apply(t,p)[1]!==0n)throw Error("first pair");
+for(const m of [d,p])if(String(apply(Q,m))!==String(apply(0n,m)))throw Error("return");
+```
