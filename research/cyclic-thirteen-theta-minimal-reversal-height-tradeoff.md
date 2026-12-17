@@ -61,3 +61,59 @@ return {first,prev};
 const got=T.map(({E,W},i)=>W.map(w=>scan(E,w,B[i])));
 if(JSON.stringify(got)!==JSON.stringify(expected))throw Error("height census");
 ```
+
+## Allowing two reversals on any support changes the winner
+
+The table above uses *fewest reversals within each support*. Now apply a common budget regardless of that support's minimum. Keep the same three named supports and same local digits. For a correction residue r in the original orientation, allow a signed integer z, now with
+```
+ceil((-H−1−r)/1053) ≤ z ≤ floor((H−1−r)/1053).
+```
+The final weight is 1+r+1053z and is never zero (it is 1 mod 3). Count it as reversed exactly when it is negative. The vertex demands and rank test are unchanged. The previous cut interval proof and forest elimination therefore give an exact exhaustive search under any reversal budget.
+
+| 13-adic precision | No reversals | At most two reversals, any named support | No cap on reversals |
+|---|---:|---:|---:|
+| 13 | 1678 | **859** (5+1, 2 reversals) | **506** (5+1, 7 reversals) |
+| 169 | 2731 | **1678** (5+1, 2 reversals) | **859** (5+1, 4 reversals) |
+| 2197 | 4018 | **1912** (5+1, 2 reversals) | **1405** (4+2, 5 reversals) |
+
+Each bold optimum has a unique minimizing table over the three named supports. These are finite height tradeoffs, not global claims over unmarked positions or higher precision. The baseline bound 2380 from above lets the replay discard a support if it is infeasible by that height, without affecting global optimality. Sparse count arrays retain the exact number of reversals of each minimizer.
+
+In the same JavaScript script as the previous block, append:
+```js
+const scanSigned=(E,flips,base)=>{
+const M=1053,mod=(x,p)=>(x%p+p)%p,N=13,ff=new Set(flips.map(x=>x.join()));
+const sign=E.map(e=>ff.has(e.join())?-1:1),F=E.map((e,k)=>sign[k]===1?e:e.slice().reverse());
+const d=E.map(([i,j],k)=>{
+ const e=base.find(x=>x.i===i&&x.j===j),[a,b=1]=e.w.split("/").map(Number),u=[...Array(81).keys()].find(u=>b*u%81===1);
+ const t=mod(e.sign*sign[k]*a*u,81);for(let r=t;r<M;r+=81)if(r%13===0)return r;throw Error("CRT");
+});
+const b=Array(N).fill(0);F.forEach(([i,j],k)=>{b[i]-=d[k]/M;b[j]+=d[k]/M;});for(let i=0;i<N;i++){if(Math.abs(b[i]-Math.round(b[i]))>1e-9)throw Error("b");b[i]=Math.round(b[i]);}
+const R=Array.from({length:N},(_,i)=>i),root=i=>{while(R[i]!==i)i=R[i];return i;};let tree=[],ch=[];
+F.forEach(([i,j],k)=>{const a=root(i),b=root(j);if(a===b)ch.push(k);else{tree.push(k);R[a]=b}});
+const ord=[];let TT=tree.slice();while(TT.length){const v=Array(N).fill(0);for(const k of TT){v[F[k][0]]++;v[F[k][1]]++;}const a=v.indexOf(1),k=TT.find(k=>F[k].includes(a));ord.push([k,a]);TT=TT.filter(i=>i!==k);}
+const A=Array.from({length:12},(_,i)=>Array.from({length:12},(_,j)=>i===j?0:[1,3,7,8,9,11].includes(mod(j-i,13))?1:-1));
+const q=2197,inv=new Int32Array(q);for(let i=1;i<q;i++)if(i%13)for(let j=1;j<q;j++)if(i*j%q===1){inv[i]=j;break;}
+function v(x){const C=A.map(r=>r.slice());F.forEach(([i,j],k)=>{if(i<12&&j<12){C[i][j]+=x[k];C[j][i]-=x[k];}});for(let k=0;k<10;k+=2){
+ let t=k+1;while(t<12&&C[k][t]%13===0)t++;if(t===12)throw Error("zero pivot");
+ if(t!==k+1){[C[t],C[k+1]]=[C[k+1],C[t]];for(const r of C)[r[t],r[k+1]]=[r[k+1],r[t]];}
+ const u=inv[mod(C[k][k+1],q)];
+ for(let i=k+2;i<12;i++)for(let j=i+1;j<12;j++){C[i][j]=mod(C[i][j]+u*(C[k+1][i]*C[k][j]-C[k][i]*C[k+1][j]),q);C[j][i]=-C[i][j];}
+ }return C[10][11];}
+function solve(H){
+ const cap=d.map((x,k)=>Math.floor((H-1-x)/M)), low=d.map((x,k)=>Math.ceil((-H-1-x)/M));if(cap.some((x,k)=>x<low[k]))return [[],[],[]];
+ const z=Array(F.length).fill(0),count=[[],[],[]];
+ function go(l,b0){
+ if(l<ch.length){const k=ch[l],[i,j]=F[k];for(let x=low[k];x<=cap[k];x++){z[k]=x;const b=b0.slice();b[i]-=x;b[j]+=x;go(l+1,b);}return;}
+ const b=b0.slice();for(const [k,a] of ord){const [i,j]=F[k],x=a===i?b[a]:-b[a];if(x<low[k]||x>cap[k])return;z[k]=x;b[i]-=x;b[j]+=x;}if(b.some(x=>x))return;
+ const xs=z.map((x,k)=>d[k]+M*x),f=xs.filter(x=>x+1<0).length;count[0][f]=(count[0][f]||0)+1;const y=v(xs);if(y%169===0)count[1][f]=(count[1][f]||0)+1;if(y===0)count[2][f]=(count[2][f]||0)+1;
+ }go(0,b);return count;
+}
+const out=[[0,0,0],[0,0,0]],memo=new Map();
+function get(h){if(!memo.has(h))memo.set(h,solve(h));return memo.get(h);}
+for(let m=0;m<2;m++)for(let k=0;k<3;k++){const ok=h=>get(h)[k].slice(0,m===0?3:17).some(Boolean);let l=0,h=2380;if(!ok(h)){out[m][k]=null;continue;}while(l+1<h){const b=(l+h)>>1;if(ok(b))h=b;else l=b;}out[m][k]=[h,get(h)[k].slice(0,m===0?3:17)];}
+return out;
+};
+const expectedSigned=[[[[2380,[null,null,8]],[2380,[null,null,2]],[2380,[null,null,2]]],[[701,[null,null,null,null,null,null,null,1]],[1093,[null,null,null,null,null,null,1]],[1405,[null,null,null,null,null,1]]]],[[[859,[null,null,1]],[1678,[null,null,1]],[1912,[null,null,1]]],[[506,[null,null,null,null,null,null,null,1]],[859,[null,null,null,1]],[1559,[null,null,null,null,null,null,null,null,null,1]]]],[[[2029,[null,null,2]],[2029,[null,null,1]],null],[[584,[null,null,null,null,null,null,null,1]],[976,[null,null,null,null,1]],[1522,[null,null,null,null,null,null,null,null,1]]]]];
+const gotSigned=T.map(({E},i)=>scanSigned(E,[],B[i]));
+if(JSON.stringify(gotSigned)!==JSON.stringify(expectedSigned))throw Error("signed height census");
+```
