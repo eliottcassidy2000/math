@@ -32,7 +32,7 @@ For the synthetic rooted half-gap word (1,1,1,1,1,1,2,7,6,8,11), the final edge 
 
     (11,3,1,0,3,0,0,1,0,1,1).
 
-The initial edge and all earlier prefix edges are hole-free. At its first gate the suffix beginning two positions later needs mass at least 10. The [best exact parity-aware segmentation into tiles of at most five positions](https://github.com/eliottcassidy2000/math/blob/183e70db9707bb24aa493b1424b398d62e4c7f9b/research/gilbreath-five-position-parity-tiles-two-append-veto.md) gives only 9. The exact orbit computation gives 11 in **both** parities and passes every gate. Thus every first append up to ceiling 21 leaves the new interval hole-free; literal enumeration confirms this too. These are half-gaps of a synthetic rooted tape, not consecutive-prime data.
+The initial edge and all earlier prefix edges are hole-free. At its first gate the suffix beginning two positions later needs mass at least 10. The [best exact parity-aware segmentation into tiles of at most five positions](https://github.com/eliottcassidy2000/math/blob/183e70db9707bb24aa493b1424b398d62e4c7f9b/research/gilbreath-five-position-parity-tiles-two-append-veto.md) gives only 9. The exact orbit computation gives 11 in **both** parities and passes every gate. Thus every first append up to ceiling 22 leaves the new interval hole-free; literal enumeration confirms this too. These are half-gaps of a synthetic rooted tape, not consecutive-prime data.
 
 ## Replay
 
@@ -85,5 +85,5 @@ let A=[];for(const x of [1,1,1,1,1,1,2,7,6,8,11]){A=upd(A,x);if(!ok(A))throw Err
 const U=sums(A);
 if(A.join()!=="11,3,1,0,3,0,0,1,0,1,1"||U[2].join()!=="11,11"||Math.min(pack(A,2,0),pack(A,2,1))!==9)throw Error("strict example");
 for(let i=0;i<A.length-1;i++)if(U[i+2].some(z=>z<BigInt(A[i]-1)))throw Error("gate");
-for(let x=0;x<=21;x++)if(!ok(upd(A,x)))throw Error("renewal");
+for(let x=0;x<=22;x++)if(!ok(upd(A,x)))throw Error("renewal");
 ```
