@@ -14,7 +14,7 @@ For all pairs of five-gap windows ending at or below 50,000,000, regardless of t
 |---:|---:|---|---:|
 | 1–3 | 2,808 | 19,320,493 and 19,323,223 | 106, 106, 116 |
 | 4 | 3,462 | 11,074,907 and 11,078,297 | 132 |
-| 5 | 311,004 | 29,660,339 and 29,971,241 | 188 |
+| 5 | 311,004 | 29,660,339 and 29,971,241 | 180 |
 | ≥6 | no pair in this census | — | — |
 
 The half-gap rows are respectively (5,10,20,3,1) vs (5,10,12,11,1); (3,7,18,3,5) vs (3,7,2,19,5); and (1,8,36,4,2) vs (1,8,4,36,2). All three witnesses have first-drop depths 3 and 2 in chronological order. Trial division independently checks the prime endpoints and every intervening integer within each five-gap window.
