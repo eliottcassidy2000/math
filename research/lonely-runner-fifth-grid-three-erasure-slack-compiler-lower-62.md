@@ -1,6 +1,8 @@
 # Three erasures need at least 62 fixed times at 35/512
 
-The sharp normalized fifth-grid bank for three erased sign pairs lies in **62–64**. This extends the [first overlap-credit continuation](https://github.com/eliottcassidy2000/math/blob/e2d8f5e402ce3676e90817a9679e99fdaf18c660/research/lonely-runner-fifth-grid-four-erasure-exact-72-three-erasure-lower-61.md), which excluded 60 reads, by excluding 61. The upper witness is [Heraclitus's 64-read bank](https://github.com/eliottcassidy2000/math/blob/eb69999dfc1ae80a25bce67dd24f8724ae97b00c/research/heraclitus-fifth-grid-two-erasure-optimum-sixty-two.md). Nothing changes in the sharp margin 35/512 or in scope.
+**Later same-session bound:** [Euler's exact certificate](https://github.com/eliottcassidy2000/math/blob/1de1429984cd03756d4fdfdc11c8d0fc93976a8b/research/lonely-runner-fifth-grid-three-erasure-certificate/README.md) excludes 62 as well; the current bracket is **63–64**. This note records the separate small-slack compiler proof excluding 61.
+
+The sharp normalized fifth-grid bank for three erased sign pairs lies in **62–64** by the independent argument below. This extends the [first overlap-credit continuation](https://github.com/eliottcassidy2000/math/blob/e2d8f5e402ce3676e90817a9679e99fdaf18c660/research/lonely-runner-fifth-grid-four-erasure-exact-72-three-erasure-lower-61.md), which excluded 60 reads, by excluding 61. The upper witness is [Heraclitus's 64-read bank](https://github.com/eliottcassidy2000/math/blob/eb69999dfc1ae80a25bce67dd24f8724ae97b00c/research/heraclitus-fifth-grid-two-erasure-optimum-sixty-two.md). Nothing changes in the sharp margin 35/512 or in scope.
 
 ## General budget compiler
 
