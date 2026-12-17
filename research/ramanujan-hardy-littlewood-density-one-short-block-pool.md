@@ -1,0 +1,33 @@
+# Density-one short-block four-prime tests suffice for the twin term
+
+**Conditional reduction for actual primes.** On each dyadic shell ([X,2X)), (X=2^k), form (N=floor(X/H)) full intervals of equal integer length (H=ceil(log² X · log log X)). Write (A_j) for the number of twin starts, (b_j=S₂ times the integral of 1/log²(t) over I_j), and (Q_j=A_j(A_{j+1}+A_{j+2})) where all three intervals are in the shell. Here (S₂) is the usual twin singular series. The one unproved hypothesis is that, for every fixed (ε>0),
+```
+ #{j ≤ N−2: |Q_j/[b_j(b_{j+1}+b_{j+2})]-1|>ε}=o(N).
+```
+Then the twin Hardy–Littlewood asymptotic, and hence the archive's (o(X/log^2 X))-scale triangle-deficit error, follow. The estimate need not hold on specified blocks and there is no bound on the magnitude of its error on the exceptional set. Separations are at most (3H+2). This relaxes the [pointwise polylogarithmic test](https://github.com/eliottcassidy2000/math/blob/10e0493228510af4852f2552e20665a35696b263/research/weil-hardy-littlewood-polylogarithmic-near-diagonal-blocks.md). The proof also applies to (H=ceil(log² X · L(X))) for (1 ≤ L(X) ≤ log log X); the hypothesis at bounded (L) is not asserted or implied by a model with persistent local fluctuations.
+
+## 1. An unconditional second-moment bound
+
+On a shell (b_j ≍ H/log^2 X) uniformly. The diagonal contribution to (Σ A_j²) is (O(X/log^2 X)) by the twin upper-bound sieve. For the off-diagonal contribution drop the condition that the two starts be in the same block but keep the bound (1 ≤ h < H) on their separation. Excluding the repeated-coordinate case (h=2), the count for any shift is O(S({0,2,h,h+2}) X/log⁴ X + 1), by [Lichtman–Teräväinen, Lemma 2.3](https://www.cambridge.org/core/journals/forum-of-mathematics-sigma/article/on-the-hardylittlewoodchowla-conjecture-on-average/C19085D31D180641DCE8C6208B5061DA), applied with the base variable translated by one if positive shifts are required. Use the von Mangoldt bound there and divide by ((log X)^4), since all counted primes are at least (X). The additive O(H) in the total is absorbed by XH/log⁴ X. The singular series summed over these shifts is O(H) by their Corollary 2.6 with one parameter and the four distinct affine forms. The collision (h=2) is just three consecutive odd numbers at spacing two, one of which must be 3, so does not occur on large shells. Consequently
+```
+ (1/N) Σ_j (A_j/b_j)² ≪ 1 + (log² X)/H.
+```
+In particular any set of (δN) blocks carries at most (O(√δ · X/log^2 X)) twin starts, regardless of the measured pool error. This is a bound on bad **positions** and is different from the [sieve mass of bad separations](https://github.com/eliottcassidy2000/abstract-structures/blob/02bc2e91719d200084990d25665486b4d15821f8/concepts/guarded-computation/parallel-twin-shift-sharp-exceptional-mass.md).
+
+## 2. Stationary two-lag rigidity
+
+Take the cyclic array of (x_j=A_j/b_j) in each shell, and sample a uniformly random index as origin. This gives a stationary process on the two-sided integer lattice. Every shell subsequence has a further subsequence on which the process converges in law: the coordinate second-moment bound gives tightness in countable product space by choosing a box with summable coordinate tail bounds. The two wraparound reports are negligible. By (b_{j+s}/b_j → 1) uniformly for (s=1,2) away from the wrap and by nonnegativity, the hypothesis implies that (x_j(x_{j+1}+x_{j+2}) → 2) in probability at a random index. The limiting stationary process (Z) therefore satisfies (Z_i(Z_{i+1}+Z_{i+2})=2) almost surely for every integer (i), by continuity and a countable intersection.
+
+Any such stationary process is identically 1, without a moment assumption on the process itself. Here are both steps. If (Z_i=M ≥ 4), each of the next two values is at most (2/M). The next equation forces (B=Z_{i+3} ≥ M−2/M), so (Z_{i+4} ≤ 2/B ≤ 3/M). Applying the two equations at (i+1,i+2) now gives each of (Z_{i+1},Z_{i+2}) at least (2/(B+3/M)). Substitution back in the equation at (i) yields (B ≥ 2M−3/M ≥ (3/2)M). Iterating and using stationarity,
+```
+ Pr(Z_0 ≥ 4) ≤ Pr(Z_{3r} ≥ 4(3/2)^r)=Pr(Z_0 ≥ 4(3/2)^r) → 0.
+```
+Let (m,M_*) be the essential infimum and supremum of (Z_0). Now (m>0), since the next two values are bounded. Taking (Z_0) near each endpoint gives (mM_*=1). On a sequence of sample paths with (Z_0 → M_*), the next two values must both tend to (m), since they are bounded below by (m) and have sum (2/Z_0). But the equation at the first successor then forces the second successor to tend to (M_*), as the sum of the second and third successors is tending to (2M_*). Hence (m=M_*=1). This is the same opposed-parity return as the far-edge delays, with stationarity rather than pointwise regularity supplying compactness.
+
+Every subsequential limit is thus the all-one process, so (x_j → 1) in probability at a random block. The unconditional second moment upgrades this to (N^{-1} Σ |x_j-1|=o(1)) by truncation or Cauchy–Schwarz. Since (b_j ≍ H/log^2 X), the sum of absolute errors in a shell is (o(X/log^2 X)). This controls every prefix of the shell, not just its endpoint; a partial block and discarded remainder each have error (O(H)=o(X/log^2 X)). Summation over the preceding dyadic shells gives the twin asymptotic at every cutoff. See the [triangle-deficit translation](https://github.com/eliottcassidy2000/math/blob/18b975f1572787ac7538ddfabfc41dc9b765d951/research/hardy-littlewood-triangle-deficit-from-almost-all-parallel-quadruples.md) for the final step.
+
+## 3. Transfer and limit
+
+The archival [Camion–Busch cycle conflict analysis](https://github.com/eliottcassidy2000/math/blob/af093952a4685dd06362b8536a220ceb92c7cc20/05-knowledge/results/camion_busch_gaps_polyhedra_collatz_20261002.md) is a useful structural comparison: count information without its actual incidence cannot see all the constraints. Here the marked incidence is that row (j+1) sees the second successor already seen by row (j), closing an odd triangle of comparisons. A single lag would allow a stationary process alternating between (a) and (1/a) with random phase. The parity of incidence and the sieve domination are separate, just as in the [complete delay classification](https://github.com/eliottcassidy2000/math/blob/c02edcd1f59b913d1ed16c06d11a25815079ed8f/research/hardy-littlewood-far-edge-complete-delay-dichotomy.md). The remaining arithmetic can be targeted by a dispersion bound for the normalized (Q_j) (which introduces up to eight distinct prime positions on squaring), or any other estimate giving convergence in measure. Neither estimate is supplied here. Fixed-order gap moments alone do not test these offset-two incidences.
+
+AI-assisted proof.
