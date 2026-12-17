@@ -10,7 +10,7 @@ For clock N=16h, set m=8h. A sign word is antiperiodic: f(t+m)=−f(t). A pair 0
 | 32 | 105 | 93 | 12 |
 | 64 | 465 | 213 | 252 |
 
-At 32 all 12 failures are exactly the reanchored arithmetic progressions with odd step in Z/16. The example (1,2) has two failing short lanes both encoded by 22 at the base root 3. At 64 that description stops working. The failures consist of 132 triples that can be moved into [0,4] by an invertible affine map of Z/32, plus three further affine orbits represented by (1,10), (1,14), (1,15), together accounting for another 120 pairs. At 64 the genuinely cross-lane pair (1,5) works but (1,14) fails. For the latter, the four lane masks (34,22,22,22) at root 3 produce cubic lane masks (22,34,210,22); all eight are among the 16 zero words for that marked base root.
+At 32 all 12 failures are exactly the reanchored arithmetic progressions with odd step in Z/16. The example (1,2) has two failing short lanes both encoded by 22 at the base root 3. At 64 that description stops working. The failures consist of 132 triples that can be moved into [0,4] by an invertible affine map of Z/32, plus three further affine orbits represented by (1,10), (1,14), (1,15), together accounting for another 120 pairs. At 64 the genuinely cross-lane pair (1,5) works but (1,14) fails. The working pair (1,5) touches two lanes, not three. All 192 pairs with three distinct residue lanes fail at 64. For the latter, the four lane masks (34,22,22,22) at root 3 produce cubic lane masks (22,34,210,22); all eight are among the 16 zero words for that marked base root.
 
 ## Why the finite test is exhaustive
 
@@ -62,6 +62,7 @@ for(const C of [c32,c64]){
  if(h===2?(inside!==12 || outside.length!==0):
     (inside!==132 || String(outside)!=="1,10,1,14,1,15"))throw Error("orbit");
 }
+if(c64.fail.filter(([a,b])=>new Set([0,a%4,b%4]).size===3).length!==192)throw Error("three-lane census");
 if(c64.fail.some(([a,b])=>a===1&&b===5))throw Error("mixed probe");
 ```
 
