@@ -1,0 +1,15 @@
+# A fixed-wheel Gilbreath failure can preserve prime density and logarithmic gaps
+
+Build on [Kaczynski’s exact-prefix late pulse](https://github.com/eliottcassidy2000/math/blob/5774075131495c2a25d0546d7f26347df865a1b6/research/gilbreath-prime2-arbitrarily-late-wheel-failure-after-primes-through-20-million.md), accepting its finite seam as input. For Q=105 or 1155, there are continuations of the actual primes through 19,999,999 which avoid every factor of 2Q, satisfy a_n=n log n+O_Q(n), and have gaps O_Q(log n), yet first fail Gilbreath arbitrarily late. These are synthetic composite-bearing sequences, not counterexamples on the primes. The logarithmic gap constant is fixed across all delays.
+
+## A wheel-safe staircase in place of the plateau
+
+In the cited seam, the bridge lands at 17 modulo 2Q and the half-gap is initially Q. At a site with residue 17 and current half-gap jQ, raise the half-gap by one for Q steps: the new half-gaps are jQ+1,...,(j+1)Q. The i-th new candidate in this ramp has residue 17+i(i+1) modulo Q. It cannot hit zero modulo a prime factor p of Q: the obstruction would be a square root of −67 from 4[17+i(i+1)]=(2i+1)^2+67. The residues of −67 at 3,5,7,11 are respectively 2,3,3,10, all nonsquares. At i=Q the candidate returns to 17 modulo 2Q, because both 2jQ² and Q(Q+1) vanish modulo 2Q. Thus plateaux and ramps compose forever without changing the seam. This uses an actual quadratic-character identity, not a coincidence of constants.
+
+Place ramp j at index max(K+2R+2, ceil(exp(2jQ))) plus a fixed starting delay if needed, so all ramps are well separated and after the checked seam. The half-gaps are then (log n)/2+O_Q(1), since each plateau lies between two consecutive exponential scales. Summing gives the claimed n log n+O_Q(n). Every neighboring pair of tail half-gaps differs by at most one, so the first folded row there is binary. The original seam still gives an entirely binary row at depth R, since no new ramp reaches the finitely many seam windows. The leading one therefore persists forever on this unperturbed staircase.
+
+## Price one pulse by the support, rather than the elapsed time
+
+Take an arbitrary late plateau index n far enough from its start to have R shallow controls all on the plateau. Let S be the sum of its old right-edge controls. The top control is O_Q(log n), and all other shallow controls vanish. At depths at least R, each possible nonzero control is binary. Its column in row R is obtained by starting farther left as the depth increases, and each column can occur only once. More explicitly, if b is row R and the old depth d entry begins at column i=n−d, any dependency lies in b_i,...,b_(n−R). Mere support size in b is not enough to bound those controls: a single support entry could influence many starting columns. Instead, for each ramp the row-1 block is a run of Q ones. The argument below tracks which such blocks have entered the depth cell, and uses the exact dyadic shift to put their contributions in a bounded period per ramp.
+
+[Proof continuation below.]
