@@ -36,6 +36,8 @@ All endpoints below are obtained from the actual prime prefix; the subsequent co
 
 Thus one of shells 20 and 21 is already forced at **664,086,523**, before shell 20 alone is guaranteed, and their joint guarantee survives any two raw edits from **872,743,493** onward. At one billion exactly one common phase still permits both to be silenced with three edits. For shell 20 alone, two phases have only one opposite pair at one billion. For shells 21 and 22 jointly, 56 phases still have zero distance at one billion. For comparison, the joint distance for all the lower shells 0 through 16 is already **74,359** in the prefix through 2,000,000 (148,932 observed odd primes). This last number protects against making *all* 17 shells silent, not against losing any specific shell.
 
+An independent direct scan of the four-site blocks gives exact distances **14, 3, and 0** at one billion for the consecutive pairs (19,20), (20,21), and (21,22), respectively. At the same cutoff the singleton distances for shells 19,20,21 are 8,1,0. These are minima over shared endpoint phases, not sums of two minima.
+
 The two-shell streaming update was separately checked against direct four-site minority sums for all 32,760 length/word/phase cases through decimated length 12.
 
 ## Replays (JavaScript)
@@ -107,5 +109,33 @@ if(single.n!==50847533||pairs.n!==single.n||
  c[2].slice(0,3).map(x=>x[0]).join()!=="664086523,731805797,872743493"||
  c[1].join()!=="0,0,0,1,10,107,644,3299"||d[1][0]!==56||
  base.ans.at(-1)[1]!==74359)throw Error("census mismatch");
-console.log(single,pairs,base);
+function joint(X,ks=[16,17,18,19,20,21]){
+ const z=new Uint8Array((X>>>4)+1),get=x=>z[x>>>4]>>(x>>>1&7)&1;
+ for(let p=3;p*p<=X;p+=2)if(!get(p))for(let j=p*p;j<=X;j+=2*p)z[j>>>4]|=1<<(j>>>1&7);
+ const b=new Uint8Array(Math.ceil(X/(Math.log(X)-2)));let n=0,last=0;
+ for(let p=3;p<=X;p+=2)if(!get(p)){b[n++]=(p>>>1)&1;last=p;}
+ const ans=[];
+ for(const k of ks){const P=1<<k,mi=[Infinity,Infinity,Infinity],where=[0,0,0];
+  const ps=new Uint32Array(Math.ceil(n/P)+1);
+  for(let u=0;u<P&&u<n;u++){
+    let L=0;for(let j=u;j<n;j+=P){L++;ps[L]=ps[L-1]+b[j];}
+    for(let h=0;h<4;h++){
+      let low=0,high=0,both=0;
+      for(let t=h-3;t<L;t+=4){
+        const l=Math.max(0,t),r=Math.min(L,t+4),c=ps[r]-ps[l];both+=Math.min(c,r-l-c);
+        for(let x=t;x<t+4;x+=2){
+          if(x>=0&&x+1<L){const c=ps[x+2]-ps[x];if(c===1)low++;}
+        }
+        if(t+1>=0&&t+3<L) high+=(ps[t+2]-ps[t+1])^(ps[t+4]-ps[t+3]);
+      }
+      for(const [i,v] of [[0,low],[1,high],[2,both]])if(v<mi[i]){mi[i]=v;where[i]=u+h*P;}
+    }
+  }
+  ans.push([k,mi,where]);
+ }
+ return {X,n,last,ans};
+}
+const direct=joint(1000000000,[19,20,21]);
+if(direct.ans.map(x=>x[1][2]).join()!=="14,3,0")throw Error("direct mismatch");
+console.log(single,pairs,base,direct);
 ```
