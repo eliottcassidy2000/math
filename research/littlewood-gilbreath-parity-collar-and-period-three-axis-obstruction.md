@@ -32,4 +32,20 @@ In an absolute-difference triangle, each cell parity is a Pascal linear form in 
 
 Therefore for an iid fair base, conditional on an odd terminal, any specified sequence of r backward moves has probability 2^(−r) of being its all-odd ancestry. Indeed the event is exactly that all r+1 forms on that path equal one, and such ancestry is unique. With vertical distance L and horizontal distance j to the two boundaries, the probability that this odd ancestor reaches the top before the left is exactly P(Bin(L+j−1,1/2)≥L). This is a precise synthetic benchmark, not an assumption about the prime bits. An arithmetic transfer needs control of the named Pascal path parities at varying depths, and bounding the all-odd paths does not alone bound paths with several allowed parity changes.
 
+## A sufficient arithmetic estimate: rare low-change named paths
+
+The same independence argument applies to a fixed backward path with r edges: its r parity changes are independent fair bits (the map from its r+1 parities to the first parity and r changes is invertible). For a uniform cap H≥2, a path that can leave a nonbinary endpoint must have at most H−2 changes.
+
+Suppose the left boundary is binary below row B, and both boundaries have cap H. From a terminal at (L,j), put A=L−B. Every candidate bad path must first reach row B before hitting the left boundary strictly below B; truncate the path at that first hit. It takes A vertical steps and k horizontal steps for some 0≤k<j. The sum of 2^(−(A+k)) over such move sequences is P(Bin(A+j−1,1/2)≥A), the ordinary fair first-hit probability. The number of allowed low-change words for each path is at most
+```
+Q_H(L+D) = Σ_(s=0)^(H−2) binom(L+D,s)
+```
+when all terminals have j≤D. Thus on the boundary-cap event, failure of *any* of the D terminals under the fair input is contained in an event of unconditional probability at most
+```
+D · Q_H(L+D) · exp(−(A−D+1)^2/[2(A+D−1)])     (A≥D).
+```
+Here the first-hit weight handles the exponential number of candidate paths, and Hoeffding bounds its binomial tail. No independence *between paths* is invoked; there are strong overlaps. In particular the bound is exponentially small when B=o(L), D≤(1−c)L for fixed c>0, and H=O(log² L). It is not a conditional probability statement after fixing or filtering the boundaries.
+
+For actual primes a sufficient replacement is an averaged or uniform upper bound for **low-change words on these named Pascal paths**. For example, if the proportion of anchors realizing each particular change word of a candidate r-step path is at most 2^(−r+ηL), uniformly in the path and word, then the same union bound on the proportion of failed wall blocks acquires a factor 2^(ηL). A fixed positive aspect-ratio slack absorbs sufficiently small η. The required observable is thus explicit and stronger than short consecutive mod-4 frequencies or separate run caps on rows and columns. No such average estimate on prime anchors is asserted; even an average would not by itself guarantee every anchor.
+
 The certificate is finite and does not force a binary entrance at arbitrarily large prime anchors.
