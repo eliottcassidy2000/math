@@ -30,7 +30,7 @@ The exact dual identity is
 
 Every entry in q and λ is positive. The common nullspace of F and the three minor-gradient differences has dimension two. Its vectors, as row-major perturbations, are
 
-    J(a,b)=(a−b,0,0,  0,−a,b,  −a,a−b,0,  0,0,b).
+    J(a,b)=(a−b,0,0,  0,−a,0,  −a+b,a,−b,  0,0,b).
 
 On this plane all four signed minors are the same exact polynomial,
 
@@ -82,8 +82,8 @@ assert q*G==Matrix([[12,12,8,12,8,8,16]])*F
 N=F.col_join(G[1:,:]-ones(3,1)*G[0,:])
 assert F.rank()==7 and N.rank()==10
 a,b=symbols('a b')
-J=Matrix([a-b,0,0,0,-a,b,-a,a-b,0,0,0,b])
-assert N*J==Matrix.zeros(10,1)
+J=Matrix([a-b,0,0,0,-a,0,-a+b,a,-b,0,0,b])
+assert all(factor(v)==0 for v in N*J)
 want=152+4*(a*a-a*b+b*b)+a*a*b-a*b*b
 assert all(factor(x-want)==0 for x in m.subs(dict(zip(h,J))))
 ```
