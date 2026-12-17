@@ -2,7 +2,7 @@
 
 Fix a depth T. On the actual Gilbreath half-gap right edge ending at odd prime q, the number of odd drivers at depths at least T is
 
-    ≥ (log₂* q)/3 − O_T(1).
+    ≥ (log₂* q)/2 − O_T(1).
 
 Here log₂* q counts iterations of the base-two logarithm until the result is at most one. The same bound, in terms of the largest **true prefix prime already supplied**, holds on every longer positive-integer completion of that prefix. This is a very slow bound, not one that beats actual next gaps or late hot drivers. It quantifies the qualitative [divergence theorem](https://github.com/eliottcassidy2000/math/blob/7860fadcb3221dc18d14f52fc2439b936651ba24/research/gilbreath-prime2-right-edge-odd-budget-diverges-unconditionally.md).
 
@@ -18,12 +18,8 @@ This bound matters: using Shiu alone gives no such uniform relationship between 
 
 ## Stack disjoint dyadic shells
 
-Apply the [opposite-run shell lemma](https://github.com/eliottcassidy2000/math/blob/d0dcee201eea24e42e2f4b9e37a5247174c9e865/research/gilbreath-prime2-shiu-forces-named-dyadic-shells.md) to the two ordered pairs from these four runs. On every completion past the last run it forces one odd driver at depth j with k≤v₂(j+1)<ell. For sufficiently large k the number ell is less than
+Apply the [opposite-run shell lemma](https://github.com/eliottcassidy2000/math/blob/d0dcee201eea24e42e2f4b9e37a5247174c9e865/research/gilbreath-prime2-shiu-forces-named-dyadic-shells.md) to the two ordered pairs from these four runs. On every completion past the last run it forces one odd driver at depth j with k≤v₂(j+1)<ell. For some fixed integer c≥0, the bound on ell is strictly below E²(k+c), where E(u)=2^u. Set k₀ large enough for these estimates and 2^k₀−1≥T, and take k_(r+1)=E²(k_r+c). The r-th shell [k_r,ell_r) is disjoint from every other shell. It is certified by a true prime prefix ending below 2^(k_(r+1)), since the four runs end below 2X¹⁶. The forced driver lies at depth at least 2^k_r−1≥T.
 
-    E³(k) = 2^(2^(2^k)),     E(u)=2^u.
-
-Set k₀ large enough for these estimates and 2^k₀−1≥T, and take k_(r+1)=E³(k_r). The r-th shell [k_r,ell_r) is disjoint from every other shell. It is certified by a true prime prefix ending below 2^(k_(r+1)), since the four runs end below 2X¹⁶. The forced driver lies at depth at least 2^k_r−1≥T.
-
-If q≥2^(k_R), all shells numbered 0 through R−1 have been forced. For a q between 2^(k_R) and 2^(k_(R+1)), monotonicity of log₂* gives log₂* q≤1+3(R+1)+log₂* k₀. Hence the number of forced drivers is at least (log₂* q)/3−O_T(1), as stated. The same proof applies if later appends are synthetic, since the shell lemma only tests the literal initial prime runs.
+For the log-star comparison set u_(r+1)=E²(u_r), with u₀ sufficiently large that k₀+c+1≤u₀. Inductively k_r+c+1≤u_r: E²(u_r−1)+c+1≤E²(u_r) once u₀ is large. If 2^(k_R)≤q<2^(k_(R+1)), shells 0 through R−1 are certified and log₂* q≤1+2(R+1)+log₂* u₀. Hence the number of forced drivers is at least (log₂* q)/2−O_T(1), as stated.
 
 The result turns the unbounded anchored budget into a uniform quantitative statement, but log-star growth is far below the scale needed to control the actual next gap. It also gives no bound on the height of the drivers in the unsettled shells.
