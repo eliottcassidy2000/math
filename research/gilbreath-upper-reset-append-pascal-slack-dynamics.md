@@ -50,3 +50,31 @@ for(let k=1;k<=12;k++){
 }
 
 ~~~
+
+## An exact uncertainty band for arbitrary choices between the top two endpoints
+
+Allow each step to choose independently between its current q=S+1 and q=S−1 (whichever is chosen, the wall height is one). Write T for strict prefix summation and v_i=1−i. In a word of t choices, a lower endpoint selected k steps before the end adds Tᵏv at the final state. On coordinate i this equals binom(i,k)−binom(i,k+1), since strict summation takes binom(i,j) to binom(i,j+1). A near-term lower choice lowers the slack only if i>2k+1; sufficiently old choices instead improve it. With
+
+    h = min(t−1, floor((i−2)/2)),  binom(i,j)=0 for j>i,
+
+the sharp smallest and largest possible slacks at each **individual** final address i are
+
+    min  (Tᵗd)_i + 1 − binom(i,h+1),
+    max  (Tᵗd)_i + binom(i,h+1) − binom(i,t).
+
+The convention h=−1 gives no adverse choice. The two estimates are attained by choosing the lower endpoint at exactly those available times where its coefficient has the desired sign. This is an addresswise envelope, not a claim that one word attains every address’s minimum simultaneously. In particular, after at least three appends, using only upper choices before one final lower choice always gives a deficiency at address i=2, regardless of the starting edge. The height nevertheless remains one at every step. These words are integer-append models, not an arithmetic assumption on actual primes.
+
+~~~js
+function choose(n,k){if(k<0||k>n)return 0;let a=1;for(let i=1;i<=k;i++)a=a*(n-i+1)/i;return a;}
+function T(a){let s=0;return [0,...a.map(x=>s+=x)];}
+for(const init of [[0,0], [1,-4,1,2], [-1,0,2], [1,1,5]])for(let t=1;t<=8;t++){
+ let z=init;for(let j=0;j<t;j++)z=T(z);
+ let A=z.map(()=>Infinity),B=z.map(()=>-Infinity);
+ for(let word=0;word<1<<t;word++){
+  let d=init;
+  for(let j=0;j<t;j++)d=T(d).map((x,i)=>x+(word>>j&1)*(1-i));
+  d.forEach((x,i)=>{A[i]=Math.min(A[i],x);B[i]=Math.max(B[i],x);});
+ }
+ z.forEach((x,i)=>{const h=Math.min(t-1,Math.floor((i-2)/2)),c=choose(i,h+1);if(A[i]!==x+1-c||B[i]!==x+c-choose(i,t))throw Error("envelope");});
+}
+~~~
