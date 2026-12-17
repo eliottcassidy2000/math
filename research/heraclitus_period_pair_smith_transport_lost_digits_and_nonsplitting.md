@@ -21,7 +21,7 @@ Restrict to invertible X,Y. Put r=min(s,k). A source X is admissible exactly if 
 ```
 beta=p^s b,  delta=d,  p^s gamma=c,  alpha=a.
 ```
-The last equality is not an independent mark: equality of determinants gives d(alpha−a)=b(p^s gamma−c)=0. The unit d then cancels. All p^r possible gamma values are permitted; they agree modulo p^(k−r). Hence equal cyclotomic determinant removes the upper-left ambiguity but leaves exactly r undetermined digits in the lower-left coefficient. All the lifts preserve the line of E21 with the same normalizing character d/a. Reading that character cannot retrieve those digits.
+The last equality is not an independent mark: equality of determinants gives d(alpha−a)=b(p^s gamma−c)=0. The unit d then cancels. All p^r possible gamma values are permitted; they agree modulo p^(k−r). Hence equal cyclotomic determinant removes the upper-left ambiguity but leaves exactly r undetermined digits in the lower-left coefficient. Modulo p^r, all the lifts preserve the line of E21 with the same normalizing character d/a. Reading that character cannot retrieve those digits. At full precision the upper-right term p^s b need not vanish.
 
 ## The lifts cannot generally be selected multiplicatively
 
