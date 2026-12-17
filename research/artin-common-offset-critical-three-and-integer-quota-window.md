@@ -42,3 +42,21 @@ This is an integer quota effect, not another noisy read. To derive it, use x=1/2
 Minimizing over h subtracts the displayed 54/5 term. The quadratic is positive definite; the actual τ differs by O(B^-1), affecting only the next order. For localization, a feasible rounded candidate (clamp z at zero if needed) has a bounded δ and variance within O(B^-3) of the continuous unrestricted minimum. Equality in the Cauchy bound singles out that continuous solution. Compactness away from x=0,1 and quota collapse first forces all minimizers to approach it; the positive definite Hessian then bounds h and δ uniformly. Thus the Taylor remainder is uniform on all candidates that can win, including when z_*=O(1) lies slightly outside the physical constraint.
 
 At exactly τ=3, every z≥1 has Q≥(432/5)z², using (δ2−δ0)²≤2(δ2²+δ0²). Taking z=0 and rounding k2 to the nearest integer to B/3 gives Q≤84/5. It follows that **even at the critical value every sufficiently large optimum takes zero blanks**, with rounding tax 0 when 3 divides B and (84/5)B^-3 otherwise, up to O(B^-4). When 3 divides B the continuous lower bound 48/B is attained exactly. The physical threshold and its quota window are properties of this specified shared-offset observation model; no such covariance is assumed for the Artin source.
+
+## The entire nonnegative critical staircase
+
+The concurrent [first-switch calculation](https://github.com/eliottcassidy2000/absolute-shtuka/blob/b8946a7400f6414504e0c3f20f7cf857da3b8e42/research/artin-common-mode-first-blank-critical-quota.md) gives the first switch in each residue of B. The exact quadratic above gives *every* switch at fixed nonnegative κ. For B=3m+r, 0≤r<3, put k2=m+j. In the range 0≤κ<36 the winning number z visits 0,1,2,3 in that order with the listed switches:
+
+| r | κ values at successive switches | j at z=0,1,2,3 |
+|--:|--|--|
+| 0 | 7,18,29 | 0,0,−1,−1 |
+| 1 | 5,19,30 | 0,0,0,−1 |
+| 2 | 6,17,31 | 1,0,0,0 |
+
+Adding 36 to κ adds three blanks and decreases j by one. Thus the spans between successive blank purchases are periodic rather than identical. Away from a listed switch, these quotas are eventually the unique optimum over integers (the positive sites are optimized too). At the turning κ itself this leading order allows either adjacent choice and does not determine the next term.
+
+For a short exact check, the limiting differences from the real centers are δ0=z−κ/12 and δ2=j−r/3+κ/36; δ1=−δ0−δ2. Up to the factor 108/5 the quadratic equals (40/7)δ0²+7(δ2+3δ0/7)². On [0,36], z outside [0,3] costs at least 40/7, while rounding z to the closest integer to κ/12 and j to its nearest target costs at most 40/28+7/4. For 0≤z≤3 the nearest j is among −1,0,1. For those twelve candidates set X0=36z and Y0=36j−12r; after dropping the common κ² term their costs have the order of the affine lines
+
+    7X0²+6X0Y0+7Y0² − κ(36X0+4Y0).
+
+Direct line intersection gives the table; comparison at interval endpoints suffices since all differences are affine. Increasing κ by 36 and replacing (z,j) with (z+3,j−1) leaves both δ coordinates invariant, proving the periodic law. This is the fixed-κ layer as B→∞, not an assertion for κ growing with B.
