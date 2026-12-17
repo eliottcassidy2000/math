@@ -1,6 +1,6 @@
-# Four distinct last-address reads reach 38 mask bits with three guard exclusions
+# Four distinct last-address reads reach 41 mask bits with three guard exclusions
 
-The [four-address bank through width 24](https://github.com/eliottcassidy2000/math/blob/fa11824987ff1c8d733c4b0e77c3173deefc1330/research/heraclitus-gilbreath-distinct-four-addresses-through-24-and-fault-ceiling.md) first breaks at width **26** when no factors are excluded. Changing a few guards repairs it through width **38**, still with four fixed distinct addresses. These are exact integer reports, or residues modulo one common sufficiently large integer. The [three-read obstruction](https://github.com/eliottcassidy2000/math/blob/eaa9bc94042869e818ac8ec9045962560252e016/research/gilbreath-mask-adaptive-three-reads-with-distinct-addresses.md) then makes four reads optimal from widths 8 to 38, even if three reads could use feedback. The exclusions below are minimal for the **specific last four addresses**, not for other address sets or feedback.
+The [four-address bank through width 24](https://github.com/eliottcassidy2000/math/blob/fa11824987ff1c8d733c4b0e77c3173deefc1330/research/heraclitus-gilbreath-distinct-four-addresses-through-24-and-fault-ceiling.md) first breaks at width **26** when no factors are excluded. Changing a few guards repairs it through width **41**, still with four fixed distinct addresses. These are exact integer reports, or residues modulo one common sufficiently large integer. The [three-read obstruction](https://github.com/eliottcassidy2000/math/blob/eaa9bc94042869e818ac8ec9045962560252e016/research/gilbreath-mask-adaptive-three-reads-with-distinct-addresses.md) then makes four reads optimal from widths 8 to 41, even if three reads could use feedback. The exclusions below are minimal for the **specific last four addresses**, not for other address sets or feedback.
 
 Index sites from the small-factor end, i=0,…,M−1. Name the rows a=1,2,3,4; an included factor is 4i+a, an excluded factor is 1. A fixed bank corrects one arbitrary bad report iff each of its six row pairs distinguishes every mask.
 
@@ -9,13 +9,13 @@ Index sites from the small-factor end, i=0,…,M−1. Name the rows a=1,2,3,4; a
 | Up to 25 | 0 | all factors retained |
 | 26–31 | 1 | row 2 excludes site 3 |
 | 32–34 | 2 | row 2 excludes sites 8 and 19 |
-| 35–38 | 3 | row 2 excludes 7 and 34; row 4 excludes 3 |
+| 35–41 | 3 | row 2 excludes 7; row 4 excludes 3 and 11 |
 
 At width 26, rows 2 and 4 collide on the five-site masks `{3,8,12,13,19}` and `{4,6,7,17,25}` already as integers. No reporting modulus repairs those two untouched rows. At width M a common modulus (1+(4M)^M) preserves every report exactly; its optimal size is not asserted.
 
 ## Exact replay without enumerating all masks
 
-Two masks collide on a pair iff their difference is a nonzero ternary vector in the kernel of the prime-valuation matrix of its two factor lists. A valuation with more weight in one column than in all other remaining columns combined forces that coordinate to vanish. Strip these columns repeatedly. For widths at most 38 the total weight of each row is below 1009 (it is at most (M\log_2(4M))); solving the ternary kernel over the prime field of order 1009 is therefore equivalent to the integer equations. Enumerate only ternary values of free coordinates in row-reduced form and require the pivots to be ternary too.
+Two masks collide on a pair iff their difference is a nonzero ternary vector in the kernel of the prime-valuation matrix of its two factor lists. A valuation with more weight in one column than in all other remaining columns combined forces that coordinate to vanish. Strip these columns repeatedly. For widths at most 41 the total weight of each row is below 1009 (it is at most (M\log_2(4M))); solving the ternary kernel over the prime field of order 1009 is therefore equivalent to the integer equations. Enumerate only ternary values of free coordinates in row-reduced form and require the pivots to be ternary too.
 
 To prove the lower exclusion budgets, take a current collision. Any successful extension newly excludes a factor in one of its two rows and in the symmetric difference of the masks. Branch only on those choices. One site cannot be excluded in two rows, since flipping just that bit would be invisible there. Site 0 is already invisible in row 1, so no other row may exclude it. The boundary checks suffice because restricting to the first m small-factor sites preserves the four row formulas.
 
@@ -78,7 +78,7 @@ function repair(M,E,k) {
  }
  return null;
 }
-for(const [M,E] of [[25,{}],[31,{2:[3]}],[34,{2:[8,19]}],[38,{2:[7,34],4:[3]}]])
+for(const [M,E] of [[25,{}],[31,{2:[3]}],[34,{2:[8,19]}],[41,{2:[7],4:[3,11]}]])
  if(bad(M,E))throw Error('bank '+M);
 for(const [M,k] of [[26,0],[32,1],[35,2]])
  if(repair(M,{},k))throw Error('smaller guard budget '+M);
