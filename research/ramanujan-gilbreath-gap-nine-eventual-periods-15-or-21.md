@@ -158,3 +158,23 @@ for(const [a,b,V] of keep.values()){
 }
 
 ```
+
+### Every one-patch period, including periods with new wheel primes
+
+For shared starts, **a one-patch background of period m works if and only if 105 divides m**. Extra wheel primes beyond 7 cannot substitute for 5 or 7. Proof: the literal path 12↔6↔8 fixes the actual colors at 12 and 8 equal, and the all-moduli 16-family already forces the sole patch to occur at 16. Two common-wheel swap templates anchored at 8 force the opposite color arbitrarily far out in residue class 12 mod m whenever one of 5 or 7 is absent from m:
+
+- one template allows x≡12 at every odd wheel prime except 7, where it allows x≡3;
+- the other allows x≡12 at every odd wheel prime except 5, where it allows x≡0.
+
+For the missing prime there is no CRT conflict with x≡12 mod m. Both templates have opposite depths throughout the ray x≥L. Therefore if 5 or 7 is missing, 12 must also be patched. The all-period classification already forces 3, and any multiple of 105 inherits the exhibited one-patch clock.
+
+```js
+
+const extra21=[[[1,2,4,8,10,8,10,8,0,10,8,10,2],[1,2,4,8,10,8,0,10,8,10,8,10,2]],[[1,2,4,8,16,2,4,8,0,16,2,4,8],[1,2,4,8,0,16,2,4,8,16,2,4,8]]];
+for(const [i,[a,b]] of extra21.entries()){
+ const omit=[7,5][i],q=[3,0][i];
+ if(a[8]!==0||b[8]!==8||deck21(a)!==deck21(b)||af21(a,0)===af21(b,0)||
+  P.some(p=>!ad21(a,b,p,0,p===omit?q:12%p)))throw Error("one-patch necessity");
+}
+
+```
