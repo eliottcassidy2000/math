@@ -31,6 +31,14 @@ For starts p_a,…,p_b in [X,2X], the prime number theorem gives N≫X/log X sta
 
 Markov bounds the exceptional proportion by O(1/B) for H_-+H_+ > B√t log X. On all retained cones the uniform error bound is O(2^t √t B² log² X), which is below S≥2X at the stated depth for large enough C. The average is only over one nonnegative linear quantity; no modeled independence of prime gaps and no second-moment estimate is used.
 
+## A shared strip of marks at the same unconditional depth
+
+The mark need not be supplied separately for every start. Put h=max(1,floor(√t)) and mark every h-th prime by index along the whole input strip. For t≥4 the mark nearest the index midpoint of each cone is inside that cone and at distance at most h from its midpoint. Include strip endpoints if needed. Across N starts this uses O(N/√t+√t) named values, allowing for the extra t input positions at the ends.
+
+Use the same enlarged kernel for every window, independently of the mark it picks: replace b_i by K on the central plateau |i−(t−1)/2|≤h+1, and leave it unchanged outside. This upper-bounds every propagated coefficient. Every selected mark lies inside the plateau (both adjacent gap indices are in it), so the enlarged weights still decrease outwards on either side of that mark. The two-sided square argument goes through verbatim. The sum of the square-root weights is still O(√t), since the plateau replaces only O(√t) terms by 1. It is now the first moment of this *common enlarged kernel* that bounds the exceptional starts, so choosing or sharing marks introduces neither a union-bound penalty nor any additional logarithm. The same depth and O(1/B) exception bound therefore hold for the shared bank.
+
+The [independent multiscale proof](https://github.com/eliottcassidy2000/math/blob/106feb6d79685db878bb1b62d7859b610aa24a36/research/littlewood-gilbreath-central-eta-density-one-multiscale-depth.md) and [independent square-root-Pascal proof](https://github.com/eliottcassidy2000/math/blob/0f93562ccfdaad66c016e1e3a777ccb2ed74b739/research/gilbreath-eta-central-density-one-square-root-pascal.md) also obtain the depth with one centered mark per cone. The common plateau above gives a single sparse bank over all sliding starts.
+
 ## Exact finite replay
 
 For the [actual twelve-prime block](https://github.com/eliottcassidy2000/math/blob/2f00e0ebf9e96bdf427e16cc7711d2f34a981e7e/research/fermat-gilbreath-actual-twelve-four-exception-five-trillion.md) the unrounded apex discrepancy in the scaled eta row is 288, although the original apex is zero. The code verifies one certificate for all rows, rounding each square-root weight upward using integer arithmetic.
