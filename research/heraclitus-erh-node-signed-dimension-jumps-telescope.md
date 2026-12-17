@@ -1,0 +1,5 @@
+# Signed section increments improve the ERH node-error ledger
+
+A node comparison on a degree-D filtration uses 2D row-image distances. The original Lean argument bounds a signed dimension difference by a total section-defect ledger before summing over steps. Retain the exact difference J_e−J_{e−1} instead, using the same chosen reduction and the same readable-place mask at every grade. The complete sum becomes J_{2D}−J_0. As a result, if A,B are the two independent per-step weighted loss bounds, and C is the existing aggregate section-defect bound, the node charge improves from (2D)(2(A+B)+C) to (2D)·2(A+B)+C. The separate score budget and the original comparison factor remain. The arithmetic observation is also valid for any interval of grades, with one boundary term per interval component.
+
+[Full proof with original and reading-edition declaration crosswalk](https://github.com/eliottcassidy2000/absolute-shtuka/blob/f6e5f57d8871d79e80bd30323968473dc770c7c4/research/heraclitus-erh-node-signed-dimension-jumps-telescope.md). This refinement has not been replayed as a modified Lean project and does not reconstruct an absolute shtuka.
