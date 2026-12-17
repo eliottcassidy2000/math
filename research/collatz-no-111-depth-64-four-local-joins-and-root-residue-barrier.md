@@ -84,7 +84,9 @@ function patterns(H){
  return out;
 }
 function rootMask(){
- const keep=Array(3**8).fill(true),words=rev(8).filter(([k,c,s])=>P3[s]>P2[k]).map(([k,c,s])=>[Number(P2[k]),Number(c),Number(P3[s])]);
+ const keep=Array(3**8).fill(true),words=[];
+ function go(k,c,s){if(k===8)return;for(let e=0;e<2;e++){const t=s+e,z=e?3*c+2**k:c;if(3**t>2**(k+1))words.push([2**(k+1),z,3**t]);go(k+1,z,t);}}
+ go(0,0,0);
  for(let n=0;n<keep.length;n++)if(words.some(([a,b,m])=>(a*n-b)%m===0))keep[n]=false;
  const period=[1,3,9,27,81,243,729,2187,6561].find(m=>keep.every((v,i)=>v===keep[i%m]));
  return [period,keep.slice(0,period).filter(Boolean).length];
