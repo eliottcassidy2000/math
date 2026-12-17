@@ -18,9 +18,9 @@ For a proposed budget q, maintain the answer classes under the already chosen qu
 Append this to the [frozen-board replay](https://github.com/eliottcassidy2000/math/blob/5546c51f7727fd78ba6b57a88f88cf0b1a48a31b/research/gilbreath-frozen-guard-full-fibers-and-30-edge-mark-budget.md), where a contains the 30-board and marks lists the differences from its original cycle. Checking a difference from the original membership bit is a fixed relabeling of the truthful answer, so the same bank works with raw membership.
 
 ```js
-const words=[[],...a.marks],F=(1n<<62n)-1n,M=new Map();
+const words=[[],...a.marks],Full=(1n<<62n)-1n,M=new Map();
 for(let e=0;e<a.E.length;e++){
- let x=words.reduce((s,w,i)=>w.includes(e)?s|1n<<BigInt(i):s,0n), y=F^x;
+ let x=words.reduce((s,w,i)=>w.includes(e)?s|1n<<BigInt(i):s,0n), y=Full^x;
  x=x<y?x:y;if(!x)continue;let k=x.toString();
  if(!M.has(k))M.set(k,[]);M.get(k).push(e);
 }
