@@ -90,3 +90,82 @@ for(const [r,Eleft] of bank){
 if(best!==12||bank.length!==32||winners.length!==9||!winners.includes(549947))throw Error("fixed separation");
 
 ```
+
+## With seven guards, smallest possible cap and separation
+
+The smallest possible largest new prime is **47**: seven distinct primes above 19 need at least 47, and the full optimum is attained with exactly 23,29,31,37,41,43,47. The guard catalogue at that cap has 58 complete start residues for A and 200 for B modulo **614889782588491410**, including 13 A phases that kill its three known extra offsets already through 19. Compare these exact residues on the same CRT modulus, not just their scores:
+
+| Condition at cap 47 using seven new primes | A first | B first |
+|---|---:|---:|
+| No targeting constraint | **15,084,175,781,610** | 71,039,696,579,280 |
+| A must already forbid offsets 20,56,72 in the old wheel | 787,945,423,864,380 | **235,141,302,597,420** |
+
+These are smallest positive disjoint separations in the indicated models, and improve the earlier large-cap witness. In the first row the optimal representatives are 56,668,164,551,561,597 (A) and 56,683,248,727,343,207 (B). Unlike optimizing only the four shared-wheel holes, **every unwanted offset in both windows** is guarded here. This remains a residue certificate, not a realization.
+
+For the exhaustive step use only the single-window phases already proved capable of reaching the seven-guard minimum. At each leaf choose one uncovered offset and branch over its possible primes not yet used; at each prime the residue is then forced. This enumerates all complete certificates, since any such certificate includes at least one of these guards. In contrast to the minimal-count pass, keep even guards that newly cover only one site, and do not memoize merely by the covered offsets: two histories can give different start residues. Deduplicate only at the completed CRT modulus. The relative separation is the positive residue of the second start minus the first, increased by the modulus if necessary for disjointness.
+
+```js
+const P=[2,3,5,7,11,13,17,19],D=a=>{let t=0;return [0,...a.map(x=>t+=2*x)]};
+const A=b=>D([1,2,4,6,b,2,4,b,2,1]), B=b=>D([1,2,4,b,2,4,6,b,2,1]);
+function profile(sets,required=sets.flat()){
+ const E=sets.map(a=>Array.from({length:a.at(-1)/2-1},(_,i)=>2+2*i).filter(i=>!a.includes(i)));
+ let M=1,R=[0];
+ for(const p of P){let b=new Set(required.map(t=>(p-t%p)%p)),S=[];for(const x of R)for(let j=0;j<p;j++){let v=x+j*M;if(!b.has(v%p))S.push(v);}M*=p;R=S;}
+ const stats=[],hist={},pareto={},miss=[],best=[];
+ for(const r of R){
+  const left=E.map(a=>a.filter(t=>P.every(p=>(r+t)%p!==0)));let c=left.map(a=>a.length),s=c.reduce((x,y)=>x+y);
+  hist[s]=(hist[s]??0)+1;const k=c.join();pareto[k]=(pareto[k]??0)+1;
+  stats.push({r,c,s,left});
+ }
+ stats.sort((a,b)=>a.s-b.s||a.r-b.r);
+ const nd=Object.keys(pareto).map(k=>k.split(",").map(Number)).filter(c=>!stats.some(a=>a.c.every((x,i)=>x<=c[i])&&a.c.some((x,i)=>x<c[i])));
+ return {M,N:R.length,E,stats,hist,nd};
+}function guards(E,O){
+ let F=[...new Set(E.flat())],locked=F.filter(x=>O.includes(x)),V=F.filter(x=>!O.includes(x)),p=x=>{for(let j=2;j*j<=x;j++)if(x%j===0)return false;return true;},opt=[];
+ for(let q=23;q<=Math.max(...O);q+=2)if(p(q)){let bans=new Set(O.map(x=>x%q)),rows=new Map;for(let i=0;i<V.length;i++)if(!bans.has(V[i]%q)){let a=V[i]%q;rows.set(a,(rows.get(a)??0n)|(1n<<BigInt(i)));}let R=[...rows].filter(x=>pop(x[1])>1);if(R.length)opt.push([q,R]);}
+ let best=0,plan=[];
+ function pop(x){let n=0;while(x){x&=x-1n;n++;}return n;}
+ function go(i,m,ch){
+  let gain=pop(m)-ch.length;
+  if(gain>best){best=gain;plan=ch.slice();}
+  if(i===opt.length)return;
+  go(i+1,m,ch);
+  for(const [r,q] of opt[i][1])if(pop(q&~m)>1){ch.push([opt[i][0],r]);go(i+1,m|q,ch);ch.pop();}
+ }
+ go(0,0n,[]);return [V.length-best,plan,locked];
+}const pp=[];for(let p=23;p<=137;p+=2){let prime=true;for(let d=3;d*d<=p;d+=2)if(p%d===0){prime=false;break;}if(prime)pp.push(p);}
+function supports(V,O,phase,cap){
+ const U=pp.filter(p=>p<=cap),opts=V.map(()=>[]),ans=[],mem=new Set;
+ for(let i=0;i<U.length;i++){
+  const p=U[i],id=1n<<BigInt(i),ban=new Set(O.map(x=>x%p)),G=new Map;
+  for(let j=0;j<V.length;j++)if(!ban.has(V[j]%p)){const r=V[j]%p;G.set(r,(G.get(r)??0n)|(1n<<BigInt(j)));}
+  for(let j=0;j<V.length;j++)if(G.has(V[j]%p))opts[j].push([p,V[j]%p,G.get(V[j]%p),id]);
+ }
+ const pop=x=>{let n=0;while(x){x&=x-1n;n++;}return n;};
+ function visit(left,used,plan){
+  if(!left){if(plan.length!==7)throw Error("local lower bound");ans.push([phase,plan]);return;}
+  if(plan.length===7)return;
+  
+  let O;
+  for(let i=0;i<V.length;i++)if((left>>BigInt(i))&1n){const q=opts[i].filter(p=>!(p[3]&used));if(!q.length)return;if(!O||q.length<O.length)O=q;}
+  for(const [p,r,m,d] of O)visit(left&~m,used|d,[...plan,[p,r]]);
+ }
+ visit((1n<<BigInt(V.length))-1n,0n,[]);return ans;
+}
+const AA=A(18),BB=B(18),a=profile([AA]).stats.filter(x=>guards(x.left,AA)[0]===7),b=profile([BB]).stats.filter(x=>guards(x.left,BB)[0]===7);
+function crt(r,plan){let x=BigInt(r),M=9699690n;for(const [p0,u0] of plan){const p=BigInt(p0),u=BigInt(u0);let j=0n;while((x+M*j+u)%p)j++;x+=M*j;M*=p;}return[x,M];}
+function catalogue(states,O){
+ const raw=states.flatMap(x=>supports(x.left[0],O,x.r,47));
+ return [...new Map(raw.map(([r,p])=>{const [x,M]=crt(r,p);return[String(x),[x,M,r,p]];})).values()];
+}
+const Ac=catalogue(a,AA),Bc=catalogue(b,BB),Af=Ac.filter(t=>t[2]===5414597);
+function nearest(A,B){
+ let best=null;
+ for(const a of A)for(const b of B){let z=(b[0]-a[0]+a[1])%a[1];if(z<=116n)z+=a[1];if(best===null||z<best)best=z;}
+ return best;
+}
+if(String([Ac.length,Bc.length,Af.length])!=="58,200,13")throw Error("phase counts");
+if(String([nearest(Ac,Bc),nearest(Bc,Ac),nearest(Af,Bc),nearest(Bc,Af)])!==
+ "15084175781610,71039696579280,787945423864380,235141302597420")throw Error("separation");
+
+```
