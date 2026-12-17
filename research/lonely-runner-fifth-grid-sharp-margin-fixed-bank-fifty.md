@@ -1,10 +1,10 @@
 # Keeping the sharp 41/512 margin costs exactly fifty normalized time probes
 
-The [sharp margin](https://github.com/eliottcassidy2000/abstract-structures/blob/83ed4d05cc41df744736be3ed40f0631e4dde880/research/lonely-runner-nine-mover-five-grid-sharp-margin-41-over-512.md) for the nine-mover family surviving the first four dyadic grids is 41/512 on the fifth. The [five-probe normalized bank](https://github.com/eliottcassidy2000/math/blob/ec84e82d7d1259bf6e69d25d0e522a63802211f3/research/lonely-runner-fifth-grid-normalized-probe-banks-five-and-seven.md) only promises the original 32/512. Keeping the full sharp margin instead needs **50 fixed normalized time probes**, with exactly **36 optimal banks**. Lowering the requested score by one to 40/512 needs **eight**, with a unique optimal bank. The 39/512 optimum is the same eight.
+The [sharp margin](https://github.com/eliottcassidy2000/abstract-structures/blob/83ed4d05cc41df744736be3ed40f0631e4dde880/research/lonely-runner-nine-mover-five-grid-sharp-margin-41-over-512.md) for the nine-mover family surviving the first four dyadic grids is 41/512 on the fifth. The [five-probe normalized bank](https://github.com/eliottcassidy2000/math/blob/ec84e82d7d1259bf6e69d25d0e522a63802211f3/research/lonely-runner-fifth-grid-normalized-probe-banks-five-and-seven.md) only promises the original 32/512. Keeping the full sharp margin instead needs **50 fixed normalized time probes**, with exactly **36 optimal banks**. Lowering the requested score by one to 40/512 needs **eight**, with a unique optimal bank. The 38/512 and 39/512 optima are the same eight. At 38 there are no forced individual times, despite uniqueness of the optimal bank.
 
 ## Exact normalized certificates
 
-At 39 and 40 use odd numerators 41,59,69,87,169,187,197,215. At 41 one optimal bank is:
+At 38, 39 and 40 use odd numerators 41,59,69,87,169,187,197,215. At 41 one optimal bank is:
 ```
 11, 15, 25, 29, 39, 41, 45, 47, 51, 53, 55, 57, 59, 69, 73, 75, 77, 81, 83, 87, 89, 99, 103, 113, 117, 125, 131, 139, 143, 153, 157, 167, 169, 173, 175, 181, 183, 187, 197, 199, 201, 203, 209, 211, 215, 217, 227, 231, 241, 245
 ```
@@ -35,7 +35,7 @@ function dfs(A,b){n++;if(!A.length){solutions.add(b.slice().sort((a,b)=>a-b).joi
 }
 for(cutoff=h(rest);!best;cutoff++)dfs(rest,[]);
 return {d,unique:E.size,minimal:M.length,forced:forced.map(x=>2*x+1),best:best?.map(x=>2*x+1),rest:rest.map(([v,t])=>t.map(x=>2*x+1)),n,optimal:solutions.size,lb:h(rest)};};
-for (const d of [39,40,41]) {
+for (const d of [38,39,40,41]) {
  const x=exact(seeds,d);
  const got=[x.forced.length+x.best.length,x.optimal];
  if(got.join()!==(d===41?"50,36":"8,1"))throw Error(JSON.stringify(got));
