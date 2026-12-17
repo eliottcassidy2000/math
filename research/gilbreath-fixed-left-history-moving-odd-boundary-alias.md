@@ -3,11 +3,11 @@
 
 Interior cones only, not the wall rooted at prime 2. This combines [Euler's named borrow](gilbreath-dyadic-height-one-bit-prime-wheel-alias.md), [Littlewood's first odd apex](littlewood-gilbreath-dyadic-first-odd-apex-signed-bit.md) and [Cauchy's first-hit/rejoin distinction](gilbreath-dyadic-first-hit-and-rejoin-consecutive-prime-witnesses.md).
 
-**Theorem.** For any input modulus M there are two positive half-gap templates with the same endpoints, span, input mod M, all left heights through depth 3, and all four left comparisons, but whose first odd left heights are respectively 3 and 1 at depth 4. Their union of marked prime offsets is admissible. There is also an unconditional consecutive-prime example at M=8, span 72.
+**Theorem.** For any input modulus M there are two positive half-gap templates with the same endpoints, span, input mod M, all left heights through depth 3, and all four left comparisons, but whose first odd left heights after the first difference are respectively 3 and 1 at depth 4. Their union of marked prime offsets is admissible. There is also an unconditional consecutive-prime example at M=8, span 72.
 
 ## Construction by swapping adjacent half-gaps
 
-Take any positive L divisible by 30M, and use
+Take any positive L divisible by 210M, and use
 
     A = (1, 3+3L, 3+4L, 3+2L, 2),
     B = (1, 3+3L, 3+2L, 3+4L, 2).
@@ -20,7 +20,7 @@ The exact difference rows are
 At every left comparison the direction agrees. The odd value from the last source column moves left one column each step through the otherwise even intermediate rows. Along that moving path the only reversed comparison is at depth 2, column 1 (zero-based): L > 1, but L < 2L+1. At the next step the left comparison is descending in both. The base-tape congruence puts both right parents at the same residue before the depth-2 comparison; the sign flip changes an odd difference by 2 mod 4. It is not an extra bit on the geometric left edge. On the genuinely anchored prime-2 wall, in contrast, the odd path is pinned left.
 
 Both spans are 24+18L. The full union of offsets is
-`{0,2,8+6L,14+10L,14+14L,20+18L,24+18L}`. At 2 all offsets are even; at 3 and 5 they reduce to the baseline offsets 0,2,8,14,20,24, which omit a class at each prime. At 7 we can require L divisible by 210M, so the same six baseline offsets occur. At larger primes cardinality suffices. CRT gives a common phase for any finite wheel. Separately on each arm, exact consecutiveness is conditional: after choosing a common wheel phase, assign every unmarked offset a different fresh guarding prime greater than the full span. The selected shifts in that progression are still an admissible tuple, so the prime-tuples conjecture supplies those six primes and the guards block the rest. One cannot demand both different sets be consecutive at the same start.
+`{0,2,8+6L,14+10L,14+14L,20+18L,24+18L}`. At 2 all offsets are even; at 3 and 5 they reduce to the baseline offsets 0,2,8,14,20,24, which omit a class at each prime. At 7, the same six baseline offsets occur. At larger primes cardinality suffices. CRT gives a common phase for any finite wheel. Separately on each arm, exact consecutiveness is conditional: after choosing a common wheel phase, assign every unmarked offset a different fresh guarding prime greater than the full span. The selected shifts in that progression are still an admissible tuple, so the prime-tuples conjecture supplies those six primes and the guards block the rest. One cannot demand both different sets be consecutive at the same start.
 
 ## Actual mod-eight witness
 
