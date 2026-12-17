@@ -16,15 +16,16 @@ One pass over the remaining addresses therefore gives the exact greedy extension
 
 ## Results and replay
 
-The three-cost column was obtained by checking all 178,433,024 unordered triples of low addresses at **each** of these three endpoints. The smaller-cardinality optima were checked as well. Each listed score is exact for that endpoint, not a global three-exception census.
+The three-cost column was obtained by checking all 178,433,024 unordered triples of low addresses at **each** of these four endpoints. The smaller-cardinality optima were checked as well. Each listed score is exact for that endpoint, not a global three-exception census.
 
 | Ending prime | Zero | One | Two | Three | Best extension of any optimal pair |
 |---:|---:|---:|---:|---:|---:|
 | 406559 | 455 | 447 | 433 | 425 | 425 |
 | 993893 | 464 | 434 | 422 | 406 | 416 |
+| 993907 | 464 | 434 | 428 | 406 | 418 |
 | 993913 | 463 | 437 | 409 | 407 | 407 |
 
-At 993893 the unique two-exception addresses are (325,528). The best extension adds 438, whereas the unrestricted winner is (68,70,528). These are low addresses, so the physical output depth is 1024+address. At 993913 all nine unrestricted winners keep (70,528); the possible third addresses are 175,238,239,366,382,494,880,884,888. These two endpoints, separated by one gap on the prime tape, reverse the ordering: 993913 wins with two exceptions, and 993893 does better with three. Adding exception budgets need not preserve nested optima, even at a fixed physical endpoint.
+At 993893 the unique two-exception addresses are (325,528). The best extension adds 438, whereas the unrestricted winner is (68,70,528). These are low addresses, so the physical output depth is 1024+address. At 993913 all nine unrestricted winners keep (70,528); the possible third addresses are 175,238,239,366,382,494,880,884,888. The intervening prime 993907 also attains 406, now with unique triple (69,70,528); even the best extension of its 12 optimal pairs costs 418. Across these neighboring endpoints, 993913 wins with two exceptions, but both earlier endpoints do better with three. Adding exception budgets need not preserve nested optima, even at a fixed physical endpoint.
 
 ```js
 console.log((()=>{
@@ -54,6 +55,6 @@ function calc(pr){
  const fixed=top[2].sets.map(pair=>{let cost=P;for(let w=0;w<P;w++)if(!pair.includes(w))cost=Math.min(cost,physical([...pair,w]));return {pair,cost};});
  const E=top.map(({gain,sets})=>({cost:D-gain,count:sets.length,sets:sets.slice(0,20)}));return {pr,triple,D,E,fixed};
 }
-return [406559,993893,993913].map(calc);
+return [406559,993893,993907,993913].map(calc);
 })());
 ```
