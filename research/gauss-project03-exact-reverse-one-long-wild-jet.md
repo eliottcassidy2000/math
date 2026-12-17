@@ -18,6 +18,12 @@ Let T_r be its final summand. Checking the ratio T_(r−1)/T_r, or subtracting t
 `S_r = T_r (i−r)(q+r)/(i q)`.
 As q has negative p-valuation, (q+r)/q is a unit. The valuation of T_r is −W(r)−W(i−r), hence the valuation of S_r is exactly −W(i)+ρ v_p binom(i−1,r). For any other b with bq still p-nonintegral, the same formula uses the smaller deficit a−v_p(b), and therefore costs no more. If bq is p-integral, all these coefficients are integral. This proves the full maximum and its sharpness.
 
+## The asymmetry grows even at fixed wild stride
+
+If the high part is nonempty, reverse equality with W(H) holds exactly when binom(H−1,M−1) is a p-unit: W is strictly increasing, so only n=H,j=0 can reach it. More strongly the forward/reverse gap can grow as log_p(H) even with fixed p and fixed a≥1.
+
+Take an integer b≥2, H=p^b+b and M=2b (assume 2b≤p^b). Put v=ceil(log_p(2b)). If a spill has i=n−j≤H−b, its loss to W(H) is already at least ρ a b. Otherwise let Δ=H−i<b; j≤Δ. The low b digits of i−1 encode b−Δ−1, strictly below r=2b−1−j. Both low numbers fit in v digits. Subtracting r from i−1 therefore propagates a borrow through every intervening zero digit from v up to b−1, giving at least b−v borrows. The short-bank cost also lies at least ρ a b below W(H), since H−(M−1)≥b. Thus the gap is at least ρ(b−v). The top spill itself gives gap at most ρ b (its subtraction uses at most b borrows). In this family the saving is ρ log_p H−O(ρ log log H), with no variation of the wild stride. It is still a comparison of two lattices inside one fixed local frame.
+
 ## A fast way to take the maximum
 
 Write r=M−1−j and l=n−M, so i=r+l+1 and the cost divided by ρ is a i+v_p(r!)+v_p(l!)+v_p(i). For fixed v_p(i), it suffices to test the *largest* i≤H with that valuation: increase r,l coordinatewise inside their rectangle until the new total is attained. The two factorial valuations cannot decrease. At that i minimize v_p binom(i−1,r) on
