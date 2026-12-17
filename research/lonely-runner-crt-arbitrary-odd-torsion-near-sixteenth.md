@@ -2,7 +2,7 @@
 
 The [endpoint winding calculation](https://github.com/eliottcassidy2000/math/blob/1e30b28bf26d59c083f874848c3b75be076af61a/research/lonely-runner-crt-interval-mask-smith-by-winding.md) gives isolated arithmetic defects at exactly the sixteen-runner radius. If the radius is allowed to approach that threshold, there is a uniform explicit family realizing every odd defect, with only one nonunit Smith slot.
 
-Let k≥3 be odd. Set L=8k+1 and let P≥L be any odd integer coprime to L (e.g. P=L+1; it need not be prime). On the CRT grid modulo PL use the strict bad arc at radius ρ=k/(2L). Then the unit-runner mask has full column rank L over Q and Smith factors
+Let k≥3 be odd. Set L=8k+1 and let P≥L be any integer coprime to L such that Pk is odd (for example P=L+2 when k is odd; P need not be prime). On the CRT grid modulo PL use the strict bad arc at radius ρ=k/(2L). Then the unit-runner mask has full column rank L over Q and Smith factors
 ```
 1 repeated L−1 times, then k.
 ```
