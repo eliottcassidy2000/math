@@ -57,3 +57,30 @@ for(const [n,d,G] of banks){
 }
 
 ```
+
+## Follow-up: the 24-flag menu is where locality costs two reads
+
+The [eighteen-toll plateau through 6,553,903](https://github.com/eliottcassidy2000/math/blob/a52cad3bf788624c0edc6489e779e94a597efd61/research/gilbreath-five-bit-reverse-budgets-six-million-repair-jumps.md) has 24 candidate flags: fourteen compulsory and four OR groups. Full classification needs full distance on all 24 flags by the same argument. One wrong reply still costs **29** fixed queries with three flags per query, exactly the unrestricted optimum: the 29-coordinate rank-24 triple basis below attains the Hamming bound.
+
+For one wrong reply **plus one erasure**, the unrestricted optimum is **30** (extend the length-29 code by its overall parity; puncturing gives the lower bound). At fan-in three the exact minimum instead rises to **32**. Every flag alone is a nonzero difference, so its column must contain at least four ones. The 24 columns need at least 96 incidences and each query supplies at most three. Equality at 32 is achievable: use all affine labels (1,j) for j in F₂⁵, and the 24 independent zero-syndrome quadruples below. The rank check and syndrome argument give distance four; the 32 query rows all have fan-in three. This sharp two-read premium contrasts with the earlier 18-flag menu, on which there was no premium under either fault model. All-one protection at the new plateau has dimension 18 and can reuse the earlier 23- and 24-query banks; its upper bound takes a single representative of each OR group.
+
+A way to find the regular quadruple basis is to start with three partitions of F₂⁵ into affine planes, then exchange two planes for two zero-syndrome sets with the same multiset of coordinates. These local moves do not change fan-in. Exact rank, not the success of the search heuristic, certifies the final list.
+
+```js
+
+const banks=[[29,3,[[0,1,2],[6,7,14],[6,15,22],[0,21,22],[0,25,26],[3,17,21],[5,15,21],[13,19,25],[12,20,23],[5,9,11],[2,11,14],[1,4,6],[2,23,26],[5,16,22],[10,17,24],[8,19,28],[12,15,28],[12,19,24],[3,16,20],[13,17,27],[9,18,24],[3,23,27],[8,18,25],[1,8,10]]],[32,4,[[21,0,23,2],[9,18,22,13],[6,2,8,12],[1,10,2,9],[20,3,1,22],[21,29,17,25],[24,25,26,27],[30,24,29,27],[28,16,24,20],[5,6,7,4],[6,5,17,18],[31,15,23,7],[27,19,11,3],[14,13,26,25],[26,30,1,5],[20,9,23,10],[3,17,18,0],[22,8,11,21],[31,8,4,19],[19,0,14,29],[11,7,28,16],[16,4,30,10],[31,15,28,12],[14,13,12,15]]]];
+function wt(x){let n=0;while(x){x&=x-1;n++;}return n;}
+for(const [n,d,G] of banks){
+ if(G.length!==24)throw Error("dimension");
+ const R=new Uint8Array(n),B=[];
+ for(const V of G){
+  let x=0,s=0;
+  for(const i of V){if(i<0||i>=n||(x>>>i&1))throw Error("support");x^=1<<i;R[i]++;s^=d===3?i+1:32|i;}
+  if(s||wt(x)!==d)throw Error("nonzero syndrome");
+  while(x&&B[31-Math.clz32(x)])x^=B[31-Math.clz32(x)];
+  if(!x)throw Error("dependent");B[31-Math.clz32(x)]=x;
+ }
+ if(R.some(x=>x>3)||(d===4&&R.some(x=>x!==3)))throw Error("capacity");
+}
+
+```
