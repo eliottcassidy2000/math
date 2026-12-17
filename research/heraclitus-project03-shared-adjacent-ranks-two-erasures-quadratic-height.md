@@ -1,6 +1,6 @@
 # Two erasures on the two largest adjacent shared clocks force a quadratic deadline
 
-This extends the [one-erasure shared-clock height theorem](https://github.com/eliottcassidy2000/absolute-shtuka/blob/067ff284447dde4584e5120fd6c46a51ce1d7e04/sources/project03-one-erasure-shared-clock-sharp-physical-height.md). Assume two flagged erasures, no incorrect values, random access to distinct nonnegative time indices, and a budget of exactly M+2 physical reads. For the pair of ranks M and M−1 the exact minimum permitted maximum time, for all M>=2, is
+This extends the [one-erasure shared-clock height theorem](https://github.com/eliottcassidy2000/absolute-shtuka/blob/067ff284447dde4584e5120fd6c46a51ce1d7e04/sources/project03-one-erasure-shared-clock-sharp-physical-height.md). [Hadamard independently certified the all-rank table for M=2,...,6](https://github.com/eliottcassidy2000/absolute-shtuka/blob/f6c875e2121e847ae87001823c19e9931c8f59dc/sources/project03-two-erasures-shared-clock-small-sharp-heights.md). Here the adjacent-pair formula is proved for all M, and simultaneous coverage is extended through rank 7. Assume two flagged erasures, no incorrect values, random access to distinct nonnegative time indices, and a budget of exactly M+2 physical reads. For the pair of ranks M and M−1 the exact minimum permitted maximum time, for all M>=2, is
 ```
 max(3M−1, M(M−1)).
 ```
