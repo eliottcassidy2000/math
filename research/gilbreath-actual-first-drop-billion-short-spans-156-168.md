@@ -1,6 +1,6 @@
 # Actual first-drop pairs through one billion: global short spans 156 and 168
 
-With the same controls as the [100-million census](https://github.com/eliottcassidy2000/math/blob/021896c80cca6ccf10a8ad18c333d1244458c576/research/weil-gilbreath-actual-first-drop-pairs-minimum-through-100-million.md), the shortest physical spans for pairs whose last prime is at most 10^9 are **156 at one, two, or three bits**, and **168 at four bits**. The census keeps every actual intervening prime. Five-bit and higher global minima through this cap are not asserted.
+With the same controls as the [100-million census](https://github.com/eliottcassidy2000/math/blob/021896c80cca6ccf10a8ad18c333d1244458c576/research/weil-gilbreath-actual-first-drop-pairs-minimum-through-100-million.md), the shortest physical spans for pairs whose last prime is at most 10^9 are **156 at one, two, or three bits**, and **168 at four bits**. The census keeps every actual intervening prime. Both minimizing physical tapes are unique at this cap. The concurrent [long-window scan](https://github.com/eliottcassidy2000/math/blob/8cb18ce905f60e695e7dc3e54653c0f82112f13e/research/gilbreath-actual-first-drop-span-billion-156-and-15610.md) supplies the separate five-bit minimum 15,610.
 
 ## New literal witness at span 156
 
@@ -14,7 +14,7 @@ At four bits the 168 witness remains the one starting at 69074561 and 69074651, 
 
 The sieve replay checks **every** pair with start separation 3 through 30 positions among the 50,847,533 odd primes. Separations one and two cannot pass the [positive-drop overlap test](https://github.com/eliottcassidy2000/math/blob/4aae3828dd828b30e397e149210be68c5b35006b/research/gilbreath-maximal-overlap-five-gap-first-drop-controls.md). The short scan gives 87,095 endpoint matches; 4,476 of these have equal sum and nonzero transfer; 1,968 have even transfer; 51 preserve the full valuation triangle, and just **eight** have distinct positive first drops at depths at least two. They occur at separations 6,7,17,22,23,30 with counts 1,1,2,1,1,2. None of those eight preserves five bits.
 
-A separate wheel closes **all unscanned larger separations for any potential improvement**. In any inclusive integer interval of span 166, at most 36 integers avoid divisibility by the primes through 17. This follows by sliding once through the primorial 510510. If the first prime is greater than 17, separation d implies d+6 prime sites and therefore d≤30 for span ≤166. For first primes ≤17, a separate scan through 185 checks every possible short span, with no hit. Since any span between odd primes is even, a strict improvement on 168 is at most 166. Thus the larger separations cannot deliver a smaller span at any of the four precisions. This is an effective finite proof, not a prime-tuple density or leading-column argument.
+A separate wheel closes **all unscanned larger separations for any potential improvement**. In any inclusive integer interval of span 166, at most 36 integers avoid divisibility by the primes through 17. This follows by sliding once through the primorial 510510. If the first prime is greater than 17, separation d implies d+6 prime sites and therefore d≤30 for span ≤166. For first primes ≤17, a separate scan through 185 checks every possible short span, with no hit. Since any span between odd primes is even, a strict improvement on 168 is at most 166. Thus the larger separations cannot deliver a smaller span at any of the four precisions. For uniqueness at equality, the same wheel gives at most 37 sites at span 168, so only separation 31 remains. Its exact scan yields 3,141 endpoint matches, 170 equal-sum nonzero transfers, 76 even transfers, and zero full valuation matches. Of the eight original hits, only the named separation-six and separation-seven tapes have span at most 168. This is an effective finite proof, not a prime-tuple density or leading-column argument.
 
 ## Replay
 
@@ -51,9 +51,11 @@ const keys=["top","sum","even","full","hit"];
 if(keys.map(k=>r.out.reduce((a,b)=>a+b[k],0)).join()!=="87095,4476,1968,51,8"||r.odd!==50847533)throw Error("scan");
 const mins=[1,2,3,4].map(s=>Math.min(...r.out.map(x=>x.best[s]?.width??Infinity)));
 if(mins.join()!=="156,156,156,168")throw Error("minima");
-const ps=[2,3,5,7,11,13,17],K=ps.reduce((a,b)=>a*b,1),A=new Uint8Array(K+167);
+const ps=[2,3,5,7,11,13,17],K=ps.reduce((a,b)=>a*b,1),A=new Uint8Array(K+169);
 for(const p of ps)for(let j=0;j<A.length;j+=p)A[j]=1;
 let z=0,k=0;for(let i=0;i<=166;i++)z+=1-A[i];
 for(let j=0;j<K;j++){k=Math.max(k,z);z+=A[j]-A[j+167];}
 if(k!==36||scan(185,Array.from({length:50},(_,i)=>i+3)).out.some(x=>x.hit))throw Error("fence");
 ```
+
+The equality check reuses `scan(1e9,[31])` and the same wheel loop with 168 in place of 166; the respective certified outputs are `[3141,170,76,0,0]` and 37.
