@@ -23,7 +23,7 @@ If 2h>L, write D=2h−L>0. On [1/3,1], the bracket is D−(3h−L)(1−x). Again
 ```
 D − (3h−L)/(h+L) − h/2^L.
 ```
-For L≥3 this is positive: it equals 2h−L−3+4L/(h+L)−h/2^L, increasing for h≥(L+1)/2, and at (L+1)/2 it is (2L−2)/(3L+1)−(L+1)/2^(L+1)>0. This gives the positive phase above the threshold. At L=1 the span difference reduces to the difference of the two consecutive binomial weights with the larger weight first; at L=2 it reduces to twice the difference of the largest and smallest weights, with the minus sign. Both are strictly negative for r≥3 and zero at r=2.
+For L≥3 this is positive: it equals 2h−L−3+4L/(h+L)−h/2^L, increasing for h≥(L+1)/2, and at (L+1)/2 it is (2L−2)/(3L+1)−(L+1)/2^(L+1)>0. This gives the positive phase above the threshold. At L=1 or 2 the difference has the sign of the second binomial weight minus the first: the j=0,1 multipliers are −3 and +3, and the j=2 multiplier is zero. This is strictly negative for r≥3 and zero at r=2.
 
 ## Exact replay
 
