@@ -8,6 +8,8 @@ More precisely scan the inner suffix backwards, beginning with radius R=2 and mo
 
 In particular the top R+1 odd positions through S+1 are all safe even if the full interval fails. Testing the new actual prime against this smaller top interval can salvage a prefix with a failed suffix inequality; it does not prove that the prime always lies in one of the safe bands.
 
+The concurrent [all-cap inverse formula](https://github.com/eliottcassidy2000/math/blob/318c73e128ab7c7c03836aa1eb830653570eafb1/research/gilbreath-anchored-reset-exact-last-hole-and-height-envelope.md) generalizes the last-hole location to arbitrary odd caps and distinguishes q=c₀ from strictly increasing appends. Here the additional claims are the exact height-three label at the cap-one hole and the extended anchored census below.
+
 ## Why a hole cannot be filled by outer folds
 
 Read the composable maps f_c(x)=|x−c| from inside out. The last f₁ sends even inputs 0 and 2, and only those, to one. For an exact good even interval [0,R], the next inverse through f_c is the even interval [max(0,c−R),c+R]. When c≤R there is no hole. At the first violation c>R the largest new hole is c−R−2. Its image under f_c is R+2. Every downstream subtraction on input R+2 then stays nonnegative because the downstream sum is R−1, so the missed value yields height three.
