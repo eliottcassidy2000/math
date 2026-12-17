@@ -45,3 +45,13 @@ h    starts    A=B=0   A=B=C=0   fair expectation for A=B=C=0
 To reproduce C at start i and output j, XOR b_(i+j+t) and b_(i+j+P+t) over submasks t of h. At h=3 and h=5 there are eight terms, at h=1,2,4 four. No independence of overlapping starts is asserted, and even the two untransformed source runs are already rarer here than the fair prediction. Separately, binary row reduction checked the rank for all 2,793 eligible (P,w,h) with 2≤P≤64; the proof does not use the check.
 
 The [earlier all-lane Pascal anchors](https://github.com/eliottcassidy2000/math/blob/087ac622e2950e05a432df73e60ef6c61bc4db55/research/littlewood-gilbreath-permanent-all-lane-two-valuation-shells.md) also use named index positions but certify a different object, namely permanent odd drivers from a fixed prime prefix. The present result removes duplicated tests in a joint run event. Neither establishes the uniform parity, odd-prime-divisibility or height controls in the [Chase–Hunter–Tao deterministic approach](https://arxiv.org/html/2607.08712v1).
+
+## A lag control that holds both full word marginals fixed
+
+Close this finite prime-residue tape into a cycle of M=664578 sites, only to define a permutation control. For every lag d, pair each width-six word at i with the width-six word at i+d mod M. Each marginal is exactly the same full word histogram at every lag. Let S be the set of starts with word 000000; here |S|=3670. The number of double-zero pairs is C(d)=|S∩(S−d)|. The exact all-lag mean is |S|²/M=20.266846… by the bijection from ordered pairs of starts to (first start, displacement). More generally any prescribed words with occurrence counts N_u and N_v have mean N_u N_v/M.
+
+At lag 1024 the cyclic count stays 24, which is close to this fixed-marginal reference, not to the fair-bit 162. At nearby lags 1016 through 1032 the counts are
+```
+18, 25, 27, 24, 20, 16, 22, 23, 24, 28, 29, 38, 33, 27, 22, 22, 16
+```
+The wrap is an artificial control, not a claim about additional consecutive prime windows. Equality of even the full word marginals does not give equality of named-lag counts. Conversely this narrow set of lags and their mean do not show any asymptotic mixing or a special lag-1024 effect. At h=0 this control applies directly to the triple-zero event because C=A XOR B; when h>0 it controls only the two source windows, and a separate conditional boundary-strip test is needed.
