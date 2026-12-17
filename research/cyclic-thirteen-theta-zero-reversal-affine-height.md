@@ -17,7 +17,7 @@ The [unrestricted height law](https://github.com/eliottcassidy2000/math/commit/5
 | 10 | 830 | -110 |
 | 11 | 540 | -140 |
 
-In phases 0 and 1 the unrestricted optimum on this support already has a sign-preserving realization, while the other ten phases require more height. The limiting cost ratio at phase 6 is 824/276 = 206/69, the largest of the twelve.
+In phases 0 and 1 the unrestricted optimum on this support already has a sign-preserving realization, while the other ten phases require more height. The limiting cost ratio at phase 4 is 830/250 = 83/25, the largest of the twelve.
 
 ## Proof and replay
 
