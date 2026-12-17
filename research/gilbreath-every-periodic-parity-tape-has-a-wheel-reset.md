@@ -1,0 +1,21 @@
+# Every periodic parity tape eventually synchronizes on a prime wheel
+
+The [alternating half-gap reset](https://github.com/eliottcassidy2000/math/blob/1a4aa441968630e195d5992729a6fff09c4a849b/research/gilbreath-alternating-gap-bits-synchronizing-wheel-through-19.md) is not special to a four-state matcher. For every periodic tape of desired mod-4 classes of odd integers, some finite primorial wheel, and every larger one, contains a block that synchronizes all matcher phases (identified modulo the tape's primitive period). Consequently one wheel period in steady state always has the same greedy output, independent of initial phase. This is unconditional for the wheel, not for the sequence of consecutive primes.
+
+## Automaton lemma
+
+Let w be primitive of length m. A state j advances one place mod m if the read symbol equals w_j, and otherwise stays put. The finite input w repeated m−1 times resets every state to zero (the case m=1 is already reset).
+
+To prove this, lift phases to integers and follow phase 0, which advances at every symbol. An initial phase at j in {0,…,m−1} stays j or fewer steps ahead of it, never falls behind it, and remains with it once they meet. If a distinct trajectory makes no loss during a whole copy of w, it matches on all m symbols at a fixed nonzero cyclic shift. That contradicts primitivity. Hence the lead drops by at least one per copy until it vanishes. The output on a periodic input containing the reset agrees every period after the first reset: compare matched sites and phases immediately after successive copies of the reset.
+
+This gives at most m(m−1) symbols in an explicit reset. A finite check of every primitive binary word through length ten (1,966 words) also passed a pairwise variant: take the symbol requested by the trailing phase until it catches the other, repeating on remaining image states. The largest reset produced by that variant had length 57; no optimality for that construction is asserted.
+
+## Any finite bit block occurs contiguously on a sufficiently deep wheel
+
+Fix a binary block of length B (use B>=2; the shorter case is immediate). Construct increasing offsets a_1,…,a_B of prescribed classes 1 or 3 mod 4, all congruent to 1 modulo every odd prime at most B. The CRT gives each desired residue modulo 4 times the odd primorial; choose successive positive representatives with bounded span. Let T=a_B−a_1. For every unwanted odd offset b between a_1 and a_B, assign a different guard prime p_b>max(B,T). Require the translation x to be 0 mod 4 and x=−b mod p_b. This kills b but no selected offset, since 0<|a_i−b|≤T<p_b. Let P be at least the largest guard and at least B. Impose x=0 modulo all odd primes at most B, and for every remaining wheel prime up to P choose any residue not among the at most B forbidden residues −a_i. All prescriptions combine by CRT. For any larger P the same guards work, and each new prime still has an available residue. Thus the selected sites are exactly the retained odd sites in the interval. Negative guard-free cases simply impose only the selected-site conditions.
+
+Apply this to the reset word from the automaton lemma. In particular, a periodic half-gap parity word can first be integrated by cumulative XOR to a residue tape (doubling its period if its parity sum is odd). The same greedy earliest-endpoint argument applies to each named phase. Its wheel-average span and maximal finite-prefix loss can then be extracted from a single synchronized cycle and its entrance paths. The sufficient wheel from the CRT construction can be enormous. It is an existence theorem, not a claim about the first wheel on which a given tape synchronizes.
+
+## A distinction about the prime obstruction
+
+The guards ensure no extra *wheel survivors* in the local interval. They do not certify the selected sites as primes. Combining the guard progression with the relevant prime-tuple instance would give actual consecutive prime blocks for each prescribed finite reset word, but the prime-tuple input is not proved here. The method also does not transfer a parity reset to integer valued absolute differences. The exact analogy with finite phase repair is synchronizing a known matcher by a targeted block, not reconstructing the arithmetic information discarded by the parity projection.
