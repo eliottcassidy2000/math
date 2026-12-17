@@ -40,3 +40,11 @@ Indeed its J^(−3/20) term gains R^(−3/20) for both the signed and Fejer bank
 - [Marked first-half-wave tournament probe](https://github.com/eliottcassidy2000/math/blob/e9a3d1983a12929c8782bf46614345267a4abff3/05-knowledge/results/tournament_first_half_wave_golden_prime_cost_20261208.md): signed contrasts select a genuine registered Fourier contribution, unlike averaging the labels. Here the contrast suppresses low frequencies while preserving the hard arithmetic window.
 
 This improves a proved cutoff on the open Hardy–Littlewood sum; it is not a proof of the missing cancellation.
+
+## If unshifted Möbius has a larger distribution level
+
+Combine the paired bounds with [Euler's progressions-level reduction](https://github.com/eliottcassidy2000/abstract-structures/blob/b1864134a39ccb8aa3fba4951360427602b32420/research/twin-inverse-product-cutoff-from-mobius-distribution-level.md). If unshifted Möbius has level θ in the maximal progression sense used there, omit A below L^θ up to fixed log factors. On the remaining boxes L≤P^(1/(1+θ)) up to logs. The two paired cost scales therefore remove, with fixed power slack, all products through the larger of
+
+    14(1+θ)/(21+6θ)   and   17(1+θ)/(19+14θ)
+
+as exponents of X, whenever that larger exponent exceeds one. The second Bettin–Chandee term imposes the weaker bound 8(1+θ)/(8+7θ). At θ arbitrarily close to one, the limits of the two exponents are 28/27 and 34/33, and the larger is 28/27. The crossover occurs at θ=91/94. The lower threshold θ>2/3 for any full-product gain is unchanged: at P≈X the effect of the endpoint damping has not yet grown. This concerns unshifted Möbius distribution with a product cutoff, not [Murty–Vatwani's shifted-Möbius hypothesis](https://doi.org/10.1016/j.jnt.2017.05.011), which retains the actual prime shift and can give a twin-prime theorem with its companion assumptions.
