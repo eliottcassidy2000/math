@@ -1,0 +1,21 @@
+# The free-corner tariff survives a depth cut on every causal route
+
+The [moving Pascal route tariff](https://github.com/eliottcassidy2000/math/blob/93188ee4010cd530ac07b53c7f5c854cad6ee2f9/research/gilbreath-prime2-turning-route-pascal-tariff-and-free-corners.md) gives a total turn count for a larger-parent path. Here the count is localized to a **late suffix of the same path**. The early route is arbitrary, including its direction, tolls, and position of the initial source. We project it out in the high address alone. This combines the moving-path Newton basis with the [deep projected block rank](https://github.com/eliottcassidy2000/math/blob/4c88dabf099dc34fc8a526c43155972a9c73d2fc/research/gilbreath-prime2-aligned-parity-rank-deep-driver-fence.md).
+
+## Exact bound
+
+Suppose the top parity data on a rectangle of width P=2^a (row starts separated by P or 2P) have rank r. Assume that the full rectangle lies in the source interval of a marked path of depth d. Write the path indices in forward order, from the source to the apex. For any 1≤T≤d, let L denote the **integer loss on steps T+1 through d**, i.e. the height at depth T minus the final height, when the route uses the larger parent. The number of free odd turns with the two steps both **strictly after T** is at least
+```
+max(0, ceil((r−ceil((T+1)/P))/4) − 1 − L).
+```
+For the published r=P=8192 bank and half-gap cap 738 used in the original tariff, a nonbinary wall apex has loss ≤736 in any suffix. Every such candidate whose cone contains the rank bank therefore needs at least **799 free odd turns strictly after depth 16,777,215**. This is a necessary pattern for failure, not an exclusion; it uses exactly the same finite gap-cap range and anchored bank as the earlier tariff.
+
+## Proof
+
+Use the path interpolation identity b_i=Σ_m w_m B_m(i), with B_0=1. Each B_m is a binomial polynomial of degree m in a translated or reflected integer position. In one rectangle column its argument is u_0+εPq or u_0+ε2Pq, with ε∈{−1,1} and integer u_0. Extracting its fixed low digit via Lucas reduces the high part to a constant low-digit factor times binom(v_0+εq,floor(m/P)) (or the analogous expression with 2εq). In particular, as a function of q it is an **integer-valued polynomial of degree at most floor(m/P)**, even for negative arguments. This assertion follows over the integers from generalized binomial coefficients: the formal factorization of (1+x)^(Ph+u) in F₂[[x]] is valid for negative h too, and its x^m coefficient is the required Lucas split. Taking finite differences of order k>floor(m/P) kills the high polynomial before reducing modulo two.
+
+Set k=ceil((T+1)/P) and take k-th forward differences down the height of the rectangle. The projection loses at most k from rank: on H rows the difference map has rank H−k by the endpoint pivot, assuming k≤H. When k≥H the claimed lower bound is already zero. Meanwhile every atom B_m with m≤T is annihilated. Thus the rank after projection is at least r−k and comes entirely from marks at m>T.
+
+Group the surviving odd marks into same-direction runs as in the original tariff. Each run still telescopes to two Pascal atoms, including one that begins at the cut. Each such atom contributes at most rank two before the projection and therefore at most two after it. Let V count active turns strictly after T and F count odd sibling tolls in that suffix. There are at most V+floor(F/2)+1 runs: pairs of parity changes separate runs of ones, with one initial run allowed. Thus V≥ceil((r−k)/4)−floor(F/2)−1. Even positive tolls can spoil at most L−F turns, and odd tolls can spoil at most ceil(F/2); a toll making the first odd step of the suffix is included in this count. Subtraction gives free odd turns ≥ceil((r−k)/4)−1−L, as claimed.
+
+For the numeric example, T=16,777,215 gives k=2048, so the projected rank is at least 6144 and 6144/4−1−736=799. The [divisible-cone observation](https://github.com/eliottcassidy2000/math/blob/3d852b0e62aaa285761adce3a93a1851b336f7c2/research/gilbreath-free-odd-corners-divisible-cones-and-20-million-census.md) can now be applied to plateaus in this late part of the route, independently of how many turns or losses occur early.
