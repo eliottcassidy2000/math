@@ -67,3 +67,42 @@ int main(int argc,char** argv){
 ```
 
 </details>
+
+
+## A three-step delay after a residue-preserving edit
+
+The [single-gap shock audit](https://github.com/eliottcassidy2000/math/blob/427f32e3b36f5558800c1b508a826d899a39ae96/research/gilbreath-leading-wall-all-positive-mod4-single-gap-shocks-through-997.md) finds powers-of-two delays in its prime-based sample. A genuinely non-power-of-two delay already occurs on an increasing, **synthetic** anchored odd tape:
+
+    base  2,3,5,9,13,21,23,31
+    edit  2,3,5,9,17,25,27,35
+
+Every base wall past the initial 2 is one. Adding 4 from 13 onward changes just one gap and no mod-4 labels. The affected walls are (1,1,1,3), for a delay of three *after* the first affected append. It is the smallest terminal label among shortest base tapes admitting this delay, with no terminal or shock-size cutoff. To see exhaustiveness, invert the original folds at apex one to enumerate all base tapes of length ≤8, preserving the anchors 2,3. Then invert at the first affected append too; any delayed witness must lie in that finite inverse set. The replay returns 0 such edits through length seven and 17 at length eight, with unique least base terminal 31.
+
+```js
+const add=(e,p)=>{let a=[];for(const b of e){a.push(p);p=Math.abs(p-b);}a.push(p);return a;};
+function inv(e){
+  let s=new Set([1]);
+  for(const b of [...e].reverse()){
+    const x=new Set();
+    for(const y of s){x.add(b+y);if(b>=y)x.add(b-y);}
+    s=x;
+  }
+  return [...s].filter(x=>x>e[0]&&(x&1));
+}
+let B=[[[2],[2]]], sizes=[], hits=[];
+for(let n=2;n<=8;n++){
+  B=B.flatMap(([a,e])=>inv(e).map(x=>[[...a,x],add(e,x)]));sizes.push(B.length);
+  for(const [a] of B){
+    const j=n-4;if(j<2)continue;
+    let p=[];for(let i=0;i<j;i++)p=add(p,a[i]);
+    for(const q of inv(p)){
+      const h=q-a[j];if(h<=0||h%4)continue;
+      let e=p,H=[];
+      for(let i=j;i<n;i++){e=add(e,a[i]+h);H.push(e.at(-1));}
+      if(H.slice(0,3).every(x=>x===1)&&H[3]!==1)hits.push([a,j,h,H]);
+    }
+  }
+}
+if(String(sizes)!=="1,1,2,6,27,180,1786"||hits.length!==17||
+   hits.some(([a])=>a.length<8)||Math.min(...hits.map(([a])=>a.at(-1)))!==31)throw Error("replay");
+```
