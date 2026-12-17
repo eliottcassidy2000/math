@@ -34,7 +34,7 @@ if(ans.slice(0,8).map(a=>a.n).join()!=="4,8,9,11,14,14,14,14"||
  ans.slice(0,8).map(a=>a.V.size).join()!=="1,1,2,2,2,3,5,7"||ans.at(-1).n!==14||ans.at(-1).V.size!==7)throw Error("frontier");
 
 
-const ps=[];for(let p=2;p<=44722;p++)if(ps.every(q=>q*q>p||p%q))ps.push(p);
+const ps=[];for(let p=2;p<=45000;p++)if(ps.every(q=>q*q>p||p%q))ps.push(p);
 function prime(x){if(x<2)return false;for(let p of ps){if(p*p>x)return true;if(x%p===0)return false;}
  throw Error("trial bound");}
 const answer=[];
@@ -53,6 +53,11 @@ for(const key of ans[2].V){
  }
 }
 if(answer.length!==6||answer.some(([,x])=>!x.length))throw Error("consecutive-prime sieve");
+const small=Array.from({length:150},(_,i)=>i).filter(x=>x>2&&prime(x));
+for(let i=0;small[i]<=19;i++){
+ const g=small.slice(i+1,i+9).map((x,j)=>x-small[i+j]);
+ if(g.length===8&&Math.max(...g)<=12&&g.filter(x=>x===12).length<=2&&g.every(x=>(x-g[0])%6===0))throw Error("small actual witness");
+}
 
 ```
 
