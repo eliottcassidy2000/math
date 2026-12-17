@@ -2,7 +2,7 @@
 
 Use the single-toggle model of [Shannon's seven-phase guard scan](https://github.com/eliottcassidy2000/math/blob/c1af9fc9f1899228051c9a75e6df590ed64e57fd/research/gilbreath-quartic-seven-phase-guarded-single-toggle-transport.md) and [Euler's three-phase period eleven](https://github.com/eliottcassidy2000/math/blob/1dd25f305f7d19b5c10757c2027fb55bcc16a15e/research/gilbreath-quartic-three-checkpoint-overlap-period-eleven.md). Require both old and new palettes to avoid every stop in a contiguous four-checkpoint window containing the first new checkpoint. At a hold, require only the current palette to avoid stopping. Then **21** is the least period for some intercept, and exactly **318** full intercepts admit a 21-clock. This holds for all four placements of that window. It is not a universal-period assertion.
 
-For the placement of one prior checkpoint, the switch phase and two following checkpoints, an example at b=58 is +66 on phases 0–4, −24 on phases 11–15, and the empty maximal palette on all other phases. Each change passes through the empty palette, so no handoff changes two requests. The two requests are an opposite pair and are never used together.
+For the placement of one prior checkpoint, the switch phase and two following checkpoints, an example at b=58 is +66 on phases 0–4, −24 on phases 12–16, and the empty maximal palette on all other phases. Each change passes through the empty palette, so no handoff changes two requests. The two requests are an opposite pair and are never used together.
 
 ## Why period 14 needs its own test
 
