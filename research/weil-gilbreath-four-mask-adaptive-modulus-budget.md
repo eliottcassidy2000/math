@@ -70,3 +70,48 @@ for(let q=3;q<=11;q++){
 ```
 
 AI-assisted finite analysis.
+
+## Two wrong reports modulo five: seven adaptive reads, nine fixed
+
+The [fixed all-fault budget](https://github.com/eliottcassidy2000/math/blob/7ed41df3e99c9b083d877fa4a59a2520ce39ae23/research/heraclitus-gilbreath-mod-five-four-mask-all-fault-budgets.md) is nine for two errors. The exact adaptive optimum is **seven**. Use one mask set V_h per count of errors spent, including h=0. For a reported fiber U, update V'_h=(V_h∩U)∪(V_{h−1}\\U), taking V_{−1}=∅. Generalizing the two-step prune, if the two most flexible surviving inputs have remaining allowances a and b, at most a+b queries cannot separate them: report the second input's truthful value for up to a queries, then the first's truthful value for the rest. This argument holds on the actual adaptive branch. The volume prune counts all continuations with at most the remaining error budget, with multiplicity binom(d,j)(q−1)^j at exactly j errors after padding. All prunes therefore give necessary conditions, while the recurrence itself is exact.
+
+The six-read exclusion visited 2,083 memoized states after prunes. The seven-read construction used 14,024 memoized states (both dead ends and retained branches) and was independently walked for every input and allowed error transcript, with 4,088 terminal plays. The peer [adaptive modulus-threshold result](https://github.com/eliottcassidy2000/abstract-structures/blob/c80b12b6a7ee8e70289ac230e46649bd02026eb0/research/gilbreath-four-mask-adaptive-modulus-thresholds.md) also optimizes the clean branch at one error; that is a different budget from this worst-case two-error result.
+
+```js
+function audit(q,D,T){
+ const F=65535,rows=[],seen=new Set();
+ for(let s=0;s<16;s++)for(let S=0;S<16;S++){
+  const P=Array(q).fill(0);
+  for(let x=0;x<16;x++){let v=1%q;for(let j=0;j<4;j++)if((x&S)>>j&1)v=v*Math.max(1,s+1-4*j)%q;P[v]|=1<<x;}
+  if(!seen.has(P.join())){seen.add(P.join());rows.push(P);}
+ }
+ const pc=new Uint8Array(F+1);for(let i=1;i<=F;i++)pc[i]=1+pc[i&(i-1)];
+ const vol=Array.from({length:D+1},()=>Array(T+1).fill(1));
+ for(let d=1;d<=D;d++)for(let t=1;t<=T;t++)vol[d][t]=vol[d-1][t]+(q-1)*vol[d-1][t-1];
+ const mem=new Map(), key=(V,d)=>V.join()+","+d;
+ const next=(V,U)=>V.map((x,j)=>(x&U)|(j?V[j-1]&~U:0));
+ const count=V=>V.reduce((n,x)=>n+pc[x],0);
+ function go(V,d){
+  if(count(V)<=1)return true;
+  if(!d)return false;
+  let pair=0,n=0,cap=0;
+  for(let h=0;h<=T;h++){const c=pc[V[h]];pair+=Math.min(2-n,c)*(T-h);n=Math.min(n+c,2);cap+=c*vol[d][T-h];}
+  if(d<=pair||cap>q**d)return false;
+  const k=key(V,d);if(mem.has(k))return mem.get(k)!==null;
+  for(const P of rows)if(P.every(U=>go(next(V,U),d-1))){mem.set(k,P);return true;}
+  mem.set(k,null);return false;
+ }
+ const initial=[F,...Array(T).fill(0)], possible=go(initial,D);
+ let leaves=0;
+ if(possible)for(let x=0;x<16;x++){
+  function walk(V,d,t){
+   if(count(V)<=1){if(V.reduce((a,b)=>a|b,0)!==(1<<x))throw Error("misdecode");leaves++;return;}
+   const P=mem.get(key(V,d));if(!P)throw Error("missing query");
+   for(const U of P){const cost=+(!(U&(1<<x)));if(cost<=t)walk(next(V,U),d-1,t-cost);}
+  }
+  walk(initial,D,T);
+ }
+ return {possible,states:mem.size,leaves};
+}
+if(audit(5,6,2).possible||!audit(5,7,2).possible)throw Error("two-error budget");
+```
