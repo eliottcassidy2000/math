@@ -36,6 +36,15 @@ For an odd q=p^a let C_q(n)=Tr_Q(ζ_q)/Q(ζ_q^n) and use C_q(n)−C_q(n+p^(a−1
 
 For q=4 the trace (1+i)^n+(1−i)^n has order two and zero set 2 mod 4. For q=8 the prior order-four witness has characteristic (X²−2)(X²−2X+2) and zeros exactly 4 mod 8. For q=2^a≥8, insert L−1 zero terms between successive terms of the order-four witness, with L=2^(a−3). Its generating function becomes F(z^L), giving an integer recurrence of order at most 4L=φ(q). All nonzero terms sit in one residue modulo L, so any eventual period is divisible by L and its quotient is divisible by 8. This forces q. The factor 2 is already forced by q=4 when d≥2. Together the witnesses force each primary factor of L(d).
 
+## How much bigger than the ordinary lcm?
+
+Let L₀(d)=lcm(1,…,d). Every missing primary factor in L₀ is a single prime multiplier, and it occurs exactly when some power p^a satisfies p^(a−1)(p−1)≤d<p^a. There can be at most one extra power at each prime, since p^a≤2d and successive primary powers have ratio at least 2. There can also be at most one prime at each fixed exponent a: for consecutive integer bases p and p+1 the threshold (p+1)^(a−1)p is at least p^a, so their half-open crossing intervals do not overlap. Thus
+
+    0 ≤ log L(d) − ψ(d) ≤ log(2d) Σ_{a≤log₂(2d)} 1/a
+                            = O(log d log log d),
+
+where ψ(d)=log L₀(d) is the Chebyshev prime-power sum. In particular log L(d)∼d by the prime number theorem. This is a small correction to the ordinary lcm scale, rather than the iterated factorial scale used in the source. It concerns only the eventual period, not how far the necessary finite searches run.
+
 ## Source handoff and scope
 
 The input in [original M75280:81–90](https://github.com/Deicyde/alpoge-dec14/blob/97456339ecfa53d170bb67810b5134415d4f9598/Arithmetic/project-03/src/P/M75280.lean#L81-L90) kills all roots of unity in the coefficient field. In [M10217:62–68](https://github.com/Deicyde/alpoge-dec14/blob/97456339ecfa53d170bb67810b5134415d4f9598/Arithmetic/project-03/src/P/M10217.lean#L62-L68) it is used only on the two named original roots. The [reading edition at ec7d4a30](https://github.com/1337isnot1337/alpoge-lean-deobfuscated/blob/ec7d4a3024773785c58f0df750c826f779a2b979/Guides/SkolemPositivity.md#how-the-existence-proof-builds-a-class-form) exposes the same grouping operation. On rational characteristic roots the all-field factorial can therefore be replaced in the mathematical grouping by precisely the prime-power lcm above, but not by substituting it into the old stronger hypothesis. All dependent height and preperiod statements would still have to be re-instantiated. [MIT's independent checks](https://math.mit.edu/~drew/alpoge-anon-claude/index.html) concern the released statements, not this proof or a new Lean run. Compare [Dubickas on per-polynomial torsion order](https://doi.org/10.1017/S1446788712000183): optimizing a single polynomial's torsion order is distinct from taking the uniform lcm over all inputs.
