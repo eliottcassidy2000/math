@@ -69,3 +69,36 @@ for i,j in combinations(range(1,7),2):
     assert all(t.denominator in (1,3,5,7) for t in (u,v))
     print(i,j,u,v,det)
 ```
+
+
+## Exact minimum integer height at finite precision
+
+For e≥2 put P=13^e and let H₂(e) be the least possible largest absolute integer correction on an optimal two-edge support. Centering the rational repairs mod P gives the exact formula
+```
+H₂(e) = (P + c_e)/5,
+c_e = 39, −13, −39, 13 respectively for e mod 4 = 0,1,2,3.
+```
+At e=2 this is 26; at e=3 it is 442. In particular, the weaker denominator-seven lower bound is not the sharp rate.
+
+Exact minimization uses every row of the table and takes the centered representative of each rational coefficient individually. For a reduced coefficient a/b with b>1, let s in {1,…,b−1} solve sP≡−a mod b and put s'=s when s≤(b−1)/2, s'=s−b otherwise. The centered magnitude is |s'P+a|/b. This formula holds for P≥169 because |a|≤39 and every b is odd, so shifting by a/b cannot cross a sign or centering boundary. For an integer coefficient the centered magnitude is |a|. The residues P mod 3,5,7 depend only on e mod 4. On each class every candidate magnitude is therefore affine in P; its intercept has size at most 39 and slopes belong to fractions with denominators 1,3,5,7. Any intersection of two distinct slopes is at P≤78·35=2730. Thus a check of the four classes e=4,5,6,7 (slope and intercept), plus the individual small cases e=2,3, proves the formula for every exponent. The finite check below can be inserted after the earlier loop computes u and v, retaining each pair as a tuple in a list called `pairs`.
+
+```python
+def lines(a,P):
+    b=a.denominator; n=a.numerator
+    if b==1:return (F(0),abs(a))
+    s=next(k for k in range(1,b) if (k*P+n)%b==0)
+    if 2*s>b:s-=b
+    neg=1 if s>0 else -1
+    return (F(abs(s),b),F(neg*n,b))
+def at(line,P):
+    a,b=line
+    return a*P+b
+for e in range(2,8):
+    P=13**e
+    v=min(
+        (max((lines(t,P) for t in row),key=lambda l:at(l,P)) for row in pairs),
+        key=lambda l:at(l,P))
+    c=[39,-13,-39,13][e%4]
+    assert at(v,P)==F(P+c,5)
+    if e>=4:assert v==(F(1,5),F(c,5))
+```
