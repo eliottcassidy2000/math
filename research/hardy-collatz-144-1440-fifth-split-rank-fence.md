@@ -93,3 +93,7 @@ return {N,longest,hit0,hit1,hit2:N-hit0-hit1-fail.length,at144,fail,rank,same,mo
 if(got.hit0!==16777215||got.hit1!==1||got.hit2!==0||got.at144!==1||
    got.longest.join()!=="155,14079192,0"||got.fail.length)throw Error(JSON.stringify(got));
 ```
+
+## Next live test: a named ternary lane forces two high predecessors
+
+The same affine chart gives m mod 9 = 4+6t and p mod 9 = 1+3t. Both sources are 1 mod 3, so an odd predecessor of either must use an even exponent a, with value (2^a z−1)/3. When t≡2 mod 3 both z are 7 mod 9. The a=2 predecessor would then be divisible by 3; it cannot appear in a positive cycle. So both a are at least 4. Consequently this lane has two distinct required high entries, at least (16m−1)/3 and (16p−1)/3 respectively. The p predecessor is outside [m,2m) even on the other two lanes. This gives a separate cycle-shape constraint using the common mod-9 register of 144 and 1440. It does not claim a single known predecessor or certify descent.
