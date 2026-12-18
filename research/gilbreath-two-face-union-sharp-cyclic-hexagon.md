@@ -1,9 +1,9 @@
 # A union of two minimal faces has a quadratic cyclic readout cost
 
-Let (S_N = \{(x,y)\in\mathbb Z_{\ge0}^2:x+y\le N\}), for N≥2. A report is a homomorphism from Z² to a finite group; the final output can be any one bit of its report. Decide whether xy=0. This is the **union**, not the intersection, of the two minimal exponent faces. The intersection needs only the order-(N+1) report x+y modulo N+1, optimally by the collision between (0,0) and a multiple of a generator on an axis. For the union, the exact minimum number of report values is
-[
- D_N=\left\lfloor\frac{3N^2+2N}{4}\right\rfloor,
-]
+Let $S_N = \{(x,y)\in\mathbb Z_{\ge0}^2:x+y\le N\}$, for N≥2. A report is a homomorphism from Z² to a finite group; the final output can be any one bit of its report. Decide whether xy=0. This is the **union**, not the intersection, of the two minimal exponent faces. The intersection needs only the order-(N+1) report x+y modulo N+1, optimally by the collision between (0,0) and a multiple of a generator on an axis. For the union, the exact minimum number of report values is
+$
+D_N=\left\lfloor\frac{3N^2+2N}{4}\right\rfloor,
+$
 and a cyclic report attains it. Here size means the image of the group homomorphism, not the number of observed bits.
 
 ## Lower bound: a discrete hexagon of forced distinct reports
