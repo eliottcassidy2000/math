@@ -10,7 +10,7 @@ If the series diverges, almost surely infinitely many prefixes have a bad maximu
 
 ## Exact bad events
 
-For a given N, let A_N be the event that its last k_N input marks are all extreme. At layer k_N−1 the parity row is entirely odd. The [all-depth extreme-window lemma](gilbreath-cap-three-alternating-layers-fibonacci-to-ten-step.md) implies that A_N forces apex 3 on the final k_N-window. The next layer is all even and nonzero, and its first nonzero walks left, so that prefix is unsafe. If k_N=N, apex 3 is already at the wall.
+For a given N, let A_N be the event that its last k_N input marks are all extreme. At layer k_N−1 the parity row is entirely odd. The [all-depth extreme-window lemma](gilbreath-cap-three-alternating-layers-fibonacci-to-ten-step.md) implies that A_N forces apex 3 on the final k_N-window. If the whole odd row consists of 3s (in particular when k_N=N), its left boundary already fails. Otherwise it contains both 1 and 3, so the next layer is all even and nonzero and its first nonzero walks left. Either way the prefix is unsafe.
 
 Conversely, after a certified prefix, any *first* failure at length N requires A_N. If k_N<N then the previous prefix has the same first-even layer: its parity at depth k_N−1 is still a nonempty all-odd row. The two prefixes have the same shallow wall and all but the last k_N-window. If k_N=N the only newly exposed wall entry is the odd apex, which can fail only at 3. Thus the event is not merely a sufficient reason for failure: once the old prefix passes, it is the only new one.
 
