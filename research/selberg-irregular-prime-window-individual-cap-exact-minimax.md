@@ -14,7 +14,7 @@ For q∈[0,1], put f_i(q)=min(u_i,max(l_i,q)). Choose q so ∑h_i f_i(q)=L/2 if 
 
 Proof: all feasible tails lie between l_i,u_i. These lower and upper sequences are both nonincreasing and each decreases by at most c_i at step i. Adding the constant sequence q by pointwise max and min preserves those two differential inequalities, so the clipped tails are feasible. The clipped point is the separate minimizer in every gap of ∑h_i(f_i−q)², which differs by a constant from (1−q)A+qB. If A=B there, every feasible max(A,B) is bounded below by that weighted sum and equality holds at the clipped point. At the exceptional endpoint q=0 the active objective is A; at q=1 it is B. The same argument applies. Reflection symmetry forces a permissible q=1/2, recovering the fill-inward description. If all gaps have positive length, the minimizing tails are unique by strict convexity.
 
-For example take L=10, samples at (1,4,9), caps (1/5,3/5,3/5). The central level lies at q=2/5; tails are (1,4/5,2/5,0) and weights (1/5,2/5,2/5). Here balancing both geometric endpoints forces a level different from one-half, despite the two outer gaps having the same length. A single rigid symmetric average would miss this.
+For example take L=10, samples at (1,4,9), caps (1/5,3/5,3/5). The central level lies at q=8/25; tails are (1,4/5,8/25,0) and weights (1/5,12/25,8/25). Here balancing both geometric endpoints forces a level different from one-half, despite the two outer gaps having the same length. A single rigid symmetric average would miss this.
 
 ## Integral comparison in the same marked frame
 
