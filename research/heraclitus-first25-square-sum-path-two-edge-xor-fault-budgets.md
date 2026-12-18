@@ -56,3 +56,34 @@ for(let j=0;j<3;j++){
 ```
 
 This is about reading an unknown path under a physical query constraint, not repairing the square-sum graph itself. The [size-25 Rule 90 crop test](https://github.com/eliottcassidy2000/math/blob/7ca8dadae09571bc2eb0a52397dfe9b094274c6d/research/heraclitus-first-25-rule90-joint-directed-symmetric-window.md) is a separate shared-probe benchmark: in both problems a short abstract binary code does not guarantee an equally short constrained read.
+
+## Feedback removes the locality penalty, without rereads
+
+If queries can depend on previous reports, the at-most-two-edge model has sharp budgets **five with one erasure and seven with one wrong bit**, the same as unrestricted binary queries. These decision trees do not reread even the same query mask on a branch. This differs from the adaptive individual-edge model: no XOR of two variable edges is available there.
+
+For one erasure, the adversary can erase the first response and leave all ten candidates; at least four further binary reports are needed. For one wrong bit, pad a worst-case depth-k tree to exactly k levels after its stopping times. Each path then generates k+1 different binary transcripts (no lie or the unique lie at each position, including padded positions). They are disjoint across paths: otherwise an identical transcript would require different outputs. In depth six, 70 transcripts cannot fit into 64. These lower bounds hold even for arbitrary adaptive binary queries.
+
+In the following exact certificate a mask lists one or two variable edges, and w is its 10-bit signature, complemented when necessary to normalize path zero to report zero. Children are ordered [report 1, report 0, erased], with no erasure child in the lie tree. Empty nodes are legal only when at most one candidate remains. Verify using candidate masks A (no lie yet) and B (one consumed lie), or A alone with a flag for an unused erasure.
+
+```js
+const lie=[1,112,[3,904,[5,96,[9,910,[],[17,120,[257,392,[],[513,208,[],[]]],[]]],[9,910,[17,120,[],[257,392,[513,208,[],[]],[]]],[]]],[5,96,[513,208,[16385,80,[6,1000,[],[4,16,[],[]]],[9,910,[],[514,856,[],[]]]],[9,910,[],[16385,80,[514,856,[],[]],[]]]],[9,910,[17,120,[],[257,392,[],[2049,906,[],[]]]],[513,208,[6,1000,[4,16,[],[]],[]],[17,120,[16385,80,[],[]],[]]]]]],[3,904,[1025,496,[513,208,[5,96,[],[8193,240,[],[514,856,[],[]]]],[1026,632,[17,120,[],[257,392,[],[]]],[8193,240,[514,856,[],[]],[]]]],[257,392,[17,120,[],[1026,632,[32769,8,[],[]],[513,208,[],[]]]],[2,1016,[17,120,[32769,8,[],[]],[]],[2049,906,[6,1000,[],[]],[9,910,[],[]]]]]],[9,910,[10,6,[2049,906,[2050,2,[],[2052,1002,[],[]]],[2050,2,[2052,1002,[],[]],[]]],[257,392,[17,120,[],[513,208,[],[]]],[2049,906,[2,1016,[],[]],[12,1006,[],[]]]]],[5,96,[17,120,[257,392,[],[513,208,[],[]]],[]],[10,6,[2049,906,[],[12,1006,[],[]]],[17,120,[513,208,[],[]],[]]]]]]];
+const erase=[1,112,[5,96,[513,208,[],[],[16385,80,[],[],[]]],[],[513,208,[6,1000,[],[],[]],[],[]]],[3,904,[1025,496,[513,208,[],[],[8193,240,[],[],[]]],[17,120,[],[],[257,392,[],[],[]]],[1026,632,[17,120,[],[],[]],[513,208,[],[],[]],[]]],[9,910,[2049,906,[],[],[2050,2,[],[],[]]],[],[2049,906,[],[10,6,[],[],[]],[]]],[257,392,[17,120,[],[513,208,[],[],[]],[]],[2049,906,[2,1016,[],[],[]],[9,910,[],[],[]],[]],[]]],[3,904,[17,120,[],[257,392,[513,208,[],[],[]],[],[]],[]],[5,96,[513,208,[],[],[]],[9,910,[2049,906,[],[],[]],[17,120,[],[],[]],[]],[]],[]]];
+function verify(T,k,mode,a=1023,b=0,unused=1,used=new Set()){
+ if(!T.length){if(pc(a|b)>1)throw Error("ambiguous");return}
+ const [q,w,yes,no,skip]=T;
+ if(!k||pc(q)>2||!q||used.has(q))throw Error("physical reread or depth");
+ let bits=W.reduce((s,v,i)=>s|(parity(v,q)<<i),0);
+ if((bits&1)!==0)bits^=1023;
+ if(bits!==w)throw Error("signature");
+ const U=new Set([...used,q]);
+ if(mode==="lie"){
+  verify(yes,k-1,mode,a&w,(b&w)|(a&~w),unused,U);
+  verify(no,k-1,mode,a&~w,(b&~w)|(a&w),unused,U);
+ }else{
+  verify(yes,k-1,mode,a&w,0,unused,U);
+  verify(no,k-1,mode,a&~w,0,unused,U);
+  if(unused)verify(skip,k-1,mode,a,0,0,U);
+ }
+}
+verify(lie,7,"lie");verify(erase,5,"erase");
+```
