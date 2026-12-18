@@ -76,3 +76,9 @@ for(const [A,B] of cases){
 const [[A,B]]=cases;
 console.log(JSON.stringify([2,3,5,7].map(p=>[p,check(A,B,p)])));
 ```
+
+## Beyond ideal pairs: the Hasse bound on mixed children
+
+If only r<n−1 moments match, the difference D=P_A−P_B has degree at most n−r−1. At any occupied node whose masses agree along its ancestry, normalize exactly as above. The residual difference is the reduction of p^(−W_k)D(r_0+p^k Z), where r_0 is the residue representative. If that residual polynomial is zero the child histograms coincide. Otherwise, if its degree is s, the two child histograms share at most s roots **counted with common multiplicities**. Indeed the product of the shared linear factors, with minimum multiplicities, divides both reductions and hence their difference. In particular a node of mass greater than n−r−1 cannot have identical child histograms when a nonzero residual appears. Unlike the ideal case, some children can share roots at the first leak, and if the node mass is small the test does not predict the distribution beyond this bound. The degree ceiling is sharp without other constraints, by putting a common degree-s factor into P_A and P_B and using an ideal pair for the remaining roots.
+
+In Hasse notation the residual coefficients are exactly p^(k j−W_k)D^[j](r_0), reduced modulo p (the products are integral even when the exponent in this notation is negative). Thus the active tests are the orders j for which v_p(D^[j](r_0))+kj=W_k. This is a direct link to the one-center Witt observer: its Hasse jets are formal chart reads, whereas here the same expansion measures overlap of child root multisets. Neither gives a prime distribution bound. Nor does a tested apex budget on a strict chamber imply that an ideal integer moment pair exists at a particular width.
