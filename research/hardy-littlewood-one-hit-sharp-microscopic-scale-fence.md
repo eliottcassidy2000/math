@@ -10,7 +10,7 @@ Under the additional calibration E M_i→μ the exact limiting supremum is μ f_
 ```
 1/sqrt(2 log 3) ≤ μ ≤ 1/sqrt(2)
 ```
-it is f_2+(2f_1−3f_2)(1−μ). We do not claim the intermediate calibrated interval.
+it is f_2+(2f_1−3f_2)(1−μ). In the remaining open interval between these ranges, the calibrated supremum without a second-moment bound is 2f_1/3. With a specified bounded second moment it is strictly smaller, as quantified below.
 
 ## Clip before comparing: a finite proof
 
@@ -33,3 +33,13 @@ leaving a gap of about 0.119 from the ideal 1/e. The fact that individual pools 
 ## Archived variants
 
 The two successor marks are a four-vertex XOR: one is occupied and one is not at the charged site, even though no independent marker trials are used. The [two-arc selector](https://github.com/eliottcassidy2000/math/blob/da3303ee98965e3088ab5b84805004a581c01cb4/research/k4-toothpick-chan-pak-and-signed-partner-read.md) allows all marked assignments; here cyclic overlap enforces the two-charge budget. The [Zeckendorf atlas](https://github.com/eliottcassidy2000/math/blob/bbd1f740f3e7ae1df01318afaa00055343e28a32/05-knowledge/results/eleven_squares_integer_zeckendorf_atlas_20261201/integer-atlas.tsv) points to the same kind of finite-memory packing, but the optimal zeros require two guard positions rather than one forbidden adjacency. Finally, the [beal/aliquot return study](https://github.com/eliottcassidy2000/math/blob/bbd1f740f3e7ae1df01318afaa00055343e28a32/research/beal-octal-prime-power-ghosts-and-aliquot-monodromy.md) is a separate example where an exact local read is not a global classification: here the score changes because the input positions share successors, not because primitive cycles are identified.
+
+## Closing the intermediate interval and locating the moment cost
+
+For 2/3<μ<1/sqrt(2 log 3), the unconstrained maximum is 2f_1/3. To approach it with calibration alone, start with a periodic 011 tape and increase one occupied count by the integer nearest to (μ−2/3) times the tape length. This changes only the three pools whose source or two successors include that block. The limiting mean is μ and the score still tends to 2f_1/3. This construction has unbounded second moment.
+
+Conversely fix a uniform bound E M²≤K and write ε=2f_1/3−E f_B. Let p be the clipped occupancy density, g=2f_1−3f_2>0, and a=min(g,f_1). The two branches of the earlier envelope give |p−2/3|≤ε/a. The clipped tape's mass of occupied sites with pool size not equal to one is at most (1+f_1/a)ε/(f_1−f_2), because each such site loses at least f_1−f_2 relative to the upper value f_1 at every occupied site. Moreover an original site with M≥2 and clipped pool size one loses at least f_1−f_2 relative to the clipped score, and the total clip improvement is at most ε. Thus Pr(M≥2)≤(2+f_1/a)ε/(f_1−f_2). By Cauchy–Schwarz,
+```
+E M−2/3 ≤ ε/a + sqrt(K (2+f_1/a) ε/(f_1−f_2)).
+```
+This gives a positive gap at fixed K in the intermediate calibrated interval. In particular the calibration-only envelope there cannot be saturated by tapes obeying the actual-prime sieve second moment. No sharp fixed-K optimizer is claimed.
