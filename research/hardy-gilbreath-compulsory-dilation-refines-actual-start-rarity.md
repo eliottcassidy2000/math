@@ -34,3 +34,21 @@ Write L=log log X and take r=ceil(cL), fixed c>0. The same bound yields for the 
     exp(−(143c/2)L log L + (143c/2)L log log L + (1−κc/2)L + o(L)).
 
 This follows from Λ=log L−log log L+o(1), log F_r=κcL+o(L), and π(X)∼X/log X. It retains the contribution of the compulsory product at order L without changing the existing leading coefficient. These are upper bounds on counts of starts for one fixed dilated shape, not a maximum run length or a result on the prime-2 boundary.
+
+## Upgrade: optimize how much of the tape to name
+
+The [block-grouped endpoint sieve](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/gilbreath-hub-block-grouped-prime-start-sieve.md) can replace the mandatory-only per-return exponent. Put
+
+    g₂(λ)=min(1,2e^(−5λ)),
+    g₃(λ)=min(1,e^(−4λ)+e^(−9λ),3e^(−9λ)),
+    C(λ)=143λ−2 log g₂(λ)−3 log g₃(λ).
+
+A chosen binary digit supplies 5 additional endpoints; a ternary digit supplies 9, and a best pair of ternary choices shares 4. So summing the product-partition cells costs at most exp(−λ−r C(λ)); the 3 ternary and 2 binary blocks are independent choices for this count. The optional endpoints are distinct between blocks after removing mandatory joints, as checked in the cited block replay. The uniform error from the removed prime divisors is still o(r) even with all 180r+1 endpoints kept. Apply the same small-d union over multiples of F_r and choose log Y=(r C(Λ)+log F_r)/2 if r C(Λ)≥log F_r. Otherwise use the least dilation alone. The stronger exponent is
+
+    B_r = max(log F_r, (r C(Λ)+log F_r)/2).
+
+For r=(log X)^α the exponent per return is max(κ,(κ+C(log(1/α)))/2). The actual crossover is in the fully split regime and occurs at α=exp(−(κ+log 108)/180)≈0.827777. For r=ceil(c L), L=log log X, the resulting start fraction is at most
+
+    exp(−90c L log L +90c L log log L +(1−c(κ−log 108)/2)L +o(L)).
+
+This retains the improved leading 90c from keeping the optional endpoints, and quantifies the second-order gain from compulsory divisibility. Because every stage is an upper bound, neither crossover should be interpreted as an asymptotic for the true number of runs.
