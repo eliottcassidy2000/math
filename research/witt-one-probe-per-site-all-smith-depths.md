@@ -1,0 +1,15 @@
+# One transverse probe per site: the entire Smith staircase
+
+This replaces the repeated vertical packets of the [integer probe model](https://github.com/eliottcassidy2000/math/blob/430343fa82c22d5e8822c4e37837bda169c2755d/research/witt-thick-circle-arbitrary-packets-and-common-integer-height.md) by exactly one mark at each named x-site, in a controlled normal direction. It complements the [first-layer quadratic obstruction](https://github.com/eliottcassidy2000/math/blob/880843800923699509763a21f103c94f42804e5b/research/witt-circle-normal-layer-quadratic-obstruction.md).
+
+Let N=(a+1)(b+1), A=a+b, and j_1<=...<=j_N be the list where each j from 0 through min(a,b) occurs A−2j+1 times. Work over a DVR. Choose x_i with distinct nonzero reductions and y_i=x_i+t_i x_i^m for any fixed nonnegative integer m, with the positive valuations k_i=v(t_i) pairwise distinct. Sort those valuations increasingly. Then the full bidegree-(a,b) square evaluation matrix has r-th determinantal exponent
+  Delta_r = sum_{i=1}^r k_i j_(r+1−i).
+The Smith loss at position r is Delta_r−Delta_(r−1). This is independent of m and of all unit parts of t_i. The pairwise distinct depth hypothesis matters: this proof does not assert the same rule for mixed ties.
+
+Proof. An integral basis is (Y−X)^j times, for each degree d=0,...,A−2j, one monomial X^u Y^v of total degree d within the reduced caps (a−j,b−j). Restricting each residual form to the diagonal produces every monomial of degree within its reduced cap and kernel divisible by Y−X, so the basis and its integral span follow by induction. Its (i,(j,d)) entry has leading form
+  pi^(jk_i) * unit(t_i)^j * x_i^(mj+d)
+mod one higher valuation. The cheapest valuation that an r-minor could attain is Delta_r, by the rearrangement inequality. For attainment choose the r least depths and the r least j-columns, choosing initial consecutive d's in the partially filled column group. Since row depths are strictly increasing, terms of minimum valuation pair each group of equal column j with one contiguous block of rows, the larger j going to smaller depths. The leading coefficient is, up to sign, a product of determinants of these blocks. Rescale each row by its nonzero factor unit(t_i)^j x_i^(mj). Each block is now a consecutive-monomial Vandermonde at distinct residues, so is a unit. This proves attainment for every r.
+
+One common integer frame on any bank of primes p>N is available: choose x_i=i (1,...,N), and for each i set t_i=prod_p p^k_(p,i), with distinct depths separately at each prime, in any chosen order. Pairwise distinct nonzero reductions are automatic and the same integer rows implement the entire formulas simultaneously. Their height is <=N+N^m max_i t_i. This is an explicit construction for free marks, not a statement about the available marks in the original Witt comparison.
+
+Example in bidegree (2,2): the losses are five zeros followed by k_1,k_2,k_3,k_1+k_4. At p=11 with depths 1,...,9 and m=5, exact elimination modulo 11^24 returned (0,0,0,0,0,1,2,3,5).
