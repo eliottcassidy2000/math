@@ -70,10 +70,15 @@ if(JSON.stringify(changing)!=="[[107,279936],[163,85536],[127,60912],[151,24624]
 const D=[3,3,2,2,3],prod=A=>A.reduce((a,b)=>a*b,1);
 function mark(A){let W=[0];for(let j=0;j<5;j++)W=W.flatMap(w=>A[j].map(x=>D[j]*w+x));return W;}
 const L=mark([[1,2],[1,2],[0],[1],[0,2]]),R=mark([[2],[1],[0],[0,1],[1,2]]);
-for(const i of L)for(const j of R)for(const p of P.filter(p=>p<=361)){
- const can=(u,v)=>Array.from({length:p},(_,r)=>r).some(r=>O[u].every(o=>(r+o)%p)&&O[v].every(o=>(r+60060+o)%p));
- if(can(i,j))continue;
- if(Array.from({length:108},(_,u)=>u).some(u=>Array.from({length:108},(_,v)=>v).some(v=>can(u,v))))throw Error("rectangle");
+for(const p of P.filter(p=>p<=361)){
+ const ok=Array.from({length:p},()=>new Uint8Array(108));
+ for(let i=0;i<108;i++){
+  const bad=new Uint8Array(p);for(const o of O[i])bad[(p-o%p)%p]=1;
+  for(let r=0;r<p;r++)ok[r][i]=1-bad[r];
+ }
+ const phases=ok.map((_,r)=>r).filter(r=>ok[r].some(Boolean)&&ok[(r+60060)%p].some(Boolean));
+ if(!phases.length)continue;
+ for(const u of L)for(const v of R)if(!phases.some(r=>ok[r][u]&&ok[(r+60060)%p][v]))throw Error("rectangle");
 }
 ```
 
