@@ -1,0 +1,25 @@
+# A circle-respecting Hasse relabeling need not preserve the linear code
+
+Let Q=p^d≥3, K=F_(Q²), F=F_Q. The four-dimensional [two-block Hasse square](https://github.com/eliottcassidy2000/math/blob/9ef4079a4db3e7c080c5065349377e024d01fa6e/research/ramanujan-witt-two-block-four-pins-inversive-plane.md) evaluates 1,x,x^Q,x^(Q+1) at the affine named sites over K. Its projective completion includes infinity, evaluated at the highest coefficient. The [circle histogram](https://github.com/eliottcassidy2000/math/blob/180a0f99b716fd94e2b3e4cb4b441ea1c28b0c50/research/witt-two-block-punctured-dual-weight-enumerator-circle-spectrum.md) determines all ranks by support size and all dual support counts. There is a separate issue even if the **whole** rank matroid, with its individual marked dependencies, is retained: some rank-preserving site permutations cannot be made K-linear by any nonzero rescaling of the reads.
+
+For the projective completion the matroid group is PΓL(2,K). The permutations induced by K-linear monomial automorphisms of the code form only **PGL(2,K)⋊Gal(K/F)**. On the affine chart the rank group is the stabilizer of infinity in the former group, while the linear code permits exactly
+     
+    x ↦ ax+c      or      x ↦ ax^Q+c,     a∈K*, c∈K.
+     
+These affine maps act as honest coordinate permutations. Any other allowed diagonal scaling for the same site permutation differs from that action by just one global scalar. The index in the rank group is d. For example at Q=4, the map x↦x² preserves every dependent named set but does not preserve the affine K-linear code, even up to coordinate rescaling; its square x↦x⁴ does. The respective affine site group sizes are 960 and 480.
+
+## From incidence to projective linearity
+
+On the full completed matroid, the maximal rank-three sets are the subfield circles (their size is Q+1≥4), so its rank automorphisms are exactly the automorphisms of the [classical Miquelian inversive plane](https://iris.unimore.it/bitstream/11380/305975/2/InvPlMinkPlRSP2001.pdf). In the affine chart, the Q+1-site rank-three sets are exactly the circles avoiding infinity. A finite triple not lying in any such circle defines a circle through infinity. Thus reinstating the missing site and those blocks reconstructs the full plane from the affine matroid, and any affine rank automorphism extends fixing infinity. This also works at Q=3 where the affine lines alone are only triples.
+
+A code monomial automorphism induces a K-projective transformation on the evaluation directions. In the coordinates (1,x,x^Q,N(x)), make an invertible K-linear change in the middle pair to the two F-coordinates of x in any F-basis for K. All evaluation directions now have F-rational coordinates. Choose four independent evaluation points; each of the four face planes meets the quadric in a circle of size Q+1. Any two face planes share a line with exactly the two indicated quadric points, and any three share exactly one. Their union therefore has 4Q−4 points; the complement has (Q−2)²+1 points. A fifth point from the complement gives a projective frame; when working affinely, even discarding infinity leaves such a point for Q≥3. A K-projectivity taking one F-rational frame to another is defined over F up to scalar, by uniqueness of the frame transformation.
+
+## The lost field action is exactly Gal(F/F_p)
+
+A projective matroid automorphism is a fractional linear map followed by x↦x^(p^j), by the inversive-plane group theorem. The fractional linear maps already act K-linearly up to coordinate rescaling on the homogeneous Hasse sections, by the two Frobenius-related degree-one factors. So do x↦x^Q, which exchanges those factors. It remains to test pure Frobenius. If d does not divide j, this map is nontrivial on the standard subfield circle F∪{∞}, but fixes 0,1,∞. A K-projectivity inducing it would preserve that circle's plane and its nonsingular conic: nontriviality on F requires Q≥4, so the conic and its image share at least five points and coincide by Bézout. On a conic a projectivity fixing three points acts trivially. This contradicts the nontrivial restriction. Therefore exactly the field automorphisms over F lift to linear monomial maps. One can equally check the Q=4 distinction directly: in F16 the exponent set {0,1,4,5} is closed under x↦x⁴, but x↦x² sends exponent 1 to 2.
+
+For affine maps allowed above, ordinary substitution preserves the span. Two K-projectivities inducing the same point permutation agree on a frame; their inducing matrices differ by scalar. Thus any monomial code maps with the same site permutation differ only by a global scaling. In the completed code a nonaffine fractional linear map may need position-dependent homogeneous rescaling, so the claim there concerns monomial rather than pure permutation maps.
+
+This is an exact local distinction between preserving every dependency and preserving the coefficients of named read relations. The rank data forget the choice of ground-field action on scalars; a cross-prime comparison would need stronger data still. It does not supply such a comparison.
+
+AI-assisted research.
