@@ -35,6 +35,25 @@ The next term in fact follows from the same argument. Put i_*=⌊√(2R−1)⌋+
 ```
 For the equivalence, expand log[(n)_i/(2n)_i]=−i log 2−i(i−1)/(4n)+O(i³/n²). Keeping the floor is essential: replacing i_* by the smooth approximation √(2R) does not give a relative asymptotic. For primitive u replace the leading term by 2i_*(n−1)_(i_*−1)/(2n−2)_(i_*−1), asymptotic to 4 e^(−1/2)i_* 2^(−i_*). This is an exact factor-two first-return surcharge at leading order.
 
+## Any fixed number of endpoint scales, with their overlap subtracted exactly
+
+For fixed K, define i_k=⌊√(2Rk−k²)⌋+1 for 1≤k≤K. Take R large enough that these thresholds strictly increase and that the two length-(i_K+K−1) endpoint windows are disjoint. The left bad event at level k is at most k−1 interior B's before A number i_k. If no earlier level triggered, there must be exactly k−1 such B's. Record the number a_j of A's before B number j, for 1≤j<k. The exact list is
+```
+a_1≤...≤a_(k−1),       j≤a_j<i_j.
+```
+The lower bounds are precisely the Dyck condition; the upper bounds are precisely the exclusion at the earlier levels. Let t_k count this small monotone array (t_1=1). For example t_2=i_1−1 and t_3=(i_1−1)i_2−i_1(i_1−1)/2−1 at large R.
+
+Set d_k=i_k+k−1 and h_k=i_k−k+1. Define the ballot transfer
+```
+B(N,h,g)=binom(N,(N+g−h)/2)−binom(N,(N+g+h+2)/2),
+```
+with invalid lower indices giving zero. It counts nonnegative paths of N steps from h to g by reflection. The exact rejection probability from levels 1 through K at either end is
+```
+[ 2 Σ_k t_k B(2n−d_k,h_k,0)
+  − Σ_(k,l) t_k t_l B(2n−d_k−d_l,h_k,h_l) ] / C_n.
+```
+Indeed the first sum counts the disjoint first failing levels at a single end. The second counts the overlap between the two ends: reverse-complement reads each right prefix as a Dyck prefix, its last height h_l is the entry height of the retained right suffix, and the middle is exactly a ballot transfer. There is no independence assumption. The omitted rejection probability is nonnegative and at most O_(K,ε)(exp[−(√(2(K+1)) log 2−ε)√R]) for every ε>0, by the same entropy bound with k_i≥K+1 or its transpose. As soon as K≥4, dropping the overlap can contaminate the claimed precision. This one finite ballot formula prices both the additional endpoint scales and the overlap.
+
 ## Exact replay and archival links
 
 Row-by-row dynamic program: d_i(k)=1_{R−⌊√(R²−i²)⌋≤k≤i} Σ_{j≤k} d_(i−1)(j), starting at d_0(0)=1. Read d_R(R). A prefix sum per row takes O(R²) integer operations. For R=4,5,6,8,12,24,25 the allowed counts are 4,13,34,290,40913,299758187788,1173452312871. The rejection fraction at 64 is 0.0052625276745, at 89 is 0.0013085044852, and at 144 is 0.0001757017479; the finite ratios need not decrease at every step.
@@ -44,4 +63,4 @@ Row-by-row dynamic program: d_i(k)=1_{R−⌊√(R²−i²)⌋≤k≤i} Σ_{j≤
 - [Shared-radius Gaussian factors](./gauss-circle-shared-radius-three-factor-dyadic-collision.md): integer points *on* the circle can change the tournament while hiding a dyadic report. Here we use entire Young boards *under* the circle and count which marked parity words they retain. Neither measurement substitutes for the other.
 - [Gilbreath moving first-hit boundary](./gilbreath-moving-fronts-period-64-and-minimum-heights.md): conditioning on first return preserves the asymptotic above without identifying first return with arbitrary late contact.
 
-Next exact test: count the second endpoint stratum (exactly two B's spent) and compare distinct Hamilton values, not just successful inputs.
+Next exact test: compare distinct Hamilton values, not just successful inputs.
