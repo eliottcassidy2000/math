@@ -1,0 +1,16 @@
+# Exact precision of the dyadic invariant seam
+
+The [dyadic split/no-split criterion](./project-zeros-dyadic-sylow-seam-common-index-two.md) and [odd prime-power precision](https://github.com/eliottcassidy2000/abstract-structures/blob/e437bbbfa4522407cb6dfd0068f9cea4d93d34e7/abstract-concepts/odd-seam-prime-power-orbit-precision.md) combine into a full dyadic image formula. Use the same integral zero-total seam W, an odd n, 2^(a+1)|n−1, and a Sylow 2-subgroup P. Fix its vertex z and use the P-orbits of edges away from z. Write 2^s for the shortest such orbit; if there is a P-fixed edge anywhere the image is already the whole ring by coordinate evaluation and averaging.
+
+**Exact image.** In R=Z/2^a the values f(J) of invariant linear functionals form 2^min(s,a)R except in the following case: a=s≥1, the number of shortest orbits is odd, and P has a cyclic quotient of order 2^a whose kernel contains every interior-edge stabilizer. In that case the image is 2^(a−1)R, exactly one extra binary digit. The image for P equals the image for H by averaging over odd index.
+
+**Proof.** As in the split criterion, represent a reader by coefficients f(e); invariance means f(ge)−f(e)=c(g), common to all edges, and c kills every edge stabilizer. Any such c is realized by choosing an arbitrary base coefficient per orbit. Constants per orbit contribute exactly the ideal 2^min(s,a)R. If the image of c has size 2^b with b≥1, an orbit of length 2^j has the values of its base coefficient plus a coset of that subgroup, each repeated 2^(j−b) times. Its nonconstant contribution is
+     
+     2^(j−b) · 2^(a−b) · [2^b(2^b−1)/2]
+       = 2^(a+j−b−1)(2^b−1).
+     
+This vanishes mod 2^a unless j=b, when it equals 2^(a−1). Since b≤min(a,s), the only possible nonzero contribution is from shortest orbits with j=b=s. It can enlarge the constant ideal only at a=s, and it does so iff the number of shortest orbits is odd and such a character exists. The case c=0 contributes only the constant ideal.
+
+**The nine-point example.** Let eight vertices form a regular C8 orbit, fixing the ninth. The cyclic diameters form exactly one shortest edge orbit, of size four. The three other edge orbits have size eight. The quotient C8→C4 vanishes on the stabilizer of every edge. At modulus four the invariant image is therefore {0,2}. Replace C8 by the regular elementary abelian group C2³, still fixing the ninth. For each nonzero displacement the unordered pairs form a single orbit of length four. There are seven such orbits, but no cyclic quotient of order four, so the precise image becomes {0}. The two charts have the same shortest-orbit size and the same no-split verdict, yet differ by one *actual* dyadic read. An explicit reader in the cyclic example gives diameters coefficients 0,1,2,3 in cyclic order and gives each eight-edge orbit the repeated list 0,1,2,3,0,1,2,3. Its value on J is 2 mod 4, and translating adds a constant, invisible on W.
+
+This is the reduced integral regular-factor seam, not the full mod-2 incidence kernel, not numerical coincidences among 4,8,9, and not arithmetic Frobenius gluing.
