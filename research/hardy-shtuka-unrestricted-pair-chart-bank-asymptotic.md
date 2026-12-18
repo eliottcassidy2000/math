@@ -25,3 +25,9 @@ U(n) = sum_{p^h≤n−1, h≥1} (n−p^h).
 The omitted small primes and proper powers contribute at most O(n^(3/2)/log n) in total. Partial summation with the prime number theorem gives sum_(p≤n)(n−p)~n²/(2 log n). This yields the claimed leading term and additive shortfall without assuming that different small primes cannot share a chart.
 
 The result concerns checks equivalent to *all pairs*, not the stronger demand that they force global polynomial integrality. For example a two-puncture Smith factor can survive even after all pairs pass, as in the [unit-distance example](https://github.com/eliottcassidy2000/math/blob/5890d3ab27c3e5bf2f6c6a098dde2d8d046407d3/research/hardy-shtuka-two-mark-punctures-exact-obstruction.md).
+
+### Tighter explicit bounds without keeping redundant prime-power edges
+
+For each prime p≤n−1, run Kruskal on its prime-power edges in **descending exponent** order, keeping only edges that join distinct components. At every exponent h, the edges of length exactly p^h already connect each class modulo p^h when all such edges are allowed. Kruskal therefore retains the needed connectivity at every level. Each prime uses exactly n−p edges. Taking their union yields the sharper upper bound `sum_{p≤n−1}(n−p)`.
+
+For a sharper lower bound, for every prime p define q_p to be its smallest power strictly larger than sqrt(n−1), and retain it only if q_p≤n−1. The q_p-level clusters require n−q_p selected edges. Since q_p q_l>n−1 for different primes, no edge can serve two of these requirements. Thus `sum_{p:q_p≤n−1}(n−q_p)` is a valid lower bound, including the higher-layer contributions of smaller primes. The gap between these tightened bounds is `sum_{p≤sqrt(n−1)}(q_p−p)` (every such q_p≤n−1), still O(n^(3/2)/log n).
