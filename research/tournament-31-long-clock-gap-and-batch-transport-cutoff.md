@@ -1,6 +1,6 @@
 # Long majority clocks: at most nine replacements for one port, eleven for a batch
 
-Take a homogeneous progression packing on either of the two 155-cycles in the [named majority-pair decoder](./tournament-31-mixed-majority-cycle-decoder.md). Keep that packing fixed and assume it contains at least 43 progressions. Then no gap outside its occupied pair vertices has 20 vertices. If it has exactly 43 progressions, its 26 holes lie in at least three gaps. Consequently the [stable-gap single-port bound](./tournament-31-mixed-cycle-port-dependence-stable-gap-factorization.md) improves to **9** replacements, and any size-preserving batch to **11**. These are upper bounds on local repairs; no claim of sharpness or attainment of the complete named reserve is made.
+Take a homogeneous progression packing on either of the two 155-cycles in the [named majority-pair decoder](./tournament-31-mixed-majority-cycle-decoder.md). Keep that packing fixed and assume it contains at least 43 progressions. Then no gap outside its occupied pair vertices has 20 vertices. If it has exactly 43 progressions, its 26 holes lie in at least three gaps. Consequently the [stable-gap single-port bound](./tournament-31-mixed-cycle-port-dependence-stable-gap-factorization.md) improves to **9** replacements, and any size-preserving batch to **10** with the four-gap refinement below. These are upper bounds on local repairs; no claim of sharpness or attainment of the complete named reserve is made.
 
 ## Two independent three-dimensional tests on a one-dimensional gap
 
@@ -50,3 +50,53 @@ function cutoffs(E,es,edgeBy,TE,bank,fill){
 }
 ```
 The result is `[[1,22,0,0],[2,0,0,0]]`. Clock indices 1 and 2 correspond to physical multipliers 3 and 5. The replay intentionally keeps all orientation phases; averaging the layer counts or physically permuting clocks would not preserve the named test.
+
+## Sharper batch cutoff: ten, using all four-gap shapes
+
+At exactly 43 progressions, the 26 uncovered pair vertices in fact occupy **at least five gaps** on each long clock. For three gaps, enumerate three positive lengths totaling 26 and the two successive positive separating gaps on the oriented cycle, with a positive terminal gap. Anchor the first start by translation to one of five phases. Prefix XORs and charge sums give both tests in constant time. No three-gap leave passes either combined check, on either clock.
+
+For four gaps, decompose the first two runs and the last two runs. Index every first pair of runs by remaining hole count, endpoint XOR and charge; test the complementary last two runs. Enforce that the second run ends strictly before the third starts and that the final gap is nonempty. There are **44** cheap-check survivors over the five anchor phases for multiplier 3, with counts (6,6,15,10,7), and **4** for multiplier 5, with counts (0,2,0,1,1). None satisfies the integral progression inverse. The counts are rooted phase representations. They need not be distinct up to changing which gap is the first.
+
+The [exact local diameter](./tournament-31-fixed-barrier-exact-local-diameter.md) is floor(E/2) if the two states can choose any common incoming port count, where E=holes−gaps. At 43 progressions, E≤26−5=21. At 44 progressions the length-20 exclusion requires at least two gaps for its 23 holes, again E≤21; with at least 45 progressions there are at most 20 holes. Therefore for any of the named packings with at least 43 fixed progressions, a size-preserving repair replaces at most **ten** old mixed triangles.
+
+The following is the core of the four-run replay after the same named initialization. Here `runStart` and `info` are the traversals and actual pair addresses used above:
+```js
+return [1,2].map(c=>{
+const C=runStart(c);let q=[];
+for(let ph=0;ph<5;ph++){
+ const R=Array.from({length:155},(_,j)=>C[(ph+j)%155]), X=[0],W=[0];
+ for(const e of R){let [a,b]=info(e);X.push(X.at(-1)^a);W.push(W.at(-1)+b);}
+ const x=(j,k)=>X[j]^X[j+k],w=(j,k)=>W[j+k]-W[j];
+ const key=(s,h)=>s*33+mod33(h);
+ let n3=0,n4=0,g3=0,g4=0,first=null;
+ function test(arcs){const H=arcs.flatMap(([st,l])=>R.slice(st,st+l)),F=fill(c,H);return !!(F&&F.length===43);}
+ for(let a=1;a<=24;a++)for(let b=1;b<=25-a;b++){
+  const d=26-a-b;
+  for(let j=a+1;j+b+1+d<155;j++)for(let k=j+b+1;k+d<155;k++){
+   if(x(0,a)^x(j,b)^x(k,d))continue;
+   if(mod33(w(0,a)+w(j,b)+w(k,d))!==11)continue;
+   n3++;if(test([[0,a],[j,b],[k,d]])){g3++;first??=[[0,a],[j,b],[k,d]];}
+  }
+ }
+ const tab=Array.from({length:27},()=>new Map());
+ for(let a=1;a<=23;a++)for(let b=1;b<=24-a;b++){
+  const t=26-a-b;
+  for(let j=a+1;j+b+t+3<=155;j++){
+   const k=key(x(0,a)^x(j,b),w(0,a)+w(j,b));
+   const X=tab[t]; if(!X.has(k))X.set(k,[]);X.get(k).push([a,b,j]);
+  }
+ }
+ for(let z=2;z<=24;z++)for(let d=1;d<z;d++){
+  const f=z-d;for(let k=4;k+d+1+f<155;k++)
+  for(let m=k+d+1;m+f<155;m++){
+    const k0=key(x(k,d)^x(m,f),11-w(k,d)-w(m,f));
+    for(const [a,b,j] of tab[z].get(k0)??[]){
+      if(j+b>=k)continue;n4++;
+      if(test([[0,a],[j,b],[k,d],[m,f]])){g4++;first??=[[0,a],[j,b],[k,d],[m,f]];}
+    }
+  }
+ }
+ q.push([ph,n3,n4,g3,g4,first]);
+}
+return [c,q];});}
+```
