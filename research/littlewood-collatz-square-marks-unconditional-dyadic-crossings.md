@@ -1,0 +1,15 @@
+# Every square-sum Collatz mark charges a distinct downward band crossing
+
+A marked step x→y in the positive odd-to-odd Collatz map has x+y=t². Write a=v₂(3x+1), so x=(2^a t²−1)/(2^a+3). Use the [ordinary square-exit calculation](https://github.com/eliottcassidy2000/math/blob/9fd6a463704c6ca5050323c1bc6f3900e6352133/research/collatz-ordinary-square-exit-separation-and-cycle-budget.md): a is even; the image of a marked edge is 1 mod 3; and a source with an odd predecessor is 2 mod 3 with 3|t.
+
+Suppose x has predecessor z with halving exponent b, and z itself has an odd predecessor (as every site of an odd cycle does). Then z≠0 mod 3, so 2^b x−1=3z is divisible by 3 but not by 9. It follows that b is odd. Moreover, x ≡ −(2^a+3)^−1 mod 9, and
+```
+2^b x−1 ≡0 (mod 9)  iff  2^b ≡ −2^a−3 (mod 9)  iff  b ≡ a−1 (mod 6).
+```
+The last equivalence follows by trying a=0,2,4 mod 6, for which the right hand powers are respectively 2^5,2^1,2^3 mod 9. Thus the incoming exponent is odd and avoids exactly the residue a−1 mod 6 as far as these two 3-adic digits are concerned.
+
+In particular at a=2, the incoming b is at least 3. It drops from z to x by at least one dyadic band: (3z+1)/8≤z/2. At a≥4, the marked edge itself drops by at least two dyadic bands: (3x+1)/16≤x/4. Here a band may be [2^i M,2^(i+1)M) with any fixed positive M. Assign the first type its *incoming* edge, and the second type its *outgoing* edge. A collision between these two assignments would require adjacent marks, which is impossible (the first mark lands at 1 mod 3). Same-type assignments are automatically injective.
+
+Therefore if an odd cycle has m₂ marks with a=2 and m₊ marks with a≥4, it has at least m₂+m₊ distinct downward edges and at least m₂+2m₊ units of downward band displacement. Its upward displacement must match, and each upward edge gains at most one band. In particular the total number of crossing edges is at least 2m₂+3m₊. This does not need a minimum cycle height, a finite mechanical-word horizon, two nearby marks, or double-counting allowances. The [256-step same-band test](https://github.com/eliottcassidy2000/math/blob/c935d7c9699393e9a40c32571cc00cb59514979e/research/collatz-no-close-square-exits-in-one-dyadic-band.md) motivated the question; the first-hit anchor turns out to be one transition *before* the cheap mark, not at the next mark. This gives no lower density of marks and does not exclude an unmarked cycle.
+
+The smallest incoming exponent allowed for a=2 is attained on the actual branch 657→493→185→139 with exponents 2,3,2; 185+139=18². This really needs the two-predecessor hypothesis for this particular mark: 18→9→7 gives the square 9+7=16 but 18 is even and is not an accelerated odd predecessor; 9 has no such odd predecessor. More pointedly, the odd branch 3→5 cannot lead to an a=2 mark at 5, since the root test at 5 fails. If the mark has just one odd predecessor, that predecessor can be divisible by 3 and the mod-9 veto then need not hold; e.g. 123→185→139 has incoming exponent 1.
