@@ -1,0 +1,23 @@
+# Binary verifier periods and a shared optimal face with long transient
+
+The [Fibonacci construction](https://github.com/eliottcassidy2000/math/blob/a7bf46373b4f8f7fe2efac2ea69d7212ed701cf2/research/fibonacci-verifier-exponential-period-and-transient.md) makes exponential periods and combines two disjoint banks for an exponential preperiod with eventual period one. A binary construction realizes **every** exact-level generator q≥1, and a shared optimal face realizes the consecutive pair ⟨q,q+1⟩ using only **2 ceil(log₂ q)+6 probes** for q≥2. The fractional slope remains two. The least eventual period is one and the first level from which the defect stays zero is exactly q(q−1).
+
+Use the [singleton multicover](https://github.com/eliottcassidy2000/math/blob/1e6cd784ce1fc90e3d4703f1334e588ecdd0909b/research/singleton-multicover-least-period-and-semigroup-realization.md): a level-k cover makes every rival failure support have weight at least k, with nonnegative integer multiplicities. Include both every named support and its complement. With total cost 2k, all these inequalities are equalities. All constructions below have a fractional cost-two one-cover, so this is exactly the zero-defect face.
+
+## Binary capacity with a named first atom
+
+For given q, run q↦ceil(q/2) backwards until 1. Read the resulting levels forward, starting with S_1=1. Each move is S_new=2 S_old or 2 S_old−1, and the count of moves is ceil(log₂ q). Start a list of weights with w_1=1. For a doubling append the sum of all previous weights, and for a double-minus-one append the sum of all except the first. These rules give positive weights at every step: the first move is 1→2, never 1→1. Their total is q. This uses n=1+ceil(log₂ q) weights, optimal among lists that start with one unit and append at most the sum of their predecessors (the total can at most double).
+
+Represent each weight by a named pair x_i,y_i. Put the entire Y side in the support list; for each i add the exchange Y\{y_i}∪{x_i}. This makes x_i and y_i equal on the exact face. For each i>1 also add the exchange Y\{y_i}∪{x_j : j in the prescribed predecessor subset}, forcing the corresponding sum. Include all complements as usual. The normalization Σ_i y_i=k and the exchange equations force the unique ray k(w_i/q). Since the first coordinate is k/q, exact levels are precisely q times the nonnegative integers. All supports are ordinary sets of distinct probes, not multisets or signed constraints.
+
+## Share the binary chain across two generators
+
+Replace the initial pair, whose abstract weight was 1, by **two** free pairs of weights u and v. Wherever an old prescribed subset contained the first weight, use both new X-side atoms; when it omitted that first weight, omit both. The rest of the chain is literally shared. Its weights are w_i(u+v), and together with the two initial weights their total on one side is q(u+v). Finally adjoin one pair of weight v, pinned by one copy exchange and one sum exchange with the original v atom. For each level k, the exact equations are now
+```
+q u + (q+1) v = k,    u,v≥0.
+```
+Having retained both named free pairs, integral multiplicities are equivalent to u,v being integers. Conversely each nonnegative real solution gives an exact fractional cover and each integer solution gives an exact integral cover, because all supports and complements then have level-k weight. There are n+2 pairs, with at most 4n+8 supports, and **no disjoint-block product of support families is needed**.
+
+The exact-level monoid is ⟨q,q+1⟩. Its largest nonmember is q(q−1)−1: in residue j modulo q the least member is j(q+1), for 0≤j<q. This proves the claimed onset and period. With r=2 ceil(log₂ q)+6 probes, this gives exponential onset of order 2^r along powers of two, despite linear support-list size and fixed eventual period. The proof only claims the exact zero-defect set, not a formula for the positive-defect levels.
+
+For q=293 the binary totals are 1,2,3,5,10,19,37,74,147,293; the shared bank has 24 probes and onset 85,556. The use of 293 is a same-number instance, not an identification with the [13–293 Pell triangle](https://github.com/eliottcassidy2000/math/blob/6bea75d9c3cb7b9354aafe9d642a1556e4a5a489/05-knowledge/results/prime_pair_13_293_even_leg_triangle_20261204/README.md) or the Armstrong radix count. The [old Zeckendorf carrier](https://github.com/eliottcassidy2000/math/blob/fb7b1886d04a683b5015ecc77a1ba45655cc3a4e/07-reflections/goldbach-polygonal-zeckendorf-s501.md) is a useful comparison because a short digit record can encode a very large integral threshold; here the record comes from a binary equality system with named coordinates.
