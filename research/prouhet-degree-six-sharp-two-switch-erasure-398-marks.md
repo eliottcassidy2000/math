@@ -33,7 +33,7 @@ The 128 subset sums in each row are distinct. Its normalized polynomial is the p
 |193|357168648783899839709597329|33581, 562785683|
 |211|46969053550489310956387681|3797, 1804950547|
 
-Thus every pair works, exactly the condition for tolerating two whole-template deletions among four. The shared window is 596 slots; **not claimed optimal**. The templates may be translated into disjoint windows without affecting universality: translation multiplies a jump by a power of b, and after any loss the earliest surviving trimmed template has constant coefficient ±1. This proves the sharp mark bound independently of window optimization. It is not a bound on prime-weighted cancellation.
+Thus every pair works, exactly the condition for tolerating two whole-template deletions among four. The shared window is 596 slots; **not claimed optimal**. The layouts keep all three parity switches anchored at slot zero, so at least one surviving switch has constant coefficient ±1 even after two losses. For a disjoint writable layout, translate the templates and **strip the known radix powers** before taking the gcd. Without stripping these powers, raw disjoint recovery is impossible after any erasure by [the anchor-congestion argument](https://github.com/eliottcassidy2000/math/commit/f8e724e81c736e66fdaa0f478de5d1efddb76ab1). This proves the sharp mark bound independently of window optimization. It is not a bound on prime-weighted cancellation.
 
 ## Replay (JavaScript / BigInt)
 
