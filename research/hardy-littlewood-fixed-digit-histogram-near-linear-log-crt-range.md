@@ -58,6 +58,20 @@ When R≤exp(√k) this is O(exp(−c'√k)), by absorbing the factor L. For exp
 
 For the prime-pair corollary take radices in [U,2U] with U=exp(c_2 k), and use Q=4WU² for a fixed wheel W prime to b. Ignore the finitely many primes dividing W or b(b−1). Each modulus Wuv has at most two ordered presentations. There are order U²/(log U)² such pairs by the prime number theorem, whereas the number discarded is O(WU² exp(−c_1√k)). So the fraction discarded tends to zero, and each surviving modulus evaluates the complete **integer** wheel and both named radix roots with the relative error above. This proof does not cover all individual moduli, and the density-one statement on the integer carrier is still not a prime-weighted estimate. In particular it gives no account of concentration on the exceptional moduli or conversion to actual twin starts.
 
+## The power-size triangle has the full predicted integer-carrier mass
+
+Here the exceptional moduli can also be discarded in the **weighted total**, if the specified histogram is near uniform. Take k digits with each digit count differing from k/b by at most C√(k log k) for fixed C. Fix the carry suffix as before and let the expectation below be uniform on this one histogram. Fix an integer wheel W coprime to b(b−1), and let its twin-survival fraction be δ_W. Use first-depth marks at distinct primes u,v>exp(√k) with uv≤exp(γk), with γ>0 small enough for the almost-all theorem, also γ<log b. Exclude the finitely many primes dividing Wb(b−1). Then
+```
+Σ_(u,v) (log u)(log v)
+  Pr[the W twin wheel passes, u|N+1, v|N+3]
+    = δ_W (γ²/2) k² + O(k^(3/2)).
+```
+The near-uniform hypothesis is stronger than requiring two abundant digits; it is used here to bound the actual integer mass on bad moduli, not to define the good set.
+
+Partition the pairs into dyadic radix boxes with side scales U,V. Each box has O(UV exp(−c√k)) ordered exceptional pairs by the almost-all theorem, since an admissible product modulus Wuv has at most two presentations. For the unconditioned k-digit block a specified root mod uv has probability at most 1/(uv)+b^(−k), regardless of the suffix. Stirling's formula gives the stated histogram unconditioned probability at least k^(−C') (expand the multinomial entropy about the uniform vector). Thus on the fixed histogram, even for the exceptional moduli, the probability of the two marks is at most k^(C')(1/(uv)+b^(−k)). The wheel can only reduce it. Since UV≤exp(γk), the exceptional total in each box, weighted by the log radices, is stretched-exponentially small after absorbing polynomial factors. There are O(k²) boxes. This proves that the actual integer-carrier mass on the discarded moduli is negligible, not only their hypothetical main terms.
+
+On the remaining moduli apply the density-one relative error. The independent CRT main term for each pair is δ_W/(uv); each named mark individually avoids the twin-forbidden roots at its radix. Finally ∑_(p≤x) log p/p=log x+O(1) follows from the divisor identity for log(⌊x⌋!) and the elementary Chebyshev bound, after removing higher prime powers. Applying it twice gives the area of log u,log v>√k with log u+log v≤γk, namely (γk−2√k)²/2 with O(k) error; the equal-radix terms are negligible. This is the stated main term. **No prime indicator is present on N or N+2.** Inserting those indicators still requires the missing arithmetic argument.
+
 ### Shell audit
 
 ~~~js
