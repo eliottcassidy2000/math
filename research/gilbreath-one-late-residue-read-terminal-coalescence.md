@@ -10,7 +10,7 @@ Before reading anything, represent the candidates as a finite union of progressi
 
 For example at p=31469 and M=8, with the initial congruence given, the entire unobserved state at row 50 is {0,8,16,...}. Driver 2 takes it to {2} ∪ {6,14,22,...}. The true residue is 2 at row 51, forcing the exact value 2. Thus one read replaces eight for this endpoint even though the online policies had the same last read index.
 
-For arbitrary integer replacements, the first-fold reflection requires adding the second canonical congruence class 2q−p modulo M, where q is the penultimate prime. Omitting it would silently assume an extra first gate read. At M=3, through 139999, 13002 of 13005 endpoints collapse with a single paid read also in this larger domain. The three exceptions are 17, 23 and 47. They truly need two mod-3 output reads for apex certification: for each possible single row, a wrong-apex label matches that row. To check the claim exhaust these three small prefixes using absolute inputs up to one whole modulus beyond the sum of all drivers; further labels have the same residue traces as a tail representative and their apex is already wrong. The pairs of rows (1,5), (1,7), (1,5), respectively, suffice.
+For arbitrary integer replacements, the first-fold reflection requires adding the second canonical congruence class 2q−p modulo M, where q is the penultimate prime. Omitting it would silently assume an extra first gate read. At M=3, through one million, 78490 of 78493 endpoints collapse with a single paid read in this larger domain. The latest chosen row is 85 at 841541. The three exceptions are 17, 23 and 47. They truly need two mod-3 output reads for apex certification: for each possible single row, a wrong-apex label matches that row. To check the claim exhaust these three small prefixes using absolute inputs up to one whole modulus beyond the sum of all drivers; further labels have the same residue traces as a tail representative and their apex is already wrong. The pairs of rows (1,5), (1,7), (1,5), respectively, suffice.
 
 ## Streaming check
 ```js
@@ -26,6 +26,6 @@ for(let j=0;j<D.length;j++){let b=D[j];t=Math.abs(t-b);DS.push(t);if(f||p<13)con
 return {N,M,yes,fail:no.length,first:no.slice(0,15),latest};
 }
 console.log(run(1000000,3,195),run(1000000,8,195));
-console.log(run(139999,3,100,true));
+console.log(run(1000000,3,195,true));
 ```
 The stream stores only the initial driver rows, since tested coalescence occurs before the truncation. This is exact observation of one fixed-coordinate diagonal, not a prime-density assumption.
