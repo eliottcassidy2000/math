@@ -36,3 +36,30 @@ if(all!==80||bin[0]!==40||bin[2]!==40)throw Error("blind sampler census");
 ```
 
 This is a statement about the first binary digit and exact synthetic lists. It does not control the distribution after primality is imposed, does not treat higher digits as independent, and does not change the mark bound for recovering the radix gcd.
+
+## Three or more symbols: only coordinate pins attain equality
+
+The odd-block branch is specific to a binary alphabet, not to characteristic two. For the [all-nonzero-transport version over F_q](https://github.com/eliottcassidy2000/abstract-structures/blob/89d226d913e9d2ba27e667aad31d9280757a8b33/abstract-concepts/prouhet-blind-erasure-all-thresholds-and-hadamard-boundary.md), q>2, with d=n−e−1, every optimal law on q^(n−d) boards is uniform on a coordinate subcube with exactly d pins. This also holds for nonnegative functions on an arbitrary q-symbol product of interaction degree at most d (the sum of components depending on ≤d coordinates).
+
+**Induction and the exact point where the alphabet matters.** Split along any coordinate. Differences of slices have degree at most d−1. If a slice vanishes, every nonzero slice itself has degree at most d−1; one such slice already needs q^(n−d) points, so equality allows exactly one and the split coordinate is pinned. If none vanishes, add the q lower bounds q^(n−1−d), so at equality every slice is a scaled codimension-d pinned cube by induction. The edge cases d=0 and d=n are immediate. In each remaining coordinate split the real function space into constants and centered functions. A pinned cube's top component is supported on the set of d pinned coordinates and is a nonzero scalar times the simple tensor of the centered point indicators at those coordinates. Since the difference of any two slices has no top component, these tensors agree. A simple tensor identifies each factor up to a nonzero scalar. On an alphabet of size >2, centered point indicators at different symbols are not proportional: evaluate at a third symbol to force proportionality constant 1, then at a pinned symbol to contradict equality. So both the pin set and the pin assignments agree in all slices, and their scalar weights agree as well. This proves the claim. On two symbols the centered point indicators are negatives, so the proportionality argument gives precisely the room for the odd tied blocks above.
+
+The theorem requires all independently chosen nonzero weights in the finite-field test. Plain unweighted sums are a different sampling problem. As an independent check, enumerate all 27-choose-9 ternary supports for three groups with one possible erasure. There are exactly nine, one for each choice of the pinned coordinate and its pinned symbol:
+```js
+function ternary(){
+const q=3, n=3, N=27, V=Array.from({length:N},(_,x)=>[x%3, Math.floor(x/3)%3, Math.floor(x/9)]);
+const M=[];
+for(const a of V){let i=a.findIndex(v=>v!==0);if(i<0||a[i]!==1||a.filter(Boolean).length<2)continue;
+ const masks=[0,0,0];V.forEach((x,j)=>masks[x.reduce((s,v,k)=>s+v*a[k],0)%3]|=1<<j);
+ M.push(masks);}
+const pc=v=>{v-=((v>>>1)&0x55555555);v=(v&0x33333333)+((v>>>2)&0x33333333);return (((v+(v>>>4))&0x0f0f0f0f)*0x01010101)>>>24;};
+let census=0;
+function go(j,k,S){if(k){for(let x=j;x<=N-k;x++)go(x+1,k-1,S|1<<x);return;}
+ for(const [a,b] of M)if(pc(a&S)!==3||pc(b&S)!==3)return;
+ if(![0,1,2].some(i=>[0,1,2].some(c=>V.every((x,j)=>!(S>>j&1)||x[i]===c))))throw Error("not a pin");
+ census++;
+}
+go(0,9,0);
+return census;
+}
+if(ternary()!==9)throw Error("ternary census");
+```
