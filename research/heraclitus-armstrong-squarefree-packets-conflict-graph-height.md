@@ -1,0 +1,21 @@
+# Bounded-height squarefree packets for both Armstrong twin orientations
+
+The [Ferrers inventory](https://github.com/eliottcassidy2000/math/blob/f0c0716881569434046698b41d1cbe3816020adc/research/armstrong-double-twin-ferrers-divisor-inventory.md) counts raw candidates at a fixed seed, and [Cauchy's squarefree towers](https://github.com/eliottcassidy2000/math/blob/38a546027f94c0a3bb88b44e030b30e1d341e00f/research/armstrong-double-twins-squarefree-profinite-towers.md) give arbitrary finite depth. The tower chooses each new prime beyond all earlier squared digits. A finite packet need not pay that sequential height.
+
+**Theorem.** For every m≥1 there are m distinct primes q_i≤exp(O(m)) such that the same carrier list supports locally admissible packets in both orientations: d_i=q_i upward, d_i=3q_i downward. Each orientation has an ordinary integer seed 1≤k≤exp(O(m²)) realizing every carry and exhibiting a progression on which the packet remains admissible. The integer seed need not make the forms prime. Conversely, any integer seed supporting m distinct prime carriers on either rail has log k=Ω(m log m).
+
+Put A=4(k²+1)². The packet tests the central A−5,A−3 and A+d_i²,A+d_i²+2s for s=±1, on the carry progression q_i | 2k²+1 for all i and 3 | 2k²+1 in the down orientation.
+
+Let W=8 times the product of odd primes ≤8m+8, so log W=O(m). Choose a fixed sufficiently large constant b (depending only on a Linnik exponent), and a prime r between bm and 2bm with b>16. For each of bm−1 distinct nonzero classes mod r (round b upwards to an integer), combine it with 1 mod W. [Linnik's theorem](https://arxiv.org/abs/0906.2749) gives a distinct prime q in each class, with W<q≤C(Wr)^L. For all sufficiently large m, r≤W and q≤W^(2L+1); smaller m follow by taking a subset of a larger packet, with absolute changes in constants.
+
+Draw q→p for different candidate primes if p divides one of q²+1,q²+3,9q²+1,9q²−1. Each of these four positive integers has at most a fixed D_0 distinct factors >W by its size bound. Thus every induced undirected subgraph has at most 4D_0 times as many edges as vertices, and has a vertex of degree at most 8D_0. Greedy deletion of that vertex and its neighbors yields an independent set of size at least (bm−1)/(8D_0+1). Choose b large enough, noting D_0 can be taken independent of b by the bound r≤W for large m. Keep m vertices.
+
+* At each q_i, Hensel (or just the quadratic character of −2) gives a carry root since q_i≡1 mod8. It makes A≡1 there. The central residues are −4,−2 and the digit with carrier q_i gives 1,1+2s; other digits are safe by independence in the conflict graph.
+* At primes p≤8m+8 the carriers copy the reference digits 1 and 3, respectively. At p>16 the four distinct reference quartics can cover at most 16 residues. At p=2,3,5,7,11,13 admissible k residues respectively are (0,0,1,1,0,0) up and (0,1,0,0,2,2) down. The latter also takes the carry at 3.
+* For noncarrier p>8m+8 the full 2+2m quartics cover at most 8m+8 residues; the progression modulus is a unit modulo p.
+
+CRT now imposes the listed small-prime residues and carries with period M=W∏q_i. Replacing the seed by its next lift if needed makes k at least 3 max q_i with k≤2M (indeed W>3), so the large-k digit range causes no extra obstruction. Then log M=O(m²). In the opposite direction ∏q_i ≤2k²+1 and ∏q_i≥(m+1)!, giving the stated information cost. This leaves a gap between m log m and m², and does not establish simultaneous primality or the Hardy–Littlewood triangle deficit. The exact cross-field step is to replace nested CRT domination by a bounded-outdegree conflict graph, not to infer primality from a numerical coincidence.
+
+## Finite replay
+
+For m=1,2,3,4, scan primes q=1+aW in increasing a; accept when no edge in either direction joins a previous choice. The first accepted a-lists are (1), (1,3), (6,13,18), (1,4,5,8). Check small-prime residues by direct substitution, and at a carrier use A=1 and the four divisibility tests above. No large-prime scan is needed because all remaining primes cost at most the total polynomial degree.
