@@ -56,3 +56,16 @@ for(const b of [0,1,2]){
 - The [Fermat–Collatz signed table](https://github.com/eliottcassidy2000/math/blob/eb77c0c8c7d018d09a782156316479985ca4c6f4/research/fermat-offset-collatz-signed-table-and-bott-resonance.md) provided the method: derive a real sign after reducing only where the two candidate signs are injectively distinguished. The integer return equation is an additional calculation, not a transfer of its exponent.
 - The [prime-ending circulation register](https://github.com/eliottcassidy2000/abstract-structures/blob/main/concepts/prime-ending-circulation/README.md) keeps a reference endpoint when recovering the other directed imbalances. The choice of a different period origin here similarly translates the forbidden residue set without changing its largest gap.
 - The [cap-153 pair (15,96)](https://github.com/eliottcassidy2000/math/blob/3ac8b7ad1441d61f53461e7d9fc03f6203e972b1/research/gilbreath-cap153-former-cycle-pair-all-wheel-and-finite-prime-exclusion.md) lands exactly on the all-divisible chart, not on the two-rail theorem. This isolates why that obstruction needed wheels beyond 3.
+
+## Second tier: a five-wheel repair for some all-divisible rails
+
+Independently of the mod-three type, if 5 does not divide a and b/a≡±2 (mod 5), the same conclusion of logarithmic length holds, with coefficient **12** instead of 6. This covers some genuine all-divisible-by-three rails. Work in the same pair state but scale x and P by a inverse mod 5. Reversal of all the normalized x,P residues interchanges b/a=2 and -2, so take 2. The two midpoint/start checks are now P+2x+2be≠0 and Q=P+4x+2b≠0. The only nonsingleton strongly connected components, in their internal cycle order, are:
+```
+011 -> 124 -> 011                          (source)
+104 -> 043 -> 133 -> 044 -> 104            (middle A)
+141 -> 031 -> 142 -> 002 -> 141            (middle B)
+111 -> 024 -> 111                          (sink)
+```
+Source can go to either middle; each middle can go to sink; neither middle can go to the other. All singleton components have no self-loop, since e alternates. The short cycles have opposite physical steps and give four-gap rails as before. The long cycles have signs --++ or a cyclic rotation/reversal thereof and give eight-gap rails, with low values z+a,z,z-a,z. For the eight-gap rails each period has prime advance S=8(2z+b), and the pair-start offsets include two separated by S/4 (the pairs with low z advance 4z+2b). For the first prime p not dividing S, those two forbidden residues on the normalized index clock differ by 1/4 mod p. Their shorter circular separation is at least (p-1)/4, so the largest blind arc is at most (3p+1)/4. This gives (6+o(1)) log H gaps on the middle rail, since S≤16H; the other two cost (3+o(1)) log H each. Again either all-wheel admissibility or prime start greater than 16H+1 suffices. This proof does not cover the other five-wheel ratios or the case where 5 divides a.
+
+Finite certificate: use the same replay at p=5 by changing the next-state filter to (y−x mod 5)∈{1,4} and replacing the valid-state and Q expressions by the displayed five-wheel formulas. Mutual reachability gives the four components above; all other states lie on finite acyclic connectors.
