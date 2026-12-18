@@ -74,3 +74,7 @@ for(const [cap,z] of want){
 }
 ```
 Archive lenses: [the absorbing midpoint clock](https://github.com/eliottcassidy2000/math/commit/6689df31fa2c80fa6543011d510dc98bfc83e853) keeps first-hit state distinct from an endpoint count; [adaptive weighted CRT](https://github.com/eliottcassidy2000/math/commit/2c3d749d3bddc67812aece09648598976d77bb60) explains the separate accounting of flagged erasures; [mixed rank-nine registers](https://github.com/eliottcassidy2000/math/commit/85c49da6043d16e33688d5983bf0ac1a6494879b) illustrate why two intersection registers are not recovered from separate optima. No infinite prime wall is claimed.
+
+## Least ceiling for the uncapped-optimal seven-read strategy
+
+For e=f=3, **179902501** is the least ceiling allowing seven adaptive shift reads. At that ceiling the possible first shifts of seven-read strategies are exactly {68,144,270}; the best static budget there is 9. The previous useful prime ceiling 178529537 has adaptive optimum 8, so monotonicity of proper-veto availability proves minimality. Replay as below with e=f fixed at 3; binary-search the sorted distinct labels in F, or run the two consecutive ceilings and check that the factor list contains no label between. The absolute least feasible ceiling 12037 is different: it needs 10 adaptive shifts.
