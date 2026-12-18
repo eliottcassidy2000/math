@@ -16,6 +16,10 @@ The appended apex has parity y_0+sum_i x_i mod 2. Exactly two trial symbols give
 
 In this quotient class 0 goes only to 1; class j with 1≤j≤r goes to 1 and j+1; the last class r+1 goes to 0 and 1. There is precisely one first-return path to 1 of each length 1,…,r+2, with no others. Hence the characteristic polynomial is λ^(r+2)−λ^(r+1)−…−1, giving the recurrence regardless of initial multiplicities.
 
+## The coordinate is the trailing run of extreme marks
+
+Mark 0 and 3, and leave 1 and 2 unmarked. If the most recent j symbols are marked and the preceding symbol is unmarked, the first j right-edge levels are extreme, and level j is interior: its window starts with a single interior entry followed by extremes, and successive folds keep one interior entry at the left edge. Thus the class is exactly j+1. For the entire bank, each window of length r+2 has apex 1 **iff** its Pascal parity is odd and it is not all marked. Given the first r+1 parities, requiring odd apex forces every subsequent parity by the leading coefficient 1 of the Pascal recurrence. For that fixed tape, each choice of the mark determines a unique actual symbol, and the only remaining suffix condition is to avoid r+2 consecutive marks. So at every depth the transfer is a literal bounded-run extension of the Zeckendorf code, not only a match between counts.
+
 ```js
 function right(a){let v=[a.at(-1)];while(a.length>1){a=a.slice(1).map((x,i)=>Math.abs(x-a[i]));v.push(a.at(-1));}return v;}
 const sizes=[4,14,44,128,350,914,2298,5608,13346];
