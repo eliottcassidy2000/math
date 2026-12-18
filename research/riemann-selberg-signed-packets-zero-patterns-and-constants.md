@@ -27,12 +27,19 @@ Dirichlet, Dedekind, or automorphic L-functions.
   prescribed part small in the correction norm. With the 4/5 window,
   prime packets have room because 9<(4/5)*16. Rouché controls complex
   cancellation; it does not follow from unit modulus at the primes.
-* The smallest positive integral relation in the cited first example
-  is not being claimed. Constants 64/5, 5/2, 1/64, and 1/80 refer to,
+* Constants 64/5, 5/2, 1/64, and 1/80 refer to,
   respectively, the window exponent, the truncation error exponent,
   the correction norm target, and the distance to either side of the
   zero-control box. The rational parameters are not arithmetic
   identifications with their appearances in other projects.
+* The other operative 11 is (25−3)/2: a first coordinate U of the
+  uniform sphere in R^25 has density proportional to (1−u²)^11.
+  It vanishes to order 11 at each endpoint, giving the 12 integrations
+  by parts in the correction kernel (the last integration includes its
+  boundary terms). Its even moments are (1/2)_k/(25/2)_k. In particular
+  E U²=1/25 and E U⁴=3/(25·27)=1/225, from beta integration.
+  This is a real 2–3–11 calculation in the proof's geometry, but not
+  the independent square-sum doubling escape criterion.
 * In the repo's [odd-square/prime doubling decoder](https://github.com/eliottcassidy2000/math/blob/main/05-knowledge/results/decoder_prime_square_20260925.md),
   11–25–24 occurs in every Hamiltonian path of Q_25 and {2,3,11}
   is the exact prime-doubling escape set. Those are independent
@@ -78,7 +85,7 @@ additional checks per packet are:
    σ=11/20 and b_i=19, where it equals -229/80 < -5/2.
 2. Extending the packet's k^25 sum has exponent
    σ*b_i + (25-b_i)/25 -25σ, again maximized at the same corner,
-   where it equals -1127/400 < -5/2.
+   where it equals -1129/400 < -5/2.
 3. Replacing varying p by N^b_i costs O(N^{(σ*-σ-1/5)b_i}), uniformly
    on the box. This is O(N^-3) since σ*-σ<=1/80 and b_i>=16.
    The floor cost is O(N^-b_iσ).
