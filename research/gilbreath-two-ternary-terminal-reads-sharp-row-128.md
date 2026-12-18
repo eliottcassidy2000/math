@@ -48,3 +48,7 @@ for(let p=3;p<=K;p+=2)if(S[p]){
 }
 if(count!==664574||max!==128||early!==61)throw Error([count,max,early]);
 ```
+
+## Extension to fifty million
+
+The same two-read claim holds at all **3,001,129** prime endpoints from 13 through 50,000,000. Row **165** is necessary and sufficient uniformly: at 17,051,887 the first strictly negative comparison is into row 165, and it is itself a reset. Thus the [full-residue coalescence bound](https://github.com/eliottcassidy2000/math/blob/26e377aea35481d2de3387dca5599a83c7a56a78/research/littlewood-gilbreath-mod3-terminal-coalescence-through-fifty-million.md) can be achieved with both minimum precision and two physical reads. In the replay set `K=50000000,H=165`, change the expected final count and maximum to 3001129 and 165, and test `firstNegative===165` at 17051887. This still tests terminal identifiability, not the value of the original apex. It is not an implication of full-residue coalescence for general tapes: the [two-fold 8,6 example](https://github.com/eliottcassidy2000/abstract-structures/blob/150684e3b9f6d9927d45962c4e0da9cb4108b8b6/abstract-concepts/ternary-fold-two-read-reset-versus-three-read-ledger.md) provably needs all three of its reads.
