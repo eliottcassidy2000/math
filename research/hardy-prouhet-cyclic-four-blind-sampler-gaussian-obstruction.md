@@ -57,3 +57,24 @@ for(let h=1;h<=4;h++)for(let n=1;n<=6;n++){
  }
 }
 ```
+
+## Update: the exact cyclic budget at every prime and depth
+
+The sharp [cyclic group-ring lower bound in the parallel study](https://github.com/eliottcassidy2000/math/blob/73198d3228e724bae91ee3ad9aae8532d9c2a5fa/research/prouhet-blind-unit-weight-cyclic-prime-power-board-bound.md) and the sliding-window construction combine to close **all** cyclic prime-power cases, including the previously open mod-four case of three losses and five groups. If m groups must survive up to e deletions, put n=e+1 (the number of effective groups) and d=ceil(n/(p−1)). The exact minimum for modulo p^h is **p^(h+d−1)**. The lower bound holds for arbitrary equally weighted lists and forces divisibility by this number; the upper assumes n freely mobile groups. In particular five groups with three losses need 32 boards mod 4.
+
+To attain it, pin m−n groups. Pack the n active groups into d nonempty bins of at most p−1 groups. Draw d+h−1 independent uniform base-p digits, and let every group in bin j use the same h-digit window, with lowest coefficient at index j. After deletions let c_j be the number of survivors in bin j; the first nonempty bin j has 1≤c_j≤p−1. In the weighted sum of the bin windows, the coefficient of its digit at place r has the form p^r(c_j+p·integer), because only later windows can also include that digit, at a higher place. Condition on all digits outside the first surviving window. Successively reading units through place h−1 solves for its h digits uniquely, using that c_j is a unit modulo p. No hypothesis on the *number* of nonempty bins remains.
+
+The group-ring proof gives N in the n-th power of (1−z) in the integral cyclotomic-sum quotient. The reciprocal geometric sum has its first maximal denominator-growth direction at degree p−1, yielding p^(h+d−1) | N. This is stronger than separately checking characters; the construction now attains it also when n≥p². Examples: nine effective groups need 243 boards mod 9 (the earlier construction's upper was 2,187), and seven effective groups need 1,024 boards mod 16. Coprime prime-power targets combine by CRT: lower factors multiply and independent product lists attain them, provided the effective groups are mobile in the full target. Nonlinear prime conditioning is outside this result.
+
+```js
+for(const [p,h,r] of [[2,4,7],[3,2,5],[3,2,9],[3,3,7],[5,2,11],[7,2,14]]){
+ const q=p**h,d=Math.ceil(r/(p-1)),N=p**(h+d-1),caps=Array.from({length:d},(_,i)=>Math.min(p-1,r-i*(p-1)));
+ const window=Array.from({length:N},(_,b)=>caps.map((_,j)=>Math.floor(b/p**j)%q));
+ function test(L){
+  if(L.length<d){for(let c=0;c<=caps[L.length];c++)test(L.concat(c));return;}
+  if(!L.some(Boolean))return;
+  const a=Array(q).fill(0);for(const W of window)a[W.reduce((s,x,i)=>s+x*L[i],0)%q]++;
+  if(a.some(x=>x!==N/q))throw Error([p,h,r,L,a]);
+ }test([]);
+}
+```
