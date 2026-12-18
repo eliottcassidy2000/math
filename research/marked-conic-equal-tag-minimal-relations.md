@@ -56,3 +56,17 @@ If H_C denotes the applicable series and H denotes the full plane-algebra series
     (1−Z²T²)H = H_C + Z²(1+T)/(1−Z)³.
 
 The correction Z²(1+T) is necessary because tag lowering stops at zero. It tracks unmarked q and q tagged once before a tag-two repair starts the recurring shift. For example the common-tag-two dimensions in plane degrees 0 through 6 are (0,0,1,4,9,15,22) for three marks and (0,0,1,3,6,11,18) for five marks. The factorization and lowering proof above do not depend on a finite-field computation or a new Lean replay.
+
+## What the parity changes in the fibers
+
+The presentations also determine the fibers over the original affine plane-coordinate space Spec R. Work over each residue field. Away from the cone of marked rays, the fiber is a polynomial ring in one variable: where q is a unit recover t=a/q, and on the unmarked nonvertex conic recover t from the invertible lifted coefficient of a tag-one generator. At a nonvertex marked ray every parity has the same fiber type
+
+    k[a,b,c]/(a²,ac).
+
+For the even model set q=F=0 directly. For an odd mark other than u=0, F=0 and x≠0, so d and e are eliminated by x d=y c and x e=c², leaving the same two relations. At the chosen mark u=0, set x=y=0, z≠0, F≠0. Then c=(F/z)a and e=(d²+F²b)/z, giving the same ring with d in place of c.
+
+The parity only changes the fiber at the cone vertex. Its even fiber is still k[a,b,c]/(a²,ac), with reduced plane k[b,c] and one square-zero summand a·k[b] supported on c=0. At the odd vertex the reduced plane is k[b,e], and the square-zero part is
+
+    a·k[b] ⊕ c·k[b,e] ⊕ d·k[b,e].
+
+This follows by specializing the seven quadratic monomials from the odd presentation. The nilpotents in these fibers do not mean the full algebra is nonreduced: the algebra itself sits in the domain R[t]. In particular the parity distinction is localized to the common meeting point of the marked rays, not to the generic geometry of an individual ray.
