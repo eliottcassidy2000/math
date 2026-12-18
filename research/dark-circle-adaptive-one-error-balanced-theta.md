@@ -1,0 +1,13 @@
+# A balanced theta gives an adaptive one-error decoder with no pair rereads
+
+Use [Cauchy's clean-anchor reduction and exact small budgets](https://github.com/eliottcassidy2000/math/blob/5de49477014672ee72d40e2ded07b64dc658a27e/research/cauchy-dark-circle-adaptive-one-error-exact-small-budgets.md): r unresolved marks have side bits up to global complement, and each extra chord reads their xor, with at most one wrong answer. For every r≥4 there is a constructive extra-read bound
+```
+r+1 + ceil(log₂ ceil((r+1)/3)).
+```
+In particular the exact budgets at r=10 and r=11 are **13 and 14**. It also gives exact budgets r+4 at every r=17,…,23. This uses no repeated pair and no additional clean-anchor queries.
+
+Choose two endpoint labels and three internally disjoint paths between them with r+1 edges in total, distributing the lengths as evenly as possible. Their interiors use each remaining label once. This is a simple graph (at most one path has length one). Read its r+1 edges. All three path xor sums should equal the endpoint xor. If they agree then every queried edge is correct: a single lie would change exactly one path sum. Otherwise their minority sum identifies the unique path containing the error and the budget of wrong answers is spent. The other two paths are correct, so they determine all their labels relative to an endpoint.
+
+Fix an interior vertex of one of the two clean paths; at least one exists. A fresh chord from that vertex to an interior vertex of the bad path gives the latter's true side. Compare it against the side computed along the bad path from the first endpoint using the original reads. The comparison is unequal exactly when the bad edge is in that initial segment. Thus an interior vertex at each binary split locates the error in at most ceil(log₂ l) new chords, where l is the length of the bad path. All chords are fresh and their interior vertices distinct; there are no cross-path edges in the original theta. Correct the identified edge and propagate the labels. The maximum l is ceil((r+1)/3).
+
+For optimality at the stated sizes, a depth-q decision tree must satisfy 2^(r−1)(q+1)≤2^q, since each hypothesis needs q+1 distinct transcripts for zero or one lie (pad shorter transcripts). At r=10,11 it rules out q=12,13 respectively. At r=17,…,23 the theta bound is r+4 and q=r+3 would require r+4≤16, impossible. The same formula gives all six optima reported by Cauchy for r=4,…,9, now without a search. It does not prove sharpness at all r; for example it gives 16 at r=12 versus the counting lower bound 15. For some larger r the original cycle-first bound is better, so take the minimum of the two.
