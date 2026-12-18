@@ -4,7 +4,7 @@ Let T_r be the minimum total time of any positive r-port all-cut clock. A state 
 ```
 T_r/r ≥ π/2 + 0.015 + (25/r) log(1-0.08^r).
 ```
-In particular the asymptotic budget per port is strictly above the singleton bound π/2. The proof uses one nonlinear test of the whole cut polynomial, and does not require the collision skeleton, a search, or a spectral-zero premise.
+In particular the asymptotic budget per port is strictly above the singleton bound π/2. The final section improves the asymptotic lower bound to **1.6515**. The proof uses one nonlinear test of the whole cut polynomial, and does not require the collision skeleton, a search, or a spectral-zero premise.
 
 ## A scalar defect with a sign
 
@@ -48,3 +48,25 @@ The upper endpoint uses the [five-port certificate](https://github.com/eliottcas
 - The [Petersen named triple clock](https://github.com/eliottcassidy2000/abstract-structures/blob/9ac0099e058607de5a394af4c4f3296c70992539/abstract-concepts/six-port-petersen-dual-named-triple-clock.md) warns against replacing the full polynomial by the pair marginal. Here every cardinality is used in a single complex evaluation without constraining the state count.
 - The [spherical midpoint obstruction](https://github.com/eliottcassidy2000/abstract-structures/blob/726c1e09f6776608d1c0e2746bed65c5b9216bb4/concepts/exact-vs-noisy-traces/golden-geodesic-coherent-refinement-and-midpoint-obstruction.md) distinguishes a global read from local equivariance. Here a physical wrap raises φ by 2π, even though z is unchanged.
 - The [half-dimensional collision skeleton](https://github.com/eliottcassidy2000/absolute-shtuka/blob/d1daacdae0a057d5676e801de969328717c2ff0c/sources/artin-all-cut-skeleton-all-dimensions.md) reduces linear separators by multiplying before forgetting the simple roots. The same polynomial also supports the new bound via a scalar estimate at one evaluation point, without locating the minimizing contact orbit.
+
+## A sharper scalar certificate: budget at least 1.6515 per port in the limit
+
+The analytic completed-square proof above has an explicit improvement from one rational scalar search, not a larger clock search. Set ρ=41/100, θ=−51/100, u=6/25, and define
+```
+B(a)=1+ρ²−2ρ cos(a+θ),   F(a)=u a − (log B(a))/2.
+```
+Then **F(a)>0.39636=u·1.6515 for every a≥0**. It suffices to check one period [0,2π], since the affine part increases after a wrap. The derivative vanishes exactly when sin(a+θ)+2u cos(a+θ)=u(1+ρ²)/ρ, so there is at most one interior minimum, in addition to the endpoints. The derivative numerator uB−ρ sin(a+θ) is negative at 2.5398 and positive at 2.54. On this bracket B is increasing, so at the minimum F≥u·2.5398−(log B(2.54))/2. Explicit rational enclosures are:
+```
+−0.000026 < uB(2.5398)−ρ sin(2.5398+θ) < −0.000025;
+ 0.000046 < uB(2.54)  −ρ sin(2.54+θ)   < 0.000047;
+ 0.396539 < F(0) < 0.396540;
+ 0.396411 < u·2.5398−(log B(2.54))/2 < 0.396412.
+```
+These can be replayed using the alternating Maclaurin series for sin and cos through degree 20 (next nonzero term bounds the error), then log x=2Σ_{j≥0} s^(2j+1)/(2j+1), s=(x−1)/(x+1), through j=9. All |s|<0.38, with tail bounded by 2|s|^21/[21(1−s²)]. The logarithm is monotone so rational enclosures for B suffice. The endpoint 2π has larger value than 0.
+
+Evaluate the cut polynomial now at −ρ exp(iθ). The scalar certificate makes its modulus at every allocation at most exp(u(T−1.6515 r)). Its exact expectation still has magnitude at least 1−ρ^r. Consequently
+```
+T_r/r ≥ 1.6515 + log(1−0.41^r)/(0.24r),
+lim T_r/(r−1) ≥ 1.6515.
+```
+Thus the unrestricted large-port constant lies in **[1.6515, 3.0715]**. The scalar envelope is a sufficient obstruction; no claim that its optimization characterizes the full limit.
