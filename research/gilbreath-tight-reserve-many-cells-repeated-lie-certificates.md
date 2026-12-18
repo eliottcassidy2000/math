@@ -22,7 +22,20 @@ Give each minority vertex q−deg_H(v) private majority leaves, counting each ph
 
 For odd q use (q−1)/2 copies of a spanning path. For even q≥4 use (q−2)/2 copies of the path and one matching: on a path numbered 1,…,t pair i with i+floor(t/2)+1 for i=1,…,floor((t−1)/2). Any contiguous interval containing a matched edge includes an unmatched middle vertex. So on an interval S the matching contributes at most floor((|S|−1)/2). For noncontiguous S the path has at least two components and loses at least one edge per copy, absorbing the possible extra half of a matching edge. The maximal degree is at most q and the total number of private leaves is the stated sufficient majority size. For t=4,e=2 one simply uses a path of three internal reads and six private-leaf reads.
 
-If the full tape is tight across multiple lanes and reads must be invariant within each lane, the exact budgets add: an adversary lowering a single lane is sufficient to break the total, and any bad total necessarily lowers at least one lane. The formula is not claimed for the distinct-comparison-only case or for small e relative to t.
+If the full tape is tight across multiple lanes and reads must be invariant within each lane, the exact budgets add: an adversary lowering a single lane is sufficient to break the total, and any bad total necessarily lowers at least one lane. The formula is not claimed for small e relative to t.
+
+## Distinct comparisons in the same parameter range
+
+For e≥2, e≥t−2, and q=e+1, the exact budget with **no repeated comparison** is
+```
+max( t+ceil((t+1)e/2), tq−binom(t,2) ).
+```
+It suffices to have tq−2I* private majority sites, where I* is the smaller of binom(t,2) and floor((q−1)(t−1)/2). The additional lower bound comes from the singleton cuts and I≤binom(t,2). Use the preceding private-leaf construction with |E(H)|=I*, but now choose H simple:
+- For q≥t+1 take H=K_t. Then 2e_H(S)=|S|(|S|−1)≤(q−1)(|S|−1).
+- For q=t remove a matching of floor(t/2) edges from K_t. The constraint is automatic on proper S; the full-set constraint follows from the number removed.
+- For q=t−1 (so t≥4) remove a spanning path of t−1 edges from K_t. The constraint is automatic up through |S|=t−2. For |S|=t−1 at least t−3 path edges remain inside S, which is at least ceil((t−2)/2), the number that must be missing from the clique. The full-set constraint is equality.
+
+So repetitions do not improve the cost for e=t−2,t−1,t in this range, and do improve it for e>t (except the trivial one-minority case, not in the theorem). At t=4,e=6, the optimum is 19 with repeated queries and 22 with distinct queries.
 
 ## Adjacent-bank robustness without max-plus convolution
 
