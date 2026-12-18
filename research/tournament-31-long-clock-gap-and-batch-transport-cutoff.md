@@ -1,6 +1,6 @@
-# Long majority clocks: at most nine replacements for one port, eleven for a batch
+# Long majority clocks: at most seven replacements for one port, ten for a batch
 
-Take a homogeneous progression packing on either of the two 155-cycles in the [named majority-pair decoder](./tournament-31-mixed-majority-cycle-decoder.md). Keep that packing fixed and assume it contains at least 43 progressions. Then no gap outside its occupied pair vertices has 20 vertices. If it has exactly 43 progressions, its 26 holes lie in at least three gaps. Consequently the [stable-gap single-port bound](./tournament-31-mixed-cycle-port-dependence-stable-gap-factorization.md) improves to **9** replacements, and any size-preserving batch to **10** with the four-gap refinement below. These are upper bounds on local repairs; no claim of sharpness or attainment of the complete named reserve is made.
+Take a homogeneous progression packing on either of the two 155-cycles in the [named majority-pair decoder](./tournament-31-mixed-majority-cycle-decoder.md). Keep that packing fixed and assume it contains at least 43 progressions. Then no gap outside its occupied pair vertices has 20 vertices. If it has exactly 43 progressions, its 26 holes lie in at least three gaps. The refinements below give maximal gap length at most 16, so the [stable-gap single-port bound](./tournament-31-mixed-cycle-port-dependence-stable-gap-factorization.md) improves to **7** replacements, and any size-preserving batch to **10**. These are upper bounds on local repairs; no claim of sharpness or attainment of the complete named reserve is made.
 
 ## Two independent three-dimensional tests on a one-dimensional gap
 
@@ -99,4 +99,39 @@ for(let ph=0;ph<5;ph++){
  q.push([ph,n3,n4,g3,g4,first]);
 }
 return [c,q];});}
+```
+
+## Single-port refinement: no gap of seventeen
+
+The same physical tests rule out gaps of lengths 19,18,17. Fix the consecutive interval and use the following exact graph search for a completion to 26 holes. While the residual endpoint boundary is nonzero, pick a named odd site with the fewest available incident edges. At least one such edge must occur in any completion. Branch in fixed order on the first included incident edge, leaving earlier choices banned in that subtree. When the residual boundary is zero and holes remain, branch on the first included edge of the complete residual list. A nonempty completion in this case has at least three edges because it is an Eulerian simple graph. Reject whenever the number of odd sites exceeds twice the remaining number of edges. This walks every completion exactly once. At a leaf apply the mod-33 charge and the exact progression inverse.
+
+|Fixed interval|Multiplier 3: XOR and charge pass|Multiplier 5: XOR and charge pass|Binary fills|
+|---:|---:|---:|---:|
+|19|683|2|0|
+|18|10014|1180|0|
+|17|116173|12500|0|
+
+Thus the single-port chain has at most 15 edges, and even parity lowers it to at most 14. A gap of length 15 is attainable on multiplier 5: take the named 50-progression packing with leave order (0,1,2,3,4) and initial start zero. Index its blocks in the order output by the exact inverse. Delete the seven blocks numbered (15,31,11,45,27,2,33), zero-indexed. This leaves 43 progressions and contains the interval of length 15 starting at zero-indexed majority-cycle position 152 (wrap allowed). This does not imply there is a feasible incoming-port replacement of length 14 across the other clocks.
+
+Core boundary enumeration (the symbols are exactly those from the replay above; `adj` is the list of available pair indices incident to each site):
+```js
+function go(mask,q,w){
+  nodes++;if(pop(mask)>2*q)return;
+  if(!q){if(!mask&&mod33(w)===11){
+    ok++;let H=I.concat(sel.map(j=>J[j])),F=fill(c,H);if(F?.length===43){pass++;first??=[H,F];}
+   }return;
+  }
+  let L;
+  if(mask){
+   let min=Infinity;
+   for(let x=mask;x;x&=x-1){let z=31-Math.clz32(x&-x),A=adj[z],n=A.reduce((v,e)=>v+!ban[e],0);if(n<min){min=n;L=A;}}
+  }else{
+   if(q<3)return;L=J.map((_,i)=>i);
+  }
+  const T=[];
+  for(const j of L)if(!ban[j]){
+   ban[j]=1;T.push(j);sel.push(j);go(mask^D[j][0],q-1,w+D[j][1]);sel.pop();
+  }
+  for(const j of T)ban[j]=0;
+ }
 ```
