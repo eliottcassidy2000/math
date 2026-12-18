@@ -41,3 +41,30 @@ for(const [n,m,want] of [
  console.log(n,m,result);
 }
 ```
+
+## Twelve marks: the exact budget is 22
+
+To test 21 reads, choose a longest cubic path and give its center hub label 0 and its other endpoint hubs labels 1 and 2. At least one such relabeling exists for every relevant template, including a singleton if all paths are singletons. List that path first, and constrain every other path length by it. Prune a hub above the maximum possible degree `2m−3n−h+4`; also prune when the total degree deficit below four exceeds the sum of the remaining hub endpoint slots. With `v` vertices already installed and `k` remaining path-plus-hub-edge objects, the slot count is exactly `n−v+2k`. These checks can only reject an incomplete template that cannot reach the requisite degree profile.
+
+At 12 marks and 21 reads, the hub counts 3,4,5,6 give **4; 1,179; 25,081; 120,606** normalized templates, or **146,870** in all. Every one admits a two-row ambiguity. The wheel therefore attains the sharp 22-read bound.
+
+```js
+function solve(n,m){
+ const full=(1<<n)-1;let R=[];const pc=[0];for(let i=1;i<=full;i++)pc[i]=1+pc[i&(i-1)];const cuts=Array.from({length:(1<<(n-1))-1},(_,i)=>i+1).sort((a,b)=>Math.min(pc[a],n-pc[a])-Math.min(pc[b],n-pc[b]));
+ function cut(a){for(const L of cuts){let V=full,cc=0,ok=true;while(V&&ok){cc++;let q=V&-V;V^=q;let l=0,r=0;while(q){let b=q&-q,i=31-Math.clz32(b);q^=b;let w;if(b&L){if(++l>2){ok=false;break;}w=a[i]&V&~L;}else{if(++r>2){ok=false;break;}w=a[i]&V&L;}V^=w;q|=w;}}if(ok&&cc>1)return true;}return false;}
+ for(let h=3;h<=2*m-3*n;h++){
+ const A=Array(n).fill(0),D=Array(h).fill(0),U=[],E=[],L=n-h;
+ for(let a=0;a<h;a++)for(let b=a+1;b<h;b++){E.push([a,b]);for(let c=b+1;c<h;c++)U.push([1,a,b,c]);}
+ for(let k=2;k<=L;k++)for(let a=0;a<h;a++)for(let b=0;b<h;b++)for(let c=b+1;c<h;c++)if(a!==b&&a!==c)U.push([k,a,b,c]);
+ let total=0,remaining=0;const dmax=2*m-3*n-h+4;const exceeds=()=>D.some(x=>x>dmax),deficit=()=>D.reduce((v,x)=>v+Math.max(0,4-x),0);let longest=0;
+ function toggle([a,b]){A[a]^=1<<b;A[b]^=1<<a;let j=A[a]>>b&1?1:-1;if(a<h)D[a]+=j;if(b<h)D[b]+=j;}
+ function hub(i,k){if(exceeds()||deficit()>2*k)return;if(k===0){if(D.some(x=>x<4))return;total++;if(!cut(A))remaining++;return;}for(let j=i;j<=E.length-k;j++){toggle(E[j]);hub(j+1,k-1);toggle(E[j]);}}
+ function ps(v,start,k){if(exceeds()||deficit()>n-v+2*k)return;if(v===n){hub(0,k);return;}if(!k)return;for(let j=start;j<U.length;j++){const [l,c,a,b]=U[j];if(v+l>n||l>longest)break;let es=[[v,a],[v+l-1,b]];for(let i=0;i<l;i++){es.push([v+i,c]);if(i)es.push([v+i-1,v+i]);}es.forEach(toggle);ps(v+l,j,k-1);es.forEach(toggle);}}
+ for(longest=1;longest<=L;longest++){let es=[[h,1],[h+longest-1,2]];for(let i=0;i<longest;i++){es.push([h+i,0]);if(i)es.push([h+i-1,h+i]);}es.forEach(toggle);ps(h+longest,0,m-2*L-1);es.forEach(toggle);}
+R.push([h,total,remaining]);}
+ return R;
+}
+const R=solve(12,21);
+if(JSON.stringify(R)!==JSON.stringify([[3,4,0],[4,1179,0],[5,25081,0],[6,120606,0]]))throw Error('mismatch');
+console.log(R);
+```
