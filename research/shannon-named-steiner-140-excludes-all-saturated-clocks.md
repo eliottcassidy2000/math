@@ -75,7 +75,7 @@ for(let x=0;x<3;x++){const y=(x+1)%3,z=(x+2)%3, d=new Map(bank[z].map(o=>[o.e,o]
  for(const l of L[x].filter(o=>o.start===0)){
   const C=l.edges.map(i=>d.get(i)); if(C.some(x=>!x))throw Error("missing unique port");
   const base=C.map(o=>TE[o.id]);if(new Set(base.flat()).size!==15)continue;
-  const r=exact(base,es[x],[y,z],bank[y],10);pr.push([l.p,r.tally]); notify(JSON.stringify([x,l.p,r.tally,!!r.solution]));
+  const r=exact(base,es[x],[y,z],bank[y],10);pr.push([l.p,r.tally]);
   if(r.solution){const S=[...fill(x,l.edges),...C.map(o=>T[o.id]),...r.solution];const P=S.flatMap(([a,b,c])=>[id[a][b],id[a][c],id[b][c]]);if(S.length!==155||new Set(P).size!==465)throw Error("bad witness");witness={x,S};break;}
  }
  stats.push(pr);if(witness)break;
