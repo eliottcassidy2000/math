@@ -7,7 +7,7 @@ Take P with positive and negative supports
 +  1 13 38 44 75 84 102
 −  0 18 27 58 64 89 101
 ```
-These supports were found by reflecting about 51: the positive radii 24,33,51 and 7,13,38,50 have equal sums of powers 1,3,5, and the two signs use opposite reflections. Even centered moments agree automatically. This produces 14 marks and kills moments 0 through 6.
+This is Gloden’s 14-mark identity (see [Borwein, Lisoněk and Percival](https://www.cecm.sfu.ca/~pborwein/PAPERS/P163.pdf)), independently recovered here by searching reflection patterns about 51: the positive radii 24,33,51 and 7,13,38,50 have equal sums of powers 1,3,5, and the two signs use opposite reflections. Even centered moments agree automatically. This produces 14 marks and kills moments 0 through 6.
 
 For the other template take the product of `(z^t−1)` at t=1,23,31,41,47,103,107. The 128 subset sums are distinct (replay below), and all steps are odd, so the 128 unit marks split strictly by parity. Translating one support gives disjoint writable supports if needed; a power of b introduced by translation does not change the gcd, since both normalized unshifted jumps have constant term a unit.
 
