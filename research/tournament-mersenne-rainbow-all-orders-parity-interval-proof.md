@@ -2,7 +2,7 @@
 
 Kaczynski's [layer inverse and small-clock theorem](https://github.com/eliottcassidy2000/math/blob/35ab4f6e7c76df7ca759d60c6a145d66570bbb67/research/tournament-mersenne-rainbow-leave-placement-exact-small-clocks.md) left one question: why is the inverse binary for every rainbow order? The answer is an exact partition by interiors of the leave arcs, with one separate odd rail.
 
-**Theorem.** Let m≥3 be odd, N=2^m−1, and use the progressions with steps 1,2,…,2^(m−1) in Z/N, where the displayed steps are powers of two. Every positive rainbow cycle (one edge of each step, in any order) leaves a unique packing covering every other clock edge exactly once. Thus, using the [necessary rainbow theorem](https://github.com/eliottcassidy2000/math/blob/4d4ecb16f6711bd2ea562413f818e33dc19a8a19/research/tournament-mersenne-all-optimal-progression-leaves-rainbow.md), there are N(m−1)! maximum packings per fixed unit-distance clock. No quotient by rotations of the physical clock is taken.
+**Theorem.** Let m≥3 be odd, N=2^m−1, and use the progressions with steps 2^0,2^1,…,2^(m−1) in Z/N. Every positive rainbow cycle (one edge of each step, in any order) leaves a unique packing covering every other clock edge exactly once. Thus, using the [necessary rainbow theorem](https://github.com/eliottcassidy2000/math/blob/4d4ecb16f6711bd2ea562413f818e33dc19a8a19/research/tournament-mersenne-all-optimal-progression-leaves-rainbow.md), there are N(m−1)! maximum packings per fixed unit-distance clock. No quotient by rotations of the physical clock is taken.
 
 Write d_i=2^i and F_i(s) for the center indicator of step d_i. Let h_i be the start of the missing distance-d_i edge, and set E_i=1−delta_(h_i). With (Tf)(s)=f(s+1), the edge-incidence equations are
 ```
@@ -24,9 +24,21 @@ with h_m=0. For i<m those are the even points strictly inside the corresponding 
 
 Summing the incidence equations yields F_i's layer sums (N−1)/3: their cyclic equations are 2 k_i+k_(i−1)=N−1 and have a unique solution. Hence F_0=(R−(N−1)/3)/2 is 1 on the interiors with even i and 0 elsewhere. Equivalently one can first solve the invertible wrap equation over Q, propagate the solution backward around the cycle, and then apply this argument to prove it is binary. For any target layer a, translate by −h_a and rescale by 2^(−a) modulo N; this cyclically reindexes the lengths, sends the target edge to 0→1, and repeats the same partition proof. Consequently every layer is binary. The wrap inverse and backward propagation give uniqueness. The count follows by choosing the physical start of the unique step-one edge and permuting the other m−1 steps.
 
+## Locality theorem: exact cost of an adjacent swap
+
+If two consecutive leave steps have directed exponent difference g modulo m, let e be the even member of {g,m−g}. Swapping them while leaving the endpoints of their union fixed changes exactly **2^(e+1)−2 progression indicators** (symmetric difference of the two packings). It removes and adds exactly 2^e−1 triangles each. This cost depends on the exponent gap, not the surrounding order or the translation. In particular every odd clock admits adjacent swaps changing just three old triangles into three new ones.
+
+To see this, express the decoder without referring to the anchor's start. In layer a, a hole of distance 2^j contributes the points h_j+2^a v modulo N, with v odd and 1≤v<2^r, where r=(j−a) mod m is nonzero and even. Every other hole contributes nothing. This is the same strict-interior rule transported back; the starting translation cancels. Consequently all unchanged holes make identical contributions before and after a swap. Relabel the two exchanged exponents as j,k so that k−j=e mod m. At a=j, only k contributes; shifting its block by one normalized unit makes its old and new interleaved sets disjoint, for symmetric difference 2^e. At a=k, the other exponent m−e is odd, giving zero.
+
+For any other a, write r=(j−a) mod m and t=(k−a) mod m. The two even-length intervals concatenate in normalized coordinates in either order. If both are selected, the union of their odd interior offset sets is unchanged; if neither is selected, there is no change. If exactly one is selected, its half-density block slides by the length of the other. Its symmetric difference is therefore 2^min(r,t). The colors differ exactly on wraparound, where t=r+e−m ranges from 1 to e−1 (the omitted t=0 is a=k). Summing these costs gives 2^e+(2^e−2).
+
+This counts physical triples, not just holes, and is relative to a fixed unit clock. Juxtaposing the analytic inverse with this local law gives a weighted adjacent-swap presentation of the packing space. It does not assert that these swaps give shortest paths in the full Hamming metric or that cycles from distinct clocks are compatible.
+
+Parallel all-length closures: [Euler](https://github.com/eliottcassidy2000/math/blob/32d8bea04339cecf7fcd090ca56c4b4c18313ae1/research/tournament-mersenne-all-rainbow-leaves-closed-midpoint-formula.md), [Cauchy](https://github.com/eliottcassidy2000/math/blob/943903ca8541cafc2fcfad46ebd7623aa7b8702f/research/cauchy-odd-mersenne-every-rainbow-leave-cyclic-interval-proof.md), [Euclid](https://github.com/eliottcassidy2000/abstract-structures/blob/ba166b967b5592f174b52372625f29db1e6a0d46/abstract-concepts/mersenne-rainbow-leave-all-odd-lengths-exact-interval-inverse.md). The adjacent-swap result uses the physical support of their common decoder.
+
 ## Explicit decoder and replay
 
-In layer a's normalized coordinates, mark the even strict interior of each non-unit leave interval whose length is an even power of two (exponent 2,4,…). To test a single progression, only a scan of the m breakpoints is needed, not a dense inverse. Below is a standalone JS incidence replay; sampled tests beyond nine are additional illustrations, not the proof.
+In layer a's normalized coordinates, mark the even strict interior of each leave interval whose length has a positive even exponent (2,4,…). To test a single progression, only a scan of the m breakpoints is needed, not a dense inverse. Below is a standalone JS incidence replay; sampled tests beyond nine are additional illustrations, not the proof.
 
 ```js
 function replay(m, order) {
