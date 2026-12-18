@@ -1,0 +1,11 @@
+# No period collapse for a two-by-two unit-imbalance matching bank
+
+For [unit-imbalance matching clocks](https://github.com/eliottcassidy2000/abstract-structures/blob/23bc6755a9f0c1f0f11679d509c7d8f7d9862874/abstract-concepts/unbalanced-path-counting-clock-three-quarter-exponent.md), cone rays bound the counting quasiperiod but can in principle cancel in the generating series. With exactly two +1 components and two −1 components, there is no collapse whatsoever: the zero-defect count has exact quasiperiod lcm(q_11,q_12,q_21,q_22), where q_ij=a_i+b_j are the four opposite-pair levels. The optimal-cover series has the same eventual period when eventual cost period is one.
+
+An assignment of the two positive and two negative integer component weights with equal total is the pair of margins of a 2-by-2 nonnegative integer table. It has a unique such table with at least one of its diagonal entries zero. Existence and uniqueness follow by subtracting the smaller diagonal entry from both diagonal slots and adding it to both off-diagonal slots; among tables with the same margins this is a unique endpoint. Their level is Σ q_ij times the respective cell entries. Thus the count series is the product of the four geometric factors with the tables having both diagonal entries positive removed:
+```
+F(z)=(1−z^S)/∏_(i,j)(1−z^(q_ij)),  S=q_11+q_22=q_12+q_21 .
+```
+This remains true if some levels coincide, since the named table slots are distinct. For any positive order d dividing a q_ij, if d does not divide S there is no numerator zero. If d divides S, the opposite cell also has level divisible by d. The denominator then has at least two zeros at any primitive d-th root, whereas the numerator has exactly one. Thus every candidate order supports a pole. At d=1 the pole has order three; at other orders the exact pole multiplicity is the number of divisible named levels minus the indicator that d divides S. This gives both the least period and its Fourier-polynomial degree profile. Adding balanced components only adds denominator factors and does not erase these poles (or any balanced pole whose primitive order divides one of the four levels); a balanced order dividing S but none of the four may instead cancel.
+
+The conclusion is about this four-component slice, not the sharp asymptotic for arbitrary unbalanced banks or an RH criterion.
