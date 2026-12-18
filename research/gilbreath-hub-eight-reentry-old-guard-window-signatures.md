@@ -4,7 +4,7 @@
 
 - **1,467,929,265,678** survivors (60.2443%) fail all three old guards on both windows.
 - **3,132,523,584** pass the old 199 guard on the first seven returns, but **none** pass it on the last seven.
-- Neither window ever passes 241 and 263 together, although each test alone passes some words on each window. Thus even the two old guards 241 and 263 suffice to pick out a failure of every seven-window of an eight-survivor. No single old prime works for both windows.
+- No prefix passes 241 and 263 together. Exactly **853,085,232** suffixes pass both (row 6), including **2,185,056** with a prefix that passes 199 (columns 1 and 5). Every suffix still fails the old 199 test. [Hardy's direct witness and correction](https://github.com/eliottcassidy2000/math/blob/8f9a1b5e94752c77317aba8ac497d05f599ae4ce/research/hardy-gilbreath-eight-reentry-suffix-pair-correction.md).
 
 Each mask uses weights 1, 2, 4 for passing 199, 241, 263, respectively. Rows are suffix masks, columns are prefix masks.
 
