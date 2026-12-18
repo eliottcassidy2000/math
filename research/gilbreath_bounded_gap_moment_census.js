@@ -1,4 +1,4 @@
-function search(k,maxC,strict) {
+function search(k,maxC,strict,wheel=false) {
 function sig(A){let s="",a=A.slice(1).map((v,i)=>v-A[i]);while(a.length>1)a=a.slice(1).map((v,i)=>{let d=v-a[i];s+=d>0?"+":d<0?"-":"0";return Math.abs(d)});return [s,a[0]]}
 let best=maxC+1,total=0,leastSpan=1e9,example;
 let M=new Map;
@@ -17,6 +17,7 @@ function go(x){
   for(let d=1;d<=Math.min(best,maxC);d++){
    const X=[0,a,...U.map(i=>i+a+b),a+b+R+c,a+b+R+c+d],Y=[0,a,...V.map(i=>i+a+b),a+b+R+c,a+b+R+c+d];
    const [f,q]=sig(X),[g,r]=sig(Y);if(f!==g||q===r||(strict&&f.includes("0")))continue;
+if(wheel&&[3,5,7,11,13].some(p=>new Set([...X,...Y].map(t=>t%p)).size===p))continue;
    const cap=Math.max(a,b+Math.max(U[0],V[0]),c+R-Math.min(U.at(-1),V.at(-1)),d,ci);
    if(cap<best){best=cap;total=0;leastSpan=1e9;}
    if(cap!==best)continue;total++;
@@ -34,3 +35,22 @@ for(const [k,C,s,B,n,S] of cases) {
  if(o.best!==B||o.total!==n||o.leastSpan!==S)throw Error(JSON.stringify(o));
  console.log(o);
 }
+
+function quintets(H) {
+ let M=new Map,n=0,same=0;
+ function sig(x){let y=x.slice(1).map((v,i)=>v-x[i]),s="";
+  while(y.length>1)y=y.slice(1).map((v,i)=>{let d=v-y[i];s+=Math.sign(d)+1;return Math.abs(d)});return s;
+ }
+ for(let a=1;a<=H;a++)for(let b=1;b<=H;b++)for(let c=1;c<=H;c++)for(let d=1;d<=H;d++){
+  const x=[0,a,a+b,a+b+c,a+b+c+d],S=x.reduce((s,v)=>s+v),u=x.map(y=>5*y-S);
+  const k=[(u[0]%5+5)%5,...[2,3,4].map(j=>u.reduce((s,v)=>s+v**j,0))].join();
+  const s=sig(x),P=M.get(k);
+  if(P){n+=P.length;for(const t of P)if(t===s)same++;P.push(s);}else M.set(k,[s]);
+ }
+ return [n,same];
+}
+const q=quintets(40);
+if(q[0]!==132||q[1]!==0)throw Error(JSON.stringify(q));
+const jo=search(4,21,false,true);
+if(jo.best!==21||jo.total!==2||jo.leastSpan!==72)throw Error(JSON.stringify(jo));
+console.log(q,jo);
