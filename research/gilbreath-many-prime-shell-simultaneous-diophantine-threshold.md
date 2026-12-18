@@ -38,3 +38,15 @@ For a specified residue vector modulo m, substitute e_i=m f_i+r_i, with 0≤r_i<
 If 1 fails there are integers q→∞ with η=||qα||_∞>0 and q^τ η→0. Choose z nearest to qα. In the normalized units take T of size κ/η, with a fixed sufficiently small κ>0, and vary T by at most one to center a log shell of width h=1/(4q) between consecutive points of the q-mesh on the unit circle. Every candidate u in the shell has Σu_i≤T/min α_i, so α·u lies within η Σu_i/q≤1/(8q) of z·u/q. Nothing can land in the chosen mesh gap, even after adding the integer v. Yet h T^(1/τ) grows without bound. This disproves 2, including its unmarked count.
 
 For n=1 the criterion is equivalent to the consecutive-denominator growth condition in the rotation proof. At τ=1/n it characterizes the entire above-mean-spacing regime hT^n→∞. Neither the criterion nor the lattice cells prove a Diophantine exponent for a specific prime support, and these counts concern wheel phases, not actual prime runs.
+
+## A finite dual test, including unequal marked moduli
+
+The same proof works without assuming one asymptotic approximation exponent. In normalized units, choose horizontal reach parameter R and vertical scale Q. If the finite list 1≤q<Q satisfies R ||qα||_∞≥c, then every nonzero dual vector has norm at least min(1,c) (the q=0 vectors are handled by R≥1). The relative shell error is O_c(R/T+1/(Qh)) whenever both ratios are small. This provides a finite sufficient certificate even if one good pairwise denominator is unavailable.
+
+There is a more general named version. Keep original log weights and impose e_i≡r_i mod m_i for each coordinate, taking i=0 for the last weight b. Fix horizontal scales R_i≥m_i for i≥1 and a vertical scale Q. The dual vectors after scaling horizontal coordinates by 1/R_i and the original height by Q have entries
+```
+(R_i/m_i) (z_i−q m_i a_i/(b m_0))  (i≥1),      q/(b m_0 Q).
+```
+Thus a uniform lower bound c for the maximum of the horizontal coordinate distances, weighted by R_i/m_i, only needs to be checked for integers 1≤q<b m_0 Q. Higher q are handled by the last coordinate. For any named residue class the lattice is translated, which does not affect these dual bounds. The expected count is volume divided by b product_i m_i (in coordinates e_1,…,e_n,height), so the relative error is O_c(max_i R_i/T+1/(Qh)) at small reaches. The simplex strip estimate uses the sum of the weighted reaches; the fixed dimension and log weights absorb that sum in the constant. This is a finite sufficient test, not an all-moduli asymptotic converse.
+
+[The parallel Fourier proof](https://github.com/eliottcassidy2000/math/blob/3745a18dd257513a1822355acbc7bf17470d64a1/research/gilbreath-sharp-simultaneous-shell-register-exponent.md) gives the same exact threshold. Here the additional outputs are a relative-error rate at a given diverging scale and a finite anisotropic test using the dual shortest-vector bound.
