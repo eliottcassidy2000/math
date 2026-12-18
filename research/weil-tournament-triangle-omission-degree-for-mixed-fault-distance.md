@@ -1,0 +1,23 @@
+# Tournament triangle banks: an exact puncture rule beyond pair-disjoint omissions
+
+In the [six-vertex switching observer](https://github.com/eliottcassidy2000/math/blob/7ebe051b409c3bb385ecc0a4a100db8931c0f316/research/tournament-switching-adaptive-one-lie-one-erasure.md), one wrong and one erased triangle report force all readings in a fixed bank. At larger orders more than one omitted report may meet a given edge. The [one-error projective analysis](https://github.com/eliottcassidy2000/math/blob/2d2c0328aea3296219d570e61c5908fab106ff1d/research/projective-plane-tournament-triangle-one-error-bank.md) gives the known edge-disjoint-omission case. The following extends it to bounded *overlap* without requiring a particular geometric design.
+
+Let n be the number of vertices, and let q≥0 be a permitted omission count per edge. For n≥3q+3 the remaining distinct triangle readings have distance at least n−2−q **if and only if each edge belongs to at most q omitted triangles**. More precisely if the maximum actual omission degree is q, the distance is exactly n−2−q. The equivalence additionally holds at n=8,q=2, and the known q=1 argument covers n=5 as well. The triangle readings concern parity of arc changes from a named reference, not counts of cyclic faces.
+
+## Proof
+
+Necessity comes from the difference supported on a single edge: exactly the triangle addresses containing that edge read one. For sufficiency fix any nonzero switching difference and let w be its full triangle weight. For each anchor vertex, switch all its incident arc differences to zero. The remaining support size is the number of active triangles meeting that anchor, since each remaining edge now equals its anchor triangle read. Choose the anchor minimizing this support size r. Thus r≥1 and w≥nr/3 by averaging the triangle incidences.
+
+Any omitted triangle with a nonzero read contains at least one edge of the support, so at most qr active reads are deleted. Moreover each support edge initially supplies n−2 triangle incidences. Subtracting twice the number of adjacent pairs of support edges corrects possible cancellations, and at worst subtracts twice for each of the binom(r,2) pairs. More explicitly a triangle with a supported edges contributes a−2 binom(a,2) to that subtraction bound, which is its parity for a=0,1,2 and is below parity for a=3. Therefore the surviving weight is at least both
+```
+r(n−q−r−1),    ceil(nr/3)−qr.
+```
+For 1≤r≤n−q−2 the first expression is at least n−2−q: their difference is (r−1)(n−q−r−2). For larger r, if n≥3q+3 the second expression is at least r≥n−q−1. At n=8,q=2 the first bound covers r≤4 and the second is ceil(2r/3)≥4 for r≥5. Thus every nonzero difference survives at the claimed distance. A maximum-omission edge attains equality.
+
+Consequently a fixed bank with target distance n−2−q in this range is exactly a deletion packing with edge capacities q. The largest possible such packing is at most q binom(n,2)/3. If a packing fills those capacities, the best bank size is exactly binom(n,3)−q binom(n,2)/3. No assertion of existence of full packings is needed for the distance criterion itself.
+
+## Two explicit overlapping designs without a design-existence assumption
+
+On n=2^m−1 points labeled by the nonzero elements of F_(2^m), the triples {x,y,x+y} contain each pair once. This is the [marked Pasch trade's incidence carrier](https://github.com/eliottcassidy2000/math/blob/009f42ee057f73b4910a319b3d7967f6cad62a00/research/hypergraph-pasch-trade-pairwise-gram-frobenius-marked-cokernel.md). If m is odd, applying inversion to every vertex gives a second, disjoint system: if the inverses of x,y,x+y also sum to zero, then x/y solves u²+u+1=0, impossible because 3 does not divide 2^m−1. The union has **two** omitted triples at every edge, but necessarily no repeated triangle address. For odd m≥5 our criterion applies. At n=31 this gives **4,185** fixed distinct reads at distance 27, and the edge-capacity count proves optimality. For m=4 the first system alone gives 420 at n=15 and distance 12.
+
+The [marked matrix halves](https://github.com/eliottcassidy2000/abstract-structures/blob/main/concepts/marked-binary-matrix-halves/README.md) motivate keeping the anchor and its physical incidence coordinates, rather than confusing arc parity with cyclic-triangle counts. The [independent-copy triangle budgets](https://github.com/eliottcassidy2000/math/blob/4f3afdbccbf52457212696445bc1ace362e3daef/research/projective-plane-tournament-triangle-all-copy-distances.md) price a different model with repeats beyond the physical distance ceiling. This theorem is for fixed puncturing and does not give an optimal adaptive tree, an absolute shtuka, or a prime run estimate.
