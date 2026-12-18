@@ -16,7 +16,7 @@ For d>0, the omitted-row banks are exactly the lattice points on the boundary of
 ```
 B(z) = 1 + sum_i N_i(z)/((1-z^h_i)(1-z^h_(i+1))) - sum_i 1/(1-z^h_i).
 ```
-Every closed edge is counted once and every vertex counted twice before subtraction. At the origin edge and vertex terms cancel, requiring the initial 1. B is the boundary Ehrhart quasipolynomial (the closed count minus the interior count for d>0); the convention B(0)=1 agrees with reciprocity. It grows at most linearly.
+Every closed edge is counted once and every vertex counted twice before subtraction. At the origin edge and vertex terms cancel, requiring the initial 1. B is the boundary Ehrhart quasipolynomial (the closed count minus the interior count for d>0); at d=0 the closed-minus-interior Ehrhart expression instead evaluates to zero. Counting the degenerate boundary as one adds a constant to the generating function and does not change any pole or any period on positive scales. It grows at most linearly.
 
 The six parallelogram totals in cyclic order are 4,243,5,1,3,2. Use the two-ray exact loop in the linked all-bank certificate, now for consecutive ray pairs, to produce N_i. Multiply B by the common denominator and evaluate in the same finite fields. The rows below are [order, prime, root, combined boundary numerator]:
 ```
