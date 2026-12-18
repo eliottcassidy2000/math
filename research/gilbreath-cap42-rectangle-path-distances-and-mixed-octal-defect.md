@@ -57,3 +57,32 @@ for(const L of G.values())for(let i=0;i<L.length-1;i++){
 for(const [d,k] of [[1,72],[2,16],[3,6],[4,2],[7,1],[8,1],["inf",15]])if(cnt.get(d)!==k)throw Error("distances");
 if(cnt.size!==7)throw Error("extra distance");
 ```
+
+## Exact octal debt, if intermediate states are allowed
+
+Call the debt of an intermediate state half the L1 difference of its octal histogram from the endpoint histogram. Because the suffix is 1467, this debt is the same at every marked shift. For the 98 connected aliases, minimize the largest debt along a path, then minimize length at that debt. The exact joint census (debt:length → number of pairs) is
+```
+0:1 → 72;  2:2 → 16;  2:3 → 2;  2:4 → 3;
+3:3 → 3;   4:8 → 1;   4:13 → 1.
+```
+No connected alias has minimum positive debt one. The coupled wheel pair needs debt exactly two and two moves. For another pair, 17916233147 to 60425254331, the shortest unrestricted path has seven moves, but a path at minimum debt four needs **thirteen**. Thus minimizing the number of moves and minimizing the largest histogram violation are different requirements.
+
+For replay, retain G, digits and edges from above. For each pair use the unshifted octal histogram of its upper word as the reference (eight octal digits). Test the finitely many allowed debts 0 through 8 in increasing order, each time using BFS through only high words whose debt is at most that bound. Stop at first reached endpoint. Unreached cases remain the 15 disconnected pairs.
+```js
+const oh=u=>{const a=Array(8).fill(0);for(const x of digits(u,8,8))a[x]++;return a;};
+const debtCount=new Map();
+for(const L of G.values())for(let i=0;i<L.length-1;i++)for(let j=i+1;j<L.length;j++){
+ const u=Math.floor(L[i]/4096),v=Math.floor(L[j]/4096),ref=oh(u);
+ const debt=x=>oh(x).reduce((s,a,k)=>s+Math.abs(a-ref[k]),0)/2;
+ for(let lim=0;lim<=8;lim++){
+  const V=new Map([[u,0]]),Q=[u];
+  for(let q=0;q<Q.length&&!V.has(v);q++)for(const y of edges(Q[q]))if(!V.has(y)&&debt(y)<=lim){
+   V.set(y,V.get(Q[q])+1);Q.push(y);
+  }
+  if(V.has(v)){const k=lim+":"+V.get(v);debtCount.set(k,(debtCount.get(k)||0)+1);break;}
+ }
+}
+if(debtCount.size!==7)throw Error("debt bins");
+for(const [k,v] of [["0:1",72],["2:2",16],["2:3",2],["2:4",3],["3:3",3],["4:8",1],["4:13",1]])
+ if(debtCount.get(k)!==v)throw Error("debt census");
+```
