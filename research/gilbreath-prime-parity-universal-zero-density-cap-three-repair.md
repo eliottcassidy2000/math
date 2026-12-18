@@ -1,0 +1,19 @@
+# Prime parity admits a predetermined zero-density cap-three repair
+
+This is an infinite deterministic statement using the **actual** odd-prime half-gap parity tape and arbitrary **synthetic** cap-three heights. It is not a statement that the actual gaps have cap three or that they are already safe. We use [the exact full-wall interval test](https://github.com/eliottcassidy2000/math/blob/1edf2eda1e8947a9145d1996a75b63de32395f19/research/gilbreath-cap-three-full-wall-minimum-parity-preserving-edits.md) and [the prime-parity nonperiodicity argument](https://github.com/eliottcassidy2000/abstract-structures/blob/b45316a308cef44a7c8dc324b06c85a3fd59d8c1/abstract-concepts/gilbreath-parity-only-odd-even-extinction-prime-tape.md).
+
+## Deterministic dichotomy
+
+Fix any infinite input parity tape containing a 1. Let w be its Pascal wall parity and k_N=1+the last index of a 1 among w_0,…,w_(N−1), for prefixes beyond the first 1. As in the interval theorem, the forced initial zeros and first value 1 are set once; thereafter every prefix needs its final k_N-window to contain an inner mark.
+
+* If k_N→∞, there is **one preassigned set of inner sites of natural density zero** which forces a safe wall for every cap-three decoration on that parity tape. It can be computed online from w without reading the decoration. Start with just the mandatory inner site, ignore all other optional marks, and apply the right-endpoint greedy interval cover. For any integer L, all sufficiently late windows have length at least L. Marking every L-th site, plus a finite initial set, is a feasible competing cover; greedy is prefix-optimal, so its upper density is at most 1/L. Since L is arbitrary, its density is zero. When applying the cover, any chosen site already inner needs no edit.
+* If k_N eventually equals K, the worst decoration (all other symbols outer) needs asymptotic edit density exactly 1/K. Eventually the requirements are all windows of length K, so disjoint length-K intervals give the lower bound and a periodic grid gives the upper bound.
+* For any fixed t erasures of *nonprotected* marks, the same dichotomy holds with t+1 in place of 1 in the demands and eventual density (t+1)/K, provided t+1≤K. Protect the mandatory first 1, and, if necessary, finitely many early forced sites when their windows are too short. When k_N→∞, rightmost deficit-fill is prefix-optimal by the interval exchange argument, and a grid with t+1 sites per arbitrarily long period gives upper density zero. Equivalently one can use a single-site grid of gap L once every window has length at least (t+1)L. If t+1>K, infinitely many late unprotected length-K windows cannot pass.
+
+If the input parity is identically zero, the safe decoration must be all-zero; that case is excluded from the dichotomy.
+
+## Apply it to genuine prime parity
+
+By [Shiu's theorem on strings of congruent primes](https://academic.oup.com/jlms/article-abstract/61/2/359/870705), the consecutive-prime half-gap parity has arbitrarily long zero runs: each long string in a fixed reduced residue class mod 4 gives one. Both reduced residue classes occur infinitely often (also a consequence of Shiu), so the parity tape has infinitely many ones. Thus it cannot be periodic. If the Pascal transform had only finitely many ones, the inverse transform would be a finite sum of binomial digits, each periodic with a power-of-two period by Lucas parity. This would make the input parity periodic. Hence k_N tends to infinity, and the zero-density construction applies.
+
+This conclusion is not a random-mark model and asserts no statistical independence. What it still does not show is that the real prime half-gap heights, or even a capped fold of them, already place the required marks. It supplies a small-in-density, parity-preserving intervention, not a proof that no intervention is needed.
