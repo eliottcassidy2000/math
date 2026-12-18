@@ -4,13 +4,13 @@ This extends [the many-parent collar](https://github.com/eliottcassidy2000/math/
 
 Use the signed rail 3x+sigma, sigma=±1. Write P for the fixed cumulative halving count before step i, and a for that step's variable count. Then all admissible seam values a lie in one residue class modulo
 
-    tau_i = ord_(3^i)(2) = 2·3^(i-1).
+    tau_i = ord_(3^(i+1))(2) = 2·3^i.
 
 For fixed target and fixed other data, impose positivity and require the starting predecessor itself to have a predecessor (3 does not divide it). The admissible values, before the endpoint truncation from the two positive exponents and positive start, omit exactly one of every three slots in that progression. In particular for t eligible starts from the same marked context,
 
-    x_max - x_min ≥ 2^i (2^(tau_i floor(3(t-1)/2)) - 1)/3^i,
+    x_max - x_min ≥ 2^i (2^(tau_i floor(3(t-1)/2)) - 1)/3^(i+1),
 
-and the lower bound is attained for each i,t on either rail with suitable context and target. For two eligible starts at i=2,3 the sharp gaps are 28 and 77,672; at i=5 the gap exceeds 3^69. Thus for the initial-band widths of [all 447 Banthia candidates](https://github.com/eliottcassidy2000/math/commit/9673692c1b680ae1bc8c866469b97e7b798bfd25) a named target and context have *at most one* eligible start in that band when the moving seam is at index i≥5. This is an exclusion for a family of rival joins, not an exclusion of a candidate period.
+and the lower bound is attained for each i,t on either rail with suitable context and target. For two eligible starts at i=1,2 the sharp gaps are 14 and 38,836; at i=4 the gap exceeds 3^69. Thus for the initial-band widths of [all 447 Banthia candidates](https://github.com/eliottcassidy2000/math/commit/9673692c1b680ae1bc8c866469b97e7b798bfd25) a named target and context have *at most one* eligible start in that band when the moving seam is at index i≥4. This is an exclusion for a family of rival joins, not an exclusion of a candidate period.
 
 ## The seam congruence
 
@@ -20,7 +20,7 @@ Let A_j be cumulative halvings through step j, with A_0=0 and A_r=H. Iteration r
 
 Only A_i=P+a changes, so for two seam choices
 
-    x(a')-x(a) = -sigma 2^P (2^a'-2^a)/3^i.
+    x(a')-x(a) = -sigma 2^P (2^a'-2^a)/3^(i+1).
 
 Once one residue works, integrality of the start holds for exactly the congruence class mod tau_i by the displayed difference. The order formula follows from order two mod 3 and LTE applied to 4^n-1. For a given positive exponent word, integrality at the start is sufficient to reconstruct the integral odd path: reduce the numerator mod 3 to show the last predecessor exists, strip off that step, and repeat. For large enough positive y all intermediates are positive; at a fixed target positive-start truncation does not weaken the lower bound. At each backward step an odd integer predecessor, as given by the formula, realizes the exact valuation because the successor is odd.
 
