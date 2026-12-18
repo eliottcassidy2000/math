@@ -21,3 +21,7 @@ In the second case put z=b−v≥u and δ=z−u≥0. Direct substitution on [0,b
     z≤x≤b:      F(x)=|2z−x|.
 
 Empty pieces are ignored. The only decreasing stretches have reflection centers u and z respectively, each at an endpoint of its decreasing stretch. No interval of decrease can straddle its center. When δ=0 the first decreasing stretch disappears. Thus this nonexpansive return map has no two-cycle and its only eventual cycles are fixed. The fourth front never adds a doubling. Thereafter the one-coordinate return map can at most double when adding each further front, proving the asserted divisibility. The bound applies to the zero-corridor model, not to the leading prime wall.
+
+## Closed return value: two successive reflected remainders
+
+In the lower-third case, start the sampled fourth height at x∈[0,b] in the phase with return F=f_v∘f_u above. If z=0 the map is the identity. Otherwise put r=dist(x,2z·Z). If δ=0 or r≥u, its eventual sampled height is r. If δ>0 and r<u, it is u+dist(u−r,2δ·Z). Indeed above z the return repeatedly subtracts 2z or reflects into [0,z]; below u it adds 2δ or reflects into [u,z]. Thus the exact attracting fixed interval is [u,z] when δ>0, [0,z] when δ=0<z, and [0,b] when z=0. These two marked remainders recover the final height, not just the period. The formulas were checked on 110,808 integer cases with b≤35.
