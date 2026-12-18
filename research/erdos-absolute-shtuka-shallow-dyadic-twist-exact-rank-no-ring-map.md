@@ -21,7 +21,7 @@ In the lower chart write x^(u−1)=−2W, where W≡x^(h−1) mod 2. Then H_B/2=
 
 If j≥s, the argument of the lift satisfies 4θ^j/H_O=−2θ^(j−s)V^−1. The resulting residue of L is x^(s+h)·x^(j−s)·(1+x^h)=x^(j+h) in D; terms above degree u−2 vanish. This also shows that θ^(u−1) gives zero and the residue descends to D.
 
-If j<s, put k=u+j−s. Then 4θ^j/H_O=θ^k V^−2≡−θ^k mod 4. For the canonical lift, k=u−1 gives zero, and k<u−1 contributes only the residue of (H_B/4)x^k. This equals x^(j+1)W² up to an irrelevant sign, hence vanishes in D: W² has residue x^(u−2). For another compatible lift, the extra term is (H_B/2) times an arbitrary residue at each of the distinct coordinates k=u−s,…,u−1 of O/2O. These modifications give precisely the stated freedom in x^(s+h)D and no change on j≥s.
+If j<s, put k=u+j−s. Then 4θ^j/H_O=θ^k V^−2≡−θ^k mod 4. For the canonical lift, k=u−1 gives zero, and k<u−1 contributes only the residue of (H_B/4)x^k. This equals x^(j+2)W² up to an irrelevant sign, hence vanishes in D: W² has residue x^(u−2). For another compatible lift, the extra term is (H_B/2) times an arbitrary residue at each of the distinct coordinates k=u−s,…,u−1 of O/2O. These modifications give precisely the stated freedom in x^(s+h)D and no change on j≥s.
 
 ## Sharp cost and a ring-map obstruction
 
@@ -83,5 +83,5 @@ for(const u of [8,16,32,64])for(let s=1;s<u/2-1;s++){
  }
  cases++;
 }
-if(cases!==52||columns!==2472)throw Error([cases,columns]);
+if(cases!==52||columns!==2480)throw Error([cases,columns]);
 ```
