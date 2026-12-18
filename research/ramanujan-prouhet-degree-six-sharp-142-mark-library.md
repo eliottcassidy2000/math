@@ -73,3 +73,18 @@ if(C.length!==128||new Set(C).size!==128||Math.max(...C)!==347)throw Error("subs
 ```
 
 This closes a mark-count problem for integer digit switches, not the Hardy–Littlewood triangle deficit. The field-of-definition test is reusable: a nonunit resultant is an obstruction only when a common root is visible to the allowed residue readings.
+
+## A 362-slot disjoint placement and an actual degree-four defect
+
+Compared with the [independent 380-slot construction](https://github.com/eliottcassidy2000/math/blob/2cf3c73f7099eb85245e7375d1e889fd118c723d/research/riemann-prouhet-sharp-sixth-moment-142-mark-library.md), one can reduce the disjoint writable span to **362**. Use steps (1,23,31,41,47,103,107). Translate the parity switch by 8 and leave the ideal switch fixed. The parity switch has max subset sum 353, and its shifted support misses all 14 fixed marks. The new norm factors at 31, 103, and 107 are respectively 61², 7454933², and 166295119²; the indicated prime factors are −1 modulo their step primes. Run the extra lines after the previous replay:
+```js
+let T=[0];for(const q of [1,23,31,41,47,103,107])T=T.concat(T.map(x=>x+q));
+const S=new Set(T.map(x=>x+8));
+if(S.size!==128||Math.max(...S)!==361||A.some(x=>S.has(51+x)||S.has(51-x)))throw Error("placement");
+for(const [q,p] of [[31,61n],[103,7454933n],[107,166295119n]]){
+ const v=res(Q,Array(q).fill(1n));
+ if(!prime(p)||p%BigInt(q)!==BigInt(q-1)||(v!==p*p&&v!==-p*p))throw Error("new norm");
+}
+```
+
+The original 348-slot parity template also exhibits a genuinely different visibility degree: the obstruction for step 53 at characteristic 23 first appears over F_(23^4), not over a quadratic extension. Indeed 23²≡−1 mod 53, so every primitive 53rd root has degree four over F_23. The nonzero resultant with factor 23 guarantees a common root over an algebraic closure; irreducible factors of S_53 mod 23 all have degree four. In general the norm obstruction at p≠q for prime step q becomes visible exactly in extension degrees divisible by ord_q(p). This gives an actual field-extension distinction, not merely a heuristic analogy to reduction data.
