@@ -84,3 +84,11 @@ console.log('48 all-wheel-admissible symbolic cases checked');
 ```
 
 None of this contradicts Gilbreath’s conjecture or settles the wall anchored at prime 2.
+
+## The full unsigned array can agree modulo any prescribed modulus
+
+The same construction works with a literal decrement m for any m≥2, and one can preserve the **whole unsigned triangle modulo m**, not just its parity. Replace b by m·binom(k,k−2), take L>m·2^(k−1), and add a term Dn to P(n), with D a sufficiently large positive multiple of the same odd wheel prime product. As before append P(i) with i=k−2 and put the decrement on one of i or j=k+2. The higher leading differences and the two first crossing depths k,k+1 are unaffected by the added linear ramp.
+
+To check the whole unsigned array, separate its polynomial core on the first k+2 input addresses from the one trailing cell in each row. In the core all signs before depth k agree as in the original proof; at depth k all its entries in both tapes are multiples of m, so all later core entries are congruent to zero irrespective of sign. At the first row the trailing absolute difference has D coefficient k+1−i=3. At the second row the adjoining core difference has D coefficient 1, so the trailing difference keeps coefficient 2. Thereafter the core differences have no D coefficient, while the trailing one keeps coefficient 2, so taking D sufficiently large fixes all trailing signs jointly on both tapes. The trailing values are therefore congruent modulo m by induction. This can give nonzero residues, not just zero residues, whenever the low coefficients are not themselves forced to be divisible by m.
+
+Full prime-wheel admissibility still holds: replace every terminal shift −4 by −2m in the residue lists. Modulo 3, b=m binom(k,2) is 0 for k≡0,1, and is m for k≡2 with k+2≡1. This again gives at most two residues on that wheel (for k≡2, any early shifted nonzero endpoint becomes zero modulo 3). All q≥5 see at most four; the ramp was a multiple of their required wheel primes. Consequently under the same Dickson construction any prescribed finite modulus can miss local first-zero changes at arbitrary depth on genuine consecutive-prime windows. This uniform modulus extension is conditional on primes, but unconditional as a tape and wheel construction.
