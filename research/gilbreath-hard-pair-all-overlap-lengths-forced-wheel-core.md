@@ -4,7 +4,7 @@ Use the [sixth-output law](https://github.com/eliottcassidy2000/math/blob/256e29
 
 | Earlier window | Allowed shared gaps | Minimum absolute start separation (actual units) |
 |---|---|---:|
-| A | 2, 3, 4, 5 | 776 for each |
+| A | 1, 2, 3, 4 | 776 for each |
 | B | 1 | 274 |
 
 These are minima for all-prime-admissible joined tapes. In particular B-first can share one gap, but never two or more, even without a parity restriction. That stronger veto comes from three translated groups of forced sites, not from one fixed seven-consecutive-site interval.
@@ -56,5 +56,7 @@ for(let i=0;i<V.length;i++){
  if(x+W[r-1]!==d||!P.every(p=>good(actual,p))||W.slice(r).some((v,j)=>v!==U[j+1]-U[j])||!P.every(p=>good(C,p)))throw Error(W);
 }
 ```
+
+The [complete spacing spectrum](https://github.com/eliottcassidy2000/math/blob/7f15d7bd1dd2cb16ad986e0adbd0aaf8a65fa418/research/gilbreath-hard-overlap-complete-spacing-spectrum.md) extends these minima to all distances. Its parameter r counts free controls; the number of shared gaps is 6−r.
 
 The literal small-prime bypass is unavailable at this deadline as shown in the [pinned-exception audit](https://github.com/eliottcassidy2000/math/blob/1198c275ecd26103abb437c482d84c7f2ff6c4e3/research/gilbreath-hard-pair-complete-small-prime-exception.md). Actual realization of the exhibited joined words is not asserted.
