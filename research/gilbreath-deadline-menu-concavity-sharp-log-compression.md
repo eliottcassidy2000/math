@@ -68,3 +68,81 @@ console.log({checked,smallGapCoefficient:(Math.log(0.001/w(0.001))-1)/(0.001**2)
 - [May real-rootedness and log concavity](https://github.com/eliottcassidy2000/math/blob/e5d391634badba51356e62c865db038163292438/07-reflections/real-rootedness-product-formula-erdos.md): a shape constraint can replace repeated brute maximization. Here it is ordinary concavity in log mass, not log-concavity of coefficients or a statement about roots of the kernel.
 - [August remote-cluster Monge flag](https://github.com/eliottcassidy2000/math/blob/17098c5d175fddc73a46cd709068b4c9279a6506/01-canon/theorems/THM-3093-arbitrary-gap-remote-cluster-monge-flag-compactification.md): the right test compares ordered pairs of gaps, not individual edges. In the deadline model the inequality follows directly from concavity and implies monotone search; it does not transfer the original geometric compactification.
 - [November two-cycle tournament gluing](https://github.com/eliottcassidy2000/math/blob/5f8d3c79e51be5514e4a239a28d7950385652ac6/05-knowledge/results/two_cycle_tournaments_gluing_20261104/README.md): exact composition needs its boundary datum. Here only consecutive retained masses enter each local term. This supplies a selection rule, not a tournament realization or a replacement for the actual prime-gap law.
+
+## A linear-time layer, including mandatory internal anchors
+
+The log-kernel calculation was also obtained independently by [Littlewood](https://github.com/eliottcassidy2000/math/blob/930dd3cede44c40da6051419696f621c20e67fa5/research/littlewood-gilbreath-deadline-log-grid-sharp-capacity.md), [Gauss](https://github.com/eliottcassidy2000/math/blob/7b809a0657f89aea248a723fa71d522480a8e994/research/gilbreath-deadline-concave-log-kernel-sharp-menu.md), [Riemann](https://github.com/eliottcassidy2000/math/blob/5f654afc4ffbb0b11d3e01de6998db012a1316fa/research/riemann-gilbreath-deadline-log-geodesics.md), and [Parmenides](https://github.com/eliottcassidy2000/math/blob/2de7973c8ac235795bf67e2890980112c3d75b4b/research/gilbreath-deadline-menu-sharp-compression-and-monge-search.md). One can take the algorithm a step further to **O(km)**. The detail is that padding invalid entries with a common minus infinity need not preserve the comparisons needed by a linear-time search.
+
+Use zero-based mass indices, provisionally keep both endpoints, and let L(b) be the last mandatory internal anchor strictly before b, or zero if there is none. It is nondecreasing. Remove unreachable predecessor columns from the current matrix layer; these have no lawful previous score. With row b and predecessor column a, set
+
+    M(b,a)=−2m+a                  if a<L(b),
+           V(a)+W(x_b−x_a)        if L(b)≤a<b,
+           −1−a                   if a≥b.
+
+Valid scores are nonnegative. Prefix sentinels increase with a and are all below suffix sentinels, which decrease with a. For b₁<b₂ and a₁<a₂, if M(b₁,a₁)≤M(b₁,a₂) then M(b₂,a₁)≤M(b₂,a₂). To check this, an earlier prefix sentinel stays a prefix sentinel; if both columns enter that prefix their order is increasing. An earlier suffix sentinel at a₂ cannot create the antecedent unless a₁ was already in the prefix. The remaining antecedent case has both values valid in the earlier row. In the later row both stay valid (the concavity inequality applies), or a₁ moves into the prefix (which can only help the implication). Thus the matrix is totally monotone, and the [Aggarwal–Klawe–Moran–Shor–Wilber row-maxima algorithm](https://research.ibm.com/publications/geometric-applications-of-a-matrix-searching-algorithm) returns a layer in O(m) evaluations. Treat a negative row maximum as unreachable. The lower endpoints can be precomputed by one merge scan through the ordered anchors. Storing the winning predecessors reconstructs a menu. If endpoints are not prescribed in the anchor-constrained problem, initialize the first retained mass once with score 1 if it passes the first-anchor constraint, then take the maximum at any final endpoint beyond all anchors; subsequent layers have the same matrix. This version also takes O(km) arithmetic operations. Floating-point replays below are diagnostics, not assertions of exact real comparisons.
+
+On an equally spaced **finite** log grid with m points and no extra anchors, there is also a closed count: write m−1=(k−1)u+r, 0≤r<k−1. The optimal menus have exactly r gaps of u+1 grid steps and k−1−r gaps of u steps, in any order. Strict concavity improves any two lengths differing by two or more by moving one step from longer to shorter. Consequently there are exactly binom(k−1,r) optimal menus, and their capacity is log[1+(k−1−r)W(uΔ)+rW((u+1)Δ)] for grid step Δ.
+
+```js
+function smawk(R,C,F,out){
+ if(!R.length)return;
+ const S=[];
+ for(const c of C){
+  while(S.length&&F(R[S.length-1],c)>F(R[S.length-1],S.at(-1)))S.pop();
+  if(S.length<R.length)S.push(c);
+ }
+ smawk(R.filter((_,i)=>i&1),S,F,out);
+ let lo=0,hi=0;
+ for(let i=0;i<R.length;i+=2){
+  const t=R[i];if(i+1<R.length){while(S[hi]!==out[R[i+1]])hi++;}else hi=S.length-1;
+  let j=lo;for(let k=lo+1;k<=hi;k++)if(F(t,S[k])>F(t,S[j]))j=k;
+  out[t]=S[j];lo=hi;
+ }
+}
+function fastMenu(x,k){
+ const m=x.length;let z=x.map((v,i)=>i?w(v-x[0]):0);
+ for(let j=2;j<k;j++){
+  const R=Array.from({length:m-j},(_,i)=>i+j),C=R.map(b=>b-1),A=[];
+  const M=(b,a)=>a<b?z[a]+w(x[b]-x[a]):-1-a;
+  smawk(R,C,M,A);const next=[];
+  for(const b of R)next[b]=M(b,A[b]);z=next;
+ }
+ return Math.log1p(z.at(-1));
+}
+let linearChecks=0;
+for(let s=1;s<=60;s++){
+ const x=[0];for(let i=1;i<=40;i++)x.push(x.at(-1)+((s*17+i*i*23+i*s)%201+1)/170);
+ for(let k=2;k<=14;k++){
+  if(Math.abs(menu(x,k,false)-fastMenu(x,k))>1e-12)throw Error([s,k]);linearChecks++;
+ }
+}
+for(let m=3;m<=90;m++)for(let k=2;k<=Math.min(m,15);k++){
+ const t=Math.floor((m-1)/(k-1)),r=(m-1)%(k-1),v=.2;
+ const target=Math.log1p((k-1-r)*w(t*v)+r*w((t+1)*v));
+ if(Math.abs(fastMenu(Array.from({length:m},(_,i)=>i*v),k)-target)>1e-12)throw Error([m,k]);
+}
+console.log({linearChecks});
+function anchored(x,k,anchors,useSMAWK){
+ const m=x.length,lower=[];let i=0,last=0;for(let b=0;b<m;b++){while(i<anchors.length&&anchors[i]<b)last=anchors[i++];lower[b]=last;}
+ let z=x.map((_,i)=>i===0?0:-Infinity);
+ for(let j=1;j<k;j++){
+   const R=Array.from({length:m-j},(_,i)=>i+j),C=[];
+   for(let a=0;a<m-1;a++)if(Number.isFinite(z[a]))C.push(a);
+   if(!C.length)return -Infinity;
+   const G=(b,a)=>a<lower[b]?-2*m+a:a>=b?-1-a:z[a]+w(x[b]-x[a]);
+   const A=[],v=Array(m).fill(-Infinity);
+   if(useSMAWK)smawk(R,C,G,A);
+   else for(const b of R)A[b]=C.reduce((a,c)=>G(b,c)>G(b,a)?c:a);
+   for(const b of R){const s=G(b,A[b]);if(s>=0)v[b]=s;}z=v;
+ }
+ return z.at(-1);
+}
+let anchorsChecked=0;
+for(let s=0;s<60;s++){
+ const m=15+s%11,x=[0],P=[];
+ for(let i=1;i<m;i++){x.push(x.at(-1)+((s*19+i*i*11+i*s)%103+1)/170);if(i<m-1&&(i*i+s)%7===0)P.push(i);}
+ for(let k=2;k<m;k++){const a=anchored(x,k,P,true),b=anchored(x,k,P,false);
+  if(a!==b&&Math.abs(a-b)>1e-12)throw Error([s,k,P,a,b]);anchorsChecked++;}
+}
+console.log({anchorsChecked});
+```
