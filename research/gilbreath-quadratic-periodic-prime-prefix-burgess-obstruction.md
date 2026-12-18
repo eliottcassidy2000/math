@@ -31,6 +31,10 @@ If there is no guard at ℓ≤Y outside B, every such prime has χ(ℓ)=1: zero 
 Together with Q≪x², choose η small enough to conclude the stated bound. Its exponent is about 0.30327. Equivalently, arbitrarily long prime prefixes on a fixed decorated rail require the translating site height to grow at least as N^(2√e−ε) for every fixed ε>0, with constants depending on the rail and ε.
 
 
+## Rational pieces with integer sites
+
+The prime-prefix bound is unchanged when the polynomial and decoration pieces have fixed rational coefficients but their sum is always integral on the chosen periodic phases, as in the [all-depth extension](https://github.com/eliottcassidy2000/math/blob/4d0dd57a3ea919b08c340c76f464cbe0dd8d1c32/research/gilbreath-fixed-quadratic-all-depth-all-heights.md). For a fixed common denominator q, perform the discriminant computation on the two integer polynomials qP_j. Exclude primes dividing q along with 2aL (using the integer leading coefficient after clearing). At every remaining prime, the congruence qP_x(i)=0 is equivalent to P_x(i)=0 because the original site on the selected phase is an integer. The proof still detects a divisor of the original site, not of its denominator-cleared multiple. The product stays a fixed nonzero distance below an integer square and its conductor is still O(x²).
+
 ## Exact period density for the same guard bank
 
 There is also an exact local density, independent of the Burgess bound. For every prime p≥7 with p∤2aδL, both branches are fully sampled modulo p by any initial Lp indices. Write t=4aδ mod p. The x-classes avoiding p at all these sites are exactly those for which Δ_0 and Δ_0−t are both nonsquares (zero is a square for this test). As x runs mod p, Δ_0 is uniform. The intersection of the two square sets has size (p+1+χ_p(t)+χ_p(−t))/4 by the quadratic-character correlation in the original construction. Their common complement therefore has size
