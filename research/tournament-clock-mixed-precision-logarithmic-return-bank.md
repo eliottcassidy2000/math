@@ -14,6 +14,19 @@ As k increases, fewer differences participate; along the positive gcds each one 
 
 Example: phase-zero marks 48,24,18 at depths 8,4,2, with p=3, compress to returns at physical positions 48,24,6 at those respective depths. Replacing them all by the last gcd return either overtests at depth 8 or forgets deeper constraints at depth 2.
 
+Parallel development: [Hadamard's integer weighted-return proof and counterexample to pooling levels](https://github.com/eliottcassidy2000/math/blob/cc337e9a9e1ccf430e4e296a58d1476415f69ff4/research/tournament-clock-integral-mixed-phase-weighted-return-ideal.md).
+
+
+## Stable prime-power return depths
+
+For a fixed specialized integral clock there is also a different compression, across the *entire* precision ladder. Let M be the unimodular integer period matrix, let d>0, and put B=M^d. Suppose B≡aI mod ℓ for an odd prime ℓ, or mod 4 for ℓ=2, where ℓ does not divide a. Write c=B_(21). For every positive t,
+```
+v_ℓ((M^(dt))_(21)) = v_ℓ(c) + v_ℓ(t),
+```
+with the identically zero case interpreted as infinite valuation. Thus in this scalar residue class of powers, every deep return test is read from one exact valuation and the exponent alone. A scalar power always exists: take the order in the finite matrix group modulo ℓ (or modulo 4 at ℓ=2), which yields the scalar I.
+
+Indeed put E=B−aI, so E is divisible entrywise by ℓ^s, s=1 at odd primes and s=2 at 2. Every product in (E^k)_(21) contains a factor c and at least k−1 other factors divisible by ℓ^s. In the binomial expansion of (aI+E)^t, the linear term t a^(t−1)c therefore has valuation v_ℓ(t)+v_ℓ(c). For k≥2, use k binom(t,k)=t binom(t−1,k−1) to see that the term of degree k has strictly larger valuation, since s(k−1)>v_ℓ(k). It cannot cancel the linear term.
+
 ## Replay
 
 ```python
