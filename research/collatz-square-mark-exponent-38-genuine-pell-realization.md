@@ -1,6 +1,6 @@
 # The exponent-38 local survivor is an actual pair of Collatz square marks
 
-The [marked word (2,1,2,3,38)](https://github.com/eliottcassidy2000/abstract-structures/blob/f8ef857cf822e4a91a018f049bc77ac1c3e3404a/abstract-concepts/collatz-exponent-38-receipt-passes-every-finite-modulus.md) passes all finite moduli. The integral norm test now settles this word positively: **infinitely many integer starts realize both square marks on that exact word**. The witness here is given by a short algorithm for its exact algebraic integer, not a decimal expansion. It is not a cycle, and it does not weaken the lower bound that made exponent 38 the first survivor of the available tests.
+The [marked word (2,1,2,3,38)](https://github.com/eliottcassidy2000/abstract-structures/blob/f8ef857cf822e4a91a018f049bc77ac1c3e3404a/abstract-concepts/collatz-exponent-38-receipt-passes-every-finite-modulus.md) passes all finite moduli. The integral norm test now settles this word positively: **infinitely many integer starts realize both square marks on that exact word**. The witness here is given by a short algorithm for its exact algebraic integer, not a decimal expansion. The constructed source is divisible by 3, so it cannot have an odd predecessor. This complements, and does not weaken, [Parmenides’s integral exclusion of the same word in a cycle](https://github.com/eliottcassidy2000/abstract-structures/blob/81aafeb8a0fa6ea8d661f7e38fea59fb02e10286/abstract-concepts/collatz-first-local-survivor-pell-cycle-veto.md).
 
 ## Reduce the marked equations
 
@@ -54,3 +54,5 @@ if(String([u,v])!=="1832910848,1418800683"||u%2n**22n||v%3n||v*v%7n!==1n||mod(N+
 ```
 
 The relevant advance is a positive integral receipt, not a larger wheel: the continued-fraction norm slot supplies the integer state, and the unit powers carry the labelled marks back into place.
+
+In the explicit witness V≡3 mod9, so T=2V/3≡2 mod3. Its first mark is T²=(7x+1)/4, which forces x≡0 mod3. That residue is conserved under the chosen unit progression: beta≡1+0√d mod9. Thus arbitrarily many genuine pairs coexist with the cycle veto. This is precisely the difference between an unrooted trajectory and one with an incoming odd edge.
