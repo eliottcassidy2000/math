@@ -11,7 +11,7 @@ If 2s<3d, then for constants independent of c and the separated offsets,
 ```
 J_s(c) is comparable to q^(E_s c) (c+1)^[3 divides s].
 ```
-The lower bound holds even with the primitive shell imposed. Thus a quartet contributes order q^(7c), not q^(7c) times a power of c; a sextet contributes order (c+1)q^(15c). This is for the single-cluster marginal, and does not claim a comparable upper bound when additional nodal factors are imposed on the same polynomial.
+The lower bound holds even with the primitive shell imposed. Thus a quartet contributes order q^(7c), not q^(7c) times a power of c; a sextet contributes order (c+1)q^(18c). This is for the single-cluster marginal, and does not claim a comparable upper bound when additional nodal factors are imposed on the same polynomial.
 
 ## Newton loss, including the sparse-coefficient regime
 
