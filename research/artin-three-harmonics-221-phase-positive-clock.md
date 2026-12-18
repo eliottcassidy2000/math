@@ -1,6 +1,6 @@
 # A 221-phase exact clock improves the named three-line horizon
 
-For the named spectral lines {0,δ,2δ}, the positive correlated horizon is at most **562π/(221δ)**. This improves the [33-phase upper bound](https://github.com/eliottcassidy2000/math/commit/b73928a86aa778b2146feb054533c85a83e5a928) of 28π/(11δ), while using the same 28 atoms. It does not claim the sharp unrestricted horizon. The [Fano construction](https://github.com/eliottcassidy2000/math/commit/5e60f6edec7f90f0043c5f5f9a1a701ba42f3e80) still needs fewer atoms.
+For the named spectral lines {0,δ,2δ}, the positive correlated horizon is at most **562π/(221δ)**. This improves the [33-phase upper bound](https://github.com/eliottcassidy2000/math/commit/b73928a86aa778b2146feb054533c85a83e5a928) of 28π/(11δ), using 30 atoms rather than 28. It does not claim the sharp unrestricted horizon. The [Fano construction](https://github.com/eliottcassidy2000/math/commit/5e60f6edec7f90f0043c5f5f9a1a701ba42f3e80) still needs fewer atoms.
 
 Use ticks of duration 2π/(221δ). Put mass w_j uniformly on the distinct permutations of the j-th barycentric triple:
 
