@@ -1,0 +1,13 @@
+# Four marked ascents suffice, and three do not
+
+In the [Collatz marked-band compiler](https://github.com/eliottcassidy2000/math/blob/07ee0f9dd0d2168a3dcc6de84f00ad740ada97e8/research/collatz-marked-multiband-mechanical-halving-compiler.md), each step in a prescribed sequence of dyadic bands either rises by one, stays, or drops. Rises by two or more are impossible. For finite words and sufficiently large base height m, there is an exact small obstruction to a sequence with unit rises: **if it is infeasible then at most four of its ascent marks are already incompatible. Four are necessary.** Here incompatibility means no common terminal phase, equivalently no sufficiently high same-itinerary local trajectory. Non-ascent steps are unrestricted by this particular compatibility test because their band increments are nonpositive.
+
+Let α=log₂(3/2), δ=1−α=log₂(4/3), and index steps backwards by q≥1. The chronological exponent at that step is
+     
+    a = 1 + ceil(qα−θ) − ceil((q−1)α−θ) − (band increment).
+     
+As a must be positive, a unit rise requires the floor jump, equivalently θ in the positively oriented half-open arc [(q−1)α,qα) mod 1, of length α. All other legal band increments impose no restriction. The forbidden arc has length δ. The half-open endpoints are inherited consistently from the ceiling convention; a finite nonempty intersection includes a nonempty open interval away from the thresholds. The large-height mechanical compiler then supplies actual two-trajectory realizations in a common band system.
+
+If the forbidden arcs cover the circle, take an inclusion-minimal subcover with n arcs. Sort their distinct starting points cyclically (duplicates are dispensable), and denote consecutive distances by d_i. Since all arcs have length δ the circle is covered exactly when every d_i≤δ. Removing arc i replaces its two neighboring gaps by their sum, which must exceed δ by minimality. Thus 2=Σ_i(d_(i−1)+d_i)>nδ. Here 5δ>2, as (4/3)^5>4, so n≤4. This also directly locates an obstruction by sorting the ascent thresholds.
+
+**Sharp four-mark example.** Use backwards ascent indices 1,3,7,9 and stays elsewhere, giving the band word (0,1,1,2,2,2,2,3,3,4). Sorted forbidden starts are 7α−4, 9α−5, α, 3α−1. The cyclic gaps are 2α−1, 5−8α, 2α−1, 4α−2. Every gap is less than δ, but every sum of consecutive gaps exceeds δ, by 4/7<α<3/5 (3^7>2^11 and 3^5<2^8). Hence all four cover, but any three leave an open phase interval. When one mark is removed, setting that step to stay gives actual paired trajectories at sufficiently large height by the compiler. No whole-cycle realization is asserted.
