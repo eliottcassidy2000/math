@@ -40,3 +40,39 @@ const ans=triples.map(([p,q,r])=>[
 if(JSON.stringify(ans)!=='[[47,40,37],[51,35,34],[40,31,29],[35,27,25],[40,34,31],[45,30,28]]')throw Error('triple census');
 ```
 All statements concern this fixed finite obstruction, not Gilbreath's conjecture or the Hardy–Littlewood asymptotic.
+
+## Sharp one-erasure bank
+
+To survive losing any one chosen prime label, every word must be vetoed by two distinct selected primes. The exact minimum, with no cap on primes, is **six**. The smallest possible maximum prime is **31**, attained uniquely at that ceiling by {11,17,19,23,29,31}.
+
+The replay below starts from the same E, maps, FULL, pop. Branch on a word whose present multiplicity is less than two and add an unused prime covering it. The sum of the largest k remaining gains on unfinished words upper bounds the number of unmet incidence requirements that k additional primes can supply. No dominance pruning is used, since distinct prime names matter to redundancy.
+
+```js
+function twice(cap,K) {
+ const A=[...maps[0]].filter(([p])=>p<=cap);
+ const by=E.map((_,i)=>A.filter(([,m])=>m&(1n<<BigInt(i))));
+ const seen=new Set();
+ function go(one,two,taken){
+  if(two===FULL)return taken;
+  const k=K-taken.length;if(!k)return null;
+  const key=taken.slice().sort((a,b)=>a-b).join(',');
+  if(seen.has(key))return null;seen.add(key);
+  const unmet=FULL^two;
+  const gains=A.filter(([p])=>!taken.includes(p)).map(([,m])=>pop(m&unmet)).sort((a,b)=>b-a);
+  if(pop(FULL^one)+pop(unmet)>gains.slice(0,k).reduce((a,b)=>a+b,0))return null;
+  let B=null;
+  for(let i=0;i<E.length;i++){
+   const h=1n<<BigInt(i);if(two&h)continue;
+   const C=by[i].filter(([p])=>!taken.includes(p));
+   if(C.length<((one&h)?1:2))return null;
+   if(!B||C.length<B.length)B=C;
+  }
+  B.sort((a,b)=>pop(b[1]&unmet)-pop(a[1]&unmet));
+  for(const [p,m] of B){const r=go(one|m,two|(one&m),[...taken,p]);if(r)return r;}
+  return null;
+ }
+ return go(0n,0n,[]);
+}
+if(twice(Infinity,5)!==null || twice(30,6)!==null || !twice(31,6))throw Error('erasure census');
+if([...maps[0].keys()].filter(p=>p<=31).sort((a,b)=>a-b).join()!=='11,17,19,23,29,31')throw Error('uniqueness');
+```
