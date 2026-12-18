@@ -123,3 +123,8 @@ for(const x of [1,3,5,7])for(const y of [2,4,6,8])for(const z of [1,3,5,7]){
 }
 console.log("81 optimal caps and 64 cube obstructions verified");
 ~~~
+
+
+## Width five with alternating parity
+
+Weil's [fixed-drive extension](https://github.com/eliottcassidy2000/math/blob/734f575ddda63283e64bfc0cab03b2f995f503c0/research/weil-gilbreath-mixed-sign-probe-caps-width-five-six.md) gives cap 17 at width five, H=3 and odd/even/odd/even. Under the same eight-output horizon, the recursion above gives exact caps **13 causal** and **12 with the full right boundary supplied**. Reproduce with `instance(5,3).find(c,5,mode)` at the displayed caps and one below.
