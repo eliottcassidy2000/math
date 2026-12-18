@@ -34,3 +34,10 @@ Start with β=1, which needs no new hypothesis. Every feedback step removes 1−
 - [Across-fold seams](https://github.com/eliottcassidy2000/abstract-structures/blob/main/concepts/cross-fold-seams/README.md) keep the same address across layers. The same conductor statistic and degree samples remain fixed in every iteration; only the bound used to cross a gap changes.
 
 The theorem reduces which sampled inequalities would suffice. It does **not** prove any sampled eventual sign unconditionally.
+
+## A conditional barrier for far sparser than polynomial sampling
+
+There is also an exact limitation on a possible false positive for degrees d_n=n^n. If RH is false and the supremum β>1/2 of real parts of zeta zeros is **attained**, E(n^n) is negative infinitely often. Thus an eventual passing sign at n^n would imply either RH or that no rightmost zero exists. This is deliberately weaker than an unconditional RH criterion for that grid.
+
+Indeed the first Riesz mean and the O(x^(3/2)) conductor-delay term give
+`E(x)/x^(β+1) = F(log x)+o(1)`, where F(t)=sum_{Re ρ=β} exp(i Im(ρ)t)/[ρ(ρ+1)]. The series is absolutely and uniformly convergent, and zeros strictly left of β contribute o(1) by dominated convergence. There are no real zeros on that line, so no constant mode. For each fixed nonzero frequency u, the averages of exp(iu n log n) tend to zero: the [van der Corput second derivative test](https://terrytao.wordpress.com/2015/02/07/254a-notes-5-bounding-exponential-sums-and-the-zeta-function/) on dyadic intervals uses the curvature u/n and gives O_u(√N) on [N,2N]. The same argument for differences of distinct frequencies makes the sampled mean of F zero and its sampled mean square the strictly positive sum of squared grouped coefficients. A bounded real sequence with those two means cannot have nonnegative liminf: its mean negative part would vanish, the zero mean would force its positive part to vanish too, and then its second moment would vanish. Hence E(n^n) is negative along infinitely many n. The remaining case, a strictly rightward supremum not attained by any zero, is not disposed of by this argument.
