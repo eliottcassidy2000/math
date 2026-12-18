@@ -1,10 +1,10 @@
 # Thirteen distinct tetrahedra in one fixed-moment cubic interval
 
-For every sufficiently large even H there is a single first-and-second-index-moment fiber of **13 pairwise distinct positive tetrahedral values** whose outputs contain a consecutive interval of length cH³+O(H²), at total index O(H), where c=1092/32²+364/32³. The intervals overlap as H grows. In particular all sufficiently large prescribed integers are sums of 13 distinct positive tetrahedra, 13 distinct positive octahedra, and 13 distinct positive cubes. This refines the [14-slot construction](https://github.com/eliottcassidy2000/math/blob/b61d4836abcad65c055fbdd2186bf34d71fdecfb/research/pollock-fixed-fourteen-slot-distinct-cubic-intervals.md) within the fixed-moment criterion; it neither reaches Pollock's budgets nor claims the best unrestricted bounds.
+For every sufficiently large even H there is a single first-and-second-index-moment fiber of **13 pairwise distinct positive tetrahedral values** whose outputs contain a consecutive interval of length cH³+O(H²), at total index O(H), where c=1092/32²+364/32³. The intervals overlap as H grows. In particular all sufficiently large prescribed integers are sums of 13 distinct positive tetrahedra, 13 distinct positive octahedra, 13 distinct positive cubes, and likewise 13 distinct positive icosahedra or dodecahedra. This refines the [14-slot construction](https://github.com/eliottcassidy2000/math/blob/b61d4836abcad65c055fbdd2186bf34d71fdecfb/research/pollock-fixed-fourteen-slot-distinct-cubic-intervals.md) within the fixed-moment criterion; it neither reaches Pollock's budgets nor claims the best unrestricted bounds.
 
 ## Exchange a moving pair for one marked singleton
 
-Use centered index x, F(x)=(x³−x)/6. Put R=1092H² and m=50H+h with h fixed in {0,…,5}. Take one index m+12u, three reflected pairs at center m+1−u with squared magnitudes summing to η, and three reflected pairs at center m−u with squared magnitudes summing to β. Impose
+Use centered index x, F(x)=(x³−x)/6. Put R=1092H² and m=50H+h with h a fixed bounded integer. Take one index m+12u, three reflected pairs at center m+1−u with squared magnitudes summing to η, and three reflected pairs at center m−u with squared magnitudes summing to β. Impose
 
     β+η=B(u)=R−78u²+6u.
 
@@ -33,9 +33,11 @@ Every one of these integers is in the same two-moment fiber. Expanding G at H gi
 
 ## Distinctness and target transfer
 
-Use the same [large-core three-square direction theorem](https://github.com/eliottcassidy2000/math/blob/26a8f8e7e6ad3528392022a39c12a8bd450087a5/research/pollock-moore-two-three-direction-square-box-height-law.md) as in the fourteen-slot bank, from [Duke–Schulze-Pillot](https://www.math.ucla.edu/~wdduke/preprints/lattice2.pdf). On each admissible large radius, choose one of finitely many positive-octant patches whose coordinate-projection intervals are disjoint (both within and between patches). For the η vector the singleton forbids at most one magnitude. For the β vector it and the six placed indices forbid at most seven magnitudes. Two, then eight, disjoint patches suffice. This makes every pair internally distinct and all 13 indices mutually distinct; every magnitude is <34H, while the two pair centers have size >48H. In fact a weaker quantitative statement suffices: Gauss's primitive three-square/class-number formula and Siegel's bound give r₃(n) ≫ε n^(1/2−ε) on these five residues, including nonsquarefree n by the quadratic order conductor formula. A forbidden magnitude or a repetition in absolute value accounts for Oε(n^ε) representations via the binary forms x²+y² or x²+2y². Thus the proof does not require a specified angular shape.
+Use the same [large-core three-square direction theorem](https://github.com/eliottcassidy2000/math/blob/26a8f8e7e6ad3528392022a39c12a8bd450087a5/research/pollock-moore-two-three-direction-square-box-height-law.md) as in the fourteen-slot bank, from [Duke–Schulze-Pillot](https://www.math.ucla.edu/~wdduke/preprints/lattice2.pdf). On each admissible large radius, choose one of finitely many positive-octant patches whose coordinate-projection intervals are disjoint (both within and between patches). For the η vector the singleton forbids at most one magnitude. For the β vector it and the six placed indices forbid at most seven magnitudes. Two, then eight, disjoint patches suffice. This makes every pair internally distinct and all 13 indices mutually distinct; every magnitude is <34H, while the two pair centers have size >48H. In fact a weaker quantitative statement suffices: [Gauss's primitive three-square/class-number formula](https://www.researchgate.net/profile/Antonio-Cordoba/publication/41224066_Topics_in_analytic_number_theory/links/55085c0b0cf2d7a28128b59f/Topics-in-analytic-number-theory.pdf#page=8) and Siegel's bound give r₃(n) ≫ε n^(1/2−ε) on these five residues, including nonsquarefree n by the quadratic order conductor formula. A forbidden magnitude or a repetition in absolute value accounts for Oε(n^ε) representations via the binary forms x²+y² or x²+2y². Thus the proof does not require a specified angular shape.
 
 The common interval's left endpoint is a polynomial in H with a positive cubic leading coefficient: C contributes the fixed positive bulk and G(H)=−728H³−3H²−3H. At even H, consecutive starts differ by O(H²), so the cubic-length intervals overlap on a final ray. For O(x)=4F(x)+x and x³=6F(x)+x, use the same fiber. Its index sum is 13m+6, unit-slope in h modulo both 4 and 6. For each fixed h the corresponding arithmetic progressions also overlap for large even H. Vary h over all residues to obtain the octahedral and cube claims **without an additional summand**. The two-rail chart here still preserves the marks needed by the [Moore volume dictionary](https://github.com/eliottcassidy2000/math/blob/7112575b504a0db8f20572c0c49fce2aa2f676b5/research/pollock-moore-two-rail-octahedral-balls-and-first-deficit.md); a ball volume alone cannot supply the two admissible square radii.
+
+The [same five-family affine transform](https://github.com/eliottcassidy2000/math/blob/b4ad7daf6023fd82fdda1e2f138837ad6c0abc8d/research/pollock-fixed-height-octahedral-cubic-rails-from-tetrahedral.md) gives the two other cubic families. For icosahedra the step is 15 and the offset is (7S−5Q)/2. Modulo 5 this is (m+2)/2, so first choose h modulo 5. Replacing R by R+8k with k=0,1,2 leaves the square residue table unchanged and then varies this offset by −40k, filling the residue modulo 3. The bounded change to R leaves every height estimate valid. For dodecahedra the step is 27 and the offset is (11S−9Q)/2 = (−117m²+35m+12)/2−9R. The difference at m,m' is (m−m')(35−117(m+m'))/2; the second factor is a 3-adic unit. Thus varying h modulo 27 covers all phases. For both transfers one can take H over sufficiently large multiples of 270 so each fixed choice of h,k has a constant residue along its entire ray. This yields **13 distinct positive summands for all sufficiently large prescribed integers in all five families**, with no padding.
 
 ## Why just deleting the singleton fails in the equal-star model
 
@@ -74,5 +76,11 @@ for(const H of [128,256,1024]) {
       throw "expansion";
  }
 }
+const iv=new Set(), dv=new Set();
+for(let h=0;h<27;h++) for(let k=0;k<3;k++) {
+ const m=50*270+h,R=1092*270**2+8*k,S=13*m+6,Q=13*m*m+12*m+6+2*R;
+ iv.add(mod((7*S-5*Q)/2,15)); dv.add(mod((11*S-9*Q)/2,27));
+}
+if(iv.size!==15||dv.size!==27)throw "transferred residues";
 console.log("residue, overlap, and expansion checks passed");
 ~~~
