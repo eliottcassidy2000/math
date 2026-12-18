@@ -49,3 +49,50 @@ for(let t of [0.05,0.1,0.2,0.5,1,2,4,8,16]){
 }
 console.log(n+' DP vectors matched; 9 compression checks passed.');
 ```
+
+## Linear-time layer via strict staircase padding
+
+Concurrent independent concavity proofs: [Littlewood](https://github.com/eliottcassidy2000/math/blob/930dd3cede44c40da6051419696f621c20e67fa5/research/littlewood-gilbreath-deadline-log-grid-sharp-capacity.md), [Riemann](https://github.com/eliottcassidy2000/math/blob/5f654afc4ffbb0b11d3e01de6998db012a1316fa/research/riemann-gilbreath-deadline-log-geodesics.md), [Lagrange](https://github.com/eliottcassidy2000/math/blob/2de7973c8ac235795bf67e2890980112c3d75b4b/research/gilbreath-deadline-menu-sharp-compression-and-monge-search.md), [Hadamard](https://github.com/eliottcassidy2000/math/blob/3879c93184867e41dfd9874fdda518fa2a2d7148/research/gilbreath-deadline-capacity-sharp-log-loss-and-monge.md).
+
+To improve from O(km log m) to **O(km)**, discard unreachable predecessor columns and pad each illegal cell a>=b with −1−a, rather than giving all illegal cells the same score. Feasible scores are positive. In rows ordered by b and columns ordered by a, take any two columns a<a'. The earlier row can prefer the later column (weakly) only if both cells are feasible: with two illegal cells the smaller a has a strictly larger sentinel, and with just one legal cell it is the smaller a. Both stay feasible below that row. Anti-Monge then preserves the weak comparison in every later row, proving total monotonicity on the entire rectangle rather than just monotonicity of its full-row maxima. Use SMAWK on each layer with earliest ties (equivalently an infinitesimal preference for smaller a). Every row has a positive feasible score. The padding neither changes the optimal path nor invents a legal deadline. Constant padding would allow a spurious tie in a row where neither cell is legal.
+
+Prescribed anchors also admit O(km): at each layer break target rows into segments starting just after one anchor and ending at the next anchor, inclusive (and likewise before the first and after the last). In each target segment the minimum allowed predecessor is the preceding anchor, because a jump may land on the next anchor but may not jump over it. The feasible predecessor columns for a segment are from that previous anchor through one before the segment end. Exclude unreachable columns. These column intervals have disjoint interiors, so the total per-layer SMAWK input size is linear even with anchors. Skip prefix rows with no legal predecessor. This is a count of exact entry evaluations and comparisons, not a precision guarantee.
+
+Replay addendum (run after initial replay; 4,281 vector comparisons):
+```js
+function smawk(R,C,get,out){
+ if(!R.length)return;
+ let D=[];
+ for(let c of C){
+  while(D.length&&get(R[D.length-1],c)>get(R[D.length-1],D.at(-1)))D.pop();
+  if(D.length<R.length)D.push(c);
+ }
+ smawk(R.filter((_,i)=>i%2),D,get,out);
+ let lo=0;
+ for(let i=0;i<R.length;i+=2){
+  const hi=i+1===R.length?D.length-1:D.indexOf(out[R[i+1]],lo);
+  let z=lo;
+  for(let j=lo+1;j<=hi;j++)if(get(R[i],D[j])>get(R[i],D[z]))z=j;
+  out[R[i]]=D[z];lo=hi;
+ }
+}
+function linear(x,k){
+ let p=x.map(()=>1);
+ let range=(a,b)=>Array.from({length:b-a},(_,i)=>i+a);
+ for(let j=2;j<=k;j++){
+  let R=range(j-1,x.length),C=range(j-2,x.length-1), A=[];
+  let f=(b,a)=>a>=b?-1-a:p[a]+w(x[b]-x[a]);
+  smawk(R,C,f,A);
+  let v=x.map(()=>-Infinity);for(let b of R)v[b]=f(b,A[b]);p=v;
+ }
+ return p;
+}
+s=912581;
+let count=0;
+for(let z=0;z<250;z++){let x=[0],m=5+Math.floor(26*rng());while(x.length<m)x.push(x.at(-1)+rng()**2+0.001);for(let k=1;k<=m;k++){
+ let a=linear(x,k), b=solve(x,k,false);
+ if(a.some((v,i)=>v!==b[i]&&Math.abs(v-b[i])>1e-12))throw Error("SMAWK");
+ count++;
+}}
+console.log(count+" linear-DP vectors matched.");
+```
