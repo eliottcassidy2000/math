@@ -89,3 +89,26 @@ function smith(k){
 if(JSON.stringify([smith(3),smith(4)])!=="[[5,4,1],[14,14,6,1]]")throw Error("Smith factors");
 
 ```
+
+## Follow-up: exact Moore shells and the sharp dyadic gap exponent
+
+On a fixed balanced cut, label a repair matching by its permutation of the k opposite ports. Mark one port and permit swapping its partner with any other port's partner, keeping k−2 repairs. The star-transposition graph has degree k−1. Exact breadth-first search gives shells (1,2,2,1) at k=3 and (1,3,6,9,5) at k=4. The radius-two balls are exactly the degree-two and degree-three Moore ball sizes 5 and 10, but the repair graphs do not close there. Thus Moore-size local branching does not establish reachability of every chart state, before even considering a prescribed arithmetic target.
+
+The upper gap in the marked octahedral packet is **Theta(B^(7/3))**: this is the order of the first represented target above O(B) in its residue class modulo 2B when the common center a must be dyadic. For an offset o(B³) the preceding bounds exclude a≥B and a=B/2; they also exclude a≤B/4 with singleton j≤B−2a. Write j=B+2ak with k positive odd. Let Q be the sum of the three squared pair displacements. Expansion gives
+```
+N−O(B) = 4a (kB²+2ak²B+R),
+R = Q + ((4k³+3)a²+(k+3)/2)/3 .
+```
+Here R is integral because a²=1 mod 3 and k³=k mod 3. The marked residue forces B/(2a) to divide R. Since 0<R, Q≤3(a−1)², and k≥1, bounding term by term gives 2aR≤(32/3)(ak)³+(4/3)ak≤12(ak)³. Therefore ak≥(B/12)^(1/3), and the first term gives the lower gap bound. For the upper bound choose a dyadic a of size comparable to B^(1/3), with 8≤M=B/(2a)≤(a−1)²+1, and set k=1. Choose Q least nonnegative congruent to −(7a²+2)/3 mod M (the inverse of 3 is taken modulo M). Then Q≤(a−1)² and Q≡2 mod 8 for a≥4, so Legendre's theorem gives three squares. Each displacement is small enough for positive indices. Substitution gives the matching upper bound O(B^(7/3)). This yields order B^(4/3) consecutive excluded points in this growing residue progression, not an unrestricted omission.
+
+```js
+function shells(k){
+ const init=Array.from({length:k},(_,i)=>i),D=new Map([[init.join(),0]]),Q=[init],out=[];
+ for(const A of Q){
+  const d=D.get(A.join());out[d]=(out[d]??0)+1;
+  for(let j=1;j<k;j++){const V=A.slice();[V[j],V[0]]=[V[0],V[j]];if(!D.has(V.join())){D.set(V.join(),d+1);Q.push(V);}}
+ }
+ return out;
+}
+if(shells(3).join()!=="1,2,2,1"||shells(4).join()!=="1,3,6,9,5")throw Error("repair shells");
+```
