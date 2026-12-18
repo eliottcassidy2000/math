@@ -1,0 +1,40 @@
+# Two anchors read the split Witt loss: exact tree and sharp local exponents
+
+This refines the [graphic forest / uniform upper bound](https://github.com/eliottcassidy2000/math/blob/83e8d0d23d3a3e9aeafce7fd9994f8dafe110a14/research/frobenius-witt-graphic-forest-factor-uniform-euler-upper.md) and complements the concurrent [maximum cross-ratio height estimate](https://github.com/eliottcassidy2000/absolute-shtuka/blob/1e78f8b9cccd0df6146fb6d465a6cce532a8f6eb/sources/frobenius-witt-residual-product-cross-ratio-northcott.md). It gives **two-sided** residual bounds in an aggregate rational height, and a fixed quadratic-size register recovering the exponent at every finite prime. The four-point background is [Speyer–Sturmfels, The Tropical Grassmannian](https://arxiv.org/abs/math/0304218). All results concern the split model, with g=3d/2≥6.
+
+## Exact exponent from a two-anchor bank
+
+For four labelled leaves i,j,k,l let the three pairing values be v_p(B_ij B_kl), v_p(B_ik B_jl), v_p(B_il B_jk), with B the point brackets. A report is the two independent differences of these values, equivalently the valuations of a cross-ratio and of one minus that cross-ratio. A chart or a rescaling of an individual point translates all three values equally. In a rooted p-adic cluster tree, each edge contributes its length to a bracket if both bracket labels lie in the child. For a quartet, a split with 0,1,3,4 names on one side contributes the same to the three pairings. A 2|2 edge contributes its length only to the pairing grouping the names on the same sides. Two compatible tree splits inducing 2|2 on the same quartet induce the same pairing. Hence the gap between the largest and smallest pairing values is the quartet's internal length; its distinguished pairing gives the split. Edges isolating one leaf disappear.
+
+Fix any two distinct anchors a,b. Every other leaf i attaches to the anchor path at a position s_i. In a quartet {a,b,i,j}, the difference between the pairing a i | b j and a j | b i is s_i−s_j up to the fixed choice of orientation. This is the signed segment between the two attachments, or zero if they coincide. Thus all attachment positions on the anchor path are recovered up to translation from these pairwise differences. For i,j with the same attachment, the excess of a b | i j over a i | b j is the depth of their last common ancestor in the off-path tree. At each positive integer depth k these pairwise depths tell exactly which leaves still share a clade (depth≥k is the equivalence test, with the diagonal understood). These nested clades and their differences in depth give every off-path internal edge. Internal path edges are just the successive positive gaps between attachment positions; their split counts include one anchor at either end. Singleton pendant lengths and absolute origin are neither recovered nor needed.
+
+This works also at a star or with repeated attachment positions. It proves exactly C(g−2,2) reports suffice among the fixed pair of anchors, and are necessary *in that restricted bank*: omit {a,b,i,j} and compare a star with a tree having one positive internal edge cutting off {i,j}; every remaining anchored report agrees. Both local trees occur over Q_p for sufficiently large p, by using distinct residues and in the second case giving i,j one shared residue with distinct next digits. We are not claiming optimality over arbitrary banks or over signed arithmetic values beyond the local valuations.
+
+## A global two-sided aggregate estimate
+
+For each unordered quartet take any ordering and write its rational cross-ratio as A/C in lowest terms. Put J=∏_quartets |A C (C−A)| and L=log J. This product is independent of the ordering, since the six cross-ratio transforms permute the three primitive signed factors up to sign. For a prime p its quartet contribution to v_p(J) is the difference of largest and smallest pairing values: the reduced A,C,C−A are pairwise coprime, so either the report is zero or precisely one factor accounts for the gap. If an internal edge of length ell separates h leaves from the other g−h, its contribution to v_p(J) is ell W(h) with W(h)=C(h,2)C(g−h,2). Thus, suppressing pendant edges and adding lengths on merged edges, the exact additive loss is
+
+    E = sum_p (log p) sum_(internal e at p) ell_e gamma(h_e),
+    gamma(h)=[h(g−h)/(g−1)−1_(3∤h)]/3.
+
+This is well-defined on unordered sides (g is divisible by three). In any projective chart it equals the exponent from the split-Witt estimate; parts of sizes g or g−1 are invisible. The two-anchor bank reconstructs E, not just a bound on it.
+
+Write U for the normalized finite residual product. The [uniform local comparison](https://github.com/eliottcassidy2000/math/blob/83e8d0d23d3a3e9aeafce7fd9994f8dafe110a14/research/frobenius-witt-graphic-forest-factor-uniform-euler-upper.md) has logarithm −(log p)Σ ell gamma plus an error between −O_g(1) and O_g(1)+Σ log(1+ell); the projected forest factor is between 1 and that elementary product. Uncharged charts have U_p=1 at p≥g; the remaining finitely many uncharged small primes have bounded error by local comparison (there are no forest generators). For p≤√L, there are at most √L primes and O_g(1) edges per prime, each length O(L), giving O_g(√L log(2+L)) total error. For p>√L, use log(1+ell)≤ell log 2 and Σ ell≤2L/log L since every charged edge has W(h)≥1. Therefore uniformly
+
+    log U = −E + O_g(1+L/log(2+L)).
+
+This prices the total finite-place defect beyond a one-sided Northcott bound. It is not a global gluing or an archimedean comparison.
+
+## Best constants for the local exponent comparison
+
+For x=h(g−h) the ratio gamma(h)/W(h) is 4/[3(g−1)x] when h is not divisible by 3, and 4/[3(g−1)(x−g+1)] otherwise. The largest ratio occurs at h=3 (or g−3): the smallest effective denominator in the divisible class is 2g−8, less than 2g−4 for h=2 in the other class. The smallest ratio occurs at the nearest-to-balanced nonmultiple of three: m=floor(g/2) when g is odd, m=g/2−1 when g is even. That nondivisible class loses at most one from the maximum real product rounded to integers; the divisible class loses g−1. Thus
+
+    4L/[3(g−1)m(g−m)] <= E <= 4L/[3(g−1)(2g−8)].
+
+The coefficients are locally sharp by a single split of either indicated size and arbitrary positive depth over a sufficiently large fixed p; we do not assert simultaneous global sharpness. Combining both bounds with the error term gives two-sided powers of J with explicitly subpower multiplicative losses.
+
+## Replay and archive uses
+
+For 120 deterministic banks of 6, 9 or 12 distinct integer nodes, five primes 2,3,5,7,11 and every pair of anchors, I checked that the recovered weighted internal lengths give the exact sum of quartet gaps: 23,400 comparisons. Test recipe: x_i=((s+3)(i+1)^4+17i^3+3i+1)(1+p²·1_(i mod 4=1))+100000i for s=0,…,119. At each prime compute the three pairing valuations directly. For each anchor pair sort the distinct positions v_p(a−i)−v_p(b−i), charge each successive gap by W applied to the number of leaves on one side, and in each equal-position group charge W of every nonsingleton connected class at each integer depth read from the quartet excess. Compare with the uncompressed sum over all quadruples. The ratio extrema also passed 14,553 size tests through g=297.
+
+The [projective normalization](https://github.com/eliottcassidy2000/absolute-shtuka/blob/9eda9f20a45a95d50d244b5e30fb4d9151822836/sources/frobenius-witt-projective-normalized-euler-product.md) removes arbitrary chart charges; the [homogeneous height bound](https://github.com/eliottcassidy2000/math/blob/68df836df221a83329564c1792b2587a55949e40/research/frobenius-witt-residual-euler-product-homogeneous-height-bound.md) shows which old height is being replaced; and the [divided-square common-frame card](https://github.com/eliottcassidy2000/abstract-structures/blob/eab49aba3267be6801ffb60fc597745779db96b9/abstract-concepts/witt-divided-square-common-frame-obstruction.md) is a separate instance where keeping a shared marking restores a lost invariant. Here the shared markings are the two anchors.
