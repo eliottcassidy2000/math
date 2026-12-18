@@ -1,6 +1,6 @@
 # Exact size-ten menu for eight Gilbreath probes, and polynomial spacing in general
 
-This extends [the sharp fixed no-repeat probe budget](https://github.com/eliottcassidy2000/math/blob/1c36e30fe54cf0153cbf158a3eaf83cc3a6638d1/research/gilbreath-fresh-distinct-reset-probe-budget.md).
+This extends [the sharp fixed no-repeat probe budget](https://github.com/eliottcassidy2000/math/blob/1c36e30fe54cf0153cbf158a3eaf83cc3a6638d1/research/gilbreath-distinct-reset-probes-sharp-fixed-budget.md).
 The input is an old edge of n nonnegative integer heights. A probe
 starts at one positive integer and reads the whole carry history
 under x -> |x-h| at its successive heights h. The menu is {1,...,B}.
