@@ -1,0 +1,60 @@
+# Three Pollock fronts: a thinner balanced exceptional set, repair cuts, and a dyadic obstruction
+
+## 1. Balanced tetrahedral exceptional set of size O(X^(5/6+epsilon))
+
+For each fixed balance tolerance eta>0, all but O_{eta,epsilon}(X^(5/6+epsilon)) integers N in [X,2X] are sums of five distinct positive tetrahedral numbers with indices 5 mod 6, each summand within eta·N/5 of N/5. This improves the [archived fixed-box exponent 13/15](https://github.com/eliottcassidy2000/math/commit/b95bcefb2f982f793dfdefab72cc6765e6c53486). It does not imply that any fixed missed starting value is covered as X grows, and it does not solve Pollock.
+
+Use the prior notation F(x)=36x³−x, H asymptotic to X^(1/3), a fixed positive box I=(uH,vH], and V(β)=∫_I e(β F(x)) dx. Set Q=cH with c>0 fixed small enough that on the arcs |β|≤2Q/(qH³), one has |βF′(x)|≤1/(4q) throughout the box. The arcs q≤Q are disjoint for large H. Let C_q(a,b)=∑_(r mod q)e((aF(r)+br)/q). For (a,q)=1, the gcd of all nonconstant coefficients with q divides 36. Removing that bounded common factor and applying the [classical complete polynomial sum bound](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/CD5D0BA3DE74915CF49C2BF72DC10DC8/S0008439500010213a.pdf/the-estimation-of-complete-exponential-sums.pdf) gives |C_q(a,b)|≪_epsilon q^(2/3+epsilon) uniformly in b. For b=0 the earlier unshifted estimate |C_q(a,0)|≪_epsilon q^(1/2+epsilon) still applies.
+
+Expand e(aF(x)/q) in discrete Fourier characters. For a nonzero b mod q, the phase βF(x)−bx/q has monotone derivative staying at distance at least (min(b,q−b)−1/4)/q from the integers. The first-derivative exponential sum bound is O(q/min(b,q−b)). The zero mode is V+O(1) uniformly: Euler summation reduces the error to an endpoint term and the integral of the periodic sawtooth times (e(βF))′. Expand the sawtooth by Fourier frequencies m≠0. Each integral with amplitude βF′ is O(1/|m|) by the first derivative integral bound and bounded variation of the amplitude, and the sawtooth contributes O(1/|m|) again. One can first use finite Fejér sums and pass to the limit by dominated convergence. Summing the modes gives the improved approximation
+```
+S(a/q+β) = M(a/q+β) + O_epsilon(q^(2/3+epsilon)),
+M(a/q+β) = C_q(a,0)V(β)/q .
+```
+Here the log from the nonzero modes is absorbed in epsilon. The main term and its tails are those of the previous proof, now with Q asymptotic to H; the singular series and real-box density still give a uniformly positive main term of order H² on the interior target interval.
+
+On the arcs, the new error E gives |S⁵−M⁵|²≪|E|²|M|⁸+|E|¹⁰. Integrating term by term with z=H³β and |M|≪ H q^(−1/2+epsilon)/(1+|z|) gives
+```
+integral_major |E|²|M|⁸ ≪ H⁵ sum_q q^(−5/3+epsilon) ≪ H^(5+epsilon)
+integral_major |E|¹⁰ ≪ H^(−3) Q sum_{q≤Q} q^(20/3+epsilon) ≪ H^(17/3+epsilon).
+```
+The minor arcs, via [Weyl's estimate](https://www.math.purdue.edu/~twooley/publ/1995%20tws.pdf), have sup |S|≪ H^(3/4+epsilon): Dirichlet denominators are >Q and ≤H³/Q, so all three terms in Weyl's bracket are O(1/H). The prior polynomial Hua eighth moment gives O(H^(5+epsilon)), making the minor-arc square integral of S⁵ O(H^(13/2+epsilon)). Bessel then leaves O(H^(5/2+epsilon)) exceptional coefficients after comparing against H². The balance covering and repeated-index deletion from the prior argument cost only O_eta(1) boxes and O(H²) further targets. This is the asserted exponent 5/6.
+
+## 2. The degree-two versus degree-three repair-cut distinction
+
+For tetrahedra let x be the centered index, so T=(x³−x)/6. A matched pair of indices a±b has value sum 2T(a)+a b² in centered coordinates. For O(x)=(2x³+x)/3 the corresponding sum is 2O(a)+4a b². Thus the five-summand tetrahedral chart has two repair pairs plus a singleton; the seven-summand octahedral chart has three plus a singleton. Give the singleton a dummy partner to obtain a matching on 2k points, k=3 or 4. A balanced unoriented cut accepts a repair matching exactly when every edge crosses it (one plus and one minus endpoint). This is a finite compatibility panel, not an assertion that signed displacements solve the target.
+
+Let L be the integer column span of the matrix whose rows are balanced complementary cuts and whose columns are the perfect matchings. **Its quotient has exponent exactly 2^(k−1)**. To prove the upper bound, the base k=1 has one cut and one matching. For adjacent cuts B,C that exchange i and j, adjoin the edge ij to a smaller matching on the remaining points. Any crossing of that smaller cut extends in exactly the two ways B,C. By induction this puts 2^(k−2)(e_B+e_C) in L. The folded Johnson graph of cuts is connected and has a triangle (fix k−1 labels and use three distinct completions). Edge sums along a triangle give twice one coordinate vector; walking along edges transfers this to all coordinate vectors. This proves the bound. It is sharp because each matching crosses exactly 2^(k−1) complementary cuts, so coordinate sum on L is divisible by 2^(k−1).
+
+At k=3 there are 10 cuts and 15 matchings, binary rank 5, and exponent 4; at k=4 there are 35 cuts and 105 matchings, binary rank 14, and exponent 8. An exact binary replay is below. This makes the local loss of information different for two versus three repair directions, much as a Moore tree must check that different branches really stay distinct. The analogy supplies a marked compatibility obstruction, not an argument that one of the needed positive representations must exist.
+
+## 3. An elementary packet that every dyadic octahedral center misses
+
+The [global theorem of Brady](https://academic.oup.com/jlms/article-abstract/93/1/244/2459335) proves representation by seven positive octahedral summands above exp(10^7); it does not require summands to be symmetric about one dyadic center. That extra requirement cannot prove the conjecture. For every power B≥2 of two, **all 2B+1 targets O(B)+2Bh, 0≤h≤2B**, are missed by every positive seven-term chart consisting of three pairs a±b_i and a singleton j with a a power of two.
+
+Indeed a≥B is impossible since the six terms are at least 6O(B), larger than the entire target packet. The chart value is 6O(a)+4a∑b_i²+O(j) and 6O(a)≡2a mod 4a. Also O is an isometry modulo powers of two on integer indices, because 3(O(u)−O(v))=(u−v)(2(u²+uv+v²)+1). As 4a divides 2B and O(B+2)>O(B)+4B², this gives j≡B+2a mod 4a and j≤B+1. If a=B/2 then j≥2B, a contradiction. If a≤B/4 then j≡2a mod 4a, so j≤B−2a (the next option above B is at least B+2). Hence the six paired summands would have to contribute at least O(B)−O(B−2a)≥(112a³+2a)/3 by B≥4a. But their actual value is at most 6O(a)+12a(a−1)²≤16a³+2a, strictly smaller for a≥1. Positivity is essential in bounding each |b_i|≤a−1.
+
+## Archive uses and replay
+
+The [prior Pollock local-to-global ledger](https://github.com/eliottcassidy2000/math/commit/a2195afef8d952724e9aca95c241e797c17dd0c9) separates local feasibility from positive integer lengths; the [pairing-clock and folded phase memory](https://github.com/eliottcassidy2000/math/blob/main/research/paley-nine-petersen-seam-and-vertex-degree-laws.md) motivates reading labeled repair partners rather than just their counts; and the [earlier finite-section Fourier audit](https://github.com/eliottcassidy2000/math/commit/bc886e11fdc64e8446bb80c7f27cf21cb14692b4) motivates pricing the nonzero Fourier modes before paying the arc error.
+
+```js
+
+function match(V){
+ if(!V.length)return [[]];
+ return V.slice(1).flatMap((b,j)=>match(V.filter((_,i)=>i!==0&&i!==j+1)).map(Q=>[[V[0],b],...Q]));
+}
+function test(k){
+ const V=Array.from({length:2*k},(_,i)=>i),cuts=[];
+ for(let x=1;x<1<<(2*k);x+=2)if(V.reduce((s,j)=>s+(x>>j&1),0)===k)cuts.push(x);
+ const cols=match(V).map(M=>cuts.reduce((s,c,i)=>M.every(([a,b])=>((c>>a^c>>b)&1))?s|(1n<<BigInt(i)):s,0n));
+ const basis=new Map();
+ for(let c of cols){
+  if(c.toString(2).replaceAll("0","").length!==2**(k-1))throw Error("crossing mass");
+  while(c){const j=c.toString(2).length-1;if(!basis.has(j)){basis.set(j,c);break;}c^=basis.get(j);}
+ }
+ return [cuts.length,cols.length,basis.size];
+}
+if(JSON.stringify([test(3),test(4)])!=="[[10,15,5],[35,105,14]]")throw Error("repair deck");
+
+```
