@@ -10,7 +10,7 @@ With all 108 letters, C=1.6209005918892…; with just letters 0 and 107, C=8.948
 
 ## 1. The quotient chambers
 
-Divide physical offsets by 6, and write M=10010. The offsets of one return lie in [0,M]. The allowed alphabet in either case has the same 144 mandatory offsets O, including endpoints, and the same 77 optional offsets U. The two-word intersection assertion is checked below. Write Q=qM. A block of q letters has an offset set T in [0,Q], with each chosen word translated by jM at slot j.
+Divide physical offsets by 6, and write M=10010. The offsets of one return lie in [0,M]. The allowed alphabet in either case has the same 144 mandatory offsets O, including endpoints, and up to 77 optional offsets U (77 for all words, 74 for the two-word alphabet). The two-word intersection assertion is checked below. Write Q=qM. A block of q letters has an offset set T in [0,Q], with each chosen word translated by jM at slot j.
 
 For primes p>Q the obstruction for a repeated block depends only on a=p^(-1) mod Q and on the largest gap G in the ordered residues aT modulo Q (include 0 and Q). Namely the largest clean phase interval in block indices has length (G/Q)p+O(1), by the same ordering (k p−o)/Q as in the [mandatory clock](https://github.com/eliottcassidy2000/math/blob/97d9112c5e8921cc5d35df01e1e93cdf74ef31e0/research/gilbreath-cap291-hub-five-blocks-exact-next-prime-clock.md). Consequently the obstructing threshold at r returns is p=(M/G)r+O_q(1). Partial blocks at the end are squeezed between the adjacent full-block prefixes. All primes ≤Q are a bounded contribution in log dilation at fixed q. By the [prime number theorem in fixed arithmetic progressions](https://personal.math.ubc.ca/~andrewr/pubs/EBPAP.pdf), the rate of a given block is the average of M/G over the units a mod Q. Here the least dilation is exactly the product of obstructing primes: multiplication by a unit preserves residue coverage, while multiplication by p collapses the offsets modulo p.
 
@@ -18,7 +18,7 @@ Put A=a mod M and b_o=A o mod M for every optional offset o. The mandatory point
 
     j = a^(−1)(h−t_o) mod q,   t_o = (a o−b_o)/M mod q,
 
-uses a word containing o. Thus two optional points are controlled by the same physical slot iff a(o−o')=b_o−b_o' mod q. Each chamber has the same grouping of its 77 points; changing h simply translates every slot address by the same amount.
+uses a word containing o. Thus two optional points are controlled by the same physical slot iff a(o−o')=b_o−b_o' mod q. Each chamber has the same grouping of its optional points; changing h simply translates every slot address by the same amount.
 
 ## 2. The exceptional slopes, and why the per-class optima coexist
 
@@ -78,7 +78,7 @@ function calc(W){
 }
 for (const W1 of [W,[W[0],W[107]]]) {
  const common=W1[0].filter(o=>W1.every(w=>w.includes(o)));
- if(common.length!==144 || new Set(W1.flat()).size!==221) throw Error("alphabet");
+ if(common.length!==144 || new Set(W1.flat()).size!==(W1.length===108?221:218)) throw Error("alphabet");
  const v=calc(W1);let z=0n;
  for(const [p,c] of v.basket){
   const [d,g]=p.split(",").map(BigInt);
