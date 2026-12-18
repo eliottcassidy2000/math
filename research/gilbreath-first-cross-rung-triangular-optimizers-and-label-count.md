@@ -69,6 +69,12 @@ labelings. For the second, order the two special B labels by their given names a
 ```
 A has cross-isolates and B has none, so the factor two is unambiguous in both cases.
 
+Split the ordered pair (U,V) by intersection size 0,1,2. The ratio of the second labeled population to the first simplifies to
+```
+( binom(k−2,2)(k+1)² + 2(k−2)k(k+1) + k² ) / 2.
+```
+Thus at s=18 the 20-cross family is 121/2 times as common as the 18-cross family under a uniform labeled optimum; the ratio grows like k⁴/4. Restricting to the minimum-cross class preserves the optimal value, but generally discards almost all the physical optimizers on this side of the triangular threshold.
+
 ## Independent archive links
 
 - [Shifted triangular integer dynamics](https://github.com/eliottcassidy2000/math/commit/0fcc06d1517cb1d5def7837223a09db0f3f09b05) likewise has special behavior precisely on triangular shells. Here the even triangular threshold leaves no slack in an incidence-cover inequality; it is a different mechanism.
