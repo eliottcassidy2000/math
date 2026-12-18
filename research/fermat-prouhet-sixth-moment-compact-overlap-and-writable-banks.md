@@ -82,3 +82,59 @@ for(const [S,offset,width,disjoint] of [
 - [September 27 powers-of-two/three sum graph first-return reduction](https://github.com/eliottcassidy2000/math/commit/a4183080a5e7b39847b7bd5570c28e180dfaa460): the forced zigzag returns as a reflection on a residue interval, and a valid residual matching lifts to a Hamilton path. That split between a forced involution and a free matching motivates separating actual writable supports from overlapping alternative templates.
 
 Status: compact universal integer switching and disjoint writable construction. No claims of width optimality, of actual prime occurrence, or of a proof of the Hardy–Littlewood triangle deficit.
+
+## Further improvement: 318 overlaid slots and 360 writable slots
+
+After the independently matching 348/362 construction and the [Chernick 326-slot alternative](https://github.com/eliottcassidy2000/abstract-structures/blob/feedaa5f245c60ddfaec73f988701099f723b1a4/abstract-concepts/prouhet-sixth-moment-326-slots-frobenius-obstructions.md), I searched symmetric seven-term solutions directly. The new switch comes from the signed list (48,77,95,−5,−39,−86,−90) versus its negative: their sums of first, third and fifth powers are zero, and the even powers agree automatically. Translate by 95.
+
+    A = [5,9,56,90,143,172,190]
+    B = [0,18,47,100,134,181,185]
+
+For this new Q=P/(z−1)^7, the safe-step norm table is:
+
+| step | square root of absolute resultant (factored) |
+|---:|---:|
+|17,29,31|1|
+|37|73|
+|41|2459|
+|53|211·317|
+|67|319321|
+|131|2951122673|
+|167|7013·267569360579|
+
+All prime factors in nonunit rows are −1 modulo their step. Trial division certifies the listed factors, including the largest. Thus the same exact prime-field argument applies. The two improvements are:
+
+- Overlaid width **318**: choose (1,17,29,31,41,67,131), with the small switch at its original positions.
+- Disjoint writable width **360**: choose (1,29,31,37,41,53,167), with the small switch shifted by 3 and the large one anchored at zero. The reflection shifts the small switch by 166. Both supports disjoint, all 128 subset sums distinct. The widths are still constructions only.
+
+Replay: reuse the two functions for divided polynomial and norm above, but replace A,B by the new arrays and fact by the following. Each listed prime factor is squared in the absolute resultant.
+
+```js
+const A=[5,9,56,90,143,172,190], B=[0,18,47,100,134,181,185];
+const factors={17:[],29:[],31:[],37:[73],41:[2459],53:[211,317],
+               67:[319321],131:[2951122673],167:[7013,267569360579]};
+let q=Array(191).fill(0n);for(const i of A)q[i]++;for(const i of B)q[i]--;
+for(let d=0;d<7;d++){
+ let u=Array(q.length-1).fill(0n);u[u.length-1]=q.at(-1);
+ for(let i=u.length-2;i>=0;i--)u[i]=q[i+1]+u[i+1];
+ if(q[0]+u[0]!==0n)throw Error("moment");q=u;
+}
+for(const [s,F] of Object.entries(factors)){
+ let v=1n;
+ for(const p of F){if(p%Number(s)!==Number(s)-1)throw Error("root");
+  for(let j=2;j*j<=p;j++)if(p%j===0)throw Error("prime");
+  v*=BigInt(p)**2n;
+ }
+ if(norm(q,Number(s))!==v)throw Error("resultant");
+}
+for(const [steps,d,w] of [
+ [[1,17,29,31,41,67,131],0,318],
+ [[1,29,31,37,41,53,167],3,360]
+]){
+ let T=[0];for(const s of steps)T.push(...T.map(x=>x+s));
+ if(new Set(T).size!==128||Math.max(...T)!==w-1)throw Error("span");
+ if(d&&[...A,...B].some(x=>T.includes(x+d)))throw Error("write clash");
+}
+```
+
+This independently verified symmetric ideal solution is distinct from the Gloden and Chernick switches. Search completeness for all possible solutions or widths is not claimed.
