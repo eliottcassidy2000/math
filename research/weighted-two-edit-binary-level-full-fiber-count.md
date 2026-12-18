@@ -1,0 +1,24 @@
+# Count the whole optimal fiber with arbitrary binary probe prices
+
+The [unweighted count theorem](https://github.com/eliottcassidy2000/abstract-structures/blob/5f3224f6f37496d0cd614f3999dd19bca49b87a8/abstract-concepts/two-edit-binary-demand-optimal-cover-counting-unpaired.md) bounds the **scaled** optimum defect by a polynomial. With arbitrary binary prices that scaled defect can be enormous. One can instead bound how many nonoptimal rays can occur in a cover of the best defect for its residue. This yields exact optimal-cover counting, independent of cost magnitudes, in the same fixed-treewidth two-edit model. It counts all optimal multiplicity vectors at the original binary level, not just the lifts of optimizer(s) from one small level.
+
+Assume prices c_i are positive rationals. Let τ be the fractional optimum, q any integral optimal ray level, g the gcd of all positive exact levels, and M the polynomial bound on primitive ray levels in the two-edit cone. Use the [price-independent onset](weighted-binary-level-two-edit-verifier.md), or the intrinsic least-period test, to get the minimum defect δ_r in the residue r=k mod g by solving at one small level already beyond the uniform onset. Knowing g is useful for this count and takes polynomial-time Smith form on the supported fractional optimal face. At a small queried k solve directly; below assume k is beyond the onset.
+
+## The residue bound controls a whole generating function
+
+Consider all integral covers (x,j) of level j≡r mod g and defect exactly δ_r. These are all optimal at their levels, but before the onset some levels in the residue may contribute no cover. In any simplicial-ray lattice decomposition of such a cover, the number of full **positive-defect** ray copies is <g. Otherwise a nonempty subsequence of those rays has total level zero mod g by the partial-sum argument. Subtracting it gives an integral cover in the same residue with strictly smaller defect, contradicting δ_r. This bound does not use the numerical size of δ_r or the smallest positive defect.
+
+Triangulate the pointed cone using existing primitive rays; use disjoint half-open pieces, or inclusion–exclusion over common faces. Fundamental-parallelepiped numerators have level at most (n+1)M. For each numerator point include the finitely many choices of full nonoptimal rays at the indicated defect. By the preceding argument every contributing choice adds level at most (g−1)M. The only remaining denominators come from exact rays, which have positive level ≤M divisible by g; hence residue selection applies to the numerator terms alone. The graded counting series F_r(z) therefore satisfies
+```
+Q(z) F_r(z) is a polynomial of degree at most deg Q + (n+g)M,
+Q(z) = product_(1≤j≤M, g|j) (1−z^j)^(n+1).
+```
+A term with a positive price cannot have a nonzero exact ray at level zero. The proof uses triangulation only to certify the degree bound; neither the rays nor the pieces need be enumerated.
+
+## Recover the recurrence with weighted bag counts
+
+For each level up to the degree bound, run the two-shore bag dynamic program, storing the **least weighted cost and number attaining it**. At each state add counts on cost ties, multiply independent child counts at a join, and charge a variable exactly once. This counts labeled multiplicity vectors, not sequences of reads. With positive prices every minimizer has coordinates at most its level: truncation above the level preserves support constraints and strictly saves cost. Thus these tables enumerate a polynomially bounded finite domain at the prefix levels. In residue r retain the count only if the computed defect is δ_r; record zero otherwise. Multiply by Q to recover the numerator. Binary-index polynomial reduction in the constant-coefficient recurrence now returns the coefficient at the original k.
+
+The answer is at most (k+1)^n. Intermediate recurrence arithmetic can be done modulo a power of two larger than that bound, while bag-cost comparisons use exact rational arithmetic. Thus the output has polynomial bit length and the algorithm is polynomial for fixed treewidth even when the denominators of prices are in binary.
+
+If some price is zero, the set of *all* optimum covers is infinite (add that probe arbitrarily often). To count least-cardinality optimum covers instead, let D clear the original prices and perturb every price by the same rational epsilon with 0<epsilon<1/[D(nk+1)]. At the queried level k all relevant minimizers fit in n k reads after truncation, so the new optimum is exactly the lexicographic optimum by original price and then cardinality. Apply the positive-price theorem to the perturbed instance: its threshold and recurrence bounds do not depend on epsilon. This keeps the entire requested finite fiber, not just its lower convex hull.
