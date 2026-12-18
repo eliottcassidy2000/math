@@ -10,6 +10,8 @@ The branches are disjoint since H≥2. This is a signed, integer criterion, not 
 
 **Signed branch census.** All 628 recoveries use the low branch; the high branch is absent. The offsets C−A=−1,0,+1 appear 135,315,178 times respectively. The largest hot value through 100 million is 23, on the block from 64,342,253 to 64,344,521: the depth-122 row is (1,24,0,23), producing apices (1,23,1,0). Direct trial division over that interval and replay of its full difference triangle reproduce the row. By contrast, [Neményi's depth-128 late-cooling witness](https://github.com/eliottcassidy2000/math/blob/41ee52ae17d79640cb1a6a46e675565d70b0ae46/research/gilbreath-actual-prime-cooling-first-returns-depth512.md) starts from depth-127 values (0,12,13,14,…): the third entry lies in neither branch, and recovery takes 22 steps. Thus the observed exceptional depth-122 property is exactly local return to the same integer level, not a general assertion that deeper finite arrays cool immediately.
 
+**Beyond this scan.** [Lagrange's billion-prime-limit follow-up](https://github.com/eliottcassidy2000/math/blob/26758ffdfe40ed022ad65a95fa736b547aeeb062/research/gilbreath-depth122-one-billion-recovery-exceptions-and-high-branch.md) exhibits actual examples of both the reflected branch and failure to return immediately at this same depth. Thus the all-low result is specific to the finite 100-million range; it would be false as an all-scale induction hypothesis.
+
 The full bit histogram indexed by 0000,…,1111 is:
 ```
 256,43,0,328,6,1,0,100,0,0,248,380,210,32,223,5759501
