@@ -31,6 +31,10 @@ At each place the forest estimate is U_p comparable to P_G(ell) p^(-sum gamma(h)
 
 For g=6 the only charge types are 2+4 and 3+3; their ratios are 1/30 and 1/15. Both exponents are sharp as local leading exponents: fix a prime p>g and give a single h-node clade depth m with internally distinct residual children and otherwise distinct residues. Its forest contributes 1 (if 3 does not divide h) or 1+m. Then v_p(D)=m A_g(h), and -log_p U_p / v_p(D) tends to gamma(h)/A_g(h) as m grows. This does not establish global sharpness, since new bad primes can appear in these rational families.
 
+## Doubling the maximum-height decay exponent
+
+The [single-height estimate](https://github.com/eliottcassidy2000/absolute-shtuka/blob/1e78f8b9cccd0df6146fb6d465a6cce532a8f6eb/sources/frobenius-witt-residual-product-cross-ratio-northcott.md) uses delta=(g-3)/(3(g-1)), the minimum positive charge. For a single quartet Q, the same absorption proof gives W ≪ product_p p^(-(delta-epsilon)L_p), where L_p is total charged depth. But L_p bounds the valuation of the entire triple product |ab(a-b)|, not just one entry, by the matching spread formula. For the quartet attaining the largest height H this yields W ≪ (H²/2)^(-delta+epsilon). Renaming epsilon, the improved exponent is -2 delta+epsilon. In six names this is -2/5+epsilon, rather than -1/5+epsilon. The bound is intrinsic without assuming abc, and is separate from the all-quartet two-sided estimate.
+
 ## Replay and transfer
 
 Checked 1,200,600 quartet valuations and 2,400 complete clade sums on deterministic pseudorandom integer banks of sizes 6, 9, 12, 15 at primes 2, 3, 5, 7, 11, 13. For each quartet the check compares matching spread with the valuation sum on the reduced cross-ratio triple; for each bank it compares the quartet sum to the clade weights obtained directly by partitioning the bank modulo successive powers of p.
