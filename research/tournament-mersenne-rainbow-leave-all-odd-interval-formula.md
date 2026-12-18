@@ -1,4 +1,6 @@
-# Every rainbow leave occurs on every odd Mersenne clock
+# Affine orbit and stabilizer counts for odd Mersenne rainbow packings
+
+This note counts the affine orbits and stabilizers of the realized rainbow leaves. The key interval inverse was also obtained concurrently in the [closed midpoint formula](https://github.com/eliottcassidy2000/math/blob/32d8bea04339cecf7fcd090ca56c4b4c18313ae1/research/tournament-mersenne-all-rainbow-leaves-closed-midpoint-formula.md), the [cyclic interval proof](https://github.com/eliottcassidy2000/math/blob/943903ca8541cafc2fcfad46ebd7623aa7b8702f/research/cauchy-odd-mersenne-every-rainbow-leave-cyclic-interval-proof.md), and the [parity interval proof](https://github.com/eliottcassidy2000/abstract-structures/blob/ba166b967b5592f174b52372625f29db1e6a0d46/abstract-concepts/mersenne-rainbow-leave-all-odd-lengths-exact-interval-inverse.md).
 
 Let m≥3 be odd and N=2^m−1. Fix a unit doubling clock with distances d_i=2^i after scaling its unit to one. The [rainbow necessity theorem](https://github.com/eliottcassidy2000/math/blob/35ab4f6e7c76df7ca759d60c6a145d66570bbb67/research/tournament-mersenne-all-optimal-progression-leaves-rainbow.md) says each maximum progression packing leaves one rainbow m-cycle. The [exact small-clock inverse](https://github.com/eliottcassidy2000/math/blob/35ab4f6e7c76df7ca759d60c6a145d66570bbb67/research/tournament-mersenne-rainbow-leave-placement-exact-small-clocks.md) verifies all the orders up to nine. The same inverse is binary at **every odd m**, for a simple reason: the inverse hole terms have disjoint interval supports except for one complementary parity mask.
 
@@ -59,4 +61,31 @@ let seed=19;const rng=()=>((seed=(Math.imul(seed,1664525)+1013904223)|0)>>>0);
 function order(m){const a=Array.from({length:m},(_,i)=>i);for(let j=m-1;j>1;j--){const i=1+rng()%j;[a[i],a[j]]=[a[j],a[i]];}return a;}
 for(const [m,n] of [[3,5],[5,20],[7,20],[9,20],[11,20],[13,12],[15,5],[17,2]])
  for(let i=0;i<n;i++)packing(m,order(m));
+```
+
+## Exact stabilizer distribution
+
+For each L dividing m, write F_L=(m/L−1)! L^(m/L−1) φ(L) for the number of translation-normalized orders fixed by the subgroup of doubling of order L. The number with stabilizer of order exactly d is
+
+    A_d = Σ_(d divides L divides m) μ(L/d) F_L.
+
+Thus A_d/(m/d) is the number of translation-and-doubling classes with stabilizer d; after reflection it is A_d/(2m/d). Translation acts freely because the unique step-one edge pins its start. A reflection combined with any doubling has no fixed translation-normalized order by the odd-order argument above.
+
+For m=9, there are 40,284, 30 and 6 normalized orders with stabilizer sizes 1, 3 and 9. The corresponding affine class counts including reflection are **2,238, 5 and 3**, respectively. At m=5 the 24 normalized orders split 20|4 by stabilizer order 1|5, producing **two classes of each kind** after reflection. These counts keep the doubling action and are more informative than just the quotient total.
+
+Independent small replay (columns: stabilizer order, normalized orders, classes without reflection, classes with reflection):
+```js
+function census(m){
+ const f=Array(m).fill(0),a=[0];
+ function dfs(){
+  if(a.length===m){const P=Array(m).fill(0);for(let i=0;i<m;i++)P[a[i]]=a[(i+1)%m];let stab=0;
+   for(let k=0;k<m;k++)if(P.every((u,j)=>P[(j+k)%m]===(u+k)%m))stab++;
+   f[stab-1]++;return;
+  }
+  for(let i=1;i<m;i++)if(!a.includes(i)){a.push(i);dfs();a.pop();}
+ }
+ dfs();
+ return f.flatMap((n,i)=>n?[[i+1,n,n*(i+1)/m,n*(i+1)/(2*m)]]:[]);
+}
+console.log(census(5),census(9));
 ```
