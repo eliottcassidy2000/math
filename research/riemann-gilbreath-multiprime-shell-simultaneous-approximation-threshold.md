@@ -28,3 +28,25 @@ If condition 1 fails there is a sequence r→infinity with r^beta E(r)→0. Take
 For the power statement, every beta>omega satisfies condition 1, giving uniformity if alpha<1/omega. If alpha>1/omega, choose beta with 1/alpha<beta<omega. Along simultaneous approximations with E(r)<r^(−beta), the empty shells just constructed have width of order 1/r, larger than T^(−alpha); one may shorten them to the required power width and still have no phases. For k=2, simultaneous approximation is just the named irrational rotation and this agrees with the continued-fraction threshold. For k>2 it identifies the arithmetic question left by the pairwise transfer estimate, without resolving it for the actual logarithms.
 
 These are counts of fixed-support wheel phases, not of actual consecutive-prime runs.
+
+## Unequal or partial exponent moduli via one dual test
+
+For marks e_i modulo m_i with possibly different moduli (m_i=1 means unmarked), the same proof works directly on the translated congruence lattice. Let its normalized dual minimum in max norm be
+```
+H = min_(v∈Z^d,r∈Z, (v,r)≠0)
+    max( max_i T |v_i/m_i−r theta_i/m_k|,   ell |r|/m_k).
+```
+If H→infinity, every residue class has the expected shell count ell T^d/(d! product_i(a_i m_i)), with relative error O(1/H+1/T), uniformly over the residues. The upper simplex boundary still uses the original exponents divided by T, so congruence translations only move the lattice, never the physical test region. This is a direct condition on the simultaneous dual resonance, not a requirement to bound each induced pair rotation separately.
+
+For an explicit sufficient condition under E(r)≥C r^(−beta), let L=lcm(m_1,...,m_d) and g=gcd(L,m_k). Multiplying each first-coordinate difference by m_k L/g makes its v_i term integral and puts the same denominator |r|L/g on theta_i. Therefore for r≠0 the first maximum in H is at least a constant times
+```
+[T g^(1+beta)/(m_k L^(1+beta))] |r|^(−beta).
+```
+Together with the last coordinate, this tends uniformly to infinity when
+```
+(ell/m_k) [T g^(1+beta)/(m_k L^(1+beta))]^(1/beta) → infinity,
+max_i m_i=o(T).
+```
+For a common modulus m this reduces to the tighter common-modulus condition above, rather than losing an extra factor by separately approximating rescaled slopes.
+
+Finally, if m_k=1 and some other exponents are also unmarked, the first maximum is bounded below by T times their simultaneous approximation error alone. Thus the sharp sufficient shrinking scale for any unmarked sub-support of at least two primes suffices, while every other mark may have modulus o(T). There is no requirement that the full supported set first be compressed to a specific pair. This generalizes the useful [two-free-coordinate register](https://github.com/eliottcassidy2000/math/blob/42a3d8a58b8fa43750cea98cef1b2ace17a7a024/research/gilbreath-shrinking-shell-growing-exponent-registers.md).
