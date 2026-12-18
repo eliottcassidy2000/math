@@ -29,6 +29,8 @@ for hidden in range(16):
         a,b,D,available=65535,0,7,511
         for t in range(7):
             i=pick(a,b,D,available)
+            if i == -2:  # pad a resolved transcript with an unused query
+                i = (available & -available).bit_length()-1
             assert i>=0 and available>>i&1
             z,_=bank[i]
             a,b=step(a,b,z,((z>>hidden)&1)^(t==lie))
