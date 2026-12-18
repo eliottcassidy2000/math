@@ -62,3 +62,35 @@ Ninety-four of the 4,065 disjoint width-86 prefixes are complete. Since the init
 ## Dec 18, 00:07 UTC checkpoint
 
 185 of 4,065 prefixes are complete. The 12 additional disjoint shards contain 126,005 coefficient rows, including 311 full linked checks, with zero unresolved. The independent coefficient replay gives SHA-256 `789d36970c6ea9c806905423d0e06af603fdb6b265307d48b37cdc8aba7147e6`. Cumulative: 1,965,962 rows and 4,629 full linked tests. Width 86 remains open outside the checked prefixes and the genuine pair is unchanged.
+
+## Dec 18, 00:37 UTC checkpoint: a second named tape is excluded
+
+202 of the 4,065 prefixes are complete. The 17 new disjoint shards contribute 178,111 coefficient rows and 429 tests that reached the linked screen, whose one remaining tape is
+```
+00111010111111100010110110110110001001111101111101011110010111111000110111111001111000
+```
+At landing 4 this has h=55, c=−4656622213521357205512144600, ca=6799152513540324048813875817 and co=−5877766690585198459010338149. The divisor
+```
+Q = 1875417580441681597
+2^86+3^55 = 7·19182049·Q
+```
+gives Jacobi(H·co,Q)=−1 for H=3^55. This suffices to exclude the tape independently of any primality claim about Q: a unit square modulo an odd integer has Jacobi symbol +1, and dividing by H instead of multiplying by H changes the argument by a unit square. Neither 7 nor 19182049 detects this tape. The following short exact check does not need the Pell orbit.
+
+```js
+const w="00111010111111100010110110110110001001111101111101011110010111111000110111111001111000";
+let c=-14n,h=0n;
+for(const b of w.slice(1)){c*=2n;if(b==="1"){c-=3n**h;h++;}}
+const H=3n**h,Q=1875417580441681597n,co=c-7n*H,T=2n**BigInt(w.length)+H;
+function jac(a,n){
+ a=(a%n+n)%n; let s=1;
+ while(a){
+  while(!(a&1n)){a/=2n;if(n%8n===3n||n%8n===5n)s=-s;}
+  [a,n]=[n,a];if(a%4n===3n&&n%4n===3n)s=-s;a%=n;
+ }
+ return n===1n?s:0;
+}
+if(w.length!==86||h!==55n||T!==7n*19182049n*Q||co!==-5877766690585198459010338149n||
+   jac(H*co,Q)!==-1||jac(H*co,7n)!==1||jac(H*co,19182049n)!==1)throw Error("veto");
+```
+
+Independent coefficient replay SHA-256: `70dd18418e86e543da58cc9c77bb486985a3abfabcf9b4ab9ef1b271e555265f`. Cumulative: 2,144,073 rows and 5,058 full linked checks, no unresolved tape in these 202 prefixes after the extra divisor test. Width 86 remains open outside them; the known genuine pair is unchanged.
