@@ -10,7 +10,7 @@ For fixed target and fixed other data, impose positivity and require the startin
 
     x_max - x_min ≥ 2^i (2^(tau_i floor(3(t-1)/2)) - 1)/3^i,
 
-and the lower bound is attained for each i,t on either rail with suitable context and target. For two eligible starts at i=2,3 the sharp gaps are 14 and 38,836; at i=5 the gap exceeds 3^69. Thus for the initial-band widths of [all 447 Banthia candidates](https://github.com/eliottcassidy2000/math/commit/9673692c1b680ae1bc8c866469b97e7b798bfd25) a named target and context have *at most one* eligible start in that band when the moving seam is at index i≥5. This is an exclusion for a family of rival joins, not an exclusion of a candidate period.
+and the lower bound is attained for each i,t on either rail with suitable context and target. For two eligible starts at i=2,3 the sharp gaps are 28 and 77,672; at i=5 the gap exceeds 3^69. Thus for the initial-band widths of [all 447 Banthia candidates](https://github.com/eliottcassidy2000/math/commit/9673692c1b680ae1bc8c866469b97e7b798bfd25) a named target and context have *at most one* eligible start in that band when the moving seam is at index i≥5. This is an exclusion for a family of rival joins, not an exclusion of a candidate period.
 
 ## The seam congruence
 
