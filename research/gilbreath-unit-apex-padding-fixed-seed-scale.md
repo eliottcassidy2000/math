@@ -1,0 +1,23 @@
+# Unit-apex padding with one fixed seed scale
+
+**Result.** Any strict shared-tape collision at width w, with equal moments through degree r, pinned endpoint gaps and unequal apices, gives a strict unit-apex collision at all larger widths except for at most w−2 explicit candidate widths. The original seed need not have ordered boundary differences. For Neményi's shortest named Choudhry seed at span 487 there are **no** exceptional larger widths. The seed can be kept at the single scale **21** for every target width at least nine, while both whole boards are jointly admissible and still share four exact moments. Width eight itself has Neményi's admissible span-1393 seed.
+
+## From common signs to a polynomial in the number of pads
+
+For a gap row of length w, let R=(R_0,...,R_(w−1)) be its right edge under absolute differences, apex last. A new common rightmost gap d greater than each entire edge sum introduces only positive comparisons. Its new edge is (d,d−R_0,d−R_0−R_1,...). Thus if Δ=R−R' the edge difference is sent to (0,−Δ_0,−Δ_0−Δ_1,...), irrespective of d. Both old triangles stay untouched. On the last step take d equal to one more than the larger total edge sum: the resulting apices are 1 and 1 plus the absolute difference of the two totals.
+
+After L such steps the apex difference is (−1)^L H(L), where
+```
+H(L) = Σ_(i=0)^(w−1) Δ_i binom(L+w−2−i,w−1−i).
+```
+For L≥1 this is repeated summation (the coefficient counts L-step weak chains, by the hockey-stick identity). At L=0 the only surviving term is the original apex difference, using the polynomial interpretation of each fixed-lower binomial. Because Δ_0=0 (shared last gap), the polynomial has degree at most w−2, and its nonzero value at zero means there are at most w−2 roots. A known finite test is therefore enough to find every exception; for integer Δ, multiply the polynomial by (w−2)! and test only positive divisors of its nonzero constant. Equal moments are preserved because every appended cumulative offset is common. Endpoint gaps stay pinned within the enlarged pair, though the right pin changes with target width.
+
+For the [span-487 strict seed](https://github.com/eliottcassidy2000/math/commit/c968de0acd698aeb4b2cf2e58a41ab4ee8acb696), Δ=(0,−3,11,23,44,−35,−14,−14). The integer polynomial 720 H(L) has constant −10080; none of the positive divisors is a root. Thus all L≥1 work. The signed magnitude after a scale 21 and L=1 gives new apices 1 and 253; L=2 gives 1 and 3970. Width dependence arises in the polynomial, not in the dilation of the seed.
+
+## The wheel budget need not rescale old sites
+
+If the old union has J distinct offsets, choose a seed scale M once so that every odd prime p≤J+1 has either been absorbed by M or had at least two omissions on the unscaled seed. A sufficient M is the product of primes where that omission test fails. Include any fixed odd moduli whose complete histograms should also match across the two boards. Given the target width, use preliminary common pad gaps that are multiples of M and of every odd prime up to twice the target number of sites. They can always be chosen above both edge sums. At primes not dividing M, all preliminary new sites occupy the residue of the old shared endpoint, so they create *no* new occupied class. The unit clamp introduces at most one class and cannot fill such a wheel. At primes dividing M, all pre-clamp sites are zero and the common new endpoint is 1. Primes above the chosen wheel cannot be filled by cardinality, and doubling the offsets handles parity for the odd-prime template. An extra CRT phase can separate the two windows without changing their wheel footprints. An actual simultaneous prime realization still requires a prime-tuples conjecture and composite guards.
+
+For the original span-487 seed the occupied counts are 3,3,7,6,7 at p=3,5,7,11,13. Thus 21 is sufficient and is necessary to keep this seed admissible under pure integral dilation, since it fills p=3 and p=7 otherwise. In contrast to [the special ordered-edge unit padding](https://github.com/eliottcassidy2000/math/commit/bb6315440126fcde3b98ea81bbce6b2abc14db4c), this uses a signed polynomial for arbitrary mixed edge differences, and places width-dependent wheel cost entirely in the new gaps. The [earlier Pascal padding](https://github.com/eliottcassidy2000/math/commit/8698d314bd1aff2df7719d003601b94ed2ddfaf8) supplies the linear transfer; the additional requirements here are the universal unit clamp, effective exception list, and no width-dependent rescaling of old sites.
+
+[Exact replay](gilbreath_unit_padding_fixed_seed_scale.js).
