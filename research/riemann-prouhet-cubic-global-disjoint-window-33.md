@@ -8,7 +8,7 @@ At b=2, some switch P must have P(−1)≠0, since otherwise all original and di
 
 Here is the census. Write the positive and negative sides of P as having m sites each. If f of the used evens are negative, and g of the used odds are positive, then f+g=m−8. There are m+f−g used evens and m−f+g used odds. Match the signed moment triples from these two shores, then search only unused positions for the other switches. For the 3-switch case, after finding a 4-vs-4 switch its support must be exactly the complement of the other 4-vs-4 switch in the 16 unused sites.
 
-There are **464** candidate two-switch incidences in the 32-slot window, counting once per choice of distinguished parity switch and identifying independent signs. None passes the radix-two gcd test. There are zero three-switch layouts even before the gcd test. Padding any smaller window to 32 preserves the obstruction. Thus the 33-slot construction above is globally optimal. Its small switch uses steps (2,6,8,10), shifted by three; the large switch uses (1,7,11,13). The divided jumps are coprime in every base by cross-step coprimality. This is an integer-layout result, not a prime estimate.
+There are **464** candidate two-switch incidences in the 32-slot window, counting once per choice of distinguished parity switch and identifying independent signs. None passes the radix-two gcd test. In fact the two Mersenne probes 7 and 31 suffice: 190 incidences have a common factor 7 but not 31, two have 31 but not 7, and 272 have both. There are zero three-switch layouts even before the gcd test. Padding any smaller window to 32 preserves the obstruction. Thus the 33-slot construction above is globally optimal. Its small switch uses steps (2,6,8,10), shifted by three; the large switch uses (1,7,11,13). The divided jumps are coprime in every base by cross-step coprimality. This is an integer-layout result, not a prime estimate.
 
 ## Exact replay
 ```js
@@ -34,6 +34,9 @@ return state};
 const r=run(32);
 const tally=Object.values(r.one).reduce((s,x)=>s+x[1],0);
 if(tally!==464 || Object.values(r.one).some(x=>x[2]) || Object.values(r.two).some(x=>x[1]))throw Error("32-slot census");
+const bins=[0,0,0,0];
+for(const [k,count] of Object.entries(r.gcd))bins[(BigInt(k)%7n===0n?1:0)+(BigInt(k)%31n===0n?2:0)]+=count;
+if(String(bins)!=="0,190,2,272")throw Error("two-probe census");
 console.log(r);
 ```
 The packed moment key is exact: the possible differences in the first moment are smaller than 2048 in absolute value, and then the remaining differences in the second moment are smaller than 65536. All packed keys fit exactly in JavaScript's safe-integer range. Binary radix values use BigInt.
