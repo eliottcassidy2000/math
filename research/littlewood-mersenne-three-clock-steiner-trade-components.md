@@ -28,3 +28,18 @@ const graph=good.map(g=>g.flatMap((j,c)=>swaps[c][j].flatMap(([v,cost])=>{let h=
 const result={good:good.length};
 for(let cap of [3,15]){let seen=new Uint8Array(31*good.length), cc={}, degree={}, edges=0;for(let k=0;k<seen.length;k++){let d=graph[Math.floor(k/31)].filter(e=>e[2]<=cap).length;degree[d]=(degree[d]||0)+1;edges+=d;if(seen[k])continue;let q=[k];seen[k]=1;for(let i=0;i<q.length;i++){let v=q[i],p=Math.floor(v/31),s=v%31;for(const [r,z,w] of graph[p])if(w<=cap){let u=r*31+nrm(s+z);if(!seen[u]){seen[u]=1;q.push(u);}}}cc[q.length]=(cc[q.length]||0)+1;}result[cap]={cc,degree,edges:edges/2};}console.log(JSON.stringify(result));
 ```
+
+## Simultaneous swaps do not restore connectivity
+
+Now allow at most one free-seam adjacent swap per clock, applied simultaneously to any subset of the clocks. There is no requirement that intermediate triples admit a fill. With at most two clocks moving, budgets 6, 15 and 18 do not merge more components than their single-clock counterparts; at 18 the new edges do increase degrees. At 30 the histogram becomes **310 of size 8, 2,790 of size 16, and 31 of size 480**. Allowing all three clocks to move at once, even at the maximum total price 45, leaves that same histogram: **3,131 components**. Since the smaller graph is a subgraph and both component counts agree, the three-clock jumps only add shortcuts within components and never merge them. The 45 graph has 251,410 edges, versus 246,450 for the two-clock 30 graph. This does not cover multiple simultaneous changes within one clock.
+
+To reproduce the paired and tripled graphs, replace the code from `const result=` onward by the appropriate suffix below. An edge is admitted exactly when the normalized target triple is in the census; the voltage update is unchanged.
+
+```js
+const paired=good.map(g=>{let res=[];for(let a=0;a<3;a++)for(let b=a+1;b<3;b++)for(const [j,x] of swaps[a][g[a]])for(const [k,y] of swaps[b][g[b]]){let h=g.slice();h[a]=j;h[b]=k;let z=h[0]%31;h=h.map(j=>j-j%31+nrm(j%31-z));let out=index.get(h.join());if(out!==undefined)res.push([out,z,x+y]);}return res;});
+const tripled=good.map(g=>{let out=[];for(let [a,x] of swaps[0][g[0]])for(let [b,y] of swaps[1][g[1]])for(let [c,w] of swaps[2][g[2]]){let s=a%31;let h=[a,b,c].map(j=>j-j%31+nrm(j%31-s));let k=index.get(h.join());if(k!==undefined)out.push([k,s,x+y+w]);}return out;});
+const result={good:good.length};
+for(let cap of [9,21,33,45]){let use=graph.map((e,i)=>{let ds=new Map();for(let [a,b,c] of e.concat(paired[i],tripled[i]))if(c<=cap){let k=a*31+b;if(!ds.has(k)||ds.get(k)>c)ds.set(k,c);}return [...ds].map(([k,c])=>[Math.floor(k/31),k%31,c]);});let seen=new Uint8Array(31*good.length), cc={}, degree={}, edges=0;for(let k=0;k<seen.length;k++){let d=use[Math.floor(k/31)].length;degree[d]=(degree[d]||0)+1;edges+=d;if(seen[k])continue;let q=[k];seen[k]=1;for(let i=0;i<q.length;i++){let v=q[i],p=Math.floor(v/31),s=v%31;for(const [r,z,w] of use[p]){let u=r*31+nrm(s+z);if(!seen[u]){seen[u]=1;q.push(u);}}}cc[q.length]=(cc[q.length]||0)+1;}result[cap]={cc,degree,edges:edges/2};}console.log(JSON.stringify(result));
+```
+
+For the two-clock replay, remove `tripled[i]` from the `concat` and use caps `[6,15,18,30]`.
