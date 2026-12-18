@@ -2,7 +2,7 @@
 
 For a positive p-periodic mass profile, include the right Dirichlet boundary N in the set J of positions required to vanish (initial position 0 already vanishes). In each phase r mod p retain the first required position a_r. Let g be the gcd of all the integers (j−a_r)/p over j in J and j ≡ r mod p. If no phase repeats, set g=0.
 
-Write D_t(λ) for the Dirichlet polynomial of the actual prefix [0,t], with D_1=1. The universally dark eigenvalues are exactly the roots of the gcd of the D_(a_r), together with D_(pg) if g>0. This is at most p+1 prefix polynomials, irrespective of how many phases are mixed or how many times their marks repeat. If phase zero is represented, these bounds can be reduced further: its anchor and pg test combine into a single test at p*gcd(g,a_0/p), dropping a test. The polynomials here use the same physical mass origin, not a separate origin for each gap.
+Write D_t(λ) for the Dirichlet polynomial of the actual prefix [0,t], with D_1=1. The universally dark eigenvalues are exactly the roots of the gcd of the D_(a_r), together with D_(pg) if g>0. This needs **at most p nontrivial prefix polynomials**, irrespective of how many phases are mixed or how many times their marks repeat. If phase zero is absent there are at most p−1 anchors. If it is represented, its anchor and any pg test combine into a single test at p*gcd(g,a_0/p). Equivalently, include the automatic left endpoint 0 as the phase-zero representative in the first place, and omit its tautological check. [Cauchy's independent refinement](https://github.com/eliottcassidy2000/math/blob/62e48b632317004453aa213d0bed2028979b681b/research/cauchy-tournament-clock-mixed-phase-dark-pole-compression.md) arrives at the same bound. The polynomials here use the same physical mass origin, not a separate origin for each gap.
 
 ## Proof
 
@@ -12,7 +12,7 @@ Two required zeros at j and a_r therefore force M^((j−a_r)/p) to preserve span
 
 ## Mixed-phase example and exact replay
 
-For d=2, τ=1, masses (1,1,1/2), required positions J=(2,7,20,34), including N=34, the phase spacings 18 and 27 combine into a single 9-step return. Keep prefix lengths (2,7,9). At λ=2 the first values x_0 through x_10 are 0,1,0,−1,−1,1,1,0,−1,0,1, so all three tests pass. D_2=2−λ has no other root; exactly one dark pole survives although gcd(J)=1. [Euler's same-phase criterion](https://github.com/eliottcassidy2000/math/blob/2fb32313a55172711f79cfb27471059284d7291c/research/tournament-clock-periodic-dark-poles-repeated-off-grid-phase.md) uses one interval gcd for repeated marks of the same phase. This mixed-phase version combines all repeated phases in a single subgroup of returns.
+For d=2, τ=1, masses (1,1,1/2), required positions J=(2,7,20,34), including N=34, the phase spacings 18 and 27 combine into a single 9-step return. Keep prefix lengths (2,7,9). At λ=2 the first values x_0 through x_10 are 0,1,0,−1,−1,1,1,0,−1,0,1, so all three tests pass. D_2=2−λ has no other root; exactly one dark pole survives although gcd(J)=1. [Euler's same-phase criterion](https://github.com/eliottcassidy2000/math/blob/2906e640d8c6f25100366df945973a364c372d2a/research/tournament-clock-periodic-dark-poles-repeated-off-grid-phase.md) uses one interval gcd for repeated marks of the same phase. This mixed-phase version combines all repeated phases in a single subgroup of returns.
 
 The following replay checks the example and compares the two tests at exact rational parameters on a reproducible sample. Coefficients m_j below are doubled, and the integer parameter L stands for λ/2.
 ```python
