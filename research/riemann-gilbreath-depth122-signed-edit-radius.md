@@ -1,6 +1,6 @@
 # Signed edits change the robustness of the 32-append witness
 
-Use the same formed depth-122 row for the moving prime window starting at 721,387,999 as the [28-bit positive edit cube](https://github.com/eliottcassidy2000/math/blob/23cba9393d3001d93a1ee3eb53b52726a8be6c83/research/heraclitus-gilbreath-depth122-parity-preserving-edit-cube.md). Freeze positions 0–3, 5 and 6, but allow arbitrary nonnegative even changes in parity class at other positions: each unit of edit budget adds or subtracts 2, and the total cost is the sum of absolute change units. These are edits to an already formed integer row, not new prime windows.
+Use the same formed depth-122 row for the moving prime window starting at 721,387,999 as the [28-bit positive edit cube](https://github.com/eliottcassidy2000/math/blob/23cba9393d3001d93a1ee3eb53b52726a8be6c83/research/heraclitus-gilbreath-depth122-parity-preserving-edit-cube.md). Freeze positions 0–3, 5 and 6, but allow arbitrary even changes at the other positions, keeping the resulting heights nonnegative: each unit of edit budget adds or subtracts 2, and the total cost is the sum of absolute change units. These are edits to an already formed integer row, not new prime windows.
 
 * **One unit** already changes the return: 16→14 at position 4 moves it from length 156 to 139. This is the only unit-cost change of return; all the positive single edits remain inert.
 * **Two units** suffice both to cool much sooner (16→12 gives 129) and to stay hot through 156 (16→20). The latter is the only hot-through-156 word at cost two.
