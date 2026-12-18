@@ -1,6 +1,6 @@
 # Exact unrestricted three-tone clock horizon
 
-The shortest positive correlated phase horizon for {0,δ,2δ} is **T* = 7.9888301587268…**, specified exactly by the unique zero of the five equations below in a rational box of radius 10⁻¹⁴. A 10-state clock attains it. A dual certificate excludes all shorter continuous clocks, with no assumption on the number of states, and forces every optimum to have support contained in the same ten phase addresses (with slack sent to the third port). This settles this finite harmonic problem, not the location of Artin divisors.
+The shortest positive correlated phase horizon for {0,δ,2δ} is **T* ≈ 7.9888301587268**, specified exactly by the unique zero of the five equations below in a rational box of radius 10⁻¹⁴. A 10-state clock attains it. A dual certificate excludes all shorter continuous clocks, with no assumption on the number of states, and forces every optimum to have support contained in the same ten phase addresses (with slack sent to the third port). This settles this finite harmonic problem, not the location of Artin divisors.
 
 This completes the lower side of [Littlewood’s independently certified ten-state construction](https://github.com/eliottcassidy2000/math/blob/ebb9b991cd2f1514c70d034f445234e5c304650c/research/littlewood-artin-three-tone-ten-state-contraction-clock.md) and the [previous unrestricted bracket](https://github.com/eliottcassidy2000/math/blob/35bc15300d1c44a2100b54ecd13dd234bc3730cb/research/cauchy-three-tone-clock-twenty-microradian-bracket.md).
 
@@ -18,7 +18,7 @@ At the exact root choose d by the five linear equations: the dot products with M
 
 ## Global nonnegativity certificate
 
-The replay uses the approximate inverse H for the five dual rows, with norm below 7 and center defect below 10⁻¹¹. Every partial of every row as a function of a,b,T has magnitude below 100, including the rows that already take one derivative (differentiate the displayed sine and cosine formulas, where all phase slopes are at most four). The row-matrix norm changes by at most 1500e, so the inverse bound via the Neumann series gives ||d−H e₅||∞<5·10⁻¹¹. At nominal or rescaled triangle vertices the error in G, including the perturbation of T and arithmetic, is below 10⁻⁹.
+The replay uses the approximate inverse H for the five dual rows, with norm below 7 and center defect below 10⁻¹³. Every partial of every row as a function of a,b,T has magnitude below 30, including the rows that already take one derivative: each is a mean of products of at most two phase slopes, each of magnitude at most four. The row-matrix norm changes by at most 450e, so the inverse bound via the Neumann series gives ||d−H e₅||∞<5·10⁻¹¹. At nominal or rescaled triangle vertices the error in G, including the perturbation of T and arithmetic, is below 10⁻⁹.
 
 By symmetry only the ordered chamber with nominal vertices (0,0), (0,T/2), (T/3,T/3) needs checking. Its subdivision repeatedly bisects all three sides. If the vertex coordinate ranges are X,Y, every marginal phase range is at most X+Y and every pair-difference range at most 2(X+Y). Subtract the first-order Taylor term at the barycenter. Variance is bounded by one fourth of range squared, so the interpolation error is less than 5(X+Y)², also allowing the negligible rational rounding and scale change. A cell passes if its three nominal vertex values exceed that bound plus 10⁻⁹.
 
@@ -66,7 +66,7 @@ const B=P.map((_,j)=>F(P.map((x,i)=>x+(i===j?h:0n))).map((x,i)=>(x-f[i])*Q/h)).r
 if(defect(A,B)>=R(1,5)||A.some(r=>norm(r)>=15n*Q)||A.some(row=>abs(dot(row,f))>=eps/2n))throw Error("contraction");
 const [a,b,u,v,T]=P, c=T/3n;
 const M=[val(0n,a,T),val(b,b,T),der(0n,a,T,0,1,1),der(b,b,T,1,1,1),[0n,0n,0n,0n,Q]];
-if(defect(H,M)>=R(1,11)||H.some(r=>norm(r)>=7n*Q))throw Error("dual");
+if(defect(H,M)>=R(1,13)||H.some(r=>norm(r)>=7n*Q))throw Error("dual");
 const d=H.map(row=>row[4]), G=(x,y,dx,dy,k)=>-dot(d,der(x,y,T,dx,dy,k));
 if(G(0n,a,1,0,1)<2n*Q||G(0n,a,0,1,2)<R(29,3))throw Error("edge derivatives");
 for(const t of [b,c]){
