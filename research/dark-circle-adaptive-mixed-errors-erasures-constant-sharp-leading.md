@@ -1,0 +1,13 @@
+# Adaptive mixed errors and erasures after a clean anchor
+
+Fix t≥2 unknown wrong answers and e≥1 known erasures, with no pair rereads. For r sufficiently large the sharp leading budget for the unresolved sign comparisons is
+```
+D_(t,e)(r) = ceil((t+1)r/2)+O_(t,e)(1).
+```
+This extends the [error-only frontier construction](https://github.com/eliottcassidy2000/math/blob/a2cfc551ea783b7af3ea5f6fed0a800a1923f268/research/dark-circle-adaptive-error-budget-exact-even-frontier.md). In particular known erasures cost no additional leading degree.
+
+Use a first bank of degree d=t+1, odd-degree insertion if necessary, from the cited construction. Choose a large constant J depending on t,e and require girth at least J+2 and cyclic edge connectivity at least 2t+e+1 in the regular graph. Wormald's [fixed-cut connectivity theorem](https://www.sciencedirect.com/science/article/pii/S0095895681800214) and the [fixed-girth probability law](https://www.sciencedirect.com/science/article/pii/S0095895681800226) provide such regular graphs at sufficiently large allowed orders. For odd degree parity, use the same distant-edge insertion as the cited construction. Pick the old graph with girth much greater than J, so a cut of size ≤2t+e has an old forest shore of at most J=(2t+e)/(t−1) vertices (round down). This shore gains at most one vertex after insertion and is still a forest. Thus in either parity all cuts of size ≤2t+e isolate a shore of bounded size J+1, with any such shore a forest.
+
+Let y be the base candidate, S its mismatching reads that were not erased, and E the known first-bank erasures. Any difference cut between another plausible word and y has size at most 2t+e. Every tree component C of its bounded flip shore has a first-bank cut of size at least d, even if a vertex has degree d+1. These component cuts are disjoint. If one misses S∪E it introduces more than t new mismatches, impossible. Thus each component touches an endpoint of some edge in S∪E and has diameter at most J. All possibly varying labels lie in the radius-J ball around at most 2(t+e) named endpoints. The degree bound makes this a bounded set depending only on t,e.
+
+Use fresh comparisons for each varying label against unaffected vertices outside the ball. A bank of 2t+e+1 per varying label guarantees a majority among nonerased answers. This costs O_(t,e)(1) including odd parity. The usual all-truthful argument forces degree t+1: a lower-degree vertex could be flipped while imitating the exact same unspoiled replies by using lies only. Therefore ceil((t+1)r/2) is the sharp leading term. The mixed fixed-bank coefficient does not transfer to adaptive reads; a fixed number of erasures can enlarge the local suspect region without increasing the leading degree.
