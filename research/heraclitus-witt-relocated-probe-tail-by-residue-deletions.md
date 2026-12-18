@@ -31,3 +31,33 @@ For clarity, with V=w(N−1), P=E(U)−E(A), and M=max_x(I_U(x)−V), the last e
 Here are two dyadic banks where the prefix does agree and the same total premium splits differently. Start from {0,…,7} and remove 0,1. Adding 10,11 gives exponents (0,0,1,1,3,3,6,6); adding 10,12 gives (0,0,1,1,3,3,5,7). Both add four to the determinant valuation. The optical difference is whether the largest incident excess is two or three, not the total number of extra shared digits. For comparison, from {0,1,2,3} remove 0,2 and add 5,7: the result (0,1,3,4) has already changed at the second read. The two-hole prefix shortcut is therefore false in general.
 
 The formula concerns the freely available normal probes and does not show that original Witt data supply any of these packets or their cross-prime lifts.
+
+## Exhaustive check of the omission budget
+
+This independently obtains each minimum from the child-index recursion on every retained subset and compares against the budget recursion: 66,080 subsets in all.
+
+```js
+function D(U,q){if(U.length<2)return U.length;
+  const C=Array.from({length:q},()=>[]);
+  for(const u of U)C[u%q].push(Math.floor(u/q));
+  const z=C.map(c=>D(c,q)),m=Math.min(...z);
+  return q*m+z.filter(x=>x>m).length;
+}
+function F(r,m,q){
+  if(!m)return Infinity;if(m>q**r)return 0;if(!r)return 1;
+  const a=Math.floor(m/q),b=m%q,v=F(r-1,a,q);
+  return b?Math.min(v,(q-b+1)*F(r-1,a+1,q)):v;
+}
+let cases=0;
+for(const [q,r] of [[2,4],[3,2],[5,1]]){
+  const N=q**r,z=Array(N+1).fill(Infinity);
+  for(let mask=0;mask<2**N;mask++){
+    const U=[];for(let j=0;j<N;j++)if(mask>>j&1)U.push(j);
+    const d=D(U,q);if(d<N)z[d+1]=Math.min(z[d+1],N-U.length);cases++;
+  }
+  for(let i=1;i<=N;i++){
+    z[i]=Math.min(z[i],z[i-1]);if(z[i]!==F(r,i,q))throw Error([q,r,i]);
+  }
+}
+if(cases!==66080)throw Error(cases);
+```
