@@ -53,3 +53,29 @@ let z=12579;for(let n=10;n<=64;n++)for(let i=0;i<100;i++){
 }
 if(checks!==355024)throw Error(checks);
 ```
+
+## Arbitrary odd cap: a weighted no-maximum language
+
+The [parallel all-depth proof](https://github.com/eliottcassidy2000/math/blob/aa11f4704c02cfbfbe7ed6324f2e22e0315b9097/research/gilbreath-cap-three-alternating-layers-fibonacci-to-ten-step.md) also identifies the middle register with the trailing run of extreme marks on the base tape. The trailing-zero argument above extends to an arbitrary odd cap K=2h+1≥3. Define extremes 0,K and call every other value interior. After the last interior pivot only zeros can occur: a run of zeros is constant-suffix information, and its next edge value has magnitude at most K−1. Accept an append if its new apex is odd and below K (not necessarily 1). Final parity selects h+1 trial symbols: h interiors and one extreme. All h interiors always qualify. If the old edge is all extreme, the extreme trial gives apex K and is rejected. Otherwise the last interior pivot prevents apex K for **every** trial; the extreme trial advances its class, wrapping from r+1 to 0, exactly as before. Every class therefore has h transitions back to 1, and all positive classes have the same single advance edge as at cap three.
+
+The weighted quotient has h choices for each first-return length 1 through r+2. Its polynomial is z^(r+2)−h(z^(r+1)+…+1), so the capped no-maximum counts satisfy the corresponding weighted Fibonacci recurrence. A finite tape's first r+1 parity bits determine all later parities when the apex parity is required to be odd; the parity and each interior choice carry separate data. It is critical that this is **not** a Gilbreath safety claim for cap K>3: for K=5 and r=0 the row (0,3) has an allowed odd apex below the cap but already fails the ≤1 wall test.
+
+The following replay checks the weighted transition multisets at K=5,7,9 on 15,000 deterministic rows:
+```js
+let seed=93;
+for(const K of [5,7,9]){
+ const h=(K-1)/2, interior=x=>x!==0&&x!==K, cls=x=>x.findIndex(interior)+1;
+ for(let i=0;i<5000;i++){
+  let row=Array.from({length:1+i%29},()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return (seed>>>16)%(K+1);});
+  let edge=[row.at(-1)];
+  while(row.length>1){row=row.slice(1).map((x,j)=>Math.abs(x-row[j]));edge.push(row.at(-1));}
+  const c=cls(edge), out=[];
+  for(let t=0;t<=K;t++){
+   let s=[t];for(const x of edge)s.push(Math.abs(x-s.at(-1)));
+   const z=s.pop();if(z%2&&z<K)out.push(cls(s));
+  }
+  const want=Array(h).fill(1);if(c)want.push(c===edge.length?0:c+1);
+  if(out.sort().join()!==want.sort().join())throw Error("weighted quotient");
+ }
+}
+```
