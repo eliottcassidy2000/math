@@ -11,3 +11,7 @@ Put t=n−3, so the second distance is t² and the proposed third is T=t(t+1)−
 For n≥8 all other branches are strictly greater, proving rigidity. At n=7 the additional equality cases are the star with two value classes of size three, and a triangle of equal nonzero edges. For the first branch the class bound is attained only by 3+3. For the third branch equality requires all t special quartets to have canceled, forcing both weights W_va,W_vb to equal W_vi+W_ab for every i outside {v,a,b}; their common outside value can be gauged away, leaving the triangle. Both occur in actual local banks: a pure triple is a single collision, and the star arises by subtracting a three-clade from its extension by the star center.
 
 This uses signed matchings, whereas the old tournament four-cycle sign code restricts to an entirely different symbol. The sharp obstruction here comes from an exact cancellation of opposite pair moves in one named quartet.
+
+## Fourth distance from eight names onward
+
+For n≥8 the fourth distinct positive distance is T+1=(n−2)(n−3)−1. The two displayed lower-bound branches exceed T by at least two (t≥5), and the all-nonminimum deletion bound exceeds T by n−4. Thus all fourth-distance words are disjoint pairs modulo gauge, now with coefficients not summing to zero. For local attainment, compare two disjoint pair collisions of unequal positive depths in two banks. Their signed weights are opposite in sign but differ in magnitude, so the common quartet is now visible as well.
