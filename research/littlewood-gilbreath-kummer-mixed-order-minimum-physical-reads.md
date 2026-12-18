@@ -1,0 +1,19 @@
+# Mixed-order parity repair: one physical read per selected order suffices
+
+A [complete mixed-order bank](https://github.com/eliottcassidy2000/math/blob/23bae6b34d01ea4afaec10ac89ea9a99c132ecdc/research/riemann-gilbreath-kummer-mixed-order-bank-repairs-quadratic-loss.md) identifies the irreducible quadratic relations. For the single marked 3-coordinate, one can achieve that repair with **one auxiliary prime at each selected order**, not an entire generating bank at each. The minimum number of physical prime reads is an exact covering number on the order menu.
+
+Fix a support P containing 3 and an available menu of character orders. Fix a target L and use only orders dividing L (so the target is read at its own precision). A subcollection I can realize the isolated 3-exponent modulo L with one prime per order iff:
+1. Its lcm is L.
+2. If L is even, the intersection of R_m for the selected orders with `v_2(m)=v_2(L)` contains no relation involving 3. Here R_m is the supported quadratic relation space in the [even-order criterion](https://github.com/eliottcassidy2000/math/blob/645173cd8e90934dd90e3029de60ea9addb4af41/research/gilbreath-signed-shell-even-kummer-exact-obstruction.md).
+
+Necessity follows even for complete banks. For sufficiency at an odd prime power dividing L, assign the full target character to one selected order attaining that prime-power valuation, and the zero character there to every other row. The other support columns are zero on these odd components. At the largest two-power 2^s, the allowed parity subspace of row m is `W_m=R_m^⊥`. The intersection condition says `e_3∈sum W_m`, so choose one parity row from each high order summing to e_3. The embedding via L/m is odd on this component. Lift the rows arbitrarily to Z/2^s and correct their sum to e_3 by an even vector in one row, which is allowed because the only constraints are on parity. Set the lower-order 2-components to zero. Combine each row's primary components by CRT and realize it by an auxiliary prime through Chebotarev. Summing the embedded reports gives precisely e_3 as a character modulo L. The target sign predicate is then one joint output bit, not one physical read.
+
+Consequently the exact minimum is the smallest subcollection covering all maximal prime powers of L and passing the quadratic intersection test. Repeating an order cannot improve this minimum.
+
+## How many high-order reads can parity alone force?
+
+When s≥2, the marked quadratic relation {3} with discriminant 12 appears in every highest order containing 3. If the high-order collection can repair parity, at least one of those orders omits 3, and that one suffices for parity alone. It may still be necessary to add rows for the odd prime powers.
+
+When s=1, if all top orders contain 3, each such order m has a companion set consisting of the other supported primes congruent to 3 mod 4 and dividing m. A relation containing 3 in the intersection exists iff there is a common companion: only odd supported factors with product 1 mod 4 have discriminant dividing a modulus of 2-adic valuation one. In particular {3,p} is a relation for each common companion p. Thus parity repair is exactly set cover by the **omitted** companions. If some top order omits 3 instead, parity is already available there.
+
+The number of parity reads can grow linearly with the support. Take P={3,p_1,…,p_n}, n≥2, with all p_i distinct and 3 mod 4. Make order i equal to `6 product_(j≠i) p_j`. Order i omits only its own companion. Hence all n orders are needed, and one prime from each suffices to read the full target `L=6 product p_j`. For P={3,7,11,19}, the menu 1254, 798, 462 needs all three reads to expose order 8778; every pair still has a shared quadratic obstruction. This is an existence proof for the auxiliary primes, not a search-size bound. It applies to the signed wheel-phase sensor, not prime gaps.
