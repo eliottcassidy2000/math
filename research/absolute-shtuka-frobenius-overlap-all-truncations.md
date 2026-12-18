@@ -7,7 +7,7 @@ Set q=p^a, K≥1, N=K−1, and G_i=((1+X)^(p^i)−1)/X, with G_0=1. The free con
 * If N≤e_i, compute the i−1 list with the same N and add one to **all N** slots. Indeed G_i=F_i G_(i−1), and F_i=Φ_(p^i)(1+X) becomes p times a unit modulo X^N, because its only coefficient not divisible by p is its leading coefficient.
 * If N>e_i, use the full seam formula: for each h=1,...,i, divide N−s_h=e_h t_h+r_h, 0≤r_h<e_h. At h record e_h−r_h slots of exponent i−h+t_h and r_h of exponent i−h+t_h+1. Discard or append zero slots to obtain a list of length N. The nonzero slots are unchanged in the two presentations.
 
-Thus p=2,q=8,K=4 has exponents 2,2,5 and one free slot (there are no extra finite slots). For p=2,q=8,K=6 the finite list is 1,1,2,3,8. The seam formula at N≥p^i−1 was already proved; it remains to justify e_i<N<p^i−1. This interval is empty for i=1.
+Thus p=2,q=8,K=4 has exponents 2,2,5 and one free slot (there are no extra finite slots). For p=2,q=8,K=6 the finite list is 1,1,3,3,7. The seam formula at N≥p^i−1 was already proved; it remains to justify e_i<N<p^i−1. This interval is empty for i=1.
 
 ## The seam at the leftover truncations
 
