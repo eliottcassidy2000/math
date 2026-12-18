@@ -37,3 +37,18 @@ For each unflipped BC pair, the q old-third reports at BC-completing sites and i
 reports from its pool (a negative bound is harmless). Indeed the number lost from the target T is at most the sum of those two capped counts. The penalties P from both endpoint lanes cover all these reductions, counting precisely one charge per unflipped adjacent pair in each lane. Summing the baseline lane costs gives q(b+c)(a−q)+2q per flipped BC pair. Because 2q≥T, the two pools together yield at least the displayed formula.
 
 The existing construction uses canonical AB and AC arcs, and flips the whole BC block if a>2q; its cap-respecting banks attain the bound. Hence the full model agrees with that restricted optimum throughout the half-cap rectangle.
+
+
+## All smaller-shore sizes when a≥5q−2
+
+The same full-model optimum also holds for **0≤b,c≤q and a≥5q−2**. In resetting AA, the possible new all-new reports number at most b+c≤2q, so cost cannot increase (strictness is unnecessary). Keep the same witness pools, with one alternative bound for each B/C lane.
+
+If x_0≥r or x_1≤q, the original P covers its endpoint charges without any half-cap assumption. In the second case this is because q−f≥r, so for x_0<r one has P≥x_0 x_1+q(r−x_0)≥r x_1. For the remaining case x_0<r and x_1>q, price the flipped AB triangles by **old–B capacities**, rather than by AB capacities and repeated-A reports. At each old vertex outside P_AB there are x_1 active flipped AB incidences, of which at least x_1−q remain. Ignore flipped BC reports outside P_AB, so the named B and C pools stay disjoint even when their estimates are chosen independently. At P_AB keep the earlier x_0+f count. This gives a total lane lower bound of
+     
+    2q(x_1−q) + q max(0,x_0+f−q).
+     
+After subtracting q(a+f−q), its available excess is at least q(a−2x_0−q−f). Because x_0≤r−1 and f+r≤q,
+     
+    q+2x_0+f+2r ≤ q+4r+f−2 ≤ 5q−2 ≤ a.
+     
+Thus the available excess ≥2qr covers all capped endpoint losses. Retain the larger of the two lane estimates, not their sum. The rest of the argument and the construction are unchanged. This closes the far-overfull regime even with arbitrary small-shore arc patterns; the intermediate range outside the half-cap rectangle is not claimed.
