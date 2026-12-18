@@ -38,6 +38,48 @@ At k comparable to log X the range still has log m=o(log X). Applying the [small
 
 The structural move is the same distinction as in the [archived marked shortest reads](https://github.com/eliottcassidy2000/abstract-structures/blob/bd7866d4451482764f60391f67479459557ae340/abstract-concepts/gilbreath-common-sign-end-gap-interval.md): compare how many addresses actually require the worst-case repair with the cost of charging it to everyone. Here the addresses are base-B words, not prime placements or sign intervals.
 
+## Almost every modulus reaches power size
+
+The logarithmic barrier is for **uniform control of every modulus**; [the resonant family](https://github.com/eliottcassidy2000/math/blob/13f619c772f75e22d21c4127271648546246b512/research/hardy-littlewood-histogram-crt-nearly-exponential-range-sharp.md) shows that distinction is necessary. If exceptional moduli can be discarded, there is a genuinely power-sized result.
+
+**Theorem.** For fixed b and δ, there are c_0,c_1>0 such that, for Q≤exp(c_0 k), all but O(Q exp(−c_1√k)) moduli m≤Q coprime to b satisfy the coset formula with relative error O(exp(−c_1√k)). The exceptional set is independent of the typical histogram, the chosen residue, and the length and contents of the fixed suffix. In particular this applies to almost every ordered pair of distinct prime radices in a common dyadic interval of size exp(c_2 k), even with a fixed extra coprime wheel, for sufficiently small c_2>0.
+
+**Proof.** Group the reduced character fractions t/n by their reduced denominators d. The nonzero fractions in that sum are exactly the reduced fractions h/d for d>1 dividing n, each once. So the sum over all m≤Q of the relative-error majorants is at most
+```
+Q Σ_(2≤d≤Q, gcd(d,b)=1) d^(-1) Σ_(1≤h<d, gcd(h,d)=1) exp(−c T(h/d)).
+```
+Here T counts active pairs as before, with the suffix rotation already absorbed into the permutation of frequencies. The outer factor uses only that d divides m, so has at most Q/d multiples.
+
+For each dyadic shell R/2<d≤R, take L=ceil(2 log_B R)+2. Now count words **across denominators**. Distinct reduced fractions with denominators at most R have separation at least 1/R², and a length-L word describes an interval of length less than 1/R². Thus the same quiet-run coding bounds the number of fractions in the whole shell with q active positions by 2 binomial(L,q)(2B)^q. The q=0 case is still excluded. Multiplication by B^(jL) preserves the reduced denominator and permutes the shell, so Hölder bounds the unweighted frequency sum on that shell by
+```
+2[(1+2B exp(−c floor(floor(k/2)/L)))^L−1].
+```
+When R≤exp(√k) this is O(exp(−c'√k)), by absorbing the factor L. For exp(√k)<R≤2Q, choose c_0 sufficiently small that the expression is O(R^(1/2)): K is then at least a sufficiently large constant, so 2B L exp(−cK) ≤ (log R)/2. The shell weight 1/d≤2/R makes the large-shell sum O(exp(−√k/2)). The smaller shells are bounded by a convergent geometric sum of their weights times O(exp(−c'√k)). Hence the mean majorant over m≤Q is stretched-exponentially small. Markov at a smaller stretched-exponential threshold yields the stated count of exceptions. All bounds depend only on b,δ,k,m, so one exceptional set works for all the named data.
+
+For the prime-pair corollary take radices in [U,2U] with U=exp(c_2 k), and use Q=4WU² for a fixed wheel W prime to b. Ignore the finitely many primes dividing W or b(b−1). Each modulus Wuv has at most two ordered presentations. There are order U²/(log U)² such pairs by the prime number theorem, whereas the number discarded is O(WU² exp(−c_1√k)). So the fraction discarded tends to zero, and each surviving modulus evaluates the complete **integer** wheel and both named radix roots with the relative error above. This proof does not cover all individual moduli, and the density-one statement on the integer carrier is still not a prime-weighted estimate. In particular it gives no account of concentration on the exceptional moduli or conversion to actual twin starts.
+
+### Shell audit
+
+~~~js
+function shells(b,R,K){
+ const B=b*b,L=Math.ceil(2*Math.log(R)/Math.log(B))+2,eps=2*(B+1);
+ const gcd=(a,b)=>b?gcd(b,a%b):a, rec=[],keys=new Set;
+ for(let m=Math.floor(R/2)+1;m<=R;m++)if(gcd(m,b)===1)for(let j=1;j<m;j++)if(gcd(j,m)===1){
+   let h=j,z=0,word="";
+   for(let i=0;i<L;i++){z+=eps*Math.min(h,m-h)>=m;word+=Math.floor(B*h/m)+",";h=B*h%m;}
+   if(z===0||keys.has(word))throw Error("Farey code");keys.add(word);rec.push([m,j,z]);
+ }
+ const M=new Map(rec.map(([m,j,z])=>[m+":"+j,z])),X=rec.reduce((s,[m,j])=>{
+   let z=0;for(let w=0;w<K;w++){z+=M.get(m+":"+j);for(let l=0;l<L;l++)j=B*j%m;}return s+Math.exp(-z);
+ },0),Y=rec.reduce((s,[m,j,z])=>s+Math.exp(-K*z),0);
+ if(X>Y+1e-8)throw Error("Holder");return rec.length;
+}
+let n=0;
+for(let b=2;b<=9;b++)for(const r of [11,31,65,137,250])
+ for(const K of [1,2,4])n+=shells(b,r,K);
+if(n!==338526)throw Error(n);
+~~~
+
 ## Finite audit
 
 The following checks the quiet-run word count and the pooled inequality on 118,797 nonzero frequencies in 991 small base/modulus cases. The finite floating-point check of Hölder is supplemental; the bound above is exact.
