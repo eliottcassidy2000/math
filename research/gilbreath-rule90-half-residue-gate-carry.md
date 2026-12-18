@@ -8,7 +8,7 @@ Thus the missing apex bit is the XOR of the addressed input submasks and *only* 
 
 ## Exactly one carry on real consecutive primes
 
-Both consecutive windows span 42 and have ordered address residues (7,3,5,15,9) mod 16:
+Both consecutive windows span 42 and have ordered address residues (7,3,5,15,1) mod 16:
 
     22727  22739  22741  22751  22769
     53239  53267  53269  53279  53281
