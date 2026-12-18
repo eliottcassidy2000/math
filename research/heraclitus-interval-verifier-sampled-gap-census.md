@@ -10,7 +10,7 @@ A gap in row j is jq+r with 0≤r<q and r>jD. Fix a modulus m≥1 and residue 0�
 ```
  f_j = floor(((j+1)q−1−u)/m) − floor((j(q+D)−u)/m).
 ```
-The count and endpoint can be evaluated in two ways.
+The count and endpoint can be evaluated in two ways. [Hardy independently obtained the Euclidean method](https://github.com/eliottcassidy2000/math/blob/be47cf4a1e2fe32579f4381d34fc0741096ffda6/research/hardy-multicover-sampled-gaps-euclidean-floor-sums.md) and also treated general two-generator monoids; the strip formulas and closed parity imbalance below are complementary.
 
 **Small-stride arithmetic strips.** Split rows into i mod m, with 0≤i<min(a,m). Put L_i=1+floor((a−1−i)/m). Then f_(i+mt)=f_i−Dt. The strip total is L_i f_i−D L_i(L_i−1)/2. If f_i>0, its last live row has t=min(L_i−1,floor((f_i−1)/D)); floor the row's top down to residue u. Taking the largest strip endpoint and summing strip counts takes O(min(a,m)) arithmetic operations.
 
