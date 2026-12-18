@@ -1,0 +1,19 @@
+# Double fibers can be eliminated from the exact two-coordinate four-color test
+
+Extend the [mixed singleton test](https://github.com/eliottcassidy2000/absolute-shtuka/blob/b699d064e244637b47fcd3d97b54403f00b5fa1f/sources/split-witt-two-coordinate-mixed-mark-singleton-exact-criterion.md). Prescribe which base words have one child and which have two after appending two bits. A legal lifted center set has no pairs at distance two and has a matching as its distance-one graph. Each double fiber is necessarily an internal contact, so singleton marks and named singleton contacts are the only other contact constraints.
+
+**Exact reduction.** Reject if a double fiber has any occupied base neighbor at distance one, or if the graph of distance-two edges among doubles is not bipartite. On the singleton variables retain the exact signed four-color constraints from the singleton test. For each bipartite component of doubles, take all singleton incidences at base distance two. Two such incident singleton colors must not be complementary after translating each by 11 according to the bipartition side of its adjacent double. These are only further equality/complementarity exclusions on the singleton colors. They are necessary and sufficient, even for multiple incidences from one singleton. Double components therefore introduce **no new type of constraint** in the reduced signed four-color problem.
+
+## Proof and exact reconstruction
+
+Inside a Q₂ suffix fiber, three distinct labels contain a pair at distance two. A double must be an edge of the suffix square. Both ends are already matched, so against any word at base distance one the suffix distance must be at least two from both labels, which is impossible. At base distance two, suffix labels simply must be disjoint. Two doubles at distance two must therefore be opposite parallel edges of the suffix square. Propagating gives one edge per double component, with its opposite on the other side; this is possible exactly for bipartite components.
+
+Use the singleton gauge c(x)=suffix(x)+parity(x)·11. It also translates edges by 11 on odd base words. The double components are monochromatic in base parity, so this change of convention does not alter their edge-opposition rule. If an incidence joins a singleton x to a double vertex on bipartition side b, the value c(x)+b·11 must lie in a common allowed edge (opposite the edge on side zero). A set of square vertices lies in an edge exactly when it contains no complementary pair: the square is triangle-free and every non-complementary distinct pair is an edge. This proves the elimination. Failure on a repeated singleton incidence at opposing sides is detected as a loop, not silently dropped.
+
+For a feasible singleton solution, choose the allowed edge of each double component independently. There are four choices with zero incident singleton colors, two with a single distinct adjusted color, and one with two distinct adjusted colors. This gives the exact number of double-fiber extensions. The mark count is the number of singleton children minus twice the number of named singleton contacts; no double child is marked.
+
+## Minimal illustrations
+
+In Q₄ put a double at 0000 and singletons at 0011,0101,1001. Each singleton is at distance two from the double and from the other singletons. The singletons alone permit three distinct colors, but three colors cannot lie in a square edge, so the mixed lift is impossible. Any two of these singletons can be added, using the opposite edge's two labels. This shows why testing only the double components' bipartiteness is insufficient.
+
+After the singleton contraction and complement gauge, the new pair tests still forbid only equality or complementarity. This is the same contracted constraint language as before, while the number of reconstructions now contains the exact 4/2/1 double factors. The result is for two appended bits and finite cube packings, not arithmetic gluing.
