@@ -28,6 +28,20 @@ f+4≤D≤2f     => Δ=1,  residue −3/4
 ```
 The first infinite cancellation families are R=(f²+1)/2 for odd f and R=(f²+2)/2 for even f. The cancellation is between a new boundary digit and the interaction of two old digits, not a missing boundary cell.
 
+## Finite-radius upper-tail crossover for the named endpoint cylinders
+
+Fix a nonnegative integer t and let d=i_1−1−t. Among otherwise uniform Dyck interiors, require the first d letters all A and the last d all B. Their exact probability is B(N,d,d)/C_n at N=2n−2d, with B from the [paired ballot law](./chord-disk-catalan-loss-and-exact-collatz-descent.md). Because d/√n→√2, reflection and the central binomial ratio give
+```
+B(N,d,d)/C_n ~ n(1−e^(−2))2^(−2d).
+```
+This is not the independent-prefix approximation (d+1)²2^(−2d): the finite bridge contributes the ratio (1−e^(−2))/2. Conditioned on that cylinder, the first additional t+1 letters at each end converge jointly to independent fair bits. Indeed every specified pair of finite continuations replaces B(N,d,d) by B(N−j−k,d+u,d+v) for bounded j,k,u,v. Central binomial asymptotics for the two terms of the reflection formula show their ratio tends to 2^(−j−k): the reflected factor is still 1−e^(−2).
+
+The principal left violation happens exactly when all t+1 further left letters are A, and similarly on the right. Other violations tend to zero even under the rare cylinder conditioning. Under the condition fixing the two words of length d, the fair middle bridge has validity probability Θ(n^(−1/2)). At a left near-endpoint violating row with k_i≥2, i>√(4R−4), so at least i−d≥(2−√2−o(1))√R additional A's are required. For i≤δR, the k_i≤δ i bound gives at most 4δ(i−d) down letters in that additional segment. The entropy bound is then exp(−c√R), up to a polynomial. Use transposition for the other endpoint; interior violations force a linear excess just as before, and the prescribed endpoints remove only O(√R) bits. Consequently the allowed fraction of this cylinder tends to
+```
+(1 − 2^(−t−1))².
+```
+For d≥i_1 the allowed fraction is exactly zero. This finite-cylinder result is a crossover complement to the fixed-window limiting upper tail, not an assertion that every Hamilton value within the window is attained.
+
 ## Links across the archive
 
 - [Sharp upper-tail law](./chord-disk-hamilton-endpoint-product-sharp-upper-tail.md) takes radius to infinity before shrinking the window. Here the radius itself sets the finest possible nonempty upper window.
