@@ -16,6 +16,12 @@ Choose two zero nuisance coordinates i,j in any exceptional reduction. All three
 
 The exceptional cases remain genuine failures of full recovery at distance 13: a pure nuisance unit still has weight 12. The triangle test is repairing the *target*, not the nuisance floor.
 
+## Exact weight-12 census at every depth
+
+At remaining precision a>=2, weight 12 forces all rows that vanished modulo four to keep vanishing. In the exceptional class, use the triangle on two free nuisance positions and position 7 to force the mark to zero. Then the edge from each free position to position 7 forces that nuisance coordinate to zero. In the two-live case the edge joining the two live positions also vanished modulo four, so their full-precision sum is zero. Conversely every odd scalar times one of the six unit directions or fifteen difference directions has exactly 12 nonzero rows: every entry on either direction is 0 or ±1, and the support agrees with its order-four projection. There are exactly 21·2^(a−1) primitive weight-12 differences at precision a>=2.
+
+At remaining precision one there are 28 weight-12 binary directions, all pure nuisance: the weights of their six-bit masks are 1, 2, 5, 6 with multiplicities 6, 15, 6, 1 respectively (augment the binary loop below to count these four shapes). Thus for the full order-2^s bank, allowing a common power of two, the weight-12 count is exactly **21·2^s−14**. Seven binary directions are genuinely top-bit-only, while the 21 unit and difference directions persist. This refines the independently obtained [zero-edit marked lift](https://github.com/eliottcassidy2000/abstract-structures/blob/cf9e52e7843120c769b1808b9f52f72409892f16/abstract-concepts/kummer-e8-canonical-zero-edit-marked-lift.md).
+
 ## Exact replay
 
 ```js
