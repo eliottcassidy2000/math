@@ -129,3 +129,15 @@ for m in range(1<<len(E)):
     C[4 if 4 in L else 5 if 5 in L else 3 if 3 in L else 0]+=1
 assert C=={0:426,3:586,4:2916,5:168}
 ```
+
+## Cyclic-component distribution
+
+Put a marker u on each cyclic SCC by replacing 2XYZ by 2uXYZ in
+F. For part sizes (2,2,2) the counts with 0,1,2 cyclic components are
+426, 554, 32. For (3,2,2) they are 2,286, 3,558, 384, and for
+(3,3,3) they are 122,190, 278,750, 91,584, 1,728. Labels are named and
+axis signs are normalized. The 32 with two cyclic components at (2,2,2)
+can also be counted directly by ordering two triples: 2^3 choices for
+which vertex of each color comes first, and 2^2 choices of orientations.
+
+Independent concurrent results: [cyclic-block structure](https://github.com/eliottcassidy2000/abstract-structures/blob/a7b1d8e5ba57e4138335d7d74d466c8ef3c25515/abstract-concepts/pollock-tripartite-four-five-cycle-majority-structure.md), [four-spectra and sparse realization](https://github.com/eliottcassidy2000/math/blob/4793284ff066dd74f906974a8aea00f18d01b1cf/research/heraclitus-pollock-balanced-arity-five-cycle-threshold.md), and [marked sentinel count](https://github.com/eliottcassidy2000/abstract-structures/blob/6b97aaf349b9f745fa129f66b35a717933484ddc/concepts/coherence-vs-cost/pollock-marked-sentinel-five-slot-ferrers-law.md).
