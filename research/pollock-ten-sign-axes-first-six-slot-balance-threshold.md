@@ -18,11 +18,11 @@ To prove this, write a linear combination as sum a_i v_i with sum a_i=0 (subtrac
 
 Choose a real linear functional annihilating U and nonzero on every sign vertex outside U, possible by avoiding finitely many proper hyperplanes on U^perp. For k=2, U=R³ and there are no outside vertices: the eight cube vertices are exactly the four pairs ±v_i, so the zero functional suffices. In every case take every sign vertex with positive functional value and take v_1,...,v_(2k) from the zero face. This chooses one sign from each opposite pair. A balanced selection cannot use any positive vertex, and the only relation among the v_i is the all-ones relation. Thus all marked labels must appear equally often in any balance, and the first one uses each exactly once.
 
-For k=3 the coordinates are the ten partitions into complementary hexad halves (triples of six named labels); the six row labels are literal views on the same ten gates. This is a different carrier from the ten merged tournament nodes or the Petersen two-subsets, but both see the same important distinction between keeping the labels and keeping just the count. In the earlier [three-factor cube](https://github.com/eliottcassidy2000/math/blob/eb9695ce7a61099dfc1a9e7c055d1b3cf7d9d8af/research/pollock-zero-target-half-density-ferrers-crt-classification.md), a parity tetrahedron supplies the k=2 balance. And the [six-factor marginal theorem](https://github.com/eliottcassidy2000/math/commit/6687daa04347575d234a64ad3ed7f1b7de5d8213) keeps actual cubic marks rather than just these coarse signs; the two slot counts must not be identified.
+For k=3 the coordinates are the ten partitions into complementary partitions into triples of six named labels; the six row labels are literal views on the same ten gates. This is a different carrier from the ten merged tournament nodes or the Petersen two-subsets, but both see the same important distinction between keeping the labels and keeping just the count. In the earlier [three-factor cube](https://github.com/eliottcassidy2000/math/blob/eb9695ce7a61099dfc1a9e7c055d1b3cf7d9d8af/research/pollock-zero-target-half-density-ferrers-crt-classification.md), a parity tetrahedron supplies the k=2 balance. And the [six-factor marginal theorem](https://github.com/eliottcassidy2000/math/commit/6687daa04347575d234a64ad3ed7f1b7de5d8213) keeps actual cubic marks rather than just these coarse signs; the two slot counts must not be identified.
 
 ## Small cubes: comparison with halfspaces
 
-Exact enumeration of transversals forbidding four balanced vectors for d=1,...,6 gives 2,4,14,104,1882,94572. These equal the classical affine Boolean threshold counts in dimensions 0,...,5 (homogenize by the final sign coordinate; see [Winder's threshold counts via OEIS A000609](https://oeis.org/A000609)). Every strict halfspace menu avoids every balance, so equality of counts proves that through six axes the four-term test already forces a strict halfspace. The ten-axis construction does not settle what can happen in dimensions seven, eight, or nine for a first balance of length eight or longer.
+Exact enumeration of transversals forbidding four balanced vectors for d=1,...,6 gives 2,4,14,104,1882,94572. These equal the classical affine Boolean threshold counts in dimensions 0,...,5 (homogenize by the final sign coordinate; see [Grigoryants, Counting Boolean threshold functions, Table 1](https://arxiv.org/abs/2612.19464)). Every strict halfspace menu avoids every balance, so equality of counts proves that through six axes the four-term test already forces a strict halfspace. The ten-axis construction does not settle what can happen in dimensions seven, eight, or nine for a first balance of length eight or longer.
 
 A short exact replay uses ternary carry-free pair addresses. For a sign word x let a(x)=sum_i 3^i 1_(x_i=+). A four-balance is detected by opposite addresses a(x)+a(y) and 3^d−1−a(z)−a(w). Overlapping pairs cannot form a balance unless an antipodal pair was selected already. Depth-first enumeration chooses one label from each antipodal pair and rejects opposite pair addresses as soon as they are both present.
 
@@ -47,3 +47,30 @@ for(let d=1;d<=6;d++) {
   if(go(0)!==[0,2,4,14,104,1882,94572][d])throw Error(d);
 }
 ```
+
+
+A constructive check at d=6 does not need the published count. Group the retained menus by coordinate permutations and independent sign changes (adjacent swaps and the six single-axis flips generate the group). There are **21 orbits**, of the following sizes, with a verified integer separating vector at each representative. The representative mask is in the bit convention of the replay above; a bit 1 selects the complemented label. These witnesses also settle smaller d by adjoining unused axes and averaging them out of a separator.
+```text
+0  12  0,0,0,0,-1,-2
+2147483648  384  -1,-1,-1,-1,-1,-4
+3221225472  960  0,-1,-1,-1,-1,-3
+3758096384  3840  -1,-1,-2,-2,-3,-6
+4026531840  960  0,0,-1,-1,-1,-2
+3892314112  3840  -1,-1,-1,-2,-3,-5
+4160749568  11520  -1,-1,-2,-3,-3,-5
+4227858432  5760  0,-1,-1,-2,-3,-4
+4261412864  3840  -1,-1,-1,-3,-4,-5
+4278190080  160  0,0,0,-1,-1,-1
+3900702720  1920  -1,-1,-1,-1,-3,-4
+4169138176  11520  -1,-1,-2,-2,-3,-4
+4236247040  23040  -1,-2,-2,-3,-4,-5
+4269801472  3840  -1,-1,-1,-2,-4,-4
+4240441344  1920  0,-1,-1,-1,-3,-3
+3900735488  384  -1.5,-1.5,-1.5,-1.5,-1.5,-2.5
+4169170944  3840  -1,-1,-2,-2,-2,-3
+4236279808  11520  -1,-2,-2,-3,-3,-4
+4269834240  1280  -1,-1,-1,-2,-2,-2
+4240474112  3840  -1,-2,-2,-2,-3,-3
+4240490496  192  0,-1,-1,-1,-1,-1
+```
+The largest separator coefficient in this convention is 6. For each row, substitute the 32 selected sign vectors and check strictly positive dot products. The orbit sizes sum to 94,572. The table was generated by exact integer updates (at most 62 perceptron updates per representative) and the verification is just the strict inequalities, not a floating-point separation tolerance.
