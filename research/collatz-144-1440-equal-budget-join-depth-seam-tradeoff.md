@@ -74,3 +74,17 @@ The length-four gap-1440 witness is
 For only two moved marks at gap 1440, use exponent words (1,1,1,2,3,13) and (1,1,1,6,11,1). Inverting at y=1187 gives starts 3414703 and 3413263 on the plus rail. On the minus rail, invert the three displayed word pairs at y=55,253,1729 respectively; their starts are (16699,16843), (818987,820427), (4973905,4975345). In every case reversing by x=(2^a y−s)/3 gives positive odd integers and therefore exactly the specified valuations. Different last exponents ensure these are first joins.
 
 The next comparison with the live fifth-split work is geometric: ask how much band width these shortest joins consume, and do not substitute an unconstrained merge for a band-adjacent one.
+
+## Next test: neither shortest-budget join fits a narrow band
+
+At the jointly minimal (r,H) in the table the exact infima of max/min across both paths are **4096/9** for gap 144 and **131072/27** for gap 1440, on both rails; neither infimum is attained. Thus the shortest joins from this test cannot be inserted inside either a first-band or a two-band trajectory pair. This statement does not optimize over larger H or longer paths.
+
+Apply the signed inverse at the common terminal y>=3. In the following table the affine numerators for the maximum and minimum have the same denominator (27 in row one, 81 in rows two and three). Within each pair the minimum is the last predecessor in the word ending in one halving.
+
+| Word pair | Plus maximum | Plus minimum | Minus maximum | Minus minimum |
+|---|---:|---:|---:|---:|
+| 445 / 571 | 8192y−313 | 18y−9 | 8192y+4201 | 18y+9 |
+| 6,5,2,5 / 5,1,11,1 | 262144y−14939 | 54y−27 | 262144y+131579 | 54y+27 |
+| 7,4,2,5 / 5,3,9,1 | 262144y−15515 | 54y−27 | 262144y+132155 | 54y+27 |
+
+To check the extrema, compute the affine forms successively backward, starting at (D,0) with D=3^r and replacing (p,q) by (2^a p/3,(2^a q−sD)/3). Each form lies between the listed extrema both at y=3 and in slope, which proves the order for y>=3. In all six cases the ratio is strictly above its ratio of slopes. The verified witnesses extend by y increasing by 2·3^r, preserving every integer and oddness test, so the slope ratio is a true, unattained infimum. Keeping the maximum and minimum vertices, rather than just the seed gap, is the analogue of retaining the marked ports in the archived 144-wrap readout.
