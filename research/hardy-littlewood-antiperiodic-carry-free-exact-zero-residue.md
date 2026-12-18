@@ -33,3 +33,16 @@ The right side is a base-b expansion with no carries. At any nonextreme histogra
 These *two* zero tests can be placed on the actual mark offsets n+1 and n+3 with a fixed +2 suffix. If b is divisible by 6, choose S in [0,6M) by CRT with S≡−1 mod m_+, S≡−3 mod m_− and S≡5 mod 6. For t=2L+2, put n=b^t U+S. The carry is confined because S+2<b^t, and n≡5 mod 6. The two original mark conditions then read U≡0 at the two complementary wheels. This is an explicit joint hole not forced by the single-digit-sum coset. The full wheels in this construction are generally composite. At b=6 and L=1 they are the prime radices 7 and 5; this small fixture does not imply an asymptotic obstruction at prime radices. 
 
 In particular choose b divisible by 6, L even, R=b/2 and h=(b−1)L. The two zero reports are each attainable on this **same** exact histogram. For the plus wheel, choose x_j=y_j with their common sum h/2; for the minus wheel, take x_j=R,y_j=R−1 at every j, giving total weighted sum b^L−1. Joint attainment is impossible by the folded-vector argument. This separates the two individual readouts from their merger, rather than merely repeating a one-wheel hole. [Exact single-wheel and suffix replay](hardy_littlewood_antiperiodic_zero_residue_check.js).
+
+## A finite example with actual twin primes and two distinct prime-power radices
+
+This joint-hole construction also has a small prime-specific instance with 9 and 7, not just two full composite wheels. Fix the 15-bit suffix S=23217 and use a six-bit variable upper field U with exactly three ones. Put n=32768 U+23217, so +2 never touches U. The equations 9∣n+1 and 7∣n+3 become U≡7 mod 9 and U≡6 mod 7, respectively. The joint CRT class is U=34 in [0,63], whose binary weight is **two**, not three. This rules out the joint report before asking about primality.
+
+Each marginal is nevertheless attained by an actual twin pair in this same fiber:
+```
+U=25:  (842417,842419),   v_3(842418)=2.
+U=13:  (449201,449203),   v_7(449204)=1.
+```
+All four prime assertions can be checked by trial division up to the square roots. In particular the example uses original valuation weights at two genuinely distinct primes, rather than a composite wheel renamed as a radix.
+
+Ordinary Dickson would give arbitrarily large examples with this common suffix and this six-bit histogram: prepend the **same** binary prefix T to both, with T a multiple of 27·49, i.e. add 2^21·27·49·j to all four numbers. Both valuation gates and the missing CRT class are unchanged. The four linear forms are admissible: at 2, 3 and 7 their fixed constants are units; no other prime can be covered by four roots. For each j the two resulting starts have the same entire binary histogram as each other. The joint exclusion holds within the field/marked-prefix fiber just described, not for arbitrary permutations that are allowed to alter that common prefix.
