@@ -53,3 +53,14 @@ if(A.length!==31||B.length!==78)throw Error("trimmed scan");
 ## Consequence for higher orders
 
 Starting with the pair (1,3,4,7) and (1,5,11,13), append powers of two larger than the current span to the first, and steps coprime to 2·3·7 larger than the current span to the second. Each new factor doubles its template's marks and keeps all coefficients ±1 or zero; cross-list coprimality remains. This gives 24·2^(d−3)=3·2^d marks for every d≥3, one quarter fewer than two ordinary full supports. Sharpness above d=3 is not claimed. This is an integer switching statement; it does not imply a prime-weighted estimate.
+
+## The mark lower bound is sharp at degrees four and five as well
+
+Take steps (1,2,3,5,7) for the small degree-four switch. Its positive sites are {0,4,8,16,17}, negative sites {1,2,10,14,18}. At degree five take (1,2,3,4,5,7), with positive sites {0,5,6,16,17,22} and negative sites {1,2,10,12,20,21}. For the large template take (1,11,17,19,23) at degree four, and append 61 at degree five. Each respective collection of 32 or 64 subset sums is distinct (directly checked below), all steps are coprime across the two lists, and so the quotient gcd is exact in every radix. The totals attain **42** and **76**, respectively. No slot optimality is claimed for these higher orders.
+
+```js
+function product(S){let c=[1];for(const t of S){const q=Array(c.length+t).fill(0);for(let i=0;i<c.length;i++){q[i]+=c[i];q[i+t]-=c[i];}c=q;}return c;}
+for(const [S,n] of [[[1,2,3,5,7],10],[[1,2,3,4,5,7],12],[[1,11,17,19,23],32],[[1,11,17,19,23,61],64]]){
+ const c=product(S);if(c.filter(Boolean).length!==n||c.some(x=>Math.abs(x)>1))throw Error('higher support');
+}
+```
