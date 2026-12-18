@@ -4,7 +4,7 @@ Let (h_j=(p_{j+1}-p_j)/2) on a window of (M+1) odd consecutive primes, and set (
 
 ## Genuine consecutive-prime collision
 
-At width 28, these two inclusive prime windows have distinct masks:
+At width 28, these two inclusive prime windows have distinct masks. [Ramanujan found the same width-28 pair independently](https://github.com/eliottcassidy2000/math/blob/b0de9200124847fb7f627648ba12faf4b6d833fc/research/ramanujan-gilbreath-unsigned-first-height-mandatory-products-on-actual-primes.md). The width-26 height-only contrast and arbitrary-guard construction below concern different tests.
 
 | First prime | Last prime | Initial true left-edge heights |
 |---:|---:|---|
