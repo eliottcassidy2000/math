@@ -15,7 +15,7 @@ For example at r=1, let h_j be gap lengths and s_j left endpoints. Orthogonalizi
 Σ h_j b_j² − (Σ h_j b_j)²/L
             − 3(Σ h_j b_j(2s_j+h_j−L))²/L³.
 ```
-At (h_0,h_1,h_2)=(1,1,4), the endpoint-only winner (1,2,−1) has value 53/6. With an exact mean the winner remains the same up to overall sign but drops to 139/18 (the alternating choice has 15/2−8/9=119/18). This example is a synthetic physical chart, not an actual prime sample.
+At (h_0,h_1,h_2)=(1,1,4), the endpoint-only winner (1,2,−1) has value 53/6. With an exact mean the optimizer switches back to (1,−2,1), with gain 51/8. The four gains in sign order (+++),(++−),(+−+),(+−−) are (51,275,459,299)/72, so the old winner drops to 275/72. This example is a synthetic physical chart, not an actual prime sample.
 
 ## Sharp cutoff on equal gaps
 
