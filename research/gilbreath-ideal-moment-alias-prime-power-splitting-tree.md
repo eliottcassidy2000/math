@@ -85,7 +85,7 @@ In Hasse notation the residual coefficients are exactly p^(k j−W_k)D^[j](r_0),
 
 ## The later actual width-seven pair
 
-[Heraclitus's starts 1,594,307,983 and 2,323,424,293](https://github.com/eliottcassidy2000/math/blob/e33f8d1becf71f6bf8416aa365b67ebc67c70393/research/heraclitus-gilbreath-actual-width-seven-cubic-moment-collision.md) independently pass trial division of both full intervals. Free half-offsets are (15,18,29,32) and (14,20,27,33), with |C|=1080. All frontier blocks are singletons, at depth 2 for p=2 and p=3, and at depth 1 for p=5. Other primes have V=0. In particular the local matching at each of the three active primes is unique. The complete equal-histogram modulus list is 1,2,3,4,5,9: a modulus must divide 1080 by the polynomial identity, cannot exceed 19 (the largest cross difference), and the remaining possibilities are tested by sorting the four residues. In particular mod 4, mod 9 and mod 5 pass individually, but no product of two passes.
+[Heraclitus's starts 1,594,307,983 and 2,323,424,293](https://github.com/eliottcassidy2000/math/blob/e33f8d1becf71f6bf8416aa365b67ebc67c70393/research/heraclitus-gilbreath-actual-width-seven-cubic-moment-collision.md) independently pass trial division of both full intervals. Free half-offsets are (15,18,29,32) and (14,20,27,33), with |C|=1080. All frontier blocks are singletons, at depth 2 for p=2 and p=3, and at depth 1 for p=5. Other primes have V=0. In particular the local matching at each of the three active primes is unique. The complete equal-histogram modulus list is 1,2,3,4,5,9: a modulus must divide 1080 by the polynomial identity, cannot exceed 18 (the largest cross difference), and the remaining possibilities are tested by sorting the four residues. In particular mod 4, mod 9 and mod 5 pass individually, but no product of two passes.
 
 The [split-frontier matching loss](https://github.com/eliottcassidy2000/abstract-structures/blob/3926be886a30ae1792bfda1a23f3bc727d70c895/abstract-concepts/gilbreath-ideal-moment-split-frontier-matching-loss.md) now has a second actual-prime benchmark: the separate optimal total valuations are (8,8,4), so the separate product is 2^8·3^8·5^4. The best *one* bijection pairs the A rows with B columns (3,4,1,2) in sorted order, giving distances (12,15,15,12) and product 32400. It uniquely maximizes product among the 24 bijections; the second largest is 29160. The lost factor is **32400**. Each distance here has no other prime divisor, by divisibility of every cross distance into 1080. This measures a coherence failure of actual prime windows, not an upper bound for their apices or a result about the wall.
 
@@ -100,6 +100,6 @@ walk("",[0,1,2,3],1);
 rows.sort((a,b)=>b[0]-a[0]);
 if(String(rows[0])!=="32400,3412"||rows[1][0]!==29160)throw Error("matching");
 const hist=(S,m)=>S.map(x=>x%m).sort((a,b)=>a-b).join();
-const ok=Array.from({length:19},(_,i)=>i+1).filter(m=>hist(A,m)===hist(B,m));
+const ok=Array.from({length:18},(_,i)=>i+1).filter(m=>hist(A,m)===hist(B,m));
 if(String(ok)!=="1,2,3,4,5,9")throw Error("wheel");
 ```
