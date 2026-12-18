@@ -79,3 +79,7 @@ function ord(p,d){
 }
 const out=[];for(const [p,e] of [[2,1],[2,2],[2,3],[2,4],[2,5],[3,1],[3,2],[3,3],[5,1],[5,2],[7,1],[7,2]]){const d=p**(e-1)*(1+e*(p-1));const a=ord(p,d-1),b=ord(p,d);if(a!==e-1||b!==e)throw Error([p,e,d,a,b]);out.push([p,e,d]);}console.log(out);
 ```
+
+## Simultaneous sharp degree for any prescribed conductor
+
+For a positive integer M>1, the minimum total degree of one polynomial with **exact global conductor M** is max_{p^e exactly dividing M} p^(e−1)[1+e(p−1)]. Each prime gives its own lower bound. For the upper bound, take the pure prime-power phases just constructed, and sum them in the same variable. Each summand was cleared at every other prime, so at a designated prime the other summands have integral derivative rows and do not alter the marked carry class; away from the designated primes all derivative rows are integral. The sum has degree at most the maximum and the lower bound forces equality. At M=1 the zero phase suffices. Thus putting prime-power obstructions in one comparison does not add their degree costs.
