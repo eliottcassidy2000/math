@@ -1,8 +1,42 @@
-# Cao's polygonal contour and the K5–K3,3–Petersen determinant dictionary
+# Kintali's paid boundary and the K5–K3,3–Petersen determinant dictionary
 
-## What actually changes in the preprint
+## Kintali's paid boundary selects five matchings, not fifteen
 
-I read Hanmo Cao's [preprint](https://zenodo.org/records/25076386/files/main.pdf?download=1), also indexed at [the submitted Hexagon identifier](https://hexagonmath.org/2612.03660), against [Davidson's determinant paper](https://arxiv.org/abs/2612.06858). Cao keeps the rational-minor selection from Davidson in the proof of Theorem 5.1. The new analytic choice is an admissible monotone polygonal contour in Definition 3.1 and Theorem 3.2. In §5.2, each of 39,688 height cells is kept inside one contour segment, and tested against 42 degree knots; affine interpolation in the degree coordinate fills the remaining constraints. The paper reports its margin of about 0.4299 from the certified arithmetic and analytic exponents. This source check did not rerun the full arithmetic and analytic certificate or independently resolve the dependencies identified in the paper.
+The user's exact link is [Shiva Kintali, *Every Planar Graph has an Integral Drawing*](https://hexagonmath.org/pdf/2612.03660v1). The numeric identifier is reused by unrelated indexes: the Cao preprint below is **not** the linked work. I checked the actual Hexagon PDF. Theorem 12 takes an oriented disk, an active triangle, and named paths developing on reserved arcs of convex cyclic receiving cells whose chords are rational. It explicitly preserves the order of the returned labels. The paper claims the general integral drawing theorem by assembling such extension tasks. The calculation here tests just one retained boundary order and does not audit that general proof.
+
+Put six named labels 0,1,…,5 in their cyclic order on one paid convex boundary. A perfect matching is noncrossing exactly when no two pairs alternate. Exactly five survive. With distinguished label 5, their five Petersen edges form the path
+
+    03 — 12 — 34 — 01 — 23 — 14.
+
+So the order turns a fifteen-edge ledger on the cubic Moore graph into a five-edge *path*, not the hexagon of one unrestricted K3,3 cut. The alternating cut {0,2,4}|{1,3,5} contains all five surviving matchings and one crossing matching. The other nine cuts carry one or two of the surviving entries.
+
+Now restrict the determinant-cut register below to those five possible contributions. **It is injective over the integers, and every seven cut reads determine the ledger**. Six can fail. Of the 252 possible five-read panels, 162 are full rank and all 162 are integral inverses (determinant ±1). Thus this is exact over any finite coefficient ring as well: the full ten-read code has minimum Hamming distance four, so it corrects one wrong report and one erasure together, or three erasures alone. Two adversarial wrong reports cannot in general be corrected. This is an order-filtered *linear ledger* result, not an assertion that determinant outputs alone certify a planar drawing or its rational lengths.
+
+The proof is tiny. Use the same cut matrix T below, keep just the nonalternating matching columns, and check the five-row Smith forms. Every full-rank five-row minor is unimodular, which also makes the rank of every larger full-rank panel independent of the coefficient ring. The largest rank-deficient panel has six rows. For exact distance over a general residue ring, a rational null vector of such a panel can be chosen primitive integral, so it stays nonzero modulo every m>1; the upper bound follows, and unimodularity of a subset of any seven rows proves the lower bound.
+
+### Exact boundary replay
+
+Append this to the determinant replay below.
+
+```js
+
+const cross=([a,b],[c,d])=>(a<c&&c<b&&b<d)||(c<a&&a<d&&d<b);
+const J=M.map((P,i)=>P.some((x,k)=>P.slice(k+1).some(y=>cross(x,y)))?-1:i).filter(i=>i>=0);
+const Z=T.map(a=>J.map(i=>a[i]));
+const sets=[],hist={};let most=0,largest=[],bases=0, un=0;
+for(let m=0;m<1<<10;m++){
+ const A=Z.flatMap((v,i)=>m>>i&1?[v]:[]);if(!A.length)continue;
+ const s=snf(A);
+ if(s.length<5){if(A.length>most){most=A.length;largest=[];}if(A.length===most)largest.push(m);}
+ else if(A.length===5){bases++;if(s.every(x=>x===1)){un++;sets.push(m);}}
+}
+
+if(J.length!==5||bases!==162||un!==162||most!==6)throw Error("ordered cut code");
+```
+
+## Separate comparison: Cao's polygonal determinant contour
+
+As a separate independent comparison, I read Hanmo Cao's [preprint](https://zenodo.org/records/25076386/files/main.pdf?download=1) against [Davidson's determinant paper](https://arxiv.org/abs/2612.06858). Cao keeps the rational-minor selection from Davidson in the proof of Theorem 5.1. The new analytic choice is an admissible monotone polygonal contour in Definition 3.1 and Theorem 3.2. In §5.2, each of 39,688 height cells is kept inside one contour segment, and tested against 42 degree knots; affine interpolation in the degree coordinate fills the remaining constraints. The paper reports its margin of about 0.4299 from the certified arithmetic and analytic exponents. This source check did not rerun the full arithmetic and analytic certificate or independently resolve the dependencies identified in the paper.
 
 The geometric move here is a path of admissible contour segments; **the preprint does not use the three graphs as that path or as the zeta-value indices.** In Proposition 6.2, its optional arithmetic refinement does use determinant multilinearity and Laplace expansion to retain which row and column subsets belong to each local class. That gives a precise place for an archive analogy: local tests of named contributions are not automatically equivalent to a faithful global register. Here is an exact small determinant model of the distinction.
 
