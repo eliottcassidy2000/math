@@ -1,0 +1,11 @@
+# Sharp asymptotic output loss among interval partitions
+
+The [equal-log-bin worst prior](https://github.com/eliottcassidy2000/math/blob/ae260fbf9416924aeff9c3146d3e3681f6b751ad/research/gilbreath-output-log-bins-sharp-global-information-loss.md) has loss δ/e+O(δ²). Equal log spacing is also asymptotically minimax among arbitrary interval partitions with a reserved lossless bottom bin, for fixed positive log span L and a continuum of deadlines. With B bins above the bottom the minimax worst-prior loss is L/(eB)(1+o(1)).
+
+Write δ_i=log(b_i/a_i), Δ=max δ_i, R_i=b_i−a_i. Put mass α at the largest possible deadline q_max and distribute the rest with π_i=(1−α) δ_i/L at q_i=a_i+R_i/e. In bin i let P_i be its marginal probability and let Q_i be uniform in that bin. The actual within-bin output law is (1−t_i)Q_i+t_i U_i, where U_i is uniform on the first 1/e of the bin and P_i t_i=π_i R_i/(e q_i). Every input from a later bin is uniform within this bin, and the reserved atom ensures P_i≥α R_i/q_max. The KL of the within-bin mixture to Q_i is at most its chi-square divergence, (e−1)t_i². The sum of reconstruction KL errors averaged over inputs is Σ_i π_i R_i/(e q_i). By the conditional KL chain rule the true information loss is that sum minus the marginal within-bin KL, and thus at least
+```
+Σ_i π_i R_i/(e q_i) · (1 − O_L(Δ/α)).
+```
+Indeed t_i ≤ q_max π_i/(e α q_i)=O_L(Δ/α). For Δ→0 choose α=√Δ. Since R_i/q_i=δ_i(1+O(Δ)), the bound is (1−o(1)) Σ δ_i²/(eL) ≥ (1−o(1)) L/(eB).
+
+For completeness any sequence of partitions with worst-prior loss tending to zero must have Δ→0. For a bin with width at least δ_0>0 in log scale, choose a prior with equal weight on its midpoint in the original mass coordinate and on its right endpoint. The report of that bin has positive probability bounded below uniformly at fixed L and δ_0. Conditional on that report both prior masses remain bounded away from zero, and the two output laws differ (one uniform on the first half, one uniform on the full bin); hence there is a uniform positive information loss. Thus the small-mesh argument applies to any asymptotically competitive partitions. The upper bound follows from equal log widths and the uniform reconstruction bound. This is about interval partitions, not general encoders or actual primes.
