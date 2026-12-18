@@ -21,3 +21,13 @@ To see this, each column-pair contributes a hypergeometric count i with weights 
 For base b divisible by 6, set t=L+2 and suffix S=6m−1. Take n=b^t U+S. Then n≡5 mod 6 and S+2<b^t, so the +2 operation leaves the upper word unchanged of necessity. Also m divides n+1 exactly when m divides U. Thus the even/odd histogram contrast survives on actual twin-candidate integers with both the +2 carry and the mod-6 wheel correct. The modulus m need not be prime, and neither marked integer n nor n+2 is certified prime. This is a precise integer obstruction for power-sized moduli, not a twin-prime estimate.
 
 Compare the [antiperiodic Fourier and total-variation bound](https://github.com/eliottcassidy2000/math/commit/846a4ccd4bf7408f5fad1d007b92b21b4ba364f9), which lets R grow and uses no exact residue formula; compare also [three-block Mersenne central mixing](https://github.com/eliottcassidy2000/math/commit/fdcd18ba523eaf96c59b147b6d93878e8e44812d), where a different carry geometry removes the two-block zero defect.
+
+## Two complementary wheels retain the complete folded histogram
+
+Assume b is even, so m_+=b^L+1 and m_−=b^L−1 are coprime, and their product is M=b^(2L)−1. Keeping both residues is exactly keeping the full folded vector: let c_j be the number of ones at positions j mod 2L, for j=0,...,2L−1. Then
+```
+U mod M = sum c_j b^j mod M,    0≤c_j≤R<b.
+```
+The right side is a base-b expansion with no carries. At any nonextreme histogram 0<h<2RL it is strictly between 0 and M, so there is a bijection between realized CRT pairs and the c-vectors summing to h. Each vector has multiplicity product_j binom(R,c_j). In particular the exact support size is [z^h](1+z+...+z^R)^(2L) and the joint zero report never occurs, even at typical h where the one-wheel zero report can be exponentially overweighted.
+
+These *two* zero tests can be placed on the actual mark offsets n+1 and n+3 with a fixed +2 suffix. If b is divisible by 6, choose S in [0,6M) by CRT with S≡−1 mod m_+, S≡−3 mod m_− and S≡5 mod 6. For t=2L+2, put n=b^t U+S. The carry is confined because S+2<b^t, and n≡5 mod 6. The two original mark conditions then read U≡0 at the two complementary wheels. This is an explicit joint hole not forced by the single-digit-sum coset. The full wheels in this construction are generally composite. At b=6 and L=1 they are the prime radices 7 and 5; this small fixture does not imply an asymptotic obstruction at prime radices. 
