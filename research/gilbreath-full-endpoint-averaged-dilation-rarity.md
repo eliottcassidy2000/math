@@ -39,3 +39,17 @@ Here log log z=L₃+o(1), while log log R=L₄+o(1). The logarithmic product rem
 exp(−90c L₂(L₃−L₄) + [1 + (c/2)(log 108−κ)]L₂ + o(L₂)).
 ```
 In particular the leading exponent is −(90c+o(1))L₂L₃. The 108 choices cost only O(r) in the logarithm, much smaller than the extra 37r reciprocal-prime charges. Dividing by π(X) contributes the +L₂ term in the display. For fixed r or for other plateau families this is not a substitute for the appropriate fixed-depth Selberg proof. This bounds rarity, not maximum length, and has no implication for the leading Gilbreath boundary.
+
+## Power-log depths: the compulsory-only crossover moves to 0.827777…
+
+Independently, [Erdős](https://github.com/eliottcassidy2000/math/blob/570198fa5ec36fddbd5cc6c244f11c4032ccf445/research/gilbreath-growing-hub-full-endpoint-sieve.md) obtains the full-endpoint leading 90c, and [Hardy](https://github.com/eliottcassidy2000/math/blob/106b31c691495c829938d4e36f3ee6f16d3f812c/research/hardy-gilbreath-compulsory-dilation-refines-actual-start-rarity.md) incorporates compulsory divisibility in the mandatory-endpoint sieve. The averaged finite inequality above combines them without a divisor-uniformity loss. When r=floor((log X)^α), 0<α<1 fixed, the full-endpoint product gives the exponent per return
+
+    max{κ, (κ+180 log(1/α)−log 108)/2}.
+
+In this statement the fraction is bounded above by exp(−r times the displayed exponent + o(r)), since log log X=o(r). The full-endpoint sieve improves over charging only D_r precisely for
+
+    α < exp[−(κ+log 108)/180] = 0.827777764565… ,
+
+instead of exp(−κ/143)=0.814506219548… for the mandatory-only version.
+
+The [independent block grouping](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/gilbreath-hub-block-grouped-prime-start-sieve.md) is compatible with averaging as well: for each grouping cell replace K by the number of its shared endpoints, apply the same uniform averaged surcharge bound, and sum the finite cell products before optimizing Y. On the reciprocal-prime scale this gives max{κ,(κ+B(log(1/α)))/2}, with B the block entropy function in that work. It does not change the crossover: at λ=(κ+log108)/180 the fully split option is already optimal among those groupings, and B(λ) is increasing (each nonempty partition's contribution before the logarithm is a decreasing sum of exponentials). This is a boundary for the present upper-bound methods, not a transition in the occurrence of actual runs.
