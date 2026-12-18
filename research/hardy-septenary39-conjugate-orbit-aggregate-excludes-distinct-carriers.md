@@ -16,20 +16,6 @@ The exact capped search leaves no scale on 392 rows and only scale five on 410 r
 Run the [minimum-lift setup](https://github.com/eliottcassidy2000/math/blob/ca343eb82eeaab48f143e43f200b8b5e88fbf623/research/littlewood-septenary39-outside-all-minimum-invariant-lifts.md) through the assertion ending with `throw Error("lift carrier");`. Append the code below. The modular enumeration is an exact integer test: the coefficient bounds in the tested range fit below 1009; pivot residues determine actual pivot integers, and leaf checks use original integer equations.
 
 ```js
-const g=V.map(x=>gi.indexOf(x)+1);
- return 35*ID.get(idx(T[Math.floor(i/35)].map(x=>g[x-1])))+ID.get(idx(T[i%35].map(x=>gt[x-1])));
-};
-for(let i=0;i<1225;i++)if(!seenCells.has(i)){
- reps.push(i);for(const z of GA)seenCells.add(cact(i,z));
-}
-const keys=[...C.keys()];
-const out=liftCounts(keys.map(k=>reps.map(i=>C.get(k)[i])),reps.map(i=>8*desired[i]));
-const simple=out.solutions.filter(S=>S.every(([,n])=>n===1));
-if(reps.length!==15||out.solutions.length!==12||simple.length!==3||out.nodes!==54||out.tries!==378)throw Error("invariant lift census");
-const is=new Set(out.solutions.flatMap(S=>S.map(([i])=>i)));
-const all=[...is].flatMap(i=>[...new Map(GA.map(g=>{const P=act([...keys[i]].map(Number),g);return [P.join(),P]})).values()]);
-if(is.size!==16||all.length!==1204)throw Error("lift carrier");
-
 const g=V.map(x=>(x&1?2:0)^(x&2?4:0)^(x&4?3:0));
 const sets=[["410",["1342756","2143576","1234657","1235476","1254637","1275463","1367452"]],["392",["2143576","1234657","1275463","1543276","1237654","1247356","1256437","1367452"]]];
 const compose=(u,w)=>w.map(j=>u[j-1]);
