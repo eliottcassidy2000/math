@@ -59,3 +59,11 @@ for(let k=2;k<=4;k++)for(let g=1;g<=16;g++){
 }
 console.log('61,680 exact valuation tests; 48 complete physical residue censuses');
 ```
+
+## Extension to all odd material periods
+
+[The all-odd real ladder](https://github.com/eliottcassidy2000/math/blob/b0fcd6f96eb1bdc848c2a2401b20784d057b83ea/research/tournament-clock-sparse-defects-and-full-phase-motifs.md) uses p−1 gaps of two followed by one gap of 2+ph. Its proof is integral as well: the short gaps impose 2−λm_j=0 in all but one phase; each intervening string of p−1 zero-coefficient updates contributes the scalar (−1)^((p−1)/2). The long-gap continuants are therefore S_(h+2)(c) up to a sign, and the same g, E and O apply to the one remaining coefficient. With all p mass variables and λ counted, the exact number of passing tuples is now
+
+    2^(k−1) ((1+2^(p−1)) E + O),     k≥2.
+
+For an odd λ nothing changes: every short-gap mass is fixed. For each valuation-one λ each of the p−1 fixed short-gap masses has two lifts, and the last mass also has two lifts over each passing even c. Multiplying by 2^(k−2) choices of λ gives the formula. The modulus counts are taken over all residue representatives; no equality of the actual positive masses is required for the lifts to pass.
