@@ -34,12 +34,26 @@ The reversed e-vectors are (194,120,368,320,74,0) and (-1032,784,-784,516,248,76
 
 Only after padding, scale the two tapes by a common positive multiple of the desired 2-power, the finite bank of odd primes, and every odd prime at most twice the resulting number of cumulative sites. The slots in any prescribed wheel then agree (even the histograms with multiplicity agree); larger primes cannot be covered by a union of this size, and actual prime offsets have an extra factor 2. This makes the union of templates jointly admissible, not unconditionally simultaneously consecutive prime realizable. As in Heraclitus's guard construction, Dickson would give actual joint consecutive-prime realizations: shift the second span by a large multiple of the scaling factor, use separate guard primes larger than the union span to make all unmarked positions composite, and fix their root residues by CRT. A guard prime then divides no marked difference, and the marked affine forms retain admissibility. This is conditional and does not apply to the fixed wall at 2.
 
+
+
+## A span-63 width-seven seed
+
+The symmetric construction also gives a compact pair of cumulative tapes:
+```
+(0,2,14,17,28,31,52,63)
+(0,2,13,19,26,32,52,63).
+```
+The free quadruples have the same center 45/2 and equal squared radial sum. Doubling their positive radii gives (11,17) and (7,19), with 11²+17²=7²+19²=410. All first three moments therefore agree. Their complete signed tapes coincide and their apices are 7 and 1. No global minimality is claimed.
+
+This smaller seed also extends across every larger width: its reversed right-edge difference vector is (6,-3,3,-6,3,1,0). The unsigned polynomial before the factor (-1)^t takes values 6,4,6,21,65 at t=0,1,2,3,4. For t>=5 the degree-four term covers the negative degree-three term, since the binomial ratio (t+3)/4 is then at least 2. The quadratic term dominates -3t and the positive terms leave no zero.
+
 ## Direct replay
 
 ```js
 const seeds=[
  [[0,205,2266,2575,2781,3023,3920],[0,205,2242,2673,2707,3023,3920],2],
- [[0,1197,7514,8398,10166,11050,14135,17143],[0,1197,7438,8570,9994,11126,14135,17143],3]
+ [[0,1197,7514,8398,10166,11050,14135,17143],[0,1197,7438,8570,9994,11126,14135,17143],3],
+ [[0,2,14,17,28,31,52,63],[0,2,13,19,26,32,52,63],3]
 ];
 const gaps=S=>S.slice(1).map((x,i)=>BigInt(x-S[i]));
 function fold(a){
