@@ -33,6 +33,22 @@ Test two rows x−1 and 1+7³−x. Each individually passes (use its own zero), 
 
 This extends the [mod-order CRT peeling](https://github.com/eliottcassidy2000/math/blob/fe5c84316eb8327e793ade8101facff1669addf9/research/collatz-width86-pell-exact-joint-crt-peeling-316-rows.md) only as a validation rule for a proposed fixed phase with multiple marks at a single prime. For a finite bank, once the common phase has been fixed and each whole same-prime group passes, the usual CRT still combines the separate primes' requested precision digits. It does not show any actual width-86 tape has such a group, produce integral squares, or close a prefix.
 
+
+## Exact joint density, including isolated solutions
+
+The local single-row densities in [Shannon's CRT-thinning note](https://github.com/eliottcassidy2000/abstract-structures/blob/b6a869318d321d37f3552c77ab9fe62b860a1f32/abstract-concepts/collatz-pell-local-square-density-and-crt-thinning.md) do not multiply for rows at the same prime. The root tree above yields joint density exactly. If the original z-ball does not contain zero, its normalized Haar measure maps to normalized Haar on B: squaring is bijective at every translated digit level after dividing by the fixed valuation and its unit derivative.
+
+At depth N, a successful root-free class contributes its entire normalized mass. A class with a root alpha contributes zero if a nonsingular row fails. Otherwise consider the slopes of the rows having that root. If their ratios are not all squares in Q_p, their only common success in the class is x=alpha, of measure zero. If all slope ratios are squares, the group has the same successful set as a single representative row, and its conditional density inside the class is
+```
+p/(2(p+1))  if N+v_p(A) is even;
+1/(2(p+1))  if N+v_p(A) is odd.
+```
+This is the sum of the even-valuation shells, with half their units accepted on each shell. All depth-N classes have normalized mass p^(D−N). The formula therefore uses finitely many contribution types, exactly, even if rows have coinciding roots.
+
+For a z-ball centered at zero, partition z by valuation m≥s. A shell has weight (1−1/p)p^(s−m); its squared image is uniform on the (p−1)/2 depth-(2m+1) balls with leading square units. Apply the same finite rule to those balls. Beyond the largest m for which v_p(A_i)+2m ≤ v_p(B_i) for a row with nonzero intercept, each such row has the fixed leading term of B_i. A row with zero intercept instead only asks whether A_i is a square, independently of nonzero z. Thus the remaining shell tail is geometric with either all or no shells accepted. This gives an exact rational joint density on the original z-ball.
+
+For example on the actual p=7 noncentered ball of depth 2 above, the two rows x−1 and 3(x−1) each accept 7/16 of the ball. Their intersection is the singleton x=1 because 3 is nonsquare, so the joint phase is feasible but has Haar weight zero. This warning applies solely to same-prime rows; after grouping them, the local joint densities multiply across distinct primes for the finite CRT measure.
+
 ## Exact replay of the sharp example
 
 ```js
