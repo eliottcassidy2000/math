@@ -1,6 +1,6 @@
 # Sixth-moment Prouhet libraries: 142 marks, or 270 with one switch erased
 
-For binary switches preserving counts and positional moments through degree six, the exact minimum universal library has **142 marks**. If any one switch may be lost, the exact minimum is **270 marks**. The supports can be made disjoint by translating templates. No minimum window length is asserted.
+For binary switches preserving counts and positional moments through degree six, the exact minimum universal library has **142 marks**. If any one switch may be lost, the exact minimum is **270 marks**. For literal recovery anchor both large switches at slot zero. Disjoint writable supports are possible only for radices with the known monomial factors divided out first. No minimum window length is asserted.
 
 This fills the gap between the degree-five and degree-seven cases in the [previous mark bound](https://github.com/eliottcassidy2000/math/blob/71ca1422024e65036cac1ccccd920896734c9100/research/prouhet-sharp-cubic-moment-24-mark-library.md). The extra tool is to distinguish common roots in any finite field extension from actual integer radix values in the prime field.
 
@@ -26,7 +26,7 @@ For one erasure take P and the products on these two lists:
     1,23,43,47,79,131,137
     1,31,41,53,59,107,109.
 
-Both have 128 distinct subset sums and all nontrivial indices are safe against Q. The two lists of nontrivial indices are disjoint primes; the order test also proves their divided jumps are pairwise coprime. A common prime would have to give the radix two distinct prime orders, or equal both indices if the radix is 1. Every pair of templates therefore remains universal. Translating one relative to the other only multiplies its divided jump by a power of the radix, which adds no common factor because the earlier trimmed template has constant coefficient ±1. This gives the disjoint-support option and the total 14+128+128=270.
+Both have 128 distinct subset sums and all nontrivial indices are safe against Q. The two lists of nontrivial indices are disjoint primes; the order test also proves their divided jumps are pairwise coprime. A common prime would have to give the radix two distinct prime orders, or equal both indices if the radix is 1. Every pair of templates therefore remains universal. The total is 14+128+128=270. With no erasure a disjoint pair can be placed by keeping one trimmed stencil at zero; the translated partner only gains radix factors, which a trimmed stencil never has. This argument cannot be used with one erasure for a disjoint bank: deleting its sole anchored stencil leaves only radix-multiple jumps. For the literal 270-mark bank anchor both parity stencils at zero (the sparse stencil can be placed beyond them); after one erasure at least one anchor survives. If disjoint writing is required, strip each surviving translated jump's known radix power before taking the gcd. [Anchor obstruction and placement](https://github.com/eliottcassidy2000/math/blob/f8e724e81c736e66fdaa0f478de5d1efddb76ab1/research/prouhet-literal-gcd-erasure-anchor-congestion.md).
 
 ## Lower bounds
 
