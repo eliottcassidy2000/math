@@ -41,10 +41,11 @@ P=[a[5]+a[11]+a[14] for a in w]
 good=bad=0
 for i,j in combinations([i for i,row in enumerate(W) if row],2):
     K=matrix(GF(3),M+[W[i],W[j]]).right_kernel()
-    assert K.dimension()==2
     if all(mat(z).rank()>=3 for z in K if z):
+        assert K.dimension()==2
         good+=1
     else:
+        assert K.dimension()==3
         assert any((a[i],a[j])==(b[i],b[j]) and P[k]!=P[l]
                    for (k,a),(l,b) in combinations(enumerate(w),2))
         bad+=1
