@@ -26,7 +26,7 @@ This is a cut-distance theorem for a fixed observer, not a Gilbreath counterexam
 
 ## Unequal even shores: the whole high-noise band
 
-Put k=2(N−2)−b, so b is the allowed deficit of a mixed two-site cut from the complete graph. If the even sizes satisfy **t≥s+2**, then throughout **0≤b≤N/2−2** the exact number of omissions is **bt/2**. If t≥s+4, every optimum in this band omits a b-regular graph entirely within the larger shore. At (s,t)=(4,8), for example, the optima omit 0,4,8,12,16 pairs at b=0,1,2,3,4. The neighboring balanced case is different; see the [balanced top-two thresholds](https://github.com/eliottcassidy2000/math/blob/3ed44e5aaffc1b284dd2486252c746ca3c24cdf7/research/gilbreath-pair-xor-balanced-even-top-two-fault-budgets.md).
+Put k=2(N−2)−b, so b is the allowed deficit of a mixed two-site cut from the complete graph. If the even sizes satisfy **t≥s+2**, then throughout **0≤b≤t−1** the exact number of omissions is **bt/2**. If t≥s+4, every optimum in this band omits a b-regular graph entirely within the larger shore (it must still pass the cut test). At (s,t)=(4,8), for example, the optima omit 0,4,8,12,16 pairs at b=0,1,2,3,4. The neighboring balanced case is different; see the [balanced top-two thresholds](https://github.com/eliottcassidy2000/math/blob/3ed44e5aaffc1b284dd2486252c746ca3c24cdf7/research/gilbreath-pair-xor-balanced-even-top-two-fault-budgets.md).
 
 For the bound, let u have maximum omitted degree d on the smaller shore S. A mixed cut {u,v} gives d_H(v)≤b−d+2H_uv for each v in the larger shore T. Summing, then bounding the S degree sum by sd, gives
 ```
@@ -35,6 +35,8 @@ For the bound, let u have maximum omitted degree d on the smaller shore S. A mix
 ```
 In particular if t−s>2, equality requires d=0, and every T degree must be b.
 
-For attainment let H be any b-regular graph on T (because t is even use the cycle power, adding an antipodal perfect matching for odd b). For the smaller side of a relevant cut, of size l≤N/2, at least one vertex is in S. Thus at most b(l−1) omitted edges cross it. Relative to a mixed pair, the complete graph provides (l−2)(N−l−2) extra edges, enough to pay the additional b(l−2) whenever b≤N/2−2. Mixed pair cuts themselves lose at most b. If N=6 there are only mixed-pair cuts up to complement, so the formula works in addition at b=2 (verified by exhaustive enumeration: 11 reads, 21 optima).
+For attainment keep every edge incident to S and put a (t−1−b)-regular graph J on T. Write d′=t−1−b. Choose J with cut capacity at least d′ on odd splits of T: use an empty graph for d′=0, a perfect matching for d′=1, or the connected vertex-transitive cycle power (with antipodal matching for odd d′) and its degree-equals-edge-connectivity theorem for d′≥2.
+
+A relevant cut has a vertices of S and c of T on one side, with 1≤a≤s−1 and 1≤c≤t−1. The kept edges incident to S number a(s−a)+a(t−c)+(s−a)c. This is concave in a for each c and linear in c for each a, so its minimum on the rectangle is at a corner. The corner values are 2s+t−3 and 1+(s−1)t, with difference (s−2)(t−2). Adding the d′ edges in J gives k=2s+t−3+d′. Thus the range reaches all the way down to k=N+s−3.
 
 This is a graph-budget extension, not a claim that the intervening low-noise range for unequal shores is settled.
