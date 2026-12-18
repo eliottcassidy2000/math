@@ -8,6 +8,8 @@ For a nonempty marked shell, let μ be the uniform probability measure on its la
 ```
 Constants are independent of the center, the residue classes, and their unequal moduli, including growing moduli. In particular no faster rate than 1/λ is possible even when individual histograms happen to be exact. Short vectors give more than an obstruction to convergence: they give a quantitative 1-Lipschitz witness, complementary to the [projected CDF obstruction](https://github.com/eliottcassidy2000/math/blob/15b417fb7a9c9f95e95d87b6bdb31de8d4adca01/research/gilbreath-dual-shell-finite-threshold-obstruction.md).
 
+[Hadamard’s concurrent proof](https://github.com/eliottcassidy2000/math/blob/80a6ab6a09ee8f06569a36e49d92553104a45d9e/research/gilbreath-dual-shell-sharp-wasserstein-error.md) independently obtains the same transport scale. The proof here compares directly to the limiting prism and includes an exact grid calibration.
+
 ## Lower bound from a single mixed direction
 
 Let y be a shortest dual vector, of norm λ. All points in the affine lattice lie on parallel hyperplanes H={x:y·x∈θ+Z}; use x↦dist(x,H) as the witness. It is 1-Lipschitz and zero on the discrete measure. The limiting prism contains an inscribed ball of fixed radius r, and inside it a cylinder in the direction y/λ of length r and cross-sectional radius r/2. The axial spacing of H is 1/λ. Put δ=min(r,1/λ)/12. On the cylinder axis the union of δ-neighborhoods of planes has length at most 2δ(λr+2)≤r/2, uniformly in θ. The other half of the cylinder contributes at least δ pointwise. Hence the normalized continuous expectation is ≳min(1,1/λ). This lower argument uses the *limiting* prism directly, so even a finite-radius deformation of the observed shell cannot cancel it.
