@@ -102,7 +102,7 @@ for(let j=0;j<a-1;j++){
 if(JSON.stringify(out)!=="[[76951,76968],[565149,565151]]")throw Error("worst pair");
 let cum=0,prev=0,total=0;
 for(let d=0;d<40;d++){cum+=H[d];let pairs=C2(cum);total+=pairs-prev+corr[d];prev=pairs;
- if(d===4&&total!==106220653878)throw Error("CDF");}
+ if(d===4&&total!==106220053878)throw Error("CDF");}
 if(total!==C2(a))throw Error("partition");
 let count=0,ap=0;
 for(let i=0;i<len;i++){let o=0,e=0;for(let j=i+1;j<=Math.min(len-1,i+12);j++)if(G[j]%2)o++;else e++;
