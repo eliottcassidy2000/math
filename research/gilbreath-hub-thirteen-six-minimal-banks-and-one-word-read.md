@@ -33,3 +33,20 @@ if(JSON.stringify(bases)!=='[[257,331],[293,331],[257,337],[257,389],[331,337,38
 ```
 
 This is the marked comparison between a logical guard and the actual physical choice it can replace. It is a finite wheel result on one fixed multiset, not a prime-run or Gilbreath theorem.
+
+## Sharp bit-depth of the physical read
+
+On the same residual fiber, **no single mixed-radix digit** among all 65 positions identifies the target, but exactly **35 pairs** do. If both readings must be inside one return, there are precisely two choices: return 4, blocks {1,2} or {1,5}. Its target digits are (2,0,0,0,0). These tests use equality to the target digits, with no condition on the other slots. Append after the bank replay:
+
+```js
+const dig=n=>[36,12,6,3,1].map((d,i)=>Math.floor(n/d)%[3,3,2,2,3][i]);
+const D=w.flatMap(dig), C=rivals.map(v=>v.flatMap(dig));
+const distinguishes=I=>!C.some(v=>I.every(i=>v[i]===D[i]));
+const pairs=[];
+for(let i=0;i<65;i++){
+ if(distinguishes([i]))throw Error("single digit "+i);
+ for(let j=i+1;j<65;j++)if(distinguishes([i,j]))pairs.push([i,j]);
+}
+const local=pairs.filter(([i,j])=>Math.floor(i/5)===Math.floor(j/5));
+if(pairs.length!==35||JSON.stringify(local)!=="[[15,16],[15,19]]")throw Error("digit budget");
+```
