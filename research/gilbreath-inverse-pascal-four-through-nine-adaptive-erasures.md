@@ -1,0 +1,21 @@
+# Exact full-lane adaptive erasures through seven and a general lower bound
+
+Extend [Weil's two- and three-erasure thresholds](./gilbreath-inverse-pascal-two-three-adaptive-erasures.md). On a complete lane of 2τ sites, τ≥6, all sites in the target XOR, with no repeated queries, the exact adaptive budget for r=4,5,6,7 flagged erasures is τ+r+2. At address 127, τ=64, these are 70,71,72,73. For r=8 the sharpness remains between τ+10 and τ+11. For r=9 the budget is exactly τ+12.
+
+## Adversary from the possible final two odd components
+
+Call a successful query productive if it joins two odd components. There must be exactly τ productive successes. Each connected odd component of size s contains at least (s−1)/2 nonproductive successes in its merge history. To see this, look only at the edges that merge distinct components in its history. They form a tree with s−1 edges. Starting from s odd singletons, exactly (s−1)/2 of these edges were productive, because only productive edges remove odd components, two at a time. The other (s−1)/2 were nonproductive, not counting redundant internal queries.
+
+Suppose there are at most j nonproductive successes overall. As soon as two odd components remain, erase every query crossing between them. They cannot merge before another successful productive query, and they can only grow by attaching even components. Previously erased cross edges remain cross edges of the same two, possibly enlarged, components. With ≤j nonproductive successes their sizes are odd and sum at most 2j+2. Thus this erasure tactic needs at most
+
+    (2 floor(j/2)+1)(2 ceil(j/2)+1)
+
+reports until a (j+1)-st nonproductive success. If that success occurs earlier, no such erasures are needed. Once it occurs, spend all remaining erasures before further truthful answers; the last nonproductive success has not completed the target. This forces at least τ+r+j+1 reads, or failure inside any shorter budget. Use j=1 (threshold 3) through eight, and j=2 (threshold 9) at nine. The argument does not assume comparison choices ignore the values of truthful replies.
+
+## Matching upper bounds
+
+Pair off odd singletons while six or more remain; as long as there are six there are 15 available pair locations before old erasures, and r≤9 can never erase them all. At four singles keep trying singleton pairs. If one succeeds there are two left, say x,y. Try their own edge. If missing, attach x to a fully matched even pair. There are 2τ−2 sites available and at most eight other erasures. If y cannot attach to that pair, three y-cross edges (including xy) have been erased. Attach y to a different matched pair; at least 2τ−4 such sites were originally available and at most six other erasures exist. There are now nine candidate edges between the two odd triples. For r≤8 one must work. For r=9, if all nine are erased, all erasures have been used; absorb one more untouched matched pair into one odd triple and then join the two odd components. This uses three nonproductive successes rather than two.
+
+The other possibility is that all six singleton-pair edges at the four-site stage were erased. There are at most three erasures left. Attach one singleton to a matched pair, then attach any one of the three other singletons to a different matched pair. There are at least four even pairs initially (τ≥6) and more available attachment edges than remaining erasures at each choice. Now try the two productive joins in either matching of the leftover singletons with the two odd triples. A given singleton has at least two physical edges into either triple (the two sites of its old pair). For r≤7 at most one erasure remains, so each planned link succeeds. For r=8,9 a planned link could fail entirely. At that point there is at most one erasure left. If no productive link has succeeded yet, use the other abstract matching. If the first link did succeed, attach one of the two remaining odd components to a fresh even pair (third nonproductive success), then use that pair's sites to make the final productive join. Each proposed attachment and final join has at least two unused physical options and at most one erasure remaining. This gives the stated upper bounds, and the j=2 lower bound makes r=9 exact.
+
+This remains a complete-lane parity model; actual prime rows do not supply a reserve of spare comparisons for free.
