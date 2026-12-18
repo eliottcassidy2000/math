@@ -1,4 +1,4 @@
-# Triangular shore sizes: every optimal first-rung bank is the minimum-cross star forest
+# First-rung optimizer shapes on and just below a triangular shore size
 
 [Euler's unrestricted first-rung theorem](https://github.com/eliottcassidy2000/math/blob/beee2be8f0e98dd3590f6c84212a133bf54f370b/research/gilbreath-first-balanced-cross-rung-unrestricted-exact.md) gives the optimum s²−M for two even shores of size s at demand 2s−1. Its lower bound uses only two-site cuts. To classify the optimizers, one must also check the reversed singleton cut. At s=R(R+1), R≥2, the result is rigid:
 
@@ -31,6 +31,43 @@ More generally, the [minimum-cross capacity theorem](https://github.com/eliottca
        1 / product_i (2 + deg_J(i) + x_i)! .
 ```
 The formula has no r! divisor: the selected centers are labeled. It does not assume that every nontriangular optimum lies in this class.
+
+## Exactly two optimizer types just below the next triangular shore size
+
+For every k≥4 put s=k(k+1)−2. The unrestricted optimal banks are **exactly the following two families**, up to exchanging shores:
+
+1. Cross count s: choose k centers on A, omit every internal center edge except one, and partition B into named stars, with k leaves at the two centers of that retained edge and k+1 at all others.
+2. Cross count s+2: choose k centers on A and omit their entire internal clique. Choose one internal edge of B to omit; each of its two endpoints has two distinct cross neighbors, both centers. Every other B site has one center neighbor. Each center has total cross degree k+1. The two endpoint pairs of center neighbors may intersect arbitrarily.
+
+In particular **no optimal bank has s+1 cross reads** at these sizes, but the minimum cross count does not classify all optimizers. At s=18, the only optimal cross counts are 18 and 20.
+
+### One unit of slack leaves two choices
+
+Here M=binom(k,2)−1 and E=2k. Euler's selected cover has size k: if it were at most k−1 then s≤(k−1)(k−2)+2k=k²−k+2, impossible. Hence every e≥2 is exactly two, and the two shores have equally many e=1 vertices. All the e=1 vertices on one shore are selected and those on the other unselected. Write a,b for selected sizes (a+b=k). Let e_out be the sum outside, H be selected-to-selected crosses, D_00 be omissions between unselected sites, and W be the number of edges of the two selected cliques that were **not** omitted. The exact equality behind the lower bound reads
+
+```
+1 = ab−ai−bj + H + e_out + D_00 + W,
+```
+
+with all summands nonnegative. If b≥a, the first summand is at least a(a−1); if 0<b<a it is at least b(a−1). Since k≥4, either a=1 with i=0,j=1, or b=0 with i=0,j=1.
+
+**Exclude a=1.** The sole selected site on A is x. If e_out=0, all unselected B sites have one cross to x and no internal omissions. Summing net degree zero over unselected A gives Σ_(selected B) c=u(x)+2D_00+H. For any selected B site z not adjacent to x, the opposite singleton cut therefore needs 2D_00≥c(z)+u(z)+1≥4. This contradicts D_00≤1. Such a z exists because b=k−1≥3 and H≤1.
+
+If e_out=1, all other slack terms vanish. The B shore cannot contain the unselected e=1 vertex: it would need cross degree at least two but may only touch x. Thus the sole e=1 vertex on B is selected and the unselected e=1 vertex is on A. Now H=0 and Σ_(selected B)c=u(x)+1. For any selected B site z the opposite singleton cut would need 1≥c(z)+u(z)+1, impossible. This completes the veto.
+
+**With b=0**, all unselected A sites are cross-isolated. If e_out=1, its partner e=1 is a selected A center x, with net degree one and, since W=0, omission degree k−1. It needs k cross neighbors. A queried edge at such a center requires net-degree sum at least three, so all its B neighbors must be the single B e=1 site, impossible.
+
+Thus e_out=0. There are no H or gap terms, so D_00+W=1. All B net degrees are one, all A unselected vertices have no omissions, and A selected net degrees are two. If W=1 then D_00=0 and the first described shape is forced. If D_00=1 then W=0, the one omitted unselected edge must be in B, and the second shape follows. The first is feasible by the s-cross theorem. For the second, mixed singleton cuts pass because every queried cross has net-degree sum three; the opposite singleton crosses cost at least X−(k+3)=s−k−1≥k+1, enough for omission degree k−1+1. Every other relevant cut has at least (s−1)+3(s−3) internal edges before omission, loses at most binom(k,2)+1 there, and hence still meets 2s−1. Both shapes attain the unrestricted cost.
+
+The first family has
+```
+2 binom(s,k) binom(k,2) s! / ((k!)² ((k+1)!)^(k−2))
+```
+labelings. For the second, order the two special B labels by their given names and choose their two neighbor pairs U,V independently from the k centers. Its count is
+```
+2 binom(s,k) binom(s,2) (s−2)! · sum_(U,V) product_i 1/(k+1−1_(i∈U)−1_(i∈V))!.
+```
+A has cross-isolates and B has none, so the factor two is unambiguous in both cases.
 
 ## Independent archive links
 
