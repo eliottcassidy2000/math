@@ -80,6 +80,5 @@ const census={},out=[];
 function test(v){let sum=v.reduce((s,d)=>s+C[d-1],0);if(sum%31)return;const F=v.map(d=>off(d));const B=v.map((_,i)=>v.map((_,j)=>F[i].reduce((m,[d,c])=>F[j].reduce((m,[e,f])=>e===d?(m|(1<<M(c-f))):m,m),0)));const w=v.map(d=>M(21*C[d-1])), k=inv[w[4]];let n=0,s0=M(-k*sum/31),s1=M(-k*w[1]),s2=M(-k*w[2]),s3=M(-k*w[3]);for(let x=0;x<31;x++){if((B[0][1]>>>x)&1)continue;for(let y=0;y<31;y++){if(((B[0][2]>>>y)|(B[1][2]>>>M(y-x)))&1)continue;for(let z=0;z<31;z++){if(((B[0][3]>>>z)|(B[1][3]>>>M(z-x))|(B[2][3]>>>M(z-y)))&1)continue;let u=M(s0+s1*x+s2*y+s3*z);if(((B[0][4]>>>u)|(B[1][4]>>>M(u-x))|(B[2][4]>>>M(u-y))|(B[3][4]>>>M(u-z)))&1)continue;n++;}}}out.push({v,n});census[n]=(census[n]??0)+1;}
 function rec(v){if(v.length===5){test(v);return;}for(let d=v.at(-1)||1;d<=15;d++)rec([...v,d]);}
 rec([]);
-for(const {v,n} of out)census[n]=(census[n]??0)+1;
 assert(out.length===378 && JSON.stringify(census)==="{\"17550\":15,\"19656\":15,\"20358\":15,\"21224\":15,\"21341\":1,\"21345\":2,\"21762\":15,\"21924\":15,\"21982\":30,\"23436\":30,\"23498\":15,\"23548\":15,\"24304\":30,\"26071\":30,\"26908\":75,\"27869\":60}");
 ```
