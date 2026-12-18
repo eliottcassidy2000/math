@@ -18,3 +18,23 @@ function replay(){
  return tested;
 }
 console.log(replay()+" exact modulus/block-count checks passed");
+
+const b=6,m=1295,k=12,H=10;
+let D=Array.from({length:H+1},()=>new Map);D[0].set(0,1);
+let v=1;
+for(let j=0;j<k;j++){
+ for(let h=Math.min(H-1,j);h>=0;h--)for(const [x,n] of D[h]){
+  const y=(x+v)%m;D[h+1].set(y,(D[h+1].get(y)??0)+n);
+ }
+ v=v*b%m;
+}
+let all=0,A=0,B=0,AB=0;
+for(const [x,n] of D[H]){
+ all+=n;
+ if(x%37===0)A+=n;
+ if(x%35===0)B+=n;
+ if(x===0)AB+=n;
+}
+const S=6437;
+if(String([all,A,B,AB,D[H].size])!=="66,18,36,0,10"||S%37!==36||S%35!==32||S%6!==5||S+2>=b**6)throw Error("joint fixture");
+console.log("66 words, 18 and 36 separate hits, zero shared hits");
