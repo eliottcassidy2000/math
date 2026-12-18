@@ -24,9 +24,19 @@ Starting at a forced doubling from an integer h≥2 with s doublings remaining, 
 
 This is the support of a *single primitive return*, not of an arbitrary concatenation of returns or of a prime-gap row. The Mersenne weights arise by propagating the lost unit through each remaining doubling, an exact analogue of preserving the carry in a first-crossing calculation.
 
+## The next band also has an exact count
+
+Put M=2^(k−1)−1, S=3(2^(k−2)−1), k≥4, and let P be the unrestricted Mersenne partition count. For 0≤a<S−M,
+```
+number of primitive returns at deficit M+a = P(M+a) − P(a) − Σ_(s=0)^a P(s).
+```
+At a=S−M subtract two further (one when k=4).
+
+Until S only the first or last intermediate barrier can be breached. The first has z₁≥1 and contributes P(a). For the last, write B=Σ z_i. Its breach is (D+B)/2≥M because 2^(k−1−i)=(2^(k−i)−1+1)/2. Equivalently the sum of the halved Mersenne weights, discarding the zero weight on the unit part, is at most a. For each such partition of s≤a, the original nonunit parts have total ≤3s≤D, so the number of original unit parts is uniquely determined. This gives the sum of P(s). The first and last exclusions are disjoint here: using one largest coin and still failing the last barrier costs at least M+(2^(k−2)−1)=S+1. The next barrier minimum S occurs just at i=2 and i=k−2, and equality uses only z_i=2^i−1. These words breach neither endpoint barrier.
+
 ## Replay
 
-755 comparisons through eight doublings. The dynamic count uses the height constraint; the partition count is a separate unrestricted coin recurrence.
+Exact integer comparisons through eight doublings. The dynamic count uses the height constraint; the partition count is a separate unrestricted coin recurrence.
 
 ```js
 
@@ -46,10 +56,12 @@ function counts(k){
 }
 for(let k=2;k<=hmax;k++){
  const cap=(1<<(k-1))-1, bound=(1<<k)-2*k;
- const C=counts(k),P=parts(cap);
+ const C=counts(k), s=3*((1<<(k-2))-1), P=parts(Math.max(cap,s));
  for(let i=0;i<C.length;i++){if((C[i]>0n)!==(i<=bound))throw [k,i,"support"];checks++}
  for(let i=0;i<cap;i++){if(P[i]!==C[i])throw [k,i,"partitions"];checks++}
  if(P[cap]-C[cap]!==BigInt(k===2?1:2))throw [k,"threshold"];
+ if(k>=4){let sum=0n;for(let a=0;a<=s-cap;a++){sum+=P[a];if(C[cap+a]!==P[cap+a]-P[a]-sum-BigInt(a===s-cap?(k===4?1:2):0))throw [k,a,"second band"];checks++}}
+
 }
 console.log(checks);
 
