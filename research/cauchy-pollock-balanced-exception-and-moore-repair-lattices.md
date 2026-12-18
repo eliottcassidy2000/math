@@ -26,13 +26,18 @@ For tetrahedra let x be the centered index, so T=(x³−x)/6. A matched pair of 
 
 Let L be the integer column span of the matrix whose rows are balanced complementary cuts and whose columns are the perfect matchings. **Its quotient has exponent exactly 2^(k−1)**. To prove the upper bound, the base k=1 has one cut and one matching. For adjacent cuts B,C that exchange i and j, adjoin the edge ij to a smaller matching on the remaining points. Any crossing of that smaller cut extends in exactly the two ways B,C. By induction this puts 2^(k−2)(e_B+e_C) in L. The folded Johnson graph of cuts is connected and has a triangle (fix k−1 labels and use three distinct completions). Edge sums along a triangle give twice one coordinate vector; walking along edges transfers this to all coordinate vectors. This proves the bound. It is sharp because each matching crosses exactly 2^(k−1) complementary cuts, so coordinate sum on L is divisible by 2^(k−1).
 
-At k=3 there are 10 cuts and 15 matchings, binary rank 5, and exponent 4; at k=4 there are 35 cuts and 105 matchings, binary rank 14, and exponent 8. An exact binary replay is below. This makes the local loss of information different for two versus three repair directions, much as a Moore tree must check that different branches really stay distinct. The analogy supplies a marked compatibility obstruction, not an argument that one of the needed positive representations must exist.
+At k=3 there are 10 cuts and 15 matchings, binary rank 5, and exponent 4; at k=4 there are 35 cuts and 105 matchings, binary rank 14, and exponent 8. The exact Smith factors are (1 five times, 2 four times, 4 once) for k=3 and (1 fourteen times, 2 fourteen times, 4 six times, 8 once) for k=4. The five-slot repair graph is literally KG(5,2), the Petersen degree-three Moore graph: disjoint pairs are adjacent. The seven-slot analogue KG(7,2) is 10-regular and has triangles, so three available pair repairs are not a Moore graph degree. The replay computes the Smith multiplicities at each dyadic stage. This makes the local loss of information different for two versus three repair directions, much as a Moore tree must check that different branches really stay distinct. The analogy supplies a marked compatibility obstruction, not an argument that one of the needed positive representations must exist.
 
 ## 3. An elementary packet that every dyadic octahedral center misses
 
-The [global theorem of Brady](https://academic.oup.com/jlms/article-abstract/93/1/244/2459335) proves representation by seven positive octahedral summands above exp(10^7); it does not require summands to be symmetric about one dyadic center. That extra requirement cannot prove the conjecture. For every power B≥2 of two, **all 2B+1 targets O(B)+2Bh, 0≤h≤2B**, are missed by every positive seven-term chart consisting of three pairs a±b_i and a singleton j with a a power of two.
+The [global theorem of Brady](https://academic.oup.com/jlms/article-abstract/93/1/244/2459335) proves representation by seven positive octahedral summands above exp(10^7); it does not require summands to be symmetric about one dyadic center. That extra requirement cannot prove the conjecture. For every power B≥4 of two, **all 4B targets O(B)+2Bh for −(2B−5)≤h≤2B+4** are missed by every positive seven-term chart consisting of three pairs a±b_i and a singleton j with a a power of two. The immediately preceding packet point h=−(2B−4) does work, as O(B−2)+6O(1).
 
-Indeed a≥B is impossible since the six terms are at least 6O(B), larger than the entire target packet. The chart value is 6O(a)+4a∑b_i²+O(j) and 6O(a)≡2a mod 4a. Also O is an isometry modulo powers of two on integer indices, because 3(O(u)−O(v))=(u−v)(2(u²+uv+v²)+1). As 4a divides 2B and O(B+2)>O(B)+4B², this gives j≡B+2a mod 4a and j≤B+1. If a=B/2 then j≥2B, a contradiction. If a≤B/4 then j≡2a mod 4a, so j≤B−2a (the next option above B is at least B+2). Hence the six paired summands would have to contribute at least O(B)−O(B−2a)≥(112a³+2a)/3 by B≥4a. But their actual value is at most 6O(a)+12a(a−1)²≤16a³+2a, strictly smaller for a≥1. Positivity is essential in bounding each |b_i|≤a−1.
+Indeed a≥B is impossible since the six terms are at least 6O(B), larger than the entire target packet. A chart has value 6O(a)+4a∑b_i²+O(j) and 6O(a)≡2a mod 4a. The index map O is an isometry modulo powers of two because 3(O(u)−O(v))=(u−v)(2(u²+uv+v²)+1). Since 4a divides 2B, we must have j≡B+2a mod 4a. If j≥B+2 then positivity gives total at least O(B+2)+6=O(B)+4B²+8B+12, above the whole packet. For a=B/2 the congruence forces j≥2B, hence fails. For a≤B/4 the largest remaining j is B−2a. The maximum six-term value is 6O(a)+12a(a−1)². The deficit below O(B) is therefore at least
+```
+D(a)=O(B)−O(B−2a)−6O(a)−12a(a−1)²
+    =4B²a+(24−8B)a²−(32/3)a³−(40/3)a.
+```
+It is concave for 1≤a≤B/4, with minimum D(1)=4B²−8B: the other endpoint exceeds it by B(2B²−15B+28)/6≥0. Thus every chart in the remaining cases is below the packet's lowest point. The graph-volume connection is exact: O(n+1)−O(n)=2n(n+1)+1 counts the square lattice Lee ball of radius n. The endpoints are separated by two such slices; the congruence, not the volume itself, makes them forbidden.
 
 ## Archive uses and replay
 
@@ -56,5 +61,31 @@ function test(k){
  return [cuts.length,cols.length,basis.size];
 }
 if(JSON.stringify([test(3),test(4)])!=="[[10,15,5],[35,105,14]]")throw Error("repair deck");
+
+
+function smith(k){
+ const V=Array.from({length:2*k},(_,i)=>i),cuts=[];
+ for(let x=1;x<1<<(2*k);x+=2)if(V.reduce((s,j)=>s+(x>>j&1),0)===k)cuts.push(x);
+ const M=match(V),A=cuts.map(x=>M.map(P=>+P.every(([a,b])=>(x>>a^x>>b)&1)));
+ let r=0,q=1<<k,counts=[];
+ while(r<A.length&&q>1){
+  const before=r;
+  while(r<A.length){
+   let p=-1,j=-1;
+   outer:for(let s=r;s<A.length;s++)for(let t=r;t<M.length;t++)if(A[s][t]&1){p=s;j=t;break outer;}
+   if(p<0)break;
+   [A[p],A[r]]=[A[r],A[p]];for(let s=r;s<A.length;s++)[A[s][r],A[s][j]]=[A[s][j],A[s][r]];
+   let z=1;while(A[r][r]*z%q!==1)z++;
+   for(let t=r;t<M.length;t++)A[r][t]=A[r][t]*z%q;
+   for(let s=r+1;s<A.length;s++){const y=A[s][r];for(let t=r;t<M.length;t++)A[s][t]=(A[s][t]-y*A[r][t])&(q-1);}
+   r++;
+  }
+  counts.push(r-before);
+  for(let s=r;s<A.length;s++)for(let t=r;t<M.length;t++)A[s][t]/=2;
+  q/=2;
+ }
+ return counts;
+}
+if(JSON.stringify([smith(3),smith(4)])!=="[[5,4,1],[14,14,6,1]]")throw Error("Smith factors");
 
 ```
