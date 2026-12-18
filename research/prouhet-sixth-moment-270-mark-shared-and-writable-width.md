@@ -1,6 +1,6 @@
 # Packing the 270-mark one-erasure library
 
-The [sharp sixth-moment one-erasure budget](https://github.com/eliottcassidy2000/math/blob/0a2f988a9d14c30efa32aab4d2d8cd00d9d78c46/research/prouhet-sharp-sixth-moment-switches-with-prime-field-resultants.md) is 270 marks. Its library fits **434 shared slots**, or **754 disjoint writable slots**. Both widths are exact in the following finite architecture: the 14-mark switch is the normalized Gloden stencil in the linked note (translated), and each large switch is a product with step 1 and six of the explicitly certified prime orders below. No global width lower bound is claimed outside this architecture.
+The [sharp sixth-moment one-erasure budget](https://github.com/eliottcassidy2000/math/blob/0a2f988a9d14c30efa32aab4d2d8cd00d9d78c46/research/prouhet-sharp-sixth-moment-switches-with-prime-field-resultants.md) is 270 marks. Its library fits **434 shared slots**, or **754 disjoint writable slots if each known radix power is stripped before gcd recovery**. Literal one-erasure gcd recovery is impossible with disjoint writable supports at any width. Both widths are exact in the following finite architecture: the 14-mark switch is the normalized Gloden stencil in the linked note (translated), and each large switch is a product with step 1 and six of the explicitly certified prime orders below. No global width lower bound is claimed outside this architecture.
 
 For the 434-slot shared layout, start all three trimmed stencils at zero. The two large step lists are:
 
@@ -13,7 +13,7 @@ For the 754-slot writable layout, place the following at the indicated starting 
       0 : (1,23,31,41,79,137,139)
      25 : Gloden's 14-mark switch.
 
-Each large support consists of its 128 distinct subset sums. The order families are disjoint within a layout. All individual step orders were certified against Gloden's divided jump by the linked prime-field resultant test (the full bound-149 table is replayed here too). The construction therefore works after deletion of any one stencil, in every integer radix. For the writable version the supports, not just the trimmed windows, are pairwise disjoint. A translation does not affect coprimality at integer radices, as in the previous note.
+Each large support consists of its 128 distinct subset sums. The order families are disjoint within a layout. All individual step orders were certified against Gloden's divided jump by the linked prime-field resultant test (the full bound-149 table is replayed here too). In the shared layout, deleting any stencil leaves literal gcd recovery in every integer radix because the survivors start at zero. In the writable layout the supports are pairwise disjoint, but each translation by j multiplies that jump by b^j. To recover the gcd after an erasure, each surviving jump must first be divided by its known b^j. Without that normalization, erase the only zero-slot stencil: every surviving jump is even at b=2, so literal recovery fails. This is the [anchor obstruction](https://github.com/eliottcassidy2000/math/blob/f8e724e81c736e66fdaa0f478de5d1efddb76ab1/research/prouhet-literal-gcd-erasure-anchor-congestion.md).
 
 ## Exhaustive finite optimization
 
