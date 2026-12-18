@@ -4,7 +4,7 @@ Two different tasks are in play. [Euler's shifted tape](gilbreath-shifted-odd-re
 
 ## Exact tight certificate (repeated comparisons allowed)
 
-A lane has exactly t≥2 minority cells and enough majority cells as specified below. To certify reserve at least t with e wrong reports allowed, set q=e+1. For e≥2 and e≥t−2, the exact minimum with repetitions is
+A lane has exactly t≥2 minority cells and enough majority cells as specified below. To certify reserve at least t with e wrong reports allowed, set q=e+1. For e≥2 and t≤2e+3, the exact minimum with repetitions is
 ```
 t + ceil((t+1)e/2).
 ```
@@ -12,7 +12,7 @@ It suffices to have q+t−1+[(t−1)(q−1) odd] majority cells. For example t=4
 
 Let U be the true minority set. For any bad lane orient its minority label to match the true minority label (global complement preserves all reports). Its flip set is S∪F with S⊆U and F in the majority, |F|<|S|. A certificate must give every such cut ≥q edges in its query multigraph.
 
-**Lower bound.** Write I for internal U reports, B for boundary reports, and M for internal majority reports. All singleton cuts imply 2I+B≥tq; the whole U cut implies B≥q. Since q≥t−1, choose at most t−1 majority vertices meeting at least t−1 boundary reports: take one endpoint each if there are enough distinct endpoints, otherwise take all. Flipping U together with these vertices gives a bad lane, so q≤B−(t−1)+M. Hence 2(I+B+M)≥(t+1)q+t−1, the stated integer bound.
+**Lower bound.** Write I for internal U reports, B for boundary reports, and M for internal majority reports. All singleton cuts imply 2I+B≥tq; the whole U cut implies B≥q. If B≥t−1, choose at most t−1 majority vertices meeting at least t−1 boundary reports (one per report if necessary). Flipping U together with those vertices gives a bad lane, so q≤B−(t−1)+M and 2(I+B+M)≥(t+1)q+t−1. If B<t−1, instead choose all incident majority vertices, at most B of them, cancelling the entire boundary. Then M≥q, and 2(I+B+M)≥tq+B+2M≥(t+3)q≥(t+1)q+t−1 because t≤2q+1. This proves the same bound in the second case.
 
 **Upper bound.** Construct an internal multigraph H with maximum degree at most q, exactly floor((q−1)(t−1)/2) edges, and
 ```
