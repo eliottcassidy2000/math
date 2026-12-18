@@ -8,7 +8,7 @@ A left-equivariant direction on pairs is specified by an increment rule ε(s), w
 
 The twelve nearest increments come in six inverse pairs, so there are exactly 2^6=64 left-equivariant directed nearest-neighbor patterns. At identity this chooses one endpoint of each of the six antipodal axes of the icosahedral vertex figure. An unmarked local observer is allowed to rotate that icosahedron. Under its rotation group A₅ the **64 patterns collapse to exactly four**, of sizes 12,12,20,20.
 
-- Identity fixes all 64. Each of the 15 involutions fixes none: a nontrivial half-turn would necessarily interchange an endpoint with its antipode on some axis (the action on axes has fixed axes, and the only real invariant axis not reversed is the rotation axis, which runs through edge midpoints, not vertices).
+- Identity fixes all 64. Each of the 15 involutions fixes none: each such rotation fixes two of the six unoriented axes. Indeed each axis stabilizer is dihedral of order ten, with five involutions, and all fifteen involutions are conjugate; the incidence count is 6·5/15=2. On such an axis the half-turn exchanges the endpoints, since its rotation axis runs through edge midpoints, not vertices.
 - Each of the 20 order-three rotations has two 3-cycles on axes. Either endpoint can be chosen at the start of each because returning after three moves does not flip it. It fixes four patterns.
 - Each of the 24 order-five rotations has one fixed axis and one 5-cycle on axes. Again it fixes four patterns.
 - Hence there are (64+20·4+24·4)/60=4 orbits. A stabilizer is odd, and cannot have order 15: such a group is cyclic by Sylow, but A₅ contains no element of order 15. The lengths can only be 12,20,60; the four lengths summing to 64 are 12,12,20,20.
@@ -23,6 +23,8 @@ The four local pictures, classified by the graph induced on the six chosen outgo
 | 3,3,3,3,3,5 | 5 | 12 |
 
 The first is a five-cycle and an isolate; the last is the five-wheel. The middle two are the triangle with one pendant at each vertex and the triangle with one outer vertex adjacent to the ends of each side. The replay below checks the invariant counts without numerical approximations, so each distinct signature accounts for one entire orbit. This is a concrete separate 64-state comparison construction, not an identification with the size-five tournament metagraph.
+
+The four classes are unchanged even if one allows all **metric-preserving** bijections of the 120 chamber centers. Compose such a bijection with a left translation to make it fix 1. Its restriction to the icosahedral vertex figure is either a rotation or a rotation followed by the antipodal map. On the quaternions these extend as conjugation or conjugation followed by inversion, respectively, since they agree on a spanning set. Inversion cannot take one left-equivariant pattern into another: the outgoing increments at the image of g would be g S⁻¹g⁻¹, depending on g unless the chosen set S is conjugation invariant. No set selecting one from every inverse pair can be conjugation invariant, because there is a rotation sending a given local direction to its antipode.
 
 ## The quaternion sheet is real and survives the quotient
 
