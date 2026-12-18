@@ -45,3 +45,9 @@ if(r.count!==3001129||r.fail!==0||String(r.max)!=="165,17051707,17051887")
  throw Error("coalescence census");
 console.log(r);
 ```
+
+## At 17,051,887 the depth 165 is independent of precision
+
+At this endpoint every comparison on the changed diagonal through row 164 is a positive subtraction or a tie. For **any** finite modulus M, an arbitrarily large replacement congruent to the true last label modulo M then stays on the positive branch and matches all 164 residue cells. At row 165 the true comparison is 0 against 2. For any modulus M≥3 other than 4, positive subtraction cannot yield the right output residue: −2 and +2 are distinct modulo M. A compatible input therefore lies in [0,2] on the negative branch and is 0 modulo M, so it is exactly 0. Thus no finer fixed modulus improves on depth 165 at this endpoint if only residue reads are used. This extends the earlier [precision-independent 61-row fence](https://github.com/eliottcassidy2000/abstract-structures/blob/9927d1a853177cb3afd25226072066eeebd22100/abstract-concepts/gilbreath-precision-independent-leading-diagonal-61-row-fence.md).
+
+To replay the named comparison, replace the final return in scan by `return {d:[...d], row:[...row]}`, call `scan(17051887,165)`, and inspect indices i=0,…,164 using row-zero indexing: the final output state has the true new diagonal in `d` and the preceding one in `row`, so the signed input difference at gate i is exactly `d[i]-row[i]`. The first strict negative is i=164, with entries 0 and 2.
