@@ -1,0 +1,31 @@
+# The leading Lucas digit controls prime wheels for monotone Gilbreath plateaus
+
+18 December 2026. The [raw small-gap run ceilings](https://github.com/eliottcassidy2000/math/blob/1825367966e3a21b8a658934d7d5b22f6d049ea6/research/littlewood-gilbreath-raw-small-gap-sharp-wheel-runs.md) do not pass automatically through an absolute difference. Here is an exact positive-depth obstruction in the same spirit, plus a sharp demonstration that changing signs can bypass it. The [mixed-power precision certificate](https://github.com/eliottcassidy2000/math/blob/b8a0d9bbb5c481a7dec746e65616b694ff98ec9f/research/gilbreath-mixed-dyadic-power-read-finite-precision-certificate.md) needs a known height cap; the question here is whether wheel rules bound the length of an episode inside such a cap after folding.
+
+Fix a half-gap depth d≥1 and the desired positive constant height c. Set k=d+1. Work in the chamber where the first d forward differences of the raw half-gap tape are nonnegative, so dropping each absolute value gives the ordinary forward difference. With offsets normalized by T(0)=0, the candidate prime positions in that chamber are
+
+    T(i) = 2 sum_(j=1)^k a_j binom(i,j),  a_k=c.
+
+One may take the a_j below the top positive to enforce the chamber, because the forward differences of the raw half-gaps are then sums of nonnegative binomial terms. Conversely a sufficiently long tape in this chamber with d-th row c has exactly this Newton expansion, because the d-th difference of its half-gaps is constant and its initial forward differences determine every later entry.
+
+## Exact wheel criterion in the all-rising chamber
+
+Arbitrarily long admissible offset tapes of this type exist if and only if every odd prime whose **leading base-p digit of k is one** divides c. This is a finite condition, since p>k has leading digit k≥2. For such an obstructing p let p^r≤k<p^(r+1). An actual run of primes all greater than p cannot have p^(r+1) positions in this chamber when p does not divide c.
+
+Proof: write k=A p^r+t with 1≤A<p and 0≤t<p^r. By Lucas, T(i) modulo p depends only on the lowest r+1 digits. For i=x+p^r y with 0≤x<p^r and 0≤y<p, its top coefficient in the y-binomial basis is 2c binom(x,t) multiplying binom(y,A). This comes from the k-th term; lower terms with the same y-degree can also change that coefficient when their low index is below t. In particular, as a function of x the top coefficient is a linear combination of binom(x,j), j≤t, with the coefficient of binom(x,t) equal to 2c. These binomial functions are independent (unit triangular on x=0,...,p^r−1). If A=1 and p does not divide c, some x therefore has nonzero y-slope. That fiber hits all residues in a full period of p^(r+1) positions, proving the obstruction.
+
+For sufficiency, if p divides c set all lower coefficients zero modulo p. Otherwise A≥2. Choose the y-binomial top coefficient exactly 2c binom(x,t), setting lower-index terms with the same y-degree to zero. Every coefficient of lower y-degree may be chosen independently as a function of x: its full low-digit binomial basis is available before index k. On each fixed x choose a polynomial of y-degree A with required leading coefficient λ=(2c/A!)binom(x,t). If λ is zero use the constant 1. Otherwise λ(y^A−y) collides at 0 and 1 and thus misses some field element; translate the values so the missed element is 0. Now every fiber avoids 0. Normalize the whole function by subtracting its value at i=0; it still omits one common residue, just not necessarily 0. This gives all required lower coefficients modulo p. The factor 2 is invertible at these primes.
+
+For any chosen number n of positions, impose these coefficient congruences by CRT for the odd primes p≤n, and choose positive representatives for the lower coefficients. The prime 2 is automatic since all offsets are even; a prime larger than n cannot be covered by n offsets. Thus the resulting offset set is admissible at every prime. The conjectural implication to **consecutive primes** uses the prime-tuples hypothesis for admissible linear forms: for each unused offset inside the span choose its own distinct prime larger than the span and force it to be composite via a CRT congruence on the starting point. None of the desired offsets is blocked by these auxiliary primes. Apply the hypothesis to the resulting linear forms in the starting progression; in sufficiently large translates the holes are composite. The wheel criterion and the upper bound are unconditional; existence of the prime runs is conditional.
+
+For d=1 every positive height is allowed. For d=2 the monotone criterion requires 3|c and excludes a full period of nine prime positions when 3 does not divide c. For d=3 it again requires 3|c; for d=4 it requires 15|c. These are *chamber* restrictions, not a universal consequence of knowing the height.
+
+## An exact sign-changing bypass at depth two
+
+For any positive c, repeat four positive half-gaps
+
+    A, A+B, A+2B+c, A+B+c.
+
+Their first absolute differences alternate B,B+c, so the second row is identically c. For a tuple of n positions take Q the product of the odd primes ≤n and choose positive A≡0 and B≡−c/2 mod Q. Then the successive prime offsets in each four-step block are congruent to 0,0,−c,−c, and the period returns to 0. This set omits a residue at every odd wheel prime, even if the monotone test fails. The construction therefore gives admissible arbitrarily long depth-two plateaus of height 1, and would give infinitely many consecutive-prime realizations for each finite length under the same linear-forms hypothesis. A deeper-row run bound cannot follow just by extrapolating the raw-gap wheel ceilings: the comparison signs are essential data.
+
+The mechanism differs from [same-wheel cooling](https://github.com/eliottcassidy2000/abstract-structures/blob/3082658b6ca0fb41a8f17cbaf81e75c97b18b482/abstract-concepts/wheel-legality-locality-versus-cooling.md) and [Fibonacci many wheel-legal second-row lifts](https://github.com/eliottcassidy2000/math/blob/1a3755526848d687c1378fb819140246201089c0/research/weil-gilbreath-two-return-tiles-survive-every-finite-odd-wheel.md): it gives an exact all-depth condition in one sign chamber and a two-phase bypass outside it. None of these claims addresses the prime-2 leading apex itself.
