@@ -1,0 +1,27 @@
+# The first three-sector order-75 weight is exactly 114
+
+At p=5 and e=2, in the original depth-three Witt local model, no nonzero polynomial of total weighted degree 113 satisfies raw order at least 75 in all three sectors. Combined with the [exclusion through 112](https://github.com/eliottcassidy2000/math/blob/d92c7fdca0b507387fe80b687bc43790664983a5/research/ramanujan-witt-order-75-no-three-sector-through-112.md) and its head witness [xy(x−y)]^38 of weight 114, this gives **exact first weight 114**. No slot caps are imposed. This is one exponent, not the full certificate.
+
+Use the [one-sector normal form](https://github.com/eliottcassidy2000/absolute-shtuka/blob/8383e2be21273facf92cdd0b1a78efcfe56d2db1/sources/heraclitus-original-witt-depth-three-local-normal-form.md) in each rotated pair as in [the two-sector crosswalk](https://github.com/eliottcassidy2000/math/blob/a51bfa66ca0f7111ba0f5bd93684822a0797a787/research/ramanujan-witt-depth-three-common-sector-strict-ceiling.md). Use the preceding exclusion's conventions: x,y,u=x−y are the heads; A,B and P,Q are the first and second tails of X,Y, respectively. A collapsing slot has weights (1,5,25) and raw orders (2,5,0), plus the correction R of weight 50, order 75, whose top second-tail term is the second tail times the 25th power of the head. Write a(k)=max(0,ceil((75−5k)/2)). The [original sector coordinate changes](https://github.com/Deicyde/alpoge-dec14/blob/97456339/Arithmetic/project-13/src/P/M34780.lean#L14-L37) induce ordinary linear changes on the highest selected tail degree.
+
+## Second tails: both boundary possibilities disappear
+
+The degree bounds from the pair normal form are 38 for any passed slot, 50 for one second tail, and 75 for two second tails (three are impossible at total degree 113, since their second-tail weight is 75 before paying the vanishing costs). More explicitly, at least one R is needed to attain the two-tail minimum 75; terms with no R and two tails need degree at least 88, and two Rs cost 100. For three tails in one slot, at least 100 is needed if there is an R, and at least 113 otherwise; for a 2+1 split the minimum is 75+50. Thus only quadratic and linear terms require checking.
+
+In the (X,Y) chart the quadratic coefficient of P² must be a scalar multiple of x^25 y^38: it can come only from R times P on the first shore, and y^38 on the second. In the (U,Y) chart the coefficient of U2² is the same polynomial in heads, because P has top tail U2+Y2 and Q stays Y2. It now must be divisible by u^25 y^38. Hence it is zero. Similarly Q² is zero by (U,X). The mixed P Q coefficient then gives the square Y2² in (U,Y); that coefficient must be of the form constant times y^25 u^38. But the mixed coefficient in (X,Y) came from one R in each shore (a slot with one ordinary second tail costs 63, so at 113 a 63+50 pair is also possible). In *either* case the mixed coefficient is divisible by x, since a repaired slot contributes x^25, and an ordinary slot at degree 63 contributes x^38. In the latter case the opposed shore is at its minimum 50 for a second tail. Consequently the proposed y^25 u^38 coefficient vanishes as well. Lower-degree carries cannot contribute to any quadratic coefficient.
+
+For a linear second-tail term of highest first-tail degree k, the coefficient bounds of the prior proof still apply: k≤10 and D≥25+5k+a(k)+2 min(25,a(k)). For k=0,...,10 the right sides are 113,115,118,120,123,125,124,120,119,115,114. Only k=0 remains. The coefficients of P and Q therefore take the forms c x^25 y^38 u^25 and d y^25 x^38 u^25. In (U,Y) the coefficient of Y2 is their sum; it must be divisible by u^38. After the common factors are removed this requires u^13 to divide c y^13+d x^13. Evaluating and differentiating at x=y forces c=d=0 since 13 is nonzero mod 5.
+
+## First tails: parity leaves an uncancellable derivative
+
+Take the highest first-tail degree k of a remaining candidate. The two opposed tests imply 150+5k≤226, so k≤15. At A^i B^j with i+j=k, the prior divisibility argument forces x^a(i)y^a(j)u^a(k) in its head coefficient. The required total degree is
+
+    5k+a(i)+a(j)+a(k) = 112.5 + 0.5 * #{even indices in (i,j,k)}.
+
+Thus i,j both even is forbidden. Every other allowed coefficient is a scalar times the indicated head product, with no remaining head degree. Divide the highest tail part by u^a(k) and set x=y. In the shear chart all surviving terms must be proportional to U1^k: every smaller collapsing first-tail exponent demands strictly more u. The resulting common power of y is the same for all the allowed terms. If k is even, the pure power (A−B)^k has a nonzero A^k coefficient, which is forbidden. This also excludes k=0. Thus only odd k is possible, and after scaling the top coefficients are the binomial coefficients, with alternating signs, of (A−B)^k.
+
+Now take the coefficient of B^k in that top part after changing to (U,Y), where A maps to U1+B at top degree. Upon dividing off u^a(k) and dehomogenizing y=1, it is proportional to
+
+    F(x) = sum_(i=0)^k (−1)^i binom(k,i) x^a(i).
+
+The sector requires u^38 for this coefficient, so F needs a root of order 38−a(k)≥3 at x=1. But F'(1)≡3*2^(k−1) mod 5: a(i) is 3 mod 5 for even i and 0 for odd i, and the even binomial sum is 2^(k−1). This is nonzero. No lower first-tail terms or carry can change a coefficient at this highest first-tail degree. The last weight below 114 is therefore excluded.
