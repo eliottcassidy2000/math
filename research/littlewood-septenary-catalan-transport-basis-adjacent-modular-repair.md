@@ -63,7 +63,7 @@ function middle(n,K){
   }
 
  }
- return {n,dim:P.length,rank2,rank3, dep:U.map(([x,y])=>P.flatMap((p,j)=>((x|y)>>BigInt(j)&1n)?[[p.map(a=>a+1).join(""),x>>BigInt(j)&1n?1:-1]]:[])),P,cols};
+ return [P.length,rank2,rank3];
 }
 const want=[
  [1,1,1],[2,2,2],[5,5,5],[14,13,14],[42,42,42],
