@@ -1,4 +1,4 @@
-# A single geometric progression suffices at mass seven if six widths are allowed
+# A single geometric progression suffices at mass seven if five widths are allowed
 
 The [four-width theorem](https://github.com/eliottcassidy2000/math/blob/28c9564f7a9f7b09b89893ca04c18e14a5a11672/research/gilbreath-reset-geometric-progression-minimum-nine.md) is sharp as stated. Dropping the four-width cap changes the answer. In units of D, the equal-mass histograms are
 ```
