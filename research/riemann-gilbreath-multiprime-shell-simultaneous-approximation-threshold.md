@@ -47,6 +47,16 @@ Together with the last coordinate, this tends uniformly to infinity when
 (ell/m_k) [T g^(1+beta)/(m_k L^(1+beta))]^(1/beta) → infinity,
 max_i m_i=o(T).
 ```
-For a common modulus m this reduces to the tighter common-modulus condition above, rather than losing an extra factor by separately approximating rescaled slopes.
+Writing M=lcm(m_1,...,m_k)=m_k L/g, the sufficient condition simplifies exactly to ell T^(1/beta)/M^(1+1/beta)→infinity. This returns the common-modulus bound when all marks agree, rather than losing an extra factor by separately approximating rescaled slopes.
 
 Finally, if m_k=1 and some other exponents are also unmarked, the first maximum is bounded below by T times their simultaneous approximation error alone. Thus the sharp sufficient shrinking scale for any unmarked sub-support of at least two primes suffices, while every other mark may have modulus o(T). There is no requirement that the full supported set first be compressed to a specific pair. This generalizes the useful [two-free-coordinate register](https://github.com/eliottcassidy2000/math/blob/42a3d8a58b8fa43750cea98cef1b2ace17a7a024/research/gilbreath-shrinking-shell-growing-exponent-registers.md).
+
+## Converse for the full marked joint law with arbitrary anisotropy
+
+In fact H→infinity is **necessary and sufficient for the full joint simplex/depth law** along any given sequence of congruence classes, sizes, and shell placements (as usual T→infinity, ell≤1). Sufficiency is the covering-radius argument. For necessity, suppose H stays bounded along a subsequence, and choose corresponding nonzero bounded dual vectors w. In the divided, translated shell coordinates, *every* lattice point in the prescribed affine class then lies on
+```
+w · x in Z + phase
+```
+for one phase depending on the class and placement. A weak limit of the counting law cannot be uniform volume on the limiting simplex prism. If a subsequence of w tends to a nonzero vector, pass to convergence of the phases modulo one; the supports are trapped in a fixed finite union of parallel hyperplanes in the limit, a volume-null set. If w tends to zero, a bounded prism has projection diameter less than one in w's direction of evaluation, so it meets at most one of the parallel planes. Pass to a limit of the normalized direction and of the bounded plane offset in that normalized coordinate; the limiting support is trapped in one hyperplane. Empty shells already fail the claimed joint law, so they need no additional argument.
+
+In particular the exact anisotropic obstruction is a bounded dual read that correlates log depth with a named combination of the exponent shares. It can defeat the joint law without contradicting a correct total count, or even correct coordinate marginals. This gives a converse to the anisotropic **joint-law** test, not to the weaker test of the expected count alone.
