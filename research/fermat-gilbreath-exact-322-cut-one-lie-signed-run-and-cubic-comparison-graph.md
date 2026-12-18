@@ -41,6 +41,9 @@ Through 30,000,000 there are 1,857,858 odd primes. Use G_m=max(all half gaps up 
 For the single-wrong-adjacent-report version at the sharp ordinary endpoint, q=322 has B_fault=99 (five short of G_m−1), while q=336 has B_fault=108. At q=384 the old global min B≥126 and each lane has length 24, so B_fault≥114>104 without any further scan.
 
 
+
+**Full one-lie scan completed:** the sharp uniform cut rises from 322 to **331** even using just adjacent comparisons, with no extra reads beyond q−16. Across all m≥384 through thirty million the sole maximal address is again p=26,312,717, where at q=330, B=108 and E_max=5, hence B_fault=103; at q=331, B=109 and B_fault=104. For m=331,…,383 the direct q=322 replay already has fault margin at least 98. At q=384, actual minimum one-lie margin is 21 (p=24,506,359). That sharp fault-safe crossing costs 315 adjacent reports and certifies only the parity budget, not exact reconstruction or integer heights.
+
 ## Replay
 
 The following code integrates the same fixed transform, updates one signed lane at a time, and records the first cut paying the requested reserve. For the early segment it uses all available rows; testing starts at m=322 for the ordinary cut and at m=384 for the full one-lie ordinary scan. Exact finite computations only.
