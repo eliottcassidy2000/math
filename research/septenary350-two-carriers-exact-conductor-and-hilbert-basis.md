@@ -42,6 +42,14 @@ The resulting Euclidean volume in (h,y,c) is divided by 16, the index of the aff
 
 The [392-row cone computation](https://github.com/eliottcassidy2000/math/blob/bf6ab36376b8a6b6a50f7f0a89ea3bbb3b732693/research/septenary392-normalizer-hilbert-basis-27.md) motivates retaining decompositions of banks rather than just decompositions of scales; the [one-law rounding comparison](https://github.com/eliottcassidy2000/math/blob/7b20a6d7aca3df5f7306cbfeeafc0c8420cfb0ad/research/dyadic-rounding-sharp-run-cap-robin-bound.md) motivates testing a claim after explicitly retaining the boundary terms; and the [near-capacity guard witness](https://github.com/eliottcassidy2000/math/blob/8a5014cf29a58fe758923ffaa06010b5b5430fdb/research/gilbreath-hub-near-capacity-physical-word-gluing.md) distinguishes a common physical word from equality of scalar counts. Here the two 350-row carriers are identified by an actual permutation of their reduced coefficient expressions.
 
+## Strictly positive occupation of all 350 named rows
+
+Requiring every orbit weight to be *strictly* positive changes the first scale from seven to **20**, and the conductor from 23 to **43**. The strictly positive scale minima modulo seven are **[49,36,37,45,32,33,20]**. The six minimal strictly positive banks, under addition of any nonnegative bank, are
+```
+[[20,3,1,3],[32,5,1,1],[37,5,3,2],[59,8,4,7],[61,8,6,1],[75,10,6,1]]
+```
+Strict positivity here is exactly membership in the relative interior of the cone: each of the 26 coordinates is nonnegative everywhere and is positive on the original seed, so none defines an identically zero functional. In the four-coordinate description the cone has full dimension, and requiring every displayed wall inequality to be strict is equivalent to interior membership (including nonzero redundant inequalities). For completeness, for any point of scale **greater** than 284 a combination of four rays has one coefficient strictly greater than one. Subtracting that ray leaves the same positive ray support, so the point stays in the relative interior; equivalently any functional positive before subtraction remains positive, since all terms are nonnegative and no positive coefficient goes to zero. At scales through 284 check 40,190 strict lattice points; it suffices to test subtraction of any of the 21 nonnegative primitive banks. A strict remainder stays strict after adding any nonnegative bank, so testing primitive subtractions loses nothing. For the scale minima, adding any scale-seven bank to an interior bank keeps it interior.
+
 ## Exact replay
 
 Use the setup through `cols` from the [normalizer multiset theorem](https://github.com/eliottcassidy2000/math/blob/5a24d6c29418f50290fbbcd25c100048c235313e/research/septenary39-singer-normalizer-all-scales-from-three.md), before `function no`. Append:
@@ -105,4 +113,13 @@ const ap=Array.from({length:7},(_,r)=>{for(let d=r;d<=N;d+=7)if(model(d).length)
 if(JSON.stringify(ap)!=="[0,29,16,24,25,26,13]"||points!==49443||N!==284||JSON.stringify(ind)!=="[[7,1,1,0],[13,2,0,3],[16,2,2,2],[21,3,1,0],[24,4,0,4],[25,4,0,1],[30,4,2,2],[32,5,1,9],[36,6,0,2],[36,6,0,10],[40,5,5,1],[48,8,0,0],[48,8,0,16],[52,7,3,7],[54,7,5,1],[62,10,0,0],[64,8,8,0],[68,9,5,1],[78,10,8,0],[92,12,8,0],[106,14,8,0]]")throw Error("census");
 console.log({rays:B,cutoff:N,points,hilbert:ind,apery7:ap});
 
+
+const strict=(d,h,y,c)=>(h-y)%2===0&&(c-5*d+43*h)%8===0&&F.every(r=>r[0]*d+r[1]*h+r[2]*y+r[3]*c>0);
+const I=[],minStrict=Array(7).fill(-1);let interiorPoints=0;
+for(let d=1;d<=N;d++)for(const [h,y,c,m] of model(d))for(let j=0;j<m;j++){
+ const w=c+8*j;if(!strict(d,h,y,w))continue;interiorPoints++;
+ if(minStrict[d%7]<0)minStrict[d%7]=d;
+ if(!ind.some(([u,a,b,v])=>strict(d-u,h-a,y-b,w-v)))I.push([d,h,y,w]);
+}
+if(interiorPoints!==40190||JSON.stringify(minStrict)!=="[49,36,37,45,32,33,20]"||JSON.stringify(I)!=="[[20,3,1,3],[32,5,1,1],[37,5,3,2],[59,8,4,7],[61,8,6,1],[75,10,6,1]]")throw Error("interior census");
 ```
