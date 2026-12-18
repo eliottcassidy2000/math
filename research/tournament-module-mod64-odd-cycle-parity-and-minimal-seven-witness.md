@@ -20,6 +20,14 @@ Modulo 4 in the sum, packings with at least two cycles disappear, and the empty 
 
 It remains to rule out an independent fourth read, 6ΔP(4). For a fixed n, the leading coefficient cancels, all remaining coefficient differences are even, and all exponents have parity n. For even n the least possible exponent is 2, and 6·4² times any even coefficient is divisible by 64. For odd n only degree 1 can contribute; ΔP(2) mod 16 equals twice its coefficient difference since degree 3 and higher have even coefficients. Equality of the second read therefore makes that degree-1 coefficient divisible by 8, which makes its contribution to 6ΔP(4) divisible by 64 too.
 
+## Next modulus: even and odd sizes split at 128
+
+The same evaluation change of basis gives a complete description one step higher without presupposing a new witness. At mod 128 only j≤5 need checking. The fifth evaluation, 24P(5), is redundant once P(1) agrees: all exponents have the same parity, 5²≡1 mod 8, and every difference coefficient is even. After removing a constant multiple of ΔP(1), the remaining difference has factors 24, 8 and 2.
+
+For even n, equality of P(2) forces the degree-2 coefficient difference to be divisible by 8 (reduce ΔP(2) mod 32). This kills the only possible term of 6ΔP(4) mod 128. Thus for **all equal even sizes**, P(1) mod 128, P(2) mod 128 and P(3) mod 64 already determine every exterior count. The eight-vertex pair above still separates the third reading.
+
+For odd n, the fourth read 6P(4) mod 128 reduces exactly to **48 times the number of spanning directed cycles**: the degree-1 term can only come from one spanning cycle, of weight 2, and all higher degrees disappear in a difference mod 128 (the common leading term cancels). Consequently a complete bank at equal odd size is the same first three evaluations plus the spanning cycle count mod 8. The first two evaluations already fix it mod 4, so this is at most one further bit. This identifies its carrier but does not assert independence for a single pair of odd-size modules.
+
 ## Exact pairs and exhaustive small check
 
 The labels use lexicographic upper-triangular edges, with bit 1 meaning i→j for i<j.
