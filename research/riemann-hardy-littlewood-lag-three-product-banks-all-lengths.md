@@ -24,3 +24,13 @@ A digit at position i of each row records the mask of forward neighbors i+1,i+2,
 The seven-block digit row can instead be read directly from edges 01,02,03,12,13,24,25,36,45,46,56. The degree-floor eight-block census has twelve labelled cubic candidates, none robust; exactly 76 labelled banks with 13 edges are robust at lag three. For nine blocks, exhaustive left-to-right fixed-degree enumeration has 169 candidates (one degree-four vertex), 94 robust. The histogram of D over the robust banks is 2 at 7, 52 at 9, and 40 at 11. The base rows and these finite counts were checked by the bipartite double cover after every pair deletion.
 
 For an independent replay, decode each row by its three forward bits. For each pair of edges removed, build the double cover and BFS from each (vertex,0) to (vertex,1). To reproduce the small exact counts, enumerate subsets of the lag-three edges on eight blocks at the given edge counts, or enumerate the one possible degree-four vertex on nine blocks and scan the three possible forwards at each vertex with its remaining degree enforced. These operations involve only finite simple graphs, not primality data.
+
+## Uniform stability improved to 9/2 at every length
+
+Replace the 15-, 16-, and 18-block rows by these sharper certificates:
+```
+15 774452645264310 9
+16 7664145664145310 9
+18 766445454324566210 9
+```
+Use the disjoint union of the 7- and 10-block rows for length 17; it also has minimum count. Every base size 9,…,18 now has D≤9, and repeating the 10-cell yields amplification **at most 9/2 for every N≥9**, at minimum report count and maximum lag three. An independent bitset double-cover replay checked every pair deletion of each of the three new witnesses. The [12- and 14-block exact census](https://github.com/eliottcassidy2000/abstract-structures/blob/a69425e950cf5516fdb2584508ea3c28475d0315/abstract-concepts/hardy-littlewood-twin-product-lag-three-cells-10-12-14.md) proves that this bound cannot be improved as a *uniform* bound over all lengths. It still can be better for special sizes, such as nine or any length that can be assembled with suitably few odd seven- and nine-block banks.
