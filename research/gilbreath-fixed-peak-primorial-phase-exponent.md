@@ -1,0 +1,11 @@
+# The fixed-peak phase exponent is governed by the primorial budget
+
+The [fixed-peak phase count](https://github.com/eliottcassidy2000/math/blob/7670d22533f2d0be3271b3de576f6560ac1c875c/research/gilbreath-fixed-peak-polylog-phase-count.md) has degree r(Y) in log X, equal to the largest denominator prime-support size achieved by a tape of peak at most Y. As Y grows, this degree can be bracketed to within an absolute additive constant:
+```
+r(Y) = κ(Y) + O(1)  ~  log Y / log log Y,
+```
+where κ(Y) is the largest k for which the product of the first k primes is at most Y. The same order holds for each fixed legal mask, not merely for the union of the masks.
+
+Upper bound. For a tape of peak at most Y its first block total B is at most 8Y. Its full drift support divides B, and the denominator support of the reduced phase is a subset of that of the drift. Hence κ(8Y) bounds the degree.
+
+Lower bound. Fix the mask and take the reduced phase 1/b with b the product of the first k primes. Once k includes the primes through 600000, the uniform Weil tail ensures that every finite quadratic-bad prime is already in b, independently of the mask and the exact value of b. Also 30 divides b. The [all-mask least-drift formula](https://github.com/eliottcassidy2000/math/blob/eb2e4f644ea5ac51d65a61f6b9be1244302df2a7/research/gilbreath-all64-rational-phase-lift-minimum-drift.md) then gives a scale J dividing 210: only parity and the three possible saturated flat primes 3,5,7 can charge. The drift's radical is precisely b; the difference of the two heights is J. The CRT construction chooses a positive even first height in one class modulo 2 rad_odd(h)=b, hence U≤b and V≤b+210. For Y large take the largest primorial b≤Y−210. The corresponding tape realizes k denominator primes, so a nonempty exponent stratum with that support exists by the fixed-peak theorem. Therefore κ(Y−210)≤r(Y)≤κ(8Y). The quotient between consecutive primorials tends to infinity, so these bounds differ from κ(Y) by at most one on each side for sufficiently large Y. The asymptotic follows from the prime number theorem in its standard primorial form. No asymptotic uniform in both X and Y is claimed: the implicit error in the fixed-peak counting theorem depends on Y. This is a wheel-phase result.
