@@ -62,3 +62,14 @@ if(!G.every(x=>rows.some(([p,r])=>x%p===r))||M.some(x=>rows.some(([p,r])=>x%p===
 ```
 
 The distinction from [the earlier span-65 guard packing](https://github.com/eliottcassidy2000/math/blob/dab118c2771f3960d0e56b82d4ebf19fb67efd7c/research/littlewood-gilbreath-span65-nearest-partner-and-singular-ratio.md) and the abstract [fixed-digit wheel selector](https://github.com/eliottcassidy2000/abstract-structures/blob/fcbe271edba6a742f0b8b2d8eb37b160fbc79ada/abstract-concepts/gilbreath-cap42-seven-chunk-square-cube-selector.md) is which layer is enforced: this certificate chooses exact composite roots for **all** interlopers without imposing a digit histogram. It neither chooses the actual primes nor rules out guards larger than 89 in an eventual realization.
+
+
+## The reverse order needs spacing 210, and its ceiling is also 89
+
+Keep the given orientation of each shape and place B before A. The minimum possible spacing among starts above the tested wheel primes is **210**, conditional on Dickson for attainability. Indeed, at a half-spacing 1≤d≤72, compare the marked sets on the overlap: every site marked by either block and lying in the other must be marked by both. Only d=72 satisfies this in either order, and then the union fills the 5-wheel. For d>72, the 3- and 5-wheels both force d≡0 mod 15: each shape occupies every residue except a common missing class of those individual wheels. The first three candidates are 75,90,105. In reverse order 75 and 90 fill the 7-wheel, while 105 misses every prime wheel through 13 and hence is admissible (only sixteen sites). Forward order passes already at 75. Thus reversing the order at ordinary spacing 150 is impossible for actual primes greater than 7, entirely irrespective of histogram or guard height. This is not a comparison to simultaneous reflection and reversal of the entire board.
+
+At the first reverse spacing the guards still require **89**, with 78 of 130 covered by forced rows at 3,5,7. The same search as above rejects 83 in 8,874 nodes and returns a witness at 89 in 25,343 nodes. Substitute B for A and A for B in the first line of the replay, change the translate 75 to 105, the drawn length 148 to 178 and the filter i>=75 to i>=105. Update the two node-count assertions and the remaining-guard count to 52. The sorted witness rows are
+```
+3:2  5:3  7:3  11:4  13:3  17:6  19:8  23:12  29:21  31:19  37:6  41:7  43:6  47:17  53:16  59:44  61:34  67:54  71:9  73:51  79:30  83:61  89:67
+```
+With n odd, these give n=19979754943050093089458387265540369 mod 23768741896345550770650537601358310. Its sixteen marked forms are admissible just as in the forward construction and its 130 guard sites are composite throughout the large positive progression. This proves the conditional attainability at 210 as well as the exact finite guard ceiling; it does not find an actual prime realization.
