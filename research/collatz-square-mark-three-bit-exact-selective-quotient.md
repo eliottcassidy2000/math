@@ -35,3 +35,40 @@ This sharp reduction is different from merely deleting a cycle by ranking: the p
 Use `graph(24,[5,11,23])` in the selective-lift note. Preserve the ordinary edge prices and its allowances, but use one state except at $A,B,C$. Map each of the eight true modular edges through the displayed bits. Replace every unselected edge with all pairs on its one- or two-element source and target fibers. There are **601,300** unselected edges after this duplication and eight selected edges counted with multiplicity (five distinct). Applying the repriced note's integer relaxation in ordinary-then-selected order still settles in ten passes. The minimum potential is **−5719**, and the minimum in the exponent-2 register is **−3075**. The bit-0 potentials at the three marked vertices are `[-1643,-3286,-9]`; the bit-1 potentials are `[-1652,-2061,0]`. The reset allowances are unchanged.
 
 The numerical budgets still constrain a relaxation of Collatz square marks. Exactness here means no additional loss from compressing **this selective lift**, not that every base walk comes from a Collatz orbit.
+
+Append this replay to the graph-builder definitions in the selective-lift note:
+
+```js
+const G=graph(24,[5,11,23]), M=1265, n=G.N;
+const ids=[1442,1892,1577], bits=[[0,0,1,0,0,0,0],[0,0,0,1,0,0,0],[0,0,0,1,1,0,0]];
+const ix=(i,b)=>b?n+ids.indexOf(i):i;
+const opts=i=>ids.includes(i)?[i,ix(i,1)]:[i];
+const ordinary=[],marked=[];
+const S=new Set([0,1,2,4]);
+for(const [i,j,t,g,w] of G.E){
+ const k=ids.indexOf(i);
+ if(k<0||j!==ids[(k+1)%3]){for(const u of opts(i))for(const v of opts(j))ordinary.push([u,v,g,t-g]);continue;}
+ for(let x=0;x<7;x++){
+   let y=x;for(const a of w)y=(3*y+1)*[1,4,2][a%3]%7;
+   if(S.has((5*x+1)*4%7)&&S.has((5*y+1)*4%7))marked.push([ix(i,bits[k][x]),ix(j,bits[(k+1)%3][y]),g,t-g]);
+ }
+}
+function verify(a,b,p){
+const d=new Int32Array(n+3);
+for(let t=0;t<30;t++){
+ let moved=false;
+ for(const E of [ordinary,marked])for(const [i,j,g,h] of E){
+   const z=d[i]+a*g+b*h-p;if(z<d[j]){d[j]=z;moved=true;}
+ }
+ for(let i=0;i<n;i++){
+   const A=i<8*M?2+2*Math.floor(i/M):18+2*(i-8*M);
+   const g=Math.max(4,(24-A)/2),h=Math.max(24-g,A+g-1);
+   for(const j of opts(i))if(d[j]+a*g+b*h-p<0 || i<M&&d[j]+8*a+31*b-2*p<0)return null;
+ }
+ if(!moved)return [t+1,d.reduce((x,y)=>Math.min(x,y),0),d.subarray(0,M).reduce((x,y)=>Math.min(x,y),0),Array.from(d.slice(n)),ids.map(i=>d[i])];
+}
+return null;}
+if(ordinary.length!==601300||marked.length!==8||
+   String(verify(400,620,8603))!=="10,-5719,-3075,-1652,-2061,0,-1643,-3286,-9")
+  throw Error("compressed certificate");
+```
