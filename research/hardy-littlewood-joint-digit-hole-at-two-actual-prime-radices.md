@@ -1,0 +1,9 @@
+# A balanced digit joint hole at two actual prime radices
+
+Extend [Littlewood's complementary-wheel hole](https://github.com/eliottcassidy2000/math/blob/3c94513d9eaa16e9d11f2dece9e363b073adfe55/research/hardy-littlewood-antiperiodic-carry-free-exact-zero-residue.md) from generally composite moduli. Both readers can be actual, separately chosen prime radices. This trades the original fixed base for an adjustable base if the word is to grow.
+
+Choose any positive odd R and distinct primes P≡1 mod 4, P>2R², Q>2R, P,Q≥5. By CRT choose radix B divisible by 6, with B²≡−1 mod P and B≡−1 mod Q. Use an upper word U of length 4R with 2R zeros and 2R ones. Put c_i for the number of ones at positions i mod 4. Thus 0≤c_i≤R and Σc_i=2R. Choose S by CRT so that S≡−1 mod P, S≡−3 mod Q, S≡5 mod 6, and choose t large enough that 0≤S<S+2<B^t. Then n=B^t U+S is a twin candidate mod 6, the +2 carry stays in the named suffix, and P|n+1, Q|n+3 are precisely the two zero tests on U.
+
+Modulo P, U≡(c₀−c₂)+B(c₁−c₃). If this vanishes then P divides (c₀−c₂)²+(c₁−c₃)², an integer between 0 and 2R². Hence c₀=c₂ and c₁=c₃. These conditions are attainable, for example c=(R,0,R,0). Modulo Q, U≡c₀−c₁+c₂−c₃, whose absolute value ≤2R<Q, so the second test is exact equality of the even and odd column totals. That is attainable, e.g. c=(R,R,0,0). Both conditions together force every parity total even, whereas each must be R, odd. Thus neither actual prime reader is obstructed alone, but there is no joint hit. This is uniform in all CRT choices of B and does not assert a joint hole at arbitrarily large moduli for one fixed B, nor any primality of n,n+2.
+
+Small fixed-base example: B=6, R=1, P=37, Q=7, t=4 and S=221. The two ones occupy one of the six unordered pairs among positions 0–3. The P reader passes on {0,2},{1,3}; the Q reader passes on the four cross-parity pairs. None passes both (`6⁴·37+221=48173` is one P-only example).
