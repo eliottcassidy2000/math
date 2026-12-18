@@ -4,7 +4,7 @@ The [uniform page bound](./collatz-fixed-page-half-dimensional-sieve-height-surc
 
     R ≫ 2^(2L−2v) D² log D.
 
-In particular an odd marked root needs R≫4^L D² log D, not just 2^L D² log D.
+In this signed odd triple k must itself be even (otherwise y is even). At the shallowest legal valuation v=1 and L≥3 the stronger bound is R≫4^(L−1) D² log D, of order 4^L D² log D rather than 2^L D² log D.
 
 Indeed k²≡K₀ mod 2^L forces k=2^v u with u odd. Reading u² modulo 2^(L−2v) puts u in at most four classes at that modulus. Thus k lies in at most four classes of period 2^(L−v), not only the uniform period 2^ceil(L/2). The half-dimensional sieve in the linked proof works unchanged on each such class because these periods are powers of two. Taking z=D^(1/10) and discarding the at most z tags with read prime≤z gives R≫2^(2L−2v) D² log D. In the zero-residue case the class is exactly k≡0 mod 2^ceil(L/2), recovering the uniform scale (up to a factor of two).
 
