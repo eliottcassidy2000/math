@@ -40,3 +40,7 @@ for(let d=1;d<=MAX;d++){
  if(m!==b(d,d>>1))throw Error([d,m,b(d,d>>1)].join(" "));
 }
 ```
+
+## Subsequent all-depth evaluation
+
+[Littlewood proved the central value at every depth](https://github.com/eliottcassidy2000/math/blob/bb47d2157a0328730b8856cae330ed680127279c/research/littlewood-gilbreath-sharp-total-near-range-all-depths.md) using a supersolution for the two-flank recurrence: take the clipped binomial rank budget and subtract the larger of the two available flank spends. Thus the finite range in this note is the scope of its original replay only, not a current restriction of the theorem.
