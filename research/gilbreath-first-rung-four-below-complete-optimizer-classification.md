@@ -79,6 +79,34 @@ It remains w=1 with both A hubs chosen, so the selected A side has three sites. 
 Every Q=0,...,14 occurs in the two-hub case with j=1: take q_j as equal as possible and p_i as equal as possible with P=8+Q. They meet p_i+q_j≤Q+6. Cross edges from A hubs to B ordinary can be assigned since the Q degree-two sites take both hubs, leaving only singletons and Q≤3+p_i≤14. To arrange the other block choose overlap max(0,P−14) between the two omission subsets of ordinary A. These double sites take both B hubs, and the remaining degree-one sites fill the residual hub degrees 4+q_j. Thus X=22,24,...,50 all occur. The sparse families supply 16,18,20; the other two types add no cross counts outside this list. In particular the 50-cross example still has only 252 total reads.
 
 
+## Independent grouped exact check at s=16
+
+For the 50-cross example, take twin classes of sizes (1,1,8,3,3 | 1,1,7,7), with A's three ordinary classes respectively missing both hub incidences, only the first, and only the second. B's ordinary classes omit their respective marked neighbors. For the 38-cross bank use (1,1,2,2,5,5 | 1,1,14). Enumerate the number of chosen vertices in each class. A complete link between classes of sizes i,j with selected multiplicities x,y contributes x(j−y)+y(i−x) to the cut. A clique contributes x(i−x). Filter odd totals on both shores. There are 36,864 relevant grouped cuts for the 50-cross bank and 19,440 for the 38-cross bank. The minimum is 31 in both cases. The repaired banks each have 252 reads; adding xy back to the second gives 253. This is a finite replay of the two extremal cross-count witnesses, separate from the proof of classification.
+
+```js
+const pairs=(S,skip=[])=>S.flatMap((v,i)=>S.slice(i+1).filter(w=>!skip.some(([a,b])=>a===v&&b===w)).map(w=>[v,w]));
+function run(sz,A,L,C){
+  const E=new Set(L.map(([a,b])=>[Math.min(a,b),Math.max(a,b)].join())), K=new Set(C);
+  const cost=sz.reduce((s,n,i)=>s+(K.has(i)?n*(n-1)/2:0),0)+L.reduce((s,[i,j])=>s+sz[i]*sz[j],0);
+  const cross=L.filter(([i,j])=>i<A&&j>=A).reduce((s,[i,j])=>s+sz[i]*sz[j],0);
+  let n=0,m=Infinity;
+  function walk(i,S,a,b,w){
+    if(i===sz.length){if(a%2&&b%2){n++;m=Math.min(m,w)}return;}
+    const q=sz[i];
+    for(let x=0;x<=q;x++){
+      let d=w+(K.has(i)?x*(q-x):0);
+      for(let j=0;j<i;j++)if(E.has([j,i].join()))d+=x*(sz[j]-S[j])+S[j]*(q-x);
+      S.push(x);walk(i+1,S,a+(i<A?x:0),b+(i<A?0:x),d);S.pop();
+    }
+  }
+  walk(0,[],0,0,0);return [cost,cross,m,n];
+}
+const A=[1,1,8,3,3,1,1,7,7], E=[...pairs([2,3,4]),[0,4],[1,3],...pairs([5,6,7,8],[[5,6],[5,7],[6,8]]),[0,7],[0,8],[1,7],[1,8],[2,5],[2,6],[3,5],[4,6]];
+const B=[1,1,2,2,5,5,1,1,14], F=[...pairs([2,3,4,5]),[0,2],[1,3],[6,8],[7,8],[0,8],[1,8],[4,6],[5,7]];
+const ans=[run(A,5,E,[2,3,4,7,8]),run(B,6,F,[2,3,4,5,8]),run(B,6,[...F,[0,1]],[2,3,4,5,8])];
+if(String(ans)!=="252,50,31,36864,252,38,31,19440,253,38,31,19440")throw Error(String(ans));
+```
+
 ## Archive draws
 
 - [Hafner-hole pair cancellation](https://github.com/eliottcassidy2000/math/commit/ce0752fffacf0031c68325e97038fce3c835c7b6) recovers a hidden switch chart from a full paired cancellation. Here the two units of cover slack select one of two physical geometries before individual adjacency is counted.
