@@ -27,3 +27,19 @@ The determinant valuations are both 10. The least entry valuations are 4 and 5, 
 The first chart needs two more bits after precision four to guarantee gluing; the second needs only one. In particular, the same local ranks, the same full edge valuations, and the same product loss all leave the required gluing exponent ambiguous. Replacing every address by 2^r times itself preserves this example at every scale: the two exponent pairs become (4+r,6+3r) and (5+r,5+3r), by scaling the linear coefficient by 2^r and the other entries by 2^(2r). The lost bit is a cancellation in the marked linear coefficient of Q mod P. Keep the multiplication remainder on the seam rather than adding more copies of the valuation-only board.
 
 The special fibers by themselves explain why this failure is easy to miss. The integral algebra S/(PQ) reduces to the product over residue labels a of k[T]/((T-a)^m_a). Evaluating at points in k reads only the constant of each local factor. The other m_a−1 coordinates are jets, recoverable from the integral algebra but absent from the residue-only read. Even that special fiber with its full jet algebra agrees for the two four-site examples; the mixed overlap over the DVR is a stricter test.
+
+## One shared lift and an explicit height bound
+
+The test also handles genuinely shared sites. Write the two root polynomials as C P and C Q, with C the monic product for the common marks and P,Q for the two exclusive sets. First require equality on the common marks. This is equivalent to C | (f-g) integrally, by divisibility over the fraction field and monicity. The remaining obstruction is exactly
+
+    (f-g)/C mod (P,Q).
+
+This quotient test is independent of the chosen representatives on the two charts. It follows either by applying the disjoint-chart sequence above to the divided difference, or from (CP,CQ)=C(P,Q). In particular adding a common marked root does not silently add a pairwise valuation penalty to the mixed module. Requiring equality only of reductions, however, does not justify division by the common-root polynomial.
+
+For integer addresses the shared lift can be bounded globally within this model. Let D be the order of the divided-difference class in the finite group Z[T]/(P,Q) (D=1 for its zero class). Then D is the **least** positive multiplier of both compatible-on-common-marks charts giving an integral simultaneous lift. Each local prime exponent of D is the order exponent of that same class, not an independently chosen lift. In particular D divides the absolute cross-resultant |Res(P,Q)|, bounded by (2H)^(deg P deg Q) for all addresses of absolute value at most H. If one exclusive set is empty the quotient vanishes and D=1, consistent with the empty product.
+
+More precisely, if there are n total distinct addresses and the original values at those sites have absolute value at most B, the unique degree-<n cleared integral interpolation polynomial F satisfies
+
+    ||F||_(coefficient l1) ≤ D B (1+H)^(n−1) 2^(n−1)/(n−1)!.
+
+Indeed on increasing integer addresses a_0,...,a_(n−1), the j-th Lagrange denominator has absolute value at least j! (n−1−j)! by unit spacing. The numerator has coefficient l1 norm at most (1+H)^(n−1). Summing the inverse factorials gives the formula. This combines exact local clearing with a height for the very same lift, without claiming the global height or nonvanishing inequality needed in the actual deobfuscation.
