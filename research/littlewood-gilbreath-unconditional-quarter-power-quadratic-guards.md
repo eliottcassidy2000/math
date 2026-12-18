@@ -1,0 +1,21 @@
+# Unconditional quarter-power guards for fixed quadratic Gilbreath rails
+
+The [quadratic-periodic prime-prefix bound](https://github.com/eliottcassidy2000/math/blob/98c0627d9199c8fe02957f945be65e474240bd57/research/gilbreath-quadratic-periodic-prime-prefix-burgess-obstruction.md) used a small nonresidue of the product of two discriminants to find a root on at least one rail. We can instead find a **small prime residue of either discriminant separately**, and can exclude finitely many previously chosen primes. This lowers the unconditional translation-height exponent from 1/(2√e) to 1/4 for fixed periodic rails, and also gives an unconditional bound with arbitrary switching.
+
+Fix integer quadratics F_j(t)=a_j t²+b_j t+c_j, a_j>0, for 1≤j≤r. Let x be an integer tending to infinity, and suppose every site on 0≤i<N is prime, with site x+F_(s_i)(i) at index i.
+
+* With arbitrary choices s_i, N=O_(F,ε)(x^(r/4+ε)).
+* If one rail is prescribed on at least one entire phase modulo a fixed L, N=O_(F,L,ε)(x^(1/4+ε)). In particular this holds for fixed periodic choices.
+* For the binomial mask S_i=binom(i,m) mod 2, with a free cyclic phase and F_0 prescribed at zero bits, N=O_(F,ε)(2^v₂(m) x^(1/4+ε)), **uniformly in m and the phase**. At every even quadratic plateau depth d with m=d+1, the factor is one.
+
+These statements do not assume that the resulting prime sites are consecutive. Coefficients are fixed independently of x; this is not an unconditional replacement for the [uniform arbitrary-polynomial GRH estimate](https://github.com/eliottcassidy2000/math/blob/020d6419d7d14ba582c74ab78831c1e7c4a77d4b/research/littlewood-gilbreath-switching-polynomial-site-corridors.md).
+
+## Small guards on named rails
+
+For rail j let Δ_j=b_j²−4a_j(x+c_j). It is negative and nonzero for sufficiently large x. The character of Q(√Δ_j) is nonprincipal and has fundamental conductor dividing 4|Δ_j|. Enlarge its modulus by a fixed factor divisible by 2a_j, and by L when a prescribed phase is being used. The character induced to that modulus takes value zero on the unwanted prime divisors. We may use modulus 8|a_j| L |Δ_j|, up to an extra fixed factor. It grows at most linearly with x and tends to infinity even when the squarefree part remains small. For the binomial application omit L and exclude only the fixed bad primes: every odd prime is coprime to the needed dyadic modulus.
+
+Apply **Theorem 1.3 of [Paul Pollack, Bounds for the first several prime character nonresidues](https://www.pollack-math.net/hudson.pdf#page=3)**. Despite the title, this theorem gives positive character values at more than any fixed log-power number of primes up to M^(1/4+η) for a quadratic character modulo M, including induced characters. In particular one can pick a distinct q_j=O_(F,L,η)(x^(1/4+η)) for every desired rail. Since the value is +1, Δ_j is a nonzero square modulo q_j, and q_j does not divide 2a_j. The quadratic formula gives an index i_j mod q_j where the rail is divisible by q_j. All sites are ≥x−O_F(1), so this is a genuine composite when η<3/4 and x is large.
+
+For arbitrary switching assign one distinct guard to every rail and align the root indices by CRT. The first simultaneous guard lies below the product of the q_j; take η≤ε/r. For a prescribed phase, use just one guard and combine its root with that phase modulo L. For the binomial mask, use the baseline guard alone. Its successive index visits are an odd-step progression. By [the marked Lucas-bit argument](https://github.com/eliottcassidy2000/math/blob/94109677ce441bf014231a0ba00ebe7bc848e3a3/research/littlewood-gilbreath-binomial-quadratic-plateau-2adic-prime-ceiling.md), no 2^v₂(m)+1 consecutive visits can all have S=1, so a root necessarily meets a baseline site. The sharper [stride-dependent escape budget](https://github.com/eliottcassidy2000/math/blob/f7412817da7cddd5d499e643aee9d0d6d42770ce/research/gilbreath-lucas-guard-exact-odd-stride-escape.md) can be substituted for a specific guard q.
+
+The proof uses positive splitting, not a sign product: both rails get small individual guards when needed. Infinite wheel admissibility of the translated *offset set* remains compatible with this bound for a single fixed x; no general prime-gap or Gilbreath claim follows.
