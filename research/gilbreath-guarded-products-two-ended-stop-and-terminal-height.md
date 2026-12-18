@@ -28,6 +28,47 @@ for(const [rev,k] of [[false,14],[true,3]]){
 }
 ```
 
+## Sharp cutoff for this guarded bank with three unsigned heights at each end
+
+The three left binary apices determine the first three raw bits, since the Pascal transform is triangular with unit diagonal; the same holds from the right. Therefore a collision through width 46 has nonzero ternary difference only at sites 3 through 42. Those same indices and factors work at width 46 for all lower widths. Row reduction modulo 1009 and enumeration of the 5 free ternary coordinates finds no nonzero candidate. Integer collisions necessarily satisfy the modular equations. This makes width **47 sharp** with those six readings, even if we also read the old final apex, as above.
+
+There is an operational difference at that first width. In small-factor-first order, append the same bit 1 to each witness. At depth 47 the two new apex bits are respectively 0 and 1, by the odd binomial coefficients at that depth. Hence the old exact products, the two local stops, and the old final apex cannot even predict the effect of one append. This is the repaired-guard counterpart of the [full-guard successor alias](https://github.com/eliottcassidy2000/math/blob/49aa85ba0a2a27639297cf9ce011fc910180a7df/research/gilbreath-product-collars-future-apex-information-lower-bound.md).
+
+```js
+const p=1009, mod=x=>(x%p+p)%p, inv=[0,1];
+for(let i=2;i<p;i++)inv[i]=mod(-Math.floor(p/i)*inv[p%i]);
+const I=Array.from({length:40},(_,i)=>i+3), V=new Map();
+for(const [j,i] of I.entries()) for(const a of [2,4]){
+ let x=(a===2&&i===7||a===4&&[3,11].includes(i))?1:4*i+a;
+ for(let q=2;q<=x;q++) while(x%q===0){
+  const k=a+':'+q;if(!V.has(k))V.set(k,Array(I.length).fill(0));
+  V.get(k)[j]++;x/=q;
+ }
+}
+const R=[...V.values()],P=[],F=[];
+for(let j=0;j<I.length;j++){
+ const r=R.findIndex((v,i)=>i>=P.length&&v[j]);
+ if(r<0){F.push(j);continue}
+ const k=P.length;[R[k],R[r]]=[R[r],R[k]];
+ const u=inv[R[k][j]];R[k]=R[k].map(x=>mod(x*u));
+ for(let t=0;t<R.length;t++)if(t!==k&&R[t][j]){
+  const w=R[t][j];R[t]=R[t].map((x,l)=>mod(x-w*R[k][l]));
+ }
+ P.push(j);
+}
+let visits=0;const z=Array(I.length).fill(0);
+function go(k){
+ if(k<F.length){for(const v of [-1,0,1]){z[F[k]]=v;go(k+1)}return;}
+ visits++;
+ if(!F.some(i=>z[i]))return;
+ const y=P.map((_,h)=>mod(-F.reduce((v,i)=>v+R[h][i]*z[i],0)));
+ if(y.every(v=>v===0||v===1||v===p-1))throw Error('relation');
+}
+go(0);
+if(visits!==3**F.length)throw Error('missing branch');
+console.log(F.length,visits);
+```
+
 ## At width 200, no choice of guards works on this pair, even with 64 extra symbols
 
 Freeze the three sites at either end to 010, fix all other inactive bits to zero, and vary the 101 fair independent bits with `i=m−1`, `4≤m≤197`, largest prime factors of `2m−1` and `m` at most 83 and 47 respectively. Every word in this family has the same first hit and drop on both boundaries. The endpoint stipulation fixes these observations once and for all, so they incur no entropy cost. The exact certificate below bounds the **sum of the individual row entropies** by strictly less than 95 bits. Each guard removes independent summands from that row's valuation vector; its joint entropy cannot increase. We do not assert that arbitrary independent row guards decrease the joint entropy of the *pair*; the proof uses subadditivity between the two rows instead.
