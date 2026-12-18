@@ -8,7 +8,7 @@ Use the direction signs as the signed pair faults, or negate them all. The resul
 
 **Every** unweighted positional check Σ f(x)·fault(x,i), with arbitrary f and x the positive-edge start, vanishes. The three positive starts are exactly the three negative starts as a multiset. Endpoint XOR, total signed weight, and indeed all functions of the layer alone also vanish. This is strictly stronger than simultaneous failure of first and second moments.
 
-For each unordered triple of layers there are exactly 4N distinct signed examples of this displayed family: fix the starting edge to be the unique traversal edge +A for a distinguished A, choose either order for B,C, choose the physical start, and choose the global sign. These choices are recoverable from the signed edge set because the unsigned support is a simple cycle. In particular the 31-clock has 1,240 such patterns, independently of any other types of six-fault aliases.
+For each unordered triple of layers there are exactly 2N distinct signed examples of this displayed family. Fix A, choose the other order and the physical start, and use traversal signs. From the signed pattern, start at its positive-fault A-edge and take the traversal in which the fault signs agree with the directions of the steps; this representation is unique. Reversing the traversal is already included by changing the order and the start; a separate global-sign choice would double count. In particular the 31-clock has 620 such patterns. See also [Littlewood's completeness proof](./littlewood-mersenne-six-fault-balanced-marginals-exact-classification.md).
 
 ## The first mixed read in the power-moment dictionary
 
