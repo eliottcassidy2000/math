@@ -10,7 +10,7 @@ So having only eight sites at or above 4m forces 46 sites at or above 2m, not ju
 
 Write each observed site as lambda*m plus an affine offset; the two starting slopes are 1 and 2. After j forward shortcut steps and f odd steps, lambda is 2^e*3^f/2^j for e=0 or 1. After r inverse odd steps and H halvings, lambda is 2^(H+e)/3^r. The inverse lists here exclude the starting sites. No slope of a positive-depth inverse form can equal a forward slope, by its negative 3-adic exponent. Different inverse depths likewise give different slopes. The two inverse lists can never share a site at the *same* depth: deterministic forward iteration sends it to one unique source, whereas the two sources are distinct. Among forward sites simply deduplicate equal affine forms.
 
-For a uniform finite separation, list the possible slopes in [1,6.93] with j<=52 or r<=20 and r<=H<=4r, including the band cut slopes 2 and 4. Clearing denominators with 2^52*3^20 gives 150 distinct slopes, all separated by more than 1/1000. The following estimates compare actual valid sites to their slopes. For forward sites the exact multiplicative carry has factor between 1 and 1/(1−52/(3m)), since every earlier value is at least m. The second source p=2m−5461 has an initial offset of relative size 5461/(2m). The inverse factors are 1−1/(2^a x), whose product is at least 1−10/m over at most 20 steps down to a floor of m. It follows in both directions that the absolute error from lambda*m is below 20,000 for m>=10^6. The [144/1440 finite replay](https://github.com/eliottcassidy2000/math/blob/9c2bd54bda65a6b748e81ac2877dbdd14e8dc2f0/research/hardy-collatz-144-1440-fifth-split-rank-fence.md) already leaves m>=412316885755. Thus distinct slopes cannot hide a collision or change a band classification. Equal slopes use the exact affine offset to compare with a band cut or deduplicate.
+For a uniform finite separation, list the possible slopes in [1,6.93] with j<=52 or r<=20 and r<=H<=4r, including the band cut slopes 2 and 4. Clearing denominators with 2^52*3^20 gives 151 distinct slopes, all separated by more than 1/1000. The following estimates compare actual valid sites to their slopes. For forward sites the exact multiplicative carry has factor between 1 and 1/(1−52/(3m)), since every earlier value is at least m. The second source p=2m−5461 has an initial offset of relative size 5461/(2m). The inverse factors are 1−1/(2^a x), whose product is at least 1−10/m over at most 20 steps down to a floor of m. It follows in both directions that the absolute error from lambda*m is below 20,000 for m>=10^6. The [144/1440 finite replay](https://github.com/eliottcassidy2000/math/blob/9c2bd54bda65a6b748e81ac2877dbdd14e8dc2f0/research/hardy-collatz-144-1440-fifth-split-rank-fence.md) already leaves m>=412316885755. Thus distinct slopes cannot hide a collision or change a band classification. Equal slopes use the exact affine offset to compare with a band cut or deduplicate.
 
 ## Exact profile census
 
@@ -54,7 +54,7 @@ function check(exact,calc) {
  for(const [n,j] of [...by].sort((a,b)=>a[0]-b[0]))if(j<h){h=j;P.push([n,j]);}
  if(String(min)!=="106,42,8"||String(P)!=="42,10,44,9,46,8")throw Error([min,P]);
 }
-const D=2n**52n*3n**20n,S=new Set();
+const D=2n**52n*3n**20n,S=new Set([2n*D,4n*D]);
 const put=x=>{if(x>=D&&100n*x<=693n*D)S.add(x)};
 for(let e=0;e<=1;e++){
  for(let j=0;j<=52;j++)for(let f=0;f<=j;f++)
@@ -63,5 +63,5 @@ for(let e=0;e<=1;e++){
    put(D/(3n**BigInt(r))*2n**BigInt(H+e));
 }
 const sl=[...S].sort((x,y)=>x<y?-1:1);
-if(sl.length!==150||sl.slice(1).some((v,i)=>1000n*(v-sl[i])<=D))throw Error("slope separation");
+if(sl.length!==151||sl.slice(1).some((v,i)=>1000n*(v-sl[i])<=D))throw Error("slope separation");
 ```
