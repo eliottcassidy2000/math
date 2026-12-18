@@ -1,0 +1,11 @@
+# None of the 62,000 maximum-progression systems fits the named reserve
+
+The [unrestricted three-clock completion count](https://github.com/eliottcassidy2000/math/blob/f7237b4c5ef0b01a5df60b68425adf4e660069c3/research/tournament-31-three-mersenne-leaves-exact-steiner-completion.md) gives 62,000 systems with 150 progression blocks. **None** fits the named 930-triangle reserve. This follows without enumerating those systems or considering their affine stabilizers. It is also confirmed by applying the named legal-triangle filter to the replay of all normalized leaf triples.
+
+A packing of 150 progression triangles reaches 50 in each clock. Each clock then leaves five physical pairs. Every legal triangle in the named reserve has clock incidence type XXY, YYZ, or ZZX by the [three-clock calculation](https://github.com/eliottcassidy2000/math/blob/ca4f175d235f3190b790b84118c061d26838e297/research/tournament-31-residual-parity-triple-clock-obstruction.md). Thus the five would-be filling triangles have integer counts (u,v,w) satisfying 2u+w=u+2v=v+2w=5, impossible. The obstruction applies to individual triangles, not only whole translation orbits, and only to the named reserve, not to all mixed fills.
+
+## The next near-maximum target
+
+Any sheet in the reserve has at most 149 progressions, and its progression count is 2 mod 3 by the [physical inventory congruence](https://github.com/eliottcassidy2000/math/blob/283c1931ba21200be9deaa924dec1f3037f6bc43/research/tournament-31-noncyclic-blocked-by-cyclic-adic-descent.md). At 149 the counts by clock must be a permutation of (49,50,50). When X is the deficient clock, the uncovered-pair vector is (8,5,5), so the six legal triangles must have clock types (u,v,w)=(3,1,2). For deficiency at Y or Z, cyclically rotate this triple. The two saturated clocks each have a unique packing from their rainbow leave. The deficient clock leaves eight edges of even degree, so its leave decomposes into a single 8-cycle, or two edge-disjoint cycles of lengths 3+5 or 4+4; the two cycles may share vertices. These are filters for the next test, not a claim that an admissible 149-progression sheet exists.
+
+In particular a high global progression budget can be attainable with an unconstrained interface yet fail outright once the five mixed repairs must be drawn from named physical triangle orbits.
