@@ -26,7 +26,17 @@ The same evaluation change of basis gives a complete description one step higher
 
 For even n, equality of P(2) forces the degree-2 coefficient difference to be divisible by 8 (reduce ΔP(2) mod 32). This kills the only possible term of 6ΔP(4) mod 128. Thus for **all equal even sizes**, P(1) mod 128, P(2) mod 128 and P(3) mod 64 already determine every exterior count. The eight-vertex pair above still separates the third reading.
 
-For odd n, the fourth read 6P(4) mod 128 reduces exactly to **48 times the number of spanning directed cycles**: the degree-1 term can only come from one spanning cycle, of weight 2, and all higher degrees disappear in a difference mod 128 (the common leading term cancels). Consequently a complete bank at equal odd size is the same first three evaluations plus the spanning cycle count mod 8. The first two evaluations already fix it mod 4, so this is at most one further bit. This identifies its carrier but does not assert independence for a single pair of odd-size modules.
+For odd n, the fourth read 6P(4) mod 128 reduces exactly to **48 times the number of spanning directed cycles**: the degree-1 term can only come from one spanning cycle, of weight 2, and all higher degrees disappear in a difference mod 128 (the common leading term cancels). Consequently a complete bank at equal odd size is the same first three evaluations plus the spanning cycle count mod 8. The first two evaluations already fix it mod 4, so this is at most one further bit. The bit is genuinely independent, first at **nine** vertices.
+
+In odd sizes at most seven, the difference polynomial has possible exponents only 5,3,1 (the leading term cancels). Write its coefficients as A,B,C. The first three equalities imply
+```
+A+B+C = 0 mod 128,
+5A+B = 0 mod 64,       from ΔP(2)−2ΔP(1)=6(5A+B),
+10A+B = 0 mod 8,       from ΔP(3)−3ΔP(1)=24(10A+B).
+```
+Thus A≡0 mod 8, and C≡4A≡0 mod 16. The fourth read therefore cannot split smaller odd sizes; the even-size result already rules out the remaining sizes below nine.
+
+On nine vertices take masks 54967173361 and 42652221848 in the same bit convention. Their ordered lists of the first four matched observer counts mod 128 are respectively (87,71,51,15) and (87,71,51,79). Their exact spanning directed-cycle counts are 0 and 52. The earlier equality and the four-read theorem show that **six outside vertices are necessary and sufficient** for this pair.
 
 ## Exact pairs and exhaustive small check
 
@@ -62,7 +72,7 @@ function profile(n,z){
  return [H[all],V[all],W];
 }
 function make(n,z){
- const A=Array.from({length:n},()=>new Uint8Array(n));for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){A[i][j]=z&1;A[j][i]=1-(z&1);z>>=1;}return A;
+ const A=Array.from({length:n},()=>new Uint8Array(n));for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){A[i][j]=z&1;A[j][i]=1-(z&1);z=Math.floor(z/2);}return A;
 }
 function cycles(A){
  const n=A.length,L=new Uint32Array(n+1);
@@ -88,7 +98,7 @@ function H(A){
  const n=A.length,N=1<<n,D=new Uint32Array(N*n);
  for(let s=1;s<N;s++)for(let v=0;v<n;v++)if(s&(1<<v)){
   const t=s^(1<<v);if(!t)D[s*n+v]=1;
-  else for(let u=0;u<n;u++)if((t&(1<<u))&&A[u][v])D[s*n+v]+=D[t*n+u];
+  else for(let u=0;u<n;u++)if((t&(1<<u))&&A[u][v])D[s*n+v]=(D[s*n+v]+D[t*n+u])%4294967296;
  }
  return D.slice((N-1)*n).reduce((a,b)=>a+b,0);
 }
@@ -107,6 +117,11 @@ const expected=[[129,639,23,1665,25653],[1,63,0,129,4885],
  const v=[h,b,L.reduce((s,x,k)=>k%4===3?s+x:s,0),H(outside(A,2)),H(outside(A,3))];
  if(v.join()!==expected[i].join())throw Error("direct witness");
 });
+const nine=[54967173361,42652221848].map(z=>{
+ const A=make(9,z);
+ return [cycles(A)[9],...[1,2,3,4].map(r=>H(outside(A,r))%128)];
+});
+if(JSON.stringify(nine)!=="[[0,87,71,51,15],[52,87,71,51,79]]")throw Error("mod128 witness");
 ```
 
 This distinguishes module substitutions, not Rule 30's center column or Gilbreath's leading edge.
