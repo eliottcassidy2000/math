@@ -17,7 +17,7 @@ These banks use s+2d crosses. Such allocations always exist: first place the at 
 
 **Dense type.** Put b=k−2 and L=s−b. The A shore has two hubs which are **not adjacent internally**. The remaining s−2 sites form a clique, and the hubs retain exactly b internal neighbors each, in disjoint named groups P,Q. B has a marked b-set C with its internal clique omitted and no other omissions. Both hubs join all L unmarked B sites. A sites retained by neither hub internally form W_0, of size b(k+1); partition W_0 into b named groups of k+1, one for each marked B site, and connect only those cross pairs. The bank has 2L+b(k+1)=3s−4k+6 crosses and 2(L−1)−1+binom(b,2) internal omissions (the missing hub pair is counted only once). Thus its total is s²−binom(k,2)+2, as required.
 
-At k=4, the sparse and repaired dense types above still work. Two extra selected-cover cases are permitted by the arithmetic at s=16: (a,b,j)=(2,2,1) and (3,1,1) in the notation below. The k≥5 classification does not discard those exceptions by extrapolation.
+At k=4 there are two extra types, classified in the final section. In particular the optimal cross counts at sixteen-site shores are **every even number from 16 through 50**.
 
 ## Why there are no other types at k≥5
 
@@ -46,6 +46,38 @@ To see this equality in the bookkeeping, all crosses not incident to x leave uns
 **Dense banks.** The new net degrees in order hubs, ordinary A, unmarked B, marked B are 1,−1,2,4. All mixed pairs sum at least one and queried cross pairs at least three. Opposite singleton cuts pass because the maxima of c+u on A and B are 2L−1 and 2k−2, their sum plus one is 2s+2, and X≥2s+2. If B has at least three sites on both sides, its internal cut alone is ≥3(s−3)−binom(b,2)≥2s−1.
 
 Otherwise B contributes at least s−b internally. Work up to simultaneous complement, with w≤(s−2)/2 ordinary A sites on the chosen side. If w≥2 the ordinary clique contributes ≥2(s−4) by itself. If w=0 the chosen side on A is a singleton hub. If w=1, the A side is a singleton or two hubs and one ordinary site. In the latter case the internal A contribution is at least s−3+2b−1, enough when b≥3. When b=2, add one cross: if B chooses a singleton a chosen hub sees an unchosen unmarked B site, while if B chooses a cosingleton at least one chosen marked B site has an unchosen W_0 leaf. No part of these large-cut checks uses an internal edge between the hubs.
+
+## The exceptional 16-site shores: all even cross counts 16 through 50
+
+At s=16 the two extra cases from G=2 admit exact degree descriptions. They are included below; with the sparse and repaired dense families, this completes the classification at s=16 also. In either extra case i=0,j=1, H=ℓ=D_00=F=0. Thus the selected internal cliques are omitted, all ordinary sites on either shore form a clique, and no cross joins two sites both selected or both ordinary.
+
+**Two selected sites on each shore.** On B, omit q₁,q₂ ordinary incidences at the two marked sites, with disjoint ordinary endpoints, and put Q=q₁+q₂≤14. On A, omit p₁,p₂ ordinary incidences at the hubs, allowing common ordinary endpoints. Their total is P=8+Q. Choose any simple cross assignment with the following degrees:
+
+| Site | Cross degree |
+|---|---:|
+| A hub i | 3+p_i |
+| B hub j | 4+q_j |
+| A ordinary | number of its two A-hub omissions |
+| B ordinary | one plus number of its two B-hub omissions |
+
+Impose p_i+q_j≤Q+6 for all i,j. These are exactly the opposite singleton constraints for two hubs, because X=22+2Q. The opposite singleton constraints with at least one ordinary vertex follow from these inequalities and the table. Mixed singletons follow from the net degrees. There are no further restrictions from large cuts (proof below).
+
+**Three selected on A, one on B.** Let the marked B site omit Q ordinary incidences. Pick P=Q+3 distinct ordinary A sites, each omitting exactly one hub edge. Let p_i count those assigned to hub i and require p_i≤4, giving Q≤9. The marked B site joins exactly these P ordinary A sites; distribute the 15+Q B-ordinary cross incidences among A hubs of degrees 4+p_i, with each B ordinary vertex having one or two distinct hub neighbors according to whether its marked B edge is present or omitted. Here X=18+2Q. The opposite singleton constraint between a hub and the B mark gives precisely p_i≤4; the other singleton tests are weaker.
+
+**Larger cuts are automatic in these two cases.** For an A singleton x and a B subset T of size 3 through 13, the total cut size equals
+```
+15+d_net(x) + |T|(16−|T|) + Σ_T d_net + 2e_(omitted B)(T) − 2e_cross(x,T).
+```
+The lower bound 15+d_net(x)+|T|(15−|T|), from d_net≥1 on B, suffices. The ordinary-clique bounds next cover either orientation of a B singleton. Thus complementing the full cut, we may let w be the number of ordinary A sites on the chosen side and w at most half of their count.
+
+With three A hubs every non-singleton odd A split has internal cut at least 26. If w≥3 use the ordinary 13-clique. If w=2 add the edges from one chosen hub (internal degree ≥9) to the unchosen ordinary sites. If w=1 and two hubs are chosen count their edges to the rest of the ordinary clique. At w=0 all three hubs are chosen, and each ordinary site retains at least two hub edges. The B internal cut is at least 15−Q≥6, giving the result.
+
+With two A hubs, if w≥3 the 14-clique suffices. At w=2 one hub is selected, so the A internal count is at least 24+1: each hub c=3+p_i≤14 implies p_i≤11. The B internal count is at least 14−max(q_j)≥5, since max(q_j)≤Q+6−max(p_i)≤floor(Q/2)+2≤9. A shortfall occurs only when max(q_j)=9. Then Q=14, so every B ordinary site crosses to both A hubs and a B singleton or cosingleton supplies the missing cross (a larger B split already supplies ample internal reads).
+
+It remains w=1 with both A hubs chosen, so the selected A side has three sites. Put η for the number of retained hub edges from the one chosen ordinary A site; d_net=0 there makes its cross degree 2−η. Its A side contributes 33−Q−η internally. If the smaller side in B has size at least three, B provides at least 39−(Q+1)≥24 internally. If B is a chosen singleton, the A hubs send at least 12+Q crosses to the other side. If B is a chosen cosingleton missing an ordinary site, the B marked sites send at least 6+Q crosses to unchosen A ordinary vertices. These pass. If B is a cosingleton missing marked site j, the other mark sends at least 4+Q−q_j−ξ such crosses, where ξ is its edge to the chosen A ordinary site. Because η+ξ≤2, adding the B internal count 14−q_j gives at least 49−2q_j≥31. This completes the full-cut checks, including cuts not used in the lower bound.
+
+Every Q=0,...,14 occurs in the two-hub case with j=1: take q_j as equal as possible and p_i as equal as possible with P=8+Q. They meet p_i+q_j≤Q+6. Cross edges from A hubs to B ordinary can be assigned since the Q degree-two sites take both hubs, leaving only singletons and Q≤3+p_i≤14. To arrange the other block choose overlap max(0,P−14) between the two omission subsets of ordinary A. These double sites take both B hubs, and the remaining degree-one sites fill the residual hub degrees 4+q_j. Thus X=22,24,...,50 all occur. The sparse families supply 16,18,20; the other two types add no cross counts outside this list. In particular the 50-cross example still has only 252 total reads.
+
 
 ## Archive draws
 
