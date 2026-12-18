@@ -1,6 +1,6 @@
 # Full one-dimensional orbit-sum depth requires a regular edge
 
-Use the [orbit-sum degree law](https://github.com/eliottcassidy2000/math/blob/2aa13aa6f3625015e08bc6d937d68df27a702676/research/weil-project-zeros-orbit-sum-degree-packed-field-extension.md). Let P=F_p^r for odd p and r≥3 act on the minimal pencil (one marked point and one p-point quotient P/H for every hyperplane H), possibly augmented by further disjoint P-orbits. Over K=F_(p^s) with s≥r, the maximum first nonzero orbit-sum degree p^r−1 is attainable **exactly when the unmarked edge set has a regular P-orbit**. The unaugmented pencil does not reach full depth even over arbitrarily large extensions. One need not add a regular vertex orbit.
+Use the [orbit-sum degree law](https://github.com/eliottcassidy2000/math/blob/2aa13aa6f3625015e08bc6d937d68df27a702676/research/weil-project-zeros-orbit-sum-degree-packed-field-extension.md). Let P=F_p^r for odd p and r≥3 act on the minimal pencil (one marked point and one p-point quotient P/H for every hyperplane H), possibly augmented by further disjoint nontrivial P-orbits (so J stays in the zero-total module). Over K=F_(p^s) with s≥r, the maximum first nonzero orbit-sum degree p^r−1 is attainable **exactly when the unmarked edge set has a regular P-orbit**. The unaugmented pencil does not reach full depth even over arbitrarily large extensions. One need not add a regular vertex orbit.
 
 ## Why depth forces collinearity
 
