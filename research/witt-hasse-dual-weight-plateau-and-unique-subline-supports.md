@@ -1,0 +1,11 @@
+# Exact initial dual-weight run of periodic Hasse codes
+
+Use the [first-overrun pin theorem](https://github.com/eliottcassidy2000/math/blob/f18e7fe6202f592670c410ea508018427f7a2442/research/witt-first-overrun-pins-exact-subline-criterion.md). Over F_q let A be the sum of the positive capacities of the active Frobenius factors (at least two), and F_Q the field fixed by differences of their powers. Assume 2<=A<=Q-1. For the dual of the resulting code on P¹(F_q), its generalized support weights start with
+d_j = A+1+j for 1<=j<=Q−A.
+Every minimizing j-dimensional subcode is the full space of relations on a unique (A+1+j)-subset of one subfield subline. If the next dual weight exists it is at least Q+3, so the next step jumps by at least two. All assertions hold also on the full affine chart.
+
+Proof. No relation has support below N=A+2. In j dimensions one can kill j−1 named coordinates and still have a nonzero vector, so the support of a subspace has size at least N+j−1. In equality, every N-subset of the support contains a nonzero relation by the same dimension argument. Each such subset lies on an F_Q-subline by the first-overrun theorem. Fix any three sites of the support; they determine a unique subline, and every other site can be included in an N-subset with those three. Hence the entire support is on that subline. Conversely, a set of B=N+j−1 sites on a subline has primal evaluation rank exactly A+1 by restriction to degree A on P¹ and independence at any A+1 points. Its space of relations has dimension j and exercises every site, since each belongs to an N-subset. No subline has more than Q+1 sites, and some sublines avoid the omitted affine point.
+
+Counting. The number of minimizing projective subcodes at size B is T binom(Q+1,B), where T=binom(q+1,3)/binom(Q+1,3). In the affine chart it becomes (T-U)binom(Q+1,B)+U binom(Q,B), with U=binom(q,2)/binom(Q,2). For the four-dimensional affine code over F16 with Q=4 and A=2, the counts at sizes four and five are 260 and 48; the third dual weight is seven by the ambient primal rank of four and the strict lower bound just proved.
+
+These are minimal relations on one fixed marked local lift layer, not a global comparison theorem.
