@@ -72,7 +72,7 @@ for(let i=0;i<marks.length;i++){
 if(words.length!==108||marks.length!==69||blocks.filter(B=>B.length>1).map(B=>B.length).join()!=="3,3,2,2,3")throw Error("factor");
 let O=[[]];for(const B of blocks)O=O.flatMap(A=>B.map(Q=>[...A,...Q]));O=O.map(w=>[...new Set(w)]);
 const mod=60060,NWORD=108;
-const ps=[];for(let p=2;p<=1081;p++)if(ps.every(q=>p%q))ps.push(p);
+const ps=[];for(let p=2;p<=1261;p++)if(ps.every(q=>p%q))ps.push(p);
 function bank(m){
  const all=[];
  for(const p of ps.filter(p=>p>=17&&p<=180*m+1)){
