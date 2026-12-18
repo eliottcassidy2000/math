@@ -50,6 +50,20 @@ Because the N-window has length ≫a, restricting to one class modulo four still
 
 The [Paley 3→27 completion atlas](https://github.com/eliottcassidy2000/math/blob/main/05-knowledge/results/paley27_moore_seven_pyramidal_pollock_20261209.md) suggested keeping all three marked branches of a ternary register. The [square-box height law](https://github.com/eliottcassidy2000/math/blob/26a8f8e7e6ad3528392022a39c12a8bd450087a5/research/pollock-moore-two-three-direction-square-box-height-law.md) controls the distinct three-square side after the selector is chosen. The [hub common-word law](https://github.com/eliottcassidy2000/math/blob/8a5014cf29a58fe758923ffaa06010b5b5430fdb/research/gilbreath-hub-near-capacity-physical-word-gluing.md) suggests fixing the physical witness before turning a residue count into a transfer. The obstruction here specifically identifies where a second moving smooth center would have to compensate, and why its coverage cannot be modeled as independent without a new joint argument.
 
+## All pure ternary centers together still miss over 43%
+
+This window obstruction survives allowing **every** power of three, not just the nominal center. Write A=3^s and test all positive integer targets in [16A³,16A³+H] with H=floor(A^(5/2)). The chart at A has necessary selector success at most 0.541848...+o(1), by the formula above (uniformly over the four phases). Larger pure ternary centers are impossible already from 6O(a)>N.
+
+For a lower center m=A/3^j, j≥1, any feasible singleton is at least (14/5)A for large A: even allowing all three square offsets, O(r)≥16A³−16m³−2m and O((14/5)A)<16(1−1/27)A³−o(A³). Hence O′(r)≥(392/25)A². The singletons for the entire target interval occupy a real interval of length at most [H+12m(m−1)²]/[(392/25)A²]. For m≥A^(3/4), the number of available target residues modulo 4m is at most the number of integer singletons in this interval. Counting whole periods in the target interval gives an upper density, summed over these lower centers, of at most
+```
+(75/392) Σ_{j≥1}3^(-2j) + o(1) = 75/3136 + o(1).
+```
+The errors from the H term and rounding sum to O((H/A²+1)/A^(3/4)), and the errors from incomplete target periods are O(A/H). For m<A^(3/4), count singletons and then actual square radii instead of residues: each r gives O(m²) choices, so the total across those centers is
+```
+O( Σ_m [m² + H m²/A² + m⁵/A²] ) = o(H),
+```
+by geometric summation. Therefore the union of the physical charts over **all a=3^s** has density at most 0.541848...+75/3136+o(1)<0.566 in these windows. This is a height obstruction to the whole pure-ternary center policy, not a counterexample to seven octahedra or to centers with both 2- and 3-power factors.
+
 ## Exact finite replay
 
 Check each complete selector fiber, its retained sum condition, and count the physical ports at the maximal window. Only integer comparisons decide membership.
