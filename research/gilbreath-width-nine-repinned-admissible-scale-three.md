@@ -48,6 +48,13 @@ function data(k){
 }
 function minima(K,limit,wheel){
 const {G,apex,C}=data(K), out=[];let best=limit+1,exam=0;
+ const F=apex[1],D=F.map((x,i)=>(+(i===4)-x)*F[3]);
+ const subD=f=>add(f,scale(D,f[3]));
+ if(D.join()!==[1,-2,2,-1,709486*K+1].join()||
+    subD(G[63]).join()!==[0,1,0,0,-890241*K].join()||
+    subD(G[30]).join()!==[1,-2,0,0,1599413*K].join()||
+    subD(sub(apex[0],apex[1])).join()!==[0,0,0,0,192370*K].join())throw Error("linear forms");
+
 const zmax=2*limit-14241367*K-9;
 const evalf=(f,X)=>f.reduce((s,c,i)=>s+c*X[i],0);
 for(let r1=0;3*r1<=zmax;r1++)for(let r2=0;3*r1+6*r2<=zmax;r2++)for(let r3=0;3*r1+6*r2+r3<=zmax;r3++){
