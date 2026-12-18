@@ -1,0 +1,13 @@
+# Exact dyadic pairing-plane mass away from the all-odd sector
+
+The [odd-prime pairing tube theorem](https://github.com/eliottcassidy2000/math/blob/e933cc67a7166df4be856a8071aeac3ecebb60f8/research/pollock-petersen-pairing-planes-exact-neighborhood-mass.md) does not apply at 2. Here is the exact dyadic count on the *smooth* sector, with no singular-node approximation. Use its equation G=(1+Σx_i³)/3, Σx_i=−1 with five variables and the sixth fixed at 1. For q=2^j, j≥2, the number of residues on the union of the fifteen literal opposite-pair planes whose coordinates are not all odd is
+
+    45(q/2)^2 − 45(q/2) + 10.
+
+The normalized full-cubic lift mass is therefore 45/(4q)−45/(2q²)+10/q³. This is the contribution of the smooth sector, not a formula for the all-odd sector.
+
+A plane pairs coordinates of the same parity. Since mark 6 is odd and the parity sum is zero, a mixed word on a plane has two or four odd sites. There are respectively five and ten such words. For each word the two-site parity block has its matching forced, while the four-site block has three matchings. Each plane contributes (q/2)^2 points within the word, one free residue for each nonanchored pair. Each pair of planes forces an alternating four-cycle and gives q/2 points in the intersection, including the free two-site block instead if the four-cycle contains mark 6. The intersection of all three matchings requires the four-site block to be constant and that value to be its own negative. If the block is odd there is no solution, because q≥4. If it is even, there are exactly two solutions, with the quartet constant 0 or q/2; in this case the two-site odd block includes mark 6 and has no freedom. Inclusion–exclusion gives the formula. The exact histogram at each q≥4 is: three planes, 10 points; two planes, 45q/2−30 points; one plane, 45q²/4−45q+30 points.
+
+For the lift factor, eliminate x5 by the sum condition. The partial derivatives of G are x_i²−x5² for i=1,...,4. A mixed word has one odd derivative, so each solution mod 2^j has exactly 2^(3(k−j)) lifts mod 2^k for k≥j. The mixed-sector plane counts mod 4,8,16,32 are 100,550,2530,10810; they were checked by enumerating the four free coordinates and all fifteen matchings.
+
+This is a dyadic instance where the union of two matchings still gives a degree-two routing rule, but the intersection of three retains a torsion mark: the even quartet can choose 0 or the self-inverse half-turn q/2. Treating 2 as just another odd prime erases those extra incidences. This is a local density result on the virtual cubic, not positive-index coverage for Pollock.
