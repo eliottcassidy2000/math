@@ -34,3 +34,7 @@ F(b) ≡ C^(k−1) P(b) mod q.
 The multiplier is a unit. The additive orbit of this single jump thus has size q/g and is the full forced coset. Place q/g−1 copies at disjoint positions with shifts divisible by o, add guard zeros and one common leading digit beyond them, and flip the first j copies for each j=0,…,q/g−1. The words are distinct and the wheel is exact. A fixed suffix separated by a guard lets n+2 have the same joint invariants whenever the suffix addition does not overflow. All arithmetically separate small-prime marks can be imposed in that suffix when desired; no claim of primality is implied.
 
 For bases 4,8,32, use b=2 and A={2,3,5}. Already V(z) has some coefficients of magnitude two, so the four-term trick for two radices does not immediately apply. The flattening construction produces the sharp modulus (3·7·31)^k anyway, without paying for radix 2^30. This gives chosen subfamilies of exact moment fibers; it does not yield uniformity of the full fiber or a prime-weighted estimate.
+
+## Small replay
+
+With (b,A,k,q)=(2,{2,3,5},2,99), taking C=20, s=31 and L=510 produces 2,640 signed sites. Direct integer checks give the same zeroth and first moments on each residue class for a=2,3,5. The jump is 36 modulo 99, so all 11 residues in its coset modulo 9 are reached. The factor 11 in the wheel is genuinely free despite the three simultaneous radix conditions.
