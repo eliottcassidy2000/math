@@ -1,0 +1,7 @@
+# A merged mod-105 match has no strict admissible width-seven example through 340
+
+Under [the common histogram obstruction](gilbreath-moment-wheel-alias-needs-two-modulus-layers.md), the elementary lower bound for the half-span is 214. An exact reduced search pushes this to **341**, and never needs to enumerate the outer pins.
+
+Cancel the common pins. If the free quartets share any site, equality through the cubic implies equality of the two quartets: their monic polynomials differ by a constant, and the shared site makes the constant zero. Otherwise translate both quartets so the combined minimum is 0, and name the side with 0 as A=(0,a,b,c). Both are in [0,H−4] since there are at least two sites of padding on either side. Their combined mod-105 histogram condition means that B admits an assignment (w,x,y,z) with residues (0,a,b,c) mod 105, even when residues repeat. No assigned entry can be 0. Enumerate the possible w,x,y, and force z from the common sum. Check distinctness, the square and cube moments, the internal strict comparisons, and the absence of a full prime wheel from A alone. A full prime wheel could never be repaired by adding the pins. There are zero candidates at H=340. Equal internal signs are necessary because the four free sites are consecutive in the eight-site board.
+
+[Exact replay](gilbreath_width7_merged105_exclude340.js). This refines [the sharp 150 admissible span with separate histograms](https://github.com/eliottcassidy2000/math/commit/7a7882e7581d93cd3d2346a8269cd3af95e70183), not the actual-prime conjecture.
