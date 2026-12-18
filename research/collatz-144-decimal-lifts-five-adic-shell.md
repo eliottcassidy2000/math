@@ -1,0 +1,13 @@
+# Every decimal lift of the named Collatz landing test
+
+Extend the [144 → 1440 split test](https://github.com/eliottcassidy2000/math/blob/f59a7549b08467551bab01b099de3c546d04d1f9/research/collatz-fifth-split-144-1440-square-mark-sieve.md) in its **incoming square-mark** direction, not in the parity descent direction. On the least-gap chart put y=25339+24576t, t≥0, and fix an even halving exponent a with A=2^a. Define L_a(t)=((A+3)y−1)/3 in Z_5. The coefficient of t is a 5-adic unit: 24576 is a unit and A is 1 or 4 mod5. Thus t↦L_a(t) is a bijection on residues at every power of 5. For fixed a, there is exactly one residue root t_a in Z_5 with L_a(t_a)=0.
+
+The entire extra 5-adic test is now a shell rule: t=t_a is allowed; otherwise v_5(t−t_a) must be even and the first nonzero digit of L_a(t) must be 1 or 4. This follows from the square criterion in Z_5; the unit root lifts uniquely after its sign is fixed. The fraction of t mod 5^j passing this test is exactly
+
+    5^(−j) + (2/5) Σ_(0≤i≤floor((j−1)/2)) 5^(−2i).
+
+It tends to **5/12** for every fixed even exponent. The phase mod 3 selected by the 144 test is independent of this new coordinate by CRT. Beyond a=4, the dyadic condition at the fixed mod-32 precision has stabilized; extra dyadic digits imposed by the full decimal moduli are separate conditions and are not counted in this fraction. This is neither a lower density of actual marks nor a probability of any cycle.
+
+In particular 144 and 1440 are not interchangeable with a longer parity prefix. The mod-5 conversion permanently distinguishes a positive shell of t values, while ordinary parity words alone see only powers of two. At the special t≡1 mod5, y≡0 mod5 and L_a(t)=−1/3≡3 is nonsquare for **every** a, so the first mod-5 veto in the earlier table has a one-line explanation independent of the exponent clock.
+
+The exact common Pisano echo is separately Pi(144·10^j)=24·10^j: CRT and the standard local Fibonacci periods Pi(2^(j+4))=3·2^(j+3), Pi(9)=24, Pi(5^j)=4·5^j for j≥1 give it. This parallels the [archived 1596 → 144 → 24 ledger](https://github.com/eliottcassidy2000/math/blob/79dc55ca6143af100afa2506f95651fa6d2dc34b/05-knowledge/results/moore_1596_hexagon_duality_20261205/README.md), but it is a Fibonacci monodromy calculation, not a Collatz return time. In the Collatz chart the physical choice of coordinate determines what actually lifts: for y modulo 144·10^j the parameter period is 3·5^j through j=9, because v₂(24576)=13. This explains why the extra binary digit in the ambient table does not immediately create an extra binary phase of the marked minimum itself.
