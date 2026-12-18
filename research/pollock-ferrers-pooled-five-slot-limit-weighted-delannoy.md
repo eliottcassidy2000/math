@@ -24,4 +24,4 @@ On the diagonal the generating function is
 `sum_{n≥0}D(n,n)t^n = (1-8t+4t²)^(-1/2)`.
 Indeed take the constant term in z of 1/(1−2t−z−t/z), or use the even central binomial series. Put λ=4+2√3 and λ'=4−2√3. The coefficients of the factor (1−λt)^(-1/2) are asymptotic to λ^n/√(πn); convolution with the other factor contributes (1−λ'/λ)^(-1/2), since λ'<λ and its coefficients decay geometrically after rescaling. Stirling's formula then gives the sequential limit estimate
 `D(n,n)/binom(2n,n)^2 ∼ sqrt(π n/(1−λ'/λ))·(λ/16)^n`.
-This is k→∞ first with fixed n, then n→∞. It does not justify an interchange of limits. For orientation, the pooled limits for m=n=1,2,3 are 1, 11/18, and 19/50. This counts majority-rule marked CRT banks before choosing axis signs, not finite integer Pollock representations.
+This is k→∞ first with fixed n, then n→∞. It does not justify an interchange of limits. For orientation, the pooled limits for m=n=1,2,3 are 1, 11/18, and 17/50. This counts majority-rule marked CRT banks before choosing axis signs, not finite integer Pollock representations.
