@@ -12,13 +12,13 @@ Universal commutation implies that the final value is A|1−b| for every b≥0. 
 
 ## 2. The maximum principle forces all heights into one lattice unit
 
-First, the equal-input case (1,1) says the periodic row is identically zero at time L. The full time column immediately left of the cut (including time L) has every entry in A Z. If this holds for a column u, it also holds for its predecessor: the predecessor's entry at time t satisfies
+The time column immediately left of the cut has entries in A Z at times 0 through L−1. If a column u has this property through time T, its predecessor has it through time T−1: the predecessor's entry at time t satisfies
 ```text
 |h_t(u−1) − h_t(u)| = h_(t+1)(u)
 ```
-and the predecessor's entry at time L is zero. Both possible signs give multiples of A, so repeat around the period. In particular **every initial weight is a nonnegative integer multiple of A**. No integrality of the original mask was assumed.
+Both possible signs give multiples of A. After walking L−1 columns backwards, there is still time 0 left, which has visited the entire period. No equal-input test is needed. In particular **every initial weight is a nonnegative integer multiple of A**. No integrality of the original mask was assumed.
 
-Now run the actual input pair (3,1) and keep the same cut. The dividing cell starts at A; its only nonzero left neighbor through the whole calculation is 3A once. It stays at A or 2A throughout. If M=max w, all columns on or right of the cut are consequently bounded by max(M,2A): it holds initially, the cut was just checked, and an absolute difference of two nonnegative values at most this bound also satisfies it. The output is 2w and its maximum 2M lies in this right-hand region. Therefore 2M≤max(M,2A), or more precisely the maximum of the two possible bounds M and 2A cannot reach 2M if M>A. So **M=A**. Together with the lattice result, w=A times a binary mask.
+Now run the actual input pair (3,1) and keep the same cut. The dividing cell starts at A; its only nonzero left neighbor through the whole calculation is 3A once. It stays at A or 2A throughout. If M=max w, all columns on or right of the cut are consequently bounded by max(M,2A): it holds initially, the cut was just checked, and an absolute difference of two nonnegative values at most this bound also satisfies it. The output is 2w and its maximum 2M lies in this right-hand region. Therefore 2M≤max(M,2A), which forces **M=A**. Together with the lattice result, w=A times a binary mask.
 
 ## 3. Finish the classification and a finite test
 
@@ -28,6 +28,6 @@ Now divide by A. The normalized nonzero binary mask is untouched by reduction mo
 ```
 Cancellation over F₂[X] forces L to be a power of two. At such L the (3,1) retraction theorem forces W(X)=X^s(1+X)^r. The archived dyadic zero-insertion argument gives sufficiency for all input tapes.
 
-A height-dependent certificate follows immediately. It suffices to test **(1,0), (1,1), (3,1), and (1,B)** for any integer B with B A > max(A, 2^L M). The crude 2^L M can be improved to L M: on the unscaled periodic tape the supremum never increases, so sum q_t ≤ L M. Thus one can take B=floor(L M/A)+1 when L≥1. These four tests imply the one-pulse and lattice/max arguments above. After binary normalization the isolated-pulse test forces dyadic length and the already-included (3,1) test forces the exact Pascal mask. Conversely any valid mask passes the four tests. This replaces the entire Farey bank with four tests, whose last height can depend on the particular mask.
+A height-dependent certificate follows immediately. It suffices to test **(1,0), (3,1), and (1,B)** with B=floor(L M/A)+1. Indeed, the unscaled periodic supremum never increases, so B A > L M ≥ sum q_t. These three tests imply the one-pulse and lattice/max arguments above. After binary normalization the isolated-pulse test forces dyadic length and the already-included (3,1) test forces the exact Pascal mask. Conversely any valid mask passes the three tests. This replaces the entire Farey bank with three tests, whose last height can depend on the particular mask.
 
 The ingredients are the [ordered-deck phase](https://github.com/eliottcassidy2000/abstract-structures/blob/75d6a673fcd22d55d1a090eff1eed7fba3497131/abstract-concepts/gilbreath-ordered-gap-deck-exact-pascal-observer.md), a [fixed named boundary](https://github.com/eliottcassidy2000/math/blob/68f722d8f72865c09da8369b1906584f1a838f9e/research/gilbreath-exact-dyadic-mask-pascal-retraction-all-depths.md), and a two-sided read in the same spirit as the [marked Petersen comparison](https://github.com/eliottcassidy2000/math/commit/938d6e7f420afaf8b072d0ab77801532c83df73b). This closes the fixed-mask classification, not Gilbreath's prime-gap conjecture.
