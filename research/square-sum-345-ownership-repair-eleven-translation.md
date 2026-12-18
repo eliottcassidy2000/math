@@ -1,0 +1,29 @@
+# The 3–4–5 node-to-edge repair is an eleven-step reflection
+
+This uses the archive's actual [3–4–5 birth-filtered construction](https://github.com/eliottcassidy2000/math/blob/8085d6ee35dc634ae06d65e1ab9d6aff50cd254b/05-knowledge/results/square_sum_345_leech_divisor_balance_20261130/README.md), the [odd-square doubling decoder](https://github.com/eliottcassidy2000/math/blob/8085d6ee35dc634ae06d65e1ab9d6aff50cd254b/05-knowledge/results/decoder_prime_square_20260925.md), and the [rooted node-to-edge transport](https://github.com/eliottcassidy2000/math/blob/d2a725fe56c7c15f6e850e557d8d97953a4ed390/research/henriksson-square-sum-345-node-to-edge-transport.md). The new result is an all-label classification of its **single-mediator** repairs, with a direct translation joining the prime cutoff, the 3–4–5 edge, and the 11 in [Henriksson's equation](https://hexagonmath.org/pdf/2612.03876v1).
+
+## The three rooted components, with ownership kept
+
+On the first twelve labels the paths are A=(10,6,3,1,8), B=(12,4,5,11), C=(2,7,9): lengths 5,4,3 in nodes. Freeze this graph and retain the next births with exactly one earlier neighbor **in the full prefix**. The vertices 13,14,15 each have two such neighbors; the retained last one-edge births 16,17,18 give 9–16, 8–17, 7–18. All three sums are 25. The resulting components have 5,3,4 edges in A,B,C order. The deficit is precisely one root on B: A gets 17, C gets both 16 and 18. The full-prefix Hamiltonian story is related but different: 16 and 17 extend the two ends (9 and 8) of the unique Q15 path, while 18 attaches at interior 7, forcing a third leaf.
+
+We allow one new mediator m and transfer one of C's two retained leaves r∈{16,18} to B by a path b–m–r with b∈{4,5,11,12}; remove r's present attachment, and suppress m with the path retained as its mark. Then each original component contains exactly one added root. Orient each tree toward its root, and map each of the first twelve nodes to its outgoing edge. This is a canonical bijection in lineage order, not a scalar reordering of edge counts.
+
+**Exactly two positive-integer mediators work, with no upper bound on m required:**
+`
+(b,m,r)=(5,20,16),  (5,31,18).
+`
+In particular 20 is sharp if retaining those old components and permitting precisely one mediator. The second repair lets C keep 16 instead of 18.
+
+**Proof.** Write b+m=u² and m+r=v². The factor pair (v−u,v+u) is positive, has equal parity, and has product r−b. Conversely each such factor pair determines u,v and m=u²−b; require u>0 and m>0. For r=16, the differences for b=4,5,11,12 are 12,11,5,4: the equal-parity pairs are (2,6),(1,11),(1,5),(2,2), giving candidate m=0,20,−7,−12 respectively. For r=18 the differences are 14,13,7,6; 14 and 6 have no equal-parity pair, and the others give 31 and −2. Both positive cases use a genuinely new mediator distinct from all endpoints. Longer paths and alternative choices of which original edges to discard are not governed by this classification.
+
+## Two translations, the same cut, and why 11 is special
+
+For a square color S let r_S(x)=S−x. Successive reflections satisfy r_V r_U(x)=x+V−U. This does three pieces of work:
+
+1. **The 3–4–5 packet budget.** The retained ports start with r_25(16)=9, and r_25 r_16 translates by 9. In the exponent chart x↦N^x, r_S becomes X↦N^S/X. Thus r_25(16)=9 is quite literally the quotient Y/N^16=N^9 in the paper's below-cutoff factorization. The same cutoff forbids a pair of marked exponents, since 16+16>25; no claim is needed that the chosen packet population exponent must also equal 9.
+2. **The odd-prime doubling cutoff selects an edge.** In the two inhabited escape brackets the integers whose doubles are below the next odd square are 2,3,4 and 10,11,12. The prime filter is exactly {2,3,11}; for subsequent odd squares the lower bound on the doubled input already exceeds the upper square, as in the archive. In the upper bracket, send x to the square-25 edge {2x,25−2x}. Its three ports are {20,5}, {22,3}, {24,1}. The first is the first half of the only earliest repair. On taking the second reflection, r_36(20)=16, it becomes the complete transport from B's port 5 to C's leaf 16.
+3. **The transport itself measures 11.** The first repair is exactly r_36 r_25(5)=5+11=16; the alternative is r_49 r_36(5)=5+13=18. The first uses the same 11 as the spherical kernel, but through a precise match of formulas: in radial dimension c² the kernel exponent is (c²−3)/2; moving from square c² to its successor translates by 2c+1. Their equality forces c²−4c−5=0, hence c=5 among positive roots. So the 3–4–5 hypotenuse is the unique positive square radius where **the graph's transfer length equals the analytic kernel's vanishing order**. In multiplicative coordinates the transfer is N^5→N^20→N^16, so its multiplier is N^11; the logarithmic displacement, not the label on a vertex, gives the kernel exponent.
+
+The timing of the late three births is also rigid in the consecutive-hypotenuse family. Let (a,b,b+1) be a positive integer Pythagorean triple with even b. For a birth n≥b², exactly one available square color (b+1)² is possible *before the next color is even eligible* only in the window b²≤n≤floor((b+2)²/2); this follows because the largest sum of n and an earlier distinct positive vertex is 2n−1. Nonemptiness requires b²−4b−4≤0, thus even b≤4. The Pythagorean condition a²=2b+1 excludes b=2. At b=4 all three n=16,17,18 do have the (b+1)² edge. At n=18, 36 would be a loop; at 19 it first becomes a genuine second color. This makes the initial 3–4–5 window and the start of the repair part of the same square-shell calculation.
+
+The exponent map and reflection/transport identities are finite or exact scale algebra. They do not assert that a graph estimates the Fourier kernel or proves any Selberg- or Dirichlet-class zero theorem.
