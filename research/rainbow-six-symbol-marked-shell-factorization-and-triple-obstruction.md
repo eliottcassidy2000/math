@@ -33,3 +33,14 @@ Compare (M,B,C0) with (M,B,C1). Singles are all (0,0,16,16). The two pairs invol
 At any common cut T fix orders on its shores. Each crossing matching induces a bijection of the two shores and hence has a sign. If two matchings have a Hamiltonian union, their relative permutation is a q-cycle, which is odd for even q. Among r rows crossing T, at most floor(r²/4) Hamiltonian pairs can be charged to T, since they must join opposite sign classes. In particular three pairwise Hamiltonian unions cannot share one cut in even q. This is a restriction on the balanced subbank and does not settle the full sixteen-row question. A natural next certificate uses parity-tagged cuts plus common intersections of three rows, not merely the pair shell sums.
 
 Prior context: [anchored swap-shell incidence card](https://github.com/eliottcassidy2000/abstract-structures/blob/32bf987926deb707e1699ba61b035ae0a03d58fb/abstract-concepts/rainbow-menu-anchored-point-incidence-bound.md); [Hamiltonian-union matching matrix](https://arxiv.org/abs/1211.1506) is the unmarked one-component indicator in a different setting.
+
+## Single-switch repairs preserving every shell count
+
+Replace two edges ab,cd in just one row by either ac,bd or ad,bc. Each row has 30 candidates. From the failed bank (M,B,C0), the numbers that preserve all singleton and pair shell counts are (4,3,2) by changed row; of these exactly (2,1,1) restore a common cut. Here are the four, with shore encoded by its sum of powers of 2:
+```
+ M   0-11 6-9  -> 0-9 11-6   3221
+ M   1-10 6-9  -> 1-6 10-9    873
+ B   5-7  8-10 -> 5-8 7-10   1813
+ C0  7-9  8-11 -> 7-11 9-8   1685
+```
+Replay all six-bit masks x in [0,4096) with bit 0 set. A row accepts x iff x has opposite bits at every matched pair. Before versus after the switch, compare each singleton and pair intersection's histogram in d=min(popcount(x xor 63)/2,6-popcount(x xor 63)/2). Count nonempty three-row intersections among identical histograms. For every changed row the other two determine the only available named cuts. This explains why a shell-invisible switch can repair the gluing: it changes cut identity, not the shell count. The [three-window Gilbreath witness](https://github.com/eliottcassidy2000/math/blob/93ee19f47cf83c9d12c08475c0ea77172b6a127c/research/riemann-gilbreath-three-window-overlap-and-single-read-repairs.md) is a separate finite model with the same pair-versus-triple distinction.
