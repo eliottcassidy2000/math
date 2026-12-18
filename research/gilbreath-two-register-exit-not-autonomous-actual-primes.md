@@ -26,3 +26,7 @@ const H=P.map(p=>p.slice(1).map((x,i)=>(x-p[i])/2));
 const old=H.map(x=>edge(x.slice(0,-1))), now=H.map(edge);
 if(old.map(x=>x.join()).join("|")!=="5,2,4,2|5,2,0,2"||now.map(x=>x.join()).join("|")!=="3,2,0,4,2|3,2,0,0,2")throw Error("edge");
 ```
+
+## The strict large-gap threshold is sharp, even with every last crossing known
+
+Verified consecutive-prime packets (32443,32467,32479,32491,32497,32503) and (263023,263047,263063,263071,263077,263083) have old half-gap words (12,6,6,3) and (12,8,4,3). Both have span 54, endpoint half-gaps (12,3), and actual next half-gap 3, **equal** to the old maximum. Their old right edges are (3,3,3,3) and (3,1,3,3). Both parity tapes are 1111 and the last depth at or above each of heights 1,2,3 is 3, with no larger heights. The common append produces edges (3,0,3,0,3) and (3,0,1,2,1), so the next maxima are both 3 but the last maximum is at depth **4 versus 0**. Thus even the entire last-crossing record cannot extend the universal rule from t>M to t=M. This supplements the [six-gap counterexample where the next maximum itself differs](https://github.com/eliottcassidy2000/abstract-structures/blob/aea89cb1af7fbff0252a39c486b17ae0dc488bca/abstract-concepts/gilbreath-actual-prime-full-last-crossing-regeneration-collision.md), rather than changing the 21-receipt verification.
