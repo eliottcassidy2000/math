@@ -1,0 +1,11 @@
+# Adjacent free sites prevent any universally invisible pin pole
+
+A baseline source can hide poles. Which modes can stay invisible under *every* admissible free cost probe? The following gives an exact geometric sufficient condition and a sharp small obstruction.
+
+Use the notation of the boundary-pulse proof. The inverse pin operator J is irreducible real Jacobi on the ordered pinned sites. Its eigenvalues are simple and every eigenvector y has a nonzero entry at the first pinned site (otherwise the first row and then induction force y=0). For a free source supported on one chosen free site j, the spectral visibility of v=R^(1/2)G_PF e_j is equivalent to that of w=Jv.
+
+Allow all free-source directions. If a pinned eigenvector were invisible to every source, put z=G [R^(1/2)y on P, 0 on F]. Then z_F=0 and the eigenvector relation gives z_P=ρ R^(-1/2)y for nonzero ρ. On all sites this solves (A−ρ^(-1)R_ext) z=0. If two consecutive free sites exist, z has two consecutive zeros and hence vanishes by the path recurrence. If an endpoint is free, its single zero also forces all zeros. Therefore in either of these marked geometries there are **no jointly hidden poles**. A generic positive baseline source then sees every mode (each mode's bad sources form one proper hyperplane). Deterministically, start at any strictly positive source and vary it along a generic line that crosses none of those hyperplanes identically; at most d parameter values are excluded.
+
+When neither condition holds, jointly hidden modes are possible. For example on the three-bond unbiased path with only its middle bond free and equal reciprocal pin speeds at the two ends, the vector (1,0,−1) solves the full eigenproblem and vanishes at the free site. No change of the positive scalar source at that site can expose it. This distinguishes modes hidden by a specific choice of positive costs from modes hidden by every permissible probe.
+
+The adjacent-free result complements the [physical bridge peel](https://github.com/eliottcassidy2000/math/blob/536925d7df335461ce5f94520245f6384f014085/research/tournament-clock-multiport-polarization-recovers-pin-bridges.md). It does not supply a pin-label reconstruction from a generic scalar read, only complete pole visibility in the stated geometries.
