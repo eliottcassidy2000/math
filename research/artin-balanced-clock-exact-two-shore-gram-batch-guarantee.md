@@ -36,3 +36,9 @@ n    M      d     β          U         certified k  complementary pairs
 16   12870  105   225/4      64/39    112           56
 ```
 The claim is for arbitrary positions of the holes and strict positivity off them, not that these bounds are the true largest tolerable batches. The distinction between same and different classes is the whole gain: in a tournament-style marked two-shore register, a complement has identical pair evaluation, but a nearby different cut does not.
+
+## Combine the two-shore kernel with signed continuation
+
+[Weil's signed continuation argument](https://github.com/eliottcassidy2000/math/blob/3e24783387e270e12a9c9dd7ec1b0a8dc950da5c/research/weil-balanced-clock-signed-projector-near-full-deletion-radius.md) combines with the sharper principal row estimate above. Put b=max(0,−F(n mod 4)). The first sufficient inequality improves from 2kβ<A to **k(β+b)<A**, with the same higher-cut inequality. Indeed u(λ)=(I−λP_F)^−1 1 has ||u(λ)||∞≤M/(A−kβ) throughout 0≤λ≤1. If a first entry became zero, the others would still be nonnegative, and that entry's fixed-point equation would give at least 1−kb/(A−kβ)>0. So u stays nonnegative, and the density on surviving rows is at least that same positive bound. The second inequality is unchanged.
+
+In particular this certifies **24 arbitrary complementary pairs at n=14** and **72 at n=16**, using k=48 and 144 respectively. At n=12 the same higher-cut bill still guarantees eight pairs. For n=16, b=13/2, A=25545/2, β=225/4, U=64/39 and Δ=2/39; both inequalities are strict at k=144. The improvement uses the exact off-class upper magnitude for invertibility and the much smaller negative entry for positivity, rather than treating either as the general diagonal.
