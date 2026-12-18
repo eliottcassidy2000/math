@@ -16,6 +16,14 @@ The parity tape is globally periodic because both multipliers are odd. The backw
 
 The fixed points are precisely the masks already known to commute with block dilation on all nonnegative tapes: the earlier [zero-insertion law](https://github.com/eliottcassidy2000/math/commit/96ad7679b37cf0d08e41ef25e0a4f092ab829db7) realizes each such Pascal row as a shift of an iterate on disjoint source cones. The proof above establishes necessity with a single height pair, for every depth. The pulse location s preserves the first occupied address, and its residual run r preserves the exact nilpotent order. For example a mask with two ones separated by d is sent to two ones separated by 2^v₂(d).
 
+## Converse view, exact fibers, and composition
+
+Reversal turns the (3,1) test into (1,3). It retains the same Pascal order r but anchors the *right* endpoint of the input: writing d=deg W, the output polynomial is X^(d−r)(1+X)^r. Thus the left and right views agree exactly on genuine Pascal masks. The displacement of their stamps is d−s−r, an exact measure of the width discarded by either retraction.
+
+For a fixed output X^s(1+X)^r, every input is uniquely X^s(1+X)^r V with deg V≤n=L−1−s−r and V(0)=V(1)=1. The fiber therefore has size 1 if n=0 and 2^(n−1) if n≥1; in the latter case it is an affine Boolean cube, with the parity of the n trailing coefficients fixed.
+
+If the fine block has dyadic length M, nesting a coarse mask W with a fine mask V corresponds to W(X^M)V(X). Both marks concatenate: (s,r)=(M s_W+s_V, M r_W+r_V), since (1+X^M)=(1+X)^M. The exact nonlinear retraction consequently commutes with tensoring these dyadic block masks even though adjacent absolute differences are not additive. This is a literal radix gluing law for the two retained reports.
+
 ## Unbounded weights: a complete two-spike classification
 
 Even with arbitrary nonnegative integer heights, when a universal mask has at most two nonzero cells its nonzero heights are equal. The same proof gives a weaker ordering constraint on any universal weighted mask: the first nonzero height is at least the second, and the last at least the penultimate.
