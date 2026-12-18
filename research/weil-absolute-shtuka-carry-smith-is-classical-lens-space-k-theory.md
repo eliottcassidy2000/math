@@ -1,0 +1,19 @@
+# Classical provenance for the entire carry Smith law
+
+The remaining shallow dyadic strip in the [integral carry calculation](https://github.com/eliottcassidy2000/math/blob/5cbb85be852b7a4e05849b9163217c70cd574637/research/weil-absolute-shtuka-shallow-carry-smith-odd-and-upper-dyadic.md) is covered by an older theorem. The complete list is the additive complex K-theory of a standard lens space, computed by **Syun-ichi Yanagida in 1976**, [Theorem 6.1, p. 536](https://www.i-repository.net/contents/osakacu/sugaku/111F0000002-01303-6.pdf#page=15). Yanagida's introduction also credits N. Mahammed with an earlier independent calculation. The recent cyclotomic shear remains an independent local method in its proven range; the Smith list is classical.
+
+## The presentation agrees without a dimension shift
+
+Let q=p^a. The standard lens space L^N(q)=S^{2N+1}/C_q is the unit circle bundle of the qth power of the tautological line on CP^N (replacing the bundle by its dual gives the same ideal). Let X be the tautological K-class minus 1. By the complex K-theory Gysin sequence and K¹(CP^N)=0, its K⁰ is the quotient of `Z[X]/X^(N+1)` by `(1+X)^q−1`; the free summand is the rank. Equivalently the reduced group is the augmentation ideal of the cyclic representation ring modulo its (N+1)st power; see [Lee's account of powers of the cyclic augmentation ideal](https://society.kisti.re.kr/sv/SV_svpsbs03V.do?cn1=JAKO201519264065423&method=download#page=1) for the group-ring side. Multiplication by X identifies the truncated polynomial module of rank N with the augmentation summand of the truncated rank-N+1 presentation; cancelling the displayed X gives the same Toeplitz cokernel `Z_p[X]/(X^N, F_a)`, where `F_a=((1+X)^(p^a)−1)/X`. No topological orientation or new Galois action has been inferred for the original construction.
+
+## Translate the theorem, slot by slot
+
+Yanagida indexes the nontrivial cyclic summands by `1≤t≤min(N,p^a−1)`. For `p^j≤t<p^(j+1)`, its p-exponent is
+```
+a−j + floor((N−t)/(p^(j+1)−p^j)).
+```
+(See the definition of Z_j in §4 and the formula in Theorem 6.1.) Put i=j+1, e_i=p^i−p^(i−1), m_i=p^(i−1)−1, and write N=m_i+e_i k_i+rho_i with 0≤rho_i<e_i. Set `t=m_i+1+r`, where 0≤r<e_i. The floor is `k_i+floor((rho_i−1−r)/e_i)`. Thus r<rho_i contributes `k_i+a−i+1` and r≥rho_i contributes `k_i+a−i`, exactly the two-length carry rule. In the short top block with k_i=0, only r<rho_i is included. Whole outer factors of degree ≥N shift all N lengths, the same **layer peeling** described [here](https://github.com/eliottcassidy2000/math/blob/e2c608cbf6c76403448126a61647bdf1fa09eba8/research/absolute-shtuka-short-cut-cyclotomic-layer-peeling.md); equivalently the term a−j already accounts for them.
+
+In the formerly uncovered example p=2, a=4, N=9, the theorem gives the sorted list 1,1,2,2,3,3,6,6,12, despite the explicit failure of the earlier shear's required marked kernel. Hence it is that chosen shear, not the Smith law, which fails there.
+
+The archive's [marked transition quotient](https://github.com/eliottcassidy2000/abstract-structures/blob/main/concepts/marked-markov-seam-and-truncation-tower.md) warns that an additive group isomorphism at each depth does not diagonalize all the reduction maps; the [relay through a common physical slot](https://github.com/eliottcassidy2000/abstract-structures/blob/main/concepts/phase-window-common-physical-witness.md) is the same caveat for synchronized marks. The Gysin presentation is natural for inclusion of standard lens skeleta, since it uses the same line bundle. **The abstract cyclic decompositions need not respect those maps.** A clean next test is to transport the restriction map of Yanagida's marked generators through this same presentation, not to use his additive theorem to claim a global absolute shtuka.
