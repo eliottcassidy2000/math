@@ -1,0 +1,31 @@
+# Icosahedral poles: the local trace leaves 16 independent directions
+
+This extends the [two-pole local trace result](./exponential-integral-laurent-two-pole-local-trace.md) and the [dihedral regular-fiber rank calculation](./exponential-integral-laurent-dihedral-fiber-rank.md). The analytic mechanism is the jump method in Long and Le Blanc, *A Short Proof of the Exponential Integral Theorem*, hexagon:2612.03322v1 (the attachment in the seminar, not the identically numbered arXiv paper).
+
+Let G be a finite Möbius group defined over the algebraic numbers and q its rational quotient map. Send to infinity the image of an orbit with point stabilizer H of order h. Thus q has |G|/h poles, all of order h. Let V be the algebraic rational primitives with poles only on that orbit and of order strictly below h, modulo constants. Impose at each pole the same constant local trace condition as in the Laurent result.
+
+**Exact rule.** An irreducible G-representation U of dimension d contributes d copies to the local trace kernel if U^H=0, and contributes none otherwise. On a regular fiber, at a marked pair b,gb, its contribution to the rank of exponential integrals with primitives in the kernel is d·(d−dim U^g). The same rank holds at every nonzero algebraic parameter, and adjoining the constant 1 adds one.
+
+## Local traces as projections
+
+The quotient map is Galois. The inverse branches over infinity approaching a pole s are permuted simply transitively by H_s. Their sum on any one branch is the evaluation of Σ_(g∈H_s) A∘g. Constancy near infinity means this rational function is constant globally. Modulo constants the trace condition is therefore membership in the common kernel of the stabilizer projections e_(H_s).
+
+The principal parts map identifies V with the direct sum of the nonconstant principal parts at the poles: existence on the sphere follows from partial fractions and uniqueness up to a constant. A cyclic stabilizer is linearizable in a local Möbius coordinate and acts on these principal parts by all its nontrivial characters, once each. Consequently as a semisimple G-module
+
+    V ≅ Ind_H^G(regular_H − trivial_H) = regular_G − Ind_H^G(1).
+
+The multiplicity of U is d−dim U^H, by Frobenius reciprocity. For one copy of U the intersection of the kernels of all conjugate projections is G-invariant. It is zero if one projection is nonzero, and all of U if every projection is zero. This proves the exact rule for the trace kernel. All statements hold over the algebraic numbers in characteristic zero.
+
+## Specialization and the one-pair kernel
+
+The two-pole transfer proof works with any finite number of poles on the sphere under the strict local order and trace tests. At each pole, change variables on the local inverse branches: constancy of their trace is equivalent to all residues of q^m dA vanishing. The sphere then gives a rational primitive for each moment differential. In partial fractions the coefficients and common denominators grow at most exponentially with m: expanding at any of the finitely many distinct algebraic poles uses binomial coefficients of indices O(m) and inverse pole separations to powers O(m); termwise integration adds at most lcm(1,…,C(m+1)). Evaluation at algebraic endpoints preserves the bounds. The ordinary moment series is D-finite by partial fractions of dA/(1−wq), whose primitive is a sum of algebraic terms and algebraic coefficients times logarithms of algebraic functions. This gives the E-function property used in the two-pole proof.
+
+The same target star carries the finite ramification and endpoint labels. Its lift is connected because the finite monodromies generate the total monodromy (the infinity monodromy is the inverse of their product). The Borel-division jump argument uses no count of the poles: on the common algebraic curve finite points contribute no poles of the jump, and at every pole of the target coordinate the strict order bound forces the jump to vanish. Thus, exactly as in the cited two-pole proof, any algebraic linear relation with 1 at a nonzero algebraic parameter is already a functional relation, with constant coefficient zero.
+
+For a pair b,gb on a regular fiber, q(b) is a leaf of the star, so the jump on the incident edge near that leaf is the differential of A on the b branch minus the gb branch. If the integral is identically zero, the jump vanishes, hence A∘g−A is constant as a rational function. Finite order of g forces that constant to be zero. Conversely, if A is g-invariant, then so are all moment differentials q^m dA. Their rational primitives are invariant too (again only a constant difference is possible, and finite order kills it). The two endpoints have identical moments and the integral is zero. Therefore the one-pair kernel is exactly the g-fixed space in the trace kernel. Applying rank-nullity proves the rank formula.
+
+## The icosahedral calculation
+
+Take G=A5 acting on the sphere by icosahedral rotations. Choose the orbit of 12 vertices, so h=5 and dim V=12·4=48. The irreducibles have dimensions 1,3,3,4,5; their H-fixed dimensions at an order-five rotation are 1,1,1,0,1. One can read these directly: the two 3-spaces are the rotation module and its conjugate, the 4-space is the five-letter permutation module minus its constant line, and the 5-space is the traceless symmetric square of the rotation module, with eigenvalues 1,ζ,ζ⁻¹,ζ²,ζ⁻² at a fivefold rotation. For completeness, their character rows in the classes 1,2A,3A,5A,5B (counts 1,15,20,12,12) are (1,1,1,1,1), (3,−1,0,φ,1−φ) and its last-two exchange, (4,0,1,−1,−1), and (5,1,−1,0,0); their squared norms are one, and their dimensions squared sum to 60.
+
+Only the 4-space survives, with multiplicity four: **16 of 48 directions**. In the five-letter permutation module the number of invariant directions is the number of cycles of g. Remove the constant line to get the fixed dimension in the 4-space. A nonidentity g of order 2 or 3 has three cycles and hence detects 8 directions. An order-five rotation has one cycle and detects all 16. Thus two distinct marked endpoints with the same q-label can already reveal the entire local trace kernel. These are exact rank statements for the Galois quotient, not a proof of arbitrary rational-map transfer without the residue tests.
