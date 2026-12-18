@@ -32,3 +32,11 @@ if(n/e!==50943587499n||d/e!==12334617776n)throw Error("ratio");
 A CRT wheel through 29 gives 57,600 residue classes in order AB and 302,400 in order BA modulo 6,469,693,230. Among starts at most **10^12**, 147 and 572 candidates respectively survive the further small-prime screen through 997. **None of those candidates has all 16 marked sites prime.** This is stronger than merely not finding the two runs consecutive at exactly the minimum separation.
 
 The [scan](gilbreath_65_joint_150_strict_prime_scan.js) enumerates complete CRT classes, directly handles starts at or below the largest wheel prime, then uses exact BigInt modular powers. The six strong probable-prime bases 2,3,5,7,11,13 are deterministic here: [Jaeschke’s primary paper, p. 924](https://cr.yp.to/bib/1993/jaeschke.pdf#page=11), gives the first common strong pseudoprime 3,474,749,660,383, above the scan's largest argument.
+
+## All signed separations, not just the minimum
+
+Write d=(start of B − start of A)/2. For |d|≤65 the common interval agrees on all prime marks only at d=±65: intersect the lists of possible start/end offsets and compare the marked overlap. Neither of those two shifts survives mod 3 or mod 5. For |d|>65, the intervals are disjoint. A direct residue union on the eight displayed offsets yields these allowed shift sets: modulo 3 and 5 only 0; modulo 7 the set {0,2,3,5,6}; modulo 11 and 13 every shift. For p>13 there are at most 16 sites and every such prime exceeds 16. The ordinary mod-2 wheel is automatic. Hence the exact locally eligible signed displacements are
+```
+|d| > 65 and d mod 105 ∈ {0,30,45,75,90}.
+```
+This is necessary for actual pairs with both starts above 13 and sufficient under Dickson: for each needed composite inside the two disjoint spans choose a distinct fresh prime exceeding the full offset diameter, force just that offset to vanish modulo its prime, and apply Dickson in the resulting CRT progression. The known large actual pair is consistent with one of these five shift classes. The ordering factor above was also [independently derived by Euclid](https://github.com/eliottcassidy2000/abstract-structures/commit/f88d36bf7050e262e571c1a0f2dba47428c8ca46).
