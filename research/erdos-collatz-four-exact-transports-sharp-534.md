@@ -80,3 +80,23 @@ for(const w of comp(11,8))if(w.at(-1)&1){
 if(B.join()!=='15,113,27,310')throw Error(B);
 console.log(T,{s,m,B});
 ```
+
+## Next targeted test: the surviving reset cannot land where the witness needs
+
+The sharp relaxed witness needs 15729→11042: residue 982→312 mod 1265 and residue 0→3 mod 7. No eligible reset word of price below **885** supplies that transition. Already at the new price-833 class (25,9), none of its 239 words reaches residue 312 even before mod 7; through price 884 the 1265 matches all have the wrong mod-7 transport. Here n≥24 and the leading 4 gives h≥g+3, so any n≥28 costs at least 903 and need not be tested. This eliminates the particular cheap reset, not every return edge or a Collatz cycle. Replay below uses the same helpers as above.
+
+```js
+const rows=[];
+for(let n=24;n<=27;n++)for(let g=4;g<=(n-3)/2;g++){
+ const price=25*g+38*(n-g);if(price>=885)continue;
+ let words=0, CRT=0, lift=0;
+ for(const w of comp(n-g-4,g-1))if(w.at(-1)&1){
+   ++words;const W=[4,...w];
+   if(image(982,W,1265)!==312)continue;++CRT;
+   if(image(0,W,7)!==3)continue;++lift;
+ }
+ rows.push([price,n,g,words,CRT,lift]);
+}
+if(rows.reduce((s,row)=>s+row[5],0)!==0)throw Error(JSON.stringify(rows));
+console.log(rows);
+```
