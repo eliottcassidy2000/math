@@ -6,7 +6,7 @@ The [binary-level feasibility result](https://github.com/eliottcassidy2000/math/
 
 Choose the X-shore excess a∈{0,...,d}; its total is k+a, while Y totals k+d−a. Each paired comparison xy imposes
 ```
-−a ≤ x−y ≤ d−a.
+−(d−a) ≤ x−y ≤ a.
 ```
 Hence after subtracting the minimum separately in each connected component, all coordinates are at most d times its diameter. As in the height-profile DP, a fixed-width bag stores the present heights, the two forgotten shore sums (each O_d(P²)), and a flag that some coordinate is zero. Count every normalized profile once. A convolution of the component tables gives the number of profile tuples at each total pair (b_X,b_Y); there are polynomially many possible pairs. The unknown common minima t_i then contribute (p_i,q_i)t_i for the component shore counts p_i,q_i, with p_i+q_i>0.
 
