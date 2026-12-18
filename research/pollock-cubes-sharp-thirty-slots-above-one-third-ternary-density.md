@@ -22,4 +22,10 @@ At least one mod-nine unit shore admits mass >1/27. Its output support in its co
 
 Keep **all** indices divisible by three, and also every unit index whose cube is 1 mod243, with no other indices. The density is 1/3+1/81=28/81. Request residue 134=26+27·4 mod243. Modulo27 every unit term contributes 1 and every nonunit term contributes 0. Thus a representation with at most 29 terms must contain exactly 26 unit terms (or is already impossible). Those contribute 26 mod243. At most three nonunit terms remain. After dividing by 27 they would be cubes summing to 4 mod9, impossible since each is 0 or ±1 and three such terms cover only −3 through 3. This proves sharpness even without requiring the indices to be distinct.
 
+For this witness the entire output bank modulo 243 is {0,1,27,−27}. A direct count gives
+```text
+|mB| = sum_{r=0}^{min(m,26)} min(9, 2(m−r)+1).
+```
+For a fixed residue r mod27 use r copies of 1 (the least nonnegative count). Any larger count r+27j shifts the cofactor by j but costs 27j slots, so it stays inside the interval of cofactor values already accessible at r. In particular the jump at m=25,...,30 has sizes 214,223,231,237,241,243, and the two misses at 29 are 134 and 161. This count was replayed exactly on all 243 residues.
+
 The split keeps both height-free local labels: the 27-coset selects a chart and the next digit is a genuine carry. Compare the [subgroup avoidance model from Erdős #361](https://arxiv.org/html/2612.28414v1#S5.SS1), [periodic unrestricted figurate avoidance](https://github.com/eliottcassidy2000/math/commit/9435aa89e92b453b47ef94e4222f344862b1150c), and the [sharply priced multiquadratic Artin mark](https://github.com/eliottcassidy2000/math/blob/77bd0a57b450b950b1d88f2fcff0908f847a4b96/research/lichtenbaum-artin-halving-permutation-lattice-and-two-sum-menus.md). The point is the bounded arity at every finite precision, which unrestricted subset-sum closure alone does not give.
