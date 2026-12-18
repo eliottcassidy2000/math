@@ -1,0 +1,19 @@
+# The multi-puncture staircase survives arbitrarily deep thin subclusters
+
+The [multi-puncture interpolation result](https://github.com/eliottcassidy2000/absolute-shtuka/blob/34cf95ac6a931394d96a5fe8969ea36291da5720/notes/multi-puncture-interpolation-residue-clusters.md) gives the obstruction when all spacings inside a residue cluster have the same valuation. The same Smith group occurs for a larger non-equidistant family: the first split can leave deep subclusters, provided each subcluster is small enough to fit in one observed chart.
+
+Let n>t, take distinct addresses x_i=x_*+π^s y_i over a DVR R, with s>=1, and suppose no residue class of the normalized y_i modulo π contains more than t sites. Let L_t be reports admitting an integral polynomial on every t-site chart in the x-coordinates, and L_n the global integral reports. Then
+
+    L_t/L_n ≅ ⊕_(j=1)^(n−t) R/(π^(sj)).
+
+No upper bound on the valuations of y_i−y_j inside a normalized residue class is required.
+
+## Choosing an invertible end-to-end difference
+
+Any report in L_t passes the corresponding charts in y as well: substitute x=x_*+π^s y in each integral local interpolant. The normalized report thus has an integral full interpolant G(y), by the exact residue-cluster criterion in the cited note. For a k+1 site subset with k<=t−1 its normalized divided difference is in π^(sk)R, by undoing the coordinate scale. For higher orders induct on k. A subset of size k+1>t cannot be contained in one normalized residue class. By symmetry of divided differences choose its first and last sites from distinct classes. In the divided-difference recursion the denominator is then a unit. Therefore every normalized divided difference of higher order still lies in π^(s(t−1))R. This is the key: the recursion needs one unit pair in each large subset, not a unit difference between every pair.
+
+On any fixed full ordering, let c_j be the coefficients of G in its normalized monic Newton basis. The necessary condition is c_j∈π^(s min(j,t−1))R. Conversely suppose the c_j obey those divisibilities. A divided difference of order k<=t−1 on a chosen chart kills all Newton terms of degree less than k. The divided difference of every other integral polynomial is integral even when some address differences are nonunits: it is the leading coefficient of its monic remainder modulo the chart root polynomial. Thus the normalized divided differences lie in π^(sk)R, and substitution back to x proves every chart is integral. Global integrality requires exactly c_j∈π^(sj)R by monicity in x. Taking the coordinatewise quotient proves the assertion.
+
+For example on the four 2-adic addresses (0,4,32,68) with all pairs observed, the normalized pattern is (0,1,8,17). Its two subclusters have very different internal spacings (valuations 5 and 6 before normalization), but the hidden group is still Z/4 ⊕ Z/16. A depth-sensitive Vandermonde index for all four raw observations would not give this quotient: the pair charts have already paid the deeper intra-cluster constraints. The same argument can be applied separately inside initial unit-separated residue clusters.
+
+The [marked deck](https://github.com/eliottcassidy2000/abstract-structures/blob/main/concepts/marked-row-deck-completion/archive-notes.md) here is the collection of actual chart subsets; the [torsion fork card](https://github.com/eliottcassidy2000/abstract-structures/blob/main/concepts/torsion-quotient-forks/archive-notes.md) distinguishes exponent from total index; the [height envelope](https://github.com/eliottcassidy2000/abstract-structures/blob/main/concepts/height-volume-envelope/archive-notes.md) separates this local denominator statement from coefficient-size control. This is an interpolation comparison, not a global shtuka or an identification with the Lean definition.
