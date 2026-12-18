@@ -10,7 +10,7 @@ Let U,V be the row-capacity vectors of the two unbalanced partitions. Put x_j=ma
 ```
 Σ ceil(x_j/4) − min(8a, #{j : ceil(x_j/4)>ceil(max(0,x_j−2)/4)}).
 ```
-The minima over the two unbalanced row vectors are respectively 27 and 22. But the available incidence counts for (0,6,2) and (1,5,2) are only 24 and 20. The previously published shell replay, at b=14 and h=6 with input profiles (3,2,2,2,1,1), allows only a=0 or 1 and d≤2; to reproduce this refinement save (g1,g3) rather than just t in its output. Here d≥3 is also directly impossible by shell-2 capacity: 90+16(8−3)+48=218<225. 
+The minima over the two unbalanced row vectors are respectively 27 and 22. But the available incidence counts for (0,6,2) and (1,5,2) are only 24 and 20. To see that these are all d≥2 cases, d≥3 is directly impossible by shell-2 capacity: 90+16(8−3)+48=218<225. For d=2, the total middle-shell capacity is 454−4a, hence excess at most 29−4a. The two i=3 matchings have 25 touching pairs in shell 3; at a cut, the maximum ratio of such pair incidences to repeat units is 9/5 (two marked and four unmarked). This spends at least 14 excess in shell 3. The budget and shell capacities still allow more than those cases unless higher group charges are kept. Apply the linked shell replay at b=14,t=6, retaining g1 and g3 in the result and keeping only the possible product-24 profiles, to obtain (a,c,d)=(0,6,2) or (1,5,2) when d=2. 
 
 ## Integer replay
 
