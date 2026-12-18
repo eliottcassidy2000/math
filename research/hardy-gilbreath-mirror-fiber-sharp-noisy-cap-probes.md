@@ -30,7 +30,21 @@ If S is odd and parity known, the mirror candidates for centers 0 and 1 have opp
 
 The only actual common prime append used in the [source example](https://github.com/eliottcassidy2000/abstract-structures/blob/aea89cb1af7fbff0252a39c486b17ae0dc488bca/abstract-concepts/gilbreath-actual-prime-full-last-crossing-regeneration-collision.md) is 5 at S=23. All other probes are conditional queries to the finite difference map, not selectable prime gaps. A supplied string of actual gaps can instead [synchronize different incoming states](https://github.com/eliottcassidy2000/math/blob/6122a6410e9be6044752aaaab741512ac00faac5/research/weil-gilbreath-first-touching-join-twenty-append-synchronization.md); that observation model is different.
 
-## Integer replay for S=23 through 180
+
+## Feedback and the finite supply of individually injective probes
+
+In both hard branches the lower bound also applies with **adaptive** choices. Whatever the first probe, pick two distinct heights giving the same first answer. Over the next at most `2t` probes, whenever their true answers differ, report one of the two alternatingly. Each hidden height has at most t lies along this shared transcript, even though later probes depend on previous reports. Thus no adaptive method with `2t+1` probes can distinguish them. The fixed bank already attains `2t+2`.
+
+For odd S and known incoming parity, the complete list of individually injective append sizes is:
+
+- Odd hidden heights: `2,3,4,5,6`.
+- Even hidden heights: `1,2,3,4,5,6,7`.
+
+For odd heights only centers 0 and 1 survive, and for even heights center 2 also survives: then `|x−c|=x−c` on the whole allowed class and the two reflected values would have opposite parity. At every remaining center, two same-parity values are symmetrically placed about c inside the allowed interval, so they give the same cap. Appends above S are constant. These checks also explain why distinctness matters; with rereads one can repeat a single injective probe indefinitely.
+
+Consequently, for *fixed distinct* probes and `S≥4t+12`, the odd-S optimum is `2t+1` for `t≤2` on odd heights, and for `t≤3` on even heights. Beyond those thresholds it is `2t+2` in either class: a bank of size `2t+1` can correct t errors only if each constituent probe is injective, and the shifted-center bank gives the matching upper bound. For example, three arbitrary bad reports cost eight probes for odd heights but seven for even heights. These claims do not assert the odd-S feedback optimum beyond the thresholds.
+
+## Integer replay
 
 ```js
 function cap(S,x,g){let v=g,r=g;for(const a of [4,1,x,S,1,14]){v=Math.abs(v-a);r=Math.max(r,v);}return r;}
@@ -54,5 +68,12 @@ function check(S){
   }
 }
 for(let S=23;S<=180;S++)check(S);
+
+for(let S=23;S<=181;S+=2)for(const b of [0,1]){
+ const xs=Array.from({length:S},(_,i)=>i+1).filter(x=>x%2===b);
+ const g=Array.from({length:S+2},(_,i)=>i).filter(i=>new Set(xs.map(x=>cap(S,x,i))).size===xs.length);
+ const w=b?[2,3,4,5,6]:[1,2,3,4,5,6,7];
+ if(g.join()!=w.join())throw Error([S,b,g]);
+}
 
 ```
