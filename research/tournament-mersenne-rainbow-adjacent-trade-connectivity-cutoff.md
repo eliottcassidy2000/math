@@ -46,3 +46,19 @@ for(const m of [5,7,9]){
  console.log(m,q,replay(m,m-3));
 }
 ```
+
+## All-length count at the cheapest nonzero cap
+
+For any cap the forbidden-orientation correspondence identifies the circular component count with T_D(1,0), by the [acyclic orientation source-to-sink enumeration in Macauley–Mortveit](https://arxiv.org/pdf/0909.1723#page=4). For connected D, this is the absolute coefficient of q in its chromatic polynomial. This supplies a literal graph-dynamical-systems update-order dictionary: based linear-extension classes and cyclic source-to-sink classes correspond to distinct questions.
+
+At cap 3 and odd m≥5, the *allowed* pairs are the step-two cycle C_m and D is its complement. Its independent sets have size at most two. A proper coloring is a matching of k edges of the allowed cycle, plus m−2k singleton color classes, followed by (q)_(m−k) choices of distinct colors. Hence the exact number of cheapest circular components is
+```
+ K_m = Σ_(0≤k≤floor(m/2)) (-1)^k [m/(m−k)] C(m−k,k) (m−k−1)! .
+```
+Here [m/(m−k)]C(m−k,k) is the number of k-edge matchings on C_m (choose the k gaps of positive length between selected edges, then quotient the marked edge choice). It gives 4, 174, 11,016 at m=5,7,9. The count on the actual offset board is a different question; see the [physical translation holonomy](https://github.com/eliottcassidy2000/math/blob/f18a2fa7525698db5e82b69ead2624a1882401c5/research/littlewood-mersenne-unmarked-seam-holonomy.md).
+
+Moreover
+```
+ K_m/(m−1)! = e^(−1) (1−2/m+O(m^(−2))).
+```
+For fixed k the unsigned normalized summand is k!⁻¹ times 1−k(k−2)/m+O((k⁴+k³)/m²). This follows by expanding the numerator product m∏_(j=k+1)^(2k−1)(m−j) and denominator ∏_(j=1)^k(m−j); the estimate is uniform for k≤m^(1/4). For larger k the same ratio is at most 2/k! by termwise comparison, giving a negligible tail. Sum the first correction using Σ(-1)^k k(k−2)/k!=2/e. The limiting 1/e therefore agrees with the [pinned succession calculation](https://github.com/eliottcassidy2000/math/blob/be2137f6188887a17b5167cbbee33efbee29c424/research/riemann-mersenne-marked-swap-metric-and-components.md), but the finite component counts differ.
