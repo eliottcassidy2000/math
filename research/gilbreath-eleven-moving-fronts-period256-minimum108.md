@@ -4,7 +4,7 @@ For the synthetic moving-front recursion, take negative-index entries to be zero
 ```
 x_i' = ||x_i−x_(i−1)|−|x_(i−1)−x_(i−2)||.
 ```
-The [width-ten result](./gilbreath-ten-moving-fronts-period128-minimum52.md) and [Hadamard/Peirce width-eleven lower bound through 75](./gilbreath-moving-fronts-fixed-interval-search-period256-lower75.md) extend to a sharp width-eleven result. At cap 107 there is no period-256 cycle. At cap **108** there are exactly **four** phase classes:
+The [width-ten result](./gilbreath-ten-moving-fronts-period128-minimum52.md) and [Euler’s width-eleven lower bound through 75](./gilbreath-moving-fronts-fixed-interval-search-period256-lower75.md) extend to a sharp width-eleven result. At cap 107 there is no period-256 cycle. At cap **108** there are exactly **four** phase classes:
 ```
 108,0,0,91,26,16,10,12,0,4,2
 108,0,0,94,26,5,20,1,2,17,0
