@@ -62,3 +62,31 @@ if(n!==2880n||acc!==84498536839796772n)throw Error("clock average");
 ```
 
 Other atlas inputs: [coherence versus cost](https://github.com/eliottcassidy2000/abstract-structures/blob/main/concepts/coherence-vs-cost/README.md), [sieve interactions on physical labels](https://github.com/eliottcassidy2000/abstract-structures/blob/main/concepts/hidden-mixed-direction/signed-sieve-bipartite-covers.md), and [depth-selected bank re-entry](https://github.com/eliottcassidy2000/abstract-structures/blob/cfa6f02c7c01af53678db9b6ffbd02f1bec0b4bd/abstract-concepts/depth-selected-hub-bank-reentry.md).
+
+## Two words achieve the sharp rate, but one cannot
+
+In the mixed-radix enumeration below, word IDs 0 and 107 share **only** the 144 mandatory offsets. The two letters thus avoid every optional endpoint with probability at least 1/2. Run the same argument using these two letters independently rather than 108, with delta=2^(-77). The sharp constant and the O(log^2 m) synchronization overhead both hold with this fixed two-word alphabet. There are exactly 16 unordered pairs with common offsets equal to O.
+
+For one fixed word W repeated m times, there is no synchronization problem: its exact minimal dilation consists of the primes for which the translated repetitions cover a complete residue field. The same gap calculation, now on all 181 offsets of W, gives the logarithmic rate kappa(W)=avg_a M/d_W(a). Even allowing the repeated word to change with m, the finite alphabet implies that the best asymptotic rate is min_W kappa(W). Word ID 26 uniquely minimizes it, at 35.84099107172…, strictly above the unrestricted rate. Hence a two-word alphabet is necessary and sufficient for the optimal exponential rate, not just for a small-depth witness.
+
+Append this to the preceding integer replay:
+```js
+const common=new Set(O);
+let pairs=0;
+for(let i=0;i<W.length;i++)for(let j=i+1;j<W.length;j++)
+ if([...W[i]].every(o=>common.has(o)||!W[j].has(o)))pairs++;
+if(pairs!==16||[...W[0]].some(o=>!common.has(o)&&W[107].has(o)))
+ throw Error("two-letter intersection");
+const units=Array.from({length:M-1},(_,i)=>i+1).filter(a=>gcd(a,M)===1);
+const Q=W.map((w,i)=>{
+ let b=0n;
+ for(const a of units){
+  const v=[...w].map(o=>o===M?M:a*o%M).sort((x,y)=>x-y);
+  const d=Math.max(...v.slice(1).map((x,j)=>x-v[j]));
+  b+=BigInt(M)*L/BigInt(d);
+ }
+ return [i,b];
+}).sort((x,y)=>x[1]<y[1]?-1:x[1]>y[1]?1:0);
+if(Q[0][0]!==26||Q[0][1]/n!==35840991071723n||Q[1][1]-Q[0][1]<=n)
+ throw Error("one-letter optimum");
+```
