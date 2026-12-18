@@ -61,6 +61,10 @@ if(JSON.stringify(matches)!==
   throw Error(JSON.stringify(matches));
 ```
 
+
+
+**Base-15 correction.** The table above treats the user-supplied historical row as input. The subsequent [audited positive census](https://github.com/eliottcassidy2000/math/blob/77d61ab3255ef54a323e3265db26edf8fa24e48a/research/armstrong-carry-middle-prime-band-twin-deficit.md#term-by-term-numerical-cross-index) has 202 in base 15, not 203. The corrected entry has 188 multidigit points, factorization 2·101, aliquot sum 104, binary word 11001010, and no multidigit Armstrong return in any base. As a result the old equality of the base-13 and base-15 multidigit counts applies only to the historical row. The six all-length reverse-return values are unchanged. Including the trivial one-digit 1, the count values that are fixed in their own indexed radix are 1 and 5; five is the only same-base multidigit return.
+
 The digit lesson isn't that radix counts forecast primes: it is that two reports with a common factor can be compared **before** collapsing onto a single statistic. [The digit wheel](https://github.com/eliottcassidy2000/math/blob/2aa2795e4ccfb3ffb580d9a46a1ee43235e704ea/research/armstrong-radix-counts-blind-digit-wheel-and-twin-proof-dictionary.md) separates the histogram from the parity-of-position mark; the twin rectangle separates the shared late count from its two early addresses. The [fixed-octave two-forward pooling theorem](https://github.com/eliottcassidy2000/math/blob/2aa2795e4ccfb3ffb580d9a46a1ee43235e704ea/research/hardy-littlewood-twin-deficit-two-forward-block-pooling.md) also removes a reciprocal mode, but uses macroscopic blocks; the nested-prefix identity above is what allows arbitrarily thin power-width bands.
 
 AI-assisted research, Dec 18, 2026.
