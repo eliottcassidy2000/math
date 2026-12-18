@@ -102,3 +102,35 @@ excludes cap 75 at every degree in the one-tail slice. The
 head generator attains cap 76. The proof does not use a
 truncated scan or impose extra constraints on higher-tail
 solutions outside this slice.
+
+
+## The complete S3 character within one tail
+
+The [weight-114 chart action](https://github.com/eliottcassidy2000/math/blob/ca414d3466d6f3fbea6971390df899b5fef42af7/research/witt-order75-cap75-fence-and-triangle-symmetry.md)
+fixes both weight-114 generators. The [weight-115 chart calculation](https://github.com/eliottcassidy2000/abstract-structures/blob/9c707bb5cfe89b3b8ee578d06b884f4a9f666d14/abstract-concepts/witt-order75-weight115-rotated-cap-and-s3-module.md)
+gives an invariant lift of the new generator after adding a head
+multiple. Replacing that generator does not change the free-module
+basis. Thus the action on the one-tail module is the ordinary
+two-variable head action on each of two degree-114 copies and
+one degree-115 copy, all with invariant generators.
+
+In the x-y convention, the charts generate the permutations of
+(x+y, x-2y, y-2x). Their sum is zero and any two are independent
+in characteristic five. Symmetric polynomials on the sum-zero
+plane have the degree-two and degree-three elementary generators
+(the order-six Reynolds averaging preserves passage to the
+sum-zero quotient). The sign polynomials are the Vandermonde of
+degree three times those invariants, since each transposition
+forces a zero on its fixed line. Consequently the trivial and
+sign multiplicity series in the one-tail slice are respectively
+
+    (2z^114+z^115)/((1-z²)(1-z³)),
+    z³*(2z^114+z^115)/((1-z²)(1-z³)).
+
+Subtract these from the known dimension series and divide by
+two for the standard multiplicity. At 117 there are exactly
+two sign copies in the one-tail slice, whereas the
+[full-space computation](https://github.com/eliottcassidy2000/absolute-shtuka/blob/89009acbc11ebb0296eedb9be3686431d6106155/sources/witt-order75-weights116-117-transported-cap-and-s3.md)
+reports four. The missing two therefore come from genuine
+higher first-tail layers or a second tail, not from a
+different naming of the same one-tail module.
