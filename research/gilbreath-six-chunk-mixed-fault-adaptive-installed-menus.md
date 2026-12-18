@@ -52,3 +52,7 @@ for(const [c,e,f,b,w,n] of caseData){
 ```
 
 Archive parallels: [distinct-address modulus menus](https://github.com/eliottcassidy2000/math/commit/f7d349f644db3d139cc157e8e2746d83f0f07dd0) distinguish adaptive indices from a pooled hardware list; [span-498 gateway menus](https://github.com/eliottcassidy2000/math/commit/cc3cfcbd60dd3fe1701d87aa37beef235b07a846) show independently minimal resources need not be jointly attainable; [strided cubic banks](https://github.com/eliottcassidy2000/math/commit/3a25cbbc2a696a04b67c67f4e2fd8eae85a392d1) preserve named reads under transfer rather than granting new read positions. This is finite, not the infinite prime wall.
+
+## Least ceiling when both time and menu are optimal
+
+With three losses of each kind, asking for seven reads on any branch and only eight installed shifts forces a ceiling of at least **1688577773**, sharp. Exactly two eight-shift menus work at this first ceiling: {2,42,54,68,80,144,194,228} and {2,42,54,68,120,144,228,270}. There are 47 feasible static eight-shift menus there; at the preceding useful prime ceiling 1688455787 there are 42, but none supports seven adaptive reads. To replay, restrict the menus loop to popcount eight, run the two ceilings with e=f=3 and horizon seven, and verify there is no useful prime between them in the factor list. Monotonicity in the ceiling gives the claimed minimum. Contrast the unconstrained-menu seven-read ceiling 179902501.
