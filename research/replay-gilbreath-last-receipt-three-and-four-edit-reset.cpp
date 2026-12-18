@@ -27,17 +27,17 @@ int main(int argc,char**argv) {
   bool valid=h!=old[j];for(int k=2;k<64;k++)if((j==L[k]&&h<k)||(j>L[k]&&h>=k))valid=false;
   if(valid)V.push_back({j,h});
  }
- assert(V.size()==353);
+ assert(V.size()==353);bool pin=argc>3&&atoi(argv[3]);if(pin)V.erase(remove_if(V.begin(),V.end(),[](auto x){return x.j==13;}),V.end());const int nv=V.size();
  array<Edge,T+1> R;R[0]=old;int gap[T+1]{};
  for(int t=1;t<=T;t++){R[t][0]=gap[t]=(p[idx+t]-p[idx+t-1])/2;assert(gap[t]<64);
   for(int j=1;j<W;j++)R[t][j]=abs(int(R[t][j-1])-R[t-1][j-1]);}
  long long total=0, survive=0; bool certifiedTail=true; int maxDiff=-1;array<E,4> witness{};
  #pragma omp parallel for schedule(dynamic,1) reduction(+:total,survive) reduction(&:certifiedTail) reduction(max:maxDiff)
- for(int i=0;i<353;i++){
-  alignas(32) VV A[W],B[W]; alignas(32) unsigned char g[C],xs[C]; int first=V[i].j;
+ for(int i=0;i<nv;i++){
+  alignas(32) VV A[W],B[W]; alignas(32) unsigned char g[C],xs[C]; int first=pin?min(V[i].j,13):V[i].j;
   auto batch=[&](int j,int h, int count,int* js) {
    VV *a=A,*b=B;for(int z=first;z<W;z++)a[z]=_mm256_set1_epi8(old[z]);
-   a[first]=_mm256_set1_epi8(V[i].v);a[V[j].j]=_mm256_set1_epi8(V[j].v);if(h>=0)a[V[h].j]=_mm256_set1_epi8(V[h].v);
+   if(pin)a[13]=_mm256_set1_epi8(0); a[V[i].j]=_mm256_set1_epi8(V[i].v);a[V[j].j]=_mm256_set1_epi8(V[j].v);if(h>=0)a[V[h].j]=_mm256_set1_epi8(V[h].v);
    for(int l=0;l<count;l++) {
     int z=V[js[l]].j;_mm256_store_si256((VV*)g,a[z]);g[l]=V[js[l]].v;a[z]=_mm256_load_si256((VV*)g);
    }
@@ -56,11 +56,11 @@ int main(int argc,char**argv) {
     swap(a,b);
    }
   };
-  for(int j=i+1;j<353;j++)if(V[j].j>first){
+  for(int j=i+1;j<nv;j++)if(V[j].j>first){
    if(kedit==3) {
-    int n=0,js[C];for(int l=j+1;l<353;l++)if(V[l].j>V[j].j){js[n++]=l;if(n==C){batch(j,-1,n,js);n=0;}}if(n)batch(j,-1,n,js);
-   } else for(int h=j+1;h<353;h++)if(V[h].j>V[j].j){
-    int n=0,js[C];for(int l=h+1;l<353;l++)if(V[l].j>V[h].j){js[n++]=l;if(n==C){batch(j,h,n,js);n=0;}}if(n)batch(j,h,n,js);
+    int n=0,js[C];for(int l=j+1;l<nv;l++)if(V[l].j>V[j].j){js[n++]=l;if(n==C){batch(j,-1,n,js);n=0;}}if(n)batch(j,-1,n,js);
+   } else for(int h=j+1;h<nv;h++)if(V[h].j>V[j].j){
+    int n=0,js[C];for(int l=h+1;l<nv;l++)if(V[l].j>V[h].j){js[n++]=l;if(n==C){batch(j,h,n,js);n=0;}}if(n)batch(j,h,n,js);
    }
   }
  }
