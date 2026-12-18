@@ -35,3 +35,11 @@ function test(L){
 const a=test(U),b=test(V),want=[2,11,65,[215,9559,498461],"+-+-+-/--0+-/+-+-/++-/+-/-"];
 if(JSON.stringify(a)!==JSON.stringify([...want,7])||JSON.stringify(b)!==JSON.stringify([...want,1]))throw Error(JSON.stringify([a,b]));
 ~~~
+
+## Exact separate and joint wheel addresses of this actual pair
+
+For the **relative half-offset** histograms, the complete matching modulus list is **1, 2, 3, 4, 5, 9**. The free quartets have identical elementary coefficients except their constant terms, differing by 1080, so a matching modulus must divide 1080. Testing these divisors gives the list. Thus mod 3 and mod 5 match separately but not together mod 15.
+
+For the **actual prime residues**, without first translating both starts to zero, the complete list is **1, 2, 3, 5, 6, 10**. The gcd of all eight elementary coefficient differences of the two monic prime polynomials is 60. Testing the divisors of 60 is therefore exhaustive. In particular mod 6 and mod 10 match separately but the common mod-30 histogram still fails. This distinguishes a matching of residues from mere agreement of the reduced polynomial coefficients.
+
+The free half-offset quartets also give a fully marked matching-loss example. At 2, 3, 5 the separate maxima of summed valuations of matched differences are (8,8,4). Among all 24 common permutations, the unique one maximizing the product of the four differences maps (15,18,29,32) to (27,33,14,20); its differences (12,15,15,12) give valuations (4,4,2). The best common product is 32400, whereas the product of separate prime optima is 32400². Every individual difference divides 1080 (substitute an A-root into the B-polynomial), so no other prime enters this comparison.
