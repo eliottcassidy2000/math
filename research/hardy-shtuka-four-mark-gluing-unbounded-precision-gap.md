@@ -32,3 +32,11 @@ for(let s=2;s<=256;s++){
  if(val(R.at(-1)-R.at(-2))!==2*s)throw Error('precision');
 }
 ```
+
+## Odd-prime extension: all six valuations can be equal
+
+For p≥5 put c=p^s, A=(0,c), B=(2c,(-1+pt)c), t≥0. All six labelled edges now have exactly valuation s, since modulo p the normalized labels 0,1,2,−1 are distinct. Every chart agrees modulo p^(s+1). Both triangular diagonal entries have valuation 2s, while the linear remainder is −ptc. The Smith pair is therefore
+`(u,4s−u)`, where `u=min(2s,s+1+v_p(t))`.
+For s≥2 this realizes all pairs from (s+1,3s−1) to (2s,2s), at the same complete edge-valuation array and index. For address precision N≥s+1, the worst possible hidden spread in the largest exponent is exactly max(0,2s−N): a nonzero linear coefficient modulo p^N fixes u, and a zero one admits every value u from N through 2s when N≤2s. For p=3 the same result holds with t≠1 mod 3. The only internal edge whose valuation changes is the one within B, now s+1; the two cosets needed to attain the extremal spread at N=s+1 are t=0 and t=2 modulo 3, both allowed. For N>s+1 the extremal choices can stay in t=0 modulo 3.
+
+Thus the missing precision is not specifically dyadic or an artefact of having two edge lengths: at p≥5 the marked valuation board can be entirely monochromatic. The general degree-two observation behind both cases is that known cross valuations determine both diagonal valuations, so the only hidden Smith information is the linear coefficient truncated at the smaller diagonal valuation.
