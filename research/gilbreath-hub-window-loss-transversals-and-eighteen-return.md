@@ -25,6 +25,10 @@ In particular **each of the two 17-return windows of any full-bank 18-return sur
 
 The [through-30 horizon census](https://github.com/eliottcassidy2000/math/blob/df079f5700c78c530b6bdc8b402ffe43062f8965/research/weil-gilbreath-hub-depth-reentry-through-thirty.md) gives nonvacuity of 18. The [four/five-window calculation](https://github.com/eliottcassidy2000/math/blob/37267a30c90a6b304627172dd178706790b87877/research/gilbreath-hub-depth-specific-banks-failure-of-window-heredity.md) shows why keeping the horizon-selection mark matters. This is a guard-transversal statement, not an assertion that every abstract transversal can be realized.
 
+## A strict prefix/suffix split at 677
+
+In fact *every* full-bank 18-return survivor hits all residues at 677 on its 17-return **suffix**. There are three independent single-guard explanations: the unique suffix phase at 677 is 117, whereas the unique 18-return phases at 463, 467 and 691 are respectively 233, 361 and 628. Against the 677 suffix this empties exactly block 83, 63 and 56, respectively, counting choice blocks from 1 in the full word. The prefix, by contrast, can pass 677: the displayed witness in the replay does so at phase 117 and passes every one of the 355 individually permissive new primes up to 3241. By the transversal result its prefix must then hit every residue at both 541 and 593. A prefix passing 677 does not imply a suffix passing 677, even with the same number of return slots.
+
 ## Replay
 
 After regenerating `blocks` with the pinned five-block compiler, the following computes capacities from *all* phases and checks the joint obstructions without enumeration of physical word tuples. Clear only the bit corresponding to an actual endpoint hit. Independent block choices give the phase box; a joint phase choice is viable exactly when every coordinate retains a bit. Since none of the tested primes divides 60,060, the phase orbit runs through the whole field; all have some zero phase, so the scan up to one orbit is exact.
@@ -62,4 +66,31 @@ CERT.forEach((e,i)=>{
  const [, ,max]=test(...e);
  if(max.join()!==expected[i].join())throw Error("capacity");
 });
+
+const W18=[2,96,0,12,24,72,17,0,14,7,12,75,78,12,36,6,72,0];
+function firstPhase(W,p){
+ const seen=new Uint8Array(p);
+ W.forEach((n,j)=>{
+  const a=[];for(let k=4;k>=0;k--){a[k]=n%D[k];n=Math.floor(n/D[k]);}
+  let k=0;
+  blocks.forEach(B=>B[B.length>1?a[k++]:0].forEach(o=>{seen[(p-(C*j+o)%p)%p]=1;}));
+ });
+ return seen.indexOf(0);
+}
+const primes=[];
+for(let p=2;p<=3241;p++)if(primes.every(q=>p%q))primes.push(p);
+let n18=0;
+for(const p of primes.filter(p=>p>13))if(prep(p).max>=18){
+ ++n18;
+ if(firstPhase(W18,p)<0)throw Error("18 witness");
+}
+if(n18!==355||firstPhase(W18.slice(0,17),677)!==117||firstPhase(W18.slice(1),677)!==-1)throw Error("window");
+const [[r677,A]]=boxes(prep(677),17);
+if(r677!==117||boxes(prep(677),17).length!==1)throw Error("677 phase");
+for(const [p,r,k] of [[463,233,83],[467,361,63],[691,628,56]]){
+ const R=boxes(prep(p),18);
+ if(R.length!==1||R[0][0]!==r)throw Error("18 phase");
+ const B=R[0][1];
+ if(A.flatMap((x,i)=>x&B[i+5]?[]:[i+6]).join()!==String(k))throw Error("suffix conflict");
+}
 ```
