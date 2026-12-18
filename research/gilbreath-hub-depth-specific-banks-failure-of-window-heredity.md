@@ -73,3 +73,14 @@ for(let m=3;m<=5;m++){
 ```
 
 Compare [the cap-291 full-wheel cutoff](https://github.com/eliottcassidy2000/math/blob/59e317a5bae411f2f49af5b41d593b83f1f688b5/research/gilbreath-cap291-no-88-gap-prime-plateau-through-1e20.md): these complete repeats are deliberately tested only against primes selected at the indicated depth. No consecutive-prime realization or leading-wall implication follows.
+
+## The two-prime audit for the failed four-return windows
+
+Use [the exact four-return ten-prime bank](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/gilbreath-hub-depth-four-unique-ten-prime-bank.md) in order 137,149,151,157,167,173,179,191,223,229. Encode its failed primes by bits 0,…,9. On the 164,224 five-return survivors the exact failed-mask census is
+```
+prefix: (12,3072) (20,3456) (24,7488) (28,77248)
+        (44,1984) (52,5248) (56,2880) (60,62848)
+suffix: (4,7712) (8,9408) (12,37856)
+        (20,15648) (24,12736) (28,80864)
+```
+Entries are (bitmask, number of five-tuples). **The same two primes 151 and 157 reject every four-window**, whether it is the prefix or the suffix. Either prime alone fails to reject some suffix; among this ten-prime bank their pair is the unique minimum suffix audit. For the prefix, any two of 151,157,167 work, and no singleton in the displayed bank works. The counts can be replayed by using the same legal-position masks at depth four for the ten listed primes, and taking the bitwise intersection along each of the two length-four windows of each accepted five-tuple. This audit concerns failures of a shorter window restored to the *shallower* bank, not incompatibility of 151 and 157 when the two primes are asked about five returns.
