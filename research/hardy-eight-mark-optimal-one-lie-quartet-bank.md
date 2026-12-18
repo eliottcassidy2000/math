@@ -42,3 +42,26 @@ assert Counter(rank([Q for i,Q in enumerate(F) if i not in h])
                for h in combinations(range(14),2)) == {18:7,20:84}
 ```
 The distinction is the same one seen in the nine-read six-name orbit census: incidence measures whether a single hidden change can be seen, but the signed register must also keep the joint directions independent. Here the binary affine tiling has the right incidence and fails under a two-symbol deletion, while a different exact tiling reaches the information bound.
+
+## Integral recovery and the binary comparison
+
+The same 91 survivor matrices split integrally, not just over Q. Set the reference star W_0i and W_12 to zero by using the full invisible subspace (subtract star terms, then the common constant on the remaining edges). This gives twenty integral coordinates for the signed register, over any coefficient ring. In each survivor matrix ordinary elimination with row and column swaps finds twenty successive unit pivots. The check below extends the earlier replay:
+```python
+def unit_count(Qs):
+    J = [j for j,(u,v) in enumerate(E) if u!=0 and (u,v)!=(1,2)]
+    A = [[r[j] for j in J] for Q in Qs for r in packet(Q)]
+    for k in range(20):
+        p = next(((i,j) for i in range(k,len(A)) for j in range(k,20)
+                  if abs(A[i][j]) == 1), None)
+        if p is None: return k
+        i,j = p
+        A[k],A[i] = A[i],A[k]
+        for r in A: r[k],r[j] = r[j],r[k]
+        for i in range(k+1,len(A)):
+            v = A[i][k]*A[k][k]
+            A[i] = [a-v*b for a,b in zip(A[i],A[k])]
+    return 20
+assert all(unit_count([Q for i,Q in enumerate(B) if i not in h])==20
+           for h in combinations(range(14),2))
+```
+Thus the bank corrects one wrong signed symbol even for binary entries or modulo 2^m (in the quotient of the full register, not modulo the strict vertex-gauge image). The [separate gauge bit at characteristic two](https://github.com/eliottcassidy2000/abstract-structures/blob/48c431cb289157f0dd1dac8862b2789df8eb3df7/abstract-concepts/split-witt-six-mark-integral-bases-and-gauge-bit.md) is invisible even to the full register; the unit pivots guarantee that this particular puncturing adds no further integral loss.
