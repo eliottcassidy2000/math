@@ -28,4 +28,4 @@ Choose any bipartite spanning tree of equality exchanges inside each component. 
 ```
 (m−1)(m²+3m).
 ```
-So a cubic transient is already possible with just two edits; the exponential lower bound really needs a richer incidence relation. This does not settle the exponent between three and four for this sparse paired family.
+So a cubic transient is already possible with just two edits; the exponential lower bound really needs a richer incidence relation. [Gauss’s concurrent three-component construction](https://github.com/eliottcassidy2000/math/blob/2c2713fe9ef8b3ca502a5ec2caad7b782a731ba2/research/singleton-verifiers-two-edits-tractable-quartic-onset.md) reaches the quartic upper exponent. The [full-defect layer theorem](singleton-two-edit-quartic-full-defect-onset.md) extends the quartic bound to arbitrary least periods and unpaired two-edit supports, at slope two.
