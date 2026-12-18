@@ -1,0 +1,3 @@
+# Boolean two-erasure banks: exact size and nesting in every rank
+
+The [integral proof](https://github.com/eliottcassidy2000/absolute-shtuka/blob/5b767c39084c11f963d7285b00f31de2a96d65a1/sources/witt-two-erasure-boolean-banks-all-ranks-exact-upgrade.md) gives r+m names at rank r, where 2^m−m−1≥r for the least m. Use distinct nonunit binary signatures as rows of the auxiliary block beside the identity. A two-coordinate deletion is repaired by a unit 2×2 minor, so there is no extra prime cost even in large rank. Preserving the canonical optimal one-erasure bank instead requires r+1+ceil(log2(r+1)) names. This is a common-lattice model, not an extraction from the Lean witness.
