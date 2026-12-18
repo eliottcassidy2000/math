@@ -1,0 +1,25 @@
+# Exact hot-lift census for cap-three Pascal gates
+
+At T binary gate sites, choose the T+1 initial integer heights arbitrarily in {0,1,2,3}, possibly after seeing the entire gate tape. Take the T double steps of the binary-gate model. The number of gate tapes admitting a hot final apex (height at least two) is exactly
+```
+1 + Σ_(d=1)^T 2^popcount((T−d+1) mod 2^ceil(log₂ d)).
+```
+For dyadic T=2^m this is **(3^m+3)/2 + m**. Thus at T=128 exactly **1,102** gate tapes can lift hot, rather than the 4,876 allowed by the path bound. Fair independent gates have exact success probability given by this count divided by 2^T, for worst-case choice of the height lane. This is not a claim about the primes.
+
+## Reduction to the last nonzero gate row
+
+A gate-one hot child can only be 2 from parents 1 and 3. Backtracking along larger parents shows a hot final apex needs a path of load at most one. The all-zero gate tape lifts using a single endpoint peak. By the [one-gate phase census](https://github.com/eliottcassidy2000/math/blob/cac8aeef373d25ae5a37613d52ab4c651f88e302/research/gilbreath-one-active-pascal-gate-exact-binomial-census.md), any load-one tape is a window of f_d(j)=binom(j−1,d−1) mod 2, with one active interval of length d. Its last nonzero row is an all-one gate row after d−1 steps, followed by all-zero gates.
+
+Set n=T−d+1 and P=2^ceil(log₂ d). Immediately before the all-one row there are n+1 heights. After it all heights lie in [0,2]. To get 2 at the final apex the latter row must be all extreme (0 or 2), and its scaled Pascal apex must be 1; this is the ordinary maximum-survival rule for absolute differences. To see that extreme-input condition, induct by looking at a parent that reached the maximum: all its points are extreme, and the one extra point of the opposite parent must also be extreme by the parity argument after scaling, or by following its endpoint through folds against extremes. This forces both pre-gate parities at each site to agree, since all children have even parity. If the pre-gate heights are all even, the uniform gate row gives zero throughout. If all are odd, let Q encode which of them are 3 rather than 1. The all-one row gives twice the XOR difference of Q, hence the final hot criterion is the order-n Pascal functional of Q. This is the [last active row criterion](https://github.com/eliottcassidy2000/abstract-structures/blob/5888ce60b29d395411dd53621e08ee30d4d833f8/concepts/local-update-global-read/gilbreath-one-gate-exact-height-three-lift-test.md).
+
+## Every admissible 3-coordinate can be toggled independently
+
+For d>1, a 3 can appear immediately before the all-one row only where the initial d−1 gates in its cone are all zero. Along a surviving exact-maximum path every gate visited is zero; nested zero Pascal constraints force each newly introduced gate site to be zero. Conversely on this all-zero cone a 3 occurs iff all d initial heights are extreme (0 or 3) and their Pascal parity is one. This is the [exact maximum-survival rule](https://github.com/eliottcassidy2000/math/blob/651616a9d205370f9a26e2a4eb1b1005059e7870/research/gilbreath-binary-lane-exact-maximum-survival.md).
+
+The period-P word f_d has one zero run of length d−1 per period, starting at phase 1. Therefore the potentially live 3 sites form one residue class modulo P among addresses 0,…,n. Their initial height blocks have size d≤P, so they are disjoint. Choose initial height parities binom(i,d−1) mod 2 and make them extreme, 0 or 3. The pre-gate row is all odd, because its parity is the (d−1)-st XOR difference of those initial parities, identically one. All potential 3 sites are now live. Disable any subset by editing one height from 0 to 2 or 3 to 1 inside each corresponding disjoint block. Such edits preserve the entire parity row but remove the maximum precisely from the chosen blocks. Thus **every binary Q supported on the potential class is realizable**. This is why a Pascal sum cannot be taken on the whole class without marking the actual surviving heights.
+
+A hot lift now exists precisely when that residue class meets the submask set of n. Since P is a power of two, its eligible residues are exactly the submasks of n mod P. They all occur among the load-one phases: the possible starts are s=−(T−d),…,1 modulo P, hence the potential class c=1−s ranges over 0,…,n modulo P. This proves the sum. At d=1 the all-one gate tape always lifts: use an initial 3 at the first site and 1 elsewhere; the subsequent zero-gate triangle carries the resulting first-site 2.
+
+For T=2^m, group d according to P=2^p. In that group the residues n mod P run from 1 to 2^(p−1), with sum of 2^popcount equal to 3^(p−1)+1. Summing and including d=1 and the all-zero tape gives the closed form. Independent cap-three enumeration through T=9 gives load-one hot counts 4,7,10,12,13,17,22 at lengths 3 through 9, agreeing exactly.
+
+The calculation characterizes existence of a height assignment on each gate tape, not typical behavior under an independent height distribution or a bound at the prime-2 wall.
