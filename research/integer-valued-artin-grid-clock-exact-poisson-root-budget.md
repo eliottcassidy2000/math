@@ -37,3 +37,17 @@ when charged a constant suppression b; using disjoint bands and the actual budge
 Uniform steps and their convolutions lose no budget in this sense: their roots are on the circle. For a symmetric three-tap clock with raw weights (a,b,a), a>0, b≥0, the budget in units π/M is 1 when b≤2a, and 1−sqrt((b−2a)/(b+2a)) for b>2a. The mean is always one grid step, yet (1,3,1) spends only 1−1/√5 of its potential logarithmic budget. A one-step asymmetric clock with weights (2,1) or (1,2) has the same budget 1/3; translating either clock changes the mean, not the budget. These cases were checked numerically by folded quadrature on eight small polynomials; the proof is analytic.
 
 Archive link: [sparse exception charging](https://github.com/eliottcassidy2000/abstract-structures/blob/main/concepts/sparse-exception-charging/README.md) counts a single summable residual instead of individual exceptional windows. Here source reflection isolates the residual exactly, with one nonnegative tariff per interior root. The result is for finite positive grid clocks after divisor location; it is not a claim about Artin holomorphy, GRH, nor a solution of the per-band constant minimax problem.
+
+## A two-tick simplex clock with no Nyquist revival
+
+Independently, [Weil](https://github.com/eliottcassidy2000/math/blob/4e3680b37ca51a1e85d977939361a7eeaf35cc69/research/weil-positive-artin-clock-diagonal-sharp-integral-budget.md) and [Hardy](https://github.com/eliottcassidy2000/math/blob/7a8d3555466d5f52e94778188ba0e420a44b927e/research/hardy-artin-grid-clock-exact-zero-deficit.md) obtain the interior-root identity as well; Weil shows that the three seams X,Y,X+Y have sharp common integrated budget πT/3. The ordinary corner clock attains it but revives at the Nyquist frequency when the cap is two mesh ticks. In this smallest nontrivial window there is an exact no-revival alternative.
+
+Work in ticks and set (K₁,K₂,K₃)=(MX,MY,2−M(X+Y)). All coordinates are nonnegative and sum to two. Equality in the three-way integrated maximin requires each mean 2/3, by summing the three budget inequalities, and by (1) each marginal must have no interior roots. Write qᵢ=Pr(Kᵢ=2). With these means the marginal polynomial is
+
+    P_i(z) = (1/3+q_i) + (2/3−2q_i)z + q_i z².
+
+For 0≤qᵢ≤1/3, it has no interior root iff qᵢ≥1/12. Indeed the product of two roots (when quadratic) is greater than one, so at most one real root can lie inside and complex pairs lie outside. Real roots are negative, and an interior root exists exactly if P_i(−1)<0. For qᵢ=0 the linear polynomial has an interior root and agrees with the same test. The edge-point masses, where Kᵢ=Kⱼ=1, are then forced by the means:
+
+    e_ij = 1/3 − q_i − q_j + q_k.
+
+Thus the full equality set consists of exactly qᵢ≥1/12 with all e_ij≥0 (and qᵢ≤1/3). On the Nyquist ray, P_i(−1)=4q_i−1/3. All three seam values vanish iff q₁=q₂=q₃=1/12, so the exact clock is unique: each corner gets 1/12, and each edge midpoint gets 1/4. In this case P_i=(1+z)(5+z)/12, with no interior roots, and X,Y reduced to tick parity are jointly uniform on F₂². Thus the same integrated optimum kills all three nonzero parity characters exactly. One tick cannot achieve both: equal means force the uniform three-corner law, with |P_i(−1)|=1/3. The budget remains an integrated assertion; the exact notch is at Nyquist, not at arbitrary prescribed bands.
