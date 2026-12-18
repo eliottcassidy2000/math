@@ -50,7 +50,7 @@ const bankSieve = function bankSieve(words,B,Q=1009){
    }
    return;
   }
-  const [p,w,T]=st[i];for(const k of T[Number(r%p)]){const z=r+w*BigInt(k);if(z>B)break;dfs(i+1,z);}
+  const [p,step,T]=st[i];for(const k of T[Number(r%p)]){const z=r+step*BigInt(k);if(z>B)break;dfs(i+1,z);}
   }
   dfs(0,0n);count+=local;probes+=tested;metrics.push([local,tested]);
  }
