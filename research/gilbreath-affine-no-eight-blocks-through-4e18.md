@@ -79,3 +79,28 @@ const small=primeList(1000);
 if(Math.max(...small.flatMap((p,i)=>p<=211?[small[i+64]-p]:[]))!==402)throw Error("small starts");
 console.log(ans);
 ```
+
+## Follow-up: the exact upper bound improves to 60
+
+Running the same sign-aware census at length 61 leaves 74 locally admissible shapes, and two concrete starts after the wheel through 211. Both have composite prescribed endpoints:
+
+| drift, low, high, mask | start | endpoint offset | divisor |
+| --- | ---: | ---: | ---: |
+| −30,252,1158,23 | 2077962123125406703 | 32196 | 241 |
+| −90,1308,1362,232 | 1384232184447536653 | 28698 | 263 |
+
+For small starts at most 211, the largest 61-gap span is 388, while seven complete blocks alone span at least 448. Neither candidate is represented as a genuine run. The ceiling is now **60** for the same marked family, not an attainment claim.
+
+Append this to the replay above:
+```js
+const lower=census(61).map(t=>lift(t,61));
+const last=lower.flatMap(r=>r.keep.map(s=>({t:r.t,s})));
+if(lower.length!==74||JSON.stringify(last)!=='[{"t":[-30,252,1158,23],"s":"2077962123125406703"},{"t":[-90,1308,1362,232],"s":"1384232184447536653"}]')throw Error(JSON.stringify(last));
+for(const [i,e,p] of [[0,32196,241],[1,28698,263]]) {
+ const [a,u,v,b]=last[i].t,E=[0];
+ for(let j=0;j<61;j++)E.push(E.at(-1)+((b>>(j&7)&1)?v:u)+a*(j>>3));
+ const endpoint=BigInt(last[i].s)+BigInt(e);
+ if(!E.includes(e)||endpoint<=BigInt(p)||endpoint%BigInt(p))throw Error("last veto");
+}
+if(Math.max(...small.flatMap((p,i)=>p<=211?[small[i+61]-p]:[]))!==388)throw Error("small starts 61");
+```
