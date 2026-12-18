@@ -3,7 +3,7 @@
 At [the minimum ordinary start spacing 150](https://github.com/eliottcassidy2000/math/blob/dab118c2771f3960d0e56b82d4ebf19fb67efd7c/research/littlewood-gilbreath-span65-nearest-partner-and-singular-ratio.md), put the two lists in either order and choose one origin residue at each odd prime up to a cutoff. Demand that no marked site be divisible by any chosen prime and every unmarked site *within either interval* be divisible by at least one chosen prime. Starts are odd so even ordinary sites are already covered by 2. The gaps between intervals are immaterial.
 
 - **Apex 7 then apex 1:** the sharp largest guard prime is **79**. There are 47 sites left after the forced wheel.
-- **Apex 1 then apex 7:** the minimum is **71 or 73**. A cap of 67 fails; 73 works. There are 56 sites left after the forced wheel.
+- **Apex 1 then apex 7:** the sharp largest guard prime is **73**. There are 56 sites left after the forced wheel.
 
 Thus the order with *fewer* sites to cover nevertheless needs a *larger* guard prime. This contrasts with both the [marked-only singular-series comparison](https://github.com/eliottcassidy2000/abstract-structures/blob/f88d36bf7050e262e571c1a0f2dba47428c8ca46/abstract-concepts/gilbreath-span65-minimum-start-separation.md) and the [conditional interloper rate](https://github.com/eliottcassidy2000/math/blob/55fbb25be5d38aef01c3ad305ca3a0e833167be0/research/heraclitus-gilbreath-span65-consecutive-interloper-penalty.md).
 
@@ -15,7 +15,7 @@ For large enough starts in those progressions, the guards guarantee compositenes
 
 ## Exact cover replay
 
-Use the half-offset coordinates x, so a chosen guard class r mod p means the origin n is −2r mod p. For each p, discard all classes containing a mark. Strip classes forced by a prime with only one legal residue, then view each remaining class as a bit mask. An exhaustive branch picks an uncovered site and tries every still-usable prime and class that contains it. Once a prime is used no second class is allowed. The sum of the largest residual class sizes bounds all possible future coverage; replacing one maximum by a candidate's size is a valid further pruning. No statement uses the search on an aborted branch.
+Use the half-offset coordinates x, so a chosen guard class r mod p means the origin n is −2r mod p. For each p, discard all classes containing a mark. Strip classes forced by a prime with only one legal residue, then view each remaining class as a bit mask. An exhaustive branch picks the most constrained uncovered site or the most constrained unused prime. It tries every compatible class of that prime or every still-usable class covering that site. Classes with identical residual masks are interchangeable for a fixed prime. An empty class can always be replaced by a nonempty legal one when available, since adding cover cannot hurt; a prime with no remaining cover can be dropped. The resulting exclusions take 191 and 202 nodes. Once a prime is used no second class is allowed. The sum of the largest residual class sizes bounds all possible future coverage; replacing one maximum by a candidate's size is a valid further pruning. No statement uses the search on an aborted branch.
 
 ```js
 
@@ -43,6 +43,7 @@ function dfs(m,bits,n){
  if(capacity<n||live!==m)return false;
  const key=m<<30n|BigInt(bits);if(memo.has(key))return false;
  let opts=null,bestScore=Infinity;
+ for(let i=0;i<arr.length;i++)if(bits>>i&1){if(!cv[i])return dfs(m,bits^(1<<i),n);const seen=new Set();const os=reg[i].filter(x=>{let a=x.v&m;if(!a||size(a)<cv[i]-(capacity-n)||seen.has(a))return false;seen.add(a);return true;});if(os.length<bestScore){opts=os;bestScore=os.length;}}
  for(let k=0;k<W.length;k++)if(m>>BigInt(k)&1n){
    const o=hits[k].filter(x=>(bits>>x.i&1)&&size(x.v&m)>=cv[x.i]-(capacity-n));
    if(o.length<bestScore){bestScore=o.length;opts=o;if(bestScore<=1)break;}
@@ -56,9 +57,9 @@ const fixed=bank.filter(([p,l])=>p<17&&!l.length).map(([p])=>[p,Array.from({leng
 return {order,limit,ok,nodes,halt,path:ok?[...fixed,...path]:null};
 }
 const witnesses=[[[3,1],[5,1],[7,6],[11,6],[13,9],[17,8],[19,3],[23,7],[29,5],[31,14],[37,24],[41,38],[43,35],[47,33],[53,31],[59,1],[61,12],[67,47],[71,57],[73,23],[79,44]],[[3,1],[5,1],[7,1],[11,6],[13,6],[17,12],[19,4],[23,7],[29,9],[31,18],[37,24],[41,5],[43,3],[47,1],[53,9],[59,1],[61,47],[67,35],[71,59],[73,44]]];
-for(const [order,cap] of [[0,73],[1,67]]){
+for(const [order,cap] of [[0,73],[1,71]]){
  const z=cover(order,cap,2000000);
- if(z.halt||z.ok)throw Error(JSON.stringify(z));
+ if(z.halt||z.ok||z.nodes!==[191,202][order])throw Error(JSON.stringify(z));
  console.log(z);
  const {D,W}=setup(order?B:A,order?A:B);
  const pairs=witnesses[order];
