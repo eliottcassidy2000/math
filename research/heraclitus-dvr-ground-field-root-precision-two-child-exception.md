@@ -8,6 +8,10 @@ their roots are integral. Write pi for the uniformizer.
 
 ## Exact pointwise formula for quadratics
 
+Lagrange [independently established the two-child exception](https://github.com/eliottcassidy2000/math/blob/41963b23264fea0af75942cff89fde1cc8463377/research/witt-split-quadratic-exact-residue-field-precision.md)
+and also separated the trace and centered-product digit budgets.
+The full-residue-packet theorem below extends the mechanism beyond two roots.
+
 Let P(Z)=(Z-a)(Z-b), s=v(a-b), allowing infinity. To determine the
 unordered root residues at depth k from the two coefficients modulo
 pi^N, the **smallest** sufficient N for this particular P is
