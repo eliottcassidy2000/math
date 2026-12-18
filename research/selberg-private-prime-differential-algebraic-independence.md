@@ -1,0 +1,21 @@
+# Private primes force differential algebraic independence
+
+**Unconditional transfer lemma.** Let F_1,...,F_k be absolutely convergent Dirichlet series on a right half-plane, with constant terms one and multiplicative Euler supports. Assume each F_i has infinitely many private primes p with a_i(p)≠0, and with *all* other series having trivial local factor at p. Then the functions are differentially algebraically independent over C(s): no nonzero polynomial in finitely many of them and their ordinary derivatives, with rational functions of s as coefficients, vanishes identically. Infinite overlap on other primes is allowed.
+
+**Application conditional on the proposed construction.** The [prime-colored Selberg transfer](https://github.com/eliottcassidy2000/abstract-structures/blob/64072ed9a939809d16ae36194b4ee0fb948c0845/concepts/coherence-vs-cost/selberg-thinned-prime-windows-disjoint-support-and-zero-strip.md) obtains ordinary algebraic independence from one active Euler variable per color, on the hypotheses of [Shaibat's proposed construction](https://hexagonmath.org/2612.03803v1). On the same hypotheses it gives the stronger differential independence. This proves a conditional consequence, not that the functions exist, or that they are automorphic.
+
+## Proof
+
+Suppose a polynomial relation uses derivatives through order R. Clear the rational denominators. For sufficiently large real part, all derivatives still have absolutely convergent Dirichlet series, because they multiply coefficients by fixed powers of log n. Expanding the polynomial relation gives a series Σ_n P_n(s)n^(−s), with P_n(s) polynomials of uniformly bounded degree. It has unique coefficients: if n_0 is the least n whose polynomial is nonzero, multiply by n_0^s and let real s→∞. The tail for n>n_0 is O((1+s)^D (n_0/(n_0+1))^(s−s_0)), bounding absolute Dirichlet coefficients at a fixed large s_0 across the finite polynomial coefficient series. That exponential bound cannot cancel a nonzero polynomial P_(n_0)(s). Hence the relation holds coefficientwise over C(s).
+
+For each i keep R+1 distinct private primes p_(i,j). Formally set all other prime variables to zero (equivalently, retain only monomials supported on the kept primes). This is an algebra homomorphism of the coefficient series; each coefficient of a product involves only its finitely many divisors. Write X_(i,j) for the surviving prime variables. The constant terms of F_i and its derivatives are 1,0,...,0. Their linear terms on the chosen private variables form the square matrix
+```text
+V_i(r,j)=a_i(p_(i,j)) (−log p_(i,j))^r,  0≤r,j≤R.
+```
+This is invertible: nonzero first prime coefficients rescale the columns of a Vandermonde matrix on distinct real nodes. Different i give independent blocks. Substituting all shifted jets (subtract 1 from F_i) therefore has invertible linear part in the full formal power series ring over C(s). In fact every nonzero polynomial survives: its lowest nonzero homogeneous term stays nonzero under the invertible linear part, and higher terms cannot cancel that order. This contradicts the coefficientwise relation.
+
+## Why infinitely many private primes are available in the conditional application
+
+A nonconstant entire function with completely multiplicative coefficients cannot be supported on a nonempty finite set of primes. Its Euler product would be a finite product of factors (1−a(p)p^(−s))^(−1), agreeing with the entire continuation by the identity theorem. Each active factor has poles and a reciprocal-factor product has no numerator zeros to cancel them. Empty support gives the constant function 1, incompatible with the proposed entire gamma completion. Thus each disjoint constructed support has infinitely many active primes. The same conclusion applies to any finite selection from the countable coloring in the cited transfer.
+
+The mechanism is a named-prime Vandermonde, not a count of samples in a cell. It is also different from both the [Gram interpolation](https://github.com/eliottcassidy2000/math/blob/3f239bae7e590e2a482fcfb1288690f9e599b548/research/selberg-exact-dyadic-prime-gram-control-tournament.md), which prescribes correlations, and the [full-Selberg GRH manuscript](https://hexagonmath.org/2612.03876v1), which addresses the position of zeros. Neither prime coloring nor independence supplies a Dirichlet GRH proof.
