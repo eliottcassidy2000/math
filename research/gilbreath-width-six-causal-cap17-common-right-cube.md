@@ -50,3 +50,25 @@ if(String(first)!=="13,15,13,13")throw Error("upper policy");
 console.log({maxOutputs,fullStates,first});
 
 ```
+
+
+## Minimal lower certificate inside the common-right cube
+
+One does not need all 32 strips. Encode a strip by the five-bit integer formed from its first five entries divided by two, leftmost bit least significant. The masks **3, 4, 5, 6, 7, 13, 18, 20, 22, 24, 25, 26, 27, 28, 29, 30** already defeat every word at cap 16. Sixteen is minimal *within this cube*. This is not a claim about minimal certificates from another right-boundary class.
+
+For every candidate drive, keep the list of pairs it fails to separate. A certificate must include both ends of at least one such pair for every list. Drives with exactly one collision force eight vertices outright. After their covered lists are removed and equivalent lists identified, 684 distinct obligations remain. At an uncovered list, branch on one of its inclusion-minimal sets of still-missing endpoints; this covers all possible completions. The cap-15 size search exhausts 54 distinct candidate sets. This is an arc-pair covering problem on the same marked strip vertices; keeping only individual posterior sizes would lose the locking information.
+
+```js
+
+const cube=Array.from({length:32},(_,i)=>[...Array.from({length:5},(_,j)=>2*((i>>j)&1)),1]);
+function obs(a,x){const c=a.slice();let z=0;for(let i=0;i<10;i++){for(let j=5;j>0;j--)c[j]=Math.abs(c[j-1]-c[j]);c[0]=Math.abs((x[i]??1)-c[0]);if(i>=5)z=z*32+c[5];}return z;}
+let jobs=new Map(),forced=0;for(let mask=0;mask<32768;mask++){const x=Array.from({length:5},(_,j)=>1+(j%2)+2*((mask>>3*j)&7));let S=new Map(),E=[];for(let j=0;j<32;j++){let z=obs(cube[j],x);for(const i of S.get(z)??[])E.push((1<<i)|(1<<j));if(!S.has(z))S.set(z,[]);S.get(z).push(j);}if(E.length===1)forced|=E[0];E.sort((x,y)=>x-y);jobs.set(String(E),E);}
+jobs=[...jobs.values()].filter(E=>!E.some(e=>(e&forced)===e));
+let calls=0;const seen=new Set(),w=[3,4,5,6,7,13,18,20,22,24,25,26,27,28,29,30].reduce((z,i)=>z|(1<<i),0);if(jobs.some(E=>!E.some(e=>(e&w)===e)))throw Error('16-strip witness');
+function pop(m){m>>>=0;m=m-((m>>>1)&0x55555555);m=(m&0x33333333)+((m>>>2)&0x33333333);return (((m+(m>>>4))&0x0f0f0f0f)*0x01010101)>>>24;}
+function dfs(M){if(seen.has(M))return false;seen.add(M);calls++;let lim=15-pop(M),best=null;for(const E of jobs){if(E.some(e=>(e&M)===e))continue;
+const r=[...new Set(E.map(e=>e&~M).filter(e=>pop(e)<=lim))];if(!r.length)return false;
+const minim=r.filter(e=>!r.some(f=>f!==e&&(f&e)===f));if(!best||minim.length<best.length)best=minim;}
+if(!best)return true;return best.some(e=>dfs(M|e));}
+if(jobs.length!==684||pop(forced)!==8||dfs(forced)||calls!==54)throw Error('lower check');
+```
