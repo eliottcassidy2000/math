@@ -49,3 +49,7 @@ for(const [a,b,c,sweeps] of [[325,494,6891,18],[260,403,5592,9]]){
  if(75*a+132*b!==13*c) throw Error("bad dual cost");
 }
 ```
+
+## Smaller trace-only presentation
+
+[An independent six-state construction](https://github.com/eliottcassidy2000/math/blob/b764be1e1a770b1b2b3565d1a3416df2ccfed8e3/research/collatz-square-mark-three-bit-exact-selective-quotient.md) keeps only a single maximal run and reduces to three added states. This does not contradict the forward-observer minimality above: that observer must classify every concrete starting residue, whereas a trace-only presentation needs just one realization of every permitted projected run. When all other transitions reset freely, any named run that is a contiguous subrun of another can be discarded from the generating bank. Thus the smaller construction preserves the same projected walks and prices; the depth quotient also answers the stronger conditional question with a specified residue at a marked entrance.
