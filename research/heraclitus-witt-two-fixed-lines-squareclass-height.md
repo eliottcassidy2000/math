@@ -29,3 +29,21 @@ For two fixed marks in the normal chart, the same lower bound holds. If the squa
 using |x|≤N/2; making the carrier primitive can only lower the height. In particular if |D| is prime and ≥max(1,N²/4), any admissible squareclass has minimum height exactly |D|: take A₀=1 and B₀=D. The lower bound |D| already holds with a single fixed line in this chart. Thus a determinant class that costs only Θ(sqrt(|D|)) without a marked line can require linear height with a mark. A third distinct line fixed pointwise would force a scalar projectivity, so only the trivial determinant class can survive.
 
 A finite replay checked the square-unit lift for 1,095 signed squarefree test pairs 2≤N≤30 and 0<|D|≤100. This is a marked stabilizer test, not a price for arbitrary fully prescribed relative frames: those generally are no longer freely selectable. The [S-unit overlap viewpoint](https://github.com/eliottcassidy2000/absolute-shtuka) separates global choice of a determinant unit from its reductions. Here the bracket N forces the two eigenvalues to use the **same** residue, explaining the extra square condition without claiming global shtuka descent.
+
+## Exact local singularity price when invertibility is relaxed
+
+Keep the pair fixed over Z_p and let e=v_p(N)>0. Require *(p)-primitivity*: at least one matrix entry is a unit, but the determinant may vanish modulo p. For a specified determinant squareclass, the exact minimum determinant valuation is:
+
+| prescribed class | minimum valuation |
+|---|---:|
+| odd valuation parity, any unit part | 2e+1 |
+| even valuation parity, odd p, square / nonsquare unit | 0 / 2e |
+| even valuation parity, p=2, unit 1 mod 8 | 0 |
+| even valuation parity, p=2, unit 3 or 7 mod 8 | 2 max(0,e−1) |
+| even valuation parity, p=2, unit 5 mod 8 | 2 max(0,e−2) |
+
+There is no extra constraint at e=0: use a diagonal carrier with determinant valuation zero or one as needed.
+
+For the proof, when both diagonal entries are nonunits, x is a unit and primitivity forces **exactly** v_p(b−a)=e. With different valuations, their minimum is e; the least possible sum of odd parity is 2e+1, attained by a=p^e and b=p^(e+1)U for the chosen unit U. With equal valuations t, write a=p^t A, b=p^t B. If t>0, one needs v_p(B/A−1)=e−t. If t=0, the congruence only demands ≥e, since a already supplies a unit. The unit class of AB equals the unit class of B/A. At odd p a nonsquare unit is never 1 modulo p, giving t=e; taking A=1 and a representative nonsquare B attains it. At 2 a unit of class 3 or 7 has difference from 1 of valuation exactly one, and one of class 5 gives exactly two. If that valuation is k, take t=max(0,e−k), A=1, and the corresponding odd B. Square classes use a=b=1. Unequal valuations with even sum are no cheaper (the first such sum is 2e+2).
+
+This local tariff is stronger than determinant parity, but its placewise minima **need not be attained simultaneously by an integral matrix fixing the rational pair**. For N=7 and D=11 the placewise determinant valuation minima permit |det|=11; the exact signed-factor condition already shows it is impossible. Thus the locally cheapest singularity profile and the globally cheapest marked carrier are different problems. The local table was checked over finite residues for (p,e)=(2,1),(2,2),(2,3),(3,1),(3,2),(5,1); the proof establishes every unit class and e.
