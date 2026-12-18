@@ -108,3 +108,29 @@ for(let r=1;r<=24;r++){
 }
 console.log('24 hexagonal radii and optimal translated clock horizons');
 ```
+
+## Odd harmonic orders: the matching atom count as well
+
+For an odd maximum gap index m=2k−1, the exact minimal number of atoms on any horizon is **3k²**. The orthogonality set is the anticode
+`0≤a,b≤2k−1, 1−k≤a−b≤k`.
+It has hexagonal diameter 2k−1 and cardinal 4k²−[(k−1)k/2+k(k+1)/2]=3k², so its named characters must again be orthonormal.
+
+Construct an exact clock on the mesh 2π/(3kv) by choosing i,j∈{0,…,k−1}, h∈{0,1,2} uniformly and using grid coordinates
+`x=3i+h, y=3j+((h+1) mod 3)`.
+A character indexed by (a,b) first vanishes on one of the k-grids unless both indices are multiples of k. If they are, divide by k. A nonzero difference in the required hexagon then reduces to a nonzero member of H_1, whose coordinate sum is nonzero modulo 3. The last three-way choice cancels it. Thus this is a minimum-atom clock. Its horizon is (2π/v)(2−1/k), the independent time optimum (though achieved with fewer atoms for k>1). Within this subgroup's translates the different choices of the relative residue are 0,±1 modulo 3; the latter minimize the largest residue sum at 3, while 0 gives 4, so the stated translated horizon is exact for this subgroup, not an unrestricted optimum.
+
+For m=2 the seven-atom result has since been strengthened by the [full seven-atom continuous rigidity argument](https://github.com/eliottcassidy2000/absolute-shtuka/blob/081188d50b8f0e2c6b8f8d6c755b802cfc9b815c/sources/artin-three-harmonics-seven-atom-rigidity.md); shorter clocks with additional atoms can and do exist. The generalized lower bounds here are **about atom count**, not claims that minimizing atom count always minimizes horizon.
+
+```js
+for(let k=1;k<=10;k++){
+ const m=2*k-1, q=3*k, angles=[];
+ for(let i=0;i<k;i++)for(let j=0;j<k;j++)for(let h=0;h<3;h++)angles.push([3*i+h,3*j+(h+1)%3]);
+ let count=0;for(let a=0;a<=m;a++)for(let b=0;b<=m;b++)if(a-b>=1-k&&a-b<=k)count++;
+ if(count!==angles.length||Math.max(...angles.map(([x,y])=>x+y))!==6*k-3)throw Error('odd size');
+ for(let a=-m;a<=m;a++)for(let b=-m;b<=m;b++)if((a||b)&&Math.abs(a-b)<=m){
+  let x=0,y=0;for(const [s,t] of angles){const u=2*Math.PI*((a*s+b*t)%q)/q;x+=Math.cos(u);y+=Math.sin(u);}
+  if(Math.hypot(x,y)>1e-8)throw Error([a,b,k]);
+ }
+}
+console.log('10 odd harmonic anticode sizes and grid laws');
+```
