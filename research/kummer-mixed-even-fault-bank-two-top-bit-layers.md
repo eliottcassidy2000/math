@@ -37,3 +37,14 @@ Take support {2,3} and menu {6,12}. In the top order the relation is sqrt(3)∈Q
 Both limits are attained: use top rows A,A,A+B and lower rows B,B. For the odd tag 3, all five slots are eligible. Use the ternary forms (1,0),(0,1),(1,1),(1,2),(1,0), whose distance is at least three because a nonzero input annihilates at most one projective direction, and no direction occurs more than twice. CRT supplies the two lists simultaneously. The reported register is the observable quotient of this menu, not a recovery of the cyclotomically invisible bit.
 
 These are distances of finite Kummer reports on the exponent register. They do not assert arithmetic primes in a specified height interval, or a result about the prime-2 leading wall.
+
+The five rows also have an explicit prime realization. In each row z is a named primitive root of unity of the given order modulo Q; the reported pair is (z^t₂,z^t₃).
+```
+order   Q       z       t₂,t₃     reported pair
+12      757     679      1,0         679,1
+12      109     101      9,4          76,63
+12      373     304      1,10        304,89
+6         7       5      4,5           2,3
+6       103      47      4,3          56,102
+```
+Trial division checks primality, and raising 2 and 3 to (Q−1)/order reproduces the two entries of each report. Testing z at order divided by two and by three certifies primitivity in all five rows.
