@@ -30,6 +30,15 @@ If there is no guard at ℓ≤Y outside B, every such prime has χ(ℓ)=1: zero 
 
 Together with Q≪x², choose η small enough to conclude the stated bound. Its exponent is about 0.30327. Equivalently, arbitrarily long prime prefixes on a fixed decorated rail require the translating site height to grow at least as N^(2√e−ε) for every fixed ε>0, with constants depending on the rail and ε.
 
+
+## Exact period density for the same guard bank
+
+There is also an exact local density, independent of the Burgess bound. For every prime p≥7 with p∤2aδL, both branches are fully sampled modulo p by any initial Lp indices. Write t=4aδ mod p. The x-classes avoiding p at all these sites are exactly those for which Δ_0 and Δ_0−t are both nonsquares (zero is a square for this test). As x runs mod p, Δ_0 is uniform. The intersection of the two square sets has size (p+1+χ_p(t)+χ_p(−t))/4 by the quadratic-character correlation in the original construction. Their common complement therefore has size
+```
+(p−3+χ_p(t)+χ_p(−t))/4.
+```
+For the good primes p≤Y, CRT makes the fraction of translations passing that bank an exact product of these counts divided by p. Its logarithm is −(log 4)·π(Y)+O(log log Y), with fixed omitted primes absorbed into the constant. This prices translations over a whole wheel period with two fully sampled quadratic rails. It is not a least-translation bound; that is why the individual-discriminant argument above is separate.
+
 ## Finite check on a depth-five rail
 
 Take a=b=30, c=0, δ=2, and S_i=binom(i,6) mod 2, which has period eight. On all 4,850 odd starts 301≤x<10,000 the following independent scan finds a prime with opposite nonzero discriminant signs and verifies the promised composite at an index <8ℓ. For x=1009, the two-quadratic guard at ℓ=7 finds the composite site 8211 at index 15. The longest prime prefix in this finite scan has nine sites starting from x=461; they are not consecutive primes.
