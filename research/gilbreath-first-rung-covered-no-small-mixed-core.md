@@ -1,6 +1,6 @@
-# A fully covered first-rung improvement needs at least four high-to-high cross reads
+# A fully covered first-rung improvement needs at least six high-to-high cross reads
 
-This sharpens [Euler's mesoscopic mixed-core obstruction](https://github.com/eliottcassidy2000/math/blob/418a04cb5af90e690ec693c904e7da6710281154/research/gilbreath-first-rung-covered-mixed-core-obstruction.md). At demand 2s−1 on two even shores of size s, a fully cross-covered bank with s+t crosses and t<s cannot beat the [exact minimum-cross cost](https://github.com/eliottcassidy2000/math/blob/3ebb6fdf4871f5d067acb2af5aa4bcdc7afa7d8e) if its high-to-high cross core has at most **three edges**. A bank also cannot improve if the shore supporting positive leaf omissions has only one cross-high vertex, regardless of its core size.
+This sharpens [Euler's mesoscopic mixed-core obstruction](https://github.com/eliottcassidy2000/math/blob/418a04cb5af90e690ec693c904e7da6710281154/research/gilbreath-first-rung-covered-mixed-core-obstruction.md). At demand 2s−1 on two even shores of size s, a fully cross-covered bank with s+t crosses and t<s cannot beat the [exact minimum-cross cost](https://github.com/eliottcassidy2000/math/blob/3ebb6fdf4871f5d067acb2af5aa4bcdc7afa7d8e) if its high-to-high cross core has at most **five edges**. A bank also cannot improve if the shore supporting positive leaf omissions has only one cross-high vertex, regardless of its core size.
 
 The refinement is a charge on **which** high vertices touch both a leaf omission and a high-to-high read. It rules out star forests at every possible fully covered excess, not just the earlier [sharp band through half-excess](https://github.com/eliottcassidy2000/math/blob/3f783a23e49ba757e20ebcb384ae1794682ec1f4/research/gilbreath-first-rung-covered-shores-sharp-to-half.md).
 
@@ -36,6 +36,15 @@ If b=1, E=0. Indeed the sole B high has A leaves (these exist since t<s) and any
 For b≥2 and H≤3, E≤1. If a<R the first bound again gives D−t≤binom(R,2). If a≥R and H=0 the second is enough. Otherwise m+Q≥1 (with no inactive vertices all H edges are counted in Q), so H+E−m−Q≤3. Integrality now gives D−t≤s/2−a−b+1≤s/2−R−1. Both comparisons imply D−t≤M, the claim.
 
 As a sharp direction for further search, the same inequalities imply that if an improving bank has a<R, then H≥2(R+1+b); if a≥R, it requires H+floor(H/2)≥2(a−R+b)+1. These are one-sided filters, not constructions or a complete solution of the remaining first-rung window.
+
+## The four- and five-edge boundary
+
+Suppose H is four or five. If a<R, the first bound still gives D−t≤M (b≥2 and E≤2). If a+b≥R+4, the second bound gives D−t≤M since its correction floor((H+E−m−Q)/2) is at most three. If a+b=R+3, we have b≤3 and m+Q≥ceil(H/b)≥2: each inactive A center can supply at most b high-high edges. The correction is then at most two, again insufficient. The only case left is a=R,b=2. A strict improvement now requires H+E−m−Q≥4 and 2(D−t)≥s−2R.
+
+* **H=4:** capacity H−Q≤2m forces m=2,Q=0,E=2. The two inactive centers share both B high neighbors. At least one B high has an A leaf, so both exceptions cannot be on B. An A exception and B exception would be adjacent, forbidden. Thus both inactive A vertices are exceptional and have u=1. The active omission-degree sum is consequently at most (R−2)(R−3)+2, by counting internal omissions within the active set and its incident omissions to the inactive set. But the exact active-center inequality before relaxation requires Σ_active u≥s−3R+4. This contradicts s≥R(R+1).
+* **H=5:** the same capacity yields E=2 and either m=2,Q=1 or m=3,Q=0. In the first case the two inactive centers again touch both B high vertices; both exceptions must be there as above. The active budget is at most (R−2)(R−3)+2 but has to be at least s−3R+5. In the second case the inactive cross degrees in the high core are 2,2,1, and only the first two can be exceptions on A. They touch both B high vertices; as before, the two exceptions must be precisely these two. For the third inactive A vertex let d_0=c−2. The remaining excess available to the active centers gives Σ_active u≤t−a−r−d_0=s−3R+6−d_0, while improvement demands at least s−3R+6. Hence d_0=0, and this nonexceptional vertex has u=0. The active omission-degree sum is then at most (R−3)(R−4)+2, another contradiction.
+
+Thus a fully covered improving bank in this regime needs at least six high-to-high reads, as well as at least two high vertices on the shore that may carry positive leaf omissions.
 
 ## Independent archive parallels
 
