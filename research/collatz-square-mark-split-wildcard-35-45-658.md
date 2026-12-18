@@ -1,5 +1,7 @@
 # The high-exponent wildcard is a ternary phase bank
 
+**Sharper prices on this same split graph.** An exact replay gives **25k+38h≥530m**, lowering the marked fraction to **below 16.081%** on Banthia's stated inputs. The first certificate below remains valid but is superseded numerically. The required change keeps the split states fixed and assigns the new weights in the replay at the end.
+
 This extends the [source-priced two-weight certificate](https://github.com/eliottcassidy2000/math/commit/de938308d8604d725cb2a5433424df6fe40c6114). In an ordinary positive Collatz cycle with k odd steps, h halvings and m square-sum marks the new bound is
 
     35k + 45h ≥ 658m.
@@ -42,3 +44,7 @@ and whenever the old code pushed one wildcard edge, instead push one for each j 
       if(d[t]-d[s]>35*g+45*(n-g)-658)throw Error("cheap");
 
 The relaxation settles on pass ten, without any reset relaxation. The source-allowance check then covers all possible reset destinations, including the named high classes. Summing over the marked cycle proves the result. In particular, the greatest potential drop no longer debits the cheapest high exponent; this is exactly what the [common-residue swap law](https://github.com/eliottcassidy2000/math/commit/bd9b9fb96fa57c457e785c0269d78fe109d36597) and [three-state inverse routing](https://github.com/eliottcassidy2000/math/commit/3403b2c907df9adb402bc4d35289f6e10d1f45de) warn against forgetting: a modulus can still identify the relative cost of a move when its full label is lost.
+
+## Stronger exact prices
+
+On the *same* split graph, replace the weights (35,45,658) in the code by (25,38,530). The global potential minimum is now -352, reached in wildcard classes whose source reset budget covers it; the exponent-2 minimum is -189. The paired allowance is 25·8+38·31−2·530=318. The reset allowance at exponent class A remains computed by g=max(4,(24−A)/2), h=max(24−g,A+g−1), now giving 25g+38h−530. The relaxation settles on pass nine. Verify the same class-by-class inequalities, changing the last bound to 318. These stronger prices are possible specifically because the relatively scarce low-exponent wildcard phases no longer inherit the most negative potential from another class. The numerical conversion uses (25+38·6815479227973696/4300088629776831)/530 < .16081.
