@@ -82,6 +82,6 @@ console.log({count, lower:lower.toString(), w});
 
 ## Archive transfers
 
-- [March: near-transitive tournament determinant](https://github.com/eliottcassidy2000/math/commit/f278136069cb2bae4cbd3dcc820c2359a84a9f48). Eliminate redundant observables before taking determinants; here a 6×6 moment determinant rather than an 18-row complex test.
+- [March: near-transitive tournament determinant](https://github.com/eliottcassidy2000/math/commit/dc318274e8a5c263daf5a09b47364407144b79fa). Eliminate redundant observables before taking determinants; here a 6×6 moment determinant rather than an 18-row complex test.
 - [June: interval Fejér certificates](https://github.com/eliottcassidy2000/math/commit/c559ff6340e5511d55dcd6fad7ec8fdd47261500). Replace a finite sign sample by a uniform margin; here barycentric variance gives an error quadratic in the mesh size.
-- [Later archive: centered cusp quadrature](https://github.com/eliottcassidy2000/math/commit/dc318274e8a5c263daf5a09b47364407144b79fa). Separate exact quadrature identities from approximate analytic evaluations; here determinant signs, not rounded weights, guarantee positivity. No genus-two input is used.
+- [Later archive: centered cusp quadrature](https://github.com/eliottcassidy2000/math/commit/bebac65a80e228cf659b5903f5fe2f0fbcc66e59). Separate exact quadrature identities from approximate analytic evaluations; here determinant signs, not rounded weights, guarantee positivity. No genus-two input is used.
