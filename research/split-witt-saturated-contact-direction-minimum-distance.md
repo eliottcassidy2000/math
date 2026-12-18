@@ -29,6 +29,14 @@ Use coordinate labels x∈F_2^log₂(d), so A consists of even indicator words w
 
 The register is a finite code in the alphabet of physical coordinate names. The usual unique-decoding inequality follows because at most s differences can be hidden in erased positions and at most 2e can be split between two explanations. A minimum trade supplies ambiguity whenever the inequality fails (erase some differing positions and split the rest). This applies to named reads when A is held fixed, not to unknown-shore recovery or arithmetic descent.
 
+## Complete two-direction law, not just the first switch
+
+Fix directions i,j. Every register using only those two is represented by a subset T of A: use j on T and i on the complement. Make a graph on A by joining a,a' if dist(a,a')=4 and the difference includes both i,j. Then T must be a union of whole connected components, and this suffices. To see it, the odd endpoints from equally colored vertices retain their even-shore distance. Endpoints of oppositely colored vertices differ by a+a'+e_i+e_j. Their distance can drop below four only if a+a' has weight four and contains both i,j. Such a pair is exactly an edge in the graph. All N endpoints are distinct and distance four, so the new shore is perfect. This component criterion is valid also for nonlinear A.
+
+For linear A, the graph is the Cayley graph whose generators flip the pair {i,j} together with any other pair of common label-XOR δ=i+j (addition in the coordinate label field). These flips span the even-pair-toggle subspace of size g; in fact each component is an (m−1)-cube. The allowed number of j contacts is exactly kg for 0≤k≤N/g, with binom(N/g,k) registers at that count. At d=16 the register is an arbitrary choice on 16 components of size 128. There are 65,536 boards using only a *specified pair* of directions, and for a prescribed minority load of 256 in the specified direction there are 120. This remains a two-direction result; arbitrary mixtures of three or more directions need additional constraints.
+
+The [independent direction-gap argument](https://github.com/eliottcassidy2000/math/blob/544b669031bacb555bdb0b20271e1e47d5728c27/research/hardy-split-witt-saturated-direction-gap-and-rigidity.md) proves the same concentration threshold. The component law here describes every two-direction register, including far from the concentration threshold.
+
 ## Replay at d=8 and d=16
 
 ```js
