@@ -29,7 +29,7 @@ For the example (4,8,16) with signs at offsets (1,±2,0), the terminal cubics ar
 
 ## Integer replay
 
-For integer grids integrate linearly on intervals cut at all ramp jumps; multiplying cubics by 4 clears the antiderivative denominators, and doubling each ramp clears half-integer centers. The comparison below is over integers, not floating-point tolerances.
+For integer grids integrate linearly on intervals cut at all ramp jumps; multiplying the cubic integrals by 12 clears the antiderivative denominators, and doubling each ramp clears half-integer centers. The comparison below is over integers, not floating-point tolerances.
 
 ```js
 const mod=(a,m)=>(a%m+m)%m;
