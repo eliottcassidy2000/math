@@ -28,6 +28,12 @@ These follow from −log det(I−XU)=Σ tr(U^k)X^k/k. At t=0 the device is one f
 
 The stable aliquot link at the local endpoint is `s(24)=36=6²` and `s(25)=6`; both involve the exact consecutive dimensions 24 and 25, but do not explain the Fourier bound. In the [archived aliquot Vieta carrier](https://github.com/eliottcassidy2000/math/blob/5d30998d85d21fc990caf5bc5dc71fc310b04005/04-computation/vieta_perfect_aliquot_carriers_s644.py), the actually transferable method is to preserve the full divisor function before subtracting. For example σ(33²)=σ(3²)σ(11²)=13·133=1729, and s(33²)=640. In the degree-25 proof it is the full local denominator before taking log that preserves the higher power marks. Product-then-log and product-then-subtract are different operations. The exact shared feature is that a first coefficient or an isolated common number is insufficient to determine the later register.
 
+## The exact tournament-GRH bridge in §6
+
+The paper's integrated prime-count argument uses the **same Mellin denominator s(s+1)** as the archived primitive-cube tournament ramp. This is more than shared numerals. Write R(x)=Σ Λ(n)(x−n)_+. Section 6 takes R(x+h)−2R(x+h/2)+R(x), whose coefficient at n is the nonnegative midpoint tent (zero outside the interval). Its pole main term is h²/4. Thus the numbers 1,−2,1, half the interval, and 4 all encode the switch from one smooth ramp to a compact window. For comparison the archive's dyadic quotient uses (2^s−2)/(s(s+1)) before a band average. Keeping the numerator is decisive: the first kernel is used to lower-bound unsigned prime counts; the archive needs cancellation of signed primitive character sums and cannot use positivity in the same way.
+
+In the article's conditional prime-count route, the line 11/20 produces the integrated error x^(31/20), while h=x^(4/5) gives h²=x^(32/20). That is one twentieth of exponent room. The 1/8 lower tent mass, 1/4 lower Mangoldt mass and final 1/16 prime-count constant come from successively reserving error slack, dividing by the tent height h/2, removing prime powers, then allowing log(2x)≤2log x. The trigonometric 3,4,1 coefficients are instead the exact nonnegative square 2(1+cos u)², used to exclude zeros on Re s=1. The contour radii 3/2,119/80,59/40,1/40,29/20 are nested analytic margins about 2+it: 119/80<3/2, 59/40<119/80, and 29/20+1/40=59/40. They are not resonance periods.
+
 ## Replay
 
 ```javascript
