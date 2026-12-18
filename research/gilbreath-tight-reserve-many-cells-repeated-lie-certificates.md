@@ -35,7 +35,7 @@ It suffices to have tq−2I* private majority sites, where I* is the smaller of 
 - For q=t remove a matching of floor(t/2) edges from K_t. The constraint is automatic on proper S; the full-set constraint follows from the number removed.
 - For q=t−1 (so t≥4) remove a spanning path of t−1 edges from K_t. The constraint is automatic up through |S|=t−2. For |S|=t−1 at least t−3 path edges remain inside S, which is at least ceil((t−2)/2), the number that must be missing from the clique. The full-set constraint is equality.
 
-So repetitions do not improve the cost for e=t−2,t−1,t in this range, and do improve it for e>t (except the trivial one-minority case, not in the theorem). At t=4,e=6, the optimum is 19 with repeated queries and 22 with distinct queries.
+Thus the distinct-read premium in this range is max(0,floor((t−1)(e−t)/2)). At t=4,e=6, the optimum is 19 with repeated queries and 22 with distinct queries.
 
 ## Adjacent-bank robustness without max-plus convolution
 
