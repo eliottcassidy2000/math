@@ -1,0 +1,21 @@
+# Feedback cuts the order-12 face decision from six reads to five
+
+[Euler's order-12 face decision](https://github.com/eliottcassidy2000/abstract-structures/blob/ef712f757ba2a6d88b8a94a8b6b4c8db3f594f6b/abstract-concepts/gilbreath-noisy-mixed-clock-face-sharp-doubling.md) needs six fixed reads to withstand one wrong whole report. The exact *adaptive* cost is five, with arbitrary allowed queries in the lower bound. More generally, in that construction the adaptive cost is **3t+2+f** for t wrong reports and f flagged erasures, versus 4t+2f+2 fixed. No physical prime is read twice.
+
+## An exclusive-witness decision lemma
+
+Suppose a yes instance x₀ has r no rivals x_i. For every allowed report some subset of the instances may differ from x₀, but **at most one** of the listed rivals differs in any report. A query distinguishes rival i if its output at x_i differs from x₀. Then under t adversarial errors and f erasures every deterministic adaptive decision needs at least
+```
+r(t+1)+t+f
+```
+queries in the worst case. If the yes condition can be checked by a conjunction of r reusable clean Boolean readings with enough fresh physical copies, the lower bound is attained.
+
+**Lower bound.** First erase f reports, then answer truthfully for x₀. On the all-truthful continuation, the algorithm cannot stop until each rival has been distinguished t+1 times; otherwise that rival can have produced the observed transcript with at most t lies. Let i be the last rival to receive its (t+1)-st distinguishing report on this continuation. Just before that report, every other rival has already been distinguished at least t+1 times and i has been distinguished t times. Now respond at the next t i-distinguishing reports with x_i's output, and answer all other reports as x₀. This is legal on x₀ with at most t lies. On x_i the transcript is also legal: only its t earlier distinguishing queries went against it. Therefore the algorithm cannot stop before it issues one more i-distinguishing query and hears the baseline response there. Distinguishing classes are disjoint, so these counts, with the initial erasures, give the lower bound. This argument uses the same baseline and does not require any combination of two rivals to be a legal instance. For t=0 the counting argument works directly.
+
+**Upper bound.** For each clean Boolean condition, query fresh equivalent reports until either answer has appeared R+1 times, where R is the remaining possible wrong-report budget. If the nonbaseline value wins, output no. If the baseline wins, subtract the number of dissenting responses from R and proceed. They were necessarily actual errors on the Boolean reading (a wrong whole report that preserves the bit is harmless; leaving it charged in R is safe). Each examined condition uses at most R+1 plus its dissent count. Dissent counts at the continued stages are charged against the global budget, and any at a final rejecting stage are bounded by the remaining budget. Hence at most r(t+1)+t nonerased queries and f further erased ones. This is a decision procedure and need not recover the full register.
+
+## Apply to the wheel face
+
+For support {2,3,5}, pins {2,3}, strict cap 4096, and auxiliary character orders dividing 12, the two no rivals have drift ratios 81 and 729 to the baseline. Euler proves that the first can only be seen by an order divisible by 3, whereas the second can only be seen by an order-4 query. Thus the disjoint-witness lower bound applies even if the physical reads retain nuisance coordinates, and even though the desired output is only a Boolean. The pure cubic and pure quartic readings from the same proof jointly test the face on the whole cap and admit fresh selecting primes. Hence r=2 is exact. In the one-error case, if the first condition is certified by two agreeing reads, the second still has its whole budget; if the first takes a third read with a dissent, the second needs just one.
+
+This is the decision analogue of [Erdős's exclusive-companion register recovery](https://github.com/eliottcassidy2000/math/blob/d8f25366f8b55cb8716f8d64ac5322e7470b99a6/research/gilbreath-kummer-adaptive-exclusive-companion-fault-budget.md), but the argument here needs only a star of individual opposing instances, not a full product of unknown values. It concerns finite wheel-phase sensing.
