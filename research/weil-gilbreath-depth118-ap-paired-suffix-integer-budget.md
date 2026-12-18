@@ -43,3 +43,7 @@ if(A[5]!==138n||B[5]!==29n||A[6]!==G-843n||B[6]!==G-221n||
 const t=(G+14n+7n)/8n,C=tail(2n*t-2n,t,6);
 if(C[5]>t-2n||C[6]>t-2n||8n*(t-1n)-14n>=G)throw Error("threshold");
 ```
+
+## Exact agreement of the whole parity array
+
+Use the next eligible start shift **210** on step 210 rather than the earliest shift 152. (The six offsets are 210,420,630,840,1050,1260; the [finite register](https://github.com/eliottcassidy2000/math/blob/463c483aee9eda43a2d326a24d29ae4df96f4ee6/research/weil-gilbreath-depth118-append-density-span-frontier.md) checks them.) Its half-gap tuple is (105,105,105,105,105,105). Both this tuple and the step-30 first placement consist of six odd values and use the identical old tape. Absolute difference reduces to XOR modulo two on the entire extended triangle, so **every parity report agrees**, not just at row six. The first mixed driver is now G−105 rather than G−843, a separation of 738; the corresponding integer slacks 208−G and 856−G differ by 648. The step-210 row-five driver is now zero. This pair has the exact same parity tape but strictly different integer budgets, and both still fail the row-six test.
