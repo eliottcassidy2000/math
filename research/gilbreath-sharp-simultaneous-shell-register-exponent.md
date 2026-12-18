@@ -57,3 +57,20 @@ There are gaps of length comparable to 1/q in [R_0,R_0+a_k], between consecutive
 * [November ribbon-transfer lattice/coset audit](https://github.com/eliottcassidy2000/math/commit/5a39e13d57f2207c8deb489d33eecce3ec68579d): keep the marked address through a coset rescaling rather than reading only the pooled volume. That rescaling taxes both height and width, giving σ+γ versus 1−γ.
 
 In the [exact signed pairing](https://github.com/eliottcassidy2000/math/blob/ad328118dda59fc49a421e5b1fcc2749548f3c46/research/gilbreath-primorial-sign-drift-pairing-exact-facet.md), the exponent-one facet should use its own smaller-support criterion before taking a relative asymptotic. With support size at least two it is covered by the same theorem, not by simply copying the bulk exponent; a singleton facet has a fixed log mesh. We do not estimate the numerical optimum ω, settle the critical line, or bound Gilbreath's prime-2 wall.
+
+## Exact criterion without a power margin
+
+This strengthens the strict frontier and generalizes [the simultaneous discussion's two-prime convergent criterion](https://github.com/eliottcassidy2000/abstract-structures/blob/fe31bc7eebc96a3fa2bb4dd762363360887981d4/abstract-concepts/gilbreath-two-prime-shell-exact-rotation-threshold.md) to any number of fixed named primes. For any τ>0 the following are equivalent:
+
+1. There is c>0 such that max_i ||qα_i||≥c q^(−τ) for all q≥1.
+2. The joint law holds in every unmarked shell with ℓ→0 and ℓ T^(1/τ)→∞.
+
+Condition 1 also guarantees the marked law uniformly along any sequence with T/m→∞ and (ℓ/m)(T/m)^(1/τ)→∞, for 0<ℓ≤1. At τ=1/d this is exactly simultaneous bad approximability; it is not asserted for these log ratios.
+
+For sufficiency, the frequencies qα for 1≤q≤H in the d-torus are c H^(−τ)-separated in sup norm, also from zero, by applying condition 1 to differences. Dyadic annuli of radius 2^j cH^(−τ) about zero have at most O(2^(jd)) such points by disjoint small cubes. For A>d, the finite-difference estimate therefore gives the *summed* bound
+
+    Σ_(1≤q≤H) |S_q| ≪ R^d (R H^(−τ))^(−A).
+
+Take H=⌈1/u⌉ and then double it repeatedly in the smooth Fourier sandwich. On the j-th doubled block the Fourier coefficient is O(u 2^(−Bj)), with any B>Aτ. The entire nonzero-mode contribution is O(u R^d (R u^τ)^(−A)), with constants depending on ε and f. This tends to zero relative to uR^d whenever uR^(1/τ) tends to infinity. The same spatial and depth sandwiches give the joint law in every residue class after the exact rescaling.
+
+For necessity, if condition 1 fails, take q→∞ with δ_q=max_i ||qα_i|| and q^τ δ_q→0. Set R_0=c'/δ_q with a sufficiently small fixed c'>0. The same strip argument leaves holes of width ≍1/q. Choose ℓ to be a fixed sufficiently small multiple of 1/q and center the window in one of the holes. Then ℓ→0 but ℓ T^(1/τ)→∞, while the normalized count is zero. This criterion covers the universal diverging-width regime at τ=ω; it does not settle a fixed constant multiple of the critical width.
