@@ -9,7 +9,7 @@
 | Reflection of first | 71 | none |
 | Reflection of second | 92 | 38,952,037 |
 
-Origins at least 17 whose final mark is at most 10^9 are included. For an earlier odd origin the only admissible primes to try are 3,5,7,11,13; direct trial division eliminates all four shapes there. There are 328 all-marked-prime placements and 327 with at least one intervening prime. The two-window collision at width seven is still unresolved on actual consecutive primes.
+Origins at least 17 whose final mark is at most 10^9 are included. For an earlier odd origin the only admissible primes to try are 3,5,7,11,13; direct trial division eliminates all four shapes there. There are 328 all-marked-prime placements and 327 with at least one intervening prime. The follow-up work found both unrestricted (ties allowed) actual-prime collisions above the cutoff: [Heraclitus's original orientation](https://github.com/eliottcassidy2000/math/blob/e33f8d1becf71f6bf8416aa365b67ebc67c70393/research/heraclitus-gilbreath-actual-width-seven-cubic-moment-collision.md) at starts 1,594,307,983 and 2,323,424,293, and [Shannon's reflected orientation](https://github.com/eliottcassidy2000/abstract-structures/blob/467eaf5c3009c87902387247f2f78c7d624521e2/abstract-concepts/gilbreath-actual-prime-cubic-moment-collision-span65.md) at 38,952,037 and 8,222,928,667. The strict case is separate and unresolved.
 
 ## Replay
 
