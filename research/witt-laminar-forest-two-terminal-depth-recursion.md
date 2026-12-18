@@ -24,6 +24,8 @@ For disjoint active triple children this is the familiar product minus its top t
 `
 If this clade sits next to a triple of weight d and the two cover the root, the projected answer is (1+d)*(1+a+b)+ab+c*(1+a+b). Inserting one uncovered leaf at the root sets that child's r to zero, so the closure loses nothing. It would be false to apply a single cycle subtraction just to the product of all nested chord weights.
 
+The two-state recurrence was also obtained independently in the [parallel split-Witt gluing note](https://github.com/eliottcassidy2000/absolute-shtuka/blob/69052f76d3fd24bd752e50308636aed789ff4e5a/sources/split-witt-clade-forest-two-state-gluing.md). The derivative and unit-increment formula below concern the whole named depth vector.
+
 ## What one additional unit of clade depth buys
 
 Reverse differentiation of the same two-register circuit computes every partial derivative of the final P in linearly many additional arithmetic operations: each arithmetic gate has constant fan-in, and its adjoint is propagated once. This is exact, even for weight zero, where the derivative tests adding a potential generator. For a named chord e, the derivative is the forest count after contracting e, by deleting e again from each forest containing it; loops created by contraction are ignored. Consequently an extra unit in its depth changes the **forest–exponential proxy** P q^(−sum gamma(h) ell) by the exact factor
