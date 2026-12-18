@@ -11,7 +11,7 @@ For the lower bound, any vertex of degree at most two can be reflected alone by 
 | 5,5 | 116,287 | 0 |
 | 5,4,4 | 267,132 | 0 |
 | 4,4,4,4 | 636,610 | 0 |
-| Total | 1,188,513 | 0 |
+| Total | 1,178,513 | 0 |
 
 Every tested candidate admits a two-partition grid obstruction. For a proposed row partition, place an edge in the crossing graph if its endpoints are in different rows. The connected components of the crossing graph give the finest possible column partition. The test is exactly that there are at least two rows and columns and every row-component intersection has size at most two. The short degree-three filter checks one explicit family of two-row cuts: if two adjacent cubic vertices have zero or two common neighbors, putting those two vertices on one side gives all crossing components at most two labels from each side.
 
