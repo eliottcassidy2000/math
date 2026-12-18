@@ -15,7 +15,7 @@ In both cases append the orbit of singleton bit 1, i.e. one copy of each cyclic 
 
 Lower bounds are short. Modulo complements, represent fair masks with bit 0 zero (in the full bank add the all-coordinate parity to remove bit 0; it is constant on the states). The exact orbit inventory below has one singleton (mask 1022) and eleven nine-orbits, with no three-orbits. The singleton alone cannot close two units of distance on a punctured closest pair. In the full bank there is a distance-four pair that agrees at bit 0, so the singleton cannot separate it at all (the replay tests this). A grouped punctured closest pair needs two changed groups. Hence at least a nine-orbit and a second orbit, and the construction attains 10.
 
-There is a sharper grouped law for target distance D=5 through 11: full cost 9(D−4), punctured cost 1+9(D−4). Rotation orbits represented by masks 2,62,94,110,158,174,182 each hit every full short pair (weight at most 10), as the finite check below verifies. The singleton adds back the removed bit. The full closest pair agreeing at bit 0 requires at least D−4 nine-orbits because the singleton is silent. Punctured the same lower bound holds, but at D−4 such orbits a closest pair that used bit 0 still needs the singleton or a further nine-orbit.
+There is a sharper grouped law for every feasible target distance D>4 (namely 5 through 15): full cost 9(D−4), punctured cost 1+9(D−4). All eleven nine-orbits each hit every pair, as the finite check below verifies. The singleton adds back the removed bit. The full closest pair agreeing at bit 0 requires at least D−4 nine-orbits because the singleton is silent. Punctured the same lower bound holds, but at D−4 such orbits a closest pair that used bit 0 still needs the singleton or a further nine-orbit. Distance 15 is the ceiling in both models of grouped orbit selection: the distance-four pair agreeing at bit 0 is silent on the only singleton and there are only eleven nine-orbits.
 
 ```python
 from collections import Counter
@@ -40,5 +40,5 @@ diff={u^v for i,u in enumerate(X) for v in X[:i]}
 assert any(x.bit_count()==4 and x%2==0 for x in diff)
 assert any(x.bit_count()==4 and x%2==1 for x in diff)
 assert all(any(sep(a,x) for a in orbits[r])
-           for r in (2,62,94,110,158,174,182) for x in diff)
+           for r,O in orbits.items() if len(O)==9 for x in diff)
 ```
