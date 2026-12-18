@@ -28,3 +28,14 @@ Delete all pair vertices covered by the given homogeneous progression packing or
 For the cyclic labels A=XXY, B=YYZ, C=ZZX, fixing the named A bank and the homogeneous progression packings in X,Y suffices to determine an entire candidate system. In X the uncovered pairs after subtracting A and the X packing must be the singleton ports of C, each of which has a unique named mixed triangle. In Y subtract the singleton ports forced by A and the Y progression packing, and decode B via even paths. Finally all holes in Z are named: apply the [unique signed progression inverse](./tournament-31-port-boundary-exact-signed-progression-fill.md) and require binary coefficients. Check all collisions. This transfers the [saturated rainbow patch](./shannon-named-steiner-137-saturated-clock-excluded.md) to arbitrary deficits while eliminating the entire branching over B for a fixed Y packing.
 
 Three archive readings keep the roles distinct: the [cyclic 31-site reserve](./tournament-31-physical-reserve-translation-only.md) names each physical pair, the [pair displacement closure](./riemann-named-31-reserve-143-pair-displacement-filter.md) sees parity only after projecting to steps, and the [progression-layer inverse](./tournament-31-port-boundary-exact-signed-progression-fill.md) forces the final binary state in a different clock. The new matching decoder uses incoming ports at their actual coordinates, not their residue inventory.
+## Physical footprint correction begins at five mixed blocks
+
+On an odd cycle a set of endpoints determines a matching uniquely if it determines one at all. Thus for exactly k outgoing mixed blocks there are precisely [x^k](1+5x+5x²)^31 admissible pair footprints in the short-pentagon clock, and [x^k]P_155(x) in either long clock, where
+```
+P_n(x)=r_+^n+r_-^n,   r_+ + r_- = 1,  r_+ r_- = −x.
+```
+This is the cycle matching polynomial (trace of the two-state transfer), with P_0=2 and P_5=1+5x+5x². The counts ignore incoming ports and progression geometry; unlike raw port inventories, they count actual marked footprints in one clock. The long and short clock counts are identical through four mixed blocks. At five, the long clock first leads, by exactly 31. In fact
+```
+P_155(x) − P_5(x)^31 = x^5 Σ_(j=1)^30 P_5(x)^(30−j) P_(5(j−1))(x).
+```
+The identity follows by iterating P_(5(j+1))=P_5 P_(5j)+x^5 P_(5(j−1)), the plus sign coming from the odd length 5. In particular the comparison is coefficientwise and the first difference is 2+29=31. At k=13, the two exact masses are 949714747951171875 and 949796750230536075, about four in a trillion of all 26-pair subsets of a clock. Do not treat that fraction as the rejection rate of actual progression leaves, whose distribution is not uniform. This is a physical counterpart to [Euler's 11-periodic inventory correction](./tournament-31-mixed-port-raw-inventory-quasipolynomial.md), not the same count.
