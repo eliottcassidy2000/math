@@ -63,3 +63,23 @@ for(let d=1;d<=15;d++){
 ```
 
 For provenance, translate and remove the 115 starters in the linked physical-reserve replay, then restrict to non-progressions: their 15 orbit representatives are exactly T. Changing a representative multiplies its column by a power of z, so the physical cokernel and evaluation test do not depend on that choice.
+
+## Exact progression-only placement census
+
+Fix the first **labeled** center at 0 to quotient by translations, and use the affine equation to force the fifth. The three remaining centers cost at most 31³ trials per inventory, less after collision checks. On the 378 sorted distance lists there are between **17,550 and 27,869** ordered collision-free center assignments up to translation, with the extremes realized for example at (1,1,1,10,15) and (10,11,12,13,15). Repeated distances are still labeled slots in the census; divide a list's count by the product of multiplicity factorials to count physical progression placements modulo translation. The translation action on a five-element set of triangles is free (31 is prime). This completes only the **five-progression prefix**, not the other 150 triangles.
+
+The collision check is exact: for each shared distance, equate the two edge midpoints. Equal distances d=e forbid at most three center differences {0,±d}; distinct distances forbid two if one is the other's doubled undirected distance, and zero otherwise. An independent analytical lower bound follows by a union bound on the center hyperplane: the difference of any two centers is uniform there (and remains uniform with first center fixed, since all remaining coefficients are units and there are at least two other free labels). The largest forbidden-difference sum among the 378 inventories is 15, so at least 16·31³/31=15,376 normalized assignments pass in every inventory. The exact replay sharpens this to 17,550.
+
+Append this to the arithmetic replay:
+
+```js
+const M=x=>mod(x,31),ids=Array.from({length:31},(_,i)=>i);
+const off=d=>[[d,M(16*d)],[d,M(-16*d)],[dist(2*d),0]], inv=[];
+for(let x=1;x<31;x++)inv[x]=ids.find(y=>M(x*y)===1);
+const census={},out=[];
+function test(v){let sum=v.reduce((s,d)=>s+C[d-1],0);if(sum%31)return;const F=v.map(d=>off(d));const B=v.map((_,i)=>v.map((_,j)=>F[i].reduce((m,[d,c])=>F[j].reduce((m,[e,f])=>e===d?(m|(1<<M(c-f))):m,m),0)));const w=v.map(d=>M(21*C[d-1])), k=inv[w[4]];let n=0,s0=M(-k*sum/31),s1=M(-k*w[1]),s2=M(-k*w[2]),s3=M(-k*w[3]);for(let x=0;x<31;x++){if((B[0][1]>>>x)&1)continue;for(let y=0;y<31;y++){if(((B[0][2]>>>y)|(B[1][2]>>>M(y-x)))&1)continue;for(let z=0;z<31;z++){if(((B[0][3]>>>z)|(B[1][3]>>>M(z-x))|(B[2][3]>>>M(z-y)))&1)continue;let u=M(s0+s1*x+s2*y+s3*z);if(((B[0][4]>>>u)|(B[1][4]>>>M(u-x))|(B[2][4]>>>M(u-y))|(B[3][4]>>>M(u-z)))&1)continue;n++;}}}out.push({v,n});census[n]=(census[n]??0)+1;}
+function rec(v){if(v.length===5){test(v);return;}for(let d=v.at(-1)||1;d<=15;d++)rec([...v,d]);}
+rec([]);
+for(const {v,n} of out)census[n]=(census[n]??0)+1;
+assert(out.length===378 && JSON.stringify(census)==="{\"17550\":15,\"19656\":15,\"20358\":15,\"21224\":15,\"21341\":1,\"21345\":2,\"21762\":15,\"21924\":15,\"21982\":30,\"23436\":30,\"23498\":15,\"23548\":15,\"24304\":30,\"26071\":30,\"26908\":75,\"27869\":60}");
+```
