@@ -1,0 +1,13 @@
+# Polynomial thinning in the one-window real-degree construction
+
+The [one-window Banach proof route](https://github.com/eliottcassidy2000/math/blob/1defc8222789be07de1a17442c8618ec380baab1/research/selberg-real-degree-nine-one-window-banach-gaussian-proof.md) extends to a polynomially sparse supported prime set. For fixed d>9 and
+`0<η<(d−9)/(2d)`,
+one can constrain the prime coefficients to a set B with |B∩[1,X]|=O(X^(1−η)/log X), preserving completely multiplicative coefficients, the real-degree completion, and a positive power of individual-prime decay. This makes no claim about lowering Shaibat's stronger degree threshold. In particular the supported set may thin polynomially in this weaker degree regime, different from the [stretched-log thinning of the mixed sampling estimate](https://github.com/eliottcassidy2000/math/blob/6c9481375af84ad90691278aa77b444c605eebfa/research/riemann-selberg-stretched-log-thin-sampling.md).
+
+On each dyadic block [2^j,2^(j+1)) retain every ceil(2^(jη))-th prime in increasing rank order. The ordinary PNT supplies the overall upper count. By the Guth–Maynard result used in the one-window note, every interval (x,x+x^h] with fixed 2/3≤h<1 has ≍x^h/log x primes for x large. The interval meets at most two dyadic blocks. The rank thinning keeps ≍x^(h−η)/log x primes, because on each block the discrepancy from its prescribed fraction is at most one and x^(h−η)/log x tends to infinity. No PNT in progressions and no lower occupancy of an arbitrary thin set is assumed.
+
+Average only those retained nodes in each right-hand interval. The weighted difference-kernel argument is unchanged except that the relative radius increment is O(x^(h−1)), so its uniform contraction requires 2β−1 < 1−h. A single retained prime receives at most O((log p)p^(−h+η)) of the measure; after the weight conversion this gives O((log p)p^(β−h+η)) times the input norm. Thus one must choose
+`(d+3)/(2d) < β < min(1−h/2, h−η)`.
+Put h=2(1+η)/3, balancing the two upper cutoffs, which then both equal (2−η)/3. The strict interval is nonempty exactly in the stated range of η. Everything else, including the contraction on the nonlinear Euler-coefficient vector and the test by paired Gaussians, takes place unchanged. The constructed function is not the constant 1: its first coefficient is 1 and its analytic value at 0 is 0. No lower bound is claimed on how many of the *available* prime coefficients are nonzero.
+
+This is the optimum of the two inequalities in this single-window weighted norm, not an impossibility result for other norms or for sparser supported Selberg examples.
