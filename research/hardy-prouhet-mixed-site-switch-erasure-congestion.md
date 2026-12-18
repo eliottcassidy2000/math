@@ -46,3 +46,43 @@ for(const v of V)for(const w of V)for(let i=0;i<=n;i++)for(let j=0;j<=n;j++){
 }
 
 ```
+
+## The example has a sharp 58-mark refinement
+
+At H=3, any solution with only seven templates has all seven early. The two heaviest start sites contain at least four; using those site losses and at most two more individual losses can leave exactly one template (or wipe them all out). A lone normalized polynomial cannot equal a unit in absolute value at every b≥2: its shift is determined at primes dividing b, and a constant unit would make the original unshifted stencil ±(1−z)^3, not a unit-coefficient stencil. Thus eight templates are necessary.
+
+Also at least five templates must have nonzero P(−1). If at most four do, target up to two by hitting a site on each and then erase the remaining at most two individually. All surviving jumps at radix 2 would be divisible by 3. Each parity template costs at least eight marks, and every other nonzero degree-two template costs at least six by Newton identities. This gives 5·8+3·6=58.
+
+The attaining layout puts six marks on one template at each doubled site (steps p,2p,3p). The other template at each doubled site and the single templates at 3 and 4 use eight marks, from distinct odd prime steps. Every large stencil's prime family is disjoint from each other stencil's step primes; only pairs of small stencils need not be compatible. The five large supports are disjoint, so at least one large stencil always survives; any second survivor pairs with it. A low surviving start can always be chosen in this pair. The explicit 218-slot layout below attains 58 marks, peak two and three contacts. The width is not asserted optimal.
+
+```js
+const e=2,f=2,H=3,starts=[0,0,1,1,2,2,3];
+const ck=x=>{if(!x)throw Error("certificate");};
+const primes=Array.from({length:500},(_,i)=>i).filter(p=>p>=5&&!Array.from({length:Math.floor(Math.sqrt(p))-1},(_,i)=>i+2).some(q=>p%q===0));
+const B=[],used=new Set(),occupied=new Set([...starts,4]);
+function support(T,a){let M=new Map([[a,1]]);for(const t of T){const N=new Map(M);for(const [x,c] of M)N.set(x+t,(N.get(x+t)??0)-c);M=N;}return [...M].filter(([,c])=>c).map(([x,c])=>{ck(Math.abs(c)===1);return x;});}
+for(const [idx,a] of [...starts,4].entries()){
+ let T=null,S=null,L=null;
+ if(idx<6&&idx%2===0){
+  for(const p of primes){if(used.has(p))continue;const u=[p,2*p,3*p],v=support(u,a);
+   if(v.every(x=>x===a||!occupied.has(x))){T=u;S=v;L=[p];break;}}
+ }else{
+  for(let j=0;j<primes.length&&!T;j++)for(let k=j+1;k<primes.length&&!T;k++)for(let l=k+1;l<primes.length&&!T;l++){
+   const u=[primes[j],primes[k],primes[l]];if(u.some(p=>used.has(p))||u[2]===u[0]+u[1])continue;
+   const v=support(u,a);if(v.every(x=>x===a||!occupied.has(x))){T=u;S=v;L=u;}
+  }
+ }
+ ck(T);L.forEach(p=>used.add(p));S.forEach(x=>occupied.add(x));B.push([a,T,S]);
+}
+const site=new Map;
+B.forEach(([, ,S],i)=>S.forEach(x=>site.set(x,(site.get(x)??0)|(1<<i))));
+let pairs=0,peak=0;
+for(const v of site.values()){let c=0;for(let w=v;w;w&=w-1)c++;pairs+=c*(c-1)/2;peak=Math.max(peak,c);}
+ck(peak===2&&pairs===3);
+const V=[0,...site.values()],n=B.length,all=(1<<n)-1;
+for(const v of V)for(const w of V)for(let i=0;i<=n;i++)for(let j=0;j<=n;j++){
+ const live=all&~(v|w|(1<<i)|(1<<j));ck((live&(live-1))!==0);ck((live&127)!==0);ck((live&234)!==0);
+}
+ck(B.reduce((a,[,,S])=>a+S.length,0)===58);
+
+```
