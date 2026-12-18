@@ -1,0 +1,25 @@
+# Cheap circular rainbow repairs cannot translate a packing
+
+**Theorem.** On an odd Mersenne clock of size N=2^m−1, allow the physical adjacent rainbow swaps, including swaps involving step one, but do not identify translated packings. Below the largest single-swap budget 2^(m−1)−1, every component of the cyclic-order graph lifts to exactly **N disjoint copies**. At the largest budget all physical packings are connected. In particular on the 31-clock a cap of three replacements gives **124 physical components**, not four or eight; the four is modulo translation, while the eight describes a fixed step-one edge with swaps involving it forbidden.
+
+## The transport is flat below the largest budget
+
+Use the [rainbow existence and uniqueness](https://github.com/eliottcassidy2000/math/blob/943903ca8541cafc2fcfad46ebd7623aa7b8702f/research/cauchy-odd-mersenne-every-rainbow-leave-cyclic-interval-proof.md) and the [cost formula and translation-quotient graph](https://github.com/eliottcassidy2000/math/blob/4c2661c101c5b24b1808ffd73ee9ac8ae9dda645/research/tournament-mersenne-rainbow-affine-census-and-trade-connectivity.md). Write d_i=2^i for the length of edge i. Track the integer displacement of the start of every edge along a sequence of swaps. When an adjacent pair i,j in that order is swapped, the displacements are +d_j for i and −d_i for j, and zero for all others. Hence the sum of displacements weighted by d_i is identically zero.
+
+For a forbidden pair i,j, let L(i,j) be the directed distance from the start of i to the start of j, always in {1,…,N−1}. A legal swap cannot reverse their order by crossing one through the other. More explicitly L(i,j) is the sum of the lengths on the half-open cyclic segment beginning at i and ending at j; changing one of its endpoints adds exactly the displacement of j minus that of i. This uses that the swapped pair cannot be i,j itself. Thus on any closed path of cyclic orders, the cumulative displacements at the two endpoints of every forbidden pair are equal **as integers**, not just modulo N, since the directed distance is the same at the beginning and the end.
+
+Below the largest budget all consecutive exponent pairs are forbidden (their even gap is m−1). These pairs connect the exponent labels. Therefore on a closed path all displacements equal a common integer D, and the zero weighted sum says ND=0. So D=0. Every cyclic-order path lifts from each physical translation by applying those exact swaps, and two lifts cannot connect different translations of a chosen base order. Choosing one path to each order in a quotient component now explicitly gives each of its N copies.
+
+At full budget take step one clockwise once through all the other steps in succession. The cyclic order returns and its physical start advances by N−1≡−1 mod N. This loop generates every physical translation. Since the quotient is connected, so is the physical graph.
+
+## A complete count at the cheapest nonzero budget
+
+For odd m≥5 the allowed pairs at budget three form a cycle on all m labels (stride 2). Let H be its complement. In the translation quotient the components are source-to-sink flip classes of acyclic orientations of H, by the cited trade-connectivity note. [Macauley–Mortveit's enumeration](https://arxiv.org/abs/0711.1140) gives T_H(1,0) classes. As H is connected, the standard chromatic specialization χ_H(x)=(−1)^(m−1)xT_H(1−x,0) gives this as (−1)^(m−1) times the linear coefficient of χ_H. The independent blocks in a proper coloring of H are singleton vertices or edges of the allowed cycle. The number of choices of j disjoint cycle edges is m/(m−j) binom(m−j,j): count the same matchings by their unpaired-or-paired blocks on a marked circular word, choosing j of m−j blocks to be pairs. With m−j blocks, the linear coefficient of the falling factorial of order m−j is (−1)^(m−j−1)(m−j−1)!.
+
+Thus the physical component count at budget three is
+
+    N sum_{j=0}^{floor(m/2)} (−1)^j [m/(m−j)] binom(m−j,j) (m−j−1)! .
+
+For m=5,7,9 the quotient counts are 4,174,11,016 and the physical counts are 124,22,098,5,629,176. At m=3 the budget three already reaches full connectivity. At any smaller-than-largest budget in any odd m, the physical count is N times the quotient count, including the cap just below the largest, where that gives N(m−1).
+
+Exact physical replay at m=5 visited all 744 packings using the swap update on the cyclic order and the physical start. It found 744,124,1 connected components at budgets 0,3,15. The proof is independent of that replay. This separates the [pinned path-complement components](https://github.com/eliottcassidy2000/math/blob/ba0ab86de0cc1588383d425f88a42a60f9549e8b/research/erdos-mersenne-rainbow-repair-components.md) from the unpinned transport. The reusable mechanism is a conserved weighted displacement plus a connected graph of pairs whose directed separation has an integer lift. It is a finite seam calculation, not a construction of an absolute shtuka or a Collatz descent claim.
