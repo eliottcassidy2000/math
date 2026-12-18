@@ -70,3 +70,15 @@ The parity only changes the fiber at the cone vertex. Its even fiber is still k[
     a·k[b] ⊕ c·k[b,e] ⊕ d·k[b,e].
 
 This follows by specializing the seven quadratic monomials from the odd presentation. The nilpotents in these fibers do not mean the full algebra is nonreduced: the algebra itself sits in the domain R[t]. In particular the parity distinction is localized to the common meeting point of the marked rays, not to the generic geometry of an individual ray.
+
+## Associated graded along the conic: 4 versus 13 relations
+
+[Euler's nine-generator normal-cone count for three marks](https://github.com/eliottcassidy2000/absolute-shtuka/blob/61a14f70fb0acc47b69950b2777ff3402b864e6c/sources/witt-conic-equal-tag-normal-cone-nine-generators.md) has a uniform presentation. Filter the tagged ring by ordinary divisibility by q. At layer j the normalized coefficient of q^j is a section on the conic of plane degree m−2j and common tag max(0,n−2j). The entire boundary ring survives at layer zero. Introduce three layer-one letters q₀,q₁,q₂ of plane degree two and tags 0,1,2. A positive boundary generator H has a one-tag-lower coefficient L_−(H) just as above, but now interpreted on the conic.
+
+The full normal-cone defining equations consist of:
+
+- the boundary relations (one in the even case, the six Veronese switches in the odd case);
+- q₀q₂=q₁²;
+- q_i H=q_(i+1) L_−(H) for i=0,1 and each positive boundary generator H (one if r is even and three if r is odd).
+
+To prove completeness, each monomial of layer j and tag n can transfer positive boundary tags into its q letters until the q letters are full or the boundary tag is zero. Reduce q₁² to q₀q₂. The q part is now uniquely determined by j and min(n,2j), and the remaining relations are precisely the boundary relations of the residual coefficient. The three q letters are minimal since no product with a positive-plane-degree boundary element can have plane degree two and layer one. Minimality of the boundary relations follows at layer zero. The transfer equations have distinct quadratic leading monomials after setting the unmarked boundary heads x,y,z to zero (F has positive degree), and their classes are independent of the q relation at layer two. The q relation remains necessary after killing all boundary variables. This proves the exact generator/relation pairs **(7,4) for even r** and **(9,13) for odd r**, compared with (6,3) and (8,9) before filtering. The extra degree-two generator is the zero-tag conic repair. The presentation forgets exactly the defect that made a plane-level pairing switch produce this repair without a separate generator.
