@@ -1,0 +1,13 @@
+# Halving the alphabet budget of a multi-label radical chain
+
+The [first exponential masked-gauge construction](https://github.com/eliottcassidy2000/math/blob/4383ce094217e84bf2fdf28a365f697f63133c34/research/masked-binary-gauge-multilabel-exponential-radical-depth.md) links special labels using signed counts (2,−6). The binary closure condition only constrains the *total* number of cross-half traversals. It does not require an even number for every individual special label: inside-half edges can absorb their distinct offsets. Thus (1,−3) works, with four special occurrences per link instead of eight.
+
+For a binary alphabet of size N≥8 let r=floor((N+10)/16) and pick r distinct cross-half increments s_1,…,s_r. Use a seed circuit with two positively traversed s_1 occurrences and r−1 linking circuits, each with one positive s_i and three negative s_(i+1). There are K=4r−2 special occurrences. Assign each its own pair of endpoints greedily: its endpoint in the first half has at most 2(j−1) forbidden choices at occurrence j, coming from used endpoints in the two halves. The bound N/2≥2K−1 is precisely 16r≤N+10. Within each circuit alternate the halves in which the special edges start; join successive occurrences by a same-half base edge. The wires close because each circuit has an even number of cross-half edges. All chosen endpoints are distinct, so each circuit is simple and the circuits are disjoint.
+
+Observe only the indicated orientation of each special edge, and both physical orientations of each base edge. All observed diagonals and comparisons have weight 1 except one positively oriented seed edge, with weight 2. The base two-edge circuits force their weights to 1. The other fundamental cycles give
+```
+k_(s_1)^2 = 2,     k_(s_i) = k_(s_(i+1))³.
+```
+These constraints suffice by the marked forest criterion. Therefore k_(s_r)=2^(1/(2·3^(r−1))) and any solution field has degree at least 2·3^(r−1), by Eisenstein. It is also attainable: all special weights are powers of this one root and vertex potentials propagate rationally in that field. The logarithmic growth constant in this lower bound is now log(3)/16, instead of log(3)/32; the author's upper bound 3^N still leaves a large gap.
+
+For link designs using one positive occurrence of the incoming label and q negative occurrences of the outgoing label, q must be odd for this two-half routing. The rate per special occurrence is log(q)/(q+1). Among odd q≥3 it is largest at q=3: log(3)/4>log(5)/6 since 27>25, and the real function decreases for q≥5 by differentiation. This proves optimality only within that elementary one-in/q-out routing grammar, not for arbitrary masks or packing algorithms.
