@@ -37,3 +37,9 @@ There is a uniform witness over F_p, not just over its algebraic closure, when N
     g = x(x-y) * product_(b in F_p^*, b!=1) (x²-b y²).
 
 The product before the x(x-y) factor is sum_(i=0)^(p-2) x^(2i)y^(2(p-2-i)), by the geometric-series identity. The middle coefficient of g is 1 from the x² term; the xy term has odd exponents and cannot contribute. All roots are distinct (including the root 0) and lie in F_(p²), a subfield of F_(p^a). Hence g divides x^N y-xy^N, giving the required degree-one relation. The binary monomial witness handles p=2. In particular the sharp expression applies over the prime field at the first p→p² step for every prime.
+
+## A prime-field obstruction at coprime depths
+
+For p>=5, suppose every prime divisor of a exceeds 2p-2 (for example a prime a>2p-2). The geometric optimum is then **not** attained over F_p. More quantitatively the saving is at most (p-3)^2.
+
+Indeed a degree-one relation with linearly dependent coefficients is a linear factor times a pure Nth power over the algebraic closure. Any degree-(2p-2) divisor is a power of a line or a (2p-3)rd power of a line times another line. Its required middle coefficient vanishes in both cases by Lucas. Independent coefficients give an equation Frob^a(z)=M(z) on the roots of g, for M in PGL_2(F_p). This equation has only simple roots on the projective line: Frobenius has zero derivative whereas M has invertible derivative. If b is the order of M, then every root satisfies Frob^(ab)(z)=z. Its degree l over F_p is at most 2p-2 and divides ab. Since gcd(l,a)=1, l divides b. Also b is either p or a divisor of p-1 or p+1, so gcd(a,b)=1. Choose t with at=1 mod b. On every root, Frob(z)=M^t(z). The latter equation has at most p+1 solutions (homogenize to degree p+1), fewer than 2p-2. Thus no degree-one pair exists: k0>=2 and the same kernel sum bounds the saving by (p-3)^2. The smaller prime-field optimum at those depths is not asserted.
