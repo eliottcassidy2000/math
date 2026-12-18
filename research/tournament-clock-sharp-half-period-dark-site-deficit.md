@@ -1,0 +1,24 @@
+# A material defect forces a missing dark phase
+
+This sharpens the [mixed-phase compression](tournament-clock-mixed-phase-dark-pole-compression.md) in a different direction: rather than counting tests, count how many material phases can pass them for a single oscillatory pole.
+
+Let (c_j=2-\lambda m_j) with positive (p)-periodic masses, and let (x_{j+1}=c_jx_j-x_{j-1}), (x_0=0,x_1=1). Suppose the period monodromy has trace zero. Then (x_{j+2p}=-x_j). Write (z) for the number of zeros in ([0,2p)), and (s) for the number of nonzero (c_j) in one period. At most one zero belongs to each phase: if (x_j=x_{j+p}=0), the real zero line would be invariant under a trace-zero determinant-one matrix, which has no real eigenline.
+
+**The sharp bound for a nonconstant profile is (z\le p-1). More precisely (s\le3(p-z)).** For (p\ge3) both parities attain (z=p-1), and the equality profiles are rigid: up to cyclic rotation, for odd (p) the only nonzero coefficients occur at positions (1,3) and are (a,-a), and for even (p\ge4) they occur at positions (0,1,2) and are (a^{-1},a,a^{-1}) for nonzero (a). These descriptions concern profiles at the selected pole; the zero at the designated gap start can be used as the Dirichlet origin.
+
+## Budget and rigidity
+
+The zero gaps on the (2p)-cycle are at least two. Let (n_2) count gaps of length two. Then (2p\ge 2n_2+3(z-n_2)). Each two-gap has midpoint coefficient zero by the recurrence, and these midpoints have distinct residues modulo (p), because their preceding zeros do. Thus (s\le p-n_2\le3(p-z)). In particular (z=p) forces all coefficients zero, i.e. constant masses (trace zero excludes `lambda=0`, for which the one-step map has trace 2 and so does every power).
+
+If (z=p-1), the gap word has either one gap 4 or two gaps 3, with all others 2.
+
+* For odd (p=2h+1), two 3-gaps cannot occur. Rotate so the first starts at 0 and the second at (3+2u), (0\le u\le p-3). The odd zeros (3,5,\ldots,3+2u) have phase coordinates (h+2,\ldots,h+2+u) upon dividing by 2 modulo (p); the even zeros occupy (u+3,\ldots,p), with (p=0) here. If (u<h), the first odd coordinate already meets this even interval; if (u\ge h), the odd interval reaches (p). In either case a phase repeats. With the unique 4-gap placed first, zeros therefore occur at (0,4,6,\ldots,2p-2). The two-gap midpoints force all but phases 1 and 3 to vanish. The equation (x_4=0) gives (c_3=-c_1), and (c_1\ne0) since (x_2\ne0).
+* For even (p\ge4), one 4-gap would put all (p-1>p/2) zeros on a single parity, impossible with distinct phases. The two runs of zeros separated by the 3-gaps have lengths at most (p/2) each, because each run has fixed parity. Their lengths sum to (p-1), so rotating the smaller run first puts the two 3-gaps at (0\to3) and (p-1\to p+2). The two-gap midpoints force all but phases 0, 1, 2 to vanish. The two 3-gaps require (c_1c_2=c_0c_1=1).
+
+Conversely, on the listed gap word the recurrence closes: crossing a 2-gap multiplies the first nonzero value after a zero by (-1); crossing a 3-gap multiplies it by minus the first coefficient inside that gap. The odd case has a 4-gap with multiplier (+1) and (p-2) two-gaps. The even case has 3-gap multipliers with product (1), and (p-3) two-gaps. Both give (x_{2p}=0,x_{2p+1}=-1). Hence the determinant-one period matrix squared has eigenvalue (-1), which forces trace zero (its eigenvalues must be (i,-i)). Taking (a=1,\lambda=1) gives strictly positive masses of exact period (p) in both families. For (p=2), coefficients (4/3,3/2) give trace zero and (z=1). Direct integer replay with (a=1) checked all 498 periods (3\le p\le500).
+
+## The full oscillatory band
+
+In the open band, if the projective order is finite (q\ge3), there is at most one zero per phase over (qp) sites. Indeed a nonidentity projective power before order (q) has no real eigenline. If the order is infinite there is at most one zero per phase on the entire line, so the density is zero. Consequently for any nonconstant profile of exact period (p\ge3) the largest possible *band* zero density is ((p-1)/(2p)); at (p=3) it ties the (1/3) order-three bound. For (p=2) the largest density is (1/3), attained with (c_1=4/3,c_2=3/4): trace (-1), (x_0=x_3=0). These are sharp asymptotic densities; taking the endpoint at an integer number of projective cycles gives finite dark-mark examples with exactly those respective numbers of sites per cycle. No estimate here applies at a band edge, where a real Floquet line can repeat after one period.
+
+The useful dictionary is between a positional density and a named phase budget. On a Gilbreath/Pascal lane one also has to retain the marked phase rather than just the total number of cold sites, but the linear proof above uses invertible transfers and real eigenlines. It does not transfer directly to absolute differences or establish a prime-wall bound.
