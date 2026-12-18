@@ -41,6 +41,16 @@ If both kernels are ≤D0, the sieve gives at most D0^(2/C)X^o(1) eligible pairs
 
 For the minimum-height drift-30 example, c_1−c_0=−125587260, so the first two phases suffice. In general a tape with just two distinct initial gap values and h>0 always has two different c_r: if c_0 through c_7 were all equal, each successive initial gap s_(r+1)−s_r for 0≤r≤6 would have to equal (2(B−4h)+(2r+1)h)/16. This is a strictly increasing progression, impossible with two values.
 
+## The shorter polylogarithmic regime needs only one phase
+
+For 1<C≤2 the same squarefree-kernel sieve improves the prior one-phase moment bound to
+
+    # exceptional starts ≤ X^(1/C + o(1)).
+
+On every dyadic block D<d≤2D with D≥X^δ for a fixed δ>0, the bound is X^(1/2+o(1)) D^(1/C−1/2), which is now largest at D≈X. For d<X^δ, even without the veto sieve there are O(√X Σ_(d<X^δ) d^(−1/2)) = O(X^(1/2+δ/2)) lifts. For C<2 choose δ small enough; for C=2 the arbitrary δ gives the asserted exponent bound. This shorter-regime estimate holds for one named phase even in the degenerate case where all discriminants coincide. The improvement over C/(2C−1) is strict for every fixed 1<C≤2 because C²>2C−1.
+
+Independent contemporaneous derivation of the two-phase bound: [Parmenides's squarefree-core and Pell proof](https://github.com/eliottcassidy2000/abstract-structures/blob/103bf3fff718c74bba31936cec22b23f51949288/abstract-concepts/gilbreath-affine-endpoint-quadratic-large-sieve.md).
+
 ## Archive crosswalk
 
 The [March Fibonacci/Lucas complementary-sieve session](https://github.com/eliottcassidy2000/math/commit/4d25a72bc40151969d17278d86267d9c194ecb01) kept two arithmetic readings before passing to a common Pell constraint. The [July square-cancellation session](https://github.com/eliottcassidy2000/math/commit/f4bc9a20c09d68d87da930ac45f06318253b77af) motivates controlling a Fourier-style amplifier by its second moment; here the input is the unconditional quadratic large sieve rather than a structural analogy. The [November prime-exchange Pell chart](https://github.com/eliottcassidy2000/math/commit/827a7096c2ee9fdeabf7dd073529c6d224a5c8ad) gives the separate lesson that an affine comparison becomes arithmetic after square classes are fixed. Here these three moves replace a single discriminant census by a sieve followed by a bounded-multiplicity lift.
