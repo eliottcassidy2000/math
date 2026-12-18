@@ -1,6 +1,6 @@
-# At length 32 and above, only the orthogonal two-hole obstruction survives
+# Every two-hole Hamming parity face completes at length 16 and above
 
-Let d≥32 be a power of two, N=2^(d−1)/d, and take N−2 centers on one parity face of the d-cube at pairwise distance at least four. Let W be the 2d uncovered vertices on the opposite face. If any coordinate is biased, the existing [biased-case theorem](https://github.com/eliottcassidy2000/math/blob/a240d8274f58ec3ea6c78860565743b9ae29b8aa/research/split-witt-two-hole-biased-completion-and-walsh-classes.md) completes the face. We prove that in the balanced case, **any nonzero pair correlation also forces completion**. The outstanding case has every column balanced and every distinct column pair orthogonal. This does not prove general two-hole completion.
+Let d≥16 be a power of two, N=2^(d−1)/d, and take N−2 centers on one parity face of the d-cube at pairwise distance at least four. Let W be the 2d uncovered vertices on the opposite face. If any coordinate is biased, the existing [biased-case theorem](https://github.com/eliottcassidy2000/math/blob/a240d8274f58ec3ea6c78860565743b9ae29b8aa/research/split-witt-two-hole-biased-completion-and-walsh-classes.md) completes the face. We prove that in the balanced case, **any nonzero pair correlation also forces completion**. We then exclude the entirely orthogonal case by the zero middle Walsh moment. It follows that every such parity face completes. In the associated mixed packing the exact five- and six-mark frontiers are 2N−5 and 2N−6.
 
 Use the [fourth-moment discrepancy-plane dictionary](https://github.com/eliottcassidy2000/math/blob/4b5b565dded6e682d8ed1265a3d171b9767dc053/research/heraclitus-witt-balanced-two-hole-three-walsh-classes.md). If correlations exist, the nonzero-correlation relation partitions columns into at most three even classes. Within a class orient columns so discrepancies have size four. Every four-row discrepancy is balanced in all coordinates. If there is only one class the existing one-class theorem completes the face, so we must rule out two and three classes.
 
@@ -12,11 +12,11 @@ Any discrepancy in a class of size at least three therefore has antipodal points
 
 ## Different classes use disjoint rows
 
-Take one four-row discrepancy E from each of two distinct coordinates in the first class, and one discrepancy F from a pair in the second class (so the four coordinate names are distinct). The fourth sign moment of those names, after orientation, is exactly
+Take a four-row discrepancy E from a pair in the larger class, and one discrepancy F from a pair in the other class (so the four coordinate names are distinct). The fourth sign moment of those names, after orientation, is exactly
 
     2d − 2|E symmetric-difference F| = 2d−16+4|E∩F|.
 
-Its allowed values are 0 and ±2(d−8) since the center sum is even and d≥32. The displayed expression is positive and at least 2(d−8), so it equals 2(d−8) and E∩F is empty. In particular the rows on which each class is nonconstant are disjoint from those of the other class.
+For d≥32 its allowed values are 0 and ±2(d−8) since the center sum is even. The displayed expression is positive and at least 2(d−8), so it equals 2(d−8) and E∩F is empty. For d=16 the extra value +32 would allow E=F. But the larger class has at least three names: using one of E's names and another name there gives E′ meeting E in exactly two rows. If E=F, E′ and F would meet in two rows, producing moment +24, which is forbidden at d=16. Thus in every case the rows on which each class is nonconstant are disjoint from those of the other.
 
 ## The two-class case is impossible
 
@@ -32,4 +32,28 @@ where each sum is over its whole class. Vary i,j to see r_i=r and s_j=s are cons
 
 Finally take the fourth moment of **one** coordinate in A and **three** in B. The A-active antipodal pairs contribute 2(a−2): when the named A coordinate is exceptional the product flips, and the two class majorities agree. The B-active pairs give −2(b−6): the base product is negative and exactly three named coordinates can flip it. The total is 8 because a=b. This is forbidden since the fourth moment is a multiple of 2(d−8)>8. Both remaining classes are impossible.
 
-The argument is entirely in the finite parity-packing model and retains labeled antipodal row-pairs rather than just weight totals. A doubled eight-cube frontier witness [preserves contacts](https://github.com/eliottcassidy2000/absolute-shtuka/blob/dbc08a89b02e490ef7b2eed493cdb45c474de29d/sources/split-witt-doubling-lift-preserves-named-contact-matching.md), but it does not by itself construct a two-hole exception at fixed deficit. The disjointness step above intentionally does not claim d=16: at that dimension the admissible fourth moment +32 permits two cross-class discrepancy planes to coincide.
+## Excluding completely orthogonal balanced holes
+
+Suppose instead the d columns are pairwise orthogonal. Fix a hole row u. Expanding the squared dot products of its sign vector with the 2d hole rows and using column orthogonality gives
+
+    Σ_(v∈W) (d−2 dist(u,v))² = 2d².
+
+The row u contributes d². Any other v at distance 2 or d−2 contributes (d−4)², so there is at most one such v since 2(d−4)²>d² for d≥16.
+
+Every character of size d/2 has sum zero on W, since its open-neighborhood multiplier is d−2(d/2)=0. Multiply those equalities by the values of the corresponding characters at u and sum. The resulting row sum of Krawtchouk weights is zero:
+
+    Σ_(v∈W) K_(d/2)(dist(u,v)) = 0.
+
+Normalize by K_(d/2)(0)=binom(d,d/2). At distance 2j the normalized weight is
+
+    (−1)^j binom(d/2,j) / binom(d,2j).
+
+For completeness, double count pairs of subsets of sizes 2j and d/2 with signed weight (−1) to the size of their intersection. Swapping the two orders of counting gives Krawtchouk reciprocity, and the coefficient of x^(2j) in (1−x)^(d/2)(1+x)^(d/2) is (−1)^j binom(d/2,j). Parity of the rows makes all distances even. The negative weights at distances 2 or d−2 have magnitude 1/(d−1). Every other negative weight has magnitude at most 15/[(d−1)(d−3)(d−5)]: the absolute coefficients are symmetric under j→d/2−j and decrease toward the middle, as their successive ratio is (2j+1)/(d−2j−1). Thus the total possible negative contribution in the normalized row is at most
+
+    1/(d−1) + (2d−2)·15/[(d−1)(d−3)(d−5)] < 1.
+
+Already at d=16 the right side is below 0.277, and it decreases thereafter. The diagonal contributes one, a contradiction. This rules out the last balanced case for all the stated dimensions. Together with [the eight-cube certificate](https://github.com/eliottcassidy2000/absolute-shtuka/blob/f04cb2f3850885f1d0832c9561df512bf84e0ee0/sources/split-witt-eight-shore-two-hole-completion-five-mark.md) this proves the two-hole assertion at every Hamming power d≥8.
+
+## Consequence for the five- and six-mark frontiers
+
+Suppose the two actual shores have N−a and N−b centers. If a shore completes to a perfect face, each center of the opposite shore has one unique neighbor in that completion. These contacts are a matching because distinct opposite centers are at distance at least four. At most a of them can touch the a added centers, so the number of real contacts is at least N−b−a and the number of unmatched centers on the combined shores is at most a+b. If a+b≤5 then one shore has deficit at most two and is completable (for deficit one apply [Euler's theorem](https://github.com/eliottcassidy2000/absolute-shtuka/blob/6b99cbd795b478e74ccf4e1d104bacb5d2f1d97e/sources/split-witt-one-hole-parity-face-rigidity.md)). Thus no bank of more than 2N−5 centers supports five marks, and none above 2N−6 supports six. Both exact frontiers are attained by taking two translated full Hamming shores with their contact matching and deleting respectively five or six partners from just one shore. This is a finite packing theorem, not a proof of any arithmetic gluing.
