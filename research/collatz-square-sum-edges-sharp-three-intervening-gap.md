@@ -18,6 +18,15 @@ modulo 16. For a=2 this gives y≡7 or 11; for a≥4 it gives y≡11 or 15. In b
 
 Thus the edges from y and w are always unmarked; the edge from u is unmarked whenever a≥4. Any possible pair with exactly two intervening moves must start at exponent 2 with y≡7 modulo 16 and prefix (2,1,1).
 
+## The only short-gap branch lands in the 144/1,440 rail
+
+For the remaining prefix (2,1,1), substitute the first edge sum R² and compute
+
+    x=(4R²−1)/7,   y=(3R²+1)/7,
+    w=(9R²+10)/14, u=(27R²+44)/28.
+
+In particular u≡17 modulo 27, and u is odd, so u=17+54t is **exactly** the positive join family. This does not say that the incoming path is one of the original two prefixes. It says that any possible two-intervening-move pair lands at the same marked exit site. Consequently the [join square test](./collatz-144-1440-actual-seeds-signed-join-and-square-exit.md) forces the next exponent to be 4 or 16 modulo 18. In particular, the entire two-intervening case has minimum total valuation 2+1+1+4=8; no claim is made that its two square equations have a simultaneous integer solution.
+
 ## Sharpness and the 144/1,440 test
 
     10,672,725 → 125,071 → 187,607 → 281,411 → 422,117 → 79,147
