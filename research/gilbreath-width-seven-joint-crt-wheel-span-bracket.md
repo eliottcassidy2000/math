@@ -6,9 +6,9 @@ The [sharp admissible minimum 150](https://github.com/eliottcassidy2000/math/blo
 |---|---:|
 | 3, 5, 7 separately | 150 (independently reproduced) |
 | 15 and 7 separately | 281–450 |
-| 105 | 281–2250 |
+| 105 | 341–2250 (lower endpoint from Hadamard's stronger search below) |
 
-The other comparison data remain unchanged: the endpoint gaps and span, exact first three moments, and all 21 signs. The distinguishing read is the integer apex. These are necessary-condition templates for odd primes, not claims about consecutive-prime realization. The lower cut in the table is finite; neither new minimum is claimed exact.
+The other comparison data remain unchanged: the endpoint gaps and span, exact first three moments, and all 21 signs. The distinguishing read is the integer apex. These are necessary-condition templates for odd primes, not claims about consecutive-prime realization. The lower cuts in the table are finite; neither new minimum is claimed exact. For 105, the direct replay here goes through 280, and [Hadamard's independent reduced search](https://github.com/eliottcassidy2000/math/blob/3105d4772e55361793be0843f258bbcaded62441/research/gilbreath-width-seven-merged105-exclude340.md) supersedes it through 340.
 
 ## Upper endpoints and the joint wheel
 
