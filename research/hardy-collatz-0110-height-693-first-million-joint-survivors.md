@@ -55,7 +55,7 @@ console.log({reports,stats,max,bound:String(bound)});
 
 On the [60-bit / 30-step primitive bank](https://github.com/eliottcassidy2000/math/blob/13743d3d31546b245615ffcca082e70dca8f7570/research/collatz-0110-plateau-60-by-30-primitive-joint-fence.md), the first **144,000** joint survivors all fail within **105 shortcut steps**. Descent accounts for 91,249 and a high odd site for 52,751. In particular its former first survivor 3,943,037,742,174,075,513,856 descends at step 79.
 
-The next allowed address of that finite bank is **t = 611060352707784658520624128**, corresponding to **m = 15017419228146515767802858595067**. All smaller parameters are now excluded in this chart at the specified cap. This does not decide whether the next address also fails. For the stronger replay, take only the definitions of exact and reverse from the pinned depth-27 source, stop before its const A=exact, and append the code below followed by the previous heap block with the count set to 144000. Expected stats are [0,91249,52751], longest [105,103], last checked 611055008334153407362026496, and next 611060352707784658520624128.
+The next allowed address of that finite bank is **t = 611060352707784658520624128**, corresponding to **m = 15017419228146515767802858595067**. All smaller parameters are now excluded in this chart at the specified cap. This does not decide whether the next address also fails. For the stronger replay, take only the definitions of exact and reverse from the pinned depth-27 source, stop before its const A=exact, and append the full code below. Expected stats are [0,91249,52751], longest [105,103], last checked 611055008334153407362026496, and next 611060352707784658520624128.
 
 ```js
 const A=exact(60,693n,100n,1n<<24n,20_000_000), back=reverse(30,693n,100n,1_400_000);
@@ -64,4 +64,28 @@ const P=2n**60n,Q=3n**30n,turn=P*Q;
 function inv(a,b){let c=1n,d=0n,m=b;while(b){const q=a/b;[a,b]=[b,a-q*b];[c,d]=[d,c-q*d];}return(c%m+m)%m;}
 const I=inv(P,Q), G=back.R.map(x=>x[4]*I%Q).sort((x,y)=>x<y?-1:x>y?1:0);
 function next(x){let a=0,b=G.length;while(a<b){let c=(a+b)>>1;if(G[c]<x)a=c+1;else b=c;}return a<G.length?G[a]:G[0]+Q;}
+const H=1440,M=693n,D=100n;
+function step(z){return z&1n?(3n*z+1n)/2n:z/2n;}
+function screen(t){const m=25339n+24576n*t,p=2n*m-5461n;let a=m,b=p;
+ for(let i=0;i<=H;i++){
+  if(a<m||b<m)return [i,0,String(a),String(b)];
+  if(((a&1n)&&D*a>=M*m)||((b&1n)&&D*b>=M*m))return [i,1,String(a),String(b)];
+  a=step(a);b=step(b);
+ }
+ return [H+1,-1,String(a),String(b)];
+}
+const heap=[];
+function push(x){let j=heap.length;heap.push(x);while(j){let i=(j-1)>>1;if(heap[i][0]<=x[0])break;heap[j]=heap[i];j=i;}heap[j]=x;}
+function pop(){const r=heap[0],x=heap.pop();if(heap.length){let j=0;while(2*j+1<heap.length){let i=2*j+1;if(i+1<heap.length&&heap[i+1][0]<heap[i][0])i++;if(heap[i][0]>=x[0])break;heap[j]=heap[i];j=i;}heap[j]=x;}return r;}
+function successor(f,T){const k0=T<=f?0n:(T-f+P-1n)/P,v=(f*I+k0)%Q;return f+P*(k0+next(v)-v);}
+for(const row of A.leaves){const f=BigInt(row[0]);push([successor(f,1n<<24n),f]);}
+const reports=[], stats=[0,0,0],max=[0,0];let bound=0n;
+for(let i=0;i<144000;i++){
+ const [t,f]=pop(),z=screen(t);stats[z[1]+1]++;
+ if(z[1]<0){reports.push([i,String(t),z]);break;}
+ if(z[0]>max[z[1]])max[z[1]]=z[0];bound=t;
+ push([successor(f,t+1n),f]);
+ if([0,1439,9999,49999,143999].includes(i))reports.push([i+1,String(t),String(heap[0][0]),z[0],z[1]]);
+}
+if(stats.join()!=="0,91249,52751"||max.join()!=="105,103"||String(bound)!=="611055008334153407362026496"||String(heap[0][0])!=="611060352707784658520624128")throw Error(JSON.stringify(reports));
 ```
