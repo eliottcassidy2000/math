@@ -39,6 +39,12 @@ For k≥3, add k−3 fresh named vertices to every triangle of the binary Paley(
 
 Examples of the first possible budget above the box are 12, 24, 48, 96 at arities 3, 4, 5, 6. The extension is not a transfer of the tournament orientation: the retained hyperedges are the named triangle products. Nor does this select a quotient for the arithmetic witness.
 
+## Equality with only decomposable outputs: filtered rigidity
+
+The argument also classifies the sharp quotients in the case when **every nonzero** member of W is decomposable. At dimension 3·2^(k−1), the multiple-output case forces W to have dimension two (equality in degree k) and its two supporting spaces to meet in dimension k−1 (equality in the rank sum). Equality in degree one leaves exactly k+1 named linear directions after a change of basis. The contraction spaces force the associated graded to be the square-zero box on k+1 variables modulo uv, where u and v are the two unshared axes. Indeed the quotient by uv has precisely the joint contraction dimensions in every degree, and its surviving monomials pair against one or both of the displayed top forms. Thus it accounts for every graded relation.
+
+This stratum is filtered-rigid. In the actual quotient choose lifts of the two axes and the k−1 common variables, with uv initially in J³. Suppose uv first survives in degree d≥3. Its leading term in the graded glued box is killed by both u and v: multiply the relation by either lift and use the exact square-zero relations. A common-only degree-d monomial is not killed by u or v (if no such monomial exists, the conclusion is automatic). Therefore the leading term has the form uP+vQ, with P,Q of degree d−1 in the common variables. Replacing v by v−P and u by u−Q kills it at that degree, since \(2d-2\ge d+1\). Iteration kills uv entirely, without changing any linear image. Squares still vanish, so the resulting map from the graded glued presentation is a surjection of equal-dimensional algebras. This extends the [filtered glued-box calculation at k=3](https://github.com/eliottcassidy2000/math/blob/a0a9e7464b0c04acd899eb9ad00f4150ac2c297e/research/paley-seven-filtered-rigidity-and-labelled-optimum-count.md). It does not assert rigidity of every sharp quotient with a nondecomposable top form.
+
 ## Finite replay for the limiting forms
 
 For every 2≤l≤k≤7, verify all graded contraction ranks of the two-term form exactly over F₂, independently of the dimension argument.
