@@ -27,6 +27,15 @@ Indeed, put m_0=B_i(1,1)/B_i(0,0), m_1=B_i(1,0)/B_i(0,1), U_i=sqrt(m_0 m_1), V_i
 
 In particular a chain of rational diagonal gauges B_i(x,z)=g_(i+1)(z) S_i(x XOR z)/g_i(x) can have every bond nonsymmetric yet all interior fields cancel. Only the two endpoint unary weights survive, so every fold again takes linear rational arithmetic time. It is the total field on the marked site (including the two named ends), not local nonsymmetry by itself, that controls the cost after this gauge change.
 
+## Measure the active rank in linear time before building the bank
+
+Reduce the active site set S modulo P. If it splits into S_0,S_1 by the half-period H=P/2 (subtract H from the second half), the exact projection rank satisfies
+```
+r(P,D,S) = r(H,D,S_0 union S_1)                         if D≤H,
+         = |S_0 union S_1| + r(H,D−H,S_0 intersect S_1) if D>H.
+```
+At degree zero it is zero; at full degree it is |S|. In the first case a codeword is (u,u), so both halves read the same register. In the second it is (u,u XOR v), with free u. At every read position in the union there is one unconstrained read coming from u, whether that position appears in one half or both. Where it appears in both, the XOR also reads v; nowhere else is v constrained. This proves the recursion and can select physical representatives by taking one read in the union and the independent extra reads in the intersection. The dyadic widths decrease geometrically, so the rank can be priced in O(P) time on the active bit masks, before committing to an arithmetic strategy. A singleton read is not the same resource as two reads whose XOR reaches the next Pascal layer.
+
 ## Replay
 
 The exact rational replay checks the endpoint polynomial against all cooling words of lengths 2 through 9, with asymmetric and zero bond entries. The signed independent code evaluation used for each monomial is separately verified in the cited increment note.
