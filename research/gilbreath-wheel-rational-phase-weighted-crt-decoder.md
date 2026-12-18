@@ -1,0 +1,19 @@
+# Marked wheel reports reconstruct a rational phase with weighted errors
+
+[Euler's weighted CRT fault rule](https://github.com/eliottcassidy2000/math/blob/44cd387931e9e51d01e3985eca3ceaed3c891472/research/gilbreath-large-prime-support-weighted-crt-faults.md) gives uniqueness for signed integer drifts. This extension does not enumerate smooth drifts and allows both numerator and denominator of the normalized phase to vary. The actual parameter recovered is the rational D=(V−U)/h in the mask-23 chart (change its sign for mask 232), not the three raw physical quantities. Distinct physical configurations with the same D are intentionally not distinguished.
+
+Assume D=a/b in lowest terms, |a|≤A, 1≤b≤B, with b coprime to the sampled primes. At primes above 18000 the [support injectivity theorem](https://github.com/eliottcassidy2000/math/blob/94f6110da676428331ad9609218e8c45244dde25/research/gilbreath-full-support-injective-large-prime-forty-six-bank.md) produces the residue D mod p. An invalid support (no parameter gives it) may be flagged and charged as an erasure. Let P be the total bank prime product, E a bound on the product of erased primes, and F a bound on the product of wrong but unerased reports. If
+```
+P > 2 A B F² E
+```
+the true D can be recovered by ordinary continued fractions of a single CRT integer. Once supports have been converted to residues, the decoder runs in bit-polynomial time. This is a direct half-distance decoder in a structured case of [Chinese remaindering with errors](https://people.csail.mit.edu/madhu/papers/1999/grons-journ.pdf), not a new general list-decoding theorem.
+
+**Algorithm and proof.** Let M be the product of unerased primes and X the residue representative in [0,M) from CRT. Let f divide M be the actual product of the wrong primes. Because M/f divides bX−a, the integer k=(bX−a)/(M/f) satisfies
+```
+X/M − k/(bf) = a/(bM).
+```
+Here 2Abf²<M, so the right side has absolute value <1/[2(bf)²]. Reducing k/(bf) only decreases the denominator. It is therefore a convergent of X/M by Legendre's criterion (if equal, it is the final convergent). For each convergent u/v with v≤BF, form the rational candidate (Xv−Mu)/v. Reduce it, and retain it only if it satisfies the height limits, has denominator a unit at sampled primes, and disagrees with the reported residues on a prime product at most F. Test the extra candidate constraints if desired. This finds the true a/b. There cannot be two retained values: on their joint matching primes the product is at least M/F²>2AB, but would divide the nonzero determinant ab'−a'b of magnitude at most 2AB. All arithmetic can use Euclid and integer comparisons.
+
+**Exact obstruction for any fixed bank.** For two distinct allowed normalized candidates let Δ be the set of primes on which their residues differ. They admit a common received transcript under the same product budgets if and only if Δ admits a three-way partition into flagged, first-only-changed and second-only-changed positions, with products at most E,F,F, respectively. Necessity follows by assigning each nonerased disagreement to a side on which the report was corrupted, dropping redundant corruptions. Sufficiency follows by erasing the first set and choosing the opposite candidate's report on each of the two changed sets. This uses the actual disagreement set rather than just the determinant bound. For a finite candidate family it is an exact design condition.
+
+**Example.** Use p=(18013,18041,18043,18047,18049), |a|,b≤10000, with 18049 erased and the residue at 18041 changed by +1. For a/b=−731/1559, the four delivered coordinates give M=105818212964949193 and X=70635756772806314. Here F=18041 and M>2·10000²·F². The convergent 18774609/28125919 of X/M gives X−M·18774609/28125919=−731/1559. Exact replay uses Euclid for CRT and the standard recurrence for convergents, with no hypothesis about prime occurrence.
