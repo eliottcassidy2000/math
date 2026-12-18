@@ -22,7 +22,7 @@ First increasing witness: (6,12,12,12,6,12,6,6,16), starting at 41,609,371. Firs
 
 ## The alignment obstruction under reversal
 
-For length n=8L+r≥9, the reverse always obeys the bare recurrence g'_(j+8)−g'_j=−a. This is not sufficient for it to be in the same marked family. If r=0, reversal is always legal. For r>0, split the original eight-phase word into its first r phases S and the remaining 8−r phases C. After subtracting a common shift, the first block of the reversal is the reverse of C followed by the reverse of S+a. Its exact criterion is:
+For length n=8L+r≥9, the reverse always obeys the bare recurrence g'_(j+8)−g'_j=−a. This is not sufficient for it to be in the same marked family. If r=0, reversal is always legal. For r>0, split the original eight-phase word into its first r phases S and the remaining 8−r phases C. After subtracting a common shift, the first block of the reversal is the reverse of S+a followed by the reverse of C. Its exact criterion is:
 
 * For r=2 or 6, it is legal exactly when S and C are both constant and their values after shifting S are distinct.
 * For r=4, it is legal exactly when one of S,C is constant and the other mixed, and the shifted and unshifted lists together contain exactly two heights.
