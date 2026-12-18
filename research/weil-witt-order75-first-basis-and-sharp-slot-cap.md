@@ -83,3 +83,7 @@ if(JSON.stringify(b.tab)!=="[[114,2806,2]]" || b.witness.some(w=>w.cap!==76))thr
 if(c.tab.some(t=>t[2]) || c.tab.reduce((s,t)=>s+t[1],0)!==1849)throw Error("cap 50");
 console.log(a.tab,b.tab,c.tab);
 ```
+
+### Additional whole-box exclusion
+
+At equal original caps 60, the same residual rank test still has zero kernel in **every** total weight. The 138 one-slot basis elements give 19,044 opposed-sector product directions; each homogeneous block has full rank, including the 169 columns at weight 120. In particular the unrestricted minimum equal cap is now bracketed by 61 and 76; the exact 76 result above is specifically at weight 114. To reproduce this additional finite test run `scan(60)`, check that all reported kernel dimensions are zero and sum middle entries to 19044. This run is larger than the boundary checks.
