@@ -18,7 +18,7 @@ They have one crossing, 03 against 24, and no collinear triples. The distances i
 ```text
 45439600050000 65834012569050 38061929116875 36564762991250 75632654528550 38061929116875 36564762991250 38061929116875 39798641822600 1887731201875
 ```
-An origin for the numbers: the outer anchors have circle angles given by the fourth powers of the unit complex numbers with half-angle parameters 5/31 (both conjugates) and 13/16. The center is anchor 3, and anchor 4 is 43/867 along the horizontal radius. The two rational slopes in the distance equation r=1+ud, at d=43/867, are u=−23/29 and 23/25 for the two outer real parts. Chords between the outer anchors have rational lengths because the unit points are squares of rational unit points: |a²−b²|=2|Im(a/b)|.
+An origin for the numbers: the outer anchors have circle angles given by the squares of the rational unit points with half-angle parameters 5/31 (both conjugates) and 13/16. The center is anchor 3, and anchor 4 is 43/867 along the horizontal radius. The two rational slopes in the distance equation r=1+ud, at d=43/867, are u=−23/29 and 23/25 for the two outer real parts. Chords between the outer anchors have rational lengths because the unit points are squares of rational unit points: |a²−b²|=2|Im(a/b)|.
 
 Petersen uses A_i at label i and B_i at label 5+i. Put the 5-cycle 0–1–3–2–4 on the A-shore, its complementary cycle on the B-shore, and match i to i+5. Contract the latter five edges and use the A_i as representatives; this gives the complete graph. Instead delete 0 and suppress 1,4,5. The three new chords are 36,29,78. The remaining vertices have shores {2,6,8} and {3,7,9}, and all nine cross-edges.
 
@@ -30,7 +30,7 @@ Put each preliminary B_i at A_i+t d_i with d_i listed below and t>0 small:
 16 11
 5 -2
 ```
-The signed determinant of each triple is a polynomial of degree at most 2. The first nonzero coefficients give the following crossings, with no collinear triples: Petersen 58/24 and 13/69, and the marked straight K3,3 29/78. The exact checker below verifies these leading signs and the rational anchors. In particular the new K3,3 crossing is between **two shortcuts**, not the tracing of an old pair of crossing edges.
+The signed determinant of each triple is a polynomial of degree at most 2. The first nonzero coefficients give the following crossings, with no collinear triples: Petersen 58/24 and 13/69, and the marked straight K3,3 29/78. The exact checker below verifies these leading signs and the rational anchors. In particular the deleted vertex 0 is not on any crossed edge. Both original crossing pairs are broken at subsequent suppressions, and the new K3,3 crossing is between **two shortcuts**, not the tracing of old crossing edges. This distinguishes straightening from the topological deletion operation in the [concurrent marked census](https://github.com/eliottcassidy2000/math/commit/e94bb43511971711dc6365b7b05ea6faea691132).
 
 ## Pay the new chords without moving the anchors
 
