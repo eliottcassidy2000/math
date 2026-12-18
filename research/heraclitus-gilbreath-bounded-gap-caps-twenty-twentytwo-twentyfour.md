@@ -4,7 +4,7 @@ Extend [Neményi's bounded-gap table](https://github.com/eliottcassidy2000/math/
 
 | Maximum ordinary gap | Allowed gaps >8 | Sharp admissible binary depth | Excluded width | Verified binary depth | Hot word orbits under reversal | CRT candidates through 37 | Through 127 |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| 20 | 2 | 38 | 32 | ≤31 | 211 | 93,956,825 | 1,355 |
+| 20 | 2 | 38 | 31 | ≤30 | 446 | 303,122,594 | 7,207 |
 | 22 | 1 | 37 | 30 | ≤29 | 161 | 138,450,183 | 4,023 |
 | 24 | 1 | 42 | 33 | ≤32 | 165 | 53,069,249 | 507 |
 
@@ -63,7 +63,7 @@ function probable(y){const N=BigInt(y);let d=N-1n,k=0;while(!(d&1n)){d>>=1n;k++;
  for(let j=1;j<k;j++){b=b*b%N;if(b===N-1n)return true;}return false;
 }
 const P=[];for(let n=3;n<=3000;n+=2)if(prime(n))P.push(n);
-for(const [c,k,w] of [[10,2,32],[11,1,30],[12,1,33]]){
+for(const [c,k,w] of [[10,2,31],[11,1,30],[12,1,33]]){
  const a=hotRows(c,k,55), row=a.out[w];
  const results=exclude(row,10**15);
  for(let i=0;P[i]<=127;i++){
