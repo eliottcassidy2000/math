@@ -43,3 +43,53 @@ For the **relative half-offset** histograms, the complete matching modulus list 
 For the **actual prime residues**, without first translating both starts to zero, the complete list is **1, 2, 3, 5, 6, 10**. The gcd of all eight elementary coefficient differences of the two monic prime polynomials is 60. Testing the divisors of 60 is therefore exhaustive. In particular mod 6 and mod 10 match separately but the common mod-30 histogram still fails. This distinguishes a matching of residues from mere agreement of the reduced polynomial coefficients.
 
 The free half-offset quartets also give a fully marked matching-loss example. At 2, 3, 5 the separate maxima of summed valuations of matched differences are (8,8,4). Among all 24 common permutations, the unique one maximizing the product of the four differences maps (15,18,29,32) to (27,33,14,20); its differences (12,15,15,12) give valuations (4,4,2). The best common product is 32400, whereas the product of separate prime optima is 32400². Every individual difference divides 1080 (substitute an A-root into the B-polynomial), so no other prime enters this comparison.
+
+## Exhaustive discovery census for the four minimum shapes through five billion
+
+The independent trial-division replay below finds exactly **839** all-marked-prime placements, including four starts below 200, and **seven** that are consecutive. This search covers only the four shapes obtained from the two displayed tapes and their reflections, with last prime at most 5,000,000,000. The order of rows is A, reflected A, B, reflected B.
+
+    A:           157 marked-only-or-consecutive placements; starts of consecutive runs: 1594307983.
+    reflected A: 165 placements; no consecutive runs.
+    B:           270 placements; consecutive starts: 2323424293.
+    reflected B: 247 placements; consecutive starts:
+                 38952037,1139571757,3060456877,4202280427,4991135167.
+
+Hence these are the first occurrences in their respective orientations for the two shapes that gave the pair. This does not claim the earliest possible width-seven collision across all spans. Parmenides [later found the reflected A beyond this scan](https://github.com/eliottcassidy2000/abstract-structures/blob/467eaf5c3009c87902387247f2f78c7d624521e2/abstract-concepts/gilbreath-actual-prime-cubic-moment-collision-span65.md), leading to a second actual pair in that orientation.
+
+Start n≥200 is enumerated by the exact CRT wheel for primes 2 through 17. A modular rejection at any prime ≤199 is sound since every mark is larger than that prime. Every surviving mark and every unmarked odd position in the interval is then tested by trial division. The prime division table ends only above sqrt(5e9). Odd starts below 200 are checked separately, and even starts cannot work.
+
+~~~js
+const A=[0,2,15,18,29,32,54,65],B=[0,2,14,20,27,33,54,65], refl=X=>X.map(x=>65-x).reverse();
+const ps=Array.from({length:198},(_,i)=>i+2).filter(p=>{for(let i=2;i*i<=p;i++)if(p%i===0)return false;return true;});
+const F=new Uint8Array(70712),L=[];
+for(let p=2;p<F.length;p++)if(!F[p]){L.push(p);if(p*p<F.length)for(let j=p*p;j<F.length;j+=p)F[j]=1;}
+const isPrime=x=>{if(x<2)return false;for(const p of L){if(p*p>x)return true;if(x%p===0)return false;}return true;};
+function scan(X,lo,hi){
+ const Q=X.map(x=>2*x), mask=new Set(Q);
+ const ok=ps.map(p=>Uint8Array.from({length:p},(_,s)=>Number(Q.every(q=>(s+q)%p!==0))));
+ let R=[0],W=1,j=0;
+ for(;j<7;j++){const p=ps[j],v=[];for(const a of R)for(let b=0;b<p;b++)if(ok[j][(a+W*b)%p])v.push(a+W*b);R=v;W*=p;}
+ R.sort((a,b)=>a-b);
+ const hits=[],primeOnly=[];let tries=0,placements=0;
+ for(let b=lo-lo%W;b<=hi;b+=W)for(const a of R){
+  const n=b+a;if(n<lo||n+130>hi)continue;
+  tries++;let i=j;for(;i<ps.length&&ok[i][n%ps[i]];i++);if(i!==ps.length)continue;
+  if(!Q.every(q=>isPrime(n+q)))continue;
+  placements++;let guard=0;for(let q=2;q<130;q+=2)if(!mask.has(q)&&isPrime(n+q)){guard=q;break;}
+  if(!guard)hits.push(n);else if(primeOnly.length<10)primeOnly.push([n,guard]);
+ }
+ return {W,wheel:R.length,hits,primeOnly,tries,placements};
+}
+const out=[];
+for(const X of [A,refl(A),B,refl(B)]){
+ const Q=X.map(x=>2*x),M=new Set(Q),t=[],u=scan(X,200,5000000000);
+ for(let n=3;n<200;n+=2)if(Q.every(q=>isPrime(n+q))) {
+  let ok=true;
+  for(let q=2;q<130;q+=2)if(!M.has(q)&&isPrime(n+q)){ok=false;break;}
+  t.push([n,ok]);
+ }
+ out.push([u.placements+t.length,[...t.filter(x=>x[1]).map(x=>x[0]),...u.hits]]);
+}
+const want=[[157,[1594307983]],[165,[]],[270,[2323424293]],[247,[38952037,1139571757,3060456877,4202280427,4991135167]]];
+if(JSON.stringify(out)!==JSON.stringify(want))throw Error(JSON.stringify(out));
+~~~
