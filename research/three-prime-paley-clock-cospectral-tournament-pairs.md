@@ -62,3 +62,23 @@ const pairs=[...B.values()].filter(x=>x.length===2);
 if(B.size!==954||pairs.length!==70||pairs.filter(([a,b])=>hist(a).join()!=hist(b).join()).length!==48)throw Error('census');
 console.log('954 spectral classes; at least 1002 isomorphism types');
 ```
+
+## Uniform nonisomorphism: third co-degree moment
+
+The nonisomorphism in fact holds for every 3qr in the theorem. Measure, at a fixed source, the sum of cubes of the common-out-neighbor counts over its outgoing arcs. The difference A−B is
+```
+3(q−1)(q−3)(r−1)(3r−1)/16 > 0.
+```
+For a nonzero local difference δ of quadratic character ε, the number of x with χ(x)=s and χ(x−δ)=t, for s,t∈{±1}, is (p−2−sε+tε−st)/4. This follows by expanding the two indicators away from 0,δ and using Σχ(x)χ(x−δ)=−1 (count solutions to a split quadratic via the difference of squares). The rows or columns with zero are constants, and for δ=0 only the diagonal is nonzero, with multiplicities 1,(p−1)/2,(p−1)/2. Hence a co-degree for a fixed difference type is multi-affine in q,r. Its cube times the difference type multiplicity has degree at most four in each variable. The 25-corner test below therefore proves the displayed polynomial identity exactly. It is harmless to use q=r in an interpolation test: the two coordinates are still separate and the co-degree polynomial is defined on that grid independently of the Fourier proof for distinct primes.
+
+```js
+const md=function md(ps, b){ const S=Array(27).fill(0), ids=([a,b,c])=>a+3*b+9*c;for(let i of reps){const j=free.indexOf(i);S[i]=j<0||!(b>>j&1)?1:-1;S[ids(states[i].map(x=>x?3-x:0))]=-S[i];}
+const co=ps.map(p=>{let t=Array(p).fill(2);t[0]=0;for(let x=1;x<p;x++)t[x*x%p]=1;let d=[0,1,t.indexOf(2)];return d.map(m=>{let M=Array(9).fill(0);for(let x=0;x<p;x++)M[t[x]+3*t[(x+p-m)%p]]++;return M});});
+let out=[0n,0n,0n,0n,0n];for(let d of states){if(S[ids(d)]!==1)continue;let ct=0;
+for(let a of states)if(S[ids(a)]===1)for(let b of states)if(S[ids(b)]===1)ct+=co[0][d[0]][a[0]+3*b[0]]*co[1][d[1]][a[1]+3*b[1]]*co[2][d[2]][a[2]+3*b[2]];
+let count=BigInt(ps.reduce((z,p,i)=>z*(d[i]?(p-1)/2:1),1));out=out.map((x,j)=>x+count*BigInt(ct)**BigInt(j));}
+return out};
+for(const q of [7,11,19,23,31])for(const r of [7,11,19,23,31]){
+ if(md([3,q,r],160)[3]-md([3,q,r],272)[3]!==BigInt(3*(q-1)*(q-3)*(r-1)*(3*r-1)/16))throw Error("third moment");
+}
+```
