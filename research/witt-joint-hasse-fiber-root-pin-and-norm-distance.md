@@ -30,6 +30,10 @@ In the quadratic case t=2, fix a nonzero norm value c. On its named fiber, X^(p^
 
 At q=81, p=3, g=2, l=1, the unseen positions {0,2} correspond to views at 3 and 27. Both this kernel and the consecutive example have dimension nine. Here the exact distance is 61, not 73; the ten named sites of any nonzero norm fiber carry only five independent pin conditions. After subtracting the fixed joint baseline, all these conclusions apply equally to affine joint-report fibers. The view at 27 includes a fixed first-layer baseline; we are not claiming an all-zero raw report there.
 
+### Sharp arbitrary-pin guarantee for periodic blocks
+
+Write the allowed polynomials as functions of the t conjugates X,X^(p^g),...,X^(p^((t−1)g)), of separate degree ≤γ−1 in each. Any set of at most 1+t(γ−1) named roots admits arbitrary pins: to isolate one target label, allocate a distinct linear factor for each other label among the t conjugates, no more than γ−1 factors per conjugate. Each chosen conjugate separates distinct field elements, so the product vanishes at all other labels and not at the target. If p^g≥2+t(γ−1), the guarantee is exact: on the subfield F_(p^g) the conjugates agree, leaving only degree ≤t(γ−1), so one more pin on that line can fail. At q=81 this gives **five arbitrary pins, but not six**, alongside distance 61. By contrast, adjacent derivative orders with the same joint rank leave nine arbitrary pins and distance 73.
+
 ## Direct small-field check
 
 Use F_9=F_3[i]/(i²−2) and F_81=F_9[z]/(z²−(1+i)); 1+i is a nonsquare in F_9 because its norm to F_3 is 2. Integer labels have base-3 or base-9 digits as appropriate.
