@@ -39,7 +39,7 @@ For arbitrary c, use the row gcd(c,24) in the first image column; use gcd(c,12) 
 | 12 | 21 | 120 |
 | 24 | 20 | 120 |
 
-At c=2 for the prime-field forms, 19 images come from one form each, four come from two, one comes from three, and one comes from four. At c=3 exactly one pair merges. At c=12 one pair of order-eight types can still stay distinguished within its geometric type: order eight is not killed, and 21 images remain rather than 20. These are images from the specified starting bank, not new counts of all forms over the larger field.
+At c=2 for the prime-field forms, 19 images come from one form each, four come from two, one comes from three, and one comes from four. At c=3 exactly one pair merges. At c=12 the two order-eight forms merge with each other but remain distinct from the order-two form of that same geometric type. Their common image has relative splitting degree two, so 21 images remain rather than 20. These are images from the specified starting bank, not new counts of all forms over the larger field.
 
 ## Replay
 
