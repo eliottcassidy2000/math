@@ -29,3 +29,11 @@ At p=5 and N=25 take the homogeneous octic with coefficients from y^8 through x^
     [1,3,1,1,1,1,1,3,1].
 
 It is the homogenization of (z^4+z^3+4z²+z+1)(z^4+2z³+2z+1) over F5, and divides z^26-1 by Euclidean division. Its middle coefficient is 1. Exact degree-by-degree elimination gives ranks 1 through 18, then five more copies of 18, then 17 down to 1, totaling 432. No search is needed for the lower bound. The algebraic-closure formula does not assert that every prime field already has a degree-one witness.
+
+## Prime-field sharpness whenever a is even
+
+There is a uniform witness over F_p, not just over its algebraic closure, when N=p^a has even a. For odd p take
+
+    g = x(x-y) * product_(b in F_p^*, b!=1) (x²-b y²).
+
+The product before the x(x-y) factor is sum_(i=0)^(p-2) x^(2i)y^(2(p-2-i)), by the geometric-series identity. The middle coefficient of g is 1 from the x² term; the xy term has odd exponents and cannot contribute. All roots are distinct (including the root 0) and lie in F_(p²), a subfield of F_(p^a). Hence g divides x^N y-xy^N, giving the required degree-one relation. The binary monomial witness handles p=2. In particular the sharp expression applies over the prime field at the first p→p² step for every prime.
