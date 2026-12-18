@@ -13,7 +13,7 @@ The target is the exact [two-boundary class](https://github.com/eliottcassidy200
 | 5 | 804 | 17 | 13 | 12 |
 | 6 | 2,664 | 19 | 17 | 17 |
 | 7 | 8,384 | 25 | 19 | 16 |
-| 8 | 25,238 | not tested | 24 | at least 22 |
+| 8 | 25,238 | not tested | 24 | 22 |
 
 The first two rows are earlier work; the width-six fixed cap is
 [Weil's](https://github.com/eliottcassidy2000/math/blob/734f575ddda63283e64bfc0cab03b2f995f503c0/research/weil-gilbreath-mixed-sign-probe-caps-width-five-six.md).
@@ -21,7 +21,8 @@ At width seven, early access to the right boundary saves three
 more units after accounting for live adaptation. At width six it
 helps no further: the right boundary (1,1,1,1,1,1) alone defeats
 every cap-16 word, even if known initially. At width eight an
-online cap of 23 fails already for initial right endpoint 2.
+online cap of 23 fails already for initial right endpoint 2, but
+having the full right edge upfront brings the optimum down to 22.
 
 ## Why the reduced search is exact
 
@@ -138,7 +139,7 @@ function replay(batch,k,H,C,mode){
 }
 
 for(const [k,C,mode] of [[6,17,"causal"],[6,17,"public"],[7,19,"causal"],
-                         [7,16,"public"],[7,25,"static"],[8,24,"causal"]]){
+                         [7,16,"public"],[7,25,"static"],[8,24,"causal"],[8,22,"public"]]){
  const a=solve(k,3,C,mode), b=solve(k,3,C-1,mode);
  if(!a.tree||b.tree)throw [k,C,mode];
  console.log(k,C,mode,replay(a,k,3,C,mode));
