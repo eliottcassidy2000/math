@@ -34,6 +34,8 @@ Reverse differentiation of the same two-register circuit computes every partial 
 `
 Deleting e from a forest that contains it gives an injection into forests that omit e and preserves the remaining product weight. Thus 0<=partial_e P<=P at nonnegative weights. If q^gamma>=2, no unit depth increase can raise this proxy, irrespective of the other depths. This observation is about the proxy, not a monotonicity claim on the exact p-adic slope.
 
+[Heraclitus's independent tariff calculation](https://github.com/eliottcassidy2000/math/blob/57edffbb76d95c733f0d20f3d87abca7ef32053e/research/heraclitus-witt-boundary-forest-marginal-depth-tariff.md) adds the sharp depth cutoff and the other-depth monotonicity.
+
 ## Reproducible check
 
 The test compares both boundary conditions with a disjoint-set brute-force sum on 1,200 deterministic ordered trees, with 6 to 33 leaves and eligible positive weights up to four. The 22,856 checks count edge subsets across the two boundary conditions.
