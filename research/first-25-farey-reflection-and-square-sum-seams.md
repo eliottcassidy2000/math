@@ -65,3 +65,13 @@ function C(a,b) {
 }
 if ([C(1,12),C(1,11),C(12,11)].join() !== "0,4,6") throw Error("port census");
 ```
+
+## Carry budget for the Rule 90 projection
+
+[Hardy’s parent-split filter](https://github.com/eliottcassidy2000/numerology/blob/ad625185ee630bee58e992165cc0922357c1e8d2/atlases/first-25-farey-parents-square-sums-rule90.md) keeps a square-sum edge (x,y) only when x&y=0 (and the parent split is primitive). [The endpoint obstruction](https://github.com/eliottcassidy2000/abstract-structures/blob/9ea560a54f966c1240d3c5055649918b33eebd2c/abstract-concepts/square-sum-first-25-endpoint-atlas-forced-seam.md) already forces one missing edge. The full loss is sharp: 20 omitted edges must be restored for even one Hamilton path, and 22 must be restored to have a witness on both old-port branches using one fixed bank. The path census gives the following dropped-edge counts: 20 on three paths and 21 on seven. Comparing the 4×6 cross-branch pairs proves the second minimum; witnesses are these two routes:
+
+```
+3–22–14–2–23–13–12–4–21–15–10–6–19–17–8–1–24–25–11–5–20–16–9–7–18
+4–21–15–10–6–19–17–8–1–3–22–14–2–23–13–12–24–25–11–5–20–16–9–7–18
+```
+Both paths together need 22 omitted edges. Across the ten paths there are 27 distinct omitted edges in total. The primitive restriction creates no additional loss on these ten compared with the bit test alone. This is an exact example in which a filter preserves a literal 9–16 Farey mark but cannot carry even one spanning witness without a substantial correction.
