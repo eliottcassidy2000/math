@@ -30,7 +30,28 @@ This follows by real-coefficient symmetry and integrating 1/(1−cos θ) on both
 
 For every 0≤θ≤π/n, rotating the response by exp(−inθ/2) puts all sample phasors in an arc of aperture nθ. Their real parts are all at least cos(nθ/2), so |P(exp(iθ))|≥cos(nθ/2). The symmetric endpoint clock P=(1+z^n)/2 attains equality at every such θ simultaneously. Consequently the minimax worst-case leakage on **any union of bands** within 0≤α≤β≤π/n is exactly cos(nα/2), where α is the least queried frequency. For 0<α<π/n the unique optimal law on a fixed n-slot span is equal mass on both endpoints: strictness at all interior real parts eliminates interior mass and equality forces imaginary part zero. Thus the actual tiny-gap log suppression is n²α²/8+O(n⁴α⁴), even though the integrated band charge is a necessary linear-gap condition. Below the first available zero the exact geometry, not the log-budget inequality, decides the optimum.
 
-Both statements concern the positive finite readout conditional on the spectral comparison setup. Neither supplies an Artin divisor nor proves GRH.
+## Exact finite-band optimum for q correlated ports
+
+The [three-slice integrated result](https://github.com/eliottcassidy2000/math/commit/4e3680b37ca51a1e85d977939361a7eeaf35cc69) and [all-subset seam budget](https://github.com/eliottcassidy2000/math/commit/72fcdfc919d33b8339a080596377f067eb6ff414) suggest using the actual time simplex. Here it gives a pointwise finite-band optimum, not just an integrated budget.
+
+Let m=q+1. Choose a positive clock law on nonnegative X_1,...,X_q with sum at most T. Set X_0=T−ΣX_j. The multiplier for frequencies ω_0,...,ω_q is the modulus of E exp(iΣ_{j=0}^q X_j ω_j); the term Tω_0 changes only its overall phase. Suppose the absolute frequencies need not be named, their diameter is at most Ω, and every nonzero separation is at least δ, with 0<δ≤Ω and TΩ≤π. One can also allow a union of gap bands with minimum δ. The exact minimax worst-case leakage over nonconstant allowed tuples is
+
+    sqrt(1−4(m−1)/m² · sin²(Tδ/2)).
+
+The uniform law on the m corners is optimal, and is unique when Tδ<π. This works on the same physical grid whenever T is a grid point.
+
+For the lower bound write t=Tδ and let φ be the argument of m−1+exp(it) when this is nonzero. Then 0≤φ≤t/2. For x,y≥0 with x+y≤1, the projection of the two phasors exceeds or equals that of their merged configuration:
+
+    cos(tx−φ)+cos(ty−φ)−cos(−φ)−cos(t(x+y)−φ)
+     = 2 cos(t(x+y)/2−φ) [cos(t(x−y)/2)−cos(t(x+y)/2)] ≥ 0.
+
+The inequality is strict when x,y>0 and 0<t<π. Iteratively merge the coordinates of each sample (X_j/T) to get a corner. This proves Re[e^(−iφ) Σ_j E e^(iδX_j)]≥|m−1+e^(it)|. One of the m singleton tests has modulus at least the displayed minimax value, and singleton 0 is read by the all-input seam. Each test is an actual allowed tuple with one separated frequency. If t=π and m=2 the bound is zero directly. For t<π equality forces all samples to be corners; their weights must all be 1/m, since any smaller weight yields a strictly larger singleton modulus.
+
+For the uniform corner law the squared multiplier is 1−4/m² times the sum over all unordered frequency pairs of sin²(T(ω_i−ω_j)/2), with the 1 outside the factor. At least m−1 pairs differ for any nonconstant tuple. Each nonzero term costs at least sin²(Tδ/2), by the diameter restriction. A tuple with one outlier at gap δ realizes equality. In particular the correlated cubic clock is exactly sqrt(1−(8/9)sin²(Tδ/2)) on this range.
+
+Independent ports have a separate sharp answer: cos(Tδ/(2q)). Independence makes their support spans add to at most T, so some port has span at most T/q. That axis test gives the lower bound by the one-port result. Independent fair endpoints of span T/q attain it: at least one frequency differs from ω_0, and its factor is at most cos(Tδ/(2q)), with equality on a singleton input. On a grid replace T/q by the largest multiple of the mesh not exceeding T/q. Thus the small-gap log-suppression advantage of correlation tends to 4q³/(q+1)², equal to 32/9 for the cubic clock. This exact short-window theorem does not extend past the half-turn by the same monotonicity argument.
+
+These statements concern the positive finite readout conditional on the spectral comparison setup. Neither supplies an Artin divisor nor proves GRH.
 
 ## Archive transfers
 
