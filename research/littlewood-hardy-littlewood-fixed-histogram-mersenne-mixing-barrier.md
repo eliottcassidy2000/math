@@ -2,6 +2,8 @@
 
 The [carry-code upper bound](https://github.com/eliottcassidy2000/math/blob/46865d6e35b5c6b3542110a16eceabe1ced61f44/research/riemann-hardy-littlewood-histogram-crt-larger-moduli-by-carry-codes.md) gives pointwise relative mixing through moduli exp(c k/log k) for a fixed typical histogram on k digits, with a fixed carry suffix. The order of that scale cannot be increased uniformly, **even without any prime weight and even in base 2**. The obstruction is an entire orbit of equal Fourier coefficients, not just one slow character.
 
+The sharp order was obtained independently in the [general-radix resonant family](https://github.com/eliottcassidy2000/math/blob/13f619c772f75e22d21c4127271648546246b512/research/hardy-littlewood-histogram-crt-nearly-exponential-range-sharp.md). This binary calculation gives an explicit decay constant, a fixed-power total-variation obstruction, and the finite census permutation check.
+
 ## Exact statement and proof
 
 Put m=2^L−1, k=RL, and choose uniformly from length-k binary words with exactly floor(k/3) ones. Leading zeros in the variable block are allowed; a fixed leading 1 can be prepended. Write N for the value. Any fixed lower suffix that absorbs a subsequent +2 can likewise be appended: prepending and appending act by an invertible affine map modulo odd m, so they do not change the maximal relative discrepancy.
@@ -17,7 +19,7 @@ The product converges to a nonzero value: no factor vanishes, and the difference
 ```
 Indeed, in each of the R blocks, keep only the J=ceil(4 log_2 L) highest positions (for sufficiently large L). Their coefficients modulo 1 are 2^(−j)/(1−2^(−L)), 1≤j≤J. Dropping everything else and replacing the denominator by 1 changes the character expectation by O(R 2^(−J)+R 2^(−L)). The RJ retained bits are draws from the fixed population without replacement. Couple to sampling positions with replacement, at cost at most binom(RJ,2)/k, the probability of a repeated position. Those independent bits have success probability floor(k/3)/k; changing it to 1/3 costs at most RJ/k. Independence now gives the truncated product to the R-th power, and restoring the missing factors costs O(R 2^(−J)). The sum of errors is O(log³(L)/L).
 
-The law modulo m is invariant under N↦2N: cyclically rotate all k positions, using 2^k=1 mod m. The L frequencies 1,2,…,2^(L−1) are distinct modulo m (here the ellipsis denotes the successive powers of two). They all have Fourier coefficient A. Let E(x)=m Pr(N=x)−1. Parseval, with normalized counting measure on residues, gives
+The law modulo m is invariant under N↦2N: cyclically rotate all k positions, using 2^k=1 mod m. The L frequencies 2^j (0≤j<L) are distinct modulo m. They all have Fourier coefficient A. Let E(x)=m Pr(N=x)−1. Parseval, with normalized counting measure on residues, gives
 ```
 max_x |E(x)| ≥ (m^(−1) Σ_x |E(x)|²)^(1/2) ≥ sqrt(L) |A|.
 ```
