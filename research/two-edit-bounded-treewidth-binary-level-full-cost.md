@@ -1,0 +1,21 @@
+# Bounded-treewidth two-edit verifiers are tractable at binary levels
+
+[Euler’s treewidth dynamic program](https://github.com/eliottcassidy2000/math/blob/e3e023a9a5723aa0f5fd7b368b36c8761e45b688/research/paired-two-edit-bounded-treewidth-defect-one.md) handles the defect-one decision at unary levels. The intrinsic period and polynomial onset remove that unary restriction. In fact the reduction works for the **full optimum B(k)**, not just defect one, with arbitrary fractional slope.
+
+**Theorem.** Include the complementary baseline X,Y and suppose each other support differs from one baseline in at most two probes. Form the interaction graph by joining the two changed probes of every two-coordinate difference (same-shore changes count too). Given a tree decomposition of fixed width, B(k) is computable in polynomial time in the input length with k in binary. Other comparisons need not be paired. The algorithm gives an optimal solution in binary as well as its total cost.
+
+## Reduce the level before doing the dynamic program
+
+Obtain the rational fractional optimum τ by linear programming. Compute the least period g by [Smith form on the supported optimal face](singleton-multicover-least-period-and-semigroup-realization.md), and retain one rational optimum x*. The support sets are computable by maximizing each variable/slack over the optimum face with linear programs. These operations are polynomial in input size, since rational LP and integer Smith form have polynomial bit complexity.
+
+The [two-edit ray-level bound and onset theorem](https://github.com/eliottcassidy2000/math/blob/b631d7fe337eb9e0c188aec6b40231e5007d2377/research/singleton-two-edit-improved-ray-onset-ceiling.md) give a uniform polynomial onset T and period g≤poly(n). Even a conservative explicit ray bound M=100!(n+1)^8 from [the signed-component argument](singleton-multicover-shore-edit-stabilization-threshold.md) suffices: use T=3(n+1)M² from the [dimension-only conductor and seed proof](https://github.com/eliottcassidy2000/math/blob/d73d656674c32152670f829be1beffdd8fd1ef58/research/singleton-multicover-uniform-onset-ceiling.md). At k≥T, reduce to its representative
+```
+k' = T + ((k−T) mod g),   B(k) = B(k') + τ(k−k').
+```
+If k<T just take k'=k. This is exact arithmetic. The reduced threshold is polynomial in n even when k is astronomically larger. At slope two, the [full-defect layer theorem](singleton-two-edit-quartic-full-defect-onset.md) allows T=O(n⁴).
+
+## Advantages of keeping the two totals until the final bag
+
+The uniform vector with weight k' per probe is a feasible cover because each support is nonempty. Hence we only need weights and **total** cost at most nk'. Enumerate the two baseline masses u=x(X), v=x(Y) with u,v≥k' and u+v≤nk'. Once they are fixed, every support condition depends on at most two named variable weights: subtract the mass of its chosen baseline and retain the two-coordinate difference. Run the usual bag-assignment dynamic program whose state stores the bag weights and the two forgotten shore totals. Unary rows need no edge; a two-coordinate row is checked when its endpoints share a bag. At joins, add only the forgotten totals. At the empty root check totals u,v. For fixed width the state space and enumeration are polynomial because k' is polynomial. Minimize u+v over feasible runs and backtrack if the reduced optimal cover is wanted.
+
+To recover actual multiplicities at the huge level k, compute any exact covers at levels L and L+g by the [Smith/interior construction](singleton-multicover-least-period-and-semigroup-realization.md). More generally it is easy to recover a positive exact level q of polynomial size by clearing the denominators of a **fractional optimal vertex**: its level is at most the ray bound M. For explicit lifting choose the reduced representative modulo that q rather than modulo g, still after T. (q is a multiple of g.) Then add (k−k')/q copies of that exact cover. The result has optimal cost, and its entries only require logarithmic space in k. One can therefore skip computing g entirely for a polynomial-time implementation; the smaller intrinsic period is useful for a smaller reduced table. This is a complexity result for sparse repeatable verifiers and does not affect the unrestricted two-edit defect-one hardness.
