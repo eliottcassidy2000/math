@@ -10,7 +10,7 @@ H' = 2(H ± (1+D))
 X' = 2X − 2H'
 D' = 2D + 2epsilon .
 ```
-Both initial labels are tested. With one flip D is either zero or a power of two and the phase period is 60. All phases empty in at most 51 steps on the 13-wheel. With allowance for up to two small prime labels on the far left as in the top-signed note, the remaining suffix still kills all depths at least 47. This upper proof even lets the last lower flip occur when there is no physical row left, so it cannot falsely exclude a tape.
+Both initial labels are tested. With one flip D is either zero or a power of two and the phase period is 60. All phases empty in at most 51 steps on the 13-wheel. Even with one lower flip, successive half-gaps differ by at least 2. Five labels among the odd primes through 13 would have to use 3,5,7,11,13 in order; the equal half-gaps between 3,5,7 violate that difference. Thus at most four small exceptions can sit on the far left. The remaining suffix still kills all depths at least 47, as it runs at least d−5 right-to-left moves after marking the initial two labels. [Littlewood independently proved the same upper cutoff](https://github.com/eliottcassidy2000/math/blob/dd835883dca695a1d48bfa0b32da6ae3d47ad62b/research/littlewood-gilbreath-one-lower-flip-sharp-depth-46.md). This upper proof even lets the last lower flip occur when there is no physical row left, so it cannot falsely exclude a tape.
 
 With two row-1 flips, exact integer propagation shows a positive word at depth 72. Its flip exponents are 64,63. The offsets miss a residue for every prime up to 73; later primes cannot cover a 73-site pattern. In a replay limited to depths 64 through 133, the only admissible depths in this row-1 family are 67 and 72. No cutoff beyond that range is asserted for two flips.
 
@@ -63,7 +63,7 @@ function vals(d,w,F){
 function ob(L){let o=[];for(let p=2;p<=L.length;p++){let q=2;for(;q*q<=p&&p%q;q++);if(q*q<=p)continue;let D=BigInt(p);if(new Set(L.map(x=>(x%D+D)%D)).size===p)o.push(p)}return o}
 const A=oneLower(15015,60,Array.from({length:60},(_,i)=>i),120);
 if(A.some(z=>z[1]===null||z[1]<=0)||Math.max(...A.map(z=>z[1]))!==51)throw Error("one flip");
-for(let d=47;d<60;d++)if(d-3<A[d][1])throw Error("small-prime suffix");
+for(let d=47;d<60;d++)if(d-5<A[d][1])throw Error("small-prime suffix");
 const W="11010001011011010101111011011111101100101010110011011110110111111101000",F=[64,63];
 if(W.length!==71||vals(72,W,F).length!==73||ob(vals(72,W,F)).length)throw Error("72");
 const ds=[];for(let d=64;d<=133;d++){if(exact(d,2).some(z=>!ob(vals(d,z[4],z[5])).length))ds.push(d);}
