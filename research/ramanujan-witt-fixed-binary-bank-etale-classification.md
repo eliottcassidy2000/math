@@ -49,3 +49,11 @@ if(JSON.stringify(hist)!=='{"2":8,"4":28,"8":28,"noncommuting":448}') throw Erro
 ```
 
 This picks out the spectral part of a fixed bank without conflating it with the [one-leg Eggert minimum](https://github.com/eliottcassidy2000/absolute-shtuka/blob/6fd79e44453671a42ca064c118c5c0bc3b73cf07/sources/hardy-witt-unrestricted-joint-carry-eggert-socle-reduction.md). The [older Paley–Golay archive](https://github.com/eliottcassidy2000/math/blob/3a472a4ef8db787803c7fb6d58ff18199ad336e2/05-knowledge/results/fermat_golay_midpoint_caps_paley_secant_rule_20261212.md) records a different situation where keeping named incidence recovers an exact relative action. Here we keep named slices, check all commutators, and then ask about separable splitting, not whether one can change the correction after an inseparable extension. This concerns the first binary finite bank, not a witness extracted from Lean.
+
+## Exact bridge to the three-coordinate binary corner
+
+Over F₂ at d=3, the *formal* determinant cubic is a bijection from the 512 normalized banks to the 512 homogeneous cubics with xyz coefficient one. Indeed, for off-diagonal slice forms a_ij(λ),
+```
+det B(λ) = λ₁λ₂λ₃ + λ₁a₂₃(λ)² + λ₂a₁₃(λ)² + λ₃a₁₂(λ)².
+```
+The nine adjustable bits give nine distinct degree-three monomials, one per noncentral coefficient, because every noncentral cubic monomial has a unique odd coordinate. For commuting banks the determinant is the norm of the étale pencil algebra in linear coordinates. It therefore factors into three independent linear forms over a separable splitting field, with Frobenius permutation exactly that of the field factors. Independently, the [binary cubic corner classification](https://github.com/eliottcassidy2000/absolute-shtuka/blob/7573c2bbe0ee3ecc7b188278ffc992601a8a0449/sources/witt-binary-cubic-corner-equality-and-descent.md) counts exactly 64 such cubics. Our determinant map matches the complete minimum-corner list with the complete rank-three-after-extension list, including splitting types, not merely their common total. This correspondence is for the formal determinant with the three labels, not for determinant values sampled on the Boolean cube.
