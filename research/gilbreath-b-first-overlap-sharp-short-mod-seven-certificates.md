@@ -11,7 +11,7 @@ Sharpness at s=10 is not just an artifact of ignoring the other wheels. Take W=(
 ```
 0,3,5,6,1,4,5,5,5,5,5,6,1,2,4,0,1,1,1,1,1,2,4.
 ```
-Residue 3 is unique at index 1, and residue 2 first appears at 13. A length-13 interval meeting both must be exactly [1,13], which omits 0. Hence the minimum in this example is exactly 14. Moreover no single preselected interval of length 14 works for all separately admissible residue assignments: the all-zero U example forces [0,13], while an assignment with u=5 and partial sums in S (e.g. U=(0,0,0,5)) does not see residue 2 by index 13. The first 15 sites do give a fixed certificate. This distinction between a short certificate selected from the data and a fixed window is essential.
+Residue 3 is unique at index 1, and residue 2 first appears at 13. A length-13 interval meeting both must be exactly [1,13], which omits 0. Hence the minimum in this example is exactly 14. Moreover no single preselected interval of length 14 works for all separately admissible residue assignments: the all-zero U example forces [0,13], while the contrasting word W=(21,14,49,26,1,2) has u=5 and does not see residue 2 by index 13. This contrasting word also passes every individual wheel, and its joined tape passes every wheel other than 7. The first 15 sites do give a fixed certificate. This distinction between a short certificate selected from the data and a fixed window is essential.
 
 The full joined-tape census provides another check. Maxima below are the shortest covering length maximized separately at each total u, with **no** individual admissibility imposed. The second row of case counts applies individual-wheel filtering.
 ```
