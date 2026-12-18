@@ -21,3 +21,15 @@ Multiplying the upper block by b rotates all the positions modulo k without chan
 More generally, the same reasoning works on any fixed digit alphabet of diameter d<b/4. In a pair with digits a,c use −log cos(2π(a−c)b^j/m), bounded by C_{b,d}(a−c)^2(b^j/m)^2. The expected squared difference under two distinct sampled positions is 2k times the empirical variance divided by k−1. This gives a Fourier lower bound exp(−C_{b,d} R Var(digits)) before accounting for the forced coset. If that coset index is G=gcd(m,(b−1)gcd of digit differences), the L character count still applies whenever b^(L−1)<m/G.
 
 No transfer to prime-weighted fibers is claimed. The new distinction is between rare-digit count and total length: fixing more digits of the majority type cannot defeat the obstruction.
+
+## Total variation: an exponentially good separator, uniformly over the histogram
+
+The same all-histogram theorem separates the laws in total variation, without any approximations by independent digits on the conditioned side. Undo the fixed suffix by its affine bijection. On residues define the statistic F(x)=sum over j=0,...,L−1 of cos(2π b^j x/m). Under the exact histogram its mean μ is at least L exp(−C_b s/L) by the positive coefficient and the rotation. Under uniform on the allowed coset the mean is zero.
+
+Changing one input digit by Δ changes F by at most 2π|Δ|/(b−1): in the list of rotations the absolute values of representatives of b^(j+i) are b^0,...,b^(L−1) in some order, and their sum divided by m is less than 1/(b−1). Hence swapping two binary sites changes F by at most 4π/(b−1). Generate the conditioned histogram by sampling the s minority positions without replacement. At any reveal, two candidate next positions couple their completions by exchanging those positions, changing the terminal statistic by at most this same bound. The s-step martingale bounded-difference inequality gives lower-tail probability exp(−c_b μ²/s) at μ/2 (the case s=0 is deterministic).
+
+On the uniform side, first sample an integer from [0,b^L−1] by independent ordinary base-b digits. Each digit has bounded influence at most 2π by the same geometric calculation. Its expectation differs from the zero mean on the complete residue set by at most 2L/m, since just one extra endpoint was removed. Bounded differences now give upper-tail probability exp(−c'_b μ²/L) at μ/2 for large L. Add the endpoint and restrict to the forced coset: the probability increases by at most a factor g≤2, plus O(1/m). The event F≥μ/2 therefore proves
+```
+TV ≥ 1 − O_b(exp(−c''_b μ²/(L+s)) + 1/m).
+```
+For s ≤ (L log L)/(4C_b), the error is O_b(exp(−c_b sqrt(L)/log L)+1/m). Thus the exact rare-digit fiber and uniform distribution are nearly disjoint in mass at the supposedly problematic scale, even though this argument does not identify their supports. The proof refines the independent [repunit total-variation barrier](https://github.com/eliottcassidy2000/math/commit/2cca453059eacc31587425de1172bfb54543d123) by using the antiperiodic positivity and concentration in the **minority count**, not in the entire digit length.
