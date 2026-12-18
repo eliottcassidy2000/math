@@ -40,7 +40,7 @@ At d=d₂, in the t-coordinate take the functional supported on just two powers,
 
 Suppose a multivariate phase has order at least p². In Euler’s [local Smith criterion](https://github.com/eliottcassidy2000/absolute-shtuka/blob/a7414286bcd05d509530062fb73adb42bfa6ba2d/sources/integer-valued-triangle-eventual-carry-orders-smith.md), some named Smith vector v has nonconstant derivative-column valuation β and its constant value has valuation at most min(β,0)−2. Multiply P by p^max(0,−β), an integer multiplier, and restrict to the affine line x=t v through zero. Its ordinary derivative is now integral-valued in the nonconstant part (by restriction of the corresponding directional derivative), with constant pole at least two. Binomial integrality on this line is valid for v∈Z_p^r and t∈Z_p. The degree has not increased, so the one-variable lower bound applies. Conversely a one-variable witness embeds in any dimension.
 
-Degree d=p already displays a first p-adic digit gap, while degree p(2p−1) is genuinely needed for the second *stabilized* conductor digit. Some higher-order degree experiments suggest p^(e−1)[1+e(p−1)] for the first order p^e, but no claim is made here for e≥3.
+Degree d=p already displays a first p-adic digit gap, while degree p(2p−1) is genuinely needed for the second *stabilized* conductor digit. [The continuation proves the exact formula p^(e−1)[1+e(p−1)] for every e](https://github.com/eliottcassidy2000/math/blob/188fa08c3a66bf14490dbf40f60b885e5b917607/research/integer-valued-triangle-sharp-all-prime-power-conductor-degrees.md), using dual Gauss valuations on the same p-typical chart.
 
 ## Archive transfers and check
 
