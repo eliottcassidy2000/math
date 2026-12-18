@@ -1,0 +1,17 @@
+# The critical-radix Armstrong quartics have a full sieve logarithm per mark
+
+The [critical-radix classification](https://github.com/eliottcassidy2000/math/blob/20f93b6f2648cad08eb1556519f9edb5d20e8df8/research/armstrong-critical-radix-fixed-shift-complete-classification.md) reduces a nonlocked fixed-shift pattern to one quartic parameter. Each prime requirement now pays a full logarithm: for m distinct upper leading digits d_i the marked pattern with n≤X contributes
+```
+O_(d_1,…,d_m)( X^(1/4) / (log X)^(m+1) ).
+```
+In particular a nonlocked pair costs O_h(X^(1/4)/(log X)^2), which improves the unsieved O_h(X^(1/4)) count. This is a boundary estimate, not for the entire Armstrong layer or the unmarked prime correlation.
+
+Write Y=2k²+2. The polynomials are F=Y²−3 and G_i=Y²+d_i² with d_i positive and odd, on the finitely many progressions satisfying lcm(d_i) | 2k²+1. The [joint congruence analysis](https://github.com/eliottcassidy2000/math/blob/1f06095acc8d310234c5b5c5e7f440ef4a8f7bb3/research/riemann-armstrong-critical-radix-boundary-classification.md#several-shifted-entries) distinguishes the genuine local obstruction from an empty carry. A convenient unlimited admissible family is to choose all d_i from powers of 3: at 3 the carry gives Y≡1; at every other inert prime use k=0, and at split primes choose k²≡−1, so Y≡0 and all G_i remain units. This is only a local test.
+
+## Irreducibility and exact sieve dimension
+
+Each polynomial is irreducible over Q. After dividing by 4 they are monic even quartics x⁴+2x²+C, with C=1/4 for F and C=1+d_i²/4 for G_i. A rational linear root would come with its negative and hence give a quadratic factor; thus it suffices to exclude a pair of monic quadratic factors. They must take the form (x²+u x+v)(x²−u x+w), with u(w−v)=0. For u=0 the constant terms are roots of z²−2z+C, with no rational roots (for F the discriminant is 3; for G_i it is negative). Otherwise v=w and C=v². For F this gives v=±1/2, so u²=2v−2<0. For G_i this would say d_i²+4 is a square, impossible by factoring a difference of squares. Arithmetic-progression substitutions preserve irreducibility over Q.
+
+Away from finitely many primes, the roots of each of these irreducible polynomials correspond to degree-one prime ideals of its quartic field, by Dedekind factorization. The reciprocal prime-ideal Mertens theorem gives log log z+O(1) for the sum of this root count divided by p; higher-degree ideals contribute an absolutely convergent sum. For a reference see the degree-one reduction in [Emerton's reciprocity notes](https://math.uchicago.edu/~emerton/pdffiles/reciprocity.pdf) and the [number-field Mertens formulation](https://www.sciencedirect.com/science/article/am/pii/S0723086918301178). The root sets of the different quartics are disjoint except at primes dividing one of their nonzero constant differences. Thus the total dimension is **m+1**, even if the number fields are not independent. CRT bounds each squarefree level's remainder by the product of its local root counts. A fixed small-power [upper-bound sieve](https://ford126.web.illinois.edu/sieve2023.pdf) gives O(K/(log K)^(m+1)) on k≤K in any one of the fixed allowable progressions; values at most the small sieve cutoff give a lower-order error. Here K≪X^(1/4).
+
+No Bateman–Horn asymptotic is used. The irreducibility is the extra input beyond the local carry test: it explains why this thin boundary has a stronger upper bound than the unsieved quartic count.
