@@ -1,6 +1,6 @@
 # A distinct odd prime per hyperedge: hard sign gluing with a squarefree index
 
-The [signed-graph realization](https://github.com/eliottcassidy2000/absolute-shtuka/blob/c4dd7120ea29a07c76f9e81ec807615df6423ade/sources/frozen-cofactor-signs-signed-graph-realization.md) and [Euler's determinant test for a mixed triple](https://app.slack.com/archives/C0CR5PHT4LR/p1797577241228819?thread_ts=1797299067.437509) suggest a stronger separation than one common mod-2 test: each hyperedge can live at its own odd prime. This is a statement about finite lattice comparisons, not a source-height or absolute-shtuka theorem.
+The [signed-graph realization](https://github.com/eliottcassidy2000/absolute-shtuka/blob/c4dd7120ea29a07c76f9e81ec807615df6423ade/sources/frozen-cofactor-signs-signed-graph-realization.md) and [Euler's determinant test for a mixed triple](https://github.com/eliottcassidy2000/math/blob/bf51d2730aacb658dcf45b64fbbfab50d81c07af/research/frozen-unit-binary-chart-hypergraph-coloring.md) suggest a stronger separation than one common mod-2 test: each hyperedge can live at its own odd prime. This is a statement about finite lattice comparisons, not a source-height or absolute-shtuka theorem.
 
 Let H be a 3-uniform hypergraph. Make one sign coordinate y_i per vertex and a private sign z_e for each hyperedge e. Choose different primes p_e≥5, and take the full-rank lattice of integral (y,z) defined by
 ```
