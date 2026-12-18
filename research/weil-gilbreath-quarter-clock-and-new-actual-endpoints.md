@@ -85,3 +85,11 @@ console.log(result);
 ~~~
 
 Archive bridges used: [the next-prime reset seam](https://github.com/eliottcassidy2000/math/blob/f8dbc80cc09c6cc6f4dfdc51519318e279fec2f6/research/weil-gilbreath-next-prime-reset-seam-and-pulse-wheel.md) shows why the first composite phase, not simply the period, is the useful invariant; [the three-aspect half-turn cover](https://github.com/eliottcassidy2000/math/blob/cab3d1fca3f7a896c9f16404e2652637ca2a82dd/research/mondrian-three-aspect-mixed-odd-cycle-repair-and-capacitated-packing.md) separates sheet exchange from an invariant count; [the depth-six fixed-height CRT replay](https://github.com/eliottcassidy2000/math/blob/42e8c6f1597a2528898eb792d2fdfddb0704e773/research/littlewood-gilbreath-depth-six-wheel-profile-below-210.md) distinguishes endpoint admissibility from skipped composite checks. The analytical and finite results do not settle the actual consecutive-prime Gilbreath targets.
+
+## The newly supplied quarter-turn tape reaches one eighth
+
+The concurrent [quarter-turn certificate](https://github.com/eliottcassidy2000/math/blob/5b1803623fa36ccbd940d18cb66483a469e6bf9c/research/gilbreath-quarter-turn-affine-endpoint-clock.md) gives an all-wheel tape with mask 113, heights 3990 and 7980, and drift 7980. Its four odd phases are successive quarter shifts of phase one. In quarter-block time n=4t+j, 0≤j<4, those endpoints explicitly interlace to
+
+    F_quarter(n) = A+7980+1995n²+5985n.
+
+The linear-to-quadratic ratio is 3, so the root-reflection argument applies directly. Its two possible late backward slots n=−1,−2 share the single value A+3990. Excluding just the divisors of that value (besides fixed primes) preserves the splitting-prime constant. Since L complete blocks force the first 4L evaluations prime, the ceiling here is L ≤ (1/8+o(1))(log A)² under Dirichlet GRH. This is a conditional bound on a different fixed tape, not an improvement to the finite trillion-start census above or an assertion of the optimal clock constant.
