@@ -17,14 +17,14 @@ Write J(S) for the first nonzero coefficient of the mixed mass response on S in 
 
 Here the open interval Dirichlet derivative is its energy divided by H_i H_j: differentiate the recurrence for the solution with values 0,1 at i,i+1, sum the discrete Wronskian over the interval, and use x_(j−1)=−H_j. In a wrapped gap the last H is c times the first. Thus for k marks the product of the k gap derivatives divided by the k singleton gap derivatives contributes c^(k−1) times the product of gap energy fractions; the factors (−λ₀)^k cancel. This also verifies the same formula at either sign of c.
 
-With δ=θ_j−θ_i mod 1 and L=|log a|, the normalized pair read is
+With δ=θ_j−θ_i mod 1 and L=|log a|, the absolute raw pair ratio |J({i,j})/[J({i})J({j})]| is
 
     [cosh(L/2)−cosh(L(δ−1/2))] / [2 sinh²(L/2)].
 
-It is strictly increasing in the shorter circular distance δ∈[0,1/2]. Its band-edge limit is δ(1−δ). The multiplier is assumed known, or recovered up to reciprocal from the baseline trace; equivalently one may use absolute jet ratios and |c| after choosing the orientation for the reciprocal multiplier. Consequently an anchor and a nonantipodal pivot recover the logarithmic energy circle up to rotation and reflection with at most 2n−3 pair readings on n≥2 named marks: the anchor fixes each unsigned offset, and the pivot separates the two signs unless they were already the same point. If all other marks are antipodal to the anchor there are only two marks.
+It is strictly increasing in the shorter circular distance δ∈[0,1/2]. Its band-edge limit is δ(1−δ). The multiplier is recovered up to reciprocal from the baseline trace, which determines L. The absolute pair ratio above is independent of that reciprocal choice. Consequently an anchor and a nonantipodal pivot recover the logarithmic energy circle up to rotation and reflection with at most 2n−3 pair readings on n≥2 named marks: the anchor fixes each unsigned offset, and the pivot separates the two signs unless they were already the same point. If all other marks are antipodal to the anchor there are only two marks.
 
 Furthermore, for an oriented list of successive arcs with lengths δ_i in this logarithmic coordinate,
 
     J(S)/∏_(i∈S) J({i}) = c^(k−1) ∏_(i∈S) [(a^δ_i−1)/(a−1)].
 
-Reflection does not change that product. Thus the same reconstruction gives all higher leading mixed interactions, not just the geometry. It does not reconstruct individual masses or higher Taylor coefficients beyond the leading mixed interactions. This is a path-model statement, distinct from arithmetic descent.
+Reflection does not change that product. Replacing c by 1/c also leaves the normalized k-fold read unchanged, since each factor is multiplied by a^(1−δ_i) and the arc lengths sum to one. Thus the same reconstruction gives all higher leading mixed interactions, not just the geometry. It does not reconstruct individual masses or higher Taylor coefficients beyond the leading mixed interactions. This is a path-model statement, distinct from arithmetic descent.
