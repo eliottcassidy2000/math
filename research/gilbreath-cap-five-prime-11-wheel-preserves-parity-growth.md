@@ -33,3 +33,14 @@ for(const [c,s,L,B,R,end,expected] of [
 ```
 
 The exact transfer states are an example of separating a return profile from the choice of compatible seam, as in the [Frobenius clock](https://github.com/eliottcassidy2000/math/blob/0281ab6cffd0e5c451c53aa2e4b29258b819d91b/research/witt-quinary-graded-corner-base-change-spectrum.md). This counts admissible tapes under finite wheels, not consecutive-prime blocks.
+
+## Uniform extension to every prime above 7
+
+For the odd construction, 2c≡−7 mod 1155; for the even construction, 2c≡−5. Preserve 2c≡−σ at each added prime (σ=7 or 5). In doubled residue coordinates each individual step is then exactly 2t−σ. On every allowed return pair the sum is twice the change in the named block coordinate. Thus actual cumulative offsets in these coordinates, measured from the beginning of the tape, are confined modulo every tested prime to the same **finite** integer list, independent of j:
+
+    odd:  -45,-43,-42,-39,-34,-27,-23,-22,-19,-18,-15,-10,-3,0
+    even:  -2,0,1,2,6,9,10,13,14,18,21,22,26
+
+To reproduce each list: start at zero and accumulate 2t−σ along the prefix to reach a value b. For each block coordinate v relative to the first state (odd: 0,2; even: 0,4,6,10), include b+2v. For every retained pair (a,d) at v include the intermediate b+2v+2a−σ, where the pair is retained iff v+a+d−σ is another block coordinate. Include the tail offsets obtained by walking from b. This gives the lists by integer arithmetic. The odd list occupies ten residue classes mod 13 and the even list occupies nine, so both permit a starting translate there. At all primes ≥17 both lists are shorter than the prime and therefore admit a translate. At 11 and below use the explicit chart above, separate from any formal negative shift. For any **finite** set of new odd primes, CRT combines all these choices, and one may take the resulting c positive.
+
+Consequently the exponential bases are unchanged for **every finite prime wheel containing 3,5,7**, however far the prime cutoff. This is also a warning about interchanging quantifiers: each finite wheel gets a possibly different c. Fixing a positive *integer* c makes every nonempty returning pair loop advance by a nonzero integer multiple of 2c+σ in these adjusted coordinates. In particular, for a loop repeating the same pair, its cumulative positions hit all classes at any prime not dividing its loop advance once the repeat count is sufficiently long. The theorem does not provide one positive translation that survives all prime wheels at all lengths.
