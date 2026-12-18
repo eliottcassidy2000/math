@@ -47,9 +47,15 @@ At a fixed small p, let M_p bound the valuations of all differences between dist
 
 The factor prod_(p|Q)(1+1/p) is Q^o(1), by absorbing each factor into p^epsilon beyond a fixed cutoff. Also Q is comparable to N^(g−2), and any cross-ratio either is constant or a fixed rational fractional-linear function of N. The anchored ratio N itself appears.
 
+## A matching moving rational point formula and a lower bound on the full count
+
+The same argument works with a moving primitive pair (a,b), b positive, instead of (N,1). For the fixed labelled bank infinity, 0, ..., g−3 define Q(a,b)=|b prod_(j=0)^(g−3)(a−jb)|. At large p it meets exactly one anchor if and only if p|Q, including the infinity anchor if p|b, and the pair depth is v_p(Q). The small-place proof is identical using homogeneous brackets, since at most one anchor can share arbitrarily many digits. Thus U is comparable to Q^(−delta) prod_(p|Q)(1+1/p), uniformly in primitive (a,b) off the anchors. Taking b between R and 2R and a between (g+1)R and (g+2)R gives order R² coprime choices; restrict to any fixed positive-area box whose ratios avoid the fixed anchors (or use the box as given for the upper bound on Q, since it still has only O_g(R) excluded exact-anchor pairs). The estimate Q=O_g(R^(g−1)) gives at least a constant times T^(−2/((g−1)delta))=T^(−6/(g−3)) labelled banks with U>=T. A fixed three-name frame makes all those ratios projectively distinct. This supplies a lower exponent 2 at g=6, in contrast to the best current upper exponent 4.
+
+There is also a general lower estimate in any primitive homogeneous frame: with V the absolute bracket product, U ≫_(g,epsilon) V^(−delta−epsilon). For every clade size h, delta binom(h,2)−gamma(h) equals [h(h−3)/2+1_(3 does not divide h)]/3, nonnegative for h>=2. The two-sided clade estimate and forest factor >=1 then give the local lower comparison; fixed per-prime constants cost only V^epsilon since primes dividing V have positive integral depth. This improves the exponent beta in the earlier coarse homogeneous lower bound.
+
 ## Quantitative form of the Northcott consequence
 
-Independently of the ray, Euler's stronger exponent 2delta implies for every eta>0 that the number of labelled configurations modulo PGL2(Q) with U>=T (0<T<=1) is O_(g,eta)(T^(−3(g−1)−eta)). Fix three names at infinity, zero, and one. There are O(H²) rational choices of height at most H per remaining name; take the product over the g−3 names and use H<=const T^(−1/(2delta−epsilon)) with small enough epsilon. No claim of a matching counting asymptotic.
+Independently of the ray, Euler's stronger exponent 2delta implies for every eta>0 that the number of labelled configurations modulo PGL2(Q) with U>=T (0<T<=1) is O_(g,eta)(T^(−3(g−1)−eta)). Fix three names at infinity, zero, and one. There are O(H²) rational choices of height at most H per remaining name; take the product over the g−3 names and use H<=const T^(−1/(2delta−epsilon)) with small enough epsilon. This simple consequence is superseded by [Shannon's adaptive-anchor and reduced-triple refinement](https://github.com/eliottcassidy2000/abstract-structures/blob/00559a794d1c7db46e631b1886bd92e385b733c8/abstract-concepts/split-witt-adaptive-anchor-count-uniform-exponent.md), which gives upper exponent at most 4. The moving-point lower family above does not match it.
 
 ## Archive paths
 
