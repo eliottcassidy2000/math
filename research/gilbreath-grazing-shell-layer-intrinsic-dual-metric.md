@@ -1,0 +1,19 @@
+# A grazing visible shell layer has its own exact metric scale
+
+[Gauss's collapsing-dual rule](https://github.com/eliottcassidy2000/math/blob/f00506d890e35b219ffc842972803353965afd48/research/gilbreath-collapsing-dual-single-layer-renormalization.md) finds the unique visible affine layer and its renormalized point weight, but the limiting slice can itself degenerate at the boundary. The finite criterion in that case is intrinsic to the *current* slice, not the ambient horizontal scale. It works for moving convex slices of arbitrary eccentricity.
+
+Let the layer be v+E of dimension r>0 with visible affine lattice u+K, K full rank in E. Let D be the compact convex intersection of the observation window with that layer, of positive r-volume. Choose a maximum-volume simplex inside D and let A:D_ref→E denote the linear part of the map taking the standard simplex to it (ignore the translation for the dual). Define
+```
+L_D = min { ||Aᵀ w|| : 0≠w∈K* }.
+```
+Among nonempty slices the Wasserstein-1 distance in **the normalized slice coordinates** from the empirical law to uniform on D is Θ_r(min(1,1/L_D)), with constants independent of tilt, eccentricity, absolute volume, and lattice translation. For L_D large enough,
+```
+# ((u+K) ∩ D) = vol_r(D)/covol(K) · [1+O_r(1/L_D)].
+```
+Consequently, for moving positive-volume slices, having both the relative count and the intrinsic joint law is equivalent to L_D→∞. Empty slices fail the relative count. When the layer comes from the collapsing lattice S, insert covol(K)=Δ·covol(S) in this formula. At a truly tangent slice of zero relative volume the formula does not apply; the lower-dimensional lattice must be identified there separately.
+
+**Proof.** Pass to A⁻¹ coordinates. The normalized D contains the standard simplex. Replacing any vertex of the maximum simplex by a point of D shows that the absolute value of each barycentric coordinate of any normalized point is at most 1, since that absolute value is the determinant ratio of the replacement simplex. Hence the normalized body stays in a fixed bounded set and has an inscribed ball of fixed radius, both depending only on r. A uniformly small boundary-tube estimate follows by dilating about the center of that ball: if it has radius ρ, the outer parallel body at radius t lies in (1+t/ρ)D, and (1−t/ρ)D lies in the inner parallel body. The lattice in these coordinates is A⁻¹K and its dual is AᵀK*. Apply the [finite transport bound](https://github.com/eliottcassidy2000/math/blob/80a6ab6a09ee8f06569a36e49d92553104a45d9e/research/gilbreath-dual-shell-sharp-wasserstein-error.md) and count Voronoi cells in the boundary tube. Both constants are now uniform over the entire family. Volumes and lattice covolumes transform by the same determinant, yielding the relative physical count.
+
+**A grazing example that needs this normalization.** In R³ take Λ=nZ×(1/n)Z² and the fixed tetrahedron x,y,z≥0, x+y+z≤1. Translate the first coordinate so the single visible layer has x=1−1/n². Its yz slice has area 1/(2n⁴), the tangential lattice covolume is 1/n², and the naive expected count is 1/(2n²). With y,z unshifted, the origin of that slice is a lattice point and is the only one for n>1. Shifting y by 1/(2n) makes the same slice empty for n>2. The unnormalized tangential dual minimum n goes to infinity but the normalized minimum is 1/n, exactly diagnosing the grazing failure. By contrast, x=1−n^(−1/2) has normalized minimum n^(1/2) and relative volume counting holds on the surviving layer. The point-weight factor Δ·covol(S) is still correct in every case: the missing ingredient was how small the visible domain is *in lattice units*.
+
+For several visible layers with positive-volume slices one can sum these relative estimates with each slice's volume as its weight; it suffices that a uniform lower bound L_D→∞ holds on them. No actual-prime assertion is made.
