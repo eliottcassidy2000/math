@@ -1,0 +1,7 @@
+# Exact graph geometry of local interpolation
+
+Full theorem and reproducible proof: [absolute-shtuka note](https://github.com/eliottcassidy2000/absolute-shtuka/blob/f1967bfdfa2d47ff6d6b15876c1c1c87c909e93c/notes/fermat-matroid-basis-residue-tree-full-smith-and-triangular-cycle-rank.md).
+
+A loopless matroid basis bank on marked integral addresses has a full Smith list computed recursively from the residue tree and matroid nullity. Split at common depth s; merge the children's restricted-matroid lists, pad to d=|C|-rk(C), sort, then add s*(1,...,d). The total index length is sum_{residue depths, clusters} T_{nullity(C)}; for a graphic matroid the nullity is cycle rank, hence it counts tournament staircase cells on abstract complete graphs of nullity+1 vertices. This is exact, not a common-number analogy.
+
+K4 spanning-tree charts: with even address marks on one triangle, odd marks on its complementary star, obstruction Z/2; with two complementary paths, zero. Same set of addresses and abstract basis matroid, different marked assignment. For uniform charts, successive differences in chart size recover the cluster histogram and Shannon entropy. Global over Z, CRT combines sorted local lists for a common polynomial lift; not a global shtuka theorem.
