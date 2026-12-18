@@ -35,7 +35,7 @@ Exhaustive labeled enumeration verifies n≤6. In (ΔP(1),ΔP(2)) coordinates th
 ```
 (0,8),(2,12),(4,12),(6,0),(8,0),(10,0),(12,4),(14,4).
 ```
-Separately, [Neményi's mod-128 independence](https://github.com/eliottcassidy2000/math/blob/26f41b30b46b7b815333c92e55dcde3c2d66c87a/research/tournament-module-mod64-odd-cycle-parity-and-minimal-seven-witness.md) has an independent witness here. Nine-vertex masks 60762156082 and 29382341712 give exact compression coefficient tuples (degrees 1,3,5,7,9) of (284,1352,580,52,1) and (180,946,456,46,1). The matched exteriors with 0,2,4,6 outside vertices read (93,85,49,45) and (93,85,49,109) modulo 128 by direct Hamilton subset DP. The difference at the last probe is the additional 64 bit. This is about substituting modules, not varying Rule 30 time.
+Separately, [Neményi's mod-128 independence](https://github.com/eliottcassidy2000/math/blob/26f41b30b46b7b815333c92e55dcde3c2d66c87a/research/tournament-module-mod64-odd-cycle-parity-and-minimal-seven-witness.md) has an independent witness here. Nine-vertex masks 9222548530 and 3612537936 give exact compression coefficient tuples (degrees 1,3,5,7,9) of (284,1352,580,52,1) and (180,946,456,46,1). The matched exteriors with 0,2,4,6 outside vertices read (93,85,49,45) and (93,85,49,109) modulo 128 by direct Hamilton subset DP. The difference at the last probe is the additional 64 bit. This is about substituting modules, not varying Rule 30 time.
 
 ```js
 function sig(n,edges){
@@ -63,7 +63,7 @@ for(let n=1;n<=6;n++){
  for(const u of S)for(const v of S)D.add((((u>>4)-(v>>4))&15)*16+(((u&15)-(v&15))&15));
  if(D.size!==[1,1,3,5,24,16][n-1])throw Error('small');
 }
-for(const [z,a] of [[60762156082,'93,85,49,45'],[29382341712,'93,85,49,109']]){
+for(const [z,a] of [[9222548530,'93,85,49,45'],[3612537936,'93,85,49,109']]){
  const E=edged(9,z);if(Array.from({length:4},(_,t)=>count(9+2*t,ext(9,E,t))).join()!==a)throw Error('128');
 }
 ```
