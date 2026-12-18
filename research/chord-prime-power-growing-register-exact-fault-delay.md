@@ -22,6 +22,10 @@ For p≥5 the **exact difference count** between the closest pair of transcripts
 
 Indeed take the oldest differing coordinate j≤k. At row j the reported values differ by 1. At all rows r≥j+1 for p≥5, the coefficient of that bit dominates the entire newer tail and forces a difference. At p=3 the next row is the only possible cancellation; every r≥j+2 is separated. These counts are achieved with j=k: for p≥5 flip just b_k; for p=3 also flip b_(k+1) in the other direction to cancel their equal weights at row k+1. No tomography of an unknown tape or number-theoretic availability of witnesses is inferred.
 
+## Combined noise modes
+
+Allow ordinary reports within ±E with E≥1, plus e arbitrarily overwritten reports and f known erasures. Let d be the first rung with D_d>2E. The sharp total wait is **d+2e+f**. For any two words with different target prefixes, each row at least d steps after their earliest differing bit gives disjoint intervals of ordinary reports. Starting that bit at k and using the antipodal tails above attains exactly max(0,s−d+1) such rows. A common transcript exists iff those separating rows fit in f erasures and 2e arbitrary replacements, split between the two possible words. This proves the combined threshold even when the aggregate numeric noise and the bad rows are adversarially coordinated.
+
 ### Independent finite replay
 
 ```js
