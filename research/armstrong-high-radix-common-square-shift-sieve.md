@@ -29,3 +29,16 @@ console.log(menu.join(','));
 ```
 
 This only bounds the multiply marked high-radix subfamily. In particular two-digit Armstrong twin endpoints cannot both be marked in the first place (each odd marked prime is 1 mod 4). It does not give the signed triangle deficit.
+
+## The boundary has a locally admissible adjacent-square rail
+
+The strict radix threshold is intrinsic to the carry geometry. Take a=2k, c=a²/2+1 and a'=1, c'=c+1. Then c≡1 mod a and the second carry congruence is automatic. The two marked integers differ by 4:
+```
+n = 4k⁴+8k²+1,
+n+4 = 4k⁴+8k²+5.
+```
+In all these examples the larger digit really changes from c to c+1. The first base is b=a³/4+3a/2. It satisfies b>n^(3/4)/√2 for every k≥1: with u=a²≥4, the fourth-power comparison is equivalent to
+`u²(u+6)^4−(u²+8u+4)^3 = 12u⁴+160u³+480u²−384u−64>0`.
+Its normalized ratio tends to 1/√2 from above, while the other base is eventually larger than the cutoff since its leading digit is 1. In particular the theorem cannot simply replace κ>1/√2 by a non-strict inequality as a statement about all integral carries.
+
+The quartic pair has no local prime obstruction: use k=0 at p=2,3,7, k=1 at p=5, and a root-count bound of eight for p≥11. This is only local admissibility, not an infinitude assertion for simultaneous prime values. Examples k=1,2,3 give prime pairs (13,17), (97,101), (397,401). The boundary therefore exposes a distinct quartic route, even though the strict high-radix interior has only finitely many quadratic rails at each fixed shift.
