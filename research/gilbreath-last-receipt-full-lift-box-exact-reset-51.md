@@ -27,3 +27,7 @@ g++ -O3 -std=c++17 domains.cpp -o domains
 python3 reset.py sat all
 ```
 The Python script uses the system Z3 shared library (tested with 4.13.3) and no network or stored candidate bank. It reads the generated temporary domain masks. The C++ projection is a **proof aid**, not the SAT solver: its alone-possible disagreements are exactly what the second step eliminates. The [marked overlap interface](https://github.com/eliottcassidy2000/math/blob/437de6075206ad3b6d638b4ea3af39e0b8871444/research/gilbreath_cap_handoff_composable_boundary_summaries_20261215.md) supplies the distinction between pruning a boundary and constructing its joint lift. These are marked integer lifts on one known prime continuation; no claim is made for arbitrary continuation or all actual prime anchors.
+
+## Independent encoding check
+
+The same sound marginal file also yields [a separate six-bit arithmetic encoding](https://github.com/eliottcassidy2000/math/blob/21c502a9ea604ac15cda04c33ed52b1ce78da51f/research/replay-gilbreath-last-receipt-reset-51-bitvector.py), not one-hot clauses: each fold is an unsigned comparison followed by one of two nonnegative subtractions. All represented inputs are below 64, so the selected subtraction cannot wrap. It has 3,492 word variables and 9,868 assertions, and the QF_BV solver independently returns **unsat**. The propositional and bit-vector encodings share only the sound marginal bounds and the arithmetic instance. Neither result depends on the exploratory eight-strip bound at 52.
