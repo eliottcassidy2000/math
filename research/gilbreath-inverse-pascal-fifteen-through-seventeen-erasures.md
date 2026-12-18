@@ -1,0 +1,24 @@
+# The inverse-Pascal lane plateau at fifteen through seventeen erasures
+
+Extend the [component-product thresholds through fourteen](https://github.com/eliottcassidy2000/math/blob/4ad6cbb9b99c615f2d1dd6b6d5287579a76a3d86/research/gilbreath-inverse-pascal-adaptive-erasure-square-thresholds.md). All 2τ sites of a complete comparison lane are in the target XOR; pair reads cannot repeat, and erased reports are flagged. For e=15,16,17 and τ≥e+6, the exact worst-case number of adaptive reads is
+
+    τ + e + 4.
+
+At address 127, this gives 83, 84, 85 reads. This is a comparison model for one named parity, not a bound on the prime difference wall.
+
+An odd component of size 2j+1 requires at least j nonproductive successes in its history. After at most three extras, the final two odd components have at most fifteen cross edges (sizes five and three maximize capacity). The published lower adversary erases these edges as needed: a nonproductive join can only enlarge one odd component, so every previously erased edge stays on the growing menu. Once a fourth extra occurs, spend all outstanding erasures before new successes. This proves the lower bound for e≥15.
+
+## Construction: at most four extra successes
+
+A productive read joins two odd components. Keep making matched pairs among untouched singletons until two remain, or until the complete graph of remaining singletons has been exhausted by erasures. No stall is possible at eight or more as there are at least 28 candidate pairs. Thus only two, four, and six singletons need handling. A fresh helper pair is an old successfully matched pair not used by a successful auxiliary attachment. If a candidate attachment is erased, try another unused pair. The stated τ bound guarantees enough pairs: at least τ−3 pairs existed initially and at most e were spoiled by failed attachments, while at most four are used successfully.
+
+**Two singletons.** When their cross menu is exhausted, grow the smaller odd component by attaching a fresh even pair. Four such growth steps give sizes five and five, whose 25 cross edges exceed the whole erasure budget.
+
+**Six-singleton stall.** All fifteen pair addresses between them have been erased, leaving at most two further erasures. Attach a fresh pair to one singleton and then join that triple to another singleton. Repeat for the remaining four singletons. The first two joins can use ten and six newly available cross edges respectively, so neither stalls. At the last two singletons attach one fresh pair; if both new routes to the other singleton are erased, attach another pair to that singleton. Both extra erasures are then spent, so the final join succeeds. This costs at most four extras.
+
+**Four-singleton stall.** All six pair addresses between them have been erased. Grow the first singleton x by a fresh pair. Attempt every cross edge from its new two vertices to the other three singletons.
+
+* If a join succeeds, there is an even four-site core and two odd singletons left. Try attaching either singleton to this core. If one attaches, the odd sizes are five and one; two further pair growths on the smaller side reach five and five if needed, for four extras total. If neither attaches, four edges from the remaining two singletons to the core's helper pair were erased, in addition to the initial six. Attach both to fresh pairs. Of those ten spent erasures, only the old singleton-to-singleton edge belongs to the new nine-edge cross menu. At most seven other erasures can affect it, so it succeeds. This subcase needs only three extras.
+* Otherwise all six extra cross edges from the first pair have been erased, so at least twelve erasures are spent. Grow a second singleton by another fresh pair. Between the two triples, four old-pair-to-new-pair edges and two edges from x to the new pair were not part of those twelve, so one of the six succeeds, because at most five additional erasures are available. The result is an even six-site core and two odd singletons. Try attaching either singleton to that core; if one succeeds, their odd sizes are seven and one, and one remaining fresh pair increases the latter to three, providing 21 cross edges. If both attachments fail, the four edges from the remaining singletons to the second helper pair have failed in addition to the initial twelve: at least sixteen erasures are spent. Instead attach both singletons to fresh pairs. Their new nine-edge cross menu intersects those sixteen erasures only in the old singleton edge, so succeeds. Both subcases cost at most four extras.
+
+Consequently even a stalled six-singleton board does not raise the product threshold at e=15. The relevant resource is not simply the number of erased pairs but their distribution between the surviving odd components and links already spent outside them.
