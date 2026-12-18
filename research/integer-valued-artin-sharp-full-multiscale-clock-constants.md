@@ -18,7 +18,7 @@ Fix ρ<1/2. A unit Bernoulli step taking values 0 and 1 has multiplier 1−ρ+ρ
 ```
 ∫₀^∞ f(v) dv/v² = πρ/2.
 ```
-Let ρ tend to 1/2 only after choosing the requested precision. The skew seed avoids exact real revivals in the logarithm's continuity argument (its zeros are outside the unit disk; the multiplier can still return to one at isolated frequencies).
+Let ρ tend to 1/2 only after choosing the requested precision. The skew seed keeps the real logarithm finite and continuous. The multiplier can still return to modulus one at isolated frequencies; the scale convolution is what removes their effect on uniform rejection.
 
 Choose a fixed compact [a,b]⊂(0,∞) capturing all but an arbitrarily small part of this integral. Place lengths ℓ_j at fixed logarithmic step h over [a/Ω,b/δ], padding the endpoints if needed. If there are J lengths, allocate support c/J to each; use floor(c/(Jℓ_j)) independent Bernoulli steps of length ℓ_j. The support is in [0,c]. At each v∈[δ,Ω] retain only scales with a≤ℓ_j|v|≤b. On those scales the unrounded log suppression is c|v|/J times the sum of f(ℓ_j|v|)/(ℓ_j|v|). Multiplying that sum by h gives a uniform translated Riemann approximation to the displayed integral on [a,b]. Its uniformity follows from continuity on the compact interval (or insert a continuous cutoff inside it). Also Jh=log R+O_(a,b,h)(1).
 
