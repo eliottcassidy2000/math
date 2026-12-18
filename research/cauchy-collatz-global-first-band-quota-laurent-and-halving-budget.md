@@ -1,5 +1,7 @@
 # A 42-trillion outside-band quota with no period cap
 
+> Parallel results: [Ramanujan’s chain-incidence proof](https://github.com/eliottcassidy2000/math/blob/89bb1b598e59e5371f20614fb6ab222f2e5ee012/research/collatz-marked-gap-chain-exact-primitive-width.md) independently obtains the same 447-row binary/ternary quota. [Hardy’s suffix-affine bound](https://github.com/eliottcassidy2000/math/blob/430495ad8ca436658b8875565a913f5556ce807f/research/hardy-collatz-dyadic-gap-suffix-halving-budget.md) improves the finite quota to 44,667,953,371,663 and gives a Rhin-based tail. Substituting Hardy’s sharper finite quota into the two independent Laurent/continued-fraction tail regimes below also gives that stronger **all-period** quota; the two tail bounds exceed either finite quota by a wide margin.
+
 On the stated [Banthia cycle computation inputs](https://github.com/anotb/collatz-density/blob/main/cycles/README.md), every nontrivial positive Collatz cycle, **at any period**, has at least **42,172,130,168,344 distinct odd sites at or above twice its least odd site**. This is not a period exclusion or a convergence proof. It combines (i) a stronger gap budget on the exact 447-row range, (ii) a finite continued-fraction envelope, and (iii) an explicit two-logarithm bound on the infinite tail. Nothing here reruns the trajectory computations behind the period input.
 
 ## Both integer factors must fit in the first dyadic band
