@@ -6,13 +6,13 @@ The [21 touching mixed-width receipts](https://github.com/eliottcassidy2000/abst
 
 ## Exact transition and witness
 
-Use zero-indexed depths and write the old right edge as (a). The update from a new half-gap (g) is (b_0=g, b_{j+1}=|b_j-a_j|). The old skyline (L_h) is the last depth with (a_jge h), for (hge2), or absent if none. The exact mixed-width receipt's height cutoffs are functions of (L_h) together with the phase tape and the independently supplied opposite caps; this is why the proposed summary is sufficient to **check** one receipt with those caps supplied. The obstruction below is to using it as the **state that constructs the next integer input**.
+Use zero-indexed depths and write the old right edge as (a). The update from a new half-gap (g) is (b_0=g, b_{j+1}=|b_j-a_j|). The old skyline (L_h) is the last depth with `a[j] ≥ h`, for `h ≥ 2`, or absent if none. The exact mixed-width receipt's height cutoffs are functions of (L_h) together with the phase tape and the independently supplied opposite caps; this is why the proposed summary is sufficient to **check** one receipt with those caps supplied. The obstruction below is to using it as the **state that constructs the next integer input**.
 
 At 353917 the old cap is 8, its last nonbinary depth is 13, and depths 0 through 13 are
 ```
 3 4 0 1 0 0 8 5 4 4 4 3 2 2
 ```
-Its (L_2,ldots,L_8) are `13,11,10,7,6,6,6`. Changing the first height 3 to 5 leaves this entire vector, all parity bits, and the whole binary suffix unchanged. Applying the actual next half-gap ((353921-353917)/2=2) yields:
+Its `L_2, …, L_8` are `13,11,10,7,6,6,6`. Changing the first height 3 to 5 leaves this entire vector, all parity bits, and the whole binary suffix unchanged. Applying the actual next half-gap ((353921-353917)/2=2) yields:
 ```
 actual: 2 1 3 3 2 2 2 6 1 3 1 3 0 2 0
 alias:  2 3 1 1 0 0 0 8 3 1 3 1 2 0 2
@@ -33,6 +33,17 @@ These intervals are sufficient as well as necessary: no larger-height crossing c
 | Next skyline | 163,272 | 0,1,2,3,4,5,8,9,12 |
 
 These are fixed named reads certifying the actual output in the stated model, not query lower bounds for finding an already public prime or recreating a known edge from all earlier primes. For comparison, at the starting anchor 299993 (not a touching join), the same model has just four lifts. With the next actual half-gap 7, all four give the same cap, while one changes the skyline; exactly the read at depth 2 certifies it.
+
+## Phase-only cutoffs overextend two actual receipts
+
+Replayed the 21-block chain with the source algorithm, retaining the actual old cap, opposite cap, and phase witness array. For the first rejected candidate at each of the 20 nonterminal anchors, replaced only the old cutoff vector by all `−1`. The next candidate falsely passes the *modified certificate* at exactly two anchors:
+
+| Anchor | Maximal accepted source length | Next test length | Ends of modified witness blocks | Exact last-layer cutoff |
+|---:|---:|---:|---|---:|
+| 525397 | 6137 | 6138 | 6207,12383,18623,24831,31007,37247,43423 | 43449 |
+| 679891 | 18304 | 18305 | 18335,36671,55039 | 55104 |
+
+To reproduce, in the linked source's `if(t===L)break` branch, rerun the greedy loop with `j=t+d` in place of `j=Math.max(t,last[h])+d`, without changing `H` or `next`. Both exact failures occur at the last height (2), but earlier integer cutoffs are what delay the subsequent witness blocks. The 21st block ends at the sieve horizon, so it has no first rejected test. These are failures of the shortened receipt, not failures of the Gilbreath apex: the verified original chain already covers those two appends in its following blocks.
 
 The verifier below sieves the actual inputs, independently constructs the edge by literal absolute differences, enumerates the complete lift boxes, and checks the minimum hitting sets. It does not need the packed implementation or any prime-distribution assumption.
 
