@@ -69,6 +69,52 @@ if(visits!==3**F.length)throw Error('missing branch');
 console.log(F.length,visits);
 ```
 
+## The missing bit at the first width is exactly the next apex
+
+After the old apex is read, the only remaining signed difference, up to sign, is the one in the explicit width-47 witness. The same ternary enumeration with 41 active columns gives six free coordinates. For each candidate use the Lucas mask at depth 46 to retain only those with equal old apex. It retains exactly two oriented differences, opposites, and the Lucas mask at depth 47 is nonzero on both. Thus just **one further bit is necessary and sufficient** to reconstruct the mask at this first width, and the next apex under a prescribed append is such a bit. This certifies a repair of the whole bank, not merely a distinguisher for one exhibited pair.
+
+```js
+const p=1009, mod=x=>(x%p+p)%p, inv=[0,1];
+for(let i=2;i<p;i++)inv[i]=mod(-Math.floor(p/i)*inv[p%i]);
+const I=Array.from({length:41},(_,i)=>i+3), V=new Map();
+for(const [j,i] of I.entries()) for(const a of [2,4]){
+ let x=(a===2&&i===7||a===4&&[3,11].includes(i))?1:4*i+a;
+ for(let q=2;q<=x;q++) while(x%q===0){
+  const k=a+':'+q;if(!V.has(k))V.set(k,Array(I.length).fill(0));
+  V.get(k)[j]++;x/=q;
+ }
+}
+const R=[...V.values()],P=[],F=[];
+for(let j=0;j<I.length;j++){
+ const r=R.findIndex((v,i)=>i>=P.length&&v[j]);
+ if(r<0){F.push(j);continue}
+ const k=P.length;[R[k],R[r]]=[R[r],R[k]];
+ const u=inv[R[k][j]];R[k]=R[k].map(x=>mod(x*u));
+ for(let t=0;t<R.length;t++)if(t!==k&&R[t][j]){
+  const w=R[t][j];R[t]=R[t].map((x,l)=>mod(x-w*R[k][l]));
+ }
+ P.push(j);
+}
+const hits=[];let visits=0;const z=Array(I.length).fill(0);
+function go(k){
+ if(k<F.length){for(const v of [-1,0,1]){z[F[k]]=v;go(k+1)}return;}
+ visits++;
+ if(!F.some(i=>z[i]))return;
+ const y=P.map((_,h)=>mod(-F.reduce((v,i)=>v+R[h][i]*z[i],0)));
+ if(y.every(v=>v===0||v===1||v===p-1)){
+  for(let h=0;h<P.length;h++)z[P[h]]=y[h]===p-1?-1:y[h];
+  const S=I.filter((_,j)=>z[j]);
+  if(S.filter(i=>(i&46)===i).length%2===0){
+   if(S.filter(i=>(i&47)===i).length%2!==1)throw Error('next read fails');
+   hits.push(S.join(','));
+  }
+ }
+}
+go(0);
+if(visits!==3**F.length)throw Error('missing branch');
+if(new Set(hits).size!==1||hits.length!==2)throw Error('relation census');
+```
+
 ## At width 200, no choice of guards works on this pair, even with 64 extra symbols
 
 Freeze the three sites at either end to 010, fix all other inactive bits to zero, and vary the 101 fair independent bits with `i=m−1`, `4≤m≤197`, largest prime factors of `2m−1` and `m` at most 83 and 47 respectively. Every word in this family has the same first hit and drop on both boundaries. The endpoint stipulation fixes these observations once and for all, so they incur no entropy cost. The exact certificate below bounds the **sum of the individual row entropies** by strictly less than 95 bits. Each guard removes independent summands from that row's valuation vector; its joint entropy cannot increase. We do not assert that arbitrary independent row guards decrease the joint entropy of the *pair*; the proof uses subadditivity between the two rows instead.
