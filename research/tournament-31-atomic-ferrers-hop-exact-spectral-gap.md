@@ -21,3 +21,14 @@ For their nonnegative height difference define Z=Σ_(j=1)^(m−1) sin(πj/m)(H_j
 On a product of gaps, generator eigenvalues add, so the slowest active factor controls the gap. With total matching count K but a choice of component, write C_j=floor(v_j/2). For a candidate slow gap i the least possible positive matching count is max(1,K−Σ_(j≠i) C_j), provided it is ≤K and gives an active gap. The slowest component is obtained by maximizing m_i at those feasible counts. Thus the slowest clock is not necessarily the longest uncompressed gap; a big mandatory local matching can speed it up by shortening the actual particle path.
 
 This differs from the [batch histogram](./tournament-31-fixed-gap-full-batch-distance-transfer.md): two registers can have the same number of changed edges yet relax on different compressed paths. The [named long-gap ceiling](./tournament-31-long-clock-gap-and-batch-transport-cutoff.md) of 16 vertices implies all active local factors have m≤15, giving the uniform rate 2−2cos(π/15). The explicit gap of length 15 can realize m=14 by taking one matched edge there. Neither claim requires a physical simultaneous realization across the three clocks.
+
+## The full time-correlation shadow of the static histogram
+
+At equilibrium, let η_i indicate occupancy at compressed position i, and p_t be the reflecting one-particle heat kernel. Put c=k(m−k)/(m(m−1)). Sampling uniformly without replacement gives the initial covariance matrix c(I−J/m). The one-site expectation follows the same discrete heat equation (apply the generator at its two incident bonds). Hence
+```
+Cov(η_i(t),η_j(0)) = c[p_t(i,j)−1/m].
+Cov(H_a(t),H_b(0)) = c Σ_(i≤a,j≤b) [p_t(i,j)−1/m].
+```
+This is exactly the time-dependent counterpart of the prefix counts in the [Gaussian-distance transfer](./tournament-fixed-gap-atomic-schedule-Gaussian-distance.md). The slow eigenmode is already visible in every strict prefix: summing its normalized cosines gives sqrt(2/m) sin(πa/m)/(2 sin(π/(2m))), which is positive for each 1≤a<m. Thus all of those cross-prefix covariances have nonzero leading coefficient at λ, irrespective of occupancy k as long as the gap is active.
+
+The old [heat-kernel algebraicity session](https://github.com/eliottcassidy2000/math/commit/1402defccec269f7f45f9ecc2e0116076ad39573) distinguishes algebraic eigenvalues from the real-time exponential, which are again separate here. The [necklace stabilizer session](https://github.com/eliottcassidy2000/math/commit/b317c6b4c252edea9f5d69deeee3db4cbc5ddf98) distinguishes an abstract orbit from an ordered frame: the prefix witness would be lost if we forgot where the barrier cut lies. And the [fixed-gap batch histogram](./tournament-31-fixed-gap-full-batch-distance-transfer.md) gives a third operation, replacement rather than time, to which this heat correlation does not apply.
