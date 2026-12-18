@@ -58,3 +58,26 @@ for(const n of [5,10,12,17]){
  if(a!==(n===17?"4,4;5,3":"2,3;3,1"))throw Error("frontier "+n);
 }
 ```
+
+## Moving the symmetric crop or allowing holes
+
+An offset of two cells repairs the same-origin mismatch at n=5,10,12: the directed-minimal tapes 12,135,1079 respectively work with the symmetric single-cell query at cell 2. At n=17 there is a stronger distinction. Fix the four-cell directed crop at the origin. Among all even-parity tapes exactly 32 distinguish all 16 directed marks there. No symmetry crop of three consecutive cells, at *any* offset on any of these tapes, distinguishes the eight sign classes. Allowing a nonconsecutive set of three cells does work, and the smallest supporting circular window has length five. Tape 40624 with symmetric cells 13,16,0 is one witness. There are 52 allowed (tape, three-cell set) pairs. This is a sharp spatial obstruction, not an extra bit cost when holes in the crop are allowed.
+
+```js
+const n=17, mask=(1<<n)-1, shift=(x,k)=>k===0?x:((x<<k)&mask)|(x>>>(n-k));
+let tapes=0,good=0,best=Infinity,fixture=false;
+for(let t=0;t<=mask;t++){
+ let p=0; for(let x=t;x;x&=x-1)p^=1;
+ if(p || new Set(Array.from({length:16},(_,i)=>(t^shift(t,i+1))&15)).size!==16)continue;
+ tapes++;
+ let a=Array.from({length:8},(_,i)=>shift(t,i+1)^shift(t,n-i-1));
+ for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)for(let k=j+1;k<n;k++){
+  const m=(1<<i)|(1<<j)|(1<<k);
+  if(new Set(a.map(x=>x&m)).size!==8)continue;
+  good++;
+  best=Math.min(best,n-Math.max(j-i,k-j,n+i-k)+1);
+  if(t===40624&&i===0&&j===13&&k===16)fixture=true;
+ }
+}
+if(tapes!==32||good!==52||best!==5||!fixture)throw Error("separate crop");
+```
