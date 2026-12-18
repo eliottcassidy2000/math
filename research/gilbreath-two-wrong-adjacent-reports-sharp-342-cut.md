@@ -1,6 +1,6 @@
 # Two wrong adjacent comparisons: the sharp Gilbreath parity cut is 342 through 30 million
 
-The [shifted short-tape ladder](https://github.com/eliottcassidy2000/math/blob/4dbc7d1db0c378fdc8bc009c00bc62ea750c8d29/research/cauchy-gilbreath-shifted-short-tape-reserve-ladder.md) gives exact counts, not just the first nonzero lane. The [one-wrong-adjacent-report result](https://github.com/eliottcassidy2000/math/blob/d8d7ee770a15899b552bc67e239d55fdbedfcdf3/research/fermat-gilbreath-exact-322-cut-one-lie-signed-run-and-cubic-comparison-graph.md) gives width 331 through 30,000,000 with 16 erased prime phases. Allow two wrong adjacent comparison reports instead. The sharp width is **342**, using **326 adjacent reports**, for all eligible endpoints through the same cutoff. This is still a parity reserve. It does not show that integer cells discharge the same budget or that future prime gaps obey it.
+The [shifted short-tape ladder](https://github.com/eliottcassidy2000/math/blob/4dbc7d1db0c378fdc8bc009c00bc62ea750c8d29/research/cauchy-gilbreath-shifted-short-tape-reserve-ladder.md) gives exact counts, not just the first nonzero lane. The [one-wrong-adjacent-report result](https://github.com/eliottcassidy2000/math/blob/d8d7ee770a15899b552bc67e239d55fdbedfcdf3/research/fermat-gilbreath-exact-322-cut-one-lie-signed-run-and-cubic-comparison-graph.md) gives width 331 through 30,000,000 with 16 erased prime phases. Allow two wrong adjacent comparison reports instead. The sharp width is **342**, using **326 adjacent reports**, for every endpoint whose row index is at least 342 through the same cutoff. This is still a parity reserve. It does not show that integer cells discharge the same budget or that future prime gaps obey it.
 
 At width 341 just two endpoints fail: **24,506,359** and **27,801,841**, each requesting 104 odd cells and guaranteed only 103. Both guarantee 104 at width 342. They are also the only tight endpoints at width 342. The worst two faults at those endpoints occur in **different** lanes; looking only for a single damaged interval would certify too much.
 
@@ -51,13 +51,13 @@ int main(){
   auto x=w[m];for(int r=0;r<Q;r++){auto y=row[r];row[r]=x;x^=y;}
   if(m<331)continue;int need=max(cap,m+1<(int)p.size()?(p[m+1]-p[m])/2:0)-1;
   if(m<Q)early=min(early,f(row,331)[4]-need);
-  if(m<342)continue;auto c=f(row,341);auto d=f(row,342);if(c[4]<need){cout<<"FAIL341 "<<p[m]<<" "<<m<<" "<<need<<" ";for(auto t:c)cout<<t<<" ";cout<<": ";for(auto t:d)cout<<t<<" ";cout<<endl;}int j=342;auto b=d;
-  while(b[4]<need&&j<min(Q,m))b=f(row,++j);
-  if(b[4]<need){fail++;continue;}
-  if(j>best){best=j;eq=0;cout<<p[m]<<" "<<m<<" "<<j<<" "<<need<<" ";for(auto t:f(row,j-1))cout<<t<<" ";cout<<": ";for(auto t:b)cout<<t<<" ";cout<<endl;}
-  if(b[4]==need){eq++;if(j>=335)cout<<"eq "<<p[m]<<" "<<j<<" "<<b[4]<<endl;}
+  if(m<342)continue;
+  const auto c=f(row,341), d=f(row,342);
+  if(d[4]<need)abort();
+  if(c[4]<need)fail341.push_back(p[m]);
+  if(d[4]==need)tight342.push_back(p[m]);
  }
- cout<<"SUMMARY "<<p.size()<<" "<<best<<" "<<fail<<" "<<eq<<" "<<early<<endl;
+ if(p.size()!=1857858 || early!=98 || fail341!=vector<int>{24506359,27801841} || fail341!=tight342)abort();
+ cout<<"Verified sharp width 342 at both witnesses.\n";
 }
-
 ```
