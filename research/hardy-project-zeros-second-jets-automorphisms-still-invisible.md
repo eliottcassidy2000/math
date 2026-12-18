@@ -1,0 +1,13 @@
+# Second-order automorphisms alone do not detect the odd seam
+
+The [curvilinear failure](https://github.com/eliottcassidy2000/math/blob/0ba7fba4f3cb5bb513ca98810a93829f7d7ff552/research/riemann-seam-one-curvilinear-second-order-obstruction.md) uses one invertible change of parameter and the noninvertible substitution t ↦ t². The distinction is necessary: **all invertible substitutions together are still invisible** over the prime field. This holds for any finite group representation W with an invariant line F_p J whose quotient Q has an equivariant set section over F_p. For A=F_p[t]/(t³), the map W⊗A → Q⊗A has a single set section equivariant under G × Aut_Fp(A). In particular this applies to the thirteen-vertex example at p=3. It does not assert naturality under noninvertible maps or under change of base field.
+
+## Proof
+
+Given a quotient jet q=q₀+tq₁+t²q₂, take its stabilizer H in G × Aut(A) and a Sylow p-subgroup P of H. A p-subgroup of the substitution group has trivial image on the coefficient of t, which belongs to F_p^×. Hence its automorphism part consists of t↦t+b t². The image lies in the additive prime field, so it is either zero or cyclic of order p.
+
+We will build a P-fixed lift of the jet. Write G₀ for the projection of P to G. The constant and linear terms q₀,q₁ are G₀-fixed. Choose G₀-fixed lifts w₀,w₁ using the given equivariant set section on Q. Let K be the kernel of the shear parameter b on P. Then q₂ is fixed by the projection of K to G. Choose a lift w₂ fixed by that projection, again using the given section. If b(P)=0 these three lifts already work.
+
+Otherwise take (g,b) in P with b≠0. The condition on the quadratic term is gq₂+bq₁=q₂. Accordingly gw₂−w₂+b w₁ is a scalar δJ. Replace w₁ by w₁−(δ/b)J. That replacement changes neither its image nor its G₀-invariance. It makes w₀+tw₁+t²w₂ fixed by (g,b), and it is still fixed by K. These elements generate P. To get an H-fixed lift, average the H translates of this P-fixed lift over H/P: there are [H:P] terms and the index is a unit. Do this once per orbit of G × Aut(A) on quotient jets and transport the fixed lift. This defines the claimed simultaneous equivariant section.
+
+The proof identifies why the two Riemann substitutions work together. Inside one orbit at t³ the shear gives only one scalar condition modulo the shear-free stabilizer, and the choice of the tangent lift can absorb it. The map t↦t² forces identical tangent lifts for distinct jets, disallowing that adjustment. Neither the trace-based finite-field rule nor the resulting second-order automorphism-equivariant lifting supplies all the functoriality needed for shtuka reconstruction.
