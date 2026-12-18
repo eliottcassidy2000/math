@@ -73,3 +73,11 @@ for(const b of [1,3]){
  console.log(out);
 }
 ~~~
+
+## Why only two elliptic reads are needed in the octahedral family
+
+Suppose p≡1 mod 8 and χ(1+i)=1, with i²=−1. Then all finite pair differences in U={0,±1,±i} are squares: up to sign and i they are 1, 2, or 1+i. Scale U by a nonsquare to get C=80. For the resulting two representative *cubic* elliptic traces write T_o for the curve from the scaled {0,1,−1}, and T_a for that from the scaled {0,1,i}. Then the five-rail criterion itself collapses to
+
+    32L = p−95 + 3T_o + 12T_a + t_[5].
+
+To see why, take the four branch points of each elliptic curve (adjoining infinity in the cubic case). They are the complement of a pair in the six-point octahedron. Rotations are transitive on the three opposite pairs and on the twelve adjacent pairs separately. More is needed than an equality of j-invariants: we need identical twists over F_p. For the **unscaled** homogeneous binary forms, under z↦iz and z↦(z+1)/(z−1) the individual linear factors transform to other branch factors times squares. For the first generator the scalars are 1 or i, and for the second they belong, up to square sign, to {1,2,1±i}. Consequently within each pair type the curves are F_p-isomorphic. Scaling the finite marks by a nonsquare flips every **cubic** trace, since the associated factor on the equation is a nonsquare cube, but leaves every quartic trace unchanged. Hence in the alternating trace sum each of the three opposite complements contributes T_o and each of the twelve adjacent complements contributes T_a. At 953 this is 858+3(−26)+12(−58)−84=0. This is a marked Platonic symmetry, not a heuristic based on six points alone.
