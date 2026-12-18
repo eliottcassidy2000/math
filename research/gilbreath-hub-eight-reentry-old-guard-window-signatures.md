@@ -42,3 +42,16 @@ const f=windowSignatures();
 if(JSON.stringify(f)!=="[\"1467929265678\",\"1552797624\",\"147253565312\",\"198911592\",\"242009384560\",\"496933152\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"423312673656\",\"488148768\",\"36088732352\",\"56763792\",\"75821180544\",\"160311168\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"31784740344\",\"121538232\",\"3394949928\",\"16095672\",\"5049444288\",\"38838528\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"688184880\",\"1456704\",\"0\",\"0\",\"162715296\",\"728352\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\"]")throw Error("window signatures");
 ```
 These are word counts for depth-selected residue constraints, not actual consecutive-prime runs.
+
+## One physical block explains the hard asymmetry at 199
+
+Among the individual eight-permissive guards, **211 alone** forces every last-seven window to fail at 199. No other single guard does. To see the marked reason, the sole phase for the *seven-window* at 199 is 25 and the sole phase for the *full eight-word* at 211 is 65. At the full tape's return 5, block 2, the former allows digit `{0}` and the latter allows `{1,2}`. The two phase boxes meet on each of the other 34 blocks in the seven-window. This explains the forced right-edge failure without the size of the whole eight-bank intersection. It does not say 211 excludes the prefix.
+
+For the uniqueness replay, after constructing the lifted roots, use:
+```js
+const z=solve(8), tail=z.roots.find(([p])=>p===-1199)[1];
+const single=z.roots.filter(([p,r])=>{
+ if(p<=0)return false; z.clear();return !z.apply(tail,r,true);
+}).map(([p])=>p);
+if(single.join()!=="211")throw Error("one-guard tail certificate");
+```
