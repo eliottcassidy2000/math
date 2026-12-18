@@ -21,7 +21,7 @@ For any families F of prefix observables and G of suffix observables, set U_c=E[
  U (diag(π) − ππ^T) V^T,
  rank at most k d_n−1.
 ```
-This includes the named transition indicators on opposite sides of the cut. One need not materialize their quadratic-size block. In the one-hidden-state model with all positive transition weights, the bound d_n−1 is sharp for some observables: use prefix deadline indicators and the suffix indicators of the test strings from the unit-triangular submatrix. Their uncentered joint table is a diagonal rescaling of that triangular matrix by positive prefix-class masses and suffix weights. Centering removes exactly the mass direction (a rank-one subtraction; the row sums become zero). Thus collapsing distinct deadline labels really can lose sensitivity. No claim is made that every choice of transition costs attains the bound.
+This includes the named transition indicators on opposite sides of the cut. One need not materialize their quadratic-size block. In the one-hidden-state model with all positive transition weights, the bound d_n−1 is sharp for some observables: use prefix deadline indicators and the suffix indicators of the test strings from the unit-triangular submatrix. Their uncentered joint table is a diagonal rescaling of that triangular matrix by positive prefix-class masses and suffix weights. Centering removes exactly the mass direction (a rank-one subtraction; the column sums over the exhaustive prefix classes vanish). Thus collapsing distinct deadline labels really can lose sensitivity. No claim is made that every choice of transition costs attains the bound.
 
 ## Pascal deadlines are successive record zero lengths
 
