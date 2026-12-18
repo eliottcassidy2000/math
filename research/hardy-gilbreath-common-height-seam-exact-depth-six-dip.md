@@ -15,3 +15,11 @@ After the first stage the moving endpoint value v is either |s| or Δ±s (the la
 Those five fixed values are all zero exactly when the six fixed bits are constant: the rightmost depth-j XOR includes its newly reached bit with coefficient one, so starting from the last bit, five zero boundary differences force all other bits to agree with it. The fixed masks for phases 2 and 7 are b_2,…,b_7 and b_0,…,b_5. They overlap and cannot both be constant without making the whole mask constant, contrary to odd parity. This proves the claimed mask-only selection.
 
 This picks one actual local measurement that distinguishes a phase register from its real lift, using the same first-hit discipline as earlier Gilbreath wall work. It does not bound prime runs or solve Gilbreath's conjecture.
+
+## A rigidity consequence for bounded sparse repairs
+
+Suppose the original affine drift satisfies 0<|a|≤Δ, the boundary registers z_i are integers in [0,M], and the repaired total drifts s_i remain in [−Δ,Δ]. If even just the selected seam read in every block is kept at its original real value Δ−|a|, then |s_i|=|a|. Therefore
+```
+z_(i+2)−2z_(i+1)+z_i  is either 0 or −a.
+```
+The first differences u_i=z_(i+1)−z_i are monotone: each sign reversal of the total drift moves u by exactly −a, and all others leave it unchanged. As |u_i|≤M, there are at most floor(2M/|a|) reversals. On a periodic tape, or on a segment with equal first differences at its two ends, there are none. Then the correction is affine in the block index; if it starts and ends flat it is constant. In particular a nontrivial finitely supported boundary repair, with both exterior neighborhoods unshifted, cannot preserve this real seam register at every seam. This still does not exclude greater drifts, mismatched phase masks, or repairs preserving only modular data.
