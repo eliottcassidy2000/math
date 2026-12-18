@@ -1,0 +1,14 @@
+# Two sharp high-noise budgets for balanced even XOR shores
+
+In the [pair-XOR cut model](https://github.com/eliottcassidy2000/math/blob/154449c665c8bbfffc25874015836fa2d24021fe/research/gilbreath-pair-xor-arbitrary-lies-exact-odd-order.md), let the two shores have equal even size s. A relevant cut meets both shores oddly. Write N=2s. The exact number of distinct pair reads is
+     
+    binom(2s,2)−s/2   at threshold k=4s−5, s≥4;
+    binom(2s,2)−s     at threshold k=4s−6, s≥6.
+
+The first is a pure lie threshold; the second can use a flagged erasure. Here is a complement proof requiring only mixed two-vertex cuts for the lower bounds.
+
+Let J be the missing-edge graph. A mixed two-vertex cut has complete size 4s−4. At k=4s−5, for opposite vertices v,w the missing cut size deg_J(v)+deg_J(w)−2[vw∈J] is at most one. If one degree were at least two, that vertex would have to be adjacent in J to the entire opposite shore, giving degree at least s. On a missing pair incident to it the missing cut is then at least s−1≥3, a contradiction. Hence J is a matching. If matched vertices appear on both shores, every pair of opposite matched vertices must be joined in J, so in that case J is just one cross edge. Otherwise J has at most s/2 internal edges on a single shore. Take such a perfect matching to attain this number.
+
+At k=4s−6 the missing mixed cut allowance is two. The same argument bounds every missing degree by two: degree ≥3 forces all opposite vertices to be neighbors, and then s−1>2. If both shores have a degree-two vertex, every nonisolated vertex on either shore must neighbor one chosen degree-two vertex opposite. Hence each shore has at most two nonisolated vertices and the total missing edge count is at most four. If neither has degree two, a matching costs at most s edges. If just one has degree two and the other is entirely isolated, the first shore has at most s edges. Finally, if just one has degree two and the other contains a nonisolated vertex, that vertex must be a missing neighbor of every degree-two vertex. Its degree is one, so there is exactly one degree-two vertex. The first shore's degree sum is at most s+1, and the opposite shore's degree sum is at most two because all such vertices must neighbor that one degree-two vertex. Hence there are at most floor((s+3)/2)≤s missing edges. A perfect matching across the shores attains s.
+
+Both constructions have maximum missing degree one. For any relevant cut, take its smaller side of size l≤s. If l=2 the required budget holds directly. Otherwise l≥4 and the complete graph retains at least l(2s−l−1) edges across that cut. This concave expression is minimized on [4,s] at 4 or s. Both endpoint values are at least 4s−5 for s≥4: the differences are 4s−15 and (s−1)(s−4)+1, respectively. Thus no larger cut spoils either construction. The proof does not price other balanced thresholds or unbalanced even shores.
