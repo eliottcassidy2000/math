@@ -16,7 +16,7 @@ Only the indicated single prime factors appear at each failing condition. A base
 
 For step primes 3,5,7,11,13,17,19, the cyclotomic norm is zero, so Φ_s divides the divided Gloden switch over the integers. For every prime p≡1 mod s, s−1 residue classes then fail at p. By CRT and the divergence of the reciprocal prime sum in this progression, the good radices have natural density zero. Thus these step primes cannot contribute to a point with density below one.
 
-With those primes discarded, the other five prime steps cost at least 23+29+31+37+41. The width cap excludes primes greater than 162. Every remaining step's resultant is the square of a squarefree integer, and the only potential linear obstructions are norm factors p≡1 mod s (the table has no factor p=s). Whenever a linear obstruction exists, there are exactly two roots: reciprocal symmetry gives the distinct inverse pair, and norm valuation two prevents a third root or any simultaneous lift mod p². Different step primes in this finite table have distinct linear-obstruction primes. CRT consequently gives the good density as the product of (p−2)/p over all those primes. The span is 1 plus the step sum, and distinct subset sums give exactly the required 128 marks.
+With those primes discarded, the other five prime steps cost at least 23+29+31+37+41. The width cap excludes primes greater than 162. The only potential linear obstructions are norm factors p≡1 mod s (the table has no factor p=s). Almost every linear obstruction has norm valuation two: reciprocal symmetry gives the distinct inverse pair, and valuation two prevents a third root or any simultaneous lift mod p². The sole exception is (s,p)=(157,5653), with valuation four and four roots, checked below. Different step primes in this finite table have distinct linear-obstruction primes. CRT consequently gives the good density as the product of (p−r)/p, where r is the common root count. The span is 1 plus the step sum, and distinct subset sums give exactly the required 128 marks.
 
 ## Replay
 ```js
@@ -33,9 +33,9 @@ const abs=x=>x<0n?-x:x, assert=x=>{if(!x)throw Error("certificate");};
 for(const s of [3,5,7,11,13,17,19])assert(norm(Q,s)===0n);
 for(let s=23;s<=162;s++)if(prime(s)){
  const L=tab[s];assert(new Set(L).size===L.length&&L.every(p=>prime(p)&&p!==s));
- assert(abs(norm(Q,s))===L.reduce((t,p)=>t*BigInt(p),1n)**2n);
+ assert(abs(norm(Q,s))===L.reduce((t,p)=>t*BigInt(p)**BigInt(p===23&&s===53||p===5653&&s===157?4:2),1n));
 }
-const checks=[[29,59,[22,51]],[37,149,[88,127]],[127,509,[137,483]]];
+const checks=[[29,59,[22,51]],[37,149,[88,127]],[127,509,[137,483]],[157,5653,[2480,4201,4556,5081]]];
 function pow(a,d,p){let v=1n;for(;d;d>>=1n){if(d&1n)v=v*a%p;a=a*a%p;}return v;}
 for(const [s,p,expected] of checks){
  const u=BigInt(p),V=[];
@@ -48,7 +48,7 @@ function search(i,steps,sum,used,good,den){
  for(let j=i;j<L.length;j++){
    const s=L[j];if(sum+s*(7-steps.length)>=325)break;
    const E=used.map(x=>x+s);if(E.some(x=>used.includes(x)))continue;
-   let a=good,b=den;for(const p of tab[s])if(p%s===1){a*=BigInt(p-2);b*=BigInt(p);}
+   let a=good,b=den;for(const p of tab[s])if(p%s===1){a*=BigInt(p-(s===157&&p===5653?4:2));b*=BigInt(p);}
    search(j+1,[...steps,s],sum+s,[...used,...E],a,b);
  }
 }
