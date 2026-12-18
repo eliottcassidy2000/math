@@ -55,4 +55,11 @@ In the second example, reading B to precision k+e while reading the outer coordi
 
 The [fixed-port Bockstein delay](https://github.com/eliottcassidy2000/math/blob/main/research/marked-invariant-lift-hidden-prime-bockstein-delay.md) already shows that a defect may remain invisible until a late digit; the exact sequence distinguishes the converse phenomenon, where each level reports a defect that dies under transition. The [one-frame companion height](https://github.com/eliottcassidy2000/math/blob/main/05-knowledge/results/same_frame_integral_lift_height_dichotomy_20261209.md) motivates keeping the common integral coordinates before measuring cost. The [split Tate finite-precision test](https://github.com/eliottcassidy2000/math/blob/main/research/tate_ternary_wild_rational_height_threshold_20261215.md) shows why a reported good/bad prime or rational realization cannot stand in for integral thickness. The theorem here is a module-and-entropy analogue, not an identification of a Tate realization with a Gibbs state or a proof of a height bound.
 
+In a global integral toy model with lattices Λ⊂F of equal rational rank and finite index, the stabilized p-primary quotients just computed recover
+\[
+\sum_p \log |(F/\Lambda)_{(p)}|=\log[F:\Lambda]
+ = \log\operatorname{covol}(\Lambda)-\log\operatorname{covol}(F)
+\]
+in **one** Euclidean metric on the common real span. This follows from Smith form and change of lattice basis. The truncation quotients contribute nothing to this fixed-frame height identity; independently optimizing or reorienting the real frames would destroy the comparison. This equality provides no upper bound on the index for an unspecified arithmetic object.
+
 One concrete requirement for an absolute-shtuka candidate follows: specify the marked overlap maps in a common integral object so these finite defects can be computed with transitions, then separately compare the persistent index and overlap exponent with the height in that same frame. Local marginal equality and a scalar area law alone do not supply that comparison.
