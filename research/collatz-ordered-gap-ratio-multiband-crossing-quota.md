@@ -82,3 +82,11 @@ if(rows!==447||best.join()!=="44202660506035,43315357505866,42302738041735,41566
 ```
 
 The main mark is the ratio of endpoints in a common band, which is absent from the independent affine comparison equations. The multiband version counts each real crossing once, then charges its ability to break paths globally rather than assuming that uncertainty can be reset independently in each band.
+
+
+## Stronger replay with suffix divisibility
+
+The [suffix-halving argument](https://github.com/eliottcassidy2000/math/blob/430495ad8ca436658b8875565a913f5556ce807f/research/hardy-collatz-dyadic-gap-suffix-halving-budget.md) works in every dyadic band as well: for each suffix of j edges, the ratio of the left endpoints is <2, so the total suffix halving count is at least floor(log_2(3^j)). Thus replace C by C_*(0)=0 and C_*(l+1)=3C_*(l)+2·2^floor(log_2(3^l)). Its convexity follows directly from the recurrence. Keep both the reciprocal weighting and multiband crossing count above. The strengthened minima on the same 447 rows, in the same order, are
+`44,677,182,487,845; 43,769,552,912,892; 42,830,514,254,799; 41,920,571,374,634; 38,941,804,218,467`.
+
+To reproduce, compute costs[0]=0; for j=0,…,200 set `costs[j+1]=3n*costs[j]+2n*(1n<<BigInt((3n**BigInt(j)).toString(2).length-1))`. In F replace f(l) by costs[Number(l)] for q≤200 and change the final expected string. The upper cutoff guard still applies. This composes the suffix bound with actual crossing counts, rather than counting only outside visits.
