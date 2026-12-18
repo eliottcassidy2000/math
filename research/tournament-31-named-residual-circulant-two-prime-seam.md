@@ -15,3 +15,18 @@ A progression with repeated distance ±3^i contributes t^i(2+t^9), because ±2=�
 At 14 mod 31, the evaluation of t^i is (±3^i)^22, since 3^22≡14. The map d↦d^22 parametrizes the fifteen nonzero squares bijectively on the undirected distance classes (11 is coprime to 15). Also 14^9≡2^22≡4, so the progression charge is 6d^22, a nonsquare. The target is zero modulo 31, and two such charges cannot cancel because −1 is a nonsquare. This identifies the two old checks as evaluations of the very same integral object, not two separately fitted invariants.
 
 These conditions are also sufficient for a **signed legal** completion of any chosen progression inventory. For five progressions the mod-9 condition is automatic, and membership is just their zero-sum condition modulo 31. Nonnegativity and the count of 378 admissible five-progression inventories were checked in [Euler's exact inventory census](./tournament-31-five-progression-inventory-classification.md). Neither a distance inventory nor this circulant establishes pair-disjoint placement in the physical 930-triangle remainder.
+
+
+## Character-sum count of the five-charge inventories
+
+The count 378 also follows from a finite-field character calculation without enumerating five-element multisets. Multiplying all charges by one fixed nonsquare reduces to a multiset of five nonzero squares summing to zero. For positive coefficients c₁,…,c_k totaling five (formed by coalescing repeated entries), let e be the number of square coefficients. The number of ordered solutions with square entries, allowing equal entries, is
+
+    (15^k + 15·8^min(e,k−e)·s_|2e−k|)/31,
+    s₀=2, s₁=−1, s_j=−s_(j−1)−8s_(j−2).
+
+This follows by additive Fourier orthogonality: for a nonzero Fourier scalar the two quadratic Gauss periods α,β have sum −1 and product 8, and 15 scalars select each ordering of the pair. Now require different multiplicity slots to represent distinct square values. Möbius-invert over set partitions of the k slots: for each block add its coefficients, and give the resulting ordered count the multiplier ∏_B (−1)^(|B|−1)(|B|−1)!. Finally divide by the factorial of the number of slots of each multiplicity. For 31, 1,2,4,5 are squares and 3 is not; the resulting counts are:
+
+    multiplicities:  5   4+1   3+2   3+1+1   2+2+1   2+1+1+1   1+1+1+1+1
+    inventories:    0     0    15      45      45       180          93
+
+An additional fivefold structure explains the remainder after division by 15. Multiplying the charge labels by squares acts on these inventories. The only nontrivial stabilizer possible has order five, since a fixed multiset has total multiplicity five and any subgroup acts freely on the nonzero labels. Its three invariant multisets are exactly the three cosets of the order-five subgroup, each summing to zero. They form one orbit of size three. The other 375 inventories form 25 free orbits. This is a symmetry of the distance inventory, not an assertion about orientation choices in the physical bank.
