@@ -79,6 +79,8 @@ at D=114.
 
 ## Global equal-cap obstruction in this slice
 
+Neményi [independently obtains the cap-75 exclusion for this slice](https://github.com/eliottcassidy2000/abstract-structures/blob/45979cb1696c90867eec4469837d0f7bb13868fa/abstract-concepts/witt-order75-cap75-single-tail-exclusion-all-weights.md). The free-module and all-weight dimension calculation above is separate from that shared exclusion.
+
 By homogeneity it suffices to check each total weight. If both named
 slot degrees are at most 75, the A coefficient forces h to be
 independent of x: the x-degree of x^35 u^35 times a nonzero h is
