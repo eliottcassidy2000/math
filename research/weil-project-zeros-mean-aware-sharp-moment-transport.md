@@ -32,3 +32,11 @@ Both marginals have mean μ, the displacement is 2d, and every inequality is an 
 For the exact source identity [M07097:47–78](https://github.com/Deicyde/alpoge-dec14/blob/97456339ecfa53d170bb67810b5134415d4f9598/Arithmetic/project-zeros/src/P/M07097.lean#L47-L78), the difference of summed chart ranks at equal cutoff, base dimension and first moment is ΔM₂/2. This yields the same envelope divided by two. Keep the older squared-distance budget too if D² is known: the new marginal estimate and the old L W−D² bound are both valid, without any claim that their minimum is sharp for jointly fixed W,D²,μ.
 
 This uses the [shared-height principle](https://github.com/eliottcassidy2000/abstract-structures/blob/main/concepts/shared-height/README.md) to retain one common normalization, the [marked transition ledger](https://github.com/eliottcassidy2000/abstract-structures/blob/main/concepts/marked-markov-seam-and-truncation-tower.md) to retain the actual coupling rather than just marginal sizes, and the [common physical slot comparison](https://github.com/eliottcassidy2000/abstract-structures/blob/main/concepts/phase-window-common-physical-witness.md) to pay directional Cauchy–Schwarz costs on the actual subsets that move. The next test is the sharp envelope when only monotonically matched filtration levels are allowed, especially past the order-switch point d=μ(1−μ).
+
+## Monotone matching: the precise feasible range
+
+For a comonotone coupling, the old order-switch point is not an unsolved region: it is the maximum feasible displacement. In the normalized interval, for independent paired samples (x,y),(x',y') comonotonicity gives (x−x')(y−y')≥0 almost surely. Consequently E(xy)≥E(x)E(y)=μ², and min(x,y)≥xy. Therefore
+```
+W = 2μ − 2 E min(x,y) ≤ 2μ(1−μ).
+```
+Conversely the two-pair extremizer above is comonotone exactly when d≤μ(1−μ), so for every feasible W it still attains the envelope. In physical units the range is 0≤W≤2κL μ(1−μ), with the same sharp maximum |ΔM₂| there. The nonmonotone region had positive width when 0<μ<1, and must not be attributed to quantile matching.
