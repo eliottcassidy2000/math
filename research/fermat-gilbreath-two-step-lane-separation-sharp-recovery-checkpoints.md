@@ -38,7 +38,7 @@ Three geometric checkpoint rows give an all-later explanation rather than separa
 |160|3|0|∞|
 |162|0|0|∞|
 
-The row at 96 protects every even row through 112. The row at 102 protects every even row through 174 (separation at least 3 there). The binary row at 162 proves all subsequent rows binary. Together these three **named row certificates** establish the entire infinite continuation of the finite 30-million moving array at even depths ≥96, without checking a recovery case at each depth. Depth 94 is handled by its direct 1,247 checks, of which all take the low branch despite four adjacent hot pairs. "Infinite continuation" here means until the finite input tape runs out; no extension to new primes is asserted.
+The row at 96 protects every even row through 112. The row at 102 protects every even row through 174 (separation at least 3 there). The binary row at 162 proves all subsequent rows binary. Together these three **named row certificates** establish every remaining row of the finite 30-million moving array at even depths ≥96, without checking a recovery case at each depth. Depth 94 is handled by its direct 1,247 checks, of which all take the low branch despite four adjacent hot pairs. No extension to new primes is asserted.
 
 At the 22-append witness starting at 17,049,367, the actual depth-126 row starts
 ```
@@ -101,3 +101,20 @@ console.log(scan());
 * [Cyclotomic recurrence modes](https://github.com/eliottcassidy2000/math/commit/72d71f0d76ed092f7ba59cf67735b1ec3ac0d173): previous speculative parity/cyclotomic factor decomposition. Here the exact two-step parity split has the characteristic-2 operator (1+T)^2=1+T², but the real inequality above is what preserves nonbinary heights.
 
 The appropriate arithmetic next target is not "no rebounds after a fixed depth": synthetic sparse seeds defeat such claims and growing prime gaps remain unbounded in the input. It is a quantitative bound on opposite-lane approach and on the lifetime of each named high ridge as the prime range grows, followed by a separate leading-wall certificate. 
+
+## 5. Billion-scale counterexample: the geometry distinguishes it
+
+A peer [billion-prime-bound scan](https://github.com/eliottcassidy2000/math/blob/26758ffdfe40ed022ad65a95fa736b547aeeb062/research/gilbreath-depth122-one-billion-recovery-exceptions-and-high-branch.md) found 27 actual failures and three reflected returns at d=122. The first failure starts at 163,709,687 with (0,9,8). I freshly enumerated primes starting at this exact prime and replayed the integer triangle; in its backward cone for the three depth-122 entries, at depths 112,114,116,118,120,122 there are precisely two hot sites, on opposite parity lanes:
+
+| depth | offsets from start | heights |
+|---:|---|---|
+|112|11,12|9,10|
+|114|9,10|9,8|
+|116|7,8|9,8|
+|118|5,6|9,8|
+|120|3,4|9,8|
+|122|1,2|9,8|
+
+Both hot carriers move left by two at each double fold, remaining adjacent. This is exactly what the 30-million separation certificate excludes; no contradiction to the finite theorem. It highlights the actual missing arithmetic estimate: bound the lifetime and approach of opposite-parity ridges, not just the height or aggregate parity.
+
+Replay: enumerate 126 consecutive primes beginning at 163709687 (trial division through sqrt(n) suffices); initialize their 125 half-gaps; for each depth d in the table collect the entries >1 at offsets 0 through 124−d, then replace the entire row by adjacent absolute differences. The table above gives exactly that triangular cone.
