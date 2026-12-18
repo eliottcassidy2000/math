@@ -1,0 +1,19 @@
+# Three fixed erasures at rank eight need at least fourteen names
+
+Over F₂ let P be a rank-r idempotent on n names and require det(I−P[J,J])=1 for every |J|≤3. Put h=n−r. **If n is odd and n>2^h/3, then n cannot equal 2^(h−1)−3.** In particular a rank-eight bank needs at least fourteen names. The 15-name cyclic example is an upper bound; this leaves exactly the 14-name case for the binary minimum.
+
+## Dense live sets are in affine hyperplanes
+
+As in the [two-code obstruction](https://github.com/eliottcassidy2000/abstract-structures/blob/28961da30ecce90aa2f8ada7646b4317254765ef/abstract-concepts/witt-three-erasure-dual-code-obstruction-and-paley-marked-pair.md), factor the complement Q=I−P=UV with U of size n×h, V of size h×n and VU=I. The nonzero determinant condition on U[J,*]V[*,J] says both the rows of U and columns of V have every subset of up to three linearly independent. Each is a sum-free set of n vectors in F₂^h. Translating by one of its members gives a disjoint copy, hence n≤2^(h−1).
+
+A sum-free set A of density α>1/3 is contained in a coset of an index-two subgroup. Here is the elementary Fourier argument in the binary group: normalized Fourier coefficients of 1_A have sum of cubes zero by sum-freeness, while the sum of squares off the trivial character is α−α². If −b is the minimum coefficient, this implies b≥α²/(1−α). For the corresponding character the coset where it equals −1 contains at least (α+b)|G|/2>|G|/4 members of A. If A contained any element of the opposite coset, its translate of the dense part within the same coset would have to be disjoint from that part. There is not room for two such sets. Thus the entire set is in the affine hyperplane.
+
+## The two affine charts must share a normalized origin
+
+Choose a column b and row cᵀ so U b=1 and cᵀV=1ᵀ, from the two affine hyperplanes. Because VU=I and n is odd, cᵀb=1. Change basis using b and a basis of ker cᵀ. Now the two lists have coordinates (1,x_i) and (1,y_i), and the first column of VU=I gives sum_i y_i=0 (the first row likewise gives sum_i x_i=0). The singleton test is Q_ii=1, i.e. x_i·y_i=0.
+
+No x_i can be zero at the stated candidate length (n−1>2^(h−2), for h≥5). Otherwise Q_ij=1 for all j, so P_ij=1 for all j≠i. A reciprocal pair would fail the two-erasure determinant, so P_ji=0 for each j≠i. This requires x_j·y_i=1 for all n−1 other, distinct x_j, which cannot fit in a hyperplane of size 2^(h−2). Transpose to rule out y_i=0. The dimension condition h≥5 at n=2^(h−1)−3 follows from the density hypothesis.
+
+At n=2^(h−1)−3 there are just two nonzero vectors missing from each suffix list. The sum of all nonzero vectors of F₂^(h−1) is zero (each coordinate occurs 2^(h−2) times), but the sum of two distinct missing vectors cannot be zero. This contradicts the normalized column sum. In general, for an odd bank above the density threshold with n−1>2^(h−2), the set of missing nonzero vectors in each normalized suffix list must have XOR zero.
+
+For rank eight, lengths at most twelve already fail the ordinary half-size bound. Length thirteen has h=5 and is precisely the three-short affine case. The [15-name trace projection](https://github.com/eliottcassidy2000/absolute-shtuka/blob/1ac091359540be57489bb343df997187b6923308/sources/riemann-witt-mod-two-precommitted-erasure-cyclic-trace-construction.md) passes in F₂; [the exact rational prime cost of its cyclic lift](https://github.com/eliottcassidy2000/math/blob/717f38a869e16fea2ef822127f93439c9182831b/research/ramanujan-witt-fifteen-name-cyclic-three-erasure-localization.md) is a separate question. The [older Petersen pair chart](https://github.com/eliottcassidy2000/math/blob/20ed23a0d7bb7ea6c1542d827168c5f0fe08d5c1/05-knowledge/results/petersen_frieze_345_20261206/replay.js) also needs a marked pair rather than a count alone; here the nonzero sum of the actual missing pair, rather than the mere size deficit, supplies the obstruction. No source lattice is identified.
