@@ -10,7 +10,7 @@ Fix a periodic bank S of allowed positive indices (any period). Ask whether ever
 | Icosahedral | 2/3 | 3 |
 | Dodecahedral | 1/3 | 3 |
 
-These are robust congruence thresholds after unrestricted periodic thinning, not actual integer Pollock bounds. At the threshold itself a bank may miss residues with *every* slot count (take one divisible-by-three class for the noncube families; for cubes see the qualification below). For cubes, the threshold means sharp for five slots; two full capped phases modulo nine witness its sharpness. The distinction matters because the [unrestricted-slot periodic avoidance theorem](https://github.com/eliottcassidy2000/math/commit/9435aa89e92b453b47ef94e4222f344862b1150c) asks a different question.
+These are robust congruence thresholds after unrestricted periodic thinning, not actual integer Pollock bounds. For cubes, the thresholds are tied to the slot budget: 2/3 is sharp for five slots and 7/9 for four. For the other rows, the displayed density can already fail regardless of slot count. The distinction matters because the [unrestricted-slot periodic avoidance theorem](https://github.com/eliottcassidy2000/math/commit/9435aa89e92b453b47ef94e4222f344862b1150c) asks a different question.
 
 ## The three-slot gate
 
@@ -31,6 +31,10 @@ Take Q≥9. Unit cubes occupy two shores U_± of residues ±1 mod9. Each residen
 If S has density >2/3, both unit shores and the nonunit part are nonempty. The admitted unit output subsets have |U_+|+|U_-|>Q/9. Pigeonhole in the common coset group of order Q/9 implies their sum fills the entire 0-coset modulo9 at precision Q. Also one of U_± has size >Q/18, so its double sum fills the whole +2- or −2-coset modulo9. These are *two-slot* sums of available values. The three remaining slots can select any coarse sum in {−3,−2,−1,0,1,2,3}, since we can choose among nonempty phases 0,1,−1, with repetitions of phase allowed. Combined with the full 0 and one full ±2 coset this is nine consecutive residues modulo9, each with **all** its lifts modulo Q. Thus five slots suffice for every Q, including lower precisions by reduction.
 
 At density exactly 2/3, modulo9 retain only two of the three phases, say 0 and 1. Five sums cannot cover mod9. Four slots can fail even at density 7/9: modulo27 keep all nonunit indices, all indices giving cubes 1 mod9, and the unit indices whose cube is −1 mod27. The three densities are 1/3,1/3,1/9. A four-slot sum congruent to −4 mod9 must use four −1 phases, and is thus −4 mod27. So the target 5 mod27 never occurs. In particular 5 is the minimum robust arity under the strict 2/3 hypothesis.
+
+### Cubes with four slots: the sharp threshold is 7/9
+
+If admitted density exceeds 7/9, each unit shore separately has admitted output support above one third of its entire coset (the other two index shores can contribute at most 2/3 total). The three-slot gate, applied in the coset group of order Q/9, gives both full cosets +3 and −3 from three equal-sign choices. Adding any one phase 0,±1 gives the full ±2,±3,±4 cosets. In addition the two unit supports still fill 0 in two slots, and two extra phases give every coarse value −2 through 2. Together this fills all residues modulo Q with four slots. The modulo-27 witness of density 7/9 just given shows the threshold is exact. Three cubes cannot cover modulo nine even in the full bank, because their three phase sums are contained in −3,...,3.
 
 ## Archive dictionary
 
