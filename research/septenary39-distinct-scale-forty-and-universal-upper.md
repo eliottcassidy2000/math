@@ -4,7 +4,7 @@ Here multiplicities are **not** allowed: each permutation can be used at most on
 
 - Every distinct bank has **scale at most 46**, even without any symmetry.
 - With full marked Fano symmetry the maximum is **40**: the replay gives a distinct scale-40 witness, and an exact search excludes 44, the only larger possibility below the universal upper bound.
-- With order-21 Singer normalizer symmetry the first distinct scale is **5**. The replay also checks distinct witnesses at 6, 7, and 8. More generally, distinct normalizer banks are impossible at every scale congruent to 3 or 4 modulo 7, so their maximum is at most 44. These upper bounds do not claim that the top remaining scales are attained.
+- With order-21 Singer normalizer symmetry the first distinct scale is **5**. The replay also checks distinct witnesses at 6, 7, 8, and 41. In particular the normalizer distinct maximum lies in [41,44]. More generally, distinct normalizer banks are impossible at every scale congruent to 3 or 4 modulo 7, so their maximum is at most 44. These upper bounds do not claim that the top remaining scales are attained.
 
 ## A seven-cell dual with universal force
 
@@ -85,7 +85,7 @@ For the setup through the orbit map O, use the JavaScript in the [normalizer mul
 ```js
 const h={};for(const U of O.values())h[U.length]=(h[U.length]??0)+1;
 console.log(h);
-for(const [d,L] of [["5",[[4,1],[44,1],[70,1],[91,1],[119,1],[143,1],[269,1],[288,1],[566,1],[720,1],[819,1],[985,1],[1093,1],[1568,1],[2130,1]]],["6",[[2,1],[5,1],[21,1],[32,1],[54,1],[91,1],[119,1],[165,1],[288,1],[339,1],[348,1],[363,1],[729,1],[974,1],[985,1],[1330,1]]],["7",[[2,1],[8,1],[16,1],[48,1],[91,1],[96,1],[150,1],[152,1],[288,1],[721,1],[731,1],[745,1],[968,1],[1385,1],[1568,1]]],["8",[[2,1],[11,1],[19,1],[23,1],[62,1],[119,1],[165,1],[213,1],[288,1],[298,1],[350,1],[514,1],[592,1],[721,1],[745,1],[968,1],[985,1],[1286,1],[1409,1],[1410,1]]]]){
+for(const [d,L] of [["5",[[4,1],[44,1],[70,1],[91,1],[119,1],[143,1],[269,1],[288,1],[566,1],[720,1],[819,1],[985,1],[1093,1],[1568,1],[2130,1]]],["6",[[2,1],[5,1],[21,1],[32,1],[54,1],[91,1],[119,1],[165,1],[288,1],[339,1],[348,1],[363,1],[729,1],[974,1],[985,1],[1330,1]]],["7",[[2,1],[8,1],[16,1],[48,1],[91,1],[96,1],[150,1],[152,1],[288,1],[721,1],[731,1],[745,1],[968,1],[1385,1],[1568,1]]],["8",[[2,1],[11,1],[19,1],[23,1],[62,1],[119,1],[165,1],[213,1],[288,1],[298,1],[350,1],[514,1],[592,1],[721,1],[745,1],[968,1],[985,1],[1286,1],[1409,1],[1410,1]]],["41",[[0,1],[1,1],[2,1],[3,1],[4,1],[5,1],[6,1],[8,1],[12,1],[14,1],[16,1],[17,1],[18,1],[21,1],[23,1],[30,1],[33,1],[48,1],[50,1],[54,1],[56,1],[58,1],[59,1],[60,1],[62,1],[67,1],[68,1],[70,1],[78,1],[81,1],[87,1],[91,1],[103,1],[110,1],[131,1],[143,1],[148,1],[150,1],[152,1],[232,1],[245,1],[246,1],[264,1],[265,1],[269,1],[271,1],[288,1],[296,1],[339,1],[348,1],[392,1],[488,1],[512,1],[542,1],[566,1],[592,1],[720,1],[721,1],[725,1],[728,1],[744,1],[745,1],[753,1],[755,1],[758,1],[774,1],[776,1],[823,1],[826,1],[974,1],[985,1],[1008,1],[1076,1],[1088,1],[1193,1],[1210,1],[1265,1],[1289,1],[1330,1],[1396,1],[1409,1],[1413,1],[1568,1]]]]){
  const used=new Set(),R=new Int16Array(1225);for(const [i,w] of L){if(w!==1)throw Error("multiplicity");for(const u of O.get(i)){if(used.has(u))throw Error("duplicate");used.add(u);for(const k of cells(perms[u]))R[k]++;}}
  if(used.size!==39*Number(d)||R.some((v,k)=>v!==Number(d)*desired[k]))throw Error("distinct witness "+d);
  console.log([d,used.size]);
