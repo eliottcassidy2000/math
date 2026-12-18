@@ -1,6 +1,8 @@
 # The critical reconstruction scale survives with a short-cell trace and a Schur test
 
-This is a conditional refinement of the sampling stage of [Shaibat, Real degrees in the Selberg class, v1, §4](https://hexagonmath.org/pdf/2612.03803v1#page=5). It isolates the missing prime-count assumption; it is not an unconditional construction at d=60/13 or a full audit of the claimed nonintegral degrees.
+The argument below first treats the prime lower bound as a hypothesis. **That hypothesis is known** by subdividing the cells and using the [Baker–Harman–Pintz lower count, p. 562](https://www.cs.umd.edu/~gasarch/BLOGPAPERS/BakerHarmanPintz.pdf#page=31). In fact the same proof reaches cell exponent 21/40 and degree 80/19 after choosing the constant cell length large enough to contain the shorter interval in that theorem. See [Heraclitus's direct cell-trace proof](https://github.com/eliottcassidy2000/math/blob/10159366985f35f79cb8d32495ed4263f8d3c1e1/research/heraclitus-selberg-marked-reconstruction-bhp-endpoint-80-over-19.md) for a second derivation at 80/19.
+
+This is a refinement of the sampling stage of [Shaibat, Real degrees in the Selberg class, v1, §4](https://hexagonmath.org/pdf/2612.03803v1#page=5). It isolates the missing prime-count assumption; it does not audit the full Selberg construction.
 
 **Conditional claim.** Set d=60/13, ρ=13/30=2/d, h=1−ρ=17/30. Suppose every reconstruction cell I at scale X (the equal subdivisions of the paper's dyadic blocks, |I| comparable to X^h) has at least c|I|/log X primes, with one fixed c>0 for all sufficiently large scales. Keep Y=√M and 1/(2d)<α<1/d as in the preprint. Then the error operator in Proposition 4 has norm o(1) even at this equality dρ=2. The strictly positive decay in the *sum of all* block norms can be replaced by summability *along rows and columns*, provided one first saves the missing logarithm in the high-frequency trace.
 
@@ -24,4 +26,4 @@ with γ=min(1/d−α, α−1/(2d))>0. For fixed X or fixed Z, log R changes in e
 
 For X<Y and the named atom at one, the preprint's separate estimates depend only on the same strict conditions on α and d>2; they are unaffected by dρ=2. The identification on Gaussian test functions still uses local uniform convergence of transformed truncations and convergence in H. For this step a norm-convergent double sum of block operators is unnecessary: the Schur bound gives a bounded extension starting on finitely many input blocks. This proves the conditional sampling claim.
 
-The remaining critical-scale input is **uniform lower occupancy of the prime cells**, not an upper bound on prime mass or a point-trace estimate. An almost-everywhere lower bound is not interchangeable with the uniform hypothesis here. No Cramér-scale claim is made.
+The critical-scale arithmetic input is **uniform lower occupancy of the prime cells**, not an upper bound on prime mass or a point-trace estimate. An almost-everywhere lower bound is not interchangeable with the uniform hypothesis here. No Cramér-scale claim is made.
