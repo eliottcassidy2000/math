@@ -10,7 +10,7 @@ Let C be the allowed cap, and suppose the constant second difference is c≥C/2.
 
 The replay even allows c below C/2 provided every gap is at most min(C,2c). This is a harmless enlargement for the upper bounds, and both displayed maximizers satisfy c≥C/2. For each (a,c), recursion on the finite graph detects a directed cycle or gives the exact maximum legal gap count, including the last legal gap. The witness itself gives the reverse inequality.
 
-For W=1155 the word starts from residue 163, has span 1498 in prime units, and reads
+For W=1155 the word starts from residue 163, has span 2808 in prime units, and reads
      
     18,12,63,69,18,12,63,57,6,12,63,69,18,12,63,69,18,12,63,
     57,6,12,63,69,18,12,63,57,6,12,63,57,6,12,63,69,18,24.
@@ -49,7 +49,7 @@ function solve(W,C){
 }
 const A=solve(105,71), B=solve(1155,72);
 if(A.best!==40 || B.best!==38 || B.a!==6 || B.c!==45)throw Error('cutoff');
-if(B.tape.reduce((s,x)=>s+2*x[0],0)!==1498)throw Error('span');
+if(B.tape.reduce((s,x)=>s+2*x[0],0)!==2808)throw Error('span');
 console.log(A,B);
 ```
 
