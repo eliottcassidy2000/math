@@ -27,6 +27,14 @@ At the chosen limiting height each center gives a physical interval for r, of le
 ```
 This supplies a concrete overlap calculation for two mixed centers; multiplying their marginal success probabilities would be wrong. More generally, failure has the area integral over the corresponding triple of complements. When |J|<1/2 it is at least (1−|J|)(1−2|J|), since two translates of a complement of measure 1−|J| intersect in measure at least 1−2|J|. Two centers give |J|≤2·18^(1/3)/12<.437 and hence **at least 7.12% failures in the limit**, even before the square constraint, regardless of their relative phases. This bound applies also when both centers are mixed powers of two and three. It is not a statement about banks that grow with s.
 
+## A common bad phase defeats any fixed bank of near centers
+
+Assume the fixed bank is chosen so that every center has limiting normalized height N/m_i³ **strictly below 148**; centers with height below 4 can harmlessly be ignored. Restrict targets to N≡0 mod B, with B the shared dyadic modulus in the basic selector test. Then for every center the required dyadic phase is **exactly** c_i=B_i/2: indeed 6O(m_i)≡2m_i mod B_i, and O(B_i/2)≡B_i/2 mod B_i by the 2-adic permutation formula. The limiting parent shift is θ_i=1/2 because D_i is odd and the inverse preserves the half-period class.
+
+At the *one* parent triple (0,0,0), every proposed physical port therefore has limiting normalized value r/m_i=12·(1/2)=6. Such a port alone adds O(r)/m_i³→144, above the pair baseline 4. Thus no center in this bank can report a successful selector at this triple. All inequalities are strict, and all the maps are continuous near that triple, where no fractional-part cut is crossed in the physical coordinates. An open neighborhood of this triple on the two-dimensional zero-sum torus is consequently bad for **every** center. Pairwise equidistribution realizes it for a positive fraction of actual targets in N≡0 mod B.
+
+This is a stronger distinction than a union bound: **arbitrarily many fixed near-center ratios can share a physical hole despite all having full local images**. A successful finite selector bank must either recruit genuinely off-scale centers (normalized height at least 148 somewhere), change the pairing structure, or escape the fixed-bank hypothesis. Passing height 148 is necessary for this bank class, not sufficient. The argument concerns the basic necessary singleton test, so it also applies before any three-square restrictions.
+
 ## What would suffice for actual pointwise representations
 
 Strengthen the singleton tests by requiring Q_i mod 8 in {1,2,3,5,6}. At each center use the five distinct 2-adic residues of O(r) given by N−6O(m_i)−4m_i q modulo 32m_i, for those q. This changes B_i to 2^(a_i+5), giving five phase translates on the **same** parent torus; the odd root equation is unchanged. Also require
