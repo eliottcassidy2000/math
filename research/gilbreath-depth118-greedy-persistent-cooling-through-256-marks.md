@@ -92,3 +92,16 @@ if(rows.length!==248||rows.at(-1)[2]!=="1"||max[0]!=="181"||
  max[2]!=="25319043224150342161832186841744940593933"||desc!==99||margin!==18||
  rows.filter(a=>a[3]==="0").length!==98)throw Error("persistent cooling replay");
 ```
+
+## Extended finite replay through mark 1,024
+
+The identical minimization continues through mark **1,024**, hence **1,018 consecutive cooled appends** from mark 7. Among marks 9…1,024 the wheel adjustment is positive at 809 steps, never exceeds 43, and the terminal half-heights are 0 at 459 steps and 1 at 557. There are 414 adjacent strict decreases in the chosen half-gaps over marks 9…1,024. The largest half-gap occurs at mark 959 and is exactly `16918445175572168269440319078124097133397920322973`. At mark 1,024 the half-gap is just 23. Unbounded persistent cooling, a small-gap persistent trajectory, and an actual consecutive-prime realization are all separate claims not provided by this replay.
+
+To reproduce the extension use `old.length+1024` for the prime-loop ceiling and `t<=1024` for the mark loop, then replace the last assertion with:
+
+```js
+if(rows.length!==1016||rows.at(-1)[2]!=="23"||max[0]!=="959"||
+ max[2]!=="16918445175572168269440319078124097133397920322973"||
+ desc!==414||margin!==43||rows.filter(a=>a[3]==="0").length!==459)
+ throw Error("extended cooling replay");
+```
