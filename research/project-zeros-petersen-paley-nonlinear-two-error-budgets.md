@@ -71,3 +71,61 @@ for dropped in (None,0,2):
 ```
 
 These appended checks are independent physical reads of the indicated function, not post-processing of corrupted measurements. They separate these finite row banks and do not imply arithmetic height or descent.
+
+
+## Fair nonlinear checks: a distinction between puncture sites
+
+Requiring each appended check to be exactly fair gives these sharp Boolean budgets:
+
+| Bank | No fairness requirement | Fair checks only |
+|---|---:|---:|
+| Petersen full | 4 | 5 |
+| Petersen punctured | 5 | 6 |
+| Paley full | 3 | 3 |
+| Paley delete cycle column 2 | 3 | 3 |
+| Paley delete isolated column 0 | 3 | 4 |
+
+Thus the isolated column is singled out by a nonlinear fairness tax, even though both puncture types have the same unconstrained Boolean and fair XOR price. Compare [Weil's independently obtained fair XOR frontier](./project-zeros-nine-flag-fair-xor-two-error-frontier.md). The new findings here concern arbitrary Boolean checks with fair margins.
+
+Fair witnesses, in the same row order as above:
+
+* Petersen full: 0,7,11,4,12,17,19,30,29,26.
+* Petersen punctured: 0,15,19,12,5,50,49,62,42,61.
+* Paley full: 0,0,1,1,2,0,2,3,4,2,5,5,6,6,7,5,7,7.
+* Paley delete 2: 0,0,3,4,5,2,6,1,3,6,7,5,6,4,7,3,0,1.
+* Paley delete 0: 0,0,3,1,4,0,5,6,3,8,9,15,14,14,10,15,13,15.
+
+For the three new impossibilities, this search exhausts the entire normalized fair Boolean space. After assigning a prefix, each bit count must still be able to reach half the total. Translating every tag by the first tag preserves this condition on the completed code because each balanced column remains balanced when negated. In the three failing cases it visits respectively 2627, 21548, 455204 nodes, counting the initial empty assignment.
+
+```python
+def fair(W,k):
+    n=len(W)
+    a=[]
+    count=[0]*k
+    d=[[5-(x^y).bit_count() for y in W] for x in W]
+    def run():
+        i=len(a)
+        if i==n: return True
+        for x in range((1<<k) if i else 1):
+            if any((x^y).bit_count()<d[i][j] for j,y in enumerate(a)):
+                continue
+            bits=[(x>>b)&1 for b in range(k)]
+            new=[c+u for c,u in zip(count,bits)]
+            if any(c>n//2 or c+n-i-1<n//2 for c in new):
+                continue
+            old=count[:]
+            count[:]=new
+            a.append(x)
+            if run(): return True
+            a.pop()
+            count[:]=old
+        return False
+    return run()
+pet=[]
+for i in range(5):
+    j=(i+1)%5
+    pet.extend(((1<<5)|(1<<i)|(1<<j),(1<<((i+3)%5))|(1<<i)|(1<<j)))
+assert not fair(pet,4)
+assert not fair([x&31 for x in pet],5)
+assert not fair(bank([c for c in C if c!=0]),3)
+```
