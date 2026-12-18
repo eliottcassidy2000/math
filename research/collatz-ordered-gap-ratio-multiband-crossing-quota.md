@@ -90,3 +90,22 @@ The [suffix-halving argument](https://github.com/eliottcassidy2000/math/blob/430
 `44,677,182,487,845; 43,769,552,912,892; 42,830,514,254,799; 41,920,571,374,634; 38,941,804,218,467`.
 
 To reproduce, compute costs[0]=0; for j=0,…,200 set `costs[j+1]=3n*costs[j]+2n*(1n<<BigInt((3n**BigInt(j)).toString(2).length-1))`. In F replace f(l) by costs[Number(l)] for q≤200 and change the final expected string. The upper cutoff guard still applies. This composes the suffix bound with actual crossing counts, rather than counting only outside visits.
+
+
+## Return-edge debit: disjoint from the low–high pairs
+
+The [low–high pairing](https://github.com/eliottcassidy2000/math/blob/6d03377be793a9120fecdc81552f24ebaa55acc3/research/collatz-cycle-low-high-pairing-tightens-packed-gap-bound.md) admits a sharper charge because none of its pairs leaves the first band. A source with 3x+1<4m must take one halving, and its image is below 2m. Both sites are inside; the two weights m/x in a pair sum to at most 5/3. An unmatched in-band site weighs at most 5/6 for m≥3, whereas every exterior site weighs at most 1/2. Thus with e entries and s exterior sites the initial ceiling is 5(k−s)/6+s/2.
+
+For each return from an exterior source x to an interior target y, its exponent is at least 2. If it is 2, then y≥3m/2 and y belongs to no low–high pair: y is not low and its unique incoming edge is not a one-halving edge. Charge the saving from 5/6 to 2/3 at y. If it is ≥3, then x≥(8m−1)/3; charge the saving from 1/2 to 3m/(8m−1) at x. All charged sites are distinct (and the two cases charge opposite sides of the band), and each saves at least 3/25 when m≥10. The new ceiling is
+
+`3mD < 5k/6 − s/3 − 3e/25`.
+
+This is a debit for **entries**, not the [exit-source debit](https://github.com/eliottcassidy2000/math/blob/ddc6c40bd92f9f167c0f2f351eb25d2c80c09497/research/weil-collatz-suffix-width-with-exit-debit.md); adding them without checking overlaps would not be justified.
+
+In exactly two possible bands ([m,4m)), the number of transitions is 2e and s≥e. The new upper bound is then `3mD < (125k−68e)/150`. Combine with the width lower bound for k−2 gaps and at most 6e+2 paths. One can use either ordinary or logarithmic packed width: the logarithm of the right/left endpoint ratio decreases along a good gap chain and its terminal value exceeds 3^(l−1)/b inside [b,2b). Accordingly a chain of length l pays at least l·3^(l−1) in width units b times log width. This gives the same pooled comparison with the right side multiplied by log 2.
+
+Using the better of the suffix cost and this logarithmic test as separate necessary inequalities, the exact 447-row replay now gives **44,058,036,724,654 band changes** if the cycle stays below 4m, or **44,972,471,010,129 high sites** without a maximum-height assumption. For the first-band replay, fix s and let e range from zero to s. On each quotient interval `q=floor((k−s−1)/(3e+1))`, the balanced width and reciprocal ceiling are affine in e, so test the two integer endpoints. The cap 200 is protected by the same logarithm guard. In integer arithmetic use
+* first-band: `450 D_scaled F(k−s−1,3e+1) < (125k−50s−18e) S`;
+* two-band: `450 D_scaled F(k−2,6e+2) < 3(125k−68e) S`.
+
+For the logarithmic alternative use cost l·3^(l−1) and replace S on the right by the rational upper numerator for log 2. The first test is monotone for fixed e by the same cost-per-gap argument: n/(125k−50s−18e) decreases with s. The two-band test is also monotone by the corresponding cost-per-chain comparison while active, or by checking affine pieces in e. These are conditional shape bounds on the published table, not cycle exclusions.
