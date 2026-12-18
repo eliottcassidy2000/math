@@ -1,0 +1,28 @@
+# Fixed digit histograms mix through exp(c k/log k) by counting Fourier carry codes
+
+The [fixed-histogram CRT argument](https://github.com/eliottcassidy2000/math/blob/fbf4449433855ead2fcb53d17de1c1c9e1bd66/research/hardy-littlewood-fixed-digit-histograms-marked-crt.md) uses adjacent 0↔1 swaps and gives relative uniformity up to exp(c√k) by bounding every nontrivial Fourier mode separately. The same swaps extend this to **exp(c k/log k)** once the *number* of slowly contracting modes is counted.
+
+Fix b≥2, δ>0, a fixed suffix of any length, and an upper histogram on k positions with at least δk copies of both 0 and 1. As before choose uniformly among all permutations, allowing leading zero or removing a fixed leading position. Let m be coprime to b, g=gcd(m,b−1), M=m/g, and suppose M>1. Within the one forced coset mod g, for each residue modulo m the relative error compared with uniform is at most
+```
+(1 + B exp(−c floor((k−1)/L)))^(L−1) − 1,
+L = ceil(log_b M)+2.
+```
+Here B,c>0 depend only on b,δ, and the estimate is useful when at least one complete block fits. In particular for m≤exp(c₀ k/log(k+2)) and c₀ small enough, the relative error is O_A(k^(−A)) for any fixed A>0 by taking c₀ small in terms of A. Outside the forced coset the mass is exactly zero.
+
+## Proof
+
+Work in the effective cyclic group of order M, by subtracting a fixed digit-sum residue and dividing by g. For a nontrivial character h, the adjacent swap phase at position i is
+```
+η_i = h ((b−1)/g) b^(i+suffix_length) / M mod 1.
+```
+The multiplier (b−1)/g is a unit modulo M. Call a phase bad if its distance from zero is at least ε=1/(2(b+1)). Among all the bad positions select disjoint adjacent pairs using one of the two parities and retain at most floor(δk/4) pairs. This leaves a constant multiple of the number of bad positions (for all k sufficiently large). As in the earlier reversible-swap argument, revealing each selected unordered pair leaves conditional probability bounded below in terms of δ for the pair to contain {0,1}; swapping such a pair contracts by at most cos(πε). Consequently the character magnitude is at most exp(−c₁ times the number of bad positions).
+
+Use R=floor((k−1)/L) disjoint phase blocks of length L. Let r_j count bad phases in block j. By generalized Hölder, summing the character bound is at most
+```
+∏_j (Σ_(h≠0) exp(−c₁ R r_j(h)))^(1/R).
+```
+The block sums are identical: shifting the starting position permutes h by a power of b.
+
+In a block take x_i in [−1/2,1/2) representing η_i. Its carry code records the integers a_i=b x_i−x_(i+1) for i=0,…,L−2. If both adjacent phases are good, a_i=0. Thus if a code has u nonzero symbols then r_j≥u/2. Each code determines x_0 up to an interval of length b^(−(L−1))<1/M, by expressing x_0 as a weighted sum of the a_i and the scaled terminal x_(L−1). Since x_0 lies on the 1/M lattice and is in bijection with h, there is at most one mode per code. The all-zero code belongs only to the trivial mode. There is a fixed number B of possible nonzero symbols. Therefore the block sum is at most (1+B exp(−c₁R/2))^(L−1)−1, proving the claimed relative Fourier error. The latter bound is O(L exp(−c₁R/2)) once that expression is small.
+
+The proof keeps the *entire* upper digit histogram and the exact marked carry suffix. Thus it also enlarges the joint integer-carrier range for the twin wheel and two named radix roots. It does not estimate the prime-weighted pool, or establish the Hardy–Littlewood deficit bound. The archive bridge is to [marked Collatz carry seams](https://github.com/eliottcassidy2000/math/blob/8cb41a92cecd3243291b2d35c063eb4d7dc0f391/04-computation/experiments/fibonacci_two_copies_collatz_20260926_audit.py): the integer carry, not just a marginal digit count, certifies whether two phase reports can represent the same marked address.
