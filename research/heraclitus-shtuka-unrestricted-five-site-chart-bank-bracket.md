@@ -1,8 +1,8 @@
-# A five-site all-prime chart-bank bracket: 13/72 to 3/16
+# A five-site all-prime chart-bank bracket: 53/288 to 3/16
 
 Extend [Neményi's unrestricted four-site bank](https://github.com/eliottcassidy2000/absolute-shtuka/blob/6694e59ba6d5292b127aa59d690ad3048b5f1d0a/notes/unrestricted-all-prime-four-site-chart-bank-23-over-96.md). Let B₅(n) be the minimum number of physical five-site charts on 0,…,n−1 that imply all five-site integral interpolation tests at every prime. Then
 
-    (13/72 − o(1)) n²/log n  ≤  B₅(n)  ≤  (3/16 + o(1)) n²/log n.
+    (53/288 − o(1)) n²/log n  ≤  B₅(n)  ≤  (3/16 + o(1)) n²/log n.
 
 Unlike width four, two separate three-site duties can share one physical chart. The bracket is for unrestricted banks, not a fixed Newton pivot; the exact leading constant remains open here.
 
@@ -22,13 +22,15 @@ Indeed D is Σ_p (n−4p)_+, giving integral ∫_(0)^(1/4)(1−4u)du. For sizes 
 
 A size-two edge (x,x+q) crosses the midpoint and has opposite parities: x<q, x+2q≥n, q odd. Thus the pair-duty graph is bipartite and each vertex can only meet the opposite half with the opposite parity. A five-site chart exclusively reserved inside a large-prime class serves no other duty. In a chart containing a size-four class, the class has two consecutive progression sites on each half, with opposite parities. The one padding site can meet at most one of them by a size-two duty; the chart cannot contain another three- or four-site duty because their union would require at least six addresses.
 
-A size-three class also straddles the midpoint and has opposite parities at the two sites sharing a half. With two extra addresses the chart can therefore contain at most three pair duties, at most one from each extra address to the class and one between those extra addresses. If two size-three classes share a five-site chart they meet at exactly one point. The shared point has no pair-duty edge inside the chart, and edges between exclusive parts give at most two pair duties. To see this: if each exclusive part lies in one half, each has one site of each parity, allowing only two opposite-parity edges; if either part splits halves, count opposite-half incidences, using the opposite parity constraint on any part contained in one half. A chart cannot fit three size-three duties because three triples with pairwise intersections at most one have union size at least six.
+A size-three class also straddles the midpoint and has opposite parities at the two sites sharing a half. With two extra addresses the chart can therefore contain at most three pair duties, at most one from each extra address to the class and one between those extra addresses. If two size-three classes share a five-site chart they meet at exactly one point. The shared point has no pair-duty edge inside the chart, and edges between exclusive parts give at most **one** pair duty. If an exclusive pair is contained in one half, that half is opposite the half containing the shared vertex (otherwise its triple would not straddle). If both exclusive pairs are contained in one half, they therefore lie on the same side; if just one is, opposite parity allows at most one edge to the other pair's singleton on the opposite side.
+
+It remains to consider two straddling exclusive pairs (l_i,h_i), low/high, with shared vertex c. Two duties must be the crossed pairs. Any pair duty (l,h) requires h>2l (no earlier member) and 2h−l≥n (no later member). If c is low it is the first or middle point of each triple. Two middle roles give the same parity at all exclusive sites, and mixed roles preclude one crossed edge by parity. With two first roles h_i=2l_i−c, incompatible with both h₂>2l₁ and h₁>2l₂. If c is high, it is middle or last. Two middle roles again give a single exclusive parity; mixed roles preclude one crossed edge. With two last roles 2h_i=c+l_i, in which case the two no-later-member inequalities force 2c≥2n. Thus the cap is one. It is attained at n=600 by the triples (0,227,454), (0,233,466) and pair (227,466) of gap 239. A chart cannot fit three size-three duties because three triples with pairwise intersections at most one have union size at least six.
 
 Thus each chart carries total weight at most one under the duty prices
 
-    dedicated: 1,   size four: 5/6,   size three: 1/3,   pair: 1/6.
+    dedicated: 1,   size four: 5/6,   size three: 5/12,   pair: 1/6.
 
-For a chart with no larger duty, the last bound is just the maximum six edges in a bipartite graph on five vertices. This proves the lower coefficient 1/8+(5/6)/60+(1/3)/24+(1/6)/6=13/72.
+For a chart with no larger duty, the last bound is just the maximum six edges in a bipartite graph on five vertices. This proves the lower coefficient 1/8+(5/6)/60+(5/12)/24+(1/6)/6=53/288.
 
 ## Upper bound by two different mergers
 
