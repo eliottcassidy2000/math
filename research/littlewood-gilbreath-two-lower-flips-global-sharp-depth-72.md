@@ -12,7 +12,7 @@ At these eleven depths, propagate actual positive half-gaps and allow the last f
 
 ## Why deeper flips do not affect the bound
 
-As in the [13-wheel depth analysis](https://github.com/eliottcassidy2000/math/blob/6647c084a344ad35136a033f70a356b87de41e22/research/gilbreath-two-lower-signs-eight-infinite-13-wheel-phases.md), a deeper first flip forces a second in the next column one row above; rank ≥3 forces a third. The row-2 then row-1 case starts no earlier than d−5, since its uncompensated row-one excess becomes negative four moves later. At d≥73 the first 50 moves therefore have no flips. The [top-only 13-wheel](https://github.com/eliottcassidy2000/math/blob/cb430ef4918110e645a5ad3ef596f3f9adaa6617/research/gilbreath-fully-marked-minimum-inverse-wheel-13-depth-46.md) kills that anchored prefix by 50 moves. The possible small primes at the left cannot affect those first 50 moves, by the bound above. This covers all two-flip positions.
+As in the [13-wheel depth analysis](https://github.com/eliottcassidy2000/math/blob/6647c084a344ad35136a033f70a356b87de41e22/research/gilbreath-two-lower-signs-eight-infinite-13-wheel-phases.md), a deeper first flip forces a second in the next column one row above; row ≥3 forces a third. The row-2 then row-1 case starts no earlier than d−5, since its uncompensated row-one excess becomes negative four moves later. At d≥73 the first 50 moves therefore have no flips. The [top-only 13-wheel](https://github.com/eliottcassidy2000/math/blob/cb430ef4918110e645a5ad3ef596f3f9adaa6617/research/gilbreath-fully-marked-minimum-inverse-wheel-13-depth-46.md) kills that anchored prefix by 50 moves. The possible small primes at the left cannot affect those first 50 moves, by the bound above. This covers all two-flip positions.
 
 ## Replay
 
@@ -82,7 +82,7 @@ function census(d){
  const A=exactTwo(d);let S=new Map();
  for(const [x,h,C,b,w,F,ac] of A){const L=offsets(d,w,F), key=[w,F].join(),bad=badPrimes(L);
  const special=ac!==null?L.map(z=>z+ac-L.at(-1)).filter(z=>z<=17n).map(String):null;
- S.set(key,[w,F,bad,special]);
+ if(special||!S.has(key))S.set(key,[w,F,bad,special]);
  }
  return [...S.values()];
 }
