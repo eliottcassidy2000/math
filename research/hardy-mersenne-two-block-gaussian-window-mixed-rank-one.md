@@ -39,6 +39,26 @@ In the Fourier integral this correction contributes L θ² φ²/48, with Gaussia
 
 For completeness, use the same symmetric torus box of width L^(−2/5) as in the balanced argument. The degree-six log remainder contributes relative O(L⁻²), as does the square of the quartic correction. Replacing the separable kernel within the mixed term by its Gaussian approximation costs another O(L⁻²). All these estimates are uniform for bounded a,b: the two leading Gaussian transforms are bounded away from zero after the common scale is factored out. The rest of the torus and the non-Perron eigenvalues give exponentially smaller terms. Multiplying the collision count by q and dividing by the two binomial totals now gives the displayed inner product. The L² assertion follows by expanding the norm using the three mixed inner products with weight L.
 
+## The next coefficient at the two cancellation weights
+
+On the subsequence L=2h² the special weights W_+=L+h and W_−=L−h are integral with no rounding. Then
+```
+L² ⟨F_(W_+)−1,F_(W_+)−1⟩ → 161/72,
+L² ⟨F_(W_−)−1,F_(W_−)−1⟩ → 161/72,
+L² ⟨F_(W_+)−1,F_(W_−)−1⟩ → −53/24.
+```
+So the remaining leading fluctuations are mostly opposite. This is a different second-order coefficient from the [centered-weight calculation](https://github.com/eliottcassidy2000/math/blob/0cde8bf488718364b08276dc36e6dd3e9febe729/research/littlewood-mersenne-central-collision-second-coefficient.md).
+
+For a verification, continue the same characteristic equation one step: the homogeneous degree-six part of log λ after the centered variables z,w are used is
+```
+z⁶/120 − z⁴w²/8 + 7z²w⁴/24 − 47w⁶/360.
+```
+In u,v the mixed degree-six part of log(λ/λ_0) is consequently
+```
+−(u⁴v²+u²v⁴)/32 + 5u³v³/72.
+```
+Under the tilted Gaussian integrals, the normalized moment of (it)^j is the physicists' Hermite polynomial H_j(a), defined by H_j(a)=(-1)^j e^(a²)(d/da)^j e^(-a²). At a=±1/√2, H_2=0, H_3=−8a, H_4=−8. At coefficient order L⁻², both the even sixth-order mixed term and the product of the fourth-order mixed term with a separable quartic contain an H_2 factor and vanish. The contribution of u³v³ is (5/72)H_3(a)H_3(b), and half the square of the fourth-order mixed term contributes H_4(a)H_4(b)/(2·48²). These give ±20/9+1/72 as stated. The Gaussian expansion has one further uniform order by analyticity and even parity, just as for centered weights. In particular finite harmonic effects at order L⁻² do not vanish merely because the leading rank-one mode cancels.
+
 ## A consequence for a fixed repunit wheel
 
 The [balanced-fiber full-wheel sieve](https://github.com/eliottcassidy2000/math/blob/9b36400c4b784961ef0effd71a912e4e074fd63a/research/hardy-mersenne-balanced-fiber-full-repunit-sieve.md) uses the L² discrepancy to control the event that both candidate integers pass every prime factor of q. At the two off-center weights above, this relative error improves to **O(log L/L)**: the uniform survival fraction is at least a constant times (log L)^(-2), and Cauchy–Schwarz bounds the relative error by ‖F_W−1‖_2 divided by the square root of that fraction. Any fixed suffix induces an invertible affine map on this odd wheel, which leaves the estimate unchanged. This only prices local residue exclusions, not actual primes. The [strong repunit obstructions for biased histograms](https://github.com/eliottcassidy2000/math/blob/7d350299a7fc0c3b8649aa212a5d841ad20e9ec7/research/heraclitus-hardy-littlewood-histogram-crt-sharp-repunit-barrier.md) concern a different range of weight and block count.
