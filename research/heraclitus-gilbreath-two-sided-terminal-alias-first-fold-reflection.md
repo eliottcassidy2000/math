@@ -52,3 +52,7 @@ if(eligible!==6491||between!==1511||up!==6117)
 ```
 
 Scope: all integer labels on one changed terminal, with the full mod-8 read and binary mixed signs. This does not resolve the [genuine interior aliases with the full sign chamber](https://github.com/eliottcassidy2000/math/blob/fcc46c297746cc0b2842da0b9b1ee0ad7b13e5a2/research/gilbreath-actual-full-sign-chamber-prime-height-aliases.md) and is not a proof of Gilbreath.
+
+## Stronger replay: no separate signs are needed, even with unordered labels
+
+Using [Hardy's exact endpoint-only propagation](https://github.com/eliottcassidy2000/math/blob/e374fa8453be9118aa73fa948ea128666a06bbfb/research/hardy-gilbreath-exact-residue-interval-terminal-readout.md), we can drop the mixed marks entirely. For every modulus M the reflection argument above gives the exact same folded possibilities as starting with all c≥q congruent to p modulo M. Indeed the first output can only be a nonnegative integer of residue p−q, and each such output is realized on that canonical branch. In Hardy's replay change the lower endpoint from p−8 floor((p−q−1)/8) to p−8 floor((p−q)/8), and change the expected both count to 7,235. The latter count includes canonical values equal to the penultimate prime. The exact rerun over all 13,005 prefixes returns largest=1 and no witness. Thus mod 8 **alone** determines the leading apex throughout the checked range for an arbitrary single integer terminal replacement. It is sharp among powers of two: at true endpoint 13, replacing it by 25 gives apex 5 while preserving the full triangle mod 4.
