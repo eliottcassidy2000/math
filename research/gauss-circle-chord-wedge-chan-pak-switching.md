@@ -46,3 +46,11 @@ for(const p of [7,11]){
 ```
 
 Three separate archive links: [the exact first-25 staircase/square-sum seam](./first-25-square-sum-seam-and-beatty-degree-threshold.md), [the Gauss/Eisenstein Farey norm census](./fermat-first-25-farey-gauss-eisenstein-norm-divisor-ghost-triangles.md), and [the marked Collatz Pell receipts at 1440](./collatz-1440-twisted-pell-signed-exponents-mod12.md). They track, respectively, integer ports, choice of ray, and congruence transport. They are not interchangeable with circle area.
+
+## Shared radius, arbitrary fixed dyadic precision
+
+The two answers 1 and 5 persist under the *same* named real and dyadic comparisons. For any L≥1, simultaneously construct two ordered sets of four points in the same open octant of one common integer circle with **every point congruent to (1,0) mod 2^L**. Prescribe the mod-7 representatives above for one set, and flip just index 1 for the other. One has one Hamilton path, the other five.
+
+Proof: in the rational parameter a/b arrange a≡0 and b≡1 mod 2^L, and impose the independently named finite or infinite projective residue parameter mod 7 by CRT on (a,b). Such a/b can be placed in any specified small real interval by taking b large in its allowed residue class. In particular each pair of corresponding named points can be placed in the same one of four disjoint ordered intervals. In the stereographic formulas, a²+b²≡1 and the numerator pair is (1,0) mod 2^L. Take a common denominator R (a product of the a²+b² works), also ≡1 mod 2^L and prime to 7. Multiplying integral coordinates by this common scaling preserves the mod-7 determinant square tests, because determinants gain the factor R². This proves the named dyadic collision. The same construction can impose any finite bank of admissible odd-prime projective parameters before clearing denominators.
+
+This transfers the exact distinction between a dyadic wedge and a named odd-prime witness from the Collatz residue-bank work. It does not say that a full Collatz path or final arc count is determined by any one of these finite projections.
