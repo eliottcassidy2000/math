@@ -11,14 +11,14 @@ A=ker(sum: Z^N→Z), E=ker(sum: R^N→R), Q=E/R1.
 For a permutation group G write m_i for its orbit sizes, g=gcd(m_i), and g_s for the gcd of the cycle lengths of a single element s∈G. Put
 ```
 l = v_p(g),       u = max_s v_p(g_s),
-t = min(k, v_p(N/g)),    L = max(0, k-l),
-h = t - max(L, t-(l-u)).
+a = v_p(N/g),  t = min(k,a),  L = max(0,k-l),
+h = t - max(L, 0, min(a,k-(l-u))).
 ```
 Then the quotient of classes liftable integrally under every individual s by those liftable integrally under the whole group is cyclic of order exactly p^h.
 
 Proof. A G-fixed class has x with sx−x a constant vector, which is independent of the chosen representative. A fixed lift for s forces that constant to vanish. Thus on classes passing every cyclic check, x is constant with residue b_i on each full orbit. Put S = sum_i(m_i/g)b_i. The E condition is gS=0 in R, so S is divisible by p^L. Conversely all values in p^L R occur: some coefficient m_i/g is a unit at p. Adding a constant to x changes S by a multiple of N/g, so S is read modulo p^t. The hypothesis p^k|N ensures L≤t.
 
-For any representative with orbit residues b_i, a truly fixed lift is obtained by changing integral orbit constants by multiples of p^k to make their weighted sum zero. After dividing the sum by g this is exactly S=0 mod p^k, since gcd(m_i/g)=1. Allowing a constant change of representative makes this condition S=0 mod p^t. For the s-chart the same argument uses S_s=(g/g_s)S and cutoff min(k,v_p(N/g_s)). Since g_s divides g, writing δ=v_p(g/g_s) gives the equivalent threshold S=0 mod p^{max(0,t−δ)}. The strictest s has δ=l−u. All passing S therefore form p^{max(L,t−(l−u))}R modulo p^t, giving the claimed quotient.
+For any representative with orbit residues b_i, a truly fixed lift is obtained by changing integral orbit constants by multiples of p^k to make their weighted sum zero. After dividing the sum by g this is exactly S=0 mod p^k, since gcd(m_i/g)=1. Allowing a constant change of representative makes this condition S=0 mod p^t. For the s-chart the same argument uses S_s=(g/g_s)S and cutoff min(k,v_p(N/g_s)). Since g_s divides g, writing δ=v_p(g/g_s) gives the equivalent threshold S=0 mod p^{max(0,min(a,k−δ))}, where a=v_p(N/g). The cutoff must be computed after the orbit weight is changed, not by simply subtracting δ from t. The strictest s has δ=l−u. All passing S therefore form p^{max(L,0,min(a,k−(l−u)))}R modulo p^t, giving the claimed quotient. As a boundary example use p=2, k=3 and two regular orbits of C4×C2. Here a=1 and δ=1, but the cyclic tests detect the whole one-bit global parity obstruction: no digit is hidden.
 
 ## Sharp slot law for elementary abelian transport
 
@@ -41,8 +41,8 @@ function v(p,n){let e=0;while(n%p===0){n/=p;e++;}return e}
 function counts(p,k,m,gs){
  const N=m.reduce((a,b)=>a+b,0), gcd=(a,b)=>b?gcd(b,a%b):a;
  const g=m.reduce(gcd), r=p**k;
- const t=Math.min(k,v(p,N/g)), L=Math.max(0,k-v(p,g));
- const passing=new Set(), predicted=p**(t-Math.max(L,t-v(p,g)+Math.max(...gs.map(s=>v(p,s)))));
+ const a=v(p,N/g), t=Math.min(k,a), L=Math.max(0,k-v(p,g));
+ const passing=new Set(), predicted=p**(t-Math.max(L,0,Math.min(a,k-v(p,g)+Math.max(...gs.map(s=>v(p,s))))));
  for(let S=0;S<r;S++) {
    if(g*S%r) continue;
    if(gs.every(s=>(g/s)*S%gcd(r,N/s)===0)) passing.add(S%(p**t));
@@ -58,5 +58,6 @@ for(const p of [2,3,5])for(let k=2;k<=3;k++){
   const m=Array(p**k).fill(p**(k+1));
   if(counts(p,k,m,[1,p])!==p**k) throw Error("regular test");
 }
-console.log("30 exact spread and regular-lift comparisons");
+if(counts(2,3,[8,8],[1,2,4])!==1) throw Error("small complement cutoff");
+console.log("31 exact spread, regular-lift, and small-cutoff comparisons");
 ```
