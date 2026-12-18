@@ -84,3 +84,13 @@ console.log(actual);
 ```
 
 This proves finite physical-report erasure thresholds in the stated range, not descent between arithmetic primes.
+
+## Ternary improvement: charge antipodal aliases to actual failing rows
+
+The sufficient ternary range above improves to **B_s<N(N−2)/12**, without changing the weight or equality sites. Let W be the ordered nonzero-report count of the vector phase and q the number of nonzero antipodal projective rows. Exact multiplicities give W=2D+2q. For a bad antipodal pair {x,−x} write its vector report as u=λ(x)+λ(−x)≠0. For every y,
+
+    δλ(x,y) + δλ(−x,x+y) = u.
+
+The N pairs of ordered rows in this display are disjoint (one row begins at x, the other at −x); pairs for different antipodal classes are also disjoint. At least one row in each pair fails, so W≥Nq. Hence W(1−2/N)≤2D, and D≤B_s<N(N−2)/12 implies W<N²/6. The rest of the vector-gauge argument is unchanged. This charges repeated physical reports to actual failing rows, rather than paying for all (N−1)/2 antipodal classes even when most are zero.
+
+The improved cutoff is genuinely stronger: at N=729, s=43 has B_s=44,161, which is below N(N−2)/12=44,165.25 but above the previous cutoff 43,922.75. For p≥5 the same formula and original range remain in force.
