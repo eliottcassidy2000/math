@@ -37,7 +37,7 @@ For reproducibility, the exact arc insert is below; E holds records [lift source
       }
     }
 
-The high exponent uses one of the same 27 classes 18+2i; the old local filters and the new mod-7 test are constant on those classes. There are 34 extra edges, all under the retained slack cutoff, and 203,749 edges total with the cutoff.
+The high exponent uses one of the same 27 classes 18+2i; the old local filters and the new mod-7 test are constant on those classes. Keep all 34 extra edges (two at slack 1 and the other 32 at slack 214 or more). Together with the cutoff on the old edges and the raised reset, there are 203,749 edges total.
 
     let R=new Int32Array(71031),passes=0;
     for(;passes<25;passes++){
