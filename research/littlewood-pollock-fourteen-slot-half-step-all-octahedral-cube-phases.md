@@ -86,3 +86,13 @@ function check(H,delta){
 }
 console.log([64,96,192,384].flatMap(H=>[0,1].map(d=>check(H,d))));
 ```
+
+## A stronger prescribed-height conclusion: erasure budget
+
+For every ε>0 and sufficiently large target N, the fourteen-index theorem still holds for tetrahedra, octahedra, and cubes after deleting **any set of at most N^(1/3−ε) indices**, with no increase in the number of summands. The exponent 1/3 cannot be improved, since deleting every index whose individual value is ≤N destroys all positive representations at a cost Θ(N^(1/3)). Unlike within one fixed moment fiber, the moments of the robust representation are allowed to depend on the erasures.
+
+Here is the proof. Write the target as q(A_h+n_h)+β S_h with (q,β)=(1,0),(4,1),(6,1) as appropriate. Choose δ and a bounded h₀ in the right phase (ignore phases for q=1). First choose H∈6ℕ so that H³≤n_{h₀}≤3H³. Such H exist for all large N by interval overlap, and H≍N^(1/3). Now allow all integers |h−h₀|≤H/40000 in the same translation residue class (modulo q/2 for q=4 or 6). There are ≍H choices. Throughout this translation window the continuous derivative of A_h is between 5000H² and 10000H² for large H, directly from F'(x)=x²/2−1/6 and the fourteen baseline sites. Thus each n_h stays between (1/2)H³ and (7/2)H³, inside the common eight-progression range for large H.
+
+For a forbidden index x, on either moving-pair branch the equality to x determines t as an affine function of h of slope ±1. Restrict to the interval where 1≤t≤H. The derivative of n_h−f(t(h)) is below −4900H² there, since |f'(t)|≤10H² and n_h'=−A_h'−β·14/q. The fine norm η must fall in a window of width only 190H². Consequently x can kill at most one integer center h per branch, even before imposing congruences. Discarding the at most two centers per forbidden index still leaves ≍H centers. Pick one and its eligible t.
+
+For either ternary star, the erasures and previously used sites give O(N^(1/3−ε)+1)=O(H^(1−3ε)+1) forbidden magnitudes. For small σ>0 each ban costs Oσ(H^(2σ)) by the two-square divisor bound; all repeats together also cost Oσ(H^(2σ)). The three-square lower bound is Ωσ(H^(1−2σ)). Taking σ<min(3ε,1)/4 leaves enough good vectors, first for the fine star then for the balancing star. This also proves the result uniformly in the actual set of forbidden indices. The cutoff remains ineffective through Siegel's bound.
