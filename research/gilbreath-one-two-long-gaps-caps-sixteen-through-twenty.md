@@ -8,9 +8,9 @@ Extend the [bounded-gap admissibility thresholds](https://github.com/eliottcassi
 | 18 | 1 | 26 | ≤24 |
 | 20 | 1 | 30 | ≤28 |
 | 16 | 2 | 34 | ≤32 |
-| 18 | 2 | 38 | ≤37 |
+| 18 | 2 | 38 | ≤36 |
 
-A width w has w half-gaps and an apex at depth w−1. For the last hot width of the admissible model, the numbers of surviving words up to reversal are respectively 2,7,2,1,2. For the actual-prime exclusion the widths used are 25,25,29,33,38. The counts of translations above 127 surviving the initial wheel through 37 are 8,150,107; 75,033,088; 1,448,883; 550,629; 169,795. The counts after the wheel through 127 are respectively 1,736; 16,185; 58; 5; **0**. The remaining candidates all contain a required prime failing the base-two strong probable-prime condition. The widest gap-18 two-exception case thus needs only its wheel, not exponentiation. The small starts ≤127 are separately checked against the actual consecutive primes, including cases where a wheel prime equals a required site.
+A width w has w half-gaps and an apex at depth w−1. For the last hot width of the admissible model, the numbers of surviving words up to reversal are respectively 2,7,2,1,2. For the actual-prime exclusion the widths used are 25,25,29,33,37. The counts of translations above 127 surviving the initial wheel through 37 are 8,150,107; 75,033,088; 1,448,883; 550,629; 169,795. The counts after the wheel through 127 are respectively 1,736; 16,185; 58; 5; **0**. The remaining candidates all contain a required prime failing the base-two strong probable-prime condition. The widest gap-18 two-exception case thus needs only its wheel, not exponentiation. The small starts ≤127 are separately checked against the actual consecutive primes, including cases where a wheel prime equals a required site.
 
 ## Complete search logic
 
@@ -55,12 +55,12 @@ function probable(y){const N=BigInt(y);let d=N-1n,k=0;while(!(d&1n)){d>>=1n;k++;
  let a=2n,b=1n;while(d){if(d&1n)b=b*a%N;a=a*a%N;d>>=1n;}if(b===1n||b===N-1n)return true;
  for(let j=1;j<k;j++){b=b*b%N;if(b===N-1n)return true;}return false;
 }
-for(const [c,k,w] of [[8,1,25],[9,1,25],[10,1,29],[8,2,33],[9,2,38]]){
+for(const [c,k,w] of [[8,1,25],[9,1,25],[10,1,29],[8,2,33],[9,2,37]]){
  const [d,terminal,row]=solve(c,k,w);
  console.log(2*c,k,d,terminal.length,w,row.length,exclude(row,10**15));
 }
 const P=[];for(let i=3;i<4000;i+=2)if(prime(i))P.push(i);
-for(const [c,k,w] of [[8,1,25],[9,1,25],[10,1,29],[8,2,33],[9,2,38]])
+for(const [c,k,w] of [[8,1,25],[9,1,25],[10,1,29],[8,2,33],[9,2,37]])
  for(let i=0;P[i]<=127;i++){
   const a=P.slice(i+1,i+w+1).map((x,j)=>(x-P[i+j])/2);
   if(a.length!==w||Math.max(...a)>c||a.filter(x=>x>4).length>k)continue;
