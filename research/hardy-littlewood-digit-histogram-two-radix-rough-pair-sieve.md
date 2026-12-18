@@ -28,6 +28,8 @@ This is stretched-exponentially small. In fact 4^ω(m)≤τ_4(m), where τ_4 cou
 
 ## Finite-power sieve via geometrically shrinking prime blocks
 
+The product of the blockwise upper truncations is the classical Hooley variation of Brun’s sieve (see [Ford’s notes](https://ford126.web.illinois.edu/sieve2023.pdf#page=16)). The argument here uses both side bounds and budgets their combined moduli after conditioning on the digit histogram.
+
 Delete u and v from the sieve primes: each marked root automatically avoids both forbidden residues at its radix, since u,v>3. Partition the remaining odd primes into blocks
 ```
 z^(2^(-i-1)) < q ≤ z^(2^(-i)),   i=0,1,…,
