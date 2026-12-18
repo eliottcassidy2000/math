@@ -24,6 +24,8 @@ By the Kth zero some corner is dead: if none were, (q−1)K+a=Σ_i d_i≤qt, whe
 
 On a clean marked transcript exactly K+1 reads are optimal, even if the full protocol protects against t lies: before that many zeros some corner can still agree after at most t lies, and the greedy labels are balanced when all replies are zero. Each flagged erasure adds one to both the bound and the available physical comparison list. This is a clean-versus-worst-case distinction, not a noisy reconstruction statement about other good points.
 
+Hadamard independently obtained the same all-parameter formula with a simpler [rotate-only-on-zero policy](https://github.com/eliottcassidy2000/abstract-structures/blob/01ce21779fe95536f504da9abce8b708ea5fef7d/abstract-concepts/marked-simplex-exact-adaptive-all-widths.md). That policy directly balances the number of omitted occurrences among zeros, so it also gives d_i≥z−ceil(z/q) at every step. The argument above proves the separate largest-disagreement policy works as well.
+
 ## Finite check of the policy
 
 The computation is a check, not a premise of the proof. It branches over both replies for every compatible prefix and merges states up to coordinate relabeling.
