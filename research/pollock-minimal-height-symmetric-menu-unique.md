@@ -1,0 +1,7 @@
+# Rigidity at the optimal symmetric CRT-menu height
+
+The [one-physical-chart CRT bound](https://github.com/eliottcassidy2000/math/blob/e0319923ac818349fcf81ced00df1bfc2925788c/research/pollock-one-physical-chart-crt-prime-budget-and-schur-packing.md) reduces minimum-size symmetric menus to sets A with no a+b=c in distinct elements. At height H=2m−2 for m=|A|, the upper interval {m−1,…,2m−2} is not just a witness: it is the **unique** optimum when m≥4. For m=3 the two optima are {1,2,4} and {2,3,4}; m=2 has only {1,2}.
+
+Proof. Put a=min A. The disjoint sets A and a+(A without a) have total size 2m−1, exactly the size of [a,H+a], so they tile it. Consequently, for a≤x≤H, membership is forced from below: x belongs to A iff x−a does not belong to A without a. In particular [a,2a] is included as far as H, the next block [2a+1,3a] is excluded, and 3a+1 is included if it is at most H. If a≥2 and H≥3a+1, the three distinct elements a+1,2a,3a+1 violate the condition. Thus H≤3a. Also a≤H/2 because m distinct elements above a require a≤H−m+1=m−1. Hence the first included block [a,2a] is complete and is all of A; consequently m=a+1 and H=2a. If a=1, the forced recurrence begins 1,2,4,6 (when in range), so H≥6 is impossible because 2+4=6. The small cases follow directly.
+
+In the arithmetic model this identifies every minimum-size minimum-height **symmetric integral** menu, not all nonsymmetric rational menus or any bound on the subsequent positive offsets.
