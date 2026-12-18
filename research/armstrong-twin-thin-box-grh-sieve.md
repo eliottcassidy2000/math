@@ -1,0 +1,15 @@
+# GRH strengthens the two-digit Armstrong twin erasure bound
+
+The [unconditional two-conic argument](https://github.com/eliottcassidy2000/math/blob/b84890a80f584f96214e5078ef47d4f271e82d89/research/armstrong-twin-sector-two-dimensional-conic-sieve.md) proves O(√X/√log X). Under Dirichlet GRH, one can keep both primality conditions even in the long thin boxes and obtain
+```
+O(√X (log log X)^C/log X)
+```
+for some absolute C, across all radices, for twin pairs with a two-digit Armstrong member at most X. This is an erasure bound, not a reduction of the twin asymptotic to GRH.
+
+Write R=√X, inheriting f(a,t)=a²+(at+1)² and at≤R. Fix the smaller coordinate v≤√R, and let u be the other, with u≤B=R/v. The two polynomials are f and f±2. For v=a their discriminants are −4v⁴ and −4v²(v²±2); for v=t they are −4 and −4[1±2(1+v²)]. These are nonzero. If either is square, the corresponding quadratic splits over Q. One can still upper-sieve with two roots at its good primes (use the principal character); the stronger local density is harmless.
+
+At primes not dividing 2 times the product of leading coefficients and discriminants, each polynomial has 1+χ(p) roots, and their roots never coincide since their difference is ±2. The bad-prime product is a nonzero integer of size (2v)^O(1). Their omission costs at most (log log(3X))^O(1), by Mertens and by separating bad primes below log X from the rest. For nonprincipal χ use its inducing primitive character, with conductor X^O(1); primes lost to induction divide the discriminant and are already exceptional.
+
+Take z=B^c for a sufficiently small absolute c. Under GRH the truncated prime Euler product at z for each primitive nonprincipal character is comparable in modulus to L(1,χ), uniformly here: partial summation of the usual GRH twisted von Mangoldt bound O(√y log²(qy)) gives o(1) for the tail of the logarithm, since z≥R^(c/2); higher prime powers cost an absolute factor. The [GRH bounds of Lamzouri, Li and Soundararajan](https://arxiv.org/abs/1309.3595) thus make the product of the inverse character factors at most (log log X)^O(1). If a discriminant is square, the extra principal factor only reduces the sieve product. Expanding log(1−ρ(p)/p) at the good primes therefore gives product O((log log X)^C/log² B).
+
+For clarity, the one-variable upper-bound sieve applies to every row independently, with root counts at most 4 and error at most ρ(d) for a squarefree d. At level D=B^(1/10), their aggregate is O(D³) upon dropping primes below 5, since ρ(d)≤4^ω(d)≤d². The upper fundamental lemma applies with c sufficiently small, since ρ(p)≤4 gives uniform dimension upper bound four. Remove u≤2√B before sieving, at cost O(√B): above this range both values exceed z since f≥u², so no actual prime is lost by ordinary sifting. The resulting row bound is O(B(log log X)^C/log² B+√B). Summing v≤√R and both ways to fix the smaller coordinate gives O(R(log log X)^C/log R+R^(3/4)). Duplicate representations only make this an upper bound. All conditions here concern the marked two-digit sector; the remaining signed prime cancellation is not addressed.
