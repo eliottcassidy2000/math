@@ -8,6 +8,8 @@ All order-three subgroups of GL(3,2) are conjugate by Sylow. Take g cycling the 
 
 There are 1,692 permutation orbits, of which 743 fit under the requirement in every cell, including 18 singletons. An exact integer cover search closes in **819 nodes**, without truncation. At a needed cell, branch on the first selected orbit contributing to it. Each branch forbids the earlier candidates from that cell, subtracts the complete chosen column, and discards any column that overshoots. A residual zero deletes all touching columns; a residual one deletes columns contributing two. A residual two cannot be serviced by just one unit contributor. These are exact integer operations. This is compatible with the [positive fractional orbit average](https://github.com/eliottcassidy2000/math/blob/61ff93c52c4bba67356eeb8409bfe53f514c1c5f/research/septenary39-fano-orbit-averaged-realization.md), which is not a binary selection of orbit columns.
 
+The two invariant triples are {1,2,4} and {3,5,6} on each shore. Their 2×2 transport submatrix is [[2,1],[1,2]]. A three-orbit contributes a multiple of three to each invariant cell, so these demands are met entirely by fixed permutations. A hypothetical invariant bank would therefore have exactly three fixed permutations (two preserving and one interchanging the two invariant triples) and twelve length-three orbits.
+
 ## Replay
 
 Take V,T,desired,perms,cells from the sevenfold note, stopping before its orbit enumeration.
