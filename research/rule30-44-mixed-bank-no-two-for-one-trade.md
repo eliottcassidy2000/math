@@ -1,5 +1,7 @@
 # The named 44-read mixed-fault bank has no two-for-one trade
 
+**Scope:** this note checks residues `{0,1,2,3,4,5,6,7,9,11,13}` only. A [different 44-read parent](https://github.com/eliottcassidy2000/math/blob/8007005782b1727a317f94894f8fe753ac812ed4/research/rule30-43-fixed-reads-one-lie-one-erasure.md), with residues `{0,1,2,4,5,6,8,10,11,12,14}`, does shorten to 43. These are different banks, not conflicting conclusions.
+
 Start from the [44-read bank](https://github.com/eliottcassidy2000/math/blob/d506e6d65f3a7f7e68d4c51a98d2be7153f52f7c/research/rule30-mod16-exact-mixed-error-erasure-table.md) with retained mod-16 residues 0,1,2,3,4,5,6,7,9,11,13 among the 64-grid. It corrects one lie and one flagged erasure because its exact distance is four. No two deletions and one inserted class outside the original bank shorten this bank to 43 at the same distance.
 
 Proof by exact replay: adapt the [48-bank trade verifier](https://github.com/eliottcassidy2000/math/blob/e1c950d661692c88e2f5ae87a96c5cdbb22065fb/research/rule30-periodic-48-no-two-for-one-shortening.md) with these parameters:
