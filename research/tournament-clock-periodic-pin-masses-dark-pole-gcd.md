@@ -34,3 +34,11 @@ Conversely use the three-periodic pattern (1,1,1/2), N=7, and the single free ma
  (1, 0, −1, −1, 1, 1)
 ```
 with zero exterior values solves A x=2 R x and vanishes at the mark. Its neighboring values at the free mark sum to zero. Thus it gives a genuine universal dark pole λ=2. This is why a positional gcd alone cannot replace the phase register beyond the alternating exception.
+
+## Archive probes and a small replay
+
+- The [degree-27 Pollock clock](https://github.com/eliottcassidy2000/math/commit/fa7888b6e0810a1c2908acaa1532add3840bad04) keeps the local factor-degree register distinct from global irreducibility. At Dirichlet length 27 here, marks 9 and 18 likewise preserve only the length-9 spectrum; adding mark 3 retains only the length-3 spectrum. The numbers agree with a three-level length tower, not a polynomial factorization of the Pollock object.
+- The [alternating phase threshold](https://github.com/eliottcassidy2000/math/commit/d48618314b705cb42d8dab3e9e4a918a6b8503e4) distinguishes the two signed starting phases of the same pattern, and at large fold depth one wins. Here alternating pin masses are different again: exchanging their phases pairs the bands and can change the unpaired eigenvalue d/a, but the zero sets stay the same. For even N the staggered mode is a direct test separating pole **number** from pole **value**.
+- The [odd-slip finite differences](https://github.com/eliottcassidy2000/math/commit/9e4225c0d85c861cdd3d872a9089e0e34b0dbb27) use a four-or-more-site signed exchange that preserves a lower register. The companion [local four-pin note](./tournament-clock-local-four-pin-jet-separator-at-any-bias.md) realizes that move on a Green bridge: its polynomial has roots 1 and exp(±2θ), so the uniform-bias limit gives the literal third finite difference, and the higher signed read separates it.
+
+A floating-point check constructed all 450 paired modes for 3≤N≤31 with d=3,τ=1,a=5/4,b=5/2. The largest absolute recurrence residual was below 1.2×10⁻¹⁴. The phase and mode-count conclusions above follow from the exact paired transform, not this check.
