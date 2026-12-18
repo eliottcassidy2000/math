@@ -25,6 +25,8 @@ So different offset multisets cannot even tie, much less give a Hamilton-count d
 
 For fixed a,b, the only nontrivial alternatives up to global transpose occur when a>b>0. Their row spacings are a−b and a+b, differing by at least two. The smallest possible nonzero interaction difference is I(3)−I(1)=16−2=14, attained by offsets of absolute values 2 and 1. All those cells are inside the disk for R≥7. Equal offsets, or a zero offset, allow only one placement up to transpose. Therefore there are no other equal Hamilton-count pairs. At R=5 direct evaluation gives 151 and 165; transpose identifies the two placements giving 151. At R=7 the closest pair gives 2259 and 2273.
 
+There are 2r−1 eligible first-layer cells. Transposition fixes exactly r−1 unordered pairs of distinct cells, namely the off-center mirror pairs. Thus the number of distinct Hamilton-path counts in this family is exactly r(r−1), by the two-element orbit count.
+
 The resulting parity distinction is for **two cells in the first layer of this particular compiler**. It does not rule out a two-path difference on odd radius if other layers or other tournament constructions are allowed, and it does not settle [Chan–Pak Conjecture 6.2](https://www.math.ucla.edu/~pak/papers/DominoPermanent16.pdf#page=17).
 
 ## Exact replay
@@ -47,6 +49,6 @@ for(let R=5;R<=99;R+=2){
   let d=vals[i]-vals[i-1];
   if(d && (gap===null||d<gap))gap=d;
  }
- if(gap!==14n)throw Error("gap "+R);
+ if(gap!==14n||results.size!==r*(r-1))throw Error("gap or number of classes "+R);
 }
 ```
