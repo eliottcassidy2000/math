@@ -42,3 +42,13 @@ if(apex(5,6)!==1||apex(2,6)!==3||apex(6,1)!==5)throw Error("apex");
 for(let a=4;a<=15;a++)if(!prime(a*a+a+17))throw Error(a);
 console.log(deep[0]);
 ```
+
+## The strict parity-mass reset screen on these rails
+
+For `(a,1,0^m,1)` the total odd-driver count is $2+(a\bmod 2)$. Thus the [strict parity-mass screen](https://github.com/eliottcassidy2000/abstract-structures/blob/7303973068683c6d14e808c3f83037a337348a93/abstract-concepts/gilbreath-shiu-prefix-mass-forces-named-right-reset.md), which requires that count to exceed the incoming half-gap, succeeds on a rail exactly for three local cases: $(a,h)=(2,1),(3,2),(1,2)$. For the first two, the first fold is the strict reflection. For the last one the first fold subtracts, the second ties at zero, and only the final binary driver reflects. All three cases occur on the prime-labelled fixture.
+
+Filtering the 120-state replay's legal edges by this criterion gives exactly seven marked transitions (different histories may reach the same source):
+```
+43→47, 67→71, 71→73, 103→107, 107→109, 109→113, 163→167.
+```
+The late-gate example is $109\to113$ with $a=1$; the plateau delays the reset rather than increasing its size. Above amplitude 3 the pulse screen never fires on a rail, although every down move still has a strict first reflection by the exact integer rule. This distinguishes absence of a parity certificate from absence of the reflection itself. These paths allow skipped primes.
