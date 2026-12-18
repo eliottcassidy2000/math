@@ -1,0 +1,17 @@
+# The (3,1) Pascal normal form holds at every dyadic length
+
+This proves the [binary mask normal-form conjecture and its odd-weight reduction](https://github.com/eliottcassidy2000/math/blob/021f2e3f57151df0f4e25f3397e185e212aa2d73/research/gilbreath-three-one-mask-pascal-normal-form.md). Let L=2^k, and apply L adjacent absolute-difference steps to the concatenation (3w,w) of a nonzero binary word w of length L. If s is the first occupied index and r is the multiplicity of 1 as a root of w(X) over F₂, the entire output is twice the binary stencil X^s(1+X)^r. In particular the single pair (3,1) classifies all universal binary masks at every dyadic width.
+
+## The first light input makes a moving front
+
+First assume w has odd weight. Index the input from 0 and let b=L+s be the first occupied position of the second block. At depth j, the first comparison cone that reaches b starts at b−j (when that cell exists). All cells strictly to its left depend only on heights 0 and 3, and so have values in {0,3}. **The front itself always has value 1 or 2, and every cell to its right has value at most 2.**
+
+At depth zero this is immediate: the front is the first height-one input. At each subsequent depth, the new front is the difference of the old front (1 or 2) and the cell immediately to its left (0 or 3). Either operation leaves the value in {1,2}. Cells to the right only compare two numbers in [0,2], so their bound persists. If the front lies at the rightmost position, the same recurrence works as soon as it advances. No signs inside the mask, before or after the front, were assumed.
+
+At depth L−1 every cell has parity one. Indeed, modulo two adjacent absolute differences are XOR; the binomial row of order L−1 is all ones mod 2, and any window of length L in this two-block tape has the same odd weight modulo two. Therefore all depth-(L−1) cells left of the front are 3, and those at or right of it are 1. The front is at b−(L−1)=s+1. The final difference has height two only at index s. This is the needed odd-mask assertion, with a literal first-hit distinction.
+
+## Put the factors back
+
+For even weight, write w=(1+X)^r u and v=X^r u over F₂. Then v has odd weight and its first occupied position is s+r. Extend both tapes periodically to the left with block amplitude 3 and to the right with amplitude 1. Because the first r entries of v vanish, every length-(r+1) dependency interval crossing any block boundary sees only one amplitude on occupied positions. Thus after r differences the tape is exactly the two-amplitude tape for w: within each window the common height factors out and the binary polynomial is multiplied by (1+X^(-1))^r. Applying L more steps, or interchanging the order, shows that the output for w is the r-th difference of the singleton for v. The singleton generates the backward Pascal pulse starting at s, with support in the required output block. The odd-mask proof also works on that block of the extended tape; outside it all cones stay in an equal-amplitude periodic binary tape, annihilated in L steps. This proves the displayed formula. The [prior sufficiency construction](https://github.com/eliottcassidy2000/math/blob/835a1fe8f0cbf8e13b7bf24437a9b5024cc07f8d/research/riemann-gilbreath-dyadic-block-pascals-and-single-height-pair-test.md) then gives universal commutation exactly for the resulting shifted Pascal masks.
+
+The front exploits the actual two amplitudes in an artificial repeated tape. It is not a proof of the prime-2 wall in Gilbreath's conjecture.
