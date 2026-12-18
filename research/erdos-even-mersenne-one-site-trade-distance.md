@@ -23,9 +23,11 @@ Suppose k≥3 and C(x)≤2B−2. The window length and complementary length both
 * At a=4 the tail costs 2B−4; the first two layers cost 1 and 2, already exceeding 2B−2.
 * At a=2 the separation is exactly ±B as desired.
 
-For k=2 the same sum for x=1,…,7 is 14,8,12,6,10,12,8; symmetry supplies x=8,…,14. Thus the formal minimum is 6 at ±4. For odd k≥3, moving the endpoint from 0 to B is feasible by the odd-position binary-submask law in the linked criterion: the single set bit of B has position k, hence is permitted. This gives the exact one-site minimum for m≡2 mod 4.
+For k=2 the same sum for x=1,…,7 is 14,8,12,6,12,10,8; symmetry supplies x=8,…,14. Thus the formal minimum is 6 at ±4. For odd k≥3, moving the endpoint from 0 to B is feasible by the odd-position binary-submask law in the linked criterion: the single set bit of B has position k, hence is permitted. This gives the exact one-site minimum for m≡2 mod 4.
 
 ## Feasibility and replay
+
+[Heraclitus's independent trade-metric study](https://github.com/eliottcassidy2000/math/blob/4ae95a1a3e48c90395a17e9ea188f10ae7678bdb/research/heraclitus-even-mersenne-empty-leave-trade-distance.md) allows arbitrary mask changes; the minimum here is over single replacements in a specified layer only.
 
 On the 15-clock, testing all C(15,5)=3,003 seeds against the three window families gives 48 perfect packings. Among these there are 90 unordered pairs differing by one seed replacement: the histogram of full costs is 60 at cost 8, 15 at cost 10, 15 at cost 12. This is reproducible by comparing two masks with XOR weight two and then using C(x) at their two differing sites. Thus best formal overlap and best admissible trade differ even on the first board. The formal minimizer was also checked over every displacement for every even m from 4 through 16.
 
