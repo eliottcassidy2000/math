@@ -8,7 +8,7 @@ Extend [the common-radius obstruction and transitive-hub census](./fermat-same-r
 |3|9, 11, 29, 43, 45, 81, 99|
 |4|31, 37, 45|
 
-There are **19** distinct counts in the union. Compared with transitive hubs, exactly **27, 51, 69, 93, 99** are new through 101. Each of those five has a radius-two witness obtained from a transitive hub order by reversing just one arc. For a zero-indexed final hub in a transitive order of m hubs, flip the arc from hub j to that final hub; pairs (m,j) giving the five counts, in order, are (4,1), (5,2), (5,1), (5,0), (6,3). No relaxation of the disk boundary is used. There are still large holes: for instance no count in the closed interval [71,79] is possible. This restricts one proposed geometric family, not the unrestricted Chan–Pak conjecture.
+There are **19** distinct counts in the union. Compared with transitive hubs, exactly **15, 27, 51, 69, 93, 99** are new through 101. The count 15 uses a directed triangle of hubs. Each of the other five has a radius-two witness obtained from a transitive hub order by reversing just one arc. For a zero-indexed final hub in a transitive order of m hubs, flip the arc from hub j to that final hub; pairs (m,j) giving the five counts, in order, are (4,1), (5,2), (5,1), (5,0), (6,3). No relaxation of the disk boundary is used. There are still large holes: for instance no count in the closed interval [71,79] is possible. This restricts one proposed geometric family, not the unrestricted Chan–Pak conjecture.
 
 ## Certificate
 
