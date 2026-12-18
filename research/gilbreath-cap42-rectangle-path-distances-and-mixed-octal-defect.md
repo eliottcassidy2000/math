@@ -5,7 +5,7 @@ The [coupled eight-site pair](https://github.com/eliottcassidy2000/math/blob/1ba
 Take all 576 words of the fixed 32-histogram profile. Among pairs with the same low chunk and identical base-four colored moments through order one, there are 113 unordered aliases. Every such pair actually shares the low *two* chunks. A rectangle move exchanges two colors on four positions in an arithmetic rectangle; allow any steps a,b satisfying 0<a<b, not just the two stock templates. Keep the two lower chunks fixed and the six-chunk length at every intermediate state.
 
 - **Strict profile:** the entire one-rectangle graph on 576 words is a matching of **72 edges and 432 isolates**. Thus no chain of ordinary rectangles within the exact profile ever connects anything beyond its immediate partner.
-- **Relax the shifted-profile constraint:** the exact pair-distance census is 72 at distance 1, 16 at 2, 6 at 3, 2 at 4, 1 at 7, 1 at 8, and **15 disconnected**. No distance 5 or 6 occurs. The relaxed paths preserve unshifted colored base-four moments. Suffix 1467 cannot carry, but 4027 can. For the carrying suffix, a path computed below is only the relaxed **unshifted** colored-moment path unless its upper successor also keeps the required histogram. Accordingly the relaxed table is a certificate for preserving base-four histograms at every shift when the suffix is 1467, and only for the unshifted colored moments when it is 4027. The strict table always refers to the original full profile.
+- **Release only the octal histogram:** the exact pair-distance census is 72 at distance 1, 16 at 2, 6 at 3, 2 at 4, 1 at 7, 1 at 8, and **15 disconnected**. No distance 5 or 6 occurs. All 113 pairs actually have suffix 1467, which cannot carry at any of the sixteen shifts. Thus preserving their unshifted upper base-four counts preserves the shifted base-four counts throughout every path. No pair from suffix 4027 enters the census. The strict table always refers to the original full profile.
 
 A shortest eight-move example is 21086868923 to 61214623163. The start 43015013819 has no admissible rectangle even in the relaxed graph, although 60800972219 matches all its stipulated moments. All enumerated relaxed components have size at most 74 among these aliases. This is a finite profile statement, not a prime-wall theorem.
 
@@ -50,7 +50,7 @@ for(const L of G.values())for(let i=0;i<L.length-1;i++){
  const n=L[i],u=Math.floor(n/4096),q=[u],V=new Map([[u,0]]);
  for(let j=0;j<q.length;j++)for(const x of edges(q[j]))if(!V.has(x)){V.set(x,V.get(q[j])+1);q.push(x);}
  for(const m of L.slice(i+1)){
-  if(m%4096!==n%4096)throw Error("suffix");
+  if(m%4096!==1467||n%4096!==1467)throw Error("suffix");
   const d=V.get(Math.floor(m/4096))??"inf";cnt.set(d,(cnt.get(d)||0)+1);
  }
 }
