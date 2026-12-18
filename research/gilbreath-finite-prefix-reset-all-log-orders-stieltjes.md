@@ -34,3 +34,13 @@ Finally sum Nρ_p up to the class-specific cutoff Y. The absolutely convergent c
 ## Numerical illustration
 
 For the original period-six tape (17,3,15,102,40,72), J≈921.9741553 per selected window. For the improved local seam tape (29,39,17,31,77,75), J≈911.2625515. This comparison is independent of the small-prime part of H. Compute J by the same integer gap loop as in the second-term note, accumulating t(log t+γ−1) once per unit instead of just t. The result is modular phase accounting, not evidence of a run of consecutive primes.
+
+## Inverse reading: the coefficients recover the entire slope histogram
+
+All the inverse-log coefficients, together with C, determine the relative multiplicity of every slope t_a. They do not determine which residue class has which slope. To see this, set u_a=log t_a and give u_a weight t_a/φ(A). The coefficient of N/log^j N is the weighted average of a polynomial in u of degree j. The contribution from log log(t_a N) has leading term (−1)^(j+1)u^j/j, and each Stieltjes term has degree at most j−1 at that precision. The transformation is triangular with nonzero diagonal, so the coefficients recover all moments of the finite weighted distribution, with moment zero equal to C.
+
+If there are at most s distinct slopes, the moments through order 2s−1 already determine the distribution among measures with at most s atoms. Indeed the difference of two candidates has at most 2s atoms, and its first 2s moments form a nonsingular Vandermonde system on their distinct positions. After recovering a weight at u, divide it by exp(u) to get the proportion of residue classes at that slope (multiply by φ(A) for counts when the period is known). Thus the asymptotic law forgets residue labels but does not forget their slope histogram. In particular the third coefficient obeys
+```
+J ≥ C (log C + γ−1),
+```
+with equality precisely when all slopes coincide, by strict convexity of t log t. This gives a simple consistency check before attempting the full inverse calculation.
