@@ -48,3 +48,28 @@ if(and(R[0],R[1])!==0)throw Error("possible gluing");
 ```
 
 This distinguishes an editable named test from compatibility of simultaneous repairs. A third repair is not what is missing: no word in the nine-return vocabulary can realize the two shorter tests together at these overlapping addresses. These are finite wheel and address statements, not primality assumptions or a result about the Gilbreath boundary from 2.
+
+## A six-guard, five-block certificate for the ungluable overlap
+
+One can certify the empty intersection without either full language. Keep 251 and 311 on **both** windows, and 293 and 419 on the suffix only. For each 251 test the sole eligible phase is 96; for each 311 test it is 230. Suffix phases of 293 are 44,49,115,120,147,189,194,199,204, and of 419 they are 106,249,382. Each prime and phase gives a Cartesian product of the allowed digits in the 40 physical blocks of its own window. Embed prefix at 0 or suffix at 5 in the 45-block tape; intersect the six choices coordinatewise. The complete conflict register is
+```
+             suffix 419 phase
+suffix 293      106       249       382
+44               35      30,35       35
+49             30,35       30      30,40
+115            14,35     14,30       14
+120             9,35      9,30        9
+147              35        30        40
+189            14,35     14,30       14
+194            30,35       30        30
+199              35      30,35       35
+204              35        30        40
+```
+Numbers are one-based absolute choice blocks. Each cell lists every empty digit coordinate. Thus exactly the five marked blocks 9,14,30,35,40 are necessary and sufficient **for this six-test row-wise conflict certificate**: each is the sole conflict in some row. In particular the two repair blocks 30 and 35 are not the entire obstruction. This does not claim global minimality over alternative prime banks or adaptive tests.
+
+The six marked prime tests are irredundant within this bank. Omitting in order prefix 251, suffix 251, prefix 311, suffix 311, suffix 293, suffix 419 leaves respectively
+```
+3693773238829056 6339033962053632 685529707511808
+1599569317527552 5484237660094464 2632095543656448
+```
+nine-return tapes when no other tests are imposed. These can be replayed by building just the six shifted diagrams in the ambient 45-block space and summing the complement tails exactly. The tiny conflict table above suffices for the impossibility itself, without any cardinality calculation.
