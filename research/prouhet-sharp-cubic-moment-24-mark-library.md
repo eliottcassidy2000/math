@@ -64,3 +64,12 @@ for(const [S,n] of [[[1,2,3,5,7],10],[[1,2,3,4,5,7],12],[[1,11,17,19,23],32],[[1
  const c=product(S);if(c.filter(Boolean).length!==n||c.some(x=>Math.abs(x)>1))throw Error('higher support');
 }
 ```
+
+## Degree seven attains the same general bound
+
+Use small product steps (1,2,3,5,7,8,11,13), whose cancellations leave exactly 16 marks, all with unit coefficients. Use large steps (1,17,19,41,79,163,331,653), each exceeding the sum of the preceding ones. They leave 256 marks, and each step is coprime to every small-product step. The total **272** attains the general lower bound at d=7. At d=6 the small product (1,2,3,4,5,7,11) leaves 16 marks, and the first seven large steps give 128, so the exact optimum is in {142,144}; it is not determined here.
+
+```js
+function marks(S){let p=[1];for(const v of S){const q=Array(p.length+v).fill(0);p.forEach((x,i)=>{q[i]+=x;q[i+v]-=x;});p=q;}if(p.some(x=>Math.abs(x)>1))throw Error('unit marks');return p.filter(Boolean).length;}
+if(marks([1,2,3,5,7,8,11,13])!==16||marks([1,2,3,4,5,7,11])!==16||marks([1,17,19,41,79,163,331,653])!==256)throw Error('degree-seven support');
+```
