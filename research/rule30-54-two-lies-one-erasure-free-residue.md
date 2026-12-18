@@ -45,11 +45,11 @@ for(let a=0;a<h;a++)for(let b=a+1;b<N;b++){
   q.min[t]=Math.min(q.min[t],pc(l&u)+pc(r&v));
 }
 const gaps=arep.flatMap((x,g)=>x&&g?[g]:[]);
-if(gaps.join(",")!=="1,3,4,5"||close!==16551)throw Error("rooted gaps");
+if(gaps.join(",")!=="3,4,5,8"||close!==16551)throw Error("rooted gaps");
 for(const q of test){
  const free=Array.from({length:16},(_,j)=>j).filter(j=>j!==q.a&&j!==q.b&&!q.tight.has(j));
  if(q.base!==6||free.join(",")!==(q.v<0?"":String(q.v)))throw Error("free");
  if(q.v>=0&&q.min.join(",")!=="6,5,6,5")throw Error("further punctures");
 }
 ~~~
-The rotation gap classes above are 1,3,4,5; distances 14 and higher cannot affect the base-distance-six decision after eight omissions. Distances 18 and higher cannot affect the displayed further-puncture minima after at most eleven omissions. All genuine comparisons are at the finite folded pivot, not the moving center.
+The rotation gap classes above are 3,4,5,8; distances 14 and higher cannot affect the base-distance-six decision after eight omissions. Distances 18 and higher cannot affect the displayed further-puncture minima after at most eleven omissions. All genuine comparisons are at the finite folded pivot, not the moving center.
