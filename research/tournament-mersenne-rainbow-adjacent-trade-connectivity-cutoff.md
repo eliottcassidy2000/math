@@ -62,3 +62,23 @@ Moreover
  K_m/(m−1)! = e^(−1) (1−2/m+O(m^(−2))).
 ```
 For fixed k the unsigned normalized summand is k!⁻¹ times 1−k(k−2)/m+O((k⁴+k³)/m²). This follows by expanding the numerator product m∏_(j=k+1)^(2k−1)(m−j) and denominator ∏_(j=1)^k(m−j); the estimate is uniform for k≤m^(1/4). For larger k the same ratio is at most 2/k! by termwise comparison, giving a negligible tail. Sum the first correction using Σ(-1)^k k(k−2)/k!=2/e. The limiting 1/e therefore agrees with the [pinned succession calculation](https://github.com/eliottcassidy2000/math/blob/be2137f6188887a17b5167cbbee33efbee29c424/research/riemann-mersenne-marked-swap-metric-and-components.md), but the finite component counts differ.
+
+## First-order asymptotic at every fixed cap
+
+Fix r≥1 and permit even gaps up to 2r (replacement cap 2^(2r)−1), letting odd m grow. Multiplying the exponent labels by the inverse of 2 modulo m makes the allowed graph the r-th power of C_m. The normalized number K_(m,r)/(m−1)! of **circular** components has the expansion
+```
+ K_(m,r)/(m−1)! = e^(−r) [1 − r(r+1)/m + O_r(m^(−2))].
+```
+In particular the first finite-size correction detects triangles in the allowed graph; replacing it by an independent-pair model would get the wrong constant for r≥2.
+
+For m>3r the allowed graph has rm edges, degree 2r and τ m triangles with τ=C(r,2): choose the clockwise first point of the short arc and the two following positions within r steps. Its cliques lie in a short arc (relative to one point, extreme offsets in [−r,r] must be within r) and have at most r+1 vertices. The forbidden graph is connected for all sufficiently large m, since its degree m−1−2r is >m/2−1. Colorings of the forbidden graph partition into cliques of the allowed graph. A clique partition with k fewer blocks than vertices contributes (-1)^k(m−k−1)! to the degree-one coefficient with the common overall sign removed.
+
+For k two-vertex cliques and no larger clique, draw k ordered allowed edges independently. A given pair of slots collide in vertices with probability (4r−1)/(rm), including the same edge. Two distinct collision events have probability O_r(m^(−2)), also when they share an edge slot (condition on that slot). Inclusion–exclusion to first order and division by k! give
+```
+ (rm)^k/k! [1 − C(k,2)(4r−1)/(rm) + O_r(k^4/m²)].
+```
+The normalized falling-factorial coefficient contributes m^(−k)[1+k(k+1)/(2m)+O((k^4+k^3)/m²)] for k≤m^(1/4). With alternating signs the two first-order terms sum to −(3r²+r)e^(−r)/(2m).
+
+One three-vertex clique with k disjoint pairs contributes τ e^(−r)/m to first order: choose one of τm triangles and k disjoint edges away from it in (rm)^k/k![1+O_r((k+1)^2/m)] ways per triangle. The correction in the factorial now starts at m^(−k−2), and the sign is (-1)^(k+2). Since τ=r(r−1)/2 the two terms combine to the displayed coefficient.
+
+For the remainder, let a_s count s-vertex cliques, s≥2, and k=Σ(s−1)a_s. There are O_r(m) available cliques of each fixed size, and m−k≥m/(r+1). So the absolute normalized contribution of this type is bounded by ∏ B_r^(a_s) m^(-(s−2)a_s)/a_s! for a constant B_r. Summing types with Σ(s−2)a_s≥2 therefore costs O_r(m^(−2)). For the pair-only and one-triangle types this same bound makes the tail with k>m^(1/4) smaller than every power of 1/m. This also identifies what the expansion does not count: physical translations, affine quotient states, or shortest weighted repair paths.
