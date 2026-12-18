@@ -1,0 +1,38 @@
+# The cyclic mod-four blind sampler costs one more bit in two full regimes
+
+There are m switch groups with arbitrary contributions in Z/4, and up to e<m groups can be erased without notice. An equally weighted fixed list of boards must make the unweighted sum exactly uniform modulo 4 for every surviving set. Put n=e+1. This is the cyclic lift of the [elementary-abelian unit-weight theorem](https://github.com/eliottcassidy2000/math/blob/e15b34fdc7e4e926edbb66e8e51f2bd45f9f3ea0/research/fermat-prouhet-blind-erasure-unit-weight-finite-field-exact-budget.md), **not** its F4 case.
+
+* **2^(n+1) boards always suffice.**
+* This is sharp whenever **e is even**, or **m=e+1**, or **e=1**. In the remaining cases the only smaller candidate is 2^n boards. The stated proof does not rule that candidate out there.
+
+## Construction: a path supplies the high bit
+
+Pin m−n groups at zero. Use uniform independent bits B_1,...,B_n,T. On the first active group write X_1=B_1+2T; on active group j>1 write X_j=B_j+2B_(j−1) modulo 4. At least one active group survives. If its survivor set contains 1, T flips the high bit without changing parity. Otherwise the index just before the *first* surviving active group was not selected, and its B bit occurs exactly once as a high bit and nowhere as a low bit. In either case there is a fair high-bit toggle independent of the selected low bits, whose parity is also fair. This works despite ordinary mod-four carries. It requires arbitrary mobile contributions on the n active groups; extra immobile groups may be pinned.
+
+## Lower bound: one all-odd board singles out a Gaussian valuation
+
+Feasibility modulo 2 forces the board count to be a multiple of 2^n by the elementary-abelian theorem. Suppose it is exactly 2^n. By the [classification of minimum binary samplers](https://github.com/eliottcassidy2000/math/blob/e851327483a0f80e351d469bb5360d37fe22f48a/research/prouhet-blind-binary-wheel-sharp-odd-block-classification.md), the parity board consists of pins and n independent latent bits, each used on an odd-size block up to complements. Mark one representative from each block. Write X_1,...,X_n for the representatives and Y for the sum of the unmarked groups. Y has fixed parity on all boards: each block contributes an even number of copies of its latent bit to Y. For each nonempty I⊆[n], keeping Y and representatives in I is allowed, since it erases at most n−1 groups. It follows that the character sum of i^(Y+sum_(j in I) X_j) vanishes.
+
+Expand the product to obtain the identity in Z[i]:
+```
+sum_boards i^Y product_(j=1)^n (1−i^X_j) = sum_boards i^Y.
+```
+In the (1−i)-adic valuation the left side has valuation **exactly n**. Each odd X_j contributes valuation 1; each even X_j contributes at least 2 (or annihilates the product). There is exactly one all-odd representative board, so its valuation-n term cannot cancel. Meanwhile the right side, because Y has fixed parity, is a Gaussian unit times a rational integer. Its finite valuation is even. This rules out 2^n boards for odd n, i.e. even e, including arbitrary nonlinear boards and repetitions.
+
+If m=n then Y=0 and the right side is 2^n, of valuation 2n, also impossible for even n. If e=1 specifically, a four-board list is impossible for any m: the sum of all entries in the full reported column is 2 mod 4, as it is after deleting any individual group. Subtract the two sums to learn that every individual group contributes 0 mod 4 across the boards. Summing those zeros contradicts the full report. These show the claimed exact regimes. The first undecided case here is e=3,m=5.
+
+For example, five groups and up to two erasures need **16** boards over Z/4, but only **8** over the additive group of F4. This says exactly where the binary quotient misses the cyclic carry at the *list-size* level. The path construction is a separate carry-aware alternative to a coordinate pin; it does not show that physical Prouhet supports realize any contribution for free, or that either sampler remains uniform after testing primality.
+
+```js
+for(let n=1;n<=8;n++){
+ const N=1<<(n+1);
+ for(let S=1;S<1<<n;S++){
+  const c=[0,0,0,0];
+  for(let b=0;b<N;b++){
+   let v=0;for(let i=0;i<n;i++)if(S>>i&1)v+=(b>>i&1)+2*(b>>(i===0?n:i-1)&1);
+   c[v&3]++;
+  }
+  if(c.some(x=>x!==N/4))throw Error([n,S,c]);
+ }
+}
+```
