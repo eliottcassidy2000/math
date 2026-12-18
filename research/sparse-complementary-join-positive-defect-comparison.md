@@ -1,0 +1,11 @@
+# How much positive defect can a sparse complementary join save?
+
+The [sparse complementary join](https://github.com/eliottcassidy2000/math/blob/009d380c5d4a5eaa9f44d34bde4b8f550a4b00d8/research/singleton-exact-level-monoid-sparse-complementary-join.md) preserves exact levels. For one-bit defect blocks it [preserves the full cost](https://github.com/eliottcassidy2000/abstract-structures/blob/8f93f740faea8a71449433919f7158968c459d83/abstract-concepts/sparse-complementary-joins-preserve-one-bit-defect.md). In general, with r complementary blocks, write B_s and B_f for the sparse and full-join costs. At every level k the same sparse cover misses the full-join threshold by at most `(r−1) floor((B_s(k)−2k)/2)`. In particular defect zero or one is always preserved, even if no individual block has the one-bit-defect property.
+
+Proof. All installed supports on a sparse cover of cost 2k+d have weight in [k,k+d], since their complementary partners are installed. Let H be the weight of the base union and write H=k+a, 0≤a≤d. For each block let m_i be the minimum weight of a local support and t_i its total weight. The minimum over the full product is Σm_i. For the sparse product every one-block change from the base leaves weight at least k, hence m_i≥h_i−a with h_i its named base weight. The maximum likewise is t_i−m_i≤h_i+d−a by complement closure. Put q=k−Σm_i. The two inequalities imply q≤(r−1)a and q≤(r−1)(d−a), the second by applying the first argument with the complementary base and noting the full product is closed under complement. Thus q≤(r−1)floor(d/2).
+
+At level q>0 an arbitrary complementary block need not have cost 2q; the minimum is B_i(q). An exact general repair bound therefore is
+```
+B_f(k) ≤ B_s(k)+ min_i B_i(q)  with  0≤q≤(r−1)floor(d/2),
+```
+where q is truncated at zero if the sparse cover already works. If every block has a 2-level exact cover, for example, B_i(q)≤2q+2 by rounding q up to the next even level. More generally if the minimum single-block defect through level Q is bounded by E on all levels up to Q, the bound is r d+E on the full defect using Q=(r−1)floor(d/2). In particular at d=0 or 1 the joins agree whenever the sparse cost has that defect, without any assumption on the blocks. For higher defects the bounds concern the full support weight, not a claim that any prescribed cover is reusable on every branch.
