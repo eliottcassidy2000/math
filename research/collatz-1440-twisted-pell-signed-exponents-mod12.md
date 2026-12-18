@@ -47,3 +47,20 @@ for(const [a,e,n,w] of expected)if(JSON.stringify(scan(a,e))!==JSON.stringify([n
 ```
 
 This is a theorem about named edges and orientations, not a descent argument for all seeds. The [144→1440 return sidecar](https://github.com/eliottcassidy2000/math/blob/main/research/collatz-144-1440-phase-return-commutator-odd-wheel.md) tests a different arithmetic object: full affine cycle closure rather than a prescribed drop or sum.
+
+## An actual Pell-orbit veto beyond the two characters
+
+Prime 1451 distinguishes a possible quadratic solution from a reachable Pell state. Both −30 and −7 are squares mod 1451, and the coupled stationary congruences \(30r^2=-1,15u^2=14,u^2-2r^2=1\) therefore have solutions there. But the named Pell orbit has period 484 and no passing r. Because 2 has order 1450 mod 1451 and reaches −3 at exponent 97 and +3 at exponent 822, the entire sum class a≡97 mod1450 and drop class a≡822 mod1450 are killed. Their first intersections with the mod-12 sieve are a=7347 for a sum and a=8072 for a drop. This is a veto not implied by the two individual quadratic-character requirements at that prime; it does not say that other prime factors of those large denominators pass the character tests.
+
+```js
+for(const [e,a] of [[1,97],[-1,822]]){
+ const p=1451;let x=1,j=0,hit=-1;
+ do{if(x===(p-3*e)%p)hit=j;x=2*x%p;j++;}while(x!==1);
+ if(j!==1450||hit!==a)throw Error('dyadic order');
+}
+const sq=new Set(Array.from({length:1451},(_,j)=>j*j%1451));
+if(!sq.has(1421)||!sq.has(1444))throw Error('characters');
+let r=0,s=2,j=0;
+do{if((30*r*r+1)%1451===0)throw Error('Pell phase');[r,s]=[s,(6*s-r+1451)%1451];j++;}while(r||s!==2);
+if(j!==484)throw Error('Pell period');
+```
