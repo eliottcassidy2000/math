@@ -135,3 +135,9 @@ function go(mask,q,w){
   for(const j of T)ban[j]=0;
  }
 ```
+
+## Local sharpness and archive draws
+
+For the step-5 packing in the explicit length-15 witness, the eleven other holes are isolated, at majority-cycle indices 23,33,52,88,95,99,104,107,109,111,116. Put incoming ports on all eleven isolated holes and on one endpoint of the 15-vertex gap. Moving that last port to the other endpoint exchanges all seven mixed matching edges, so **seven is the exact worst single-port price when the fixed packing and the common port count may vary**. In this example the common port count is twelve; no physical multi-clock realization is asserted.
+
+The [absolute hard-phase collision floors](https://github.com/eliottcassidy2000/math/commit/4f2f0560b306ad365dfe43f084e6621d6ab3d52d) suggest distinguishing forced from optional coordinates: an AP barrier is both present and specific, unlike an unmarked pool of 129 deletions. The [twin determinant fifth-order correction](https://github.com/eliottcassidy2000/math/commit/8d07d81ccecb25af8ad4a56efc6865c74a12fb5d) has a missing third-order term; here the exact three-gap phase count is also zero but a four-gap phase has cheap-check survivors instead of a universal parity ban. The [odd-prime triangle erasure weights](https://github.com/eliottcassidy2000/math/commit/13515e72bc7261e823658e2153dde54b0267b6c8) emphasize named supports: replacing the physically located holes by arbitrary holes on the cycle restores the spurious bound of 12. These are distinct mechanisms, checked here against the concrete phase and barrier tests.
