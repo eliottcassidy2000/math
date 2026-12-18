@@ -79,3 +79,31 @@ The canonical representatives, in decimal coordinates, are:
 0,1,10,15,18,25,28 : 3840
 ```
 This is the named systematic projection problem, not an unrestricted larger-cube packing bound or arithmetic descent.
+
+## Exact suffix multiplicities
+
+The nine-mark masks support **31,703,040 distinct named suffix assignments**. Per-mask multiplicity ranges from 48 to 3,072, a factor of 64 even though the best mark count is the same. The following table counts masks by their number of optimal lifts, not boards up to isometry.
+
+| Named lifts per mask | Mask orbits | Labeled masks |
+| ---: | ---: | ---: |
+| 48 | 3 | 11520 |
+| 96 | 6 | 21120 |
+| 144 | 7 | 26880 |
+| 192 | 13 | 25920 |
+| 240 | 1 | 3840 |
+| 288 | 1 | 1920 |
+| 384 | 5 | 6720 |
+| 576 | 5 | 11520 |
+| 672 | 1 | 3840 |
+| 768 | 1 | 1920 |
+| 1152 | 1 | 640 |
+| 1728 | 1 | 1920 |
+| 3072 | 1 | 480 |
+
+Track an orbit's decoration count d by incrementing a counter for its canonical key at each injective projection, even if that key was seen before. There are 33,024 decorations for the fixed 13-shore. Following the [six-puncture mass transport](https://github.com/eliottcassidy2000/math/blob/8bcd972b3e52efbd092c7cb0ef1c5f05e7725a6d/research/split-witt-systematic-six-puncture-eight-mark-orbits.md), there are 26,880 labeled 13-shores of this type within each parity. Here the 13-shore is the larger and can have **either** parity, so multiply decorations by 53,760, rather than 26,880 as for the 13+13 case. The 56 discarded-coordinate triples are equinumerous by position permutations. Dividing further by the orbit size o gives exactly 960d/o suffix assignments for each individual mask. There is no second count for the same assignment: the board has a unique larger shore, and for fixed suffix roles the board is exactly the graph of the assignment.
+
+The per-orbit decoration counts d, in the order of the canonical representatives above, are:
+```
+1536, 768, 384, 384, 192, 384, 384, 384, 192, 1152, 1152, 384, 384, 384, 384, 1152, 384, 576, 1152, 768, 384, 384, 384, 384, 3456, 768, 1536, 384, 576, 384, 576, 2688, 576, 768, 576, 960, 576, 2304, 192, 384, 384, 384, 576, 192, 192, 576
+```
+They sum to 33,024; multiplying by 960 gives the total. Independently replayed using a lookup table of all 118,240 labeled masks rather than recanonicalizing each projected board. This separation distinguishes how often a mask can be repaired from whether it can be repaired at all.
