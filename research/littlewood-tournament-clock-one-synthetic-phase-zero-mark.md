@@ -1,0 +1,11 @@
+# Mixed-phase dark poles need only one synthetic mark in total
+
+Use the periodic path recurrence x_0=0, x_1=1, x_(j+1)=(2−λm_j)x_j−x_(j−1), with period p in the masses. Put both endpoints 0,N in the mark bank. Let a_r be the earliest mark in each occupied residue class r mod p. Let g be the gcd of all positive period distances (j−a_r)/p within the classes, or zero if no class repeats.
+
+**Exact compression.** Preserve the earliest mark in each occupied phase, and, when g>0, add the **single** synthetic mark at gp. The resulting conditions are equivalent to all original marked zeros. The synthetic mark never exceeds N because g is no greater than any positive period distance. In particular at most p+1 marked positions are needed including the automatic origin, or at most p nontrivial polynomial zeros. The original endpoint may be kept as a redundant boundary condition if desired.
+
+This compresses both branches of the [mixed-phase gcd theorem](./cauchy-tournament-clock-mixed-phase-dark-pole-compression.md) into one equation, x_(gp)=0. Its elementary reason is that *locking one phase locks the transported solution at the origin as well*. Here is a direct proof, which works over any field when the transfer matrices retain determinant one.
+
+Use states v_j=(x_j,x_(j+1)) and let M be the period transfer at 0. The period transfer at a_r is conjugate to M by the transport from 0 to a_r. If x_a=x_(a+hp)=0 then the two states v_a and v_(a+hp) lie on the same one-dimensional line, and are nonzero by invertibility. Conjugating back says precisely that M^h fixes the line spanned by v_0. Conversely, once the representative is zero, that line condition gives the repeated zero there. Thus all repeated zeros are exactly the condition that M^h fixes the origin line for every within-phase marked distance h. The set of integer exponents fixing that line is a subgroup of Z, because M is invertible. It contains all the h if and only if it contains their gcd g. That last condition is x_(gp)=0. No real elliptic/hyperbolic split is needed.
+
+This does not suppose the phase mask is determined by the physical-position gcd. For the linked (1,1/2,1) example, the mask has all three phases with physical gcd one, but the within-phase g is 3 and the new mark is 9. For the p=2 locked-phase example, the new mark is simply 2.
