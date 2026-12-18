@@ -39,3 +39,24 @@ The same greedy argument applies to every remaining prime. To count E_m, fix an 
 This uses the [guarded ternary allocation](https://github.com/eliottcassidy2000/abstract-structures/blob/main/concepts/guarded-ternary-allocation/README.md) idea of keeping a physical separator, except the separators here are *chosen* by shifting phases. The [congruence ownership certificate](https://github.com/eliottcassidy2000/abstract-structures/blob/main/concepts/coherence-vs-cost/congruence-single-owner-implication-certificate.md) motivates paying one owner per constrained slot rather than demanding every prime phase work on every coordinate. The [directional reentry seam](https://github.com/eliottcassidy2000/math/blob/62ba775881561d1f4088c7d4a205702049530727/research/gilbreath-hub-eight-reentry-old-guard-window-signatures.md) shows why E_m is a real missing step: a single nearly rigid guard can force a conflict at a specified physical digit. Finally, the [minimum-bank diagram](https://github.com/eliottcassidy2000/math/blob/5ba221c4bb3b8310c4b0508476c79d98aa8f633c/research/gilbreath-hub-minimum-prime-banks-depth4-7-decision-diagram.md) gives a concrete finite compiler for leftover overlapping demands, not a proof that the exceptional demands are compatible.
 
 No positive prime-start conclusion follows: all starts chosen here are separate residue phases of a marked word, and the base hub still lies inside a particular finite-wheel chart.
+
+## Sorting by slack gives density one and a bounded core
+
+The previous estimate with Δ proportional to m/log m counts all primes before assigning any of them. Ordering them by their slack removes that loss. Among relevant individually permissive primes p≤180m+1, define s_p=L_p−m. Uniformly in m and s≥0, the same fixed-class interval localization and Brun–Titchmarsh estimate give
+```
+N_m(s) = #{p≤180m+1 : 0≤s_p≤s}
+       ≪ (s+1)/log(s+2).
+```
+For bounded s enlarge the absolute constant; the positive integer interval in each of the 2880 classes contains O(s+1) integers before any sieve. For unbounded s, each admissible p-class occupies an interval of length O(s+1), with length constants independent of m. The count remains uniform. Work at m large enough that every relevant permissive prime is >M and ≥10m, as above.
+
+Choose a **fixed** integer s₀ so large that for every s≥s₀,
+```
+77 C₀ N_m(s) < s+1
+```
+uniformly in m. This is possible because the logarithm grows; no good numerical s₀ is claimed. Let K_m be the sub-bank with s_p<s₀. It contains O(1) primes with an absolute bound. Then:
+
+> The full depth-m bank has a physical word **if and only if** the bounded critical bank K_m has one, for all sufficiently large m.
+
+Necessity is immediate. To prove sufficiency take a witness for K_m and fix one of its admissible phases for each core prime. Retain its choices only at slots actually hit by an optional endpoint under at least one such phase; all other slots are still unconstrained. This reserves at most C₀|K_m| slots. Run the disjoint-support argument through the remaining relevant primes in nondecreasing order of s_p. At prime p, at most N_m(s_p) earlier primes, including the core, have been processed, so U has size at most C₀ N_m(s_p). The s_p+1 eligible phases from one maximal run include a phase avoiding U. Thus every noncore prime can be added, and the construction again retains a subcube of size at least 108^(m−O(m/log m)).
+
+It follows unconditionally that the full depth-selected hub word language is **nonempty at a density-one set of depths**. Indeed, every exceptional sufficiently large m≤X must have a nonempty core. A prime p≤180X+1 can belong to K_m for at most s₀ different integer values of m, all in [L_p−s₀+1,L_p]. There are O(X/log X) such primes. Hence at most O(X/log X) depths ≤X can have empty full banks. In particular there are arbitrarily long consecutive stretches of nonempty depths. This counts word-bank viability, not primes along any tape; it neither precludes infinitely many empty depths nor asserts heredity of any accepted word across different depth banks.
