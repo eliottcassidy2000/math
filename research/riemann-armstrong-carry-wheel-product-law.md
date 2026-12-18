@@ -28,3 +28,19 @@ z≠0:   N_p(z) = p-chi(-1)-1-chi(z) + p [z=1].
 For nonzero z, the conic a²+c²=z has p-chi(-1) points: at split primes factor (a+ic)(a-ic), and at inert primes count a nonzero quadratic-field norm fiber. Removing a=0 eliminates 1+chi(z) points and the true a=0 carry row adds p at z=1. The zero level is two lines at a split prime and just the origin at an inert prime; removing a=0 proves its formula. At p=2 the two fibers have N_2(0)=1 and N_2(1)=3.
 
 Use the **distinct** forbidden residues z=-h mod p, including at bad primes where shifts collide. The factor is `1 - sum_z N_p(z)/p²`. At every odd prime, every nonzero z has a nonempty fiber; zero is missing exactly at inert primes, but zero is already forbidden by 0 in H. Hence the factor vanishes exactly at the ordinary prime-tuple inadmissibility primes. For example the symmetric triple {-2,0,2} is killed at p=3; twins are allowed. Their raw densities can differ by orientation at a particular prime because z=1 has the extra carry row. This is a precise local asymmetry, not the signed Hardy–Littlewood cancellation.
+
+## The twin orientation bias survives every larger wheel
+
+Write D_+ and D_- for the wheel fractions for H={0,+2} and H={0,-2}. Including 3 starts their ratio at 4/5. The prime 2 and every split prime have equal contributions to the ratio. For inert p>=7 the ratio contribution is
+```
+[p²-p-chi_p(2)] / [p²-p+chi_p(2)].
+```
+The ratio factors for p congruent to 7 mod 8 are below one, and those for p congruent to 3 mod 8 (now p>=11) are above one. Every log factor has magnitude at most 2/(p²-p-1) by log(1+x)<=x, so the ratio has an absolutely convergent, positive limit over all primes. The increasing factors alone have log sum at most
+```
+sum_(odd j>=11) 2/[j(j-2)] = 1/9
+```
+by telescoping and p²-p-1>=p(p-2). Thus for **every** wheel including 3,
+```
+D_+/D_- <= (4/5) exp(1/9) < 0.895.
+```
+So later primes cannot reverse the first unequal local factor even if we pick the wheel adversarially. This is a ratio of product-model densities, with the value ceiling first taken to infinity for each fixed wheel; it is not a statement about the ratio of actual twin counts.
