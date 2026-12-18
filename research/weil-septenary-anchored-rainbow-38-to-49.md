@@ -1,6 +1,6 @@
-# Anchored seven-symbol rainbow menus: 38 to 49 coordinates
+# Balanced anchored seven-symbol rainbow menus: 38 to 49 coordinates
 
-For two fixed shores of size seven, choose perfect matchings crossing that common cut. Equivalently choose permutations of seven points so that for every A,B of the same size at most three, some permutation sends A onto B. Sizes four and higher follow by complements. The [affine obstruction](https://github.com/eliottcassidy2000/math/blob/38537cc17a44fc873c88719cbadee582173ebfdc/research/quinary-rainbow-affine-ten-classification.md) shows that the unmodified affine family does not suffice. Here the anchored optimum is between **38 and 49**. The lower bound allows all permutations (and repeats), and the upper is seven explicit permutations followed by the seven target translations.
+For two fixed shores of size seven, choose perfect matchings crossing that common cut. Equivalently choose permutations of seven points so that for every A,B of the same size at most three, some permutation sends A onto B. Sizes four and higher follow by complements. The [affine obstruction](https://github.com/eliottcassidy2000/math/blob/38537cc17a44fc873c88719cbadee582173ebfdc/research/quinary-rainbow-affine-ten-classification.md) shows that the unmodified affine family does not suffice. Here the balanced anchored optimum is between **38 and 49**. The lower bound allows all permutations (and repeats), and the upper is seven explicit permutations followed by the seven target translations.
 
 ## Why 37 are impossible
 
@@ -53,4 +53,4 @@ if(JSON.stringify(ok)!=="[[10,10,10,10,10,12,12]]"||covered!==1716)
 
 ```
 
-The [anchored small-width model](https://github.com/eliottcassidy2000/math/blob/2a8018e18c1f6037294d81ac1bff94d0de5d9805/research/cauchy-rainbow-menu-anchored-widths-three-four-five.md) supplies the matching dictionary. The argument does not give an unrestricted septenary lower bound or a prime-phase realization.
+The [anchored small-width model](https://github.com/eliottcassidy2000/math/blob/2a8018e18c1f6037294d81ac1bff94d0de5d9805/research/cauchy-rainbow-menu-anchored-widths-three-four-five.md) supplies the matching dictionary. The argument does not give a lower bound when nonmatching coordinate partitions are allowed, with or without a common anchor, or a prime-phase realization.
