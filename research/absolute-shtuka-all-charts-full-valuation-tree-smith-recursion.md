@@ -1,0 +1,19 @@
+# The valuation tree determines the full Smith list for the all-subsets bank
+
+The [uniform-scale law](https://github.com/eliottcassidy2000/math/commit/0ab16a1bfdf3cb2990f2299c305a692d9bfb47a4) and [exact residue-cluster splitting](https://github.com/eliottcassidy2000/math/commit/a3e55d56cebe64a042df93766a6007f7903c7b0b) together give a recursion for *all digits*, not just the first nonzero rank. If every b-site chart of a marked n-site board is tested, its p-primary Smith list depends **only on the pairwise p-adic valuations**. One needs no signed cancellation data to determine this universal list, although the reports still must be read to identify their actual position in the obstruction group. This does not hold for a restricted chart bank, such as [two triple charts](https://github.com/eliottcassidy2000/math/commit/b6d3b56d7b367663eebfaee5bab6f395ee186612).
+
+## The recursion
+
+Work locally over a complete DVR. For a node S with n_S≤b, return the empty list. Otherwise let r=n_S−b and let s be the least valuation of a pair difference in S, in the local coordinate at this node. Translate one site to zero and divide by pi^s. The resulting normalized set splits into at least two residue clusters. Compute the child lists recursively in this coordinate. Merge the lists, pad with zeros on the left to length r, and sort increasingly. Then add
+
+    (s,2s,...,rs).
+
+This is the complete Smith list at the node. Justification: in the normalized coordinate the p-primary group is a direct sum over residue clusters, so its exponents are the union of the child lists; the uniform-scale law takes it back to S. Each step makes the subsets strictly smaller. Translation is harmless. The children, divisibility depths and sizes are all read directly from the pair valuation tree, so no choice of normalized unit representatives can change the answer.
+
+For p=2, b=2, take the board (0,8,16,2,10,1,5,9). Its even cluster first costs one digit and then splits into normalized sets (0,4,8) and (1,5); these give lists (2) and empty. After padding and scaling, the even cluster contributes (1,2,5). The odd cluster contributes (2), so the complete list with zeros omitted is (1,2,2,5), and the universal exponent is 5. This calculation uses all pair labels but no elementary symmetric coefficients. Contrast the same-edged two-chart examples in the archive: the latter do not supply the same chart family and thus do not contradict valuation-tree sufficiency.
+
+## A p-local physical read budget from the rectangular matrix
+
+Independently, all b-chart checks can be inferred from at most 2(n−b) properly chosen actual charts at one prime. The [rectangular row lattice](https://github.com/eliottcassidy2000/math/commit/d9ecd98803f8524621ec9af34cc6db71e990fc81) is free of rank r. Pick r of its original rows spanning the row lattice modulo its maximal ideal; Nakayama gives an R-basis. For a retained row from a (b+1)-set U, choose a pair attaining the least difference valuation in U. The two adjacent b-charts obtained by deleting those respective sites supply that row, since their exact remainder difference is the named divided difference times this difference and a monic polynomial. After these at most 2r charts are integral, all row constraints follow, so all b-chart remainders are mutually congruent modulo integral polynomials. One of the read charts pins that common class to zero. It is not claimed that 2r is sharp; the basis and the pair choices may change with p, exactly the issue in the [common-prime physical bank](https://github.com/eliottcassidy2000/math/commit/b2fb7d6a78467d484bacca8a5e57b6b68eedfed1).
+
+The recursion is a finite model of transporting a whole marked lift through successive residue fibers. When an automorphism such as a local Frobenius permutes those fibers, it transports the unscaled child problems, not just their costs. The proof is not a construction of a global shtuka.
