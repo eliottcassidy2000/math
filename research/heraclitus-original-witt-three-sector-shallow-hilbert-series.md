@@ -123,7 +123,52 @@ monomial extract a degree-three divisor and factor its
 remaining homogeneous coefficient in the Segre ring.
 This proves generation in the original coordinate ring.
 
-All these counts use **total** Witt weight. They do not impose
-separate original slot caps, which the third sector does not
-preserve. This is a finite source-derived slice, not a new
-Lean build or a reconstruction of a common absolute shtuka.
+## Exact separate slot caps with asymmetric sector lengths
+
+The independent [depth-three slot-bound analysis](https://github.com/eliottcassidy2000/absolute-shtuka/blob/6b08b426678d39107ab5db8aa029d169dd1f4216/sources/hardy-witt-three-sector-small-positive-cut-with-slot-bounds.md) obtains the monomial-image rule for equal selected exponents. Here the rule handles different active lengths a,b,c at arbitrary depth, with a bounded-coin test instead of enumerating all source splits. For a fixed total weight and original slot caps, enumerate source monomials in I_X I_Y respecting the weight restrictions. In S/I_C their images are scalar multiples of single monomials, since p is odd and negation of Witt coordinates is ordinary negation. Hence the simultaneous dimension equals the number of source monomials minus the number of *reachable distinct* target monomials. No slot bounds are rotated.
+
+
+For a target monomial, its X and Y exponent vectors at indices
+j>=c are pinned. For j<c its merged exponents gamma_j must be split
+between X and Y. If the pinned high coordinates do not already
+satisfy the X mark, reserve one available lower copy with j<a for X;
+if the Y mark is still missing reserve similarly j<b for Y. Try the
+at most a*b choices of indices if both reservations are necessary.
+Impossible reservations (for instance using the same lone copy
+twice) are discarded. Subtract the reserved and pinned weights
+from the original ceilings. If the remaining low copies have
+total weight T and the remaining ceilings are L_X,L_Y, the weight
+assigned to X must lie in [max(0,T-L_Y), min(T,L_X)].
+
+A largest attainable weight no greater than the right endpoint
+is found greedily, taking the denominations p^j in descending
+order with their given multiplicities gamma_j after reservations.
+A descending step is safe: if an optimal assignment uses fewer
+largest coins than allowed, its smaller coins either have total
+less than one largest coin, in which case replacing all of them
+by one largest coin increases the weight within the bound, or
+can supply exactly one largest coin as a subset. The subset
+claim follows by grouping p coins of each denomination into one
+coin of the next until that denomination is reached. Such an
+exchange preserves total weight and increases the number of
+largest coins used. Induct down the denominations. Thus a target
+is reachable precisely when one reservation choice has greedy
+weight at least the interval's left endpoint. For a fixed
+bidegree the interval is a singleton.
+
+At p=5 and depth three, with active lengths (a,b,c)=(1,3,2)
+and fixed original slot weights (25,25), the two coordinate
+sectors leave 35 named monomials; the shear rank is 15, giving
+exact common dimension 20. Greedy reachability was checked
+against direct monomial image enumeration in 270 combinations
+of asymmetric lengths, slot weights, and p=5,7.
+
+**Nesting check.** When more than one small-positive exponent is
+imposed in the same sector, the smallest active length controls.
+For instance requiring both e=2 and e=3 at these cuts still
+imposes (U_0,U_1), not (U_0,U_1,U_2). The latter is a larger
+ideal and is redundant. The independently cited separate-e
+quinary counts need not be identified with the combined list.
+
+These are finite source-derived slices, not a Lean build or a
+reconstruction of a common absolute shtuka.
