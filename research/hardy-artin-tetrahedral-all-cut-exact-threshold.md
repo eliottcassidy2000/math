@@ -1,6 +1,6 @@
 # The exact continuous four-port all-cut minimum
 
-The minimum phase horizon is **9.365135155886…**. Its exact value is the isolated root below. A positive 14-state clock attains it; every optimal law is supported on these same fourteen states. This sharpens the [9.364–9.366 bracket](https://github.com/eliottcassidy2000/absolute-shtuka/blob/de35c770bae027ea20d025da91bbaf22d91f0cbe/sources/artin-tetrahedral-all-cut-9364-9366.md) and transfers the [three-tone phase-coordinate method](https://github.com/eliottcassidy2000/math/blob/247ee6f32961ca12f7ae68c792ffccfed2ce8079/research/hardy-artin-three-tone-exact-minimum-saddle-certificate.md). There is no grid of tetrahedra to check. The global signs use two quadratics, a linear function, and one factored trig identity.
+The minimum phase horizon is **9.365135155886…**. Its exact value is the isolated root below. The minimum support at the optimal horizon is **11**. Every optimum is supported on the same fourteen addresses, with some weights allowed to vanish. This sharpens the [9.364–9.366 bracket](https://github.com/eliottcassidy2000/absolute-shtuka/blob/de35c770bae027ea20d025da91bbaf22d91f0cbe/sources/artin-tetrahedral-all-cut-9364-9366.md) and transfers the [three-tone phase-coordinate method](https://github.com/eliottcassidy2000/math/blob/247ee6f32961ca12f7ae68c792ffccfed2ce8079/research/hardy-artin-three-tone-exact-minimum-saddle-certificate.md). There is no grid of tetrahedra to check. The global signs use two quadratics, a linear function, and one factored trig identity.
 
 ## Exact root and clock
 
@@ -32,6 +32,14 @@ On a repeated-allocation slice (x,x,y,z) put t=(T−2x)/2 and V=cos((y−z)/2). 
 4. **Two wrapped pairs:** (x,x,2b−x,2b+2π−x), 0≤x≤2b. In V=cos(x−b) the score is 4(a cos b+sin b)V−c(1+2V²). It is strictly concave, so the minimum is at an endpoint of [cos b,1]. The first endpoint gives the same score as the two-zero curve at a point other than B (move a full turn to one of the nonzero coordinates); it is positive. The second gives D.
 
 This yields G≥0 on the entire tetrahedron. In the affine-slice step, a flat zero interval would need two distinct extremal values of V both giving contacts with the same repeated allocation x. The only possible repeated x in A, B, D are respectively T/3, {0,T/2}, b, all distinct. For fixed x each of these contacts has just one V. Full-turn transfer also gives no additional contacts: A and B have no coordinate as large as 2π, and reversing the transfer on D merely permutes its entries. Therefore equality consists exactly of the fourteen permutations. A law on a shorter horizon can be padded with a continuum of allocations of the excess; every nonconstant cut still has mean zero because deterministic padding multiplies its character by a phase. Averaging over those pads gives a nonatomic exact law at T, impossible on this equality set.
+
+## Complete weight law and minimum eleven-state support
+
+The totals on A, B, D are fixed: the minor for the real and imaginary parts of q(A)−q(D) and q(B)−q(D) is >20. The script checks it. All four D addresses have exactly the same cut characters, even before symmetrization. Only their joint mass is read.
+
+Compare two optimal laws and let sᵢ be their A weight difference at zero port i, and tₑ their B weight difference at nonzero pair e. Both differences sum to zero on their orbits. Put α=e^(iT/3) and β=e^(iT/2). Singleton i gives (1−α)sᵢ+(β−1)Σ_(e∋i)tₑ=0. The two coefficients are not real-collinear (their ratio is a nonzero real multiple of e^(−iT/12)), so sᵢ=0 and the degree sums of t vanish. For a two-element cut S, the zero degree sums on each shore give t_S=t_(Sᶜ) after their common cross sum cancels. The cut equation then gives (β²−β)t_S+(1−β)t_(Sᶜ)=(β−1)²t_S=0, forcing t_S=0.
+
+Thus the ten A and B point masses are fixed and positive, and only the D mass can be distributed arbitrarily among its four addresses. The optimal laws form a three-dimensional simplex of weights; its extremes use exactly 11 states. Symmetry forces 14 only if it is imposed on the law itself.
 
 ## Replay bounds
 
@@ -70,6 +78,8 @@ const loss=rowNorm(R.map((row,i)=>row.map((_,j)=>(i===j?Q:0n)-dot(row,J.map(v=>v
 function ck(x,k){if(!x)throw Error(k);}
 ck(rowNorm(R)<I(4)&&loss<dec(1,3)&&norm(R.map(row=>dot(row,F(p))))<r/4n,"root");
 const T=p[0],[A,B]=columns(T);
+const Z=columns(T)[2];
+ck(mul(A[0]-Z[0],B[1]-Z[1])-mul(B[0]-Z[0],A[1]-Z[1])>I(20),"orbit masses");
 const det=mul(A[0],B[2])-mul(B[0],A[2]);
 ck(abs(det)>Q,"det");
 const a=(mul(B[1],A[2])-mul(A[1],B[2]))*Q/det;
