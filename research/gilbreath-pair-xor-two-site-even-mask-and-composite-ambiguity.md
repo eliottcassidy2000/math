@@ -20,7 +20,13 @@ For t=2, the minima at k=1,2,3,4 are 1,2,4,6 (and larger k is impossible).
 
 **Matching constructions.** Through k=t+1, take ab plus both edges to each of k−1 helpers in B. Every relevant cut crosses one edge per helper, so its size is exactly k. Above t+1 use ab and all 2t cross edges, and place a graph on B with degree q=k−t−1. For q=1 take a perfect matching, since every odd cut crosses a matched pair. For q≥2 use a connected q-regular circulant, whose edge connectivity equals its degree by Hadamard's argument. Every relevant cut splits B in an odd subset. This attains the second formula. In the complete graph the smallest cut is a mixed pair with 2t edges. When t=2 there are two distinct relevant cut partitions; both internal pairs cross both, and each cross edge crosses only one. This gives the four stated minima. For N=6 and a two-site mask, the budgets for zero, one, two, and three lies are **1, 5, 9, 13**; four lies are impossible.
 
-This is an exact target-conditioned code rather than recovery of all bits. Where the measurement has only a sign mask, this is an even-even extension not covered by the odd-order formula.
+This is exact for a two-site marked target. A two-site smaller shore does not arise from the literal Gilbreath Lucas mask at even N: width w is then odd, the number selected is 2^popcount(w)−4, and a complementary shore of size two forces w=2^popcount(w)+1, hence w=5 and the mask is constant. The two-site theorem is therefore a benchmark for general marked XOR targets. The next case does apply to literal Gilbreath masks.
+
+## Four-site shore: the exact threshold-four budget
+
+If |A|=4 and |B|=t≥4 is even, the exact cost at k=4 is **8, 9, 10** for t=4, t=6, and t≥8 respectively. This includes width eleven (four selected and four omitted free positions), with one lie and one flagged erasure.
+
+Let b be the minimum degree in B. If b=0, the mixed two-site cuts involving an isolated B vertex force each A vertex to have degree at least 4. At most six edges are internal to A, so there are at least 16−6=10 edges. If b≥1, let a be the minimum degree in A. A mixed two-site cut gives a+b≥4, hence total degree is at least 4a+tb≥16+(t−4)b≥t+12. These cases give the claimed lower bound. For t=4,6, the complete A graph plus a disjoint perfect matching on B crosses at least 3+1=4 edges on every relevant cut, with cost 6+t/2. For t≥8, take the complete A graph and join all four vertices to one common B helper. The odd A split crosses three internal edges and at least one helper edge. This costs 10.
 
 ## Pair differences over a composite modulus: count the remaining answer residues
 
@@ -67,4 +73,4 @@ for(let m=2;m<=11;m++)for(let a=1;a<=4;a++)for(let b=1;b<=4;b++)for(let u=0;u<m;
 
 - [Heawood flag cut calibrations](https://github.com/eliottcassidy2000/math/commit/c3d9dd1c6c7c1713468f537c01aa00328af38cec) use edge reliability against all relevant cut phases. The present two distributions over cuts expose the exact trade between internal edges and shared helpers.
 - [Conductor-45 integral normalization](https://github.com/eliottcassidy2000/math/commit/25ecafafefa98b3e40c4c8a11a0107a10c26e786) separates rational rank from integral lattice image. Here the 2×2 minors already price every composite precision of the observed output.
-- [Three-terminal Mondrian response](https://github.com/eliottcassidy2000/math/blob/main/research/mondrian-three-terminal-star-hessian-inverse-and-fixed-triangle-obstruction.md) retains only a terminal response after eliminating internal variables. Here elimination leaves one constant per component and only two rows are needed to price the remaining ambiguity.
+- [Three-terminal Mondrian response](https://github.com/eliottcassidy2000/math/commit/3b8e4d2b216faf19db9dd75dd886079cffdd5834) retains only a terminal response after eliminating internal variables. Here elimination leaves one constant per component and only two rows are needed to price the remaining ambiguity.
