@@ -1,16 +1,16 @@
-# A nine-return prefix can be repaired at exactly one named block
+# A nine-return window can be repaired at exactly one relative block
 
-No nine-return survivor contains an eight-return window passing the restored bank. For the **prefix**, the best possible gap is nevertheless just **one physical choice block**. Exactly **33,035,266,368** nine-return survivors have a repairable prefix. Every such repair must change **block 5 of return 6** (global choice block 30, one-based). Every other single block is insufficient for every prefix.
+No nine-return survivor contains an eight-return window passing the restored bank. For **both** prefix and suffix, the best possible gap is nevertheless just **one physical choice block**. Exactly **33,035,266,368** nine-return survivors have a repairable prefix, and **13,382,793,024** have a repairable suffix (counts not assumed disjoint). Both repairs must change **block 5 of the sixth return within the window**: absolute choice blocks 30 and 35, respectively, one-based. No other single block suffices.
 
-This edit is in the five-block factorization of one return; the replacement has the same physical duration and total advance, so all subsequent offsets retain their reference. The long tape is tested before the edit and the short prefix after it. The modified tape is not claimed to still pass the long bank.
+This edit is in the five-block factorization of one return; the replacement has the same physical duration and total advance, so all subsequent offsets retain their reference. The long tape is tested before the edit and the marked short window after it. The modified tape is not claimed to still pass the long bank.
 
 ## Exact projection test
 
-Take the [nine- and eight-return decision diagrams](https://github.com/eliottcassidy2000/math/blob/fc7080692a8f47bafe45e46b289d91ea48d3204e/research/gilbreath-hub-reopened-depths-no-window-heredity.md), with the short diagram embedded as a prefix. To test repair at coordinate j, existentially forget that coordinate in the short accepted language, without changing any other coordinate. In a reduced diagram, whenever a node at level j is reached, replace it by the OR of its children. If a branch already skipped j, it is unchanged. Intersect with the original long language and count. The calculation tests every possible setting of the replacement without enumerating full tapes. Since the original prefix count is zero, existentially forgetting one coordinate never counts a no-op repair.
+Take the [nine- and eight-return decision diagrams](https://github.com/eliottcassidy2000/math/blob/fc7080692a8f47bafe45e46b289d91ea48d3204e/research/gilbreath-hub-reopened-depths-no-window-heredity.md), with the short diagram embedded at the indicated start. To test repair at coordinate j, existentially forget that coordinate in the short accepted language, without changing any other coordinate. In a reduced diagram, whenever a node at level j is reached, replace it by the OR of its children. If a branch already skipped j, it is unchanged. Intersect with the original long language and count. The calculation tests every possible setting of the replacement without enumerating full tapes. Since the original window count is zero, existentially forgetting one coordinate never counts a no-op repair.
 
 ## Replay
 
-Use the constructor and prefix graft from the linked note. Store A, idx, node on the diagram object as there, and write B and R for the long diagram and the already-grafted short root. Then execute:
+Use the constructor and window graft from the linked note. Store A, idx, node on the diagram object as there, and write B and R for the long diagram and the already-grafted short root. Let s=0 for the prefix and s=1 for the suffix. Execute independently at each s:
 
 ```js
 const seen=new Map();
@@ -22,12 +22,12 @@ function forget(i,j){
  seen.set(k,z);return z;
 }
 const candidates=[];
-for(let j=0;j<40;j++){
+for(let j=5*s;j<40+5*s;j++){
  const r=forget(R,j);B.clear();
  const n=B.count(B.apply(B.state,r,true));
- if(n)candidates.push([j+1,String(n)]);
+ if(n)candidates.push([j-5*s+1,String(n)]);
 }
-if(JSON.stringify(candidates)!=='[[30,"33035266368"]]')throw Error('prefix repair');
+if(JSON.stringify(candidates)!==(s?'[[30,"13382793024"]]':'[[30,"33035266368"]]'))throw Error('window repair');
 ```
 
 The move is an exact comparison between two depth-specific wheel languages. It does not construct consecutive primes or affect the leading Gilbreath boundary.
