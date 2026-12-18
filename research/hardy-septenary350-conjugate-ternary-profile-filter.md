@@ -1,8 +1,8 @@
-# Conjugate ternary checks on the 350-row Fano carriers
+# Testing uniform orbit profiles across conjugate normalizers on 350-row Fano carriers
 
-The [two named 350-row supports](https://github.com/eliottcassidy2000/math/blob/3c4e69d4b7284fae29dfb506de73359bc813812f/research/septenary350-two-carriers-exact-conductor-and-hilbert-basis.md) have the same scale set even after [allowing asymmetric banks](https://github.com/eliottcassidy2000/math/blob/0de14bbc1e4f4cab4a1d0f01c9632bf07e355635/research/septenary350-asymmetric-positive-scales-and-distinct-exclusion.md). That still leaves a finer inverse problem: does every admissible single-normalizer histogram come from an actual bank? **No**. Both carriers give the same strict obstruction.
+The [two named 350-row supports](https://github.com/eliottcassidy2000/math/blob/3c4e69d4b7284fae29dfb506de73359bc813812f/research/septenary350-two-carriers-exact-conductor-and-hilbert-basis.md) have the same scale set even after [allowing asymmetric banks](https://github.com/eliottcassidy2000/math/blob/0de14bbc1e4f4cab4a1d0f01c9632bf07e355635/research/septenary350-asymmetric-positive-scales-and-distinct-exclusion.md). Here we test an additional requirement: **every conjugate normalizer reads the same histogram after relabeling**. This is not required of an asymmetric bank. Both carriers give the same strict obstruction to the uniform-profile requirement.
 
-| Scale | Integer normalizer orbit totals | Compatible after all conjugate equations mod 2 | Compatible mod 3 |
+| Scale | Integer normalizer orbit totals | Uniform profile compatible mod 2 | Uniform profile compatible mod 3 |
 |---:|---:|---:|---:|
 | 7 | 8 | 8 | 3 |
 | 13 | 8 | 8 | 3 |
@@ -10,9 +10,9 @@ The [two named 350-row supports](https://github.com/eliottcassidy2000/math/blob/
 | 16 | 1 | 1 | 1 |
 | 20 | 15 | 15 | 5 |
 
-These are all positive scales through 20; the right column gives *necessary* conditions, not counts of realized banks. At scale 7 the ternary test alone rules out five of the eight aggregate solutions, although binary transport sees none of those exclusions.
+These are all positive scales through 20; the right column gives *necessary* conditions, not counts of realized banks. At scale 7 the ternary test rejects the uniform repetition of five of the eight profiles, while binary transport permits all eight uniform repetitions. An actual asymmetric bank can use different profiles at different conjugates; these counts do not exclude any profile from appearing at a single normalizer.
 
-For each histogram, transport its named orbit equations by every Fano element to the conjugate Singer normalizers. The actual row multiplicities of an asymmetric bank must satisfy all of those equations together with the 1,225 marked cells. Reduce this combined system over the two finite fields. Coefficients are shared across all tested profiles, so the replay packs all 47 right sides into one elimination per field and carrier. In characteristic three use two bit planes for nonzero digits: addition uses 1+1=2, 2+2=1, and 1+2=0; negation swaps the planes. A nonzero right side on a zero coefficient row is a certificate against that profile. This does not exclude any new scale or address unspecified carriers.
+For each histogram, transport its named orbit equations by every Fano element to the conjugate Singer normalizers. The row multiplicities of a bank with the uniform-profile property must satisfy these equations with the same profile everywhere, together with the 1,225 marked cells. Reduce this combined system over the two finite fields. Coefficients are shared across all tested profiles, so the replay packs all 47 right sides into one elimination per field and carrier. In characteristic three use two bit planes for nonzero digits: addition uses 1+1=2, 2+2=1, and 1+2=0; negation swaps the planes. A nonzero right side on a zero coefficient row rules out that *uniform* profile. The unrestricted gluing question is instead a selector problem over eight conjugate normalizers. This does not exclude any new scale or any single-normalizer histogram on an asymmetric bank.
 
 ## Replay
 
