@@ -14,3 +14,7 @@ Over F5 use
     (z³+4z+4) g = z^11+3z+1 = z(z²+3)^5+1.
 
 The right-hand side is squarefree: its derivative is z^10+3, and if that vanished the polynomial would equal 1. Thus g is squarefree. At every root z of g, the field degree is <=8, hence z^(5^(a+1))=z. The displayed equation now reads (((z²+3)z^(5^a)+1)^5)=0, so g divides (z²+3)z^(5^a)+1. Homogenizing gives the degree-two pair. The z^4 coefficient is 1. A degree-one pair is forbidden by the coprime-depth Frobenius–Möbius obstruction, since gcd(a,840)=1. Consequently k0=2 and the saving is (5-1-2)^2=4.
+
+## Complete F5 schedule and minimal period
+
+[Neményi's certificate table](https://github.com/eliottcassidy2000/abstract-structures/blob/165e3d654b71998561356587b41751add5ce352b/abstract-concepts/witt-f5-corner-all-depth-exact-dimension.md) closes all other classes at p=5. The saving is 9 if gcd(a,840)>1, 0 if a≡1 mod 840, and 4 otherwise. In particular 840 is the *minimal* positive period, not only an upper bound: the zero set is exactly one residue class modulo 840.
