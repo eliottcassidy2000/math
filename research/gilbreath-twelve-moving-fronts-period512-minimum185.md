@@ -6,6 +6,14 @@ In the same [synthetic moving-front model](https://github.com/eliottcassidy2000/
 ```
 The exact minimum height is **185**. The cap-192 ordered search in the linked standalone C++ replay first succeeds with this witness. Its outer loop exhausts every smaller first coordinate, starting at zero, before that success. Any orbit of cap at most 184 would have been examined. The witness period is independently verified by applying 512 simultaneous updates and checking that no earlier update returns to the same row.
 
+## Exact extremizers and the width-thirteen obstruction
+
+The cap-184 exhaustive run found no witness; the cap-185 replay with its third argument found exactly two phase classes, the initial witness above and
+```
+185,153,52,78,59,59,30,32,35,35,0,2
+```
+There are 118 maximal-period width-eleven prefixes at cap 184 and 120 at 185; just two of the latter double. Both phase classes above have been tested with every scalar extension at width thirteen. Their 512-step scalar returns have `Fix(F²)=Fix(F)={6,7}` and `{12,13}` respectively, so neither doubles. It follows that any width-thirteen period-1024 orbit needs height at least 186. To reproduce, use `./a.out 184 12 all`, `./a.out 185 12 all`, and apply the scalar return from the linked replay to each listed full prefix.
+
 ## Why the first nonzero front is exactly the periodic height
 
 This property applies at every width. Let a>0 be the first nonzero coordinate of a periodic row. It is fixed because the two coordinates to its left are identically zero. Induct through coordinates to its right. When the predecessor pair takes values in [0,a], write one update as F(x)=||x−b|−c| with b,c≤a. The interval [0,a] is invariant. If x>a, then |x−b|=x−b, and |x−(b+c)|≤x, with strict inequality whenever b+c>0 (since b+c≤2a<2x).
