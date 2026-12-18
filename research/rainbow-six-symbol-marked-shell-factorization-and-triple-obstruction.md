@@ -26,7 +26,7 @@ B  0-1 2-3 4-6 5-7 8-10 9-11
 C0 0-1 2-6 3-10 4-5 7-9 8-11
 C1 0-1 2-6 3-10 4-5 7-11 8-9
 ```
-Compare (M,B,C0) with (M,B,C1). Singles are all (0,0,16,16). The two pairs involving M each have a single 12-cycle and one cut in shell 3 in both banks. In each bank the other pair has cycles of lengths 2 and 10, and two cuts in shell 3. But M and B share {0,2,4,7,9,10} as their unique shore containing 0. M and C0 share {0,2,4,8,9,10}, whereas M and C1 share {0,2,4,7,9,10}. The all-three shell count therefore changes from zero to one at shell 3. Equivalently M∪B∪C0 contains the odd triangle (see the incompatible unique cuts above); in the positive bank the listed cut crosses every edge. The union coverage of shell 3 changes from 44 to 45, with the same 32 cuts in shell 2.
+Compare (M,B,C0) with (M,B,C1). Singles are all (0,0,16,16). The two pairs involving M each have a single 12-cycle and one cut in shell 3 in both banks. In each bank the other pair has cycles of lengths 2 and 10, and two cuts in shell 3. But M and B share {0,2,4,7,9,10} as their unique shore containing 0. M and C0 share {0,2,4,8,9,10}, whereas M and C1 share {0,2,4,7,9,10}. The all-three shell count therefore changes from zero to one at shell 3. Equivalently M∪B∪C0 contains the odd cycle 7–8–11–0–1–10–9–7; in the positive bank the listed cut crosses every edge. The union coverage of shell 3 changes from 44 to 45, with the same 32 cuts in shell 2.
 
 ## Parity constraint in even q
 
