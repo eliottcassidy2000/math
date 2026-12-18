@@ -36,3 +36,24 @@ for(let n=1;n<=8;n++){
  }
 }
 ```
+
+## Sliding windows work at every binary precision
+
+For output mod 2^h, use n+h−1 independent bits and let active group j contribute the h-bit window beginning at position j, with B_j in the units place and B_(j−r) at place 2^r. If j is the first surviving active group, subsequently surviving groups only add multiples of 2^(r+1) to the coefficient of B_(j−r). After conditioning on all other bits, the h consecutive bits through B_j therefore map bijectively to Z/2^h by reading the output one binary digit at a time. This gives 2^(n+h−1) boards, not claimed optimal at arbitrary h.
+
+When m=n and h≥2, the unique all-odd board argument at a primitive 2^h-th root ζ again rules out 2^n boards: the product has valuation n at 1−ζ, but its value 2^n has valuation n·2^(h−1), by the Eisenstein shift of the cyclotomic polynomial.
+
+```js
+for(let h=1;h<=4;h++)for(let n=1;n<=6;n++){
+ const q=1<<h,N=1<<(n+h-1);
+ for(let S=1;S<1<<n;S++){
+  const seen=Array(q).fill(0);
+  for(let b=0;b<N;b++){
+   let x=0;
+   for(let j=0;j<n;j++)if(S>>j&1)x+=(b>>j)&(q-1);
+   seen[x&(q-1)]++;
+  }
+  if(seen.some(c=>c!==N/q))throw Error([h,n,S]);
+ }
+}
+```
