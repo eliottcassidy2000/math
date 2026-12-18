@@ -68,3 +68,19 @@ for(let i=0;i<F.length;i++){
 for(let j=0;j<=6;j++)if(a.reduce((s,x)=>s+BigInt(x)**BigInt(j)-BigInt(-x)**BigInt(j),0n)!==0n)throw Error("moments");
 
 ```
+
+## A 362-slot disjoint writable layout
+
+A [parallel construction](https://github.com/eliottcassidy2000/math/blob/2cf3c73f7099eb85245e7375d1e889fd118c723d/research/riemann-prouhet-sharp-sixth-moment-142-mark-library.md) independently proves the same 142-mark optimum with a 380-slot shared window. The 348-slot alternative above improves the shared-window upper bound. For a different, disjoint writable layout, take steps (1,23,31,41,47,103,107), at positions 0 through 353, and translate the small template by 259. The 128 subset sums are distinct and none uses any of the 14 translated positions. The last small position is 361, giving a total of 362 slots. This is an upper bound, not a global width census. The additional norms at 31, 103, 107 are respectively 61², 7,454,933², and 166,295,119². The bases of these squares are prime and respectively −1 modulo their corresponding orders. Translation retains universality because the divided large switch has constant term 1.
+
+Using the same replay definitions:
+```js
+let T=[0];
+for(const s of [1,23,31,41,47,103,107])T=T.concat(T.map(u=>u+s));
+const W=new Set(T);
+if(W.size!==128||Math.max(...T)!==353||a.some(x=>W.has(310+x)||W.has(310-x)))throw Error("writable collision");
+for(const [l,p] of [[31,61n],[103,7454933n],[107,166295119n]]){
+ if(p%BigInt(l)!==BigInt(l-1)||res(q,l)!==p*p)throw Error("norm");
+ for(let j=2n;j*j<=p;j++)if(p%j===0n)throw Error("factor");
+}
+```
