@@ -50,7 +50,10 @@ for(const p of perms)if(!seen.has(p.join())){
 }
 if(all.length!==46)throw Error("orbit count");
 const allowed=baseSeeds.map(p=>all.find(O=>O.includes(ix.get(p.join()))));
-const base=allowed.flat(), outside=all.filter(O=>!allowed.includes(O)), C=perms.map(cells);
+const base=baseSeeds.flatMap(p=>{const Q=[p],A=new Set([p.join()]);
+ for(const u of Q)for(const f of gens){const v=f(u);if(!A.has(v.join())){A.add(v.join());Q.push(v);}}
+ return Q.map(p=>ix.get(p.join()));
+}), outside=all.filter(O=>!allowed.includes(O)), C=perms.map(cells);
 if(allowed.map(O=>O.length).join()!=="168,168,24,56,84"||outside.length!==41)throw Error("support");
 const f=(P)=>fanoExact(P.map(j=>C[j]),Array.from(desired),2000000);
 const a=f(base);if(a.ok||a.limit||a.nodes!==229)throw Error("base");
