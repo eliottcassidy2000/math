@@ -23,6 +23,10 @@ Partition the leaves by their high neighbors. A high-center group with at least 
 
 **Why odd t loses one omission in the upper band.** Suppose 2W≥t, t odd, and 2D=W+t. Every step is tight, so the leafless-vertex count equals H. If H>0, that equality forces all high-high edges to join leafless cross-degree-two vertices. Each must have u=1 to attain the group bound, but a queried edge between two degree-two vertices requires u(a)+u(b)≤1. Hence H=0. Also L_A≥ceil(t/2), and equality in the active-count bound makes all t−L_A high A vertices active. Each then has u=d−1, while all A leaves have u=0. The A omission-degree sum is 2L_A−t, odd, impossible in a simple graph. Since W+t is even, two more degree units must be lost.
 
+## Exclude a much longer covered interval from the global optimization
+
+The larger-t proof of the upper bound, including the parity bonus, used only t<s and not t≤s/2. Thus whenever 2W≥t, the covered bank still costs at least s²+s/2−t+(t mod 2). If M is the exact saving in the [minimum-cross class](https://github.com/eliottcassidy2000/math/commit/3ebb6fdf4871f5d067acb2af5aa4bcdc7afa7d8e), no fully covered bank improves it for t≤s/2+M, or for t=s/2+M+1 when t is odd and t<s. The possible improvement window among fully covered banks is therefore only O(√s) wide near t=s, apart from the still untreated range t≥s. We do not assert the bound is attained above t=s/2.
+
 ## Attaining constructions
 
 Put x=min(W,floor(t/2)). Build cross edges as vertex-disjoint stars, with t−x centers on A and t−(W−x) on B. Assign degrees two or three to the A centers, exactly x of degree three. Give the B centers total degree excess W−x over two, using degrees two or three except in the case s=2t and t odd, when one B center has degree four. These allocations are possible: x≤t−x and W−x≤floor(t/2) except for that odd endpoint, where B needs one extra unit. The prescribed leaves on each shore exactly fill the other shore's star sizes, using W=3t−s.
