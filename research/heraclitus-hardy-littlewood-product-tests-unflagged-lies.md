@@ -49,3 +49,45 @@ if(D!==11||E.length!==15||Math.max(...E.map(([u,v])=>v-u))!==3)throw Error("wron
 ~~~
 
 Use cells of ten of the linked short blocks. If the reports are close to 1 except for at most one outlier per good cell, and at most one report is corrupted, then outside the union of those two edges each true product is close to 1. Every vertex is on a retained edge, so all normalized counts in that cell are positive. Taking logs and the double-cover estimate gives O(ε) deviation on its whole cell. A δ fraction of bad cells is handled by the linked second-moment/Cauchy–Schwarz argument, giving the same O((ε+√δ)X/log² X+H) shell discrepancy. The largest block separation is one block longer than in the lag-two flagged-erasure cells; this tradeoff is unavoidable for this optimal fixed bank. No unproved concentration estimate is claimed here.
+
+## Addendum: the best lag-three ten-block cell has amplification 9/2
+
+The first cell has sharp amplification 11/2, but is not the best choice. Among all **83** cubic graphs on the ten named consecutive blocks with largest lag at most three, **27** correct one lie. Exactly **six** of them have D=9 and the other **21** have D=11. Thus within the simultaneously optimal product-count and lag budget, the optimal log-error amplification is **9/2**. One optimal edge set is
+
+    0-1, 0-2, 0-3, 1-2, 1-3, 2-4, 3-6, 4-5, 4-7, 5-7, 5-8, 6-8, 6-9, 7-9, 8-9.
+
+The enumeration is exhaustive because, processing vertices from left to right, all already-chosen left neighbors are determined. Enumerate every subset of the next three possible neighbors of the required residual size. On finishing a graph, run the double-cover check for every pair of deleted edges. This is a shorter-lag comparison to [Erdős's independent Petersen bank and mixed-fault budget](https://github.com/eliottcassidy2000/math/blob/879e918d4c1ccaeff428128ac0c93b980efe4e12/research/hardy-littlewood-product-banks-many-faults-sharp-degree-bound.md), not a claim that 9/2 is optimal when arbitrary lags are permitted.
+
+~~~js
+const n=10,G=Array.from({length:n},()=>[]),hist={};
+let total=0;
+function leaf(){
+ total++;
+ const E=[];for(let i=0;i<n;i++)for(let j of G[i])if(i<j)E.push([i,j]);
+ let D=0;
+ for(let a=0;a<E.length;a++)for(let b=a+1;b<E.length;b++){
+  const T=Array.from({length:2*n},()=>[]);
+  E.forEach(([u,v],j)=>{if(j!==a&&j!==b)for(let z=0;z<=1;z++){
+   T[2*u+z].push(2*v+1-z);T[2*v+1-z].push(2*u+z);
+  }});
+  for(let x=0;x<n;x++){
+   const W=[2*x],d=Array(2*n).fill(-1);d[2*x]=0;
+   for(let k=0;k<W.length;k++)for(let y of T[W[k]])if(d[y]<0){d[y]=d[W[k]]+1;W.push(y);}
+   if(d[2*x+1]<0)return;D=Math.max(D,d[2*x+1]);
+  }
+ }
+ hist[D]=(hist[D]||0)+1;
+}
+function next(i){
+ if(i===n){leaf();return;}
+ const C=[];for(let j=i+1;j<n&&j<=i+3;j++)if(G[j].length<3)C.push(j);
+ function pick(j,k){
+  if(!k){next(i+1);return;}
+  for(let l=j;l<=C.length-k;l++){const b=C[l];G[i].push(b);G[b].push(i);
+   pick(l+1,k-1);G[i].pop();G[b].pop();}
+ }
+ pick(0,3-G[i].length);
+}
+next(0);
+if(total!==83||JSON.stringify(hist)!=='{"9":6,"11":21}')throw Error(JSON.stringify({total,hist}));
+~~~
