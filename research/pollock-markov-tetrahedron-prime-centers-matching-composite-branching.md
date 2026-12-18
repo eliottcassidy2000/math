@@ -45,7 +45,7 @@ Thus the Petersen graph really indexes the available pairing charts; interpretin
 
 ## Sharp nonperiodic half-axis lane, including the integer phase
 
-At a mean m=2^k with k≥4, fix A=m/2 (normalized x=1/2), and count consecutive positive integral alternating moves of the other two coordinates in the ordered frame. The exact maximum length is **2k−3**. This counts legal moves, not necessarily distinct unordered packets.
+At a mean m=2^k with k≥4, fix A=m/2 (normalized x=1/2), and count consecutive positive integral alternating moves on a nonstationary ordered lane of the other two coordinates. The exact maximum length is **2k−3**. This counts legal moves, not necessarily distinct unordered packets.
 
 Let w₀,w₁,…,w_(L+1) be the succession of raw coordinates along a lane, so w_(i+1)=−w_i/2−w_(i−1). Since A is even, initial B,C have the same parity. Any legal first move forces its held raw coordinate to be divisible by four (the changed coordinate must keep its parity), hence both initial and all subsequent raw coordinates are even. Each interior point is minus twice the sum of its neighbors. By induction a point at distance d from the nearer end is divisible by 2^(d+1).
 
