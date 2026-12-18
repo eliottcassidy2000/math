@@ -99,3 +99,7 @@ for(const [start,word] of [[M,"2212222121132"],[45217n+49152n*t,"2113211211312"]
 }
 
 ```
+
+## Joint cutoff with forward descent
+
+On the stated minimum-cutoff input of the [depth-35 forward search](https://github.com/eliottcassidy2000/math/blob/dfb2c5675c22359eb3c97c62c80ef26c75727bfa/research/fermat-collatz-fifth-split-depth35-and-all-band-11349-merge-fence.md), there are 26,369,664 unresolved forward cylinders modulo $2^{35}$, all $t=0\pmod8$. The paired inverse test below the trial cap leaves three cylinders modulo $8\cdot3^{12}$. By CRT, the two certificates together leave at most **79,108,992 out of 18,260,173,718,028,288 classes**, fewer than $4.333\times10^{-9}$ as a fraction. This is an exact class count for the combined finite screens, not a probabilistic independence assumption, and the survivors are not cycle witnesses.
