@@ -60,3 +60,16 @@ const upper=3n*seq[64], lower=upper-2n-3n*65n*2n**62n, den=3n*d;
 if(lower*w<=207214174486565488n*den||upper*w>=207214174486565490n*den)throw Error("decimal bracket");
 
 ```
+
+## Sharp leading coefficient
+
+Write δ for the infinite safe-wall probability, and B_(n,k) for the term of B_n from layer k. Set q=n−k+1, the location of the last interior. The exact description space of size 2^(n−1) chooses the first k−1 parity bits freely and chooses all marks freely except for the interior at q and the k−1 extremes after q. All later parity bits are forced. Let m=min(k−1,q−1). Its first m symbols are iid uniform on {0,1,2,3}, so their probability of being safe is S_m/4^m.
+
+Two further tests are needed for these descriptions. First, the wall must stay safe through length k−1. If q≥k it already does, conditional on passing length m. Otherwise, at a length ℓ from q to k−1, symbols have the law of iid uniform symbols conditioned on the specified marks from q through ℓ. This raises the probability of a **first** failure at length ℓ by at most 2^(ℓ−q+1). The preceding recurrence and upper bound on B show that, without conditioning, this first-failure probability is O(ℓ 2^−ℓ). Summing the conditional bounds costs O(n² 2^−q). Second, the no-k-extremes rule can only fail before q, since q is interior and the final run is exactly k−1. Free earlier marks give a union bound n·2^−k (and zero if q≤k).
+
+It follows that B_(n,k)/2^(n−1) is δ+O(n² 2^−min(k,q)). For the O(log n) layers with min(k,q)≤4 log₂n, just use the bound [0,1]; on the rest the preceding error is uniformly O(n^−2). Hence
+```
+B_n = 2^(n−1) · (δ n + O(log(n+1))),
+S_n/4^n = δ + (δ/4) n 2^−n + O(2^−n log(n+1)).
+```
+The coefficient δ/4 is therefore sharp, approximately **0.05180354362164137**. The method is a conditioning comparison for synthetic finite layers; there is no assertion of independence after conditioning on primality. The tail estimate in the earlier section is a nonasymptotic bracket, whereas this refinement identifies its leading constant.
