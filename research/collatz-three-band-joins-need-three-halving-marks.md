@@ -68,6 +68,28 @@ vertices are asymptotic minimum and maximum, with slopes 2/3 and
 attained. The minus rail's claim here is the strict three-band exclusion,
 not a sharp unrestricted finite ratio.
 
+## Sharp at exactly three marks
+
+Both rails attain the three-mark cutoff. The words 1313 and 2321
+have cumulative lists (1,4,5,8) and (2,5,7,8). Their actual odd paths are:
+
+    plus:  1171 -> 1757 -> 659 -> 989 -> 371
+           1169 ->  877 -> 329 -> 247 -> 371
+    minus:  365 ->  547 -> 205 -> 307 -> 115
+            367 ->  275 -> 103 ->  77 -> 115
+
+All sites are respectively in [247,1976) and [77,616); both joins are
+fresh and both starts on either rail admit a further predecessor.
+The weighted carry difference is 9·2+3·16+96=162, so the
+starting gap stays exactly 162/81=2. Raising either target by any
+nonnegative multiple of 486 keeps both starts odd and prime to 3.
+For the first path the largest vertex is the first successor,
+of slope 128/27 in the target; for the second path the smallest is
+its last parent, of slope 2/3. The displayed finite examples have
+these extrema and the slope ordering preserves them (ties have
+constant differences). The ratio approaches 64/9<8, so this
+sharpness persists arbitrarily high.
+
 ## Exact replay
 
 For separated marks, only two disjoint exponent pairs can change.
