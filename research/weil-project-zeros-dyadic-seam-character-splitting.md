@@ -30,3 +30,19 @@ With no fixed edge every orbit has even size, so its offset contributes zero mod
 - On thirteen vertices take three disjoint four-cycles rotated together plus one fixed vertex. Again stabilizers of nonfixed edges avoiding z are contained in the even powers of the rotation. With degree r=2 the denominator is 6; the mod-2 test passes by the character and the mod-3 test passes by coprime averaging. The entire mixed-modulus seam therefore splits despite no fixed edge. On nine vertices with two four-cycles and one fixed vertex, the same character exists but its sum on J is even, so even the mod-2 seam does not split.
 
 The [spherical/tournament refinement comparison](https://github.com/eliottcassidy2000/math/blob/b5928e7d53b3fb3bb57f02b6adf920c2fd5d51b6/research/tournament-refinement-equivariant-splits-and-hypergraph-recursion.md) needs an odd orbit for an invariant weight in a full permutation module. Here invariance is only required *modulo constant functions*: a weight may complement under rotation while the restricted functional stays invariant. This is a finite module effect, not a global shtuka or an actual-prime run estimate.
+
+## Exact invariant-read ideal, including a higher-precision exception
+
+The splitting criterion only asks whether one is an attainable reading. It is possible to price the full ideal of attainable values, as in the [odd-prime precision calculation](https://github.com/eliottcassidy2000/abstract-structures/blob/e437bbbfa4522407cb6dfd0068f9cea4d93d34e7/abstract-concepts/odd-seam-prime-power-orbit-precision.md), but the dyadic answer has a new top-bit correction. The averaging step preserves the value on J, so work with P. A fixed edge gives the whole ring. Otherwise let m be log₂ of the smallest P-orbit size on Ω. Then:
+
+- If m<s, the reading ideal is 2^m R.
+- If m>s, it is zero.
+- If m=s, it is zero unless the number of orbits of size 2^s is odd **and** there is a surjection χ:P→Z/2^s vanishing on all interior edge stabilizers. In that exception it is 2^(s−1)R.
+
+Indeed, a zero character gives arbitrary orbit-constant coefficients, yielding the ideal 2^m R. A character with image of size 2^u>1 gives each value in that subgroup equally often on an orbit of size 2^j, j≥u. Its character contribution there is
+```
+2^(j−u) · 2^(s−u) · [2^u(2^u−1)/2] = 2^(s+j−u−1)(2^u−1)
+```
+modulo 2^s. This vanishes for j>u and is the top bit for j=u. When m<s the new bit already lies in the orbit-constant ideal. When m≥s, it can contribute only at m=j=u=s, and the odd-orbit and character conditions are both necessary and sufficient.
+
+For an explicit new case, at n=9 and r=2 the denominator is 4. Let C8 rotate the eight vertices other than z. There is one four-edge orbit (the antipodal edges) and three eight-edge orbits. The quotient character C8→Z/4 kills the antipodal stabilizer and the other stabilizers are trivial. Thus invariant reads modulo four are exactly {0,2}, **despite every edge orbit having size divisible by four**. The successive readings on the four antipodal edges can have coefficients 0,1,2,3. More generally a cyclic rotation on 2^(s+1) noncentral vertices at degree r=2 has the same top-bit effect at denominator 2^s. There is no normalized splitting mod four in the example, but calling its invariant image zero would lose real information. The binary special case of this proof agrees with the [independent five-flag character calculation](https://github.com/eliottcassidy2000/abstract-structures/blob/b48d7ae368c8df301b59c6f7933c8126b5ee9a74/abstract-concepts/project-zeros-seam-sylow-splitting-and-binary-character.md).
