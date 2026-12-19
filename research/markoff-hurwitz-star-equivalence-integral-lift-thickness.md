@@ -1,6 +1,6 @@
 # Integral lift thickness beyond finite-field total-star equivalence
 
-This extends the triangular-to-diagonal comparison in Abdón, Oliveira, Capaverde, Pérez and Privitelli, [arXiv:2612.27711v1, §5](https://arxiv.org/html/2612.27711v1#S5). Their total-star equivalence retains the exponent kernel modulo q−1 on every truncated torus and gives equality of finite-field point counts. The question here is what has to be retained if the **same marked comparison** must also work over finite integral lifts.
+This extends the triangular-to-diagonal comparison in Abdón, Oliveira, Capaverde, Pérez and Privitelli, [arXiv:2612.27711v1, §5](https://arxiv.org/html/2612.27711v1#S5). Their total-star equivalence retains the exponent kernel modulo q−1 on every truncated torus and transfers finite-field point counts on the matched tori (or using the triangular equation's weighted prefix strata). It does not identify the two ordinary affine counts. The question here is what has to be retained if the **same marked comparison** must also work over finite integral lifts.
 
 ## The two required exponent reads
 
@@ -15,7 +15,7 @@ Over Z_3 take m≥1, E=3^m and a≡1 mod 3, and compare
 F_m = x^E + x^(2E)y^E + x^(2E)y^(2E)z^E + a,
 G   = x + y + z + a.
 ```
-The two reductions are totally star-equivalent over F_3 by the paper's triangular criterion: all diagonal exponents are odd, and all strict upper entries are even. In particular they have the same residue-field counts, including on the full unit torus. Over units at every depth, use the actual unimodular triangular substitution (X,Y,Z)=(x,x²y,x²y²z) to turn F_m into X^E+Y^E+Z^E+a. Its tame signs are ±1. Three sign triples survive, each with exactly one plus. Over any one such residue root, the sum of powers is congruent to −1 modulo 3^(m+1), and it is uniform on the additive residue coset −1+3^(m+1)Z_3 at all finer resolutions. Each signed principal unit has E-th power uniform on its sign times 1+3^(m+1)Z_3, by logarithm; fixing either two variables already leaves the third uniform on the desired additive coset. Thus, writing N^×_k for unit zeros modulo 3^k,
+The two reductions are totally star-equivalent over F_3 by the paper's triangular criterion: all diagonal exponents are odd, and all strict upper entries are even. In particular they have the same residue-field counts on each matched prefix torus, including the full unit torus. Over units at every depth, use the actual unimodular triangular substitution (X,Y,Z)=(x,x²y,x²y²z) to turn F_m into X^E+Y^E+Z^E+a. Its tame signs are ±1. Three sign triples survive, each with exactly one plus. Over any one such residue root, the sum of powers is congruent to −1 modulo 3^(m+1), and it is uniform on the additive residue coset −1+3^(m+1)Z_3 at all finer resolutions. Each signed principal unit has E-th power uniform on its sign times 1+3^(m+1)Z_3, by logarithm; fixing either two variables already leaves the third uniform on the desired additive coset. Thus, writing N^×_k for unit zeros modulo 3^k,
 ```
 N^×_k(F_m) =
   0                                             if v_3(a−1) < min(k,m+1),
