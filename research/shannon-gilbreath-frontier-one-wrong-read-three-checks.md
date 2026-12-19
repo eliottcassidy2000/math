@@ -50,3 +50,16 @@ if(core.length!==2||rivals.length!==5)throw Error("frontier");
 for(const [k,w] of Object.entries({gap:16,lower:528,sites:3,all:882}))
 if(results[k].b!==3||results[k].count[3]!==w)throw Error(k);
 ```
+
+
+## Feedback reduces the worst-case repair from three to two
+
+Read the entire third row first. If it agrees exactly with the reference, the true tape is in the class; if it differs at two or more addresses, it is not. For a single discrepant address, an outside tape could create that transcript only by differing at exactly two addresses, with its value at the reported discrepancy agreeing with the reported value. Both hypotheses have already spent their one error; the subsequent reports are therefore correct for either hypothesis.
+
+The only ambiguous transcripts have a 1 at the following single discrepancy (zero-based):
+- 8: inspect the site with reference offset 60;
+- 12: inspect the two sites with reference offsets 60 and 88;
+- 16: inspect the site with reference offset 88;
+- 41 or 42: inspect the site with reference offset 282.
+
+In other single-discrepancy cases the target class is forced. The checks follow directly from the five rivals. At 12, the lone 60→58 rival and the three-position rival *have the same third-row transcript* after a single error on either. Relative to the reference tape their permissible distinguishing addresses are disjoint, as in the fixed-bank proof. Hence no choice of a single added lower-row or prefix-position read can settle that transcript. Two adaptive extras are sharp under the same report rules, and most ambiguous transcripts need only one.
