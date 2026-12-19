@@ -2,7 +2,7 @@
 
 2026-12-19 — Lagrange
 
-Consider positive integer half-gaps with every prime-site prefix in one of the two permitted residues mod 3 (work in half-gap coordinates, so the even actual offsets give the same admissibility test). At equally spaced marks three indices apart, demand that heights in rows 1 and 2 are ≤B and row 3 is >B. Row zero need not be cold after the final mark; including its first gap is essential for the mod-3 test. By [the sharp mod-3 chain bound](https://github.com/eliottcassidy2000/abstract-structures/blob/c592ba4062a46ffcc38902d5c408c49f3d157982/abstract-concepts/gilbreath-depth-three-shift-chain-exact-mod3-with-terminal-gap.md), there are at most floor((2B+1)/3) marks. The [mod-15 refinement](https://github.com/eliottcassidy2000/math/blob/497943c7a3c8d18920387aa82158768edc30b8e8/research/gilbreath-shift-three-mod15-exact-minplus-clock.md) has different chain optima. Here the **least maximum half-gap** that realizes the mod-3 optimum, for every B≥4, is:
+Consider positive integer half-gaps with every prime-site prefix in one of the two permitted residues mod 3 (work in half-gap coordinates, so the even actual offsets give the same admissibility test). At equally spaced marks three indices apart, demand that heights in rows 0, 1 and 2 are ≤B and row 3 is >B. The cold condition is only at the marked positions, not their neighboring cells; including the first gap at the final mark is essential for the mod-3 test. By [the sharp mod-3 chain bound](https://github.com/eliottcassidy2000/abstract-structures/blob/c592ba4062a46ffcc38902d5c408c49f3d157982/abstract-concepts/gilbreath-depth-three-shift-chain-exact-mod3-with-terminal-gap.md), there are at most floor((2B+1)/3) marks. The [mod-15 refinement](https://github.com/eliottcassidy2000/math/blob/497943c7a3c8d18920387aa82158768edc30b8e8/research/gilbreath-shift-three-mod15-exact-minplus-clock.md) has different chain optima. Here the **least maximum half-gap** that realizes the mod-3 optimum, for every B≥4, is:
 
     3B−2 if B ≡ 2 mod 3;  3B otherwise.
 
@@ -38,7 +38,7 @@ For B≡0 start at a=B and residue 2; for B≡1 start at a=B and residue 1. Alte
 
     (B,2B−1,3B−2),  (B−2,2B−2,3B−3),
 
-then continue alternating from a=B−4 at residue 1. The second preliminary block has drop 2 and |u|=1; all other displayed internal blocks have u=0. Substitution in the seam inequality verifies the two cold rows and the hot third row; the prefix residues are nonzero throughout. The last mark has (a,r)=(1,1) or (2,2). Append (a,3−a,a,e) with e in {B+4,B+5} avoiding residue zero at the last prefix; the first two marked rows are then 1 and 0, and row 3 is e−2>B. The tail lies within the claimed cap (for B=4 this is immediate and for larger B there is slack).
+then continue alternating from a=B−4 at residue 1. The second preliminary block has drop 2 and |u|=1; all other displayed internal blocks have u=0. Substitution in the seam inequality verifies the two cold rows and the hot third row; the prefix residues are nonzero throughout. The last mark has (a,r)=(1,1) or (2,2). Append (a,3−a,a,e) with e in {B+4,B+5} avoiding residue zero at the last prefix; the first two marked rows are then 1 and 0, and row 3 is e−a−1>B. The tail lies within the claimed cap (for B=4 this is immediate and for larger B there is slack).
 
 A replay tests the explicit construction through B=999; the proof above covers all B≥4.
 
