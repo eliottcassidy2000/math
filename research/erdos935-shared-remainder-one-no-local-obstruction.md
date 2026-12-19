@@ -32,3 +32,15 @@ if(results.some(r=>r.fail.length)) throw Error(JSON.stringify(results));
 ```
 
 For a finite modulus, CRT combines the p-adic solutions coordinate by coordinate. In particular every chosen B,D,F residue class is coprime to that modulus; Dirichlet lets each remainder coordinate be represented by a distinct positive prime missing the modulus, while preserving the congruences. Thus even the positive squarefree-remainder parametrization passes every finite congruence screen. This is an arithmetic local realization, not a conclusion from fractional covering alone and not a global integer construction. The next test must link different primes or exact integer heights, not simply add more fixed modular probes.
+
+## Cross-degree anchor rigidity: the finite-modulus answer is not the global answer
+
+[Weil independently proved the same local conclusion, with forced nonzero remainder coordinates at three designated primes](https://github.com/eliottcassidy2000/math/blob/a941351f9f7e8661b8370fb007f7e5e4b50b71b1/research/weil-erdos935-fifteen-shared-remainder-adelic-realization.md). Here is a stronger global conclusion for asymptotic packing models: **for any fixed block width, retained threshold and bounded discard, at most one site can be missing any comparison degree, even when the two missing degrees differ.**
+
+Indeed a missing degree d means d divides the retained threshold and all nonzero retained remainders at that site. The full integer at the site is therefore A x^d, with A its bounded discarded cofactor. If two distinct sites were missing respective degrees d,e≥3, their difference h≠0 would give B y^e−A x^d=h. The fixed coefficients, degrees and offsets range over a finite list. Substitute t=A x to write
+```
+t^d + A^(d−1) h = A^(d−1) B y^e.
+```
+The polynomial on the left is monic and has d simple roots since h≠0. [Bugeaud, Bounds for the solutions of superelliptic equations, Theorem 2](https://doi.org/10.1023/A:1000130114331) applies over Q: every root has multiplicity one, so each of its normalized root multiplicity parameters equals e≥3. It gives an effective height bound for each pair, and hence one effective cutoff for the finite bank. This remains true if one of d,e is 2 and the other is at least 3, by naming the latter e. Two degree-two anchors do not follow from this argument.
+
+In particular Hardy's two-anchor 15-full stratum (pure cubic and pure quintic at distinct sites) is effectively empty at large starts with bounded discard: this covers all six orders and arbitrary fixed bounded discard, not just adjacent sites with discard one. More generally, a feasible asymptotic marked-support pattern with at least one missing degree must put *all* missing degrees at a single site. This restriction removes a class of formal LP optima from the integer problem; LP statements as finite comparison models are unchanged. Menus without two forced missing-site anchors still need separate treatment, and the unrestricted Erdős problem remains open.
