@@ -1,6 +1,6 @@
 # A third stitch label at 1440: four changes are necessary and 261 attain it
 
-Start from any of [Weil's five two-label optimal paths at k=1440](https://github.com/eliottcassidy2000/math/blob/b92a47cb484eb9a840951dbc6c5aee54bb031a26/research/weil-square-sum-optimal-two-label-stitches-at-144-and-1440.md), keeping the two full retained slices, both endpoints, and Hamilton optimality (exactly 1,440 stitch edges in all). Count the edit size q as the number of old stitch edges removed, equivalently the number of new ones inserted. If the resulting path has a third stitch sum and at most three stitch sums, q is **at least four**. At q=4 there are exactly **261** paths among these neighborhoods: 136 from the (1089,3969) seed with free endpoint 1 and 125 from the same palette with endpoint 2881. The new sum is 3249=57² in every case. This is a nearest-neighbor statement around the five two-label paths, not a census of all three-label paths.
+Start from any of [Weil's five two-label optimal paths at k=1440](https://github.com/eliottcassidy2000/math/blob/b92a47cb484eb9a840951dbc6c5aee54bb031a26/research/weil-square-sum-chord-two-label-stitch-census-144-1440.md), keeping the two full retained slices, both endpoints, and Hamilton optimality (exactly 1,440 stitch edges in all). Count the edit size q as the number of old stitch edges removed, equivalently the number of new ones inserted. If the resulting path has a third stitch sum and at most three stitch sums, q is **at least four**. At q=4 there are exactly **261** paths among these neighborhoods: 136 from the (1089,3969) seed with free endpoint 1 and 125 from the same palette with endpoint 2881. The new sum is 3249=57² in every case. This is a nearest-neighbor statement around the five two-label paths, not a census of all three-label paths.
 
 ## Conserved endpoint sum
 
@@ -31,7 +31,7 @@ Replace the four old stitch edges in that cycle by the C edges, then traverse th
 Two representative full-board replays were also run on [1,2,073,599], not just the port quotient:
 - e=1, l=368: counts 542, 4, 894 at sums 1089, 3249, 3969;
 - e=2881, l=369: counts 543, 4, 893 at the same sums.
-Both retain 1,036,799 edges of sum 2,073,600 and 1,035,359 of sum 2,076,481, and visit every vertex once. The [144-board census](https://github.com/eliottcassidy2000/math/blob/b92a47cb484eb9a840951dbc6c5aee54bb031a26/research/weil-square-sum-optimal-two-label-stitches-at-144-and-1440.md) has different endpoint types, so this fixed-endpoint nearest-color result is specific to 1440.
+Both retain 1,036,799 edges of sum 2,073,600 and 1,035,359 of sum 2,076,481, and visit every vertex once. The [144-board census](https://github.com/eliottcassidy2000/math/blob/b92a47cb484eb9a840951dbc6c5aee54bb031a26/research/weil-square-sum-chord-two-label-stitch-census-144-1440.md) has different endpoint types, so this fixed-endpoint nearest-color result is specific to 1440.
 
 ## Exact port replay
 ```js
