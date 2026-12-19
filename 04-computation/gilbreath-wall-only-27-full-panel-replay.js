@@ -1,5 +1,9 @@
 // The 27 prescribed upgrades end at row 27; the rest is a rolling two-level pass.
 const schedule=[[16,0,3],[16,12,15],[16,13,4],[17,0,6],[17,10,15],[17,11,16],[18,0,4],[18,9,16],[18,10,5],[19,0,6],[19,5,16],[19,9,5],[20,0,6],[20,8,8],[21,0,11],[21,7,8],[22,0,8],[22,6,9],[23,0,12],[23,5,13],[24,0,8],[24,4,11],[25,0,12],[25,3,12],[26,0,16],[26,2,16],[27,0,13]];
+if(process.argv.includes("--215")){
+  for(const x of schedule)if(x[0]===21&&x[1]===7)x[2]=3;
+  if(schedule.reduce((s,x)=>s+x[2]-2,0)!==215)throw Error("wrong charge");
+}
 function prepare(colorCut,schedule){
 const K=8192,p=[],sv=new Uint8Array(85000);
 for(let v=2;p.length<K+2;v++)if(!sv[v]){p.push(v);for(let j=v*v;j<sv.length;j+=v)sv[j]=1;}
