@@ -12,7 +12,7 @@ H(beta) = prod_p (1-1/p)^k E[p^(beta E_p)] > 0.
 ```
 The formula, including its logarithmic power and constant, holds for the sample law if Y=X^theta, T=X^a and fixed a,theta>0 satisfy a+theta<1. It prices the deliberate cutoff, not the original untruncated event.
 
-More precisely, conditional on B>T, the vector S_i=log B_i/(r log Y) tends to the law on sum S_i=u with density proportional to prod_i rho(S_i) in coordinates S_1,...,S_{k-1}. For k=1 this is point mass at u. The overshoot B/T tends to an independent Pareto law of index beta (survival w^(-beta) for w>=1). In particular for u<=1 the limiting shares are uniform on the simplex; for u>1 they are not just a record of which sites are occupied. The limiting ratio to the full tail is (k-1)! rho^{*k}(u)/u^(k-1). For two sites and 1<=u<=2 the numerator rho*rho equals u-2(u log u-u+1).
+More precisely, conditional on B>T, the vector S_i=log B_i/(r log Y) tends to the law on sum S_i=u with density proportional to prod_i rho(S_i) in coordinates S_1,...,S_{k-1}. For k=1 this is point mass at u. The overshoot B/T tends to an independent Pareto law of index beta (survival w^(-beta) for w>=1). In particular for u<=1 the limiting shares are uniform on the simplex; for k>=2 and u>1 they are not just a record of which sites are occupied. The limiting ratio to the full tail is (k-1)! rho^{*k}(u)/u^(k-1). For two sites and 1<=u<=2 the numerator rho*rho equals u-2(u log u-u+1).
 
 ## Proof
 
@@ -35,6 +35,20 @@ To see this, fix P=prod_{i<k} n_i. If log(z/P)/log Y is bounded in a compact sub
 A fixed correction atom b shifts each log coordinate by log b_i/(r log Y) and changes z by the fixed factor (prod b_i)^(-1/r); its only leading contribution is the factor (prod b_i)^beta. For all b with prod b_i<=T, the unrestricted tail bound after normalization is O((prod b_i)^beta) since log T/log Y stays bounded. For prod b_i>T, the constant unrestricted total carrier mass gives the same bound. Thus weighted-norm convergence and a finite-atom truncation pass the marked limit through the signed correction. Replacing T by wT with fixed w>=1 leaves u unchanged and multiplies the main term by w^(-beta); the joint limits against every bounded continuous g give independence of the overshoot. For the full model replace rho by 1, since the corresponding harmonic and counting laws are unrestricted, and obtain the displayed ratio. For k=2 and u<=2 at most one integration coordinate exceeds 1; integrate rho(t)=1-log t on [1,2].
 
 Finally Gauss's prime-truncated total variation error is O(X^(-beta(1-theta)+epsilon)). Under a+theta<1 it is o(T^-beta (log Y)^(k-1)), so all the limits above survive conditioning in the finite sample.
+
+## Exact recurrence and sharp smoothness at every cutoff knot
+
+Write f= rho^{*k}, extended by zero to u<0. The ordinary Dickman equation has the distributional form (u rho)'=rho-rho(u-1): the jump of rho at zero contributes nothing after multiplication by u. Multiplication by u on a convolution distributes across the k factors. Consequently
+```
+(u f)'=k(f(u)-f(u-1)),    u f'=(k-1)f-k f(u-1)  (u>0).
+```
+The initial interval is f(u)=u^(k-1)/(k-1)! for 0<u<=1. This scalar recursion computes the normalization on successive intervals, without simplex quadrature.
+
+At every integer m>=0 the first unequal one-sided derivative of f is of order k+m-1. Its right-minus-left jump is (-k)^m/m!. At zero this is the initial polynomial versus zero. On each successive interval f is real analytic by the first-order equation; at m>=1 the forcing f(u-1) has first derivative mismatch of order k+m-2 by induction. The integral form of the first-order equation makes f continuous at m; differentiating the equation from each side makes all derivatives through order k+m-2 match. At the next order the jump is -k/m times the jump at m-1. This detects exactly when a new smoothness threshold enters. For the retained fraction R_k=(k-1)! f/u^(k-1), the first drop at u=1 is
+```
+R_k(1+h)=1-h^k+O_k(h^(k+1))  (h down to 0).
+```
+In particular a long window is insensitive through increasingly high order at the first cutoff knot, despite retaining a nonuniform marked share law above it.
 
 ## References and next test
 
