@@ -1,0 +1,22 @@
+# mapFiltration: sharp closure defect under additive rank error
+
+## Original source to reading edition
+
+[Original M96269.w842033](https://github.com/Deicyde/alpoge-dec14/blob/97456339ecfa53d170bb67810b5134415d4f9598/Arithmetic/project-zeros/src/P/M96269.lean#L133-L136) calls [M59505.v470658 / w146323](https://github.com/Deicyde/alpoge-dec14/blob/97456339ecfa53d170bb67810b5134415d4f9598/Arithmetic/project-zeros/src/P/M59505.lean#L44-L53). The reading edition's [mapFiltration](https://github.com/1337isnot1337/alpoge-lean-deobfuscated/blob/fe0ec88355439d49051f6498392733298da1cf28/Edition/P/Auxiliary/D/DimensionTheoryOfMeasuredSystems.lean#L139-L142) applies [Filtration2.map2](https://github.com/1337isnot1337/alpoge-lean-deobfuscated/blob/fe0ec88355439d49051f6498392733298da1cf28/Edition/P/Auxiliary/L/LatticeFiltrationOperations.lean#L44-L57). The latter preserves rank exactly, sends top to top, and gets bottom from rank zero. Its [bounded interval criterion, lines 95–102](https://github.com/1337isnot1337/alpoge-lean-deobfuscated/blob/fe0ec88355439d49051f6498392733298da1cf28/Edition/P/Auxiliary/F/FiltrationConstructionRules.lean#L95-L102), first uses an interval-Lipschitz inequality to commute with the directed infimum of steps below the threshold, and then controls both tails independently. This is a textual dependency trace, not a Lean build.
+
+## A finite-support quantitative replacement
+
+Suppose L and L' have finite mass, separated monotone real valuations v and v', and directed-infimum continuity. Let x(t) be an antitone filtration with x(t)=inf_{s<t}x(s) and with constant top and bottom outside a bounded interval. Let f:L→L' be monotone, sending both endpoints exactly to their counterparts. Assume the signed value defect e(a)=v'(f(a))−v(a) lies in an interval [u,w], without assuming an interval-Lipschitz bound. Define raw y(t)=f(x(t)) and its hull
+    y_left(t) = inf_{s<t} y(s).
+Then:
+* The hull is the smallest left-continuous antitone majorant of y. It still has exact constant tails.
+* Its pointwise closure charge is at most w−u: 0≤v'(y_left(t))−v'(y(t))≤w−u. The signed value error of the hull relative to v(x(t)) itself remains in [u,w].
+* Changed thresholds are at most countable. Consequently the raw representative and the hull give exactly the same finite integrals of their scalar values against any absolutely continuous measure over the support interval. The filtration jump sizes need not vanish; the repair only chooses the correct value at each jump threshold.
+
+Proof: y is antitone and the infimum over s<t majorizes y(t). Density of the real order gives inf_{r<t}inf_{s<r} y(s)=inf_{s<t}y(s); monotonicity and minimality are immediate by taking the same infimum on any other majorant. The left infimum in each lattice computes the numerical limit from the left, so the bounds on e pass to that limit and subtracting the raw defect costs at most w−u. The open numerical gap (v'(y(t)),v'(y_left(t))) is nonempty at every change by separatedness. These gaps are disjoint, as y is antitone, and each contains a rational number. An absolutely continuous measure sees none of these changes. Compact support is used for the tail assertion and is not a substitute for controlling the unbounded tails in the source.
+
+## Two sharp controls
+
+Use the interval lattice [0,1] with its ordinary value, x(t)=clip(1−t,0,1), and z=1/2. For 0<ε<1/2, take f(s)=s outside [z−ε,z+ε], flatten [z−ε,z] to z−ε, and flatten (z,z+ε] to z+ε. Its value error is at most ε, both endpoints are fixed, but at t=1−z the raw step is z−ε and the correct left step is z+ε. The 2ε repair charge is exact. Thus approximate dimension transport from the [coordinate flag test](https://github.com/eliottcassidy2000/absolute-shtuka/blob/9a2505965936dda8150baa119247f6a5c82523db/research/heraclitus-preserves-dim-coordinate-flag-sharp-defect.md) does not make the raw step prescription into a filtration by itself.
+
+There is no small bound on the *sum* of all positive charges merely from small pointwise rank error. For N≥2 set f_N(0)=0,f_N(1)=1, and f_N(s)=(ceil(Ns)−1)/N on the open interval. Its uniform error is 1/N, while at the N−1 internal grid thresholds the correction is 1/N each. Thus the total tends to the full unit mass even as the uniform error tends to zero. This is the precise distinction between a harmless scalar-value representative in an integral and exact transport of every named step. It does not construct the missing absolute descent.
