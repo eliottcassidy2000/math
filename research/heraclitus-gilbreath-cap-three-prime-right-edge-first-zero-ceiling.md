@@ -30,3 +30,33 @@ The following are actual consecutive prime blocks, one for each mass 1 through 6
 Mass 7 is already absent in the integer inverse table: its only optimal bank is 321 with the first entry increased to 4, outside the cap.
 
 No raw-gap cap holds globally. No claim is made about primes with a gap above 6, arbitrary drivers not drawn from the right edge, or the full Gilbreath wall.
+
+## Repeated hits by the unit continuation
+
+For the [prescribed unit continuation](https://github.com/eliottcassidy2000/math/blob/ce91f3ca7d84e01ee6f7621055c87d813362edf5/research/gilbreath-repeated-first-zero-fold-banks-exact-cost.md), keep one of the jointly optimal first-hit banks and follow it by 2(q−1) unit drivers. This still means one actual right edge, so raising q by 1 extends its top word **two gaps to the left**; its shorter right suffix stays unchanged. For primes starting above 7, starting from the compatible words in the first table, try the nine possible added two-gap prefixes per surviving word, fold, and discard any word whose prime offsets occupy every class mod 3, 5 or 7. The surviving scan is:
+```
+q    first bank : possible half-gap words
+2    21: 1332,3132,3332; 121: 21231; 211: 33132,13332,31332
+3    21: 331332,333132,313332; 211: 3313332,3331332
+4    21: 33313332
+5    none
+```
+At q=2,3,4,5 the replay attempts respectively 81,63,45,9 extensions. Since the cap-three first bank used at most three drivers, the q=5 examination covers every possible suffix needed to exclude all larger q. For starting primes 5 and 7, inspect their actual consecutive prime gaps through the first eleven primes in each block; neither realizes q=5. The sieve exclusion for larger starts and suffix inheritance therefore exclude q≥5 for all starts >3 (if the shorter suffix starts above 7, it is covered by the sieve).
+
+At q=4, the consecutive primes 344231, 344237, 344243, 344249, 344251, 344257, 344263, 344269, 344273 witness the unique surviving large-start half-gap pattern. The right edge is (2,1,1,1,1,1,1,1), giving a first-hit cap N=3 and the six unit drivers thereafter. Two and three contacts are realized by the corresponding shorter right suffixes. This verifies the cap and exact maximum for the prescribed right-edge continuation, not a claim about general prime gaps or other repeated-hit protocols.
+
+The replay can be implemented directly as follows:
+```js
+const edge=s=>{let a=[...s].map(Number), d=[];while(a.length){d.push(a.at(-1));a=a.slice(1).map((v,i)=>Math.abs(v-a[i]));}return d.join("");};
+const admissible=s=>[3,5,7].every(p=>{let x=0,r=new Set([x]);for(let h of s)r.add(x=(x+2*Number(h))%p);return r.size<p;});
+let W={1:["1"],11:["21"],21:["12","32"],121:["231"],211:["132","312","332"],321:["213"]};
+for(let q=2;q<=5;q++){
+  const V={};
+  for(let [b,words] of Object.entries(W))for(let s of words)for(let x of "123")for(let y of "123"){
+    const u=x+y+s;
+    if(edge(u)===b+"11".repeat(q-1)&&admissible(u))(V[b]??=[]).push(u);
+  }
+  W=V;
+  console.log(q,W);
+}
+```
