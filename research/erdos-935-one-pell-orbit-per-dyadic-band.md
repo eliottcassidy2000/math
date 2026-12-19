@@ -1,0 +1,9 @@
+# Remove the logarithm from the sparse exception count for Erdős 935(iii)
+
+The [two-core split](https://github.com/eliottcassidy2000/math/blob/d39577f18e9171872ef79ca4c62439006ab5bf4c/research/erdos-367-935-exact-window-correction-and-unconditional-sparsity.md) and [concurrent logarithmic refinement](https://github.com/eliottcassidy2000/each-problem/blob/58d339d0a51e7896a5e3b5f052f7dc7159f14107/erdos-935/powerful-block-sharp-comparison-and-thin-exceptions.md) give a sharper result on a dyadic band. For any fixed k and positive δ, there are O_(k,δ)(X^(2/5)) starts up to X for which the powerful block part is at least δ times the full product.
+
+Use the same finite exponent-one cofactor bank, and write the first pair as n=A u², n+1=B v² with A=a₀b₀ and B=a₁b₁ *squarefree*; absorb the remaining b₀ and b₁ into u and v. Then A and B are coprime. If AB=1 there are no positive consecutive squares. Otherwise D=AB is squarefree and all primes dividing B ramify in Q(√D), including 2 if present. Thus there is at most one integral ideal of norm B, and every solution yields a generator of that ideal:
+```
+α = Bv + u√D = √B(√(n+1)+√n),  Norm α = B.
+```
+For integers X≥1 and X≤n≤2X the ratio of the largest possible positive embedding of α to the smallest is strictly below √2: the second square-root term has ratio √2, and the first strictly less. Two different generators of the same ideal have unit ratio. A positive quadratic unit >1 has size at least (1+√5)/2: with norm −1 its trace is an integer ≥1, and with norm +1 its trace is ≥3. Thus each fixed (A,B) has **at most one** solution per dyadic band, even without an estimate for the fundamental unit depending on the coefficients. The large-core tail for either term is O(√(X/Y)), and the small-core pairs cost O(Y²). Set Y=X^(1/5) and sum over dyadic bands. This removes the logarithm; it does not prove the pointwise limit or either shared upper-bound conjecture.
