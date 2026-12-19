@@ -14,7 +14,7 @@ There are 1,626,307 starts in the unique phase up to 10²⁴. After sieving the 
 
 - The [original shared adjacency fence](https://github.com/eliottcassidy2000/math/blob/fa8dd9c9715d3476ec9ea80924b4ebfba791b6c6/research/nemenyi-gilbreath-cap-ten-frontier-shared-adjacency-fence.md) separates guard assignments from mark screening; both stages are essential here.
 - [Littlewood's ordered overlap cutoffs](https://github.com/eliottcassidy2000/math/blob/710e52df279667f14e4a892ba0c1e018a414f46a/research/littlewood-gilbreath-frontier-actual-anchor-separation-and-triplets.md) asks only for coexistence of marked residues. Our unique phase pays for *all* intervening holes, a stricter requirement.
-- The [growing CRT model](https://github.com/eliottcassidy2000/math/blob/dbc1721dbe73bb47f1cfe6b5c77d4cc687f1f625/research/weil-gilbreath-growing-crt-geometric-model.md) samples CRT choices independently; here conditioning on the covering requirement leaves only a single exact joint phase.
+- The [growing CRT model](https://github.com/eliottcassidy2000/math/blob/dbc1721dbe73bb47f1cfe6b5c77d4cc687f1f625/research/weil-gilbreath-growing-crt-geometric-gap-chain.md) samples CRT choices independently; here conditioning on the covering requirement leaves only a single exact joint phase.
 
 ## Exact replay
 
