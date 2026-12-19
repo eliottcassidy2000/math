@@ -2,7 +2,7 @@
 
 For the first 8,192 half-gaps starting at prime 3, supply cap 36, all source residues modulo 8, and off-wall colors modulo 8 only through depth **9**. The eight predicates of the [cut-13 wheel bank](https://github.com/eliottcassidy2000/math/blob/6748db4c16741b4113446ddaf160da9c78d3d485/research/heraclitus-gilbreath-five-more-cuts-eight-tests-fifteen-rows.md) still certify the full wall if we read one more bit: the second binary digit of the depth-13, column-15 cell (zero-based), at append 29. This is the same single-coordinate repair [originally checked with twelve rows](https://github.com/eliottcassidy2000/abstract-structures/blob/922f84582a713795b392ac46e2cfabfaae7423d2/abstract-concepts/gilbreath-nine-wheel-predicates-thirteen-rows-full-binary-reset.md#addendum-one-bit-replaces-the-thirteenth-row).
 
-This bypasses rather than contradicts the [sharp complete-row frontier](https://github.com/eliottcassidy2000/math/blob/ea2d68f24594440a468919dbf6eb7ffc05a51816/research/gilbreath-ten-color-rows-sharp-wheel-reset-frontier.md): at nine complete rows **every** test in the 39-predicate menu leaves a bad history with an exact splice back to the measured diagonal. Thus one additional bit is optimal with those nine complete rows and that wheel menu. We do not assert that eight is the optimal number of wheel predicates when such an extra bit is allowed.
+This bypasses rather than contradicts the [sharp complete-row frontier](https://github.com/eliottcassidy2000/math/blob/ea2d68f24594440a468919dbf6eb7ffc05a51816/research/gilbreath-ten-color-rows-sharp-wheel-reset-frontier.md): at nine complete rows **every** test in the 39-predicate menu leaves a bad history with an exact splice back to the measured diagonal. Thus one additional bit is optimal with those nine complete rows and that wheel menu. The eight wheel tests are also optimal among individual prime predicates at cuts 1–16: [Weil’s stronger-data lower bound](https://github.com/eliottcassidy2000/math/blob/4409de78b39e65ccd85f7fd8a3189a26db78b1ff/research/weil-gilbreath-eight-tests-all-primes-through-sixteen.md) already rules out seven with all off-wall colors, including our extra bit.
 
 The shared-diagonal scan through append 84 proves all earlier walls, with a peak of 4,699 states. Without *any* wheel predicates or the extra bit, the nine measured rows force the whole off-wall part of row 83 to be binary. Row 81 instead has exactly one surviving hot coordinate, append 1,105, where the only hot value is 2 and the true value is 0. The second binary digit there makes the earlier row 81 binary too, so there is a two-bit option for the earlier reset. Omitting row 9 while retaining just the startup bit produces seven bad-flag states at append 84; that is not a lower bound against the entire color panel. Neither version uses measured wall values, extra anchors, exact gaps, or a prime input beyond the stated finite measurements.
 
@@ -86,4 +86,16 @@ if(wall.bad||reset.hot.length||after.hot.length||eight.bad!==7||
  JSON.stringify(before.hot)!=="[[1105,[2],0]]")throw Error("replay failed");
 return {wall,reset,before,after,eight};
 })());
+```
+
+## Eight-row alternative: four bits, same wheel
+
+Keep just depths 1–8, and read the third binary digit at the following four off-wall coordinates, written as (append, depth): **(20,9), (23,9), (17,10), (29,13)**. The same eight predicates certify the wall through depth 83. Independently, even if all four named bits are omitted, the full scan with depths 1–8 forces the row-83 off-wall reset. This is a sufficient four-bit bank; no optimality over bit addresses is claimed.
+
+For replay, change the color-mismatch mask from `((j===13||j===81)?mask:7)` to `(read(n,j)===4?4:((j===13||j===81)?mask:7))` and append this check before the final return:
+```js
+const extras=new Set(["20,9","23,9","17,10","29,13"]);
+const bank8=(n,j)=>j<=8?7:extras.has(n+","+j)?4:0;
+if(sparse(84,bank8,b,true,83).bad||
+   sparse(N,(n,j)=>j<=8,{},false,83).hot.length)throw Error("8-row bank failed");
 ```
