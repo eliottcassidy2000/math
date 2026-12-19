@@ -1,0 +1,25 @@
+# The half-disk coefficient is optimal for compact projective clouds
+
+**PROVED in the bounded-frame regime, not for the unrestricted product.** The [primitive half-disk upper bound](https://github.com/eliottcassidy2000/math/blob/fe2bbe5b57ce86bcb23b9251b133987e14af3806/research/absolute-shtuka-projective-primitive-disk-second-order-upper.md) cannot be improved by changing its planar shape, even to an arbitrary subset of the lattice points in a bounded window. The same coefficient is the lower bound for all families of N primitive projective directions that can be put inside radius C√N by one (possibly N-dependent) unimodular integral change of frame, with C fixed. Equality for limiting clouds requires a saturated half-ellipse, up to a null set. The unrestricted question still needs a compactness or an escape analysis.
+
+## A sharp density-capped determinant inequality
+
+Let μ have a compactly supported planar probability density 0≤f≤c on the upper half-plane. Then
+```
+ ∬ log|det(x,y)| dμ(x)dμ(y) ≥ log(1/(πc))−1.
+```
+Equality holds exactly for f=c on a centered half-ellipse of area 1/c. In polar coordinates write μ's angular marginal as w(θ)dθ/π on 0≤θ<π. For this fixed angular marginal, fill each ray from the origin at maximal density. This minimizes the radial log contribution: for a ray with mass density w(θ)/π relative to dθ, choose r₀(θ)²=2w(θ)/(πc). The difference in radial integrals is nonnegative since (f−c·1_(r<r₀))(log r−log r₀)≥0 and the two ray masses agree. Equality forces this filled profile wherever the ray mass is positive. For the filled profile the conditional E[log r] is log r₀−1/2, so the whole two-radius contribution is
+```
+log(2/(πc))−1 + ∫ w log w dθ/π.
+```
+The angular part is the double integral of log|sin(θ−φ)|. Under t=2θ it is the log chord kernel of the unit circle minus log 2. The unit-circle average of the log chord kernel is zero (for instance by the double-angle identity). Therefore [Carlen and Loss's sharp logarithmic HLS inequality, Theorem 1 in dimension one](https://gdz.sub.uni-goettingen.de/download/pdf/PPN359089402_0002/PPN359089402_0002.pdf#page=99) says that its negative pair energy is at most ∫w log w. The angular marginal here is bounded, so the entropy and logarithmic integrals are finite. This cancels the only potentially negative shape-dependent term.
+
+The equality cases of that theorem are conformal images of the circular uniform measure, i.e. Poisson kernels. Their reciprocals on the doubled angle are positive affine combinations of 1, cos 2θ, and sin 2θ. Hence r₀(θ)^(−2) is the restriction of a positive quadratic form to the unit circle: the filled region is a half-ellipse. Conversely each such ellipse at the indicated area is an area-preserving linear image of the equality half-disk, and determinants are unchanged by that map (with representatives folded by sign when necessary).
+
+## Primitive lattice clouds in a bounded frame
+
+Apply the integral unimodular transform and choose one primitive representative per direction in the closed upper half-plane, with one choice on the horizontal axis. Then μ_N=N^(-1) Σ δ_(u/√N) is compactly supported. Every subsequential weak limit has density at most c=1/ζ(2). Indeed the primitive point counts in a fixed box or Jordan region after √N scaling have this leading density by the Möbius count in the half-disk note; the selected set can only decrease the counts. The horizontal boundary contributes zero limit mass by the same local area bound.
+
+For clarity, the pair singularity does not weaken this lower bound. Uniformly for points in the C√N disk, the number of distinct pairs with |det(u,v)|≤δN is O_C(δN²+N^(3/2)). For each u count lattice points in the strip of width 2δN/|u| inside that disk and sum, using Σ_(0<|u|≤C√N) |u|^(-1)=O_C(√N). The nonzero determinant is an integer and thus at least one. The omitted logarithmic tail after a cutoff L is consequently O_C(e^(−L)+log N/√N) in the pair average, plus O(L/N) for the diagonal if comparing to the full empirical tensor square. For fixed L the truncated log is bounded continuous on the containing compact set. Thus along each convergent subsequence the normalized pair sum converges to the continuum pair energy.
+
+In the normalization (2/N²) log(product) − log N, the difference from that pair energy includes only the missing diagonal term of size log N/N and tends to zero. Inserting c=1/ζ(2) gives **log(π/6)−1**. The half-disk achieves it. Every limiting measure of any compact-frame family achieving the coefficient is a saturated half-ellipse. This is a genuine use of the [archived radial band viewpoint](https://github.com/eliottcassidy2000/abstract-structures/blob/main/concepts/radial-band-filter/README.md): fixing the angular band makes radial filling exact; then the angle itself carries a sharp entropy penalty. It is not a theorem that arbitrary minimizing directions admit a bounded frame. Thin or escaping sets, and the full arithmetic optimum between the local and compact constants, are not settled by this argument.
