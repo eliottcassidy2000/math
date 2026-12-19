@@ -40,7 +40,7 @@ At a=179 take Q=865,228=91·9508. It is represented by (11,537) of the correct p
 (11,537), (179,527), (335,501), (424,478), (505,451), (584,418),
 (701,353), (800,274), (811,263), (880,174), (919,83), (929,27).
 ```
-All have the correct parity. Only the first has x<179, but its y equals 537; the next sits at x=179. Thus strict positivity fails exactly at equality. There is no rounding or density assumption in this sharpness example.
+All have the correct parity. Only the first has x<179, but its y equals 537; the next sits at x=179. Thus strict positivity fails exactly at equality. There is no rounding or density assumption in this sharpness example. It also gives equality failures at arbitrarily large a: use (a,Q)=(179·2^j,865228·4^j). For j≥1 the scaled norm is divisible by 8, so a same-parity pair cannot have both coordinates odd (odd squares give x²+3y²≡4 mod 8). Divide both coordinates by 2; the new pair still has equal parity because its norm is divisible by 4. Repeating reduces any putative positive quartet to the primitive counterexample.
 
 ```js
 const a=179,Q=27*a*a+121,C=[];
