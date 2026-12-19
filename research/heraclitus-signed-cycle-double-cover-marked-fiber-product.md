@@ -30,3 +30,15 @@ For an arbitrary relation g in place of g_n, there can be hidden ambiguity even 
 The maps commute with the previously studied quotients in the height variable: g_a divides g_b whenever a divides b. Thus vertical changes of height and horizontal doubling are compatible *on the same marked polynomial register*. Iterating the fiber product gives an exact recovery scheme at every dyadic cycle multiple, using the signed quotient at each successive length and its inherited parity agreement. No claim of a bijection on domino matchings is needed.
 
 Integer replay: for m=2,...,16 and n=1,...,32, reduce the integer matrix whose j-th column is y^j g_n in the periodic m, antiperiodic m, and periodic 2m modules. Use row/column Euclidean operations, repeating a pivot if it fails to divide the remaining block. All 1,440 matrices give the predicted invariant factors; the marked fiber-product assertion comes from the coefficient-block proof, not the Smith counts alone.
+
+## Matrix seam: even a two-register permutation hides an extra bit
+
+The scalar fiber product above was also obtained independently in the [exact integral gluing card](https://github.com/eliottcassidy2000/abstract-structures/blob/f0577f8ba4e4559880f79691e74c9634bf13c0d0/abstract-concepts/signed-cycle-double-cover-exact-integral-gluing.md). The new distinction here is the extension class and what happens under the team's [matrix-monodromy generalization](https://github.com/eliottcassidy2000/math/blob/b504c8ebbb6256255a75c96dbcbd65adc13fdae9/research/fermat-koizumi-all-height-integral-monodromy-window-smith.md): scalar uniqueness does **not** persist for a seam which swaps two physical registers.
+
+With seam T on V=Z^r, interpret “doubled” as length 2m with seam T², and the shorter reads as seams +T,−T at length m. Before the g_n relations, the halves (a,b) map to (a+Tb,a−Tb); because T is unimodular, this identifies the doubled register with the pairs agreeing mod 2. The map commutes with y, so the same snake-lemma obstruction applies after imposing g_n: the two shorter reads still describe every compatible pair, but they may no longer determine a unique lift. For any T this extra kernel is an F₂-vector space, and its exact presentation is ker(g_n on Q₀) modulo the reductions of the two signed kernels before imposing g_n.
+
+For the plain swap T of e₁,e₂, T²=I and the doubled register is two copies of the positive length-2m module C. Unfolding the swap orbit, each shorter register is also C: starting with e₁ identifies e₂=y^m e₁ for +T and e₂=−y^m e₁ for −T. Thus the two readouts are
+```
+(x,y') ↦ (x+y^m y', x−y^m y').
+```
+Their common kernel is exactly the diagonal copy of C[2] (after the invertible position shift y^m in the second input). Since C has only one cyclic torsion slot, the doubled read is unique iff n/gcd(2m,n) is odd. Otherwise there are exactly two lifts for every compatible pair. For m=2, n=8, the nonzero hidden class is g₄(y)(e₁+e₂): each doubled component has order two, +T reads twice the same class, and −T cancels the class. This gives a concrete signed-permutation strip obstruction, not an arbitrary alteration of the height polynomial.
