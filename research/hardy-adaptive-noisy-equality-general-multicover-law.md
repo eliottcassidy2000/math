@@ -1,6 +1,6 @@
 # Exact adaptive noisy equality test for any family of binary words
 
-Let a finite family of binary words contain a distinguished known word w*. You may query any allowed coordinate repeatedly, even if the choice depends on previous replies. The task is to decide whether the hidden word equals w*, with up to f wrong replies and s flagged erasures. Assume each rival differs at some allowed coordinate. For d>=1 let
+Let a finite family of binary words contain a distinguished known word w*. You may query any allowed coordinate repeatedly, even if the choice depends on previous replies. The task is to decide whether the hidden word equals w*, with up to f wrong replies and s flagged erasures. Assume there is at least one rival, each differing at some allowed coordinate. If there are no rivals, the answer is known without any query. For d>=1 let
 
     M(d) = min Σ_i c_i over nonnegative integer query multiplicities,
            subject to Σ_{i : w_i≠w*_i} c_i >= d for every rival w≠w*.
