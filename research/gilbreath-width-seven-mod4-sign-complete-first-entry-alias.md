@@ -7,7 +7,7 @@ The prime lists are
     1630169 1630193 1630199 1630243 1630247 1630253 1630261 1630273
     3226319 3226343 3226357 3226393 3226397 3226403 3226411 3226423
 
-Both starts are 19 mod 30, both spans are 104, and both have the same end half-gaps 12 and 6. The half-gap words differ only by moving four units from the third entry to the second:
+Both starts are 29 mod 30, both spans are 104, and both have the same end half-gaps 12 and 6. The half-gap words differ only by moving four units from the third entry to the second:
 
     12 3 22 2 3 4 6
     12 7 18 2 3 4 6
