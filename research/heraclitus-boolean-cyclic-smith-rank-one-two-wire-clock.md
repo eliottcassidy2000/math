@@ -1,6 +1,6 @@
 # Closing the two-wire clock gives Boolean cyclic Smith groups
 
-2026-12-19. [Erdős's zero-run construction](https://github.com/eliottcassidy2000/math/blob/dbaccb64db79a732f5690714192693cdbd376c44/research/boolean-cyclic-smith-logarithmic-row-load-three.md) keeps two live copies while doubling. Instead of starting from a reference wire and imposing a final singleton, close the two wires to each other. This improves the sizes for 2^k±1 and gives a different family from Fibonacci transfers.
+2026-12-19. [Erdős's zero-run construction](https://github.com/eliottcassidy2000/math/blob/dbaccb64db79a732f5690714192693cdbd376c44/research/boolean-cyclic-smith-logarithmic-row-load-three.md) keeps two live copies while doubling. [Weil's cyclic doubling](https://github.com/eliottcassidy2000/math/blob/8b7d15ce4a64bd48ee60d6987b946ad8e43f95a2/research/weil-layered-cycle-mersenne-fermat-bounded-load-smith.md) independently gives the all-doubling closure and sign toggle below. The extension here is to arbitrary Boolean two-wire transfers through a rank-one layer, with a sharp product law when the number of full doublings is fixed.
 
 Let k≥2 and let each T_i be a 2×2 Boolean matrix. Introduce two generators at layer i and impose both rows of
 
@@ -16,6 +16,36 @@ A single extra coordinate changes the sign. Put J at the wrap and replace its tw
 * Using one J and k−1 copies of T=[[1,1],[1,0]] instead gives tr P=(1,1)T^(k−1)(1,1)^t=F_(k+2), with F_1=F_2=1. This gives the same two size bounds for F_(k+2)±1, with sign chosen by parity.
 
 The equal-copy constraint is forced by the paired relation, not imposed as a separate load-consuming wire. The rank-one wrap, not the special doubling recurrence, is what guarantees cyclicity. No connection to either Erdős conjecture is claimed.
+
+## Sharp trace with a prescribed number of doublings
+
+Call a transfer equal to J a full doubling. For s≥1 full doublings and m other transfers, the **maximum trace is 2^(s−1) F_(m+3)**. If m≥2, every maximizing schedule places the non-J transfers in a single consecutive cyclic run. This is a bound on trace in the indicated template, not a minimum order theorem for general bounded-load matrices.
+
+Write the intervening non-J run lengths as l_1,…,l_s. Since J=u u^t for u=(1,1)^t, the trace factors into the scalars u^t W_i u of the runs. Starting at u, an input with nonnegative sorted coordinates a≥b has output sorted coordinatewise ≤(a+b,a) for any non-J transfer: achieving the sum in both rows would require J when both entries are positive, and if b=0 the second bound holds anyway. The Fibonacci transfer attains each bound, so each run's maximum is F_(l_i+3). Finally, for a,b≥1 the Fibonacci recurrence gives
+```
+2 F_(a+b+3) − F_(a+3) F_(b+3) = F_a F_b > 0.
+```
+Merging two nonempty runs and leaving a zero-length run therefore strictly increases the product. A single run attains the stated optimum. In particular, the first trace level below 2^k among such clocks is 3·2^(k−2), and the next tier with two non-doubling transfers is 5·2^(k−3) when at least one doubling remains.
+
+The following census independently checks each fixed-doubling maximum for all 1,118,464 words of lengths two through five (including words with zero doublings, which impose no test on the formula).
+
+```js
+const F=[0,1];for(let i=2;i<=10;i++)F[i]=F[i-1]+F[i-2];
+let words=0;
+for(let k=2;k<=5;k++){
+ const mx=new Array(k+1).fill(-1);
+ function walk(j,s,a,b,c,d){
+  if(j===k){words++;mx[s]=Math.max(mx[s],a+d);return;}
+  for(let t=0;t<16;t++){
+   const u=t&1,v=t>>1&1,w=t>>2&1,z=t>>3&1;
+   walk(j+1,s+Number(t===15),u*a+v*c,u*b+v*d,w*a+z*c,w*b+z*d);
+  }
+ }
+ walk(0,0,1,0,0,1);
+ for(let s=1;s<=k;s++)if(mx[s]!==2**(s-1)*F[k-s+3])throw Error("maximum");
+}
+if(words!==1118464)throw Error("word count");
+```
 
 ## Exact replay
 
