@@ -38,3 +38,11 @@ function check(row){
 const a=check(A), b=check(B);
 if(a.apex!==1||b.apex!==3||a.payload!==b.payload) throw Error("failed alias");
 ```
+
+## An admissible ray from the same witness
+
+Take P=(2,3,3,…,3), V=A−P, and M=223092870, the product of primes through 23. Add t M V to both top rows, for any nonnegative integer t. Both retain 2,3, retain a common endpoint, and preserve the moments and comparisons with the same apices.
+
+For the comparison assertion, propagate P **linearly on the signed sheet of the witness**, rather than taking absolute differences. After each positive depth it is supported only in the leading cell and has value +1 or −1 there. The terminal value on this particular sheet is +1 (multiply the left-path signed factors). Every A leading entry is odd and positive after the first step because the top parity is 0,1,…,1. Thus the linearly propagated V=A−P is nonnegative at every lower cell. It is zero wherever the sheet specifies a tie; ties cannot be on the positive leading column. It has terminal value zero. Adding a nonnegative multiple of V to either row preserves each strict sign and each tie by linear propagation. The identical perturbation also leaves the row difference intact and is even.
+
+There are at most 24 different moving affine prime forms: 16 moving positions, plus 8 altered counterparts. At primes at most 24 each stays at its prime base residue, which is nonzero since the entries that move are all greater than 24. At a prime greater than 24 each form excludes at most one residue, unless its slope and intercept are both zero; this exception cannot occur. Indeed for a base A entry the slope before scaling is A_i−3, coprime to A_i, and for a B entry a common factor would divide B_i−A_i+3, whose absolute value is at most 73 while B_i≥911 is prime. Therefore the family is admissible. Dickson's conjecture gives infinitely many all-prime rows on the ray; the explicit t=0 witness is unconditional. Neither row becomes consecutive.
