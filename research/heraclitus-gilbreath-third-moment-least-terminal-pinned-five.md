@@ -42,3 +42,14 @@ for(let w of p){
 ```
 
 No claim about a different pinned prefix or the actual consecutive-prime Gilbreath sequence follows.
+
+## When the four-gap change can slide through the interior
+
+The fixed-support result with common free primes can be broadened from the last four movable entries to **any** block of four consecutive entries in the seven interior slots, keeping only 2,3 and the endpoint fixed. The lower bound here is for a single contiguous four-entry move, not all possible moment-preserving changes. All four placements are covered by the same one-dimensional kernel argument. Each uses the move (2,−6,6,−2), up to reversing the rows. The exact minimum terminal is 179, and its single passing configuration uses the last four interior entries:
+```
+2 3 7 17 19 59 73 97 109 179 -> 3
+2 3 7 17 19 61 67 103 107 179 -> 1
+```
+[Hadamard's independent computation](https://github.com/eliottcassidy2000/math/blob/ed4f1378b6673cb40794703d7bc250c7a022a176/research/gilbreath-third-moment-width-ten-minimum-terminal-pinned-five.md) gets the same 179 when the three common primes after 2,3 can vary and the four-entry move is kept in the final interior position. Letting the move slide earlier does not lower it.
+
+For each prime endpoint w≤179, independently loop over starts 2,3,4,5 (zero-based). Grow the first row by appending increasing primes, and append the identical value to the second row outside the moved block; inside the block add the corresponding stencil entry and retain only increasing primes below w. Finally append w to both. Reject as soon as a corresponding pair of comparison signs differs in the direct folds. This tests 2,985,249 completed candidates across the four starts and endpoints, 612,804 of them at 179. Endpoints 173 and below give no passing pair. This proof does not exclude noncontiguous or higher-rank gap changes at a smaller endpoint.
