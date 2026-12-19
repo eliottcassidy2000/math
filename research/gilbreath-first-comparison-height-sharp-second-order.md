@@ -33,3 +33,18 @@ Fix a sufficiently small constant ε>0. For i within εm of the center, all grad
 Finally max|Δ|=O(M/sqrt(m)). One can multiply the binomial neighboring ratios from the peak to get a_i/M≤exp(−c k²/m) at distance k, then bound |Δ|/a_i by O((k+1)/m) in the central half; the outer part is exponentially small. The positive differences on one side of the peak are unimodal: their successive ratio is the product (m+1−j)/(j+2)·(m−2j−2)/(m−2j), decreasing wherever the numerator is positive. Reflection treats the other side. Thus TV(Δ)=O(max|Δ|). Substituting W=B+q and TV(w)=2(M−1) proves the lower bound. For the upper bound, alternate arrows from even to odd. The even charges sum to B/2+q/2, and replacing each by the larger neighbor charge at its sink adds exactly M−1 by telescoping up the increasing side. This proves the claimed asymptotic.
 
 The mechanism is an exact [gluing correction](https://github.com/eliottcassidy2000/abstract-structures/blob/main/cards/kaczynski-observation-gluing-atlas.md): defects in alternation can remove a variance read, but the same through-vertex charge pays for that removal. This is distinct from [independent phase choices](https://github.com/eliottcassidy2000/abstract-structures/blob/main/atlas/2026-12-12-shannon-marked-reads-and-common-witnesses.md). The calculation optimizes the first gap-comparison layer in the integer model only, not deeper signs, apex values, or primes.
+
+## Sharpening: the alternating orientation is exponentially close to optimal
+
+In fact there is an absolute c>0 for which the exact alternating endpoint exceeds the true minimum by only O(M exp(−cm)). Thus, with the same notation, the sharp minimum is
+    2^(m+2) + 2M + 3q + 1 − O(M exp(−cm)),
+where the subtracted error is nonnegative. The endpoint 2^(m+2)+2M+3q+1 is exactly the strictly alternating construction. The improvement is an exact alternating partial sum that removes the earlier global variation error.
+
+Put n=m+1 and a_i=binom(n,i). Define A_i=Σ_(j<i) (−1)^j Δ_j for i=0,…,q−1 (there are q−1 edge increments). Symmetry gives A_(q−1)=0; directly, the alternating partial binomial identity gives
+    A_i = 1 + (−1)^i [2 binom(n−1,i−1) − binom(n,i)]
+        = 1 + (−1)^i (2i/n−1)a_i,
+with binom(n−1,−1)=0 at i=0. Set σ_j=(−1)^j ε_j. Its jumps occur **only** at through vertices, because equal arrow directions are precisely where σ changes. Exact summation by parts, with both endpoint partial sums zero, yields
+    Σ_j ε_j Δ_j = −Σ_through i (σ_i−σ_(i−1)) A_i.
+Consequently the source-weight lower bound now loses at most Σ_through |A_i| and a constant endpoint charge, with no global TV(Δ) error.
+
+In the combined height identity replace (1/2)|Δ_i| by |A_i| in each through bracket. In the fixed central band |i−n/2|≤εn, |A_i|≤1+2ε a_i, so the same local incoming-height argument makes every central bracket nonnegative for sufficiently small fixed ε. Outside the band, Σ |A_i|≤q+Σ a_i over the tails, which is O(q+M exp(−c_0 m)) by the binomial ratio bound, absorbing polynomial factors in the exponent. The other lost gradients are also exponentially small in M as before. In the sink estimate only the actual two end edges need a separate error, and their gradients are O(m) (not the much larger global max gradient). All O(m) and O(q) terms are absorbed by O(M exp(−cm)) for a smaller c. It follows that 2U≥W+2M−2−O(M exp(−cm)), matching the exact alternating upper bound to that accuracy. This proves the observed near-one normalized correction with an exponential error, without asserting that every finite optimizer itself alternates.
