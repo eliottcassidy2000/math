@@ -50,3 +50,62 @@ for(let z=0;z<8;z++){const S=[1,2,3].map((x,i)=>(z>>i&1)?7-x:x); const a=weights
 if(String([...got].sort())!=="2125,2241")throw Error("seven");
 
 ```
+
+## All marked seven-vertex shells
+
+Of **3,040** rooted seven-vertex tournament types, 317 have h divisible by 7, but only **eight** keep that divisibility under substitution of every odd core. All eight are strong; none has a converse isomorphism fixing its mark. Their four cover weight vectors at indexes 1,2,3,4 (two rooted types each) are:
+```
+ (−21,  7, 28, 0)    H(singleton)=77
+ ( −7,−14, 34, 6)    H(singleton)=91
+ ( −7, 35, 14, 0)    H(singleton)=105
+ (  7, 42,  0, 0)    H(singleton)=91
+```
+The second row relies on cancellation rather than termwise divisibility: weights at opposite arguments 3 and 4 are both 6 modulo 7. No shell here forces 49; the singleton counts rule it out. All eight produce composite full counts for every odd core: the no-empty one-slot term alone contributes at least 77.
+
+The replay takes each six-vertex isomorphism class once, then each orbit of mark attachments under its automorphism group. Rooted converse is tested separately. Node:
+
+```js
+function perms(L){
+ if(!L.length)return [[]];
+ return L.flatMap(x=>perms(L.filter(y=>y!==x)).map(p=>[x,...p]));
+}
+function sweep(p){
+ const n=p-1,V=Array.from({length:n},(_,i)=>i),orders=perms(V),edges=[];
+ for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)edges.push([i,j]);
+ const seen=new Set(),forced=[],strong=[];
+ let types=0,base=0,cand=0;
+ for(let mask=0;mask<1<<edges.length;mask++){
+  if(seen.has(mask))continue;types++;
+  const A=Array.from({length:n},()=>Array(n).fill(false));
+  for(let e=0;e<edges.length;e++){const [i,j]=edges[e];A[i][j]=!!(mask>>e&1);A[j][i]=!A[i][j];}
+  const aut=[];for(const L of orders){let z=0;for(let e=0;e<edges.length;e++){const [i,j]=edges[e];if(A[L[i]][L[j]])z|=1<<e;}seen.add(z);if(z===mask)aut.push(L);}
+  for(let v=0;v<1<<n;v++){
+   if(aut.some(L=>L.reduce((w,t,i)=>w+(+(!!(v>>t&1))<<i),0)<v))continue;
+   base++;const c=Array(p+1).fill(0);
+   for(const L of orders){
+    let r=0,s=+!!(v>>L[0]&1)+ +!(v>>L.at(-1)&1),ok=true;
+    for(let j=1;j<n;j++){
+     const x=L[j-1],y=L[j],b=!(v>>x&1)&&!!(v>>y&1);
+     if(!A[x][y]){if(!b){ok=false;break;}r++;}else if(b)s++;
+    }
+    if(ok){let b=1;for(let j=0;j<=s;j++){c[r+j]+=b;b=b*(s-j)/(j+1);}}
+   }
+   if(c[1]%p)continue;cand++;
+   const w=Array(p).fill(0);
+   for(let j=0;j<c.length;j++){let b=1;for(let i=0;i<=j;i++){w[(j-i)%p]+=(i&1?-b:b)*c[j];b=b*(j-i)/(i+1);}}
+   if(!w.every((x,i)=>!i||(x-w[p-i])%p===0))continue;
+   const row={mask,v,c,w};
+   forced.push(row);
+   const arc=(i,j)=>i===n?!!(v>>j&1):j===n?!(v>>i&1):A[i][j];
+   const reach=(t)=>{const s=new Set([t]);for(let x of s)for(let y=0;y<p;y++)if(arc(x,y))s.add(y);return s.size===p;}
+   if(Array.from({length:p},(_,i)=>i).every(reach)){row.self=orders.some(L=>V.every(i=>arc(n,i)!==arc(n,L[i]))&&edges.every(([i,j])=>A[i][j]!==A[L[i]][L[j]]));row.deg=Array.from({length:p},(_,i)=>Array.from({length:p},(_,j)=>j!==i&&arc(i,j)).filter(Boolean).length);strong.push(row);}
+  }
+ }
+ return {p,types,base,cand,forced:forced.length,strong:strong.length,first:strong.slice(0,12)};
+}
+const r=sweep(7);
+if(String([r.types,r.base,r.cand,r.forced,r.strong])!=="56,3040,317,8,8")throw Error("census");
+if(String(r.first.map(x=>x.c[1]))!=="77,77,91,91,105,105,91,91"||r.first.some(x=>x.self))throw Error("types");
+console.log(r);
+
+```
