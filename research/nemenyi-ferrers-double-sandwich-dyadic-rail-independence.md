@@ -8,7 +8,7 @@ different words occur. **Every one** occurs in every fixed arithmetic progressio
 
 ## The phase partition
 
-Write x={hα}. The color intervals on the circle in left-to-right order are B=(0,1−2α), C=(1−2α,1−α), A=(1−α,1). The ordered flank pair at center 2^j h reads these intervals at {2^j x−α} and {2^j x+α}. For j=0 the five cuts are the residues of cα with c∈{−3,−2,−1,0,1}; in increasing order they are 0,1−2α,α,1−α,2−3α. The five intervals carry distinct pairs (the actual list is AB, BA, AC, CB, CC up to ordering). Their widths are at most 1−2α<1/4.
+Write x={hα}. The color intervals on the circle in left-to-right order are B=(0,1−2α), C=(1−2α,1−α), A=(1−α,1). The ordered flank pair at center 2^j h reads these intervals at {2^j x−α} and {2^j x+α}. For j=0 the five cuts are the residues of cα with c∈{−3,−2,−1,0,1}; in increasing order they are 0,1−2α,α,1−α,2−3α. The five intervals carry distinct pairs (the ordered list is AC, AA, BA, CB, CC). Their widths are at most 1−2α<1/4.
 
 At depth j the cuts have form (m+cα)/2^j modulo 1 for 0≤m<2^j and c from that same list. Irrationality means equal points must have identical α coefficients and identical rational terms modulo 1. For j≥1 each of the three odd c gives 2^j new points. Each even c (−2 and 0) gives 2^(j−1) new points; the other half already occur at level j−1. Thus every new level supplies 4·2^j cuts, for a total of 5+4(2^(k+1)−2).
 
