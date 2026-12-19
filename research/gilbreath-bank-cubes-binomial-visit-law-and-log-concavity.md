@@ -6,6 +6,8 @@ The [diameter census](https://github.com/eliottcassidy2000/math/blob/16d294cc314
 
 In particular opposite corners have 648 shortest routes: 24, 144, 288 and 192 visiting capacity zero, one, two and three times. Across all 1,711 optimum pairs (including different components), the exact visit polynomials have **log-concave coefficients**: no interior gap, and a_j²≥a_(j−1)a_(j+1). This latter result is a finite census, not a general log-concavity theorem for reconfiguration graphs. The pooled total independently matches [88,768,051 shortest routes](https://github.com/eliottcassidy2000/math/blob/4dc53a1799660c33456544e838e94a0086ff9b70/research/erdos-gilbreath-all-shortest-route-buffer-spectrum.md).
 
+The cube law has a repeated real root at −1/2, but general visit polynomials need not be real-rooted. After removing their lowest power of z, **848** of the 1,711 fail the stronger binomial-normalized Newton inequalities. One exact example is the pair with zero-based indices 0 and 13 in the replay's endpoint list: its nonzero coefficients are 8, 64, 180, 172. Newton would require 64²≥3·8·180, which fails. Ordinary log-concavity still holds.
+
 ## Why the cube formula is exact
 
 Each component has a fixed 11-read core and four binary read pairs, with every one-of-each selection valid. A shortest route uses only the union of its endpoints, because it attains their Hamming distance. In the union of each entire cube, deleting both reads of any pair is invalid: the 7-wheel oracle finds a rival disjoint from the remaining bank. By monotonicity, a bank on a shortest path is therefore legal iff it retains the core and at least one read from every pair. This establishes that a changed pair must add its new read before dropping its old one; it is not enough to observe that the optimum graph is abstractly a hypercube.
@@ -76,7 +78,7 @@ for(let i=0;i<F.length;i++)if(comp[i]<0){const L=[i],j=groups.length;comp[i]=j;f
 let hard=-1, center=groups.findIndex(g=>g.length===11);
 function dist(G,H){return Math.min(...G.flatMap(i=>H.map(j=>pop(F[i]&~F[j]))));}
 for(let i=0;i<groups.length;i++)if(dist(groups[i],groups[center])===3)hard=i;
-const V=new Map(),totals=new Map(),by={},holes=[],nonlog=[],examples={},cube={yes:0,no:0};
+let nNewtonFail=0;const V=new Map(),totals=new Map(),by={},holes=[],nonlog=[],examples={},cube={yes:0,no:0};
 const fact=d=>{let v=1;for(let i=2;i<=d;i++)v*=i;return v};
 const choose=(n,k)=>{let v=1;for(let j=0;j<k;j++)v=v*(n-j)/(j+1);return v};
 for(let i=0;i<F.length;i++)for(let j=i+1;j<F.length;j++){
@@ -93,14 +95,16 @@ for(let i=0;i<F.length;i++)for(let j=i+1;j<F.length;j++){
  }
  const R=solve(A,15),lo=R.findIndex(x=>x),hi=R.findLastIndex(x=>x);
  if(lo<0)throw Error("no route");
- const key=lo+","+hi;(by[d]??={})[key]=((by[d]??={})[key]??0)+1;
+ for(let k=lo+1;k<hi;k++){const u=k-lo,d=hi-lo;
+ if(BigInt(R[k])**2n*BigInt(u*(d-u))<BigInt(R[k-1])*BigInt(R[k+1])*BigInt((u+1)*(d-u+1))){nNewtonFail++;break;}
+} const key=lo+","+hi;(by[d]??={})[key]=((by[d]??={})[key]??0)+1;
  if(!totals.has(d))totals.set(d,Array(d).fill(0));R.forEach((x,i)=>totals.get(d)[i]+=x);
  if(R.slice(lo,hi+1).includes(0))holes.push([i,j,R]);
  if(R.some((a,k)=>k>lo&&k<hi&&BigInt(a)**2n<BigInt(R[k-1])*BigInt(R[k+1])))nonlog.push([i,j,R]);
  if(comp[i]===comp[j]&&groups[comp[i]].length===16){let v=R.every((x,k)=>x===fact(d)*choose(d-1,k)*2**k);cube[v?"yes":"no"]++;if(!v&&!examples[d])examples[d]=[i,j,R];}
 }
 const total=[...totals.values()].flat().reduce((a,b)=>a+b,0);
-if(holes.length||nonlog.length||cube.yes!==360||cube.no||total!==88768051)throw Error("census");
+if(nNewtonFail!==848||holes.length||nonlog.length||cube.yes!==360||cube.no||total!==88768051)throw Error("census");
 for(const G of groups.filter(g=>g.length===16)){
  let u=0n,c=(1n<<43n)-1n;for(const i of G){u|=F[i];c&=F[i];}
  const V=marks.flatMap((t,i)=>((u^c)&t)?[i]:[]);if(pop(c)!==11||V.length!==8)throw Error("cube shape");
