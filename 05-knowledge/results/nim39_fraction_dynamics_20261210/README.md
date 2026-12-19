@@ -20,6 +20,10 @@ The [four-read mean](RULE30-NIM-HESSIAN.md) would give both nonperiodicity and b
 | What limits the color runs? | [Odd gaps and six parity tests](RULE30-NIM-SIX.md) constrain the distances between period doublings at the left edge. |
 | Which XORs retain enough information? | [Five queries](RULE30-NIM-QUERIES.md) recover an arbitrary bit from a specified family of Nim planes. The query lower bound applies to unknown tables. |
 
+## Gilbreath and the two Sierpiński constructions
+
+The [synthesis and checks](GILBREATH-SIERPINSKI-BRIDGES.md) connect wheel deletions to the Pascal gasket. [Three shifted masks](GILBREATH-SURVIVING-ARC.md) constrain the dates of losses on a single path. If each odd stretch through the last wall one has length at most $n^\alpha$ for fixed $0<\alpha<1$, the [source prime gap](GILBREATH-FOURTEEN.md) must be at least 28 at every sufficiently late first failure. The [three-window theorem](GILBREATH-THREE-WINDOWS.md) also applies to long odd plateaus and locates unpaid turns.
+
 ## Eight tests of one exceptional winner
 
 For source eight, the [prime packet tests](GILBREATH-EIGHT-FIVES.md) force five or more real payments through endpoint $10^{16}$. Just four height profiles survive. The [length and rank bounds](GILBREATH-EIGHT-WINDOWS.md) separate a compulsory payment from a compulsory free turn, and imply an 8,192-payment floor at all sufficiently large depths if the total time at odd heights through the last wall one is at most 67,108,864 rows.

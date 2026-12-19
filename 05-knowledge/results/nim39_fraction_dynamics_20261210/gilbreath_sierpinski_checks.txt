@@ -1,0 +1,43 @@
+$ python3 -B gilbreath_growth_code.py
+SHA-256 6ca1b18d6b11f55088bbcb0bb560481a7a4bdd332afb92710c58e8de30d77a6e
+two-state code, entropy and occupancy margins passed
+136161 triples with skew, 5320 forced, 2366 transferred rises
+
+$ python3 -B gilbreath_openings.py
+SHA-256 714d71d930644612c769e0cd4d6369439fb329ef098fff798ca03da2af15ca52
+even threshold 10 first candidate 14 [(1, 1, 1, 1), (1, 2, 1)]
+even threshold 12 first candidate 15 [(1, 1, 1)]
+consecutive opening [2963, 2969, 2971, 2999] bills (1, 2)
+consecutive opening [10399, 10427, 10429, 10433] bills (1, 1)
+window reads 2875574
+
+$ python3 -B gilbreath_surviving_arc.py
+SHA-256 b486b48370f4605d4411fb13166c03c01443873d2ce15d14f0da924b9c56c47d
+k=1 cases=2 empty arcs=1 retained=1
+k=2 cases=20 empty arcs=9 retained=10
+k=3 cases=168 empty arcs=73 retained=78
+k=4 cases=1360 empty arcs=585 retained=574
+k=5 cases=10912 empty arcs=4681 retained=4166
+k=6 cases=87360 empty arcs=37449 retained=30150
+k=7 cases=699008 empty arcs=299593 retained=218118
+
+$ python3 -B gilbreath_switch_mesh.py
+SHA-256 c0da779606bc501c64a3474eb238437447dd0183595e9225f42f029f85c2da22
+word-width pairs 20470 unmarked reads 169894 even lifts 116136
+prime endpoint 38917 n 4096 s 4093 d 31 switches 1979 boxes 64 B 256 disjoint columns at d=0 [23, 592, 1172, 1748]
+
+$ python3 -B gilbreath_three_masks.py
+SHA-256 6238a4bc2d2850d247aec44f739656ac3828bbb631a193b8849ef42f7f2d7a16
+k=1 disjoint cases=18 largest interval change=1
+k=2 disjoint cases=108 largest interval change=1
+k=3 disjoint cases=648 largest interval change=1
+k=4 disjoint cases=3888 largest interval change=1
+k=5 disjoint cases=23328 largest interval change=1
+k=6 disjoint cases=139968 largest interval change=1
+k=7 disjoint cases=839808 largest interval change=1
+
+$ python3 -B gilbreath_wheel_fronts.py
+SHA-256 e35dc7ba9c2244d0ccb7831b67e49a0fa6c69452eb2a40f704f886a203229f7a
+Exact cyclic wheel pairs 105
+Hole thresholds and five actual prime blocks passed
+Three actual same-winner extensions {-18: 1, -16: 0, 38: 1}
