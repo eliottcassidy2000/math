@@ -1,0 +1,21 @@
+# Binary graph marks extend to four-face integral marks
+
+This continues [the all-prime graph compiler](https://github.com/eliottcassidy2000/absolute-shtuka/blob/ecf1d64a9522bcac9601aaca55841889ada4995f/research/measured-distance-equality-and-all-prime-graph-marks.md) and its [paired marked-lattice dictionary](https://github.com/eliottcassidy2000/abstract-structures/blob/493fc9c8e1ccd431125261b7dacc4839f689abcd/concepts/marked-integral-lattice/paired-projection-spreads-and-smith-gluing.md). Keep the marked coordinate lines and replace the tested graph edges by a named hypergraph of faces. The requirement on a face E is that the images of its |E| coordinate generators span a primitive rank-|E| sublattice, equivalently they are independent at every prime.
+
+## Through triples: exact optimum and height one
+
+Assume all faces have at most three vertices. The minimum rank of an integral idempotent respecting the faces at all primes equals the minimum rank of a binary marking matrix respecting them modulo two. One inequality is reduction modulo two. For the other, choose a basis among the columns of an optimal binary marking, send that basis to coordinate columns by a binary change of basis, and interpret the resulting bits as integers. For every named face there is an odd minor of the appropriate size; every 0/1 determinant of size at most three has magnitude at most two, so the odd minor equals ±1. Using the basis vertices as the right inverse gives an actual height-one idempotent on the original coordinate module, as in the graph construction. Unlike graph coloring, a tested triple must exclude the extra relation x+y+z=0 even when all three colors differ.
+
+## Through quadruples: one affine coordinate is enough
+
+Given a binary marking of rank r on faces of size at most four, append a top coordinate 1 to each column. The marked sets become affinely independent after forgetting the added coordinate, since they were already linearly independent. More generally this recipe needs only affine independence of the original marked sets. For a face of size t, reflect each bit coordinate whose first face vertex is 1, taking that vertex to 0. On the lifted matrix these reflections are integral row operations (replace the bit row by the top row minus the bit row). Now choose t−1 bit rows on which the other vertices are independent modulo two. The minor including the top row has determinant equal up to sign to an odd binary determinant of size t−1, hence equals ±1 for t≤4.
+
+The resulting marking map uses only 0 and 1. An actual integral idempotent on the *same* source coordinates is available with rank ≤r+1: first choose affinely independent labeled vertices spanning the affine hull, normalize them by a binary affine map to 0,e_1,...,e_k, and use those vertices to form the right inverse of the integer marking map. The marked columns at these vertices have determinant 1. The selected output rows of the idempotent, written in this vertex basis, are the bit rows and the row 1 minus their sum, so its height is at most max(1,k−1). A height-one idempotent is also immediate if k+1 fresh coordinate axes are allowed: store the binary marking on those axes and leave them fixed.
+
+## Why the binary argument stops at five
+
+In dimension four take the five binary points 0 and the four columns of J_4−I_4. They are affinely independent modulo two. Their all-ones lifted matrix is square with determinant −3, so they fail in characteristic three. Already the four columns without the top row show the unlifted quadruple failure. This is sharpness for the uniform binary-label rule, not a claim that every alternative integral marking needs extra rank.
+
+The underlying small determinant fact needs no source: for a binary 3-by-3 matrix B, form the ±1 matrix with first row and column all +1 and bottom-right block J−2B. Its determinant has magnitude 8|det B| and Hadamard's inequality bounds it by 16. Smaller sizes follow by adding identity blocks.
+
+This is a coordinate hypergraph theorem. It does not prove a two-sided primal/dual gluing result or identify an absolute shtuka. Orientation can name which simplex faces are tested, but unordered rank preservation alone does not recover tournament orientation.
