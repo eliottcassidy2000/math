@@ -20,6 +20,14 @@ After discarding the isolated unit rows, this is the loop-retaining zero-divisor
 
 The real signature has a second exact read. Before complementing columns let P be the permutation d↦n/d on the compressed axes. The symmetric path P+t(K_compressed−P), 0≤t≤1, is nonsingular throughout: after complementing columns it is unit lower triangular. At t=0, complement pairs contribute one positive and one negative eigenvalue, while a fixed divisor contributes one positive. Repeating coordinate rows and columns adds only zero eigenvalues (or, equivalently, factor through the class-indicator matrix with full column rank). Thus the rank is F and the difference between the positive and negative counts is exactly 1[n is a square].
 
+### Complement pairs give an integral block decomposition
+
+The real signature can be refined without square roots or diagonal rescaling. Work in the proper-divisor block; the full board is integrally congruent to it plus zero rows and columns, by doing matching row and column differences in each repeated gcd class.
+
+Among the remaining labels choose a minimal divisor d, and let f=n/d. Since the remaining set is complement-closed, the d-row is zero except for its entry at f. If d=f this is an isolated [1] block. Otherwise its block with f is [[0,1],[1,b]] with b=1[n divides f²]. Each remaining row pairs only with f and not d in that block, so subtracting the needed integer multiple of d removes its pairing with the block without altering *any* other remaining entry. Continue on the remaining complement-closed set. The block is hyperbolic when b=0, and integrally diagonal (1,−1) when b=1, using f and d−f.
+
+An unordered distinct complement pair contributes the diagonal block exactly when its two divisors are comparable: then the smaller d necessarily appears first, and f² is a multiple of n iff d divides f. Put ε=1[n is a square]. The count of such pairs is therefore A=∏_(p^e||n)(floor(e/2)+1)−1−ε (the omitted smaller divisor 1 and the omitted self-pair √n). The explicit marked decomposition has A odd blocks (1,−1), (F−ε)/2−A hyperbolic blocks, and ε single [1] blocks. In the three balance shapes p,p³,p²qr, this gives respectively no blocks; one odd block; and one odd block plus four hyperbolic blocks. The weights on repeated residues still differ, but they introduce only null directions in this integral form.
+
 ## F, U, S and the cube-zero cut inside the same board
 
 In the support poset, minimal nonempty rows are precisely the proper prime atoms. Joins of subsets of those atoms give squarefree gcd labels, provided the join is still proper; the empty join is omitted. Thus:
