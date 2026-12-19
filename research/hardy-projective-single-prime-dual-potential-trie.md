@@ -58,3 +58,11 @@ let z=987654321,checks=0;for(const p of [2,3,5,7])for(let n=2;n<=9;n++)for(let r
 return {checks,example:solve([0,9,3,1],3)};
 })());
 ```
+
+## Unequal real masses need no extra price states
+
+For prescribed nonnegative fractional degrees m_i of total M>0, the only change on the dual side is minimizing Σ m_i x_i rather than Σ x_i. The program is feasible on the primal side precisely when each m_i≤M/2: necessity follows by comparing one vertex to all other degrees, and sufficiency follows by placing consecutive intervals of lengths m_i around a circle of circumference M and pairing antipodal points. No interval overlaps its own antipode in positive length. The argument for half-integrality of *dual prices* is unchanged even for real m_i. At a floor the minimizing face still contains a vertex of the pointed polyhedron; zero-mass coordinates may be dropped.
+
+The root floor in fact improves to **−W/2**, uniformly, even when some m_i=M/2. This does not use the trie. If the minimum price is t<−W/2 at vertex i, every other price is at least −t, since weights are nonnegative. Raise x_i by Δ=−W/2−t and lower each other x_j by Δ. Constraints involving i are unchanged; every other price remains at least W/2, so all its mutual constraints hold. The objective change is Δ(2m_i−M)≤0. No new optimization occurs across primes.
+
+The same recursion therefore handles unequal real masses in O(n(1+W)) arithmetic operations: use a leaf value m_i l and the high-floor value l Σ_{i∈C}m_i, and tabulate the half ticks in [−W/2,W/2]. This is the price-side counterpart of the [unequal-mass primal trie](https://github.com/eliottcassidy2000/math/blob/423f3eff11268166ff494e75eeb16140956cb2c5/research/absolute-shtuka-fractional-layer-unequal-mass-prime-tree.md); arbitrary real masses do not require a real-valued state index.
