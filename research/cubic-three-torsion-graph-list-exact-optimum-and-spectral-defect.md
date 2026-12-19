@@ -12,7 +12,7 @@ Parseval gives E|S|²=L. Any common-ball radius is bounded below by the mean plu
 ```
 R(A) >= 2/3 − 2/(3 sqrt(L)) + E D/(3 L^(3/2)).
 ```
-In particular coming within ε/sqrt(L) of the leading pose forces average squared distance of the normalized spectrum S/sqrt(L) from the three positive cube-root phases to be at most 3ε. No smoothness or maximum-coefficient assumption is needed. This quantitative inverse is stronger than saying that the list has roughly the correct pair-count second moment (all lists have that same second moment).
+In particular coming within ε/sqrt(L) of the leading bound forces average squared distance of the normalized spectrum S/sqrt(L) from the three positive cube-root phases to be at most 3ε. No smoothness or maximum-coefficient assumption is needed. This quantitative inverse is stronger than saying that the list has roughly the correct pair-count second moment (all lists have that same second moment).
 
 ## Graph case: forced spectral planes and exact finite optimum
 
