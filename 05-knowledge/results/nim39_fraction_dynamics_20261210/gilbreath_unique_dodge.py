@@ -93,6 +93,33 @@ def primes(limit):
     return [p for p, ok in enumerate(sieve) if ok]
 
 
+def local_control():
+    # X on row 8 of the consecutive-prime example in the companion file.
+    from gilbreath_dodge_locations import prime
+
+    q = [a for a in range(12275021753, 12275021834, 2) if prime(a)]
+    assert len(q) == 10
+    bins = [(p+1)//6 for p in q]
+    odd, valid = [], []
+    for m in range(1 << len(q)):
+        y = [6*b - 1 + 2*((m >> i) & 1) for i,b in enumerate(bins)]
+        if any(p % 5 == 0 for p in y) or any(a >= b for a,b in zip(y,y[1:])):
+            continue
+        rows = [[(b-a)//2 for a,b in zip(y,y[1:])]]
+        for _ in range(8):
+            r = rows[-1]
+            rows.append([abs(b-a) for a,b in zip(r,r[1:])])
+        if rows[-1][0] % 2:
+            changes = tuple(i for i in range(len(q)) if q[i] != y[i])
+            odd.append(changes)
+            for k in range(1,9):
+                if all(h % 3 == 1 for h in rows[k-1]):
+                    valid.append((changes,k))
+    assert set(odd) == {(), (3,), (7,), (3,7)}
+    assert valid == [((),2)]
+    print('odd histories, unique (flipped sites, entrance)', len(odd), valid)
+
+
 def wheel_check():
     wheel = primes(359)[2:]
     f = Fraction(1)
@@ -124,4 +151,5 @@ def wheel_check():
 
 if __name__ == '__main__':
     binary_check()
+    local_control()
     wheel_check()

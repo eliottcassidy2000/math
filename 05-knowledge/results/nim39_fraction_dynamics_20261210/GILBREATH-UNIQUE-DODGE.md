@@ -79,6 +79,14 @@ Consequently with the growing sieve and $K\le c'\log N$ for sufficiently small a
 
 This is the link to [Rule 30's unique plateau continuation](RULE30-NIM-PLATEAU.md). There a deficient observation at fixed width constrains the next center bit forward in time. Here it is a fixed later history that forces earlier odd choices, or a packet that forces the neighboring bin signs outwards. In each case a discrepancy can discard a proposed continuation. **OPEN** is proving the real sequence must incur one. The available upper bound on entrance depth is $n^{17/30+o(1)}$, much larger than logarithmic, and even a unique admissible reconstruction may be the true tape. The binary choices are not automatically free integer moves.
 
+## A uniquely reconstructed three that dodges both ties
+
+**FINITE-EXACT.** Take the ten vertices supporting $X$ on row eight of the [two-dodge block](GILBREATH-DODGE-LOCATIONS.md#two-consecutive-dodges-on-primes), from 12,275,021,753 to 12,275,021,833. Keep just their ordered bins. Strict ordering fixes the last twin pair. Excluding multiples of five leaves only sites $1,3,7$ unlocked, counting from zero. The odd apex reads sites $0,1,8,9$ since $9=1001_2$, so it fixes site 1.
+
+The four remaining histories differ from the actual one by flipping any subset of $\{3,7\}$. Demand an all-one residue row $A(k-1)\bmod3$ at **some** date $1\le k\le8$, without specifying a source, a direction or an entrance date. The only surviving pair is the real orientation with $k=2$. Its row one is $(1,1,4,1,1,4,1,4)$. Each of the other three histories has integer apex one, which is impossible after any such residue row. The checker tries all $2^{10}$ sign words and all eligible dates.
+
+Thus even a completely unique orientation and entrance, obtained without supplying the direction word, allow the two actual tie dodges. The block is a consecutive-prime example away from the global wall. This separates two obstacles. The [rough-pattern construction](../../../research/zeckendorf-ferrers-typical-chambers-and-gilbreath-color-transfer.md) allows arbitrary finite parity words when the labels can move between bins. Here the bins are fixed and even the **unique** survivor can be the problematic local word. A proof must exploit a condition beyond uniqueness, such as incompatibility with the earlier wall all the way back to 3.
+
 ## Reproduction
 
 **FINITE-EXACT.** Run `python3 -B gilbreath_unique_dodge.py`. The [checker](gilbreath_unique_dodge.py) takes all words and all unlocked sets at lengths 2 through 10. It checks 174,251 pairs of odd histories, the distance minima, all 2,044 sets against direct support enumeration and 166,894 reachable prefix tests with the exterior bits of one reference history fixed per set. It computes the wheel threshold by rational arithmetic.
