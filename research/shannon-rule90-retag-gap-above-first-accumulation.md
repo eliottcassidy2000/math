@@ -1,0 +1,19 @@
+# The first Rule 90 retag rate above 3/2 is 43/27
+
+Work in the compressed one-parity finite seed model and use the four-child rule and equality classifications from [Heraclitus](https://github.com/eliottcassidy2000/math/blob/1961d48917bfb28ad6fa89ebb3e6c025db460564/research/heraclitus-rule90-retag-spectrum-first-accumulation.md). Write α for the coefficient of 3^k, with α(0)=0; nonzero seeds have minimum 1, and its equality class is z^a(1+z)^b. The next rate is 4/3, attained exactly by such a factor times (1+z+z²)^(2^j). [Neményi](https://github.com/eliottcassidy2000/math/blob/9ea5be0847ebda79d119908373af3dd530e7eaf6c/research/nemenyi-rule90-complete-low-retag-spectrum.md) describes the full ladder below 3/2. The notation J,H below just distinguishes the two middle sums.
+
+**Theorem.** No value lies in [3/2,43/27). The seed 1+z²+z⁵ attains 43/27.
+
+Take P=E(z²)+zO(z²), and set H=E+O, J=E+zO. The four child values average with divisor 3. If one child vanishes, the other three have equal rates, and the parent's value descends to a smaller-degree child, unless already at degree ≤1. With four nonzero children, the key two exclusions are:
+
+1. **Exactly three minimum children cannot cross 3/2.** Put w=1+z. After removing a common z and w power, any three nonzero S-units adding to zero are {1,z^h,w^h} with h a power of two. Indeed at most one normalized term is divisible by z and at most one by w; they must be different, as otherwise the other two terms would both be 1. Then the sole equation is 1+z^h=w^h and binary expansion forces h to be a power of two. If the missing child is J, apply this to (E,O,H); if H, to (E,zO,J); if E, to (H,J,wO); if O, to (J,zH,wE). In each case the exceptional child is, up to multiplication by S-unit factors, A+zB for two distinct members A,B of the listed triple. This follows directly from J=E+zO, zH=zE+zO, wE=zH+J, and zwO=zJ+zH. The six polynomials A+zB reduce by monomial shifts and reversing coefficients to four forms:
+```
+B_+(h)=1+z^(h+1),  B_-(h)=1+z^(h−1),
+T_+(h)=1+z+z^(h+1),  T_-(h)=1+z+z^h.
+```
+For the missing O one can also check explicitly: with A=J,B=zH and wE=A+B, the identity zwO=zA+B holds because z(J+H)=zwO. Reversal preserves the weights at each time, since w is reciprocal. For all four forms the rate at h≥2 equals 1 plus one third of the rate of the same form at h/2, directly by decimation; base rates at h=1 are 1,0,4/3,1, respectively. Hence all exceptional child rates are below 3/2 and so is the parent.
+2. **Two runner-up children force all four children to be nonminimal.** Evaluate the four linear forms E,O,E+O,E+zO modulo Q=1+z+z², in the field of order four. Every pair of the four forms has nonzero determinant because z and z+1 are units there. If two child values are 4/3, both corresponding polynomials vanish modulo Q by the equality classification. Thus all four vanish modulo Q. None can be a minimum seed.
+
+Now an all-four node above the first accumulation point needs at least two nonminimal children. Three or more give ≥(1+3·4/3)/3=5/3. Exactly two cannot both equal 4/3, by exclusion 2; hence their rates are at least 4/3 and 13/9. The parent is therefore at least (2+4/3+13/9)/3=43/27. The children of 1+z²+z⁵ have values 1,1,4/3,13/9, giving equality.
+
+An exact bit-polynomial census through degree 19 had the same first value above 3/2. The proof uses only symbolic decimation. The [two-spike carry clock](https://github.com/eliottcassidy2000/math/blob/3ae3a02d62c1657128bb51de141ef05c976a48e5/research/euler-rule90-two-spike-exact-overlap-budget.md) provides a separate exact time-domain read; the [synchronized-chart theorem](https://github.com/eliottcassidy2000/abstract-structures/blob/80a7af711951432260ae5e6e09f355711d12f401/research/shannon-sum-layer-three-synchronized-charts.md) is another instance where three simple views constrain the fourth. None of these rate results implies a prime-wall estimate.
