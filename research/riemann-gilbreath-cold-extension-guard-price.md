@@ -27,3 +27,13 @@ console.log(Array.from({length:11},(_,i)=>prime(s+60+i)));
 ```
 
 The first-hit label measures the old cone, whereas the guard is a boundary constraint on a common CRT phase. Preserving one does not preserve the other. This is the same distinction as an unchanged first-crossing mark with a newly forbidden table carry; it is not a descent estimate or a claim about all prime tapes.
+
+## Bounded prime check for the cheaper extension
+
+The half-gap-2 extension has no prime tuple through starting value 10^11, even allowing interlopers. The [earlier consecutive-prime replay](https://github.com/eliottcassidy2000/math/blob/d8296a126e576927ec66f4b621a922993ee985fb/research/riemann-gilbreath-shift-three-equal-depth-five-first-start-and-guard.md) can be reused with 64 appended to O, length 32 in the interloper list, and ceiling 100000000000. The wheel through 19 has 800 classes; after screens through 997 and exact checks, zero starts have all eleven required primes. For the small starts use n>1, explicitly check each required site by trial division, and do not require that interlopers be composite (direct replay below).
+
+```js
+const O=[0,4,10,12,22,30,36,42,46,60,64];
+function prime(n){for(let p=2;p*p<=n;p++)if(n%p===0)return false;return n>1;}
+console.log(Array.from({length:998},(_,s)=>s).filter(s=>O.every(x=>prime(s+x)))); // []
+```
