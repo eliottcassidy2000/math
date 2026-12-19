@@ -8,7 +8,7 @@ The [degree-at-most-three exclusion](https://github.com/eliottcassidy2000/math/b
 (−9,9,6,−4)
 (5,−7,−4,3)
 ```
-Balance the other hub with (1,0,2,0). Every leaf is a unit, and 1 plus the sum of any subset of leaves is a unit. Those are exactly the bonds, up to complementation. In particular the witness gives an upper bound independently of any exceptional-unit completeness result.
+Balance the other hub with (1,0,0,0). Every leaf is a unit, and 1 plus the sum of any subset of leaves is a unit. Those are exactly the bonds, up to complementation. In particular the witness gives an upper bound independently of any exceptional-unit completeness result.
 
 Within this *particular quartic*, five leaves are optimal. Reuse the [complete 162-element menu and exact norm routines](https://github.com/eliottcassidy2000/math/blob/d9b4a13ca66fd6b41e82349c8a2013ec7fdc2356/research/lenstra-discriminant-725-exact-ten-and-affine-packs.md), using its published count as the completeness input. Normalize one hub to 1. Let V be the negatives of all exceptional units. Enumerate unordered leaf multisets, retaining repetitions, and reject an extension if it creates any nonunit shifted sum. After 0 through 6 leaves the numbers are 1,162,2932,5848,1800,184,0. Thus K2,6 cannot work in this ring; other quartic fields are not excluded.
 
