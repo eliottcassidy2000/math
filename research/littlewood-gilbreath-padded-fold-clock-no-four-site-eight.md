@@ -1,0 +1,15 @@
+# Padded Gilbreath rows: the early period doubling that cannot happen
+
+In a finite nonnegative integer row of length L with a zero padded on its right, update all L sites by absolute adjacent differences. This is the finite state evolution used in the [fixed 130-prime-prefix certificate](https://github.com/eliottcassidy2000/math/blob/c6f5ed00467bbc53eb5fc342103fef29c2d9bc57/research/gilbreath-fixed-pair-signed-alias-pinned-130-primes.md). The cap H is preserved. Its eventual periods are powers of two, and **for L≥4 the period divides 2^(L−2)**, one doubling fewer than the general triangular Lipschitz estimate. The stronger binary Pascal bound does not hold for unrestricted heights: (4,7,20,15,6,15) has eventual period 16 rather than at most 8.
+
+A periodic driving suffix of period P induces a P-step stroboscopic map on its new left coordinate, a composition of folds y↦|y−c|. This is 1-Lipschitz. On any finite periodic orbit it preserves all distances, because a strict decrease could never be repaired before returning. An isometry of a finite subset of the line has order at most two. Thus each successive coordinate can keep or double the suffix period, and each suffix settles within at most H additional P-step return blocks once its own right suffix is periodic.
+
+## Why four sites cannot have period eight
+
+In a recurrent suffix the rightmost site is a constant h. Its left neighbor alternates between a and b=h−a with 0≤a≤b (choose the time phase this way); if a=b there is no doubling at that site. If the three-site suffix period is at most two, four sites have period at most four by the general rule. Otherwise the third site has a two-cycle for f_b∘f_a, where f_c(y)=|y−c|. On [0,a] this return is y↦y+b−a, on [a,a+b] it is h−y, and above a+b it is y−a−b. The only possible nontrivial two-cycle is in the reflection interval: a distance-preserving two-cycle cannot span a strict corner of the map, and translation on an interval cannot give a two-cycle. Both endpoints therefore lie in [a,b]. Its four successive heights are
+
+    x, x−a, h−x, b−x    with a≤x≤b.
+
+Thus the return map on the fourth site is G_v∘G_u where u=x−a, v=b−x and G_u=f_u∘f_(u+a). On [0,a], G_u(y)=a−y independently of u. For y>a, direct inspection of the folds gives G_u(y)≤y−a. If a>0 every trajectory enters [0,a] and the composite is the identity there. If a=0 both factors satisfy G_u(y)≤y everywhere, excluding a nontrivial two-cycle again. Hence the fourth site cannot double the period four. Subsequent sites can only double once per coordinate, proving the improved bound.
+
+For the displayed six-site example, the exact suffix periods from length one through six are (1,2,4,4,8,16), with transients (0,0,5,6,7,7). At time seven the full row is (1,1,4,0,9,15) and first returns sixteen steps later. These assertions are direct iterations of the stated absolute-difference map. They distinguish the integer collar clock from its parity shadow without making a claim about the next prime or the Rule 30 center.
