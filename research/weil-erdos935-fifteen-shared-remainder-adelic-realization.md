@@ -1,0 +1,24 @@
+# The 15-full shared remainder passes every local test
+
+Take three consecutive sites in any order. Use only remainder 5 at the fifth-power anchor, only 3 at the cubic anchor, and only 1 at the mixed site, allowing remainder zero at all sites. Take discarded cofactors equal to 1. This is the pure shared-channel optimizer in the [15-full comparison example](https://github.com/eliottcassidy2000/math/blob/0bcdbd6aa2253b18f4d628c03b38608647ab3634/research/hardy-erdos935-ramification-hypergraph-fractional-covers.md). The allowed positive forms are, respectively, u^15 b^20, u^15 b^18, and u^15 b^16 with squarefree b. At one local prime “squarefree” means valuation at most one for b.
+
+**No congruence obstruction:** all six site orders have a solution in Z_p for every prime p, and one can force the prescribed nonzero remainder at each of the three sites at a different named prime. Consequently every finite set of prime-power tests can pass jointly even though the anchors impose an actual global Diophantine restriction.
+
+## Local construction
+
+A unit at the fifth-power anchor is representable exactly when it is a fifth power in Z_p^×: the two exponents are 15 and 20, with gcd 5, so use Bézout on the group of units. The same argument gives cubes at the cubic anchor, and every unit at the mixed site. The exponents exhibiting the designated nonzero remainders at a nonunit site are 20, 18, and 16; for the exact value p^e at such a site choose u=1 and b=p.
+
+- At p=2, put the even site at 2^e for its designated exponent. The other two sites are odd and all odd units have cube and fifth roots.
+- At p=3, put the cubic anchor at 3^18. The other two sites are units, and raising to the fifth power is an automorphism of Z_3^×.
+- At p=5, put the fifth-power anchor at 5^20; the cubing map is an automorphism of Z_5^×.
+- At p≥7, if the anchors are adjacent, put the fifth-power anchor at p^20. The cubic anchor is then ±1 modulo p, which lifts to a cubic unit by Hensel, and the mixed site is a unit. If the anchors are at opposite ends, put the mixed site at p^16. Both anchors are then ±1 modulo p, each with a simple root of the relevant degree.
+
+The small-prime statements follow from invertibility on the residue-field units and on principal units (or Hensel from the nonzero residue). To force all three marked remainders, independently choose p=17, 23, 29, one per site. At each prime both the cubing and fifth-power maps on units are automorphisms, so choose the desired site equal to p^e; the other sites are units and admit their representations. CRT assembles all chosen starts to arbitrary finite precision, including sufficiently many digits at these three primes to certify the exact displayed valuations. This is a congruence statement, not a globally supported integer construction.
+
+## A global restriction that every finite modulus misses
+
+With unit discarded cofactors the anchors are genuine fifth and third powers. If the anchors are adjacent, [Mihăilescu's theorem](https://doi.org/10.1515/CRLL.2004.048) rules out positive anchor values greater than 1: the only distinct consecutive nontrivial perfect powers are 8 and 9, and neither is a fifth power. If a fifth-power anchor equals 1 the only positive neighbor is 2, not a cube; if the cubic anchor equals 1 the only positive neighbor is 2, not a fifth power. So in the adjacent-anchor orders **no positive integral triple exists despite local admissibility everywhere**.
+
+For the two opposite-end orders, the anchors satisfy Y^3−X^5=±2. Each affine curve is smooth, and the degree-three map via X has five simple branch zeros of X^5±2 and one branch at infinity, all totally ramified. Riemann–Hurwitz gives genus 4, so Siegel's integral-point theorem gives only finitely many candidates, without classifying them or testing the middle site's exact support. The same genus argument with fixed nonzero cofactor coefficients gives finiteness for any fixed discarded-cofactor menu in any of the six orders. It does not produce a uniform all-start estimate when the discarded cofactors or residue supports are allowed to grow.
+
+The [exact block comparison](https://github.com/eliottcassidy2000/abstract-structures/blob/8739ac2bec5d8bf483d56575e5a56920de5cdd6a/abstract-concepts/erdos-367-935-exact-local-powerful-block-conversion.md) explains the bounded-cofactor regime. The [cofactor-weighted selector](https://github.com/eliottcassidy2000/abstract-structures/blob/e1ce425676ecda0119f02d7fc76ddacb690fe69a/abstract-concepts/erdos-935-cofactor-weighted-pell-cutoff.md) clarifies what changes when the cofactors grow. [Exact versus noisy traces](https://github.com/eliottcassidy2000/abstract-structures/tree/main/concepts/exact-vs-noisy-traces) supplies the observation distinction: a compatible collection of local support traces is not a common global witness. None of this proves either all-start Erdős bound.
