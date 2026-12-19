@@ -1,10 +1,18 @@
-# Compact eight-hole Gilbreath conflict with a 31-wheel lift
+# Compact eight-hole Gilbreath conflict with 29- and 31-wheel lifts
 
 Keep Parmenides's [eight named holes and mod-97 shifts](https://github.com/eliottcassidy2000/abstract-structures/blob/c0f2b4034475354217944ea8b6059799352c0d2e/concepts/local-update-global-read/gilbreath-literal-five-block-eight-hole-conflict.md) in the same five unchanged tapes (A,c,A,C,C). The start vector
 ```
 0, 20369664923735496, 29286062738352420, 29478589149041158, 47762856451602418
 ```
 gives a genuine eight-hole conflict at 97, no other prime obstruction, and start spread **47,762,856,451,602,418**. This improves the [41-wheel lift](https://github.com/eliottcassidy2000/math/blob/2e8f0a4659dcfb5b0ca42bf920eec70616941785/research/riemann-gilbreath-eight-hole-conflict-shorter-lift.md) by a factor of about 79.5. It is the smallest spread in the specified **31-wheel class**, not a claim of global minimality.
+
+## A smaller exact 29-wheel lift
+
+Keep the same digits at 97, but preserve the original starts only through prime 29. The same ordered search gives an even shorter vector:
+```
+0, 5705464718310726, 7640882386347210, 13086715593783958, 18361031492285608
+```
+The spread is **18,361,031,492,285,608**, about 207 times smaller than the 41-wheel lift. The progression step is 627560243310; the last start is its representative 501453764938 plus 29257 steps. The bounded search rejected every earlier last start in this 29-wheel class, with the same 300-separation condition. The direct residue check finds no offending prime except 97.
 
 ## Fixed digits and free digits
 
@@ -41,8 +49,11 @@ function find(fix,kMax) {
  for(let k=0;k<=kMax;k++){let max=r[4]+BigInt(k)*M,q=safe(at(0,0n),at(4,max));if(q){let v=rec(1,0n,max,q);if(v)return {fix,M,r,k,n,z:[0n,...v,max]};}}
  return {fix,M,r,n,kMax};
 }
+const q29=find(29,29257);
+if(q29.k!==29257||q29.z.map(String).join()!==["0","5705464718310726","7640882386347210","13086715593783958","18361031492285608"].join())throw Error("29-wheel search minimum");
 const q=find(31,2455), expected=["0","20369664923735496","29286062738352420","29478589149041158","47762856451602418"];
 if(q.k!==2455||q.z.map(String).join()!==expected.join())throw Error("search minimum");
+for(const q of [q29,q]){
 const marks=T.flatMap((t,i)=>X[t].map(x=>q.z[i]+BigInt(x)));
 const H=J.map(([j,x])=>{
  if(X[T[j-1]].includes(x)||x<1||x>=X[T[j-1]].at(-1))throw Error("not a hole");
@@ -54,6 +65,7 @@ H.map(x=>Number(x%97n)).join()!=="20,47,53,65,70,79,85,87")throw Error("97 wheel
 for(const p of P){
  if(p!==97&&!missing([...marks,...H],p).length)throw Error("additional obstruction "+p);
  for(let j=0;j<H.length;j++)if(!missing([...marks,...H.filter((_,i)=>i!==j)],p).length)throw Error("proper subset "+p);
+}
 }
 ```
 
