@@ -1,0 +1,19 @@
+# The dyadic axial shadow, and independence from the ternary shadow
+
+Continue the [ternary closure](riemann-pollock-345-rotations-full-ternary-closure.md) and the [dual solid FCC/BCC rotation model](riemann-pollock-dual-solid-pythagorean-switch-gap-spectrum.md). These are statements about finite reductions of words in rational rotations. They do not guarantee that intermediate FCC points are integers.
+
+## Exact 2-adic group
+
+In each coordinate plane an axial primitive Pythagorean rotation has cosine ±1 mod 8 and sine 0 or 4 mod 8, by the primitive opposite-parity parametrization. Its 2-adic closure in SO(3,Z₂) therefore lies over the group of 32 mod-8 matrices: diagonal signs of product +1 and three symmetric off-diagonal bits (each 0 or 4). Multiplication just multiplies the signs and XORs the bits. Conversely the 15–8–17 block has cosine 15/17=−1 mod 8 and sine 8/17=0, giving the plane sign. The 3–4–5 block has cosine −1 mod 8 and sine 4; multiplying by the plane sign gives a single off-diagonal bit. The three planes generate all 32.
+
+No deeper 2-adic restriction remains on this group. The square of the 3–4–5 block has cosine −7/25=1 mod 16 and sine 24/25 with valuation 3. For each j≥3, its 2^(j−3)-th power is I+2^j uJ mod 2^(j+1) with u odd and J the plane skew generator. Any *2-adic orthogonal* error of the form I+2^j A has A skew mod 2, with diagonal zero: off diagonals follow from orthogonality mod 2^(j+1), and the unit column norm mod 2^(j+2) forces its diagonal. The three plane corrections span this kernel. Starting mod 8, correct one bit at a time. This statement uses the reductions of genuinely 2-adic orthogonal matrices, not all possibly nonliftable solutions of the raw orthogonality equations over a finite even modulus.
+
+## Mixed FCC vectors
+
+For two integer vectors of exactly the same norm and with two odd coordinates in the same named positions, one can be carried to the other at any dyadic precision by rotation words. The even coordinate has the same residue mod 4 from the norm mod 8. Choose diagonal signs to match both odd positions mod 4; use the even position to keep determinant +1. Matching mod 8 now requires either flipping both odd coordinates by 4 or neither, since each flip changes the norm by 8 mod 16, whereas changing the even coordinate by 4 does not. Use the bit for the odd-odd plane for the simultaneous flip and an odd-even plane bit to adjust the even coordinate alone. Beyond mod 8, the next error e is perpendicular to the current vector v mod 2 by exact equality of norms and expansion modulo 2^(j+2). Since v is primitive, a zero-diagonal skew matrix sends v to e: choose u·v=1 and use e u^T−u e^T. Thus every later bit can be matched.
+
+## Two primes at once
+
+At any prescribed precision the dyadic word can be made the identity at 3: replace the (a,b)=(2,1) and (4,1) parametrizations by (2,b) and (4,b) with b=1 at the prescribed dyadic precision and b=0 at the prescribed ternary precision. CRT supplies positive odd b, so these are primitive and have odd unit denominators at both primes. They make exactly the selected dyadic rotations and are identity at 3. Conversely use (1,b) with b=0 at the prescribed dyadic precision and b=2 mod 9. Its block is dyadically identity and is a quarter turn mod 3. Its cosine has valuation 1 at 3, and its sine is a unit, so the fourth power has off-diagonal valuation exactly 1 (use sin(4θ)=4 sinθ cosθ(cos²θ−sin²θ)); the same lifting proof as before now generates every ternary layer. Concatenating both words gives independent local choices.
+
+Hence at exactly equal norm and in the mixed sheet, compatibility is just the named parity support at 2 and the normalized support count at 3. The two local repairs can use a common rational word. Genuine integer coincidence constraints still have to be enforced at all primes at each step, as does positivity. This local theorem does not settle an integer chain or Pollock coverage.
