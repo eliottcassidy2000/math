@@ -11,3 +11,10 @@ For a window starting at qB+r, 0≤r<B, its B-block indices are q or q+1, since 
 All four pairs are realized using a'=0 or 1: the singleton Pascal row provides the first three by translation, and the row 11 provides the last. Choose a new q' of the same parity as q so the two even high addresses are the desired adjacent pair positions, and retain r and b. The low polynomial and its projection against the pair are unchanged. The new time a'B+b is at most 2B−1. This marks the shift as well as the digit, so a pair can be moved even when the window crosses a block boundary. Comparing a second local rule simply asks whether any neighborhood on which its table differs appears in the Rule 90 orbit; a first such occurrence causes the first difference one step later.
 
 This is a parity/Pascal control for the user’s automata and Gilbreath comparison. It does not extend to the integer absolute-difference dynamics, nor to a Rule 30 column held fixed in space.
+
+
+## Rule 150: all finite seeds and all spatial windows by row 4B−1
+
+Replace the high polynomial by (1+X^B+X^(2B))^a. The same support argument yields four consecutive high coefficients, now with no forced zero parity. For the single-seed polynomial (1+X+X²)^a there are exactly 14 four-bit words: all except 1001 and 1111. At even a the row is supported on one parity, excluding both. At odd a, if c is the lower row, each odd site is c_j and the even site between c_{j−1} and c_j is c_{j−1} XOR c_j. For either word the supposed two neighboring odd readings contradict this XOR. The other 14 occur already in rows 0,1,2,3, including windows extending into the zero exterior: these rows have polynomials 1, 1+X+X², 1+X²+X⁴, and 1+X+X³+X⁵+X⁶. Thus a'=0,1,2,3 and a new high address reproduce the four-bit pattern, giving the bound 4B−1.
+
+This spatial theorem is different from the [stationary temporal Rule 150 horizon](https://github.com/eliottcassidy2000/abstract-structures/blob/14e427d9cf842fb598baf9584f15da2234181d89/abstract-concepts/gauss-rule150-common-window-linear-replay-horizon.md): there the cut is at one fixed spatial site and the interval runs in time.
