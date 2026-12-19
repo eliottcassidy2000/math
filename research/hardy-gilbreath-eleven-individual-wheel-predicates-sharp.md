@@ -71,3 +71,65 @@ const decode=x=>Array.from({length:27},(_,i)=>[1+(i/3|0),P[i%3],x&(1<<i)]).filte
 return {peak,peakMasks,by,clauses,clauseCount:clauses.length,best,solutions:solutions.map(decode)};
 })());
 ```
+
+
+## Wider menu: later cuts help, larger primes alone do not
+
+Keep the same cap and measured colors.
+
+| Last allowed cut | Testing primes | Minimal splice masks | Exact minimum predicates | Optimal banks |
+| ---: | :--- | ---: | ---: | ---: |
+| 9 | 3, 5, 7, 11, 13, 17, 19 | 127 | 11 | 71 |
+| 12 | 3, 5, 7 | 203 | 9 | 9 |
+| 12 | 3, 5, 7, 11, 13 | 252 | 9 | 47 |
+
+For example, the three-prime nine-test bank is mod 3 at cuts 2, 4, 5, 7, 10, 12; mod 7 at cuts 3, 8; and mod 5 at cut 8. Each bank in this three-prime optimum uses cuts 10 and 12 mod 3. Adding the two larger primes makes cut 12 modulo 3 optional at the same count. Each line has separately verified early upper bounds and splice lower bounds. This compares adding *locations* with adding *labels*, not the unrestricted prime-wheel problem.
+
+```js
+function wider(maxCut,primes,splice) {
+function primePanel() {
+ const marked=[], composite=new Uint8Array(90000);
+ for(let p=2;marked.length<8194;p++) if(!composite[p]) {
+   marked.push(p); for(let q=p*p;q<composite.length;q+=p) composite[q]=1;
+ }
+ if(marked.at(-1)!==84053) throw Error("wrong panel");
+ return marked.slice(2).map((p,i)=>(p-marked[i+1])/2);
+}
+const N=8192, D=64, P=primes, actual=primePanel();
+
+const step=(old,u)=>{const d=[u];for(let j=0;j<Math.min(old.length,64);j++)d.push(Math.abs(d[j]-old[j]));return d;};
+function add(bank,m){for(const b of bank)if((b&m)===b)return;for(let j=bank.length-1;j>=0;j--)if((bank[j]&m)===m)bank.splice(j,1);bank.push(m);}
+let L=new Map([["|3|0",{d:[],p:3,bad:false,M:[0n]}]]), actualD=[], peak=0, peakMasks=0, by=[];
+for(let n=1;n<=(splice?66:65);n++){
+ actualD=step(actualD,actual[n-1]);let next=new Map;
+ for(const {d,p,bad,M} of L.values())for(let u=actualD[0]%8||8;u<=36;u+=8){
+  const a=step(d,u);if(a.some((x,j)=>j&&j!==n-1&&((x-actualD[j])%8)))continue;
+  let z=p+2*u,m=0n,b=bad||(n<=65&&a.at(-1)>1);
+  if(n<=maxCut)for(let h=0;h<P.length;h++)if(z!==P[h]&&z%P[h]===0)m|=1n<<BigInt(P.length*(n-1)+h);
+  if(n>=maxCut)z=0;
+  const key=String.fromCharCode(...a)+"|"+z+"|"+Number(b);
+  let v=next.get(key);if(!v){v={d:a,p:z,bad:b,M:[]};next.set(key,v);}
+  for(const q of M)add(v.M,q|m);
+ }
+ L=next;const k=Array.from(L.values(),v=>v.M.length).reduce((a,b)=>a+b,0);peak=Math.max(peak,L.size);peakMasks=Math.max(peakMasks,k);if(n%10===0)by.push([n,L.size,k]);
+}
+const clauses=[];for(const v of L.values())if(v.bad&&(!splice||v.d.every((x,j)=>x===actualD[j])))for(const m of v.M)add(clauses,m);
+if(clauses.includes(0n))throw Error("all tests insufficient");
+let solutions=[],best=11;const seen=new Set;
+function walk(mask){if(seen.has(mask))return;seen.add(mask);
+ const rem=clauses.filter(c=>!(c&mask));const w=mask.toString(2).replace(/0/g,"").length;
+ if(!rem.length){if(w<best){best=w;solutions=[];}if(w===best&&!solutions.includes(mask))solutions.push(mask);return;}
+ if(w>=best)return;
+ rem.sort((a,b)=>a.toString(2).replace(/0/g,"").length-b.toString(2).replace(/0/g,"").length);
+ for(let r=rem[0];r;r&=r-1n)walk(mask|(r&-r));
+}
+walk(0n);
+const decode=x=>Array.from({length:maxCut*P.length},(_,i)=>[1+(i/P.length|0),P[i%P.length],x&(1n<<BigInt(i))]).filter(v=>v[2]).map(v=>v.slice(0,2));
+return {peak,peakMasks,by,clauses:clauses.map(String),clauseCount:clauses.length,best,solutions:solutions.map(decode)};
+}
+for(const [last,ps] of [[9,[3,5,7,11,13,17,19]],[12,[3,5,7]],[12,[3,5,7,11,13]]]){
+ const a=wider(last,ps,false), b=wider(last,ps,true);
+ if(a.best!==b.best || a.solutions.length!==b.solutions.length)throw Error("bounds differ");
+ console.log({last,ps,minimum:a.best,banks:a.solutions.length,spliceMasks:b.clauseCount});
+}
+```
