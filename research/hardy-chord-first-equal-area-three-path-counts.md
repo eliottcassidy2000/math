@@ -36,3 +36,15 @@ const verify=(s,R)=>{
 const want=[[149,"915908645","3967545106"],[149,"915908647","3966760738"],[149,"915908649","3966760738"]];
 if(JSON.stringify(W.map(s=>verify(s,16)))!==JSON.stringify(want))throw Error("witness");
 ```
+
+## The next odd radius also wins
+
+The same exact search, split into area bands to bound memory, finds a second certificate at R=17, area 153. These full words give H=2,616,312,451, 2,616,312,453, 2,616,312,455, respectively, by the same direct coordinate and inversion replay.
+
+```
+0101110100011011000111001100101001
+0101011010101011100001101100110001
+0101011001010110101110011000110001
+```
+
+Here the three A+B values are pairwise distinct (13,441,931,886; 13,544,211,910; 13,551,631,302), so neither consecutive +2 gap is preserved by the ordinary symmetric collar. Thus the phenomenon occurs on both radius parities, but these two witnesses alone do not imply persistence on either parity.
