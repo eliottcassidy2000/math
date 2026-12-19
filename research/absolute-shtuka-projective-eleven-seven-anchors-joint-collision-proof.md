@@ -1,6 +1,6 @@
-# Correct-scale joint projective collisions force one of seven incumbent anchors
+# Correct-scale joint projective collisions force one of eight incumbent anchor types
 
-The product of the eleven-column incumbent is **179,192,721,899,520,000,000**. At that scale the old first-split proof does not establish seven anchors. A stronger argument **does**: it combines Euler's [second-digit flags](./absolute-shtuka-projective-eleven-second-digit-anchor-screen.md) with a compulsory overlap between the 5- and 7-collision triangles. Every frame at or below the incumbent product contains one of the seven triangle types of product at most six. These types all occur in the incumbent. Thus the unrestricted search reduces to eight replacements in a suitable integral chart. This is not itself an eight-replacement exclusion.
+The product of the eleven-column incumbent is **179,192,721,899,520,000,000**. At that scale the old first-split proof does not establish seven anchors. A stronger argument **does**: it combines Euler's [second-digit flags](./absolute-shtuka-projective-eleven-second-digit-anchor-screen.md) with a compulsory overlap between the 5- and 7-collision triangles. Every frame at or below the incumbent product contains one of eight triangle types occurring in the incumbent: seven types of product at most six, or (1,2,5) of product ten. Thus the unrestricted search reduces to eight replacements in a suitable integral chart. This is not itself an eight-replacement exclusion.
 
 ## The actual overlap cannot be thrown away
 
@@ -25,7 +25,7 @@ The replay checks all subsets by their lcm. The 27-flag is warranted in all thre
 
 Suppose no incumbent anchor occurs. The previous [multiplicity argument](./absolute-shtuka-projective-eleven-missing-anchor-multiplicity-screen.md) leaves only products 7,8,9,10 below eleven, bounded in number by 3+v₇(k), v₂(k), v₃(k), 5+v₅(k), with P=Bk and B=66,367,674,777,600,000. For t=7,8,9,10 the true value divided by the claimed pointwise expression is respectively 6/11,2/3,6/11,2/3. Multiply the flags, joint gain and these downward corrections. The result is strictly greater than (Bk)^9 at **every** integer k from 1 through 2700, verified below entirely by integer comparisons. But the exact product over triangle products is P⁹. Contradiction.
 
-The seven known types all occur in the incumbent and have determinant-magnitude triples (1,1,k) with 1≤k≤6 or (1,2,3). Each has a unit pair and is determined up to the allowed integral transformations by those magnitudes. Thus a competitive eleven-frame has a three-direction overlap with the incumbent in some chart. Combined with the seven-replacement theorem, any strict improvement must be in the remaining eight-replacement cases.
+The eight known types all occur in the incumbent and have determinant-magnitude triples (1,1,k) with 1≤k≤6, (1,2,3), or (1,2,5). The proof forces *one of these eight*, not necessarily a triangle of product ≤6. Each has a unit pair and is determined up to the allowed integral transformations by those magnitudes. Thus a competitive eleven-frame has a three-direction overlap with the incumbent in some chart. Combined with the seven-replacement theorem, any strict improvement must be in the remaining eight-replacement cases.
 
 ```js
 const flags=[[2,12,11],[5,15,12],[7,14,12],[16,4,3],[9,3,2],[27,18,11],[35,2,1]];
