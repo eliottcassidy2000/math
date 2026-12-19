@@ -1,0 +1,15 @@
+# Largest-prime profiles along the optimal powerful-window face
+
+Combine the [Dickman face tilt](https://github.com/eliottcassidy2000/math/blob/17e04582e4ef3ece573b916a997d1e2e8cc93570/research/erdos-powerful-prime-truncation-dickman-face-tilt.md) with the [joint transverse and inactive limit](https://github.com/eliottcassidy2000/math/blob/dfd3becff7671266c94ce988f52083ee4b61f779/research/erdos-powerful-cover-forced-zero-limit-mark-sampler.md). Under the **untruncated** simultaneous exceedance law, let Z_i=log P⁺(B_i)/log T for each actual marked site-layer part B_i (take P⁺(1)=1). Then:
+
+* The macroscopic share U is uniform on the optimal face F.
+* Given U, the active Z_i are independent. For a positive share U_i their conditional CDF at η_i>0 is ρ(U_i/(m_iη_i)), where m_i is the least carrier exponent of that layer. Every inactive Z_i tends to zero.
+* The pair consisting of the discrete inactive marks and the active normal fluctuation is independent of (U,Z) in the limit.
+
+Thus a coordinate's largest-prime scale and macroscopic share do not become independent. But dividing by U_i/m_i on the relative interior of F gives independent variables of CDF ρ(1/x) on 0<x≤1, independent of the entire unnormalized boundary data.
+
+## Proof
+
+Keep the signed Euler correction H and the independent carrier factors a_i^m_i in the original normal-integral proof. Applying largest-prime caps to the **true full marks** B_i is valid termwise in that convolution. For each fixed correction atom s and inactive carrier tuple, their prime factors all eventually lie below every cap T^η_i. Since B_i=s_i a_i^m_i, its cap is then equivalent to the matching carrier cap P⁺(a_i)≤T^η_i. This avoids requiring observations of differently truncated systems to have a common Euler factor. The bounded-u Dickman estimate on fixed-width log cells multiplies the density of coordinate i by ρ(U_i/(m_iη_i)). Each factor depends only on the tangential position; fixed normal fluctuations have vanishing effect on that ratio. Bounded tests on the inactive marks, normal variable and face position can be inserted simultaneously. The same untruncated tube and weighted signed-norm bounds justify taking the limits and summing the corrections. Hence the disintegration is the asserted product CDF and unchanged boundary law. Points on the relative boundary have zero face volume unless the face is a single point, in which case all active shares are positive by definition. The zero coordinates have tight integer parts by the boundary law and therefore vanishing Z_i.
+
+As a check, on an edge overlap whose optimal face is a line segment, equal caps tilt the mixing parameter, but the normalized relative largest-prime scales become independent again after dividing by its two site shares. This is a natural-density limit. It does not give a uniform approximation for η_i tending to zero or an extremal bound for #367/#935.
