@@ -23,6 +23,8 @@ If exact gaps are the only reads allowed, fix all eleven indices (0,1,2 and the 
 
 Move the sole anchor from 11 to **347 (cut 67)**. The measured source color representatives through cut 67 sum to 172, exactly (347−3)/2. Since each excess above its positive representative is nonnegative, that one prime anchor fixes **all first 67 half-gaps**, including seven of the eleven required by the fixed certificate: 0,1,2,7,19,38,66. Only four individual gap reads remain: 203,204,664,1942. Thus the same forward proof works with **five total reads** and the same measured colors. Any completion compatible with this enlarged anchor block is still in the already verified eleven-source box, so no heuristic reoptimization is needed. This is also only an upper bound.
 
+A second five-read split is **three anchors and two exact gaps**. Use anchors 347, 1259 and 1279, and read indices 664 and 1942. Between 1259 and 1279 the two relevant half-gaps (203 and 204) have color 1 and positive representative 1 each. Their sum is 10, so both have upper bound 9. The forward check still passes when the former cap 1 at 204 is raised to 9; index 203 already had upper cap 9. Replacing the two remaining exact gaps by their pairs of adjacent endpoint primes gives a **seven-anchor-only** bank: 347, 1259, 1279, 4973, 4987, 16843, 16871 (plus the initially known 3). These are feasible alternatives, not minima.
+
 The eleven-gap-only bank is inclusion-minimal for the exact forward test. Removing its entries in sorted order first causes the verifier to miss wall depths 1,1,2,8,26,61,96,262,262,934,2676 respectively. These are failures of the bound, not necessarily actual counterexamples to the wall condition. Within the gap-only model for this verifier, the first three marked gaps are individually necessary even when *all other 8,191 gaps are read*: at depths 1,1,2 respectively. The eight later gaps need not be individually mandatory with a different bank.
 
 ## Soundness and discovery
@@ -146,6 +148,9 @@ function fast(){
   if(v.ok||v.last!==expected[k])throw Error("inclusion minimality");
  }
  const certificate=verify(source);if(!certificate.ok||certificate.reset!==3070||certificate.max64!==25)throw Error("end or binary reset");
+ source.delete(204);cap[204]=9;
+ if(!verify(source).ok)throw Error("three-anchor split");
+ source.add(204);
  const used=[...source].sort((a,b)=>a-b);
  // A failed removal remains failed as every later test only enlarges the source box.
  return {K,end:p.at(-1),common,used,removed:removals.length, calls,fresh,cells};
