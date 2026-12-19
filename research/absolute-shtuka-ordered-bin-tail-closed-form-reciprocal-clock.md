@@ -6,7 +6,7 @@ F(alpha) = (1+3 sqrt(alpha))/(3(1+sqrt(alpha))³).
 p_opt(alpha) = alpha/(1+sqrt(alpha))².
 ```
 The optimal transition adds exactly one to the inverse square root of the current fraction. In particular
-`F(1/2)=(28 sqrt(2)-39)/3=0.2091389993...`.
+`F(1/2)=(16 sqrt(2)-22)/3=0.2091389993...`.
 There is also a finite-size comparison, uniform for rational 4/A² < alpha <=1 and A>=4: the normalized deficit of the exact rational-bin construction differs from F(alpha) by at most 13/A². This concerns the ordered-bin tail, not all joint Gaussian laws.
 
 ## Exact verification and the clock
