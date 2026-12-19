@@ -77,3 +77,31 @@ for(let i=0;Psmall[i]<=19;i++){
 }
 
 ```
+
+## Finite prime exclusion at the minimum spans
+
+None of the five minimum-span words is realized by consecutive primes with final prime at most **10^14**. For starts above 199, a CRT lift through 31 and the remaining sieve primes through 199 leave, in displayed word order, 6380, 6665, 4028, 3676, and 549 starts. Each has a required site with a base-two strong compositeness witness. This part does not need to enforce consecutiveness. At small starts, the only all-required-prime start is 11 for each depth-12 word. In every case it skips 19 between required sites 17 and 23. The depth-14 word has no all-required-prime small start. Larger spans or larger starts are not excluded.
+
+```js
+function sieve(w,X){
+ const O=[0];for(const x of w)O.push(O.at(-1)+2*x);
+ const pr=n=>{if(n<2)return false;for(let d=2;d*d<=n;d++)if(n%d===0)return false;return true;};
+ const ps=Array.from({length:198},(_,i)=>2+i).filter(pr),G=ps.map(p=>{const D=new Uint8Array(p).fill(1);for(const a of O)D[(p-a%p)%p]=0;return [p,D];});
+ const active=G.filter(x=>x[0]<=31),H=G.filter(x=>x[0]>31);let M=1,V=[0],pass=0;
+ for(const [p,D] of active){const U=[];for(const v of V)for(let j=0;j<p;j++){const z=v+j*M;if(D[z%p]&&z+O.at(-1)<=X)U.push(z);}V=U;M*=p;}
+ function mr(N){let d=N-1n,j=0,a=2n,b=1n;while(!(d&1n)){d>>=1n;j++;}for(;d;d>>=1n,a=a*a%N)if(d&1n)b=b*a%N;if(b===1n||b===N-1n)return true;while(--j){b=b*b%N;if(b===N-1n)return true;}return false;}
+ const probable=[],small=[];
+ for(let z=3;z<=199;z+=2)if(O.every(o=>pr(z+o)))small.push(z);
+ for(const v of V)for(let z=v;z+O.at(-1)<=X;z+=M){
+   if(z<=199||!H.every(([p,D])=>D[z%p]))continue;
+   pass++;if(O.every(o=>mr(BigInt(z+o))))probable.push(z);
+ }
+ return {M,v:V.length,pass,probable,small};
+}
+const words=[[1,2,3,3,6,1,2,3,4,3,2,4,5,4,2,3,1,11],[1,2,3,3,6,1,2,3,4,3,2,4,5,6,3,1,2,9],[1,2,3,3,6,1,2,3,4,5,4,2,3,4,2,3,1,11],[1,2,3,3,6,1,2,3,4,5,4,2,3,6,3,1,2,9],[1,2,3,3,6,1,2,3,4,6,3,2,3,7,2,12,4,2,3,1]];
+const counts=[6380,6665,4028,3676,549];
+for(let j=0;j<words.length;j++){
+ const r=sieve(words[j],1e14);
+ if(r.pass!==counts[j]||r.probable.length||String(r.small)!==(j<4?"11":""))throw Error("sieve");
+}
+```
