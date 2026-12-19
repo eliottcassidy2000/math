@@ -31,3 +31,20 @@ for (const p of [7,13,19,31]) for(let k=1;k<=2;k++){
 }
 }
 ```
+
+## Inert primes: all unit targets tie after the cubic match
+
+For primes p≥5 with p≡2 mod 3, the same h≡0 mod p assumption gives the exact marked-sampler distance **(p²−1)/p³**, again at every depth. This complements the linear-peak inert analysis at 2 and ramified analysis at 3 in [Littlewood's moment note](https://github.com/eliottcassidy2000/math/blob/d41044a499afa86b5eefb37889ad633d329d6248/research/littlewood-pollock-free-norm-ramified-and-inert-moment-tails.md), but concerns the bulk rather than the peak and does not include 2 or 3.
+
+Now the Eisenstein norm is anisotropic mod p: only (0,0) has norm zero. Every nonzero first digit has p+1 smooth representatives, since the finite-field norm on F_(p²)^× is onto with kernel order p+1. Hence the relative density on norm units is d=1+1/p and the *average* relative density on the p-multiple cylinder is 1/p. The reduced cubic −76a³ permutes the units (19 is split), so every unit target has exactly one matching, simple unit-center class. In that class the average is 1/p by the same local bijection proof; the other p−2 unit-center classes contribute d. The resulting relative density is ((p−2)d+1/p)/p=1−1/p−1/p², the same for every unit target. At a nonzero target of valuation j≥1, the unit-center contribution is (1−1/p)d and centers of valuation exactly j contribute another (1−1/p)d: after dividing by p^j the normalized target is a unit and the cubic term is still divisible by p. At the zero target the center a=0 supplies relative density 1 in addition to the unit-center contribution. Thus only units contribute a deficit, and multiplying their deficit by their uniform mass gives the answer.
+
+```js
+for(const p of [5,11,17])for(let k=1;k<=2;k++)for(const h of [0,p,2*p]){
+ const q=p**k,mod=x=>(x%q+q)%q,C=Array(q).fill(0),N=Array(q).fill(0);
+ for(let u=0;u<q;u++)for(let v=0;v<q;v++)N[(u*u+u*v+v*v)%q]++;
+ for(let a=0;a<q;a++)for(let z=0;z<q;z++)
+  C[mod(4*a*z-4*a*(19*a*a-8*h*a+h*h))]+=N[z];
+ const bad=C.reduce((s,n)=>s+BigInt(Math.max(0,q*q-n)),0n);
+ if(BigInt(p)**3n*bad!==BigInt(p*p-1)*BigInt(q)**3n)throw Error([p,k,h]);
+}
+```
