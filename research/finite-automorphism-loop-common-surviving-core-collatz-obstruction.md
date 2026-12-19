@@ -1,0 +1,26 @@
+# A finite automorphism loop has a common surviving quotient
+
+This is a constraint on cycles of **abstract finite group types** under G ↦ Aut(G), not a claim that nontrivial cycles exist. It puts a necessary condition on a Collatz encoding that also keeps the canonical conjugation maps. The [marked permutation construction](https://github.com/eliottcassidy2000/abstract-structures/blob/ad4a4ab911ea0dc4732d779dd60056030db472be/abstract-concepts/one-tag-permutation-tower-leaf-budget-holes.md) is deliberately more restrictive: strict stages there grow, so it cannot model finite cycles. For background on canonical towers see [Thomas](https://sites.math.rutgers.edu/~sthomas/tower.pdf). The linked [Steiner tree paper](https://arxiv.org/abs/2612.22610) studies approximation; its use of the word “group” refers there to sets of vertices, not algebraic automorphism groups.
+
+## Surviving quotient theorem
+
+Let G_i (i mod r) be any finite group-type loop. Choose one representative per stage and isomorphisms Aut(G_i) ≅ G_(i+1), and repeat these choices. Write c_i for the map taking an element to its inner automorphism followed by that identification. Define K_i as the elements of G_i killed by some finite composition of future c-maps. Then:
+
+1. K_i is characteristic, lies in the hypercenter Z_∞(G_i), and is nilpotent.
+2. Each c_i induces an isomorphism G_i/K_i ≅ G_(i+1)/K_(i+1). In particular every stage has the same surviving quotient Q.
+3. Each G_i splits as K_i ⋊ H_i, where H_i ≅ Q can be realized as the stable image of the return map around the loop. The canonical maps carry these stable images isomorphically around the loop.
+4. G_i/Z_∞(G_i) ≅ Q/Z_∞(Q), independently of i. The possible changes of group order are entirely in the eventually killed, nilpotent kernels.
+
+**Proof.** Let N_(i,j) be the kernel of the j-step composite from stage i. Naturality under group isomorphisms makes these characteristic at the source: conjugating or relabeling the source group and transporting its automorphisms identifies every later kernel. Equivalently this is checked in the ordinary unrelabeled tower before transporting it to the cycle of representatives. If x is killed at step j+1, its j-step image is central, so every commutator [x,g] for g in G_i lies in N_(i,j). Induction gives N_(i,j) ⊆ Z_j(G_i). The increasing chain of kernels stabilizes since G_i is finite; since it lies in the finite hypercenter, K_i is nilpotent. Also c_i^(-1)(K_(i+1))=K_i, giving injections on the survivor quotients. Around a finite cycle, all those injections must be isomorphisms by cardinality.
+
+Let F_i be the r-step return endomorphism, and choose m large enough for images and kernels of F_i^m to stabilize for every i. Then ker F_i^m=K_i, and F_i restricts to a bijection of H_i=im F_i^m. Thus K_i∩H_i=1 and the product of their sizes is |G_i|, giving the claimed split. The commutation c_i F_i=F_(i+1)c_i maps H_i into H_(i+1); it is injective there since ker c_i⊆K_i, and the common quotient orders make it onto. Finally K_i⊆Z_j(G_i) for some finite j. The preimage of Z_k(G_i/K_i) lies in Z_(j+k)(G_i), by the commutator definition, while the hypercenter of G_i maps into that of its quotient. This proves statement 4.
+
+The survivor is not necessarily the hypercenter quotient or centerless. For the dihedral group D₈ (order eight), an automorphism sends r to r^a and s to r^b s with a=±1 and b mod four. In these coordinates the inner map takes a rotation to an even translation and takes a reflection to the sign involution. Under the identification r↦(a=1,b=1), s↦(a=−1,b=0), the inner return sends r to r² and fixes s. Accordingly K=⟨r⟩ and Q=C₂, even though D₈ is nilpotent. Its repeated abstract type is not a repeated isomorphism by the inner map.
+
+## Implications for Collatz
+
+Use the accelerated odd map T(n)=(3n+1)/2^v₂(3n+1). Its only natural fixed point is 1: a fixed point has (2^a−3)n=1, hence a=2 and n=1. Proving absence of other finite cycles would *still* leave the possibility of an unbounded nonrepeating orbit. A no-loop theorem alone cannot establish the Collatz conjecture without separately excluding escape, or supplying a reduction that maps escape to the encoded obstruction.
+
+A direct marked encoding of the state n as the order of a distinguished element is impossible. Homomorphisms can only replace a finite element order by a divisor, whereas gcd(n,T(n))=1. Along any such arrow the next order would have to be 1, contrary to 3↦5. Labelling the state by the entire cyclic group C_n likewise fails: |Aut(C_n)|=φ(n) is even for all odd n>1, while T(n) is odd. These tests do not eliminate an unmarked encoding by general isomorphism classes. A candidate of that kind must preserve both cycles and escape, and a proposed marked cycle has to carry its information around the common Q or account for what is discarded in the kernels above.
+
+Finally, when any stage is centerless, every later stage is centerless: an automorphism central in Aut(G) commutes with all inner automorphisms and hence acts trivially on G when Z(G)=1. The canonical map is then injective, so a finite loop there must already be a fixed type. This is why centerless marked models do not test the length-two-or-more question.
