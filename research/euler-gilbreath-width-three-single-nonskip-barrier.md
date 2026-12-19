@@ -1,0 +1,11 @@
+# A single non-skipping barrier pins the Gilbreath seed at width three
+
+[Pointwise primality alone](https://github.com/eliottcassidy2000/math/blob/4eba46d05b7647b6bf953d02338edb255fe58726/research/gilbreath-width-eleven-sparse-wheel-and-prime-ambiguity.md) cannot shorten the eleven-gap seed test. A much smaller use of consecutiveness can. Use just the first three source colors (1,1,2) mod 8 and positive half-gaps. The only extra arithmetic fact is: **the reconstructed sequence cannot jump strictly across the prime 11 without containing it.** No pointwise primality tests on the reconstructed endpoints are needed for this seed step.
+
+Indeed write the three half-gaps as 1+8u, 1+8v, 2+8w with u,v,w nonnegative. Starting at 3 gives ordered endpoint values
+
+    b₁ = 5+16u,   b₂ = 7+16(u+v),   b₃ = 11+16(u+v+w).
+
+The value 11 occurs at neither b₁ nor b₂ by residues; meanwhile b₃≥11. If b₃>11, some consecutive pair among 3,b₁,b₂,b₃ strictly straddles 11, prohibited by the one barrier. Consequently b₃=11, and u=v=w=0. Without that barrier even genuine pointwise primality does not suffice at width three: endpoints 5,7,59 give source (1,1,26) and exactly the same complete mod-8 three-gap triangle. Its two difference rows are (0,25) and (25), compared with (0,1) and (1). So within this restricted test one arithmetic barrier suffices while zero do not. Among individual prime barriers (with no extra tests), 11 is the smallest that can suffice here, since that same alternative already contains 5 and 7.
+
+Plugging the pinned triple into the [twelve-level shared-support observer](https://github.com/eliottcassidy2000/math/blob/2fa26cf3dc5bba8e3433977f67f8cbd0ae784339/research/euler-gilbreath-prime-11-twelve-level-anchor.md) recovers the row-64 reset. This packages the otherwise elementary use of the known early prime as a *non-skipping* assumption, rather than treating 11 as a measured prime-list address. There is no new derivation of the needed panel colors or cap. The conclusion remains finite and conditional on them.
