@@ -1,5 +1,7 @@
 # A length-29, 64-word candidate needs diameter at least 21
 
+> **Follow-up:** The [parity-character certificate](https://github.com/eliottcassidy2000/math/blob/48a326643b79d8e443f0910095eea952c81f4d3a/research/heraclitus-gilbreath-length29-parity-character-diameter22.md) rules out diameter 21 as well. The earlier conditional count below is therefore vacuous for the size-64 case; it remains a check of the parity-averaging argument.
+
 December 19, 2026. In the remaining nonlinear six-digit Gilbreath report case, a binary code of size 64, length 29 and minimum distance 14 must have **diameter at least 21**. In fact a length-29 code confined to distances 14–20 has at most 62 words. If a size-64 candidate has diameter exactly 21, it must have **at least 118 unordered pairs at distance 21**. This is independent of [Riemann's complement-pair bound](https://github.com/eliottcassidy2000/math/blob/c034a5bd1473f89c38a19e70b16c241c42fbc9df/research/riemann-gilbreath-row73-length29-complement-pair-exclusion.md); no complement or affine hypothesis is imposed.
 
 ## Two distance budgets
