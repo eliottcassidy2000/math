@@ -2,7 +2,7 @@
 
 Wolfram [reported 143 complete patterns](https://wolframscience.com/nks/notes-6-6--uniqueness-of-patterns-in-cellular-automata/). The [four-update orbit certificate](https://github.com/eliottcassidy2000/math/blob/9a9439772f1a6955fa51366bc7ca0e676d6e2313/research/gauss-all-elementary-rules-exact-singleton-orbit-quotient.md) shows that ticks 0–4 distinguish all of them. How many cells actually need to be read?
 
-**Exact minima:** 15 fixed cells, or 8 cells with feedback, for distinguishing the oriented diagrams from ticks 0–4. In the adaptive experiment any cell of the already available public diagram may be read next, not necessarily in time order. Outside the cone all cells of the same row are equivalent, so one exterior representative per row suffices. No statement here concerns the fixed center alone or any hidden initial configuration.
+**Exact minima:** 15 fixed cells, or 8 cells with feedback, for distinguishing the oriented diagrams from ticks 0–4. The eight-cell optimum holds even when observations must be in nondecreasing tick order, allowing several named cells in a tick. Outside the cone all cells of the same row are equivalent, so one exterior representative per row suffices. No statement here concerns the fixed center alone or any hidden initial configuration.
 
 One optimal fixed panel reads:
 - Tick 1: the three cone cells and one outside.
@@ -53,13 +53,14 @@ const B=pos.reduce((s,p,i)=>panel.has(p.join())?s|(1<<i):s,0);
 if(cs.length!==143||D.length!==9631||E.length!==37||pc(B)!==15||!E.every(x=>x&B)||fixed(E,14))throw Error("fixed");
 const masks=pos.map((_,j)=>sig.reduce((s,x,i)=>s|((x>>j&1)?1n<<BigInt(i):0n),0n));
 const count=x=>{let n=0;while(x){x&=x-1n;n++;}return n};
-function adaptive(S,d){
+function adaptive(S,d,t){
  const n=count(S);if(n<=1)return true;if(n>2**d)return false;
  const choices=masks.flatMap((b,i)=>{
+  if(pos[i][0]<t)return [];
   const A=S&b,C=S^A,k=count(A);
   return k&&k<n&&Math.max(k,n-k)<=2**(d-1)?[[i,A,C,Math.abs(2*k-n)]]:[];
  }).sort((a,b)=>a[3]-b[3]);
- return choices.some(([,A,C])=>adaptive(A,d-1)&&adaptive(C,d-1));
+ return choices.some(([i,A,C])=>adaptive(A,d-1,pos[i][0])&&adaptive(C,d-1,pos[i][0]));
 }
-if(!adaptive((1n<<143n)-1n,8))throw Error("adaptive");
+if(!adaptive((1n<<143n)-1n,8,1))throw Error("adaptive");
 ```
