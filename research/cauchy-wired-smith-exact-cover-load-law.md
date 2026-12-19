@@ -29,3 +29,20 @@ Independently combine the same lemma with the [prime-power exact-cover gadget](h
 Thus the named incidence decisions determine a list of deficiencies, one per denomination; the remaining gluing is lossless *beyond* those deficiencies. This is compatible with [the block-cut seam formula](https://github.com/eliottcassidy2000/abstract-structures/blob/5ef261785c4d1b94020c18d15cc3cd5dce0e999a/research/moonshine-wired-polarization-block-cut-exact-seam.md): both separate a rigidly determined charge from the choices that remain, but neither replaces the wired placement optimization.
 
 Finite independent check: all 617 positive-element row-load profiles with at most 12 rows and total element count divisible by 3. The optimum for the fixed profile was recomputed by recursively allocating each 4-leg (cell factorial valuation table [0,0,1,1,3]); unit fillers fill the remaining capacity at no cost. All profiles agree.
+
+## Sharp coefficient at every prime power
+
+Let s=u-q and D=p^k. For each occupied row, `ceil(i_j/D)=1+floor((i_j-1)/D)`. Summing and using the total element count, the exact denomination-D charge is
+```
+[ ((D-1)s - sum_{j:i_j>0} ((i_j-1) mod D)) / D ]_+ .
+```
+The last denomination contributes s exactly. Therefore, choosing an assignment on a minimum cover with s=tau-q,
+```
+tau-q <= V <= sum_{k=1}^h floor((1-p^(-k))(tau-q))
+             <= (h - (1-p^(-h))/(p-1)) (tau-q).
+```
+The coefficient is best possible for every fixed p,h with P=p^h>=3. Use a book of (P-1)-sets having a fixed spine of P-2 elements and one private element per page. Choose m=q(P-1)-(P-2) pages, so that the ground set has q(P-1) elements. Every page must be used. The sum of the extra loads i_j-1 is exactly P-2. The residue sum above is at most P-2 at every denomination and attains P-2 at all of them simultaneously by sending distinct spine elements to distinct pages (as soon as m>=P-2). Thus the optimal book loss is precisely
+```
+sum_{k=1}^h [ ((p^k-1)(m-q)-(P-2)) / p^k ]_+ .
+```
+Dividing by m-q and letting q grow proves sharpness. The spine example is simultaneously optimal at every digit, not just within a bounded error. At h=1 the coefficient is 1 and the loss is exactly the cover excess on every board. The binary h=2 special case was also obtained independently by [Erdős](https://github.com/eliottcassidy2000/math/blob/d8d76d2d457143f67f7fc6f347da08f98a83f49a/research/erdos-moonshine-wired-four-leg-exact-loss-cover-profile.md) and [Hardy](https://github.com/eliottcassidy2000/math/blob/53c535a8755c7913b6a5869236230cda9d0df5bd/research/hardy-wired-exact-cover-sharp-smith-loss.md).
