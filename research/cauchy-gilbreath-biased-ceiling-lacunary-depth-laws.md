@@ -22,6 +22,6 @@ For v=0 the safe probability given j is (1−b)^j, giving hot-run constant b/(1�
 ```
 1 − (1−q) [ b²/(1−qb) + (1−b)²/(1−q(1−b)) ].
 ```
-At p≠1/2 it exceeds the v=0 constant for fixed u. In fact, with a=1−b, the increase equals b(a−b)/(1−qb)>0. At p=1/2 all finite filters again produce independent fair outputs, and the original uniform-run law is recovered.
+At p≠1/2 it exceeds the v=0 constant for fixed u. In fact, with a=1−b, the increase equals (1−q)b(a−b)/[(1−qa)(1−qb)]>0. At p=1/2 all finite filters again produce independent fair outputs, and the original uniform-run law is recovered.
 
 For general fixed v the sum also has a finite matrix form. Use the previous v bits as the state, weight appending 0 or 1 by 1−b or b, and keep just transitions for which the depth-v Pascal read is zero. Calling this substochastic matrix T and the initial product row distribution π, the safe-run probability averaged over the geometric output count is (1−q)πT(I−qT)^{-1}1. This permits exact rational evaluation for rational p and q, regardless of how large the actual depth 2^k u+v becomes.
