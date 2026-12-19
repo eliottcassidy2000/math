@@ -1,0 +1,16 @@
+# Exact named vacancy parity on a fixed cover is ordinary matching
+
+[The bounded-occurrence theorem](moonshine-wired-bounded-occurrence-exact-binary-cover-profile.md) uses a rainbow forest to guarantee enough odd vacancies. For a given cover the maximum number of odd vacancies can be computed **exactly** by one ordinary maximum matching, with a Tutte–Berge certificate. More generally any prescribed parity vector can be enforced or its minimum weighted Hamming error computed by a slot graph. This does not choose a minimum cover and does not optimize the higher binary layers.
+
+Fix the selected rows and the allowed owners of each element name. Each name is assigned to one allowed row. In row i let d_i be the available incidence count (equivalently the full row size if all private names are retained). If a_i assigned names enter the row, its vacancy count is b_i=d_i−a_i. Give row i d_i slots, one for each allowed name. A name vertex may match exactly to its eligible incidence slots, one in each allowed row. Every name can be saturated simultaneously even before adding other edges: each owns a distinct slot at any chosen row. This also works when some names have only one allowed owner.
+
+To test a target parity eps_i in {0,1}, add one extra slot to row i precisely when eps_i=1; the extra slot cannot match any name. Make all slots of each row into a clique. Let H be the resulting graph. Among maximum matchings there is one that saturates every name (augment from a name-saturating matching). Once the name assignments are fixed, the best possible row-pair matching leaves exactly (b_i+eps_i) mod 2 unmatched slots in row i, since the remaining slots form a clique. This is one precisely at a parity error. Therefore
+```
+min Hamming error = |V(H)|-2 nu(H)
+ = max_{S subset V(H)} (odd(H-S)-|S|).
+```
+The final equality is Tutte–Berge. In particular, for the all-odd target, the maximum number of odd vacancies is the number of selected rows minus this matching deficiency. Substituting that number in the denomination-two loss formula computes the best scale-two charge exactly. The argument works with arbitrary hyperedges of allowed ownership, with no cap on their occurrence.
+
+For weighted Hamming error, give each edge the sum of the penalties of its incident **slots**, counting a name endpoint as zero, plus a common sufficiently large bonus for every saturated name. Maximizing the matching weight first saturates names and then minimizes the total penalty of unmatched slots. A row with zero penalty can be paired internally afterward to leave at most its required parity residue.
+
+As checks, the triangle-book component with two shared names and m compulsory pages has exactly two attainable odd vacancies at optimum; only the two owners can have odd vacancies. On the three-name AB/AC/BC component the formula gives three. The clique construction extends the [universal-double slot matching](https://github.com/eliottcassidy2000/abstract-structures/blob/8aa77a47aa296b0ef1c700d61bf6fd976eb0f700/research/riemann-wired-polarization-binary-two-matching-boundary.md) by a single dummy slot per marked parity. It complements the rainbow forest: the forest proves uniform occurrence bounds, while the odd-component certificate prices an individual named cover without estimating its overlap structure.
