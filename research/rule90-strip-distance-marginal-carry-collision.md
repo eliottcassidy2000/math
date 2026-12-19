@@ -26,3 +26,14 @@ The first values are 1, 5/9, 23/81, and 105/729. The eigenvalues are (5±√17)/
 The unconditioned law modulo one is the image of the Bernoulli ternary digit process under a map intertwining its shift with doubling mod one. It is ergodic for doubling. Its first Fourier coefficient is nonzero: the characteristic function is the product of (1+z+z²)/3 at dyadic roots z=e^(2πi/2^j), none a primitive cube root, and the tail factors converge to one with summable errors. Hence the law differs from Lebesgue measure. Distinct invariant ergodic probability measures are mutually singular (use a continuous function having distinct integrals and its Birkhoff generic sets). The conditioned distance law is absolutely continuous with respect to this modulo-one marginal, with density bounded by two, so it too is singular.
 
 This is literal geometric occupancy of the additive impulse, not an inference about the Rule 30 center.
+
+
+## All integer collision orders, and the heaviest cylinder
+
+For r independent draws, track h incoming carries equal to one. On shared output bit zero, the h carries equal to one must stay one, while every other draw can send either carry. On shared output bit one, the r−h carries equal to zero stay zero and the rest can choose either. Thus the (r+1)-state matching transfer has entries
+```
+K_r[h,j] = (binom(r−h,j−h) + binom(h,j)) / 3^r,
+```
+with out-of-range binomial entries zero. The exact order-r partition sum over depth-n cylinders is the row (binom(r,h)) multiplied by K_r^n and then read at terminal h=0. Independent fair input carries and normalization on the all-zero output carry cancel their factors 2^r. This gives D_r=−log₂ρ(K_r)/(r−1) for every integer r≥2, since all entries of K_r are positive.
+
+For the heaviest single cylinder, drop the thirds from M_0,M_1 and start the row (1,1). A digit replaces one coordinate by the sum of both, keeping the other. The larger of the two final coordinates is at most F_(n+2), by induction on the sorted pair. Alternating which coordinate is replaced attains it, and can put the largest coordinate at final carry zero. Therefore the exact largest depth-n cylinder has mass F_(n+2)/3^n and D_infinity=log₂(3/φ). This is the same addition register as the [Fibonacci Rule 90 single-pulse count](https://github.com/eliottcassidy2000/math/blob/596c4fa124cec794cea91f455e032da1bf845c9f/research/rule90-sharp-stationary-pulse-capacity-and-rule30-sparsity.md), with conditional probability instead of a pulse-count capacity.
