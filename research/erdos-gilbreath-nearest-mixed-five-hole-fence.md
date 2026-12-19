@@ -8,6 +8,8 @@ The sharp obstruction is the hole at offset 130 within block 4, or offset 4,668,
 
 This gives a prime-adjacency restriction without a fence assumption: **if this exact five-block configuration occurs on consecutive primes above 193, the named hole has no prime factor below 193.** To occur with a 193-fence requires one of the claimed phases, but a phase is not a prime certificate and an actual occurrence with larger hole factors need not have this phase.
 
+At cap 191 the single hole above is the entire obstruction: omit just that hole and all other holes already admit a joint fence at **173**, and not before. Lower the remaining cap further and there is a separate incompatibility. Omitting the forced hole, at cap 157 the unique smallest conflicting set has four holes (offsets 248064704322, 248064704538, 4668144730750, 4668144730888); at both 163 and 167 the unique smallest conflicting set has seven holes. The replay tests all subsets of the residual holes by the downward closure of the reachable masks. The four-block example’s ten-hole obstruction and the five-block example’s one-hole obstruction are therefore structurally different, not just different cutoff numbers.
+
 ## Replay
 
 Twenty primes have only one allowed residue; they discharge all but 19 holes. The DP counts by exact union of those remaining guarded holes, multiplying by the number of residues giving each local mask. CRT makes multiplication and subsequent sums exact. The cutoffs reported are above 79, so every forced early guard used in that compression is available when a claimed solution first appears. The same computation scans the earlier prefixes as a relaxation, which is enough for exclusions there.
@@ -36,5 +38,30 @@ if(x!==4668144730876||A.includes(x)||
  P.slice(0,-1).some(p=>!A.some(a=>(a-x)%p===0))||A.some(a=>(a-x)%193===0)||
  (193-x%193)%193!==131||C.join()!=="193,193,193,193,157,193"||S.get(F)!==493146823260n)
  throw Error("fence");
+
+// Smaller cores after omitting the one individually unguardable hole.
+const crit=1<<U.findIndex(([,y])=>y===x), other=F^crit;
+const core4=[248064704322,248064704538,4668144730750,4668144730888];
+const core7=[248064704322,248064704350,248064704538,3912766840336,4668144730750,4668144730888,4960857143568];
+let V=[0], first=0;
+for(let i=0;P[i]<=173;i++){
+ const D=new Set(R[i].map(r=>U.reduce((m,[,y],k)=>m|((+(0===(y+r)%P[i]))<<k),0)));
+ const b=new Uint8Array(F+1), T=[];
+ for(const d of D)for(const m of V){const u=d|m;if(!b[u]){b[u]=1;T.push(u);}}
+ V=T;
+ if(!first&&b[other])first=P[i];
+ if([157,163,167].includes(P[i])){
+  for(let k=1;k<=F;k<<=1)for(let m=0;m<=F;m++)if(!(m&k))b[m]|=b[m|k];
+  let k=20,W=[];
+  for(let m=1;m<=F;m++)if(!(m&crit)&&!b[m]){
+   const z=m.toString(2).replace(/0/g,"").length;
+   if(z<k){k=z;W=[];}if(z===k)W.push(m);
+  }
+  const expected=P[i]===157?core4:core7;
+  if(k!==expected.length||W.length!==1||
+     U.filter((_,j)=>W[0]>>j&1).map(([,y])=>y).join()!==expected.join())throw Error("minimum core");
+ }
+}
+if(first!==173)throw Error("singleton omission");
 
 ```
