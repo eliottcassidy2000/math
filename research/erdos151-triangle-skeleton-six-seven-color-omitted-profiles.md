@@ -6,7 +6,7 @@ Let G have n vertices. Let H(n) be the minimum independence number of a triangle
 
 1. There are at most five labels (no condition on the types).
 2. There are six labels and at least two distinct triangle types are absent.
-3. There are seven labels and at most sixteen triangle types occur.
+3. There are seven labels and at most seventeen triangle types occur.
 
 This is about the exposed triangle skeleton: the omitted edges need not be properly vertex-colored, and the graph itself need not be K4-free. The six-color criterion is sharp for a universal pair-of-label palette: with just one absent type no such palette works. That does not make it sharp for the actual graph problem.
 
@@ -24,7 +24,7 @@ Relabel a list to the two absent types. To see why at least two are needed for a
 
 ## Exact seven-label test
 
-There are 35 types. To handle at least 19 absent types, it suffices to check exactly 19 of them. First compute every four-type monochromatic support in a coloring of K7; there are 2,520 distinct such supports. Most 19-sets already contain one of them. Exactly 140 candidate absence ledgers avoid every such support. Each of these admits a palette with a larger monochromatic support contained in that ledger, verified by the second test below. Reuse of a palette across all larger absence ledgers is by containment, so no monotonicity in an underlying graph is being assumed.
+There are 35 types. To handle at least 18 absent types, it suffices to check exactly 18 of them. First compute every four-type monochromatic support in a coloring of K7; there are 2,520 distinct such supports. Most 18-sets already contain one of them. Exactly 1,435 candidate absence ledgers avoid every such support. Each of these admits a palette with a larger monochromatic support contained in that ledger, verified by the second test below. Reuse of a palette across all larger absence ledgers is by containment, so no monotonicity in an underlying graph is being assumed.
 
 ```js
 const E=[],T=[],D=Array(7).fill(0);
@@ -47,7 +47,7 @@ for(let s=0;s<1<<20;s++){ // complement symmetry fixes last pair to blue
 if(support.reduce((a,b)=>a+b,0)!==2520)throw Error("wrong support count");
 const A=[];let residual=0;
 function search(i,d){
-  if(d===19){
+  if(d===18){
     residual++;
     const absent=new Uint8Array(35);
     for(const j of A)absent[j]=1;
@@ -56,7 +56,7 @@ function search(i,d){
       if(required.every(m=>(s&m)!==0&&(s&m)!==m))return;
     throw Error("uncolored ledger");
   }
-  for(;i<=35-19+d;i++){
+  for(;i<=35-18+d;i++){
     let found=false;
     for(let a=0;a<d&&!found;a++)for(let b=a+1;b<d&&!found;b++)
       for(let c=b+1;c<d&&!found;c++)if(support[key(A[a],A[b],A[c],i)])found=true;
@@ -64,7 +64,7 @@ function search(i,d){
   }
 }
 search(0,0);
-if(residual!==140)throw Error("residual count");
+if(residual!==1435)throw Error("residual count");
 ```
 
 Comparison with the [Ramsey-circuit sunflower repair](https://github.com/eliottcassidy2000/math/blob/329b6545706c8bea17d29597b39b4428caf36b35/research/ramsey-mission-sunflower-repair-and-monotone-half-clique.md): a C5 simultaneously supplies the five-color palette and the smallest counterexample to the naive three-sunflower threshold. Comparison with [the punctured-bank theorem](https://github.com/eliottcassidy2000/math/blob/551e4b1874bbe5ab6c4bd5c22c49f06cd472cacb/research/half-clique-punctured-multipartite-bank-permutation-repair.md): missing type locations matter; a ledger of labeled omissions, not just classical Ramsey number growth, is the transportable object. The general #151 claim remains open.
