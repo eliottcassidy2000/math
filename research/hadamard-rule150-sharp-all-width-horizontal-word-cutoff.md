@@ -22,7 +22,7 @@ For period-three templates, use phase p∈{0,1,2} with a zero at i+p≡0 mod 3. 
 ```
 M_p(n)=1+2 min( M_(−p)(b), M_(1−p)(c) ), phase indices mod 3.
 ```
-The first decoder samples positions 0,2,...; the second samples 1,3,... and starts one parent cell before the first such sample. At n=3 the three clocks are (1,2,1); directly n=4 gives (3,3,3), n=5 gives (3,3,5), n=6 gives (7,7,7). For each dyadic M≥4, all three clocks equal M−1 at n=M. At n=M+1 two remain M−1 and the third is 3M/2−1. At n=M+2 through 2M all equal 2M−1. Inductively at the dyadic endpoint both parent widths are M/2+1, but the two parent phase labels differ, so they cannot both select its sole expensive phase. At n=M+1, the shorter parent sees the exceptional three-phase vector and the longer parent is already at the higher uniform clock. Beyond that point the two parents are in the constant region, or one is at its one-phase exception; the other prevents increasing the minimum. This proves the phase assertion. Substitution in the K recurrence gives K=3M/2−1 on the first two widths of the displayed interval and K=3M−1 on the rest. The direct base K(4)=2, K(5)=5, K(6)=5 covers the transition. Taking the maximum with L yields H.
+The first decoder samples positions 0,2,...; the second samples 1,3,... and starts one parent cell before the first such sample. At n=3 the three clocks are (1,1,2); directly n=4 gives (3,3,3), n=5 gives (3,5,3), n=6 gives (7,7,7). For each dyadic M≥4, all three clocks equal M−1 at n=M. At n=M+1 two remain M−1 and the third is 3M/2−1. At n=M+2 through 2M all equal 2M−1. Inductively at the dyadic endpoint both parent widths are M/2+1, but the two parent phase labels differ, so they cannot both select its sole expensive phase. At n=M+1, the shorter parent sees the exceptional three-phase vector and the longer parent is already at the higher uniform clock. Beyond that point the two parents are in the constant region, or one is at its one-phase exception; the other prevents increasing the minimum. This proves the phase assertion. Substitution in the K recurrence gives K=3M/2−1 on the first two widths of the displayed interval and K=3M−1 on the rest. The direct base K(4)=2, K(5)=5, K(6)=5 covers the transition. Taking the maximum with L yields H.
 
 ## Every intermediate survivor count
 
@@ -40,4 +40,32 @@ for(let n=5;n<=64;n++){
  let expected=n===M+1?3*M/2-1:n===M+2?2*M-1:3*M-1;
  if(Math.max(...c[n].values())!==expected)throw Error(n);
 }
+```
+
+The phase-indexed intermediate census also agrees in every rectangle 1≤n≤40, 0≤T≤128:
+
+```js
+const mod=x=>(x+6)%3;
+function phase(n,p,M=new Map()){
+ const k=n+":"+p;if(M.has(k))return M.get(k);if(n===3)return [1,1,2][p];
+ const m=Math.floor(n/2),a=n-m;
+ const x=1+2*Math.min(phase(m+1,mod(-p),M),phase(a+1,mod(1-p),M));M.set(k,x);return x;
+}
+function census150(nmax=40,tmax=128){
+ let S=Array.from({length:nmax+1},()=>new Set()), small=Array.from({length:6},()=>[]),memo=new Map(),q=1n;
+ function G(n,t){
+  if(t===0)return n+1;if(n<=5)return small[n][Math.min(t,5)];const k=n+":"+t;if(memo.has(k))return memo.get(k);
+  const m=n>>1,a=n-m, b=m+1,c=a+1,u=t>>1,v=(t-1)>>1;
+  let j=0;for(let p=0;p<3;p++)if(v>=Math.max(phase(b,mod(-p)),phase(c,mod(1-p))))j++;
+  let z=G(m,u)+G(a,u)+G(b,v)+G(c,v)-5-j;memo.set(k,z);return z;
+ }
+ for(let t=0;t<=tmax;t++){
+  for(let n=1;n<=nmax;n++){let w=q<<BigInt(n),mask=(1n<<BigInt(n))-1n;for(let i=0;i<2*t+2*n;i++,w>>=1n)S[n].add(w&mask);}
+  if(t<=5)for(let n=1;n<=5;n++)small[n].push(S[n].size);
+  for(let n=1;n<=nmax;n++)if(G(n,t)!==S[n].size)throw Error([n,t,G(n,t),S[n].size]);
+  q^=(q<<1n)^(q<<2n);
+ }
+ return true;
+}
+if(!census150())throw Error('census');
 ```
