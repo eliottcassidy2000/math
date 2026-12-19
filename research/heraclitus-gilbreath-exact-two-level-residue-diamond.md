@@ -1,4 +1,4 @@
-# Exact shared-source residue diamonds close the full mod-four wall audit
+# Exact shared-source diamonds close the full parity-only wall audit
 
 2026-12-19. [Littlewood's counterexample](https://github.com/eliottcassidy2000/math/blob/ca82b5f898593ac488909fac44bfdb803019b091/research/littlewood-gilbreath-oriented-sibling-source-read-minimum.md) isolates the problem with independently bounding the two children: the same middle source can get two incompatible values. [The cancellation-only contraction](https://github.com/eliottcassidy2000/math/blob/af1f3da2eef7a0cf58c23eefb3a11e6bb7512871/research/littlewood-gilbreath-shared-source-contraction-78-anchors.md) motivates exploiting forced cancellation in a reverse-path read budget. Here the two-level gate is optimized **exactly for every orientation**, including those where the middle source does not cancel. It is a box-local calculation, not an exact solution of the entire triangle's shared constraints.
 
@@ -24,6 +24,8 @@ Use the exact source half-gaps as their individual upper bounds and the canonica
 On the first 8,192 prime half-gaps starting at 3 and ending at prime 84,053, **mod 4 now certifies all 8,191 later wall depths**, compared with 4,472 under the one-level directional observer. Exactly 3,719 wall bounds decrease, and the maximum wall cap drops from 13 to 1. The input bounds and all measured mod-four gate colors, *including those on the wall*, are supplied by the actual fold. This does not derive those colors from prime structure or prove Gilbreath's conjecture.
 
 With only the common source cap 36 and measured mod-8 colors, the same two-level forward pass certifies 3,602 later wall depths, compared with 151 by the single-gate observer. This is an independent control: it still does not give the full certificate with a common cap alone.
+
+**Parity alone suffices for this bounded panel once all individual source upper bounds are supplied.** At M=2 the one-level observer certifies just 11 later depths; the same shared-source two-level pass certifies all 8,191, strictly improving 8,180 wall caps and reducing the maximum from 33 to 1. No interior mod-4 or mod-8 values are used in this parity run. The internal parity tape can be generated from the entry parities by XOR, because |x−y| and x−y have the same parity. In particular, every nonnegative integer entry tape with the same entry parity and coordinatewise bounded by the given source half-gaps satisfies the measured panel's wall bound. This gives an exact certificate for that box, not a uniform bound on all actual prime half-gaps or all panel sizes.
 
 ## Replay
 
@@ -114,4 +116,6 @@ if([r.end,r.oldpass,r.newpass,r.improved,r.oldmax,r.newmax].join()!=="84053,4472
 const cap=panel(8192,8,true);
 if([cap.oldpass,cap.newpass,cap.improved,cap.oldmax,cap.newmax].join()!=="151,3602,7480,33,33")throw Error("common-cap control");
 if(diamond(8,5,3,1,2,2,0,5,5,3,3,1,1)!==0)throw Error("orientation counterexample");
+const parity=panel(8192,2);
+if([parity.oldpass,parity.newpass,parity.improved,parity.oldmax,parity.newmax].join()!=="11,8191,8180,33,1")throw Error("parity control");
 ```
