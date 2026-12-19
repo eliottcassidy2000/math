@@ -53,3 +53,31 @@ function piece(n){const k=Math.ceil(n/2)-1;let p=1;while(k>=4*p)p*=2;return k<=3
 for(let n=5;n<=65;n++)if(R[n]!==piece(n))throw Error("closed form");
 console.log({checks:65,rank8:R[8],rank16:R[16],rank32:R[32],rank64:R[64]});
 ```
+
+
+## Characteristic two: the same recurrence, a different slope
+
+Reducing all count sequences modulo 2 gives the same rank recurrence for n≥6, now with bases **(1,1,2,3,5)**. The loss compared to rational rank is exactly **2ceil(n/2)−2** for n≥5. The normalized liminf and limsup become **5/4** and **4/3**.
+
+Although the odd-chart matrix I+P is singular mod 2, its nullspace consists of equal coordinates on the three phases. One phase count is always even. In fact one of the three 110 phases is palindromic. For even width every occurrence of that palindrome has a distinct mirror, since the singleton row's reflection axis is an integer site. For odd width a mirror-fixed occurrence would have to center the palindrome at the row's actual center; a palindromic 110-template has middle bit 0, whereas this singleton's center is 1 at every time. The latter follows directly by looking at the central coefficient of the even and odd dyadic update: both inherit the central coarse coefficient. Thus the palindromic phase is the known zero coordinate mod 2, and I+P is injective on the remaining space. All boundary subtractions above work mod 2 as written.
+
+For width three the four-counter recurrence reduces mod 2 to A=1, C=D and B+C=1 (the relations hold initially and are preserved by both time digits). Thus at most two count sequences are needed. At width four only E can add one more, by the five-counter theorem. Width two has equal 01 and 10 counts, while 11 is a palindrome of even width and hence even. Width five uses the chart upper bound 2+3=5. The direct binary lower witnesses in the replay match these bounds. Applying the preceding interpolation now starts at V(2)=5, V(3)=8, V(4)=10, removing exactly 2k from the rational formula.
+
+```js
+const Q=[0,1,1,2,3,5];
+for(let n=6;n<=65;n++){const h=(n+1)>>1;Q[n]=Q[h]+Q[h+1];}
+function binarySample(n){
+ const M=new Map(),mask=(1n<<BigInt(n))-1n;
+ for(let t=0;t<T;t++)for(let z=rows[t]<<BigInt(n-1);z;z>>=1n){
+  const w=z&mask;if(w)M.set(w,(M.get(w)??0n)^(1n<<BigInt(t)));
+ }
+ const B=new Map();
+ for(let y of M.values())while(y){const p=y&-y;if(B.has(p))y^=B.get(p);else{B.set(p,y);break;}}
+ return B.size;
+}
+for(let n=1;n<=65;n++){
+ if(binarySample(n)!==Q[n])throw Error(n);
+ if(n>=5&&R[n]-Q[n]!==2*Math.ceil(n/2)-2)throw Error("rank deficit");
+}
+console.log({mod2At64:Q[64],rationalAt64:R[64]});
+```
