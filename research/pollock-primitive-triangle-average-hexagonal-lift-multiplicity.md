@@ -1,0 +1,24 @@
+# Mean hexagonal lift multiplicity across primitive Pythagorean trades
+
+[Hadamard's orientation phase diagram](https://github.com/eliottcassidy2000/math/blob/a86536fe304f3fbff7df9ac78964cb9aae51bf46/research/hadamard-pollock-pythagorean-hexagonal-orientation-phase-diagram.md) gives the limiting fractions of the three possible positive orientations at each [common square/hexagonal integer height](https://github.com/eliottcassidy2000/math/blob/cd8207d82598b6d20f8e5f0ac7bffef4d0f76c1d/research/euler-pollock-pythagorean-raw-square-hex-height-trade.md). Average *within the hexagonal shell for each triangle first*, then give each primitive triangle equal weight. For scale k=13^r and hypotenuse cutoff X, as both r and X tend to infinity with no relation required, the mean number of positive hexagonal packets per nonaxis orbit tends to
+```
+ 1 + (24/π²) ∫_(0)^(π/3) arctan(1/(2 cos θ)) dθ
+   = 2.414872342... .
+```
+The same limit holds if the four shifted indices must be distinct. These are representation multiplicities at already constructed heights, not a proportion of all integer targets.
+
+## Uniformity in the triangle
+
+Let a≤b be the legs, ρ=b/a, and θ the folded Eisenstein argument in [0,π/6]. The first orientation always passes once k≥2 since (b−a)k≥2. The wide bound is uniform because both b≥a and a≥1. The two other orientations satisfy, respectively,
+```
+ 2 cos(π/3−θ) ≤ ρ−2/(ak),    2 cos θ ≤ ρ−2/(ak).
+```
+For the shell (ak)², condition on every prime-place choice except the conjugate places over 13. Each remaining angular progression is a translate of one fixed irrational rotation, with length at least 2r+1 even when 13 already divides a. Irrationality follows since a quotient of conjugate split-prime generators cannot be a root of unity (its two valuations differ). The discrepancy of an irrational rotation for intervals tends to zero uniformly in the translate and interval: use equidistribution on finitely many grid intervals and sandwich any translated interval. It is uniform for lengths ≥2r+1 as r→∞. Folding into the canonical sextant splits the preimage of an interval into a bounded number of intervals, so uniformity survives. Apart from the axis (bounded exceptional count), all orbits have the same multiplicity under units and conjugation; this justifies averaging over unordered nonaxis orbits. Removing the finite-k shift in the inequalities changes the angular probability by O(k^(-1/2)), uniformly in the leg ratio, by the square-root behavior of arccos at its endpoints. Thus the conditional limiting mean is uniform over the primitive triangles. It is not necessary to bound the number of prime-place choices of a.
+
+To insist on distinct indices in a fixed quartet, recall the four expressions are a Hadamard read on x,y,h with h=bk. A repeated index forces x=±y, x=±h or y=±h. Each such line meets the ellipse x²+xy+y²=(ak)² at at most two points. So all but O(1) orientation reports survive the distinctness screen uniformly. The number of nonaxis orbits goes to infinity uniformly with r, since the single exponent ledger over 13 alone already gives order r choices. For the 5–12–13 example the sharpened count is **4r+1 packets with four distinct indices**: r+1 square nonaxis packets and 3r hexagonal nonaxis packets. The one common axial packet and the second hexagonal axial packet both contain repeats. A shared fifth term can be chosen different from all the four shifted indices in any finite bank.
+
+## Integrating over primitive triples
+
+Write the legs as u²−v²,2uv, with u>v>0, gcd(u,v)=1 and opposite parity. Under u²+v²≤X their parameter angle ψ=arctan(v/u) is asymptotically uniform on (0,π/4). This follows directly by Möbius inclusion-exclusion for visible opposite-parity lattice points in each circular sector: the bulk density is 4/π², and a crude lattice-point boundary sum is O(√X log X) for a fixed sector. The shorter-leg angle φ=min(2ψ,π/2−2ψ) is therefore uniform on (0,π/4); ρ=cot φ. For fixed θ the fractions over φ passing the two orientation tests are (4/π) arctan(1/(2 cos(π/3−θ))) and (4/π) arctan(1/(2 cos θ)). Average θ uniformly on [0,π/6] and combine the two symmetric integrals. The uniformity argument above justifies any joint limit, rather than only taking the q-adic tower to infinity for one fixed triangle at a time.
+
+This also separates the order of two quotients in the [gluing atlas](https://github.com/eliottcassidy2000/abstract-structures/blob/main/cards/kaczynski-observation-gluing-atlas.md): equal weight per triangle is not the same as equal weight per output packet. It preserves the actual positive integer trade when averaging, while the [square–hexagonal norm overlap](https://github.com/eliottcassidy2000/math/blob/63a17321cd0d7fce26654efaefa3260cd6568bf5/research/pollock-square-hexagonal-overlap-and-binary-bank-budget.md) counts only equal normalized labels and answers a different question.
