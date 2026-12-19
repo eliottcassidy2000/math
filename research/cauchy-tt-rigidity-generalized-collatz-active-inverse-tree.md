@@ -1,6 +1,6 @@
 # TT rigidity as a proof pattern: recovering generalized Collatz labels from the unmarked graph
 
-The linked [TT rigidity proof](https://github.com/bjoernkjoshanssen/tt-auto/blob/main/TT_RIGIDITY.md) separates *reconstructing a coordinate from invariant tests* from *showing a process terminates*. Its masking lemma is unusually strong: it recovers the selector even for a mask chosen after the array is fixed. The useful transfer here is the same separation and the same burden on the observer: recover the mark from the unlabelled input rather than assuming an isomorphism preserves it. We use an exact finite observer rather than category or Borel selection. For the ordinary shortcut, inverse-tree rigidity is already reported in the [3-adic Collatz rigidity note](https://rstation.ai/problems/collatz/papers/363); the transfer below is a uniform theorem for other multipliers, with no assumption that 2 generates the unit group.
+The linked [TT rigidity proof](https://github.com/bjoernkjoshanssen/tt-auto/blob/968b04527849fc6e2e3b055f53733b6c06ae7fdb/TT_RIGIDITY.md) separates *reconstructing a coordinate from invariant tests* from *showing a process terminates*. Its masking lemma is unusually strong: it recovers the selector even for a mask chosen after the array is fixed. The useful transfer here is the same separation and the same burden on the observer: recover the mark from the unlabelled input rather than assuming an isomorphism preserves it. We use an exact finite observer rather than category or Borel selection. For the ordinary shortcut, inverse-tree rigidity is already reported in the [3-adic Collatz rigidity note](https://rstation.ai/problems/collatz/papers/363); the transfer below is a uniform theorem for other multipliers, with no assumption that 2 generates the unit group.
 
 **Theorem.** Let m≥3 be odd, b∈{−1,1}, and d=ord_m(2). Suppose
 ```
@@ -29,5 +29,12 @@ A graph automorphism therefore fixes every active vertex, because its residues a
 ## What this rules out for the tower comparison
 
 This is an explicit obstruction to a reduction that would read an unexplained permutation of Collatz vertices as the source of an automorphism-tower loop: there is no nontrivial permutation of the full directed graph even without assuming the Collatz conjecture. It does **not** obstruct a reduction using a different functor or marked carrier. In particular [the ordinary finite group tower comparison](https://github.com/eliottcassidy2000/math/blob/3e0623e56f136ff0f37728b4561f2cfc7c8fe65a/research/collatz-automorphism-loop-stable-retract-and-affine-obstructions.md) has a different loss of information at each canonical inner map; the fixed abstract D₈ phase is not a nontrivial automorphism of a Collatz graph.
+
+In fact the same arithmetic family gives a positive-integer counterexample to any implication from rigidity to a single basin. At m=5,b=1 the condition holds (d=4 and quotient 3), so the whole directed graph is rigid. Yet both of the following are exact positive cycles:
+```
+1 → 3 → 8 → 4 → 2 → 1,
+13 → 33 → 83 → 208 → 104 → 52 → 26 → 13.
+```
+This keeps the multiplier form, the positive domain, and an unmarked rigid graph fixed as hypotheses while the single-cycle conclusion fails.
 
 A concrete new test case is m=7: d=3 and the quotient is 1. Only three of its six nonzero residues are initially recognizable by branch waits, yet every positive vertex is fixed. For m=9, d=6 and the quotient is 7, again a unit. In a Wieferich direction the translation on odd-parent residues can be trapped in a proper subgroup, so this observer's refinement step cannot be asserted there. Nothing here shows that trapped directions are flexible or that any positive orbit descends.
