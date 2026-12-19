@@ -1,0 +1,17 @@
+# Linear-height one-coordinate aliases with any pinned initial prime prefix
+
+The [all-increasing collar](https://github.com/eliottcassidy2000/math/blob/f9ae1c030283351a1b8728e6afd7af0bf0742997/research/gilbreath-positive-collar-exact-endpoint-height.md) has exponential height. Change the comparisons in the common bulk, keeping only the final edge increasing as in the [single-edge threshold](https://github.com/eliottcassidy2000/math/blob/ea572a1fa954e2e4b054ada230c28089b432c8a7/research/gilbreath-pinned-prefix-exact-last-coordinate-collar.md).
+
+**Theorem.** Fix the first k≥2 primes, choose an even gap G>0, and take any width n≥k+2. There are two increasing top rows sharing those actual primes and all top entries except the last. They agree on the full comparison sign/equality profile and the full parity triangle, and their apices are 1 and 3. The two last entries differ by exactly 2; every unpinned entry is odd. Their heights are at most
+
+    p_k + (n−k)G + (k−1)B + 3,
+
+where B=max(G,p_2−p_1,…,p_k−p_(k−1)). For fixed k,G the correction to the main linear term in each family is eventually periodic with period dividing 2^(k−2). The synthetic odd tail need not consist of primes.
+
+**Proof.** Extend the original k primes with gap G to width n−1. Let S be the sum of all right-edge entries of this common triangle. Append S+A, A=1 or 3. Each new right entry after depth t is S+A minus the sum of the first t old right-edge entries, hence exceeds the adjacent old entry by at least A. The last comparison is likewise positive and the apex is A. All comparisons away from that edge are unchanged. The right edge of the common triangle starts odd, remains even until its final entry, and finishes odd: this follows from the parity triangle with initial row 0,1,1,… . Thus S is even, and appending either odd A preserves the full two-row parity agreement and gives an odd terminal integer.
+
+The first-difference row has rightmost entry G; after the second difference, every column with zero-based index ≥k−1 vanishes because the gap has become constant. This zero tail persists under adjacent absolute differences. The common triangle therefore has at most k−1 possibly nonzero right-edge entries at depths ≥2, each bounded by B since absolute difference cannot increase the maximum of a nonnegative row. This proves the height assertion and, more strongly, a width-independent cap on the last gap.
+
+For the period, run the depth-two row indefinitely with its zero tail, keeping all sites 0,…,k−2. Its rightmost retained site is constant. Once the site to the right of a given site has period P, the P-step return map on that site's finite integer interval [0,B] is 1-Lipschitz, being a composition of maps x↦|x−a|. A periodic orbit of a 1-Lipschitz map is an isometric finite subset of the line, so has length at most two. Thus the observed period at each successive site divides twice the previous period. The eventual common period divides 2^(k−2). The right-edge correction is a sum of reads at fixed sites and at depths n−2−i (0≤i≤k−2), once n is large, and inherits that period.
+
+**Replay.** Checked the bound, even final gap, every final-edge comparison, and both apices in 27,208 cases: prime-prefix lengths 2 through 20, n=k+2 through k+180, and G=2,4,6,10. This is an obstruction to a proof using pinned prime prefixes, parity, full signed comparisons, and a linear height cap alone. It does not meet actual consecutive primality or an arbitrary specified prime-wheel condition outside the prefix.
