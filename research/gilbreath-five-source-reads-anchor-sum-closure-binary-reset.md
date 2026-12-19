@@ -1,11 +1,11 @@
-# A second five-read Gilbreath witness, with full reset at row 64
+# Three five-read Gilbreath witnesses, with full reset at row 64
 
 The [five-source-read result](https://github.com/eliottcassidy2000/math/blob/96f056de8d0ea7c2cbd7186706ca9fc29fc19/research/gilbreath-five-source-reads-with-two-sided-shared-diamonds.md) can use a different fourth gap, and can finish by an exact binary reset rather than checking every late wall separately. On the same 8,192-gap measured panel, use the anchor prime **2969** and zero-based exact half-gap reads
 
     index     152  203  373  1195
     half-gap   10    9   11    11
 
-The upper bound is five exact source reads, not an optimum. The certificate still assumes supplied mod-8 colors (only rows 0 through 64 are needed), the source cap 36, and the positive source condition. This does not claim wall-color omission or prove the infinite conjecture.
+Index 373 can also be replaced by **365 (half-gap 13)** or **366 (half-gap 9)**. Each bank is checked independently below and reaches the same reset. The upper bound is five exact source reads, not an optimum. The certificate still assumes supplied mod-8 colors (only rows 0 through 64 are needed), the source cap 36, and the positive source condition. This does not claim wall-color omission or prove the infinite conjecture.
 
 ## Couple the anchored sum to exact noninterval gates
 
@@ -73,10 +73,8 @@ function check(D,keep,anchor=true,returnMask=false){
  return returnMask?Q[0]:fail;
 }
 const vals=Array.from({length:8},(_,c)=>Array.from({length:32},(_,m)=>[0,1,2,3,4].filter(i=>(m>>i)&1).map(i=>8*i+c)));
-function run(depth,anchors,gaps,initial){
- const Q=[caps(anchors,gaps)],mask=new Uint8Array(K);
- for(let i=0;i<K;i++){let z=base[i]===8?1:0;mask[i]=gaps.has(i)?1<<(a[i]>>3):(1<<((Q[0][i]>>3)+1))-(1<<z);}
- Q[0]=initial||mask;const sz=depth+1,edge=new Uint8Array(sz*sz);
+function run(depth,initial){
+ const Q=[initial];const sz=depth+1,edge=new Uint8Array(sz*sz);
  function gate(t,i){
   const c=rows[t][i],prev=Q[t-1],r=rows[t-1],a=vals[r[i]][prev[i]],b=vals[r[i+1]][prev[i+1]];
   let out=0;
@@ -113,10 +111,14 @@ function run(depth,anchors,gaps,initial){
  }
  return {reset:-1};
 }
-const keep=new Set([152,203,373,1195]);
-if(p[427]!==2969 || check(16,keep).length)throw Error("source domination");
-const out=run(5,[426],keep,check(16,keep,true,true));
-if(out.reset!==64)throw Error(JSON.stringify(out));
+
+if(p[427]!==2969)throw Error("wrong anchor");
+for(const j of [365,366,373]){
+ const keep=new Set([152,203,j,1195]);
+ if(check(16,keep).length)throw Error("source domination");
+ const out=run(5,check(16,keep,true,true));
+ if(out.reset!==64)throw Error(JSON.stringify(out));
+}
 
 ~~~
 
