@@ -48,3 +48,21 @@ for(const [w,M,r,J] of rows){
  }
 }
 ```
+
+## Fraction certified by a whole wheel, rather than one progression
+
+[Erdős's simultaneous result](https://github.com/eliottcassidy2000/math/blob/25618cfde286436bdf259d223d4777e042cd7105/research/gilbreath-six-contact-minimum-consecutive-prime-crt-guards.md) minimizes the modulus without requiring that 2310 divide it. [Hardy's simultaneous result](https://github.com/eliottcassidy2000/math/blob/f70d292d9d0d9ad910f7cd86ea9c2c871021ab8b/research/hardy-gilbreath-six-contact-minimum-crt-isolation.md) minimizes the number of odd primes. Neither optimization measures a wheel's *coverage* across all locally admissible starts. Count that separately, retaining **all** primes through Y:
+
+| Y | First template | Second | Third |
+|---:|---:|---:|---:|
+| 19 | 2/105 | 2/126 | 8/126 |
+| 31 | 22885/272160 | 28937/326592 | 58172/326592 |
+| 97 | 23.1041% | 24.1129% | 35.1115% |
+
+These are proportions of residue classes among the locally admissible starts, not observed prime frequencies. To derive them, for each p>11 put d_p = p minus the number of occupied residue classes of H. If an offset j survives the local H test when made divisible by p, count one available choice for it. No p>11 hits two offsets in J simultaneously. For S a subset of J let e_p(S) count the members of S that can be hit. By CRT and inclusion–exclusion the exact coverage fraction is
+
+```
+sum over S ⊆ J of (-1)^|S| product over 11<p≤Y of (1 - e_p(S)/d_p).
+```
+
+For local uniform starts the missing fraction is asymptotic to C/log Y, where C is the positive sum over j∈J of the singleton constants. Indeed beyond the span, d_p=p−14 and every remaining offset is hittable, so each factor for S is 1−|S|/(p−14); comparing with (1−1/p)^|S| leaves a convergent positive Euler product. Mertens' product theorem gives order (log Y)^(-|S|) for each nonempty S. This makes the coverage cost of unguarded interlopers explicit, without requiring cancellation for prime-pair or larger prime-tuple counts.
