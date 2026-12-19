@@ -1,68 +1,60 @@
-# Three-axis moves between actual octahedral twin representations
+# Corrected: three-axis moves between actual octahedral twin representations
 
-The norm-only examples at [62](https://github.com/eliottcassidy2000/math/blob/37ac00a29e31fb5d7503247c7c120849fe78c8ea/research/erdos-pollock-axial-shell-disconnects-all-denominators.md) and [75's FCC shell](https://github.com/eliottcassidy2000/abstract-structures/blob/30fbea7e19c8a1c881daee076741cf827600013e/concepts/pollock-local-vs-global/root-75-shell-all-planar-moves-frozen.md) motivate retaining the signed cubic moment as well as the Pythagorean norm. This time the endpoints are both representations of the **same** target. The first such twin in the nonzero, symmetric-anchor, joint-moment chart is at m=448; requiring both triples to have even offsets, a deeper sublattice of the common FCC/BCC chart, moves the first to m=1024. Each twin extends to an infinite Pell family.
+**Correction (2026-12-19):** The previous revision at 89a69d34a3e3f014efb5c7ff2caecac5859146a0 omitted a factor of two in the quadratic contribution. Its examples at roots 448 and 1024, and its minimum claims, are withdrawn. The corrected base roots are **560** and **1920** (the latter with both offset triples all-even). The replay below checks each returned packet by summing its seven octahedral numbers directly, independently of the screening identity.
 
-## Exact invariant and rotation
+## Corrected invariant
 
-Set O(n)=(2n³+n)/3. Fix anchors m−s,m,m+s, and take four more indices m+d, where d ranges over x+y+z, x−y−z, −x+y−z, −x−y+z. In these coordinates the common lattice in the doubled-coordinate convention is x,y,z all integral and the extra all-even restriction here means x,y,z themselves even. Set Q=x²+y²+z² and P=xyz. The shift sums for the quartet are 0, 4Q, 24P in orders 1,2,3. The seven octahedra sum to 5m³ if and only if
+Set O(n)=(2n³+n)/3. Use anchors m−s,m,m+s and four flexible indices m+d, with d in {x+y+z,x−y−z,−x+y−z,−x−y+z}. Set Q=x²+y²+z² and P=xyz. The four shifts have first, second, third sums 0,4Q,24P. Since the coefficient on d² in O(m+d) is 2m, the quartet contributes 8mQ+16P beyond 4O(m), while the anchors contribute 4ms² beyond 3O(m). Thus the exact condition for total 5m³ is
 ```
-m³ − (12(Q+s²)+7)m − 48P = 0.
+m³ − (24Q+12s²+7)m − 48P = 0.
 ```
-Retaining Q and P separately is stronger than retaining the sum at one m. If P≠0, any plane turn on the joint level leaves one named nonzero coordinate unchanged; the remaining pair now has fixed sum of squares and fixed product, determining its unordered absolute values. No sequence of such moves changes absolute type. Conversely for distinct equal-norm vectors u,v with v≠−u, the rational proper half-turn R=2wwᵀ/(wᵀw)−I, w=u+v, sends u to v. When the products agree this is a single move between representations; only the endpoints are claimed to stay on the joint level, not the intervening continuous arc.
 
-| m,s | signed triples u / v | Q,P | two packets |
+For P≠0, a plane turn on a joint level of (Q,P) fixes one named nonzero coordinate, so the other pair has fixed square-sum and product; its unordered absolute values cannot change. Hence any sequence of such plane turns stays in its original magnitude type. A single proper rational half-turn R=2wwᵀ/(wᵀw)−I with w=u+v sends any equal-norm u to v provided u≠−v; here both endpoints have the same P as well. The intervening continuous arc is not claimed to stay on the joint level.
+
+| m,s | signed triples | Q,P | positive distinct packets |
 |---|---|---|---|
-| 448,9 | (−4,−91,−93) / (−7,−39,−124) | 16946,−33852 | (260,439,448,450,454,457,628) / (278,370,439,448,457,540,604) |
-| 1024,3 | (56,148,234) / (74,104,252) | 79796,1939392 | (698,882,1021,1024,1027,1054,1462) / (742,802,1021,1024,1027,1098,1454) |
+| 560,55 | (−17,−19,−105) / (−7,−51,−95) | 11675,−33915 | (419,491,505,560,615,663,667) / (407,505,523,560,611,615,699) |
+| 1920,426 | (−46,−70,−238) / (−34,−98,−230) | 63660,−766360 | (1494,1566,1798,1920,2134,2182,2346) / (1494,1558,1822,1920,2086,2214,2346) |
 
-The first example is in the integer shift chart. At the second, both vectors are all-even, so the comparison works even on the even-offset sublattice common to the rhombic-dodecahedral and truncated-octahedral parity models. The half-turn remains exactly the same matrix throughout each Pell family.
+The second row is on the all-even sublattice of the FCC/BCC common offset chart. These are joint-moment twins, not a claim about the first single packet, or even about other double representations whose moments differ.
 
 ## Infinite continuation
 
-Scale m,u,v by k. The seed equation cancels the homogeneous terms, leaving 12s²−(12s₀²+7)k²=−7. Let D=12(12s₀²+7); start at (12s₀,1) and multiply 12s+k√D by a+b√D repeatedly, with
-```
-s₀=9: (a,b)=(2049651193943,18910281374)
-s₀=3: (a,b)=(6761,182)
-```
-Here a²−Db²=1 and 12|D, so 12s stays divisible by 12. Both coordinates grow and s/k lies in [s₀,sqrt(s₀²+7/12)), inside [9,10) or [3,4). Neither of these radius intervals contains an absolute flexible offset at its corresponding seed (for s₀=9 none is 9; for s₀=3 all are >3). Positivity and distinctness therefore survive at every step, and scaling preserves evenness in the second family.
+Scale m,u,v by k. The homogeneous terms cancel using the seed equality, leaving 12s²−(12s₀²+7)k²=−7. With D=12(12s₀²+7), the seed (12s₀,1) of X²−Dk²=−84 can be multiplied repeatedly by a positive Pell unit of norm one. Such a unit exists because (12s₀)²<D<(12s₀+1)². Because 12|D, X stays divisible by 12. The ratio s/k belongs to [s₀,sqrt(s₀²+7/12)), inside [s₀,s₀+1); the absolute flexible offsets per unit k are fixed integers and none equals s₀. Thus no new equality with an anchor occurs. Positivity, distinctness within the quartet, and the all-even property of the second family persist. The same rational half-turn connects each scaled pair.
 
-## Exact minimum (within the joint-moment chart)
+## Minimum in the stated chart
 
-Use sorted positive magnitudes x<y<z; a repeated magnitude would repeat a quartet index. Put the overall sign on all three coordinates to choose the sign of P, modulo the symmetries of the quartet. For the positive sign Q < m²/12. For the negative sign positivity forces x+y+z < m, and (x+y+z)Q≥9xyz by AM–GM, so the displayed equation gives Q < 3m²/20. These two bounds cover the complete finite search. With signed product zero this proof and census do not claim minimality. Here "twin" means equal Q and P with the same anchors, not all ways of obtaining two representations. In particular the known first single common-lattice packet is much earlier.
+Sort positive coordinate magnitudes x<y<z: if two magnitudes agree, two quartet indices coincide. One can choose the common sign of all three coordinates to set the product sign without changing the quartet after parity-preserving sign changes and permutations. If P>0 the identity implies Q<m²/24. If P<0, positivity forces x+y+z<m; AM–GM gives (x+y+z)Q≥9|P|. Then 24Q−48|P|/m>(56/3)Q, hence Q<3m²/56. These bounds cover the full search below. P=0 is not covered by the axial obstruction or minimum statement.
 
-```python
-from math import isqrt
-def check(M,step):
-    groups={}
-    for z in range(3*step,isqrt(3*M*M//20)+1,step):
-        for y in range(2*step,z,step):
-            for x in range(step,y,step):
-                Q=x*x+y*y+z*z
-                if 20*Q>3*M*M: break
-                groups.setdefault((Q,x*y*z),[]).append((x,y,z))
-    out=[]
-    for (Q,P),types in groups.items():
-        if len(types)<2: continue
-        for m in range(1,M+1):
-            if 48*P%m: continue
-            for sign in (-1,1):
-                a=m*m-7-sign*48*P//m-12*Q
-                if a<=0 or a%12: continue
-                s=isqrt(a//12)
-                if 12*s*s!=a: continue
-                packets=[]
-                for x,y,z in types:
-                    ds=(x+y+z,x-y-z,-x+y-z,-x-y+z)
-                    I=sorted([m-s,m,m+s]+[m+sign*d for d in ds])
-                    if I[0]>0 and len(set(I))==7:
-                        assert sum((2*i**3+i)//3 for i in I)==5*m**3
-                        packets.append(I)
-                if len(packets)>=2: out.append((m,s,sign))
-    return sorted(out)
-assert check(448,1)==[(448,9,-1)]
-assert check(1024,2)==[(1024,3,1)]
+```js
+function check(M,step){
+ const max=Math.floor(Math.sqrt(3*M*M/56)),groups=new Map(),found=[];
+ function ds(n){let a=[1];for(let p=2;p*p<=n;p++){if(n%p)continue;const seed=a.slice();let t=1;while(n%p===0){n/=p;t*=p;a.push(...seed.map(x=>x*t));}}if(n>1)a.push(...a.map(x=>x*n));return a;}
+ for(let z=3*step;z<=max;z+=step)for(let y=2*step;y<z;y+=step)for(let x=step;x<y;x+=step){
+  const Q=x*x+y*y+z*z;if(56*Q>=3*M*M)break;
+  const P=x*y*z,key=Q*2**28+P,types=groups.get(key),v=[x,y,z];
+  if(!types){groups.set(key,[v]);continue;}
+  const pack=(m,s,e,[x,y,z])=>[m-s,m,m+s,m+e*(x+y+z),m+e*(x-y-z),m+e*(-x+y-z),m+e*(-x-y+z)].sort((a,b)=>a-b);
+  const ok=a=>a[0]>0&&new Set(a).size===7;
+  for(const m of ds(48*P))if(m<=M)for(const e of [-1,1]){
+   const q=m*m-24*Q-7-e*48*P/m;
+   if(q<=0||q%12)continue;
+   const s=Math.sqrt(q/12);if(!Number.isInteger(s))continue;
+   const A=pack(m,s,e,v);if(!ok(A))continue;
+   for(const u of types){
+    const B=pack(m,s,e,u);if(!ok(B))continue;
+    for(const t of [A,B])if(t.reduce((a,j)=>{const i=BigInt(j);return a+(2n*i**3n+i)/3n;},0n)!==5n*BigInt(m)**3n)throw Error("sum");
+    found.push({m,s,e,Q,P,A,B,u,v});
+   }
+  }
+  types.push(v);
+ }
+ return found.sort((a,b)=>a.m-b.m);
+}
+for(const [M,step,want] of [[560,1,"560,55"],[1920,2,"1920,426"]]){
+ const hits=check(M,step);
+ if(hits.length!==1||[hits[0].m,hits[0].s].join()!==want)throw Error("minimum");
+}
 ```
 
-Archive connections: the [Berggren/Platonic/Petersen Gram chart](../05-knowledge/results/three_to_five_duality_berggren_platonic_petersen_faces_20261208.md) puts the two-axis turn on a rational circle; the [six-point parity barrier](https://github.com/eliottcassidy2000/math/blob/2ac41f5914c74c3a8af56c9ad792c182bbdddcc9/research/cauchy-pollock-solid-parity-six-point-barrier.md) explains why the tetrahedral sample retains P rather than just Q; and the [older exact moment-nullcone template](../01-canon/theorems/THM-1750-the-moment-nullcone-template.md) motivates keeping the higher moment separately. The [moving symmetric anchor families](https://github.com/eliottcassidy2000/math/blob/265e85458db55e002544b79c007d3bbe855b3c78/research/pollock-octahedral-mobile-symmetric-triple-common-first-128.md) address a different minimum, for one packet.
-
-This supplies infinite paired witnesses and a precise obstruction for norm-preserving axial methods. It does not prove Pollock's conjectures or exclude chains that change Q and compensate by changing P.
+Archive connections: the [Berggren/Platonic/Petersen chart](../05-knowledge/results/three_to_five_duality_berggren_platonic_petersen_faces_20261208.md) puts axial rational turns on Pythagorean circles. The [six-point parity barrier](https://github.com/eliottcassidy2000/math/blob/2ac41f5914c74c3a8af56c9ad792c182bbdddcc9/research/cauchy-pollock-solid-parity-six-point-barrier.md) and [moment template](../01-canon/theorems/THM-1750-the-moment-nullcone-template.md) motivate retaining the cubic moment separately. Recent [root-75](https://github.com/eliottcassidy2000/abstract-structures/blob/30fbea7e19c8a1c881daee076741cf827600013e/concepts/pollock-local-vs-global/root-75-shell-all-planar-moves-frozen.md) and [norm-62](https://github.com/eliottcassidy2000/math/blob/37ac00a29e31fb5d7503247c7c120849fe78c8ea/research/erdos-pollock-axial-shell-disconnects-all-denominators.md) moves compare norm levels, not these joint levels. No arbitrary-target or compensating-moment chain claim follows.
