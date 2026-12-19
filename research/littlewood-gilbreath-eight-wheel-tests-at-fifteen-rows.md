@@ -94,3 +94,54 @@ if(good.length!==1||good[0]!==want)throw Error("not unique");
 console.log({count:good.length,cost:weight(want),witnesses:masks.length,firstAppend:29});
 
 ```
+
+
+## One later bit advances the first certified full-row reset
+
+In the [thirteen-row full-reset model](https://github.com/eliottcassidy2000/math/blob/15dc311a5ebd07b4bc7f461fe4be66e0eea3ce17/research/riemann-gilbreath-eight-wheel-thirteen-rows-full-reset.md), the no-wheel forward scan leaves just **one** off-wall address possibly greater than one at each of rows 81 and 82. Both are read at append **1105**. Row 81's address is column **1023** (zero-based), a dyadic boundary; the calculation does not establish a dyadic cause. The only nonbinary height at that address is 2, while its actual value is 0. Reading just its second binary bit clears **both** rows. Combine this with the already verified wall through row 83; XOR continuation can start at row 81. The number of potentially hot prefixes before/after this extra bit is:
+
+| Row | Before | After |
+|---:|---:|---:|
+| 78 | 6 | 5 |
+| 79 | 5 | 4 |
+| 80 | 4 | 3 |
+| 81 | 1 | 0 |
+| 82 | 1 | 0 |
+| 83 | 0 | 0 |
+
+These counts are exact for forward prefixes, not claims that each hot prefix is extendible to a full admissible tape. The upper certificate needs no such claim. The added bit is off the wall. The published thirteen-row startup is unchanged.
+
+```js
+const sweep=(extra)=>{function primePanel() {
+ const marked=[], composite=new Uint8Array(90000);
+ for(let p=2;marked.length<8194;p++) if(!composite[p]) {
+   marked.push(p); for(let q=p*p;q<composite.length;q+=p) composite[q]=1;
+ }
+ if(marked.at(-1)!==84053) throw Error("wrong panel");
+ return marked.slice(2).map((p,i)=>(p-marked[i+1])/2);
+}
+const N=8192, D=83, P=[3,5,7], actual=primePanel();
+const subsets=(k)=>Array.from({length:512},(_,mask)=>Array.from({length:9},(_,i)=>i+1).filter(i=>mask&(1<<(i-1)))).filter(x=>x.length===k);
+const step=(old,u)=>{
+ const d=[u]; for(let j=0;j<Math.min(old.length,D);j++) d.push(Math.abs(d[j]-old[j]));
+ return d;
+};
+const rejects=(p)=>P.some(q=>p!==q&&p%q===0);
+
+const hot=Array.from({length:D+1},()=>[]);
+let peak=0,a=[],live=[[]], mark=null;
+for(let n=1;n<=N;n++){
+ a=step(a,actual[n-1]);const next=new Map();const seen=Array(D+1).fill(0);
+ for(const d of live)for(let u=a[0]%8||8;u<=36;u+=8){
+  const f=step(d,u);if(extra&&n===1105&&((f[81]^a[81])&2))continue;if(f.some((v,j)=>j&&j<=13&&n!==j+1&&((v-a[j])&7)))continue;
+  let key=String.fromCharCode(...f);if(next.has(key))continue;next.set(key,f);
+  for(let j=60;j<Math.min(D+1,n-1);j++)if(f[j]>seen[j])seen[j]=f[j];
+ }
+ for(let j=60;j<Math.min(D+1,n-1);j++)if(seen[j]>1)hot[j].push([n,seen[j]]);
+ if(n===1105)mark=a[81];live=[...next.values()];peak=Math.max(peak,live.length);
+}
+return {peak,hot,mark};};
+const before=sweep(false),after=sweep(true);
+if(after.mark!==0||before.hot[81].join()!=="1105,2"||before.hot[82].join()!=="1105,2"||after.hot[81].length||after.hot[82].length)throw Error("reset mismatch");
+console.log({before:before.hot.slice(78).map(x=>x.length),after:after.hot.slice(78).map(x=>x.length)});
+```
