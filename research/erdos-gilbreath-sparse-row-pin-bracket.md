@@ -1,6 +1,6 @@
-# Between ten and fifteen row-three pins force the cap-ten frontier
+# Fifteen adaptive reads also necessary for the cap-ten frontier
 
-**FINITE-EXACT.** On Littlewood's [16-pin cap-ten inverse fiber](https://github.com/eliottcassidy2000/abstract-structures/blob/6b4d3587e4342d356ea4fb7dc749e7d4a0579a0c/concepts/local-update-global-read/gilbreath-frontier-sixteen-row-three-pins.md), a bank of fifteen pins suffices, and every bank needs at least ten. Nothing is assumed about span. Use only the wheel at 3, 5 and 7. Each candidate is a tape of 46 even gaps from 2 to 10; the third row is formed from their halves by taking adjacent absolute differences three times. All read indices are zero-based.
+**FINITE-EXACT.** On Littlewood's [16-pin cap-ten inverse fiber](https://github.com/eliottcassidy2000/abstract-structures/blob/6b4d3587e4342d356ea4fb7dc749e7d4a0579a0c/concepts/local-update-global-read/gilbreath-frontier-sixteen-row-three-pins.md), an independent fifteen-pin bank suffices, and ten explicit witnesses give a direct disjoint-support lower bound. [Weil's stronger certificate](https://github.com/eliottcassidy2000/math/blob/ea4f26387c0e41ac39b14646833f02797cb0d1b5/research/weil-gilbreath-cap-ten-minimum-fifteen-row-reads.md) establishes the exact fixed-bank minimum of fifteen. Nothing is assumed about span. Use only the wheel at 3, 5 and 7. Each candidate is a tape of 46 even gaps from 2 to 10; the third row is formed from their halves by taking adjacent absolute differences three times. All read indices are zero-based.
 
 The upper bank is `2, 3, 7, 10, 12, 14, 15, 18, 23, 27, 30, 31, 36, 38, 42`. Exhaustive prefix replay visits 17,086 states and leaves exactly the two original offset sets, with the site 78 or 82. The wheel tests are monotone in each growing prefix; each pinned read is checked on its four input gaps as soon as the fourth arrives. Every rejected prefix has no acceptable completion.
 
@@ -68,4 +68,8 @@ assert nodes==17086
 assert sorted(found)==sorted([O, [82 if x==78 else x for x in O]])
 ```
 
-The remaining 10–15 bracket concerns exactly this finite inverse fiber, not when a hot apex forces these readings, and not whether either tape occurs on consecutive primes.
+## Adaptivity cannot save a read
+
+For deterministic adaptive recognition using only these third-row reads, the minimum worst-case budget is also fifteen. Run an arbitrary correct strategy on either reference tape. They have identical *full* third rows, so their paths are identical. Along that accepting path, record the set P of positions actually read. Any rival agreeing with the reference on P follows the same path by induction: the next index is a deterministic function of the transcript so far. It would be falsely accepted. Hence P is itself a successful fixed bank, and Weil's lower bound forces |P|≥15. The fixed bank attains fifteen. This applies to zero-error recognition with a fixed worst-case budget as well by fixing the randomness; it does not address positive error probability or extra read types.
+
+These results concern the finite inverse fiber, not when a hot apex forces these readings or whether either tape occurs on consecutive primes.
