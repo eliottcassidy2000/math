@@ -26,3 +26,11 @@ for(let a=1;a<=6;a++)for(let b=1;b<=6;b++)for(let g=1;g<=80;g++)for(let d=1;d<=2
 ```
 
 This is an all-depth control for the Rule 30 study, not a statement about its single-seed center.
+
+
+## Four-run width staircase in the frozen-block carrier
+
+In the same carrier the run count is exactly the Hamming weight of P: each nonconstant coefficient is a singleton separated by at least one zero. At positive depth, any odd run count in this carrier is impossible since P(1)=0. For exactly four runs the smallest possible polynomial degree is
+`T + nextpow2(max(1,d−T))`, where T is the largest power of two ≤ d. The shortest physical span in the carrier is twice that degree plus one (choose b=1).
+
+Indeed divisibility by (1+X)^T=1+X^T requires each residue class mod T to contain an even number of exponents. If the degree is below 2T, the only possible four-term polynomial with constant coefficient 1 is (1+X^T)(1+X^a) with 0<a<T. Its exact multiplicity is T+2^v₂(a), giving the minimum. For T≥2 the displayed construction has degree below 2T, so excluding larger degrees is automatic. For T=1,d=1 the minimum degree is 3 by the four-term count, achieved by 1+X+X²+X³; this is the lone exception to the displayed degree formula (which would give 2). This minimum is only for the frozen-block carrier, not all four-run words.
