@@ -32,6 +32,16 @@ For Euclid's {1,2,5}, every aligned length-eight block has exactly four ones, an
 
 Archive lenses: [Pascal address selectors](https://github.com/eliottcassidy2000/math/commit/8c39cec) suggest testing alternating digit addresses rather than just powers of two; [signed Collatz carry charts](https://github.com/eliottcassidy2000/math/commit/5f69ab0) suggest carrying a sign through each radix reduction; [the exact Gilbreath endpoint pivot](https://github.com/eliottcassidy2000/math/commit/74a8ec77288be633dcfe2f570503c8278637f462) highlights which statistic must travel across a boundary. Here the statistic is the full-block difference d, not the mere presence of a valuation clock.
 
+## Sliding dyadic windows (arbitrary starting time)
+
+Fix the starting residue r and put d_r=sum_(i<r)(1−2A_i)B_i. As q varies, the discrepancies on [Mq+r,Mq+r+M2^k) are exactly (−1)^k times
+
+    {−d/3, 2d/3, −d/3+d_r, 2d/3−d_r}.
+
+For k=0 omit the bare term 2d/3 before taking the set. Put q=2^k v+u. The same low k digits occur at both endpoints. The alternating digit sum of the high part changes by 1 or −2 according as the parity of the trailing-one count of v is even or odd. If u<2^k−1, the clock does not change in the partial block and both values are attained. If u=2^k−1, the two clocks are g(v),g(v+1), complemented for odd k. Their ordered pairs are exactly (0,0),(0,1),(1,0), attained at v=2,0,1. Substitution gives the remaining values.
+
+For {1,2,3,5}, d=3 and all d_r lie between zero and three. Every sliding window of length 8·2^k is within two ones of half, sharply, regardless of starting time. Testing *every translated dyadic window* therefore misses the unbounded prefix drift. The [independent bounded/logarithmic criterion from Erdős](https://github.com/eliottcassidy2000/abstract-structures/blob/a02e4be69071b7a5d231f669d2b297b213884898/abstract-concepts/rule150-bounded-versus-logarithmic-center-discrepancy.md) gives the corresponding prefix distinction.
+
 ## Exact replay
 
 ~~~js
@@ -68,6 +78,17 @@ for(let x=16;x<32;x++){
  result.push([x,d,lo,hi]);
 }
 if(JSON.stringify(result)!=="[[19,0,-1,2],[23,3,-15,13],[25,0,-2,1],[26,-3,-14,14],[29,-3,-13,14],[30,0,-2,1]]") throw Error(JSON.stringify(result));
+for(const [x,d] of result){
+ const a=A.map(v=>par(v&x)), b=B.map(v=>par(v&x)); const U=[0];
+ for(let t=0;t<2048;t++){const i=t&7;U.push(U.at(-1)+2*(a[i]^(b[i]&g(t>>3)))-1);}
+ for(let k=0;k<=6;k++)for(let r=0;r<8;r++){
+  let dr=0;for(let j=0;j<r;j++)dr+=(1-2*a[j])*b[j];
+  const expected=new Set([-2*d,-2*d+6*dr,4*d-6*dr,...(k?[4*d]:[])].map(v=>k%2?-v:v));
+  const observed=new Set();
+  for(let q=0;8*(q+(1<<k))+r<U.length;q++)observed.add(3*(U[8*(q+(1<<k))+r]-U[8*q+r]));
+  if(observed.size!==expected.size||[...expected].some(x=>!observed.has(x)))throw Error("sliding window");
+ }
+}
 console.log(result);
 
 ~~~
