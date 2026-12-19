@@ -56,3 +56,28 @@ limits.forEach((M,i)=>{
 });
 
 ```
+
+## Addendum: depth six realized on consecutive primes
+
+The unique cap-eight word occurs at **39,359,808,871**, with required offsets `0,12,22,36,42,48,52,60,76,82,88`. The two positive-depth histories are `1,1,1,1,0,2` and `0,1,0,1,1,2`: both the depth and the first hot height agree. Trial division through the square root verifies all eleven marked primes. Every odd offset is composite since the start is odd; divisors for the even, unmarked offsets are listed here:
+```
+3: 2,8,14,20,26,32,38,44,50,56,62,68,74,80,86
+5: 4,24,34,54,64,84
+7: 16,30,58,72
+11: 46
+29: 10
+41: 28
+401: 66
+479: 18
+2459: 40
+11489: 70
+76159: 78
+152441: 6
+```
+The only starts where the 2–11 wheel could exclude a real odd-prime block are 3, 5, 7, 11. Direct replay of the first eleven odd primes from each of these starts finds no common first hit at depth 6. Thus **8 is also the exact actual-prime minimum half-gap cap at depth six**. This does not assert a minimum span among larger caps.
+
+## Addendum: sharp packing at every integer threshold
+
+Combine the one- and two-column exclusions with the [general threshold chain](./gilbreath-shift-three-threshold-chain-sharp.md). At any threshold B≥1, for any fixed first hot depth r≥4, successive marked columns have gaps at least three. A run of B+1 consecutive gaps of three is impossible: the cold heights, three rows up, strictly descend along those marks and there are only B+1 values in 0,…,B. Therefore the upper density of simultaneous first hits is at most (B+1)/(3B+4). In a finite interval of N columns, k marks need width at least `1+3(k−1)+floor((k−1)/(B+1))`.
+
+It is sharp on positive integer tapes, already at depth four. Construct the period of row **one** by stitching, for a=B,B−1,…,1, the stencils `(a,a+B,a+2B,a−1)` with shared endpoints. After the last anchor 0 put three entries `0,0,2B` and repeat. The period has length 3B+4. To lift to a positive row zero, start at 1 and add the entries across the first period, then subtract those same entries across the second period and repeat. The absolute differences are exactly the stitched row one. At an anchor a>0, the local rows have left values a,B,0,B+1. At the terminal anchor 0, the values are 0,0,0,2B. Thus all B+1 anchors first hit at depth four with period 3B+4, attaining both the density and the finite interval bound. This is a bounded integer construction, not a claim that its periodic gap word can be realized by primes.
