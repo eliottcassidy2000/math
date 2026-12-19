@@ -62,3 +62,33 @@ for(const [d,n] of deadline.slice(0,4)){
  console.log({d,n,opt,banks});
 }
 ~~~
+
+## Exact joint frontier for distance four
+
+[Heraclitus independently obtained the deadline table and first four bank counts](https://github.com/eliottcassidy2000/math/blob/1667adc15c14b02ea0e08d54a23185d41bc374da/research/heraclitus-gilbreath-tight-cap-truth-pass-noise-deadlines.md) by a tight-path DP. For distance four (one wrong and one erased report), the complete cost-vs-deadline frontier is:
+
+| Reads | Earliest cut | Witness |
+|---:|---:|---|
+| 7 | 2003 | 1995, 1998, 1999, 2000, 2001, 2002, 2003 |
+| 6 | 2058 | 1995, 1998, 1999, 2001, 2056, 2058 |
+| 5 | 2126 | 1995, 1998, 2056, 2124, 2126 |
+
+Four reads cannot suffice: every individual cap is passable. At least four reads in any such bank must come from the core; all outside reads are jointly passable. Enumerate the remaining possibilities and check the same 24 core signatures. Append:
+
+~~~js
+const e=(i,j)=>i!==j&&!(adj[Math.max(i,j)]&bit[Math.min(i,j)-L]), covers=(W,d)=>{const o=W.filter(x=>!core.includes(x));const k=W.length-d;if(o.length>k)return false;for(const S of subsets)if(S.every(x=>W.includes(x))&&S.length+o.filter(y=>S.every(x=>!e(x,y))).length>k)return false;return true;};
+const answers=[];
+for(const size of [5,6]){
+ let hit=null;
+ for(let n=2003;n<=4831&&!hit;n++){
+  if(min[n]<pref[n])continue;
+  const C=core.filter(i=>i<=n),O=Array.from({length:n-L+1},(_,i)=>i+L).filter(i=>min[i]>=pref[i]&&!core.includes(i));
+  const maxO=size-4;
+  function rec(pool,k,sel,cb){if(!k){cb(sel);return;}for(let i=0;i<=pool.length-k&&!hit;i++)rec(pool.slice(i+1),k-1,[...sel,pool[i]],cb);}
+  for(let j=0;j<=maxO&&!hit;j++)rec(C,size-j,[],c=>{if(!c.includes(n)&&!O.includes(n))return;const pool=O;if(j===0||c.includes(n)){rec(pool,j,[],o=>{const W=[...c,...o].sort((a,b)=>a-b);if(covers(W,4))hit=[n,W];});}else if(j>=1&&O.includes(n))rec(pool.filter(x=>x<n),j-1,[n],o=>{const W=[...c,...o].sort((a,b)=>a-b);if(covers(W,4))hit=[n,W];});});
+ }
+ answers.push([size,hit]);
+}
+if(JSON.stringify(answers)!=="[[5,[2126,[1995,1998,2056,2124,2126]]],[6,[2058,[1995,1998,1999,2001,2056,2058]]]]")throw Error(JSON.stringify(answers));
+console.log(answers);
+~~~
