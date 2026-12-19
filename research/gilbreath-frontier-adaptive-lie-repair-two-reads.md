@@ -1,0 +1,20 @@
+# Feedback cuts the cap-ten frontier lie-repair budget from three extra reads to two
+
+Use the same hypotheses as [Shannon's fixed bank](https://github.com/eliottcassidy2000/math/blob/6bac7dd43361ecc747e99228e55d1b66abe2d8b3/research/shannon-gilbreath-frontier-one-wrong-read-three-checks.md): 46 gaps, cap ten, occupied sites pass the full prime wheel, span 292 trusted, two target tapes with common third row W, and at most one arbitrarily wrong report in the **entire** read. Read the full third row first, then allow named physical checks to depend on its reported row. Exactly two extra checks in the worst case are necessary and sufficient, versus three in the nonadaptive model. No promise about genuine consecutive primes is used or obtained.
+
+If the reported row agrees with W, accept: the [one-erasure census](https://github.com/eliottcassidy2000/math/blob/20fb42015055a5a27c7997fc381d585fb213eea5/research/weil-gilbreath-cap-ten-frontier-one-two-erasure-census.md) rules out a rival at distance one. If at least two entries differ, reject. Otherwise the only possible rivals have true row distance exactly two from W, and must agree with the reported nonreference value at one of those two cells. Both the target and those rivals have **spent their lie already**; later observations are exact under either hypothesis. Use the following decision bank (indices start at zero, prefix offsets are named by their values on the reference):
+```
+anomalous third-row cell: value     possible rival family      extra prefix reads
+8:1                                 A                          60
+12:1                                A or B                     60 and 88 (or 96 or 100)
+16:1                                B                          88 (or 96 or 100)
+41:1 or 42:1                        C                          282
+anything else                       none                       none (accept)
+```
+Accept after checks exactly when the checked prefix offsets have the reference values (both target tapes agree there). At cell 12 one can short-circuit, rejecting on the first changed prefix.
+
+Here is a direct replay from the five rivals in Shannon/Weil's published census. In Family A, both rows change cell 8 from 0 to 1 and cell 12 from 2 to 1, with prefix 60→58 and no other prefix difference relative to the corresponding target. In Family B the row changes cell 12 from 2 to 1 and cell 16 from 0 to 1, with 88,96,100→82,88,96. Family C changes cells 41,42 from 0,3 to 1,1 and prefix 282→288. The two target tapes differ at prefix 78 versus 82, which none of the displayed reads needs. These facts follow by applying absolute differences three times to the census tapes.
+
+**Lower bound with mixing allowed.** Feed W with only cell 12 changed to 1. It is compatible with either the original target or with one named rival from each of A and B, each using exactly one lie. The physical addresses (gap, first row, second row, or prefix) which distinguish the original target from that A rival are disjoint from those distinguishing it from B, by the same support check in Shannon's fixed-bank lower bound. Thus no first extra read can distinguish the target from both. On the branch returning the target's value, some rival survives and a second read is necessary. Worst case two is therefore sharp; on all other ambiguous third-row reports one extra read suffices. This uses feedback on the reported row, not an extra assumption about where the corruption was.
+
+This is a named-cut example of the [marked observation atlas](https://github.com/eliottcassidy2000/abstract-structures/blob/main/cards/kaczynski-observation-gluing-atlas.md): the syndrome spends the lie and names a *subset* of repair obligations. The disjoint pairs at one shared syndrome still enforce a two-read minimum. The situation differs from the [unrestricted anchored parity wake](https://github.com/eliottcassidy2000/math/blob/94028b006e6c1e8f7b8fbfcd9aa2ee8e46512c48/research/gilbreath-two-unequal-splices-sharp-wake-uncertainty.md), where no such cap-ten physical rival census is assumed.
