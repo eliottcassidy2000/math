@@ -1,0 +1,26 @@
+# Rule 90: exact joint cell spectrum and the finite boundary
+
+This refines [the unequal-depth collision law](https://github.com/eliottcassidy2000/math/blob/0f1a05f3a8291516d2b32a83a21a44059cea8c85/research/rule90-strip-joint-anisotropic-collision-factorization.md) from integer moments to the actual multiset of bin masses, and gives the exact finite-strip error at every joint resolution.
+
+Use independent uniform ternary digits (A), with time digit (T=1_{A=1}). Distance is their base-two sum, conditioned to integer part zero. At one place write the incoming carry (c) (from below), outgoing carry (b) (toward the leading end), and distance bit (D). Then (c=D\mathbin{\mathrm{xor}}T). For fixed outgoing (b), a reported pair ((T,D)) either is impossible, or recovers the input digit and passes (c) to the next less significant place. Indeed if (T=0) then (A=2b); if (T=1) then (A=1) and (b=c). (Use the two cases as the decoder.) Thus decoding a common prefix records exactly the ternary digits and the remaining carry. For fixed leading carry zero there are (3^m) legal paired words of length (m), with terminal carry 0 or 1 occurring ((3^m+1)/2) or ((3^m-1)/2) times, by the transfer matrix `[[2,1],[1,2]]`.
+
+## Limiting spectrum at all resolutions
+
+Every paired prefix of length (h) has mass (3^{-h}): its fixed digits cost (3^{-h}) and its required tail carry has probability (1/2), cancelled by the overall conditioning (1/2). If the time resolution alone goes deeper, the remaining time bits are independent Bernoulli (1/3) even conditional on either carry. Complementing each (A) to (2-A) leaves the whole time word unchanged and swaps the carry. If the distance resolution alone goes deeper, the remaining law is the usual half-strip radius law or its bitwise reflection, according to the recorded carry. In particular **the joint mass multiset consists of (3^h) copies of the longer margin's excess-depth spectrum, scaled by (3^{-h})**; this is a multiset identity, not independence of the labeled coordinates. It yields all real-order moments, every quantile of bin weights, information entropy, and max-box mass without interpolating integer moments.
+
+## Finite width (2^k), both resolutions (m\le k)
+
+The finite rule has bottom carry identically zero, unlike the limiting law. A paired prefix requiring bottom value (b) leaves exactly ((3^{k-m}+(-1)^b)/2) admissible suffix words. The finite masses on the (3^m) limiting cells are therefore
+```
+(3^(k-m)+1)/(3^k+1)    repeated (3^m+1)/2 times
+(3^(k-m)-1)/(3^k+1)    repeated (3^m-1)/2 times.
+```
+Here spatial reflection doubles every count equally, as in [the finite strip construction](https://github.com/eliottcassidy2000/math/blob/e8c6efd438d35064170ffae810ace0f0543245d7/research/rule90-dyadic-strip-joint-sierpinski-measure.md). This yields the exact total variation
+```
+(3^(2m)-1)/(2·3^m·(3^k+1)).
+```
+For (m=k-j) with fixed (j), the limit is (1/(2\cdot3^j)). In particular each fixed joint depth converges, but at the raw width resolution about half of the limiting legal cells are missing: the missing ones need bottom carry 1. This is a marked boundary effect, not an error in either marginal.
+
+Replay: enumerate all ternary words at (0\le k\le10); iterate `D=2*D+A, T=2*T+(A==1)` and keep `D<2**k`. For each (m\le k) count keys `(D>>(k-m),T>>(k-m))`, compare distinct positive weights with the two specified counts. All 66 spectra checked, over 44,292 retained words across widths.
+
+This concerns the public Rule 90 impulse and does not prove any claim about the stationary Rule 30 center or the prime Gilbreath boundary.
