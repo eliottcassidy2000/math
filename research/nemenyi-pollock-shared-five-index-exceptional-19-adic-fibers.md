@@ -25,7 +25,7 @@ The exceptional last stratum starts one level *before* the expected a divisible 
 
 ## Limiting pair fraction
 
-A Haar-uniform h has valuation v with probability (1−1/p)p^−v. For v=0 the limiting fiber fraction is 9/p+9/[p(p²−1)]; multiplying by the unit probability gives 9/20. The low-a-valuation contributions for v≥1 sum to 6/(p⁴−1): the j-th stratum occurs when v≥j+2, and its image fraction is 6p^(−2−3j). The last strata sum to 234/(p⁴−1) from the geometric series in p^−4. Consequently the joint limit is 9/20+240/(19⁴−1)=4907/10860. The same valuation method also checks the previously reported [7-adic fraction 91/300](https://github.com/eliottcassidy2000/math/blob/e66ea7cb2a27191a00f91866ab0b0074445767/research/erdos-pollock-shared-five-index-joint-target-obstruction.md).
+A Haar-uniform h has valuation v with probability (1−1/p)p^−v. For v=0 the limiting fiber fraction is 9/p+9/[p(p²−1)]; multiplying by the unit probability gives 9/20. The low-a-valuation contributions for v≥1 sum to 6/(p⁴−1): the j-th stratum occurs when v≥j+2, and its image fraction is 6p^(−2−3j). The last strata sum to 234/(p⁴−1) from the geometric series in p^−4. Consequently the joint limit is 9/20+240/(19⁴−1)=4907/10860. The same valuation method also checks the previously reported [7-adic fraction 91/300](https://github.com/eliottcassidy2000/math/blob/main/research/erdos-pollock-shared-five-index-joint-target-obstruction.md).
 
 ## Exact replay
 
@@ -63,3 +63,21 @@ for(const p of [7,19])for(let k=1;k<=(p===7?6:4);k++)for(let v=0;v<=k;v++){
 
 if(N!==41)throw Error("fiber count");
 ```
+
+## Exact finite-depth excess: periods two and three
+
+The [independent exceptional-prime calculation](https://github.com/eliottcassidy2000/math/blob/7d465ec0974e03a384138a7f819fdc5ee031cc81/research/hadamard-pollock-shared-target-prime-power-exceptions-seven-nineteen.md) gives the limiting densities and fiber laws. Summing the finite rather than infinite geometric series gives these closed formulas for the **normalized joint image** D_p(k) at depth k≥1.
+
+At 19 put n=⌈(k+2)/3⌉ and let Aₖ=189/380 for even k, 351/380 for odd k. Then
+```
+D_19(k) = 4907/10860 + Aₖ·19^(−k)
+                       + 19^(−k−n) − 19^(−4(n−1))/543.
+```
+The unit-h square branch contributes the alternating Aₖ: once the first excluded square valuation is 2⌈k/2⌉, its omitted normalized tail is 19/(2·20) times 19^(−2⌈k/2⌉); the zero value adds 19^−k. Multiply by the unit-h probability 18/19. For the nonunit h, the terminal zero begins at v≥n and contributes 19^(−k−n). The omitted head contributions start at j=n−1 and the omitted nonunit terminal cubic contributions at v=n. These are two tails with ratio 19^−4; together they subtract 19^(−4(n−1))/543. In particular the leading error has **period two**, while the remaining error is smaller and depends on k modulo three after accounting for its overall scale.
+
+At 7 put n=⌈k/3⌉. Then
+```
+D_7(k) = (91/300)(1−7^(−4n)) + 7^(−k−n)
+          + 1_{k≡1 mod 3} (36/343)·7^(−4(n−1)).
+```
+The missing head and terminal geometric tails sum to (91/300)7^(−4n); the terminal zero for v≥n adds 7^(−k−n). The only exceptional truncated band is k=3v+1: the depth-two cylinder has just one point on that first digit, instead of the full cylinder’s expected fraction. This is the last term, after weighting by the number of h of valuation v. Thus here the convergence error is of order 7^(−4k/3), with a **period-three** multiplier. In particular, at 7 there is no analogue of the square branch's larger 19^−k term.
