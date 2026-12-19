@@ -16,6 +16,17 @@ Now require ordinary gaps ≤14 and at most two ordinary gaps >8 across the whol
 ```
 with ordinary span 60. Prime realization of this particular equal-height word is not asserted. [Neményi's actual depth-five witness](https://github.com/eliottcassidy2000/math/blob/038e1f86f47d89ae0bca5a42d72862a1fe308ec7/research/gilbreath-shift-three-first-hot-minimum-real-prime-spans.md) is one of the unequal pair (2,3) words. The depth-four actual witness in that note has three gaps >8, outside the two-exception condition.
 
+## Three exceptions at depth four
+
+With the same cap 14 but allowing three gaps above 8, exactly four admissible depth-four words survive. All four have actual consecutive-prime realizations (given by a trial-division check on all integers between the endpoints):
+```
+9214968751   5 4 6 3 3 2 1 5
+4231084951   5 4 6 3 3 2 1 6
+588702781   5 4 6 3 3 2 3 7
+5053569691   5 4 6 3 3 3 2 7
+```
+The first repeats Neményi's minimum-span witness; the other three verify that none of the admissible words in this relaxed finite case remains merely conditional.
+
 ## Exact replay
 
 Work backward from the forced motif by adjoining a starting value and choosing the signs of the successive differences. Values in all rows are 0,...,7 (the prime-gap row uses 1,...,7). After reconstructing the prefix needed for that motif, append the three uncaptured half-gaps. Check both first hits, the width-wide exception budget, and the wheel. This is a finite depth result, not a proof for all d≥10.
