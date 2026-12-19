@@ -1,0 +1,11 @@
+# A pinned Gilbreath collar can change the apex in just one top entry
+
+The [positive collar with a pinned prefix](https://github.com/eliottcassidy2000/math/blob/ed1a97d08388f2752192c9c3d93792881765325a/research/gilbreath-pinned-prefix-positive-collar.md) can keep the two lifts much closer than an entire free tail. Fix any one lift of width n with all rightmost comparisons strictly increasing. Increasing only the last top entry by M increases exactly the last entry in every row by M. Every other integer entry, every comparison sign, and every residue modulo M is unchanged. The positive right-edge increments stay positive at each level, which proves the assertion by induction. In particular for the paired apex-1 and apex-3 examples at modulus 2, all but the last top integer can be held exactly fixed, however long the pinned prime prefix is.
+
+There is an exact endpoint threshold. Let a genuine prefix of length n−1 be fixed, form its entire difference triangle, and write R_j for the rightmost entry at depth j, 0≤j≤n−2. If x is the appended top entry, all comparisons along the new right edge are strictly increasing if and only if
+```
+x > S := R_0+R_1+...+R_(n−2).
+```
+In that chamber the new apex is x−S. To prove the forward direction, the new right column repeatedly subtracts R_j, ending at x−S>0. For the converse the partial sums cannot exceed S, since the R_j are nonnegative, so x>S makes every new edge positive. Thus the precise top-span increment to move the apex from 1 to 3 is two, and there is no freedom once the actual last entry is pinned. This is sharper for a fixed prefix than the [sign-independent pinned span envelope](https://github.com/eliottcassidy2000/math/blob/bfd36ebec81dff1427062fdd94b5cbc6d8dcf031/research/gilbreath-apex-envelope-pinned-span.md).
+
+As a check, for the actual prefix (2,3,5,7,11) the right column is (11,4,2,2,1), so S=20 and appending 21 or 23 gives apices 1 and 3 with the same parity and full comparison data. These are synthetic continuations: neither claim says that the next prime after 11 is 21 or 23. In particular fixing a prefix of actual consecutive primes does not control which chamber or which point in the chamber the next actual prime occupies. The construction and threshold are exact without a randomness assumption.
