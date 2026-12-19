@@ -25,3 +25,18 @@ const y=hyb(u,29,26,70);
 if(y.length!==70||y.slice(-6).join()!=="7215,8219,9551,2442,2759,0")throw Error("rotated bank");
 if((tape(g)+"1").slice(0,70)!==tape(u).slice(0,70))throw Error("rotated factor");
 ```
+
+## Transfer to the next 6/35 equality word
+
+The next [6/35 graph](https://github.com/eliottcassidy2000/math/blob/df130351b81ff03125455c3c3f6ea04af991e881/research/hadamard-rule30-width29-six-over-thirty-five.md) has a different displayed maximizing word but contains the same short local obstruction as a rotation of the earlier 14/81 word. The factor `11134141113414134113` starts at gap offset 48 of the 6/35 word (zero-based). Replaying that entrance from *all* width-24 states with a 26-sample projection and all 32 lifts rejects it at sample 62, with final bank sizes `1048,1151,1270,1430,1659,0`. This rejects the displayed 6/35 equality word; its 131-edge tight recurrent core may have other equality routes.
+
+```js
+const a="411341113414111341113414111341411134141341134113424414111341113414134111342441413";
+const b="411341113414111341113414111341113414111341113414111341411134141341134113424414111341113414134111342441413";
+const rotate=(x,i)=>x.slice(i)+x.slice(0,i);
+const g2="11134141113414134113";
+if(tape(rotate(a,24)).slice(0,62)!==tape(rotate(b,48)).slice(0,62))throw Error("entrance mismatch");
+if((tape(g2)+"1").slice(0,62)!==tape(rotate(b,48)).slice(0,62))throw Error("factor mismatch");
+const r=hyb(rotate(a,24),29,26,62);
+if(r.length!==62||r.slice(-6).join()!=="1048,1151,1270,1430,1659,0")throw Error("transfer bank");
+```
