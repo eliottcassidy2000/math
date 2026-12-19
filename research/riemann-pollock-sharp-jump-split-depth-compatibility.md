@@ -13,6 +13,6 @@ p       tetrahedral     octahedral
 127        (53,49)         (36,107)
 19         (8,14)          none
 ```
-Each displayed root lifts uniquely to all depths. The Chinese remainder theorem combines the lifted roots with d≡0 mod 54, giving actual integral chart repairs. For c=19 at p=19 there is no root: modulo 19, A_c(d)=−d²(d+2) and G_c(d)=(A_c(d)−1)(9A_c(d)−16), so the two required values of A_c are 1 and 6; the 19 residues of −d²(d+2) omit both (its image is {0,2,3,4,6,9,11,12,13,15,16,17,18}). The gcd condition on 54 is automatic at all named primes.
+Each displayed root lifts uniquely to all depths. The Chinese remainder theorem combines the lifted roots with d≡0 mod 54, giving actual integral chart repairs. For c=19 at p=19 there is no root: modulo 19, A_c(d)=−d²(d+2) and G_c(d)=9(A_c(d)−1)(A_c(d)−10), so the two required values of A_c are 1 and 10; the 19 residues of −d²(d+2) omit both (its image is {0,2,3,4,6,9,11,12,13,15,16,17,18}). The gcd condition on 54 is automatic at all named primes.
 
 This is compatibility between two exact mechanisms on one shell family, not arbitrary-prime compatibility or a general Pollock representation.
