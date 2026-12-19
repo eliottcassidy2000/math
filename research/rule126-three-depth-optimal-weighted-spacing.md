@@ -6,7 +6,7 @@
 
     r^6/30 + r/5 + 1/6 = 1.122962…,
 
-versus (r+1)^2/2 = 3.463016… for consecutive depths, with normalization εN²r^(−N). This minimizes amplification of the envelope; it does not claim the true deterministic Rule 126 errors realize the worst perturbations.
+versus (r+1)^2/2 = 3.463816553… for consecutive depths, with normalization εN²r^(−N). This minimizes amplification of the envelope; it does not claim the true deterministic Rule 126 errors realize the worst perturbations.
 
 ## Exact sensitivity at arbitrary depths
 
