@@ -1,0 +1,21 @@
+# Capacity eight is the sharp binary threshold on forced covers
+
+Extend [the occurrence-two full-loss reduction at capacity eight](https://github.com/eliottcassidy2000/math/blob/5c555f4d5328ee11ce94984c16baf3aaeb2eb2c7/research/cauchy-forced-cover-binary-total-loss-hardness.md). The model has P=p^h=2^h slots per name row, P-1 distinct eligible unit names per row, a private name on each row, and the same universal filler unit and full legs. Assume the number of named units is a multiple of P-1 and use that quotient to set the filler margins. Occurrence counts exclude the universal fillers.
+
+**Theorem.** Capacities 2 and 4 allow polynomial exact optimization on forced covers, regardless of named occurrence. For every fixed binary capacity P>=8, full loss is NP-complete in threshold form and APX-hard in optimization form at occurrence two. Occurrence one is exact polynomial at all these capacities. Fixing P matters for the size statement, as the board lists its eligible unit names explicitly.
+
+## A uniform hard family
+
+Take a cubic graph with m vertices and 3m/2 edges, whose [minimum vertex cover is APX-hard](https://www.cs.yale.edu/homes/aspnes/pinewiki/attachments/MarkovChains/alimanti-mis-cubic.pdf). Use P-1 disjoint copies. Each graph vertex is a row with its three incident edge names and P-4 private names. Assign each edge name to either endpoint. A row with l edge names has defect b=3-l from P-1, and every named placement is ordinarily completable by the universal fillers. Let u count rows in all copies receiving at least one edge name; its minimum is (P-1)tau, where tau is the minimum vertex-cover size.
+
+A pad group consists of P-1 disjoint row pairs, each pair sharing one name and having P-2 distinct private names on each row. Each pair produces defects (0,1), contributes one scale-two chunk and no higher chunks. The group has 2(P-1) rows and (2P-3)(P-1) names, hence adds exactly one to s=number of rows minus number of names/(P-1). Add 6m pad groups. Before padding the graph copies contribute 3m/2 to s; now s=15m/2.
+
+For scale 2, padding alone contributes 6m(P-1) chunks while the requirement is (P/2)s=(15/4)Pm. Since P>=8, the deficit vanishes even without graph rows. For scale 4 the chunk count is (P-1)m-u, since only defect 3 contributes a chunk. The requirement (P/4)s=(15/8)Pm makes this charge strictly positive. At every higher scale no row contributes any chunks, so these charges are invariant. By the [universal filler profile](https://github.com/eliottcassidy2000/math/blob/410c52f16efaea74463a8bd6b758b2d226a23d06/research/cauchy-wired-smith-exact-cover-load-law.md), the total loss is exactly
+
+    (P/2-1)s - (P-1)m + u
+
+after optimal filling. A full allocation cannot do better than its profile. Recover a graph cover by selecting the smallest occupied-row cover of the P-1 copies, so its excess over tau is bounded by full-loss excess divided by P-1. The full optimum is O_P(m)=O_P(tau), proving the L-reduction for each fixed P. Private names and pad names occur once or twice, and source edge names occur twice. The threshold decision is in NP by the allocation certificate.
+
+## Why smaller capacities escape this hardness
+
+At P=2, every forced row has one eligible name, necessarily private; there is no named decision. At P=4, fix the private names on every row. Let n_1 be the number of rows receiving only one name. The exact profile is max(s,n_1). Only a row with exactly one private name can be a singleton. To save as many such rows as possible, match vulnerable rows to incident shared names. A matching is a set of simultaneous covering assignments, and every placement that saves a collection of rows supplies such a matching by selecting one of their owned shared names. The remaining shared names can be assigned arbitrarily to eligible owners, since each row is eligible for only three names. Thus a maximum bipartite matching computes the optimum, in accord with [the fixed-cover matching law](https://github.com/eliottcassidy2000/math/blob/424399c850fc2f36ed7e407c3fd9009f19bd1622/research/moonshine-four-leg-fixed-cover-frontier-two-matching-law.md). At occurrence one every unit has a single legal owner at any P, so only the unrestricted filler calculation remains.
