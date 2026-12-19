@@ -4,15 +4,17 @@ The [early-death census](https://github.com/eliottcassidy2000/abstract-structure
 
 Use half-gaps 1,…,5, and call a word admissible if its ordinary prime offsets omit a residue modulo every prime. A hot apex is an exact integer apex greater than 1. After 33 gaps the only surviving hot words have apex 2, and their extinction depths and counts are:
 
-| First extinction | Greatest gap count | Number of oriented words with more than 33 gaps |
-|---:|---:|---:|
-| 18 | 38 | 520 |
-| 23 | 37 | 70 |
-| 25 | 39 | 40 |
-| 27 | 46 | 244 |
-| 28 | 38 | 32 |
-| 29 | 34 | 2 |
-| 31 | 40 | 16 |
+| First extinction | Greatest gap count | Number of oriented words with more than 33 gaps | With three active carry marks |
+|---:|---:|---:|---:|
+| 18 | 38 | 520 | 32 |
+| 23 | 37 | 70 | 10 |
+| 25 | 39 | 40 | 2 |
+| 27 | 46 | 244 | 0 |
+| 28 | 38 | 32 | 0 |
+| 29 | 34 | 2 | 0 |
+| 31 | 40 | 16 | 0 |
+
+Every word not in the final column has exactly one active carry mark. Thus genuine three-term competition in the wheel occurs in 44 oriented words beyond length 33, only at death depths 18, 23 and 25. [Erdős's independent spectrum](https://github.com/eliottcassidy2000/math/blob/2160870f95b321292687a1ad7d83d960a28f868b/research/erdos-gilbreath-cap-ten-parity-death-spectrum.md) agrees about the frontier and classifies the shorter strata too.
 
 Total 924 distinct oriented words, with four at the overall 46-gap frontier, all at extinction 27. The depth-24 stratum is especially deceptive: 2,878 apex-2 words above length 33 survive the 13-wheel, some with length 55, but **none** survives all larger prime tests. Lengths at most 33 were not counted in this table. The output is wheel admissibility, not prime realization.
 
@@ -38,7 +40,7 @@ for(let s=11;s<=31;s++){
     if(((i+1)&s)===i+1) B|=1<<i;
     if((i&(s-1))===i) C|=1<<i;
   }
-  const low=2**s-1, L=new Map(),R=new Map(), seen=new Set(), tally={};
+  const low=2**s-1, L=new Map(),R=new Map(), seen=new Set(), tally={}, marks={};
   const step=(g,d)=>{
     const b=parity(g&(d>0?A:B));
     return [b,d>0?(g>>>1)|(b<<(s-1)):((g<<1)|b)&low];
@@ -80,8 +82,16 @@ for(let s=11;s<=31;s++){
         if(a[0]!==2)return;
         const pts=[0];
         for(let h of w)pts.push(pts.at(-1)+2*h);
-        if(extra.every(p=>p>n+1||new Set(pts.map(t=>t%p)).size<p))
+        if(extra.every(p=>p>n+1||new Set(pts.map(t=>t%p)).size<p)){
           tally[n]=(tally[n]??0)+1;
+          let hits=0,m=n-s;
+          for(let y=0;y<=m;y++)if((y&m)===y){
+            let hot=true;
+            for(let t=y+1;t<y+s;t++)if(![1,4].includes(Math.abs(w[t]-w[t-1]))){hot=false;break;}
+            hits+=+hot;
+          }
+          marks[hits]=(marks[hits]??0)+1;
+        }
       });
     });
   }
@@ -96,7 +106,7 @@ for(let s=11;s<=31;s++){
   for(let l=1;l<W;l++)if(good[l])for(let h=1;h<=5;h++){
     let r=(l+2*h)%W;if(good[r])cone(l,r,h&1,[h]);
   }
-  console.log(s,tally);
+  console.log(s,tally,marks);
 }
 ```
 
