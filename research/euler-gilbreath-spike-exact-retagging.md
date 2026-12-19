@@ -1,0 +1,11 @@
+# An isolated spike needs exactly 3^k source retags through row 2^(k+1)
+
+In the [winner-line compiler](gauss-gilbreath-winner-graph-outerplanar-loop-obstruction.md), allow a paid change of the high-line label on an output that would otherwise inherit its positive winner's label. Continue to require distinct labels on any two adjacent positive inputs before comparison. This is a modified marked compiler, not a change to the numerical difference tape.
+
+Take a single positive spike on the bi-infinite zero tape and require faithful comparisons through the production of row 2^(k+1), for k≥0, numbering the input row 0. The minimum number of paid changes is **3^k**, and two line labels suffice. The same holds on a finite tape padded on both sides sufficiently to keep the evolving spike away from the boundaries through that time.
+
+Scale out the spike height. Every row is binary, with active positions (up to a translation or reflection) given by the nonzero coefficients of (1+z)^r over F2. At every even row 2j the active positions are separated by at least one blank. Each active position produces two adjacent positive children at row 2j+1, with that same position as the unique winner for both. If neither child is retagged they have equal high lines and cannot be faithfully compared in the next step. These child pairs are disjoint, so row 2j+1 requires at least one payment per active position of row 2j, independently of every preceding choice.
+
+The bound is attained. At odd rows, each run of ones consists of one or more abutting child pairs. Alternate two labels along that entire run; in every child pair exactly one label still agrees with the parent, whatever its old label. This costs one change per pair. On passing from an odd row to the next even row, every positive output can simply keep its winning label, because the even active sites are separated. Two marked coordinate lines implement the comparisons integrally at every prime.
+
+The number of parents in row 2j is 2^popcount(j). Sum over 0≤j<2^k: each of the k digits contributes a factor 1+2, giving 3^k. Thus the Pascal/Sierpiński support directly measures a minimal adaptive repair budget, rather than just counting sites. This synthetic spike is not a consecutive-prime model or a proof of the prime-2 wall.
