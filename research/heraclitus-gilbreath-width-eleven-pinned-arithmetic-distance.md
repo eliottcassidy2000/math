@@ -2,7 +2,7 @@
 
 The [binary width-eleven exception](https://github.com/eliottcassidy2000/math/blob/d9a32b605efc56475561becac78d5cbbd2288d54/research/riemann-gilbreath-pinned-pascal-last-residue-classes.md) has distance 18, with its two seed bits at addresses 3 and 7 (zero based). That distance does **not** survive in the bounded arithmetic model.
 
-Take eleven half-gaps, with at most two above 4, sharing end half-gaps, total span, top parity, and all comparison signs including ties. The gap offsets must be prime-tuple admissible. The target is the first *positive* depth at which the left half-gap triangle reaches 2, or no such depth. Ordinary gap caps 14 or smaller give no competing first-hit labels. At each ordinary cap **16, 18, 20, 22, 24** there are exactly **25** unordered unlike-target pairs and the sharp admissible second-bit distance is **20**. In fact at all those caps the 25 pairs are the same as at cap 16. Already at cap 16 the entire pinned collision set has 28 pairs; at cap 24 it has 56, so the added ambiguities concern the gap word but not the label.
+Take eleven half-gaps, with at most two above 4, sharing end half-gaps, total span, top parity, and all comparison signs including ties. The gap offsets must be prime-tuple admissible. The target is the first *positive* depth at which the left half-gap triangle reaches 2, or no such depth. Ordinary gap caps 14 or smaller give no competing first-hit labels. At each ordinary cap **16, 18, 20, 22, 24, 26** there are exactly **25** unordered unlike-target pairs and the sharp admissible second-bit distance is **20**. In fact at all those caps the 25 pairs are the same as at cap 16. Already at cap 16 the entire pinned collision set has 28 pairs; at caps 24 and 26 it has 56, so the added ambiguities concern the gap word but not the label.
 
 The only three distance-20 pairs are shown here. Their second-bit seeds all differ in the same two neighboring slots, addresses **8 and 9**. The binary extremizer at distance 18 differs at two nonadjacent addresses instead.
 
@@ -26,6 +26,11 @@ Testing all six words for ending prime at most 10^12 (and including the small st
 | `23432345364` | 25356 | 0 | none |
 
 Thus one word actually occurs, but no complete distance-20 pair has both members within the horizon. This does not show that all actual prime collisions have distance above 20 without a height bound. The successful block starts at x=287117566909, with marked offsets 0, 4, 10, 18, 24, 28, 34, 42, 52, 54, 70, 78. Every intervening even offset j (so x+j is odd) has the following proper divisor: 2:3, 6:5, 8:3, 12:751, 14:3, 16:5, 20:3, 22:13, 26:3, 30:7, 32:3, 36:5, 38:3, 40:97, 44:3, 46:5, 48:13, 50:3, 56:3, 58:7, 60:31, 62:3, 64:139, 66:5, 68:3, 72:7, 74:3, 76:5. Odd offsets are even composites. The other five words fail even the weaker all-marked-prime condition through the stated horizon. Infinitely many individual consecutive-prime realizations of each word would follow from the prime-tuple conjecture with [CRT guards on interlopers](https://github.com/eliottcassidy2000/math/blob/e96a792730c989f4f5ee861aa5aec21ed4adba0d/research/heraclitus-gilbreath-adjacent-hot-windows-crt.md).
+
+
+The missing mate `23432345364` was also scanned through 10^13: 252856 candidates passed the wheel through 251, 0 passed the strong base-two test on every marked site, and no consecutive-prime realization was found.
+
+The cap-14 label result here is consistent with [Littlewood’s all-width cap-14 word injectivity](https://github.com/eliottcassidy2000/math/blob/be986d521f41e698034d9e7d8fc8801ad74dbb6f/research/littlewood-gilbreath-pins-remove-cap-fourteen-collisions-all-widths.md). The new case is what arithmetic does to the distance at eleven just beyond that first collision threshold.
 
 ## Replay
 
@@ -94,7 +99,7 @@ function scan(w,X){
  return {word:w.join(""),stats,found:found.sort((a,b)=>a-b),noncon:noncon.sort((a,b)=>a-b)};
 }
 const pairs=new Map(),sum=w=>w.reduce((a,b)=>a+b,0);
-for(const C of [7,8,9,10,11,12]){
+for(const C of [7,8,9,10,11,12,13]){
  const P=replay(C);let all=0,bad=0,min=Infinity,nmin=0;
  for(const [a,b] of P.values()){
   if(a[0]!==b[0]||a.at(-1)!==b.at(-1)||sum(a)!==sum(b))continue;
