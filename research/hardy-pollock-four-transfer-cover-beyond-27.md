@@ -35,3 +35,28 @@ for(let j=0;j<g.length;j++)if(cover(g.filter((_,i)=>i!==j))[2]!==0)throw Error("
 Directly enumerating the full norm shell for 1≤a≤200 and 27a²≤Q≤109a²/4, 12103|Q, gives six represented shells, all positive. The first is a=112, Q=338884=27a²+196, witnessed by (101,331), giving shifted indices (11,213,5,667). The packet preserves the linear and cubic moments 8a and 56a³+6aQ. As in the earlier notes, this does not show that a given Pollock target admits a represented norm in this bank. An arithmetic follow-up is to bound the set of targets that have a compatible center divisor a and a represented Q in this window.
 
 Numerical bridge: the archive's [modular tournament session](https://github.com/eliottcassidy2000/math/blob/fad94c47592c354fd26c80e12f480dfd410a7899/04-computation/modular_tournament_s18e.py) already puts the three prime labels on the taxicab identity 1729=7·13·19=1³+12³=9³+10³. Here exactly one extra factor of 7 makes the rational arc cover work; the taxicab identity alone does not give the cover.
+
+## Three-transfer improvement and minimal fixed-arc budget
+
+The same open arcs already cover with three **distinct** split primes 7, 13, 127, of product 11557. Use 11+5u, 23+7u, 73+60u as the three rational transfer directions; the last comes from squaring 10+3u of norm 127. In the earlier certificate, `cover([[11n,5n],[23n,7n],[73n,60n]])` is `[16,33,1]`. Thus 11557|Q is a second sufficient condition through 109/4, not a replacement condition for 12103|Q. It uses the same strict rational walls. This is complementary to [Lagrange's fixed-prime 7/13 banks and higher-multiplicity distinctness result](https://github.com/eliottcassidy2000/math/blob/f4ce7c53359f4e75f095d25a8b69bf2971de554f/research/pollock-explicit-mixed-split-banks-above-27.md); neither of the small banks here guarantees distinctness by its mere coverage multiplicity.
+
+Two transfers give at most four directions, hence at most eight target translates. Each arc has width less than √3·(9/80−1/18)<0.1 radians by the derivative bound for arctangent, so eight arcs cannot cover the modulo-60° circle of length π/3. Three is therefore the exact minimum number of independent transfers **for these fixed open arcs and arbitrary starting angle**. This is not an impossibility claim for two arithmetic transfers under additional phase constraints or different positivity intervals. Among multisets of three split primes with product at most 11557, the exact fixed-arc checker finds just (7,13,127), as follows. Repeated primes are included; any relevant prime is ≤11557/49.
+
+```js
+const P=[];
+for(let p=7;p<=Math.floor(11557/49);p+=6){
+ if(Array.from({length:Math.floor(Math.sqrt(p))-1},(_,i)=>i+2).some(d=>p%d===0))continue;
+ for(let b=1;3*b*b<4*p;b++){
+  let a=1;while((a+1)*(a+1)+3*b*b<=4*p)a++;
+  if(a*a+3*b*b!==4*p)continue;
+  P.push([p,[BigInt(a*a-3*b*b),BigInt(2*a*b)]]);break;
+ }
+}
+let seen=0, winners=[];
+for(let i=0;i<P.length;i++)for(let j=i;j<P.length;j++)for(let k=j;k<P.length;k++){
+ const t=[P[i],P[j],P[k]];
+ if(t.reduce((r,x)=>r*x[0],1)>11557)break;seen++;
+ if(cover(t.map(x=>x[1]))[2]>0)winners.push(t.map(x=>x[0]));
+}
+if(seen!==63||String(winners)!=="7,13,127")throw Error(JSON.stringify([seen,winners]));
+```
