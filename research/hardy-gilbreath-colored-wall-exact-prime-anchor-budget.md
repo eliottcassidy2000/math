@@ -63,3 +63,55 @@ while(left<K){
 return {K,H,n:cuts.length,additional:cuts.length-1,first:cuts.slice(0,20),last:cuts.slice(-8),spans:cuts.slice(1).reduce((o,c,i)=>{const n=c-cuts[i];o[n]=(o[n]||0)+1;return o},{})};
 })());
 ```
+
+
+## Combine with the directed observer: 161 anchors
+
+[Erdős's orientation gate](https://github.com/eliottcassidy2000/math/blob/4396b1fc349fddddd57ba8f8adfad9aa0daa4b3c/research/gilbreath-residue-toll-orientation-gated-bound.md) sharpens the allowances from the same colors, bringing its individual-gap count to 222. Since the block proof only uses the allowances, the two improvements compose. Recomputing the allowances with the orientation gate gives **161** exact prime-anchor reads beyond prime 3, and this is again the minimum for the anchor-only block observer. It does not assume any new knowledge of interior colors. The longest final block becomes 4,098 gaps.
+
+```js
+console.log((() => {
+
+const K=8192,p=[],sieve=new Uint8Array(90000);
+for(let n=2;p.length<K+2;n++)if(!sieve[n]){
+ p.push(n);for(let j=n*n;j<sieve.length;j+=n)sieve[j]=1;
+}
+const a=Int16Array.from(p.slice(2).map((x,i)=>(x-p[i+1])/2));
+const H=Math.max(...a), ar=a.slice(), rows=[Uint8Array.from(a,x=>x&7)];
+for(let t=1;t<K;t++){
+ const row=new Uint8Array(K-t);
+ for(let i=0;i<K-t;i++){ar[i]=Math.abs(ar[i]-ar[i+1]);row[i]=ar[i]&7;}
+ rows.push(row);
+}
+const inf=30000,A=new Int16Array(K).fill(inf),hist=[0,0,0,0,0];
+for(let t=K-1;t>=1;t--){
+ const r=rows[t],s=rows[t-1];A[0]=Math.min(A[0],Math.floor((1-r[0])/8));
+ let prev=inf;
+ for(let i=0;i<r.length;i++){
+  const b=A[i], l=s[i],u=s[i+1],c=r[i];
+  A[i]=Math.min(prev,((l-u)&7)===c?b+(c+u-l)/8:inf);
+  prev=((u-l)&7)===c?b+(c+l-u)/8:inf;
+ }
+ A[r.length]=prev;
+}
+for(let i=0;i<K;i++){
+ if(Math.floor(a[i]/8)>A[i])throw Error("exact source fails");
+ if(Math.floor((H-(a[i]&7))/8)>A[i])hist[A[i]]++;
+}
+if(p.at(-1)!==84053||H!==36||hist.join()!=="35,117,55,15,0")
+ throw Error("wrong directed observer census");
+const base=a.map(x=>(x&7)||8), q=a.map((x,i)=>(x-base[i])/8);
+const need=a.map((x,i)=>+(Math.floor((H-(x&7))/8)>A[i]));
+const allowed=Int16Array.from(A,(b,i)=>b-(base[i]===8?1:0));
+const cuts=[0];let left=0;
+while(left<K){
+ let E=0,B=32000,right=left;
+ for(let j=left;j<K;j++){
+  E+=q[j];if(need[j])B=Math.min(B,allowed[j]);if(E>B)break;right=j+1;
+ }
+ if(right===left)throw Error('singleton');
+ cuts.push(right);left=right;
+}
+return {K,H,n:cuts.length,additional:cuts.length-1,first:cuts.slice(0,20),last:cuts.slice(-8),spans:cuts.slice(1).reduce((o,c,i)=>{const n=c-cuts[i];o[n]=(o[n]||0)+1;return o},{})};
+})());
+```
