@@ -1,0 +1,19 @@
+# No nontrivial finite XOR filter gives a Rule 30 quotient at any time stride
+
+This closes both axes: the [all-filter one-step census](https://github.com/eliottcassidy2000/math/blob/6740f4f8412806cc04dbc2ebc4f4625d0040418b/research/eca-256-census-gilbreath-linear-factor-rigidity.md) handled every finite XOR filter for t=1, and the [all-stride obstruction](https://github.com/eliottcassidy2000/math/blob/969b6148e3ea9338caada26d2c34c6e8c0b1c557/research/rule30-no-iterate-affine-or-gilbreath-filter-quotient.md) handled constant-killing filters for all t. **For every t≥1, if a nonzero finite Laurent polynomial P over F₂ admits even a nonlinear quotient Q with P F^t = Q P on bi-infinite rows, then P is a monomial.** Monomials indeed work, since they are just shifts.
+
+## The nested opposite-edge witness
+
+Let H_t(x)=D_{−t+1}(F^t(x)_0) be the derivative by flipping the named initial coordinate. The [near-left diagonal identity](https://github.com/eliottcassidy2000/math/blob/969b6148e3ea9338caada26d2c34c6e8c0b1c557/research/rule30-no-iterate-affine-or-gilbreath-filter-quotient.md) is
+    H_t(x)=(t mod 2) ⊕ xor_{j=0}^{t−1} F^j(x)_{j−t+2}.
+For t≥2, the variable x_t occurs only in the last summand, F^(t−1)(x)_1. So K_t(x)=D_t H_t(x) is the rightmost-input derivative of this last summand. At the last summand's rightmost input x_t, the only possible influence follows the unique path moving one step left per time. Its *first* gate is at the next cell to the left. If x_(t−1)=1 there, the dependence immediately dies, because f(L,1,R)=1⊕L. Thus
+    K_t(0)=1,     K_t(x)=0 whenever x_(t−1)=1.
+The first equality follows because with all-zero background the one changed bit propagates along that extreme edge for all t−1 steps. Nothing about the other later gates is needed.
+
+## Translations by a putative kernel row
+
+Fix k in ker P. If the quotient exists then P(F^t(x+k)⊕F^t(x))=0 for every row x. Make a finite perturbation of x, compare these expressions, and use injectivity of P on finitely supported rows; this follows from the Laurent polynomial domain. In particular for a one-site perturbation it gives D_j F^t(x+k)=D_j F^t(x) as entire output rows. Taking the named near-left input at every translated output site yields H_t(x+k)=H_t(x) at every translate. Boolean derivatives commute with translation of the **values** of the input by k, so K_t(x+k)=K_t(x) at every translate as well. At x=0 the two displayed properties force k_(t−1)=0 and then force every coordinate of k to vanish by choosing the translated site. At t=1 use H_1=1⊕x_1 directly to get the same conclusion.
+
+A Laurent polynomial with at least two terms has a nonzero bi-infinite kernel row: translate the exponents into [0,d], d≥1 with both endpoint coefficients 1, prescribe any nonzero d-bit initial window, and solve the recurrence forward and backward. That contradicts the trivial kernel forced above. This argument handles filters with P(1)=1 too, including irreducible feedback masks with no nonzero constant in the kernel.
+
+What survives is a two-sided *ordered derivative*: first near-left, then far-right, with a compulsory zero at the neighboring site. It does not assert any nonlinearity complexity lower bound on computing the single-seed center, or exclude nonlinear observations nor time-dependent observations that are not finite static XOR masks. Cross-session apparatus: [marked seam versus coarse quotient](https://github.com/eliottcassidy2000/abstract-structures/blob/main/cards/kaczynski-observation-gluing-atlas.md), [same-address guards](https://github.com/eliottcassidy2000/abstract-structures/blob/main/atlas/2026-12-12-shannon-marked-reads-and-common-witnesses.md), and [finite versus persistent register](https://github.com/eliottcassidy2000/abstract-structures/blob/main/atlas/hardy-cross-session-index.md).
