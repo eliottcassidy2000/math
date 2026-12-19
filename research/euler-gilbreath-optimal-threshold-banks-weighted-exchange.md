@@ -1,0 +1,12 @@
+# Pricing minimum-read Gilbreath banks by early and late capacities
+
+The [global threshold classification](https://github.com/eliottcassidy2000/math/blob/756be9e7bf583c819428b105a81bcf54e0f54727/research/gilbreath-global-threshold-budget-for-every-distance.md) says that at distance 1070+r, 1≤r≤42, a minimum-read bank uses the compulsory C=[45,1114], r early positions and r eligible late positions. The constraints on the two groups interact. Fix a particular early selection T, and put a=#(T∩[29,44]). The optimal-size late selections are exactly the bases of a rank-r truncated partition matroid:
+
+* If a=0, only the 672 safe late addresses are available.
+* If a≥1, all 1,666 eligible addresses are available, with capacity a on the 990 far-tail addresses and no extra constraint on the other 676.
+
+This also solves the priced problem over all minimum-size banks. Sort each of the ordinary-early, strong-early, tail, non-tail and safe lists by its assigned read price. For each integer a with max(0,r−26)≤a≤min(16,r), pay for the a cheapest strong-early and r−a cheapest other early positions. Combine them with the cheapest late basis for that a, found by merging the sorted tail and non-tail lists while skipping a tail entry once capacity is reached; at a=0 take the r cheapest safe addresses. Choose the least total among at most 17 candidates, then include compulsory C. Deadlines or prohibited physical locations are imposed by deleting them from their lists before the same pass. Equal-price ties may be retained as equivalent optima.
+
+For the proof, the late classification reduces exactly to a single capacity if a≥1: the condition on the four exceptional early-in-the-late-band holes is then automatic. If a=0, both far-tail choices and all four holes are excluded. At fixed a, the two early groups are independent uniform choices. The late greedy rule is equivalent to choosing k≤a and comparing the sum of the k cheapest tail and r−k cheapest non-tail entries. As one increases k by one, its incremental cost is the next tail price minus the last retained non-tail price, a nondecreasing difference. Hence merging until the capacity is reached yields a minimum, including negative prices if the count is fixed. Taking the minimum over a gives a full optimum among read-minimal banks, but does not claim a larger bank of cheaper addresses cannot cost less under extreme pricing.
+
+This concerns the finite measured Gilbreath threshold model, not the conjecture.
