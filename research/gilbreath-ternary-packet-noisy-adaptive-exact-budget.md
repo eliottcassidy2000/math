@@ -1,0 +1,18 @@
+# Exact fault budget for the Gilbreath ternary packet register
+
+[Euler's two-probe theorem](https://github.com/eliottcassidy2000/math/blob/71d4fcd572c31d913f881627d80abf60a0122212/research/gilbreath-ternary-packets-exact-opposite-parity-query-budget.md) encodes each packet (224,233,323) by the two informative first-cooling probes, with outcomes 10,00,01 (after choosing the bit names). Every other available probe is constant. A changed first-cooling index need not be a binary value; mapping any unexpected index to either one of the two binary values cannot increase the allowed number of bad replies. Conversely the adversary can always substitute the other valid index. Thus the binary and original oracle have identical worst-case budgets.
+
+For m>=1 independent packet choices, at most L adversarial wrong replies and e flagged erasures, with rereads allowed, the exact worst-case budgets are
+```
+adaptive: 2m(L+1) + L + e,
+fixed:    2m(2L+e+1).
+```
+With no rereads and L+e>0, guaranteed reconstruction is impossible. These are global fault budgets over the entire transcript.
+
+**Fixed.** The all-00 row and the row changing just one named probe bit have distance exactly the multiplicity of that query. Each such distance must exceed 2L+e, or erasing e positions and dividing the remaining disagreements between two explanations makes them indistinguishable. Repeating every query 2L+e+1 times attains the bound by majority after erasures.
+
+**Adaptive upper bound.** For each informative query, repeat until it has L+1 non-erased votes of one value. That value must be correct. Across all queries the discarded minority votes are actual lies, so there are at most L of them, not L per query; erasures cost at most e extra calls. The two decoded values per packet determine its choice.
+
+**Adaptive lower bound.** Follow the all-00 row on a truthful, unerased branch until the last of the 2m query types reaches L+1 reads. Call that call T; then T>=2m(L+1). Immediately before T that query type has exactly L zeros and every other query rejects identically under the all-00 row and the row setting just this final bit to one. Beginning at T, answer the contested query with e erasures, then L ones, while answering all other queries truthfully. After these disputed replies both rows are still feasible: under the unchanged row the L ones are the lies; under the changed row the L earlier zeros are the lies. Until an additional contested query they cannot be distinguished, even if the algorithm switches to other reads. Hence an adversary forces at least T+e+L total calls. When L=e=0, the original truthful branch already forces T. This holds for either probe parity relative to the supplied packet fiber. It counts worst-case queries, not expected queries over an assumed noise law.
+
+The mechanism is different from the [one-hot overlapping-probe model](https://github.com/eliottcassidy2000/math/blob/499ca133bb4fdf524fd1f505d502b6b568870497/research/weil-gilbreath-one-hot-adaptive-one-lie-exact-budget.md): each bit here has exactly one physical query type, whereas overlapping one-hot queries can touch two candidate heights. The [Gilbreath deletion-query card](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/gilbreath-four-point-optimal-deletion-queries.md) and the [staircase survival card](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/gilbreath-staircase-address-survival.md) likewise require retaining the named comparison and its availability. Nothing in the proof lets an actual prime choose or repeat a half-gap.
