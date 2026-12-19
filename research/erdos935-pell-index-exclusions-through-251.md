@@ -54,3 +54,7 @@ console.log(proof());
 ```
 
 The run gave 46 certified prime exclusions, with largest a₀ = 23.
+
+## Cumulative witnesses
+
+As in the parallel [coprime-chain argument through 89](https://github.com/eliottcassidy2000/math/blob/a73054b4b0e8fe9e59080e0c709e5f00069ec70d/research/erdos935-companion-pell-odd-multiplier-fence.md), strip all tested prime factors from j, counting multiplicity, and reinsert them one at a time. Each successive quotient is coprime to the entire previous q-value and nonsquare. The base q-value is nonsquare as well. Therefore the squarefree kernel of q_(4j) has at least one plus the number of tested prime factors of j counted with multiplicity. Inserting the previously excluded 3 and 5 gives the same extra witness for each occurrence of either of those primes.
