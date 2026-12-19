@@ -1,0 +1,21 @@
+# Totally real unit lifts with arbitrarily high positive-embedding density
+
+[Euler's obstruction](https://github.com/eliottcassidy2000/math/blob/5b000560f6ebf5c960d96d058b4d96b94ea32a05/research/integral-bond-charges-total-positivity-tree-obstruction.md) forbids *every* real embedding from making all the root-free bond units positive on a cyclic graph. Nevertheless, for any finite connected graph and any epsilon>0, there is a totally real field K with a balanced integral charge whose bond sums are all units and for which **more than a 1−epsilon fraction of the real embeddings make every root-free bond positive simultaneously**. For cyclic graphs the construction gives unbounded field degrees as epsilon tends to zero. This complements the [one-place specialization](https://github.com/eliottcassidy2000/math/blob/db169afdc7be1ff5d273d3f706ef6c4869ea673c/research/integral-bond-charges-single-algebraic-specialization.md).
+
+## A real-rooted polynomial bank
+
+Give the nonroot vertices distinct monic integer polynomials P_0,...,P_(n−2) of degrees 0,...,n−2, and balance the root by minus their sum. One can choose these polynomials so that every nonempty sum of distinct P_i is monic with simple positive real roots, or constant 1. Inductively, take P_0=1 and
+```
+P_k(t)=product_(j=1..k)(t−j M_k)
+```
+with an integer M_k sufficiently large relative to prior coefficients. At the k+1 points (j+1/2)M_k for 0<=j<=k the sign of P_k alternates, its modulus is at least a positive constant times M_k^k, and the sum of absolute values of the previous polynomials is O(M_k^(k−1)), uniformly over these k+1 named points. Thus every subset sum with top term P_k has k sign changes, and degree k implies all its roots are real, simple, and positive. The same basis substitution preserves any given monic-up-to-sign bond bank, including a degree-four Petersen bank, by choosing M_k large relative also to its finitely many lower coefficient magnitudes.
+
+Let L be the monic least common multiple of the nonconstant bond polynomials. It is in Z[t], and it has simple positive roots, since each participating polynomial has simple positive roots. If L=1, the polynomial bond charges are constant units and the result is immediate. Put d=deg L otherwise.
+
+## Place most roots to the right
+
+Take d+1 increasing positive test points with the d roots of L between them; write T for the last test point. For any N>=1 add N simple roots to the right by taking the monic Q(t)=product_(j=1..N)(t−jA), for an integer A arbitrarily large. Take it large enough that A>T, all the new roots are beyond T, and |LQ|>1 at each of the original d+1 test points. Add the N test points (j+1/2)A for j=1,...,N; at each, |LQ|>1 for sufficiently large A. The d+N+1 test values of LQ alternate in sign because there is exactly one root of LQ between each adjacent pair. Subtracting 1 changes none of these signs.
+
+Thus F=LQ−1 is monic with d+N simple real roots, exactly N of them greater than T. At any root alpha, every bond polynomial B divides L and has the integral inverse ((L/B)Q)(alpha) (including the signs if a bond polynomial was normalized). At the N roots beyond T all original root-free bond polynomials are positive, having positive leading signs and no roots beyond T. Divide F into monic irreducible factors over Q. The weighted average, over factors with weights their degrees, of the fractions of good roots is at least N/(d+N). Some irreducible factor meets this bound; any of its roots generates the desired totally real field, with exactly that factor's roots as its real embeddings. The degree is at most d+N. In the cyclic case every factor has at least one bad real embedding by Euler, so a factor realizing a bad fraction <=d/(d+N) has degree at least (d+N)/d.
+
+This proof is ordered and archimedean, unlike the [CRT primitive-coefficient theorem](https://github.com/eliottcassidy2000/math/blob/678dbdbaeefa8d63db427d135729f46bbf31b9be/research/riemann-graphic-charge-local-global-primitive-polynomial-crt.md). It retains the exact [Petersen split-cut distinction](https://github.com/eliottcassidy2000/math/blob/7f733c5691edaa91b360e52a66ed0c2e0b35fe1f/research/petersen-charge-single-spoke-ternary-binary-seven-pairs.md) between a quotient and an integral lift: the construction changes the coefficient ring and gives no descent to Z or arithmetic Frobenius action.
