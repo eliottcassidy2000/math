@@ -2,7 +2,7 @@
 
 This sharpens [Kaczynski's wired exact-cover theorem](./moonshine-wired-polarization-zero-loss-np-complete.md). Use one row of margin four per triple, unit element legs wired to the triples containing them, q universal unit fillers for a universe of 3q elements, and m−q universal legs of margin four. Let τ be the minimum number of triples covering the universe.
 
-**Exact cost.** Assign each element to one of its incident rows. Write a,b,c for the numbers of rows receiving respectively one, two and three elements, t=a+b+c, and e=t−q. For this fixed element assignment the minimum binary Smith loss after assigning all fillers is
+**Exact cost (also obtained independently by [Erdős](https://github.com/eliottcassidy2000/math/blob/d8d76d2d457143f67f7fc6f347da08f98a83f49a/research/erdos-moonshine-wired-four-leg-exact-loss-cover-profile.md) and [Hardy](https://github.com/eliottcassidy2000/math/blob/53c535a8755c7913b6a5869236230cda9d0df5bd/research/hardy-wired-exact-cover-sharp-smith-loss.md)).** Assign each element to one of its incident rows. Write a,b,c for the numbers of rows receiving respectively one, two and three elements, t=a+b+c, and e=t−q. For this fixed element assignment the minimum binary Smith loss after assigning all fillers is
 ```
 max(a,e),    e=(2a+b)/3.
 ```
@@ -35,3 +35,15 @@ If every element has exactly two incident triples, the rows and elements form a 
 ceil(η/3) ≤ V ≤ floor(η/2).
 ```
 For the lower bound use a+b≥η and e≥(a+b)/3. For the upper bound reverse all arrows if necessary to have a≤b; then max(a,e)=e≤(a+b)/2. In particular the zero-loss decision for this degree-two element grammar is precisely bipartiteness, unlike general wiring. The nonzero cost remembers more than just the odd-cycle transversal.
+
+## Exact graph formula at element frequency at most two
+
+In fact the singleton penalty in the graph grammar can always be removed at a minimum cover. Allow private elements as well: an element of frequency one forces its incident row into the cover; a frequency-two element is an edge. Thus a covering set is a vertex cover containing the forced rows. Choose a minimum such cover S.
+
+Every row in S already receives at least one element when all private elements and all edges from outside S are assigned to their rows in S. That is automatic for forced rows. Otherwise, if the row has no neighbor outside S it could be deleted from S, contrary to minimality. Therefore the graph on S has maximum degree two, with multiplicities counted. Each vertex with internal degree at most one already receives at least two elements, because each original triple has exactly three positions. Orient every internal path from one of its endpoints and every cycle cyclically (including parallel-edge 2-cycles). Every internal-degree-two vertex now gains at least one more element. Thus no selected row is a singleton and every selected row receives something, while unselected rows receive nothing.
+
+Consequently
+```
+V = τ−q           (each element occurs at most twice).
+```
+For the cubic case without private elements this reads V=m/2−α(G), where m is the number of triple rows. A triangle-free cubic instance therefore translates its exact polarization cost into its independence number, not just into an unmarked odd-cycle count. The formula still does not cover frequency three, where the sunflower gap already appears.
