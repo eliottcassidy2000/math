@@ -14,7 +14,35 @@ The five read rows are e₁,e₂,e₃,(1,1,1),(1,2,2). Every pair has a unit 2×
 
 A unit-normalized primitive vector in a rank-two free module has L classes, and in rank three N; normalize the first unit coordinate to 1. Each single read therefore marks L classes and each pair marks one. Of the ten pairs, three mark the same class, leaving seven classes with exactly two zeros. Counting incidences gives 5L−2·7−3=5L−17 singletons and hence the zero-free count. Four slots use six disjoint pair intersections.
 
-In Euler's index-three projective orbit case at p, the exceptional class belongs to one coset only; that coset has three copies of the five-slot stencil per full marked period, and the other two have none. More precisely, the unique pair-start classes for lags 1, 3, and 4 are all in that same coset: they are the exceptional seed shifted by 3, 0, and 0 respectively. Thus those three pair placements cannot select different clocks. This follows from the exact temporal identity, not by assuming phase counts coincide. For a full projective cycle at p≡2 mod 3 the exceptional phase is unique. The statement over Z/p^k above counts seed classes only; an orbit could miss the removable or surviving lifts.
+In the index-three projective orbit case at p, the exceptional class belongs to one coset only; that coset has one occurrence per projective period and the other two have none. In particular the [maximal short order](https://github.com/eliottcassidy2000/math/blob/62a8ca0ac3df9e8982195b01f43ac339101e46ba/research/chan-pak-tribonacci-cubic-norm-one-factor-three.md) gives one actual occurrence, not three. More precisely, the unique pair-start classes for lags 1, 3, and 4 are all in that same coset: they are the exceptional seed shifted by 3, 0, and 0 respectively. Thus those three pair placements cannot select different clocks. Over Z/p^k the theorem counts seed classes only; an orbit could miss them.
+
+## Seven phases suffice for three distinct cosets
+
+This improves [the distance-only bound of eight](https://github.com/eliottcassidy2000/math/blob/2cbc73694164ba595ceab7830624ec95d51ab569/research/chan-pak-tribonacci-simultaneous-nonzero-windows.md) when the cubic is irreducible over an odd F_p, the projective period is at least seven, and the three seeds are in distinct cosets. As in the distance-only bound, a bad window yields a word of length seven in three colors, one vanishing clock chosen at each time, and each positive same-color distance can appear only once globally (intersect a line with its nonidentical translate). Label the coset of the unique five-slot stencil color 0, or choose any one color 0 if that coset is absent. Distances 1,3,4 must be owned by color 0 if used. If all three are used, the witnesses must be the edges of one translate of {0,3,4}: running the color-0 clock backwards from a pair of gap 1 to the unique start of gap 3 costs exactly three steps by the stencil. The constraint on relative addresses is modulo the projective period s. For the enumeration at s>=7, use that modular constraint, not literal equality.
+
+```js
+// For s>8 modular equality in this test agrees with literal equality;
+// the displacement in the only nontrivial comparison is <= 8.
+for(const s of [7,8,9]){
+  let survivors=0;
+  for(let mask=0;mask<3**7;mask++){
+    const c=Array.from({length:7},(_,i)=>Math.floor(mask/3**i)%3);
+    const D=[]; let ok=true;
+    for(let i=0;i<7;i++) for(let j=i+1;j<7;j++) if(c[i]===c[j]){
+      const k=j-i;
+      if(D[k] || ([1,3,4].includes(k) && c[i]!==0)) ok=false;
+      D[k]=[i,j];
+    }
+    if(!ok) continue;
+    const [A,B,C]=[D[1],D[3],D[4]];
+    if(A && B && C && ((A[0]-B[1])%s || (B[0]-C[0])%s)) continue;
+    survivors++;
+  }
+  if(survivors!==0) throw Error([s,survivors]);
+}
+```
+
+The result is simultaneous nonvanishing modulo one prime. It is not a simultaneous prime-attainment claim.
 
 ## When this transfers to absolute differences
 
