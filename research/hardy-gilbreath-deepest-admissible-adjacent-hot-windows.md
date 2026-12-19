@@ -20,7 +20,7 @@ If instead both adjacent windows must have their **first** hot apex at the same 
 
 ## Finite actual-prime exclusion for the cap-12 terminal pair
 
-None of the eight cap-12 width-23 pair classes occurs on an actual consecutive block whose endpoints are ≤10^15. The union test leaves exactly 4,349 starts through the 127 wheel, using the same lifting method as the [single-window exclusions](https://github.com/eliottcassidy2000/abstract-structures/blob/1c94e9e8f3b49d2551a9f50eb8016c4b913d0a9f/abstract-concepts/gilbreath-two-gap-terminal-prime-exclusion-through-quadrillion.md). Every one fails a base-two strong compositeness test at some required prime. Starts at most 127 are checked directly by trial division, where a required site can equal a wheel prime. The other two maximal pair widths already exceed the corresponding finite single-window bounds. Shallower actual examples, such as [the width-12 block](https://github.com/eliottcassidy2000/math/blob/0935cfe4e0ce0834476944f72b2de32603ee1ff3/research/riemann-gilbreath-real-prime-translated-hot-cones.md), do not contradict this.
+None of the eight cap-12 width-23 pair classes occurs on an actual consecutive block whose endpoints are ≤10^15. The union test leaves exactly 4,349 starts through the 127 wheel, using the same lifting method as the [single-window exclusions](https://github.com/eliottcassidy2000/abstract-structures/blob/1c94e9e8f3b49d2551a9f50eb8016c4b913d0a9f/abstract-concepts/gilbreath-two-gap-terminal-prime-exclusion-through-quadrillion.md). Every one fails a base-two strong compositeness test at some required prime. All starts at most 127 are checked separately in the full small-prime list, without an admissibility assumption, since a required site can equal a wheel prime. The other two maximal pair widths already exceed the corresponding finite single-window bounds. Shallower actual examples, such as [the width-12 block](https://github.com/eliottcassidy2000/math/blob/0935cfe4e0ce0834476944f72b2de32603ee1ff3/research/riemann-gilbreath-real-prime-translated-hot-cones.md), do not contradict this.
 
 ## Replay
 
@@ -104,5 +104,10 @@ return counts;
 }
 const verification=finite(keep[6][1]);
 if(verification.reduce((s,x)=>s+x.through127,0)!==4349||verification.some(x=>x.passed.length||x.small.length))throw Error("finite exclusion");
+const tiny=[];for(let x=3;x<=500;x+=2){let yes=true;for(let d=3;d*d<=x;d+=2)if(x%d===0){yes=false;break;}if(yes)tiny.push(x);}
+for(let i=0;tiny[i]<=127;i++){
+ const q=Array.from({length:24},(_,k)=>(tiny[i+k+1]-tiny[i+k])/2);
+ if(q.every(g=>g<=6)&&q.filter(g=>g>4).length<=2&&apex(q.slice(0,23))>1&&apex(q.slice(1))>1)throw Error("short actual start");
+}
 console.log(verification);
 ```
