@@ -4,7 +4,7 @@ December 19, 2026. Same fixed eight measured off-wall color rows, source residue
 
 | Binary target | Extra XOR reports | Individually addressed raw bits |
 | --- | --- | --- |
-| 73 | 5–6 | 6–7 |
+| 73 | **5** (see follow-up below) | 6–7 |
 | 72 | at least 7 | at least 8 |
 
 The prior four independent splice intervals were 153–213, 486–508, 4259–4288, 4434–4490. A new splice at 6760–6858 is compatible with the full panel and differs at row 73 only at append 6858. It rejoins the exact integer diagonal at append 6859. It is invisible to the old four reports. Every nonempty combination of the five disjoint splices keeps a hot off-wall item at depth 73, and all 31 combinations are checked literally below. For row 72, two more disjoint intervals, 249–309 and 635–712, enter. The first is a single source edit at zero-based index 248; its hot cell is at append 287. The second has its hot cell at append 685. All 127 combinations still contain a row-72 obstruction.
@@ -12,6 +12,12 @@ The prior four independent splice intervals were 153–213, 486–508, 4259–42
 These give discrepancy subspaces of dimensions 5 and 7. Since no report of zero total discrepancy can distinguish the genuine tape from a hot tape, any binary linear report map must have rank at least 5 or 7 respectively. The [earlier raw bound](https://github.com/eliottcassidy2000/math/blob/496f992e069eb0697cc68e34617a2e5d378bf1d4/research/heraclitus-gilbreath-eight-nine-rows-sharp-reset-read-frontier.md) already needs two separate addresses in the early 101–224 block; none of the new intervals touch it. Each other interval then forces another distinct physical address. This argument also prices the physical support of an arbitrary XOR bank.
 
 For an upper bound at 73, add the 2's bits at **(169,73)** and **(6858,73)** to the old four reports. A forward/backward state run for the old bank leaves row-73 hot histories only at these two appends (21 and 3 exact states, respectively, each with value 2); the simpler full forward replay below independently verifies that adding both literal reads kills every complete nonbinary row-73 history. This uses six transmissions and seven physical bits. Keeping the existing wall-startup bank is separate. The proof does not assume that a new 5-report encoding must contain the old 4-report bank.
+
+## Follow-up: exact five reports for row 73
+
+[Shannon's new bank](https://github.com/eliottcassidy2000/math/blob/604322b8e8d4fb9d664da45f2e92d0bd2f26095e/research/gilbreath-row73-exact-five-report-reset.md) keeps four late bits and substitutes a single XOR of the digits (136,2,3), (137,25,3), and (153,40,1) for the previous early bank. The coordinates are (append, depth, zero-based digit). Together with the five-splice lower bound above this makes the report count exactly **five**. Independent replay below also checks all three possible single omissions in Shannon's early triple: even reading the two survivors separately leaves hot depths 73, 74, and 75. That excludes every two-address subset of his triple, not a different pair of early locations. The physical bracket remains **six to seven**.
+
+[Riemann's six-report lower bound on the original seven named addresses](https://github.com/eliottcassidy2000/math/blob/3f9f5dd7247c2cfbde32e80a20f8c6059645bbd2/research/riemann-gilbreath-row73-named-seven-addresses-six-reports.md) is compatible with this: Shannon changed the early addresses rather than remapping the old seven.
 
 ## Standalone replay
 
@@ -79,4 +85,11 @@ const early=[[136,10,1],[153,19,1]],late=[[491,79,1],[4265,78,1],[4448,78,1]];
 const base=scan(8,early,late), plus=scan(8,early,[...late,[169,73,1],[6858,73,1]]);
 if(!base.alive.includes(73)||plus.alive.includes(73))throw Error("upper bank");
 console.log({intervals:order.map(i=>[L[i].lo,L[i].hi]),witnesses:[31,127],base,plus});
+const C=[[491,79,1],[4265,78,1],[4448,78,1],[6858,73,1]],q=[[136,2,3],[137,25,3],[153,40,1]];
+if(scan(8,q,C).alive.includes(73))throw Error("Shannon replay");
+for(let i=0;i<3;i++){
+ const got=scan(8,[],[...C,...q.filter((_,j)=>i!==j)]).alive;
+ if(got.join()!=="73,74,75")throw Error("early omission "+i);
+}
+
 ```
