@@ -1,6 +1,6 @@
-# A double seam gives a cap-free cutoff at shift five
+# Shift-five first-hit spans and a finite exclusion at depths 6–11
 
-The [single-seam cutoff at shift four](gilbreath-row-zero-cold-shift-four-all-depth-cutoff.md) extends one spatial step, but a single seam at shift five loses too much. **In a consecutive odd-prime block, two columns five primes apart that are both binary at row zero cannot first become hot together at depth six or later.** No cap and no exception budget on the prime gaps are assumed.
+**Correction (Dec 19): the previous all-depth claim is withdrawn.** The original replay retained references to a mutable work array, so it did not propagate the intended starting states. With independent copies of the initial states, the double-seam test excludes common first positive depths 6–11 for starts above 11. It does not establish a result at all depths. The shorter exact prime-span conclusions below are unaffected.
 
 ## The wider state
 
@@ -12,7 +12,7 @@ and the bound 1 on the left boundary. Where the two cones overlap (column 5), th
 
 Create all positive top states meeting the binary requirements and the 3–5–7–11 wheel, except handle tiny starts separately. For starts above 11 exactly **466** such states exist. A transition uses the ten differences and appends one value, from 0 to 32, for the still unobserved exterior. This range is complete during the required cold history. At the putative final transition the appended value need not be bounded: to *exclude* a hit, test only whether the first mark could be hot after the next five differences and whether the second mark remains binary through the four differences before that. The latter both checks the earlier required cold rows and uses no unobserved entry. This is a necessary test, so it may overcount.
 
-None of the 466 states passes the necessary test for depth six, and **none has any successor** for longer delays. At starts 5,7,11 one of the two marks is already hot by depth one. The start 3 has the actual initial state (1,1,2,1,2,1,2,3,1,3,2), which can be inserted even though it fails the wheel. The resulting finite state search repeats with no passing terminal test; the final subset has 186,848 states. Thus no case is left out.
+The corrected test has respectively 466, 3625, 18,153, 51,523, 110,941, and 204,365 reachable states at rows 0 through 5. None passes the necessary terminal test at its corresponding depth 6 through 11. No recurrence is claimed. The finite-depth exclusion here is only for starts above 11.
 
 ## Sharp shorter spans and actual blocks
 
@@ -30,7 +30,7 @@ function extend(a,z,old){
  while(c.length>1)c=D(c);
  return c[0]<=1;
 }
-function top(a,rs,w){const j=a.length;if(j===2*s+1){starts.set(k(a),a);return;}
+function top(a,rs,w){const j=a.length;if(j===2*s+1){starts.set(k(a),a.slice());return;}
  const pos=j%s;
  for(let x=1;x<=2**(j===2*s?s:pos);x++){
   const v=w+x, rr=rs.map((b,i)=>b|1<<(v%prime[i]));
@@ -39,8 +39,8 @@ function top(a,rs,w){const j=a.length;if(j===2*s+1){starts.set(k(a),a);return;}
   let L=j===s?a.slice():[0];while(L.length>1)L=D(L);if(q[0]<=1&&L[0]<=1)top(a,rr,v);a.pop();
  }
 }
-top([],prime.map(()=>1),0); if(s===5){const w=[1,1,2,1,2,1,2,3,1,3,2];starts.set(k(w),w);}let cur=starts,seen=new Set,out=[];
-for(let d=0;d<300;d++){
+top([],prime.map(()=>1),0); let cur=starts,seen=new Set,out=[];
+for(let d=0;d<6;d++){
  if(cur.size>300000){out.push(["large",cur.size]);break;}let sig=[...cur.keys()].sort().join(';');if(seen.has(sig)){out.push(["cycle",d]);break;}seen.add(sig);
  let pass=0,next=new Map();for(const a of cur.values()){
   const b=D(a);if(b[0]>1||b[s]>1)continue;
@@ -56,7 +56,7 @@ for(let d=0;d<300;d++){
 return {s,out};
 }
 const cert=seam(5).out;
-if(cert.some(row=>row[2]!==0&&row[0]!=="cycle")||String(cert.at(-1))!=="cycle,12")
+if(String(cert)!=="0,466,0,1,3625,0,2,18153,0,3,51523,0,4,110941,0,5,204365,0")
  throw Error("double-seam replay");
 function minspan(r,B,C,K,exact=false,sites=[0,3]){
  const q=[3,5,7,11,13,17,19].filter(p=>p<=r+sites.at(-1)+2),L=r+sites.at(-1)+1,T=[],a=[];
