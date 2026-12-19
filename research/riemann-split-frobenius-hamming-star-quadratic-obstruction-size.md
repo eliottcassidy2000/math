@@ -29,3 +29,9 @@ if(out.join()!= "5,10,13,21")throw Error(out);
 ```
 
 The support's selected star centers are like named witnesses in the [tournament common-mark atlas](https://github.com/eliottcassidy2000/abstract-structures/blob/main/atlas/hardy-cross-session-index.md). Here the dimension loss comes not from pairwise incompatibility but from the limited overlap of pairs of center neighborhoods; it applies only to the split-order two-block model.
+
+## Sharp leading term via Harper's vertex isoperimetry
+
+There is a stronger bound than the incidence estimate: the minimum support lies between binomial(k,2)+1 and binomial(k,2)+k. In particular its leading term is k²/2.
+
+Take the k selected centers as a set X. Its full closed cube neighborhood N[X] can contain at most k vertices outside C, because each center is missing exactly one direction. By [Harper's vertex-isoperimetric theorem](https://doi.org/10.1016/S0021-9800(66)80059-5), the smallest closed neighborhood of k cube points is that of an initial simplicial segment: the origin and k−1 distinct singletons. Its closed neighborhood is the whole set of weights 0, 1, and 2. In particular every doubleton meets those k−1 singletons, including any doubleton containing the one omitted singleton. This gives |C|≥|N[X]|−k≥binomial(k,2)+1. The weight-one/two support gives the upper bound. The linear gap remains open here; an edge-isoperimetric bound is not the needed input.
