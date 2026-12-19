@@ -60,3 +60,36 @@ if(JSON.stringify(min)!==JSON.stringify(expected) ||
  throw Error(JSON.stringify(result));
 console.log(JSON.stringify(result));
 ~~~
+
+## Earliest equal-tolerance carry separation
+
+The two coordinate-specific relaxations at cuts 1995 and 1997 reported in [the mixed-tolerance frontier](https://github.com/eliottcassidy2000/abstract-structures/blob/29d4e4b6d09d4a9fb73f0c235acbed602de95d4c/abstract-concepts/gilbreath-two-relaxed-endpoints-early-carry-separation.md) are unequal. Impose **one common nonnegative tolerance** on the entire later bank, and require that each cut be individually passable with the exact carry. Under this restriction, the earliest deadline at which a joint bank can reject the exact carry but admit the cheaper carry is **2056**. The pair **2000, 2056** achieves it with tolerance **400** in prime-coordinate units; among pairs at that tolerance ending by that deadline it is unique. The smallest common tolerance that enables the effect at any deadline is **112**; the first deadline at that tolerance is 5007.
+
+For each effective half-gap tolerance t, include *every* singleton-passable cut (minimum full-suffix-supported excess ≤t). Before that maximal bank first fails, all its subbanks pass, so this is a safe earliest-deadline lower bound even if the cheaper carry fails some of the maximal banks. Only t=56,136,160,168,184,192,200 have any failure. Their first failure cuts are respectively 5007,3811,3553,3444,3162,3076,2056. For t≥208 the full bank passes by monotonicity; the singleton margins and carries are multiples of eight, so intervening tolerances change nothing. At t=200 the actual pair is checked with both starting carries, which are 0 and −8 in the same shallow state by the pivot classification.
+
+Append this to the replay above:
+
+~~~js
+const out=[];
+for(let cap=0;cap<=208;cap+=8){
+ let Q=f[0], cheap=new Map([[id,-8]]), fail=0, cheapFail=0, prefix=[];
+ for(let n=M+1;n<=N;n++){
+  const read=margins[n]<=cap; if(read)prefix.push(n);
+  Q=advance(Q,n,read?cap:Infinity,B[n]);
+  cheap=advance(cheap,n,read?cap:Infinity,B[n]);
+  if(!Q.size){fail=n;cheapFail=!cheap.size;break;}
+ }
+ if(fail)out.push([cap,fail,cheapFail,prefix.length]);
+}
+const expectedFailures=[[56,5007,false,6],[136,3811,false,10],[160,3553,false,11],[168,3444,false,12],[184,3162,true,15],[192,3076,true,16],[200,2056,false,16]];
+if(JSON.stringify(out)!==JSON.stringify(expectedFailures)) throw Error(JSON.stringify(out));
+console.log(out);
+const cap=200, last=2056, bank=margins.flatMap((v,n)=>v<=cap&&n<=last?[n]:[]);
+function ok(cuts,offset=0){const C=new Set(cuts);let Q=new Map([[id,offset]]);
+ for(let n=M+1;n<=cuts.at(-1);n++){Q=advance(Q,n,C.has(n)?cap:Infinity,B[n]);if(!Q.size)return false;}
+ return true;
+}
+let smallest=[];
+for(const cut of bank)if(cut<last&&!ok([cut,last]))smallest.push([cut,last,ok([cut,last],-8)]);
+if(JSON.stringify(smallest)!=="[[2000,2056,true]]") throw Error(JSON.stringify(smallest));
+~~~
