@@ -1,0 +1,25 @@
+# For generic carry slopes, prime tuple counts already determine the phase
+
+19 December 2026. The [relative prime-correlation construction](https://github.com/eliottcassidy2000/math/blob/49141786acbdcdd5e2bf4c9afeac1ab728877797/research/heraclitus-gilbreath-relative-prime-correlation-and-actual-adjacency.md) uses a two-translate hypothesis to reach a fixed named irrational, including the golden slope. Here the ordinary first moment suffices for almost every slope, even with growing carry depth. This is a **metric** comparison; the golden slope, which gives actual Zeckendorf carries, is not thereby included.
+
+## A counting assumption, but no correlation assumption
+
+Use the same finite prescribed half-gap pattern, one fixed odd dilation, and fixed CRT blockers in the relative-correlation construction. Ensure that all marked endpoints and all six sandwich flanks are included in one fixed admissible prime tuple on seeds u=r+Mn. By the ordinary first-moment Hardy–Littlewood asymptotic alone, assuming it for this tuple, the resulting set A_X of parameter values X/2<n≤X for which every form is prime has cardinality ≍X/(log X)^k, where k is the number of distinct forms. The blockers make the marked endpoints truly consecutive. The argument below applies to any deterministic sets A_X of this size; it does not treat primes as independently sampled.
+
+For α in [0,1], consider the phases {α(r+Mn+1)} with n∈A_X. Orthogonality in α gives for each integer h≥1
+
+    integral | (1/|A_X|) sum_(n∈A_X) exp(2πi hα(r+Mn+1)) |² dα = 1/|A_X|.
+
+Use the standard [Erdős–Turán interval discrepancy inequality](https://www.sciencedirect.com/science/article/pii/S0022247X24004256), with harmonic cutoff floor(X), and take its L² norm by the triangle inequality. The L² norm of the normalized discrepancy is O(X^(-1)+(log X)/sqrt(|A_X|)). Markov and Borel–Cantelli along dyadic X show that for almost every α and every ε>0 the discrepancy is at most X^(-1/2+ε) for all sufficiently large dyadic X. There is a single full-measure set for the countably many fixed offset systems, using countable intersection. This step is an average in the rotation parameter, **not** a correlation bound at any particular irrational.
+
+## Quantified growing chambers
+
+The centered phase E=α−{α(u+1)} has carry cuts (α−j)/2^i just as in the golden model, now for variable α. Standard elementary metric approximation gives ||qα||≫_(α,η)q^(-1−η) for every η>0 and almost every α: the exceptional events ||qα||<q^(-1−η) have summable lengths. Therefore the minimum level-K chamber width is ≫_(α,η)2^(-(2+η)K), by comparing the same two cut levels as in the [golden carry sieve](https://github.com/eliottcassidy2000/math/blob/41687579f318080982e4c11b93888a40460c3c00/research/zeckendorf-dyadic-sandwich-growing-wheel-chamber-sieve.md). It follows that **every** chamber has marked consecutive-prime realizations at every sufficiently large dyadic X when K≤(1/4−δ)log₂X, for any fixed δ>0 in range.
+
+For typical chambers there is a separate metric tail bound. A short cross-level pair at i<j, separation at most t·2^(-K), is possible only if ||(2^(j−i)−1)α||≤t·2^(j−K). Over uniform α this happens with measure at most 2t·2^(j−K). There are O(2^i) candidate coarse cuts and each has at most a constant number of nearby fine cuts. Summing over i<j≤K (including the endpoints as level zero) shows that the expected short-chamber count is O(t·2^K). Take t=X^(-δ/2). For each K the fraction of short chambers exceeds X^(-δ/4) with probability O(X^(-δ/4)); sum over the O(log X) levels and over dyadic X. Thus for almost every α, all but an O(X^(-δ/4)) fraction of the chambers are wider than the discrepancy for K≤(1/2−δ)log₂X. Every retained chamber is populated by the same marked consecutive-prime tuple. No uniformity in the input pattern or its CRT guard is asserted.
+
+## Exceptional dimension zero for just fixed phases
+
+There is a sharper formulation when the chamber is fixed and no growth rate is asked. Put G_X(α)=|A_X|^(-1) sum exp(2πi hα(r+Mn+1)) for one fixed nonzero h. Its normalized derivative is O_h(X), and |G_X|>ε occupies length O_ε(1/|A_X|) by Parseval. Cover that superlevel set by O_(h,ε)(X/|A_X|) intervals of length O_(h,ε)(1/X): a disjoint maximal collection of smaller surrounding intervals lies in the ε/2 superlevel set by the derivative bound. Since X/|A_X| is polylogarithmic, the limsup over dyadic X has Hausdorff dimension zero. Countable unions over h and ε yield weighted-free Weyl equidistribution at all fixed intervals away from a dimension-zero exceptional parameter set. The same proof works with arbitrary geometric shell ratio if desired.
+
+The conditional existence result uses the exact adjacency supplied by the CRT blockers, but only at fixed gap shape after a fixed dilation. It does not control the anchored first prime successor or the actual relationship of width and height required by Gilbreath. A dimension-zero exceptional set can still contain the golden slope, which is precisely why this metric result does not replace the relative-correlation hypothesis at that slope.
