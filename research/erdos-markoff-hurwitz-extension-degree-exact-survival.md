@@ -40,3 +40,29 @@ The first row also shows why the paper's prefix comparison does not identify the
 ## Archive bridge
 
 The [archived projective degree screen](https://github.com/eliottcassidy2000/math/blob/c236b80e1b5f75a68e413dc93ce90bcf17387e85/research/project11_two_copy_projective_degree_direction_cap.md) uses the *same extension clock with the opposite test*: containment of a named field switches on at multiples of its degree, while exposure of a bad exponent power switches the comparison off at multiples of its order. The [older wedge/frieze return register](https://github.com/eliottcassidy2000/abstract-structures/blob/458f52ea27d27f6e8371b9407309e825eaf98dbf/abstract-concepts/wedge-frieze-cycle-return-gcd-certification.md) gives the common language of named divisibility returns. Neither comparison supplies an absolute shtuka or a Collatz descent argument.
+## Coefficient handoff: every shared nonzero tuple over F_49
+
+**Exact replay.** Over F_49 there is no shared nonzero coefficient tuple with equal torus counts. Exactly 1/96 of those tuples give equal affine counts. In all equality classes the torus counts are 2227 versus 2179, and the boundary adds 96 versus 144, so both affine totals are 2323.
+
+Write the five shared coefficients in Example 6.4 as a_1,a_2,a_3,a_0,b, in the order of the three pure terms, the constant and the subtracted mixed term. Keep the original triangular coordinates when interpreting the affine boundary. On its torus make the substitution X=x, Y=xy, Z=x^4 y^5 z. The mixed term in these coordinates is XY^(-4)Z; the diagonal mixed term is XY²Z. Fifth powers are bijective because gcd(5,48)=1. Write C_i=a_i/a_0; absorbing each C_i uses exponent 29, the inverse of 5 modulo 48. The normalized mixed coefficients are therefore
+```
+u=(b/a_0) C_1^(-29) C_2^(4·29) C_3^(-29),
+v=(b/a_0) C_1^(-29) C_2^(-2·29) C_3^(-29).
+```
+The ratio u/v=C_2³⁰ ranges uniformly over the subgroup of order 8, and v ranges independently over all 48 nonzero elements by varying b. Thus there are 384 equally weighted normalized classes, not 48^5 cases to enumerate.
+
+For an exact replay use F_7[w]/(w²−3) and g=1+w, of order 48. For each nonzero triple X,Y,Z compute S=1+X⁵+Y⁵+Z⁵ and increment bins S·Y⁴/(XZ) and S·Y^(-2)/(XZ) in two separate histograms. Compare the first histogram at g^(i+j) against the second at g^i, for 0≤i<48 and j in {0,6,…,42}. Their differences range from −255 to 243, with minimum absolute difference 1. The difference 48 occurs just at (i,j)=(10,24),(10,36),(22,12),(22,24).
+
+On the triangular boundary x=0 gives no roots. The y=0 boundary gives 49, and z=0 with x,y nonzero gives 47, as the named power maps are bijective and the pure coefficients are nonzero. On the diagonal boundary the mixed term vanishes; the fifth-power bijection and inclusion–exclusion give 3·49−3=144. Thus affine equality requires torus difference 48. A direct replay in original coordinates uses a_2=2w, b=4+2w and a_0=a_1=a_3=1, and gives precisely the counts above. The claim is about the first extension, not the absence of torus ties in every larger field.
+
+## A Fourier certificate over coefficient space
+
+For any finite field of size Q, m=Q−1, take two lists of L labeled monomials in n variables. Augment each exponent matrix by the row of ones, and take its kernel K_F or K_G modulo m. For all shared coefficients independently uniform in the nonzero field elements, write N_F,N_G for the two torus counts. Then
+```
+E[(N_F−N_G)²] = m^(2n+2−2L) ∑_(α in K_F △ K_G) Q^(s(α)−2),
+```
+where s(α) is the number of nonzero character coordinates. In particular equality for *every* shared tuple is equivalent to equality of the augmented kernels. A sum of squared differences detects the lost named relations, although a single tuple may not.
+
+Indeed, take the unnormalized multiplicative Fourier transform in the coefficients, using the equation that their monomial-weighted sum is zero (absorb any fixed minus sign into its labeled coefficient). At a torus input, change variables by multiplying each coefficient by its evaluated monomial. Summing over inputs multiplies the hyperplane transform by m^n on the exponent kernel and gives zero off it. The hyperplane transform vanishes unless the product character is trivial, by scaling all coefficients. At a nontrivial parameter with trivial product, additive orthogonality gives m/Q times the product of the individual Gauss sums. Their squared magnitudes are 1 for a trivial character and Q otherwise. Parseval, normalizing by the coefficient-space size twice for the mean-square statistic, gives the formula. The all-trivial coefficient cancels.
+
+For this example with Q=7^k and 4 not dividing k, 5 is a unit modulo m. The two kernels are generated, in coefficient order (a_1,a_2,a_3,a_0,−b), by (−1,4,−1,−7,5) and (−1,−2,−1,−1,5). They have m elements each and intersect when 6 times the shared parameter vanishes, giving 6 elements. Outside the intersection every character has full support, except for two order-four parameters on the first side when k is even. With δ=2 in that case and δ=0 in odd k, the second moment is [(2(m−6)−δ)Q³+δQ²]/m². At Q=49 its product with 384 is 1,608,670, the direct sum of squared differences from the independent coefficient histograms. The general kernel-sum formula also applies when 4 divides k.
