@@ -1,0 +1,13 @@
+# Rule 126 Stern measure: exact third moment and Fibonacci extremes
+
+For the fixed single-cell Rule 126 spatial limit, [Gauss's exact dyadic measure](https://github.com/eliottcassidy2000/math/blob/c1e3a6a495d2f3f01b93020205f0a9715d39ae64/research/rule126-stern-spatial-collision-dimension-singular-measure.md) assigns the depth-$m$ cells masses $(a+b)/3^m$, where the pairs start at $(1,0)$ and split into $(a,a+b)$ and $(a+b,b)$. Its second moment has a quadratic eigenvalue. At the third moment the transfer is rank one, and the answer is rational at every finite scale:
+$$
+\sum_I\mu(I)^3=\frac{9\,7^{m-1}}{27^m}\qquad(m\ge1).
+$$
+Thus the probability that three independent samples land in the same dyadic cell has exact generalized dimension $D_3=\log_2(27/7)/2$, with the convention that the logarithm is divided by $(3-1)$ times the log cell length.
+
+Indeed define $A_m=\sum (a^3+b^3)$ and $B_m=\sum ab(a+b)$. Splitting a pair updates the two registers by $(A,B)\mapsto(3A+6B,\,2A+4B)$, obtained by expanding the children. The matrix has rank one and trace 7. From $(A_0,B_0)=(1,0)$ the first update gives $(3,2)$, then every next update multiplies by 7. The third-moment numerator is $A_m+3B_m$.
+
+The largest mass at depth $m$ is exactly $F_{m+2}/3^m$, where $F_0=0,F_1=1$. The smallest is exactly $1/3^m$. To see the maximum, sort a pair to $u\ge v$. Its children's sorted coordinates are $(u+v,u)$ and $(u+v,v)$; retaining the bigger old coordinate dominates both, simultaneously, at every depth. This gives the pair $(F_{m+1},F_m)$ attaining the bound. After $(1,0)\to(1,1)$ either choice at the next split is optimal, and from there each step must retain the larger coordinate: taking the smaller gives a strict deficit in one coordinate that cannot regain equality under the coordinatewise bound. Thus the two extreme paths after the initial tie alternate which geometric side they choose. At the minimum the zero-coordinate branch persists, while once both coordinates are positive the sum is at least two. In particular the $q=\infty$ dimension is $\log_2(3/\varphi)$, and dyadic collision dimension strictly decreases from $D_2$ to $D_3$ to $D_\infty$.
+
+The Fibonacci counts here are from the extremal Stern branches, not just a numerical recurrence shared with the prior [Zeckendorf/Berggren ruler](https://github.com/eliottcassidy2000/math/blob/b8e2a70db05f1e31f4acc2d5be3ab85f8cd9b4/01-canon/theorems/THM-4057-stern-brocot-depth-pullback-and-rational-edge-tournament-gauge.md). The third moment keeps one symmetric cubic register after depth one, whereas the exact maximum keeps the two sorted coordinates. These are Rule 126 control results, not results about the fixed-seed Rule 30 prizes.
