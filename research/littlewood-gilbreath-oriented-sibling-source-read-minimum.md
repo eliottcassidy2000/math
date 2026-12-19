@@ -8,6 +8,18 @@ As in the reverse allowance argument, put floor((1−c_v)/M) at each later wall 
 
 The link to the binary automaton and the open arithmetic step stay separate: mod 2 is the staggered XOR evolution, but the useful orientation first appears in higher colors. The complete color bank here comes from the true absolute-difference fold. Reducing the read count does not independently construct those colors from prime structure, bound them for every prime prefix, or prove Gilbreath.
 
+## The exact local limit: duplicated ancestors
+
+If source lower bounds are only their canonical residues, carrying two endpoints forward rather than one cannot improve this observer *locally*. More precisely, replace the shared triangular graph by its backward binary tree, giving different appearances of the same source independent choices in their residue progressions. Every node then attains exactly all values c,c+M,…,U. Induct on the tree. On a retained orientation the difference of the two independent progressions fills the progression between the minimum and maximum signed differences. Its minimum before requiring nonnegativity is at most the difference of the two canonical parent residues, which is between −M+1 and M−1; its first nonnegative representative, when the branch is feasible, is therefore exactly c. A branch whose maximum is negative contributes nothing. The union over branches is consequently a single progression with the upper bound used above. This is why a second interval endpoint by itself cannot improve the path budget.
+
+Yet identifying repeated ancestors can tighten the bound in only **three** source sites. For every M≥3 take cap M+1 and residue rows
+
+    0 1 2
+     1 1
+      0
+
+Both depth-one colors force the signed differences to be y−x and z−y, respectively. Since z=2 under the cap, this forces y=1 and then x=0, so the true shared triangle has apex 0. The backward tree allows the left copy of y to be M+1 and the right copy to be 1; with x=0 and z=2 it gives apex M. Thus M is not a loose validator error: it is the exact price of forgetting that the two middle-parent copies refer to the same input. A stronger certificate can target overlap consistency, not just sharpen bounds at individual gates.
+
 ## Exact replay
 
 ~~~js
