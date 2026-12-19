@@ -1,0 +1,11 @@
+# The next pruning rung saves a deletion at a shared endpoint
+
+In the [complete initial gap list](https://github.com/eliottcassidy2000/math/blob/c58205bcb79c055af06f18a131b1badca888d28b/research/chord-palindrome-balanced-complete-low-gap-prefix.md), for balanced half-words of length 2m, m≥5, put q=2^(m−2). With m−1 deletions the sharp optimum minimum count gap is **15q−2**, not 15q−12. The first nonunit gap shares its upper endpoint with the closest unit gap, so it disappears for free when that endpoint is pruned. Both fixed collars preserve the result.
+
+The first m−1 unit gaps, all ≤12q−10, are the disjoint pairs in the cited proof. The next unit gap comes from the smallest stripped prefix z with m−2 ones that uses a bit numbered m−1 or higher. It has z=5q/2−1, last bit one, and cost 6z+4=15q−2. Any other larger z strictly increases 6z+2+2(z mod 2). This next unit pair is disjoint from the earlier unit pairs since all unit pairs run from suffix 01 to 10. Therefore m−1 deletions cannot beat 15q−2: they cannot hit m disjoint unit pairs.
+
+The only nonunit gap smaller than 15q−2 is the first one, with a=2,b=0 and stripped prefix z=q/2−1. In that case the cost 15(2z+1)+1+2d rises by at least 28 when z increases, where d is the prefix's last bit. The other pivot types are already excluded by the bounds in the initial gap proof: a≥3 costs at least 18q, a=2,b≥1 costs at least 24(q−1), and a=1,b≥1 costs at least 15(2q−1)−3 or 48(q−1)+14. All exceed 15q−2 for m≥5.
+
+Write L for the minimum prefix of the adjacent nonunit pair L011,L101. The upper endpoint L101 is exactly the smaller endpoint of the first unit pair: its unit prefix is L1, with stripped numeric value 2(q/2−1)+1=q−1. Delete L101, then one endpoint of each of the other m−2 small unit pairs. All gaps smaller than 15q−2 have now been hit. A new gap is a sum of former adjacent gaps; if any summand is ≥15q−2 it is safe. The only contiguous pair of distinct low-gap edges is this shared nonunit/unit seam, since all unit pairs are disjoint and the nonunit pair has no other unit endpoint (its smaller label ends 11). Its sum is (15q−12)+(6q−2)>15q−2. Thus no new small gap is created, proving equality.
+
+This is a pruning result for the balanced palindromic code, not for arbitrary chord boards or all Chan–Pak counts.
