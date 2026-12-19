@@ -80,3 +80,53 @@ for a in survivors:
             first=p
     print(a,first,marked,consecutive)
 ```
+
+
+## Actual prime realizations at widths eight and nine
+
+The 100-million ceiling was only a first pass. A wheel through 19 followed by exact trial division finds both pairs, with the first start in each case:
+
+| Width | Hot first start | Cold first start | Final left heights |
+|---:|---:|---:|---:|
+| 8 | 529,548,191 | 1,090,877 | 3 and 1 |
+| 9 | 304,502,831 | 3,711,420,101 | 2 and 0 |
+
+The previous 100-million counts are unchanged. These are translated windows; the width-nine hot case first crosses at depth eight, while its swapped counterpart stays binary through that depth.
+
+### Certificates
+
+- Start 529548191. Primes: 529548191, 529548193, 529548197, 529548203, 529548209, 529548211, 529548223, 529548233, 529548241. Odd omitted offsets and proper divisors: 4:3, 8:8609, 10:3, 14:5, 16:3, 22:3, 24:5, 26:11, 28:3, 30:19, 34:3, 36:13, 38:7, 40:3, 44:5, 46:3, 48:11.
+- Start 1090877. Primes: 1090877, 1090879, 1090883, 1090889, 1090891, 1090897, 1090909, 1090919, 1090927. Odd omitted offsets and proper divisors: 4:3, 8:5, 10:3, 16:3, 18:5, 22:3, 24:7, 26:11, 28:3, 30:17, 34:3, 36:23, 38:5, 40:3, 44:13, 46:3, 48:5.
+- Start 304502831. Primes: 304502831, 304502833, 304502837, 304502839, 304502843, 304502851, 304502857, 304502867, 304502879, 304502881. Odd omitted offsets and proper divisors: 4:3, 10:3, 14:5, 16:3, 18:7, 22:3, 24:5, 28:3, 30:13, 32:7, 34:3, 38:11, 40:3, 42:19, 44:5, 46:3.
+- Start 3711420101. Primes: 3711420101, 3711420103, 3711420107, 3711420109, 3711420113, 3711420121, 3711420131, 3711420137, 3711420149, 3711420151. Odd omitted offsets and proper divisors: 4:3, 10:3, 14:5, 16:3, 18:11, 22:3, 24:5, 26:17, 28:3, 32:61, 34:3, 38:7, 40:3, 42:3779, 44:5, 46:3.
+
+To establish the first starts, in the previous replay replace the sieve scan with the following per-word loop. For starts larger than 19, marked primes must all avoid the wheel primes; enumeration by increasing blocks and increasing residues is therefore exhaustive. Trial division also handles small starts directly.
+
+```python
+def prime(n):
+    if n<2: return False
+    if n%2==0: return n==2
+    return all(n%d for d in range(3,isqrt(n)+1,2))
+
+Q=(2,3,5,7,11,13,17,19)
+from math import prod
+M=prod(Q)
+ok=bytearray([1])*M
+for q in Q:
+    ok[::q]=bytes(M//q)
+units=[i for i in range(1,M,2) if ok[i]]
+
+def first_start(a,N):
+    O=offsets(a)
+    J=sorted(set(range(2,O[-1],2))-set(O))
+    def good(s):
+        return all(prime(s+x) for x in O) and not any(prime(s+x) for x in J)
+    for s in range(3,20,2):
+        if s+O[-1]<=N and good(s): return s
+    R=[r for r in units if all(ok[(r+x)%M] for x in O)]
+    for k in range(0,N+1,M):
+        for r in R:
+            s=k+r
+            if 19<s and s+O[-1]<=N and good(s): return s
+for a in survivors[2:]: print(a, first_start(a,10**10))
+```
