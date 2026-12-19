@@ -80,3 +80,35 @@ Indeed the entire row-$r$ support is divisible by three by route gcd. If there i
 |4|9|993,754|125,552|7|
 
 The final column concerns only the indicated width. At cap two the bound four does hold at every width. A rival at height two cannot pay anything. Before a final $LL$ the entire preceding word must therefore be $R$ moves. Three $R$ moves would already violate the reflected condition. The cut $(1,2,1,0,0,2)$ from position 2 counted from zero attains $RRLL$.
+
+## Sharp cutoff at cap three
+
+**PROVED with a finite-exact step.** At normalized cap three every nonbranching word alternates after discarding its first eight moves. The last repeated pair can end at date nine. Up to reflection, the unique nine-move prefix attaining this is $RRLLLRRLL$. Its minimal surrounding cut, including the rejected neighbors, is
+$$
+          (a,3,0,1,2,1,0,0,3,0,3),\qquad a\in\{1,3\},
+$$
+started at index 5 from zero.
+
+For any prefix $wLL$ there is at most one rival payment, so after the first deadline the remaining suffix contains no $L$. Thus the number of $L$ in $w$ is at most one plus the length of its trailing $R$-run. The analogous bound holds for $wRR$. No run can exceed three, so $w$ contains at most four $L$. In any word obeying these two inequalities the number of $R$ is at most the number of $L$ plus three. Indeed, through the last $RR$ this follows directly from the second inequality. Afterward each additional $R$ requires a separating $L$. With no $RR$ the bound is immediate. Hence $wLL$ has length at most thirteen.
+
+At lengths nine through thirteen, ending in $LL$, the two inequalities leave respectively $9,4,0,0,0$ words. To check realizability start with a marked one flanked by two digits in $0,\ldots,3$. Keep exactly those with zero on the chosen side and positive value on the other. Each further test exposes one new top digit on the side of the previous expansion. Try all four values and repeat the comparison on the new bottom triple. The resulting cuts include every required neighbor because the three-site support gains exactly that one digit with each step. At length ten no word is realizable. At nine the two displayed cuts are all the witnesses.
+
+**FINITE-EXACT.** Run `python3 -B gilbreath_cap_three_rival.py` to perform this [bounded search](gilbreath_cap_three_rival.py).
+
+## Actual peak counts with a bounded entrance cap
+
+**PROVED using the [filtered prime rank panel](GILBREATH-HOT-TURNS.md#permanent-prime-consequences) and the finite cutoff above.** At every $n\ge268\,599\,296$, consider a hypothetical first failure at two coming from a source six. Let $3M$ be the actual maximum on the support of the marked three **at its entrance**, and let $S$ count strict peaks on that three with both neighboring options in this support. Then
+
+| $M$ at most | Actual strict peaks on the marked path at least |
+|---:|---:|
+| 1 | 2,724 |
+| 2 | 908 |
+| 3 | 544 |
+
+The cited rank bound forces at least 2,731 positive payments and runs of consecutive unpaid odd turns combined. There are at most four payments. A height five, if reached, has at most one unpaid step. Otherwise the four supporting top gaps would all be $1\bmod5$ by the route gcd, since the first payment was one and the source was six. The five labels in arithmetic progression modulo five would include a multiple of five. A block containing five this early cannot contain a half-gap six, as is immediate from the primes through seventeen. Hence at least 2,726 runs of unpaid turns occur at three.
+
+Read the free moves from entrance through the last earlier wall one. Inside the prefix with both sides still available, break at the $S$ split moves. In each of the at most $S+1$ remaining factors the equality indicators of consecutive letters have at most $K=0,2,4$ runs of ones for $M=1,2,3$ respectively. Indeed equal letters can end only through dates $1,4,9$ in the factor. Equality runs touching a split move number at most $S$, since one split touches only two consecutive adjacency slots. The move exhausting one side must reverse to begin any remaining free tail. That tail is straight, so at most one extra equality block occurs, including comparison with the direction of the final unit payment. Runs of turns number at most one more than runs of equalities. Thus
+$$
+               2726\le K(S+1)+S+2.
+$$
+These are genuine choices on the same winner. Each gives a required split in the [line-marking problem](../../../research/euler-gilbreath-peak-budget-four-lines.md), but the marked path can keep its height and the other child can change its line.

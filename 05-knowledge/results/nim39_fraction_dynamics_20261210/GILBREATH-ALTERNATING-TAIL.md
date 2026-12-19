@@ -75,3 +75,28 @@ For one of $H_1,H_2$, $|u+(v-u)p_H|\ge |v-u|p_H/3$ by the factor-two separation.
 **Boundary.** The theorem rules out a single late change from alternation to straight motion. Two unrestricted changes leave two free masks after filtering, plus the terminal mask. The cancellation estimate for one exposed mask does not automatically handle their interaction. An alternation beginning late after an earlier straight run is a different case.
 
 **FINITE-EXACT illustrations.** Run `python3 -B gilbreath_tie_dodges.py` here. The [checker](gilbreath_tie_dodges.py) verifies 105,280 filtered identities for intervals $2\le a\le21$, $a\le b\le34$, both alternating phases and ranks $-16$ through 95, including the terminal shift. It also verifies the third-root norm bound on every aligned dyadic interval of length through 512 in $[-512,512)$ for all 512 masks of width nine, 1,047,552 cases.
+
+## Balanced dyadic periods
+
+**PROVED.** Fix a power of two $q$. The same late odd free route is impossible if the alternating segment is replaced by *any* periodic direction sequence of period $2q$ with $q$ moves of each kind in one period. As before the route may end in an arbitrary straight tail. The period and phase can differ between samples for bounded $q$.
+
+Use the [period polynomial](GILBREATH-PERIODIC-TURNS.md#the-exact-polynomial-of-a-repeated-direction-word)
+$$
+ Q_q=(1+S)^{2q}+S^q=1+S^q+S^{2q}.
+$$
+At dates strictly inside the periodic piece $a_j$ repeats every $2q$ and $v_{j+2q}=v_j+q$. Thus the order-$j$ contribution from $S^q$ cancels the one from $(1+S)^{2q}$ at $j+2q$. Only $O(q)$ dates at either end remain. The cutoff end is low, and all dates at the other end fit one box since $q$ is fixed. Handle $s$ separately as before. This gives (1) with $Q_q$ in place of $Q$. The attained-edge argument now retains $2q$ initial bits per row.
+
+In the other case $Q_q$ is still invertible on low dyadic words. The homogeneous solutions are $3q$-periodic, with at most $2^{2q}$ possibilities. Use $2\cdot 2^{2q}+1$ separated scales to get three with the *same* homogeneous solution, indexed at absolute ranks. Enlarge $d$ to a dyadic multiple of $q$ if needed. In the aligned $d$-block coordinate $t$ the three phase multipliers now depend only on $t\bmod3$. On the first chosen interval all three rotations of both block words occur since $P$ is a multiple of $d$ and $3P=o(H_0)$. Use $u',v'$ for the means **after averaging the three phased words**, without dividing by any phase mean. The same complete-block Fourier argument gives (2) with slope $u'+(v'-u')p_H$ and second error $O(|v'-u'|p_H P)$. The two-weight contradiction applies unchanged. Even if both means vanish the resulting small oscillation is impossible.
+
+**PROVED also for period $3q$**, where $q$ is any fixed power of two and one period uses $q$ moves of one kind and $2q$ of the other. In particular the $LLR$ direction word from the [integer lift](GILBREATH-TIE-DODGES.md) cannot persist after the cutoff and then become straight, regardless of how many other local moves were available.
+
+Use $Q=(1+S)^{3q}+S^{a q}$ where $a q$ counts the left expansions in a period. This is the $q$-th power of one of $1+S+S^3$ and $1+S^2+S^3$. Each divides $1+S^7$, so the homogeneous solutions have period dividing $7q$. Use $2\cdot2^{3q}+1$ exposing scales to retain one homogeneous solution at three of them. The preceding argument needs a stronger error estimate for phase classes modulo seven.
+
+After choosing the three scales, enlarge $d$ to the value of the largest required bit of $T$ below $H_0/8$. This is $H_0^{1-o(1)}$ by the presence of a bit in every fixed power band just below $H_0$, and $2d=P_0=o(H_0)$ by the same common-zero test. Keep that bit in the selector, absorbing only the strictly lower ones into the two block words. Thus at $H_0$ the two words occur on alternating blocks and all seven phases of both occur completely. Their phased subword sums are $O(E)$ as before.
+
+For a nontrivial seventh root $\xi$ the magnitude on any aligned dyadic block of $2^k$ indices $t$ after restricting to the passing subcube is at most
+$$
+             \prod_{j<k}\max(1,|1+\xi^{2^j}|)\ll 2^{ck},
+ \qquad c=\tfrac13\log_2\big(4\cos(\pi/7)\cos(2\pi/7)\big)<1/2.
+$$
+Indeed the magnitudes cycle every three digits through $2\cos(r\pi/7)$ for $r=1,2,3$ in some order. The last is below one and $\cos(2\pi/7)<1/\sqrt2$. Dyadic decomposition therefore costs $O((1+H/d)^c)$ on any block-index interval in $I_H$. Replacing the first error in (2) by $O(E(1+H/d)^c)$ still gives a power saving against $H^\rho$ at both later scales, since $c<\rho$ and the exponents of $H_0$ and $H$ are separated. The means averaged over seven phases give the same slope contradiction.
