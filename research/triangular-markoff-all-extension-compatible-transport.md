@@ -1,0 +1,14 @@
+# When torus diagonalization works over every extension field
+
+Start with the [local diagonalization criterion](https://github.com/eliottcassidy2000/math/blob/553ec735d872d8d06c7339087536220bd51d9f95/research/triangular-markoff-exact-local-torus-diagonalization.md) for the equations in [the attached paper](https://arxiv.org/html/2612.27711v1#S5). Work in characteristic p. The labeled triangular matrix D and the diagonal exponents e_j are fixed positive integer data; the diagonal model's mixed exponents may initially vary with the extension.
+
+Let g_j be the integer gcd of column d_j and let P have primitive columns d_j/g_j. Then the following are equivalent:
+1. The prescribed diagonal model can be totally star-equivalent to the triangular model over every F_(q^m), with some choice of mixed exponents.
+2. The prime-to-p parts of g_j and e_j are equal for every j, and det P is a signed power of p.
+3. The unique rational transport U=D diag(1/e_j) lies in GL_n(Z[1/p]).
+
+Proof. Every prime power ℓ^a with ℓ≠p divides q^m−1 for some m, by finiteness of the unit group mod ℓ^a. First take a above all column and prescribed exponent valuations at ℓ. The single-column test in the local theorem forces equality of the valuations of g_j and e_j. The normalized residual independence test, with all columns active for this choice of a, is then precisely det P≠0 mod ℓ. Conversely these same conditions imply every local test at every extension, including shallow powers where some columns disappear. Finally, U=P diag(g_j/e_j); the ratios g_j/e_j are units in Z[1/p] exactly when the prime-to-p parts agree. This proves the equivalences.
+
+The global transport U gives compatible reductions of the exponent matrix throughout the extension tower. For a nonzero mixed term, there is one fixed positive-integer mixed vector for **all** extensions iff U^(-1)1 has strictly positive integer coordinates. Indeed the vector must reduce to U^(-1)1 mod every q^m−1; an element of Z[1/p] with all reductions zero is zero, by its fixed numerator. If some coordinates are fractional or nonpositive, the all-extension result only supplies compatible residue vectors, not a single polynomial of the requested shape. For instance F=x²+x²y²+1−xy in characteristic 3 with prescribed e=(2,2) has U=[[1,1],[0,1]], so the forced mixed vector is (0,1). Positive representatives work in every extension, but a fixed positive first mixed exponent cannot work in all extensions.
+
+A finite witness to failure needs just one bad prime ℓ≠p: choose a large enough to expose its valuation or independence failure and take m to be the order of q modulo ℓ^a (or take Euler's totient, with no order computation needed). This is a tower gluing criterion, not an integral-height estimate. It separates Frobenius-compatible residue transport from a single global positive-exponent chart.
