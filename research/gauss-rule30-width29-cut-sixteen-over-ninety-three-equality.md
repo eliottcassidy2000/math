@@ -14,3 +14,14 @@ if((tape(f)+"1").slice(0,184)!==tape(w).slice(0,184))throw Error("factor");
 ```
 
 No graph rebuild is needed to conclude the new product's maximum mean is strictly smaller than 16/93. The previous tight recurrent core consists of a single cycle, so every walk repeating at that rate would have to repeat it and eventually hit the forbidden factor. This does not give the exact improved rate or settle an alternating-center or singleton prize question.
+
+## Shorter entrance
+
+Rotating the equality word forward by 36 complete gaps gives a 70-sample exclusion. This restarts with every width-24 state at the rotated phase, not the bank left over from the original entrance. The complete factor is `11134111341411134113411`. The final six bank sizes are unchanged.
+
+```js
+const u=w.slice(36)+w.slice(0,36), g="11134111341411134113411";
+const y=hyb(u,29,26,70);
+if(y.length!==70||y.slice(-6).join()!=="7215,8219,9551,2442,2759,0")throw Error("rotated bank");
+if((tape(g)+"1").slice(0,70)!==tape(u).slice(0,70))throw Error("rotated factor");
+```
