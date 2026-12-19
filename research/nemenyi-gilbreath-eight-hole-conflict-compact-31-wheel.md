@@ -51,9 +51,9 @@ function find(fix,kMax) {
 }
 const q29=find(29,29257);
 if(q29.k!==29257||q29.z.map(String).join()!==["0","5705464718310726","7640882386347210","13086715593783958","18361031492285608"].join())throw Error("29-wheel search minimum");
-const q=find(31,2455), expected=["0","20369664923735496","29286062738352420","29478589149041158","47762856451602418"];
-if(q.k!==2455||q.z.map(String).join()!==expected.join())throw Error("search minimum");
-for(const q of [q29,q]){
+const q31=find(31,2455), expected=["0","20369664923735496","29286062738352420","29478589149041158","47762856451602418"];
+if(q31.k!==2455||q31.z.map(String).join()!==expected.join())throw Error("search minimum");
+for(const q of [q29,q31]){
 const marks=T.flatMap((t,i)=>X[t].map(x=>q.z[i]+BigInt(x)));
 const H=J.map(([j,x])=>{
  if(X[T[j-1]].includes(x)||x<1||x>=X[T[j-1]].at(-1))throw Error("not a hole");
@@ -69,4 +69,4 @@ for(const p of P){
 }
 ```
 
-The compression uses the same marked [roughness complex](https://github.com/eliottcassidy2000/math/blob/01c1bcfac4bdc9b6cae6fe3b34c3cd38a9c1ab26/research/nemenyi-gilbreath-isomorphic-roughness-different-phase-laws.md), but preserves the single required eight-hole conflict rather than trying to preserve every residue of the much bigger lift.
+The compression uses the same marked [compatibility perspective](https://github.com/eliottcassidy2000/math/blob/01c1bcfac4bdc9b6cae6fe3b34c3cd38a9c1ab26/research/nemenyi-gilbreath-isomorphic-roughness-different-phase-laws.md), but preserves the single required eight-hole conflict rather than trying to preserve every residue of the much bigger lift.
