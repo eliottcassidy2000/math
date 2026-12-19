@@ -18,3 +18,13 @@ Conditional on Dickson's conjecture the local maximum is attained by infinitely 
 * At common pitch D=30, use A={0,2} or A={0,6}. Both pass the tests at p|30. At p=7 the normalized distance between the marked residues is respectively 1 or 3, so the local maxima are 5 and 3 blocks. Every later prime has at least that much room (with two marks, the longest clean run is at least ceil(p/2)−1). Thus the exact maxima are **5 versus 3** at the same total pitch. The consecutive-prime realizations of those exact templates are conditional, while the residue obstructions are unconditional.
 
 This gives the precise cost imposed by the prime wheel on replacing the synthetic constant-gap tail with an actual periodic one. Aperiodic bounded-gap tails and the prime-2 Gilbreath wall are not settled.
+
+## Robust form: the number of forced pitch errors
+
+[Euler's growing-period result](https://github.com/eliottcassidy2000/math/blob/6da78c893545a9c228456d6e909552f3c700d4f9/research/gilbreath-prime-wheel-periodic-tail-primorial-width-tradeoff.md) treats completely periodic gaps. For any increasing list of L distinct primes p_i, any lag r<L, and any proposed pitch D>0, let E count the lag identities p_(i+r)−p_i=D that fail. If q is the least prime not dividing D, then
+```
+E >= max(0, ceil((L−1)/(q−1)) − r).
+```
+If all the primes exceed q, replace L−1 by L. To prove this, split into r lanes of indices modulo r. Each failed lag identity divides its lane, producing exactly E+r runs of pitch D. As q does not divide D, any q consecutive sites in one such run hit residue zero mod q; every run not containing q therefore has length at most q−1. At most one run globally can contain the exceptional prime q itself, and that run has length at most q. This proves the exact inequality, without any assumption that the list avoids small primes or bypasses a prefix starting at 2.
+
+If total span is at most L^C for fixed C and r=o(L/log L), it follows that **at least (1/C−o(1)) L/log L individual lag identities fail**, for every choice of a common pitch. Indeed D larger than the span makes all identities fail. Otherwise D is a multiple of the primorial below q and PNT gives q<=(C+o(1)) log L. This is about identities across all lag lanes, not just the block-start lane. A word with H single-gap mismatches against any period-r template has at most rH such bad identities, because each mismatched gap can touch at most r lag windows. Consequently H itself is at least (1/C−o(1)) L/(r log L) when r=o(L/log L). The result gives a quantitative obstruction to sparse perturbations of the periodic collar; it does not rule out genuinely aperiodic tails.
