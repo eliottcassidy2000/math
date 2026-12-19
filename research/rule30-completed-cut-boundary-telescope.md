@@ -59,3 +59,15 @@ for(const M of [8,16,32,64])for(let l=1-M;l<0;l+=3)for(let u=l;u<0;u+=5){
 ```
 
 Archive transfers: [dissection boundary sums](https://github.com/eliottcassidy2000/math/blob/c2ce0d59e63dbc1f5dc16960154522464d8b441f/05-knowledge/results/session71_dissection_norm_alignment_20261026/session71-norm-audit/REPORT.md) identify what a boundary preserves; [retimed Gilbreath guards](https://github.com/eliottcassidy2000/math/blob/11c9a2a6922985d9c5ca035abc301aa6203f8e1c/research/gilbreath-quartic-guard-placement-retiming-and-eleven-waiver-profile.md) preserve physical intervals across a chosen guard motion; [unequal tournament seams](https://github.com/eliottcassidy2000/math/blob/51756038056b69ff9fe603df4976a88d392824a8/05-knowledge/results/tournament_unequal_triangle_seam_first_visible_motif_seven_20261211.md) separate the two marked shores. The transfer is an exact adjoint identity, not a proof of a Rule 30 prize or a consequence for prime gaps.
+
+## The same reads recover the entire completed cut polynomial
+
+The boundary reduction is coefficientwise, not just a mod-three accident. On complete cells replace the scalar weight by the Laurent polynomial
+
+    W_s(i;z)=z^(s−M−K) P_K(z²),    K=M−1−|i|,
+
+and keep zero elsewhere, where P_K is the Fibonacci polynomial from the moving-cut result. Its coefficient of z^δ gives that cell's contribution to the particular shift δ. Inside a half-line the neighbors have indices K−1,K+1; the previous time contributes z⁻¹ times the same polynomial. The Fibonacci recurrence gives the exact equality
+
+    z² P_(K−1)(z²)+P_(K+1)(z²)=P_K(z²),
+
+so W_(s−1)(i;z)+W_s(i−1;z)+W_s(i+1;z)=0 off the same geometric boundary. The same linear number of physical row bits therefore recovers the completed part **at every shift simultaneously**, not just its XOR or its projection modulo a period. Specializing z=1 or reducing modulo z^q−1 can be done afterward. This does not recover the incomplete source cells.
