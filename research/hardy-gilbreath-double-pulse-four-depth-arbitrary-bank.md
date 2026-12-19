@@ -23,4 +23,4 @@ Split the index cube on its low bit. On the remaining K−1 bits, let V and W de
 
 For any listed size not already settled, these constructions give four live depths; no smaller count is possible by the earlier classification. Each support in this proof has first address 1, so its inverse has no spurious pulse at index zero.
 
-Replay: directly iterated absolute differences for all nonempty unit banks at N=4,8,16 (32,901 tapes total), and enumerated all output supports {1,v,w} through N=256. The two parameter families agree with the replay. No claim that a prime sequence realizes these pulses or that this predicts actual prime-2 wall heights.
+Replay: directly iterated absolute differences for all nonempty unit banks at N=4,8,16 (32,897 tapes total), and enumerated all output supports {1,v,w} through N=256. The two parameter families agree with the replay. No claim that a prime sequence realizes these pulses or that this predicts actual prime-2 wall heights.
