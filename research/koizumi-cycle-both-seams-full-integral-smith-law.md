@@ -24,3 +24,19 @@ With positive seam, the ideal contains t^n−1=(t−1)S_n(t) and t^m−1, hence 
 With negative seam, t^m=−1 and t^n=1. Since n is odd, raising the first identity to n forces 2=0. The relation ring is therefore the same presentation in characteristic two, and t^m=1 there. Again t^d=1; n/d is odd, so S_n becomes S_d. The remaining vector space has dimension d−1. This gives all Smith entries independently of the determinant formula. It recovers both [Euler's seam-sensitive signed counts](https://github.com/eliottcassidy2000/math/blob/215bbc0e369060754f8c70a83948672240f24ede/research/koizumi-signed-cycle-exact-sign-and-gcd-recovery.md) at the level of absolute determinant when nonzero, and strictly extends them at positive-seam singular heights.
 
 Archive transfers: [matrix composition through named ports](https://github.com/eliottcassidy2000/math/commit/81291d93b96f67da9c1a5de15e47919a8fa4e5e3) becomes exact layer elimination; [the distinct-prime hexagon and repeated-prime square](https://github.com/eliottcassidy2000/math/commit/9f052ff5326c397f2ad4acab752b682d805f5923) motivate keeping the full additive relation rather than a zero or determinant; the [marked Smith comparison](https://github.com/eliottcassidy2000/absolute-shtuka/blob/01c4202c3b7130c639d4042389980f87ee2d73ea/sources/project04-marked-pencil-exact-two-grade-smith-thickness.md) distinguishes common rational deficiency from the integral torsion. Here the actual seam bit swaps a primitive cyclic relation for a characteristic-two relation.
+
+## Compatible maps when height is enlarged
+
+If a|b are positive odd heights, S_a divides S_b, so the **named presentations** give a natural quotient map R_±(b)→R_±(a). Write d_a=gcd(m,a), d_b=gcd(m,b), t_a=a/d_a, t_b=b/d_b. This is a map of cyclic-coordinate modules, not a claim about an arbitrary choice of Smith basis.
+
+On the positive seam, reduction sends each of the d_b coordinate classes to its class mod d_a. The torsion generators S_(d_b), S_(d_a) are related by S_(d_b) ↦ (d_b/d_a) S_(d_a). The multiplicative factor is coprime to t_a: for each prime, any growth in v(d_b) over v(d_a) requires v(m)>v(a), which makes v(t_a)=0. Moreover t_a divides t_b. Thus the old torsion slot is hit surjectively and gains an exact kernel of order t_b/t_a. The free quotient map is also onto; the full kernel as an abelian group is
+```
+Z^(d_b−d_a) ⊕ Z/(t_b/t_a).
+```
+To see the last statement, its rank follows from surjectivity, its torsion is precisely the preceding cyclic kernel, and a finitely generated abelian group splits from its free quotient. The height multiplier b/a consequently splits as (d_b/d_a)(t_b/t_a): the first factor controls which cyclic coordinate identifications relax, while the second is the exact growth factor of the torsion order. The rank increment itself is d_b−d_a.
+
+On the negative seam R_−(a)=F₂[t]/S_(d_a)(t) and R_−(b)=F₂[t]/S_(d_b)(t). Since d_b is odd, the larger polynomial is squarefree, and the exact named decomposition into old and genuinely new bits is the Chinese remainder splitting
+```
+R_−(b) ≅ R_−(a) × F₂[t]/(S_(d_b)/S_(d_a)).
+```
+Hence the added d_b−d_a bits can be separated equivariantly in the cyclic register, with no additional 2-primary extensions. This strengthens Euler's [positive-seam sliding-window calculation](https://github.com/eliottcassidy2000/math/blob/3ac6b7fecbece3a15f4487583b3afa1f645980a5/research/koizumi-positive-cycle-complete-smith-form.md) from a fixed-height invariant to compatible maps between all dividing heights.
