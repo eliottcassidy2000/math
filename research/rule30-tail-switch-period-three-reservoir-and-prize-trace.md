@@ -1,0 +1,20 @@
+# A tail switch gives constant-one and period-three reservoirs for the Rule 30 prize trace
+
+The [staircase front theorem](https://github.com/eliottcassidy2000/math/blob/a6c61ff7f53a972dfd671f71550858bf5edffe12/research/rule30-transparent-staircase-exact-defect-front.md) realizes the exact single-seed center from the initially alternating right half-line. Here is a different kind of replacement: a terminal domino gives a true full-row merge after one step with an infinite reservoir. Write Y_k={0,2,…,2k}, Z_k=Y_k∪{2k+1}, and R_k=Y_k ∪ {i≥2k+2}. Then
+    F(R_k)=F(Z_k)  as entire rows.
+Both initial center bits are 1, and Z_k already has the single-seed center trace. Thus R_k has that trace **at every time**, not just after an asymptotic shift. In particular R_0 initially has a zero left half-line, a black origin, a single gap at site 1, and an all-one right tail from site 2.
+
+## General terminal-domino switch
+
+Take any finite seed ending with ones at a,a+1 and zeros farther right. Flip the whole half-line i≥a+1. That replaces the terminal bit by 0 and the later zero tail by ones. There is no output difference anywhere. In the standard quadratic difference formula with k=1_(i≥a+1), only i=a,a+1 and the constant right tail need checking. At i=a the discrepancy is 1⊕x_a=0. At i=a+1 it is 1⊕x_(a+1)⊕x_(a+2)=0. At i≥a+2 it is x_i⊕x_(i+1)=0. Farther left no input changed. This is a whole-row merge of two inputs differing on an infinite ray, so it does not contradict left-permutive injectivity on finitely supported differences.
+
+## Pulling one step back to period three
+
+By the [complete inverse-fibre theorem](https://github.com/eliottcassidy2000/math/blob/f8bbf0ab7232167820cf4e61e8fcb539afd1a223/research/rule30-complete-right-tail-fibres-and-finite-seed-image.md), each R_k has exactly three full predecessors, with the three periodic phases of 100 on the right. Their center traces from time one onward equal c(0),c(1),…, where c is the single-seed center. For R_0 the three inverse phases have center bits 0,1,1 respectively when the right tail has ones at indices 0,1,2 mod 3. This is a direct inverse calculation of a finite seam. One explicit predecessor with initial center 0 is the row
+    x_i=1 for i≤−1; x_0=x_1=x_2=0;
+    x_i=1_(i≡0 mod 3) for i≥3.
+At each of i=−1,0,1,2 the local update checks the seam directly, and the rest is in a periodic background. The other phases are obtained by the same right-to-left sweep. Hence both stationary prefaces 0c and 1c occur with ultimately periodic backgrounds; neither nor the alternate trace is a solution of the prizes.
+
+More generally, if a full output is periodic of period p, the shift by p permutes its at most three predecessors, so each has a period among p,2p,3p. For an output eventually periodic to the right, match its right tail with the periodic extension; every predecessor tail agrees eventually with the appropriate backward orbit of that extension. Equivalently, the p-step composition of the four-state backward maps has at most three recurrent states, since each nonempty word has image size at most three. This also proves eventual periodicity to the left for the predecessor of an eventually periodic left tail: the backward sweep repeats a map on a finite set. In both tails each individual predecessor eventual period is at most three times the corresponding output period. This inverse ladder does not bound the delay needed to compute a center bit.
+
+The archive transfer now distinguishes [matched signs at a seam](https://github.com/eliottcassidy2000/abstract-structures/blob/main/cards/kaczynski-observation-gluing-atlas.md), [one parent across several marked perspectives](https://github.com/eliottcassidy2000/abstract-structures/blob/main/atlas/2026-12-12-shannon-marked-reads-and-common-witnesses.md), and [persistent rather than hypothetical periods](https://github.com/eliottcassidy2000/abstract-structures/blob/main/atlas/hardy-cross-session-index.md). All three reservoirs are deterministic exact controls for the [Rule 30 prizes](https://rule30prize.org/), not proofs of nonperiodicity, balance, or complexity.
