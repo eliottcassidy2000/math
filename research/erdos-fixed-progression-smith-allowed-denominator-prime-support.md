@@ -23,3 +23,20 @@ For a=1 the least prime must be 5. The second prime ell must have order 4 times 
 There are allowable supports of arbitrarily large cardinality in both cases. Given a nonempty allowable M, hold its support fixed and increase the exponent of its smallest prime p by multiplying M by p^j. At each old prime the valuation of 2^(D p^j)+1 grows at most linearly in j: apply the odd-exponent lifting identity at 2^D≡−1 mod ell. But the logarithm of the integer itself grows exponentially in j. It must acquire a new prime divisor q for some j. Multiplying this new admissible D p^j by q preserves the congruences at old primes (the exponent multiplier is odd), adds the congruence at q, and introduces no other support. Iterate.
 
 This does not retune the old costs, unlike the [one-retuned-remainder construction](https://github.com/eliottcassidy2000/math/blob/bc0e80581c44a548b722a6ba7772401f6b5672e4/research/erdos-smith-repair-one-retuned-remainder-all-denominators.md), and does not claim integer realizations of the comparison LP. The [older all-but-one Smith repair](https://github.com/eliottcassidy2000/math/blob/6bb5f0c23b9fe382500d4b3a88877b67442a61b2/research/erdos-all-but-one-smith-denominator-price-neutral-repair.md) and the [Pell first-apparition removal](https://github.com/eliottcassidy2000/math/blob/a1a785d78cd40eb8cf834b3a1a6e4494f1466443/research/erdos935-pell-rank-eliminates-composite-odd-index-part.md) provide two different reasons to keep a descending named prime dependency rather than just a numerical product.
+
+## Three-prime cutoff (finite exact replay)
+
+With three distinct odd primes in M, the first odd denominator is 97641=3²·19·571 and the first even one is 207050=2·5²·41·101. The congruence checks only need the range up to the displayed witness in each parity.
+
+```js
+function count(n){let k=0;for(let p=3;p*p<=n;p+=2)if(n%p===0){
+ k++;while(n%p===0)n/=p;
+}return k+Number(n>1);}
+function pow(a,n,m){let r=1;while(n){if(n%2)r=r*a%m;
+ a=a*a%m;n=Math.floor(n/2);}return r;}
+for(const [v,want] of [[1,97641],[2,207050]]){
+ let first=0;for(let m=3;v*m<=want;m+=2)
+  if(count(m)>=3&&pow(2,v*m,m)===m-1){first=v*m;break;}
+ if(first!==want||count(want/v)!==3)throw Error([v,first]);
+}
+```
