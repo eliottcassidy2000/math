@@ -1,4 +1,4 @@
-# Four fixed unlabeled fold probes are necessary and sufficient
+# Four distinct fixed unlabeled fold probes are necessary and sufficient
 
 **Scope:** positive synthetic integer heights, chosen fixed positive launches on the same old front, with the full multiset of distances observed separately at each depth. Multiplicities are retained but probe identities are not. This extends the [two-distance reflection and parity-sidecar theorem](https://github.com/eliottcassidy2000/abstract-structures/blob/5f6be85363e8d09bfde339639f9ba404792d4840/abstract-concepts/gilbreath-unordered-two-fold-probes-exact-fibers.md): four launches remove the sidecar entirely. This is not a first-cooling or actual next-prime oracle.
 
@@ -20,7 +20,7 @@ Every other four-launch parity split fails universally. Inside a single parity c
 
 Same-parity triples collapse as above. For a mixed triple of distinct locations, write its same-parity pair as u,u+2k, k≥1. Fold at u+k+1. The pair becomes k−1,k+1; the third location v now has the same parity as k. If v=k the multiset is already symmetric. Otherwise |v−k|≥2. Fold at (v+k)/2, a positive integer on or outside the two endpoints: the transformed pair again surrounds the transformed third location at equal distance one. One large fold then puts every location above zero; reflecting the last input about the resulting center gives the indistinguishable positive heights. A mixed triple with an already repeated launch can decode by multiplicity, so **distinct launches** are essential to the four-probe lower bound. If repeated launches count as separate copies, three multiset entries (h,h,h′) with h,h′ opposite-parity are enough; the extra copy is just a persistent label. Two distinct launches cannot suffice, since every two-point multiset is symmetric and a sufficiently large fold ensures both reflected height choices are positive.
 
-For example, launches (1,2,4) and shared prefix (4,1,4) give current multiset (2,3,4). Old last heights 2 and 4 then give the same multiset (0,1,2). The two fronts are positive; the [successive-sum inverse](https://github.com/eliottcassidy2000/math/blob/d532a3906adbe6b6664485d30ebca8f353c6f126/research/hardy-gilbreath-one-site-mod4-cooling-alias.md) realizes them as fronts of synthetic positive half-gap tapes. No claim is made that the same choices are available on the actual prime tape.
+For example, launches (1,2,4) and shared prefix (4,2,4) give current multiset (2,3,4). Old last heights 2 and 4 then give the same multiset (0,1,2). The two fronts are positive; the [successive-sum inverse](https://github.com/eliottcassidy2000/math/blob/d532a3906adbe6b6664485d30ebca8f353c6f126/research/hardy-gilbreath-one-site-mod4-cooling-alias.md) realizes them as fronts of synthetic positive half-gap tapes. No claim is made that the same choices are available on the actual prime tape.
 
 ## Replay
 
