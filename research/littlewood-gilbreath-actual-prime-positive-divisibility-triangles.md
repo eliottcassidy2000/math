@@ -31,3 +31,10 @@ All signed forward differences are therefore positive. For consecutive values of
 ## What this removes from a proof attempt
 
 The selected primes are consecutive by the theorem, not merely a tuple of prime values with possible unmarked primes between them. Thus keeping the full list of adjacency edges, the marked sign pattern and every fixed modulus still does not impose an absolute no-run bound in the bulk. Such dependent blocks can persist on actual primes even with bounded gaps *for each fixed run length*. An actual Cramér-scale cap, if established, would not exclude these fixed-length patterns at high enough starts. Its use has to control how length, depth and height grow together, or exploit the anchor at the prime 2. The construction provides neither that control nor arbitrary signed-shape realization on primes.
+
+
+## The valuation-only version does not need widely separated numerical heights
+
+The concurrent [right/left sign construction](https://github.com/eliottcassidy2000/math/blob/2b1ede7d2721fd1040a0b3e551d3623ff7be3a21/research/euler-gilbreath-actual-consecutive-prime-blocks-invisible-deep-height.md) also uses BFTB and geometric dominance. The independent distinction here is the exact valuation address and its cheaper construction when no prescribed orientation is needed.
+
+For one marker prime ℓ, set bⱼ=1+W(1+ℓ+⋯+ℓ^(j−1)) for j=0,…,k−1 (empty sum for j=0). The span is W(ℓ^(k−1)−1)/(ℓ−1). Every chosen gap has valuation v_ℓ(W/2)+sᵢ, so the full positive q-divisibility triangle follows without the sign inequality. In particular ℓ=2 suffices. Among banks of k sites all congruent modulo W whose successive ℓ-valuations of gaps strictly increase, this width is optimal: the j-th successive gap must be a multiple of Wℓ^j and therefore at least Wℓ^j, and the displayed bank takes equality in each term. This is a sharp cost for the universal valuation construction, not a lower bound on the least possible span of actual prime divisibility blocks. It also shows why the valuation law and the real comparison signs should be treated as separate registers.
