@@ -1,0 +1,22 @@
+# Loose Dedekind quotas need one determinant class, not one per label
+
+**PROVED for full-rank loose labels over a Dedekind number ring.** Extend the [primewise patching theorem over a PID](https://github.com/eliottcassidy2000/math/blob/697d6ebb456545f43a33deb5fa9874dc12f77657/research/absolute-shtuka-global-loose-label-primewise-optimum-patching.md) and contrast the [named own-slot class cost](https://github.com/eliottcassidy2000/math/blob/daf4df7c50b8899de2b8eeeb2254f2489f8c2529/research/cauchy-absolute-shtuka-dedekind-free-repair-exact-class-cost.md).
+
+Let R be the ring of integers of a number field, G a free rank-n lattice, and L_i⊆G full-rank labelled sublattices; combinations within a label are allowed. Fix quotas k_i summing to n. For each prime ideal p let c_p be the local minimum determinant length for that quota, from the [weighted Smith formula](https://github.com/eliottcassidy2000/math/blob/4ef75c65d49a82bf331868502fc7ca30a1f1858f/research/erdos-absolute-shtuka-loose-lifts-weighted-smith-duality.md) or otherwise, and set I=∏p^c_p. Write μ(c) for the least norm of an integral ideal in class c. Then the attainable nonzero determinant **ideals** are exactly
+```
+{ I J : J integral and [J]=[I]^(−1) }.
+```
+Consequently the exact minimum index is Norm(I)·μ([I]^(−1)). This is a single global determinant correction; exact own-slot bases instead pay the class corrections separately. If G is allowed to be a projective ambient lattice, the corresponding correction is [J]=([det G]·[I])^(−1), where I is the relative index ideal.
+
+## Proof
+
+Every quota basis has determinant valuation at least c_p and a free span, so its relative index ideal is I J and [det G][I J]=1. Conversely fix any J of the indicated class. At every relevant prime pick a local quota basis attaining c_p. Multiply one column by a local uniformizer to the exponent v_p(J); its label is unchanged. At a new prime of J use an arbitrary local basis of G, then perform the same operation; all labels are the whole lattice there. Impose these local spans simultaneously inside G (pull back their residue submodules through one sufficiently deep CRT quotient). This gives a global projective lattice M with precisely index ideal I J. Its determinant class is trivial, hence it is free by the [Steinitz classification](https://www.jmilne.org/math/xnotes/CA402.pdf#page=98).
+
+In a free basis of M, normalize each local marked basis matrix to determinant one by a local unit on one column. Since each label has full rank, matching these matrices sufficiently deep modulo each prime ensures membership of the corresponding columns. The reduction map from SL_n(R) to the finite product of the local residue rings' special linear groups is onto: each local special-linear matrix is a product of elementary matrices, and their entries can be lifted separately by CRT. For n=1 the normalized matrix is already the identity. Thus one special-linear basis change inside M matches the labels without changing its determinant lattice. No new primes arise besides the class correction J we chose. This proves the exact spectrum, not just the smallest norm.
+
+## Correction and cancellation are different
+
+* For R=Z[√−5] and I₀=(2,1+√−5), take every label equal to I₀⊕R⊂R². The local ideal is I₀ and has norm 2. The global free span costs index 4, since I₀ is nonprincipal of order two and the smallest ideal in its inverse class has norm 2.
+* Conversely use the free ambient module G=I₀⊕I₀⁻¹ and, for any prime ideal p and any M≥1, take labels I₀⊕p^M I₀⁻¹ and p^M I₀⊕I₀⁻¹, with one vector requested from each. Every local place has a quota basis of G (take one generator from each named summand), so the global loose optimum has index **1 for every finite M**. At the exact intersection of all those labels, the labels are I₀⊕0 and 0⊕I₀⁻¹. With one vector in each, the minimum is **4**, since both summands have to become free separately. Thus arbitrarily deep tolerance in a shared ambient direction does not recover an exact own-slot result. This failure is global, not loss of any finite local precision at p.
+
+The [marked lattice](https://github.com/eliottcassidy2000/abstract-structures/blob/main/concepts/marked-integral-lattice/README.md) must be fixed *before* synchronizing the local labelled frames. Only the class of the resulting combined determinant matters in the full-rank loose case. The statement neither preserves irreplaceable columns nor concerns Frobenius-equivariant transport.
