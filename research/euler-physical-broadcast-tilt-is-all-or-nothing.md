@@ -1,0 +1,11 @@
+# The homogeneous binary physical tilt envelope is all-or-nothing
+
+This extends [the unanimous boundary envelope](gauss-broadcast-extremal-physical-tilts.md). For a positive, positively correlated homogeneous binary transition, write f for its increasing log-likelihood update, λ=f'(0) and ρ=max f'. Let x* be the unique maximizer of f' and assume it is nonzero (the symmetric case has λ=ρ). Reflect the coordinate and f together if necessary to make x*>0.
+
+The extremal messages u± are the least and greatest fixed points of d f, obtained by iterating ±∞. **The maximum of f' over [u−,u+] is either λ or ρ; no intermediate value occurs.** This classifies the physical envelope, not the optimal rate on the interior branch: a sequence of jointly attainable spine messages near x* is a separate problem.
+
+For the exact switch, let s be the unique positive root of s f'(s)=f(s). Then s>x*, and put d_c=s/f(s). One has 1/ρ<d_c<1/λ. If d<d_c there are no nonzero fixed points and the physical rate is λ (attained by the first read). At d≥d_c the physical interval contains x*, so the envelope is the full ρ.
+
+Proof: f' is strictly increasing up to x* and strictly decreasing thereafter. This follows directly from the formula for the tilted difference of the two binary rows, proportional to exp(x)/[(1+u exp(x))(1+v exp(x))]. The function H(x)=x f'(x)−f(x) has derivative x f''(x), is zero at x=0, increases to x*, then strictly decreases to −f(+∞)<0. Thus s is unique, and f(x)/x increases to s and decreases thereafter. Its maximum lies strictly between λ and ρ (the latter by averaging f' on [0,s]). The positive fixed-point equation is f(x)/x=1/d. For d≥d_c its largest solution is at least s; for d<d_c there is none. For x<0 the same derivative shape gives f(x)/x<λ; for d<d_c we have dλ<1, ruling out negative fixed points as well.
+
+In particular, in the positive-correlation nonsymmetric case, a free optimum strictly outside the unanimous physical interval implies the interval actually collapses to zero. Conversely, at the tangency the favorable extremal message jumps beyond the free optimum rather than sliding up to it. This explains why clipping the unanimous interval by itself cannot produce an intermediate exponential base: sharpening the interior branch must use the compatibility of successive spine messages, not just their marginal ranges.
