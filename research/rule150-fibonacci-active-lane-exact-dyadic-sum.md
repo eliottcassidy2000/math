@@ -1,0 +1,15 @@
+# A Fibonacci law for the number of active Rule 150 lanes
+
+Extend [the active-lane Fibonacci polynomial](https://github.com/eliottcassidy2000/abstract-structures/blob/d72bbc463b3b95539398fc6825126d8f86154161/abstract-concepts/rule150-fixed-column-activity-fibonacci-covariance.md). For the public singleton at distance n, let M(n) be the block-size independent count of nonconstant lanes in its fixed Rule 150 column. With F_0(u)=0, F_1(u)=1, F_(i+1)(u)=uF_i(u)+F_(i−1)(u), the known lane count is wt(F_n(1+z)) over F₂. Then
+```
+M(2n)=2M(n),
+M(4n+1)=M(4n+3)=M(n)+M(n+1),
+Σ_(0≤n<2^k) M(n) = 2^(k−1)(F_(k+2)−1),
+```
+where on the last line F_(k+2) is the usual integer Fibonacci number. The sum formula includes k=0. Thus the mean activity across a uniform dyadic distance is exactly (F_(k+2)−1)/2. This is an exact companion to the [near-period coefficient](https://github.com/eliottcassidy2000/abstract-structures/blob/2f5eecc7f0d251c495c4217f80186c53010ad89d/abstract-concepts/rule90-rule150-fixed-column-exact-shift-law.md) and [the dyadic spectral power](https://github.com/eliottcassidy2000/abstract-structures/blob/08f61e36fec9ee417e7dd52c58feed38d8c4ef70/abstract-concepts/rule150-fixed-column-dyadic-spectrum-energy.md), not a theorem about nonlinear Rule 30.
+
+**Derivation.** Put A=F_n(1+z), B=F_(n+1)(1+z), and J(n)=wt(A+B). The characteristic-two duplication identities give F_(2n)(1+z)=(1+z)A² and F_(2n+1)(1+z)=A²+B². The even powers in a square are disjoint from the odd powers in its translate by z. Hence M(2n)=2M(n), M(2n+1)=J(n). The sums of consecutive polynomials at 2n and 2n+1 are respectively zA²+B² and A²+zB². So J(2n)=J(2n+1)=M(n)+M(n+1), proving the two odd recurrences.
+
+Now S_k=Σ_(0≤n<2^k)M(n). For k≥2 the evens contribute 2S_(k−1) and the two odd classes together contribute 4S_(k−2)+2M(2^(k−2))=4S_(k−2)+2^(k−1). The final term is the boundary correction from the last adjacent pair and M(0)=0. Dividing by 2^(k−1) and adding 1 yields the ordinary Fibonacci recurrence with initial values 1,2. No pattern matching is needed.
+
+For a common sufficiently large P or block-aligned shift m, the summed spectral or mismatch coefficients over 0≤n<2^k follow by multiplying this identity by the one-lane factors. The same numbers really do measure two different observations of the same finite mask. Three links from the archive: [the Stern terminal shell](https://github.com/eliottcassidy2000/abstract-structures/blob/92b7ea673985564fed26b0a1f5f2373f3ba164df/abstract-concepts/rule90-fixed-column-stern-terminal-shell.md) gives the associated Rule 90 count, [guarded Zeckendorf addresses](https://github.com/eliottcassidy2000/math/commit/fff9930459e1c9ab223e63611e0635954f6c2209) suggest retaining the adjacent-pair state rather than the single count, and [the Stern padding convolution](https://github.com/eliottcassidy2000/math/blob/867795ac771af018383ae3ea8b098fcb2fa22cfe/research/heraclitus-marked-tower-stern-padding-quotient.md) gives a distinct occurrence of hyperbinary arithmetic.
