@@ -1,6 +1,6 @@
-# The two-erasure packet gap is down to four cuts
+# The two-erasure packet gap is down to two cuts
 
-For the same fixed binary rejected-successor masks at each cut in the 8,192-gap Gilbreath panel, the two-flagged-erasure linear transmission optimum lies in **31,317–31,322 reports**, tightening the [31,313–31,337 census](https://github.com/eliottcassidy2000/math/blob/9fa52d2a290b7e2cdedc46585da438a6be00dfca/research/gilbreath-two-erasure-packet-census.md). Only cuts **13, 15, 25, 2081** remain open in this accounting; 8,188 of 8,192 are now exact. The model also separates one unflagged error per cut, with source residues and the early wheel unchanged.
+For the same fixed binary rejected-successor masks at each cut in the 8,192-gap Gilbreath panel, the two-flagged-erasure linear transmission optimum lies in **31,319–31,322 reports**, tightening the [31,313–31,337 census](https://github.com/eliottcassidy2000/math/blob/9fa52d2a290b7e2cdedc46585da438a6be00dfca/research/gilbreath-two-erasure-packet-census.md). Only cuts **13 and 15** remain open in this accounting; 8,190 of 8,192 are now exact. The independently verified [five-report matching test](https://github.com/eliottcassidy2000/math/blob/27d40db2a3fc03d0df10b879ee50434f10e0bcfe/research/littlewood-gilbreath-k4-k6-five-report-frontier.md) supplies the two additional lower bounds at cuts 25 and 2081. The model also separates one unflagged error per cut, with source residues and the early wheel unchanged.
 
 Use the graph on the binary span whose edges are pairs with XOR in the rejected mask set. On any clique, the images must be distinct and have pairwise Hamming distance at least three. Unlike the subspace bound, this allows an irregular set of any cardinality. The 136-vertex clique at cut 15 has too many vertices for length ten, since (136(10+1)>2^{10}), so the lower bound there rises from 9 to 11. A five-vertex clique at each of cuts 5498 and 5843 forces six reports: a hypothetical length-five distance-three code on five words extends by parity to length six and distance at least four. The ten unordered pairs would need a total of at least 40 coordinate disagreements, but each of six coordinates can contribute at most six, totaling at most 36.
 
@@ -12,12 +12,12 @@ For the upper bounds, smaller clean linear banks supply 13 shorter parity-check 
 | 15 | 9–13 | 11–12 |
 | 19 | 6–9 | 6–6 |
 | 22 | 6–7 | 6–6 |
-| 25 | 5–6 | 5–6 |
+| 25 | 5–6 | 6–6 |
 | 28 | 5–6 | 5–5 |
 | 155 | 6–7 | 6–6 |
 | 232 | 6–7 | 6–6 |
 | 1012 | 6–7 | 6–6 |
-| 2081 | 5–6 | 5–6 |
+| 2081 | 5–6 | 6–6 |
 | 2158 | 6–7 | 6–6 |
 | 3414 | 6–7 | 6–6 |
 | 5498 | 5–6 | 6–6 |
