@@ -28,3 +28,7 @@ For sufficiently large m, p_m>0 and the integral identity for a positive moment 
        ∫_1^2 y^{p_m-1} [2^k Pr(Y_m>2^k y)] dy.
 
 For k/sqrt(m)→t>0 the bracket tends uniformly in y to exp(-t²/4)(1-y/3). The new envelope bounds the full band by C_λ exp(|λ| log(2) k/sqrt(m) - c_0 k²/m). This is integrable on the rescaled k-axis. Hence the normalized band sum is a dominated Riemann sum, with mantissa integral ∫_1^2(1-y/3)dy=1/2. Completing the square gives the formula. This is about the chord family's adjacent gaps, not about pruning, circle discrepancy or Chan–Pak coverage.
+
+## Joint phase under moment weighting
+
+Under the probability law tilted by Y_m^{p_m}, let K=floor(log_2 Y_m) and U=Y_m/2^K in [1,2). Then (K/sqrt(m),U) converges to an independent pair: the first coordinate has density proportional to exp(c t−t²/4) on t≥0; the second has density 2u/3 on 1≤u≤2. The unweighted rescaled mass inside a band has density exp(−t²/4)/3 in u, by differences of the uniform tail limit (which also rules out atoms at the band endpoints). Multiplication by the moment weight adds the factor u and the separate scale factor exp(c t). The same Gaussian envelope bounds the tilted band sum; bins with K<0 have total tilted weight at most 1. Division by the moment gives the joint limit. Thus the phase density of a sampled, moment-weighted gap is not the phase profile 1−u/3 of the survival function.
