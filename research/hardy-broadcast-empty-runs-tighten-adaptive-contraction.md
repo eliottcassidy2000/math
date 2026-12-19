@@ -1,0 +1,17 @@
+# Empty stretches sharpen the adaptive leaf bound
+
+This refines [Kaczynski's conditional bound](https://github.com/eliottcassidy2000/math/blob/dadb42c1b48e7d41c5a87025cdbca75f0e3c8c72/research/tree-broadcast-adaptive-sampling-exponent-and-symmetric-six-read-gain.md) and [Euler's untilted last-edge bound](https://github.com/eliottcassidy2000/math/blob/3ffbe95c35557b0915e2724d61e6d39a115257ca/research/euler-broadcast-asymmetric-adaptive-contraction.md). Consider a positive homogeneous binary channel P, with transition probabilities p and q and eigenvalue λ=1−p−q≠0. Denote the maximum tilted contraction of P^j by ρ_j (same determinant/odds formula as for P).
+
+Given the exact named history and the next distinct leaf, mark path depths b_1<...<b_k in {1,...,n−1} whose side subtrees contain at least one previously read leaf. Depth 0 may be discarded because the root is conditioned on. Write b_0=0. The two conditional laws for the new leaf are at TV distance at most
+
+    |λ|^(n−b_k) ∏_{i=1}^k ρ_(b_i−b_(i−1))       (use b_k=0 when k=0).
+
+Indeed the history places unary likelihoods only at the marked vertices. Sum out each empty stretch *before* applying its destination likelihood or the downstream message: the transition kernel over that stretch is P raised to its length, with one final column tilt. After the last marked vertex there is no evidence at all, so the last kernel is the untilted P^(n−b_k). Multiply binary row differences. This applies to realized adaptive histories after conditioning on the independent policy coins. For information, square this history-specific bound, multiply by 1/[4ε(1−ε)] as in Euler's argument, and sum in expectation, with ε the smallest channel entry.
+
+## A strict exponential penalty for empty pairs
+
+For asymmetric p≠q, ρ_2<ρ_1². For any gap length j, ρ_j≤ρ_2^floor(j/2) ρ_1^(j mod 2). To prove both claims write the backward odds map as f(z)=(q+(1−q)z)/(1−p+pz). In log odds the maximum absolute derivative of f is ρ_1, uniquely at z*=sqrt(q(1−p)/(p(1−q))); differentiating gives the same tilt expression as Euler's. Composition of odds maps corresponds to multiplying transition matrices, so the chain rule proves submultiplicativity. Equality for two steps requires both z=z* and f(z*)=z*. The unique positive fixed point is 1 (the other algebraic root is −q/p); hence equality requires p=q. The maxima are attained inside (0,∞), since the derivatives in log odds vanish at both ends.
+
+Thus, relative to the bound with a separate optimal tilt on every edge, the history pays a factor (ρ_2/ρ_1²)^E, where E sums floor(j/2) over the gaps ending at marked vertices. Additionally its whole unmarked tail uses |λ| rather than ρ_1; relative to Euler's last-edge bound that extra factor is (|λ|/ρ_1)^(n−b_k−1). If a sequence of transcripts comes within exp(−o(n)) of Euler's TV bound, both E and n−b_k−1 must be o(n); it must have path marks at all but o(n) interior depths. Each marked depth needs a different previous read, because one leaf has exactly one branching point off the new path. This is a necessary placement condition, not evidence that optimal tilts can actually be produced or that the asymmetric sampling exponent improves.
+
+For p=1/2, q=1/4, ρ_1=2−√3 and ρ_2≈0.06929669, versus ρ_1²≈0.07179677 and |λ|²=0.0625. On the symmetric line there is no empty-pair penalty. Neither this stochastic argument nor its history-specific budget applies to adversarial reports or to actual consecutive-prime differences.
