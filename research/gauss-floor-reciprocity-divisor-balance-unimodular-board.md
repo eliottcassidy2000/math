@@ -16,7 +16,7 @@ K_(d,n/g) = 1[g divides d].
 ```
 This is the divisor-poset zeta matrix, unit lower triangular in any linear extension. Consequently the original board has exactly F unit Smith factors and no others except zero. In particular its rank is F over every field, including characteristic 2. The inverse after reindexing is the divisor Möbius matrix (entry μ(d/g) for g|d). Comparisons of *full folded rows*, not the scalar zero-pair count, can therefore isolate each proper divisor coordinate with integral coefficients.
 
-This is a loop-retaining zero-product matrix, related to but different from the [usual simple zero-divisor graph studied by Hoyle et al.](https://msp.org/involve/2015/8-5/involve-v8-n5-p05-p.pdf). Retaining the diagonal is essential: it records actual self-annihilation.
+After discarding the isolated unit rows, this is the loop-retaining zero-divisor matrix studied by [Matthew Young, whose Theorem 2.6 already gives the compressed determinant and rank](https://msp.org/involve/2015/8-5/involve-v8-n5-p05-p.pdf). Retaining the diagonal is essential: it records actual self-annihilation.
 
 The real signature has a second exact read. Before complementing columns let P be the permutation d↦n/d on the compressed axes. The symmetric path P+t(K_compressed−P), 0≤t≤1, is nonsingular throughout: after complementing columns it is unit lower triangular. At t=0, complement pairs contribute one positive and one negative eigenvalue, while a fixed divisor contributes one positive. Repeating coordinate rows and columns adds only zero eigenvalues (or, equivalently, factor through the class-indicator matrix with full column rank). Thus the rank is F and the difference between the positive and negative counts is exactly 1[n is a square].
 
