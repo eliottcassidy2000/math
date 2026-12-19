@@ -33,3 +33,16 @@ if(bad(A).length||String(bad([...A,...H]))!=="103"||H.some((_,i)=>bad([...A,...H
 if(String(miss(T.flatMap((b,i)=>b.map(x=>x+s[i])),103))!==String(miss103))throw Error("103 classes");
 console.log(d.map(String));
 ```
+
+## A smaller verified lift
+
+The full-wheel CRT construction is convenient but not necessary. With the holes and block numbering unchanged, take these starts (blocks 3 and 4 exchange physical order, and both are copies of A):
+
+```
+0
+10204907426846722590
+238794680160261044820
+118891526143649319060
+263194781288481824908
+```
+The spread is 263194781288481824908, strictly below 10^21. To replay, replace the computed `d` by those exact BigInt literals before forming `A` and `H`; all three obstruction tests are unchanged. These starts were found by retaining the local alignments through 43 and the prescribed shifts at 103, then filtering small CRT lifts on every other prime through 245. This gives a verified upper bound, not a minimum. The guard primes concern only whether named holes are simultaneously rough.
