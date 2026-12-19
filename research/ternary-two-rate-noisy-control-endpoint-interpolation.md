@@ -5,7 +5,7 @@ Let a,b be the first- and second-level symmetric edge correlations, let e be the
 **The full upper region:** if b²(3−2a²)≥1, the two disjoint branch-completion pairs are optimal at every e. Write V for the unrestricted five-read optimum at perfect control and F for the best fixed five-read score. The exact success is
 ```
 F + (1−2e)(V−F),
-V−F = 3ab³(1−b²)(1−a²)/16.
+V−F = ab(1−b²)(1−a²b²)/16.
 ```
 Consequently every e<1/2 is useful. This includes the switch curve itself.
 
