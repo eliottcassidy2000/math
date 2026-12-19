@@ -1,0 +1,25 @@
+# One fixed 1,2,2,... append word synchronizes every parity-compatible right edge
+
+The [parity-only synchronization criterion](https://github.com/eliottcassidy2000/math/blob/6d1baa79c535bc52dc38b575dae0c6f426b7dbc1/research/gauss-gilbreath-whole-edge-parity-synchronizer.md) chooses potentially large appends from each state. The [cap-two result](https://github.com/eliottcassidy2000/math/blob/147871e1d156d3d39a7c665a7afc7d6cb9f3275d/research/gilbreath-cap-two-whole-edge-parity-synchronizer.md) gives faster adaptive choices if the initial cap is two. In fact there is a **single state-independent positive word**, valid for every finite initial height cap: append 1 once, then 2 forever. Every collection of equal-length edges with the same full parity vector merges under that word. The bound below applies simultaneously to the whole collection.
+
+## The driving diagonal is constant one
+
+Take an old edge of length n≥1 with entries at most H≥2. Let c_t(i) be the right-edge height at depth i after t appends. The part at depths 0,…,t−1 uses only the t new gaps. For t≥2 their word is 1,2,…,2, whose first difference row is 1,0,…,0 and whose leading next iterates are all 1. Consequently c_t(t−1)=1 for every t≥1, including the first append. The new-only part is shared between all the histories regardless of their old edges.
+
+Follow the remaining n cells in moving coordinates: y_j(t)=c_t(t+j), j=0,…,n−1. The boundary is y_(−1)(t)=1 for t≥1. Applying the right-edge recurrence in the new order gives
+```
+y_j(t+1) = |y_j(t) − y_(j−1)(t+1)|.
+```
+Let z_j(s)=y_j(s−j) for s≥n−1 and j≥0, and z_(−1)(s)=1. Then the strip updates simultaneously:
+```
+z_j(s+1)=|z_j(s)−z_(j−1)(s)|.
+```
+The initial strip heights at s=n−1 are at most H because absolute differences never exceed the cap of their inputs. The [arbitrary binary pulse bound](https://github.com/eliottcassidy2000/abstract-structures/blob/2aaae66ef8a57528f0f3f0bd5570e21f69af5a27/abstract-concepts/gilbreath-arbitrary-sparse-binary-tail-pulse-budget.md) with constant-one input shows all strip cells are binary after
+```
+P = 2^floor(log2 n)(H−2)+(n−1)(n+2)/2+1
+```
+more updates, and stay binary. Thus for t≥n−1+P every old-dependent height y_j(t)=z_j(t+j) is binary. The shared appends preserve equality of whole-edge parity, and in this binary part parity specifies the integer height. Together with equality on the new-only part this proves the merger bound. Conversely, the append-parity map is injective on the previous parity edge, so two distinct parity vectors can never merge under common appends.
+
+The alphabet bound is sharp if positive appends are required. With cap one the only available word is all ones. For edges (1,0) and (1,2), the new-only moving diagonal is 0 after the first step; y_0 is then always 0 and y_1 stays respectively 0 and 2 forever. The two histories have the same parity but never merge under that word.
+
+The bound was checked on 8,000 sampled pairs at initial caps 2–10 and widths 1–12. The proof does not rely on the samples. The literal 13/17 omission pair at 19 merges after two appends under this fixed word, whereas its actual next half-gap 2 already merges it in one step. This is a synchronization statement for freely chosen gaps, not a consecutive-prime continuation or a claim that all intervening apices stay binary.
