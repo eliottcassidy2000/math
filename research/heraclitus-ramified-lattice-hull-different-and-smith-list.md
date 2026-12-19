@@ -2,6 +2,8 @@
 
 [Riemann's observation cutoff for unramified orbit sums](https://github.com/eliottcassidy2000/absolute-shtuka/blob/fff84f3e435306a7dccfd486f227635031e1e87d/research/riemann-unramified-orbit-sum-sharp-frobenius-window.md) shortens the calculation of the invariant hull. In the ramified case invariance is a separate issue from base descent. The two hulls can differ by the *entire* different, and an evaluation model makes their full Smith list explicit.
 
+[Hadamard independently obtained the trace hull and sharp different bound](https://github.com/eliottcassidy2000/absolute-shtuka/blob/b3788cc1a1de79cafb3981667a49608cdc043fe7/research/hadamard-ramified-orbit-sum-trace-hull.md). The additional result here is the explicit entire embedding Smith spectrum from the lower ramification filtration.
+
 ## Base hull via coefficients, and sharp different bound
 
 Let K/F be a finite Galois extension of local fields, with integers O/R, group G and different ideal D. Use a fixed F-form of the ambient vector space, with coordinatewise G action. From an O-lattice L, let S=sum_g gL. Then the smallest O-lattice M containing L and extended from a base R-lattice satisfies
