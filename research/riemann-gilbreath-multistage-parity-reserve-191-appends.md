@@ -56,3 +56,51 @@ console.log(find());
 ```
 
 This is a finite future-list certificate at one true prime checkpoint. It does not impose a uniform cap on actual future primes or show indefinite renewal.
+
+## Update: all intermediate batch lengths give 248
+
+Replacing syndrome enumeration with [the linear-time Pascal-kernel fold](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/gilbreath-nondyadic-ordered-pulse-reserve-min-plus.md) removes the codimension restriction. For fixed cumulative s, an earlier binary cutoff always dominates a later one: every candidate parity phase has at least as many pulses on the larger interval. Dynamic programming therefore needs only the earliest cutoff for each s. The fold applies to local pulse costs exactly as it does to an entire suffix.
+
+The strongest schedule found has intermediate total 218, cools by relative depth 22,521, and leaves **1,476** pulses, enough for a final 30 appends (price 1,456). The cumulative total is **248**. Most of this schedule consists of batches of 15, whose price is only 615; binary capacity jumps at 16.
+
+Intermediate schedule (entries are batch length, relative cutoff, guaranteed pulses, required price):
+
+```json
+[[7,559,276,275],[15,1862,616,615],[15,3198,616,615],[1,3380,63,62],[15,4835,616,615],[15,6271,616,615],[15,7753,616,615],[15,9273,616,615],[15,10820,616,615],[15,12393,616,615],[15,13985,616,615],[15,15675,616,615],[15,17374,616,615],[15,19025,616,615],[15,20781,616,615],[15,22521,616,615]]
+```
+
+The complete integer search tries every intermediate cumulative value through 256, imposing that intermediate cooling cutoffs do not exceed the original suffix length. It checks the exact worst-case parity reserve per interval and uses the stated sufficient pulse price. This does not certify a 249th failure or claim optimality among other guard methods.
+
+```js
+function find(){
+const nmax=299903,prime=new Uint8Array(nmax+1),P=[];
+for(let p=2;p<=nmax;p++)if(!prime[p]){if(p>2)P.push(p);for(let q=p*p;q<=nmax;q+=p)prime[q]=1;}
+const edge=new Uint16Array(P.length);let D=0;for(let j=1;j<P.length;j++){let c=(P[j]-P[j-1])/2;D=0;for(let i=0;i<j;i++){let a=c;c=Math.abs(c-edge[i]);edge[i]=a;if(a>1)D=i+1;}}
+const B=Array.from(edge.subarray(D,P.length-1)),n=B.length;
+const price=k=>2**Math.floor(Math.log2(k))*62+(k-1)*(k+2)/2;
+let V=B;const f={};
+for(let s=0;s<=256;s++){
+const M=s?2**Math.ceil(Math.log2(s)):1,d=M-s;
+{
+ const pre=new Uint32Array(V.length+M);
+ for(let i=0;i<V.length;i++)pre[i+M]=pre[i]+V[i];
+ f[s]={M,d,pre,len:V.length};
+}
+const W=[0];for(const x of V)W.push(W.at(-1)^x);V=W;}
+function count(s,a,b){
+const {M,pre}=f[s];
+if(!s)return pre[b]-pre[a];
+let X=new Uint32Array(M),Y=new Uint32Array(M);
+for(let i=0;i<M;i++){const p=a+((i-a)%M+M)%M,t=b+((i-b)%M+M)%M;const k=(t-p)/M,w=pre[t]-pre[p];X[i]=w;Y[i]=k-w;}
+let L=M,r=s;while(r&&r<L){const m=L>>1;if(r<=m){for(let i=0;i<m;i++){X[i]+=X[i+m];Y[i]+=Y[i+m];}}else{for(let i=0;i<m;i++){const xx=X[i],yy=Y[i],xx2=X[i+m],yy2=Y[i+m];X[i]=Math.min(xx+xx2,yy+yy2);Y[i]=Math.min(xx+yy2,yy+xx2);}r-=m;}L=m;}
+let ans=0;for(let i=0;i<L;i++)ans+=r?Math.min(X[i],Y[i]):X[i];return ans;}
+const S=Object.keys(f).map(Number),cut={0:0},hist={0:[]};let best=[];
+for(let s of S){if(cut[s]===undefined)continue;
+const a=cut[s], reserve=count(s,a,f[s].len);let k=0;while(price(k+1)<reserve)k++;
+best.push({s,a,reserve,k,total:s+k,hist:hist[s]});
+for(const t of S){if(t<=s)continue;const k=t-s,c=price(k);if(count(s,a,n)<=c)continue;let l=a,r=n;while(r-l>1){let m=(l+r)>>1;if(count(s,a,m)>c)r=m;else l=m;}
+if(cut[t]===undefined||r<cut[t]){cut[t]=r;hist[t]=[...hist[s],[k,r,count(s,a,r),c]];}}
+}
+return {n,D,best:best.sort((a,b)=>b.total-a.total).slice(0,10)};}
+const R=find();if(R.best[0].total!==248)throw Error("failure");console.log(R.best[0]);
+```
