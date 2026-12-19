@@ -1,0 +1,12 @@
+# Logarithmic cyclic Smith realization at Boolean row load three
+
+The [binary Horner construction](https://github.com/eliottcassidy2000/math/blob/c857402a7877dce90d128c472a774bef13ff7b3a/research/hardy-boolean-cube-cyclic-smith-logarithmic-construction.md) asks whether Boolean row load four can be reduced to three without losing logarithmic size. Yes. For s=(1b₁…b_k)₂≥2, with w ones among the trailing bits, a square Boolean presentation of order **3+2k+w** suffices. Its cokernel is exactly Z/s, and each row has at most three ones. Thus logarithmic size at this load is optimal in order of growth.
+
+Keep two differently named generators x,y representing the same current signed prefix εm·t, as well as the permanent generators t and n=−t. Start with x=t, y=t' and impose t+n=0, t'+n=0. Process the next bit as follows.
+
+- **Zero:** adjoin X,Y and impose X+x+y=0, Y+x+y=0. Both are −2εm·t, so use sign −ε.
+- **One:** adjoin u,X,Y and impose u+x+y=0, X+u+c=0, Y+u+c=0, where c=n if ε=+1 and c=t otherwise. Both are ε(2m+1)·t, so keep sign ε.
+
+In either case use the two new named values as x,y. They remain separate variables even though the prior relations make their values equal. This is what makes each written coefficient 0 or 1. Every introduced pivot has coefficient one. The final relation x=0 then leaves just εs·t=0 after eliminating the other names in construction order. All relations have at most three distinct entries, and the number of relations equals the number of generators. For s=2 the presentation is unimodularly equivalent to one nonunit factor 2 and four unit factors; for s=3 it gives one nonunit factor 3 and five unit factors. The two operations also handle every larger integer directly, not merely powers of two.
+
+For any square order N Boolean presentation with at most three entries per row, Hadamard gives |det|≤3^(N/2). Thus N≥2 log₃(s) is necessary to realize Z/s; the row-load-three problem has exact Θ(log s) growth. Adding a common origin turns the relation rows into a Boolean affine simplex, as in the [odd Smith group construction](https://github.com/eliottcassidy2000/math/blob/117a6a11a068ea741613a7271616499ece683770/research/euler-boolean-cube-prescribed-odd-smith-groups.md). If counting ones in the *homogenized* affine rows (with a leading 1), add one to the displayed row loads. Block diagonal sums give the corresponding construction for arbitrary finite abelian groups. This is a Smith realization, not compatibility of marked local descent maps.
