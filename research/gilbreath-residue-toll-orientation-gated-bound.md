@@ -39,3 +39,42 @@ if(p.at(-1)!==84053||counts.join()!=="11,4472,8191,8191"||
  strict.join()!=="0,1514,0,0")throw Error("observer census");
 })();
 ```
+
+## The directed reverse pass cuts the mod-8 source budget to 222
+
+Apply [Riemann's symmetric reverse allowance pass](https://github.com/eliottcassidy2000/math/blob/f1f77999016cc4a52858fd1dca8a19dfa1fd3aac/research/riemann-gilbreath-sibling-observer-dual-source-read-minimum.md) only along the allowed orientations. Write U=a+Mq, where a is the color. From a wall allowance of floor((1−c)/M), a surviving edge to a parent of color a with sibling color b sends the allowance plus (c+b−a)/M; the numerator is exactly divisible by M. Unlike the symmetric pass no ceiling is needed. Take minima over paths. This is exact for the relaxed observer: even if the implementation ignores negative candidates, they cannot affect a nonnegative wall bound (tolls are nonnegative in quotient coordinates, and all real target cells have nonnegative colors). Each unresolved source is individually necessary; it witnesses a directed path violating a wall bound when assigned its rounded cap.
+
+On the same 8,192 gaps with measured mod-8 colors and H=36, the count falls from **2,348 exact source reads to 222**. The mandatory source quotient allowances 0,1,2,3 have multiplicities 35,117,55,15, respectively. This is not a reduction in the number of measured interior colors. They still come from the full fold.
+
+```js
+(() => {
+const K=8192,p=[],sieve=new Uint8Array(90000);
+for(let n=2;p.length<K+2;n++)if(!sieve[n]){
+ p.push(n);for(let j=n*n;j<sieve.length;j+=n)sieve[j]=1;
+}
+const a=Int16Array.from(p.slice(2).map((x,i)=>(x-p[i+1])/2));
+const H=Math.max(...a), ar=a.slice(), rows=[Uint8Array.from(a,x=>x&7)];
+for(let t=1;t<K;t++){
+ const row=new Uint8Array(K-t);
+ for(let i=0;i<K-t;i++){ar[i]=Math.abs(ar[i]-ar[i+1]);row[i]=ar[i]&7;}
+ rows.push(row);
+}
+const inf=30000,A=new Int16Array(K).fill(inf),hist=[0,0,0,0,0];
+for(let t=K-1;t>=1;t--){
+ const r=rows[t],s=rows[t-1];A[0]=Math.min(A[0],Math.floor((1-r[0])/8));
+ let prev=inf;
+ for(let i=0;i<r.length;i++){
+  const b=A[i], l=s[i],u=s[i+1],c=r[i];
+  A[i]=Math.min(prev,((l-u)&7)===c?b+(c+u-l)/8:inf);
+  prev=((u-l)&7)===c?b+(c+l-u)/8:inf;
+ }
+ A[r.length]=prev;
+}
+for(let i=0;i<K;i++){
+ if(Math.floor(a[i]/8)>A[i])throw Error("exact source fails");
+ if(Math.floor((H-(a[i]&7))/8)>A[i])hist[A[i]]++;
+}
+if(p.at(-1)!==84053||H!==36||hist.join()!=="35,117,55,15,0")
+ throw Error("wrong directed observer census");
+})();
+```
