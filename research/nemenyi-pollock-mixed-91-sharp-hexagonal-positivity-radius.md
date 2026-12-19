@@ -33,6 +33,12 @@ tan α* = (1/(3√3)−sin d)/cos d = 11/(537√3).
 ```
 Also tan(g/2)=1/(11√3)>tan α*. So for all α<α*, the short-side neighbor is strictly outside the inner cut and strictly inside the outer one. Translating back to Q gives 27 sec²α* = 27+(11/179)², which is below 28. The local repair is not a tighter nearest-direction estimate: it deliberately takes the next direction when the closest is too vertical.
 
+## Exact equality classification
+
+At equality the nearest-point argument can fail only at two packet translates modulo π/3. The nearest point must be at distance exactly α*, otherwise its short neighbor strictly passes. The short neighbor must be separated by d, not g, and the nearest point must lie on the side of the vertical direction that places this neighbor at distance d+α*. Only the two endpoints of the unique d-gap can play that role, and each specifies one orientation. This gives **at most two bad translates**, not an interval of bad directions.
+
+Since 865228/179² is reduced, integral equality forces a=179m. If m has a split prime p≡1 mod 3, reserve the original factors 7 and 13 for the four-point packet. The two additional p-factors from m² give three consecutive allocations to translate that packet. This remains true when p equals 7 or 13: reserve one transfer coordinate and vary the other two allocations independently. All three translates are distinct modulo units: a nonzero power of the quotient of conjugate nonassociate prime factors cannot be a unit by unique factorization. At least one translate therefore passes. Conversely, if m has no split prime factor, every prime of m can be stripped from any same-parity solution. At an odd inert prime, the norm equation modulo p forces p to divide both coordinates (−3 is a nonsquare); at p=3 the same follows by using the norm modulo 9; at 2 use the parity calculation below. Stripping m reduces to the failed a=179 example. Thus **equality succeeds exactly when a/179 has a prime divisor 1 mod 3**.
+
 ## Sharp integer example
 
 At a=179 take Q=865,228=91·9508. It is represented by (11,537) of the correct parity. The complete list of nonnegative integer representatives (before signs) is
