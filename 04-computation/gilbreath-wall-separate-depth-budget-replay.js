@@ -123,7 +123,7 @@ function direct(full,D,d0,wh,target){
   feed(0);return [...found];
  }
  for(let t=D+1;t<350;t++){
-  const key=target+'|'+t+'|'+wh.filter(x=>x[0]<=t&&x[2]>2).map(x=>x.join()).join(';');const saved=memo.get(key);if(saved){if(saved.fail)return saved;P[t]=saved;continue;}const Q=new Array(target+1-t);let max=0;
+  const key=target+'|'+t+'|'+wh.filter(x=>x[0]<=t&&x[2]>2).map(x=>x.join()).join(';');const saved=memo.get(key);if(saved){if(saved.fail)return saved;P[t]=saved;if(t===target)return {t,H,trials};continue;}const Q=new Array(target+1-t);let max=0;
   for(let i=0;i<Q.length;i++){
    const A=P[t-1];let top=new Set();
    for(const a of A[i])for(const b of A[i+1])top.add(Math.abs(a-b));top=[...top];
