@@ -18,6 +18,14 @@ The cutoff 5803 can therefore appear at two different depths of observation: fro
 
 Three connections: [the early tolerance branches](https://github.com/eliottcassidy2000/math/commit/9a86317e32e5ff29c5d91729d74f2d96b4b1fc81) distinguish merging states from settling accumulated cost; [the fixed true-prefix witness versus separate observations](https://github.com/eliottcassidy2000/math/commit/4a4913a5531c24b8aa9029a97034142a98e39cfb) suggests recording which contacts coexist; [the Farey orbit diamond](https://github.com/eliottcassidy2000/math/blob/a138dc94f1f64c02d886020dc1fab56f6b9628ea/01-canon/theorems/THM-3035-level-two-farey-anharmonic-quartic-s3-orbit-diamond.md) suggests reconstructing a common lift rather than treating marginal observations as independent.
 
+## Sharp late-only noise budget with the 204 endpoint trusted
+
+For any bank of distinct later addresses, write a,b for the number of reads at 3162 and 3339, i,j for the number in [3384,4679] and [4680,5802], and z for the number outside the individually admissible set. The exact minimum number of misses by a complete bad tape is
+
+    z + min(a+b, b+i+j, a+i).
+
+Every tape's matches lie in one of the three rows of the classification, giving the lower bound. The three maximal matching witnesses attain it. In particular, with only individually inconclusive addresses, three reports are necessary and sufficient to survive a flagged erasure. The earliest bank is {3162,3339,3384}; no bank before 3384 has two guaranteed misses, because each exceptional address has its own passing tape. One wrong, unflagged report cannot be corrected with any distinct bank of individually inconclusive addresses: the no-exception route can miss at most two. These are late report faults, not faults on the trusted 204 endpoint.
+
 ## Node replay
 
 ~~~js
