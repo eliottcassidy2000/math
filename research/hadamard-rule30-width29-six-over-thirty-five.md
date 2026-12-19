@@ -1,0 +1,14 @@
+# Width 29: conditional Rule 30 gap ceiling 6/35
+
+For an alternating center and any initial strip or exterior input, **35K−6m≤203**. Here K counts three-zero gaps and m counts all complete gaps. This improves [16/93](https://github.com/eliottcassidy2000/math/blob/1f3dc3ac5659c35981d231ca10000b6ce4a3ef51/research/hadamard-rule30-width29-sixteen-over-ninety-three.md).
+
+Starting with that final graph, use `hybrid(29,word,0,32,failure)` and intersect each factor in order. Each prefix expands to 79,040 states after restoration; each factor includes its terminal mark.
+
+| Candidate | Failure | Factor | Last six bank sizes |
+|---|---:|---|---|
+| `411341113414111341113414111341113414111341113414111341134113424414111341113414134111342441413` | 184 | `41134111341411134111341411134111341411134111341411134113411` | 7215, 8219, 9551, 2442, 2759, 0 |
+| `411341113414111341113414111341113414111341113414111341113414111341113414111341113414134111342441413` | 269 | `41134111341411134111341411134111341411134111341411134111341411134111341411134111341413` | 10071, 3746, 4395, 2778, 3188, 0 |
+| `41134111341411134113424414111341413` | 117 | `41134111341411134113424414111341413` | 11249, 2291, 2661, 3146, 3764, 0 |
+| `4113411134141113411134141113411134141113411134141113414134111342441413` | 180 | `411341113414111341113414111341113414111341113414111341413` | 15679, 5315, 5966, 6759, 7695, 0 |
+
+The final graph has 28279 vertices and 49432 edges. Audit weight 35·[g=3]−6 gives peak 203 and a 131-edge tight core. A remaining equality word is `411341113414111341113414111341113414111341113414111341411134141341134113424414111341113414134111342441413`; it is a candidate for a new finite test, not a lower bound for the real strip. This does not settle singleton alternation, balance, or temporal aperiodicity.
