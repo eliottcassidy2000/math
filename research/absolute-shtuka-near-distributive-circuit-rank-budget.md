@@ -1,0 +1,9 @@
+# A common-layer approximation with a uniform rank budget
+
+In the ordinary finite-dimensional flag setting, combine the [minimal split cover](https://github.com/eliottcassidy2000/math/blob/52b3397bd33f8e65409c07d35f16a60be5f00bf4/research/gauss-absolute-shtuka-flag-split-cover-hull-matroid.md) with the [exact distributive criterion](https://github.com/eliottcassidy2000/math/blob/39af29a4de178c50ceee1dd0b214f782bd1dcfb5/research/gauss-absolute-shtuka-distributive-block-product-criterion.md). Write d=dim W>0. If the minimum split cover E→W has dimension d+k, sampling one homogeneous basis direction uniformly gives a single tied law for all named flags and thresholds. For every coefficient matrix A of rank r, its expected active-column rank differs from the actual normalized column-join rank by at most **r k/(d+k)**. The estimate does not grow with the number of columns or tied repetitions. 
+
+Proof: for any fixed list of threshold choices and repeated columns, let V be the join of the coefficient-weighted threshold subspaces inside E^s, where s is the number of output rows. It maps onto the required join downstairs, by threshold strictness of the cover. Let J be the downstairs dimension, and L the kernel dimension on V. The crucial distinction is that V lies in im(A)⊗E, so the kernel on V lies in im(A)⊗ker(E→W). Thus 0≤L≤rk, and 0≤J≤rd. The split-layer expectation is (J+L)/(d+k), and its discrepancy from J/d is (L−kJ/d)/(d+k). Both terms in the numerator lie in [0,rk].
+
+Example: three lines in a plane have k=1, d=2. The triangle circuit [I₂|1] gives normalized rank 3/2 downstairs, versus 1 under the split cover law. Thus an order-k/d error per rank can genuinely occur.
+
+The estimate applies without a distributivity assumption. It gives a concrete finite surrogate for the overlap core: to get a vanishing error per output rank, bound k/d, rather than assume k=0. It is not a rate on the arithmetic source's real-valued dimension grids.
