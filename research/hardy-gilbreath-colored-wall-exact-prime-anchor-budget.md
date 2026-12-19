@@ -115,3 +115,5 @@ while(left<K){
 return {K,H,n:cuts.length,additional:cuts.length-1,first:cuts.slice(0,20),last:cuts.slice(-8),spans:cuts.slice(1).reduce((o,c,i)=>{const n=c-cuts[i];o[n]=(o[n]||0)+1;return o},{})};
 })());
 ```
+
+If the terminal prime is *not* required to be read, the cap and colors alone already certify the final suffix. In the directed run the last insufficient independent cap is at source index 4090 (zero based), and the 160th greedy anchor is just after source 4093, at prime 38873. Read through that anchor and leave the remainder unanchored. This is optimal in the variant allowing a cap-certified suffix: any admissible anchored prefix must cover source 4090, and after any given number of blocks the greedy prefix goes at least as far as every other feasible anchored prefix. Thus 160 is the minimum with optional endpoint, 161 if the terminal anchor is required.
