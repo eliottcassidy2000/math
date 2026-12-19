@@ -23,3 +23,17 @@ The inequality follows by squaring sqrt(t+h(1-t)^2) >= sqrt(h)(1+t), equivalent 
 [n log(rho(K)/lambda) + log(c)] / log(C)
 ```
 distinct marked levels, and at least that many prior reads in the corresponding side subtrees. In particular, for a policy of o(n) reads the one-read exponent stays lambda even on its best history. With arbitrary m the same Bernoulli KL step as [Paley's bound](https://github.com/eliottcassidy2000/math/blob/dadb42c1b48e7d41c5a87025cdbca75f0e3c8c72/research/tree-broadcast-adaptive-sampling-exponent-and-symmetric-six-read-gain.md) bounds the total information by a constant times the expected sum over the actual histories of the squares of the run-product bound. This does not determine the asymmetric sampling exponent: witness placement is necessary, and neither their labels nor the required likelihood ratios are guaranteed.
+
+## Exact spacing optimum for the run-product bound
+
+[Hardy's empty-pair penalty](https://github.com/eliottcassidy2000/math/blob/88e42ebd418498defbef6f6e4eeacb1c1f7dbf03/research/hardy-broadcast-empty-runs-tighten-adaptive-contraction.md) independently gets the same run factorization and gives a near-saturation criterion. The full placement optimization is explicit. With b≥1 marked depths, write n-1=bj+r, 0≤r<b. The largest run-product *upper bound* over every possible mark placement is
+```
+lambda * rho(K^j)^(b-r) * rho(K^(j+1))^r.
+```
+Thus a single untouched final edge and balanced earlier run lengths are optimal. This is a sharp optimum of the upper bound, not a claim of realizability by actual label data.
+
+Proof: set c=2 sqrt(pi(1-pi)), s=L log(1/lambda), and
+```
+g(s)=log(rho(K^L)/lambda^L)=s-2 asinh(c sinh(s/2)).
+```
+For asymmetric channels c<1. The function g increases strictly and is strictly concave for s>0. In fact g'=1-c cosh(s/2)/sqrt(1+c^2 sinh^2(s/2)), and the derivative of the subtracted term is c(1-c^2)sinh(s/2)/(2(1+c^2 sinh^2(s/2))^(3/2))>0. For fixed b, move unused length from the final run (except its mandatory last edge) into an earlier run, increasing the bound by monotonicity of g. Then balance the earlier integer lengths by pairwise one-unit transfers, increasing by concavity. This is the exact upper-bound envelope for each b and n; if b/n tends to an interior constant it gives the interpolating exponent by taking the two adjacent integer run lengths, not a one-edge estimate multiplied by an ad hoc penalty.
