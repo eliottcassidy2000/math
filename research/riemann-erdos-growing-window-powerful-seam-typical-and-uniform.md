@@ -32,3 +32,19 @@ For the untruncated mean use the prime-number-theorem form ∑_(n≤k) Λ(n)/n=l
 For an actual interval [N,2N], its residue law differs from uniform modulo M_k by O(M_k/N) in total variation. Since log M_k=2k+o(k), this tends to zero at the transition width and indeed throughout k≤(1/2−epsilon)log N. The exact high cost at every start is independent of this comparison.
 
 The result extends [the exact ratio distribution](https://github.com/eliottcassidy2000/abstract-structures/blob/8739ac2bec5d8bf483d56575e5a56920de5cdd6a/abstract-concepts/erdos-367-935-exact-local-powerful-block-conversion.md). It is about the conversion, not the unknown size of the individual powerful parts or a pointwise solution for either original fixed-window problem.
+
+
+## Exact variance and Gaussian fluctuation
+
+With mu_k the exact CRT mean (not only its asymptotic expansion),
+```
+ Var(log R_k) ~ sigma² k log k,   sigma² = 8 log 2−log pi−4,
+ (log R_k−mu_k)/sqrt(k log k) => N(0,sigma²).
+```
+For any fixed epsilon>0, primes p≥epsilon k have P(B>0)≤k/p²=O_epsilon(1/k). Set x=p/k, and ignore B at this vanishing variance cost. If x≤1/2 then E_p is a shifted Bernoulli variable with parameter {1/x}; its variance is {1/x}(1−{1/x}). If x>1/2, C is 1 or 2 and the rule E_p=C·1_(C≥2) gives four times that variance. Weighted prime summation, using the prime number theorem, says the normalized sum of these variances times (log p)² converges to the integral of this piecewise function over [epsilon,1]. Smaller primes contribute O(epsilon k log k) by the bounded range of each E_p and the prime number theorem. Let epsilon decrease to zero.
+
+For u=1/x−j on x∈[1/(j+1),1/j], the integral is
+```
+  I_j = integral_0^1 u(1−u)/(j+u)^2 du = (2j+1)log(1+1/j)−2.
+```
+Thus sigma²=sum_(j≥1) I_j+3 I_1; the finite sum is (2J+1)log(J+1)−2log(J!)−2J and tends by Stirling to 2−log(2pi). This yields sigma² above, approximately 0.40045. The largest centered summand is O(log k), hence after normalization it vanishes; the independent bounded array satisfies Lindeberg's condition. The normal limit also holds for actual starts wherever the CRT law has vanishing total variation, as specified above. Center by the exact mean: its o(k) remainder has not been estimated on the smaller fluctuation scale.
