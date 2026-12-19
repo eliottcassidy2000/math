@@ -1,0 +1,11 @@
+# Two separated sum thresholds: a closed grid frontier away from small slivers
+
+The [fixed-grid two-seam problem](https://github.com/eliottcassidy2000/abstract-structures/blob/50469c436877b0d4e2a11b356ebf19b15f4625dd/research/shannon-sum-filtration-seams-with-fixed-grid.md) has a linear-programming solution in general. On the independent k-by-k grid there is a direct formula when the two seams are sufficiently separated and do not leave very short traces inside cells.
+
+Let k≥2, with uniform marginals and cell masses 1/k², and let c_1,c_2 in [0,2] satisfy |c_1−c_2|≥2/k. Write kc=m+α for each threshold, 0≤α<1. Assume for each threshold that either α=0 or min(α,1−α)≥2/k. Put N_k(s)=max(0,k−|s−(k−1)|), the number of cells with bin index sum s. Then the feasible pair of atom sizes is exactly the rectangle [0,A(c_1)]×[0,A(c_2)], where
+`A(c) = N_k(m−1)/k²` if α=0, and
+`A(c) = (N_k(m−1)+N_k(m))/k²` otherwise.
+
+Indeed the eligible cell index sums are m−1 if α=0, and m−1 and m if α>0; grid boundaries are marginal null sets. Their nonzero seam lengths, measured on the u-axis, are respectively 1/k or (1−α)/k and α/k. Every positive trace is therefore at least 2/k² long (including an aligned seam since k≥2). To realize any pair in the rectangle, allocate its two masses arbitrarily among the respective eligible cells with individual quota 1/k². The two families of eligible cells are disjoint by the separation assumption. Spread the assigned mass uniformly along each trace. Each one contributes density at most 1/2 on each axis, and each fixed point of either axis meets at most one trace of each threshold away from bin boundaries. Thus the row and column residual marginals are nonnegative. In each bin, split the residual marginal proportionally to the remaining quotas in its cells, and in each cell couple the two assigned residual measures by normalized product. It adds no seam mass and restores all quotas and marginals.
+
+In particular, at thresholds 3/4 and 5/4 with k divisible by four, both sides have cap 3/(4k), and their sum cap is 3/(2k), with both attained together. This is distinct from k=2, where the original two-seam triangle has combined cap 3/4. The main formula does not cover unresolved overlaps within one cell or competition inside very short traces.
