@@ -4,7 +4,7 @@ Extend the [exact-span audit](./gilbreath-span-collisions-are-unit-endpoint-tran
 
 **Exact span or span mod 7: one transcript-selected bit suffices, but a fixed bank needs exactly four.** One fixed bank has (depth, zero-based column) positions (0,0), (0,2), (0,6), (1,5). Both minima hold on actual consecutive primes above 17.
 
-**Span mod 3: two transcript-selected bits suffice on the wheel.** The three-label wheel fiber also found in [this note](./gilbreath-width-seven-one-wrong-sign-three-labels.md) makes this sharp on the wheel, not necessarily on actual primes.
+**Span mod 3: two transcript-selected bits suffice on the wheel.** The three-label wheel fiber also found in [this note](./gilbreath-width-seven-one-wrong-sign-three-labels.md) makes this sharp; the prime witnesses below now transfer sharpness to consecutive primes.
 
 Enumerate the half-gap words and retain those whose eight prime offsets do not fill all residues mod 3, 5 or 7. Exactly 10,146 words remain. Within a parity/span bucket, two true ternary logs share a possible report iff their Hamming distance is at most two.
 
@@ -62,3 +62,7 @@ if(x.words!==10146||String(x.hot)!==String(want)||x.biggest!==max||x.worst!==min
 if(m!==3&&String(x.bank)!=='0,2,6,12')throw Error('bank');
 }
 ```
+
+### Actual-prime update for the trit
+
+The three words are all consecutive-prime windows: starts 54,115,483, 1,155,929, 21,957,961, respectively. This matches the wheel upper bound: the trit also needs exactly two selected bits on actual primes. See the [prime replay](https://github.com/eliottcassidy2000/math/blob/9f4144f6f61118937118434d7cd1e8b4d6297b1b/research/gilbreath-width-seven-wrong-sign-three-real-prime-labels.md).
