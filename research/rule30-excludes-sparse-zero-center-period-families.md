@@ -25,3 +25,7 @@ const A=T(all,"1".repeat(9)),B=T(A,"01"),C=T(all,("0"+"1".repeat(7)).repeat(2));
 if(A.join()!=="2,6,10,14,18,22,26,30"||B.join()!=="0,4,8,16,20,24,28"||C.join()!=="0,2,6,10,14,16,18,22,26,30")throw Error("states");
 if(T(A,"1").some(s=>!A.includes(s))||T(C,"0"+"1".repeat(7)).some(s=>!C.includes(s)))throw Error("not invariant");
 ```
+
+## Mixed short and long resets
+
+The invariant set C for period eight contains the nine-one reset set A. Hence one gap of at least nine ones, or two successive gaps of exactly seven ones, enters C at a zero phase. Thereafter every gap of exactly seven or at least nine ones preserves C. In particular *any periodic pattern of isolated zeros whose interzero one-runs all have length 7 or ≥9* is excluded, without requiring equal gap lengths. A gap of length eight is the missing case, not an interpolation between the two proofs.
