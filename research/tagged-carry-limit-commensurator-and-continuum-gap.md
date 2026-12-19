@@ -1,0 +1,13 @@
+# The tagged carry limit has no external commensurator
+
+Let P be the unrestricted completed product and H=∪_m P_m its uniform-depth subgroup in the [tagged automorphism tower](https://github.com/eliottcassidy2000/math/blob/47635a9e0cc5b18be47d05c3e2bbeb17ad7d07c2/research/automorphism-tower-tagged-carry-limit-is-complete.md). The [exact finite-stage transporters](https://github.com/eliottcassidy2000/math/blob/aa775c4cf37615c430d75eec3bca14eea92525b9/research/automorphism-tower-tagged-carry-exact-transporter.md) imply a stronger separation than self-normalization:
+
+**If g∈P∖H, then H∩gHg⁻¹ has continuum index in both H and gHg⁻¹.** In fact P₀∩gHg⁻¹ already has continuum index in P₀. Thus the commensurator of H in P is H itself. Finite coordinate projections still cannot detect the distinction: the intersection contains the entire direct sum of the completed banks, hence is dense in P.
+
+## Proof
+
+Since g⁻¹ is outside every P_(m+1), the exact transporter shows that for every m some coordinate bank of g⁻¹P₀g is not contained in the corresponding stage-m bank. Choose distinct coordinates n_j and elements h_j∈K_(n_j,0) whose conjugates by g⁻¹ fail the corresponding stage-j bound. The coordinates can be taken distinct by demanding a larger test depth than every previously used finite bank height; failure at that larger depth implies failure at depth j.
+
+For each binary sequence x form h(x)∈P₀ by using h_j at coordinate n_j iff x_j=1 and identity elsewhere. If x and y differ at infinitely many positions, then g⁻¹ h(x)⁻¹h(y)g fails every uniform stage bound: at its differing coordinates it carries the conjugate of h_j or its inverse, and membership in a subgroup is unchanged by inversion. Thus h(x) and h(y) give different cosets modulo P₀∩gHg⁻¹. There are continuum many binary sequences modulo equivalence by finite disagreement (each equivalence class is countable), giving the claimed lower bound. The reverse index follows by applying the same argument to g⁻¹. Upper bounds follow since P is a countable product of finite groups. Every finitely supported element of P lies in H and conjugation by g preserves finite support, which proves the density assertion.
+
+This is a global counterpart to the [finite Haar cutoff](https://github.com/eliottcassidy2000/math/blob/28077ffed9bcfacd41d310f7fccc71dad8ec5427/research/tagged-carry-maximum-depth-triangular-haar-law.md): even two dense, coordinate-indistinguishable marked presentations may have intersection of maximal index. The result is about this infinite starting group, not a finite-group tower cycle.
