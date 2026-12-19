@@ -1,0 +1,51 @@
+# Two roughness scales give a sieve bound for the twice-prime Pell rail
+
+On the [remaining twice-prime rail](./littlewood-erdos935-twice-prime-kernel-remaining-pell-rail.md), the center is \(q_{4j}\), where \(n=4P_{2j}^2\). Let S(Y) count indices \(j≤Y\) with \(q_{4j}\) having prime squarefree kernel. Then
+\[
+ S(Y)\ll \frac{Y}{(\log Y)^{7/8}(\log\log Y)^{1/8}}.
+\]
+Consequently the residual starts \(n≤X\) number at most
+\[
+ O\!\left(\frac{\log X}{(\log\log X)^{7/8}(\log\log\log X)^{1/8}}\right).
+\]
+This is a count for the one remaining twice-prime family, **not** the count for all fixed-fraction outliers in #935(iii), and not a finiteness theorem.
+
+## Keep the two divisor exclusions on the same index
+
+Work on \(J≤j<2J\). The [uniform linear multiplier fence](./erdos935-companion-pell-uniform-linear-multiplier-fence.md) excludes all odd primes not congruent to 1 modulo 16 up to \(z=J^{1/16}\), since its sufficient inequality \(j≥\ell(3\ell-1)/2\) holds throughout this range for large J. This is the first scale, of prime density 7/8. The [effective height budget](./erdos935-twice-prime-pell-rail-uniform-roughness-and-factor-budget.md) independently excludes every odd prime up to \(w=c(\log J)^{1/5}\) with fixed sufficiently small c. In the second scale it is the **remaining** class 1 modulo 16 that matters. Thus any survivor avoids
+\[
+ \mathcal P=\{\ell≤z:\ell\text{ odd prime},\ \ell\not\equiv1\pmod{16}\}
+ \ \cup\
+ \{\ell≤w:\ell\text{ prime},\ \ell\equiv1\pmod{16}\}.
+\]
+The power of 2 is deliberately left unrestricted.
+
+## Upper-bound sieve with the actual errors
+
+Put \(R=\lfloor J^{1/4}\rfloor\) and let \(\mathcal D\) be squarefree numbers at most R supported on \(\mathcal P\). Write \(G=\sum_{d\in\mathcal D}1/\varphi(d)\). Selberg weights give
+\[
+ S([J,2J)) \le J/G+O(R^2).
+\]
+For completeness, take \(y_b=\mu(b)/(G\varphi(b))\) on \(\mathcal D\), and solve \(y_b=\sum_{b\mid d}\lambda_d/d\) by Möbius inversion. Then \(\lambda_1=1\), and
+\[
+ \sum_{d,e}\frac{\lambda_d\lambda_e}{[d,e]}=\sum_b\varphi(b)y_b^2=1/G
+\]
+by the divisor identity for the gcd. Counting integers after squaring \(\sum_{d\mid j}\lambda_d\) is an upper bound for all survivors. In the inverted formula
+\[
+ |\lambda_d|=\frac{d}{G\varphi(d)}
+ \sum_{\substack{s≤R/d,\ (s,d)=1\\s\ \mathrm{squarefree,\ supported\ on}\ \mathcal P}}\frac1{\varphi(s)}
+ \le1 .
+\]
+For the inequality multiply the s-sum by \(\sum_{e\mid d}1/\varphi(e)=d/\varphi(d)\); every es appears in G. The CRT rounding error is therefore \(O(R^2)\).
+
+Normalize the full weight \(\mu^2(d)/\varphi(d)\) on divisors of \(\prod_{\ell\in\mathcal P}\ell\). This selects each prime independently with probability \(1/\ell\); the expected \(\log d\) is at most \(\sum_{\ell≤z}\log\ell/\ell=(1+o(1))\log z\). Markov's inequality shows that a fixed positive fraction of the weight lies below R. Hence \(1/G\ll\prod_{\ell\in\mathcal P}(1-1/\ell)\).
+
+Mertens in the reduced residue classes modulo 16 now gives
+\[
+ \prod_{\ell\in\mathcal P}(1-1/\ell)
+  \asymp (\log z)^{-7/8}(\log w)^{-1/8}
+  \asymp (\log J)^{-7/8}(\log\log J)^{-1/8}.
+\]
+The rounding error is smaller. Summing the dyadic index intervals proves the result, and \(\log n\asymp j\) gives the start variable.
+
+The useful distinction from the older [moving cofactor sieve](./hardy-erdos935-growing-cofactor-pair-sieve.md) is the carrier: this sieve runs on the **Pell index**, not the original integer or its cubic-core pair. The two prime families cannot be priced using just a single cutoff. Nothing here assumes that the surviving residue classes actually give prime squareclass.
