@@ -1,0 +1,15 @@
+# Effective pointwise growth of the coefficient bank
+
+For fixed r≥3 and a bounded block length, suppose a start near X retains a fixed positive fraction of the full product in its r-full part. Write each site in its named form n+i=A_i u_i^r, where A_i=a_i∏ b_(i,j)^(r+j) carries both the discarded subthreshold factor a_i and the retained exponent remainders. For all sufficiently large X, **all but at most one of its A_i** satisfy
+```
+A_i ≫ (log X)^(1/(2r−2)) / (log log X)^((2r−1)/(2r−2)).
+```
+The constants are effective. In particular at r=3 the coefficient fence is a fourth root of log X divided by the five-fourths power of log log X. With bounded a_i, the weighted remainder height B_i=A_i^(1/(r+1)) a_i^(−1/(r+1)) has the corresponding one-(r+1)th power fence. A site with no nonzero retained remainder has B_i=1. Thus two such sites in a fixed-fraction block are impossible once X exceeds an effective constant.
+
+## Height, not multiplicity
+
+The [uniform fixed-pair cap](https://github.com/eliottcassidy2000/math/blob/bf775a121f2593ec6874ee3b5ca2adb511c189cd/research/erdos-higher-full-uniform-fixed-pair-thue-cap.md) shows that any fixed pair eventually stops recurring, but gives no rate as the pair changes. To get a rate, take two sites at distance h, with coefficients A,B, and set M=max(3,A,B). The equation is F(u,v)=Bv^r−Au^r=h. In the irreducible case, [Bugeaud–Győry, Theorem 3, inequality (3.3)](https://matwbn.icm.edu.pl/ksiazki/aa/aa74/aa7437.pdf#page=4) bounds log max(u,v) by O_(r,h)(M^(2r−2)(log M)^(2r−1)). Multiplying a root power by A changes the log-height by at most log M.
+
+In the reducible case divide out the content (which must divide h) and split the primitive squarefree form into two coprime homogeneous integer factors. By the standard fixed-degree factor-height bound (or by bounding the coefficients via Mahler measure), both factors have coefficient height O_r(M). At a solution their values are nonzero divisors of h. Subtract those values. The two resulting polynomials have no common nonconstant factor: the highest homogeneous part of such a factor would divide both coprime homogeneous factors. Their resultants eliminating each variable are nonzero, of heights M^O_(r,h)(1) by the Sylvester determinant, and vanish at the corresponding integer coordinates. If a polynomial is independent of a variable, the same resultant statement uses the usual power of that polynomial. The root bound gives u,v≪M^O_(r,h)(1), more than sufficient. The squarefree hypothesis follows from the nonzero binomial coefficients.
+
+Inverting the common height bound gives M≫(log X)^(1/(2r−2))/(log log X)^((2r−1)/(2r−2)). If two sites had coefficients below the fence, their bounded separation would contradict that pair estimate. The finite conversion from the whole-product r-full part to the site parts keeps all a_i bounded in this stratum, yielding the claimed B_i threshold. The A_i conclusion itself uses just the two-site power equations and does not need a retained-fraction assumption. It forces quantitative growth of the active coefficient bank but does not rule out that growth or settle the all-start Erdős problems.
