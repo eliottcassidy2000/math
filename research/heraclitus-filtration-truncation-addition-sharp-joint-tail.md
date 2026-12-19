@@ -1,0 +1,18 @@
+# Lean filtration truncation: exact signed carry against addition
+
+The original [M59505.w023732/v311397](https://github.com/Deicyde/alpoge-dec14/blob/97456339ecfa53d170bb67810b5134415d4f9598/Arithmetic/project-zeros/src/P/M59505.lean#L35-L39) delegates validity to [M39137.w023732](https://github.com/Deicyde/alpoge-dec14/blob/97456339ecfa53d170bb67810b5134415d4f9598/Arithmetic/project-zeros/src/P/M39137.lean#L99-L104). The latter takes a join with the lower constant filtration after meeting with the upper constant filtration. The [reading edition](https://github.com/1337isnot1337/alpoge-lean-deobfuscated/blob/fe0ec88355439d49051f6498392733298da1cf28/Edition/P/Auxiliary/F/FiltrationConstructionRules.lean#L124-L145) explicitly displays that proof and then the left-hull lattice sum. The original [evaluation](https://github.com/Deicyde/alpoge-dec14/blob/97456339ecfa53d170bb67810b5134415d4f9598/Arithmetic/project-zeros/src/P/M59505.lean#L121-L122) and [naturality](https://github.com/Deicyde/alpoge-dec14/blob/97456339ecfa53d170bb67810b5134415d4f9598/Arithmetic/project-zeros/src/P/M59505.lean#L174-L179) are separate declarations. The original construction asks for A≥0; the reading-edition validity displayed for all real A is consistent because if A<0 the outer conditional already makes the map the constant filtration at −A, not a clamp to a nonempty [−A,A].
+
+In the joint-grade model of the [checked sum crosswalk](https://github.com/eliottcassidy2000/absolute-shtuka/blob/5a49559f2531f2e6a8e89ebb06c6efa9a1d504ca/research/heraclitus-sum-filtration-joint-rank-and-sharp-left-hull.md), the grade cutoff is the actual clamp C_a(x)=min(a,max(−a,x)) for a≥0, including equality at both thresholds.
+
+## Exact commutator
+
+For grades x_i and caps a_i≥0 set A=Σa_i, Y=ΣC_(a_i)(x_i), and retention surplus e=Σ(x_i−a_i)_+−Σ(−a_i−x_i)_+. Then
+    C_A(Σx_i)−Y = min(e,A−Y)        if e≥0,
+                 −min(−e,A+Y)     if e<0.
+The identity is pointwise: Σx_i=Y+e and −A≤Y≤A. It remembers both the cancellation of opposite tails and the direction-dependent room left by the clamped grades.
+
+There is a sharp absolute cap **2(A−min_i a_i)**. When e>0 some j has x_j>a_j, hence Y≥−A+2a_j and A−Y≤2(A−a_j); when e<0 reverse signs. For equality choose a smallest cap at j, set all other grades to their negative caps and take x_j≥2A−a_j. The clamp of the sum then reaches A while the sum of clamps is −A+2a_j. Thus even a very large one-sided tail has no larger effect once its available room is filled. The exact generalization to arbitrary closed intervals replaces 2a_i by interval widths, translates by the sum of their centers, and gives total width minus the smallest individual width.
+
+For a joint rank law the same defect pushes forward pointwise, and its expected absolute value costs at most the expectation of the minimum of the sharp cap and |e|. In a finite split lattice, this follows for the actual joint grades; on a continuous joint rank law use the recorded pushforward comparison. It does not follow from separate marginal ranks. For instance a=b=1 and uniform marginal grades {0,2}: the coupling supported on (0,0),(2,2) has zero defect, while the coupling supported on (2,0),(0,2) has defect one everywhere. Hence the source's naturality with a lattice morphism does not say that clipping commutes with the source's sum. This does not identify the unpublished global object or certify a new Lean build.
+
+Replay: check the sign formula on the grid x_i∈{−5,…,5}, a_i∈{0,1,2}, for three inputs (35,937 cases); check sharpness with each of the 27 cap triples by the displayed equality construction.
