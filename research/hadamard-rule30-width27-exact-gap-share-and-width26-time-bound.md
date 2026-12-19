@@ -2,7 +2,7 @@
 
 The [full width-25 subset graph](https://github.com/eliottcassidy2000/math/blob/f6e8c154fcf8f751aed76f56c4a3ea3ccf2adeb3/research/hadamard-rule30-width25-exact-both-rates-and-critical-cycles.md) bounds the fraction of gaps of length three by 3/16, and gives two maximizing cycles. The cycle `4113411342441413` really lifts to width **27**, so the same exact gap-count share holds at widths **26 and 27**. This is a free-exterior alternating-center strip result, not a singleton orbit claim.
 
-Width-27 start is 102729287, exterior period is 112 physical ticks, and three of the 16 gaps have length three, with 56 elapsed zero-phase sample intervals. Here is its entire one-period exterior:
+Width-27 start is 102729287, exterior period is 114 physical ticks, and three of the 16 gaps have length three, with 57 elapsed zero-phase sample intervals. Here is its entire one-period exterior:
     
     010100001000000000000100000000001000000000100000000000000000000000000000100000100001001000100000000000010000000000
 
@@ -11,7 +11,7 @@ The following direct check needs no upper-width graph:
 const w=27,M=2**w-1,H=2**(w-1),word="4113411342441413",b=[...word].flatMap(g=>[1,...Array(+g).fill(0)]);
 const tape="010100001000000000000100000000001000000000100000000000000000000000000000100000100001001000100000000000010000000000";
 const F=(s,c,e)=>(((s<<1)|c)^(s|((s>>>1)|(e?H:0))))&M;
-let s=102729287; if(tape.length!==112||b.length!==56||[...word].filter(x=>x==="3").length!==3)throw Error("shape");
+let s=102729287; if(tape.length!==114||b.length!==57||[...word].filter(x=>x==="3").length!==3)throw Error("shape");
 for(let j=0;j<b.length;j++){if((s&1)!==b[j])throw Error("mark");s=F(F(s,0,+tape[2*j]),1,+tape[2*j+1]);}
 if(s!==102729287)throw Error("return");
 ```
