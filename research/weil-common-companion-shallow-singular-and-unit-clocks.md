@@ -1,0 +1,16 @@
+# The shallow companion branches have exact periods and tails
+
+In the [common-chart condition](https://github.com/eliottcassidy2000/math/blob/d24fdc48d96abb40d536ad608b6cb75a95bb7e2a/research/gauss-companion-common-lift-degree-parity-and-exact-return.md) at modulus p^h, write C=P+λ v e_nᵀ, where P cycles the n coordinates, v is the all-ones vector, and nλ=0. Assume n≥3. The earlier near-canonical theorem covers λ divisible by p. Here the exact formula includes the shallow branches where λ is a unit, and also gives the return observed on the sum-zero chart.
+
+Put α=1+λ and β=α^n. Iterating C^k=P^k+v w_kᵀ gives w_(k+1)ᵀ=λ e_nᵀP^k+α w_kᵀ. In particular C^n=I+v uᵀ, where the coordinates of u, in cyclic order starting suitably, are λ,λα,…,λα^(n−1), and uᵀv=β−1. If R_r=1+β+⋯+β^(r−1), then
+
+    C^(nr)=I+R_r v uᵀ.
+
+The action on the quotient by v is always P and has exact order n: if 0<k<n, each column of P^k−I has exactly two nonzero entries, and cannot be diagonal when n≥3. Thus any full return, including on an eventual image, has time divisible by n.
+
+* If α is a unit, the tail is zero and the period is n times the least r≥1 with λR_r=0 mod p^h. For the shallow λ-unit case with β≠1 mod p, this is n times the order of β mod p^h, since β−1 is a unit. If p is odd and β=1 mod p, the geometric-sum valuation is v_p(r), including β=1 exactly, and the period is n·p^(h−v_p(λ)) (λ=0 gives period n separately). At p=2 a unit λ is never a unit α. For the nonzero near-canonical binary lifts, n is even and α^n≡1 mod 4, giving the same valuation and reproducing Gauss's formula.
+* If α is not a unit, β−1 is a unit and the ambient space splits as ker(uᵀ) ⊕ span(v). Both pieces are C-invariant because C commutes with C^n. The first has period exactly n by the quotient test; the diagonal has scalar α and dies after ceil(h/v_p(α)) steps, or after one step if α=0. This is the exact tail length of the operator.
+
+For an nth-multiple return, the sum-zero chart sees no change exactly when λ²R_r=0: evaluate on e_i−e_j and use the adjacent difference λα−λ=λ² to force the condition; the same factor divides every other coefficient difference. The diagonal chart returns iff (β−1)R_r=0. In particular for a near-canonical nonzero lift of valuation s, the diagonal already returns at n (since nλ=0 and the valuation of α^n−1 is at least v_p(n)+s), and both chart tests return after n·p^max(0,h−2s). The full period is n·p^(h−s), so at n=9 mod 81 with λ=3 the chart-multiple return is 81 and the full period 243. At n=9 mod 9 the genuinely shallow examples λ=1,2 have respectively period 18 with no tail, and period 9 with a two-step tail. The operator endpoints and periods were replayed on all 327 common lifts for n=3…16 and p^h with p=2,3,5,7 and h=1,2,3.
+
+This is a companion-operator clock. The [marked tournament quotient](https://github.com/eliottcassidy2000/abstract-structures/blob/369bf2c0a995289433fe655fd7a2532b531b2627/abstract-concepts/ordered-tournament-deletion-parity-and-scalar-extension-star.md) and the [cubic parity chart](https://github.com/eliottcassidy2000/math/blob/62b8a5545b174ef91b54e47098e79a9c761b9727/research/weil-cubic-parity-voronoi-petersen-and-tournament-deletion.md) illustrate why a return on a marked observer should never be asserted to be a return on all states.
