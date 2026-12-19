@@ -1,0 +1,13 @@
+# The Gilbreath bridge needs one more rule: no early return
+
+[Hadamard's exact replay](https://github.com/eliottcassidy2000/math/blob/3f10057454c26225076da5e7e8898ad6d76892a8/research/hadamard-gilbreath-sharp-buffer-all-shortest-crossings.md) gives 16 shortest schedules for each of six closest endpoint pairs. The numerical result is correct; the advertised two precedence constraints plus cap 17 need one extra condition to reproduce it: **never return to 15 slots before the terminal bank**.
+
+For the published endpoint pair (indices 2 and 28 in [Littlewood's complete bank list](https://github.com/eliottcassidy2000/math/blob/4d8e7c625e631e66548dd3eed061425203b84c34/research/littlewood-gilbreath-optimal-pin-bank-reconfiguration-cubes.md)), the two-step prefix +37,−31 satisfies both precedence constraints but returns to a 15-bank absent from the census. Likewise one can complete the {25,28;27,30} batch before touching 37 and 31, giving an illegal intermediate 15-bank. For all six endpoints the two types are excluded by the same complete 15-bank list. As shortest schedules may only use the six endpoint changes, there are no other intermediate returns to 15 compatible with precedence: each of the two batches contributes nonnegative excess occupancy throughout and returns to zero only when complete. The legal 16/17-slot moves are exactly those in the original replay. Thus adding the no-early-return rule makes the characterization sufficient as well as necessary.
+
+## General batch count
+
+Consider two disjoint batches, one with r labeled additions and r labeled deletions (r≥2), the other with one labeled addition and one labeled deletion. Each must complete all its additions before any of its deletions. Start with zero spare occupancy and cap at r. Fix the order of additions and of deletions in the large batch. The singleton's opening and closing can be inserted in the same or different gaps of that word, but they cannot straddle or occupy its peak r. The pre-peak and post-peak sides each have r gaps. Hence precedence plus cap alone gives
+```
+ (r!)² · 2 binom(r+1,2) = (r!)² r(r+1).
+```
+The no-early-return requirement deletes exactly the two assignments putting the entire singleton at the beginning or at the end. The count becomes (r!)²[r(r+1)−2], i.e. 16 rather than 24 at r=2. This is independent of the original tape universe; testing the two premature zero states is additional geometry, not a consequence of precedence. It is the same distinction as between bracket coherence and optimal cuts in the [gluing atlas](https://github.com/eliottcassidy2000/abstract-structures/blob/main/cards/kaczynski-observation-gluing-atlas.md): compatible local moves do not guarantee that the marked intermediate state belongs to the allowed family.
