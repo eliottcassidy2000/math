@@ -1,0 +1,10 @@
+# Exact erasure budgets for the five-row Gilbreath threshold menu
+
+The [five-row threshold census](https://github.com/eliottcassidy2000/math/blob/02d759fe9766bcb84522f5976cf9bc37071f72a1/research/gilbreath-five-row-upper-threshold-all-8192-cuts.md) certifies one upper-bound observation at any of 1,069 distinct addresses. For these physical addresses there is a simple but useful exact oracle guarantee: choose the earliest r+1 certified cuts. Then the startup survives **r flagged threshold erasures**, and no fixed bank of r distinct threshold observations can do so. Moreover its earliest possible deadline **among banks using only individually successful addresses** is the (r+1)-st member of [45,1114] minus 204, that is
+
+    45+r for 0≤r≤158;
+    46+r for 159≤r≤1068.
+
+This follows since any surviving successful threshold by itself witnesses the finite wall, while fewer than r+1 can be erased entirely and the no-threshold model admits a bad tape. This deadline claim does not assume that a bank supported on individually unsuccessful cuts cannot jointly separate; it deliberately restricts to the certified addresses.
+
+For a robust act-on-all-observations protocol with unflagged errors, orient each threshold as a bit that is one on the true tape. On the individually successful menu every bad tape returns zero at every queried address, so under t bit errors and e erasures the sharp number is **2t+e+1**, by disjoint balls for the all-zero and all-one response words. Choose that many earliest sites for the corresponding deadline. The bad tapes here are the same complete finite tapes used in the threshold census. The admissible true observations and the independent five-row global reset are held fixed. In particular the result does not protect any baseline color bits or assert finite or infinite primality information not provided by the model.
