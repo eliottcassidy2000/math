@@ -4,7 +4,7 @@
 
 ## Recover the list
 
-Write the linear read as Tr(a x), a nonzero, and normalize to y=ax. In the projective group F_(p³)^×/F_p^× let n_0,n_1,n_2 count trace-zero points in its three cubic cosets, with label 0 for the subgroup. Each clock in the applicable maximal-period case sees one of these cosets, repeating every projective point three times on the full marked period. Euler's equations give S=n_0+n_1+n_2=p+1 and, putting x=n_0−n_2, y=n_1−n_2,
+Write the linear read as Tr(a x), a nonzero, and normalize to y=ax. In the projective group F_(p³)^×/F_p^× let n_0,n_1,n_2 count trace-zero points in its three cubic cosets, with label 0 for the subgroup. [The Tribonacci root actually has order dividing M/3](https://github.com/eliottcassidy2000/math/blob/62a8ca0ac3df9e8982195b01f43ac339101e46ba/research/chan-pak-tribonacci-cubic-norm-one-factor-three.md). At maximal allowed order M/3 a clock sees one coset exactly once per true period. The older period-M convention is a tripled block, not a single period. Euler's equations give S=n_0+n_1+n_2=p+1 and, putting x=n_0−n_2, y=n_1−n_2,
 ```
 x²−xy+y²=p.
 ```
@@ -18,7 +18,7 @@ Put M=p²+p+1. If g generates F_(p³)^× and t=g^e satisfies t^p/t=ω or ω², t
 ```
 (n_0,n_1,n_2) ≡ (0,1,1) (mod 3).
 ```
-Here the subgroup is intrinsically the projective image of the norm-one group; for the original unnormalized read, first multiply the seed by a. The equations and residue condition select n_0 uniquely and the other two counts up to exchange. For p=7 the projective counts are (3,1,4), giving full phase counts (9,3,12) when the maximal-order condition holds; p=13 has projective counts (3,4,7). The trace-plane counts themselves do not require the Tribonacci polynomial to be irreducible or maximal at the sample primes.
+Here the subgroup is intrinsically the projective image of the norm-one group; for the original unnormalized read, first multiply the seed by a. The equations and residue condition select n_0 uniquely and the other two counts up to exchange. For p=7 the projective counts are (3,1,4), so a hypothetical maximal short-period clock would have counts (3,1,4), or (9,3,12) on a tripled block; p=13 has projective counts (3,4,7). The trace-plane counts themselves do not require the Tribonacci polynomial to be irreducible or maximal at the sample primes.
 
 ## Pairwise zero phases in the index-three case
 
@@ -26,7 +26,7 @@ For independent reads Tr(a x), Tr(b x), their joint zero projective point is rep
 ```
 w=a^p b^(p²)−a^(p²)b^p.
 ```
-It is nonzero, because w=0 would give b/a fixed by Frobenius. Both traces vanish by cancelling terms in their three cyclic conjugates. Two trace lines then meet at this point and nowhere else. Thus a full marked period for a seed with projective cubic coset C has exactly three joint zeros if w lies in C, and none otherwise. This complements [the index-one pairwise count](https://github.com/eliottcassidy2000/math/blob/d46a143655c063aa094159bd81a27c04729d52da/research/riemann-chan-pak-uniform-return-pairwise-zero-phases.md); no assertion is made about lifting these zeros through prime powers.
+It is nonzero, because w=0 would give b/a fixed by Frobenius. Both traces vanish by cancelling terms in their three cyclic conjugates. Two trace lines then meet at this point and nowhere else. Thus a full maximal short period for a seed with projective cubic coset C has exactly one joint zero if w lies in C, and none otherwise. This complements [the index-one pairwise count](https://github.com/eliottcassidy2000/math/blob/d46a143655c063aa094159bd81a27c04729d52da/research/riemann-chan-pak-uniform-return-pairwise-zero-phases.md); no assertion is made about lifting these zeros through prime powers.
 
 ## Replay
 
