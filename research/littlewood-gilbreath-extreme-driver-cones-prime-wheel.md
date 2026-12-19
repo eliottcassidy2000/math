@@ -1,0 +1,17 @@
+# Extremal Gilbreath drivers force a two-gap cone
+
+The [two-maximal-driver criterion for the highest fold hole](https://github.com/eliottcassidy2000/abstract-structures/blob/d4d571815020a02c6755ad26fb3801475482e6ac/abstract-concepts/gilbreath-highest-hole-forces-leading-driver-pair.md) is about marked difference entries, not raw gaps. Here is an exact way to pass from extremal entries at arbitrary positive depth back to raw gaps on a locally bounded prime window.
+
+Let D be the adjacent absolute-difference operator and let the input lie in [m,M], with m<M. Write C=M-m. **Any occurrence of C at depth d>=1 forces all d+1 inputs in its dependency cone to be in {m,M}.** Moreover, on that cone the occurrence is exactly the binary Pascal XOR test at depth d, replacing m by 0 and M by 1. For two adjacent occurrences, take the union of their cones: this is a single two-letter word of length d+2 with both Pascal tests equal to one.
+
+Proof: shift the inputs by m, which leaves every positive row unchanged, and work on [0,C]. More generally a contiguous output word in {0,C} containing at least one C has only endpoint preimages. A C fixes the two adjacent inputs to opposite endpoints. A neighboring zero propagates that known value by equality and a neighboring C propagates it by exchange. Hence the whole preimage is an endpoint word; it contains C because it had an exchange. Iterate. Conversely, differences on endpoint words are C times XOR, so the Pascal stencil gives the stated exact test. The two extremes alone do not force a hit: it matters which endpoints occur at the named odd-binomial positions.
+
+## Unconditional prime restrictions
+
+Take the inputs to be half-gaps of odd primes, so an endpoint x advances the prime by 2x.
+
+- If an odd prime ell has m=M mod ell nonzero and the initial prime exceeds ell, an extremal cone cannot contain ell-1 or more raw half-gaps: the ell consecutive prime vertices would occupy every residue class. Thus C is absent at depths d>=max(1,ell-2); two adjacent C's at positive depth are absent whenever d+2>=ell-1.
+- If neither m nor M is divisible by 3, C is absent at every depth d>=2 once the starting prime exceeds 3. If their residues agree, the first bullet already excludes depth 1. If they differ, no two consecutive half-gaps in the endpoint cone may have the same residue: three vertices with two equal nonzero steps mod 3 necessarily hit zero. So the entire cone alternates m,M. Its first difference row is constant C, and all further rows are zero, a contradiction. The depth threshold in this latter case cannot be lowered uniformly: the consecutive primes 7,11,13 have half-gaps 2,1 and attain C=1 at depth 1.
+- In particular any local ordinary gap cap 8 on a prime window starting above 3 gives a half-difference cap **2** at every positive depth: the candidate 3 can only descend from endpoints 1 and 4, which have the same nonzero residue mod 3. This constrains the named diagonal entries, not just the raw gaps. It does not say that actual prime tails have a global gap cap or that smaller holes cannot occur.
+
+The extremal inverse step retains exact positions, as the [Rule 180 conditional location law](https://github.com/eliottcassidy2000/math/blob/ad3e0f518672246b4bb644bd853aede4bb0ccdad/research/heraclitus-rule180-marked-poisson-locations.md) does for its very different model. The concrete next test is to price the first interior raw half-gap needed by a near-extremal cone. No stochastic independence of the actual prime signs is used.
