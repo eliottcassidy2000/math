@@ -26,3 +26,16 @@ The finite mod-p^N joint proportion for a uniformly chosen admissible ratio is a
 Consequently the mean excess is at most p^−N Pr(R≥ceil((N−1)/3)). The independent geometric law for h and the simple-root decay for e give Pr(R≥m)≤p^−m E[p^floor(e/2)]=O_p(p^−m). For the matching lower bound restrict to e=0 and h=ceil(N/3). This stratum has measure comparable to p^−N/3. In each such fiber the zero cylinder certainly appears at level N but its limiting occupied mass is C_even·p^(−3h), at most C_even·p^−N with C_even<1. Thus its excess is at least (1−C_even)p^−N. Combining both sides proves the stated rate, not just convergence by compactness.
 
 The finite image is the reduction of the p-adic image because the normalization uses units at every admissible ratio, and integer lifts of finite parameter choices already realize the same first N digits. The nonadmissible denominator classes are deliberately not counted. This is a local same-indices/zero-norm statistic, not a prevalence result for global paired figurate representations.
+
+## Exact four-level check at 7
+
+Enumerate the admissible k and all w modulo 7^N, and cache the image size of z³+Bz for each encountered B. This independently gives the following integer counts (congruent ratio classes counted separately):
+
+| N | admissible joint triples | total triples with admissible ratio |
+|---:|---:|---:|
+| 1 | 174 | 294 |
+| 2 | 54390 | 100842 |
+| 3 | 18544638 | 34588806 |
+| 4 | 6358333002 | 11863960458 |
+
+The four finite proportions are about 0.591836735, 0.539358601, 0.536145654, 0.535936800. The limiting fraction is 1350979/2520900.
