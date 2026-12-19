@@ -22,3 +22,29 @@ The actual witness at prime 2339 is the m=4, D₀=4 test. Its first localized ap
 This highlights why a recurrence that assumes localization cannot declare full merger at the first cold site.
 
 Archive moves: the Pythagorean two-tape wedge supplies the exact distance fold, the named cell boundary keeps first cooling distinct from rejoining, and modular seam gluing quantizes changes by lcm(2,m).
+
+## Constructive replay
+
+```js
+const add=(x,h)=>{
+  const z=[h];for(const v of x)z.push(h=Math.abs(h-v));return z;
+};
+let tests=0;
+for(let m=2;m<=30;m++){
+  let g=m%2?2*m:m, delta=g*Math.ceil(4/g);
+  for(let c=1;c<=24;c++){
+    let D0=g*c,k=1,X=[2*D0+20,2,2+D0/2,5],Y=[X[0],2+D0,X[2],X[3]];
+    let T=1+Math.floor((D0-g)/delta);
+    for(let t=0;t<T;t++){
+      let a=Math.min(X[k],Y[k]),b=Math.max(X[k],Y[k]);
+      let u=t===0?b+2:a+delta/2;
+      const h=X.slice(0,k).reduce((s,x)=>s+x,0)+u;
+      X=add(X,h);Y=add(Y,h);k++;
+      if(X.some((x,i)=>i===k?x===Y[i]||x<2||Y[i]<2||(x-Y[i])%m:x!==Y[i])
+        ||Math.max(...X)!==Math.max(...Y))throw Error([m,c,t]);
+      tests++;
+    }
+  }
+}
+if(tests!==8556)throw Error(tests);
+```
