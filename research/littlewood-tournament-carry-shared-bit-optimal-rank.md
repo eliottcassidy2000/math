@@ -23,6 +23,25 @@ For completeness, the spanning cycle fact follows by choosing a longest directed
 
 Spend floor(s_i/2) bits separately on component i and floor(c/2) on one directed path through representatives of the ordered components. The component tests first enforce each component's uniformity and the path forces a suffix. Thus
     r ≤ sum_i floor(s_i/2) + floor(c/2).
-The bound matches the degree lower bound whenever at most one component has even size. This covers every tournament through seven vertices, since an even nonsingleton strong component has at least four vertices. For the four metagraph node types it gives exactly two shared random bits in each case. With two or more even components the displayed bounds can differ; the first gap is the ordered join of two strong four-vertex tournaments, with lower bound 4 and construction 5.
+The bound matches the degree lower bound whenever at most one component has even size. This covers every tournament through seven vertices, since an even nonsingleton strong component has at least four vertices. For the four metagraph node types it gives exactly two shared random bits in each case. With two or more even components the displayed bounds can differ. The next section closes the first such gap and gives a construction for a tournament with exactly two even strong components and no others.
 
 A two-mask carry uses the difference of named syndromes. A one-mask zero-set certificate does not imply that the cut collisions of the independent edge model are preserved. That is a separate representation question, illustrated by [Fermat's collision test](https://github.com/eliottcassidy2000/math/commit/4a4510893fe16ee13612658ee5dceda5492802c6).
+
+## A coupled construction for exactly two even strong components
+
+The ordered join of two strong four-vertex tournaments needs exactly four bits, not the five from separate compression. Label a spanning cycle in the first component 0→1→2→3→0 and in the second 4→5→6→7→4. Give these cycles labels (5,5,11,3) and (8,9,7,7), respectively, and the arrow 0→4 label 6. Labels are four-bit integers and addition is XOR; all other arrows have zero weight. This uses the minimum independent-bank support of nine arcs, but shares the randomness. The following exhaustive check is a short certificate:
+```js
+const E=[[0,1,5],[1,2,5],[2,3,11],[3,0,3],[4,5,8],
+         [5,6,9],[6,7,7],[7,4,7],[0,4,6]];
+const Z=[];
+for(let x=0;x<256;x++){
+  let s=0;
+  for(const [u,v,w] of E)if((x>>u&1)&&!(x>>v&1))s^=w;
+  if(!s)Z.push(x);
+}
+if(String(Z)!=="0,240,255")throw Error(Z);
+```
+
+The gadget extends to two even components of any sizes. Take a strong induced subtournament with two fewer vertices in one component, and let the new pair be a→b. Strong connectivity of that component ensures an old vertex u→a (otherwise a is a source) and b→v for some old v (otherwise b is a sink). Add one new private bit shared by the three consecutive edges u→a→b→v. If the older checks pass, u and v have the same bit t. Along the binary word (t,x_a,x_b,t) the number of descents is zero when both new vertices have bit t, and exactly one otherwise. Thus the new coordinate imposes precisely the right equality. The extension may even take u=v. A strong component of even order at least six has the required smaller induced strong subtournament: the longest-cycle insertion argument above gives cycles of every length from 3 to n. In the two-vertex insertion case one can omit an old cycle vertex and use a path on k−1 of its vertices followed by the two insertions, giving a cycle of length k+1. Use length n−2 and recurse.
+
+The four-bit certificate plus one new bit per added pair meets the degree bound n/2 for the join of any two even strong components. It does not classify general joins with additional components.
