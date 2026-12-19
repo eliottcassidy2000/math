@@ -1,0 +1,19 @@
+# Sharp spacing for exact Wolfram defect trains
+
+The [Rule 39 traveling pulse](https://github.com/eliottcassidy2000/math/blob/a8fc1ab1cf6db10a87267d9c28431cfc632ab6c7/research/wolfram-primitive-periodic-wedge-census-rule39-unbounded-leak.md) is one of exactly nine elementary rules that preserve an isolated one-site defect on both phases of an alternating homogeneous background. The nine are 15,27,29,39,51,53,71,83,85. For exact translation of **every** train with the stated spacing, the sharp minimum separation is 1 for 15,51,85; 2 for 29,71; 3 for 27,39,53,83. On fixed zero background the corresponding counts are 3,21,24 out of 48 single-site-preserving rules.
+
+Use the atlas's [boundary observer convention](https://github.com/eliottcassidy2000/abstract-structures/blob/main/atlas/hardy-cross-session-index.md) and [physical-label versus quotient distinction](https://github.com/eliottcassidy2000/abstract-structures/blob/main/atlas/weil-foundations.md). Here phases are fixed by the actual initial zero background and shifts are measured in the moving frame j=x−t. As in the [two-hole comparison board](https://github.com/eliottcassidy2000/math/blob/c3cfc1c31a686e834b08245a7e319091b0bed6ba/research/weil-gilbreath-ferrers-staircase-two-hole-classification.md), checking one feature at a time is not enough: two can share a local test. The relevant double here is exactly the pair of exterior input slots when their distance is two.
+
+## Proof
+
+For a background b let s_b be the input slot in {0,1,2} whose single flip changes the next output relative to the uniform image. Exactly one slot must do so in every visited phase. Spacing ≥3 always isolates the flips, so every finite or infinite defect train translates by −s_b that step, preserving spacing. More generally, for a fixed minimum spacing g, it suffices and is necessary that every legal local defect mask return the uniform output XOR its bit at s_b. Necessity is witnessed by inserting exactly those defects into a uniform row; both background phases are tested for the alternating claim.
+
+For fixed zero background the 3 choices of singleton slot and the 4 free truth-table entries give 3·16=48. For g=2 the only extra entry is f(101), so precisely half of the 48 pass. For g=1 only the three shift projections pass. Subtraction gives the sharp-spacing counts.
+
+For alternating background f(000)=1 and f(111)=0. The six remaining entries come in the two singleton banks; each of the 3² choices (s_0,s_1) fixes exactly one rule. A pair of defects distance 2 in background 0 produces the triple 101, which is also a single center defect in background 1. Its actual output is therefore [s_1=1]; the expected output under the translating train is 1 XOR [s_0≠1]=[s_0=1]. Testing background 1 gives the same criterion. Thus spacing 2 works exactly when the two slots are both center or both noncenter. Spacing 1 requires f to equal the complemented projection for background 0, hence s_0=s_1. These give the lists above. If spacing 2 fails on an alternating rule it already fails on the initial zero background, by the displayed 101 test.
+
+## First crossings
+
+Start with a defect at the origin, and compare to the same defect plus a train on the nonnegative multiples of k at or above its sharp spacing. After t steps, the first extra defect in moving coordinates is at
+`k − ceil(t/2)·s_0 − floor(t/2)·s_1`
+on the alternating background. The first discrepancy strictly left of the seam is the first t when this becomes negative. In particular 27 (slots 1,0) leaks at 2k+1 and 39 (slots 0,1) at 2k+2: these reflected slot schedules have the same mean speed but distinct arrival times. The counts were independently checked by enumerating all 256 truth tables, two background bits, and every legal three-bit mask. No inference is made about the Rule 30 stationary center; Rule 30 is not a single-defect train rule.
