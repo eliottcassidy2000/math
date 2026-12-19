@@ -1,0 +1,11 @@
+# The dyadic Petersen orbit: one omitted prime index suffices
+
+Use the [full binary polynomial bank](https://github.com/eliottcassidy2000/math/blob/321b27ae01db8546b70d2511d4cc1dd5b6352612/research/petersen-truncated-frobenius-orbit-exact-dyadic-degree.md), whose 31 tests say that the residue has degree greater than four over F₂. Instead of a finite prefix of exponent indices, allow an infinite multiplicative semigroup: all positive integers whose prime factors are in a chosen set P. The residue field is F_(2^f), with f≥5.
+
+Write M=2^f−1 and L=lcm_{1≤j≤4}(2^gcd(f,j)−1). For a primitive residue x, the semigroup survives if and only if for each j at least one prime factor of M/(2^gcd(f,j)−1) is omitted from P. Indeed a power x^n fails in that subfield precisely when the displayed divisor divides n, and n with this property is allowed iff the divisor's entire prime support is in P. A nonprimitive x never improves the test: each bad exponent divisor for x divides the corresponding divisor for a primitive element.
+
+In particular omitting just one prime index q works iff q divides M/L. This follows by taking the gcd of the four bad exponent divisors. Such q always exists: L is 1 or 7 for odd f (with 7 iff 3|f), 3 or 21 if f≡2 mod 4 (with 21 iff 3|f), and 15 or 105 if 4|f (with 105 iff 3|f). The only f≥5 with M≤105 are 5 and 6, with M/L respectively 31 and 3. In fact a residue of order q^v_q(M) is enough: its order contains a higher q-power than the order of any forbidden subfield. Thus *one prime index is both necessary and sufficient at the prime 2*, at every residue degree f≥5. Do not confuse q with the residue characteristic: q is necessarily odd, so the actual characteristic-two Frobenius remains available.
+
+Examples: at f=5 the only one-index omission is 31. At f=6 it is 3; at f=7 it is 127; at f=8 it is 17. At f=12 it may be either 3 or 13. A fixed omitted index 3 works exactly for 6|f: f must be even for 3|M, the factor of 3 in L has valuation one, and v₃(2^f−1)=1+v₃(f/2) for even f.
+
+This is a local semigroup classification of residue tests, not a single algebraic parameter or arithmetic full-Frobenius descent. It differs from a finite horizon: for instance f=8 has first failure at exponent 17 for a primitive residue, yet arbitrarily large exponent indices are permitted if they have no factor 17.
