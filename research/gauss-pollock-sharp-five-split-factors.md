@@ -25,3 +25,9 @@ Use π=(17+u)/2, norm 73, so π/π̄=(143+17u)/146. For a=2·73ᵉ, unique facto
 |5|21952396800|132676581952|
 
 The four failures certify sharpness, not merely a phase approximation. For mixed primes, the same test uses the bounded integer lattice of transfer counts −v_p(a)≤j_p≤v_p(a); this open angular sector is an exact criterion even when there are fewer than five factors. The result addresses one boundary shell of one Pollock chart, not arbitrary target integers.
+
+## Sharp mixed-profile refinement
+
+After [Riemann's parallel single-prime proof and square-lattice comparison](riemann-pollock-hexagonal-boundary-five-transfers.md), one can classify precisely which exponent profiles guarantee success independently of the split primes. Put M=∏(e_p+1), over p≡1 mod 3. Use all M phase sums in the exponent box 0≤j_p≤e_p. They are distinct by unique factorization, and every pairwise difference is available at the vertical starting point. If M≥6 the same shortest-gap proof applies, with the same index bound. In particular three different split primes suffice, as do one double and one single.
+
+For M<6 the only profiles are the empty profile, a single prime of exponent 1–4, and two distinct primes with exponent 1 each. The empty profile has only the vertical unit orbit. The single-prime failures use 73 as above. For the two-prime failure take a=2·19·181. Use normalized rotations (13+8u)/19 and (157+52u)/181; these come from π=4+u and π=13+2u. Up to sign the possible nonzero transfers are the two singles, their sum, and their difference. The same minimum-|x| formula gives respectively 45/38, 936/362, 10251/6878, and 10440/6878, all >1. Thus M≥6 is an exact **prime-independent guarantee**, not a necessary condition for a named a (7·13 is a successful named pair).
