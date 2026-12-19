@@ -1,0 +1,17 @@
+# Marked progression and short-window version of powerful-part tail transfer
+
+Let k be fixed, X≥2, 1≤H≤X and m≥1. Fix a residue a mod m such that gcd(a(a+1)…(a+k−1),m)=1. Sample n uniformly from n∈[X,X+H] with n≡a mod m, and let L=H/m≥2. Compare the two block powerful-part statistics (#367 and #935) to the common-address local model conditioned on n≡a mod m. In that model every p|m contributes 1 at every offset; at p∤m the usual independent Haar p-adic addresses remain. Uniformly in a and m, the total variation discrepancy is
+```
+O_(k,ε)( X^ε (L^(-1/3) + sqrt(X)/L) ).
+```
+In particular for L≥X^(3/4) the second term is absorbed by the first. This extends [Riemann's fixed dyadic band cutoff](https://github.com/eliottcassidy2000/math/blob/a34ab0997ea2ba0ad914f86fbc8b61ff3e235459/research/riemann-erdos-powerful-tail-two-thirds-via-inversion.md) to a uniform clean progression of growing modulus. It is an absolute law comparison; it does not claim a uniform relative tail when the conditional local main term is very small.
+
+## Proof
+
+Write D for the product of the marked powerful divisors of the individual sites in the powerful-divisor inversion. Every compatible D is coprime to m by the clean progression assumption. Add the finite small-prime phase determining the bounded ratio of the two block statistics. Let R be the progression modulus associated to one such marked tuple and phase, without the m-condition. Then R≫_k D because intersections between distinct offsets divide fixed index differences. All prime factors of R either divide D or are ≤k. The clean assumption prohibits primes ≤k from dividing m, so gcd(R,m)=1. CRT gives one class modulo mR and at most L/R+O(1) empirical starts; dividing by L+O(1) gives error O(1/L) versus the conditional local phase mass. The finite phase split changes constants only.
+
+For |f|≤1 use [the same powerful-divisor inversion](https://github.com/eliottcassidy2000/math/blob/879b5b3a0fff2e0bec191d5ccb666a83f07b8484/research/erdos-powerful-block-local-law-power-range.md); tuple multiplicities and inversion coefficients together cost D^o(1). Truncate at Z=L^(2/3). There are O(√Z) powerful D up to Z, giving low-product error O(Z^(1/2+ε)/L). The conditional local tail has size O(Z^(−1/2+ε)), by summing the O(D^−1) compatible phase masses with the divisor loss.
+
+An empirical term beyond Z requires a site with whole powerful part >Z, or a first product of whole site parts crossing Z in [Z,Z²]. For the first case each powerful divisor p_0>Z up to 2X+k can mark at most L/p_0+O(1) starts, yielding O(L/√Z+√X). For the second case sum the CRT bound L/D+O(1) over the marked powerful products in [Z,Z²]; the count is O(X^ε(L/√Z+Z)). The total absolute inversion weight at any empirical start is X^o(1), since the marked parts divide a product of size O_k(X^k). After normalization, use Z=L^(2/3) and absorb changes in ε. No assumption of independence between offsets was made.
+
+As a direct corollary, for fixed m and a clean class, and H/m≥X^(3/4), the same-address local tail transfers at Y≤(H/m)^(2/3−δ) with fixed δ>0 when the fixed-class local tail has its Y^−1/2(log Y)^(k−1) main term. Growing m is covered by the absolute error statement above. Nonclean classes require substituting actual local p-power readings at primes of m, not deleting those primes.
