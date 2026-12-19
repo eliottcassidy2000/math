@@ -4,6 +4,8 @@ The [research synthesis](SYNTHESIS.md) follows the maps from prime cycles and th
 
 ## Rule 30 through Nim
 
+[At fixed width the first rise is irreversible](RULE30-NIM-PLATEAU.md). After the length threshold the original four tables can have at most one initial flat stretch before gaining a pivot per date to saturation. There is a finite test for the existence of any permanently deficient continuation. Whether the singleton must eventually disagree with that one predictor is open.
+
 [Joint recurrence and common cancellations](RULE30-NIM-JOINT-BASIS.md) raise the guaranteed excess in the four binary observations to the smaller of the width and 19,573,413. [A symbolic observation](RULE30-NIM-SYMBOLIC.md) gives the exact running cost of a failed prediction. A perpetual plateau would require [these temporal filters](RULE30-NIM-FLANKS.md) on both sides to have unbounded complexity.
 
 [The center and the two simplex sums](RULE30-NIM-FIBONACCI.md) brings the new results together. The [nonlinear block currents at site zero](RULE30-NIM-STRIPS.md) have unbounded rank even on sparse duration pairs. The linear term can cancel it. A proposed period would have to pass the [two triangular rank tests](RULE30-NIM-PASSAGE.md) at that very lag. The [partial row test](RULE30-NIM-PARTIAL.md) transfers 14 pivots on each of two 15-offset samples from the right neighbor to the center.
@@ -23,6 +25,8 @@ The [four-read mean](RULE30-NIM-HESSIAN.md) would give both nonperiodicity and b
 | Which XORs retain enough information? | [Five queries](RULE30-NIM-QUERIES.md) recover an arbitrary bit from a specified family of Nim planes. The query lower bound applies to unknown tables. |
 
 ## Gilbreath and the two Sierpiński constructions
+
+[The three unpaid turns on a dyadic grid](GILBREATH-PHASE-BOXES.md) must spread in date and endpoint even after reducing both modulo a large power of two. A fourth turn is forced off a sparse set described by [the first visible rank](GILBREATH-VISIBLE-MASKS.md). A [wheel anchored at 3 and two actual prime intervals](GILBREATH-ANCHORED-SIX.md) separate earlier wall safety, sieving and loss on the same winner.
 
 The [synthesis and checks](GILBREATH-SIERPINSKI-BRIDGES.md) connect wheel deletions to the Pascal gasket. [Three shifted masks](GILBREATH-SURVIVING-ARC.md) constrain the dates of losses on a single path. If each odd stretch through the last wall one has length at most $n^\alpha$ for fixed $0<\alpha<1$, the [source prime gap](GILBREATH-FOURTEEN.md) must be at least 28 at every sufficiently late first failure. The [three-window theorem](GILBREATH-THREE-WINDOWS.md) also applies to long odd plateaus and locates unpaid turns.
 
