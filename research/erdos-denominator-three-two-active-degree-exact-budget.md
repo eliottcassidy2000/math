@@ -1,0 +1,13 @@
+# Two active degrees clear denominator three at exact cost k(k−1)/3
+
+Extend the [six-site erasure theorem](https://github.com/eliottcassidy2000/math/blob/7623970b02ea8f8b30d5efbab8cd9947c9d6d3aa/research/gauss-erdos-degree-specific-denominator-three-ten-deletions.md) to general even width k, in the class of repairs changing at most two degrees. Keep M=J−I on four channels, integral initial half-load u with Σu≡1 mod 3, and all entries of M⁻¹u greater than 2. Only allow deletions that preserve the old comparison optimum value. For k divisible by six the exact minimum is k(k−1)/3; for other positive even widths no two-active-degree repair exists. All pair graphs start complete. This does not assert optimality when three or four degrees move.
+
+The two adjustment vectors must be sign-symmetric, by the tight fractional perfect matching argument: every vertex is incident to a tight edge and matching weight balances the total multiplicities of +a and −a for each a. If one vector has t residues of each sign modulo three, it has k−2t zeros. The required coordinatewise sum is 2 modulo three. The second vector therefore has t residue-1 entries, k−2t residue-2 entries, and t zeros. Symmetry forces t=k/3. One active degree cannot give the nonzero constant residue.
+
+For either vector, write b for the number of positive entries, so t≤b≤k/2. Exactly t positive magnitudes are nonzero mod 3, and b−t are divisible by 3; their cross pairs of magnitudes are distinct. The strict negative edge count is therefore at least
+```
+binom(b,2)+b(k−2b)+t(b−t).
+```
+Indeed this counts negative-negative and negative-zero pairs, and at least one negative-positive pair for each cross pair of magnitudes, by sign symmetry. This is concave in b, so its minimum is at t or k/2. Write k=6s, t=2s. The two costs are 6s²−s and (13s²−3s)/2, and the former is no larger since their difference is s(s−1)/2. Hence the two vectors together cost at least 12s²−2s=k(k−1)/3.
+
+For equality divide the vertices into three equal groups. On those groups the vectors have constants (0,+1,−1) and (−1,+1,0). Delete just the negative-sum edges in each degree. A tight perfect matching remains in both graphs by pairing positives with negatives and pairing the even number of zeros. This certifies the old value, and the adjustment sums are 2 mod 3 at each site, making the resulting masses integral. Each coordinate of the mass vector changes by less than 2, by M⁻¹=J/3−I, so positivity is preserved. The formula recovers ten at k=6 and gives forty-four at k=12. This is a named pair bank result, not an integer start in the original Erdős problem.
