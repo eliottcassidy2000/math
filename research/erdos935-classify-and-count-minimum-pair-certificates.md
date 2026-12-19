@@ -1,0 +1,14 @@
+# Classify and count the smallest pair-erasure certificates
+
+The [strict Hall test](https://github.com/eliottcassidy2000/math/blob/ccfbf7db0abf6e7be432462de26d8e4937f89c80/research/erdos935-pair-erasure-strict-hall-denominator-criterion.md) gives the minimum size of a pair bank preserving uniqueness. It also identifies **all** banks attaining that size, and their exact number on named sites.
+
+For k=3 or k≥5, a k-edge graph preserves uniqueness exactly when it is a disjoint union of odd cycles. Strict Hall on singleton sets forces degree at least two. With k edges the average degree is two, so every vertex has degree two. An even cycle has a tight independent set, whereas an odd cycle has strict Hall; the property is componentwise. At k=4 the unique minimum bank is the full K4, as in the preceding theorem. At k=2 no bank preserves uniqueness.
+
+Additionally the smallest banks preserving just the optimum **value** are exactly a perfect matching when k is even and a triangle plus a matching on the other k−3 vertices when k is odd (k≥3). Weak Hall forces no isolated vertices. For even k, k/2 edges are necessary by the degree sum and force a perfect matching. For odd k, (k+1)/2 edges would force one degree-two vertex with two degree-one neighbors, a P3 component that fails weak Hall. With (k+3)/2 edges, the total excess degree above one is three. No vertex may have two leaf neighbors under weak Hall. Every component with only two vertices uses no excess; any larger component has positive excess. A tree larger than an edge and having at most three excess degrees has at most five vertices, because a tree on v vertices has excess v−2. The only possible such tree components satisfying weak Hall are P4: odd-order trees have an independent shore larger than its neighbor shore, and any nonpath four-vertex tree has two leaf neighbors at one vertex. A P4 spends two excess and cannot be complemented by a weak-Hall component spending just one (which would be P3). A cyclic component has excess at least its number of vertices, so with exactly three excess it must be a triangle. This gives the claimed classification and both constructions satisfy weak Hall.
+
+The named uniqueness-bank counts have exponential generating function
+```
+exp( sum_(j odd, j>=3) z^j/(2j) )
+= exp(-z/2) ((1+z)/(1-z))^(1/4).
+```
+Indeed each undirected j-cycle on a fixed j-set has (j−1)!/2 orders; summing over disjoint unordered cycles gives the exponential. Thus the number at ordinary k is k! times the kth coefficient, with the exceptional k=4 count 1 supplied separately. The named value-bank counts are (k−1)!! for even k and binom(k,3)(k−4)!! for odd k, with (−1)!!=1. With different comparison degrees the choices are independent under the strict/weak Hall theorem, so the counts multiply, including the exceptional sizes. These are model-level pair-bank results, not a solution of the pointwise Erdős problem.
