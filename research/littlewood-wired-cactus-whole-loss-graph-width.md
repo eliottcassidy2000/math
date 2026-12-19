@@ -21,3 +21,11 @@ A zero coordinate cannot first move at width B unless k_i b≤L, since any newly
 With k_i=k and b≤D, the cheapest increase acts on a largest positive c_i. The worst possible sum of the other coordinates is (m−1)(b−1), so b is sufficient when m(b−1)+1≤D; b=1 has no positive vector below b, and D=0 gives only b=0. If b≥2 and that bound fails, choose one c_i=b−1 and distribute D−b+1 among the others at caps b−1. The total is D, and no positive coordinate can be raised. If b>D, condition 1 fails. This gives the closed form.
 
 Exact breadth-first connectivity matched the criterion in 957 cases, including mixed square–hexagon and hexagon–octagon boards, at p=2,3 and a=1,2,3. This is an arithmetic graph of feasible allocations. It is not a VOA construction. The useful first-hit analogue is that an endpoint certificate does not tell you whether *every* legal interior starting state can reach it under the same width and cap.
+
+## Bit-polynomial threshold and explicit obstruction
+
+Independently, [Cauchy obtained the same full connectivity criterion](https://github.com/eliottcassidy2000/math/blob/12bcb34cec84cc8fa918d52d15a83196ca28ab27/research/cauchy-wired-cactus-entire-loss-graph-width.md). It need not be implemented by scanning all charge vectors. Put H=aΣk_i (so cap L can be clamped to H). For each possible obstructing total t=1,...,L, set R=L−t. A coordinate is either zero or may range from 1 through b−1−floor(R/k_i), since then and only then its promotion costs more than R. In other words choose
+```
+0 ≤ c_i ≤ max(0,b−1−floor((L−t)/k_i)),     Σ k_i c_i = t.
+```
+This is bounded subset sum, with integer target at most H. For each weight k_i and each residue modulo it, compute the next reachability array by a Boolean sliding window of the permissible length. This costs O(m H) per t, O(m H²) for a trial b, and O(m H² log(a+1)) for the exact width by monotonicity (apart from elementary integer arithmetic). The bound is polynomial in the explicit graph size and the bit length of P; neither the number of states nor the numerical value of P enters. For a failed test, backtracking the chosen c_i and taking z_i=p^(a−c_i) at positive coordinates gives a concrete separated state. The bounded-sum test agreed with direct charge-vector enumeration in 840 trials.
