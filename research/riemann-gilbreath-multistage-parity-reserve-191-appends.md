@@ -104,3 +104,25 @@ if(cut[t]===undefined||r<cut[t]){cut[t]=r;hist[t]=[...hist[s],[k,r,count(s,a,r),
 return {n,D,best:best.sort((a,b)=>b.total-a.total).slice(0,10)};}
 const R=find();if(R.best[0].total!==248)throw Error("failure");console.log(R.best[0]);
 ```
+
+## Update: a sharper three-column integer price reaches 249
+
+The width-three hot-strip graph at height cap 64 has 65³=274,625 states. Its exact maximum number of boundary pulses while still hot is **126**, not the sufficient upper bound 129 used above. State evolution uses the two possible boundary bits, charges one for a 1, and only counts paths ending in a hot state. Start with zero at hot states and a negative sentinel at cold states; repeatedly take the maximum of the current bound and the two successor values plus their pulse charges. Hot values are never negative, so a cold successor cannot improve them. Every positive update is justified by a finite path, and once stable, induction on path length gives an upper bound on every finite hot path. The replay stabilizes after 65 sweeps. Width two similarly has exact maximum 125 (64 sweeps), although the following winning schedule needs only the width-three improvement.
+
+```js
+function hot(d,H){
+const q=H+1,N=q**d,ff=new Int32Array(N).fill(-1),ft=new Int32Array(N).fill(-1),v=new Int16Array(N).fill(-1000);
+for(let idx=0;idx<N;idx++){let id=idx,b=0,k=1,t=0,h=0;for(let j=0;j<d;j++){const z=id%q;id=(id/q)|0;if(z>=2)h=1;t+=Math.abs(z-b)*k;k*=q;b=z;}if(!h)continue;v[idx]=0;ff[idx]=t;ft[idx]=t+(idx%q? -1:1);}
+let passes=0;
+while(true){passes++;let change=false;for(let i=0;i<N;i++)if(ff[i]>=0){let x=Math.max(v[i],v[ff[i]],1+v[ft[i]]);if(x>v[i]){v[i]=x;change=true;}}if(!change)break;}
+let m=0;for(let x of v)m=Math.max(m,x);return [d,H,m,N,passes];}
+console.log(hot(3,64)); // [3,64,126,274625,65]
+```
+
+For a concrete 249 certificate, follow the schedule below, then append a final batch of 15. At cumulative 231 the width-three stage uses **127** guaranteed pulses at relative cutoff 24,452, enough under the exact 126 threshold. After 234 appends there are at least **621** pulses, enough for the last 15 at the unchanged price 615. The old 248 ceiling remains correct for its old sufficient prices; it does not apply after this integer threshold update.
+
+```json
+[[7,559,276,275],[7,1164,276,275],[7,1773,276,275],[15,3149,616,615],[15,4578,616,615],[15,6026,616,615],[15,7532,616,615],[15,9045,616,615],[15,10575,616,615],[15,12151,616,615],[15,13763,616,615],[15,15450,616,615],[15,17099,616,615],[15,18843,616,615],[15,20492,616,615],[15,22207,616,615],[15,23944,616,615],[3,24452,127,126]]
+```
+
+The earlier full-parity replay can verify this by substituting `k===3?126:k===2?125:` at the start of the price expression. For the winning route every intermediate cutoff is below the original suffix length, so no extension of the search horizon is needed to verify that route. The outcome is a 249-step guarantee at this checkpoint, not a claim about what happens at 250 or on unrestricted primes.
