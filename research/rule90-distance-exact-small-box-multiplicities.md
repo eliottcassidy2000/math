@@ -1,0 +1,11 @@
+# The low-mass end of Rule 90's distance marginal is a totient count
+
+The [distance carry matrices](https://github.com/eliottcassidy2000/math/blob/46226a408ab132562daf423b2e3b54708b2c7a4b/research/rule90-strip-distance-marginal-carry-collision.md) give an exact complementary result to the [Fibonacci maximum](https://github.com/eliottcassidy2000/math/blob/c1bc2f24e8fa3e6e1f368f199aaa89b0cec396ea/research/rule90-distance-all-integer-collision-moments-and-fibonacci-max.md). For any integer k≥1 and dyadic depth n≥k−1, there are exactly **φ(k)** distance boxes having mass k/3^n. The deadline k−1 is sharp for k≥2. In particular the unique least-mass box is the all-zero binary prefix, and the one-sided dyadic exponent at distance zero is log₂3.
+
+## Proof
+
+Read the box address backwards, as in the tail-to-head carry transport. With the factor 3^(-n) set aside, start from row vector (1,1); bit 0 sends (a,b) to (a,a+b), and bit 1 sends it to (a+b,b). The first coordinate of the final vector is the mass numerator (the final carry is zero). The fair initial carry and conditioning on final carry zero cancel their factors of two.
+
+If the address has a 1, stop just before its last 1 in the backward reading. The preceding pair (a,b) is positive and coprime, and the new first coordinate is a+b. All remaining bits are zeros and preserve that coordinate. Conversely every ordered positive coprime pair (a,b) with a+b=k has a unique address from (1,1): subtract the smaller coordinate from the larger to invert the last bit, until reaching (1,1). Before the last 1, the pair sum starts at 2 and increases by at least one per bit, so its address has length at most k−2. Append the last 1 and sufficiently many zeros to make an n-bit address, which is possible for every n≥k−1. The bijection gives φ(k); for k=1 the sole address has no 1. The pair (1,k−1) takes k−2 operations and is unavailable at smaller depth, giving sharpness.
+
+This describes the opposite end of the mass spectrum from the heaviest box; unlike collision moments it counts exactly how many boxes carry each fixed small numerator. It is about the additive Rule 90 spatial marginal, not Rule 30 or actual prime gaps.
