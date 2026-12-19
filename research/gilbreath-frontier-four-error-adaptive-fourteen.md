@@ -1,0 +1,22 @@
+# Four wrong frontier reports: fourteen adaptive checks are sharp
+
+Use the [trusted-span full-wheel frontier](https://github.com/eliottcassidy2000/math/blob/20c94a084f03ec17bd4e4f5167c4c306821fddfa/research/shannon-gilbreath-frontier-three-four-errors-and-ceiling.md): cap ten, 46 gaps, span 292, all 43 named third-row reports supplied first. At most four reports may be wrong anywhere, including later physical reads. The task is to recognize the two reference tapes as one class. **Fourteen** adaptive extra reads are necessary and sufficient. Only the exact reference-row transcript attains fourteen; all others need at most thirteen. Compare the fixed budget of 32. Together with [Shannon's nine-check result](https://github.com/eliottcassidy2000/math/blob/725c641bd9bc2758711251b502761fffc8aad38e/research/shannon-gilbreath-frontier-three-error-adaptive-nine.md), the adaptive budgets are 0, 2, 5, 9, 14 for zero through four errors; five remain impossible in this physical-register model.
+
+## Lower bound
+
+The [exact-row proof](https://github.com/eliottcassidy2000/math/blob/4be3010da8fc1b2e21b01f501639fe6e186f6b3c/research/gilbreath-exact-row-three-four-lie-adaptive-budget.md) gives three rivals at third-row distance two and one at distance four, with disjoint physical supports relative to a single reference tape. Along the reference-answer path their remaining budgets require 3+3+3+1=10 reads. At the last such elimination the adversary switches to the surviving rival's answers; the reference still has all four of its errors, giving fourteen. This needs no minimax enumeration.
+
+## Exact upper and uniqueness of the hard transcript
+
+The [standalone replay](https://github.com/eliottcassidy2000/math/blob/73eb5d70a91a0e2c6773676d0d027bc48fed45b4/research/kaczynski_gilbreath_adaptive_four_faults.js) was run end-to-end. The size of the radius-eight set, broken down by third-row distance, is
+```
+distance:   0  1  2  3  4   5   6   7   8
+count:      2  0  5  5  7  13  23  22  51
+```
+The inverse enumerator maintains occupied wheel residues and the remaining span. Its admissible suffix bound is the exact minimum number of additional row discrepancies **ignoring the wheel**, computed from remaining span and the last three half-gaps. This cannot remove a legal tape. No outsider at distance more than eight can share a transcript with a reference in the four-error model.
+
+For each initially plausible report row, calculate a residual budget per candidate. If one state is no larger than another in every candidate's budget (absent tapes count as −1), the smaller state is no harder: any correct decision tree for the larger one also works for the smaller. For a reported value that equals no surviving true cell value, the successor is componentwise dominated by a successor reporting a true cell value under the same physical read. This applies both to the initial row and to the later queries; in the initial row one can simply restore the reference value at every such anomaly to obtain a dominating state. If all anomalies were generic, the state is already bounded by the exact-row budgets reduced by one, for which nine reads suffice.
+
+There are 2,196 ambiguous non-generic budget vectors and 242 maximal ones, including the exact row. Of the nonexact vectors, all are dominated by a nonexact maximal vector except one. All 241 nonexact maxima and that exception admit depth 13. The exact vector admits depth 14 and fails depth 13. The minimax recursion preserves the multiplicity of available distinct physical addresses with equivalent answer partitions. Its greedy disjoint-support lower pruning is sound: on a surviving target's answer path one must first kill the rivals with their separate remaining budgets, then the last rival can become the adversarial answer path. A positive certificate is still a decision tree that checks all nondominated successor answers, not a claim from the pruning heuristic.
+
+This uses the same [marked observation/gluing principle](https://github.com/eliottcassidy2000/abstract-structures/blob/main/cards/kaczynski-observation-gluing-atlas.md) as in the [one-error feedback bank](https://github.com/eliottcassidy2000/math/blob/c21077a8d83d2097e6e139b44251e6e7c13842a8/research/gilbreath-frontier-adaptive-lie-repair-two-reads.md): keep one allowance per candidate rather than pooling them. All results are finite readout statements, not prime adjacency.
