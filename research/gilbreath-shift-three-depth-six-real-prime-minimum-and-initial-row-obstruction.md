@@ -15,6 +15,10 @@ For the second word the normalized traces, beginning at depth one, are (1,1,1,1,
 
 To prove the lower bounds, exhaust positive words of the needed length with half-sum at most 44 or 40. Prune on the marked apex as soon as that prefix is known and on exhaustive small-prime residue occupancy. Recursing on the right boundary of each marked triangle reuses all differences without losing the marked first-depth condition. The relevant primes for admissibility are exactly the primes not exceeding the number of sites, since higher primes cannot be exhausted; 2 for odd starts is automatic. Starts below 13 are checked directly. Trial division of all integers in the two stated depth-six blocks verifies both the prime offsets and every composite interloper.
 
+## Three columns can align at depth three, with exact span 68
+
+At columns 0,3,6 the unique shortest admissible word is (1,2,1,6,5,6,3,4,5,1), span **68**. It is realized on consecutive primes starting at **214,988,152,361**. The first positive hot heights are 4,2,3. The replay below uses the same exhaustion and exact trial division. This contrasts with depth ≥4, where the (1,2,3,0) seam between each successive pair would require the middle mark to be simultaneously 0 and 1 three rows before the hit.
+
 ## If depth zero counts, the obstruction is absolute
 
 For actual prime half-gaps and shift three, a simultaneous first hot depth r≥3 is **impossible** if row zero must also be binary at the two marked positions. No finite cap or limit on large gaps is needed.
@@ -66,5 +70,17 @@ for(let i=0;P[i]<=13;i++)for(const r of [6,7]){
  for(let j=1;j<=r;j++){w=w.slice(1).map((x,k)=>Math.abs(x-w[k]));
    if(j<r?(w[0]>1||w[3]>1):(w[0]<2||w[3]<2))ok=false;}
  if(ok)throw Error("small-start exception");
+}
+const tri=find(3,34,34,10,false,[0,3,6]);
+if(tri.min!==68||tri.ans.length!==1)throw Error("triple minimum");
+const [tw]=tri.ans[0],TO=[0],TSTART=214988152361;
+for(const h of tw)TO.push(TO.at(-1)+2*h);
+for(let j=0;j<=68;j++)
+ if((least(TSTART+j)===TSTART+j)!==TO.includes(j))throw Error("triple prime block");
+for(let i=0;P[i]<=13;i++){
+ let w=P.slice(i+1,i+11).map((x,k)=>(x-P[i+k])/2),ok=true;
+ for(let j=1;j<=3;j++){w=w.slice(1).map((x,k)=>Math.abs(x-w[k]));
+ if([0,3,6].some(k=>j<3?w[k]>1:w[k]<2))ok=false;}
+ if(ok)throw Error("triple small start");
 }
 ```
