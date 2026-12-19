@@ -17,6 +17,10 @@ Then scan forward. A dynamic state is the *entire subset* of still reachable dan
 
 The all-panel binary reset for the zero-exact-read proof remains a separate check: measured colors alone bounded every row-64 value by one; the screens are used to exclude early-wall failures. Neither part claims those measured colors are a consequence of congruences.
 
+## How many banks attain the optimum?
+
+Exactly **3,684,143,232** distinct 25-cut banks attain the optimum. Every optimum contains cuts **30, 31, 38, 39, 44, 99, 217**, and 106 cuts occur in at least one optimum. To count without duplication, annotate each optimal-cost subset by the number of histories reaching it. On a cost tie add their counts, union their possible cuts and intersect their mandatory cuts. Every fixed screen bank has exactly one path through this deterministic subset graph, so the annotating counts enumerate banks, not internal nondeterministic fold histories. The seven cuts are mandatory among minimum-size banks, not necessarily among larger sufficient banks.
+
 ## Standalone exact replay
 
 ```js
@@ -53,14 +57,15 @@ function exactScreens(K=217,D=64){
   back.push([all,keep]);good=sources;widths.push(good.length);
  }
  if(good.length!==1||good[0]!==0)throw Error("initial reachability");
- const small=back.reverse(),stats=[];let dp=new Map([[1n,{cost:0,bank:[]}]]);
+ const small=back.reverse(),stats=[];let dp=new Map([[1n,{cost:0,bank:[],count:1n,or:0n,and:0n}]]);
  for(let n=0;n<K;n++){
   const [a,b]=small[n], out=new Map(), bits=a.map((_,k)=>1n<<BigInt(k));
+  function put(k,v){const cur=out.get(k);if(!cur||v.cost<cur.cost)out.set(k,v);else if(v.cost===cur.cost)out.set(k,{...cur,count:cur.count+v.count,or:cur.or|v.or,and:cur.and&v.and});}
   for(const [mask,r] of dp){
    let A=0n,B=0n;
    for(let k=0;k<bits.length;k++)if(mask&bits[k]){A|=a[k];B|=b[k];}
-   if(!out.has(A)||out.get(A).cost>r.cost)out.set(A,r);
-   if(!out.has(B)||out.get(B).cost>r.cost+1)out.set(B,{cost:r.cost+1,bank:[...r.bank,n+1]});
+   put(A,r);const bit=1n<<BigInt(n);
+   put(B,{cost:r.cost+1,bank:[...r.bank,n+1],count:r.count,or:r.or|bit,and:r.and|bit});
   }
   dp=out;stats.push(out.size);
   if(dp.size>1000000)throw Error("state count too large "+[n+1,dp.size]);
@@ -71,4 +76,6 @@ function exactScreens(K=217,D=64){
 const v=exactScreens();
 if(v.r.cost!==25||v.peak!==60485||v.total!==827461||v.width!==45||v.terminal!==12||
    v.r.bank.join()!=="25,30,31,38,39,44,60,76,88,96,97,99,106,148,151,152,156,170,184,185,191,194,202,216,217")throw Error("integer subset certificate");
+const cutlist=m=>Array.from({length:217},(_,i)=>i+1).filter(k=>(m>>BigInt(k-1))&1n);
+if(String(v.r.count)!=="3684143232"||cutlist(v.r.and).join()!=="30,31,38,39,44,99,217"||cutlist(v.r.or).length!==106)throw Error("optimal-bank census");
 ```
