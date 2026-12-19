@@ -1,6 +1,6 @@
 # The eleven-column incumbent survives five simultaneous replacements
 
-[Euler's two-column stability](./absolute-shtuka-projective-eleven-two-column-stability.md) can be extended all the way to **five replacement directions**. The eleven-column locked incumbent's product is 179,192,721,899,520,000. Any primitive frame retaining six of its directions has product at least that value, and every equality frame is equivalent under the integral unimodular group, individual signs and relabelling. Thus an unrestricted improvement must discard **at least six directions**. This is still not a global eleven-column optimum.
+[Euler's two-column stability](./absolute-shtuka-projective-eleven-two-column-stability.md) can be extended all the way to **five replacement directions**. The eleven-column locked incumbent's product is 179,192,721,899,520,000,000. Any primitive frame retaining six of its directions has product at least that value, and every equality frame is equivalent under the integral unimodular group, individual signs and relabelling. Thus an unrestricted improvement must discard **at least six directions**. This is still not a global eleven-column optimum.
 
 ## Complete search with no unit-pair assumption on the retained frame
 
