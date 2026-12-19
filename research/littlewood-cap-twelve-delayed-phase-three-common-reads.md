@@ -127,3 +127,29 @@ function banks(k,B){
 banks(0,forced);
 if(D.length!==7||count!==2560)throw Error("pool census");
 ```
+
+## Known physical erasures: 24 sites are necessary and sufficient for one
+
+Suppose the unavailable site is known before the audit starts. Both exact deadlines and the three-read delay must still hold. The minimum robust installed pool is **24 physical sites** for one erasure, and even all 165 sites cannot tolerate arbitrary two erasures.
+
+For the lower bound there are twelve disjoint physically marked sets, each necessary: the four forced cut classes, the seven disjoint difference supports not hit by them, and the remaining sites. The last claim needs a separate check: giving the decoder every site in the first eleven sets still fails the three-read test. Thus each of the twelve sets must contain at least two installed sites, or an erasure can remove it entirely. The class of site 86 consists of just 78 and 86, so two erasures can always kill a mandatory class.
+
+For an upper bound choose two equivalent physical sites in each class of the following successful minimum cut bank: 90,86,129,52,31,134,11,25,65,156,147,104. One choice of pairs is
+```
+(74,76), (78,86), (112,114), (35,40),
+(30,31), (133,134), (6,11), (15,16),
+(60,65), (152,156), (138,143), (99,104).
+```
+After a named erasure every class still has an available representative. Complementing a representative only swaps the physical answer labels; it does not alter either deadline. This is a failed-site tolerance result, not a claim that an unannounced erased query costs nothing in the read count.
+
+Append:
+```js
+const WIT=[74,76,78,86,112,114,35,40,30,31,133,134,6,11,15,16,60,65,152,156,138,143,99,104];
+const first11=all.filter(j=>classes.has(norm(V[j]))||D0.some(g=>
+  g.every(k=>!classes.has(norm(V[k])))&&g.includes(j)));
+if(search(first11,3).length||String(all.filter(j=>norm(V[j])===norm(V[86])))!=="78,86")
+ throw Error("erasure lower bound");
+if(new Set(WIT).size!==24||WIT.some(j=>!search(WIT.filter(k=>k!==j),3).length))
+ throw Error("erasure witness");
+```
+The [minimum-bank census](https://github.com/eliottcassidy2000/math/blob/f6a44f92ce3c3aa0643e32037534c9c9d55ef8fa/research/gilbreath-three-read-delay-all-minimum-banks.md) counts cut banks and physical realizations separately. Here that distinction decides robustness: two equivalent cuts at different sites add no noiseless information, yet they are exactly what is needed at the doubly represented mandatory class.
