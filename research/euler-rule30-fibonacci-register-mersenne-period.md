@@ -1,0 +1,11 @@
+# Exact Fibonacci cut-register periods on Mersenne residue clocks
+
+The [moving-cut register](https://github.com/eliottcassidy2000/math/blob/a47b23aa7e64b665b48b1f2cf064a0f6c3231a40/research/rule30-moving-center-cuts-fibonacci-residue-kernel.md) uses P_K(z²) modulo z^q−1, with P₀=P₁=1 and P_(K+1)=P_K+z²P_(K−1). Let T(q) denote the return period of the ordered pair (P₀,P₁). A literal field calculation gives
+
+    T(2^m−1)=2^(2m)−1 for every m≥1.
+
+More uniformly, for odd q let m be the multiplicative order of 2 modulo q (take m=1 for q=1). Then T(q) divides 2^(2m)−1, and equality holds for q=2^m−1. Consequently the 15-phase register at q=3, the 63-phase register at q=7, the 255-phase register at q=15 and the 1023-phase register at q=31 belong to one exact family.
+
+Since q is odd, z^q−1 splits into distinct roots in F_(2^m). At each root ζ the update matrix has characteristic polynomial X²+X+ζ². It has distinct nonzero roots in F_(2^(2m)), so the order divides 2^(2m)−1 on every field component. For Mersenne q, every nonzero element of F_(2^m) is an allowed ζ. For any nonzero α in F_(2^(2m)) with α+1 also nonzero and α²+α in the base field, it suffices to take ζ the square root of α²+α. The initial pair (1,1) is not an eigenvector: the update sends it to (1,1+ζ²). Thus both eigenvalues actually occur in that component of the orbit. To get the full order, every α in F_(2^m)^* except 1 is eligible, giving a factor 2^m−1 for m>1. Also all α of trace 1 to F_(2^m) are eligible, and their orders together are divisible by 2^m+1: the map α↦α^(2^m−1)=(α+1)/α is a bijection from the trace-one fiber to the norm-one subgroup minus 1, since its inverse is g↦1/(g+1). This includes a generator of that subgroup. These two odd factors are coprime. The case m=1 follows from the same trace-one argument. Nothing here depends on the actual forcing values.
+
+This is a period theorem for the Fibonacci weight register used in the [coefficientwise boundary telescope](https://github.com/eliottcassidy2000/math/blob/6bddf3b4790f1a5bf3f23004cf4adafa8170db2f/research/rule30-completed-cut-boundary-telescope.md), not for the Rule 30 center sequence.
