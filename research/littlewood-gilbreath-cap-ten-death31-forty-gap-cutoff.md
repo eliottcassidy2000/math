@@ -27,7 +27,7 @@ const edge=(x,y)=>[1,4].includes(Math.abs(x-y));
 const d=31, cores=[];
 function walk(r,x,a) {
   if(a.length===d){
-    if(a.reduce((s,h)=>s^(h&1),0))cores.push([r,x,a.slice()]);
+    if(a.reduce((s,h,i)=>s^((i%2===0)?h&1:0),0))cores.push([r,x,a.slice()]);
     return;
   }
   for(let h=1;h<=5;h++)if(good(x+2*h,Q)&&(!a.length||edge(h,a.at(-1)))){
