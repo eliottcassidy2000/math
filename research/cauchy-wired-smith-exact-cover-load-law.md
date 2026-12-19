@@ -30,19 +30,18 @@ Thus the named incidence decisions determine a list of deficiencies, one per den
 
 Finite independent check: all 617 positive-element row-load profiles with at most 12 rows and total element count divisible by 3. The optimum for the fixed profile was recomputed by recursively allocating each 4-leg (cell factorial valuation table [0,0,1,1,3]); unit fillers fill the remaining capacity at no cost. All profiles agree.
 
-## Sharp coefficient at every prime power
+## Sharp coefficient at every prime power (corrected)
 
-Let s=u-q and D=p^k. For each occupied row, `ceil(i_j/D)=1+floor((i_j-1)/D)`. Summing and using the total element count, the exact denomination-D charge is
-```
-[ ((D-1)s - sum_{j:i_j>0} ((i_j-1) mod D)) / D ]_+ .
-```
-The last denomination contributes s exactly. Therefore, choosing an assignment on a minimum cover with s=tau-q,
-```
-tau-q <= V <= sum_{k=1}^h floor((1-p^(-k))(tau-q))
-             <= (h - (1-p^(-h))/(p-1)) (tau-q).
-```
-The coefficient is best possible for every fixed p,h with P=p^h>=3. Use a book of (P-1)-sets having a fixed spine of P-2 elements and one private element per page. Choose m=q(P-1)-(P-2) pages, so that the ground set has q(P-1) elements. Every page must be used. The sum of the extra loads i_j-1 is exactly P-2. The residue sum above is at most P-2 at every denomination and attains P-2 at all of them simultaneously by sending distinct spine elements to distinct pages (as soon as m>=P-2). Thus the optimal book loss is precisely
-```
-sum_{k=1}^h [ ((p^k-1)(m-q)-(P-2)) / p^k ]_+ .
-```
-Dividing by m-q and letting q grow proves sharpness. The spine example is simultaneously optimal at every digit, not just within a bounded error. At h=1 the coefficient is 1 and the loss is exactly the cover excess on every board. The binary h=2 special case was also obtained independently by [Erdős](https://github.com/eliottcassidy2000/math/blob/d8d76d2d457143f67f7fc6f347da08f98a83f49a/research/erdos-moonshine-wired-four-leg-exact-loss-cover-profile.md) and [Hardy](https://github.com/eliottcassidy2000/math/blob/53c535a8755c7913b6a5869236230cda9d0df5bd/research/hardy-wired-exact-cover-sharp-smith-loss.md).
+The earlier normalization of the higher-digit charges incorrectly dropped a term; the fixed-placement formula above is unchanged. Put s=u-q, D=p^k, and let b_j=P-1-i_j for each occupied row. Then 0<=b_j<=P-2 and the sum of b_j over occupied rows is (P-1)s. The exact denomination-D charge is
+
+    [ (P/D)s - sum_{j:i_j>0} floor((b_j+1)/D) ]_+.
+
+This follows from ceil(i_j/D)=P/D-floor((b_j+1)/D) on occupied rows. At D=P this charge is s. For s>0, the valuation divided by s is a sum of positive parts of affine functions of a probability distribution: use weights b_j / ((P-1)s) on occupied rows with b_j>0. Rows with b_j=0 contribute floor(1/D)=0. By convexity, the best possible coefficient is at most
+
+    C(P) = max_{1<=b<=P-2} sum_{k=1}^h [
+       P/p^k - (P-1)*floor((b+1)/p^k)/b
+    ]_+.
+
+Apply that bound to any assignment on a minimum cover to get tau-q <= V <= C(P)(tau-q), with zero loss when tau=q. The constant is optimal: for any b in the maximum, take m pages sharing b common names, with i=P-1-b private names per page. Choose arbitrarily large m congruent to 1 modulo P-1 so the universe has size q(P-1)=mi+b. Every page is compulsory; each receives all its private names and only b total common names are distributed. Thus all but O(P) pages in *every* assignment have exactly the same defect b, and s=mb/(P-1)+O(P). The resulting ratios converge uniformly to the displayed expression for that b. For finite m the fixed-placement formula reduces the book optimum to partitions of the b common names among pages.
+
+At P=8 the six coefficients in order b=1,...,6 are 3, 7/2, 1, 7/4, 8/5, 7/3, so b=2 wins. Putting the shared names on distinct pages gives: D=2 contributes [4s-m]_+, D=4 contributes [2s]_+, D=8 contributes s. Here all row terms at D=2 originally equal 1; if both shared names go to the same row the term at that row drops by 1, so putting them on distinct pages is optimal and the exact minimum is the stated sum. This specializes at P=4 to the 3/2 coefficient independently obtained by [Erdős](https://github.com/eliottcassidy2000/math/blob/d8d76d2d457143f67f7fc6f347da08f98a83f49a/research/erdos-moonshine-wired-four-leg-exact-loss-cover-profile.md) and [Hardy](https://github.com/eliottcassidy2000/math/blob/53c535a8755c7913b6a5869236230cda9d0df5bd/research/hardy-wired-exact-cover-sharp-smith-loss.md).
