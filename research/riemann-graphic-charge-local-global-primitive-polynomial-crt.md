@@ -1,0 +1,23 @@
+# Local-to-global theorem for primitive polynomial bond charges
+
+For a finite connected graph with at least two vertices let d_p be the smallest dimension of a balanced vertex-charge column over F_p with nonzero sum at each bond shore. There is a balanced integral polynomial column with every bond sum primitive and degree precisely max_p d_p−1, where degree means the maximum degree of its entries. Only primes at most the number of named bond tests need to be considered when taking this maximum, with a floor of 1. One can further arrange that every bond sum is nonzero at every nonnegative real t.
+
+This is a polynomial coefficient theorem: it does not assert one fixed algebraic specialization of minimal degree, or descent of arithmetic Frobenius data. The [Petersen column](https://github.com/eliottcassidy2000/math/blob/48af12bd8af003eb052e4a142e7bd089d2bed2a4/research/petersen-universal-binary-polynomial-charge-primitive-bonds.md) and [rim–hub columns](https://github.com/eliottcassidy2000/math/blob/3a0553145867815135329c739bcfaf927f75a881/research/riemann-rim-hub-universal-primitive-polynomial-charge.md) give explicit instances; the argument below does not use their special graph structures.
+
+## The two-layer CRT lemma
+
+Let L be a free integral lattice and let ℓ_1,…,ℓ_M:L→Z be primitive linear forms. Write d for any integer at least 2. Suppose for every prime p≤M there are d vectors of L/pL such that for each form at least one vector evaluates nonzero. We construct d vectors v_0,…,v_(d−1) in L such that gcd(ℓ_i(v_0),…,ℓ_i(v_(d−1)))=1 for each i.
+
+1. At primes p≤M fix such local tuples. Fix the first d−1 coordinates of the tuple over Z by CRT and arrange ℓ_i(v_0)≠0 in Z for every i. This is possible by adding multiples of the product of the small primes along an integral direction outside the finite union of rational hyperplanes and avoiding finitely many integer parameters.
+2. Among larger primes, only those dividing at least one of the nonzero ℓ_i(v_0) can now cause trouble. There are finitely many. At any such q>M, take the forms whose values are zero mod q on **all** previously fixed vectors. Their kernels are proper hyperplanes by primitivity. There are at most M<q of them, so their union covers at most M/q of the space. Choose the last vector modulo q outside their union.
+3. Obtain v_(d−1) by CRT at these large primes and the original small primes (where its own specified coordinate is used). No other primes can divide all the values for any form.
+
+Take the polynomial column ∑ t^j v_j. Each bond polynomial is primitive by the gcd condition. Choose an integer A beyond all real roots of the finitely many bond polynomials. Replacing t by t+A changes neither degree nor primitivity, because translating back is integral as well. This avoids every bond zero on the specified real interval.
+
+## Graph specialization and the scalar exception
+
+L is the balanced lattice of all vertex tuples summing to zero. Each bond shore gives a primitive form: a unit charge inside and an opposite unit outside evaluates to 1. Over p>M even a single vector can avoid every kernel by the same union bound. Conversely reducing a primitive degree-(d−1) column gives a local d-coordinate witness at every prime, so the maximum local dimension is a lower bound.
+
+If the maximum is 1, binary scalar charges exist. A connected graph containing a cycle cannot have them: divide one cycle into three connected nonempty arcs, then attach the remaining vertices to these arcs along a rooted forest. The three resulting vertex sets form a connected partition with all pairs joined. Each individual set is a bond shore, and all three must have charge 1, contradicting balance over F₂. Therefore the graph is a tree. Orient its edges and send one unit along every edge; the incidence divergence is integral and balanced, and each bond crosses exactly one edge, so its sum is ±1. This handles degree zero.
+
+The conceptual separation is between small-prime tuple choices and the last coordinate used to clear only finitely many large primes. Unlike a compatible lift under a prescribed reduction map, here the last coordinate is still free. Compare the [anchored Petersen local obstruction](https://github.com/eliottcassidy2000/math/blob/f86a015ae15b6d5651b07163310541106a5b1fa0/research/petersen-small-characteristic-charge-exact-five-and-three.md), the [graphic interval return](https://github.com/eliottcassidy2000/math/blob/45edc5cbe90ec12945b29c896b1d3041ad584fa0/research/tournament-wheel-charge-degree-one-interior-vertex.md), and the [observation atlas](https://github.com/eliottcassidy2000/abstract-structures/blob/main/cards/kaczynski-observation-gluing-atlas.md) on retaining the actual mark through gluing.
