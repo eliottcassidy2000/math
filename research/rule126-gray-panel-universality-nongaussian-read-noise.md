@@ -1,0 +1,15 @@
+# Rule 126 Gray-panel reconstruction has the same normal limit for non-Gaussian independent reads
+
+The [Gaussian reconstruction law](https://github.com/eliottcassidy2000/math/blob/c92a10d3a187b809e50b4c5542ca95dbc083a37a/research/rule126-gray-panel-isotropic-reconstruction-noise.md) does not require Gaussian noise. Let Z_i be independent real variables of mean 0 and variance 1, with uniformly bounded fourth moments (the distributions need not be identical or stay fixed across panels). Let Y_k=||M_k^(-1) Z||² for either k-bit Rule 126 Gray panel. Then
+```
+E Y_k = 3^k,
+Var Y_k = 2 B_k + sum_i (E Z_i^4−3) 4^popcount(i),
+(Y_k−3^k)/sqrt(2 B_k) -> standard normal in distribution.
+```
+Here B_0=1, B_1=7 and B_(k+2)=7B_(k+1)−2B_k. The named diagonal weight 4^popcount(i) is exact, not a spectrum average. For iid reads with fourth moment μ4 the variance correction is exactly (μ4−3)5^k. Random signs give exactly 2(B_k−5^k).
+
+**Diagonal calculation.** Put A=M_k^(-T)M_k^(-1). By the [signed-transpose identity](https://github.com/eliottcassidy2000/abstract-structures/blob/b027e10588208a546e6f6d83e659f25e8a2150a7/abstract-concepts/rule126-gray-panel-reciprocal-spectrum.md), column i of the inverse has nonzero unit entries counted by the accepted addresses of row complement(i). Thus A_ii=2^popcount(i), and sum_i A_ii²=5^k. Independence and the mean-zero condition give the variance formula by expanding the quadratic form. Since 5^k=o(B_k), the centered diagonal contributes o(1) in L² after normalization.
+
+**Universality of the off-diagonal part, with a direct proof.** Normalize by sqrt(2B_k) and replace the entries one at a time by independent Gaussians. The off-diagonal form is affine in the entry being replaced; its coefficient is a linear sum L of the untouched entries with coefficients 2 A_ij/sqrt(2B_k) for j≠i. For the characteristic function at a fixed real argument, the constant, linear, and quadratic Taylor terms cancel under replacement since the two entries have the same first two moments. The remainder is bounded by a fixed multiple of E|L|³. For independent centered summands with bounded fourth moments, expansion of E L^4 and Hölder bound this by a constant times (sum_j 2 A_ij²/B_k)^(3/2). Sum the replacement errors. The sum of the expressions inside these powers is at most 2, and their maximum is at most 2 ||A||²/B_k. The [certified operator rate](https://github.com/eliottcassidy2000/abstract-structures/blob/184664acf4cea01cffe1f0c519929fba3e0e28f5/abstract-concepts/rule126-gray-panel-norm-growth-transfer.md) and Gram recurrence make this maximum tend to zero. Hence off-diagonal characteristic functions have the same Gaussian-read limit. Adding back the negligible diagonal proves the assertion.
+
+This isolates a real difference between conditioning and algebraic invertibility: the amplification is large, but the dense off-diagonal variance gives a robust Gaussian fluctuation law. It still requires independent read errors and does not apply to a fixed Rule 30 trace or to actual prime gaps.
