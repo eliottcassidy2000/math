@@ -1,10 +1,10 @@
-# Infinite inverse packets raise the certified Collatz exponent to 0.436588
+# Certified Collatz phases in every dyadic cylinder
 
 This improves [Euler's weighted inverse tree](https://github.com/eliottcassidy2000/math/blob/60b2b2e8d24d4d8eb55286da5fd92a2684c0e2d1/research/euler-collatz-certified-phase-polynomial-in-every-cylinder.md). For each fixed parity cylinder and either eventual phase of the shortcut cycle 1↔2, at least a constant times X^α positive seeds up to X are certified to have that phase, where α≈0.4365883934 solves
 ```
 (16/3)^(-α) + (32/3)^(-α) + 64^(-α) = 1.
 ```
-The result is unconditional but does not make an assertion about the uncounted seeds. In particular it does not solve Collatz.
+This first bound has a short elementary proof; the final section transfers the stronger published 0.84 exponent without loss. Neither bound makes an assertion about the uncounted seeds. In particular it does not solve Collatz.
 
 ## All packets and a two-state weight
 
@@ -23,3 +23,11 @@ Stop at the first vertex with W≥R. Every multiplier exceeds one uniformly, so 
 ## Transfer the count to both named phases
 
 Euler's phase adjustment applies without thinning: one more legal odd inverse step in the first packet lets one choose the child's residue mod 3, independently of its phase increment, which is fixed by the parent. Thus the sum of phase and mod-3 unit bit can be set as desired at bounded height cost. After a fixed parity prefix with s odd steps, the possible outputs lie in one class modulo 3^s; if s>0 it is a unit class. Multiply each selected odd leaf by the right power of 2 in a fixed bounded window to meet that class. The parity of the chosen exponent is determined by the leaf's mod-3 bit, which is why the adjusted phase gives either desired phase. Distinct leaves retain distinct odd parts, so this transfers the full lower bound into every named cylinder. When s=0 the exponent can simply be chosen by its parity.
+
+## Transfer the stronger published 0.84 bound without losing an exponent
+
+The elementary packet proof is not the best numerical bound available from existing predecessor counting. [Krasikov–Lagarias](https://arxiv.org/abs/math/0205002) prove that at least X^0.84 starts up to X reach a fixed positive unit such as 5, for sufficiently large X. Their count can be transported to **both phases in every fixed cylinder with bounded multiplicity and bounded height distortion**, so 0.84 holds there too. The key is to retain, rather than discard, the initial dyadic valuation.
+
+First change every counted start into a unit mod 3 at constant multiplicity. Leave units alone. Otherwise write n=2^k q with q odd and divisible by 3. Put y=(3q+1)/2, a unit which still reaches 5, and choose an a in 1,...,6 so that z=(2^a y−1)/3 is an odd positive unit. This uses only the same cyclic mod-9 check on y; it does not require y to be odd. Send n to 2^k z. The new height is at most a fixed multiple of n. Its dyadic valuation recovers k, and for each of the six possible a, z recovers y and q uniquely. Thus at most seven source seeds give any one output, even when units left unchanged are included.
+
+Next write any resulting unit as 2^k q with q an odd unit. As before, choose one legal odd child z in the first packet to select the desired twisted phase. The forward odd map recovers q from z. For the fixed prefix choose the exponent e putting 2^e z in the required mod-3^s output class, but now choose e from a fixed bounded window **starting at k+K**, not a window independent of k. Take K large enough to make the cylinder seed positive. When s=0 use an interval of length two for the desired phase. In all cases e−k is bounded by a constant depending only on the cylinder. The final output determines z as its odd part and e as its dyadic valuation. There are only a bounded number of old k consistent with that e; q is already recovered. This proves the bounded-multiplicity transfer and the full Ω(X^0.84) bound for each named phase, with constants depending on the prefix. The uncounted positive integers remain outside the assertion.
