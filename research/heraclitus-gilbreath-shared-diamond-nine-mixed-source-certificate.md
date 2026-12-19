@@ -31,6 +31,8 @@ At each node take the minimum of the directed one-level upper bound and the [exa
 
 To discover the schedule, start with [the directed observer's 222 named sources](https://github.com/eliottcassidy2000/math/blob/ca82b5f898593ac488909fac44bfdb803019b091/research/littlewood-gilbreath-oriented-sibling-source-read-minimum.md). Try removing contiguous batches in that ordered list, split any failed batch in half, and retain a removal only after verifying all walls. It drops 211, leaving the eleven displayed. Then the first anchor compresses three remaining reads into one. This is an offline exploration and does not assign costs to choosing the schedule. The comparison with [136 mixed reads](https://github.com/eliottcassidy2000/math/blob/1505ca317aa728d1771a6ea4032114fee99d7006/research/cauchy-gilbreath-mixed-prime-anchor-gap-budget.md) is between different verifiers with the same measured-color inputs, not a contradiction of the exact optimum for the less expressive verifier.
 
+The 11-equivalent source box also gives a full binary reset by **row 3,070** using this particular bound; its maximum at row 64 is still 25. Hence later wall reads need no further measured colors after row 3,070: binary absolute difference is XOR, so the suffix is determined by parity. This is a much later certified reset than strategies with more source/interior data; the five-read result concerns source reads only.
+
 ## Exact replay
 
 Only the fixed eleven-source check is needed; the code also checks the cap-only and initial directed control. The shared gate is memoized by the three upper endpoints and the three output colors; the input colors are determined by the endpoint residues. The source tier and later tiers have separate caches because only the source is strictly positive.
@@ -92,7 +94,9 @@ function fast(){
  function verify(set, detailed=false){
   calls++;
   let A=Int16Array.from(cap,(v,i)=>set.has(i)?a[i]:v),B=new Int16Array(K),C=new Int16Array(K), wall=0,last=0;
+  let reset=0,max64=0;
   for(let t=1;t<K;t++){
+   let peak=0;
    const r=rows[t],s=rows[t-1],base=rows[t-2],cacheUse=t===2?sourceCache:cache,len=r.length;
    for(let i=0;i<len;i++){
     const l=s[i],u=s[i+1],c=r[i],v=A[i],w=A[i+1];
@@ -109,13 +113,14 @@ function fast(){
      if(b<z)z=b;
     }
     if(z<0)throw Error("infeasible "+[t,i,z]);
-    C[i]=z;
+    C[i]=z;if(z>peak)peak=z;
    }
+   if(t===64)max64=peak;if(peak<=1&&!reset)reset=t;
    cells+=len;
    if(C[0]>1){wall++;if(!last)last=t;if(!detailed)return {ok:false,wall,last};}
    const d=A;A=C;C=B;B=d;
   }
-  return {ok:wall===0,wall,last};
+  return {ok:wall===0,wall,last,reset,max64};
  }
  if(!verify(source).ok)throw Error("baseline");
  const common=verify(new Set(),true);
@@ -140,7 +145,7 @@ function fast(){
   const i=named[k];source.delete(i);const v=verify(source);source.add(i);
   if(v.ok||v.last!==expected[k])throw Error("inclusion minimality");
  }
- if(!verify(source).ok)throw Error("end");
+ const certificate=verify(source);if(!certificate.ok||certificate.reset!==3070||certificate.max64!==25)throw Error("end or binary reset");
  const used=[...source].sort((a,b)=>a-b);
  // A failed removal remains failed as every later test only enlarges the source box.
  return {K,end:p.at(-1),common,used,removed:removals.length, calls,fresh,cells};
