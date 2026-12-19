@@ -16,9 +16,9 @@ So whenever columns a,a+1 are both h-periodic from s' onward, every site left of
 
 ## Explicit finite deadline
 
-More generally, assume merely that the two endpoint traces on a finite interval [s,E] are each p-periodic there, with s≥max(0,−a), and define M=p·2^m. If E≥2s+2M−p+a, this is impossible.
+More generally, assume merely that the two endpoint traces on a finite interval [s,E] are each p-periodic there, with s≥max(0,−a), and define M=p·2^m. If E≥2s+2M+a, this is impossible.
 
-Indeed the 2^m+1 strip samples at s,s+p,…,s+M include a repeated pair at times s' and s'+h, where h is a positive multiple of p. Periodicity on the observed interval ensures the interiors match at lag h through all times whose shifted time is ≤E. Hence the adjacent pair a,a+1 matches over that same range. To reach site −(s'+h), the sideways inverse uses d=a+s'+h leftward steps; it can do so if E≥s'+h+d. The bound follows since s'+h≤s+M and s'≤s+M−p. The two compared rows at that site are different.
+Indeed the 2^m+1 strip samples at s,s+p,…,s+M include a repeated pair at times s' and s'+h, where h is a positive multiple of p. Periodicity on the observed interval ensures the interiors match at lag h through all times whose shifted time is ≤E. Hence the adjacent pair a,a+1 matches over that same range. To reach site −(s'+h), the sideways inverse uses d=a+s'+h leftward steps; it can do so if E≥s'+h+d. The bound follows from s'+h≤s+M, since s'+h+d=2(s'+h)+a. The two compared rows at that site are different.
 
 Consequently an eventually alternating center does not allow any periodically driven *finite* surrounding strip, even one whose endpoints are very far from each other or have distinct candidate periods. This is a necessary condition on the public singleton orbit, and does not exclude alternation at the center itself.
 
