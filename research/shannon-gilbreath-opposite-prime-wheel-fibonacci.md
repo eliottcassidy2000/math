@@ -1,0 +1,15 @@
+# When two gap sizes are opposite on a prime wheel
+
+Extend the [many-mark width-three band](https://github.com/eliottcassidy2000/math/blob/0c30258fe2108703e8099e115bdd5f30d0c60a01/research/gilbreath-width-three-band-multiple-marks-beat-primorial.md). Let the half-gaps be a,b, with 0<a<b, and let ℓ be an odd prime such that a≡−b≠0 mod ℓ. Mark the b-gap by +1 and the a-gap by −1, and take partial sums W starting at 0.
+
+**Exact strip criterion.** The wheel at ℓ passes iff max W−min W≤ℓ−2. Indeed the partial gap sums mod ℓ are bW, and the integer nearest-neighbor walk visits every level between its extrema. The strip bounds the imbalance of the two gap counts on *every subinterval*, not just the total. All such primes see precisely the same strip; only their minimum matters here.
+
+**Exact five-wheel count.** For a,b=6,9 the relevant prime is 5. At each dyadic width n≥4 the words with apex 3 and passing the 5-wheel number
+```
+4 F_n − 2^(n/2).
+```
+All n marked positions are read at dyadic width, so hot means an odd number of b-gaps. In a strip of range at most 3 and n≡0 mod 4 this is equivalent to W_n=±2. Count labeled lifts to levels 0,1,2,3. There are four ordered endpoint pairs with difference ±2. For each, the two-step walk on a parity shore has off-diagonal entry F_n after n/2 steps: the two-step matrix is ((1,1),(1,2)) up to a relabeling. Thus 4F_n lifts. A word of span 3 has one lift, one of span 2 has two, and smaller spans cannot have W_n=±2. The span-2 words are exactly the walks on levels 0,1,2 from one end to the other. The two-step matrix on endpoints is the all-ones 2-by-2 matrix, so there are 2·2^(n/2−1) such words, each overcounted once. Examples: 68 at width 8 and 8,647,700 at width 32, prior to the remaining wheels. Brute force verifies the same odd-mark count at widths 4,8,12,16 (the implication to the apex is only claimed here for dyadic widths).
+
+**Adding wheels makes a time barrier.** Write the actual cumulative half-gap as T_i=((a+b)i+(b−a)W_i)/2. A surviving ℓ-strip has at most (ℓ−1)/2 available heights at any one parity of time. Choose as many distinct auxiliary odd primes q not dividing a+b as there are heights at that parity. Assign one q to each height. For a fixed starting residue, that q rules out its assigned height in one time residue class, since the coefficient of i is invertible mod q. CRT puts the forbidden classes together, with the chosen time parity, giving one impossible layer every 2∏q steps, irrespective of the start. For (6,9) use q=7,11 for a simple uniform upper bound of 152 gaps, not the sharp complete-wheel bound 42. The formula is useful as a direct proof of finiteness for any opposite wheel, not as a replacement for the tighter census.
+
+The same Fibonacci law has an independent route in the [stride-two overlap register](shannon-gilbreath-pascal-carry-fibonacci-components.md), where a private bit removes adjacent occupied sites. Here Fibonacci instead counts two-step motion on the two-vertex parity shore. Neither is evidence of primality. The strip gives a real modular restriction on consecutive primes, but passing it does not establish an actual prime window.
