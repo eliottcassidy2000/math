@@ -1,0 +1,13 @@
+# A four-mark seam has a matrix-valued cross-ratio
+
+Extend the [off-plane connecting map](https://github.com/eliottcassidy2000/math/blob/a03bfc04da214279bf8b406963d4da1444afc93a/research/absolute-shtuka-xor-unequal-shift-connecting-map-cross-ratio.md). Work over Q, with four d-dimensional subspaces W,U1,U2,U3 of a 2d-dimensional ambient space, every two complementary. The entire labeled scalar meet/join lattice is then fixed. Nevertheless the off-plane rank profile can encode arbitrary eigenvalue nullities.
+
+Use U1 and W as complementary axes to write the ambient space as X⊕Y, W=0⊕Y. The mark U2 is the graph of an isomorphism X→Y (transversality to both axes); use it to identify Y with X. The marks are now infinity, graph(0), graph(I), graph(M), where both M and M−I are invertible. A marked isomorphism must preserve the first three marks and is therefore diag(P,P); so the fourth mark is classified exactly by the similarity class of M.
+
+Probe with address direction (1,0) and view slopes (0,1,t), using t rational and distinct from 0,1. The prescribed relation on the three quotient arguments is ((t−1)x,−tx,x). The connecting map into W is exactly M−tI. The equation for the full coefficient join becomes
+```
+rank = 3d + rank(M−t I) = 4d − dim ker(M−tI).
+```
+Thus over distinct rational slopes the deficiencies have sum at most d, because eigenspaces at distinct eigenvalues are independent. Conversely any finitely supported nonnegative integer list at rational slopes other than 0 and 1 with sum at most d occurs: put those eigenvalues and multiplicities on a diagonal and fill unused slots with a rational eigenvalue off the list of probed slopes, or with an irreducible-block summand if specifying the profile at every rational slope. For an all-rational-slope prescription with exactly one unused dimension, one additional simple rational eigenvalue is unavoidable. For two or more unused dimensions, an irreducible polynomial of that degree gives the required block (for instance x^k−2). In particular a prescribed finite test bank can be blind to a defect of size d at one untested slope.
+
+The entire slope rank profile only records geometric multiplicities; it need not classify the marked chart, whose invariant is similarity. For example in dimension four, Jordan partitions (3,1) and (2,2) at eigenvalue 2 have the same rank profile. Allowing iterated reads of the marked operator distinguishes them by the successive nullities of its shifted powers. This is an ordinary rational model of what an off-plane rank proxy misses, not a claim that the arithmetic source can prescribe these seam operators.
