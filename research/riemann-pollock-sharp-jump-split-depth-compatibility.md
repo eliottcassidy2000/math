@@ -16,3 +16,11 @@ p       tetrahedral     octahedral
 Each displayed root lifts uniquely to all depths. The Chinese remainder theorem combines the lifted roots with d≡0 mod 54, giving actual integral chart repairs. For c=19 at p=19 there is no root: modulo 19, A_c(d)=−d²(d+2) and G_c(d)=9(A_c(d)−1)(A_c(d)−10), so the two required values of A_c are 1 and 10; the 19 residues of −d²(d+2) omit both (its image is {0,2,3,4,6,9,11,12,13,15,16,17,18}). The gcd condition on 54 is automatic at all named primes.
 
 This is compatibility between two exact mechanisms on one shell family, not arbitrary-prime compatibility or a general Pollock representation.
+
+## Gap to the next possible scale
+
+The obstruction at 19 actually rules out every jump smaller than a fixed square-root scale for the octahedral chart. For either solid law, write b=a+d, T=56d+12, U=112d²+48d+48, L=r+9s and K=C_T/(3b) or C_O/(12b), using the [sharp-jump derivation](https://github.com/eliottcassidy2000/math/blob/7a65ae8ec2e17dc1942b59f3fa77421914ca5c13/research/riemann-pollock-sharp-cube-root-center-repairs.md). If 1≤d≤√b/200, then K≤110d³/b, so the height identity and positivity give
+`bL ≤ D = 2bT−U+K ≤ 2bT+K`.
+In particular K/b<1, L≤2T (integer), and L≤136d. Comparing the two deficit formulas,
+`2b |L−T| ≤ L²+U+K ≤ (136²+208+110)d² < 2b`.
+Thus L=T exactly throughout this interval, not merely along a cube-root sequence. The resulting quadratic 144−216v+84v² must be strictly below 48 because K>0; its only such integer input is v=1. Therefore the sharp polynomial family exhausts **all** repairs up to √b/200. Since its octahedral branch has no mod-19 root, a forbidden old shell divisible by 19 cannot be repaired at an octahedral center with 0<d≤√a/200. This does not prove existence of a square-root-scale repair.
