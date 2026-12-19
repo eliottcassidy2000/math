@@ -16,3 +16,17 @@ In the common-tail formula, converse includes the common-head version with the g
 This gives, for example, primes 47, 79 and 191 within the two-defect class. It does not prove either exponential family has infinitely many primes. The common-tail boards realizing the two infinite sets are strong: c→a, and the interval between b and c contains vertices allowing every vertex to be reached from a and to reach c.
 
 The [3·2^y−1 cyclic-shore count](https://github.com/eliottcassidy2000/math/blob/22dbbc448778c039a4c99611a6ced06722a8c20e/research/riemann-chan-pak-cyclic-three-shore-path-cover-formula.md) is literal in the x=0 case. The pair {a,b} is a transitive first shore, the intermediate y vertices the second, and {c} is the return singleton. The x=1 line is a different geometry, not a parameter choice in that same a=2 shore. Other archive connections are [the marked single-seam exact response](https://github.com/eliottcassidy2000/math/blob/a7a971033691228ac261e30939a9a59828fa8116/research/hardy-chan-pak-exact-seam-response-complement-path-count.md), where the leftover path count often cannot be dropped, and the [Petersen port energy](https://github.com/eliottcassidy2000/math/tree/main/research), another example where sharing a named endpoint changes the answer.
+
+## Any number of reversals at a common tail: a two-sided limiting shape
+
+Let c be last in a transitive order with n predecessors. Reverse c's arcs to a subset indexed by a word s_1,…,s_n (1 means reversed). Require s_1=1,s_n=0 so the tournament is strong: the increasing order from 1 to n plus c→1 gives reach from c, and every predecessor reaches n→c. All odd cycles again meet c. For each pair i<j with s_i=1,s_j=0, a cycle chooses an even subset of the j−i−1 interior positions. So the exact formula at arbitrary defect count is
+```
+H=1+Σ_(i<j) s_i(1−s_j)·[2^(j−i−1)+1_(j=i+1)].
+```
+It has an explicit limiting distribution under independent fair interior bits. Put X_n=Σ_i s_i 2^(−i), Y_n=Σ_j (1−s_j) 2^(j−n−1). The signed-direction restriction has a very small price:
+```
+H/2^n = X_n Y_n + O(n/2^n)
+```
+uniformly over all words. The omitted terms i≥j have total O(n/2^n) by a geometric sum, and the adjacency correction has at most n occurrences. Keep only the first floor(n/2) digits of X_n and last floor(n/2) digits of Y_n. They use disjoint bits, and each extends with fresh fair digits to a uniform variable on [1/2,1]. Hence H/2^n converges to the product of two independent uniforms on [1/2,1], with a coupling error O(2^(−n/2)+n/2^n). Its limiting density at x is 4 log(4x) on [1/4,1/2] and 4 log(1/x) on [1/2,1], and zero elsewhere. This is a probability on labelled center orientations, not a claim that that many distinct path counts occur.
+
+This supplies a literal two-sided binary/Ferrers-style read: the high-scale value uses independent opposite ends of the marked word, while the exact small correction detects the directed ordering and adjacency. In particular widening the allowed interval of counts and proving distinct target coverage are not the same step.
