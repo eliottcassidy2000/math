@@ -50,3 +50,27 @@ if(names.length)throw Error('unexpected pair');
 ```
 
 Finite measured inputs only. Neither the colors nor an infinite reset is deduced from primality.
+
+
+## One extra bit reduces the site budget and protects the erasure bank
+
+On the same nine-row input, additionally read the 2's bit at row 13, append 29 (zero-based column 15). The three-site wheel {10,19,22}, through prime 23, now clears the wall through depth 83; using the 4's bit instead also works. Both choices leave seven bad flags with only eight full rows. The already verified wheel-free nine-row reset gives the full binary row. This closes the bulk-reset gap in the [three-site bit result](https://github.com/eliottcassidy2000/math/blob/6959d4b14734d0e393ad19c00b6c1c56bcf8cc75/research/gilbreath-three-wheel-sites-ten-color-rows-and-one-bit.md).
+
+Also on those same **nine rows plus one bit**, the five exact primality sites {8,14,16,17,19} work under every single deletion, tightening the [twelve-row erasure certificate](https://github.com/eliottcassidy2000/math/blob/f8862cab08bfbce7974aa10e5653f515d63432b9/research/weil-gilbreath-five-primality-erasure-twelve-rows-one-bit.md). At all five possible sites the reconstructed mark is at most 3+72·19=1371, so testing odd primes through 37 is equivalent to exact primality. The tested bit is not itself allowed to be erased.
+
+Append to the binary-row verifier (before its original final experiments), where `sparseBits` uses a bit mask in place of a yes/no color choice:
+
+```js
+const sparseBits=Function("actual","step","return ("+sparse.toString()
+ .replace("read(n,j)&&((v-data[j])&7)","((v^data[j])&read(n,j))")+")")(actual,step);
+const lowRead=(H,b)=>(n,j)=>j<=H?7:n===29&&j===13?b:0;
+const through23=[3,5,7,11,13,17,19,23], through37=[...through23,29,31,37];
+const packed=(sites,ps)=>Object.fromEntries(sites.map(i=>[i,ps]));
+for(const H of [8,9])for(const b of [2,4])
+ if(sparseBits(84,lowRead(H,b),packed([10,19,22],through23),true,83).bad!==(H===8?7:0))
+  throw Error("three-site bit result");
+const five=[8,14,16,17,19];
+for(const er of five)
+ if(sparseBits(84,lowRead(9,2),packed(five.filter(i=>i!==er),through37),true,83).bad)
+  throw Error("erased primality site "+er);
+```
