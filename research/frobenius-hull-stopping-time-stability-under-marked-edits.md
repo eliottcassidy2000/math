@@ -16,3 +16,11 @@ The second lattice uses the same generators except for one changed digit: w′=e
 For Λ, the r−1 distinct Frobenius conjugates of α give independent Vandermonde vectors in the first r−1 coordinates, so τ=r−1. For Λ′, two conjugates of w′ already span e_r,e_(r−1) in the residue space. Modulo those directions the first r−2 conjugates of v form the ordinary Vandermonde basis of the surviving coordinates. Before r−2 steps there are fewer than r−2 such rows, so τ′=r−2. In rank four this is exactly three steps versus two, with identical final Smith/readout data.
 
 This separates the named history from the final hull. It is not a gluing theorem for Frobenius at different primes.
+
+## The s-axis bound is sharp as well
+
+For any s≥1 and r≥2s+2, take v=(1,α,…,α^(r−s−1),0,…,0) with s tail zeros and residue degree at least r−s. Use the original generators v and the s tail axes e_(r−s+j), j=1,…,s, together with π times the remaining head axes e_2,…,e_(r−s). Edit just one entry of each of the s tail generators, replacing it by
+`e_(r−s+j)+α e_(r−2s+j)`.
+The original stopping time is r−s. By the second conjugate the changed generators span both the tail axes and the last s head axes (the residue of σ(α)−α is nonzero). After quotient by those axes, the surviving Vandermonde sequence has rank r−2s, and therefore finishes exactly at time r−2s≥2. No earlier completion is possible since only the v conjugates contribute to that quotient. Both hulls are O^r, and both lattices have the same Smith list, with s+1 zero exponents and r−s−1 ones. Thus the stopping time changes by exactly s, using s individual digits on distinct named axes.
+
+The [independent rank-four fixture and one-line bound](https://github.com/eliottcassidy2000/absolute-shtuka/blob/4897d9ef54fc214f20ef128236dace3dd443f9f9/research/littlewood-frobenius-stop-depth-single-coordinate-edit.md) agree with the case s=1.
