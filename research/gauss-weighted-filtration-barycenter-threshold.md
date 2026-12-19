@@ -1,0 +1,13 @@
+# A different threshold for the weighted filtration barycenter
+
+Continue the [exact weighted associator](https://github.com/eliottcassidy2000/math/blob/52673750fa83da31f2fd417e403cc976db9c4657/research/gauss-weighted-three-filtration-associator.md). On an intrinsic defect plane put S=a+b+c, a≥b≥c>0. The equal-weight squared-distance barycenter of the three bracketings has the two grades
+```
+S/2 ± (a−b−c/3)_+/2 .
+```
+If unequal, the high line is A. The minimax center instead has grades S/2 ± (a−b)/2 and the same high line when unequal. For δ defect planes the sharp ambient minimax radius is c√(δ/2). All common coordinate grades remain unchanged.
+
+Proof: at fixed grade sum, the two-dimensional filtration space is a metric tree with one ray per high line. A filtration with gap g has radius g/√2: equal high lines give the difference of radii and distinct lines give their sum, by the common adapted basis. The three bracketings live in this tree. The A-last radius is (a+c−b)/√2 on ray A. If a<b+c, the other two radii are both (b+c−a)/√2, on distinct rays B,C. The largest ray carries the A-last point; if its radius is R and the others are d, the mean squared distance on ray A is [(x−R)²+2(x+d)²]/3. It minimizes at (R−2d)_+/3. The right derivative at the origin is nonnegative on either other occupied ray and on any unused ray, so this is the global barycenter. If a≥b+c all points lie on ray A; the arithmetic mean of their radii gives the same formula.
+
+The midpoint of A-last and either farthest other point lies on the A ray at radius (a−b)/√2 in both regimes. It covers all three with half the diameter. The common coordinate blocks and defect planes form a convex product inside the ambient CAT(0) space of filtrations: the distance is the squared sum across the blocks by taking a common adapted basis blockwise, and the blockwise straight segment is therefore the ambient geodesic by uniqueness. Projection to this closed convex product is nonexpanding relative to all three inputs. Thus the blockwise barycenter is the ambient one (the total fixed grade sum on each plane is automatic by Euclidean averaging of its mean coordinate). The minimax distance is also ambient-sharp by the triangle inequality on the diameter. For the ambient metric and CAT(0) fact see [Cornut, On Harder–Narasimhan filtrations, §2](https://numdam.org/articles/10.5802/cml.49/).
+
+The three thresholds are different: a>b resolves the minimax center into a named high line, a>b+c/3 resolves the equal-weight barycenter, and a≥b+c identifies the two non-A-last brackets. A barycenter provides a canonical compromise, not an isomorphism between unequal brackets or a pentagon. This is only the finite two-step model.
