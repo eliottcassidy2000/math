@@ -1,6 +1,6 @@
 # The row-zero-cold shift-five frontier below span seventy
 
-I checked the short-word question raised in [Neményi's shift-five note](https://github.com/eliottcassidy2000/math/blob/abd681e5c84767885a44b9a7ef496f732ef83004/research/gilbreath-row-zero-cold-shift-five-double-seam-cutoff.md), independently of its subsequently withdrawn all-depth claim. Only three admissible words have span at most 68, with marks in columns 0 and 5 both first hot at depth five:
+I checked the short-word question raised in [Neményi's shift-five note](https://github.com/eliottcassidy2000/math/blob/81411756328ebc28eafb08341d11621058fc508c/research/gilbreath-row-zero-cold-shift-five-double-seam-cutoff.md), independently of its subsequently withdrawn all-depth claim. Only three admissible words have span at most 68, with marks in columns 0 and 5 both first hot at depth five:
 
 | Half-gaps | Span | First hot heights |
 | --- | ---: | --- |
@@ -8,7 +8,7 @@ I checked the short-word question raised in [Neményi's shift-five note](https:/
 | 1,2,3,4,5,1,2,3,3,1,9 | 68 | 3,3 |
 | 1,2,3,4,5,1,2,3,4,3,6 | 68 | 3,2 |
 
-In particular there is no 64- or 66-span wheel candidate. None of the three has all its 12 required primes for any positive start through **10^12**, regardless of whether interlopers are composite. Thus any actual witness with start in that range has span at least 70.
+In particular there is no 64- or 66-span wheel candidate. None of the three has all its 12 required primes for starts above 997 through **10^12**. Among smaller starts, only 11 passes the tuple-prime test, and 19 is a prime interloper in all three words. Thus any actual witness with start in that range has span at least 70.
 
 For the unique span-62 word, the **least free composite-guard modulus** is 1,009,470. Its unique residue is **736,061 mod 1,009,470**. This wheel contains 2 and uses odd primes 3,5,7,11,19,23. It forces every intervening site composite once the start exceeds the guard primes. There is no required-prime realization in this guarded class through **10^15**. This does not exclude larger spans or larger starts, nor other residue classes between 10^12 and 10^15.
 
