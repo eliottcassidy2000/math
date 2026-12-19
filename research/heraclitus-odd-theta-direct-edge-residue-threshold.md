@@ -46,3 +46,31 @@ for(const q of [2,3,4,5]){
 }
 if(N!==1976)throw Error(N);
 ```
+
+## Equality: exactly how many prime-field assignments?
+
+[Shannon](https://github.com/eliottcassidy2000/absolute-shtuka/blob/31d2db484f8e1f598de2e00902842ffbffdbc2eb/research/pullback-theta-mask-direct-edge-sharp-residue-capacity.md) and [Gauss](https://github.com/eliottcassidy2000/math/blob/50446dc01b545c81e5d92146ec2d2d7bf1cab99f/research/gauss-theta-direct-seam-and-block-gluing.md) independently obtained the direct-edge capacity. The following classifies and counts every choice at its prime-field cutoff.
+
+For odd prime $p$, fix the direct mark $z_0$ and take $p-2$ labeled long paths at its floor. There are exactly **$2^{p-3}$** valid marked assignments. All use one opposite pair $\{a,-a\}$; if $s$ labels take $-a$ then $(s+1)a=z_0$.
+
+Indeed, two marks $b,c$ with $c\ne\pm b$ yield four distinct subset sums $\{0,b,c,b+c\}$. Every remaining nonzero mark adds at least one sum unless the set is full, so beginning with that pair forces all $p$ values after $p-2$ marks. This would hit $-z_0$. Hence the marks lie in one opposite pair. Their sums run through $-sa,\dots,(p-2-s)a$, missing exactly $-(s+1)a$. For each sign pattern the displayed equation specifies the unique $a$ since $1\le s+1\le p-1$. Reversing every sign and replacing $a$ by $-a$ gives precisely the same assignment, and these are the only two representations. For $p=2$ there are no long paths in the equal class and the empty assignment is unique.
+
+In characteristic two, subset sums are literally the binary linear span of the marks. Over $\mathbf F_4$, for a fixed direct mark and any positive number of tied long paths, **exactly two** marked assignments exist: all marks must equal one of the two nonzero elements different from the direct mark. Otherwise their span contains it.
+
+The following replay checks all 7,842 labeled prime-field assignments at the cutoff for $p=3,5,7$, normalizing $z_0=1$.
+
+```js
+let checks=0;
+for(const p of [3,5,7]){
+ const n=p-2;let count=0;
+ for(let j=0;j<(p-1)**n;j++){
+  const z=Array.from({length:n},(_,i)=>1+Math.floor(j/(p-1)**i)%(p-1));
+  let S=new Set([0]);for(const x of z)S=new Set([...S,...[...S].map(y=>(x+y)%p)]);
+  const valid=!S.has(p-1);if(valid)count++;
+  let a=z[0],s=z.filter(x=>x===p-a).length;
+  if(valid!==(z.every(x=>x===a||x===p-a)&&(s+1)*a%p===1))throw Error(z);checks++;
+ }
+ if(count!==2**(p-3))throw Error(count);
+}
+if(checks!==7842)throw Error(checks);
+```
