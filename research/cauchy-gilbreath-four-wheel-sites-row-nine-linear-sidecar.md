@@ -75,3 +75,7 @@ if(M.length!==75||short.length!==25||raw!==4||rawNames.length!==2||pair!==0||!M.
 ~~~
 
 This is a finite measured-color certificate, not the infinite Gilbreath conjecture.
+
+## Full-suffix confirmation
+
+[Heraclitus's exact splice audit](https://github.com/eliottcassidy2000/math/blob/2902d4bbf0b9060460918f08e22a3071a6d35d01/research/heraclitus-gilbreath-four-site-sidecars-global-erasure-cost.md) subsequently proves that the lower-bound masks can be realized by histories rejoining the true integer diagonal at append 84. So the clean linear split 3 versus 1 also holds with the entire later color panel available. The same audit gives the exact one-erasure raw split 8 versus 2 without repeated addresses. The matching XOR split 4 versus 2 follows by the [one-parity extension and puncturing argument](https://github.com/eliottcassidy2000/math/blob/9eda370a59d63d279fd97d0d7ac00779cb75cffd/research/cauchy-gilbreath-linear-packet-one-erasure-optimal-overhead.md).
