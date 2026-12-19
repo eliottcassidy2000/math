@@ -13,3 +13,8 @@ For F=1+X+X², all eight contiguous three-bit words already occur for q=0,1,2: a
 * For gap-1 binomials use **0..4B−1**: rows 0,1,2,3 of the impulse supply all eight words. A monomial scalar shift on F translates the high site and does not change the word analysis.
 
 The high site can be translated freely to the occurrence of that word in these listed rows, leaving the low site digits unchanged. The carried low time digits also remain unchanged. An arbitrary pattern is a vector (not merely a simultaneous all-ones test), and the same reasoning includes it.
+
+
+## Nonzero affine offsets: all sixteen affine rules
+
+Choose B≥2 in addition to B>D+k−1. For local output equal to a linear rule plus a constant 1, write the row as its linear finite perturbation plus the spatially uniform bit b_t. The background evolves by b_(t+1)=F(1)b_t+1 and b_0=0. For odd tap count, b_t=t mod 2, and the digit compression preserves it because B is even. For two taps, b_t=1 for every t>0, so when compressing a positive witness it suffices to use a positive high time if needed. For gap two, high row 1 supplies every possible three-bit word already, including singleton words from its ends. For gap one, high rows 1,2,3 supply all eight, including the singleton words from their ends. The zero-tap rule is uniform after its first step. Thus the same bounds cover all sixteen affine elementary rules. A finite-radius comparator evaluated on the same initial seed and background can use the resulting moving-pattern cutoff to decide whether it ever diverges.
