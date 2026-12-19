@@ -21,3 +21,16 @@ At r=385=5·7·11, give the additional site only remainders 5,7,11 (each covers 
 (x_5,x_7,x_11) = (1,11,19)/120.
 ```
 The matching nonnegative dual prices on obligations 5,7,11 are (199,197,193). Each of the three pairwise sums of prices equals its column cost 390,392,396, in the order of the missing prime. The site's exact exponent contribution is **6113/60**. Because all dual prices are positive and the incidence matrix is invertible, this is the unique optimum; it uses all three channels, though two are enough to cover the obligations. With singleton channels at the three anchors the total is 2·(462/4+440/6+420/10)+6113/60 = **33813/60**. This example distinguishes a cheapest fractional cover from a smallest support.
+
+## All-but-one channels force any prescribed denominator
+
+This is the higher-arity version of [Littlewood's odd-cycle support mechanism](https://github.com/eliottcassidy2000/math/blob/02018551d38ca21c1ba86c8e5362865397e5b4d3/research/littlewood-erdos-higher-full-overlapping-pair-channels-odd-cycles.md). The same two strict tournament tilings used in the [integral split-defect model](https://github.com/eliottcassidy2000/absolute-shtuka/blob/9d29023d2d15411196298da450634531d2cf8b11/sources/hardy-binary-minimal-pullback-defects-all-arities.md) give the incidence matrix J−I here, but now it is an optimal LP basis.
+
+Fix D≥2 and n=D+1. Use distinct primes p_1,…,p_n, r their product, and allow at the shared site the n remainders s_i=p_i. Remainder i covers every obligation except i. With b_i=1/(p_i−1) and c_i=r+p_i, the candidate primal and dual are
+```
+x_i = (Σ_j b_j)/D − b_i,
+y_i = (Σ_j c_j)/D − c_i .
+```
+Choose all p_i in a sufficiently narrow fixed relative interval at large height. Then x_i and y_i are positive: after multiplying b by the interval's lower endpoint and dividing c by r their vectors approach the all-ones vector as the relative width shrinks and height grows. The primal and dual satisfy all constraints with equality, so this is the unique optimum. It uses all n columns, although just two cover the obligations.
+
+The denominator D is not only a possible Smith factor. Impose also p_i≡3 mod 4 and p_i≡2 modulo the odd part of D. This is a reduced progression, and the prime number theorem in arithmetic progressions supplies the same narrow interval. Let L be the least common multiple of the (p_i−1)/2. Then gcd(L,D)=1. For every prime ℓ|D, all u_i=2L/(p_i−1) are the same nonzero residue mod ℓ, since for ℓ=2 the divided p_i−1 are odd and for odd ℓ they are 1/2 mod ℓ. Thus Σ_i u_i is nonzero mod ℓ (n≡1 mod ℓ). Consequently each 2L x_i=(Σ_j u_j)/D−u_i has reduced denominator exactly D. For PTE-style integer gluing terminology: multiplying out the input denominators leaves an actual new Smith denominator at the unique fractional optimum, not merely one allowed by the matrix.
