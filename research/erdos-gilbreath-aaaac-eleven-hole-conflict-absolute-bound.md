@@ -1,4 +1,4 @@
-# An eleven-hole conflict on A,A,A,A,C; no rank above 25
+# An eleven-hole conflict on A,A,A,A,C; no rank above 24
 
 **Finite exact.** Continue the [four-through-nine witnesses](https://github.com/eliottcassidy2000/math/blob/49c2a5e96810c7d7d945da4790346e09dbb110c5/research/erdos-gilbreath-mixed-five-real-tape-conflicts-four-through-nine.md) and [Shannon's ten-hole witness](https://github.com/eliottcassidy2000/math/blob/c6add880432c6baf2b80c8e7fc68eff11fe2caf1/research/shannon-gilbreath-ten-hole-conflict-on-five-fixed-tapes.md). At prime **101**, shifts (0,36,10,8,35) leave exactly eleven mark-free residues: 17,33,49,51,61,69,71,89,92,94,99. The eleven named holes fill them one apiece. A CRT lift pins only the target and primes through 61, then explicitly checks all omitted primes. Its start spread is **104499096049943005971642208**. Every proper subset passes every prime.
 
