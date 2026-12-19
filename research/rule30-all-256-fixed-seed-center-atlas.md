@@ -55,3 +55,7 @@ const A=Array.from({length:256},(_,r)=>({r,blocked:blocked(r),affine:affine(r),r
 
 console.log(A);
 ```
+
+### Balance among the certified periodic rules
+
+The same certificates settle limiting frequency for those 196 rules: exactly **49** have limiting one-half density despite eventual periodicity, and **147** do not. For a standing return count one full center period. For a vanished, drifting, affine or blocked defect, balance is equivalent to alternating homogeneous background, since the defect is eventually constant. For a reflection-autonomous center use the two-state map g directly: balance is equivalent to g(0)=1 and g(1)=0. The overlapping certificates agree on every rule. In the replay, the standing-return balance test is twice the number of ones in vals[old..t−1] equal to t−old. This is a concrete separation of the first two prize questions in the surrounding rule family, not evidence for either answer on Rule 30.
