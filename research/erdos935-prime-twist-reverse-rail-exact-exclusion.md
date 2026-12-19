@@ -21,7 +21,7 @@ The coordinate changes below are integral translations, so integral points stay 
 
 In a rank-zero row the affine rational point must be the single nontrivial 2-torsion point, namely (X,Y)=(0,0), so r>0 cannot occur. In the remaining row X∈{0,1,2,8} and X=2r² leaves r=1,2. They give (y,b)=(1,1),(7,5), respectively. The first has n=0; the second has n=48 and endpoint squareclass 3 rather than 2p. Explicitly 48·49·50=6·140². This excludes every positive reverse start. The exclusions rely on the cited complete curve data (not a scan over r and not a new independent integral-point computation).
 
-On the surviving rail n=2a², n+1=y², n+2=2pz² with y²−2a²=1. Here a is even, so this is precisely n=8u², y²−8u²=1. The condition (y²+1)/2=pz² is still open as a source of arbitrarily large prime twists.
+On the surviving rail n=2a², n+1=y², n+2=2pz² with y²−2a²=1. Here a is even, so this is precisely n=8u², y²−8u²=1. An independent [adjacent-unit factorization and Ljunggren proof](https://github.com/eliottcassidy2000/math/blob/4b4abb92969c0cb73cfd81ef9373dbb8a00091b4/research/erdos935-complete-single-odd-prime-twist-classification.md) also classifies the forward rail, leaving only n=8 and n=9800. The elliptic-curve calculation here independently verifies the reverse branch and identifies its discarded quartic candidate n=48.
 
 ## Archive transfers consulted
 
