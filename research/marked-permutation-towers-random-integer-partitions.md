@@ -22,3 +22,22 @@ The other heights are one with probability tending to 5/6 and zero with probabil
 **What survives the height-two conditioning.** The first merger arity tA converges to density 6(e^(−2x)−e^(−3x)) on x≥0. Equivalently exp(−tA) tends to Beta(2,2), or tA tends to the sum of independent Exp(2) and Exp(3). Any fixed residue class of A becomes uniform and independent of the scaled arity, by the same Riemann sum on a sublattice. In particular the exact first pass is even half the time under height two in the limit, despite the next merger always being binary.
 
 Archive connections: the [guarded Zeckendorf compiler](https://github.com/eliottcassidy2000/math/commit/fff9930459e1c9ab223e63611e0635954f6c2209) treats the carry as a detail one can retain; [square/cube cover tails](https://github.com/eliottcassidy2000/math/blob/eb5689cf389b580b201dd34e585e7d856b91019f/research/erdos367-935-simultaneous-square-cubic-moving-tail.md) give a separate occurrence of a sum of exponential scales; [tournament swap involutions](https://github.com/eliottcassidy2000/math/blob/58028fa23f45ca4dd4f98784760129c63246e469/01-canon/theorems/THM-014-swap-involution.md) also make the paired and parked objects play distinct roles. None identifies partition marks with tournaments or supplies a Collatz inference.
+
+## Finite-size correction and the first merger's parity bias
+
+The leading 1/6 law and arity limit were independently obtained in [Riemann's note](https://github.com/eliottcassidy2000/math/blob/7cb8afa22fd101c40ab5e9869bd9e860d94a953a/research/riemann-marked-automorphism-tower-random-partition-height.md). A sharper expansion gives
+```
+P(height 2) = 1/6 − t/12 + (1/12 − 19π²/108)/n + O(n^(−3/2)).
+P(A even | height 2) − P(A odd | height 2)
+  = 3π²/(4n) + O(n^(−3/2)).
+```
+To see the second formula, sign the exact a-summand by (−1)^a. Its rational multiplier of P(q) becomes
+```
+g_par(q)=(1−q)[q^4/(1+q²) − q^6/(1+q³)]
+        = (3/4)(1−q)²+O((1−q)³).
+```
+Thus even arities have a genuine positive bias, but no term at the larger 1/√n scale. For the unsigned height-two multiplier g, Taylor expansion at 1 gives
+```
+g(q)=1/6 − (1/12)(1−q) − (79/72)(1−q)² + O((1−q)³).
+```
+The first Rademacher term gives Dp(n)/p(n)=t−1/n−t²/2+O(n^(−3/2)) and D²p(n)/p(n)=t²+O(n^(−3/2)). To justify using Taylor terms inside the coefficient extraction, subtract the cubic Taylor polynomial of either rational multiplier and write the remainder as (1−q)^4 H(q). H is rational with only simple poles at roots of unity other than 1, hence bounded Taylor coefficients. Its convolution with D⁴p is O(p(n)n^(−3/2)): for j≥n/2 use |D⁴p(j)| ≤ C p(j)j^(−2) from the smooth first term and the exponential remainder, then sum p(n−l)/p(n) ≤ C exp(−cl/√n). The lower half of the convolution is exponentially negligible, also by the first-term estimate. The cubic term itself has order O(p(n)n^(−3/2)). This proves the two corrections, including the signed coefficient after division by the unsigned probability.
