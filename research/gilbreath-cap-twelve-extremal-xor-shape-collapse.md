@@ -35,3 +35,46 @@ if(JSON.stringify(C)!==JSON.stringify([[68,32],[123,20],[124,18],[125,16],[126,1
 For a pair of shapes this calculation can instead use only the left Pascal boundary. Write B for the XOR of their length-165 prime residue tapes, and D=1+S. If the largest index j with (D^j B)_0=1 is L, their first coincident half-gap row is L (when that row exists). Indeed row d of their difference is D^(d+1)B, and a binary row is zero iff its entire left Pascal boundary is zero, by triangular invertibility. A translation by an odd starting prime contributes a common constant to the residue tape and cancels after one difference. The condition is on the displayed exact templates, not on whether Dickson realizes them.
 
 Thus this is a finite injectivity result and exact loss profile for the 32 certified templates. It does not prove a long consecutive-prime run exists or bound the prime-2 Gilbreath edge.
+
+## Sharp fixed versus adaptive row reads
+
+Within this exact finite class, specifying the whole output row at depth 68 needs **seven fixed** or **five adaptive** individual row reads. At depth 127 the corresponding costs for specifying the row (not its lost input pattern) are **six fixed** or **four adaptive**. Fixed upper witnesses, in zero-based row coordinates, are (1,10,25,51,63,73,85) and (0,1,6,15,30,35).
+
+For the exact lower bounds the state is a partition of distinguishable rows. A fixed read splits every block at once. With k reads left reject a block larger than 2^k, because there are only 2^k distinct possible continuations. For adaptive reads recurse independently on the two children of the current block. The input cardinalities 32 and 12 already give the adaptive lower bounds. This replay can be added immediately after the earlier code:
+
+~~~js
+function budgets(d){
+ const S=[...new Set(samples.map(w=>at(w,d)))];
+ const n=S.length, full=(2**n-1)|0;
+ const masks=S[0].split("").map((_,i)=>S.reduce((s,w,j)=>s|((+w[i])<<j),0));
+ function pc(x){let s=0;for(;x;x&=x-1)s++;return s;}
+ function fixed(B,k,M){
+  if(B.length===n)return true;
+  if(!k||B.some(x=>pc(x)>2**k))return false;
+  const id=k+":"+B.join();
+  if(M.has(id))return false;
+  M.add(id);
+  for(const m of masks){
+   const C=B.flatMap(x=>[x&m,x&~m].filter(Boolean)).sort((a,b)=>a-b);
+   if(C.length>B.length && fixed(C,k-1,M))return true;
+  }
+  return false;
+ }
+ function adaptive(b,k,M){
+  if(pc(b)<=1)return true;
+  if(pc(b)>2**k)return false;
+  const id=k+":"+b;
+  if(M.has(id))return false;
+  M.add(id);
+  for(const m of masks){
+   const c=b&m;
+   if(c&&c!==b&&adaptive(c,k-1,M)&&adaptive(b^c,k-1,M)){M.delete(id);return true;}
+  }
+  return false;
+ }
+ const k=d===68?7:6, j=d===68?5:4;
+ if(fixed([full],k-1,new Set())||!fixed([full],k,new Set())||
+    !adaptive(full,j,new Set()))throw Error("wrong read threshold");
+}
+budgets(68);budgets(127);
+~~~
