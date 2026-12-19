@@ -1,0 +1,15 @@
+# Any number of full-rank loose labels: primewise optima patch over Z
+
+Fix full-rank labelled sublattices L_i of Z^n and quotas k_i summing to n. Integral combinations within each label are allowed, as in the [two-label relative Smith theorem](https://github.com/eliottcassidy2000/math/blob/fa83d9f6d6886ac78b28350aa1534a7e416e6c3d/research/cauchy-absolute-shtuka-two-loose-lift-labels-relative-smith-all-quotas.md). Let c_p be the optimum determinant valuation at p, calculated by the [local weighted-Smith dual](https://github.com/eliottcassidy2000/math/blob/4ef75c65d49a82bf331868502fc7ca30a1f1858f/research/erdos-absolute-shtuka-loose-lifts-weighted-smith-duality.md) or otherwise.
+
+One integral quota basis achieves **all local optima at once**, hence attains the gcd of the nonzero quota determinants, namely the product of p^c_p. The number of labels is unrestricted. This is not simultaneous reuse of chosen vectors across different quotas, nor a rank-deficient or fixed-original-column theorem.
+
+## Patch the determinant lattice first
+
+Only primes dividing some input index can matter. At each of these choose an optimal ordered basis, with columns in the prescribed common label order. Let M_p be its span. Form a global sublattice M by imposing membership in M_p at those primes, unconstrained elsewhere. Explicitly choose t_p with p^t_p Z_p^n⊂M_p, and pull back the allowed classes modulo p^t_p using CRT. Then M has the designated localizations and exactly the product index.
+
+Take a basis of M. In these coordinates each local marked basis is a matrix U_p in GL_n(Z_p). Scale one column by a local unit to make det U_p=1, without changing its eligibility. Choose a_p high enough that p^a_p M_p is contained in every L_i tensor Z_p. This is possible because the inputs are full rank. Matching U_p modulo p^a_p now suffices to preserve the labels.
+
+There is U in SL_n(Z) matching every specified reduction. Indeed, CRT separates the prime power rings; in a local ring a unimodular column has a unit pivot, so elementary operations reduce any special-linear matrix to the identity. Paired diagonal units and their inverses are products of elementary matrices as well. Lift the elementary entries by CRT. When n=1 there is nothing to lift. The integral basis of M changed by U therefore has each column in its specified L_i locally at the exceptional primes, and automatically elsewhere. It lies in the desired L_i globally. Its determinant is the index of M, with no inadvertent new primes.
+
+The same proof works over a PID, with its prime ideals and elementary generation in its local principal quotient rings; residue fields need not be finite. The [marked lattice register](https://github.com/eliottcassidy2000/abstract-structures/blob/main/concepts/marked-integral-lattice/README.md) is the crucial part: merely approximating the columns in the original ambient space could introduce new prime factors. Patching inside the already fixed determinant lattice prevents that. This is ordinary loose integral lifting, not Frobenius-compatible lifting.
