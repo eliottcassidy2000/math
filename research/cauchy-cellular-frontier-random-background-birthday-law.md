@@ -30,3 +30,14 @@ The homogeneous random-map trajectory itself has first repetition time divided b
                  = sqrt(π/2) (2/3) 2^(1/4) Γ(5/4).
 
 The mean background preperiod is O(√q), negligible on the q^(3/4) scale. Expanding 1−(1−1/q)^(μ+J) has error O(E(μ+J)²/q²)=O(q^(−1/2)). Finally, conditional independence of the two fronts and the same second-moment estimate make the probability both fail O(q^(−1/2)), negligible relative to q^(−1/4). The change of exponent comes from repeating a deviation at the *same* phase of a background cycle of typical length √q.
+
+## Rare failures bias the background and carry a half-normal time mark
+
+There is a sharper joint law behind the O(q^(-1/2)) bound for two failures. Specify k=1 or 2 particular fronts and condition on all k losing full speed. Write Z for the scaled background repetition time (preperiod plus period divided by √q), and U for the period fraction of that time. Then
+
+    Pr(all k specified fronts fail) ~ B_k q^(−k/4),
+    B_k = (π/2)^(k/2) · 2^(k/4) Γ(1+k/4)/(1+k/2).
+
+In the limiting conditional law, Z²/2 and U are independent, with Gamma(shape 1+k/4, scale 1) and Beta(1+k/2,1) distributions. Independently of those marks, each failure time divided by √(q p) has the standard half-normal law, where p is the background period in the same sampled truth table. In particular the two-front loss coefficient B₂ is larger than B₁²; averaging over the shared background has not preserved independence.
+
+At fixed background parameters in the typical compact regime, the first failure after j fresh cyclic queries has probability (1−1/q)^j Pr(J>j)/q, apart from the transient survival factor. This expression sums over histories that have not repeated or failed before that query. Under the birthday scaling j=x√(q p), the factor (1−1/q)^j tends to one and the J tail tends to exp(−x²/2). Normalizing the Riemann sum gives the half-normal density. Transient failures cost at most μ/q and are lower order. The uniform factorial tail bound gives domination for this marked limit as well. Conditional independence yields the k-fold product of the time marks. The total conditional failure probability contributes a tilt proportional to (p/√q)^(k/2)→(ZU)^(k/2) on the background, and the moment bounds allow the compact restriction to be removed even after this tilt. The Rayleigh and uniform densities therefore tilt separately, giving the stated Gamma and Beta laws and their moment product B_k. The same argument applies whether the unspecified second front is left unrestricted (k=1) or required to survive, since two failures have smaller order.
