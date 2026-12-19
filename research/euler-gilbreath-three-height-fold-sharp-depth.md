@@ -1,0 +1,9 @@
+# The sharp fold depth of the three-height periodic walk
+
+[Shannon's three-height extension](https://github.com/eliottcassidy2000/abstract-structures/blob/6fccbfa93f3a9510c435e51b0f202bd4db6f1715/research/shannon-gilbreath-three-height-fold-extension-sharp-range.md) shows that free absolute folds can realize any finite nearest-neighbor walk with values 0,1,2. One special walk has an exact minimal depth, with a one-fold cost to keep its marked origin.
+
+For k≥1 take the integer tape of candidate inputs x=0,…,2^(k+1). Write F_c(x)=|x−c| for an integer crease. To produce the periodic walk T(x)=distance from x to 4Z, exactly k+1 folds are required, whereas its complemented walk 2−T(x) takes exactly k.
+
+Proof: the image of a full interval of consecutive integers under a fold is again a full integer interval. Each fold can shrink its diameter by at most a factor of two, with equality only when the crease is its midpoint. The target has diameter two, so at least k folds are needed. With exactly k they must all halve the diameter, hence their creases are forced in order to be 2^k,2^(k−1),…,2. All before the last are divisible by four and preserve T(x); the last, at 2, exchanges T(x) and 2−T(x). The range at the end is [0,2], on which T is the identity. So the forced k-fold output is 2−T(x), and the origin outputs 2 rather than its desired 0. An additional crease at 2 exchanges those outputs and attains T.
+
+There is also a logarithmic bound for the final compression in Shannon's more general construction. A pair of folds at an even crease c≥2 fixes both 0 and 2 and preserves parity. For 0≤x≤R it gives an output at most max(c,R−2c), by checking x≤c, c≤x≤2c, and x≥2c. For R>6 choose the smallest even c≥R/3; then the new maximum is at most R/3+2, and repeated pairs reach R≤6 in O(log R) steps. A final pair at 2 brings [0,6] into [0,2]. These are statements for freely chosen creases, not the fixed prime-prefix creases.
