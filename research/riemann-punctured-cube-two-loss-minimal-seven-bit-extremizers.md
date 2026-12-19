@@ -1,0 +1,17 @@
+# Two hidden ternary ranks need seven bits, and equality has two shapes
+
+This completes the dimension and equality questions in [the one-eighth bound](https://github.com/eliottcassidy2000/math/blob/167276363792273f324a4d7621abca4902e21328/research/riemann-punctured-cube-exact-two-rank-loss-mod-three.md). The affine row convention is (1,x). A full-binary-span subset with ternary rank loss of at least two exists exactly in dimensions d≥7. For every such d its maximum size is 2^(d−3), with two possible active forms up to coordinate permutations and bit flips (only the first at d=7).
+
+Write the two ternary equations as Σ (2x_i−1)v_i=b, ignoring zero columns, with m active coordinates. Inactive bits are free in the full solution set, and cannot repair a binary hyperplane relation on the active coordinates. For the four projective covectors u let w_u count the columns not killed by u. The support weights sum to 3m. The probability that the two equations hold is (1+Σ_u C_u)/9, where C_u is 2·(−1/2)^w_u if u(b)=0 and −(−1/2)^w_u otherwise. This follows by grouping the nontrivial characters in pairs over F₃. The corresponding one-equation density is (1+C_u)/3.
+
+No covector can have weight at most three: in weight one or two all feasible patterns lie in a binary hyperplane; in weight three either there are at most two patterns or the three passing patterns lie in a single parity class. To see the latter, differing parity with no distance-one pair would require an antipodal pair, which forbids a third pattern at distance at least two from both. In weight four, u(b)=0 selects only the centered weight-two slice after flipping signs, also a binary hyperplane. Thus every weight-four contribution in a binary-spanning bank is −1/16.
+
+If m≤6, the minimum weight four and sum 3m force m=6. Column multiplicities among the four projective directions are either (2,2,2,0) or (2,2,1,1), giving weights (4,4,4,6) or (4,4,5,5). Since weights five and six contribute at most 1/32, the respective simultaneous densities are at most 3/32 and 5/48. Both allow at most six vertices in the active 6-cube, fewer than seven needed to span it.
+
+For equality at density 1/8, each projective covector must attain its single-equation extremal contribution 1/32. This requires weight five with u(b)≠0 or weight six with u(b)=0. As 20≤3m≤24, m is seven or eight. In seven active coordinates the direction multiplicities must be (1,2,2,2), with b a nonzero vector in the singleton's direction. In eight active coordinates all four multiplicities are two and b=0. Signs of individual columns can be flipped and a linear change of target coordinates carries the singleton into the first projective direction; a final uniform sign change normalizes b. Thus these are all equality forms. At equality the bank is the full common zero set.
+
+An eight-active-bit bank was already proved binary spanning in the linked note. For seven bits take the columns v=(1,0), followed by pairs on (0,1),(1,1),(1,−1), and b=(1,0). Writing masks in little-endian coordinate order, the sixteen survivors are
+
+    2, 4, 31, 43, 45, 51, 53, 56, 75, 77, 83, 85, 88, 97, 110, 118.
+
+For a short binary certificate, reduce the seven differences relative to mask 2. Taking masks 4,31,43,51,56,75,110, in that order, elimination with low-bit pivots supplies seven independent differences. (Equivalently all sixteen masks may be row-reduced with a leading 1.) The resulting affine ranks are 8 mod 2 and 6 mod 3.
