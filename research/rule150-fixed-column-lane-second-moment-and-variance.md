@@ -4,22 +4,22 @@ The [mean active-lane count](https://github.com/eliottcassidy2000/math/blob/b6a5
 
     Σ_(k≥0) T_k x^k = x(1−2x)^2 / ((1−4x)(1−6x−4x²+40x³)).
 
-The first values T_k are 0, 1, 6, 44, 264, 1584, 9056, 51136, 283776. If n is uniform over the dyadic distance interval, its second moment grows as (c(lambda/2)^k), where (lambda=5.3502617411ldots) is the largest root of (lambda^3-6lambda^2-4lambda+40=0) and (c=0.4703651147ldots). In contrast, the squared mean grows as a constant times (arphi^{2k}), with (arphi=(1+sqrt5)/2). Consequently the variance divided by the squared mean grows exponentially, by a factor tending to **1.0218090682 per additional dyadic level**.
+The first values T_k are 0, 1, 6, 44, 264, 1584, 9056, 51136, 283776. If n is uniform over the dyadic distance interval, its second moment grows as (c(λ/2)^k), where (λ=5.3502617411…) is the largest root of (λ^3-6λ^2-4λ+40=0) and (c=0.4703651147…). In contrast, the squared mean grows as a constant times (φ^{2k}), with (φ=(1+√5)/2). Consequently the variance divided by the squared mean grows exponentially, by a factor tending to **1.0218090682 per additional dyadic level**.
 
 This also applies to fixed aligned-shift mismatch rates and high spectral power whenever these are rescaled by the common lane factor. It is an exact fluctuation result for the additive control, not for Rule 30 or the integer Gilbreath wall.
 
 ## Proof
 
-Use the attached adjacent marks: (a=M(n)), (b=M(n+1)), (j=operatorname{wt}(F_n(1+z)+F_{n+1}(1+z))), with Fibonacci polynomials over (mathbb F_2). The same disjoint even/odd duplication from the mean argument sends ((a,b,j)) to ((2a,j,a+b)) at (2n) and ((j,2b,a+b)) at (2n+1). Summing over the two children sends the symmetric quadratic register ((a^2+b^2,ab,(a+b)j,j^2)) by
+Use the attached adjacent marks: (a=M(n)), (b=M(n+1)), (j=operatorname{wt}(F_n(1+z)+F_{n+1}(1+z))), with Fibonacci polynomials over (F₂). The same disjoint even/odd duplication from the mean argument sends ((a,b,j)) to ((2a,j,a+b)) at (2n) and ((j,2b,a+b)) at (2n+1). Summing over the two children sends the symmetric quadratic register ((a^2+b^2,ab,(a+b)j,j^2)) by
 
     [ 4  0  0  2 ]
     [ 0  0  2  0 ]
     [ 2  4  2  0 ]
     [ 2  4  0  0 ].
 
-Its initial vector at n=0 is (1,0,1,1). Let (S_k) be the sum of its first coordinate at dyadic level k. The matrix has characteristic polynomial (z(z^3−6z^2−4z+40)) and (S_0,S_1,S_2,S_3=1,6,28,152). The recurrence gives (sum S_k x^k=(1-12x^2)/(1-6x-4x^2+40x^3)). The right boundary adds (M(2^k)^2=4^k) and the left boundary (M(0)^2=0), so (T_k=(S_k−4^k)/2). Substitution gives the stated rational series.
+Its initial vector at n=0 is (1,0,1,1). Let (S_k) be the sum of its first coordinate at dyadic level k. The matrix has characteristic polynomial (z(z^3−6z^2−4z+40)) and (S_0,S_1,S_2,S_3=1,6,28,152). The recurrence gives (Σ S_k x^k=(1-12x^2)/(1-6x-4x^2+40x^3)). The right boundary adds (M(2^k)^2=4^k) and the left boundary (M(0)^2=0), so (T_k=(S_k−4^k)/2). Substitution gives the stated rational series.
 
-The simple real dominant root lies between 5 and 6; the other roots are in ((-3,-2)) and ((2,4)). The residue of the rational series at (1/lambda) gives the stated positive constant. In particular (lambda>2arphi^2=3+sqrt5), since the cubic evaluates to (16-8sqrt5<0) at that point and there is exactly one larger root. The mean formula then gives the variance comparison without invoking independent lanes.
+The simple real dominant root lies between 5 and 6; the other roots are in ((-3,-2)) and ((2,4)). The residue of the rational series at (1/λ) gives the stated positive constant. In particular (λ>2φ^2=3+√5), since the cubic evaluates to (16-8√5<0) at that point and there is exactly one larger root. The mean formula then gives the variance comparison without invoking independent lanes.
 
 The same two-child rule gives an exact finite transfer matrix for every nonnegative integer moment by acting on homogeneous polynomials in (a,b,j). The second moment already distinguishes averaging the lanes from tracking their joint carry.
 
