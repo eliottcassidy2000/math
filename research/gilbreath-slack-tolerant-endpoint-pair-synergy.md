@@ -70,6 +70,7 @@ For each effective half-gap tolerance t, include *every* singleton-passable cut 
 Append this to the replay above:
 
 ~~~js
+{
 const out=[];
 for(let cap=0;cap<=208;cap+=8){
  let Q=f[0], cheap=new Map([[id,-8]]), fail=0, cheapFail=0, prefix=[];
@@ -84,6 +85,8 @@ for(let cap=0;cap<=208;cap+=8){
 const expectedFailures=[[56,5007,false,6],[136,3811,false,10],[160,3553,false,11],[168,3444,false,12],[184,3162,true,15],[192,3076,true,16],[200,2056,false,16]];
 if(JSON.stringify(out)!==JSON.stringify(expectedFailures)) throw Error(JSON.stringify(out));
 console.log(out);
+}
+{
 const cap=200, last=2056, bank=margins.flatMap((v,n)=>v<=cap&&n<=last?[n]:[]);
 function ok(cuts,offset=0){const C=new Set(cuts);let Q=new Map([[id,offset]]);
  for(let n=M+1;n<=cuts.at(-1);n++){Q=advance(Q,n,C.has(n)?cap:Infinity,B[n]);if(!Q.size)return false;}
@@ -92,4 +95,5 @@ function ok(cuts,offset=0){const C=new Set(cuts);let Q=new Map([[id,offset]]);
 let smallest=[];
 for(const cut of bank)if(cut<last&&!ok([cut,last]))smallest.push([cut,last,ok([cut,last],-8)]);
 if(JSON.stringify(smallest)!=="[[2000,2056,true]]") throw Error(JSON.stringify(smallest));
+}
 ~~~
