@@ -26,6 +26,12 @@ Write B=3j+r and use notation (1,2)^i for i successive copies.
 
 The terminal a is 1 or 2 in these maximal words. Their allowed starting residues are 1 and 2 respectively. If the terminal gaps are (a,b,c,e), put x=|b−a|, y=|c−b|, z=|e−c| and t=|y−x|. The hot condition is |z−y|≥t+B+1. Since y−t≤x≤B, this requires z≥y+t+B+1. When a=1 the cheaper direction is e>c: e<c would require either c≥B+2 despite c<b≤B+1, or b≥B+2 from c≥b. The cheapest partial tail is (1,2,1); the total is B+7, increased to B+8 exactly at B≡1 by the last prime residue. Every other (b,c) costs at least B+8 by the same inequality. For a=2, the prefix restrictions give b≠2 mod 3 and exclude b=c=1. In the upward direction this gives a+b+2c+y+t≥8. The downward direction forces b,c≥B+2, since c<b would violate c≥B+2. Thus every a=2 tail costs at least B+9. Summing the seams above with the a=1 tail gives the three displayed quadratics.
 
+## Removing the cap: a two-unit span saving in class 2
+
+For B≡0,1 the argument forcing a start at B and a unit first seam does not use the cap, so the span minima are unchanged. For B≡2, without the cap there is one new possible start: a=B−1. Lower starts cannot afford the mark count. Starting at B still forces a first double, since residue 2 cannot start a unit and a triple leaves a residue from which the necessary following unit cannot start. The same drop-word argument and span bound therefore apply to that start.
+
+At B−1 there is no remaining drop slack: exactly j units, j doubles. The first step cannot be a double because it would leave residue 2 with an immediate unit required. Thus the word is (1,2)^j, as in the class-1 pattern; all seams attain their local lower bound and the terminal a=1 tail costs B+7. Its half-span is **3B²−4B+5**, two less than at the minimum cap. The first unit has c=3B−1, so this improvement costs exactly **one extra unit of permitted half-gap cap**. It is a strict distinction between minimizing the biggest gap and minimizing the total span. For B≡2 the full tradeoff after the smallest feasible cap has only this single breakpoint.
+
 ## Exact finite check
 
 The independent dynamic program retains mark gap, residue and accumulated span and checks up to B=120.
