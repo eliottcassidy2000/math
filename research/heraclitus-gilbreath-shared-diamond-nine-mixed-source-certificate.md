@@ -1,8 +1,8 @@
-# One prime anchor and eight exact gap reads certify the colored Gilbreath panel
+# One prime anchor and four exact gap reads certify the colored Gilbreath panel
 
-2026-12-19. With common source cap 36, **all measured mod-8 colors** and starting prime 3 supplied, an exact shared-source forward audit certifies all 8,191 later wall depths from **nine additional source reads**. This is a feasible schedule, not a lower bound for this or other observers. It is a different input model from [the parity-only 2,277-read certificate](https://github.com/eliottcassidy2000/math/blob/9ecc3fe88fbae80e56b84f9c787c94e971acf99a/research/heraclitus-gilbreath-entry-parity-mixed-2277-certificate.md), which does not have the measured mod-8 gate colors. It does not use the withdrawn same-sign shortcut, and it does not claim that any of the supplied colors follow from prime structure.
+2026-12-19. With common source cap 36, **all measured mod-8 colors** and starting prime 3 supplied, an exact shared-source forward audit certifies all 8,191 later wall depths from **five additional source reads** (initial nine-read witness below). This is a feasible schedule, not a lower bound for this or other observers. It is a different input model from [the parity-only 2,277-read certificate](https://github.com/eliottcassidy2000/math/blob/9ecc3fe88fbae80e56b84f9c787c94e971acf99a/research/heraclitus-gilbreath-entry-parity-mixed-2277-certificate.md), which does not have the measured mod-8 gate colors. It does not use the withdrawn same-sign shortcut, and it does not claim that any of the supplied colors follow from prime structure.
 
-## The actual schedule
+## Initial nine-read schedule
 
 Read the anchor at cut 3 (prime **11**, counting the initial 3 at cut zero). The first three source colors have least positive representatives (1,1,2). The anchor gives their half-gap sum (11−3)/2=4, so all three are exact without individual reads. Then read these eight source entries, numbered from zero:
 
@@ -18,6 +18,12 @@ Read the anchor at cut 3 (prime **11**, counting the initial 3 at cut zero). The
 | 1942 | 14 |
 
 If exact gaps are the only reads allowed, fix all eleven indices (0,1,2 and the eight listed). Every other source lies between its least positive representative mod 8 and the greatest value in that class at most 36. In particular, source color zero has lower bound 8; **only interior** color zero can start from 0.
+
+## Stronger anchor placement: five total reads
+
+Move the sole anchor from 11 to **347 (cut 67)**. The measured source color representatives through cut 67 sum to 172, exactly (347−3)/2. Since each excess above its positive representative is nonnegative, that one prime anchor fixes **all first 67 half-gaps**, including seven of the eleven required by the fixed certificate: 0,1,2,7,19,38,66. Only four individual gap reads remain: 203,204,664,1942. Thus the same forward proof works with **five total reads** and the same measured colors. Any completion compatible with this enlarged anchor block is still in the already verified eleven-source box, so no heuristic reoptimization is needed. This is also only an upper bound.
+
+The eleven-gap-only bank is inclusion-minimal for the exact forward test. Removing its entries in sorted order first causes the verifier to miss wall depths 1,1,2,8,26,61,96,262,262,934,2676 respectively. These are failures of the bound, not necessarily actual counterexamples to the wall condition. Within the gap-only model for this verifier, the first three marked gaps are individually necessary even when *all other 8,191 gaps are read*: at depths 1,1,2 respectively. The eight later gaps need not be individually mandatory with a different bank.
 
 ## Soundness and discovery
 
@@ -126,7 +132,14 @@ function fast(){
  const named=[0,1,2,7,19,38,66,203,204,664,1942];
  source.clear();for(const i of named)source.add(i);
  const entry=named.map(i=>a[i]);
- if(entry.join()!=="1,1,2,3,3,3,5,9,1,7,14"||p[1]!==3||p[4]!==11)throw Error("anchor and source receipt");
+ if(entry.join()!=="1,1,2,3,3,3,5,9,1,7,14"||p[1]!==3||p[4]!==11||p[68]!==347)throw Error("anchor and source receipt");
+ const totals=a.slice(0,67).reduce((s,x)=>s+((x&7)||8),0);
+ if(totals!==172||totals!==(p[68]-p[1])/2)throw Error("larger anchor");
+ const expected=[1,1,2,8,26,61,96,262,262,934,2676];
+ for(let k=0;k<named.length;k++){
+  const i=named[k];source.delete(i);const v=verify(source);source.add(i);
+  if(v.ok||v.last!==expected[k])throw Error("inclusion minimality");
+ }
  if(!verify(source).ok)throw Error("end");
  const used=[...source].sort((a,b)=>a-b);
  // A failed removal remains failed as every later test only enlarges the source box.
