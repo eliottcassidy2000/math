@@ -49,10 +49,10 @@ def check_cosets():
 
 
 def certificate(p,ell):
-    width = 1<<15
+    width = 1<<16
     check(p*ell % width == 1)
     # vectors[x] is a 13-bit mask of the parity in each cycle at x=r-1
-    # after forgetting the high 17 bits.
+    # after forgetting the high 16 bits.
     vectors = [0]*width
     step = pow(5,6,ell)
     for i in range(6):
@@ -91,6 +91,29 @@ def certificate(p,ell):
     counts = Counter((mask&top).bit_count() % 2 for mask in range(1<<13)
                      if (mask&mark).bit_count() % 2)
     check(counts[0] == counts[1] == 2048)
+    # The adjacent two-bit tests determine all three-hole rows.
+    from functools import reduce
+    from operator import xor
+    total = lambda rows: reduce(xor, rows, 0)
+    corr = [top]
+    for j in range(2,16):
+        corr.append(row([0,1,j]) ^ (top if j%2 else 0) ^ total(corr[1:]))
+    corr.append(total(corr[1::2]))
+    corr.append(0)
+    corr.extend(corr[-2:0:-1])
+    check(len(corr) == 32)
+    rows = {0,top}
+    for i in range(1,31):
+        for j in range(i+1,32):
+            bit = (top if (i+j)%2 else 0) ^ total(
+                corr[u-v] for u in range(i) for v in range(j))
+            if j < 16:
+                check(row([0,i,j]) == bit)
+            rows.add(bit)
+    check(mark not in rows)
+    check([row([0,1,j]) for j in (10,15)] == [3,10])
+    check(3 ^ 10 == mark)
+    print("minimal certificate among degrees >= 29: two rows", len(rows), "distinct rows")
     tests = [top] + [row([0,1,j]) for j in (2,3,5,7,8,9,10,11,13,14)]
     check(tests == [0xfc0,0x780,0x6c0,0xa00,0x27f,0xe76,0x898,0x3,0x506,0x6f9,0x1c70])
     null = [x for x in range(1<<13) if all((x&t).bit_count()%2 == 0 for t in tests)]
