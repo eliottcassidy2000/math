@@ -1,0 +1,15 @@
+# Chromatic factors from nonadjacent chord gaps
+
+**PROVED for the balanced palindrome carrier.** Fix a score-gap threshold D (inclusive). Put a conflict edge between two score ranks if their score difference is ≤D. Let N=binom(2m−1,m−1), C₀=N, and C_k be the number of pairs exactly k ranks apart with an edge. Set C_k=0 for k≥N. [Heraclitus's independent split sieve](https://github.com/eliottcassidy2000/math/blob/ec424e71f6ec57aef2ee9d86d54ef677788e1456/research/heraclitus-chord-rank-distance-quantiles-budgeted-pruning.md) and [our nonadjacent rank oracle](https://github.com/eliottcassidy2000/math/blob/d0bdc0955e83220150a82717ee7159c40b50d115/research/chord-palindrome-fixed-rank-nonadjacent-gap-quantiles.md) calculate each C_k in O(k m³) integer operations.
+
+For a vertex i, write b_i for the number of neighbors with larger rank. Those neighbors are precisely i+1 through i+b_i by monotonicity, and they form a clique since their score span is at most D. Thus C_k counts vertices with b_i≥k, so M_k=C_k−C_(k+1) is the exact histogram of forward clique sizes. Color backward from the largest rank. The b_i previously colored neighbors form a clique and exclude exactly b_i colors, irrespective of the earlier choices. The chromatic polynomial therefore has an unexpanded (but exact) factorization
+```
+P(q) = product_(k≥0) (q−k) ^ (C_k−C_(k+1)).
+```
+This also gives the minimum number of colors, 1+max{k:C_k>0}. For j≥2 the number of j-cliques is sum_(k≥j−1) binom(k−1,j−2) C_k: choose the two extreme vertices, then any j−2 intervening vertices. All such subsets are cliques. A strict threshold T means D=T−1.
+
+Stop at the first zero C_k; all later values vanish. With K the maximum k attaining C_k>0, this takes O((K+1)²m³) arithmetic operations with O(m)-bit counts and stores the factorization via K+1 exponents. This is useful for bounded conflict width, not uniform polynomial dependence on the bit length of an arbitrary width. Expanded coloring counts can be exponentially large, and are not materialized. The weighted binomial clique-coefficient conversion, when requested, has its own output and integer costs.
+
+At m=6, D=322 we find (C₀,C₁,C₂,C₃)=(462,12,1,0): the polynomial is q^450(q−1)^11(q−2), with 13 edges and one triangle. At m=50, D=100·2^48, N=50445672272782096667406248628 and (C₁,C₂,C₃,C₄)=(273276,1280,7,0). Hence P(q)=q^(N−273276)(q−1)^271996(q−2)^1273(q−3)^7, and there are precisely seven 4-cliques. These integers come from the exact JavaScript oracle in the companion note, with calls count(...setup(50,BigInt(k)),100n*(1n<<48n)), k=1,...,4.
+
+The result depends on a linear score, not just any tournament pair comparison: an ordinary graph can have equal rank-distance counts without forward sets forming cliques. Even in a unit interval graph this histogram need not identify optimal deletion count. At D=1 compare (0,1,2,3,5,6) versus (0,1,2,4,5,6): both have (6,4,0), yet the first has components of length 4+2 (three deletions), the second 3+3 (two deletions). Thus the factorization supplements rather than replaces the named component pruning algorithm. No unrestricted Chan–Pak, Gauss circle, or Collatz claim follows.
