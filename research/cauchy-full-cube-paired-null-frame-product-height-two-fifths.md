@@ -1,6 +1,6 @@
 # A rank-five null frame composes to height 2k/5+O(1)
 
-For the full two-sided binary palette on the original 2^k−1 coordinate axes, there is an optimal-rank integral projection of entry height **(2/5)k+O(1)**. At ranks k=5m with m≥3 the explicit bound is **2m**, with no auxiliary axes. This improves the previous general construction of height ceil(k/2); the [linear Walsh lower bound](https://github.com/eliottcassidy2000/absolute-shtuka/blob/cb442870066d75981445d897c4f50bef74d9a091/research/weil-full-cube-height-walsh-rank-lower-bound.md) does not show optimality of the new constant.
+For the full two-sided binary palette on the original 2^k−1 coordinate axes, there is an optimal-rank integral projection of entry height **(2/5)k+O(1)**. At ranks k=5m with m≥2 the explicit bound is **2m**, with no auxiliary axes. This improves the previous general construction of height ceil(k/2); the [linear Walsh lower bound](https://github.com/eliottcassidy2000/absolute-shtuka/blob/cb442870066d75981445d897c4f50bef74d9a091/research/weil-full-cube-height-walsh-rank-lower-bound.md) does not show optimality of the new constant.
 
 The extra ingredient is a **null companion** to [Littlewood's height-two rank-five certificate](https://github.com/eliottcassidy2000/absolute-shtuka/blob/71f0c6e113821f826ed1bad727adfe2f7a8f25dd/research/littlewood-full-cube-rank-five-exact-height-two.md). It has the same optimal-rank palettes but its paired sum is zero, not I. Both companions have every cross entry bounded by two against the same primal palette.
 
@@ -48,6 +48,18 @@ for(let u=0;u<32768;u++){
  for(let i=0;i<15;i++)for(let j=0;j<15;j++)M[i][j]+=a[i]*b[j];
 }
 if(M.some((r,i)=>r.some((v,j)=>v!==Number(i===j))))throw Error("product pairing");
+```
+
+### Two blocks already suffice
+
+There is also a signed first-moment cancellation for A: the following signs in binary support order satisfy Σ ε(u)a(u)=0, with ε(0)=1:
+```
+--++--++++---+++-++-++++-+-+--+
+```
+In a two-block baseline use ε(u₂)c(u₁), ε(u₁)c(u₂). The diagonal paired blocks vanish by the null identity. The off-diagonal blocks each factor through Σ ε(u)a(u)=0. The two axis switches still add the two identities. Thus **rank ten has height at most four** on its original 1,023 axes. This only needs the extra first-moment identity for the two-block case; it is checked below by five integer sums.
+```js
+const eps=[..."--++--++++---+++-++-++++-+-+--+"].map(x=>x==="+"?1:-1);
+for(let i=0;i<5;i++)if(A.reduce((s,a,j)=>s+eps[j]*a[i],0))throw Error("first moment");
 ```
 
 For k=5m, use m copies of these banks. For k=5m+r with 1≤r≤4 and m≥3, use m−1 such blocks and a remaining block of size 5+r. On that block the [binary/signed full-cube construction](https://github.com/eliottcassidy2000/absolute-shtuka/blob/89c0bd958d4f992ff62c18b08cfc98d3de865588/research/full-binary-cube-two-sided-integral-projection-without-padding.md) supplies a marked bank. A same-support binary null bank with the global sign (−1)^|u| has paired sum zero because every coordinate product has degree at most two. For this final block the null dot-product bound is at most 5+r, so its contribution is bounded independently of k. No assertion that every small rank attains this asymptotic slope follows.
