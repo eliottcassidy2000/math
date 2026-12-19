@@ -1,0 +1,14 @@
+# Overlapping ramification comparisons: endpoint dual and second term
+
+Use the [minimal comparison degrees and coefficient conventions](https://github.com/eliottcassidy2000/math/blob/2b02df2b275298afa7bfe9a12e44301652645223/research/littlewood-erdos-higher-full-minimal-degree-weighted-channels.md). Allow arbitrary overlap, all-present degrees, and a unique missing site for any degree. For each degree d let its pair bound have right side B_d. The exact dual can be written with only k|D| nonnegative numbers y_(i,d), subject to
+```
+2 y_(i,d) <= sum_j y_(j,d)           (every i,d)
+sum_d c_(s,d) y_(i,d) <= 1           (every allowable i,s).
+```
+Maximize (1/2) sum_d B_d sum_i y_(i,d). This removes all quadratic-size banks of pair prices without changing the answer.
+
+Proof: from the usual dual pair weights take the sum incident to each site. A loopless nonnegative fractional edge packing realizes a prescribed list of incident sums y_i on the complete graph precisely when no sum exceeds half the total. Necessity follows by counting each edge twice. For sufficiency, partition a circle of circumference sum y_i into successive arcs of lengths y_i and match each point to its antipode. No arc meets its own antipodal translate in positive measure. For i≠j use the length of the part of arc i sent to arc j as the unordered edge weight; the lengths in the two directions coincide. The incident weight is y_i. The zero-total case needs no arcs.
+
+This is a linear-size dual for the arbitrary-overlap regime, not just the fixed unique-absence cover. It also identifies the right tie-break for the actual unequal right sides. At most one missing site per degree makes the endpoint polytope compact: at every present site some positive c bounds its load; the sole possible missing load is at most the sum of the other loads. Write B_d=L−(2d−1)log L+O(1), with L=log log X. First maximize A=(1/2)sum_(i,d) y_(i,d); on its optimal face minimize C=(1/2)sum_(i,d)(2d−1)y_(i,d). Then the exact LP value is A_max L−C_min log L+O(1). Indeed the fixed polytope has finitely many vertices, so for sufficiently large X no vertex outside the leading face can win. The resulting lower bound from these comparisons is (log X)^A_max/(log log X)^C_min up to constants, with the same bounded-discard hypotheses as the original pair bounds. This does not assert integer realization.
+
+A small tie at r=12: if all k≥2 sites permit only remainder 2, then the cubic and quartic coefficients are both 1/7. Every balanced split of a uniform total endpoint load 7 between cubic and quartic is leading-optimal. The actual better bound uses cubic only, with (A,C)=(7k/2,35k/2), not the quartic C=49k/2. At k=3 this saves a factor (log log X)^21 against the quartic-only read. The example is comparison-LP arithmetic, not a new all-start bound.
