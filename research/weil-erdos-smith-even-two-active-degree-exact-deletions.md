@@ -4,7 +4,7 @@ This is the complementary even case of the [odd-denominator exact deletion resul
 ```
 b0(k−b0−1) + b1(k−b1−1) − (g−1) binom(2m,2) − binom(m,2).
 ```
-For example this is 3 at (D,k)=(4,4), 10 at (6,6), and 21 at (8,8). The theorem concerns pair masks in the comparison LP, not integer starts.
+Equivalently the formula is **binom((D−1)m,2)**. For example this is 3 at (D,k)=(4,4), 10 at (6,6), and 21 at (8,8). The theorem concerns pair masks in the comparison LP, not integer starts.
 
 ## Two parity classes, instead of one residue orbit
 
