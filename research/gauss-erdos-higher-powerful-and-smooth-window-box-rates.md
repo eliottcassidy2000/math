@@ -1,0 +1,20 @@
+# Higher-powerful and prime-truncated window laws in finite boxes
+
+For r≥2, let B_r(m)=∏_(v_p(m)≥r) p^v_p(m). Fix distinct nonnegative offsets a_i. There are two uniform total-variation bounds for the vector of marked B_r values, empirical starts n∈[X,2X] versus Haar CRT.
+
+1. Retain all primes: **O_(r,offsets,ε)(X^(-(r−1)/(r+1)+ε))**.
+2. Retain only primes p≤X^θ, 0<θ<1: **O_(r,offsets,ε)(X^(-(r−1)(1−θ)/r+ε))**. The constant may be taken uniformly in θ for 0<θ≤1/(r+1), where this improves the first bound. In this second case the Haar model is truncated at the same prime cutoff as the sample, not replaced by the full law.
+
+Both permit an extra fixed congruence label. At r=3 the first error is O(X^(−1/2+ε)), which transfers a cubic-only T^(−2/3) tail times logarithms through **T≤X^(3/4−δ)**. In particular the fixed square/cube ratio crossover can use this larger range only when the tested information is cubic-only; retaining the exact square-only factor calls for the square-vector discrepancy (or an additional argument). These estimates do not give any pointwise maximum.
+
+## Same proof, different crossing scale
+
+Define q_r(m)=∏ p^floor(v_p(m)/r), on the retained prime set in the truncated model, so q_r(m)^r divides m. Invert bounded test functions on each prime exponent chain 0,r,r+1,…; coefficients are bounded by a factor 2 per marked prime. Fixing a root value q_r(e)=b leaves at most r choices per prime exponent of the r-powerful e (exponents ra,…,ra+r−1). Thus the total absolute coefficient over marked tuples with root product b is O_(r,offsets,ε)(b^ε).
+
+A compatible divisibility tuple for root divisors d_i has empirical count O_offsets(X/(∏d_i)^r + 1): pairwise gcds of d_i^r divide the fixed offset differences. With a cutoff V for the root-product inversion sum, the retained discrepancy is O(V^(1+ε)/X), and the omitted Haar sum is O(V^(1−r+ε)). The omitted empirical sum is bounded by X^ε times the proportion of starts with root product greater than V, exactly as in [the r=2 root stopping argument](https://github.com/eliottcassidy2000/math/blob/a28d1d7973e32c73f7ce45507db6585f068917c5/research/gauss-erdos367-935-powerful-window-finite-box-two-thirds.md).
+
+For all primes, choose V=X^(1/(r+1)). Discard large prime factors p>V in any root: their starts have proportion O(V^(1−r)+X^(1/r−1)), since p^r divides one of the fixed shifted integers. Among the remaining roots, a product exceeding V has a marked first-crossing divisor product in (V,V²]. Its union probability is O(V^(1−r+ε)+V^(2+ε)/X). Balancing the two powers gives the first result; both inversion errors are no larger.
+
+For the prime-truncated model, put Y=X^θ and V=(X/Y)^(1/r). No large-prime exception is needed: the first-crossing product is in (V,VY], whether or not Y is smaller than V. Its union probability is O(V^(1−r+ε)+(VY)^(1+ε)/X), which yields the second result. The retained and Haar errors again fit. The exact same proof works for an arbitrary subset of primes below Y, even one that depends on X. A fixed modulus just intersects each compatible tuple with an additional residue class and costs a fixed factor.
+
+For where the error enters: [Hardy's full log-polynomial tail](https://github.com/eliottcassidy2000/math/blob/614118d82084b5f832c8960672f98063c6993d6b/research/hardy-erdos367-935-powerful-tail-full-log-polynomial.md) controls the untruncated square Haar tail; [Shannon's crossover law](https://github.com/eliottcassidy2000/math/blob/eb5689cf389b580b201dd34e585e7d856b91019f/research/erdos367-935-simultaneous-square-cubic-moving-tail.md) distinguishes a cubic-only tail from a genuinely joint square/cube test; [the Gallai-style fractional cover viewpoint](https://github.com/eliottcassidy2000/math/blob/04e91de7ba9ffcad5d9129945316bf0a3c011220/research/erdos-powerful-pattern-mixed-square-cube-cover.md) prices which type each site must supply. Here the prime-truncated and full distributions are deliberately kept separate. No smoothness hypothesis on the original integers is made.
