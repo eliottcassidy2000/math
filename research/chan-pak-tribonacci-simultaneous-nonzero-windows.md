@@ -50,3 +50,7 @@ assert cover(15, False) is None
 ```
 
 A useful contrast with the Gilbreath long-run problem: this proof needs an explicit injective certificate for repeated **ordered zero pairs**, not merely a low density of zeros or sparseness of a parity shadow. No such injection for prime-difference rows is asserted.
+
+## Exactly two cosets: 11 steps
+
+If two clocks share a coset and the third lies in a different coset, every 11 consecutive steps contain a simultaneous nonzero (projective order at least 11). Keep separate distance masks for the first two colors and require the third mask to be disjoint from both. In the replay, take separate masks, replace the mask test by `if bits & (mask[c] | (mask[0] | mask[1] if c == 2 else mask[2])): continue`, and replace the color loop by `for c in range(3):` with `if c == 1 and not marks[0]: continue` before the mask test. Only colors 0 and 1 can be freely interchanged. This finds the valid length-10 witness `[[0,1,5,7],[2,4,8,9],[3,6]]` and rejects length 11 (412 recursion nodes). As before this is sharp for the distance constraints, not necessarily for the clock.
