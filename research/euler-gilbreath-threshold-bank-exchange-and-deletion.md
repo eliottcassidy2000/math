@@ -1,0 +1,11 @@
+# Exact exchange and deletion margins for optimal five-row threshold banks
+
+Use the [classified ceiling banks](https://github.com/eliottcassidy2000/math/blob/83f9c9a5bc3ba03dcfccd835d8ee681c230407d1/research/gilbreath-all-minimum-threshold-banks-partition-matroid.md): the fixed block B={3,…,1114}, and 42 distinct eligible extras (676 early or 990 late), with at most 16 late ones. There is an exact extension to any number s of eligible extras, of which k are late. For the bank B plus these extras the minimum distance is
+
+    min(1112, 1070+s, 1086+s−max(k,1)).
+
+This applies even after removing extras from a ceiling bank. It concerns only eligible extras and keeps the compulsory block intact.
+
+For the upper bound, the all-suffix tape gives 1112. The bad tape with true prefix through 44 fails every eligible extra and gives 1070+s. When k≥1 the J=28 tail tape gives 1086+s−k. When k=0 the third displayed bound is larger than 1070+s and need not be attained. For the lower bound, follow the classes of the cited census. If J≤2, at most one agreement inside B is possible (cut 204); if that agreement occurs then all extras disagree, giving at least 1111+s. For s=0 the desired bound is already 1070, and for s≥1 this case never does worse than the displayed minimum. If J≥29 every extra disagrees and there are at least 1070 disagreements in B. If 3≤J≤28 then the number of B agreements is J−2≤26, and among the extras at most max(k,1) can agree. The three bounds match.
+
+For s=42, the surplus terms show exactly what a single exchange can cost: replacing any early extra by a late one preserves the ceiling unless k was already 16, in which case it loses one unit. More generally if r extras are deleted from any 42-extra ceiling bank and no others are added, the resulting distance is exactly 1112−r, because the cut-44 witness has become sharp and the late count has not grown. This distinguishes deletion of an extra observation from failure of its report under a preselected error decoder. Neither conclusion is meant for erasing a compulsory address or for a different measured model. The entire result is finite, not an infinite Gilbreath proof.
