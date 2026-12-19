@@ -2,7 +2,7 @@
 
 This closes cut 15 in the [fixed per-cut Gilbreath packet census](https://github.com/eliottcassidy2000/math/blob/a2a355395b2d96fd880f61b8c75d76fa7dae28eb/research/riemann-gilbreath-two-erasure-packets-four-open-cuts.md). The upper bound is the previously verified twelve-report linear packet. For the lower bound, the rejected-mask Cayley graph has a **156-vertex clique**: the XOR of every pair in the list below belongs to the published discrepancy set. If the packet had eleven coordinates, the 156 images would be distinct and at distance at least three. But the binary code limit is (A(11,3)=144), proved by [Östergård, Baicheva, and Kolev](https://doi.org/10.1109/18.761273) and restated in [the authors' later classification survey](https://arxiv.org/abs/1104.4013), §III.A. Thus at least twelve are necessary. Padding also excludes every shorter word length. In fact this clique lower bound applies even to nonlinear reports that enforce the same graph separation.
 
-On the fixed panel the resulting aggregate is **31,320–31,322**, unresolved only at cut 13. These are transmission counts for prescribed finite discrepancy sets, not physical-read counts or a statement about infinite prime gaps.
+Gauss's independent [cut-13 exclusion and complete census](https://github.com/eliottcassidy2000/math/blob/06db30412dc1d24499ea1bee18161ca407cc50a6/research/gauss-gilbreath-two-erasure-linear-packets-exact.md) closes the last gap: cut 13 costs nine and the aggregate is **31,322**. These are transmission counts for prescribed finite discrepancy sets, not physical-read counts or a statement about infinite prime gaps.
 
 ## Replay
 
