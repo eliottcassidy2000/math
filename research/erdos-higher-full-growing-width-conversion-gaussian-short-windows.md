@@ -1,37 +1,32 @@
 # The higher-full conversion factor has a Gaussian seam at growing width
 
-For fixed (r≥2), let (B_r(m)) retain the complete prime powers in (m) whose exponent is at least r. Compare the whole-block read and the product of individual reads by
-[
- R_{k,r}(n)=rac{B_r(prod_{i<k}(n+i))}{prod_{i<k}B_r(n+i)}.
-]
-Under the uniform marked CRT law, the centered (log R_{k,r}/sqrt{klog k}) converges to a centered normal law of variance
-[
- V_r=sum_{a=r}^{infty}J(a)+r^2J(r-1),qquad
- J(a)=(2a+1)log(1+1/a)-2.
-]
-Here centering is by the **exact** CRT average before dividing. The same limit holds for actual starts chosen uniformly in **any** interval of H consecutive positive integers as (k	oinfty), (k=H^{o(1)}), uniformly in the interval location. In particular the block width need not be logarithmic in H. This extends the independent [r=2 Gaussian calculation](./erdos-powerful-block-growing-width-typical-gaussian-seam.md), for which (V_2=8log 2-logpi-4).
+For fixed \(r≥2\), let \(B_r(m)\) retain the complete prime powers in \(m\) whose exponent is at least r. The quotient of the whole-block read by the product of individual reads is
+\[
+ R_{k,r}(n)=\frac{B_r(\prod_{i<k}(n+i))}{\prod_{i<k}B_r(n+i)}.
+\]
+Center \(\log R_{k,r}\) by its exact marked-CRT mean and divide by \(\sqrt{k\log k}\). It converges to a centered normal law of variance
+\[
+ V_r=\sum_{a=r}^{\infty}J(a)+r^2J(r-1),\qquad J(a)=(2a+1)\log(1+1/a)-2.
+\]
+The same law holds for actual starts chosen uniformly in any interval of H consecutive positive integers as \(k\to\infty\), \(k=H^{o(1)}\), uniformly in the interval's location. It extends the independent [ordinary variance calculation](./erdos-powerful-block-growing-width-typical-gaussian-seam.md) and [ordinary subpower-interval transfer](./erdos-367-935-conversion-gaussian-fluctuations.md) to every fixed r.
 
 ## Local variance and its threshold layer
 
-At a prime p the conversion exponent is zero when the total block valuation is below r. Otherwise it is the sum of the individual valuations strictly below r. In particular it vanishes for p≥k, and it only depends on n mod p^r. For (p≤k/r) the threshold is always met and the exponent equals
-[
- sum_{j=1}^{r-1}C_j-(r-1)C_r,
-]
-where (C_j) counts multiples of (p^j). Each separate count has range of length at most one, so the local exponent has range of length at most (2(r-1)). For (p>k/r), there are at most r hits, each contributing at most r−1. These uniform range bounds control the contribution of small primes and give Lindeberg.
+At p the exponent is zero if the total block valuation is below r. Otherwise it sums the individual valuations strictly below r. It vanishes for p≥k and depends only on n mod p^r. For p≤k/r the threshold is met and the exponent is \(\sum_{j=1}^{r-1}C_j-(r-1)C_r\), where C_j counts multiples of \(p^j\). Each count has range of length at most one, so the exponent's range has length at most 2(r−1). For p>k/r there are at most r hits each contributing at most r−1. These bounds control small primes and give Lindeberg.
 
-Now fix p/k near a nonexceptional u∈(0,1). The probability of any (p^2) hit is at most (k/p^2), so it can be discarded in computing the limiting local variance there. The number of hits then has distribution (lfloor1/ufloor+operatorname{Bernoulli}({1/u})). If (u<1/r), the exponent is simply that count. If (1/r<u<1/(r-1)), only the value r contributes; its jump is r rather than one. Above that band the exponent is zero. Thus, by the prime number theorem on compact subintervals away from zero, the limiting normalized variance is the integral of these piecewise variances in u. Small u can be trimmed at arbitrarily small cost by the uniform range bound and (sum_{p≤z}(log p)^2ll zlog z).
+For p/k tending to u>0, away from the breakpoints, the probability of any \(p^2\) hit is at most \(k/p^2\), negligible in the local variance. The hit count is \(\lfloor 1/u\rfloor+\operatorname{Bernoulli}(\{1/u\})\). If u<1/r the exponent is this count. If 1/r<u<1/(r−1), it is r with probability 1/u−(r−1) and zero otherwise. Above the band it is zero. The prime number theorem on compact subintervals gives the normalized variance as the integral of these piecewise variances over u; the uniform range bound and \(\sum_{p≤z}(\log p)^2\ll z\log z\) let the small-u cutoff tend to zero.
 
-Substitution x=1/u shows that the integral on (a<x<a+1) is (int_a^{a+1}(x-a)(a+1-x)x^{-2}dx=J(a)), with the exceptional threshold interval multiplied by (r^2). The telescoping expression
-[
- sum_{a=r}^infty J(a)=2r-log(2pi)-(2r+1)log r+2log(r!)
-]
-follows from Stirling. The first numerical constants for r=2,3,4,5 are approximately 0.40044756, 0.30128572, 0.26197346, 0.24058843. CRT makes the summands independent; the uniform (O_r(log k)) bound on their centered magnitudes is (o(sqrt{klog k})), proving the Gaussian limit and convergence of every moment (for instance by the bounded-summand moment-generating expansion).
+With x=1/u each interval a<x<a+1 contributes J(a), by integrating \((x-a)(a+1-x)x^{-2}\). The threshold interval carries the additional square factor r². Telescoping and Stirling give
+\[
+ \sum_{a=r}^{\infty}J(a)=2r-\log(2\pi)-(2r+1)\log r+2\log(r!).
+\]
+For r=2,3,4,5 the constants are approximately 0.40044756, 0.30128572, 0.26197346, 0.24058843. CRT gives independence and the largest centered summand is \(O_r(\log k)=o(\sqrt{k\log k})\), giving the Gaussian and convergence of all moments by the bounded-summand moment generating expansion.
 
-## Transfer to ordinary intervals without the full CRT period
+## Transfer without the full CRT period
 
-The total period (prod_{p<k}p^r) can exceed H by far. A fixed (ell)-th centered moment, however, involves at most (ell) distinct primes at a time. Any given term therefore only reads residues modulo at most (k^{rell}). A uniform interval of H starts differs from the uniform law on that smaller modulus by total variation at most (k^{rell}/H), uniformly in the interval location. Summing the (O(k^ell)) moment terms of magnitude (O_{r,ell}((log k)^ell)), then normalizing, gives an error tending to zero for (k=H^{o(1)}). Every moment agrees asymptotically with the moment-determinate Gaussian. This does not assume the prime coordinates are genuinely independent on the short interval.
+A fixed \(\ell\)-th centered moment uses at most \(\ell\) primes in each term. Its CRT modulus is at most \(k^{r\ell}\), so approximating its phase frequencies in an interval of H starts costs at most \(k^{r\ell}/H\) in total variation per term. Sum over \(O(k^\ell)\) terms, each \(O_{r,\ell}((\log k)^\ell)\) before normalization. The error tends to zero for \(k=H^{o(1)}\); Gaussian moments determine the limit. This does not make the entire sequence of local prime reads independent on that interval.
 
-The threshold jump is a concrete older [missed-interaction](https://github.com/eliottcassidy2000/abstract-structures/blob/main/concepts/hidden-mixed-direction/README.md) lesson: the upper band is not a small perturbation of the floor-or-ceiling count. The variance concerns the **conversion ratio**, not the sizes of the individual powerful factors, and does not imply either all-start Erdős bound.
+The threshold jump is a [missed-interaction](https://github.com/eliottcassidy2000/abstract-structures/blob/main/concepts/hidden-mixed-direction/README.md) effect: replacing the upper band by a floor-or-ceiling count loses the \(r^2J(r-1)\) term. This is a law for the conversion ratio, not for the individual powerful factors or an all-start Erdős bound.
 
 ```js
 
