@@ -21,6 +21,22 @@ At e=2^(h−1) there is one further construction type: a ternary merger of three
 
 Thus below the ternary threshold there is also an exact generating function for the number of one-tag extremal-height presentations at each excess: take the coefficient of x^e in ∏_(w≥1)(1−x^w)^(-b(w)), where b(w) is the number of ordered factorizations of w into integers ≥2 with at least one factor not 2. These are multisets of arity lists, not counts of leaf labelings.
 
+
+## Full count in the entire first dyadic interval
+
+The classification extends from the near-minimum range to **every** 2^h≤L<2^(h+1), for h≥2. Let A(w) count all ordered arity lists of product w, with A(1)=1. Put
+
+    P₂(x)=∏_(w≥1)(1−x^w)^(-A(w)+1_{w is a power of 2}),
+    P₃(x)=∏_(w≥2)(1−x^w)^(-A(w)+1_{w=3·2^j for some j≥0}).
+
+Then the exact number is
+
+    [x^(L−2^h)]P₂(x) + [x^(L−3·2^(h−1))]P₃(x),
+
+with negative coefficients interpreted as zero. These two terms have disjoint presentations: the first-round singleton multiplicity is respectively two or three.
+
+Indeed the surviving ancestor first has weight m b, and its final weight m b 2^(h−1)<4·2^(h−1) allows only m b=2 or 3; since m≥2 these both force b=1. In the binary case the unused leaf budget is less than 2^h, so it cannot accommodate any pure binary list beyond the spine. The earlier padding argument applies. In the ternary case the unused budget is less than 2^(h−1). It cannot include another empty list or any parked list (2,...,2,3) of the spine. Conversely *every* padding multiset omitting those types works. No first-round padding output can enter the ternary carry chain: the only way to make (3) is to merge the three original empties, and the only way to make (2,...,2,3) at higher positions is to merge the previous chain type. Induction then separates the padding chain dynamics. Its smaller budget cannot create an independent height h or a collision beyond the terminal spine. This proves the formula without counting labeled leaves.
+
 ## Replay
 
 Enumerates all 4356 arity-type multisets through total 18, and checks their exact height spectrum against the table.
@@ -36,5 +52,9 @@ for(let n=1;n<=N;n++)for(let h=0;h<=5;h++){
  const yes=h===0||(h===1&&n>=2)||(h===2&&n>=4&&n!==5)||(h>=3&&(n===2**h||n>=2**h+3));
  if(counts[n].has(h)!==yes)throw Error([n,h]);
 }
+function pad(n,kind){if(n<0)return 0;const a=Array(n+1).fill(0);a[0]=1;for(const [w,t] of T){if(w>n)break;if(kind===2&&t.every(x=>x===2))continue;
+ if(kind===3&&(!t.length||(t.at(-1)===3&&t.slice(0,-1).every(x=>x===2))))continue;
+ for(let j=w;j<=n;j++)a[j]+=a[j-w];}return a[n];}
+for(let h=2;h<=4;h++)for(let L=2**h;L<=Math.min(N,2**(h+1)-1);L++)if((counts[L].get(h)||0)!==pad(L-2**h,2)+pad(L-3*2**(h-1),3))throw Error([L,h]);
 console.log(checks);
 ```
