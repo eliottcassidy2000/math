@@ -14,6 +14,8 @@ N^(-2) #{(v,w): v≠w, D(v,w)/N ≤ δ} = O(δ^(2/3)),  0<δ≤1.
 ```
 Integrating over δ=e^(−t) gives a uniform bound on the negative part of E_N and uniform integrability of that part. More precisely, removing any ηN vertices loses at most O(η(1+log(1/η))) of negative energy: at each level use the smaller of O(η) and O(e^(−2t/3)).
 
+**Sharper parallel observation (Gauss and Weil).** [Charge each unordered pair to its longer endpoint](https://github.com/eliottcassidy2000/math/blob/818b94eac7ad7c567b6b39febd948c8ade8665c2/research/weil-projective-determinant-universal-tail-and-large-bulk-chart.md). On each signed determinant line through the shorter-vector disk the chord length is at most twice the length of the longer primitive vector, which is exactly the spacing of integral sites on that line. At most three sites fit. This improves the incidence estimate to O(δN²) and the truncation-tail bound accordingly; the rest of the reduction is unchanged. The [parallel compactness proof](https://github.com/eliottcassidy2000/math/blob/5daf9d8fd0e182d888b9656ccb64092ac10459a7/research/absolute-shtuka-projective-global-compactness-cusp-reduction.md) reaches the same thin alternative by this sharper route.
+
 ## Select two actual columns
 
 The average positive log cost is bounded because E_N is bounded above and its negative part is absolutely bounded. Keep the vertices whose positive log row sum is O(N), choosing an absolute constant (depending on the initial bound on E_N) so at least 3N/4 remain. There is a pair a,b of these vertices with cN≤D(a,b)≤CN: choose c small by the incidence bound, C large by Markov's inequality on log-positive costs. Constants can be chosen so the exceptional pairs total fewer than the ordered pairs inside the retained set.
