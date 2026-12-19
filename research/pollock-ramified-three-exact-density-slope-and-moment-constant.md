@@ -30,3 +30,12 @@ The truncated valuation n has distribution min(G,k) where Pr(G≥j)=3^(−j). If
 For the native T-coordinate the three registration choices translate the discrepancy by multiples of 3^(k−1). Minkowski gives the same upper bound for their average. On unit h and any n<k−1 the translated v's have the same valuation, so *every* translate has the same leading 4n/3 plus bounded error. Taking k arbitrarily large before the moment limit yields the same lower constant. This avoids the multiplicative loss from using just one of the three translates.
 
 All of this is about sampled congruence data. It neither asserts existence at a fixed integer height nor makes a claim about the other primes.
+
+## The same profile at odd inert primes
+
+Combine [Euler's inert norm law](https://github.com/eliottcassidy2000/math/blob/f8ae765740c4175fc59055ff06f9843974cf6d67/research/euler-pollock-inert-norm-collision-moments.md) with the same center count. Put w=1−1/p². A quadratic-dominated layer f(t)<n and t≠m gives the full w: the forced norm valuation is even. In a target-dominated layer f(t)>n and n<k, the norm valuation is n−t, so the coefficient is w or 0 according to parity. For n=k and f(t)>k the norm is exactly zero modulo p^(k−t); the layer contributes (1−1/p) or (1−1/p)/p according to parity of k−t. Both parity alternations have mean w/2 on any consecutive run, up to a bounded total error. As before the equality and t=m layers contribute O(1). Therefore uniformly in k,h,v,
+```
+D_k(h,v) = (w/2)[n+max(n/3,n−2m)] + O(1),
+lim_(r→∞) sup_k ||D_k||_r/r = w/(e log p).
+```
+Here m,n are truncated p-valuations and the norm in the limit is joint. The fixed h=0 row has leading moment constant 2w/(3e log p). At v=0 and unit h every t<k gives the full w, including t=0 because the quadratic 19a²−8ha+h² has discriminant −12 and no root mod an inert prime. The exact peak is therefore 1+w k. At 3 the analogous exact peak is [Gauss's 1+4k/3 for k≥2](https://github.com/eliottcassidy2000/math/blob/d77a8426a837e53c7204c0abfa5c21c76d35a140/research/gauss-pollock-ramified-norm-collision-moments.md#exact-pointwise-peak-before-forgetting-registration). The profile describes the regions between these peak rows.
