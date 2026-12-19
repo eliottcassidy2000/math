@@ -27,4 +27,24 @@ Concatenate j such blocks. They form a prefix-free family for each fixed j (the 
 
 The lightest box has mass 3^(−n) at the all-zero address. Together with the [Fibonacci maximum](https://github.com/eliottcassidy2000/math/blob/c1bc2f24e8fa3e6e1f368f199aaa89b0cec396ea/research/rule90-distance-all-integer-collision-moments-and-fibonacci-max.md) this bounds every local exponent between log₂(3/φ) and log₂3; the extremal addresses give equality by comparing balls with dyadic boxes.
 
+## Normalized moments at and below the transition
+
+Write S_n(q)=3^(nq) Z_n(q)=Σ x^q. For s>2 the [stabilized small-box multiplicities](https://github.com/eliottcassidy2000/math/blob/7eb14df1e73ffa2e1a23749168054b91e9e0eea9/research/rule90-distance-exact-small-box-multiplicities.md) give
+`lim_n S_n(−s)=Σ_(k≥1) φ(k)/k^s=ζ(s−1)/ζ(s)`.
+Each fixed numerator count is bounded above by φ(k) and eventually equals it. This justifies dominated convergence; the Dirichlet series identity follows from Σ_(d|k) φ(d)=k.
+
+At the critical order the normalized sum does not converge: **S_n(−2)=Θ(n/log n)**. Here is a finite-renewal proof not requiring an independence assumption on successive run lengths. Use the probability measure on nested Stern intervals assigning weight 1/(xy) to the depth-n pair (x,y). Its two child probabilities are determined by the telescoping identity above. Label a switch whenever the next shear updates the smaller rather than the larger denominator; take a deterministic tie convention at the initial pair. After each switch the ratio is r∈[1,2]. If τ is the number of shear steps to the next switch, conditionally on the past P(τ>i)=r/(r+i) for i≥0. In particular the conditional mean of min(τ,n) is between H_n and 2H_n, where H_n=Σ_(i=1)^n 1/i.
+
+Let N_n be the number of completed switches in n steps. The sum of these n-truncated interswitch intervals through switch N_n+1 lies between n and 2n, deterministically: the last interval overshoots the remaining time even after truncation. The event that interval j is included is determined before that interval is drawn. Thus summing the conditional mean bounds gives
+`n/(2H_n) ≤ E(N_n+1) ≤ 2n/H_n`.
+This argument only uses conditional tail bounds, not iid run lengths.
+
+On the other hand the finite shear recursion gives
+`S_(m+1)(−2)−S_m(−2) = Σ_(depth m) 1/(x+y)^2`.
+At a state with interval weight 1/(xy), the next-switch probability is p=min(x,y)/(x+y)≤1/2. The increment's summand equals interval weight times p(1−p), between one-half and one times the switch probability contribution. Summing over m<n yields
+`1+(1/2)E N_n ≤ S_n(−2) ≤ 1+E N_n`.
+Combining the displays proves the critical order, for example
+`1/2+n/(4H_n) ≤ S_n(−2) ≤ 2n/H_n`.
+The result determines the polynomial-scale critical correction, though not its asymptotic constant.
+
 Archive connections: [conditional time fibers](https://github.com/eliottcassidy2000/math/blob/ff50fec808d638ac7dcb76db4d0db9457c9ac362/research/rule90-stern-strip-exact-conditional-fibers-and-dimension-spectrum.md) explain why pressure of the spatial projection is a different measurement from typical fiber dimension; [the exact switch costs in the Rule 30 strip](https://github.com/eliottcassidy2000/math/blob/989f19f73520fc9f2b771c42437d66678943439e/research/rule30-width21-optimal-excursion-cost-and-aperiodic-extremizer.md) motivate grouping by first exits rather than by isolated bit choices; [the joint anisotropic collision law](https://github.com/eliottcassidy2000/math/blob/0f1a05f3a8291516d2b32a83a21a44059cea8c85/research/rule90-strip-joint-anisotropic-collision-factorization.md) gives another case where a shared prefix and its unbalanced tail carry different costs. The result does not address the stationary Rule 30 or infinite Gilbreath conjectures.
