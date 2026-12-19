@@ -1,4 +1,4 @@
-# The 7/39 width-28 gap plateau witness fails in a 62-sample factor
+# The 7/39 width-28 gap maximizer fails in a 57-sample factor
 
 The [7/39 gap-share product](https://github.com/eliottcassidy2000/math/blob/4d80247a1e1b7d1152c928b75625295b4716d703/research/hadamard-rule30-width28-seven-over-thirty-nine.md) has one tight cycle, with gap word `411341113414111341113414134111342441413`. The complete prefix
 
@@ -9,6 +9,8 @@ is disallowed already at width 26, without any restriction on initial state or e
     1341411134111341413
 
 is forbidden at width **28**, with no stable-start or periodic-exterior assumption. It starts after seven complete gaps (22 sample intervals), so it needs only 62 samples including both marks. The replay checks the first 24 samples at width 24, lifts the resulting bank by all 16 outer-bit assignments, and then filters the rest at width 28. That widening is a superset, so emptiness proves the raw exclusion; nonemptiness of shorter supersets is not a sharpness claim.
+
+The direct width-26 bitset trims it further. The **18-gap complete factor** `341411134111341413` (60 samples, starting at original offset 24) is already impossible. Starting instead at offset 27, its remaining 57 samples are still impossible, while the 56 samples starting at offset 28 are feasible (301 continuations). All factors ending earlier than the original final mark are feasible because the full first 83 samples are feasible. Thus the offset-27 factor is the unique inclusion-minimal contiguous sampled obstruction inside the original 84 samples, at width 26. It starts with one zero immediately before a mark: `41411134111341413` cannot occur as an interior marker-to-marker factor after any completed gap, since every gap contains at least one zero. The 60-sample complete factor is directly insertable even at an initial mark.
 
 ## Strictly below 7/39
 
@@ -45,6 +47,9 @@ function exact(start,stop,w=26){
 }
 const a=exact(0,84,26);
 if(a.length!==84||a.slice(-5).join()!=="1968,2257,1136,1311,0")throw Error("width 26");
+for(const [start,n,last] of [[24,60,0],[27,57,0],[28,56,301]]){
+ const b=exact(start,84,26);if(b.length!==n||b.at(-1)!==last)throw Error("minimal suffix "+start);
+}
 ```
 
 For the shorter factor use the [projected-prefix replay](https://github.com/eliottcassidy2000/math/blob/bc79377d5a96efded25add9a9d30fd813d352d3c/research/hadamard-rule30-width26-unrestricted-79-sample-cut.md), replacing the final invocation by:
