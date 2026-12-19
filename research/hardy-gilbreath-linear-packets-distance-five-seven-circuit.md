@@ -252,3 +252,25 @@ if(lower!==50339||upper!==51331||Object.keys(exact).length!==23||Object.keys(exa
 return {hist,lower,upper,exact};
 })());
 ```
+
+## Refined whole-panel bracket: 51,232–51,275
+
+A dimension-d subspace inside the discrepancy set plus zero must map to a linear [n,d,5] code. Repeatedly puncturing the support of a minimum-weight word and quotienting by it gives n≥sum ceil(5/2^j), 0≤j<d: each remaining coset has a representative with at most half that word's support, so the residual distance is at least the ceiling of half the old distance. The following bounded search finds explicit subspaces (not necessarily maximum ones). In the main replay replace the triangle lower increment 8 by max(8,sum ceil(5/2^j) for j<space(xs,min(k,5))). This raises the lower sum by 893.
+
+For k=4, puncture four columns of the fifteen-column simplex code, with the punctured set including three columns x,y,x+y. They cannot all score 1, so the distance stays at least 5 at length 11. For k=7 or 9, use the generator polynomials encoded by the binary integers 279 and 313, respectively: a codeword is the XOR of the shifts indexed by input bits. Enumeration of every nonzero input verifies distance five at lengths 15 and 17. These three improvements save 56 reports. Change the assertions for total lower/upper bounds to 51232/51275.
+
+```js
+function space(xs,k){
+ const S=new Set(xs); let best=1;
+ function grow(V,list,d){
+  best=Math.max(best,d);if(d===k)return true;
+  let lim=d===0?Math.min(list.length,60):d===1?Math.min(list.length,24):Math.min(list.length,10);
+  for(let i=0;i<lim;i++){const x=list[i];if(V.includes(x))continue;
+   const W=V.map(v=>x^v);if(!W.every(y=>S.has(y)))continue;
+   const M=V.concat(W); if(grow(M,list.slice(i+1).filter(y=>W.every(w=>S.has(y^w))),d+1))return true;
+  }return false;
+ }
+ grow([0n],xs,0);return best;
+}
+
+```
