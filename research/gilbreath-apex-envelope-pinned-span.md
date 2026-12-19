@@ -12,7 +12,7 @@ The first difference row consists of n−1 positive integers b_i with sum H. Eve
 ```
 H ≥ A+2n−4.
 ```
-At n=3 equality is attained by b=(A+1,1); no all-length strict sharpness is asserted. If even the top is only nondecreasing, H≥A is sharp by placing A in the first gap and making all others zero. If the top is strictly increasing but lower equalities may occur, b=(A+1,1,...,1) gives H=A+n−1 and apex A. This is optimal: a nonzero apex with all first-row entries equal is impossible, and otherwise the second difference-row maximum is at most max b_i−1, so max b_i≥A+1. This last construction accounts for the initial bound's natural weak version, not strict attainability.
+At n=3 equality is attained by b=(A+1,1). At every n≥4 equality in the strict bound is impossible: it would require just one first-row gap A+n−2 and all other gaps 1. For n≥5 two of the 1s must be adjacent. At n=4 they must flank the large gap, yielding two equal second differences. Thus H≥A+2n−3 for n≥4. For n=4 this is sharp: first-row gaps (2,1,A+2) yield second differences (1,A+1) and apex A. If even the top is only nondecreasing, H≥A is sharp by placing A in the first gap and making all others zero. If the top is strictly increasing but lower equalities may occur, b=(A+1,1,...,1) gives H=A+n−1 and apex A. This is optimal: a nonzero apex with all first-row entries equal is impossible, and otherwise the second difference-row maximum is at most max b_i−1, so max b_i≥A+1. This last construction accounts for the initial bound's natural weak version, not strict attainability.
 
 ## Parity
 
