@@ -1,0 +1,17 @@
+# Rule 126: exact local saturation at large finite depth and a count of all winning banks
+
+The [all-spares saturation theorem](https://github.com/eliottcassidy2000/math/blob/deaa55ca6945b724900f7ecedec4dbd24b113679/research/rule126-outlier-banks-all-spare-reads-saturate-at-one.md) gives the limiting weighted-envelope certificate. It also determines the **exact finite-depth local minimax** for each fixed e≥1, eventually uniformly over all allowed banks, even ones whose spare count grows with N.
+
+At deepest depth N let b range over a compact interval, and permit only depths k with k+b≥c>0. Use the same local error envelope proportional to r^(−k). For total budget at least 2e+4, the exact normalized local optimum is the weighted Lagrange cost at the three offsets
+
+    {2e, 2e+1, 2e+6},
+
+using the true weights ((N−i+b)/N)² r^i instead of r^i. Every optimal bank contains the consecutive prefix {0,…,2e+1}, the offset 2e+6, and at least one of the six offsets obtained by adding 2e−2 to {5,6,7,9,10,11}. Conversely every bank containing those witnesses attains the optimum.
+
+Proof: at cost threshold equal to the displayed triple, a triple with largest offset i has cost at least ((N−i+b)/N)²r^i/i². For fixed e, the threshold stays bounded. When i≤N/2 the prefactor is bounded below uniformly, and when i>N/2 the whole expression is at least a fixed constant times r^(N/2)/N⁴, since all allowed offsets are at most N+O(1). Thus a fixed cutoff suffices, independently of spare count. Within the cutoff, the limiting cost comparisons have strict signs for every triple except the designated triple. Only the base case and the unrestricted minimum need strict comparisons. For the fixed e classification, after removing 0 and 1, discard triples meeting them and compare the remaining triples against the translated threshold for e−1. At finite depth, shifting that tail down by two replaces N with N−2 and multiplies *all* triple costs by the common r²((N−2)/N)², so the reduction is exact. An optimal bank must contain all offsets 0 through 2e, since deleting the 2e deepest leaves offsets ≥2e+1 otherwise, and the unrestricted minimum there is strictly worse eventually. The unique unrestricted minimum among offsets ≥2e is the stated triple by the strict infinite-bank certificate and bounded-offset reduction. For e=1 the same reduction leaves precisely the 51-triple graph in the published certificate, including its single exact threshold edge. This proves necessity. For sufficiency use the earlier one-spare winning banks, where the fixed-offset active-triple proof already yields exactly the displayed local cost, then add any available offsets. The statement is local in the error radius, not exact finite-noise nonlinear minimax.
+
+If all offsets 0 through L are permitted with L≥2e+9, and M reads are used, the number of optimal banks is therefore
+
+    binom(L−2e−2, M−2e−3) − binom(L−2e−8, M−2e−3),
+
+with binomial coefficients zero when the lower index is out of range. The forced core has 2e+3 sites; the remaining selection must contain at least one of the six named witnesses. For e=1, M=7, L=13 this gives 33, recovering the [two-spare census](https://github.com/eliottcassidy2000/math/blob/68502767b32b45732994229a8b3831877ac1c1b4/research/euler-rule126-two-spare-plateau-unbounded-banks.md) without enumerating seven-read banks. This concerns the public Rule 126 profile under its weighted error envelope, not Rule 30.
