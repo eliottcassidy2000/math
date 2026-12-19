@@ -1,0 +1,11 @@
+# Graphic flag hulls: keeping individual lines costs n, keeping every sum can cost 2^(n−1)−1
+
+The [split-cover and hull calculation](https://github.com/eliottcassidy2000/math/blob/52b3397bd33f8e65409c07d35f16a60be5f00bf4/research/gauss-absolute-shtuka-flag-split-cover-hull-matroid.md) distinguishes the strengthened hull from a hull that preserves just the individual flags. For graphic flags the weaker budget is exact and much smaller.
+
+Let G be any connected simple graph on n≥2 vertices. Take W={x∈F^n: Σx_i=0}, and for each edge ij name the one-step line L_ij=F(e_i−e_j). A weak hull is an embedding of W in one common coordinate-flag space whose marked coordinate subspace for each edge intersects W in L_ij. Then the minimum dimension is n−1 if G is a tree, and n otherwise.
+
+For the upper bound n, use the natural embedding and give edge ij the coordinate plane spanned by e_i and e_j. Its intersection with W is exactly L_ij, over every field. If G is a tree its edge differences form a basis of W (strip leaves inductively), so a split hull already exists in dimension n−1. If G contains a cycle it has more than n−1 distinct edges. In dimension n−1 the embedding would be onto and every named edge line would have to be a coordinate line in one basis. There are only n−1 such lines, so this is impossible.
+
+For the strong hull, the graphic matroid formula in the earlier note counts unordered bipartitions into two nonempty connected induced parts, one per graphic hyperplane or bond. On a tournament's complete underlying graph all cuts qualify, giving exactly 2^(n−1)−1, versus n for the weak hull. The two models already differ on K4: weak 4, strong 7, split cover 6, original rank 3. In the natural four-coordinate weak hull the two disjoint-edge planes sum to all of F^4, so the intersection with W is three-dimensional rather than the two-dimensional sum of the original marked lines. That concrete leak is what retaining named sums forbids.
+
+For cycles C_n the strong hull costs binom(n,2): pick the two removed boundary edges, giving two connected paths including singleton paths. Trees have the same n−1 budget on both sides. These values depend on the underlying graph, not directions; no lattice or Frobenius gluing assertion is made.
