@@ -1,6 +1,6 @@
 # The first false endpoint return in the Rule 30 seam graph
 
-The [simple-cycle theorem and census through 46](https://github.com/eliottcassidy2000/math/blob/a61c303aba40dd9f60feb73e7d65e00ef22eb60e/research/hardy-rule30-unchanged-seam-functional-overlap-through-46.md) excludes new nonzero endpoint cycles after width 28. At width **47** a nonzero endpoint cycle finally reappears, with primitive period 3. It is **not** a new seam: it is the old word 011 continued well past its first zero wall. Widths 48 and 49 have only the zero loop. Thus the four genuine primitive words from the [original census](https://github.com/eliottcassidy2000/abstract-structures/blob/eaa8d7a8293a02095756b522c56ee98afca4b2ff/abstract-concepts/rule30-unchanged-seams-through-34-all-clocks.md) remain complete through 49, but the interior-wall condition now makes a real difference.
+The [simple-cycle theorem and census through 46](https://github.com/eliottcassidy2000/math/blob/a61c303aba40dd9f60feb73e7d65e00ef22eb60e/research/hardy-rule30-unchanged-seam-functional-overlap-through-46.md) excludes new nonzero endpoint cycles after width 28. At width **47** a nonzero endpoint cycle finally reappears, with primitive period 3. It is **not** a new seam: it is the old word 011 continued well past its first zero wall. Widths 48–50 have only the zero loop. Thus the four genuine primitive words from the [original census](https://github.com/eliottcassidy2000/abstract-structures/blob/eaa8d7a8293a02095756b522c56ee98afca4b2ff/abstract-concepts/rule30-unchanged-seams-through-34-all-clocks.md) remain complete through 50, but the interior-wall condition now makes a real difference.
 
 ## Recurrence of false endpoints
 
@@ -47,7 +47,7 @@ function endpointGraph(d) {
 for(const [d,e,states] of [
  [45,2089865,[0]], [46,4194289,[0]],
  [47,4201701,[0,3595117,5991862,7190235]],
- [48,8388557,[0]], [49,8385534,[0]]
+ [48,8388557,[0]], [49,8385534,[0]], [50,16777207,[0]]
 ]){
  if(JSON.stringify(endpointGraph(d))!==JSON.stringify([e,states]))throw Error(d);
 }
