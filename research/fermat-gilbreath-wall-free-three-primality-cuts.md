@@ -89,3 +89,39 @@ console.log(check(21,656,238,4));
 console.log(check(22,656,1,3,[10,19,22]));
 console.log(check(30,2343,1,3,[10,19,22]));
 ```
+
+## Pricing the three sites as separate prime predicates
+
+The wheel through 23 is sufficient at the same unique bank. The wheel through 19 is not: a bad tape with a zero rejection mask splices back to the actual diagonal. Over the three sites fixed to {10,19,22}, exactly **18** individual predicates are necessary and sufficient using primes through 23, with four optimal choices. That is not a globally optimal predicate bank when more than three sites are allowed. There are 167 attainable bad predicate masks through 23 and 156 through 19, identical for both acceptance sets. The 18-minimum is computed by hitting the 18 inclusion-minimal masks; for each unhit mask, branch on which of its bits to add. Paste this extension after the verifier above.
+
+```js
+function indiv(end,splice,ps){
+ const m=22, sites=[10,19,22],{edge,support}=shapes(end,splice,m),ms=new Set();
+ function go(n,k,p,w){
+  if(n===m){ms.add(w);return;}
+  for(const [u,l] of edge[n+1].get(k)||[]){
+   if(!support[n+1].has(l))continue;
+   const z=p+2*u, i=sites.indexOf(n+1);let c=w;
+   if(i>=0)ps.forEach((q,j)=>{if(z!==q&&z%q===0)c|=1<<(i*ps.length+j)});
+   go(n+1,l,z,c);
+  }
+ }
+ go(0,"",3,0);return [...ms];
+}
+function solve(ms){
+ ms=ms.sort((a,b)=>bits(a).length-bits(b).length);
+ ms=ms.filter((a,i)=>!ms.slice(0,i).some(b=>(a&b)===b));
+ if(ms[0]===0)return [false];
+ let best=33, res=new Set(), seen=new Set();
+ function rec(s,n) {
+  if(n>best||seen.has(s))return;seen.add(s);
+  const w=ms.find(t=>!(s&t));
+  if(w===undefined){if(n<best)res.clear(),best=n;res.add(s);return;}
+  for(const b of bits(w))rec(s|b,n+1);
+ }
+ rec(0,0);return [best,res.size,[...res].slice(0,20),ms.length];
+}
+function bits(w){let a=[];while(w){let l=w&-w;a.push(l);w^=l;}return a;}
+const result=[];for(const ps of [[3,5,7,11,13,17,19],[3,5,7,11,13,17,19,23]]){const u=indiv(65,false,ps),l=indiv(66,true,ps);result.push({ps,nu:u.length,nl:l.length,upper:solve(u),lower:solve(l)});}
+console.log(result);
+```
