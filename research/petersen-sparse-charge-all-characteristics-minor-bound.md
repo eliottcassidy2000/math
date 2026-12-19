@@ -19,7 +19,7 @@ p  d   nonroot charges                  root   lower replay nodes
 2  5   1,2,1,4,8,4,1,11,16               16      393 at d=4 (Gauss)
 3  3   1,1,3,1,3,5,9,9,9                  1      187 at d=2
 5  2   1,1,1,1,5,5,5,5,5                  1       17 at d=1
-7  2   1,1,1,1,1,1,1,7,7                 42      106 at d=1
+7  2   1,1,1,1,1,1,1,7,7                 35      106 at d=1
 ```
 For p≥11 take nine equal charges 1 and root −9. Each root-free nonempty shore has between one and nine vertices and cannot sum to zero.
 
@@ -57,7 +57,7 @@ for(const [p,d,count,w,root] of [
  [2,5,393,[1,2,1,4,8,4,1,11,16],16],
  [3,3,187,[1,1,3,1,3,5,9,9,9],1],
  [5,2,17,[1,1,1,1,5,5,5,5,5],1],
- [7,2,106,[1,1,1,1,1,1,1,7,7],42]
+ [7,2,106,[1,1,1,1,1,1,1,7,7],35]
 ]){
  const [lo,n]=search(p,d-1),[hi]=search(p,d);
  if(lo||n!==count||String(hi)!==String(w))throw Error("sharp degree");
