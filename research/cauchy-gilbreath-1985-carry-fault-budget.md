@@ -1,0 +1,23 @@
+# Fault budget of the 1985 carry: one physical bottleneck, two logical tests
+
+This is a consequence of the [full-tape endpoint classification](https://github.com/eliottcassidy2000/math/blob/74a8ec77288be633dcfe2f570503c8278637f462/research/gilbreath-unique-endpoint-pivot-and-arbitrary-suffix-banks.md), not a new computation on primes. Use its 8192-gap, cap-36, five-row Gilbreath panel with an exact fixed gap prefix of length 29 through 44. Restrict physical endpoint probes to the middle cut 1985 and cuts from 5803 onward. Each report says pass/fail for equality or the upper threshold at the true endpoint. The task is to distinguish the true tape from every complete bad tape, with at most t wrong binary reports and e flagged erasures across the whole bank. Prefix and shallow colors are trusted side information. ‘Repeated reports’ below means independently faultable observations, not recoding a single measurement.
+
+**Exact budgets.** If middle repetitions are allowed, the fixed-bank optimum is 4t+2e+2 reports. With feedback it is 3t+e+2 in the worst case. If later cuts cannot be repeated, both optima are attainable exactly when 2t+e+1≤69, and the earliest worst-case deadline is cut 5803+2t+e. If 1985 can only be physically observed once, even a single fault (wrong report or erasure) is impossible to tolerate on this menu, regardless of how much of the suffix is read.
+
+## Two witnesses and the cut
+
+Write M for an equality report at 1985 and W for any equality or upper-threshold report at cuts 5803–5871. The cheap bad tape fails every M and passes everything else on the menu, even exact suffix values. The exact-carry bad tape passes every M, fails every W, and passes everything else on the menu. These are two single complete tapes, not different counterexamples at different addresses. The upper threshold at 1985 passes on both witnesses.
+
+Conversely every bad tape either fails M or (if its endpoint equals the true one at 1985) fails every W. This uses the positive minimum of the exact-carry continuation all the way through 5871. This also explains why no noisy suffix-only trick can rescue the middle: the cheap tape has exactly the true suffix endpoints.
+
+With p reports of type M and q reports of type W, the minimum Hamming distance from the true transcript to a bad transcript is exactly min(p,q), regardless of other reads. Distance 2t+e+1 is necessary and sufficient by erasing e differing coordinates, then using the radius-t Hamming-ball criterion on the rest. This proves the fixed result.
+
+## Feedback, with a pooled (not per-stage) fault allowance
+
+Read M until t+1 passes or t+1 failures. If the latter, reject. Otherwise read fresh W cuts until t+1 passes or t+1 failures, which decides. When the second stage is reached, every relevant tape has replies constant within each queried block: at M it actually passes, and at W the true tape always passes while any such bad tape always fails. Thus each completed block takes at most t+1 plus the errors and erasures incurred in that block. Pooling those allowances gives 3t+e+2 total. An M-rejected tape stops after at most 2t+e+1.
+
+For the matching adaptive lower bound, run any guaranteed strategy on the true tape and erase its first e reports. On the first block type (M or W) requested after erasures, flip the first t reports of that type; otherwise tell the truth. Before accepting, the transcript must have accumulated at least t+1 genuine pass reports in *each* type. If one type still has at most t passes, its corresponding bad witness could produce the identical adaptive transcript by flipping just those passes, with the same erasures. The run therefore contains e erasures, t flips and at least 2(t+1) passes from the two informative types. Uninformative replies cannot shorten it.
+
+For the deadline, concentrate the same e erasures and t flips entirely on W and compare with the exact-carry witness. There must be at least 2t+e+1 informative later reads. The consecutive window supplies that many at the stated deadline, or none if the window is too short. For example, one wrong report costs six adaptive reads versus eight fixed, with three different later addresses and earliest deadline 5805. Protecting against just one erasure costs five adaptive versus six fixed, using two later addresses through 5804.
+
+The shared structural distinction: a bank of later cuts gives redundancy against independently corrupted *reports*; it does not add a second way of observing the middle carry. This is the observation-versus-state distinction in the tournament contact and marked Collatz splice analogies. It says nothing about an infinite Gilbreath bound or a Rule 30 prize.
