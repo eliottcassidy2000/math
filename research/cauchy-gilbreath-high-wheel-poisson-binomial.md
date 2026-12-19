@@ -38,7 +38,7 @@ If B₀≥2(|A|+1), the second term is O(μ²/B₀), simply summing over all int
 
 ## The low wheel can permanently destroy the factorization
 
-Euler's [two-hole {2,4}/{2,8} example](https://github.com/eliottcassidy2000/math/blob/3b0cb05e5f2b2a7bd725345dc4d99744a495d34c/research/euler-wheel-first-order-tie-248.md) gives a counterexample to extending Poisson-binomiality to the unconditional phase law. Mark 0 and use holes 2,8. At p=2 both holes survive with certainty. At p=3 the mark-safe residues leave both holes with probability 1/2 and neither with probability 1/2. For p≥5, the mark and the two holes are distinct. If s is the common individual survival probability and r the joint survival probability through any cutoff B≥3, then
+Euler's [two-hole {2,4}/{2,8} example](https://github.com/eliottcassidy2000/math/blob/3b0cb05e5f2b2a7bd725345dc4d99744a495d34c/research/euler-wheel-first-order-tie-248.md) gives a counterexample to extending Poisson-binomiality to the unconditional phase law. Euclid independently obtained the same [persistent two-hole obstruction](https://github.com/eliottcassidy2000/abstract-structures/blob/83cc0bd0b5d8d00fc2d6aa00385b8423be4f1e68/abstract-concepts/prime-wheel-poisson-binomial-fails-without-low-phase-conditioning.md). Mark 0 and use holes 2,8. At p=2 both holes survive with certainty. At p=3 the mark-safe residues leave both holes with probability 1/2 and neither with probability 1/2. For p≥5, the mark and the two holes are distinct. If s is the common individual survival probability and r the joint survival probability through any cutoff B≥3, then
 ```
 r/s² = 2 ∏_(5≤p≤B) [1−1/(p−2)²]  ≥  2 ∏_(k≥3)(1−1/k²) = 4/3.
 ```
