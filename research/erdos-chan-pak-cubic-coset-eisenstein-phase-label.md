@@ -27,3 +27,19 @@ Write S=p+1. The previously proved projective difference-set identity is Σ_(i<j
 ## A separate label for the singular point
 
 After scaling the first trace read to Tr(x), let the second read be Tr(βx) for β outside F_p. Their unique common projective point is represented by x=β^p−β^(p²): both traces vanish by cyclic cancellation, and the difference is nonzero. Its norm is the product of the three cyclic conjugate differences. The cubic character of that norm is exactly the singular point's coset label in this normalization. Thus the distinguished *count* coset and the singular *point* coset have separate explicit descriptions; the latter need not be determined by the three counts alone. This is a finite projective incidence statement, with no lift to a higher digit inferred.
+
+## Condition on the second read's coset: exact pencil inventory
+
+Write G=F_(p³)^×/F_p^× additively only at the level of its three labels; D is the trace-zero line. Every projective line is a unique translate gD. Fix D as the first read. For a second, distinct line of label j, count intersections in point-coset i, with i,j in Z/3. The exact number of choices is
+```
+M_(i,j) = n_i (n_(i−j) − [j=0]).
+```
+Indeed, through a fixed point x of D of label i the translates are g=x/y with y∈D, and g has label j exactly when y has label i−j. Exclude y=x (the original line) when j=0. Each different line meets D in just one point, so summing over x introduces no multiplicity. The column totals are (p²+p+1)/3−[j=0], and the row totals are p n_i, as independent checks. This conditions the earlier 3,0,0 joint-zero law on the actual class of the additional read rather than just on linear independence.
+
+The same argument counts all higher pencils. Prescribe an ordered list of other, mutually distinct lines with r_j of label j. The number whose common point on D has label i is
+```
+n_i ∏_(j=0)^2 (n_(i−j)−[j=0])_(r_j),
+```
+where (z)_r=z(z−1)…(z−r+1), with value 1 when r=0. For such a pencil, the corresponding maximal period sees three common zero phases in that coset and none in the other two, as before. This is an inventory of possible read sets, not a claim that a prescribed collection of clock seeds realizes every pencil.
+
+For p=7, label the nontrivial cosets so (n_0,n_1,n_2)=(3,4,1). If the two lines have the same label their intersections split (6,12,0); the smallest coset cannot carry the singular point. A second line of label 1 gives (3,12,4) instead. The exclusion is geometric, not a higher-adic lifting phenomenon.
