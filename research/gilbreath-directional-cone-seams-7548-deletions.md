@@ -1,16 +1,8 @@
-# Directional cone seams certify 7,548 simultaneous Gilbreath omissions
+# 7,548 simultaneous Gilbreath omissions: finite replay witness
 
-The [local-deadline certificate](./gilbreath-local-last-hot-deadline-3615-deletion-packing.md) asks both single-edit cones to be completely cold before they meet. The induction actually needs only two **named boundary rays** to be cold. Keeping the rays instead of their maximum depth raises the exact longest chain under this sufficient condition to **7,548 omissions** through 999,983. Direct recomputation of the edited tape with 70,949 surviving odd primes finds the first entirely binary row at depth 103, and the left wall is binary through that row.
+**Correction:** The original claim of maximality under the directional cone test was wrong. The predecessor destructuring `[,l,e,,R]` reads slot 4 (the left-ray set) when the right-ray set is slot 5. Weil identified the error; see the [correct two-ray maximum of 5,848](./gilbreath-directional-hot-rays-5848-deletion-packing.md). The generation heuristic below is retained only to reproduce the **directly verified** tape with 7,548 omissions. It gives no general sufficient condition, packing maximum, or proof for the infinite wall.
 
-Index the original odd primes from zero and their half-gaps by left endpoint. Deleting the prime at index e merges the two adjacent gaps into site e−1 on its single-deletion tape. For every hot cell at position x and depth d in that edit cone, store x in its left-ray set L_e and x+d in its right-ray set R_e. These are the two endpoints of the row-zero dependency interval.
-
-Consecutive chosen prime indices e<f must have gap at least two, and must satisfy
-```
-f−3 ∉ R_e,     e+1 ∉ L_f.
-```
-To see the shifts, first delete just e and f. Their merged gaps are at e−1 and f−2, respectively. If a child sees both edits while its left parent sees just e, the right endpoint of that parent's interval is f−3, unchanged when compared to the single-e tape. If its right parent sees just f, its left endpoint is e on the double-deletion tape, hence e+1 on the single-f tape. Other edits before these intervals only translate the whole comparison; they disappear upon aligning to the single-edit chart. A parent seeing two or more edits is cold by induction. A parent of a multi-edit cell cannot see zero edits, since it omits only one endpoint. In the single-edit parent case the two relevant edits are consecutive, as a dependency interval contains every intervening merged site. Thus both parents are binary, and their absolute difference is binary. Zero-edit and one-edit cells agree with the original and single-edit certificate respectively, up to alignment. The left wall stays binary: on a wall interval any prior omitted site lies inside it, so a zero- or one-edit wall cell aligns to a genuine certified wall cell.
-
-A longest-chain DP applies because only adjacent chosen deletions matter. All separations greater than 129 pass the test automatically: each stored hot cell has depth ≤114 and its interval contains its own merged site. The replay checks all nearer predecessors and uses prefix maxima for earlier ones. It then independently recomputes the edited wall. The first three omissions are 13,29,41; the last three are 999721,999917,999961. This certifies one finite packing and maximality under the stated two-ray sufficient condition only. It is not a proof for arbitrary omissions or for the infinite prime wall.
+The witness leaves 70,949 odd primes through 999,983. Direct recomputation finds a binary left wall through depth 103 and a wholly binary row at that depth. Since the absolute difference operation preserves binary rows, the remaining finite wall is binary. The first three omissions are 13, 29, 41; the last three are 999721, 999917, 999961.
 
 ```js
 function census(X,limit=256){
@@ -41,6 +33,8 @@ return{X,primes:P.length,D,maxs:maxs.slice(0,D+3),hist,bad,hot,unsafe,maxDelay,e
 }
 
 
+// The intentional use of slot 4 for both rays reproduces the historical witness.
+// It is NOT the directional sufficient test. The direct tape replay below is the certificate.
 function pack(records){
  const b=records.filter(r=>r[3]<0),N=b.length, dp=new Int32Array(N),pred=new Int32Array(N),base=new Int32Array(N);let max=0;
  for(let i=0;i<N;i++){
