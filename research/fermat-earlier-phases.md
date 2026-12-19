@@ -428,6 +428,242 @@ for the **whole label**. Dropping this step can change the answer.
 For example at \(641\mid F_5\) the correction exponent is
 \(-5m/4\), which is nonzero modulo \(m\).
 
+## The full earlier-factor correction, independent of the new rung
+
+Fix \(j\ge2,\ w=2^{j+1}\) and \(n\ge2j+1\). Take \(m=2k\)
+and write \(z=z_m\). Then \(w^2\mid m\). For each prime
+\(\ell\mid F_j\) define \(s_\ell\bmod w\) by
+\[
+ 2^{s_\ell}=\prod_{\substack{1\le b<w\\ b\ {\rm odd}}}
+   (1-2^b)^{((\ell-1)/w)[b^{-2}]_w}\pmod\ell .
+\]
+It exists uniquely since 2 has order \(w\) and the right side
+is a \(w\)-th root. Let \(S_j=\sum_{\ell\mid F_j}v_\ell(F_j)s_\ell\bmod w\).
+Then at a prime \(P=F_n\),
+\[
+ \boxed{\displaystyle
+ F_j^{(P-1)/m}=2^{-C_{n+1}(F_j)-(m/w)S_j}\pmod P .}             \tag{8}
+\]
+Use the same finite quotient \(C_{n+1}\) as above. This formula
+uses the full order \(2k\) even though the earlier small-scale
+hypothesis \(h+r\le n+1\) is absent.
+
+**Proof.** Choose the reduction over \(\ell\) with
+\(z^{m/w}=2\). This is possible since a primitive \(w\)-th root
+admits such a primitive \(m\)-th root above it. Partition odd
+indices \(a\) modulo \(m\) by \(a\equiv v\bmod w\). In each class
+put \(d_v=(m/w)[v^2]_w\). Since \(w\mid d_v\) and \(m\mid d_v^2\),
+\[
+              (a+d_v)^{-1}\equiv a^{-1}-m/w\pmod m .
+\]
+Thus the true factor \(1-2z^{-a^{-1}}\) is the translated
+\(u_{a+d_v}\) with \(u_i=1-z^{-i^{-1}}\). Translation and
+multiplication by \(\ell\) preserve this class. The same boundary
+cancellation as above applies class by class, since
+\(\ell d_v\equiv d_v\bmod m\). Its correction relative to the
+product with scalar 1 is
+\[
+       \left(\prod_{i\equiv v\bmod w}u_i\right)^{(\ell-1)d_v/m}
+            =(1-2^{[-v^{-1}]_w})^{(\ell-1)[v^2]_w/w}.
+\]
+The equality follows by taking the product of \(1-z^t\) over
+one class \(t\equiv-v^{-1}\bmod w\). Substitution
+\(b=[-v^{-1}]_w\) gives exactly the defining product for \(s_\ell\).
+As \(\ell\equiv1\bmod w\), solving for the character multiplies
+this correction exponent by \(-1\bmod w\). Multiplication over
+the factors gives (8).
+
+**FINITE-EXACT.** The [checker](../04-computation/experiments/fermat_phase_corrections.py)
+certifies each prime factor by trial division or a recursive
+element-of-order-\(\ell-1\) certificate, checks the products and
+computes all corrections for \(2\le j\le8\). Run
+
+    python3 -B 04-computation/experiments/fermat_phase_corrections.py
+
+| \(j\) | \(w\) | \(s_\ell\) in increasing prime order | \(S_j\) |
+|---:|---:|---:|---:|
+| 2 | 8 | 2 | 2 |
+| 3 | 16 | 0 | 0 |
+| 4 | 32 | 0 | 0 |
+| 5 | 64 | 58, 6 | 0 |
+| 6 | 128 | 126, 2 | 0 |
+| 7 | 256 | 54, 202 | 0 |
+| 8 | 512 | 116, 396 | 0 |
+
+The whole-label correction can be posed as one power residue symbol. Let \(\theta\) be a
+primitive \(w\)-th root, and put
+\[
+             V=\prod_{b\ {\rm odd}\bmod w}(1-\theta^b)^{[b^{-2}]_w}.
+\]
+In the cyclotomic ring the quotient by \(2-\theta\) is
+\(\mathbb Z/F_j\), via \(\theta\mapsto2\). Thus the multiplicative
+\(w\)-th power residue symbol of \(V\) at the ideal \((2-\theta)\)
+is exactly \(\theta^{S_j}\), directly by the prime-by-prime
+definition and the Chinese remainder theorem. Each factor
+\(1-\theta^b\) has norm two. This isolates a reciprocity question
+supported at two and the named principal ideal. The computation
+by itself supplies no uniform reciprocity evaluation.
+
+## All earlier Fermat labels, without a separation assumption
+
+**PROVED using Hilbert reciprocity.** For every \(3\le j<n\),
+if \(P=F_n\) is prime then
+\[
+               \boxed{ F_j^N=2^{-C_{n+1}(F_j)}\pmod P.}          \tag{9}
+\]
+Neither primality nor squarefreeness is required of \(F_j\).
+For \(n\ge2j+1\) this says the correction \(S_j\) in (8)
+vanishes identically. At \(j=2\) the preceding table gives a
+nonzero correction, so the lower threshold is sharp.
+
+### The correct symbol when the two rungs are close
+
+Keep \(m=2k,\ w=2^{j+1}\) and put \(d=m/w\), an even integer.
+At each prime \(\ell\mid F_j\) choose a reduction with \(z^d=2\).
+The change of indices from (8) now has to be a permutation.
+For an odd index \(a\bmod m\), put
+\[
+ i=(a^{-1}-d)^{-1},\qquad a=i/(1+di),\qquad
+             \lambda_i=[i^2/(1+di)]_w .
+\]
+All divisions are by odd units. The index \(a\) is
+\([i-d\lambda_i]_m\), and \(1-2z^{-a^{-1}}=u_i\).
+Since \(\ell\equiv1\bmod w\),
+\[
+ E_{m,a}(\ell)-E_{m,i}(\ell)=
+ (\ell-1)\lambda_i/w-\ell\mathbf1_{i<d\lambda_i}
+                         +\mathbf1_{[\ell i]_m<d\lambda_i}.
+\]
+The last two products cancel by \(u_i^\ell=u_{i/\ell}\) and
+\(\lambda_{\ell i}=\lambda_i\). Group the remaining product by
+\(b=[-i^{-1}]_w\). Each class gives
+\(\prod u_i=1-2^b\), with \(\lambda_i=[1/(b(b-d))]_w\).
+As before the correction in the character uses the inverse
+of this residue symbol, since \(\ell=1\bmod w\). Therefore
+the only assertion needed for (9) is
+\[
+  \left(\frac{V_d}{\,2-\theta\,}\right)_w=1,\qquad
+  V_d=\prod_{0<b<w,\ b\ {\rm odd}}
+             (1-\theta^b)^{[1/(b(b-d))]_w},                    \tag{10}
+\]
+where \(\theta\) has order \(w\). The quotient by \((2-\theta)\)
+is \(\mathbb Z/F_j\), so the symbol multiplies exactly the
+prime contributions just obtained, with multiplicities.
+
+### A fourth-power reduction
+
+We use the local Hilbert symbol of order \(c\), with the Artin
+map in the first slot. We use its norm criterion, bilinearity,
+the tame formula and the product law
+([Columbia algebraic number theory notes, §§16.30–16.33](https://www.math.columbia.edu/~gyujinoh/Spring2024/ANT.pdf#page=155)).
+In a totally imaginary dyadic cyclotomic field containing
+\(\mu_c\), with \(c\) a power of two, an element \(U\) supported
+only above 2 and an integral \(y\) prime to 2 satisfy
+\[
+                         (U/y)_c=(y,U)_{c,2}^{-1}.             \tag{11}
+\]
+The left side is the power residue symbol at \((y)\). Indeed
+the odd places dividing \(y\) give exactly that symbol by the
+tame formula, and other odd places pair trivially. The dyadic
+place is unique by the Eisenstein polynomial of \(1-\theta\).
+Powering the radical in the local Artin definition gives
+\((y,U)_{c,2}^{c/a}=(y,U)_{a,2}\) for \(a\mid c\);
+transporting the reciprocity map gives Galois covariance.
+
+The expansion \(1/(b(b-d))=\sum_{t\ge2}d^{t-2}b^{-t}\bmod w\)
+terminates since \(d\) is even. We show the symbol is trivial
+for each term separately. In fact take any \(t\ge2\), and
+a positive integer \(A\) which is even if \(t\) is odd.
+The term with weights \(A b^{-t}\) contributes the symbol of
+\[
+    2^A E_w^4,\qquad
+    E_v=\prod_{0<b<v,\ b\ {\rm odd}}(1-\theta_v^b)^{e_b},
+ \quad e_b=A([b^{-t}]_w-1)/4,\quad \theta_v=\theta^{w/v}.
+\]
+The exponents are integral since \(b^2=1\bmod8\) and the
+factor 2 comes from the product over all odd \(b\).
+The symbol of 2 at \(2-\theta\) has exponent
+\(\sum_{\ell\mid F_j}v_\ell(F_j)(\ell-1)/w\bmod w\) in base
+\(\theta\), since \(\theta\) reduces to 2. This sum is
+\((F_j-1)/w\bmod w\) as \(\ell\equiv1\bmod w\), and vanishes
+by \(w^2\mid F_j-1\). It suffices to prove
+\((E_w/(2-\theta))_S=1\) at order \(S=w/4\).
+
+For \(v=w,w/2,S\) put \(y_v=1-2^{w/v}\theta_v^{-1}\).
+The quotient of \(\mathbb Z[\theta_v]\) by \((y_v)\) is
+\(\mathbb Z/F_j\), by setting \(\theta_v=2^{w/v}\).
+Each odd prime occurs over \(\ell\mid F_j\) with residue field
+\(\mathbb F_\ell\) and multiplicity \(v_\ell(F_j)\).
+Since \(S\mid v\), for a numerator from the next lower field
+the order \(S\) symbols at \(y_v\) and \(y_{v/2}\) agree by
+definition. All reductions of \(\theta_S\) there equal \(2^4\).
+
+For \(v=w,w/2\), pair the indices \(b,b+v/2\) in \(E_v\).
+With equal exponents each pair contributes
+\((1-\theta_{v/2}^b)^{e_b}\). The difference of exponents satisfies
+\[
+               e_{b+v/2}-e_b\equiv -A t b^{-t-1}v/8\bmod S .
+\]
+Indeed \((v/2)^2\) is a multiple of \(w\) even at \(w=16\).
+At \(v=w\) this error is zero modulo \(S\) since \(At\) is even.
+At \(v=w/2\) it is a constant zero or \(S/2\bmod S\), since
+\(b\) is odd. In the latter case we need the quadratic symbol
+of \(\prod_{b<v/2,\ b\ {\rm odd}}(1-\theta_v^{b+v/2})\)
+at \(y_v\). This product has even valuation as there are
+\(v/4\) uniformizers. Locally the square root of
+\(y_v=1-4\theta_v^{-1}\) generates the unramified quadratic
+extension. Indeed \(Z^2-Z+\theta_v^{-1}\) reduces to
+\(Z^2+Z+1\) over \(\mathbb F_2\). Local reciprocity acts there
+by Frobenius raised to the valuation, so this error symbol is
+trivial by (11) and skew symmetry. Consequently the only
+remaining symbol is \((E_S/y_S)_S\) in \(\mathbb Q(\theta_S)\).
+
+### The last dyadic pairing
+
+Write \(\xi=\theta_S\), \(E=E_S\), and let \(B(Y,U)\in\mathbb Z/S\)
+be the exponent at \(\xi\) of \((Y,U)_{S,2}\).
+For any odd \(a\), let \(\sigma_a\xi=\xi^a\). We have
+\[
+          \sigma_a(E^2)\equiv(E^2)^{a^t}
+                   2^{A(a^t-1)/2}\pmod{(K^\times)^S},
+       \qquad K=\mathbb Q_2(\xi).
+\]
+Indeed \(2e_b=A(b^{-t}-1)/2\bmod S\) depends only on \(b\bmod S\)
+since \(At\) is even. Reindex and use the product of all
+\(1-\xi^b\) again.
+
+For \(0<l<S/4\) set \(Y_l=\exp(4\xi^{-l})\) and
+\(a=1+S/2^{1+v_2(l)}\). Then \(a\equiv1\bmod4\) and
+\(\sigma_a Y_l=Y_l^{-1}\). The covariance
+\(B(\sigma_a Y,\sigma_a U)=a B(Y,U)\) applied to \(U=2\)
+shows \(2B(Y_l,2)=0\), since \(v_2(a+1)=1\). Applied to \(E^2\)
+it gives
+\[
+        2(a^t+a)B(Y_l,E)=-\tfrac12 A(a^t-1) B(Y_l,2)=0.
+\]
+As \(a^t+a\equiv2\bmod4\), this yields \(4B(Y_l,E)=0\).
+
+Finally \(y_S=1-16\xi^{-1}\). Expand its logarithm and
+exponentiate, normalizing \(v(2)=1\), to write
+\[
+ y_S=\prod_{l\ge1}Y_l^{-2^{4l-2}/l},
+      \qquad Y_l=\exp(4\xi^{-l}).
+\]
+The exponents are dyadic integers interpreted by continuity,
+with valuations \(4l-2-v_2(l)\), always at least two and for
+\(l\ge S/4\) at least \(\log_2 S\). Thus every factor pairs
+trivially with \(E\), by the preceding bound for small indices
+and by the symbol order for all larger indices. Equation (11)
+proves (10), and hence (9).
+
+The mechanism requires the whole ideal \((2-\theta)\). The two
+nonzero contributions at \(F_5\) demonstrate why cancellation at
+each prime separately would be too strong. Uniform cancellation
+still gives a necessary phase for a prime, without forcing the
+actual orbit to miss that phase.
+
+The [extra sign calculation](fermat-earlier-signs.md) gives one more bit for every earlier label and an explicit set of tree marks for stride \(4k\).
+
 ## Reproduction
 
 **FINITE-EXACT.** Run the [checker](../04-computation/experiments/fermat_earlier_phases.py)
