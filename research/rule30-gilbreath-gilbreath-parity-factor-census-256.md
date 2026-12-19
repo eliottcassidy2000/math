@@ -47,3 +47,7 @@ if(classes.map(c=>c.length).join()!=="224,16,16"||factor(30)!==null)throw Error(
 One-level-only labels: 23,24,36,43,66,77,113,126,129,142,178,189,212,219,231,232. All-depth labels: 0,15,51,60,85,90,102,105,150,153,165,170,195,204,240,255.
 
 Next proof question: which comparison coordinate, absent from parity, can separate the offending local words without introducing unrelated height data? A candidate must also survive repeated updates on the authentic prime-gap frontier, not merely agree on one hand-picked finite word.
+
+## Single-seed center behavior of every all-depth control
+
+In a linear rule let the left, center, and right coefficients be A,B,C. The center of its time-t impulse is the constant term of (A z^(-1)+B+C z)^t, and is B for t≥1. If both side coefficients are one, terms using a left or right move pair under swapping left and right in their complete walks, with no fixed walk except the all-center walk. If one side coefficient is zero, only the all-center walk can return. For an affine rule with constant K, superpose the impulse with the uniform background starting at zero, whose next value is (A+B+C)b+K. Thus all 16 all-depth controls have eventually period at most two at the center. Precisely four have limiting frequency one half: K=1 and A+B+C=1 in F₂. Among the other twelve, six tend to zero and six to one. This supplies a complete control baseline for the first two prize questions without saying anything about the Rule 30 center orbit itself.
