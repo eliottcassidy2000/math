@@ -1,0 +1,12 @@
+# Optimal four-read Gilbreath packets force a nearly balanced triangle
+
+The [optimal four-physical-bit startup](https://github.com/eliottcassidy2000/math/blob/a9bd74f9823e5866cfc4daf3db2d60962fbe2c03/research/gilbreath-four-physical-bits-optimal-linear-packet.md) forces a projected bad triangle {x,y,x+y} on every viable physical bank. At required report distance d its sharp report count is m=ceil(3d/2). The lower-bound triangle also classifies every optimal packet **on that triangle**, even if other masks differ:
+
+* For d=2s, exactly s rows have each of the three nonzero patterns on (x,y), and no row vanishes on both.
+* For d=2s+1, exactly s,s+1,s+1 rows have the three patterns, in some order, and again no row vanishes on both.
+
+Proof: let n_0 count the zero pattern, and n_1,n_2,n_3 count the nonzero patterns. The sum of the three discrepancy weights is 2(m−n_0), so n_0=0 at optimal length (the budget exceeds 3d by at most one). Each individual weight is m minus the count of its unique zero pattern among the three; hence every n_i≤m−d. The stated count vectors are the only possibilities reaching m. In particular the packet has minimum distance exactly d, and at odd d exactly one member of each forced triangle has distance d+1 and the other two have distance d. Thus at optimal length *every* report, not just the pair generating the construction, is used by each forced triangle.
+
+This also quantifies why the construction generalizes to simultaneous flagged and unflagged transmission faults. With e erased reports and t wrong surviving reports the usual disjoint-ball requirement is d≥e+2t+1: a difference of weight ≤e+2t can be reduced by erasing up to e differing coordinates, then split its at most 2t differences between the two explanations. Conversely a larger weight stays above 2t after erasures. Thus on the four-read minimum and with one missing prime check already built into the discrepancy set, **one lost report plus one wrong surviving report requires exactly six reports** (d=4); they are two copies of each of u,v,u⊕v for the published pair. No additional physical bits are touched. A corrupted physical bit reused by several XORs is a separate problem.
+
+The statement concerns the measured finite startup verifier, not Gilbreath's conjecture for all primes.
