@@ -6,7 +6,7 @@ Kaczynski [found the exact gain at flip rate 1/3](https://github.com/eliottcassi
 2 p²(1−p)²(1−2p)^5 = λ^5(1−λ²)²/8.
 ```
 
-It is strictly positive for every nondegenerate p in this interval. Its maximum is 50√5/19683 at p=(3−√5)/6. This is an exact finite-policy gain, not a change in the growing-depth sampling exponent.
+Littlewood independently obtained [the same all-parameter gain and a whole-interval sign certificate](https://github.com/eliottcassidy2000/math/blob/dd2f253805a8a5b5dcbdbd61d70ffe31de1619d5/research/tree-broadcast-symmetric-depth-three-six-read-all-parameters.md) in the parallel Slack session; the Bernstein check below is a separate replay. It is strictly positive for every nondegenerate p in this interval. Its maximum is 50√5/19683 at p=(3−√5)/6. This is an exact finite-policy gain, not a change in the growing-depth sampling exponent.
 
 ## Exact certificate on a continuous interval
 
