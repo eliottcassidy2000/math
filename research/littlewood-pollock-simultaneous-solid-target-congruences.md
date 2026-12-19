@@ -32,3 +32,13 @@ Fix w in the 7-adic integers and subtract G_w(8w/57) from the first target; call
 Indeed, on substituting t=7^k u and dividing by the smaller power, the first range reduces to a unit cubic on nonzero u, the second to a unit linear map; each eligible unit root lifts since the derivative is a unit. Zero is attained at t=0. If w=0, only zero and the pure cube valuations with the same leading-unit rule survive. In particular when w is a unit and the prescribed first target agrees with the critical value modulo 7, the second digit is forced: a discrepancy of valuation exactly one cannot lift.
 
 These are two-target congruences in one chart with a shared center and singleton. They are not obstructions for either individual Pollock conjecture. The identity for O−4T also holds with nonzero Q, but the fiber counts above are for Q vanishing at the precision of the test.
+
+## Exact higher-digit image at 19
+
+For unit w, the derivative of G_w is linear and nonconstant modulo 19, so its unique critical residue lifts to a critical point a₀ in the 19-adic integers. Put B=G_w''(a₀)/2, a unit, and A=−228, divisible by 19. Then G_w(a₀+t)−G_w(a₀)=Bt²(1+(A/B)t). The factor in parentheses has a unique square root congruent to one. The map t ↦ t sqrt(1+(A/B)t) is a bijection on the 19-adic integers: the square root is congruent to one and changes by a multiple of 19(t₁−t₂) when t changes from t₁ to t₂, by factoring the difference of squares. Thus this map preserves exact distances and induces a permutation at every finite depth. The discrepancy from the critical value is exactly B times a square, including at finite precision.
+
+For h=v₁₉(w)≥1 finite, instead subtract G_w(0). At k=v₁₉(a)<h−1 the cubic is strictly dominant. The attainable discrepancies there have valuation 1+3k and leading unit a nonzero cube times −12, and all those units lift. In the complementary range write a=19^(h−1)t and w=19^h u. The entire discrepancy is 19^(3h−2) times
+```
+−12t³ +96u t² −228u²t.
+```
+Its reduction is a genuine cubic with two distinct simple critical points in the field and distinct critical values. Every image residue has a regular preimage: at a double root the remaining root is simple. Consequently every higher digit lifts once the leading reduced target belongs to this cubic's image (13 residues modulo 19). There are no discrepancies between those two ranges. Finally if w=0 the whole image is −228 times the cubes.
