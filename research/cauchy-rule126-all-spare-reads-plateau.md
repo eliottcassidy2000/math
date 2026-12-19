@@ -55,3 +55,46 @@ check(T.length===51,"affordable-count");
 ~~~
 
 Scope: fixed-offset limiting local envelope, not a lower bound for realized Rule 126 errors, a prime-gap assertion, or a Rule 30 result. The reusable template is a weighted hypergraph at a critical threshold: find a small transversal just below the critical weight, then classify the minimal banks that raise its transversal number. It avoids extending the probe-budget census one spare at a time.
+
+## Sensitivity to the error-growth rate
+
+The result is not an accident of the narrow physical bracket. The same six minimal banks and the same all-surplus plateau hold uniformly for **1.596 ≤ r ≤ 1.6438**. The certification now checks only the two forbidden classes of triples, the core deletions, the oldest-offset bound, and the inequality G(0,1,2)<rG(2,3,8) for the prepend argument. All other comparisons may change freely. Monotonicity of each G in r permits exact rational subdivision; 57 certified subintervals cover the range with no gaps.
+
+Outside that interval the changes are of two genuinely different kinds:
+- At r=1.5958, the bank {0,1,2,3,5,9} beats G(2,3,8) strictly: both the constant claim and the old minimizing-core claim cannot persist there.
+- At r=1.6439, the bank {0,1,2,3,4,8} is a new minimal winner, while the old value G(2,3,8) is still optimal at every budget for one outlier. Deleting 0 and 1 still establishes the same global lower bound there. Thus the optimizer family can change without changing the formula for the value.
+These are exact test points, not claims that the displayed interval gives the exact phase endpoints. See also [Gauss's independent exact core argument](https://github.com/eliottcassidy2000/math/blob/deaa55ca6945b724900f7ecedec4dbd24b113679/research/rule126-outlier-banks-all-spare-reads-saturate-at-one.md).
+
+~~~js
+const D=10000000n;
+function g([a,b,c],r){
+ const A=BigInt(b-a),B=BigInt(c-b),C=A+B;
+ return [B*r**BigInt(a)*D**BigInt(c-a)+C*r**BigInt(b)*D**BigInt(c-b)+A*r**BigInt(c),A*B*C*D**BigInt(c)];
+}
+const lt=([a,b],[c,d])=>a*d<c*b, eq=(a,b)=>!lt(a,b)&&!lt(b,a);
+const anchor=[2,3,8], extra=[5,6,7,9,10,11];
+function ch(S,k){return k?S.flatMap((x,i)=>ch(S.slice(i+1),k-1).map(t=>[x,...t])):[[]];}
+const all=ch(Array.from({length:14},(_,i)=>i),3);
+const same=t=>t.join()===anchor.join();
+const forbidden=all.filter(t=>!same(t)&&
+ (!t.some(i=>i===0||i===1)||!t.some(i=>i===0||i===8||extra.includes(i))));
+const shared=extra.flatMap(x=>ch([0,1,2,3,8,x].sort((a,b)=>a-b),4).map(t=>ch(t,3)));
+const assert=(b,s)=>{if(!b)throw Error(s);};
+let leaves=0;
+function proof(l,u){
+ const A=g(anchor,l),B=g(anchor,u);
+ if(forbidden.every(t=>lt(B,g(t,l)))&&
+    shared.every(ts=>ts.some(same)||ts.some(t=>lt(g(t,u),A)))&&
+    lt(B,[l**14n,196n*D**14n])&&l*196n>D*225n&&
+    lt(g([0,1,2],u),[A[0]*l,A[1]*D])){leaves++;return;}
+ assert(u-l>1n,"no separation");const m=(u+l)/2n;proof(l,m);proof(m,u);
+}
+proof(15960000n,16438000n);
+const feasible=(B,r,T,strict)=>ch(B,4).every(S=>ch(S,3).some(t=>strict?lt(g(t,r),T):!lt(T,g(t,r))));
+const l=15958000n,u=16439000n;
+assert(feasible([0,1,2,3,5,9],l,g(anchor,l),true),"left");
+assert(feasible([0,1,2,3,4,8],u,g(anchor,u),false),"right");
+assert(all.every(t=>t.includes(0)||t.includes(1)||!lt(g(t,u),g(anchor,u))),"right lower");
+assert(lt(g(anchor,u),[u**14n,196n*D**14n]),"right tail");
+assert(leaves===57,"subdivision size");
+~~~
