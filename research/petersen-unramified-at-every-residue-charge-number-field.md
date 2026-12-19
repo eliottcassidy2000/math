@@ -8,7 +8,7 @@ Use the same Petersen numbering. At the five ordered pairs
 ```
 (0,2), (8,1), (6,4), (5,9), (3,7)
 ```
-put charges (+t^j,-t^j) for j=0,...,4. These are coordinate pairs, not edges required in the underlying graph. Every bond splits at least one pair. Thus, up to sign, every bond sum g_S(t) is a nonconstant or constant **monic** integer polynomial: its coefficients are in {-1,0,1} and the leading nonzero coefficient is ±1. The no-union check uses just the 31 nonempty proper pair unions up to complement (15 distinct after complement), or equivalently the 191 bond shores. An arbitrary matching would not work: the five actual spokes contract to K5, whose bonds lift to shores that are unions of pairs.
+put charges (+t^j,-t^j) for j=0,...,4. These are coordinate pairs, not edges required in the underlying graph. Every bond splits at least one pair. Thus, up to sign, every bond sum g_S(t) is a nonconstant or constant **monic** integer polynomial: its coefficients are in {-1,0,1} and the leading nonzero coefficient is ±1. The no-union check uses just the 30 nonempty proper pair unions (15 up to complement), or equivalently the 191 bond shores. An arbitrary matching would not work: the five actual spokes contract to K5, whose bonds lift to shores that are unions of pairs.
 
 There is a monic common multiple P of all the signed monic bond polynomials of degree 163. Its factor list is encoded in the verifier, which tests divisibility by every bond polynomial over Z. The argument does not require this common multiple to be degree-optimal.
 
@@ -20,7 +20,7 @@ There is a real choice α∈(1,2): P(1)=0 and P(2)>1. To see the latter directly
 
 For any disconnected spanning support, contract its components and take a leaf of a spanning tree of the resulting connected graph. The corresponding component is a bond shore of the original graph, so its component charge is a unit. Therefore the marked column splits off one free summand of the component incidence quotient over O_K. This splitting and the resulting rank increment persist modulo every prime of O_K; for a connected spanning support the total-zero mark adds no rank.
 
-The [binary exclusion](https://github.com/eliottcassidy2000/math/blob/cce2436c6c17dd385236231479519d49e923d661/research/petersen-charge-five-state-two-cycle-certificate.md) gives a general lower bound: the residue degree at **every** prime above 2 must be at least 5, since a scalar residue-field charge in degree f gives f binary coordinates. Hence [K:Q]>=5 in this specialization problem. Finding the optimal field degree remains open here. This is one arithmetic integral charge, not a Frobenius descent datum, height comparison, or construction of an absolute shtuka.
+The [binary exclusion](https://github.com/eliottcassidy2000/math/blob/cce2436c6c17dd385236231479519d49e923d661/research/petersen-charge-five-state-two-cycle-certificate.md) gives a general lower bound: the residue degree at **every** prime above 2 must be at least 5, since a scalar residue-field charge in degree f gives f binary coordinates. Hence [K:Q]>=5 in this specialization problem. Finding the optimal field degree remains open here. This is a charge with no bad reduction; the field extension itself need not be unramified. It is not a Frobenius descent datum, height comparison, or construction of an absolute shtuka.
 
 ## Exact verifier
 
