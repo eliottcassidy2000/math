@@ -26,3 +26,18 @@ Replay: enumerate all ternary words at (0\le k\le10); iterate `D=2*D+A, T=2*T+(A
 For the limiting spectrum replay, append both hypothetical bottom carries c=0,1 to each enumerated ternary word, replacing D with D+c before cutting at 2^k, and compare the sorted mass counts for all m,n≤k to the predicted replication. All 204 cases checked for 0≤k≤7.
 
 This concerns the public Rule 90 impulse and does not prove any claim about the stationary Rule 30 center or the prime Gilbreath boundary.
+
+## Exact finite error at unequal resolutions
+
+For width 2^k, write m for time depth and n for radius depth, both at most k. Total variation between the finite and limiting joint distributions is
+```
+(3^n+1)(1−3^(−m)) / [2(3^k+1)]                 if m≥n,
+[3^(n−1)+(2·3^m−1)/3^n] / [2(3^k+1)]          if n>m.
+```
+For the time-deeper case, a time-zero permits A=0,2 and resets the biased tail carry to fair. Only the all-ones excess can propagate the bias: the positive cells are precisely the (3^n+1)/2 shared words requiring carry zero with that excess. Each contributes (1−3^(−m))/(3^k+1) in positive mass difference. In particular, at n=0 the near-full-resolution boundary remains exponentially faint in the time marginal.
+
+For the radius-deeper case put l=n−m. Given one shared word with carry b, start the row pair (u,v) at (1,0) if b=0 or (0,1) otherwise. Each excess radius bit updates it to (u+v,v) on 0 and (u,u+v) on 1. The final pair counts excess completions with bottom carry 0,1. Write W=u+v and Δ=u−v. The remaining k−n digits contribute the bias 3^(−(k−n)); including the finite half-strip normalization gives the exact signed mass difference [Δ−3^(−n)W]/(3^k+1). Since W≤2^l, positive mass differences are exactly Δ>0. They occur on last bit 0 provided the preceding u is positive.
+
+At depth l the totals Σ|Δ| and ΣΔ are 3^(l−1) and (−1)^b, respectively: each pair of children contributes the parent's u+v to the first, and the difference sums to the previous difference. So ΣΔ on positive cells is (3^(l−1)+(−1)^b)/2. Their total W is (3^l−1)/2 for b=0 and (3^l−3)/2 for b=1: sum u+2v on the previous level and, for b=1, delete the unique u=0 path. Multiplying by the two shared-word counts and adding the positive mass differences gives the second formula. The formulas were independently compared to the finite and fair-bottom histograms in all 204 cases above.
+
+At full radius resolution n=k with even a single time digit missing (m<k), the exact error tends to 1/6 uniformly in m. At m=n=k it instead tends to 1/2. The maximizing test need not reconstruct the hidden tail: on the radius-deeper side a final radius bit and the zero-coordinate exception suffice.
