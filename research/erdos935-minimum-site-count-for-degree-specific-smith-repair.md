@@ -1,0 +1,23 @@
+# Sharp minimum sites for a cost-neutral degree-specific repair
+
+In the identical all-but-one menu M=J−I on D+1 comparison degrees, work on the natural cleared grid with positive integer half-demands u and S=Σu. Assume gcd(S,D)=1 and all old masses x*=M⁻¹u are strictly larger than D/2+1. There are no added remainder channels. For k>=3, we may delete pairs independently by degree, but must preserve the old objective value and ask whether an integral optimum exists.
+
+**Exact minimum sites:** 4 for D=2, 6 for D=3, and D for every D>=4. Each degree can even retain a minimum-size bank preserving price: a perfect matching at even k, a triangle plus a matching at odd k. This strengthens the [perfect-matching repair](https://github.com/eliottcassidy2000/math/blob/bde9d5d260dd900ec5f4735010c08c6d7668b45c/research/gauss-erdos-degree-specific-pair-erasure-integral-repair.md) by allowing odd numbers of sites and identifies the exceptional denominator three. It is a result in the comparison LP, not a realization by consecutive integers.
+
+## Lower bound
+
+By [the degree-specific preservation criterion](https://github.com/eliottcassidy2000/math/blob/ccfbf7db0abf6e7be432462de26d8e4937f89c80/research/erdos935-pair-erasure-strict-hall-denominator-criterion.md), every retained graph must preserve its half-load price. Each degree's site load then sums to k u_d at every optimum (positive dual prices). Inverting M gives Σ_i x_i=k x*. Since x*_j=S/D−u_j has reduced denominator D, integral x_i force D|k. At k=3 the only graph preserving price is the whole triangle, forcing the exact half-load in every degree and leaving the denominator unchanged. This rules out k=3 for D=3, establishing the extra factor of two there. For D=2 the first allowed multiple with k>=3 is 4.
+
+## Optimal banks and bounded transport
+
+For even feasible k take two alternating matchings on a cyclic order, placing them in two distinct degrees; every other degree keeps any perfect matching. Their union contains a spanning path. For odd k=D>=5, put each of the k−1 edges of one spanning path in its own degree (there are D+1 available). For each degree, extend its selected edge to a matching together with a disjoint triangle on the other vertices; this is possible since k−2 is odd and at least three. Use any triangle-plus-matching in the unused degrees. Each degree keeps price, and each selected path edge can carry an independent signed transfer between its endpoints without touching the other edges or triangle.
+
+Orient the path from site 1 to k. At edge i choose the transfer into the left endpoint to be the balanced integer residue of −iS modulo D. Every site's aggregate load adjustment is then −S modulo D (including the final site because D|k). Thus each new x_i=M⁻¹(u+δ_i) is integral. Each site gets at most two nonzero load changes, so |Σδ_i|<=D and each |δ_(i,d)|<=D/2. The coordinate displacement under M⁻¹ is at most 1+D/2, as needed. All kept pairs remain tight, so the price is unchanged. The even construction also covers k=4 when D=2 and k=6 when D=3.
+
+The bank sizes agree with [the classification of minimum comparison certificates](https://github.com/eliottcassidy2000/math/blob/2ec5cdb4da66f93d5aee5da8693a66bd9ee45458/research/erdos935-classify-and-count-minimum-pair-certificates.md). At odd k each triangle pins its three sites *locally in that degree*, but the pins differ by degree; that is what makes the odd-site repair possible.
+
+## Natural-grid example for denominator five
+
+Take comparison primes (4651,4831,4931,5081,5231,5281) and L=lcm(p−1)=4314632652607200. Then u_j=L/(p_j−1), S=5187835686783≡3 mod 5. On five sites use path edges 12,23,34,45 in the first four degrees, each with the complement triangle. The balanced transfers are (2,−1,1,−2). The remaining two degrees can keep any triangle and matching, with no transfers. Substitution gives integral masses, the smallest of which is 109689147547. The original optimum has reduced denominator exactly five in every coordinate.
+
+The required positivity margin is available for every D by taking the [forced-denominator prime progression construction](https://github.com/eliottcassidy2000/math/blob/82d06c10c7c4dd43c02f77dd1493a1464dea3d7a/research/erdos-higher-full-crossing-channel-optimal-grid-unbounded.md) in a sufficiently narrow common relative interval of width δ. Distinct primes there have gcd(p_i−1,p_j−1)<=δ min p, so min u_j=L/max(p_j−1) grows at least on the order of 1/δ. At the same time max u_j/min u_j tends to 1, giving min x* >= (1/D−O(δ)) min u_j. Decreasing δ for fixed D makes the transport margin arbitrarily large without changing the prescribed arithmetic progressions.
