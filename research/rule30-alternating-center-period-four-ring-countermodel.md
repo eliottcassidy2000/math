@@ -42,3 +42,14 @@ if(rows.some((s,i)=>next(s)!==rows[(i+1)%4]))throw Error("orbit");
 ```
 
 Archive analogies: the [Paley 7 triangular torus](https://github.com/eliottcassidy2000/math/tree/main/research/numerology) is a separate small periodic quotient, not the source of these rules; the [Gilbreath local seam](https://github.com/eliottcassidy2000/math/blob/5b99766fc40575aff75e4738d2381b06cdc25d47/research/gilbreath-mixed-pascal-seam-near-primorial-scale.md) likewise distinguishes a local witness from realization by the specified initial row; the [marked tower parity phase](https://github.com/eliottcassidy2000/math/blob/a35a5da74cbe263823350c083c5bfb6fd8c7dfb9/research/marked-tower-labelled-arity-parity-anti-period.md) separately shows why a two-phase report can hide a longer full state.
+
+## The same gap word is impossible eventually from the single impulse
+
+The difference between the unrestricted and marked problems can be proved for the very same gap word, without evaluating a wider strip. Name the center C, neighbor R, and next neighbor U. Sample at the times s where C(s)=0, so center alternation has C(s+1)=1. Rule 30 yields
+```
+R(s+1) = R(s) OR U(s),
+R(s+2) = 1 XOR (R(s+1) OR U(s+1)).
+```
+Thus R(s)=1 forces R(s+1)=1 and R(s+2)=1 forces R(s+1)=0. Only the sampled transition 00 can leave the intermediate R bit unknown (the transition 11 is impossible). In particular the infinite sampled string 0101… forces a full periodic neighbor column: R is 0,0,1,1 up to phase. Those two periodic columns propagate temporally periodic data all the way left by inversion, contradicting the impulse left tip. Hence **eventual all-one gaps are impossible on the single-impulse orbit under eventual center alternation**, even though they survive every unrestricted local strip check.
+
+There is a finite version. Suppose C agrees with its alternating pattern on [t,t+L] and the sampled pattern R has successive zeros and ones alternating on that interval, with both endpoints being sampled phases. The intermediate bits are then fixed and C,R are four-periodic on this entire interval. At offset −j, period four follows on [t,t+L−j]: the inversion uses only phase s and s+1, losing one tick per column. If L≥t+8, take j=t+4. The value at site −(t+4) is zero at time t and exactly one at time t+4 for the single-impulse orbit. Contradiction. Thus L<t+8. This is a bound depending on the marked start time, not a finite universal forbidden block for actual alternation. It places a precise finite boundary on a distinction the unrestricted graph cannot detect.
