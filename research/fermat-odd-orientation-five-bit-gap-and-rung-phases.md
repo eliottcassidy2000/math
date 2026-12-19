@@ -24,7 +24,7 @@ Let Q=20,160 and use every odd prime p≤70,000 such that 2^Q=1 mod p. Write (s,
 ```
 Apply the full B² square test to lifts of those pairs. The 14 survivors all have k=0 mod Q. In every phase t=s−3 mod Q survives; there are just two additional t residues, (s,t)=(512,10589),(10112,29). The universal residue signature is not a random gap: k=0 and t=s−3 gives h=M+1 in the whole modular bank, a shifted image of the trivial orientation. Ties on this bank cannot be interpreted as actual small coordinates.
 
-To extend, lift the survivors to Q'=4Q, and add the [two known prime factors each of F_6 and F_7](https://www.fermatsearch.org/factors/faclist.php). For n≥9, M≡1 at these primes. The only survivors for each phase have k=0 and t=s−3 mod Q/2 multiplied by four (equivalently t=s−3 mod 40,320). In particular k≥80,640 for the required positive k.
+To extend, lift the survivors to Q'=4Q, and add the [two known prime factors each of F_6 and F_7](https://www.fermatsearch.org/factors/faclist.php). For n≥9, M≡1 at these primes. The only survivors for each phase have k=0 and t=s−3 mod 40,320. In particular k≥80,640 for the required positive k.
 
 ```js
 const mod=(a,p)=>(a%p+p)%p;
