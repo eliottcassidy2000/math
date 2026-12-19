@@ -81,3 +81,7 @@ console.log({checks,stationary});
 ```
 
 This is a complete control calculation, not a statement about an infinite fixed-seed Rule 30 column or about actual consecutive-prime differences. The precise Gilbreath bridge occurs on the sentinel chains, which propagate binary differences; the alternating register is the extra information needed when the seam changes boundary type.
+
+### Parallel extensions
+
+The [independent marker-series calculation and odd-period classification](https://github.com/eliottcassidy2000/math/blob/05e44422e45d9ab3c0d2b35a6f1da229e83726c0/research/rule180-twisted-return-marker-generating-function-odd-period-support.md) gives every odd divisor on even rings. The [sparse recurrence](https://github.com/eliottcassidy2000/math/blob/1e61a0d6138576de6384c4cdf042b1e30383c046/research/rule180-twisted-return-necklace-sum-linear-recurrence.md) evaluates the sentinel contribution in O(g) arithmetic operations. The [transient histogram](https://github.com/eliottcassidy2000/math/blob/3874c690cfa191fd721a92c33a28b6e9aab9386e/research/rule180-exact-transient-distribution-all-rings.md) counts the alternating-sector entry times.
