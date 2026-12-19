@@ -1,0 +1,21 @@
+# Sharp loss from prescribed small prime tests on rank-two original columns
+
+This extends the [binomial witness threshold](https://github.com/eliottcassidy2000/math/blob/1443938c24fd79ebce8b0912b1a8fb69c3f6ebf8/research/absolute-shtuka-original-column-prime-helly-binomial-sharp.md) using the [projective prefix description](https://github.com/eliottcassidy2000/math/blob/9fcddae296c5c7725a8b83e6c184bdb90aa42cb8/research/absolute-shtuka-rank-two-minor-valuation-ferrers-tree.md). Scope: named prime tests for original rank-two basis pairs, not the product of determinant heights and not absolute-shtuka descent.
+
+Let N≥3, all N marked primitive columns pairwise nonparallel, generating a rank-two lattice. A prime rejects a pair if its determinant is zero modulo that prime. An inclusion-minimal failure family covers every pair, and each prime has a private rejected pair. Prescribe any finite set S of mandatory small primes (all p<N−2), with any number of extra large primes allowed. If S is nonempty, let p=min S, q=p+1, N=qa+r, 0≤r<q. The maximum size of such an irredundant failure family containing S is
+```
+C(N,2) − B + 1,     B = q*C(a,2) + r*a.
+```
+If S is empty, the maximum is C(N,2). In particular the loss is controlled exactly by the smallest prescribed prime, not by the number of small primes or the sum of their individual collision counts. For N=18 with mandatory 2, any or all of 3,5,7,11,13 may also be mandatory at no extra loss: B=45 and the maximum is 109.
+
+## Upper bound
+
+At p each column determines one of q projective residue classes. The rejected pairs are the within-class pairs, minimized by balanced occupancies: moving one label from a class at least two larger to the smaller strictly lowers the sum of binomial coefficients. Thus p rejects at least B pairs. Every other prime needs its own distinct private pair outside this block set, giving the bound.
+
+## Construction
+
+Start at p with balanced blocks, and reserve one within-block pair e0. For each other s in S choose a distinct cross-block pair e_s. There are enough: the cross graph of any nontrivial partition has at least N−1 edges, and |S|−1<N−1. If s=p+1 (only possible for p=2, s=3), choose its edge first incident to an endpoint of e0. At s start from the original partition, pull the two endpoints out of their blocks and put them together in one new block. This creates exactly one newly rejected cross edge. If e0 is still together, separate it by pulling one of its endpoints into a singleton. This uses at most q+2 colors. For s≥p+2 this fits s+1, and for s=p+1 no extra singleton was needed because one endpoint of e0 already moved. Both constructions leave at least two nonempty colors. At p all edges in the B-block set are covered; e0 stays private. Each s has its private e_s. Assign each remaining cross edge its own large prime, with exactly its two endpoints sharing a color and all other labels distinct. Any distinct primes ≥N−2 suffice for these singleton tests. Every selected prime is essential and the attained count is 1+(|S|−1)+(C(N,2)−B−(|S|−1)).
+
+For completeness, choose nonzero residue representatives for each color in F_s². Coordinate CRT gives prescribed reductions. For each column choose its first coordinate nonzero; in addition to the marked residues require the second coordinate to be 1 modulo each unmarked prime dividing its first coordinate. This gives primitive integral columns; vary the second coordinate on its resulting progression to avoid the finitely many slopes already chosen. Pass to the integral span of these columns as the ambient lattice. Its index in Z² is coprime to every marked prime because every local partition uses at least two colors. Changing to an integral basis of that span preserves each marked zero test, and primitivity persists in the smaller lattice. No claim is made about the behavior at unmarked primes.
+
+Replay: for every N≤150 and every eligible smallest p, used all eligible larger small primes, with cyclic balanced occupancies and the lexicographically first admissible fresh cross edge. Verified the collision minimum, distinct witnesses, the color budget, protection of e0, and no extra cross collisions in 2,905 initial profiles and 33,865 additional small-prime colorings. The proof also permits any subset of those larger small primes.
