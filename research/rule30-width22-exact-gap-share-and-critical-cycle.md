@@ -4,7 +4,7 @@ The [width-22 exclusion of 3411](https://github.com/eliottcassidy2000/math/blob/
 
     34111341413411   (up to rotation).
 
-There are three 3-gaps among fourteen gaps spanning 46 zero-phase sample intervals. Those three take 12 of the 46 intervals. The cycle is a rotation of one 3411 lap concatenated with the 11-edge off-critical portion of the [old width-21 cheap detour](https://github.com/eliottcassidy2000/math/blob/989f19f73520fc9f2b771c42437d66678943439e/research/rule30-width21-optimal-excursion-cost-and-aperiodic-extremizer.md), without its closing three critical edges. The cycle itself repeats only in a finite-width free-boundary model; this is not a periodicity statement for the impulse.
+There are three 3-gaps among fourteen gaps spanning 46 zero-phase sample intervals. Those three take 12 of the 46 intervals. The new cycle is a rotation of the [old width-21 cheap detour](https://github.com/eliottcassidy2000/math/blob/989f19f73520fc9f2b771c42437d66678943439e/research/rule30-width21-optimal-excursion-cost-and-aperiodic-extremizer.md), including its three critical closing edges. The cycle itself repeats only in a finite-width free-boundary model; this is not a periodicity statement for the impulse.
 
 ## Exact finite bounds
 
