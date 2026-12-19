@@ -86,3 +86,20 @@ for(const [q,p,d,peak,tight] of [[5,1,0,28,68],[129,8,1,679,40]]){
  console.log(o);
 }
 ~~~
+
+## Follow-up: merge the independently found cuts
+
+[Abel's separate width-22 construction](https://github.com/eliottcassidy2000/abstract-structures/blob/2e598218d59c3bf782605cb29bbfec38d0b79326/abstract-concepts/rule30-width24-critical-prefix-and-counter-certificate.md#follow-up-three-more-forbidden-prefixes-improve-both-bounds) attained the same pair of rates by different forbidden words. Adding his three verified cuts to the 14 phase cuts improves both. The two witnesses above also fail at width 24, at the 56th and 62nd observed samples respectively, with the identical final four candidate counts (742,500,595,0). Cut their corresponding full-gap prefixes, too. At width 25 both fail at the same sample (final counts 342,393,454,0).
+
+The union leaves 10,339 vertices and 18,817 edges. The new finite bounds and sharp product-model limiting rates are:
+```
+26K−5m ≤ 147      =>   K/m   ≤ 5/26 asymptotically
+83K−5L ≤ 441      =>   4K/L  ≤ 20/83 asymptotically
+```
+Use the same replay, verifying the two additional failures with `scan(24,word)`. Immediately after making `bans` and *before* constructing `Bp`, insert:
+```js
+bans.push("11341113414134111341413","4141341113414134111341413",
+          "1113414111341134111341413","3414134111341413",
+          "1113414134111341413");
+```
+Change the graph checks to 10,339 and 18,817 for D, and the parameters for certificate checking to `[26,5,0,147,90]` and `[83,5,1,441,26]`. The return words are `13411134141341134111341411` and `41134111341411134111341413`. Again this is a conditional upper bound for the exact strip and a sharp result only for the finite product, not a proof of center aperiodicity.
