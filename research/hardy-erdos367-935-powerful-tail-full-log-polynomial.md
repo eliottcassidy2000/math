@@ -34,6 +34,8 @@ For even starts the two outer offsets are even; one has valuation exactly 1 and 
 
 Evaluating at 1/2, the ratio of the leading density constants is exactly
 
-    C_whole / C_sitewise = (7+5√2)/(7+3√2) ≈ 1.25157.
+    C_whole / C_sitewise = (7+5√2)/(7+3√2) ≈ 1.25158.
 
 Moreover the ratio of the actual two densities approaches this constant **from below**, because the coefficient of 1/log T in the ratio relative to its limit is −2 (log(F_w/F_s))′(1/2). This derivative is positive: writing c=1/2+2^z, the numerator of the derivative of F_w/F_s is c′ S F_s+(c−3/2)S′/4, which is positive at z=1/2. No large-prime local factors enter this comparison.
+
+The derivative formula gives the relative correction −1.060812387…/log T. As a local check, direct enumeration of 262,141 starts below 2^18 gives a moment ratio 1.25149259 and derivative 0.52967358 before the coefficient −2; the exact derivative is 0.53040619… . This is a check of the local 2-adic factors, not a direct test of the rare-event asymptotic.
