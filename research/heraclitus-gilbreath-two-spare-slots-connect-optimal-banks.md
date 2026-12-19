@@ -97,3 +97,16 @@ For reproducibility the endpoint masks of the six pairs are listed below, with t
 4879393543308 4745008043148 : 4880567948428 4880333067404 4745175815308 4744236291212
 4879393543690 4745008043530 : 4880567948810 4880333067786 4745175815690 4744236291594
 ```
+
+
+## The cost in visits to capacity, even on nonshortest routes
+
+[Hardy's parallel census](https://github.com/eliottcassidy2000/math/blob/76bb1b22d744e424ddf9916bdf08afdd23650bdc/research/hardy-gilbreath-shortest-seventeen-slot-bridges.md) also obtains the 96 shortest bridges. A different invariant is the least number of visits to size 17, allowing arbitrarily long detours. Between optimum islands the exact costs are:
+* among the three easy islands, one visit;
+* from the hard cube to the 11-bank island, two visits;
+* from the hard cube to either other cube, **three** visits;
+* inside one island, zero visits.
+
+For one visit to 17, immediately before and after that visit the size-16 banks must communicate with their respective optimal islands at cap 16. In particular that unique size-17 bank contains a size-15 bank from each island; a union at distance at most two is necessary. This proves the lower bound of two from the hard cube to anything else.
+
+For two visits from the hard cube to another cube, if a size-15 bank occurs between the visits, it must still belong to the hard cube (one visit cannot leave it), and the second visit cannot leave it either. Otherwise the intermediate bank C between the two visits has size 16. Let A,B be the nearest size-15 banks before and after both visits, not chosen by distance but by their occurrence on the path. In this case |A∪C|≤17 and |B∪C|≤17 (their respective size-16 neighbors are the same as at the preceding or following size-15 move). Hence |A∩C|+|B∩C|≥28. But |A∩C|+|B∩C|≤16+|A∩B|≤27, since the hard cube and either other cube have minimum replacement distance four. Contradiction. The three-visit route via the 11-bank island attains the bound. Thus the number of visits has a sharp lower bound even when move count is not optimized.
