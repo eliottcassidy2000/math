@@ -1,0 +1,16 @@
+# A half-disk minimizes the continuum energy only up to area-preserving ellipses
+
+The [primitive half-disk upper coefficient](./absolute-shtuka-projective-primitive-disk-second-order-upper.md) cannot be improved by replacing the disk with a fixed bounded star-shaped half-plane region of the same area. This is a continuum result; it is not a matching global lower bound for arbitrary integral frames.
+
+Let the angular radius of a half-plane region be R(θ), θ modulo π, and normalize its area to π/2. For a uniform point the density relative to uniform angle is w(θ)=R(θ)^2, with mean one. The radius conditional on θ has the law R(θ)√U for U uniform on [0,1]. If X,Y are independent uniform points, the deficit above the disk is exactly
+```
+E log |det(X,Y)| + 1 + log 2
+ = Ent(w) − Σ_(k≥1) |ŵ(k)|²/k,
+```
+where Ent(w)=∫w log(w) dθ/π and ŵ(k)=∫w(θ)e^(−2ikθ)dθ/π. The factors are exact: the two conditional radial means contribute Ent(w)−1, and the Fourier coefficients of log|sin| contribute −log 2 minus the displayed energy. For bounded w the Fourier derivation is justified by integrability of the log kernel and its Abel regularization.
+
+The sharp [Carlen–Loss circle logarithmic Hardy–Littlewood–Sobolev inequality](https://scholarship.libraries.rutgers.edu/esploro/outputs/journalArticle/Competing-symmetries-the-logarithmic-HLS-inequality/991031716206904646) gives Ent(w)≥Σ|ŵ(k)|²/k, with equality precisely for Poisson densities (including the constant). Here is a short route to the inequality using the standard Lebedev–Milin inequality. For any real mean-zero trigonometric polynomial g=2 Re Σ g_k e^(2ikθ), that inequality says log∫e^g≤Σ k|g_k|². The entropy variational bound gives Ent(w)≥∫ wg−log∫e^g. Take g_k=ŵ(k)/k for 1≤k≤K and let K increase. The equality classification is the standard circle log-HLS classification; the attaining Poisson family can also be verified directly by Fourier expansion. For w=(1−|a|²)/|e^(2iθ)−a|², the angular Fourier coefficients have magnitude |a|^k and both sides equal −log(1−|a|²).
+
+These equality densities are exactly area-preserving centered ellipse profiles: their reciprocal is a positive quadratic form on (cos θ,sin θ) of determinant one. Conversely every such form yields a Poisson density. One can check the equality geometrically without Fourier analysis, since an SL₂(ℝ) map preserves determinants and takes uniform measure on a disk to uniform measure on its image ellipse.
+
+The same lower bound applies to any bounded planar half-plane region of that area, even if it is not star-shaped: at fixed angular cross-section mass, fill the ray starting at the origin. This leaves the angular law unchanged and decreases the radial log integral by monotonicity of log r under measure r dr. Equality requires no radial holes except on a null set. Thus no fixed diffuse region beats the half-disk coefficient. For Jordan-measurable regions with bounded radius the primitive lattice sampling and strip-tail proof extend unchanged by containing the region in a fixed disk. What remains is to show an unrestricted sequence of minimizing lattice frames has a diffuse limit of this form, after allowing unimodular changes and controlling nearly parallel pairs from below. This note does not prove that compactness statement.
