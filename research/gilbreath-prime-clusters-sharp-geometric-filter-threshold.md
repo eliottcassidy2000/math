@@ -1,0 +1,28 @@
+# Sharp geometric threshold for signed filters on actual consecutive primes
+
+The [guarded superincreasing prime construction](https://github.com/eliottcassidy2000/math/blob/e38acf67c534ccf095365620f252faff9911f675/research/weil-gilbreath-fixed-depth-unbounded-increasing-prime-runs.md) realizes long, high, increasing runs on genuine prime half-gap rows up to any prescribed depth. Its geometric base was exponential in the depth. A signed comparison can instead be priced exactly, before asking which named sites become prime.
+
+## The geometric threshold
+
+Write S for the forward shift. Let F(T)=∏_(j=1)^d (T−λ_j), with λ_j≥0 and d≥1, and let σ=Σλ_j. Choose any finite strictly increasing sequence of nonnegative indices i_0<i_1<… and put x_j=R^(i_j), R>1. Then
+
+- F(S)x is entrywise nonnegative for **every** such subsequence iff R≥σ;
+- for R>σ it is strictly positive and each entry is ≥(1−σ/R) times the last input in its window.
+
+For the proof write F(S)x with terms in reverse order, giving coefficients 1,−e_1,+e_2,−e_3,…, where e_j are the elementary symmetric sums of the roots. Pair terms (0,1), (2,3), etc. The elementary counting identity σ e_j≥(j+1)e_(j+1) gives each pair nonnegative whenever R≥σ, with the stated strict margin from the very first pair. An unpaired last term is positive or zero. For sharpness, fix the first d−1 exponents and let the last two be a,a+1 with a→∞. After division by R^(a+1), the filter tends to 1−σ/R. This also shows why examining the sum of absolute values of *all* binomial coefficients overprices the worst removal. The leading competing term, measured in the same named window, determines the threshold.
+
+For example, (S−1)^(d+1) has threshold d+1. Comparing adjacent depth-d half-gaps with growth factor ρ uses (S−ρ)(S−1)^(d+1), with threshold **ρ+d+1**. The cubic stencil (1,−3,3,−1), up to global sign and order convention, is the d=3 unit-root example. Its threshold is 3, not 8. Reflection of a tape gives the corresponding statement with decreasing heights; the signed reflection has to be done before applying absolute differences.
+
+## Consecutive primes, with a finite menu of comparisons
+
+Fix depth D≥0, run length L≥1, modulus q≥1, height H≥1 and ρ≥1. Let k be large enough that [Maynard's admissible-tuple theorem](https://arxiv.org/abs/1405.2593) guarantees at least L+D+1 simultaneous primes from k fixed admissible shifts. Take the integer R=floor(D+1+ρ)+1 and choose an integer Q>2H divisible by 2q and all primes ≤k. Offer the shifts Q R^i, 0≤i<k. For all primes dividing Q the shifts occupy one residue; the remaining primes exceed k. They are admissible. For each intervening integer offset not offered, pick a distinct prime exceeding the whole fixed span and impose a translated divisibility condition at that offset. The desired offsets are units at their blocker primes. Restricting to this single CRT progression keeps the fixed affine forms admissible. Maynard now gives actual primes on an unknown subset, with every off-list intervening site composite for sufficiently large inputs.
+
+In any resulting block of at least L+D+1 genuine consecutive primes, let g be the successive half-gaps. For all 0≤d≤D, the depth-d absolute row coincides with Δ^d g. Indeed after the first ordinary difference the common translation is gone, and positivity of all (S−1)^(d+1) on every surviving subset removes the absolute values without changing signs. Heights are divisible by q and exceed H (the unscaled quantities are positive integers, with multiplier Q/2). The growth filters show that every next height exceeds ρ times the preceding height whenever both are in that row. If the top row has only one site, its growth statement is vacuous. The entire cluster span is bounded by Q(R^(k−1)−1), independent of the starting prime. In particular the base of the large-offset construction grows linearly with D, rather than exponentially. The k cost of finding enough primes is separate and has not been removed.
+
+More generally require finitely many extra signed filters ∏(S−λ_j) on the half-gap tape or its successive rows, with nonnegative real roots. Increase k to make each requested window present and choose R larger than the largest total root sum **including** the factors S−1 used to get to that row from prime positions. All the tests then hold on one genuine prime block regardless of which named sites the sieve supplies. This is not a method to force an arbitrary mixed comparison pattern, nor a statement about the Gilbreath wall starting at 2.
+
+## Dictionary
+
+- [Consecutive rough shape transfer](https://github.com/eliottcassidy2000/math/blob/75607885bf8fb35ca1d6b9b6118df144f1c2c4a5/research/euler-gilbreath-rough-adjacency-in-every-carry-chamber.md) retains every named site but not primality. The exact geometric threshold is the alternative: discard the insistence on individual sites, yet keep all signed tests under *every* subset deletion before asking for prime witnesses.
+- [Marked tournament parity-cube](https://github.com/eliottcassidy2000/math/commit/e591eeb045e54fe9b907d4189a397488a9f1f3e0) keeps named binary perturbations, while this filter keeps the real ordered dominance of paired contributions. Reducing the unit-root subcase modulo 2 gives the Rule 90 comparison without reading dominance.
+- [Sublogarithmic monochromatic panels](https://github.com/eliottcassidy2000/math/commit/901743488a7d07412793ed33370994dceee90e92) control short physical span with growing moduli. Their unchanged residue color and the present all-depth signed comparisons do not assert the same invariant. The actual prime relation here is robustness to removal of unnamed sites, not a statistical independence assumption.
