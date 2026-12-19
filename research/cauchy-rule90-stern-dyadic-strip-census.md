@@ -12,6 +12,18 @@ Use the [prior archive packet formula](https://github.com/eliottcassidy2000/abst
 
 For the count h(N) of these representations, h(0)=1 and h(n)=0 for n<0. The low digit gives h(2m+1)=h(m), h(2m)=h(m)+h(m−1) for m>0. This proves h(N)=a(N+1) without invoking any representation theorem. No central hit is possible because the impulse kernel has no zero exponent at t>0. The dyadic sum follows by doubling: Σ_{d=0}^{2D} a(d)=3Σ_{d=0}^D a(d)−a(D) and a(2^k)=1. Finally q≤W is necessary for any strip cell and x=q is always live for q≤W (take s=0).
 
+## Exact time-address law: one extra cell at the first row
+
+Put W=2^k and number the last W rows chronologically by j=0,…,W−1, so t=2P−W+j. For h=W−1−j the nonzero spatial positions correspond to submasks s of W−1−h=j with 2s≤j. The involution s↦j−s stays among submasks. For j>0 it has no middle point: the least significant 1 of j would be below that of j/2, so j/2 cannot be a submask when integral. Exactly half the submasks pass. At j=0 the sole submask passes. Counting the two reflected sites, the exact row weight is
+
+    2^popcount(j) + 1_{j=0}.
+
+Compare [Littlewood's multiplicity-weighted Rule 150 clock](https://github.com/eliottcassidy2000/math/blob/ace7fc6ed58c33ca6a36b63ff7dcfc0a5200d1df/research/littlewood-rule150-report-renewal-and-dimension.md), which distinguishes temporal addresses from spatial word classes. Here a uniformly sampled live strip cell has a chronological address whose exact law is a mixture: with weight 3^k/(3^k+1), take k independent digits with one-probability 2/3 (the untrimmed Rule 90 population clock); with the remaining weight take the first row. The compression of the full shell to its final strip changes the count but not the rescaled limiting chronological law.
+
+```js
+for(let k=0;k<=10;k++){let W=2**k; for(let h=0;h<W;h++){let n=0,z=k;for(let b=h;b;b>>=1)z-=b&1;for(let s=0;h+2*s<W;s++)n+=+((h&s)===0);if(2*n!==2**z+(h===W-1?1:0))throw Error([k,h,n]);}}
+```
+
 ## Growing observation bands
 
 If 0<α<1, observe |x|≤floor(t^α) through time T, with the same singleton input. The number of live spacetime cells is Θ_α(T^(α log₂ 3)), but only Θ_α(T^α) distinct times contain a live cell. On each sufficiently large shell the variable-width band lies between the fixed widths floor(P^α) and floor((2P)^α), both less than P. Trap these widths between neighboring powers of two and use the exact counts. Summation over dyadic shells gives the upper bounds; a full shell with P comparable to T gives the lower bounds.
