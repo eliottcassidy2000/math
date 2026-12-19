@@ -1,0 +1,11 @@
+# Tournament arc flags have a linear weak hull and an exponential sum-preserving hull
+
+The [split cover/hull calculation](./gauss-absolute-shtuka-flag-split-cover-hull-matroid.md) gives an exponential hull for the complete-graph line marks when all named sums have to survive. With only the individual marked flags to preserve, the minimum hull dimension is **exactly n**, not exponential.
+
+Take n≥3 and W={x in K^n: sum x_i=0}. For every tournament arc on i,j, mark U_ij=K(e_i−e_j). A weak split hull E contains W and has coordinate subspaces G_ij with W∩G_ij=U_ij, with *one* common splitting basis for all G_ij. We do not demand that intersection with W commute with sums.
+
+The standard embedding W⊂K^n does it: take G_ij=span(e_i,e_j). Their intersections with W are precisely the marks, in every characteristic. Conversely a hull of dimension n−1 would be W itself. Its simultaneous coordinate subspaces of dimension one would have to be distinct basis lines, and there are binom(n,2)>n−1 distinct marks. So dimension n is sharp.
+
+The same embedding makes the missing data explicit. For any named set of arcs F, let its graph on the incident vertices have connected components C_1,…,C_s. The ambient sum of G_ij over F is the coordinate space on those vertices. Intersecting with W imposes one single sum-zero equation there. The sum of the original marked lines imposes **one sum-zero equation per component**: a spanning tree on a component generates every coordinate difference in it. Thus, for F nonempty, the defect dimension of this particular weak hull is exactly s−1. The surviving obstruction is the vector of component sums with zero total. In particular a pair of disjoint arcs already has a one-dimensional defect, while any connected nonempty arc set has none in this hull.
+
+For comparison on the same object, the minimum cover respecting every marked intersection has dimension binom(n,2), and the minimum hull respecting every named sum has dimension 2^(n−1)−1 by the cited hyperplane calculation. For n=4 these are respectively 4 (weak hull), 6 (cover), and 7 (sum-preserving hull). For large n their growth is linear, quadratic, and exponential. The orientation is irrelevant to these three particular costs. They price different observables in the ordinary linear flag model, not arithmetic gluing.
