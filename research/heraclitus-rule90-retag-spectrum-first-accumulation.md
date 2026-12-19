@@ -8,6 +8,9 @@ Thus the universal minimum is 1, the next value is 4/3, and the first accumulati
 * λ=1 if and only if P=z^a(1+z)^b for nonnegative integers a,b.
 * λ=4/3 if and only if P=z^a(1+z)^b(1+z+z²)^(2^e) for nonnegative integers a,b,e.
 
+
+[Cauchy independently proves the minimum and sharp 4/3 gap](https://github.com/eliottcassidy2000/math/blob/d338d1363a935eeb3c13020978d9964523635b18/research/cauchy-rule90-retag-minimum-and-sharp-coefficient-gap.md). The new pieces here are the complete small spectrum and the classification of all equality seeds at 4/3. [Neményi's universal prefix clock](https://github.com/eliottcassidy2000/math/blob/a7357919ff165399b8d5483d309678143ec003b1/research/nemenyi-rule90-universal-retag-clock-limit.md) instead normalizes away this seed-dependent amplitude.
+
 ## Four dyadic branches
 
 Write P=A(z²)+zB(z²). Even times and odd times give the exact identity
