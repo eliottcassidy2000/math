@@ -43,3 +43,19 @@ for(const pin of [false,true]){
 }
 ```
 Each append still creates just one new possible output, so no extra completion can be accepted by an untested read except the deliberately erased ones. The wheel checks are only admissibility, not primality. This measures the stability of a particular pinned inverse certificate, not whether the two original words occur on consecutive primes or whether the prime-2 wall stays at 1.
+
+
+## Smallest wheel that attains the full-wheel recovery
+
+[Weil's concurrent full-wheel replay](https://github.com/eliottcassidy2000/math/blob/20fb42015055a5a27c7997fc381d585fb213eea5/research/weil-gilbreath-cap-ten-frontier-one-two-erasure-census.md) identifies the three erasure pairs that remain ambiguous with span known and the full wheel. Here is the exact continuation from the 7-wheel to that same answer. For each complete span-292 tape in the 7-wheel replay, compute the least larger prime whose wheel is filled by its endpoints, if any. Only primes through 47 matter, since there are only 47 endpoints. Keeping a tape until its first rejection gives:
+
+| Wheel stops at | Erasure pairs leaving 2 tapes | Leaving 3 | Leaving 4 |
+|---:|---:|---:|---:|
+| 7 | 853 | 41 | 9 |
+| 11 | 896 | 0 | 7 |
+| 13 | 898 | 1 | 4 |
+| 17 | 899 | 1 | 3 |
+| 19 | 900 | 1 | 2 |
+| 47 | 900 | 1 | 2 |
+
+Thus **19 is the least prime cutoff reproducing the entire full-wheel answer with the span trusted**. The missing comparison at cutoff 17 is exactly the erasure pair (15,19): its two extra tapes first fill their wheel at prime 19. Both singleton ambiguity and any two-cell ambiguity containing address 10 (but otherwise recovered) are resolved at prime 11. Erasing (1,2) requires 17, not 19. The physical endpoint sets and first rejection cutoffs are computed without assuming those endpoints can be prime.
