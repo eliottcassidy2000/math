@@ -47,3 +47,8 @@ console.log(result.good.map(([J,a,b])=>[J.map(j=>menu[j]),a,b]));
 ```
 
 The physical minimum and timing are for this finite measured-input verifier. Neither claims an unconditional infinite prime-gap statement.
+
+
+## Full-suffix lower bound
+
+This distance lower bound survives later measured input. In Cauchy's find, replace the terminal filter with `live.filter(x=>x.bad&&x.d.every((v,j)=>v===data[j]))` and repeat the audit. There are 786 masks, 96 distinct nonzero columns, 1,210 covering support classes and four successful packet classes. Every covering support retains an additive triple. These are exact splices: after the common integer diagonal at append 84, every later true source can be appended unchanged. Distinct physical supports can give one compressed class, consistent with [Weil's nine literal optimal supports](https://github.com/eliottcassidy2000/math/blob/806d3311df4a867121db26fdfad735b808e6678e/research/weil-gilbreath-two-linear-reports-four-physical-bits.md).
