@@ -21,3 +21,17 @@ Let R=max_p Σ_t k_(p,t). At each prime allocate its t-cells to k_(p,t) distinct
 Use F_j(x,y)=a_j x and G_j(x,y)=c_j x+a_j y. To lower the defect by d_(p,t), choose that many of the slots allocated to (p,t), and divide c_j=a_j by p at each selected prime for each slot. These are integral because a marked local depth is positive. Local exponents in a selected slot change from (t,t) to (t−1,t+1), and at an unselected slot stay (t,t). Direct sums give every desired board. Both separate Smith lists and the joint determinant (the product of the a_j²) are independent of the choices. No prime outside the finite board can change.
 
 Example: two independent depths at one prime and three at another with unit capacities use rank six, not ten or the rank of the union of the depth labels. The rank lower bound uses the curvature of the clipped-length profile; the upper bound reuses the same physical slots by putting different valuations on the same integer multiplier. This is an ordinary lattice calibration result, not cross-prime Frobenius descent.
+
+## Signed capacities and a simultaneous sharp determinant budget
+
+Allow each loss d_(p,t) to vary independently in [-L_(p,t), U_(p,t)]. With all unspecified depths unchanged, the least joint rank is
+`2 max_p Σ_t (L_(p,t)+U_(p,t))`,
+and the least possible determinant valuation at each p is
+`2 Σ_t t (L_(p,t)+U_(p,t))`.
+One integer fixture simultaneously attains every one of these bounds (even at primes with unequal capacity). The local minimum determinant also forces the entire positive-exponent multiplicity list of the baseline. At a rank-saturating prime it forces the count at exponent zero too.
+
+In fact write n_t for the baseline multiplicity at positive t. Since n'_t=n_t−2d_t+d_(t−1)+d_(t+1), independent choices imply
+`n_t ≥ 2U_t + L_(t−1)+L_(t+1)`, with L_0=0.
+The number of unit exponents is the joint rank less L_profile(1), so n_0≥L_1. Sum these inequalities to pay for rank and sum them with weights t to pay for the determinant. A term L_t costs one pivot at each adjacent exponent t±1, with weighted price 2t even at t=1 (the first is a unit). A term U_t pays for two pivots at t. Nonnegative excess in any positive-exponent multiplicity would strictly raise the valuation.
+
+For attainment simply allocate L_t+U_t original two-axis slots at each cell. At the *baseline*, switch exactly L_t of them from (t,t) to (t−1,t+1). For desired d_t switch L_t+d_t instead. The prime-dependent slot allocation is exactly the one above. Padding at a smaller prime uses only unit pivots. Thus the inequalities identify the least integral curvature profile rather than just bounding a scalar query count. The [independently obtained one-sided rank bound](https://github.com/eliottcassidy2000/absolute-shtuka/blob/ab3ab371bec9625af705d0ba76ba9adf936d1266/research/weil-pullback-prime-depth-audit-minimum-realization-rank.md) gives the same result when every L_t is zero.
