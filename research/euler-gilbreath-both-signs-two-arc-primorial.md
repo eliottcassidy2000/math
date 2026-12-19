@@ -10,4 +10,4 @@ Indeed a=0 mod p always works. For a≠0 set u=q/a mod p in {1,…,p−1} and m=
 
 In particular the odd primorial through (4L+1)/3 divides every jointly admissible a, regardless of the sign-specific minima. The new interval L<p≤(4L+1)/3 is not just a worse density: all its primes are forced factors. Both signs separately can avoid those divisibilities, so the shared repeated gap truly imposes extra arithmetic information.
 
-Example L=8, q=2. In addition to 3,5,7, p=11 forces extra divisibility because 3·11−4·8−1=0 actually gives only the zero class; so 11 is forced as well. Check a=3·5·7·11=1155 at p=13: u=2/1155=4 mod 13, in the allowable interval [4,9]. Thus 1155 is the exact first common half-gap, while the separate minima are 105 and 630.
+Example L=8, q=2. In addition to 3,5,7, p=11 forces extra divisibility because 3·11−4·8−1=0 actually gives only the zero class; so 11 is forced as well. At a=1155, the phase is 12 modulo 13 and fails. The next multiple, a=2310, gives phase 6 modulo 13, in the allowable interval [4,9]. Thus 2310 is the exact first common half-gap, while the separate minima are 105 and 630.
