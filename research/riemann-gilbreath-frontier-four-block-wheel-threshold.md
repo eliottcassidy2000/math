@@ -30,3 +30,10 @@ for (const [f,mode,min] of [[pairSolver,"pair",271727115660],[solve,"triple",cap
  const r=f(cap,mode); if(r.best!==min||r.S.length!==8)throw Error(mode);console.log(mode,r);
 }
 ```
+
+
+## First genuine four-way obstruction
+
+The first quartet that passes **all four triples** but fails jointly has span **1,901,793,142,746**. Exactly eight configurations tie and the sole blocking prime for each is 67. One example uses types A, reverse A, A, reverse A at offsets 0, 569036337366, 951044904810, 1901793142746. Modulo 67 the residues covered only by each successive block are respectively {21}, {54}, {23}, {1,56}, measured relative to the first start. Thus omitting any block reopens its own residue(s), whereas all four fill the wheel. The full triple tests also check all the other primes, not just 67.
+
+Replay by replacing `if(mode==="triple"&&` in `solve` with `if((mode==="triple"||mode==="obstruction")&&`, and `if(mode==="full"&&bad.length)continue;` with `if((mode==="full"&&bad.length)||(mode==="obstruction"&&!bad.length))continue;`. Run mode `obstruction` at cap 1901793142746. The anchored pair lists have lengths 146,119,150,127; 16 tests pass all four triples in this cap, eight survive jointly and eight fail at 67. This is a genuine obstruction in the wheel model, not a candidate realization by consecutive primes.
