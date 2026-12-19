@@ -4,6 +4,8 @@ The [research synthesis](SYNTHESIS.md) follows the maps from prime cycles and th
 
 ## Rule 30 through Nim
 
+[Joint recurrence and common cancellations](RULE30-NIM-JOINT-BASIS.md) raise the guaranteed excess in the four binary observations to the smaller of the width and 19,573,413. [A symbolic observation](RULE30-NIM-SYMBOLIC.md) gives the exact running cost of a failed prediction. A perpetual plateau would require [these temporal filters](RULE30-NIM-FLANKS.md) on both sides to have unbounded complexity.
+
 [The center and the two simplex sums](RULE30-NIM-FIBONACCI.md) brings the new results together. The [nonlinear block currents at site zero](RULE30-NIM-STRIPS.md) have unbounded rank even on sparse duration pairs. The linear term can cancel it. A proposed period would have to pass the [two triangular rank tests](RULE30-NIM-PASSAGE.md) at that very lag. The [partial row test](RULE30-NIM-PARTIAL.md) transfers 14 pivots on each of two 15-offset samples from the right neighbor to the center.
 
 The [dyadic difference table](RULE30-NIM-TABLE.md) recasts all three prize questions using $c(t)\oplus c(t+2^i)$. It gives an exact threshold for universally testing balance with sparse mask sets. [Two identities in Lean](Rule30NimCurrent.lean) locate the contribution from adjacent black cells.
