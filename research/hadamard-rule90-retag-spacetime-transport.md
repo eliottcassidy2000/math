@@ -1,0 +1,11 @@
+# Rule 90's retag clock has a sharp two-dimensional transport limit
+
+Extend the [time-prefix limit](https://github.com/eliottcassidy2000/math/blob/a7357919ff165399b8d5483d309678143ec003b1/research/nemenyi-rule90-universal-retag-clock-limit.md). For any nonzero finite one-parity seed, compress to a polynomial P(z) over F₂. Set N=2^k and give equal mass to every occupied pair (j/N,i/N) for 0≤j<N, where i is an exponent with nonzero coefficient in P(z)(1+z)^j. The resulting probability ν_k converges to ν, the law in which each pair of binary digits is independently chosen uniformly from (0,0),(1,0),(1,1). In ordinary 1-Wasserstein distance, with either Euclidean or L¹ metric,
+
+    W_1(ν_k,ν) = Θ_P(2^(−k)).
+
+For N>deg P, the unnormalized next board is three half-scale copies of the old: one at (0,0), the other two at (1/2,0) and (1/2,1/2) in (time,space). Indeed (1+z)^N=1+z^N, so the only subtraction is twice the cells in the overlap of the two late copies. That overlap fits in deg P late rows and in at most deg P columns, and hence has bounded mass in counting units. The old total A_k obeys A_(k+1)=3A_k−O_P(1); in fact the cited recurrence gives A_k=c_P3^k+O_P(1) with c_P>0. It follows that ν_(k+1) differs in total variation by O_P(3^(−k)) from the equally weighted average of the three half-scale images of ν_k. They lie in a uniformly bounded region, so the same estimate holds in transport.
+
+Averaging the three images contracts W_1 by a factor of 1/2, using the same copy on the two sides of a coupling. It fixes ν, as seen digit by digit. Thus the errors obey e_(k+1)≤e_k/2+O_P(3^(−k)); summing the geometric series gives the upper bound. Conversely every time in ν_k lies on the dyadic grid. The fractional part of 2^k times the limiting time is again the original biased time law F (digits one with probability 2/3). Any coupling must move it in the time coordinate by an average of at least 2^(−k)·E min(U,1−U) for U with law F, a strictly positive multiple of the dyadic mesh. This proves sharpness for every nonzero seed, not just an extremal example.
+
+The joint limit retains which site paid, not only when. Conditional on the time digits, the spatial digits at time zeros are forced to zero and the others are independent fair bits. This is a synthetic one-parity Rule 90 statement, not a uniform estimate for prime gaps.
