@@ -38,6 +38,22 @@ All path counts h are odd by Rédei's theorem, so h²≡1 modulo eight. The tabl
 
 The construction changes the full count while preserving an arbitrary already-realized mirror count. It does not prescribe the full integer h or establish that all sufficiently large odd full counts occur.
 
+## Every dyadic modulus, still with exactly h mirror-fixed paths
+
+The [nested odd middle families](https://github.com/eliottcassidy2000/math/blob/37c00fc719d0d4eb12cd15b468c2d913f88102e5/research/gauss-chan-pak-odd-nested-all-dyadic-residues.md) strengthen the residue claim from mod 8 to **every power of two, for any fixed shore U and the same mirror-fixed count h**. In this paragraph the middle size can grow. Use either of the nested middle families C_n, each having exactly one mirror-fixed path. Write H_n=P(C_n). A step in that family is precisely the singleton-shore bridge wrap, so the product formula gives
+
+    K(C_n) = H_(n+1) − H_n.
+
+For the fixed, possibly nonsingleton shore U our lifts therefore have full counts
+
+    W_n = h² H_n + L_v² (H_(n+1) − H_n).
+
+On the stabilized part modulo 2^s, the two middle families run through the two respective classes 1 and 3 modulo 4, with exact distance law v₂(H_(n+d)−H_n)=2+v₂(d) whenever this is below s. For such a d, apply the distance law both at n and at n+1. The difference of those two increments is divisible by one more factor of two, since their normalized leading coefficients are both odd. Consequently
+
+    v₂(W_(n+d)−W_n)=2+v₂(d)      whenever 2+v₂(d)<s:
+
+the first term has that exact valuation (h is odd), and the second has higher valuation. The period 2^(s−2) modulo 2^s is inherited from H. The W_n therefore run without repeats through the same class modulo 4 in one such period, since H_(n+1)−H_n≡0 mod 4. Together the two middle families cover every odd class modulo 2^s, with the shore and the exact mirror-fixed count held fixed. The finite mod-eight bank above remains useful for its uniform seven-vertex cap and sharp size claim.
+
 ## Replay
 
 The recurrence counts paths by used subset and endpoint; a designated start gives the L_v register. The mirror replay enumerates one representative from each pair and verifies the seam to the unique central vertex. All 835 rooted shore-and-middle lifts through four labeled shore vertices are checked directly, as are the middle-block spectra.
