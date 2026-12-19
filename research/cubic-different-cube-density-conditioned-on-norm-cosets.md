@@ -31,3 +31,7 @@ In particular, if all t=s totally ramified primes are tame and cyclic, the favor
 (8/9)·3^(-t) <= lower limiting proportion <= upper limiting proportion <= 3^(-t)       (complex).
 ```
 With 7 the only totally ramified prime, this gives [26/81,1/3] in the real family and [8/27,1/3] in the complex family. The g=1 fundamental-discriminant case recovers the original two-mean bounds. The improvement for g>1 comes from using the same discriminant mark in both means before pricing failures; it does not assert a density limit or any new class-group average.
+
+## An explicit residue mark at a tame cyclic prime
+
+At a tame cyclic p fix the local algebra by a Kummer generator theta with theta^3=up for a unit u. Its Eisenstein power basis is integral, and a generator of the codifferent is 1/(3 theta²). Its norm is 1/(27 u²p²). Thus (20) says the favorable condition is precisely that |d|(f/p)²/u² be a cube in F_p^×, where the field discriminant is d f² (the factor 27 is itself a cube). For f=7 the three local Kummer unit classes u=1,2,3 select respectively d in ±1, ±3, ±2 modulo 7. Signs of d are immaterial since −1 is a cube. This specifies which third of the family can contain cube classes; it is stronger than just saying a third is eligible.
