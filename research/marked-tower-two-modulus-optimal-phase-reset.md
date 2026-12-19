@@ -19,3 +19,15 @@ Rescale by g=gcd(p,q) and write coprime P=p/g and Q=q/g. Up to translation, supp
 At equality take the sum of three independent variables: a uniform variable on [0,1], a uniform integer in {0,…,P−1}, and a uniform integer in {0,…,Q−1}. The first and second sum to a uniform variable mod P, and the first and third do the same mod Q. Adding the leftover independent variable preserves each marginal. Its support span is P+Q−1; undoing the rescaling gives p+q−g. The fiber polynomial argument also shows uniqueness at minimum up to translation: almost every fiber must have the minimum degree polynomial, proportional to (1+…+z^(P−1))(1+…+z^(Q−1)), with proportionality fixed by total weight one.
 
 For p=2 and q=3, the optimal phase density on four units is proportional to 1,2,2,1 on successive unit intervals. Thus about 77.0% of the top sizes suffices with the appropriate weighting (1−exp(−4/e)), versus about 89.0% for a flat interval that resets mod 6 as well (1−exp(−6/e)). The saving comes from asking only for equal marginals; the joint pair retains phase information.
+
+## Five simultaneous marginals: positivity can cost an extra interval
+
+More generally, for integer moduli q₁,…,q_k, put C(z)=lcm_i(1+z+…+z^(q_i−1)), monic. The optimum span is exactly 1 plus the minimum degree of a nonzero *coefficientwise nonnegative* real multiple of C. For the lower bound use the conditional polynomial on each fractional phase fiber, as above: a span less than 1 plus the minimum degree leaves a positive measure of fibers with too few slots. For the upper bound take the nonnegative coefficients of a least-degree multiple as masses at consecutive integer sites and add an independent Uniform[0,1] phase. The roots guarantee the required modular marginals. A feasible multiple always exists, e.g. the geometric sum for the joint modulus. Mere root counting suffices at the minimum degree only when C itself has nonnegative coefficients.
+
+For the moduli 6,10,14,15,21 this matters. The distinct orders forced are 2,3,5,7,6,10,14,15,21, so deg C=45. Its coefficient of z is 4−5=−1: each prime-order factor contributes +1 and each product of two distinct primes contributes −1. No positive profile can have span 46. But an explicit positive multiple is
+
+    (1+z)C(z) = (1+z²+z⁴)(1+z⁵)(1+z⁷)
+               (1+z³+z⁶+z⁹+z¹²)
+               (1+z³+z⁶+z⁹+z¹²+z¹⁵+z¹⁸).
+
+This follows from the cyclotomic factorization of each geometric sum, or by pairing the factors Φ₅Φ₁₅ and Φ₇Φ₂₁ and then using Φ₆=1−z+z². The degree is 46, so **47 phase units** is exact. A joint reset would instead use 210. The negative coefficient is the new obstruction compared with the two-modulus case: this is a positive sampling design, not just a linear mask.
