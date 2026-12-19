@@ -1,0 +1,19 @@
+# The complete local affine period distribution from finitely many Smith reads
+
+The [eventual minimum-degree law](https://github.com/eliottcassidy2000/math/blob/cf80f470d7375a3732101763c5d692d5a281e1dc/research/absolute-shtuka-affine-minimum-degree-eventual-smith-law.md) prices the earliest solution. The same valuation identity gives the entire period census, including nonminimal prime-to-p factors, from finitely many marked matrices whose number is independent of precision.
+
+First pass to the [persistent affine summand](https://github.com/eliottcassidy2000/math/blob/b73d33798ae853a97c54031b501767463d377236/research/absolute-shtuka-affine-frobenius-periodic-core-singular.md), of dimension d. Write M for the invertible homogeneous matrix representing its affine map on columns (x,1). Let m be the prime-to-p part of the order of M mod p, or mod 4 when p=2, and take s so M^(m p^s) is identity modulo that same modulus. The only possible exact finite periods are D p^j with D|m. Indeed the reduction kernels from higher precision to the specified modulus are p-groups, by the successive identity-plus-p^i matrix quotients.
+
+For each D|m compute the marked Smith data of the first d rows of M^(D p^j)−I for 0≤j≤s. For j>s, only the near-identity part drops to effective precision max(0,k−(j−s)); the complementary part retains full precision. To see the distinction, put U=M^(D p^s), with u=m/D. Its reduction has order dividing u, prime to p. For any a≥0,
+```
+(U^(p^a)−I) (I+U^(p^a)+…+U^((u−1)p^a)) = U^(u p^a)−I.
+```
+It is cleaner to split before dividing: the characteristic polynomial of U modulo p factors into its X−1 part and a coprime remainder, and the corresponding integral invariant decomposition is compatible with all powers. On the remainder U^(p^a)−I is invertible because none of its residual eigenvalues is 1 and their orders are prime to p. Thus the remainder projection of (x,1) must vanish modulo p^k, at **full** precision. On the X−1 part, U is identity mod p because the residual order is prime to p. For p=2 it is also identity mod 4 on that part: the displayed sum at a=0 is a unit there mod 2, and U^u≡I mod 4. The exact vector valuation rule gives effective precision k−a on this part. This yields the finite recipe: use the two projection tests jointly, with full precision on the nonidentity summand and reduced precision only on the near-identity summand.
+
+More explicitly, retain the affine marked coordinate in this decomposition. The last-coordinate functional is U-invariant and vanishes on the remainder (U−I invertible there), so choose an integral vector of last coordinate 1 on the near-identity summand. Its last-coordinate-zero kernel is free; write its rank as f. Then the two tests separate. If V_D(h) counts the near-identity affine solutions of (U−I)v≡0 at precision h, the number of fixed points at precision k of M^(D p^(s+a)) is
+```
+p^[f(k−h)] V_D(h),   h=max(0,k−a).
+```
+The remainder contributes exactly one choice (zero). Compute V_D(h) by a single marked Smith test with its transformed constant column, using V_D(0)=1. For j<s use the original unsplit marked Smith matrix at full precision. In particular for D=m there is no remainder and the whole Smith test drops in precision, exactly as in the minimum-degree law.
+
+Finally, subtract counts of smaller periods by ordinary divisor Möbius inversion: the number of points of exact period n is Σ_(a|n) μ(n/a) #Fix(T^a). Divide by n for the number of Frobenius orbits. This distinguishes a persistent solution count, an earliest degree, and the complete orbit census. For instance at odd p take independent coordinates T(x,y)=(-x,(1+p)y−1). Every y has exact period p^k mod p^k by the scalar valuation rule. The word with x=0 keeps that period, while all x≠0 have period 2p^k, although the minimum never sees the factor 2. Nothing here supplies arithmetic Frobenius across primes or global descent.
