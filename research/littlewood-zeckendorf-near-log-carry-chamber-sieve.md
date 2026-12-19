@@ -24,3 +24,18 @@ Here are two literal uses of that linear read:
 
 * Put the K bits on K marked arcs of a fixed labeled tournament. Crossing a single carry cut reverses precisely one marked arc; the ordered chambers walk in the marked tournament cube before any isomorphism quotient. This crossing rule keeps the named arc, not merely the unmarked class.
 * Apply r rounds of adjacent XOR to the K-bit carry tape. This is the parity read of r rounds of integer absolute differences, including the one-sided form of Rule 90. The map has rank K−r and fibers of size 2^r: prescribe r input bits and solve successively for the rest. At depth 4^h the filter has just two endpoint coefficients, since (1+S)^(4^h)=1+S^(4^h) over F₂. This uses the power-of-two structure, not fourth powers in general (3⁴=81 gives eight coefficients). It supplies exact proportions and a growing-wheel theorem on the synthetic carry tape. It does not identify that tape with consecutive prime gaps, and parity alone does not determine the actual integer Gilbreath wall.
+
+
+## Nonlinear read: distinct left inputs still give a uniform Rule 30 trace
+
+The near-log full-chamber bound was also obtained independently in the [concurrent chamber proof](https://github.com/eliottcassidy2000/math/commit/b4a35b7feed001ec78ed42ba69f80a6068640008); the elementary parity sieve and Pascal read agree with [Neményi's parity proof](https://github.com/eliottcassidy2000/math/blob/af5aa460d5e0d95b7ee3a59c7b9073e56f7ddda5/research/nemenyi-ferrers-carry-parity-growing-sieve-rule90-tiling.md). The following extends the observation from linear reads to a nonlinear rule.
+
+On an open or infinite tape, put the K parity bits in a fixed register and all exterior bits in a fixed background. A spacetime output (j,t) of a radius-one binary rule that is permutive in its left argument has the form
+```
+output(j,t) = X_(j−t) XOR H_(j,t)(X_(j−t+1),…,X_(j+t)).
+```
+Induct on t: only the left child has the leftmost input, and for fixed other children the local rule flips when its left child flips. This applies to [Wolfram’s Rule 30](https://reference.wolfram.com/language/ref/CellularAutomaton.html), since its update is left XOR (center OR right), as well as Rule 90.
+
+Take any s observations whose leftmost inputs j−t are distinct and inside the register. Fix the other K−s seeds; in decreasing order of the leftmost inputs the displayed equation recovers exactly one seed for each prescribed output. Thus every transcript has exactly 2^(K−s) seed words, phase mass 2^(−s), and at most (K+1)2^(K−s) intervals. The same effective growing-sieve argument applies verbatim to these arbitrary nonlinear Rule 30 observations, not just the vertical trace or an additive Pascal filter. Distinctness matters: with three fair input bits and observations X₀ at time 0 and Rule 30 at site 1 at time 1, both left feet are 0 and the outputs agree with probability 1/4, not 1/2.
+
+The exact analogue for integer Gilbreath is conditional on fixing the comparison signs: every local difference is then ±(left−right), and the coefficient of the leftmost input is ±1 by its unique path. Distinct left feet give a triangular integer minor with unit determinant, so the selected source coordinates can be solved *on that sign chart* with all others fixed. The resulting lattice point need not satisfy the chart's inequalities or be a genuine prime-gap tape. Those are the missing validations, not a defect of the parity read.
