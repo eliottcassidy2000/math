@@ -419,3 +419,24 @@ for(const [cut,dq,dw,pq,pw,ds,ps] of cert){
 }
 console.log(cert.map(([cut,dq,,,,ds])=>[cut,ds,dq]));
 ```
+
+
+## Closing the remaining residue at cut 6097
+
+The optimum at cut 6097 is exactly **ceil(13d/10) + 1_{d ≡ 3 (mod 10)}** for every d. To see why the extra report persists, take the dual integer mask weights from the certificate. Their nonzero entries in order are (1,1,1,1,1,1,3,1,3). Each possible row hits weighted total at most 10, and **none hits 9**. On the nine weighted masks, each weight-10 row also has even XOR across each of the three coordinate sets encoded by binary masks 27, 39 and 141 (bits indexed from zero). These three sets have even size and together contain every weight-one coordinate.
+
+If d=10k+3 and only n=13k+4 reports were used, the total slack 10n−13d would be 1. No row may then have weighted deficit, since the least positive deficit is at least 2. The only place to spend the one unit of slack is one extra hit on a weight-one mask. But the coverage vector with all entries d belongs to the even-parity subgroup for the three checks; adding one hit at any weight-one coordinate exits that subgroup. This contradicts the row constraints. One more report always suffices by concatenating the distance-three witness with k optimal distance-ten blocks.
+
+The finite enumeration is just 512 linear forms. Append inside the certificate loop for cut 6097:
+
+```js
+if(cut===6097){
+ const ids=dw.flatMap((w,i)=>w?[i]:[]);
+ const tests=[27,39,141], union=tests.reduce((a,b)=>a|b,0);
+ if(tests.some(t=>parity(BigInt(t)))||ids.some((i,j)=>dw[i]===1&&!(union>>j&1)))throw Error('bad parity cover');
+ for(const f of possible){
+  let score=0,t=0;for(let j=0;j<ids.length;j++)if((f>>ids[j])&1){score+=dw[ids[j]];t|=1<<j;}
+  if(score===9||score===10&&tests.some(q=>parity(BigInt(q&t))))throw Error('bad residue certificate');
+ }
+}
+```
