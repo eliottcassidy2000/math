@@ -1,0 +1,11 @@
+# Read errors and erasures have an exact combined budget for cubic clock zero tests
+
+The [Smith erasure law](https://github.com/eliottcassidy2000/math/blob/c293bfe321c49f54b8deab4c1462504dba861317/research/gauss-chan-pak-clock-smith-bank-erasure-buckets.md) computes D, the largest time subset on which a primitive state can vanish modulo p^k. Let N be the physical bank size. If the task is to distinguish a primitive state from the zero state, allowing at most e adversarial wrong residue values and r observed erasures, the exact feasibility threshold is
+```
+2e+r < N−D.
+```
+If instead the zero report is authenticated and only errors in the primitive-state case are allowed, replace 2e by e. The distinction matters when reading a purported zero certificate rather than decoding two equally untrusted mechanisms.
+
+**Proof.** Some primitive state has exactly N−D nonzero coordinates: choose one vanishing on a largest dangerous subset, and it cannot vanish on any additional coordinate by maximality. Every primitive state has at least this many. Erasing r places can reduce the minimum remaining Hamming distance from the zero word by at most r. If 2e+r<N−D, no received word can be within e of both (triangle inequality on the non-erased coordinates); the threshold test on the number of nonzero reported coordinates suffices. Conversely take a primitive state attaining N−D, erase up to r of its nonzero positions, and split the remaining discrepancies into two sets of size at most e when the displayed inequality fails. On one set report the primitive values and on the other zero, so the same transcript is legal under either input. For a trusted zero report, there is no error budget on its side, and the indistinguishable transcript must be all zero at the remaining coordinates.
+
+For the 50 consecutive times at p=5 and precision 2h+3 in the linked example, D=4: the budget is exactly 45 units (2e+r\) (or 45 for (e+r\) with an authenticated zero report). In particular allowing only five retained positions without errors is sharp; allowing one wrong report on either side needs seven retained positions. This is a decision theorem for the given fixed bank, not an adaptive design theorem or a statement about whether the actual marked orbit contains all primitive test states.
