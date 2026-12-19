@@ -14,7 +14,7 @@ Proof in the positive case: every further factor grows when its allowed position
 
 ## Global and eventual readout
 
-In particular, if z+|r|z²<1 then **one exact mean identifies the entire phase**, by successive digit tests. All later tests satisfy the strict inequality because a≤z and R≤|r|. For p=1/3, b=1/4 this condition is strict: the initial comparison is 8/9<1. At the parameter equality z+|r|z²=1 the initial intervals touch. In the r>0 case, one colliding phase has only bit 0 allowed (tau=−1), and the other has every bit except 0 allowed (tau=2). The same two phases attain the opposite touching endpoints for r<0.
+In particular, if z+|r|z²<1 then **one exact mean identifies the entire phase**, by successive digit tests. All later tests satisfy the strict inequality because a≤z and R≤|r|. For p=1/3, b=1/4 this condition is strict: the initial comparison is 8/9<1. At the parameter equality z+|r|z²=1 the initial intervals touch. In the r>0 case, one colliding phase has only bit 0 allowed (tau=−1), and the other has every bit except 0 allowed (tau=2). For r<0 the touching endpoints are attained by tau=1 (all bits allowed) and tau=−2 (only bit 1 allowed).
 
 For any fixed p and biased b, all levels past a sufficiently large k have strict separation, since z^(2^k) tends to zero. Thus once enough low digits have been supplied, the exact mean resolves the rest, even if intermediate interval hulls overlap. No injectivity claim is made from overlapping intervals alone. With finite measurement error the exact factored interval separation gives a digit-by-digit noise bound, and the gaps become very small at high k.
 
