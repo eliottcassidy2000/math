@@ -56,3 +56,13 @@ for(let m=0;m<1024;m++)if(!masks.some(s=>(s&m)===m))
 if(masks.length!==3125||cnt.slice(0,7).some(Boolean)||cnt[7]!==10)
  throw Error("binary group count");
 ```
+
+## Shape of every smallest binary menu
+
+The ten omitted triples are exactly
+
+`{ {c,c+d}, {c,c−d}, {c+2d,c−2d} }`, with c in F5 and d nonzero up to sign.
+
+Thus the missing pairs form a three-vertex path centered at c and the remaining disjoint edge; the path's ends stand at opposite cyclic offsets from c. The affine maps of the five spokes act as Petersen automorphisms, swapping outer and inner cycles when the multiplier is ±2. All ten minimal menus are therefore one orbit. This is complementary to [Shannon's two-cycle proof](https://github.com/eliottcassidy2000/math/blob/cce2436c6c17dd385236231479519d49e923d661/research/petersen-charge-five-state-two-cycle-certificate.md), which proves that the full ten-group menu fails by two transition tables.
+
+In the replay above, construct the omitted mask by taking the pair-index of each of the three displayed pairs. For c=0,...,4 and d=1,2, intersect the 3,125 admissibility masks with its seven-pair complement. None contain the whole complement. These are ten distinct masks, so the certified count of ten excludes all other shapes.
