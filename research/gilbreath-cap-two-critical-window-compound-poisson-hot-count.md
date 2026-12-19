@@ -1,0 +1,27 @@
+# The random cap-two cooling window has a compound-Poisson hot count
+
+[Weil’s logarithmic window](https://github.com/eliottcassidy2000/math/blob/71eeba36009485cb0518e40f01f0a0c3eccf6300/research/weil-gilbreath-cap-two-uniform-entrance-logarithmic-cooling.md), [Littlewood’s dyadic survival law](https://github.com/eliottcassidy2000/math/blob/9e75b4a5e03bfc287ed3d6b9cf035cc4de78b7ee/research/littlewood-gilbreath-cap-two-uniform-entrance-dyadic-cooling-window.md), and [Riemann’s all-time law](https://github.com/eliottcassidy2000/math/blob/ea0957866f58a8ce07c3523a90dec5d6827e8450/research/riemann-gilbreath-cap-two-random-entrance-poisson-clock.md) describe whether any hot height survives. The full remaining count has clusters, not a simple Poisson law.
+
+Let iid entrance heights be 1 with probability p∈(0,1); conditionally on even parity they are 0 or 2 with equal probability. Use the constant-one moving boundary. Let n·2^(−t)→s∈(0,∞), with t integer tending to infinity. If H_(n,t) counts the output twos at time t, then its limiting probability generating function, for z∈[0,1], is
+```
+exp( s p [ p / (p+(1−p)/2(1−z)) − 1 ] ).
+```
+Equivalently the potential clusters have Poisson mean sp; each carries an independent geometric number of marks (allowing zero), with parameter p/(p+(1−p)/2). For uniform heights p=1/3,b=1/2, the *nonempty* clusters have Poisson mean s/6 and each has a geometric size on 1,2,… with parameter 1/2. The limiting count has mean s/3 and variance s. In particular its zero probability is exp(−s/6), matching the earlier survival law.
+
+## The marked cluster calculation
+
+At fixed time t, write η_j for entrance parity and y_j for final parity. The reverse Pascal recurrence gives η_j=Σ_(i⊆t) y_(j−i) over F₂, away from the deterministic left padding. Thus y in spatial order is an order-t register driven by independent Bernoulli(p) innovations. Its stationary t-window is uniform: both innovation maps are permutations (the oldest bit has coefficient one). By the [exact cap-two fiber rule](https://github.com/eliottcassidy2000/abstract-structures/blob/134e891a66a312a97f73868c4d955458431027a0/abstract-concepts/gilbreath-cap-two-sparse-clock-all-iterate-fibers.md), eligibility means t+1 consecutive zero bits. For **fair** hot bits b=1/2, conditional on parity their output marks are independent fair coins by the triangular linear map in that rule.
+
+For arbitrary b one must not apply that linear-map argument to biased coins. There is a simpler exact fact for this constant-one boundary: inside a run of eligible output sites, the hot marks are a binary invertible transform of the biased entrance hot bits, not necessarily iid. This note makes no claim in that biased-hot case.
+
+A new cluster starts when the register first enters its all-zero window. In stationarity this happens from the predecessor (1,0,…,0) with innovation 1: rate p·2^(−t). Once at zero, the number K of further zero updates before the first 1 is geometric on {0,1,…} with parameter p. These are the eligible positions. Independent fair marking gives conditional generating function ((1+z)/2)^K. Averaging gives p/[p+(1−p)(1−z)/2]. This proves the displayed formula once cluster starts are shown to converge to a Poisson process with independent marks.
+
+## Blocking proof, including nondyadic t
+
+Let M be the least power of two strictly exceeding t. At time M the parity filter is (1+x^M)^(-1), so its M spatial lanes are independent two-state walks with flip probability p, given an old parity prefix. After L visits the deviation from fair in each lane is at most |1−2p|^L. The filter back to time t is (1+x)^(M−t); its t consecutive outputs depend triangularly on exactly M consecutive inputs, one per lane. Thus after a spatial gap of O(t log n), the t-window is within n^(-3) of uniform, uniformly in the previously revealed parity prefix, by taking the implicit constant large enough. Future parity and fair markings can then be coupled to a fresh stationary block. Before this first gap an arbitrary eligibility window has probability at most max(p,1−p)^(t+1) by triangularity in the last t+1 innovations; a union bound disposes of those initial sites.
+
+Use blocks of size B=floor(n^a), with 0<a<−log₂ max(p,1−p), separated by the mixing gaps. Discarded sites contribute o(1) hot probability: after the initial gap their eligibility probabilities are O(2^(−t)), and the total discarded length is o(n). A stationary cluster crosses a block endpoint only if the register is zero there (probability 2^(−t)), so discarding boundary-crossing clusters also costs o(1).
+
+Two cluster starts cannot be separated by ≤t steps, because between them the register must encounter a 1 and then clear it. After that separation any target all-zero t-window fixes the last t innovations by triangularity; thus the conditional probability of a second start after a given first is at most max(p,1−p)^t. The probability of two starts inside a block is consequently O(B²·2^(−t)·max(p,1−p)^t)=o(B·2^(−t)). The marked block generating function is therefore 1 + Bp·2^(−t) times (geometric-mark transform minus 1), up to o(B·2^(−t)); censoring endpoint clusters changes it by only O(2^(−t)). Multiplying the approximately independent blocks yields the claimed compound-Poisson law at b=1/2.
+
+An independent synthetic spot check at width 1024 and time 10 (4,000 iid uniform entrances) gave survival 0.1535 and average count 0.3295, versus the limiting 0.153518… and 1/3. The check is not used in the proof. No random-input law is asserted for consecutive primes.
