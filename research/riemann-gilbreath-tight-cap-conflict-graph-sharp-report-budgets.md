@@ -25,7 +25,7 @@ All cuts in the allowed menu but outside these 17 are mutually compatible. The c
 
 ## Sharpness
 
-For n reports even with repetition, a color class carries at least ceil(n/14) reads. Conversely an as-even-as-possible allocation of n repeats across a fixed 14-clique has largest compatible subset exactly ceil(n/20). Thus the best distance is n−ceil(n/14), giving the reread formula.
+For n reports even with repetition, a color class carries at least ceil(n/14) reads. Conversely an as-even-as-possible allocation of n repeats across a fixed 14-clique has largest compatible subset exactly ceil(n/14). Thus the best distance is n−ceil(n/14), giving the reread formula.
 
 Without repeats, for d≤13 use d+1 members of the 14-clique. For 14≤d≤16 take two late universal neighbors and d core vertices with at most two vertices from any one core class. Such a core subset exists because the triple can be reduced to two. Every compatible subset then has size at most two: it lies entirely in a single core part or entirely outside the core. The 14-coloring gives matching lower bounds in both ranges.
 
