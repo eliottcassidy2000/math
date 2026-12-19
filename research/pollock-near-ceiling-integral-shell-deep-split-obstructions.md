@@ -6,7 +6,7 @@ Take x,y nonnegative by reflections. Write r=a−x, s=3a−y and D=28a²−Q. Th
 
 * First positive shell: **D=20a−4** at (r,s)=(1,1).
 * Second positive shell for a≥4: **D=24a−12** at (3,1). The other odd competitor (1,3) costs 56a−28; the least even competitor (2,2) costs 40a−16.
-* First shell with four distinct nonzero tetrahedral terms for a≥5: **D=44a−28** at (4,2). Nonzero requires r,s≥2. At s=2 parity excludes odd r, and r=2 repeats an index. At s≥3 the separate lower bounds r≥2, s≥3 already cost 58a−31. The (4,2) packet is (4,2a−4,2,6a−2), which is distinct.
+* Independently, [Euler obtained the distinct corner fence](https://github.com/eliottcassidy2000/math/blob/71693cb93e65b897cb40887a11415d9b12801cc6/research/euler-pollock-linear-corner-fence-distinct-terms.md). First shell with four distinct nonzero tetrahedral terms for a≥5: **D=44a−28** at (4,2). Nonzero requires r,s≥2. At s=2 parity excludes odd r, and r=2 repeats an index. At s≥3 the separate lower bounds r≥2, s≥3 already cost 58a−31. The (4,2) packet is (4,2a−4,2,6a−2), which is distinct.
 
 ## Two represented forbidden bands
 
