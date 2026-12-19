@@ -1,0 +1,15 @@
+# A periodic prime template cannot tolerate a positive retained fraction at small pitch
+
+The [primorial-width obstruction](https://github.com/eliottcassidy2000/math/blob/6da78c893545a9c228456d6e909552f3c700d4f9/research/gilbreath-prime-wheel-periodic-tail-primorial-width-tradeoff.md) rules out long *complete* prime lanes at short pitch. The [forced pitch-error result](https://github.com/eliottcassidy2000/math/blob/355a1b53758a33966ef4ddcbcf739dd1ed35a651/research/gilbreath-periodic-prime-tail-exact-cyclic-gap-budget.md#robust-form-the-number-of-forced-pitch-errors) treats failures of the lag equation. Here the lanes are fixed, but an adversary may delete or replace any candidates. Even keeping a positive fraction of these coordinates prime forces a stretched-exponential pitch in the number of repeated blocks.
+
+Take r distinct offsets a_i modulo D, each with B consecutive candidate positions a_i+D j, 0≤j<B; the starting points may be arbitrarily large and may differ by whole pitches. If a fraction δ>0 of the rB original candidate positions are prime, then as B→∞ with δ fixed,
+    log D ≥ B^(δ/(2 exp(γ))+o(1)).
+In particular, at polynomial pitch D≤L^C, if the template has L=rB positions and B≥L^η for fixed η>0, the fraction of fixed positions that are prime is O_(C,η)(log log L/log L). This bars an almost-periodic repair modeled as Hamming changes to one common pitch and its named offsets, even if the changed terms are selected adversarially and need not preserve gap order. It is not the same model as resetting the pitch lane after each erroneous step.
+
+## Sieve bound on the individual lanes
+
+If gcd(a_i,D)>1, all entries share a proper divisor except possibly one prime. Otherwise apply the short-interval Brun–Titchmarsh inequality from [Montgomery and Vaughan, The large sieve](https://doi.org/10.1112/S0025579300004708) to an interval of length BD covering that lane:
+    number of primes in a lane ≤ 2BD/(φ(D) log B).
+The inequality itself also dominates the possible one prime of a nonprimitive lane for B≥2. Sum over all named lanes and divide by rB. This gives δ≤2D/(φ(D) log B), with no dependence on the initial sizes or on r. [Rosser and Schoenfeld's explicit totient bound](https://denisevellachemla.eu/Rosser-Schoenfeld-1962.pdf) gives D/φ(D)≤exp(γ)log log D+O(1/log log D). With δ fixed this forces D→∞ and yields the first claim; the polynomial case follows by the same displayed bound. If the intervals start near 2, the inequalities still apply (a nonprimitive lane contributes at most one).
+
+The structural contrast is between a [repeated macro-address](https://github.com/eliottcassidy2000/abstract-structures/blob/main/cards/kaczynski-observation-gluing-atlas.md), [guarded named slots](https://github.com/eliottcassidy2000/abstract-structures/blob/main/atlas/2026-12-12-shannon-marked-reads-and-common-witnesses.md), and [finite transport at a fixed pitch](https://github.com/eliottcassidy2000/abstract-structures/blob/main/atlas/hardy-cross-session-index.md). We are only counting primes at fixed coordinates before edits, not consecutive primes in a dynamically rebuilt tail, and not proving the Gilbreath wall.
