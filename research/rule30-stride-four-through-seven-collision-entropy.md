@@ -52,3 +52,7 @@ for(let t=3;t<=7;t++){
 ```
 
 Mechanism links: [marked parity tracks](https://github.com/eliottcassidy2000/abstract-structures/blob/main/atlas/2026-12-12-shannon-marked-reads-and-common-witnesses.md), [finite versus persistent return](https://github.com/eliottcassidy2000/abstract-structures/blob/main/atlas/hardy-cross-session-index.md), and [shared-corner readout](https://github.com/eliottcassidy2000/abstract-structures/blob/main/cards/kaczynski-observation-gluing-atlas.md). The two graphs measure a random-row collision event. They do not compute or prove a property of the stationary single-seed center.
+
+## Update: stride nine breaks the odd-stride pattern
+
+Run the same replay through t=9 (for t=8,9, 130 vector steps suffice for the bounds below). At eight the unique winning component has 1,594 states, in the D=1 graph. Its growth rate lies in [1.464793,1.464794]. At nine **D=1 still wins**, although the stride is odd. Its winning component has 564 states, and the rounded positive-vector bounds put its growth in [1.239832,1.239836]. All other D=1 components at nine have radius at most 1.062. The winning D=0 component at nine has 49 states and still has det(I-zA)=1−z³−z⁵ by the same exact trace recurrence, so the 3/5 plateau persists for the merge branch, but not for the full collision probability. Therefore the earlier odd-stride winner pattern fails by nine. This is a strict, certified comparison, not an inference from sampled long paths.
