@@ -1,0 +1,17 @@
+# Exact distance of every eligible five-row bank, including punctures inside the core
+
+This extends the [minimum-bank classification](https://github.com/eliottcassidy2000/math/blob/756be9e7bf583c819428b105a81bcf54e0f54727/research/gilbreath-global-threshold-budget-for-every-distance.md) and uses the [exact endpoint witnesses](https://github.com/eliottcassidy2000/math/blob/e6f122479a4ea251b2d8b60fd5b4f6c6e3b0fa70/research/gilbreath-exact-endpoints-same-optimal-threshold-banks.md).
+
+In the finite 8192-gap five-row cap-36 panel, pick **any** subset of [3,1114] plus any subset of the 1666 eligible late addresses; the shared core can have arbitrary punctures. Let c count the selected core addresses [45,1114], e count selected early addresses [3,44], a count selected strong early addresses [29,44], and s count selected late addresses. Write k for the number of selected late addresses at least 1791, h for the indicator that at least one of {1253,1671,1677,1683} is selected, and z for the indicator that 204 is selected.
+
+The separation distance is exactly
+
+    min(c+e, c+s, c+a+s−max(k,h), c+e+s−z).
+
+The same formula holds whether each read is an upper comparison or the whole endpoint (one error per address). In particular, exact information cannot rescue even a nonoptimal bank on this palette. This is a finite result with the same exact baseline assumptions, not a statement about Gilbreath on all primes.
+
+**Proof.** A bad history matching the first two gaps and the entire late suffix gives the first upper bound. A history matching the first 44 gaps gives the second. Histories matching the first 28 gaps and all eligible far-tail addresses, or any one named hole separately, give the third bound when max(k,h)>0; when it is zero the third term is at least the second. An exact agreement witness at 204 gives the last upper bound when z=1, and otherwise that term is redundant. All these are exact equality witnesses, thus apply to either observer.
+
+For the lower bound it suffices to consider threshold passes, since exact equality implies a threshold pass. Classify a bad tape by its matching true-prefix length J, capped at 44. For J≥29 it fails all c core cuts and all s eligible late cuts. For 3≤J≤28 it fails all c core cuts and all a strong early cuts, and at most max(k,h) late cuts can pass: the passes are drawn exclusively from the far tail or from one hole. For J≤2 it fails the e early cuts and all core cuts except possibly 204. If 204 passes, all s eligible late cuts fail, giving c+e+s−z; if it does not, the tape contributes at least c+e. The matching upper and lower bounds prove the identity.
+
+Consequently, for positive target distance d, write b=d−c. The two arms need e≥b, s≥b and a+s−max(k,h)≥b. The only additional isolated obstruction is when 204 is selected and e+s<b+1. These inequalities can price larger-than-minimum banks as well: for any chosen block counts, simply take the cheapest addresses in each bucket and compare admissible counts. Buckets are the core excluding 204, the singleton 204, strong and ordinary early, and safe, hole, and tail late. Unavailable addresses may be omitted. No estimates of the magnitudes of exact endpoint discrepancies enter.
