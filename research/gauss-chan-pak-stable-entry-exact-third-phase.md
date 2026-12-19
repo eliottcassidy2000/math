@@ -60,3 +60,20 @@ for(const [d,table] of [[1,["0321/1313","0020/0220","0103/3311"]],[3,["0123/3131
 }
 ```
 This concerns stable-image entry for the two actual cover polynomials. It does not address arbitrary raw states, for which the shorter general bound fails, or exact Chan–Pak coverage.
+
+## One more bit of the singleton scalar read
+
+The same quotient and all the same matrices also give N/4 and the normalized starting vectors modulo 8 from the lifted mod-32 matrices. Change the two reductions inside make, (z/4)%4 and (z/b)%4, to %8. Iterate modulo 8 instead of 4, evaluating the odd branch at argument zero as r.app(r.G,f)[0]%8. Both coefficient vectors return after 96 steps. In the middle phase write t=1+3j. For the singleton the scalar read modulo eight cycles as 4,0,0,4 with j mod 4; for the triple it cycles as 2,6,6,2. Thus the singleton scalar read gains exactly two extra bits at t≡1 or 10 mod 12 and at least three at t≡4 or 7 mod 12. These are scalar effects; the evaluated vector as a whole still gains exactly one extra bit in this phase.
+
+```js
+// After the two changes inside make described above:
+const deeper=make();
+for(const [d,a] of [[1,[4,0,0,4]],[3,[2,6,6,2]]]){
+ const g=deeper.init(d); let f=g;
+ for(let t=0;t<96;t++){
+  if(t%3===1&&deeper.app(deeper.G,f)[0]%8!==a[((t-1)/3)%4])throw Error("scalar phase");
+  f=deeper.app(deeper.M,f).map(z=>z%8);
+ }
+ if(f.join()!==g.join())throw Error("mod-eight period");
+}
+```
