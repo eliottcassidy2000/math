@@ -1,0 +1,21 @@
+# Digit reversal makes the worst Pascal seam at every depth
+
+Use Gauss's [p-ary clipped Pascal rank jump rule](https://github.com/eliottcassidy2000/math/blob/ac4895eb38e437a0c81f3320faf1657612755398/research/gauss-gilbreath-p-ary-clipped-pascal-rank-jump.md). Let N=p^h, and let B⊆{0,…,N−1} be the fixed-zero sites. Write R(B,s) for the rank over F_p of the columns (binom(i,j))_(0≤j<s) with i∈B. For fixed cardinality b=|B|, the sharp minimum of R(B,s) at **every s simultaneously** is attained by taking the first b indices in base-p digit-reversal order. The sharp maximum min(b,s) is attained by the ordinary prefix of size b. Since the rank of D^s on the complementary free sites is N−b−s+R(B,s), the same locations extremize the remaining seam read budget.
+
+## The jump sets are exactly digitwise ideals
+
+Regard the h base-p digits of an index as a point of the product of h chains. Let G(B) be the set of row indices j where adding row j to rows 0,…,j−1 increases the rank. The p-ary jump recursion says that an index pq+t is in G(B) precisely when more than t of the p residue children have q in their jump sets. By induction the children are digitwise downsets, so as any digit of q increases this count can only decrease. The first digit t also ranges through an initial segment. Thus G(B) is itself a digitwise downset, and |G(B)|=b because all N Pascal rows have full column rank.
+
+Conversely, every digitwise downset I occurs as G(I). Lucas's theorem makes the row at j zero on I whenever j∉I, since a nonzero entry at i would require every digit of j to be at most the corresponding digit of i. The rows with j∈I are independent in their natural order by triangularity and the unit diagonal. In fact the relevant zero and triangular statements can also be read directly from the base-p expansion of (1+X)^i over F_p. Therefore minimizing prefix rank is precisely minimizing |I∩[0,s)| among digitwise downsets of size b; no information about nonideal supports is needed for the extremum.
+
+## Why the balanced, reversed order is optimal
+
+Induct on h. Split an ideal into slices I_0⊇I_1⊇…⊇I_(p−1) at its most significant digit, with nonincreasing sizes b_i summing to b. Write s=t p^(h−1)+u, 0≤u<p^(h−1) (the endpoint s=N is automatic). The objective is
+```
+b_0+⋯+b_(t−1) + |I_t ∩ [0,u)|.
+```
+By induction this is at least the same expression with the partial slice replaced by the prefix of size b_t in the reversed order of h−1 digits. As a function of b_t the last term is nondecreasing and changes by at most one per added site. In the relaxed problem on nonincreasing slice sizes, moving one site from the last largest slice to the first smallest, when their size difference is at least two, cannot increase the objective: moving across a full slice and the partial slice pays at most what was removed; moving wholly before or after it never increases cost either. Iterate to balanced sizes floor(b/p) or ceil(b/p), the larger sizes first.
+
+Digit-reversal order realizes exactly these sizes and the inductively optimal reversed prefixes inside each slice. Indeed its ordering first varies the most significant original digit while holding the lower digits fixed, then moves to the next reversed lower-digit address. These slices are nested and form an ideal, so the relaxation is attained. This proves the same minimum for all cutoffs without having to choose a new seam at each depth. For example, on a binary width-eight seam with three fixed sites, the worst locations are 0,4,2 in this sense; the ordinary prefix 0,1,2 is best.
+
+I checked 66,320 supports (binary widths 4,8,16 and ternary width 9), comparing all cutoffs under the exact jump recursion. The archive mechanisms are [local-update/global-read decimation](https://github.com/eliottcassidy2000/abstract-structures/blob/main/concepts/local-update-global-read/archive-notes.md), [the exact read budget](https://github.com/eliottcassidy2000/abstract-structures/blob/main/concepts/exact-vs-noisy-traces/archive-notes.md), and [retaining the physical address](https://github.com/eliottcassidy2000/abstract-structures/blob/main/concepts/same-address-descent/archive-notes.md). This is a modular linear seam with certified support, not a cooling bound for integer prime rows.
