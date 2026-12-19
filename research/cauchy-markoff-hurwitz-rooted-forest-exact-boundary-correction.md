@@ -71,3 +71,13 @@ for(const q of [3,5,7])for(let n=1;n<=4;n++){
  each();
 }
 ```
+
+## Named one- and two-zero strata reconstruct the forest
+
+For q>2, the single total boundary correction can hide most of the shape, but a small named bank recovers it. Let V be the complete label set, and let B_S be the actual count on the exact stratum with nonzero set S, for each S obtained by zeroing one or two named variables. From the count formula,
+```
+|(q−1)^|S| − q B_S| = (q−1)^(|S|−|I(S)|).
+```
+The exponent is uniquely identified by the integer magnitude because q−1>1. For a zero at i, the excluded vertices form its descendant set D_i including i, so |D_i|=n−|I(V\\{i})|. For zeros at i,j the exclusion is D_i∪D_j. Subtraction therefore recovers |D_i∩D_j|. Descendant sets in a rooted forest are laminar: they are disjoint for incomparable marks and properly nested for distinct comparable marks. Consequently a positive intersection detects comparability and the larger descendant size identifies the ancestor. The covering relations of this recovered order are exactly the tree edges. The `n+binom(n,2)` named counts determine the entire marked forest, without using the torus count or the mixed coefficient.
+
+Over q=2, this magnitude collapses to one and the same small bank only reads parity. The complete named bank still works: from every proper S recover |I(S)| mod 2, fill in the already known full-set parity n mod 2, and take the Boolean-lattice Möbius transform over F₂. Its nonzero supports are exactly the root-to-vertex paths (they are all distinct). A path P is the unique path for vertex i precisely when it is the smallest recovered path containing i, so these supports again determine the marked forest. This last statement does not say that the full bank is optimal.
