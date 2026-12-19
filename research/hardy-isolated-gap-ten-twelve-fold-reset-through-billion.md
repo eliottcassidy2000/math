@@ -36,3 +36,26 @@ for(let lo=3;lo<=N;lo+=2*B){
 return {N,primeCount,count:count.slice(11),hot:hot.slice(11),first,hits};
 })());
 ```
+
+
+## Templates for a targeted search beyond a billion
+
+Enumerating half-gap words with one 5 and all other entries at most 4 gives exactly 74, 62, 62, 24, 10, and 2 prime-admissible nonbinary templates at depths 12 through 17. At depth 12 four have height 3 and seventy have height 2; at depth 13 two have height 3 and sixty have height 2. All the later ones have height 2. This tests every relevant prime: the longest template has 19 marked points, and a prime greater than the number of points cannot lose every phase. These are admissible marked points, not necessarily realizable as consecutive primes. The count of 74 quantifies the additional work for the depth-12 targeted search, compared with the two depth-17 templates.
+
+```js
+const {hist}=(() => {
+const P=[3,5,7,11,13,17,19], w=[], hist={}, templates=[];
+const rot=(m,e,p)=>((m<<e)|(m>>(p-e)))&((1<<p)-1);
+function dfs(n,s,mask,prev){
+ if(n>=13&&s&&prev.at(-1)>1){(hist[n]??=[0,0,0,0,0,0])[prev.at(-1)]++;templates.push(w.slice())}
+ if(n===18)return;
+ for(let g=1;g<=5-s;g++){
+  const next=P.map((p,i)=>rot(mask[i],2*g%p,p)&~1);if(next.some(x=>!x))continue;
+  const b=[g];for(let j=0;j<n;j++)b.push(Math.abs(b[j]-prev[j]));w.push(g);dfs(n+1,s||g===5?1:0,next,b);w.pop();
+ }
+}
+dfs(0,0,P.map(x=>(1<<x)-2),[]);
+return {hist,templates};
+})();
+console.log(hist);
+```
