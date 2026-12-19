@@ -1,0 +1,11 @@
+# Projective XOR obstruction and its exact scalar repair
+
+Extend the [pinned two-bit XOR witness](https://github.com/eliottcassidy2000/math/blob/63e1fa770d7062b4d54f9fed872804851c99e2d8/research/absolute-shtuka-source-xor-core-forbids-common-scalar-law.md). The same argument applies to r≥2 uniform Boolean coordinates, all m=2^r−1 nonzero linear forms X_v, and their full address W. Normalize covariances by a=log 2. Each X_v has variance 1, W has variance r, and their covariance is 1 by the nested partition calculation. Any two distinct forms are independent linear coordinates and can be extended to a common linear coordinate basis, so the same local renaming and disjoint support argument makes their pair covariance zero. Thus any shared scalar law would assign variance r−m to W−Σ_v X_v. Retaining all one-bit pair covariances exactly forces the common covariance with W down to at most √(r/m), attained by a Gaussian model. A subbank already witnesses the obstruction when it has r+1 distinct forms; ≤r such pair covariance data are jointly Gaussian-realizable.
+
+One can instead allow **all off-diagonal covariances** to move while keeping all variances exact. The precise minimum permitted maximum absolute change, in units of a, is the small root δ of
+```
+(1−δ)^2 = r/m + r(1−1/m)δ.
+```
+Indeed, if changes are bounded by ε, then each Cov(W,X_v)≥1−ε and Var(Σ_v X_v)≤m[1+(m−1)ε]. Cauchy–Schwarz forces the inequality with left side ≤ right side for 0≤ε≤1. Equality is realized: take equicorrelated jointly Gaussian one-bit scores of variance 1 and off-diagonal ε, and set W to a positive multiple of their sum of variance r. The attained cross covariance is 1−ε at the smaller root. This also reproduces the prescribed univariate Gaussian laws after putting back the factor a. As r→∞, δ~1/r. Thus the exponential shortage √(r/m) with untouched pair laws and the inverse-rank error with movable pair laws are different budgets. A reducing entrywise covariance error does not by itself control the operator error on all marked reads.
+
+These are repairs of classical scalar covariance, not changes to the source axioms, a claim of existence of the source object, or an arithmetic height estimate. The four-state tournament/XOR chart is the r=2 instance; the extension keeps all nonzero binary characters named rather than collapsing them to their count.
