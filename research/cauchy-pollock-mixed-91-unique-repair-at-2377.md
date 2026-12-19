@@ -26,15 +26,15 @@ Their possible identification after reflecting x, or adding a unit rotation, is 
 
 ## When can the chains meet at the missing point?
 
-The rotation at α+β is exactly (2327+280√−3)/2377, computed by multiplying the conjugates of the two wall directions and changing the sign. Equivalently it is −(5−28√−3)²/2377. Hence its valuations are supported at the prime pair over 2377. A split-prime transfer folded to this angle must use that prime (valuation support is unchanged by taking inverses and units). Therefore every fresh split prime repairs at least twice. The only split primes already in 865228 are 7,13,2377. The first two have the explicit double witnesses listed below; scaling those witnesses gives two for every multiple of the respective prime. At 2377 itself the exact enumeration has one repair, and at its square the displayed two witnesses already suffice. Multiplying by an inert or ramified-only scale creates no extra representatives, by the same norm valuation argument as in the existence criterion.
+The rotation at α+β is exactly (2327+280√−3)/2377, computed by multiplying the conjugates of the two wall directions and changing the sign. Equivalently it is −(5−28√−3)²/2377. Hence its valuations are supported at the prime pair over 2377. A split-prime transfer folded to this angle must use that prime (valuation support is unchanged by taking inverses and units). Therefore every fresh split prime repairs at least twice. The only split primes already in 865228 are 7,13,2377. The first two have the explicit double witnesses listed below; scaling those witnesses gives two for every multiple of the respective prime. At 2377 itself the exact enumeration has one repair, and at its square the three displayed witnesses already suffice. Multiplying by an inert or ramified-only scale creates no extra representatives, by the same norm valuation argument as in the existence criterion.
 
 ```js
 const Q0=865228n;
-// Two direct witnesses per repairing factor:
+// Multiple direct witnesses per repairing factor:
 for(const [k,pairs] of [
  [7n, [[605n,3743n],[1208n,3694n]]],
  [13n,[[1072n,6954n],[1408n,6934n]]],
- [2377n**2n,[[852641785n,2994133379n],[223380145n,3031589429n]]]
+ [2377n**2n,[[852641785n,2994133379n],[223380145n,3031589429n],[327531016n,3028433342n]]]
 ]){
  const a=179n*k,Q=Q0*k*k;
  for(const [x,y] of pairs)
