@@ -16,3 +16,11 @@ The exponent at width seven is exact **for these unweighted AP tests**, even if 
 satisfies all step-one constraints of right side χ and all step-two and -three constraints of right side η, with total 2χ+η/3. It is a certificate about the linear inequalities, not a claim about prime realizability.
 
 If the first site n is divisible by three, the stride-three triple consists of three consecutive multiples of three. Divide them by three and apply the stronger consecutive estimate, losing only constant factors at the prime three. The same width-seven certificate then gives 7χ/3 on that residue class. This improvement and the all-start result inherit the relevant announced preprint statements. The height proof has not been independently verified here.
+
+## Exact endpoint correction for every width in the two-theorem model
+
+The width-eight certificate adds **two** weak payments: place weight 2/3 on (0,1,2) and (5,6,7), weight 1/3 on (2,3,4) and (3,4,5), and weight 1/3 on each of (0,3,6) and (1,4,7). Each site has weight one. Together with the seven-site certificate and ordinary triples this proves the exponent
+```
+χ floor(k/3) + (k mod 3)η/3     for every k≥6.
+```
+It is exactly the optimum of the **weaker unweighted model** in which only step-one triples earn χ and longer steps earn η. To see the upper certificate, assign periodic values η/3, η/3, χ−2η/3, in that order. Every progression of step not divisible by 3 reads all three values and totals χ; every progression of step divisible by 3 reads one value three times, at least η. Its total realizes the displayed expression. At k=3,4,5 the optimum instead equals χ since all contained arithmetic triples meet a common site. This does not exclude stronger bounds from the manuscript's other inequalities: compare [Gauss's concurrent weighted all-progression transfer](https://github.com/eliottcassidy2000/math/blob/d574c9aa422f2f7fd0b7684670888801b9e6e280/research/erdos935-all-progression-weighted-tiling-discard.md). The purpose of the distinct calculation here is to isolate precisely what the two statements of Theorem 1.2 alone yield by these unweighted tests.
