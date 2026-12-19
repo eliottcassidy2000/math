@@ -133,3 +133,38 @@ for(const [last,ps] of [[9,[3,5,7,11,13,17,19]],[12,[3,5,7]],[12,[3,5,7,11,13]]]
  console.log({last,ps,minimum:a.best,banks:a.solutions.length,spliceMasks:b.clauseCount});
 }
 ```
+
+
+## Joint cost: distinct sites versus individual predicates
+
+With cuts through 12 and primes through 13, the exact joint Pareto points (site budget, individual tests) are **(4,12), (5,10), (6,9)**. Three sites remain impossible. At four sites the optimal bank is unique: cut 4 tests {3,5}, cut 5 tests {3,7,11}, cut 7 tests {5,7}, and cut 8 tests {3,5,7,11,13}. Thus only one of the two [four-site full-wheel schedules](https://github.com/eliottcassidy2000/math/blob/1d82f3dd87c776f7ab55e5f520612a40f30c6ed4/research/gilbreath-wall-free-four-cuts-with-larger-wheel.md) reaches 12 individual predicates. Exactly 17 banks attain 10 with at most five sites, and four attain 9 with at most six. With only {3,5,7}, the corresponding minima at five, six, and seven sites are 11, 10, and 9.
+
+The two antichains (early bad histories and exact splices) coincide for the five-prime 12-cut menu, so the same mask branch gives both bounds. When branching on an unhit clause discard any predicate that would open a site beyond the site budget. The following function uses the clauses returned by wider():
+
+```js
+function joint(clauses,k,g) {
+ const C=clauses.map(BigInt), seen=new Set;
+ let best=30, count=0;
+ const weight=x=>x.toString(2).replace(/0/g,"").length;
+ function dfs(m,sites){
+   if(seen.has(m))return; seen.add(m);
+   const cost=weight(m);if(cost>best)return;
+   let branch=null;
+   for(const d of C)if(!(d&m)){
+     const row=[];
+     for(let e=d;e;e&=e-1n){
+       const b=e&-e, i=b.toString(2).length-1, s=sites|(1<<(i/g|0));
+       if(weight(s)<=k)row.push([b,s]);
+     }
+     if(!row.length)return;
+     if(branch===null||row.length<branch.length)branch=row;
+   }
+   if(branch===null){if(cost<best){best=cost;count=0;}count++;return;}
+   if(cost===best)return;
+   for(const [b,s] of branch) dfs(m|b,s);
+ }
+ dfs(0n,0);return {tests:count?best:null,count};
+}
+const J=wider(12,[3,5,7,11,13],true);
+console.log([3,4,5,6].map(k=>[k,joint(J.clauses,k,5)]));
+```
