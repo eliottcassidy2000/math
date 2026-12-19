@@ -93,3 +93,31 @@ for(const w of words){
  if(v===null)throw Error("not obstructed: "+w);
 }
 ```
+
+## Extending the finite optimum to 10⁸
+
+Of the wheel candidates only 58 lack a common-binary-feeder failure witness by width 16, and **all 58 have length at least 16**. Only 16 lack such a witness by width 17. The odd-only sieve below finds no length-16 block above 19 and through 10⁸; hence the exact finite optimum remains 15 over this larger range. The wheel survivors are not claimed to work on every nonbinary entrance.
+
+```js
+// Continue directly after the wheel/witness replay.
+const C=words.filter(w=>witness(w,16)===null);
+if(C.length!==58||C.some(w=>w.length<16)||C.filter(w=>witness(w,17)===null).length!==16)
+ throw Error("candidate count");
+
+function scan(N,cands){
+ const bad=new Uint8Array((N>>1)+1);
+ for(let d=3;d*d<=N;d+=2)if(!bad[d>>1])for(let n=d*d;n<=N;n+=2*d)bad[n>>1]=1;
+ const S=new Set(cands),lens=[...new Set(cands.map(w=>w.length))];let last=23,w="",ng=[],hits=[],long=0;
+ for(let n=25;n<=N;n+=2)if(!bad[n>>1]){
+  const g=(n-last)/2;
+  if(g<=3){w+=g;ng.push(last);long=Math.max(long,w.length);
+   for(const ell of lens)if(w.length>=ell){const z=w.slice(-ell);if(S.has(z))hits.push([z,ng.at(-ell),n]);}
+  }else{w="";ng=[];}
+  last=n;
+ }
+ return {hits,long,last};
+}
+
+const v=scan(100000000,C);
+if(v.long!==15||v.hits.length!==0||v.last!==99999989)throw Error(JSON.stringify(v));
+```
