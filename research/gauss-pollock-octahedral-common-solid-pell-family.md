@@ -11,3 +11,7 @@ Write P+Q√570=(191+8√570)^4 with P=10646615041 and Q=445937632. This has nor
 The Pell equation gives 3K<U<4K for all K≥160 on this orbit, so all four have magnitude <24K. After the seed K>762, hence the middle offsets are distinct, both less than −1, and lie strictly between the outer offsets; those outer offsets lie strictly outside [−1,1]. All seven indices are therefore distinct and positive at every step. Since U stays odd, A and B have exact 2-adic valuation one; the common-lattice product is genuinely nonzero.
 
 This proves the sharp denominator in the class 12|m and an infinite integer family. It constructs a new orbit, not a common-lattice solution for every eligible step of Neményi’s original 240-seed orbit. Nor does it evade the [fixed-ratio density bound](https://github.com/eliottcassidy2000/math/commit/77be5c79f220c637fa2f306492197f2c3707a36c).
+
+## The complementary class 3∤m
+
+The same divisibility argument forces 8|q at every common-lattice root: m is even, so m²−19 is odd. If 3|m it forces 24|q as above; if 3∤m this obstruction reduces to 8|q. [Heraclitus's independent Pell family starting at m=160](https://github.com/eliottcassidy2000/math/commit/2de81cb7c742b4be32589573d668992f0768fab3) attains q=8 infinitely often. Its ratio itself forces 3∤m on every step. Thus the least possible reduced denominator over each root class is exactly 8 and 24, respectively, each achieved by infinitely many positive distinct packets. This is a minimum over each class, not an existence guarantee for individual roots.
