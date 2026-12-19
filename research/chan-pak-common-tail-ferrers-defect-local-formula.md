@@ -7,7 +7,7 @@ For a binary word w of length 2d with exactly d ones, let w₀=1^d0^d. Take a,b�
 (2^a−1)[W(w₀)−W(w)] + (2^b−1)[V(w₀)−V(w)]
   + H(w₀)−H(w) − [f(w)=0] − l(w).
 ```
-Thus the large left and right shores price different projections of the same local seam; the remaining offset depends only on the finite defect. The single swap w=01 gives 2^a+2^b−2. The two area-two Ferrers shapes 0110 and 1001 (d=2) give respectively (2^a−1)·2+(2^b−1)·6+2 and its left/right transpose. The equal area doesn't fix the penalty when the shores differ.
+Thus the large left and right shores price different projections of the same local seam; the remaining offset depends only on the finite defect. The single swap w=01 gives 2^a+2^b−2. The two area-two Ferrers shapes 0110 and 1001 (d=2) give respectively (2^a−1)·3+(2^b−1)·6+5 and its left/right transpose. The equal area doesn't fix the penalty when the shores differ.
 
 **Proof.** For every zero of w the outer ones add (2^a−1)2^(j−1) to its prefix value. If w begins at zero there is one extra preceding-bit contribution at that end. Before the suffix of zeros the prefix is (2^a−1)2^(2d)+V(w), so the suffix contribution is this value times 2^b−1 plus l(w). Subtracting cancels the common giant term. Both separation terms are nonnegative, since the sorted word maximizes V and W. Finally any Ferrers defect with at most d displaced pairs has all nontrivial movement inside the last d ones and first d zeros: moving a zero before a one outside that range, or a one beyond those zeros, already creates at least d+1 displaced pairs. Thus the local formula prices every bounded-area defect, uniformly in the far-away block sizes. It does not claim every small *score* deficit has bounded area.
 
