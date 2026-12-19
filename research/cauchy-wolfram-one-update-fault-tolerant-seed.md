@@ -1,0 +1,17 @@
+# Shortest one-update seeds for testing all 256 elementary rules
+
+Extend Lagrange's clean `10111` example from the [Slack discussion](https://app.slack.com/archives/C0CR5PHT4LR/p1797684566320389?thread_ts=1797654441.791979&cid=C0CR5PHT4LR). Choose one finite binary seed on the infinite zero line, and diagnose its elementary update rule from cell reports on **one** update. All addresses are distinct. If up to t reports can be wrong and up to e flagged erased, put d=2t+e+1. Then the shortest span, counted from the first one through the last one inclusive, is exactly **7d−2**. At this span there are precisely **binom(2d,d)^3/4** translated-to-origin seeds. In particular the clean span is 5 (two seeds, reversals); one wrong report needs span 19 (2,000 seeds); one erasure needs span 12 (54 seeds). This is a controlled truth-table test for a public family of mathematical rules, not an analysis of a generator or its seed.
+
+## Distance and de Bruijn graph
+
+The output report at each site reads the truth-table entry named by its input triple. Two rules differing at just one table entry are separated by exactly the number of times that triple is reported. Thus at least d copies of each triple are necessary, and d copies suffice by the error/erasure distance criterion. The d vacuum reports for 000 can be taken outside the seed's expanded span. All seven nonzero triples must occur among the L+2 sites in the expanded span of a seed of length L. Hence L+2≥7d.
+
+Pad a seed by two zeros on each side and read its overlapping triples as edges on the four vertices 00,01,10,11, from the first two bits to the last two. The expanded span reads exactly this path. Use d copies of every edge other than 000. The resulting graph is balanced and connected, so take an Euler circuit starting at 00. Its first and last edges must be 001 and 100; hence the unpadded seed really starts and ends in one. This attains the bound. At equality each nonzero triple occurs exactly d times; there is no 000 among the expanded-span reports.
+
+## Count the minimizers by the last exits
+
+Temporarily label parallel edges. A circuit starting at 00 orders the outgoing edges at each vertex. The last outgoing edge at each nonroot vertex makes a directed tree to 00; conversely, choosing that tree and ordering the other outgoing edges gives the circuit by taking the next unused edge whenever a vertex is visited. The walk cannot finish early: if a vertex still has an unused outgoing edge, its last-exit edge is unused and leads along the tree to the root, contradicting exhaustion at the root. Equivalently the used walk ending at the root leaves a balanced unused graph, so any unused incoming edge forces an unused outgoing one.
+
+The tree forces 11→10 and 10→00; 01 can point to 10 or 11. With d labels per edge this gives 2d³ trees. There are d! orders at the root and (2d−1)! at each of the other three vertices. Divide by (d!)⁷ to remove parallel-edge labels. The result simplifies to binom(2d,d)³/4. Direct unlabeled Euler enumeration at d=1,2,3 gives 2,54,2000.
+
+The distinction from the singleton comparisons matters: the eight rules that agree on the Rule 90 singleton can still disagree on controlled mixed inputs. Here the redundancy comes from covering each local triple multiple times, not from running longer or assuming independence along a naturally evolving orbit. No implication for the Rule 30 prizes or Gilbreath is claimed.
