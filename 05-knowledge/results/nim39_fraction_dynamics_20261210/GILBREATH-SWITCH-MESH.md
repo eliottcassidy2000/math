@@ -28,7 +28,7 @@ $$
 $$
 Indeed translate the origin to $u$. Lucas splits order $kH+j$, $0\le j<H$, into $P_k(q)P_j(r)$. At $k=v$ only $j\le w$ occur, giving $G$. Off the marked columns, the first $v$ samples $q=0,\ldots,v-1$ vanish. Triangular inversion kills each lower coefficient. This includes $v=0$. For $r\le w$ we have one more sample, so even $G(r)$ vanishes there.
 
-This sharpens the two shared factors in [the truncated Pascal calculation](GILBREATH-ODD-SUPPORT.md#a-truncated-pascal-column-is-a-product) to one outside the occupied residues. In particular these three cases follow.
+This sharpens the two shared factors in [the truncated Pascal calculation](GILBREATH-ODD-SUPPORT.md#a-truncated-pascal-column-is-a-product) to one outside the occupied residues. Three cases illustrate what this buys.
 
 1. A **set bit** $H$ of $m$ makes $v$ odd. On every even block $q$, the right side is identically zero. In fact all readings in that block are determined column by column by the observed even blocks. On $q=2z$, only the even orders $k<v$ survive, and the first $(v+1)/2$ even blocks are observed in full. An odd read therefore needs a source even in the **same residue modulo $2H$**.
 2. A **gap in the bits** leaving $w$ small makes the right side periodic within each block, with period the first power of two strictly above $w$. The scalar may depend on the block.
@@ -74,3 +74,5 @@ If $k\ge1$ and its payment is coprime to $X$, the row immediately before $k$ has
 **OPEN.** These witnesses cannot all be charged to one winner merely because they lie in its support. A binary grid can meet every box while having rank one, for example the all-ones grid. The [two-mask estimate](GILBREATH-TWO-MASKS.md) instead restricts the dates on one path, under a separate duration hypothesis.
 
 [Exact finite checks](gilbreath_switch_mesh.py) exercise (1), its even-block lift, the necessity of the background and the support extraction on consecutive primes. Run `python3 -B gilbreath_switch_mesh.py` here.
+
+**FINITE-EXACT.** For $0\le m\le10$ and $H=1,2,4,8,16$, all 20,470 sample-word and width pairs give 169,894 unmarked reads and 116,136 even lifts over the signed quotient ranges in the checker. At $n=4096$, $s=4093$, $d_*=31$ and $H=2048$, all 64 boxes of the $8\times 8$ grid contain a switch. Four selected witnesses propagate to columns $23,592,1172,1748$ on row zero at width $B=256$. This finite illustration uses exact absolute differences.

@@ -1,5 +1,7 @@
 # Five or six late payments, and a necessary coincidence for three masks
 
+The [stronger counts of seven and eight](GILBREATH-SURVIVING-ARC.md) use this intermediate result.
+
 **PROVED using [the two-mask theorem](GILBREATH-TWO-MASKS.md) and its prime-sign inputs.** Consider an actual Gilbreath first failure at row $n$, of half-gap height $h>1$. Use the larger-parent route and the last earlier wall one at $s$. Suppose that through $s$ each consecutive stretch of odd heights has length at most $n^\alpha$ for some fixed $0<\alpha<1$.
 
 For all sufficiently large such $n$, the following counts refer to **one winner**.
@@ -90,4 +92,4 @@ Each is the absolute value of its contribution to $\lambda_H$ by the choice of t
 
 A given ratio lies in $[1/4,4]$ on at most five scales. With at most three ratios there is a scale among $H_1,\ldots,H_{16}$ where the largest group exceeds each other by a factor greater than four. Hence $|\lambda_H|\ge W_H/3$. Now $P=o(H)$ and $E$ is power smaller than $H^\beta$. Equation (2) gives exactly the forbidden nonconstant affine limit of the [two-weight proof](GILBREATH-TWO-MASKS.md#the-two-weights-cannot-both-cancel). This contradiction proves (1).
 
-**Scope.** The proof constrains where the missing displacements must be. It allows three masks that repeatedly meet at nearly complementary phases. It also allows a long odd plateau, where the initial short-interval reduction need not apply.
+**Next step.** The [surviving arc argument](GILBREATH-SURVIVING-ARC.md) eliminates the near-opposite case too, sharpening both payment counts. A long odd plateau is still allowed.
