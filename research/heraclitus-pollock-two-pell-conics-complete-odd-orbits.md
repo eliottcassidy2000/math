@@ -51,3 +51,23 @@ for A,B,N,u,w,expected in [
 ```
 
 This does not claim that the two conics exhaust the FCC chart. It exhausts the *odd points on these two conics*. The [unit singleton shift](https://github.com/eliottcassidy2000/math/blob/16cc5a42ee232b610388d19b2aa22ee5420da546/research/shannon-pollock-unit-singleton-repairs-pinned-cube.md) instead changes the pinned chart to improve local coverage, and none of these Pell counts supplies unrestricted target coverage.
+
+
+## Octahedral companion: the second orbit and a binary Vieta obstruction
+
+The [reserved-triple octahedral family](https://github.com/eliottcassidy2000/math/blob/d311dc041e27bc05f63276c9fa127399558a13f4/research/nemenyi-pollock-octahedral-nonpaired-five-cube-pell.md) has 120K²−13U²=45075 and step (79,26;240,79). Restrict to positive even K and odd U≥0 as in that construction. The same reduction gives 120K²<79²·45075 and 79U<240K. The complete reduced seed list is (20,15) and (1190,3615): enumerate K from 2 by 2 subject to the first inequality, keep odd integral U satisfying the conic and second inequality. The transformation (K,U)→(79K−26U,240K−79U) swaps these seeds. The new seed gives the target 5·14280³ with seven distinct positive octahedral indices
+```
+11855, 13026, 13154, 14279, 14280, 14281, 19085.
+```
+On its whole forward orbit K≥1190 and 3K<U<4K; the original strict order applies (11K−64>13K−U follows from K>64). The same order applies after the first step of the old seed, whose initial packet was checked in the source. These two branches give distinct roots for the same reason as before and contribute 2 log X/log(79+4√390)+O(1) roots m≤X to this fixed octahedral conic.
+
+There is an additional obstruction on the **entire reserved-triple chart**, not just these Pell points. Its equation is 6m(A²+B²+C²)+6ABC=m(m²−19). Its old mod-4 lock requires 4|m, so v₂(ABC)=v₂(m)−1. As a quadratic in A after division by 6m the other root is −A−BC/m. But v₂(BC)≤v₂(ABC)<v₂(m), so the other root cannot be integral. The other two moves fail identically. This is the binary analogue of [Hardy's ternary Vieta obstruction for pinned tetrahedral cubes](https://github.com/eliottcassidy2000/math/blob/c7e264c99c9ba7529ffa33a6326b8acda98ceabd/research/hardy-pollock-pinned-cubes-ternary-register-no-vieta.md), and it prevents integral coordinate descent even when exact positive octahedral points exist.
+
+## Merge with the dependent clocks
+
+The [eight-clock dependent union](https://github.com/eliottcassidy2000/math/blob/b7aa4d3d6dceb34f7177ff4b6faa8cfe3dd47ce4/research/erdos-pollock-pell-dependent-obstruction-clocks.md) appeared independently with an improved base of 69.8924976%. The six new periods above, including their prime-power lift parts, are coprime to all lift primes and all base periods in that union (63 and 221 included). The redundant 263 test can still be discarded. Multiply that eight-clock survival fraction by the six displayed independent survival factors. The resulting exact **fourteen-prime** exclusion is
+```
+3664306185504562882028295657399501687645193 / 5141112709407708405047648409452004998381568
+= 71.2745740586...%.
+```
+This improved certified proportion holds on both branches. It is not a statement that surviving phases admit pairing.
