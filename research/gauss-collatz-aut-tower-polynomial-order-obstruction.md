@@ -21,3 +21,17 @@ Lift a root t mod p to t mod p² by the linear congruence H(t+kp)≡H(t)+kpH'(t)
 This does not rule out a correspondence through marks not determined by group order. The [marked dihedral example](https://github.com/eliottcassidy2000/math/blob/8770564cf4ce089a65a702bc259e10c9d13ea945/research/automorphism-towers-marked-dihedral-wedge-limits.md) illustrates why: the abstract group repeats while the conjugation map doubles an address. Ordinary finite abstract loops of length >1 are the distinct question in [Thomas §5.2](https://sites.math.rutgers.edu/~sthomas/tower.pdf#page=108).
 
 Ruling out additional Collatz cycles alone would not establish convergence: a non-entering orbit could be unbounded. An equivalence to the existence of a nontrivial finite tower loop would also need to handle that failure mode. The [linked Hajiaghayi–Yun paper](https://arxiv.org/abs/2612.22610) treats Group and Directed Steiner Tree approximation; it is not used as a theorem about either dynamics.
+
+## A positive constraint on what an abstract finite loop would carry
+
+Suppose the isomorphism types in a finite abstract tower repeat with period ℓ (start on the repeating tail). Mark the arrows by c_i(g)=conjugation by g. There is a single finite group L, the marked direct limit at ω, such that for each phase i the canonical map G_i→L is onto and splits:
+```
+G_i ≅ K_i ⋊ L,     K_i = ker(G_i→L) ≤ Z_∞(G_i).
+```
+The K_i are characteristic and nilpotent, and the induced arrows on the quotients G_i/K_i are isomorphisms. So any changing group type in a loop lives above one stable marked quotient, in the hypercentral kernel and its action, not in a cycle of the stable quotient itself.
+
+To prove this, choose one isomorphism of a stage with its ℓ-step successor and transport it forward by Aut. Naturality of conjugation makes the diagram periodic under these identifications. Taking every ℓth term starting from phase i is cofinal, and identifies that subsystem with one endomorphism f of the finite G_i. For large N its image H=f^N(G_i) is stable, f restricts to an automorphism there, and G_i=ker(f^N)⋊H: H intersects the stable kernel trivially, and any g has f^N(g)=f^N(h) for some h∈H. The limit is H, so the displayed factorization and surjectivity follow.
+
+For the upper-central constraint, let K_{i,t} be the kernel of the t-arrow composite. If g∈K_{i,t+1}, its image after t arrows is central. Therefore [g,h]∈K_{i,t} for every h, and induction gives K_{i,t}≤Z_t(G_i). The eventual kernel K_i is their union. It is characteristic because for α∈Aut(G_i)=G_{i+1} the limit map satisfies π_i(α(g))=π_{i+1}(α)π_i(g)π_{i+1}(α)⁻¹. This follows from c_i(α(g))=α c_i(g) α⁻¹ and the maps into the direct limit.
+
+The comparison with Collatz is now precise enough to constrain a construction: a proposed loop from a nontrivial Collatz cycle must encode the changing marks somewhere in these kernels/actions or abandon a finite repeating marked tower. This does not construct such a loop. The one-phase D8 example has stable quotient C2, illustrating why the quotient itself need not be centerless.
