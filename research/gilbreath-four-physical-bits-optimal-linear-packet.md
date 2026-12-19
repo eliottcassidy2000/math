@@ -52,3 +52,37 @@ The physical minimum and timing are for this finite measured-input verifier. Nei
 ## Full-suffix lower bound
 
 This distance lower bound survives later measured input. In Cauchy's find, replace the terminal filter with `live.filter(x=>x.bad&&x.d.every((v,j)=>v===data[j]))` and repeat the audit. There are 786 masks, 96 distinct nonzero columns, 1,210 covering support classes and four successful packet classes. Every covering support retains an additive triple. These are exact splices: after the common integer diagonal at append 84, every later true source can be appended unchanged. Distinct physical supports can give one compressed class, consistent with [Weil's nine literal optimal supports](https://github.com/eliottcassidy2000/math/blob/806d3311df4a867121db26fdfad735b808e6678e/research/weil-gilbreath-two-linear-reports-four-physical-bits.md).
+
+
+## A fifth physical address does not improve the distance cost
+
+All 118,464 covering five-column classes for the full startup masks still contain a projected additive triangle. The same is true of all 116,044 covering classes for the exact splices. In particular four reports cannot tolerate one arbitrary wrong report even if the packet is allowed to read five addresses. Five reports from the four-address construction still attain distance 3.
+
+For replay, run `audit5([...columns.values()],M)` below, building columns separately for the full and splice mask families. The output field notri must be zero in each case.
+```js
+function audit5(I,M) {
+
+const col=I.map(i=>M.reduceRight((s,m)=>(s<<1n)|(m>>BigInt(i)&1n),0n)), U=(1n<<BigInt(M.length))-1n;
+const E=[...new Set(M.map(m=>I.reduce((s,j,i)=>s|((m>>BigInt(j)&1n)<<BigInt(i)),0n)))];
+const pc=x=>{let i=0;for(;x;x&=x-1n)i++;return i;};
+E.sort((a,b)=>pc(a)-pc(b));const seen=new Set();let visits=0,notri=0;
+function check(S){
+ const J=[];for(let T=S;T;T&=T-1n)J.push(pos.get(T&-T));
+ let B=[[0,U]];
+ for(let i=0;i<J.length;i++){const c=col[J[i]], N=[];for(const [p,h] of B){let a=h&c,b=h^a;if(b)N.push([p,b]);if(a)N.push([p|(1<<i),a]);}B=N;}
+ const P=B.map(x=>x[0]); let mask=0;
+ for(const a of P)mask|=1<<a;
+ if(P.some(x=>P.some(y=>mask&(1<<(x^y)))))return;
+ notri++;
+
+}
+const pos=new Map(I.map((_,i)=>[1n<<BigInt(i),i])), A=(1n<<BigInt(I.length))-1n;
+function f(S,k,C){
+ if(seen.has(S))return;seen.add(S);
+ if(k===5){if(C===U){visits++;return check(S);}return;}
+ let edge=C===U?A^S:E.find(e=>!(e&S));
+ for(let a=edge;a;a&=a-1n){const b=a&-a,r=f(S|b,k+1,C|col[pos.get(b)]);if(r)return r;}
+}
+const r=f(0n,0,0n);return {r:r??null,visits,notri,seen:seen.size};
+}
+```
