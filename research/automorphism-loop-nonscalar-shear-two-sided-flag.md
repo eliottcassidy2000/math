@@ -39,3 +39,11 @@ One anti-diagonal of the paired flags determines the full module condition; usin
 For the natural UT₃ example, a=I+E₁₂ passes (ρ(a)−1)H⊆H₁ at j=2, but fails the second test (ρ(a)−1)IH=0: e₂ lies in IH and is sent to e₁. The two-sided formula sees this without evaluating any group commutator. In the scalar case the sides commute and every test reduces to the same scalar cutoff, recovering the old formula.
 
 The result computes upper-center membership given marked matrices. It does not identify higher canonical kernels or establish the existence of an automorphism loop.
+
+## Dimension of the allowed matrix space
+
+For H of dimension m over a field, put d_r=dim I^rH and h_s=dim H_s. Then the ambient linear space F_j has dimension
+```
+∑_(r=0)^(j−2) (d_r−d_(r+1)) h_(j−1−r).
+```
+Choose a source basis adapted to the decreasing radical flag and a target basis adapted to the increasing annihilator flag. A source basis column in grade r can take precisely h_(j−1−r) free entries; columns in I^(j−1)H are forced zero. The flags are used independently as source and target bases, so no simultaneous diagonalizability or split A-module assumption is needed. This dimension describes the allowed ambient matrices X, not the number of group elements ρ(a)−1 that land in that space.
