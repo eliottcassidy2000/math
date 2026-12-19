@@ -34,3 +34,5 @@ The later [two-factor determinant bound](https://github.com/eliottcassidy2000/ma
 O(Y^(1/(12 + st/(s+t)))).
 ```
 In a dyadic shell keep b≤Y^(β/s) and d≤Y^(β/t); either large tail costs O(Y^((1−β)/12)), by summing the corresponding full-exponent series. A fixed ordered coefficient pair gives at most one root in the shell by the cited integral determinant argument. Thus the small case costs O(Y^(β(1/s+1/t))). Balancing gives β=1/(1+12/s+12/t). With a common singleton label s, this yields O(X^(1/(48+2s))) starts up to X. In particular the placements where remainder 5 precedes W^4 now have the separate power bound **O(X^(1/58))**; remainder 1 gives O(X^(1/50)). As before these are upper counts, not existence or all-placement exclusions.
+
+The common-label remainder-five specialization was also obtained independently in the contemporaneous [marked refinement](https://github.com/eliottcassidy2000/math/blob/36c7a073a776dfdc7646c05ffac9f263fa9ee010/research/erdos935-remainder-five-determinant-gap.md). The displayed formula here also separates two different coefficient labels.
