@@ -28,9 +28,15 @@ Even order first reaches all four allowed residues 1,5,9,13 modulo 16 at order 6
 
 The same census contains neither exact count 7 nor 21. As a self-converse-only cross-check without a vertex cutoff, [Busch's lower bound](https://www.combinatorics.org/ojs/index.php/eljc/article/view/v13i1n3) is h ≥ 5^((n−1)/3) for strong tournaments. Strong components form a linearly ordered chain with all intercomponent arcs directed forward and its Hamilton counts multiply. A mirror reverses that chain and matches equal factors. At a squarefree target those matched factors must be 1, so a single central self-converse strong component carries the target. Busch bounds its order by 4 for 7 and by 6 for 21; both are within the replay. This cross-check is not a new exclusion in the unrestricted problem.
 
+## Sharp one-seam test (December 19 follow-up)
+
+Reversing the internal arc of one mirror pair **never changes D**: every cycle gained or lost uses that seam, so its mirror also uses it and they intersect. There is also an exact signed derivative, complementing the [local even-path mod-eight rule](chan-pak-odd-mirror-seam-signed-even-path-response.md). Range over gained and lost directed odd cycles through the seam, assigning each sign +1 or −1. For each such cycle C, multiply its sign by 2h(T−V(C)) and sum. This is exactly the full path-count change: the odd-cycle packings affected by reversal each contain exactly one cycle using the seam, and their other cycles lie in its complement. The complement is unchanged between the boards. This allows a local computation at all precisions, with complementary path counts weighted rather than discarded.
+
+At fixed owner, **eight vertices are necessary and sufficient** for one seam reversal to change the full count by 8 modulo 16 while leaving both F and I exactly unchanged. Necessity is a finite check over all 6,995 labelled seam edges of the signing cubes through order seven. For sufficiency use canonical pairs (0,1),(2,3),(4,5),(6,7); in the lexicographic orbit-representative ordering of the replay use mask 3111 and flip bit 7, reversing (2,3). Full counts 441 and 417 have F=0, I=62 and D=6 on both sides, and P changes 18→15. The effect comes solely from moving two-cycle packings, not a change in individual cycle-orbit counts.
+
 Replay (Node):
 ```js
-function census(n) {
+function census(n, masks) {
  const m=n>>1, V=(1<<n)-1;
  const al=i=>i===2*m?i:i^1;
  const reps=[];
@@ -39,8 +45,8 @@ function census(n) {
   const id=u*n+v, a=al(u), b=al(v), jd=Math.min(a,b)*n+Math.max(a,b);
   if(seen.has(id))continue; seen.add(id);seen.add(jd);reps.push([u,v]);
  }
- let hist={}, checked=0,mindiff=[];
- for(let q=0;q<(1<<reps.length);q++){
+ let hist={}, checked=0, rows={};
+ for(const q of masks ?? Array.from({length:1<<reps.length},(_,i)=>i)){
   const A=new Int32Array(n);
   const put=(u,v)=>A[u]|=1<<v;
   for(let i=0;i<reps.length;i++){
@@ -78,9 +84,20 @@ function census(n) {
    }
   }
   if((h-1-2*F-4*I)%8 || (h-1-2*F-4*I-8*(D+P+R))%16)throw Error([n,q,h,F,I,D,P,R]);
-  hist[h]=(hist[h]??0)+1;checked++;
+  hist[h]=(hist[h]??0)+1;checked++;rows[q]={h,F,I,D,P,R};
  }
- return {n,checked,counts:Object.keys(hist).map(Number),res:Array.from(new Set(Object.keys(hist).map(x=>+x%16))).sort((a,b)=>a-b)};
+ return {n,checked,reps,rows,counts:Object.keys(hist).map(Number),res:Array.from(new Set(Object.keys(hist).map(x=>+x%16))).sort((a,b)=>a-b)};
 }
-for(let n=1;n<=7;n++)console.log(census(n));
+let tested=0;
+for(let n=1;n<=7;n++){
+ const {reps,rows,...report}=census(n); console.log(report);
+ for(const [q,r] of Object.entries(rows))for(let j=0;j<reps.length;j++){
+  if((reps[j][0]^1)!==reps[j][1]||(+q>>j&1))continue;
+  const t=rows[+q|(1<<j)];tested++;
+  if(t.D!==r.D||(r.F===t.F&&r.I===t.I&&((r.h^t.h)&8)))throw Error("small seam");
+ }
+}
+const {rows}=census(8,[3111,3111^128]);
+if(tested!==6995||JSON.stringify(rows[3111])!=='{"h":441,"F":0,"I":62,"D":6,"P":18,"R":0}'||
+ JSON.stringify(rows[3111^128])!=='{"h":417,"F":0,"I":62,"D":6,"P":15,"R":0}')throw Error("seam witness");
 ```
