@@ -18,6 +18,10 @@ Split A into ker F and the Smith complement. Use Smith bases for F on the comple
 
 The maximum is attained by pairing decreasing t with increasing s. Indeed for s≤s' the function (t−s)_+−(t−s')_+ is nondecreasing in t, giving the exchange inequality; pad with zero-weight dummies if the sides are different sizes. Choose a unit only in each paired slot of X and zeros elsewhere. Its image splits over the pairs and attains the upper endpoint. The ordering is independent of h because min and max in the definitions preserve the same two Smith orders. At any one precision, inserting powers of π in each chosen slot realizes every integer from zero to that slot's capacity. The sum of these independent intervals is the entire stated range.
 
+## Sparse writes and forced valuation floors
+
+Suppose the independently writable entries satisfy X[j,i] ∈ π^w_ji O, with w_ji=∞ for a forbidden slot. The exact interval is still 0 through a maximum matching weight, but use weight max(0,t_j−s_i−w_ji) on allowed pairs. This time expand the smaller comparison determinant by permutations: every term has at least the sum of its edge floors, so no cancellation can beat the optimal matching. A single matching realizing that weight, with all other entries zero, attains it; raising valuations along the chosen edges again gives every intermediate integer. With nonuniform floors the optimal matching can depend on h; no sorting or simultaneous optimum is asserted there.
+
 The formula includes surplus target directions: b_j=∞ means a direction void of any true-kernel constraint. For example, with a=(5,2) and b=(4,1), h=4 gives capacities (4,0); h=6 gives (3,0). The maximizing matching can stay fixed while the correction's length decreases. The correction module is not a cumulative cost in h.
 
 An exhaustive residue check over F2 at depths 1,2 and F3 at depth 1 tested 418 choices of 2-by-2 Smith exponents and enumerated every comparison matrix modulo the given precision. Each agreed on both the maximum and the assertion that the whole interval is attained.
