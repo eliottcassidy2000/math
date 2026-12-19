@@ -1,0 +1,17 @@
+# Cap two reconstructs sparse binary tournament charts
+
+Extend the [dense rectangle theorem](https://github.com/eliottcassidy2000/absolute-shtuka/blob/02e65b37e86164d22b27ef2fe3f5ae6bdc33521d/sources/hadamard-project-zeros-cap-two-tournament-rectangular-holonomy.md). In the same named identity chart over Z_2, let G be the bipartite graph of *odd* outsider entries. There are q+r vertices, including isolated ones. Given its known mod-2 support, cap-two corner queries recover the full mod-four outsider block up to row and column signs in exactly
+```
+(number of even entries) + |E(G)| − |V(G)| + components(G)
+```
+queries, allowing exchanges of arbitrary size. This is a local chart theorem and does not assert a new Lean action.
+
+For the corner exchanging equally many rows and columns, let D be the determinant of the square outsider minor and scale noncorner rows by 4. The normalized response is the minimum of v₂(D) and the shifted valuations of all competing minors. Every competitor pays at least two. If D is even, a competitor at distance one with odd minor ensures the response is exactly min(2,v₂(D)); if D is odd the response is already zero. Each even entry has a one-exchange corner with the identity minor as that competitor. This reads 0 versus 2 mod 4.
+
+Now take any induced cycle in G of length 2d and exchange its d rows and d columns. The selected minor modulo two has precisely the cycle edges, whose two perfect matchings give even determinant. Restore one exchanged basis row and omit its matched outsider row along either matching. The resulting minor of one lower order is the adjacency block of the remaining path or paths, with a unique perfect matching modulo two. It is an odd distance-one competitor. Thus the response is one bit distinguishing det equal to 0 or 2 mod 4.
+
+Modulo four the determinant has the following terms: the two odd perfect matchings and terms using exactly one entry equal to 2 mod 4. The latter are already known, since their other factors are odd and their product with 2 ignores signs. Terms with any other even entry pattern vanish. Subtract this known contribution. The signed sum of the two odd matching products is 0 or 2 according to the parity of the sign bits around the cycle and the known permutation signs. Thus each selected induced cycle gives exactly its binary cycle sum.
+
+Induced cycles span the binary cycle space, by recursively splitting a cycle across a chord. Choose a basis of induced cycles, of dimension |E|−|V|+components. Normalize a spanning forest by row and column signs. The remaining edge signs are then uniquely determined by the cycle sums; equivalently, a signing with all zero cycle sums is a vertex switch of the trivial signing. Signs do not change any even entry mod 4.
+
+For sharpness there are precisely 2 to the stated power many charts modulo switching with the fixed support. An arbitrary cap-two corner response, for that support, has at most two outcomes: if the selected minor is odd mod 2 the answer is always zero, and otherwise all candidates have valuation at least one and the response is 1 or 2 (with a known artificial cap at two if needed). Consequently even adaptive corner queries need at least the displayed number. In the complete bipartite case there are no even entries and the formula reduces to the rectangle count. On a chordless hexagon the first unrecoverable switching invariant genuinely requires a three-row exchange: all two-row closures contain at least one nonedge, and modulo four their determinants cannot sense a sign on the six-cycle.
