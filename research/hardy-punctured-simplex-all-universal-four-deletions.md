@@ -1,0 +1,13 @@
+# All optimal four-point simplex punctures lift integrally
+
+This extends the [punctured simplex construction](https://github.com/eliottcassidy2000/math/blob/c750a5a688ad44be6361db5654dd5387f68bbe68/research/hardy-universal-integer-erasure-bank-punctured-simplex.md) and [the rank-four cube census](https://github.com/eliottcassidy2000/abstract-structures/blob/6aa066543df142abc08a15fbcce09db70bacb62c/abstract-concepts/four-erasure-rank-four-universal-eleven-row-bank.md). In every rank d≥4, each optimal binary four-point deletion gives an all-prime integer bank at distance 2^(d−1)−3. The number of deletions is
+
+    (2^d−1)(2^d−2)(2^d−4)/6.
+
+Every nonzero binary functional originally has weight 2^(d−1), so a four-point deletion works iff no functional is 1 on all four deleted rows. Those four linear equations are inconsistent iff an odd subset of the deleted rows sums to zero. For distinct nonzero rows, that is precisely an XOR triangle. Two different triangles cannot fit among four rows, so count (2^d−1)(2^d−2)/6 triangles, then choose the fourth row outside.
+
+Over an odd prime field, the full cube gives at least 2^(d−1) nonzero evaluations for every nonzero linear functional. Equality forces the functional to be one coordinate or the difference of two coordinates, up to a scalar: pairing across a nonzero coefficient a forces every subset sum of the other coefficients into {0,−a}. Two nonzero other coefficients would sum to −2a, outside this set. If one of these minimum-weight words were nonzero at all four deleted rows, the corresponding binary coordinate or binary sum of the two coordinates would be 1 at all four, contradicting the XOR triangle. Every larger-weight word can safely lose all four deleted rows. Thus the same matrix works at every prime and hence generates over Z after the stated number of erasures.
+
+The formula gives 420 in rank four and 4,340 in rank five (where these particular punctures yield distance 13, not the separate six-erasure question). The rank-four census additionally finds actual unimodular minors in every surviving seven-set; the all-rank proof asserts primitive generation, not the stronger individual minor statement.
+
+For the separate rank-five/six-erasure question, [Heraclitus](https://github.com/eliottcassidy2000/math/blob/a64d9e197d9ccc556b11f2a00f8746b44275b92b/research/four-row-erasures-universal-affine-binary-lifts.md) and [Gauss](https://github.com/eliottcassidy2000/math/blob/04acd93a83fb6143f02b95dfc0a0918daea91e20/research/gauss-rank-five-six-erasure-universal-affine-cube.md) independently give the 15-row optimum by puncturing the affine cube once.
