@@ -32,3 +32,23 @@ Group sites in blocks of three and let z be the unit-circle shift parameter. For
 Indeed at site i its three coefficients are s_i, −(s_i+s_(i+1)), s_(i+1), with only unit phase factors at wraps. Exactly one adjacent sign pair agrees. The matrix K has squared singular values 9,1,0, so every such pair of signed difference steps has ℓ² symbol norm at most 3, regardless of the second sign row. A remaining single step has norm at most 2. By Parseval the coefficient row of a d-step comparison has ℓ² norm bounded by a constant times 3^(d/2). It has at most d+1 spatial coefficients, giving a signed-sheet sup-norm error factor at most C sqrt(d+1) 3^(d/2). The first period-six step can be paid separately at cost 2; a final un-signed comparison has the same one-step bound. The estimate is uniform in phase and in the position of the observation window.
 
 Use this signed error factor in the frozen-window proof. Formally induct on depth: once earlier signs are certified, the difference from the frozen model on that window follows the same linear transfers, so the bound proves the next signs using their strict margin. The frozen H row's constant offset after its first difference is harmless. A larger constant in H and λ accounts for the first and last single steps. Taking H and λ to be poly(r) times 3^(r/2), with H also paying the amplitude V=O(r), makes the total overhead poly(r)·3^r [M+(m+2)^(r+3)] plus a lower-order linear term. Therefore the same leading height holds for **every c<1/(2 log₂ 3)=0.315464876…**, with r=floor(c log₂ m). This is a signed-sheet estimate, not a uniform claim that arbitrary absolute-difference trajectories have smaller Lipschitz norm.
+
+## Combine the Gaussian envelope with the exact six-step symbol: c<0.825927
+
+[Euler's Gaussian envelope](https://github.com/eliottcassidy2000/math/blob/3d6a500bf28037ccc1b57c40ee6127d2bfbdc25a/research/gilbreath-half-log-depth-gaussian-sign-collars.md) has total mass O(M) and relative drift O(r/sqrt(m)) in each comparison window. It combines with a sharper linearization than the two-step norm estimate. Let R≈12.4001150395 be the largest root of
+    R³−14R²+25R−64=0.
+At the same leading integer height we can preserve **every r=floor(c log₂ m) with c<3/log₂ R≈0.8259271528**.
+
+The period-three sign vectors during the six Euclidean stages of a depth block are
+    (++−), (−+−), (+−+), (+−−), (−++), (−−+).
+Compute P(z) as the product, in that order of action, of L_s(z)=D_s(S(z)−I), with S(x₀,x₁,x₂)=(x₁,x₂,z x₀). Its characteristic coefficients are
+    trace(P)=−3+8z−3z²,
+    sum of principal 2-minors=3−6z+7z²−6z³+3z⁴,
+    det(P)=−(z−1)^6.
+These also follow immediately by multiplying the six 3×3 matrices. For |z|=1, set x=1−Re(z)∈[0,2] and write a characteristic root as λ=z(2x+v). The reduced equation is
+    v³ = 2v²+(20x−1)v+32x²−2x.
+For x≥1/16 the coefficients on the right are nonnegative and increasing in x. The companion matrix is nonnegative with spectral radius equal to its positive root, monotone in x. Thus |λ|≤2x+radius≤4+radius at x=2; this upper bound is attained at z=−1. For x≤1/16 the Cauchy bound gives |v|≤3, far below the resulting maximum. At x=2 the equation for u=2x+v is u³−14u²+25u−64=0. Therefore the exact maximum spectral radius of the six-step symbol is R. Cyclic shifts of the six stages have the same characteristic polynomial, and spatial rotations conjugate by a unitary shift for |z|=1.
+
+Uniformly on the circle, Schur triangularization in dimension three bounds the k-th power of the six-step symbol by O((k+1)² R^k): the matrices are bounded and an upper-triangular term has at most two off-diagonal transitions. Use Parseval and the width of each comparison stencil as before. Including incomplete blocks and the first period-six layer, the signed sup-norm error over r levels is at most a polynomial in r times R^(r/6).
+
+Finally take the Gaussian E_i and pinned-boundary exponential envelope from Euler's proof, and replace its parameter λ by a polynomial in r large enough times R^(r/6). Its drift term after signed amplification is poly(r) R^(r/6)/sqrt(m)=o(1) relative to the frozen margin for the claimed c. Its leading-height overhead is at most poly(r) R^(r/6)·M plus the subexponential pinned-boundary cost, and M=Θ(2^m/sqrt m). The same inequality makes that overhead o(2^m). Induct through the signs on each window so the fixed-sheet estimates apply; the desired margin proves the next sign. The bound R refers to this Euclidean phase's symbol, not to an arbitrary difference triangle, and the construction still does not reach the apex.
