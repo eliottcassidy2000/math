@@ -57,3 +57,21 @@ if(scan(N,[],false).row64!==1)throw Error("binary reset");
 console.log(answers);
 
 ```
+
+
+## Composition with fifteen supplied rows
+
+Both four-site banks also work with the [fifteen-row handoff](https://github.com/eliottcassidy2000/abstract-structures/blob/f6ad41b412788eca50a446393c1d362bab8612dd/abstract-concepts/gilbreath-wall-free-predicate-lookahead-frontier.md). That handoff needs only the certified initial three half-gaps (1,1,2) and wall bounds through depth 15. Keep the same exact right-diagonal scan, set its truncation to 15, set the bad flag if an append at n≤3 disagrees with (1,1,2)_n, and test a wall bound only for n≤16. The 13-wheel bank {3,5,7,8} eliminates the last bad state at append **21** (one remains or more at append 20); the bank {4,5,7,8} first clears at **26**. Boundedness, uniqueness of the inferred seed, and the same measured first fifteen off-wall rows meet all hypotheses of the existing tail replay. Consequently the number of bundled sites stays at four even without the measured colors after row 15. The lower bound with the stronger row-64 data applies unchanged.
+
+The only change to `exactScan` is the truncated step and danger line; the following wrapper reuses the function's source to specify those changes for the replay:
+
+```js
+const scan15=Function("actual","step","return ("+exactScan.toString()
+ .replace("const danger=bad||f.at(-1)>1;","const danger=bad||(n<=16&&f.at(-1)>1)||(n<=3&&u!==[1,1,2][n-1]);")+")")(actual,(old,u)=>{
+ const d=[u];for(let j=0;j<Math.min(old.length,15);j++)d.push(Math.abs(d[j]-old[j]));return d;
+});
+const test13=wheel([3,5,7,11,13]);
+for(const [b,k] of [[[3,5,7,8],21],[[4,5,7,8],26]]){
+ if(!scan15(k-1,b,test13)||scan15(k,b,test13))throw Error("fifteen-row handoff");
+}
+```
