@@ -67,7 +67,7 @@ for surplus, expected in [(False,912557580166712),(True,912394149101000)]:
 
 The exact same graph gives a premium of **24374/(6D)** if all legal remainders that preserve the old price are allowed, whether or not surplus is allowed. For fixed support T put s0=product(p_i outside T). Its remainders are k s0<r with k positive and coprime to all p_i in T. The least admissible k with 6(r+k s0)≥sum Y_i supplies the cheapest neutral-eligible move for that support. Larger k never help, because incidence is identical. Empty-support columns are useless. This argument covers every choice of price-neutral channels, not merely a specified expansion.
 
-An optimal path takes four copies of (13456, k=14071053416) and one of (12456, k=13812869410), with sixfold reduced costs 1282 and 19246 respectively. Their signatures are (0,2) and (5,2); together they reach (5,1). Positivity follows because the residual is A minus at most five at each coordinate, changing each old mass by at most 10 (indeed M inverse entries have absolute value at most 1/3). No surplus unit can improve this bound because even the cheapest surplus costs 456197072578876 in these units.
+An optimal path takes four copies of (13456, k=14071053416) and one of (12456, k=13812869410), with sixfold reduced costs 1282 and 19246 respectively. Their signatures are (2,2) and (5,2); together they reach (5,1). Positivity follows because the residual is A minus at most five at each coordinate, changing each old mass by at most 10 (indeed M inverse entries have absolute value at most 1/3). No surplus unit can improve this bound because even the cheapest surplus costs 456197072578876 in these units.
 
 For a short, separate optimality replay append to the code above:
 ```python
@@ -80,7 +80,7 @@ for size in range(1,8):
         while any(k%P[i]==0 for i in T): k += 1
         if k*s0<r:
             E.append((*sig(T),6*(r+k*s0)-yT,T,k))
-assert (0,2,1282,(1,3,4,5,6),14071053416) in E
+assert (2,2,1282,(1,3,4,5,6),14071053416) in E
 assert (5,2,19246,(1,2,4,5,6),13812869410) in E
 dist = {(0,0):0}
 for _ in range(23):
