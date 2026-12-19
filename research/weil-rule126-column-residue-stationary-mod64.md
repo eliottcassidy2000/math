@@ -6,7 +6,7 @@ The certificate has common weight denominator
      
     15 · 2^20 · 65535² · 65537 = 4,427,151,022,665,105,408,000.
 
-This is a verified denominator, not a general recurrence. Omitting the initial factor 15 did not give integral weights at this precision. The existing pattern from 16 and 32 alone is therefore not sufficient as a guess.
+This is a verified common denominator, not a claim of minimality or of a general recurrence. The certificate uses an extra factor 15 compared with the simplest extrapolation from 16 and 32.
 
 ## Certificate and why it proves a limit
 
