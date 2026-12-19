@@ -13,3 +13,17 @@ There are at most a bounded number of valid a per b: the possible a lie in (b/2,
 ## Transfer and limit
 
 The atlas's [fixed-coordinate obstruction](https://github.com/eliottcassidy2000/abstract-structures/blob/890bdbab47ddf6f518e8f6a0b36a91628312cb29/concepts/pollock-local-vs-global/fixed-coordinate-ellipses.md) removes separate slices by local density. Here the stronger count comes from the short comparable-height interval: fix the proposed divisor first and each local root occurs at most once. The same argument applies to any squarefree height polynomial and an interval of O(b) allowed old coordinates. It is not a count for a changing bank of primes and not a restriction on Pollock representations outside the chart.
+
+## A growing bank: all primes up to a power of log X
+
+The same proof also excludes almost all starts when the bank grows with X. For every fixed C>0, allow all primes up to y=(log X)^C. The number of candidate pairs is at most
+```
+X^(max(0,1−1/C)+o(1)).
+```
+Again the statement holds in either chart. It bounds candidate pairs before the norm or positivity test.
+
+For primes not dividing the fixed Bézout integer R, every mod-p root is simple, so each prime-power factor contributes at most three roots. For the finitely many other primes use their previous uniform bounds and absorb them into one fixed constant. Thus each center b contributes O(3^ω(b)) starts, where ω counts distinct prime factors. For any fixed 0<σ<1, the sum over b≤2X with all primes ≤y is bounded by
+```
+(2X)^σ ∏_(p≤y) (1+3/(p^σ−1)).
+```
+The logarithm of the product is O_σ(∑_(n≤y)n^−σ)=O_σ(y^(1−σ)). Whenever σ>max(0,1−1/C), that quantity is o(log X). Taking every σ above that threshold proves the exponent. In contrast to the exact fixed-modulus residue periods, this count varies the modulus and sums only over centers predicted by its size.
