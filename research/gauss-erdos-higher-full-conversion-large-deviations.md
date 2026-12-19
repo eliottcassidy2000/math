@@ -1,0 +1,16 @@
+# Large deviations for every fixed higher-full conversion threshold
+
+Combine [the 2-full large-deviation law](./gauss-erdos-powerful-conversion-large-deviations.md), [Weil's prime-only empirical transfer](./weil-erdos-conversion-large-deviations-prime-only-period.md), and [Neményi's higher-full Gaussian variance](./erdos-higher-full-growing-width-conversion-gaussian-short-windows.md). The resulting far-tail theorem works for every fixed r≥2.
+
+Write B_r for the product of the complete p-powers with valuation at least r, R_{k,r}=B_r(∏(n+i))/∏B_r(n+i), and μ_{k,r} for the exact uniform-residue mean of log R_{k,r}. The law of (log R_{k,r}−μ_{k,r})/k has speed k/log k and rate function Λ_r*, where h(x)={1/x} and
+
+    Λ_r(t)=∫₀¹ [log(1−h(x)+h(x)e^(t w_r(x)))−t w_r(x) h(x)] dx,
+    w_r(x)=1 for x<1/r, r for 1/r<x<1/(r−1), and 0 otherwise.
+
+The same law holds for physical intervals of H consecutive starts, uniformly in their position, when k tends to infinity and k≤(1−ε)log H. It concerns only the overlap ratio.
+
+At p<k the exact exponent is the sum of site valuations below r when the total valuation is ≥r, otherwise zero. It depends only on n mod p^r. The uncensored sum equals ∑_{a<r} count(v_p≥a)−(r−1)count(v_p≥r), so its range has width ≤2(r−1). Censoring modifies it by at most r−1 more. At p≥k the ratio is one locally. The uniform CRT variables are independent. For p≥ε₀k the event of any square hit has probability k/p², and off that event the exponent is M·1[M≥r] where M counts multiples of p. Its centered fluctuation is the centered floor-or-ceiling Bernoulli with the jump w_r. The cumulant argument is now the same prime Riemann sum as for r=2, with bounded local terms and small p discarded at cost O_r(ε₀). This gives the exact rate by Gärtner–Ellis.
+
+To transfer to actual starts compare the centered log ratio divided by k with the all-prime first-digit proxy, subtracting the exact means on both. The mean of their difference is o(k), by the same fixed ε₀ split and rare-square estimate. For an actual discrepancy larger than ηk, take ε₀ sufficiently small in terms of η and r so that p<ε₀k contribute less than ηk/2 deterministically by the bounded ranges (centering is essential here). It then needs at least c_r,η k/log k distinct large primes each having a square hit somewhere. Select any s=floor(c k/log k) of them with c>0 small and fixed. For specified primes, each p² has at most k residue choices. CRT gives probability at most (1/(ε₀² k))^s+k^s/H. Summing over subsets gives exp(−Ω(k)): binomial entropy is O(k/log k), while k≤(1−ε)log H and c can be made smaller than 1/2. Thus exact and proxy laws are exponentially equivalent at speed k/log k. The prime-only proxy has period ∏_{p<k}p=exp(k+o(k)), whose residual-lap error in H is likewise superexponentially small. This proves the stated physical-window range.
+
+The three archive moves are finite-valued overlap marks, discarding higher digits only through a rare-disagreement bound, and changing the staircase jump without changing the cumulant argument.
