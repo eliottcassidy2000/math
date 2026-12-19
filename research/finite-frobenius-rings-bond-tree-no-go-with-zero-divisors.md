@@ -1,0 +1,21 @@
+# Finite Frobenius rings with zero divisors still force the tree criterion
+
+The [finite-domain obstruction](https://github.com/eliottcassidy2000/math/blob/87434231604206b72f641a067a9790455f4f667c/research/full-frobenius-arithmetic-bond-charge-tree-criterion.md) extends to **every nonzero finite flat commutative Z-algebra**, including products, nonnormal orders, and nonreduced rings. In fact, a ring homomorphism to Z exists even if the Frobenius lifts are not assumed to commute. With commuting lifts one can make the augmentation equivariant. The commuting case is also consistent with [Borger–de Smit's description of integral Lambda models](https://arxiv.org/abs/0801.2352); the following proof uses only the finite characteristic-zero components.
+
+## The noncommuting version
+
+Let R be such an algebra and suppose for each rational prime p a unital endomorphism ψ_p reduces to x↦x^p modulo pR. Kill the nilradical. The quotient is torsion-free, since if an integer multiple of x is nilpotent, torsion-freeness of R makes x nilpotent. The endomorphisms and their congruences descend. The rationalization is now a finite product of number fields.
+
+Choose a field K of **minimum degree** among all those factors and take the nonempty set S of factors isomorphic to K. For each p, an output K-factor of ψ_p reads some input field embedded into K. Minimality of the degree means that input field is again isomorphic to K. Thus ψ_p restricts, as a map of indices, to a self-map of S. The order obtained by projecting onto S inherits every Frobenius congruence.
+
+For one p at a time, take the eventual image S_p of that self-map on S; it is nonempty and the index map there is a permutation. Project further onto S_p. On the rationalized projected ring the induced ψ_p permutes copies of K by field isomorphisms, so it has finite order. Its restriction to the projected order is therefore invertible even integrally (a positive power gives the inverse). Consequently Frobenius on that order mod p is bijective, the reduction is a product of finite fields, and the trace discriminant is prime to p. The discriminant of an order in K^|S_p| is the product of the field discriminants times the square of its index in the maximal order. Therefore K is unramified at p. This conclusion is independent of the choice of terminal index set S_p.
+
+Repeat over every prime. Minkowski's bound forces K=Q. Projecting R onto any original factor Q lands in Z by integrality, hence gives the required unital augmentation. The one-prime terminal sets were allowed to vary; no commutation was used.
+
+If the lifts commute, the self-maps on the Q factors do too. In this finite set, choose an image of a composite of minimum cardinality. It is invariant under all the maps and each acts by a permutation there. The associated projected order has discriminant not divisible by any prime, hence equals a product of copies of Z. On this order the ψ_p are coordinate permutations, and reducing modulo p makes them identities, so they are identities already. Project to any of these coordinates for an equivariant augmentation.
+
+## Consequence for the marked graphic charge
+
+Any unit bond sum maps to a unit in Z. If the connected graph has a cycle, there is a partition into three connected groups whose contraction contains a triangle: put disjoint nonempty segments of a cycle in the three groups and extend them by attaching remaining vertices to a connected group. Choose the root-containing group as the base. The other two groups and their union are all bond shores. Their charges u,v,u+v would have to be units in Z, which is impossible. Conversely a tree over Z works with identity Frobenius lifts: give each nonroot vertex charge 1 minus its number of children, and the root charge minus its number of children. Each root-free bond shore has sum 1.
+
+Thus allowing finite flat rings with several components or nilpotents does not bypass the arithmetic obstruction to an all-Frobenius unit charge on a cycle. The polynomial lift and the finite specialization still exist separately. The no-go concerns these finite ring models with exact unit charges and full mod-p Frobenius on the same ring, not Scholze's broader arithmetic geometry or sixth-operation formalism.
