@@ -11,7 +11,7 @@ D = {1,5,7,8,11,12}
 ```
 C contains D and can be dropped from the fixed-bank constraints.
 
-Write r=2t+e+1. The exact transcript-selected count is r up to r=5 and impossible from r=6. With a fixed bank, the exact **admissible** counts are 1,2,4,5,7 for r=1,...,5. A width-seven actual prime pair proves the same transcript-selected lower bound and impossibility, but no claim is made that all fixed-bank lower-bound masks have been realized on primes.
+Write r=2t+e+1. The exact transcript-selected count is r up to r=5 and impossible from r=6. With a fixed bank, the exact counts are 1,2,4,5,7 for r=1,...,5. These are sharp even on actual consecutive primes: all three necessary masks A, B and D have verified consecutive-prime pairs.
 
 ## Why the fixed cover is a triangle
 
@@ -23,7 +23,13 @@ r=3: 1,5,7,8
 ```
 For r=4 use {1,5,7,8,9}; for r=5 use {1,2,5,7,8,9,12}. The adaptive lower bound follows by following a common transcript for two candidates on any at most 2t+e separating fresh queries, allocating the e erasures and at most t contrary answers to each truth. The upper bound selects r cells in their disagreement set.
 
-Actual minimum-distance pair: starts 275,963 and 21,992,183, with words (3,6,3,6,4,2,4) and (3,4,5,6,4,2,4). They share exact pins, have first hot depths 1 and never, are two signs apart, and differ only on A in the second-bit plane. Trial division below certifies every prime and interloper.
+Actual minimum-distance pair: starts 275,963 and 21,992,183, with words (3,6,3,6,4,2,4) and (3,4,5,6,4,2,4). They share exact pins, have first hot depths 1 and never, are two signs apart, and differ only on A in the second-bit plane. Trial division below certifies every prime and interloper, including the additional mask witnesses:
+
+| Mask | First prime start | Second prime start |
+|---|---:|---:|
+| D | 11,396,173 | 56,170,223 |
+| C | 497,704,433 | 62,992,577 |
+| B | 4,046,443 | 132,424,177 |
 
 ```js
 const assert=x=>{if(!x)throw Error("audit")};
@@ -64,4 +70,13 @@ for(let i=0;i<2;i++)for(let j=0;j<=x[i].H.at(-1);j++)
 assert(x[0].d!==x[1].d&&(x[0].b^x[1].b)===902);
 assert(x[0].s.split("").filter((z,i)=>z!==x[1].s[i]).length===2);
 assert(x[0].p===x[1].p&&x[0].a[0]===x[1].a[0]&&x[0].a.at(-1)===x[1].a.at(-1)&&x[0].H.at(-1)===x[1].H.at(-1));
+
+const witnesses = [["6562",[[3,6,3,5,3,4,3],[3,4,3,5,3,6,3],11396173,56170223]],["4020642",[[3,6,3,3,3,4,3],[3,4,3,3,3,6,3],497704433,62992577]],["4109114",[[2,3,7,3,2,1,5],[2,1,3,5,4,3,5],4046443,132424177]]];
+for(const [m,[a,b,u,v]] of witnesses){
+ const x=out.find(x=>String(x.a)===String(a)),y=out.find(x=>String(x.a)===String(b));
+ assert(x.d!==y.d&&(x.b^y.b)===Number(m));
+ for(const [z,p] of [[x,u],[y,v]])for(let h=0;h<=z.H.at(-1);h++)assert(prime(p+h)===z.H.includes(h));
+ assert(x.s.split("").filter((z,i)=>z!==y.s[i]).length<=2);
+ assert(x.p===y.p&&x.a[0]===y.a[0]&&x.a.at(-1)===y.a.at(-1)&&x.H.at(-1)===y.H.at(-1));
+}
 ```
