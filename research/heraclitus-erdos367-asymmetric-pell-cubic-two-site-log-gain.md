@@ -4,7 +4,7 @@ Write B₃(N) for the product of the full prime powers p^e∥N with e≥3. There
 
     B₃(N) B₃(N+1) ≫ N^(3/2) log N.
 
-This improves the cubic threshold of the [previous three-site odd construction](https://github.com/eliottcassidy2000/math/blob/232ea7813ece4c25ebaccac1d43f5c95b3f855eb/research/erdos367-log-gain-on-an-already-full-neighbor.md), which gave 13/9 in the exponent. It avoids the [symmetric Laurent obstruction](https://github.com/eliottcassidy2000/math/blob/cae4f7d6520a564837ddf4f658f47c5634b68a16/research/erdos367-odd-pell-laurent-residue-obstruction.md) by changing the two endpoints, not by inserting poles at the old ones. It is not an upper bound, does not cover all odd thresholds, and does not settle [the unrestricted #367 statement](https://github.com/google-deepmind/formal-conjectures/blob/052e41081fc7cd924311c33dbde51b56b2d6dd40/FormalConjectures/ErdosProblems/367.lean).
+This adds a logarithm at the known cubic exponent 3/2 on two sites. The [earlier three-site uniform odd construction](https://github.com/eliottcassidy2000/math/blob/232ea7813ece4c25ebaccac1d43f5c95b3f855eb/research/erdos367-log-gain-on-an-already-full-neighbor.md), gave a logarithm but only 13/9 at r=3; the [existing cubic result and its X₀(3) Pell conic](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-09-000004&version=1) already give the exponent 3/2 without this extra factor. Our even-t branch is exactly that published conic (see below). The shifted-endpoint derivation avoids the [symmetric Laurent obstruction](https://github.com/eliottcassidy2000/math/blob/cae4f7d6520a564837ddf4f658f47c5634b68a16/research/erdos367-odd-pell-laurent-residue-obstruction.md) by changing the two endpoints, not by inserting poles at the old ones. It is not an upper bound, does not cover all odd thresholds, and does not settle [the unrestricted #367 statement](https://github.com/google-deepmind/formal-conjectures/blob/052e41081fc7cd924311c33dbde51b56b2d6dd40/FormalConjectures/ErdosProblems/367.lean).
 
 ## The asymmetric cancellation
 
@@ -21,6 +21,8 @@ Evaluate the identity at z=a^(2t) and divide by 6(a²−1)z². Using a+a^(-1)=4 
     N_t     = 4 Y_t³ X_(t−1),
     N_t + 1 = V_t³ W_(t+1).
 For example N_t=4,512,94500,18264064 for t=1,2,3,4. For the first formula use (z−1)/a^t=2sqrt(3)Y_t and (z+a²)/a^t=2aX_(t−1). For the second use (z+a)/a^t=(a+1)V_t and (z−a^(-1))/a^t=(a−1)W_(t+1)/a. This produces actual consecutive integers with the two cube marks; no denominator clearing or integrality subsequence is needed. Since N_t is of order a^(4t) and Y_t,V_t are of order a^t, the cube product alone is of order N_t^(3/2).
+
+For precise comparison to the published conic, set x=V_t and y=X_(t−1)/2. The recurrences give Y_t=2(x−y) and W_(t+1)=9x−8y. When t is even, y is integral, and (x,y) starts at (3,1) and obeys (x,y)→(19x−16y,6x−5y) as t advances by two. This follows from the recurrence of trace 14 for the even subsequence and its first two values (3,1),(41,13). The two formulas therefore coincide with the public X₀(3) identity on that branch. On odd t, y is half-integral but both N_t and its marked cubes are still actual integers by the formulas above. The lift below uses this odd branch.
 
 ## Independent seven-adic lift at the first site
 
