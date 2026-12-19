@@ -40,4 +40,12 @@ The nonzero bases -k lambda are distinct and themselves nonzero. Writing the pos
 
 If c=0, the reduced one-axis moment sequence is 1,A,0,... in even orders. The cumulants reduce to those of 1+A t²/2: kappa_(2j)=(-1)^(j-1)(2j-1)! A^j/2^(j-1), with all odd ones zero. Thus the last nonzero cumulant has index p-1. The leading (p-2)-square positive-index block has a nonzero anti-diagonal at total index p-1 and zeros beyond, while every further row or column vanishes. This gives rank p-2.
 
+## A finite marked clock at every higher precision
+
+When c is a p-unit, work over an integral extension containing lambda. At precision p^k use the same Laurent quotient but by z^(p^k)-1. The derivation D descends because D(z^(p^k)-1)=p^k z^(p^k). The quotient has the basis z^j, j modulo p^k, and D acts diagonally with coefficient j; evaluation at 1 is unchanged. For any positive q (not just q divisible by p),
+```
+M_n/(q lambda^n) = D^(n-1)[ f^(q-1) Df ](1),     n>=1.
+```
+Thus reduce the bracket in that quotient, expand in the cyclic basis, and read a fixed linear combination of the powers j^(n-1). Entries with p dividing j disappear for n>=k+1, while unit entries are periodic in n with period phi(p^k). Consequently the normalized moment clock is **eventually phi(p^k)-periodic modulo p^k**, with this explicit transient bound, at every unit c and for all q. This is an upper period on the marker, not a claim that the period is always minimal. If v_p(q)>=k, the direct-summand normalized entries also agree with the cumulant clock at that precision; this follows from the same integer polynomial in q used at residue level above.
+
 This calculation uses a marked exponential basis only after reduction, unlike [the integral Y555 comparison](https://github.com/eliottcassidy2000/math/blob/a3ba4157de135e72878977d99f8900081465bbe6/research/y555-triflection-toda-transfer-and-ramified-root-quotient.md) and [the six-read unit-pivot calculation](https://github.com/eliottcassidy2000/math/blob/a55d8e74b869e6a49ffaea8ef5a2efcc7ebe971b/research/moonshine-three-site-six-read-resonance-repair-and-krawtchouk.md). Those are the appropriate layers for higher precision; the present residue model counts how many directions ever reach the baseline and supplies the spectral reason for that count.
