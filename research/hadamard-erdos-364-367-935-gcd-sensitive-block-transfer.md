@@ -8,7 +8,7 @@ Write Q₂(m) for the powerful part, a_i=(n+i)/Q₂(n+i) for the squarefree expo
 
 Thus the normalized powerful-part ratios in the two block formulations decay as O_k(n^(−k/12)), including every sufficiently large start. The stronger upper target of order n^(2+ε) for the unnormalized powerful part does not follow. This note proves the transfer, not the cited arithmetic input; the source says that the main spacing theorem itself has not been formalized.
 
-For any three distinct sites i<j<l, set R=lcm(a_i,a_j,a_l) and D=R². Each of D(n+i),D(n+j),D(n+l) is powerful. Conversely any multiplier making all three numbers powerful is divisible by D, since each prime occurring simply in one site is absent at another (if a prime divides all three sites, this converse need not hold for those nonconsecutive triples). The forward implication alone is needed. The span b and smaller gap h are fixed multiples of D and their common gcd is at least D. Hence
+For any three distinct sites i<j<l, set R=lcm(a_i,a_j,a_l) and D=R². Each of D(n+i),D(n+j),D(n+l) is powerful. In fact the minimum multiplier is D/G, where G=gcd(R,n+i,n+j,n+l): a prime in R costs exponent one if it divides every selected site, and costs exponent two otherwise. This recovers the exact consecutive-triple minimum when G=1. The simpler sufficient D alone is used below. The span b and smaller gap h are fixed multiples of D and their common gcd is at least D. Hence
 
     D⁵(l−i)³ min(j−i,l−j)² ≫ D³(n+i),
 
