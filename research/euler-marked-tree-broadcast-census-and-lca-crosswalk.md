@@ -1,0 +1,29 @@
+# Marked root-bit broadcasting: the first census loss in one asymmetric example
+
+[Gavin McCracken's draft and formalization repository](https://github.com/gavinMcCrackun/Root-Bit-Reconstruction-with-Asymmetric-Channels-on-d-ary-trees) reports an asymmetric reconstruction phase diagram. This note uses only the model and its elementary likelihood merge, not the reported asymptotic boundary. [Mossel–Peres](https://arxiv.org/abs/math/0107033) distinguish census reconstruction from recovery with named leaves. The question here is exactly when that loss first appears in one finite example, and what named second and third moments retain.
+
+## Exact first loss for an asymmetric channel
+
+Use a binary tree, fair root, and transition matrix [[3,1],[2,2]]/4 (p=1/4 from 0 to 1; q=1/2 from 1 to 0). At depth four the two words
+
+    0000 0000 0001 1111
+    0000 0000 0011 0111
+
+both have five ones. Their conditional probability numerators for roots 0,1 are respectively (79056758744275,79105201157164) and (76462595044563,76423158395948), with common denominator 4^30. The optimal root decision is opposite. No function of the count of ones can make both optimal decisions.
+
+For a leaf use the column (1,0) or (0,1). At a parent with child likelihood columns u,v, the likelihood numerator column is (Ku)·(Kv) entrywise, where K=[[3,1],[2,2]]. A depth-d column has denominator 4^(2^(d+1)−2). This formula checks each number without simulation. Recursively enumerate unordered pairs of child shapes, carrying their multiplicities (double for a pair of different shapes). This gives 3,6,21,231 shapes at depths 1–4; it accounts for every ordered word. Within each count, all likelihood differences have consistent weak sign through depth three. At depth four the TV numerator (denominator 2·4^30) falls from 29841402798183778 to 29839852640971330 when only the count is read. Thus four is the first strict loss *for this channel*. This is finite, not above-threshold reconstruction.
+
+## An exact different task: recovering the branching geometry from named observations
+
+For a stationary broadcast, let π be the stationary probability of 1, λ=1−p−q with 0<λ<1, and f(X)=(X−π)/sqrt(π(1−π)). A path of length ℓ transmits its centered conditional mean by λ^ℓ. Conditional independence at the last common ancestor gives E[f(X_i)f(X_j)]=λ^dist(i,j) for distinct leaves. At a common depth D this is λ^(2(D−h)), with h the depth of their last common ancestor. Hence a named covariance matrix reconstructs the *entire nested partition of the leaves*, by thresholding: at level h two names are in the same block iff their covariance is at least λ^(2(D−h)). For a complete d-ary tree with d≥2 the largest off-diagonal covariance is λ², so the parameter itself can also be recovered. This is recovery of structure from repeated samples, not recovery of the natal bit from one sample.
+
+For three leaves let b be the common ancestor of the closest pair and let w be the third leaf. Using f²=1+κf where κ=(1−2π)/sqrt(π(1−π)), their joint centered moment is κ λ^(dist(i,b)+dist(j,b)+dist(b,w)). Indeed average first over the two branches below b, then use the pair covariance from b to w; the constant term contributes zero. It works when the three-way split is a tie. This exhibits exactly what the third view supplies beyond the pair matrix: the latter cannot tell π from 1−π or distinguish stationary asymmetries with the same λ after normalization, while the normalized third moment supplies κ. This assumes exact stationary moments, not unknown shared noise between branches.
+
+## Archive crosswalk: what is actually reusable
+
+- [Berggren residue addresses](https://github.com/eliottcassidy2000/abstract-structures/blob/3b67551ddb3b045036a65568c481cb804096845b/research/shannon-berggren-mixed-modulus-exact-depth-addresses.md): the parent and its three named children are a real common pattern. Berggren's positive-word reachability has no conditional independence or root-bit law; label branches before trying a probabilistic transfer.
+- [Ferrers carry cylinders](./euler-zeckendorf-carry-stack-supergeometric-depth.md): an occupied deep mark fixes earlier bits because cylinders are nested, not because marks are independent. The covariance reconstruction above recovers an analogous nested partition, via depth of shared ancestry rather than frequency of individual marks.
+- [Tournament joined stars](./euler-tournament-biased-shared-stars-reconstruct.md) and [shared-mask seam rank](./shannon-tournament-shared-carry-seam-rank-all-orders.md): retain the same underlying edges in two reads and the cross-moment detects their shared edge. For a tree, the common ancestor gives the shared branch and covariance detects its depth. Separate artificial banks would omit the joint information in either model.
+- [Rule 90 integer decimation](./euler-gilbreath-shared-residue-exact-integer-wake-decimation.md) and [Gilbreath's fixed prime core](./euler-gilbreath-fixed-prime-core-unbounded-true-flanks.md): the XOR quotient sees a named addressing layer and can still miss magnitudes. In broadcasting, summing a census before merging can lose a decision, as the exact witness shows. In the prime triangle the subtrees of the same comparison overlap; multiplying their likelihoods independently would be invalid.
+- [Spherical/tournament refinement](./tournament-refinement-equivariant-splits-and-hypergraph-recursion.md): an exact left inverse on a refined register is stronger than obtaining a positive guessing advantage under noise. The common usable operation is to preserve the parent of each fine observation before compression.
+- [marked affine companion returns](./euler-companion-fixed-point-smith-census.md): the shared principle is to keep a named correction before composing. Deterministic return periods are not probabilities of an independently broadcast bit. No Collatz, Gilbreath, or absolute-shtuka conclusion is inferred.
