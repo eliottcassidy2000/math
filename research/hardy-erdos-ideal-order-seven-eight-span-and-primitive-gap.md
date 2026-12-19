@@ -74,3 +74,39 @@ function stat(A,B){
 const got=[stat([0,14,16,45,54,73,83],[3,5,28,34,65,66,84]),stat([-50,-38,-13,-7,24,33,51],[50,38,13,7,-24,-33,-51]),stat([0,4,9,23,27,41,46,50],[1,2,11,20,30,39,48,49])];
 if(got.map(({max,num,den})=>[max,num,den].join()).join("|")!=="35735700,49,2475|2771340,218491,12790800|420420,100096,1576575")throw Error("gap");
 ```
+
+## Independent repeat-inclusive replay at order seven
+
+The extremal roots occur on opposite sides because the monic polynomial is increasing on its two exterior branches in odd degree. Write B for the level 0 roots with outermost right root M. The left extremal root 0 is then on level −C, and C=product(B). Each of the three negative bounded intervals (B_1,B_2), (B_3,B_4), (B_5,M), with indices zero-based, must contain exactly two roots at level −C counting multiplicities. Those intervals must have length at least two. A root at −C is double precisely when the derivative vanishes (the derivative is simple). Enumerating by the known constant divisor and bounding C by the Chebyshev cutoff checked 11,204,493 candidate factorizations, including 2,291,314 at M=84. Only the two orientations of the published pair survive. This check does not discard repeated factors.
+
+```js
+function gcd(a,b){while(b)[a,b]=[b,a%b];return a;}
+const hits=[],cnt=Array(85).fill(0);
+for(let M=1;M<=84;M++){
+ const L=3326400/gcd(3326400,M)*M,cut=Math.floor(M**7/4096),B=[];
+ function check(C){
+  cnt[M]++;
+  const A=[0];
+  for(let j=1;j<=5;j+=2){
+   let f=0;
+   for(let x=B[j]+1;x<(j===5?M:B[j+1]);x++){
+    let P=1;for(const b of B)P*=x-b;P*=x-M;
+    if(P!==-C)continue;
+    let d=P/(x-M);for(const b of B)d+=P/(x-b);
+    f++;A.push(x);if(!d){f++;A.push(x);}
+   }
+   if(f!==2)return;
+  }
+  hits.push({M,C,A,B:[...B,M]});
+ }
+ function go(P,k,lo,C){
+  if(k===1){if(P>=lo&&P<=M-2){B.push(P);check(C);B.pop();}return;}
+  const lower=Math.max(lo,Math.ceil(P/(M-1)**(k-1)));
+  for(let d=lower;d<M&&d**k<=P;d++)if(P%d===0){
+   B.push(d);go(P/d,k-1,d+(k===5||k===3?2:0),C);B.pop();
+  }
+ }
+ for(let C=L;C<=cut;C+=L)go(C/M,6,1,C)
+}
+const got=hits.map(x=>x.A.join(";")).sort().join("|");if(cnt.reduce((a,b)=>a+b,0)!==11204493||cnt[84]!==2291314||got!=="0;14;16;45;54;73;83|0;18;19;50;56;79;81")throw Error("global order-seven replay");
+```
