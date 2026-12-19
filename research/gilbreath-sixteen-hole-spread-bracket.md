@@ -1,6 +1,6 @@
 # A certified spread bracket for the sixteen-hole Gilbreath wheel conflict
 
-Fix [Shannon's five named tapes, sixteen holes, and seam shifts at 131](https://github.com/eliottcassidy2000/math/blob/0057bc84077c1e6d3b06c0281e94250d34872557/research/shannon-gilbreath-sixteen-hole-mixed-five-tape-conflict.md). Keep 131 as the only prime saturated by the full augmented board. Starts may change physical order, and translations are free. For this fixed problem the minimum spread (max start minus min start) is between **972,116,695,660,110** and **115,422,528,287,754,067,380**. This is neither a bound for every choice of seam/holes nor a claim of consecutive-prime occurrence.
+Fix [Shannon's five named tapes, sixteen holes, and seam shifts at 131](https://github.com/eliottcassidy2000/math/blob/0057bc84077c1e6d3b06c0281e94250d34872557/research/shannon-gilbreath-sixteen-hole-mixed-five-tape-conflict.md). Keep 131 as the only prime saturated by the full augmented board. Starts may change physical order, and translations are free. For this fixed problem the minimum spread (max start minus min start) is between **972,116,695,660,110** and **70,772,122,857,996,519,456**. This is neither a bound for every choice of seam/holes nor a claim of consecutive-prime occurrence.
 
 ## The finite lower certificate
 For a prime p other than 131 let R_i(p) be the residue classes missed by the marks plus assigned holes on tape i. Global admissibility at p is equivalent to there being a common class covered by no tape. After fixing start 0 on label 0 modulo p, the allowed relative vectors are exactly (0,r0-r1,...,r0-r4), with ri in R_i(p). In particular each prime through 23 forces a unique relative vector; the next three primes 29,31,37 permit 18,108,180 distinct vectors. Join those choices and the fixed 131 seam by CRT, giving 349,920 vector classes modulo M=972,116,695,660,110.
@@ -8,7 +8,7 @@ For a prime p other than 131 let R_i(p) be the residue classes missed by the mar
 For spread < M, after subtracting the smallest start each candidate is obtained by choosing one of the five labels as the leftmost and taking the unique least nonnegative differences modulo M from that label. This is exhaustive, independently of label order. Exactly 12,764 candidates survive 41, exactly 26 also survive 43, and none survives 47. Using only the low-prime constraints and seam, the shortest possible circular lift is 77,914,218,902,016, so the additional primes do real work.
 
 ## Upper certificate
-The five starts in label order are 0, 2555362683831186726, 115422528287754067380, 4904207470361406576, 48165049542849381268. I selected a common missed residue per prime through 47, imposed the same seam at 131, and varied the matched local missing classes and multiples of the CRT modulus. Direct BigInt replay through 251 verifies the upper witness. The spread is over 26 times smaller than [Euler's previously verified lift](https://github.com/eliottcassidy2000/math/blob/71adf72108ef18563ff1f8ea109f3f6bdac5f33e/research/euler-gilbreath-sixteen-hole-conflict-shorter-crt-lift.md). [Hadamard's all-A refinement](https://github.com/eliottcassidy2000/math/blob/aa924fee554ade212c95595ed08cc307753193e1/research/hadamard-gilbreath-eight-hole-all-a-short-lift.md) similarly separates the mandatory low phases from choices at later primes, on different tapes.
+The five starts in label order are 0, 70772122857996519456, 70763923065578392650, 35111755738594972806, 13521638482708147918. I selected a common missed residue per prime through 47, imposed the same seam at 131, and varied the matched local missing classes and multiples of the CRT modulus. Direct BigInt replay through 251 verifies the upper witness. The spread is over 43 times smaller than [Euler's previously verified lift](https://github.com/eliottcassidy2000/math/blob/71adf72108ef18563ff1f8ea109f3f6bdac5f33e/research/euler-gilbreath-sixteen-hole-conflict-shorter-crt-lift.md). [Hadamard's all-A refinement](https://github.com/eliottcassidy2000/math/blob/aa924fee554ade212c95595ed08cc307753193e1/research/hadamard-gilbreath-eight-hole-all-a-short-lift.md) similarly separates the mandatory low phases from choices at later primes, on different tapes.
 
 ## Replay (JavaScript)
 
@@ -50,7 +50,7 @@ rec(0,s);return {M,local,localD,vectors,total,best,wit,Q,tally};
 const R=lower(T,h,s);
 if(R.M!==972116695660110 || R.vectors!==349920 || R.total!==1749600 ||
    R.best!==R.M || String(R.tally.slice(0,3))!=="1736836,12738,26") throw Error("lower");
-const d=["0","2555362683831186726","115422528287754067380","4904207470361406576","48165049542849381268"].map(BigInt);
+const d=["0","70772122857996519456","70763923065578392650","35111755738594972806","13521638482708147918"].map(BigInt);
 const A=T.flatMap((b,i)=>b.map(x=>d[i]+BigInt(x)));
 const H=h.map(([i,x])=>d[i]+BigInt(x));
 const P=Array.from({length:250},(_,i)=>i+2).filter(p=>{for(let j=2;j*j<=p;j++) if(p%j===0)return false;return true;});
