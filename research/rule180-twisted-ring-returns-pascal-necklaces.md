@@ -25,6 +25,16 @@ For an alternating marker phase the complemented free bits lie on a cycle of m s
 * There are exactly three stationary two-cycles if 6 divides p and none otherwise. Indeed t=2, s=−2 leave only the all-zero nonalternating marker; the alternating gcd is with X²+X+1, which divides X^m−1 precisely when 3 divides m. The two alternating phases then contribute 3 states each. Their free-bit vectors come from the length-three period with even weight, repeated around the free cycle. Thus the six nonconstant states already live at spatial period six, not at arbitrarily long new spatial periods.
 * On an odd ring, no nonconstant row has odd stationary period: for s=−t with t odd both g and c are odd so B=1, which permits no free sites. This is a stationary statement whereas unconditional cyclic marker-chain periods refer to T.
 
+## A short rational generating function
+
+There is no need to enumerate the exponentially many marker words in the first summand. For fixed budget B, let C_g(B) denote just that summand (including the all-zero marker), and put
+
+`D_B(z) = 1 − z − sum_(1≤j<B) 2^j z^(2j+1)`.
+
+Then `sum_(g≥1) C_g(B) z^g = −z D'_B(z)/D_B(z)`. This gives a coefficient recurrence of order at most 2B−1; terms of degree above g may be dropped for any one count.
+
+To see the formula, use a reset state Z meaning that at least two consecutive zero markers have just appeared. Any legal nonalternating cyclic word visits it. A first return to Z is either a single zero, or the word `1(01)^(j−1)00` encoding a chain of j ones, with 1≤j<B. The latter route has length 2j+1 and weight 2^j, since each marked one determines one free bit in the base word. The deterministic weighted parser has internal states for a chain's current length and whether the first zero after its last one has appeared. Outside Z it is acyclic. Its determinant is therefore one minus the first-return polynomial: every nontrivial directed cycle in the determinant expansion must visit Z. A legal cyclic word has exactly one closed labeled lift (its Z locations are recognizable), so its weight is counted by the trace of the gth power of the parser matrix. The formal log-determinant identity now gives the displayed rational series. For example B=2 has denominator `1−z−2z³` and its first counts are 1,1,7,9,11,25. This coefficient recurrence only evaluates the sentinel part; it does not erase the alternating cyclotomic contribution.
+
 ### Replay
 
 Plain JavaScript; checks all 936 ring-size, time and shift triples with p,t≤12 against full state enumeration.
