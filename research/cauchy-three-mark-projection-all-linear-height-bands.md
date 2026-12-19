@@ -1,6 +1,6 @@
 # All fixed linear-height bands for the three-mark projection
 
-This extends [Gauss's row/idempotent separation](https://github.com/eliottcassidy2000/math/blob/0c2d18a36270c45e84809f15e6ceff9b338d9e9e/research/gauss-three-line-projection-row-versus-idempotent-height.md), [Hardy's prime-pair threshold](https://github.com/eliottcassidy2000/absolute-shtuka/blob/e809f29c59a038084ae9f1e36c7c5930b57b4ff7/research/hardy-shtuka-three-line-projection-height-prime-pair-threshold.md), and [Euclid's first prime-triple band](https://github.com/eliottcassidy2000/absolute-shtuka/blob/617eecc36d34805968ce56d22f4ba2a8157bb55f/research/euclid-three-line-second-height-band-prime-triples.md).
+This extends [Gauss's row/idempotent separation](https://github.com/eliottcassidy2000/math/blob/0c2d18a36270c45e84809f15e6ceff9b338d9e9e/research/gauss-three-line-projection-row-versus-idempotent-height.md), [Littlewood's tilted height band](https://github.com/eliottcassidy2000/absolute-shtuka/blob/294f35abc714d17138b1f87349ec71dbb4d404da/research/littlewood-three-mark-first-tilted-height-band.md), and [Euclid's first prime-triple band](https://github.com/eliottcassidy2000/absolute-shtuka/blob/617eecc36d34805968ce56d22f4ba2a8157bb55f/research/euclid-three-line-second-height-band-prime-triples.md).
 
 For the columns e₁,e₂,(1,4), let H(B) be the least max-entry height of a rank-one integral idempotent preserving the marked Smith factors at every prime ≤B. Every such idempotent has the form v(a,b) with v=(u,w) and ua+wb=1. Its height is R·max(|a|,|b|), where R=max(|u|,|w|); the reads a,b,a+4b must be nonzero and B-rough (units allowed).
 
@@ -33,5 +33,30 @@ If all three reads grow and R≥2, the two nonzero coprime magnitudes |u|,|w| ca
 (R−1)t−1,       Rt−1,       (5R−1)t−5 .
 ```
 This is a uniform admissibility proof as R varies, not a simultaneous-primality theorem. It isolates the real one-variable bottleneck: further improvements from two-variable prime supply need quantitative control of the integral Bézout vector, not just of the row height.
+
+## Finite sharp lower envelope at fixed norm
+
+If both row entries are nonunits, their magnitudes are at least q, the least prime greater than B. If the coefficient of a has magnitude R, then R|a|≤1+(R−1)|b| by the Bézout equation and coprimality. Interchanging the two coordinates if necessary gives
+```
+height ≥ R(Rq−1)/(R−1).
+```
+Equality is attained whenever all three forms
+```
+q=(R−1)t+1,       b=Rt+1,       c=(5R−1)t+5
+```
+are prime, with B=q−1 and vector (R,−(R−1)). In this case every nonunit row at fixed vector norm R has height at least this witness. These are *fixed-norm* optima, not global optima across directions. Exact trial division gives witnesses for every R from 2 through 20; selected rows (R,t,q,b,c,height) are
+```
+2, 2, 3, 5, 23, 10
+3, 6, 13, 19, 89, 57
+4, 24, 73, 97, 461, 388
+5, 114, 457, 571, 2741, 2855
+6, 6, 31, 37, 179, 222
+10, 18, 163, 181, 887, 1810
+15, 54, 757, 811, 4001, 12165
+20, 12, 229, 241, 1193, 4820
+```
+The first of these at R=2 uses B=2, outside the large-B asymptotic argument but within the finite lower bound for nonunit rows. The same family is locally admissible for the identical determinant reason used above.
+
+Concurrent: [Kaczynski's first-threshold criterion](https://github.com/eliottcassidy2000/absolute-shtuka/blob/5e0b066d0cb28065ab8f65dbad61449858e5865a/research/three-line-projection-height-prime-pattern-thresholds.md) and [Euler's sparse-pattern reduction](https://github.com/eliottcassidy2000/absolute-shtuka/blob/8753330152d09fb9ed0ae8dfbb3b4ea8eb2ba0af/research/euler-three-line-linear-idempotent-height-is-sparse.md). The envelope here retains the optimal slope for every fixed vector norm, not just the first two bands.
 
 This is a theorem about the fixed three-line projection model. It is not a construction of an absolute shtuka.
