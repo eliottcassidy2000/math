@@ -21,6 +21,15 @@ Use the squarefree graph incidence recipe: put different primes on the edges of 
 
 Thus four separate residue marginals may already force a genuine positivity correction. This is a finite phase-weighting result for the labeled sampling model, not about arbitrary automorphism towers.
 
+
+## In fact four moduli can have any prescribed positive overhead
+
+Let G be K₄ with one edge removed (five edges). Take **pairwise coprime** edge labels n_e≥2, not necessarily prime, and let p be their minimum. As before the four vertex moduli are products of incident labels and the lcm is the product of four vertex q-integers divided by the five edge q-integers. Below degree p this is simply 1−x: for all indices n≥p, [n] agrees with 1/(1−x) modulo x^p. If a multiplier Q has degree d<p−1, the coefficients of LQ through degree d+1 include the entire polynomial (1−x)Q. They cannot all be nonnegative, since that nonzero polynomial vanishes at 1. Thus the positivity overhead is at least p−1.
+
+Conversely multiply by [p], which removes the denominator from an edge of smallest label. Assign the four remaining edges to distinct incident vertices. Such an assignment exists by Hall's condition: any subset of i edges in a simple graph on four vertices meets at least i vertices for i≤4 (at most three edges can lie on three vertices). Divide each vertex q-integer by the label of its assigned edge; all four ratios are nonnegative geometric polynomials. Their product is [p]L. The overhead is therefore **exactly p−1**. Given any desired overhead d≥1, take the minimum label p=d+1 and take four distinct primes larger than p for the other edges.
+
+The number of moduli (four) is minimal by the three-modulus identity above, but the added support length is unbounded within that fixed number. This uses only overlap in the pairwise gcds and the nonnegativity of weights, not joint reset constraints.
+
 ## Exact replay
 
 ```js
