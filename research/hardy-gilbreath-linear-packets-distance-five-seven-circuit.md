@@ -383,3 +383,27 @@ for(let i=0;i<N;i++){
 }
 if(low!==51248||upper!==51265)throw Error('wrong refined bounds');console.log({upper,low,h,new13:new13?.map(String),data});
 ```
+
+
+## Distance seven: no eight-report cut, all 23 triangle-free cuts need nine
+
+At required distance seven, every clean-two cut that contains a triangle needs exactly eleven reports: the pure three-circuit lower bound is ceil(3·7/2)=11, and a clean pair (a,b) gives the upper by sending a four times, b four times, and a XOR b three times. The **2,695 triangle cuts** are therefore exact. For the other **23 clean-two cuts**, exact basis enumeration finds **none fit eight and all fit nine**, including cut 3362 (which did fit six at distance five) and cut 6097. Length eight would require projection onto the nine-word circuit, so short odd dependencies can obstruct it even after the seven-circuit case passed. At length nine the possible images are complements of zero-, one-, or two-element subsets, and the same column-history search suffices.
+
+The global distance-six bracket is **59,436–59,453**, adding exactly 8,188 to the refined distance-five bounds by [one global parity per nonempty cut](https://github.com/eliottcassidy2000/math/blob/9eda370a59d63d279fd97d0d7ac00779cb75cffd/research/cauchy-gilbreath-linear-packet-one-erasure-optimal-overhead.md#odd-to-even-distance-the-whole-surcharge-ladder), not claiming exactness for the total. For clean-two cuts the individual distance-six counts are exact.
+
+Replay the distance-seven claim by running the main code through the definition of cover. Then append:
+
+```js
+const seen=[];
+for(let i=0;i<N;i++){
+ const xs=mismatches[i];if(!xs.length||one(xs)!==null)continue;
+ const S=new Set(xs);let tr=false;
+ out:for(let j=0;j<xs.length;j++)for(let k=0;k<j;k++)if(S.has(xs[j]^xs[k])){tr=true;break out;}
+ if(tr)continue;
+ const a=cover(xs,8,7), b=cover(xs,9,7);
+ if(a.ok!==false||b.ok!==true)throw Error("unexpected cut "+(i+1));
+ seen.push([i+1,a.nodes,b.nodes]);
+}
+if(seen.length!==23)throw Error("wrong census");
+console.log(seen);
+```
