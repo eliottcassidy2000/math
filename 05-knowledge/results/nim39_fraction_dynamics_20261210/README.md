@@ -26,6 +26,10 @@ The [four-read mean](RULE30-NIM-HESSIAN.md) would give both nonperiodicity and b
 
 ## Gilbreath and the two Sierpiński constructions
 
+[Which turns still have two continuations?](GILBREATH-UNIQUE-DODGE.md) gives the exact binary dates at which a sieved prime orientation can still branch. A wrong residue on a required window persists across changes of direction. Two [overlapping dodges in one prime block](GILBREATH-DODGE-LOCATIONS.md) show how a failed next-move mask can be avoided.
+
+[Long alternation clears both sides](GILBREATH-ALTERNATING-CLEARANCE.md) and forces a quantitative alternative on the three. A late failure from six must avoid polynomially many literal ties at dates of high Nim weight. Without a free choice it needs polynomially many disjoint intervals of payments by adjacent rivals. The [integer cost of repeated turns](GILBREATH-TIE-DODGES.md), [imbalance records](GILBREATH-IMBALANCE-RECORDS.md) and [alternating-tail exclusion](GILBREATH-ALTERNATING-TAIL.md) separate rival losses from losses on the selected path. The [signed mass bound](GILBREATH-SIGNED-MASS.md) controls cancellation after three erasures.
+
 [When a Pascal discrepancy kills the same three](GILBREATH-STRAIGHT-WING.md) gives an exact integer test on the next run after a long straight stretch. A nearly straight odd winner forces a growing interval of larger neighbors to disappear.
 
 [The three unpaid turns on a dyadic grid](GILBREATH-PHASE-BOXES.md) must spread in date and endpoint even after reducing both modulo a large power of two. A fourth turn is forced off a sparse set described by [the first visible rank](GILBREATH-VISIBLE-MASKS.md). A [wheel anchored at 3 and two actual prime intervals](GILBREATH-ANCHORED-SIX.md) separate earlier wall safety, sieving and loss on the same winner.

@@ -75,4 +75,25 @@ of them. The timing is what prevents double counting. This last step uses genuin
 
 **OPEN.** Excluding the second alternative would force a split. At a split the two children tie with each other, so either one must go straight to survive. The marked child can still do so. Neither alternative by itself gives a loss on that child.
 
+## Rejected ties on the selected three itself
+
+**PROVED with the same inputs, without assuming absence of splits.** At step $j$ call the comparison on the **unchosen** side a threat if it compares three with three. Use only steps with both options inside the terminal support. For every fixed $\epsilon>0$, sufficiently late first failures at two from six must have at least
+$$
+                  n^{19/40-\epsilon}
+$$
+threats on the selected three with $w(j)\ge(\log_2 n)/32$, where $w$ counts binary runs of ones. Moreover at those high weights at least one of the following holds.
+
+* At least $n^{19/40-\epsilon}$ threats are actual turns, meaning that steps $j$ and $j+1$ differ. They contribute to the [delayed Nim weight](GILBREATH-HOT-TURNS.md#conventions).
+* At least $n^{1-\epsilon}$ threats occur at steps $j$ immediately after a split where steps $j$ and $j+1$ agree. Each of these contributes **zero** to the delayed read at $j$, despite its large date weight.
+
+No spectral attainment assumption is needed. Without splits the first alternative is compulsory.
+
+**Proof.** Take small $\delta>0$ with $2\delta<\epsilon$, $\delta<1/32$ and $1-\delta>\alpha$. Write $b=\lceil(21/40+\delta)\log_2 n\rceil$, $B=2^b$, $a=\lfloor(1-\delta)\log_2 n\rfloor$. All moves in $[2^{a-1},2^a)$ are interior and free on the three, since exhaustion by this time would give a forbidden straight tail. Partition into aligned blocks of $B$ steps. The high part $\lfloor j/B\rfloor$ runs through all $(a-b)$-bit words starting in one. At least half have at least $(a-b)/8$ one-runs for large $n$. Indeed their number of transitions is binomial with parameters $a-b-1,1/2$ by the bijection with successive XORs. Each one-run accounts for at most two transitions. Appending the low bits cannot decrease this count. Thus each date in the retained blocks has the claimed weight.
+
+Within each retained block, an internal reversal gives a threat at its first step by [the rejected-side counter](GILBREATH-TIE-DODGES.md#the-counter-on-the-unchosen-side). Otherwise all $B$ moves go the same way. Starting from an integer $0\le y\le M$ in normalized units, the opposite neighbor then follows $y\mapsto |y-1|$ until it alternates between zero and one. Since $M=o(B)$ there are at least $B/3$ internal split-then-threat pairs, excluding the final step. This gives a threat in every retained block. At least half these blocks have the same type, proving the alternative since their number is $\gg n^{19/40-2\delta}$.
+
+The count survives deleting any fixed number of time intervals of length $n^\theta$ for fixed $\theta<1$, by choosing $\delta$ also below $1-\theta$. Such deletions meet a vanishing fraction of the blocks. This is a statement about ordinary time. Residue boxes with wraparound need [the separate location argument](GILBREATH-DODGE-LOCATIONS.md).
+
+## Reproduction
+
 **FINITE-EXACT checks.** Run `python3 -B gilbreath_alternating_clearance.py`. The [checker](gilbreath_alternating_clearance.py) enumerates all nine-site words on $0,\ldots,3$ with a marked one at site 2, trying both four-step alternating phases. Of 1,024 free routes the local checks at distances one through four with the required nonzero parity pair give 178 paid cases and four free ones. The chosen ancestor changes in two free cases. It also checks 27,651 exterior column counts over $3P$ dates at widths one through ten, all three input phases and all starting exterior bits through distance $d-1$.
