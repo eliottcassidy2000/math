@@ -30,3 +30,17 @@ for(let n=1;n<=6;n++){const d=new Map;for(let k=0;k<(1<<(n*(n-1)/2));k++){
 }}
 if(checks!==33867||ex[0]!==6||ex[2][1]!==31||ex[3][1]!==29)throw Error("audit");
 ```
+
+
+## Fair masks of every order still fail on this pair
+
+The distinction between equality of all cuts and vanishing XOR is real, but for the displayed pair even *all* fair shared XOR readings agree. Fix an edge-bit pattern Y. Let V(Y)=sum_A (-1)^<Y,δ⁺(A)>, over all vertex masks. For k independent fair masks reusing Y, the signed conditional bias is (V(Y)/64)^k. A Walsh transform of the 32,768-bin cut multiplicity array gives the identical histogram for both tournaments:
+```
+V       -32  -16   -8       0     8   16  32  64
+count    16 1761 5480   12806  8408 4171 125   1
+```
+Since the masks are conditionally iid, this actually makes their whole fair output law identical, not just individual XOR probabilities. Nonfair vertex masks are a separate read; [Hadamard's rank-three example](https://github.com/eliottcassidy2000/math/blob/e2f197c1934aa53ddbef9988da03df9d816c8fbd/research/tournament-shared-carry-module-profile-and-rank-three-separation.md) uses that extra degree of freedom. Replay with the functions above:
+```js
+function hist(T){let n=T.length,m=n*(n-1)/2,N=1<<m,A=new Int32Array(N);for(let a=0;a<(1<<n);a++){let z=0,e=0;for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){let h=(T[i]>>j&1)?i:j,v=(h===i?j:i);if((a>>h&1)&&!(a>>v&1))z|=1<<e;e++;}A[z]++;}for(let s=1;s<N;s*=2)for(let i=0;i<N;i+=2*s)for(let j=i;j<i+s;j++){let a=A[j],b=A[j+s];A[j]=a+b;A[j+s]=a-b;}let H={};for(let k of A)H[k]=(H[k]||0)+1;return H;}
+if(JSON.stringify(hist(get(6,146)))!==JSON.stringify(hist(get(6,154))))throw Error("histogram");
+```
