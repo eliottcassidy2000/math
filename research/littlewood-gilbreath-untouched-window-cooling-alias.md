@@ -38,3 +38,26 @@ new A: 1 5 1 2 1 2 0 1 1 1 0 1 0 1 1 1 0 1 0 1 1
 new B: 1 5 3 2 3 0 2 1 1 1 0 1 0 1 1 1 0 1 0 1 1
 ```
 The first cooling depths are 2 and 5. To reproduce, sieve ordinary primes, take the preceding 21 half-gaps, then repeatedly difference and read the last entry. The displayed local comparisons say nothing about which upper guard first enters the prime-2 wall. They show that actual prime order alone does not make parity plus the maximum identify the local first-hit depth.
+
+## Stronger actual matches: mod 4, histogram, and two equal real pulses
+
+The [independent one-site mod-4 witness](https://github.com/eliottcassidy2000/math/blob/47bc7026dafb157f24e5ee7399d250622e8666b3/research/gilbreath-untouched-prime-windows-mod4-one-site-cooling-alias.md) gives a single differing height in a depth-14 window. The following pair instead fixes the whole old height histogram as well as both actual incoming pulses. The starts are two consecutive-prime windows with all the prime values shown:
+```
+1738931 1738943 1738951 1738967 1738969 1738973 1738987 1738991 1738993 1739009 ; 1739021 1739039
+3074707 3074711 3074719 3074723 3074741 3074777 3074779 3074791 3074821 3074837 ; 3074849 3074867
+
+old A    8 7 6 2 2 2 0 1 0
+old B    8 7 2 2 6 2 0 1 0
+pulse 6  6 2 5 1 1 1 1 1 0
+pulse 6  6 2 5 3 1 5 3 3 2
+pulse 9  9 3 1 4 3 2 1 0 1
+pulse 9  9 3 1 4 1 0 5 2 1
+```
+The old rows share the complete named mod-4 shadow, hot mask, histogram, old maximum 8, both first heights and the depth-8 terminal height 0. Both first new maxima are 6. The first cooling depths are 3 and 4, separated by the comparison |5−6|=1 versus |5−2|=3. Both second new maxima are 9 and both second first-cooling depths are 2, even while the integer states remain different. This is a pair with **real** common half-gaps (6,9), not input values chosen hypothetically.
+
+A separate pair extends the matching mod-4 register through depth 20 without fixing the histogram. At endpoints 5364941 and 7958009 the local old fronts are
+```
+9 3 6 1 4 1 1 1 1 0 0 1 0 1 0 1 0 1 0 0 0
+9 7 2 1 4 1 1 1 1 0 0 1 0 1 0 1 0 1 0 0 0
+```
+The inputs 5364943 and 7958011 both give half-gap 1. The new maxima are both 8; the first cooling depths are 4 and 2. The 21-height comparison is local at both endpoints. It does not establish that the full-height residue register or the fully anchored prime tape has these aliases.
