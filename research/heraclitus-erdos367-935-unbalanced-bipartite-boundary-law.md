@@ -16,6 +16,9 @@ Conditional on passing, the full integer vector (B_j)_(j in R) converges in tota
 
 For K_(2,3), this gives exponent 1 with **no** log, and a positive limiting probability that all three larger-shore B_j are exactly 1: three distinct offsets cannot cover every residue modulo any p², and the probability of a nontrivial mark at a large prime remains O(p^-2) under the star law. Thus all three edges from any given left endpoint can agree exactly. This distinguishes the pinned boundary from the uniform shore split in [K_(3,3)](https://github.com/eliottcassidy2000/math/blob/0aa76e5309d5acf87ea0481d9321d3830bfe7551/research/cauchy-powerful-parts-complete-graph-and-bipartite-contrast.md).
 
+
+The concurrent [Littlewood boundary-face theorem](https://github.com/eliottcassidy2000/math/blob/5cd54693ea3385c403a5d7b8c4a6888a5763ce2e/research/littlewood-powerful-window-boundary-face-tilted-constant.md) and [Shannon's mixed-layer theorem](https://github.com/eliottcassidy2000/math/blob/307d8190d50653ac2e0690e879d6f61e105a9369/research/erdos367-935-general-cover-face-limit-and-leading-constant.md) handle the general leading constant. The graph-specific refinement here is the explicit larger-shore minimum tail, its balance singularity, and the independent smaller-shore excess laws.
+
 ## Proof of the constant and marked boundary
 
 On the full vector law, remove one square carrier from each i in L and none from R. The removed factor at p in coordinate i is δ_1−p^(-2)δ_(p²). The resulting signed Euler correction H on vectors (a_i;b_j) is absolutely summable in the weight
