@@ -82,3 +82,17 @@ if(wall.bad||reset.hot.length)throw Error("certificate failed");
 return {wall,reset};
 })());
 ```
+
+## Five-primality-site addendum: the same color bank tolerates one erased site
+
+Replace the eight individual wheel predicates by the five **exact primality** checks at appends 8, 14, 16, 17, 19. Keep the same seven full rows and the same eight isolated bits. Each deletion of one primality site passes the exact wall scan through depth 86, so the unchanged independent full reset certifies the rest. The color measurements are held exact and are not part of this erasure model. This extends the [eight-row observation bank](https://github.com/eliottcassidy2000/math/blob/ebdbb7175142a4ba6b6251fcd75ecabe6ceeb9d4/research/gilbreath-five-primality-erasure-eight-rows-four-bits.md) by trading one whole row for four isolated bits, not by claiming an eight-bit optimum.
+
+For replay, after defining `got`, insert:
+```js
+const sites=[8,14,16,17,19], primes=[3,5,7,11,13,17,19,23,29,31,37];
+for(const missing of sites) {
+ const bank=Object.fromEntries(sites.filter(n=>n!==missing).map(n=>[n,primes]));
+ if(sparse(87,got,bank,true,86).bad)throw Error("failed primality erasure");
+}
+```
+Trial division through 37 is exact here, since a tested mark is odd and at most 3+72·19.
