@@ -6,9 +6,11 @@ Once those six endpoints are marked, the complete legality rule for a shortest s
 
 - add both 25 and 28 before dropping either 27 or 30;
 - add 37 before dropping 31;
-- never hold more than 17 reads.
+- never hold more than 17 reads, and do not return to 15 reads before the destination.
 
-In particular the particular intermediate in the first bridge is not compulsory. Across the six pairs there are 24 legal middle banks of size 16 on the shortest routes, four per pair (a middle bank is at replacement distance one from both endpoints).
+The early-return clause is necessary: precedence and the cap alone admit 24 schedules per pair, eight of which complete the entire singleton swap first or last and encounter an invalid 15-read bank. [Independent check](https://github.com/eliottcassidy2000/math/blob/c8c4ae32586a4c16e9b75e3a6c8ebb78eef553ec/research/gilbreath-bridge-precedence-needs-no-early-return.md).
+
+In particular the intermediate in the first bridge is not compulsory. Across the six pairs there are 24 legal middle banks of size 16 on the shortest routes, four per pair (a middle bank is at replacement distance one from both endpoints).
 
 ## Proof and replay
 
