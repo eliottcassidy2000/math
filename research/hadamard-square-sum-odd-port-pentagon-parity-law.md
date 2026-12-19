@@ -1,0 +1,11 @@
+# Every pentagon through an odd–odd square-sum port has the same parity pattern
+
+Extend [the two named ports at 23](https://github.com/eliottcassidy2000/math/blob/e838f3cb01452c8c7096c9d4c11fdb0f91770310/research/riemann-square-sum-two-ports-at23-first-pentagons.md). Use the simple graph on positive integers with x+y a square.
+
+Partition the residues mod 4 into marks {0,1} and {2,3}. Mixed-parity edges have odd-square sum 1 mod 4, so stay within one mark. Even–even edges have square sum 0 mod 4 and likewise stay in one mark (both endpoints are 0 or both 2 mod 4). Odd–odd edges alone change the mark, going 1↔3. Consequently every cycle uses an even number of odd–odd edges, and independently an even number of mixed edges.
+
+It follows that a pentagon containing an odd–odd port must use precisely two odd–odd edges, two mixed edges, and one even–even edge. Indeed it cannot stay all odd (that induced graph is bipartite); hence at least two mixed crossings are needed, leaving room for only two odd–odd edges. Its cyclic vertex word is therefore OOOEE up to rotation and reversal. The even endpoints have the same residue mod 4, while the middle odd vertex has the other odd residue from the two odd endpoints. In particular no odd–odd edge lies in a triangle, even without an upper cutoff. This is a parity proof for *every* such port, independent of the neighboring divisor calculation.
+
+For example the cutoff-15 pentagon (3,1,15,10,6) has odd–odd edges 3–1 and 1–15 and is the first occurrence of this pattern. Below 15 any odd–odd edge is on square 4 or 16. In the cap-14 graph square 4 contributes 1–3 and square 16 the edges 3–13, 5–11, 7–9. The only two-edge odd run is 1–3–13. The even neighbors of 1 are 8 (25−1=24 is outside the cap); the even neighbors of 13 are 12 only. But 8+12=20 is not a square. This also shows that the cutoff-15 first pentagon is unique for this pattern: the only new two-edge odd run is 3–1–15, and its only possible even closing pair at that cap is 6,10.
+
+The port 23–13 follows the OOOEE rule via 23–13–3–6–58–23. The port 23–2 can follow a different pentagon motif: 23–2–7–42–58–23 uses four mixed edges and no odd–odd edge. Thus equal pentagon cutoffs need not imply a shared marked mechanism. None of these statements equates square-sum pentagons with cycles in Petersen.
