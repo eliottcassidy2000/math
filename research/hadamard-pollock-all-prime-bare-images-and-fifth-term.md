@@ -37,3 +37,9 @@ for(let p=5;p<400;p++){
  }
 }
 ```
+
+## The omitted primes 2 and 3 are also locally unobstructed
+
+Use the target equation divided by 3, so at these primes the singleton is the integer-valued polynomial \(T(c)=(c^3-c)/6\) or \(O(c)=(2c^3+c)/3\). Fix the center to \(a=1\), a unit; the bare contributions are 8 and 40. At 2 use \(c=2t\) for the tetrahedral law: \(T(2t)=(4t^3-t)/3\) is a permutation mod 2 with unit derivative everywhere. The octahedral polynomial \(O(c)\) itself has the same property. At 3 use \(c=3t\) for both: \(T(3t)=(9t^3-t)/2\) and \(O(3t)=18t^3+t\) are permutations mod 3 with unit derivatives. So every target lifts at both primes, now by the singleton alone. In CRT keep the singleton at the extra digit when substituting \(c=2t\) or \(c=3t\).
+
+Consequently the five-slot congruence has solutions for every target modulo **every positive modulus**, with unit center except for tetrahedral targets divisible by 5 when the modulus includes 5. This is a congruence-only statement with \(Q\) divisible by the modulus. It neither imposes nor supplies a single archimedean height bound.
