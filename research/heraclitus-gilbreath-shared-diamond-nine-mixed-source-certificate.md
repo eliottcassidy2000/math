@@ -35,6 +35,8 @@ To discover the schedule, start with [the directed observer's 222 named sources]
 
 The 11-equivalent source box also gives a full binary reset by **row 3,070** using this particular bound; its maximum at row 64 is still 25. Hence later wall reads need no further measured colors after row 3,070: binary absolute difference is XOR, so the suffix is determined by parity. This is a much later certified reset than strategies with more source/interior data; the five-read result concerns source reads only.
 
+There is also a global lower bound **within the gap-only version of this particular forward verifier**. Withhold each of the five disjoint intervals `[0,1), [1,2), [2,3), [3,14), [135,434)` in turn and supply every gap outside it. The verifier first misses depths 1, 1, 2, 8, 547 respectively. By monotonicity in the upper box, every successful gap-only bank must meet every interval. Thus the verifier's gap-only optimum lies between five and eleven. This says nothing about the mixed-read optimum, since an anchor can constrain gaps in an entire prefix.
+
 ## Exact replay
 
 Only the fixed eleven-source check is needed; the code also checks the cap-only and initial directed control. The shared gate is memoized by the three upper endpoints and the three output colors; the input colors are determined by the endpoint residues. The source tier and later tiers have separate caches because only the source is strictly positive.
@@ -150,7 +152,14 @@ function fast(){
  const certificate=verify(source);if(!certificate.ok||certificate.reset!==3070||certificate.max64!==25)throw Error("end or binary reset");
  source.delete(204);cap[204]=9;
  if(!verify(source).ok)throw Error("three-anchor split");
- source.add(204);
+ source.add(204);cap[204]=H-((H-a[204])&7);
+ const all=new Set(a.keys()), intervals=[[0,1,1],[1,2,1],[2,3,2],[3,14,8],[135,434,547]];
+ for(const [l,h,depth] of intervals){
+  for(let i=l;i<h;i++)all.delete(i);
+  const miss=verify(all);
+  for(let i=l;i<h;i++)all.add(i);
+  if(miss.ok||miss.last!==depth)throw Error("disjoint lower bound");
+ }
  const used=[...source].sort((a,b)=>a-b);
  // A failed removal remains failed as every later test only enlarges the source box.
  return {K,end:p.at(-1),common,used,removed:removals.length, calls,fresh,cells};
