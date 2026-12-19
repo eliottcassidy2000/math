@@ -6,10 +6,11 @@ The [previous prime-wheel density bounds](https://github.com/eliottcassidy2000/a
 |---:|---:|---:|---:|---:|
 | 4 | 10 | 4 | 24 (attained on the local wheel) | 1/6 |
 | 4 | 12 | 6 | 25 (attained on the local wheel) | 6/25 |
+| 4 | 14 | 6 | 23 (attained on the local wheel) | 6/23 |
 | 5 | 10 | 4 | at least 25 | 4/25 |
-| 5 | 12 | 4 | 17 (attained on the local wheel) | 4/17 |
+| 5 | 12 | 5 | 22 (attained on the local wheel) | 5/22 |
 
-No limit on the **number** of long gaps is imposed. Density means an upper bound on the number of such first-hit columns in a finite bounded-gap prime interval, divided by its length in column indices, up to an additive O(1) count before dividing. These figures improve respectively 1/4, 4/15, 4/15, 4/15. None is claimed attainable on long admissible tapes or actual primes.
+No limit on the **number** of long gaps is imposed. Density means an upper bound on the number of such first-hit columns in a finite bounded-gap prime interval, divided by its length in column indices, up to an additive O(1) count before dividing. These figures improve respectively 1/4, 4/15, 3/11, 4/15, 4/15. None is claimed attainable on long admissible tapes or actual primes.
 
 ## Counting and completeness
 
@@ -23,7 +24,7 @@ In the output of best, absence of a witness through the searched limit is record
 
 ```js
 undefined
-for(const [r,C,k,limit,want] of [[4,5,4,24,24],[4,6,6,25,25],[5,5,4,24,25],[5,6,4,17,17]]){
+for(const [r,C,k,limit,want] of [[4,5,4,24,24],[4,6,6,25,25],[5,5,4,24,25],[5,6,5,23,22],[4,7,6,24,23]]){
  const z=best(r,C,k,limit);
  if(z[3]!==want)throw Error(JSON.stringify(z));
  console.log(z);
