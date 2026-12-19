@@ -1,3 +1,5 @@
+> **Correction (Dec. 19):** The earlier 57-read appendix and its anchor-count spectrum are withdrawn. They used an invalid same-sign cancellation. The **136-read uncontracted optimum below stands**. Thanks to [Kaczynski’s correction](https://github.com/eliottcassidy2000/abstract-structures/blob/03b7ebea979e94c553a5fd0a78682ff09bbc3fca/abstract-concepts/gilbreath-mixed-prime-anchor-gap-read-exact-dynamic-program.md).
+
 # Mixed Gilbreath certificate: 136 reads, exactly
 
 For [Hardy's directed prime-anchor observer](https://github.com/eliottcassidy2000/math/blob/b881ce5040e62e9ab94b31ab4d3a2137ddd22116/research/hardy-gilbreath-colored-wall-exact-prime-anchor-budget.md), allowing both exact anchor primes and exact individual gaps reduces the optimum from **160** additional anchor-only reads or **222** gap-only reads to **136** mixed reads. One minimizer uses 41 new prime anchors and 95 gap reads (94 in anchored blocks, one in the final unanchored suffix). As before the initial prime 3, all measured mod-8 colors and the common gap cap are given. This is an exact offline optimum for this particular observer, not an optimal certificate for primality or for all Gilbreath proof strategies.
@@ -78,89 +80,48 @@ let suffix=need.slice(end).reduce((a,b)=>a+b,0);
 if([best,end,anchors,gaps,suffix,last].join()!=="136,4012,41,94,1,4091")throw Error("mixed optimum");
 ~~~
 
-## With shared-source contraction: exactly 57 mixed reads
+## Corrected contraction: a valid local identity is not always a better bound
 
-After applying [Littlewood's two-row signed cancellation](https://github.com/eliottcassidy2000/math/blob/af1f3da2eef7a0cf58c23eefb3a11e6bb7512871/research/littlewood-gilbreath-shared-source-contraction-78-anchors.md) first, the same exact optimizer gives **57** instead of 78 anchor-only or 83 gap-only reads. A minimizer takes 9 additional anchors, 36 individual gaps in anchored blocks, and 12 gap reads after the last anchor, which is at cut 2616. This composes the shared-source contraction and the hybrid optimization; neither bound uses any new measured colors.
+If the child gates have ordered signs x=σ(a−b) and y=τ(b−d), the coefficient of b in x−y is −σ−τ. Only opposite signs cancel. For example (5,3,1) has apex zero, not |5−1|. The replay below checks the equalities of all opposite-sign candidate contractions against the exact fold.
 
-The faster replay omits positions with q_i=0 and no restrictive bound from the cut search. Such positions contribute neither excess nor tests to any block. Every cut through such a run can be moved back to its beginning without changing cost, and consecutive cuts enclosing only ignored positions are redundant. Consequently the reduced DAG has the same optimum.
+Contracting every eligible cell gives a valid bound construction, but is too loose: even with the actual source values, 136 source positions violate the resulting reverse allowances. Hence that fixed observer cannot certify the whole panel. A screened policy chooses a contraction only where it improves the forward upper bound starting from the exact half-gap values. With this policy fixed, all wall bounds pass, and applying the exact hybrid optimizer yields **138 reads**, with eight contractions used by the reverse wall pass. The unchanged 136-read uncontracted construction is better. This does not rule out other choices of which valid contractions to use.
 
 ~~~js
 const K=8192,p=[],is=new Uint8Array(85000);
 for(let n=2;n<is.length&&p.length<K+2;n++)if(!is[n]){p.push(n);for(let j=n*n;j<is.length;j+=n)is[j]=1;}
 const a=Int16Array.from(p.slice(2).map((x,i)=>(x-p[i+1])/2)), H=Math.max(...a);
-const ar=a.slice(), rows=[Uint8Array.from(a,x=>x&7)];
-for(let t=1;t<K;t++){const row=new Uint8Array(K-t);for(let i=0;i<K-t;i++){ar[i]=Math.abs(ar[i]-ar[i+1]);row[i]=ar[i]&7;}rows.push(row);}
+const ar=a.slice(), rows=[Uint8Array.from(a,x=>x&7)], exact=[Uint8Array.from(a)];
+for(let t=1;t<K;t++){const row=new Uint8Array(K-t);for(let i=0;i<K-t;i++){ar[i]=Math.abs(ar[i]-ar[i+1]);row[i]=ar[i]&7;}rows.push(row);exact.push(Uint8Array.from(ar.slice(0,row.length)));}
 const stats=[];
-for(const parity of [2])for(const M of [8]){
- const mask=M-1;let A=new Int16Array(K).fill(30000),B=A.slice(),D=B.slice(),skipn=0;
- const send=(arr,i,j,c,a,b,v,source)=>{if(((a-b)&mask)===c)arr[i]=Math.min(arr[i],v+(c+b-a)/M+(source&&b===0?1:0));if(((b-a)&mask)===c)arr[j]=Math.min(arr[j],v+(c+a-b)/M+(source&&a===0?1:0));};
- for(let t=K-1;t>=1;t--){
- const r=rows[t],s=rows[t-1],g=t>1?rows[t-2]:null;
- A[0]=Math.min(A[0],Math.floor((1-(r[0]&mask))/M));
- for(let i=0;i<r.length;i++){
- if(A[i]===30000)continue;
- let aa=s[i]&mask,bb=s[i+1]&mask,c=r[i]&mask,v=A[i];
- if(g&&true){
- let a=g[i]&mask,b=g[i+1]&mask,d=g[i+2]&mask;
- const e=(a-b)&mask,f=(b-d)&mask,er=(b-a)&mask,fr=(d-b)&mask;
- if(e!==er&&f!==fr&&((e===aa&&f===bb)||(er===aa&&fr===bb))){
-   send(D,i,i+2,c,a,d,v,t===2);skipn++;continue;
- }
- }
- send(B,i,i+1,c,aa,bb,v,t===1);
- }
- const old=A;A=B;B=D;D=old;D.fill(30000,0,rows[t-1].length+2);
- }
- let mandatory=0,fail=0;for(let i=0;i<K;i++){
- if(Math.floor(a[i]/M)>A[i])fail++;
- if(Math.floor((H-(a[i]&mask))/M)>A[i])mandatory++;
- }
-
-const base=a.map(x=>(x&mask)||M), q=a.map((x,i)=>(x-base[i])/M), allowed=A.map((x,i)=>x-(base[i]===M?1:0));
-const need=a.map((x,i)=>+(Math.floor((H-(x&mask))/M)>A[i]));
-const pos=Array.from({length:need.lastIndexOf(1)+1},(_,i)=>i).filter(i=>need[i]||q[i]);
-const oldQ=q, oldN=need, oldA=allowed;
-{
-const q=pos.map(i=>oldQ[i]), need=pos.map(i=>oldN[i]), allowed=pos.map(i=>oldA[i]);
-const last=need.lastIndexOf(1)+1,d=new Int16Array(last+1).fill(10000),prev=new Int16Array(last+1),mix=new Int16Array(last+1);
-d[0]=0;
-for(let i=0;i<last;i++){
- let Q=0,n=0,counts=Array.from({length:5},()=>new Int16Array(5));
- for(let j=i;j<last;j++){
-  const f=need[j]?allowed[j]:4; counts[f][q[j]]++;Q+=q[j]; n+=need[j];
-  let cost=n;
-  for(let T=0;T<=3;T++){
-   let forced=0,removed=0;
-   for(let b=0;b<T;b++)for(let qv=0;qv<5;qv++){forced+=counts[b][qv];removed+=counts[b][qv]*qv;}
-   if(forced>=cost)break;
-   let left=Q-removed-T,c=forced;
-   for(let v=4;v>0&&left>0;v--){let vcount=0;for(let b=T;b<=4;b++)vcount+=counts[b][v];const take=Math.min(vcount,Math.ceil(left/v));left-=take*v;c+=take;}
-   if(left<=0)cost=Math.min(cost,c);
-  }
-  if(d[i]+1+cost<d[j+1]){d[j+1]=d[i]+1+cost;prev[j+1]=i;mix[j+1]=cost;}
- }
+const choices=[null];
+let prev=Int16Array.from(a,x=>Math.floor(x/8)),older=null, chosen=0, walls=0;
+function ub(x,y,z,X,Y,isSource){
+ let v=-30000;
+ if(((x-y)&7)===z)v=Math.max(v,X-(z+y-x)/8-(isSource&&y===0?1:0));
+ if(((y-x)&7)===z)v=Math.max(v,Y-(z+x-y)/8-(isSource&&x===0?1:0));
+ return v;
 }
-let best=d[last],end=last,n=0;
-for(let j=last-1;j>=0;j--){n+=need[j];if(d[j]+n<=best){best=d[j]+n;end=j;}}
-let gaps=0,anchors=0;
-for(let j=end;j>0;j=prev[j]){anchors++;gaps+=mix[j];}
-let suffix=need.slice(end).reduce((a,b)=>a+b,0);
-if([best,pos[end-1]+1,anchors,gaps,suffix,pos[last-1]+1].join()!=="57,2616,9,36,12,4091")throw Error("contracted optimum");}}
-~~~
+for(let t=1;t<K;t++){
+ const R=rows[t],S=rows[t-1],G=rows[t-2],U=new Int16Array(R.length),C=new Uint8Array(R.length);
+ for(let i=0;i<R.length;i++){
+  let x=S[i],y=S[i+1],z=R[i];
+  U[i]=ub(x,y,z,prev[i],prev[i+1],t===1);
+  if(G){
+    const A=G[i],B=G[i+1],D=G[i+2];
+    const e=(A-B)&7,f=(B-D)&7,er=(B-A)&7,fr=(D-B)&7;
+    if(e!==er&&f!==fr&&((e===x&&fr===y)||(er===x&&f===y))){
+      if(exact[t][i]!==Math.abs(exact[t-2][i]-exact[t-2][i+2]))throw Error("local exact");
+      let u=ub(A,D,z,older[i],older[i+2],t===2);
+      if(u<U[i]){U[i]=u;C[i]=1;chosen++;}
+    }
+  }
+  if(U[i]<Math.floor(exact[t][i]/8))throw Error("wrong bound");
+ }
+ if(U[0]>Math.floor((1-R[0])/8))walls++;
+ choices.push(C);older=prev;prev=U;
+}
+if(walls)throw Error("walls "+walls);
 
-## The optimal anchor-count spectrum has a hole
-
-Among 57-read certificates the possible anchor counts are **9 and every integer from 11 through 36**. Ten anchors cost at least 58 total reads, and 58 is attained by adding an unused anchor to a nine-anchor optimum. This is not a claim that one can change a single read to move between different optima.
-
-At each cut retain the shortest cost and a bit mask of the anchor counts of all ways attaining that cost. Extending a path shifts its mask left by one. On ties take the union. The suffix adds no anchors; union the masks of the best terminal choices. This counts all optimal resource splits because a prefix of an optimal path must itself be shortest to its cut.
-
-~~~js
-const K=8192,p=[],is=new Uint8Array(85000);
-for(let n=2;n<is.length&&p.length<K+2;n++)if(!is[n]){p.push(n);for(let j=n*n;j<is.length;j+=n)is[j]=1;}
-const a=Int16Array.from(p.slice(2).map((x,i)=>(x-p[i+1])/2)), H=Math.max(...a);
-const ar=a.slice(), rows=[Uint8Array.from(a,x=>x&7)];
-for(let t=1;t<K;t++){const row=new Uint8Array(K-t);for(let i=0;i<K-t;i++){ar[i]=Math.abs(ar[i]-ar[i+1]);row[i]=ar[i]&7;}rows.push(row);}
-const stats=[];
 for(const parity of [2])for(const M of [8]){
  const mask=M-1;let A=new Int16Array(K).fill(30000),B=A.slice(),D=B.slice(),skipn=0;
  const send=(arr,i,j,c,a,b,v,source)=>{if(((a-b)&mask)===c)arr[i]=Math.min(arr[i],v+(c+b-a)/M+(source&&b===0?1:0));if(((b-a)&mask)===c)arr[j]=Math.min(arr[j],v+(c+a-b)/M+(source&&a===0?1:0));};
@@ -173,8 +134,8 @@ for(const parity of [2])for(const M of [8]){
  if(g&&true){
  let a=g[i]&mask,b=g[i+1]&mask,d=g[i+2]&mask;
  const e=(a-b)&mask,f=(b-d)&mask,er=(b-a)&mask,fr=(d-b)&mask;
- if(e!==er&&f!==fr&&((e===aa&&f===bb)||(er===aa&&fr===bb))){
-   send(D,i,i+2,c,a,d,v,t===2);skipn++;continue;
+ if(choices[t][i]){
+   if(exact[t][i]!==Math.abs(exact[t-2][i]-exact[t-2][i+2]))throw Error('contraction');send(D,i,i+2,c,a,d,v,t===2);skipn++;continue;
  }
  }
  send(B,i,i+1,c,aa,bb,v,t===1);
@@ -186,7 +147,7 @@ for(const parity of [2])for(const M of [8]){
  if(Math.floor((H-(a[i]&mask))/M)>A[i])mandatory++;
  }
 
-const base=a.map(x=>(x&mask)||M), q=a.map((x,i)=>(x-base[i])/M), allowed=A.map((x,i)=>x-(base[i]===M?1:0));
+if(fail!==0)throw Error('allowances');const base=a.map(x=>(x&mask)||M), q=a.map((x,i)=>(x-base[i])/M), allowed=A.map((x,i)=>x-(base[i]===M?1:0));
 const need=a.map((x,i)=>+(Math.floor((H-(x&mask))/M)>A[i]));
 const pos=Array.from({length:need.lastIndexOf(1)+1},(_,i)=>i).filter(i=>need[i]||q[i]);
 const oldQ=q, oldN=need, oldA=allowed;
@@ -215,5 +176,5 @@ for(let j=last-1;j>=0;j--){n+=need[j];if(d[j]+n<best){best=d[j]+n;end=j;all=mask
 let gaps=0,anchors=0;
 for(let j=end;j>0;j=prev[j]){anchors++;gaps+=mix[j];}
 let suffix=need.slice(end).reduce((a,b)=>a+b,0);
-const expected=(1n<<9n)|(((1n<<26n)-1n)<<11n); if(best!==57||all!==expected) throw Error("anchor spectrum");}}
+if([best,mandatory,skipn].join()!=="138,224,8")throw Error("screened contraction");}}
 ~~~
