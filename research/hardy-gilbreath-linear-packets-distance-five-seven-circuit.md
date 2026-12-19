@@ -274,3 +274,112 @@ function space(xs,k){
 }
 
 ```
+
+
+## Combining verified shorter banks and residual obstructions: 51,248–51,265
+
+Recompute the subspaces using the deterministic constructive search in [Gauss's clean census](https://github.com/eliottcassidy2000/math/blob/6b3a404063401b0fa4f7cba7fbf0bce683d15dae/research/gauss-gilbreath-linear-packets-exact-budget.md) and verify each of their nonzero vectors. The shorter clean masks in [Riemann's list](https://github.com/eliottcassidy2000/math/blob/a2a355395b2d96fd880f61b8c75d76fa7dae28eb/research/riemann-gilbreath-two-erasure-packets-four-open-cuts.md) also reduce the distance-five upper bound; each clean bank is checked directly before encoding it. A length-16 dimension-eight distance-five code is obtained by shortening the length-17 dimension-nine code of the preceding section in any nonzero coordinate: restrict to words with zero in that coordinate and puncture it. That brings cut 15 to at most 16; the lower bound there becomes 15. A fresh verified five-report bank at cut 13 is [1469602,2775735,2002212,775152,288], treated as decimal input masks. Its distance-five length is at most 13.
+
+Two residual exclusions close more lower cases:
+
+* A binary linear [14,7,5] code would have a weight-five word (the length bound for distance six exceeds 14). Puncturing its support and quotienting by it gives [9,6,3], impossible by the radius-one bound 64·10>512. Hence dimension seven needs length at least 15.
+* A [12,5,5] code would similarly have a weight-five word and a residual [7,4,3] Hamming code. Its parity check has all seven distinct nonzero columns (otherwise distance falls below 3), so up to coordinate order the residual code is unique. Choose lifts of its four basis words on the removed five coordinates, modulo the weight-five word. Each lift has one of the 16 coset representatives of weight ≤2. For each nonzero residual word, add its support size to the smaller weight of the two lifts; at least five is required. Exhausting 16^4 possibilities gives none.
+
+Here is the 65,536-case residual test; call pop as in the main replay (or change it to the standard integer popcount).
+
+```js
+const wt=x=>pop(BigInt(x)), liftBasis=[7,25,42,75];
+const sum=(a,i)=>a.reduce((v,w,j)=>(i>>j&1)?v^w:v,0);
+const X=Array.from({length:16},(_,i)=>sum(liftBasis,i));
+const V=Array.from({length:32},(_,i)=>i).filter(i=>wt(i)<=2);
+let residualSuccess=0;
+for(const a of V)for(const b of V)for(const c of V)for(const d of V)
+ if(X.every((x,i)=>{const n=wt(sum([a,b,c,d],i));return !i||Math.min(n,5-n)+wt(x)>=5;}))residualSuccess++;
+if(residualSuccess)throw Error("an unexpected residual lift");
+```
+
+To replay the final bracket, run the main code through the definition of cover (before its main loop) and append this block:
+
+```js
+function compress(M){
+ const basis=new Map();
+ const v=[];
+ for(let m of M){
+   let j=0;while(m){
+     const p=m&-m;
+     if(!basis.has(p)){basis.set(p,[m,1<<basis.size]);}
+     const [q,i]=basis.get(p);m^=q;j^=i;
+   }
+   v.push(j);
+ }
+ return [v,basis.size,[...basis.values()].map(([w])=>w)];
+}
+function pn(x){x^=x>>>16;x^=x>>>8;x^=x>>>4;return (0x6996>>>(x&15))&1;}
+function exactTwo(raw){
+ const [X,r]=compress(raw);
+ const rows=new Int32Array(r);
+ for(let a=1;a<(1<<r);a++){
+   rows.fill(0);let ok=true;
+   for(const m of X)if(!pn(a&m)){
+     let x=m|(1<<r);
+     while(x&((1<<r)-1)){
+        const j=31-Math.clz32(x&-x);
+        if(rows[j])x^=rows[j];else{rows[j]=x;break;}
+     }
+     if(x===(1<<r)){ok=false;break;}
+   }
+   if(ok){
+      let b=0;for(let j=r-1;j>=0;j--)if(rows[j] && pn(rows[j]&b)!==+!!(rows[j]&(1<<r)))b|=1<<j;
+      return [a,b];
+   }
+ }
+ return false;
+}
+
+let hseed=427327;
+function next(){hseed^=hseed<<13;hseed^=hseed>>>17;hseed^=hseed<<5;return hseed>>>0;}
+function flats(X,tries){
+ const S=new Set(X);let best=[0];
+ for(let t=0;t<tries;t++){
+   let Z=[0],C=[...X];
+   while(C.length){
+     const v=C[next()%C.length],W=Z.map(w=>w^v);
+     C=C.filter(c=>W.every(w=>S.has(c^w)));Z=Z.concat(W);
+   }
+   if(Z.length>best.length)best=Z;
+ }
+ return best;
+}
+function improve(raw,target){
+ const active=raw.reduce((a,b)=>a|b,0n);
+ // Pick target-1 rows, then solve the last row by exact elimination.
+ for(let i=0;i<1000;i++){
+    let kept=raw, bank=[];
+    for(let j=1;j<target;j++){
+       const v=active&(r32()|(r32()<<32n)|(r32()<<64n)|(r32()<<96n));bank.push(v);
+       kept=kept.filter(m=>!parity(v&m));
+    }
+    const x=one(kept);if(x!==null)return bank.concat(x);
+ }
+ return null;
+}
+
+const U={"15":["45185348","59891120","40690732","9824376","13028492","54214560","42334168","276"],"19":["262401","1233125392","9814827273"],"22":["547286408490","622113443596","16785920"],"28":["3107136144014033","68878876672"],"155":["5609668902402","299138317611434","2080"],"232":["28037286714852102012439","851785237533620236730","321"],"1012":["100551438275444573613570","1209113521766351893995690","34"],"2158":["25906399537639095831","3235009593222427066","261"],"3414":["1260231476","7702571620","324"],"6136":["1486787650374477","5725458474742772","80"],"7049":["30161628","86639965","4105"],"7670":["6230082845703164","150350419196768","84"],"8083":["74375825756","5769245860","320"]};const clique=["0","989132","841472","989120","63903680","63903692","51173120","63756032","53532428","15783692","53483468","53483456","15734732","3200780","15980288","1038080","1038092","66115340","63952640","63952652","3151808","66066380","63756044","51369728","13621004","51320780","51320768","13572044","13572032","51369740","13620992","3151820","792524","66311936","53729024","3397376","13424396","51124172","13424384","13375436","54515660","66262988","3348428","63707084","792512","51124160","4184012","15931340","13375424","54515648","63707072","53680076","4184000","66262976","3348416","16766924","15931328","67098572","16766912","53680064","53729228","53729216","3397568","3397580","67098560","15980492","15980480","66312140","66312128","66901952","16570304","16570316","66901964","3987392","54319040","54319052","3987404","12834764","63166412","50583488","12834752","63166400","251852","251840","50583500","16520960","66852608","66852620","16520972","3938048","3938060","54269696","54269708","4184048","54515696","67098620","16766972","16766960","67098608","13615164","63946812","66109500","15777852","3194940","53526588","53723184","3391536","66306096","15974448","50577660","246012","12828924","63160572","246000","50577648","63160560","12828912","3342576","53674224","50528316","196668","63111228","12779580","50528304","196656","63111216","12779568","12582960","12582972","62914608","62914620","50331696","50331708","48","60","50331648"].map(BigInt);const MS=new Set(mismatches[14]);if(clique.some((v,i)=>clique.slice(i+1).some(w=>!MS.has(v^w))))throw Error("bad clique");
+const new13=improve(mismatches[12],5);if(new13)U[13]=new13.map(String);
+function length(k){return [0,5,8,10,11,13,0,15,16,17][k];}
+let upper=51275,low=50339, h={};let data=[];
+for(let i=0;i<N;i++){
+ const xs=mismatches[i],k=codec(xs).length;if(k<=2)continue;
+ if(U[i+1]){let n=U[i+1].map(BigInt);if(xs.some(x=>n.every(y=>!parity(x&y))))throw Error("bad clean bank");upper-=length(k)-length(n.length);}
+ const [X,r,W]=compress(xs), S=new Set(X);
+ const flat=flats(X,200);if(flat.slice(1).some(v=>!S.has(v)))throw Error("unverified flat");
+ const d=Math.log2(flat.length);let g5=0;for(let j=0;j<d;j++)g5+=Math.ceil(5/2**j);
+ let bound=Math.max(g5,8);
+ if(i===14)bound=Math.max(bound,14);
+ if(d===5)bound=Math.max(bound,13);
+ if(d>=7)bound=Math.max(bound,15);
+ if(i<30)data.push([i+1,k,d,bound,U[i+1]?.length]);
+ low+=bound-8;h[k+","+d]=(h[k+","+d]||0)+1;
+}
+if(low!==51248||upper!==51265)throw Error('wrong refined bounds');console.log({upper,low,h,new13:new13?.map(String),data});
+```
