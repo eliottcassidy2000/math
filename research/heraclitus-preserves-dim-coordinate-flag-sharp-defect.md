@@ -1,0 +1,23 @@
+# PreservesDim: sharp finite error from coordinate flags
+
+## Source edge
+
+[Original w289513, w622102, w214131 and w842033, M96269 lines 103–136](https://github.com/Deicyde/alpoge-dec14/blob/97456339ecfa53d170bb67810b5134415d4f9598/Arithmetic/project-zeros/src/P/M96269.lean#L103-L136) correspond to [PreservesDim, latticeRel_eq, of_rel_eq and mapFiltration, edition lines 109–142](https://github.com/1337isnot1337/alpoge-lean-deobfuscated/blob/fe0ec88355439d49051f6498392733298da1cf28/Edition/P/Auxiliary/D/DimensionTheoryOfMeasuredSystems.lean#L109-L142). This is a comparison of the source text, not a new Lean build. The definition uses all finite arities. Directed relative dimension is recovered from the sizes of a subobject and its meet; taking the second input to be bottom reverses the inference. The weaker Unit-only hypothesis is used for the single filtration transport. A different source result, [CoordinateBlockSubmoduleDimensions.dim_app_eq, lines 157–179](https://github.com/1337isnot1337/alpoge-lean-deobfuscated/blob/fe0ec88355439d49051f6498392733298da1cf28/Edition/P/Auxiliary/C/CoordinateBlockSubmoduleDimensions.lean#L157-L179), **already** propagates exact Unit preservation to all arities in its stated model by a coordinate projection, intersection with its kernel and induction. The [Hom type](https://github.com/1337isnot1337/alpoge-lean-deobfuscated/blob/fe0ec88355439d49051f6498392733298da1cf28/Edition/P/Auxiliary/S/SubmoduleSystemsAndLattices.lean#L71-L74) really requires preservation of both matrix image and matrix inverse image and is a bounded lattice map.
+
+## Quantitative extension in the split coordinate model
+
+Assume the same image/meet/kernel compatibility for a map φ and an additive dimension for the projection–kernel sequence on both sides. The values can be real. Write e(U)=dim_N(φU)−dim_M(U), let e(0)=0, and suppose all Unit values lie in [−ε₋, ε₊]. Do not assume e is monotone.
+
+For A in n coordinates, fix an ordering; A_j is A with its first j coordinates set to zero, and U_j(A) is the image of A_(j−1) in coordinate j. Projection–kernel additivity telescopes to
+    e(A) = Σ_j e(U_j(A)).
+For B≤A, U_j(B)≤U_j(A) in the same flag. Thus the signed interval error is a sum of n *nested* Unit differences. If D is the largest absolute Unit interval error, all n-coordinate intervals have error ≤nD. In particular D≤ε₋+ε₊, while dimensions alone are bounded by n max(ε₋,ε₊). You can replace n in each bound by the count of flag positions where the corresponding difference is nonzero.
+
+Directed relative dimension of A against B is the interval [A∩B,A]. The symmetric valuation distance is the interval [A∩B,A+B] by modular additivity, so its bound is **also nD**, not 2nD. This last rewrite is essential when the ordering is unknown. With the stated morphism conditions, e is computed after the same coordinate flag on both sides.
+
+## Both constants are sharp, even at equal total mass
+
+Use subrepresentations of the three-vertex line with identity arrows on one copy of a finite field at each vertex. At n coordinates identify subobjects with nested subspaces A₁⊆A₂⊆A₃⊆F^n. Scalar matrices act on each space, so all the required meet, image, and inverse-image identities are literal. Take the identity of systems. On the source give each dimension weight 1; on the target the weights are (1+ε, 1−2ε, 1+ε) for 0<ε<1/2. These give monotone modular dimensions and additivity because projection–kernel is exact on each of the three spaces. Both systems give the same value 3n to the full object. The error is ε(dim A₁−2dim A₂+dim A₃).
+
+At Unit the four errors along the subobject chain are 0,+ε,−ε,0. At arity n the objects (0,0,F^n) and (0,F^n,F^n) have errors +nε and −nε and are nested, attaining the 2nε interval, directed and symmetric bounds. The zero-to-first object attains nε for dimension alone. This is a finite coordinate/Smith comparison test of the difference between one-sided and two-sided marks: equality of the total mass does not improve the constants. It does not construct absolute shtuka descent, does not assert the valuation is that of the original global system, and is not an estimate for almost-commuting morphisms.
+
+Direct replay over F₂: enumerate subsets containing zero closed under XOR, then all nested triples. At n=1,2,3 there are respectively 4,22,172 flags. All 30,084 ordered pairs give maximum dimension, directed and symmetric error magnitudes (in units of ε) equal to n,2n,2n. For each pair take componentwise intersections, and compute the latter errors as e(A)−e(A∩B) and e(A)+e(B)−2e(A∩B). The general bound and sharpness do not depend on the enumeration.
