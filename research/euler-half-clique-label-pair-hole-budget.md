@@ -1,0 +1,11 @@
+# A sharp aggregate hole budget for multipartite clique restrictions
+
+The [punctured multipartite bank](half-clique-punctured-multipartite-bank-permutation-repair.md) controls holes incident to an individual physical cell. There is a different, sharp test in the opposite direction, which allows arbitrarily many holes at one cell.
+
+On the t shores, retain one cell per source label per shore as before. Project each hole between two distinct labels i,j onto the unordered label pair {i,j}, keeping the multiplicity b_ij of physical placements. For any chosen t-set S of labels, put B(S)=sum_{i<j in S} b_ij. A hole-free placement exists if B(S)<t(t−1). At equality a hole-free placement exists exactly when *two distinct holes specify compatible placements*, meaning their partial assignments agree wherever either specifies the same label or the same shore. In fact:
+- each hole forbids exactly (t−2)! of the t! bijections, so below the budget not all can be forbidden;
+- at equality all can be forbidden only by a partition of the bijections into hole events, or equivalently by pairwise incompatibility; compatibility is exactly when the intersection is nonempty (complete the partial injection arbitrarily).
+
+Thus the same monotone reduction to t-clique works whenever this test passes for every S. A convenient global corollary is that at most one hole per unordered label pair always works, regardless of physical cell degree. At most two per pair also works if each t-set either has a deficient pair or has two compatible holes. For example, placing two holes per label pair always on the same two fixed shores fails: whichever two labels land in those shores determine a hole. It attains the exact aggregate threshold, and shows where the correlations matter. By contrast a star of holes from one physical cell can pass even with degree of order the full bank size, provided its other endpoints have distinct labels and all other pairs are clean. This is why the aggregate and per-cell criteria are complementary rather than equivalent.
+
+These statements count physical placements, not just the number of source pairs affected. They do not guarantee a bank in every negative support graph, or settle the general circuit problem.
