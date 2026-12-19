@@ -14,3 +14,15 @@ for(const [width,end,bank] of [[26,189,9880],[27,134,19760],[28,134,39520],[29,7
 ```
 
 This excludes a larger cylinder of sample words; it does not settle width-29 optimal density, singleton balance, or aperiodicity.
+
+
+## Shift the starting mark before widening
+
+Within the same word, skipping 15 gaps drops the width-27 certificate from 134 to 88 samples, giving the shorter forbidden factor `3411341134244141341113424` (24 gaps and 90 samples including both marks). This is a fresh unrestricted start at the new phase, not an inference from a failure on a longer cone. Skipping 4, 8, 12, 13, 14, 15 gaps gave failures at 121, 110, 94, 92, 90, 88 respectively. Skipping 16 instead gave failure at 139, so the extra shortening is not monotone. These cuts overlap but should be tested independently in the gap graph.
+
+```js
+const w="411341113414111341134113424414134111342441413";
+const u=w.slice(15)+w.slice(0,15);
+const r=hybrid(27,u,0,32,88);
+if(r.n!==88||r.C[0]!==7088||r.C.slice(-4).join()!=="2911,3426,4026,0")throw Error("shifted cut");
+```
