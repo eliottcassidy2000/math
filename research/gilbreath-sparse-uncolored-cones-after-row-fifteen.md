@@ -16,7 +16,7 @@ Conversely any policy reproducing every reference support has those same earlier
 | 2 | 3,760 |
 | 3–5 | 2,254 |
 | 6–10 | 516 |
-| 11–15 | 205 |
+| 11–15 | 165 |
 | 16 | 30 |
 
 Only 12 cells on the wall need depth greater than two. The others are named off-wall cells; using a high depth merely on the wall loses information. Summing the scheduled depths (a bookkeeping proxy, not a runtime bound) gives 1,083,817 instead of 8,599,536 at uniform depth sixteen, about 12.6%. The normal replay performs 16,438 nontrivial cone searches; the optional Node.js `--audit` flag reruns the full census and checks the exact schedule.
