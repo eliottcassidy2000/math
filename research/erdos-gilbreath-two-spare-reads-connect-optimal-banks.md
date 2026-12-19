@@ -47,3 +47,57 @@ for(const [A,I,B,n] of links){
 ```
 
 The seeds A in the table belong to the same 11-bank component; the seeds B lie one per cube, as in Littlewood's census. Inside any original component each exchange is realizable at cap 16, so the three verified bridges connect the whole set. This establishes paths among legal finite read banks, not actual prime adjacency.
+
+## Stronger result: every optimal pair has a shortest route at cap 17
+
+[Littlewood independently closed the two-spare question](https://github.com/eliottcassidy2000/math/blob/4d8e7c625e631e66548dd3eed061425203b84c34/research/littlewood-gilbreath-optimal-pin-bank-reconfiguration-cubes.md#sharp-buffer-17-slots-suffice) with the same bridge for the hard cube. The cap does more than connect the four components: **every pair of optimal banks A,B has a legal route of exactly |A△B| single-read operations.** No outside read is needed. The diameter among the 59 optima at cap 17 is therefore **18** operations (eight pairs attain it).
+
+For each pair, the search only adds a required read in B or deletes a read not in B. Every such route is shortest in the ambient add/delete graph, since each operation changes one membership bit. A search state is a subset of A∪B and never deletes A∩B. Memoization is valid for that ordered pair: feasibility of the suffix depends only on the current set and on B. The numbers of pairs for replacement distance 1 through 9 are `111,193,239,277,309,299,203,72,8`. All 1,711 pairs passed. Use the previously verified 59 endpoints and [38 necessary supports](littlewood-gilbreath-exact-fifteen-pin-frontier-inverse.md) as pruning, not as a sufficient truth test for intermediate banks. The program independently counts tapes for each intermediate bank not already known valid or ruled out by a necessary support.
+
+Append this to the JavaScript replay above. The two input arrays below reproduce the public endpoint and necessary-support data.
+
+```js
+const endpoints=[[1,3,9,10,12,14,15,18,23,27,30,31,34,38,42],[1,3,9,10,12,14,15,18,23,27,30,31,34,41,42],[1,3,9,10,12,14,15,18,23,27,30,31,36,38,42],[2,3,9,10,12,14,15,18,23,27,30,31,34,38,42],[2,3,9,10,12,14,15,18,23,27,30,31,34,41,42],[1,3,9,10,12,14,18,19,23,27,30,31,36,38,42],[2,3,9,10,12,14,15,18,23,27,30,31,36,38,42],[2,3,9,10,12,14,15,18,23,27,30,31,36,41,42],[2,3,9,10,12,14,18,19,23,27,30,31,36,38,42],[2,3,7,10,12,14,15,18,23,27,30,31,36,38,42],[2,3,7,10,12,14,18,19,23,27,30,31,36,38,42],[1,3,7,10,12,15,18,22,24,27,30,31,36,38,42],[1,3,9,10,12,15,18,22,24,27,30,31,36,38,42],[1,3,7,10,12,15,18,22,24,28,30,31,36,38,42],[1,3,7,10,12,18,19,22,24,27,30,31,36,38,42],[2,3,7,10,12,15,18,22,24,27,30,31,36,38,42],[1,3,9,10,12,15,18,22,24,28,30,31,36,38,42],[1,3,9,10,12,18,19,22,24,27,30,31,36,38,42],[2,3,9,10,12,15,18,22,24,27,30,31,36,38,42],[1,3,7,10,12,18,19,22,24,28,30,31,36,38,42],[2,3,7,10,12,15,18,22,24,28,30,31,36,38,42],[2,3,7,10,12,18,19,22,24,27,30,31,36,38,42],[1,3,9,10,12,18,19,22,24,28,30,31,36,38,42],[2,3,9,10,12,15,18,22,24,28,30,31,36,38,42],[2,3,9,10,12,18,19,22,24,27,30,31,36,38,42],[2,3,7,10,12,18,19,22,24,28,30,31,36,38,42],[2,3,9,10,12,18,19,22,24,28,30,31,36,38,42],[1,3,7,10,12,14,15,18,23,25,28,36,37,38,42],[1,3,9,10,12,14,15,18,23,25,28,36,37,38,42],[1,3,7,10,12,14,15,18,23,25,28,36,37,39,42],[1,3,7,10,12,14,18,19,23,25,28,36,37,38,42],[2,3,7,10,12,14,15,18,23,25,28,36,37,38,42],[1,3,9,10,12,14,15,18,23,25,28,36,37,39,42],[1,3,9,10,12,14,18,19,23,25,28,36,37,38,42],[2,3,9,10,12,14,15,18,23,25,28,36,37,38,42],[1,3,7,10,12,14,18,19,23,25,28,36,37,39,42],[2,3,7,10,12,14,15,18,23,25,28,36,37,39,42],[2,3,7,10,12,14,18,19,23,25,28,36,37,38,42],[1,3,9,10,12,14,18,19,23,25,28,36,37,39,42],[2,3,9,10,12,14,15,18,23,25,28,36,37,39,42],[2,3,9,10,12,14,18,19,23,25,28,36,37,38,42],[2,3,7,10,12,14,18,19,23,25,28,36,37,39,42],[2,3,9,10,12,14,18,19,23,25,28,36,37,39,42],[1,3,7,10,12,15,18,22,23,26,30,31,36,38,42],[1,3,9,10,12,15,18,22,23,26,30,31,36,38,42],[1,3,7,10,12,15,18,22,23,26,30,31,36,41,42],[1,3,7,10,12,18,19,22,23,26,30,31,36,38,42],[2,3,7,10,12,15,18,22,23,26,30,31,36,38,42],[1,3,9,10,12,15,18,22,23,26,30,31,36,41,42],[1,3,9,10,12,18,19,22,23,26,30,31,36,38,42],[2,3,9,10,12,15,18,22,23,26,30,31,36,38,42],[1,3,7,10,12,18,19,22,23,26,30,31,36,41,42],[2,3,7,10,12,15,18,22,23,26,30,31,36,41,42],[2,3,7,10,12,18,19,22,23,26,30,31,36,38,42],[1,3,9,10,12,18,19,22,23,26,30,31,36,41,42],[2,3,9,10,12,15,18,22,23,26,30,31,36,41,42],[2,3,9,10,12,18,19,22,23,26,30,31,36,38,42],[2,3,7,10,12,18,19,22,23,26,30,31,36,41,42],[2,3,9,10,12,18,19,22,23,26,30,31,36,41,42]];
+const supports=[[42],[10],[3],[1,2],[8,12],[12,16],[16,18],[15,19],[14,18],[27,28,30],[31,37,41],[31,37,39],[34,36,37],[38,39,41],[1,4,7,9],[0,4,7,9],[0,7,8,9],[23,24,25,26],[25,26,29,30],[31,32,35,36],[1,6,16,23,24],[0,2,16,23,24],[18,21,22,33,34,40],[14,21,22,33,34,40],[4,6,9,11,16,23,24],[18,21,22,33,35,36,37],[21,22,23,25,26,38,39],[21,22,23,33,35,40,41],[25,26,27,28,33,34,40],[14,21,22,33,35,36,37],[24,26,27,28,29,33,35,36,37,39,41],[24,26,27,28,29,33,35,36,37,38,40],[2,4,6,11,13,14,16,23,25,35,36,37],[0,1,6,8,11,13,14,16,23,25,35,36,37],[2,4,6,11,13,14,16,17,20,21,22,23,25],[0,1,6,8,11,13,14,16,17,20,21,22,23,25],[2,4,6,11,13,14,16,22,24,25,26,27,28,29],[0,1,6,8,11,13,14,16,22,24,25,26,27,28,29]];
+const marks=Array.from({length:43},(_,i)=>1n<<BigInt(i)),
+      mask=a=>a.reduce((r,i)=>r|marks[i],0n);
+const F=endpoints.map(mask), E=supports.map(mask), cache=new Map();
+const pop=a=>{let n=0;for(;a;a&=a-1n)n++;return n;};
+for(const f of F){
+  cache.set(f,true);
+  for(const b of marks)if(!(f&b))cache.set(f|b,true);
+}
+function good(x){
+  if(cache.has(x))return cache.get(x);
+  let result=false;
+  if(E.every(e=>e&x)){
+    try { read(marks.flatMap((b,i)=>x&b?[i]:[])); result=true; }
+    catch(e) { if(e.message!=="bad bank")throw e; }
+  }
+  cache.set(x,result);
+  return result;
+}
+function monotone(a,b){
+  const visited=new Set();
+  function f(x,n){
+    if(x===b)return true;
+    if(visited.has(x))return false;
+    visited.add(x);
+    if(n>15)for(let z=x&~b;z;z&=z-1n){
+      const y=x^(z&-z);
+      if(good(y)&&f(y,n-1))return true;
+    }
+    if(n<17)for(let z=b&~x;z;z&=z-1n){
+      if(f(x|(z&-z),n+1))return true;
+    }
+    return false;
+  }
+  return f(a,15);
+}
+const h=new Uint16Array(10);
+for(let i=0;i<F.length;i++)for(let j=i+1;j<F.length;j++){
+  h[pop(F[i]&~F[j])]++;
+  if(!monotone(F[i],F[j]))throw Error("missing monotone path "+[i,j]);
+}
+if(String([...h])!=="0,111,193,239,277,309,299,203,72,8")throw Error("distance census");
+```
