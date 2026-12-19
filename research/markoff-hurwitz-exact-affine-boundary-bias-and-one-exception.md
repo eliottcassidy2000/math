@@ -28,9 +28,19 @@ Assume n≥2 and all other power maps are bijective. Let μ(t) count the nonzero
 
 In particular, at n=3 and j=1 with t≠0, the deficit is q−1−qΔ. Over F₇ with exceptional exponent 2 this is −1 at t=1 but +13 at t=3. A single square-valued term can therefore reverse the all-unit sign. The coefficient of Δ also displays exactly how moving the marked term changes the boundary.
 
+## Arbitrary exceptional powers, provided one permutation power remains
+
+For each exceptional slot i define the signed additive distribution (D_i=mu_i-1_{F_q^*}), where μ_i is its nonzero-input value distribution including the coefficient. Its total mass is zero. Expand each pure-sum convolution as a permutation baseline plus marked exceptional pieces. For any nonempty set S of exceptional slots, let j=max S and let (D_S) be the additive convolution of its signed distributions. The exact correction to the all-unit affine deficit is the sum over S of
+
+    −(−1)^(j−|S|) · (q^(n−j)+q(−1)^(n−j))/(q+1) · D_S(t).
+
+Indeed the contribution vanishes on prefixes before j; on prefix k≥j it is (−1)^(k−|S|)D_S(t), because every unmarked nonzero permutation convolution negates a mass-zero input. The affine pure sum stays q^(n−1) by the remaining permutation coordinate. Subtract the full torus pure count and add the first-zero weights as before. The interaction knows exactly the **last exceptional index**, not just the number of exceptional powers. Unlike the [quadratic chord interaction](./chord-cap-coupled-switch-interaction-and-finite-triple-exclusion.md), higher marked interactions need not vanish.
+
+The prior [permutation-power bias and coefficient-average result](https://github.com/eliottcassidy2000/math/blob/2e732cf96025925ea4e30bfea0c7434e9d4b24c6/research/triangular-markoff-affine-deficit-permutation-powers-and-reversal.md) is consistent with this expansion: averaging a nonzero exceptional coefficient makes its signed distribution zero, so independent averaging cancels all nonempty S. The expansion also records the individual coefficients and the behavior at zero constant, which an average would lose.
+
 ## Replay
 
-For the witness and the exact census, use the prefix-product torus change y_i=x₁⋯x_i. Take F=Σ(x₁⋯x_i)^e_i−t−b x₁⋯x_n and G=Σy_i^e_i−t−b(y₁⋯y_{n−1})^(q−1)y_n. It is a bijection on the torus and its prefix forms are likewise transported. For e=(2,1,5), q=7, b=2, the two affine counts (F,G) are (46,45) at t=1 and (34,47) at t=3; the two torus counts agree and are 28 in both cases. The checks below cover 936 parameter instances, including both b=0 and a genuine mixed term.
+For the witness and the exact census, use the prefix-product torus change y_i=x₁⋯x_i. Take F=Σ(x₁⋯x_i)^e_i−t−b x₁⋯x_n and G=Σy_i^e_i−t−b(y₁⋯y_{n−1})^(q−1)y_n. It is a bijection on the torus and its prefix forms are likewise transported. For e=(2,1,5), q=7, b=2, the two affine counts (F,G) are (46,45) at t=1 and (34,47) at t=3; the two torus counts agree and are 28 in both cases. The checks below cover 936 one-exception and baseline instances plus 520 subset-expansion instances, including both b=0 and a genuine mixed term.
 
 ```js
 
@@ -63,6 +73,24 @@ for(const q of [3,5,7,11,13])for(const n of [2,3,4]){
  }
 }
 console.log(tests,calc(7,[2,1,5],1,2),calc(7,[2,1,5],3,2));
+
+let extraChecks=0;
+for(const q of [3,5,7,11])for(const n of [3,4])for(let mask=1;mask<(1<<n)-1;mask++)for(let t=0;t<q;t++){
+ const e=Array.from({length:n},(_,i)=>1+((mask>>i)&1)),x=calc(q,e,t,2);
+ const c=t===0?q-1:-1;let want=-c*(q**(n-1)+(-1)**n)/(q+1);
+ for(let m=mask;m;m=(m-1)&mask){
+  let z=Array(q).fill(0);z[0]=1;let j=0,r=0;
+  for(let i=0;i<n;i++)if(m>>i&1){
+   j=i+1;r++;const D=Array(q).fill(-1);D[0]=0;
+   for(let x=1;x<q;x++)D[(x*x)%q]++;
+   z=z.map((_,k)=>D.reduce((s,d,l)=>s+d*z[(k-l+q)%q],0));
+  }
+  want-=(-1)**(j-r)*(q**(n-j)+q*(-1)**(n-j))/(q+1)*z[t];
+ }
+ if(x[1]-x[0]!==want||x[2]!==x[3])throw Error([q,n,mask,t,x,want]);
+ extraChecks++;
+}
+if(extraChecks!==520)throw Error(extraChecks);
 
 ```
 
