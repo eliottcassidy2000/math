@@ -1,0 +1,14 @@
+# An exponential convergence rate at Rule 126's actual minimum feasible cap
+
+Combining the [short deadline certificate](https://github.com/eliottcassidy2000/math/blob/08f647b5e4265c7e92354986a0688013827e3fec/research/gauss-rule126-transport-feasible-edge-modulus.md) with [Perron prefix convergence](https://github.com/eliottcassidy2000/math/blob/5446efe6236a5a65847c02734ccd02eeb214beb7/research/hadamard-rule126-transport-frontier-exponential-rate.md) gives an exponential rate *at the feasibility edge*, despite the zero-slack windows. Let b_k be the exact minimum normalized displacement at width 2^k and b the continuum minimum. Put γ=log₂(ρ/θ)=0.706676… and η=log₂ρ=1.832506…, with θ the root in (2.18,2.19) of θ⁴−θ³−3θ²+2. If F_k and F denote the least moved fractions, then
+
+    |b_k−b| = O(2^(−kγ/η)),
+    |F_k(b_k)−F(b)| = O(2^(−kγ²/η)).
+
+In particular the edge moved-fraction error is O(0.829^k). These are upper bounds, not sharp rate claims and not a claim of floor feasibility at the limiting cap.
+
+The primary prefix error argument improves directly by replacing its older cylinder bound with the [sharp uniform cylinder estimate](https://github.com/eliottcassidy2000/math/blob/763f51a85e22d605c37fb8faf2cae88946c07b24/research/euler-rule126-sharp-cylinder-exponent-alternating.md). For a level-j cylinder the finite/limit prefix estimate uses O((2/ρ)^(k−j)) times the limiting cell mass, itself O((θ/ρ)^j); at j=k the finite mass is bounded by the same envelope, by the common positive weight applied to the finite start row. Because θ>2, summing over scales gives O((θ/ρ)^k) for the CDFs of both marginals and the true common mass, using the same bounded number of sign cylinders per level as in the Perron prefix proof. Each limiting CDF has modulus O(h^γ).
+
+Conversely, each dyadic cylinder in either marginal has mass at least cρ^(−j), by the live anchor/path lower bound in the [interior modulus proof](https://github.com/eliottcassidy2000/math/blob/05670feadd4b47c70e60247da473ae05151dfa5b/research/rule126-stationary-frontier-quantitative-interior-modulus.md), so every interval of length h has mass ≥c' h^η. If a finite marginal CDF is within ε of its limit, their generalized inverse quantiles differ by O(ε^(1/η)), including at the endpoints, by the quantile sandwich between levels u−ε and u+ε of the limit. The bottleneck is the sup distance between the two respective quantiles, so its discrepancy is O(2^(−kγ/η)), allowing an additional mesh from bin conventions. Finally the short deadline certificate's bound costs O(1) times the CDF discrepancy plus the oscillations at scale 2^(−k)+|b_k−b|. The number of windows stays at most 15. The latter term dominates and is O(2^(−kγ²/η)), proving the edge estimate.
+
+Only fixed public Rule 126 families are involved. The same combination gives Hölder exponent γ for the limiting frontier along feasible caps all the way down to b, because the short certificate does not divide by slack.
