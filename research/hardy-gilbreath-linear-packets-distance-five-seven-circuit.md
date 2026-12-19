@@ -385,25 +385,37 @@ if(low!==51248||upper!==51265)throw Error('wrong refined bounds');console.log({u
 ```
 
 
-## Distance seven: no eight-report cut, all 23 triangle-free cuts need nine
 
-At required distance seven, every clean-two cut that contains a triangle needs exactly eleven reports: the pure three-circuit lower bound is ceil(3·7/2)=11, and a clean pair (a,b) gives the upper by sending a four times, b four times, and a XOR b three times. The **2,695 triangle cuts** are therefore exact. For the other **23 clean-two cuts**, exact basis enumeration finds **none fit eight and all fit nine**, including cut 3362 (which did fit six at distance five) and cut 6097. Length eight would require projection onto the nine-word circuit, so short odd dependencies can obstruct it even after the seven-circuit case passed. At length nine the possible images are complements of zero-, one-, or two-element subsets, and the same column-history search suffices.
+## Corrected distance-seven census and all-distance bounds
 
-The global distance-six bracket is **59,436–59,453**, adding exactly 8,188 to the refined distance-five bounds by [one global parity per nonempty cut](https://github.com/eliottcassidy2000/math/blob/9eda370a59d63d279fd97d0d7ac00779cb75cffd/research/cauchy-gilbreath-linear-packet-one-erasure-optimal-overhead.md#odd-to-even-distance-the-whole-surcharge-ladder), not claiming exactness for the total. For clean-two cuts the individual distance-six counts are exact.
+**Correction (Dec. 19):** An earlier distance-seven replay stored nine-bit output words in an eight-bit array. Its claimed nine-report bound at cut 6097 is false. The distance-five census and distance-six bracket used at most seven-bit words and are unchanged. The corrected distance-seven costs among clean-two cuts are **22 with nine reports, one with ten (6097), and 2,695 with eleven**. There is an exact all-distance explanation except for one residue class at cut 6097.
 
-Replay the distance-seven claim by running the main code through the definition of cover. Then append:
+At each cut let a row type be the set of discrepancy masks hit by that linear report. A nonnegative integer weighting w of the named masks, with total p and with weight at most q hit by any row type, proves n≥ceil(pd/q). A multiset of p row types, each discrepancy hit at least q times, supplies the matching encoder at d=q. The replay below checks both certificates with exact integers and checks that every prescribed row type is linear on the actual named masks.
+
+* At 21 of the 23 nontrivial triangle-free clean-two cuts, (p,q)=(5,4). At cut 3362, (p,q)=(7,6). In both cases the all-distance optimum is ceil(pd/q): write d=qk+r and concatenate k copies of the block; for r>0 puncture q−r rows in one additional block, leaving exactly r+1 rows.
+* At cut 6097, (p,q)=(13,10). Here the exact cost is ceil(13d/10) whenever d is not 3 mod 10. For residues 1–6 the base costs are 2, 3, 5, 6, 7, 8: the distance-three exception is [the five-word obstruction](https://github.com/eliottcassidy2000/math/blob/c762cf79cfd171854fcdd8667d17044fa64b65cf/research/littlewood-gilbreath-linear-packets-two-erasures-five-circuit.md); extend by parity for distances two, four and six. The distance-five exact cost is proved above. For residues 7–9 puncturing the 13-row block gives 10, 11 and 12, respectively, matching the lower bounds. Concatenation proves the all-distance assertion and leaves at most one report open at d=10k+3 (exactly five for k=0).
+* At all 2,695 triangle-containing clean-two cuts, the exact cost is ceil(3d/2) for every d: balance multiplicities among the three forms a, b, a XOR b for a clean pair a,b, and apply the triangle counting lower bound.
+
+The global distance-six bracket is still **59,436–59,453**, adding 8,188 to the refined distance-five bracket. The infinity here is in a fixed panel's coding distance, not an infinite Gilbreath statement.
+
+### Exact certificate replay
+
+Run the main program through the definition of mismatches, then append:
 
 ```js
-const seen=[];
-for(let i=0;i<N;i++){
- const xs=mismatches[i];if(!xs.length||one(xs)!==null)continue;
- const S=new Set(xs);let tr=false;
- out:for(let j=0;j<xs.length;j++)for(let k=0;k<j;k++)if(S.has(xs[j]^xs[k])){tr=true;break out;}
- if(tr)continue;
- const a=cover(xs,8,7), b=cover(xs,9,7);
- if(a.ok!==false||b.ok!==true)throw Error("unexpected cut "+(i+1));
- seen.push([i+1,a.nodes,b.nodes]);
+const cert=[[1952,4,[0,0,0,0,1,1,1,1,1,0],4,[[991,1],[959,1],[1007,1],[895,1],[767,1]],5,5],[2083,4,[1,0,0,0,0,0,1,1,1,1,0],4,[[1791,1],[2046,1],[1535,1],[1983,1],[1919,1]],5,5],[2398,4,[1,1,1,0,0,0,1,0,1,0],4,[[767,1],[1019,1],[447,1],[1005,1],[990,1]],5,5],[2400,4,[1,0,0,1,0,1,1,0,0,1],4,[[959,1],[511,1],[1018,1],[887,1],[735,1]],5,5],[2698,4,[1,0,0,1,1,0,1,1,0],4,[[495,1],[503,1],[510,1],[383,1],[447,1]],5,5],[2859,4,[0,1,1,0,1,0,1,1],4,[[191,1],[127,1],[251,1],[238,1],[221,1]],5,5],[3210,4,[1,0,0,1,1,1,1,0],4,[[247,1],[223,1],[191,1],[250,1],[111,1]],5,5],[3362,6,[1,1,0,0,1,1,1,0,1,0,1],6,[[2031,1],[1791,1],[1983,1],[2045,1],[1023,1],[2046,1],[2015,1]],7,7],[3737,4,[1,1,1,1,1,0],4,[[55,1],[47,1],[62,1],[59,1],[61,1]],5,5],[3998,4,[0,1,0,1,1,1,1,0],4,[[223,1],[247,1],[239,1],[253,1],[191,1]],5,5],[4013,4,[1,1,1,1,1,0,0],4,[[119,1],[126,1],[123,1],[111,1],[125,1]],5,5],[4074,4,[1,0,0,1,1,1,0,1],4,[[127,1],[254,1],[247,1],[221,1],[175,1]],5,5],[4773,4,[1,1,1,0,1,0,1],4,[[111,1],[126,1],[125,1],[63,1],[123,1]],5,5],[5321,4,[1,1,0,0,1,1,0,1],4,[[254,1],[127,1],[253,1],[223,1],[239,1]],5,5],[5828,4,[1,1,1,0,1,1],4,[[31,1],[62,1],[59,1],[61,1],[47,1]],5,5],[5866,4,[0,1,0,1,1,1,1,0,0],4,[[479,1],[509,1],[503,1],[446,1],[239,1]],5,5],[5920,4,[0,1,1,1,1,1],4,[[61,1],[59,1],[47,1],[55,1],[31,1]],5,5],[6089,4,[1,1,0,0,1,1,0,0,0,1,0,0],4,[[4094,1],[4093,1],[4063,1],[3823,1],[2559,1]],5,5],[6097,10,[0,1,0,0,1,0,1,0,1,0,1,1,0,3,1,3,0],10,[[98303,3],[122879,3],[112063,1],[124637,1],[130575,1],[127854,1],[125884,1],[109183,1],[114636,1]],13,13],[6767,4,[1,1,0,1,1,1,0],4,[[111,1],[119,1],[125,1],[62,1],[91,1]],5,5],[7059,4,[1,1,1,0,1,1,0,0,0],4,[[479,1],[507,1],[239,1],[446,1],[373,1]],5,5],[7295,4,[1,0,1,1,1,1],4,[[47,1],[62,1],[55,1],[31,1],[59,1]],5,5],[7596,4,[1,1,0,1,0,1,1,0],4,[[191,1],[253,1],[223,1],[238,1],[119,1]],5,5]];
+function project(xs){
+ const B=new Map(),z=[];
+ for(const v of xs){let a=v,h=0;while(a){const b=a&-a;if(!B.has(b))B.set(b,[a,1<<B.size]);const [x,w]=B.get(b);a^=x;h^=w;}z.push(h);}
+ return [z,B.size];
 }
-if(seen.length!==23)throw Error("wrong census");
-console.log(seen);
+for(const [cut,dq,dw,pq,pw,ds,ps] of cert){
+ const [z,r]=project(mismatches[cut-1]),possible=new Set();
+ for(let a=0;a<1<<r;a++){let b=0;for(let j=0;j<z.length;j++)if(parity(BigInt(a&z[j])))b|=1<<j;possible.add(b);}
+ for(const a of possible){let s=0;for(let j=0;j<z.length;j++)if((a>>j)&1)s+=dw[j];if(s>dq)throw Error('bad lower certificate');}
+ for(const [a] of pw)if(!possible.has(a))throw Error('nonlinear row type');
+ for(let j=0;j<z.length;j++)if(pw.reduce((v,[a,b])=>v+(((a>>j)&1)?b:0),0)<pq)throw Error('bad upper certificate');
+ if(dw.reduce((a,b)=>a+b,0)!==ds||pw.reduce((a,[,b])=>a+b,0)!==ps||ds*pq!==ps*dq)throw Error('certificate mismatch');
+}
+console.log(cert.map(([cut,dq,,,,ds])=>[cut,ds,dq]));
 ```
