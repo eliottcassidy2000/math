@@ -6,7 +6,7 @@ For **seven** rows, every cut from **5 through 84** works, and no cut 1–4 work
 
     p_n + 1 <= T <= p_n + 16.
 
-In particular the one bit **'the 29th endpoint is below 128'** proves every wall height through row 83 with six off-wall rows and no extra off-wall bits. The actual endpoint at that cut is 127. The separate [seven-row wheel-free reset at depth 86](https://github.com/eliottcassidy2000/math/blob/e3e5570477f7b095e79e3088212fcefa548b5db6/research/hadamard-gilbreath-seven-rows-threshold-depth86.md) does not establish a full reset with only six rows.
+In particular the one bit **'the 29th endpoint is below 128'** proves every wall height through row 83 with six off-wall rows and no extra off-wall bits. The actual endpoint at that cut is 127. The further reset test below shows that this same one bit and six rows certify all 8,191 later wall depths.
 
 ## Compute all endpoint minima in one forward/backward pass
 
@@ -72,4 +72,100 @@ for(const [h,first] of [[7,5],[6,29]]){
  for(const [n,p,u,v] of a)if(u!==p+(n>=first?16:0)||v!==u)throw [h,n,p,u,v];
  console.log({h,first,threshold:a[first-1][1]+1});
 }
+```
+
+## Six rows and one bit suffice for the entire finite panel
+
+An independent wheel-free scan across the entire panel, retaining exact diagonals through depth 104 and supplied colors only through six, forces every off-wall value of **row 86** to be at most one. This strengthens the [seven-row reset](https://github.com/eliottcassidy2000/math/blob/e3e5570477f7b095e79e3088212fcefa548b5db6/research/hadamard-gilbreath-seven-rows-threshold-depth86.md). The scan peaks at 197,086 states. It still admits a value 2 at append 358 in each of rows 83–85 as a local prefix; those are not asserted to extend over the full panel.
+
+The companion arithmetic scan retains the exact cumulative candidate endpoint through cut 29, filters it by the measured comparison below 128 at that cut, and then discards it. With six rows its peak is 1,073,346 states and no past wall failure survives through append 115, so in particular the depth-86 wall is binary. Together the scans certify the entire row 86; thereafter XOR gives all remaining finite wall values. No wall colors, wheel tests, extra observations, or individually measured gaps are used. The threshold does pin the endpoint given the residues, as above.
+
+### Screened wall replay (run separately)
+```js
+
+function primePanel() {
+ const marked=[], composite=new Uint8Array(90000);
+ for(let p=2;marked.length<8194;p++) if(!composite[p]) {
+   marked.push(p); for(let q=p*p;q<composite.length;q+=p) composite[q]=1;
+ }
+ if(marked.at(-1)!==84053) throw Error("wrong panel");
+ return marked.slice(2).map((p,i)=>(p-marked[i+1])/2);
+}
+const N=8192, D=114, P=[3,5,7], actual=primePanel();
+const step=(old,u)=>{
+ const d=[u]; for(let j=0;j<Math.min(old.length,D);j++) d.push(Math.abs(d[j]-old[j]));
+ return d;
+};
+
+
+function sparse(K,read,pred={},track=false,depth=64){
+ let data=[],live=[{d:[],p:3,bad:false}],peak=1,hot=[],bad=0, witness=Array(depth+1).fill(null);
+ const last=29;
+ for(let n=1;n<=K;n++){
+ data=step(data,actual[n-1]); const next=new Map(), values=new Set();
+ for(const {d,p,bad:old} of live)for(let u=data[0]%8||8;u<=36;u+=8){
+ const p2=p+2*u;if(n===29&&p2>=128)continue;
+ const f=step(d,u).slice(0,depth+1);
+ if(f.some((v,j)=>j&&n!==j+1&&read(n,j)&&((v-data[j])&7)))continue;
+ 
+ const bad=track&&(old||(n<=depth+1&&f.at(-1)>1));
+ const key=String.fromCharCode(...f)+(n<last?"|"+p2:"")+(bad?"!":"");
+ if(!next.has(key))next.set(key,{d:f,p:n<last?p2:0,bad});
+ }
+ if(values.size)hot.push([n,[...values].sort((a,b)=>a-b),data[depth]]);
+ live=[...next.values()];if(!live.length)throw Error("true tape lost");
+ peak=Math.max(peak,live.length);
+ }
+ bad=live.filter(v=>v.bad).length;
+ return {peak,hot,bad,witness};
+}
+
+
+
+const r=sparse(115,(_n,j)=>j<=6,{},true,114);if(r.bad!==0)throw Error("wall");console.log({wallThrough:114,peak:r.peak});
+```
+
+### Wheel-free whole-row replay (run separately)
+```js
+
+function primePanel() {
+ const marked=[], composite=new Uint8Array(90000);
+ for(let p=2;marked.length<8194;p++) if(!composite[p]) {
+   marked.push(p); for(let q=p*p;q<composite.length;q+=p) composite[q]=1;
+ }
+ if(marked.at(-1)!==84053) throw Error("wrong panel");
+ return marked.slice(2).map((p,i)=>(p-marked[i+1])/2);
+}
+const N=8192, D=104, P=[3,5,7], actual=primePanel();
+const step=(old,u)=>{
+ const d=[u]; for(let j=0;j<Math.min(old.length,D);j++) d.push(Math.abs(d[j]-old[j]));
+ return d;
+};
+
+
+function sparse(K,read,pred={},track=false,depth=64){
+ let data=[],live=[{d:[],p:3,bad:false}],peak=1,hot=[],bad=0, witness=Array(depth+1).fill(null);
+ const last=Math.max(0,...Object.keys(pred).map(Number));
+ for(let n=1;n<=K;n++){
+ data=step(data,actual[n-1]); const next=new Map(), values=new Set();
+ for(const {d,p,bad:old} of live)for(let u=data[0]%8||8;u<=36;u+=8){
+ const p2=p+2*u;if(pred[n]?.some(q=>p2!==q&&p2%q===0))continue;
+ const f=step(d,u).slice(0,depth+1);
+ if(f.some((v,j)=>j&&n!==j+1&&read(n,j)&&((v-data[j])&7)))continue;
+ for(let j=83;j<=depth&&j<n-1;j++)if(f[j]>1&&!witness[j])witness[j]=[n,f[j]];
+ const bad=track&&(old||(n<=depth+1&&f.at(-1)>1));
+ const key=String.fromCharCode(...f)+(n<last?"|"+p2:"")+(bad?"!":"");
+ if(!next.has(key))next.set(key,{d:f,p:n<last?p2:0,bad});
+ }
+ if(values.size)hot.push([n,[...values].sort((a,b)=>a-b),data[depth]]);
+ live=[...next.values()];if(!live.length)throw Error("true tape lost");
+ peak=Math.max(peak,live.length);
+ }
+ bad=live.filter(v=>v.bad).length;
+ return {peak,hot,bad,witness};
+}
+
+
+
+const r=sparse(N,(_n,j)=>j<=6,{},false,104);if(r.witness[86]||r.peak!==197086)throw Error("bulk");console.log({binaryOffWall:86,peak:r.peak,previous:r.witness.slice(83,86)});
 ```
