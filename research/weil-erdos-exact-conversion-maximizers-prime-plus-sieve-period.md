@@ -1,0 +1,21 @@
+# Exact maximum conversion probability without the full CRT period
+
+The [exact upper endpoint law](https://github.com/eliottcassidy2000/math/blob/c93563b2b5e064503b2d442899701609b2063c6c/research/erdos-growing-width-exact-maximizer-probability.md) gives the CRT probability of R_k=C_k as exp(−(1.257746887…+o(1)) k/log k). The [prime-only transfer for large deviations](https://github.com/eliottcassidy2000/math/blob/a1fd68467479d7730727a00d06d60907569c0c8d/research/weil-erdos-conversion-large-deviations-prime-only-period.md) does not give this point probability. Here the same exact-maximum frequency holds with **relative error o(1)** compared to CRT, uniformly over windows of H starts, whenever
+```
+log H − Σ_(p<k) log p  ≫  sqrt(k log k)
+```
+where the ratio on the left to the scale on the right is required to tend to +∞. In particular this holds on [X,2X) for k≤(1−ε)log X. Exact minima, which positively require many square hits rather than only excluding them, are not included.
+
+## Keep small squares and large prime marks
+
+Put y=ceil(sqrt(k log k)) and M=(∏_(p≤y,p<k)p²)(∏_(y<p<k)p). Then log M=Σ_(p<k)log p+O(y). Retain all exact maximizing residues at the small prime squares. For p>y, a local maximum requires exactly K_p=ceil(k/p) hits at p and no hits at p²: K_p<p, so the latter is achievable and the exponent is exactly K_p. Retain the maximizing p-hit counts in the base period M.
+
+Fix any admissible base residue a modulo M, and write n=a+M u. For every p>y, among the K_p positions divisible by p, a p² hit restricts u to exactly K_p distinct residues modulo p. Indeed M/p is invertible modulo p, and the consecutive quotients of the hit positions are distinct modulo p since K_p<p. Thus in this base progression the forbidden fraction is λ_p=K_p/p, independent of a. Write μ=Σ_(p>y)λ_p. Crude summation over integers already gives μ=O(k/y+log k)=O(sqrt(k/log k)). Also max λ_p=o(1). The product-model survival probability V=∏_(p>y)(1−λ_p) is therefore at least exp(−O(sqrt(k/log k))).
+
+## Count avoidance within each base progression
+
+For any subset S of the large primes, the bad residues for u modulo ∏_(p∈S)p are the Cartesian product of the K_p bad residues, and hence their interval probability is ∏_(p∈S)λ_p plus an error bounded by ∏_(p∈S)K_p/L, where L is the number of u in the progression window. In particular the error is at most k^|S|/L. Apply upper and lower Bonferroni sums at adjacent even/odd orders r with r between D sqrt(k/log k) and D sqrt(k/log k)+3. For a sufficiently large fixed D the independent-model truncation tail is bounded by μ^r/r! ≤ exp(−D' sqrt(k/log k)), with D' larger than the constant in the lower bound on V. To see this, the discrepancy between the two independent Bonferroni truncations is the elementary symmetric sum at the next order, bounded by μ^r/r!, and r!≥(r/e)^r.
+
+The aggregate interval errors up to that order are at most exp(O(r log k))/L. Here log L=log H−log M+o(1) and r log k=O(sqrt(k log k)); under the hypothesis these errors are o(V), uniformly in a. It follows that the actual fraction of surviving u in each admissible base progression is V(1+o(1)). Each progression itself occurs H/M+O(1) times, again uniformly even when the total event is rare. Summing exactly over admissible residues gives a relative 1+o(1) comparison with the full CRT probability. Import the exact endpoint constant from the previous proof.
+
+This uses the [common-window CRT mark](https://github.com/eliottcassidy2000/math/blob/836991d4c5e21e1fd74636841a68ac0841beb786/research/erdos-powerful-block-growing-marked-residue-law.md), the [limited-degree read](https://github.com/eliottcassidy2000/math/blob/a063c87b106147f9b46941c5623a1d8a397d4385/research/erdos-367-935-conversion-gaussian-fluctuations.md), and the [local/exact read distinction](https://github.com/eliottcassidy2000/abstract-structures/blob/main/concepts/exact-vs-noisy-traces/archive-notes.md). Unlike the bounded-moment Gaussian transfer, the number of prime-square exclusions used in each inclusion–exclusion term grows with k. Unlike direct CRT, their product never needs to include all squared primes at once. The result asks only about the ratio at its maximum, not about extreme powerful parts themselves.
