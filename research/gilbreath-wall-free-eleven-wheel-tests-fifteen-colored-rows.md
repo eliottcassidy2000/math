@@ -20,6 +20,10 @@ Every one of the 19 previously optimal predicate banks still works. The existing
 
 Separately applying the same prefix-32 scan to each of the 15 six-cut banks certifies their seed and early wall inputs as well. The cut and predicate sharpness statements do not prove that 15 colored rows is minimal, and they do not settle Gilbreath's conjecture on the infinite prime tape.
 
+## Allowing cut 10
+
+The [10-test optimum on cuts 1–10](https://github.com/eliottcassidy2000/math/blob/607cabe92371164a086bff13d27da72b67e7a112/research/littlewood-gilbreath-eleven-individual-wheel-tests.md) also survives the smaller color bank. Its displayed 10-predicate example (mask 149181008) certifies the same seed and all fifteen early heights by append 29, with peak 3,528 states. The tail is unchanged. The previous 61 splice witnesses match the larger color bank, so they keep ten sharp in this expanded menu. This does not census all twelve expanded-menu optima with the smaller color bank.
+
 ## Replay
 
 The prime sieve stages the observed residues. It does not supply exact gaps to either verifier or use a measured wall height. The short scan and then the independent full tail replay use the inputs stated above.
@@ -41,12 +45,12 @@ const step=(old,u)=>{
 const rejects=(p)=>P.some(q=>p!==q&&p%q===0);
 function scan(K,bank,track) {
  let data=[], live=[{d:[],prime:3,bad:false,first:[]}], max=1, row64=0;
- const last=9;
+ const last=bank>>>27?10:9;
  for(let n=1;n<=K;n++){
    data=step(data,actual[n-1]); const next=new Map();
    for(const {d,prime,bad,first} of live) for(let u=data[0]%8||8;u<=36;u+=8) {
      const p=prime+2*u;
-     if(n<=9&&P.some((q,j)=> (bank&(1<<(3*(n-1)+j)))&&p!==q&&p%q===0))continue;
+     if(n<=last&&P.some((q,j)=> (bank&(1<<(3*(n-1)+j)))&&p!==q&&p%q===0))continue;
      const f=step(d,u);
      if(f.some((x,j)=>j!==0&&n!==j+1&&((x-data[j])%8!==0))) continue;
      const danger=track&&(bad||(n<=D+1&&f.at(-1)>1));
@@ -70,6 +74,8 @@ const short=optima.filter(b=>hasSeed(scan(29,b,true)));
 if(short.length!==17||optima.some(b=>hasSeed(scan(28,b,true))))throw Error("early frontier");
 const best=46461505,early=scan(29,best,true);
 if(!hasSeed(early)||early.max!==1199)throw Error("early handoff");
+const cut10=scan(29,149181008,true);
+if(!hasSeed(cut10)||cut10.max!==3528)throw Error("cut-ten handoff");
 function firstWallParity(t,source){
  let v=0;for(let m=t;;m=(m-1)&t){v^=source[m]&1;if(!m)return v;}
 }
