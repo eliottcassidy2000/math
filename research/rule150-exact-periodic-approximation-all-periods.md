@@ -1,0 +1,13 @@
+# Rule 150 moving languages: exact periodic approximation at every period
+
+The [large-period approximation formula](https://github.com/eliottcassidy2000/math/blob/08f25e383506d6fadca93673aa5a35be5de1c705/research/rule150-moving-language-exact-periodic-approximation.md) has a finite formula that also treats every short period, including period one. The odd factor buys nothing at *any* size.
+
+Use the five phase images in [the whole-language compression](https://github.com/eliottcassidy2000/math/blob/0f0e15d798ad4b5da2bf21c65f9d75211f44202e/research/rule150-all-width-spatial-languages-five-phase-compression.md). Let P=2^e u, u odd, and put K=max(2^e,8B). Build a table of integer votes for each residue v modulo K. If v has a deterministic language, assign all 3 votes to that language. The exceptional v are precisely those with floor(v/B)≡−1 mod K/B. On each exceptional v assign 2 votes to the high language given by valuation parity log₂(K/B) mod 2 and 1 vote to the other. Let V(c,L) be the resulting vote total for language L after pooling v≡c mod 2^e. Then the exact minimum mismatch density is
+
+    1 − (Σ_(c mod 2^e) max_L V(c,L))/(3K).
+
+Output a maximizing language on each class; ties genuinely give different optima. For a bound on the allowed period, it is always optimal to take the largest power of two within the bound. No odd period beats a constant, and no mixed period beats its dyadic part. The smallest period bound achieving any chosen mismatch target therefore has no odd factor.
+
+**Proof.** For any fixed residue mod P, conditioning also on v mod K yields equally weighted v≡c mod 2^e by CRT. In an exceptional class the high time a obeys a+1=(K/B)w, where w is uniformly distributed in the 2-adic residue classes even after its residue mod u is prescribed. Thus the even/odd parity proportions of ν₂(w) are 2:1. Every other v has its high phase fixed (the eight-residue marker and the valuation below log₂(K/B) are fixed). The conditional distribution is independent of the prescribed odd residue, giving the vote rule. Allowing twice the dyadic period refines the classes and cannot hurt. If 2^e≥8B then K=2^e, there is no pooling, and the formula collapses to the previously known h/(3·2^e).
+
+For the Rule 150 singleton width-three language, the exact optimal mismatch densities for periods with dyadic parts 1, 2, 4, 8 are respectively **3/4, 13/24, 1/6, 1/24**: period one takes either density-1/4 even phase; period two takes an even phase and the largest odd phase (5/24); period four separates the two even phases and splits the odd phases into two groups, each with majority mass 1/6; period eight leaves just the high valuation class. Only moving spatial languages are considered here.
