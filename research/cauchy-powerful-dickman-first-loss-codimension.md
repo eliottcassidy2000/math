@@ -24,3 +24,9 @@ For small δ all affected Dickman arguments are in [1,2], so with x_i=(f_i(U)−
            = v_i δ^(c_i+1)/(c_i+1) + O(δ^(c_i+2)).
 
 Rates not attaining M never contribute for δ small. This proves the formula, including mixed carrier layers because only their affine rates f_i enter the calculation. It concerns the leading natural-density constant, not the maximum of a finite window.
+
+## Where the lost mass comes from
+
+In the limiting marked model, couple the caps for all active rates using the [independent conditional Dickman marks](https://github.com/eliottcassidy2000/math/blob/bc32f0c4266497372976043007fa1315eb1c8bee/research/erdos-powerful-cover-largest-prime-joint-limit.md). Conditional on failing the weakened cap with η=M−δ and letting δ→0, there is asymptotically a unique failed mark. Among the maximizing rates of smallest codimension its index i has probability proportional to v_i. For that index put S=M−f_i(U). If c>0, the ratio S/δ tends to Beta(c,2), with density c(c+1) x^(c−1)(1−x) on (0,1). For c=0 it is identically zero.
+
+To see the shape, normalize the cap mass by v_i δ^c. Its depth CDF at x in [0,1] tends to x^c. The one-mark penalty is uniformly δ(1−x)/M times 1+O(δ) on this cap, so it multiplies the limiting depth measure by 1−x, whose expectation is 1/(c+1). The pairwise penalty bound above and the conditional independence of the marks give relative probability O(δ) for two or more failed marks. A balanced segment (c=1) therefore loses points with density 2(1−x), not uniformly within the endpoint collar. Limits here take the fixed-cap density asymptotic first, then δ→0.
