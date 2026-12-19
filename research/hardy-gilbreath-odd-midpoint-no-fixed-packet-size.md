@@ -25,6 +25,14 @@ Direct bit-mask replay of inclusion-minimal failed packets, with exact cardinali
     19        0      156       243
     23        0      176      1023
 
-No other cardinality in those eight boards. At 17, {1,2,3,8} passes every triple and fails jointly; deleting 1,2,3,8 in turn leaves witness-square sets {4}, {16}, {0}, {1/2}, respectively. The exhaustive check intersected the witness masks for every subset, then tested the subsets missing a single label for minimality.
+No other cardinality in those eight boards. At 17, {1,2,3,8} passes every triple and fails jointly; deleting 1,2,3,8 in turn leaves witness-square sets {4}, {16}, {0}, {1,2}, respectively. The exhaustive check intersected the witness masks for every subset, then tested the subsets missing a single label for minimality.
 
 Consequence: as the odd comparison prime grows one cannot replace the joint gate with any fixed-size packet test, even locally on one residue board. For the prime-adjacency application one still needs the original absolute band, its near-square sieve, and actual survivor realization. This gives no bound at the prime-2 wall.
+
+## Largest inclusion-minimal packets: the earlier J−I Ferrers witness reappears
+
+[Erdős independently obtained the logarithmic minimum and a mod-59 threshold fixture](https://github.com/eliottcassidy2000/math/blob/3b855a1b87c57e6bca714a99466ece81e16a471d/research/erdos-gilbreath-odd-midpoint-packets-logarithmic-palette.md). The maximum size of an inclusion-minimal obstruction is a different question: compare the two different sizes among the minimal failures at p=17.
+
+For each label n_i of an inclusion-minimal obstruction of size k select a private witness s_i that works on the other k−1 labels. The s_i are distinct: a witness for two different deletions would work on all labels. Their joint read is exactly J−I, as in the [marked Ferrers axis test](https://github.com/eliottcassidy2000/math/blob/082afae89ee8fc35394abd612167b1e0efc52489/research/hardy-ferrers-axis-budget-and-dyadic-sandwich-pins.md). The quadratic character of s_i−n_j is −1 on the diagonal and +1 off the diagonal except at equality, which can occur at most k times. Thus the sum is at least k²−3k.
+
+The matrix M(s,n)=χ(s−n) on the whole field satisfies M^T M=pI−J. The diagonal correlation is p−1; for distinct a,b the change of variable t=(x−a)/(x−b), x≠b, runs through t≠1 and gives the correlation −1. The rows and columns sum to zero. Apply the resulting operator norm sqrt(p) to the centered indicators of the two k-element sets: the absolute sum is at most sqrt(p)·k(1−k/p). Hence every inclusion-minimal obstruction has k≤(sqrt(p)+3)/(1+1/sqrt(p)). This upper bound is unconditional on the residue board; it is not an assertion that the largest minimal size grows like sqrt(p), or that these packets appear in actual prime gaps.
