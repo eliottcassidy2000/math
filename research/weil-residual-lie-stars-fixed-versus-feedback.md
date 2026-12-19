@@ -1,0 +1,22 @@
+# Exact fixed and adaptive costs for a disjoint residual-lie star
+
+The [Gilbreath exact-row argument](https://github.com/eliottcassidy2000/math/blob/4be3010da8fc1b2e21b01f501639fe6e186f6b3c/research/gilbreath-exact-row-three-four-lie-adaptive-budget.md) gives a general accepting-path lower bound. Here is a case in which it has a closed sharp upper bound for arbitrary residual allowances, and a separate exact nonadaptive budget.
+
+There is a known reference word and s≥1 rivals. Rival i differs from the reference exactly on a nonempty named support S_i. The supports are pairwise disjoint. The reference may have t≥0 reports corrupted after the current transcript; rival i may have b_i≥0. The task is to distinguish the reference from the union of the rivals, not to identify a rival. Each physical address may be queried at most once. Reports may be arbitrary alphabet symbols. Multiple reference tapes are allowed only if they agree on all usable coordinates and have the same residual allowance (or have different residual allowances, in which case keep their maximum).
+
+If any |S_i|≤t+b_i, exact recognition is impossible, including adaptively. Otherwise the sharp budgets are
+```
+fixed:     sum_i(b_i+1) + s t
+adaptive:  sum_i(b_i+1) + t .
+```
+In particular the feedback saving is exactly (s−1)t, independently of the uneven rival budgets.
+
+**Fixed bank.** A reference and rival ball are disjoint precisely when their projected Hamming distance exceeds the sum of their radii. Necessity follows by assigning the varying positions between the two allowed error budgets; sufficiency is the triangle inequality. This gives exactly t+b_i+1 required distinct addresses in each support, and proves the impossibility statement by the same transcript construction on the full register.
+
+**Adaptive upper bound.** Process the arms in any order. In arm i keep querying unused positions of S_i until b_i+1 answers there match the reference. Then this rival has been excluded, even if others have not. If at any point the total number of nonreference responses is t+1, reject immediately. Accept after all arms are excluded. A live arm cannot run out before a decision: with |S_i|≥t+b_i+1, either it has b_i+1 references or the total already contains t+1 nonreferences. Acceptance uses at most the baseline sum plus t. Rejection uses one more nonreference reply but is missing at least one baseline reference reply from the unfinished arm, so the same bound holds. Nonreference symbols need not be the rival's symbols for the upper bound.
+
+**Adaptive lower bound.** On the all-reference branch a correct policy needs b_i+1 distinct queries in each S_i. Immediately before the final rival is eliminated, answer as that rival would and keep answering as it. The rival is still feasible, having spent exactly b_i errors by the switch. The reference remains feasible until the policy sees t+1 nonreference replies. At least sum_i(b_i+1)−1 queries occurred before the switch. This forces the matching worst-case bound without rereading a single address.
+
+For the three disjoint distance-two witnesses on exact third-row input and three initial errors, after the third-row transcript all three rivals have b_i=1 and the reference has t=3. The star restriction costs 9 adaptively and 15 for a fixed bank; that 15 counts a *restricted transcript and candidate list*, not the full fixed Gilbreath budget. The [full adaptive nine-check census](https://github.com/eliottcassidy2000/math/blob/725c641bd9bc2758711251b502761fffc8aad38e/research/shannon-gilbreath-frontier-three-error-adaptive-nine.md) proves that overlapped additional rivals do not raise the full budget in that instance. This star theorem does not certify the full four-error adaptive budget or actual prime adjacency.
+
+Three comparisons: [the two-error exact-row star](https://github.com/eliottcassidy2000/math/blob/f4d111f1ae86c6cc360cede7e81464e2d1302809/research/gilbreath-exact-row-adaptive-star-lower-bound.md) is the b_i=0 subcase; [pooled report codes](https://github.com/eliottcassidy2000/math/blob/9c191e95975dc6d8da757ed9b0bad54dc4854214/research/nemenyi-gilbreath-erasure-xor-codes-with-corrupt-check-reports.md) change the query alphabet and hence need a different bound; and [exact noiseless sparse reads](https://github.com/eliottcassidy2000/math/blob/6b630148a4e92c2542c8a90390018fbfedcce6f5/research/erdos-gilbreath-sparse-row-pin-bracket.md) have t=0 and do not gain from feedback on the reference branch.
