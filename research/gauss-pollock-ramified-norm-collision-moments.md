@@ -15,3 +15,11 @@ For a fixed center of valuation t, scaling the norm by a and translating gives a
 For a matching lower bound, take h,v both divisible by 3^m, with k≥m. For every center of valuation t with 3t<m, the forced norm N=19a²−8ha+h²+v/a has valuation 2t and leading unit 1 mod 3. Its normalized norm density is 2, and the factor 3^t from scaling cancels the probability of the center stratum up to an absolute constant. Thus D_k(h,v)≫m on a box of measure 3^(−2m). Taking m of order r gives sup_k ||D_k||_r≫r. This differs from the split norm, whose own density already grows with the number of valuation layers.
 
 **Forgetting registration.** For fixed h mod 3^k, averaging the three lifts h+j3^k translates the discrepancy row by three shifts in the T-coordinate. The polynomial in a defining V is unchanged mod 3^k; only the subtracted (h³−h)/6 can shift. Convexity preserves the upper bound, and nonnegativity of all densities preserves at least one third of the lower bound by using the j=0 translate for each h. This addresses uniformly sampled congruence data, not actual representations at a prescribed integer height.
+
+## Exact pointwise peak before forgetting registration
+
+Riemann's h=V=0 witness can be improved to the exact maximum: for k≥2 take any unit h and V=0. For centers of valuation t≥1 with t<k the forced norm is a unit with leading digit h²=1 mod 3. For unit a, complete the square:
+   
+    19a²−8ha+h² = 19(a−4h/19)² + 3h²/19.
+
+The two terms have opposite valuation parity and their leading unit digits are both 1. The norm has valuation either zero or one because h is a unit; thus it is nonzero mod 3^k for k≥2. Every center layer t<k therefore attains its maximum density contribution 4/3, and a=0 contributes 1 at V=0. The exact peak is **1+4k/3**. No target can exceed it, by the uniform bound 2 on the norm density. This sharpens the linear depth statement and is distinct from the L^r order bound.
