@@ -64,3 +64,14 @@ for(const [q,expected] of [[3,9],[9,63],[27,513],[81,4563]]){
  if(seen.size!==expected)throw Error("hidden digit count");
 }
 ```
+
+## Unregistered pair counts at every modulus
+
+Combine the ternary completion with the [binary and odd-prime tests](https://github.com/eliottcassidy2000/math/blob/ab3955c79f91c2c38f336fecec36fe0ab225dd9e/research/cauchy-pollock-shared-five-corrected-variable-norm-local-image.md). At fixed h the binary condition is T≡(h³−h)/6 mod 4. But in an unregistered pair of targets modulo 2^k, replacing h by h+2^k changes (h³−h)/6 by 2^(k−1) times an odd unit for even h and by zero for odd h, all modulo 2^k. The formula follows by expanding the cubic (at k=1 use (h+1)² directly). Thus modulo 2 there are three pairs out of four, and modulo 4 there are six out of sixteen: for the two even h classes there are two possible T classes each, while each odd h class has one. At k≥3 the extra digit is already a multiple of 4, so the proportion stabilizes at 1/4.
+
+Consequently the exact paired target fraction modulo M is the product of the following two factors, with every prime ≥5 contributing one:
+```
+v₂(M): 0 → 1, 1 → 3/4, 2 → 3/8, ≥3 → 1/4.
+v₃(M): 0 or 1 → 1, 2 → 7/9, 3 → 19/27, ≥4 → 169/243.
+```
+The product is a genuine CRT gluing statement. For a prescribed pair of classes, select the local center a, the two integer norm coordinates u,v, and the singleton c in each local solution (h is a derived sum, not globally prescribed here). Approximate these coordinates with one common integer tuple modulo a sufficiently high CRT modulus, for example 6M, to preserve the integer-valued cubic residues. Choose fixed nonzero x=2u−v and y=v, then lift a sufficiently high so its two pairs are positive, distinct and separated, and finally take c larger than the four indices. The resulting paired target residues are realized by the same five distinct nonzero terms in the two solid laws. No exact target height is preserved by these lifts.
