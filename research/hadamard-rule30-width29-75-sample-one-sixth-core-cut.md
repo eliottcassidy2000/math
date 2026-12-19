@@ -15,3 +15,5 @@ if(r.n!==75||r.C[0]!==48832||r.C.slice(-8).join()!=="3583,4029,4594,5263,6017,68
 ```
 
 Adding just this shorter factor yields 28,623 states and 50,024 edges. The maximum potential stays 35 and the tight core drops to 268 edges. The one-sixth ceiling remains unchanged, but the test removes that cycle from the finite-width relaxation. This is conditional on center alternation.
+
+Skipping eighteen gaps gives a 65-sample exclusion, `411342441413411341`, with the same unrestricted `hybrid(29,w.slice(18)+w.slice(0,18),0,24,65)` replay. The lifted bank starts with 215,392 states and ends 3599, 4033, 4596, 5263, 6017, 6817, 7842, 0. Add this factor and the already-certified [width-26 factor](https://github.com/eliottcassidy2000/math/blob/d2429c58ef1388a0fab5156b448392b8c4d8fb32/research/rule30-width26-time-upper-twenty-four-over-109.md) `111341111341134111341` in that order after the 75-sample cut. The final graph has 28,662 states, 50,091 edges, peak 35 and 203 tight recurrent edges.
