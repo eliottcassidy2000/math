@@ -60,3 +60,9 @@ for(let n=4;n<=7;n++){
  console.log(r);
 }
 ```
+
+## Counting-only lower bounds at orders six and seven
+
+Neither of these lower bounds needs the exhaustive replay. At order six there are 45 distinct four-vertex pairings to separate. A cut with smaller side two covers six; a balanced cut covers nine. Suppose a six-cut bank has b balanced cuts. Its total incidences are at most 36+3b. Every pair of distinct balanced cuts shares exactly one covered pairing: orient the two 3/3 cuts so the chosen sides intersect in one or two vertices, and use the two size-two diagonal cells of their overlap table. A fixed pairing can be separated by **at most two** balanced cuts because the two unused vertices must split one per side. Thus the balanced cuts alone generate at least binom(b,2) redundant incidences, and all six cuts cover at most 36+3b−binom(b,2), strictly below 45 for every b. Cuts with a smaller side below two have zero coverage and only worsen the estimate.
+
+At order seven there are 105 targets. An unbalanced useful cut covers at most ten and a 3/4 cut covers eighteen; a six-cut bank must therefore consist entirely of 3/4 cuts. Orient them by their size-three sides. Distinct size-three sides meet in r=0,1,2 elements. Their shared coverage is respectively 9,1,3, by choosing two vertices from each of two opposite cells in the overlap table. So the 15 pairs of cuts produce at least 15 shared incidences. If all 105 targets are covered, total redundancy is at most 108−105=3. A target covered by s≤6 cuts contributes binom(s,2)≤3(s−1) to shared incidences, giving at most nine in total. Contradiction. The K₈ affine construction supplies upper bounds for both smaller graphs by restriction.
