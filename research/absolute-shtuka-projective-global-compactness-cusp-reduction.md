@@ -1,0 +1,33 @@
+# Global compactness modulo SL₂ reduces the remaining coefficient question to lattice rows
+
+The [half-disk continuum optimum](./absolute-shtuka-projective-continuum-disk-optimality.md) leaves a possible discrete escape. There is a useful sharper dichotomy: every near-minimizing sequence is tight at scale √N in some **real** determinant-one chart. If the shortest lattice vector in that chart, multiplied by √N, tends to infinity, the half-disk coefficient is a lower bound along that subsequence. The only remaining possible improvement is a genuine **positive-spacing lattice-row limit**, with explicit primitive occupancy caps. No claim is made here that a row limit improves on, or is bounded below by, the disk.
+
+## Uniform small-determinant bound, without a coordinate bound
+
+For arbitrary distinct primitive projective integral directions, the number of unordered pairs with |det|≤D is at most 3N floor(D). Assign each pair to its longer Euclidean vector u, breaking ties consistently, and choose the sign of the other vector so det(u,v)>0. For a fixed positive integer k, the integral solutions of det(u,v)=k form a translate of ℤu, since u is primitive. The other vector has length ≤|u|; that ball meets the solution line in an interval of length at most 2|u|. There are at most three choices. Sum over u and k.
+
+Consequently for t=|det|/N the normalized count of pairs with t≤δ is O(δ), uniformly in all frames, and the integrated negative log tail past L is O(e^(−L)). Diagonal terms are omitted. In particular any sequence with the scaled pair log energy bounded above has bounded mean log^+ t, using the uniform bound on its negative part.
+
+## A single real chart makes the sequence tight
+
+In each frame choose two anchor vectors u,v with det magnitude between cN and CN, where c,C are fixed positive constants, and with each anchor's mean log^+(|det(anchor,other)|/N) bounded by a fixed constant. To choose them, first discard fewer than one quarter of the vertices by Markov's inequality on row means. Among the remaining pairs, the universal small-determinant bound rules out covering all of them by determinants below cN for c sufficiently small. The bounded positive log mean likewise rules out covering the remainder by determinants above CN for C sufficiently large. Take one surviving pair.
+
+Use a real determinant-one linear change g_N carrying that anchor pair, with suitable signs, to orthogonal axes of common length √|det(u,v)|. The coordinates of every transformed column are its two anchor determinants divided by that length, up to signs. The bounded row log means imply that for every ε>0, all but εN directions lie in a disk of radius C_ε√N in this *same* chart. This proves tightness after rescaling by √N. Real changing of coordinates preserves the pair energy but sends ℤ² to a covolume-one lattice Λ_N=g_Nℤ²; keeping that lattice is essential. Independent re-signing into a half-plane only chooses projective representatives and preserves all norms and absolute determinants.
+
+## If the normalized lattice mesh vanishes
+
+Let ℓ_N denote the shortest lattice length of Λ_N. A shortest vector is primitive and admits a completing basis vector with transverse coordinate 1/ℓ_N, and with parallel coordinate reduced to at most ℓ_N/2. Such a shortest length is bounded above by an absolute constant: the reduced completing vector is no shorter than the first, so ℓ_N²≤1/ℓ_N²+ℓ_N²/4. Hence if ℓ_N√N→∞ the fundamental mesh of Λ_N/√N tends to zero. Its covolume is 1/N.
+
+For any fixed finite set of primes, the available primitive columns in a test region avoid the zero congruence class mod p for each of those primes. Every coset of dΛ_N/√N, for fixed d, counts as area times N/d² plus o(N) in fixed test rectangles, by the shrinking mesh. Finite inclusion-exclusion thus bounds the limiting density by the corresponding finite product of (1−p⁻²); let the prime set grow to get the cap ρ=1/ζ(2). Tightness allows a probability limit, with signs taken in a fixed half-plane. The uniform negative-log estimate survives passage to weak limits by continuous cutoffs of the determinant kernel; truncating above gives a lower semicontinuity bound for the positive part. Thus the liminf pair energy is at least the limiting real energy. The [continuum disk inequality](./absolute-shtuka-projective-continuum-disk-optimality.md) applies also to tight, unbounded densities with this cap: restrict to large disks and renormalize, giving cap ρ/m for retained mass m. The continuum coefficient changes by log m, and then m→1, using integrability of the negative tail and monotone truncation of the positive part. Therefore no improvement over the disk coefficient is possible in the vanishing-mesh case.
+
+## The only remaining regime is positive row spacing
+
+If ℓ_N√N→0, rotate a shortest vector horizontal. The normalized transverse spacing between lattice rows is 1/(ℓ_N√N)→∞, so every fixed disk meets only the zero row for large N. That row has at most one primitive direction. This contradicts tightness.
+
+Otherwise take a subsequence in which ℓ_N√N tends to a positive finite limit, and write h=lim 1/(ℓ_N√N)>0. After rotating and re-signing, the limiting law is carried on rows y=jh, j=1,2,…; the zero row has zero probability. The coordinate parallel to a row has mesh ℓ_N/√N, and its fraction of allowable primitive points is φ(j)/j, since the basis coordinates (i,j) must satisfy gcd(i,j)=1. Hence its limiting (mass per unit horizontal length) density is at most
+```
+h·φ(j)/j.
+```
+In slope-like coordinates x= jh t the cap is h²φ(j), and the determinant between rows j,k becomes h²jk |t−s|. Rotations keep tightness, and finite-row interval counts justify the caps without a uniform Möbius estimate. Thus the possible lower coefficient reduces to a one-dimensional multi-row variational problem with a real spacing parameter h>0, not general lack of compactness. With the disk as an upper candidate, proving every such row law has energy at least log(π/6)−1 would settle the exact discrete coefficient.
+
+The [half-disk strip count](./absolute-shtuka-projective-primitive-disk-second-order-upper.md) controlled bounded configurations; the longer-vector line count above controls *all* frames. The [integer product HNF chart](./absolute-shtuka-projective-global-product-hnf-certificate.md) is for finite exhaustive searches and is not the compactness chart used here. The [marked lattice repair](./absolute-shtuka-nested-lattice-completion-obstruction-module.md) illustrates why forgetting the transformed lattice would erase the surviving row obstruction. No global arithmetic height implication is asserted.
