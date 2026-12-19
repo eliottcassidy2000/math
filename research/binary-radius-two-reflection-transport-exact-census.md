@@ -66,3 +66,51 @@ for(let i=-2;i<=5;i++){
 if(F!==9025920||JSON.stringify(out)!=="[[0,1,5],[-2,2,3]]")throw Error(JSON.stringify(out));
 console.log(R.counts,F,out);
 ~~~
+
+## Three aggregate probes suffice at the shortest possible span
+
+If a report gives only the total population difference of the two reflected updates on one seed, use **1011, 10011, 10111**. Vanishing on these three tests is equivalent to conservation on every finite input. The three row vectors in the table below record signed visits to nonpalindromic word pairs; the columns are represented by the smaller of the two five-bit words, written in decimal.
+
+    columns  1  2  3  5  6  7  9 11 13 15 19 23
+    1011     0  1 -1  1 -1  0  0  1 -1  0  0  0
+    10011    0  1 -1  0  0  0  1  0  0  0  1  0
+    10111    0  1 -1  1  0 -1  0  1  0  0  0  1
+
+The real space of conservative antisymmetric edge labels has dimension nine, because the quotient is connected and its ten potential coordinates have exactly one additive gauge. The three rows annihilate all those gradients by telescoping, and are independent, using the private columns 6, 9, 23. Thus they detect every nonconservative edge label.
+
+Exhausting the binary words of occupied span at most five gives only the three displayed nonzero row types and their negatives (the reversed seeds). Up to span four only the first type occurs. With only two of the three types, a discrepancy supported on a private column of the missing type passes both tests but is nonconservative. This discrepancy is realizable by a Boolean rule, with a single asymmetric pair and all other outputs zero. Hence five is the least possible maximum occupied span for any such bank, and at that span three reports are necessary. This does not give a lower bound on the number of unrestricted-span aggregate probes. It complements the [shortest noisy one-update identification probes](https://github.com/eliottcassidy2000/math/blob/d363fc0717ad7d6661351edf1d22aedc6374d1b4/research/wolfram-shortest-noisy-one-update-rule-probes.md), which read individual outputs rather than only reflected population differences.
+
+Append the short-word census to the replay:
+
+~~~js
+
+const rev=(x,k)=>{let y=0;for(let i=0;i<k;i++)y=2*y+((x>>i)&1);return y;};
+const pairs=Array.from({length:32},(_,w)=>w).filter(w=>w<rev(w,5));
+const findvec=str=>{
+ const p='0000'+str+'0000',v=Array(12).fill(0);
+ for(let i=0;i<=p.length-5;i++){
+  const w=parseInt(p.slice(i,i+5),2),r=rev(w,5);
+  if(w!==r)v[pairs.indexOf(Math.min(w,r))]+=w<r?1:-1;
+ }return v;
+};
+const reduced=[], rows=[], results=[];
+function insert(raw,word){
+ let v=[...raw];
+ for(const [k,w] of reduced)if(v[k]){const a=v[k];v=v.map((q,i)=>q-a*w[i]);}
+ const k=v.findIndex(q=>q);
+ if(k<0)return;
+ reduced.push([k,v.map(q=>q/v[k])]);rows.push([word,raw]);
+}
+for(let n=1;n<=5;n++){
+ for(let bits=0;bits<(1<<Math.max(0,n-2));bits++){
+  const w=n===1?'1':n===2?'11':'1'+bits.toString(2).padStart(n-2,'0')+'1';
+  insert(findvec(w),w);
+ }
+ results.push([n,rows.length]);
+}
+if(JSON.stringify(results)!=="[[1,0],[2,0],[3,0],[4,1],[5,3]]"||String(rows.map(z=>z[0]))!=="1011,10011,10111")throw Error(JSON.stringify(rows));
+for(let n=1;n<=5;n++)for(let b=0;b<(1<<Math.max(0,n-2));b++){
+ const w=n===1?'1':n===2?'11':'1'+b.toString(2).padStart(n-2,'0')+'1',a=findvec(w);
+ if(a.some(Boolean)&&!rows.some(([,raw])=>[1,-1].some(s=>raw.every((v,i)=>s*v===a[i]))))throw Error(w);
+}
+~~~
