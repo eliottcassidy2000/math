@@ -9,6 +9,14 @@ In the early half the sum is empty, and it is also zero for k≥4P. In particula
 
 At a fixed width within this range the **row birth shortfall** is a sum of exact descending ramps: every dyadic A≤P/2 starts a new ramp at row 2P−A, of height d, then d−2, d−4, … . The width restriction matters: the formula is not asserted once k<2T. At the midpoint it gives exactly the same capped staircase shape as [the Rule 150 midpoint restart](https://github.com/eliottcassidy2000/abstract-structures/blob/6428eeba56c98dc1377c997c978a0e41ac34414f/abstract-concepts/rule150-two-stage-deficit-near-affine-cutoff.md), but the onset widths and later pulses differ.
 
+## At most one active ramp, and a constant-size evaluator
+
+After the [logarithmic evaluator](https://github.com/eliottcassidy2000/math/blob/c3e9ebaae28d0fa4d086d0afe8ea8c8b4f9923ef/research/hardy-rule90-entire-affine-deficit-logarithmic-evaluator.md), the formula simplifies further. If d>0, let A₀ be the least power of two ≥L and n=ceil(d/2). When A₀≤P/2, put m=min(n,A₀−L+1) and c=log₂(P/(2A₀)). Then the deficit is
+
+    m(d−m+1) + c n(d−n+1).
+
+If A₀>P/2 or d≤0 the deficit is zero. All dyadic A>A₀ are at least 2L, and n≤L in this width range, so every other eligible staircase is already complete. This uses only bit lengths and a fixed number of arithmetic operations. Likewise, a nonzero birth ramp requires L≤A<L+d/2≤2L, and there is at most one power of two in that half-open interval. Thus the birth shortfall never adds two positive ramps in the wide band.
+
 ## Proof
 
 Use [Hardy's prefix/suffix reduction](https://github.com/eliottcassidy2000/math/blob/0a1278c3b6eff163298748e0efa447bc7b92187b/research/hardy-rule90-affine-cutoff-sharp-second-half-dyadic.md). For k≥2T only two-sided, nonfull cores contribute. A core with largest half-lattice position h=Q+j and prefix/suffix next gaps r,l contributes max(2(h+r+l)−k,0), where Q is dyadic and j<Q. For Q<P the threshold is at most 4Q≤2P, so only Q=P can matter.
