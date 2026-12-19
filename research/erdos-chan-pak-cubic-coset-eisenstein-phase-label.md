@@ -1,6 +1,6 @@
 # The cubic projective clock has an identifiable exceptional coset
 
-**PROVED**, conditional only on the existing hypotheses when interpreted as a tribonacci clock. The projective line statement is unconditional for every prime p≡1 mod 3. This sharpens the [cubic-coset second-moment law](euler-chan-pak-tribonacci-projective-cubic-cosets.md), not the Chan–Pak conjecture or the frequency of maximal-period primes.
+**PROVED**, unconditionally for projective incidence; the interpretation for the particular tribonacci recurrence is corrected below. The projective line statement is unconditional for every prime p≡1 mod 3. This sharpens the [cubic-coset second-moment law](euler-chan-pak-tribonacci-projective-cubic-cosets.md), not the Chan–Pak conjecture or the frequency of maximal-period primes.
 
 On the points of PG(2,p) represented by nonzero x in F_(p³) up to F_p scalars, label cosets by
 ```
@@ -12,11 +12,11 @@ n_1≡0 (mod 3),       n_ζ≡n_(ζ²)≡1 (mod 3).
 ```
 For the general line Tr(a x)=0 the label of the distinguished count is χ(a)^(-1).
 
-Let 4p=A²+27B² with A≡1 (mod 3) and B>0, the classical prime Eisenstein representation (e.g. [the Jacobi-sum normalization](https://aimspress.com/aimspress-data/math/2024/10/PDF/math-09-10-1292.pdf#page=14)). The numbers of zero phases over the full state period in the three cosets, each projective point read three times, are exactly
+Let 4p=A²+27B² with A≡1 (mod 3) and B>0, the classical prime Eisenstein representation (e.g. [the Jacobi-sum normalization](https://aimspress.com/aimspress-data/math/2024/10/PDF/math-09-10-1292.pdf#page=14)). The following are the three **tripled projective counts** (equivalently the phase counts for a hypothetical norm-one generator):
 ```
 p+1+A,       p+1−(A+9B)/2,       p+1−(A−9B)/2.
 ```
-The first is the distinguished coset just labelled, and the last two are unordered. In particular the three zero-phase counts are always distinct. The distinction is stronger than the square-root bound: the exceptional count is the only one divisible by nine. No claim is made about which of the other two counts has the larger value for a named choice of ζ.
+The first is the distinguished coset just labelled, and the last two are unordered. In particular the three zero-phase counts are always distinct. The distinction is stronger than the square-root bound: the exceptional projective count is the only one divisible by three. No claim is made about which of the other two counts has the larger value for a named choice of ζ.
 
 ## From projective Frobenius to exact counts
 
@@ -40,6 +40,10 @@ The same argument counts all higher pencils. Prescribe an ordered list of other,
 ```
 n_i ∏_(j=0)^2 (n_(i−j)−[j=0])_(r_j),
 ```
-where (z)_r=z(z−1)…(z−r+1), with value 1 when r=0. For such a pencil, the corresponding maximal period sees three common zero phases in that coset and none in the other two, as before. This is an inventory of possible read sets, not a claim that a prescribed collection of clock seeds realizes every pencil.
+where (z)_r=z(z−1)…(z−r+1), with value 1 when r=0. For a clock traversing each projective point of a coset once, such a pencil gives exactly one common zero phase in that coset and none in the other two. This is an inventory of possible read sets, not a claim that a prescribed collection of clock seeds realizes every pencil.
 
 For p=7, label the nontrivial cosets so (n_0,n_1,n_2)=(3,4,1). If the two lines have the same label their intersections split (6,12,0); the smallest coset cannot carry the singular point. A second line of label 1 gives (3,12,4) instead. The exclusion is geometric, not a higher-adic lifting phenomenon.
+
+## Correction for the actual tribonacci period
+
+The [norm-one cube identity](https://github.com/eliottcassidy2000/math/blob/62a8ca0ac3df9e8982195b01f43ac339101e46ba/research/chan-pak-tribonacci-cubic-norm-one-factor-three.md) shows that the old hypothetical full period p²+p+1 is impossible for this particular cubic when p≡1 mod 3 is irreducible. The root has order dividing (p²+p+1)/3, which is coprime to p−1. At maximal **short** order, the state therefore visits every projective point of its coset once, not three times. The actual zero-phase counts in that case are the displayed tripled counts divided by 3, and the unique distinguished coset's actual count is divisible by 3, not necessarily by 9. The pencil and projective incidence proofs are unchanged.
