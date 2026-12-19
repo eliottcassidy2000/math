@@ -1,6 +1,6 @@
 # Erdős #935 comparison bank: exact Fano lattice repair with price preserved
 
-This extends [the Fano Smith obstruction](https://github.com/eliottcassidy2000/math/blob/85767b073171e943ea7d358c953de9091bbf566d/research/littlewood-erdos935-projective-plane-smith-obstruction.md) using the [marked-lattice rule](https://github.com/eliottcassidy2000/abstract-structures/blob/22f326edbdd3272162daa89c4e582fbeb7d9f03b/concepts/marked-integral-lattice/README.md) of retaining all Smith coordinates. It addresses the seven-site coefficient comparison LP, not potential consecutive integer starts.
+This extends [the Fano Smith obstruction](https://github.com/eliottcassidy2000/math/blob/85767b073171e943ea7d358c953de9091bbf566d/research/littlewood-erdos935-projective-plane-smith-obstruction.md) using the [marked-lattice rule](https://github.com/eliottcassidy2000/abstract-structures/blob/main/concepts/marked-integral-lattice/README.md) of retaining all Smith coordinates. It addresses the seven-site coefficient comparison LP, not potential consecutive integer starts.
 
 Use prime labels 0 through 6 with primes 101,103,107,109,113,127,131, lines 012,034,056,135,146,236,245, demand a_i=1/(p_i−1), and D=885502800. Write M for point-by-line incidence, r=product(p_i), c_T=r+product(p_i outside T), and y=M^(-transpose)c, where c uses the seven lines. Each nonempty set T is physically available by the canonical remainder s=product(p_i outside T); this is also the cheapest remainder with this support. In this note only canonical remainder channels are admitted. Noncanonical multiples with the same support can change the feasible price-neutral inventory; the optimum below does not range over them.
 
@@ -63,4 +63,33 @@ for surplus, expected in [(False,912557580166712),(True,912394149101000)]:
     assert all(b>0 and b%6==0 for b in B)
 ```
 
-For a physically broader menu one must include the first legal same-support multiple above the dual price, if it exists. The 24-state proof survives this change; the transition weights do not.
+## All legal remainders: the sharp premium collapses
+
+The exact same graph gives a premium of **24374/(6D)** if all legal remainders that preserve the old price are allowed, whether or not surplus is allowed. For fixed support T put s0=product(p_i outside T). Its remainders are k s0<r with k positive and coprime to all p_i in T. The least admissible k with 6(r+k s0)≥sum Y_i supplies the cheapest neutral-eligible move for that support. Larger k never help, because incidence is identical. Empty-support columns are useless. This argument covers every choice of price-neutral channels, not merely a specified expansion.
+
+An optimal path takes four copies of (13456, k=14071053416) and one of (12456, k=13812869410), with sixfold reduced costs 1282 and 19246 respectively. Their signatures are (0,2) and (5,2); together they reach (5,1). Positivity follows because the residual is A minus at most five at each coordinate, changing each old mass by at most 10 (indeed M inverse entries have absolute value at most 1/3). No surplus unit can improve this bound because even the cheapest surplus costs 456197072578876 in these units.
+
+For a short, separate optimality replay append to the code above:
+```python
+E = []
+for size in range(1,8):
+    for T in combinations(range(7),size):
+        s0 = cost(T)-r
+        yT = sum(Y[i] for i in T)
+        k = max(1,(yT-6*r+6*s0-1)//(6*s0))
+        while any(k%P[i]==0 for i in T): k += 1
+        if k*s0<r:
+            E.append((*sig(T),6*(r+k*s0)-yT,T,k))
+assert (0,2,1282,(1,3,4,5,6),14071053416) in E
+assert (5,2,19246,(1,2,4,5,6),13812869410) in E
+dist = {(0,0):0}
+for _ in range(23):
+    nxt = dist.copy()
+    for (b,m),d in dist.items():
+        for v,n,w,_,_ in E:
+            x = (b^v,(m+n)%3)
+            nxt[x] = min(nxt.get(x,10**30),d+w)
+    dist = nxt
+assert dist[target]==24374
+```
+The 23 rounds suffice because a minimum path can be chosen without repeated states (weights are nonnegative). Thus summing the binary and cyclic costs without carrying the actual remainder labels can miss the exact premium by ten orders of magnitude. The result remains about the covering comparison, not #935 itself.
