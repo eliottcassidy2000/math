@@ -22,7 +22,7 @@ Use consecutive half-gaps of odd sites, allow at most two ordinary gaps >8 in th
 
 Counting depth zero as well changes these numbers sharply: at cap 10 only shift five survives, at depth 5; at cap 12 only shifts five and six survive, at 5 and 12; at cap 14 only shifts four, five and six survive, at 4, 5 and 12. In particular there is no shift-three pair in that convention at any overlapping depth under these caps.
 
-At shift three and depth five there are 2, 4 and 7 words for the three caps respectively. The shortest, (2,3,1,5,4,3,2,1,5), is known on actual consecutive primes at [19,634,039,797](https://github.com/eliottcassidy2000/math/blob/038e1f86f47d89ae0bca5a42d72862a1fe308ec7/research/gilbreath-shift-three-first-hot-minimum-real-prime-spans.md). Its two first heights are 2 and 3, so it does not answer an equal-height question. Through the cap-14 list the **only** equal-height pair at depth five is (2,3,1,5,4,3,3,2,7); its left edges through positive depth five are (1,1,1,0,2) and (1,0,1,1,2). Its required offsets are 0,4,10,12,22,30,36,42,46,60. Starts congruent to 6,848,857 modulo 9,699,690 make every interloper composite above 19, without obstructing the endpoint forms. This is a guarded admissible construction; no actual realization of this word is established here.
+At shift three and depth five there are 2, 4 and 7 words for the three caps respectively. The shortest, (2,3,1,5,4,3,2,1,5), is known on actual consecutive primes at [19,634,039,797](https://github.com/eliottcassidy2000/math/blob/038e1f86f47d89ae0bca5a42d72862a1fe308ec7/research/gilbreath-shift-three-first-hot-minimum-real-prime-spans.md). Its two first heights are 2 and 3, so it does not answer an equal-height question. Through the cap-14 list the **only** equal-height pair at depth five is (2,3,1,5,4,3,3,2,7); its left edges through positive depth five are (1,1,1,0,2) and (1,0,1,1,2). Its required offsets are 0,4,10,12,22,30,36,42,46,60. Starts congruent to 6,848,857 modulo 9,699,690 make every interloper composite above 19, without obstructing the endpoint forms. The guarded residue is not needed to realize the word: direct search followed by exact trial division gives starts **39,467,229,817; 63,536,789,947; 81,794,053,027**, each on an actual consecutive-prime block. They are certificates for the word, not claims about the cheaper guarded progression. The same search gives at least 23 actual blocks across all seven terminal words below 10^11.
 
 ## Why the finite maxima are exhaustive
 
@@ -81,6 +81,18 @@ for(const C of [5,6,7])for(const z of [0,1]){
  const A=audit(C,!!z);
  const ds=[3,4,5,6,7,8].map(s=>A.best[s]?.depth??null);
  if(JSON.stringify(ds)!==JSON.stringify(want[C-5][z]))throw Error("depth table");
+}
+const starts={"231543215":[19634039797],"231543216":[38709956797],"231543237":[26810016997],"231543327":[39467229817,63536789947,81794053027],"346234326":[4063666127,20345598227,62911860497,72431853833,76209370373],"346234327":[12637564733,13485158873,17876085713,24164666543,39932134763,64142885993,89555862323],"435123451":[3557319893,3784698473,27194200013,53207510063,88334172713]};
+function isPrime(n){
+ if(n%2===0)return n===2;
+ for(let d=3;d*d<=n;d+=2)if(n%d===0)return false;
+ return n>1;
+}
+for(const [word,xx] of Object.entries(starts)){
+ const offsets=[0];
+ for(const h of word)offsets.push(offsets.at(-1)+2*+h);
+ for(const x of xx)for(let j=0;j<=offsets.at(-1);j++)
+   if(isPrime(x+j)!==offsets.includes(j))throw Error("prime block");
 }
 const E=[0,4,10,12,22,30,36,42,46,60], P=[2,3,5,7,11,13,17,19], r=6848857;
 for(let j=0;j<=60;j++)if(P.every(p=>(r+j)%p!==0)!==E.includes(j))throw Error("guard");
