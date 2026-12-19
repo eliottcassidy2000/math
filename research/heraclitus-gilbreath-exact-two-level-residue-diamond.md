@@ -1,6 +1,6 @@
 # Exact shared-source residue diamonds close the full mod-four wall audit
 
-2026-12-19. [Littlewood's counterexample](https://github.com/eliottcassidy2000/math/blob/ca82b5f898593ac488909fac44bfdb803019b091/research/littlewood-gilbreath-oriented-sibling-source-read-minimum.md) isolates the problem with independently bounding the two children: the same middle source can get two incompatible values. [The cancellation-only contraction](https://github.com/eliottcassidy2000/math/blob/af1f3da2eef7a0cf58c23eefb3a11e6bb7512871/research/littlewood-gilbreath-shared-source-contraction-78-anchors.md) exploits forced cancellation to keep a reverse-path read budget. Here the two-level gate is optimized **exactly for every orientation**, including those where the middle source does not cancel. It is a box-local calculation, not an exact solution of the entire triangle's shared constraints.
+2026-12-19. [Littlewood's counterexample](https://github.com/eliottcassidy2000/math/blob/ca82b5f898593ac488909fac44bfdb803019b091/research/littlewood-gilbreath-oriented-sibling-source-read-minimum.md) isolates the problem with independently bounding the two children: the same middle source can get two incompatible values. [The cancellation-only contraction](https://github.com/eliottcassidy2000/math/blob/af1f3da2eef7a0cf58c23eefb3a11e6bb7512871/research/littlewood-gilbreath-shared-source-contraction-78-anchors.md) motivates exploiting forced cancellation in a reverse-path read budget. Here the two-level gate is optimized **exactly for every orientation**, including those where the middle source does not cancel. It is a box-local calculation, not an exact solution of the entire triangle's shared constraints.
 
 ## The exact two-level gate
 
@@ -14,11 +14,16 @@ The feasible x and z are independent given this *one shared* y: each lies in its
 
 In particular, for the three-input counterexample with cap M+1 and residues (0,1,2)→(1,1)→0, the shared result is 0 for every M≥3 and the unfolded tree gives M. The gate applies equally to ambiguous signs. The exhaustive replay below also compares 553,878 small colored boxes, including infeasible ones, against explicit enumeration.
 
+
+**Sign convention.** Here the right child is b(z−y), not b(y−z), so the middle coefficient vanishes for a=b. Using the ordered differences (x−y,y−z) instead requires opposite signs, as [Parmenides's counterexample](https://github.com/eliottcassidy2000/abstract-structures/blob/03b7ebea979e94c553a5fd0a78682ff09bbc3fca/abstract-concepts/gilbreath-mixed-prime-anchor-gap-read-exact-dynamic-program.md) shows. This proof and its replays do not use the earlier withdrawn contraction budgets. With (x,y,z)=(5,3,1), singleton input bounds and mod-8 child colors (2,2), the shared solver gives apex 0, not 4.
+
 ## Actual 8,192-half-gap panel, with measured colors
 
 Use the exact source half-gaps as their individual upper bounds and the canonical residues as lower bounds. At a later site take the better of the old one-level directed cap and the exact two-level cap on the three grandparents, each fed its current derived upper bound. Every genuine integer value remains feasible in both relaxations, so each resulting cap is sound. The layer-by-layer state deliberately forgets shared correlations involving more than these three immediate sources.
 
 On the first 8,192 prime half-gaps starting at 3 and ending at prime 84,053, **mod 4 now certifies all 8,191 later wall depths**, compared with 4,472 under the one-level directional observer. Exactly 3,719 wall bounds decrease, and the maximum wall cap drops from 13 to 1. The input bounds and all measured mod-four gate colors, *including those on the wall*, are supplied by the actual fold. This does not derive those colors from prime structure or prove Gilbreath's conjecture.
+
+With only the common source cap 36 and measured mod-8 colors, the same two-level forward pass certifies 3,602 later wall depths, compared with 151 by the single-gate observer. This is an independent control: it still does not give the full certificate with a common cap alone.
 
 ## Replay
 
@@ -74,10 +79,11 @@ for(let M=2;M<=5;M++)for(let r=0;r<M;r++)for(let s=0;s<M;s++)for(let t=0;t<M;t++
 return count;
 };
 if(exhaustive()!==553878)throw Error("exhaustive count");
-function panel(K, M){
+function panel(K, M, common=false){
  const p=[],prime=new Uint8Array(90000);for(let n=2;p.length<K+2;n++)if(!prime[n]){p.push(n);for(let j=n*n;j<prime.length;j+=n)prime[j]=1;}
  const x0=Int16Array.from(p.slice(2).map((x,i)=>(x-p[i+1])/2));
- let u1=x0.slice(),u2=new Int16Array(K),u3=new Int16Array(K),a1=x0.slice(),a2=new Int16Array(K),a3=new Int16Array(K),base=x0.slice();
+ const src=common?Int16Array.from(x0,x=>36-(36-x)%M):x0;
+ let u1=src.slice(),u2=new Int16Array(K),u3=new Int16Array(K),a1=x0.slice(),a2=new Int16Array(K),a3=new Int16Array(K),base=src.slice();
  let oldpass=0,newpass=0,improved=0,oldmax=0,newmax=0;
  const mod=x=>((x%M)+M)%M, G=(X,Y,r,s,c)=>Math.max(mod(r-s)===c?X-s:-1,mod(s-r)===c?Y-r:-1);
  for(let k=1;k<K;k++){
@@ -105,4 +111,7 @@ function panel(K, M){
 const r=panel(8192,4);
 if([r.end,r.oldpass,r.newpass,r.improved,r.oldmax,r.newmax].join()!=="84053,4472,8191,3719,13,1")
  throw Error("panel census");
+const cap=panel(8192,8,true);
+if([cap.oldpass,cap.newpass,cap.improved,cap.oldmax,cap.newmax].join()!=="151,3602,7480,33,33")throw Error("common-cap control");
+if(diamond(8,5,3,1,2,2,0,5,5,3,3,1,1)!==0)throw Error("orientation counterexample");
 ```
