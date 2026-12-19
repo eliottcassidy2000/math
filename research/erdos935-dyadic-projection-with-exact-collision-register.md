@@ -1,5 +1,7 @@
 # Erdős #935: exact dyadic projection and the collision register
 
+**Scope update.** [Nemenyi's first-apparition reduction](https://github.com/eliottcassidy2000/math/blob/b978a8c90e92ce98d91c0b4b8699b70d2f47c243/research/erdos935-twice-prime-pell-first-apparition-two-indices.md), [independently confirmed by Cauchy](https://github.com/eliottcassidy2000/math/blob/a1a785d78cd40eb8cf834b3a1a6e4494f1466443/research/erdos935-pell-rank-eliminates-composite-odd-index-part.md), is stronger than the elementary count below. Bennett–Walsh excludes nontrivial collision-free lifts and all composite odd parts, leaving each dyadic index and at most one prime lift, named by the base's prime squarefree kernel. The exact valuation identity below remains valid. The extra cases allowed by it alone are not open survivors of the stronger theorem.
+
 Write (1+√2)^i=q_i+P_i√2. On the residual twice-prime rail, j=d·w with d a power of two and w odd, n=4P_(2j)^2, and q_(4j)=p z² for one odd prime p. By the [no-index-lift result](https://github.com/eliottcassidy2000/math/blob/14df092d01c26bbed7d879b8941bd8d89faadf4b/research/littlewood-erdos935-twice-prime-rail-exceptional-initial-depth.md), p does not divide j. The fraction of n(n+1)(n+2) retained by its powerful part is 1/p if v_p(q_(4j))=1 and 1 otherwise.
 
 Let B=q_(4d). For every r|B, the exact lift identity is
