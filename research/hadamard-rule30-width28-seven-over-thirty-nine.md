@@ -58,3 +58,15 @@ if(J.length!==30631||J.flat().filter(x=>x>=0).length!==53325||v.peak!==224||v.ti
 ```
 
 For the direct bank replay, take S from Abel's stabilized output x.out[7]. Replace the incremental lift by S.flatMap(s=>Array.from({length:8},(_,j)=>BigInt(s)+BigInt(j)*2n**25n)), set w=28, and use the same run function. Record A and B, then run both words again from the B image. The four lengths are 0,1066,0,0.
+
+## Follow-up: gap ceiling 8/45
+
+Three more raw cuts from the successive product-maximizing cycles give the stronger finite bound **45K−8m≤259** (asymptotic fraction **8/45**). Apply them in this order to the final graph J above. The `hybrid` function is the same marked prefix lift, not a stable-bank test.
+
+| Candidate word | `hybrid(width, word, 0, prefix, L)` | First failure in this superset | Additional forbidden complete-gap factor |
+|---|---|---:|---|
+| `411341113414111341113414134111342441413` | width 26, prefix 25, L=84 | 84 | `41134111341411134111341413` |
+| `4113411342441413411342441413` | width 28, prefix 26, L=84 | 82 | `41134113424414134113424` |
+| `4113411134141113411342441413` | width 28, prefix 24, L=115 | 115 | `4113411134141113411342441413411341` |
+
+The final bank counts for these checks are respectively (4827,5607,1968,2257,1136,1311,0); (5847,6614,7517,8697,9882,0); and (2397,2753,3172,3659,4303,0). The final reduced product has 30,000 vertices, 52,268 edges, and `audit(J,8,45,0)` gives peak 259 and the 77-edge tight recurrent core. One equality cycle is `411341113414111341134113424414134111342441413`. The current sharpness statement is still only for the product graph.
