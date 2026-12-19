@@ -2,15 +2,19 @@
 
 The fixed-middle-vertex [symmetric clock](https://github.com/eliottcassidy2000/math/blob/e2eb3af315a168acfc1a91372b5f52972541433c/research/gauss-chan-pak-odd-nested-all-dyadic-residues.md) covers all odd dyadic residues. That construction is not a prime ladder: its full count is divisible by 3 after the first reversed wrapper. In contrast, [Shannon's marked asymmetric operations](https://github.com/eliottcassidy2000/math/blob/3e37afd7104f2c48052e97b1bc971afae4e8dd0b/research/chan-pak-asymmetric-middle-gluing-and-marked-three-count-recursion.md) give strong tournaments in every odd residue class modulo 2^s 3^a simultaneously.
 
-## Mod-3 law for the integral-polynomial clock
+## Universal mod-3 law for a uniform wrapper
 
-For an arbitrary nonempty board T of order n, let F(k) count ordered k-path covers with empty slots allowed. Then F is an integer-valued polynomial and F(-k)=(-1)^n F(k). Indeed a vertex permutation with d backward adjacencies can be cut into its ordered paths and assigned slots by a nondecreasing sequence of slot indices in [k], with strict increases at those d adjacencies. This gives the summand binom(k+n-1-d,n). Negative binomial reciprocity replaces d by n-1-d, and reversal of the permutation does exactly that.
+For an arbitrary nonempty board T of order n, let F(k) count ordered k-path covers with empty slots allowed. First fix an assignment of vertices to the k slots; the corresponding cover count is the product of the Hamilton counts of the induced slot tournaments. Apply the [Grinberg–Stanley odd-cycle expansion](https://arxiv.org/html/2307.05569#S7) to each slot. A resulting collection S of vertex-disjoint odd directed cycles forces each cycle to use a single slot, with all vertices outside these cycles choosing slots independently. Summing over assignments gives
 
-Integer-valuedness alone would not justify F(2)≡F(-1) mod 3. For the nested clock the coefficients are integral: it starts at k or k³, and each wrapper acts by k²F(k)+k(F(k+1)-F(k-1)), which preserves integral coefficients and parity. More generally the law applies to any core whose ordered-cover polynomial has coefficients integral at 3. For such a core the reversed wrapper has full count
+    F(k) = Σ_S 2^|S| · k^(n − Σ_{c∈S} (|c|−1)).
 
-    F(1)+F(2) ≡ (1+(-1)^n) F(1) (mod 3),
+In particular F has *integral coefficients* and F(-k)=(-1)^n F(k). Both facts matter: integer-valuedness alone would not justify reduction at k=−1.
 
-so it is divisible by 3 if n is odd. The forward wrapper does not change F(1). This is exactly the obstruction for any word of nested uniform wrappers around the singleton or the transitive triple. The same obstruction applies after stabilization to an integer linear combination of successive full counts in the clock.
+For the uniform reversed wrapper a→T→b→a, the full count is F(1)+F(2) (split T into the portions before and after the return b→a). Thus
+
+    F(1)+F(2) ≡ (1+(-1)^n) F(1) (mod 3).
+
+For an odd nonempty core the wrapper is always divisible by 3, without requiring self-converseness. Moreover F(2)≥2^n, as every assignment to two slots has at least one pair of paths by Rédei's theorem (count the empty path as one). Thus **the only prime count an odd core can yield under this wrapper is 3**, from a singleton. All larger wrapped odd boards are composite. This persists if forward wrappers are added, since a forward wrapper does not change F(1). It also explains why any integer linear combination of successive stabilized odd symmetric-clock counts remains 0 modulo 3.
 
 ## Unit-preserving binary switch
 
