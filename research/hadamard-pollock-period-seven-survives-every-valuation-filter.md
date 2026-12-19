@@ -13,3 +13,12 @@ If \(0\in S\), subtract the complementary positive-valuation filter from the all
 ## Why this gives a linear oscillation rather than just an uneven residue table
 
 The exact-slope count is \(B f(B)+O(1)\), with \(f\) periodic: raw labels count an interval of \(e\)'s in finitely many residue classes; the twin term counts an interval in the two parameters \(B=14h+63j\) with the same finite congruence test. Equivalently these are rational generating functions from finitely many translated stride cones. The averages of \(f\) in all six nonzero classes modulo 7 agree, whereas its average in class zero differs. Therefore at each primitive seventh root the Fourier coefficient of \(f\) is nonzero. The exact-slope series has a double pole there, and cumulative summation preserves that pole since the root is not 1. This establishes the claimed linear period-7 term after filtering and taking the quotient.
+
+## Exact primitive-seventh Fourier amplitude
+
+In twin coordinates use the side \(d=h,\ e=3h+14j\). Then \(B/7=2h+9j\). The map \((h,j)\mapsto(B/7,e)\) has determinant \(28-27=1\); thus the twin receipt samples the same 7-adic distribution as all labels conditional on class zero. The twin leading count averaged in class zero is \(B/126\), exactly \(1/28\) of the raw \(2B/9\). If \(P_0=\Pr(1+V+V'\in S)\) and \(P_*=\Pr(V\in S)\), with capped values understood, the class-averaged slopes after removing twins are therefore
+\[
+\overline f_0=\frac{2}{9}\frac{27}{28}P_0,\qquad
+\overline f_c=\frac{2}{9}P_* \quad(c=1,\ldots,6).
+\]
+The coefficient of \(f\) at every nontrivial character modulo 7 is \((2/63)((27/28)P_0-P_*)\). In particular the sign is positive if the filter excludes valuation zero and negative if it includes zero. No assumptions about the other prime digits or any actual prime occurrence are needed for this single-prime statement.
