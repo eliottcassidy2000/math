@@ -46,4 +46,4 @@ Consequently
 ```
 V = τ−q           (each element occurs at most twice).
 ```
-For the cubic case without private elements this reads V=m/2−α(G), where m is the number of triple rows. A triangle-free cubic instance therefore translates its exact polarization cost into its independence number, not just into an unmarked odd-cycle count. The formula still does not cover frequency three, where the sunflower gap already appears.
+For the cubic case without private elements this reads V=m/2−α(G), where m is the number of triple rows. A triangle-free cubic instance therefore translates its exact polarization cost into its independence number, not just into an unmarked odd-cycle count. The graph proof uses frequency at most two. [Riemann's independent bounded-occurrence theorem](https://github.com/eliottcassidy2000/math/blob/6725b18b3da1c2d1ce42834a445a61780e283c4a/research/riemann-wired-four-leg-bounded-occurrence-sharp-ratio.md) gives the same value through frequency four and the sharp larger loss for higher frequencies.
