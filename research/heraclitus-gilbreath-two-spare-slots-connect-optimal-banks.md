@@ -80,3 +80,20 @@ for(const {a,b,c} of bridges){
 }
 ```
 This is reconfiguration of test banks in a finite inverse problem. It does not produce any new admissible tape or certify consecutive primes.
+
+
+## All shortest bridges across the hard pair of islands
+
+[Littlewood's parallel bridge](https://github.com/eliottcassidy2000/math/blob/4d8e7c625e631e66548dd3eed061425203b84c34/research/littlewood-gilbreath-optimal-pin-bank-reconfiguration-cubes.md#sharp-buffer-17-slots-suffice) independently closes the same slot gap. The bridge census sharpens existence: between the 11-bank island and the isolated 16-bank cube there are exactly **six** endpoint pairs at distance three in number of replacements. Each pair has **four** valid middle banks at move three, giving **24 distinct middle banks** and **96 shortest add/delete paths** at cap 17. Counts here are oriented from one island to the other; reversing every path doubles the number if both orientations are counted.
+
+Any six-move route between one of these pairs adds each of the three missing reads once and drops each of the three excess reads once. After three moves the bank must have size 16 (18 and 14 are illegal), so it has the twelve common reads, two from each side's difference set. Test the nine such middle banks for each pair using the same rival oracle. In all six cases exactly four pass. For each of those four, the move ordering on either side is forced to add both needed reads before making the removal (the added reads can be ordered either way). Indeed the other possible order, add–remove–add, visits a 15-bank after the first add and remove. Check its two candidates against the complete list of 59: neither works on either side for any of these 24 middles. Therefore each middle gives 2·2 shortest paths.
+
+For reproducibility the endpoint masks of the six pairs are listed below, with the four passing middle masks. Bit i records zero-based address i. To check exhaustiveness, pair the members of the 11-bank component with the members of the unique cube whose closest endpoint distance is three and retain those with XOR popcount six.
+```
+4879394035212 4745008535052 : 4880568440332 4880333559308 4745176307212 4744236783116
+4879394034828 4745008534668 : 4880568439948 4880333558924 4745176306828 4744236782732
+4879393543692 4745008043532 : 4880567948812 4880333067788 4745175815692 4744236291596
+4879394035210 4745008535050 : 4880568440330 4880333559306 4745176307210 4744236783114
+4879393543308 4745008043148 : 4880567948428 4880333067404 4745175815308 4744236291212
+4879393543690 4745008043530 : 4880567948810 4880333067786 4745175815690 4744236291594
+```
