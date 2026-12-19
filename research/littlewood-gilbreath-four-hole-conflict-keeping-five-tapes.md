@@ -31,7 +31,7 @@ const starts=base.map((b,i)=>BigInt(b)+BigInt(k[i])*M);
 const A=starts.flatMap((s,i)=>X[i].map(z=>s+BigInt(z)));
 const H=h.map(([i,x])=>starts[i]+BigInt(x));
 if(h.some(([i,x])=>x<=0||x>=X[i].at(-1)||X[i].includes(x)))throw Error("not internal holes");
-if(starts.some((s,i)=>i&&s<=starts[i-1]+BigInt(X[i-1].at(-1)))throw Error("overlap");
+if(starts.some((s,i)=>i&&s<=starts[i-1]+BigInt(X[i-1].at(-1))))throw Error("overlap");
 const bad=Z=>P.filter(p=>new Set(Z.map(x=>x%BigInt(p))).size===p);
 if(String(bad([...A,...H]))!=="61"||H.some((_,i)=>bad([...A,...H.filter((_,j)=>j!==i)]).length))throw Error("not minimal");
 if(String(starts.map(s=>s%61n))!=="0,26,22,30,40"||String(H.map(s=>s%61n))!=="31,43,14,24")throw Error("named residues");
