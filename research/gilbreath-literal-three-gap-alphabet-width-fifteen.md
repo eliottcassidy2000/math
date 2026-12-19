@@ -51,3 +51,45 @@ console.log(tab);
 ```
 
 This tests a literal finite alphabet and finite range. Neither the width 15 control nor the failure at width 16 proves anything about the unrestricted leading-one conjecture.
+
+## Global width-17 upper bound for the same literal alphabet
+
+Every prime in an eligible continuation (all >19) is a unit modulo M=3·5·7·11·13=15015. Walk on the ordered reduced residues in the cyclic wheel, allowing forward jumps 2, 4, 6. Any prime word must appear among these paths. The longest chain of allowed consecutive wheel steps has 18 steps (replay below); skipping a residue cannot cross a larger forbidden gap or increase that chain's number of steps. In particular the wheel graph is acyclic. Reject any resulting offset list covering every residue modulo 17 or 19. No higher prime can have all residues covered by at most 19 offsets, and parity is already forced. There are 1,228 distinct words left. This arithmetic test is necessary for actual prime continuations, not sufficient for realization.
+
+Every one of those words has a failure by width 18, with a **common binary feeder** followed by terminal 0 versus 2. The replay uses the exact column traces and emits a witness for each word; pairs are parity-compatible by construction. A failure extends to every wider edge by appending common coordinates on the right. Thus **globally**, for actual starting primes >19, the universal width lies in [15,17] under this alphabet. The finite optimum through ten million is 15 as above.
+
+```js
+
+const S=new Set(),M=15015,ps=[3,5,7,11,13],good=new Uint8Array(M);
+for(let j=0;j<M;j++)good[j]=+ps.every(p=>j%p);
+function dfs(r,w){if(w.length>18)throw Error("wheel exceeded 18");if(S.has(w+"@"+r))return;S.add(w+"@"+r);
+ for(let g=1;g<=3;g++){let q=(r+2*g)%M;if(good[q])dfs(q,w+g);}
+}
+for(let r=0;r<M;r++)if(good[r])dfs(r,"");
+const words=[...new Set([...S].map(x=>x.split("@")[0]))].filter(Boolean).filter(w=>{
+ let z=[0];for(const g of w)z.push(z.at(-1)+2*+g);
+ return [17,19].every(p=>new Set(z.map(x=>x%p)).size<p);
+});
+
+
+function witness(w,n){
+ let e=[],b=[];for(let g of w){g=+g;const z=[g];for(const x of e)z.push(g=Math.abs(g-x));e=z;b.push(e.at(-1));}
+ const T=b.length,W=[b,...Array.from({length:n},()=>new Uint8Array(T))],A=[];
+ function dfs(i){
+  const d=W[i],z=W[i+1];let u=0,v=2;
+  for(let t=0;t<T;t++){u=Math.abs(u-d[t]);v=Math.abs(v-d[t]);z[t]=u;}
+  if(u!==v)return A.slice(0,i);
+  if(i+1===n)return null;
+  A[i]=0;let q=dfs(i+1);if(q)return q;
+  u=1;for(let t=0;t<T;t++)z[t]=(u=Math.abs(u-d[t]));
+  A[i]=1;return dfs(i+1);
+ }
+ return dfs(0);
+}
+
+if(words.length!==1228||Math.max(...words.map(w=>w.length))!==18)throw Error("wheel");
+for(const w of words){
+ const v=witness(w,18);
+ if(v===null)throw Error("not obstructed: "+w);
+}
+```
