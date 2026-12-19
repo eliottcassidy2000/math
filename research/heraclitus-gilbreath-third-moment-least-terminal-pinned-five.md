@@ -43,7 +43,7 @@ for(let w of p){
 
 No claim about a different pinned prefix or the actual consecutive-prime Gilbreath sequence follows.
 
-## When the four-gap change can slide through the interior
+## When the four-entry change can slide through the interior
 
 The fixed-support result with common free primes can be broadened from the last four movable entries to **any** block of four consecutive entries in the seven interior slots, keeping only 2,3 and the endpoint fixed. The lower bound here is for a single contiguous four-entry move, not all possible moment-preserving changes. All four placements are covered by the same one-dimensional kernel argument. Each uses the move (2,−6,6,−2), up to reversing the rows. The exact minimum terminal is 179, and its single passing configuration uses the last four interior entries:
 ```
@@ -53,3 +53,30 @@ The fixed-support result with common free primes can be broadened from the last 
 [Hadamard's independent computation](https://github.com/eliottcassidy2000/math/blob/ed4f1378b6673cb40794703d7bc250c7a022a176/research/gilbreath-third-moment-width-ten-minimum-terminal-pinned-five.md) gets the same 179 when the three common primes after 2,3 can vary and the four-entry move is kept in the final interior position. Letting the move slide earlier does not lower it.
 
 For each prime endpoint w≤179, independently loop over starts 2,3,4,5 (zero-based). Grow the first row by appending increasing primes, and append the identical value to the second row outside the moved block; inside the block add the corresponding stencil entry and retain only increasing primes below w. Finally append w to both. Reject as soon as a corresponding pair of comparison signs differs in the direct folds. This tests 2,985,249 completed candidates across the four starts and endpoints, 612,804 of them at 179. Endpoints 173 and below give no passing pair. This proof does not exclude noncontiguous or higher-rank gap changes at a smaller endpoint.
+
+Replay the broader scan by reusing `fold` above, replacing the fixed-support nested loop by:
+```js
+let tested=0;
+for(const w of p.filter(w=>w<=179)) {
+  const hits=[];
+  for(let start=2;start<=5;start++) {
+    const A=[2,3], B=[2,3], move=[2,-6,6,-2];
+    function walk(j,i0) {
+      if(j===9) {
+        tested++;
+        const X=[...A.slice(0,9),w], Y=[...B.slice(0,9),w];
+        const [sa,a]=fold(X), [sb,b]=fold(Y);
+        if(sa===sb&&Math.min(a,b)===1&&Math.max(a,b)===3)hits.push([start,X,Y]);
+        return;
+      }
+      for(let i=i0;i<p.length&&p[i]<w;i++) {
+        const x=p[i], y=x+(move[j-start]??0);
+        if(y>=w||y<=B[j-1]||!P.has(y))continue;
+        A[j]=x; B[j]=y; walk(j+1,i+1);
+      }
+    }
+    walk(2,2);
+  }
+  if(hits.length){console.log({w,tested,hits});break;}
+}
+```
