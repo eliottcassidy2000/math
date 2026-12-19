@@ -18,4 +18,8 @@ Use Lavrik's almost-all theorem for binary Goldbach in two given residue classes
 
 For the simultaneous conclusion take M=lcm(1,...,floor(2k log log X)). The Chebyshev bound log lcm(1,...,y)=O(y) puts M in the allowed polylogarithmic range with some fixed C depending on k. Because N≤2X, every integer up to k log log N divides M once X is large. One actual pair of witnesses therefore supplies the same table at all those moduli; it is not a different pair selected for each modulus.
 
+## Under Dirichlet GRH the common residue range reaches logarithmic size
+
+Equation (1.2) in the same Bauer–Wang paper gives the Liu–Zhan exceptional-set bound O(X^(1−delta_1)/phi(M)) uniformly for M<=X^delta_0, with absolute positive constants delta_0,delta_1. Under Dirichlet GRH the prime number theorem in progressions with error O(sqrt(Y) log²(MY)) gives the same three prime-supply claims above when M<=X^eta for fixed eta<min(delta_0,1/4). The 1/4 accounts for the two intervals at scale sqrt(X). The exceptional fraction is then O(X^(−delta_1) log X), uniformly negligible. Taking M=lcm(1,...,floor(c log X)) for sufficiently small absolute c gives the same-total alias at every modulus up to a positive constant times log N. The unconditional log-log statement is separate.
+
 This does not rule out nonlocal estimates, exact complement-height data, or small correlations with Möbius parity. It says that simply adding finitely many fixed modular perspectives, or the stated growing family of them, cannot turn the 1+2 score into a pointwise parity read.
