@@ -1,4 +1,4 @@
-# An eleven-hole conflict on A,A,A,A,C; no rank above 24
+# An eleven-hole conflict on A,A,A,A,C; no rank above 23
 
 **Finite exact.** Continue the [four-through-nine witnesses](https://github.com/eliottcassidy2000/math/blob/49c2a5e96810c7d7d945da4790346e09dbb110c5/research/erdos-gilbreath-mixed-five-real-tape-conflicts-four-through-nine.md) and [Shannon's ten-hole witness](https://github.com/eliottcassidy2000/math/blob/c6add880432c6baf2b80c8e7fc68eff11fe2caf1/research/shannon-gilbreath-ten-hole-conflict-on-five-fixed-tapes.md). At prime **101**, shifts (0,36,10,8,35) leave exactly eleven mark-free residues: 17,33,49,51,61,69,71,89,92,94,99. The eleven named holes fill them one apiece. A CRT lift pins only the target and primes through 61, then explicitly checks all omitted primes. Its start spread is **104499096049943005971642208**. Every proper subset passes every prime.
 
@@ -8,7 +8,7 @@ For the same tape multiset at *any* spread the maximum size is at most **24**. T
 
 A single A tape has seven individually admissible holes; the only remaining local conflict is the pair (142,288), giving a maximum of six. The C tape has six individually admissible holes and all six can stay. This is checked by enumerating at most 128 subsets for each tape. In any larger minimal conflict the selected holes on each individual tape must be locally admissible; otherwise a failing subset on one tape would already be a proper conflict, or the entire conflict would be a local conflict of size at most two. Thus the rank is at most 30.
 
-At a blocking prime every selected hole must have its own residue outside *all* marked classes. Otherwise deleting it would leave that wheel filled. To exclude 29 and 30, we check there is no packing of 29 such private residues with at most six locally admissible holes per block, even without demanding that the wheel fill. For sizes 25 through 28, we additionally check exact wheel coverage. The target prime is always at most 235 plus the conflict size, hence at most 265. For each local allocation of holes, fix an A of maximal allocation at shift zero, order the other A copies by allocation, and in ties order by shift. The state search rejects incompatibilities between hole and mark residues, pairs with shared hole residues, empty continuation lists, and insufficient remaining coverage. All placements are still represented because the A tapes are identical before translation.
+At a blocking prime every selected hole must have its own residue outside *all* marked classes. Otherwise deleting it would leave that wheel filled. To exclude 29 and 30, we check there is no packing of 29 such private residues with at most six locally admissible holes per block, even without demanding that the wheel fill. For sizes 24 through 28, we additionally check exact wheel coverage. The target prime is always at most 235 plus the conflict size, hence at most 265. For each local allocation of holes, fix an A of maximal allocation at shift zero, order the other A copies by allocation, and in ties order by shift. The state search rejects incompatibilities between hole and mark residues, pairs with shared hole residues, empty continuation lists, and insufficient remaining coverage. All placements are still represented because the A tapes are identical before translation.
 
 ## Replay
 
@@ -104,5 +104,5 @@ for(const v of patterns){const A=mk(0,v[0]).filter(q=>q.s===0), W=v.map((n,j)=>m
 return {rank,none:true};
 }
 const R=local(X);
-if(!privateBound(X,R,29).none||[28,27,26,25].some(n=>!fullBound(X,R,n).none))throw Error("upper certificate");
+if(!privateBound(X,R,29).none||[28,27,26,25,24].some(n=>!fullBound(X,R,n).none))throw Error("upper certificate");
 ```
