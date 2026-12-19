@@ -20,6 +20,8 @@ m = π(1−π)(2π−1)(1−λ^k)(1+λ^k−2λ^h).
 ```
 For 0≤λ≤1, the last two factors are nonnegative since 1+λ^k≥2λ^h. Therefore the sign cannot depend on the seam. If p+q=0 the outcome is deterministic, and if π is 0 or 1 the prior already guesses the root.
 
+The same sign certificate holds when branching and channel change by level, provided the two-state channels all preserve the same π and each correlation is nonnegative. If α is the product to the seam and γ the product from the seam to the leaves, replace λ^k by γ and λ^h by αγ in the displayed formula. Its sign follows from 1+γ≥2αγ. Thus even strongly nonuniform levels do not create a two-read feedback gain under a shared stationary prior. This is a finite-budget complement to the [nonuniform symmetric sampling result](https://github.com/eliottcassidy2000/math/commit/10b38e0db79a38acc6d4facfd0d3562ba644200c), not an estimate about its large budgets.
+
 ## Sharp hostile example
 
 For (p,q)=(1/5,2/5) at depth two the following entries are conditional probabilities multiplied by 625. The middle column is for *each* of 01 and 10.
