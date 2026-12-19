@@ -14,7 +14,7 @@ b_i = e_i+b_(i+1) ≤ 2 b_(i+1).
 ```
 Any such ladder ending in one passes the new complete-interval test: from b_(i+1)≤1+Σ_{j>i+1}b_j deduce b_i≤2b_(i+1)≤1+Σ_{j>i}b_j. So the maximal binary-safe gap always certifies the next interval, regardless of primality.
 
-The adjacent safe gap g=K−1 need not do the same. For e=(2,1), it yields (3,1,0), which has a positive hole at the next step. Thus upper-endpoint preservation is not a statement about every cold transition.
+The adjacent safe gap g=K−1 need not do the same. For e=(2,2,1), it yields (5,3,1,0), which has a positive hole at the next half-gap 5 (the apex is 2). Thus upper-endpoint preservation is not a statement about every cold transition.
 
 ## Repeating the endpoint choice necessarily reaches a composite
 
