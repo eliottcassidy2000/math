@@ -23,9 +23,9 @@ Use labels 0,…,6, mirror i↦i XOR 1 on 0,…,5 and a fixed middle at 6. The m
 | Flip both arcs linking the middle to pair (2,3) | 69→581 | (8,16) | L | 137→129 |
 | Reverse the four arcs between pairs (0,1) and (2,3), changing the preferred sign without changing its owner | 17→23 | (7,9) | C | 67→75 |
 
-The first two examples are especially useful together: the identical kind of middle flip changes the cross-orbit term in one board and the middle interaction term in another. For these edge moves, order seven is sharp for such a change with F and I fixed: the complete census through order six finds none. On seven vertices there are 48 labelled middle flips isolating C, 48 isolating L, and 96 cross-block sign flips isolating C. No one internal mirror-pair arc flip through order seven changes mod 16 while preserving both F and I. No extrapolation is asserted.
+The first two examples are especially useful together: the identical kind of middle flip changes the cross-orbit term in one board and the middle interaction term in another. For these edge moves, order seven is sharp for such a change with F and I fixed: the complete census through order six finds none. On seven vertices there are 48 labelled middle flips isolating C, 48 isolating L, and 96 cross-block sign flips isolating C. The sharp cutoff for a single internal mirror-pair arc flip is **eight vertices**: masks 166→167 give full counts 285→325 at (F,I)=(0,45). Here D=4 and L=0 stay fixed, while C toggles. The eight-vertex census finds exactly 1,536 such labelled internal flips, all isolating C; no internal flip through seven vertices worked. No extrapolation is asserted.
 
-The replay enumerates every compatible labelled tournament through seven vertices and records each undirected switch edge once. Each witness type is also checked by a direct Hamiltonian-path DP.
+The replay enumerates every compatible labelled tournament through seven vertices, and every compatible eight-vertex tournament for internal seam flips only. It records each undirected switch edge once. Each witness type is also checked by a direct Hamiltonian-path DP.
 
 ```js
 const half=(n)=>Math.floor(n/2);
@@ -66,10 +66,10 @@ function hp(A){
  for(let j=0;j<n;j++)if((A[i]&~s)>>j&1)D[(s|(1<<j))*n+j]+=D[s*n+i];
  return D.slice(-n).reduce((x,y)=>x+y,0);
 }
-for(let n=2;n<=7;n++){
+for(let n=2;n<=8;n++){
  let m=half(n),N=1<<(m*m+(n%2)*m);
  let [_,edges]=build(n,0), all=Array.from({length:N},(_,s)=>obs(build(n,s)[0]));
- for(let type=0;type<3;type++){let classes={}, examples={}, count=0;
+ for(let type=0;type<(n===8?1:3);type++){let classes={}, examples={}, count=0;
  for(let s=0;s<N;s++)for(let e of edges[type])if(s<(s^e)){
    let q=s^e,a=all[s],b=all[q];
    if(a[0]!==b[0]||a[1]!==b[1])continue;
