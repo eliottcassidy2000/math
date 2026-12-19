@@ -1,0 +1,95 @@
+# Mixed prime anchors and individual gaps give a 136-read Gilbreath certificate
+
+On the first 8,192 half-gaps, keep the **same measured interior mod-8 colors**, cap 36, and [orientation-gated wall allowances](https://github.com/eliottcassidy2000/math/blob/4396b1fc349fddddd57ba8f8adfad9aa0daa4b3c/research/gilbreath-residue-toll-orientation-gated-bound.md). With prime 3 already given and the endpoint optional, [prime anchors alone](https://github.com/eliottcassidy2000/math/blob/b881ce5040e62e9ab94b31ab4d3a2137ddd22116/research/hardy-gilbreath-colored-wall-exact-prime-anchor-budget.md) use 160 additional reads, and individual gaps alone use 222. **The exact minimum for a mixture is 136**, attained by 41 further prime anchors and 95 individual gaps (one in the unanchored suffix). This optimizes the independent per-source allowance certificate, under block totals and individual reads, not every proof using the true colors or primality.
+
+## One block
+
+Write source half-gap g_i=m_i+8q_i, with m_i in {1,…,8} the least positive representative of its color. Let C_i be the independent cap for q_i and B_i its allowable bound. Call i required if C_i>B_i. The exact anchors at the endpoints give the sum of all q_i in the block. An individual read removes its q_i from this uncertain sum. For any remaining position i, the maximum consistent with the retained block total E is exactly min(C_i,E), by distributing the rest among other unread capacities. Thus the block passes iff E≤B_i for each unread required position.
+
+To minimize the individual reads in this block, test all admissible values of the smallest unread required bound, as well as the option of reading every required position. For one proposed bound T, all required positions with B_i<T must be read. Among the others, maximize the number left unread with total q_i at most T: take the smallest q_i first. An unread cap-safe position still competes for this budget, because its contribution to the uncertain total can be shifted to a required position. The greedy inner step is exact by exchange.
+
+## Whole tape
+
+Choose the anchors in increasing order. They form disjoint consecutive blocks; for each potential last block [l,j), use the minimum combined cost up to l plus one anchor and the just-derived number of gap reads inside that block. In an unanchored suffix read every required gap individually. No endpoint later than the last required index plus one is needed: trim it back, removing nonmandatory positions and never increasing residual totals or costs. This gives exact dynamic programming, including the option of using no anchor beyond 3.
+
+The certificate uses offline-selected addresses, exact read costs of one per named prime or named gap, and an already measured color table. The arithmetic step of certifying sufficient colors or bounds uniformly from the primes remains open.
+
+## Replay
+```js
+console.log((() => {
+
+const K=8192,p=[],sieve=new Uint8Array(90000);
+for(let n=2;p.length<K+2;n++)if(!sieve[n]){
+ p.push(n);for(let j=n*n;j<sieve.length;j+=n)sieve[j]=1;
+}
+const a=Int16Array.from(p.slice(2).map((x,i)=>(x-p[i+1])/2));
+const H=Math.max(...a), ar=a.slice(), rows=[Uint8Array.from(a,x=>x&7)];
+for(let t=1;t<K;t++){
+ const row=new Uint8Array(K-t);
+ for(let i=0;i<K-t;i++){ar[i]=Math.abs(ar[i]-ar[i+1]);row[i]=ar[i]&7;}
+ rows.push(row);
+}
+const inf=30000,A=new Int16Array(K).fill(inf),hist=[0,0,0,0,0];
+for(let t=K-1;t>=1;t--){
+ const r=rows[t],s=rows[t-1];A[0]=Math.min(A[0],Math.floor((1-r[0])/8));
+ let prev=inf;
+ for(let i=0;i<r.length;i++){
+  const b=A[i], l=s[i],u=s[i+1],c=r[i];
+  A[i]=Math.min(prev,((l-u)&7)===c?b+(c+u-l)/8:inf);
+  prev=((u-l)&7)===c?b+(c+l-u)/8:inf;
+ }
+ A[r.length]=prev;
+}
+for(let i=0;i<K;i++){
+ if(Math.floor(a[i]/8)>A[i])throw Error("exact source fails");
+ if(Math.floor((H-(a[i]&7))/8)>A[i])hist[A[i]]++;
+}
+if(p.at(-1)!==84053||H!==36||hist.join()!=="35,117,55,15,0")
+ throw Error("wrong directed observer census");
+const base=a.map(x=>(x&7)||8), q=a.map((x,i)=>(x-base[i])/8);
+const need=a.map((x,i)=>+(Math.floor((H-(x&7))/8)>A[i]));
+const allowed=Int16Array.from(A,(b,i)=>b-(base[i]===8?1:0));
+
+let end=K;while(end>0&&!need[end-1])end--;
+const T=Math.max(0,...Array.from(allowed.slice(0,end),(v,i)=>need[i]?v:0));
+const Q=Math.max(...q);
+const dp=new Int32Array(end+1).fill(1e9), back=new Int32Array(end+1), choice=new Int32Array(end+1);dp[0]=0;
+for(let l=0;l<end;l++){
+ const hist=Array.from({length:T+1},()=>new Int32Array(Q+1));
+ let bad=0;
+ for(let j=l;j<end;j++){
+  const badj=need[j],u=q[j],C=badj?allowed[j]:T;bad+=badj;
+  for(let t=0;t<=C;t++)hist[t][u]++;
+  let best=bad,mode=-1;
+  for(let t=0;t<=T;t++){
+   let e=t,keep=hist[t][0];
+   for(let u=1;u<=Q&&e>=u;u++){let add=Math.min(hist[t][u],Math.floor(e/u));keep+=add;e-=add*u;}
+   if(j-l+1-keep<best){best=j-l+1-keep;mode=t;}
+  }
+  let c=dp[l]+1+best;if(c<dp[j+1]){dp[j+1]=c;back[j+1]=l;choice[j+1]=mode;}
+ }
+}
+let bad=0,best=1e9,last=-1;
+for(let j=end;j>=0;j--){if(dp[j]+bad<best){best=dp[j]+bad;last=j;}if(j>0)bad+=need[j-1];}
+let blocks=[],anchors=0,gaps=0;
+for(let j=last;j>0;){let l=back[j],cost=dp[j]-dp[l]-1;blocks.push([l,j,cost,choice[j]]);gaps+=cost;anchors++;j=l;}
+const reads=[];
+for(const [l,j,expected,mode] of blocks){
+ let I=Array.from({length:j-l},(_,i)=>i+l),buy;
+ if(mode<0)buy=I.filter(i=>need[i]);
+ else {
+  let eligible=I.filter(i=>!need[i]||allowed[i]>=mode).sort((i,j)=>q[i]-q[j]||i-j);
+  let E=0; const keep=new Set();
+  for(let i of eligible)if(E+q[i]<=mode){keep.add(i);E+=q[i];}else break;
+  buy=I.filter(i=>!keep.has(i));
+ }
+ if(buy.length!==expected)throw Error("witness cost");
+ const B=new Set(buy), rest=I.filter(i=>!B.has(i)), E=rest.reduce((s,i)=>s+q[i],0);
+ if(rest.some(i=>need[i]&&E>allowed[i]))throw Error("witness bound");
+ reads.push(...buy);
+}
+for(let i=last;i<end;i++)if(need[i])reads.push(i);
+if(best!==136||anchors!==41||reads.length!==95)throw Error("optimum");
+return {best,anchors,gaps:reads.length,last};
+})());
+```
