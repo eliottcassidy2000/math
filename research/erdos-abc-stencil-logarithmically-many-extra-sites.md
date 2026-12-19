@@ -1,0 +1,9 @@
+# One stencil remains optimal with logarithmically many extra sites
+
+Extend the [fixed-extra-site optimum](https://github.com/eliottcassidy2000/math/blob/0fff906a2aa2a0d296c78da09fec522c1f31c416/research/erdos-abc-stencil-fixed-extra-sites-hermite-optimum.md). For integer s≥1 and t>s·128^(2s), the unique minimum of the coefficient l¹ norm among nonzero integer stencils (1−z)^t Q(z), deg Q≤s, is attained by Q=±(1+z)^s. Thus the eventual optimality applies even with s growing as a sufficiently small multiple of log t. The Hermite asymptotic of the fixed-s result is not asserted uniformly here.
+
+Set R=sqrt(s/t)≤1. The candidate has coefficient norm at most 2^(t+s)/sqrt(binomial(t+s,s)), by the Krawtchouk second-moment estimate in the linked proof. Since binomial(t+s,s)≥(t/s)^s, any minimizer P satisfies norm(P)≤2^(t+s) R^s. Use s+1 points z_l=−exp(iR l/s), 0≤l≤s. On them |1−z_l|=2 cos(R l/(2s))≥2 exp(−R²); hence |Q(z_l)|≤(2e)^s R^s.
+
+Write Q=∑ b_j(1+z)^j, where each b_j is integral. The coefficients of the polynomial Q(Ry−1) are b_jR^j. Its interpolation nodes y_l=(1+z_l)/R all satisfy |y_l|≤1 and |y_l−y_i|≥|l−i|/(2s), by the chord bound for angles of size at most 1. Each Lagrange numerator has coefficient norm at most 2^s, and each denominator is at least (2s)^(-s) l!(s−l)! in absolute value. Summing the bounds for all l gives at most (8s)^s/s!≤(8e)^s. Therefore |b_j|≤(16e²)^s R^(s−j) < 128^s R for j<s. The stipulated threshold makes each such integer zero. Then b_s=±1 is forced by minimality and the nonzero requirement.
+
+The coefficient gain controls the witness height in the conditional abc pipeline, not its order of logarithmic cancellation or the all-start Erdős bounds. The separate roles are the full coefficient lattice, the marked near-antipodal sampling scale, and the exact integer cutoff.
