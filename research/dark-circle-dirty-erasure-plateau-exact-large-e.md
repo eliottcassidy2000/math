@@ -1,0 +1,29 @@
+# The dirty plateau is exact once e≥100t
+
+For t≥300 and e≥100t, the exact worst simultaneous finishing cost in the sufficiently large degree-(t+1) high-girth first bank is **e(t+1)** even when surviving first-bank reports may contain lies. All e known erasures are in the first bank; the total lie budget is t across the two batches. This closes the [additive dirty repair bound](https://github.com/eliottcassidy2000/math/blob/34721d7887fd9faea71a930a0a3254d10bd4dbaa/research/dark-circle-dirty-survivors-uniform-additive-repair.md) in the stated range. The lower bound is still the clean erased matching. No claim is made about erasures still available in the second batch.
+
+## Dirty varying support costs no extra labels
+
+Choose a nearest word, with b≤t disagreements. If b=0 the [clean theorem](./dark-circle-clean-plateau-all-erasure-counts.md) applies. Otherwise virtually erase the b disagreement edges, as Euler did. Put E'=e+b and j'=2E'−|V'|, where V' consists of the virtual erased endpoints; j' is the sum of their erased-degree excesses. Let U contain only the varying labels of the actual dirty candidates (relative flips oriented by their smaller virtual forest shores).
+
+In the clean virtual ledger, the [private-piece excess proof](./dark-circle-clean-plateau-all-erasure-counts.md) pays for all its varying nonendpoints using disjoint live pieces of total size q, with q≤j'/(t−2) and at most 2q such labels. Hence |U|≤2(e+b)−j'+2j'/(t−2). If j'≥2b+6, this is at most 2e, since t≥300 and b≤t.
+
+If j'≤2b+5, **every** virtual candidate has at most three sites: its virtual live cost on a forest shore of size s≥4 is at least (t−2)s+2−j'>t. A site of virtual erased degree one with no suspect incident edge has physical live degree t. If it is isolated in the induced live graph of an actual flip S, flipping it adds exactly t discrepancies to flipping S without it. The nearest word means the latter flip already has at least b discrepancies, so such an isolated site is impossible. There are no suspect edges incident to this site; any neighbor it has in S is therefore attached by a virtual live edge. In its virtual live component of size h≤3, that site's live degree t and the other h−2 sites' degrees at least one force this neighbor's live degree to be at most h≤3: the cut costs ≥t+deg(neighbor)−h. Such neighbors have virtual erased degree ≥t−2. There are at most two of them, by j'≤2t+5, and they have at most six live neighbors altogether. Other marked varying sites lie on a suspect edge (at most 2b) or have virtual erased degree at least two (at most j'). Varying nonendpoints contribute at most 2q≤4. Thus in this branch |U|≤2b+j'+10≤4t+15≤e/2. In either branch |U|≤2e.
+
+## Finish against the actual transcript
+
+Restore the physically read suspect edges for checking separation, but do not query them again. Let a_v now be the **true** erased degree. Request t+a_v new incidences at every varying site. The true live bank plus those fresh comparisons then has degree ≥2t+1 at U. As in Euler's dirty bound, two candidate discrepancy counts against the same actual transcript sum to at least the true live cut of their difference. A combined cut ≥2t+1 therefore makes their fresh Hamming distance greater than their total residual allowance.
+
+Write m=|U|. If m≤e/2, take all requested incidences against fresh exterior common reference labels. For a difference of size h, the fresh cut accounts for the entire fresh incidence total on that set. The live induced graph is a forest, so the joint cut is at least h(2t+1)−2(h−1)≥2t+1. Cost is at most tm+2e≤e(t+1).
+
+If m>e/2, realize the demand vector on fresh internal pairs, adding one degree if the sum is odd. It has even sum D≥tm and maximum Δ≤2t+2. The Erdős–Gallai test and the fresh realization switch from the [clean plateau proof](./dark-circle-clean-plateau-all-erasure-counts.md) apply: D>50t² exceeds all necessary degree and switching thresholds. For large supports 2t+2≤h≤2R with R≤(t+E'−2)/(t−1), let k=(t−1)h≤2(e+2t) and prescribe at most k fresh edges. The directed switches removing another specified edge can avoid those prescriptions in addition to forbidden endpoints and adjacencies: at most 2(2+Δ+t+1)Δ+2k≤13t²+5e < D/2 moves are lost. An inverse still has at most Δ² choices. The conditional probability of that edge is therefore at most 2Δ²/D≤9t/m. Consequently the probability that some size-h set has ≥k internal fresh edges is at most
+```
+[(3m/h)(14h/m)^(t−1)]^h = [42(14h/m)^(t−2)]^h < 2^(−h),
+```
+using h/m≤5/(t−1) and t≥300. Summing over h gives a fresh realization with strictly fewer than (t−1)h such edges in every large support. The joint cut in those sets is ≥h+4 because the old live graph on the set is a forest. For h≤2t+1, the joint degree bound handles separation just as in the clean proof. Its cost is ceil((tm+Σ_{v∈U}a_v)/2)≤e(t+1). This completes the upper bound without revealing b to the adversary or assuming where the surviving lies fall.
+
+## Archive connections
+
+- [Fermat cross-pairing and eight-plane saturation](./hodge-eight-planes-fermat-cross-pairing-three-saturation.md) keeps the original marked classes while changing the computational frame. Virtual erasures here change the support frame, not the final true discrepancy count.
+- [The Moser lattice bridge](../07-reflections/the-moser-lattice-is-the-bridge-ring-s4.md) separates the carrier of an actual edge from a numerical match. A degree-one endpoint in a dirty ledger needs a live connector to a heavy site, not just membership in the virtual endpoint count.
+- [Roth's all-index carry height](./roth-carry-all-indices-ghost-height.md) measures repeated and distinct local contributions within one bound. Here collisions pay their actual excess j'; when that excess is small, the actual nearest-base certificate eliminates isolated endpoints instead.
