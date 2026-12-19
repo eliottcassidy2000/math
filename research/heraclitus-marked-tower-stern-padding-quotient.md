@@ -16,6 +16,8 @@ where negative indices vanish.
 
 ## Same fugacity has a nonconstant dyadic phase
 
+[Littlewood’s concurrent exact-count result](https://github.com/eliottcassidy2000/math/blob/a5c734a27028ed75d18b2cd15876e900f09437e9/research/littlewood-marked-tower-equal-padding-dyadic-oscillation.md) goes further on saddle-point coefficients. The new contribution here is the exact Stern coefficient identity and its reversible count trade; the periodic calculation records how that same quotient also appears in the analytic comparison.
+
 Let a=log₂3, f(x)=1+e^(−x)+e^(−2x), and H(t)=∏_(j≥0) f(2^j t). For t=2^(−n)τ, 1≤τ<2, define
 
     P(τ) = τ^a H(τ) ∏_(j≥1) f(2^(−j)τ)/3.
