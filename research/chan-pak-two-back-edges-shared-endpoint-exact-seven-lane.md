@@ -30,3 +30,14 @@ H/2^n = X_n Y_n + O(n/2^n)
 uniformly over all words. The omitted terms i≥j have total O(n/2^n) by a geometric sum, and the adjacency correction has at most n occurrences. Keep only the first floor(n/2) digits of X_n and last floor(n/2) digits of Y_n. They use disjoint bits, and each extends with fresh fair digits to a uniform variable on [1/2,1]. Hence H/2^n converges to the product of two independent uniforms on [1/2,1], with a coupling error O(2^(−n/2)+n/2^n). Its limiting density at x is 4 log(4x) on [1/4,1/2] and 4 log(1/x) on [1/2,1], and zero elsewhere. This is a probability on labelled center orientations, not a claim that that many distinct path counts occur.
 
 This supplies a literal two-sided binary/Ferrers-style read: the high-scale value uses independent opposite ends of the marked word, while the exact small correction detects the directed ordering and adjacency. In particular widening the allowed interval of counts and proving distinct target coverage are not the same step.
+
+## The two extremes and all attaining words
+
+Fix n and the numbers o ones and z zeros, o+z=n. Among the strong words beginning at 1 and ending at 0, the unique maximum is 1^o0^z. The unique minimum is 1·0^(z−1)·1^(o−1)·0 (or the same unique word when o=1 or z=1). To prove strictness, compare an adjacent rewrite 01→10, keeping both the earlier binary prefix P and the following suffix fixed. The two switched positions increase the score by P+2−b, with b the preceding bit (or 0 if absent), because at each zero the update adds the integer prefix plus the preceding bit. The new binary prefix after the swap is one larger. Each later zero therefore adds an additional power of two; only the first suffix position can incur a −1 correction from the change of preceding bit, and then its added power of two is 1. Thus every rewrite 01→10 increases H strictly. Sorting all digits yields the maximum; sorting just the interior in the opposite direction yields the minimum.
+
+The exact values for o,z≥2 are
+```
+H_max = 2^n−2^o−2^z+3,
+H_min = (1+2^(o−1))(1+2^(z−1)).
+```
+For o=1 or z=1 there is only one endpoint-preserving word and the count is 2^(n−1)+1. The formulas follow by summing the binary prefixes at zeros; the maximum can also be read as the earlier cyclic three-shore formula. Over all choices of o,z, both extremes are attained with the most balanced o,z. For n≥5 these are the only compositions attaining the global extremes, by strict minimization of 2^o+2^z (the boundary counts are larger than the minimum); the n≤4 cases are given by the explicit formulas. The extreme words are therefore sharply different layouts of the same number of marks. Nothing here implies that all odd integers between the extrema are covered.
