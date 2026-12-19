@@ -1,0 +1,17 @@
+# One-prime residue-tree optimization with unequal rank masses
+
+The [equal-mass residue-tree recursion](./absolute-shtuka-projective-layer-prime-trie-exact-height-dp.md) extends to arbitrary prescribed missing probabilities m_i∈[0,1] with Σm_i=2, no longer requiring the same fractional rank for each coordinate. It yields a pseudo-polynomial exact optimizer for rational masses and a continuous recursion for real masses. The marked columns and their order are unchanged.
+
+A layer is a missing pair ij with law p_ij and incidence sums m_i. Write a directed flow X with zero diagonal and row and column totals m_i. Any symmetric such X gives p_ij=X_ij for i<j; any directed one can be symmetrized without changing the weighted objective since w_ij=v_p(y_i−y_j)=w_ji. Thus the optimal layer mean is half the maximum directed cost. For rational margins choose a common denominator D and put a_i=Dm_i. Bipartite flow integrality gives integral optimal directed flow with these integer margins. Divide its symmetrization by D to recover the probability law (an entry is a half-sum of two integral directed weights, divided by D). This is an assignment of copies of marked columns, not new arithmetic columns.
+
+At depth d, use the state r for a node whose internal assignment leaves r unmatched units on each side. A singleton i has only r=a_i at cost zero, since the original diagonal is forbidden even for different units of the same label. For chosen child states r_i, set R=Σr_i and b=max r_i. The exact merge to r is feasible iff max(0,2b−R)≤r≤R, and contributes d(R−r) to the directed valuation cost. This is the same Hall cut as in the uniform case, but leaf supplies now encode the prescribed fractional ranks. For real margins the Hall statement is a capacitated max-flow statement, and every intermediate size occurs by scaling a maximum flow; the continuous version with leaf supplies m_i therefore holds directly. At the root use r=0. The rational recursion ranges over integers up to 2D and is pseudo-polynomial in D, unlike direct capacitated min-cost flow, which need not expand units.
+
+## Exact weighted saturation criterion
+
+For each i let M_i be its maximum pair valuation, and ignore zero-mass vertices when forming this maximum (unless only one positive mass exists, which is incompatible with Σm_i=2 and m_i≤1). The vertexwise upper bound is (1/2)Σ m_i M_i. As in the [uniform nearest-cluster criterion](./absolute-shtuka-fractional-layer-nearest-cluster-criterion.md), all positive edges must join mutually nearest labels for equality. The mutual-nearest graph consists of cliques on the singleton children of branching nodes in the tree restricted to positive masses.
+
+For each such clique C the exact condition is
+```
+2 max_(i∈C) m_i ≤ Σ_(i∈C) m_i.
+```
+Necessity follows since a vertex must send all its mass to the others. Sufficiency follows from the same Hall deficiency formula with each vertex its own color (or from the capacitated bipartite off-diagonal max-flow), then symmetrize. Thus nonuniform ranks distinguish two residue trees with identical counts unless the masses on the singleton children are retained. For example two nearest triangles with masses (4/5,1/10,1/10) and (1/3,1/3,1/3) need to leak to a lower valuation, although the uniform test would pass. This is still one-prime ordinary-lattice optimization; it does not identify a common law for independently chosen prime layers.
