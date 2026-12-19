@@ -14,7 +14,7 @@ Here J_r is the convex polygonal cost obtained by buying the following gain segm
 * for m=r−1,r−2,…,2, buy up to r/[m(m−1)] units of gain at cost (r−m)/r per unit;
 * buy any remaining gain at cost one per unit, up to total gain A_r.
 
-For example at r=3 the first unit costs one third per unit, and the next unit costs one per unit. Thus J_3(a)=a/3 for 0≤a≤1 and J_3(a)=a−2/3 for 1≤a≤2. The endpoint value J_r(A_r)=r−2 agrees with the exact maximizing atom's leading rate. The result also transfers with relative error o(1) to any length-H interval when k≤(1/r−ε)log H by full CRT laps. This concerns the conversion factor only.
+For example at r=3 the first 3/2 units cost one third per unit, and the final 1/2 costs one per unit. Thus J_3(a)=a/3 for 0≤a≤3/2 and J_3(a)=a−1 for 3/2≤a≤2. The endpoint value J_r(A_r)=r−2 agrees with the exact maximizing atom's leading rate. The result also transfers with relative error o(1) to any length-H interval when k≤(1/r−ε)log H by full CRT laps. This concerns the conversion factor only.
 
 Proof. At p≥ε₀ k, for large k there is at most one site with valuation ≥2. The number M of multiples is at most m_p. A hit of exact valuation j+1 with 1≤j≤r−2 costs probability ≪_ε₀ p^(−j), and when M=m_p the maximal new exponent is
 ```
