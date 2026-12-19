@@ -8,7 +8,11 @@ H(a)=4aF(a),    F(a)=28a²−18a+35.
 ```
 If b is an admissible replacement center, necessarily b|H(a) and the forced norm is (H(a)−28b³+4b)/(3b). For a≥32 a repair must satisfy a<b<4^(1/3)a: at b≤a−1 the upper chart height is less than H(a), since 112(a−1)³−4(a−1)<H(a); at b=a the old shell is excluded; and at b≥4^(1/3)a already the lower height 28b³−4b exceeds H(a). Both height bounds use 0≤Q<28b².
 
-## The seed 32
+## The octahedral obstruction is stronger on dyadic centers
+
+For the same forbidden shell set H_o(a) to three quarters of its octahedral total. It equals 28a³+3aQ+2a=2a(56a²−36a+73). At every dyadic a=2^j≥32, **no replacement center at all** works in the 1:3 four-term octahedral chart; no smoothness condition is needed. The upper height at b≤a−1 is at most 112(a−1)³+2(a−1)<H_o(a), the original b=a misses positivity, and the lower height at b≥2a is at least 28(2a)³+4a>H_o(a). Any remaining candidate b is strictly between a and 2a, so v₂(b)≤j−1. Necessarily b divides H_o(a), whose exact 2-adic order is j+1. Consequently H_o(a)/b is divisible by four. The forced norm (H_o(a)/b−28b²−2)/3, if integral, is **2 mod 4**, whereas x²+3y² for x≡y (mod 2) is always 0 mod 4. This rules out all such b simultaneously. It does not rule out different chart shapes or additional octahedral summands.
+
+## The tetrahedral seed 32
 
 Take a=2^j with j≡5 modulo any common multiple of the orders of 2 modulo 9, 71², 9377², and the odd primes in S. Then F(a)≡F(32)=3·9377 at all those moduli. The odd prime 3 and the prime 9377, if allowed, each occur only to the first power in H(a); no other odd prime of S can occur. Thus b/a=r/s with r an odd divisor of 3·9377 and s a power of 2. Only two choices fall in (1,4^(1/3)):
 ```
