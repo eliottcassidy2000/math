@@ -42,3 +42,15 @@ For h=v₁₉(w)≥1 finite, instead subtract G_w(0). At k=v₁₉(a)<h−1 the 
 −12t³ +96u t² −228u²t.
 ```
 Its reduction is a genuine cubic with two distinct simple critical points in the field and distinct critical values. Every image residue has a regular preimage: at a double root the remaining root is simple. Consequently every higher digit lifts once the leading reduced target belongs to this cubic's image (13 residues modulo 19). There are no discrepancies between those two ranges. Finally if w=0 the whole image is −228 times the cubes.
+
+### Limiting paired density at 19
+
+Write p=19. Unit w has probability 1−1/p, and the square image in that slice has Haar measure p/(2(p+1)). For v_p(w)=h≥1 the conditional measure is
+```
+(p−1)/(3p²) · sum_(0≤k≤h−2) p^(−3k) + (13/p) p^(−(3h−2)).
+```
+Average over h with weights (1−1/p)p^(−h). Swapping the sum in the first term and summing the two geometric series gives total joint Haar measure
+```
+(p−1)/(2(p+1)) + (p−1)(13+1/3)/(p^4−1) = 4907/10860.
+```
+This is also the limit of the normalized finite paired image sizes: inverse images of these finite images are decreasing compact neighborhoods of the 19-adic image. It differs from the first-digit density 181/361.
