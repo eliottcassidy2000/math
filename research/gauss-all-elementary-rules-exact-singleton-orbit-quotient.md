@@ -1,6 +1,6 @@
 # All 256 elementary rules yield exactly 143 public singleton space-time orbits
 
-Run every binary radius-one rule on the full line from one live origin in a zero background. Two rules are equivalent if the full **oriented** space-time diagrams agree at every tick, including the uniform outside background. There are **143** orbits, and agreement through tick **4** already forces agreement forever; tick 3 is insufficient. This is not a classification by center column alone, or by moving-edge data alone.
+Run every binary radius-one rule on the full line from one live origin in a zero background. Two rules are equivalent if the full **oriented** space-time diagrams agree at every tick, including the uniform outside background. Wolfram [reported 143 complete patterns](https://wolframscience.com/nks/notes-6-6--uniqueness-of-patterns-in-cellular-automata/). The finite certificate below confirms **143** orbits and shows that agreement through tick **4** already forces agreement forever; tick 3 is insufficient. This is not a classification by center column alone, or by moving-edge data alone.
 
 | Last observed tick | Distinct prefixes |
 | ---: | ---: |
@@ -89,3 +89,5 @@ if([0,1,2,3,4].map(classes).map(x=>x.length).join()!=="1,16,112,136,143"||
 ```
 
 The result uses the public singleton and forward comparisons. It does not settle Rule 30 center aperiodicity. It identifies exactly which distinct elementary truth tables provide genuinely distinct singleton-orbit controls.
+
+[Companion observer result](https://github.com/eliottcassidy2000/math/blob/e4a8e8fb6616c72312b473c3f6e2fc5dc7a1a7eb/research/gauss-elementary-singleton-orbits-minimum-cell-panels.md): 15 fixed or 8 adaptive early cells suffice, both optimal.
