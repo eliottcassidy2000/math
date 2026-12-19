@@ -1,12 +1,12 @@
-# Sixteen colored difference rows suffice for the finite Gilbreath certificate
+# Fifteen colored difference rows suffice for the finite Gilbreath certificate
 
-The measured 8,192-gap panel can be certified with supplied mod-8 colors only at the **source and the first 16 difference rows**, under the same source cap 36. No exact gap or prime anchor beyond the starting 3 is needed: [the single non-skipping barrier at 11](https://github.com/eliottcassidy2000/math/blob/de7dcf2710f5696cdcd6d26c95f77e06d8151892/research/euler-gilbreath-width-three-single-nonskip-barrier.md) pins the seed (1,1,2). After row 16 no measured color, wall or interior, enters the certificate. The purely propagated supports become binary at row **81**, later than the former 64-row reset but with substantially less supplied data.
+The measured 8,192-gap panel can be certified with supplied mod-8 colors only at the **source and the first 15 difference rows**, under the same source cap 36. No exact gap or prime anchor beyond the starting 3 is needed: [the single non-skipping barrier at 11](https://github.com/eliottcassidy2000/math/blob/de7dcf2710f5696cdcd6d26c95f77e06d8151892/research/euler-gilbreath-width-three-single-nonskip-barrier.md) pins the seed (1,1,2). After row 15 no measured color, wall or interior, enters the certificate. The purely propagated supports become binary at row **81**, later than the former 64-row reset but with substantially less supplied data.
 
-This does still use measured colors on the wall and off it through row 16. It is not a claim of optimal color count, or a statement about the infinite prime sequence.
+This does still use measured colors on the wall and off it through row 15. It is not a claim of optimal color count, or a statement about the infinite prime sequence.
 
 ## Transfer the domains, not the unobserved colors
 
-Use the [16-row bidirectional shared-diamond preprocessing](https://github.com/eliottcassidy2000/math/blob/6fd6b49464dc80ba72601a9ae1bd55925432374d/research/gilbreath-single-anchor-251-exact-shared-support-certificate.md), with positivity at the source. Pin the first three source masks using the known non-skipping barrier. Compute the directed twelve-level forward supports through row 16, retaining holes and intersecting with the preprocessed masks. At this point convert each mask to its list of allowed **integer values** and discard the color channel entirely.
+Use the [bidirectional shared-diamond preprocessing](https://github.com/eliottcassidy2000/math/blob/6fd6b49464dc80ba72601a9ae1bd55925432374d/research/gilbreath-single-anchor-251-exact-shared-support-certificate.md), now on only the first fifteen difference rows, with positivity at the source. Pin the first three source masks using the known non-skipping barrier. Compute the directed twelve-level forward supports through row 15, retaining holes and intersecting with the preprocessed masks. At this point convert each mask to its list of allowed **integer values** and discard the color channel entirely.
 
 For all later cells, use literal shared cones of depth sixteen. As a new rightmost leaf is appended, its new right boundary is computed by the absolute-difference recurrence. Reject the branch at its first value outside a stored support. No step asks whether the result has the same measured residue as the true value. Actual realizations survive induction because each projected support contains them and a shared integer is never split into two choices. If a cell has a singleton one-row support, the more expensive cone check can be skipped without weakening that cell. The left wall is checked on the whole retained support, and the maximum over **every** cell is at most one in row 81. Binary absolute differences then agree with XOR for the remaining rows.
 
@@ -14,14 +14,14 @@ A shorter transfer gives a useful tradeoff: keeping colors through row 27 and th
 
 ## Standalone replay
 
-The fixture computes colors only for rows 0 through 16. The tail function has no access to any later measured value, even for testing.
+The fixture computes colors only for rows 0 through 15. The tail function has no access to any later measured value, even for testing.
 
 ~~~js
 const K=8192,p=[],sv=new Uint8Array(85000);
 for(let v=2;p.length<K+2;v++)if(!sv[v]){p.push(v);for(let j=v*v;j<sv.length;j+=v)sv[j]=1;}
 const a=Int16Array.from(p.slice(2).map((v,i)=>(v-p[i+1])/2));
 const H=Math.max(...a), rows=[Uint8Array.from(a,x=>x&7)], ar=a.slice(), U=[];
-for(let t=1;t<=16;t++){let r=new Uint8Array(K-t);for(let i=0;i<r.length;i++){ar[i]=Math.abs(ar[i]-ar[i+1]);r[i]=ar[i]&7;}rows.push(r);}
+for(let t=1;t<=15;t++){let r=new Uint8Array(K-t);for(let i=0;i<r.length;i++){ar[i]=Math.abs(ar[i]-ar[i+1]);r[i]=ar[i]&7;}rows.push(r);}
 
 function narrow(depth,passes){
  const S=rows.slice(0,depth+1).map((row,t)=>Uint8Array.from(row,c=>{
@@ -57,7 +57,7 @@ function narrow(depth,passes){
  }
  return {S,l:S.map((row,t)=>Uint8Array.from(row,(m,i)=>rows[t][i]+8*lower(m))),u:S.map((row,t)=>Uint8Array.from(row,(m,i)=>rows[t][i]+8*upper(m))),changes};
 }
-const {S,l,u,changes}=narrow(16,15);
+const {S,l,u,changes}=narrow(15,15);
 if(a.some((x,i)=>l[0][i]>x||u[0][i]<x))throw Error('invalid direct source');
 const base=Uint8Array.from(l[0]),q=Uint8Array.from(a,(x,i)=>(x-base[i])/8), cap=Uint8Array.from(base,(x,i)=>(u[0][i]-x)/8);
 function caps(A,B){
@@ -153,8 +153,8 @@ function tail(full,D,d){
 const I=S[0].slice();I[0]=I[1]=I[2]=1;
 
 const R=run(12,I);
-if(!R.Q||R.Q.length!==17)throw Error("colored prefix");
-const out=tail(R,16,16);
+if(!R.Q||R.Q.length!==16)throw Error("colored prefix");
+const out=tail(R,15,16);
 if(out.reset!==81)throw Error(JSON.stringify(out));
 
 ~~~
