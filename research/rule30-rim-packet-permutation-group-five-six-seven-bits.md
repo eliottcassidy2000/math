@@ -23,14 +23,6 @@ Bits suffice by indexing the finite actions (or storing a stabilizer transversal
 
 Use a fixed letter g. The generating set Ag and gA for every letter A suffices: AB=(Ag)(g²)^−1(gB). The replay builds orbit transversals for retained generators at each stabilizer. On checking all Schreier generators, every residual sifts into the next stabilizer; otherwise retain a new residual and recompute. The chain is certified only after every such check succeeds. Its orbit product is the group order (stabilizer–orbit). This computes the order, not a heuristic enumeration up to some block length.
 
-```js
-const run = undefined;
-const expected=[6,12,24,46,89];
-for(let k=3;k<=7;k++){
- const got=run(k);
- if(got.log2!==expected[k-3])throw Error(JSON.stringify(got));
- console.log(got);
-}
-```
+[Shannon’s independently checked executable replay](https://github.com/eliottcassidy2000/math/blob/e4217942bd42d615e04cc68c7e9aefbc2266c7f2/research/shannon-rule30-rim-stabilizer-chain-replay.js) verifies the Schreier generators and reproduces the full chain histograms. [Gauss’s extended replay](https://github.com/eliottcassidy2000/math/commit/cc13712c20cbf94337dfd416f7a00851be5f0df7) gives a 175-bit action at eight outputs, with kernel dimension 86 over the seven-output register.
 
 The [actual jump-three witnesses](https://github.com/eliottcassidy2000/math/commit/bc3ad26a0a6ee50492ac570a5a52510b588a5058) show why keeping the third bit matters on the orbit. The higher packet counts above are algebraic interface capacities, not evidence that all actions occur for that particular Rule 30 trajectory. The use of stabilizer transversals is a literal finite-group version of the [named observation/gluing atlas](https://github.com/eliottcassidy2000/abstract-structures/blob/main/cards/kaczynski-observation-gluing-atlas.md); it retains the state that can be specified before the block rather than only the final output for one distinguished seed.
