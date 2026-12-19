@@ -18,7 +18,7 @@ Each candidate block is a vertex of a forward DAG, with weight equal to its omit
 
 ## Finite results
 
-Through 99,991 (the last prime below 100,000), allowing only singleton omissions gives 1,042 omitted primes, allowing one- or two-prime blocks gives 1,795, and allowing up to three gives 2,307. Literal replays cool at depths 50, 52, and 42, respectively. These three runs have no uncool excluded fixtures (with the respective horizons 160, 150, and 160).
+Through 99,991 (the last prime below 100,000), allowing only singleton omissions gives 1,042 omitted primes, allowing one- or two-prime blocks gives 1,795, allowing up to three gives 2,307, and allowing up to four gives 2,647. Literal replays cool at depths 50, 52, 42 and 28, respectively. These four runs have no uncool excluded fixtures (with respective horizons 160, 150, 160 and 160).
 
 Through **999,983**, the one-or-two block search at D=150 removes **12,376 primes** in **6,878 blocks**, leaving **66,121 odd primes**. The literal replay reaches a wholly binary row at depth **76**, with the leading half-gap binary at every prior depth. The first five block starts and lengths are (13,2), (31,1), (41,2), (61,2), (101,2). Of all candidate solo fixtures, four singleton and eight double fixtures hit a hot leading cell and one further double fixture does not cool by 150; these are excluded. The stated maximum is for the finite seam test with these accepted fixtures. No claim is made that this is the largest explicit safe tape; the separate multi-round 34,811-deletion replay uses a different iterative model and only a direct witness.
 
