@@ -52,3 +52,7 @@ console.log(verify());
 ```
 
 The fixed-point outputs at scale 10^15 are −1647031420382222 for the strip and −1647029583378655 for the lower estimate of the disk. This explicitly enters the thin branch of the [compactness and cusp reduction](https://github.com/eliottcassidy2000/math/blob/5daf9d8fd0e182d888b9656ccb64092ac10459a7/research/absolute-shtuka-projective-global-compactness-cusp-reduction.md). The finite-width attainment theorem, if applied, does not imply that 219 is optimal or minimal.
+
+## A slightly narrower certificate
+
+A scaled ellipse of height 215.5 yields a weaker but still strict example on **215 rows**. In the same replay set H=431n and I=216n; set the totient-array length to Number(I), iterate weights for i<I, and replace H*H-i*i by H*H-4n*i*i. Here W=102910085193 and the scaled energy is −1647029758482757 at scale 10^15, still below the disk's certified lower value. Equivalently replace the strip comparison threshold by −164702970n. This is a width upper bound for the first winning strip, not a width lower bound.
