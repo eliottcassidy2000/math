@@ -1,0 +1,20 @@
+# Cactus charges are exceptional sequences: exact field degree through ten
+
+For a number field K with a chosen real embedding, write M(K) for the largest length of a sequence of algebraic integers with every pairwise difference a unit (Lenstra's constant). A cactus with maximum cycle length R admits balanced charges with every bond sum a unit, positive for the shore away from the marked root at that real embedding, iff M(K)≥R. In particular the least field degree is 2 for R=3,4; 3 for R=5,6,7; and 4 for R=8,9,10. Trees need only Z.
+
+**Why this is the right invariant.** Read successive differences of increasingly ordered exceptional marks around a cycle, putting the last-to-first difference at the root attachment. Intervals avoiding that attachment have positive unit charge. Conversely all interval charges give all differences of the successive prefix labels. At a cut vertex, put together each block's balanced assignment, using the block's vertex closest to the global root as its attachment. All other blocks make zero contribution to a bond interval: the cut splits one block, and every other block lies wholly on one side, possibly sharing its attaching vertex with the split block. One can see uniqueness of the split block from the block-cut tree, or from the fact that a connected cut in a cactus has either one bridge crossing or two crossings on the same cycle.
+
+**Lower bounds.** Reduction at any prime above 2 injects the sequence into a field of order at most 2^[K:Q]. For ruling out cubic fields for R≥8, use Leutbecher–Martinet, [Theorem 4.1.1](https://www.numdam.org/article/AST_1982__94__87_0.pdf#page=13), which classifies cubic fields having M>3. The only possibilities are the real 7th-cyclotomic cubic with M=7 and the plastic cubic with M=5. This part of the bound uses the cited classification, not a finite search over polynomials.
+
+**Upper witnesses.** The golden-ratio marks 0,1,φ,φ² lie in the real quadratic field and all differences are units. For the cubic take b=2cos(2π/7), b³+b²−2b−1=0, and the seven marks
+```
+    −b, 1−b, 0, b²−b, b²−1, 1, b².
+```
+Their 21 pairwise norms are ±1. For the quartic use a root c of c⁴−c³−3c²+c+1=0. Its reduction mod 2 is irreducible (the four nonidentity 5th roots have orbit size 4 under squaring). The polynomial has all four roots real by signs at −2,−1,0,1,3. The following are ten marks in the basis 1,c,c²,c³:
+```
+[0,0,0,0], [1,0,0,0], [0,-1,0,0], [0,0,1,0], [-1,0,1,0],
+[0,1,0,-1], [0,-1,1,1], [1,-2,0,1], [-1,-2,1,1], [1,1,-2,-2].
+```
+Every pair difference has norm ±1, checked by using its four multiplication columns in the power basis. Sorting at any *one* embedding fixes the required orientation. The quartic field and existence of ten marks are known (see the discriminant-725 row in [Lorenzini, §6](https://dinolorenzini.franklinresearch.uga.edu/sites/default/files/inline-files/papers/LorenziniTorsionExceptionalUnits.pdf#page=26)); the compact coefficient list above provides a directly reproducible witness.
+
+The quadratic and cubic constructions take place in the real cyclotomic subfields of conductors 5 and 7: the other-prime Frobenius lifts are therefore available and preserve the unit tests, as in [Euler's finite-place argument](https://github.com/eliottcassidy2000/math/blob/49f38c2cac2478a6a089f5fecce1f5982ae7b286/research/cycle-bond-charges-one-prime-frobenius-exception.md). They do not preserve positivity in the distinguished embedding as a marked condition. This is also consistent with the [total positivity obstruction](https://github.com/eliottcassidy2000/math/blob/5b000560f6ebf5c960d96d058b4d96b94ea32a05/research/integral-bond-charges-total-positivity-tree-obstruction.md): sorting separately at each embedding is not one common global order. The same finite-field dimension does not determine the field degree; the [polynomial CRT theorem](https://github.com/eliottcassidy2000/math/blob/678dbdbaeefa8d63db427d135729f46bbf31b9be/research/riemann-graphic-charge-local-global-primitive-polynomial-crt.md) concerns another category.
