@@ -24,3 +24,11 @@ Q_G [a_r] = ∏_{u→v} [a_u a_v]/[a_v] ≥ 0 coefficientwise.
 min over such orientations of Σ_v (outdeg(v)−1)(a_v−1).
 ```
 Each chosen orientation gives a product of geometric sums after multiplying by ∏_v [a_v]^(outdeg(v)−1). This is a minimum-cost orientation, not claimed to characterize all optimal nonnegative multiples for higher cycle rank. For a bicyclic graph it brackets the overhead between the smallest nonleaf label minus one and the smallest core label minus one; the exact case above is where the bounds meet.
+
+## Exact many-factor vertex version by a delayed first jump
+
+This uses [Abel's inverse-prefix method](https://github.com/eliottcassidy2000/abstract-structures/blob/18878a8d7d58b7e539accfc6e0ed00c3d88f5f77/abstract-concepts/marginal-reset-graph-inverse-series-positivity-penalty.md) in the other incidence model: here labels belong to **vertices**, moduli to edges, and one cheap vertex may force multiple copies of its factor.
+
+Given an orientation with every outdegree at least one, put C=∏_v [a_v]^(outdeg(v)−1) and D=deg C. If **every head of an edge** has label >D+1, then the minimum overhead is exactly D and C is the unique correction up to scale. In fact F=Q_G C is a product of nonnegative geometric sums with F(0)=1 and no positive-degree term up to degree D+1, so 1/Q_G agrees with C through degree D+1. If Q_G H=N has nonnegative coefficients and N(0)>0, then [z^D]H≥N(0)>0. At equality, [z^(D+1)]H=0 forces N's coefficients at all degrees 1,…,D+1 to vanish, since C is strictly positive at every degree 0,…,D. This gives H proportional to C. The sufficient gap for exact degree without uniqueness can use >D instead.
+
+For a family, take a connected unicyclic graph on the expensive vertices and attach a new independent shore of cheap vertices, each adjacent to at least two expensive vertices in any pattern. Aim every cross edge from its cheap endpoint into the expensive shore. Aim the internal expensive edges toward their cycle and around it. Set D=Σ_cheap (deg(v)−1)(a_v−1). Once the expensive labels exceed D+1 the exact and unique correction is ∏_cheap [a_v]^(deg(v)−1). Thus the cost tracks a **degree-weighted** cheap shore, not just a set of deleted edges. For instance a cheap vertex of degree three forces two copies of its geometric factor, which the square-free roots of the reset polynomial by themselves do not predict.
