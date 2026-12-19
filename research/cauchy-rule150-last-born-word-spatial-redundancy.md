@@ -41,3 +41,15 @@ for(const M of [4,8,16,32,64])for(let n=M+1;n<=2*M;n++){
  }else if(fresh.some(([,v])=>v!==2))throw Error([M,n,"count"]);
 }
 ~~~
+
+## First recurrence: the exact deadline for a third report
+
+For dyadic B≥2 and B+3≤n≤2B+1, the last birth row is 3B−1. **Every word of that last cohort is absent from all intervening rows and returns first on row 4B−1.** At the return, every nonperiodic word occurs exactly once. At n=2B+1 the unique last-born period-three template occurs 2 ceil(2B/3) times. So for odd n≥5 the earliest update through which the final cohort can correct one wrong site report is update **4B**, a delay of exactly B updates after its first observation. This uses both birth-row copies and a recurrence copy. As before, only independently faulty reads of the prescribed public orbit are modeled.
+
+Induct using two cohorts: the final cohorts just described (type A at scale B), and words born at 3B/2−1 at width B+2 (type C). The latter all recur first at 2B−1 and once there. Direct computation starts with B=2: width 5 uses rows 5 and 7; width 4 uses rows 2 and 3. Use the [sharp clocks and overlap classification](https://github.com/eliottcassidy2000/math/blob/99c14b33379c6342c0f2dfd5415157099d3d5ef2/research/hadamard-rule150-sharp-all-width-horizontal-word-cutoff.md). A nonperiodic new word at these widths has a unique chart, and its parent cannot be period-three (the odd charts map period-three words to period-three words).
+
+For type C at scale B≥4 the parent has width B/2+2 in either odd chart and is type C at scale B/2. The three child periodic templates are not in this cohort, since they all have first birth 2B−1. For type A, the parent is born at 3B/2−1, and its width lies between B/2+2 and B+2. Width B/2+2 cannot contribute: its last birth is B−1. Widths B/2+3 through B+1 are type A at scale B/2, and width B+2 is type C at scale B. All nonperiodic parents have their unique first return at 2B−1, so the fine word has its unique copy at 4B−1. This induction orders the type C proof before type A at the same scale.
+
+A last-born periodic word in type A exists only at width 2B+1, where exactly one phase is late. Its smaller parent chart uses the sole expensive periodic phase at width B+1 (type A at scale B/2), first repeating at 2B−1 by induction. Its larger chart has a periodic parent at width B+2, first born at 2B−1. Neither chart can give an earlier recurrence. To count it at return, use the two full period-three halves in row 4B−1, each extended one bit left as above. This gives two start ranges of length 2B+1. If B≡1 mod 3, each range counts phases equally. If B≡2, the late phase is 110 and each range has one extra 110. The late phase follows from the unique cyclic start at B−1 in the birth tile avoiding both defects. This gives the stated recurrence count.
+
+For replay, extend the count scan through row 4B−1 at each width B+3,…,2B+1, retain the cohort born at 3B−1, and check that every intermediate intersection is empty and every cohort word is present at the return. A corresponding scan at B+2 uses the two type-C times. Checked both types for dyadic B=2,4,8,16,32,64.
