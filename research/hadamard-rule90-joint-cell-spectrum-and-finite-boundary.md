@@ -2,7 +2,7 @@
 
 This refines [the unequal-depth collision law](https://github.com/eliottcassidy2000/math/blob/0f1a05f3a8291516d2b32a83a21a44059cea8c85/research/rule90-strip-joint-anisotropic-collision-factorization.md) from integer moments to the actual multiset of bin masses, and gives the exact finite-strip error at every joint resolution.
 
-Use independent uniform ternary digits (A), with time digit (T=1_{A=1}). Distance is their base-two sum, conditioned to integer part zero. At one place write the incoming carry (c) (from below), outgoing carry (b) (toward the leading end), and distance bit (D). Then (c=D\mathbin{\mathrm{xor}}T). For fixed outgoing (b), a reported pair ((T,D)) either is impossible, or recovers the input digit and passes (c) to the next less significant place. Indeed if (T=0) then (A=2b); if (T=1) then (A=1) and (b=c). (Use the two cases as the decoder.) Thus decoding a common prefix records exactly the ternary digits and the remaining carry. For fixed leading carry zero there are (3^m) legal paired words of length (m), with terminal carry 0 or 1 occurring ((3^m+1)/2) or ((3^m-1)/2) times, by the transfer matrix `[[2,1],[1,2]]`.
+Use independent uniform ternary digits (A), with time digit (T=1_{A=1}). Distance is their base-two sum, conditioned to integer part zero. At one place write the incoming carry (c) (from below), outgoing carry (b) (toward the leading end), and distance bit (D). Then c = D XOR T. For fixed outgoing (b), a reported pair ((T,D)) either is impossible, or recovers the input digit and passes (c) to the next less significant place. The decoder is: when T=0, recover A=2b; when T=1, require b=c and recover A=1. Thus decoding a common prefix records exactly the ternary digits and the remaining carry. For fixed leading carry zero there are (3^m) legal paired words of length (m), with terminal carry 0 or 1 occurring ((3^m+1)/2) or ((3^m-1)/2) times, by the transfer matrix `[[2,1],[1,2]]`.
 
 ## Limiting spectrum at all resolutions
 
@@ -22,5 +22,7 @@ Here spatial reflection doubles every count equally, as in [the finite strip con
 For (m=k-j) with fixed (j), the limit is (1/(2\cdot3^j)). In particular each fixed joint depth converges, but at the raw width resolution about half of the limiting legal cells are missing: the missing ones need bottom carry 1. This is a marked boundary effect, not an error in either marginal.
 
 Replay: enumerate all ternary words at (0\le k\le10); iterate `D=2*D+A, T=2*T+(A==1)` and keep `D<2**k`. For each (m\le k) count keys `(D>>(k-m),T>>(k-m))`, compare distinct positive weights with the two specified counts. All 66 spectra checked, over 44,292 retained words across widths.
+
+For the limiting spectrum replay, append both hypothetical bottom carries c=0,1 to each enumerated ternary word, replacing D with D+c before cutting at 2^k, and compare the sorted mass counts for all m,n≤k to the predicted replication. All 204 cases checked for 0≤k≤7.
 
 This concerns the public Rule 90 impulse and does not prove any claim about the stationary Rule 30 center or the prime Gilbreath boundary.
