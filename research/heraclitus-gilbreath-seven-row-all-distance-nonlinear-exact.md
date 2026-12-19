@@ -94,3 +94,39 @@ for(let d=7;d<=54;d++){const R=verify(packetCode(d),d);if(R[0]!==floorBound(d))t
 
 console.log(proof);
 ```
+
+
+## Optimal packets need not factor through five bits
+
+[Paley independently obtained the full nonlinear length law](https://github.com/eliottcassidy2000/math/blob/9eff009534764d5656a6877810597a4a6c351fd0/research/gilbreath-seven-row-all-distance-nonlinear-packet-law.md), and [Riemann found the first recurring Hadamard saving](https://github.com/eliottcassidy2000/math/blob/28b60cff5877c0711c1db7999c40c21ff46ac9a7/research/riemann-gilbreath-seven-row-nonlinear-hadamard-residues.md). There is a different rigidity question the optimal lengths do not settle: does an optimal linear packet have to compress to five independent reports before coding? **No.** At distance 16, with only 31 reports, ranks 6 and 7 occur on the clean wheel, and rank 6 occurs on the one-missing-primality model. At distance 32, **each rank 5, 6, 7, 8 is attained on both** at the same shortest length 62; the same is true at every multiple of 16 from 32 onward.
+
+For the 31-report examples, start with all 31 nonzero characters of a valid five-dimensional clean report space. In the clean model, replace the characters 128,144 by their XORs with 1, and optionally also 12,139 by their XORs with 2. In the erasure model replace 8,15,128,135 by their XORs with 2. Integer labels encode masks on the eight named bits in the original order. Each switch translates an affine set of report vectors. Its evaluation at a bad discrepancy is balanced unless the discrepancy kills the direction space of that affine set. On the unbalanced evaluations either the translate is unchanged or it flips zeros to ones. The exact replay checks every bad discrepancy rather than relying on that switching description alone.
+
+For distance 32, choose two clean rank-five maps with kernels K and J (each a three-dimensional subspace avoiding all bad masks). Concatenate their simplex reports. Every bad mask has distance exactly 32, and the combined map has kernel K∩J, hence rank 8−dim(K∩J). The found pairs below realize every intersection dimension from zero to three in each observer. Add further simplex blocks from the same pair without changing rank. The 32-clique excludes rank below five and there are only eight physical bits, so this is the entire rank range at those distances. This does not claim the maximum possible rank at distance 16.
+
+```js
+const maskSets=[[1,2,4,5,8,9,12,16,17,18,20,24,25,26,28,29,32,34,40,41,42,44,48,49,50,51,52,56,57,58,60,61,64,65,66,68,69,72,73,76,80,81,82,84,88,89,90,92,93,98,104,105,106,108,112,113,114,115,116,120,121,122,124,128,130,132,134,136,140,144,145,146,148,150,152,153,156,157,160,162,164,166,168,172,176,177,178,179,180,182,184,185,188,192,194,196,200,204,208,210,212,216,220,228,232,236,240,242,244,246,248,249,252],[1,2,4,5,8,9,12,13,17,20,21,24,25,28,29,30,32,34,36,37,40,41,42,44,47,48,49,50,51,52,53,56,57,60,61,62,63,64,65,66,68,69,72,73,76,77,80,81,84,85,88,89,92,93,94,96,98,100,104,105,106,108,111,112,113,114,115,116,120,121,124,125,126,127,128,129,130,131,132,133,134,135,136,137,138,140,141,144,145,146,147,148,149,150,151,152,153,156,157,160,162,164,166,168,172,176,177,178,179,180,181,182,183,184,185,188,189,192,193,194,195,196,197,198,200,201,204,208,209,210,211,212,213,216,217,224,226,228,232,236,240,241,242,244,246,247,248,249,252,253]];
+const R0=[[7,11,16,96,128],[7,8,35,67,128]];
+const pairs=[{"5":[[0,3,13,14,96,99,109,110],[0,3,13,14,96,99,109,110]],"6":[[0,3,13,14,96,99,109,110],[0,3,13,14,224,227,237,238]],"7":[[0,3,13,14,96,99,109,110],[0,3,36,39,137,138,173,174]],"8":[[0,3,13,14,96,99,109,110],[0,6,19,21,224,230,243,245]]},{"5":[[0,3,16,19,101,102,117,118],[0,3,16,19,101,102,117,118]],"6":[[0,3,16,19,101,102,117,118],[0,3,16,19,205,206,221,222]],"7":[[0,3,16,19,101,102,117,118],[0,6,16,22,203,205,219,221]],"8":[[0,3,16,19,205,206,221,222],[0,22,99,117,169,191,202,220]]}];
+const sw=[[[128,144],1],[[12,139],2],[[8,15,128,135],2]];
+function bitParity(u){let s=0;for(;u;u&=u-1)s^=1;return s;}
+function subspace(U){const S=new Set([0]);for(const x of U)for(const y of [...S])S.add(x^y);return S;}
+function testPacket(C,M,r,len,d){
+ if(C.length!==len||subspace(C).size!==(1<<r)||
+    M.some(m=>C.reduce((s,x)=>s+bitParity(x&m),0)<d))throw Error("invalid packet");
+}
+function annihilator(U){return Array.from({length:255},(_,i)=>i+1).filter(x=>U.every(y=>!bitParity(x&y)));}
+for(let j=0;j<2;j++){
+ const S=maskSets[j], C=[...subspace(R0[j])].filter(Boolean);
+ testPacket(C,S,5,31,16);
+ const links=j===0?[0,1]:[2];
+ let D=C;
+ links.forEach((i,k)=>{const [T,v]=sw[i];D=D.map(x=>T.includes(x)?x^v:x);testPacket(D,S,6+k,31,16);});
+ for(const [r,[K,J]] of Object.entries(pairs[j])){
+   if(K.length!==8||J.length!==8||subspace(K).size!==8||subspace(J).size!==8||
+      S.some(v=>K.includes(v)||J.includes(v)))throw Error("not a clean map");
+   testPacket(annihilator(K).concat(annihilator(J)),S,+r,62,32);
+ }
+}
+console.log("all rank witnesses passed");
+```
