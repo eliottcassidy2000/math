@@ -68,3 +68,63 @@ if(R.length!==19 || Z.length!==5 || Z.some(([x,d])=>pop(x&chosen)<d))throw Error
 const [a,b,c,d]=Z.slice(0,4), disjoint=[a,b,c,d].every(([x],i,A)=>A.slice(0,i).every(([y])=>!(x&y)));
 if(!disjoint||[a,b,c,d].reduce((s,[x,w])=>s+w,0)!==10)throw Error("lower");
 ```
+
+
+## Adaptive extension: exactly five extra physical checks
+
+Read the third row first, with no feedback restrictions on the subsequent extra physical reads. Worst-case cost drops from ten fixed reads to **five adaptive reads**, under the same trusted-span and two-error assumptions. Among the 41 distinct ambiguous starting states (remaining error counts for all possible tapes), the numbers requiring 1,2,3,4,5 more reads are respectively 11,17,9,2,2. The two hard transcripts are the exact reference third row, and that row with a lone 1 at index 12. The latter also controlled the one-error problem, but here the *exact* row is hard as well.
+
+For a given transcript, a tape begins with residual budget 2 minus its Hamming mismatch count. One exact candidate per reference tape and the 17 rivals above suffice because a candidate initially farther than four can never share a transcript within two of the reference row. For each available report, decrease a candidate's budget by one iff the answer differs from that candidate's true value, and discard negative budgets. A state resolves as soon as all candidates are of the same class. The code tests whether at least one available physical read resolves every successor state in the remaining depth. Candidate values and one generic other answer exhaust the distinct successors. A read constant on surviving candidates can be skipped (the adversary may give the common answer, leaving the state unchanged). Reports with the same equality partition are interchangeable up to renaming their answers, but their multiplicity is kept so no physical address is read twice. Initial reads only need values 0 through 3 and one other value; all initially plausible true row entries lie in that range.
+
+Append this replay after the earlier one:
+```js
+
+const NN=R.length, T0=R.map(([e,k,p])=>k===0), words=R.map(([e,k,p])=>D(D(D(gaps(p)))));
+const profiles=new Map,near=(a,b)=>a.reduce((s,x,i)=>s+Number(x!==b[i]),0);
+function insert1(q){
+const d=words.map(w=>2-near(w,q)),key=d.map(x=>x<0?"x":x).join("");
+if(d.some((v,i)=>v>=0&&!T0[i]))profiles.set(key,{d,q:[...q]});
+}
+insert1(W);
+let q=[...W];for(let i=0;i<q.length;i++)for(let v=0;v<=4;v++)if(v!==W[i]){
+ q[i]=v;insert1(q);
+ for(let j=i+1;j<q.length;j++)for(let w=0;w<=4;w++)if(w!==W[j]){q[j]=w;insert1(q);q[j]=W[j];}
+ q[i]=W[i];
+}
+const answers=rec.map(([d,i])=>R.map(([e,k,p])=>src[d](gaps(p))[i]));
+let parts=new Map;for(let j=0;j<answers.length;j++){
+const h=answers[j],u=[...new Set(h)],k=h.map(x=>u.indexOf(x)).join(",");if(!parts.has(k))parts.set(k,{h,j,count:0});parts.get(k).count++;}
+const pool=[...parts.values()].filter(x=>new Set(x.h).size>1);
+function solve(B,K){
+ let memo=new Map(),used=pool.map(p=>p.count);
+ function go(d,k){
+ let y=false,n=false;
+ for(let i=0;i<d.length;i++) if(d[i]>=0){if(T0[i])y=true;else n=true;}
+ if(!(y&&n))return -1;
+ if(k===0)return -2;
+ const all=d.flatMap((v,i)=>v>=0?[i]:[]);
+ const mem=d.map(x=>x<0?"x":x).join("")+"/"+k+"/"+used.join(".");
+ if(memo.has(mem))return memo.get(mem);
+ let choices=[];
+ for(let t=0;t<pool.length;t++)if(used[t]){
+  const h=pool[t].h, so=new Set(all.map(i=>h[i]));if(so.size<2)continue; 
+  so.add(-1);let q=[];
+  for(let v of so){let a=d.map((z,i)=>z>=0?z-Number(h[i]!==v):-1);
+    q.push([a,a.reduce((s,w)=>s+Math.max(0,w+1),0)]);}
+  choices.push([t,q.sort((a,b)=>b[1]-a[1])]);
+ }
+ choices.sort((a,b)=>a[1][0][1]-b[1][0][1]);
+ for(const [t,q] of choices){used[t]--;let y=q.every(([a])=>go(a,k-1)!==-2);used[t]++;if(y){memo.set(mem,t);return t;}}
+ memo.set(mem,-2);return -2;
+ }
+ return [go(B,K),memo.size];
+}
+
+if(profiles.size!==41)throw Error("starting states");
+const costs={};
+for(const p of profiles.values()){
+ let k=1;while(solve(p.d,k)[0]===-2)k++;
+ costs[k]=(costs[k]||0)+1;
+}
+if(JSON.stringify(costs)!==JSON.stringify({1:11,2:17,3:9,4:2,5:2}))throw Error("minimax");
+```
