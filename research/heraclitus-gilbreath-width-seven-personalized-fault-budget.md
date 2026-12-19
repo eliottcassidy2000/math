@@ -70,3 +70,11 @@ console.log({n,min,depths:[a[2],b[2]],cells:Array.from({length:28},(_,i)=>i).fil
 ```
 
 The result does not bound the cost of learning the trusted transcript and does not extend to larger gap caps, where equal second-bit tapes with different first-entry labels are possible.
+
+## Exact cap sweep, including mixed faults
+
+The mixed-fault budget stays unchanged for **ordinary gap caps 10, 12, 14, 16**. At cap 8 the trusted transcript itself always determines the first-hit label. At cap 18, the minimum distance falls to zero, as witnessed by the [actual mod-4 collision](https://github.com/eliottcassidy2000/abstract-structures/blob/debc6c985fbab4ba2860a27804afa0c98552fd18/abstract-concepts/gilbreath-width-seven-transcript-bank-cap-18-break.md). This extends that one-lie cap sweep to the full lies/erasures tradeoff.
+
+For the cap-10 lower bound, actual consecutive-prime windows beginning at 6591643 and 5706637 have half-gap words 2123451 and 2123453. The same trial-division routine verifies both. They have the same trusted transcript and their second bits differ at every cell on the right boundary, and nowhere else. This pair lies within every larger cap.
+
+The counts of ambiguous transcripts at caps 8,10,12,14,16 are 0,20,28,34,69. At cap 16, *all* 23 minimum-distance pairs have the same exact difference mask, namely the seven right-boundary cells. To replay the cap sweep, change the upper bound on `h` to 4, 5, 6, 7, 8, 9; omit the cap-14-specific count and bank assertions; and loop over unlike-target pairs in each transcript. At caps 10–16 the minimum-distance mask is always decimal `220336192`. The cap-10 prime witness checks are `cert(6591643,"2123451")` and `cert(5706637,"2123453")`.
