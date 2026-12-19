@@ -61,3 +61,65 @@ assert all((x*x*x-x*x-x-1)%23 for x in range(23))
 ```
 
 This is a prime-local bound for a named tournament family. It does not assert simultaneous avoidance at several primes, exact prime path count attainment, or a Gilbreath prime-gap bound. The new mechanism is retaining the actual three seed rows over the integers: arbitrary rank over arbitrary local states leaves only distance information, while these rows leave a finite, exactly testable prime support.
+
+## Strengthening: the four split primes are artifacts of admitting nonunits
+
+In fact **four steps suffice at every prime above five**, including the four exceptional split primes. At each of those split primes, exactly 16 of the 81 length-four words have a rank loss. In every one, the rank is two and the common kernel line consists entirely of nonunits in the cubic algebra `F_p[X]/(X^3-X^2-X-1)`. Since the actual phase parameter is a power of the unit X, none is a genuine obstruction. This adds a check distinct from both rank and orbit membership.
+
+Take the cross product of two independent rows to find a nonzero kernel vector z. Multiplication by X in the **coefficient** basis (not the companion seed-coordinate basis) is `C(a,b,c)=(c,a+c,b+c)`. The norm determinant of z is the determinant with vectors z, Cz, C^2z as columns; its vanishing is equivalent to being a nonunit, including in the split case. The exact check, using the Python definitions above, is:
+
+```python
+def cross(A,B):
+    a,b,c=A; d,e,f=B
+    return b*f-c*e, c*d-a*f, a*e-b*d
+def C(z):
+    a,b,c=z
+    return c,a+c,b+c
+for p in (11,61,13339,14087):
+    dropped=0
+    for word in product(range(3),repeat=4):
+        M=[R[t][color] for t,color in enumerate(word)]
+        if any(det(*rows)%p for rows in combinations(M,3)):
+            continue
+        dropped+=1
+        z=next(z for z in (cross(A,B) for A,B in combinations(M,2))
+               if any(x%p for x in z))
+        assert det(z,C(z),C(C(z)))%p==0
+    assert dropped==16
+```
+
+## Higher precision at the two small primes
+
+Here is the exact maximum number of consecutive times with **at least one** zero read, on the actual joint orbit. The start is again measured from s=2.
+
+| modulus | joint state period | maximum bad run | one start |
+|---|---:|---:|---:|
+| 3^4 | 351 | all | every phase |
+| 3^5 | 1053 | 2 | 11 |
+| 3^6 | 3159 | 1 | 11 |
+| 5 | 31 | 4 | 18 |
+| 5^2 | 155 | 3 | 49 |
+| 5^3 | 775 | 2 | 308 |
+| 5^4 | 3875 | 1 | 49 |
+
+For 3^4 and smaller ternary moduli the PP seed is already zero, so no simultaneous avoidance is possible for these normalized reads. For all higher powers than those in the last table row of each prime, there can be no two consecutive bad times, by reduction. At 2 the three seed triples are all odd, a fixed state modulo 2. For exact cyclic replay:
+
+```python
+def period_and_bad_run(q):
+    initial=tuple(tuple(x%q for x in v) for v in V)
+    rows=initial
+    bits=[]
+    while True:
+        bits.append(any(v[0]==0 for v in rows))
+        rows=tuple(tuple(x%q for x in F(v)) for v in rows)
+        if rows==initial: break
+    if all(bits): return len(bits),None
+    run=best=0
+    for b in bits+bits:
+        run=run+1 if b else 0
+        best=max(best,run)
+    return len(bits),best
+assert [period_and_bad_run(q) for q in
+        (81,243,729,5,25,125,625)]==[
+        (351,None),(1053,2),(3159,1),(31,4),(155,3),(775,2),(3875,1)]
+```
