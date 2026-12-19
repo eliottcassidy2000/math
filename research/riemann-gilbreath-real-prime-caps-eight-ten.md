@@ -11,10 +11,10 @@ A useful elementary saturation lemma: if a row takes values in [0,B] and a later
 For a_i in {1,2,3,4}, the only way the first difference could be 3 is the neighboring half-gap pair 1 and 4. That is forbidden modulo 3. Thus after one round the row is capped by 2. At any width n≥2, an apex 2 requires every first difference even by saturation, so the whole input has one parity.
 
 - If the half-gaps are in {1,3}, the apex is twice the Pascal XOR of the binary tags [a_i=3] (subtracting the uniform baseline at the first fold).
-- If they are in {2,4}, the half-gaps alternate, since neither may repeat by the mod-3 rule. The first difference row is constant 2; the apex vanishes for n≥3. At n=2 the prime pair of gaps 4 and 8 is a genuine hot case, for example 19,23,31.
+- If they are in {2,4}, the half-gaps alternate, since neither may repeat by the mod-3 rule. The first difference row is constant 2; the apex vanishes for n≥3. At n=2 the prime pair of gaps 4 and 8 is a genuine hot case, for example 397,401,409.
 - In a mixed-parity window, the apex equals its Rule 90 parity bit, because it cannot be 2.
 
-Thus ordinary gap 8 supplies no new hot mechanism from width three onward.
+Thus ordinary gap 8 supplies no new hot mechanism from width three onward. By [Hardy's exact cap-six classification](https://github.com/eliottcassidy2000/math/blob/1d536d2b5d6a85829aa830228aef24871ed03ea5/research/hardy-gilbreath-cap-six-eight-hot-prime-words.md), every cap-eight window starting above 5 with at least five gaps has half-gap apex 0 or 1. Four gaps is sharp, inherited from cap six.
 
 ## Cap ten
 
