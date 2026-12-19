@@ -111,3 +111,14 @@ return [[6,16,[2,2,8,8,16,16,16]],[8,16,[2,2,8,8,16,16,16]],[8,16,[2,2,2,2,8,8,8
 if(out[0].total!==5309||out[0].bits!==0||out[3].bits!==8973||out.some(x=>x.bad||x.reset!==64))throw Error("replay");
 console.log(out);
 ```
+
+## Uniform-by-bucket policy check
+
+Under the same six-level cone, max interior modulus 16 and balanced bit selection, I replayed all 96 distinct policy candidates with source modulus ceilings 2 or 4 at cap 8, 2/4/8 at cap 16, and 2/4/8/16 at caps 32 and 36. The smaller caps are fixed by parity. All 96 certify, and the smallest total is 5,309, attained by 3 policies that identify the entire source. This is only a minimum in this specific menu, not over selective reads within a bucket. For example, skipping the one source bit at cap 36 costs two off-wall bits and raises the total to 5,310. The following can replace the return-test at the end of the replay's inner function:
+
+```js
+let out=[];for(const u of [2,4])for(const v of [2,4,8])for(const w of [2,4,8,16])for(const z of [2,4,8,16]){
+ const r=pass(6,16,3,[2,2,2,u,v,w,z],1);if(!r.bad&&r.reset===64)out.push(r);
+}
+out.sort((a,b)=>a.total-b.total||a.bits-b.bits);return {n:out.length,top:out.slice(0,12),baseline:pass(10,16,3,2,1)};
+```
