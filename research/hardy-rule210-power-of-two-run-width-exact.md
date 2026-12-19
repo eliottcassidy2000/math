@@ -37,3 +37,8 @@ for(const w of [2,4,8,16])for(let d=1;d<W;d++){
 ```
 
 This is an additive Pascal-control theorem, not a claim about Rule 30's center.
+
+
+## Rigidity at the first width
+
+The shortest normalized polynomial is **unique**. At its first degree N, no admissible exponent of popcount k lies in the lower dyadic half. For k≤m the same minimum-weight argument therefore forces A=0, even when d<T. Thus every minimizing polynomial must be (1+X)^T times a minimizer at the reduced depth and weight. If k>m the full-capacity vector is uniquely all ones, and weight one is uniquely 1 at its minimum degree. Induction shows that the sole minimizer is (1+X)^N. In the frozen carrier with shortest physical span, the fixed right block also has forced length one. Thus the unique shortest pattern up to translation is the Lucas submask pattern of N, in every depth and power-of-two run class.
