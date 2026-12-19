@@ -121,3 +121,62 @@ function scan(N,cands){
 const v=scan(100000000,C);
 if(v.long!==15||v.hits.length!==0||v.last!==99999989)throw Error(JSON.stringify(v));
 ```
+
+## A width-17 target, and no improvement through 10¹²
+
+The 17-gap word `12123132123313332` has binary moving boundary `11000101000100001`. Its boundary at time 17 is 1. The [diagonal cap-two erasure](./erdos-gilbreath-diagonal-maxima-linear-synchronizer.md) therefore makes the entire width-17 strip binary, hence merges every same-parity pair. The offsets are
+
+    0, 2, 6, 8, 12, 18, 20, 26, 30, 32, 36, 42, 48, 50, 56, 62, 68, 72.
+
+Modulo 9,699,690 (the primorial through 19), the eight allowed start residues are 1,696,811; 3,048,161; 4,759,871; 5,600,711; 6,621,731; 7,312,421; 8,333,441; 9,684,791. In **each** phase every omitted even offset is divisible by a prime ≤19 after translation. Omitted odd positions are even. Thus no extra prime guards are required: every sufficiently large prime realization of this tuple would already be consecutive. The tuple is admissible: the eight phases cover the local tests through 19, and 18 positions cannot cover a larger prime. In particular the [Dickson prime-tuple conjecture](https://oeis.org/wiki/File:A_new_extension_of_Dirichlet%27s_theorem_on_prime_numbers.pdf) would make **17 the exact global width**. This is not a claim of a literal witness.
+
+For an unconditional longer scan, use only the 58 words in C. Join the allowed residues by CRT through 19, skip candidates with any intended offset divisible by a prime from 23 through 997, and finish with trial division through √(10¹²). Skip starts ≤997 only because the preceding odd-only census already covered them. With endpoint ≤10¹² the CRT loops contain **109,075,672** (word,start) pairs. Just **43** pass all the small-prime filters and **none** are prime tuples, even before testing consecutiveness. Hence width **15** remains the exact maximum through **one trillion**. Finding even one sufficiently large simultaneous prime value in any of the eight phases of the named word would close the global gap.
+
+```js
+// Continue after the 58-candidate wheel filter C.
+
+const primes=[2,3,5,7,11,13,17,19],M=primes.reduce((a,b)=>a*b);
+function shape(w){let o=[0];for(const g of w)o.push(o.at(-1)+2*+g);return o}
+function crt(o,ps){let R=[0],m=1;for(const p of ps){
+ const seen=new Uint8Array(p);for(const z of o)seen[(p-z%p)%p]=1;
+ let T=[];for(const x of R)for(let j=0;j<p;j++){let v=x+j*m;if(!seen[v%p])T.push(v);}
+ R=T;m*=p;
+ }return R;
+}
+
+function hunt(words,N){
+ const B=Math.floor(Math.sqrt(N)),isComp=new Uint8Array(B+1),P=[];
+ for(let p=2;p<=B;p++)if(!isComp[p]){P.push(p);for(let t=p*p;t<=B;t+=p)isComp[t]=1;}
+ const small=P.filter(p=>p>=23&&p<=997);
+ function prime(x){for(const p of P){if(p*p>x)return true;if(x%p===0)return x===p;}return true;}
+ let starts=0,passes=0,tuples=[],hits=[];
+ for(const w of words){
+  const o=shape(w),end=o.at(-1);
+  const F=small.map(p=>{const y=new Uint8Array(p);for(const z of o)y[(p-z%p)%p]=1;return [p,y];});
+  for(const r of crt(o,primes)){
+   const first=r>997?r:r+M;
+   outer:for(let x=first;x+end<=N;x+=M){++starts;
+    for(const [p,y] of F)if(y[x%p])continue outer;
+    ++passes;
+    if(o.every(z=>prime(x+z))){
+     tuples.push([w,x,x+end]);
+     const S=new Set(o);let ok=true;
+     for(let z=2;z<end;z+=2)if(!S.has(z)&&prime(x+z)){ok=false;break;}
+     if(ok)hits.push([w,x,x+end]);
+    }
+   }
+  }
+ }
+ return {starts,passes,tuples,hits};
+}
+
+const w="12123132123313332", o=shape(w);
+const residues=crt(o,primes).sort((a,b)=>a-b);
+if(String(residues)!=="1696811,3048161,4759871,5600711,6621731,7312421,8333441,9684791")
+ throw Error("phases");
+for(const r of residues)for(let z=0;z<=72;z++)
+ if(o.includes(z)===primes.some(p=>(r+z)%p===0))throw Error("guard");
+const long=hunt(C,1000000000000);
+if(long.starts!==109075672||long.passes!==43||long.tuples.length!==0||long.hits.length!==0)
+ throw Error(JSON.stringify(long));
+```
