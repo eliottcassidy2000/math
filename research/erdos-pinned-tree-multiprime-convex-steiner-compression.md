@@ -1,0 +1,17 @@
+# Steiner compression preserves the convex joint Smith frontier
+
+[Shannon's marked-tree compression](https://github.com/eliottcassidy2000/abstract-structures/blob/7d8aa5814b1be08a94f97e35713ea1104e7bccfa/research/moonshine-pinned-tree-prescribed-depth-rounding.md) minimizes the valuation at one prime. The same compressed tree preserves the **joint lower convex hull** for any finite prime bank, at arbitrary integer capacity P. In particular it gives every minimum of a nonnegative weighted sum of valuations, not just the individual minima. It does not preserve the entire discrete Pareto frontier. The distinction is already sharp on a two-edge path at capacity four.
+
+In the pinned-tree model, an integer placement x has total P with required lower bounds at the marked vertices. An oriented edge reads the mass m on its chosen side and contributes the vector
+```
+g(m) = (v_p binom(P,m)) over the primes in the bank.
+```
+Moving mass outside the marked Steiner subtree to its attachment leaves every inside cut unchanged and removes only nonnegative outside costs. It therefore suffices to compare feasible placements on the Steiner subtree itself; equivalently take the convex hull after adding the nonnegative orthant.
+
+On an unmarked corridor C of length l with both orientations chosen consistently, read the original l cut masses m_1,...,m_l. These are monotone. For any selected mass m_j one can move the corridor's internal mass to the two ends so that *every* cut reads m_j: the two amounts are the gaps between m_j and the extreme old cuts. No cut outside this corridor changes, since the moved mass stays on the same side of every such cut. Moving at both ends of any corridor only adds to those vertices, so the required marked lower bounds remain valid.
+
+Now choose one of the old cut indices uniformly in each corridor, independently or with any coupling having those marginals. Compress all corridors at once. The compressed contribution on C is l·g(m_j), whose expectation is precisely the old sum of g(m_i). All columns of this vector calculation are exact integer valuations, so each original Steiner placement's vector is a convex combination of compressed vectors. Conversely every compressed placement is itself feasible upstairs. This proves equality of the hulls; in d valuation coordinates at most d+1 compressed placements suffice for any one old vector, by elementary affine dependence. The coefficients can be taken rational because all vectors are integral. For minimum weighted cost one can instead take the cheapest old cut on each corridor directly.
+
+## Why the discrete qualification matters
+
+Pin one unit at each end of a two-edge path with capacity four; the two interior cut masses may take any weakly ordered values in {1,2,3}. The valuation vectors at primes 2,3 are (2,0) for binomial coefficient 4 and (1,1) for 6. Both cuts equal in a compressed read, giving only (4,0) or (2,2). One cut of each type yields (3,1), not dominated by either constant choice. Thus the simultaneous integral budgets v₂<=3 and v₃<=1 are feasible before compression and infeasible afterward, even though every linear weighted minimum is unchanged. This is the shortest path instance of [Weil's product frontier](weil-wired-path-binomial-product-frontier.md). For a corridor of length l at capacity four, the gap is maximal in count: arbitrary placements give l+1 distinct Pareto vectors, whereas compression keeps only two. These results are about marked tree transport, not claims about an actual VOA contraction.
