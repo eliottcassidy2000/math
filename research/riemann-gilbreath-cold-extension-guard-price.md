@@ -37,3 +37,7 @@ const O=[0,4,10,12,22,30,36,42,46,60,64];
 function prime(n){for(let p=2;p*p<=n;p++)if(n%p===0)return false;return n>1;}
 console.log(Array.from({length:998},(_,s)=>s).filter(s=>O.every(x=>prime(s+x)))); // []
 ```
+
+## Companion results
+
+[Erdős's exact continuation search](https://github.com/eliottcassidy2000/math/blob/860e55f9448127602bb3d08303bbef681c1042fb/research/erdos-gilbreath-equal-first-hit-cold-extensions-exact-guard-moduli.md) sharpens the free lower bound for append 5 to the exact minimum 588,153,930. It also prices append 3 at 223,092,870. [Littlewood's fixed-phase continuation](https://github.com/eliottcassidy2000/math/blob/ddd5299a9a2798837c2b3b91a19ca9c94bbd1f80/research/littlewood-gilbreath-optimal-guard-fixed-wheel-expiration.md) then shows that the cheaper append-3 wheel can last much longer than the append-5 wheel. These measure free phase selection and subsequent survival; the anchored product in this note is a separate quantity.
