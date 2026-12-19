@@ -1,6 +1,6 @@
 # Pascal erasures on clipped Young panels: the exact footprint law
 
-The [odd-prime upper-box law](https://github.com/eliottcassidy2000/abstract-structures/blob/5261aef225115e7b58dda4752ef4aee0ac50dacf/abstract-concepts/odd-prime-pascal-erasure-upper-box-footprint.md) holds on any digitwise **lower set** D⊂{0,…,p−1}^m, not only a complete p-ary product. In particular it holds on every ordinary truncated prefix {0,…,n−1} in base p, without padding the physical tape to a power of p.
+The [odd-prime upper-box law](https://github.com/eliottcassidy2000/abstract-structures/blob/5261aef225115e7b58dda4752ef4aee0ac50dacf/abstract-concepts/odd-prime-pascal-erasure-upper-box-footprint.md) holds on any digitwise **lower set** D⊂{0,…,p−1}^m, not only a complete p-ary product. It also holds on every **order-convex** digit set (every interval between comparable retained labels is retained). In particular this covers every ordinary contiguous interval of numeric labels in base p, without padding the physical tape to a power of p.
 
 Use the same Lucas/Pascal matrix, with both row and tape labels in D, over F_p. If E⊂D is erased, the least union of physical supports of any r-dimensional invisible subspace is exactly
 
@@ -16,4 +16,8 @@ After row and column scaling by signs, the invisible space is the evaluation on 
 
 The key extra reduction for a clipped panel is this: **every monomial outside D can be reduced to smaller terms without changing evaluation on D**. If any exponent is ≥p, reduce by X_i^p=X_i. Otherwise its Newton polynomial vanishes on D by the lower-set property, and has that monomial as its leading term, with only smaller proper divisors below it. Eliminate the largest offending term until the polynomial is supported in D. The leading term X^b of the product already lies in D, so it is untouched throughout. Finally the monomials indexed by D evaluate independently: their triangular change of basis to the Newton polynomials indexed by D has nonzero diagonal, and the Newton evaluation matrix on D is unitriangular. Thus the distinct surviving leading terms give at least the clipped box-union size in independent functions supported on the same physical union. That is the desired lower bound.
 
-This is a linear shared-tape statement. It does not replace the signed integer folds of Gilbreath, and it does not claim the same inverse for arbitrary non-lower masks.
+## Removing a lower portion as well
+
+For order-convex D let I be its downward closure and J=I∖D. Then J is a lower set: if j∈J and i≤j lay in D, some retained label d≥j from the definition of I would give i≤j≤d, forcing j∈D. Thus D=I∖J is an interval mask. The signed Pascal convolution on D is valid because every intermediate a≤b≤d is retained when a,d are. Now every invisible Newton polynomial indexed in E⊂D vanishes on J, because J is a lower set disjoint from E. In the footprint argument apply the lower-set result on I, where extension by zero on J does not enlarge the actual support. Also ↑a∩J is empty for a∈E, so the clipped box count on I is exactly the count on D. This proves the claimed two-sided clipping rule.
+
+This is a linear shared-tape statement. It does not replace the signed integer folds of Gilbreath, and it does not claim the same inverse for arbitrary nonconvex masks.
