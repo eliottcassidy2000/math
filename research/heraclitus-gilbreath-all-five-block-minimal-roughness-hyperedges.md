@@ -19,7 +19,7 @@ In this family U has size 19. In order, label (5,200),(2,190),(3,162),(2,58),(2,
 ```
 (1+t)^13 [(1+t)^2 ((1+t)^3-t^3) + t(1+2t)(1+t)].
 ```
-Its largest degree is 18 with coefficient 3. This polynomial does not give the singular-series weights of its subsets. The local cylinders merely determine which terms can have positive CRT weight.
+Its largest degree is 17 with coefficient 3. This polynomial does not give the singular-series weights of its subsets. The local cylinders merely determine which terms can have positive CRT weight.
 
 ## Replay
 
