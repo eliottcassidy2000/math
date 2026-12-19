@@ -14,7 +14,7 @@ Let A=X+X⁻¹ over F₂, u_M be the actual Rule 30 impulse row, and e_s the old
 
     E_M(T) = [X^0] A^(T−M) (u_M − A^M).
 
-This follows by expanding u_(s+1)=A u_s+e_s and telescoping, using u₀=1. Both actual outer cells at ±M are 1, so they cancel from u_M−A^M. The remaining support has radius less than M. At T=2P+k the age is 2P−q with q=M−k. If P+M≤T≤2P and q≥1, the [single-source Lucas gate](https://github.com/eliottcassidy2000/math/blob/f5e9e959ca3bdd78d265c856214291b393a1539f/research/rule30-actual-run-end-rule90-marked-shell-witness.md) requires radius at least q≥M, so every early term cancels. At the degenerate endpoint q=0, possible when M=P, A^(2P)=X^(2P)+X^(−2P) would likewise give zero; the stated quiet interval itself always uses q≥1.
+This follows by expanding u_(s+1)=A u_s+e_s and telescoping, using u₀=1. Both actual outer cells at ±M are 1, so they cancel from u_M−A^M. The remaining support has radius less than M. At T=2P+k the age is 2P−q with q=M−k. If P+M≤T≤2P and q≥1, the [single-source Lucas gate](https://github.com/eliottcassidy2000/math/blob/f5e9e959ca3bdd78d265c856214291b393a1539f/research/rule30-actual-run-end-rule90-marked-shell-witness.md) requires radius at least q≥M, so every early term cancels. The analogous q=0 calculation, at T=2P+M, also gives zero because A^(2P)=X^(2P)+X^(−2P).
 
 For 0≤j<M write w_j=u_M(−M+j)+u_M(M−j). For 1≤k<M the same gate selects precisely
 
