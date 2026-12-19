@@ -3,7 +3,7 @@
 Suppose two absolute-difference triangles share the adjacent direction signs, including ties, and have the same top row modulo 2^q. The XOR difference of their next-bit planes is exactly a [binary Steinhaus triangle](https://math.colgate.edu/~integers/s100/s100.pdf): each gate acts on both inputs by the same integer signed difference, and dividing their difference by 2^q and reducing mod 2 removes the signs. At a shared tie both operands have zero difference within their respective rows, so either common sign gives the same result. This holds for any q≥1.
 
 Without further pins the classical minimum nonzero Steinhaus weight is n, with the three boundary words for n≥4. This explains the [seven-cell right-boundary obstruction](./hardy-gilbreath-width-seven-transcript-selected-second-bit-bank.md) without a prime scan. For fixed *outer gaps and total span*, the difference seed has zero outer coordinates and even Hamming weight, because the integer differences of half-gaps sum exactly to zero. At n=7 the remaining five slots have 15 nonzero even seeds, with weight enumerator
-`7z^12 + 6z^14 + 2z^16`.
+`7z^12 + 3z^14 + 4z^16 + z^18`.
 This is checked directly by repeatedly XORing adjacent bits in each of those 15 seeds. Thus under these pins **either the whole next-bit plane agrees, or at least 12 cells change**. This does not exclude zero-distance aliases at larger caps, or replace the first-hit test by parity.
 
 ## Actual attainment and bounded-wheel replay
@@ -59,6 +59,15 @@ function certify(cap){
   return pairs;
 }
 if(certify(7)!==0 || certify(8)!==7 || certify(9)!==9)throw Error("wrong count");
+const hist={};
+for(let x=2;x<64;x+=2){
+ const wt=v=>{let s=0;while(v){v&=v-1;s++}return s;};
+ if(wt(x)%2)continue;
+ let v=x,w=0;
+ for(let n=7;n;n--){w+=wt(v);v=(v^(v>>1))&((1<<(n-1))-1);}
+ hist[w]=(hist[w]||0)+1;
+}
+if(JSON.stringify(hist)!=='{"12":7,"14":3,"16":4,"18":1}')throw Error("wrong spectrum");
 function prime(n){
  if(n<2)return false;
  for(let d=2;d*d<=n;d++)if(n%d===0)return false;
