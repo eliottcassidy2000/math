@@ -26,9 +26,11 @@ and the BC entries are at most two). But C-degrees into A are 3 and 5.
 Because of coverage, the largest triangle degree sum of this fill is
 23, versus the smallest theoretically possible value 22.
 
-This is not an obstruction in the full shared-class host. Regroup B
+This is not an obstruction in the full shared-class host. Even with the
+B groups unchanged, allowing a baseline group to use the central row's
+color twice gives C-degrees (4,4), covers every edge and keeps cap 3.
+There is also a repair that preserves local cyclic balance: regroup B
 into three disjoint triples with group sizes 3,3,2. Give the triple
 groups red/blue counts (2,1), (1,2), (1,1). This achieves the same book
 cap and balanced degrees (4,4) on C, hence triangle degree sum 22.
-So a three-port proof needs permission to change the grouping or a
-different invariant; this does not refute simultaneous optimality.
+So a three-port proof cannot keep both this grouping and the local floor/ceiling remainder rule; this does not refute simultaneous optimality.
