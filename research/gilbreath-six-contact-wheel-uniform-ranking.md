@@ -10,9 +10,9 @@ C:(1404,400,0)/1134.
 $$
 They follow by multiplying the number of permissible residues that avoid each subset at 13, 17, 19 and 23, and summing by subset size as in the original inclusion-exclusion. Through 19 the certified fractions are respectively $2/105,2/126,8/126$. There are no full covers below 19: $A,B$ have three holes and at most two distinct test primes; in $C$ offset 8 cannot be killed by 13 or 17.
 
-At every prime $p\ge29$ all marked **and** residual offsets are distinct modulo $p$ within a template: they are even and have span at most 68, so a nonzero collision would have to be a difference $2p$. For 29 and 31 the respective differences 58 and 62 are possible; direct subtraction must therefore be checked. In these three templates there are no such collisions among the marks or between a mark and a residual offset; the residual offsets are also distinct. Thus, for each new prime, all three coordinates evolve by the same diagonal map
+At every prime $p\ge29$, the number $d_p$ of admissible start residues is the same across the three templates, and all residual offsets have distinct classes avoiding the marks. At 29 and 31, the only possible collisions are at differences 58 and 62, respectively: in each template there is exactly one such pair, both members marked (check the doubled partial sums), so $d_{29}=16$ and $d_{31}=18$. At primes $p\ge37$ the even offsets are distinct because the span is at most 68; thus $d_p=p-14$. For each new prime, all three coordinates evolve by the same diagonal map
 $$
-M_i\longmapsto (1-i/d)M_i,\qquad d=p-14.
+M_i\longmapsto (1-i/d)M_i,\qquad d=d_p.
 $$
 For a comparison of two templates write $\Delta_i$ for their differences and $U=\Delta_1-\Delta_2+\Delta_3$ for the difference in missing probability. Then
 $$
