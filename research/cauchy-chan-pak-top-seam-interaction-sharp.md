@@ -20,6 +20,15 @@ Use a(i,j)=0 everywhere and replace c by a new, unselected pair c₀,c₁. For i
 
 Among single cycles using c₀, those with pair 1 not at either end of the order retain the previous V test. There are 2^(r−1)−2 orders. A last pair of 1 is now impossible. If 1 is first, the initial link is free, but the first interpair link tests 1; every pair is tested iff the rest of the order increases. (Any descent after an ascent makes an untested interior local maximum.) This gives just one additional order, again forcing all s_i=0. The mirror bijection to the c₁ cycles preserves the signs. Single cycles therefore contribute 4(-1)^r(2^(r−1)−1), and the two-cycle contribution vanishes modulo 8 as above.
 
+### Exact even-order coefficient
+
+The two-cycle contribution can also be summed. Choose the k−1 other seams joining seam 1 in its component (1≤k<r). There are two choices of extra vertex for that component, with identical counts by reflection. That component has 2^(k−1)−1 surviving pair orders by the preceding argument, including zero when k=1. The other component has 2^(r−k−1) (both of its endpoint links test normally). The reversal sign is (-1)^r in each case, since all constraints across both components force all seam bits to zero. Consequently the even witness has **ΔH=(-1)^r(4^r−4·3^(r−1))**, independent of the extra seam. Indeed the two-cycle term, with the common sign removed, is
+```
+8 sum_{k=1}^{r−1} binom(r−1,k−1)(2^(k−1)−1)2^(r−k−1)
+ = 4^r − 4·2^(r−1) − 4·3^(r−1) + 4.
+```
+Adding the single-cycle contribution cancels the 2^(r−1) term and the constant. This matches the integer replay, not just its residues.
+
 The V test is the same smaller-owner principle used in the [owner-tournament fold](https://github.com/eliottcassidy2000/math/blob/b3553b41fb00dcace92ba21724d90401c83b17cf/research/riemann-chan-pak-mirror-path-owner-tournament.md), but here the alternating sum filters **full** paths via cycle packings. It also complements the [signed-component factorization](https://github.com/eliottcassidy2000/abstract-structures/blob/d994788660c63fd4219afd46a4c60bf9e1ae22dd/abstract-concepts/chan-pak-mirror-cycle-orbit-signed-component-factorization.md): all r seams can enter at weight 4 through just one mirror orbit.
 
 ## Independent direct path-count replay
