@@ -1,0 +1,14 @@
+# Tightness, not bounded support, suffices for the disk determinant coefficient
+
+In [the bounded-window theorem](https://github.com/eliottcassidy2000/math/blob/1f53b57d508da3274f7e454959cb85433ebacca2/research/weil-projective-determinant-bounded-window-compactness.md) and [Gauss's continuum proof](https://github.com/eliottcassidy2000/math/blob/b376294ab464faff98a6c11f0321ce984466840a/research/absolute-shtuka-projective-continuum-disk-optimality.md), replace the uniformly bounded normalized window by **tightness**. More precisely, assume there is a sequence of integral unimodular charts in which, for every ε>0, all but εN of the N directions lie within radius C(ε)√N for all sufficiently large N. The lower bound log(π/6)−1 still holds. Arbitrarily distant outliers are allowed. A strictly improving sequence must therefore fail even this weaker condition.
+
+Fix ε<1/2, take the disk of radius R=C(ε)√N, and put k inside, m=N−k outside. The inside packet satisfies the bounded-window theorem with fixed C(ε)/√(1−ε). For a fixed primitive outside vector u and a nonzero integer d, solutions of det(u,v)=d on the integer lattice lie in one translate of the integer multiples of u. The chord cut out by the disk has length at most 2R, whereas the spacing is |u|>R. In particular at most three points on each signed level occur, regardless of how large u is. So the j-th smallest absolute determinant against the k interior points is at least j/6. Its cross log sum is at least log(k!)−k log 6 ≥ k(log k−1−log 6). Crucially that estimate has no C(ε) in its error.
+
+The outside packet by itself satisfies log product ≥ (m²/2)(log m−K) for some absolute K and all m≥1, by [the independent all-packet local lower bound](https://github.com/eliottcassidy2000/math/blob/fe2bbe5b57ce86bcb23b9251b133987e14af3806/research/absolute-shtuka-projective-primitive-disk-second-order-upper.md) quoted alongside the disk result (enlarge K to cover small m). The contribution m² log m is taken as zero when m=0. Write p=k/N and q=m/N. After combining all three estimates and subtracting log N, the lower bound is
+```
+(p²+2pq)log p + q² log q
+ + p²(log(π/6)−1−o(1)) − 2pq(1+log 6) − q²K.
+```
+The coefficients on log N sum to one, which is why no quantitative rate on the outlier fraction is needed. First take the liminf at fixed ε, then let ε decrease to zero. This proves the stated threshold. It does not establish tightness of unrestricted minimizing packets; that remains the discrete compactness question.
+
+The determinant-level count is the extra mark missing from the bounded support argument. It uses a common inside/outside chart, preserves the actual integral direction rather than marginal residue counts, and reduces the outside/inside interface to one scalar level per pair. None of these steps gives an arithmetic height theorem.
