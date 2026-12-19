@@ -1,0 +1,9 @@
+# Exceptional-prime lift counts at a Pollock corner
+
+Let u,v be fixed wall distances of equal parity, S=u+9v, D=3u−v, and Q(a)=(a−u)²+3(3a−v)². Use v_p(0)=infinity. The [corner reflection and split-prime law](https://github.com/eliottcassidy2000/abstract-structures/blob/f04278e639fc5e767ab3c395ace5f3cde3eb8132/concepts/pollock-local-vs-global/linear-corner-fence-split-prime-lifts.md) suggests checking explicitly the primes dividing 28 and the ramified prime 3. Write N_p(e) for the number of centers modulo p^e with p^e dividing Q(a), with N_p(0)=1.
+
+* At 7, if 7 does not divide S then N_7(e)=1 for e≥1: modulo 7 the quadratic is linear with nonzero coefficient, and its derivative stays a unit. Otherwise 7 also divides D. Write S=7s,D=7d. The identity 28Q=(28a−S)²+3D² gives 4Q=7((4a−s)²+3d²). Put n=e−1 and j=v_7(d). Then N_7(e)=7 times 7^floor(n/2) for n≤2j, or 7 times 2·7^j for n>2j. For the first range the square must vanish modulo 7^n. In the second range divide by 7^(2j): the split unit −3 gives two simple roots, each with 7^j lifts in the original variable. The outer factor 7 records the freely forgotten top center digit.
+* At 3, the two terms in (28a−S)²+3D² have valuations of opposite parity and cannot cancel. N_3(e)=3^floor(e/2) for e≤1+2v_3(D), and zero otherwise.
+* At 2, write x=a−u and d=D/2. Then Q/4=7x²+9dx+3d². After dividing x,d by their common power of 2, this form is odd on all three nonzero binary input pairs. Thus v_2(Q)=2+2min(v_2(x),v_2(d)). For k=max(0,ceil((e−2)/2)), N_2(e)=2^(e−k) when k≤v_2(d), and zero otherwise.
+
+These counts depend only on S and the relevant valuations of D, so the persistent corner reflection preserves them, including at the three exceptional primes. By CRT the local counts multiply for any modulus. These are counts of centers, not statements about primality, chart coverage, or the full conjecture.
