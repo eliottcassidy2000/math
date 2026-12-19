@@ -49,3 +49,7 @@ for(const w of W){
  console.log(w,U.length,D.size,optimum);
 }
 ```
+
+## Independent product minimization
+
+The parallel [minimum-modulus computation](https://github.com/eliottcassidy2000/math/blob/25618cfde286436bdf259d223d4777e042cd7105/research/gilbreath-six-contact-minimum-consecutive-prime-crt-guards.md) optimizes the product of the installed primes, including the parity guard. It finds moduli 213486, 881790 and 570570, with the same minimum numbers of odd primes. In the first template the certificate is the same as above once odd parity is imposed. In the last two templates their certificates have smaller product than the examples in this note.
