@@ -1,0 +1,21 @@
+# Erdős 367 and 935: the exceptional starts with a small cubic kernel
+
+The [linked Foundation-0 study](https://github.com/Foundation-0/math0/blob/feat/abc-erdos-closures-and-sharpened-bound/studies/abc-erdos-closures/lean/Erdos935FromAbc.lean) takes an explicit `habc : FCAbc` for the upper bound in #935(i) and its implication #935(iii), but not for the lifted Pell family in #935(ii). This paper source was read, not recompiled. See the team's [exact fixed-block comparison for #367](https://github.com/eliottcassidy2000/math/blob/8b6a089a71e601e1dfa2e5d86c1771d8a0d81205/research/erdos-367-935-sharp-marked-block-conversion.md), [density-one result](https://github.com/eliottcassidy2000/math/blob/ca13854c385e998b07607e91503280cc5d342ad7/research/erdos-367-935-exact-small-prime-transfer-and-density.md) and [bounded cubic-support exclusion](https://github.com/eliottcassidy2000/math/blob/1e9e2a70c00b06fcebb25e417444c84377d38b48/research/littlewood-erdos-367-935-bounded-cubic-support.md). The new results here are a two-parameter count and a multi-window constraint.
+
+For the three-slot product P=n(n+1)(n+2), set S=∏_{v_p(P)=1}p=P/Q₂(P) and H=∏_{v_p(P)≥3 odd}p. For any M,Y≥1 and η>0,
+```
+#{n≥1 : S≤M and H≤Y} ≪_η MY / log(2MY)^(1/4−η).
+```
+There is **no height cutoff on n** on the left. Let D=SH, the squarefree part of P, and write P=D w². As in the cubic-support proof, (x,y)=(D(n+1),D²w) is a nontrivial integral point of E_D:y²=x³−D²x and uniquely records n and D. Now sum over D≤MY and apply [Stephanie Chan, Advances in Mathematics 457 (2024), Theorem 1.3, first moment](https://doi.org/10.1016/j.aim.2024.109946). Chan's theorem counts all nontrivial integral points, including the marked subset x≡0 mod D used here; we do not require a discriminant-lowering prime for each individual marked point. Her proof uses arithmetic invariants of integral binary quartics and a 2-Selmer average to obtain the saving on the full family. No abc enters this bound.
+
+Two concrete transfers:
+* For #935(iii) at three slots, Q₂(P)≥δ n³ implies S≤6/δ, so among starts with H≤Y there are O_{δ,η}(Y/log(2Y)^(1/4−η)) exceptional starts in total. The bound is useful against the existing O(√X) estimate for starts up to X only on the restricted small-H portion.
+* For #935(i) at three slots, in X≤n≤2X the inequality Q₂(P)≥X^(2+ε) forces S≪X^(1−ε). Therefore the portion with H≤Y is O_η(X^(1−ε)Y / log(2X^(1−ε)Y)^(1/4−η)) for 0<ε<1. This also bounds the analogous exceptional starts for #367, since the product of the separate powerful parts divides Q₂(P). Neither statement rules out sparse outliers with growing H.
+
+## A large odd-power prime in every consecutive triple
+
+Fix k≥3 and an exception threshold δ>0. Suppose the powerful part of a k-slot product is at least δ n^k along an unbounded sequence. Its singleton register is bounded, since ∏_{i=0}^{k−1}(n+i) ≤ k! n^k. For **each** of the k−2 triple windows inside that block, the triple singleton register divides the whole singleton register times ∏_{p≤k−1}p: a prime occurring just once in the triple but more often in the block divides two terms, so is at most k−1.
+
+For any fixed L≥k, if that triple has no prime p>L to an odd valuation ≥3, its squarefree D is bounded by a constant depending on k,δ,L. The finite first-moment count therefore excludes all sufficiently large starts of that type, for each of the finitely many triple positions. Consequently every triple must encounter a position divisible by a prime p>L to an odd valuation ≥3. Such a prime divides only one position in the whole block. Taking disjoint triples gives at least floor(k/3) *different* fresh primes at every sufficiently large exceptional start. The underlying combinatorial lower bound cannot be improved from the sliding-triple condition alone: mark positions 2,5,8,... with position indexing starting at 1. This conclusion strengthens the “one unbounded prime” test without assuming any of these exceptional starts actually exist.
+
+An unconditional solution would need new control of the moving high-odd-valuation register, not merely bounded square classes or periodic low-prime tests. The two open pointwise estimates and the #935(iii) pointwise limit are not proved by this argument.
