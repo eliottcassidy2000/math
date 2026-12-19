@@ -9,7 +9,7 @@ Thus the universal minimum is 1, the next value is 4/3, and the first accumulati
 * λ=4/3 if and only if P=z^a(1+z)^b(1+z+z²)^(2^e) for nonnegative integers a,b,e.
 
 
-[Cauchy independently proves the minimum and sharp 4/3 gap](https://github.com/eliottcassidy2000/math/blob/d338d1363a935eeb3c13020978d9964523635b18/research/cauchy-rule90-retag-minimum-and-sharp-coefficient-gap.md). The new pieces here are the complete small spectrum and the classification of all equality seeds at 4/3. [Neményi's universal prefix clock](https://github.com/eliottcassidy2000/math/blob/a7357919ff165399b8d5483d309678143ec003b1/research/nemenyi-rule90-universal-retag-clock-limit.md) instead normalizes away this seed-dependent amplitude.
+[Cauchy independently proves the minimum and sharp 4/3 gap](https://github.com/eliottcassidy2000/math/blob/d338d1363a935eeb3c13020978d9964523635b18/research/cauchy-rule90-retag-minimum-and-sharp-coefficient-gap.md). [Neményi independently obtained the complete low spectrum](https://github.com/eliottcassidy2000/math/blob/9ea5be0847ebda79d119908373af3dd530e7af6c/research/nemenyi-rule90-complete-low-retag-spectrum.md), via a different explicit seed family. The distinct refinement here is the classification of all equality seeds at 4/3. [Neményi's universal prefix clock](https://github.com/eliottcassidy2000/math/blob/a7357919ff165399b8d5483d309678143ec003b1/research/nemenyi-rule90-universal-retag-clock-limit.md) instead normalizes away this seed-dependent amplitude.
 
 ## Four dyadic branches
 
