@@ -31,6 +31,25 @@ det(B[rows,cols]) = 1
 ```
 The minor is directly reproducible by ordinary integer Bareiss elimination. It also applies to the matching incidence in the alternate action: the dual commutation test is transposed. This combines the [named pairing clock](../research/marked-permutation-towers-exact-binary-after-first-step.md), [the two distinct Sierpiński constructions](../05-knowledge/results/nim39_fraction_dynamics_20261210/GILBREATH-SIERPINSKI-BRIDGES.md), and the source-first [observation/gluing atlas](https://github.com/eliottcassidy2000/abstract-structures/blob/main/cards/kaczynski-observation-gluing-atlas.md).
 
+
+### Minimum mark repairs: exactly 1,512 five-duad banks
+
+Five separately read duads are necessary and sufficient to repair the five-dimensional ambiguity, simultaneously over all moduli. For five chosen edges E draw the graph on the six sites. Its components each impose the homogeneous constraints c_i+c_j=0 on retained hidden weights: an odd cycle kills its component over Q, while a bipartite component has an alternating parameter. A rational repair therefore needs exactly one bipartite component, with unequal shores. There cannot be zero bipartite components with only five edges. Since the cyclomatic number is the number of components minus one, all the other components are odd unicycles and the bipartite component is a tree.
+
+Let delta be the absolute difference of that tree's two shore sizes, and k the number of odd unicycles. Append the sum(c) equation to the five unsigned incidence rows. Eliminate leaves with unit pivots. Each odd cycle contributes determinant of magnitude 2 (two cyclic matchings of the same sign), and the sole remaining tree parameter contributes delta. The determinant on the integral sum-zero c lattice is therefore 2^k delta. The actual hidden lattice also has the one half-integral coset, so the repair index is **2^(k−1) delta**.
+
+A universal minimal repair consequently has precisely one of three forms:
+
+| Tap graph | Count |
+|---|---:|
+| A spanning tree with shores 2 and 4 | 480 |
+| A triangle plus a three-vertex path | 60 |
+| One odd unicycle on five sites plus an isolate | 972 |
+
+For the tree choose the two-site shore in 15 ways, the unique common neighbor in 4 ways, and one of two attachments for each of the three other leaves. For the triangle choose its sites in 20 ways, then the center on the other sites in 3 ways. In the last case choose the isolate in 6 ways. On five labeled sites there are 12 pentagons and 150 triangles with two attached vertices: choose the triangle in 10 ways, and assign the two vertices independently to triangle sites in 9 ways or as a chain in 6 ways. Thus **a bare pentagon and one isolate is a minimum integral repair**, whereas a spanning 3+3 tree leaves one real direction invisible and a 1+5 star keeps a residual factor 2.
+
+This is a marked reconstruction budget for the lifted wheel. It does not let one compute the physical sibling cost from the hole pairing alone.
+
 ## Extend the actual consecutive-prime front
 
 The immediate predecessor and first two successors have offsets **−26, 58, 76**. These are actual nearest primes, not merely admissible positions: trial division on each odd integer up to its square root in the three short intervals gives the following certificate. The two possible first sibling costs are 2 on the left and 0 on the right. So the right extension is forced for a zero-cost path. It adds five further holes `42,46,48,52,54` and leaves height 3. At the new front the left and right sibling costs are respectively **1 and 2**. The uninterrupted zero-cost path from the given six-hole block therefore has length exactly **one**. From the old two-hole block to this stop there are two successive free steps with hole counts **2 → 6 → 11**. The endpoints of the actual interval are part of the data. Taking a different translated prime block with the same first eight offsets need not have this next step or this stop.
