@@ -23,7 +23,11 @@ The formula does not assign them to named seeds.
 
 Indeed, for n₀+n₁+n₂=p+1, the difference-set law says (n₀−n₁)²+(n₁−n₂)²+(n₂−n₀)²=2p. The three counts have precisely two congruent entries mod 3, because their sum is 2 mod 3. Call the exceptional entry n=n₀ and set a=n₁−n, b=n₂−n. Then a²−ab+b²=p and a≡b mod 3. Set L=a+b and 3m=|a−b| to obtain the formula.
 
-For uniqueness, a+bω has norm p in the Euclidean Eisenstein integers, with ω²+ω+1=0. Unique factorization gives a single class of norm-p elements up to units and conjugation. Among its associates, multiplication by ω gives cyclic permutations of the three reconstructed entries, and conjugation swaps the last two entries. Negating an element negates a+b modulo 3. The sum constraint a+b≡2 therefore selects exactly one unordered triple; ordering the two equal-residue entries by m≥0 selects the unique pair L,m.
+For uniqueness, a+bω has norm p in the Euclidean Eisenstein integers, with ω²+ω+1=0. Unique factorization gives a single class of norm-p elements up to units and conjugation. Among its associates, multiplication by ω gives cyclic permutations of the three reconstructed entries, and conjugation swaps the first and last entries. Negating an element negates a+b modulo 3. The sum constraint a+b≡2 therefore selects exactly one unordered triple; ordering the two equal-residue entries by m≥0 selects the unique pair L,m.
+
+### Which count belongs to the subgroup?
+
+[Littlewood's Frobenius observation](https://github.com/eliottcassidy2000/math/blob/6ff9cbb4ebeb70d5ccdaa652eb5489e31c17910b/research/littlewood-chan-pak-cubic-clock-exact-unordered-phase-counts.md) gives the label after writing the read as Tr(λx)=0 and transferring x to λx. On the trace-zero line Frobenius preserves each coset (p≡1 mod 3). Its only fixed projective points on the line are the two nontrivial eigenspaces x^p=ωx or ω²x: the scalar eigenspace has nonzero trace, since p≠3. Each nontrivial eigenspace has projective order three, and they are inverse classes, so exactly one belongs to each nontrivial coset. All other orbits have size three. This shows that the subgroup count is the unique 0 mod 3 entry, and both other counts are 1 mod 3. The result is for the short period; a longer externally prescribed window of length M merely repeats those states three times.
 
 ## Exact checks
 
