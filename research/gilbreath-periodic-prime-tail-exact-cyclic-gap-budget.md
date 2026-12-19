@@ -1,6 +1,6 @@
 # Exact residue obstruction to a periodic prime-gap collar
 
-[Hadamard's linear-height synthetic collar](https://github.com/eliottcassidy2000/math/blob/2512a08fe996faac4aa85dbd2510fb508d5cd778/research/gilbreath-prime-prefix-linear-height-one-coordinate-alias.md) uses a constant even gap, and the [earlier repeating prime-run wheels](https://github.com/eliottcassidy2000/math/commit/765f3eb596da2284bf1f2201e2b37fdc35ee6d71) motivate naming offsets, not just the total pitch. Here is the exact finite-place test for a repeating template. It does not allow free translation while retaining a prescribed prefix beginning at 2.
+[Hadamard's linear-height synthetic collar](https://github.com/eliottcassidy2000/math/blob/2512a08fe996faac4aa85dbd2510fb508d5cd778/research/gilbreath-prime-prefix-linear-height-one-coordinate-alias.md) uses a constant even gap, and the [earlier same-span prime windows](https://github.com/eliottcassidy2000/math/blob/88348fbd687c547b76cfe71632f4f9e8fd7eb5fc/research/littlewood-gilbreath-strict-signed-prime-window-two-hole-alias.md) motivate naming offsets, not just the total pitch. Here is the exact finite-place test for a repeating template. It does not allow free translation while retaining a prescribed prefix beginning at 2.
 
 Let D>0, and let A be a nonempty set of named offsets in [0,D). Ask for L repeated blocks of primes at b+a+tD (a∈A, 0≤t<L). We are interested in primes larger than the small obstructing primes; a finite exceptional prime at the obstruction itself is not included.
 
