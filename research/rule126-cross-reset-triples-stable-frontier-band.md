@@ -16,7 +16,7 @@ For the first mask \(s\subseteq u\), only a new \(L\)-bit is set in \(u\). For t
 \]
 using \(h\ge2L/3-1-j\) and the stated bound on \(L\). The two operands gain \(L\) and \(L/2\) respectively, and their bitwise AND is unchanged. All three tests are preserved in both directions. Substituting in \(x=L-1-u+2s+\epsilon\) and \(t_0=L-h+u\) gives the asserted physical map.
 
-**At the very edge** the multiplicity is two when \(m\) is even and one when \(m\) is odd, for \(L\ge2\). If \(L=3k+1\), then \(h=2k\), \(u=k\) is forced and the remaining bound permits only \(s=0\) with either parity. For \(L=3k+2\), \(h=2k+1\) and \(u=k\) again, but parity is forced to zero. The cited maximal-lag proof gives the \(s=\epsilon=0\) witness; in the even-\(m\) case \(L-h=k+1\) is even, so the extra parity does not change either of the remaining floor operands and is also valid. The respective columns are \(h,h+1\) and \(h-1\).
+**At the very edge** the multiplicity is two when \(m\) is even and one when \(m\) is odd, for \(L\ge2\). If \(L=3k+1\), then \(h=2k\), \(u=k\) is forced and the remaining bound permits only \(s=0\) with either parity. For \(L=3k+2\), \(h=2k+1\) and \(u=k\) again, but parity is forced to zero. The cited maximal-lag proof gives the \(s=\epsilon=0\) witness; in the even-\(m\) case \(L-h=k+1\) is even, so the extra parity does not change either of the remaining floor operands and is also valid. The respective columns are \(h,h+1\) and \(h\).
 
 The first eight counts, ordered by backoff \(j=0,\ldots,7\), are \(2,3,18,3,2,3,18,3\) for even \(m\), and \(1,6,1,6,9,54,9,6\) for odd \(m\). The replay checks 647 exact address transports. This is the public Rule 126 orbit, not the Rule 30 center or the signed integer Gilbreath problem.
 
