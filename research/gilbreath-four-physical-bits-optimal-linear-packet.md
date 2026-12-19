@@ -86,3 +86,21 @@ function f(S,k,C){
 const r=f(0n,0,0n);return {r:r??null,visits,notri,seen:seen.size};
 }
 ```
+
+
+## Up to six reads, including nonlinear translated-pair packets
+
+All 5,547,735 covering six-column classes in the full append-84 model contain an additive triangle as well. Thus adding up to two reads to the four-read packet cannot improve the distance budget. At six this is claimed for the original finite startup mask family, not separately for the full-suffix splice subfamily.
+
+The same triangle rules out nonlinear gains in the **translation-invariant pair-separation model**: take the three input words 0, x, y. Their reports must have all three mutual distances at least d since the three differences are x,y,x XOR y. Every binary coordinate contributes either zero or two to that distance sum, regardless of how the report is computed. A nonlinear classifier that is permitted to memorize the genuine transcript and is only required to separate it from bad ones is a different model.
+
+Replay modification: in audit5 use k=6, replace the test for a triangle by a Set of the projected values (six bits no longer fit in a 32-bit membership mask), and replace its recursion by the following canonical branching. The first included address in an unhit edge owns the branch. Removing earlier addresses from the allowed set makes the enumeration duplicate-free.
+```js
+function g(S,k,C,R){
+ if(k===6){if(C===U){visits++;check(S);}return;}
+ const e=C===U?R:E.find(x=>!(x&S))&R;
+ for(let a=e;a;a&=a-1n){const b=a&-a;R^=b;g(S|b,k+1,C|col[pos.get(b)],R);}
+}
+g(0n,0,0n,A);
+if(visits!==5547735||notri!==0)throw Error("six-read audit");
+```
