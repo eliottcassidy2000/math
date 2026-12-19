@@ -1,0 +1,19 @@
+# A Gilbreath sweep on the domino seam has the shortest possible clock exactly at Mersenne widths
+
+The [negative seam Smith calculation](https://github.com/eliottcassidy2000/math/blob/e8b5f0d58b0bc09e8ba7d978a178dd7a60594379/research/koizumi-negative-cycle-fold-and-smith-defect.md) gives an elementary binary cokernel of rank d−1 at cycle length h even and height n odd, d=gcd(h,n). The [positive seam calculation](https://github.com/eliottcassidy2000/math/blob/3ac6b7fecbece3a15f4487583b3afa1f645980a5/research/koizumi-positive-cycle-complete-smith-form.md) gives an integral free part and an odd torsion slot, so both seam signs have the same binary dimension. Dimension alone does not give the dynamics. Retain the named two-port rotation.
+
+## Marked module on one shore
+
+Let S rotate one port and put w=S². Over F₂ the two signs coincide. Eliminating successive vertical layers using v_(i+1)=(S+S^−1)v_i+v_(i−1) identifies the presentation on each shore with the first-layer ports and end relation u_n(S+S^−1). More explicitly, relations for a column in the first layer solve for the corresponding row in the second layer; continue solving for the next row layer until the last column imposes the closing relation. The shore alternates base parity from one layer to the next, so its first-layer ports are one parity class of the base. That class is cyclic of length m=h/2 under w. The closing polynomial is a unit times U_n(w)=1+w+...+w^(n−1), since u_n(S+S^−1)=S^(1−n)U_n(S²).
+
+In the quotient, (w−1)U_n=w^n−1 forces w^n=1, and w^m=1 already. The binomial relations reduce to w^d=1 (subtract shifted multiples using the Euclidean algorithm, with d=gcd(m,n)=gcd(h,n)). Now U_n reduces to (n/d)U_d=U_d over F₂. The resulting marked module is exactly A_d=F₂[w]/(U_d). Equivalently it is the even-sum subspace of the d-cycle, via multiplication by 1+w in F₂[w]/(w^d−1). This last map retains the named action of one step around that reduced cycle, not just the vector space rank.
+
+## Exact clock
+
+The parity of the [moving Gilbreath sweep](https://github.com/eliottcassidy2000/math/blob/a941bed6e2b1a03c628bd205e8c64bbc892df219/research/littlewood-gilbreath-hot-cluster-geometric-lifetimes.md) is x'_j=x_j+x'_(j−1). Close the boundary into a d-cycle, and ask that the output remain even-sum just like the input. Then x'=(1+w)^−1 x. It is a well-defined invertible map on A_d because U_d(1)=1. It is not the same as treating prime parities or the anchored entrance as periodic.
+
+For odd d>1, the least global return time L is at least d, and equality holds **exactly** when d=2^s−1. The port rotation itself has order d.
+
+Indeed U_d splits into the distinct roots ζ in μ_d minus 1. Consequently L is the least common multiple of the multiplicative orders of 1+ζ. There are d−1 distinct such values; none is 0 or 1. Adding the identity to the list proves L≥d. If L=d, translation by 1 maps μ_d minus 1 onto itself. Then μ_d∪{0} is closed under addition: for x≠0, write x+y=x(1+y/x). It is already closed under multiplication and inverse, so it is a finite field of characteristic two, of size d+1. Conversely in that field the translated values run over every nonidentity unit, including a primitive unit, so L=d. The same root comparison makes the order of w equal to d.
+
+Direct polynomial replay gives d→L: 3→3, 5→15, 7→7, 9→63, 11→341, 13→819, 15→15, 17→255, 19→9709, 21→63, 23→2047, 31→31. To replay, start x=1 and repeatedly replace x with x XOR (x shifted left one bit), reducing by the all-ones d-bit U_d. The first return to 1 measures the order on the whole module, because 1 generates it as an F₂[w]-module. In particular, three Collatz table labels 3,7,15 share the finite-field mechanism here, but neither their physical table labels nor a periodic parity closure certifies a Collatz descent or the leading prime wall.
