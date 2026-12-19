@@ -28,6 +28,16 @@ Two adjacent windows cannot both have their **first** threshold hit at the same 
 
 For a witness let O be the even prime offsets and H its span. List all unmarked even offsets j strictly between 0 and H in increasing order. Assign the successive primes q>H to them, and solve x≡1 (mod 2), x≡−j (mod q) by CRT. This fixes a single residue class x≡r (mod M). Every odd-offset interloper is even; every designated even-offset interloper has its assigned factor, and composite is certain once x exceeds the largest q. At a prime dividing M the marked forms Mt+r+o are nonzero because q>H and o≠j, or because x is odd. At any other prime their admissibility follows bijectively from that of O. The construction has respectively 59, 70, 73 assigned guards. These are explicit admissible progressions with exact interloper certificates. Infinitely many actual realizations on them would follow from the [prime-tuple conjecture as stated by Granville](https://dms.umontreal.ca/~andrew/PDF/Bulletin14.pdf#page=4); this does not establish even one such realization unconditionally at these maxima.
 
+## Keep a late first hit in the left column, and match its value on the right
+
+This is the higher-cap analogue of the [cap-14 depth-21 calculation](https://github.com/eliottcassidy2000/abstract-structures/blob/1c66238f56590ee65bb409eae96b05169dbdbb5b/abstract-concepts/gilbreath-translated-first-hit-21-and-minimal-interloper-wheel.md). Require every proper prefix of the left window to have binary apex, and require the right window's apex to equal the left window's hot apex. The right column may already be hot earlier. The resulting maxima are **depths 31, 31, 37**, with respectively **3, 2, 4 oriented words**. A witness for each is:
+
+- Cap 20: (1,2,1,2,3,4,3,2,3,3,1,3,3,3,5,4,2,1,2,3,4,3,2,4,2,3,4,3,2,1,2,9,1).
+- Cap 22: (1,2,3,3,1,3,2,4,2,3,4,2,1,3,2,4,3,2,3,3,3,4,3,2,3,4,3,2,1,2,1,11,1).
+- Cap 24: (1,2,3,4,3,2,3,3,4,3,2,4,2,3,4,2,4,2,4,3,2,3,3,3,1,3,3,2,3,4,3,2,1,2,1,12,3,2,3).
+
+For replay, restore each distinct orientation of every `adjacent` representative and apply these two predicates: `z.slice(0,-2).every((_,i)=>apex(z.slice(0,i+1))<=1)` and `apex(z.slice(0,-1))===apex(z.slice(1))`. Scan from the single-hot cutoff down to the first success. The same guards routine forces every interloper composite for these witnesses too. Also, the separate [two-column first-hit obstruction](https://github.com/eliottcassidy2000/math/blob/3a68a8c084cf3261be87833d3f1bb5eafa3ef83f/research/littlewood-gilbreath-translated-first-hot-cone-span-42.md) rules out equal genuine first-hit depths under shift two; neither of those equal-first-depth obstructions prevents the one-sided criterion here.
+
 ## Replay
 
 The hot-word recursion is copied in substance from the cooling table. A hot apex must have a hot parent, and admissibility and the cap pass to subwords. Restore both orientations before testing every final half-gap, and sieve the **union** even though its own apex may be cold.
