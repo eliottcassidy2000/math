@@ -1,0 +1,23 @@
+# Whole-layer strip readouts: exact distance for every bank
+
+The single-shore [two-layer result](https://github.com/eliottcassidy2000/math/blob/eeb6926ceeb21c99635549e6e31eaa03df3169fd/research/koizumi-cycle-layer-tomography-and-optimal-two-layer-distance.md) extends to all bank sizes and gives a sharper distinction than just testing whether the layer indices have common gcd one.
+
+Let h=2m be the circumference, n the height parameter, d=gcd(m,n)>1, t=m/d, and assume n/d is odd (including every odd height). Take a bank I of distinct physical layers from 1,…,n−1. Its minimum physical weight among distinct readouts' input differences, including zero if the read is not injective, is exactly
+```
+D(I) = 2t min_{c | d, c>1} (d/c) #{i ∈ I : c does not divide i}.
+```
+Consequently the optimal distance with k whole layers is 2t min(k,n−n/d). The same cut formula applies to the zero-winding subspace when n/d is even, but it need not give distance on that entire larger code.
+
+## Proof
+
+The layer polynomial is G_i(w)=1+…+w^(i−1), up to a port rotation. When n/d is odd the binary first-layer word on the d-period cycle has even weight: over F₂ the gcd of G_n and w^m−1 is G_d. Indeed w^n−1 and w^m−1 have gcd w^d−1, and at w=1 the multiplicity of w^n−1 is at most that of w^m−1 because v₂(n)≤v₂(m). Removing one factor w−1 therefore removes exactly one from their gcd. As in the earlier layer correspondence, write the seed as (1+w)f, with f a binary potential modulo constants. Layer i reads f(x)+f(x+i), repeated t times. Thus the bank is an undirected cyclic multigraph with one edge for each x and each layer i, joining x to x+i. When the offset is of order two, both physical copies of the edge are kept. Self-loops contribute zero.
+
+For completeness, the smallest cut is a subgroup cut in this multigraph. Among vertex sets of minimum nontrivial boundary choose one A of smallest cardinality, hence |A|≤d/2. For any translate B=A+a that intersects A, their union is proper. Cut submodularity gives |∂(A∩B)|+|∂(A∪B)| ≤2|∂A|. Both sets are nontrivial, so A∩B attains the same minimum; minimality forces A=B. Translate A to contain zero. Every translate by an element of A now equals A, which makes A a subgroup. Conversely every proper subgroup is an allowed cut. The index-c subgroup has size d/c; each layer with c not dividing i crosses twice per vertex of this subgroup, otherwise never. This proves the exact formula, including cut zero.
+
+For the maximum, the singleton cut bounds D by twice t times the number of chosen nonzero offsets. Ignore layers divisible by d until necessary; there are n−n/d useful layers. To choose k useful layers, take them in natural order, producing complete blocks of nonzero residues 1,…,d−1 and a partial block with initial residues 1,…,s. For a divisor c<d a complete block contributes d−d/c nonmultiples, and a partial block contributes s−floor(s/c). Multiplying by d/c≥2 makes these at least d−1 and s respectively. For c=d the singleton bound is attained. This supplies an optimizer, and including any leftover null layers does not change distance.
+
+## Finite checks and implications
+
+At h=18,n=27 and layers 1,3,6,12, the seed is recoverable, but the index-three cut brings the distance down to 6 instead of the optimal 8. Thus gcd-one checks can certify reconstruction and still miss the exact fault budget. The number of arbitrary bit errors guaranteed correctable is floor((D−1)/2) when D>0. I checked the fixed-bank formula on 639 banks at periods d=3,5,7,9,11,13,15 using 2,189,851 direct potential-cut evaluations (all nonempty banks up to period 9 and the first 101 masks for each larger period). Separately checked the optimal construction on 587 parameter triples at 2≤m≤14, 2≤n≤20, d>1, n/d odd, and all permissible k.
+
+This is the old [exact-vs-noisy read](https://github.com/eliottcassidy2000/abstract-structures/blob/main/concepts/exact-vs-noisy-traces/archive-notes.md) distinction in physical coordinates: reconstruction asks whether any modulus makes every layer blind; distance asks whether one modulus leaves too few crossing layers. The [local versus global update](https://github.com/eliottcassidy2000/abstract-structures/blob/main/concepts/local-update-global-read/archive-notes.md) distinction matters because the observable is the closed strip's layer readout, not an open prime-difference trajectory. The [common adversarial witness](https://github.com/eliottcassidy2000/abstract-structures/blob/main/concepts/shared-witness-multiscale-probes/archive-notes.md) here is an explicit single periodic subgroup potential, used jointly for every selected layer.
