@@ -1,0 +1,13 @@
+# The Gaussian folded shell gives the whole Odd graph family
+
+Extend [Hardy's folded-cube square slice](hardy-pollock-square-shell-folded-cube-positive-connectivity.md). Use a primitive square slice with 2r+1 distinct split-prime factors of the squared norm (their exponents may be greater than one). Ignore signs and order of the planar coordinates. The choices of conjugate Gaussian factors give binary strings modulo simultaneous complement, and one-prime-power turns give folded-cube edges. This is the full abstract slice before a positivity cutoff.
+
+Fix a reference vertex. Every class has a unique representative of weight at most r relative to it. Delete the classes of weight less than r. The remaining graph is the Odd graph O_(r+1)=KG(2r+1,r): two r-subsets have even Hamming distance, so they are adjacent in the folded cube only when their complement representatives are one apart, i.e. when their original Hamming distance is 2r. This is exactly disjointness. For three primes the shell is K3; for five it is Petersen. The 3→5 transition is thus a literal instance of one operation, not just two graphs with matching numbers.
+
+## Why the Moore property stops
+
+The degree is r+1. If A and B meet in s elements, their graph distance is min(2(r−s),2s+1). For even paths, any two disjointness steps allow at most one swap of an element: the common neighbor requires the union to have size at most r+1. Conversely any single swap has one common disjoint neighbor, giving the even upper bound along a shortest Johnson path. For odd paths, use a penultimate vertex C disjoint from B; the maximum overlap of C with A is r−s, attained by taking A outside B and padding in B's complement. The even-path calculation gives the odd minimum 2s+1. The maximum of the distance formula is r.
+
+At r=1 the triangle is Moore; at r=2 the diameter-two Petersen graph attains 1+3+3·2=10. For r≥3 take A,B meeting in one element. They are three steps apart. There are exactly two choices of C disjoint from B with |A∩C|=r−1: take A outside B plus one of the two remaining elements of B's complement. Each C has a unique common neighbor with A, yielding two length-three geodesics. Thus the breadth-first Moore bound fails already at distance three for every r≥3. In particular the same prime-bit shell operation gives the degree-two triangle and degree-three Petersen, then a uniform, explicit failure mechanism starting at seven split primes.
+
+Positivity can delete some representatives even in a single square slice, and the shell turns preserve the squared norm rather than certify arbitrary Pollock sums. Neither the abstract graph nor the geodesic obstruction settles a global representation problem.
