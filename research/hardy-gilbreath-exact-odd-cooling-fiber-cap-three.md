@@ -36,3 +36,7 @@ for(let n=1;n<=13;n++){
 }
 if(dp.join()!=="1,2,3,4,5,6,9,12,16,20,27,36,48")throw Error("table");
 ```
+
+## Eventually exact five-cell law
+
+If D(j) denotes the displayed maximum with j=n−1, then D(j+5)=4D(j) for every j>=10. To check this, a block of length 7 may be replaced by blocks 3 and 4 with no loss; length L>=8 may be split into 5 and L−5 with gain. A tail t>=6 can be split into a block of 5 and a tail t−5 with gain or no loss. So beyond j=5 the recurrence is a maximum over blocks of lengths 2 through 6, applied to earlier D values. The six starting identities at j=10,…,15 follow from the recurrence (D(10),…,D(20) = 27,36,48,64,81,108,144,192,256,324,432); induction proves the rest. The identity fails at j=9. In particular the log of the largest fiber is 2n/5+O(1).
