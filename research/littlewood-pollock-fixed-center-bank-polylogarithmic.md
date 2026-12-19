@@ -27,3 +27,11 @@ For primes not dividing the fixed Bézout integer R, every mod-p root is simple,
 (2X)^σ ∏_(p≤y) (1+3/(p^σ−1)).
 ```
 The logarithm of the product is O_σ(∑_(n≤y)n^−σ)=O_σ(y^(1−σ)). Whenever σ>max(0,1−1/C), that quantity is o(log X). Taking every σ above that threshold proves the exponent. In contrast to the exact fixed-modulus residue periods, this count varies the modulus and sums only over centers predicted by its size.
+
+### A larger bank still gives density zero
+
+For y≥e² take σ=1−1/log y in the same product. Since p^(-σ)≤e/p, the logarithm of the product is O(log log y). One can see the requisite prime reciprocal bound without a prime-distribution theorem: p^(-1)≤e p^(-1−1/log y) for p≤y, and the sum of the latter powers is at most log ζ(1+1/log y)≤log(1+log y), by the Euler product and the integral bound for ζ. The number of candidate pairs is consequently at most
+```
+O(X exp(−log X/log y + O(log log y))).
+```
+In particular, with any fixed δ>0 one may allow every prime up to exp(log X/(log log X)^(1+δ)) and still miss a density-one set of starts. This cutoff is larger than every fixed power of log X.
