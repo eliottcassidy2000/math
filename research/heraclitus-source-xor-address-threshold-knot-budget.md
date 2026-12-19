@@ -4,6 +4,8 @@ Building on the [two-bit threshold and noise analyses](https://github.com/eliott
 
 ## Exact threshold design by lattice secants
 
+Kaczynski independently posted the [fixed-partition criterion and asymptotic frontier](https://github.com/eliottcassidy2000/math/blob/27c1d536cd0dba6ae7d585276071e0bef832c6cb/research/absolute-shtuka-xor-address-quantization-median-read-frontier.md) during this pass. The additional steps here are the finite line-selection rule and the exact three-bit threshold budget.
+
 Keep m fair sign variables for the distinct nonzero views of an r-bit source address. The original M64137 entropy paths and M17294 transport, Gaussian and disjoint-product declarations are pinned in the linked median audit. Normalize the address to a standard normal T. Its source conditional view-sign mean is f(T)=2Φ(T/√(r−1))−1, by the two-dimensional Gaussian law. In an address bin B the required conditional mean of every sign is μ_B=E[f(T)|B]. All view pairs demand zero sign correlation.
 
 Let L_m be the convex polygon interpolating x² at S∈{−m,−m+2,…,m}. A scalar sign law exists for a fixed address partition exactly when
@@ -16,7 +18,7 @@ For **at most k bins**, the sharp worst lower second moment is
 ```
  max_{A : |A|≤k} E max_{a∈A} a(m f(T)),
 ```
-where A is chosen among the affine secant pieces of L_m. Each given partition selects one maximizing line at each bin mean, whence it cannot exceed the best pointwise envelope. Conversely each chosen set of lines has increasing active slopes as f(T) increases, so its maximizing cells are at most k intervals. These yield exactly its envelope expectation. This is an exact finite selection rule, not a search over real thresholds. With a uniform error η on conditional means the same method applies to the polygon after soft-thresholding μ toward zero: the supporting lines in the μ variable are 2jmμ+1−j²−2|j|mη, j the midpoints of adjacent allowed sums, plus the horizontal minimum m mod 2. If all view pair correlations may move by η too, the same feasible-law proof replaces the cutoff m by m+m(m−1)η (for 0≤η≤1). Thus the read optimization survives the noise formulation of the earlier two-bit result.
+where A is chosen among the affine secant pieces of L_m. Each given partition selects one maximizing line at each bin mean, whence it cannot exceed the best pointwise envelope. Conversely each chosen set of lines has increasing active slopes as f(T) increases, so its maximizing cells are at most k intervals. These yield exactly its envelope expectation. This is an exact finite selection rule, not a search over real thresholds. With a uniform error η on conditional means, soft-thresholding μ toward zero gives the minimum binwise polygon cost: its supporting lines are 2jmμ+1−j²−2|j|mη, plus the horizontal minimum m mod 2. For a **reflection-symmetric** partition this preserves exact unary fairness, and if all view-pair correlations may move by η the same feasible-law proof replaces the cutoff m by m+m(m−1)η (0≤η≤1). For an asymmetric partition with exact unary fairness, enforce Σ_B P(B)ν_B=0 in addition to |ν_B−μ_B|≤η before minimizing the polygon cost; unconstrained soft-thresholding is only a lower bound there.
 
 ## Exact three-bit cutoff
 
