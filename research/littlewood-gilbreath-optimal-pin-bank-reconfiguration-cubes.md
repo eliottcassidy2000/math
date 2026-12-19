@@ -37,3 +37,13 @@ for(const Q of C.filter(a=>a.length===16)){
  console.log(core,pairs);
 }
 ```
+
+## Sharp buffer: 17 slots suffice
+
+The remaining 17-slot question has a positive answer. Take
+
+- A = 1, 3, 9, 10, 12, 14, 15, 18, 23, 27, 30, 31, 36, 38, 42 in the 11-bank island;
+- B = 1, 3, 9, 10, 12, 14, 15, 18, 23, 25, 28, 36, 37, 38, 42 in the third component (the cube using the 38↔39 exchange);
+- X = 1, 3, 9, 10, 12, 14, 15, 18, 23, 25, 28, 30, 31, 36, 38, 42 as an intermediate 16-read bank.
+
+From A use **+25, −27, +28, +37, −30, −31** to reach B. Every intermediate bank contains A, X, or B, and none uses more than 17 reads. The only new validity test is X. The same local wheel-seven inverse walk as the [fifteen-pin replay](./littlewood-gilbreath-exact-fifteen-pin-frontier-inverse.md), with its bank replaced by X, visits 11341 nodes and yields exactly two tapes. A memoized rival-existence check using just prefix length, last three half-gaps, prefix offset mod 105, occupied wheel residues, and one mismatch bit also rejects every rival (3,553 states). With the distance-two connections above, this reaches all four components. Hence **exactly two spare slots** are needed in the add/delete model. No reading noise or consecutive-prime realization is assumed.
