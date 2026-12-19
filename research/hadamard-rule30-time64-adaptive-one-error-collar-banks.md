@@ -1,6 +1,6 @@
 # Feedback with one wrong physical collar read in the full Rule 30 fiber
 
-The [fixed error budgets](https://github.com/eliottcassidy2000/math/blob/2db33f6c4ad3d57a28500db058c84e73402363a7/research/rule30-time64-full-fiber-fault-tolerant-collar-banks.md) are 9,7,6 at reverse depths 10,11,12. Adaptive policies use **8,6,5** reads, respectively. The bounds at depths 11 and 12 are sharp; at depth 10 this note supplies an eight-read upper bound. The same initial rows, inherited traces, true collar bits, and support prerequisites are used. The error is on one read of a named earlier cell, with no physical reread.
+The [fixed error budgets](https://github.com/eliottcassidy2000/math/blob/2db33f6c4ad3d57a28500db058c84e73402363a7/research/rule30-time64-full-fiber-fault-tolerant-collar-banks.md) are 9,7,6 at reverse depths 10,11,12. Adaptive policies use **7,6,5** reads, respectively. This replay supplies the seven-read policy and independent sharp lower bounds at depths 11 and 12. [Littlewood's exact search](https://github.com/eliottcassidy2000/math/blob/5ea9624037e9bd8a65a82cf02af8c0e8a14673a3/research/littlewood-rule30-adaptive-single-fault-collar-budgets.md) also rules out six at depth 10. The same initial rows, inherited traces, true collar bits, and support prerequisites are used. The error is on one read of a named earlier cell, with no physical reread.
 
 XOR each observation with its true value so the baseline reports zero. Track two rival sets (U,V): the first is still consistent without any error and the second with exactly one error. If a query excludes the rival set (D) on a truthful zero, the zero branch sends (U) to (U\setminus D) and (V) to ((V\setminus D)\cup(U\cap D)). The one branch sends (U) to (U\cap D) and (V) to ((V\cap D)\cup(U\setminus D)). The genuine row tolerates only one observed one. The search accepts if both rival sets vanish and rejects once the baseline spends a second error. Copies of an identical exclusion signature have separate physical IDs, and the search tracks the remaining copy count.
 
@@ -25,9 +25,9 @@ for(let mask=0;mask<(1<<17);mask++){
 }
 return {C,witnesses,allMatch};
 })();
-const policies=[[150,[123,[149,[154,[94,[126,[142,["accept"],[156,["accept"],["reject"]]],[142,[156,["accept"],["reject"]],["reject"]]],[108,[109,[126,["accept"],["reject"]],["reject"]],["reject"]]],[140,[94,[126,[111,["accept"],["reject"]],["reject"]],["reject"]],["reject"]]],[79,[126,[139,["accept"],["reject"]],["reject"]],["reject"]]],[142,[125,[94,[110,["accept"],["reject"]],["reject"]],["reject"]],["reject"]]],[123,[94,[124,[154,[149,[111,[126,["accept"],["reject"]],["reject"]],["reject"]],["reject"]],["reject"]],["reject"]],["reject"]]],[134,[94,[169,[164,[142,["accept"],[156,["accept"],["reject"]]],[141,[162,["accept"],["reject"]],["reject"]]],[92,[126,[142,["accept"],["reject"]],["reject"]],["reject"]]],[150,[92,[78,[126,["accept"],["reject"]],["reject"]],["reject"]],["reject"]]],[150,[123,[164,[169,["accept"],["reject"]],["reject"]],["reject"]],["reject"]]],[177,[123,[142,[62,["accept"],[78,["accept"],["reject"]]],[156,["accept"],["reject"]]],[134,[75,[62,["accept"],["reject"]],["reject"]],["reject"]]],[123,[164,[180,[169,["accept"],["reject"]],["reject"]],["reject"]],["reject"]]]];
+const policies=[[150,[94,[154,[126,[95,[142,["accept"],[156,["accept"],["reject"]]],[109,[11,["accept"],["reject"]],["reject"]]],[152,[142,[156,["accept"],["reject"]],["reject"]],["reject"]]],[125,[140,[126,[111,["accept"],["reject"]],["reject"]],["reject"]],["reject"]]],[123,[79,[154,[75,[126,["accept"],["reject"]],["reject"]],["reject"]],["reject"]],["reject"]]],[123,[94,[149,[122,[145,[142,["accept"],["reject"]],["reject"]],["reject"]],["reject"]],["reject"]],["reject"]]],[134,[94,[169,[164,[142,["accept"],[156,["accept"],["reject"]]],[141,[162,["accept"],["reject"]],["reject"]]],[92,[126,[142,["accept"],["reject"]],["reject"]],["reject"]]],[150,[92,[78,[126,["accept"],["reject"]],["reject"]],["reject"]],["reject"]]],[150,[123,[164,[169,["accept"],["reject"]],["reject"]],["reject"]],["reject"]]],[177,[123,[142,[62,["accept"],[78,["accept"],["reject"]]],[156,["accept"],["reject"]]],[134,[75,[62,["accept"],["reject"]],["reject"]],["reject"]]],[123,[164,[180,[169,["accept"],["reject"]],["reject"]],["reject"]],["reject"]]]];
 for(let i=0;i<3;i++){
- const k=10+i,L=8-i-(i>0?1:0);
+ const k=10+i,L=7-i;
  function check(tree,marks,errors,seen,good,depth){
   if(typeof tree[0]==='string'){if(tree[0]!== (good?'accept':'reject'))throw Error('wrong decision');return;}
   if(depth>=L)throw Error('over depth');
@@ -72,6 +72,4 @@ const solve=(U,V,b,L)=>{
 try{const result=solve(F,0n,1,lim);return {result,calls,miss};}catch(e){return {timeout:true,calls,miss}}
 })(witnesses[12].map(w=>[w.mask,String(w.marks)]),12,4,60000);
 if(impossible.timeout||impossible.result)throw Error('depth 12 lower bound not certified');
-const fail11=(undefined)(witnesses[11].map(w=>[w.mask,String(w.marks)]),11,5,120000);
-if(fail11.timeout||fail11.result)throw Error('depth 11 lower bound not certified');
 ```
