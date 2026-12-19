@@ -1,0 +1,19 @@
+# Overlapping comparison channels can force an interior site load
+
+The [weighted isolated-channel result](https://github.com/eliottcassidy2000/math/blob/2b02df2b275298afa7bfe9a12e44301652645223/research/littlewood-erdos-higher-full-minimal-degree-weighted-channels.md) chooses between all halves and a single zero for each comparison degree. Once some remainders pay two bills, **neither endpoint need be optimal**, even at threshold 12 with one allowed remainder per site. This is a result about the leading comparison LP and its exact logarithmic refinement, not a claim of integer realization in Erdős #935.
+
+## A sharp interior witness, including the second-order factor
+
+Take r=12, three sites with singleton remainders 1,5,8, and let u_i be the logarithmic coefficient in that channel. The cost is 13u₁+17u₂+20u₃. Degrees 3 and 4 suffice. The cubic coefficients are 2 at all sites; the quartic coefficients are (3,3,0). For a unit right side the quartic comparisons with the third site force u₁,u₂≥1/3. The cubic comparisons with the third force u₃≥max(0,1/2−min(u₁,u₂)). The shared cubic pair is already paid for. Increasing both shared loads to reduce the smallest costs 30 per unit and saves only 20 at site three. Hence the unique optimum is
+```
+u = (1/3,1/3,1/6),      cost = 40/3.
+```
+The cubic site loads are (2/3,2/3,1/3): a strictly interior low load. If one restricts that degree to the all-half or single-zero **demand** pattern allowing overpayment, the best cost is 15, achieved by making the third site's demand zero. Thus the gap is 5/3 even under this forgiving comparison of endpoint demand patterns.
+
+With right sides B₃,B₄, for B₃/B₄ near one, the exact LP optimum is (B₄/3,B₄/3,B₃/2−B₄/3). A dual certificate assigns price 5 to each of the cubic pairs 13,23, price 1 to quartic pair 13, and price 7/3 to quartic pair 23. All three site costs are exhausted. The unused shared-site pair is slack for both degrees. In particular this gives the sharp comparison factor F₃(X)^10 F₄(X)^(10/3), equivalently (log X)^(40/3)/(log log X)^(220/3) up to constants, using F_d(X)=log X/(log log X)^(2d−1). Sharpness here is a feasible vector for the comparison inequalities, as opposed to actual consecutive integers.
+
+## Finite exact calculation with any two active degrees
+
+For each degree choose a designated lowest site i and a parameter u∈[0,1/2]. Demand u at i and 1−u elsewhere, rescaled by that degree's right side. These demand patterns cover the full LP after allowing overpayment: a feasible load column either has every entry ≥1/2, or its minimum u<1/2 forces all other entries ≥1−u. Conversely meeting any such demand pattern is sufficient. Choose independently for the two degrees, giving a rectangle for (u,v) for every pair of designated sites.
+
+At a site, obtain its two-dimensional local cost as the gauge of the convex hull of zero and the cost-normalized visible channel vectors, closed downward in the positive quadrant. The gauge is piecewise linear, with changes of linear form only on rays through that hull's nonzero vertices. Off the axes, such vertices are original channel vectors; a projected or zero vertex lies on an axis. Missing channels merely shrink the feasible cone. Pull these finitely many rays back under the site's two affine demands. Together with the rectangle edges they give a finite line arrangement. The cost sum is linear in each cell, and an optimum is reached at a feasible vertex; unobservable demands can be discarded before testing a cell. This is an exact rational procedure; taking only the four rectangle corners is not enough, as the witness shows. It complements the [compressed degree-load dual](https://github.com/eliottcassidy2000/math/blob/d707acab9e291a03d7e3f176ad7623abf5f2fef4/research/riemann-erdos-overlap-endpoint-dual-second-order.md): the dual certifies the cost, while the arrangement identifies the named interior rim where two comparisons meet.
