@@ -49,3 +49,23 @@ Mertens in the reduced residue classes modulo 16 now gives
 The rounding error is smaller. Summing the dyadic index intervals proves the result, and \(\log n\asymp j\) gives the start variable.
 
 The useful distinction from the older [moving cofactor sieve](./hardy-erdos935-growing-cofactor-pair-sieve.md) is the carrier: this sieve runs on the **Pell index**, not the original integer or its cubic-core pair. The two prime families cannot be priced using just a single cutoff. Nothing here assumes that the surviving residue classes actually give prime squareclass.
+
+## Sharper count: almost every possible survivor has odd part 1 or prime
+
+Use the [least-odd-divisor refinement](./erdos935-pell-uniform-square-gap-with-dyadic-base-exceptions.md). For all sufficiently large J, a surviving j in [J,2J] with least odd prime \(\ell≤\sqrt J\) must have \(\ell\mid q_{2^{a+2}}\), where \(a=v_2(j)\). The size hypothesis of that refinement holds throughout \(\ell≤\sqrt J\). Such an \(\ell\) is at least \(2^{a+4}+1\) by the dyadic base's order condition, and it exceeds \(w=c(\log J)^{1/5}\) by the effective height budget. Moreover \(\log q_{2^{a+2}}=O(2^a)\).
+
+For any \(W≥2\), the total reciprocal density of exceptional progression moduli with \(\ell>W\) is bounded by
+\[
+ \sum_{a≥0}2^{-a}\!
+   \sum_{\substack{\ell\mid q_{2^{a+2}}\\\ell>W}}\ell^{-1}
+ \ll \sum_{a≥0}\frac1{\max(W,2^a)\log(2\max(W,2^a))}\ll 1/W.
+\]
+The middle bound uses the log of the dyadic base to bound its number of prime divisors above \(\max(W,2^a)\). This is a marked progression count, not an independence assumption.
+
+Discard \(a>\frac14\log_2 J\) at cost \(O(J^{3/4})\). The remaining number of pairs \((a,\ell)\) is \(O(J^{1/4})\) by the same log-of-base count. For \(\ell>z=J^{1/16}\), the trivial interval count in those progressions is consequently \(O(J/z+J^{1/4})\). For \(w<\ell≤z\), write \(j=2^a\ell b\) and use the two-scale sieve above on b with the **same** excluded family. Removing 2 and \(\ell\equiv1\pmod{16}\) with \(\ell>w\) removes no prime from its forbidden set. The interval length is \(H\gg J^{11/16}\), so \(R=H^{1/4}\) still makes the Markov argument valid for the fixed \(z=J^{1/16}\). Summing the individual \(O(H^{1/2})\) errors costs \(O(J^{3/4})\). The main terms sum to
+\[
+ O\!\left(\frac{J}{w(\log J)^{7/8}(\log\log J)^{1/8}}\right)
+ =O\!\left(\frac{J}{(\log J)^{43/40}(\log\log J)^{1/8}}\right).
+\]
+
+It remains to consider least odd divisor \(>\sqrt J\). If the odd part is composite, it is a product of exactly two primes between \(\sqrt J\) and \(2\sqrt J\), and \(a=0\); three factors would exceed \(2J\). There are \(O(J/(\log J)^2)\) such products. Therefore the total number of survivors **not** of the form \(2^a\) or \(2^a\ell\) for a prime \(\ell\) satisfies the displayed \(43/40\) bound. Finally \(\sum_a\pi(2J/2^a)=O(J/\log J)\) (split the sum at \(2^a=\sqrt J\)), giving the stronger **\(S(Y)\ll Y/\log Y\)** overall. In original starts this is \(O(\log X/\log\log X)\). There is still no exclusion of the prime odd-part family itself.
