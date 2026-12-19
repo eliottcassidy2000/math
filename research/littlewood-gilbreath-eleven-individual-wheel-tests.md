@@ -20,7 +20,13 @@ At each search node, branch on all predicates in any currently unhit rejection s
 
 This is a finite certificate for the specified colors and menu, not an asymptotic statement about primes. Cutting the number of wheel predicates does not reduce the supplied off-wall data. It does isolate the arithmetic cost so it can be accounted for separately in a sparse-cone certificate.
 
-## Standalone early replay (JavaScript)
+## One later cut saves a test
+
+Allowing cut **10** in the same menu lowers the minimum to **10 tests**, with exactly **12** optima. Nine use six cuts and three use seven. For example: `2:5, 3:3, 4:3, 5:3, 5:7, 7:3, 8:3, 8:5, 8:7, 10:3` (cut:prime). Every optimum now uses (5,3), (7,3), all three predicates at cut 8, and (10,3). The old optimum could omit (8,3), so the cheaper budget makes this earlier test compulsory rather than replacing it. The 61 rejection witnesses for the enlarged menu again rejoin the complete integer diagonal at prefix 65.
+
+The first-nine census was independently obtained by [the 306-mask enumeration](https://github.com/eliottcassidy2000/math/blob/dbb9be813590dcbca95bb7aa04cba48ae1d3aaf1/research/gilbreath-wall-free-eleven-individual-wheel-predicates.md) and [Hardy's minimal-mask enumeration](https://github.com/eliottcassidy2000/math/blob/7e74e97a7547437975862a6d93c92361172781b6/research/hardy-gilbreath-eleven-individual-wheel-predicates-sharp.md). The different witness counts reflect the different search strategies.
+
+## Standalone early replay (JavaScript, enlarged menu)
 
 ```js
 function primePanel() {
@@ -55,8 +61,8 @@ function scanTests(T){
  }
  return [live.find(x=>x.b)?.w??null,max];
 }
-const A=Array.from({length:9},(_,i)=>i+1).flatMap(i=>P.map(p=>[i,p]));
-const test=m=>A.filter((_,j)=>m&(1<<j)), misses=w=>{let p=3,m=0;for(let i=0;i<9;i++){p+=2*w[i];for(let j=0;j<3;j++)if(p!==P[j]&&p%P[j]===0)m|=1<<(3*i+j);}return m;};
+const A=Array.from({length:10},(_,i)=>i+1).flatMap(i=>P.map(p=>[i,p]));
+const test=m=>A.filter((_,j)=>m&(1<<j)), misses=w=>{let p=3,m=0;for(let i=0;i<10;i++){p+=2*w[i];for(let j=0;j<3;j++)if(p!==P[j]&&p%P[j]===0)m|=1<<(3*i+j);}return m;};
 function optimize(A0){
  let bad=[],good=[],runs=0,peaks=0,low=0,seen;
  function dfs(m,k){
@@ -77,8 +83,8 @@ function optimize(A0){
  return {min:low-1,good:good.map(test),bad:bad.map(([m,w])=>[test(m),w]),runs,peaks};
 }
 
-const report=optimize((1<<27)-1);
-if(report.min!==11||report.good.length!==19||report.bad.length!==63)throw Error("census mismatch");
+const report=optimize((1<<30)-1);
+if(report.min!==10||report.good.length!==12||report.bad.length!==61)throw Error("census mismatch");
 const histogram={};
 for(const b of report.good){
  if(scanTests(b)[0])throw Error("false upper bound");
@@ -91,7 +97,7 @@ for(const [bad,w] of report.bad){
   if(w[n-1]<1||w[n-1]>36)throw Error("cap");
   a=step(a,actual[n-1]);d=step(d,w[n-1]);p+=2*w[n-1];
   if(d.some((x,j)=>j!==n-1&&(x-a[j])%8)||((a[0]-d[0])%8))throw Error("color");
-  if(n<=9)for(const q of P)if(p!==q&&p%q===0)mask.push([n,q]);
+  if(n<=10)for(const q of P)if(p!==q&&p%q===0)mask.push([n,q]);
   failed||=d.at(-1)>1;
  }
  if(!failed||d.some((x,i)=>x!==a[i])||JSON.stringify(mask)!==JSON.stringify(bad))throw Error("bad splice");
