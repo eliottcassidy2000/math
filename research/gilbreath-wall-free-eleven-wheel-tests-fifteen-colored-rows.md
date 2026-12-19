@@ -18,7 +18,7 @@ Every one of the 19 previously optimal predicate banks still works. The existing
 1. Truncate the early exact append scan to the first 15 diagonal levels. It compares only the supplied off-wall colors, applies the wheel at the named cuts, and records both the first three source labels and a flag for any wall value greater than one. Merge only if these marks, the retained diagonal, and the relevant wheel phase agree. No prime value is measured. By prefix 32, each of the 19 banks leaves only seed (1,1,2) and no bad flag. Seventeen already do so by prefix 29, including the bank above (peak 1,199 states); none does so at prefix 28.
 2. Recover every missing **early wall color** from source parity. Once its height is known to be in {0,1}, that parity uniquely specifies the integer height. The parity is the XOR of the source parities on the binary submasks of the depth, since absolute differences agree with Pascal XOR modulo two. Thus the [27-upgrade sparse tail](https://github.com/eliottcassidy2000/math/blob/a73eeed3e3538685d3f74e0f8d3d8dd46b36b30b/04-computation/gilbreath-wall-only-27-full-panel-replay.js) receives exactly the inputs it previously got from supplied early wall colors and a fixed seed. Here both are deduced. Its two-row continuation certifies the full finite wall with no colors supplied after row 15. There is no claim of a full binary reset at row 81 for this sparse schedule.
 
-The six bundled banks corresponding to a subset of unbundled tests are not needed for the argument; separately applying the same prefix-32 scan to each of the 15 six-cut banks certifies their necessary seed and early wall inputs as well. The cut and predicate sharpness statements do not prove that 15 colored rows is minimal, and they do not settle Gilbreath's conjecture on the infinite prime tape.
+Separately applying the same prefix-32 scan to each of the 15 six-cut banks certifies their seed and early wall inputs as well. The cut and predicate sharpness statements do not prove that 15 colored rows is minimal, and they do not settle Gilbreath's conjecture on the infinite prime tape.
 
 ## Replay
 
@@ -64,6 +64,8 @@ function scan(K,bank,track) {
 const optima=[14703193,14711369,29383257,29413977,29512281,46453329,46453569,46461505,48623632,48623680,48623744,48624128,96490073,96752201,96997977,113529417,113562177,114037569,115724800];
 const hasSeed=z=>z.bad===0&&z.first.join()==="1,1,2";
 if(!optima.every(b=>hasSeed(scan(32,b,true))))throw Error("lost optimum");
+const bundles=[[1,2,3,4,5,8],[2,3,4,5,6,8],[1,2,4,5,7,8],[1,3,4,5,7,8],[2,4,5,6,7,8],[3,4,5,6,7,8],[1,2,3,5,8,9],[2,3,5,6,8,9],[1,3,4,7,8,9],[1,3,5,7,8,9],[1,4,5,7,8,9],[3,4,6,7,8,9],[2,5,6,7,8,9],[3,5,6,7,8,9],[4,5,6,7,8,9]];
+if(!bundles.every(b=>hasSeed(scan(32,b.reduce((m,i)=>m|(7<<(3*(i-1))),0),true))))throw Error("lost bundle optimum");
 const short=optima.filter(b=>hasSeed(scan(29,b,true)));
 if(short.length!==17||optima.some(b=>hasSeed(scan(28,b,true))))throw Error("early frontier");
 const best=46461505,early=scan(29,best,true);
