@@ -1,0 +1,23 @@
+# The one-parity ambiguity rate counts hot sites, even in mixed fronts
+
+The [universal all-hot result](https://github.com/eliottcassidy2000/math/blob/819c3c0cee1d917d394c86a76089b6a671ebacff/research/gilbreath-one-parity-all-hot-universal-fiber-rate.md) gives an optimal ambiguity exponent of log₂(3)/3 for first-cooling queries of a single parity. It extends to **arbitrary nonnegative fronts with the cold 0/1 cells supplied**, at exactly the same exponent per *hot* site, not per full row length. One new exceptional fold changes the exact count in a bucket, but does not erase its diagnostic of the rounding bit.
+
+Index only the hot sites in their physical order i=1,...,s. Let H_i≥2 be each hot height and v_i the number of ones in the preceding cold run (the first run starts at the first cell). Zeros do nothing to the integer sweep. Let S_i be the prefix height through hot site i, so S_i−S_(i−1)=H_i+v_i with S₀=0. For a chosen query parity q in {0,1}, the largest positive input reporting site i is R_i, the number S_i+1 rounded down to parity q. Both S_i and S_i+1 give first cooling at i in the unrestricted model, so an allowed positive endpoint exists. Put b_i=R_i−S_i, D_i=R_i−R_(i−1) and R₀=b₀=q. Each b_i is 0 or 1, and each D_i is even and at least 2. The oracle gives the hot locations and the R_i; ignore an initial odd input 1 when forming the buckets.
+
+For a query in the bucket R_(i−1)<h≤R_i the sweep up to the preceding hot location stayed on its subtraction branch: h≥S_(i−1)+2. So in ascending order the bucket's incoming values at the start of the cold run are w=2+b_(i−1)+2j for 0≤j<D_i/2. After the run of v_i ones the incoming height at the next hot site is
+```
+w−v_i                if w≥v_i,
+(v_i−w) mod 2        if w<v_i.
+```
+Let J_i count bucket probes not reporting i (necessarily reporting later or never). The exact formula is
+```
+J_i=0                                      if H_i=2 and b_i=1;
+J_i=max(0,D_i/2−1−b_i)                     otherwise.
+```
+On the unreflected branch, the usual delay condition is w−v_i≤H_i−2, since the other end of the first-cooling window holds for this bucket by its definition. On the reflected branch, the incoming value is 0 or 1 and is fixed throughout the bucket at b_i, because D_i is even and H_i=2 in the only potentially exceptional case. If H_i≥3 these reflected probes cannot cool there; they are indeed among the nominal delays. If H_i=2 and b_i=0 they also cannot cool there. If H_i=2 and b_i=1 they all cool there, and every nominal delayed probe is in this reflected branch (w≤v_i and opposite parity). This is exactly the correction. No later part of the reflected sweep needs to be predicted.
+
+Consequently whenever D_i≥4, b_i=0 gives J_i=D_i/2−1, whereas b_i=1 is strictly below that. So b_i is visible even before supplying the cold cells. A run of t consecutive D_i=2 has at most t+1 compatible bit paths from a fixed incoming bit: H_i+v_i≥2 forbids the rise 0→1. Each following D_i≥4 resets the path to the prescribed output bit. A terminal run is handled separately. The product of chunk bounds is O(3^(s/3)) since a chunk of length t+1 contributes at most t+1 and r≤3^(r/3) for integer r≥1. Once the cold bits are supplied, the hot heights are fixed by H_i=D_i+b_(i−1)−b_i−v_i. The all-hot cap-four packet examples in the preceding work attain this exponent already; fixing the histogram costs only a polynomial factor in those examples. Thus the worst-case exponent per hot site remains sharp.
+
+**An injective subclass.** If every hot height together with the preceding cold-one count has H_i+v_i≥3, the oracle plus the cold bits determines the entire front with no independent hot parity information. In fact D_i=2 then forces the unique transition 1→0, while all wider buckets determine the new bit by J_i. In particular this applies whenever the row contains no height-two cell. It also applies when each height-two cell is immediately preceded, since the last hot cell, by a cold run containing a one. This is a condition on the old front, not a promise that a prime tape ever enters it.
+
+Direct replay: for all fronts of lengths 1 through 6 over {0,1,2,3,4,5}, and both query parities, compute reports through the last hot prefix plus one. All 432,968 hot-site/parity buckets obeyed the displayed count. This is an integer oracle, not an assumption that the primes supply every query of either parity. In particular it complements the [prime-valued observer counterexample](https://github.com/eliottcassidy2000/math/blob/990a6f41b97954f406e992e465e2ffe701a00dfd/research/heraclitus-gilbreath-prime-valued-all-query-exponential-mod4-fiber.md), which removes selected inputs and can hide information even after old modular data are supplied.
