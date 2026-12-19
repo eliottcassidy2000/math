@@ -65,9 +65,9 @@ function literal(edits,R){
   for(let i=0;i<a.length;i++)if(a[i]!==b[i]){
    if(r<=R&&(r===0||i!==0)&&((a[i]^b[i])&7))throw Error("color");
    lo=Math.min(lo,r+i+1);hi=Math.max(hi,r+i+1);
-   if(b[i]>1&&r>=76)h.push([i+r+1,b[i]]);
+   if(b[i]>1&&r>=74)h.push([i+r+1,b[i]]);
   }
-  if(r>=76)maxes.push([r,h]);if(r===83){if(h.length||a.some((x,i)=>x!==b[i]))throw Error("not merged");break;}
+  if(r>=74)maxes.push([r,h]);if(r===83){if(h.length||a.some((x,i)=>x!==b[i]))throw Error("not merged");break;}
   a=a.slice(1).map((x,i)=>Math.abs(x-a[i]));b=b.slice(1).map((x,i)=>Math.abs(x-b[i]));
  }
  return {lo,hi,maxes};
@@ -108,7 +108,7 @@ const w=E.map((e,i)=>literal(e,i===0?8:9));
 if(w.map(x=>[x.lo,x.hi].join(":")).join()!=="486:508,4259:4288,4434:4490,153:213")
    throw Error("splice-region mismatch");
 for(const [i,r] of [[0,79],[1,80],[2,80],[3,75]])
- if(!w[i].maxes.find(x=>x[0]===r)?.[1].length && r!==75)throw Error("witness does not fail row "+r);
+ if(!w[i].maxes.find(x=>x[0]===r)?.[1].length)throw Error("witness does not fail row "+r);
 if(shared(8,101,225,[[181,75],[211,75],[212,75]]).length)throw Error("one-bit early repair");
 console.log({cases,witnesses:w.map(x=>[x.lo,x.hi]),earlyOneBit:false});
 
