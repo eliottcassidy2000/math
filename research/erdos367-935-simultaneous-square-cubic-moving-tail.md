@@ -27,3 +27,17 @@ For a fixed correction atom (s,v) use thresholds T/(sv) and U/v; its leading mul
 ## Actual counting on a power window
 
 The [marked divisor-inversion total variation argument](https://github.com/eliottcassidy2000/math/blob/main/research/erdos-powerful-block-local-law-power-range.md) applies to any bounded function of the whole vector (B₂(n+i)): B₃ is recovered by deleting its exponent-two primes. Thus its O_(k,ε)(N^−1/4+ε) error over n∈[N,2N] transfers the same asymptotic to T=N^τ when τ<3/[2(3+λ)]. This is a moving cutoff over actual integers in a specified range, still far below the conjectural pointwise exponent-two regime.
+
+
+## Uniform approach to the crossover
+
+The proof in fact gives the same constant with the log factor
+`(log(T/U) log U)^(k−1)` along **every** pair of thresholds with U→∞ and T/U→∞, not only fixed log-ratios. For b³ in [U,RU] the square logarithm is log(T/U)+O(log R); outside use its uniform bound by log(T/U). For an Euler correction atom (s,v), replace T,U by T/(sv),U/v. The square logarithm on every included b remains at most log(T/U), even if a shifted threshold falls below one; the cubic log is at most log U. The same dominating weighted norm therefore works without tying the two growth rates.
+
+There is also a distinct fixed-ratio limit. Write T=cU with c≥1 fixed. Under V≥U, the law of S=P/V converges to the independent-prime tilt ν_3 with local density proportional to p^(2E₃/3). Jointly V/U has a limiting Pareto tail y^−2/3 (y≥1), independent of S. Thus
+```
+Pr(P≥cU, V≥U) / Pr(V≥U) → E_(ν_3)[min(1,(S/c)^(2/3))].
+```
+To see the joint convergence, strip only the cubic carriers, retaining exactly the square-only mark. In the norm |h(s,v)|v^(2/3), the local square-only atom is already O(p^−2), and the cubic subtraction leaves O(p^−4/3) exactly as above. For each fixed mark and y, the scalar cubic-tail estimate at yU/v produces y^−2/3 times the tilted mark weight. The norm and tail bound give convergence in ℓ¹ of weighted mark probabilities for each y, which proves the joint assertion. There is no equality-boundary problem because the Pareto coordinate is continuous. At c=1 the ratio is 1, but for c>1 its transition depends on the entire discrete tilted square-only law, not merely the log asymptotic.
+
+Compare the independent derivation of [the fixed-exponent moving thresholds](https://github.com/eliottcassidy2000/math/blob/37ff7c9d1dc186275860e2f46c1be645798bf12b/research/riemann-erdos367-935-square-cube-moving-threshold-law.md).
