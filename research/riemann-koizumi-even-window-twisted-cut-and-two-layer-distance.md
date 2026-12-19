@@ -1,0 +1,17 @@
+# The extra binary slot is a twist bit: even-window physical code and sharp two-layer reads
+
+Take either scalar seam on a cycle of length 2m, height parameter n, d=gcd(m,n), R=m/d, and k=n/d even. This is the complementary case to [the cut code](https://github.com/eliottcassidy2000/math/blob/cef60d50c6af48194603be2f46def17d733f0a67/research/koizumi-cycle-smith-physical-complete-graph-cut-code.md): that proof works whenever k is odd, not only at odd height. The positive and negative strip matrices reduce to the same binary board as before.
+
+The first layer on one checkerboard shore is an **arbitrary** repeated d-word a. Indeed, subtract consecutive cyclic windows of length n to obtain a_(j+n)=a_j, and the remaining window gives k times the sum of the d-word, zero for even k. Record the new bit c=sum a_j. Integrate to a potential f on the doubled d-cycle with f_(j+d)=f_j+c, unique up to a global flip. The layer-i read at marked site j is f_j+f_(j−i), from the same Chebyshev recurrence.
+
+## Physical dictionary
+
+Put μ=Rk. Each unordered pair {u,v} of distinct residues mod d occurs μ times with each label, i.e. as f_u+f_v and f_u+f_v+c. Indeed each nonzero ordered difference occurs in k layers, exactly k/2 of each twist label, and each ordered starting residue occurs R times per layer. There are μd/2 pure c readings (i=d mod 2d), and pure zero readings at i=0 mod 2d. Thus a nonzero codeword with c=0 and a cut of size w has weight 2μw(d−w). Every codeword with c=1 has the same weight μd²/2, since each pair contributes exactly one of its labels and all pure c reads are active. This describes the entire binary weight distribution and locates the extra dimension physically.
+
+## Exactly optimal pair of whole layers
+
+For d≥4, the best distance of two layers on the full d-dimensional code is **4R**. The word a with two neighboring ones produces at most two nonzero sites per d-period on every layer, giving the upper bound. Take layer 1 and any odd layer j coprime to d with j≠±1 mod 2d. Such a j exists because φ(2d)≥4 and is physically available since n≥2d. Both layers are invertible as cyclic window maps (their gcd with t^d−1 is 1).
+
+For an even nonzero seed, both outputs have positive even weight, hence total at least four per period. For an odd seed both have odd weight. The only way to get total below four would be both weights one. Layer 1 would then make the seed a singleton; layer j turns that singleton into a consecutive block whose size is min(j mod 2d, 2d−(j mod 2d)), greater than one. So the upper bound is attained.
+
+Small d: the optimum is 3R at d=3, attained by layers 1,2. Any mixture of an even layer and an invertible odd one has a seed whose odd output is a singleton, while the even output has at most two sites. If the only odd layer in the pair is noninvertible (i=3 mod 6), an even seed of weight two cuts out that layer and has at most two sites on the even layer. Two odd layers either give the same singleton support size (both invertible), or the noninvertible one vanishes on all even seeds. Two even layers miss the all-ones seed. For d=2 the optimum 2R follows from the adjacent-pair seed: odd layers return its two ones, even layers vanish, so if one odd and one even the total is at most two; two odd layers give two on a singleton. For d=1 two odd layers give 2R whenever there are two such physical layers; if n=2 only layer 1 exists. These are bit distances, not integer Smith readouts or arithmetic claims.
