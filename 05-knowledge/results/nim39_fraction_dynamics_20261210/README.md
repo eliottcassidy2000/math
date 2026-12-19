@@ -26,6 +26,8 @@ The [four-read mean](RULE30-NIM-HESSIAN.md) would give both nonperiodicity and b
 
 ## Gilbreath and the two Sierpiński constructions
 
+[When a Pascal discrepancy kills the same three](GILBREATH-STRAIGHT-WING.md) gives an exact integer test on the next run after a long straight stretch. A nearly straight odd winner forces a growing interval of larger neighbors to disappear.
+
 [The three unpaid turns on a dyadic grid](GILBREATH-PHASE-BOXES.md) must spread in date and endpoint even after reducing both modulo a large power of two. A fourth turn is forced off a sparse set described by [the first visible rank](GILBREATH-VISIBLE-MASKS.md). A [wheel anchored at 3 and two actual prime intervals](GILBREATH-ANCHORED-SIX.md) separate earlier wall safety, sieving and loss on the same winner.
 
 The [synthesis and checks](GILBREATH-SIERPINSKI-BRIDGES.md) connect wheel deletions to the Pascal gasket. [Three shifted masks](GILBREATH-SURVIVING-ARC.md) constrain the dates of losses on a single path. If each odd stretch through the last wall one has length at most $n^\alpha$ for fixed $0<\alpha<1$, the [source prime gap](GILBREATH-FOURTEEN.md) must be at least 28 at every sufficiently late first failure. The [three-window theorem](GILBREATH-THREE-WINDOWS.md) also applies to long odd plateaus and locates unpaid turns.
