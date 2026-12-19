@@ -11,7 +11,7 @@ Put C=G(2,3,8) (about 2.99107). The optimum for **every q≥4** is r^(2e−2) C.
      
     6, 27, 56, 70, 56, 28, 8, 1.
 
-After choosing an optimal core, append any distinct offsets ≥13 to reach the desired bank size. If the maximum allowed offset is M≥12, the resulting exact count for e=1 is the sum over i of the listed core count times binomial(M−12,m−i), with infeasible binomial coefficients zero. For general e, prepend offsets 0 through 2e−3 to any e=1 optimum shifted up by 2e−2; these are all optima.
+Equivalently, **an optimal bank is any superset of one of the six original one-spare winners**. The replay verifies this directly on the core; adding a read cannot increase the objective because each new shared set contains an old shared set of one fewer points. The remote-offset test below then gives the same characterization for unbounded offsets. After choosing an optimal core, append any distinct offsets ≥13 to reach the desired bank size. If the maximum allowed offset is M≥12, the resulting exact count for e=1 is the sum over i of the listed core count times binomial(M−12,m−i), with infeasible binomial coefficients zero. In closed form for M≥11 it is binomial(M−4,m−5) minus binomial(M−10,m−5): keep the five mandatory offsets {0,1,2,3,8}, and require at least one of the six optional seed offsets. For general e, prepend offsets 0 through 2e−3 to any e=1 optimum shifted up by 2e−2; these are all optima.
 
 ## Why an arbitrarily old read is inert on the plateau
 
@@ -45,6 +45,8 @@ for(let s=1;s<1<<n;s++){
 }
 
 if(counts.slice(6).map(x=>x.join(":")).join(",")!=="0:6:786,0:27:897,0:56:736,0:70:425,0:56:164,0:28:38,0:8:4,0:1:0") throw Error("core counts");
+const seeds=W.filter(s=>pc[s]===6);
+if(W.some(s=>!seeds.some(seed=>(s&seed)===seed)))throw Error("no one-spare seed");
 console.log(counts);
 ```
 
