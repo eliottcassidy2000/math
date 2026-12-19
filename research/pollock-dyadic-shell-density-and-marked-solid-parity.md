@@ -36,6 +36,16 @@ Indeed, for each t the upper bound on s is the smaller of the cap and the target
 
 For arbitrary large X select the greatest power of two m with 6m³≤X, so y=X/m³ belongs to [6,48). For 6≤y≤8 one has F(y)=(5/32)(3/2)^(1/3)(y−4)^(4/3), hence F(y)/y is increasing and F(6)/6=5·3^(1/3)/96 >13/192. For y≥8, F is concave: its derivative is (5/24) times the length in [0,4] between the clipped cube roots ((3/2)(y−8))^(1/3) and ((3/2)(y−4))^(1/3), a nonincreasing length. A concave function lies above each chord, so on [8,48] the ratio is at least the smaller endpoint ratio. At y=48 the integrand is 1 for 0≤u≤39/10, giving F(48)≥13/4. Consequently the dyadic chart union alone represents at least (13/192)X−O(X^(2/3)) integers up to X. **This is a lower bound for this construction, not a claim that the others fail the conjecture.**
 
+## Concurrent upgrade: stitch Gauss's full upper half into the global profile
+
+[Gauss's exact FCC tetrahedron-plus-pair window](https://github.com/eliottcassidy2000/math/blob/7ea7e4a7914f25e15116f6f0d32eeea964799b0d/research/gauss-pollock-fcc-bcc-tetrahedral-window.md) fills every s in [m²/2,m²) at the *same* center and singleton. There is no new alias: the seventh address t is still unique. Use the centered construction for lower s and Gauss's window for the rest. With q=(y−4−(2/3)u³)/4 and C=clamp(q,0,1), the combined density profile is exactly
+```
+ F_*(y) = ∫_0^4 [(5/6) C + (1/6) max(0,C−1/2)] du.
+```
+Same O(1/m) error after normalization. It counts this explicit subbank only (before adding Gauss's extra optimally balanced reflection shells beyond m²). The extra term is the integral of a clipped ramp with its top at y=8 for u=0, so by the same cube-root derivative argument F_* is concave on [8,48]. For 6≤y≤8, F_*/y≥F(6)/6. At y=48, u≤39/10 already fills the entire clipped ramp, yielding F_*(48)≥(39/10)(11/12)=143/40. The endpoint ratio bound upgrades the global count to **(143/1920)X−O(X^(2/3))**, about 7.45% of all targets, using just one selected dyadic center per counting scale. It is an elementary certificate family, not an improvement to Brady's eventual-coverage theorem.
+
+[Shannon's five-slot FCC chart](https://github.com/eliottcassidy2000/math/blob/4b2f698cf2ce02014bad52d207dc6ce9de2bc51b/research/shannon-pollock-fcc-hadamard-markoff-local-image.md) retains the genuinely cubic product and therefore is not subject to the binary-norm sparsity bound above. Its local image result is a reason to work there next rather than trying to repair the equal-center symmetric tetrahedral count with another parity projection.
+
 ## Why the literal five-slot transfer is sparse
 
 For T(j)=j(j+1)(j+2)/6,
