@@ -2,7 +2,7 @@
 
 Work on the usual 32 [maximal cap-twelve templates](https://github.com/eliottcassidy2000/math/blob/5ef984bf3e46ff9e57f0cc29664651f7bf24a835/research/euler-cap-twelve-wheel-sharp-admissible-164-gaps.md). Before querying, promise **either** at most one unflagged wrong source bit, **or** at most two flagged erased source bits. Do not tell the decoder which promise applies. These are alternatives, not simultaneous faults. On a clean transcript both promises are still possible.
 
-In the [specified optimal thirty-site pool](https://github.com/eliottcassidy2000/math/blob/e4a195260120776e7ed0394a4e6268df72aa974f/research/gilbreath-cap-twelve-exact-thirty-raw-source-reads.md), with one tree for both promises, the exact pairs of worst-case deadlines (wrong bit, erasures) are **(9,8)** with phase known and **(10,9)** with phase unknown, when the wrong-bit deadline is kept optimal. The wrong-bit deadlines are sharp by [the transcript count](https://github.com/eliottcassidy2000/math/blob/15574153fa48b82cc5e763354e52e25a074228f8/research/gilbreath-cap-twelve-optimal-adaptive-nine-ten.md). The erasure deadlines are one larger than the optima when told to use the [pure-erasure decoder](https://github.com/eliottcassidy2000/math/blob/d0adf5e09d4b999e94bf9bddf0531098dc847688/research/euler-cap-twelve-adaptive-two-erasure-seven-eight.md). On the known-phase problem the (9,7) pair is impossible even allowing **all 165** sites. No all-site lower bound for (10,8) is asserted here.
+In the [specified optimal thirty-site pool](https://github.com/eliottcassidy2000/math/blob/e4a195260120776e7ed0394a4e6268df72aa974f/research/gilbreath-cap-twelve-exact-thirty-raw-source-reads.md), with one tree for both promises, the exact pairs of worst-case deadlines (wrong bit, erasures) are **(9,8)** with phase known and **(10,9)** with phase unknown, when the wrong-bit deadline is kept optimal. The wrong-bit deadlines are sharp by [the transcript count](https://github.com/eliottcassidy2000/math/blob/15574153fa48b82cc5e763354e52e25a074228f8/research/gilbreath-cap-twelve-optimal-adaptive-nine-ten.md). The erasure deadlines are one larger than the optima when told to use the [pure-erasure decoder](https://github.com/eliottcassidy2000/math/blob/d0adf5e09d4b999e94bf9bddf0531098dc847688/research/euler-cap-twelve-adaptive-two-erasure-seven-eight.md). On the known-phase problem the (9,7) pair is impossible even allowing **all 165** sites. **Allowing all 165 sites, (10,8) is achievable in the unknown-phase problem.** Thus, without the pool restriction, both pure-mode deadlines can be met by the same tree when the starting phase is unknown (not when it is known, at the respective optimal deadlines).
 
 The lower bounds on the unknown-phase problem apply even to a shape-only decoder. On an unerased transcript of depth at least three, opposite phases cannot both lie within one error. At depth at most two, each shape still has at least one compatible phase under the one-error promise (the two phase words are complementary). On a transcript with an erasure, there can be no erroneous bit, so one nonerased bit excludes one phase of each shape; without any nonerased bits all shapes are possible.
 
@@ -97,6 +97,9 @@ if(!X.ok||!Y.ok||X.maxL!==9||X.maxE!==8||Y.maxL!==10||Y.maxE!==9)
  throw Error("failed upper certificate");
 if(dual(W,1,9,7,p).ok||dual(W,2,10,8,p).ok||dual(W,1,9,7,full).ok)
  throw Error("unexpected tighter deadline");
+const Z=dual(W,2,10,8,full);
+if(!Z.ok||Z.maxL!==10||Z.maxE!==8||Z.leaves!==2432)
+ throw Error("all-site unknown-phase certificate failed");
 ~~~
 
 All claims are about the certified finite template family and the named source probes, not about a full prime-gap or Rule 30 conjecture.
