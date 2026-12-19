@@ -14,6 +14,18 @@ Both upper bounds have the target parity. Offline, compute the one-step and two-
 
 For each wall start an allowance of floor((1−c)/2) in quotient coordinates. A chosen route to a parent of parity a with other endpoint of lower value b transmits its allowance increased by (c+b−a)/2. Take minima over paths, allowing hops of length one or two. Each fixed max-type bound expands into all such paths, so testing the induced allowances is an exact characterization of this routed verifier. The replay selects 51,852 two-step nodes, and its reverse pass reaches that many selected two-step nodes. The chosen verifier requires 4,365 precise source gaps if only individual gaps are allowed and the unmeasured ones use just the common cap.
 
+## Why the parity gate needs only the simpler one/two-step minimum
+
+Here is an exact local statement, not needed for soundness of the read schedule. If the three lower endpoints x₀,y₀,z₀ lie in two consecutive integers and the three domains are step-two progressions with upper endpoints X,Y,Z, then the minimum of the one-level-composed upper bound and the outer-distance upper bound is the **exact** shared two-level maximum. This applies both to source representatives {1,2} and later representatives {0,1}. The proof follows.
+
+Put c=|x₀−y₀| and d=|z₀−y₀| (the basic parities), P₁=X−y₀−d, P₂=Z−y₀−c, T₁=Y−x₀−d, T₂=Y−z₀−c, O₁=X−z₀ and O₂=Z−x₀. Then the separate-child bound is max(P₁,P₂,T₁,T₂) and the outer one is max(O₁,O₂). For fixed x,z, the apex is min(|x−z|,|x+z−2y|), so its maximum over y is attained at y₀ or Y. At y₀ the nearest x and z have distances c and d. At Y the nearest x and z have distances max(c,Y−X) and max(d,Y−Z). Taking the farthest value on the other arm at each y endpoint and deleting dominated terms gives the exact maximum
+```
+max(P₁,P₂,min(T₁,O₂),min(T₂,O₁)).
+```
+For example, the term y₀−x₀−d from the left arm's farther low endpoint is dominated by both T₁ and O₂, since Y≥y₀ and Z≥y₀−d.
+
+To compare, suppose O₁≥O₂; the other case swaps the outer arms. If z₀≥y₀, then P₁=O₁ and the assertion follows. If z₀<y₀, then d=1 and P₁=O₁−2, while T₂≥T₁ since x₀≥z₀ and c≤1. If the separate-child bound reaches O₁, either P₂ or T₂ reaches it and the exact formula attains O₁. Otherwise the separate-child bound, with the same parity as O₁, is at most O₁−2 and already attained by P₁. This proves the equality in all cases. Different lower endpoints, arbitrary mod-8 colors, or additional nonlocal coupling are not covered by this local identity.
+
 ## One scan for the mixed certificate
 
 Write each gap as l_i+2q_i with l_i=1 or 2. Its cap is q_i≤C_i, and its routed allowance is q_i≤B_i. Following the usual anchor method, two read primes give the exact sum of the q_i in their block. Any read gap has a known quotient; the unread residual R gives each unread site upper bound min(C_i,R). This is attained inside the independent box with fixed sum, because the remaining nonnegative integer capacities can fill every intermediate total. An unread site is legal exactly when C_i≤B_i or R≤B_i.
