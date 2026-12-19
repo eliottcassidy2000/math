@@ -16,7 +16,7 @@ For the matrix with j down the rows and k=1,...,m across the columns, the determ
 ```
 This is a column-scaled Vandermonde in the distinct numbers 1+2/k². Consequently these tests identify the full response over Q, not just an evaluation on one symmetric core. They also identify the full coefficient vector modulo every odd prime power p^a with p>2m−1: every difference k²−i² factors as (k−i)(k+i), with both factors less than p. For smaller primes this determinant gives the exact obstruction to using the probe matrix as an invertible change of coordinates; a singular matrix does not establish a universal congruence on its own.
 
-For Abel's m=2 pair the two three-vertex cores read (49,343) on the transitive triple and (75,525) on the directed triangle. The determinant is 48. These two checks already force exact sevenfold synchronization for every nonempty core; either check by itself cannot identify both coefficients.
+For Abel's m=2 pair the two three-vertex cores read (49,343) on the transitive triple and (75,525) on the directed triangle. The determinant is −12. These two checks already force exact sevenfold synchronization for every nonempty core; either check by itself cannot identify both coefficients.
 
 ## What cannot be synchronized with a bare core
 
