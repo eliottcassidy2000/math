@@ -1,0 +1,11 @@
+# Rule 24: a nonlinear Gilbreath quotient with an exact one-zero seam
+
+Start with a single live cell at site 0 under Rule 24. Add an arbitrary right-hand tail at x≥1. The two spacetime diagrams agree on every x<t at all times **if and only if the appended bit at site 1 is zero**. The seam x=t itself need not agree.
+
+Rule 24 emits 1 only on triples 011 and 100. Neither suffix of length two (11 or 00) is a prefix of either triple (01 or 10), so after even one update no row contains adjacent ones. In moving coordinates j=x−t the stencil reads j,j+1,j+2. The unmodified seed is a single 1 at j=0 forever. The entire strictly left wedge remains zero at the next step precisely when the seam bits at j=0 and j=1 are not both 1: at j=−1 only 011 could emit 1, and all earlier triples have leading zeroes. At t=0 the test is exactly the assertion that the first appended bit is zero; thereafter it is automatic. Conversely a 1 at site 1 makes the wedge fail at time 1. For example {0,2} passes, {0,1} fails, and {0,2,3} passes the strict wedge but differs from the reference at j=0 at time 1.
+
+This is one of the nonlinear rules that admit one Gilbreath parity difference. Indeed put d=a XOR b and e=b XOR c. Then f(a,b,c)=d(1 XOR e), so the first differences evolve by the local rule
+`D(F(x))_i = d_{i-1}(1 XOR d_i) XOR d_i(1 XOR d_{i+1})`,
+where d_i=x_i XOR x_(i+1) in the stationary coordinates. This gives 1 on exactly 010,100,101,110 of the d-stencil, i.e. its quotient is Rule 116 (time indexing with d_i on the edge i,i+1). The mixed term in f proves Rule 24 itself is nonlinear. The original rule therefore has a genuinely conditional seam, unlike an affine rule that either ignores every append on that side or sees a nearest difference on arrival. The guard here is on the appended side; the distinct Rule 30 finite-append guard in the [earlier result](https://github.com/eliottcassidy2000/math/blob/02dc4a2216901c99bc578c8bbb58ba1bd154c879/research/rule30-transparent-appends-sharp-single-zero-guard.md) concerns the old side. This is an exact comparison with a simpler control, not a transfer of the Rule 24 collapse to Rule 30.
+
+Related [full moving-checkerboard census](https://github.com/eliottcassidy2000/math/blob/f548bc32ace176ebffcf91dc65cea780f6f7e939/research/wolfram-checkerboard-moving-seam-all-256.md).
