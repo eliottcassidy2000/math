@@ -76,3 +76,16 @@ for(const bounded of [false,true])for(let r=3;r<=6;r++){
 if(String(rows)!=="2,2,2,2,2,2,4,4,4,6,5,5,2,2,2,3,3,3,4,4,4,6,5,5")throw Error(rows);
 console.log(rows);
 ```
+
+## The remaining radii and the opposite saving at bounded radius seven
+
+| Radius r | Exactly r | At most r |
+|---:|---:|---:|
+| 7 | (5,5,5) | **(6,7,6)** |
+| 8 | (6,6,6) | (7,7,7) |
+| 9 | (6,6,6) | (7,7,7) |
+| 10 | (7,7,7) | (8,8,8) |
+
+At **at most seven**, arrows now save a step relative to faces; mixing never improves on the cheaper pure menu in this worst-case table. At radius 0,1,2 all budgets are zero because the minimum arc distance is six. Complementing the observed 21-bit word changes exact radius r to 21−r for the same original, so the exact-radius table is complete. In the bounded model with r≥11, face-only repair is impossible: choose the observed word between a Paley original and its converse at distances 10 and 11. They have identical trusted face bits. Arrow-only and mixed budgets for all r≥10 are eight, even without an observation: the 240 originals are distinguishable by the same adaptive recurrence in eight arrow reads; bounded radius ten already forces eight.
+
+To replay, change the outer radius loop to 7 through 10 and compare the rows to `5,5,5,6,6,6,6,6,6,7,7,7,6,7,6,7,7,7,7,7,7,8,8,8`. Finally `depth([...AF.values()],0,21)` is eight.
