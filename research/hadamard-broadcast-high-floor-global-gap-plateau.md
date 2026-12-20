@@ -25,3 +25,7 @@ Let \(s=[P(A=1\mid R=0)+P(A=1\mid R=1)]/2\). Both continuation cells have the sa
 b|s-1/2|+\frac d2+p\ \le\ \delta-\frac b2.
 \]
 In particular at the least radius \(\delta=b/2\), every optimizer has a fair, root-independent starter (\(s=1/2,d=0\)); it also has \(p=0\), so both continuations are completely uninformative on their inactive branches. Its adaptive and fixed accuracies are forced to be \(1/2+b\) and \(1/2+b/2\), even though the unobserved three-way coupling need not be unique. Every optimal policy at a larger radius still pays the displayed linear deficit for an informative or biased starter.
+
+## Equal-strength TV curve: the missing high-TV band
+
+If the discrimination \(d\) is common to the starter and all continuations, the within-continuation bound gives \(G\le d/2\). The two starter branches can each help by at most their smaller root mass, so \(G\le(1-d)/4\), the perfect-accuracy bound. Their minimum never exceeds \(1/6\), with equality only at \(d=1/3\). The [equal-strength TV witness](https://github.com/eliottcassidy2000/math/blob/1474520fd918ea514bfe156d7df1a8308fd8d921/research/gauss-broadcast-equal-strength-matched-tv-two-read.md) attains this at \(\delta=2/9\), so the entire remaining band \(\delta\ge2/9\) is a flat \(1/6\). At any point of this plateau the adaptive policy has to be perfect and the starter symmetric: equality of the two-branch minority bound requires equal minority likelihoods and zero final error on both branches.
