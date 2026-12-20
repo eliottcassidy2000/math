@@ -16,7 +16,7 @@ Pick h divisible by 3, with h≡0 mod9 if 9∤c and h≡3 mod9 otherwise; requir
 c A + h ≡ R T/5 (mod R T).
 After division by 5^v this is a reduced class modulo Q=RT/5^v, a pure power of five. Then s=kA and m=(cA+h)/R are positive integers, m odd, v3(m)=1, v5(m)=e. The residue forces A≫T. We will choose A≪T^L even after excluding a bounded bad set.
 
-As in Cauchy's [balanced proof](https://github.com/eliottcassidy2000/math/blob/7401a1f8d5ef6b03a9634a6e08f1b0dff845ef61/research/cauchy-erdos367-pure-prime-power-pell-routing.md), remove from P=X_s all factors dividing the fixed X_k, yielding P0≍a^s. Put S=L_m=a^(-(m−1)/2)(a^m−1)/(a−1). The factor 5^e+1 in S is exactly T, by the order-three lifting at 5. Also trim all prime factors of S dividing 2k other than 5; their valuations are bounded: m is coprime to those primes except 3, which never divides S, and odd-prime lifting applies at each fixed local order. Let S0 be the remaining residual after these trims. Hence S0≍P0^(β/α) T^(-1/3).
+As in Cauchy's [balanced proof](https://github.com/eliottcassidy2000/math/blob/7401a1f8d5ef6b03a9634a6e08f1b0dff845ef61/research/cauchy-erdos367-pure-prime-power-pell-routing.md), remove from P=X_s all factors dividing the fixed X_k, yielding P0≍a^s. Put S=L_m=a^(-(m−1)/2)(a^m−1)/(a−1). The factor 5^(e+1) in S is exactly T, by the order-three lifting at 5. Also trim all prime factors of S dividing 2k other than 5; their valuations are bounded: m is coprime to those primes except 3, which never divides S, and odd-prime lifting applies at each fixed local order. Let S0 be the remaining residual after these trims. Hence S0≍P0^(β/α) T^(-1/3).
 
 ## A constant fan of extra residue digits
 
