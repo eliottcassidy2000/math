@@ -12,10 +12,10 @@ The upper residue is automatically a unit at every minus-bank prime. At a plus-b
 
 Enumerating 24·88·120 labelled assignments and deduplicating the pair (least odd residue, modulus) gives 12,672 classes, or six disjoint translated families of 88·24. The least N in this family (not claimed prime or globally least) is
 ```
-5533798265302691179130797075364000077952590440246581
+16601394585060285639533224309613902266358314032901131
 ```
 with step
 ```
 81420286716504233181663290937363683460661484001683589570
 ```
-Its plus-bank phases use shift a=20 and minus-bank phases use b=10. For exact replay, generate the two side banks as in the twin note. For each bank, compute the powers of 2 modulo its product for n=0,…,239. Then for every even shift keep the translated residue if none of its differences from the bank's primes lies in that power set; on the plus side also drop nonunits after adding 2. Glue the two resulting lists by CRT and deduplicate. The unshifted phase tables, periods, and equality conventions are all the same as in the twin note. This uses independent translations of two marked covers, rather than a common dihedral action on a Brier coefficient.
+Its plus-bank phases use shift a=20 and minus-bank phases use b=10. For exact replay, generate the two side banks as in the twin note. For each bank, compute the powers of 2 modulo its product for n=0,…,239. Then for every even shift keep the translated residue if none of its differences from the bank's primes lies in that power set; on the plus side also drop nonunits after adding 2. Glue the two resulting lists by CRT and deduplicate. Explicitly, for translated residues l (plus) and u (minus), take N=l+Q_+ t with (Q_+/3)t=(u−2−l)/3 modulo Q_-/3. Check N≡l mod Q_+ and N+2≡u mod Q_- before choosing the odd representative. The unshifted phase tables, periods, and equality conventions are all the same as in the twin note. This uses independent translations of two marked covers, rather than a common dihedral action on a Brier coefficient.
