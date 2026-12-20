@@ -14,7 +14,7 @@ Then the exact sum is
 
     S(v)= A(v) Σ_c { (2q_+−b_c(v))_+² − (2q_−−b_c(v))_+² }.
 
-For the frozen-slope excess M(v)=S(v)−2 A(v) q(v)^2, retain only terms with c>v. Thus the correction has a sum over a single right-hand window whose length is proportional to δ, while the freeze accounts exactly for *all* c≤v. This includes the wrap c=1 when v approaches it from below.
+For the frozen-slope excess M(v)=S(v)−4 A(v) q(v)^2, retain only terms with c>v. Thus the correction has a sum over a single right-hand window whose length is proportional to δ, while the freeze accounts exactly for *all* c≤v. This includes the wrap c=1 when v approaches it from below.
 
 ## Proof
 
@@ -22,7 +22,7 @@ For a height y let c(y)=inf{u:q(u)>y}, using either endpoint at ties, which have
 
     S(v)=4A(v) ∫_0^(sup q) [2y−(c(y)−v)_+/(3δ A(v))]_+ dy.
 
-Indeed for fixed y the possible z must be no larger than 2y and must carry the phase to the right of c(y). The Cantor value set has zero length, so almost every y lies in a gap (q_−,q_+) with c(y)=c fixed. Integrating the clipped line in y gives the exact formula. Completed gaps sum their differences of squares to q(v)^2, since the uncovered range is null.
+Indeed for fixed y the possible z must be no larger than 2y and must carry the phase to the right of c(y). The Cantor value set has zero length, so almost every y lies in a gap (q_−,q_+) with c(y)=c fixed. Integrating the clipped line in y gives the exact formula. Completed gaps sum their differences of squares to 4 q(v)^2, since the uncovered range is null.
 
 ## Exact corners
 
