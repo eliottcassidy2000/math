@@ -1,6 +1,6 @@
 # Reflection removes every odd correction at tangent totals
 
-This extends the [fourth-order tangent tail](gilbreath-tangent-kernel-skew-and-fourth-order-tail.md) in the Gaussian comparison model. No prime-gap claim is made.
+This computes the off-grid phase left over from the [fourth-order tangent tail](gilbreath-tangent-kernel-skew-and-fourth-order-tail.md), and complements [Euler's independent all-orders reflection](euler-gilbreath-tangent-kernel-all-order-parity.md) in the Gaussian comparison model. No prime-gap claim is made.
 
 Let Δ be real analytic near s>0, with Δ(s)=Ms, Δ'(s)=M and Δ''(s)<0. Assume the established adjacent-count rule: on the cell U=s(k+u), 0≤u≤1, the deficit H(U)=MU−G(U) is the smaller of the costs for k and k+1 active lanes. Write n=k+1/2, z=1/n, w=u−1/2 and g(x)=Mx−Δ(x). Define analytic continuations of the branch costs by
 ```
@@ -32,3 +32,9 @@ Let D=sN=s(k+t), 0≤t<1, and remove the two explicit boundary terms f(D)H'(D+)�
 ].
 ```
 Indeed, subtract the partial cell contribution from the tangent integral and expand k=N−t. For 0≤t≤1/2 the displayed phase factor is t(1−4t²)/12; reflection negates it on the other half. It is nonzero at all interior phases except the midpoint. The odd-order cancellation at tangent totals is therefore not a general property of the weighted integral; it relies on alignment. Vanishing of the first odd correction at t=1/2 is not a claim that every odd correction vanishes there.
+
+## At the exact midpoint, the fifth-order term survives
+
+Write C=v'(0), B_0 for the z³ coefficient of J/α with the nominal midpoint split, and B=B_0−C² for the actual coefficient. Before correcting the switch, the right half has z³ coefficient α B_0/2 by branch reflection. It pays the entire switching area α C² z³ if C>0 (the switch is inside that half), and pays nothing if C<0. When C=0 this leading correction is zero. Consequently the true right half's z³ coefficient is α(B_0/2−1[C>0]C²).
+
+For the cells strictly to its right, sum the centered powers starting at n+1 for N=n=k+1/2. The endpoint Euler–Maclaurin formula for Σ_{j≥1}(n+j)^(-r) has terms n^(1−r)/(r−1), −n^(−r)/2, r n^(−r−1)/12, then O(n^(−r−3)). Thus the only contribution at n^(−q−3) from full cells is −α B/2. Adding the half-cell yields −α C|C|/2. Restoring the negative integration-by-parts prefactor, the coefficient of N^(−p−5) in the boundary-corrected midpoint tail is **α p(p+1)s^(−p−1) C|C|/2**. In the Gaussian model C≈−0.302825, so it is strictly negative. The midpoint loses the cubic term but not the fifth; replacing the moving switch by the midpoint would also lose the fifth.
