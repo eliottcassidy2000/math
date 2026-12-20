@@ -43,3 +43,9 @@ const ans=[];for(let n=4;n<=8;n++)for(let d=4;d<=n;d++){
 ## Exact finite erasure-failure counts
 
 There are M=2nd readings. For d≤e<2d−2, the number of failing e-erasure sets is exactly 4n·binom(M−d,e−d). At e=2d−2 add exactly 2nd to that formula. Indeed, for a cut code failure means containing a nonzero cut support. Below the second shell it must contain a singleton star. Different stars share at most one edge, hence their union has size at least 2d−1 and cannot fit in this budget. A cut of size 2d−2 cannot contain a star either: XOR with that star would be a nonzero codeword of weight d−2, contradicting minimum distance. Thus the two terms count disjoint events, with no double count. For n=d=4 there are 32 readings; exactly 6,080 out of binom(32,6)=906,192 six-erasure patterns fail. The old bank is assumed exact throughout.
+
+At e=2d−1, using [Littlewood's proof that there is no word of that weight](https://github.com/eliottcassidy2000/math/blob/918351e4249397170af408a0f36f3086b1c9da76/research/bsd-cyclic-prism-first-three-cut-weights.md), the failure count is
+```
+4n·binom(M−d,d−1) + M(M−2d+2) − 2M,   M=2nd.
+```
+Two star events overlap exactly for an adjacent vertex pair and its star union: this subtracts M, and no triple of stars fits because 3d−3>2d−1. Two different second-shell supports cannot fit in the same erasure set, since their XOR would have weight at most two. If a star and a second-shell support coexist, their intersection must have size d−1 (size d would contradict distance); the XOR is therefore a second star, adjacent to the first because their union has size 2d−1. Conversely each adjacent pair has its XOR of weight 2d−2. So the star-event union and the second-shell-event union overlap in exactly M erasure patterns. At n=d=4 the count is 53,184 seven-erasure patterns. Credit: Littlewood independently gives the same second-shell coefficient, plus the further shell at 2d.
