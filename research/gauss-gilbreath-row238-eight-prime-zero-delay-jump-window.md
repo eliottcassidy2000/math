@@ -23,3 +23,15 @@ if (R.provisional!==238||R.final!==238||R.peak!==11||
 ```
 
 Forward reachability uses primes only from the eight named tests, including the standard equality exceptions. The collar preceding the already-arrived singleton retains its exact correlated options. Every descendant history is then checked before it can be pruned by a later append. The initial cutoff is fixed at 238; a nonbinary new cell would force `provisional` to rise. Part of the first-window active state data is relevant to the historic [row-174 split seams](./gauss-row174-four-optimal-panels-two-seams-zero-delay.md), but this is a different tape region and larger certified depth, not an extrapolation.
+
+## Only three prime tests suffice at the jump
+
+The same no-lookahead window 10,655,001–10,656,250 also works using only **{3,5,7}**, or **{3,5,11}**, or **{3,5,13}**. Each smaller panel determined its restart from the entire preceding band prefix using only its own tests. None borrowed the eight-prime endpoint or exact magnitudes. All three restart at rank 10,655,000 and recover the exact correlated collar back to rank 10,654,761. The 7- and 11-panels force endpoint 191,928,199; the 13-panel still allows 191,928,211 as a second endpoint without allowing a nonbinary last cell.
+
+| Panel | Peak live diagonals | Difference requests | Final endpoints |
+|---|---:|---:|---|
+| 3,5,7 | 29 | 599,522 | 191,928,199 |
+| 3,5,11 | 29 | 719,474 | 191,928,199 |
+| 3,5,13 | 33 | 849,660 | 191,928,199; 191,928,211 |
+
+All five four-element subsets of {3,5,7,11,13} also pass the same window. In particular, the one omitting 3 has a wider history search (peak 3,558) but still passes. Replay by changing only Q in the earlier invocation, asserting `R.provisional===238` and comparing the displayed quantities. These are bounded regional results about row 238, not a claim of an eight-to-three reduction across the entire tape, or exact earlier heights.
