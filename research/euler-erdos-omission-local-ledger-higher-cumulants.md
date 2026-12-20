@@ -4,7 +4,7 @@ Extend [the joint local covariance law](https://github.com/eliottcassidy2000/mat
 ```
 κ(I_1,…,I_r) = (−1)^(r−1)(r−1)! · Π_i a_i / L^r + O(X^(−1/2)).
 ```
-In particular three distinct divisibility marks have a positive leading cumulant while pairs have negative covariance. There are no orders from L^(-1) through L^(-(r-1)) in the genuine r-way cumulant.
+In particular three distinct nondivisibility marks have a positive leading cumulant, while three divisibility marks have a negative one; pairs have negative covariance in both cases. There are no orders from L^(-1) through L^(-(r-1)) in the genuine r-way cumulant.
 
 Here is a direct calculation that retains labeled observations before projection. Use the multiaffine generating polynomial G_X(z)=E[Π_i(1+z_i I_i)]. For every subset of the named marks the previous joint law gives the product of marginals plus one sum of local correction terms. Consequently, coefficientwise,
 ```
