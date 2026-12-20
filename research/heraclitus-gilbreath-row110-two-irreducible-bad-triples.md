@@ -13,6 +13,10 @@ For either isolated three-coordinate product, the output distinguishes “all th
 
 **Why this does not contradict the 47-wheel result.** In [Neményi’s stronger linked-wheel model](https://github.com/eliottcassidy2000/math/blob/47b46cb76da276cdd251b0cf62e11d426f387f78/research/nemenyi-gilbreath-row110-exact-four-pair-omission-matching.md), the 47-wheel forces the actual terminal prime, and a pair matching certifies the full finite seed. The two triples here shift the terminal prime by +4 and −12 respectively; neither is a valid alternative in that stronger model. More generally three flips of ±2 in half-gap units cannot sum to zero. The distinction is that the pair model is sufficient for that linked arithmetic promise but fails already on the same measured reference if the independent raw bands are all that is supplied.
 
+## A lower bound when endpoints and mod 3 and 5 are added
+
+One cannot conclude that a hidden four-edit obstruction reappears as soon as the endpoint makes all edits even in number. With the true endpoints and baseline tests at 3 and 5, every bad tape whose support is inclusion-minimal is either a bad primitive two-edit excursion, or has **at least three primitive excursions and six raw edits**. Indeed a bad constituent would be a smaller admissible bad support. [Every single excursion of at least four edits is clean](https://github.com/eliottcassidy2000/math/blob/c5a3c8d35a9969fc98d2afc50a2204879dcb895f/research/erdos-gilbreath-row110-all-primitive-wheel-excursions-mod3-5.md), and [any two individually clean excursions compose](https://github.com/eliottcassidy2000/math/blob/168811014cc209b72f827044d47fa13d443d8bef/research/heraclitus-gilbreath-row110-two-clean-primitive-excursions-compose.md) on this fixture. A six-edit obstruction, if any, must therefore use three individually clean two-edit excursions. This is a reduction and a lower bound on possible higher-order supports, not an existence claim.
+
 ## Exact replay
 
 Each affected row-110 cell has an input support in the displayed local strip; outside it no output can change. The replay computes all eight subsets separately by integer absolute differences.
