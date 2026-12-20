@@ -40,3 +40,9 @@ if(cyclic.join()!=="250,253,247,253,247,250")throw Error(cyclic);
 ```
 
 The result is a construction for the binary kernel. It does not assert that the omitted parity modes can be produced by changing consecutive prime gaps while preserving endpoints.
+
+## A synthetic integer lift with equal endpoints, and a wheel obstruction
+
+The parity construction can lift to **integer equality and equal span**, without claiming prime realizability. For any one of the separated masks above, rotate it by one cell if needed so address zero is unchanged. Across the changed positions, set half the original raw heights to 1 and the other half to 2; interchange the heights on the changed positions to get the second word. Keep everything else the same in {1,2}, choosing height 1 at address zero. Both totals agree because the support has even size. After the first fold both tapes are binary, hence every subsequent integer fold coincides with XOR. The depth-110 integer rows thus agree and both rooted walls remain in {0,1}. This shows that equal span plus positive integers by themselves do not rule out the three-run alias.
+
+The restricted-height lift nevertheless does not give a wheel-admissible prime pair: if all cumulative prime locations must avoid 0 modulo 3, possible locations alternate between 1 and 2, since each step is 2 or 4. This forces the half-gaps to alternate 1,2 everywhere. Two such tapes from the same nonzero starting residue cannot differ at all (even allowing distinct starting residues, they can differ only globally). Realizing a sparse mask with the prime-wheel constraint must use a larger height alphabet.
