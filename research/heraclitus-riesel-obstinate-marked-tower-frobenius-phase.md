@@ -47,3 +47,33 @@ if(histogram[2]!==4||Object.keys(histogram)[0]!=="2")throw Error(histogram);
 const isPrime=n=>{if(n<2)return false;for(let q=2;q*q<=n;q++)if(n%q===0)return false;return true;};
 if(A+2**20!==11329403||!isPrime(11329403))throw Error("plus counterexample");
 ```
+
+## Exact elliptic zero-support test, with genuine point counts
+
+The finite-phase obstruction above can be made sharp **across every good prime of one actual curve**, rather than just one toy clock. Take E: y²=x³−x+1 and reduce its good-prime symmetric-power traces modulo 5, omitting the place p=5. Then
+```
+some good p≠5 has S_m(p) divisible by 5    iff    gcd(m+1,30)>1.
+```
+For necessity, a distinct split eigenvalue ratio has order dividing 4, and a distinct nonsplit ratio lies in the norm-one subgroup of F25^×, of order 6: Frobenius of the finite field exchanges the two roots, so sends the ratio to its inverse. Repeated nonzero roots contribute period 5. Thus if any local trace vanishes, 2, 3 or 5 divides m+1. For sufficiency all three phases already occur on this single curve:
+
+| Good prime p | #E(Fp) | Trace a_p | Exact local zero period modulo 5 |
+|---:|---:|---:|---:|
+| 13 | 19 | −5 | 2 |
+| 19 | 22 | −2 | 3 |
+| 11 | 10 | 2 | 5 |
+
+The first two nonzero ratios have the indicated order by their first nonzero-degree vanishing and the preceding order constraints. At p=11 the mod-five polynomial is (X−1)^2, so S_m is m+1 modulo 5. Hence precisely eight classes out of thirty avoid local vanishing at **every** good prime: the classes with m+1 prime to 30. Even letting the Frobenius place vary over infinitely many good primes cannot close those holes for this probe modulus.
+
+```js
+const red=(x,p)=>(x%p+p)%p;
+for(const [p,want,d] of [[13,19,2],[19,22,3],[11,10,5]]){
+ let N=1;
+ for(let x=0;x<p;x++)for(let y=0;y<p;y++)if(!red(y*y-x*x*x+x-1,p))N++;
+ if(N!==want||red(16*23,p)===0)throw Error("point count or reduction");
+ const a=p+1-N,s=[1,red(a,5)];
+ for(let i=2;i<d;i++)s.push(red(a*s[i-1]-p*s[i-2],5));
+ if(s[d-1]!==0||s.slice(0,-1).includes(0))throw Error("period");
+}
+```
+
+This complements [Weil’s ordinary characteristic-zero trace obstruction](https://github.com/eliottcassidy2000/math/blob/7da5e6044a75baed854c2ba5710f1b802e0a73ce/research/weil-riesel-obstinate-marked-tower-and-frobenius-zero-lock.md): exact vanishing and reduction modulo an auxiliary prime are different tests. Weil’s full marked embedding also differs from the four-anchor-only projection used above. [Shannon’s 48-class classification](https://github.com/eliottcassidy2000/math/blob/91509568aaf06eff5a884decb55a5a0798c88879/research/shannon-riesel-obstinate-reciprocal-dihedral-divergent-towers.md) supplies the wider arithmetic family; the calculation here highlights the absolute-difference audit and the role of the missing marked periods. The elliptic manuscript’s Section 1.2, equation (1.2), instead seeks a uniform bound on a weighted sum of traces across places; its Laplace step uses that bound to rule out poles in the appropriate half-plane. Exact modular zero supports give no such bound.
