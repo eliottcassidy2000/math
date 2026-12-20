@@ -66,3 +66,22 @@ for(let n=2;n<=9;n++)for(let m=1;m<=3;m++)for(let s=1;s<=4;s++)for(let space=1;s
 
 console.log(tests);
 ```
+
+## Irregular line extension: the ground state only needs order
+
+The alternating ground-state theorem does **not** require equal spacing, and it also allows different packed point offsets in each block. It suffices that the ordered blocks all have the same occupancy m and slack s, and that their extreme packs are disjoint. The exact next-score location above still uses homogeneity.
+
+Define W_{ij} from the cross-ratio for each ordered pair of blocks with i<j. Set W_{0,j}=W_{i,n+1}=0. For each interval [i,j] with i<j put
+
+    θ_{ij} = W_{ij} − W_{i−1,j} − W_{i,j+1} + W_{i−1,j+1}.
+
+All θ_{ij} are strictly positive. Indeed W_{ij}=∫_0^∞ t A_i(t) B_j(t) dt, with
+
+    A_i(t) = Σ_r exp(t x_{i,r}) ∫_0^s exp(tu) du,
+    B_j(t) = Σ_r exp(−t x_{j,r}) ∫_0^s exp(−tv) dv.
+
+At each t>0, A_i strictly increases and B_j strictly decreases, since corresponding ranked points increase in the ordered disjoint blocks and both factors use the same slack. The result follows by factoring the double difference in the integrand as (A_i−A_{i−1})(B_j−B_{j+1}), with the exterior factors zero.
+
+Double telescoping gives W_{ij}=Σ_{a≤i,b≥j} θ_{ab}. Thus the energy, apart from a constant, is (1/2)Σ_{a<b} θ_{ab}(Σ_{a≤i≤b} σ_i)². Alternating signs minimize every summand at once; any other word loses at least 2θ_{i,i+1} at each equal-neighbor join. The field certificate extends with min_i θ_{i,i+1} in place of θ_2. More generally, even when slack or occupancy differs, it is enough to certify nonnegative θ_{ij} and positive θ_{i,i+1} on the computed interaction matrix. No interval homogeneity, infinite tail fit, or min-cut relaxation is then needed for the zero-field ground state.
+
+This linear, order-only argument is complementary to [Lagrange's periodic balanced cuts](https://github.com/eliottcassidy2000/math/blob/b0e3909a382cce9326602ec8786134f304ff9043/research/lagrange-bsd-periodic-packed-anchors-balanced-cut.md), which allow fixed occupancy of high blocks on a circle.
