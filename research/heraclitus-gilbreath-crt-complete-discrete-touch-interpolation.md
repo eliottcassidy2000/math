@@ -4,7 +4,7 @@
 
 Take a fixed finite append schedule in the positive-factor regime, channels in reversed order (highest parameter first), and a prescribed nonzero coefficient sign pattern on its active columns. Let r be its sign-change count. Give the observation dates a proposed word y of pluses, minuses and exact zeros, with at least one nonzero. Let q=v⁺(y) be the largest number of sign changes after filling zeros, and let L be the number of leading zero dates. Then the word is feasible exactly when q≤r, with one extra orientation requirement in the saturated case q=r:
 
-    first sign of the observation word = (−1)^L · first active coefficient sign.
+    first nonzero sign of the observation word = (−1)^L · first active coefficient sign.
 
 If q<r either first observation sign is possible. The all-zero word is feasible exactly when its length is at most r, by the existing exact-zero interpolation theorem.
 
@@ -25,3 +25,5 @@ Choose one representative from each of q+1 consecutive coefficient sign runs. On
 For necessity at equality, prepend arbitrarily many formal identical positive-factor appends to the observation schedule, scaling each channel column to preserve the original observed rows. Equivalently the additional earliest value is evaluated using positive inverse powers of one common append factor. For enough prepends the first (largest-parameter) active channel dominates this earliest sign. If the required orientation fails, maximize signs on the L leading zeros between this early sign and the first proposed nonzero date: they give L+1 changes rather than L. The remaining word still achieves its old maximum, contradicting Cauchy's bound r=q on the augmented ordered rows. This argument uses formal positive-factor appends, not an assumption that common prime sets may reuse a prime.
 
 For rational factors and rational bridge weights, choosing rational perturbations keeps all coefficients rational. The theorem concerns discrete observation signs and does not use geometric fractional-power interpolation.
+
+Exact rational check: with channel parameters q+1,…,1 and chronological step weights 1/(50+3j), j starting at zero, use θ=1 for every bridge. The cofactor construction reproduces the words +0+-00+, 0+0+, -+0-0-, +000+0-, 0+0-0+0, and +-+0--- with budgets 6, 3, 4, 5, 4, and 3 respectively. This checks both adjacency between differently charged blocks and orientation at an edge of the observed sequence.
