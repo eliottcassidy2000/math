@@ -48,6 +48,10 @@ By compactness, sufficiently near-optimal points lie in disjoint neighborhoods o
 
 The [Ferrers rounding banks](https://github.com/eliottcassidy2000/math/commit/020dcabbc1ec278a8722ebf1c97ee6c49008bfe0) suggest recording the named gap, not merely its budget; [Toda's marked Smith clock](https://github.com/eliottcassidy2000/math/commit/b12a84fc2d29d06a776cfda8f922e79f9e2f1f64) separates the normal leakage read from the tangent redistribution; the [quartic moment near-optimal locking](https://github.com/eliottcassidy2000/math/commit/3f934de5) suggests quantifying the stability after classifying exact optimizers. Here the two deficit scales and their common-volume constants follow from one local expansion.
 
+## Example: equally optimal, unequally robust
+
+For \(k=7,\ r=2,\ s=3/4,\ \rho=1/2\), the three optimal cut sets are \(\{2,4\},\{2,5\},\{3,5\}\). The two extreme sets have off-support margin product \((21/32)(3/8)^2(3/32)\), while the middle set has \((21/32)^2(3/32)^2\). Its leading volume is \(16/7\) times either reflected alternative. Conditional on being \(\varepsilon\)-optimal, the three limiting probabilities are \(7/30,\ 8/15,\ 7/30\), not \(1/3\) each.
+
 ## Derivative replay
 
 ```js
