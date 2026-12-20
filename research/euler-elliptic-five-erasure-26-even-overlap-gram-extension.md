@@ -1,0 +1,11 @@
+# The graph-boundary Gram test covers unsaturated even overlaps too
+
+At length 26 for five whole-lane erasures, the [all-weight-eight reduction](https://github.com/eliottcassidy2000/math/blob/68cdeac5541107e97ff8d266d5a46ad871a2598a/research/gauss-elliptic-five-erasure-only-all-eight-at-26.md) leaves named intersections of zero, one or two. The [saturated Gram test](https://github.com/eliottcassidy2000/math/blob/674f05484609daa95528db68fb7b1b31f6b1bdfe/research/elliptic-five-erasure-26-all-eight-saturated-gram-types.md) actually applies whenever all intersections are even, allowing disjoint pairs.
+
+Pin one of the nine rows. An unpinned named row contributes a graph edge on the eight inside sites if it meets the pinned row twice, and contributes a zero inside vector if it is disjoint. The latter is a free selector bit in the kernel of the boundary map, not an extra graph edge. For a graph with c components the boundary map from eight selector bits has image dimension 8-c and exactly 2^c preimages of each boundary vector, regardless of the number of zero vectors. The full code is self-orthogonal and doubly even, so both the bilinear and quadratic boundary calculation from the saturated case are unchanged.
+
+Distinct lane masks still forbid a two-vertex component or two isolated vertices. The possible size partitions are 8; 7+1; 5+3; 4+4; and 4+3+1. Thus every pin again gives (hull dimension, number of doubly-even residual words) either **(2,144)** or **(4,160)**, without saturation.
+
+There are at most three disjoint row pairs in this even branch: the 72 incidences on 26 columns require at least 2*72-3*26=66 shared pairs with multiplicity; the saturated value is 72 and each disjoint pair subtracts two. A pin with three disjoint neighbors has only five graph edges, so its components must be **4+3+1**, with both nontrivial components trees. Its residual necessarily has type (4,160), and its isolated inside vertex is a private lane of the pinned row. At most one pin can have three disjoint neighbors, since those three disjoint pairs spend the whole global budget.
+
+The argument gives no constraint on profiles with odd intersections beyond the hypotheses stated, and does not settle 26 lanes.
