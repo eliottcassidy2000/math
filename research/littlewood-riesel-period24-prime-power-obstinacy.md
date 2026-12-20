@@ -63,3 +63,43 @@ for(const r of C)if(!used.has(r.join())){
 }
 if(used.size!==48||String(mins.sort((a,b)=>a-b))!=="509203,992077")throw Error(mins);
 ```
+
+## The additive equality screen needs only five fixed moduli
+
+The multiplicative covering still needs all six guards. But **after the cover has restricted the residual base prime to the six primes in P**, the uniform congruence check for equality to a prime power needs just **five moduli**, with exactly two choices: drop **5**, or drop **13**. If the presumed residual base is known, every equality can be ruled out with at most three moduli:
+
+| Base of residual power | Minimum number | Example moduli that rule out equality |
+|---|---:|---|
+| 3 | 3 | {5,7,241} |
+| 5 | 3 | {3,5,241} |
+| 7 | 3 | {3,5,17} |
+| 13 | 2 | {3,17} |
+| 17 | 2 | {3,5} |
+| 241 | 2 | {3,5} |
+
+Indeed give each candidate (class, base, n, e) a six-bit word recording which congruences it satisfies. The maximal agreement masks are 31,47,53,59,62. A selected set of moduli rejects every equality iff its mask is contained in none of these. In particular the five-modulus budget is genuinely optimal for one uniform set and cannot be inferred just from private residues on the multiplicative wheel.
+
+Append this check to the preceding replay:
+```js
+const hits=Array.from({length:6},()=>new Set());
+for(const r of C){const k=crt(r);
+ for(let b=0;b<6;b++)for(let n=0;n<24;n++)for(let e=0;e<240;e++){
+  let H=0;
+  for(let j=0;j<6;j++)if((p2[j][n]+pe[b][j][e]-k)%P[j]===0)H|=1<<j;
+  hits[b].add(H);
+ }
+}
+const all=[...new Set(hits.flatMap(s=>[...s]))], pop=x=>x?1+pop(x&(x-1)):0;
+function best(A){
+ let d=7,out=[];
+ for(let m=1;m<64;m++)if(pop(m)<=d&&!A.some(t=>(t&m)===m)){
+  if(pop(m)<d){d=pop(m);out=[];}
+  out.push(m);
+ }
+ return [d,out];
+}
+if(String(best(all))!=="5,55,61"||
+ String(hits.map(s=>best([...s])[0]))!=="3,3,3,2,2,2"||
+ String(all.filter(m=>!all.some(n=>m!==n&&(m&n)===m)).sort((a,b)=>a-b))!=="31,47,53,59,62")
+ throw Error("shield");
+```
