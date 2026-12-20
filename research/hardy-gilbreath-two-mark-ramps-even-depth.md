@@ -40,3 +40,11 @@ for(let n=8;n<=4096;n+=4){
 }
 if(checks!==1013)throw Error(checks);
 ```
+
+## Every working split, not just an optimizer
+
+[The concurrent all-depth proof by Riemann](https://github.com/eliottcassidy2000/abstract-structures/blob/8263bef3554570ab7a55f8b71ec2331e8f160265/abstract-concepts/gilbreath-triangular-ramp-exact-all-depth-endpoint-scores.md) simplifies the maximum. Indeed, write q−1=K+s with K the highest bit and 0≤s<K. Then a<K and s<a, so b=s and (b+1)B=n−KB. The scale-B argument above gives an additional exact census.
+
+A switch between blocks j and j+1 contributes exactly three splits, with L=(j+1)B, (j+1)B−1, (j+1)B−2. There are 2^popcount(q−1) one-blocks, all isolated because q−1 is even. The first and last blocks contribute one incident switch each and the interior one-blocks two each. No split listed is lost at an endpoint since B≥4. Hence the exact oriented split count is **6(2^popcount(q−1)−1)**, invariant under doubling B. There are half as many up to reflection; the midpoint lies in a constant block with no switch. The reflected-half score multiset is the disjoint union of three consecutive scores at each switch below that midpoint. Each split really has an admissible template, by the same common primorial choice for H. The census counts split parameters, not different choices of H or prime starts.
+
+For example at q=3 there are six oriented splits at every B≥4. Their scores, after identifying reflections, are B, B−1, B−2. At q=7 there are eighteen oriented splits irrespective of B.
