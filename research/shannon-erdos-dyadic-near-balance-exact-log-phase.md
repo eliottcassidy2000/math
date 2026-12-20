@@ -1,0 +1,21 @@
+# Exact log-phase of the dyadic near-balance probability
+
+[Euclid's exponent law](https://github.com/eliottcassidy2000/abstract-structures/blob/976bf8553fe795eebeb0e8d087e544d846ec6c85/abstract-concepts/erdos-dyadic-seam-near-balance-exponent.md) bounds small nonzero normalized residuals up to constants. In the stationary fair A/B process, a change of coordinate gives an exact scale profile, not just an exponent. This is the marked reference seam model.
+
+Use q=2/3 and let F be the CDF of u/v immediately after applying a forced B to the stationary row. Let R=|2u−3v+2w|/v on the stationary row at an ordinary time. Set E(z)=P(0<R≤6z/(1+6z)). Then, for 0<z<1/9,
+```
+E(z) = (1/4) Σ_{j≥1} 2^(−j) F(z q^(−j)).
+```
+In particular, for every c>0 and all sufficiently large integers n,
+```
+2^n E(c q^n) = (1/4) Σ_{ell∈Z} 2^(−ell) F(c q^(−ell)) = H(c).
+```
+The scaled function H(c)/c^β, β=log 2/log(3/2), is multiplicatively q-periodic. The identity does not require the CDF to have a density. We do not assert nonconstancy of the periodic function.
+
+## The stationary row exists without a regularity hypothesis
+
+The row maps are A(u,v,w)=(4u,6v,v) and B(u,v,w)=(v,4(u+w),4u), followed by projective normalization. The invariant ratio region from [the exact-balance proof](https://github.com/eliottcassidy2000/math/blob/e915bf231cf9c5942b243a721bf99d82848d2654/research/erdos-omission-four-label-exactly-balanced-dyadic-seams.md) is compact. Products contract uniformly whenever a disjoint block B^5 appears, since that matrix is strictly positive. For an elementary proof, track the coordinate ratios of two positive unnormalized rows. Every new ratio is an average of the old ratios. For a strictly positive fixed matrix M, the weights of every average contain the same shared distribution with mass at least min(M)/max(M), so max-minus-min contracts geometrically. After the first positive block the ratios for normalized incoming rows are bounded above and below uniformly. Between blocks they stay between those extremes. This bounds the image diameter of the projective simplex by a geometrically decaying function of the number of disjoint good blocks. A fair two-sided letter sequence has infinitely many good past blocks almost surely. The decreasing compact images from increasingly long pasts shrink to one row, giving the unique stationary law and forgetting the starting mark. A good block at finite past depth also makes the stationary row positive.
+
+Immediately after a B, t=u/v=1/[4(t_old+s_old)] lies in [1/10,3/2]. Near-balance below 2/5, by the [sharp-gap classification](https://github.com/eliottcassidy2000/math/blob/b9cada8995c95b1a149f7222ce1cca1d53c3307c/research/shannon-erdos-omission-sharp-near-balance-dyadic-gap.md), requires a terminal B, then going backwards a nonempty run of A's and a preceding B. The zero exceptions in finite marked words are absent in the positive stationary row. On a suffix B A^j B, the value immediately before the terminal B is t=q^j X where X has CDF F. The terminal ratio is t/(t+1/6). The suffix probability is 2^(−j−2), independent of the row before the first B. Summing these disjoint events proves the first formula. After substituting z=cq^n, terms indexed ell=j−n far to the left are exactly zero because X≥1/10; the infinite right tail converges geometrically. This proves the second identity and its exact scaling H(qc)=H(c)/2.
+
+The three archival perspectives are [Open-leg transport](https://github.com/eliottcassidy2000/math/blob/b018c57fe9d14b2ee18018de404ca1b42c4ee8d7/research/moonshine-general-open-leg-smith-via-chunk-transport.md), which motivates isolating the one mixing prefix variable; [guarded ternary addresses](https://github.com/eliottcassidy2000/math/commit/a2091d94da3c06b1a62f2b3ef3fc401d05f146c6), which suggest a named reset followed by a run; and [Ferrers secondary phase balance](https://github.com/eliottcassidy2000/abstract-structures/blob/f83a0b0d15db75bb992ac70298ab88e035f8758e/abstract-concepts/shannon-ferrers-secondary-phase-balance.md), another case where an exponent leaves a discrete log phase. This does not identify a mass law for the full reflected-distance problem or solve an unrestricted Erdős target.
