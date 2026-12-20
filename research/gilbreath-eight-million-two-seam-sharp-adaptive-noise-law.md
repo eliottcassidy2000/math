@@ -13,7 +13,7 @@ For fixed distinct intervals, put D=2t+e+1. The sharp budget is \(\max(2,2D-1)\)
 
 ## Why there are only three informative instruments on the witnesses
 
-An interval touches neither marked cut, just one, or both. Its exact deviation from reference is consequently constant, a single bit in units of 2, or the signed difference of the bits. The signed difference comparison is a **unique physical interval**. As a yes/no instrument it can give XOR, test only one of the two nonzero signs, or be constant. Testing one sign distinguishes only one of the singleton bad states and can only weaken a lower bound against a two-state rival. In the proofs below the adversary uses the reference answer until choosing the one special cross response, when needed. If a binary cross query tests only one nonzero sign, simply answer reference: at most one of the two singleton rivals pays one early lie. Choose the first coordinate with t+1 reports of zero unless the cross answer accelerated the disappearance of the other rival; the more explicit allocation below covers this case too.
+An interval touches neither marked cut, just one, or both. Its exact deviation from reference is consequently constant, a single bit in units of 2, or the signed difference of the bits. The signed difference comparison is a **unique physical interval**. As a yes/no instrument it can give XOR, test only one of the two nonzero signs, or be constant. Testing one sign distinguishes only one of the singleton bad states. The proof below separately allows that instrument, so it covers arbitrary binary encodings of one physical interval's sum.
 
 For fixed banks the three pairwise comparisons between the actual tape and each bad tape require D differences. Let x and y count singleton-query incidences and let c≤1 record whether the cross query is present. Then x+c≥D, y+c≥D and x+y≥D. This gives the lower bound. With neutral anchors, the two singleton types really read the bits, and the cross exact difference or its XOR separates each singleton bad tape from zero. For D≥2 use D−1 of each singleton type and the cross query; for D=1 use one of each singleton type.
 
@@ -21,7 +21,7 @@ For fixed banks the three pairwise comparisons between the actual tape and each 
 
 It suffices first to prove the claim without erasures. While no singleton type has yet accumulated t+1 zero answers, answer zero on singleton types. If the one cross query is XOR and arrives during this phase, answer nonzero; the true tape spends one lie, but both singleton bad tapes spend none. When a singleton type reaches t+1 zero answers, use the **other** singleton bad tape as the rival. It still has its full t lies and the true tape's remaining allowance is at least t−1. Counting earlier probes of the other type, this pair needs at least 2t further distinguishing reports in total after excluding the cross query, so the count including the earlier cross is at least (t+1)+1+2t. If no cross has yet appeared, both surviving tapes have t lies on a common earlier transcript except for the previous zero checks of the other type. They require 2t+1 distinguishing reports altogether there, giving (t+1)+(2t+1).
 
-If the cross tests just one singleton, answer reference. It spends a lie on that singleton only, and none on the true tape. Continue to t+1 on one singleton type. The rival of the other type has spent at most one on the cross, so at least 2t distinguishing reports of the other type are needed in total, in addition to the early cross and t+1 reports of the first type. If a rival is already incompatible upon reaching this point, its distinguishing reports alone have already reached that count or consumed the bound; before that point at least one singleton rival always survives (the unpriced singleton survives even with t zeros of its type). This proves 3t+2. Erase the first e attempts to add e to the lower bound.
+If the cross tests just one singleton, answer reference. That singleton now has one lie charged and the other has zero. Continue answering zero on the direct probes **until the first singleton becomes impossible**. If the charged singleton dies first, its direct type has t zero reports and the surviving rival has no charge on the cross. Distinguishing that rival costs at least 2t+1 direct reports of its type in total. Including the cross, the budget is at least t+1+(2t+1). If the uncharged singleton dies first, its direct type has t+1 zero reports and the rival has one charge on the cross, requiring 2t direct reports of the other type. Including the cross again gives 3t+2. This also handles immediate elimination at the cross if the charged singleton had already acquired t zero reports. A constant cross supplies no information and cannot improve the bound. Erase the first e attempts to add e to the lower bound.
 
 For a matching upper bound, use only singleton checks. Ask the first bit until there have been t+1 reported zeros, or until the true tape becomes impossible (then reject). If u reported ones occurred during this stage, the true tape and any remaining bad rival both have at most t−u lies left, and all remaining bad rivals have their second bit equal to one. Distinguish the second bit in 2(t−u)+1 received attempts. The total is at most 3t+2, plus any announced erasures.
 
@@ -43,13 +43,13 @@ The small finite minimax monitor independently confirms the two output alphabets
 
 ```js
 const binary = ()=>{
-const C=[[0,1,0,1],[0,0,1,1],[0,1,1,0]];
+const C=[[0,1,0,1],[0,0,1,1],[0,1,1,0],[0,1,0,0],[0,0,1,0]];
 function opt(L,E){for(let D=0;D<=40;D++){const cache=new Map();
 function w(v,e,c,t){
  if(v[0]>L||v.slice(1).every(z=>z>L))return true;if(!t)return false;
  for(let i=1;i<4;i++)if(v[i]<=L&&t<2*L-v[0]-v[i]+e+1)return false;
  const key=[v,e,c,t].join();if(cache.has(key))return cache.get(key);
- let z=false;for(let k=0;k<2+c;k++){let u=k===2?0:c;if((!e||w(v,e-1,u,t-1))&&[0,1].every(r=>w(v.map((a,j)=>Math.min(L+1,a+(r!==C[k][j]))),e,u,t-1))){z=true;break;}}
+ let z=false;for(let k=0;k<2+3*c;k++){let u=k>=2?0:c;if((!e||w(v,e-1,u,t-1))&&[0,1].every(r=>w(v.map((a,j)=>Math.min(L+1,a+(r!==C[k][j]))),e,u,t-1))){z=true;break;}}
  cache.set(key,z);return z;
 }
 if(w([0,0,0,0],E,1,D))return D;
