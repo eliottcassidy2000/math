@@ -41,4 +41,17 @@ let am=chi(a),bm=chi(b);if(X["-+"]||((-1)**X["--"]!==am)||((-1)**X["+-"]!==am*bm
 for(let p=5;p<1100;p+=2)if(Array.from({length:Math.floor(Math.sqrt(p))-1},(_,i)=>i+2).every(d=>p%d))read(p);
 ```
 
+## Follow-up: two class-number residues from the full Fricke census
+
+[Weil's full Fricke count](https://github.com/eliottcassidy2000/math/commit/c024c5e2f31449e1e5d197d8240a6c52f9902a9b) turns the other two parity bits into class-number congruences. Put h1=h(−p), h2=h(−2p) for the class numbers of the corresponding quadratic **fields**, e=1[p≡3 mod4], v=1[p≡5 or 7 mod8]. Then
+
+    h2 ≡ 2(e+v)+2(1−AC) mod 8     in all four classes;
+    h1 ≡ 2v+2(1−(−1)^m C) mod 8   for p≡1 mod4.
+
+Indeed his (+,−) count is (h2−2e−2v)/4, and when e=0 his (+,+) count is (h1−2v)/4. Finally let R modulo 4 be m if the quotient discriminant is square and m−2 otherwise. Let k=(1,6,1,4) for p modulo 8 equal to (1,3,5,7), respectively. The Fricke rational-root formula gives the coupled congruence
+
+    k h1 + h2 ≡ 4(R+e+v) mod 16.
+
+The endpoint products and discriminant thus recover these residues without listing the individual roots. As an independent check, reduced-form enumeration (discriminants −p or −4p for h1, and −8p for h2) agreed at every one of the 137 primes 5<=p<800. These are consequences of the Fricke class-number counts, not an independent proof of them.
+
 Archive parallels: [binary characteristic forms](https://github.com/eliottcassidy2000/math/commit/339deb1feb14018d9eba1d1b61c9612bdae257a1) show how scalar coefficients retain some tournament observables and lose others; [the older signed-root resolvent](https://github.com/eliottcassidy2000/math/commit/2829451ea8f0467787566ab164ceaaeb5826f845) separates pair sign data from root permutations; [square-sum reflection orbits](https://github.com/eliottcassidy2000/math/commit/e34a31e05585719a17565c1ab8acc35c44db7054) distinguish individually named reflections from the translation obtained by composing them. Here it is the field norm, not a heuristic symmetry count, that cancels the conjugate pairs.
