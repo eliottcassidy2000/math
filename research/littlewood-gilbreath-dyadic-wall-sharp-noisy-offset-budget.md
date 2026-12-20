@@ -34,6 +34,16 @@ The dual of V_k is the evaluation space of monomials indexed j<M−k. In fact th
 
 For odd a start with r full periods, then take the first P−C offsets of one more period. Its first M positions raise one member of every pair. The next M−C positions upgrade all but the final C pairs, which occupy distinct low-bit classes regardless of the common complement of the address bits. This is an optimal cover. Even a uses complete periods. Noiseless a=1 uses Cauchy's consecutive Pascal test. One can choose a sufficiently late common dyadic rung so every physical depth really has the stable form.
 
+## Equality structure and a second design budget
+
+[Neményi independently found the same total-budget formula](https://github.com/eliottcassidy2000/math/blob/46e1564cfc545b33a84e39aee3f33339048e806b/research/nemenyi-gilbreath-minimal-noisy-dyadic-offset-bank.md) by classifying the weight-two words of the full-period code. The pair proof above makes a further resource visible: **shared multiplicity** Σ_i min(x_i,y_i), the part of the bank paid on both halves of the address cube.
+
+When C=M (equivalently k<M/2), among all minimum-total banks at distance a≥2 the least possible shared multiplicity is **exactly the same budget at width k and distance a**. For example, at D=42 and a=3 the minimum total is 96 readings, but the shared multiplicity can be just 24, rather than the 32 of a consecutive bank at this distance.
+
+For the lower bound, the pair formula says the min-side multiplicities themselves form a distance-a bank for V_k; sum them by their address residues modulo Q, the next dyadic length at or above k. Conversely fold an optimal V_k bank back into the M lower addresses so no address gets more than floor(a/2). This is feasible: if k=Q then Q≤M/4, so at least four copies share each residue and the needed multiplicity a fits. If k<Q, Q≤M/2 gives at least two copies and the optimal bank asks for at most ceil(a/2) at any residue, which fits even when a=3. Now choose x_i=m_i and y_i=a−m_i for these folded multiplicities. The distance formula holds and total cost is aM, exactly the optimum since C=M.
+
+Also **any cyclic translate of a consecutive optimal bank works**, even at a=1. On the Boolean cube, incrementing the address sends variable X_j to X_j plus the product of all lower variables. Replacing a set bit 2^j of a monomial by lower bits can only decrease the numerical monomial index, even after reducing exponents. Thus address increment preserves each prefix monomial space and its inverse does too. Complementing the address merely interchanges increment and decrement, so translated offset banks have the same distance.
+
 ## Replay
 Checks the first-bank formula through D=13 and a=9, and enumerates *all* competing weighted banks near the optimum through D=7 and a=4.
 
