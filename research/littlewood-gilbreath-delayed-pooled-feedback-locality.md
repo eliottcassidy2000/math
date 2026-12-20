@@ -91,3 +91,9 @@ function exists(D,n){
 for(let D=1;D<=3;D++)
  if(exists(D,2*D+1)||!exists(D,2*D+2))throw Error(D);
 ```
+
+## Delayed feedback plus fan-in three
+
+With all five opening queries fixed, imposing fan-in at most three leaves **one opening bank**, up to order. Its raw masks are [3,5,14,2056,2184]; their sizes sum to 12 and the worst repair adds 3, for **15 incidences**. The minimum number of raw sites used across the full policy is **seven**, uniquely {1,2,3,4,5,8,12}. Earlier feedback gives [13 incidences on only six sites](https://github.com/eliottcassidy2000/math/blob/d7f61c0a8485ff2e7466aa7c979b1ecbd0d228c1/research/erdos-gilbreath-six-adaptive-raw-triples-original-pascal.md), so delay costs two incidences even allowing all twelve raw sites.
+
+To replay uniqueness, in the 6⁸ loop above discard a bank if any W[q]>3, and keep it only if for each i some nonempty subset z of C[i]|C[5] has W[Q[i]^z]≤3. Exactly one remains. Its full repair lists in raw mask order are [33,48,18], [65,80,20], [134,164,194,224,104,74,44], [2176], [2048,2065,2082,2116]. Of the 252 transversal choices, exactly two attain seven raw sites, both on mask 2207. One choice is [18,20,134,2176,2048]; it passes all 2,100 reference/bad and lie-position pairs with the lower-triangular displacement transform. This is a restriction on delay, not a lower bound for earlier feedback.
