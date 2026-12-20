@@ -2,6 +2,8 @@
 
 [Cauchy's five-site witness](https://github.com/eliottcassidy2000/math/blob/2642f1fa98f5b40999bc2507f46e095bc7afb50a/research/cauchy-gilbreath-five-site-two-moment-obstruction.md) has nonzero third moment, so adding a cubic digit kills that particular stencil. But it creates a different obstruction. [Euler's four-site carry-color argument](https://github.com/eliottcassidy2000/math/blob/d84fcbe9022fd7d0cc207844a89642ad9921b085/research/euler-gilbreath-parabolic-host-density-barrier.md) extends to every fixed moment depth, with an explicit check that the signed stencil is in the correct absolute-difference chamber.
 
+[Neményi's parallel result](https://github.com/eliottcassidy2000/math/blob/557a8e98f0fe2399c628ad7e8741cf4c415a544c/research/nemenyi-gilbreath-polynomial-digit-host-density-barrier.md) handles arbitrary polynomial residue digits and arbitrary monotone weights, using longer progressions to find a sign-safe subblock. Its seven-site cubic threshold for general monotone cubic sequences is compatible with the five-site bound here: in the ordered power chart, the nonzero constant leading digit pins every sign before that general root-count argument would start.
+
 ## All moment lanes, all actual signs
 
 Let d≥1, p>d+1 be prime, B≥p an integer, and take integer 0≤t<p. Define the monotone chart
