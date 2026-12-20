@@ -41,3 +41,20 @@ check(F(1011,1000)**(2*r) > 512*r*C*(1+L)*(2*r)**7)
 check(F(2,C) + F(1011,1000)/lower(mu*L/r,80) < F(9,10**11))
 check(110000*F(9,10**11) < F(11,10**6))
 print("Rational checks passed for the cutoff exp(500) and mass 1e-5.")
+
+# Shorter multipliers. Check all projected dimension cases and logarithmic ratios.
+for h, t1, b1, t2, b2 in [
+    (3, F(2,3), 1012, 1-c, 1317),
+    (4, F(2,5), 607, F(1,2), 759),
+    (5, F(2,5), 607, (1-c)/2, 660),
+    (6, F(2,7), 434, F(1,2), 759),
+    (7, F(2,7), 434, F(4,7), 867),
+]:
+    check((1-c)/(h-1) <= t1)
+    check(all(F(2, 2*h-j) <= t1 for j in range(3,h+1,2)))
+    for t, digits in ((t1,b1), (t2,b2)):
+        b = F(digits, 10000)
+        check(b <= c)
+        check((t*(1+F(1,r))/4+mu)/b <= ratio)
+        check(lower((1-F(31,10**6)-40/(b*L))/2) > ratio)
+print("All mixed-label and common-label cutoffs passed.")
