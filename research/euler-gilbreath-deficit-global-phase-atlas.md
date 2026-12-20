@@ -12,8 +12,14 @@ The derivative q(U−x)−q(U) is strictly positive because both arguments are i
 
 ## Where the remaining comparisons live
 
-* For 1<D≤2s and Q≥2, [exactly two lanes are active](https://github.com/eliottcassidy2000/math/blob/e5d08f67a73920f0d407077e8c5f05ed7e8f2fe3/research/gilbreath-two-lane-global-regime-through-tangent.md). The exceptional branch is unique near 1. The first equal-split switch is [certified inside (1.03315,1.034)](https://github.com/eliottcassidy2000/math/blob/aabfd62afe98a1e9c994a985cf5cd0122dfacb09/research/gilbreath-first-homogeneous-switch-certified-bracket.md); above it equality is unique through 2s. Between the known local exceptional branch and the switch, classification or uniqueness of the unequal maximizing split is not supplied by this atlas.
+* For 1<D≤2s and Q≥2, [exactly two lanes are active](https://github.com/eliottcassidy2000/math/blob/e5d08f67a73920f0d407077e8c5f05ed7e8f2fe3/research/gilbreath-two-lane-global-regime-through-tangent.md). For 1<D<D* the unequal branch is unique up to permutation; at D* exactly that branch and the equal split tie; above D* equality is unique through 2s. [The completed unequal-branch certificate](https://github.com/eliottcassidy2000/math/blob/0507dd0cac8f5cc1b6bfbd5256ad9bfa7b7e5427/research/gilbreath-unequal-two-lane-branch-complete.md) gives 1.033254<D*<1.033256.
 * For (m−1)s≤D≤ms with 3≤m≤Q, use the exact adjacent homogeneous comparison linked above.
 * For Qs≤D≤Q, Jensen applied to the [least concave majorant](https://github.com/eliottcassidy2000/math/blob/ac68ef157f969a662cbdb0d3f3e2c2f77f0236a6/research/gilbreath-heterogeneous-deficit-full-envelope.md) forces all Q lanes equal, including the tangent endpoint by its equality case. In particular the two-lane tail remains homogeneous above 2s when the bank has capacity two.
 
 This consolidates the finite Gaussian coefficient optimization, not a statement about primes.
+
+## Value regularity across the atlas
+
+Away from the unit total and count switches, the homogeneous branches have explicit smooth value kΔ(D/k). At D=1 the optimal value is C¹ with [a logarithmic left curvature singularity and right curvature 16/3](https://github.com/eliottcassidy2000/math/blob/576b37fefcfad0b37790f037febe23e072e0064b/research/euler-gilbreath-deficit-unit-one-sided-regularity.md). The first equal-split transition is a [strict corner](https://github.com/eliottcassidy2000/math/blob/4ecf5c7f98956aa7914e79f8156341382a7895a3/research/euler-gilbreath-coexistence-transversality.md).
+
+Every later count switch is also a strict upward jump in the first derivative. At the crossing between k and k+1 lanes their means x=D/k and y=D/(k+1) satisfy y<s<x and h(x)=h(y), where h(z)=Δ(z)/z. But q(z)=h(z)+z h'(z), so q(x)<h(x)=h(y)<q(y): the right branch has strictly larger slope. The adjacent chart endpoints D=ks and the capacity transition Qs introduce no extra singularity, because the same homogeneous optimizer applies on both sides of each. Thus the integer count changes produce corners distinct from the C¹ unit-deficit transition.
