@@ -22,6 +22,12 @@ Thus there is an exact bit to force. The cancellation in the last
 line holds even on every translate of an individual square class.
 It is a statement about magnitude, compatible with either residue.
 
+The [height pairing](fermat-height-pairing.md) gives a second route.
+Vary the multiplier on one branch independently of the displacement.
+The resulting matrix has rank exactly the number of distinct prime
+factors. At any composite at least a quarter of the anchored minors
+supply an independent vector for the original matrix.
+
 ## The bit from the two branches
 
 Let \(a=1_{U^2\cup3U^2}\) denote the [one-round Nim row](fermat-first-round-rank.md).

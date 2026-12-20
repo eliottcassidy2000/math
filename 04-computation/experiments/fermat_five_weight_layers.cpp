@@ -49,11 +49,31 @@ int main() {
     std::cout << "first miss and first boundary label " << first << ' ' << best << '\n';
     // Per weight, split into occupied, unused unit, nonzero nonunit.
     std::array<std::array<u64,3>,17> counts{};
+    // Pairing matrix on branches and height displacements 3,5.
+    // Compute the pile height from the two local square fibers.
+    std::vector<bool> square_p(p);
+    for (u64 i=1; i<p; ++i) square_p[i*i%p] = true;
+    require(!square_p[3] && square_p[5] && square[3] && !square[5]);
+    unsigned pairing[2][2]{};
     auto visit = [&](u64 r, unsigned lane) {
         u64 bits = (r-1)^((3*r)%P-1);
         const unsigned w = __builtin_popcountll(bits);
         require(w >= 1 && w <= 16);
         ++counts[w][lane];
+        unsigned axes = (r%p!=0)+2*(r%q!=0);
+        unsigned label = axes & ((!square_p[r%p])+2*(!square[r%q]));
+        unsigned fiber = 1U << __builtin_popcount(axes);
+        unsigned initial = label ? 0 : fiber;
+        auto monomial = [](unsigned n) { return n ? (1U<<n) : 0U; };
+        for (unsigned i=0; i<2; ++i) {
+            unsigned second = (label==((1U<<i)&axes)) ? fiber : 0;
+            unsigned weight = monomial(initial+second)^monomial(2*initial);
+            for (unsigned j=0; j<2; ++j) {
+                u64 t=3+2*j;
+                if (__builtin_parityll((r-1)^((t*t*r)%P-1)))
+                    pairing[i][j] ^= weight;
+            }
+        }
     };
     // A nonzero p projection has a free orbit of length 64. Retain
     // its least representative, with every q projection exactly once.
@@ -95,6 +115,9 @@ int main() {
         }
         std::cout << '\n';
     }
+    require(pairing[0][0]==16 && pairing[1][1]==16);
+    require(pairing[0][1]==0 && pairing[1][0]==0);
+    std::cout << "height pairing on 3,5 equals Y^4 times the identity\n";
     require(total*64==P-1 && occupied*128==(p-1)*(q-1));
     require((odd[0]&1)==0 && (odd[1]&1)==0 && (odd[2]&1)==1);
     require((odd[0]+odd[1]+odd[2])*64==2147448384ULL);
