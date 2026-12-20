@@ -12,6 +12,8 @@ Let p_i denote the i-th prime with p_1=2, b_i=(p_i−1)/2 mod 2 for i≥2, n=8, 
 
 These are thresholds for windows ordered by their starting prime. The last completed window ends at 2460659. At a fixed mark the all-zero transcript can be realized by the zero word; any unqueried lane could instead be the sole odd lane, so eight named reads are necessary even adaptively for zero-versus-nonzero. Full coverage further rules out fewer than eight adaptive XOR checks: on the zero transcript their linear kernel contains a nonzero word, and that word has a real witness at the same mark. Eight reads always suffice. This says nothing about an algorithm also given the whole prime index, the actual endpoint magnitudes, or arbitrary nonlinear queries. It does not prove recurrence at arbitrarily large ranks or constrain the infinite Gilbreath wall.
 
+Independently, the [rank-only singleton check](https://github.com/eliottcassidy2000/abstract-structures/blob/ffaa2697ef562a8b6edbab700d07dddf2c987669/concepts/exact-vs-noisy-traces/gilbreath-actual-prime-rank-marked-singleton-lanes.md) reports the same witness cutoff by its *last* prime, 121721. It also checks n=4 and records a partial n=16 census. The joint marks and full 256-word census above address a different question.
+
 ## Exact replay
 
 The sieve enumerates all primes up to 3 million; every accepted record is a complete 40-prime window. Bits are ordered by lane j, low bit first. Both versions check the four-term telescope against the endpoint difference.
