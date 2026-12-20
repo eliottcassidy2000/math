@@ -7,7 +7,7 @@ The [cap-16 live band at 99,991](https://github.com/eliottcassidy2000/math/blob/
 | 131 | 0 |
 | 137, 139, 149, 151 | 1 |
 | 157, 163, 167, 173 | 2 |
-| 179 | at least 3 |
+| 179, 181, 191, 193 | 3 |
 
 In particular 137 is the first prime that raises this live toll, not just the first to block a particular witness. This does not yet pay the full incoming integer debt (14 guaranteed ones) or extend the complete staircase.
 
@@ -19,7 +19,7 @@ The 54 rows 64,...,117 are consecutive starting at the dyadic seam. For row 64+r
 
 The resulting path problem has two synchronized arms of 44 cap-16 wheel edges. The gap between arms has 20 transitions; its final ten parities are fixed. Guess the starting vertex at time 64 among reachable wheel positions. Work backward for the middle bridge, retaining its three-bit syndrome, and forward through the two arms, retaining the second arm's three-bit syndrome. At each paired step require the prescribed XOR. Accept iff the time-44 vertex can connect to the time-64 vertex through a middle bridge whose syndrome completes the target. This is exact: every path gives one pair of arms and its bridge, and every accepted state gives a common wheel path. No enumeration of 2^51 possible zero-pattern histories is necessary.
 
-For wheel 137 and zero target, only 27 possible time-64 anchors are tested after the trivial length trimming, and 13,482 forward pair states survive the recorded transitions. The test excludes zero. A one at relative site 2 and zeros elsewhere is feasible. For 151 a one at relative site 9 is feasible; by monotonicity this proves the full one-toll interval. For 157 all 57 one-site patterns fail; the two-site pattern [50,55] survives through 173. For 179 all 1,596 two-site patterns fail as well. The DP can reconstruct an actual marked path for each feasible syndrome; independent forward evaluation of the returned paths verified exactly the following nonzero sites and eligible ending positions:
+For wheel 137 and zero target, only 27 possible time-64 anchors are tested after the trivial length trimming, and 13,482 forward pair states survive the recorded transitions. The test excludes zero. A one at relative site 2 and zeros elsewhere is feasible. For 151 a one at relative site 9 is feasible; by monotonicity this proves the full one-toll interval. For 157 all 57 one-site patterns fail; the two-site pattern [50,55] survives through 173. For 179 all 1,596 two-site patterns fail as well; the three-site pattern [4,9,34] is feasible at 193. The DP can reconstruct an actual marked path for each feasible syndrome; independent forward evaluation of the returned paths verified exactly the following nonzero sites and eligible ending positions:
 ```
 131 []       -> 101399
 137 [2]      -> 101221
@@ -83,7 +83,7 @@ function solve(p,{paired,fixed,mu,target}){
 function flip(d,b){d={paired:d.paired.slice(),fixed:d.fixed.slice(),mu:d.mu,target:d.target};if(b<3){d.target^=1<<b;return d;}const i=b-3;for(let k=i;k<=53;k++)if((k&i)===i){if(k<44)d.paired[43-k]^=1;else d.fixed[53-k]^=1;}return d;}
 const D=syndromeData(),P=solve(137,D);
 if(P.path||P.states!==13482||P.count!==27||!solve(131,D).path)throw Error("zero");
-for(const [p,I] of [[137,[2]],[151,[9]],[157,[2,11]],[173,[50,55]]]){
+for(const [p,I] of [[137,[2]],[151,[9]],[157,[2,11]],[173,[50,55]],[193,[4,9,34]]]){
  let d=D;for(const k of I)d=flip(d,k);const r=solve(p,d);
  if(!r.path||r.path.length!==109)throw Error("positive "+p);
 }
