@@ -1,0 +1,11 @@
+# A physical-read erasure costs six adaptive queries, nine fixed
+
+Use the ten baseline wheel tests and the final-prefix row-161 target on 2,097,152 gaps. The [six-pair support certificate](https://github.com/eliottcassidy2000/math/blob/5e18c1ea79ebda2cacf39e6e9e211b0694a3028d/research/shannon-gilbreath-two-million-exact-six-pair-omission-graph.md) says that successful exact raw reads must form a vertex cover. This query model reads actual magnitudes or receives a named erasure; there is no reread. It uses a common-bank certificate of the actual fixture, not arbitrary false values returned by the oracle.
+
+For tolerance of one erasure, any fixed bank must contain both endpoints of every forbidden edge: otherwise the sole available endpoint can be erased. Thus all nine active sites are needed and sufficient.
+
+Adaptive worst-case optimum is six. The five-site tree's edges, with center c and internal neighbor b, are ca,cb,cd,be. First query c. If erased, read a,b,d and one vertex from each separate edge, totaling six attempts. If c succeeds, the remaining obligations are the three disjoint pairs consisting of be and the two separate edges. Query one endpoint of each, falling back to the other endpoint on erasure. That branch takes at most five attempts including c.
+
+For the lower bound against five adaptive attempts, inspect the no-erasure transcript and assume the algorithm stops once it has a cover. If it needs five, erasing its fifth attempt defeats it. Otherwise it uses four, the ordinary cover number, and every minimum cover contains c. Erase c when it is attempted. A successful cover without c must then contain three distinct tree neighbors plus an endpoint of each separate edge: five successful reads, in addition to the erased attempt. Two erasures cannot be tolerated by any strategy in this model: erase both endpoints of one forbidden pair. This differs from erasing a whole prime test; the [separate compiler calculation](https://github.com/eliottcassidy2000/math/blob/4da21bdb854706ef40599fdcb1b0b0ee241d52f6/research/euler-gilbreath-two-million-one-erased-extra-prime.md) applies to that model.
+
+Named c=1319942, b=1319945, e=1319944, a=1319943, d=1319946; the detached pairs are (1094423,1094424) and (1319932,1319935). This is exact at the stated final prefix, not an online or all-scale claim.
