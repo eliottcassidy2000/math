@@ -1,0 +1,11 @@
+# Exact totals can only help on the positive-likelihood part of the join inventory
+
+For the [weight-three Bayes bracket](https://github.com/eliottcassidy2000/math/blob/5d6a6f047cbbbebb714a4f5fbc00cdce5b0d7049/research/hadamard-gilbreath-weight-three-readout-bayes-bracket.md), let P be the normalized noise law after revealing some independent charts. Let `D(v)=P(v−e61)−2P(v−e71)` (rare-minus-common, with the prior factors cleared). Hiding another independent chart with law Q replaces D by D*Q and the exact gain over blind guessing is (1/3) times the sum of positive coefficients. Thus the unknown full-read advantage must shrink when another chart is hidden, but not necessarily strictly.
+
+More precisely, write D=D_+−D_- where both parts are nonnegative. The **exact loss of advantage** from hiding Q is
+```
+(1/3) ∑_v min((D_+*Q)(v),(D_-*Q)(v)).
+```
+Indeed summing D_+*Q preserves the total positive mass of D_+, and the positive part of a−b is a−min(a,b) for a,b≥0. In particular the extra chart is harmless for this decoder **iff** the two shifted sign supports remain disjoint after convolution. This is different from the [finite parity masking law](https://github.com/eliottcassidy2000/math/blob/b3a5dce74da8d6080ce16d1a482b504311e38840/research/euler-permutation-parity-hexagon-masking-law.md): injectivity of convolution is not enough to preserve Bayes advantage, since the positive and negative parts can overlap without erasing the entire difference vector.
+
+The same identity applies when replacing a full report by an arbitrary statistic, such as X61−X71, by pooling D_+ and D_- over the fibers of the statistic rather than convolving. So exact conditional sufficiency for this particular binary decision requires no fiber mixing between opposite signs, which is weaker than equality of likelihood ratios. The proposed intermediate read should split only fibers where the signed contributions have both signs; it need not reconstruct a tree or the full integer inventory. The identity follows from the standard Bayes min formula and the marked chart independence; it does not tighten the numerical bracket by itself or imply an actual prime block.
