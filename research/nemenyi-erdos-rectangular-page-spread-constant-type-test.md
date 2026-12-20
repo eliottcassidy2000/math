@@ -1,6 +1,6 @@
 # A constant-type test determines exact rectangular page spread
 
-For the [rectangular omission host](nemenyi-erdos-rectangular-omission-unit-page-spread.md), exact spreads are in \(\{0,1,2,3\}\). The [unit-spread classification](shannon-erdos-rectangular-omission-unit-page-spread.md) handles 0 and 1. To distinguish 2 and 3 it suffices to solve transportation problems with **at most four row types and four column types** (at most three each for both shores of size at least four), regardless of \(a,b,c\). The remaining finite search is over multiplicities of these types, not over page boards or omission matrices.
+For the [rectangular omission host](nemenyi-erdos-rectangular-omission-unit-page-spread.md), exact spreads are in \(\{0,1,2,3\}\). The [unit-spread classification](shannon-erdos-rectangular-omission-unit-page-spread.md) handles 0 and 1. To distinguish 2 and 3 it suffices to solve transportation problems with **at most four row types and four column types** (at most three each for both shores of size at least four), regardless of \(a,b,c\). The remaining finite search is over multiplicities of these types, not over page boards or omission matrices. A two-vertex shore always admits spread at most two, so the unit-spread classification alone finishes that case: choose its two omission row sums to differ by at most one and make each row internally balanced. The omission entries then differ globally by at most one, and the opposite row quotas differ by at most one in the page formula.
 
 ## Deriving the test
 
@@ -21,7 +21,7 @@ After subtracting all group lower bounds, take \(r_u,s_v\) to be remaining suppl
 \[
  \sum_{u\in U}r_u\ \le\ \sum_v\min\left(s_v,\sum_{u\in U}C_{uv}\right)
 \]
-for every subset \(U\) of row types; the total supply equals the total demand. This is the ordinary min-cut inequality with the choice of column side optimized separately. There are at most 15 nonempty subsets when all shore sizes are at least three. For one size-two shore, transpose if convenient and retain the corresponding five-type bound. The compression is useful even when separate margin screens both pass.
+for every subset \(U\) of row types; the total supply equals the total demand. This is the ordinary min-cut inequality with the choice of column side optimized separately. There are at most 15 nonempty subsets when all shore sizes are at least three. For size-two shores this test remains valid, though unnecessary by the direct argument above. The compression is useful even when separate margin screens both pass.
 
 ## Three is sufficient, and a genuinely rectangular cut obstruction
 
