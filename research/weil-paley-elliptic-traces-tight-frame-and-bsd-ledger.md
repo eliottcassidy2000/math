@@ -4,7 +4,7 @@ The [December 19 BSD preprint](https://github.com/openai/math/tree/main/preprint
 
 ## The pair-root trace vectors are an exact tight frame
 
-Let q be a finite field order congruent to 3 mod 4, χ its quadratic character extended by zero, and S[x,a]=χ(x−a), the sign of the named arrow from a to x. For an unordered pair e={a,b}, let v_e(x)=S[x,a]S[x,b] and u_e=Sᵀv_e. At c distinct from a,b, u_e(c) is the negative Frobenius trace of y²=(x−a)(x−b)(x−c), by counting the two square roots or the one root at zero and adding the point at infinity. At c=a,b the values are signed unit corrections: u_e(a)=−χ(b−a), u_e(b)=−χ(a−b). Include these when comparing rows. For instance p=7 and roots (0,1,3) give trace 4 and four points.
+Let q be a finite field order congruent to 3 mod 4, χ its quadratic character extended by zero, and S[x,a]=χ(x−a), the sign of the named arrow from a to x. For an unordered pair e={a,b}, let v_e(x)=S[x,a]S[x,b] and u_e=Sᵀv_e. At c distinct from a,b, u_e(c) is the negative Frobenius trace of y²=(x−a)(x−b)(x−c), by counting the two square roots or the one root at zero and adding the point at infinity. At c=a,b the values are signed unit corrections: u_e(a)=−χ(a−b), u_e(b)=−χ(b−a). Include these when comparing rows. For instance p=7 and roots (0,1,3) give trace 4 and four points.
 
 Let U have columns u_e, including the seam coordinates. Then the exact frame is
 
