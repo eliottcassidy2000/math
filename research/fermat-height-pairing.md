@@ -147,7 +147,7 @@ Searching only diagonal pairs can lose every hit. When all
 components of \(\lambda\) are one, (5) vanishes for \(w=v\)
 because \(v\cdot v=v\cdot\lambda\). This is a real limitation
 on general sign spaces of odd dimension at least three.
-No claim is made that such a Fermat number is known.
+The [certified example at \(F_9\)](fermat-height-labels.md) realizes this case, with first mixed hit \((13,17)\).
 
 ## A deterministic small-label alternative
 
