@@ -28,3 +28,32 @@ It is nonnegative, so A4≥5, contrary to at most one. The coefficient checks ar
 As a separate useful filter, if s is the number of weight-six named rows, their pair intersections with weight-five rows must equal one, and two sixes intersect in zero or two positions. The convexity lower bound on the total pair incidences is 33+2s, versus 36+binom(s,2) above. At s=2 or 3 both are equal: all lane degrees are two or three and all six-six pairs meet twice. This gives a more constrained multigraph decomposition case without claiming to exclude it.
 
 The odd-cycle incidence in the quotient, the named support in the trace projection, and the even-subcode count are distinct checks. The result is about binary finite incidence for an infinite trace-identifiability problem, not a finite elliptic rank test or a BSD proof.
+
+## A finite Golay-neighborhood obstruction
+
+For the explicit 20-lane Golay bank above, puncture any one lane. All twenty punctures give exactly 28 individually eligible named rows spanning rank eight, not nine. Replacing one of the remaining nineteen distinct nonzero columns by any fresh nonzero column cannot help, even if every named row can be reassigned afterward. Across 186,960 operations, 186,200 have eligible span rank seven and 760 have rank eight; none have rank nine. For each puncture and each replacement position, the two rank-eight replacements are the originally punctured column and the XOR of all 20 original columns. This is a radius-one result for the given bank, complementary to [Cauchy's fixed-core extension checks](https://github.com/eliottcassidy2000/math/blob/9d532d2504dee0cb9c60171d903dcf9e1085ed3c/research/cauchy-elliptic-three-erasure-eighteen-lane-triangle-obstruction.md), not a classification of all banks.
+
+```js
+function check(C){
+ const d=C.length,mask=(1<<d)-1,S=[0];for(const c of C){void c;}
+ for(let i=0;i<9;i++){let r=C.reduce((s,c,j)=>s|((c>>i&1)<<j),0);for(const p of [...S])S.push(p^r);}
+ const pc=x=>{x-=x>>>1&0x55555555;x=(x&0x33333333)+(x>>>2&0x33333333);return (((x+(x>>>4))&0x0f0f0f0f)*0x01010101)>>>24;};
+ const v=S.slice(1).map(pc),min=Math.min(...v);if(min<4)return {min,r:0,E:[]};
+ let E=[],B=Array(9).fill(0),r=0;
+ for(let a=1;a<512;a++)if(v[a-1]<=d-13){
+  const o=mask^S[a];if(S.every((x,i)=>!i||i===a||pc(x&o)>=4)){
+   E.push(a);let x=a;for(let i=8;i>=0;i--)if(x>>i&1){if(B[i])x^=B[i];else{B[i]=x;r++;break;}}
+  }
+ }
+ return {min,r,E};
+}
+const C=[117,14,140,280,463,21,305,134,99,178,11,98,84,168,336,160,320,128,256,265],X=C.reduce((a,b)=>a^b,0);
+for(let p=0;p<20;p++){
+ const A=C.filter((_,j)=>j!==p),S=new Set(A),base=check(A);
+ if(base.r!==8||base.E.length!==28)throw Error('puncture');
+ for(let i=0;i<19;i++)for(let x=1;x<512;x++)if(!S.has(x)){
+  const B=A.slice();B[i]=x;const r=check(B).r;
+  if(r!==((x===C[p]||x===X)?8:7))throw Error([p,i,x,r]);
+ }
+}
+```
