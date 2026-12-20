@@ -32,3 +32,19 @@ with out-of-range binomial coefficients zero. This equals e^(−μ) μ²/(2K)+O(
 At fixed positive μ the limiting F″ for complete bipartite compatibility is e^(−μ)(μ²/4−1/2); for two cliques with or without the matching it is e^(−μ/2)/2−e^(−μ). Thus the first quota bias switches from positive to negative at √2 versus 2 log 2. In the narrow interval (2 log 2,√2), the two cores have **opposite** quota bias despite equal limiting mean forbidden-pair counts. This compares each core to its own moving, distinct-label Poisson forecast. It does not compare either with a model of prime adjacency.
 
 Numerical replay of the hypergeometric recurrence at N=400, 10,000, 250,000, 4,000,000, K=2√N and μ=1,2,3 gave corrected residuals of order 1/N in both cores. At N=4,000,000 and μ=2 the uncorrected shifts were about −1.015e−4 and −7.287e−5; the corrected residuals were −1.123e−8 and −8.820e−9 respectively. These checks are illustrations; the bound above does not depend on them.
+
+## Isolated fourth-order differences and a full-matching cancellation
+
+If two compatibility cores differ in their allowable subset counts at just order h≥2, and by B at that order, their exact rebuild difference is
+`B C(N−K,r−h)/C(N,r)`. The distinct-label Poisson difference G is proportional to e^(−μ) μ^h; consequently G″/G = ((μ−h)^2−h)/μ². For fixed h and positive μ in a compact interval, the relative quota correction to the difference is therefore
+
+    −(a/2) ((μ−h)^2−h) + O(δ²).
+
+The relative error follows from the same uniform bound applied before multiplying by B/C(K,h); it does not require the absolute difference to be bounded away from zero. At order four the quota boosts a positive difference for 2<μ<6, and suppresses it for positive μ outside [2,6], away from the endpoints. This applies to the [contracted matching-overlap statistic](https://github.com/eliottcassidy2000/math/blob/9df3562ea0f8b7674e1229760ca93eb8d60f532b/research/littlewood-selector-matching-overlap-fourth-order-fixed-quota.md). It also applies to independent-vertex blowups of the [rook versus Shrikhande comparison](https://github.com/eliottcassidy2000/math/blob/64cad8b2f313fbbc01e0b213aaf28999e5819c7d/research/gilbreath-finite-selector-clique-readout-ladder.md): each base j-clique has exactly b^j lifts for blowup factor b, and these graphs have no clique above order four.
+
+For the [sharp edit envelope's perfect matching](https://github.com/eliottcassidy2000/math/blob/83c54f3240706614837f817a3b6c5151ad8e37e8/research/erdos-gilbreath-selector-sharp-fixed-quota-edit-envelope.md) on the *whole* population (even N), the above small-core regime is not needed. The no-hit probability A is a product with factors (N−2i)/(N−i), 0≤i<r. With t=r/√N bounded, Taylor expansion gives
+
+    log A = −t²/2 + t(1−t²)/(2√N)
+                  + (3t²/4−7t⁴/12)/N + O(N^(−3/2)).
+
+Indeed the first three terms in each log factor are −i/N −3i²/(2N²) −7i³/(3N³), and the remainders sum to O(r^5/N^4). At r=√N (on even squares), the entire N^(−1/2) term cancels. The maximal hit probability is `1−exp(−1/2)−exp(−1/2)/(6N)+O(N^(−3/2))`. At r=512, N=262144, the exact recurrence gives approximately 0.3934689539099814, just 3.86×10^(−7) below the leading limit.
