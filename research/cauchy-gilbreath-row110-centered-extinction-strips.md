@@ -6,9 +6,9 @@ On the first 262,144 consecutive prime half-gaps starting at 3 (ending at prime 
 
 Write A(r,i) for the reference difference triangle and q=2i+r for its centered coordinate. At row r+1 a cell's parents have centered coordinates q−1 and q+1. For one candidate change, run the exact difference rule only on children of sites where the altered and reference values differ. Use reference values at all unchanged parents. Once a row agrees everywhere, all later rows agree. Record the closed interval [L,R] of centered coordinates of **changed sites**, across all rows before agreement; it includes the changed raw site. Only occupied sites before extinction matter, not the whole depth-110 cone.
 
-If such intervals for distinct gates have at least 3 between their closest endpoints, no gate can read two live parents from distinct changes in the same generation. Induction gives the combined actual value: at each site use the appropriate individual altered value if one exists, and the reference otherwise. This works for all subsets simultaneously and for multiple alternatives per site, by taking the enclosing interval over the alternatives. We restrict raw positions to j≥110 and j<N−110 here; the light cone of every such change misses the pre-seed left boundary. Then the original prime-2 leading wall follows by |1−2a|=1 when its half-gap neighbor a is 0 or 1. The exact common seed also carries through the rest of the finite replay.
+If such intervals for distinct gates have at least 3 between their closest endpoints, no gate can read two live parents from distinct changes in the same generation. Induction gives the combined actual value: at each site use the appropriate individual altered value if one exists, and the reference otherwise. This works for all subsets simultaneously and for multiple alternatives per site, by taking the enclosing interval over the alternatives. We restrict raw positions to j≥110 and j<N−110 here; the light cone of every such change misses the pre-seed left boundary. Then the original prime-2 leading wall follows by |1−2a|=1 when its half-gap neighbor a is 0 or 1. The exact common seed also carries through the rest of the finite replay. The observed seed in fact becomes binary at row 112; row 128 is the cap-and-lane deadline.
 
-For interval [L,R], weighted interval scheduling takes the best earlier choice with right endpoint at most L−3. All alternatives at a single raw site share its time-zero address, so at most one alternative menu is selected there. The optimization is exact **within this separated centered-interval criterion**; there may be considerably larger feasible families with overlapping intervals or multi-gap sum observations. The published replay uses actual prime gaps to find the favorable menus. To check a supplied certificate without knowing which value occurred, choose a fixed reference member of each supplied menu (e.g. its minimum) and verify its single-site changes and disjoint strips. The same superposition proof applies. Indeed switching the reference inside each certified strip does not move changes outside it.
+For interval [L,R], weighted interval scheduling takes the best earlier choice with right endpoint at most L−3. All alternatives at a single raw site share its time-zero address, so at most one alternative menu is selected there. The optimization is exact **within this separated centered-interval criterion**; there may be considerably larger feasible families with overlapping intervals or multi-gap sum observations. The published replay uses actual prime gaps to find the favorable menus. To check a supplied certificate without knowing which value occurred, choose a fixed reference member of each supplied menu (e.g. its minimum) and verify its single-site changes and disjoint strips. The same superposition proof applies. Indeed switching the reference inside each certified strip does not move changes outside it. The replay now checks each of the three banks again with all band coordinates filled by their lower values, rechecking each allowed replacement against that common reference and its original strip.
 
 | Coarse observation restricted to selected position | Coarse positions | Of these with 3 choices | Latest single-edit extinction |
 |---|---:|---:|---:|
@@ -86,6 +86,17 @@ function run(N=262144,D=110){
  let next=A[D];
  for(let r=D;r<128;r++){if(next[0]>1)throw Error("late wall");const b=new Uint16Array(next.length-1);for(let i=0;i<b.length;i++)b[i]=Math.abs(next[i]-next[i+1]);next=b;}
  if(next.some(x=>x>1))throw Error("row 128 not binary");
+ const genuine=A[0].slice(), seed=A[D].slice();
+ for(const packOne of pack){
+  A[0]=genuine.slice();
+  const publicMenus=packOne.map(([j,x,ys,r,l,h])=>[j,[x,...ys].sort((a,b)=>a-b),l,h]);
+  for(const [j,ys] of publicMenus) A[0][j]=ys[0];
+  for(let r=1;r<=D;r++){const old=A[r-1], b=A[r]; for(let i=0;i<b.length;i++)b[i]=Math.abs(old[i]-old[i+1]);if(b[0]>1)throw Error("blind wall");}
+  if(A[D].some((v,i)=>v!==seed[i]))throw Error("blind seed");
+  let right=-Infinity;
+  for(const [j,ys,l,h] of publicMenus){if(l-right<3)throw Error("strip gap");right=h;
+   for(const y of ys.slice(1)){const [dead,L,R]=die(j,y);if(!dead||L<l||R>h)throw Error("blind local check");}}
+ }
  return {N,D,last:p.at(-1),lane,wall,alone,both,counts:pack.map(k=>[k.length,k.filter(x=>x[2].length===2).length,Math.max(...k.map(x=>x[3]))]),sample:pack.map(p=>p.slice(0,5)),take:pack};
 }
 const r=run();
@@ -93,3 +104,5 @@ const want=[[36619,0,64],[24629,24629,68],[31649,23083,64]];
 if(r.last!==3681151||r.lane!==1||JSON.stringify(r.counts)!==JSON.stringify(want))throw Error(JSON.stringify(r.counts));
 console.log({last:r.last,lane:r.lane,counts:r.counts,alone:r.alone,both:r.both});
 ```
+
+For a stricter observation menu, retain 1 and 2 exactly and use only the fixed four-wide bins beginning at 3, 7, 11, …, plus parity. The same centered-strip method certifies 29,700 independently coarsened sites, with last selected extinction at row 61. This comparison is not a new record for fixed bins.
