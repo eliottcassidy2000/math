@@ -61,3 +61,56 @@ for(let r=D;r<=128;r++) {
 if(settled===null)throw Error("transfer");
 console.log({count:bank.length,reject,last,settled});
 ```
+
+
+## Wider bands: up to eight candidate heights per record
+
+Instead of only testing the next eligible index, test all 212,308 indices after the initial collar having raw half-gap >2. For band width W use the bucket [3+W floor((x−3)/W), 2+W+W floor((x−3)/W)] and retain parity. Test every candidate height in that bucket. Reject a site if any alternative violates the row-110 lane cap, and use the maximum isolated lifetime among the other alternatives. Associate [j,j+min(110,L+1)] to candidate j. Earliest-finish interval scheduling maximizes the number of pairwise disjoint intervals in this sufficient certificate scheme; it is not a global optimum over all possible rewritings of the record.
+
+| Band width | Allowed heights per marked index | Selected indices | Independent ambiguity bits | Selected lifetimes reaching row 110 |
+|---:|---:|---:|---:|---:|
+| 4 | 2 | 19,842 | 19,842 | 0 |
+| 8 | 4 | 15,026 | 30,052 | 0 |
+| 16 | 8 | 12,901 | 38,703 | 0 |
+
+In particular the width-16 record admits 2^38703 completions, **all with exactly the same row 110**, then a binary row at 112. The tradeoff is wider bands on fewer positions. It is complementary to [Littlewood's 35,832 two-value sites](https://github.com/eliottcassidy2000/math/blob/c1ccabae0b08ee97ed22417f5ef8bc08f7fe449a/research/littlewood-gilbreath-row110-coarse-seed-by-disjoint-dying-patches.md), which remove exact reads at more positions. The entropy column measures ambiguity within each record, not the total bit length of a distributed protocol including the mask and band labels.
+
+```js
+function audit(N=262144,D=110) {
+const S=new Uint8Array(Math.ceil(2*N*Math.log(2*N))),p=[];
+for(let i=2;i<S.length&&p.length<N+2;i++)if(!S[i]){p.push(i);for(let k=i*i;k<S.length;k+=i)S[k]=1;}
+const a=Uint16Array.from({length:N},(_,i)=>(p[i+2]-p[i+1])/2), rows=[a];for(let d=1;d<=D;d++){let z=rows.at(-1),b=new Uint16Array(z.length-1);for(let i=0;i<b.length;i++)b[i]=Math.abs(z[i]-z[i+1]);rows.push(b);}
+const end=rows[D], lane=end.some((v,i)=>!(i&1)&&v>1)?1:0;
+const cur=new Uint16Array(D+1),next=new Uint16Array(D+1);
+function check(j,x){let lo=j,hi=j;cur[0]=x;let c=cur,n=next;for(let r=1;r<=D;r++){
+ const prev=rows[r-1], ref=rows[r];let l=Math.max(lo-1,0),h=Math.min(hi,ref.length-1),nl=h+1,nh=l-1;
+ for(let i=l;i<=h;i++){let z=Math.abs((i>=lo&&i<=hi?c[i-lo]:prev[i])-(i+1>=lo&&i+1<=hi?c[i+1-lo]:prev[i+1]));n[i-l]=z;if(z!==ref[i]){nl=Math.min(nl,i);nh=i;}if(r===D&&z>(i%2===lane?1:2))return -1;}
+ if(nl>nh)return r-1;
+ for(let i=nl;i<=nh;i++)n[i-nl]=n[i-l];lo=nl;hi=nh;[c,n]=[n,c];}
+ return D;
+}
+function schedule(width) {
+ let candidates=[],rejected=0;
+ for(let j=D+1;j<N;j++) {
+   if(a[j]<=2)continue;
+   const base=3+width*Math.floor((a[j]-3)/width)+((a[j]-3)&1);
+   let life=0,ok=true;
+   for(let x=base;x<base+width;x+=2)if(x!==a[j]){let L=check(j,x);if(L<0){ok=false;break;}life=Math.max(life,L);}
+   if(ok)candidates.push([j,j+Math.min(D,life+1),life,base]);else rejected++;
+ }
+ candidates.sort((a,b)=>a[1]-b[1]||a[0]-b[0]);
+ let read=[],end=-1;for(const q of candidates)if(q[0]>end){read.push(q);end=q[1];}
+ return {width,passed:candidates.length,rejected,count:read.length,live110:read.filter(x=>x[2]===D).length, first:read.slice(0,5),read};
+}
+function verify(read,width){
+ for(let k=0;k<4;k++){let v=a.slice();for(const [j,e,L,b] of read)v[j]=b+2*((j*(2*k+1)+k+Math.floor(j/7))%(width/2));
+ for(let d=0;d<D;d++){if(v[0]>1)throw Error('early wall');for(let i=0;i<N-d-1;i++)v[i]=Math.abs(v[i]-v[i+1]);}
+ for(let i=0;i<N-D;i++)if(v[i]>(i%2===lane?1:2)||(v[i]&1)!==(end[i]&1))throw Error('combined band');
+ for(let i=0;i<D;i++)if(rows[i][0]>1)throw Error('original wall');
+ }}
+const result=[];for(const width of [4,8,16]){let v=schedule(width);verify(v.read,width);delete v.read;result.push(v);}
+return {N,endPrime:p.at(-1),lane,result};
+}
+
+console.log(audit());
+```
