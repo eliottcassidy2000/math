@@ -17,3 +17,12 @@ Take one cyclic de Bruijn word of period M, so each window label occurs exactly 
 Except for the last gap, the evenly spaced starts give a geometric progression of ages with common gap J. The last gap has an added remainder r=M−KJ<J. At an ordinary position e=bJ+j, 0≤b<K, 0≤j<J, the progression agrees with the ideal one for its first b+1 terms; subsequent terms are translated by r. After multiplication by M the pointwise error relative to the ideal late density M(1−q)q^j/[K(1−q^J)] is O_(c,τ)(q^((b+1)J)+q^M). Its average over all ordinary positions tends to zero, since q^J→exp(−τ/c)<1 and K→∞. The exceptional r positions have fraction O(1/K) and bounded normalized density, hence do not affect limiting TV.
 
 Under a uniform index, j/J is asymptotically uniform on [0,1]. The late density is therefore x exp(−xu)/(1−exp(−x)), with x=τ/c. Integrating the positive excess over 1 up to its single crossing gives V(x); expansion gives the small-x result. All tapes here are constructed binary or block words, with no claim of prime attainment.
+
+## Exact limiting excess of this mesh
+
+The early measure is asymptotically supported on a set of vanishing uniform mass: stop at L−floor(√L), when the common entrance still prescribes at least √L symbols. The omitted √L early steps have mass O(L^(-1/2)). The normalized late density is uniformly bounded for fixed c,τ, so the late measure of those early cylinders is negligible. Consequently the full construction has exact limiting TV
+    
+    1−e^(−τ) + ∫_0^1 (B exp(−xu)−1)_+ du,
+    x=τ/c,  B=e^(−τ)x/(1−e^(−x)).
+
+When B≤1 the extra integral vanishes, recovering [Gauss's independent cap criterion](https://github.com/eliottcassidy2000/math/blob/2c3125ef074e938c56065ecb829b287b92d5d25f/research/gauss-gilbreath-critical-tape-bank-constant-bounds.md), now allowing equality. When B>1 the crossing is strictly inside (0,1), since B exp(−x)<1. The extra integral is exactly (B−1−log B)/x. Thus the mesh resolves its own finite-intensity curve, not just its threshold for matching the unrestricted optimum. Other banks may still improve the curve below the cap.
