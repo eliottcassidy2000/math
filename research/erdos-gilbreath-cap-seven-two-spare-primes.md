@@ -1,0 +1,46 @@
+# Two spare primes, not one, remove the cap-seven phase lock
+
+Keep the eleven odd primes through 37 and the 96 full guard endpoints from the [cap-seven nine-run census](https://github.com/eliottcassidy2000/math/blob/fe832e901e46fc03ecc4e1abc77b1a5cd558006a/research/erdos-gilbreath-cap-seven-adjacency-guard-exact-37.md). Allow every step to change the residue at just one prime, require that all marks stay safe, and never expose an unmarked hole. Supplement the wheel by freely chosen odd primes greater than 37, with each extra prime starting and ending on a residue that covers no site. The exact minimum number of extra primes needed to connect all the original guards is **two**. Any two distinct primes greater than 55 work.
+
+## One prime is not enough
+
+For added primes 41, 43, 47, 53, 59, enumerate all paths with full coverage throughout, starting at the original 96 guards with the helper idle. The counts of original endpoints in the respective components are:
+
+| Helper | Original endpoints in each component |
+|---|---|
+| 41 | 54, 28, 5, 4, 3, 2 |
+| 43, 47, 53, 59 | 54, 28, 7, 5, 2 |
+
+There is always an idle residue: at most 56 distinct site offsets are present, and for the small primes an idle residue can be verified directly. In the replay any mark-safe helper phase can serve as the endpoint reference because at a full original guard, the helper phase can change freely; in particular the code need not search for the idle residue.
+
+For every p>55, all the even offsets in [0,110] are distinct mod p: a nonzero even multiple of odd p is at least 2p>110. Therefore an allowed helper row is one named hole or the empty set. Every such row exists, and any extra empty rows are interchangeable and connected by a single helper edit at any place where they are allowed. Quotienting these redundant rows reduces every larger single-helper graph to the same graph as for 59. It follows that no single added prime works, even without a bound on its size.
+
+## Two suffice by a buffer construction
+
+Use the [one-hole paths](https://github.com/eliottcassidy2000/math/blob/ebf4f4d380cb667e32443563455095759b83bbff/research/erdos-gilbreath-cap-seven-one-hole-reconfiguration.md) connecting the 96 full guards. At any intermediate state, assign one helper to whatever hole the original bank misses. Before changing a prime in that original bank, use the idle helper to guard the next hole if it is different. Then change the original prime and release the helper that is no longer needed. At most one helper is active between simulated steps. All these helper assignments exist because the two added primes are greater than 55. No intermediate state exposes a hole. The proof uses the named offsets rather than treating the one-hole budget as an anonymous tally.
+
+Append this to the [guard census](https://github.com/eliottcassidy2000/math/blob/fe832e901e46fc03ecc4e1abc77b1a5cd558006a/research/erdos-gilbreath-cap-seven-adjacency-guard-exact-37.md) to replay the single-helper lower bound:
+
+~~~js
+function helper(data,marks,holes,p){
+ const ps=data[0][2].map(v=>v[0]).concat(p), U=(1n<<BigInt(holes.length))-1n;
+ const B=ps.map(q=>new Map(Array.from({length:q},(_,a)=>a).filter(a=>marks.every(h=>(a+h)%q)).map(a=>[a,holes.reduce((z,h,i)=>(a+h)%q===0?z|(1n<<BigInt(i)):z,0n)])));
+ const roots=data.map(x=>x[2].map(v=>v[1]).concat(B.at(-1).keys().next().value));
+ const key=s=>String.fromCharCode(...s), idx=new Set(),rs=new Set(roots.map(key)), stats=[];
+ for(const root of roots){if(idx.has(key(root)))continue;const Q=[root];idx.add(key(root));let guards=0;
+ for(let i=0;i<Q.length;i++){
+ const s=Q[i],M=s.map((v,j)=>B[j].get(v));guards+=rs.has(key(s));
+ const L=[0n],R=[0n];for(let j=0;j<ps.length;j++){L.push(L.at(-1)|M[j]);R.push(R.at(-1)|M[ps.length-1-j]);}
+ for(let j=0;j<ps.length;j++){
+ const left=U&~(L[j]|R[ps.length-j-1]);
+ for(const [v,m] of B[j])if((left&~m)===0n&&v!==s[j]){
+ const x=s.with(j,v),k=key(x);if(!idx.has(k)){idx.add(k);Q.push(x);}
+ }}}
+ stats.push([guards,Q.length]);}
+ return stats.sort((a,b)=>b[0]-a[0]);
+}
+const D=[...phases].map(([n,s])=>[String(n),"",s]);
+for(const q of [41,43,47,53,59]){const got=helper(D,r.marks,r.holes,q).map(([g])=>g).join(",");if(got!==(q===41?"54,28,5,4,3,2":"54,28,7,5,2"))throw Error(q+":"+got);console.log(q,got);}
+~~~
+
+This is a statement about CRT phase paths, not about the primality of starts along them.
