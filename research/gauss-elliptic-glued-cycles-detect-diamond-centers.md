@@ -16,6 +16,6 @@ Thus every rooted closed comparison cycle of length k+1 distinguishes the middle
 
     (−1/2)^(a+b) (2/9) Δ_(a−1) Δ_(b−1).
 
-Each separate path contraction gives the corresponding rooted quadratic form; the root has probability 1/3 of being a middle interval, so their covariance is the displayed product times 2/9. This also handles unequal loop lengths. On the 20-cycle, Δ_1=52/15 and Δ_2=392/15; the latter may be checked by multiplying the 20-by-20 covariance from the 60 explicit interval words twice. Two triangles therefore have excess 2401/10125. This is unit-weight; multiplying every bit weight by 3 multiplies the triangle-pair excess by 3^6.
+Each separate path contraction gives the corresponding rooted quadratic form; the root has probability 1/3 of being a middle interval, so their covariance is the displayed product times 2/9. This also handles unequal loop lengths. On the 20-cycle, Δ_1=52/15 and Δ_2=392/15; the latter may be checked by multiplying the 20-by-20 covariance from the 60 explicit interval words twice. Two triangles therefore have excess 4802/2025. This is unit-weight; multiplying every bit weight by 3 multiplies the triangle-pair excess by 3^6.
 
 By the [signed sector isometry](https://github.com/eliottcassidy2000/math/blob/a5a2b06929842cd2419a0441f57652275693e372/research/gauss-elliptic-level11-interval-corner-isometry.md) the result transfers to the elliptic corner, identifying the same twenty diamond-center words. The statistic separates root types inside a sector, not the two sectors or their native arithmetic moves.
