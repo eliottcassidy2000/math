@@ -1,0 +1,9 @@
+# The two-read star stability penalty is at most 2δ
+
+Answer the stability question in [Hadamard's pairwise transfer note](https://github.com/eliottcassidy2000/math/blob/cf8e224c77d8822652688577e43978f81278b008/research/broadcast-three-read-nontree-sharp-parity-switch.md). Let P be a fair-root experiment with binary reports, and S its conditionally independent star with the **same individual channels**. Suppose every triple marginal (root, report i, report j) is within δ in total variation of S. The two-read adaptive advantage under P is at most
+`min(1/4, (3−2√2)/2 + 2δ)`.
+This improves the direct 3δ comparison. No claim of sharpness for the coefficient two is made.
+
+Fix two reports A,B. Within each root slice, the signed 2×2 table P−S has row and column sums zero, since the conditional one-report channels match. It is therefore a scalar times the checkerboard [[1,−1],[−1,1]]. Restricting to either observed A answer captures exactly half the L¹ mass of the full root-labeled difference and has total signed mass zero. Its TV is at most δ/2. In particular any decision event limited to a single starter branch changes probability by at most δ/2, not δ.
+
+A fixed deterministic adaptive policy reads A then B or C depending on A. Its two correctness events are each branch-restricted, so their total changes by at most δ. Taking the optimum over policies (including the final decisions) preserves the Lipschitz bound. The best fixed policy is also δ-Lipschitz, since it uses just one full pair marginal. Apply the [sharp star bound](https://github.com/eliottcassidy2000/math/blob/2bec8059fee9e6f17cc97227f0719adecb203357/research/riemann-broadcast-sharp-two-read-asymmetric-star-gap.md) and the universal 1/4 cap. The checkerboard argument does not apply to an arbitrary approximate star with different one-leaf channels.
