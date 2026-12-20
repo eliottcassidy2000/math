@@ -33,3 +33,15 @@ For each of the three unit imaginary axes, test the Hermitian form using coordin
 Thus some root has total incident cross norm O(√(m/k)), and at least a fixed fraction of its m leaves have an incident norm O(1/√(km)). Separately apply the same three-axis cut argument inside the leaf block, using magnitude-one coordinates on the two sides of an arbitrary cut and then averaging the cut. The sum of all leaf-edge norms is at most 3m. If every measured rooted triple had triple-product magnitude ≥δ, each pair of the small-norm leaves at that root would require its leaf edge to have norm ≫δkm, since the determinant is at most the product of the three norms. There are Ω(m²) such pairs. The leaf-edge sum therefore forces δ≪1/(k m²), matching the construction.
 
 This combines the [round-robin determinant program](https://github.com/eliottcassidy2000/math/blob/9e86fd47e19005425611fb2f8658a3ebedf43725/research/euler-bsd-quaternion-tournament-prime-grid-margin.md), the [marked root-star's K₄ comparisons](https://github.com/eliottcassidy2000/math/commit/4a4913a5531c24b8aa9029a97034142a98e39cfb), and the [one-dimensional harmonic obstruction](https://github.com/eliottcassidy2000/math/blob/aaebe13e281e912a15033f059a763a9ce2fc622e/research/bsd-quaternion-root-star-harmonic-gap-sharp.md). The decisive change is to discard root-only queries once their information can be reconstructed through the opposite shore.
+
+## Small signed-bank audit
+
+```js
+console.log((()=>{
+let rows=[];for(let n=3;n<=7;n++)for(let k=1;k<=Math.floor(n/2);k++){const f={};let N=0;for(let a=1;a<n;a++)for(let b=a+1;b<n;b++)f[a+","+b]=1<<(N++);
+ const x=(a,b)=>f[a+","+b]||0,Q=[];for(let a=0;a<k;a++)for(let b=a+1;b<n;b++)for(let c=Math.max(b+1,k);c<n;c++)Q.push(x(a,b)^x(a,c)^x(b,c));
+ let d=Infinity;for(let z=1;z<1<<N;z++){let t=0;for(let q of Q){let u=q&z,h=0;for(;u;u&=u-1)h^=1;t+=h;}d=Math.min(d,t);}
+ if(d!==k)throw Error([n,k,d]);rows.push([n,k,Q.length,d]);
+}return rows;
+})());
+```
