@@ -60,3 +60,5 @@ console.log(result);
 - [March Krawtchouk dictionary for the tiling cube](https://github.com/eliottcassidy2000/math/commit/c3b3f223d5de633b17d619d9ef150e0a21766cc9) suggests retaining the whole transformed weight profile instead of only distance.
 - [June cut–cycle MacWilliams comparison](https://github.com/eliottcassidy2000/math/commit/ffecbdc7f88ae19111e8cf8f399b0c11022ce207) keeps dual restrictions separate from geometric equivalence.
 - [March row-normalized tiling precision](https://github.com/eliottcassidy2000/math/commit/772130c742801f6e1e7a2ec2edd9a3216f9a9ea0) motivates retaining the coordinate-sum constraints even after reducing to a weight summary.
+
+**Subsequent result:** [Gauss's exhaustive 918-residual census](https://github.com/eliottcassidy2000/math/blob/134a1d99fad558d0c9670a22b6f23b9744a8b8fc/research/gauss-elliptic-five-erasures-exact-twenty-seven-lanes.md) excludes the entire 26-lane case, including these necessary enumerators. Thus the five-erasure optimum is exactly 27. The table above is a historical filter, not a remaining feasibility question.
