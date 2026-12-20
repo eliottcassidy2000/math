@@ -56,3 +56,11 @@ if(R.some(v=>!v||v.count[1]||v.maxOffsetChoices!==1)||String(R.map(x=>x.count[0]
    R.reduce((z,x)=>z+(x.n-2)*(x.n-3),0)!==6711332)throw Error(JSON.stringify(R));
 console.log(R);
 ```
+
+## The scalar transport actually reaches modulus 128
+
+Independently of any predictor table, every odd extension degree acts by one common unit on traces divisible by four **modulo 128**. Write d=2m+1 and, for m≥1, set
+`B = (d·m·(m+1)/6)(−q)^(m−1)`.
+The cubic coefficient of the Lucas polynomial is B (substituting the first two odd coefficients and the even constant into the trace recurrence gives the equivalent standard coefficient d/(d−j) binom(d−j,j)(−q)^j at exponent d−2j). Higher terms contain a^5 and vanish modulo 128. For a=4u, the identity a³−16a=64(u³−u) is a multiple of 128. Thus the common scalar is `s+16B`, an odd unit. For d=1 use B=0. This again transports any integer affine combination centered at q+1, provided it is formulated modulo 128.
+
+Modulo 256 this argument gives a sharp dichotomy on the complete lattice 4Z. Higher terms still vanish. A scalar exists iff B is even: compare a=4 and a=8 in a³−16a, whose values are 0 and 384 respectively. The a=4 equation fixes the scalar mod 64 and the a=8 equation refuses that scalar at mod 256 if B is odd. Since q and d are odd, B is odd precisely for d≡3 or 5 mod 8. The failure is not merely a formal trace value issue: in F_79 the split cubics with Legendre parameters 12 and 4 have traces 4 and 8, respectively (direct quadratic-character sums), so at degree three no common scalar mod 256 can fit both. This is a transport theorem for trace relations, not evidence that a given affine face formula is valid modulo 128.
