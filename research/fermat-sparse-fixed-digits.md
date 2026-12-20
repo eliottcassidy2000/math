@@ -106,6 +106,10 @@ positions. The combined Pascal parity is
 \]
 Indeed the lower index must be a binary submask of the upper one.
 Each tested position must therefore have zero mismatch.
+Equivalently one may use \(\binom{N_1-1+M}{M}\bmod2\) as in
+the original test. If \(N_1\) is even, bit 0 creates a carry.
+Otherwise subtracting one clears just that bit and any other
+mismatch creates a carry.
 
 To certify a row it suffices to find the first positive time at
 which \(W_s(t)\bmod 2^w\) has support inside \(U\). The empty
@@ -135,17 +139,17 @@ keeps the population bound. The true pair satisfies the conditions
 because the Jacobi sign of 27 is negative.
 
 **FINITE-EXACT.** Even just the formal competitors
-\(2\le r\le m,\ a=0\) force 22 reads on the target transcript.
+\(2\le r<m,\ a=0\) force 22 reads on the target transcript.
 The second word is identical throughout this family. For the
 first word there are 33 potentially useful positions. The
 [lower-bound checker](../04-computation/experiments/fermat_sparse_fixed_lower.cpp)
-iterates the recurrence, keeping the 88,769 rows on which
+iterates the recurrence, keeping the 88,768 rows on which
 \(V_r\mathbin{\mathrm{xor}}1\) has weight at most seven.
 No twelve of the 33 positions can be omitted. For each row at
 least one position in its support must be read. An empty remaining
 support fails, a singleton forces a read, and otherwise the two
 children read or skip a chosen digit. This exhaustive search has
-151,373 nodes. The program also checks (1) directly throughout
+151,523 nodes. The program also checks (1) directly throughout
 the larger model. Since the reads on the target transcript must
 distinguish every competitor, the lower bound covers adaptive
 digit queries. It gives no lower bound for a different arithmetic
@@ -164,6 +168,15 @@ single mismatches at every useful bit of the first word, and
 the second family does the same for the other word. This is a
 statement about the information in the projected model. Additional
 bounds on actual prime divisors can remove the second family.
+
+**After the growing sieve.** The [stronger population bound](fermat-mask-at-one.md)
+at \(n=33\) gives \(r<m\). In the model \(1\le r<m,\ 0\le a<r\)
+the optimum below position 28 is now **26**, all at site 1.
+The word \(V_0=0\) is the only missing word with bit 1 zero.
+Every position from 2 through 27 can give a sole mismatch against
+1 with \(a=0\). The test in the linked proof uses exactly those
+positions. The lower bound of 22 below position 34 already uses
+this reduced family.
 
 ## Reproduction
 
@@ -219,10 +232,10 @@ sparse digit tests passed at all 31 block shapes
 <summary>Lower-bound output and SHA-256 checksums</summary>
 
 ```text
-obstructions 88769, search nodes 151373, optimum 22
+obstructions 88768, search nodes 151523, optimum 22
 
-ec0b201e9bfbe3fe3255d92844a12015584f4894b40e418cffbf8bcfd222054e fermat_sparse_fixed_lower.cpp
-1d7c5a672799be9add8f97c6d3f4ac72a322824f2a9805d4dc77cf8369348d63 stdout
+d780d1020de5a6f0516f14203df95dde77f484648ab558d36e94d92c29547c25 fermat_sparse_fixed_lower.cpp
+e96dbf809a5335cf972e6e3ab47ee1a4f090a70a040938c0de4ca9199e7c9316 stdout
 ```
 
 </details>

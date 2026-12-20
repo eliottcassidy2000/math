@@ -53,7 +53,7 @@ int main() {
         v=(3*v+1)&((Word{1}<<34)-1);
         const Word difference=v^1;
         require(!(difference & 2) && (difference & (useful^omitted)));
-        if (r<=m && weight(difference)<=7) edges.push_back(difference);
+        if (r<m && weight(difference)<=7) edges.push_back(difference);
     }
     require(!possible(useful,0,edges));
     std::cout<<"obstructions "<<edges.size()<<", search nodes "<<nodes
