@@ -21,6 +21,10 @@ For this branch all valid pairs have no shared absolute axis across the two trip
 
 The exact least positive cap for a fixed marked solution x,y is 1+2P+2(x+y). The union of doubled offsets is {±3P,4x±P,4y±P,−4(x+y)±P}. Since y≤√Q<P/2 while (x+y)²=Q+xy>P²/4, the exact upper and lower extrema are 3P and −P−4(x+y). Choosing the smallest positive center proves the cap. For fixed Q the cap increases with x in 0<x<y: x+y=(x+√(4Q−3x²))/2 has positive derivative there. Thus the best long-shift cap uses the *smallest* admissible x, opposite the unit branch, whose cap is 2+2√(4Q−3x²). This does not assert a minimum outside the specified shift family.
 
+## An unconditional infinite long-shift subfamily
+
+Take t≥2, h=6t²+1, x=2t and y=t(3t−1). Then Q=3t²(3t²+1)=(h²−1)/4, so the construction gives correction h, prime or composite, at exact marked cap 18t²+2t+3. The product structure here is (3t²)(3t²+1): the first factor is a ramified norm, the second is Q(t−1,t+1). This displays an infinite long-shift family without assuming any prime values of 6t²+1. Its first prime value on the valid parameter range is 97 at t=4.
+
 ## Replay and arithmetic bridge
 
 A direct integer discriminant test over 302 odd primes P≤2000 matched the count formula at each P. The first four valid primes are 73, 97, 127 and 151. For 73, Q=1332=2²·3²·37 and (x,y)=(18,24) gives the unique chart and exact chart cap 231:
