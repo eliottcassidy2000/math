@@ -1,6 +1,6 @@
 # The four-separated staircase stencil is the exact mixed adaptive optimum
 
-The [improved stencil](https://github.com/eliottcassidy2000/math/blob/db6055dcf5eda915d2ac00132f7e1a3f7af38162/research/gilbreath-staircase-four-read-improved-feedback-and-certified-search.md) attains slope **3/8+116/(15π²)**. [Euler's three-active opening theorem](https://github.com/eliottcassidy2000/math/blob/a57a690fa52d5982a92dde203467e91cca01c335/research/euler-staircase-four-read-three-active-exact.md) proves its optimality when no inactive name is read before the last step. Here the other branches are bounded: the same slope is the **unrestricted four-read adaptive optimum at one bulk location**, to first order in the small fine-clock bias. No strip search is needed.
+The [improved stencil](https://github.com/eliottcassidy2000/math/blob/db6055dcf5eda915d2ac00132f7e1a3f7af38162/research/gilbreath-staircase-four-read-improved-feedback-and-certified-search.md) attains slope **3/8+116/(15π²)**. [Euler's three-active opening theorem](https://github.com/eliottcassidy2000/math/blob/a57a690fa52d5982a92dde203467e91cca01c335/research/euler-staircase-four-read-three-active-exact.md) proves its optimality when no inactive name is read before the last step. Here the other branches are bounded: the same slope is the **unrestricted four-read adaptive optimum at one bulk location**, to first order in the small fine-clock bias, in units W|λ|/m with W=2x/(π√(1−x²)) the limiting squared active oscillator amplitude. No strip search is needed.
 
 ## Setup and reusable bounds
 
