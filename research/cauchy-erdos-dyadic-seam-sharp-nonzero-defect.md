@@ -55,3 +55,21 @@ for L in range(16):
 - [Summer factorial suffix carry automaton](https://github.com/eliottcassidy2000/math/commit/cb47e3be370e1e18826d663936d5e6b5c6a50bce): keep a carry state through a long suffix. Here retaining a small positive coordinate, rather than just zero/nonzero acceptance, exposes the 2/3 ratio.
 - [Autumn bounded-incomparability transfer contraction](https://github.com/eliottcassidy2000/math/commit/a10821a96a58547e0cd7c5496e380846dbc1eeac): isolate the contraction while the local word is fixed. Unlike uniform contraction, one repeat-run contracts the specific defect and an extra switch costs enough to lose extremality.
 - [Atlas: missed interaction](https://github.com/eliottcassidy2000/abstract-structures/blob/main/concepts/hidden-mixed-direction/README.md): retaining the scalar detects imbalance exactly, but the present bound quantifies the required precision. For a Gilbreath transfer, a binary distinction would still require an independent absolute scale or adjacency condition. The word count alone does not provide one.
+
+## The same minimizer for the actual side-mass imbalance at fine zoom
+
+[Shannon](https://github.com/eliottcassidy2000/math/blob/b9cada8995c95b1a149f7222ce1cca1d53c3307c/research/shannon-erdos-omission-sharp-near-balance-dyadic-gap.md) and [Gauss](https://github.com/eliottcassidy2000/math/blob/8d173abb547683bca0c7abf15d69564a52c57eec/research/gauss-erdos-omission-sharp-near-balance.md) independently give the closest word under other normalizations. [Hadamard's zoom calculation](https://github.com/eliottcassidy2000/math/blob/c2552af547cebac480b055e5250694243b73d0bb/research/hadamard-erdos-balanced-seam-common-zoom-and-mass-spectrum.md) identifies both column reads needed for normalization by the **actual total mass** at extra zoom k≥2. Let λ=(27/13)(2/3)^k. Write g=2u−3v+2w, b=16u+4v and a=4u+6v+4w for the common leading coefficient and the *sum* of origin coefficients, respectively. In a radius 2^(−m−k) around the seam, the absolute bias of left versus right (equivalently, the conditional expectation's absolute value for the sign of the side) is
+
+```
+|mass(R)−mass(L)| / (mass(R)+mass(L)) = 2λ|g|/(2b+λa).
+```
+
+At every m≥9 and every k≥2 the unique smallest positive bias is still at 1/2+3·2^(−m). Its exact value is
+
+```
+8λ t / [112/3 + 32t + λ(8+40t)],   t=(1/4)(2/3)^(m−4).
+```
+
+Indeed, after the final B in case 3 the output is proportional to (1,4t+2/3,4t), so the formula is strictly increasing in t. Elsewhere a nonzero normalized row score at least 4/23 gives bias at least λ(8/23)/(32+6λ), since b≤16 sum(x), a≤6 sum(x). Now λ≤12/13, t≤8/243 and 8t/(112/3)≤4/567 < (8/23)/(32+72/13). Hence no other case wins, uniformly even as k grows. The formula also applies to the absolute mass excess tested against any distance set after multiplying by its G-probability, since the full signed excess is a single multiple of G. This is not a claim about minima after **separately** normalizing each side to a probability law.
+
+The neighborhood asymptotic of [Weil](https://github.com/eliottcassidy2000/math/blob/15e00597e1d1791d4ff6f0878eb634f33d12c6c9/research/weil-erdos-balanced-seam-double-accumulation-tube-law.md) counts spatial proximity to exact zeros. The present statistic instead conditions on the carry measure at the candidate seam. The depth comparison therefore holds at common relative zoom and also among seams of a fixed m at any common absolute zoom h≥m+2; it does not identify the minimizer when varying m at fixed h.
