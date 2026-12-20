@@ -14,7 +14,7 @@ In particular the absolute remainder after this moving coefficient is O(8^(−2n
 
 On each open m-cell in [0,3], Q* has oscillation at most 8·(2/9)·8^(−m). On the part of the window before (after) c, replace Q*/8 by its corresponding limit at c; without a cut use its value at v. By the unit Lipschitz bound for positive part, the integrated error is at most (8/9)·8^(−m), and 3^(−m)≤9δ implies the asserted order. Integrate the two constant-height clipped ramps to obtain the formula. The refinement seam itself is not silent: Q*(1−)=2/9 and Q*(1+)=7/9. At v=1−λδ with 0<λ≤3 and sufficiently large n, the formula takes c=1 and b=λ/3, rather than extrapolating the last cell on the left.
 
-**Exact finite-resolution form.** For a step quantile having height q_0 at w=0 and successive heights q_j (already divided by 8) after cuts b_j, integrate on the half-line. The answer is (2/a) times q_0² plus the sum of the differences (q_j−ab_j)_+²−(q_(j−1)−ab_j)_+², each multiplied by 2/a. This is the telescoping endpoint rule, checked against direct piecewise integration on 1,800 integer-scaled ramp banks. The last ramp may be extended to the half-line as long as it is already zero at the endpoint of interest. Finite ternary digit truncation supplies certified height envelopes before integration. The formula keeps the signed cut position and adjacent heights; a histogram of heights alone does not locate the crossing.
+**Exact finite-resolution form.** For a step quantile having height q_0 at w=0 and successive heights q_j (already divided by 8) after cuts b_j, integrate on the half-line. The answer is (2/a) times the bracket consisting of q_0² plus the sum of the differences (q_j−ab_j)_+²−(q_(j−1)−ab_j)_+². This is the telescoping endpoint rule, checked against direct piecewise integration on 1,800 integer-scaled ramp banks. The last ramp may be extended to the half-line as long as it is already zero at the endpoint of interest. Finite ternary digit truncation supplies certified height envelopes before integration. The formula keeps the signed cut position and adjacent heights; a histogram of heights alone does not locate the crossing.
 
 This is a uniform result for the synthetic Ferrers transport boundary, not for prime adjacency or the actual Gilbreath row.
 
@@ -46,7 +46,7 @@ E(b) = 4 A(b)^2 ∫_0^(2q(b+)) (q(b+)−t/2)
 Then ∫_[l,r] H = ∫_[l,r] B + E(r)−E(l) + O(δ^(1+β)), with the slope kept exact in all three terms. For the full phase, the boundary heights are Q*(1+)=7/9 and Q*(1/3+)=7/72. The endpoint term starts as
 ```
 E(b) = δ A(b)^2 Q*(b+)^3/64
-       − (3/1024) κ δ² A(b)^2 Q*(b+)^4
+       − (9/1024) κ δ² A(b)^2 Q*(b+)^4
        + O(κ²δ³).
 ```
 The box test shifts the cut at each endpoint to the right; neither endpoint uses the left-hand height, and a separate wrap correction is not added again.
