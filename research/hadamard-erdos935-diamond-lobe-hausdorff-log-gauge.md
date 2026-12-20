@@ -1,6 +1,6 @@
 # The logarithmic Hausdorff gauge for common good lobe depths
 
-[Erdoğan's dimension computation](https://github.com/eliottcassidy2000/math/blob/f4de82c3733005cdcb05c75c1aa510a2cfa94b86/research/erdos-935-diamond-lobe-parameter-dimension-and-phase.md) yields dimension \(r/2\) for synchronized dyadic approximation of \(r\) lobe masses. The arithmetic approximation set has a sharper zero–infinity law on any prescribed set of sampled depths.
+[The preceding dimension computation](https://github.com/eliottcassidy2000/math/blob/f4de82c3733005cdcb05c75c1aa510a2cfa94b86/research/erdos-935-diamond-lobe-parameter-dimension-and-phase.md) yields dimension \(r/2\) for synchronized dyadic approximation of \(r\) lobe masses. The arithmetic approximation set has a sharper zero–infinity law on any prescribed set of sampled depths.
 
 Fix \(c>0\) and \(S\subset\mathbb N\). Let \(E\subset(0,1)^r\) be the vectors within sup-norm \(c2^{-2B}\) of the grid \(2^{-B}\mathbb Z^r\) for infinitely many \(B\in S\). With \(f_a(t)=t^{r/2}(\log(1/t))^{-a}\) as \(t\downarrow0\),
 \[
