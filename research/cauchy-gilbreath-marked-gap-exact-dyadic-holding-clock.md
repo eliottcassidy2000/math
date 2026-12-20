@@ -46,3 +46,36 @@ for(let d=1;d<=14;d++) verify(d);
 ```
 
 Compare the [prime-color four-lane code](https://github.com/eliottcassidy2000/math/blob/0ee24a9f561b4b657227ab3b04483162358c2f43/research/cauchy-gilbreath-depth51-four-lane-prime-parity-certificate.md), where wraparound also has to be justified before using a cyclic polynomial, and [Rule 172's ring fibers](https://github.com/eliottcassidy2000/math/blob/101b54ecc8606715ec1459143c717b00ae80cb94/research/fermat-rule172-ring-attractor-gap-fibers.md), where two distinct target conditions give different inverse fiber sizes. The holding clock here is synthetic and does not impose an actual-prime law.
+
+## Sampling the initial interior
+
+Keep the marks fixed at both ends. With a fair product interior, the first hold is exactly geometric with tail 2^(−k), except at dyadic d where it is truncated at d−1. For m≤s and m<d the divisibility subspace has codimension m, and the left coordinate takes both signs there (the polynomial (1+X)^m has constant term one). Conditioning the left coordinate to be one therefore still gives divisibility probability 2^(−m). Multiply by the conditional hold factor. At dyadic d the exceptional subspace for m=d is zero. The direction of the eventual split is fair even conditional on the holding time, since the final coin remains fair once the pre-split row and tick are known.
+
+For independent Bernoulli(p) **initial** interior and still fair **inverse** coins, there is a closed product at every power-of-two tick m≤s. Write L=d/m and q=1−2p. Then
+```
+P(T≥m) = (1−q^(L−1))/2 · ((1+q^L)/2)^(m−1).
+```
+In characteristic two, (1+X)^m=1+X^m. Divisibility means even parity in each of the m residue classes, of size L; the class of the left mark instead needs odd parity among its remaining L−1 free bits. At m=s the same product, multiplied by 2^(s−k), gives the tail for every k≥s. This does not assume the bias is stationary or that later holding clocks remain geometric under the fair initial law.
+
+The same disjoint classes give a fixed-weight count. For exactly w ones in the d−1 free positions, the number of eligible initial interiors at m is the coefficient of z^w in
+```
+((1+z)^(L−1)−(1−z)^(L−1))/2
+ · [((1+z)^L+(1−z)^L)/2]^(m−1).
+```
+Divide by binom(d−1,w) for the fixed-weight probability. This is the analog of keeping the initial weight explicitly in [Rule 172's weighted chamber census](https://github.com/eliottcassidy2000/math/blob/ff86005e013f60109f709895e40b7d6effdcabba/research/heraclitus-rule172-exact-finite-weight-tie-generating-function.md), but with independent parity classes rather than physical chambers. Replay: every marked mask through d=14, checking the product at bias 1/3 with exact weights.
+```js
+for(let d=1;d<=14;d++) {
+const s=d&-d;
+for(let m=1;m<=s;m*=2){
+ const count=Array(d).fill(0);
+ for(let x=1;x<1<<d;x+=2){
+ let y=0,w=0;for(let i=0;i<d;i++)if((x>>i)&1){y^=1<<(i%m);w++}
+ if(!y)count[w-1]++;
+ }
+ // Use Bernoulli(1/3), scaling all probabilities by 3^(d-1).
+ const observed=count.reduce((a,x,w)=>a+x*2**(d-1-w),0),L=d/m;
+ const expected=((3**(L-1)-1)/2)*((3**L+1)/2)**(m-1);
+ if(observed!==expected)throw Error([d,m,observed,expected]);
+}
+}
+```
