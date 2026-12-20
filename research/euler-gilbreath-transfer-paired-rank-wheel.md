@@ -1,0 +1,11 @@
+# A conditional one-transfer alias with the same prime-rank phase
+
+[Hadamard's one-transfer aliases](https://github.com/eliottcassidy2000/math/blob/f93c39f5970f5a122187131fa42564e29d4c1922/research/hadamard-gilbreath-one-transfer-beats-every-fixed-wheel.md) share every named wheel residue, but their separate prime-tuple realizations did not control relative prime rank. The conditional result can keep that marker too. For any wheel modulus M, any rank modulus R, and any prescribed integer J≥5 divisible by R, the prime-tuples conjecture gives arbitrarily far-out pairs of those windows whose starting primes are exactly J ranks apart. In particular their start indices agree modulo R, although the construction does not prescribe the common index class.
+
+Choose the two admissible patterns A and B from the linked proof and use their common admissible union at origin. Set k=J−5 and let P be a common multiple of M and every prime at most J+5. Choose k distinct bridge positions that are positive multiples of P above the end of A, then a multiple T of P strictly beyond all those positions and A. Take the common marked pattern
+
+    A  ∪  {the k bridge positions}  ∪  (T+B).
+
+It has J+5 offsets. For primes at most J+5, this union reduces to a subset of the old admissible union, since T≡0 and the bridge positions reduce to 0, already in A. For larger primes, its cardinality is less than the modulus. Thus the whole marked pattern is admissible, still has the common starting class modulo M, and corresponding positions in the two windows have the same wheel residues.
+
+Install CRT blockers for every unmarked position through the end of T+B, as in the linked proof. Because each blocking prime exceeds the full span, none hits a marked offset. Applying the prime-tuples conjecture once to the joint tuple in the resulting progression makes the entire marked list a block of consecutive primes infinitely often. Exactly five primes of A and k bridge primes precede the start of T+B within that block, giving the claimed rank difference. The fold values, orders, raw histograms and next gap come unchanged from the two original windows. All combinatorial and congruence parts are unconditional; realization is conditional, with no implication about the Gilbreath wall starting at 2.
