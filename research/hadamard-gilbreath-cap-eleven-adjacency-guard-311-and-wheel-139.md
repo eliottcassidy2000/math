@@ -4,7 +4,7 @@ Euler’s [span-1826 marked tape](https://github.com/eliottcassidy2000/math/blob
 
 **Complete guard.** The CRT phase below covers all 773 omissions without touching the 141 marks, using factors at most **311**. Thus if all the marked values are prime at any start above 311 in this progression, they are automatically consecutive. The reverse guard sends residue r to −1826−r modulo each prime. This improves the explicit [313 guard](https://github.com/eliottcassidy2000/abstract-structures/blob/ff7a9f6072ca35db2a542006ebb4ec8cf445dbbc/abstract-concepts/gilbreath-cap-eleven-small-prime-adjacency-guard.md), not its lower bound. The marked tape is admissible, and the guard preserves it at every prime dividing the progression modulus, so Dickson would imply infinitely many hits. No actual hit or new height exclusion is asserted.
 
-**Wheel through 139.** An explicit common phase covers 66 of the 122 holes. For the upper bound, partition the 19 primes from 53 through 139 into five banks. Their exact maximum union sizes are 14, 17, 16, 13 and 9, whose sum bounds the full union by 69 rather than the independent-prime capacity 76. Every phase therefore leaves at least 53 named holes requiring a factor above 139, and one phase leaves only 56. These are covering bounds, not counts of actual primes in the holes.
+**Exact wheel through 139.** The maximum coverage of the 122 holes is **66**, so at least **56** named holes still need a factor above 139, and this is sharp for that wheel. The 19 primes from 53 through 139 fall into five banks of exact local capacities 14, 17, 16, 13 and 9 (sum 69). To test a hypothetical coverage of 67, each bank can lose at most two spots from its own capacity. Keep only these near-maximal masks, then join them while charging both the local loss and the overlap with the running union. Their charges telescope exactly to 69 minus global coverage. No join fits budget two; budget three succeeds and the explicit partial phase P provides a second check. This is not a count of actual primes in the holes.
 
 Standalone exact replay (Node):
 
@@ -26,5 +26,29 @@ let sum=0;
 for(const [ps,claim] of G){let mx=0;const L=ps.map(masks);function go(i,s){if(i===L.length){mx=Math.max(mx,pc(s));return;}for(const t of L[i])go(i+1,s|t);}go(0,0n);ok(mx===claim,'group');sum+=mx;}
 ok(JSON.stringify(G.flatMap(([ps])=>ps).sort((a,b)=>a-b))===JSON.stringify(W.filter(([p])=>47<p&&p<=139).map(([p])=>p)),'partition');
 ok(P.every(([p,r])=>poss(p).includes(r))&&R.filter(h=>P.some(([p,r])=>(h+r)%p===0)).length===66,'partial');
-console.log({marked:Z.length,omitted:H.length,residual:R.length,through139:[66,sum],completeThrough:W.at(-1)[0]});
+
+const cutoff=(d)=>{
+  const banks=G.map(([ps,b])=>{
+    const seen=new Map(), L=ps.map(masks);
+    function read(i,s){
+      if(i===L.length){const n=pc(s);if(n>=b-d)seen.set(s,n);return;}
+      for(const t of L[i])read(i+1,s|t);
+    }
+    read(0,0n);
+    return [b,[...seen.entries()].sort((a,b)=>b[1]-a[1])];
+  }).sort((a,b)=>a[1].length-b[1].length);
+  function join(i,soFar,budget){
+    if(i===banks.length)return true;
+    const [b,L]=banks[i];
+    for(const [s,n] of L){
+      if(b-n>budget)break;
+      const charge=b-n+pc(s&soFar);
+      if(charge<=budget&&join(i+1,s|soFar,budget-charge))return true;
+    }
+    return false;
+  }
+  return join(0,0n,d);
+};
+ok(!cutoff(2)&&cutoff(3),'exact maximum 66');
+console.log({marked:Z.length,omitted:H.length,residual:R.length,through139:66,completeThrough:W.at(-1)[0]});
 ```
