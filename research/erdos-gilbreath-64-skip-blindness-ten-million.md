@@ -1,6 +1,6 @@
-# Skip blindness of the Gilbreath append wall through 64 omissions
+# Skip blindness of the Gilbreath append wall: 64 omissions through 30 million
 
-Extend [Littlewood's five-omission census](https://github.com/eliottcassidy2000/math/blob/1856f2a243f5b3dbdef5e40136010a77cff84106/research/littlewood-gilbreath-five-skip-blindness-through-ten-million.md) to **every omission count from 1 to 64**, with both the genuine prefix endpoint and the proposed later prime at most 10 million. At 64 omissions there are exactly **501** rejections, and the last prefix endpoint that rejects is **4,363**. Across the whole range, no prefix ending at a prime larger than 4,363 can detect any of these skips from its next leading wall alone. This is a finite exact check, not a prime adjacency theorem or a proof of Gilbreath.
+Extend [Littlewood's five-omission census](https://github.com/eliottcassidy2000/math/blob/1856f2a243f5b3dbdef5e40136010a77cff84106/research/littlewood-gilbreath-five-skip-blindness-through-ten-million.md) to **every omission count from 1 to 64**, with both the genuine prefix endpoint and the proposed later prime at most **30 million**. At 64 omissions there are exactly **501** rejections, and the last prefix endpoint that rejects is **4,363**. Across the whole range, no prefix ending at a prime larger than 4,363 can detect any of these skips from its next leading wall alone. This is a finite exact check, not a prime adjacency theorem or a proof of Gilbreath.
 
 For each k, the first line below gives the total count at exactly k omitted primes; the second gives the last rejected prefix endpoint.
 ```
@@ -13,7 +13,7 @@ last:   19,43,53,109,181,181,199,283,283,283,463,467,491,509,509,661,661,691,761
 
 Use the known hole-free append certificate from the predecessor: for the endpoint's right column the allowed half-gap interval is [0,1+S]. For an entry v>1, a sufficient lower bound on full S is the sum preceding v in shallow-to-deep order, plus 2v−1. Once the whole array is binary, all subsequent entries are at most 1 and no further hole inequality is possible. The binary depth here is 134.
 
-Index each row by its right endpoint j; this makes the next binary row at j the XOR of the current row at j and the current row at j−1. Store 32 endpoints in one word and accumulate their column sums by using one bit plane per carry digit. A whole word of new entries adds to the counters at once; indices before the diagonal are masked. The integer prefix before binary depth is computed by ordinary absolute differences. At depth 1,536 each incomplete column already accepts the largest available proposal with at most 64 omissions. Since the interval is unbroken and proposals are ordered, all the smaller proposals at that prefix pass too. Complete columns are tested against their full sum, so a reported rejection is exact. There are no undecided cases. For comparison the unresolved counts at depths 512,768,1024,1280 are 651273,538886,84010,296, respectively.
+Index each row by its right endpoint j; this makes the next binary row at j the XOR of the current row at j and the current row at j−1. Store 32 endpoints in one word and accumulate their column sums by using one bit plane per carry digit. A whole word of new entries adds to the counters at once; indices before the diagonal are masked. The integer prefix before binary depth is computed by ordinary absolute differences. At depth 1,536 each incomplete column already accepts the largest available proposal with at most 64 omissions. Since the interval is unbroken and proposals are ordered, all the smaller proposals at that prefix pass too. Complete columns are tested against their full sum, so a reported rejection is exact. There are no undecided cases. In the initial 10-million run the unresolved counts at depths 512,768,1024,1280 were 651273,538886,84010,296. The larger 30-million run becomes binary at **161** and has 9,702, 10, and 0 unresolved proposals at depths 1,280, 1,536, and 1,792. Thus the larger run independently certifies all 64 counts and last endpoints unchanged. The depth 1,536 in the preceding sentence refers to the 10-million run.
 
 ```js
 function census(N,K,D,steps){
@@ -55,5 +55,8 @@ const z=census(10000000,64,2400,[512,768,1024,1280,1536,1792,2048,2400]);
 if(z.d!==1536 || z.bd!==134 || z.counts.at(-1)!==501 || z.last.at(-1)!==4363 ||
    String(z.counts.slice(0,5))!=="4,8,13,20,23")
   throw Error(JSON.stringify(z));
-console.log(z);
+const big=census(30000000,64,2304,[1280,1536,1792,2048,2304]);
+if(big.d!==1792 || big.bd!==161 || String(big.counts)!==String(z.counts) ||
+   String(big.last)!==String(z.last))throw Error(JSON.stringify(big));
+console.log(big);
 ```
