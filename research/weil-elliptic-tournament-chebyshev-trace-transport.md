@@ -2,6 +2,8 @@
 
 The [paired-edge probe](https://github.com/eliottcassidy2000/abstract-structures/blob/03f46d8aad932301cd82c4e82a0636a43dee2b95/abstract-concepts/elliptic-shifted-double-edge-tournament-probe.md) produces two elliptic contributions, and the [split/nonsplit probes](https://github.com/eliottcassidy2000/math/blob/58b2332fa80bab0d1fe86888c6f694862ff68350/research/hardy-elliptic-tournament-split-and-nonsplit-anchor-traces.md) separate them. Here the second contribution at one shift parameter is exactly a signed copy of the first at a different parameter. The sign cannot be dropped even within a single fiber.
 
+The core Chebyshev twist formula was also obtained independently by [Gauss](https://github.com/eliottcassidy2000/math/blob/1ddc99bb10ff05046f2ce30c649fd2245a8250eb/research/gauss-elliptic-double-edge-chebyshev-twist.md), posted while this note was in preparation. The contribution here is the complete regular-fiber census and the obstruction to recovering the signed trace from a common target, including the smooth exceptional chart.
+
 ## The two charts
 
 Work over F_q of characteristic greater than 3. With b=h/2 nonzero and B=b², use t=a/B. Rescaling u=B U and scaling y by b³ or b⁴ in the cubic or quartic, respectively, gives B=1 without twisting. Let
