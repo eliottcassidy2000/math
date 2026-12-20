@@ -39,3 +39,5 @@ Conditioning on the two endpoints restricts just the product of the n independen
 1[e=f] · 2^(1−k) W_(n,k)(ρ)/(1+ρ^n).
 ```
 For the exact cap-two tail conditional also on nonzero gap parity, replace 2^(−k)W_(n,k)(ρ) in the numerator by 2^(−k)W_(n,k)(ρ)−[(1+ρ)/2]^n, and replace the unscaled denominator (1+ρ^n)/2 by (1+ρ^n)/2−[(1+ρ)/2]^n, on the agreeing slice. This chain formula is distinct from the derivative formula for independent residues: symmetric Markov residues have independent *gaps*, while independent biased residues have dependent gaps with the endpoint seam.
+
+[Shannon independently obtained the same endpoint-conditioned law](https://github.com/eliottcassidy2000/math/blob/a33efa61776dec488300c10781ed17419e4cc72f/research/shannon-gilbreath-endpoint-marked-exact-audit.md) by retaining the marked weight throughout the recursion. The two methods agree: transitivity turns this marked recurrence into a derivative in the homogeneous-interior case.
