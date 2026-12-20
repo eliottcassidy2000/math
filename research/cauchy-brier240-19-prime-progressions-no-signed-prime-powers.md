@@ -91,3 +91,41 @@ for(let s=1;s<1<<small.length;s++)if(pc(s)<=5&&minimal.every(m=>m&s))opt.push(sm
 if(count.join()!=="13568,6784"||minimal.length!==8||opt.join()!==chosen.join())throw Error("census");
 
 ```
+
+## The four mobile-order-40, eighteen-guard optima also qualify
+
+Apply the identical residue test to [Lagrange's four eighteen-guard constructions](https://github.com/eliottcassidy2000/math/blob/2132d6c87268197fc92961df5ad21bfcab64834f/research/lagrange-brier240-mobile-order40-eighteen-guard-optimum.md), with 61681 moved to minus/plus phases 18/38. Each of those four CRT progressions avoids prime powers on all four rays as well. The extra census has 2,240 singleton additive/sign hypotheses and 1,120 multiplicative ones, none surviving. Remarkably the combined inclusion-minimal refuter sets here are the **same eight** as in the additive nineteen-guard table, so the five-prime secondary set remains sufficient and uniquely minimum in the same proof menu. With [Shannon's eighteen-guard lower bound for the complete period-240 prime bank](https://github.com/eliottcassidy2000/math/blob/4d22ce18b3ec2628804d0fa02b4af55cded41402/research/shannon-brier240-global-eighteen-guard-optimum.md), these are prime-power-avoiding examples at the optimal **primary cover size for this period**. This does not assert primal-power avoidance for all eighteen-guard templates.
+
+```js
+function replayEighteen(R){const output=[],allClauses=new Set();
+const small=[3,5,7,11,13,17,31,41,61,97,151,241,257,331,673,1321], chosen=[3,7,31,151,1321];
+const norm=(x,p)=>(x%p+p)%p;
+function pow2(n,p){let x=1n,u=2n,k=BigInt(n),q=BigInt(p);for(;k;k>>=1n,u=u*u%q)if(k&1n)x=x*u%q;return Number(x);}
+const clauses=new Set(),count=[0,0];
+for(const [i,T] of R.entries()){
+ const rows=T,ps=rows.map(x=>x[0]);
+ if(rows.some(([p,d])=>240%d!==0||pow2(d,p)!==1))throw Error("period");
+ const c=rows.map(([p,d,a,b])=>norm((a===null?-1:1)*pow2((d-(a??b))%d,p),p)), V=rows.map(([p,d])=>Array.from({length:240},(_,n)=>pow2(n%d,p)));
+ const orbit=new Map();for(const q of ps)for(const p of small)if(q!==p){
+  const a=q%p,X=new Set([1]);for(let t=a;t!==1;t=t*a%p)X.add(t);orbit.set(q+":"+p,X);
+ }
+ for(const mul of [0,1])for(const s of [-1,1])for(let n=0;n<240;n++){
+  const val=ps.map((p,i)=>mul?Number((BigInt(c[i])*BigInt(V[i][n])+BigInt(s)+BigInt(p))%BigInt(p)):norm(c[i]+s*V[i][n],p));
+  const f=ps.filter((_,i)=>!val[i]);if(!f.length)throw Error("cover");
+  if(f.length!==1)continue;const q=f[0];
+  for(const e of (mul?[1]:[-1,1])){
+   const m=small.reduce((a,p,i)=>q!==p&&!orbit.get(q+":"+p).has(norm(e*val[ps.indexOf(p)],p))?a|1<<i:a,0);
+   if(!m)output.push([i,mul,s,n,e,q]);allClauses.add(m);if(!mul)clauses.add(m);count[mul]++;
+  }
+ }
+}
+
+const L=[...allClauses].filter(m=>![...allClauses].some(q=>q!==m&&(q&m)===q));
+const pc=x=>{let n=0;for(;x;x&=x-1)n++;return n;};let opts=[],k=Infinity;
+if(!output.length)for(let s=1;s<1<<small.length;s++)if(pc(s)<=k&&L.every(m=>m&s)){if(pc(s)<k){opts=[];k=pc(s);}opts.push(small.filter((_,i)=>s>>i&1));}
+return {counts:count,nonlocal:output.length,examples:output.slice(0,7),L:L.map(x=>small.filter((_,i)=>x>>i&1)),k,opts};
+}
+const rows18=[[[3,2,0,1],[7,3,null,1],[5,4,1,3],[31,5,null,2],[17,8,3,7],[11,10,5,0],[13,12,8,2],[151,15,null,9],[41,20,18,8],[241,24,7,19],[331,30,21,6],[61,60,26,56],[1321,60,14,44],[4562284561,120,78,18],[61681,40,18,38],[257,16,7,15],[97,48,15,39],[673,48,47,23]],[[3,2,0,1],[7,3,null,1],[5,4,1,3],[31,5,null,2],[17,8,3,7],[11,10,5,0],[13,12,8,2],[151,15,null,9],[41,20,18,8],[241,24,7,19],[331,30,21,6],[61,60,26,56],[1321,60,14,44],[4562284561,120,78,18],[61681,40,18,38],[257,16,7,15],[97,48,47,23],[673,48,15,39]],[[3,2,0,1],[7,3,null,1],[5,4,1,3],[31,5,null,2],[17,8,3,7],[11,10,5,0],[13,12,8,2],[151,15,null,9],[41,20,18,8],[241,24,7,19],[331,30,21,6],[61,60,26,56],[1321,60,14,44],[4562284561,120,78,18],[61681,40,18,38],[257,16,15,7],[97,48,23,47],[673,48,39,15]],[[3,2,0,1],[7,3,null,1],[5,4,1,3],[31,5,null,2],[17,8,3,7],[11,10,5,0],[13,12,8,2],[151,15,null,9],[41,20,18,8],[241,24,7,19],[331,30,21,6],[61,60,26,56],[1321,60,14,44],[4562284561,120,78,18],[61681,40,18,38],[257,16,15,7],[97,48,39,15],[673,48,23,47]]];
+const z=replayEighteen(rows18);
+if(z.nonlocal||z.counts.join()!=="2240,1120"||z.L.length!==8||z.k!==5||z.opts.map(x=>x.join()).join()!=="3,7,31,151,1321")throw Error(JSON.stringify(z));
+```
