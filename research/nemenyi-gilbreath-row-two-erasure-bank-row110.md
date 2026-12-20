@@ -152,3 +152,26 @@ while(u.some(x=>x>1)){
 if(late.length!==54920||B.selected!==18709||B.triple!==922||B.J.filter(x=>x[1].length===4).length!==230||
    local!==116648||maxMixed!==108||reset!==112)throw Error("mixed replay");
 ```
+
+## One-sided-frontier composition: 95,457 erased magnitudes
+
+[Heraclitus's fixed live-frontier list](https://github.com/eliottcassidy2000/math/blob/f8651349f3fd4f0d5a247b80c67cb445d0f87ee7/research/heraclitus-gilbreath-row110-one-sided-live-frontier-eight-gap-bank.md) has 10,109 eight-gap blocks, with 80,872 late sites. Reserving distance two around all those sites leaves **14,585** additional independent row-two palettes (728 ternary, 189 quaternary), for **95,457** coarsened exact magnitudes. On the mixed lower representative, 91,031 early local assignments pass, every scheduled late block passes the original live-frontier checker, maximum extinction is 110, and the exact common seed is binary by 112. This is the exact patch-composition check, not a count of queries saved at discovery time and not an improvement on the larger interval-based banks.
+
+```js
+// Use blindDP above, and Heraclitus's bank, decodeStarts, fixture with his fixed maskText.
+const starts=decodeStarts(maskText), late=starts.flatMap(s=>Array.from({length:8},(_,j)=>s+j)), lateSet=new Set(late);
+const B=blindDP(262144,late), raw=fixture(starts), early=new Map(B.J);
+for(const [i,A] of B.J)raw[i]=A[0];
+let checks=0;
+const F=(a,b,c)=>Math.abs(Math.abs(a-b)-Math.abs(b-c));
+for(let i=0;i<raw.length-2;i++)if(early.has(i)||early.has(i+1)||early.has(i+2)){
+ if(lateSet.has(i)||lateSet.has(i+1)||lateSet.has(i+2))throw Error("mixed");
+ const w=F(raw[i],raw[i+1],raw[i+2]);
+ for(const x of early.get(i)??[raw[i]])for(const y of early.get(i+1)??[raw[i+1]])for(const z of early.get(i+2)??[raw[i+2]]){
+  if(F(x,y,z)!==w)throw Error("early");checks++;
+ }
+}
+if(B.selected!==14585||B.triple!==728||B.J.filter(x=>x[1].length===4).length!==189||checks!==91031)throw Error("early bank");
+const v=bank(raw,starts);
+if(v.groups!==10109||v.marks!==80872||v.max!==110)throw Error("late bank");
+```
