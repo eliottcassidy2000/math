@@ -1,8 +1,8 @@
 # Explicit Hölder obstruction in the fair near-balance phase
 
 [Weil's BBA cylinder](https://github.com/eliottcassidy2000/math/blob/f280399c6af12280fa7f48a2532957fd306dd0ea/research/weil-erdos-near-balance-log-phase-nonconstant.md) proves oscillation. Its exact projective multiplier gives a power obstruction for the [fair counting phase](https://github.com/eliottcassidy2000/math/blob/b4f80bf0e5f6791be6e1390e9a8810930e13a0c9/research/gauss-erdos-omission-logperiodic-seam-spectrum-count.md): at the phase specified below it cannot be Hölder of any exponent strictly greater than
-`η = log(8)/log((5+sqrt(17))²/8) ≈ 0.889`.
-This is an upper bound on possible local regularity, not a matching estimate.
+`η = log(8)/log((5+sqrt(17))²/8) ≈ 0.888`.
+[Hadamard independently obtained the equivalent multiplier by taking two BBA blocks](https://github.com/eliottcassidy2000/math/blob/4a12b45cff592dc55dcc20857ca8f074fdc4d3bc/research/hadamard-erdos-fair-near-balance-log-phase-oscillates.md). This is an upper bound on possible local regularity, not a matching estimate.
 
 After A the ratio section is (t,s)=(t,1/6). The return BBA acts by the fractional linear map
 `f(t)=(2/3)(t+1/6)/(1+4t)`.
