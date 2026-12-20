@@ -50,3 +50,20 @@ if(best.join()!=='6')throw Error('marked repair');
 ```
 
 The Riesel minimization problem remains outside the proof: a smaller positive k not covered by this exact prime wheel, or an obstinate number without such a cover, is not ruled out.
+
+## Addendum: moving the marked origin changes the repair
+
+Apply the exact inversion-pair test to every one of the 48 odd CRT lifts (same p order throughout). Half the lifts need one fixed label bit and half need two; none has a fully inversion-invariant labeled hit vector. Listings below are the complete collections of optimal label sets in each family, not only one selected solution.
+
+| All optimal sets for a lift | Number of lifts |
+|---|---:|
+| {5} | 8 |
+| {7} | 8 |
+| {13} | 4 |
+| {17} | 4 |
+| {7,17} | 4 |
+| {5,7} | 8 |
+| {5,7} or {7,13} | 8 |
+| {7,17} or {7,241} | 4 |
+
+For replay, repeat the last six lines of the finite code for each k in rays, replacing 509203 with k and retaining all masks attaining the least population count. Changing the marked phase is geometrically just a rotation of the unmarked cycle, but it changes which fixed divisor probes are sufficient relative to conjugacy inversion. A universal bank for all 48 takes at least the four singleton-forced primes 5,7,13,17; those four contain an optimal repair at every lift, so four are also sufficient.
