@@ -6,6 +6,9 @@ Combine [Weil’s degree-(p−1) lag polynomial](https://github.com/eliottcassid
 
 where L(H)=H²(H²−1)² and Q(H)=(H²−1)^4+16H^4. The variable Q/L is exactly w+16/w for w=(h−1/h)². Its two geometric branch values, −8 and 8, have already been removed as the explicit quadratic and quartic. This is a local finite-field factorization, not a claim about rank.
 
+
+[Euclid independently proved the same dihedral factorization](https://github.com/eliottcassidy2000/abstract-structures/blob/ccaff5e4cdbf08d5152e4f731c71793b6185bbeb) and additionally normalized W_p(H) to P_p(H²) by Vandermonde. The fully split-octet count below keeps the separate rational-lift distinction explicit.
+
 ## Degree forces the exceptional quartic without a second trace computation
 
 The roots of W_p are smooth lags with supersingular Legendre parameters by [Auer–Top](https://arxiv.org/pdf/math/0106273) and Weil's result. The dihedral transformations h↦−h, 1/h, (h+1)/(h−1) preserve them, because the moves act by twists, isomorphisms or the named degree-two isogeny on the curve. A generic orbit has eight points: solve the quadratic for w and then the quadratic for h² on each w, taking both square roots. At w=−4 there are exactly two, with h²=−1. These are supersingular precisely for p≡3 mod4: their j is 1728 and on y²=x³−x the character sum cancels by negating x in that class; in the other class full rational two-torsion forces a point count divisible by four, unlike p+1. Here we use the standard criterion a_p=0 for supersingularity over a prime field p>3.
