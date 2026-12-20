@@ -22,6 +22,14 @@ The freely permuted tail at 55 is an independent Cartesian edge in both the regi
 
 The separate coherences are illustrated by [square versus hexagon](https://github.com/eliottcassidy2000/abstract-structures/blob/main/concepts/coherence-vs-cost/README.md): commuting the tail is a square and merely shuffles a move, whereas sorting inside a triple runs around a hexagon and changes the count to the seam. The named comparison tournament records these distinctions before an unlabelled quotient.
 
+## What the tournament median completion restores
+
+In the [70-vertex comparison-tournament completion](https://github.com/eliottcassidy2000/math/blob/ef8d37d9506a2a96de6275bf7b0a8246397347d1/research/hadamard-gold32-minimal-comparison-median-completion.md) (140 with the free tail), only the large block changes. It becomes the six-dimensional cube. The same entry/exit expression therefore works with the large-side factor replaced by `d(v(h),t)!`: every ordering of the differing comparison flips is now legal in that block. The shortest distance remains unchanged.
+
+The median completion gives **8,252** shortest cross routes across the 144 core pairs and **161,112** across the 576 tailed pairs. On the core its route count is strictly larger than the full permutohedron at 66 pairs, equal at 18, and smaller at 60. Thus this completion does not simply restore the missing permutohedron routes. It creates routes through cyclic tournaments but still excludes detours that leave the marked block architecture (even if those detours would be shortest in the permutohedron). The ratio to the ambient order count ranges from 1/3 to 40/9, both attained, and the tailed graph has the same extrema.
+
+The first replay below prints both the order and median statistics.
+
 ## Exact replay
 
 Orient edges toward the target by removing one inversion; count paths by a memoized sum. The first script uses only the block words and the two gates. The second reconstructs the full first relaxation from the published masks and repeats the same count. Expected summaries are the table above, with minimum relaxation fraction 1/3 at each start.
@@ -50,6 +58,13 @@ const dualSum=dual.reduce((a,x)=>a+x.g.filter(([b,c])=>b!==c).reduce((s,y)=>s+y[
 const best=dual.sort((a,b)=>{const z=x=>x.g.find(([b,c])=>b!==c)[2]/x.k;return z(b)-z(a)})[0];
 const minRows=rows.filter(x=>x.k*min.n===min.k*x.n);
 const out={...report,counts,dualSum,best,minRows,split:report.split};console.log(out);
+const fac=n=>n<=1?1:n*fac(n-1);
+const med=rows.map(x=>({...x,m:x.g.reduce((z,[b,c])=>{
+const u=nb(b).find(a=>S.includes(a)),v=nb(c).find(a=>L.includes(a));
+return z+f(u,a=>S.includes(a))(x.s)*fac(dist(v,x.t));},0)}));
+const bestMed=med.reduce((a,b)=>a.m*b.n>b.m*a.n?a:b), worstMed=med.reduce((a,b)=>a.m*b.n<b.m*a.n?a:b);
+const stats={sum:med.reduce((a,x)=>a+x.m,0),sum8:med.reduce((a,x)=>a+2*(x.d+2)*x.m,0),more:med.filter(x=>x.m>x.n).length,equal:med.filter(x=>x.m===x.n).length,less:med.filter(x=>x.m<x.n).length,bestMed,worstMed};
+console.log(stats);
 ```
 
 ```js
