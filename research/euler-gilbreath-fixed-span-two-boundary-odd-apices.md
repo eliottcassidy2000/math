@@ -1,0 +1,11 @@
+# Every odd apex survives with fixed span and fixed parity tape
+
+[Gauss's one-endpoint lift](https://github.com/eliottcassidy2000/math/blob/bbfee58fad70cf70ef08ff9f46e2c025a140851a/research/gauss-gilbreath-parity-lift-any-apex-sharp-cap.md) varies the span. This version keeps the span completely fixed. Let a parity word of length n≥3 have opposite first and last bits and odd Pascal apex. For any odd m≥1, there are positive lifts, all with the same span and cap m+1, attaining every odd apex from 1 through m. The cap is sharp for the largest apex by the first-difference bound.
+
+Put odd gaps at 1 and even gaps at m+1. This is the common baseline. Move both endpoints inward by the same even delta, 0≤delta≤m−1. One rises by delta and the other falls by delta, so the sum of the gaps is unchanged. Their parities also remain fixed.
+
+Until the final comparison the two perturbed boundary chains are disjoint. At each step they are compared only with the unperturbed interior, which after row one takes values in {0,m}. Every perturbation value is delta or m−delta, with parity determining which. The two inputs to the last comparison have opposite parity precisely because the Pascal apex is odd. Thus the final value is |m−2 delta|. As delta ranges over 0,2,...,m−1 these are all the odd numbers 1,...,m, each once: equality from opposite signs would require two even deltas summing to the odd number m. If the Pascal apex is even, this symmetric two-endpoint family gives zero instead.
+
+As a residue refinement, constrain delta to multiples of lcm(2,W). For a fixed starting value and modeled integer gaps equal to twice these half-gaps, the two endpoints stay fixed and all interior points retain their named residues modulo 2W. Precisely the distinct odd heights |m−2 delta| at those allowed deltas are then realized (not necessarily every odd height at that wheel). The construction does not keep the two endpoint *gap values* fixed, and makes no claim about consecutive-prime realizability.
+
+The fixed-span extension shows that a total first moment plus all Pascal parity observations still cannot bound the odd integer apex. This is a synthetic counterpart to the named two-boundary fold, not to a prime adjacency result.
