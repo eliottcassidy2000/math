@@ -34,4 +34,20 @@ The same argument gives equality in [Riemann's moment cover](https://github.com/
 
 The same lower argument also matches Gauss's **6/7 upper dimension for raw scores** whenever the fixed background and fixed tail mass lie in the eligible crossover box. Use the quantitative separation in [Euclid's no-reversal proof](https://github.com/eliottcassidy2000/abstract-structures/blob/9b25c90328b35e6790141ee8c937073f28d83eaa/abstract-concepts/gilbreath-crt-spaced-trades-cannot-reverse.md): the quadratic term contributes at least a constant times x³ after division by the shared first product, and the error is of higher order. The first product is uniformly bounded below, even as the common prefix grows, because the whole mass is bounded and every slot is at most 1/64. Thus every sibling score gap is ≥c t³ uniformly. The same branching measure yields the lower dimension 6/7. Euler's [zero critical-dimensional measure](https://github.com/eliottcassidy2000/math/blob/28980607fe60c769f6b2d2329deb7d76a6ae44be/research/euler-gilbreath-crt-critical-hausdorff-gauge.md) is compatible with this exact dimension.
 
+## Sharp log-square gauge transition away from the boundary constant
+
+Write α=4/3, A=1/(2 log α), d=6/(3k+1) for an order-k read, and let
+```
+g_c(ε) = ε^d exp(c (log log(1/ε))²).
+```
+The full fiber has zero g_c measure for c<A and infinite g_c measure for c>A; the endpoint c=A is not decided here. The same transition holds for the eligible raw score with d=6/7.
+
+For the lower half of this assertion (infinite measure), keep the full quantitative branching bound N(t)≥c_0 t^(−2/3)/L, where L=log(1/t). Along any branch, L_(j+1)=α L_j+O(1). Thus Σ_(j<n)L_j=3L_n+O(n+L_0), and log L_j=j log α+O(1) uniformly for fixed sufficiently small root mass. Taking logs of the product of the child probabilities gives at a node of residual t
+```
+μ(node) ≤ C t² exp(A(log L)²+O(log L)).
+```
+Indeed the log cost from the prime-count denominator is Σ_(j<n)log L_j=(log α)n²/2+O(n). At the first split met by an interval of size ε, use c_1 t^b≤ε and at most O(ε/t^b) children, giving the extra multiplier min(1,C ε L/t^γ), where γ=b−2/3. If ε≤t^γ, use min(1,u)≤u^d, cancel t², and note that log log(1/ε)=log L+O(1). The extra L^d only changes the O(log L) term. If ε≥t^γ, use monotonicity of g_c at small scales and compare to g_c(t^γ) directly. In both cases μ(interval)/g_c(ε) tends uniformly to zero for c>A: intervals sufficiently small can meet a first split only below any specified finite tree depth. This proves infinite measure by applying the mass bound to arbitrary fine covers.
+
+For zero measure, the [Brun–Titchmarsh upper gauge argument of Euler](https://github.com/eliottcassidy2000/math/blob/28980607fe60c769f6b2d2329deb7d76a6ae44be/research/euler-gilbreath-crt-critical-hausdorff-gauge.md) uses N(t)≤C t^(−2/3)/L, cylinder diameters O(t^γ), and L_next≥αL−O(1); its computation is identical at d=2/γ for any of these reads. Specifically the ratio of the g_c bound at a child to that of its parent is maximized, up to a fixed multiplicative constant, by the largest allowed residual O(t^α), since g_c is increasing at these scales. The log-square factor contributes L^(2c log α) up to a fixed factor, and the power factor cancels t^(−2/3). Summing over the children therefore leaves at most C L^(2c log α−1) times the parent gauge. For c<A this uniformly contracts deep enough to give zero measure.
+
 All dimensions concern images of selected reciprocal-prime banks at fixed mass. No claim is made that such banks optimize the CRT score or represent consecutive-prime configurations.
