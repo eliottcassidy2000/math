@@ -1,0 +1,15 @@
+# Exact translation ranks in the depth-one Project 11 duality
+
+**Source edge.** In the original [P.M93783](https://github.com/Deicyde/alpoge-dec14/blob/97456339ecfa53d170bb67810b5134415d4f9598/Arithmetic/project-11/src/P/M93783.lean#L67-L101), the operator evaluated at an integer Witt point is used to transfer the annihilator under translation. The [reading edition at b94ced4](https://github.com/1337isnot1337/alpoge-lean-deobfuscated/blob/b94ced414a1893f51b2353db4d3609de3b637ff7/RationalAbc/LocalEstimate/DualCharacterImage.lean) separates constantTermAfter_mul from exists_dualityMap; the last proof turns multiplication by the reversed integer character into the dual of translation. [P.M91836](https://github.com/Deicyde/alpoge-dec14/blob/97456339ecfa53d170bb67810b5134415d4f9598/Arithmetic/project-11/src/P/M91836.lean#L11-L18) uses the same chosen coefficient series in the universal lift and duality. Here is a checkable invariant of the target translation operator in one source-compatible specialization; it is not a formula for all Witt depths.
+
+Assume every slot has depth one. The first Witt coordinate is additive, and with weight 1 the strict bound 1≤L≤p, integral, is the ordinary total-degree bound <L on m coordinates. Let T_v translate by a prime-field vector v. Given d linearly independent prime-field directions v_i and nonnegative a_i, put a=Σ_i a_i. Then
+```
+rank ∏_(i=1)^d (T_(v_i)−I)^(a_i) =
+  binom(m+L−1−a,m)   if a<L,
+  0                   if a≥L.
+```
+For example, Δ_v^a has this rank for every nonzero v, so the exact nilpotence index is L. The simultaneous fixed space for the d translations has dimension binom(m−d+L−1,m−d). The same rank holds on the represented dual (this assertion does not identify the kernel of multiplication on the entire polynomial ring before passing through the duality map).
+
+**Proof.** Take the v_i to the first coordinate directions by an invertible linear change over F_p. The products ∏_j binom(X_j,e_j) with total e<L form a basis: all e_j! are units, and each basis element has the indicated leading monomial and only terms of lower degree. The polynomial Pascal rule shifts the e_i label down by one under T_(v_i)−I, or kills the vector if that label is zero. The surviving products map bijectively to the basis of total degree <L−a, proving the rank. For the common fixed space, a basis element must have all first d labels zero; a single coordinate shift cannot cancel two different surviving labels. For a single nonzero direction this gives one Jordan chain of length L−|e'| for every transverse exponent vector e' of length m−1 and degree <L.
+
+The strict p-cut is used in the factorial basis. Raising L above p in the depth-one polynomial model replaces L as the nilpotence index by at most p because T_v^p=I, so the displayed rank law cannot persist unchanged. Digit carries at higher Witt depth are not removed by this coordinate change. This is a source-led operator check, not a Lean compilation or a geometric Frobenius descent.
