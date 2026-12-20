@@ -1,0 +1,14 @@
+# Exactly when the fixed-cut eight-edit bound is sharp
+
+Continue [Heraclitus's matching-defect calculation](https://github.com/eliottcassidy2000/math/blob/2d0df09f591ff3c3c5af23d2920ebb05c379a72a/research/heraclitus-selector-upper-stability-with-matching-defect.md). In a k-regular complementary selector core on a prescribed balanced cut L,R, write d for the number of deleted clique edges on either side, and h for the cross-graph matching deficiency. The exact fixed-cut distance is 4d+2h. The general upper bound h≤2d is attained for d>0 **if and only if**
+```
+k ≥ 2d + 2t,
+where t = min{ j : binom(j,2) ≥ d }.
+```
+The zero-defect case is immediate.
+
+For necessity take a Hall witness S⊆L and T=N(S) with |S|−|T|=h. The cross degree of any vertex is one plus its internal deletion degree. The number of cross edges arriving at T is at least |S|, so the sum of the deletion degrees on T is at least h. Apply the symmetric counting argument to R\T and its possible neighbors U=L\S: the sum of the deletion degrees on U is at least h. For a subset of size j with only d deleted edges on its entire shore, this degree sum is at most d+min(d,binom(j,2)): a deleted edge contributes at most one unless both endpoints lie in the subset. At h=2d, therefore, each of T and U must have at least t vertices. Their combined size is k−h. In particular the same argument proves the stricter general bound h ≤ min(2d, d+binom(floor((k−h)/2),2)).
+
+For sufficiency, choose T⊆R and U⊆L with sizes t and k−2d−t and delete any d internal edges wholly within each chosen subset. Give each vertex of T a disjoint group of 1 plus its deletion degree leaves from L\U. The group sizes sum to |T|+2d=|L\U|. Do the mirror construction from U into R\T. These disjoint stars are the entire cross graph. Both shores now have total graph degree k. The maximum cross matching includes exactly one edge per star, so its size is |T|+|U|=k−2d. This attains 8d edits on the prescribed cut. For d=1 the first possible k is 6; four two-leaf cross stars give the smallest attained case (with those four centers as the endpoints of the two internal deletions).
+
+Combined with [Euler's physical omission coupling](https://github.com/eliottcassidy2000/math/blob/f0c0ccfa9e881e715e8fdede4320e778e763da9d/research/euler-selector-finite-poisson-and-edit-transfer.md), this identifies exactly when the coefficient 8 in the fixed-cut edit upper bound cannot be reduced from cut data alone. It does not assert that the corresponding union bound on survival probability is sharp, that this is the globally nearest balanced cut, or that these patterns occur in the prime array.
