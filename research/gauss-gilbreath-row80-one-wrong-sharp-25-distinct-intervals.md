@@ -47,3 +47,14 @@ Ask the cycle edges in the specified order, stopping at a second reported mismat
 If the first mismatch is at either of the last two edges, finish the original cycle; if there is exactly one reported mismatch, take the fresh interval obtained by replacing y in that mismatched edge with 152548. Certify only if it agrees. A bad tape with exactly one *reported* mismatch on the cycle must have exactly two genuine mismatches; the reported one is genuine and its single lie is already spent. Its colors are constant on the two arcs delimited by these edges. Around each of the last two original edges the signs alternate on both sides. Therefore a nonzero arc incident to that edge cannot extend to the immediate neighbor of its endpoint; if both endpoint arcs were nonzero they would both be singletons, impossible on the 24-cycle. Exactly one endpoint is nonzero, and all other marks are zero. If y is that endpoint, the alternate shifts negatively by the conditional test. If the positive endpoint is active, it disagrees with the nonpositive alternate regardless. Thus the fresh comparison rejects any bad tape in this branch. On the actual tape every follow-up agrees after its one wrong report.
 
 With no mismatch the ordinary cycle already suffices. Each branch uses at most 25 **distinct** rank intervals. This is an exact finite acquisition theorem, not infinite Gilbreath renewal.
+
+## Simultaneously shortest baseline cycle on these 24 marks
+
+The alternating late splice does not cost any rank-span in the no-fault case. Take the two increasing paths between the extreme cuts:
+
+```
+31554 → 100985 → 104073 → 126171 → 149679 → 149687 → 152542 → 157674 → 161438 → 161445 → 189715 → 224659 → 225963 → 235564 → 256419
+31554 → 99445 → 104065 → 104077 → 141332 → 163628 → 202317 → 225278 → 235563 → 235590 → 256419
+```
+
+Follow the first path up and the second path down, rotating to start at 157674. The last five cuts across the seam are 149679,149687,152542,157674,161438, with signs −,+,−,+,−. The same proof above applies using 157674 and 149687 as the two positive neighbors of 152542. This Hamilton cycle attains **both** shortest possible total rank span **449,730** and smallest possible maximum span **69,431**, among Hamilton cycles on this fixed set of cuts. The total lower bound is twice the distance between the extremes, since the two routes between them each have at least that length. For the bottleneck lower bound, remove cut 99445 from any Hamilton cycle. The resulting path is connected and must cross between its lowest vertex 31554 and some vertex of rank at least 100985, giving the bound 69431. The displayed paths meet both bounds by direct subtraction. These are baseline geometry bounds, not claims that a branch after a mismatch also minimizes length or that other cut covers cannot be shorter.
