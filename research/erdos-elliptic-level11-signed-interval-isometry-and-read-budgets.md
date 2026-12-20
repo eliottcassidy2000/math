@@ -5,7 +5,7 @@ The [level-11 distance law](elliptic-level11-optimal-orientation-pair-distance.m
 Use the coordinate convention and signed-cycle certificate in the [degeneracy note](elliptic-level11-weighted-optimal-orientation-degeneracy.md). Given Q word w, at output j read input c[j] and xor g[j], where
 
     c = 0,3,4,7,8,1,2,5,6,9,10,13,14,17,18,11,12,15,16,19
-    g = (0,1,1,0,0,1,1,0,0,1) repeated twice.
+    g = (0,1,1,0,0,1,1,0,0,1), then its bitwise complement.
 
 The transformed words are exactly all sixty cyclic intervals of lengths 9,10,11. This preserves every labeled-word Hamming distance after the coordinate transport and commutes with simultaneous complement. It identifies the one-bit local-move graph as well, irrespective of the arcs' original labels. It does not identify the actual midpoint and difference roles.
 
@@ -47,7 +47,7 @@ const image=new Set();
 for(const a of assignments(cycles[0])) for(const b of assignments(cycles[1])) {
   const w=a|b;
   const loss=edges[1].reduce((t,[j,s],i)=>t+(((w>>i)^(w>>j)^s)&1),0);
-  if(loss===2) image.add(c.reduce((t,i,j)=>t|((((w>>i)&1)^g[j%10])<<j),0));
+  if(loss===2) image.add(c.reduce((t,i,j)=>t|((((w>>i)&1)^g[j%10]^(j>=10?1:0))<<j),0));
 }
 if(image.size!==60 || [...image].some(w=>!P.has(w))) throw Error("isometry");
 
