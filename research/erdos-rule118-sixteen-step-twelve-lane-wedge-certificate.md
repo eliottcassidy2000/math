@@ -43,3 +43,27 @@ for(let seed=0;seed<4096;seed++){
 if(maxima.join()!=="1,3,5,8,8,8,11,13,13,14,16,16")
   throw Error("block deadlines");
 ```
+
+## A periodic tail proves the speed is globally sharp
+
+Take initial data `1100 1100 ...` starting at the leftmost lane zero, with zeros to its left. Its first four lanes select shift 3. The finite interface identity is
+
+    X_(j+12)(t+16) = X_j(t)    for every j≥2 and t≥10.
+
+To certify the initial time, it is enough to check j=2,...,51 directly: farther to the right the dependency cone at both times lies entirely in the periodic input, whose bi-infinite period-four word has temporal period eight by its four-site circular replay. A shift of 12 does not change that tail. For the induction, lanes 2 and 3 on the left of the identity match lanes 14 and 15 on the right at all subsequent times: the right lanes are synchronized by time 18 using the first block (shift 3 already gives the prescribed entrance phase at time 2). Spatial period 12 and temporal period 4 then match them. For j≥4 each next equality follows from its three preceding equalities, since its input indices are j−2,j−1,j. This proves the interface identity forever.
+
+Lane 10 disagrees with the target at time 10. Hence lane 10+12m disagrees at time 10+16m for every m≥0. For each witness the periodic initial row can be truncated immediately after that lane, since the moving update never uses larger lane indices. The lower bound therefore applies to finite seeds, and the universal coefficient 4/3 steps per lane, or wedge speed 3/4, is sharp.
+
+```js
+let a=Array.from({length:80},(_,j)=>+(j%4<2));
+let ring=[1,1,0,0], h=[], tail=[];
+for(let t=0;t<=26;t++){
+  h.push(a);tail.push(ring);
+  a=a.map((c,j)=>(c^(a[j-1]??0))|((a[j-2]??0)&!(a[j-1]??0)));
+  ring=ring.map((c,j)=>(c^ring[(j+3)&3])|(ring[(j+2)&3]&!ring[(j+3)&3]));
+}
+if(h[2].slice(0,4).some((v,j)=>v!==W(j,5)))throw Error("shift");
+if(tail[10].join()!==tail[26].join())throw Error("periodic tail");
+for(let j=2;j<=51;j++)if(h[10][j]!==h[26][j+12])throw Error("interface");
+if(h[10][10]===W(10,13))throw Error("missing late discrepancy");
+```
