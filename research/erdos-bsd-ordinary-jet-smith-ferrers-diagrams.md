@@ -56,3 +56,30 @@ console.log(run(5,1,125,5));
 ```
 
 **Transfer boundary.** This gives exact loss once the common source, intrinsic endpoint, and binomial multiplier have been identified. An ambient embedding that erases those digits cannot certify that the intrinsic loss is zero. In particular no identification of the selected Chapter 15 mixed cuts with this one-coordinate model is asserted.
+
+## Named endpoint: when the same Ferrers bank survives
+
+Measure the target through the *specified* diagonal embedding
+diag(p^{e_0},…,p^{e_(r−1)}) in the basis where multiplication by g
+is the lower shift. This is an extra hypothesis about named basis
+vectors, not knowledge of the embedding's Smith spectrum alone.
+If e_0≤…≤e_(r−1), the same first-s-column minors generate the
+determinantal ideal of the measured map. Modify the displayed A_s
+formula by adding Σ_(u=1)^s e_(λ'_u+s−u) to the cost of λ.
+
+Indeed, for the skew minor with row shape λ, the added valuation is
+Σ_(u=1)^s e_(λ'_u+s−u). Each straight term in its expansion has
+ν⊆λ, so its row valuation is at most that of the original skew minor.
+The difference is nonnegative and can be absorbed into its integral
+coefficient. The reverse containment again holds since the straight
+terms occur among the minors. For the dual map the order of the named
+basis must be reversed to put its shift in lower form.
+
+In the opposite orientation the claim can fail already for r=2,
+a=1 and K=p². Compare the endpoint weights (0,1) and (1,0), both
+having the same Smith spectrum. With weights (1,0), the first column
+has minimum valuation K+1, whereas the second column contains a
+diagonal entry of valuation K. At precision K+1 the full measured
+map sees a digit which its first column misses. This is the elementary
+orientation effect behind [Cauchy's named-endpoint check](https://github.com/eliottcassidy2000/math/blob/93c046bcf7001494631446ff80139b69e2581920/research/cauchy-bsd-weighted-ordinary-last-block-named-endpoint.md);
+it holds beyond the single surviving term in the last block.
