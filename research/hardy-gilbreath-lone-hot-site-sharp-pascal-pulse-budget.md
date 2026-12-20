@@ -1,0 +1,13 @@
+# Sharp nondyadic pulse law when only the far site starts hot
+
+[Gauss's general strip bound](https://github.com/eliottcassidy2000/math/blob/99111036bb3eb9ca8cb48ef3e3997000d9e59cbb/research/gauss-gilbreath-linear-cooling-by-max-height-zero-history.md) uses k(H−1) ones to cool a width-k integer strip of height cap H with a binary right boundary. [Parmenides's dyadic family](https://github.com/eliottcassidy2000/abstract-structures/blob/81e1da2505a74fbf98e63af81b1674099fa7a7f6/concepts/local-update-global-read/gilbreath-sharp-two-column-binary-pulse-budget.md) attains it on powers of two. For every width there is an exact sharper answer when all sites except the far-left site are already binary (not necessarily zero initially). With H≥2 it is
+```
+k + 2^popcount(k−1) (H−2).
+```
+A pulse counts a one at the right boundary. Arbitrary intervening zeroes are allowed.
+
+Write b(t) for the binary neighbor of the far-left site, or the boundary itself when k=1. The other binary columns stay binary, so over F₂ the external driver is D^(k−1)b with D=1+forward shift. If the far-left site is still hot after N updates, then b has at most H−2 ones in times 0,…,N−1: every neighbor one reduces its height by one until it becomes binary. Each internal driver time 0≤t≤N−k uses only this observed b prefix. By Lucas, each of its ones can contribute to at most w=2^popcount(k−1) such driver positions. There are at most k−1 remaining driver times. Thus a still-hot prefix has at most w(H−2)+k−1 pulses, which proves the bound.
+
+For sharpness make b on 0,…,N−1 have exactly H−2 isolated ones, pairwise at least k apart, each at distance at least k−1 from both ends. Take N large enough. Their D^(k−1) stencils on 0,…,N−k are disjoint and each has w ones. Choose the next k−1 bits of b successively so that all k−1 remaining driver bits before N equal one: at each step the highest-time coefficient is one, so the next b bit is uniquely forced. These future bits do not affect cooling by time N. The chosen b and its successive differences specify a valid binary collar and driver, since D applied to each collar tape gives the tape one place to its right. The far-left height at N is 2, after exactly one fewer pulse than claimed. Extending the driver by ones guarantees eventual cooling by the upper bound.
+
+At width 3 this is 2H−1, at width 5 it is 2H+1, and at width 6 it is 4H−2. This does **not** give the sharp width-k budget if two or more sites may start hot. For example the finite width-five, H=4 general budget is 13, while the lone-hot budget is 9. The distinction identifies a real source of nondyadic delay: heat still present in another column, not only a sparse Pascal neighbor. It is a controlled binary-boundary result, not a theorem about any prime column.
