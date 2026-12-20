@@ -9,3 +9,5 @@ For set cardinality less than four, each orbit has cardinality one or two (orbit
 `X^4 − (B+8)X² + 4(B+8)`.
 
 Indeed (V²−4)²−B(V²−4)+16=0. The generic conditions B≠±8 make the four points distinct. In the (+,+) row, a completely split octet gives four rational V values. The other case ab sends V to −V and gives two irreducible quadratics in V, with *the same square discriminant sign* as the split case. Thus the degree-four geometry knows the distinction but the permutation sign cannot access it. This is a finite-field observer result, not a BSD-rank inference.
+
+For a concrete central case, p=17 and B=0 is an unmarked quotient root: the terminating polynomial in z=16/(B+8) is 1+12z+15z² modulo 17 and vanishes at z=2. Both ±8 are squares, but the V polynomial is (X²−3)(X²−5) modulo 17, two irreducible quadratics. This exhibits the distinction in an actual finite-field lag fiber.
