@@ -45,3 +45,7 @@ for(const k of hits)for(const q of p)for(let n=0;n<24;n++)
 if(M!==5592405||hits.length!==48||String(mins)!=="509203,992077"||
  Math.min(...hits.map(x=>odd(mod(-x,M))))!==271129)throw Error("census");
 ```
+
+## The trace of the profile representation
+
+There is a second exact representation-theoretic transfer. Over C, the permutation module on the 48 profiles is the tensor product C[Z/8] ⊗ C[S3], with the right factor acted on regularly. On the left, the eight Fourier modes split by the *order of the character*, into four irreducibles of dimensions 1,1,2,4. Indeed a translation has distinct eigenvalues on those modes and the units act transitively within each exact-order class. A submodule is a span of some modes and would have to be unit-invariant, which proves irreducibility of each class. On the right the regular character gives trivial ⊕ sign ⊕ two copies of the 2-dimensional standard module. The orientation difference lies precisely in the sign summand; forgetting the marked right-hand assignment projects onto the trivial summand. In particular the affine permutation character at (u,a) is zero unless its right affine component is the identity. If the right component is the identity the character is six times the number of h mod 8 solving (u−1)h=−a mod 8, an exact gcd test. This is an actual character identity for the finite wheel, not an estimate for the elliptic Euler product.
