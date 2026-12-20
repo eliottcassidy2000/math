@@ -39,3 +39,16 @@ console.log(result.stats);
 Cross-topic inputs: [named parity-domain coupling](https://github.com/eliottcassidy2000/math/blob/78a451c9a999edb31951dbb46ea0527582838760/research/elliptic-four-erasure-23-qr-zero-port-joint-cap.md) keeps two jointly evaluated ports; the [cap-eleven pair-deficit precedent](https://github.com/eliottcassidy2000/math/blob/b729c044c6061cb365997bfb0f778c05e5e58a6a/research/gauss-gilbreath-cap-eleven-wheel139-exact-seam.md) charges overlaps rather than counting independent capacity; [the disjoint-seam exact frontier](https://github.com/eliottcassidy2000/math/blob/a323700fb05db26e88bf147c7419e6d99b396bb9/research/erdos-gilbreath-cap-seven-two-spare-primes.md) cautions that a local extension obstruction does not classify whole connected components. The result is about infinite trace-bank identifiability and not about BSD.
 
 **Subsequent results.** [Gauss](https://github.com/eliottcassidy2000/math/blob/9685517bf6262c27eefd404675fd40659d3c9ce4/research/gauss-elliptic-four-erasure-23-intersection-one-matching.md) and [Lagrange](https://github.com/eliottcassidy2000/math/blob/ed7a9392321cb763f762dcfc5efb631f0f991df8/research/lagrange-elliptic-four-erasure-23-two-single-ports-excluded.md) proved the matching restriction in all profiles. [Shannon's exhaustive two-port lift](https://github.com/eliottcassidy2000/math/blob/cc9b6ff14d807d8b2e576a1049ef19e32e971ca3/research/shannon-elliptic-four-erasure-exact-24-two-port-lift.md) then ruled out 23 completely. The narrower replay above is therefore a historical cross-check, not the current frontier.
+    
+## Independent execution of the full two-port lift replay
+
+I replayed all 3,566,592 normalized lifts from the pinned Shannon source and matched its complete tables and 24-lane witness. A small audit tracks selector rank and the number of outside-weight-seven selectors in the 27 lifts that reach the maximum of five eligible selectors. All 27 have rank five. Of these, 10 have no outside-weight-seven selector and 17 have exactly one (by pivot: 4/6, 3/6, 3/5). An outside-weight-seven selector necessarily lifts with no inside bits, since every admissible named row has total weight at most seven. These extra counts do not enter the theorem. To reproduce them, replace the `if(n>=8){…}` histogram block inside `liftCensus` with:
+
+```js
+if(n>=5){
+ const d=rank(S), w=S.reduce((s,t)=>s+ +(pc[D[t]]===7),0);
+ const k=String(d)+':'+w;
+ rankh[k]=(rankh[k]||0)+1;
+ if(d===8)valid++;
+}
+```
