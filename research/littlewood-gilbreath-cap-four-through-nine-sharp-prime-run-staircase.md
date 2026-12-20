@@ -10,7 +10,7 @@ The cap-four zero is global. The others are finite-height statements only; none 
 
 ## Why cap four is structurally zero
 
-Under cap four, each first and second difference is at most three. For a second difference to equal three, the two first differences must be 0 and 3. Thus its three input half-gaps use only the extreme values 1 and 4: both are 1 mod 3. Four successive prime sites of this word include a multiple of 3 that is not the first site (the third site when the first is divisible by 3 is not needed, since the fourth is divisible too). The passing sites therefore cannot all be prime. So second differences are at most two, and a positive third difference cannot be a multiple of three.
+Under cap four, each first and second difference is at most three. For a second difference to equal three, the two first differences must be 0 and 3. Thus its three input half-gaps use only the extreme values 1 and 4: both are 1 mod 3. The four sites step by 2 mod 3, so one of the last three sites is divisible by 3. It is strictly larger than the first odd prime in the window and therefore composite. So second differences are at most two, and a positive third difference cannot be a multiple of three.
 
 ## Actual cap-six certificate and transfer to cap five
 
