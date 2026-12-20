@@ -1,0 +1,27 @@
+# A converse to the CRT tangency budget
+
+[Cauchy's upper-variation theorem](https://github.com/eliottcassidy2000/math/blob/bf603baa350c905c74bfd55144baa2ac6d3b26c0/research/cauchy-gilbreath-crt-tangency-spends-two-sign-changes.md) charges a touch twice and prices zero runs. Here is a full **formal interpolation converse** for finite signed observation words, including neighboring touch, crossing and zero-run requests. It uses [Gauss's all-time strict minors](https://github.com/eliottcassidy2000/math/blob/7d1c7609615c8c5cdf1079282ba62f98b702dd0d/research/gauss-gilbreath-crt-all-time-minor-signs.md) but does not identify the resulting coefficients with a real prime-bank trade.
+
+Take a fixed finite append schedule in the positive-factor regime, channels in reversed order (highest parameter first), and a prescribed nonzero coefficient sign pattern on its active columns. Let r be its sign-change count. Give the observation dates a proposed word y of pluses, minuses and exact zeros, with at least one nonzero. Let q=v⁺(y) be the largest number of sign changes after filling zeros, and let L be the number of leading zero dates. Then the word is feasible exactly when q≤r, with one extra orientation requirement in the saturated case q=r:
+
+    first sign of the observation word = (−1)^L · first active coefficient sign.
+
+If q<r either first observation sign is possible. The all-zero word is feasible exactly when its length is at most r, by the existing exact-zero interpolation theorem.
+
+## Build q linear constraints
+
+Include the actual row for every requested exact zero date. In the subsequence of nonzero dates, consider consecutive surviving dates l<r' with ℓ zero dates between them. If their signs have ratio (−1)^(ℓ+1), add one bridge constraint:
+    
+    A_l + (−1)^ℓ θ A_r',       θ>0.
+
+Otherwise add none. For ℓ=0 this is the usual positive chord row on an edge that must cross. For an isolated touch (ℓ=1), the constraint equates a positive multiple of the two surrounding values instead of forcing an adjacent entire edge to vanish. Assign the bridge row the order slot immediately before its ℓ zero rows. Leading and trailing zero runs need only their actual rows. This constructs q constraints, exactly the upper-variation budget.
+
+Every q-column minor of this constraint matrix is positive. By multilinearity, choosing the left endpoint in a bridge leaves the rows in the specified order; choosing the right endpoint moves it past exactly ℓ zero rows, canceling the factor (−1)^ℓ. Different bridges involve disjoint open intervals, and share at most a boundary endpoint; colliding endpoint choices give determinant zero, not a negative term. For a strictly positive term choose the left endpoint for every bridge. The same argument works when inserting the actual row of any proposed nonzero date t: all nonzero terms have the same determinant sign after ordering, and one can choose left endpoints for bridges wholly before t, right endpoints for bridges wholly after t, with the bridge ending at t choosing left and the bridge starting at t choosing right. These choices avoid collisions because their endpoint intervals form a path on the surviving nonzero dates.
+
+## Read the exact signs and enforce every channel sign
+
+Choose one representative from each of q+1 consecutive coefficient sign runs. On these q+1 columns, take the alternating cofactor null vector of the q constraints, which is nonzero and has alternating signs by the positive minors. Its overall sign makes the first representative sign agree. At a nonzero observation t its value is the determinant obtained by putting A_t first, expanded along that row. To sort a nonzero term move it past all zero rows earlier than t and all bridge intervals *ending* at or before t; a bridge starting at t must choose its right endpoint and contributes nothing to this count. Thus the first observation has the cofactor sign times (−1)^L. Between consecutive nonzero observations the sign factor advances by ℓ plus one if a bridge was used, exactly the specified ratio. Each proposed nonzero value is strict by the noncolliding term above. If r>q, choose the first or second sign run as the start to get either orientation. Give omitted named active channels arbitrarily small coefficients of their prescribed signs and correct the first q representatives using an invertible minor. All exact constraints are recovered, and the original signs and strict nonzero observations persist.
+
+For necessity at equality, prepend arbitrarily many formal identical positive-factor appends to the observation schedule, scaling each channel column to preserve the original observed rows. Equivalently the additional earliest value is evaluated using positive inverse powers of one common append factor. For enough prepends the first (largest-parameter) active channel dominates this earliest sign. If the required orientation fails, maximize signs on the L leading zeros between this early sign and the first proposed nonzero date: they give L+1 changes rather than L. The remaining word still achieves its old maximum, contradicting Cauchy's bound r=q on the augmented ordered rows. This argument uses formal positive-factor appends, not an assumption that common prime sets may reuse a prime.
+
+For rational factors and rational bridge weights, choosing rational perturbations keeps all coefficients rational. The theorem concerns discrete observation signs and does not use geometric fractional-power interpolation.
