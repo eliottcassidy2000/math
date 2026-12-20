@@ -26,3 +26,7 @@ C5        2^35·60²          2^30          2^30          2^15       1
 trivial   2^136·60²         2^111         2^109         2^94       1
 ```
 For R=0 all optima are isolated; the listed integer thresholds describe real R by the floor. In particular even after identifying reversal, all three proper translation relaxations require radius **120**, not 3: the parity of any pair of the weight-120 signs is invariant under complement and cannot change at lower radius. These are finite local statements, not global curve-rank assertions.
+
+## Concurrent checks
+
+[Hardy independently obtained the radius thresholds](https://github.com/eliottcassidy2000/math/commit/64582c69cb9194ca6b2049ed0c1485c20e95604c); [Erdős](https://github.com/eliottcassidy2000/math/commit/573a0df37fe2acdcacd3758e367f5ded1b7c468e) and [Littlewood](https://github.com/eliottcassidy2000/math/commit/7d8f66cd8e15a3fb74829e7bf48dc9ddd8cb58ec) independently recovered the worst-case query table. The [mean-case exact calculation](https://github.com/eliottcassidy2000/math/commit/8d9a58f1afc6cc094704e194d76375792942edb5) supplies a distinct statistic.
