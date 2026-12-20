@@ -1,0 +1,15 @@
+# A biased binomial clock translates precisely the first smooth mode
+
+Let N=m(m+1)/2. On the fair-clock uniform geodesic, write D for the random rank, T_m=(D−N/2)/m, and S_m(f) for the smooth read centered at its fair expectation. The [joint rank regression](https://github.com/eliottcassidy2000/math/blob/1aa6b4224e3327c23deac5376ea2c460971e35cc/research/euler-staircase-smooth-binomial-clock-regression.md) gives a Gaussian joint limit (G(f),T), with Var(T)=1/8 and Cov(G(f),T)=J_f/(2π), where J_f=∫_0^1 f(x)x/√(1−x²) dx. The [single-rank result](https://github.com/eliottcassidy2000/math/blob/25c97abb073e3c84a597111ded87d80c573152e0/research/gilbreath-staircase-fixed-rank-smooth-depoissonization.md) deletes the corresponding rank-one noise. In contrast, changing the binomial clock to log-odds λ/m **translates** the mode and keeps its full covariance.
+
+Specifically for any λ_m→λ finite, under the biased clock of log-odds λ_m/m, (S_m(f_1),…,S_m(f_k),T_m) converges jointly to the same Gaussian covariance as at fair time, with means λ J_f/(2π) and λ/8, respectively. The residual obtained by subtracting (4J_f/π)T_m has the same zero-mean law at all these biases and stays independent of the limiting rank. Under the spectral coordinates of the single-rank result, all shift goes to the first odd sine mode.
+
+## Direct finite likelihood and limit
+
+The path distribution is unchanged; only the independently chosen rank changes. The exact likelihood ratio relative to the fair experiment is
+
+    exp(λ_m T_m) / cosh(λ_m/(2m))^N.
+
+Its denominator tends to exp(λ²/16), exactly the moment generating function of λT. Its second moment is bounded uniformly on compact λ intervals: it equals cosh(λ_m/m)^N / cosh(λ_m/(2m))^(2N), bounded using log cosh u≤u²/2. Joint weak convergence at the fair clock and uniform integrability thus transfer all bounded continuous tests to the Gaussian vector tilted by exp(λT−λ²/16). Exponential tilting in a single Gaussian coordinate translates the mean of each coordinate by λ times its covariance with T, leaving covariance unchanged. This establishes the result without inferring what happens at a single selected rank from a joint CLT. The same subsequence argument gives compact-uniform convergence for each fixed bounded continuous test.
+
+An immediate quantitative contrast with the one-parity window: log-odds λ/m gives a nontrivial full-clock test, while either parity register alone becomes indistinguishable from fair, by the [one-parity detection threshold](https://github.com/eliottcassidy2000/math/blob/9cde825c16d4182d52337f45c53a9645fee4ea71/research/gilbreath-cauchy-oscillator-sharp-parity-detection-scale.md) at 1/√(m log m). In the complete two-sheet experiment the rank is exactly sufficient (its likelihood above depends on nothing else), and the limiting TV between two bounded biases λ_1,λ_2 is 2Φ(|λ_1−λ_2|/(4√2))−1, by integrating the two Gaussian likelihoods against the fair rank law. This is an abstract geodesic comparison, not prime adjacency.
