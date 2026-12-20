@@ -47,3 +47,26 @@ for(let a=0;a<127;a++)for(let b=a+2;b<127;b++){
 }
 if(tried!==7875||count!==189)throw Error([tried,count]);
 ```
+
+## The exact incomplete-period staircase
+
+For N=262144+r, 0<=r<128, a nonzero alias built from disjoint adjacent pairs needs exactly **4096 pairs** for r=0,...,94; **4097 pairs** for r=95,...,126; and **4098 pairs** for r=127. The minimum counts of parity masks at r=94,95,126,127 are respectively 1,94,3,186.
+
+Indeed any 128-period pattern heavier than the minimum four contributes at least 6·2048 raw changes (each period has even weight), too many to compete. No edge crosses a complete period boundary: the first period has even weight and no incoming edge, so cannot have one outgoing edge; induction gives the rest. By the preceding classification a minimum period has precisely two pairs starting at a<b<=126, b−a positive divisible by 32. The remainder cannot terminate halfway through either pair, i.e. a or b cannot equal r−1. Otherwise it contributes exactly 2·[a<r]+2·[b<r] raw changes. Choosing (a,b)=(94,126) avoids the remainder through r=94. At r=95 use (93,125); for 96<=r<=126 use (94,126), and one full pair is then optimal because no a can exceed 94. At r=127 any valid b<=125 is included along with a, giving two extra pairs. The count formulas follow by iterating a,b as below.
+
+This differs from [Euclid's unrestricted weighted prefix law](https://github.com/eliottcassidy2000/math/blob/bb183f1c7f83425baed760f393054902f6d372b3/research/euclid-gilbreath-weighted-parity-kernel-minimum-and-multiplicity.md): a truncated pair would leave one bit but is illegal in this observation model.
+
+```js
+const tail=[];
+for(let r=0;r<128;r++){
+ let best=Infinity,c=0;
+ for(let a=0;a<127;a++)for(let b=a+32;b<127;b+=32){
+  if(a===r-1||b===r-1)continue;
+  const w=+(a<r)+ +(b<r);
+  if(w<best){best=w;c=0;}if(w===best)c++;
+ }
+ if(best!==(r<=94?0:r<=126?1:2))throw Error([r,best]);
+ tail.push(c);
+}
+if([94,95,126,127].map(r=>tail[r]).join()!=="1,94,3,186")throw Error(tail);
+```
