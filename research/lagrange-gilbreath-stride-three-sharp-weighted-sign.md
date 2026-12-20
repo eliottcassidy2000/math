@@ -52,3 +52,21 @@ for(const [a,b] of [[1n,2n],[3n,4n]]){
  console.log([c,top[1],Number(top[0])/Number(D)]);
 }
 ```
+
+## A six-step certificate keeps one more boundary bit
+
+The later [Cauchy certificate](https://github.com/eliottcassidy2000/math/blob/37ccaf46be3a7df9b5e99500e0d684416dce23d9/research/cauchy-gilbreath-stride-three-positive-prefix-dickson.md) proves that seven future values are necessary and sufficient at r=3/4 if they alone are read. With the visible terminal marker L_K retained at the final cut, the first omitted value is at most 1+2L_K, so the worst omitted drop-weighted mass is
+```
+r^K[(1−r)(1+2L_K)+3r].
+```
+This is exact for arbitrary tapes by the programming argument. The best seen contribution at h_0=L_0=1 is 2r−1, attained by h_1=2 and subsequent h_j=0. At r=3/4 the smallest possible omitted penalty is (5/2)(3/4)^K. It exceeds 2r−1 for K≤5, and falls below it for K=6. Thus six is sharp in this prefix-plus-marker model.
+
+The already identified start **804751** has (h_0,…,h_6)=(1,2,0,0,0,0,0), L_0=1, L_6=0. Its signed tail is at least
+```
+1/2 − (5/2)(3/4)^6 = 451/8192 > 0 .
+```
+The maximal needed prime index is i+25, so it uses only the following 26 consecutive primes including the start, given by their relative offsets:
+```
+0, 6, 10, 16, 52, 72, 78, 82, 96, 106, 126, 138, 142, 150, 162, 168, 178, 190, 192, 232, 238, 246, 268, 276, 280, 282
+```
+Trial division over this 282-integer span verifies consecutiveness. The same CRT/Dickson transfer as Cauchy's applies to this shorter block: at primes at most 26 the displayed prime values themselves witness admissibility, and at larger primes a 26-form set cannot fill all residues. This still gives conditional recurrence only, without prescribing the start's rank phase. The gain in step count comes from the named boundary bit, not an asymptotic claim.
