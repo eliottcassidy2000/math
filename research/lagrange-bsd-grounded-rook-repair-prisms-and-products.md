@@ -72,3 +72,30 @@ return tests;
 })();
 if(cases!==64)throw Error("replay count");
 ```
+
+## The 8-by-8 fixed bank at distance three: 207 total
+
+For r=s=5 the hidden graph has 25 vertices and ground adds one. The cubic lower bound is 39 additions. A rook snake closed through ground plus one perfect matching attains it. Number hidden vertices by 5·row+column starting at zero; 25 is ground. The cycle and matching are
+
+    cycle 0 1 2 3 4 9 8 7 6 5 10 11 12 13 14 19 18 17 16 15 20 21 22 23 24 25
+    matching 0-2 4-1 3-8 6-9 5-15 7-12 17-19 22-20 24-14 10-13 11-16 18-23 21-25
+
+All internal edges are rook moves. The cycle contributes at least four edges to any cut which is not a single cyclic interval or its complement. An interval contributes two cycle edges. An odd interval automatically crosses the matching, and none of the 312 even nonempty proper cyclic intervals is closed under the displayed matching (there are 12 even sizes and 26 starts). Thus every cut has size at least three. The three edges at any vertex certify equality. The fixed base takes 3(28+28)=168 reads, so the exact retained-base total is **207**, sharpening the [paired-row upper bound 221](https://github.com/eliottcassidy2000/math/blob/b2b84882ff250641b89da5ec3a788deeb492e516/research/erdos-bsd-mixed-bank-paired-repair-rounding.md#scope-and-replay). It is not the unrestricted total: [the unrestricted paired extension](https://github.com/eliottcassidy2000/math/blob/5cf1fe72f40ff3ff4e0ae32f6d065a9653b705ee/research/bsd-quaternion-all-mixed-distances-sharp-paired-extension.md) attains 168 by changing the base.
+
+```js
+const C=[0,1,2,3,4,9,8,7,6,5,10,11,12,13,14,19,18,17,16,15,20,21,22,23,24,25], Q=[[0,2],[4,1],[3,8],[6,9],[5,15],[7,12],[17,19],[22,20],[24,14],[10,13],[11,16],[18,23],[21,25]];
+const pos=[], partner=[];
+C.forEach((v,i)=>pos[v]=i);
+const rook=(a,b)=>a===25||b===25||(a/5|0)===(b/5|0)||a%5===b%5;
+for(let i=0;i<26;i++)if(!rook(C[i],C[(i+1)%26]))throw Error("snake");
+for(const [a,b] of Q){
+ const x=pos[a],y=pos[b],D=Math.abs(x-y);
+ if(!rook(a,b)||D===1||D===25||partner[x]!==undefined||partner[y]!==undefined)throw Error("matching");
+ partner[x]=y;partner[y]=x;
+}
+if(Q.length!==13)throw Error("matching size");
+for(let i=0;i<26;i++)for(let l=2;l<26;l+=2){
+ let crossing=false;for(let j=0;j<l;j++)if((partner[(i+j)%26]-i+26)%26>=l)crossing=true;
+ if(!crossing)throw Error("two-edge cut");
+}
+```
