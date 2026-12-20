@@ -7,6 +7,8 @@ For the observed integer row 80 of the 262,144-gap linked 47-wheel fixture, with
 
 The base wheel and bands are intact. This is centered certification: accept the actual tape and reject every tape with a different row, after the specified faults. Other tapes giving the correct row need not be accepted. The lower bound even allows exact integer sums; the upper uses mod-3 match bits. This completes [Heraclitus's sharp result for up to six lies](https://github.com/eliottcassidy2000/math/blob/beaab9154c56e06369a185e6e0c1aa976f746f07/research/heraclitus-gilbreath-row80-adaptive-reread-sharp-six-lies.md) by replacing balanced nonadaptive rechecks with adaptive ones.
 
+[Hadamard independently obtained the same unrestricted row-80 law](https://github.com/eliottcassidy2000/math/blob/c7f2f8e6add5da6c9896db86f5275d81df6b5c00/research/hadamard-gilbreath-row80-adaptive-any-number-lies-positive-weight.md) by following the complementary positive slot weights. The extension to every plateau is below.
+
 ## The margin-two recheck
 
 For t≥1 start with a fixed bank of 12(t+1) readings and distance at least t+1 from every bad tape. Such banks exist for all required distances with rereads by [the 24-cut noise theorem](https://github.com/eliottcassidy2000/math/blob/0a971def47659946eb0739fba9e88fa60fb080f3/research/cauchy-gilbreath-row80-sharp-fixed-interval-noise-packing.md). Complete that bank, repeating any erased read. Let b be the number of reported mismatches. If b=0 accept; if b>t reject. Otherwise recheck only the b **named slots** that reported mismatches (with repeated physical intervals treated as separate slots).
@@ -24,6 +26,20 @@ The equality subtracts each fake slot's agreeing reads and adds its disagreeing 
 Use the 24 pairwise disjoint moved-cut supports from the same finite fixture. An interval, even with its full sum, distinguishes at most two pure bad tapes from the true tape. An adversary can first erase e attempts, then give 12(t+1)−1 honest reference replies. The total of all witness disagreement counts is at most 24(t+1)−2, so some witness has at most t discrepancies. For the next t queries answer honestly on that witness, including as the query sequence adapts. The reference can mimic the tail using at most t lies, and the witness can mimic the initial segment using at most t lies. One more reply is necessary: the lower bound is e+12(t+1)−1+t+1. If t=0 the stronger [fourteen same-sign switches](https://github.com/eliottcassidy2000/math/blob/d531031195f588a3f07bff1e4754681a70cec6a0/research/lagrange-gilbreath-row80-sharp-fourteen-interval-bits.md) give 14+e and retrying the base 14 checks attains it.
 
 The adaptive margin rule is a generic conversion from reference distance t+1 to correction of t wrong outputs using at most t extra rereads. It does not identify arbitrary competing rows, exclude prime adjacency errors, or prove infinite renewal.
+
+## All 18 plateaus, using Hardy's packing and cut marks
+
+At each row of [Hardy's finite staircase](https://github.com/eliottcassidy2000/math/blob/c807ea4854f7129aa3db294bc4615f662d7d27a4/research/hardy-gilbreath-wheel47-fixed-noise-interval-staircase.md), put n equal to the number of disjoint pure bad witnesses: the column labeled *one announced erasure* is exactly n. For every t≥1 and e≥0, the sharp adaptive reread cost at that row is
+
+    ceil(n(t+1)/2)+t+e      if n≥2;
+    2t+1+e                 if n=1;
+    0                      if n=0.
+
+The lower bound for n≥2 uses ceil(n(t+1)/2)−1 honest replies and the same compatible tail of length t: an interval pays at most two incidences, so some witness was distinguished at most t times. For n=1 an interval can pay at most one incidence and the ordinary two-tape lower bound applies.
+
+For n≥3 the pinned staircase supplies n named signed cuts of both signs hitting every bad tape, using one of the two interchangeable positive cuts at rows 114–115. Hence a reference-distance D bank can be built from a D-edge-connected multigraph on those n cuts. For even D, repeat the n-cycle D/2 times. For odd D≥3, combine a cubic-strength bank with (D−3)/2 copies of the n-cycle. For even n, the cubic bank is the cycle plus its antipodal matching. For odd n, use the same graph on n+1 and contract one cycle edge, retaining parallel comparisons if any. Connectivity of at least three is preserved under contraction, since every proper cut of the quotient is a proper cut before contraction. In the cycle-plus-antipodal graph the cycle gives two crossings, and a shore with only two cycle crossings is a single interval of the cycle. Its smaller side has an antipodal edge leaving it. Thus all constructions use exactly ceil(nD/2) reports and have distance D. For n=2 the one certified cross interval repeated D times suffices (row 116–117 has two choices; use either one). For n=1 use the singleton-vs-anchor interval as a two-candidate comparison. These constructions attain the lower bounds after applying the margin-two rule with D=t+1. Zero-lie adaptive costs follow the clean staircase plus e retries for positive budgets.
+
+Concrete cases: three wrong reports and no erasures require 51 attempts at row 80, 47 at rows 81–82, 45 at row 83, 11 at rows 110–113, and 7 at rows 116–127. The equality is for interval rereads; it need not persist when every physical interval is usable only once.
 
 ### Archive crosswalk
 
