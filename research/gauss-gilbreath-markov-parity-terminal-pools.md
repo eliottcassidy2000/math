@@ -34,3 +34,11 @@ The distinction matters since a gap sign is exactly X_i X_(i+1) for the mod-4 re
      = [ ∏_j (1+μ y_j)/2 ] · (1+hν∏_j y_j)/(1+hρ^n).
 
 The pool innovations and all unselected innovations are independent. Their products have means μ and ν, respectively, and the endpoint sign product is the product of both groups. This gives the formula directly, including the correct registration of the endpoint label. In the dense case Kw=n, ν=1, so this is exactly the product law conditioned on one parity slice ∏y_j=h. For sparse aligned pools the tilt is softer and the graph endpoint product is not automatically the pooled apex. This is an exact conditional benchmark for the symmetric Markov residue law; compare [the arbitrary positive Markov tail bound](hadamard-gilbreath-dyadic-derivative-endpoint-mode.md) and [the prime endpoint census](lagrange-gilbreath-terminal-prime-parity-endpoint-conditioned.md).
+
+## Critical window for the dense symmetric-Markov residue model
+
+This contrasts with [the independent-residue critical window](https://github.com/eliottcassidy2000/abstract-structures/blob/cf1cdb981c21b4f3bfdabaeeda278975f31d6ff7/concepts/exact-vs-noisy-traces/terminal-parity-even-pool-critical-window.md), whose likelihood involves a cosh from identifying both global signs. In the dense symmetric-Markov residue model, for either fixed endpoint slice h, let K→∞, μ→0 and Kμ²→c. The TV distance from the uniform slice tends to
+
+    2Φ(√c/2)−1.
+
+Under the uniform slice, the first K−1 signs are independent fair and the final one is fixed by parity. Its contribution to the log likelihood is O(|μ|); the other signs give √c Z−c/2 by the central limit theorem and the expansion of log(1+μ y). The denominator 1+h μ^K tends to one. Uniform integrability follows from the exact second moment bound (1+μ²)^K·(1+|2μ/(1+μ²)|^K)/(1−|μ|^K)², obtained by summing the product on the parity slice. Thus TV tends to (1/2)E|exp(√c Z−c/2)−1|, equal to the displayed Gaussian formula by splitting at Z=√c/2. Conditioning on a parity slice is therefore different from quotienting by the global sign, even though each eliminates one bit.
