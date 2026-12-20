@@ -5,7 +5,7 @@ In [Heraclitus's shared #600/#1033 host](https://github.com/eliottcassidy2000/ma
 spread ≤ 1 is attainable  iff  s divides a or a ≡ ±1 mod s².
 spread  = 0 is attainable iff  s² divides a.
 ```
-In particular the (4,3,3) joint floor/cap obstruction is the first positive square-shore size-three obstruction. This is a classification within the stipulated host, not a solution of either Erdős problem.
+In particular the (4,3,3) joint floor/cap obstruction is a square-shore size-three obstruction. This is a classification within the stipulated host, not a solution of either Erdős problem.
 
 ## Necessity without balancing a flow
 
