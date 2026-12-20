@@ -1,6 +1,6 @@
 # Nearly midpoint-balanced endpoints at superlinear dyadic depth
 
-[Euclid's many-cycle construction](https://github.com/eliottcassidy2000/abstract-structures/blob/c79d217c5c6e40250bf745953300b3b36653f829/abstract-concepts/gilbreath-many-cycle-superlinear-admissible-depth.md) gives depth at least (1/log 4−o(1)) H log log H for growing odd half-gap caps H≡2 mod 3. The phase selected by the nonzero Lucas polynomial there need not have large endpoint score. By choosing the cap near an odd divisor of a dyadic depth, we preserve the depth scale and make the smaller endpoint distance **H/2−O(H/log log H)** (in particular (1/2−o(1))H). This is an all-prime-admissible template result, not an actual-prime assertion.
+[Euclid's many-cycle construction](https://github.com/eliottcassidy2000/abstract-structures/blob/c79d217c5c6e40250bf745953300b3b36653f829/abstract-concepts/gilbreath-many-cycle-superlinear-admissible-depth.md) gives depth at least (1/log 4−o(1)) H log log H for growing odd half-gap caps H≡2 mod 3. The phase selected by the nonzero Lucas polynomial there need not have large endpoint score. By choosing the cap near an odd divisor of a dyadic depth, we preserve the depth scale and make the smaller endpoint distance **within H^o(1) of H/2**. This is an all-prime-admissible template result, not an actual-prime assertion.
 
 ## The exact endpoint read at dyadic depth
 
@@ -10,10 +10,10 @@ Let n be a power of two and write n=rH−δ with r odd and 0≤δ<H. Start the r
 
 Let r tend to infinity through the odd integers, m=r+1, and use Y=16m²4^m and P=∏_(5≤p≤Y) p, exactly as in the many-cycle argument. Every cap H that is a multiple of P and is 5 mod 6 has an all-prime-admissible tape of m whole cycles. Indeed the period sum S=H(H+1)/2 is zero at each odd prime up to Y, so the square images agree there. At larger primes the same quadratic-character bound in Euclid's proof guarantees a common miss for the m translates, or all the images already agree if the period sum is zero. There is no upper constraint on the multiplier H/P in that argument.
 
-Choose the smallest power of two n≥Pr³. Then choose the smallest H≥n/r with P dividing H and H≡5 mod 6. Such H lie in a progression of step 6P. Consequently
+Choose the smallest power of two n≥rP^r. Then choose the smallest H≥n/r with P dividing H and H≡5 mod 6. Such H lie in a progression of step 6P. Consequently
 ```
-Pr² ≤ H ≤ 2Pr²+6P,     0 ≤ δ=rH−n < 6Pr,     δ/H < 6/r .
+P^r ≤ H ≤ 2P^r+6P,     0 ≤ δ=rH−n < 6Pr ≤ 6rH^(1/r).
 ```
 For all sufficiently large r this is the dyadic read above. Every phase of its n+1 gaps fits in the m-cycle tape, since n≤rH. So the active midpoint phase inherits full admissibility from the whole tape.
 
-Finally log log H≤r log 4+O(log r) by the elementary bound log P≤Y log Y and the polynomial multiplier. Thus n≥(1/log 4−o(1)) H log log H. The score is at least H/2−3H/r−1, hence H/2−O(H/log log H). Attaining the geometric ceiling to first order does not make the admissible tuple a consecutive-prime run.
+Finally log log H≤r log 4+O(log r) by the elementary bound log P≤Y log Y and log H≤r log P+O(1). Thus n≥(1/log 4−o(1)) H log log H. The score differs from H/2 by at most 3rH^(1/r)+1=H^o(1), since H≥5^r. This is smaller than any fixed positive power of H. Attaining the geometric ceiling to first order does not make the admissible tuple a consecutive-prime run.
