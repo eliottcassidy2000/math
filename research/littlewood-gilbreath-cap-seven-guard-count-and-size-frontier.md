@@ -74,3 +74,45 @@ for (const [L, rows] of Object.entries(W)) {
  console.log(L,rows.length);
 }
 ```
+
+## The optimal 41-wheel bank is unique
+
+[Euclid's concurrent exact search](https://github.com/eliottcassidy2000/abstract-structures/blob/5ffb6f1c78c8765c02f113d41af6e8715fa41413/abstract-concepts/gilbreath-cap-seven-guard-count-peak-pareto.md) independently confirms the counts. Refine the ten-prime optimum by counting concrete choices. Through 41, the only size-ten bank omits 7 and 23 from the available odd primes. It has exactly two guard phases (including odd parity):
+```
+x = 1003093216403 or 1288301476223 mod 1889753189610.
+```
+The other allowed residues at primes not in the bank are not part of this modulus. The replay below keeps all successful certificates (deduplicating branch orders) and memoizes only dead states. Since a size-ten solution is globally minimal, in every such certificate each chosen mask covers at least one hole not covered by any of the other masks. The search must pick it along any branch following that certificate; consequently stopping when all holes are covered does not lose any optimal phases.
+
+```js
+const W="765154515673",Z=[0];
+for(const d of W)Z.push(Z.at(-1)+2*+d);
+const H=Z.at(-1), B=Array.from({length:H/2-1},(_,j)=>2*j+2).filter(j=>!Z.includes(j));
+const P=[3,5,7,11,13,17,19,23,29,31,37,41];
+const A=P.flatMap((p,i)=>Array.from({length:p},(_,r)=>r).filter(r=>Z.every(b=>b%p!==r)).map(r=>[p,r,1<<i,B.reduce((s,b,j)=>b%p===r?s|1n<<BigInt(j):s,0n)]).filter(a=>a[3]));
+const S=B.map((b,j)=>A.filter(a=>a[3]>>BigInt(j)&1n));
+let seen=new Map(),answers=new Map(),nodes=0;
+function go(x,u,t){
+ nodes++;if(!x){
+   const r=t.slice().sort((a,b)=>a[0]-b[0]), bank=r.map(a=>a[0]).join(",");
+   (answers.get(bank)??(answers.set(bank,new Set()),answers.get(bank))).add(r.map(a=>a[1]).join(","));
+   return true;
+ }
+ if(t.length===10)return false;
+ const key=x+"-"+u;if(seen.get(key)===false)return;
+ let opt=null;
+ for(let i=0;i<B.length;i++)if(x>>BigInt(i)&1n){
+   let a=S[i].filter(z=>!(z[2]&u));
+   if(opt===null||opt.length>a.length)opt=a;
+   if(!a.length)break;
+ }
+ let good=false;
+ for(const a of opt){if(go(x&~a[3],u|a[2],[...t,a])!==false)good=true;}
+ if(!good)seen.set(key,false);
+ return good;
+}
+go((1n<<BigInt(B.length))-1n,0,[]);
+const out=[...answers].map(([b,s])=>({b,n:s.size,phases:[...s]}));
+if(nodes!==196122 || JSON.stringify(out)!==
+  '[{"b":"3,5,11,13,17,19,29,31,37,41","n":2,"phases":["1,2,8,8,3,6,21,18,24,2","1,2,8,5,3,3,21,24,6,2"]}]')throw Error("bank census");
+console.log(out);
+```
