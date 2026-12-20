@@ -54,3 +54,39 @@ for(const q of [3,5,7,11,13,17,19,23,29,31,37]){
  }
 }
 ```
+
+## Projective completion: all five quartic orbit types
+
+For a reduced degree-four divisor on the projective line, average uniformly within its Frobenius orbit-size pattern. Let r be the number of rational branch points and choose the twist splitting a named nonbranch fiber. Then the exact projective table is:
+
+| Orbit sizes | E[trace²] | Reference-normalized E[trace] |
+|---|---:|---:|
+| 1+1+1+1 | q−3/(q−2) | −(q+1)/(q−2) |
+| 1+1+2 | q−1/q | −(q+1)/q |
+| 1+3 | q | −1 |
+| 2+2 | q−3/(q−2) | −(q−3)/(q−2) |
+| 4 | q−1/q | −(q−1)/q |
+
+Projective transitivity replaces translation; exactly q+1−r choices of reference are allowed and their normalized traces sum to minus the original trace squared. A lane with a rational branch point can be measured by first marking one such point, then putting it at infinity. The number of ways to mark is constant within that lane, so the three cubic moments apply unchanged. In particular the *pooled cubic* law above fixes a branch at infinity as well as a nonbranch reference and is not the same conditioning as the pooled projective law.
+
+For a degree-four orbit, let α range over F_(q⁴) minus F_(q²). The monic quartic contributes an infinity term 1, so write U(α)=1+Σ_(x∈F_q) χ_(q⁴)(x−α). Over all α the sum of U² is (q+1)q⁴−q². For α in F_(q²) outside F_q the value is q+1, while for α in F_q it is q. Removing those terms leaves q(q²−1)², and division by q⁴−q² yields q−1/q. As above, the even-extension restriction is used only in the subtracted terms; using it for the original degree-four orbit would lose the character read.
+
+The 2+2 column follows by subtraction against [the full projective Gram moment q−1/q](https://github.com/eliottcassidy2000/math/blob/8ec7a665a434ce495cdad6d317ddfbbd3f3415cd/research/elliptic-projective-paley-all-orbits-gram.md). Specifically the split lane contributes weighted deviation −(q+1)²(q−1)/12 from q−1/q and the 1+3 lane contributes +(q+1)²(q−1)/3. The 2+2 lane has binom(q(q−1)/2,2) divisors, giving its stated moment. Thus the completely split and the doubly quadratic lanes agree in their unanchored squares but are separated by their normalized means. The two lanes with moment q−1/q also separate under the same reference normalization.
+
+```js
+function checkQuartics(q){
+ const C=new Int8Array(q).fill(-1);C[0]=0;for(let i=1;i<q;i++)C[i*i%q]=1;
+ const values=f=>Array.from({length:q},(_,x)=>f.reduce((v,a)=>(v*x+a)%q,1));
+ const Q=[];for(let a=0;a<q;a++)for(let b=0;b<q;b++){const v=values([a,b]);if(v.every(Boolean))Q.push(v.map(x=>C[x]));}
+ let two=0,ss22=0;
+ for(let i=0;i<Q.length;i++)for(let j=0;j<i;j++){two++;let S=1;for(let x=0;x<q;x++)S+=Q[i][x]*Q[j][x];ss22+=S*S;}
+ let n=0,ss=0;
+ for(let a=0;a<q;a++)for(let b=0;b<q;b++)for(let c=0;c<q;c++)for(let d=0;d<q;d++){
+   const v=values([a,b,c,d]);if(v.some(x=>!x))continue;n++;const S=v.reduce((s,x)=>s+C[x],1);ss+=S*S;
+ }
+ const four=n-Q.length-two,ss4=ss-Q.length*(q+1)**2-ss22;
+ if(4*four!==q**4-q*q||(q-2)*ss22!==two*(q+1)*(q-3)||q*ss4!==four*(q*q-1))throw Error(q);
+ return [q,two,ss22,four,ss4];
+}
+for(const q of [3,5,7,11,13,17,19])checkQuartics(q);
+```
