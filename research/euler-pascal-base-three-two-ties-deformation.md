@@ -5,7 +5,7 @@ The [two shortest base-three classes](https://github.com/eliottcassidy2000/math/
     P₁(q) = 16 q⁵ (q−3)(q²−4q−48),
     P₂(q) = 16 q⁵ (q−3)(q−4)(q+12).
 
-Thus their traces coincide at the base-three tie, but with different signed derivatives there: −816·3⁵ and −240·3⁵. They have no other common nonzero root. The second word has a formal tie at q=4; this is not a legal carry word in base 4 because its displayed integer centered digits must be half-integers in an even base.
+Thus their traces coincide at the base-three tie, but with different signed derivatives there: −816·3⁵ and −240·3⁵. They have no other common nonzero root. The second word has a formal tie at q=4; this is not a legal carry word in base 4 because its displayed integer centered digits would have to be half-integers in an even base.
 
 ## A seven-site replay of both polynomials
 
@@ -27,4 +27,4 @@ Let c be a positive odd integer and multiply every displayed centered digit by c
 
     K_Q(2cx) = c diag(c,1) K_(Q/c²)(2x) diag(c,1)^(-1).
 
-Both words therefore give legal nonzero-sum ties of length 17 in every odd base Q=3c², with centered sum 8c; indeed c≤(Q−1)/2. These are bounded-length witnesses across an infinite family of bases, not a claim of shortest length there or a new prime-gap result. For odd integral Q at this common integer dilation, neither word has any other eligible base: the extra roots of P₁ are irrational or negative, and the extra positive root of P₂ would force even Q.
+Both words therefore give legal nonzero-sum ties of length 17 in every odd base Q=3c², with centered sum 8c; indeed c≤(Q−1)/2. These are bounded-length witnesses across an infinite family of bases, not a claim of shortest length there or a new prime-gap result. For odd integral Q at this common integer dilation, neither word has any other eligible base: the extra roots of P₁ are irrational, and the extra positive root of P₂ would force even Q.
