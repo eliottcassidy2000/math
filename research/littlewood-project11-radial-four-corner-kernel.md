@@ -55,3 +55,15 @@ function replay(m,poly){
 console.log([replay(5,37),replay(7,131)]);
 ```
 The rows list m, number of free line orbits, scalar rank, parity-subspace rank, and (when enumerated) the number of admissible palettes and distinct tapes. The proof uses the same binary digit-subset arithmetic as a Pascal source stencil, but the quotient here is an exact four-element shift, not a statement about prime gaps or integral descent.
+
+## Exact joint repair change inside one tape fiber
+
+Let M_a count the nonbinary projective lines carrying label a (count lines, not just orbits). The three fixed lines are e=1,2,3, so total color counts are N_a=M_a+[a≠0]. On a binary square let E count equal pairs among the corrected labels and Z record whether their XOR is zero. The [four-corner repair identity](https://github.com/eliottcassidy2000/absolute-shtuka/blob/c85a808dac90a9da347f627103c406872382b175/research/nemenyi-project11-radial-repair-averaged-aspect-ratio.md) gives joint agreement (3+E−Z)/2. Summing pair counts gives
+```
+Σ E = 3 + Σ_(a<b) N_a N_b − 3N_0.
+```
+Under the common shift on nonbinary lines, the multiset of M_a values stays fixed. Consequently ΣN_a²=constant−2M_0 and ΣE=constant−2M_0. The full tape, hence ΣZ, stays fixed. It follows that within one tape fiber
+```
+joint edit count = constant depending on the tape + M_0.
+```
+The cheapest of its four palettes is obtained by shifting a least frequent nonbinary color to zero. Over F32 every admissible orbit inventory is a permutation of (3,1,1,1), with each free orbit worth five lines; every tape fiber therefore contains three palettes with cost 500 and one with cost 510, using the direct count in the [radial repair census](https://github.com/eliottcassidy2000/absolute-shtuka/blob/c94f3266bad3624b66e28d9b848357966aa683f0/research/heraclitus-project11-radial-pinned-translation-repair.md). This explains its 360/120 split without identifying tapes across different fibers.
