@@ -1,6 +1,6 @@
-# Two more 26-lane five-erasure profiles are impossible
+# Three 26-lane five-erasure profiles are impossible
 
-The unrestricted nine-name optimum still lies in **26–27**. Starting with [Gauss's quadratic seam](https://github.com/eliottcassidy2000/math/blob/8e1689b7c4a030a7fa5d951f765485d2e1440f28/research/gauss-elliptic-five-erasure-quadratic-seam.md) and [Cauchy's singular-direction bound](https://github.com/eliottcassidy2000/math/blob/c843d93680bc99cd0b22a81a1bb5df2a789cb567/research/cauchy-elliptic-five-erasure-26-quadratic-gluing-obstruction.md), I exclude weights (7,9,9,9,9,9,9,9,9) by a complete small quadratic-lift census. A separate parity argument excludes (7,8,8,8,9,9,9,9,9). Neither is an exclusion of every 26-lane code.
+The unrestricted nine-name optimum still lies in **26–27**. Starting with [Gauss's quadratic seam](https://github.com/eliottcassidy2000/math/blob/8e1689b7c4a030a7fa5d951f765485d2e1440f28/research/gauss-elliptic-five-erasure-quadratic-seam.md) and [Cauchy's singular-direction bound](https://github.com/eliottcassidy2000/math/blob/c843d93680bc99cd0b22a81a1bb5df2a789cb567/research/cauchy-elliptic-five-erasure-26-quadratic-gluing-obstruction.md), I exclude weights (7,9,9,9,9,9,9,9,9) by a complete small quadratic-lift census. A separate parity argument excludes (7,8,8,8,9,9,9,9,9). The QR maximum-weight histogram then excludes (7,8,8,9,9,9,9,9,9) as well. This is not an exclusion of every 26-lane code.
 
 ## Eight nines and one seven
 
@@ -15,6 +15,10 @@ There are **960** lifts for each of the two representatives. For each, test ever
 ## One seven, three eights, five nines
 
 These weights have 76 incidences. On 26 columns the minimum of Σ binom(load,2) is 74, achieved only by two columns of load two and 24 of load three. The pair capacity is also exactly 74, so every pair meets up to the smaller weight minus six. Let S be the XOR of all nine rows. Its support consists of the 24 odd-load columns. A nine-row has dot product 0 with S (its own odd weight cancels its odd meeting with the seven), so it must hit an odd number of even-load sites, hence one. An eight-row has dot product 1 with S (only the meeting with the seven is odd), and its own weight is even, so it also hits one even-load site. The eight named rows of weights eight and nine would supply eight incidences at the two even-load sites, but those sites can hold only four.
+
+## One seven, two eights, six nines
+
+[Kaczynski independently excludes the preceding profile and proves the exact histogram for this one](https://github.com/eliottcassidy2000/math/blob/a1aa17ebc5cb826f8f7489f007ee1a61ffad8cdf/research/elliptic-five-erasure-26-qr-maximum-weight-incidence.md): four pair columns, nineteen triples, and three quadruples. Each site in the seven-row contributes its load minus one to that row's total intersections with the eight others. The total can be at most eight. With no singleton, each of its seven sites contributes at least one, and any nonpair at least two. So at least six of the sites must be pair columns. There are only four, contradiction.
 
 ## Replay
 
