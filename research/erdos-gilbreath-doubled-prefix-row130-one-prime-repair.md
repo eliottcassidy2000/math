@@ -6,7 +6,7 @@ This note asks for earlier **integer coalescence**, not early binary height. Add
 
 ## The one-test obstruction
 
-The consecutive prime positions are 7,621,421; 7,621,433; 7,621,463. Their raw half-gaps (6,15) may be replaced by (4,17) within the same bands and parities. The proposed midpoint becomes **7,621,429 = 613 × 12,433**, while every other position is unchanged. Both factors are prime, and neither is in the original panel. This is a genuine wheel-compatible alternative, not a consecutive-prime alternative. It changes row-130 sites 515,906 and 515,908 from 2 to 0 and still changes site 515,908 at row 132. Yet its discrepancy dies at row 134. No extra prime below 613 can separate this pair, and a stronger proof of the old wheel cannot make row 130 unique.
+The consecutive prime positions are 7,621,421; 7,621,433; 7,621,463. Their raw half-gaps (6,15) may be replaced by (4,17) within the same bands and parities. The proposed midpoint becomes **7,621,429 = 613 × 12,433**, while every other position is unchanged. Both factors are prime, and neither is in the original panel. This is a genuine wheel-compatible alternative, not a consecutive-prime alternative. It changes row-130 site 515,906 from 2 to 0 and site 515,908 from 3 to 1. It still changes site 515,908 from 2 to 0 at row 132. Yet its discrepancy dies at row 134. No extra prime below 613 can separate this pair, and a stronger proof of the old wheel cannot make row 130 unique.
 
 ## Blind verification of the sufficient test
 
@@ -139,7 +139,7 @@ if(Z[i]!==6||Z[i+1]!==15||p[i+1]!==7621421||p[i+2]!==7621433||p[i+3]!==7621463)t
 W[i]=4;W[i+1]=17;if(p[i+1]+8!==613*12433)throw Error("factorization");
 for(const r of [613,12433])for(let a=2;a*a<=r;a++)if(r%a===0)throw Error("factor not prime");
 for(let t=0;t<134;t++){
- if(t===130&&(Z[515906]!==2||W[515906]!==0||Z[515908]!==2||W[515908]!==0))throw Error("separation");
+ if(t===130&&(Z[515906]!==2||W[515906]!==0||Z[515908]!==3||W[515908]!==1))throw Error("separation");
  if(t===132&&(Z[515908]!==2||W[515908]!==0))throw Error("seed separation");
  for(let j=0;j<N-t-1;j++){Z[j]=Math.abs(Z[j]-Z[j+1]);W[j]=Math.abs(W[j]-W[j+1]);}
 }
