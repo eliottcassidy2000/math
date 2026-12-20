@@ -26,6 +26,7 @@ So the next lower-bound search at this depth must go beyond single adjacent swap
 ## Replay
 
 ```js
+const emit=console.log;
 function scan(){
 const N=16777216,END=310248343,D=238,K=32768;
 const S=new Uint8Array((END>>4)+1),G=new Uint8Array(N);
