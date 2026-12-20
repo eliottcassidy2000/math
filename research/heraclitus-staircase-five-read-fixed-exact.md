@@ -42,3 +42,21 @@ if(n!==452)throw Error("coverage failed");console.log({n,best:String(best),denom
 ```
 
 This closes the fixed budget-five model, not unrestricted feedback at budget five or a result on consecutive primes.
+
+## Exact runner-up and exact four-active subclass
+
+The strongest **nonwinning** five-site bank has active sites (0,2,6) and inactive sites (1,3), unique up to translation/reflection. Its slope is **9/16 + (41/45)C + (64/225)C² = 1.0003032027…**. This ranks full scores; the runner-up for a single area determinant instead uses inactive (1,5).
+
+For the 3A2I subclass, rerun the above replay with exact gaps 1 through 13 and representatives 14 and 15, using `<=15` for the four loop bounds and `g>13` for the far test. There are 33,327 nonwinning boxes. Replace the upper-bound assertion by printing `[p,D,String(sum)]` whenever `sum>=32n*Q`. The only outputs are p=0 with D=(1,1,3,1) and its reflection (1,3,1,1), both exact. Their twelve raw scores have the form 1 + y C/225 + z C²/50625, with rows indexed by outlier and columns ordered (--,-+,+-,++):
+```
+y = [-880,-1280,1280,880]; [-1120,-320,320,1120]; [32,832,-832,-32]
+z = [-230400,230400,230400,-230400] in each row.
+signs = --++; -+++; ++++.
+```
+The same rational interval on C confirms all those signs. The sum including unanimity is 18+(6560/225)C+(460800/50625)C², giving the claimed slope after division by 32.
+
+For four active names and one inactive separator the earlier bound sharpens to an exact formula. With E=Σu_i² and (U=max_i u_i²) for the centered scaled reciprocal column, the argument splitting signs into 4:0, 3:1 and 2:2 shows that the slope equals
+```
+max(3/4+E/4, 5/8+E/8+U/2).
+```
+Indeed only one outlier can exceed the absolute-score floor 2 and its excess is (8U−2E−2)_+. If one of the two unit-distance sites is missing, E≤C(1+2/9+1/25) and U≤3E/4, giving slope <1. If both are present, write the unscaled column (−1,1,e,f). Then E≤(20/9)C, and E+4U = C(6+e²+f²+2|e+f|). For opposite signs this is at most C(6+2/9+2/3), while for the same sign it is maximized by magnitudes 1/3 and 1/5. The exact optimal subclass slope is thus **5/8 + (203/225)C = 0.9906568939…** and comes from both unit-distance sites and the two nearest remaining sites on the same side. This plus the trace bound for at most two active names finishes the runner-up comparison. The identity of the runner-up is not determined by the area alone.
