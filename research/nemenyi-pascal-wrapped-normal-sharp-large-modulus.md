@@ -23,3 +23,13 @@ It follows that 1−T(c)=2A/c+2barΦ(A)+O(barΦ(c/2)). Because φ(A)=1/c, two in
 ## Why the profile is strictly monotone without a crossing theorem
 
 If c_1<c_2, the wrapped density g_(c_1) is the convolution of g_(c_2) with a wrapped centered Gaussian of variance c_1^−2−c_2^−2. This convolution kernel is strictly positive everywhere on the circle. The continuous function g_(c_2)−1 has integral zero, is nonzero (its first Fourier coefficient is positive), and has both strictly positive and strictly negative sets of positive measure. At every point, integrating against the positive kernel makes the absolute-value triangle inequality strict. Integrating over the circle gives T(c_1)<T(c_2). Together with the [small-c first-harmonic end](https://github.com/eliottcassidy2000/abstract-structures/blob/0e1702dc4e0275ecf3ac0e20854b0dc1cbfeb3b5/abstract-concepts/pascal-row-residue-critical-wrapped-normal-profile.md), this gives one continuous strictly ordered critical scale; there cannot be two different asymptotic modulus-to-noise ratios with the same limiting distance.
+
+## The genuine wrapping correction is beyond every inverse power of log c
+
+The algebraic expansion above independently agrees with the [heat-profile calculation](https://github.com/eliottcassidy2000/math/blob/caa7592382e0c9dc29b49590c12fdc2e2bede11b/research/gauss-gilbreath-carry-residue-heat-profile-strong-end.md). The exact leading exponentially small remainder after the unwrapped overlap is also identifiable. Put a=A/c. Then
+
+    1−T(c) = 2a + 2 barΦ(A) − 2 barΦ(c−A)(1+o(1)).
+
+To see the sign and constant, use T(c)=∫(g_c−1)_+ over the centered circle, and use T_0=∫(G−1)_+ on the same cell for the single image. The latter equals 1−2a−2barΦ(A). On [−a,a], the gain in T from wrapping is exactly the integral of the extra images. The two nearest extra images contribute 2[barΦ(c−A)−barΦ(c+A)], and the farther images contribute o(barΦ(c−A)).
+
+The contribution from outside [−a,a] is smaller. On |x|≥a+c^−2, monotonicity of G gives 1−G(x)≳A/c, while all the extra images are bounded uniformly on the whole cell by O(c exp(−c²/8)), so no new positive part appears there. Within c^−2 of either crossing the extra images are O(E), where E=cφ(c−A), and |G'| is bounded below by a fixed multiple of cA. The newly positive strip thus has width O(E/(cA)) on each side and contributes O(E²/(cA)), which is o(barΦ(c−A)) by the Gaussian tail estimate. This isolates the true wrap effect from the much larger Mills-series corrections of the unwrapped Gaussian.
