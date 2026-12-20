@@ -21,8 +21,21 @@ Across all ten stars the costs from three through twelve occur 40, 50, 100, 500,
 | 45 | 20 | 150 |
 | 46 | 21 | 10 |
 | 47 | 21 | 210 |
+| 48 | 22 | 40 |
+| 49 | 23 | 10 |
+| 50 | 24 | 10 |
 
 For example, center 1141 first admits exterior plane (1164,1183,19) at budget 42. At budget 44 add (1183,1338,421) and (1600,2021,421) to that center's full star instead. An exterior addition necessarily destroys the global common-form property. These are **conditional exact optima** and **unconditional lower bounds within the 410-plane block**. A different family without a full star is not excluded and none of this bounds the unrestricted six-erasure bank.
+
+## Two-slice upper bound for a near-star family
+
+For any degree-18 center f, separate a candidate family into r planes through f and the remaining exterior planes. If the total budget is K, let c_r be Euler's centered minimum for r planes. The opposite slice then has at most K−c_r names. The exterior frontier above bounds the number in that slice, *whether or not the complete star is present*. It can be read as e_d = M(39+d)−18.
+
+At K=41 and r=7,…,18, the bound r+e_(41−c_r) is respectively
+
+    13,14,14,13,14,15,15,16,16,17,17,18.
+
+Thus any 19-plane family on at most 41 names uses **at most six** neighbors of **each** degree-18 center. This conclusion is not limited to families formed by swapping a fixed number of planes out of an incumbent star. At budget 50, a witness extending center 1141 has six exterior planes all through the second center 1338: retaining the whole slice allows a second, partial center.
 
 ## Replay
 
@@ -126,7 +139,7 @@ for(let i=0;i<E.length;i++)for(let j=i+1;j<E.length;j++){
 
 
 
-const out={};for(let K=39;K<=47;K++){let max=0, families=new Map();let centers={};
+const out={};for(let K=39;K<=50;K++){let max=0, families=new Map();let centers={};
 for(const f of L){
 const I=E.map((e,i)=>e.includes(f)?i:-1).filter(i=>i>=0);
 if(I.length!==18)continue;
@@ -143,6 +156,6 @@ out[K]=[max,families.size,families.values().next().value];}
 return out;
 })();
 if(JSON.stringify(ans.stats)!=='{"3":40,"4":50,"5":100,"6":500,"7":520,"8":830,"9":820,"10":680,"11":320,"12":60}')throw Error("exterior costs");
-if(JSON.stringify(Object.values(ans2).map(t=>t.slice(0,2)))!=='[[18,10],[18,10],[18,10],[19,40],[19,90],[20,10],[20,150],[21,10],[21,210]]')throw Error("exterior frontier");
+if(JSON.stringify(Object.values(ans2).map(t=>t.slice(0,2)))!=='[[18,10],[18,10],[18,10],[19,40],[19,90],[20,10],[20,150],[21,10],[21,210],[22,40],[23,10],[24,10]]')throw Error("exterior frontier");
 console.log(ans,ans2);
 ```
