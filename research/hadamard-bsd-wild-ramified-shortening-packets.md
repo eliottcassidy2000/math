@@ -1,0 +1,11 @@
+# Ordinary shortening packets do not require a formal ramification root
+
+The [ramified jet clock](https://github.com/eliottcassidy2000/abstract-structures/blob/ba367cdfaf155b3b85f55986ca11b5d6257b9c52/abstract-concepts/bsd-ordinary-block-ramified-jet-clocks.md) assumes the marker g is a pure power in a local parameter. Both natural packet laws persist without that assumption, including wild index and lower mixed q-adic terms.
+
+Let R be a complete DVR, with uniformizer q and local parameter u. Assume g∈uR[[u]], with reduction of exact u-order e. This includes a marker such as u^e+qu; e may be divisible by the residue characteristic.
+
+**Fixed geometric jets.** For multiplication by (q+g)^K on R[[u]]/(u^T), write g=qA(u)+u^e B(u) with A∈uR[[u]] and B(0) a unit, by separating the terms of degrees below e. Then q+g=(1+A)(q+h), where h=u^e B/(1+A). Multiplication by (1+A)^K is an integral automorphism, so the Smith spectrum is unchanged by dropping it. Although h need not have an e-th root in R[[u]], the elements u^i h^j for 0≤i<e and i+ej<T form an integral basis: their leading u-powers are all distinct with unit coefficients. Multiplication by h advances j exactly and kills the last element in each packet modulo u^T. Consequently the entire intrinsic Smith spectrum splits into the old packets of lengths floor((T−1−i)/e)+1. No tame hypothesis or formal extraction of a root is needed.
+
+**Fixed bracket exponent.** For multiplication on R[[u]]/(g^b), use R[[Z]] with Z acting by g. Weierstrass preparation applied to g(u)−Z over R[[Z]] makes R[[u]] finite free over R[[Z]] with basis 1,u,…,u^(e−1): the series is distinguished of degree e in u modulo the maximal ideal (q,Z), and evaluating Z=g gives the quotient by that series. Reducing by Z^b gives e packets of *exactly* b marker jets. Here the marker itself is kept, not replaced by h. Thus this spectrum is also unchanged by deformation of g at fixed special-fiber order, even though (g^b) and (u^(eb)) need not be equal.
+
+This distinguishes the named bracket lattice from geometric truncation. It gives a deformation-invariant intrinsic ordinary spectrum for the multiplier q+g; it does not identify the manuscript's saturated endpoint or prove its mixed-family transfer.
