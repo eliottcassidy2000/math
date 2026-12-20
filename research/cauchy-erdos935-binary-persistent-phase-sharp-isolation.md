@@ -24,7 +24,7 @@ for(let k=2;k<=9;k++) console.log(audit(k));
 
 ## What transfers to other radices
 
-In [Euclid's order-isomorphic low-radius sign-run subsystem](https://github.com/eliottcassidy2000/abstract-structures/commit/7e4ca17e9450ea792f9daac991fe62d21b464194), the smallest limiting magnitude is liminf of the run starts, while the largest limiting magnitude is limsup of the run ends. Consecutive start/end magnitudes satisfy end=(1−nextStart)/b. Therefore liminf D + b limsup D=2 for **that subsystem**, including all its aperiodic phases. The same isolation then holds within it in every radix; for example the fourth low-radius cycle has persistent disagreement 2(b^5−b^4+b^3−b+1)/(b^8+1). This is not a global ranking of persistent values in arbitrary radix, where higher-radius phases need not obey the sign-run hypothesis.
+In [Euclid's order-isomorphic low-radius sign-run subsystem](https://github.com/eliottcassidy2000/abstract-structures/commit/7e4ca17e9450ea792f9daac991fe62d21b464194), the smallest limiting magnitude is liminf of the run starts, while the largest limiting magnitude is limsup of the run ends. Consecutive start/end magnitudes satisfy end=(1−nextStart)/b. Therefore liminf D + b limsup D=2 for **that subsystem**, including all its aperiodic phases. The same isolation then holds within it in every radix; for example the fourth low-radius cycle has persistent disagreement 2(b^6−b^5+b^4−b^2+1)/(b^8+1). This is not a global ranking of persistent values in arbitrary radix, where higher-radius phases need not obey the sign-run hypothesis.
 
 ## Archive ledger
 
