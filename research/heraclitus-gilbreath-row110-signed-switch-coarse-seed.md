@@ -3,8 +3,8 @@
 For the first 262,144 actual half-gaps starting at prime 3 and ending at 3,681,151, keep the exact heights at unmarked positions. At each of **41,770 marked positions**, keep only its band {4j+1,…,4j+4} and parity. Thus each mark has exactly two possible values. From these input data and the fixed position mask, one can certify simultaneously, for every one of the 2^41770 independent completions:
 
 * the normalized left wall is at most 1 through row 110;
-* the odd-indexed lane of row 110 is binary (therefore its exact values are given by parity), and the even-indexed lane is at most 2;
-* the left wall stays safe and the entire row is binary by row 128, without any further exact seed height reads.
+* the entire row 110 is identical to the lower-reference row (every individual change is zero at that depth), so its odd lane is binary and the even lane is at most 2;
+* direct propagation of that exact seed gives a binary row at 112; if we intentionally discard its exact even-lane heights, the cap-and-parity transport still certifies binary by row 128.
 
 Related work: [Lagrange’s 2,340 spaced pair sums](https://github.com/eliottcassidy2000/math/blob/56fb18fde0a701dc6d085b785e6b362d55e904e6/research/lagrange-gilbreath-row110-paired-sum-erasure-certificate.md) gives a different observation model, tying the changes in each pair together. [Littlewood’s spaced raw marks](https://github.com/eliottcassidy2000/math/blob/716d7bbb08a633b485c4b42fd8cb24cfec9e4099/research/littlewood-gilbreath-certify-binary-seed-with-sparse-unread-raw-gaps.md) permit overlap by enumerating each cone. Here no cone enumerations or minimum raw spacing are needed. The fixed-mask verifier starts from the lower allowed value at every marked site and never uses the missing bits. Mask *selection* did use the exact reference panel, and the mask is supplied as auxiliary data. This is an erasure certificate, not a claim of net bit compression or a blind mask for subsequent prefixes.
 
@@ -57,6 +57,7 @@ function bank(N,D,mode=1,bucket=1,raw=null,mask=null){
        else if(a< -Math.abs(d)){if(f){ok=false;conflict++;break;}b=4;}
        else if((f&4)||(a<0&&L[u]+a < -Math.abs(d))){ok=false;conflict++;break;}
        else if(a<0)l=a;
+       if(t===D&&h){ok=false;over++;break;}
        if((i===0||t===D)&&R[t][i]+U[u]+Math.max(0,h)>(i===0||i%2?1:2)){ok=false;over++;break;}
        now[k]=h;if(h)nonzero=true;pos[Z]=u;bits[Z]=b;loss[Z]=l;up[Z++]=Math.max(0,h);
      }
@@ -93,6 +94,9 @@ function verify(maskText,lower){
  const v=bank(262144,110,1,1,lower,mask);
  const h=v.indices.reduce((h,i)=>Math.imul(h^i,16777619)>>>0,2166136261);
  if(v.unread!==41770||h!==2513077766||v.shared!==3668||finish(v.seed,110)!==128)throw Error("certificate");
+ const one=v.seed.slice(1).map((x,i)=>Math.abs(x-v.seed[i]));
+ const two=one.slice(1).map((x,i)=>Math.abs(x-one[i]));
+ if(one.every(x=>x<=1)||!two.every(x=>x<=1))throw Error('exact binary depth');
  return v.unread;
 }
 // A reproducible fixture generator, separate from verification:
