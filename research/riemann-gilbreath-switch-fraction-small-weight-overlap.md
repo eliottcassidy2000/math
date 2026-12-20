@@ -2,9 +2,9 @@
 
 Let n be the cell midpoint, λ=p/n, T(λ)=1/λ−1/(exp(λ)−1), and r_n the Gaussian switch-atom cancellation fraction. Uniformly for p>0 with λ→0,
 
-    r_n(p) − T(λ) = −[(1+η)/4−p/(12(p+2))]/n + o(1/n).
+    r_n(p) − T(λ) = −[(1+2η)/8+p/(24(p+2))]/n + o(1/n).
 
-The coefficient in brackets is bounded below by (1+η)/4−1/12>0. This joins [the compact-ratio result](https://github.com/eliottcassidy2000/math/blob/9aedafeca87ad6577ddba837007dd3c8afa0364d/research/weil-gilbreath-switch-atom-growing-weight-law.md) and [the uniform steep end](https://github.com/eliottcassidy2000/math/blob/c3268b0749d13a98b85f2f48b91e3d2ab09957a1/research/riemann-gilbreath-switch-fraction-steep-sign-uniform.md), giving r_n(p)<T(p/n) for all p>0 once n is sufficiently large.
+The coefficient in brackets is bounded below by (1+2η)/8>0. This joins [the compact-ratio result](https://github.com/eliottcassidy2000/math/blob/9aedafeca87ad6577ddba837007dd3c8afa0364d/research/weil-gilbreath-switch-atom-growing-weight-law.md) and [the uniform steep end](https://github.com/eliottcassidy2000/math/blob/c3268b0749d13a98b85f2f48b91e3d2ab09957a1/research/riemann-gilbreath-switch-fraction-steep-sign-uniform.md), giving r_n(p)<T(p/n) for all p>0 once n is sufficiently large.
 
 ## Low sublinear exponents
 
