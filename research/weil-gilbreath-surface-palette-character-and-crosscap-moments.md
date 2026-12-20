@@ -9,6 +9,16 @@ Given a triangulated connected closed surface with m faces, label oriented edges
 
 The same formula with χ_i replaced by its powers gives every mixed moment of the finite-valued vector. The trivial term is the product of means. Every proper subfamily of Z_i is jointly independent: root a dual spanning tree at an omitted face and solve the nonroot products leaf-to-root on pivot edges, conditional on the other labels. The corresponding map from pivot labels to nonroot products is bijective; the retained boundary products are independent uniforms.
 
+## Total variation sees the sphere, but not the other surface types
+
+For natural S₃ palettes each count identifies the conjugacy class. Apply the same character formula to class indicators normalized by their independent marginal probabilities. The likelihood relative to the independent count vector on a word of classes is
+
+    1 + product(sign_i) + 2^(χ−m) product(standard_i),
+
+where χ is the surface Euler characteristic, and the standard character takes 2,0,−1 on the identity, transposition, and 3-cycle classes. The sign-character term is unattenuated on every surface. Thus every odd-parity word has likelihood zero (any such word includes a transposition). Under independence their combined mass is 1/2.
+
+On even-parity words containing a transposition the likelihood is 2. On words without any transposition it is 2+(-1)^j 2^(χ−j), where j is the number of 3-cycle classes. The result can be below 1 only if j is odd and j<χ, which for a connected closed surface happens exactly when χ=2 and j=1. In that case it is zero and adds independent mass 2m/6^m. So total variation from independent reads is **1/2 on every nonspherical closed surface** and **1/2+2m/6^m on the sphere**. This matches [Lagrange's parallel-path calculation](https://github.com/eliottcassidy2000/math/blob/f44fb21e93427d1a4de1ba46e77ef1d0337dcd10/research/lagrange-gilbreath-palette-carousel-common-quotient.md) at χ=2. Unlike total variation, the centered ordinary mixed moment still changes with Euler characteristic. Natural S₃ counts cannot distinguish two surfaces with the same Euler characteristic, since their whole likelihood table is then identical at equal face count.
+
 ## Reduction to free generators
 
 Remove all face interiors, equivalently remove an open disk inside each face, leaving a surface with m boundary components retracting onto the graph. Gauging a spanning tree to identity gives a uniform homomorphism from the free fundamental group of this punctured surface to Γ; this does not change the boundary conjugacy classes. In the standard presentation, take independent uniform boundary generators for m−1 components and independent handle generators or crosscap generators. The final boundary product is the inverse of the ordered product of the others and the commutators or squares. This follows from the surface polygon relation, and the stated free generators give a bijection with the homomorphisms already sampled (up to the chosen basepoint frame).
