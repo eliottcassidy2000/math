@@ -1,0 +1,21 @@
+# A monochromatic row cut preserves the exact rainbow gate
+
+Give the labels fixed row shores and the slots fixed column shores. Keep all permutations realizing any specified nonempty contingency table of intersection sizes. Color swaps by their two **named labels**. Suppose all swaps between different row shores share one color; it may also be used inside shores. Then the joint color-count law of a uniform spanning tree on the restricted chart factors into independent categorical draws **iff each individual row shore has no rainbow triangle**.
+
+This extends the [monochromatic forbidden star](https://github.com/eliottcassidy2000/math/blob/bf6513c8646763b6f91c6c31900b60d11e64c335/research/shannon-forbidden-fence-monochromatic-star-factorization-census.md) in two ways: arbitrary fixed tables and a necessary condition within this coloring regime. It differs from the [matched-cut color law](https://github.com/eliottcassidy2000/math/blob/e98a165944d46b20fe975d773947052843726a9a/research/cauchy-gilbreath-permutation-repairs-fixed-contingency-table.md), which can distinguish the two directions of a repair but does not retain arbitrary named internal colors.
+
+## Proof
+
+The induced graph is connected. First use swaps inside each slot column to match the pattern of row shores in the target permutation (the table ensures each column has identical shore inventory). Then use swaps of labels inside their row shores to match the names. Each step preserves the table.
+
+Let P be the projection onto the kept states and L be the unweighted full transposition Laplacian. A swap is discarded precisely if it crosses both a row shore and a slot column. The number discarded from each kept state depends only on the table, so the induced total Laplacian is PLP−dI on the kept states, with d constant. Every within-row color operator K preserves the kept states and commutes with P. It commutes with L because the sum of all transpositions is central. Thus its restriction commutes with the induced total Laplacian.
+
+Every color other than the cross color is solely within rows and so is covered by this argument. The cross-color Laplacian is the induced total minus the sum of the other color Laplacians. Hence it also commutes with the induced total. On the constant-free space the whitening by the total Laplacian preserves equivalence of ordinary and normalized pairwise commutation. By the [full determinant-factor criterion](https://github.com/eliottcassidy2000/math/blob/e5f3726567df3f34ad46ea4ff30ca6bf450e3d05/research/weil-permutation-fence-rainbow-triangle-exact-factorization-gate.md), simultaneous commutation is exactly the independent categorical law (its determinant-pencil argument applies to the normalized induced matrices as well).
+
+If each shore is rainbow-free, the full coloring is rainbow-free: any triangle using two or three shores has at least two cross edges. Its full operators commute and the compressed operators still commute, since at least one color of each pair preserves the kept states, and the boundary diagonal correction of the cross color is scalar. Conversely any within-shore rainbow contains two colors other than the cross color. Their commutator on kept states has the nonzero coefficient of an oriented 3-cycle on that shore. No other triple contributes that permutation, and no nonidentity permutation supported inside the shores fixes a kept state (all names are distinct). The restricted operators therefore cannot commute.
+
+## Six labels, 324 states
+
+Take row and slot sizes (3,3) and table ((1,2),(2,1)). It has (3!)^4/(2!)²=324 states. Treat the common cross color as one abstract item beside the six internal swaps. Of the Bell number B7=877 possible unlabeled partitions of these seven items into colors, **308** give independent categorical draws: the two internal triangles must each have an equality of colors. The count is 9B5−12B4+4B3 by inclusion-exclusion: on either internal triangle the indicator of a repeated color is the sum of its three pair-equality indicators minus twice the all-equal indicator. Counts by number of colors 1 through 5 are 1,63,157,78,9. The criterion gives the same number on any nonempty table with these row sizes, even though its tree polynomials need not be the same.
+
+This is about permutation repair graphs, not a new prime fence or a Gilbreath proof.
