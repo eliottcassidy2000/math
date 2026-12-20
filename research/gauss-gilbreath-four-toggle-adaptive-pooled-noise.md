@@ -58,7 +58,7 @@ The deletion-cube adversary proves six necessary even when rereads are permitted
 
 ## Two raw windows: locality raises the adaptive optimum back to seven
 
-As in [the two-window erasure work](./gilbreath-pascal-rise-clock-two-erasure-feedback.md), constrain each physical XOR to lie wholly in raw positions 1–4 or wholly in positions 9–12. Noncontiguous queries *inside* a window are fine. With one lie, the minimum number of distinct queries is **seven**: none of the 30 legal queries can start a depth-six decision tree that separates the marked word from all 299 bad alternatives. A depth-seven tree uses maximum XOR weight four and never crosses the central gap. The six-read strategies with no repeated physical masks [Lagrange](./lagrange-gilbreath-pascal-adaptive-pooled-noise.md), [Fermat](./fermat-gilbreath-pascal-six-distinct-pooled-one-lie.md) and I found cannot be confined to these two separate windows. This is about the finite local parity model, not the infinite Gilbreath conjecture.
+As in [the two-window erasure work](./gilbreath-pascal-rise-clock-two-erasure-feedback.md), constrain each physical XOR to lie wholly in raw positions 1–4 or wholly in positions 9–12. Noncontiguous queries *inside* a window are fine. With one lie, the minimum number of distinct queries is **seven**: none of the 30 legal queries can start a depth-six decision tree that separates the marked word from all 299 bad alternatives. Even at maximum XOR weight **two**, depth seven is attainable: singleton and pair masks suffice. No read crosses the central gap. This is different from an interval of length two, which would forbid pairs such as {1,3}. The six-read strategies with no repeated physical masks [Lagrange](./lagrange-gilbreath-pascal-adaptive-pooled-noise.md), [Fermat](./fermat-gilbreath-pascal-six-distinct-pooled-one-lie.md) and I found cannot be confined to these two separate windows. This is about the finite local parity model, not the infinite Gilbreath conjecture.
 
 The recurrence computes the optimum on all 299 bad alternatives. The raw bit coordinates are shifted by the actual transcript; each leaf returns good or bad. Repeated raw masks are forbidden on each path. This is a distinct layer from the projected-mask obstruction: the rule is geometric in the original raw coordinates and allows two physically distinct pools to have the same projection.
 
@@ -91,5 +91,8 @@ function calc(qs){
 
 const R=calc(Array.from({length:15},(_,i)=>i+1).flatMap(i=>[i,i<<8]));
 if(R.n!==7) throw Error("local budget");
-console.log(JSON.stringify(R));
+const P=[1,2,3,4,5,6,8,9,10,12];
+const S=calc(P.flatMap(i=>[i,i<<8]));
+if(S.n!==7) throw Error("pair-only local budget");
+console.log(JSON.stringify({all:R,pairs:S}));
 ```
