@@ -4,7 +4,7 @@
 ```
 3/8+116/(15π²) = 1.1585504868…
 ```
-in units W|λ|/m with W=x/(π√(1−x²)). This is **not** asserted to be the exact optimum. The infinite-offset optimization also admits finite upper certificates with an explicit truncation error.
+in units W|λ|/m with W=2x/(π√(1−x²)). This is **not** asserted to be the exact optimum. The infinite-offset optimization also admits finite upper certificates with an explicit truncation error.
 
 ## Improved feedback stencil
 
