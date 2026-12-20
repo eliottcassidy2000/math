@@ -37,6 +37,12 @@ At p≡1 mod 4, use the signed Paley **graph** (a nonedge has sign −1), not a 
 
 In [§1.1 of the BSD rank manuscript](https://github.com/openai/math/tree/main/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026), the reciprocal good Euler factor at 1 is #E(F_p)/p. In this dictionary it becomes 1+(1−4(I−U))/p. The Frobenius power sums needed for its weighted prime-power discussion cost no extra local flags: put b_0=2, b_1=4(I−U), and b_k=b_1 b_(k−1)−p b_(k−2). The two characteristic roots of X²−b_1 X+p give this recurrence and #E(F_(p^k))=p^k+1−b_k. In a half-plane of absolute convergence, the good-prime contribution to −L'/L is Σ_(p,k≥1) b_k log(p) p^(−ks). This substitutes rooted counts into that input, not into the paper's global construction of rational points or analytic continuation.
 
+## One named arc repairs the infinite-prime collision in this family
+
+For E_d:y²=x³−d²x with positive squarefree integer d, keep the roles 0 and +d on the marked root set. The sign of just their arc at each good p≡3 mod 4 is χ_p(d), even though the trace at every such prime is zero. This marked stream determines d uniquely in the family: if d and e differ, the real quadratic character of de is nontrivial and independent of the quadratic character of −1. On the units of a common conductor their two signs are therefore uniformly distributed, and Dirichlet's theorem gives density 1/4 among all primes for χ_p(−1)=χ_p(de)=−1. Exactly half of the p≡3 mod 4 primes distinguish the pair by that arc. No uniform finite prefix suffices: for any finite prime list choose a prime d≡1 modulo 4 times their product; it agrees with d=1 on the chosen list.
+
+There is a complementary repair using traces rather than labels. At good p≡1 mod 4 both curves have full rational 2-torsion so a_p≡p+1≡2 mod 4, hence their traces are nonzero. The quadratic twist relation says a_p(E_d)=χ_p(de)a_p(E_e). Thus the sign differs at exactly those good p≡1 mod 4 with χ_p(de)=−1, again density 1/4 among all primes. For d=1,e=5 these are p≡13 or 17 mod 20. The difference between the two repairs is precise: class-three *arcs with the roles kept*, or class-one *traces with the roles forgotten*. This is identification in a fixed twist family, not a procedure for proving the rank equality.
+
 ## Verification
 
 Exhaustive direct character counts checked every flag formula and moment at p=3,7,11,19,23,31,43,47,59,67,71,79 (252,640 unordered triples). Direct affine point enumeration plus the point at infinity gives the two p=13 counts.
