@@ -11,3 +11,5 @@ For exact replay take the linked frontier enumeration, delete 53 from P, and add
 Repeated the full enumeration with the reduced wheels through 43 and 41: both still have an empty length-52 frontier. The unconditional conclusion therefore applies to prime blocks above 41. The exact through-47 witness census above is unchanged.
 
 The reduced wheels through 37 and 31 also have empty length-52 frontiers. In particular every block of primes above 31 with gaps at most 12 has half-gap height at most 2 from depth 51 on. To reproduce these checks, truncate P at the indicated prime and stop the same enumeration at length 52.
+
+The wheel through 29 also has an empty length-52 frontier, strengthening the unconditional starting-prime threshold to above 29. This is the smallest wheel endpoint tested here, not a minimality claim.
