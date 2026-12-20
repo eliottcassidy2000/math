@@ -1,0 +1,19 @@
+# Exact phase-bank rank budget for the one-width prime-lane argument
+
+In the [single aligned-width setup](https://github.com/eliottcassidy2000/math/blob/b4fd83721f2f633aa9b672d5b340e3a25d0cac69/research/nemenyi-prime-lane-one-aligned-width-full-span.md), permit the stride m to share the field characteristic p. Take a bank of named rank phases mod m, and let g=gcd(m,B) where B is the p-power lane count. Suppose those phases represent r distinct residue classes mod g. Use the single width N divisible by lcm(m,B). Then the recurrent lane vectors over those named phases, modulo the common constant vector, have affine span of dimension at least
+
+    (B/g) r − 1.
+
+Thus full contrast span returns when all g classes are represented, without two scales. One phase gives the familiar B/g−1 lower bound. The count precisely describes the pivot orders excluded by the monochromatic comparison used here, not an assertion that actual prime ranks equal the bound.
+
+## The punctured Pascal test
+
+Write S for the forward shift and D=S−1. As before a functional with polynomial M=D^v Q, Q(1)≠0, gives (S^N−1)Y with D^eY=Q(S)b, e=B−v; contrast functionals have 1≤e≤B−1. If the functional vanishes eventually on the whole bank, Y is N-periodic there. Compare two arbitrarily late long monochromatic blocks of distinct colors, available by [Shiu's theorem](https://www.cambridge.org/core/journals/journal-of-the-london-mathematical-society/article/abs/strings-of-congruent-primes/72849BC6261272AEC21BBEA94E2CAFBE). On either trimmed block D^(e+1)Y=0, so its values form a B-periodic pattern of the form Σ_(j=0..e) a_j binom(i,j) modulo p. This follows from the finite-difference basis; since e<B, the basis terms are B-periodic by Lucas's formula. The top coefficient equals the constant D^eY there. Global phase i can be used for this basis: translating the origin only changes lower coefficients.
+
+The two patterns agree on every index mod B reducing to one of the r chosen classes mod g: for each such residue choose one common representative modulo N in a marked phase using CRT, and use the eventual N-periodicity on that phase. Their difference is consequently a binomial polynomial of degree exactly e that vanishes on those indices. Conversely the **linear test on the two patterns alone** cannot distinguish different top coefficients if such a polynomial exists. Thus the obstructions to an eventually vanishing functional at valuation v=B−e are exactly the increments in the column rank of the punctured Pascal matrix upon adding column e in increasing order.
+
+## Count the pivot positions
+
+Write i=gI+i₀ and j=gJ+j₀. The selected i₀ run over r distinct indices while all high digits I are present. Lucas gives binom(i,j)=binom(I,J)binom(i₀,j₀). High-digit Pascal columns form a basis, so for each fixed J the rank increments are exactly those of the same low-digit submatrix in j₀. The low block has row rank r because it consists of r rows from the invertible g-by-g Pascal matrix. Hence there are (B/g)r pivot degrees, including degree zero. Among positive e, exactly (B/g)r−1 valuations are forbidden for nonzero eventual annihilators. Echelonize the annihilator subspace by the least power of D in its polynomials: a basis has distinct valuation pivots, all outside this forbidden set. Its codimension is at least the claimed number. Zero recurs via monochromatic blocks, so this linear span is also the affine span.
+
+This extends the [characteristic-divisible stride bound](https://github.com/eliottcassidy2000/math/blob/a647bd307ed1d9a3df10833e4033fe5ba64bc62a/research/lagrange-prime-lane-two-scale-full-span.md) from one phase and two dyadic scales to an arbitrary bank of phases at one ordinary aligned width. It says nothing about recurrence of every combination, nor about the integer Gilbreath wall.
