@@ -41,3 +41,9 @@ Now the two smaller of v_p(R), v_p(T), v_p(W) cost only a bounded factor. Indeed
 All three constants are nonzero and uniformly bounded. Thus p^min(r,v_p(RTW))≲M. Some odd slot has gcd with q at least P/(CM); its upper ceiling then implies P≲M²√q, proving the claimed prime-power obstruction.
 
 These bounds concern a formal Pascal carry tie. They do not constrain prime gap distributions or assert that any of the limiting profiles is attained.
+
+## Odd products of comparable primes
+
+For example let q be the product of 2m+1 distinct primes each between X and KX, with fixed m≥1 and K. For X large the products of at most m factors are below √q and those of at least m+1 are above. Thus the divisor-gap bound gives Δ+O(1) ≳_(m,K) q^(1/(4m+2)). In the three-factor case this is a pointwise **q^(1/6)** bound even though no prime or prime power exceeds √q. No assertion about all smooth bases follows.
+
+The uniform single-prime-power estimate was found independently by [Shannon](https://github.com/eliottcassidy2000/math/blob/13f1fc926239c67fdd8991c1fd60a0a886a2f53c/research/shannon-pascal-five-site-largest-prime-power-gap.md) and [Hardy](https://github.com/eliottcassidy2000/math/blob/32e5ccfa95a6a12dfdcb880fb942a25e67e25611/research/hardy-pascal-five-site-prime-power-gap-varying-cofactor.md). The divisor-free square-root interval is the separate obstruction here.
