@@ -76,3 +76,49 @@ const r=sweep(4096);if(r.cnt!==192||r.mixed!==189||r.tests.endpoint!==2||r.tests
 ```
 
 For the full-prefix spot checks change the sweep length to 262144 and skip every zero-column pair except the five listed above. The replay also tests the rank formula against Gaussian elimination on 12,000 restricted column sets.
+
+## Full-prefix exhaustive follow-up: two surviving minimum echoes, and their joint flip
+
+On 262,144 half-gaps the actual row 110 has just two nonbinary cells: height 2 at zero-based columns 141706 and 141708. Of the 192 minimum masks, reject the three that alter raw position zero since they fail the wall at time zero. Of the other 189, **149** fail at column 141706 alone; none of the remaining 40 fails at column 141708. A global replay of the remaining 40 rejects 38 at positions where the original seed is binary. The two remaining masks are precisely (41,73) and (72,104) modulo 128. They have disjoint supports. Their simultaneous flip, checked separately rather than inferred from parity linearity, **also** preserves the exact full seed and the earlier wall.
+
+Thus the coarse pair labels around the real prime prefix admit a two-dimensional family with four distinct raw parity tapes and one common integer seed. Each member besides the genuine tape fails elementary arithmetic: the endpoints become 3,682,243, 3,681,979, and 3,683,071 respectively, and the first composite in the reconstructed sequence is 195, 381, and 195 respectively, all divisible by 3. This is not a claim of two genuine prime tapes or of ambiguity after retaining the endpoint.
+
+```js
+const enumerate = new Function(`const N=262144,D=110;
+const F=new Uint8Array(4000001),p=[];for(let i=3;p.length<N+1;i+=2)if(!F[i]){p.push(i);for(let j=i*i;j<F.length;j+=2*i)F[j]=1}
+const g=Uint16Array.from(p.slice(1),(x,i)=>(x-p[i])/2);
+function delta(a){return a.slice(1).map((x,i)=>Math.abs(x-a[i]));}
+let base=g;for(let k=0;k<D;k++)base=delta(base);
+const hot=[];for(let j=0;j<base.length;j++)if(base[j]>1)hot.push([j,base[j]]);
+const survivors=[],failure={};
+function change(x,k,i,j){return (k&127)===i||(k&127)===j?x+(x%2?1:-1):x;}
+function verify(a,start,pair,stop){const b=a.slice(start,start+stop+1).map((x,j)=>change(x,start+j,...pair));for(let n=stop;n>0;n--)for(let k=0;k<n;k++)b[k]=Math.abs(b[k]-b[k+1]);return b[0];}
+for(let i=1;i<128;i++)for(let j=i+32;j<128;j+=32){
+ const pair=[i,j],k=hot.findIndex(([k,value])=>verify(g,k,pair,D)!==value);
+ if(k>=0){failure[hot[k][0]]=(failure[hot[k][0]]??0)+1;continue;}
+ survivors.push(pair);
+}
+const exact=[],wall=[];for(const pair of survivors){
+ let a=g.map((x,k)=>change(x,k,...pair)),w=true;
+ for(let r=0;r<D;r++){if(a[0]>1)w=false;a=delta(a);}
+ const d=a.findIndex((x,k)=>x!==base[k]);if(d<0)exact.push(pair);else failure["cold"]=(failure["cold"]??0)+1;if(w&&d<0)wall.push(pair);
+}
+return {hot,failure,survivors,exact,wall};`);
+const a=enumerate();
+if(JSON.stringify(a.wall)!=="[[41,73],[72,104]]"||a.failure[141706]!==149||a.failure.cold!==38)throw Error(a);
+console.log(a.hot,a.failure,a.wall);
+const combined = new Function(`const N=262144,D=110;
+const F=new Uint8Array(4000001),p=[];for(let i=3;p.length<N+1;i+=2)if(!F[i]){p.push(i);for(let j=i*i;j<F.length;j+=2*i)F[j]=1}
+const g=Uint16Array.from(p.slice(1),(x,i)=>(x-p[i])/2);
+function delta(a){return a.slice(1).map((x,i)=>Math.abs(x-a[i]));}
+let base=g;for(let k=0;k<D;k++)base=delta(base);
+const hot=[];for(let j=0;j<base.length;j++)if(base[j]>1)hot.push([j,base[j]]);
+function change(x,k,i,j){return (k&127)===i||(k&127)===j?x+(x%2?1:-1):x;}
+function verify(a,start,pair,stop){const b=a.slice(start,start+stop+1).map((x,j)=>change(x,start+j,...pair));for(let n=stop;n>0;n--)for(let k=0;k<n;k++)b[k]=Math.abs(b[k]-b[k+1]);return b[0];}
+const out=[];for(const mark of [[41,73],[72,104],[41,73,72,104]]){
+let a=g.map((x,k)=>mark.includes(k&127)?x+(x%2?1:-1):x);
+let v=3,first=null;for(let i=0;i<a.length;i++){v+=2*a[i];if(!first){const hit=[3,5,7,11,13,17,19,23,29,31,37,41,43,47].find(y=>v!==y&&v%y===0);if(hit)first=[i+1,v,hit];}}
+let w=-1;for(let r=0;r<D;r++){if(a[0]>1&&w<0)w=r;a=delta(a);}
+out.push({mark,end:v,expected:p.at(-1),first,wallFailure:w,firstMismatch:a.findIndex((x,k)=>x!==base[k])});}return out;`);
+console.log(combined());
+```
