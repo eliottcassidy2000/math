@@ -53,3 +53,7 @@ for(let d=0;d<2;d++){
  console.log(out);
 }
 ```
+
+### Level 22 extension
+
+The exact same replay with l=22 checks 66,401,975 additional candidates: 22,147,138 on the first seam and 44,254,837 on the second. The four counts are (11,073,569, 11,073,569, 22,127,419, 22,127,418), and the block-end bounds are (624,636,576,576). Thus tight-grid coincidences are excluded through level 22. The bound 636 is a block-end bound, not a claim about the latest first crossing.
