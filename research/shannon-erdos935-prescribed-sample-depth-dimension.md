@@ -1,0 +1,22 @@
+# The exact lobe dimension depends on the sampled depth set
+
+Extend [the common-subsequence dimension \(r/2\)](https://github.com/eliottcassidy2000/math/blob/f4de82c3733005cdcb05c75c1aa510a2cfa94b86/research/erdos-935-diamond-lobe-parameter-dimension-and-phase.md). Use its \(r\) independent compact two-lobe fixtures in fixed dyadic parents. Now fix the infinite set \(D\) of depths on which a single fair-prefix register must have the sharp leading entropy coefficient. Define
+\[
+ U_D=\bigcup_{B\in D}\{B+1,\ldots,2B\},\qquad
+ \theta_D=\liminf_{n\to\infty}\frac{\#([1,n]\setminus U_D)}n .
+\]
+The parameter set of \(r\)-vectors admitting sharpness at **all sufficiently large sampled depths** has Hausdorff dimension exactly \(r\theta_D\) in any open parameter box. For positive \(\theta_D\) the dimension is unchanged on requiring every coordinate to be nondyadic. No assertion of nondyadic existence is needed in the dimension-zero case.
+
+## Necessity and counting the forced positions
+
+Fairness and the compact bridging lower bound from the cited note imply \(\max_j\|2^B m_j\|\le C2^{-B}\) for all sufficiently large sampled \(B\), with a uniform \(C\) for each vector. Fix \(C\) and ignore an arbitrary finite initial portion of \(D\); take countable unions at the end. Pick an integer \(c\) with \(2^c>C\). In each coordinate the digits in \([B+1,2B-c]\) must all agree. Group the shortened intervals into overlap components (adjacent but disjoint components may remain separate). Such a component forces at most one binary choice on its whole union in each coordinate. The number of components meeting \([1,n]\) is \(O_c(\log n)\), because each new first interval starts beyond the end of at least the first interval of the previous component, so the starts grow at least by the recurrence \(B_{\rm next}\ge 2B-c\). The full union differs from this shortened union by at most \(O_c(\log n)\) digit positions through \(n\): each original interval is contained in the rightward extension by \(c\) of the shortened component containing it.
+
+Writing \(F(n)=\#([1,n]\setminus U_D)\), there are therefore at most \(2^{rF(n)+O_{r,c}(\log n)}\) possible vector words of length \(n\), with finite initial changes included in the implied constant. Cover at lengths approaching the lower limiting free-digit proportion. This gives dimension at most \(r\theta_D\).
+
+## The construction is sharp at all the requested depths
+
+For each sufficiently large \(B\in D\), in all coordinates prescribe zero digits on \([B+1,2B+\lceil\log_2(B+2)\rceil]\). Through \(n\) the added portions lie in \(O(\log n)\) right extensions of the original overlap components, each of length \(O(\log n)\). Thus the new number of free bits is \(F(n)-O(\log^2 n)\) and has the same lower density. A fixed initial vector word places the construction in any allowed open box. Independent fair bits on unfixed positions give dimension at least \(r\theta_D\) by dyadic mass distribution. At positive density all coordinates are nondyadic almost surely. For the resulting parameters the usual concatenated-lobe register has bridge excess \(O(2^{-2B}/B)\) at every sampled depth, with finitely many seams. The untouched ordinary cells give the sharp leading coefficient as before. This is a statement about actual entropy in the limiting readout model.
+
+**Example.** If \(D\) is the union of depth bands \([B_i,\lfloor\lambda B_i\rfloor]\), \(\lambda\ge1\) fixed, and \(\sum_{k<i}B_k=o(B_i)\), their forced intervals are \([B_i+1,2\lfloor\lambda B_i\rfloor]\). The minimum free-digit density along each band occurs at its forced right endpoint, and the dimension is exactly \(r/(2\lambda)\). Thus asking for an entire band, rather than one cheap depth, has an exact additional dimension cost.
+
+Three archival design cues: [Collatz endpoint budgets](https://github.com/eliottcassidy2000/math/blob/03e37b81aba9a4fe70af5ce2fb12328fa9e95e42/research/collatz-first-hit-endpoint-budget-local-law.md) retain the first-hit mark instead of only a terminal total; [the wired tensor hexagon](https://github.com/eliottcassidy2000/math/blob/330c78fad82890eb3f2026e0e567236eaae27b73/research/moonshine-wired-open-leg-cycle-digit-dp-and-hexagon-obstruction.md) suggests clustering overlapping digit obligations; [the mixed Pascal seam](https://github.com/eliottcassidy2000/math/blob/5b99766fc40575aff75e4738d2381b06cdc25d47/research/gilbreath-mixed-pascal-seam-near-primorial-scale.md) suggests measuring the physical band cost before collapsing the samples to a density. These are analogies, not proof inputs.
