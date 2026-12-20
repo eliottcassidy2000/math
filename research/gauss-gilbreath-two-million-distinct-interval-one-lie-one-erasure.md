@@ -68,3 +68,44 @@ console.log({lower,upper});
 ```
 
 For an executable strategy, replace a successful nonterminal return with the successful instrument and its three recursively returned branches. If several distinct intervals have identical response behavior, take any unused member of that type. In the upper bank the capacities are precisely the physical multiplicities. This proves the mixed-fault budget for yes/no congruence checks, not for richer reports returning the complete integer interval sum.
+
+## Even full integer sum reports cannot reduce seven to six
+
+The lower bound extends to **exact interval sums**, rather than just match bits. Subtract the reference sum from the received sum. On the 52 selected bad tapes a truthful difference on cut pair i,j is twice the difference of the table offsets: a cut displacement of four in prime position moves the cumulative half-gap sum by two. The factor two is irrelevant to distinguishing possible values. Group each probe by its truthful-response partition of the 52 states, remembering the class whose response is the actual tape's answer. Nonzero labels may be relabeled within a probe; do not merge their classes. Add an extra empty class for a false integer answer outside all the truthful values. The exact-sum branching then still excludes six attempts, visiting 30,437 distinct nonterminal search states in the replay below. Seven remains sufficient because an exact sum can be turned into its mod-3 match bit, without increasing the number of corrupted reports.
+
+Using the arrays rows, P and full defined above, the stronger lower-bound replay is:
+
+```js
+const Q=new Map;
+for(let i=0;i<rows.length;i++)for(let j=i+1;j<rows.length;j++){
+ let masks=new Map;
+ for(let k=0;k<P.length;k++){
+  const shift=w=>rows[w][2][rows[w][1]<0?0:P[k][rows[w][1]]];
+  const z=shift(j)-shift(i);masks.set(z,(masks.get(z)??0n)|(1n<<BigInt(k)));
+ }
+ const y=masks.get(0)??0n;if(y===full)continue;
+ const others=[...masks].filter(([z])=>z!==0).map(([,m])=>m)
+  .sort((a,b)=>a<b?-1:a>b?1:0);
+ const key=[y,...others].join(),q=Q.get(key)??{y,others:[...others,0n],cap:0};
+ q.cap=i===0?8:Math.min(8,q.cap+1);Q.set(key,q);
+}
+const T=[...Q.values()],pow=T.map((_,i)=>1n<<BigInt(4*i));
+const U=T.reduce((u,q,i)=>u+BigInt(q.cap)*pow[i],0n);
+const seen=new Set;let calls=0;
+function exact(b0,b1,a,e,u,t){
+ if(!(b0|b1))return true;
+ if(t<=e||b0&&t-e<2)return false;
+ const key=[b0,b1,a,e,u,t].join();if(seen.has(key))return false;
+ calls++;
+ for(let i=0;i<T.length;i++)if(u/pow[i]%16n){
+  const {y,others}=T[i],v=u-pow[i];
+  if(!((b0|b1)&(full^y)))continue;
+  if(!exact(b0&y,(b1&y)|(b0&(full^y)),a,e,v,t-1))continue;
+  if(a&&!others.every(m=>exact(b0&m,(b1&m)|(b0&(full^m)),0,e,v,t-1)))continue;
+  if(e&&!exact(b0,b1,a,e-1,v,t-1))continue;
+  return true;
+ }
+ seen.add(key);return false;
+}
+if(exact(full,0n,1,1,U,6)||calls!==30437)throw Error(calls);
+```
