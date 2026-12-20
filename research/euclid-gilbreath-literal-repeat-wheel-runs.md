@@ -17,3 +17,18 @@ Two repeats of the first phase actually occur at consecutive primes
 4229, 4231, 4241, 4243, 4253, 4259, 4261, 4271, 4273, 4283, 4289.
 ```
 Trial division of every number in [4229,4289] gives exactly that list. It is a marked 10-gap subword of the earlier cap-seven witness, not a new length record. The exact above-13 cap for this literal motif is therefore attained. Every three aligned blocks above 13 must contain a mismatch, strengthening the one-in-six bound from inspecting only endpoints modulo the first nondividing prime 7. A binary XOR shadow by itself does not imply that the integer word repeats.
+
+## A cross-block obstruction: 3 in 5, rather than 2 in 3
+
+Now retain the gap alphabet G={2,6,10,14} of the earlier cap-seven study, and compare disjoint five-gap blocks to w=(2,10,2,10,6), above 13. Mark a matching block by 1. In addition to 111, the pattern 11011 is impossible. In a five-block window with four matches, 11011 is the only possible pattern avoiding 111. Hence at most three of every five blocks match; at least 2 floor(B/5) of B disjoint blocks mismatch. This statement uses the full alphabet restriction.
+
+For the obstruction, keep the **same integer span** of the middle block across three separate prime tests. Let x be the start of the first double match; its allowable start set A_p is computed from the previously listed eleven marks. After x+60, enumerate five gaps from G, refusing any landing on residue zero. Finish at a phase in A_p so the last double match would be possible. Project these middle paths to their spans:
+```
+ p   A_p       possible middle spans
+ 5   {2,4}     18,22,30,38,42,50,58
+ 7   {1,6}     22,26,38,50,54,66
+13   {3,4,6}   18,30,34,42,46,54,58,70
+```
+The first two rows share only 22,38,50 and none survives the third row. The projected constraints already suffice: no joint phase search is needed. For reproduction, start with pairs (x+60 mod p,0) for x∈A_p, iterate (phase,span)→(phase+g mod p,span+g) through five steps g∈G excluding phase zero, then keep rows with final phase in A_p.
+
+The three-match ceiling is sharp on the finite wheel up to 13: start 28253 mod 30030 with the five blocks (14,10,6,14,10), w, w, (6,14,6,10,6), w. All marked points are coprime to 30030. This finite-wheel sharpness is not actual-prime attainment for the five-block statistic.
