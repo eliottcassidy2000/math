@@ -6,7 +6,7 @@ Let q=2h+1 be any odd base. In a shortest five-letter tie with antidiagonal ledg
 
     s ≤ (4/3) h + O(1),
 
-with an absolute constant. Conversely, the [composite factor-board family](https://github.com/eliottcassidy2000/math/blob/5dd4028aff6de2a21ac61ee05948a9931a7b2a61/research/pascal-composite-shortest-antidiagonal-five-site-families.md) contains zero-free shortest words with s/h→4/3. Hence the spare capacity D=2h−s must satisfy D≥(2/3)h−O(1), and the constant 2/3 cannot be increased. This strengthens rigidity at exact saturation to rigidity throughout the upper third of the shortest-ledger band, up to an additive constant.
+with an absolute constant. Conversely, the [composite factor-board family](https://github.com/eliottcassidy2000/math/blob/5dd4028aff6de2a21ac61ee05948a9931a7b2a61/research/pascal-composite-shortest-antidiagonal-five-site-families.md) contains zero-free shortest words with s/h→4/3. Hence the spare capacity D=2h−s must satisfy D≥(2/3)h−O(1), and the constant 2/3 cannot be increased. This strengthens rigidity at exact saturation to rigidity throughout the upper two thirds of the shortest-ledger band, up to an additive constant.
 
 ## A single bounded odd digit carries the correction
 
