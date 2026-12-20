@@ -16,6 +16,21 @@ Fix word 0, then mark words 18, 2, 4, 24 and 1 in the lexicographic bitmask orde
 
 The [marked-register index](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/marked-register-cross-topic-index.md) distinguishes data erased from data merely unlabelled. Here the binary relation erases two distance labels but does not erase their recoverability. Conversely the full abstract symmetry order still exceeds the seven-label permutation group order by a factor of eight. This is a finite, exact comparison of symmetry groups under forgetting a register, not a claim about the stages of a group automorphism tower.
 
+## Higher-dimensional extension: the same graph recovers the shores
+
+For dimension d≥5, define the same graph of marked nonincidences, connecting distinct-shore pairs when both cross-evaluations are 1. Put A=2^(d−3). For different words the common-neighbor count is as follows:
+
+| Pair type | Common neighbors |
+|---|---:|
+| Shared point or shared covector | (2A−1)(2A−2) |
+| Distinct shores, zero cross-evaluations equal to 1 | (2A−1)A |
+| Distinct shores, one cross-evaluation equal to 1 | (2A−1)(A−1) |
+| Distinct shores, two cross-evaluations equal to 1 | (2A−2)(A−2) |
+
+For shared point x, choose z other than x with f(z)=g(z)=1 (2A−1 choices), then choose h(x)=h(z)=1 excluding f and g (2A−2 choices). Shared covector follows by duality. With distinct x,y and f,g, let k be the number of crossed 1s. There are 2A candidates z with f(z)=g(z)=1. Of those, k are x or y and one more is x+y precisely when k=0; x+y cannot satisfy h(z)=h(x)=h(y)=1. Each remaining z has A possible h satisfying those three conditions, of which k are rejected as h=f or g. This also proves the dimension-four common-neighbor counts without the replay.
+
+For d≥5 all four displayed numbers are distinct. In particular the distance-24 graph recovers the relation “shares one coordinate.” Its maximal cliques are the fixed-point and fixed-covector stars: once two words in a clique share a point but not a covector, every other word in that clique must share that same point. The intersections of stars reconstruct the bipartite evaluation graph. This graph is connected (two distinct nonzero points have a common covector evaluating to 1), so a symmetry either preserves both shores or swaps them. For a shore-preserving symmetry (u,v), evaluation invariance forces u(x+y)=u(x)+u(y): extend u by u(0)=0 and test against every covector v(f). Then v is inverse transpose, so the group is exactly GL_d(F₂) extended by duality, now without refinement. Dimension four is the unique d≥4 in which a common-neighbor read cannot distinguish the shared-coordinate pairs from the pairs with no crossed 1s. The seven-vertex torus lands exactly on that collision.
+
 ```js
 const W=[];
 function dot(x,y){let v=0;for(let z=x&y;z;z&=z-1)v^=1;return v;}
