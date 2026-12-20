@@ -7,7 +7,7 @@ Combine the [positive marginal transition floor](https://github.com/eliottcassid
     1/4,                                      δ≥1/4;
     δ₀ = epsilon + (1−4epsilon)(1+2epsilon)/9.
 
-Here a floor is imposed on *single-report* channels, not on conditional pair-table cells. In particular, exact adaptive accuracy can still become one even with every individual channel strictly positive. The first formula also holds for 1/4≤epsilon≤1/2 and 0≤δ≤(1−2epsilon)/2. The remaining high-floor region is not claimed here.
+Here a floor is imposed on *single-report* channels, not on conditional pair-table cells. In particular, exact adaptive accuracy can still become one even with every individual channel strictly positive. The first formula also holds for 1/4≤epsilon≤1/2 and 0≤δ≤(1−2epsilon)/2. For 1/4≤epsilon≤1/2, the value stays at (1−2epsilon)/2 for all δ≥(1−2epsilon)/2, completing the high-floor region.
 
 ## Two bounds and the first regime
 
@@ -31,3 +31,7 @@ Write g=(epsilon+sqrt(δ−epsilon+epsilon²))/2 so δ=epsilon(1−4g)+4g² and 
 Away from the endpoint, b−t≥2(g−epsilon)>0 and g−δ=(1−4g)(g−epsilon)>0. The right side is increasing for t≤1−2g: its derivative is at least 1/4−(g−δ)/[8(g−epsilon)²]≥0. At the boundary its value is g. The endpoints follow from the adjoining cases or continuity.
 
 For attainment set s=1−2g, t=s, keep the same reflected channel form, and use λ0=s epsilon and λ1=(1−s)(1−epsilon−s). Their sum is δ. The selected branch now has no wrong-decision mass; the unused branch is an exact tie. BC keeps singleton accuracy (1+s)/2 by the conditional coupling calculation above, so the gap is g. The floors hold since 1/2≤s≤(2−2epsilon)/3≤b. At δ=1/4 take s=1/2, and retain that witness above the threshold. The universal 1/4 cap follows by fixing the more valuable observed branch as in the no-floor proof.
+
+## High-floor plateau
+
+In fact the singleton contrast cap b gives a universal gap bound b/2, without any pair-TV assumption. To see this, consider the continuation B used on A=0. If its gain on that branch is g_0>0, name the output that flips the decision toward root 1 by “1.” The signed root-conditional likelihood excess at (A=0,B=1) is 2g_0. The total signed excess at B=1 is at most b by the floor, so at (A=1,B=1) the excess is at most b−2g_0. Thus reading B on A=1 would improve its accuracy by at least max(0,g_0−b/2). Reflecting the argument for C, its unused-branch improvement is at least max(0,g_1−b/2). The fixed pairs AB and AC can use both of their own branches. Consequently G≤g_1−g_0+b/2 and G≤g_0−g_1+b/2, so G≤b/2. For epsilon≥1/4 the first-regime witness attains exactly b/2 at δ=b/2 (with d=0), and the same witness remains admissible for every higher budget.
