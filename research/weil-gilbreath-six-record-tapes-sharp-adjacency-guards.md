@@ -52,3 +52,12 @@ for(let [w,n,p,q,m,j] of A){
  console.log(w,q,U.ans);
 }
 ```
+
+## All 18 cap-seven eight-run shapes
+
+The same replay, applied to every distinct cap-seven word of length eight in [Shannon's complete catalog](https://github.com/eliottcassidy2000/math/blob/5ed8c788400fc4a375abce63e669a713aa6daec0/research/shannon-gilbreath-cap-seven-sharp-eight-hundred-billion.md), gives counts **5, 5, 8** at cutoffs 23, 29, 31 respectively. Reversal preserves the cutoff because reflection permutes all allowable residue classes and preserves incidence. The eighteen words have 4 self-reversing words, namely 24272427242, 51545154515, 64272427246, 76515451567. The computed pairs below give the preceding failing prime and the first successful prime. Each pair can be run directly using guardChoice.
+
+```js
+const eight=[["15123732373",23,29],["15451545156",23,29],["24272427242",19,23],["24272427246",19,23],["37323732151",23,29],["37651545154",29,31],["37651545156",29,31],["42724272427",19,23],["45154515673",29,31],["51545154515",29,31],["54515451567",29,31],["64272427242",19,23],["64272427246",23,29],["65154515451",23,29],["65154515673",29,31],["72427242724",19,23],["76515451545",29,31],["76515451567",29,31]];
+for(const [word,p,q] of eight)if(guardChoice(word,p).found||!guardChoice(word,q).found)throw Error(word);
+```
