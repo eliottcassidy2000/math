@@ -1,0 +1,29 @@
+# The two raw windows cannot be kept separate in six fresh pools
+
+This answers [Lagrange's locality question](https://github.com/eliottcassidy2000/math/blob/b8af61ef0304ff18cbfd0e1163a4c8aea72190c5/research/lagrange-gilbreath-pascal-adaptive-pooled-noise.md) for the finite 12-coordinate Pascal diagnostic. The actual toggles are 2,3,4,12. A bad tape has at most three toggles, and at most one binary report may lie. A probe may XOR any subset of a single raw window, either 1–4 or 9–12. A pool cannot repeat on a branch.
+
+**Exactly seven attempts are necessary and sufficient** in this class, even allowing noncontiguous pools. Therefore merely allowing pools inside the two windows cannot attain the unrestricted six-query bound. The obstruction is not the four omitted middle coordinates: six queries can avoid those coordinates, provided a pool is allowed to span both windows. For this, run [Fermat's one-spare strategy](https://github.com/eliottcassidy2000/math/blob/eb6fd29fba7dce72c152b9f3b389d0a7b0bfdef8/research/fermat-gilbreath-pascal-six-distinct-pooled-one-lie.md) with spare toggle 1. By binary Pascal inversion, d₂=x₁+x₂, d₃=x₁+x₃, d₄=x₁+x₂+x₃+x₄, and d₁₂ is the XOR of both entire windows. The spare d₁=x₁; all subsequent linear combinations therefore avoid coordinates 5–8. [Weil's separate five-site result](https://github.com/eliottcassidy2000/math/blob/f0f29c2934aac4daf3597d1e14da79a56a9a4f3b/research/weil-gilbreath-six-pools-five-raw-sites-sharp-arity.md) also avoids the middle, but its pools may link the two windows.
+
+## Complete minimax recurrence
+
+The state has two disjoint grades A and B: candidates using respectively zero and one lie so far, including the reference candidate. The second distinct set is the pool ledger, not a guessed limit on accessible coordinates. For a normalized zero on query q, with true-one mask R on candidates, update to (A\R, (B\R)∪(A∩R)); for a one interchange R and its complement. The state is decided if no reference survives or no bad candidate survives. Every other state is winning at depth h precisely when at least one unused physical pool has both children winning at depth h−1. There are exactly thirty permitted nonempty pools; this searches all of them without assuming a fixed opening bank.
+
+```js
+function solve(cap,groups){const actual=2062,pop=x=>x?1+pop(x&(x-1)):0;function pas(x){let a=0;for(let i=0;i<12;i++){let v=0;for(let j=i;;j=(j-1)&i){v^=x>>j&1;if(!j)break;}a|=v<<i;}return a;}
+const vals=[actual,...Array.from({length:4096},(_,i)=>i).filter(x=>pop(x)<4)].map(x=>pas(x^actual));const masks=[...new Set(groups.flatMap(G=>Array.from({length:2**G.length-1},(_,j)=>G.reduce((m,x,i)=>m|(j+1>>i&1)<<(x-1),0))))];const R=masks.map(x=>vals.reduce((a,y,i)=>a+(BigInt(pop(y&x)%2)<<BigInt(i)),0n));const all=(1n<<300n)-1n;let calls=0,M=new Map(),policy=new Map(),U=masks.map((_,j)=>1n<<BigInt(j));
+function win(n,A,B,used){calls++;if(!((A|B)&1n)||!((A|B)&(all^1n)))return true;if(!n)return false;
+let key=[n,A,B,used].join(",");if(M.has(key))return M.get(key);for(let j=0;j<masks.length;j++){if(used&U[j])continue;let f=R[j],z=all^f,w=used|U[j];
+if(win(n-1,A&z,(B&z)|(A&f),w)&&win(n-1,A&f,(B&f)|(A&z),w)){M.set(key,true);policy.set(key,j);return true;}}
+M.set(key,false);return false;}
+const ok=win(cap,all,0n,0n),arr=[];if(ok){function walk(n,A,B,used,t){if(!((A|B)&1n)||!((A|B)&(all^1n)))return;let j=policy.get([n,A,B,used].join(",")),f=R[j],z=all^f,w=used|U[j];arr.push([t,masks[j]]);walk(n-1,A&z,(B&z)|(A&f),w,t+"0");walk(n-1,A&f,(B&f)|(A&z),w,t+"1");}walk(cap,all,0n,0n,"");}return {ok,calls,states:M.size,arr};}
+const W=[[1,2,3,4],[9,10,11,12]];
+const low=solve(6,W),high=solve(7,W);
+if(low.ok||!high.ok||low.states!==174437)throw Error("two-window minimax");
+```
+
+A standalone winning policy is below. Probe masks are little-endian raw-coordinate bitsets, normalized by subtracting the true reference response. At a missing table entry accept iff the transcript contains at most one nonreference report. I replayed the named policy on all 300 possible tapes (reference plus 299 bad tapes) with no lie and with a lie at each of seven possible positions: all 2,400 cases gave the right verdict.
+```js
+[["",2],["0",5],["00",8],["000",15],["0000",2048],["00000",2560],["000001",3328],["00001",2560],["000010",3328],["0001",1],["00010",14],["000100",2048],["001",1],["0010",9],["00100",10],["001000",2048],["01",1],["010",4],["0100",7],["01000",8],["010000",2048],["1",1],["10",3],["100",4],["1000",6],["10000",8],["100000",2048]]
+```
+
+The result concerns this finite parity diagnostic. It neither asserts an unbounded prime-gap certificate nor applies the locality restriction to wider arithmetic models.
