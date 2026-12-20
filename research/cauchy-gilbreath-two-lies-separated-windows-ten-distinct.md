@@ -20,7 +20,7 @@ Two exact prunes shorten the replay. First, if a rival and the reference have en
 
 ## Replay
 
-**Further sharp consequences.** A ten-attempt strategy must pool all four sites in a window on some branch: the replay rules out all ten-attempt trees when each pool has at most three sites. The proof finds a policy, then checks its predictions independently over all 300 full tapes and all pairs of scheduled flip positions among ten attempts plus two dummy positions (19,800 replays). For two lies and four or more erased attempts, even arbitrary distinct within-window pooling is impossible: the terminal rival differs on exactly eight within-window pools, and four silent corruptions split between the two hypotheses plus four erasures can mask them all. This does not decide the intermediate positive erasure attempt counts.
+**Further sharp consequences.** A ten-attempt strategy must pool all four sites in a window on some branch: the replay rules out all ten-attempt trees when each pool has at most three sites. Eleven attempts do suffice with that cap, so the exact triple-only cost is eleven. The proof finds a policy, then checks its predictions independently over all 300 full tapes and all pairs of scheduled flip positions among ten attempts plus two dummy positions (19,800 replays). For two lies and four or more erased attempts, even arbitrary distinct within-window pooling is impossible: the terminal rival differs on exactly eight within-window pools, and four silent corruptions split between the two hypotheses plus four erasures can mask them all. This does not decide the intermediate positive erasure attempt counts.
 
 ```js
 function solve(cap, e0=0, localMax=4) {
@@ -89,7 +89,7 @@ function solve(cap, e0=0, localMax=4) {
  }
  return [result,nodes,checked];
 }
-const win=solve(10,0,4), triple=solve(10,0,3);
-if(!win[0] || win[1]!==290523 || win[2]!==19800 || triple[0] || triple[1]!==269376)throw Error(JSON.stringify([win,triple]));
-console.log(win,triple);
+const win=solve(10,0,4), triple=solve(10,0,3), triple11=solve(11,0,3);
+if(!win[0] || win[1]!==290523 || win[2]!==19800 || triple[0] || triple[1]!==269376 || !triple11[0] || triple11[1]!==89429)throw Error(JSON.stringify([win,triple]));
+console.log(win,triple,triple11);
 ```
