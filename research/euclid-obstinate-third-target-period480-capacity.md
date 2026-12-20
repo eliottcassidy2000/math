@@ -37,3 +37,34 @@ console.log([2*46-capacity,2*59-capacity]);
 ```
 
 In general, if the clock grows from T to T′ divisible by T, a guard of order d meets a given old hole r only when their marks agree modulo gcd(T,d), and then covers a fraction gcd(T,d)/d of its fiber. The aggregate cyclotomic budget here already fails before requiring those incidences to line up.
+
+## Partial arithmetic bounds: period 960 is also excluded
+
+An elementary scan of candidate primes p≡1 mod d through 2,000,000 sharpens the capacity to **40 at period 480** and **155 at period 960**. The scan divides those explicit cyclotomic values only by the displayed small candidate primes; a residual factor, if any, is at least 2,000,001 if its prime has exact order d. No claim of complete factorization is needed. The lower bounds on remaining phases are then **52 and 78** at period 480, and **29 and 81** at period 960. At 1920 it gives **at least 27** holes at N+4 but is inconclusive for N−2. These counts are worst-case coverage bounds, not exact remaining deficits.
+
+```js
+const L=2000000,P=new Uint8Array(L+1).fill(1);P[0]=P[1]=0;
+for(let p=2;p*p<=L;p++)if(P[p])for(let j=p*p;j<=L;j+=p)P[j]=0;
+const values=new Map([[1,1n]]);
+function value(d){
+ if(values.has(d))return values.get(d);
+ let x=(1n<<BigInt(d))-1n;
+ for(let j=1;j<d;j++)if(d%j===0)x/=value(j);
+ values.set(d,x);return x;
+}
+function capacity(T){
+ let total=0;
+ for(let d=2;d<=T;d++)if(T%d===0&&240%d!==0){
+  let count=0,x=value(d);
+  for(let p=d+1;p<=L;p+=d)if(P[p]&&x%BigInt(p)===0n){
+   count++;
+   while(x%BigInt(p)===0n)x/=BigInt(p);
+  }
+  for(let q=BigInt(L+1);q<=x;q*=BigInt(L+1))count++;
+  total+=count*(T/d);
+ }
+ return total;
+}
+const rows=[480,960,1920].map(T=>[T,capacity(T)]);
+if(String(rows)!=="480,40,960,155,1920,445")throw Error("capacity replay");
+```
