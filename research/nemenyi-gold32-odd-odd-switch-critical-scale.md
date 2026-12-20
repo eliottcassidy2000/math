@@ -27,6 +27,20 @@ The normalized leading difference is F(a)=1−(1+2a)exp(−a), with derivative F
 
 The two scales are analogous to the [MRB near-edge window](https://github.com/eliottcassidy2000/math/blob/6ca3e5f5b7420a0e850b9a70532306adf28bdcee/05-knowledge/results/mrb_zero_edge_log_cubed_rarity_20261210.md) only in the sense that detecting the leading edge does not locate the finer switch. Here the distinct scales arise exactly because the second comparison supplies a zero at both Fourier endpoints as r approaches one.
 
+## The next displacement term
+
+The first correction also agrees with an [independent derivation](https://github.com/eliottcassidy2000/abstract-structures/blob/ed9f41281965c5c3d6ee4a6f7f4e3d2eb7a4442d/abstract-concepts/gold32-second-bias-switch-asymptotic.md). Keeping one more endpoint term gives
+```
+a_n = a_* − a_*(a_*+3)/(2n) + B/n² + O(n^(-3)),
+B = (a_*^4/3 + 19a_*^3/6 + 3a_*² − 21a_*/8)/(2a_*−1)
+  = 5.651047264857… .
+```
+For an exact coefficient check, write the normalized difference as F+G/n+H/n². The positive part of H is `145/32−3a/8+3a²/32`. The part subtracted from it is
+`exp(−a)(145/32+79a/16+87a²/32+47a³/48+5a⁴/24+a⁵/4)`.
+To reproduce these two polynomials, the n^(-2) coefficient from y^n is z⁴/8−z³/3 after taking out exp(−z). For the positive prefactor (after division by sqrt(2)) it is 3(z+a)²/32−z(z+a)/8. For the negative square-root prefactor it is az/4−(a+z)²/32; multiply by (a+z)−az/n and by the expansion of r^(n+1/2) whose relative second coefficient is `−a²/4−a³/3+(a+a²)²/8`. The same gamma moments as before integrate all these polynomials. Uniform O(n^(-3)) follows from the same truncation, one more Taylor order. Finally put B_1=−a_*(a_*+3)/2 and use
+`B=−[H(a_*)+G'(a_*)B_1+F''(a_*)B_1²/2]/F'(a_*)`.
+In n(1−q), the second coefficient is B/2, because a=2n(1−q).
+
 ## Numerical sanity check
 
 This sums over the number of inactive steps; the proof above does not rely on numerical roots. The last column, the residual times n², stays near 5.65 at the large examples.
