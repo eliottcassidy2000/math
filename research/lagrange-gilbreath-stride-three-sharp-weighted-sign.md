@@ -22,3 +22,33 @@ max = w_0 h_0 − d_1 m_L − w_1 m .
 Summation by parts gives the formula: every future value has a nonnegative weight drop, the first value is confined to its marked two-point set, and every later value can attain the freely chosen extremum. These are bounds on actual prime-color tapes too, but attainment is asserted only for model sign tapes.
 
 In particular choose h=A+2B and initial h_0=1, L=1. The weighted tail ranges between −2w_0 and 2w_1−w_0 in the sense of attained extrema (not a claim of filling the interval). For geometric weights w_j=r^j it is strictly negative on **all** model tapes if r<1/2; at r=1/2 an exact zero is possible; when r>1/2 both signs occur. The near-cut loss of one bit, not the total potential oscillation, produces that threshold. This is a discrete sharp sign law, not a smooth Gaussian crossing or an estimate on the integer prime-2 wall.
+
+## Real-prime check: both signs above the cutoff
+
+[Cauchy independently obtained the conditional bounds](https://github.com/eliottcassidy2000/math/blob/03a9c944b4fdc978edae182ab177d0b0dc8c6179/research/cauchy-gilbreath-stride-three-weighted-tails.md). The half-ratio example above also admits a direct actual-prime check. Use eight gaps and prime residue bits y_i=1[p_i≡3 mod 4]. At start i the eight lanes are x_j=y_(i+(-j mod 8)); the exiting and entering bits differ exactly when the apex flip fires. Hence A=y_(i+5)+y_(i+1), B=y_i+y_(i+4), L=y_(i+7)+y_(i+3), with each sum taken mod two.
+
+Among all starts on the three rank phases with h_0=L=1 and 50 full sampled steps available below 3,000,000, there are 26,803 cases. At r=1/2 every case is strictly negative, even against arbitrary continuations. At r=3/4, exactly **286** are positive and **26,517** negative, again after enclosing all possible continuations. The largest finite sum in both runs starts at prime **804,751**, giving approximately −0.01170527 and +0.30994838. This is a finite observation about which primed starts cross the model sign threshold, not a claim that their true geometric-tail zero is ever exactly at the threshold.
+
+The uncomputed tail begins at the 50th sampled position and has magnitude at most 3r^50 by summation by parts. The replay compares exact rational integers against that error; only the displayed decimal is rounded.
+
+```js
+const N=3000000,K=50,S=new Uint8Array(N+1),P=[],X=[];
+for(let i=2;i*i<=N;i++) if(!S[i]) for(let j=i*i;j<=N;j+=i) S[j]=1;
+for(let i=3;i<=N;i+=2)if(!S[i]){P.push(i);X.push((i>>1)&1)}
+const H=[],L=[];
+for(let i=0;i+8<X.length;i++){
+ H.push((X[i+5]^X[i+1])+2*(X[i]^X[i+4]));
+ L.push(X[i+7]^X[i+3]);
+}
+for(const [a,b] of [[1n,2n],[3n,4n]]){
+ const c=[0,0,0], bound=3n*a**BigInt(K);
+ let top;const D=b**BigInt(K-1);
+ for(let i=0;i+3*K<H.length;i++) if(H[i]===1&&L[i]===1){
+  let z=0n,q=1n;
+  for(let j=0;j<K;j++){z=b*z+q*BigInt(H[i+3*j]-H[i+3*j+3]);q*=a;}
+  c[z*b>bound?0:z*b< -bound?1:2]++;
+  if(!top||z>top[0])top=[z,P[i]];
+ }
+ console.log([c,top[1],Number(top[0])/Number(D)]);
+}
+```
