@@ -21,3 +21,14 @@ The lower bound is automatic since q²≥2q−1. Since q≥d/2, the upper bound 
 Matching a star need not use zero edges. Set τ=0 and choose ρ strictly below 2(√2−1) but positive, so the above joint probability law has full support. Let T_ε denote the star with correlations (ε,ε,q,q), and P the gate law. The signed-measure expression P_ε=P+T_ε−T_0 is an actual probability law for all sufficiently small positive ε by full support and continuity. Its pair marginals are *exactly* those of T_ε; its odd conditional triple discrepancy persists, and its strict feedback gap persists since both optimized successes are maxima over finitely many rules. This proves that matching a strictly positive-edge broadcast model pairwise does not suffice.
 
 The useful transplant is to keep a named mixed moment alongside the pair table. This is not an example of three-read advantage within broadcast trees, a tree reconstruction threshold, or a cellular-automaton center-column result.
+
+## Concurrent variants: a sharp uniform-board refinement
+
+[Weil's independent-star match](https://github.com/eliottcassidy2000/math/blob/98b2aeffdcafc131fe878711bbdc7446e9895622/research/weil-three-read-feedback-hidden-from-star-marginals.md) also proves the same universal bound and witness independently. In the gate family above the complete leaf-only law matches the (generally heterogeneous) star too: by spin flip only even moments matter; the sole fourth moment is E[G ZW]=0 because E[ZW given G]=q² on either branch. Thus the positive-edge perturbation matches the full unmarked law as well as all root-labeled pair data.
+
+[Hardy's uniform board](https://github.com/eliottcassidy2000/math/blob/f378832393f88023a9f5d40cff2873dcbd28d9d4/research/hardy-three-read-feedback-pairwise-shadow.md) has equal positive leaf strengths. On a uniform board set E[R given x,y,z,w]=q(x+y+z+w)+txy(z−w), q,t≥0. Exact positivity is 4q≤1 and 2(q+t)≤1, by separating z=w and z=−w. In units of posterior absolute mean (twice accuracy minus one), the specified adaptive policy scores [max(2q,q+t)+q+t]/2. Fixed triples containing both gate bits score [max(2q,q+t)+|q−t|]/2, while the other two score 3q/2. Thus the accuracy gain over the best fixed triple is:
+- t/4 for 0≤t≤q;
+- t/2−q/4 for q≤t≤3q/2;
+- q/2 for t≥3q/2.
+
+For q≤1/5 this is at most q/2≤1/10. For 1/5<q≤1/4, t≤1/2−q<3q/2. In the first range the bound is at most 1/16; in the middle range it is at most 1/4−3q/4<1/10. Equality at q=1/5,t=3/10 gives 3/4 adaptive vs 13/20 fixed, also matching full readout: on z=w the expected absolute mean is 2q, and on z=−w it is 2t. This is a sharp optimization of the named two-cubic family and policy, not a bound on every law with uniform leaves.
