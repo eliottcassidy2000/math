@@ -14,7 +14,7 @@ In the [24-length comparison](https://github.com/eliottcassidy2000/math/blob/da6
 | 2 | 0 | 8 or 7 |
 | 1 | 2 | 2 or 4 |
 
-Unlisted lengths have zero maximal words in both families. A carrier with the 50-word length-two signature has eight maximal length-two words and two maximal length-one words. A carrier with 51 has seven maximal length-two words and four maximal length-one words. This is why tracking only the total 50/51 split misses where the extra short words enter.
+Unlisted lengths have zero maximal words in both families. A carrier with the 51-word length-two signature has eight maximal length-two words and two maximal length-one words. A carrier with 50 has seven maximal length-two words and four maximal length-one words. See the [uncapped extension](https://github.com/eliottcassidy2000/math/blob/62e80d3875322e285e11c8708691f66c1ed7fc14/research/gilbreath-cap-nine-carrier-exact-erosion-law.md). This is why tracking only the total 50/51 split misses where the extra short words enter.
 
 ## Exact compression and replay
 
@@ -38,7 +38,7 @@ for(const j of [8,7])for(const U of b.lead[j][3]){
  if(j===8 && JSON.stringify(nz)!==JSON.stringify({1:2,3:1,22:1,23:2,24:4}))
    throw Error("30-site antichain");
  if(j===7){
-   const a=A[22].length===50 ? [2,8,35] : [4,7,36];
+   const a=A[22].length===51 ? [2,8,35] : [4,7,36];
    const want={1:a[0],2:a[1],3:3,4:3,5:1,6:1,7:4,8:1,10:1,11:2,18:1,20:1,22:2,24:5};
    if(JSON.stringify(nz)!==JSON.stringify(want)||
        count.reduce((s,v)=>s+v,0)!==a[2])throw Error("32-site antichain");
