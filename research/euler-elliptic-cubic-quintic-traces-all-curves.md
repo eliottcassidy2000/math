@@ -1,0 +1,7 @@
+# Cubic and quintic traces separate every base trace at p ≥ 5
+
+The [cubic descent collision](https://github.com/eliottcassidy2000/math/blob/e21094b2eabb6449fbe0e4cd377e5cfce8845911/research/hadamard-elliptic-cubic-extension-marked-descent-collision.md) gives fifth-degree separation for the odd traces of root-free cubics. A one-prime divisibility argument removes both restrictions: for any prime p≠3, the map from integers a to the pair of extension traces (a³−3pa, a⁵−5pa³+5p²a) is injective. No Hasse bound is needed.
+
+Write A=a³−3pa. Substitution shows that the fifth trace is A(a²−2p)−p²a. If a≠b share both readings, equality of the cubic traces gives a²+ab+b²=3p, and equality of the fifth traces gives A(a+b)=p². The first equation also yields A=−ab(a+b). Consequently p²=−ab(a+b)². In particular p divides one of a,b,a+b. Reducing a²+ab+b²=3p modulo p then forces both a and b to be divisible by p in each case. This would give p² dividing 3p, impossible for p≠3. At p=3 there is a genuine integer exception: a=3 and a=−3 both give two zero traces.
+
+For the two root-free cubics over F7 in the cited collision, the common cubic trace is 20; the quintic traces are −71 and 475, respectively. More generally the theorem needs signed trace readouts in both extensions, not just trace magnitudes, and does not identify the actual Frobenius action on the marked board. It restores the base Euler factor, not the rational rank.
