@@ -16,7 +16,7 @@ On 56 unordered triples use a fixed increasing order to write the signs. A relab
 
 | 56-coordinate distance | 0 | 24 | 32 | 56 |
 |---:|---:|---:|---:|---:|
-| Words | 1 | 112 | 126 | 1 |
+| Words | 1 | 119 | 119 | 1 |
 
 A complete observed signed octad therefore uniquely corrects up to 11 wrong triple signs or 23 announced erasures, sharply. This redundancy uses 56 coordinates, not the 21 arcs or the 35 unsigned faces. For example, two boards may disagree in just six arrows at the chosen infinity. The six-cycle move has eight chart distances 6,6,10,10,10,10,10,10. The two-triangle move has 6,6,14,14,14,14,14,14. Both have exactly two anchors at which the edit is physically short, but their all-octad distances are 24 and 32. In the language of the [earlier marked torus clock](erdos-marked-three-five-paley-torus-petersen-topologies.md), the distinguished anchor is a mark that can move; forgetting it while retaining all chart signs is different from discarding the orientations.
 
@@ -38,7 +38,7 @@ const D={};
 for(const g of Object.values(out))for(const [k,v] of Object.entries(g)){
  let d=Number(k.split(":")[0]);D[d]=(D[d]??0)+v;
 }
-if(M.size!==240||JSON.stringify(D)!=='{"0":1,"24":112,"32":126,"56":1}'
+if(M.size!==240||JSON.stringify(D)!=='{"0":1,"24":119,"32":119,"56":1}'
  ||out["18/0"]["24:6,6,10,10,10,10,10,10"]!==56
  ||out["12/0"]["32:6,6,14,14,14,14,14,14"]!==28)
  throw Error("octad profile");
