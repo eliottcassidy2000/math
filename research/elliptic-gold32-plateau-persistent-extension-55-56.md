@@ -84,3 +84,24 @@ console.log(t);
 ```
 
 The unconditional-in-the-fixed-star capacities at 55 and 56 are **at least** 29 and 30 respectively; the table alone is not an upper bound on unrelated families.
+
+The distinct families and predecessor deletions can also be checked by appending these two suffixes separately inside the replay closure, in place of its previous suffix:
+
+```js
+const f=1141, Z=E.reduce((x,e,i)=>e.includes(f)?x|badset[i]:x,0n);
+const R=E.map((e,i)=>[i,badset[i]&~Z]).filter(([i,m])=>m);
+const F=w=>R.filter(([i,m])=>(m&~w)===0n).map(([i])=>i);
+function bridge(h,k){const a=BigInt(old[h][0].u),T=R.filter(([i,m])=>pop(m&~a)<=k-h),Q=[a],seen=new Set(Q);let top=0, best=[];
+ for(let j=0;j<Q.length;j++){let w=Q[j],N=F(w);if(N.length>=top){if(N.length>top){top=N.length;best=[];}best.push([w,N]);}for(const [,m] of T){const u=w|m;if(pop(u)<=k&&!seen.has(u)){seen.add(u);Q.push(u);}}}
+ return {top,rows:best.map(([w,N])=>({w:String(w),E:N.map(i=>E[i]),pre54:(()=>{let D={};for(let m=w;m;m&=m-1n){const b=m&-m,X=F(w^b).length;D[X]=(D[X]||0)+1;}return D;})()}))};}
+const bb=[bridge(13,16),bridge(14,17)];
+if (bb[0].top!==11||bb[0].rows.length!==1||bb[1].top!==12||bb[1].rows.length!==1||JSON.stringify(bb[0].rows[0].pre54)!=='{"4":2,"5":5,"6":2,"7":3,"8":4}') throw Error("bridge");
+return bb;
+```
+
+```js
+const f=1141, Z=E.reduce((x,e,i)=>e.includes(f)?x|badset[i]:x,0n), UU=155347212276008909999443522n;
+const R=E.map((e,i)=>[i,badset[i]&~Z]).filter(([i,m])=>m);
+const O=new Set();let h={};for(let x=UU;x;x&=x-1n){const lo=x&-x;for(let y=x^lo;y;y&=y-1n){const w=UU^lo^(y&-y),J=R.filter(([i,m])=>(m&~w)===0n).map(([i])=>i);h[J.length]=(h[J.length]||0)+1;if(J.length===9)O.add(J.join(","));}}if(O.size!==1||h[9]!==3||Object.keys(h).some(k=>+k>9))throw Error("two-name deletion");
+return {h,n:O.size};
+```
