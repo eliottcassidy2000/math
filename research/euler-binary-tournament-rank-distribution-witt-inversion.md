@@ -16,3 +16,7 @@ For completeness one can compute S_j with only these three formulas:
 ## The seven- and eight-vertex cutoffs have different kernel counts
 
 At m=7 the radical is singular and the six-dimensional quotient is split. Its number of maximal singular spaces is 2·(2+1)·(4+1)=30 by the product above. At m=8 the nondegenerate form is split and the number is 2·3·5·9=270. Thus the minimum-rank tournament matrices number **240 at size seven** (30·2³) and **17,280 at size eight** (270·2⁶). These are counts of matrices on fixed labels; no identification with a switching orbit is assumed merely from a matching number.
+
+## Structural identification at seven: not just a numerical coincidence
+
+Over F₂, represent P in the cyclic Paley labeling. Every row of the 7-by-7 unit-diagonal matrix M is the shift of the indicator of {0,1,2,4}. Its polynomial is 1+z+z²+z⁴. Since (1+z+z²+z⁴)(1+z+z³)=1+z⁷, this polynomial has gcd of degree four with z⁷−1 over F₂. The cyclic matrix therefore has rank three. Simultaneous vertex relabeling preserves rank, and the oriented Paley orbit has 240 distinct labelled words (equivalently, relabeling stabilizer order 21). Since the Witt count is also 240, **the rank-three matrices on seven vertices are exactly the labelled Paley torus boards**. Their kernels are the 30 maximal singular four-spaces; each is the radical line plus one of the 30 maximal singular three-spaces of the split quotient. Every kernel supports exactly eight oriented Paley boards.
