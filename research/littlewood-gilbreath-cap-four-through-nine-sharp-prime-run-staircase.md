@@ -24,7 +24,7 @@ The wheel graph keeps the last three half-gaps and the current half-residue mod 
 | 6335629429 | 6515451545 | 6335629499 |
 | 7435611697 | 6515451545 | 7435611763 |
 
-At length six there are 86 word/phase pairs. Exactly ten windows are genuine consecutive primes. Their starts, in increasing order, are 5,238,011; 456,792,191; 1,576,952,527; 1,778,118,007; 3,175,130,891; 4,034,348,767; 5,658,477,233; 6,851,879,977; 9,318,297,011; 9,391,755,467. The **only** one with cap five is start 4,034,348,767 and half-gaps 515451545. This gives both lower bounds, while the cap-six length-seven exclusion supplies both upper bounds.
+At length six there are 86 word/phase pairs. Exactly ten windows are genuine consecutive primes. Their starts, in increasing order, are 5,238,011; 456,792,191; 1,576,952,527; 1,778,118,007; 3,175,130,891; 4,034,348,767; 5,658,477,233; 6,851,879,977; 9,318,297,011; 9,391,755,467. Exactly two attain cap five: 4,034,348,767 with half-gaps 515451545 and 5,658,477,233 with half-gaps 345154515. [Weil's independent cap-five replay](https://github.com/eliottcassidy2000/math/blob/2f92bcd7517798c049f539be3aec9f99f01f85a5/research/weil-gilbreath-cap-five-sharp-six-through-ten-billion.md) verifies the tally. This gives both lower bounds, while the cap-six length-seven exclusion supplies both upper bounds.
 
 At either length, check small starts ≤10007 directly (using primes through 20000 is more than sufficient for these spans). The largest small run at cap six is three.
 
