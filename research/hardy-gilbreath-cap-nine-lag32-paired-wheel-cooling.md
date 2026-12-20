@@ -12,7 +12,7 @@ Consequently a parity-zero run of length ℓ gives a synchronized pair of wheel 
 
 ## Exact dynamic program on a finite wheel cut
 
-The 13-prime cut uses period M=15015 and begins at 4729. The preceding nine blocked indices repeat each period, so no half-step can cross a cut. Translate both paths in the same way and enumerate the blocked residue for 17 in the cut. As the first endpoint increases along any edge, the paired graph is acyclic. Compute the longest path ending at every state (i,h), where i is first endpoint relative to the cut and d=32+2h. The predecessors are (i−s,h+(s−t)/2) for allowed half-steps s,t equal mod four. Check both allowed endpoints and the inclusive count of allowed sites between them. No prime factorization or search up to a numerical height is required.
+The wheel cut through prime 13 uses period M=15015 and begins at 4729. The preceding nine blocked indices repeat each period, so no half-step can cross a cut. Translate both paths in the same way and enumerate the blocked residue for 17 in the cut. As the first endpoint increases along any edge, the paired graph is acyclic. Compute the longest path ending at every state (i,h), where i is first endpoint relative to the cut and d=32+2h. The predecessors are (i−s,h+(s−t)/2) for allowed half-steps s,t equal mod four. Check both allowed endpoints and the inclusive count of allowed sites between them. No prime factorization or search up to a numerical height is required.
 
 The per-phase maxima (blocked residue 0 to 16 at prime 17) are
 ```
@@ -44,3 +44,11 @@ const result=run();
 if(result.b13.best!==779||Math.max(...result.b17.map(x=>x.best))!==231)
  throw Error("paired-wheel census");
 ```
+
+## Stronger cutoff using the wheel through 19
+
+Keeping the inclusive 33-mark test and applying the additional residue modulo 19 reduces the longest paired path to **121 steps**. Consequently every actual interior row for this alphabet is in {0,4} from depth **153** onward. The 323 phase-pair tests give these maxima by residue at 17 (maximized over the blocked residue at 19):
+
+    107,109,97,115,115,96,109,107,121,98,114,89,99,92,108,98,121.
+
+The two maximal pairs of phase residues are (8,0) and (16,9). To replay simply extend the function above: before its final return, call `one([17,19],[a,b])` for all 0≤a<17 and 0≤b<19. The coordinate convention is the absolute local index j=i+4729; changing the cut changes the names of the residue pairs but not the maximum. This still relaxes exact 32-step reachability between the paired endpoints, so 153 is an upper cutoff, not an attained sharp example.
