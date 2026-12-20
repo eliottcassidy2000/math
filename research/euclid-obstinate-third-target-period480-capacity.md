@@ -78,3 +78,16 @@ At period 1920, the upper bounds from the previous scan combine by g=16,48,80,24
 8·(|H|−E) − 11·M_16(H) − 20·M_48(H) − 36·M_80(H) − 72 .
 ```
 The last term uses M_240≤1. In Hardy's replay, keep three extra hole histograms of lengths 16, 48, 80 alongside C and E, and replace `const v=raw-extra;` with this expression, using raw for |H| and extra for E. Over all 69,120 origin pairs, the expression has minimum **56 at N−2** and **171 at N+4**, each attained as a lower-bound score on 32 boards. These are *not* claims of exactly that many physical holes on those boards. The previous unmarked capacity test missed the N−2 obstruction at this period because it credited every guard with a full residue class before checking where the real holes sit.
+
+### Other refinements with the same projection
+
+The weight formula for general T divisible by 240 is unchanged except for the factor T/240 in the demand term. Replacing the histogram lengths and weights in the same replay gives these minima over the 69,120 boards:
+
+| Period T | Weights g:weight | Untouched at N−2 (at least) | Untouched at N+4 (at least) |
+|---|---|---:|---:|
+| 480 | 16:1, 48:2, 80:3, 240:6 | 64 | 91 |
+| 960 | 16:4, 48:7, 80:12, 240:24 | 76 | 132 |
+| 1200 | 5:2, 10:2, 15:2, 20:3, 30:1, 40:4, 60:4, 80:8, 120:7, 240:15 | 43 | 94 |
+| 1920 | 16:11, 48:20, 80:36, 240:72 | 56 | 171 |
+
+Thus a five-fold lift is also insufficient, despite its different residue geometry. The same bound is inconclusive for period 720 or 1440 at either target; a nonpositive lower bound does not establish a cover.
