@@ -82,3 +82,46 @@ return [tg,th,dh,th*dh/2n,count].map(x=>Array.isArray(x)?x.map(String):String(x)
 }
 console.log(result());
 ```
+
+## What three-way majority completion changes
+
+[Hadamard's majority completion](https://github.com/eliottcassidy2000/math/blob/ef8d37d9506a2a96de6275bf7b0a8246397347d1/research/hadamard-gold32-minimal-comparison-median-completion.md) fills each of the two hexagons to a 3-cube and leaves the little ladder unchanged. Thus the large graph becomes Q6, with 64 vertices and 192 edges, so the gate resistance becomes 63/192=21/64. The six extra ladder vertices remain. Substituting the new gate conductance gives a joint numerator with coefficients in binary-mask order (x1 least significant):
+
+    512, 340, 512, 212, 512, 340, 384, 127  (sum 2939).
+
+Every nontrivial upward event of the three double-crossing indicators is strictly *less* likely after median completion than on the original 42-vertex graph. There are only 20 upward events on three bits, including empty and full; the replay compares their probabilities by exact cross-multiplication. In particular the nearest double-crossing probability falls from 1317/3477 to 1019/2939. Odds on the same marked seam change even though the six ladder vertices and all their internal switches are kept. This assertion compares these two finite tree measures, not the different transitive convex hull.
+
+```js
+function completion(){
+function bare(A){A=A.map(row=>row.map(BigInt));let sign=1n,p=1n;
+for(let k=0;k<A.length-1;k++){let i=k;while(i<A.length&&A[i][k]===0n)i++;if(i===A.length)return 0n;if(i!==k){[A[i],A[k]]=[A[k],A[i]];sign=-sign;}const a=A[k][k];
+for(let j=k+1;j<A.length;j++)for(let l=k+1;l<A.length;l++){const x=a*A[j][l]-A[j][k]*A[k][l];if(x%p)throw Error("bareiss");A[j][l]=x/p;}
+for(let j=k+1;j<A.length;j++)A[j][k]=0n;p=a;}return sign*A.at(-1).at(-1);}
+function mat(n,edges){const L=Array.from({length:n},()=>Array(n).fill(0n));for(let [a,b,x=1n] of edges){L[a][a]+=x;L[b][b]+=x;L[a][b]-=x;L[b][a]-=x;}return L;}
+
+function joint(a,b){
+const c=[];for(let S=0;S<8;S++){
+ const rr=Array.from({length:3},(_,i)=>S>>i&1),A=mat(4,rr.map((x,i)=>[i,i+1,b*BigInt(x)]));
+ for(let i=0;i<4;i++)A[i][i]+=i===0?2n*a:2n*b;
+ let v=bare(A)/(2n*b**3n);
+ for(let T=(S-1)&S;T!==S;T=(T-1)&S){if(S===0)break;v-=c[T];if(T===0)break;} c.push(v);
+}return c;}
+const es=[];for(let v=0;v<64;v++)for(let i=0;i<6;i++)if(!(v>>i&1))es.push([v,v|1<<i]);const a=[0,1,64,65,66,67,68,69];
+for(let i=1;i<4;i++)es.push([a[2*i],a[2*i+1]],[a[2*i],a[2*i-2]],[a[2*i+1],a[2*i-1]]);
+const H=mat(70,es), t=bare(H.slice(1).map(x=>x.slice(1))), v=joint(64n,21n), norm=v.reduce((s,y)=>s+y,0n);
+const original=joint(72n,35n); const pr=c=>c.slice(0,8).map((_,i)=>c.reduce((a,v,j)=>a+((i&j)===i?v:0n),0n));
+return {tree:t.toString(),poly:v.map(String),norm:String(norm),marg:pr(v).map(String),comparison:pr(original).map(String)};
+}
+const v=completion(), a=v.comparison.map(BigInt), b=v.marg.map(BigInt);
+// Reconstruct atom weights from the joint inclusion counts.
+function atoms(a){return a.map((_,i)=>a.reduce((s,x,j)=>(i&j)!==i?s:s+((j^i).toString(2).replace(/0/g,"").length%2?-x:x),0n));}
+const A=atoms(a),B=atoms(b);let strict=0;
+for(let U=1;U<255;U++){
+ const have=i=>Boolean(U>>i&1);
+ if(A.some((_,i)=>have(i)&&A.some((_,j)=>(i&j)===i&&!have(j))))continue;
+ const diff=A.reduce((s,x,i)=>s+(have(i)?x*b[0]-B[i]*a[0]:0n),0n);
+ if(diff<=0n)throw Error("not strict");strict++;
+}
+if(strict!==18)throw Error("event count");
+console.log(v);
+```
