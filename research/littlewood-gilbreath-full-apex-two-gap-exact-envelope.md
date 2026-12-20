@@ -8,6 +8,14 @@ Thus this entire interval merges to 1 iff **u≤2,345,740**. The first failure i
 
 This extends [Heraclitus’s row-8,192 envelope](https://github.com/eliottcassidy2000/abstract-structures/blob/eb7573e3c0fad50a822e47d6a86c8a1b33f4ef1c/abstract-concepts/gilbreath-row8192-all-penultimate-gaps-and-fano-equality.md) in depth by using the [Pascal diagonal transform](https://github.com/eliottcassidy2000/math/blob/244cd4cf245798f332b82dad9e79a56f99f75536/research/littlewood-gilbreath-row129-witness-full-apex-ramp-pascal.md). The complementary [large-input affine bands](https://github.com/eliottcassidy2000/math/blob/1cd1759336f8bb965b63643b18b76c968a19ef9a/research/weil-gilbreath-two-gap-bands-at-the-even-apex.md) enumerate the inputs giving 1 even when a full interval does not merge.
 
+## The companion zero cutoff and all late depths
+
+The same envelope applies separately to **both output parities**, at every depth d from 8,208 through the apex. Write `S_d(u)=Σ_{i<d} C_i(u)` and choose r∈{0,1}. Restrict the positive final gap v to the parity of `S_d+r), with cap `S_d+r`. Its image at depth d is the full step-two interval from r to the larger of r and the greatest integer of parity r not exceeding `u−T_(d−1)`. Consequently the whole interval collapses to r exactly when `u≤T_(d−1)+r+1`. At the apex the sharp **zero** threshold is therefore **2,345,739** for the penultimate gap, one less than the threshold for output 1. At u=2,345,740 the positive odd final-gap interval first produces both 0 and 2, while the positive even interval still constantly gives 1. The zero rectangle with common odd cap 2,345,765 contains **2,751,277,395,537** pairs.
+
+For the general target r the upper linear branch yields `S_d+r−P_i`, so the same unrolled maximum proof below starts from r instead of 1. At the last center the minimum parity is `r−C_(d−1) mod 2`, giving the largest height of parity r ≤ the last center, up to the floor r. Contributions from later binary centers or short initial folds that are ≤1 cannot exceed r since every unrolled deficit has parity r. For small u the bootstrap checks both input parities and then binary left neighbors preserve the clipped map for either parity.
+
+The apex r=1 result was also obtained independently in [Lagrange's sharp envelope](https://github.com/eliottcassidy2000/math/blob/c5cd0587f64907d9b6da8b3ed11b4d317fa968f9/research/lagrange-gilbreath-full-apex-two-gap-sharp-parity-envelope.md), which additionally counts all individualized even cutoffs.
+
 ## Why the last fold determines the envelope
 
 For the fixed left diagonal, direct checking of the first 17 folds gives
@@ -27,6 +35,7 @@ For 1≤u<68 a short direct check at d=8208 finds the clipped map on the whole e
 Run the fixed-left sieve and Pascal transform in the [one-gap proof](https://github.com/eliottcassidy2000/math/blob/244cd4cf245798f332b82dad9e79a56f99f75536/research/littlewood-gilbreath-row129-witness-full-apex-ramp-pascal.md), using p0=80,420,113 instead of 80,420,117. The gap count in those lines is 4,692,519. Remove its last cumulative-sum summary and use the following after the subset-zeta transform (where `L` lists the initial 174 rightmost values and `a` is the binary continuation).
 
 ```js
+{
 const B=[...L,...a];  // fixed left ancestry
 const N=B.length+1, T=new Int32Array(N);
 for(let i=1;i<N;i++)T[i]=T[i-1]+B[i-1];
@@ -36,17 +45,19 @@ for(let u=0;u<=34;u++){
  let x=u;for(let i=0;i<17;i++)x=Math.abs(x-B[i]);
  if(x!==((u-34)&1))throw Error("ramp base");
 }
-let best=Infinity, argmin=0, spans=[];
+let best=Infinity, argmin=0;
 for(let u=1;u<68;u++){
  let c=u,total=0,small=[];
  for(let i=0;i<8208;i++){small.push(c);total+=c;c=Math.abs(c-B[i]);}
  if(c>1||!(total&1))throw Error("not a binary tail");
- let lo=2,hi=total+1;
- for(let h of small){
-   const max=Math.max(Math.abs(lo-h), Math.abs(hi-h));
-   lo=h<lo?lo-h:h>hi?h-hi:(lo-h)&1;hi=max;
+ for(let r of [0,1]){
+   let hi=total+r,lo=(hi&1)?1:2;
+   for(let h of small){
+     const max=Math.max(Math.abs(lo-h), Math.abs(hi-h));
+     lo=h<lo?lo-h:h>hi?h-hi:(lo-h)&1;hi=max;
+   }
+   if(lo!==r||hi!==r)throw Error("small apex bootstrap");
  }
- if(lo!==1||hi!==1)throw Error("small apex bootstrap");
 }
 for(let u=1;u<=35;u++){
  let s=0,x=u;
@@ -58,6 +69,7 @@ for(let u=1;u<=35;u++){
 if(best!==2345765||argmin!==1||
    BigInt(T[N-1]+2)*BigInt((best+1)/2)!==2751278568420n)
  throw Error("rectangle");
+}
 ```
 
 Only the two terminal positions are free. This is a synthetic fixed-ancestry calculation, not primality of the replacement endpoints and not a uniform Gilbreath proof.
