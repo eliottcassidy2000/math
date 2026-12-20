@@ -1,0 +1,12 @@
+# Every scalar ray recurrence is classified by its outer unit coefficients
+
+On the ordinary derived defect D, let F be the invertible coefficient shift from [the ray recurrence theorem](https://github.com/eliottcassidy2000/math/blob/65626784be7d059e92893ec4aed90b73deb15a3c/research/project11-derived-defect-frobenius-ray-recurrence.md). For a nonzero Laurent polynomial P over Z_p, let p^s be the largest common power dividing its coefficients. In the primitive polynomial p^(−s)P, let l,u be the least and greatest indices whose coefficients are units, and put d=u−l. Then, noncanonically as Z_p modules,
+
+    ker P(F) ≅ c₀(primitive rays, Z_p^d),
+    coker P(F) ≅ D/p^s D.
+
+In particular the primitive operator is always onto, even if both original outer coefficients are nonunits. When d=0 it is invertible. All statements are on the ordinary defect; F here is not geometric Frobenius.
+
+Here is a direct factorization in the p-adic completion of Z_p[T,T⁻¹]. Multiply the primitive polynomial by T^(−l) to make its mod-p reduction have degree d and nonzero constant term. Choose a lift Q₁ of that reduction of degree d, with unit leading and constant coefficients, and take U₁=1. We construct P_normalized=UQ with U≡1 mod p and Q a degree-d polynomial. Given the identity mod p^j, reduce the divided error mod p. Over F_p every Laurent polynomial has a unique remainder of degree <d upon division by the mod-p Q: negative powers can be reduced because its constant coefficient is nonzero. Write that error Q·V+R. Replace U by U+p^j V and Q by Q+p^j R. Because U≡1 mod p, this fixes the identity at precision j+1. For d=0 take remainder zero. The corrections converge p-adically in the completed Laurent algebra, keeping the leading coefficient of Q fixed. U is invertible by geometric series. The algebra acts on D because [D is p-adically complete](https://github.com/eliottcassidy2000/math/blob/db9d0dc33030cfeb4253767d83b95f73f48e019a/research/euler-project11-derived-defect-completed-product.md); polynomial operators preserve its filtration and the infinite series converge as compatible finite actions.
+
+Thus P(F) is p^s times the unit-endpoint recurrence Q(F), followed by invertible operators. Apply the established ray theorem to Q. Torsion-freeness means p^s contributes no kernel, and surjectivity of the primitive operator makes the image exactly p^s D. This separates the strength of the scalar obstruction, s, from the number d of marked recurrence modes per ray.
