@@ -61,3 +61,31 @@ if(B.length!==1609 || B.filter(b=>Math.max(...b.last)<Math.max(...b.first)).leng
 const W=best(727);
 if(W.first.join()!=="24,23,22,25" || W.last.join()!=="13,13,12,11")throw Error("727");
 ```
+
+## Exact finite ceiling including ears and endpoints
+
+Each first difference in the normalized row is at most q+4. A positive multiple of q in the second row is therefore exactly q, and the corresponding first differences alternate r and q+r for one r∈{0,…,4}. Any raw gap touching a long transition lies in one of the two shores [1,5] and [q+1,q+5]. Every **interior** raw gap touches a long transition. The two endpoints, if attached by short steps, can sit outside the shores, but each is within four of a shore. Allow both extra endpoint gaps explicitly.
+
+For an admissible word the marked mod-3 graph in the first-blocker note then gives at most six off-cycle shore gaps, and at most one visited cycle. The cyclic portion is a pure substring bounded by the multi-prime test above. So the full admissible raw word cannot exceed the pure ceiling plus eight. This gives a finite search for each q: build the alternating differences and reject a prefix the instant it covers all residues of any prime. No rejection can be undone by appending. The short endpoint allowances are an overestimate for bounding size, but their legality is checked exactly in the search.
+
+For q=(13,73,337,547,727,937) the exact full admissible raw ceilings are (15,12,13,13,14,28); subtract two for the second row. At 727 the first-blocker pure optimum 25 was not just slightly optimistic: even after adding the ears and endpoint exceptions the exact full admissible ceiling is 14 raw gaps, or **12 outputs**. The word (730,731,3,4,732,731,3,4,732,731,3,4,732,731) attains it in the admissible model. For actual primes larger than the testing primes the same finite test is necessary; early exceptional actual starting points are a separate finite check.
+
+```js
+function full(q,B){
+ const shores=new Set([1,2,3,4,5,q+1,q+2,q+3,q+4,q+5]),P=primes(B+1);
+ const V=[...new Set([...shores].flatMap(a=>Array.from({length:9},(_,i)=>a+i-4)))].filter(a=>a>=1&&a<=q+5).sort((a,b)=>a-b);
+ let best=[],count=0,draw=[];
+ for(let r=0;r<=4;r++)for(let l of [0,1])for(const a of V){
+  const visit=(w,S,ln,z)=>{
+    if(P.some(p=>p<=S.length&&new Set(S.map(x=>x%p)).size===p))return;
+    if(w.length>=3){count++;if(w.length>best.length){best=w;draw=[]};if(w.length===best.length)draw.push([r,w]);}
+    if(w.length===B||w.length>1&&!shores.has(w.at(-1)))return;
+    for(const b of V)if(Math.abs(w.at(-1)-b)===r+q*ln)visit([...w,b],[...S,z+2*b],1-ln,z+2*b);
+  };visit([a],[0,2*a],l,2*a);
+ }
+ return {q,B,length:best.length,count,draw};
+}
+const Q=[13,73,337,547,727,937];
+const Y=Q.map(q=>full(q,8+Math.max(...best(q).last)).length);
+if(Y.join()!=="15,12,13,13,14,28")throw Error(Y);
+```
