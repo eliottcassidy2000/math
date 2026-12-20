@@ -1,6 +1,6 @@
-# Rule 22 adds 25 robust tile orbits at temporal period 32
+# Rule 22 adds 26 robust tile orbits at temporal period 32
 
-Period sixteen [added no robust tile](https://github.com/eliottcassidy2000/math/blob/dd851a1460bf70cae512f5746068aec27b66eb1a/research/weil-rule22-period-sixteen-only-old-robust-tile.md). The next doubling behaves differently. In the same rooted, moving-left-frame model, the exact period-32 graph adds **25 robust tiles up to time and space translations**, spread over six spatial periods. This advances the finite classification in [the period-eight graph](https://github.com/eliottcassidy2000/math/blob/994af31c22a8119fb237bd41ad10f9316e727689/research/fermat-rule22-period-eight-branching-handles-and-entropy.md); it does not settle infinitude.
+Period sixteen [added no robust tile](https://github.com/eliottcassidy2000/math/blob/dd851a1460bf70cae512f5746068aec27b66eb1a/research/weil-rule22-period-sixteen-only-old-robust-tile.md). The next doubling behaves differently. In the same rooted, moving-left-frame model, the exact period-32 graph adds **26 robust tiles up to time and space translations**, spread over six spatial periods. This advances the finite classification in [the period-eight graph](https://github.com/eliottcassidy2000/math/blob/994af31c22a8119fb237bd41ad10f9316e727689/research/fermat-rule22-period-eight-branching-handles-and-entropy.md); it does not settle infinitude.
 
 | Exact temporal period | Spatial period | Orbits up to time and space shifts |
 |---|---:|---:|
@@ -16,7 +16,7 @@ Period sixteen [added no robust tile](https://github.com/eliottcassidy2000/math/
 
 A state is a pair of completed 32-bit time words. For the next column, whenever both predecessor bits are 1 a reset forces its next bit to 0. If there is a reset, the 32-step return map is constant, with one fixed point; otherwise the map is identity or flip, giving two or zero fixed points, respectively. In the two-choice case the next-column words are complements. A breadth-first search canonicalizes a pair under simultaneous time rotation using the lexicographic minimum and records both the rotation used and the size of the orbit. The root is rotation-fixed, so every state in each reachable orbit is reachable before quotienting. Edges are recorded with multiplicity, even if both choices go to the same orbit. The resulting graph has **530,491** reachable quotient states, corresponding to **16,958,903** unquotiented states.
 
-There are 29 cyclic strongly connected components in the quotient: one branching component of 133,389 states, two simple cycles with exits (lengths 250 and 403), and 26 closed forced cycles. The forced cycles have unique outgoing choices before quotienting too. Each of their columns is reset within at most 32 ticks once its predecessors have synchronized, so perturbations propagate away from the front at positive speed. Conversely a path that remains outside the forced cycles meets infinitely many choices; changing the first divergent column persists at times divisible by 32, whether or not the alternate branch has an infinite periodic continuation. Thus the list of robust tiles is exactly the list of closed forced cycles after lifting, counted up to the prescribed translations.
+There are 30 cyclic strongly connected components in the quotient: one branching component of 133,389 states, two simple cycles with exits (lengths 250 and 403), and 27 closed forced cycles. The forced cycles have unique outgoing choices before quotienting too. Each of their columns is reset within at most 32 ticks once its predecessors have synchronized, so perturbations propagate away from the front at positive speed. Conversely a path that remains outside the forced cycles meets infinitely many choices; changing the first divergent column persists at times divisible by 32, whether or not the alternate branch has an infinite periodic continuation. Thus the list of robust tiles is exactly the list of closed forced cycles after lifting, counted up to the prescribed translations.
 
 On a forced quotient cycle of length h, all pair orbits have the same size m. The recorded rotations sum to v mod m (the inverse sign depends only on the convention). The physical spatial period is h·m/gcd(v,m), because returning to a physical pair requires the rotation to act trivially. There are gcd(v,m) distinct physical cycles, permuted transitively by time translation. The old 104-tile has m=8; all new forced cycles have m=32, certifying their exact temporal period. In total there are 231 spatial cycle classes if time shifts are not identified.
 
@@ -72,7 +72,7 @@ for(const R of rows)if(R.e===R.n&&R.ex===0){
  const p=R.o[0],g=gcd(p,R.rot), L=R.n*p/g;
  robust[L]=(robust[L]??0)+1;fixedPhase+=g;
 }
-if(g.n!==530491||g.full!==16958903||cc.length!==29||fixedPhase!==231||
+if(g.n!==530491||g.full!==16958903||cc.length!==30||fixedPhase!==231||
  JSON.stringify(robust)!=='{"62":4,"64":4,"104":1,"960":8,"992":8,"2944":1,"11440":1}')throw Error("classification");
 console.log({quotient:g.n,full:g.full,robust,fixedPhase});
 
