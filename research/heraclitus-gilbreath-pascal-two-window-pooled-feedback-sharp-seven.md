@@ -27,3 +27,25 @@ A standalone winning policy is below. Probe masks are little-endian raw-coordina
 ```
 
 The result concerns this finite parity diagnostic. It neither asserts an unbounded prime-gap certificate nor applies the locality restriction to wider arithmetic models.
+
+## Two crossings are sharp on the five-site six-query fixture
+
+The separate-window seven-query calculation was independently obtained by [Hardy](https://github.com/eliottcassidy2000/math/blob/3424991074b53675fde10601870b970cdd90756c/research/hardy-gilbreath-pascal-two-window-seven-pooled.md) and [Gauss](https://github.com/eliottcassidy2000/math/blob/7a46ce16e4aabaff36c6860041647cd458f55224/research/gauss-gilbreath-four-toggle-adaptive-pooled-noise.md). For the specific five raw sites 1,2,3,4,12 used in [Weil's six-query construction](https://github.com/eliottcassidy2000/math/blob/f0f29c2934aac4daf3597d1e14da79a56a9a4f3b/research/weil-gilbreath-six-pools-five-raw-sites-sharp-arity.md), the worst-case number of queries touching both windows is **exactly two** at six attempts. One crossing is impossible even with full feedback and arbitrary pool fan-in. This lower bound does not cover protocols that use additional raw sites.
+
+Add a crossing-credit coordinate C to the same state. Deduct one for a pool hitting both windows, not for an interval that merely has large span on paper. In the five-site universe this is exactly a pool containing raw site 12 and at least one of sites 1–4.
+```js
+function solve(cap,groups,C0){const actual=2062,pop=x=>x?1+pop(x&(x-1)):0;function pas(x){let a=0;for(let i=0;i<12;i++){let v=0;for(let j=i;;j=(j-1)&i){v^=x>>j&1;if(!j)break;}a|=v<<i;}return a;}
+const vals=[actual,...Array.from({length:4096},(_,i)=>i).filter(x=>pop(x)<4)].map(x=>pas(x^actual));const masks=[...new Set(groups.flatMap(G=>Array.from({length:2**G.length-1},(_,j)=>G.reduce((m,x,i)=>m|(j+1>>i&1)<<(x-1),0))))];const R=masks.map(x=>vals.reduce((a,y,i)=>a+(BigInt(pop(y&x)%2)<<BigInt(i)),0n));const cc=m=>Number(!!(m&15)&&!!(m&3840));const all=(1n<<300n)-1n;let calls=0,M=new Map(),policy=new Map(),U=masks.map((_,j)=>1n<<BigInt(j));
+function win(n,A,B,used,C){calls++;if(!((A|B)&1n)||!((A|B)&(all^1n)))return true;if(!n)return false;
+let key=[n,A,B,used,C].join(",");if(M.has(key))return M.get(key);for(let j=0;j<masks.length;j++){if((used&U[j])||cc(masks[j])>C)continue;let f=R[j],z=all^f,w=used|U[j];
+if(win(n-1,A&z,(B&z)|(A&f),w,C-cc(masks[j]))&&win(n-1,A&f,(B&f)|(A&z),w,C-cc(masks[j]))){M.set(key,true);policy.set(key,j);return true;}}
+M.set(key,false);return false;}
+const ok=win(cap,all,0n,0n,C0),arr=[];if(ok){function walk(n,A,B,used,t,C){if(!((A|B)&1n)||!((A|B)&(all^1n)))return;let j=policy.get([n,A,B,used,C].join(",")),f=R[j],z=all^f,w=used|U[j];arr.push([t,masks[j]]);walk(n-1,A&z,(B&z)|(A&f),w,t+"0",C-cc(masks[j]));walk(n-1,A&f,(B&f)|(A&z),w,t+"1",C-cc(masks[j]));}walk(cap,all,0n,0n,"",C0);}return {ok,calls,states:M.size,arr};}
+const W=[[1,2,3,4,12]],lo=solve(6,W,1),hi=solve(6,W,2);
+if(lo.ok||!hi.ok||lo.states!==46233)throw Error("crossing budget");
+```
+Here is the six-query policy with at most two crossings:
+```js
+[["",3],["0",5],["00",15],["000",2048],["0000",2056],["00001",2057],["0001",2049],["00010",2056],["001",8],["0010",2048],["00100",2062],["01",4],["010",8],["0100",2048],["01000",2063],["1",2],["10",5],["100",8],["1000",2048],["10000",2063]]
+```
+I checked it directly on all 2,100 tape/error placements by taking the lower-triangular Pascal transform of each candidate's **displacement**, then taking ordinary dot products with the raw masks. Equivalently one could transpose the Pascal matrix when pulling back a query, but applying the untransposed matrix to queries gives a different experiment.
