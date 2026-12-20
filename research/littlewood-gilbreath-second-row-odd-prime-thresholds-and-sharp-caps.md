@@ -20,6 +20,21 @@ Let H bound the raw half-gaps in the supporting window; lengths count positive d
 
 To transfer the witnesses conditionally, guard every skipped even position with its own prime greater than the span, use their CRT classes and Dickson for the marked affine forms. This is a whole-pattern conditional argument, not the unconditional subselection theorem of [Banks–Freiberg–Turnage-Butterbaugh](https://arxiv.org/abs/1311.7003).
 
+## One more half-gap unit: H=q+3
+
+The exact admissible ceiling at this cap is **3 for q=3**, **4 for q≡1 mod 3**, and **2 for q≡2 mod 3**. These also bound actual runs at every height. For q=3 this is the cap-six row of the census below. For q≥5 the only new pair of first-difference heights is 2 and q+2 (since q+2<2q).
+
+For heights 0 and q, within a run the same fixed pair a,a+q repeats, so the previous argument still bounds the length by one. For heights 2 and q+2 the long jump has the unique endpoint pair 1,q+3; two long jumps cannot have just one short jump between them. The sole two-output candidate, up to reflection, is (3,1,q+3,q+1). Its half-offsets (0,3,4,q+7,2q+8) miss a mod-three class exactly when q≡2. They miss a mod-five class too: for the two late offsets to hit both missing classes 1 and 2, either q≡4 or q≡0 would be required by the first late offset, but the last offset has residue 1 or 3 in those cases.
+
+For heights 1 and q+1 the long edges are (1,q+2) and (2,q+3). Short interior edges between two long edges stay on the lower or upper shore. The only extra endpoints are 3 and q+1, reached by one terminal short edge. Thus the six permitted labels are (1,2,3,q+1,q+2,q+3) with the rule that the two edge lengths alternate. The graph on these six named labels does not change for q≥5, and mod-three mark avoidance depends only on q mod 3. The following tiny complete table checks length through the first empty layer:
+```
+q mod 3        raw length                 surviving words
+1                  6                      (q+1,q+2,1,2,q+3,q+2) and reverse
+1                  7                      none
+2                  4                      none
+```
+To reproduce the table, start at offset zero with residue-set {0}; append any of the six labels a, add a to the offset, and discard if the set acquires all three residues or the last edge fails the alternating rule. Using q=7 and q=5 for the two rows suffices. The length-six witness has offsets (0,q+1,2q+3,2q+4,2q+6,3q+9,4q+11). Evaluating this list at q=0,…,4 modulo 5 gives residue counts (4,4,4,4,4); at q=0,…,6 modulo 7 it gives (6,5,4,5,4,4,5). No higher prime can be covered by seven marks. Both surviving families are therefore admissible and transfer under Dickson as before. The start at 3 again cannot supply a positive-q output from its first three gaps.
+
 ## Zero-permitted and positive runs diverge
 
 The first pair of columns are the exact admissible ceilings, imposing no height cutoff. They are unconditional for all actual starts (checking starts ≤167 separately changes no bound). The other pair are exact maximum lengths for starts ≤100,000,000.
