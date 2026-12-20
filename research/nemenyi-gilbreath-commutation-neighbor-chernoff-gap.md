@@ -33,3 +33,7 @@ For agreement bits use the complement event instead. Its two probabilities are u
 C(Q₀,Q₁) ∼ (u'−v')²/[8u'(1−u')] ∼ (1/4)p⁻⁴.
 ```
 These are exact finite-model saturation exponents, not estimates for consecutive prime windows.
+
+## A different single bit avoids the asymptotic loss
+
+For many neighbors, ask only whether **both** checks pass, not whether they agree. The read is Bernoulli(x_j). The same thinning shows 0 versus 1 is its bottleneck, and the rare-symbol calculation above gives C∼p⁻³. Thus a single bit suffices for the leading large-p saturation rate, but the short-square parity-optimal channel is not the right bit for that purpose. The full status still dominates this bit at each fixed p.
