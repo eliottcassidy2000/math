@@ -10,6 +10,8 @@ D(H) = min(U, min C_p over odd p≤U+2 with p not dividing H).
 ```
 There is a top-height admissible template at every depth 1 through D(H), and none later. For example D(105)=10, D(210)=8, D(315)=12, and D(1155)=15. At a fixed depth throughout this range, the allowed position of the unit step is determined by the bit-and test below; no probabilistic model is involved.
 
+For completeness the other two cap classes are immediate on the 3-wheel: D(H)=0 if H≡1 mod 3, since no two steps fit, and D(H)=1 if H≡2 mod 3, since the two symbols must alternate and every depth-two entry vanishes. In the latter class the mixed two-step word passes every prime (three offsets total). Thus the depth formula together with these cases covers every H≥2.
+
 ## One unit step and two runs
 
 The full extremal theorem (linked in Littlewood's note) restricts the raw positive half-gaps to {1,H}; positive-depth top height H−1 reads the H indicators by a Lucas XOR. In the mod-3 units, an H step is stationary and a unit step is possible only once along any path, from residue 1 to 2. With no unit step the apex is zero. Hence every admissible witness is H^a,1,H^b, with depth n=a+b and top height iff a & b=0. Indeed, replacing the word of all ones by the H-indicator word toggles just position a, and the binomial coefficient (n choose a) is odd exactly when a+b has no carries in binary.
