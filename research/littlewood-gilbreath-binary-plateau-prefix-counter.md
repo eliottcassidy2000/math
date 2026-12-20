@@ -17,6 +17,10 @@ The formula works at r=0, including alternation between 0 and h. If A_k=1 and th
 
 All A_k are the binary subset-zeta transform of the base. Run the in-place update A[k] ^= A[k xor 2^j] for each k with bit j set, then take ordinary integer prefix counts. One facing-end table costs O(L log L) bit updates and O(L) integer operations and storage, instead of recomputing O(L²) interior values. Pad by zeros to a power of two or restrict updates to k<L; neither changes the requested outputs. The table gives *all* exit magnitudes, not all named owners. In particular a dyadic shortcut may give the wrong owner: on (1,1,0) the depth-two apex is 1, but the two one-step parents are (0,1), and the actual surviving path leads to the middle 1. The shortcut via endpoints alone points to the first 1. Thus the speedup applies to the magnitude gate, not to named eligibility. If every mark is eligible, the transform and counter give the full one-plateau exit table. If the maximum of the whole current row is less than 2h, every h-divisible run is automatically binary after scaling.
 
+## Thin exterior: one shifted Pascal bit
+
+If 0<z<h, the parity counter itself is another Lucas read. Summing the Pascal coefficients of rows 0 through k−1 gives binom(k,j+1) at site j by the hockey-stick identity. Thus K_k mod 2 is the XOR of b_(s−1) over the **nonzero** submasks s of k. At k=2^m and k<L, this simplifies to A_k=b_0 XOR b_k and K_k mod 2=b_(k−1). The two end bits select the live parent; the penultimate bit decides whether the exit is z or h−z. This is a named three-site test for the magnitude, not for provenance of the live parent.
+
 ## A false-hot and false-cold on consecutive primes
 
 * 193, 197, 199, 211, 223 give raw half-gaps (2,1,6,6), then (1 | 5,0). At k=1 the internal parent is 5 and K=1, so the exterior changes from 1 to 4. The proposed exit cools to **1**, not 4.
