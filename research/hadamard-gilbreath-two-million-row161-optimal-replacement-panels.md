@@ -44,6 +44,15 @@ if(t==D)return (m<=1 && c[0]+c[1]+c[2]==0)?0:2;
 ```
 Run `./seed 2097152 161 3 5 11 13 61 151 X`. Forward path reachability uses only the bands, their parities, the start and the testing primes. Backward viability retains all endpoints consistent with those observations. A singleton layer factors the paths into independent variables, but the diagram takes the same value of each named variable on both sides of each difference. Thus the fold certifies simultaneously all completions, not just short edits. It checks every leading entry; odd parity there forces exactly 1 if its bound is at most 1. Binary row 161 then keeps all later rows binary (and the leading parity odd).
 
-With X=7, the independent replay inferred terminal prime 34,136,077, found 167,097 ambiguity blocks, and reached row 161 with maximum 1 and zero nonconstant cells after 38,067,713 nonterminal applications. Row 160 had three possibly hot cells. The remaining three candidates are not yet certified in this checkpoint.
+**All four candidates pass; these are exactly the panels attaining both minima.** In each run the inferred terminal prime was 34,136,077; row 161 had maximum 1 and zero nonconstant cells. Each run still had possible nonbinary cells at row 160.
+
+| Last test X | Ambiguous blocks | Nonterminal applications |
+|---:|---:|---:|
+| 7 | 167,097 | 38,067,713 |
+| 23 | 188,998 | 49,318,033 |
+| 41 | 193,591 | 52,144,203 |
+| 47 | 194,373 | 52,627,358 |
+
+Of the joint optima, X=7 leaves the fewest ambiguous blocks and the fewest nonconstant raw cells (401,351 versus 480,154, 497,300, and 500,102 respectively). This does not identify the entire raw tape; it certifies the desired output while preserving those unresolved input choices.
 
 These are finite exact bounds, not an infinite renewal or prime adjacency theorem.
