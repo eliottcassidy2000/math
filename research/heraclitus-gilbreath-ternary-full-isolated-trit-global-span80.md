@@ -44,3 +44,28 @@ for(let i=0;i<V.length;i++){
 ```
 
 The global lower bound is the cited admissible shape exclusion; the new contribution supplies unconditional prime attainment at that span. The witnesses are interior windows, not failures or a proof of Gilbreath's left-wall statement.
+
+## All three possible mod-9 phases now attained
+
+[Euclid independently found and verified the same phase-8 witness](https://github.com/eliottcassidy2000/abstract-structures/blob/be9042ea5c58e39685c47260d668c085e0018229/abstract-concepts/gilbreath-full-isolated-ternary-trit-actual-span80.md). The exact same three shapes also realize a complete trit fiber in **each** of the other two permitted phases. All nine windows below have been checked by independent trial division of every site; each row is one common mod-9 prime word, and carries the same lower residues (4,3) as above.
+
+| Start phase mod 9 | Start for trit 0 | Start for trit 1 | Start for trit 2 |
+|---:|---:|---:|---:|
+| 2 | 1080775540703 | 124458716513 | 1531120484423 |
+| 5 | 963047340113 | 7650064553 | 482318387843 |
+| 8 | 3926578283 | 985726953503 | 3391113563 |
+
+These exhaust possible mod-9 starting phases for this shape family above 3: every selected offset is 0 or 2 mod 3, so a putative prime block must start at 2 mod 3. Common phase is held fixed **within** each row, not between rows. To replay the new cases with the functions from the block above:
+```js
+const P=[[2,[1080775540703,124458716513,1531120484423]],[5,[963047340113,7650064553,482318387843]],[8,[3926578283,985726953503,3391113563]]];
+for(const [phase,starts] of P){
+ const Z=new Set();
+ for(let i=0;i<3;i++){
+  const start=starts[i],W=V[i][1],A=Array.from({length:41},(_,j)=>2*j).filter(d=>trial(start+d));
+  if(A.join()!==W.join()||start%9!==phase)throw Error("phase or prime list");
+  const s=score(A.map(d=>start+d));Z.add(s.key);
+  if(s.apex!==1+3*i||s.M.join()!==[1,0,1,0,0,0,0,0,i].join())throw Error("trit");
+ }
+ if(Z.size!==1||![...Z][0].endsWith("/4/3"))throw Error("lower key");
+}
+```
