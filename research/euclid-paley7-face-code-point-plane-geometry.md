@@ -8,7 +8,7 @@ Two distinct planes on the same shore meet in one triple. Opposite shores inters
 - If x=y or f=g, the words share eight faces and are at distance 12.
 - Otherwise the overlap is 2+3·(2−f(y)−g(x)), so distances 24,18,12 correspond to respectively two, one, zero cross-evaluations equal to one.
 
-In particular the maximum distance occurs exactly when both crossed pairs are also words, a complete 2×2 rectangle of nonincidences. Keeping only face distances enlarges symmetry: every GL₄(F₂) change of basis and duality preserves the distance dictionary. This gives a faithful group of 40,320 metric permutations, at least eight times the at-most 5,040 induced by relabelling the seven physical vertices. We do not claim that this is the entire metric automorphism group, nor that such permutations preserve the individual triple coordinates.
+In particular the maximum distance occurs exactly when both crossed pairs are also words, a complete 2×2 rectangle of nonincidences. Keeping only face distances enlarges symmetry: every GL₄(F₂) change of basis and duality preserves the distance dictionary. This gives a faithful group of 40,320 metric permutations, at least eight times the at-most 5,040 induced by relabelling the seven physical vertices. The intrinsic clique check below proves this is the entire metric group. These permutations need not preserve the individual triple coordinates.
 
 ## Exact replay
 
@@ -43,4 +43,40 @@ for(let i=0;i<30;i++)for(let j=i+1;j<30;j++){
  if(!n){const w=L[i]|L[j];if(unions.has(w))throw Error("not unique");unions.add(w);}
 }
 if(V.size!==120||unions.size!==120||[...V].some(x=>!unions.has(x)))throw Error("words");
+```
+
+## The full abstract metric automorphism group has order 40,320
+
+On the 120 words, make a graph by joining words at distance 12. Its eight-cliques split into 30 stars of the point–plane nonincidence graph and 210 other cliques. These are intrinsically distinguishable *without* any Fano-plane labels: none of the other eight-cliques meets a given star in exactly two words, whereas each nonstar meets 40 eight-cliques in exactly two. The finite check is below.
+
+Consequently a metric automorphism acts on the 30 stars, and their overlap graph is exactly the connected bipartite nonincidence graph. This action is faithful because a word is the unique intersection of its two stars. A shore-preserving graph automorphism on points must be additive: their neighborhoods satisfy N(x+y)=N(x) △ N(y) for distinct nonzero x,y, since in F₂ evaluations add. The 15 neighborhoods distinguish points, so their symmetric differences force preservation of x+y, and setting the image of 0 to 0 gives a linear map. The plane action is then its dual. A shore switch adds at most a factor two; the exhibited duality attains it. Thus the metric group is exactly GL₄(F₂) extended by duality, of order 40,320.
+
+Append this to the first replay. The counts include each clique's size-eight intersection with itself; the size-two check does not depend on that convention.
+
+```js
+const words=[...V],where=new Map(words.map((w,i)=>[w,i]));
+const Ns=words.map(x=>words.reduce((m,y,j)=>pc(x^y)===12?m|(1n<<BigInt(j)):m,0n));
+const stars=Array(30).fill(0n);
+for(let i=0;i<30;i++)for(const j of G[i])stars[i]|=1n<<BigInt(where.get(L[i]|L[j]));
+const K=[];
+function cliques(R,P,X,n){
+ if(n>8)throw Error("larger clique");
+ if(!P&&!X){if(n===8)K.push(R);return;}
+ if(n+pc(P)<8)return;
+ let pivot=-1,score=-1;
+ for(let w=P|X;w;w&=w-1n){
+  const j=(w&-w).toString(2).length-1,k=pc(P&Ns[j]);
+  if(k>score){score=k;pivot=j;}
+ }
+ for(let w=P&~Ns[pivot];w;w&=w-1n){
+  const b=w&-w,j=b.toString(2).length-1;
+  cliques(R|b,P&Ns[j],X&Ns[j],n+1);P^=b;X|=b;
+ }
+}
+cliques(0n,(1n<<120n)-1n,0n,0);
+if(K.length!==240||stars.some(s=>!K.includes(s)))throw Error("cliques");
+for(const k of K){
+ const n=K.filter(l=>pc(k&l)===2).length;
+ if(n!==(stars.includes(k)?0:40))throw Error("intrinsic stars");
+}
 ```
