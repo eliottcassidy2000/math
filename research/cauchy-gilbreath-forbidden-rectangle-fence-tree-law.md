@@ -57,3 +57,17 @@ if(check(5,2,2)!==36)throw Error("check");
 ```
 
 See also [the exact named-prime edit law in the actual permutation charts](https://github.com/eliottcassidy2000/math/blob/4c961f153dec2cdf33994bfa86974b31d34d5fba/research/cauchy-gilbreath-optimal-fence-single-prime-edit-distributions.md). The rectangle proof reveals which independent draws survive enlargement of the forbidden region; it does not establish prime adjacency or Gilbreath's conjecture.
+
+## No holes in the joint support
+
+When f>0, let N=LV. Exactly the integer triples of sum N−1 in these intervals occur:
+```
+binom(n−b,r)−1 ≤ X ≤ N−b! binom(n−r,b);
+binom(n−r,b)−1 ≤ Y ≤ N−r! binom(n−b,r);
+0 ≤ Z ≤ N−L.
+```
+When f=0, X=Y=0 and Z=N−1.
+
+For X alone, fix the ordered placement of the b slots B, and the connected cross-R transposition graph generates every permutation of the other r+f rows. Thus the component count is b! binom(n−r,b), and similarly for Y. With X+Z only the unordered carrier set of B stays fixed, since Z permutes its B-labels, and with Y+Z only the image subset of R stays fixed. X+Y is connected: use X to set all values in R, then Y to set the remaining values. The Z component count is L.
+
+Apply [Riemann's one-cell Hall argument](https://github.com/eliottcassidy2000/math/blob/0f239acc68893e9aad05377ab2ffe8ea0abba56e/research/riemann-forbidden-cell-fence-exact-joint-support.md) to match the requested color slots to distinct positive spectral factors. The number of factors permitting a set of colors is the rank of the combined Laplacian, or N minus its number of components. The component counts just computed give exactly the displayed interval bounds; Hall therefore certifies every integer triple within them.
