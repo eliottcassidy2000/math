@@ -12,7 +12,7 @@ This extends the [one-erasure head/tail calculation](https://github.com/eliottca
 ```
 43r−56, 40r−53, 56r−78.
 ```
-The minimum maximum prime is respectively the (43r−71)-th prime above 55, the (40r−68)-th above 51, and the (56r−98)-th above 73.
+The minimum maximum prime is respectively the (43r−71)-th prime above 55, the (40r−68)-th above 53, and the (56r−98)-th above 73.
 
 ## Why saturation ends the search
 
