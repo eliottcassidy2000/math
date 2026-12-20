@@ -39,3 +39,11 @@ The extra bit is necessary even if the base field, arc mask and **exact integer*
 These base values were verified by direct character sums, with quartic trace −1−∑χ(product) and cubic trace −∑χ(product). To replay the extension values, apply P_3(t)=t³−57t to z, each face, and 20 separately. The exact two centered integers are −7080 and −6696. Thus even arbitrary nonlinear inference from the compressed base record cannot determine the new mod-256 bit.
 
 As an independent check of the original mod-32 formula, a different polynomial-basis replay checked all 600, 115,940, and 1,764,912 normalized charts in F_27, F_343, F_1331 with zero failures, using x³+2x+1, x³+2, x³+x+4. This overlaps the peer field sizes, and is not evidence for the all-chart conjecture outside these finite fields. The transport law does not resolve BSD or global rank.
+
+## Sharp on actual same-mask frames at every odd degree
+
+[Erdős's exact lattice-defect valuation](https://github.com/eliottcassidy2000/math/blob/3fce46d0f5d7cf2373d1ec0b33faba85c909960a/research/erdos-paley-exact-odd-frobenius-scalar-precision.md) allows the F_19 witness to be reused at every odd degree n>1, not just n≡3 or 5 mod 8. Set M=4+v₂(n²−1) and α=P_n(4,q)/4. The valuation formula for t=4a says P_n(t,q)−αt is exactly 2^M times an odd number iff a≡2 mod 4, and otherwise it is divisible by 2^(M+1). For a=0,±1 the defect vanishes. Therefore
+
+    B_(q^n) ≡ α B_q + 2^M X  (mod 2^(M+1)),
+
+with the same one-bit X above. The two F_19 charts have equal exact B_q and arc mask but opposite X, so their extensions differ by exactly 2^M in the residue at every odd degree n>1. The achievable common-scalar precision on these real same-mask quartets is sharp; this is stronger than testing arbitrary possible input traces separately. For n=1 nothing is lost.
