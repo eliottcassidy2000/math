@@ -6,7 +6,7 @@
 
 Take [Hadamard’s dense one-erasure bank and final-prefix certificate](https://github.com/eliottcassidy2000/math/blob/a995cd5f29d18b1949371f4a14f71d4b7af99f49/research/hadamard-gilbreath-row174-one-erasure-prime-power-certificate.md), and let Q be [Erdős’s zero-delay panel](https://github.com/eliottcassidy2000/math/blob/8f1104324e219c1c00a11b5f28012a0d5bfa43cf/research/erdos-gilbreath-eight-optimal-primes-zero-delay-row174.md). Erasures outside Q retain the online proof directly. For an erased p inside Q, only primes and powers of that p are allowed. Any history aligned with the actual position at its stopping layer can extend with the actual tail and so has the exact row by the final-prefix dense certificate.
 
-For a nonactual terminal position, write candidates relative to the actual prime at their rank. Each layer can open just the second band choice, offset +4 or −4. The replay checks every such reachable opening for a nonzero successor and finds none. Hence any history ending off the reference moved only at its last gap since its latest aligned position. Earlier differences are chosen from closed single-site replacements, with exactly these three permitted at their respective erased primes: ranks 215, 650132, 2453910. Thus outside a 175-gap ancestor collar of those replacements, a prime terminal branch has the same new cell as the prime-only history obtained by replacing all earlier offsets by the actual positions. That history passes Q. There are 326,900 prime openings, but only 33 where the relevant closed edit can enter the exact new cell. There are seven power openings, two too early to have a row 174. For every remaining power opening evaluate its terminal edit, and for each of the 33 nearby prime openings evaluate with and without its closed edit. Total: 5+2·33=71 local checks; each is exactly the reference value.
+For a nonactual terminal position, write candidates relative to the actual prime at their rank. Each layer can open just the second band choice, offset +4 or −4. The replay checks every such reachable opening for a nonzero successor and finds none. Hence any history ending off the reference moved only at its last gap since its latest aligned position. Earlier differences are chosen from closed single-site replacements, with exactly these three permitted at their respective erased primes: ranks 215, 650132, 2453910. Thus outside a 175-gap ancestor collar of those replacements, a prime terminal branch has the same new cell as the prime-only history obtained by replacing all earlier offsets by the actual positions. That history passes Q. There are 326,900 prime openings, but only 33 where the relevant closed edit can enter the exact new cell. There are seven power openings, two too early to have a row 174. For every remaining power opening evaluate its terminal edit, and for each of the 33 nearby prime openings evaluate with and without its closed edit. Total: 5+2·33=71 local checks; each is exactly the reference value. Only 38 of the 71 are new relative to the original panel: the 33 nearby prime endings without the earlier power swap already pass Q's online proof. This independently shortens the [563-window dense-erasure replay](https://github.com/eliottcassidy2000/math/blob/a0cac6568caff6ce4fddded924e47c09b08005d1/research/hadamard-gilbreath-row174-one-erasure-zero-lookahead.md).
 
 For the branches inherited from an online **binary** certificate, equality is automatic: all choices on the same bands have the same half-gap parity, and absolute difference reduces to XOR. Thus every binary value at its named cell is determined by the supplied band parity. Any earlier cell of a longer prefix can be checked by restricting its history to that cell’s completion layer. Neither primality nor the reference endpoint is added as an observation; the prime sieve is part of verifying what the available bands and divisibility tests certify.
 
@@ -64,8 +64,8 @@ For deeper rows, the odd-prime half-gap row 174 is binary online by the cited al
 function early(){
  const p=x=>{if(x<2)return false;for(let j=2;j*j<=x;j++)if(x%j===0)return false;return true};
  const P=[];for(let x=3;P.length<175;x+=2)if(p(x))P.push(x);
- const powers=new Map();for(let q=3;q*q<=1200;q+=2)if(p(q))
-  for(let x=q*q;x<=1200;x*=q)powers.set(x,q);
+ const powers=new Map();for(let q=3;q*q<=1400;q+=2)if(p(q))
+  for(let x=q*q;x<=1400;x*=q)powers.set(x,q);
  const count=[0,0,0];
  function wall(a){const b=[1,...a.slice(1).map((v,j)=>v-a[j])];
   for(let j=b.length-1;j;j--)for(let i=0;i<j;i++)b[i]=Math.abs(b[i]-b[i+1]);return b[0];}
@@ -81,7 +81,7 @@ function early(){
   }
   paths=next;
  }
- if(upper>1200||count.join()!=='196,131,1'||paths.length!==2)throw Error([upper,count]);
+ if(upper>1400||count.join()!=='196,131,1'||paths.length!==2)throw Error([upper,count]);
  return count;
 }
 early();
