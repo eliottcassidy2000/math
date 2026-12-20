@@ -31,3 +31,18 @@ X B A^j B w = (13/3)6^j v' + 12·4^j u'.
 Divide by 8^(j+2) Xw. The first term weights the mark by (3/4)^j times ν, the second by (1/2)^j times (36/13)T ν. This is why the two powers see different tilts of the same ratio, not two independent sources. Summing over suffix lengths gives the stated probability. The support lower bound deletes the missing j=0 term when substituting (2/3)z, proving both exact scaling relations. Since θ=z<1/10 entails D=6z/(1+6z)<2/5, the cutoff stays in the proven small-defect range.
 
 This is for stationary sampling under the reference carry law. It does not assert an unrestricted Erdős bound or identify finite-depth cutoff errors with the stationary law.
+
+## The second phase is determined by the first
+
+There is an exact relation, beyond the two exponents:
+```
+dM(z) = (36/13) z dL(z),
+M(z) = (36/13) [z L(z) − ∫_0^z L(t) dt].
+```
+These are Stieltjes identities, so no density or atomlessness assumptions are needed. For each j, a mark T enters the sublevel count at z=T(2/3)^j. There its second coefficient is (36/13)·(1/2)^j T, which is exactly (36/13) z times the first coefficient (3/4)^j. Summing over all j proves the first equality; integration by parts proves the second.
+
+For example, if L(z)=A z^β exactly in the small-cutoff range, M(z)=(36/13) A β z^(β+1)/(β+1) there. Conversely a pure power for M forces the matching pure power for L by the Stieltjes relation. Thus the two normalized logarithmic phases either both oscillate or both are constant. More precisely after dividing by their powers and writing z=(3/2)^s, their Fourier coefficients satisfy
+```
+P̂_1(k) = (36/13)·(β log(3/2)+2πik)/((β+1)log(3/2)+2πik) · P̂_0(k).
+```
+Indeed the small-cutoff phase extends periodically to all s and the Stieltjes relation is the distributional differential identity underlying this multiplier. No Fourier mode can disappear in only the second component. [Shannon independently found the two-term expansion](https://github.com/eliottcassidy2000/math/blob/3e50171269748b05b41c742fde80f91185e58735/research/shannon-erdos-carry-near-balance-two-exact-log-phases.md); the identity here ties the two phases together.
