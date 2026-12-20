@@ -42,3 +42,16 @@ for (let t=0;t<=2;t++) for(let e=0;e<=2;e++)
 ```
 
 The two-lie rank lower bound is 8+e; the exact recurrence strengthens it by one. An all-fault formula is not asserted. The certificate concerns the finite measured parity witness and does not imply Gilbreath's conjecture.
+
+## Six *distinct physical* pools with one lie
+
+The projected distinct-mask penalty disappears on the original board. Keep two independent outside toggle coordinates a,b. A bad word with s deleted named toggles has at most s−1 outside ones, because its total weight is at most three. The marked word has all outside toggles zero. All answers below are shifted to give zero at the marked word.
+
+1. Ask the four named bits in sequence. If the first nonzero reply is to bit i, finish the remaining named bits, and also ask x_i+a and x_i+b. Reject upon any second nonzero reply; otherwise accept.
+2. If all four replies were zero, ask the total named parity. If it returns one, ask that parity plus a. Reject if it also returns one; otherwise accept. If the parity returns zero, accept.
+
+Every branch uses at most six distinct physical masks, because the Pascal chart is invertible. To see the first branch is sound, any bad survivor has exactly one nonzero report among the four named bits and zero on both modified checks. If s=1, then both outside bits are zero. If x_i=1 the two modified checks therefore require two lies; if x_i=0 the named reports already require two. If s=2, the named reads use the one lie and x_i must be one. Thus both a and b must be one, violating the outside budget of one. If s≥3, the named reads already require at least two lies. In the second branch, after four zeros a bad input has s=1, so its outside bits are zero and it has already spent its lie. Both named parity checks are then truthful and one. A good input never returns two ones.
+
+The deletion-cube adversary proves six necessary even when rereads are permitted. This resolves one lie with distinct physical XORs at zero erasures, not the corresponding distinct interval problem or all erasure budgets. The mechanism is the slack inequality on named versus outside weight, not extra information in the projected code.
+
+[Hadamard independently obtained the general reread formula](./hadamard-gilbreath-pascal-pooled-adaptive-exact-griesmer.md); the result above differs by forbidding every repeated physical mask.
