@@ -134,3 +134,42 @@ const out=calc(Array.from({length:15},(_,i)=>i+1).flatMap(i=>[i,i<<8]));
 if(out.W!==13)throw Error("incidence optimum");
 console.log(JSON.stringify(out));
 ```
+
+## The extra attempt saves one incidence; short pairs cost one extra span
+
+In the separated-window model with distinct XORs and one lie, the exact incidence frontier is **(7 attempts, 13 incidences)** and **(8 attempts, 12 incidences)**. More attempts cannot lower incidence to 11: each read costs at least one, so checking 11 incidences with 11 attempts already covers every policy of incidence at most 11. The eight-attempt upper bound also agrees with [Kaczynski's separated contiguous tree of total span twelve](./gilbreath-pascal-rise-clock-one-lie-distinct-local-feedback.md).
+
+There is also a separation within the seven-attempt span budget. [Euclid found total span 15 at width at most three](./euclid-gilbreath-two-window-width-three-pooled-noise.md) when arbitrary XORs in the short span are allowed. Requiring each XOR to have at most two sites raises that number to **16**, while still attaining seven attempts and thirteen raw incidences. This follows by using the same weighted recursion above, replacing popcount by max−min+1 and restricting the bank to local singletons and pairs of width at most three.
+
+The following incidence replay skips a query if every remaining candidate has its honest marked answer: its agreement branch adds no information, and that branch alone can be kept. If the remaining attempt/charge budget is no larger than the sum of the marked and some bad input's remaining lie budgets, an adversary can split disagreements to keep both alive. These are safe pruning steps.
+
+```js
+
+const p=x=>{let s=0;while(x){x&=x-1;s++}return s;};
+const transform=x=>{let a=0;for(let i=0;i<12;i++){let y=0;for(let j=i;;j=(j-1)&i){y^=x>>j&1;if(!j)break}a|=y<<i}return a;};
+const actual=(1<<1)|(1<<2)|(1<<3)|(1<<11);
+const x=[0];for(let z=0;z<4096;z++)if(p(z)<4)x.push(transform(z^actual));
+const ALL=(1n<<BigInt(x.length))-1n;
+function calc(qs,n){
+ let inc=qs.map(q=>x.reduce((a,v,i)=>a|(BigInt(p(q&v)%2)<<BigInt(i)),0n)),seen=new Map();
+ function f(B,C,U,n,W){
+  if(!(B&1n)||!(B&~1n))return true;
+  if(Math.min(n,W)<=Number(!!(C&1n))+Number(!!(C&~1n)))return false; n=Math.min(n,W);
+  let k=[B,C,U,n,W].join('/');
+  if(seen.has(k))return seen.get(k)>=0;
+  for(let i=0;i<qs.length;i++)if(!(U>>BigInt(i)&1n)){
+   const m=inc[i];if((B&m)===0n)continue;const a=ALL^m,u=U|(1n<<BigInt(i)),w=p(qs[i]);if(w>W)continue;
+   if(f((B&a)|(C&m),C&a,u,n-1,W-w)&&f((B&m)|(C&a),C&m,u,n-1,W-w)){seen.set(k,i);return true}
+  }
+  seen.set(k,-1);return false;
+ }
+ for(let W=11;W<=12;W++)if(f(ALL,ALL,0n,n,W)){
+  function tree(B,C,U,n,W){if(!(B&1n)||!(B&~1n))return B&1n?"good":"bad";n=Math.min(n,W);let i=seen.get([B,C,U,n,W].join('/'));if(i===undefined)throw Error('tree');let m=inc[i],a=ALL^m,u=U|(1n<<BigInt(i)),w=p(qs[i]);return [qs[i],tree((B&a)|(C&m),C&a,u,n-1,W-w),tree((B&m)|(C&a),C&m,u,n-1,W-w)]}
+  return {n,W,visited:seen.size,tree:tree(ALL,ALL,0n,n,W)};
+ }
+ return {failed:true,visited:seen.size};
+}
+
+const bank=Array.from({length:15},(_,i)=>i+1).flatMap(i=>[i,i<<8]);
+for(const n of [11,8]){const r=calc(bank,n);if(r.W!==12)throw Error("frontier");console.log(JSON.stringify(r));}
+```
