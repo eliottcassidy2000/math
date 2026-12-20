@@ -6,11 +6,11 @@ The [cyclic witness at 27](https://github.com/eliottcassidy2000/math/blob/857b1a
 |---|---|---:|
 | The 24-lane Piret-trade witness | Add any two distinct unused lanes | 3 |
 | Euler's 25-lane intermediate Piret-trade bank | Add any one unused lane | 2 |
-| Any of the 12 cyclic 27-lane banks at distance six | Drop two lanes, insert one, allowing any rebasing | 2 |
+| Any of the 12 cyclic 27-lane banks at distance six | Drop two lanes, insert one, allowing any rebasing | 4 |
 
 The first check strengthens [Weil's fixed-basis repair test](https://github.com/eliottcassidy2000/math/blob/562c036e3e27df0d5d9e1bf20cbf3ddf74255cc0/research/weil-elliptic-24-lane-fifth-erasure-collision-and-repair.md). Among the \(\binom{487}{2}=118341\) augmentations of the displayed 24-lane witness, the eligible-rank counts for 0,1,2,3 are **110317, 7137, 870, 17**. On the 25-lane parent they are **387, 97, 2, 0**. The parent and final columns are taken from [the Piret trades](https://github.com/eliottcassidy2000/math/blob/25b866cb4d79d3077ca0d7ae834eede11db4844d/research/elliptic-four-erasures-24-second-piret-trade.md); the exact same first histogram results in either basis.
 
-The last check strengthens [Heraclitus's fixed-basis cyclic trades](https://github.com/eliottcassidy2000/math/blob/5adb26a4fe83693e22c07ca4a6201dbd5d5d7ead/research/heraclitus-elliptic-five-erasure-no-25-lane-gram-rank.md). It covers all 4,212 deletion pairs in 468 cyclic orbit representatives. Of these, 402 pass the necessary ambient-distance pretest. Across their remaining ambient-compatible insertions (including reinserting one deleted column), the eligible-rank counts for 0,1,2 are **61666, 4588, 12**. In these counts, different move descriptions can produce the same final bank, and the cyclic orbit representatives are not canonical final-bank isomorphism types.
+The last check strengthens [Heraclitus's fixed-basis cyclic trades](https://github.com/eliottcassidy2000/math/blob/5adb26a4fe83693e22c07ca4a6201dbd5d5d7ead/research/heraclitus-elliptic-five-erasure-no-25-lane-gram-rank.md). It covers all 4,212 deletion pairs in 468 cyclic orbit representatives. Across the 152,256 ambient-compatible insertions (including reinserting one deleted column), the eligible-rank counts for 0,1,2,3,4 are **48630, 80994, 20334, 2292, 6**. This independently agrees with [Hadamard's rank ceiling](https://github.com/eliottcassidy2000/math/blob/b1d4e5859c008b4108ce6be6dd5fe935a99fe9e6/research/hadamard-elliptic-five-erasure-cyclic-26-rebasing-obstruction.md). In these counts, different move descriptions can produce the same final bank, and the cyclic orbit representatives are not canonical final-bank isomorphism types.
 
 ## Reduction to eligible rows, not bases
 
@@ -27,8 +27,8 @@ const text=console.log;
 
 const C=[274,417,262,280,288,448,128,9,18,40,80,37,75,98,196,81,46,5,2,152,160,132,17,332];
 const P=[310,122,228,140,8,48,64,128,256,29,329,403,67,129,309,91,197,141,32,20,364,170,272,322,386,34];
-const pc=new Uint8Array(8192);for(let i=1;i<pc.length;i++)pc[i]=1+pc[i&(i-1)];
-const wt=x=>pc[x&8191]+pc[(x>>>13)&8191];
+const pc=new Uint8Array(16384);for(let i=1;i<pc.length;i++)pc[i]=1+pc[i&(i-1)];
+const wt=x=>pc[x&16383]+pc[(x>>>14)&16383];
 const U=Array.from({length:511},(_,i)=>i+1);
 const rank=S=>{let b=[];for(let a of S){while(a&&b[31-Math.clz32(a)])a^=b[31-Math.clz32(a)];if(a)b[31-Math.clz32(a)]=a;}return b.filter(Boolean);};
 function test(B,k){
@@ -92,6 +92,6 @@ for(let q=0;q<Q.length;q++){
   }
  }
 }
-const out={tested,valid,hist,best};text(out);if(tested!==468||valid!==402||String(hist)!=="61666,4588,12,0,0,0,0,0,0,0")throw Error("trade counts");
+const out={tested,valid,hist,best};text(out);if(tested!==468||valid!==468||String(hist)!=="48630,80994,20334,2292,6,0,0,0,0,0")throw Error("trade counts");
 
 ```
