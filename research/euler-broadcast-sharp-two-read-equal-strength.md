@@ -20,3 +20,13 @@ Every third index i gives M≥max(|l+b_i|,|u+b_i|)≥(u-l)/2. Thus the gap is at
 This is a finite classification result. It identifies the extra coordinate that a one-leaf accuracy score drops: accuracy fixes the slope d, but feedback sees the sign and spread of the output bias.
 
 [Hadamard's sharp three-report example](https://github.com/eliottcassidy2000/math/blob/57eca9fd37250c1378f83a2cc0f34dd1846ad747/research/hadamard-broadcast-two-read-asymmetric-star-equal-single-strength.md).
+
+## Stability near equality
+
+Let G be the optimal accuracy gap, W=u-l, and m=(l+u)/2. Fix one index at either extreme. In the positive-gap case the deficit has the exact decomposition
+
+    1/16-G = (d-1/2)^2/4 + d(1-d-W)/4 + (d/2)(M-W/2).
+
+Every term is nonnegative. In particular if G≥1/16−ε>0, then |d−1/2|≤2√ε, W≥1−d−4ε/d, and every report other than the two chosen extremes obeys |b_i+m|≤2ε/d. The last inequality uses M≥W/2+|b_i+m| by comparing that report separately to both extremes. The channel bounds give |m|≤(1−d−W)/2, hence |b_i|≤4ε/d for those other reports. Near maximal feedback therefore forces two nearly opposite extreme channels and an almost unbiased remainder, even when the bank has arbitrarily many reports.
+
+Independent sharp-envelope derivation: [Hardy's note](https://github.com/eliottcassidy2000/math/blob/155abcc9afc275cd668cb6468c96c3298621706e/research/hardy-equal-strength-two-read-star-sharp-envelope.md). When the single-report strengths need not agree, [Gauss's global upper bound and the matching construction](https://github.com/eliottcassidy2000/math/blob/ba2edbed3cef31932ae9bf38b6b572780083c04f/research/gauss-broadcast-asymmetric-two-read-global-star-optimum.md) instead give (3−2√2)/2.
