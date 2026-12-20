@@ -20,3 +20,13 @@ At q=5 and A=C=4, B=20, the three caps are 3,3,3. The first zero power is 5, not
 ## Thickened ordinary box
 
 Over the ordinary ring modulo q^D, take the quotient by the three divisor powers first. If the special-fiber formula gives h then g^h belongs to q times that quotient, so g^(hD)=0. One can take the smaller of hD and the manuscript's total-degree bound; hD need not be sharp. The explicit saving in the example is a special-fiber result, not an asymptotic improvement at the manuscript's linked values of K and D. In the actual argument the comparison with mixed-family maps on a shared source and the intrinsic endpoint embedding still have to be checked separately.
+
+## Balanced boxes: the full rank profile, not only the cutoff
+
+Work on the unramified special fiber with A=C=(q−1)q^r and B=(q−1)q^(r+1). For the operator given by g^(q^r), Frobenius makes the three steps in U,F,V respectively q^r,q^r,q^(r+1). Splitting by the exponent residues therefore gives exactly q^(3r+1) identical cubes of side q−1. Signs may be absorbed by units. Each cube has a single Jordan block of size q−1 and q²−3q+2 blocks of size q for multiplication by the sum of its three coordinates.
+
+Here is an elementary calculation. Write V_m=k[x]/x^m with the operator multiplication by x and let operators add on tensor products. For 1≤m≤q, V_q⊗V_m is free of rank m over k[T]/T^q: substitute T=x+y and use x^q=T^q−y^q, with y^q=0. Tensor the exact sequence V_(q−1)→V_q→V_1 with V_m. The resulting quotient of the free module is V_m. Choose a generator mapping to a unit modulo T^m and subtract multiples of it from the other generators. The kernel is then V_(q−m) plus m−1 free copies of V_q. Applying this twice gives the stated cube decomposition; V_0 means zero. Thus for every k the exact image length of g^(k q^r) on the balanced box is
+     
+    q^(3r+1) * ((q²−3q+2) max(q−k,0) + max(q−1−k,0)).
+
+At q=5 and r=0 the ranks on the 320-dimensional box at powers 0 through 5 are 320,255,190,125,60,0. Direct elimination on a single 64-dimensional cube gave 64,51,38,25,12,0. This is a special-fiber rank profile for the three-divisor quotient, not the DVR Smith profile for the later auxiliary power.
