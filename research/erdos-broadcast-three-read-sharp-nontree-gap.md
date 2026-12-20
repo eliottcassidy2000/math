@@ -31,3 +31,9 @@ But t−v≤1. To see it, condition on X=1,Y=−1; the conditional root mean as 
 for some c from the two remaining triple coefficients. Evaluate at the two opposite sign pairs maximizing and minimizing the linear part. The c-term is the same in both, and their difference is 2(t−v). Both conditional means lie in [−1,1], proving the bound. Hence δ≤1/3, or gain ≤1/12. The argument applies to any finite number of available signs, since the four queried names retain the same marginal assumptions.
 
 The structural distinction from a tree is in the third moments: the model can have an agreement-favored positive triple coefficient and a disagreement-favored negative coefficient despite all four marginal strengths being identical. A tree with nonnegative correlations after sign gauging cannot realize that pattern.
+
+## Nonnegative triple coefficients still permit a sharp gain
+
+Even requiring all root-labeled triple moments to be nonnegative does not recover a tree. In the same uniform-observation model the sharp gain with this extra restriction is **1/44**. To get the upper bound, the preceding inequalities give 2δ≤a−v and t≥a+δ. Since v≥0, a≥2δ. At the all-positive observation word the conditional root mean is at least 4a+t+v≥5a+δ≥11δ: the two other triple coefficients are nonnegative. This mean cannot exceed 1.
+
+Equality is attained by g=(2/11)(X+Y+Z+W)+(3/11)XYZ, whose absolute value is at most 1 by the triangle inequality. The best fixed triple has success 7/11; the adaptive policy reading Z on agreement and W otherwise has success 29/44. Scaling either sharp example's conditional mean by any constant below one gives full joint support with gains arbitrarily close to the respective sharp values.
