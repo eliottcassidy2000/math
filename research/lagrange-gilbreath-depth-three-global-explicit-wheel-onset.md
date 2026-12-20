@@ -15,7 +15,7 @@ The residue-zero depth-three graph has 1,211 vertices and 968 edges. Its only no
 
 An edge of displacement d has reduced charge 6d−35, between −29 and 19. All cycles have nonnegative charge by the exact cycle density, and each cyclic SCC has a 105-displacement zero-charge lap. On a simple cycle the total displacement is a positive multiple of 105, at most 9·61 and hence at most 525. Every positive cycle charge is a multiple of 35. In a walk avoiding all critical vertices (vertices on zero-charge cycles), erased simple cycles therefore cost at least their total displacement divided by 15.
 
-For an endpoint pair with a cyclic route, take Q to be least charge of any path via a vertex on a zero-charge **105** lap. The least charge via any critical vertex is the same: if a particular zero cycle has larger length, the depth-three cycle census gives a 105 lap at each vertex on an optimal simple cycle. Equivalently one may use the zero-cycle vertices directly in the depth-three within-component transfer; its 105 clock has no wrap bit. Then −29s≤Q≤38s. For the upper bound concatenate two charge-minimizing simple paths (break charge ties by displacement), each at most s edges. This representative has displacement at most 18s and can be lengthened by 105 at the lap. Any walk avoiding critical vertices and having displacement D has charge at least −29s+(D−9s)/15, by cycle erasure. Consequently at
+For an endpoint pair with a cyclic route, take Q to be least charge of any path via a vertex on a zero-charge **105** lap. The least charge via any critical vertex is the same: if a particular zero cycle has larger length, the packed shortest-return replay below verifies a 105 lap at **every** critical vertex: the respective component counts are 18,18,29,29. Choose shortest displacement among equal charges; packing is exact because a simple return in these components has displacement below 10,000. Then −29s≤Q≤38s. For the upper bound concatenate two charge-minimizing simple paths (break charge ties by displacement), each at most s edges. This representative has displacement at most 18s and can be lengthened by 105 at the lap. Any walk avoiding critical vertices and having displacement D has charge at least −29s+(D−9s)/15, by cycle erasure. Consequently at
 ```
 T = 9s + 15·67s = 70,980
 ```
@@ -53,5 +53,23 @@ for(const [x,L]of G)for(const [y]of L)if(id.get(x)!==id.get(y))E[id.get(x)].add(
 const memo=[];
 function dp(i){return memo[i]??(memo[i]=blocks[i].length+Math.max(0,...[...E[i]].map(dp)));}
 if(G.size!==1211||Math.max(...blocks.map((_,i)=>dp(i)))!==71)throw Error('weighted condensation');
+// In each recurrent component detect all zero-charge vertices and
+// certify their shortest zero-charge circuit has displacement 105.
+const counts=[];
+for(const B of groups){
+ const a=B.states,n=a.length,I=new Map(a.map((x,i)=>[x,i]));
+ const P=Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>i===j?0:1e10));
+ for(const [x,y,d] of B.edges)P[I.get(x)][I.get(y)]=Math.min(P[I.get(x)][I.get(y)],(6*d-35)*10000+d);
+ for(let k=0;k<n;k++)for(let i=0;i<n;i++)for(let j=0;j<n;j++)
+  P[i][j]=Math.min(P[i][j],P[i][k]+P[k][j]);
+ let c=0;
+ for(const x of a){
+  const v=Math.min(...B.edges.filter(e=>e[0]===x).map(([u,y,d])=>(6*d-35)*10000+d+P[I.get(y)][I.get(u)]));
+  if(v<10000){if(v!==105)throw Error('critical displacement');c++;}
+ }
+ counts.push(c);
+}
+if(counts.sort((a,b)=>a-b).join()!=='18,18,29,29')throw Error('critical vertex census');
+
 ```
 This is an exact transfer in the two-wheel model, not a prime-attainment claim.
