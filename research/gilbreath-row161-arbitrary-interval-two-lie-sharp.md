@@ -1,6 +1,6 @@
 # Even exact interval sums need nine attempts against two wrong answers
 
-For the actual two-million-gap row-161 certificate, with the ten inherited tests fixed and no raw gap or endpoint read, the [seven-cut strategies](https://github.com/eliottcassidy2000/math/blob/1e39fcc500f8b2ae16694775a2b9574b139239b6/research/gilbreath-two-million-seven-cut-adaptive-mixed-faults.md) need **nine attempts for two wrong answers** and **eight attempts for one wrong answer plus two announced erasures**. With **two wrong answers plus one announced erasure**, the sharp budget is **ten attempts**. These are now lower bounds even allowing arbitrary interval endpoints anywhere on the tape and allowing every answer to return the **whole exact integer interval sum**. The upper bounds still use only bits. The no-reread rule is physical, so two distinct intervals of the same response type may both be asked.
+For the actual two-million-gap row-161 certificate, with the ten inherited tests fixed and no raw gap or endpoint read, the [seven-cut strategies](https://github.com/eliottcassidy2000/math/blob/1e39fcc500f8b2ae16694775a2b9574b139239b6/research/gilbreath-two-million-seven-cut-adaptive-mixed-faults.md) need **nine attempts for two wrong answers** and **eight attempts for one wrong answer plus two announced erasures**. With **two wrong answers plus one announced erasure**, or **one wrong answer plus three announced erasures**, the sharp budget is **ten attempts**. These are now lower bounds even allowing arbitrary interval endpoints anywhere on the tape and allowing every answer to return the **whole exact integer interval sum**. The upper bounds still use only bits. The no-reread rule is physical, so two distinct intervals of the same response type may both be asked.
 
 ## Global witness table rather than a restriction on queries
 
@@ -12,7 +12,7 @@ Subtract the true tape's reference sum from each answer. On this witness family 
 
 The state stores the bad tapes that have used zero, one, or two wrong reports; the remaining lies allowed for the marked true tape; remaining announced erasures; unused probe capacity; and remaining attempts. On a truthful class keep the corresponding candidate slice, and on a different class promote its lie count by one. For exact reports, keep all actual numeric response classes and one extra empty class (any numeric answer outside those classes). Once the marked true tape is impossible, reject. Once the bad set is empty, certify. With a true-tape budget of a more lies, a bad tape allowing b more, and e erasures left, at least a+b+e+1 attempts are necessary to distinguish those two jointly feasible hypotheses. This holds even adaptively: erase up to e distinguishing answers and split up to a+b remaining disagreements between the two transcripts. An interval with constant zero on all remaining bad tapes can be skipped since the honest zero branch preserves the ambiguity and consumes an attempt.
 
-The exhaustive search rules out depth seven for one wrong plus two erasures, depth eight for two wrong answers, and depth nine for two wrong answers plus one erasure, with respectively 1,860, 115,216, and 23,460 nonterminal cache misses in this implementation. The seven-cut bit strategies attain the next depths: for the last case, the additional upper replay below runs the previously published bit recurrence with two lies and one erasure. This closes the gap between the earlier four-witness relaxation (which allowed depth eight for two wrong answers) and the actual 52-tape witness geometry. The extra obstruction is not resolved by returning a more precise sum. This is a marked finite row-161 guarantee, not a universal optimal observer for later prefixes.
+The exhaustive search rules out depth seven for one wrong plus two erasures, depth eight for two wrong answers, and depth nine in both of the ten-attempt regimes, with respectively 1,860, 115,216, 23,460, and 555,778 nonterminal cache misses in this implementation. The seven-cut bit strategies attain the next depths: for both ten-attempt cases, the additional upper replay below runs the previously published bit recurrence at the corresponding budgets. This closes the gap between the earlier four-witness relaxation (which allowed depth eight for two wrong answers) and the actual 52-tape witness geometry. The extra obstruction is not resolved by returning a more precise sum. This is a marked finite row-161 guarantee, not a universal optimal observer for later prefixes.
 
 ```js
 const audit = ()=>{
@@ -51,15 +51,15 @@ function w(b0,b1,b2,a,e,u,t){
 }
 return [w(full,0n,0n,L,E,U,D),calls];
 }
-const r=[];for(const [l,e,d] of [[1,2,7],[2,0,8],[2,1,9]]){const x=[l,e,d,run(l,e,d)];r.push(x);}
+const r=[];for(const [l,e,d] of [[1,2,7],[2,0,8],[2,1,9],[1,3,9]]){const x=[l,e,d,run(l,e,d)];r.push(x);}
 return {probes:T.length,r};
 };
-if(JSON.stringify(audit())!=='{"probes":36,"r":[[1,2,7,[false,1860]],[2,0,8,[false,115216]],[2,1,9,[false,23460]]]}')throw Error("global interval budgets");
+if(JSON.stringify(audit())!=='{"probes":36,"r":[[1,2,7,[false,1860]],[2,0,8,[false,115216]],[2,1,9,[false,23460]],[1,3,9,[false,555778]]]}')throw Error("global interval budgets");
 ```
 
 Archive parallels: [toothpick partner clocks](https://github.com/eliottcassidy2000/math/blob/22ffa118bd9bea634c404c628512398608c294e9/research/gauss-toothpick-partner-clocks-four-vertex-hamilton-family.md) distinguish a recorded partner from a phase, [physical Petersen wiring](https://github.com/eliottcassidy2000/math/blob/22ffa118bd9bea634c404c628512398608c294e9/research/hardy_petersen_physical_hamilton_cycles_vs_singer_20261213.md) does not identify a named edge with a group operation, and [Moore hidden-owner reads](https://github.com/eliottcassidy2000/math/blob/22ffa118bd9bea634c404c628512398608c294e9/research/moore57-latin-hidden-owner-pairs-sharp-mixed-reads.md) likewise compare coarse and fine observers on the same physical witness bank.
 
-Additional seven-cut upper replay (two lies, one erasure):
+Additional seven-cut upper replay (two lies plus one erasure, or one lie plus three erasures):
 
 ```js
 const upper = ()=>{
@@ -77,7 +77,7 @@ function calc(L,E){for(let d=0;d<=12;d++){const seen=new Map();function ok(s,a,b
  seen.set(key,yes);return yes;}
  if(ok(ALL,0,0,MAX,E,d))return d;
  }return null;}
-const a=[];for(const [l,e] of [[2,1]]){const x=[[l,e],calc(l,e)];a.push(x);}return {states:R.length,min:Math.min(...R.slice(1).map(pop)),a};
+const a=[];for(const [l,e] of [[2,1],[1,3]]){const x=[[l,e],calc(l,e)];a.push(x);}return {states:R.length,min:Math.min(...R.slice(1).map(pop)),a};
 };
-if(upper().a[0][1]!==10)throw Error('upper');
+if(upper().a.some(([,d])=>d!==10))throw Error('upper');
 ```
