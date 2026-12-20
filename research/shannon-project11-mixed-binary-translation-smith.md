@@ -32,4 +32,4 @@ F(t,d)=min(F(t−1,d), w_t+F(t−2,d−1))
 ```
 with F(t,0)=0 and impossible counts assigned infinity. Thus the full profile costs O(m²) scalar min-plus operations and never requires testing approximate determinants.
 
-At a=b=1,N=4 the determinant has valuation 4 and the inverse's largest denominator valuation is 3, so the list is 1,3. When a=b=1,N=5 the path rule gives 1,2,4: diagonal weights 2,2,3 and superdiagonal weights 1,2 give successive optimal minor costs 1,3,7. These are exact finite lattice obstructions, not rank or Frobenius-gluing claims.
+At a=b=1,N=4 the determinant has valuation 4 and the inverse's largest denominator valuation is 3, so the list is 1,3. When a=b=1,N=5 the path rule gives 1,3,3: diagonal weights 2,2,3 and superdiagonal weights 1,3 give successive optimal minor costs 1,4,7. These are exact finite lattice obstructions, not rank or Frobenius-gluing claims.
