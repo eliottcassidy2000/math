@@ -38,4 +38,17 @@ let C=1,H=0,W=[];for(let t=1;t<=M+1&&H<M;t++){let D=Math.min(M,C+buy(B,C,M-C));l
 console.log(costs(15,8));
 ```
 
+## Fixed query count gives iterated-log generator savings
+
+Fix t, let p tend to infinity, and write log^(t) for t-fold composition of the natural logarithm. Then the minimum generator cap for t exact-probability queries is asymptotic to
+
+    t=1:   (6/π²) p (log p)²;
+    t>=2:  (24/π²) p (log^(t) p)².
+
+This is a fixed-t statement; it does not control the regime where t grows with p. It extends [the one-query partition asymptotics](https://github.com/eliottcassidy2000/math/commit/2038ee95598dc4bd7b250dca9cf0b2b46ac09dd0).
+
+Write κ=3/(2π²). By the [Hardy–Ramanujan partition asymptotic](https://ramanujan.sirinudi.org/Volumes/published/ram36.html), the r-th cheapest nonempty partition has weight asymptotic to κ(log r)², and their cumulative cost is asymptotic to κ r(log r)². If every outcome has C slots, the greedy purchase of n slots costs C times the cumulative weight at n/C, up to one partially filled outcome. Thus, as B/C tends to infinity, buy(B,C) is asymptotic to B/[κ(log(B/C))²]. This follows by substituting (1±ε) times that expression into the cost and noting that log(n/C) is asymptotic to log(B/C).
+
+In the ordinary recurrence C_0=1, so C_1 is asymptotic to B/[κ(log B)²]. At each next fixed depth the previous C is lower order than the new buy term, and log(B/C) is asymptotic to twice the next iterated logarithm of B. Hence C_t is asymptotic to B/[4κ(log^(t) B)²] for t>=2. The harmonic state changes capacity by at most one: H_t≤C_t by deleting the harmonic candidate, while the harmonic-zero strategy gives H_t≥C_t−1 inductively. Truncation at M does not change the first crossing of M, or use a target partition larger than the available quartic supply. Inverting the growth relation at M=(p−1)/2 and multiplying B by eight gives the displayed constants. The factor four in the later-query constant comes specifically from log((log^(t−1) B)²), not from the harmonic exception.
+
 Archive ledger: [scaffold Burnside packing](https://github.com/eliottcassidy2000/math/commit/6e85ac32e58e41d8a84f62121d03547ebc7e4981) illustrates why partition multiplicities matter; [marked Jordan seams](https://github.com/eliottcassidy2000/math/commit/b12a84fc2d29d06a776cfda8f922e79f9e2f1f64) keep rank-drop positions; [Sudoku's adaptive no-reread tree](https://github.com/eliottcassidy2000/math/commit/2fed35df560b77b572bc8b4c0a8b9b4f33392991) distinguishes branch capacities from a fixed partition into tests. The correspondences concern named finite readouts, not prime adjacency.
