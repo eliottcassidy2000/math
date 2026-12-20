@@ -60,3 +60,41 @@ console.log("six reversal-pairs strictly ordered at every later wheel");
 - [July maximum-gap stochastic dominance failure](https://github.com/eliottcassidy2000/math/commit/a3d2d7b1ce869a35bc94c10cb39d46b9e28f2afc): test every tail before treating an average ranking as a distribution ranking.
 - [June seven-sector moment dual](https://github.com/eliottcassidy2000/math/commit/c53fa7b55ff09d8b193ff9a8b566ffc35f410f75): use a family of small test functions, here clipped counts instead of a moment polynomial.
 - [June absolute-convergence boundary and Abel summation](https://github.com/eliottcassidy2000/math/commit/8d9999211ad109d19f2c0bcb2575021652c84f7b): replace raw sign checks by prefix-sum checks; the wheel uses an exact finite version and no convergence claim.
+
+## Joint admission and coverage: the actual record's shape takes first place at 37,547
+
+[Euler counted](https://github.com/eliottcassidy2000/math/blob/5e30e61cc8f50601729076806ce789a80a762e7e/research/euler-gilbreath-cap-seven-density-vs-guard.md) marked-compatible phases before conditioning. Multiplying by conditional guard success, or directly keeping **unnormalized** counts, gives a different ranking. Index the six displayed words by 0 through 5. From 110 through the first takeover the exact descending order changes at these primes:
+    
+    110       0 2 1 5 4 3
+    241       0 2 5 1 4 3
+    1,381     0 5 2 1 4 3
+    37,547    5 0 2 1 4 3
+
+Shape 5 stays first at every later cutoff. This is a joint uniform CRT density, not a prime count. Common prime factors in the full wheel denominator cancel.
+
+To certify permanence, at 37,547 let D_j be the difference between the unnormalized phase counts with j holes, comparing shape 5 against one competitor. The exact check below gives strictly positive total and positive double prefixes `sum_(j≤t) (t+1−j) D_j` for every t≤17. Any future complete-coverage probability g(j) is convex and decreasing in j by the label argument above. On the finite support a nonnegative decreasing convex sequence is a nonnegative combination of the constant function and the functions `max(t+1−j,0)`: subtract its last value and express its decreasing downward increments by their successive drops. The joint density difference is thus positive for every future wheel.
+
+Append this to the replay above:
+
+```js
+let A=laws.map(x=>x.a.slice()), prev="", C=[];
+const prime=n=>{for(let d=2;d*d<=n;d++)if(n%d===0)return false;return true;};
+for(let p=110;p<=37547;p++){
+ if(p!==110&&!prime(p))continue;
+ if(p!==110){const q=BigInt(p-13);
+  A=A.map(a=>a.map((v,j)=>v*(q-BigInt(j))+(a[j+1]??0n)*BigInt(j+1)));
+ }
+ const r=A.map((a,i)=>[a[0],i]).sort((x,y)=>x[0]>y[0]?-1:x[0]<y[0]?1:0).map(x=>x[1]).join("");
+ if(r!==prev){C.push([p,r]);prev=r;}
+}
+if(JSON.stringify(C)!==JSON.stringify([[110,"021543"],[241,"025143"],[1381,"052143"],[37547,"502143"]]))throw Error("crossings");
+for(let k=0;k<5;k++){
+ let c=0n,s=0n;
+ for(let j=0;j<=17;j++){
+  c+=(A[5][j]??0n)-(A[k][j]??0n);
+  s+=c;if(s<=0n)throw Error("double prefix");
+ }
+ if(c<=0n)throw Error("total");
+}
+console.log(C);
+```
