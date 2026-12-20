@@ -5,7 +5,7 @@
 1/4                       if u=v=1,
 1/2 − 1/(6uv)             if u≠v.
 ```
-The error is O_{u,v}(1/d). For example the 1:2 ray gives 5/12, and the 2:3 ray gives 17/36. This is not a claim about nearby but nonproportional shores; [Riemann's consecutive shores](https://github.com/eliottcassidy2000/abstract-structures/blob/e1f9f791aa3c9ebe593a10afb6f8ac3a20bb80a5/abstract-concepts/erdos-page-spread-consecutive-shores-two-thirds.md) have a different phase relation.
+The error is O_{u,v}(log(2d)/d). For example the 1:2 ray gives 5/12, and the 2:3 ray gives 17/36. This is not a claim about nearby but nonproportional shores; [Riemann's consecutive shores](https://github.com/eliottcassidy2000/abstract-structures/blob/e1f9f791aa3c9ebe593a10afb6f8ac3a20bb80a5/abstract-concepts/erdos-page-spread-consecutive-shores-two-thirds.md) have a different phase relation.
 
 ## Phase distribution
 
@@ -13,7 +13,7 @@ Write a=h·duv+j with 0≤h<d, 0≤j<duv. Put z=j/(duv). Then the phases used in
 ```
 t=(h+z)/d,     x={v z},     y={u z}.
 ```
-Thus z is uniform in the limit and t is independent and uniform. For fixed x,y the allowed t-length for width two is min(x,y) if x+y>1 and 1−max(x,y) if x+y<1, by [the exact rectangular tests](https://github.com/eliottcassidy2000/math/blob/a25f03e3c7c311c0b03cf9a4b06ec03ed76b30ec/research/hardy-erdos-rectangular-omission-six-inequality-spread-classifier.md). Their sum as a single function is (1−|x−y|+|x+y−1|)/2. On the finitely many z intervals on which x,y are affine, the phase boundaries are straight lines in (z,t), or isolated z-values because x+y has positive slope. Each exact test differs from the limiting inequalities only in strips of width O_{u,v}(1/d) around these lines (and t=0,1), using the balanced quota rounding of at most one. The rectangular mesh crosses only O_{u,v}(d) cells along those strips and boundaries, out of d²uv total. This proves the error estimate and reduces the limiting density to
+Thus z is uniform in the limit and t is independent and uniform. For fixed x,y the allowed t-length for width two is min(x,y) if x+y>1 and 1−max(x,y) if x+y<1, by [the exact rectangular tests](https://github.com/eliottcassidy2000/math/blob/a25f03e3c7c311c0b03cf9a4b06ec03ed76b30ec/research/hardy-erdos-rectangular-omission-six-inequality-spread-classifier.md). Their sum as a single function is (1−|x−y|+|x+y−1|)/2. On the finitely many z intervals on which x,y are affine, the phase boundaries are straight lines in (z,t), or isolated z-values because x+y has positive slope. The comparisons between t and x or y differ from the limiting ones only in strips of width O_{u,v}(1/d). For the sum comparison the exact quantities H/(bc) and (H+LM−rs)/(bc) are respectively (x+y−1)t+E and (x+y−1)(t−1)+E, with E=x(1−x)/c+y(1−y)/b=O_{u,v}(1/d). Thus additional errors are possible in the hyperbolic strips |x+y−1|min(t,1−t)=O_{u,v}(1/d). For each mesh z the fraction of t-rows affected is at most O_{u,v}(min(1,1/(d|x+y−1|))+1/d). Summing by increasing distance from the finitely many affine zeros (or interval endpoints where a one-sided zero is approached) gives O_{u,v}(log(2d)/d). Rows with a uniform margin and cells at seams change only O_{u,v}(1/d) of the count. This proves the error estimate and reduces the limiting density to
 ```
 (1 + E|x−y| − E|x+y−1|)/2.
 ```
