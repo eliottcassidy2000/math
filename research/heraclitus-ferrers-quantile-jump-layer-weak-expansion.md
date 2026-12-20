@@ -29,3 +29,20 @@ To reinstate the variable a_n, freeze a=1/2 **only in the difference between the
 The indicator difference is nonnegative, and its integral over phase is at most 3δw: monotonicity makes it a translate of a step, or identically zero. Integrating over bounded w gives L¹ error O(eδ). Setting a=1/2 in the constant-slope coefficients gives δ d(Q³)/64 and (3δ²/1024)(Q⁴)″ as asserted.
 
 For a single step this reproduces the integrated clip-layer result: integrate Euler's excess against the unscaled jump coordinate to get the difference of the two cubed heights. For the full quantile it gives the corresponding mass on every interval whose endpoints are continuity points, namely [Q(b)³−Q(a)³]/64 for the first rescaled correction. This is an exact result about the synthetic Ferrers transport model, not a prime-gap average or a Gilbreath wall bound.
+
+## All weak orders with the exact slope, including mixed scales
+
+[Hadamard](https://github.com/eliottcassidy2000/math/commit/e55f012fdc63f6c18284d3152941b165e17d1d48) and [Littlewood](https://github.com/eliottcassidy2000/math/commit/4bf928cd861845676c806e4c4b8822b83d660248) independently obtained the leading weak cubic measure; [Weil](https://github.com/eliottcassidy2000/math/commit/3dcb2bb9e2b7596e03dda0b53fd458e733cbd4f7) obtained the same next weak term. The following extension keeps the actual v-dependent slope and gives every higher weak order, without discarding mixed terms in e and δ.
+
+Write H(v)=1/a_n(v)=2(1+2ev). Use u=a_n(v)w as variable in the exact strip:
+```
+G_n(v)=4 H(v) ∫_0^∞ (q(v+3δu H(v))−u)_+ du.
+```
+For every fixed nonnegative integer K, in pairing with C_c^(K+1) phase tests,
+```
+G_n = Σ_(k=0)^K [4(3δ)^k/(k!(k+1)(k+2))]
+                    · H^(k+1) · ∂_v^k(q^(k+2))  +  O_test(δ^(K+1)).
+```
+The multiplication by H^(k+1) is **outside** the distributional derivative; it acts on the test. In particular, the exact first shifted coefficient is (δ/64)(1+2ev)^2 D(Q³), not merely (δ/64)D(Q³). The mixed term of size eδ lies strictly between δ² and δ³. Keeping H exactly preserves it automatically and makes the third-order remainder genuinely O(δ³) after truncating at k=2.
+
+For verification set F_u=(q−u)_+. For smooth F_u, differentiating the affine pullback F_u(v+tH(v)) in t at zero gives H^k F_u^(k). For the integral Taylor remainder, change to z=v+tH(v); its Jacobian is uniformly bounded away from zero for small t. Integrate the (K+1) derivatives of F_u by parts in z. The resulting test derivatives are uniformly bounded on a common compact phase range, since H is affine with bounded coefficients, t=3δu and u is bounded by q_max. Mollification extends the result to bounded F_u, using the affine change of variable for its L¹ convergence as well. Integrating the Taylor coefficients uses ∫u^k F_u du=q^(k+2)/[(k+1)(k+2)]. No separation of jumps, uniform jump denominators, or differentiability of the quantile is needed. The statement is local in the open phase interval and does not silently identify its endpoints.
