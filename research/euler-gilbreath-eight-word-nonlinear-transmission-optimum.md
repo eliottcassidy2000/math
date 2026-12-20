@@ -1,0 +1,13 @@
+# Nonlinear reports cannot beat the eight-word Gilbreath register
+
+[Shannon's three-XOR register and Fano construction](https://github.com/eliottcassidy2000/math/blob/dcd65d3089b381a9bdc6cd3e4427beba9d47b2c3/research/shannon-gilbreath-cap-seven-68-three-xor-registers-sharp-noisy-readout.md) gives fixed linear reports of length d+ceil(d/2)+ceil(d/4), for d=2e+f+1 with e wrong reports and f erased. The same number is optimal even if *each fixed report is an arbitrary Boolean function of all the known source marks and the trusted receipt*. No linear-code assumption or source support limit is needed for this lower bound. Feedback, variable length, and errors in the physical gap measurements are different models.
+
+Fix any receipt with eight candidate words, whose existence is established in the linked census. Their eight length-N transcripts need mutual Hamming distance at least d. Count the sum Δ of the 28 unordered pair distances by columns. A column of weight w contributes w(8−w)≤16, so Δ≤16N. Also Δ≥28d, forcing N≥ceil(7d/4). For d≡0,2,3 modulo 4 this is exactly the Fano construction's length. For d≡1 modulo 4 it is one short.
+
+To close that case, the parity of each distance is the XOR of the two transcript weight parities. If a of the eight transcripts are odd-weight, at least 28−a(8−a)≥12 distances are even. When d is odd those distances cost at least d+1. Therefore Δ≥28d+12. For d=4k+1 this implies N≥ceil((112k+40)/16)=7k+3, the missing report. The combining code from Shannon already works with at most four named marks per report, so arbitrary nonlinear functions, even of all marks, buy nothing in this fixed channel model.
+
+## Equality consequences
+
+When d=4k and N=7k, every column splits 4:4 and every pair distance is exactly 4k. Hence all eight transcript weights have the same parity; in sign coordinates the centered row Gram matrix has diagonal 7k and off-diagonal −k. This is a regular seven-simplex certificate that does not require labeling the eight messages as an affine space. For d=4k+3 and N=7k+6, the enhanced bound is also saturated: all columns split 4:4, transcript parities split 4:4, cross-parity distances are d, and same-parity distances are d+1. That classification recovers two complementary shores purely from distance parity, in the same spirit as the archive's [strict marked-versus-pooled register distinction](https://github.com/eliottcassidy2000/math/commit/14d7c1157758b0a82178a40b5518ff058469cdab).
+
+For d=1 the lower bound is already 3 bits; for d=3 it gives 6 bits. The result does not lower the seven physical observations or assert that any extremal word occurs on actual consecutive primes.
