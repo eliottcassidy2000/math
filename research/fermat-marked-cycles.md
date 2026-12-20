@@ -67,6 +67,26 @@ The near-doubling Collatz branch on $z-1$ multiplies by $3/4$, so it gives **the
 
 At the first two sizes it checks the weight-two support against all nonzero inputs and computes the two ranks by direct elimination. At the third, either 13 supplies the contradiction to (1). The argument explains why the last two counts come in a pair. Their common value 13 is a finite observation.
 
+## How to look for a growing-degree witness
+
+The [two 13s](fermat-two-thirteens.md) occur over the root at $F_5$, then over a different phase at $F_6$. In both cases the two original counts are 7 and 6. At $F_8$ there are three odd pairs. Thus searching just the root pair would already fail at the second composite.
+
+There are now two explicit ways of using the marks.
+
+* The [Nim counter](fermat-nim-counter.md) starts from all residues and counts arrivals after recursively squaring and branching, with the translated Collatz branch $3/4$. Taking the parity of each count's binary digits gives an invariant at every depth. Its marked pairing is one at depth $l_*=k/4-n-2$ for every composite $F_n$ with $n\ge5$. The outstanding target is to exclude arrivals at $J$ there without assuming compositeness. Already [one round gives a rank criterion](fermat-first-round-rank.md) on additive translates. An extra null vector would suffice even when the marked pairing is still zero.
+* The [Fourier subtrace test](fermat-marked-subtrace.md) moves the problem to a quadratic read on two field coordinates. The [degree-preserving transform](fermat-carry-fourier-degree.md) identifies the least spatial degree of a successful witness with the largest number of free bits per coordinate face in a representation of the mark up to a temporal difference. At $n=33$ one can reduce the mark from degree $k-3$ to at most $k-20$ using 256 allowed offsets. Proving that the resulting class is nonzero is open.
+
+The two meanings of degree give different answers.
+
+| Test | $F_5$ | $F_6$ | General statement at a composite |
+|---|---:|---:|---|
+| Minimum degree in bits of $r-1$ for any nonconstant invariant | 28 | 60 | At least the [spatial tensor bound](fermat-carry-invariants.md), at most $k-4$ by [complementary divisors](fermat-complementary-coefficients.md) |
+| Minimum such degree for odd marked pairing | 29 | 61 | At least the same tensor bound, at most $k-3$ |
+| Minimum multiplicative degree on units for odd marked pairing | 1 | 1 | Exactly $2^{\min_{p\mid P}v_2(p-1)-n-2}$ by the [Nim basis theorem](fermat-multiplicative-degree.md) |
+| Minimum number of unit cycles for a Fourier-fixed odd witness, orientation allowed to vary | 1 | 3 | [Existence with a chosen orientation](fermat-fourier-toggle.md), allowing a companion layer for repeated prime factors |
+
+The [single affine face](fermat-affine-mark-face.md) gives a short form of the exact [32-bit](fermat-marked-subtrace.md) and [64-bit](fermat-six-degree.md) certificates. The [Fourier images](fermat-thirteen-fourier.md) distinguish the two examples despite the repeated 13. The [two Collatz centers](fermat-collatz-centers.md) give a uniform near-half disagreement rate at composites. These measurements retain the orientation and the named input, information lost by a histogram of orbit lengths alone.
+
 ## Other tests of the same target
 
 * [Carry correlations](fermat-carry-correlation.md) show that an erroneous prediction of the half-period carry parity fails on at least $(2^k-16)/24$ starts if the rung is composite.

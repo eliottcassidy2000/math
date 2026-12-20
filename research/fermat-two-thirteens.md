@@ -30,7 +30,7 @@ Each entry is the spatial offset \(j\) of \(1+2^j\). The translated marks on eit
 
 Here is how to derive the counts without following a long time orbit. Use the certified decomposition \(P=pq\) from the [earlier phase checker](../04-computation/experiments/fermat_phase_corrections.py), with the smaller prime first except at \(n=6\). Let \(i_v=(v-1)/\operatorname{ord}_v(3)\). The required numbers are
 
-| \(n\) | \(p\) | \(i_p\) | \(i_q\) | \(c=|G|\) |
+| \(n\) | \(p\) | \(i_p\) | \(i_q\) | \(c=\#G\) |
 |---:|---:|---:|---:|---:|
 | 5 | 641 | 1 | 12 | 6 |
 | 6 | 67280421310721 | 1 | 56 | 14 |

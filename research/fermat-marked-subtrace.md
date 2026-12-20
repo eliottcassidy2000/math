@@ -2,7 +2,7 @@
 
 **PROVED.** An odd cycle for the [marked carry equation](fermat-marked-cycles.md) can be sought using only a quadratic read on the reciprocal trace pair. No discrete choice of a field generator is needed for its update or its value. An odd cycle there gives an explicit Boolean invariant of the physical carry rule. Every such orbit construction has degree at most \(k-2\) on the original input bits.
 
-**FINITE-EXACT.** At \(F_5\) there are **13** cycles of the tripling map modulo rotation, two meeting the paired mark **13** times each. Exactly four cycles have odd sum of the quadratic read on the dual side. The minimum degree of a binary invariant pairing oddly with the mark is **29**, and all 4,096 such functions split equally between degrees 29 and 30. In fact the pairing is identically the XOR of just five degree-29 coefficients at this width.
+**FINITE-EXACT.** At \(F_5\) there are **13** cycles of the tripling map modulo rotation, two meeting the paired mark **13** times each. Exactly four cycles have odd sum of the quadratic read on the dual side. The minimum degree of a binary invariant pairing oddly with the mark is **29**, and all 4,096 such functions split equally between degrees 29 and 30. The five-coefficient formula below can be [shortened to two coefficients](fermat-affine-mark-face.md).
 
 ## Replace the mark by a step difference and then transform
 
@@ -147,7 +147,7 @@ Run `python3 -B 04-computation/experiments/fermat_marked_subtrace.py`. It also c
 | 29 | 4,092 | 2,048 |
 | 30 | 4,096 | 2,048 |
 
-For the lower bound increase the histogram width from 14 to 15. The common kernel of \(C_{\{0,1\}}\) and \(C_{\{0,1,j\}}\) for
+For this lower bound the histogram needs 15 bits. The checker uses 16 bits to cover the shorter pairing formula as well. The common kernel of \(C_{\{0,1\}}\) and \(C_{\{0,1,j\}}\) for
 \[
                    j=2,3,5,7,8,9,10,11,13,14
 \]
