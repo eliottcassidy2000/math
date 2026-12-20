@@ -4,7 +4,7 @@ Together with the [12–17 calculation](https://github.com/eliottcassidy2000/mat
 
 | n | Exact scaled norm | Optimal rooted graph |
 |---:|---|---|
-| 3 | 4 | bare triangle |
+| 3 | 4p−p² | bare triangle |
 | 4 | 6−2p | leaves (1,0) on nonroot triangle vertices |
 | 5 | 14−8p+p² | leaves (1,1) on nonroot vertices |
 | 6 | 24−10p+p² | leaves (2,1) on nonroot vertices |
@@ -14,7 +14,7 @@ Together with the [12–17 calculation](https://github.com/eliottcassidy2000/mat
 | 10 | 86−18p+p² | one root child; (t;u,v)=(2;2,2) or (3;2,1) |
 | 11 | 106−20p+p² | (3;2,2) always; also (4;2,1) iff p≤5−√19 |
 
-In the last two rows t is the leaf count at the root's child and u,v are the direct leaf counts on the nonroot triangle vertices. Rooted graphs in the table are up to isomorphism; the counts of rooted representations in the code are allowed to include symmetric root positions. The n=11 switch is the only parameter-dependent change in shape in this range.
+In the last two rows t is the leaf count at the root's child and u,v are the direct leaf counts on the nonroot triangle vertices. Rooted graphs in the table are up to isomorphism; the counts of rooted representations in the code are allowed to include symmetric root positions. The n=11 switch is the only parameter-dependent change in shape in this range. At n=3, there are no measured pairs and hence no scaled baseline of four, as noted in [Gauss’s independent value census](https://github.com/eliottcassidy2000/math/blob/70b1ebc35a70c590d225eb7c836bbbc6d6e2ad97/research/gauss-gilbreath-two-name-panels-exact-three-through-eleven.md).
 
 ## Exact certificate with no probability grid
 
@@ -64,7 +64,7 @@ function polys(A,root){
   for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)d[0]+=Math.abs(alpha[i]+alpha[j]);
   out.push(d);
  }
- out.push([4,0,0]);return {out,signs};
+ if(n>3)out.push([4,0,0]);return {out,signs};
 }
 function run(n){
  let count=0,bad=0,banks=[],graphs=0;
@@ -76,7 +76,7 @@ function run(n){
 }
 
 
-const Q=[[4,0,0],[6,-2,0],[14,-8,1],[24,-10,1],[36,-12,1],
+const Q=[[0,4,-1],[6,-2,0],[14,-8,1],[24,-10,1],[36,-12,1],
          [50,-12,1],[66,-14,1],[86,-18,1],[106,-20,1]];
 function positive([a,b,c]){
  if(a<0||a+b+c<0)return false;
