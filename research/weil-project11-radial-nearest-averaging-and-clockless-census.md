@@ -20,7 +20,7 @@ Put n=dim_F2 V=2m−2. The degree-n coefficient is Σ_z h(z); the n degree-(n−
 
 For invariant corrections the total is the xor of the chosen labels on their orbits (odd orbit sizes); if the affine sum of the mode sets contains zero, the fraction surviving to degree n−2 is 2^(−r), with r the dimension of the sum of their direction spaces. Otherwise none survives. In particular one four-way tied orbit gives exactly one quarter, and degree n−1 adds nothing.
 
-Without the clock, if the four-way tied squares affinely span V, their free two-bit choices alone give surjectivity onto all 2(n+1) total and first-moment bits. Then the fractions surviving to degree n−1 and n−2 are exactly 1/4 and 2^(−2(n+1)), respectively. The replay below finds affine rank 9 for those squares in **every** F_32 palette (this rank can also be read off from the consistent rank increase in the full variable system). Thus the corresponding fractions are 1/4 and 1/262144.
+Without the clock, if the four-way tied squares affinely span V, their free two-bit choices alone give surjectivity onto all 2(n+1) total and first-moment bits. Then the fractions surviving to degree n−1 and n−2 are exactly 1/4 and 2^(−2(n+1)), respectively. The replay below finds affine rank 9 for those squares in **every** F_32 palette (computed directly on the all-distinct squares). Thus the corresponding fractions are 1/4 and 1/262144.
 
 ## F32 degree census
 
@@ -82,7 +82,8 @@ const run=function(){
    if(z===0){if(L.length!==1||L[0])throw Error("pin");}
    else if(cuts[key[z]]===z)A[key[z]]=L;
    else if(String(A[key[z]])!==String(L))throw Error("clock");}
-  let N=0,ax=[],ay=[];
+  let FB=Array(9).fill(0),fr=0;for(let z=0;z<M;z++)if(Afull[z].length===4){let x=z|256;for(let i=8;i>=0&&x;i--)if(x>>i&1){if(FB[i])x^=FB[i];else{FB[i]=x;fr++;break;}}}if(fr!==9)throw Error('full-free affine rank');
+ let N=0,ax=[],ay=[];
  for(let z=0;z<M;z++){
    let L=Afull[z],v=L[0];ax[z]=[0n,v&1];ay[z]=[0n,v>>1];
    let parts=L.length===2?[L[0]^L[1]]:L.length===4?[1,2]:[];
@@ -124,3 +125,9 @@ if(a.slice(4).join()!=="0,10752,397934592,397934592,1591738368"||
 ```
 
 The [orbit enumerator](https://github.com/eliottcassidy2000/absolute-shtuka/blob/3e8d36e3bbc1a9fa5616ea42f63ad931d295725d/research/fermat-project11-radial-repair-enumerator.md) accounts for arbitrary nearest choices; the [F8 support obstruction](https://github.com/eliottcassidy2000/absolute-shtuka/blob/baad9416b859452c9f925f9ae31b8816c24b435c/research/weil-project11-tame-f8-weighted-minimizers-and-single-probe.md) distinguishes possible single fibers from a compatible partition; and [two-stage radial repair](https://github.com/eliottcassidy2000/math/blob/32d4e929b0a8a5249d2022b41ee2794e34ebbc76/research/project11-radial-two-stage-repair-budget-frontier.md) keeps clock orbits as indivisible constraint weights. Here the affine majority sets are what make symmetry free for existence but expensive for counts. No integral or shtuka descent claim follows.
+
+## Typical clockless palettes
+
+[Shannon's typical-window proof](https://github.com/eliottcassidy2000/absolute-shtuka/blob/bff20f2d8231b28331bc84ece30910eac4dcb32e/research/shannon-project11-typical-nearest-repair-degree-window.md) also proves an exact clockless fraction, since its final union bound already ranges over **all** degree-≤s scalar tests, not just invariant ones. Put n=2(m−1) and K_s=Σ_(j≤s) binom(n,j). With probability tending to one under the uniform admissible palette, exactly 2^(−2K_s) of the nearest repairs **without** Frobenius have Boolean degree ≤n−s−1, simultaneously up to s=floor(ρm) when 2H₂(ρ/2)+ρ<1.
+
+Indeed a nonzero low-degree test has support at least 2^(n−s); remove the O(mq) unclean squares and take a disjoint-projective-orbit subcollection of size Ω(q 2^(−s)/m). Independently on this collection the probability of four distinct labels is 3/32 per square. The union bound over the 2^K_s tests, followed by the constant-probability parity conditioning, therefore gives injective evaluation on the all-distinct points for **all** tests. Orthogonality to the degree-≤s monomials is equivalent to cutoff n−s−1 in the Boolean cube. Free two-bit choices on the all-distinct squares give those 2K_s independent moment constraints. This explains the corresponding clock-compatible fraction with K_s replaced by the invariant dimension: the clock changes the number of independent readings, not whether a low-degree nearest repair can exist on a specified palette.
