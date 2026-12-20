@@ -31,3 +31,21 @@ Combine this with [Hadamard's finite prime-block remainder](https://github.com/e
 - [Two humps and one resurgent series](https://github.com/eliottcassidy2000/math/blob/e155b60494377728f629e4adf2f4665de9eda965/07-reflections/the-two-humps-are-one-resurgent-series.md) separates a common formal series from its actual remainder. Here a frozen periodic phase gives the exact Laplace kernel.
 - [Bernoulli boundary detector](https://github.com/eliottcassidy2000/math/blob/e155b60494377728f629e4adf2f4665de9eda965/05-knowledge/results/forest_20260926_bernoulli.md) warns about a lost jump value. Here Fourier integration is legitimate across a measure-zero sawtooth discontinuity; no pointwise endpoint convention is inferred from it.
 - [Growing-shift beta saddle](https://github.com/eliottcassidy2000/math/blob/e155b60494377728f629e4adf2f4665de9eda965/05-knowledge/results/mrb_euler_growing_shift_beta_saddle_20261210.md) keeps a moving sign window separate from the analytic approximation. Here a second, arithmetic error remains even with the optimized analytic terms.
+
+## All phase differences converge, but neither formal zero phase does
+
+[Parmenides's parallel kernel](https://github.com/eliottcassidy2000/abstract-structures/blob/41275a128b1b5b003be12ff1b8724cae5af4c822/abstract-concepts/erdos935-overlap-exact-borel-kernel.md) puts the expansion parameter at z=1/(h+1). Write q=h+1, so the shifted kernel is e^((1−t)v) times the frozen-phase kernel above. At **every** v=2πij≠0 its residue is 2 for odd j and 1 for even j, independent of t: b=1 contributes 2, while b=1/2 contributes −1 exactly at even j, with e^(2πi(j/2){2t})=e^(2πijt). Thus the difference of any two shifted phase kernels is entire.
+
+There is an elementary stronger conclusion in the original variable. Set ε=floor(2t) and use Parmenides's K_τ(s)=1/s−exp(τs)/(exp(s)−1). Within each open half interval, differentiating the shifted kernel with respect to t gives exactly
+
+    ∂_t H_t(v) = [exp((1−t)v)−exp(−tv)]/v − 2
+                  + [exp(−εv/2)+exp((1−ε)v/2)]/2.
+
+Indeed the first term comes from differentiating the −1/v² part of 2K′_t(v)−K′_{ {2t} }(v/2)/4 after shifting. The b=1 singular part simplifies to −2t+2e^v/(e^v−1); the b=1/2 double-pole part is independent of t on each half interval, while its single rational contribution differentiates to the two displayed exponentials. Taking the Laplace transform yields
+
+    ∂_t F(h+t) = log((q+t)/(q+t−1)) − 2/q
+                  + 1/[2(q+ε/2)] + 1/[2(q−(1−ε)/2)].
+
+Consequently F(h+t)−F(h+t₀) has a convergent power series in z on |z|<1 for any phases in [0,1], by integrating this formula separately on each smooth half interval and using continuity at the cut. Near either root the phase dependence is jointly analytic in t and z; the formula starts at order z².
+
+Fix t₀ in the same half interval as a limiting root. Write the formal root equation as baseline series F(h+t₀) plus the Taylor series of that jointly analytic phase difference. The baseline has zero convergence radius by the nearest noncancelled simple Borel poles (constant residues 2; the two pole contributions add in the even coefficients). If the formal root were convergent, substituting it into the analytic phase difference would make the baseline series convergent as well, a contradiction. Hence **both formal roots diverge**, even though every phase difference converges. This argument does not claim a factorial rate for the coefficients of the roots themselves.
