@@ -26,3 +26,30 @@ for (let s=0;s<1<<13;s++){
 if(String(hist)!=="1,0,0,0,55,0,96,0,87,0,16,0,1,0")throw Error(hist);
 console.log(hist);
 ~~~
+
+## Canonical two-pivot search starts with three mixed cases
+
+The group induced by affine permutations preserving the three omitted points has order 576. It partitions the 55 weight-four words into orbits of sizes **3, 16, 36**, and the 96 weight-six words into **48, 48**. With the independent permutation of the pinned row's six inside positions, the 1,251 second-row candidates therefore have only eight orbits. In a bank containing both row weights, pick a weight-five second pivot: only the *three* weight-four orbits survive, since the inside singleton can always be moved to one specified coordinate. This is a finite canonical branching reduction, not an exclusion of the remaining cases. [The all-six case has been excluded separately](https://github.com/eliottcassidy2000/math/blob/adfaa5d154f22dae15eb0b473c51a7ea89b78356/research/elliptic-nine-cm-three-erasure-golay-19-20.md).
+
+The orbit computation enumerates affine maps by picking an ordered independent basis, then a translation taking the deleted point 0 into its deleted triple. It retains a map exactly when the other deleted points also stay in that triple.
+
+~~~js
+const poss=Array.from({length:16},(_,x)=>x), missing=new Set([0,1,2]), cols=poss.slice(3), pool=new Set(),perms=[];
+function go(B,V){
+ if(B.length===4){
+  for(const t of [0,1,2]){
+   const order=V.map(x=>x^t);
+   if(![order[0],order[1],order[2]].every(x=>missing.has(x)))continue;
+   perms.push(cols.map(x=>order[x]-3));
+  }return;
+ }
+ for(let b=1;b<16;b++)if(!V.includes(b))go([...B,b],[...V,...V.map(x=>x^b)]);
+}
+go([],[0]);const pc=x=>{let k=0;for(;x;x&=x-1)++k;return k;};
+for(let w=0;w<1<<13;w++){
+ const m=pc(w);if(m!==4&&m!==6)continue;let c=0;for(let j=0;j<13;j++)if(w>>j&1)c^=16+cols[j];if(!c)pool.add(w);
+}
+const by={4:[],6:[]};
+while(pool.size){const w=pool.values().next().value,O=new Set();for(const P of perms){let b=0;for(let j=0;j<13;j++)if(w>>j&1)b|=1<<P[j];O.add(b);}for(const z of O)pool.delete(z);by[pc(w)].push([w,O.size]);}
+console.log({perms:perms.length,by});
+~~~
