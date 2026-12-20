@@ -19,3 +19,28 @@ Use the [exact cell integration identity](https://github.com/eliottcassidy2000/m
 Consequently the entire tangent tail contains only powers k^(−p−2−2j). In particular the error after Paley's displayed fourth-order term improves from O(k^(−p−5)) to O(k^(−p−6)) under analyticity, without computing the sixth-order coefficient.
 
 Separate archive lenses: the marked cyclotomic period distinguishes scalar tests from a named integral correction; the 24-cell comparison uses the actual symmetry rather than a common group-size count; and the well-aligned Mondrian strip comparison glues a moved boundary before summing. Here reflection is an actual transformation of both branches and the moving switch, not a claim about any of those other models.
+
+## Sixth-order coefficient without the cubic switch displacement
+
+[Euler](https://github.com/eliottcassidy2000/math/blob/fd7c4c528499a129b12154883298cc880f7e6c88/research/euler-gilbreath-tangent-kernel-all-order-parity.md), [Riemann](https://github.com/eliottcassidy2000/math/blob/9a3b08d8b3519224b86a59496f1ea60f5b918763/research/riemann-gilbreath-tangent-tail-all-order-reflection.md), and [Gauss](https://github.com/eliottcassidy2000/math/blob/81d4a30b26ad9b035e473dec5cd0b3ddb73156c2/research/gauss-gilbreath-tangent-tail-all-order-parity.md) obtained parallel all-order laws. The next coefficient can be expressed compactly using nominal-half integrals and one local strip correction.
+
+Put P_l(u)=[x^l] L(x,u)/α for l=1,…,5, q=p+2, c=−P_2(1/2) (Paley's C). These polynomials are explicit: if a_j=−s^j Δ^(j)(s)/(j! α), then
+```
+P_l(u)=Σ_(j=2)^(l+1) a_j u^j binom(l−1,j−2) 2^(j−1−l).
+```
+Let A_l=[x^l] I_q(x)/α. The sixth-order tail needs only A_1=1/12, Paley's A_3=B_p, and
+```
+A_5 = 2∫_0^(1/2) Σ_(l=1)^5 P_l(u) (q)_(5−l) (1/2−u)^(5−l)/(5−l)! du
+    + P_2''(1/2)c³/3 + P_3'(1/2)c² + 2 P_4(1/2)c + q c³/3,
+```
+with the rising factorial (q)_m. To verify the strip terms write w=u−1/2 and expand (L−R)/(αx) near the crossing:
+```
+2w + x[2P_2(1/2)+P_2''(1/2)w²] + 2x² P_3'(1/2)w + 2x³ P_4(1/2).
+```
+Integrate (1+xw)^(−q) times this expression from 0 to the true displacement c x+O(x³), with the outside factor x. The leading correction is −c²x³. Replacing the true endpoint by c x leaves the x⁵ coefficient unchanged because the leading integrand vanishes at c x; equivalently its unknown x³ displacement has coefficient 2c+2P_2(1/2)=0. The terms displayed give exactly the correction in A_5.
+
+After factoring −α s^(−p−1)p(p+1) out of the tail, the coefficient of k^(−p−6) is
+```
+A_5/(p+6) − (p+5) A_3/24 + 7(p+3)(p+4)(p+5) A_1/5760.
+```
+The second and third terms are the B_2(1/2) and B_4(1/2) midpoint contributions. This gives a sixth-order formula without solving for any switch coefficient beyond its first displacement.
