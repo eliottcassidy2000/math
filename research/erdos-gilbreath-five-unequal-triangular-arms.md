@@ -30,3 +30,22 @@ for(const p of P){
 }
 ```
 For the apex, after the first half-gap every neighboring difference is 1. Row one is (H−1,1,...,1), row two is (H−2,0,...,0), and all further rows keep H−2 in the first slot. There are 3K+5 half-gaps, giving depth 3K+4=3H−2. Thus the short turn breaks the equal-turn obstruction by replacing two saturated quadratic images with a finite set of named offsets, without weakening the near-top apex.
+
+## A concrete small witness outside the sufficient progression
+
+K=274 and H=276 already work, giving depth 826 and apex 274. This is not asserted to be the smallest case. The full span in half-gap coordinates is 113041. The following checks admissibility directly without completing the quadratic images:
+```js
+const K=274,H=276;
+const tape=[H,1,2,3,4,3,2,1];
+for(let j=2;j<=K;j++)tape.push(j);
+for(let j=K-1;j>=1;j--)tape.push(j);
+for(let j=2;j<=K;j++)tape.push(j);
+const off=[0];
+for(const h of tape)off.push(off.at(-1)+h);
+if(tape.length!==827||off.at(-1)!==113041)throw Error("dimensions");
+if(tape.slice(2).some((v,i)=>Math.abs(v-tape[i+1])!==1))throw Error("unit steps");
+const isPrime=p=>p>1&&Array.from({length:Math.floor(Math.sqrt(p))-1},(_,i)=>i+2)
+ .every(d=>p%d!==0);
+for(let p=3;p<=off.length;p+=2)if(isPrime(p))
+ if(new Set(off.map(v=>v%p)).size===p)throw Error("wheel "+p);
+```
