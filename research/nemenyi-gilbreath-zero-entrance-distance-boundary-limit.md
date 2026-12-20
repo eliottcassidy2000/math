@@ -24,3 +24,16 @@ For convergence couple the first and last floor(L/2) blocks to independent one-s
 ## A simultaneous geometric-weight scale
 
 For the [finite-ratio all-layer obstruction](https://github.com/eliottcassidy2000/math/blob/905c4bb172f869c517ef097d5e4ab5c4e79523ee/research/nemenyi-gilbreath-discounted-overlap-all-distance-layers.md), take q=exp(−τ/L), τ>0 fixed. The uniform target now gives E[q^D_L]=e^−τ(1+τ c_A/L+o(1/L)). Expand the exponential using the uniform second-moment and geometric-tail bounds. In particular the TV lower bound has limit (1−e^−τ)/2, even though q tends to one as the overlap length increases. This is a statement about the obstruction bound, not an assertion of exact finite-ratio attainment.
+
+## Exact computation of the boundary constant
+
+Write r=1/A and F(t)=P(X<t) for integers t≥1. Condition on the first nonzero symbol: if its index is j≥t, the initial run already fails. If j<t, the remaining independent word starts at j+1, so its boundary score must be less than t+j+1. Hence
+
+    F(t) = (1−r) Σ_(j=0..t−1) r^j F(t+j+1),
+    c_A = Σ_(t≥1) (1−F(t)^2).
+
+The recurrence is triangular when computed *downward* from a large cutoff T. Set F(u)=1 for u>T, and compute F(T),…,F(1). Every resulting error in F(t) is at most r^(T+1)/(1−r): this bounds the terminal error by the earlier union bound, and all recursion weights have sum less than one. Truncating the constant's sum at T then gives total error at most
+
+    2T r^(T+1)/(1−r) + 2r^(T+1)/(1−r)^2.
+
+This is an exact error budget for rational calculation, independent of a numerical graph census. Floating evaluation at T=60 gives c_2≈2.19970653185, c_4≈0.72360045839 and c_8≈0.30091795048. A second-order alphabet check follows by recording whether site 0 is zero and whether sites 1 and 2 start the next admissible run: P(X≥1)=r+r²+O(r³), P(X≥2)=r²+O(r³) and the higher tail is O(r³). Thus c_A=2/A+3/A²+O(A^−3).
