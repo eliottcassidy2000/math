@@ -2,9 +2,9 @@
 
 In the [mod-3-and-5 arbitrary large-excursion certificate](https://github.com/eliottcassidy2000/math/blob/03dea55f90d604a511aefd285e734b8b1b4ffbaf/research/gauss-gilbreath-row110-arbitrary-large-primitive-excursion-composition.md), every primitive excursion has at least four edited gaps, and all compatible tapes agree at row 87. The global row-87 deadline is exactly the cost of **one** named four-gap change.
 
-The catalog splits into 759 independent components after padding the edit intervals by 87. Exactly one component can last past depth 85. It has eight compatible choices: any subset of three four-edit excursions starting at zero-based raw indices 141843, 141883 and 141903. The four choices with the middle excursion all die at depth 87. The four without it die at depths 0, 6 or 26. All other components die by depth 85 even when several local excursions are selected jointly.
+The catalog splits into 759 independent components after padding the edit intervals by 87. Exactly one component can last past depth 84. It has eight compatible choices: any subset of three four-edit excursions starting at zero-based raw indices 141843, 141883 and 141903. The four choices with the middle excursion all die at depth 87. The four without it die at depths 0, 6 or 26. All other components die by depth 84 even when several local excursions are selected jointly.
 
-Any of the middle four raw positions therefore decides whether the whole tape has joined the reference by 85. The first one, index **141883**, has observed half-gap 3 and its band alternative 5. A single exact read of 3 certifies the *entire row 85* across the remaining product of compatible choices in this family. If it reads 5, row 86 still differs and row 87 is the first matching row. Without any such reading, some compatible tapes fail to coalesce by 86. Under the uniform combinatorial model, exactly half of all choices coalesce by 85 or 86, because four of the eight choices in that one component remain. This is not a probability law for primes.
+Any of the middle four raw positions therefore decides whether the whole tape has joined the reference by 84. The first one, index **141883**, has observed half-gap 3 and its band alternative 5. A single exact read of 3 certifies the *entire row 84* across the remaining product of compatible choices in this family. If it reads 5, row 86 still differs and row 87 is the first matching row. Without any such reading, some compatible tapes fail to coalesce by 86. Under the uniform combinatorial model, exactly half of all choices coalesce by 84, 85 or 86, because four of the eight choices in that one component remain. This is not a probability law for primes.
 
 The finite replay uses exactly the same joint component proof and retains the extinction depth for each local choice. It does not assume isolated changes commute. This uses only the stated excursion promise and the mod-3-and-5 selection, not a general one-query seed certificate for all competitors.
 
@@ -88,6 +88,6 @@ const guards=supp.filter(j=>records.filter(r=>r.death===87).every(r=>r.ed.includ
 const at86=profiles.filter(o=>o.dead[86]).map(o=>o.dead[86]);
 const maxima=profiles.map(q=>Math.max(...q.records.map(r=>r.death)));
 const other=Math.max(...profiles.filter(x=>x!==list[0]).flatMap(x=>x.records.map(r=>r.death)));
-if(guards.join()!=="141883,141884,141885,141886"||records.length!==8||records.filter(r=>r.death===87).length!==4||other!==85)throw Error({guards,other});
+if(guards.join()!=="141883,141884,141885,141886"||records.length!==8||records.filter(r=>r.death===87).length!==4||other!==84)throw Error({guards,other});
 console.log({records,guards,other});
 ```
