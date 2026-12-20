@@ -30,3 +30,22 @@ if(ends(191).join()!=="101221"||ends(193).length)throw Error("wheel");
 ```
 
 Monotonicity in the wheel gives the lower and upper bounds on the entire stated interval from the two endpoint checks. The result separates actual mark positions, the number of ones at the fold, and the chosen parity history; those are not interchangeable. No eligible path is represented as actual consecutive primes.
+
+## Wheel 197 forces at least four ones
+
+In a separate run, the linked synchronous compiler rejected all 29,260 patterns of weight three at wheel 197. Lower weights already fail at 179, so the minimum at 197 is at least four, without a claim of exactness. The gap-cap path itself remains feasible there. To reproduce, use the compiler's syndromeData, solve, and flip functions:
+```js
+const D=syndromeData();let n=0;
+for(let i=0;i<57;i++){
+ const a=flip(D,i);
+ for(let j=i+1;j<57;j++){
+  const b=flip(a,j);
+  for(let k=j+1;k<57;k++){
+   n++;
+   if(solve(197,flip(b,k)).path)throw Error([i,j,k]);
+  }
+ }
+}
+if(n!==29260)throw Error(n);
+```
+This run did not finish the separate exhaustive test at 193, and neither result reaches the required 14 ones.
