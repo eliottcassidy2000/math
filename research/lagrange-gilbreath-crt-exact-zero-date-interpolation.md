@@ -1,0 +1,19 @@
+# Common-background score ties can be planted at exact dates in the channel model
+
+[Neményi's discrete Descartes rule](https://github.com/eliottcassidy2000/math/blob/c86555ed6f53322e5bd7b09a6e38088c3c55813c/research/nemenyi-gilbreath-crt-common-append-discrete-descartes.md) limits sign reversals by the sign changes in the ordered channel coefficients. The same count also limits **distinct exact zero dates**. Conversely, for any fixed feasible append sequence and any prescribed coefficient sign pattern, every list of that many distinct dates can be planted as its entire zero set. This is interpolation in the formal coefficient model, not a construction of actual prime-bank coefficients.
+
+## Every sampled channel minor is nonzero with known sign
+
+Write P_λ(t)=∏_(j≤t)(1−λ x_j), with x_j>0 and all factors positive. Sample at arbitrary integer times t_0<⋯<t_(m−1) and distinct channels λ_0<⋯<λ_(m−1). The determinant with times as rows and channels as columns has sign (−1)^(m(m−1)/2). In particular, this is not restricted to consecutive observation dates.
+
+To see it, divide each row by its positive first entry. The first column is now 1. Replace each later row by its difference with the preceding original normalized row, working upward from the bottom. Expanding in the first column leaves a determinant whose next m−1 rows are sums over disjoint intervals of dates. The same normalized-difference identity used by Neményi gives each row as a sum of vectors (P_(λ_i)(s))_(i≥1) for t_(j−1)≤s<t_j, with positive scalar weight x_(s+1)/[(1−λ_0 x_(s+1))P_(λ_0)(s)] and a factor −(λ_i−λ_0) in column i. Expand by multilinearity, and factor those negative column factors out. Each smaller determinant again has strictly increasing sample dates because the intervals are disjoint and ordered. By induction its sign is fixed and it is nonzero. Thus all terms have the claimed sign, with no cancellation.
+
+## Count zeros without discarding them
+
+Suppose the nonzero coefficients c_i have r sign changes and F(t)=Σc_i P_(λ_i)(t) vanishes at r+1 distinct dates. Place r auxiliary channels, one strictly inside each gap between coefficient sign runs. Their factors remain positive since they lie between the original extreme channels. Form h(λ) by taking the determinant of the sampled matrix at the r+1 zero dates, with those r auxiliary columns first and the variable λ column last. By the minor sign law, h never vanishes at the original channels and changes sign exactly at each chosen gap. Multiply by a global sign so c_i h(λ_i)>0 for all nonzero coefficients. But the last-column expansion expresses h as a fixed linear combination of the sampled rows, so Σc_i h(λ_i)=0 by the assumed zero dates. Contradiction.
+
+## Converse with every coefficient sign pinned
+
+Choose one representative channel from each nonzero sign run. The r prescribed zero dates give r equations in r+1 representative coefficients. The cofactor null vector has alternating nonzero signs (all the r-minors have the same sign), so rescale it to have the required signs. Put arbitrarily small coefficients of the prescribed signs on every other named nonzero channel, leave required zeros at zero, and correct the first r representative coefficients to cancel the resulting error. The r-square matrix is invertible and the correction tends to zero with the inserted coefficients, so no sign changes. The zero bound excludes any other dates. For r=0 all nonzero coefficients share a sign and there are no zero dates.
+
+A distinction from the three-channel prime examples matters: Descartes controls adversarially selected zero dates even with nonuniform weights and oscillations, but the interpolation vector need not come from coefficients of a realizable prime trade. This does not establish ties in the roster, Gilbreath, or a prime-gap claim.
