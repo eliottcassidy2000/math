@@ -1,0 +1,19 @@
+# Near-cap cone stability has the central-binomial scale on every high path
+
+Let a real absolute-difference triangle of depth n>=1 have base entries in [0,M] and apex M−δ. Write B_N=binom(N,floor(N/2)). Then **every** base entry is within 3 B_(n−1) δ of {0,M}. If the apex exceeds M/2, a finer coefficient is B_(n−1)+sum_(j=0)^(n−2) B_j. The bound works on every turning high path and allows every comparison fold. [The single Newton coefficient construction](https://github.com/eliottcassidy2000/math/blob/8bb218b3c4b21f9297601d13d68c4ef773ff0ff5/research/shannon-gilbreath-near-cap-binomial-instability.md) already needs B_(n−1) δ. Thus the optimal stability constant is of order 2^n/sqrt(n) globally, within a factor of three of that one-sided example.
+
+## Distance arithmetic does not require sign control
+
+On [0,M], distance to {0,M} agrees with distance to the lattice M Z, denoted d(x). If c=|a−b| then d(a)<=d(b)+d(c), because a=b±c. This elementary inequality works regardless of folding or which coordinate is known.
+
+If δ>=M/2 the result is trivial. Otherwise trace the unique large parent from the apex down to the base. At every step the other parent is a sibling of size s_j and the high entry is at least M−δ. The high entry grows by exactly s_j going down, so the total sibling budget is at most δ. This is the near-extreme version of the [full-cone marked path](https://github.com/eliottcassidy2000/math/blob/57541ac7215326b926a893e9b6622d48340fb0d0/research/shannon-gilbreath-cap-extreme-full-cone-certificate.md). In particular every path entry has d<=δ.
+
+Work on one shore, listing distances outward from the current path entry. When peeling one row backward, the shore either grows by one place (the newly prescribed sibling is on this shore), or stays the same length. In the grow case, the first new distance is s_j, and the kth is at most s_j plus the sum of the first k−1 distances in the old shore. In the stay case the kth is at most δ plus the sum of the first k old distances: start from the new high parent and reconstruct outward. These bounds are just repeated applications of d(a)<=d(b)+d(c). The other shore obeys exactly the same two rules.
+
+## Pascal propagation on a turning shore
+
+Extend each majorizing sequence formally to the right, index its first entry by zero, and use generating functions. Grow multiplies existing data by z/(1−z) and injects s_j/(1−z); stay multiplies it by 1/(1−z) and injects at most δ/(1−z). The operators commute on the homogeneous data. No unknown entries from a fictitious extension feed back into the physical shore: grow at index k uses old indices at most k−1, and stay at index k uses old indices at most k.
+
+Let the final shore have r growth steps and l=n−r stays. For an injection with g grows and s stays still to come, its contribution at index k<=r−1 is its injected amount times the coefficient of z^k in z^g/(1−z)^(g+s+1). When nonzero that coefficient is binom(k+s,g+s). For a grow injection, k+s<=r−1+l=n−1, so summing these contributions costs at most δ B_(n−1). At the jth stay (j counted starting at 1), s=l−j, hence k+s<=n−1−j. The sum of stay contributions is at most δ sum_(i=0)^(n−2) B_i. The central binomial coefficients are monotone and satisfy B_i/B_(i−1)>=3/2 for i>=2, so this sum is at most 2 B_(n−1). The path endpoint itself has distance <=δ. This proves the asserted uniform bound.
+
+Unlike a forward comparison matrix composed at one fixed extreme, the [marked Newton basis](https://github.com/eliottcassidy2000/math/commit/c32339b42f1c827212b5e5b6be84154a300d83fd) here is a pair of positive majorants for inverse changes, with growth and stay encoded separately. No iid or congruence assumption is used. For integer half-gap inputs the implication is strongest when the deficit times the bound is below one; it does not imply a prime-specific near-cap exclusion at fixed small cap.
