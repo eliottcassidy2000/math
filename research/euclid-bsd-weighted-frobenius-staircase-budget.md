@@ -30,3 +30,11 @@ CRT and the same coefficient-box argument now give leading height budget
 Shannon's slope-1 simplex with the manuscript's original r_q=h/(bq) has leading coefficient 1/(2b²) against the same prime sum. The weighted budget is smaller by the factor (1+η)²·4ρ/(5n), before any archimedean cost for substituting the pencil. The reciprocal-prime weight does not change. If one compares instead to a slope-1 cut tightened to the *same* two thresholds, the area ratio is 4BC/(B+C)²; both optimizations can thus be separated.
 
 The index and local block inclusion are unconditional. This calculation does not produce a generic kernel or rational point without the manuscript's global arithmetic machinery. The archive connection is the named Ferrers cut: keep the two local loss coordinates, then price the orientation the argument actually consumes.
+
+## Jointly optimizing the shortened block
+
+[Riemann's shorter-block calculation](https://github.com/eliottcassidy2000/math/blob/b4a4ef481f385ae71d0db38716f5e44f5c342b88/research/riemann-bsd-shorten-block-prime-credit.md) gives a second knob. Use ceil(βq) instead of bnq steps, write γ=0.05n and c=0.98, and choose t_q=(1+η)·4hρ/(βq), λ=ρ/γ. The limiting coefficient height divided by h is (1+η)²·8ργ/β² times Σ log(q)/q to leading order. The manuscript divides that contribution by a further 2 for the per-step archimedean loss. The per-step finite-place credit contributes cρ/β. Ceiling and q+1 versus q errors are summable in q, and the curve constant is budgeted separately. Sending the margin η to zero, the net coefficient is
+```
+       ρ[c/β − 4γ/β²],
+```
+maximized at β=8γ/c with value ρc²/(16γ). At this choice the top used Φ-page lies near (c/2)h/q, strictly below the degree cap for all sufficiently large selected primes. A small fixed margin still gives a positive coefficient. This is an optimization of the manuscript's specified block budget, conditional on the existing transfer and slope comparisons.
