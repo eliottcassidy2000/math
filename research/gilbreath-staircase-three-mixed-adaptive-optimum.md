@@ -1,10 +1,10 @@
 # The adjacent mixed triple is optimal even with three adaptive reads
 
-[Euler's mixed triple](https://github.com/eliottcassidy2000/math/blob/23487efb44b017f940b9d0cb51a333b581cd4d3a/research/euler-staircase-three-read-mixed-clock-gain.md) beats every three-active strategy at the same bulk location. In fact **no mixed-parity adaptive strategy with three reads improves its first-order slope**. Fix x in (0,1), require all queried names to satisfy i/m=x+o(1) uniformly across the decision tree, and put W=x/(π√(1−x²)). For fair versus log-odds λ/m, the optimal TV over such strategies is
+[Euler's mixed triple](https://github.com/eliottcassidy2000/math/blob/23487efb44b017f940b9d0cb51a333b581cd4d3a/research/euler-staircase-three-read-mixed-clock-gain.md) beats every three-active strategy at the same bulk location. In fact **no mixed-parity adaptive strategy with three reads improves its first-order slope**. Fix x in (0,1), require all queried names to satisfy i/m=x+o(1) uniformly across the decision tree, and put W=2x/(π√(1−x²)). For fair versus log-odds λ/m, the optimal TV over such strategies is
 ```
 (W/m) [(1/2+4/π²)|λ| + o_m(1)|λ| + O_x(λ²)].
 ```
-A fixed read of active–inactive–active at adjacent lengths attains it. This does not optimize across different macroscopic locations or at a fixed large λ.
+Here W is the limiting squared active amplitude, using the central-binomial formula. A fixed read of active–inactive–active at adjacent lengths attains it. This does not optimize across different macroscopic locations or at a fixed large λ.
 
 ## Score bookkeeping on the tree
 
