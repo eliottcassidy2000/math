@@ -65,3 +65,9 @@ for(const p of L){
  console.log(JSON.stringify({p,tv:frac(tv,2n*total),best:frac(best,3n*total),rare,counts,ratio:frac(...ratio),singleTV:frac(os,2n*total)}));
 }
 ```
+
+## Why the signed difference still disappears modulo four
+
+[Gauss's joint replay](https://github.com/eliottcassidy2000/math/blob/01ea038b71736624ca2ded6ef9692d73e7ed5cb2/research/gauss-gilbreath-paired-mod-four-invisible-join.md) and an independent 256-character check both show that simultaneously lifting 61 and 71 adds **zero** total variation beyond lifting 61. There is a sharper structural failure: the pooled signed difference X61−X71 modulo 4 **alone has identical distributions under both branches**, although the exact integer difference improves the guess.
+
+It is enough to show that the two odd Fourier coefficients of the low difference vanish, since the high-branch shift in the difference is 2 modulo 4. In the full 24-chart, weight the labels 61 and 71 by i and −i, respectively, and the other two by 1. A swap's weight is the product of its two labels. In the quotient action on the three perfect matchings of the four labels, opposite swaps induce the same transposition. Their weight sums are 2, 0, 0: the swaps within each of the two selected pairs weigh 1 and 1, and the other two opposite pairs each weigh i and −i. Accordingly the signed Laplacian on the three-matchings module has only one active edge type, and there is a nonconstant zero mode. Lift this mode to the full permutation chart (functions of the image of one fixed matching), so the reduced signed Kirchhoff determinant is zero. More explicitly, subtract its mean to get a zero mode independent of the constant vector, which forces all principal cofactors to vanish. Conjugation proves the same for the other odd character. Independent other chart contributions cannot undo a zero Fourier coefficient.
