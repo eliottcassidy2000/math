@@ -25,3 +25,24 @@ At the plateau, h=0 follows from r+h≤cost=r. Below the plateau, equality in th
 In that exception the marked page is m. Each marked row/column has room for exactly t total surplus above the imposed floor m−t, all of which is already used by this page. So every mixed-arm page is m−t. For a high column with margin C_j, the page on its marked arm is m−t exactly when that arm contains C_j−r omissions. In particular a deficient column C_j=r has an empty marked arm, so its whole quota comes from high–high cells. Equality in the labeled-edit lower bound also forbids any labels moving into or within the high block: its net loss is r+h and every one of those movements was separately charged. Hence every high–high cell is at most one. The deficient column then needs exactly one missing cell there, but has at least p=t+1≥2 forced zero crossings. Contradiction.
 
 Finally at the first plateau for r≥5, h=0, x≥r, and p,q≤t=r−1 force two positive increments. Since pq≤r and p+q≥r, if both were ≥2 their product would be ≥2(r−2)>r. Thus the increments are exactly 1 and r−1. The exceptional plateau dates for r<5 follow from the formula.
+
+## Construction replay
+
+The following checked 1,401 cases crossing the square-root threshold, half-width and full plateau, through r=150.
+
+```js
+function test(r,t){const n=r+2,N=n*(n-1)-1,m=(r+1)*r,P0=t,Q0=Math.min(t,Math.floor(r/t)),P=P0+Q0<=r?P0:r-1,Q=P0+Q0<=r?Q0:1;
+const a=Array.from({length:n},()=>new Int16Array(n));a[0][0]=P+Q;for(let i=1;i<n;i++)for(let j=1;j<n;j++)a[i][j]=1;
+for(let i=1;i<=P;i++)for(let j=1;j<=Q;j++)a[i][j]=0;
+for(let i=1;i<=r-P*Q;i++)a[i][1+(i-1+Q)%(r+1)]=0;
+for(let i=1;i<n;i++)a[i][0]=r+1-a[i].reduce((s,v)=>s+v,0)-Number(i<=P);
+for(let j=1;j<n;j++){let s=0;for(let i=1;i<n;i++)s+=a[i][j];a[0][j]=r+1-s-Number(j<=Q)}
+const C=new Int16Array(n),R=a.map(b=>b.reduce((s,v)=>s+v,0));let k=0;
+for(let i=0;i<n;i++)for(let j=0;j<n;j++){if(a[i][j]<0)throw Error();C[j]+=a[i][j];k+=Math.max(0,(i&&j?1:!i&&!j?r:0)-a[i][j]);}
+if(R.reduce((s,v)=>s+v,0)!==N||k!==Math.max(r,2*r-t-Q0))throw Error("mass");
+for(let i=0;i<n;i++)for(let j=0;j<n;j++){let h=N-R[i]-C[j]+a[i][j];if(h<m-t||h>m+1)throw Error("page");}
+if(N-R[0]-C[0]+a[0][0]!==m+1)throw Error("mark");
+}
+let count=0;for(let r=2;r<=150;r++)for(const t of new Set([1,Math.ceil(Math.sqrt(r)),Math.floor(r/2),Math.ceil(r/2),Math.max(1,r-2),r-1,r,r+1,2*r,5*r])){test(r,t);count++}
+if(count!==1401)throw Error("coverage");
+```
