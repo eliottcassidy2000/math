@@ -44,3 +44,18 @@ for(let t=0;t<seed.length;t++){
 }
 if(cnt.join()!=="12,1808,3792,4501")throw Error(cnt);
 ```
+
+## Longer one-hop calibration
+
+The same computation, with enough starting gaps for depths 0–16000, gives:
+
+| k | Certified depths | First unresolved | Largest wall envelope |
+|---:|---:|---:|---:|
+|2|11390|2339|7|
+|3|15053|7333|5|
+|4|15911|14913|3|
+|5|16001|none|1|
+
+Thus the 2/4/6 palette does **not** give a uniform one-hop certificate, even though it closes every wall read through depth 4500. At depth 7333 it gives 2 with actual value zero. Again the optimal-path DAG has just one omitted-height sibling, this time at (depth 1, column 3729) with value 12; every optimal path crosses it, and a single verified threshold-8 read there repairs that wall test. The first earlier repair at (3,257) only needs the five actual primes 1637,1657,1663,1667,1669: their half-gaps (10,3,2,1) fold to (7,1,1), then (6,0), then 6. This shows how a missing toll can be verified by a tiny marked prime pattern rather than additional area.
+
+This is the one-hop calibration. The [two-hop envelope](https://github.com/eliottcassidy2000/math/blob/8664305fedef03e3e84a1780548627c701861089/research/cauchy-gilbreath-two-hop-envelope-prime-wall-20000.md) uses the additional reverse-triangle inequality and has a different certification range.
