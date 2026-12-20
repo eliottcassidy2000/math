@@ -1,0 +1,13 @@
+# The third binary phase first matters at width nine
+
+[Parmenides's Hermite annihilator calculation](https://github.com/eliottcassidy2000/abstract-structures/blob/2b8b66a4697dac56520d00a02f2bac7ac19d1de2/abstract-concepts/bsd-three-phase-banks-hermite-annihilator.md) shows that the third of three binary phase lines does nothing to the common intersection through width eight. At width nine the third line supplies exactly one more binary digit of restriction. The pair intersection has relative length 11 in D, and the triple intersection has relative length 12.
+
+Let R=Z_2[zeta], zeta a primitive cube root of unity, and choose the lifts a=1,zeta,zeta^2 of the nonzero binary lines in the residue field F4. Let P_a(T)=T(T-a). The dual of the line order in the width-t ordinary divided-power ambient coordinate has an explicit R-basis T^b P_a^m/m!, 0<=b<2, 2m+b<t. This is the dual statement of the [block Hermite diagonalization](https://github.com/eliottcassidy2000/math/blob/28b5416418b5003dea928f7f96c4c20fe14f5fa5/research/bsd-phase-bank-hermite-factorial-smith-spectrum.md): the ordinary derivative rows in the monic coordinates T^b P_a^m give the lattice with row coordinates divisible by m!.
+
+At t=9 the previous eight generators are unchanged and the only new one is G_a=P_a^4/24. The old generators of the third bank are already in the sum of the other two duals by the width-eight result, and have coefficients in (1/2)R. Fix distinct a,b,c. Choose coefficients eta_a,eta_b,eta_c with eta_c=1, sum eta=0 and sum eta_i i=0. These exist over R because a-b is a unit. Since i^4=i and i^3=1 at the three nodes, expansion gives
+```
+eta_a G_a + eta_b G_b + G_c = (sum eta_i i^2) T^6/4 .
+```
+The coefficient in parentheses is a unit by the Vandermonde determinant. Thus the third bank contributes exactly the class of T^6/4 up to a unit. This class is not in the two-bank sum: comparing degrees eight and four modulo (1/2)R in a putative relation forces coefficients of G_a,G_b into 4R (the two-by-two determinant a-b is a unit). Their degree-six terms then have integral coefficients, and the old terms cannot supply a denominator four. But T^6/2 already belongs to the two-bank sum: the previous width-eight missing-function span contains T^6 over the residue field and the dual contains the integral ambient polynomial lattice. So the new class has length one. The two-bank formula gives length 7+7−3=11; add one for the triple.
+
+The mechanism is a genuinely named higher read: the depth-one and first repeated phase moments cancel, and the independent quadratic moment carries exactly the new digit. The calculation takes place in the ordinary local model and does not identify the manuscript's mixed arithmetic lattice.
