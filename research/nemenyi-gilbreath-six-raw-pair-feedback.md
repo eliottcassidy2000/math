@@ -1,6 +1,8 @@
-# Six adaptive pair pools for the four-toggle Pascal diagnostic
+# Six adaptive pair pools for the transposed Pascal diagnostic
 
-The finite [four-toggle reference](https://github.com/eliottcassidy2000/math/blob/c09130e500c26481ebe882bc6a0dc6ace07d1c2b/research/nemenyi-gilbreath-four-toggle-distinct-adaptive-parity.md) can be distinguished from all 299 words of toggle weight at most three with one wrong report using **six distinct raw probes, all singletons or pairs**, with at most **ten raw incidences** per path. The probes use only raw positions **1, 2, 3, 4, 12**. Both the maximum probe size two and the raw site count five are optimal for six distinct adaptive probes. Compare the [fixed seven-probe bank](https://github.com/eliottcassidy2000/math/blob/1b823cb72c074b02bb54f72ca645ebd487597eeb/research/erdos-gilbreath-hamming-bank-minimum-raw-incidence.md), which needs maximum probe size three and 15 incidences. A raw incidence counts an input each time a pool reads it, not the width of an interval connecting the inputs.
+**Correction (December 20): this note uses the transposed clock, not the original Gilbreath plateau.** The original convention is \(d_t=\bigoplus_{j\le t}\binom{t-1}{j-1}x_j\), so raw displacement is lower-triangular Pascal times toggle displacement. The pair tree below uses the upper-triangular transpose instead. On the original clock, the all-zero toggle word with reply 4 flipped is accepted incorrectly. The pair-only and ten-incidence claims therefore do not apply to the original clock. Weil's original five-site replay used the correct orientation, and the earlier criticism of it is withdrawn.
+
+In the transposed model, the finite [four-toggle reference](https://github.com/eliottcassidy2000/math/blob/c09130e500c26481ebe882bc6a0dc6ace07d1c2b/research/nemenyi-gilbreath-four-toggle-distinct-adaptive-parity.md) can be distinguished from all 299 words of toggle weight at most three with one wrong report using **six distinct raw probes, all singletons or pairs**, with at most **ten raw incidences** per path. The probes use only raw positions **1, 2, 3, 4, 12**. Both the maximum probe size two and the raw site count five are optimal for six distinct adaptive probes. Compare the [fixed seven-probe bank](https://github.com/eliottcassidy2000/math/blob/1b823cb72c074b02bb54f72ca645ebd487597eeb/research/erdos-gilbreath-hamming-bank-minimum-raw-incidence.md), which needs maximum probe size three and 15 incidences. A raw incidence counts an input each time a pool reads it, not the width of an interval connecting the inputs.
 
 Normalize each report against its reference answer. Query raw masks 1, 2048, 10, 2056, 3 until a mismatch; if none, accept. Raw mask bit i-1 corresponds to raw site i. On the first mismatch at step j, read the listed continuation and reject if any of those reports also mismatches.
 
@@ -57,8 +59,6 @@ for(let x=0;x<4096;x++) {
 }
 if(checks!==2100)throw Error(checks);
 ```
-
-**Correction to the five-site fan-in calculation.** The [earlier lower-bound replay](https://github.com/eliottcassidy2000/math/blob/f0f29c2934aac4daf3597d1e14da79a56a9a4f3b/research/weil-gilbreath-six-pools-five-raw-sites-sharp-arity.md) formed its projected states by applying the forward toggle-to-raw map to the unit *query* instead of the displacement. In that notation the data expression must read `W(q & raw(x^A))`, not `W(raw(q)&(x^A))`. The displayed tree in that note was verified in raw coordinates separately; the transpose problem is in the lower-bound state construction.
 
 ## Ten incidences are sharp at the minimum site count
 
