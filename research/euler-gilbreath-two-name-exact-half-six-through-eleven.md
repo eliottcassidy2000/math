@@ -1,6 +1,6 @@
 # Exact two-name panel at half deletion, six through eleven names
 
-This continues the [12–17 all-probability result](https://github.com/eliottcassidy2000/math/blob/7314021f1140d70faac21573d181c6212e5ea6f7/research/gilbreath-two-name-exact-twelve-through-seventeen.md) below its starting point, at p=1/2. In units scaled by p², the exact correction to H is **−6, −6, −5, −5, −4, −4** for n=6 through 11. There are respectively **1, 1, 1, 1, 2, 2** optimal rooted unlabeled shapes. The corresponding unscaled inverse norms are 97, 141, 173, 233, 305, 381.
+This continues the [12–17 all-probability result](https://github.com/eliottcassidy2000/math/blob/7314021f1140d70faac21573d181c6212e5ea6f7/research/gilbreath-two-name-exact-twelve-through-seventeen.md) below its starting point, at p=1/2. In units scaled by p², the exact correction to H is **−6, −6, −5, −5, −4, −4** for n=6 through 11. There are respectively **1, 1, 1, 1, 2, 2** optimal rooted unlabeled shapes. The corresponding unscaled inverse norms are 77, 121, 177, 237, 309, 385.
 
 Every invertible unread graph in this model is a union of odd unicycles. Enumerate its component rooted at the omitted singleton by considering every odd cycle with a rooted tree at each vertex. The replay also evaluates every off-cycle root. An off-cycle root is checked against the claimed optimum rather than against its own graph's cycle-root cost.
 
@@ -58,7 +58,7 @@ function enumerate(n){
  if(i!==n)throw Error("size");out.push({C,key:[g.ax,...tail.map(x=>x[1].un)].join("/")});});
  return out;
 }
-return [6,7,8,9,10,11].map(n=>{const A=enumerate(n);return {n,size:A.length,out:[.5].map(p=>{const H=n*n-(1+2*p)*n+2*p+p*p;let b=1e9,L=[];for(let {C,key} of A){let x=graphNorm(n,C,0,p).max*p*p-H;for(let root=1;root<n;root++){const y=graphNorm(n,C,root,p).max*p*p-H;if(y<[-6,-6,-5,-5,-4,-4][n-6])throw Error("off-cycle candidate");}if(x<b){b=x;L=[key];}else if(x===b)L.push(key);}return [p,+b.toFixed(6),L];})};});
+return [6,7,8,9,10,11].map(n=>{const A=enumerate(n);return {n,size:A.length,out:[.5].map(p=>{const H=n*n-(1+2*p)*n+2*p+p*p;let b=1e9,L=[];for(let {C,key} of A){let x=graphNorm(n,C,0,p).max*p*p-H;for(let root=1;root<n;root++){const y=graphNorm(n,C,root,p).max*p*p-H;if(y<[-6,-6,-5,-5,-4,-4][n-6])throw Error("rerooted candidate");}if(x<b){b=x;L=[key];}else if(x===b)L.push(key);}return [p,+b.toFixed(6),L];})};});
 })();
 if(JSON.stringify(r)!=="[{\"n\":6,\"size\":19,\"out\":[[0.5,-6,[\"()|(()())|(())\"]]]},{\"n\":7,\"size\":57,\"out\":[[0.5,-6,[\"()|(()())|(()())\"]]]},{\"n\":8,\"size\":161,\"out\":[[0.5,-5,[\"()|(()()())|(()())\"]]]},{\"n\":9,\"size\":471,\"out\":[[0.5,-5,[\"()|(()()())|(()()())\"]]]},{\"n\":10,\"size\":1351,\"out\":[[0.5,-4,[\"((()()))|(()())|(()())\",\"((()()()))|(()())|(())\"]]]},{\"n\":11,\"size\":3922,\"out\":[[0.5,-4,[\"((()()()))|(()())|(()())\",\"((()()()()))|(()())|(())\"]]]}]")throw Error("census");
 console.log(r);
