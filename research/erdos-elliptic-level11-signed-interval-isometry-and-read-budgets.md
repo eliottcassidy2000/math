@@ -79,3 +79,33 @@ if(feasible(all,6)||!feasible(all,7)||feasible(normalized,5)||!feasible(normaliz
 ```
 
 The recursion tries each nonconstant named bit as the first read and requires both resulting subsets to be distinguishable at depth one less. Bounding their sizes by the number of remaining answer transcripts cannot exclude a successful tree. Thus the computation is a finite decision-tree certificate, not a greedy search.
+
+## Feedback with one false answer: 12 reads for either structured sector
+
+The sharp worst-case adaptive cost for a single sixty-word sector is **12 physical reads**, with one wrong answer permitted and no physical arc reread, provided each named bit has at least three copies. That holds for both structured sectors even at the trivial translation level (each such bit has physical weight 3 or more). This does not repair the two singleton free bits of the whole trivial board.
+
+A state (A,B) is the pair of compatible candidate sets with zero and exactly one mismatch, respectively. For answer sign σ to a named bit, let M_σ be the mask of words with that bit. The successor is (A∩M_σ, (B∩M_σ)∪(A\M_σ)). If k queries remain, prune when (k+1)|A|+|B|>2^k: zero-mismatch words each demand one transcript for no error and k for the position of a single error. Exactly-one-mismatch words each demand one transcript. Early leaves can be padded for this count. A bit constant on A∪B need not be queried: the truthful branch leaves the state unchanged. In particular after three queries of one bit, all remaining candidates agree on its majority value, so a tree using only nonconstant reads never needs more than three physical copies. The following recurrence (append to the replay above) gives depths 10 and 11 impossible and 12 possible. The one-lie transcript bound already excludes 9. The signed chart transports the tree, including every wrong answer.
+
+```js
+const noisyMemo=new Map();
+function noisy(A,B,k){
+  const a=pop(A),b=pop(B);
+  if(a+b<=1)return true;
+  if(k<=0||(k+1)*a+b>2**k)return false;
+  const key=(A<<64n)|(B<<4n)|BigInt(k);
+  if(noisyMemo.has(key))return noisyMemo.get(key);
+  const C=[];
+  for(const M of masks){
+    if(!((A|B)&M)||!((A|B)&~M))continue;
+    const X=A&M,Y=A^X,U=(B&M)|Y,V=(B&~M)|X;
+    const largest=Math.max(k*pop(X)+pop(U),k*pop(Y)+pop(V));
+    if(largest<=2**(k-1))C.push([largest,X,U,Y,V]);
+  }
+  C.sort((a,b)=>a[0]-b[0]);
+  const ok=C.some(([,X,U,Y,V])=>noisy(X,U,k-1)&&noisy(Y,V,k-1));
+  noisyMemo.set(key,ok);
+  return ok;
+}
+if(noisy(all,0n,10)||noisy(all,0n,11)||!noisy(all,0n,12))
+  throw Error("one-error read depth");
+```
