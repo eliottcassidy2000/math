@@ -49,3 +49,10 @@ Here is the six-query policy with at most two crossings:
 [["",3],["0",5],["00",15],["000",2048],["0000",2056],["00001",2057],["0001",2049],["00010",2056],["001",8],["0010",2048],["00100",2062],["01",4],["010",8],["0100",2048],["01000",2063],["1",2],["10",5],["100",8],["1000",2048],["10000",2063]]
 ```
 I checked it directly on all 2,100 tape/error placements by taking the lower-triangular Pascal transform of each candidate's **displacement**, then taking ordinary dot products with the raw masks. Equivalently one could transpose the Pascal matrix when pulling back a query, but applying the untransposed matrix to queries gives a different experiment.
+
+### Simultaneous incidence optimum
+
+The crossing-optimal six-query strategy can also attain [Fermat's sharp thirteen-incidence bound on the original clock](https://github.com/eliottcassidy2000/math/blob/edca1ad5b2e35af433acc010d3361cf8c126cd64/research/fermat-gilbreath-pascal-five-site-exact-ten-incidences.md), with fan-in at most four. A policy attaining both sharp budgets is below, with the same default acceptance rule. The verification loops over all 300 legal hypotheses and all seven lie positions, checking that no used mask repeats, every mask has at most four bits, the sum of mask weights is at most thirteen, and at most two masks hit both windows. All 2,100 cases pass.
+```js
+[["",3],["0",15],["00",2048],["000",2056],["0000",4],["00001",5],["0001",8],["00010",2052],["001",4],["0010",2051],["00100",2052],["01",4],["010",11],["0100",12],["01000",2048],["1",2],["10",5],["100",8],["1000",2050],["10000",2061]]
+```
