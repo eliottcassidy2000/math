@@ -27,7 +27,13 @@ The two checks force all four cut displacements to vanish. In the third section,
 
 Consider the four reported bad alternatives supported on (1094423,1094424), (1319932,1319935), (1319942,1319943), and (1319944,1319945), respectively. Their nonzero displaced cut supports are pairwise disjoint: {A}, [1319933,1319935], {C}, and {D}. A single interval sum, even exact, looks at only two cuts and cannot distinguish the actual tape from all four witnesses. This lower bound holds on the actual answer path of any adaptive strategy.
 
-If a **fixed** bank must tolerate one erased answer, four checks are necessary: each of those four witnesses must be detected twice, and each interval detects at most two. Four also suffice: query all four negative-to-positive intervals {A,B} × {C,D}. Deleting any one query still forces all four cuts to agree. Every one of these four actual sums has residue 1. No claim is made about the adaptive one-erasure optimum or silently wrong answers.
+If a **fixed** bank must tolerate one erased answer, four checks are necessary: each of those four witnesses must be detected twice, and each interval detects at most two. Four also suffice: query all four negative-to-positive intervals {A,B} × {C,D}. Deleting any one query still forces all four cuts to agree. Every one of these four actual sums has residue 1. Adaptive acquisition can do better, as below.
+
+## Feedback with one erased interval answer: three attempts, no interval repeated
+
+Ask A–C first. If this answer is erased, ask A–D and B–C, which jointly enforce all four cut equalities. If A–C answers yes, ask B–D. If the latter is erased, use the distinct interval **[1319934,1319945)** (call its left cut B′). Its actual half-gap sum is 205≡1 mod 3, and B′ still has half-displacement in {0,−2}. Thus A–C and B′–D pin A,C,D and B′. Unlike B, B′ allows one other path in the middle section, [0,−2,0,0,0]. That path changes only raw sites 1319932 and 1319933; it does not contain the forbidden pair (1319932,1319935). The other two active sections are already actual and no other section carries a bad pair. Hence this fallback also certifies the target. Branches with a received no do not claim the actual tape is certified.
+
+Two attempts cannot suffice against one allowed erasure: erase the first, leaving at most one exact interval, which cannot distinguish the four single-pair witnesses. So the one-erasure optimum is **3 adaptive attempts versus 4 fixed**, with no physically repeated interval. The objective is certification on the actual transcript, not identifying every alternative row or tolerating a silently wrong bit.
 
 ## Replay
 
