@@ -27,8 +27,7 @@ function guard(word, cap){
   for(let i=0;i<holes.length;i++)if(rem&bit(i)){const relevant=opts[i].filter(([j])=>!(used&bit(j)));if(!relevant.length){return null;}if(!branch||relevant.length<branch.length)branch=relevant;}
   const pop=m=>{let n=0;for(;m;m&=m-1n)n++;return n;};
   branch.sort((a,b)=>pop(b[2]&rem)-pop(a[2]&rem));
-  for(const [j,a,m] of branch){solve(rem&~m,used|bit(j),[...path,[banks[j][0],a]]);}
-  memo.add(key);return null;
+  for(const [j,a,m] of branch){solve(rem&~m,used|bit(j),[...path,[banks[j][0],a]]);}return null;
  }
  solve(U,0n);return {marks,holes,nodes,min,sols};
 }
