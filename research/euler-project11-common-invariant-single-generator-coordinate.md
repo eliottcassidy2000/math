@@ -1,0 +1,11 @@
+# One degree-p coordinate exposes the multiplication of the common invariant ring
+
+The [sharp common invariant digit chart](https://github.com/eliottcassidy2000/math/blob/2329223e83e91cddf15957cc84b18bbb943a665c/research/project11-sharp-common-block-invariants-digit-chart.md) can use a single common coordinate at every precision: set Z=x^p−x over Z, and write R=Z/p^k (the ring of integers modulo p^k). The common invariant ring inside R[x] is exactly
+
+    { Σ_n c_n Z^n : c_0 arbitrary, p^max(0,k−v_p(n)) divides c_n for n>0 }.
+
+In several variables use Z_i=x_i^p−x_i. A coefficient c_e of Z^e must be divisible by p^max(0,k−min_i v_p(e_i)), with v_p(0)=∞. The formula includes the constant and is compatible with the total-degree filtration: Z^e has degree p|e| and a distinct monic leading monomial.
+
+To prove the one-coordinate presentation, the common invariant Z^(p^i) has degree p^(i+1). Its ordinary derivative is divisible by p^i. Also Z(x+1)−Z(x) is divisible by p. Raising two polynomials congruent modulo p to successive p-th powers improves their congruence by at least one power of p per step by the binomial theorem, so Z^(p^i) is invariant under translation modulo p^(i+1), hence modulo p^i. Thus these powers can replace the falling factorial generators in the same digit descent: modulo p at precision k, the allowed monomials are precisely in Z^(p^k); subtract that marked digit and divide by p. Iterating gives precisely the asserted coefficient ideals. The same argument in simultaneous coordinates proves the multivariable statement.
+
+Unlike the varying falling-factorial charts, this presentation makes multiplication plain: use ordinary convolution of coefficient ideals in one polynomial coordinate per original variable, then reduce coefficients modulo p^k. For example in one variable, writing w(n)=max(0,k−v_p(n)), the marked monomial p^w(n) Z^n is absent when w(n)=k. Products of two present terms have carry p^[w(n)+w(m)−w(n+m)] relative to the target coordinate; the exponent is nonnegative by v_p(n+m)≥min(v_p(n),v_p(m)). The product is zero if the combined p-power reaches k. No rerouting to other exponents is necessary. This is an ordinary polynomial invariant ring, not higher Witt gluing.
