@@ -14,7 +14,7 @@ For any odd p, the exact equivalence is
 ```
 p | (k·2^n−1)  iff  k = 2^(−n) mod p.
 ```
-If the Riesel classes cover n, reflecting the exponent covers all residues for p | (k−2^n). This only guarantees a divisor; it does not by itself exclude equality to that divisor, or to a power of the divisor. If k−2^n=p^e, the cover forces p in P. Modulo every q in P the candidate equals 2^n+p^e. The first term has period 24; the second has period dividing 240 at q≠p and is identically zero at q=p for e≥1. Exhaust exactly those pairs: **zero** survive at each of the 48 k classes. The argument also holds for any even base b congruent to 2^u modulo M with gcd(u,24)=1: both the cover and the additive candidate list are merely permuted in n. To ensure proper multiplicative divisibility use k>241 as above.
+If the Riesel classes cover n, reflecting the exponent covers all residues for p | (k−2^n). This only guarantees a divisor; it does not by itself exclude equality to that divisor, or to a power of the divisor. If k−2^n=p^e, the cover forces p in P. Modulo every q in P the candidate equals 2^n+p^e. The first term has period 24; the second has period dividing 240 at q≠p and is identically zero at q=p for e≥1. Exhaust exactly those pairs: **zero** survive at each of the 48 k classes. Each full cover is irredundant: its six prime guards have respectively 8,4,1,1,1,1 privately covered exponents. A putative cover omitting a guard could be completed by an arbitrary choice for that guard, contradicting this count; the enumeration therefore also rules out partial wheel supports. The argument also holds for any even base b congruent to 2^u modulo M with gcd(u,24)=1: both the cover and the additive candidate list are merely permuted in n. To ensure proper multiplicative divisibility use k>241 as above.
 
 ## Two cyclic sheets and the effect of relabeling
 
@@ -45,6 +45,9 @@ const crt=r=>P.reduce((s,p,i)=>{
 if(C.length!==48||!C.some(r=>crt(r)===509203))throw Error("cover census");
 for(const r of C){
  const k=crt(r);
+ const priv=D.map((_,i)=>Array.from({length:24},(_,n)=>n)
+  .filter(n=>D.every((d,j)=>i===j?!((n-r[j])%d):!!((n-r[j])%d))).length);
+ if(String(priv)!=="8,4,1,1,1,1")throw Error([r,priv]);
  for(let p=0;p<P.length;p++)for(let n=0;n<24;n++)for(let e=0;e<240;e++)
   if(P.every((q,i)=>(p2[i][n]+pe[p][i][e]-k)%q===0)) throw Error([r,P[p],n,e+1]);
 }
