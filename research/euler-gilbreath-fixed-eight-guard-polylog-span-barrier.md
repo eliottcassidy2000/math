@@ -1,0 +1,11 @@
+# Fixed eight-site translates need span at least \(R(\log R)^8\)
+
+The [polynomial-span construction](https://github.com/eliottcassidy2000/math/commit/24c05aba30a5fef0a01be0c3ecc1bb142bbd83be) chooses separated translates of one fixed eight-site guard. In this same translate-only family, **any** full-union admissible placement of \(R\) distinct starts has span
+\[
+ H\gg_A R(\log R)^8.
+\]
+It does not matter whether the missing residue at each prime is chosen in advance, or optimized after seeing the entire union. The implied constant can depend on the fixed guard, including its scale. The result is not a lower bound for changing the guard shape or for requiring masks admissible only individually.
+
+Let \(A\) be the fixed set of eight offsets. For every prime \(p\), the actual union omits some \(c_p\), hence every start avoids all the residues \(c_p-a\), \(a\in A\). Their number \(\rho(p)\) is \(|A\bmod p|\), independent of \(c_p\), and equals eight away from finitely many primes dividing differences (discard all primes up to eight as well). This gives a dimension-eight **upper** sieve on the interval of starts of length at most \(H+1\), with arbitrary translations of the forbidden classes. For squarefree \(d\) the CRT gives the count \((H+1)\rho(d)/d+O(\rho(d))\), with a remainder independent of the chosen holes. Apply the fixed-dimensional upper-bound fundamental lemma, in the same [beta-sieve normalization](https://www.utupub.fi/server/api/core/bitstreams/8b6b144a-c064-4a7b-8b57-ed10ecf691d9/content#page=18) as the construction: choose sieve level \(D=(H+1)^{1/2}\) and \(z=(H+1)^{1/(2s)}\) with \(s\) a sufficiently large fixed constant. The main term is \(O_A(H/(\log H)^8)\) by the product formula; the sum of the sieve remainders is bounded here by the elementary squarefree majorant \(\sum_{d\le D}8^{\omega(d)}\ll D(1+\log D)^7\) (upper beta weights are bounded in magnitude by 1). Thus \(R\ll_A H/(\log H)^8\). Since distinct integer starts also give \(H\ge R-1\), the claimed inequality follows.
+
+The same argument applies to any fixed \(k\)-site patch and yields \(R(\log R)^k\). This isolates the price of reusing the same patch: selecting the holes adaptively cannot bypass the sieve dimension. Actual consecutive-prime realization remains conditional.
