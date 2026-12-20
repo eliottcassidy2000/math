@@ -6,7 +6,7 @@ Over Z₂ on degree <N, take one odd shift and one even shift of valuation s≥1
 
 The first count was obtained in [the mixed first-layer calculation](https://github.com/eliottcassidy2000/math/blob/764e8b025b25ed17786200d85d4e64f7505c60a4/research/euler-project11-mixed-smith-first-layer-all-cutoffs.md). The second count is independent of the depth of the even shift, not just of its unit part.
 
-Put T=Δ₁ in the ordinary polynomial lattice. An odd shift equals T times a commuting integral unit, by the translation geometric series. The even shift equals (2T+T²) times a commuting integral unit: compare it with shift 2, and again use that the quotient step is an odd integer. Thus the operator reduces exactly to T²(2+T). In the monic falling-factorial basis, column e≥2 has entries
+Put T=Δ₁ in the ordinary polynomial lattice. An odd shift equals T times a commuting integral unit, by the translation geometric series. When s=1, the even shift equals (2T+T²) times a commuting integral unit: compare it with shift 2, and again use that the quotient step is an odd integer. Thus the operator reduces exactly to T²(2+T). In the monic falling-factorial basis, column e≥2 has entries
     
     2e(e−1) at row e−2,
     e(e−1)(e−2) at row e−3 when e≥3.
