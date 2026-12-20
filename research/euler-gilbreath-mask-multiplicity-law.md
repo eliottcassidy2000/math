@@ -3,7 +3,7 @@
 The [phase-count law](https://github.com/eliottcassidy2000/math/blob/1a306e444de0c8f83bcb787d0a0ab855583fcf6c/research/gilbreath-length24-wheel-compression-exact-phase-law.md) gives the total savings; the same marked intersections determine the whole multiplicity profile. Choose a group/phase class uniformly among those with at least one surviving word, and let J be the number of surviving words in that group. As the wheel limit Y tends to infinity:
 
 * The probabilities J=2 and J=3 are each of order 1/log Y. Their ratio tends to approximately **49.48134:1**.
-* Conditional on a phase sharing at least two words, **1.98101%** have exactly three in the limit; the rest have two, up to a vanishing error.
+* Conditional on a phase sharing at least two words, **1.98093%** have exactly three in the limit; the rest have two, up to a vanishing error.
 * The probability J≥4 is O((log Y)^−2). In particular a pair-only model misses part of the leading term even though every union in that leading term has just one extra site.
 
 These are counts of wheel phase classes, not of prime starts.
