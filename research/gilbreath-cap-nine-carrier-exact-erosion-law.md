@@ -4,6 +4,8 @@ The [cross-depth closure doublet](https://github.com/eliottcassidy2000/math/blob
 
 There is a sharper distinction after thinning. Independently retain physical sites with probability q. At length 24 the larger carrier always has the greater survival probability for 0<q<1. At length 23 the smaller carrier wins for q<√2−1, the larger wins for q>√2−1, with one interior tie. Counting words alone does not predict this: the smaller carrier starts with eight length-23 words versus seven.
 
+For the pinned carrier lists, the 51-word length-two supports have 8 maximal length-two generators and 2 maximal length-one generators; the 50-word supports have 7 and 4. This reverses the assignment (but not the multiset of antichain sizes) in the capped note. The direct enumeration was cross-checked against the independent full wheel catalogue, with translated coordinates, for every length through 26.
+
 ## Proof and exact signatures
 
 A word is a sequence of selected sites in the given translated support, with positive half-gaps at most 9. On successive triples of half-gaps read D(a,b,c)=||a−b|−|b−c||. Require D≡0 mod 3 and adjacent D values unequal. A length-L word has L+4 sites; any longer word contains a length-L word as a consecutive truncation. This uses the same raw lane-0 cap-nine convention as the wheel catalogue. It is not sufficient that the individual sites survive for the corresponding primes to be consecutive.
@@ -66,7 +68,7 @@ for(const j of [8,7]) for(const U of b.lead[j][3]){
  })).length);
  const total=G.reduce((a,b)=>a+b);
  if(j===8 ? deep!==25||A[25].length!==1||total!==9 :
-     deep!==26||A[26].length!==1||A[25].length!==3||total!==(A[2].length===50?32:33))
+     deep!==26||A[26].length!==1||A[25].length!==3||total!==(A[2].length===51?32:33))
    throw Error("uncapped antichain");
  const out=[24,23,22].map(l=>spectrum(A,U.length,l)[1]
     .map((v,k)=>v?`${k}:${v}`:"").filter(Boolean).join(","));
