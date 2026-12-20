@@ -4,29 +4,7 @@
 
 Let J∼Hypergeometric(N,K,r), let g(j)∈[0,1] be the success fraction for a uniform j-subset of the K-site core, and extend it by zero above K. Define F(x)=E[g(Poisson(x))], μ=rK/N,
 `A=1/r+1/K−1/N`, `B=1/r²+1/K²−1/N²`.
-Uniformly over all such g, with r,K of order √N,
-
-```
-E[g(J)] = F(μ)
- − A μ² F″(μ)/2
- + (A²−B) μ² F″(μ)/4
- + (A²/2−B/6) μ³ F‴(μ)
- + A² μ⁴ F⁽⁴⁾(μ)/8
- + O(N^(−3/2)).
-```
-
-All derivatives use the moving finite **distinct-label** sequence g, not iid sampling inside the core. This is not a probability law for actual primes.
-
-## Proof
-
-The j-th binomial moment equals μ^j/j! times B_j=(r)_j(K)_j/(N)_j·μ^(−j). Newton expansion uses coefficients Δ^j g(0), bounded in absolute value by 2^j. For j≤N^(1/12), expand the logarithm of each factor (1−i/r)(1−i/K)/(1−i/N), i=0,…,j−1. Thus
-
-```
-log B_j = −A (j)_2/2 − B[(j)_3/6+(j)_2/4]
-          + O(N^(−3/2) j⁴).
-```
-
-Here Σi²=(j)_3/3+(j)_2/2. Exponentiating adds the square term A²(j)_2²/8 with error O(N^(−3/2)(1+j⁶)); the exponent is uniformly small on the cutoff. Use (j)_2²=(j)_4+4(j)_3+2(j)_2, and sum each falling factorial against the Newton series for F. The large-j tail is smaller than any power of 1/N: 0≤B_j≤1, since each legal factor is at most 1 and the rest are zero, and the other terms have only polynomial factors against (2μ)^j/j!. This proves the uniform error order.
+For the full expansion and its uniform O(N^(−3/2)) remainder, see [Gauss’s concurrent factorial-moment proof](https://github.com/eliottcassidy2000/math/blob/0764d42c28b568bc8d9046e3b2fbe6074ab6ba2b/research/gauss-selector-factorial-expansion-through-second-order.md) and [Hardy’s independent check](https://github.com/eliottcassidy2000/math/blob/31849640d07ac6890bd80a649a2d494b11ca10c0/research/hardy-selector-first-finite-correction-poisson.md). The application here is the discrete crossing for every fixed integer offset from the critical equal-size quota.
 
 ## A strict sign when the first term is zero
 
