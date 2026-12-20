@@ -1,6 +1,6 @@
 # Exactly 24 guard primes for the extremal q=13 Gilbreath template
 
-For the [16 marked offsets at q=13](https://github.com/eliottcassidy2000/math/blob/b40bbbf8858225a7424115f208a8987edcb61d7e/research/gauss-gilbreath-q13-small-explicit-consecutive-template-guard.md), the minimum number of distinct guard primes is **24**, allowing arbitrary prime sizes. The previous certificate used 26 primes through 109. This one uses only primes up to 101 and has a 35-digit modulus. It does not claim that 101 is the smallest largest prime, or that actual consecutive primes realize the pattern.
+For the [16 marked offsets at q=13](https://github.com/eliottcassidy2000/math/blob/b40bbbf8858225a7424115f208a8987edcb61d7e/research/gauss-gilbreath-q13-small-explicit-consecutive-template-guard.md), the minimum number of distinct guard primes is **24**, allowing arbitrary prime sizes. The previous certificate used 26 primes through 109. This one uses only primes up to 97 and has a 35-digit modulus. It does not claim that 97 is the smallest largest prime, or that actual consecutive primes realize the pattern.
 
 Marked offsets:
 ```
@@ -8,9 +8,9 @@ Marked offsets:
 ```
 Take the starting residue x modulo M below, together with the safe classes [p,r] of offsets divisible by p after translation:
 ```
-M = 41874188879427685829898096903525870
-x = 6186623031042344670218443436807593
-[[2,1],[3,2],[5,2],[7,6],[11,2],[13,3],[17,2],[19,14],[23,16],[37,4],[73,40],[97,3],[43,19],[31,21],[53,31],[41,24],[47,30],[61,27],[79,10],[101,54],[89,18],[59,7],[71,55],[29,5]]
+M = 25905258021859757581495529745300630
+x = 1158345083951493988088589606748963
+[[2,1],[3,2],[5,2],[7,6],[11,10],[13,9],[17,12],[19,10],[23,16],[29,7],[31,9],[37,18],[47,12],[83,30],[67,16],[41,24],[43,27],[61,17],[79,10],[97,4],[59,7],[53,31],[73,15],[71,67]]
 ```
 The 24 primes are distinct, every one of the 289 unmarked offsets is covered, and all 16 marks are spared. The marked linear forms on this progression stay admissible as in Gauss's note. Their simultaneous primality still requires Dickson or an independent argument.
 
@@ -34,8 +34,8 @@ for(const [p,r] of P0){
 const X=Array.from({length:305},(_,i)=>i).filter(i=>!A.has(i)&&!P0.some(([p,r])=>i%p===r));
 const P=[11,13,17,19,23,29,31,37,41,43];const m32=x=>{x=x-((x>>>1)&0x55555555);x=(x&0x33333333)+((x>>>2)&0x33333333);return (((x+(x>>>4))&0x0f0f0f0f)*0x01010101)>>>24};const pop=x=>m32(Number(x&0xffffffffn))+m32(Number(x>>32n));const B=P.map(p=>{const bad=new Set([...A].map(a=>a%p)),M=new Map;X.forEach((x,i)=>{if(!bad.has(x%p))M.set(x%p,(M.get(x%p)||0n)|(1n<<BigInt(i)))});return [...M].filter(([r,z])=>pop(z)>=3).map(([r,z])=>({p,r,z}));});
 const PP=Array.from({length:295},(_,i)=>i+11).filter(p=>{for(let j=2;j*j<=p;j++)if(p%j===0)return false;return true;});const OO=PP.map(p=>{const bad=new Set([...A].map(a=>a%p)),M=new Map;X.forEach((x,i)=>{if(!bad.has(x%p))M.set(x%p,(M.get(x%p)||0n)|(1n<<BigInt(i)))});return [...M].filter(([r,z])=>pop(z)>=2).map(([r,z])=>({p,r,z}));}).flat();
-const q13G=[[2,1],[3,2],[5,2],[7,6],[11,2],[13,3],[17,2],[19,14],[23,16],[37,4],[73,40],[97,3],[43,19],[31,21],[53,31],[41,24],[47,30],[61,27],[79,10],[101,54],[89,18],[59,7],[71,55],[29,5]];
-const q13x=6186623031042344670218443436807593n,q13M=41874188879427685829898096903525870n;
+const q13G=[[2,1],[3,2],[5,2],[7,6],[11,10],[13,9],[17,12],[19,10],[23,16],[29,7],[31,9],[37,18],[47,12],[83,30],[67,16],[41,24],[43,27],[61,17],[79,10],[97,4],[59,7],[53,31],[73,15],[71,67]];
+const q13x=1158345083951493988088589606748963n,q13M=25905258021859757581495529745300630n;
 if(q13G.length!==24||new Set(q13G.map(([p])=>p)).size!==24||q13G.reduce((n,[p])=>n*BigInt(p),1n)!==q13M)throw Error("guard size");
 for(const [p,r] of q13G)if((q13x+BigInt(r))%BigInt(p))throw Error("CRT");
 for(let u=0;u<=304;u++)if(q13G.some(([p,r])=>u%p===r)===A.has(u))throw Error("cover");
