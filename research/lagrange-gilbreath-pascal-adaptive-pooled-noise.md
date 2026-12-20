@@ -43,3 +43,13 @@ for y in range(4096):
 ```
 
 The proof concerns certifying the finite seed diagnostic from coarse pooled data. It does not make those pools short intervals, establish prime adjacency beyond the inherited tape, or bound Gilbreath at unbounded depth. A further constrained question is how sparse these six pools can be after Pascal inversion.
+
+## Addendum: only one outsider, with all five opening pools fixed
+
+The earlier construction placed a spare on each branch. In fact only **one** is needed, without adapting any of the first five questions. This is a nonbranching-opening variant of the [independent one-spare strategies](https://github.com/eliottcassidy2000/math/blob/eb6fd29fba7dce72c152b9f3b389d0a7b0bfdef8/research/fermat-gilbreath-pascal-six-distinct-pooled-one-lie.md).
+
+Ask for the four named bits (x_i), then their XOR **including** the one designated spare (u). If exactly one report disputes the reference, recheck that same form with (u) toggled in or out. Accept on zero discrepancies, or when the single discrepancy clears on its fresh check; otherwise reject.
+
+When (u=0) a bad input has nonzero (x) and the five truthful responses have even weight at least two. When (u=1) a bad input has |(x)| at least two, and its response weight is the least odd integer not below |(x)|, hence at least three. So any bad input still consistent with a single reported discrepancy must have (u=0), and its lie is already spent. The updated physical query is then truthful and retains the disputed discrepancy. The proof works for any number (k\ge2) of marks, a reference of weight (k), and alternatives of weight at most (k-1). The fixed opening followed by its one fresh repair takes (k+2) reads. The all-zero lower bound gives (k+2) even if rereads are allowed: fewer than (k+1) initial binary forms cannot give a (k)-dimensional distance-two code on the deletion cube.
+
+For the replay above replace Q by [1, 2, 4, 8, 31] and spare by [4, 4, 4, 4, 4]. All 2,100 checks pass. At two lies, an exact enumeration of extensions of the particular seven opening forms [1,2,4,8,7,11,13] by one or two outside coordinates found no nine-query fresh policy with that fixed opening. This is a restricted search, not a lower bound on general adaptive policies.
