@@ -12,14 +12,23 @@ In the linked row verifier, add `let hot=[];` before its final depth loop and in
 ```js
 if(t>=144){
  const cache=new Map(),list=[];
+ function gcd(a,b){return b?gcd(b,a%b):a;}
  function bad(x){
-  if(x<256)return +(x>1);
+  if(x<256)return [BigInt(x>1),1n];
   if(cache.has(x))return cache.get(x);
-  const c=nodes[x][1],q=c.reduce((s,z)=>s+bad(z),0)/c.length;
-  cache.set(x,q);return q;
+  let a=0n,b=1n;
+  const c=nodes[x][1];
+  for(const z of c){
+   const [n,d]=bad(z);a=a*d+b*n;b*=d;
+   const g=gcd(a,b);a/=g;b/=g;
+  }
+  b*=BigInt(c.length);
+  const g=gcd(a,b),v=[a/g,b/g];cache.set(x,v);return v;
  }
- for(let j=0;j<N-t;j++){const q=bad(a[j]);if(q)list.push([j,q]);}
+ for(let j=0;j<N-t;j++){
+  const [n,d]=bad(a[j]);if(n)list.push([j,String(n)+"/"+String(d)]);
+ }
  hot.push([t,list]);
 }
 ```
-Return `hot` alongside the other outputs, remove the optional progress notifications, and call `addWheel([3,5,13,43,193],1048576,146)`. The exact mass assertion can use rational arithmetic in the few surviving hot nodes, or append a structural check: for each of the singleton hot lists at 144 and 145, enumerate only the active variables of that node and compare the integer hot count times four with the product of their arities. The numerical replay reported exactly 0.25 at each location. This does not require knowing the actual half-gap selections.
+Return `hot` alongside the other outputs, remove the optional progress notifications, and call `addWheel([3,5,13,43,193],1048576,146)`. The exact integer-fraction replay produced `[[144,[[733576,"1/4"]]],[145,[[733575,"1/4"]]],[146,[]]]`. This does not require knowing the actual half-gap selections.
