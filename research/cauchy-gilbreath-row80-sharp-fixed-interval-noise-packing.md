@@ -20,7 +20,45 @@ Use the cyclic graph on the 24 marked vertices whose edges are lengths 1,…,flo
 
 Twenty of the 24 disjoint witnesses have singleton cut support. Among reports incident to those twenty layers, only binom(20,2)=190 distinct intervals can count twice toward the twenty distance requirements. Thus every distinct bank has at least 20D−190 reports, strictly larger than the reread optimum 12D at every D≥24. More generally, for a subcollection J of disjoint supports of sizes s_i the distinct lower bound is |J|D−Σ_(i<j in J)s_i s_j. These inequalities allow all other cut layers and exact numerical reports.
 
-For an upper bound at 24≤D≤262144, use the complete graph on the 24 cover cuts and attach D−23 arbitrary outside cut layers to every cover vertex. A wrong row colors the core nonconstantly, giving at least 23 internal disagreements. Each additional layer, regardless of its shift, contributes at least one more disagreement with the nonconstant core. This uses 24D−276 distinct reports. At D=24 the resulting bracket is **290–300**; the sharp bank with rereads uses 288. Beyond D=262144 even the full set of distinct intervals cannot distinguish a singleton witness often enough. This is a strict loss of the old linear law, not merely a limitation of finding a higher-degree circulant on the chosen bank.
+For an upper bound at 24≤D≤262144, use the complete graph on the 24 cover cuts and attach D−23 arbitrary outside cut layers to every cover vertex. A wrong row colors the core nonconstantly, giving at least 23 internal disagreements. Each additional layer, regardless of its shift, contributes at least one more disagreement with the nonconstant core. This uses 24D−276 distinct reports. At D=24 the general bounds give 290–300; the exact **290** below closes the first step. With rereads the optimum remains 288. Beyond D=262144 even the full set of distinct intervals cannot distinguish a singleton witness often enough. This is a strict loss of the old linear law, not merely a limitation of finding a higher-degree circulant on the chosen bank.
+
+## Exact first step: 290 distinct reports at distance 24
+
+Use all 190 pairwise intervals on the **20 singleton witness cuts**. Attach five distinct outside comparisons to each singleton, for 100 extra intervals. The outside bank has these cut degrees:
+
+| Outside cut | Degree |
+|---|---:|
+| 225963 | 20 |
+| 152542, 152548, 163628, 163636, 235563, 235568 | 12 each |
+| 225965, 225970 | 4 each |
+
+Connect 225963 to every singleton. List the remaining 80 outside-endpoint tickets in the displayed cut order, with a block of repeated tickets for each cut, and assign them cyclically to the 20 singleton cuts. Each singleton gets four such tickets, and no pair repeats since every block has length at most 20.
+
+Both displacement signs occur at least twice on the singleton set. If its coloring is nonconstant but is not one outlier against 19 equal residues, the complete graph contributes at least 36 disagreeing bits. If there is one outlier, the common color must be zero. The singleton's 19 internal discrepancies receive five more from its outside comparisons. For any exterior neighbor that does **not** match the outlier its own edge pays. If it matches the outlier, use any other edge from that exterior neighbor to a zero singleton instead. All exterior neighbors have degree at least two, and the five paid edges are distinct. This proof does not assume their displacements are of bounded height.
+
+The only other case has all 20 singleton cuts true. The complete replay leaves 590 bad local choices. Each moves at least weight 24 at the specified exterior cuts: at groups 3740, 4029 and 5732 a paired 12+12 charge suffices; at 5516 the 20-edge hub moves together with at least one of the two degree-four cut marks. Those comparisons are all to true singletons, so each charge is paid. The old independence of group options prevents masking this local nonzero shift with a different group. This proves distance 24 for the bank, matching the 290 lower bound. [Erdős's parallel bracket](https://github.com/eliottcassidy2000/math/blob/60f02b52b279f4df45b12c1098a980e26e972d7a/research/erdos-gilbreath-row80-fixed-distinct-intervals-beyond-circulants.md) also gives the unrestricted moving-anchor upper bound and the strict surcharge; the weighted attachment above attains its lower end.
+
+Replay after the original fixture generates `v`:
+```js
+const single=[31554,99445,100985,104065,104073,104077,126171,141332,149679,149687,157674,161438,161445,189715,202317,224659,225278,235564,235590,256419], U=new Set(single);
+const out=[225963,152542,152548,163628,163636,235563,235568,225965,225970], deg=[20,12,12,12,12,12,12,4,4];
+const ES=Array.from({length:20},(_,i)=>[i,0]);let slot=0;
+for(let j=1;j<out.length;j++)for(let k=0;k<deg[j];k++)ES.push([slot++%20,j]);
+if(ES.length!==100||new Set(ES.map(x=>x.join())).size!==100||single.some((_,i)=>ES.filter(x=>x[0]===i).length!==5))throw Error("bank");
+let nb=0;
+for(const [,t,E] of v.late)if(t>80){
+ let h=0,Q=new Map();
+ for(let i=0;i+1<E.length;i++){
+  h+=v.d[E[i]]/2;
+  if(h%3)for(const c of [...single,...out])if(E[i]<c&&c<=E[i+1])Q.set(c,h);
+ }
+ if(single.some(c=>Q.has(c)))continue;
+ nb++;
+ if(out.reduce((s,c,j)=>s+(Q.has(c)?deg[j]:0),0)<24)throw Error("outside cover");
+}
+if(nb!==590)throw Error("bad outside family");
+
+```
 
 ## Replay
 
