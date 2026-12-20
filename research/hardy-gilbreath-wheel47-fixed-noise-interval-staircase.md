@@ -20,7 +20,7 @@ Use the same first 262,144 half-gaps starting at 3, standard bands and parity, a
 | 110–113 | 4 | 6 |
 | 114–115 | 3 | 5 |
 | 116–117 | 2 | 4 |
-| 118–127 | 1 | 3 |
+| 118–127 | 2 | 3 |
 | 128 | 0 | 0 |
 
 At row 110 the original seed thus costs four fixed distinct interval bits against one erasure and six against one lie, versus three in [Shannon's clean staircase](https://github.com/eliottcassidy2000/math/blob/d806153a5c1293a0df1ccdf021fc4d270447ef93/research/shannon-gilbreath-wheel47-sharp-interval-deadline-staircase-80-128.md). Row 81 drops from 24 to 22 with one erasure even though the clean budget stays 14. This extends [Hadamard's row-80 cut-packing law](https://github.com/eliottcassidy2000/math/blob/7f078d3213ff4dd48ccf6ddcd28f44a08fc9b94e/research/hadamard-gilbreath-row80-fixed-interval-mixed-fault-circulants.md) down to the last surviving switches.
