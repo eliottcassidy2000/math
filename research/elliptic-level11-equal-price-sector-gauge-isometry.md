@@ -25,3 +25,17 @@ All coordinates are mod20. The ordinary unit-step arrows cover every unoriented 
 In particular the 60 disjoint-sector optima are the images of the cyclic interval patterns with lengths 9,10,11; both sectors have the same full distance law, all higher distance moments, and isometric induced geometry modulo complement. The operation labels still distinguish them: one has a simultaneous (2,2) corner, the other also has (0,20) and (20,0), before physical orbit weights. Equal-price aggregation erases that difference, even when no Hamming information is lost.
 
 Concurrent credit: [Gauss independently found the signed isometry on the 60 optimal words and extended it to multiword distance laws](https://github.com/eliottcassidy2000/math/blob/a5a2b06929842cd2419a0441f57652275693e372/research/gauss-elliptic-level11-interval-corner-isometry.md). The table above upgrades the comparison to the entire equal-price energy on all words, including nonoptima.
+
+## The two-variable defect polynomials differ by one closed-cycle term
+
+Write Z_mix(X,Y) and Z_corner(X,Y) for the sums of X^(doubling defect) Y^(tripling defect) over words modulo global complement, in twenty-bit orbit units before the factor three. Then
+```
+Z_mix(X,Y) − Z_corner(X,Y) = (Y²−X²)^10.
+```
+In particular their entire *joint* cost histograms agree below total cost twenty, not just at the optima, and the difference is supported exactly on that shell.
+
+To see this, group the cyclic positions into ten antipodal pairs. A unit-step positive edge and its antipode give an ordinary matching between neighboring pairs; the two nine-step negative edges give the crossed matching with sign reversed. At the quotient wrap the two matchings interchange their parallel/crossed names, but the argument below is unchanged. The colored table above exchanges the names of these two matchings on seven of the ten boundaries: the ordinary matching is called doubling on three boundaries, and tripling on the other seven. On two mixed pairs (each containing opposite bits), the ordinary matching and reversed crossed matching contribute equally, since swap-and-flip leaves a mixed pair unchanged. On an equal and a mixed pair both contribute one. On two equal pairs one contributes zero and the other two; flipping either equal pair exchanges those two contributions.
+
+If any pair is mixed, the boundaries whose two ends are equal form a forest of paths. On each component choose flips of equal pairs that absorb exactly the changed matching names. This gives a bijection, equivariant under global complement, preserving both operation-specific costs between the two charts on this entire set. This uses the same antipodal switch-and-flip mechanism as [Hadamard's sector automorphisms](https://github.com/eliottcassidy2000/math/blob/909c7cc9f81a4c4a4e4759bd7f8362522980d281/research/hadamard-elliptic-level11-sector-signed-cube-isometry.md), now on an arbitrary input word.
+
+Only the all-equal-pair sector remains. Its ten boundaries each contribute exactly two. In the mixed chart the set of doubling defects is the even transition set of the ten-bit cyclic sequence, while in the corner chart it is that set XOR the seven exchanged boundaries, hence odd. Up to complement each even, respectively odd, boundary subset occurs once. Their difference is the stated binomial, explaining why dropping the operation names eliminates the whole discrepancy and why the first nonmatching cost is twenty.
