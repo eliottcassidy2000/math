@@ -19,7 +19,7 @@ m* = [1+sqrt(1+8k)]/(8k) − 1/2
 ```
 The identity for m* follows by using 2δ²=δ+k. The nearest two integers bracket the optimum. A Taylor expansion at m* gives
 ```
-F(t) = 5c²/4 − c t/8 + t²/320
+F(t) = 5c²/4 − c t/8 + t²/160
        − (t²/160) dist(10c/t, Z)² + O(t³).
 ```
 Here the error is uniform for t→0 through all row switches: the second derivative of the full normalized continuous reward at m* is −t²/80+O(t³), its third derivative is O(t³) in a unit neighborhood, and replacing m* with 10c/t in the squared distance changes it by O(t). Expanding the continuous maximum gives the displayed smooth terms. Thus the first-order loss −ct/8 comes from the short-side counting boundary, **not** from choosing an integer maximizer. The first integer penalty is a squared sawtooth at order t². In particular the scalar profile converges smoothly to its leading constant to first order even when the maximizing row switches repeatedly.
