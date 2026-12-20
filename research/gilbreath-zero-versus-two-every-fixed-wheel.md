@@ -1,0 +1,14 @@
+# The smaller zero-versus-two prime alias also defeats every fixed wheel
+
+[The exact last-two-fold rule](https://github.com/eliottcassidy2000/math/blob/ec370bd97c6572ed295e49d48d5e3fab82fb05bf/research/gilbreath-actual-prime-last-two-transfer-sharp-outcomes.md) isolates the exceptional two-unit output and gives genuine consecutive prime examples. [Hadamard's arbitrary-wheel construction](https://github.com/eliottcassidy2000/math/blob/f93c39f5970f5a122187131fa42564e29d4c1922/research/hadamard-gilbreath-one-transfer-beats-every-fixed-wheel.md) handles the four-unit alias. Here is a family for the smaller outcome.
+
+For integers m>L>=3 use the two half-gap words
+```
+(m-L, m+L, m+1, m | m+L),
+(m+L, m-L, m+1, m | m+L).
+```
+The right-driver words before the append are (m,1,L-2,3) and (m,1,L,1). This follows from the first absolute-difference rows (2L,L-1,1) and (2L,L+1,1). The common prefix of the fold sends m+L to L-1. Thus the two last drivers send it to 2 and 0. The raw histogram and right suffix are unchanged, the two shell heights sum equally, the parity tape is unchanged, and the driver transfer is +2,-2 on the last two entries. The first genuine half-gap example in the separate finite note is m=6,L=3.
+
+For any fixed integer modulus M>=1 take m and L multiples of 15M with m>L>=3. The two offset sets after doubling half-gaps have six offsets each and differ at only the second position, by 4L. In particular every corresponding prime position agrees modulo M when the starts agree. At any prime dividing 30 or M the offsets are all congruent to either 0 or 2 (modulo 2 they are all 0), so there is an allowed starting class. At all other primes, which are at least seven, six offsets cannot cover every class. Thus both patterns are unconditionally admissible with the same start class modulo M.
+
+Conditional on the prime-tuples conjecture, either pattern occurs on genuine consecutive primes arbitrarily far out in that class. To see why the consecutiveness requirement is not lost, assign a distinct auxiliary prime bigger than the span and coprime to M to each unlisted integer offset in the span, and require the start plus that offset to be zero modulo its auxiliary prime. These congruences neither block any listed offset nor conflict with one another. On the resulting progression every unlisted offset is composite for sufficiently large starts. The six listed affine forms have a common allowed residue at each prime: the primes forced into the progression's modulus have already been checked, and outside it the original admissibility applies. Prime tuples supplies arbitrarily large simultaneous primes on that progression. Apply separately to the two patterns. This is a conditional infinite obstruction to any **fixed position-residue wheel**; rank synchronization is not asserted in this infinite construction, and the windows do not begin at 2.
