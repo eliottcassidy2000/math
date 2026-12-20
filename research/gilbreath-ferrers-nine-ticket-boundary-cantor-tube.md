@@ -31,3 +31,17 @@ Sum the long holes by count, and the remaining short holes by their lengths. The
 H^d * (6 theta + 12/5) / theta^(1-d).
 ```
 This positive nonconstant function has matching endpoint values at theta=1/8 and theta=1, so the boundary has finite nonzero lower and upper Minkowski contents but no single Minkowski content. The same leading oscillation holds within [0,1], since the external term is only t. In the thin tube the two colors approach equal mass even though the entire budget space has feasible share 7/9. All of this concerns the synthetic spend set.
+
+## Exact relation to the finite zoom tail
+
+[Euler's unconditional zoom law](https://github.com/eliottcassidy2000/math/blob/ec6e2af00dfd370cfa64d875b9b99c15158f470d/research/euler-ferrers-nine-ticket-exact-zoom-tail.md) and this tube law are the same profile after a change of scale. Write delta=8^-h. For every t>=H delta, not merely away from all small gaps,
+```
+P(R_h > delta+t) = P(R_infinity > t).
+```
+Indeed the finite carry gaps have lengths L_n+delta for n<h. Evaluating their positive parts at delta+t exactly removes the pad; the terminal and unit gaps contribute zero. Every omitted infinite gap is at most L_h=H delta, hence already inactive. Below t=H delta the two sides differ by exactly the tail contribution of the omitted infinite gap generations.
+
+In Euler's notation F for the zoom correction, this also gives T(t)=2(3/8)^h F(1+8^h t) whenever H delta<=t<=H, with T the full real-line boundary tube length at epsilon=t/2. The finite final-interval correction cancels its counterpart from adding the exterior tube. To see the logarithmic oscillation directly on that side, put y=x-1 and J=8H. If J*8^m<=y<=J*8^(m+1), m>=-1, sum the finite geometric series in Euler's piecewise-linear formula to get
+```
+F(1+y) = y/3^(m+1) + (2/9)(8/3)^(m+1).
+```
+After division by y^(1-d) this gives an exact nonconstant periodic profile in log_8 y. The 'large-x' behavior of the zoom correction is therefore the same three-letter Cantor geometry as the small-t boundary tube.
