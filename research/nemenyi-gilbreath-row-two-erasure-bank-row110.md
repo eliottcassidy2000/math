@@ -115,3 +115,40 @@ for(let t=110;t<=112;t++){
 }
 if(q.some(x=>x>1))throw Error("deadline");
 ```
+
+## Eight-gap composition: 73,629 erased magnitudes
+
+Compose instead with [the adaptive bank of 6,865 eight-gap patches](https://github.com/eliottcassidy2000/math/blob/8dfdefddf0469dee59c2f18abdbb9113223ab3b1/research/euclid-gilbreath-row110-adaptive-eight-gap-erasure.md). Fix all of its 54,920 coarsened positions as forbidden within distance two of any new early palette. The four-state pass then gives **18,709** more omissions (922 ternary and 230 quaternary), for **73,629** in all. This preserves the exact row 110 and fully binary row **112**. It does not require inferring individual late choices from a pair sum. The early palettes can have uneven steps and are not all from the standard late four-wide dictionary.
+
+The check below replays all late lifetimes on the mixed bank's lower representative, not just on the original prime tape. Use Euclid's published replay through the construction of `out`, and `blindDP` above. No late patch dies later than in the published schedule; the new canonical replay still has maximum lifetime 108. The mixed early local tests use 116,648 palette triples.
+
+```js
+const original=R[D].slice();
+const late=out.flatMap(([i])=>Array.from({length:K},(_,j)=>i+j));
+const lateSet=new Set(late), B=blindDP(N,late), early=new Map(B.J), raw=R[0].slice();
+for(const [i,L] of B.J)raw[i]=L[0];
+for(const i of late){const x=raw[i],r=x%4;raw[i]=x-(r===0||r===3?2:0);}
+const F=(a,b,c)=>Math.abs(Math.abs(a-b)-Math.abs(b-c));
+let local=0;
+for(let i=0;i<N-2;i++)if(early.has(i)||early.has(i+1)||early.has(i+2)){
+ if(lateSet.has(i)||lateSet.has(i+1)||lateSet.has(i+2))throw Error("mixed cone");
+ const w=F(raw[i],raw[i+1],raw[i+2]);
+ for(const x of early.get(i)??[raw[i]])for(const y of early.get(i+1)??[raw[i+1]])
+ for(const z of early.get(i+2)??[raw[i+2]]){
+  if(F(x,y,z)!==w)throw Error("early fold");local++;
+ }
+}
+R[0]=raw;
+for(let d=1;d<=D;d++)R[d]=Uint8Array.from({length:N-d},(_,i)=>Math.abs(R[d-1][i+1]-R[d-1][i]));
+if(R.some(row=>row[0]>1))throw Error("pre-wall");
+let maxMixed=0;
+for(const [i,d] of out){const t=lifetime(i);if(!t||t>d)throw Error("late lifetime");maxMixed=Math.max(maxMixed,t);}
+let u=R[D],reset=D;
+if(u.some((x,i)=>x!==original[i]))throw Error("seed");
+while(u.some(x=>x>1)){
+ u=Uint8Array.from({length:u.length-1},(_,i)=>Math.abs(u[i+1]-u[i]));
+ if(u[0]>1||++reset>112)throw Error("wall");
+}
+if(late.length!==54920||B.selected!==18709||B.triple!==922||B.J.filter(x=>x[1].length===4).length!==230||
+   local!==116648||maxMixed!==108||reset!==112)throw Error("mixed replay");
+```
