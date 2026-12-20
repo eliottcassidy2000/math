@@ -11,6 +11,16 @@ h'_i = (1+l'_i) (h_i+h_(i+1)).
 ```
 If the low bits agree, the integer difference is either 0 or 2 and the upper XOR survives. If the low bits differ then the integer difference is 1, regardless of the upper bits, so the upper gate is closed. The low register evolves by ordinary Rule 90. Once that register is known, recover the exact subsequent upper register by a *linear* masked difference recurrence. Equivalently its coefficients are parity counts of paths through open child gates. In particular, an all-zero low interval is not an integer cooling result: its upper bit still follows Rule 90 undamped until a nonzero low boundary enters its cone.
 
+## Rank of the hidden layer, conditional on the low tape
+
+[Gauss's concurrent even-cone law](https://github.com/eliottcassidy2000/math/blob/5a4eecfd7b812d022a33397dc89068fb91173188/research/gauss-gilbreath-ternary-rule90-even-cone-law.md) and [Hadamard's lifetime analysis](https://github.com/eliottcassidy2000/math/blob/4fc6efdb55d14a755a8220ba55bb4921562708a9/research/hadamard-gilbreath-ternary-tail-exact-rule90-lifetime.md) independently describe the same mask. For completeness the even-cone rule follows inductively: if one parent can carry an upper bit, its entire initial subcone is low-zero. The other subcone adds just one extreme coordinate. If that coordinate is odd, its binomial coefficient at this parent is 1, the parents' low bits differ, and the gate closes. If neither parent can carry an upper bit the child cannot either.
+
+Consequently the finite-line output at t further steps, for fixed initial low tape, is a surjective linear map onto **all** upper-bit assignments on the eligible intervals. If the lengths of maximal zero runs of that low tape are L_1,…,L_r, its exact rank is
+```
+sum_j max(L_j−t,0)
+```
+and its kernel dimension on compatible initial high bits is sum_j min(L_j,t). Each eligible block is an ordinary clipped D^t on L_j inputs. A left boundary of t input bits can be chosen arbitrarily and every further bit is forced by the requested consecutive outputs, since the final coefficient of every stencil is 1. Different zero runs use disjoint inputs. In particular under independent uniformly chosen compatible high bits, the eligible outputs are themselves independent fair bits; this is a conditional *synthetic* law, not an independence assertion about actual primes. The depth-36 witness below persists inside exactly one such length-five zero run.
+
 ## One adjacent swap survives past the last alphabet reduction
 
 The following two width-37 normalized words have the same low tape, same positions of gap 14, same count of gap 18, and full span **446**. They differ by one swap of the adjacent 18 and 2 at zero-based positions 2 and 3.
