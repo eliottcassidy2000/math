@@ -10,7 +10,7 @@ For its upper endpoint use v at its two extremes; for each, maximize the radius 
 
 In the binary tail the one-row box is already a singleton, so neither the two-row rule nor storage of older integer heights is needed there. Once the final value is a known bit, append it and rotate the three buffers; this preserves the growing certificate. Each new interval is a subset of the one-row-only interval by induction, so the new rule cannot shorten the old certificate. This is a certificate for all compatible magnitude strings, not an extrapolation about the prime parity tape.
 
-**Finite prime examples.** At the prefix through 997 and cap 32, the shared-diamond method certifies 116 append parities, versus 44 with one row. From 9,973 at cap 128, the horizon rises from 458 to **1,354**, and at cap 64 it certifies all 1,999 parities tested, versus 704 with one row. Here the parities come from the actual subsequent primes; compatible magnitudes are arbitrary under the cap. A first failed box is not an actual counterexample.
+**Finite prime examples.** At the prefix through 997 and cap 32, the shared-diamond method certifies 116 append parities, versus 44 with one row. From 9,973 at cap 128, the horizon rises from 458 to **1,354**, and at cap 64 it certifies all 1,999 parities tested, versus 704 with one row. Here the parities come from the actual subsequent primes; compatible magnitudes are arbitrary under the cap. At the prefix through 99,991 and cap 64, the diamond certifies all **10,000** tested appends through **219,761**, including the actual half-gaps (maximum 43); the one-row run stops at 8,114. The 10,000 result is a lower bound on this certificate's horizon, not a failure at the next stage. A first failed box is not an actual counterexample.
 
 **Independent checks:** all 15,625 triples of parity intervals with endpoints 0,...,8 agree with the diamond extrema by brute enumeration. Among 3,000 synthetic growing-edge cases the shared-diamond certificate strictly increased the safe horizon in 1,674; four independent compatible magnitude continuations at each predicted safe horizon were checked literally. No invalid passage was found.
 
@@ -76,4 +76,9 @@ for(const [seed,H,want] of [[1000,32,116],[10000,64,1999],[10000,128,1354]]){
  const G=P.slice(i+1,i+2000).map((p,j)=>((p-P[i+j])/2)&1);
  if(diamondGrow(A,G,H).h!==want)throw Error("shared diamond receipt "+[q,H,want]);
 }
+// Longer receipt:
+const [Q,A0]=diagonal(100000),P=primes(260000),i=P.indexOf(Q);
+const G=P.slice(i+1,i+10001).map((p,j)=>(p-P[i+j])/2);
+if(G.length!==10000||P[i+10000]!==219761||Math.max(...G)!==43||
+   diamondGrow(A0,G.map(a=>a&1),64).h!==10000)throw Error("long shared-diamond receipt");
 ```
