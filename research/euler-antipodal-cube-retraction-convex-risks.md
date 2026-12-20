@@ -1,0 +1,16 @@
+# Antipodal cube retractions: sharp expansion risk and every convex edge loss
+
+The [Gold32 Condorcet retraction](https://github.com/eliottcassidy2000/math/blob/ea923a530ecbf18e37b7871491354928a61c6884/research/elliptic-gold32-condorcet-retraction-sharp-4over3.md) is the n=3 case of a general metric fact. Remove two antipodal vertices from Q_n, n>=3, and fix every remaining vertex under a shared random retraction. Let E be the worst expected output distance over input edges and P the worst probability of distance greater than one. Then the sharp Pareto frontier is
+
+    E = 2-2/n + lambda(1-2/n),
+    P = (n-1-lambda)/n,             0<=lambda<=1.
+
+The deterministic optimum is 2. The same formulas hold on Cartesian products, as long as at least one factor uses this punctured cube and the remaining factors can use identity retractions or the same construction. In the Gold32 glued graph the already fixed portal is left unchanged.
+
+**Lower bound.** Pin a deleted corner z. Its n neighbors are fixed. A sample output at Hamming distance k from z has k distances k−1 to those neighbors and n−k distances k+1. Therefore its neighbor mean is 1+k(1−2/n). The fraction of neighbors at distance greater than one is (n−1)/n for k=1, (n−2)/n for k=2, and 1 for k>=3. The latter points are dominated by the first two. Average over the random output: the worst-edge metrics cannot do better than the decreasing segment joining the first two points. The output cannot be adjacent to all fixed neighbors at distance at most one, proving deterministic stretch at least two.
+
+**Attainment.** Choose uniformly which one bit to flip at a deleted corner, or uniformly which two to flip, with mixture parameter lambda. Both outputs avoid the two deleted corners. Use one sampled table for the whole retraction. Each edge at a deleted corner has the same distribution, and all other edges are fixed. A fixed single flip proves deterministic stretch two. Cartesian edges vary in just one factor; shared randomness keeps unchanged inputs equal in every other factor.
+
+**Convex risk prefers one flip.** For every nondecreasing convex function phi on nonnegative distances, the uniform one-flip rule minimizes the worst edge value of E[phi(distance)]. Indeed the neighbor law at k=1 is d_1=0 with probability 1/n and 2 otherwise; at k=2 it is d_2=1 with probability 2/n and 3 otherwise. The mean of d_2 is larger, and its stop-loss expectations E[(d_2-t)_+] are no smaller than those of d_1: check thresholds 0,1,2,3, and interpolate on the resulting intervals. Thus d_1 is smaller in increasing convex order. At k>=3 all distances are at least two. So every sample output costs at least the one-flip convex loss after averaging over fixed neighbors. The all-edge maximum is also at least phi(1) if an unchanged edge exists; the one-flip rule attains the maximum of that and [phi(0)+(n−1)phi(2)]/n. This covers all power moments of order at least one. The raw probability of expansion is not a convex loss, which explains why two flips can improve that criterion while worsening both the mean and the larger jumps.
+
+This is an abstract retraction theorem about comparison bits, not about elliptic rank or any arithmetic protection.
