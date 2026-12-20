@@ -1,9 +1,7 @@
 # Shore-aware two-sided loss certificates through depth 17
 
 Let a real absolute-difference cone have depth n, base values in [0,M], apex A and deficit δ=M−A. Write d_L,d_R for the distances of the base endpoints from {0,M}. At depth 16,
-[
-min(d_L,d_R) le (66276/359),delta .
-]
+`min(d_L,d_R) ≤ (66276/359)δ`.
 At depth 17, min(d_L,d_R) ≤ (1239/5)δ = 247.8δ. The fixed-threshold depth-16 factor is about 184.61, versus about 210.19 in the [single-selector depth-16 certificate](https://github.com/eliottcassidy2000/math/blob/fe25794ce9a025e560b63d37f6617928963576ca/research/hardy-gilbreath-two-sided-loss-depth-fifteen.md). A [word-adaptive depth-16 certificate](https://github.com/eliottcassidy2000/math/blob/5923817e0dffa06f41fd598568a8625405ecd778/research/lagrange-gilbreath-depth-sixteen-mixed-certification.md) is stronger there, at about 180.96. These are synthetic real-cone bounds, not an assertion of sharpness or a result about consecutive primes.
 
 The [two-sided loss ledger](https://github.com/eliottcassidy2000/math/blob/f75903a9f0dd502d29c94b5e3cd5ec22a5d37c31/research/gilbreath-two-sided-loss-ledgers-depth-thirteen.md) uses normalized sibling losses and the last marked deficit as a common simplex. Take the [finite selector bank](https://github.com/eliottcassidy2000/abstract-structures/blob/2ecdbf2a85289de7a62a0dbd55fb142249c0f5cc/abstract-concepts/gilbreath-balanced-finite-ledger-bank-depth15.md), but make its cap fallback depend on the *selected shore*. At row depth k and marked position m, an unmarked site i has coefficient at most the central binomial on i−1 labels when i>m and on k−i−1 labels when i<m. At i=m use 1. These are the named-shore versions of the [position-specific Sperner bound](https://github.com/eliottcassidy2000/math/blob/d47417a262c1273e2b22f989b4f9aba7c11bb915/research/gilbreath-real-cap-sharp-position-by-position-stability.md).
