@@ -1,4 +1,4 @@
-# Gold32: global waiver census at 32–35 inside the optimal-plane block
+# Gold32: global waiver census at 32–36 inside the optimal-plane block
 
 The domain remains the 410 dual planes leaving 14 named residual words apiece. The maximization below is over arbitrary subsets of these planes, not just Euler's [centered subsets](https://github.com/eliottcassidy2000/math/blob/e7764b73e67ec749f09ba79b22951089c1b66480/research/euler-gold32-full-shared-minimum-form-waiver-frontier.md).
 
@@ -8,8 +8,9 @@ The domain remains the 410 dual planes leaving 14 named residual words apiece. T
 | 33 | 10 | 10 | all 33 |
 | 34 | 12 | 10 | all 34 |
 | 35 | 12 | 10 | all 34 |
+| 36 | 14 | 20 | all 36 |
 
-Every maximizing family has exactly one common nonzero form and its score is −12. Eleven is skipped as a *maximum*, not as a feasible cardinality.
+Every maximizing family has exactly one common nonzero form and its score is −12. Eleven and thirteen are skipped as a *maximum*, not as a feasible cardinality.
 
 ## Why the shorter traversal is exhaustive
 
@@ -100,7 +101,7 @@ function fast(K,floor){
  return {K,max,count:r.size,visits,common,hist,witness};
 }
 if(I.size!==410||maps.length!==10||EO.classes.length!==42||maps.some(p=>new Set(p).size!==410))throw Error("pinned orbits");
-const targets=[[32,9,40,{"31":20,"32":20}],[33,10,10,{"33":10}],[34,12,10,{"34":10}],[35,12,10,{"34":10}]];
+const targets=[[32,9,40,{"31":20,"32":20}],[33,10,10,{"33":10}],[34,12,10,{"34":10}],[35,12,10,{"34":10}],[36,14,20,{"36":20}]];
 for(const [K,m,n,h] of targets) {
  const q=fast(K,m);
  if(q.max!==m||q.count!==n||q.common["-12"]!==n||JSON.stringify(q.hist)!==JSON.stringify(h)) throw Error(JSON.stringify(q));
