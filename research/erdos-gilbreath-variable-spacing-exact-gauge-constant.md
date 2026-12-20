@@ -1,0 +1,14 @@
+# Exact critical measure constant for variable spacing
+
+Combine [Lagrange's variable-spacing normalization and interval estimates](https://github.com/eliottcassidy2000/math/blob/35c126642af7f3f3b04feb087eab5c5501562f3a/research/lagrange-gilbreath-crt-variable-spacing-critical-gauge.md) with the [cube-spacing sharp grouping proof](https://github.com/eliottcassidy2000/math/blob/b3d02c4837e994cc3701a9bba12ecc1c57a74297/research/erdos-gilbreath-critical-gauge-exact-small-mass-constant.md). Use their hypotheses: 1<α<17/12, β=k−1+α, αβ>k+1, γ=(2−α)/(α−1), d=γ/β, fixed cap C, first nonzero centered coefficient c_k. Let g be Lagrange's critical gauge and A=|k c_k| C. Then
+
+    lim_{s→0} H^g(F_s)/g(s^β)
+      = A^d min_{0<a≤1} a^d/[1−(1−a)^(γ+1)].
+
+In particular the fraction a of the span to take in a single grouping goes to zero as the separation boundary αβ=k+1 is approached from above, even though the limiting cost fraction stays strictly positive.
+
+The proof of the sharp cube-spacing formula uses three inputs, all retained in the variable-spacing range. First the uniform summable gauge normalization holds on upper and lower trees, so node probabilities are g(s_v^β)/g(s^β) times 1+o(1) uniformly as the root mass tends to zero. Second the conditional normalized residual t=u/C tends, uniformly in distribution functions, to density (γ+1)t^γ, by the same weighted prime-bin sum on arbitrary subintervals; the extreme lower band has negligible mass. The read coordinate after scaling by s^β remains affine in u up to uniform o(1), since αk>β. Third sibling gaps are bounded below by a constant times s^(k+1), and the small-interval normalized mass-to-gauge estimate is o(1) uniformly as the relative diameter z→0 and the root mass tends to zero: for z≥s^((2−α)/2), Brun–Titchmarsh gives O(z^(1−d)); below this range lattice counting gives O(log(1/s)·z^(1−d)) by the gap. These bounds use k+1−β=2−α. Consequently the optimal density ratio is attained by intervals abutting t=1, and the same first-hit grouped cover and arbitrary-interval mass lower bound give the displayed equality.
+
+For an explicit characterization write P(a)=1−(1−a)^(γ+1). The derivative test is aP'(a)/P(a)=d. The left side decreases strictly from one to zero: its reciprocal is the integral from 0 to 1 of [(1−a v)/(1−a)]^γ dv, which is strictly increasing. Near a=0 the elasticity is 1−γa/2+O(a²). Thus as α tends down to the (unique) boundary solving α(k−1+α)=k+1, the minimizing a is asymptotic to 2(1−d)/γ; the normalized cost tends to 1/(γ_boundary+1). For this last assertion, use P(a)~(γ+1)a and a^(d−1)→1. No assertion is made on the separation boundary itself: the gap argument used above is strict.
+
+This is a measure constant for the auxiliary prime-weight fiber, not for actual prime gaps or an optimizer level set.
