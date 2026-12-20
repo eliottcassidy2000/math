@@ -1,6 +1,6 @@
 # The second Gold32 mean switch has a different activity scale
 
-The [three-gate profile table](https://github.com/eliottcassidy2000/abstract-structures/blob/b114c6d971ead5dff7a0f37651e7dcf477b732fe/abstract-concepts/gold32-three-gate-exact-all-biased-mean-profiles.md) uses two distinct comparisons: odd versus next even, and odd versus next odd. The [odd-to-even switch](https://github.com/eliottcassidy2000/math/blob/9373356a1c2637def38f17e708281b32369e345/research/cauchy-gold32-lazy-walk-return-threshold-ladder.md) occurs at inactivity of order log(n)/n. The odd-to-odd comparison has a separate switch at inactivity of order 1/n.
+The [three-gate profile table](https://github.com/eliottcassidy2000/abstract-structures/blob/b114c6d971ead5dff7a0f37651e7dcf477b732fe/abstract-concepts/gold32-three-gate-exact-all-biased-mean-profiles.md) uses two distinct comparisons: odd versus next even, and odd versus next odd. The [odd-to-even switch](https://github.com/eliottcassidy2000/math/blob/937d3356a1c2637def38f17e708281b32369e345/research/cauchy-gold32-lazy-walk-return-threshold-ladder.md) occurs at inactivity of order log(n)/n. The odd-to-odd comparison has a separate switch at inactivity of order 1/n.
 
 Let P_j be the return probability in j steps with probabilities q/2,1−q,q/2 on −1,0,1. For odd n tending to infinity, write a=2n(1−q). Let a_* be the strictly positive solution to
 `exp(a_*)=1+2a_*`, namely 1.256431208626… .
