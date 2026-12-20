@@ -1,0 +1,17 @@
+# An unbounded partial fifth arm survives on Pell caps
+
+A [full fifth equal-turn traversal is impossible](https://github.com/eliottcassidy2000/math/blob/0616547e325abb4af3f69a34361a41f9e69ab522/research/gauss-gilbreath-fifth-traversal-prime-obstruction.md), but its first steps are not uniformly bounded. For every K there are infinitely many [four-arm Pell caps](https://github.com/eliottcassidy2000/math/blob/f06877144cf526a993575342ee4f39ee9e556721/research/gauss-gilbreath-pell-four-traversal-admissible-ramp.md) H where appending the first K entries of the fifth traversal preserves all-prime admissibility and reaches height H−2 at depth **4H−7+K**. Along a sequence of caps one can take
+```
+K ≥ (1/16−o(1)) log log H.
+```
+This extends the *same turn* rather than replacing it by the [different cyclic chart](https://github.com/eliottcassidy2000/abstract-structures/blob/c79d217c5c6e40250bf745953300b3b36653f829/abstract-concepts/gilbreath-many-cycle-superlinear-admissible-depth.md).
+
+Choose a wheel bound W≥211 and restrict Pell solutions to J≡1 modulo every odd prime at most W. Put H=J+1. The first four arms have relative half-gap residue images inside T, J²−T, J²−1+T, 2J²−1−T; the added fifth prefix is inside 2(J²−1)+T, with only K new points. At each prime ≤W its image is again inside T. Thus no such prime loses a miss: the four-arm proof already found a miss even after including the initial point 0.
+
+At every prime p>W the same proof gives at least (p−39−10√p)/16 common misses before the initial zero, also when compatible collisions leave fewer forms. The initial point plus the K new points erase at most K+1 of these. Choose W so that the expression at W is strictly greater than K+1. It is increasing for W≥211. This proves the claim for all primes, including those which see both full triangular image sets. Actual arm truncation only improves the inequality. The fifth entries are 2,3,…,K+1; arrange J>K+1 by taking Pell iterates as large as necessary. The first nontrivial difference rows retain the same single left spike, so the apex statement is unchanged.
+
+**Quantitative Pell cost.** Given W→∞ choose K=floor((W−40√W−100)/16). Work in the Pell recurrence matrix
+`A = [[3,4],[2,3]]`
+on (u,J). At any odd p its order divides p−1 if 2 is a square and p+1 if not: over the appropriate field the eigenvalues are 3±2√2, and in the nonsplit case Frobenius exchanges them and their product is one. A sufficient repeat exponent m is the least common multiple of these p−1 or p+1 lengths for p≤W. Then m≤∏_(3≤p≤W)(p+1), and taking (u,J) from A^m(1,1) gives log log H ≤ log m + O(1) ≤ (1+o(1))W by the prime number theorem. The cap tends to infinity because J−1 is a positive multiple of the odd primorial; in particular J>K+1 for large W. This gives the claimed inequality on that sequence.
+
+The construction holds in the all-prime congruence model. It does not show the resulting offsets occur as consecutive primes. Three reused ideas are [guarded addresses](https://github.com/eliottcassidy2000/math/commit/a2091d94da3c06b1a62f2b3ef3fc401d05f146c6) for protecting the finite prime prefix, [compatible square classes](https://github.com/eliottcassidy2000/math/commit/0c5b1740a34a2fa5e6d9c124aa0fe45beaccdc33) for making large-prime collisions harmless, and [first-hit cones](https://github.com/eliottcassidy2000/math/commit/0feb088178100a566766539ab948341f1fdef536) for appending only the visible prefix of the fifth arm.
