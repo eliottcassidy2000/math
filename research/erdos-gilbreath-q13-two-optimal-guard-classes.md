@@ -64,3 +64,5 @@ for(const [g,h,x] of [[32,21,17032954325921387893192824325317433n],[33,24,169480
  for(let j=0;j<=304;j++)if(pairs.some(([p,r])=>j%p===r)===A.has(j))throw Error(j);
 }
 ```
+
+**Global period.** [Cauchy's uncapped lower bound](https://github.com/eliottcassidy2000/math/blob/c6a593bc5f062ab8fa8903540d6f8aaa3a4cf9f6/research/cauchy-gilbreath-q13-global-guard-count-and-period.md) proves that no bank uses fewer than 24 primes even with no cap. Therefore their product is at least the product of the first 24 primes, with equality only for precisely that prime set. The two classes above are consequently all minimum-modulus guard classes globally. [Hardy's independent enumeration](https://github.com/eliottcassidy2000/math/blob/361929b81b2ce1cc568cc8779866de57c8cd0ac5/research/hardy-gilbreath-q13-exact-two-mincap-guard-classes.md) gives the same switch.
