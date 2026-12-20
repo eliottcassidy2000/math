@@ -4,7 +4,7 @@ Let q=110j+53 with j positive and odd. The [nine-digit rail](https://github.com/
 
 * If j≡1 mod 7, **g=d**, without any other condition.
 * If 9 does not divide j, then **g=d** provided j is not 3 mod 8 or j≡1 mod 3.
-* More generally g/d divides 3·2^{min(v₂(19j+9),v₂(q+1)−3)} when 9 divides j, and divides the same power of two without the factor 3 otherwise. The exponent here is nonnegative.
+* More generally g/d divides 3·2^{min(v₂(19j+9),max(0,v₂(q+1)−3))} when 9 divides j, and divides the same power of two without the factor 3 otherwise. The exponent here is nonnegative.
 
 ## A marked factor that removes both extra primes
 
@@ -14,4 +14,4 @@ For completeness, a concrete seven-word in either case is (h,0,h,0,1,b,c), h=(q�
 
 ## What the two standard witnesses leave
 
-As in the rail note, any odd divisor of g must divide 72, and the rail sum excludes 9 unless 9 divides j. In odd j the shear witness S_D=−(q+1)(q−3)/4 has v₂ exactly v₂(q+1). For j≡1 mod4, q≡3 mod8, so q²−1 has v₂=3. For j≡7 mod8, q≡7 mod16 and S_D has v₂=3. These cover all odd classes except j≡3 mod8. Combining them with the marked factorizations proves the assertions, using the [all-period 8/24 lower divisor](https://github.com/eliottcassidy2000/math/blob/cf3e56cd851fde29b88b48b14e34190bbdaf3c4d/research/euler-pascal-all-odd-tied-sums-mod-24.md). This is not a claim that all the remaining odd classes have strict extra divisibility, or a statement about prime adjacency.
+As in the rail note, any odd divisor of g must divide 72, and the rail sum excludes 9 unless 9 divides j. For odd j the shear witness is S_D=−(q+1)(q−3)/4. When q≡7 mod8 its 2-adic valuation is exactly v₂(q+1); in the other class use q²−1 instead. For j≡1 mod4, q≡3 mod8, so q²−1 has v₂=3. For j≡7 mod8, q≡7 mod16 and S_D has v₂=3. These cover all odd classes except j≡3 mod8. Combining them with the marked factorizations proves the assertions, using the [all-period 8/24 lower divisor](https://github.com/eliottcassidy2000/math/blob/cf3e56cd851fde29b88b48b14e34190bbdaf3c4d/research/euler-pascal-all-odd-tied-sums-mod-24.md). This is not a claim that all the remaining odd classes have strict extra divisibility, or a statement about prime adjacency.
