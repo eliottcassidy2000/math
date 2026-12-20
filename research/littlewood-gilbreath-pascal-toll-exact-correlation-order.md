@@ -21,3 +21,26 @@ Consequently a uniformly sampled raw tape **conditioned to pay nothing throughou
 - There are arbitrarily long intervals with both thresholds arbitrarily large. For m≥1 and L=2^m, take d=(2^k−1)L, ..., (2^k−1)L+L−2. Both d and d+1 have exactly k upper 1-bits throughout. The low suffix for d ranges from 0 to L−2, for d+1 from 1 to L−1. The interval has L−1 depths and the thresholds are respectively 2^k and 2^(k+1). Thus no fixed-order raw sign independence principle, even exact, resolves every moving-boundary interval.
 
 The proof isolates the binary-depth mask, not just the observation-window length. Compare the [archived work on physical and XOR reads for adjacent Rule 90 depths](https://github.com/eliottcassidy2000/math/blob/94ee5038139d7ef5f7e565d4456ea24e0a4bc1fe/research/gilbreath-rule90-adjacent-depth-one-erasure-exact-budget.md): there the cost is which bits a decoder reads; here it is which raw characters can see a payment word at all. The two coding questions use the same triangular map but different distances.
+
+## Actual-prime census for depths 146–157
+
+On 1,048,419 eligible right endpoints of the first 1,048,576 odd-prime half-gaps, the free endpoint census gives 235 zero-payment words (fair marginal comparator 255.96) and 3,399 words with at most one payment (fair comparator 3,327.50). All 4,096 words occur, with counts 205–321. Quarter-block zero counts are 67, 52, 59, 57. The largest absolute Walsh bias is 3,447/1,048,419 ≈ 0.329%, a support of 32 prime residues from depth combination {149,150,154,155,156}. The strongest degree-eight character has bias 1,171/1,048,419 ≈ 0.112%, from {147,149,151,153}. These are exact empirical counts under overlapping endpoints, not independent trials or a confidence bound. In particular this is not a count conditioned on actual plateau entrances, which is the next materially stronger test.
+
+```js
+
+function trial(N=1048576,a=146,b=157){
+ const p=new Uint8Array(3*N*Math.ceil(Math.log(N))),r=new Uint8Array(N+1);let c=0;
+ for(let j=3;j<p.length&&c<=N;j+=2)if(!p[j]){r[c++]=(j>>1)&1;for(let k=j*j;k<p.length;k+=2*j)p[k]=1}
+ if(c!==N+1)throw Error("sieve");
+ const dep=Array.from({length:b-a+1},(_,i)=>a+i+1),M=2**dep.length;
+ const taps=dep.map(d=>Array.from({length:d+1},(_,j)=>j).filter(j=>(j&d)===j));
+ let hist=Array.from({length:4},()=>new Int32Array(M));
+ for(let i=b+1;i<=N;i++){let z=0;for(let j=0;j<taps.length;j++){let w=0;for(const d of taps[j])w^=r[i-d];z|=w<<j}hist[Math.min(i>>18,3)][z]++}
+ function result(h){const x=h.slice(),n=h.reduce((a,b)=>a+b,0);
+ for(let i=1;i<M;i*=2)for(let j=0;j<M;j+=2*i)for(let k=j;k<j+i;k++){let p=x[k],q=x[k+i];x[k]=p+q;x[k+i]=p-q;}
+ const out={};for(let j=1;j<M;j++){const z=new Uint8Array(b+2),D=[];for(let k=0;k<taps.length;k++)if((j>>k)&1){D.push(a+k);for(const t of taps[k])z[t]^=1;}const w=z.reduce((x,y)=>x+y,0);if(!out[w]||Math.abs(out[w].sum)<Math.abs(x[j]))out[w]={depths:D,sum:x[j],bias:x[j]/n};}
+ return {n,zero:h[0],once:Array.from(h).reduce((s,v,k)=>(k&&!(k&(k-1)))?s+v:s,0)+h[0],min:Math.min(...h),max:Math.max(...h),peak:Object.entries(out).sort((a,b)=>Math.abs(b[1].sum)-Math.abs(a[1].sum)).slice(0,5),order8:out[8]};}
+ const h=Int32Array.from(hist[0],(x,j)=>x+hist[1][j]+hist[2][j]+hist[3][j]);return [result(h),...hist.map(result)];
+}
+console.log(trial());
+```
