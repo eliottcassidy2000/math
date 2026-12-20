@@ -52,3 +52,17 @@ Keeping the inclusive 33-mark test and applying the additional residue modulo 19
     107,109,97,115,115,96,109,107,121,98,114,89,99,92,108,98,121.
 
 The two maximal pairs of phase residues are (8,0) and (16,9). To replay simply extend the function above: before its final return, call `one([17,19],[a,b])` for all 0≤a<17 and 0≤b<19. The coordinate convention is the absolute local index j=i+4729; changing the cut changes the names of the residue pairs but not the maximum. This still relaxes exact 32-step reachability between the paired endpoints, so 153 is an upper cutoff, not an attained sharp example.
+
+## Final checked cutoff here: depth 139, using prime 23 selectively
+
+Of the 323 paired phases through 19, only 22 have paired-path maximum greater than 105. Adding 23 cannot create transitions: the endpoint wheel only loses sites, and the inclusive 33-site test can only become stricter. It therefore suffices to add the 23 possible blocked residues to those 22 phases. The remaining phases are already bounded by 105. For the refined phases, the maxima over the 23 residues are:
+
+```
+(0,17):93  (1,12):77  (1,17):107  (3,3):79  (3,12):81
+(4,6):79  (4,16):73  (6,11):107  (6,15):103  (6,16):74
+(7,11):93  (8,0):65  (8,16):89  (10,0):72  (10,4):72
+(10,10):67  (10,13):67  (10,17):103  (14,8):103  (14,11):103
+(16,9):67  (16,12):89
+```
+
+The overall upper bound is thus **107 consecutive parity-zero cells at depth 32**, and **no 8 can remain at depth 139**. The two relaxed maxima are in blocked triples (1,17,15) and (6,11,22). In the replay use `one([17,19,23],[a,b,c])` only when the corresponding 19 result exceeds 105. No actual run is claimed at the bound, and no step of this argument extrapolates beyond the odd cap-nine alphabet.
