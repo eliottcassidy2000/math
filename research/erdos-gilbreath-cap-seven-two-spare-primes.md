@@ -46,3 +46,32 @@ for(const q of [41,43,47,53,59]){const got=helper(D,r.marks,r.holes,q).map(([g])
 ~~~
 
 This is a statement about CRT phase paths, not about the primality of starts along them.
+
+## The smallest pair already works
+
+The two smallest admissible extra primes, **41 and 43**, also connect all 96 original guards with no temporary hole. The component containing their reference states has **749,437** full-cover vertices. This shows that the minimum possible largest extra prime is **43**, and the least possible product of the two extra primes is **1,763**. Unlike the buffer construction at primes above 55, this smaller pair can cover two holes in one residue and has no idle phase, so the claim uses enumeration, not the singleton argument.
+
+Append to the preceding replay:
+
+~~~js
+function pairHelper(data,marks,holes,p){
+ const ps=data[0][2].map(v=>v[0]).concat(p), U=(1n<<BigInt(holes.length))-1n;
+ const B=ps.map(q=>new Map(Array.from({length:q},(_,a)=>a).filter(a=>marks.every(h=>(a+h)%q)).map(a=>[a,holes.reduce((z,h,i)=>(a+h)%q===0?z|(1n<<BigInt(i)):z,0n)])));
+ const roots=data.map(x=>x[2].map(v=>v[1]).concat(B.slice(-p.length).map(b=>b.keys().next().value)));
+ const key=s=>String.fromCharCode(...s), idx=new Set(),rs=new Set(roots.map(key)), stats=[];
+ for(const root of roots){if(idx.has(key(root)))continue;const Q=[root];idx.add(key(root));let guards=0;
+ for(let i=0;i<Q.length;i++){
+ const s=Q[i],M=s.map((v,j)=>B[j].get(v));guards+=rs.has(key(s));
+ const L=[0n],R=[0n];for(let j=0;j<ps.length;j++){L.push(L.at(-1)|M[j]);R.push(R.at(-1)|M[ps.length-1-j]);}
+ for(let j=0;j<ps.length;j++){
+ const left=U&~(L[j]|R[ps.length-j-1]);
+ for(const [v,m] of B[j])if((left&~m)===0n&&v!==s[j]){
+ const x=s.with(j,v),k=key(x);if(!idx.has(k)){idx.add(k);Q.push(x);}
+ }}}
+ stats.push([guards,Q.length]);}
+ return stats.sort((a,b)=>b[0]-a[0]);
+}
+const pair=pairHelper(D,r.marks,r.holes,[41,43]);
+if(JSON.stringify(pair)!=="[[96,749437]]")throw Error(JSON.stringify(pair));
+console.log(pair);
+~~~
