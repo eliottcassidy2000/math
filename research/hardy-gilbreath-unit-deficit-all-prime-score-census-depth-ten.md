@@ -76,3 +76,25 @@ if(!eq(E.hist,{0:35,1:12,2:24,'-1':34})||
 const diff=F.D.map((v,r)=>[r,E.D[r%105],v]).filter(([,a,b])=>a!==b);
 if(!eq(diff,[[210,1,-1]])) throw Error('exception');
 ```
+
+## Depth ten at the small caps
+
+The same enumeration without transport, for M=1 through 266, gives 88 empty caps, 115 with optimum 1, and 63 with optimum 2 in the x convention. Hence the all-prime maximum on x is at most 2 for every integer cap, not just stable caps. Smallest attaining cap is M=8, with row (2,1,8,8,0,8,1,6,4,0,5). This extra exact check derives from the same enumeration above:
+
+```js
+const small={};
+for(let M=1;M<267;M++){
+ let S=-1;
+ for(const a of rows(M,10)){
+  const sc=Math.min(a[0],M-a[0],a[10],M-a[10]);
+  if(sc<=S)continue;
+  if([3,5,7,11].every(p=>{
+   let x=0,mask=1;
+   for(let y of a){ x=(x+2*(y+1))%p; mask|=1<<x; }
+   return mask!==(1<<p)-1;
+  })) S=sc;
+ }
+ small[S]=(small[S]||0)+1;
+}
+if(!eq(small,{1:115,2:63,'-1':88})) throw Error('small histogram');
+```
