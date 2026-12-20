@@ -27,3 +27,17 @@ With three shared bits and stride one, entrance 000, q=1/2, the ordered potentia
 h_* = (4,0,−2,−3,0,−3,−2,−3)/4.
 ```
 The directed relaxation gives **41/96**, compared with **5/12** from the undirected layers and **19/48** from the immediate-versus-remote split. For example 011 has undirected distance two, but its strongest composition yields −3/4 rather than the layer value −1/2. The entries and inequalities can be checked directly on the sixteen edges u→(2u+b) mod 8. These are lower bounds, not attainment claims for one tape, mixtures, or actual primes.
+
+## The exact optima at q=1/2 in this chart
+
+The 41/96 potential bound is not the full optimum. At the same three-shared-bit, stride-one, entrance-000 chart, the exact best TV is **33/64 for mixtures** and **11/16 for a single tape**. For comparison, the [two-shared-bit calculation](https://github.com/eliottcassidy2000/abstract-structures/blob/58046c75b1205a5f9cd3351e1a3f49d8449cf6e6/abstract-concepts/shannon-gilbreath-two-shared-bits-exact-discounted-curve.md) has different active constraints.
+
+**Mixture certificate.** Index the sixteen edges by e=0,…,15, with source floor(e/2) and destination e mod 8. A distribution P is specified by the numerator vector
+```
+960 P = (60,450,120,105,0,60,60,16,0,0,0,47,0,34,8,0).
+```
+Its mass sums to one; twice its outgoing numerator minus its incoming numerator is (960,0,…,0), giving the required marked flow at q=1/2. Every nonnegative flow with that identity is realized by randomizing outgoing edges in proportion to its outgoing masses: its vertex marginal is the unique solution to the discounted Markov conservation equation, uniqueness following from contraction by q. Summing min(P_e,1/16) gives 465/960=31/64, hence TV=33/64.
+
+For the matching upper bound on the overlap mass, take vertex values g=(1,2,4,4,3,4,4,4)/2 and set f_e=g(source)−g(destination)/2. On all sixteen edges f_e≥0, and the sum of (1−f_e)_+ is 15/4. For any P_e≥0, min(P_e,1/16)≤min(f_e,1)P_e+(1−f_e)_+/16. Using min(f_e,1)≤f_e and marked balance, the sum of these terms is at most (1/2)g(000)+(15/4)/16=31/64, as needed.
+
+**Single tape.** The first four edges have weights 1/2,1/4,1/8,1/16. They contribute at most four distinct caps of 1/16. The entire later mass is just 1/16, so the overlap mass is at most 5/16. Attain this by appending bits 0010 and then all ones from 000. The first four edges are 0000,0001,0010,0100, and no subsequent edge repeats any of these. Every first edge reaches its cap and every bit of tail mass counts, proving TV=11/16. The resulting gap between the two optima is 11/64, with no claim that an actual prime tape attains either extremum.
