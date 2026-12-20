@@ -68,3 +68,13 @@ function capacity(T){
 const rows=[480,960,1920].map(T=>[T,capacity(T)]);
 if(String(rows)!=="480,40,960,155,1920,445")throw Error("capacity replay");
 ```
+
+## Marked projection closes both third targets at 1920
+
+Let H be the unguarded set on the 240-clock *before* placing the two spare old guards. Let E be the maximum number those two can cover, as in Hardy's nested/disjoint test. Write M_g(H) for the largest occupancy of one residue mod g in H. For a new guard of order d, put g=gcd(d,240). Its single phase covers at most M_g(H)·1920/lcm(d,240) lifted holes. Using H rather than the smaller set after the two spare guards only overestimates coverage.
+
+At period 1920, the upper bounds from the previous scan combine by g=16,48,80,240 to weights 11,20,36,72. To obtain the weights in a short replay, inside `capacity` add `count*T*g/(240*d)` to the bucket indexed by g for each new order d, instead of accumulating `count*(T/d)` in one total. (The missing factor of 240/g is the maximum fiber occupancy before the board is marked.) Thus a valid lower bound on remaining 1920 phases is
+```text
+8·(|H|−E) − 11·M_16(H) − 20·M_48(H) − 36·M_80(H) − 72 .
+```
+The last term uses M_240≤1. In Hardy's replay, keep three extra hole histograms of lengths 16, 48, 80 alongside C and E, and replace `const v=raw-extra;` with this expression, using raw for |H| and extra for E. Over all 69,120 origin pairs, the expression has minimum **56 at N−2** and **171 at N+4**, each attained as a lower-bound score on 32 boards. These are *not* claims of exactly that many physical holes on those boards. The previous unmarked capacity test missed the N−2 obstruction at this period because it credited every guard with a full residue class before checking where the real holes sit.
