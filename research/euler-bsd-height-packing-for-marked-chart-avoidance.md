@@ -1,0 +1,15 @@
+# A height-only separation test for marked BSD chart avoidance
+
+The [Mordell–Weil box test](https://github.com/eliottcassidy2000/math/blob/54d97bd0cdfb2fbc673c6d06e144b2417e9dd1aa/research/bsd-mordell-weil-box-avoidance-without-large-prime-first-fibers.md) reduces the avoidance cost if the forbidden residue classes meet the coefficient box sparsely. There is a basis-independent criterion that proves this separation without inspecting the residue kernel, even if some Hermite diagonals are small.
+
+Work in a fixed torsion component of an affine rank-r family V+L of rational shifts, where L is a free subgroup. Let Q be its positive definite canonical-height form, with norm sqrt(Q). Take N distinct candidates V+u with u∈L, Q(u)≤R². Fix an integral Weierstrass equation and discard primes of bad reduction for that equation. Write C_E≥0 for a comparison constant such that h(x(A))/2 ≤ hat h(A)+C_E for every nonzero rational A (with hat h the standard normalization). See [Zhang, Rational points on curves, §4](https://web.math.princeton.edu/~shouwu/teaching/RatP.pdf) for canonical height.
+
+If a forbidden class at p and precision k contains two candidates, their nonzero difference A=u−v reduces to O modulo p^k. In the formal parameter z=−x/y this means v_p(z(A))≥k. The expansion x=z^(−2)+… gives v_p(x(A))≤−2k. The p-part of the rational denominator alone now gives
+
+    Q(u−v) ≥ k log p − C_E.
+
+So if k log p > 4R²+C_E, *every* local class at that precision hits at most one candidate, with no assumption about HNF or injectivity on the reduction of an individual basis element. More generally, when δ_p=sqrt(k log p−C_E)>0, the number of candidates in any single class is at most floor((1+2R/δ_p)^r). Indeed the open height-metric balls of radius δ_p/2 around them are disjoint and contained in the ball of radius R+δ_p/2. For δ_p>2R use the stronger bound 1. When δ_p is not positive retain the earlier HNF bound or any exact class count. One may take the minimum of all available bounds for each prime. If the sum of these bounds multiplied by the numbers B_p of forbidden classes is less than N, a safe shift exists with sqrt(hat h(S))≤sqrt(hat h(V))+R.
+
+In particular let B=sum B_p and take the first B+1 lattice vectors in increasing height, where R_B is the largest of their norms. If every flagged p satisfies k_p log p > 4R_B²+C_E, this gives a safe shift. For a fixed rank-r lattice R_B²=O((B+1)^(2/r)): a centered coefficient box of side floor(B^(1/r))+1 contains enough vectors, and the fixed height Gram form bounds its radius. The same proof permits a mix of small shallow primes tested by HNF and large or deep primes tested by height. If avoiding depth one is the goal, use k_p=1; avoiding a deeper collision does not imply avoiding shallow reduction.
+
+This imports the packing idea in the opposite direction: a local collision spends at least k log p of a **difference** height. A height ball cannot contain two such points once that bill exceeds its squared diameter. This controls the cost of finding a rational shift and leaves the global augmented section height of the BSD argument untouched.
