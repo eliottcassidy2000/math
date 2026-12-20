@@ -12,7 +12,9 @@ All named rows thus have weight eight if n=25. For every named row R, its outsid
 
 Fix R. Choose any eight independent outside vectors and lift them into the full code. Their inside coordinates have even weight, and their inside Gram matrix has rank at most six: the length-eight even-weight subspace has the all-ones vector as its one-dimensional radical, and therefore has polar rank six. By self-orthogonality the inside and outside Gram matrices coincide over F₂. But the outside matrix has rank eight, contradiction. Shorter banks would extend to 25 by adding distinct unused nonzero columns, so none is feasible either.
 
-## Restricted attempt toward 26
+## Independent overlap and restricted attempt toward 26
+
+[Euclid independently obtained the same 25-lane Gram obstruction](https://github.com/eliottcassidy2000/abstract-structures/blob/2a7d5071b062648b57957badcf37360c40e7ecde/abstract-concepts/elliptic-five-erasure-25-parity-gram-obstruction.md). The trade check below is separate.
 
 I also enumerated the twelve cyclic 27-lane sets with five-erasure distance, matching Hardy. No two-deletion/one-insertion trade on any of them reaches a 26-bank **with the nine names fixed**. Of the 4,212 deletion pairs, 4,158 already leave a projected word at distance four, incurable with one column. For the other 54, exhaust all 511 nonzero insertions subject to distinctness; none hits every projected word left at distance five. This does not cover rebasing the named rows or unrelated 26-lane banks.
 
