@@ -24,3 +24,13 @@ With u≥S the center sum increases by exactly 2m=4,692,520 for each unit of u. 
 m(h+j−2) + K + floor(h/2) + 1.
 ```
 Subtract C+m(h−2)+floor((h−2)/2) to get K+2−C+mj, as recorded in the table. This is an exact finite statement about one frozen ancestry, with no assertion that the two varied gaps occur consecutively among primes.
+
+## No missing heights when the penultimate gap varies
+
+Fix v and let u range over all positive integers. Then the attainable heights comprise **every** nonnegative integer of parity v−1 up to the [sharp envelope](https://github.com/eliottcassidy2000/math/blob/4d0590b884e23ef792f3ce007dfc732f7b3a3191/research/euclid-gilbreath-unread-penultimate-exact-height-envelope.md). The minimum height of each parity is attained by [Gauss's first-band sweep](https://github.com/eliottcassidy2000/math/blob/978b3b939b4f8543d613335072f83d5f16e2715f/research/gauss-gilbreath-even-apex-best-case-all-final-gaps.md). For a higher h≥2 of the right parity, the envelope permits it exactly when v≥W+h, where W=1,172,685.
+
+Let L_h(u) denote the lower endpoint of the slope-two moving band of the sparse cumulative h fiber. By the paired-band construction its center is 2u−B_0 and its radius is R+h for a fixed R independent of h. Set u_0=S+h+2 and A=L_h(u_0). For v≥A of the right parity, take u=u_0+(v−A)/2. The point v is precisely the lower endpoint of the cumulative h band, hence absent from its narrower cumulative h−2 band and from every other band (all cumulative h bands are disjoint). Its height is h.
+
+For W+h≤v<A instead take u=u_0−1. The cumulative h fiber is still dense. The cumulative h−2 fiber has stationary endpoint W+h−2, and its first moving band starts at L_(h−2)(u_0−1)=A: lowering u subtracts 2 from the band center and lowering the seed subtracts 2 from the radius. So this v is in neither part of the h−2 fiber. It lies in the dense h fiber because its cap T(u_0−1)+h is at least 2u_0−2−B_0+h, the sum of the first two centers plus h. This is at least A=2u_0−B_0−R−h for h≥2. Therefore v has height h here too.
+
+This exhibits a positive penultimate gap for every permissible height; no assertion is made about prime realizability of the two synthetic appends.
