@@ -1,0 +1,11 @@
+# Keep the sharp triangle count but change the real condition number
+
+The [paired-prism lift](https://github.com/eliottcassidy2000/math/blob/8d2ee09cd37a26596bff0112eef89449d750a7c0/research/hadamard-bsd-mixed-bank-prism-proof-all-distances.md) works with any simple regular bipartite base G of degree d−1 and edge connectivity d−1 on the old n+n shores. The complement is regular of positive degree for n≥d and has a perfect matching by Hall, so the same cost 2dn and exact distance d hold. The binary cut count does not prescribe the real conditioning.
+
+Let B be the (unweighted) incidence map for the real comparison problem on the resulting prism, after the old labels have been subtracted and the new shared-edge coordinate folded into the second layer. Fix the real constant mode by requiring mean zero. The prism Laplacian is L_G⊗I+I⊗L_K2, so its first nonzero eigenvalue is min(λ₂(G),2). The operator norm of least-squares recovery under Euclidean additive noise on these prism edge differences is the reciprocal square root of that quantity. This norm is for these transformed variables, not a full-bank bound on noisy old or raw data.
+
+At d≥4 and n=2^(d−2), use the (d−1)-dimensional cube as base. Its parity shores have size n; the cube is (d−1)-edge-connected, its Laplacian eigenvalues are 2j by tensoring the single-edge eigenvectors, and therefore the resulting lift has amplification exactly 1/√2. This is the best any such prism can do, since the layer contrast always has eigenvalue 2.
+
+At the same n,d, the consecutive-shift base gives a first Fourier candidate eigenvalue (d−1)−sin(π(d−1)/n)/sin(π/n). Hence for d→∞ along this family the cyclic lift amplifies by *at least* asymptotically √6 n/[π√((d−1)((d−1)²−1))], exponential in d up to the power factor. The cube removes that ill-conditioning without buying a single extra query or changing the local adversarial distance. The two bases do not necessarily share the same higher-weight enumerator.
+
+This is the finite analogue of retaining the right comparisons rather than adding more: the cut certificate and the second-moment certificate can live on the same exact-budget bank. It does not give an arithmetic realization or show an error bound across the recursive full bank.
