@@ -1,0 +1,25 @@
+# Two octal trace lanes suffice for every elliptic curve over Q
+
+**Theorem.** Among two-element subsets of the odd residue classes modulo eight, precisely **{3,5}** identifies every elliptic curve over Q up to Q-isogeny from its Frobenius traces at all but finitely many good primes in the selected classes. Thus it identifies its rational rank, not by a rank algorithm or a proof of BSD. This extends [Riemann's half-prime Paley result](https://github.com/eliottcassidy2000/math/blob/a4a2e0bdc7add144c550af97ed05eb4d50bd2984/research/riemann-paley-half-prime-traces-isogeny-and-cm-rank-alias.md), which uses {3,7} and has a CM blind spot.
+
+## Tournament reads
+
+For residue 3 mod 8, use the marked Paley arcs whose signed sum is the negative Frobenius trace as in Riemann's note. At residue 5 mod 8, the usual Paley relation is symmetric, so do not pretend it is a tournament. Use two shores U and V, each indexed by F_p. Orient a cross pair U_x,V_y by the sign of the Legendre symbol of y−x, choosing any fixed convention when y=x. Complete both shores transitively. For the curve y²=f(x), read the marked arcs U_x,V_(x+f(x)) when f(x) is nonzero, and count marked zeros as zero. The total is again −a_p. The two-shore register works also at residue 3. It needs marked coordinates, not just an unlabelled tournament isomorphism class.
+
+## Proof of sufficiency
+
+Let L=Q(zeta_8), H=G_L, and Q_0=G_Q/H=(Z/8)^×. Fix a rational Tate-module prime and extend scalars to an algebraic closure. By Chebotarev, equality at the specified good primes gives equality of traces on the two full cosets 3H and 5H; omit any finite set of primes. The Tate representations are semisimple on H by [Faltings](https://geodesic.mathdoc.fr/item/IM_1983__73_143051/). The commuting algebra over algebraically closed coefficients has dimension 1 or 2 by the same theorem, since the endomorphism algebra over L has rank 1 or 2. Therefore the restriction to H is either absolutely irreducible of dimension two or splits into two distinct one-dimensional characters. The latter occurs exactly when the curve's imaginary quadratic CM field lies in L. Indeed G_Q acts on the full geometric endomorphism algebra through its action on the imaginary quadratic field (for example via the induced action on invariant differentials).
+
+For a representation restricted to H, an irreducible constituent W contributes to tr(rho(g h)) as h varies only if g preserves W. In that case it contributes a nonzero matrix-coefficient functional: rho(g)|W is invertible, and the span of the H-action on W is End(W). Across inequivalent constituents these functionals are independent by Burnside's theorem applied to the image of the group algebra on their direct sum. Consequently equality on an observed coset forces identical lists of the constituents fixed by its lift.
+
+An irreducible H-restriction is preserved by both cosets. In the split case the stabilizer of each constituent is the subgroup fixing its imaginary CM field. The only imaginary quadratic subfields of L are Q(i) and Q(sqrt(-2)); their stabilizers are {1,5} and {1,3} respectively. Therefore **every** constituent is visible on at least one of the two observed cosets, including for pairs with mixed CM status. The H-restrictions are isomorphic. Since they are multiplicity-free, choose an identification of the restrictions. For an irreducible restriction the trace pairing recovers the matrix of a lift of 3 and of 5. They generate Q_0, so the full representations are equivalent.
+
+For a split restriction the visible stabilizer coset identifies the scalar of each character there by independence, and the matrices coincide on the whole index-two subgroup preserving the two lines. On its complementary coset both traces are zero, since each lift swaps the lines. Thus in either case the full traces agree everywhere. Semisimplicity and Faltings's isogeny theorem give the assertion over Q.
+
+The underlying group computation is the finite recognition criterion: observed cosets must see each constituent on at least one coset stabilizing it, and must generate the quotient in the irreducible case. At L the real quadratic subgroup fixing Q(sqrt(2)) has no corresponding CM blind spot.
+
+## Sharpness among two-class banks
+
+* Any pair containing 1 generates a proper subgroup of Q_0. Choose a nontrivial quadratic character trivial on that subgroup. A non-CM curve and its twist by that character have the same observed traces, but are not Q-isogenous: the one-dimensional geometric rational Hom space transforms by the nontrivial twist character. For example take the non-CM curve y²=x³−x+1, whose rational j invariant is nonintegral.
+* {3,7} misses Q(i) CM by the explicit distinct-rank pair in Riemann's note.
+* {5,7} misses the Q(sqrt(-2)) example E: y²=x³+4x²+2x and its quadratic twist by 2. Quotient by (0,0) gives y²=x³−8x²+8x, the twist of E by −2, so E's trace vanishes on primes with (-2/p)=-1, exactly residues 5 and 7 mod 8 among odd primes. At p=3 E has six points and trace −2, while its twist by 2 has trace +2. The curves are not Q-isogenous.
