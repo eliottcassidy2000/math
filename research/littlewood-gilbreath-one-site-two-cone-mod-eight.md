@@ -49,3 +49,9 @@ The following lists let the certificates be replayed without a search:
 ```
 
 Trial division of every integer in each listed interval confirms the exact consecutive prime sites. The search that produced the pairs considered both orientations of the ±4 move, windows of span at most 140, and stopped when all four witness types had been found, at right endpoint 1,248,407. These are existence certificates, not claims of a globally shortest span or a wall counterexample.
+
+## Exact cost for a named source
+
+For an interior source j and r=v₂(j), the intersection has exactly **2n−n/2^r−2 candidate negative-gate reads**. An odd source needs n−2, while the midpoint uses the maximum 2n−4. Summed over all interior sources, the exact incidence count is 4(n−1)(n−2)/3. This is a linear-size literal readout for any chosen source, against a triangular board of quadratic size. It is not a lower bound on the number of signed observations required from actual primes.
+
+To count, write t=s+1 and provisionally include t=0,1. Let C_n(j) count all (t,i,u) with 0≤t≤n, i a submask of n−t, u a submask of t, and i+u=j. Put n=2m. If t is odd, write t=2v+1: the two upper masks are v and m−1−v, which are disjoint complements on the low binary digits. Therefore any upper target from 0 through m−1 has exactly one split between the upper masks. For an odd interior j the two low bits sum to 1 in two ways. For an even interior j they sum to 0 or 2, also giving two ways (the required upper targets are j/2 and j/2−1, both in range). Thus the odd-t contribution is exactly 2m=n for **every** interior j. Even t contributes nothing to odd j and contributes C_m(j/2) to even j. Iterating gives C_n(j)=n+n/2+⋯+n/2^r=2n−n/2^r. For interior j the t=0 contribution was zero and t=1 contributes two; remove both to get the claimed count. There are n/2^(r+1) interior j of each valuation r=0,…,k−1, giving the incidence total.
