@@ -38,3 +38,20 @@ With the constant slope, the test difference g(u−3δw)−g(u) carries all deri
       = q^(j+2) / [a_*^(j+1)(j+1)(j+2)].
 
 The j=1 and j=2 coefficients are −8q³ and 12q⁴ after multiplying by 4(−3)^j/j!, yielding the displayed constants after q=Q/8. The bounded w range controls the Taylor remainder. Monotonicity of Q gives M_n≥0, and the first-order convergence against smooth tests plus positivity gives the claimed weak convergence. The proof does not separate overlapping individual jump layers; it translates their common test function instead.
+
+## Exact slope compensation to every weak order
+
+There is an all-order form that retains the scale λ, including the mixed drift terms. Put A(v)=1+2λv. For any m≥1 and g smooth with compact support in (1/3,1),
+
+    ∫ g M_n
+      = 4 Σ_(j=1)^m [(-3δ)^j 2^(j+1) / (j! (j+1)(j+2))]
+          ∫ q(v)^(j+2) (A(v)^(j+1) g(v))^(j) dv
+        + O_(g,m)(δ^(m+1)).
+
+In particular the first term with the exact slope is (δ/64)∫ A²g d(Q³), and the second is (3δ²/1024)∫ Q⁴(A³g)''. Compare [Littlewood's first cubic limit](littlewood-ferrers-jump-layer-weak-cubic-measure.md) and the [full-phase endpoint term](gilbreath-ferrers-quantile-jump-layer-averaged-measure.md): this is the *interior smooth* expansion. It does not silently discard the separate boundary contributions for a nonsmooth full-phase weight.
+
+For the proof, use w=A(v)z in both terms of the defining paired integral. The positive part is now F_z(v)=[q(v)−z/2]_+, and the only difference is evaluating F_z at v+h A(v), h=3δz, instead of v, against A(v)g(v). The adjoint density on the first term is
+
+    (1+2λh)^(-1) A((u−h)/(1+2λh)) g((u−h)/(1+2λh)).
+
+Its coefficient of h^j is (-1)^j (A^(j+1)g)^(j)/j!: verify against a smooth F_z by differentiating F_z(v+h A(v)) j times at h=0 and integrating by parts. The resulting identity is an identity of smooth densities, so bounded measurable F_z is then allowed, even at every dense quantile jump. Compact support and bounded z give a uniform Taylor remainder. Finally integrate the moment ∫ z^j F_z(v) dz = 2^(j+1)q(v)^(j+2)/[(j+1)(j+2)]. This avoids a separate approximation of a_n and gives the stated uniform remainder.
