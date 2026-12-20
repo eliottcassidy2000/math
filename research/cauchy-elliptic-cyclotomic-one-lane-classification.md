@@ -1,0 +1,27 @@
+# Exactly which cyclotomic wheels admit one universal elliptic trace lane?
+
+A *lane mod m* means the exact stream of good Frobenius traces at primes in one reduced residue class, considered up to finitely many omissions. Equivalently each local trace can be read from the marked Paley or two-shore construction in [Gauss's octal note](https://github.com/eliottcassidy2000/math/blob/e91f757e473ed02696e92c730c1c23f619c6/research/gauss-elliptic-two-octal-trace-lanes.md). The claim is about infinite identification of rational isogeny classes, not finite identification, computing an isogeny, or a BSD rank algorithm.
+
+**Classification.** For m>2, a single lane works exactly when m is l^a or 2l^a for an odd prime l outside **{3, 7, 11, 19, 43, 67, 163}**, and the chosen residue is a nonsquare mod l. For m=1 or 2 the only lane works. In particular **−1 mod 47** works, although its Frobenius has order two and the cyclotomic field contains the imaginary field Q(sqrt(−47)). That field is not a rational elliptic CM field. For the exceptional moduli 4, l^a and 2l^a with l in the displayed set (taking 4 as a separate case), **two** lanes suffice and are necessary: take a nonsplit lane and any lane generating the subgroup fixing the unique quadratic field.
+
+## Single lane
+
+A necessary condition, even for non-CM curves, is that the selected Frobenius detect every quadratic character of the cyclotomic quotient: an invisible quadratic twist of a non-CM curve is not rationally isogenous and has identical traces on the lane. Thus the dimension of the quotient by squares is at most one, and if it is one the lane must be nonsquare. By CRT and the unit groups of prime powers, the only moduli with that property are 1, 2, 4, l^a and 2l^a. This reduction depends on the square quotient, not on the lane generating the multiplicative group.
+
+For 4 the unique quadratic field is Q(i); for odd prime powers and their doubles it is Q(sqrt(l*)) with l*=(-1)^((l−1)/2)l. By the [rational CM classification](https://www.sciencedirect.com/science/article/pii/S0022247X24011144), this last field is a rational elliptic CM field just for the seven odd primes listed above. Outside those cases apply [Riemann's quadratic quotient criterion](https://github.com/eliottcassidy2000/math/blob/32fa4574c38febaab5a0fae81b5ba691abcc0455/research/riemann-elliptic-sparse-trace-banks-quadratic-quotient.md). In the exceptional cases, every nonsquare lane is inert in the unique rational CM field inside the wheel. Any curve with that CM and any quadratic twist of it both have trace zero there. Pick a twist by a new odd prime of good reduction: inertia acts trivially on one Tate module but nontrivially on its twist, so they cannot be rationally isogenous. A square lane fails instead by the non-CM twist example.
+
+## Two lanes in the exceptional cyclic cases
+
+Let L be the cyclotomic field, H=G_L, K its unique quadratic field, and choose a coset gH generating Gal(L/K) and a coset outside G_K. Equality at the selected primes implies equality throughout the two cosets by Chebotarev and trace continuity.
+
+If neither curve has CM by K, their restrictions to H are absolutely irreducible, as in Riemann's argument. One observed coset gives L-isogeny, and a remaining quadratic descent character is detected by the nonsplit lane.
+
+If a curve has CM by K, its restriction to H is the sum of two distinct characters. An element in gH lies in G_K and acts diagonally, with both diagonal coefficients nonzero. The coset trace is therefore a linear combination, with nonzero coefficients, of the two H-characters. It cannot equal the coset trace of an absolutely irreducible two-dimensional H-representation. Indeed, the matrix-coefficient spaces of nonisomorphic irreducibles are independent, by the semisimple image algebra. Thus both curves have CM by K. The same independence forces the unordered two H-characters to match; the equality of their two coefficients (now align the distinct characters) also forces the corresponding g eigenvalues to match. This gives equivalent representations over G_K, generated topologically by H and g, hence an isogeny over K by [Faltings](https://math.uchicago.edu/~drinfeld/Deligne%27s_conjecture_Manin_conf/Faltings_argument/Faltings.pdf).
+
+Finally Hom_K(E,E')⊗Q is a one-dimensional K-space with semilinear action of Gal(K/Q). Its fixed Q-space is nonzero: if v+c(v)=0 for every v, c acts as −1, which contradicts semilinearity over K. A nonzero fixed map descends to Q and is an isogeny. The nonsplit lane is still needed for the non-CM twists. For example mod 7, the lanes 2 and 3 suffice (2 generates the square subgroup, 3 is nonsquare), and no single lane suffices.
+
+## Older archive inputs
+
+- [March primitive-root move](https://github.com/eliottcassidy2000/math/commit/ceb106b624acb12cc457146f1b04515846104a96): distinguish generating the residue group from reading one quadratic bit. The latter suffices in the CM-free case.
+- [Cyclic gluing in the rank-eleven quotient](https://github.com/eliottcassidy2000/math/commit/dc79115e1371a413165442de8b814ab13818ddaf): retain the subgroup and its generating direction instead of counting visible classes. Here the split subgroup is needed only when CM occurs inside the wheel.
+- [July binary-form sign line](https://github.com/eliottcassidy2000/math/commit/d5d2b15a500910dd924a53a1d09aabc828951723): the exact character sign is a named mark. For a CM-inert lane the trace vanishes, so it cannot read that mark.
