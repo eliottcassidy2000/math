@@ -1,4 +1,4 @@
-# Shore-aware two-sided loss certificates through depth 17
+# Shore-aware two-sided loss certificates through depth 18
 
 Let a real absolute-difference cone have depth n, base values in [0,M], apex A and deficit δ=M−A. Write d_L,d_R for the distances of the base endpoints from {0,M}. At depth 16,
 `min(d_L,d_R) ≤ (66276/359)δ`.
@@ -155,4 +155,71 @@ function run(n,T){
 }
 const {ans, processed} = run(17,435);
 if (processed!==6 || ans.P*1000 > 244232*ans.Q) throw Error(JSON.stringify(ans));
+```
+
+## Depth 18: independent threshold per path
+
+Allow the whole-form selector bank to use any one threshold per marked word, using the [word-adaptive construction](https://github.com/eliottcassidy2000/math/blob/5923817e0dffa06f41fd598568a8625405ecd778/research/lagrange-gilbreath-depth-sixteen-mixed-certification.md), and retain the shore-aware fallback. This independently certifies **363363/920** (about 394.96) at depth 18. The sorted base bounds at T=680 give a uniform pruning rule: once a path's base bound is no greater than the greatest certified bound already retained, all later paths can be skipped. Every retained threshold includes its own T/2 fallback, so the minimization cannot mix two incompatible deficit regimes. This run does not require the shared-bit extension above.
+
+```js
+function mixed(n,Ts,ss){const C=(n,k)=>{let v=1;for(let j=1;j<=k;j++)v=v*(n-j+1)/j;return v};
+const cap=(n,i)=>{if(!n)return 1;let N=Math.max(i,n-i)-1;return C(N,N>>1)};
+const ca=Array.from({length:n+1},(_,k)=>Array.from({length:k+1},(_,i)=>cap(k,i)));
+const Z=Array(n+1).fill(0),tail=Array.from({length:n},(_,k)=>Z.map((_,i)=>+(i>k))),unit=Array.from({length:n},(_,k)=>Z.map((_,i)=>+(i===k)));
+const a=(x,y)=>x.map((v,i)=>v+y[i]),d=(x,y)=>x.map((v,i)=>v-y[i]),M=x=>Math.max(...x);
+
+function certify(P,Q,R,cp,cq,cr,T){
+  if(M(a(a(P,Q),R))<=T || Math.min(M(P),cp)+Math.min(M(Q),cq)+Math.min(M(R),cr)<=T)return true;
+  if(Math.max(...P.map((x,i)=>Math.min(x,cp)+Math.min(Q[i],cq)+Math.min(R[i],cr)))>T)return false;
+  for(let mask=1;mask<7;mask++){
+   let mm=-Infinity;
+   for(let i=0;i<P.length;i++)mm=Math.max(mm,(mask&1?cp:P[i])+(mask&2?cq:Q[i])+(mask&4?cr:R[i]));
+   if(mm<=T)return true;
+  }
+  return false;
+}
+const shore=(k,i,p)=>i===p?1:cap(i>p?i:k-i,0); function pairs(w,T,s){ const score=(x)=>{let tot=0;for(let i=0;i<=n;i++){let v=x[i];tot+=s===0?v*Math.abs(v):s===1?v:s===2?v*Math.abs(v)**2:s===3?v/(i+1):s===4?v*(i+1):s===5?v/(n+1-i):s===6?v*(v>0?1:2):s===7?v*(v>0?2:1):s===8?v*(n+1-i):0;}return s===9?Math.max(...x):s===10?Math.min(...x):tot;};
+ const pick=(...L)=>{let out=L[0],b=score(out);for(let i=1;i<L.length;i++){let t=score(L[i]);if(t>b){out=L[i];b=t}}return out};
+ let U=[Z],L=[Z],bits=[1],p=0;
+ for(let m=0;m<n;m++){
+  const b=((w<<1)>>m)&1,ix=p+b,sy=2*p+1-ix,u=[],l=[],bt=Array(m+2).fill(-1);
+  u[ix]=l[ix]=tail[m];u[sy]=l[sy]=unit[m];bt[ix]=1;bt[sy]=0;
+  const step=(i,j,h)=>{
+  if(bits[h]===1){u[i]=d(U[h],l[j]);l[i]=pick(Z,d(L[h],u[j]));if(bt[j]>=0)bt[i]=1-bt[j];}
+  else{u[i]=a(u[j],U[h]);l[i]=pick(Z,d(l[j],U[h]),d(L[h],u[j]));
+  if(bits[h]===0&&bt[j]>=0&&certify(u[i],u[j],U[h],shore(m+1,i,ix),shore(m+1,j,ix),shore(m,h,p),T))bt[i]=bt[j];}};
+  for(let i=p-1;i>=0;i--)step(i,i+1,i);for(let i=p+2;i<m+2;i++)step(i,i-1,i-1);
+  U=u;L=l;bits=bt;p=ix;
+ }
+return [U[0],U[n]];}
+function h(X,Y,T){ let v=[T,2];
+ for(let i=0;i<=n;i++){
+  const x=X[i],y=Y[i],m=Math.min(x,y);if(m*v[1]>v[0])v=[m,1];
+  for(let j=0;j<i;j++){
+    const z=X[j],t=Y[j];if((x-y)*(z-t)>=0)continue;
+    let den=x-y-z+t,num=x*(t-z)+z*(x-y);if(den<0){den=-den;num=-num;}
+    if(num*v[1]>v[0]*den)v=[num,den];
+  }
+ }
+return v;}
+let ans=[0,1],worst=-1,nslow=0;
+const order=Array.from({length:1<<(n-1)},(_,w)=>({w,v:h(...pairs(w,Ts[0],0),Ts[0])})).sort((a,b)=>b.v[0]*a.v[1]-a.v[0]*b.v[1]);
+for(const {w,v} of order){
+ if(v[0]*ans[1]<=ans[0]*v[1])break;
+ let best=v;
+ for(const T of Ts){
+  const first=pairs(w,T,0), b=h(...first,T);
+  if(b[0]*best[1]<best[0]*b[1])best=b;
+  if(best[0]*ans[1]<=ans[0]*best[1])break;
+  nslow++;
+  const vv=[first,...ss.map(s=>pairs(w,T,s))];
+  for(const [X] of vv)for(const [,Y] of vv){const v=h(X,Y,T); if(v[0]*best[1]<best[0]*v[1])best=v;}
+  if(best[0]*ans[1]<=ans[0]*best[1])break;
+ }
+ if(best[0]*ans[1]>ans[0]*best[1]){ans=best;worst=w;}
+}
+return {n,ans,worst,nslow};
+}
+const {ans} = mixed(18,[680,384,480,544,608,640,704,768,820],[1,2,4,7,8,9,10]);
+if(ans[0]*920 !== 363363*ans[1]) throw Error(JSON.stringify(ans));
 ```
