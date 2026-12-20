@@ -81,6 +81,12 @@ three-step evolution of the displacement \(v+1\) on the odd branch
 success of the particular integer seed 27 is a separate finite
 statement.
 
+The [rotation bound](fermat-27-rotation-gap.md) connects these
+uses of 27 at the level of the actual digits. Under the prime
+hypothesis it excludes long constant runs at the odd powers of
+\(y\) in the product at every one of the 42 trajectory sites.
+It also covers every rotation through 128 consecutive triplings.
+
 For bits \(a,b\), use \(h_{ab}=h+a1_H+b1_{27H}\), flipping
 the indicated whole orbits. The four-value law is
 \[
