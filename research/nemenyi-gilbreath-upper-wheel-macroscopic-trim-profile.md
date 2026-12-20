@@ -1,6 +1,6 @@
 # The upper-wheel trim profile, including its second-order constant
 
-Let B_e(r) count vetoed folded displacements, including zero, in the upper selector wheel, and write x=2e/r. The [exact remainder rule](https://github.com/eliottcassidy2000/math/commit/84a914b58f3da5be5ff6363929463968e0660a08) gives, uniformly throughout its upper-wheel range 0≤x<1,
+Let B_e(r) count vetoed folded displacements, including zero, in the upper selector wheel, and write x=2e/r. The [exact remainder rule](https://github.com/eliottcassidy2000/math/commit/84a914b58f3da5be5ff6363929463968e0660a08) gives, uniformly throughout its upper-wheel range (the formula also defines a formal profile for 0≤x<1),
 ```
 B_e(r) = r F(x) + O(sqrt(r)),
 F(x) = Σ_(q≥2 even) min(1/[q(q+1)], x/q)
@@ -26,4 +26,4 @@ The odd harmonics contribute (x/2)log 2+O(x²), while the odd reciprocal squares
 ```
 F(x) = (x/2)[log(1/x)+γ+1] + O(x²),
 ```
-which proves the claimed e-scale constant. The identity of the two x/4 contributions explains why the odd slice matters even though it supplies none of the x log(1/x) term. For example r=1,000,000 and e=130,000 give 361,668 actual vetoes including zero; the continuous profile gives approximately 361,666.67, while retaining only the small-x expansion already gives 380,157.61.
+which proves the claimed e-scale constant. The identity of the two x/4 contributions explains why the odd slice matters even though it supplies none of the x log(1/x) term. For example r=1,000,000 and e=130,000 give 361,669 exact remainder-rule vetoes including zero; the continuous profile gives approximately 361,666.67, while retaining only the small-x expansion already gives 380,157.61.
