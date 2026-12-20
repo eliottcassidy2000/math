@@ -18,7 +18,7 @@ with d,e,g in {−1,1}. Add the zero form to test positivity along with distinct
 (1,−3,4,−2), (1,−4,4,−1), (1,−4,5,−2), (2,−2,−1,1),
 (2,−4,3,−1), (2,−5,4,−1).
 ```
-This can be reproduced by looping over the eight sign triples, taking all pair differences of the seven forms, and discarding coefficients with a zero slot. Every coefficient vector sums to zero, with positive sum at most six. The product of the two positive and the two absolute negative coefficients is either a square or has squarefree part 6 or 10. In each square case the two coefficient multisets are equal.
+This can be reproduced by looping over the eight sign triples, taking all pair differences of the seven forms, and discarding coefficients with a zero slot. If instead all signs of the final absolute values are expanded independently, the extra vector (1,−1,1,−1) can appear; it is strictly negative on increasing point labels and hence irrelevant. Every coefficient vector sums to zero, with positive sum at most six. The product of the two positive and the two absolute negative coefficients is either a square or has squarefree part 6 or 10. In each square case the two coefficient multisets are equal.
 
 ## Parabola first, weighted sphere second
 
@@ -37,3 +37,11 @@ When abcd is nonsquare this is impossible because all four positions are distinc
 The encoded set lies in [0,8p²). For fixed Q, average its translates against primes 1 mod 2Q in a comparable interval as in the three-point proof. The fixed-modulus prime number theorem supplies one translate containing ≫_Q |S|/log p such prime shifts. Choose p of order K exp(C sqrt(log K)) for a large enough fixed C, using the same theorem for primes 7 mod 120. Retain K shifts. Since they are primes greater than K, their shifts form an admissible tuple, and affine translation and scaling preserve all forbidden-equation exclusions. This also makes all half-gap board entries divisible by Q. Applying the [consecutive-prime subtuple theorem](https://arxiv.org/pdf/1311.7003#page=2) at an eligible host size gives recurring four-prime boards, not the leading Gilbreath boundary.
 
 For a small replay, p=127 and S=(0,1,6,7,17,20) give a translate at t=135609 with Q=6. The resulting prime shifts are 1627309,1639513,1859197,2054233,2066293,2224801. All 15 four-point selections pass positivity, distinctness, and divisibility. The toy size is not a claim about the threshold of the subtuple theorem.
+
+A larger actual prime-shift fixture uses p=3607, B=28856, Q=6 and t=226099828. In [0,floor(p/6)) greedily retain the next integer that does not complete a triple whose consecutive-gap ratio lies in {1,2,1/2,3/2,2/3}. This gives 41 parabola parameters; the translate has these 15 primes:
+```
+2721854797 2801843761 2882525713 2930658037 3005106529
+3024843097 3065357377 3090288541 3169588897 3392243797
+3479499421 3668564857 3809848381 3838236349 3896069533
+```
+Trial division certifies all 15, and direct enumeration checks every one of the 1,365 four-point boards. This complements the independent [near-quadratic host proof](https://github.com/eliottcassidy2000/math/blob/6e26a230ad4cfe2cf60160d85a17267ce8b32368/research/littlewood-gilbreath-four-prime-near-quadratic-parabola-host.md) with a translated prime pool and its exact quadruple count.
