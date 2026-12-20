@@ -50,3 +50,18 @@ For g(z)=(z−1)² the switch solves ((w+1/2)^2/(1−q/2)=(w−1/2)^2/(1+q/2)), 
 t(q) = −q/[4(1 + sqrt(1−q²/4))]
 ```
 with the equivalent unambiguous form (t(q)=-q/(4(1+sqrt{1-q^2/4}))). The switch is on the left for q>0. Thus the nominal right half is exact and subtracting half the corrected full integral adds half the strip area, giving positive coefficient 1/128. This checks sign and phase without any prime-gap premise.
+
+
+## Moving the cutoff inside the switch strip
+
+[Erdős independently found the fixed-phase and midpoint coefficients](https://github.com/eliottcassidy2000/math/blob/34c7601c07cf7c6c244b5ad7a8407209520e4595/research/erdos-gilbreath-tangent-tail-all-order-reflection.md). A stronger local observable is the entire *moving-cutoff profile*. Start the boundary cell at w=vq with v in a fixed compact set. Compare its true retained kernel integral with the integral that uses the right branch b throughout the boundary cell. All later cells are left unchanged. The difference in the normalized cell integral is
+```
+−q² (C−v)_+² + O(q⁴), uniformly for bounded v.
+```
+Indeed the integrals differ only on [vq,t(q)] if vq<t(q). On the bounded y-scale w=qy the reflection implies a(qy,q)−b(qy,q) is odd in q, hence it is 2q(y−C)+O(q³) uniformly. The switch on that scale is t(q)/q=C+O(q²). Integrating the linear term between v and C produces −q²(C−v)_+²; integrating the error costs O(q⁴), and the O(q²) perturbation of the rescaled switch contributes only O(q⁶) to the linear integral. If the perturbation changes whether the interval is present, its contribution is likewise O(q⁶). This proves the uniform formula on either side or across v=C.
+
+Equivalently the difference of the two *normalized tails*, now expressed in the center n rather than the variable cutoff x, is
+```
+−n^(-p-5) (C−v)_+² + O(n^(-p-7)).
+```
+The leading profile is a one-sided quadratic with a jump in second derivative at the true scaled switch C. Unlike the whole-cell strip area, it retains the sign and location of the shift. This is still the boundary-corrected kernel tail, not the off-grid zero of the raw curvature measure.
