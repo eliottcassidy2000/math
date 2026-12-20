@@ -6,6 +6,8 @@ Keep the ten base prime tests and [Shannon's four named cuts and linked proof](h
 
 Repeated interval reports are allowed for the general formula and each attempt is a distinct fault slot. In particular **one wrong answer costs six**, with all six intervals distinct; one wrong and one erased answer costs eight (two repeats suffice). A lower bound even applies to fixed exact numerical interval sums, not just yes/no mod 3 predicates. Base prime tests, bands and parities are intact; final prefix only.
 
+The single-wrong-report case was independently obtained by [Neményi](https://github.com/eliottcassidy2000/math/blob/65226cf7bf95bf50d9f6159f122728077191027a/research/nemenyi-gilbreath-two-million-noisy-interval-feedback.md), [Shannon](https://github.com/eliottcassidy2000/math/blob/3d3ae243134ea8393620c3abc6f77a0d650d1eab/research/shannon-gilbreath-two-million-tetrahedral-one-wrong-interval-bank.md), and [Euler](https://github.com/eliottcassidy2000/math/blob/7c47f43e374de6c86f1e0e66f497e8dae26be684/research/euler-two-million-interval-six-check-error-correction.md). The result here gives the joint optimum at arbitrary error and erasure budgets by constructing a bank for each required distance, including distances not divisible by three.
+
 ## Complete the four-cut graph
 
 Take cuts A=1094424, E=1319933, C=1319943, B=1319945. Shannon's linked replay gives permitted half-gap cumulative shifts {-2,0} at A,E, and {0,+2} at C,B. If all four shifts vanish then its exact replay proves the observed row. So any wrong row moves a nonempty set S of these cuts.
