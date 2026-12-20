@@ -1,0 +1,18 @@
+# Golay length-19 near miss: no rank-nine robust subcode of a fixed shortened/punctured board
+
+The [three-erasure bracket](https://github.com/eliottcassidy2000/math/blob/6fff3a5fdd641d2a86440bd298f03d4322b09627/research/shannon-elliptic-three-erasure-19-to-20.md) leaves precisely 19 lanes open. [Gauss's Golay upper bound](https://github.com/eliottcassidy2000/math/blob/08466a9782c504cd090484ca8f5175e06179e9f0/research/gauss-elliptic-three-erasures-nineteen-twenty-bracket.md) suggests retaining more freedom in the underlying code and changing the named CM basis. Here is an exact restriction on a particular length-19 Golay carrier.
+
+Generate the ordinary cyclic 23-bit Golay code with polynomial x^11+x^9+x^7+x^6+x^5+x+1 and append parity as coordinate 23. Shorten at positions 0,1 and puncture positions 2,3,4. The resulting 19-coordinate code C has dimension 10. **Every rank-nine subcode has at most eight independent rows eligible to be CM rows for the three-erasure condition.** A subcode with eight exists, so this bound is sharp in this carrier.
+
+For a potential row x its bad list is every y≠0,x in C with fewer than four ones outside x's support. In a rank-nine subcode given by a nonzero binary functional a on C, x must belong to ker(a) and every bad y must be outside ker(a). Thus one exact list per row suffices for all 1023 hyperplanes. The test only needs candidate rows of weight five or six: four would need its four positions disjoint from all other CM rows; deleting that row and four positions leaves rank eight and length fifteen with projected code distance four, impossible by the quotient sum-free bound. Weight seven or higher violates the same quotient bound directly at rank nine and length 19.
+
+The exhaustive check is below. It does not restrict the choice of nine CM rows within a hyperplane; it computes the full span of all eligible rows. The original Golay weight histogram is also checked as a construction sanity check. No claim about all 19-lane codes, or different shortening/puncturing patterns, is made.
+
+```js
+function golay19(){const pc=x=>{let n=0;for(;x;x&=x-1)n++;return n};const gen=(1<<11)|(1<<9)|(1<<7)|(1<<6)|(1<<5)|(1<<1)|1;const words=[];let hist={};for(let x=0;x<4096;x++){let w=0;for(let i=0;i<12;i++)if(x&(1<<i))w^=gen<<i;w|=(pc(w)%2)<<23;hist[pc(w)]=(hist[pc(w)]??0)+1;if(!(w&3))words.push(w>>>5);}let span=new Set([0]),B=[];for(let w of words)if(!span.has(w)){B.push(w);for(let u of [...span])span.add(u^w)}if(B.length!==10)throw Error("dimension");let W=Array.from({length:1024},(_,x)=>B.reduce((w,b,i)=>x&(1<<i)?w^b:w,0));let good=Array.from({length:1024},()=>[]);for(let x=1;x<1024;x++){if(pc(W[x])<5||pc(W[x])>6)continue;let bad=[];for(let y=1;y<1024;y++)if(y!==x&&pc(W[y]&~W[x])<4)bad.push(y);for(let a=1;a<1024;a++)if(pc(x&a)%2===0&&bad.every(y=>pc(y&a)%2===1))good[a].push(x)}let best=0,found=null;for(let a=1;a<1024;a++){let span=new Set([0]),basis=[];for(let x of good[a])if(!span.has(x)){basis.push(x);for(let y of [...span])span.add(y^x)}if(basis.length>best){best=basis.length;found={a,basis,rows:basis.map(x=>W[x]),cand:good[a].length};}if(best===9)break}return{hist,best,found,B}}
+const r=golay19();
+if(JSON.stringify(r)!==JSON.stringify({"hist":{"0":1,"8":759,"12":2576,"16":759,"24":1},"best":8,"found":{"a":1,"basis":[2,10,34,58,66,130,306,562],"rows":[262840,2139,10548,13841,21920,44168,90258,164914],"cand":28},"B":[262492,262840,263537,264931,267718,273292,284440,306736,351328,440512]}))throw Error("census");
+console.log(r);
+```
+
+This strengthens the local reconstruction test on the carrier but the unrestricted 19-or-20 bracket remains.
