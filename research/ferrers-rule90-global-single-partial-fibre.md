@@ -29,6 +29,6 @@ Cycle through the chosen axes. Any step changing a line strictly lowers sum_x |x
 
 * [First overflow](https://github.com/eliottcassidy2000/math/blob/ab722fb086f69ecdf9d8e04b78f7e1f4cee59745/research/ferrers-rule90-first-overflow-and-quarter-cost-gap.md): the binary price stops globally, but the same support weights still price a single partial fibre exactly after packing.
 * [Prime-height Ferrers row law](https://github.com/eliottcassidy2000/math/blob/0a43dcaa0632809efb4fe3b97f8c204d1c8c0ed7/research/bsd-finite-degree-critical-prime-band-discrete-row-law.md): count the short side as marked rows rather than integrating it away. Here the residual data are a chain corner, not an independent fractional amount on every row.
-* [Rule 90 biased support](https://github.com/eliottcassidy2000/math/blob/daf05ec907492f988d484cd4cd8a519e5bbfdf42/research/gilbreath-rule90-biased-high-bit-finite-window.md): the two copies of a mask are related by bit complement, not assumed independent. The precise F/G reciprocity at a full fibre is what makes the packing compatible with the 2-to-1 boundary.
+* [Rule 90 biased support](https://github.com/eliottcassidy2000/math/commit/daf05ec907492f988d484cd4cd8a519e5bbfdf42): the two copies of a mask are related by bit complement, not assumed independent. The precise F/G reciprocity at a full fibre is what makes the packing compatible with the 2-to-1 boundary.
 
 This is an exact finite Ferrers compression. It proves no prime-gap realization or nonlinear cellular-automaton claim.
