@@ -23,3 +23,11 @@ Write b(4),b(0),b(1) for the probabilities of output 1 from a one-bit channel. A
 For orientation, equality in ||w||₁=2/3 requires routing the entire positive support (4,0) to one output, and the negative support (1) to the other. Consequently b(4)=b(0), so the projected v is zero. For Euler, equality in ||v||₁=1/2 requires b(4) and b(0) be opposite endpoints of [0,1]. Orient the bit so b(4)=1 and b(0)=0. Then b·w=1/12−b(1)/3, whose maximum absolute value is 1/4. This is attained at b(1)=1, i.e. testing z≠0 (or its complement). The retained orientation norm fraction is (1/2)/(2/3)=3/4 at every face. These claims hold even with randomization; the equality conditions apply at each face individually.
 
 In particular, the two deterministic singleton tests z=1 and z=0 achieve the two endpoints. The result strengthens the distinction between a sufficient read for identifiability and a sufficient read for statistical distance. It concerns only the finite model.
+
+## Entire randomized Pareto frontier
+
+Let t=|b(4)−b(0)| be the Euler retention at a face. Its orientation retention is |b(4)+3b(0)−4b(1)|/4, at most 1−t/4: for fixed difference t, the weighted sum of the first two entries is within [t,4−t]. Equality is achieved by b(4)=1−t, b(0)=1, b(1)=0. If the desired bank Euler retention is R, then the exact maximal orientation retention is
+
+    (1−R^(1/F)/4)^F,   0≤R≤1.
+
+For R>0 use the concavity of x ↦ log(1−exp(x)/4) on x≤0 and apply Jensen to x_i=log t_i with Σ x_i=log R. Set every t_i=R^(1/F) to attain equality. At R=0 take t_i=0 at every face. Thus equal, independent randomization is optimal for any interior tradeoff; concentrating the compromise on a few faces cannot do better.
