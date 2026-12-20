@@ -97,3 +97,63 @@ for(let i=0;i<z.length;i++){
  console.log(z[i],String(n));
 }
 ```
+
+## The sharp staged route forces top degree in the middle
+
+Keep total length 7,525 and the final endpoint at degree eight. The [sharp first-stage budgets](https://github.com/eliottcassidy2000/absolute-shtuka/blob/9e5b1571ac8e052a5df861421299a0b20b7fb1f5/research/gauss-project11-f128-global-repair-degree-and-staging.md) are 7,217 for one named direction and 7,273 in the worst direction. We obtain the following additional threshold when the **intermediate** map must have Boolean degree at most 12 on its 13-bit one-translation quotient:
+```
+named direction:   7217 -> 7231
+unknown direction: 7273 -> 7273
+```
+At the original named cap 7,217 the two eligible palettes both force a middle map of degree 13, irrespective of which nearest endpoint is chosen. Each allows exactly 2^38 degree-eight endpoints, and the middle map at this sharp budget is unique for a fixed endpoint. Thus a fixed named direction has 2^39 ordered (palette, middle, endpoint) choices of final degree eight at cap 7,217.
+
+Here is the two-bit test. With one final majority value c, a bad matching edge has forced middle corrected label c on a geodesic; a good matching edge keeps its original corrected label unless it is advanced early to c. At minimum early cost no such good edge is advanced. For the top Boolean coefficient, sum its middle correction labels over the 13-bit quotient. On each square pick the two matching-edge representatives by setting the higher binary bit of the named direction to zero, a linear quotient section. If the representative's binary displacement is a, its actual label equals its corrected label plus a. The top coefficient is this XOR, accumulated over all squares.
+
+For the five possible occupancy partitions, the minimum-stage XOR and the list of optional changes to it are independent of the chosen majority label. In 1+1+1+1 the two bad-edge labels cancel; in 2+2 either both edges are bad and cancel or the two good edges permit one optional advance whose change is their XOR. The other three partitions have unique majority. Thus sweeping over each Frobenius square orbit gives a two-bit min-plus problem, with each optional advance costing twice the orbit size. At cap 7,217 the two palettes have nonzero top XORs 3 and 2 in field basis convention, respectively. Each can cancel it with one 14-edit orbit advance; no smaller increase is possible, and no other palette gives a reduced cap of 7,231. In the adversarial case six palettes keep the original 7,273 cap with the top term canceled in all directions. Since the test is independent of the final choice, any degree-eight endpoint of those palettes works for all directions while the intermediate map adapts. Lower middle degrees are not certified by this calculation.
+
+Append the following to the replay above for the staged thresholds:
+```js
+const stage=witness.map((w,k)=>{
+ let c=[0,0,0],p=w.palette;
+ for(let i=0;i<order2.length;i++){
+  const o=order2[i], z=o[0],x=(z&63)<<1,y=(z>>6)<<1,v=[];
+  for(let d=0;d<4;d++){const a=x^(d&1),b=y^(d>>1),j=a?R[mul(b,inv[a])]:b?M+2:M;v.push((j<M?p[j]:j-M)^d);}
+  for(let d=1;d<4;d++){
+   const vs=maps[k][i].map(h=>{let j=0;for(let a=0;a<4;a++)if(a<(a^d)&&v[a]!==v[a^d])j+=(v[a]!==h)+(v[a^d]!==h);return j;});
+   if(vs.some(x=>x!==vs[0]))throw Error("majority-dependent minimum");
+   c[d-1]+=vs[0]*o.length;
+  }
+ }
+ return c;
+});
+const degree8=top(8),N8=maps.map(m=>1n<<BigInt(m.reduce((s,t)=>s+Math.log2(t.length),0)-82));
+const ka=Math.min(...stage.map(c=>c[0])),adv=Math.min(...stage.map(c=>Math.max(...c)));
+const counts={}, nfix=0n,nadv=0n;
+const stats=[0n,0n];let goodKnown=0,goodAdv=0;
+for(let i=0;i<stage.length;i++){const k=stage[i].slice().sort((a,b)=>a-b).join(":");let z=counts[k]??{n:0,exp:[]};z.n++;z.exp.push(N8[i].toString(2).length-1);counts[k]=z;
+ if(stage[i][0]===ka){stats[0]+=N8[i];goodKnown++;}
+ if(Math.max(...stage[i])===adv){stats[1]+=N8[i];goodAdv++;}
+}
+
+const A10=[];
+for(let i=0;i<witness.length;i++){
+ const p=witness[i].palette, rec=[];
+ for(let d=1;d<=3;d++){
+  let top=0,options=[0,0,0,0],dp=[0,Infinity,Infinity,Infinity];
+  for(let k=0;k<order2.length;k++){
+   const o=order2[k],z=o[0],x=(z&63)<<1,y=(z>>6)<<1,v=[];
+   for(let j=0;j<4;j++){const a=x^(j&1),b=y^(j>>1),ell=a?R[mul(b,inv[a])]:b?M+2:M;v.push((ell<M?p[ell]:ell-M)^j);}
+   const W=maps[i][k],G=[];
+   for(const c of W){let z=0,opts=[];for(let a=0;a<4;a++)if(a<(a^d)){const b=a^d;if(v[a]===v[b]){z^=v[a]^a;if(v[a]!==c)opts.push(v[a]^c);}else z^=c^a;}G.push({z,opts});}
+   if(G.some(e=>e.z!==G[0].z||String(e.opts.sort())!==String(G[0].opts.sort())))throw Error("mode");
+   if(o.length%2)top^=G[0].z;
+   for(const a of G[0].opts){options[a]++;const old=dp;dp=old.map((x,k)=>Math.min(x,old[k^a]+2*o.length));}
+  }
+  rec.push({top,options,base:stage[i][d-1],reduced:stage[i][d-1]+dp[top]});
+ }
+ A10.push(rec);
+}
+const f=Math.min(...A10.map(x=>x[0].reduced)),g=Math.min(...A10.map(x=>Math.max(...x.map(m=>m.reduced))));
+if(f!==7231||g!==7273||A10.filter(x=>x[0].reduced===f).length!==2||A10.filter(x=>Math.max(...x.map(y=>y.reduced))===g).length!==6)throw Error("stage");
+console.log(f,g,A10.flatMap((x,i)=>x[0].base===7217?[[i,x[0]]]:[]),stats.map(String));
+```
