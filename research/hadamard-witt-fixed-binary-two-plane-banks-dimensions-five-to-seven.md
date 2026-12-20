@@ -32,4 +32,4 @@ for (const d of [5,6,7]) {
   console.log(d,best,counts.filter(Boolean));
 }
 ```
-The nonzero depth counts by dimension are (1,15,42), (1,37,381,735), and (1,85,2688,34965,148155,104160). An iteration only adds a point when all its new pair sums were absent, and the only new zero-sum triple would use an already present pair sum equal to the added point. Thus the replay is exhaustive after normalization. This prices local fixed query banks, not arithmetic descent.
+The nonzero depth counts by dimension are (1,16,35), (1,37,381,735), and (1,85,2688,34965,148155,104160). An iteration only adds a point when all its new pair sums were absent, and the only new zero-sum triple would use an already present pair sum equal to the added point. Thus the replay is exhaustive after normalization. This prices local fixed query banks, not arithmetic descent.
