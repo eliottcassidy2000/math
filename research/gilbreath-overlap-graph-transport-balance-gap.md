@@ -47,3 +47,32 @@ P_q=U+δ z−δ² B(I+δ RB)^(-1) Rz
 satisfying the exact overlap equation; positivity follows from strict positivity of U and small δ. It has TV(P_q,U)=δ·143/128+O(δ²). For realization, use transition probabilities out of each vertex proportional to its outgoing edge weights in P_q. The normalized discounted occupancy vector of this random path from v is P_q: its vertex occupancy solves the displayed equation, and the discounted balance equation uniquely determines it since q<1. This is a distribution over actual paths, not an individual deterministic path. The lower bound and sharpness in the relaxed model therefore separate two precise tasks.
 
 The [prime-ending conserved current](https://github.com/eliottcassidy2000/math/commit/92d624919e7cc19415c07463eef89804c64b764e) motivates the signed divergence, the [Camion–Busch tournament ledger](https://github.com/eliottcassidy2000/math/blob/af093952a4685dd06362b8536a220ceb92c7cc20/05-knowledge/results/camion_busch_gaps_polyhedra_collatz_20261002.md) motivates keeping specific shared vertices, and the [named free-tape simplex repair](https://github.com/eliottcassidy2000/math/blob/e1d795fb9d17e8ce4b8a09e0ceefaae8d76b3088/research/gilbreath-weight-drop-simplex-exact-covering-radius.md) makes clear why address-wise free operations do not automatically obey the overlap constraint. The obstruction is universal for tapes, while sharpness here is only randomized and does not imply prime attainment.
+
+## Closed form for every block alphabet at the same overlap depth
+
+For d=4m and stride m, use A=2^m symbols, one per m-bit block. The preceding first-variation argument now gives the exact randomized leading coefficient for every A≥2. It equals
+```
+5/8                              if A=2,
+(3A³−2A²−5A+3)/(2A³)             if A≥3.
+```
+It is a universal lower coefficient for deterministic tapes; more exactly replace the denominator 2A³ in the latter formula by A³(3−q) and multiply by 1−q, and in the binary case use numerator 10 with the same replacement.
+
+For a start abc and target written as a string, the set of words at distance at most two is the union of two coordinate planes c** and **a, the two lines *bc and ab*, the one-step lines bc* and *ab, and the start itself (already in the union of the two-step lines). The two planes have total 2A²−A. Outside these planes the last four lines add respectively:
+```
+start pattern    outside-plane words     distance≤1 counting start
+aaa                       0                       2A−1
+aab or abb                3A−4                    2A+1
+aba                       2A−3                    2A
+abc                       4A−5                    2A+1
+```
+For instance with all letters distinct, the four lines each lose one point to the planes; only the two two-step lines meet outside the planes, at the start. For aab (and its reversal), one line lies in a plane, each of the other three loses one point, and only the start is duplicated. For aba, both two-step lines lie in the planes and the two one-step lines meet once outside. For aaa all four lines lie in the planes. As distance is at most three, the distance sum is 3A³−1 minus the two cumulative counts at radii one and two. It is minimized by the distinct pattern if permitted, otherwise by aab or abb. For A≥3 the reversal-plus-letter-swap argument is unchanged.
+
+For A=2, at entrance 001 route equal masses to the eight binary vertices along these shortest paths (an edge is taken in its indicated existing orientation, with minus meaning traversal against a forward edge):
+```
+000: 001→000 (−)       001: empty
+010: 001→010 (+)       011: 001→011 (+)
+100: 001→100 (−)       101: 001→010 (+)→101 (−)
+110: 001→100 (−)→110 (−)
+111: 001→011 (+)→111 (+)
+```
+Their signed lengths sum to zero and their total lengths sum to ten. Thus the graph-distance LP is sharp here too, by the same corrected randomized realization. Compare [Shannon's general signed-flow first variation](https://github.com/eliottcassidy2000/abstract-structures/blob/75d0b0b395724d988847bb658b2e940210b0c8ce/abstract-concepts/shannon-gilbreath-discounted-convex-hull-first-variation.md) and [Euler's deterministic obstruction in the smaller overlap chart](https://github.com/eliottcassidy2000/math/blob/main/research/euler-gilbreath-exception-discounted-flow-deterministic.md). Exact convex-flow coefficients do not settle individual paths.
