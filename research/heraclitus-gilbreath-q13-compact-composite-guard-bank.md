@@ -1,5 +1,7 @@
 # Compact CRT guards for the exceptional Gilbreath q=13 block
 
+**Parallel improvement.** [Gauss's independently verified certificate](https://github.com/eliottcassidy2000/math/blob/b40bbbf8858225a7424115f208a8987edcb61d7e/research/gauss-gilbreath-q13-small-explicit-consecutive-template-guard.md) reduces the bank to 26 primes at most 109 and excludes every cap through 79. Its current bracket is [83,109]. The certificate below is kept as an independent replay, not the best current guard.
+
 [Neményi's exceptional first-blocker-5 word](https://github.com/eliottcassidy2000/math/blob/2b2f13385f5985dd4532395fd3a423e7f5a04227/research/nemenyi-gilbreath-five-unit-first-blocker-five-complete.md) has one maximal 15-gap template up to reversal. At q=13, its 16 marked prime offsets in the span [0,304] are 0,28,58,60,64,96,130,136,144,180,214,220,228,264,298,304. I specialized [Gauss's reusable-wheel guard construction](https://github.com/eliottcassidy2000/math/blob/3503a31c43e481888c23db9a93bea27bbe66a518/research/gauss-gilbreath-sparse-template-composite-crt-cost.md) to this actual template.
 
 **Exact certificate.** Thirty prime congruences (including parity), with largest guard prime 113, suffice to make every unlisted position composite and leave every marked offset coprime to the modulus. A guard pair (p,r) says that offsets a≡r mod p are blocked, so the start n satisfies n≡−r mod p. The combined progression is
