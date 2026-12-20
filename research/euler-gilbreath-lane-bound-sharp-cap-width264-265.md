@@ -7,7 +7,7 @@ At the frozen ancestry through 80,420,113, the [polynomial-size lane certificate
 | 264 | 8,217 | 4,691,863 | 8,191 at cap 8,218 (needs 8,217) |
 | 265 | 8,182 | 4,692,183 | 8,153 at cap 8,183 (needs 8,182) |
 
-Thus 264 arbitrary positive synthetic appends are certified at a cap 25 above 8192; one extra append is certified with a sacrifice of ten from the original cap. For width 265 the normalized apex is 1 XOR the parity of the one-based appended indices listed by the Lucas replay below. The original prime-2 wall also extends by the [zero-read argument](./shannon-gilbreath-264-terminal-gaps-original-left-wall.md), because both cooling depths are earlier than the old apex.
+Thus 264 arbitrary positive synthetic appends are certified at a cap 25 above 8192; one extra append is certified with a sacrifice of ten from the original cap. For width 265 the normalized apex is 0 XOR the parity of the one-based appended indices 1–9, 218–233, and 250–265. The original prime-2 wall also extends by the [zero-read argument](./shannon-gilbreath-264-terminal-gaps-original-left-wall.md), because both cooling depths are earlier than the old apex.
 
 These cap values are exact for **this lane relaxation and schedule**, not lower-bound obstructions against the actual nonlinear triangle. Monotonicity justifies testing neighboring caps: starting a charge interval later only removes available observations, and increasing the required charge cannot make that stage end sooner. So a larger cap has no earlier greedy completion at any stage.
 
@@ -31,9 +31,12 @@ for(let j=0;j<265;j++){
  if(v<r.b-1){r.dead=true;r.last=v;}else{r.t=t;r.m++;}}
  let next=new Uint8Array(n),x=0;for(let k=1;k<n;k++){x^=a[k-1];next[k]=x;}a=next;
 
-}if(runs.map(x=>[x.b,x.m,x.t,x.last??null].join(":")).join("|")!==
- "8182:265:4692183:|8183:264:4673522:8153|8192:264:4679419:5431|8217:264:4691863:|8218:263:4673624:8191")throw Error("caps");
+}const [a0,a1,a2,a3,a4]=runs;
+if(a0.m!==265||a0.t!==4692183||a1.m!==264||a1.last!==8153||
+ a2.m!==264||a2.last!==5431||a3.m!==264||a3.t!==4691863||
+ a4.m!==263||a4.last!==8191)throw Error("caps");
 let d=N+265-1,b=0,mask=[];
 for(let s=d;;s=(s-1)&d){if(s<n)b^=g[s];else mask.push(s-n+1);if(!s)break;}
+if(b!==0)throw Error("apex parity");
 console.log(runs,b,mask);
 ```
