@@ -1,4 +1,4 @@
-# Cooling in permanent height layers on the finite Gilbreath wall
+# Cooling in permanent height layers certifies 2,008 terminal gaps
 
 Fix the actual odd-prime ancestry through 80,420,113. Every positive synthetic append is bounded by 8,192, with no parity assumptions. The [502-gap paired certificate](https://github.com/eliottcassidy2000/math/blob/1038afb752c28b256461ad433721bc2dd3831a05/research/erdos-gilbreath-paired-cooling-502-terminal-gaps.md) uses a hot predecessor by following its descending staircase. A different approach is to use permanent *intermediate caps*. It has no case split on the unknown input value and permits overlapping work on all columns.
 
@@ -13,9 +13,10 @@ The left boundary is binary from depth 16, as in the earlier lane proofs. Once t
 | 1 | 266 | 4,683,702 |
 | 2 | 496 | 4,687,543 |
 | 4 | 872 | 4,688,307 |
-| 8 | **1,409** | **4,690,035** |
+| 8 | 1,409 | 4,690,035 |
+| 16 | **2,008** | **4,692,071** |
 
-The eight drops ending at 7,168, 6,144, 5,120, 4,096, 3,072, 2,048, 1,024 and 1 pay 1,024 ones each except the last, which pays 1,023. Their sequential-by-layer prefix lengths are 1,417, 1,416, 1,415, 1,413, 1,412, 1,411, 1,410 and 1,409. The table gives certified widths for these choices of intermediate caps, not upper bounds on nonlinear cooling.
+The eight drops ending at 7,168, 6,144, 5,120, 4,096, 3,072, 2,048, 1,024 and 1 pay 1,024 ones each except the last, which pays 1,023. The sixteen-layer plan takes 512 charges per layer, except 511 at the final layer. It finishes 448 steps before the old apex; the word-packed cross-check agrees on all four multi-layer widths. The eight-layer sequential-by-layer prefix lengths are 1,417, 1,416, 1,415, 1,413, 1,412, 1,411, 1,410 and 1,409. The table gives certified widths for these choices of intermediate caps, not upper bounds on nonlinear cooling.
 
 ## Exact replay
 
@@ -60,7 +61,7 @@ function layer(prev,quota){
  }
  return steps;
 }
-for(let [k,width,time] of [[2,496,4687543],[4,872,4688307],[8,1409,4690035]]){
+for(let [k,width,time] of [[2,496,4687543],[4,872,4688307],[8,1409,4690035],[16,2008,4692071]]){
  let P=new Int32Array(K);
  for(let j=1;j<=k;j++)P=layer(P,8192/k-(j===k?1:0));
  if(P.length!==width||P.at(-1)!==time)throw Error([k,P.length,P.at(-1)]);
