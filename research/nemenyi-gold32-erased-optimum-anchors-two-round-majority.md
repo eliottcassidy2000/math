@@ -22,7 +22,7 @@ Suppose the optimal orders are erased independently at probability p, conditiona
 `(1-x)(1-y)(1-xy)^2`.
 The eventual probability adds
 `(1-x)y(1-y)^2 + x(1-y)(1-x)^2`.
-These terms correspond to 11 occurring on only one side and requiring both 01 and 10 on the other side. At starts 56 and 57 both probabilities are `(1-x)(1-y)`. In particular, as p tends to zero, the one-round failure probability is asymptotic to p²; the two-round failure probability is asymptotic to 3p²⁰, from the three ways of deleting an entire nonzero orientation on both sides.
+These terms correspond to 11 occurring on only one side and requiring both 01 and 10 on the other side. At starts 56 and 57 both probabilities are `(1-x)(1-y)`. In particular, as p tends to zero, the one-round failure probability is asymptotic to p²; the two-round failure probability is asymptotic to 2p⁴. The two leading events leave the small side without either 11 and 01, or 11 and 10, so that one required bit is absent throughout the small side.
 
 The old [oriented-block tournament fibers](https://github.com/eliottcassidy2000/math/blob/d1060649fc18cde951d480c5a8f62e1e398fdda3/research/tournament_c3_block_fiber_shuffle_and_queries_20261214.md) are a useful comparison: marked orientation words control transitions, but a word and the count of representatives realizing it are different data. Here the two multiplicities 2 and 18 become different erasure exponents even when the abstract majority geometry is unchanged. This is a finite order/tournament model, not a statement about BSD rank.
 
