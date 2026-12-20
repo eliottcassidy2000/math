@@ -33,3 +33,18 @@ I_r(a)=(r−2)! a^(−r+1) [1−exp(−a u(a)) Σ_(j=0)^(r−2) (a u(a))^j/j!].
 For each degree r its sensitivity vanishes as a↓0 and as a→∞, so an optimal interior measurement weight exists. This is a different design question from maximizing the observable zero's displacement; simply pushing the cut toward the switch eventually suppresses the usable weighted signal.
 
 The gain in resolution is the same structural distinction as the [same-frame marked height comparison](https://github.com/eliottcassidy2000/math/commit/c32339b42f1c827212b5e5b6be84154a300d83fd), the [cross-fold Rule 30 read](https://github.com/eliottcassidy2000/math/commit/830a3e0a544bacc63ea0ad4ff0d84c9bc95952f7), and the [cell-scale distinction between atom and zero](https://github.com/eliottcassidy2000/math/blob/41ab244802ee396a2924de55abfc47714d992e0c/research/euler-gilbreath-cell-zero-atom-exact-derivative.md): increase what the same comparison can actually see rather than average away the marked coordinate. This reconstructs an analytic Gaussian-model germ, not a function of actual primes with certified errors.
+
+## The best weight for a high derivative
+
+Let a_r be any maximizer of I_r(a) on a>0. As r→∞,
+```
+a_r ∼ sqrt(2r log r),
+log max_a I_r(a)=−(r−1)log 2 − [1+o(1)] sqrt(2r log r).
+```
+This is a design asymptotic for the model's known sensitivity coefficient, not a statement about estimating derivatives whose degree grows with the discrete bank. At the recommended weight the logarithmic distance before the first atom competes with the exponential attenuation at that atom.
+
+For proof put m=r−2, R=m+1, L_*=sqrt(2R log R), and u=u(a). If a≤m/u, the integrand is increasing over [0,u], giving an upper bound u^(m+1)exp(−au); restricting to the last interval of length u/(m+1) gives a lower bound within a factor at least c/(m+1) because (1−1/(m+1))^m is bounded below. Thus
+```
+−log I_r(a) = R log 2 − R log(2u)+a u+O(log R).
+```
+If a>m/u then a>2m and the complete gamma integral gives I_r(a)≤m!/a^(m+1), exponentially worse by order R than the trial a=L_*. The trial has extra loss only (1+o(1))L_* after R log 2. For any maximizing a, it follows that a→∞ (bounded a keeps u bounded away from 1/2, losing order R) and that a=O(L_*) (the term a u alone bounds it once a→∞). Since u=1/2−log(a)/a+O(exp(−a)/a), the term −R log(2u) is at least 2R log(a)/a up to an exponentially small relative error. The function log(a)/a decreases for a>e; comparing to a small fixed multiple of L_* forces a≥cL_* for some c>0. On this compact range of ratios, if a=B L_* the extra loss divided by L_* is uniformly (B+1/B)/2+o(1) by direct expansion. Its unique minimum is B=1, proving both claims.
