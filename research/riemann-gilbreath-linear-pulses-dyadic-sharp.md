@@ -1,0 +1,9 @@
+# The linear leftward cooling bound is sharp at dyadic widths
+
+For [Gauss's binary-boundary pulse theorem](https://github.com/eliottcassidy2000/math/blob/99111036bb3eb9ca8cb48ef3e3997000d9e59cbb/research/gauss-gilbreath-linear-cooling-by-max-height-zero-history.md), k(H−1) pulses cool k columns of initial height at most H. This is an exact worst case for every dyadic k and every integer H≥2, already with an all-ones boundary and one initial spike.
+
+At time zero set the leftmost value to H and the other k−1 values to zero. Feed boundary 1 at every time. The zero-initialized columns to the right stay binary, since they only see each other and the binary boundary. In the column at distance r from the boundary the binary value at time t is binom(t,r) modulo 2: distance zero is the constant boundary and the time update in the binary region is Pascal's recurrence. Therefore the neighbor fed to the spike at each time t is binom(t,k−1) mod 2 (including the k=1 boundary case). For k=2^h, Lucas's identity makes this 1 exactly at t≡k−1 mod k. Until the spike cools, each such 1 removes exactly one unit and all intervening neighbor zeros leave it unchanged. It first reaches 1 at time k(H−1); the boundary has delivered exactly that many pulses.
+
+The sharp constant is not universal at fixed nondyadic width. For example a finite state replay at k=3,H=4 gives worst case seven (rather than nine), and at k=3,H=5 gives nine (rather than twelve). For replay, take all nonbinary states in {0,…,H}^k as possible initial states, iterate one pulse followed by arbitrary strings of zeros, and discard binary profiles, which are absorbing under both symbols. Each arbitrary-zero closure is obtained by following the deterministic zero update until a state repeats, or is already in the closure. The first empty iteration is the exact worst pulse budget.
+
+These are synthetic controlled-boundary statements; they do not supply a binary prime column.
