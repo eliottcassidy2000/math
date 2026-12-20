@@ -33,6 +33,10 @@ The restriction to p≡3 mod 4 loses rank even if the **entire** Paley tournamen
 
 At p≡1 mod 4, use the signed Paley **graph** (a nonedge has sign −1), not a skew tournament. The same Walsh identity works; the cancellation-free two-count formula is a_p=4(I−U)−2Σ_(i<j) χ(r_j−r_i), with I now counting common nonneighbors outside R. At p=13 it separates E_1 and E_5: their point counts are 8 and 20, giving +6 and −6. More generally for a quadratic-times-linear cubic one can keep the single F_p root r and a root α of the quadratic in F_(p²): the kernel product χ_p(x−r)χ_(p²)(x−α) reads the trace by the norm identity, with a graph on the even-degree side. The three splitting types use three rooted legs, a mixed pair, or one cubic-field leg, respectively. These recover local Euler data; the relationship of its analytically continued product to rational rank is the distinct global question addressed by the linked manuscript.
 
+## The manuscript's prime-power input in flag coordinates
+
+In [§1.1 of the BSD rank manuscript](https://github.com/openai/math/tree/main/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026), the reciprocal good Euler factor at 1 is #E(F_p)/p. In this dictionary it becomes 1+(1−4(I−U))/p. The Frobenius power sums needed for its weighted prime-power discussion cost no extra local flags: put b_0=2, b_1=4(I−U), and b_k=b_1 b_(k−1)−p b_(k−2). The two characteristic roots of X²−b_1 X+p give this recurrence and #E(F_(p^k))=p^k+1−b_k. In a half-plane of absolute convergence, the good-prime contribution to −L'/L is Σ_(p,k≥1) b_k log(p) p^(−ks). This substitutes rooted counts into that input, not into the paper's global construction of rational points or analytic continuation.
+
 ## Verification
 
 Exhaustive direct character counts checked every flag formula and moment at p=3,7,11,19,23,31,43,47,59,67,71,79 (252,640 unordered triples). Direct affine point enumeration plus the point at infinity gives the two p=13 counts.
