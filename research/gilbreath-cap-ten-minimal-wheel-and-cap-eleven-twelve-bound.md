@@ -35,7 +35,7 @@ Here are the exact **wheel** maxima (not all-prime admissibility maxima):
 \]
 The last two lines are therefore unconditional caps for consecutive primes (starts \(\le17\) already checked above). They do not claim that 329 is prime-tuple admissible; any additional primes may still shorten the maximum, as they did at cap ten.
 
-\`\`\`js
+```js
 function wheel(H, primes) {
  const W=primes.reduce((a,b)=>a*b,1), K=H+1,K3=K**3;
  const good=Uint8Array.from({length:W},(_,i)=>+primes.every(p=>i%p));
@@ -60,7 +60,7 @@ function wheel(H, primes) {
 console.log(wheel(10,[3,5,7,11,13]).best);
 console.log(wheel(11,[3,5,7,11,13,17]).best);
 console.log(wheel(12,[3,5,7,11,13,17]).best);
-\`\`\`
+```
 
 ## Three atlas transfers
 
