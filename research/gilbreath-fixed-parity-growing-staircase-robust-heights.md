@@ -15,6 +15,21 @@ For replay, keep integer interval bounds only up to the last potentially nonbina
 
 **Actual inputs used:** the prime prefix through 99,991, and only the parities of its next 8,114 half-gaps (through prime 196,643). **Certified:** every continuation with those parities and any independently chosen positive half-gaps through 64. All the actual gaps belong to these boxes (their maximum is 43), including the exceptional seventh gap. The next tested append is not certified by this interval method; this is not a counterexample. For comparison: with completely unknown parity the much shorter arbitrary-append certificate has a different, stronger quantifier. This test specifies an information tradeoff, not a proof of indefinite prime-parity renewal. The packed update matched a growing scalar replay on 5,000 synthetic cases.
 
+The same test gives the following sufficient horizons, always anchored at 99,991 and fixing the actual half-gap parities:
+
+| Cap | Appends | Last prime |
+|---:|---:|---:|
+| 32 | 8,510 | 201,517 |
+| 64 | 8,114 | 196,643 |
+| 128 | 7,499 | 189,139 |
+| 256 | 6,515 | 177,283 |
+| 512 | 5,129 | 160,453 |
+| 1,024 | 3,406 | 139,883 |
+| 2,048 | 1,487 | 117,389 |
+| 4,096 | 56 | 100,673 |
+
+The cap-32 family does not contain the entire actual sequence over its reported horizon: the actual maximum half-gap there is 43. The cap-64 and higher rows do contain their respective actual sequences. In each case the number is a success horizon for this particular interval algorithm, not the first failure of the conjecture or optimality of the certificate.
+
 Archive context: [the exact Pascal phase bank](https://github.com/eliottcassidy2000/math/blob/100084fa7761d8470f0c0590d9419034895c5c9e/research/gilbreath-robust-multiple-append-staircase-certificate.md) separates phase from magnitude; [the packed fold ledger](https://github.com/eliottcassidy2000/math/commit/61de2b6fff7dd5b64eeb3865ae8df40786c06e96) supplies the exact binary tail recurrence; [the two-register BSD precision test](https://github.com/eliottcassidy2000/math/blob/f61889b33beb673a8cd72dfc60579f0ad6fa275e/research/bsd-ordinary-jet-two-register-precision-law.md) similarly reads a binary/low register exactly while bounding the residual integer debt.
 
 ```js
