@@ -80,3 +80,38 @@ const v=verify(J);
 if(v.prime!==3681151||v.top!==1||v.oe.join()!=="2,1"||v.settled!==128||v.choices!==354623||v.bag!=="a0d62e0f")throw Error(JSON.stringify(v));
 console.log({eligible,selected,triple,four,spread,...v});
 ```
+
+## Composition: 43,951 erased magnitudes, common binary reset at 112
+
+The two-row optimization can add to [Littlewood's 35,832 dying patches](https://github.com/eliottcassidy2000/math/blob/c1ccabae0b08ee97ed22417f5ef8bc08f7fe449a/research/littlewood-gilbreath-row110-coarse-seed-by-disjoint-dying-patches.md), not just compete with them. Hold the late patch bank fixed, forbidding new positions within two sites of any of its raw marks. The same four-state program selects **8,119 additional row-two palettes**, including 335 ternary and 69 quaternary. Total: **43,951** erased exact magnitudes. Every one of the additional changes disappears at row two under **any** late assignment: the width-three windows that include fresh marks do not include any late mark, so their local equalities do not depend on the late values. Early wall indices are protected, and after row two one invokes the original late-patch certificate.
+
+The following replay uses named functions from the two pinned notes. After `encode`, the composed verifier does not read any omitted gap's actual value: the supplied lower representatives and admissible sets are enough. As an independent end-to-end comparison, compare the resulting common row to the separately generated original prime row. On this exact shared seed 112 is binary (128 still follows if only the lane, cap and parities at 110 are retained).
+
+```js
+// Load blindDP above and Littlewood's glue, encode and verify from the pinned note.
+const a=glue(262144,110);
+if(a.choices.length!==35832)throw Error("late list");
+const b=blindDP(262144,a.choices), early=new Map(b.J), data=encode(a.raw,a.choices);
+for(const [i,L] of b.J)data.low[i]=L[0];
+const C=(x,y,z)=>Math.abs(Math.abs(x-y)-Math.abs(y-z));
+let checks=0;
+for(let i=0;i<data.low.length-2;i++){
+ if(!early.has(i)&&!early.has(i+1)&&!early.has(i+2))continue;
+ if(data.hi[i]||data.hi[i+1]||data.hi[i+2])throw Error("a mixed triple");
+ const w=C(data.low[i],data.low[i+1],data.low[i+2]);
+ for(const x of early.get(i)??[data.low[i]])
+ for(const y of early.get(i+1)??[data.low[i+1]])
+ for(const z of early.get(i+2)??[data.low[i+2]]){
+  if(C(x,y,z)!==w)throw Error("early certificate");
+  checks++;
+ }
+}
+if(b.selected!==8119||b.triple!==335||b.J.filter(x=>x[1].length===4).length!==69||checks!==50165)throw Error("bank");
+let q=verify(data,110);
+if(q.some((x,i)=>x!==a.seed[i]))throw Error("seed mismatch");
+for(let t=110;t<=112;t++){
+ if(q[0]>1)throw Error("root wall");
+ if(t<112)q=Uint8Array.from({length:q.length-1},(_,i)=>Math.abs(q[i+1]-q[i]));
+}
+if(q.some(x=>x>1))throw Error("deadline");
+```
