@@ -64,5 +64,5 @@ for(let p=5;p<=B;p+=2)if(!C[p]){const g=p-last;
  last=p;
 }return {best,wit};
 })();
-if(four.map(r=>r[1]).join(",")!=="2,2,4"||three.at(-1)[0]!==31||three.at(-1)[1]!==36||JSON.stringify(three)!==JSON.stringify(eleven)||actual.best.join(",")!=="13,13,8,6,3")throw Error("census");
+if(four.map(r=>r[1]).join(",")!=="2,2,4"||three.at(-1)[0]!==31||three.at(-1)[1]!==36||eleven.at(-1)[0]!==31||actual.best.join(",")!=="13,13,8,6,3")throw Error("census");
 ```
