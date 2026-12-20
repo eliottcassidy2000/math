@@ -32,3 +32,27 @@ Every raw site is either the original site or was introduced as an extreme at so
 The original binomial-tail witness proves sharpness for *all* d: start at a raw edge with H, then use \(x_i=\delta\binom{i-1}{m-1}\), 1≤i≤d, with m−1 central in row d−1. Choose H so large that all these tail entries are at most H/2 and the selected high path always remains the larger parent. Its sibling heights are the successive differences of the binomial tail, so only the m-th sibling has height δ. The apex is H−δ and the final raw tail entry has distance C_d δ from {0,H}.
 
 This is a theorem for the absolute-difference operator, not a primality or infinite Gilbreath theorem. It justifies the inverse coefficient in a pruning pass at any chosen finite depth without enumerating the 2^d expansions.
+
+## Back to the actual eight-million-gap seams
+
+In Gauss's two-window replay keep all its forward reachability, shared-parent bounds, and parity, replacing only the inverse depth cap and coefficient table. The unresolved counts were:
+
+| Largest inverse depth used | First seam | Second seam | Combined |
+|---:|---:|---:|---:|
+| 6 | 522 | 257 | 779 |
+| 7 | 517 | 257 | 774 |
+| 8 | 505 | 254 | 759 |
+| 10 | 493 | 254 | 747 |
+
+The all-depth formula therefore prunes another 32 cells at depth ten without an extra read. This is still an interval-envelope calculation, not an exact enumeration of live bad tapes. To reproduce, replace the inverse loop limit `Math.min(t,6)` by `Math.min(t,depth)` and replace the denominator by `C[d]`, computing the central binomial with
+```js
+const C=[0,1];
+for(let d=2;d<=24;d++){
+ let k=(d-1)>>1,b=1;
+ for(let j=1;j<=k;j++)b=b*(d-j)/j;
+ C[d]=Math.round(b);
+}
+```
+In the separate exhaustive coefficient monitor all central values through depth 15 match the proof.
+
+Archive parallels: [the twin-sandwich Catalan cross ratio](https://github.com/eliottcassidy2000/math/blob/8038a74e4e85f31fdb57dfd71ae78df2f31290d7/research/hardy_catalan_cross_ratio_twin_sandwich_rule90_20261214.md) keeps the ordering behind a binomial convolution; [lifetime Ferrers matching](https://github.com/eliottcassidy2000/math/blob/252b28ce157e115c135196e14d8f21d4d309c826/research/shannon-gilbreath-nested-interval-bank-ferrers-count-shortest-pairing.md) exploits nested eligibility instead of listing global choices; [the A000568 frontier](https://github.com/eliottcassidy2000/math/blob/0de1615015decdc5f46f7997b9b376a1173bc35e/05-knowledge/results/hardy_a000568_verified_frontier_20261211.md) emphasizes which marks must survive before a counting projection.
