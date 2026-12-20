@@ -18,7 +18,7 @@ After a single discrepancy, a bad word must have true response e_i+e_j, hence y 
 
 ## Locality and the twelve-cell calculation
 
-The actual marked toggle set is {2,3,4,12}, with one-based indices. Under the transpose Pascal map, every raw probe inside positions 1–4 treats marked toggles 4 and 12 identically: their zero-based row indices 3 and 11 have the same submasks in 0–3. A raw probe in 9–12 cannot touch marked toggle 4 at all. The obligatory singleton restriction for toggle 4 therefore fits in neither window, regardless of the spare coordinates.
+The actual marked toggle set is {2,3,4,12}, with one-based indices. To compute a raw probe's marked restriction, evaluate it on the Pascal transforms of the marked singleton displacements. Raw positions 1–4 do not see toggle 12. In raw positions 9–12, toggles 4 and 12 each appear exactly at position 12, so no pool in that window separates them. The obligatory singleton restriction for toggle 12 therefore fits in neither window. The exhaustive replay below uses the transpose in the other direction, to implement a specified toggle query as a raw mask.
 
 With span defined as max(raw position)−min(raw position)+1, exhaustive evaluation of the classified banks gives **9** as the minimum maximum span, **27** as the minimum worst-branch sum of spans, and **14** as the minimum worst-branch sum of raw-coordinate incidences. These are separate objectives. The raw bank [3,5,15,2056,2048] (bit masks, low bit at position 1) with respective repairs [2,4,14,2312,2064] jointly attains maximum span 9 and incidence 14. This is a finite observation theorem, not a new prime-adjacency fact.
 
