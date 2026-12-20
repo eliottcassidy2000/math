@@ -2,7 +2,7 @@
 
 This is the last-append-only companion to [Hadamard's toll ledger](https://github.com/eliottcassidy2000/math/blob/1ba7534781d43c96ffa67ba1a99a3c7f721f032c/research/hadamard-gilbreath-moving-deadline-single-append-toll-ledger.md) and [Shannon's joint nine-test streaming certificate](https://github.com/eliottcassidy2000/math/blob/84a84b3705543626cb8f8a0f6fed2fbccd4742ce/research/shannon-gilbreath-streaming-nine-wheel-renewal-million-gaps-158.md). Give the whole true prefix except the newest half-gap. Give that half-gap's usual band/parity: 1 and 2 are exact, all other pairs differ by two. Do not give the newest prime or assume that a compatible alternative is the next prime, only that it passes the chosen divisibility tests.
 
-Through **1,048,576** appended half-gaps (actual final prime **16,290,089**), there are exactly **12** appends at which the alternate height delays the earliest entire binary row. The last is append 29039. Even testing primality of the candidate endpoint cannot remove four of them, because 41, 83, 131 and 40697 are prime. The three optimal panels for removing all *composite-endpoint* delays are {3,13,q}, q in {23,61,241}; the sharp minimum ceiling is 23. Indeed the rejection lists for 33, 57 and 603 share only 3 (and have disjoint non-3 alternatives); 611 and 923 share only 13; and 338123 needs a test from {23,61,241}, disjoint from both groups. The remaining composite cases are covered by 3. Here primes used as tests do not reject themselves.
+Through **4,194,304** appended half-gaps (actual final prime **71,378,621**), there are exactly **12** appends at which the alternate height delays the earliest entire binary row. The last is append 29039. Even testing primality of the candidate endpoint cannot remove four of them, because 41, 83, 131 and 40697 are prime. The three optimal panels for removing all *composite-endpoint* delays are {3,13,q}, q in {23,61,241}; the sharp minimum ceiling is 23. Indeed the rejection lists for 33, 57 and 603 share only 3 (and have disjoint non-3 alternatives); 611 and 923 share only 13; and 338123 needs a test from {23,61,241}, disjoint from both groups. The remaining composite cases are covered by 3. Here primes used as tests do not reject themselves.
 
 | Append | Old prime | True target | Alternative | True row | Alternative row |
 |---:|---:|---:|---:|---:|---:|
@@ -41,8 +41,8 @@ for(let d=0;d<=limit;d++){
 for(let i=0;i<N;i++)if(altEnd[i]>last[i]||altEnd[i]===-1){let h=(p[i+1]-p[i])/2,l=h<3?h:3+4*Math.floor((h-3)/4)+((h-3)&1),v=p[i]+2*(2*l+2-h);bad.push([i+1,p[i],p[i+1],v,last[i],altEnd[i]]);}
 return {N,p:p[N],profile,bad};}
 
-const R=scan();
-if(R.p!==16290089||R.profile.at(-1)[0]!==146||R.bad.length!==12||R.bad.at(-1)[0]!==29039)throw Error("replay");
+const R=scan(4194304,180);
+if(R.p!==71378621||R.profile.at(-1)[0]!==161||R.bad.length!==12||R.bad.at(-1)[0]!==29039)throw Error("replay");
 console.log(R.bad);
 ```
 
