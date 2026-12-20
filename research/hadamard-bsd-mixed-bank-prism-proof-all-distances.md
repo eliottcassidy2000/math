@@ -1,0 +1,15 @@
+# A single prism proof for both parities of the sharp mixed-triangle bank
+
+The finite optimum for 3 ≤ d ≤ k ≤ m is d[C(k,2)+C(m,2)], as also reached by the [paired-lift work](https://github.com/eliottcassidy2000/math/blob/5cf1fe72f40ff3ff4e0ae32f6d065a9653b705ee/research/bsd-quaternion-all-mixed-distances-sharp-paired-extension.md). Here is a uniform graph proof and an independent replay. Distance two has a [separate known lift](https://github.com/eliottcassidy2000/math/blob/24f73e099c08c251f9272c36abd0f02aeb38f786/research/cauchy-bsd-quaternion-mixed-bank-exact-distance-two.md).
+
+Flip a single same-shore edge to get the lower bound: it must be in at least d reads, and each mixed triangle contains exactly one such edge. Start at d+d with [Euler's endpoint bank](https://github.com/eliottcassidy2000/math/blob/f1990a958bc50e6d7fdc976036c6569f93db3e63/research/euler-bsd-quaternion-distance-k-minimum-mixed-bank.md).
+
+**Paired lift.** On the old n+n shores let G be the bipartite cyclic graph of shifts 0,…,d−2 and M the disjoint matching of shift d−1. G has degree d−1, is connected by its shifts 0 and 1, and is vertex-transitive by simultaneous translation and the interchange taking left i to right −i and right j to left −j. [Mader’s edge-connectivity theorem](https://www.math.mun.ca/~dapike/publications/d.pdf#page=69) gives edge connectivity d−1. For d=3, G is just a cycle.
+
+For a new root x and a new leaf y, read xab and yab for every ab in G, and xya and xyb instead for every ab in M. This is exactly 2dn new reads. Suppose all surviving reads vanish after fewer than d erasures. Gauge the old edges to zero by the old bank's distance. Let u and v be the two new stars on the old vertices, and w the label xy. The first reads compare u to u and v to v along G. The matching reads compare u_i to v_i+w at each old vertex i. Gauge the second array as v'=v+w. The new code is exactly the cut code on G□K₂.
+
+A prism cut with two nontrivial layer sections crosses at least 2(d−1) horizontal edges. With only one nontrivial section it crosses at least d−1 horizontal and one vertical edge. With two trivial sections forming a nontrivial cut all 2n vertical edges cross. Hence fewer than d erasures leave the prism connected. This forces both arrays u,v' to share a constant, exactly the freedom to switch the two new vertices, with w the sum of their switches.
+
+**One-shore lift.** Use a cyclic bipartite graph of shifts 0,…,d−1 on the k roots and k selected old leaves, and connect each remaining old leaf to any d distinct roots. This is d-edge-connected by the same transitivity theorem on the base, and attaching vertices by d edges preserves that connectivity. For each graph edge read its triangle with the new leaf. After gauging the old edges to zero, these are edge comparisons on the new star. Fewer than d erasures leave only the new leaf switch. The increment is exactly d times the number of old leaves, as required.
+
+The replay exhausts all 4,959 two-erasure sets across four distance-three sizes, and samples 500 sets each at distance four and five. The theorem is a statement about a switching code, not the BSD height step.
