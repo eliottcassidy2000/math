@@ -42,3 +42,27 @@ const x=trace();
 if(x.some(z=>z.source!==5417984||z.gap!==90)||x.map(z=>z.alt).join()!=="0,0,1,0,4,2")throw Error(JSON.stringify(x));
 console.log(x);
 ```
+
+## The first seven-wheel counterexample has the very same source
+
+[Hadamard's new equal-span seven-test obstruction](https://github.com/eliottcassidy2000/math/blob/b9b31d19d99b9cf8e80703e70d5262caf96e4ca5/research/hadamard-gilbreath-eight-million-row174-seven-wheel-obstruction.md) changes (5,3) to (3,5) at indices 5,417,987–88, **without changing the ancestral 90**. The lone displaced prime mark is 93,685,639 = 5897 × 15887. My replay finds four nonbinary row-174 cells, at indices 5,417,978; 5,417,980; 5,417,982; 5,417,984, with heights 5,6,8,8 replacing 1,0,0,0 respectively. Each selects the **same gap 90** by larger-parent tracing, with tolls 85,84,82,82. That directly links the coarse observation failure to the ancestral spike behind the genuine deadline changes: the inherited bank can leave the spike in place while changing how its toll is paid. Exact reading of just the spike would not repair this obstruction.
+
+A bounded search over paired opposite-toggle edits with both indices in [5,417,860,5,418,110] found twenty endpoint-balanced alternatives accepted by the seven tests, and only this one makes row 174 nonbinary. It is a two-edit result on that window, not a sufficient augmentation for unrestricted linked tapes.
+
+```js
+
+function trace(){
+ const N=5418300,L=93700000,S=new Uint8Array((L>>1)+1),P=new Int32Array(N+1);
+ let n=0;for(let p=3;p<L&&n<=N;p+=2)if(!S[p>>1]){P[n++]=p;for(let q=p*p;q<L;q+=2*p)S[q>>1]=1}if(n!==N+1)throw Error(n);
+ const q=[3,5,7,11,13,61,151],D=174,l=5417860,h=5418110,b=l-D,R=Array.from({length:h+D+2-b},(_,i)=>(P[b+i+1]-P[b+i])/2);
+ const d=x=>x<3?0:((x-3)&2)?-2:2;
+ function fac(n){let a=[];for(let p=2;p*p<=n;p++)if(n%p===0){a.push(p);while(n%p===0)n/=p;}if(n>1)a.push(n);return a;}
+ function row(a){for(let t=0;t<D;t++)a=a.slice(1).map((x,j)=>Math.abs(x-a[j]));return a;}
+ const base=row(R),hot=[];let legal=0;for(let i=l;i<=h;i++){let e=d(R[i-b]);if(!e)continue;const facs=new Set();for(let j=i+1;j<=h;j++){let n=P[j]+2*e;if(q.some(p=>n%p===0))break;fac(n).forEach(p=>facs.add(p));if(d(R[j-b])!==-e)continue;
+ legal++;let a=R.slice();a[i-b]+=e;a[j-b]-=e;const r=row(a);const H=r.flatMap((x,k)=>x>1&&x!==base[k]?[[b+k,base[k],x]]:[]);
+ if(H.length)hot.push({i,j,old:[R[i-b],R[j-b]],f:[...facs].sort((x,y)=>x-y),H});
+ }}return {legal,hot};}
+
+const v=trace();if(v.legal!==20||v.hot.length!==1||v.hot[0].f.join()!=="5897,15887")throw Error(JSON.stringify(v));
+console.log(v);
+```
