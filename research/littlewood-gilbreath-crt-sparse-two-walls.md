@@ -30,3 +30,15 @@ The bracket is nonnegative by convexity in j and at most (9/2)B² by the quadrat
 Indeed the mixed term is at most 16C z_1 x_1^(4/3), and the square term is at most 32C² x_1^(8/3)≤16C x_1^(7/3). The exponent is sharp: set x_1=y, x_2=C y^(4/3), and stop. The bracket then vanishes, D=6z_1 z_2, and D/(1−R)^(7/3) tends to 6C as y→0. The exact least-concentrated infinite tail also has this leading coefficient: x_3=O(y^(16/9)), so B=z_2+o(z_2), 1−A_1∼z_2, and the bracket is O(z_2²)=o(z_1z_2). This is the same exponent as the [greedy fractional-cap debit](https://github.com/eliottcassidy2000/abstract-structures/blob/7181167fdc021058a04d8da337adfca119731322/abstract-concepts/gilbreath-greedy-crt-certified-cap-tail-rate.md), but here it measures the gap between two product reads before any score coefficients are chosen.
 
 For equal-mass prefix comparison the sparse bound can be applied to the weak candidate's own optimizing suffix and transplanted across the common cutoff. Negative fourth-channel coefficients now use this narrower upper bound instead of R³. It does not prove that every greedy candidate is globally optimizing, compare arbitrary unequal-mass prefixes, decide all ties, or realize any pattern on consecutive primes.
+
+## A discrete deficit from the upper wall
+
+There is also a strict loss for a genuine distinct-prime tail when the ideal first weight y is not available. Let a_i=t(x_i) for the genuine tail, and b_i=t(F^(i−1)(y)) for the upper profile. At fixed R, a majorizes b. For f(t)=log(3 exp(−t)−2) one has f''(t)≤−6 on the permitted interval (equivalently 6 exp(−t)/(3 exp(−t)−2)^2≥6). Thus f(t)+3t² is concave. Applying the same majorization to that function gives
+```
+log(H_upper/H_actual) ≥ 3 (Σ a_i²−Σ b_i²) ≥ 3 Σ (a_i−b_i)².
+```
+For the last inequality, sum b_i(a_i−b_i) by parts: all partial sum differences are nonnegative and b is decreasing. Further, x_1≥y, since x_1<y would make every subsequent weight strictly smaller than its saturated counterpart, contradicting equal R. If w is the smallest eligible reciprocal at least y and w>y, then
+```
+log(H_upper/H_actual) ≥ 3 (t(w)−t(y))² ≥ 3(w−y)².
+```
+The last step uses t'(x)=1/((1−2x)(1−x))≥1. A certified rational bound d≤w−y therefore yields H_actual≤H_upper/(1+3d²), by exp(z)≥1+z. This is a discrete upper-wall analogue of the [lower-wall gap](https://github.com/eliottcassidy2000/math/blob/6aede6463551e2662b33e321c7faa082871dedc7/research/heraclitus-gilbreath-distinct-prime-common-tail-envelope.md). It detects a strict gap at a known R even if no branch has a known moment sign. It still does not decide equality between distinct completed greedy branches.
