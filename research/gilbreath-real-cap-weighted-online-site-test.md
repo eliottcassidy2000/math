@@ -4,7 +4,7 @@
 
 ## The exact ledger rule
 
-Fix one side, and let q be the named base site's distance from its outer endpoint (so q=n−i for the right side). Set N=n−1−q. Price completions in which the site is strictly on this side of the selected mark. Let e,s count expansions and stays so far, set A=W=0, and let δ_rem be the current high deficit. For a step with measured sibling loss ℓ, execute:
+Fix one side, and let q be the named base site's distance from its outer endpoint (so q=n−i for the right side). Set N=n−1−q. Price completions in which the site is strictly on this side of the selected mark. For an unfinished prefix, let e,s count expansions and stays so far, set A=W=0, and let δ_rem be the current high deficit. For a step with measured sibling loss ℓ, execute:
 ```
 E: W ← W + ℓ [A + binom(N−s,e−q)]; e ← e+1.
 S: W ← W + ℓ A; A ← A + binom(N−s−1,e−q−1); s ← s+1.
@@ -16,7 +16,7 @@ U = W + δ_rem [A + binom(N−s,j)].
 ```
 Then U is an upper bound on the named site's distance to the extremes for every such completion. It is the sharp value for the nonnegative path ledger with the observed losses and only the sum of future losses specified. That sharpness refers to the ledger, not the assertion that all completions are realized by real boards with a prescribed apex and prescribed partial losses.
 
-The other side uses its own q and interchanges expansion and stay. If the named site may itself be the final marked site, include the candidate δ_rem for that case (feasibility is just the remaining range of reachable mark indices). The largest among feasible cases is a valid early globally marked-site bound. If the eventual mark is already known to be strictly to one side, no maximum over spurious orientations is needed.
+After a complete path there is no further expansion: on the occupied side just use W + δ_rem A to include the final marked deficit. The other side uses its own q and interchanges expansion and stay. If the named site may itself be the final marked site, include the candidate δ_rem for that case (feasibility is just the remaining range of reachable mark indices). The largest among feasible cases is a valid early globally marked-site bound. If the eventual mark is already known to be strictly to one side, no maximum over spurious orientations is needed.
 
 ## Why the observed and unobserved terms separate
 
