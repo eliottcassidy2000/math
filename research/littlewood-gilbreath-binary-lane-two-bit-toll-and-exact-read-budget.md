@@ -90,3 +90,49 @@ for(let A=0;A<=45;A++)for(let B=0;B<=45;B++)for(let g=0;g<=1;g++){
  if(top!==Math.max(p^q,A-g-(g^q),B-g-(g^p)))throw Error([A,B,g]);
 }
 ```
+
+## Rooted transfer with only a short integer collar
+
+The same recurrence protects the normalized left edge on a rooted prefix while allowing **even sites which happen to be cool in the integer lane** to vary. Once the initial binary gate lane is proved, retain the integer parities everywhere, one common cap, and exact values at only the first K integer-lane sites. At the original rows check that the leftmost bound is at most one (automatic when the leftmost site is on the gate lane). At each intervening row the leftmost cell is |O_0−E_0|, with exact upper bound max(|p_0−E_0|,|A_0−E_0|). After the whole row is binary no future leftmost check is needed. Before entering this model, the actual leading column is checked directly. A normalized edge of 0/1 preserves the original leading 1 by |1−2x|=1.
+
+| First half-gaps from prime 3 | Last prime | Seed row | Common integer cap | Exact initial integer-lane entries needed | Certified whole-binary row |
+|---:|---:|---:|---:|---:|---:|
+| 32,768 | 386,119 | 66 | 15 | **first 22** | 162 |
+| 65,536 | 821,651 | 72 | 10 | **first 16** | 146 |
+
+The first row's certificate covers all **8^16,329** assignments to the unread integer suffix at seed depth 66. Both keep the entire gate lane and integer-lane parities fixed. One fewer exact collar entry leaves a false hot bound at offset depth 51 or 33, respectively, so the displayed lengths are minimal *for this nested-collar envelope*. That failure is not a counterexample completion. This is a genuine rooted transport with no further exact integer reads after entry, but it does not show how to force the seed lane from arbitrarily coarse initial gap data or at all prime depths. In particular it does not replace the existing coarse-color threshold with the much shallower numerical seed depth.
+
+```js
+function rooted(N){
+const S=new Uint8Array(Math.ceil(2*N*Math.log(2*N))),p=[];for(let i=2;i<S.length&&p.length<N+2;i++)if(!S[i]){p.push(i);for(let k=i*i;k<S.length;k+=i)S[k]=1;}
+let wall=true,row=Uint16Array.from({length:N},(_,i)=>(p[i+2]-p[i+1])/2),first=null,actual=null;
+for(let d=0,n=N;n>=2;d++,n--){
+ if(!first&&row[0]>1)wall=false;
+ let hot=[0,0],max=[0,0];for(let i=0;i<n;i++){if(row[i]>1)hot[i&1]++;max[i&1]=Math.max(max[i&1],row[i]);}
+ if(!first&&(!hot[0]||!hot[1])&&(hot[0]||hot[1])){
+   const lane=hot[0]?1:0;let e=[],a=[];
+   for(let i=0;i<n;i++)(i%2===lane?e:a).push(row[i]);
+   function replay(C,price,K=0,all=false){
+    let fail=null,E=e.slice(), A=a.map((x,i)=>i<K||(!all&&x<2)||C===0?x:C-((C^x)&1));
+    for(let t=0;A.length>1;t++){
+     if(lane===1&&A[0]>1&&!fail)fail=[2*t,A[0]];
+     const g=E[0],p0=A[0]&1;const H=Math.max(Math.abs(g-p0),Math.abs(g-A[0]));
+     if(H>1&&!fail)fail=[2*t+1,H];
+     if(A.every(x=>x<2))return {t,fail};
+     A=A.slice(1).map((v,i)=>{const g=E[i+1-lane],l=A[i],p=l&1,q=v&1;return price?Math.max(p^q,l-g-(g^q),v-g-(g^p)):Math.max(1,Math.max(v,l)-g);});
+     E=E.slice(1).map((v,i)=>v^E[i]);
+    }
+   }
+   const C=max[1-lane]; let lo=0,hi=0;const acceptable=x=>{const v=replay(C,1,x,true);return !!v&&v.fail===null};while(!acceptable(hi)){lo=hi+1;hi=hi?hi*2:1;}while(lo<hi){const mid=(lo+hi)>>1;if(acceptable(mid))hi=mid;else lo=mid+1;}
+ first={d,hot,max,lane,minimum:lo,result:replay(C,1,lo,true),unrounded:lo?replay(C,1,lo-1,true):null,coarse:replay(C,1)};
+ }
+ if(!hot[0]&&!hot[1]){actual=d;break;}
+ for(let i=0;i<n-1;i++)row[i]=Math.abs(row[i+1]-row[i]);
+}
+return {N,prime:p.at(-1),first,actual,wall};
+}
+for(const [N,d,K,done] of [[32768,66,22,162],[65536,72,16,146]]){
+ const v=rooted(N),s=v.first;
+ if(!v.wall||s.d!==d||s.minimum!==K||s.result.fail!==null||d+2*s.result.t!==done||!s.unrounded.fail)throw Error(JSON.stringify(v));
+}
+```
