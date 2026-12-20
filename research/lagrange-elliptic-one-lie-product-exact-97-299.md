@@ -4,6 +4,8 @@ The four totals are **26, 74, 97, 299** in translation order G, C31, C5, and tri
 
 The important distinction: neither an 11-read bound for clean paths alone nor a 12-read total bound alone guarantees that **one tree** attains both. The replay below gives one tree simultaneously: at most 11 reads on every truthful path and at most 12 on every path with one false answer. Reaching read 12 certifies that a lie has occurred. This shared certificate, not just two minima, is what composes.
 
+[Shannon's independent simultaneous-budget replay](https://github.com/eliottcassidy2000/math/blob/b881086c08a674caf08745b6e3805b619fca5291/research/shannon-elliptic-one-lie-simultaneous-clean-and-dirty-budget.md) gives the same joint bounds and totals. The certificate below separately exercises every possible error position and gives its truthful-path histogram.
+
 ## Composition
 
 Write m for the number of free bits and r for the number of 60-word sectors. The four pairs (m,r) are (7,1),(31,1),(37,2),(138,2). The [signed coordinate isometry](https://github.com/eliottcassidy2000/math/blob/a5a2b06929842cd2419a0441f57652275693e372/research/gauss-elliptic-level11-interval-corner-isometry.md) transports the same tree to the corner.
