@@ -21,4 +21,4 @@ Indeed the rank-one expansion in the four run blocks differs from the grouped tr
 
 ## A concrete change of winner
 
-At B=8, c=3 and λ=1/4 the threshold is 16/225: the distance-four pair wins at r=1/10, but the length-four run wins at r=1/2. Both parameters occur in positive binary Markov chains. So even on a fixed partial read bank the slowest named mask depends on the transition law, not just on the mask having the fewest marked sites. The cutoff is analytically derived; it is not inferred from a parameter grid.
+At B=8, c=3 and λ=1/4 the threshold is 400/3969: the distance-four pair wins at r=1/10, but the length-four run wins at r=1/2. Both parameters occur in positive binary Markov chains. So even on a fixed partial read bank the slowest named mask depends on the transition law, not just on the mask having the fewest marked sites. The cutoff is analytically derived; it is not inferred from a parameter grid.
