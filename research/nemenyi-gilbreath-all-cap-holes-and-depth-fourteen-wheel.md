@@ -2,9 +2,9 @@
 
 These are two separate endpoint tests on absolute-difference cones. An integer cap score measures the smaller endpoint distance to the two caps, not the height of the apex.
 
-## Unit deficit at every integer cap through depth 13
+## Unit deficit at every integer cap through depth 14
 
-Let the base be in `[0,M]` and the apex be `M-1`. Extending [Euler's all-cap depth-nine check](https://github.com/eliottcassidy2000/math/blob/592756230ea1e5a56fcec337d65f8b968a596983/research/euler-gilbreath-unit-deficit-depth-nine-all-caps.md), the exact answer at depths 10–13 is `min(A,floor(M/2))` with the following exceptions:
+Let the base be in `[0,M]` and the apex be `M-1`. Extending [Euler's all-cap depth-nine check](https://github.com/eliottcassidy2000/math/blob/592756230ea1e5a56fcec337d65f8b968a596983/research/euler-gilbreath-unit-deficit-depth-nine-all-caps.md), the exact answer at depths 10–14 is `min(A,floor(M/2))` with the following exceptions:
 
 | Depth | A | Exceptions (cap, exact score) |
 |---|---:|---|
@@ -12,17 +12,19 @@ Let the base be in `[0,M]` and the apex be `M-1`. Extending [Euler's all-cap dep
 | 11 | 4 | none |
 | 12 | 5 | (10,4) |
 | 13 | 8 | (10,4), (14,6) |
+| 14 | 12 | (18,8), (22,10) |
 
 For depths 10 and 11 the [integer flank replay](https://github.com/eliottcassidy2000/math/blob/fe389df29ef3612a87b9ab1fbc8404c7fe98b5d5/research/nemenyi-gilbreath-marked-loss-independent-flank-exact-replay.md) checks caps 1 through 267 and 505 respectively, and stable-cap transport covers the rest.
 
-For depths 12 and 13, the same replay checks all caps below 11 and 56, respectively. Above those cutoffs, these two fixed symbolic witnesses attain `A`:
+For depths 12, 13 and 14, the same replay checks all caps below 11, 56 and 56, respectively. Above those cutoffs, these fixed symbolic witnesses attain `A`:
 ```
 12: 6,3,1,M,M,M,M,0,0,M,M,1,5
 13: M-40,16,M-5,1,M,0,M,0,M,0,0,1,3,8
+14: M-20,20,4,M-1,M,0,0,M,M,0,0,0,1,4,12
 ```
 For verification, take adjacent affine differences, making the slope nonnegative (and the constant nonnegative in a slope-zero difference). Then verify that every nonconstant signed difference is already nonnegative at the cutoff. Each resulting apex is exactly `M-1`.
 
-The [symbolic cap-interval replay](https://github.com/eliottcassidy2000/math/blob/75cd04b2fae5af88499486ac57f24754e75dcd6c/research/gilbreath-depth-nine-small-deficits-affine-cap-census.md) supplies the uniform upper bound: set its side target to `A+1` and the initial lower cap to twice that target, and call with deficit 1. The resulting (turn/tape plans, side calls, forbidden joins) are (26611,26996,0) and (57330,57727,0), respectively. The coefficient inequalities for `0<=aM+b<=M` are exact integer interval tests. Thus the misses at 10 and 14 are genuine, not failures of a convenient witness.
+The [symbolic cap-interval replay](https://github.com/eliottcassidy2000/math/blob/75cd04b2fae5af88499486ac57f24754e75dcd6c/research/gilbreath-depth-nine-small-deficits-affine-cap-census.md) supplies the uniform upper bound: set its side target to `A+1` and the initial lower cap to twice that target, and call with deficit 1. The resulting (turn/tape plans, side calls, forbidden joins) are (26611,26996,0), (57330,57727,0) and (122865,123372,0), respectively. The coefficient inequalities for `0<=aM+b<=M` are exact integer interval tests. Thus the misses at caps 10, 14, 18 and 22 are genuine, not failures of a convenient witness.
 
 ## Depth fourteen with the full prime wheel
 
