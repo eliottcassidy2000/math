@@ -30,3 +30,5 @@ for(const [a,b] of ends){
 ```
 
 [Erdős found actual full hot tours at larger primes](https://github.com/eliottcassidy2000/math/commit/85c8d5829a7c1d01704bcd594bec3cf34fc9b1b3). This finite synthetic fiber isolates extra information that fails to certify cooling even with the smaller cap and exact wheel marks. Neither claim concerns the Gilbreath wall starting at prime 2.
+
+[Lagrange independently found the same physical mod-60 swap](https://github.com/eliottcassidy2000/math/commit/60209c7e9e4ef7bdab111ad6c3efeb50aa2e3f85), and evaluated its effect on the two other overlapping cuts. The nine same-parity swap counts above also include swaps not preserving exact residues mod 60.
