@@ -41,3 +41,13 @@ if(a.reduce((s,x)=>s+x**3,0)!==3219||d.reduce((s,x)=>s+x**3,0)!==3243)throw Erro
 ```
 
 This concerns information in the finite Paley register, not independence of prime starts or elliptic rational rank. Compare the [elliptic trace in a three-arc wheel](https://github.com/eliottcassidy2000/math/blob/b8b539c576bca7f39d38ee44676fc87d7772d331/research/shannon-gilbreath-elliptic-trace-joint-ramp-phase.md) and [the marked tournament viewpoint](https://github.com/eliottcassidy2000/math/commit/4a4913a5531c24b8aa9029a97034142a98e39cfb): recovering a finite marked pattern is different from retaining only one aggregate or from recovering a global arithmetic invariant.
+
+## The slice alone suffices: no mean or covariance needed
+
+For odd p the same slice actually determines the Fourier magnitudes as well. Suppose the slices agree for two nonempty proper supports. Let r(k) be the Fourier coefficient ratio as above and a_k=log |r(k)|. Then
+```
+a_k+a_1+a_(k+1)=0.
+```
+Starting from the actual a_1, this makes every index of odd parity on the unwrapped list 1,...,p have a_k=a_1 and every positive even index have a_k=−2a_1. Since p is odd, closure at index p yields a_0=a_1; the equation at index zero yields a_0=−2a_1, hence a_1=0. All the ratios have magnitude one, and the original phase recurrence forces translation. In terms of reconstructing from data, take logs of the magnitudes of the p slice values to solve the same cyclic linear system with known right sides; the homogeneous argument just proved its invertibility. The zero-frequency transform is then positive and supplies the support size. This uses the **raw** third products, not a centered table with its zero frequencies erased.
+
+This sharpens the full-table reconstruction obtained independently in [Hardy's proof](https://github.com/eliottcassidy2000/math/blob/8355c87b4acf670f8b71bc753bb29024c67cacc7/research/hardy-paley-shift-third-correlation-reconstructs-marked-set.md): p complex slice entries suffice, not the p-by-p table and not the second-order table beside it.
