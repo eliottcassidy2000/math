@@ -2,7 +2,7 @@
 
 On the original lower-triangular four-toggle clock, the full raw windows 1–4 and 9–12 suffice in **six fresh adaptive XORs with one wrong report**, with only **one cross-window pool per branch**. The minimum worst-case incidence at one crossing is **13**: allowing all 255 pools at budget 12 fails and maximum fan-in **four**. This uses no raw coordinate 5–8. It contrasts with [Heraclitus’s two-crossing result](./heraclitus-gilbreath-pascal-two-window-pooled-feedback-sharp-seven.md) on a one-site right shore: that shore has only one right-local probe catching a deletion at raw site 12. Here the available local repairs include `3072={11,12}` and `2816={9,10,12}` (though the optimized tree below uses `3072`). The [separated-window lower bound](./weil-gilbreath-disjoint-window-even-code-obstruction.md) rules out zero crossings in six. Thus **one** is sharp on the two full windows.
 
-The fan-in-four control is sharp for one crossing at 13 incidences: allowing all singletons, pairs and triples on the same eight sites gives no six-read tree. At these same incidence and fan-in-three caps even two crossings fail. This does not exclude six triple reads with more incidences or more crossings.
+The fan-in-four control is sharp for one crossing at 13 incidences: allowing all singletons, pairs and triples on the same eight sites gives no six-read tree. At these same incidence and fan-in-three caps even two crossings fail. In fact the full-bank replay at six attempts, unrestricted crossings and all 92 singleton/pair/triple masks fails: at least one of the four omitted middle sites is necessary to achieve fan-in three. Site 5 suffices by [Hadamard's tree](./hadamard-gilbreath-pascal-six-distinct-global-fanin-three.md).
 
 ## Explicit tree
 
@@ -42,10 +42,29 @@ function calc(qs,n,C0,W0){const cross=q=>Number(!!(q&15)&&!!(q&3840));
 }
 
 const rawBank=Array.from({length:255},(_,i)=>i+1).map(i=>(i&15)|((i&240)<<4));
-for (const [k,h,w,yes] of [[1,8,12,false],[1,3,13,false],[2,3,13,false],[1,4,13,true]]) {
+for (const [k,h,w,yes] of [[1,8,12,false],[1,3,13,false],[2,3,13,false],[1,4,13,true],[6,3,18,false]]) {
  const out=calc(rawBank.filter(q=>p(q)<=h),6,k,w);
  if(Boolean(out.n)!==yes)throw Error("crossing frontier");
 }
 ```
 
 This is a parity diagnostic for the finite measured plateau, not a result about infinite prime gaps.
+
+## Minimal inventory for one crossing
+
+The displayed tree actually stays on **{1,2,3,4,11,12}**. Replace 11 by 10 and another tree attains the same full budget. Replacing it by 9 fails at six attempts, even lifting incidence and fan-in bounds. With only one right-side raw site, the terminal-only rival needs three distinct polls of raw 12 to defeat one lie, and at most one is local to the singleton shore, so one crossing is impossible. At the other end, none of the 35 five-site inventories in the two windows containing site 12 can certify in six attempts with one crossing, even when incidence and fan-in are unrestricted. Omitting site 12 loses the terminal-only rival; smaller inventories can be padded to five. Thus six raw sites are necessary and sufficient under the single-crossing budget. On the balanced four-left/two-right split, **10 or 11** is exactly the allowable companion of 12. This is an inventory result within the original two full windows.
+
+Replay by appending to the standalone code above:
+
+```js
+const small=raw=>rawBank.filter(q=>(q&raw)===q);
+for(const raw of rawBank.filter(q=>p(q)===5&&(q&2048)))
+ if(calc(small(raw),6,1,48).n)throw Error("five-site counterexample");
+for(const j of [8,9,10]) {
+ const raw=15|2048|(1<<j);
+ if(Boolean(calc(small(raw),6,1,48).n)!==(j!==8))
+  throw Error("right-shore classification");
+ if(j!==8&&!calc(small(raw).filter(q=>p(q)<=4),6,1,13).n)
+  throw Error("sharp budget");
+}
+```
