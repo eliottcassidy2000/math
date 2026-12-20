@@ -37,3 +37,20 @@ For a block and at least two outside singletons with agreement probability p wit
 - [Y555 triflection transfer](https://github.com/eliottcassidy2000/math/blob/a3ba4157de135e72878977d99f8900081465bbe6/research/y555-triflection-toda-transfer-and-ramified-root-quotient.md): a named two-way tree seam can be normalized, whereas an extra shared parent can carry information not removed separately on each edge.
 - [Lucas summand graph](https://github.com/eliottcassidy2000/math/blob/e992a76d60dac6308eecc55ff4983922f50751b4/07-reflections/lucas-summand-graph-zeckendorf-geometry.md): the same output may admit two distinct preimages. Here the marked garbling kernel rather than output accuracy decides whether a spare is redundant.
 - [Camion–Busch tournament gaps](https://github.com/eliottcassidy2000/math/blob/af093952a4685dd06362b8536a220ceb92c7cc20/05-knowledge/results/camion_busch_gaps_polyhedra_collatz_20261002.md): overlapping versus disjoint packets can decide a count. For feedback the corresponding exact distinction is independent copies versus two postprocessings of the same copy.
+
+## Exact two-read curve in joint total variation
+
+[Euler's matched-star comparison](https://github.com/eliottcassidy2000/math/blob/18581d1ca937513ab0860779ff2da642a99226f2/research/euler-broadcast-two-read-star-tv-stability.md), [Shannon's global upper envelope](https://github.com/eliottcassidy2000/math/blob/ffebf43c23599ed72b94b393c154ac7e9dbc0570/research/shannon-two-read-checkerboard-stability-envelope.md), and [Gauss's reflected witness](https://github.com/eliottcassidy2000/math/blob/2be41874049489757228a34349a6b3814703933e/research/gauss-broadcast-sharp-local-star-tv-stability.md) combine after fixing the TV normalization. Write δ for TV of the **joint** law of (root,A,B), not the sum of the two conditional TV distances. If conditional checkerboards have amplitudes κ₀,κ₁, the conditional TVs are 2|κᵢ|, but their fair-root average is |κ₀|+|κ₁|. The branch-success bound is therefore δ/2, not δ/4. In joint TV the exact global maximum is
+```
+  3/2 − sqrt(2−2δ)      0 ≤ δ ≤ 1/9,
+  sqrt(δ)/2            1/9 ≤ δ ≤ 1/4,
+  1/4                   δ ≥ 1/4.
+```
+
+Proof: keep Gauss's u and H. By the branch checkerboard estimate and the same two fixed continuations and strongest singleton, the gain is at most min(uH/4+δ/2, (1−u)(1−H)/2+δ). The adaptive success also cannot exceed one, so the two fixed continuations show the gap is at most u/4. Eliminate H by intersecting the two lines to get
+```
+G ≤ min{u/4, [u(1−u)+2δ]/[2(2−u)]}.
+```
+The second function has its unconstrained maximum at u*=2−sqrt(2−2δ) for 0≤δ≤1/4. It meets u/4 precisely at u=2sqrt(δ); for larger u it is smaller. If δ≤1/9 the unconstrained maximum satisfies u*≥2sqrt(δ) and gives the first line. If 1/9≤δ≤1/4 it satisfies u*≤2sqrt(δ), and monotonicity on either side of that meeting gives the second line. The cap 1/4 is unconditional by the two-branch fixed-continuation bound.
+
+For the witness use Gauss's reflected three-leaf star: A has symmetric accuracy s, B and C opposite one-sided contrast H. Under root +, C is deterministic and add κ to conditional P(A=−,B=+), compensating by the checkerboard. Under root − reflect to A,C. The exact joint TV radius is κ. Feasibility requires κ≤min(sH,(1−s)(1−H)). The adaptive score with A first is s+(1−s)H+κ; the fixed scores of AB and AC are s+[(1−s)H+κ]/2 plus (sH−κ−(2s−1))₊/2, and BC scores (1+H)/2. Thus if sH−κ≤2s−1 the gain is [(1−s)H+κ]/2. For δ≤1/9 set κ=δ, s=sqrt(2−2δ)/2, H=2−2s; the inequality is equality and feasibility is exactly s≥2/3. For δ in [1/9,1/4] set κ=δ, s=H=1−sqrt(δ); feasibility holds and the inequality is again equality. At δ=1/4 the same witness remains admissible for every larger bound. In particular for δ≥1/9 an optimal correlated experiment has perfect adaptive accuracy. This curve compares with the **global** independent-star maximum; it is not the Lipschitz coefficient for comparison with one's own fixed matched star.
