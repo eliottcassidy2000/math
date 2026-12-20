@@ -17,3 +17,13 @@ Thus for a comparison law with the same biased apex and k−1 other independent 
 This follows by Cauchy–Schwarz and the Fourier Parseval identity on the k-bit cube. TV from the fully uniform bank is at least β²/2 and tends to exactly β²/2, even though all the other modes vanish. The retained register is the two endpoints, not a correction to every half-gap.
 
 The run-end cancellation is exact for any list of odd integers, including actual primes. The mixing bound uses independence of the residue labels and is not asserted for primes. For the actual sequence the same calculation names the precise residue correlation to bound for each non-apex character.
+
+## The exponential rate off the endpoint slice is sharp
+
+For k≥2 the smallest non-apex support is exactly 2L. The retained low Pascal row B/2−1 has mask ones on the first half and zeros on the second; it has two cyclic changes and no extra outside term. That character thus has expectation β^(2L), giving TV at least |β|^(2L)/2 against the biased-apex comparison.
+
+Conditional on the two endpoint signs separately, the same half-block character touches exactly one endpoint and 2L−1 internal labels. Every nonconstant character on the slice can be represented by the unique member of its complementary mask pair with last bit zero. Its nonconstant mask has at least two cyclic changes, hence at least 2L−1 internal labels. Parseval now gives lower and upper TV bounds from uniform on the slice:
+
+    |β|^(2L−1)/2 ≤ TV ≤ √(2^(k−1)−1)|β|^(2L−1)/2.
+
+This is a matching exponent for the homogeneous independent residue-label model, not for primes. [Weil's pivot-pool bound](https://github.com/eliottcassidy2000/math/blob/b6265dfa9c2c214e3c67f6908fc8819739f0731f/research/gilbreath-terminal-parity-pooling-with-endpoint-seam.md) additionally handles unequal means.
