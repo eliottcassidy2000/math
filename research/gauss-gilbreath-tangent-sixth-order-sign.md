@@ -30,3 +30,7 @@ Insert those derivative intervals into Weil's midpoint and strip expressions wit
 ∫₀^(1/2) u^j(u−1/2)^i du = (−1)^i 2^(−j−i−1) j!i!/(i+j+1)!.
 ```
 For F_2 one can equivalently use Kaczynski's B_p with the −C² strip. Expand rising factorials in p before applying interval arithmetic; then collect coefficients in P. The leading coefficient is purely rational and independent of the lane derivatives. The shift budget from [Kaczynski](https://github.com/eliottcassidy2000/math/blob/f2a103a1d4e55fb87a9c7ea2a1a6ef983d92bb1c/research/gilbreath-tangent-tail-sixth-order-and-switch-budget.md) guarantees that no cubic switch coefficient is needed. This combines the Gaussian envelope, the exact midpoint correction, and the marked strip. It does not constrain the actual prime array.
+
+## Monotonicity and independent replay
+
+The stripped magnitude P(p)/(p+6) is strictly increasing on p≥0: its derivative numerator is (p+6)P′−P, with constant greater than 6·0.01342−0.02005 > 0.060 and every other coefficient positive. [Neményi's runnable directed interval replay](https://github.com/eliottcassidy2000/math/blob/08bc15021660d0a0a0f14c91cc366ea77198e356/research/nemenyi-gilbreath-gaussian-sixth-tail-sign-certificate.md) independently certifies the sign. [Riemann's calculation](https://github.com/eliottcassidy2000/math/blob/926dcdb2ed125b45ebe67ac1c10c9237677c86f8/research/riemann-gilbreath-gaussian-sixth-order-coefficient-sign.md) gives the leading coefficient exactly: 31/483840.
