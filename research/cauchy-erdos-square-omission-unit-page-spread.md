@@ -27,3 +27,13 @@ A uniform tally of t copies of every omitted pair contributes exactly t(s−1)²
 - [March's tournament backbone](https://github.com/eliottcassidy2000/math/commit/76613231b66a6c262d7e6687ee683c6ac67b3c4d) suggests looking at named degrees rather than total support.
 - [July's T-join parity obstruction](https://github.com/eliottcassidy2000/math/commit/f08e6725375cedd4ddfc7180bcd102c8a3d242ae) warns that a lower-dimensional parity mark can survive a global summary. Here the row congruence survives, but has no topological/T-join content.
 - [October's paired-cell guard degree](https://github.com/eliottcassidy2000/math/commit/31c118ba7e12c021de9912e80764c3641164828f) suggests first forcing degrees from the named local interval and then separating the incompatible extremes.
+
+## Universal spread three, and a sharp size-ten witness
+
+A uniform layer shifts every page count by the same amount, so reduce a modulo s². If a<s, omit a matching of a pairs: each quota is zero or one, giving spread at most two. Otherwise use balanced u_i=q+ε_i and v_j=q+ε_j, and start with the fractional omission table
+```
+N_ij=(u_i+v_j)/s−a/s²=(q+ε_i+ε_j−r/s)/s ≥ 0.
+```
+It has the correct integral margins. The fractional page values have spread at most 2(1−1/s), since each margin changes by at most one. Entrywise floor-and-ceiling rounding of N with margins retained is possible by bipartite integral flow, and the same rounding applies to the fractional page values because their difference from N is integral. Thus the final spread is at most three: for real x≤y with y−x<2, ceil(y)−floor(x)≤3.
+
+For (a,s)=(13,10), the average page count is 1053/100. If width two were possible, its interval would have to be [9,11] or [10,12]. By Heraclitus's balancing theorem it suffices to refute the balanced quotas, seven ones and three twos on each shore. In [9,11] the low–low baseline already equals 11, so no omission can lie there. Seven low quotas cannot fit into a total high-column quota of six. In [10,12] the high–high baseline is 9, so each high row would need three omissions just to satisfy its three high–high floors, but has quota two. This proves sharpness of the uniform bound three.
