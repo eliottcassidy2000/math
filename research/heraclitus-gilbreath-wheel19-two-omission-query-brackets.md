@@ -1,4 +1,28 @@
-# Exactly two omitted primes in the translated 19-wheel charts
+# Exactly two omitted primes: sharp translated 19-wheel query counts
+
+## Completion: exact budgets are 10 and 15
+
+The **16 remaining pairs all occur** in the very same two phases. Together with the original certificate below, the two realizability graphs are complete, giving exact query budgets **10** and **15**. In the baseline-six phase the final pair, offsets 4 and 48, occurs at start **44,478,836,489,023**. Largest new endpoint: **134,397,754,310,933**. The finite results establish exact budgets only in the stated translated charts.
+
+```js
+const R=[[6,4,48,44478836489023],[9,2,8,44954963183159],[9,2,32,40488934916459],[9,8,30,40294291237229],[9,8,44,134397754310849],[9,8,68,57603970023629],[9,12,14,78840529507769],[9,12,50,43775897965829],[9,14,72,42403711920599],[9,24,44,54687874621409],[9,32,44,78426372144149],[9,32,68,59309156126249],[9,32,72,102129582194669],[9,44,54,115213833524819],[9,54,72,47769900518369],[9,72,78,41906699804999]];
+const Q={6:{s:5922853,o:[0,16,34,46,60]},9:{s:3933959,o:[0,18,42,60,84]}};
+const M=9699690,nMax=Math.max(...R.map(([a,, ,w])=>w+Q[a].o.at(-1)));
+const L=Math.floor(Math.sqrt(nMax)),u=new Uint8Array(L+1),p=[2];
+for(let i=3;i<=L;i+=2)if(!u[i]){p.push(i);for(let h=i*i;h<=L;h+=2*i)u[h]=1;}
+function prime(n){for(let i of p){if(i*i>n)return true;if(n%i===0)return false;}return true;}
+for(let [a,h,k,w] of R){
+ const {s,o}=Q[a];
+ if(w%2!==1||w%M!==s)throw Error("phase");
+ const got=[];for(let i=0;i<=o.at(-1);i+=2)if(prime(w+i))got.push(i);
+ const exp=[...o,h,k].sort((a,b)=>a-b);
+ if(String(got)!==String(exp))throw Error("interval");
+}
+if(nMax!==134397754310933||R.length!==16)throw Error("coverage");
+```
+
+## Initial bracket (historical)
+
 
 For the [same two sharp single-omission phases](https://github.com/eliottcassidy2000/math/blob/86b66ef01a96ffd6755eb86aa617dc8592711e78/research/heraclitus-gilbreath-translated-wheel19-all-offsets-and-sharp-read.md), ask a different decision question: **zero omitted primes or exactly two**. The visible chart and phase are fixed; the only observations allowed are named interior primality queries, and the absolute starting prime is not visible. The exact worst-case budget lies in **[9,10]** for baseline 6, and **[14,15]** for baseline 9. This is not a claim that any pair is impossible.
 
