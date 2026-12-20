@@ -1,0 +1,25 @@
+# Sharp adaptive verification of a specified elliptic optimum
+
+[Hadamard's fixed-bank and truthful-transcript certificates](https://github.com/eliottcassidy2000/math/blob/629b1d7b069306d964de33004da919aa0ec98658/research/hadamard-elliptic-optimum-candidate-certification.md) use four boundary sites for a middle cyclic interval and three witnesses for an outer interval. An adaptive auditor deciding equality on **every** transcript needs strictly fewer worst-case reads than the fixed bank. The exact rule works for any total number of wrong bits and flagged erasures.
+
+Let k=4 for a specified length-m interval and k=3 for a specified length m−1 or m+1 interval on 2m sites, m≥3, in the three-length code. Allow t wrongly answered bits and e flagged erasures across the audit. Assuming enough fresh physical copies, the exact worst-case adaptive number of reads is
+```
+k(t+1)+t+e .
+```
+The fixed-bank optimum is k(2t+e+1), and the shortest accepting transcript with no corruptions is k(t+1). In particular with one possible wrong read and no erasures the adaptive worst cases are **7,9,7**, strictly between the earlier accepting and fixed budgets. These are equality decisions for a labeled candidate, not identification of an unknown candidate or equality modulo complement.
+
+## A general certificate lemma
+
+The proof applies when the target has k rivals whose difference sets from it are pairwise disjoint, and there are k sites that together uniquely specify the target.
+
+For the lower bound, run an alleged adaptive policy along its all-truthful accepting path on the target. Before acceptance each rival's difference set has been read at least t+1 times, since otherwise that rival can mimic the entire transcript with t lies. Immediately before the last of these disjoint sets first reaches t+1 reads, at least k(t+1)−1 reads have occurred. The target is still possible, and that rival differs in exactly t reported positions so far. From then on, erase the next e reads and answer with the target except on the next t reads in the distinguished difference set, where the adversary answers with the rival. Outside that set both words agree. Both hypotheses therefore remain possible through the e erasures and t distinguishing lies, so at least one further read is necessary. If the policy reads other sets in between it can only increase the lower bound. The same disjoint rivals force k(2t+e+1) reads in a fixed bank, since if their projected distance is ≤2t+e their corrupted transcripts can coincide.
+
+For the upper bound, inspect the k specifying sites in order. Ignore flagged erasures. At a site let a and b be its numbers of target-matching and target-opposing replies, and let L be the total target-opposing replies at all sites so far. Reject as soon as L>t. Mark a site safe when a−b>t−L. Its safety persists when L increases at other sites. At a safe site even a word disagreeing there has total transcript disagreement at least L+a−b>t. When all sites are safe accept. If L_out is the number of target-opposing replies at previous sites, the threshold at the current site is simply a>t−L_out: wrong replies at the current site lower both sides of the original test by one. Each completed site therefore uses at most t+1 matching replies. On acceptance there are at most t opposing replies. On rejection the incomplete site has at most t matching replies, giving at most (k−1)(t+1)+t matches and t+1 opposing replies. Adding the e erasures yields exactly the claimed worst-case bound. It requires at most 2t+e+1 signatures from any single witness location. The fixed upper bound is repetition at each specifying site.
+
+## Why the interval witnesses fit
+
+In the middle length, the four single-endpoint additions or deletions give singleton difference sets. The two inside and two outside endpoint bits specify the two transitions and hence the word. For a short interval its two one-bit expansions again force distinct singleton sets. These boundary zeros are antipodal; if both are respected the only alternatives are the original and the opposite short interval. The opposite differs at every site other than those two and supplies the third disjoint rival. Any one additional site in that remaining set specifies the word along with the zeros. The long case is the complement.
+
+If the available physical multiplicity at any singleton-required site is below 2t+e+1, no adaptive method can certify against that rival: even reading every physical copy cannot separate their possible replies. Conversely the code-level bound applies when the specifying sites have the required multiplicity, and for the short case the third witness can use fresh reads distributed across the entire remaining difference set. The signed isometry carries these statements to the corner. Independent unrestricted bits in a product contribute one further disjoint rival and one specifying site each; in particular a full board with an unrestricted logical bit carried by a single physical edge cannot support a one-lie equality decision.
+
+This is a finite noisy-observer theorem for the tournament code, not a statement about elliptic rank.
