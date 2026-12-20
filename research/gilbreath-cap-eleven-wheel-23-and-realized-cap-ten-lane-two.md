@@ -27,6 +27,8 @@ An independent segmented sieve and streaming scan for starts through \(10^8\) gi
 
 The sieve extends 10,000 beyond the start cutoff. This suffices to finish all eligible runs, because the cap-12 bounding wheel allows at most \(329+3\) half-gaps, each at most 12.
 
+Extending the same scan through $10^9$ gives (8,6,6), (9,7,6), and (9,7,6) at caps 10, 11, and 12. The first length-eight lane-zero cap-ten start is 159461531, and the first length-nine lane-zero cap-eleven/twelve start is 942156883. The cap-ten lane-two witness at 59268887 remains the only attaining start in this scan. The first cap-eleven lane-one length-seven start is 783875731; at cap twelve the first is still 55164437.
+
 ## Eight-prime replay
 
 Keep the uncrossable-segment cuts of the wheel through 17. Each translation by an old period realizes all omitted-residue pairs modulo 19 and 23 by CRT. At a phase node, compute the exact lane vector retaining physical endpoints; this is an upper bound on all its refinements. Prune it if dominated by complete nodes already found. One bitmap implementation of this recurrence used 304 calls for 19 and 690 calls for 23 beyond the initial segment pass; the code below gives the same recurrence directly using the original rolling triple rows. Early actual starts through 19 are covered by [the small-start check](https://github.com/eliottcassidy2000/math/commit/50a3a93e2a311a41599ac74fd0360ece2ec1bc76). The initial pair at 23 is \((0,1)\), out of lane.
@@ -104,7 +106,7 @@ for(let i=0;i<sz;i++)if(!bad[i])take(left+2*i);
 for(const o of state)note(o);
 return state.map(({H,best,first,counts,words})=>({H,best,first,counts,words}));
 }
-console.log(scan(100000000));
+console.log(scan(100000000)); // use 1000000000 for the extended scan
 ```
 
 ## Atlas connections
