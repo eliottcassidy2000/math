@@ -17,7 +17,7 @@ Let L_a={G in H_h : q^a G in L}, and let V_a be its image in H_h/qH_h. These are
 
 For a with Ka<X, substitute F=q^aG for G in L_a. The colon condition on G^K, reduced modulo q, forces
 `bar G^K ∈ (bar Φ^(Z−Ka))`.
-Indeed monic division by Φ in each homogeneous degree gives basis pages; on page j the q-exponent required by I is max(0,min(X,Z−j)). Dividing a form in I by q^(Ka) and then reducing only leaves pages j≥Z−Ka. Distinctness of the linear factors now forces bar G to be divisible by bar Φ^ceil((Z−Ka)/K), including when the characteristic divides K. The space of such forms over the residue field has codimension min(h+1,D ceil((Z−Ka)/K)). Sum this codimension over the named layers. This is why the obstruction does not depend on a factorial polarization loss.
+Indeed multiplication by Φ in each homogeneous degree has saturated image, because its reduction is injective in the polynomial ring over the residue field. Splitting these inclusions over R gives basis pages even when no affine chart over F_q makes Φ monic of full degree; on page j the q-exponent required by I is max(0,min(X,Z−j)). Dividing a form in I by q^(Ka) and then reducing only leaves pages j≥Z−Ka. Distinctness of the linear factors now forces bar G to be divisible by bar Φ^ceil((Z−Ka)/K), including when the characteristic divides K. The space of such forms over the residue field has codimension min(h+1,D ceil((Z−Ka)/K)). Sum this codimension over the named layers. This is why the obstruction does not depend on a factorial polarization loss.
 
 ## A sharp low-degree regime
 
