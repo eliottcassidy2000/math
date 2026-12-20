@@ -70,3 +70,72 @@ for(const [k,[a,b],A,B] of witness){
  for(const [x,S] of [[a,A],[b,B]]){const T=[];for(let p=x;p<=x+54;p++)if(isPrime(p))T.push(p-x);if(T.join()!==S.join())throw Error("primes");}
 }
 ```
+
+## Every formal support at this height has an actual, globally shortest realization
+
+The preceding span-54 minimum allowed the changed support to vary. Holding it fixed, all nine formal crosses and all nine formal planar five-sets at height five occur on actual strict prime windows, with exact global minimum spans below. The definition is unchanged: matching span and pointwise mod-8 marks, no ties, individually visible changed gates, equal source vectors mod 4, and different apices.
+
+The four-change spans are **54×6, 60×3**. The five-change spans are **54×3, 58×4, 60×2**. Every minimum is achieved at the displayed two starts, and every interval has been trial-divided.
+
+| Changes | Exact support (height,column) | Minimum span | Start A | Start B |
+|---:|---|---:|---:|---:|
+| 4 | (2,0) (2,1) (3,2) (5,0) | 54 | 1087433 | 1019729 |
+| 4 | (2,0) (2,2) (4,1) (5,0) | 54 | 1234819 | 10839107 |
+| 4 | (2,0) (2,3) (3,0) (4,1) | 54 | 694457 | 11060713 |
+| 4 | (2,0) (2,3) (3,2) (4,0) | 54 | 333233 | 3266113 |
+| 4 | (2,1) (2,3) (4,0) (5,0) | 54 | 2840209 | 76087337 |
+| 4 | (2,2) (2,3) (3,0) (5,0) | 54 | 8636857 | 46851193 |
+| 4 | (2,1) (2,2) (3,0) (4,0) | 60 | 59988217 | 5820473 |
+| 4 | (2,1) (2,2) (3,2) (4,1) | 60 | 1741409 | 47102201 |
+| 4 | (3,0) (3,2) (4,0) (4,1) | 60 | 4152937 | 2047553 |
+| 5 | (2,0) (2,1) (2,2) (2,3) (5,0) | 54 | 147689 | 1546873 |
+| 5 | (2,0) (2,1) (3,2) (4,0) (4,1) | 54 | 3218737 | 10627033 |
+| 5 | (2,2) (2,3) (3,0) (4,0) (4,1) | 54 | 4827569 | 1492289 |
+| 5 | (2,0) (2,2) (3,0) (3,2) (4,1) | 58 | 20784529 | 6389473 |
+| 5 | (2,1) (2,2) (3,0) (4,1) (5,0) | 58 | 1085809 | 2592673 |
+| 5 | (2,1) (2,2) (3,2) (4,0) (5,0) | 58 | 76581793 | 8477449 |
+| 5 | (2,1) (2,3) (3,0) (3,2) (4,0) | 58 | 17541913 | 1465129 |
+| 5 | (2,0) (2,3) (3,0) (4,0) (5,0) | 60 | 5481473 | 8605169 |
+| 5 | (2,0) (2,3) (3,2) (4,1) (5,0) | 60 | 526441 | 3708889 |
+
+The lower certificate repeats the strict six-site shape search up to span 60, recording the first span for each support. The 18 distinct supports exhaust the formal lists at k=2. Starts 3 and 5 fail strictness, as above.
+
+```js
+const n=5,d=n-1;const G=[];for(let h=2;h<=n;h++)for(let i=0;i<=n-h;i++)G.push([h,i,((i&(n-h))===i)]);
+const bits=G.reduce((a,g,k)=>a|((g[2]?1:0)<<k),0);
+function fold(A){
+ let a=A.slice(1).map((x,i)=>(x-A[i])/2), row=a.map((_,j)=>Array.from({length:n+1},(_,i)=>+(i===j+1)-+(i===j)));
+ let S=0,g=0;
+ while(a.length>1){const b=[],r=[];for(let j=0;j<a.length-1;j++){const x=a[j+1]-a[j];if(x===0)return null;const z=Math.sign(x);if(z<0)S|=1<<g;g++;
+ r.push(row[j+1].map((x,i)=>z*(x-row[j][i])));b.push(Math.abs(x));}a=b;row=r;}
+ return {S,coeff:row[0],apex:a[0]};
+}
+function pop(n){let a=0;while(n){a++;n&=n-1;}return a;}
+
+const P=[3,5,7,11,13,17,19,23,29,31];
+function test(A){for(const p of P){if(p>A.length)break;if(new Set(A.map(x=>x%p)).size===p)return false;}return true;}
+const groups=new Map, res={};let seen=0;
+function rec(A,s){
+ if(A.length===6){if(!test(A))return;const r=fold(A);if(!r)return;seen++;
+ const key=[s,A.map(x=>x%8).join(''),r.coeff.map(x=>(x%4+4)%4).join('')].join(':');
+ let m=groups.get(key);if(!m){m=[];groups.set(key,m);}
+ for(const b of m){const f=r.S^b.r.S;if((pop(f)!==4&&pop(f)!==5)||(f&~bits)||r.apex===b.r.apex)continue;
+  let L=res[s]??=[];res[s]=L;L.push({A,B:b.A,r,old:b.r,flip:G.filter((_,i)=>(f>>i)&1).map(x=>x.slice(0,2))});}
+ m.push({A,r});return;}
+ for(let x=s+2;x+2*(5-A.length)<=60;x+=2)rec([...A,x],x);
+}
+rec([0],0);
+const primeWitnesses=[[[[2,0],[2,1],[3,2],[4,0],[4,1]],54,3218737,10627033,[0,12,30,36,40,54],[0,4,6,36,40,54]],[[[2,2],[2,3],[3,0],[5,0]],54,8636857,46851193,[0,12,36,42,52,54],[0,4,28,34,36,54]],[[[2,2],[2,3],[3,0],[4,0],[4,1]],54,4827569,1492289,[0,14,18,48,50,54],[0,14,18,24,42,54]],[[[2,0],[2,1],[2,2],[2,3],[5,0]],54,147689,1546873,[0,14,20,38,50,54],[0,6,28,30,34,54]],[[[2,0],[2,3],[3,0],[4,1]],54,694457,11060713,[0,14,24,26,30,54],[0,6,24,34,46,54]],[[[2,0],[2,1],[3,2],[5,0]],54,1087433,1019729,[0,18,20,26,50,54],[0,2,12,18,42,54]],[[[2,0],[2,2],[4,1],[5,0]],54,1234819,10839107,[0,18,22,24,34,54],[0,2,14,24,26,54]],[[[2,0],[2,3],[3,2],[4,0]],54,333233,3266113,[0,20,36,38,50,54],[0,4,28,30,34,54]],[[[2,1],[2,3],[4,0],[5,0]],54,2840209,76087337,[0,28,30,40,52,54],[0,20,30,32,36,54]],[[[2,1],[2,2],[3,2],[4,0],[5,0]],58,76581793,8477449,[0,4,10,36,40,58],[0,4,10,12,24,58]],[[[2,1],[2,2],[3,0],[4,1],[5,0]],58,1085809,2592673,[0,4,18,48,54,58],[0,4,18,24,46,58]],[[[2,1],[2,3],[3,0],[3,2],[4,0]],58,17541913,1465129,[0,4,28,34,36,58],[0,4,12,42,52,58]],[[[2,0],[2,2],[3,0],[3,2],[4,1]],58,20784529,6389473,[0,22,24,30,54,58],[0,6,16,46,54,58]],[[[3,0],[3,2],[4,0],[4,1]],60,4152937,2047553,[0,6,22,34,52,60],[0,6,14,18,44,60]],[[[2,0],[2,3],[3,2],[4,1],[5,0]],60,526441,3708889,[0,12,18,42,58,60],[0,4,10,34,42,60]],[[[2,1],[2,2],[3,0],[4,0]],60,59988217,5820473,[0,16,22,24,34,60],[0,8,14,24,26,60]],[[[2,0],[2,3],[3,0],[4,0],[5,0]],60,5481473,8605169,[0,18,26,50,56,60],[0,2,18,42,48,60]],[[[2,1],[2,2],[3,2],[4,1]],60,1741409,47102201,[0,18,38,42,50,60],[0,2,6,18,26,60]]];
+const minima=new Map;
+for(const [s,L] of Object.entries(res))for(const r of L) {
+ const key=JSON.stringify(r.flip);
+ minima.set(key,Math.min(Number(s),minima.get(key)??Infinity));
+}
+if(minima.size!==18)throw Error("wrong support count");
+function isPrime(x){if(x<2)return false;for(let j=2;j*j<=x;j++)if(x%j===0)return false;return true;}
+for(const [G,s,p,q,A,B] of primeWitnesses){
+ if(minima.get(JSON.stringify(G))!==s||p%8!==q%8)throw Error("minimum or marks");
+ if(!res[s].some(r=>JSON.stringify(r.flip)===JSON.stringify(G)&&r.A.join()===A.join()&&r.B.join()===B.join()))throw Error("shape");
+ for(const [x,W] of [[p,A],[q,B]]){const o=[];for(let t=x;t<=x+s;t++)if(isPrime(t))o.push(t-x);if(o.join()!==W.join())throw Error("prime list");}
+}
+```
