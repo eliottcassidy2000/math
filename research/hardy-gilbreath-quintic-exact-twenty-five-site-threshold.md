@@ -2,6 +2,8 @@
 
 Extending [Neményi’s quartic threshold of 14](https://github.com/eliottcassidy2000/math/blob/209f1e402f2c6c10759a8da9bef3f1d80e948f56/research/nemenyi-gilbreath-quartic-exact-fourteen-site-threshold.md): every strictly increasing sequence of 25 values of a real polynomial of degree ≤5 at consecutive integers has a consecutive seven-site gap board with a zero or repeated entry. At 24 sites there is a quintic whose **every** seven-subset passes. This is a polynomial sequence statement, not a consecutive-prime claim.
 
+[Neményi independently obtained the same exact quintic threshold](https://github.com/eliottcassidy2000/math/blob/b909b3756aebd11842841dd6c108c4840a23adf1/research/nemenyi-gilbreath-quintic-twenty-five-site-threshold.md), with a separate 24-site replay. Both arguments retain the centroid constraint in addition to the comparison-root budgets.
+
 ## The upper bound uses linked comparison roots
 
 Number the 19 windows starting at 0,…,18. As in the quartic proof, discard a window when the first still-relevant signed difference row changes sign across adjacent sites. A zero in a still-retained row already finishes the proof. Without a sign change through order 4, the last signed row is constant (order 5), and its two magnitudes collide.
