@@ -24,7 +24,7 @@ The sum counts each prime once even for repeated factors. At a prime \(H=q\). At
 \[
    \boxed{\ \min\{s:c_s(t)=1\}=H-1\quad\text{at every composite}.\ }
 \]
-At every composite with \(n\ge33\),
+At every composite in the stated range,
 \[
                \max(\deg a,\deg z)\ge\deg u=\deg t\ge 3k/4.            \tag{2}
 \]
@@ -65,11 +65,22 @@ The first operator starts with odd order \(2^{h_p-1}-1\). All the others add the
 
 ## From the first mask to a degree bound
 
-A coefficient missing \(H-1\) has degree \(k-\operatorname{popcount}(H-1)\). With \(h_*=\min h_p\),
+A coefficient missing \(H-1\) has degree \(k-\operatorname{popcount}(H-1)\).
+The following bound also covers products of disjoint blocks of prime powers.
+Take at least two pairwise coprime divisors \(b_i>1\) with product at most
+\(P\), and write \(h_i=v_2(b_i-1)\), \(L=k/4\). By the
+[proper divisor bound](heraclitus_fermat_deep_2adic_factors_classical_cutoff_20261215.md)
+each \(h_i<L\). The value \(b_i=1+2^{h_i}\) is impossible since
+the order of 2 modulo \(b_i\) is \(2k\). Hence \(b_i>2^{h_i+1}\).
+Multiplying the integer bounds \(b_i\ge 2^{h_i+1}+1\) gives
+\(\sum_i(h_i+1)<k\), since equality or more would give a product
+strictly exceeding \(2^k+1\). Monotonicity of \(2^h/(h+1)\) gives
 \[
-             \operatorname{popcount}(H-1)\le h_*+\nu-1
+   \sum_i2^{h_i}< k\,2^{L-1}/L=2^{L+1}.
 \]
-by taking one minimal term minus one, then adding the other powers of two. For two distinct primes with no multiplicities, \(h_*<k/4\) suffices. When there are at least three factors counting multiplicity, group them into three nontrivial factors. Each is one modulo \(2^{h_*}\). The [three-factor estimate](heraclitus-fermat-multiple-deep-factors-bounded-fringe.md#the-elementary-three-factor-strengthening) gives \(14h_*+8\le3k\) since \(h_*\ge n+2\). Also \(\nu< k/(n+2)\) by the same elementary factor congruence. At \(n\ge33\) the sum of \(3/14\) and \(1/(n+2)\) is less than \(1/4\). This proves (2).
+Thus the sum minus one cannot have \(L+1\) set bits. Take the distinct
+primes for the blocks to obtain (2). The [complementary word](fermat-complementary-masks.md)
+uses full prime powers and also cancels every coefficient missing three bits.
 
 For example, the two known components \(641,6700417\) of \(F_5\) both have \(h_p=7\). Their combined first differing mask is \(255\), not zero and not \(127\). This is an identity about the first disagreement in numeric mask order. The highest degree uses the smallest number of set bits of **any** disagreement.
 

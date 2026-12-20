@@ -166,3 +166,206 @@ each possible mark, and compares the translation ideal with the kernel
 computed independently by polynomial division. Of the test moduli only
 257 is a Fermat number. The others include positive and negative
 components, mixed signs, and prime powers with lower layers.
+
+## The exact first Pascal mask on an individual axis
+
+**PROVED.** Every nonempty selection of valuation layers on one axis
+gives a null vector after a possible correction at zero. There is a
+closed formula for its first odd mask. Put
+\[
+ B_p=2^{v_2(p-1)},\qquad
+ I\subseteq\{0,\ldots,e-1\},\qquad
+ A_I(T)=\sum_{i\in I}T^i,\qquad
+ j=\operatorname{ord}_{T=1}A_I(T)
+\]
+over \(\mathbb F_2\), with \(I\ne\varnothing\). Use the word
+\[
+ f_I=[0\in I]\delta_0+\sum_{i\in I}1_{p^iD_p},
+\]
+where \(p^iD_p\) is the **set** of multiples of the top layer by
+\(p^i\). This word is in the kernel by the direct row sum above. With
+\(q=P-1\), its first mask in numeric order satisfies
+\[
+ \boxed{\min\bigg\{s:\bigoplus_{\substack{1\le r\le q\\
+                  (r-1)\,\&\,s=0}} f_I(r)=1\bigg\}
+       =(j+1)B_p-1.}
+\]
+In particular the top layer gives \(B_p-1\). For \(N_y\), write
+\(L=\lceil e/2\rceil\) and \(m=2^{v_2(L)}\). Then its mask is
+\((2m-1)B_p-1\) because
+\(A_I(T)=(1+T^{2L})/(1+T^2)\). The whole list of attainable first
+masks is \(B_p-1,2B_p-1,\ldots,eB_p-1\). Indeed \((1+T)^j\)
+selects exactly the binary submasks of \(j\) for each \(0\le j<e\).
+
+**Proof.** The mask parity is the coefficient of \(X^s\) in
+\[
+ F_I(X)=\sum_{r=1}^{q}f_I(r)(1+X)^{r-1}.
+\]
+To see this, reverse \(r\mapsto P-r\), which preserves the word and
+complements all \(k\) bits of \(r-1\), then use the binary binomial rule.
+
+Use the [substitution lemma](fermat-first-round-masks.md#why-collisions-of-equal-depths-are-ordinary-carries)
+with \(\sigma_d\) acting by substitution of \((1+X)^d+1\) and
+\(\Delta_p=1+\sigma_p\). Put \(u=P/p^e\). A valuation layer \(i\)
+consists of the multiples of \(up^i\) excluding the multiples of
+\(up^{i+1}\). Subtracting the two finite geometric sums gives
+\[
+ F_I(X)=\frac{(1+X)^P+1}{1+X}\,
+    \sigma_u\Delta_p A_I(\sigma_p)(1/X).
+\]
+The lemma gives \(\operatorname{ord}_X\Delta_p^a(1/X)=aB_p-2\) for
+every \(a\ge1\). The expansion of \(\Delta_p A_I(\sigma_p)\) in
+powers of \(\Delta_p\) starts at exponent \(j+1\), and later exponents
+have strictly higher order. The odd substitution \(\sigma_u\) preserves
+order and the prefactor adds one, proving the formula.
+
+## Adjacent half counts distinguish two components from three
+
+**PROVED.** The integer overlap of adjacent half counts is
+\[
+ \sum_{x\bmod P} h(x)h(x+1)=
+ \begin{cases}
+ (P-5)/4 & P\text{ prime},\\
+ 2 & \omega(P)=2,\\
+ 0 & \omega(P)\ge3.
+ \end{cases}
+\]
+At a prime the count is \(|S|-1\) from the graph proof, by setting
+\(t=-x\). At a composite a unit difference requires the two occupied
+axes to cover all coordinates. For two coordinates the only possibilities
+for \(x\) are \((-1,0)\) and \((0,-1)\), both valid because \(-1\)
+is a square. Neither pair extends to three consecutive occupied points.
+
+In the other direction put \(t=2^{k/2}\). At a prime \(P\) we have
+\(t^2=-1\) and \((t\pm1)^2=\pm2t\). Both 2 and \(-1\) are fourth
+powers since the order \(2k\) of 2 divides \((P-1)/4\) and
+\(-1=2^k\). Thus both \(t\pm1\) are squares, as is \(t\) itself.
+Consequently
+\[
+ h(t-1)h(t)h(t+1)=[P\text{ prime}].
+\]
+The local triple is a decision criterion. Excluding it at every large
+index remains **OPEN**.
+
+**FINITE-EXACT.** Run
+`python3 -B 04-computation/experiments/fermat_half_square_masks.py`.
+The adjacent counts at \(F_3,F_4\) are \(63,16383\), and both triples
+occur. On the four auxiliary composites from the kernel checker the
+overlaps are \(2,2,0,2\). The checker compares the first binomial moments
+of every nonempty layer selection, using the polynomial \(F_I\) directly
+for moduli whose length minus one is not a power of two. At
+\(17^3\cdot73\) the 17-axis gives 15 for the top layer and 47 for the
+even valuations.
+
+## All words determined by the gcd
+
+**PROVED.** There is a single Pascal calculation for arbitrary mixtures
+of axes and valuation layers. It also describes *every possible* first
+mask on this space, accounting for cancellation between different primes.
+
+Write \(L_d(r)=[d\mid r]\) for \(d\mid P\), including
+\(L_P=\delta_0\). Every word depending only on \(\gcd(r,P)\) has a
+unique expansion \(f=\sum_{d\mid P} c_d L_d\) by triangularity on the
+divisor lattice. Its exact kernel condition is
+\[
+                 \bigoplus_{Q\mid d\mid P} c_d=0.
+\]
+Indeed the Fourier transform of \(L_d\) indicates frequencies whose
+order divides \(d\), and the nonempty support of the first-round
+transform has order \(Q\) throughout. Therefore **every** such word
+on the nonzero residues extends uniquely at zero to a kernel word.
+
+For masks alone use a different adjustment. Keep \(c'_d=c_d\) for
+\(d<P\) and put \(c'_P=\bigoplus_{d<P}c_d\) over proper divisors.
+This sets the central value to zero and leaves all masks unchanged.
+Assume the restriction to the nonzero residues is nonzero.
+
+Choose a power of two \(B\ge4\) dividing every \(p-1\), for instance
+\(B=4k\). Use the ordinary integers \(w_d=(d-1)/B\) and put
+\[
+  J=\min\Big\{j:\bigoplus_{d\mid P}c'_d
+                   \binom{w_d}{j}=1\pmod2\Big\}.
+\]
+The polynomial \(\sum_d c'_d(1+Y)^{w_d}\) is nonzero by distinct
+degrees and has zero constant term, so \(J\) exists and is positive.
+Then
+\[
+ \boxed{\text{first mask of } f
+      =\operatorname{ord}_{Z=1}\left(\sum_{d\mid P}c'_d Z^d\right)-1
+      = BJ-1.}
+\]
+In particular the calculation uses a single sparse polynomial on the
+divisors. It needs no squarefreeness assumption.
+
+**Proof by binary unions.** Put \(Y=X^B\) and
+\(v_w=(1+Y)^w+1\). The sparse polynomial at \(Z=1+X\) is
+\((1+X)\sum_d c'_d v_{w_d}\), of order \(BJ\) in \(X\).
+For the physical word, summing the geometric progression for each
+\(L_d\), now including its value at zero before cancellation, gives
+\[
+ \sum_{r=1}^{q}f(r)(1+X)^{r-1}
+  =\frac{(1+X)^P+1}{1+X}
+    \sum_{d\mid P}\frac{c'_d}{X+(1+X)v_{w_d}} .
+\]
+Expand each reciprocal as
+\(\sum_{j\ge0} X^{-j-1}(1+X)^j v_{w_d}^j\). This converges formally
+because \(v_{w_d}\) has order at least \(B\) in \(X\), taking the
+order of zero to be infinite. The \(j=0\) contribution cancels and
+\(j=1\) has order \(BJ-2\) before the prefactor.
+
+To control every higher power at once, write \(I(j)\) for the binary
+positions of the ones in \(j\). Then
+\[
+ v_w^j=\prod_{i\in I(j)}
+          \sum_{a_i\ge1}\binom{w}{a_i}Y^{2^i a_i}.
+\]
+The product of the chosen binomial parities is
+\(\binom{w}{A}\bmod2\) for \(A=\bigvee_{i\in I(j)}a_i\), the
+**bitwise union** of the labels. Summing with weights \(c'_d\)
+therefore kills every choice with \(A<J\). Each remaining exponent
+of \(Y\) satisfies
+\[
+  \sum_i 2^i a_i\ \ge\ A+j-|I(j)|\ \ge\ J+j-|I(j)|.
+\]
+For \(j\ge2\), \(B(j-|I(j)|)>j-1\) since
+\(j-|I(j)|\ge\lfloor j/2\rfloor\). Even after the negative powers of
+\(X\), these terms are strictly later than \(BJ-2\). The prefactor
+has order one, proving the formula.
+
+**All attainable values.** Let \(T=\{w_d:d\mid P\}\) and
+\(R(T)\) the possible first degrees of nonempty binary combinations of
+\((1+X)^u\) with \(u\in T\), temporarily including degree zero. Take
+\(R(\varnothing)=\varnothing\) and \(R(\{0\})=\{0\}\). For a binary
+split at \(M\), the highest power of two at most \(\max T\), let
+\(T_0\) and \(T_1\) be the lower and upper halves, subtracting \(M\)
+from the upper indices. Then
+\[
+ R(T)=R(T_0\cup T_1)\ \cup\ \big(M+R(T_0\cap T_1)\big).
+\]
+Indeed below degree \(M\) the two halves fold together by
+\((1+X)^M=1+X^M\). A vanishing fold requires equal coefficients on
+each duplicate and zero on unpaired indices by independence of the
+distinct lower powers. The surviving upper half can use exactly the
+intersection. Discard degree zero to impose even coefficient sum.
+It follows that the first masks of nonzero gcd-dependent kernel words
+are exactly \(Bj-1\) for positive \(j\in R(T)\).
+
+For example if \(P=pp'\) with distinct primes and
+\(B=2^{v_2(p-1)}=2^{v_2(p'-1)}\), the possible first masks are
+\(B-1,2B-1,q-1\). The depths agree because \(pp'-1=2^k\), and \(q/B\) is divisible by four
+since \(p,p'\ge B+1\). In fact \(w_1=0\), \(w_P=q/B\), and the other
+two indices are odd, and their sum is \(q/B-Bw_pw_{p'}\). Thus they are distinct
+and opposite modulo four. Together with zero
+their first three Pascal rows are independent since the odd indices
+differ modulo four. The overlap in the top split contributes just
+\(q/B\). At \(F_5\) this gives \(127,255,2^{32}-1\), and at \(F_6\)
+it gives \(255,511,2^{64}-1\).
+
+**FINITE-EXACT.** The same checker enumerates all nonzero physical
+divisor coefficient choices on the preceding moduli and on \(F_5,F_6\).
+It compares the subset test, the split recurrence for attainable masks,
+the sparse polynomial multiplicity and direct low-bit counts on
+multiples of each divisor. For the constant
+physical word the direct value is \(q-1\) at every Fermat length. On
+auxiliary moduli the identity computes binomial moments. Only the conversion by bit
+complement to physical masks requires the Fermat length.
