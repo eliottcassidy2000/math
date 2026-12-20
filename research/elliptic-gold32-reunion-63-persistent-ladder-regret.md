@@ -10,6 +10,8 @@
 
 Each benchmark is the *pointwise optimum retaining that row's start*, not the unconditional frontier and not the pointwise optimum constrained to the common endpoint. In particular, even beginning at 57 and aiming at the winner that actually retains that state, no per-budget perfect path exists. The sacrifice can be concentrated at budget 59 alone. Orders count named waiver insertions, not unlabelled isomorphism classes or necessarily distinct plane counts.
 
+Allowing **any** optimal final family does not lower those minimum total regrets. Among the 19 A-endpoints, 12 attain total regret 3, one attains 4, four attain 5, one attains 7, and one attains 9. Among the seven B-endpoints, five attain 2 and two attain 3. Thus the common endpoint is as good as the best available endpoint, but not every tied final family is equally easy to reach. In fact the unique 61 A-optimum is contained in the common 63 endpoint and in exactly two of the four A-optimal 62 masks that sit inside it. The loss on the shortest path to reunion occurs earlier, not on the last two steps.
+
 ## Why subset DP is exact
 
 A nested chain ending at the common 63 mask never uses a name outside that mask. Its missing names relative to the starts number 8, 7, 6. For every subset S of those names, count all exterior planes whose masks are contained in the start union S, add the original 18, and subtract from the pointwise benchmark at the corresponding budget. The DP minimizes the sum of this exact deficit, taking the minimum over the last name inserted. Among sum minimizers break ties by smaller worst deficit and count orders by that pair of objectives.
@@ -96,4 +98,24 @@ const w=climb(P[2],24).masks[0];return {w:w.toString(),ds:P.map((a,i)=>pathTo(a,
 })();
 if(JSON.stringify(t)!=="{\"w\":\"174841141117576422158503490\",\"ds\":[{\"sum\":3,\"lin\":1,\"ways\":8,\"trail\":[0,1,1,1,0,0,0,0,0]},{\"sum\":2,\"lin\":1,\"ways\":40,\"trail\":[0,1,1,0,0,0,0,0]},{\"sum\":1,\"lin\":1,\"ways\":40,\"trail\":[0,0,1,0,0,0,0]}]}")throw Error("reunion DP");
 console.log(t);
+```
+
+The all-endpoint crossing check uses the following suffix inside the replay closure in place of its previous suffix:
+
+```js
+const M={out:[null,null,[c.masks[0],d.masks[0],e.masks[0]].map(w=>climb(w,24).masks.map(String))]};
+const P=[c.masks[0],d.masks[0],e.masks[0]], benchmarks=[[29,30,31,32,34,36,38,39,40],[30,31,31,33,35,37,39,40],[31,31,32,34,36,38,40]];
+function pathTo(seed,u,ref){
+ if((seed&~u)!==0n)return null;
+ const bits=[];for(let v=u&~seed;v;v&=v-1n)bits.push(v&-v);const Q=[seed];for(let b of bits)Q.push(...Q.map(w=>w|b));
+ const Cc=Q.map(w=>18+F(w).length), deficits=Cc.map((v,i)=>ref[pc(i)]-v);
+ if(deficits.some(d=>d<0))throw Error('baseline');
+ const D=[{sum:0,lin:0,ways:1,trail:[deficits[0]]}];
+ for(let i=1;i<Q.length;i++){let best={sum:Infinity,lin:Infinity,ways:0};for(let j=i;j;j&=j-1){let k=i^(j&-j),prior=D[k],s=prior.sum+deficits[i],l=Math.max(prior.lin,deficits[i]);if(s<best.sum||s===best.sum&&l<best.lin)best={sum:s,lin:l,ways:0,trail:[...prior.trail,deficits[i]]};if(s===best.sum&&l===best.lin)best.ways+=prior.ways;}D.push(best);}
+ return D.at(-1);
+}
+const classes=[], detail=[];
+for(let j=0;j<3;j++){const h={};for(const w of M.out[2][j]){const d=pathTo(P[j],BigInt(w),benchmarks[j]);const key=d.sum+"/"+d.lin;h[key]=(h[key]||0)+1;detail.push({j,w,...d});}classes.push(h);}
+if(JSON.stringify(classes)!=="[{\"9/3\":1,\"7/2\":1,\"5/1\":4,\"4/1\":1,\"3/1\":12},{\"3/1\":2,\"2/1\":5},{\"1/1\":1}]")throw Error("endpoint classes");
+return {classes,detail};
 ```
