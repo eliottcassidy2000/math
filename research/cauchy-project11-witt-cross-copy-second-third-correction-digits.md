@@ -57,3 +57,5 @@ for(let a=2;a<=12;a++)for(let b=a+1;b<=15;b++){
 }
 console.log({pairs:facts.length,small:facts[0]});
 ```
+
+**Polynomial reads on the correction coordinates.** Applying [Neményi's simultaneous Newton read](https://github.com/eliottcassidy2000/absolute-shtuka/blob/3b1f45eadd9210e77eb3f20cd2cfc4acbbf1586e/research/nemenyi-project11-witt-cross-copy-vandermonde-smith.md) to C, B or E gives Smith valuations sum_(i<j)(J(a_i)+sigma), where a_i are the increasing copy exponents and sigma is 4, 7 or 10. Indeed the j-th Newton column is divisible by that power on every row, and the quotient is triangular with unit diagonal. For copy counts 4,8,16 the quadratic-read valuations are (0,12,29), (0,15,35), and (0,18,41), respectively. This is for the separate normalized coefficient registers, not for extracting them from one unsplit read at arbitrary depth.
