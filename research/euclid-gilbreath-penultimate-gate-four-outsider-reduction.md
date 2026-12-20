@@ -60,3 +60,5 @@ for(let s=1;s<=4;s++){
  console.log(r);
 }
 ```
+
+**Shorter version.** [Hardy independently sharpened the reduction to three outsiders](https://github.com/eliottcassidy2000/math/blob/228377b46b1457b56ecb55a164a66c76a7642b36/research/hardy-gilbreath-nine-pool-three-outsider-witness.md). In the projection above, do not retain the extra special-type coordinate: use the full terminal criterion only to locate J before projecting, then let the smaller census retain J but accept every projected outsider multiset, including ones no longer satisfying the terminal condition. The three-coordinate separation argument is unchanged, and the reduced superset still has no surviving case. Independent exact counts for zero, one, two, or three outsiders are 36, 216, 756, and 2,016 chart/multiset/I cases. In the replay, remove the line testing whether A includes center or ex; retain the same six Hamming representatives and J.
