@@ -34,3 +34,7 @@ Replace the driver with `console.log(verify(16,310,18000))`. The output is `[16,
 The same replay tested depth 17 at target 246 and returned 247.8 on its two bottleneck paths; it does not beat [the shared-half-bit depth-17 bound](https://github.com/eliottcassidy2000/math/blob/3df479d5950bec48ecfeb0d4c31e617f7d6af220/research/erdos-gilbreath-shore-aware-balanced-loss-depth-seventeen.md).
 
 Three transfers: [rooted observations](https://github.com/eliottcassidy2000/math/commit/4a4913a5531c24b8aa9029a97034142a98e39cfb) favor the coordinate selectors; the [K4 historical receipt](https://github.com/eliottcassidy2000/math/blob/9a92a3ae3e8550a54968a29caec138ffae43e6e6/research/gilbreath-historical-sign-flip-lucas-receipt.md) prevents feeding uncertified bits into later folds; [finite witness banks](https://github.com/eliottcassidy2000/math/commit/6084f3b0f7c77b1e89286fcffa84c32f995aa89d/research/smoothing-cut-continuity-and-bott-adams-smith.md) motivate using expensive weighted certificates only after the cheap test fails.
+
+## Depth 18 continuation
+
+The same scanner at `verify(18,660,43000)` returns `[18,0,0]`: all 131,072 reflected turn words already pass the basic mixed cap-bit ledger, so no adversarial selector is needed to certify **430**. The large-deficit fallback is 330. The zeros count extra certificates, not endpoint deviations. This is an upper bound for arbitrary real deficits.
