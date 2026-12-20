@@ -40,3 +40,19 @@ const r=[0,1,1,3,0,7,23],miss=[];
 for(let n=0;n<40;n++)if(!B.some(([, ,d],i)=>n%d===r[i]))miss.push(n);
 if(String(miss)!=="39")throw Error(miss);
 ```
+
+
+## Sharp repair: one more binary level, exactly two new primes
+
+No single new prime can repair a period-40 cover from this support, even if allowed arbitrary order. At least one entire progression (n\equiv h\pmod{40}) is uncovered. A new period (d) hits that progression either nowhere or at density (\gcd(d,40)/d) within it. Since the old support already contains all primes of order dividing 40, every new prime has (d/\gcd(d,40)\ge2). To repair with two primes they must each cover exactly half of this progression, so their orders divide 80 but not 40. The only such orders are 16 and 80, and the only primes of these orders are **257** and **4,278,255,361**, respectively: they are the prime values of (Phi_{16}(2)) and (Phi_{80}(2)). Trial division through the square root verifies the latter prime, and the order checks are included below.
+
+The old optimizing phases leave (n=39\pmod{40}). Assign 7 mod 16 to 257 and 79 mod 80 to 4,278,255,361. These hit respectively the 39 and 79 classes mod 80. Thus **two additional primes are necessary and sufficient, and the pair is unique**. The base must be a 39-of-40 optimum: if it leaves two or more progression holes, the order-80 prime cannot help on more than one of them and neither of the new primes can fill either hole alone. Each of the 960 base assignments has exactly two choices of which half to give the order-80 prime. Thus the 80-clock has 1,920 labeled repairs, or 24 up to common translation. The 3→5 move introduces a deficit that is resolved not by reusing a label, but by lifting a marked row one binary level.
+
+```js
+const q=4278255361n;
+if(q!==2n**32n-2n**24n+2n**16n-2n**8n+1n)throw Error("Phi80");
+for(let d=2n;d*d<=q;d++)if(q%d===0n)throw Error("not prime");
+function order(p){let a=2n%p,i=1;while(a!==1n){a=2n*a%p;i++;}return i;}
+if(order(257n)!==16||order(q)!==80)throw Error("order");
+for(let j=0;j<80;j++)if(j%40===39&&j%16!==7&&j%80!==79)throw Error("hole");
+```
