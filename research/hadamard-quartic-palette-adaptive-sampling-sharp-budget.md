@@ -28,3 +28,13 @@ Now run the entire adaptive decision rule in a fictitious null experiment where 
 Use the companion singleton selecting bank for each class. Its Fourier baseline is common across these banks: every nonzero rational pencil member has rank eight, and all independent coefficients are generic except at the selected quartic roots. In particular its pass probability is O(p^(−4)). The selected excess is bounded above and below by absolute constants times p^(−6D−3), independently of whether the class is harmonic. Bernstein's inequality therefore distinguishes null from selected for one such bank at error ε with O(p^(12D+2) log(1/ε)) draws. The score of each bank may be divided by its own known excess to compare selected and unselected cases.
 
 Put all classes in a balanced knockout bracket with bye slots if necessary. In round j, compare the two class means via their singleton banks with error at most ε_j=c·2^(−j) that the true class loses, conditional on reaching that match. (When neither is true, either answer is fine.) The sum of ε_j is below 1/3 for suitable absolute c. At most O(M/2^j) matches occur at round j, each costing O((j+1)p^(12D+2)) draws, so the total deterministic cap is O(Mp^(12D+2)). The lower and upper bounds match. This separates an exact-probability oracle from physical pass sampling in the finite palette setting; it says nothing about prime adjacency.
+
+## Without feedback: exactly one extra logarithm
+
+If the draw banks must all be selected before seeing any outcomes, the sharp budget is instead
+[
+ Theta(Mlog M,p^{12D+2}).
+]
+For a fixed bank, the preceding sum-of-divergences bound also works in the forward direction, class to null, since P_0≥p^(−4) and P_0≤1/2. With a uniform class prior and a predetermined sequence of N banks, the average forward KL to the product baseline is at most CNp^(−12D−2)/M by additivity. This bounds the mutual information between the class and the entire report: the average KL to any proposed null law is the mutual information plus the KL of the report marginal to that null. Fano's inequality requires Ω(log M) mutual information for constant classification error; small M follows by the two-class bound. If the predetermined schedule uses private randomization independent of the unknown class, condition on the schedule and apply the same bound.
+
+Conversely, give each singleton bank O(p^(12D+2) log M) draws. Test each class against its known baseline and use the one selected outcome; a union bound over the M concentration events gives constant error. Thus feedback helps by exactly a log M factor in physical sample count, even though the exact-oracle generator-cap savings follow iterated logarithms instead. Both costs here allow unlimited generator size per bank.
