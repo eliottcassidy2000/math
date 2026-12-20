@@ -14,6 +14,8 @@ Orient the continuation B on A=0 so it identifies R there. Let a=P(B=1|R=0), b=P
 
 ## Attainment
 
+[Riemann independently found this reflected construction](https://github.com/eliottcassidy2000/abstract-structures/blob/c0111c51da072c3b5eab292ecca5a2c1fa9d5a68/concepts/exact-vs-noisy-traces/perfect-feedback-with-positive-marginal-floor.md); the preceding bound shows its optimality among perfect policies in the specified range.
+
 Put m=ε+sqrt(δ−ε+ε²), so 2ε≤m≤1/2. Use a symmetric starter with error m. Given root 1: on A=0 set B=1 and C=0 with conditional-root mass ε (otherwise C=1); on A=1 set C=1 and B=0 with conditional-root mass m−ε (otherwise B=1). Reflect all signals and the root and exchange B,C to obtain the root-0 slice. Both splits are nonnegative. B has channel (ε,1−m+ε) and C its reflection (m−ε,1−ε); all singleton probabilities respect the floor. Read B on A=0 and C on A=1; this always gives the root.
 
 AB and AC each have accuracy 1−m/2: their selected branch is perfect, and in the other branch its contrary outcome ties with likelihood m−ε on each root. BC has the same accuracy: on R=1 the two equal positive signs have mass 1−m, on R=0 the two negative signs have mass 1−m, and the mixed outcomes have identical masses under either root. Thus the gain is m/2. The root-plus-pair TVs are m²+(1−2m)ε=δ for AB and AC and 2ε(m−ε) for BC; the last is ≤m²/2≤δ. For δ≥1/4 use m=1/2. In particular all singleton channels can be strictly positive while the adaptive policy remains perfect; zeros persist only in the joint conditional tables.
