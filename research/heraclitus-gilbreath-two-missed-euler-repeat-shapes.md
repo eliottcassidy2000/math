@@ -59,3 +59,14 @@ for(let p=3;p<=limit;p+=2)if(!composite[p>>1]){
 }
 console.log(row(prim));
 ```
+
+## Matched prime masks can also disagree on integer cooling
+
+[Littlewood's integer check](https://github.com/eliottcassidy2000/math/blob/e78d30a0a427825df9064d0491911a2173f0044c/research/littlewood-gilbreath-near-euler-actual-integer-heat.md) found the one-defect hot examples. Extending it to these two-defect shapes gives zero hot windows among all 48 tripled-label windows, and 23 among the 379 two-doubled windows. Of the 28 two-doubled windows that pass the full Euler mask criteria, 10 never reach a binary half-gap row. “Hot” here means no row is contained in {0,1}, up to and including the apex.
+
+The strongest collision in the sample is checkable by trial division alone. Both following intervals contain exactly 40 consecutive primes and have the **same mask 102**:
+
+- [75,340,541, 75,341,293]: all 32 labels, cools at depth 17, apex 0.
+- [48,941,681, 48,942,433]: misses labels 4 and 26, repeats labels 5 and 27; never cools, apex 2. Its last five rows are [0,0,2,0,2], [0,2,2,2], [2,0,0], [2,0], [2].
+
+To add the integer census to the replay, store each prime in a 64-slot ring with index i mod 64. In the counting branch, start is index s−31. Form the 39 integer half-gaps from those 40 ring entries, repeatedly replace a row by the absolute difference of its consecutive entries, and record whether any row has maximum ≤1. Both displayed witnesses were independently replayed via trial division of every odd integer in their short intervals. Since neither starts at prime 2, neither settles the original wall question.
