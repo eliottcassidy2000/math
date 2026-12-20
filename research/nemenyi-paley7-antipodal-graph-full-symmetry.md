@@ -6,7 +6,7 @@ Use the [point–plane coordinates](https://github.com/eliottcassidy2000/math/bl
 
 ## Recovering the distance
 
-The graph is 27-regular. Two different words at distances 12, 18 and 24 have respectively **6, 3 and 0** common neighbors, as checked directly from the two crossed evaluations in the replay. Thus a distance-blind graph observer can distinguish all three cases by counting common neighbors. A two-step observation suffices even though a single edge/nonedge test collapses 12 and 18.
+The graph is 21-regular. Two different words at distances 12, 18 and 24 have respectively **6, 3 and 0** common neighbors, as checked directly from the two crossed evaluations in the replay. Thus a distance-blind graph observer can distinguish all three cases by counting common neighbors. A two-step observation suffices even though a single edge/nonedge test collapses 12 and 18.
 
 ## Full group bound from five individual marks
 
@@ -42,7 +42,7 @@ function dist([x,f],[y,g]){
   return 12+6*(dot(x,g)+dot(y,f));
 }
 const A=W.map(u=>W.map(v=>+(dist(u,v)===24)));
-if(A.some(r=>r.reduce((s,a)=>s+a,0)!==27))throw Error("degree");
+if(A.some(r=>r.reduce((s,a)=>s+a,0)!==21))throw Error("degree");
 const common={12:6,18:3,24:0};
 for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)
  if(A[i].reduce((s,a,k)=>s+a*A[j][k],0)!==common[dist(W[i],W[j])])throw Error("distance");
