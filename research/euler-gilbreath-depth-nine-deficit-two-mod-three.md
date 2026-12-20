@@ -11,7 +11,7 @@ For M≥14 congruent to 2, a uniform attaining row is
 ```
 M−8, M−6, M−3, M−1, M, M, 0, M, 2, M−6.
 ```
-The reverse implication can be checked by forward differences: row five is (0,M−1,M−2,M−3,M−4), then row six is (M−1,1,1,1), and row seven is (M−2,0,0). For M≡2 the half-gap prefix offsets mod 3 omit residue 2. The endpoint costs are 8 or less on the left and 6 on the right, with minimum exactly 6 since M≥14. At M=14 the same word, after adding one to each entry and doubling to get full gaps, misses at least one residue mod each of 3,5,7,11. There are only eleven positions, so all primes ≥13 miss a residue automatically. Thus 6 is attained even for all-prime-admissible templates.
+The reverse implication can be checked by forward differences: row five is (0,M−1,M−2,M−3,M−4), then row six is (M−1,1,1,1), and row seven is (M−2,0,0). For M≡2 the half-gap prefix offsets mod 3 omit residue 1. The endpoint costs are 8 or less on the left and 6 on the right, with minimum exactly 6 since M≥14. At M=14 the same word, after adding one to each entry and doubling to get full gaps, misses at least one residue mod each of 3,5,7,11. There are only eleven positions, so all primes ≥13 miss a residue automatically. Thus 6 is attained even for all-prime-admissible templates.
 
 ## Finite verification covering all caps
 
