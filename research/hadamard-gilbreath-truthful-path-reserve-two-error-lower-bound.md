@@ -1,0 +1,11 @@
+# The eleven-read two-error lower bound without minimax
+
+[Weil's five-bit singleton deadline](https://github.com/eliottcassidy2000/math/blob/b661e925b93436299a0c135c277ad2bbcab159e6/research/weil-gilbreath-two-wrong-single-exception-read-budget.md) has a checked eleven-read adaptive strategy when two answers can be wrong. The lower bound does not need the 67,163-state search.
+
+**Truthful-path reserve lemma.** Let q be the worst-case number of adaptive binary linear queries needed to decide whether x equals one prescribed word in an m-dimensional binary space, with up to e erroneous replies. Then there is a fixed linear bank of length at most q−e whose image is an m-dimensional code of distance at least e+1. This applies even if queries may repeat.
+
+Subtract the prescribed word's replies and follow its truthful all-zero path. At depth q−e, if an alternate input is still consistent with that path using at most e errors, let it answer the remaining queries truthfully. Zero can imitate its entire adaptive continuation, since it has spent no errors and at most e replies remain. Both hypotheses would reach the same output. Therefore by this depth every alternate is excluded. Along this one path the linear forms are fixed: exclusion of every alternate means each nonzero vector has more than e ones in its image. If this path terminates earlier, use that shorter bank; for a lower-bound estimate pad with zero coordinates.
+
+**Apply at e=2, m=5.** A ten-read adaptive strategy would give a fixed length-eight, dimension-five code of distance at least three. The radius-one Hamming balls would require 2^5·(8+1)=288 vertices in a cube with only 2^8=256. Hence at least eleven adaptive reads are necessary. Together with Weil's checked upper strategy this proves the same 5 selected / 11 adaptive / 13 fixed budget on the named plateau, with an analytic adaptive lower bound.
+
+For e=1 this lemma by itself only gives m+2, because the even-weight code has length m+1. The extra one in [the nonrepeating one-error theorem](https://github.com/eliottcassidy2000/math/blob/bb4ff892765ecbc376850b15d9c2318f5cd95f15/research/hadamard-gilbreath-noisy-single-exception-linear-read-budget.md) really needs the late-branch no-reread argument. The distinction is between reserving responses for an adversarial suffix, and having a new physical query to spend them on.
