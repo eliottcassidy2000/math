@@ -1,0 +1,13 @@
+# Hexagon charts mix the parity that full permutation charts leave visible
+
+The [full-chart uniformity theorem](https://github.com/eliottcassidy2000/math/blob/c49b8240e15be65dd0b1e3f877ed9cc8ad0c9ab5/research/gauss-full-permutation-fence-uniform-prime-parity.md) says that independent permutation charts of size at least four erase all but one parity per connected group of names. The three-name hexagon has a different role: any finite number of independent hexagons cannot erase a further parity exactly, but their mixing rate is governed by a marked cut count.
+
+Contract the connected groups of names from all full charts, including isolated names as singleton groups. Sum the edit bits in each group to get a quotient vector. A hexagon supported on a triple contributes a uniform pair mask among its three unordered pairs. For any subset S of quotient groups, this mask has character expectation 1 if the triple lies wholly on one side of S, and −1/3 otherwise: in the split case exactly two of the three pairs cross. This includes triples having two names in one contracted group. Thus if c(S) independent hexagons meet both sides,
+```
+E[(-1)^(sum of the quotient bits on S)] = (-1/3)^c(S).
+```
+A two-name chart adds only a deterministic translation. The formula gives a complete exact Fourier description. Every coefficient is nonzero, so convolution by finitely many hexagon laws is invertible on distributions of the quotient bits. In particular two independent input inventories have identical observed laws if and only if their quotient laws already agree; this is stronger than a statement about whether their supports agree.
+
+If the entire hexagon bank is repeated k times independently, each coefficient is raised to power k. Group the quotient vertices further by the triples that connect them. After removing the resulting even-sum constraints, let d be the dimension of attainable parity directions and κ the least positive cut count. Total variation distance to the uniform law on that parity subspace is between 3^(−kκ)/2 and sqrt(2^d−1)·3^(−kκ)/2. The lower bound uses a character attaining κ; the upper bound uses Parseval and Cauchy–Schwarz. Deterministic translations change the reference coset but not these estimates.
+
+As a smallest check, k identical three-name charts give zero mask probability (1+3(−1/3)^k)/4 and each other even mask probability (1−(−1/3)^k)/4. The zero mask is absent at k=1, appears at k=2, and the bias alternates with k. This uses the [marked Fourier read](https://github.com/eliottcassidy2000/math/blob/497a563c8ed842922038c1dd26046ac8a3cfab60/research/gauss-gilbreath-optimal-fence-parity-fourier-law.md), not geometric coincidence of the hexagon itself. These are exact finite repair laws, not prime adjacency.
