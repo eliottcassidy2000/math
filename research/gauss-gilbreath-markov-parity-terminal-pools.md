@@ -17,3 +17,11 @@ Thus the terminal parity bank is within
     (1/2)√((1+ρ^(2m))^(K−1)−1) + (1/2)|ρ|^(n/2)
 
 of uniform when m is even; the first term is the product-law chi-square bound for the D_j. For dyadic m this gives a sqrt(K) versus linear K weak-bias scale, plus one explicit exceptional context. The formula is a benchmark for Markov signs, not a statistical assertion about prime-gap parities. It uses the exact named pools, so one cannot transfer it just from marginal gap biases.
+
+## Sparse aligned pools: the same law with the exact row separation
+
+Let S be the high-row submask set of m−1 and w=|S|=2^popcount(m−1) as in the aligned factorization. The D_j still use disjoint innovation sets and have mean ρ^w. If m=1, w=1 and Y_0 is fair independent. Otherwise w is even. Pair up the selected rows in increasing order; let L be the sum of their differences within pairs. The product defining Y_0 traverses these w/2 disjoint row intervals, hence uses KL edge signs. Of the selected row edges appearing in the D_j, it intersects precisely the starting row of each pair. Thus in every horizontal column it reads one half of the w edge signs and misses the other half. The remaining KL−(K−1)w/2 signs contributing to Y_0 are independent of all D_j. Taking a=ρ^(w/2), the previous conditional formula becomes
+
+    E(Y_0 | D) = ρ^(KL−(K−1)w/2) (2a/(1+a²))^(K−1) · 1[all D_j=+1].
+
+Consequently replacing Y_0 by an independent fair sign costs exactly |ρ|^(KL)/2 in total variation, and D has the stated product law. For the submask set, adjacent paired rows differ by 2^v₂(m−1), so L=2^v₂(m−1)·w/2. This gives distinct roles for population and geometry: two row counts with the same popcount have identical D_j laws, but potentially very different exceptional-context bias due to row separation.
