@@ -13,6 +13,8 @@ Exactly one budget-48 maximizer nests in the budget-49 maximizer. The unique bud
 
 In particular, at center 1141 the 49 list contains four planes through 1338 and the exceptional plane (1574,1661,91). At 50 it contains those four and (1057,1338,283), (1333,1338,15), but not the exception. At 51 it contains all seven. The same statements hold under the stabilizer. Distinct full stars cannot both be included at these budgets: two distinct centers share at most one optimal plane, so both full stars would give at least 35 planes, contradicting the per-center maxima. Therefore no cross-center inclusion conceals a monotone 49→50 optimum.
 
+The minimum one-way ladder regret over these four budgets is exactly one plane, whether measured as the maximum per-step deficit or as the sum of deficits. For the upper bound, keep the four common exterior planes at 48 and 49, then take the 50 and 51 optima. Alternatively keep the 49 optimum unchanged at 50. Each policy loses one plane at only one budget. The lower bound is the forced nonnesting just proved.
+
 This is an instance of the [A06 coherence versus cost atlas card](https://github.com/eliottcassidy2000/abstract-structures/blob/main/cards/kaczynski-observation-gluing-atlas.md): independently optimal levels need not give an optimal persistent ladder. Pairwise counts alone would not certify that the union at 51 restores both actual named lists. The frontier here retains a full star, not an upper bound for the whole 410-plane block.
 
 ## Exact replay
