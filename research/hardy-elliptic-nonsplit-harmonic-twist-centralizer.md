@@ -28,7 +28,7 @@ Over \(\mathbb F_7\), the quartics below both have type 2+2 and both give genus-
 - \(x^4+4=(x^2+2x+2)(x^2+5x+2)\): four projective symmetries, all sign-preserving.
 - \(x^4+4x^2+5x+5=(x^2+3x+1)(x^2+4x+5)\): eight projective symmetries, four swapping signs. In homogeneous coordinates \((X,Z)\mapsto(Z,5X+5Z)\) multiplies its binary form by 3, a nonsquare.
 
-To generate these two binary forms, take the quotients by \(P\mapsto T-P\) for \(T=(0,0)\) and \(T=(4,2)\), respectively. A quotient coordinate is the slope of the line from \(-T\) to \(P\). Substituting that line and cancelling the known point produces a quadratic whose discriminant is \(m^4-6x_Tm^2-8y_Tm-3x_T^2-4A\) on \(y^2=x^3+Ax\). The replay checks all base-projective matrices for 180 such named quotient examples, including the ordinary quotient at \(T=O\), over \(\mathbb F_5,\mathbb F_7,\mathbb F_{11}\). The local signs are the signs of the norm-read fibers; this is not a rational-rank test.
+To generate these two binary forms, take the quotients by \(P\mapsto T-P\) for \(T=(0,0)\) and \(T=(4,2)\), respectively. A quotient coordinate is the slope of the line from \(-T\) to \(P\). Substituting that line and cancelling the known point produces a quadratic whose discriminant is \(m^4-6x_Tm^2-8y_Tm-3x_T^2-4A\) on \(y^2=x^3+Ax\). The replay checks all base-projective matrices for 192 such named quotient examples, including the ordinary quotient at \(T=O\), over \(\mathbb F_5,\mathbb F_7,\mathbb F_{11}\). The local signs are the signs of the norm-read fibers; this is not a rational-rank test.
 
 ```js
 
@@ -60,7 +60,7 @@ for(let A=1;A<p;A++){
 return results;
 }
 const cases=[5,7,11].flatMap(run);
-if(cases.length!==180)throw Error("number of examples");
+if(cases.length!==192)throw Error("number of examples");
 const first=cases.find(x=>x[0]===7&&x[1]===6&&x[2]===0&&x[3]===0);
 const second=cases.find(x=>x[0]===7&&x[1]===6&&x[2]===4&&x[3]===2);
 if(String(first.slice(5))!=="4,0,0"||String(second.slice(5))!=="8,4,0")throw Error("two examples");
