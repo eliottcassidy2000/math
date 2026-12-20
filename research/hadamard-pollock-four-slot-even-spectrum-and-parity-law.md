@@ -11,7 +11,7 @@ the first sum is visibly preserved. Squaring gives equal and opposite changes -4
     (1,25,28,46) <-> (2,19,35,44) : 24282 vs 24284
     (1,10,24,31) <-> (2,8,27,29)  : 8277 vs 8273.
 
-At a=1,c=11 the two-pair move is (1,4,11,12) -> (2,3,10,13), with tetrahedral totals 671 -> 689 and octahedral totals 2512 -> 2584 (or reverse the move for a decrease). Octahedral sums change by four times the tetrahedral difference because O(n)=4T(n)-2n^2-n. These corrections are invariant under common translation, by the matching lower moments.
+At a=1,c=11 the two-pair move is (1,4,11,12) -> (2,3,10,13), with tetrahedral totals 671 -> 689 and octahedral totals 2092 -> 2164 (or reverse the move for a decrease). Octahedral sums change by four times the tetrahedral difference because O(n)=4T(n)-2n^2-n. These corrections are invariant under common translation, by the matching lower moments.
 
 For the parity obstruction, write N_j for the number of indices congruent to j mod 4, and O=N_1+N_3. The square sum mod 4 fixes O mod 4. If O is the same in both tuples, comparing square sums mod 8 fixes N_2 mod 2 (all odd squares are 1 mod 8); comparing first sums mod 4 then fixes N_3 mod 2, hence N_1 mod 2. Since T(n) is odd precisely for n=1 mod 4, the difference is even. If O differs, the two possible counts are 0 and 4. The all-odd square sum is 4 mod 8, so the even tuple has odd N_2 and first sum 2 mod 4. The odd tuple has odd N_3 and odd N_1; its tetrahedral sum is odd while the even tuple's is even. This proves the exact parity equivalence.
 
