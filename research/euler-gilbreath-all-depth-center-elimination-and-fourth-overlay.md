@@ -116,3 +116,11 @@ for(const [H,n,m] of [[64,2110,94],[96,1733,82],[128,1363,66]]){
 ```
 
 For the infinite conjecture, the missing issue remains a way to obtain enough new binary sites from actual prime adjacency, or a certified bound on the nonbinary prefix. Adding ever more local strides is not itself an infinite renewal argument.
+
+## A strict horizon gain at cap 32
+
+With the same prime anchor 9,973, third-stride budget 48, and a larger fourth middle-tuple budget of 120, the cap-32 robust horizon increases from **2,640 to 2,665**. There are 351 strict local improvements in this replay. This is a guaranteed statement for all continuations matching the actual gap parities and staying below the stated cap; inclusion of the actual magnitudes requires checking that cap separately. The existing functions suffice:
+```js
+const small=tripleGrow(A,G,32,48,0),large=tripleGrow(A,G,32,48,120);
+if(small.h!==2640||large.h!==2665||large.fourthCount!==351)throw Error("cap32");
+```
