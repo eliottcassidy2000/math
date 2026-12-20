@@ -52,3 +52,15 @@ for(let a=0;a<2;a++)for(let b=0;b<2;b++)for(let c=0;c<4;c++)for(let d=0;d<2;d++)
 if(best[0]!==8)throw Error("minimum");
 if(cnt[8]!==32)throw Error("histogram"); console.log(cnt,best);
 ```
+
+## Removing additivity changes the smallest mixed example: the exact cutoff is 8
+
+Keep the source as the finite set F4³, with coordinates (x,y,z) of weights (1,1,2), and named target F2³. A point retraction need not respect the Witt addition. Pack (x,y) into a single binary pair by the [optimal depth-one map](https://github.com/eliottcassidy2000/absolute-shtuka/blob/b6f53c069b3618044dbf0411e760f0acac08c68d/research/shannon-project11-witt-packed-depth-one-point-cutoff.md), costing degree 3 for every function of the first two bits. Retract z separately with a marked trace costing degree 2 in z, or weighted degree 4. Products of the indicators read the entire target at degree 7, so strict cutoff 8 suffices.
+
+Suppose strict cutoff at most 7 were possible. Each of the eight fiber indicators then has weighted degree at most 6. Interpolate first in z. At a fixed (x,y), let the coefficient vectors of z³ and z² across the eight indicators be C and B. In characteristic two the z³ coefficient records the parities of the output counts in the four-point slice: the single-point indicator at z=a is 1+(z+a)³. In particular C is independent of x,y by the degree bound, and its parity support has size 0,2 or 4.
+
+At each of the four binary base corners, z=0,1 must map to the two distinct named outputs belonging to that corner. Those four mandated pairs of labels are disjoint. If the constant C has support 4, the mandated pair at every corner must lie in its support (all four labels in the slice would need to be distinct), impossible. If C has support 2, every mandated pair must intersect it: canceling two mandatory labels outside it uses both remaining positions, leaving no odd labels. Four disjoint pairs cannot all intersect a fixed pair. Hence C is zero and every slice uses either one label four times or two labels twice each.
+
+The z² coefficients are the sums of the z inputs going to each label. The vector B is therefore supported on at most two labels at each of the 16 base points. At each binary base corner, its two mandated labels each occur twice and their z-sums are nonzero, since the two inputs to a label are distinct. Thus each of the eight scalar components of B is a nonzero function. Each has total degree at most 2 in x,y, since z² costs 4. A nonzero degree-2 polynomial on F4² is nonzero on at least eight points by the grid support bound. Summing the eight supports gives at least 64 incidences, while the at-most-two condition gives at most 32. Contradiction.
+
+The nonlinear map therefore attains exactly cutoff 8, versus additive cutoff 9. As a pointwise digit rule it mixes unlike depths at the lowest digit; precisely that move is barred by additivity. This small example does not settle nonlinear optimality for general depth profiles.
