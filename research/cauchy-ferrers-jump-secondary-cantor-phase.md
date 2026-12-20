@@ -2,7 +2,7 @@
 
 This extends [Euler's jump-layer formula](https://github.com/eliottcassidy2000/math/blob/3fe3525cfa7b377a67e633103be3e1ed82ea0be0/research/euler-ferrers-quantile-next-order-jump-layer.md). Even at a *fixed* ternary jump, after removing the finite-slope triangle exactly, the next coefficient has no limit. On the moving layer the correction is an explicit signed integral, uniformly on bounded phase offsets.
 
-Let Q be the equal-digit Cantor quantile and J its integral from zero. Write v=2/3, δ=(3/8)^n, s=3^(−n)(v+λδ), a=1/(2(1+s)), and q_±=Q(v±)/8. Let R be Euler's remainder after subtracting the quadratic onset and J(s)/6. Put b=max(0,−λ/3) and define the **finite-slope** baseline
+Let Q be the equal-digit Cantor quantile and J its integral from zero. Write v=2/3, δ=(3/8)^n, s=3^(−n)(v+λδ), a=1/(2(1+2s)), and q_±=Q(v±)/8. Let R be Euler's remainder after subtracting the quadratic onset and J(s)/6. Put b=max(0,−λ/3) and define the **finite-slope** baseline
 ```
 B_n = (2/a) [ q_-² − (q_-−ab)_+² + (q_+−ab)_+² ] .
 ```
@@ -38,3 +38,15 @@ Define H(x)=J(x)/x^(1+β) for 0<x≤1 and extend multiplicatively with period 3.
 - [October's joint vertex/run clocks](https://github.com/eliottcassidy2000/math/blob/6c45d7f2450847039574fad1264e3c226ae13237/05-knowledge/results/overnight_research_20261029/FULL_NATIVE_COMPLETION.md) suggests retaining a joint phase rather than multiplying marginal answers. Its finite dyadic orbit does not transfer: the base-3/base-8 phase here is an irrational rotation.
 
 This is a synthetic-transport calculation, not a bound for actual consecutive prime gaps or a proof of Gilbreath.
+
+## Uniform upgrade: recover the first tail without adding any cuts
+
+[Hadamard independently found the fixed-jump second scale](https://github.com/eliottcassidy2000/math/blob/91dbfff6eab6067359105dbe9f61750adb64f142/research/hadamard-ferrers-jump-layer-second-fractal-scale.md). Combining its first variation with [Euclid's one-cut prefix](https://github.com/eliottcassidy2000/abstract-structures/blob/052321735a0bdc15ea7b45a2b5bbd1ba4d1b85f5/abstract-concepts/gilbreath-ferrers-uniform-one-jump-quantile.md) gives a uniform second-scale certificate. This is complementary to [Littlewood's weak cubic measure](https://github.com/eliottcassidy2000/math/blob/4bf928cd861845676c806e4c4b8822b83d660248/research/littlewood-ferrers-jump-layer-weak-cubic-measure.md), which integrates over phase instead of resolving each phase.
+
+Take Euclid's mesh M=3^(−m) in the scaled u-coordinate, 3δ<M≤9δ, with exact slope a=1/[2(1+2s)] from s=(1/2−a)/(2a). In each of at most two prefix pieces of 0≤w≤1, let q_j be the prefix height and z_j(w)=(v+3δw−jM)/M the fractional coordinate in its cell. Put η=8^(−m−1). The **exact** discarded tail on this piece is η Q(z_j). Intersect the piece with w<q_j/a, giving an interval [l_j,r_j] (skip empty intervals). Then for all phases including the cut at v=1 just beyond the right endpoint, with A Euclid's clipped quadratic,
+```
+U_n = A + (4ηM/(3δ)) Σ_j [J(z_j(r_j))−J(z_j(l_j))] + E,
+0 ≤ E ≤ (4/a) [(2/9)η]² = O(δ^(2β)).
+```
+
+Indeed on a piece L=q_j−aw and 0≤e=ηQ(z_j)≤e_max=(2/9)η. After adding the first variation the remainder is nonnegative, vanishes when L>0 or L≤−e_max, and elsewhere is bounded by (L+e_max)_+. The integral on that interval is at most e_max²/(2a) per piece, even if the cut truncates it. Integrating the first variation by change of variable yields the formula. A coarse mesh and at most four evaluations of J suffice, uniformly in the phase and the denominator of the intervening jump. At a ternary argument J is evaluated exactly by its cylinder recursion; at a general argument the same recursion bounds the omitted tail. The proof uses Euclid's Q*(u)=8Q(u/3) to retain the wrap cut, not a periodic identification of the endpoints.
