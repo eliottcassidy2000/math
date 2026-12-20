@@ -1,0 +1,19 @@
+# The smallest mixed-triangle bank attaining distance k
+
+The [two-grid quaternionic construction](https://github.com/eliottcassidy2000/math/blob/1f1e967d34bc9cda4c13385306d003fadeb3186e/research/bsd-quaternion-multiroot-trimmed-bank-optimal-gap.md) assumes k roots, m≥k leaves with m≥2, and makes available every triangle meeting both shores. Its switching-class distance is k and its volume gap is Θ(r/(km²)). We can erase a large named portion of the queries before any noise and preserve both guarantees. **The minimum number of distinct mixed triangles for switching-class distance k is k[binom(m,2)+binom(k,2)].** All one-root/two-leaf queries stay, but the two-root/one-leaf queries need only k selected leaves.
+
+## Lower bound and distance k construction
+
+A single flip of a leaf edge changes only the one-root/two-leaf triangles containing that edge. A single flip of a root edge changes only the two-root/one-leaf triangles containing it. Since neither is a vertex switch for n≥3, each such edge must belong to at least d measured triangles. A mixed triangle pays exactly one of these edges, proving the lower bound.
+
+For d=k keep every one-root/two-leaf triangle, and keep two-root/one-leaf triangles only on a common set H of k anchor leaves. To estimate any two-root bit with leaf u, use each h in H: if h=u use that bit's own measurement, otherwise use the tetrahedral identity on the two roots and leaves u,h. Each estimate uses a distinct anchor read and the two one-root reads on the corresponding leaf pair; these sets are disjoint for fixed u and root pair. Thus any two-root bit is recoverable even when 2t+f<k of the measured signs are corrupted or erased. As in the full mixed bank, once those bits are exact, each rooted one-root/two-leaf bit has k estimates, one through each root. Root-only bits follow via any leaf, leaf-only bits via any root. After fixing a root star these determine the switching class.
+
+## Why simply using fewer anchors on both shores does not work
+
+For comparison at d<k, choose a common set A of d anchor roots and H of d anchor leaves. Measure all one-root/two-leaf triangles whose root is in A, and all two-root/one-leaf triangles whose leaf is in H. There are d binom(m,2)+d binom(k,2) reads. The same decoder works: first recover the two-root bits *for pairs of anchor roots* on all leaves, using d disjoint tests. Then decode all one-root bits for anchor roots using the recovered two-root bits and d disjoint raw one-root reports. Fix the star at one anchor root a. The one-root bits through a now determine every leaf edge (in this gauge). For any other root b, denote its unknown edges to leaves by u_j and its edge to a by e, with e=0 in the a-star gauge. The already measured two-root bits on {a,b,h}, h∈H, give u_h directly but individually may be wrong. To recover u_j for a nonanchor leaf, there is no read containing b and j unless j∈H or b∈A. Hence this crossed bank cannot determine all cross edges when d<min(k,m). This is why the stated sharp theorem concerns d=k.
+
+The obstruction is itself a useful exact lower bound for intermediate designs: every cross edge must be in at least d measured triangles too, and a mixed triangle pays exactly two cross edges. Hence any mixed bank has at least max(d[binom(m,2)+binom(k,2)], ceil(dkm/2)) queries. The crossed anchor pattern meets the same-shore count but not the cross-edge coverage constraint. A sharp theorem for all intermediate d would require a different, nonuniform allocation.
+
+## Consequence for the BSD finite model
+
+At d=k the bank consists of exactly **k[binom(m,2)+binom(k,2)]** measurements, improving on k binom(m,2)+m binom(k,2) in the full mixed bank by (m−k)binom(k,2). It inherits the existing determinant sign gap since labels are unchanged. This is another instance where omitting the right named reads preserves the needed obstruction, not a claim of an arithmetic realization or point extraction.
