@@ -29,7 +29,7 @@ Reflection gives the same optimization and the reflected residue n↦−n−200.
 
 ## Exhaustive lower certificate
 
-Odd offsets are handled by parity. For the 89 remaining even interlopers, each allowed residue at prime p covers one mask and excludes all eleven target offsets. A single prime contributes at most one mask. Branch on an uncovered offset having the fewest candidate primes and try each such prime's unique covering residue, deleting it from the available primes upon choice. For a budget k, the sum of the k largest individual mask sizes on the uncovered set is an admissible upper bound. The same argument works with any nonnegative weights on the uncovered sites. The supplied integer weights are only a speedup: every bound is compared exactly, and neither a solver optimum nor rounded feasibility is used in the proof of impossibility. The two exact runs give
+Odd offsets are handled by parity. For the 90 remaining even interlopers, each allowed residue at prime p covers one mask and excludes all eleven target offsets. A single prime contributes at most one mask. Branch on an uncovered offset having the fewest candidate primes and try each such prime's unique covering residue, deleting it from the available primes upon choice. For a budget k, the sum of the k largest individual mask sizes on the uncovered set is an admissible upper bound. The same argument works with any nonnegative weights on the uncovered sites. The supplied integer weights are only a speedup: every bound is compared exactly, and neither a solver optimum nor rounded feasibility is used in the proof of impossibility. The two exact runs give
 ```
 W  budget  feasible  visited      upper-bound prunes
 67 18      0         641842       514551
