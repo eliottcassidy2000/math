@@ -43,3 +43,14 @@ for(let s=0;s<1<<V.length;s++) {
 }
 if(JSON.stringify(ans)!=='{"12":138,"13":648,"14":918}') throw Error("census");
 ```
+
+## All distances are now sharp; a recursive decoder
+
+[Littlewood](https://github.com/eliottcassidy2000/math/blob/5cf1fe72f40ff3ff4e0ae32f6d065a9653b705ee/research/bsd-quaternion-all-mixed-distances-sharp-paired-extension.md) and [Gauss](https://github.com/eliottcassidy2000/math/blob/783a0ba537512155ed4c416cd47ac645edf7f68e/research/gauss-bsd-exact-mixed-bank-all-rectangles-all-distances.md) independently supplied the missing balanced step, building on Cauchy's and Parmenides's distance-two pair insertions. Their paired lifts together with a one-shore lift close 2≤d≤k≤m. I checked both proofs: Littlewood's even construction uses disjoint Hamilton paths with different endpoint reads, and his odd construction adds a joint read at every vertex. Gauss uses a vertex-transitive cut graph after decoding and subtracting the old bank. Independently replayed Littlewood's construction by removing every possible set of d−1 reports: 630 at (4,4,3), 2,775 at (5,6,3), and 82,160 at (5,5,4), with no loss of full rank. [Euclid independently gives the same optimal-cost one-shore step](https://github.com/eliottcassidy2000/math/blob/92478d9a8b55d742cae5b83611bd2fa13d8965f5/research/euclid-bsd-mixed-triangle-one-shore-suspension-square-seeds.md), via cyclic windows.
+
+The Gauss construction also has an explicit polynomial decoder under the full 2t+f<d promise (t wrong reads and f erased), without searching switching classes:
+
+1. On the full mixed d-by-d seed, estimate each mixed triangle once directly and once through each of the d−1 other vertices on its singleton shore. The three other tetrahedral faces in each estimate are mixed, and the d estimate supports are disjoint. Any pure triangle has d disjoint tetrahedral estimates by adding each vertex on the opposite shore. Discard estimates touching erased coordinates and take majority. All seed triangle bits are now known, so fix a star gauge to obtain the initial edge vector.
+2. At each insertion subtract the known old edge bits from the raw reads in the new block. Choose gauges so the old chart is fixed and, on a paired insertion, its new cross edge has bit zero. The remaining raw reads are exactly graph-edge differences. From one reference variable to any other, find d edge-disjoint paths by unit-capacity flow. XOR the reads along each path and take surviving majority. At most one path is spoiled per corrupted/erased raw read for this variable, and the old subtraction is exact. The common switch can be fixed arbitrarily before continuing.
+
+These are finite sign certificates. They do not replace the common sections, arithmetic heights, or point realization in the BSD manuscript.
