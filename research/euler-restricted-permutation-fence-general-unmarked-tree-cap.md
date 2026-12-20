@@ -1,0 +1,15 @@
+# The no-unmarked repair law for any one-forbidden-cell permutation chart
+
+The [four-prime rook chart](https://github.com/eliottcassidy2000/math/blob/ba4b1834e1ae5b2f02f5c8b1f8394b09b65c4eba/research/gilbreath-restricted-fence-rook-spectrum-and-joint-tree-law.md) is the m=3 case of an (m+1)-mark permutation board with one forbidden assignment. There is one distinguished column and one distinguished mark that cannot be assigned to it. Join two admissible states by a transposition; call an edge unmarked if it moves neither of those two marks (i.e. neither the distinguished column's assignment nor the distinguished mark's carrier changes).
+
+Set f=(m−1)! and b=m². Freeze the carrier of the distinguished mark and the mark in the distinguished column. There are b such cells, each containing a full transposition graph on the remaining m−1 labels, of order f. Unmarked edges are exactly the edges inside those cells.
+
+**A spanning tree can have at most b(f−1) unmarked edges, and this is attained.** Restricting a tree to a cell gives a forest, with at most f−1 edges. Between adjacent cells on the m×m rook board there are exactly f distinct parallel moves, a perfect matching of their permutations: the transposition that moves the requested marked coordinate is uniquely determined by the full assignment, and its inverse returns that permutation. The rook board is connected. Pick a tree within each cell and any spanning tree of the rook board with one lift per chosen edge, attaining the bound. This explains the nine-edge cutoff when m=3 without diagonalizing the doubled chart.
+
+The **number** of spanning trees attaining the maximum is
+```
+τ(T_{m−1})^(m²) · f^(m²−1) · m^(2m−2) · (2m)^((m−1)²) / m²,
+```
+where T_k is the full permutation transposition graph on k labels and τ is the tree count. Equivalently, the last factors are the tree count of the ordinary m×m rook graph. For that formula the rook Laplacian is the sum of two K_m Laplacians; its nonzero eigenvalues are m with multiplicity 2m−2 and 2m with multiplicity (m−1)², and Kirchhoff divides by m². The factor f^(m²−1) preserves the parallel named lifts. Equality forces a tree in each cell plus a quotient tree, so this decomposition is bijective.
+
+For m=3 the formula gives the top coefficient of the [doubled rook tree law](https://github.com/eliottcassidy2000/math/blob/ba4b1834e1ae5b2f02f5c8b1f8394b09b65c4eba/research/gilbreath-restricted-fence-rook-spectrum-and-joint-tree-law.md). For m=4, f=6, each cell is K_{3,3} with 81 spanning trees; the maximum unmarked count is 80 on a 96-state chart and the number of trees attaining it is 55472649089376459063165037982612164761959815087915008. This general chart need not occur as a physical composite fence. It is a structural extension of the [named repair inventory](https://github.com/eliottcassidy2000/math/blob/6568c50c61d9da46db22d4d8c01a2d6b4b9590c4/research/euler-gilbreath-minimum-fence-high-edit-inventory-law.md), not a prime adjacency result.
