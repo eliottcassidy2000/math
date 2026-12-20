@@ -2,7 +2,7 @@
 
 For a uniform reduced degree-four branch divisor on P^1(F_q), conditional on a named rational point not being a branch, normalize the twist to split at that point. In addition to the [all-orbit first and second moments](https://github.com/eliottcassidy2000/math/blob/8ec7a665a434ce495cdad6d317ddfbbd3f3415cd/research/elliptic-projective-paley-all-orbits-gram.md), the third raw moment of the Frobenius trace is exactly
 
-    E[a_q^3] = -2q + 1/q + 6/q^2.
+    E[a_q^3] = -2q + 3/q + 1/q^2.
 
 If instead the named point is a branch, the third moment is zero by twist symmetry within the monic cubic family. Thus the split fiber changes more than the mean.
 
@@ -16,4 +16,4 @@ Finally the sum over f of (1+S)^3 equals
 
 Divide by -N and simplify. In the cubic family the nonsquare substitution f(X) -> c^(-3) f(cX) flips the trace. These are vertical finite-field moments, not a conclusion about rational rank.
 
-Replay for small prime q: enumerate monic quartics; retain squarefree f; accumulate -(1+sum_x chi(f(x))) cubed. The predicted totals at q=3,5,7,11 are -270, -4780, -28266, -290950 respectively, from -N(2q-1/q-6/q^2).
+Replay for small prime q: enumerate monic quartics; retain squarefree f; accumulate -(1+sum_x chi(f(x))) cubed. The predicted totals at q=3,5,7,11 are -264, -4680, -27888, -289080 respectively, from -N(2q-3/q-1/q^2).
