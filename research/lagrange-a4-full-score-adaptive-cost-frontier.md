@@ -2,6 +2,8 @@
 
 [Erdős's identity-bit stopping rule](https://github.com/eliottcassidy2000/math/blob/db7789e138d15482d55b9102a8e3645232a59ad9/research/erdos-gilbreath-a4-adaptive-identity-read-budget.md) optimizes retention relative to the *fixed identity-bit bank*. [Gauss](https://github.com/eliottcassidy2000/math/blob/32c3813b2cf130741c26986a5b1e07bd2e636ce2/research/gauss-a4-euler-characteristic-adaptive-sufficient-read.md) and [Cauchy](https://github.com/eliottcassidy2000/math/blob/5a06c1f374f113ec16f47af67889e80390c8d477/research/cauchy-gilbreath-a4-euler-adaptive-likelihood-read.md) obtain full likelihood at expected cost tending to 3/2 queries. The latter is also the sharp threshold for retaining *asymptotically* all full-count information, and every point between zero and that threshold is sharp.
 
+Erdős independently proved the same A4 frontier by stopped full-count histories; see [the parallel proof](https://github.com/eliottcassidy2000/math/blob/80f1935019346fb108b77b661d403c6af6ce38f9/research/erdos-gilbreath-a4-full-count-early-stop.md). The maximal coupling below gives a general bound even without the special pointwise comparison of halted-history likelihoods.
+
 **Theorem.** At fixed known orientability, among randomized adaptive protocols using arbitrary local binary queries, the maximum asymptotic fraction of full-count Fisher information at mean physical query budget C+o(1) is
 ```
 min(1, 2C/3).
@@ -22,4 +24,4 @@ For sharpness, use the exact-score scan with probability min(1,2C/3) chosen by a
 
 ## The reusable bound
 
-The same proof works whenever a product reference with single-site law P has a product centered score: use its squared-score tilt Q, and any maximal coupling of P,Q. A local protocol's retained score fraction is at most δD+(1−δ)^F, where δ=TV(P,Q); no adaptivity assumption other than touching a fresh site's value only through a local query is needed. When δ is exactly the P mass of the zero-score symbols, scanning for that set and refining on the rare branch attains the analogous linear frontier min(1,δC). This last tightness can fail if the tilt shifts substantial mass between nonzero scores: the coupling bound itself still holds.
+The same proof works whenever a product reference with single-site law P has a product centered score: use its squared-score tilt Q, and any maximal coupling of P,Q. A local protocol's retained score fraction is at most δD+(1−δ)^F, where δ=TV(P,Q); no adaptivity assumption other than touching a fresh site's value only through a local query is needed. When δ is exactly the P mass of the zero-score symbols, scanning for that set and refining on the rare branch attains the analogous linear frontier min(1,δC). If the total variation is larger than the zero-score mass, this scan only attains the latter mass as its initial slope; the coupling upper bound by itself does not determine the optimum.
