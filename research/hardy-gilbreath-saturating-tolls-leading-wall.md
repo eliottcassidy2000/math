@@ -57,3 +57,35 @@ function scan(N){
 const r=scan(150000);
 if(JSON.stringify(r)!==JSON.stringify({"oddPrimes":13847,"last":149993,"stats":[{"first":[317,2,1],"fails":13620,"max":19},{"first":[29,2,1],"fails":13839,"max":31},{"first":[3673,2,1],"fails":7564,"max":8},{"first":[74381,2,1],"fails":330,"max":3}]}))throw Error(JSON.stringify(r));
 ```
+
+
+## First three-bit obstruction: exactly one one-unit repair
+
+At endpoint 74,381 the normalized path bound is 2 and the actual apex is 1. A maximizing path from top column 3,730 has only one sibling toll exceeding 7: the cell at zero-based depth 1, column 3,729. The three consecutive primes 34,963, 34,981 and 35,023 give half-gaps 9 and 21, hence value 12 at that cell. Any one-cell repair must hit this maximizing path and must use a cell whose clip was not already exact, so this is the only candidate. Increasing that cell's lower toll to 8 makes the entire path upper bound 1. This is a named arithmetic input to a certificate, not evidence that every later obstruction has a one-cell repair.
+
+```js
+
+function primes(N){const S=new Uint8Array(N+1),p=[];
+ for(let j=2;j*j<=N;j++)if(!S[j])for(let k=j*j;k<=N;k+=j)S[k]=1;
+ for(let j=3;j<=N;j+=2)if(!S[j])p.push(j);
+ return p;
+}
+
+function detail(P,C=7){
+ const pp=primes(P), base=Int32Array.from(pp.slice(1),(x,i)=>(x-pp[i])/2-1),n=base.length,ix=(d,j)=>d*n-d*(d-1)/2+j;
+ function go(repair,tr){const a=base.slice(),u=base.slice(),M=tr?new Uint8Array(n*(n+1)/2):null;
+  for(let l=n,d=0;l>1;l--,d++)for(let j=0;j<l-1;j++){
+   const x=a[j],y=a[j+1],lx=Math.min(C,x)+Number(repair===ix(d,j)&&x>C),ly=Math.min(C,y)+Number(repair===ix(d,j+1)&&y>C),f=u[j]-ly,g=u[j+1]-lx;
+   if(M)M[ix(d+1,j)]=f>=g?((y>C)?2:0):1+((x>C)?2:0);
+   u[j]=Math.max(f,g);a[j]=Math.abs(x-y);
+  }
+  return [u[0],a[0],M];
+ }
+ const [upper,exact,M]=go(-1,true),W=[];
+ let j=0;for(let d=n-1;d>0;d--){const v=M[ix(d,j)],k=j+1-(v&1);if(v&2)W.push([d-1,k]);j+=v&1}
+ return {P,n,upper,exact,src:j, candidates:W.map(([d,j])=>[d,j,go(ix(d,j),false)[0]])};
+}
+
+const r=detail(74381);
+if(JSON.stringify(r)!==JSON.stringify({"P":74381,"n":7336,"upper":2,"exact":1,"src":3730,"candidates":[[1,3729,1]]}))throw Error(JSON.stringify(r));
+```
