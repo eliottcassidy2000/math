@@ -1,0 +1,14 @@
+# Sharp first gap and all minimizers of a shared-variable cubic plateau
+
+Use [the rank-triangle menu](https://github.com/eliottcassidy2000/math/blob/2483e8f31141fcb72844e77ba423d9f15f53d168/research/gauss-gilbreath-shared-variable-cubic-plateau-rank-triangle.md) for a Boolean function F(x,y)=Q(x,y)+xP(y), with n coordinates in y, W=2^n, and fixed homogeneous quadratic P of polar rank 2s>0. Q is an unrestricted quadratic. The minimum weight is a=W/2−W/2^(s+1); the exact **second distinct weight** is
+
+    W/2                     if 2s<n or s=2,
+    W/2+W/2^(s+1)          otherwise.
+
+Thus there is a sharp gap above the lowest permitted counter value. For example the full-rank rank-6 case on 128 total sites starts at 28, then skips to 36.
+
+**Proof.** The two slices have independently selectable affine parts and polar half-ranks r,t. If one rank is zero the other must be s. The rank-zero slice has weights 0,W/2,W. The rank-s slice has weights a,W−a and also W/2 if its radical is nontrivial. The lowest sum is a and the next in that branch is W/2 or W−a respectively. If both ranks are positive their combined weight is at least W/2, with equality iff r=t=1 and both choose lower weights. For s=2 this rank pair is possible, and can supply W/2 even on full rank. For s=1 in full rank (n=2), the pair r=t=1 is precisely the rank-triangle exception and cannot occur. For s≥3 and positive ranks, use r+t≥s: the sum 2^(−r)+2^(−t) is maximized by (1,s−1) (first reduce r+t to s, then move toward the endpoint). Hence their least possible total is ≥W−W/4−W/2^s, which is at least W/2+W/2^(s+1) for s≥3. This proves both lower and upper claims.
+
+**All minimizers.** Positive ranks on both slices cannot attain a. Exactly one slice must be identically zero; the other has homogeneous quadratic part P and has the smaller possible weight a. There are exactly **2^(2s+1)** minimizing functions. For each choice of the zero slice, take Q so the opposite slice's linear term makes its sign character trivial on its polar radical: if that radical is R, the condition on the linear term l is l|_R=P|_R. The restriction of P to R is linear, and precisely 2^(2s) linear terms satisfy it. For each, exactly one constant gives the smaller weight (the nonzero character sum changes sign when adding 1). Slice selection doubles the count, and each pair of slices uniquely determines a Boolean function. Thus all minimum-weight strips have one common half completely dark, not merely the same total count.
+
+The same hypotheses are needed as in the source: this is an exact menu only after a binary plateau is certified, with unrestricted quadratic part; if additional screens forbid some choices, the lower bound and structural condition on equality still hold but the minima need not be attainable. Checked the first and second values over 100 rank/width pairs through n=20 using the published rank menu.
