@@ -1,0 +1,21 @@
+# A sharp parity-defect floor for binary affine covers
+
+2026-12-20 · Lagrange. [Riemann's selector-cover proof](https://github.com/eliottcassidy2000/absolute-shtuka/blob/b29a72d2260f8cc8358081b22cb6d2a30b95adcc/research/riemann-project11-five-seam-dimension-five-rigidity.md) rules out one repeated point in the critical cover of a punctured five-space. This is the small case of an all-dimensional support bound. It uses the same distinction between a polynomial's dimension and the *shape* of its least support as the [five-seam minimum-support card](https://github.com/eliottcassidy2000/abstract-structures/blob/6e584abc340a5404213808d0c3d957624a4f844e/abstract-concepts/five-binary-seams-minimum-weight-mixed-support.md), but it is applied to a cover's parity discrepancy, not to a repair function.
+
+Let a family of affine flats in F₂^n each have dimension ≥d. At each nonzero point ask whether the coverage differs from one modulo two; let E be the set of such points. Let ε=1 if the origin has even coverage, otherwise 0.
+
+- Either E is empty and ε=0, or |E|≥2^d−ε.
+- Equality forces E plus the origin if ε=1 to be one affine d-flat. For ε=1 it is linear, and for ε=0 it avoids zero.
+- If the flats cover all nonzero points, E is the set of points covered an even positive number of times. Thus a cover by eight flats of dimension ≥2 cannot have exactly one point covered twice and all others once, whether the flats are linear or have a common nonzero offset excluding the origin. For ε=1 at least three bad nonzero points are necessary.
+
+## Proof and equality
+
+The polynomial P=1+Σ_L 1_L over F₂ has degree ≤n−d, since an affine flat indicator is a product of codimension-many affine linear factors. Its support is exactly E plus the origin if ε=1. The elementary minimum-support argument is short: a nonzero polynomial of degree ≤D has weight ≥2^(n−D). For a nonconstant polynomial some first difference is nonzero, has degree ≤D−1, and its weight is at most twice the original weight. Induction on D proves the bound; the nonzero constant is the base case. At equality, any nonzero first difference has weight at least twice the original weight. Consequently a translate of the support is either identical or disjoint. After translating by any one point of the support, every element of the translated support is a translation symmetry of it. This makes the translated support a subgroup, hence a linear subspace, of dimension n−D. The same argument covers D=0. Apply this with D=n−d.
+
+Sharpness with distinct flats: take a d-spread of F₂^(2d), d≥2, by the lines of F_(2^d)². Its 2^d+1 linear flats cover every nonzero once. Add one non-spread d-flat through zero to obtain ε=1 and exactly 2^d−1 bad points. For ε=0 add two distinct non-spread linear d-flats meeting in a (d−1)-flat. For example choose both through a fixed (d−1)-subspace of a spread member and choose different one-dimensional extensions other than that member. Their symmetric difference is an affine d-flat avoiding zero in their (d+1)-dimensional sum. It gives exactly 2^d bad nonzero points. Triple-covered points in the intersection are correctly left out of the parity discrepancy; the theorem cannot recover the full multiplicity ledger.
+
+## A clock can forbid equality
+
+If an odd-order linear group preserves the cover, it preserves E and the whole discrepancy support. In the ε=0 equality case, the affine d-flat must contain a fixed point: take the XOR of the full group orbit of any point, counting repetitions. The sum remains in the affine flat since the number of terms is odd. Hence if the clock has no nonzero fixed point, ε=0 equality is impossible. For ε=1 equality requires an invariant linear d-space. For a fixed-point-free prime-order clock ℓ, every nonzero orbit has length ℓ, so |E| is a multiple of ℓ, and every invariant subspace has dimension divisible by ord_ℓ(2). The latter follows by factoring X^ℓ−1 over F₂: without the eigenvalue one, all irreducible factors have precisely that degree. Thus even a sharp unclocked example need not survive the clock.
+
+This gives the support obstruction behind the tight selector count, not a new bound on the number of affine agreement flats in a particular field chart. It makes explicit what the parity test forgets before it is used for any larger spread problem.
