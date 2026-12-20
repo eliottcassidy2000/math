@@ -14,6 +14,8 @@ The full 918-chart replay gives counts at depths 1 through 8 (excluding R):
 
 The eight depth-seven survivors have no final named row. The minimum is therefore exactly 27, of density 27/512 in this fixed quotient. This joins the cycle/degree argument for selecting a low pivot, the previous QR parity domains for keeping named bits, and the code-equivalence catalog in place of a heuristic search around a witness.
 
+**Relaxed replay.** Replacing the single load check `ld[__builtin_ctz(x)]>=4` by `>=5` allows all five-name columns, using only [Parmenides's no-six proof](https://github.com/eliottcassidy2000/abstract-structures/blob/e002788f34bf8d5bb994b3af2b5196fb6bf615da/abstract-concepts/elliptic-five-erasure-all-eight-no-six-load.md). I ran all 918 classes again with this weaker cap. The totals are `40296 1968501 15048173 35385514 20468254 655849 8 0`. Thus exclusion does not depend on the five-load subcase argument.
+
 ## Reproduce
 
 Extract `Optimal codes and hulls/F2-dimension8/18_8_6.2` from the first-version ZIP linked above. The raw member's SHA256 is `68ee0fbcc581b20d3cd6436849b01ba0d1135ddf2ab7002618a3045dbaf66baf`. Convert its 918 matrices to eight decimal integers per line:
