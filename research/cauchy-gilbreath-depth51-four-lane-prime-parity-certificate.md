@@ -35,3 +35,14 @@ A surviving height 2 still requires a nonzero Lucas XOR on the even part at dept
 - [July figurate two-axis atlas](https://github.com/eliottcassidy2000/math/blob/49f8d28d1b500bbc4fe5dd2dac21e3884706ce79/04-computation/figurate_two_axes_macmini_S109.py): read binary addresses by their operation, not just their size. The exact factorization of 52 into binary steps gives four separate lanes and three moment tests per lane.
 - [September Collatz Sturmian parity exclusion](https://github.com/eliottcassidy2000/math/commit/6b805eed1613edaedd87965e2b1986390fa84f0e): a restriction on parity names is a different question from realizing a prescribed arithmetic orbit. Likewise this finite code classification does not assert that consecutive primes realize every allowed template.
 - [Curried Pascal atlas](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/curried-pascal-zero-defect-horizon.md): the proof keeps the whole zero-slice register, not only its final apex or its first dyadic return.
+
+## Complete weight enumerators and the half-gap convention
+
+[Parmenides](https://github.com/eliottcassidy2000/abstract-structures/blob/b45da3b73d0932a7a7f56d3f460d3ed976af873d/concepts/local-update-global-read/gilbreath-cap-six-period-64-twelve-parity-checks.md) independently obtains the same prime-color code and its dual distance. The full primal and dual weight polynomials follow directly from the four-lane split:
+```
+W(x) = [(1+6x²+x⁴)^4 + (4x+4x³)^4]^4,
+W_dual(x) = (1+6x⁸+x¹⁶)^4.
+```
+A lane either requires four even weight-four groups or four odd ones. A dual lane is a union of an even number of named groups, each of size four. Besides confirming distance 8 for the dual, these formulas count exactly 24 weight-eight vetoes. For example in an independent Bernoulli(p) color *model* the exact passing probability is (e^4+(1−e)^4)^4, with e=(1+(1−2p)^4)/2. Its expansion at p=1/2 is 2^(−12)[1+24(1−2p)^8+O((1−2p)^16)]. No independent-prime assumption is used in the code theorem.
+
+[Weil's thirteen-check version](https://github.com/eliottcassidy2000/math/blob/3e99e73a75ff3c15759906194b205ce0774c0735/research/weil-gilbreath-cap-six-height-two-exact-thirteen-parity-checks.md) is for **half-gap parity**, not prime colors. Indeed on the 64-ring the half-gap parity is Dε; D restricts to a two-to-one surjection ker D^52 → ker D^51, with the constant color flip its kernel. Thus 52 free bits for colors and 51 for half-gap parity describe the same condition in different coordinates.
