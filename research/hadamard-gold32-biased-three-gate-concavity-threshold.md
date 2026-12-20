@@ -1,0 +1,13 @@
+# The sharp activity threshold for balanced three-gate mean design
+
+[Hardy's three-bit switch](https://github.com/eliottcassidy2000/math/blob/444cdac1efef8a5f1d04f74d0f3a46e33f4da47b/research/hardy-three-bridge-gates-radius-capped-frontier.md) at q=2/3 is an all-dimensional boundary. For every dimension a balanced three-gate bank minimizes the mean when 0<q<=2/3, and it is the unique optimum type when q<2/3. No larger uniform interval is possible, because balance loses in dimension three for any q>2/3. The location of the first concavity failure in the pair-distance reward is already dimension three.
+
+Here q is the chance a coordinate is fixed, with both fixed values equally likely. Conditional on which coordinates are fixed, complementation exchanges the minimal and maximal gate costs. Exactly as in the [fair-activity mean proof](https://github.com/eliottcassidy2000/math/blob/2a4f03908082662d453622ba8846bee2ba7b6852/research/hadamard-gold32-three-gate-exact-mean-optimum.md), the expected detour is m q − (1/2) Σ f_q(d_ij), where f_q(d)=E|D_d| and D has steps −1,0,1 with probabilities q/2,1−q,q/2. Write P_j=Pr(D_j=0). Its increments are f_q(j+1)−f_q(j)=q P_j. It suffices to prove P_j is nonincreasing exactly when q<=2/3.
+
+The Fourier zero coefficient is P_j=E[X^j] for X=1−q+q cos Θ, Θ uniform on [0,2π]. For q<=1/2 the support is nonnegative, so monotonicity is immediate. For q>1/2 put r=2q−1. The density on (-r,1) is 1/(π sqrt((1−x)(x+r))). Every even-to-odd difference P_2k−P_(2k+1) is positive by integrating x^(2k)(1−x). For the odd-to-even differences, fold the negative half of the integral:
+    
+    P_(2k+1)−P_(2k+2) = ∫_0^1 x^(2k+1) G(x) dx.
+
+On (0,r), G equals (1−x)density(x) minus (1+x)density(−x), which is strictly negative since sqrt((1−x)/(r+x)) < sqrt((1+x)/(r−x)). On (r,1) the latter term is absent, so G is positive. Hence each of these differences is at least r^(2k)(P_1−P_2): multiplying by x^(2k) shrinks the negative part relative to that factor and expands the positive part. For k>0 the inequality is strict. Finally P_1−P_2=q(1−3q/2), giving the exact threshold. In particular at q=2/3 the reward has only one adjacent-increment tie, between steps 1→2 and 2→3.
+
+The reward is increasing for q<1, so splitting any constant column improves the mean. For nonconstant columns, each pair distance is m minus its complementary singleton count. Concavity then proves optimal balance. The case q>2/3 in dimension three compares distance profiles (2,2,2) and (1,2,3): the unbalanced bank wins exactly when f_q(3)−f_q(2)>f_q(2)−f_q(1), equivalently P_2>P_1. This proves sharpness without assuming additional elliptic charts.
