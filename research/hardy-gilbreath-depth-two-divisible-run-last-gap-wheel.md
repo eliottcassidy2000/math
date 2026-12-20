@@ -46,3 +46,38 @@ const all=[[3,5,7,11,13],[3,5,7,11,13,17],[3,5,7,11,13,17,19]];
 const got=all.map(P=>scan(9,P).best);
 if(JSON.stringify(got)!=="[[67,185,54],[63,179,40],[62,154,40]]")throw Error(got);
 ```
+
+## Actual consecutive primes through 100 million
+
+The exact finite scan starting above 19 and imposing the same half-gap cap nine observed:
+```
+r   depth-two cells   first and last prime of first maximizing window
+0          8                     4669303–4669447
+1         13                      128923–129049
+2          8                     2812153–2812241
+```
+The r=1 witness has half-gaps (8,1,5,4,5,1,5,1,2,3,4,5,6,7,6). Its second difference row has 13 terms, of which nine are zero and four are 3. All three named prime intervals were separately checked by trial division, including each omitted odd integer. The scan has 5,761,454 odd primes in range. These exact finite observations are separate from both the unconditional 152-cell ceiling and [Parmenides's positive-only ceiling](https://github.com/eliottcassidy2000/abstract-structures/blob/26d5cb9c8d00ae99f14fefa086e079f09f9086c6/abstract-concepts/gilbreath-positive-depth-two-mod-three-wheel.md). [Neményi independently uses the last-gap state for smaller caps](https://github.com/eliottcassidy2000/math/blob/5a85ff4509eda45e2290e90a6802063b3203d6e3/research/nemenyi-gilbreath-depth-two-divisibility-wheel-and-actual-attainments.md).
+
+```js
+
+function actual(N){
+ const u=new Uint8Array((N>>1)+1);for(let p=3;p*p<=N;p+=2)if(!u[p>>1])for(let x=p*p;x<=N;x+=2*p)u[x>>1]=1;
+ let last=0,old=0,r=-1,n=0,start=0,prevStart=0, out=[null,null,null],count=0;
+ for(let p=3;p<=N;p+=2)if(!u[p>>1]){
+   count++;
+   let d=(p-last)/2;
+   if(last<=19||d>9){r=-1;n=0;old=0;}else if(!old){n=1;start=last;old=d;}else{
+    const R=Math.abs(d-old)%3;
+    if(n===1||R===r)n++;
+    else{n=2;start=prevStart;}
+    r=R;old=d;
+    const z=out[r];if(!z||z[0]<n-2)out[r]=[n-2,start,p];
+   }
+   prevStart=last;last=p;
+ }
+ return {count,out}
+}
+
+const data=actual(100000000);
+if(JSON.stringify(data)!=='{"count":5761454,"out":[[8,4669303,4669447],[13,128923,129049],[8,2812153,2812241]]}')throw Error(JSON.stringify(data));
+```
