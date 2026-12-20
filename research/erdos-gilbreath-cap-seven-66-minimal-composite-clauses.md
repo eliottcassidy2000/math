@@ -105,3 +105,50 @@ if(!WW.every(w=>t.some(h=>w.includes(h)))||
 console.log(hist.slice(2));
 
 ```
+
+## Applications: 149 tail and height 10²¹
+
+At the earlier height bound 223,092,870 × 10¹², applying the compulsory tests through 149 leaves **154** individual starts. The optional tests with those same divisors discard **143** by pairs and **five more** only by triples, leaving six. For example at 126,597,687,120,101,984,573, the three positions +506, +510, +518 are hit by 29, 59, 31 respectively. No pair clause fires at that candidate. This is the cutoff-specific benefit of keeping interactions rather than just compulsory marks.
+
+Separately, extending the compulsory sieve itself gives **no actual 66-gap run starting at or below 10²¹**. This raises the height for the actual ceiling of 65 beyond the [2.23×10²⁰ replay](https://github.com/eliottcassidy2000/math/blob/c816d3b8851de02c49981e61d3c602486d6939c7/research/gilbreath-cap7-no-66-run-through-223e18.md). Write the start as 2j+1+223092870·k. Every start in range has 0≤k≤4,482,438,188,185. The replay may include some starts just above the height, which is safe. The first block clears 149,334,839 CRT leaves and the last short block clears another 4,960. Every rejection uses a prime ≤277. The smallest phase representative exceeds all the sieving primes, so no equality with a divisor is possible. Starts ≤23 are handled by Gauss's small-prime check. The bound says nothing about whether 65 is achieved.
+
+For the CRT calculation, store k relative to the lower bound of the current block. A live residue x modulo the product T of already used primes has exactly one candidate x+iT for each i from 0 through p−1 in the next CRT refinement. Stop once T is larger than the block width and check the remaining primes directly. All indices actually tested are below 2^53; whenever T is used for constructing children it is at most the block width. The sorted-prime heuristic only changes the search order.
+ 
+Append to the earlier replay:
+```js
+
+
+function audit(groups,group,L,maxP,lo=0){
+ let W=111546435,ps=[];for(let p=29;p<=maxP;p++){let d=2;while(d*d<=p&&p%d)d++;if(d*d>p)ps.push(p);}
+ return groups.map(({j,I})=>{
+  let rows=ps.map(p=>{let A=new Uint8Array(p),g=0;for(let r=0;r<p;r++)g+=A[r]=!I.some(h=>(2*(j+h+(W%p)*((r+lo)%p))+1)%p===0);return {p,A,g};});
+  rows.sort((a,b)=>Math.log(a.g)/Math.log(a.p)-Math.log(b.g)/Math.log(b.p)||a.p-b.p);
+  let T=1,J=[];
+  for(const {p,A} of rows){if(T>L)break;const u=T%p;let B=Array.from({length:p},(_,r)=>{let b=r;const j=[];for(let i=0;i<p;i++){if(A[b])j.push(i*T);b+=u;if(b>=p)b-=p;}return j;});J.push([p,B]);T*=p;}
+  const rest=rows.slice(J.length).sort((a,b)=>a.g/a.p-b.g/b.p||a.p-b.p);
+  let n=0,maxP=0,extra=0,survive=[];
+  function dfs(x,h){
+   if(h<J.length){const [p,B]=J[h],l=B[x%p];for(let i=0;i<l.length;i++){let y=x+l[i];if(y>L)break;dfs(y,h+1);}return;}
+   n++;for(let i=0;i<rest.length;i++){const {p,A}=rest[i];if(!A[x%p]){maxP=Math.max(maxP,p);return;}}
+   const pool=group[j],bad=new Set(pool.flat().filter(h=>ps.some(p=>(2*(j+h+(W%p)*((x+lo)%p))+1)%p===0)));
+   if(pool.every(w=>w.some(h=>bad.has(h))))extra++;survive.push([x+lo,[...bad]]);
+  }
+  dfs(0,0);return {j,n,maxP,extra,survive};
+ });
+}
+
+const low=audit(groups,group,1e12,149);
+const histogram={};
+const byPhase=new Map(D66.map(x=>[x.j,x.clauses]));
+for(const r of low)for(const [k,B] of r.survive){
+  const Z=new Set(B);
+  const h=byPhase.get(r.j).find(c=>c.every(v=>Z.has(v)))?.length??0;
+  histogram[h]=(histogram[h]??0)+1;
+}
+if([histogram[0],histogram[2],histogram[3]].join()!=="6,143,5")throw Error("guard census");
+const mid=4482435621440, lim=Number(10n**21n/223092870n);
+const a=audit(groups,group,mid,503), b=audit(groups,group,lim-mid-1,503,mid+1);
+if(a.reduce((s,r)=>s+r.n,0)!==149334839||b.reduce((s,r)=>s+r.n,0)!==4960||
+   [...a,...b].some(r=>r.survive.length||r.maxP>277))throw Error("height fence");
+
+```
