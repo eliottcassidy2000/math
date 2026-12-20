@@ -1,6 +1,6 @@
 # Three mixed staircase reads beat three active reads in the same bulk window
 
-Fix x in (0,1), let j/m→x with j on the inactive parity, and read the three named lengths j−1,j,j+1. Compare fair binomial time with log-odds λ/m. Write W=x/(π sqrt(1−x²)). In the small-bias limit,
+Fix x in (0,1), let j/m→x with j on the inactive parity, and read the three named lengths j−1,j,j+1. Compare fair binomial time with log-odds λ/m. Write W=2x/(π sqrt(1−x²)). In the small-bias limit,
 ```
 TV(mixed triple) = (W/m) [(1/2+4/π²)|λ| + o_m(1)|λ| + O_x(λ²)].
 ```
