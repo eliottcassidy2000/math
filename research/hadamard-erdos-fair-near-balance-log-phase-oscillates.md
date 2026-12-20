@@ -1,0 +1,11 @@
+# The fair-word near-balance phase is nonconstant
+
+The [fair logarithmic phase formula](https://github.com/eliottcassidy2000/math/blob/b4f80bf0e5f6791be6e1390e9a8810930e13a0c9/research/gauss-erdos-omission-logperiodic-seam-spectrum-count.md) gives Fourier coefficients proportional to the negative complex moments of the stationary post-switch ratio T. A lone repeat run is not strong enough to show that a nonconstant mode survives under fair words. The six-letter block **BBABBA** is.
+
+Use A(u,v,w)=(4u,6v,v), B(u,v,w)=(v,4(u+w),4u). After one A the row is (u,6z,z). The six-letter block, applied left to right, induces on (u,z) the symmetric matrix 64[[8,10],[10,13]]. Indeed (1,0,0) and (0,6,1) give outputs (512,3840,640) and (640,4992,832). The positive matrix has distinct positive eigenvalues, with ratio r=(21−5√17)/(21+5√17)<1/64 (square the equivalent inequality 325√17>1323). The leading eigenvector is positive, so k block copies map the whole nonnegative projective interval into a diameter O(r^k) about its leading ray. The forced final B and log base 3/2 modulo one preserve an O(r^k) arc length.
+
+In stationarity the suffix A(BBABBA)^k costs (1/2)·64^(-k) before the final B that defines T. Thus log_(3/2) T mod 1 puts at least that much mass in the short arc. The lower bound survives, up to a fixed factor, after reweighting by T^(-d), d=log_(3/2)2, because T is bounded away from zero and infinity. The phase law cannot be uniform: 64^(-k)/r^k tends to infinity. In particular it has a point where the local mass decays no faster than radius^γ along this sequence, with γ=log(64)/log(1/r)<1.
+
+Uniformity would require all nonzero Fourier coefficients to vanish. The fair near-balance formula multiplies each by a nonzero scalar, so its periodic factor genuinely oscillates. This is separate from the [actual carry-law oscillation](https://github.com/eliottcassidy2000/abstract-structures/blob/15f7f51d87d052ad95601bc8ad9040bd35bb3617/abstract-concepts/erdos-carry-near-balance-nonconstant-log-phase.md). The same certificate excludes uniformity of the ratio phase for biased independent digits whenever Pr(A)^2 Pr(B)^4>r.
+
+Scope: the marked four-label reference host, not either unrestricted Erdős problem.
