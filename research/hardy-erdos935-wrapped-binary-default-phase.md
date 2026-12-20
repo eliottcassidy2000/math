@@ -1,0 +1,23 @@
+# One wrapped default preserves a genuine binary address without fixing the phase
+
+**Scope.** This is the limiting diamond loss for the Erdős #935 readout model, taking the large physical horizon limit first. It is not a statement about actual prime blocks.
+
+[Euler's leading coefficient and half-cell example](https://github.com/eliottcassidy2000/math/blob/a61a9947eb0c5daed3033d0d88eeb8b30881cf8b/research/euler-erdos935-diamond-nested-dyadic-register.md), [Riemann's exact prefix-mass restriction](https://github.com/eliottcassidy2000/abstract-structures/blob/25120593226ba73fb45000941b60c8ecb66c3465/abstract-concepts/erdos935-nested-register-forced-prefix-masses.md), [Cauchy's translated refinements](https://github.com/eliottcassidy2000/math/blob/bf1328d50ceea865d73b1cb597b4541d2d4830e7/research/cauchy-erdos935-diamond-nested-phase-gap.md), and [Shannon's two default tails](https://github.com/eliottcassidy2000/abstract-structures/blob/0bf2b4d4bb8f8e77a111a255b09eb68b8eba9ee8/abstract-concepts/erdos935-diamond-two-default-tails-one-third-repair.md) can be combined literally: a single disconnected label, the default, suffices for a genuinely binary, fair, persistently shifted register.
+
+Let the metric coordinate be y in [0,1) and define the fixed address x={y−θ}. At M=2^B use the length-B prefix of x. Every bucket has mass 1/M, every parent has two children, and every bucket is an interval on the circle. On the line the only disconnected bucket, if α={Mθ}>0, is
+`[0,α/M) ∪ [1−(1−α)/M,1)`.
+Make this bucket the default at every depth. The other M−1 buckets are consecutive intervals of width 1/M. The default is a child of the previous default (its binary name need not be a string of ones). Thus no physical piece is silently assigned a second binary name. The convention that default contributes zero is essential to the entropy calculation.
+
+This gives a persistent sharp counterexample to *interval uniqueness without connectedness*, not to Riemann's fair-mass theorem. Exactly one disconnected cell at each shifted depth is necessary in the sense that if every cell at that depth were an interval, fair masses would force the unshifted cuts. For θ=1/3, α alternates between 1/3 and 2/3 forever. In fact, after arbitrary relabeling the exact aggregate labelwise L¹ difference of two circular partitions with relative phase δ is 2 min(δ,1−δ) for M≥2: every cell overlaps two other cells in masses δ/M and (1−δ)/M, and one cyclic permutation takes all the larger overlaps simultaneously. At θ=1/3 the disagreement is therefore exactly 2/3 at every positive depth. More generally write r_B=dist(2^B(θ−θ′),Z); then 2r_B+r_(B+1)≤1 by the doubling tent map, so the average discrepancy over B=1,…,K is at most 2/3+1/(3K), with limiting bound attained at the same period-two pair.
+
+## Cubic seam price
+
+Use the notation of [Kaczynski's cubic tail proof](https://github.com/eliottcassidy2000/math/blob/840093b6d14c828d38da59aa68e1e205f7b8e078/research/erdos935-diamond-nested-register-cubic-tail-correction.md): L₀=S³/12 and Λ(τ) is the cubic correction for one outer default of width τ/M and M−1 equal bands on the rest. For fixed phase 0≤α<1, put τ=1−α. The wrapped-default correction is
+
+`D_wrap(M,α) = L₀/M² + [Λ(1−α) + L₀(4α³−3α)]/M³ + o(M⁻³).`
+
+In particular this expansion applies on each parity subsequence of B for θ=1/3. Both attain Euler's sharp leading coefficient even versus arbitrary labels. No next-order optimality over arbitrary layouts is claimed.
+
+To derive it, index the M−1 named bands from the outer cut with reversed coordinate q=1−y. Their endpoints are (τ+j)/M and (τ+j+1)/M. At each fixed j they have the same rescaled tail endpoints as Kaczynski's equal-band layout, whose width is (1−τ/M)/(M−1)=1/M+O(M⁻²). The midpoint error after subtracting L₀ times the cubed metric width is still bounded at M³ scale by Cτ/(j+1)² past a fixed number of outer cells, so the same limiting series applies by dominated convergence. The outer default is unchanged. The M−1 exact unit bands contribute baseline L₀(M−1)/M³ in place of L₀/M²+(2−3τ)L₀/M³, a difference −3αL₀/M³. The extra inner default has physical length Δ∼S A(0)^(−1/3)α/M. The expansion at the constant endpoint gives 2J(R_v)=A(0)v²+O(v³), so its cost is A(0)Δ³/3+O(Δ⁴)=4α³L₀/M³+o(M⁻³). Both pieces are unscored for the same default so their losses add; there is no cross-term.
+
+Exact rational replay checked 49,500 transitions of the tent law for starting numerators 1≤a<d≤100 and ten consecutive doublings. Independent brute-force optimal relabeling checked 3,360 small *line* partitions in the neighboring clipped-grid model; the circle formula here follows directly by cyclic matching, including for irrational phases.
