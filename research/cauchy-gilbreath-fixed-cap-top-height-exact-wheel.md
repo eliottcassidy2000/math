@@ -63,3 +63,9 @@ At the step from 2A−1 to 2A (A≥2 a power of two), the wheel modulus does not
 ∏_(A+1 < p ≤ 2A+1, p prime) min(p−1,2p−2−(2A−1)).
 ```
 At depth 15 to 16 this is 5·9·16=720: the same wheel of size 255255 goes from 720 cap classes to 1. This is a CRT census, not a prime-window frequency.
+
+## Ambient versus attained cap at height H−2
+
+For an **ambient** bound H≡1 mod 3, at every depth n≥2 the positive half-gap words reaching H−2 and passing mod 3 have actual maximum exactly H−1. Actual maximum below H−1 cannot produce that height, because the first differences are at most H−3. Actual maximum H is impossible by the [attained-cap mod-3 classification](https://github.com/eliottcassidy2000/math/blob/3a33d3f41895cab2fd0fbd53559d8b8e3b4ebb2b/research/lagrange-gilbreath-near-top-cycle-walk-mod-three.md). Conversely, if the maximum is H−1, then H−2 is precisely its top possible height. Thus the entire two-run formula transfers with cap H−1: the last all-prime-admissible depth in this ambient class is exactly D(H−1), not D(H).
+
+This reconciles the attained-cap depth-two exclusion with [the modular ambient-cap cutoffs](https://github.com/eliottcassidy2000/abstract-structures/blob/efaeb2351b5bb7196ba4144b670178dc0a7283f2/abstract-concepts/gilbreath-unit-loss-mod15-permanent-early-cutoff.md). Those witnesses use maximum H−1. The transfer also handles H≡1 mod 15, outside that early-cutoff table: for ambient H=106, the last admissible depth at height 104 is 10, and for H=211 the last at height 209 is 8. These are template cutoffs; attainment as consecutive primes remains conditional.
