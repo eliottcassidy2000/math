@@ -33,6 +33,10 @@ With c=0 and fixed m, inclusion-exclusion reduces the remaining optimization to 
 
 The comparison with the [4/3 stochastic retraction](https://github.com/eliottcassidy2000/math/blob/ea923a530ecbf18e37b7871491354928a61c6884/research/elliptic-gold32-condorcet-retraction-sharp-4over3.md) is structural, not an identity of models: in both, an average or zero-defect optimum need not minimize risk. Here a single named statistic, the least singleton count, controls the support edge of the distribution.
 
+## The same shape optimizes the constrained mean
+
+[Hadamard’s exact mean formula](https://github.com/eliottcassidy2000/math/blob/2a4f03908082662d453622ba8846bee2ba7b6852/research/hadamard-gold32-three-gate-exact-mean-optimum.md) is m/2 minus one half of the sum of a strictly increasing, discretely strictly concave function of the three pairwise distances. Removing a common column as above increases two distances, and once c=0 those distances are m−a, m−b, m−d. The same balancing step now improves the concave sum rather than decreasing a convex sum. Hence the indicated triple also **uniquely minimizes the mean under every radius cap**. This constrained equivalence does not imply stochastic dominance at the other thresholds.
+
 ## Small exhaustive replay
 
 Check every shape through dimension 15 and calculate the radius from all feasible counts of changes from the singleton assignment. Numerators for zero-detour probability are compared as integers on denominator 4^m.
