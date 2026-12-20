@@ -28,3 +28,18 @@ The collision impossibility holds as well at smaller p≡3 mod4, so the two stat
 The table is a direct finite replay: for each row and each h mod p, enumerate X and reject when any argument is in {m² mod p:0≤m<p}. Among 1≤h≤11, p=3 leaves only 3,6,9; p=5 rejects 6,9 and p=7 rejects 3. At h=12 the small tests pass and 4h+5=53. If h≤−2, |4h+5| is positive and congruent to 3 mod 4, so it has a prime divisor 3 mod 4. The case h=−1 fails mod 3. This proves the signed minimum. For infinitely many solutions let M be four times the product of the eight small primes, take k≡1 mod φ(M), k>0, and put h=(53^k−5)/4. This h is 12 in every named small-prime residue, and 4h+5 has only prime factor 53, of class 1 mod 4.
 
 Archive links: [Paley local trace versus rank](https://github.com/eliottcassidy2000/math/blob/aa5eebc22549793039b1d5b3fae94607897665f5/research/shannon-paley-elliptic-full-card-rank-blindness.md), [named square-class comparison](https://github.com/eliottcassidy2000/math/commit/0c5b1740a34a2fa5e6d9c124aa0fe45beaccdc33), and [compatibility of gluing charts](https://github.com/eliottcassidy2000/math/commit/9f052ff5326c397f2ad4acab752b682d805f5923). The large-prime obstruction is precisely two opposite demands attached to the same marked vertex. None of this asserts actual consecutive-prime realization.
+
+## The exact second moment of phase mass over shifts
+
+Let A be the first two-nonsquare set, with a=|A|, and let N_h count the allowed X for h mod p, without screening out shifts of zero mass. It is the overlap of A with a translate of the nonzero nonsquares C. For p≡3 mod 4, with h uniform in F_p,
+```
+E N_h  = a(p−1)/(2p),
+Var N_h = a(p−a)(p+1)/(4p²).
+```
+For p≡1 mod 4 the same variance acquires the correction
+```
+(1/(2p)) Σ_(x≠y in A) χ(x−y).
+```
+That signed read is twice the excess of Paley graph edges over nonedges in A. In the tournament case it vanishes automatically, from pairing the arc with its reverse.
+
+Indeed, for d≠0 the number of x with x,x+d in C is [p−3+χ(d)+χ(−d)]/4. Expand the two nonsquare indicators, deleting x=0,−d, then use the quadratic character sum. Since 8h runs over the field, the first moment counts the a choices in A and |C| choices in each translate. The second moment counts a diagonal copies of |C| and an off-diagonal translate overlap for each ordered pair in A. Subtracting the square of the mean gives the formulas above. In particular, at p≡3 mod 4 the standard deviation is asymptotic to √(3p)/8, despite the exact phase count at each named h reading an elliptic trace. This is a second moment of a finite wheel only, not a distribution statement for actual prime starts. [Riemann independently found the exact shift criterion](https://github.com/eliottcassidy2000/math/blob/12fc97a65d93fa07ea0de95e8b771cb94b711729/research/riemann-gilbreath-elliptic-joint-ramp-shift-classification.md).
