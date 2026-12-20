@@ -38,3 +38,13 @@ The radius calculation uses the same [distance-to-a-face law](https://github.com
 ### The same bank minimizes mean under the cap
 
 [Hadamard's expectation formula](https://github.com/eliottcassidy2000/math/blob/2a4f03908082662d453622ba8846bee2ba7b6852/research/hadamard-gold32-three-gate-exact-mean-optimum.md) is (m/2-\tfrac12\sum_{i<j}f(d_{ij})) for the expected *extra swaps*, with (f(t)=t\binom{2t}{t}/4^t) and (d_{ij}) the gate distances. Splitting a constant strictly increases two distances and meets the same cap, so again no optimum uses constants. Then (d_{ij}=m-n_k), and strict discrete concavity of f gives exactly the same constrained balancing rule. Insert the three distances (m-a^*,m-b^*,m-c^*) to obtain the exact minimum mean at every radius cap. This does not imply other tail probabilities are jointly minimized.
+
+### Arbitrary fixing probabilities: the zero-risk frontier stays, but the mean separates
+
+Suppose each coordinate is fixed with probability q in (0,1), with fair conditional sign, independently. Under the same worst-case cap the **zero-detour-optimal bank is unchanged**. In its failure formula replace 3/4 by A=1−q/2, 1/2 by B=1−q and 3/2 by A/B. Indeed a constant column still kills any compatible set with probability q/2, as does a split column only if it sees a single shared bit. The pair and triple terms in inclusion-exclusion are respectively B^m(A/B)^(n_i) and B^m. Strict convexity again gives the same constrained balancing rule.
+
+The fair-fixing mean conclusion, however, no longer holds for all q. Write f_q(t) for the expected absolute position of the lazy walk after t increments, with probabilities q/2,q/2,1−q of +1,−1,0. Its increment is q·Pr(the walk is at zero after t steps). On three bits the balanced type (1,1,1) has pair distances (2,2,2), whereas (0,1,2) has (1,2,3). Their difference in the sums of f_q is
+```
+f_q(1)+f_q(3)−2f_q(2) = q²(3q/2−1).
+```
+The expected extra swaps are qm minus half that sum. The balanced bank therefore minimizes the mean for q<2/3, both tie at q=2/3, and the unbalanced bank strictly wins for q>2/3 (and still has the smaller worst case). These are the only two types without constant columns, up to relabeling; splitting a constant strictly improves the mean for q in (0,1) because f_q is strictly increasing. Thus the crossover is the exact three-bit mean optimum, not just a counterexample. It contrasts with [Parmenides's all-q tail reversal](https://github.com/eliottcassidy2000/abstract-structures/blob/daf6ef39cfc287f3452d4f40ba14e40ba3a9f09a/abstract-concepts/four-bit-three-gate-detour-arbitrary-activity.md), which keeps the first and far tails separate.
