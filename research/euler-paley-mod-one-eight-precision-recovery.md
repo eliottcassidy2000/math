@@ -1,0 +1,13 @@
+# Deeper binary precision restores the Paley support at primes 1 mod 8
+
+The [marked parity decoder](https://github.com/eliottcassidy2000/math/blob/74f8193703dc349d9dcca8c63f1176fac57eefa2/research/hadamard-gilbreath-paley-autocorrelation-parity-decoder.md) gives equal-size collisions at raw parity when p≡1 mod 8. These collisions do not persist indefinitely. Let v=v₂((p−1)/4). For a centered symmetric binary support of known size, knowing the entire raw second-moment vector modulo **2^(2v+1)** suffices to recover the support. This is a uniform sufficient precision, not a claim of minimality.
+
+## Split first, then divide
+
+Recenter the support and write A,C for its indicator and the nonsquare indicator in the integral cyclic group ring on p sites. Both are symmetric, so the raw second-moment vector is R=A²C² under cyclic convolution. Split the cyclic group ring over the integers O of a finite unramified extension of Q₂ containing the p-th roots of unity. Such an extension is obtained by taking a finite residue field with multiplicative order divisible by p and lifting its roots of unity. The Fourier transform and its inverse preserve integrality: p is odd and all entries of the transform are units. Congruence modulo a power of 2 is therefore equivalent to congruence at every Fourier coordinate.
+
+At each nontrivial coordinate the nonsquare packet has one of the two Gaussian periods c,q. Their sum is −1 and product is (1−p)/4. For completeness, with quadratic character χ and a primitive p-th root ζ, c+q=−1 and q−c=Σχ(x)ζ^x. The square of this last sum is χ(−1)p: its product with the sum using ζ^−x equals p, by grouping x=uy over y≠0 in the double sum and summing ζ^((u−1)y). For p≡1 mod 8 one has χ(−1)=1. Thus precisely one period is a unit and the other has 2-adic valuation v; the same alternatives occur under multiplying a nontrivial Fourier index by a square or nonsquare.
+
+Divide each nontrivial coordinate of R by its known C² coordinate. A coordinate loses either zero or 2v bits of precision, leaving at least one bit everywhere. The trivial coordinate of A² is its known size squared. Invert Fourier modulo 2 to recover A². Over F₂ squaring is the permutation i↦2i, so it recovers A coefficientwise.
+
+For p=17 or 41 this gives modulus 8; at p=97 it gives modulus 64. The operation keeps the two comparison eigenspaces marked until after division, as in the [integral comparison atlas](https://github.com/eliottcassidy2000/abstract-structures/blob/main/cards/kaczynski-observation-gluing-atlas.md). This is only a statement about finite-wheel observables, not prime adjacency or elliptic rational rank.
