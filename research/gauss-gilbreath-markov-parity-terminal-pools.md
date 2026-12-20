@@ -25,3 +25,12 @@ Let S be the high-row submask set of m−1 and w=|S|=2^popcount(m−1) as in the
     E(Y_0 | D) = ρ^(KL−(K−1)w/2) (2a/(1+a²))^(K−1) · 1[all D_j=+1].
 
 Consequently replacing Y_0 by an independent fair sign costs exactly |ρ|^(KL)/2 in total variation, and D has the stated product law. For the submask set, adjacent paired rows differ by 2^v₂(m−1), so L=2^v₂(m−1)·w/2. This gives distinct roles for population and geometry: two row counts with the same popcount have identical D_j laws, but potentially very different exceptional-context bias due to row separation.
+
+## If the residue signs, rather than the gap signs, are Markov
+
+The distinction matters since a gap sign is exactly X_i X_(i+1) for the mod-4 residue signs of consecutive odd primes. If the residue model is the preceding symmetric Markov chain, the gap signs are the independent innovations themselves. In this model write Y for the K inverse-Pascal gap pool signs, μ=ρ^w, ν=ρ^(n−Kw), and h=X_0 X_n for the observed endpoint product. For |ρ|<1, their exact conditional law is
+
+    Pr(Y=y | X_0,X_n)
+     = [ ∏_j (1+μ y_j)/2 ] · (1+hν∏_j y_j)/(1+hρ^n).
+
+The pool innovations and all unselected innovations are independent. Their products have means μ and ν, respectively, and the endpoint sign product is the product of both groups. This gives the formula directly, including the correct registration of the endpoint label. In the dense case Kw=n, ν=1, so this is exactly the product law conditioned on one parity slice ∏y_j=h. For sparse aligned pools the tilt is softer and the graph endpoint product is not automatically the pooled apex. This is an exact conditional benchmark for the symmetric Markov residue law; compare [the arbitrary positive Markov tail bound](hadamard-gilbreath-dyadic-derivative-endpoint-mode.md) and [the prime endpoint census](lagrange-gilbreath-terminal-prime-parity-endpoint-conditioned.md).
