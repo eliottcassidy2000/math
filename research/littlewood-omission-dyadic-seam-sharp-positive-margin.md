@@ -26,3 +26,15 @@ At h>=6, absorb the first h-6 steps into the incoming row; the two h=6 columns g
 ## Transfer test
 
 The late run is a *quantitative* memory effect: a nonzero unmatched coordinate survives while its share of the packet shrinks by 2/3 per repeat. In the [marked Gilbreath atlas](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/dyadic-first-odd-height-beyond-the-direction-bit.md), an entire direction word can hide the higher bit even for consecutive primes. A shared direction language would therefore not, by itself, transplant this margin proof. A useful test would exhibit a marked integer comparison packet for prime gaps whose nonzero unresolved coordinate retains a lower bound in *absolute* scale under repeats; that is not supplied by the present stochastic carry model. No Erdős or Gilbreath conjecture is resolved here.
+
+## All fixed ranks, not just the nearest miss
+
+Simultaneous [middle-coordinate analysis](https://github.com/eliottcassidy2000/math/blob/b9cada8995c95b1a149f7222ce1cca1d53c3307c/research/shannon-erdos-omission-sharp-near-balance-dyadic-gap.md) finds the same first address and the runner-up under a related normalization. The suffix reduction gives the whole low-margin spectrum with multiplicity. Compare positive margins to the threshold 4 y/(5/3+8 y), with y=R (2/3)^(L-1) and R fixed. Once L is large enough that the threshold is below 4/23, all passing words must have a terminal repeat run followed by a single switch. Every possible initial word P of length k>=1 ending in B, with positive finite t(P), contributes exactly one candidate P A^(L-k-1) B. Its score passes iff
+
+    tau(P) = (3/2)^k t(P) <= R.
+
+This is independent of L, and t(P)>=1/10 bounds k by log_(3/2)(10R); taking L at least two greater than that bound ensures every qualifying prefix fits. Multiplicities are those of the marked prefixes, not those of distinct scores. In particular, the number N(R) of these limiting low-score addresses grows as
+
+    N(R) = Theta(R^(log(2)/log(3/2)))  as R -> infinity.
+
+For the upper bound count at most 3*2^k prefixes at each possible length. For the lower bound, among length-k prefixes choose marked start D and first letter B, fix the last letter B, and leave the middle k-2 letters free. All stay positive in the invariant region, hence t<=3/2, and all qualify when (3/2)^(k+1)<=R. Choose the largest such k. This is a counting law for increasingly generous normalized-score tolerances, not the geometric tube law for the set of exactly balanced seam locations.
