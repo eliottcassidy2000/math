@@ -34,3 +34,21 @@ Proof: in the double integral first put u=v+3δw, then t=w/[1+κ(u−3δw)]. Inv
               φ((u−3δt)/(1+3κδt)) /(1+3κδt)² dt.
 ```
 For h=3δt, expand the smooth expression in h. The coefficient of h^j in A(u)(1+κh)^(-2)φ((u−h)/(1+κh)) is (−1)^j D_u^j[A(u)^(j+1)φ(u)]/j!. This follows by Taylor-expanding φ at u, using the shift −h A(u)/(1+κh), and comparing binomial coefficients with Leibniz's formula. Then integrate t^j against q−t/2, giving 2^(j+1)q^(j+2)/[(j+1)(j+2)]. Integration by parts in the distribution sense, and q=Q*/8, give the claimed coefficient. Everything expanded is smooth on a common bounded u,t region and the Taylor error is uniform there. The term D^j(Q*^(j+2)) for j≥1 is the (j−1)-th derivative of an atomic measure; the seam is automatically included for tests supported across it.
+
+## A hard phase interval: endpoint terms without smoothing
+
+Hadamard's and Erdős's independent [all-order interior formulas](https://github.com/eliottcassidy2000/math/blob/93843f63141466bc970e3956dca78cd3618b70a6/research/hadamard-ferrers-weak-all-order-jump-law.md) ([Erdős](https://github.com/eliottcassidy2000/math/blob/d599fa0016219f8259663a77551e49350a54c818/research/erdos-ferrers-quantile-jump-layer-averaged-measure.md)) suggest separating an actual hard endpoint from a smooth test crossing the seam. For fixed ternary-grid endpoints l<r (including l=1/3, r=1), put h=3δt and define
+```
+B(v) = 4 A(v) ∫_0^(2q(v)) (q(v)−t/2)/(1+κh)^2 dt,
+E(b) = 4 A(b)^2 ∫_0^(2q(b+)) (q(b+)−t/2)
+                         h(1+κh/2)/(1+κh)^2 dt.
+```
+Then ∫_[l,r] H = ∫_[l,r] B + E(r)−E(l) + O(δ^(1+β)), with the slope kept exact in all three terms. For the full phase, the boundary heights are Q*(1+)=7/9 and Q*(1/3+)=7/72. The endpoint term starts as
+```
+E(b) = δ A(b)^2 Q*(b+)^3/64
+       − (3/1024) κ δ² A(b)^2 Q*(b+)^4
+       + O(κ²δ³).
+```
+The box test shifts the cut at each endpoint to the right; neither endpoint uses the left-hand height, and a separate wrap correction is not added again.
+
+To prove it, insert the indicator of [l,r] into the exact pullback. At fixed t its u-domain is [l+hA(l),r+hA(r)], so split it into the fixed bulk and two signed right-hand strips. At a fixed ternary-grid endpoint b, q(u)=q(b+)+O((u−b)^β) from the right: renormalize in the adjacent ternary cell and use the first-digit power bound at the origin. The strip length is O(δ), so the positive-part Lipschitz inequality gives O(δ^(1+β)) after integration. With q frozen, the integral of A(u) across the strip is exactly A(b)^2 h(1+κh/2). The expansion shown follows from the triangular moments at orders one and two. This is a phase-integral estimate; the hard endpoints do not require testing a distribution against a discontinuous function.
