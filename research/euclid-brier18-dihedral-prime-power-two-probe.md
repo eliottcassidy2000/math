@@ -54,3 +54,9 @@ if(seen.size!==1920||good!==1920||oneProbe!==1520||countsPair!==768)throw Error(
 console.log({classes:seen.size,good,oneProbe,twoProbeCases:countsPair});
 
 ```
+
+## Extension to the other admissible local sign lift
+
+The conclusion holds on all four rays for **all 3,840 classes** in [the larger 18-guard sign-lock closure](https://github.com/eliottcassidy2000/math/blob/fdf830955604d62ba56b134988146d302a7a3729/research/nemenyi-brier240-no-auxiliary-modulus-obstinate-closures.md). In the previous replay, independently allow one extra simultaneous sign flip on 61681 and 4562284561. The other local switch is already absorbed by the four base choices and the global sign. With the extra flip, 3,032 classes pass the single-probe test and 808 rely on at least one two-probe contradiction. There are 1,552 cases requiring two probes across the whole enlarged closure, counting each considered ray, phase and equality sign separately.
+
+For a replay, change the signature to `test(shift,flip,inv,v,all=false,local=1)`. In both the `c` and `key` definitions, use `flip*([61681,4562284561].includes(p)?local:1)` instead of `flip`. Add a loop over `local` in `[-1,1]` immediately inside the `inv` loop and pass `false,local` after `v` to `test`. The final counts are `3840,3840,3032,1552`.
