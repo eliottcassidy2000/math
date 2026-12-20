@@ -37,3 +37,19 @@ The same named-distance Vandermonde that appears in the [finite five-read witnes
     det G_s = (1/r) Σ_{I⊂A, |I|=s+1} prod_{a<b in I}(b−a)^2.
 
 For three consecutive active sites translate to −2,0,2. The centered first and second power vectors are orthogonal with squared norms 8 and 32/3. H_2 is diagonal with entries 1/3 and 1/5, yielding 256 C²/45. Summing the 2×2 far-column Gram matrix numerically gives scaled two-hit masses 0.93765 at R=32, 0.93448 at R=256, against the limit 0.93443. The single far column loses its common leading term; simultaneous far columns also lose each shared lower moment by alternation. Neither cancellation requires a finite-strip optimizer, a prime model, nor an independence assumption.
+
+## Where the far columns go: an active-bank-independent law
+
+The proof permits bounded test functions on the scaled far tuples by retaining the leading determinant in the Riemann sum. Conditional on N_R≥s, N_R=s with probability tending to one. In a uniformly random ordering of those s columns, let y_t=R/j_t. Their limiting joint density on [−1,1]^s is proportional to
+
+    prod_t y_t² · prod_{v<w}(y_v−y_w)².
+
+Indeed det[(j_t/R)^(-i−1)] factors as prod_t y_t² times the ordinary Vandermonde; the reciprocal Jacobian contributes prod_t |y_t|^(-2) after squaring. The active-bank factor cancels in normalization. The dominated error estimate above passes to the exterior integral, and the contribution of more than s columns is negligible. The same law follows by inserting separate weights in the positive and negative far-column Gram sums.
+
+In particular if M counts the positive far columns, its limiting probability generating function is
+
+    det(H_- + z H_+) / det(H_- + H_+),
+    (H_+)_(i,k) = 1/[2(i+k+1)],
+    (H_-)_(i,k) = (−1)^(i+k)/[2(i+k+1)].
+
+This follows from the squared Vandermonde density by expanding the Gram determinant, or directly from the weighted far-column sum. For s=2 the polynomial is (1+62z+z²)/64. **Two far columns land on opposite sides with limiting probability 31/32**, not 1/2; same-side placements have probability 1/32. This holds for every fixed active bank with at least three distinct sites. In the finite adaptive score, this does not prohibit selecting two close same-side columns; it describes the normalized weights when both columns are far.
