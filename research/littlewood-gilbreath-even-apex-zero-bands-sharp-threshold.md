@@ -14,6 +14,16 @@ The right side is at most S_k+(E_i+R_k)/(l−1). It is ≤S+1 when i≥174 (E_i�
 
 Compared with the seed-1 pairing, every moving radius is one smaller, losing exactly one mark in each of the 2,346,260 moving bands. The low radius falls from 1,172,686 to 1,172,685, switching from even to odd marks, with unchanged positive count 586,343. Therefore the zero count is 1,375,051,397,221−2,346,260=1,375,049,050,961. One tick below the threshold, the [exact two-parity envelope](https://github.com/eliottcassidy2000/math/blob/88f47a3cfb9e9809be760ca99427039eebc3853c/research/littlewood-gilbreath-full-apex-two-gap-exact-envelope.md#the-companion-zero-cutoff-and-all-late-depths) gives the entire odd interval through 5,502,817,013,975, using Euler's verified center sum at u=S+1. Beyond that interval the forward map is positive and linear. This proves sharpness. The endpoints are synthetic; no claim is made that they are prime or that the threshold is uniform in the frozen ancestry.
 
+## Every higher apex height has the same finite multiplicity
+
+Here is a further distinction from the many-point zero and one bands. Fix any integer h≥2 and **u≥2,345,740+h**. Exactly **4,692,521** positive final half-gaps have apex value **h**, independent of h and u in that regime. This threshold is sufficient; no sharpness is claimed for h≥2.
+
+In the reverse calculation, do **not** seed only {h} when applying the central-interval recurrence. Seed the complete nonnegative parity set {h mod 2, h mod 2 + 2, …, h}. That computes the cumulative fiber for outputs at most h **of its parity**. It gives the same band centers as the seed-0 computation with every radius increased by h. The inequalities above still apply: at birth S_k+R_k≤S+h, and the sufficient condition becomes u≥S+h+2; the h terms cancel when comparing the stationary and first moving bands. Thus the cumulative count is
+```
+1375049050961 + 2346260*h + floor(h/2).
+```
+For h≥2 subtract the cumulative fiber with seed height h−2. It is on the same parity lattice and has the same band centers, with each radius smaller by two. This leaves two endpoints in every moving band and one positive endpoint in the stationary band, for 2·2,346,260+1=4,692,521. The law is an exact description of the locations, not just the count. For example at u≥2,345,742, the height-two fiber consists of the next odd site on each side of every moving zero band, and the one next stationary odd site. An elementary check of the same formula on all seven-charge binary tapes and seed heights 0 through 6 gives 896 toy cases; the full-size proof above instead uses the actual frozen prime diagonal plus the finite collar.
+
 ## Counting replay with the verified same diagonal
 
 In the cited even-apex replay, keep the construction through the function get(i). Replace its count loop with:
