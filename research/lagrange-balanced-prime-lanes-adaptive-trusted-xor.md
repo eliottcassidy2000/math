@@ -12,9 +12,48 @@ Lower bound. Follow a truthful all-zero transcript. Let s' distinct raw bits be 
 
 For n=8 the adaptive row for s=8,7,…,0 is **1,1,2,3,4,5,6,7,7**, compared with the fixed row **3,3,4,5,6,6,7,7,7**. In particular seven raw reads plus one adaptive trusted pool suffice on every marked actual-prime fiber in the sieve. No claim is made that a true-parity oracle comes free, or that every mask recurs arbitrarily late.
 
-## Two lies, raw reads first
+## Two lies: the exact trusted budget, even with interleaving
 
-If all n raw bits are read first and there may be up to two raw lies, the optimal adaptive trusted-report budget is ceil(log₂ n). For y=0, the trusted all-zero branch must distinguish all weight-two rivals, so the columns of its report matrix must be distinct. Conversely on y=0 use distinct columns. On observed weight 1 check that marked bit; if zero, even weight and the remaining budget of one force x=0. On observed weight 2 check those two bits; if both are zero, both errors were spent. Higher weights already reject. This needs at most two reports on the last two cases, which fit the bound for n≥3. For n=2 one trusted bit (or its equal mate) suffices in every case. The lower bound stated here is for the raw-first protocol; it does not purport to rule out all interleavings with trusted reads.
+For at most two wrong raw answers, the exact trusted-report budget is
+```
+s=0:       n−1
+1≤s<n:     n−s−1 + ceil(log₂(s+1))
+s=n:       ceil(log₂ n).
+```
+To lower-bound it, follow the all-zero transcript, with s' raw sites actually read. No nonzero even vector with at most two ones at those sites may have all-zero trusted reports. When some sites are omitted, choose one omitted anchor and subtract its report column from every other column. The m'−1 other omitted differences must be independent; modulo their span, the s' read differences must be nonzero and pairwise distinct. Otherwise an even nonzero rival with at most two read ones has the identical transcript. With no omissions the columns just need to be pairwise distinct. These bounds decrease weakly as s' increases, so they also apply when only s'≤s reads are made. This is the same linear-algebra test as for fixed pools and one lie, but here it bounds arbitrary adaptive pools and two lies along a specified transcript.
+
+For the upper bound, use m−1 trusted zero checks to remove all but one omitted site if s<n. If the observed raw word has weight zero, use distinct nonzero columns on the s read coordinates (distinct columns, with zero allowed, if s=n). If it has weight one, check the suspect bit. If that bit is zero, the remaining actual read word has weight at most one; one parity check settles it when s<n, and the even promise already settles it when s=n. If the observed word has weight two, check those two sites: if both are zero then both errors were spent. Higher weight rejects. The extra budget of two covers the weight-one/two cases as soon as s≥2 with an omission, or n≥3 with no omission; for the smaller cases a single trusted bit after the initial checks determines the remaining scalar. As before, use complements to avoid singleton pools when n≥3.
+
+For n=8 the two-lie trusted row for s=8,7,…,0 is **3,3,4,5,6,6,7,7,7**. Thus adapting the pools saves exactly two reports at the seven- and eight-raw-read operating points for one lie, but not for two lies compared with the old one-lie fixed row.
+
+```js
+const checkTwo = function(){let cases=0;const pc=x=>x.toString(2).replace(/0/g,"").length;
+ for(let n=2;n<=9;n++)for(let s=0;s<=n;s++){
+ const all=(1<<n)-1,raw=(1<<s)-1;
+ const cap=!s?n-1:s===n?Math.ceil(Math.log2(n)):n-s-1+Math.ceil(Math.log2(s+1));
+ for(let x=0;x<=all;x++)if(!(pc(x)&1))for(let err=0;err<=raw;err++)if(pc(err)<=2){
+  let r=0;const ask=y=>{r++;return pc(x&y)&1;};let positive=false;
+  for(let j=s;j<n-1;j++)positive=Boolean(ask(all^(1<<j)))||positive;
+  if(!positive&&s){
+   const y=(x&raw)^err,w=pc(y);
+   if(w>2)positive=true;
+   else if(w===2){for(let j=0;j<s;j++)if(y>>j&1)positive=Boolean(ask(all^(1<<j)))||positive;}
+   else if(w===1){positive=Boolean(ask(all^y));if(!positive&&s<n&&s>1)positive=Boolean(ask(raw^y));}
+   else for(let j=0,labels=s+(s<n);(1<<j)<labels;j++){
+    let m=0;for(let i=0;i<s;i++)if(((i+(s<n))>>j)&1)m|=1<<i;
+    positive=Boolean(ask(m))||positive;
+   }
+  }
+  if(n===2&&s===n){ // two equal true bits; one trusted read always suffices.
+   positive=Boolean(x&1);r=1;
+  }
+  if(positive!==(x!==0)||r>cap)throw Error([n,s,x,err,r,cap]);
+  cases++;
+ }
+ }
+ return cases;};
+console.log(checkTwo()); // 70142 cases
+```
 
 ## Exact replay of the one-lie algorithm
 
