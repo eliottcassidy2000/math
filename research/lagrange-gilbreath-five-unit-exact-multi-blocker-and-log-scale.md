@@ -89,3 +89,17 @@ const Q=[13,73,337,547,727,937];
 const Y=Q.map(q=>full(q,8+Math.max(...best(q).last)).length);
 if(Y.join()!=="15,12,13,13,14,28")throw Error(Y);
 ```
+
+For the six displayed q values the early exception can also be removed. If a raw prefix of length N+1 exceeds the admissible ceiling N, some prime at most N+2 covers all its points. On actual consecutive primes its first prime is therefore at most N+2. The following checks all those early starts (beginning with 3, so that half-gaps are integral). None works. Thus the six admissible output ceilings above are also unconditional upper bounds for **actual** consecutive primes under their individual half-gap caps, without asserting attainment.
+
+```js
+for(let j=0;j<Q.length;j++){
+ const q=Q[j],n=Y[j];
+ for(let i=1;i<P.length&&P[i]<=n+2;i++){
+   const G=P.slice(i,i+n+2).slice(1).map((p,t)=>(p-P[i+t])/2);
+   const D=G.slice(1).map((x,t)=>Math.abs(x-G[t]));
+   const E=D.slice(1).map((x,t)=>Math.abs(x-D[t]));
+   if(Math.max(...G)<=q+5&&E.every(x=>x>0&&x%q===0))throw Error("early exception");
+ }
+}
+```
