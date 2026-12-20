@@ -19,3 +19,15 @@ If m is odd (m≥3), compare J_{q₂}−J_{q₁}, which uses weight difference �
 which cannot vanish. No higher lane coefficient contributes at this order because the weight difference already starts at z. Thus neither parity can be the first discrepancy.
 
 This also yields a recursive extraction algorithm: after A₂, recover each next odd coefficient with the difference of the two weighted kernels at order z^m, then use either kernel at the same order to recover A_{m+1}. The coefficient of A_{m+1} is 1/[2^(m+1)(m+2)]. This method separates two tasks that a single summary tends to conflate: even lane curvature changes the total mass, and the first unequal odd coefficient shifts a centered moment. The identified germ determines the true branches, moving switch, slopes and curvature tails at all sufficiently late cells, since each evaluated lane deficit approaches s. It does not identify a prime-residual function or establish any empirical transfer.
+
+## A single growing-weight bank removes the extra order
+
+Take a fixed λ>0 and use p_n+2=λ n in the nth cell (discard the finitely many nonpositive p_n). Subtract that cell's two endpoint tails using **the same p_n at both endpoints**. After dividing by the same known nonzero prefactor and midpoint weight, its kernel is J_λ(z), z=1/n, with
+```
+W_λ(u,z) = (1+wz)^(-λ/z) = exp(−λ log(1+wz)/z).
+```
+The removable quotient makes this weight analytic in z; at zero it is exp(−λw). Consequently this single sequence of normalized cell differences determines the germ. If m is the first unequal coefficient, the leading change now occurs at z^(m−1) for **both** parities. Its exact multiplier on δA_m is
+```
+∫₀^½ u^m [exp(λ(½−u)) + (−1)^m exp(−λ(½−u))] du .
+```
+It is strictly positive: the two exponentials add for even m, and their difference is positive in the open half-cell for odd m. To justify integrating on the nominal halves, both switches lie within O(z) of 1/2; there the difference of the minima and the nominated-branch perturbation are each O(z^(m−1)), so this replacement is O(z^m) after integration. The same accumulating-sample argument then recovers A₂,A₃,… sequentially. For λ→0 the odd multiplier is λ/[2^(m+1)(m+1)(m+2)]+O(λ³), explaining precisely why fixed exponents delay the odd channel by one order. This requires exact paired endpoint differences, rather than a lone tail evaluated with a different exponent at each endpoint. Compare [the cell-scale weight crossover](gilbreath-curvature-zero-cell-scale-weight.md), where p/k of order one also retains within-cell information lost by fixed-exponent weighting.
