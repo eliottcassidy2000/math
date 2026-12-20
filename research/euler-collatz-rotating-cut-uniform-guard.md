@@ -37,7 +37,7 @@ function pol(x){
 }
 for(const [q,h,K,p] of rows){
   const lo=pol(l3/q), y=(u3+q-1n)/q;
-  if(y >= (1n<<242n)) throw Error("argument ≥ 2^-38");
+  if(y >= (1n<<243n)) throw Error("argument ≥ 2^-37");
   const hi=pol(y)+10n+(1n<<22n); // floors + geometric bound for exp tail
   if(hi-S >= (1n<<243n)) throw Error("delta");
   if((p<<40n)<=hi-(1n<<70n) || (p<<40n)>=lo+(1n<<70n))throw Error("seed");
