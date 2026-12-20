@@ -39,3 +39,7 @@ const ans=[];for(let n=4;n<=8;n++)for(let d=4;d<=n;d++){
  if(c1!==2*n||c2!==2*n*d||between)throw Error([n,d,c1,c2,between]);ans.push([n,d,c1,c2]);
 }console.log(ans);
 ```
+
+## Exact finite erasure-failure counts
+
+There are M=2nd readings. For d≤e<2d−2, the number of failing e-erasure sets is exactly 4n·binom(M−d,e−d). At e=2d−2 add exactly 2nd to that formula. Indeed, for a cut code failure means containing a nonzero cut support. Below the second shell it must contain a singleton star. Different stars share at most one edge, hence their union has size at least 2d−1 and cannot fit in this budget. A cut of size 2d−2 cannot contain a star either: XOR with that star would be a nonzero codeword of weight d−2, contradicting minimum distance. Thus the two terms count disjoint events, with no double count. For n=d=4 there are 32 readings; exactly 6,080 out of binom(32,6)=906,192 six-erasure patterns fail. The old bank is assumed exact throughout.
