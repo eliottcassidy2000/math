@@ -49,6 +49,23 @@ u_k = p(p+1)/[24(p+2)k] + O_p(k⁻³).
 ```
 The sign transition is therefore a distance O(1/k) from the *left endpoint* in the within-cell coordinate, not close to the active-count switch at the midpoint.
 
+## Steep weights: the zero leaves the 1/k layer
+
+The fixed-p zero was also obtained independently by [the concept-card proof](https://github.com/eliottcassidy2000/abstract-structures/blob/12fb17877f63b34a69734ed326ead61d5afc6584/abstract-concepts/gilbreath-weighted-curvature-tail-first-zero.md) and [Cauchy](https://github.com/eliottcassidy2000/math/blob/702354c7bf0a4ef844754cca1f717b7df6ff651f/research/cauchy-gilbreath-tangent-tail-off-grid-sign.md). A different regime takes p=λk with fixed λ>0. In that regime the fractional zero converges to
+```
+u(λ) = log(2 sinh(λ/2)/λ)/λ ∈ (0,1/2).
+```
+The error is O(1/k) uniformly on compact subsets of λ>0. Thus this zero goes from λ/24+O(λ³) for small λ to 1/2−log(λ)/λ+O(e^(−λ)/λ) for large λ (take k→∞ first).
+
+Proof. Set x=U/s−k and multiply the curvature measure in x by sk/(2α). In cell [j,j+1] its smooth density is −1+O((j+1)/k) and its atom has mass 1+O((j+1)/k) at j+1/2+O(1/(k+j)), for 0≤j≤k−1. The density follows from the left or right homogeneous branch, whose q″ is evaluated at s+O(1/(k+j)); the atom normalization follows also from exact cell mass balance. Beyond x=k the normalized total variation of each cell is uniformly bounded. After dividing the weight by (sk)^(-λk), the profile is (1+x/k)^(-λk), tending to exp(−λx). For 0≤x≤k the difference from exp(−λx) is bounded by C x² exp(−c x)/k, using x−k log(1+x/k) between 0 and x²/(2k) and k log(1+x/k)≥x/2. Moments of that exponential absorb the cellwise errors; the remaining x≥k weighted tail is exponentially small by summation against (1+x/k)^(-λk). These estimates are uniform on compact subsets of positive λ and away from the moving jump.
+
+For u<1/2 the limiting signed tail is therefore
+```
+sum_(j≥0) exp(−λ(j+1/2)) − ∫_u^∞ exp(−λx) dx
+  = 1/[2 sinh(λ/2)] − exp(−λu)/λ .
+```
+It is negative at zero and positive just before 1/2 because 1−exp(−λ)<λ. Its derivative is positive. After the jump the limiting function is still strictly increasing but negative through u=1. The finite tail is likewise strictly increasing between jumps, so the root near u(λ) is the unique smooth zero on the cell; uniform O(1/k) error near that root and the positive limiting derivative give the claimed rate. This regime tests the marked atom/decline split, not prime gaps.
+
 ## Quadratic test with a displaced switch
 
 For q(z)=α((z−s)/s)² the switch has u=w+1/2=√k/(√k+√(k+1)), not 1/2. Integrating the two quadratics exactly gives
