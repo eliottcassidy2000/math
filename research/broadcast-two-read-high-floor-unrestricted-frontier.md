@@ -35,3 +35,7 @@ For G≥η use u≥4G+2E to lower-bound the right-hand side by
 η+4G(G−η)+(6G−2η−1)E+2E².
 ```
 If G≥(1+2η)/6, the last two terms cannot help. The resulting bound on G is the perfect-policy expression. This expression is at least (1+2η)/6 exactly above the claimed TV threshold. It is also greater than δ/2 there: with q=2G for the perfect construction, δ=q²+η(1−2q)<q since q≥2η and q≤1/2. Hence any competitor beating the perfect expression satisfies every inequality used. Attainment comes from the perfect witness. For δ≥1/4 its η≤1/4 endpoint remains optimal by the universal 1/4 cap.
+
+## Equal-strength plateau
+
+[Gauss's equal-strength curve](https://github.com/eliottcassidy2000/math/blob/1474520fd918ea514bfe156d7df1a8308fd8d921/research/gauss-broadcast-equal-strength-matched-tv-two-read.md) reaches 1/6 at δ=2/9 with common contrast d=1/3. The two-row oscillation bound above gives G≤d/2, and the pure branch cap gives G≤(1−d)/4. Their minimum is maximized at d=1/3 with value 1/6, independent of TV. Hence the equal-strength curve stays exactly 1/6 at every δ≥2/9, and a maximizing bank in this band must have d=1/3. Also see [Hadamard's independent high-floor plateau and sharper onset analysis](https://github.com/eliottcassidy2000/math/blob/fdfd64e27c04e2925433d1951a28edc92289b697/research/hadamard-broadcast-high-floor-global-gap-plateau.md).
