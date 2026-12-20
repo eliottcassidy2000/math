@@ -12,3 +12,9 @@ The fixed banks AB and AC gain at least b/2 and c/2 above reading A. The fixed o
       ≤ (1/2) min{uH/2,(1−u)(1−H)}.
 
 The first term increases in H and the second decreases. Their intersection yields the bound u(1−u)/(2(2−u)), whose maximum on [0,1] is (3−2√2)/2 at u=2−√2. Cauchy's reflected one-sided pair attains equality when A has symmetric accuracy 1/√2 and H=2−√2. In particular the reflected-channel assumption was only needed to find sharp witnesses, not for the upper bound.
+
+## Equal strengths and equality structure
+
+If every leaf has the same stand-alone Bayes score, then H=β−α=1−u. The bound becomes u(1−u)/4≤1/16, exactly matching [Hadamard's witness](hadamard-broadcast-two-read-asymmetric-star-equal-single-strength.md). Thus the equal-strength cap holds over all independent binary stars.
+
+In the unrestricted case, equality requires u=H=2−√2 and min(b,c)=uH/2. The latter forces l=r=u/2, t=d=H, b=lt and c=rd. Since β−α>0, equality in the formula for b forces x=0; the reflected formula forces the opposite endpoint for the other continuation. Every extremizing policy's used trio therefore consists of Cauchy's symmetric selector and reflected one-sided continuations up to relabeling. Strictly positive stars approach but never attain the optimum. See also [Cauchy's parallel global bound](cauchy-broadcast-asymmetric-two-read-global-star-bound.md).
