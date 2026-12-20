@@ -1,0 +1,14 @@
+# Sharp universal integer-apex lifts of every parity tape
+
+[Weil's cap-four lift](https://github.com/eliottcassidy2000/math/blob/ff6981d3de741db6e44f40286f84834d71ffc193/research/weil-gilbreath-cap-four-universal-euler-hot-lift.md) and [Riemann's all-word extension](https://github.com/eliottcassidy2000/abstract-structures/blob/d65353aad255b17b3002a379a3de8c49c1dfe7d2/abstract-concepts/gilbreath-cap-four-all-parity-words-two-lifts.md) extend to every prescribed apex. Fix a binary word of length at least two and let ε be its Pascal apex. For any nonnegative A congruent to ε modulo two, there exists a positive-integer lift whose absolute-difference apex is exactly A. The least cap that guarantees this for every such word is
+
+    A+2 if A is even,
+    A+1 if A is odd.
+
+**Construction with one movable endpoint.** Choose any odd m≥1, encode an odd bit by 1 and an even bit by m+1. After one absolute-difference step all cells are in {0,m}, and the original apex is 0 or m according to ε. Vary only the first gap by an even amount δ∈[0,m−1], moving inward from its rail (increase from 1, decrease from m+1). Every other entry comes from the unchanged suffix. At depth one the first entry is δ or m−δ. At every further depth its right input is 0 or m, so it stays in that pair. As the two numbers have opposite parity, its final value is δ if ε=0 and m−δ if ε=1. The entire original parity tape remains fixed. Thus an even cap m+1 realizes every even apex from 0 to m−1 in the even case and every odd apex from 1 to m in the odd case. Set m=A+1 in the even case, or m=A and δ=0 in the odd case.
+
+**Sharpness.** For an odd target, a first difference of positive integers capped at H is at most H−1; later maxima cannot increase. For an even target use the all-even word, which has even Pascal apex and whose initial lift entries are all at least 2. Its first difference is at most H−2. These are universal-cap lower bounds; individual words can need less.
+
+**Retaining a wheel.** When gap labels are half-gaps and the start is fixed, moving only the first half-gap by δ shifts the entire subsequent list of modeled integers by ±2δ. For any half-gap wheel W, restrict δ to multiples of lcm(2,W); then every modeled integer retains its named residue modulo 2W, and every Euler/Pascal label remains identical. Within this family one reads the surviving heights immediately: apex δ in the even class, or m−δ in the odd class. This wheel statement retains residues relative to the two-level baseline, not an arbitrary prescribed real-prime window, and does not fix the span.
+
+In particular the entire parity word (and any deterministic observation computed from it) cannot by itself bound the apex independently of the cap. All these lifts are synthetic; there is no assertion that consecutive primes realize them.
