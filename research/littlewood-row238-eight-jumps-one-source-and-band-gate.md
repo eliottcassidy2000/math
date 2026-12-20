@@ -57,3 +57,40 @@ if(A.length!==8||A.some(x=>x[4]!==10655460||x[5]!==124||x[3]+x[6]!==124)||
  String(B.filter(x=>x[2]>238).map(x=>x.slice(0,3)))!=="10655495,238,239,10655499,239,240")
  throw Error([A,B]);
 ```
+
+## One admissible sibling edit moves the sharp witness 43 appends
+
+[Cauchy's balanced (6,3)→(4,5) swap](https://github.com/eliottcassidy2000/math/blob/3e9d64d770e6ed335aa7499d37e469765822b26d/research/cauchy-gilbreath-row238-shock-height-ambiguity-prime29.md) keeps the source 124 and passes the old eight tests. It destroys the actual final hot cell at append 10,655,498 (2→0 at row 237), then creates a different hot cell at **10,655,541** (0→2 at row 237). Both hot cells trace to **the same source 124 with toll 122**. On the swapped tape the first four true deadlines are unchanged, but its last two jumps are 226→231 at append 10,655,525 and 231→238 at 10,655,541. Thus the second tape first needs 238 **43 appends later**, even though the intact-wheel *uniform* local deadline is still 238. This tests that named tape only; it does not assert that other possible histories have the same exact height.
+
+The two full integer rows first agree exactly at depth 238. At 237 the only differing starts are 10,655,260 (2→0) and 10,655,303 (0→2), which are precisely the two named right-end appends minus 238. Cauchy's last inflated **maximum** at 196 was restricted to an earlier strip; it is not a last discrepancy for the pair of tapes. Checking the entire affected row 238 suffices for all later rows by the difference recurrence.
+
+Append this replay inside the code block above (or run after it), retaining the same segmented primes. Only starts from `i−238` through `i+1` can be affected at depth 238.
+
+```js
+const i=10655467-base, start=i-270, end=i+272;
+const R=G.slice(start,end), Z=R.slice();
+Z[i-start]-=2;Z[i+1-start]+=2;
+const w=[];
+for(let d=0;d<=238;d++){
+ const D=[];
+ for(let j=0;j<R.length-d;j++)if(R[j]!==Z[j])D.push([base+start+j,R[j],Z[j]]);
+ if(d>=237)w.push(D);
+ for(let j=0;j<R.length-d-1;j++){R[j]=Math.abs(R[j+1]-R[j]);Z[j]=Math.abs(Z[j+1]-Z[j]);}
+}
+if(JSON.stringify(w)!=="[[[10655260,2,0],[10655303,0,2]],[]]")throw Error(w);
+function swapped(end,d){
+ const b=end-d-1,a=G.slice(b,end);
+ if(i>=b&&i<end)a[i-b]-=2;
+ if(i+1>=b&&i+1<end)a[i+1-b]+=2;
+ for(let j=0;j<d;j++)for(let k=0;k<d-j;k++)a[k]=Math.abs(a[k+1]-a[k]);
+ return a[0];
+}
+let depth=174,seen=[];
+for(let end=at;end<=at+100;end++){
+ const n=depth;
+ while(swapped(end,depth)>1)depth++;
+ if(depth>n)seen.push([base+end,depth]);
+}
+if(String(seen)!=="10655461,223,10655462,224,10655469,225,10655470,226,10655525,231,10655541,238")
+ throw Error(seen);
+```
