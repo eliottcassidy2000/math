@@ -29,4 +29,4 @@ The adaptive margin rule is a generic conversion from reference distance t+1 to 
 
 - [Adaptive pivot charging](https://github.com/eliottcassidy2000/math/commit/d713b1fb99d4d1a55d80926f686684ea7a86455f): keep per-slot evidence before summing a global budget; no linearity assumption is needed here.
 - [Named odd-even contexts for local outputs](https://github.com/eliottcassidy2000/abstract-structures/blob/main/concepts/cross-fold-seams/README.md): a global unsigned tally alone cannot tell which marker is safe to revisit.
-- [Rooted contact exceptions in a matching](https://github.com/eliottcassidy2000/math/blob/203fbbe921ef5aae0e3ec9688469e90e455a1518/README.md): degree totals are meaningful only after preserving the marks that realize their charges; here the cap is on each already queried report slot.
+- [Rooted contact exceptions in a matching](https://github.com/eliottcassidy2000/math/blob/203fbbe921ef5aae0e3ec9688469e90e455a1518): degree totals are meaningful only after preserving the marks that realize their charges; here the cap is on each already queried report slot.
