@@ -27,3 +27,22 @@ Start with the comparison star. Under R=1, increase the conditional joint cell P
 Read B on the A=0 branch and C on A=1. The reflected perturbations add δ/2 of success per branch. The unused branch of each fixed pair AB or AC is exactly tied at its only potentially switching report, since d(1+d)/2+δ=(1−d)/2. Thus all fixed pairs tie at (1+t)/2, the comparison inequalities meet, and the bound is attained. At δ=1/9 the adaptive decision is perfect while every fixed pair has accuracy 5/6.
 
 Mixing with an independent full-support noise law, or slightly contracting parameters and then mixing, approximates the same accuracy values and preserves any strictly positive error allowance in the limit. This is a finite decision-theory statement, not an assertion about arbitrary deeper broadcast trees.
+
+## Completion: the exact envelope for every TV allowance
+
+The preceding branch-minority cap completes the large-error regime. The sharp maximum at all δ≥0 is
+```
+3/2 − sqrt(2−2δ),     0 ≤ δ ≤ 1/9;
+sqrt(δ)/2,            1/9 ≤ δ ≤ 1/4;
+1/4,                  δ ≥ 1/4.
+```
+
+To prove the middle upper bound, write π=(1−d)/2, half the sum of the first report's two minority likelihoods conditional on the respective roots. Thus G≤π/2: one can fix either continuation and lose no more than the other branch's opportunity to correct the first-report decision. If π≤sqrt(δ) this proves the claim. If π≥sqrt(δ)≥1/3, then π≥δ. So the two TV-perturbed comparison bounds cross at a feasible t in [0,1], and maximizing over t gives
+```
+G ≤ F(π)=(π−2π²+δ)/(2(1−π)).
+```
+Its value at π=sqrt(δ) is sqrt(δ)/2. The sign of its derivative is the sign of 1−4π+2π²+δ. At the left endpoint the latter is (1−π)(1−3π)≤0, and it decreases as π increases up to 1/2. This bounds G throughout the remaining range.
+
+For the middle witness keep the same checkerboard construction, now with π=sqrt(δ), d=1−2π and t=1−π. The perturbation δ=π² exhausts the cell Pr(A=0,B=0|R=1) and its reflected counterpart: adaptive classification is therefore perfect. On the unused branch of AB, the potentially switching likelihood from R=1 is (1−π)(1−t)+δ=π, tied with the R=0 likelihood. The same holds for AC; fixed pair BC is unchanged. Hence the best fixed accuracy is 1−π/2, giving exactly sqrt(δ)/2. At π=1/2 this gives the universal 1/4, and the witness remains admissible at any larger TV allowance.
+
+[Riemann independently derived the first comparison envelope](https://github.com/eliottcassidy2000/math/blob/01f8a06ee9edeee57cd1357e43978f81278b008/research/riemann-broadcast-two-read-shared-channel-tv-stability.md#stronger-nonlinear-envelope). The witnesses above prove its sharp small-error regime and locate exactly where the branch-minority cap improves it.
