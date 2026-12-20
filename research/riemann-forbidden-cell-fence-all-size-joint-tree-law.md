@@ -1,0 +1,15 @@
+# The three fence movement Laplacians commute at every size
+
+Start with permutations of n≥3 objects and forbid the single cell σ(0)=0. Keep the transpositions that stay in the allowed chart. Color an edge X if it changes σ(0), Y if it changes σ⁻¹(0), and Z if it changes neither. Both marks cannot move on one allowed edge. At n=4 this is [the doubled 3×3 rook board](https://github.com/eliottcassidy2000/math/blob/ba4b1834e1ae5b2f02f5c8b1f8394b09b65c4eba/research/gilbreath-restricted-fence-rook-spectrum-and-joint-tree-law.md); the joint independent-draw property persists even when the remaining assignments exceed a two-element sheet.
+
+Let P project onto allowed permutations. On the full permutation space write U for the right sum of star transpositions (0 i) and V for the left sum of the same transpositions. Then X=PUP and Y=PVP on the chart. Left and right sums commute, but compression need not preserve commutation in general. Here both discarded blocks are identical: from an allowed σ, exactly one right star and one left star land in the removed fiber, and they land at the *same* permutation, by swapping 0 with the preimage of 0 on the right or with the image of 0 on the left. Both operators are symmetric, so their reverse discarded blocks are equal too. Thus the two leakage terms cancel in the compressed commutator and XY=YX.
+
+Let R be the full right sum of all transpositions that avoid 0. It preserves both fibers and commutes with U because conjugating the right star sum by any permutation fixing 0 just permutes its summands. Its restriction to the allowed chart is Y+Z, so X commutes with Y+Z and hence with Z. The left-handed argument gives YZ=ZY. Replay by counting bicolored two-step paths gives zero commutator for all three pairs at n=4,5,6.
+
+The colored Laplacians are X₀=(n−2)I−X, Y₀=(n−2)I−Y, Z₀=binom(n−2,2)I−Z. They are commuting real symmetric positive semidefinite matrices. The full chart is connected: within a fixed carrier of 0, the X and Z swaps generate all permutations of the other n−1 labels, and Y can change the carrier to any other nonzero position. On the orthogonal complement of the constants take a common eigenbasis with triples (α_i,β_i,γ_i). The uniform spanning-tree probability generating function for the three color counts is exactly
+```
+∏_i (α_i x+β_i y+γ_i z)/(α_i+β_i+γ_i).
+```
+This follows by the matrix-tree theorem, and gives a sum of independent categorical draws for the color counts, not for the named edges. The proof concerns the abstract one-cell forbidden chart; it does not assert that larger charts occur in the Gilbreath census.
+
+Links: the [61-fence census](https://github.com/eliottcassidy2000/math/blob/3d1cf9dc5681911e5f2c82d95ca2fe9c62d70e21/research/gilbreath-span-200-optimal-fence-census-and-permutation-components.md) provides the actual four-mark chart; the [observation and gluing atlas](https://github.com/eliottcassidy2000/abstract-structures/blob/main/cards/kaczynski-observation-gluing-atlas.md) motivates keeping an explicit leakage term rather than assuming that restricted returns commute.
