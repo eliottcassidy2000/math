@@ -1,4 +1,6 @@
-# Reflection removes every odd order from the tangent tail
+# The tangent tail has one early zero per cell
+
+This note extends the independently derived tangent parity results of [Euler](https://github.com/eliottcassidy2000/math/blob/fd7c4c528499a129b12154883298cc880f7e6c88/research/euler-gilbreath-tangent-kernel-all-order-parity.md), [Riemann](https://github.com/eliottcassidy2000/math/blob/9a3b08d8b3519224b86a59496f1ea60f5b918763/research/riemann-gilbreath-tangent-tail-all-order-reflection.md), and [Gauss](https://github.com/eliottcassidy2000/math/blob/81d4a30b26ad9b035e473dec5cd0b3ddb73156c2/research/gauss-gilbreath-tangent-tail-all-order-parity.md) to locate the zero *away* from the tangent total.
 
 The [moving-switch calculation](https://github.com/eliottcassidy2000/math/blob/fcbf14e837b2e9c3244f4c852000d85b66a8a936/research/gilbreath-tangent-kernel-skew-and-fourth-order-tail.md) finds no third-order term. In fact **no odd relative power occurs at any order** in the signed inverse-power tail started at an exact tangent total. This is a reflection theorem for two neighboring active counts, not an assumption that the physical cell is symmetric. It is an instance of keeping the comparison interface marked, as in the [gluing atlas](https://github.com/eliottcassidy2000/abstract-structures/blob/main/cards/kaczynski-observation-gluing-atlas.md).
 
@@ -27,6 +29,25 @@ Reflect w: J_p(−t)=J_p(t) exactly. Its constant term is α/12. Now sum n=k+1/2
 c_0(p)=α/[12(p+2)].
 ```
 This is an asymptotic statement to arbitrary order, not a convergence claim. In particular the prior fourth-order formula has remainder O(k^(−p−6)), not just O(k^(−p−5)). Two independent alignments matter: reflecting the *actual* switch gives cell parity, and beginning at a tangent total gives midpoint parity in the sum. At a fixed non-tangent start s(k+u), with 0<u<1 and u≠1/2, the partial first cell produces a nonzero leading boundary term f(D)H′(D) of order k^(−p−1), because H′(D) is asymptotic to 2αu/(sk) for u<1/2 and −2α(1−u)/(sk) for u>1/2.
+
+## A unique zero and its own parity law
+
+Let T(D)=∫_(D,∞) U^(−p) μ(dU) away from atoms. At both tangent endpoints T<0 by the positive kernel identity. On either smooth branch T increases strictly, since Δ″ stays negative in these late cells. Just to the left of the switch T>0: integration by parts gives T=fH′−f′H−∫f″H for f(U)=U^(−p), and there H′ is positive of order k⁻¹, whereas the last two terms are O(k^(−p−2)). On the right branch T remains below its negative value at the right tangent endpoint. Thus exactly one zero lies in the smooth left branch; the change back from positive to negative at the switch is a jump, not a second continuous crossing (either endpoint convention at the atom is nonzero in late cells).
+
+Write its location as D=s(k+u_k). For a bounded v, at u=v/k the exact derivative on the left branch is
+```
+dT/du = s^(1−p) k^(−p−1) (1+u/k)^(−p) q″(s(1+u/k)).
+```
+Integrating to u=v/k, and dividing by 2α s^(−p−1) k^(−p−2), gives
+```
+[T(s(k+v/k))−T(sk)] / [2α s^(−p−1) k^(−p−2)]
+  = ∫_0^v (1+y/k²)^(−p) q″(s(1+y/k²))/q″(s) dy.
+```
+The right side is v+O(k⁻²) uniformly for bounded v and has a Taylor series in k⁻². The rescaled −T(sk) likewise has an even expansion by tangent parity, starting at p(p+1)/[24(p+2)]. The derivative in v tends uniformly to 1, so matching coefficients recursively and applying the mean value theorem gives an expansion to arbitrary finite order for k u_k using only even powers of k⁻¹. In particular
+```
+u_k = p(p+1)/[24(p+2)k] + O_p(k⁻³).
+```
+The sign transition is therefore a distance O(1/k) from the *left endpoint* in the within-cell coordinate, not close to the active-count switch at the midpoint.
 
 ## Quadratic test with a displaced switch
 
