@@ -96,3 +96,41 @@ const S=calc(P.flatMap(i=>[i,i<<8]));
 if(S.n!==7) throw Error("pair-only local budget");
 console.log(JSON.stringify({all:R,pairs:S}));
 ```
+
+## Sharp incidence at seven attempts: thirteen
+
+Under the same two-window rule, the minimum **worst-case total raw incidences**, with at most seven attempts, is **13**. The singleton/pair tree above already attains that total. An incidence here is a raw coordinate included in one XOR, counted again whenever it appears in another XOR. This is distinct from the span (length of the smallest interval enclosing the XOR). With an arbitrary pool in either window there is no tree below 13 incidences, even if one allows triples and quadruples. The unrestricted six-read tree from [Neményi](./nemenyi-gilbreath-six-raw-pair-feedback.md) reaches ten on five raw sites; its geometry differs because it can cross the seam.
+
+To replay the incidence lower bound, reuse the candidate list and change the original decision recursion by adding remaining incidence budget W, decrementing W by popcount(q) in *both* report branches. Include W in the memo key. With n=7, false for W=7,…,12 and true for W=13. Values W<7 are impossible because every pool has nonzero weight and six reads already fail. The standalone replay is:
+
+```js
+
+const p=x=>{let s=0;while(x){x&=x-1;s++}return s;};
+const transform=x=>{let a=0;for(let i=0;i<12;i++){let y=0;for(let j=i;;j=(j-1)&i){y^=x>>j&1;if(!j)break}a|=y<<i}return a;};
+const actual=(1<<1)|(1<<2)|(1<<3)|(1<<11);
+const x=[0];for(let z=0;z<4096;z++)if(p(z)<4)x.push(transform(z^actual));
+const ALL=(1n<<BigInt(x.length))-1n;
+function calc(qs){
+ let inc=qs.map(q=>x.reduce((a,v,i)=>a|(BigInt(p(q&v)%2)<<BigInt(i)),0n)),seen=new Map();
+ function f(B,C,U,n,W){
+  if(!(B&1n)||!(B&~1n))return true;
+  if(n===0||W===0)return false;
+  let k=[B,C,U,n,W].join('/');
+  if(seen.has(k))return seen.get(k)>=0;
+  for(let i=0;i<qs.length;i++)if(!(U>>BigInt(i)&1n)){
+   const m=inc[i],a=ALL^m,u=U|(1n<<BigInt(i)),w=p(qs[i]);if(w>W)continue;
+   if(f((B&a)|(C&m),C&a,u,n-1,W-w)&&f((B&m)|(C&a),C&m,u,n-1,W-w)){seen.set(k,i);return true}
+  }
+  seen.set(k,-1);return false;
+ }
+ let n=7;for(let W=7;W<=14;W++)if(f(ALL,ALL,0n,n,W)){
+  function tree(B,C,U,n,W){let i=seen.get([B,C,U,n,W].join('/'));if(i===undefined)return B&1n?"good":"bad";let m=inc[i],a=ALL^m,u=U|(1n<<BigInt(i)),w=p(qs[i]);return [qs[i],tree((B&a)|(C&m),C&a,u,n-1,W-w),tree((B&m)|(C&a),C&m,u,n-1,W-w)]}
+  return {n,W,visited:seen.size,tree:tree(ALL,ALL,0n,n,W)};
+ }
+ return {failed:true,visited:seen.size};
+}
+
+const out=calc(Array.from({length:15},(_,i)=>i+1).flatMap(i=>[i,i<<8]));
+if(out.W!==13)throw Error("incidence optimum");
+console.log(JSON.stringify(out));
+```
