@@ -56,3 +56,10 @@ const [p,A]=diagonal(100000);
 if(p!==99991||[16,32,64,128].map(H=>hybrid(A,H).h).join()!=="108,83,53,31")
  throw Error("hybrid census");
 ```
+
+
+## Taper the outgoing heights inside each band
+
+The [streamed parity bank and odd-period seed](https://github.com/eliottcassidy2000/math/blob/fddd803ce776963cf87f59d5e6f715be717c2c41/research/gilbreath-odd-period-staircase-renewal-and-streaming-pascal.md) suggest a stronger local handoff. Instead of storing upper bound U uniformly over the whole just-spent band, at position j store max(1,U−m_j), where m_j is the exact minimum number of ones over the *preceding* part of that band. This is justified directly: for any possible prefix the true feed before the j-th subtraction is at most max(1,U−its actual one count), hence at most the proposed bound. The streaming bank already supplies m_j, so the improvement is free in asymptotic work and retains all previous certificates by induction (the end-of-band threshold is unchanged for the same incoming U, and all new driver boxes are contained in the old ones).
+
+In the code this replaces the band assignment hnext[j]=up by hnext[j]=Math.max(1,up-cur), where cur is the already accumulated count before calling read(j,V[j]). In an independent replay it gives the same four horizons (108,83,53,31) at 99,991: smaller interior envelopes do not automatically change when the next band finishes. But the shape of the stored heights is stronger, and can support other observer tests while the band advances. This does not create an unconditional supply of new bands in actual prime prefixes.
