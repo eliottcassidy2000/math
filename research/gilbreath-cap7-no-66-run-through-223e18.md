@@ -60,3 +60,9 @@ const out=sieveAnchors(groups,10**12);
 if(words.length!==23592||groups.length!==34||Math.min(...groups.map(g=>g.I.length))!==53||out.reduce((s,v)=>s+v.candidates,0)!==39413242||Math.max(...out.map(v=>v.last))!==269||out.some(v=>v.survive.length))throw Error("66-gap sieve");
 console.log(groups,out,String(2n*111546435n*10n**12n));
 ```
+
+## One more step at a tenth of the height
+
+At starts at most **22,309,287,000,000,000,000**, even **65 gaps** are excluded, so the actual ceiling is at most **64**. Trace 65 edges instead and include the additional eligible phases 7 and 15. The replay finds **45,636** named admissible paths on **54** classes with at least **46** compulsory marks. Among k≤10^11, **18,195,096** candidates survive the CRT through 59, and all fail at a prime ≤**251**.
+
+To reproduce, in the replay above change the phase list to `[1,3,5,7,8,10,12,14,15,17,19,21]`, the end test to `b>=64`, the initial backward budget to `65`, and the CRT cutoff to `10**11`. The remaining code is unchanged, apart from the stated expected checks and displayed height.
