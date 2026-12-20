@@ -9,7 +9,7 @@ Take an odd prime p with e=ord_p(2)=2^a≥8 and h=v_p(2^e−1), and write A_j=(2
 J_d(ε)= μ − 1/[2 p^d(p+1)]                       if d is odd;
 J_d(ε)= μ − [(p+1)^2 + ε(1+η)p]/[4 p^(d+1)(p+1)] if d is even.
 ```
-Thus their covariance is J_d−μ². It tends to μ(1−μ), not zero, when the rung coordinates share more digits. For the Fermat primes used as test moduli here, p≡1 mod 8 and η=1; the two even-depth unit types are genuinely distinct. This is a local trace model and not a divisibility assertion about any later Fermat number.
+Thus their covariance is J_d−μ². It tends to μ(1−μ), not zero, when the rung coordinates share more digits. For the Fermat-rung test primes used here, p≡1 mod 8 and η=1; the two even-depth unit types are genuinely distinct. This is a local trace model and not a divisibility assertion about any later Fermat number.
 
 **Proof.** Translate the first center to zero and call the other δ. Let J_d^b require both valuations to have parity b and both first units to be squares. For d≥1, every nonzero square residue gives a joint even-valuation pass, and the zero residue flips the parity of both tests after division by p. Hence
 ```
