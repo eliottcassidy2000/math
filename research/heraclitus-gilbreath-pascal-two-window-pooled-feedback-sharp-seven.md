@@ -56,3 +56,18 @@ The crossing-optimal six-query strategy can also attain [Fermat's sharp thirteen
 ```js
 [["",3],["0",15],["00",2048],["000",2056],["0000",4],["00001",5],["0001",8],["00010",2052],["001",4],["0010",2051],["00100",2052],["01",4],["010",11],["0100",12],["01000",2048],["1",2],["10",5],["100",8],["1000",2050],["10000",2061]]
 ```
+
+## Adding site 5 lowers fan-in but not crossings at the sharp incidence budget
+
+The six-site, fan-in-three optimum of [Erdős](https://github.com/eliottcassidy2000/math/blob/d7f61c0a8485ff2e7466aa7c979b1ecbd0d228c1/research/erdos-gilbreath-six-adaptive-raw-triples-original-pascal.md) and [Hadamard](https://github.com/eliottcassidy2000/math/blob/3669741ab7221ba6087fe83f76062b271e97d58e/research/hadamard-gilbreath-pascal-six-distinct-global-fanin-three.md) still requires **two crossings** at the optimal six-attempt and thirteen-incidence budgets. Here the left shore is 1–5 and the right shore is the single site 12. We do not rule out one crossing if the incidence budget is raised or other raw sites are permitted. Shift the crossing test to the enlarged left shore, cap each mask at three bits, and add remaining incidence to the minimax state. At 13 incidences, one crossing loses and two win. All 2,100 cases for the winning tree were replayed directly against the original lower-triangular displacement.
+```js
+function solve(cap,groups,C0,W0){const actual=2062,pop=x=>x?1+pop(x&(x-1)):0;function pas(x){let a=0;for(let i=0;i<12;i++){let v=0;for(let j=i;;j=(j-1)&i){v^=x>>j&1;if(!j)break;}a|=v<<i;}return a;}
+const vals=[actual,...Array.from({length:4096},(_,i)=>i).filter(x=>pop(x)<4)].map(x=>pas(x^actual));const masks=[...new Set(groups.flatMap(G=>Array.from({length:2**G.length-1},(_,j)=>G.reduce((m,x,i)=>m|(j+1>>i&1)<<(x-1),0))))];const R=masks.map(x=>vals.reduce((a,y,i)=>a+(BigInt(pop(y&x)%2)<<BigInt(i)),0n));const cc=m=>Number(!!(m&31)&&!!(m&3840));const all=(1n<<300n)-1n;let calls=0,M=new Map(),policy=new Map(),U=masks.map((_,j)=>1n<<BigInt(j));
+function win(n,A,B,used,C,W){calls++;if(!((A|B)&1n)||!((A|B)&(all^1n)))return true;if(!n||!W)return false;
+let key=[n,A,B,used,C,W].join(",");if(M.has(key))return M.get(key);for(let j=0;j<masks.length;j++){if((used&U[j])||cc(masks[j])>C||pop(masks[j])>W||pop(masks[j])>3)continue;let f=R[j],z=all^f,w=used|U[j];
+if(win(n-1,A&z,(B&z)|(A&f),w,C-cc(masks[j]),W-pop(masks[j]))&&win(n-1,A&f,(B&f)|(A&z),w,C-cc(masks[j]),W-pop(masks[j]))){M.set(key,true);policy.set(key,j);return true;}}
+M.set(key,false);return false;}
+const ok=win(cap,all,0n,0n,C0,W0),arr=[];if(ok){function walk(n,A,B,used,t,C,W){if(!((A|B)&1n)||!((A|B)&(all^1n)))return;let j=policy.get([n,A,B,used,C,W].join(",")),f=R[j],z=all^f,w=used|U[j];arr.push([t,masks[j]]);walk(n-1,A&z,(B&z)|(A&f),w,t+"0",C-cc(masks[j]),W-pop(masks[j]));walk(n-1,A&f,(B&f)|(A&z),w,t+"1",C-cc(masks[j]),W-pop(masks[j]));}walk(cap,all,0n,0n,"",C0,W0);}return {ok,calls,states:M.size,arr};}
+const W=[[1,2,3,4,5,12]],a=solve(6,W,1,13),b=solve(6,W,2,13);
+if(a.ok||!b.ok||a.states!==294776)throw Error("six-site crossing frontier");
+```
