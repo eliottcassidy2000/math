@@ -12,6 +12,16 @@ In any of those balanced, rank- and residue-marked classes, deciding if all lane
 
 One wrong raw read changes the picture. Even reading all eight bits once cannot reliably decide zero versus nonzero: an observed singleton can come from either zero or an actual weight-two vector. If all eight raw bits are read once and the caller can add reliable linear XOR reports of the **true** lanes, exactly **three** such reports suffice and are necessary. For bit positions i,j, the all-zero mask and e_i+e_j have a common one-error answer e_i. Thus the reports' eight binary columns must all be distinct, requiring at least three rows. Use the eight distinct three-bit columns. A raw answer of weight 0 is necessarily zero and one of weight at least 2 is necessarily nonzero. A raw singleton is ambiguous only between zero and weight two; the reports are zero in the former case and nonzero in the latter. This is a trusted-side-information result, not a claim that the reports are available without access to the lanes.
 
+## Exact tradeoff if some raw lanes are not read at all
+
+Still allow at most one incorrect raw answer, and require every trusted pooled report to be a linear XOR of the true bits. Suppose s of eight lanes are read once and m=8−s are omitted. For m≥1 the exact number of trusted reports is
+
+    m−1 + ceil(log2(s+1)).
+
+For m=0 it is 3, as above. In decreasing order s=8,7,...,0 these counts are 3,3,4,5,6,6,7,7,7. This is exact for each of the 64 observed fibers because the finite sieve supplies the entire even-parity code.
+
+For the lower bound, denote the report column of an omitted anchor by c₀. The m−1 differences c_j+c₀ for other omitted lanes must be linearly independent; otherwise an even mask supported on omitted lanes has zero reports. In the quotient by their span, the s differences c_i+c₀ for read lanes must be nonzero and distinct. If one is zero, an even mask with exactly one read lane has zero reports; if two coincide, one with exactly two read lanes has zero reports. In either case some raw transcript is within one error of both it and the all-zero mask. Conversely choose the omitted differences as independent basis vectors, and choose distinct nonzero labels for the read coordinates in a complementary space. Any even nonzero mask with zero reports must then occupy at least three read lanes, so cannot be confused with zero after at most one erroneous raw answer.
+
 ## Exact replay (Node.js)
 
 ```js
