@@ -1,0 +1,40 @@
+# The next Ferrers jump term still has a Cantor phase
+
+This extends [Euler's jump-layer formula](https://github.com/eliottcassidy2000/math/blob/3fe3525cfa7b377a67e633103be3e1ed82ea0be0/research/euler-ferrers-quantile-next-order-jump-layer.md). Even at a *fixed* ternary jump, after removing the finite-slope triangle exactly, the next coefficient has no limit. On the moving layer the correction is an explicit signed integral, uniformly on bounded phase offsets.
+
+Let Q be the equal-digit Cantor quantile and J its integral from zero. Write v=2/3, δ=(3/8)^n, s=3^(−n)(v+λδ), a=1/(2(1+s)), and q_±=Q(v±)/8. Let R be Euler's remainder after subtracting the quadratic onset and J(s)/6. Put b=max(0,−λ/3) and define the **finite-slope** baseline
+```
+B_n = (2/a) [ q_-² − (q_-−ab)_+² + (q_+−ab)_+² ] .
+```
+At w≥0 let u=λ+3w and L(w)=q_sgn(u)−a w (the value at u=0 is irrelevant). Uniformly for λ in any fixed compact interval,
+```
+8^(2n) R − B_n
+  = (1/16) ∫_{w≥0, L(w)>0} sgn(u) Q(3δ|u|) dw + O(δ^(2β)),
+β = log_3(8).
+```
+In particular the integral is O(δ^β); it is exactly a sum of at most two signed differences of J values divided by 144δ. Subtracting the **limiting** baseline (a=1/2) instead would mix in larger ordinary slope corrections.
+
+## Proof
+
+The quantile obeys Q((j+x)/3)=d_j+Q(x)/8 away from ternary endpoints, with d=(0,7/72,7/36), and Q(1−x)=2/9−Q(x) almost everywhere. Therefore for |h|<1/3,
+```
+Q(v+h)=Q(v±) + sgn(h) Q(3|h|)/8,
+```
+where ± is the sign of h. The left branch follows by reflection inside its adjacent cylinder. Euler's confinement estimate bounds the rescaled support in w uniformly on compact λ sets. Substituting y=8^(−n)w in his exact integral gives 4∫(L+e)_+ dw there, with e=sgn(u)Q(3δ|u|)/64. The small-argument bound Q(x)=O(x^β) follows by stripping initial ternary zeros. For a real L and a perturbation e the linearization error of the positive part is zero outside |L|≤|e| and bounded by |e| inside. On each of the at most two pieces L is affine with slope −a bounded away from zero. Thus the exceptional length is O(δ^β), even if the jump falls on a zero of one of the affine pieces, and the integrated error is O(δ^(2β)). Direct integration gives 4∫L_+ dw=B_n.
+
+## At λ=0: an interval of accumulation values
+
+Only the plus cylinder contributes. With c_n=9q_+/a and c=18q_+=7/16 the formula specializes to
+```
+8^(2n) R − B_n = J(c_n δ)/(144δ) + O(δ^(2β)).
+```
+Define H(x)=J(x)/x^(1+β) for 0<x≤1 and extend multiplicatively with period 3. It is continuous and nonconstant: J(1)=1/9, J(2/3)=1/24, as computed in [the fractional correction note](https://github.com/eliottcassidy2000/math/blob/313d6e256298d3889486fafde0dc340010b461a0/research/gilbreath-ferrers-quantile-threshold-fractal-correction.md). The normalized correction is (c^(1+β)/144)H(cδ)+o(1) since c_n→c and H is uniformly continuous in logarithmic phase. Because log_3(3/8) is irrational by unique factorization, these phases are dense. The full accumulation set is (c^(1+β)/144) times the range of H on [1/3,1], a nontrivial compact interval. In the original R, the order of this term is 8^(−2n)δ^β.
+
+## Transfer and limits
+
+- [Product Ferrers profiles](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/erdos25-product-ferrers-profile-brackets.md) motivates separating the fibers before rounding: here the two adjacent cylinders have different intercepts and opposite signed residuals.
+- [September's carry gluing](https://github.com/eliottcassidy2000/math/blob/9b949ec74821fcbe37559a76ca6eec1238605ee6/05-knowledge/results/forest_20260926_board.md) suggests tracking the side of an address seam explicitly. The seam sign survives this refinement; Collatz's carry graph itself does not transfer.
+- [August's dyadic stopping audit](https://github.com/eliottcassidy2000/math/blob/9aa38aed311becc5d603f4566dd47578beeb0f5f/07-reflections/lrc14-refined-six-pool-dyadic-stopping-boundary-codex-20260815.md) suggests measuring the stopping boundary separately from support. Here its width and height each cost δ^β.
+- [October's joint vertex/run clocks](https://github.com/eliottcassidy2000/math/blob/6c45d7f2450847039574fad1264e3c226ae13237/05-knowledge/results/overnight_research_20261029/FULL_NATIVE_COMPLETION.md) suggests retaining a joint phase rather than multiplying marginal answers. Its finite dyadic orbit does not transfer: the base-3/base-8 phase here is an irrational rotation.
+
+This is a synthetic-transport calculation, not a bound for actual consecutive prime gaps or a proof of Gilbreath.
