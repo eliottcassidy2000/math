@@ -18,3 +18,7 @@ Over F2, left live bits are A=Z b where Z is the subset zeta transform on the m-
 For example at length 16, K=1 allows H={1,2,4,8,16}, not every count of the right parity. K=2 allows H={1,2,3,4,6,7,8,12,14,15}. In the simple tall case z=w≥16h, the meeting height is h|K−H|. So H gaps here persist as genuine height gaps, not just gaps in a hidden counter.
 
 Scope: arbitrary binary plateaux of dyadic length, not arbitrary lengths, and not a proof of prime adjacency or of the prime-2 wall.
+
+## Consecutive-prime seam
+
+The consecutive primes 30089, 30091, 30097, 30103, 30109, 30113, 30119, 30133 give half-gaps (1,3,3,3,2,3,7), hence the first normalized difference row (2,0,0,1,1,4). The plateau has h=1, K=1, H=2, and apex 1. Better: without reading H exactly, its even parity plus the dyadic sparse fiber gives H in {2,4}; both yield apex 1. Without that fiber, H=0 would also satisfy the parity and yield the false height 3. This is a local actual-prime certificate, not the main leading wall.
