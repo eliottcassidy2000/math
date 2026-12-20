@@ -8,3 +8,7 @@ Among interior positive lanes, the common stationarity derivative can have at mo
          Δ(x)+k Δ((D−x)/k),
 
 where terms are included only if the stated lane count fits, the other positive lane is in [c,1], and endpoints and homogeneous candidates are included separately. The exceptional lane may be absent. This reduces the original Q-dimensional problem to scalar comparisons for all Q,D; removing the exceptional candidate in every finite bank needs a separate proof.
+
+## Bounded total deficits stabilize at a finite bank size
+
+The reduction addresses the complementary range to the diverging-total rounding law. An optimizer uses at most ⌊D/c⌋+1 positive lanes: in a nonhomogeneous interior candidate every positive lane except the one exception has deficit at least c, and in a homogeneous optimizer with more than one positive lane its common deficit must be at least c by the same second-variation test. The endpoint-only case uses D whole lanes. Thus, for fixed D, once Q≥⌊D/c⌋+1 the optimal **total** gain is independent of Q; new lanes only add zero deficits. For 0<D≤c the single active lane is uniquely optimal up to placement, since strict convexity of Δ on [0,c] and Δ(0)=0 make merging any two positive deficits increase the gain. This gives an exact small-total boundary without any numerical approximation to c.
