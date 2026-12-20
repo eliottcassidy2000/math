@@ -1,0 +1,21 @@
+# Repeated pair reports have a four-erasure step law
+
+Extend the [trusted two-name panel stage](https://github.com/eliottcassidy2000/abstract-structures/blob/f1a2cdb4f254b94c06ac71d4119098430daf3093/abstract-concepts/gilbreath-two-name-trusted-stage-pair-erasure-sharp.md) to arbitrary nonnegative integer repetitions r(e) of each pair report. Let B(n,d) be the minimum total number of reports that permits any d−1 pair-report erasures while keeping the empty and singleton information trusted. Equivalently errors and erasures costing 2t+s≤d−1 are correctable. Write N=binom(n,2) and E₄(n)=ex(n,C₄). For n≥4 and fixed d≥1,
+
+    ceil(d/4)·(N−E₄(n)) ≤ B(n,d) ≤ ceil(d/4)·N,
+    B(n,4k) = kN   (k≥1),
+    (k+1)(N−E₄(n)) ≤ B(n,4k+1) ≤ (k+1)N−E₄(n)   (k≥1).
+
+In particular the limiting cost per possible pair **jumps by one full report** from d=4k to d=4k+1. At the first point above a multiple of four, the saving versus simply repeating everything k+1 times is Θ(n^(3/2)). For n≥5 the exact multiple-of-four optimum is unique: every pair is repeated k times.
+
+## Proof
+
+The trusted reports determine vertex sums. A hidden difference is therefore a real vector in the kernel of the unsigned vertex-edge incidence matrix. An edge contributes exactly r(e) different report positions when the difference on it is nonzero. Thus the minimum report distance is the least weighted support size of a nonzero kernel vector. The same obstruction applies to the full panel laws: scale a perturbation of the edge moments on an interior probability law supported on two-element states, retaining zero vertex sums. All lower and higher moments are then unchanged.
+
+Every four-cycle supports a nonzero kernel vector by alternating signs. No nonzero kernel vector has fewer than four support edges: every touched vertex must have degree at least two, and a triangle has no nonzero real alternating assignment. The distance condition thus forces every four-cycle to carry ≥d total repetitions. The graph of edges carrying less than ceil(d/4) contains no four-cycle. This proves the lower bound. Repeating everything ceil(d/4) times supplies the universal upper bound.
+
+For d=4k, sum every four-cycle inequality. All edges occur equally many times, yielding a total at least kN, with equality attainable. When n≥5, equality forces every four-cycle sum to equal 4k. On each four-element set, comparing its three cycles shows that all three opposite-edge sums are equal. The sum of all six edges is also constant, so every opposite-edge pair on every four-set has the same sum. Hence any two disjoint edges have complementary fixed weights. The graph whose vertices are edges of K_n, adjacent when disjoint, is connected and has an odd cycle for n≥5 (already a five-cycle on five vertices). The complementary-weight equations then force every edge weight k.
+
+For d=4k+1 put k reports on a maximum C₄-free edge set and k+1 elsewhere. Every support of size four is a four-cycle and uses at least one higher edge, hence is worth ≥4k+1. Every support of size five or more is worth ≥5k≥4k+1. This proves the refined upper bound. For completeness E₄(n)=Θ(n^(3/2)): counting common neighbors gives Σ_v binom(deg(v),2)≤N, hence the upper bound by convexity. For the lower bound put q² points and q² nonvertical lines of the affine plane over F_q on opposite sides, with q a power of two satisfying q≤sqrt(n/2)<2q, and add isolated vertices. Two points lie on at most one line, so the graph is four-cycle-free with q³ edges.
+
+Three prior distinctions matter here: [quartic edit bands](https://github.com/eliottcassidy2000/math/commit/1020290c773140d35b8) separate completed square supports from open paths; [pairwise repeated-edge budgets](https://github.com/eliottcassidy2000/math/blob/ef1b627513fbd9228a67a4105f2ef86400e165f2/research/erdos600-order62-size31-closed-reference-shape-and-matching-cap.md) retain overlap names rather than averaging local reference counts; and [named inverse versus pooled census](https://github.com/eliottcassidy2000/math/blob/3d284ec7fa26259acce3b03319a7de5b7833d0bb/research/heraclitus-gilbreath-pooled-wheel-inverse-condition-number.md) separates exact identifiability from conditioning. Here repetitions repair worst-case missing reports, not noise amplitude, and the whole result concerns synthetic observation panels, not primes.
