@@ -24,3 +24,17 @@ But (p_1-p_2=q(1-3q/2)). This proves the exact threshold, and at equality only t
 As in [Hadamard's mean formula](https://github.com/eliottcassidy2000/math/blob/2a4f03908082662d453622ba8846bee2ba7b6852/research/hadamard-gold32-three-gate-exact-mean-optimum.md), the mean extra swaps are (qm-\tfrac12\sum f(d_{ij})). Splitting a constant column strictly improves the mean and does not break any worst-case cap. With no constants, (d_{ij}=m-n_k). Concavity of f, proved above throughout the sharp interval, gives the same constrained balancing rule as for zero-detour probability: choose the least singleton count as large as the cap allows, then balance the other two. At (q<2/3) the concavity is strict. For (q>2/3), the three-bit balanced distances (2,2,2) lose in mean to (1,2,3), because (f(1)+f(3)-2f(2)=q(p_2-p_1)>0).
 
 The folding step is the same kind of single-crossing argument used in [the locked-phase minimax comparison](https://github.com/eliottcassidy2000/abstract-structures/blob/69109a4466962ad3fd11910f392a410abf007472/abstract-concepts/paley-locked-pair-minimax-sandwich.md), but here it resolves the exact range of the probability parameter in the gate model. It does not assume that bridges with these higher dimensions occur in any elliptic chart.
+
+## For every fixed q<1, balance returns in large dimensions
+
+The counterexample above 2/3 does **not** persist at all sizes for a fixed activity. For each fixed (0<q<1) there is a dimension threshold beyond which the capped no-detour bank again uniquely minimizes the mean, **simultaneously for every feasible radius cap**.
+
+First, the same one-crossing integral is eventually positive on odd indices even when its first value is negative. For (q>1/2), the total negative contribution has absolute value at most a constant times (c^t), where (c=2q-1<1). The positive contribution on any fixed closed interval strictly inside (c,1) with left endpoint b>c is bounded below by a positive constant times (b^t). Thus there is a finite D(q) beyond which f is strictly discretely concave.
+
+Next, no optimal bank can have any pair distance below D(q) once m is large. A constant column can be split without changing feasibility and strictly improves the mean, so consider only nonconstant columns. If a pair distance is below D(q), the sum of the three rewards is at most (f(D(q))+2f(m)). On the other hand the available antipodal bank with singleton counts (0,\lfloor m/2\rfloor,\lceil m/2\rceil) achieves the smallest worst-case radius and is feasible under every cap. Its reward is (f(m)+f(\lfloor m/2\rfloor)+f(\lceil m/2\rceil)). The centered finite-variance walk satisfies
+```
+f(t) ~ sqrt(2q/pi) * sqrt(t),
+```
+by the central limit theorem and uniform integrability of (|S_t|/\sqrt t) (bounded second moments). The alternative bank therefore has leading reward coefficient (1+\sqrt2>2) in units of (\sqrt{2q m/\pi}), excluding the short-distance candidate uniformly over caps. The strictly concave exchange then applies to every surviving optimum: balancing the two smaller distances, then making the largest as small as the cap permits, never lowers the minimum distance. It selects precisely the capped no-detour bank.
+
+Thus (q=2/3) is the exact **all-dimension** threshold, but each fixed activity below 1 has only finitely many dimensions where a capped mean optimum can differ. The proof is nonuniform as q approaches 1, where the positive Fourier interval shrinks.
