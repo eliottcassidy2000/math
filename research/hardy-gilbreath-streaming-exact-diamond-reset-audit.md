@@ -17,7 +17,7 @@ Start with the half-gaps from 3 to 5 onward. Keep 1 and 2 exact and replace each
 | 4096 | 1904 | 1275 | 2821 |
 | 8192 | 2022 | 2022 | 6170 |
 | 16384 | 4805 | 4805 | 11579 |
-| 24576 | 11541 | 11541 | 13135 |
+| 24576 | 11541 | 11541 | 13035 |
 | 32768 | 14899 | 14899 | 17869 |
 
 Through prime 386119, the result holds simultaneously for the 2^25395 allowed completions. The exact run made 217663044 cell updates and in 9411 of them tightened at least one endpoint versus the coarse update **on the same inputs**. It raised the streaming reset on 8292 appends, versus 8328 for the coarse run. These are comparisons of particular certificates, not of the best possible resets.
