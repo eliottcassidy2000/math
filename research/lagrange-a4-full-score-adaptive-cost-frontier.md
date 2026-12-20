@@ -1,0 +1,25 @@
+# The full A4 Euler information has an exact adaptive budget frontier
+
+[Erdős's identity-bit stopping rule](https://github.com/eliottcassidy2000/math/blob/db7789e138d15482d55b9102a8e3645232a59ad9/research/erdos-gilbreath-a4-adaptive-identity-read-budget.md) optimizes retention relative to the *fixed identity-bit bank*. [Gauss](https://github.com/eliottcassidy2000/math/blob/32c3813b2cf130741c26986a5b1e07bd2e636ce2/research/gauss-a4-euler-characteristic-adaptive-sufficient-read.md) and [Cauchy](https://github.com/eliottcassidy2000/math/blob/5a06c1f374f113ec16f47af67889e80390c8d477/research/cauchy-gilbreath-a4-euler-adaptive-likelihood-read.md) obtain full likelihood at expected cost tending to 3/2 queries. The latter is also the sharp threshold for retaining *asymptotically* all full-count information, and every point between zero and that threshold is sharp.
+
+**Theorem.** At fixed known orientability, among randomized adaptive protocols using arbitrary local binary queries, the maximum asymptotic fraction of full-count Fisher information at mean physical query budget C+o(1) is
+```
+min(1, 2C/3).
+```
+Queries may revisit a face. For a finite bank of F faces and expected number D of *distinct* faces touched, the retained fraction is at most min(1, (2/3)D+3^(−F)). At mean budget 6/5 the optimal fraction of full information is 4/5. This is not a contradiction with 10/11 of identity-bank information: their full-bank sample scales are different (9^F and 11^F, respectively).
+
+## The one-face coupling
+
+Order count symbols as (4,0,1). The independent proper-marginal law is P=(1/12,1/4,2/3). The raw Euler score is proportional to product j(z), where j(4)=3, j(0)=−1 and j(1)=0. Its square defines the information-weighted law: on the product bank it is Q^F with Q=(3/4,1/4,0). This law is the same at either reference orientation. Indeed the orientable density multiplier on the nonzero-score set is the constant 3, and all other tapes have zero score.
+
+Couple the P and Q arrays independently by face. Keep 4 and 0 unchanged; replace 1 by 4. The mismatch probability is 2/3. Run any adaptive protocol on both arrays with identical random seeds. Until a mismatched face is first touched on the P run, the two histories, including any repeated queries, agree. At each first touch on the P run the new matched pair is independent of the history deciding to touch it, even when its name is chosen adaptively. The probability that a mismatch is ever touched there is at most (2/3) times its expected number D of first touches, by summing those conditional probabilities. If the Q run touches all faces and no such mismatch occurs, the P run must also touch all faces, and all F face pairs must match. That last event has probability at most 3^(−F). Hence Q^F(all touched)≤(2/3)D+3^(−F).
+
+## From completion to information
+
+The score of a transcript is the conditional mean of the full score. If some face is untouched, that mean is zero: the probability of such a transcript is constant in the Euler parameter by exact equality of all proper marginals. An adaptive transcript can be viewed as a mixture of cylinders with that property by conditioning on the independent protocol seed, which is free to retain. On complete transcripts conditional Cauchy–Schwarz bounds the observed squared score by the full squared score on the same event. Dividing by full information gives at most the Q^F probability of touching all faces. For either physical orientation law the expected number of first touches is the same D as for the P array: whether a kth new face is touched depends only on the preceding k−1 faces, a proper set. Repeated questions can only raise physical cost. This proves the finite upper bound without assuming that a completed binary read retains the whole score.
+
+For sharpness, use the exact-score scan with probability min(1,2C/3) chosen by a recorded independent coin, and report nothing otherwise. The scan asks whether a face has count 1 until the first yes. It refines every face on the rare all-no branch, so the whole score is preserved whenever the coin selects the scan. Its mean cost is 3/2+O(F3^(−F)) for either orientation. Mixing therefore attains the full frontier asymptotically. This is an information statement for the finite palette experiment, not a prime-adjacency or algebraic descent result.
+
+## The reusable bound
+
+The same proof works whenever a product reference with single-site law P has a product centered score: use its squared-score tilt Q, and any maximal coupling of P,Q. A local protocol's retained score fraction is at most δD+(1−δ)^F, where δ=TV(P,Q); no adaptivity assumption other than touching a fresh site's value only through a local query is needed. When δ is exactly the P mass of the zero-score symbols, scanning for that set and refining on the rare branch attains the analogous linear frontier min(1,δC). This last tightness can fail if the tilt shifts substantial mass between nonzero scores: the coupling bound itself still holds.
