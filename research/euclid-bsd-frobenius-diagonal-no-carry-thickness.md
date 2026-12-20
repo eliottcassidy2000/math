@@ -1,0 +1,22 @@
+# A no-carry test for the Chapter 15 diagonal implication
+
+**Scope:** ordinary local ideal, sharp on the special fiber, with a sufficient bound on its thickening. This neither compares mixed-family kernels nor verifies a saturated endpoint or a global rank claim.
+
+[Chapter 15.5, ordinary calculation](https://github.com/openai/math/blob/82134501e62799757b9ca899d24403885c3dd1bf/preprints/The-rank-conjecture-of-Birch-and-Swinnerton-Dyer-for-elliptic-curves-over-Q-December-19-2026/build/main.tex#L61321-L61355) uses total degree to get an inclusion. Following [Hardy's joint-kernel audit](https://github.com/eliottcassidy2000/math/blob/ce4e5296a8165408a14c839f8c5c2974bf5be06a/research/hardy-bsd-ordinary-kernel-stack-good-prime-replay.md), keep all three divisor equations on one ordinary source. The arithmetic that governs cancellation on its special fiber is the same digitwise expansion that gives the Sierpiński stencil for Rule 90 at two. The [gluing atlas, cards A01 and A03](https://github.com/eliottcassidy2000/abstract-structures/blob/main/cards/kaczynski-observation-gluing-atlas.md) explains why to keep the three separate thickness marks rather than their sum.
+
+## Exact threshold in characteristic q
+
+Let A,B,C be the orders of the xz diagonal, the yz diagonal, and the Frobenius bracket respectively. Here q is prime. At a common geometric point, choose the affine chart for the pencil u and write U=u(x)-u(z), V=u(y)-u(z), F=u(x)-u(y)^q. Put g=u(z)^q-u(z). The identity in this chart on the special fiber is g=U-F-V^q. The other projective chart works by interchanging coordinates. First suppose the pencil is unramified. Then U,V are diagonal parameters and (U,V,F) are formal coordinates: in the diagonal direction the bracket is u(z)-u(z)^q, transverse with unit derivative. Our quotient is the three-variable box U^A=V^B=F^C=0. Set J=ceil(B/q). Its exact threshold h (least positive exponent with g^h=0) is
+
+    h = 1 + max(a+c+j : 0<=a<A, 0<=c<C, 0<=j<J,
+                         the base-q sum a+c+j has no carry).
+
+A term in the expansion of g^d is indexed uniquely by (a,c,j), with V exponent qj. Write d in base q and expand each digit factor using Frobenius. Its coefficient is nonzero precisely when the three digits at every place sum to the digit of d without carry; the individual digit multinomials are units. This proves the formula and gives an eight-state digit calculation: scan from the most significant digit down, recording for each summand whether its upper bound is still tight.
+
+For a ramified pencil choose honest diagonal parameters s,t from a parameter on E instead. On the special fiber U=s times a power-series factor and V=t times another; those factors need not be units, so the numerical formula above is *not* asserted there. It still gives a sufficient threshold there, since U^A and V^B vanish and F^C=0 in the quotient. In particular the maximum over the geometric support equals the displayed formula whenever there is any unramified sector. Units used in writing the bracket or marker in local pencil charts do not affect vanishing.
+
+At q=5 and A=C=4, B=20, the three caps are 3,3,3. The first zero power is 5, not the degree-only ceiling 10. For A=C=4·5^r and B=20·5^r the exact threshold is 5^(r+1), versus 12·5^r−2 from total degree. The top digit can reach 4 without carry, and one lower tail can fill every lower digit. A sparse multinomial replay at q=2,3,5,7 and all A,C,J from 1 to 8 agreed in 2,048 boxes.
+
+## Thickened ordinary box
+
+Over the ordinary ring modulo q^D, take the quotient by the three divisor powers first. If the special-fiber formula gives h then g^h belongs to q times that quotient, so g^(hD)=0. One can take the smaller of hD and the manuscript's total-degree bound; hD need not be sharp. The explicit saving in the example is a special-fiber result, not an asymptotic improvement at the manuscript's linked values of K and D. In the actual argument the comparison with mixed-family maps on a shared source and the intrinsic endpoint embedding still have to be checked separately.
