@@ -32,6 +32,15 @@ n log((1+r)/(1−r)) = log(4n) + (1/2)log(1−r) − (3/2)log(1+r) + O(1/n).
 ```
 Since the roots tend to r=0, this gives r=O(log n/n), and then 2nr=log(4n)+O(log n/n). Converting from r to q gives the stated precision. The last-index asymptotic follows by taking consecutive odd thresholds bracketing q; their leading equivalents coincide.
 
+## The next coefficient
+
+[Cauchy independently obtained the leading ladder law](https://github.com/eliottcassidy2000/math/blob/937d3356a1c2637def38f17e708281b32369e345/research/cauchy-gold32-lazy-walk-return-threshold-ladder.md). Keeping one more term distinguishes the two endpoint amplitudes. Put L=log(4n). The sharper expansions are
+```
+2n r_n = L + (1−L)/n + O(L³/n²),
+2n(1−q_n) = L + (1−L−L²/2)/n + O(L³/n²).
+```
+For P_n the amplitude correction is v/4 and beta correction −15/(8n), giving relative coefficient −15/8+3(1+r)/8. For M_n the amplitude correction is −v/4 and beta correction −3/(8n), giving −3/8−(1−r)/8. The difference of these two relative coefficients is 1−r/2. The beta coefficients follow from Γ(n+1)/Γ(n+1+α)=n^(−α)(1−α(α+1)/(2n)+O(n^−2)), and the average v in the beta integrals is α(1±r)/(n+1+α). The O(v²) amplitude remainders integrate to relative O(n^−2) uniformly. Therefore the root equation becomes 2nr=L−2r+1/n+O(r²+n r³+r/n+n^−2). Insert r=O(L/n), solve, and use 1−q=r/(1+r). As a numerical check, n=8191 gives 2nr−L about −0.0011483234; the correction (1−L)/n is about −0.00114727.
+
 ## Numerical check (not needed by the proof)
 
 A midpoint integral and bisection give the following sample pairs (n,q_n), rounded:
