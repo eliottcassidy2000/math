@@ -1,0 +1,15 @@
+# The reciprocal escape leaves an exact polynomial quotient nearby
+
+The [far-location law](https://github.com/eliottcassidy2000/math/blob/61b9f95518798471009fc979be35c79bfc6b1d0e/research/hadamard-staircase-far-seam-universal-signed-shape.md) describes the positions that escape. Here is the complementary **nearby** register. Fix r active names A, and condition on exactly k of the r−1 inactive names being outside radius R. Given any specific escaping k-tuple of positive probability, the remaining nearby names converge in total variation, **uniformly over the tuple**, to the projection ensemble obtained by deleting the polynomial directions 1,a,…,a^k from the active coordinates. The TV error is O_A(1/R). Consequently the limiting signed far locations and the full nearby set are independent.
+
+Let P project onto the perpendicular of the all-ones vector and b(j)=sqrt(C) P(1/(a−j))_{a∈A}. The exact normalized cofactor law is the projection ensemble from the orthonormal row frame b. Conditioning on inclusion of specified far sites J modifies that frame by projecting out their span W_J=span{b(j): j∈J}: the squared determinant factors into the squared volume of the far columns and the squared volume of the remaining columns projected onto W_J^⊥. Those remaining columns are still a Parseval frame because the original frame is Parseval and the removed columns project to zero.
+
+To compare W_J for all far tuples, put t_i=1/j_i. Scaling each column does not change the span; the scaled column is P[a/(1−at_i)]. Its Newton divided difference on t_1,…,t_l is **exactly**
+    
+    P[a^l / ∏_(i=1)^l (1−a t_i)].
+
+This follows from subtracting the two rational divided differences and dividing by the difference of their last and first arguments. The triangular divided-difference operation is invertible for distinct sites. Every resulting column is O_A(R^−1) from P(a^l), uniformly even if some t_i nearly coincide. The limiting columns are linearly independent since r>k. Thus the two span projections differ by O_A(R^−1).
+
+The frame embedding into the square-summable inactive-site coordinates is an isometry. Choose orthonormal bases of the two remaining subspaces at distance O_A(R^−1); the exterior products stay at that distance. Their squared coordinate magnitudes are the two subset laws, and Cauchy–Schwarz bounds TV by the exterior-vector distance. The extra conditioning that there are no more outside sites costs O_A(R^−3) uniformly: the Palm one-site inclusion probabilities are at most ||b(j)||² and their outside sum has the cubic bound. This proves the assertion in the discrete total-variation sense, before taking the continuous limit of the far sites.
+
+For A=(0,2,4) and k=1, the sole nearby register is the unit direction (1,−2,1)/sqrt(6). It selects either internal separator j=1 or j=3 with probability 32C/27 each, for a combined 64C/27 (about 96.1%). One distant escape therefore deletes a linear trend, and its partner concentrates between the three active names almost regardless of which way the escape went. This is a conditional law of the staircase cofactor ensemble, not of consecutive primes.
