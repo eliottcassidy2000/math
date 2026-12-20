@@ -11,6 +11,10 @@ one of the four bits zero?” has three other exact forms.
    \(k/4-1\) times, the number of **distinct occupied nonzero sites**
    is odd. The same holds if we start only on units.
 
+The [fixed square counts](fermat-fixed-square-counts.md) give another
+test with two Pascal masks at 1 and 27. They use only one squaring
+of every positive start in the first half of the residue space.
+
 Each statement is equivalent to compositeness of \(F_n\), and thus
 to the existence of a nonzero [carry minor anchored at 3](fermat-height-pairing.md).
 **OPEN.** The proofs do not establish any of these statements
