@@ -15,6 +15,6 @@ Thus for K≤2 and two tall exteriors z,w, the exact apex support needs only the
 
 Over F2, left live bits are A=Z b where Z is the subset zeta transform on the m-cube. Right live bits are B=Z R b, where R reverses all coordinates of the vector and therefore complements the subset label of a bit. The single-coordinate zeta matrix is [[1,0],[1,1]] and the complement matrix swaps its two coordinates. The zeta transform is involutory; the single-coordinate product Z R Z is [[1,1],[0,1]]. Tensoring gives B=Zᵀ A. A left bit at subset S therefore contributes on every subset of S. One bit gives 2^|S|, and two bits give the symmetric difference of their two subcubes, subtracting twice their intersection. When two one-sided folds propagate inwards the underlying pure plateau determines each live bit until the exteriors meet, so the final |F^K(z)−F^H(w)| is exact.
 
-For example at length 16, K=1 allows H={1,2,4,8,16}, not every count of the right parity. K=2 allows H={1,2,3,4,5,6,7,8,10,11,12,14,15}. In the simple tall case z=w≥16h, the meeting height is h|K−H|. So H gaps here persist as genuine height gaps, not just gaps in a hidden counter.
+For example at length 16, K=1 allows H={1,2,4,8,16}, not every count of the right parity. K=2 allows H={1,2,3,4,6,7,8,12,14,15}. In the simple tall case z=w≥16h, the meeting height is h|K−H|. So H gaps here persist as genuine height gaps, not just gaps in a hidden counter.
 
 Scope: arbitrary binary plateaux of dyadic length, not arbitrary lengths, and not a proof of prime adjacency or of the prime-2 wall.
