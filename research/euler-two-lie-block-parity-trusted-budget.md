@@ -1,0 +1,13 @@
+# Full raw bank with two lies and supplied block parities
+
+Let the coordinates be partitioned into blocks with an exact even-parity promise on each. Read each coordinate once with at most two wrong reports, and decide zero versus nonzero with additional trusted linear XOR reports. Let M be the maximum block size and b the number of blocks of size at least two. The exact worst-case trusted budget is
+
+    max(ceil(log2 M), 2 if b >= 2, else 0).
+
+If b=0 the budget is zero. This combines the [two-lie XOR budget](https://github.com/eliottcassidy2000/math/blob/1b2b10f910c04861eb88d45a2d0f8128fab0d9b6/research/gauss-gilbreath-balanced-two-lie-trusted-xor-tradeoff.md) with the [block parity fibers](https://github.com/eliottcassidy2000/math/blob/a2ab16dad0daba513f95d52dd93444d9202c0d20/research/gilbreath-sixteen-lane-parity-marks-exact-doubleton-fibers.md).
+
+Lower bound on the zero raw transcript: in each block, the trusted reports must assign distinct column labels, or a true within-block pair can imitate zero using two lies. In a different transcript choose one positive raw site in each of two nontrivial blocks. For each of those blocks choose a legal within-block pair containing its positive raw site; call the two pair vectors v,w. The four true candidates 0,v,w,v+w can all give the same raw transcript (two errors for each), even for interleaved queries. To certify zero, the trusted queries along the zero response path must have trivial kernel on this two-dimensional space. Thus two reports are necessary. For a restricted fiber this argument needs the named four-candidate square, not just the two pairs.
+
+Upper bound: read the raw bank first. If the raw word has weight more than two reject. On a zero raw word the only competitors are within-block pairs, excluded by the distinct labels within each block; the same labels can be reused across blocks. On a weight-one raw word verify its positive site. If false, the remaining single error cannot hide a nonzero even-total word on the other coordinates. On weight two verify both positive sites; if both false the lies are spent. In the only nontrivial case where the budget is one (just one block of size two), verify either coordinate in that block; this settles every transcript.
+
+Example: two length-two blocks need two trusted reports, not the one suggested by the largest block on an all-zero transcript. The four candidates are the two independent Boolean choices of the pairs, and their combined presence is exactly what produces the cross-block surcharge. This is an abstract promise theorem, not a claim that every prime fiber contains the witness square.
