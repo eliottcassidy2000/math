@@ -29,3 +29,13 @@ I evaluated the conditional expression against explicit residue words for n=1,2,
 - [Noisy Rule 30 collar bank](https://github.com/eliottcassidy2000/math/blob/948c3f3f10bcb3927225731928e199ef47be083e/research/rule30-time64-depth12-adaptive-one-wrong.md): conditioning on the branch that spends the lie completely changes the residual audit. Here the endpoint agreement decides whether the tail event is possible at all.
 
 Only the parity maps and transitivity are deterministic facts for prime sequences. The exact probability is for the independent-residue surrogate and does not imply prime ordinal correlations, integer fringe heights, or Gilbreath's conjecture.
+
+## Exact symmetric-Markov endpoint benchmark
+
+[Hadamard](https://github.com/eliottcassidy2000/math/blob/5c93e8387be7ec96d1acae2d65d6b9de2f3c8cfa/research/hadamard-gilbreath-dyadic-derivative-endpoint-mode.md) treats positive two-state chains by conditioning. [Gauss's aligned pool law](https://github.com/eliottcassidy2000/math/blob/0647e2328f983e62b964eb469ca18d624f3d5088/research/gauss-gilbreath-markov-parity-terminal-pools.md) directly feeds Markov signs into the Pascal bank. If the *base residues* instead form a symmetric multiplicative Markov walk, its sign increments are independent with common mean ρ, and these increments are what enter the fringe. The initial residue can have any law independent of increments.
+
+Conditioning on the two endpoints restricts just the product of the n independent increments. The all-zero terminal event already forces product +1 because its apex is zero. It therefore has conditional probability
+```
+1[e=f] · 2^(1−k) W_(n,k)(ρ)/(1+ρ^n).
+```
+For the exact cap-two tail conditional also on nonzero gap parity, replace 2^(−k)W_(n,k)(ρ) in the numerator by 2^(−k)W_(n,k)(ρ)−[(1+ρ)/2]^n, and replace the unscaled denominator (1+ρ^n)/2 by (1+ρ^n)/2−[(1+ρ)/2]^n, on the agreeing slice. This chain formula is distinct from the derivative formula for independent residues: symmetric Markov residues have independent *gaps*, while independent biased residues have dependent gaps with the endpoint seam.
