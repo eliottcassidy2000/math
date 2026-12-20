@@ -1,6 +1,6 @@
 # The fifth staircase read detects a squared reciprocal area
 
-At a common bulk location, the [exact four-read adaptive optimum](https://github.com/eliottcassidy2000/math/blob/da39ea09e0dfb2392b11cb43fd9ec83e49c64fd4/research/gilbreath-staircase-four-mixed-adaptive-exact-optimum.md) is 3/8+116/(15π²), in units W|λ|/m. A fifth query raises this by at least
+At a common bulk location, the [exact four-read adaptive optimum](https://github.com/eliottcassidy2000/math/blob/da39ea09e0dfb2392b11cb43fd9ec83e49c64fd4/research/gilbreath-staircase-four-mixed-adaptive-exact-optimum.md) is 3/8+116/(15π²), in units W|λ|/m with W=2x/(π√(1−x²)). A fifth query raises this by at least
 
     (1/8) (1−128/(9π²))² = 0.02431… .
 
