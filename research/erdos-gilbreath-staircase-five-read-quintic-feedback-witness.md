@@ -5,7 +5,7 @@ The [exact four-read adaptive optimum](https://github.com/eliottcassidy2000/math
     3/8 + (96731/44100) C + (128/81) C² = 1.5235350568…,
     C = 4/π²,
 
-in the same W|λ|/m units. This is a certified lower bound for five reads, not an unrestricted five-read optimum.
+in units of the full one-active squared amplitude times |λ|/m. This is a certified lower bound for five reads, not an unrestricted five-read optimum. [Gauss](https://github.com/eliottcassidy2000/math/blob/af1d19da524f47fe08e5f94a121e67e3c67623b3/research/gauss-staircase-five-read-quintic-feedback.md), [Cauchy](https://github.com/eliottcassidy2000/math/blob/3bfaf35b2a7e5a01f1e44e789e2d19c764a9784f/research/cauchy-staircase-five-read-mixed-opening-reciprocal-area.md), and [Shannon](https://github.com/eliottcassidy2000/math/blob/22b3044e4d690c906042013052bd867d1c5c2cd0/research/shannon-staircase-five-read-nine-span-feedback.md) independently obtained the same slope.
 
 ## Why a fifth read changes the score
 
