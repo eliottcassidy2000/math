@@ -58,3 +58,43 @@ console.log(out);
 - [March order-nine Steiner tournament](https://github.com/eliottcassidy2000/math/commit/22b937bb4f0492e66021b4c1ae7b35362ecf780d): triangle incidence is an exact common representation, but Hamilton-path counts are not the trace test.
 - [March n=6 skip-triple tiling census](https://github.com/eliottcassidy2000/math/commit/849cff3df53ee1ebdc1bb61dfbe145323a0836a4): the named missing pieces must be kept through the exhaustive case split. Here that mark is the leave cycle partition.
 - [March scalar-transfer regularity experiment](https://github.com/eliottcassidy2000/math/commit/dfe44f55b0ac2910acd246328c33976238d24ce5): equality can force regularity but it need not determine the whole structure. Here 2-regularity still leaves four decompositions into cycle lengths.
+
+## Two Golay-core extension families cannot close the remaining 19-lane case
+
+The upper bound is now [20 by an affine repair](https://github.com/eliottcassidy2000/abstract-structures/blob/fae207d670f78dd6993b9f5e8da44f7272f482ef/abstract-concepts/elliptic-three-erasure-twenty-lane-affine-repair.md) and independently [20 by shortening and puncturing Golay](https://github.com/eliottcassidy2000/math/blob/08466a9782c504cd090484ca8f5175e06179e9f0/research/gauss-elliptic-three-erasures-nineteen-twenty-bracket.md). It is natural to try length 19 Golay-derived cores. The following exhaustive check excludes **both specified rank-eight cores with any ninth row**, not all 19-lane banks.
+
+- Shorten the extended Golay code in coordinates 0,1,2; puncture 3,4; take the even subcode. Exactly 1,168 extension cosets pass the ambient distance test; the largest rank of eligible named rows is 8.
+- Shorten it in coordinates 0,1,2,3 and puncture 4. Exactly 888 extension cosets pass the ambient distance test; the largest rank of eligible named rows is also 8.
+
+We use the explicit cyclic generator below, with an overall parity bit added in coordinate 23. No classification of Golay coordinate orbits is used. For a putative length-19 solution, the same quotient-cap argument as above bounds each named row's weight by six: weight at least seven leaves quotient dimension at most four and at least eleven outside check columns, more than a sum-free set there. Thus only rows with weight 4–6 need testing. For each row r, test the weight of the restriction outside r for all words other than 0,r.
+
+```js
+const q=(1<<11)|(1<<9)|(1<<7)|(1<<6)|(1<<5)|(1<<1)|1;
+const w=new Uint8Array(1<<19);for(let x=1;x<w.length;x++)w[x]=w[x>>1]+(x&1);
+const weight=x=>{let c=0;for(;x;x&=x-1)c++;return c;};
+const rank=L=>{const B=[];for(let x of L){for(const y of B)x=Math.min(x,x^y);if(x)B.push(x);}return B.length;};
+const words=[];for(let a=0;a<4096;a++){
+ let x=0;for(let i=0;i<12;i++)if(a>>i&1)x^=q<<i;
+ x|=(weight(x)&1)<<23;words.push(x);
+}
+const families=[words.filter(x=>!(x&7)).map(x=>x>>5).filter(x=>!(w[x]&1)),
+                words.filter(x=>!(x&15)).map(x=>x>>5)];
+const out=[];
+for(const D of families){
+ if(D.length!==256||rank(D)!==8)throw Error("core");
+ const ev=D.filter(r=>r&&w[r]>=4&&w[r]<=6&&D.every(x=>!x||x===r||w[x&~r]>=4));
+ const seen=new Set;let tests=0,max=0;
+ for(let v=1;v<w.length;v++){
+  if(seen.has(v))continue;const E=D.map(x=>x^v);for(const x of E)seen.add(x);
+  if(E.some(x=>w[x]<4))continue;
+  tests++;
+  const eligible=ev.filter(r=>E.every(x=>w[x&~r]>=4));
+  for(const r of E)if(w[r]>=4&&w[r]<=6&&D.every(x=>!x||w[x&~r]>=4)&&E.every(x=>x===r||w[x&~r]>=4))eligible.push(r);
+  max=Math.max(max,rank(eligible));
+ }
+ if(seen.size!==1<<19)throw Error("cosets");
+ out.push([tests,max]);
+}
+if(JSON.stringify(out)!==JSON.stringify([[1168,8],[888,8]]))throw Error("extension census");
+console.log(out);
+```
