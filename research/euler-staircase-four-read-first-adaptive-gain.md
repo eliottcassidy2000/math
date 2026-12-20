@@ -1,6 +1,6 @@
 # The fourth staircase read is the first to reward mixed-parity feedback
 
-Stay in an o(m)-wide window around a fixed bulk point x∈(0,1), and compare fair binomial time with log-odds λ/m. In units of W|λ|/m, where W=x/(π√(1−x²)), the best fixed bank of at most four named bits has leading small-bias TV slope **1/2+4/π²**, exactly the fixed adjacent triple's slope. A four-read feedback strategy reaches **3/8+20/(3π²)**, about 1.050 instead of 0.905. This is a strict adaptivity gap; the adaptive coefficient is a lower bound, not asserted optimal. [Three reads had no gap](https://github.com/eliottcassidy2000/math/blob/21521436ac2fb4a0a925a1dcba837f4674ab1a6f/research/gilbreath-staircase-three-mixed-adaptive-optimum.md).
+Stay in an o(m)-wide window around a fixed bulk point x∈(0,1), and compare fair binomial time with log-odds λ/m. In units of W|λ|/m, where W=2x/(π√(1−x²)), the best fixed bank of at most four named bits has leading small-bias TV slope **1/2+4/π²**, exactly the fixed adjacent triple's slope. A four-read feedback strategy reaches **3/8+20/(3π²)**, about 1.050 instead of 0.905. This is a strict adaptivity gap; the adaptive coefficient is a lower bound, not asserted optimal. [Three reads had no gap](https://github.com/eliottcassidy2000/math/blob/21521436ac2fb4a0a925a1dcba837f4674ab1a6f/research/gilbreath-staircase-three-mixed-adaptive-optimum.md).
 
 ## Fair derivatives on four names
 
