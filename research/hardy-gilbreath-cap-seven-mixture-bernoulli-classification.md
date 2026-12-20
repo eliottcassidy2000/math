@@ -83,7 +83,7 @@ const comb=(n,k)=>{let v=1n;for(let i=1;i<=k;i++)v=v*BigInt(n-i+1)/BigInt(i);ret
 const sieve=new Uint8Array(P+1);for(let p=2;p*p<=P;p++)if(!sieve[p])for(let q=p*p;q<=P;q+=p)sieve[q]=1;
 const tail=BigInt(P-13), etc=[];
 // At cutoff P track the normalized factorial polynomial with c0=1 and c1 constant.
-for(const [id,row] of AA.entries())if(id<5){
+for(const [id,row] of A.entries())if(id<5){
  const a=row.map(BigInt),n=a.length-1,T=a.reduce((s,x)=>s+x,0n),pp=BigInt(n);
  const c=a.map((_,i)=>a.reduce((s,x,j)=>s+(j>=i?comb(j,i)*x:0n),0n));
  const lo=c.map(x=>x*S/T),hi=c.map(x=>ceil(x*S,T));
