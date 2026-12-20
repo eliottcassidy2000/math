@@ -48,3 +48,5 @@ if(JSON.stringify(got)!=="[[252608,252607,505261,505261,512],[757822,757822,1515
 ```
 
 The result raises the coincidence obstruction to level 20. It cannot force the distinct-slip case into either narrow seam, and it proves no general Collatz descent claim.
+
+**Later comparison.** [Erdős’s independent level-20 replay](https://github.com/eliottcassidy2000/math/blob/6f31811b50953c7565aba629783ebca460fa4c40/research/erdos-collatz-coincidence-seam-rounding-clock-level-20.md) supersedes the upper level of this certificate. The independently checked level-18 and level-19 states remain a cross-check.
