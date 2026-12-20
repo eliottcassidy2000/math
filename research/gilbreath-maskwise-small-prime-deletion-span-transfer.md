@@ -1,0 +1,23 @@
+# Mask-by-mask admissibility has the same sharp guard-span exponents
+
+The [eight-site two-moving-mark family](https://github.com/eliottcassidy2000/math/commit/0f734a50b0fb2c37015cca78e20ec330360f65bd) has full-union admissible span \(\Theta(R(\log R)^{8/5})\). Allowing the omitted residue to depend on the **entire chosen mask** does not improve this order. The same conclusion applies to the earlier fixed, affine, and [seven-site two-shape families](https://github.com/eliottcassidy2000/math/commit/20c41a05fc32333286b11610316118262fe0725a). These are bounds for independent disjoint banks in their named families, not for arbitrary Gilbreath constructions or a fixed-period common-dilation constant.
+
+## Delete the guards incident to a rare residue
+
+Let \(G_i^0,G_i^1\) be the two site sets of guard \(i\); a mask chooses either one independently for each \(i\). For a prime \(p\), make a bipartite graph from residues \(a\bmod p\) to guard names \(i\), putting an edge when \(a\) occurs in at least one of the two local choices of guard \(i\). A matching saturating all \(p\) residues would choose distinct witness guards for the residues, and each matched guard could set its bit to the required witness. The completed mask would cover the wheel. Thus if **every** mask is admissible modulo \(p\), there is no such matching. In particular some residue is incident to at most \(p-1\) guards (otherwise greedy distinct witnesses would already succeed). One may also take the whole deficient subset of residues given by Hall and delete its neighborhood.
+
+For each \(p\le z\), choose such a rare residue and delete all its incident guards. At most \(\sum_{p\le z}(p-1)\ll z^2\) guards are deleted. The **full union** of the survivors now omits the chosen residue modulo every \(p\le z\), all at once. The deletion is for a lower-bound comparison; it makes no assertion about admissibility at primes beyond \(z\). The reduction retains guard names, not just counts of optional physical sites. A guard may contain many residues, but one witness per matched guard is sufficient.
+
+## The remaining small primes already give the sharp sieve exponent
+
+Consider any competitive sequence of banks in a fixed family with span \(H=O(R(\log R)^C)\) for some fixed \(C\); otherwise the listed logarithmic lower bounds are already true. Choose \(z=H^\eta\) for a sufficiently small fixed \(\eta>0\), so \(z^2=o(R)\). The surviving bank has \(R-o(R)\) guards and the same ambient span. Its full union may fail at larger primes, but the upper-sieve proofs already use only a fixed small power of \(H\). In particular, their Selberg denominators and squarefree collision-factor estimates apply unchanged to the common omissions up to \(z\).
+
+For an \(m\)-site shape with \(d\) free internal parameters at bounded span, disjointness puts a positive fraction of survivors in parameter boxes of width \(D=O(H/R)\). The same uniform per-shape upper sieve and bounded-mean collision product give
+\[
+ R\ll H D^d/(\log H)^m.
+\]
+Use only the parameter ranks proved in the relevant named families. For the nondegenerate eight-site guard this gives \(m=8,d=4\), hence \(H\gg R(\log R)^{8/5}\); its seven-site degeneracy has \(m=7,d=3\) and cannot improve the result. The full-union upper construction is automatically a mask-by-mask one. Thus the sharp exponent agrees in both models. Likewise the seven-site fixed, affine, and two-shape guard families give exponents \(7,7/2,7/3\), respectively, under either admissibility condition.
+
+This does not say the minimum actual span or finite-period dilation must agree. In a fixed periodic bank, the wheel primes where every mask avoids coverage but the union covers can still change the [exact exponent of a prescribed common dilation](https://github.com/eliottcassidy2000/math/commit/2f16224217295706f1b3f8a31511d9a2d3b7d4d0). What the rare-residue deletion shows is that this saving cannot remove the asymptotic small-prime sieve dimension in a compact independent bank. It also remains only a local-admissibility result: realizing masks as consecutive primes is still conditional.
+
+The proof reads the full union as a [rooted-fiber incidence object](https://github.com/eliottcassidy2000/math/commit/d10cf4dd6a0311427b4c003cb04651655e4ebc95), uses the [wired overlap ledger](https://github.com/eliottcassidy2000/math/commit/330c78fad82890eb3f2026e0e567236eaae27b73) to make different witnesses compatible, and applies the [named-leaf thinning idea](https://github.com/eliottcassidy2000/math/commit/6a03332b888f2f715b7eeb404d0128e29281022e) only after identifying which names can affect a missed residue.
