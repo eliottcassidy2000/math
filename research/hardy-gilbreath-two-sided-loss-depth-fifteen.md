@@ -1,4 +1,4 @@
-# Two-sided Gilbreath loss ledger through depth 15
+# Two-sided Gilbreath loss ledger through depth 16
 
 Extend [Kaczynski’s common-loss ledger](https://github.com/eliottcassidy2000/math/blob/f75903a9f0dd502d29c94b5e3cd5ec22a5d37c31/research/gilbreath-two-sided-loss-ledgers-depth-thirteen.md), which builds on [Euler’s shared-loss cap-bit test](https://github.com/eliottcassidy2000/math/blob/f0f5ba20b5579a87851ca33b3708c185ceb2d8f6/research/euler-gilbreath-path-adaptive-cap-bit-bounds-depth-thirteen.md). For a real initial row in [0,M], write d(x)=min(x,M−x), δ=M−apex>0. The smaller endpoint deviation divided by δ is at most:
 
@@ -9,6 +9,9 @@ Extend [Kaczynski’s common-loss ledger](https://github.com/eliottcassidy2000/m
 | 14 | 32 | 966/13 | 4088 |
 | 14 | 80 | 8253/115 | 4088 |
 | 15 | 128 | 6624/55 | 8184 |
+| 16 | 192 | 47712/227 | 16368 |
+
+[Gauss independently obtained the same depth-14 factor](https://github.com/eliottcassidy2000/math/blob/ca527fb3fdf3c9487347f491bc734a007f686486/research/gauss-gilbreath-mixed-endpoint-loss-ledgers-depth-fourteen.md), and improved the depth-12 and depth-13 factors by combining different valid endpoint ledgers. The maximizing depth-16 word starts with five zero turns rather than four.
 
 These are upper bounds, not sharpness claims or prime-gap results. For the smaller-depth checks the JS port independently reproduces Kaczynski’s published numbers.
 
@@ -69,7 +72,7 @@ function run(n,T,count){
 }
 for (const [n,T,N,D,w] of [[12,32,455,16,1016],[13,32,5488,121,2040],
                           [14,32,966,13,4088],[14,80,8253,115,4088],
-                          [15,128,6624,55,8184]]) {
+                          [15,128,6624,55,8184],[16,192,47712,227,16368]]) {
   const got=run(n,T,1);
   if(String(got)!==String([N,D,w])) throw Error(got);
 }
