@@ -31,9 +31,13 @@ Over F₁₉, mark (0,1,2) or (0,1,8). In both cases 0→1→λ→0. For λ=2 al
 
 ## What transfers
 
-- The [marked K₄ XOR atlas](https://github.com/eliottcassidy2000/abstract-structures/blob/3892ebc2c31225c518c810a7a833eae3430d3763/abstract-concepts/marked-k4-xor-and-gilbreath-even-block-restart.md) already distinguishes XOR from integer height. Here the integer lift of XOR is the difference of the two *population counts*. The single/pair-arrow projections genuinely lose it.
+- The [marked K₄ XOR atlas](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/marked-k4-xor-and-gilbreath-even-block-restart.md) already distinguishes XOR from integer height. Here the integer lift of XOR is the difference of the two *population counts*. The single/pair-arrow projections genuinely lose it.
 - At a good prime p≡3 mod 4 at which the cubic splits, the histogram gives the good Euler denominator 1−a_p T+pT². This is a local reformulation, not the BSD equality between analytic and rational rank. Nonsplit primes, primes of the other congruence class, bad factors, and the global comparison to rational points are not supplied by this chart. In particular there is no verified inference here from tournament tilings to the rank claimed in the linked December 19 manuscript.
 - [Sutherland, MIT 18.783, Point counting](https://math.mit.edu/classes/18.783/2013/LectureNotes8.pdf) gives the standard quadratic-character point count underlying the dictionary. The proof above does not use the rank manuscript.
+
+## The exact interface with the December 19 rank preprint
+
+In [the manuscript source](https://github.com/openai/math/blob/82134501e62799757b9ca899d24403885c3dd1bf/preprints/The-rank-conjecture-of-Birch-and-Swinnerton-Dyer-for-elliptic-curves-over-Q-December-19-2026/build/main.tex), see “A finite sum of Frobenius correlations” and “From the score to an upper bound for the rank.” Its local recurrence uses c_p=2cos(θ_p)=a_p/√p. Set C₀=2, C₁=c_p and C_{j+1}=c_p C_j−C_{j−1}; then C_j=2cos(jθ_p). At charted primes the eight K₄ bins therefore determine every angular coefficient used in that prime's score, without a tournament over each extension field. They also detect the trace-zero two-step sign reversal of the velocity recurrence: c_p=0 implies U_{n+2}=−U_n. In the F₁₉ pair above the first angular coefficient changes from 0 to −8/√19 and the second from −2 to 26/19, despite identical pair marginals. This is an exact substitution for the angular data. It neither provides the velocity laws built from rational points nor justifies the preprint's global rank comparison.
 
 ## Next question
 
