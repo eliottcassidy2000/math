@@ -99,3 +99,27 @@ for(let i=0;i<80;i++){
  if((opt(Q,H)?.v??null)!==(b==null?null:String(b)))throw Error("toy");
 }
 ```
+
+## Complete cutoff-versus-product frontiers
+
+The three two-point tradeoffs in the table hide **no intermediate Pareto point**. For each window, between its first viable cutoff and the cutoff of the globally least-period bank, there are only the following actual factor primes:
+
+- 456792191: 152264093 (35 reports)
+- 4771759919: 954351991 (45 reports) → 1590586663 (35 reports)
+- 591027781433: 84432540217 (42 reports)
+- 1311466727: 62450797 (42 reports) → 145718527 (31 reports)
+- 5658477233: 808353899 (30 reports) → 1131695447 (25 reports)
+- 4034348767: 1344782927 (25 reports)
+
+Every displayed point changes the period strictly, and no cutoff between them adds a report. Larger cutoffs cannot improve upon the global optimum. Append this to the replay above to check the complete lists of factor primes and strict improvements:
+
+```js
+const front=[[152264093],[954351991,1590586663],[84432540217],[62450797,145718527],[808353899,1131695447],[1344782927]];
+for(let i=0;i<W.length;i++){
+ const {Q,H}=W[i], lo=expected[i][5],a=opt(Q,H);
+ const P=[...new Set(Q.flat())].filter(p=>p>=lo&&p<=a.cut).sort((x,y)=>x-y);
+ if(String(P)!==String(front[i]))throw Error("cutoff list");
+ let last=null;
+ for(const p of P){const t=BigInt(opt(Q,H,p).v);if(last!=null&&t>=last)throw Error("not a strict improvement");last=t;}
+}
+```
