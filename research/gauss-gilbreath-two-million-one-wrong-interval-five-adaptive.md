@@ -57,3 +57,11 @@ if(total!==52)throw Error("projection");
 ```
 
 With no errors there are exactly six optimal two-interval banks: A paired with C or D and the other right cut paired with any of 1319933, 1319934, 1319935. This and the five-attempt result are for the fixed final-prefix wheel, not for an unknown future endpoint or all possible prime prefixes.
+
+## The 22 optimal fixed noisy banks; two announced erasures
+
+A six-interval one-lie bank must spend all 12 endpoint incidences on the four disjoint witness ranges, exactly three per range. Thus all its distinct edges connect different ranges among {A}, {B,E,F}, {C}, {D}, with F=1319935. The shifts on the middle block at E and F are respectively [0,−1,−1,0] and [0,−1,0,0]. Enumerating six-edge subsets of this small multipartite graph, requiring degree three per range and at least three mismatches on each of the 52 bad triples, gives **exactly 22** fixed optimal banks. This includes the tetrahedron on A,B,C,D. Necessity of the enumeration domain uses the endpoint lower bound, not a restriction imposed on available instruments.
+
+For **two announced erasures**, exactly **five adaptive attempts** suffice and are necessary, compared with six fixed. Try AC; if erased, try AD. A received long check has three possible short partners, since any middle cut B,E,F works at the other right cut. Try the partners in turn. If both long checks are erased, spend the remaining three checks on OA, BC and BD. All four original offsets are then forced to zero: OA pins A, and the two opposite-sign comparisons with B pin B,C,D.
+
+For a four-attempt lower bound, any branch spending two erasures can only have two successful reports and hence must use one of the six classified honest banks. The graph of those banks is two disjoint three-leaf stars, centered at AC and AD. If the initial check is a leaf, allow it to pass, then erase its sole mate and another report. If it is outside the two stars, allow it to pass and erase two other reports. In either case the two surviving reports cannot form an honest bank. If the first check is a center, erase it, then erase the remaining center if queried (or any other check if it is never queried). Again no surviving honest bank is possible. The argument allows arbitrary endpoints.
