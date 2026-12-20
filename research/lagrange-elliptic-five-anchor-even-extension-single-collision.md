@@ -21,6 +21,19 @@ y² = x³ + ωx + 7 + ω       (r=1, trace +20; 50 squares, 70 nonsquares)
 ```
 are nonsingular and each gives 5,607 triangles above the internal baselines in this board. Counting points over F121 already verifies the obstruction without using the group-realization theorem.
 
+## Odd extensions: the sharp characteristic cutoff for this five-anchor wiring
+
+Let q=p·s² with s=p^m, m≥1, p≥7. The same recipe has no collision for p≥23, and exactly one for p∈{7,11,13,17,19}. Thus the characteristic threshold for all odd extension degrees greater than one is 23 within this range. This parallels [the separate three-anchor valuation result](https://github.com/eliottcassidy2000/math/blob/7d681e140294a6c3875c440550ab4858d3ec92b1/research/shannon-elliptic-three-anchor-exact-prime-power-collisions.md), but the factor target here is 6q.
+
+Use u,v as above. Each has absolute value at most 6s√p+9/2 < p²s, hence v_p(u),v_p(v) ≤m+1 and together they sum to 2m+1. After dividing by s, the absolute factor pairs of 6p have one factor divisible by p. For p≥7 their sums start at p+6 and 2p+3, all later sums larger. But 2p+3>6√p+5/s, so Hasse excludes every pair except p,6. Also p+6>6√p+5/s for p≥23 (check p=23 with s≥p, then monotonicity), excluding the last pair.
+
+For p=7,11,13,17,19 the p,6 pair yields
+```
+Y = σ(p+6)s,    X = −σ(p−6)s,    σps ≡ 2 (mod 3).
+(r,t) = (0,(X−4)/3),  (1,(Y−5)/3).
+```
+The inequalities (p+6)s+5 ≤ 6s√p and (p−6)s+4 ≤ 6s√p for these five primes (using s≥p) put both in the Hasse interval for either sign. The mod-3 conditions select the displayed relative sign and the parities are automatic. As in the square case, both traces are ordinary and [Voloch's cyclic realization theorem](https://www.numdam.org/item/BSMF_1988__116_4_455_0/) supplies the required root counts. The other same-output cases remain excluded by the same within-class and three-root-band arguments. Characteristic 3 or 5 is not treated here.
+
 ## Reproducible check
 
 ```js
