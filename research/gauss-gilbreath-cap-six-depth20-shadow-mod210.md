@@ -10,9 +10,9 @@ Precisely: allow each odd half-gap to be 1,3,5 and each even half-gap 2,4,6, and
 | 11 | 26496 | 2080 |
 | 13 | 10112 | 1120 |
 | 17 | 2640 | 304 |
-| 19 | 1536 | 256 |
+| 19 | 1536 | 208 |
 
-The last entry in the last column follows from the exact simple replay below; an additional coprimality *admissibility* check at 23,29,31,37 leaves 1430 phase-word pairs, 194 at depth 20. The latter check allows a fresh start class at each additional prime, not coverage at the particular representative.
+An additional coprimality *admissibility* check at 23,29,31,37 leaves 1430 phase-word pairs, 194 at depth 20. The latter check allows a fresh start class at each additional prime, not coverage at the particular representative.
 
 ## Replay
 
