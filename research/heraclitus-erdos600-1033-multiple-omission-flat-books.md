@@ -14,6 +14,17 @@ For each C vertex, all A vertices that omit it occupy one cyclic block of consec
 
 For a flat solution note that s|bd automatically and gcd(C',R')=1, so s|be iff s|bt. Then all types contain exactly bt/s A vertices and each type uses every B vertex exactly t times. In this case all B×C books are exactly L and hence positive for every allowed parameter. This proves both assertions.
 
+
+## Simultaneous degree-sum optimum
+
+The same graph also minimizes the maximum of the triangle degrees of individual vertices. The three shores attain their separate lower bounds simultaneously:
+```
+A: s(c−r)
+B: (c−r)d
+C: s(a−floor(ar/c)).
+```
+An A vertex belongs to s(c−r) triangles by construction. The B average is (c−r)d and the constructed rows are all equal. A C vertex's triangle degree is s times the number of A vertices not omitting it. The minimum omission count is at most floor(ar/c) by averaging; the cyclic block construction attains that exact minimum. Thus the optimum over the host is the maximum of the displayed three quantities, attained by the same fill that attains the optimum book cap. These are simultaneous finite-host optima, not the unrestricted degree-sum or threshold statements.
+
 ## Examples and check
 
 • (a,b,c,s,r)=(30,5,8,2,2): the side books have sizes 6 and 2; L=9 cannot be attained, and cap 10 is attained.  
