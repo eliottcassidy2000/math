@@ -1,0 +1,16 @@
+# A gcd criterion for synchronizing the controlled prime-2 fold
+
+Keep the prime-2 wall model of the [unrestricted reset budget](https://github.com/eliottcassidy2000/math/blob/2f656cf7beec84609c622e69c505ed6d5f11d33c/research/littlewood-gilbreath-prime-two-controlled-reset-time-and-charge.md), but allow only a fixed nonempty alphabet B of positive integer symbols; zero, if present as well, is just the identity. Write r=max B and g=gcd B. Start from the full natural cap 0,...,r−1. The minimum possible number of surviving states after a controlled word is exactly g. The first block 0,...,g−1 is attainable. In particular a word resetting every state to zero exists exactly when gcd B=1; symbol 1 need not be present.
+
+## Proof with moving cuts
+
+At symbol b the map is f_b(y)=max(y−b,b−y−1). On the cap, f_r reverses the whole state interval. All f_b map every aligned g-block bijectively, by translation or reflection, onto another aligned g-block because each b is a multiple of g and the fold sits on a block boundary. This rules out image size below g. As shown in the earlier note, the image of any consecutive state interval is still consecutive. Hence every image of the initial cap is a union of whole aligned g-blocks with consecutive indices.
+
+For two adjacent states y=i−1,i, label the cut by i. A step either merges them (i=b) or transports the cut to the new label |i−b|. This is ordinary absolute difference, unlike the odd-wall state itself. Every internal cut divisible by g can be killed by a word: on cut labels the symbol r acts by i→r−i while the cut survives. Addition by b modulo r is implementable as follows:
+* if i+b<r, apply r,b,r in that order;
+* if i+b≥r, apply r,b, merging at equality.
+Intermediate merging, if encountered, already succeeds. The translations by B generate exactly the subgroup gZ/rZ, so a finite word takes any internal multiple of g to zero, and identifies its two neighboring states. If the current image has more than g states, it contains such a cut. Repeatedly killing one cut strictly reduces the image size and preserves previous identifications. This proves attainability of one g-block.
+
+To choose the surviving block, number the blocks 0,...,r/g−1 and divide the controls by g. The induced update on indices is the same f. Addition of b/g modulo r/g is again realizable by r,b,r when the sum is below r/g and by r,b otherwise; this time the state reflection is j→r/g−1−j, rather than the cut reflection. These translations can move the sole block to index zero. In the coprime case the sole state can therefore be set to zero.
+
+For instance the alphabet {2,3} resets in the explicit word 2,3,2: the three possible states compress to {0,1}, then {1,2}, then {0}. The alphabet {4,6} has the same block itinerary but the surviving block has two states. This theorem concerns control over an alphabet, not an assertion that a prime column provides the required word in that order. The moving cuts provide a bridge to the [controlled Rule 30 reset problem](https://github.com/eliottcassidy2000/abstract-structures/blob/fe954cabde7681c79ba58796740d4a3ade9eab45/abstract-concepts/rule30-nine-layer-reset-sharp-prefix.md), where controllable inputs must also be kept separate from the true trajectory.
