@@ -1,0 +1,33 @@
+# Two same-sign cut switches: exact adaptive mixed-fault law with distinct checks
+
+Extend the [eight-million two-switch answer-alphabet separation](https://github.com/eliottcassidy2000/math/blob/162b5b312d9cc3be958488154f01e576c14b1847/research/shannon-gilbreath-eight-million-same-sign-two-cut-noisy-sum-separation.md). The seven-test row174 fixture has two singleton shifted cuts A and B. Their allowed half-gap displacements are 0 or −2; either nonzero pure switch is bad, and their simultaneous switch is legal and bad. A tape with a bad row displaces at least one of these cuts. Compare both to distinct neutral anchors, or compare the two cuts directly (the unique A–B interval).
+
+With t silently wrong reports and e announced erasures, the sharp **distinct adaptive** budgets, while enough forced-neutral anchors are available, are:
+
+| faults | binary interval checks | full exact interval sums |
+|---|---:|---:|
+| t=0 | e+2 | e+2 |
+| t≥1, e=0 | 3t+2 | 3t+1 |
+| t≥1, e≥1 | 3t+2+e | 3t+2+e |
+
+The lower bounds allow arbitrary rank intervals and for the binary case even arbitrary binary predicates of the subtotal, not just equality to reference. The exact-sum advantage is one query, for any positive lie count, and disappears as soon as an adversary can erase the unique cross comparison. This is a four-world information geometry theorem on an actual prime fixture.
+
+## Upper strategy: one signed recheck replaces a repeated cross interval
+
+For exact sums with no erasures, first make t distinct neutral comparisons for each of A and B and the one cross comparison B−A. The initial bank has distance at least t+1: each pure switch differs on its t neutral queries and cross, while both switched differs on 2t neutral queries. If more than t initial results disagree with reference, reject. Otherwise there are b≤t disputed slots. For each, retest until the first agreement. For an ordinary A/B slot use a new neutral anchor of that type. For the cross slot, do not repeat it: a reported displacement +2 indicates A's switch, so retest A; −2 indicates B, so retest B. If the reported displacement is impossible, either type can be used. Retire a slot on its first reference agreement. Reject if the total rechecks exceeds t without retiring all slots.
+
+The actual tape has at most t−b further mismatching replies, so b agreements retire all slots in ≤t rechecks. Any bad tape passing would have to spend at least as many lies as its true initial distance ≥t+1. Each genuine initial mismatch reported as agreement spends a lie. Each ordinary disagreeing slot whose true answer is a mismatch spends another lie on retirement. For a genuine cross mismatch, if its reported nonzero value is the actual signed difference, the selected A/B cut is displaced and retirement spends a lie; otherwise the initial cross value was already a lie. These charges are to distinct replies. Thus no bad tape can pass. Total ≤2t+1+t=3t+1 queries, all distinct. An impossible exact value is handled without assuming that a liar chooses a physically possible response.
+
+For binary checks, or when any erasures can occur, simply omit the cross check. Start with t+1 distinct neutral comparisons of each type; retry erased queries using fresh anchors. Each bad tape has initial distance at least t+1. Retire reported mismatches by the first reference agreement using new neutral anchors and retry erasures. Same counting gives 2t+2+t+e. For t=0 pin both cuts using neutral anchors, e+2 attempts.
+
+## Lower bounds: the four actual switch worlds
+
+Only three nonconstant comparison types exist on the hard family: A, B, and A−B, up to sign. Outside endpoints are neutral. Grant unlimited distinct neutral comparisons even if the physical anchor set is finite. There is only one A−B interval.
+
+**Exact, zero erasures.** After 2t truthful replies on the actual tape, the total distinguishing count against the two pure single-switch worlds is at most 2t+1: each neutral comparison counts for one world, the unique cross for two. One pure witness disagrees at most t times. Follow that witness's replies for the next t queries. The whole 3t-reply transcript is consistent with the reference (at most t lies at the end) and the witness (at most t lies at the beginning). Therefore at least 3t+1 attempts are needed.
+
+**Binary, zero erasures.** If the first 2t+1 truthful replies do not contain a cross comparison distinguishing both pure witnesses, their total distinguishing incidences are at most 2t+1. One witness differs ≤t times; follow it for t replies to force ambiguity through 3t+1. Otherwise, arrange that the special cross comparison reports its shared bad answer instead of the actual answer. Before and after that single deliberate lie, give truthful neutral reports until 2t+1 neutral answers have been made. The two pure witnesses share the cross response, so one has disagreed ≤t times on these neutral reports. Follow it for t−1 final queries. The reference has used one lie at cross and at most t−1 at the tail; the pure witness has used ≤t lies on neutral replies. Again both are consistent at total 1+(2t+1)+(t−1)=3t+1. If cross is not reached before 2t+1 neutrals, use the first case. Arbitrary binary cross predicates either distinguish both pure witnesses with the same opposite bit, or distinguish at most one; no third informative possibility exists. This proves ≥3t+2, even with feedback.
+
+**At least one erasure.** Erase the cross comparison if attempted, and use the remaining erasures on other queries. If cross is never attempted, spend all erasures on neutral attempts. More precisely erase the first e−1 queries; on the remaining path reserve one erasure for cross. If no cross occurs before the neutral lower-bound ambiguous transcript has been constructed, erase one neutral instead at that stage (or force an additional attempt). The same two-witness counting with no useful cross makes at least 3t+2 nonerased neutral attempts necessary; e erasures add e. This is the usual two disjoint-witness lower bound: after 2t+1 truthful neutral replies a pure witness has disagreed ≤t times; follow that witness for t additional neutral replies. If the cross interval is attempted within that transcript, erase it and continue, so there are ≥3t+1 useful replies plus e erasures before the indistinguishability is resolved.
+
+All arguments concern certification of the actual row versus bad alternatives. A four-world exact minimax independently reproduced these formulas for t≤5 and e≤4, allowing any signed outcome in the integer model and all binary predicates in the binary model. No infinite prime distribution conjecture is invoked.
