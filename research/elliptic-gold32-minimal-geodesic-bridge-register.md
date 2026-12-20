@@ -20,6 +20,8 @@ The only free bridge choices are the order of the pair (603,1865) and, at 55, th
 
 To show necessity, take a bridge's own two optimal neighbors. They are at ambient distance two and agree on the order of every free pair. A length-two route must use one common relaxed neighbor. The bridge inventory is exhaustive, and its free orders uniquely specify that neighbor. Hence each listed bridge is forced, and no detour through other newly admitted orders can replace it. Within either optimum component, its product-of-blocks graph already preserves ambient distances.
 
+In fact the resulting **84-, 42-, and 42-vertex graphs are themselves isometric** in the ambient permutohedra, unlike the full relaxation. Their diameters are 10, 9, 9. To connect a bridge order to an optimal order, step first to its neighbor on the optimal order's side. This corrects a required comparison involving 543, so the one swap reduces ambient distance by one; finish isometrically inside the block component. Between bridge orders only the free pair orientations differ, and the corresponding independent swaps stay within the register. This covers all endpoint types.
+
 ## Replay
 
 The exact check directs each edge toward a chosen target only when it removes one remaining inversion, then computes the fewest nonoptimal orders along any such route. Separately, it tests the short bridge inventory and its covering size.
