@@ -13,9 +13,59 @@ Both panels have forced prefix positions immediately before raw half-gap 733585 
 | 7,77,3,4 | 2 | 2 |
 | 9,75,3,4 | 0 | 0 |
 
-Every entry of the table holds for *every* completion outside the four-gap block. In both charts, this named defect is read by one question: **is raw half-gap 733586 equal to 77?** Zero raw queries cannot decide even this particular cell, and one suffices. The next row-145 cell, at 733576, is identically 1 in both charts. Each block alternative has equal weight under the uniform law on full compatible tapes, because the external gluing factors cancel. Thus the local event has exact probability 1/4 on each panel. This alone says nothing about possible other hot cells of the alternate panel.
+Every entry of the table holds for *every* completion outside the four-gap block. In both charts, this named defect is read by one question: **is raw half-gap 733586 equal to 77?** Zero raw queries cannot decide even this particular cell, and one suffices. The next row-145 cell, at 733576, is identically 1 in both charts. Each block alternative has equal weight under the uniform law on full compatible tapes, because the external gluing factors cancel. Thus the local event has exact probability 1/4 on each panel. The full fold below shows this is the entire row-145 obstruction on both.
 
 To reproduce the table, take the union of backward cones of (144,733576), (145,733575), and (145,733576). In the linked path graph, factor at every forced layer, enumerate the paths of each block touching those cones (including its full endpoints), and assign one variable per block. Apply the same reduced decision-diagram absolute-difference recursion as the row-146 verifier. Both nonconstant cells reduce to the same node with branches (0,0,2,0) and the table's named variable; the last comparison is constant 1. No independence of overlapping cones is assumed.
+
+## Full late deadline law
+
+The full replay on each panel finds exactly the same nonbinary-capable indices. At each named index, the localized replay computes the entire four-value vector in the path order above:
+
+```
+140 733566 [733585-733589: 0 0 0 2]
+140 733570 [733585-733589: 0 0 0 2]
+140 733574 [733585-733589: 0 0 2 0]
+140 733578 [733585-733589: 1 1 3 1]
+140 733582 [733585-733589: 1 1 3 1]
+140 733586 [733585-733589: 0 0 2 0]
+141 733565 [733585-733589: 0 0 0 2]
+141 733574 [733585-733589: 0 0 2 0]
+141 733577 [733585-733589: 0 0 2 0]
+141 733578 [733585-733589: 1 1 3 1]
+141 733581 [733585-733589: 1 1 3 1]
+141 733582 [733585-733589: 1 1 3 1]
+141 733586 [733585-733589: 0 0 2 0]
+142 733564 [733585-733589: 0 0 0 2]
+142 733574 [733585-733589: 0 0 2 0]
+142 733578 [733585-733589: 1 1 3 1]
+142 733580 [733585-733589: 1 1 3 1]
+142 733582 [733585-733589: 1 1 3 1]
+143 733577 [733585-733589: 0 0 2 0]
+143 733578 [733585-733589: 1 1 3 1]
+143 733579 [733585-733589: 1 1 3 1]
+143 733580 [733585-733589: 1 1 3 1]
+143 733581 [733585-733589: 1 1 3 1]
+143 733582 [733585-733589: 0 0 2 0]
+144 733576 [733585-733589: 0 0 2 0]
+145 733575 [733585-733589: 0 0 2 0]
+```
+
+Consequently, on **both** wheels the fourth path first resets at row 143 and the third first resets at 146. The first two paths have already reset by 140. Hence the whole late deadline law is 1/2 by 140, 1/4 first at 143, and 1/4 first at 146, with no other late times. In particular individual hot cells at row 140 each have mass 1/4 but their union has mass **1/2**. This is why the single-cell marginals cannot determine the reset law without their shared labels. The decisive reads are raw half-gap 733585 (9 flags row 143) and raw half-gap 733586 (77 flags row 146). One raw read cannot distinguish all three outcomes because every individual supplied band offers at most two values; two suffice.
+
+For the full replay add the following before `if(m<2)return 0;` in the existing C++ verifier (run both sets of primes through depth 146):
+
+```cpp
+if(t>=140){
+ function<void(int)> show=[&](int x){
+  if(x<256){cout<<" "<<x;return;}
+  const auto& z=g.nodes[x];const auto& b=blocks[z.var];
+  cout<<" ["<<b.l<<"-"<<b.h<<":";
+  for(int y:z.ch)show(y);
+  cout<<"]";
+ };
+ for(int j=0;j<l;j++)if(g.nodes[a[j]].maxheight>1){cout<<t<<" "<<j;show(a[j]);cout<<endl;}
+}
+```
 
 ## Global tape laws far apart
 
