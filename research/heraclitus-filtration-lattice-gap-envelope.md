@@ -1,0 +1,15 @@
+# Exact cap-and-mesh envelope for Project 11 filtration distance
+
+The original [P.M95757, w193915, w392131 and w575189](https://github.com/Deicyde/alpoge-dec14/blob/97456339ecfa53d170bb67810b5134415d4f9598/Arithmetic/project-11/src/P/M95757.lean#L89-L115) identifies the integrated step distance with the first moment of the joint absolute weight gap and compares it to the second moment by Cauchy–Schwarz. The reading edition at [b94ced414, FiltrationMetric.lean](https://github.com/1337isnot1337/alpoge-lean-deobfuscated/blob/b94ced414a1893f51b2353db4d3609de3b637ff7/RationalAbc/LocalEstimate/FiltrationMetric.lean#L313-L374) gives the same pushforward and Cauchy step. The joint measure and squared metric are [P.M60512 w650176 and w616879](https://github.com/Deicyde/alpoge-dec14/blob/97456339ecfa53d170bb67810b5134415d4f9598/Arithmetic/project-11/src/P/M60512.lean). Here is the exact finite-grid replacement when one also knows the mass that actually moved.
+
+Take a common mesh δ>0 and let Z=|s−t|/δ under normalized joint measure of two filtrations of mass M>0. Assume 0≤Z≤K with Z integral. Write p=P(Z>0), l=E Z, Q=E Z². Then either p=l=Q=0, or p≤l≤Kp. For p>0, put a=l/p and k=floor(a). The exact interval is
+```
+(2k+1)l−k(k+1)p ≤ Q ≤ (K+1)l−Kp .
+```
+At the top endpoint a=K use the point mass at K in the nonzero part. To recover native units, integrated step distance is Mδl and squared metric distance is Mδ²Q. No common splitting of the two filtrations is needed to derive the bounds from the joint measure.
+
+Indeed conditional on movement, Z lies on {1,…,K}; the integer polynomial (Z−k)(Z−k−1) is nonnegative and (Z−1)(K−Z) is nonnegative on that interval. Multiply the two expectations by p. The exact two slacks also record structure: the lower slack is the expected product of distances to the two adjacent integers, excluding the zero atom; the upper slack is the expected product of distances to the extreme nonzero sites. At lower equality the moving part uses only k,k+1; at upper equality it uses only 1,K. Conversely the two adjacent and two extreme mixtures with the specified conditional mean achieve the endpoints. Convex combinations realize the full interval. Every rational triple in the resulting region is already realized in a finite dimensional split lattice of sufficiently large dimension: use a named basis, give the first filtration all weights zero, and give the second the gap distribution with the desired rational multiplicities. Thus these are constraints on actual lattice examples and cannot be strengthened using just p,l,K.
+
+For example at K=4, p=1/2, l=5/4, the sharp range of Q is [13/4,17/4]. The general Cauchy bound would only give Q≥25/16; even when it uses the moving mass it gives Q≥25/8, missing the adjacent-level integer correction. The step-distance equality can hide distinctly different second moments, so keeping the moving support still does not justify replacing the source metric by a scalar cut summary.
+
+This is a new elementary finite-grid deduction from the cited source measure, not a Lean patch or a global descent or transport statement.
