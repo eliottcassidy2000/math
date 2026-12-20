@@ -53,3 +53,13 @@ if(checks!==22565) throw Error(checks);
 ```
 
 The [period code for capped Gilbreath](https://github.com/eliottcassidy2000/math/blob/0ee24a9f561b4b657227ab3b04483162358c2f43/research/cauchy-gilbreath-depth51-four-lane-prime-parity-certificate.md) likewise separates a modular walk from its actual marked XOR. The [permanent Rule 172 chamber cut](https://github.com/eliottcassidy2000/math/blob/40e92f5cd1af04a6b282fc8f08004cd9f6b049c0/research/fermat-rule172-random-chamber-lattice-extreme-law.md) instead guarantees independent chambers; the two runs here are coupled by one residue and by disjoint binary digits.
+
+## Exact drop at each dyadic depth
+
+There is a simple unconditional cap-density consequence of the inverse test, complementary to [Lagrange's density with first excluded prime fixed](https://github.com/eliottcassidy2000/math/blob/b167697a43effd6cd700cd793d121c32f/research/lagrange-gilbreath-top-cone-cap-density-and-start-mass.md). For n≥2 put A=2^floor(log₂ n). Every p≤A+1 must divide H because otherwise one of the disjoint runs contains the bit A and is too long. At each odd p between A+1 and n+2, the number of allowed residues of H (including zero) is min(p−1,2p−2−n). This counts the allowed inverse residues exactly; the inverse 1 is never allowed in this interval. Their product gives the exact number of cap classes modulo the odd primorial through n+2. The highest-bit split works in every surviving class, so this counts caps without multiple counting of splits.
+
+At the step from 2A−1 to 2A (A≥2 a power of two), the wheel modulus does not change: the only extra candidate prime is 2A+2, which is even. Every odd prime on that wheel is now forced into H, hence exactly **one** class survives. The fall in density is the exact factor
+```
+∏_(A+1 < p ≤ 2A+1, p prime) min(p−1,2p−2−(2A−1)).
+```
+At depth 15 to 16 this is 5·9·16=720: the same wheel of size 255255 goes from 720 cap classes to 1. This is a CRT census, not a prime-window frequency.
