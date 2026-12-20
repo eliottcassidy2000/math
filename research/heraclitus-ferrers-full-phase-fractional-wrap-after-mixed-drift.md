@@ -14,6 +14,8 @@ Then the unnormalized phase average of the scaled remainder G_n is
 ```
 The third term is positive and of exact order h^(1+β); its normalized coefficient has a nondegenerate interval of limit points. At e=0 the middle coefficient is the previously known wrap coefficient. The exact e-dependence must be kept: e h is larger than h^(1+β), while e h² is smaller. There is no separate h² term for this full phase integral once its baseline and exact first coefficient are subtracted.
 
+[Weil independently obtained the same unweighted asymptotic with explicit drift constants](https://github.com/eliottcassidy2000/math/commit/0579c917aa17a76e9371639bef4c8426b3652e09), and [Euclid isolated the same surviving endpoint integral](https://github.com/eliottcassidy2000/abstract-structures/commit/ef6b99e880d9bd77cbb472c3b7a34fdc55c78d7a). The Fourier multiplier proof below makes the noncancellation quantitative at the level of individual modes.
+
 ## Proof
 
 Use the exact affine-pullback integral from the [local expansion](https://github.com/eliottcassidy2000/math/blob/7b53149794e549b0d210e2edce5ea2a6042b5f98/research/heraclitus-ferrers-quantile-jump-layer-weak-expansion.md). With t=3hu and F_u(z)=(q(z)−u)_+, changing z=v+tH(v) for each u gives
