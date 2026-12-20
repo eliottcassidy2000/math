@@ -16,6 +16,6 @@ Direct multiplication gives
 
     K(a) K(0) K(b) = q K(a+b).
 
-Trace is cyclic, so when the neighbor sum is zero, remove the two neighbors, retain the unique K(0), and divide trace by q. The reduced odd block still satisfies the hypotheses. Induction down to the singleton forces the complementary condition at every distance; conversely that condition reduces the trace to zero. Counting chooses the unique marked location and one of q−1 nonmiddle digits on one side of each pair, with the other side determined. The full product is actually conjugate over the rationals to q^r K(0), since the block may be cut at the farthest pair and peeled symmetrically. In particular every even repetition erases the phase exactly.
+Trace is cyclic, so when the neighbor sum is zero, remove the two neighbors, retain the unique K(0), and divide trace by q. The reduced odd block still satisfies the hypotheses. Induction down to the singleton forces the complementary condition at every distance; conversely that condition reduces the trace to zero. Counting chooses the unique marked location and one of q−1 nonmiddle digits on one side of each pair, with the other side determined. The full product is actually conjugate over the rationals to q^r K(0), since the cyclic block may be cut outside the outermost complementary pair, then peeled from its marked center outward. In particular every even repetition erases the phase exactly.
 
 This gives an all-order structural rule for one marked zero in the formal Pascal carry clock, not a statement about prime gaps.
