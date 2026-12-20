@@ -9,6 +9,8 @@
 | 2 | (k+1)N−n when 3 divides n; (k+1)N−n+1 otherwise |
 | 3 | (k+1)N−1 |
 
+[Neményi independently obtains the uniform threshold and the C₄-free optimum with a mandatory floor](https://github.com/eliottcassidy2000/abstract-structures/blob/0cdec75d01bb22b2ddd70072bebdd42e208cc7fc/abstract-concepts/gilbreath-repeated-pair-reports-square-capacity.md). Here there is no mandatory floor, and the cap lets us handle the two further residues exactly.
+
 The cap is a restriction of the model; the fractional lower bound alone need not certify the entries with r>0 in the unrestricted problem. For n=4 the same four values are optimal even without a cap, by summing the three square inequalities and rounding up. Thus four through seven erased pair reports on four names cost, respectively, 8,9,11,12 reports.
 
 ## Weighted incidence circuits
