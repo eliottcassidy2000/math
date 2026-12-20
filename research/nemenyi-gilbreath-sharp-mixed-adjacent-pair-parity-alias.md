@@ -23,8 +23,27 @@ For d=P or P−1 take a raw pattern (1,1,0,...,0) repeated with period P. At d=P
 
 For N=262144,d=110, P=128 and the matching witness is (64j,64j+1) for j=0,...,4095. Its first zero row is at most 64 and its total number of marked pairs is 4096. In the other direction, a collision below 4,096 would require less than two live positions on one of the two lanes per 128-slot period. Hence the 1,999-pair construction has all 2^1999 distinct parity tapes without needing its spacing argument for this one part.
 
-If the leading parity bits at all preceding depths are also fixed, the full input parity tape is recovered by inverse XOR using those boundary bits at every step; a collision here is about the **seed row alone**. The proof is a binary statement, not a cryptographic primitive or an inference about actual prime adjacency.
+If the leading parity bits at all preceding depths are also fixed, the full input parity tape is recovered by inverse XOR using those boundary bits at every step; a collision here is about the **seed row alone**. The proof is a binary statement, not an inference about actual prime adjacency.
 
 ## Exact replay
 
 Exhaustively checked all nonzero masks that are unions of disjoint adjacent pairs for N=2,4,8,16 and d from 1 to N−1, for 24,184 mask-depth cases. To enumerate such masks it is enough to require every maximal run of ones (including boundary runs) to have even length. The depth-110 witness also follows directly from its period 64.
+
+## Minimum aliases at row 110: exactly 189 matched phases
+
+Compare [the unrestricted minimum](https://github.com/eliottcassidy2000/math/blob/e6160d8e3aae10f98ff61227daf857f1e3b45c49/research/littlewood-gilbreath-row110-parity-erasure-global-distance.md): two ones in a 128-period suffice without the adjacent-pair constraint, yielding 192 patterns. The matched minimum has four ones per period. In a raw word made of whole periods and tiled by disjoint adjacent pairs, every run has even length, including the initial and terminal runs; hence one period can be tiled internally. Let a<b<=126 be the two pair starts, with b>=a+2.
+
+Model the cyclic word by (1+x)(x^a+x^b) modulo x^128−1=(1+x)^128 in F_2[x]. Forward adjacent differences and multiplication by 1+x agree up to an invertible cyclic shift. Zero at depth 110 is equivalent to (1+x)^111 dividing up to the needed remaining factor (1+x)^17 in x^a+x^b; more explicitly (1+x)^128 must divide (1+x)^111(x^a+x^b). The valuations of x^b+x^a at x=1 are exactly the largest power of two dividing b−a, by factoring out the odd part of that exponent. Thus b−a is divisible by 32. Conversely every such pair of starts works. The cyclic and finite conditions agree here: the cyclic output of depth 110 is annihilated by D^18, and its first 18 bits from the finite row are zero. Eighteen zero initial bits force the whole cyclic output to be zero by the D^18 recurrence with last coefficient one. This also covers an input with only one period.
+
+There are four possible starts in each of 31 classes modulo 32 and only three in the last class, since start 127 is disallowed at the full input boundary. The exact count is 31·binomial(4,2)+binomial(3,2)=**189**. Checked directly by all 7,875 disjoint two-pair masks within one period.
+
+```js
+let count=0, tried=0;
+for(let a=0;a<127;a++)for(let b=a+2;b<127;b++){
+ let q=(3n<<BigInt(a))^(3n<<BigInt(b));
+ for(let k=0;k<110;k++)q=(q^(q>>1n))&((1n<<BigInt(127-k))-1n);
+ if((q===0n)!==((b-a)%32===0))throw Error([a,b]);
+ tried++;count+=+(q===0n);
+}
+if(tried!==7875||count!==189)throw Error([tried,count]);
+```
