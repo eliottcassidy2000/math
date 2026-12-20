@@ -32,3 +32,17 @@ For the sphere, the same regular-palette pass law holds for an arbitrary finite 
 - [Golden geodesic palette transport](https://github.com/eliottcassidy2000/math/blob/ba7b397c79e685b3197a665847a8e230b7ca9c37/research/golden-geodesic-recursive-palette-monodromy.md): the previous three-color transport is deterministic; this theorem concerns random labels. The useful common distinction is between local cycle tests and a global seam.
 
 These are exact wheel-model identities, not an assertion about prime adjacency or a proof of Gilbreath. In this model, increasing the order of a finite marginal test without also tracking cycle relations cannot certify independent switch counts.
+
+## Nonabelian extension: the first joint discrepancy counts surface representations
+
+For any finite group G the leaf-to-root argument applies unchanged to **every** closed surface and every proper subfamily, since each pivot occurs only once in its face product and does not occur in any face already solved below it (use the order in the dual tree). Conditional on all nonpivot edge labels, the face-product map is bijective on the pivot variables for any prescribed nonroot products. Thus the proper pass moments are again those of independent Bernoulli(1/|G|).
+
+Write V,E for the numbers of vertices and edges. The number of fully flat edge labelings is
+\[
+|G|^{V-1}\,|\operatorname{Hom}(\pi_1(S),G)|.
+\]
+Fix a primal spanning tree and its root; every assignment of its V−1 edge values has a unique based vertex gauge sending its tree edges to identity. With tree edges set to identity, the non-tree edges are exactly generators in the cellular presentation of the fundamental group, with facial products as relations. Accordingly the ratio of actual all-pass probability to its independent prediction is
+\[
+|G|^{\chi(S)-1}\,|\operatorname{Hom}(\pi_1(S),G)|.
+\]
+In particular, for the sphere, projective plane, torus and Klein bottle the respective ratios are |G|, #{g:g²=1}, k(G), and k_real(G). The torus counts commuting pairs by summing centralizer sizes; the Klein bottle counts pairs a,b satisfying aba⁻¹=b⁻¹, so each conjugacy class equal to its inverse contributes |G| pairs, and the others give none. The ratio plus the lower independent moments determines the *full* binary pass law. The torus and Klein bottle have the same Euler characteristic yet can differ at exactly the top joint moment: for the nonabelian group C7⋊C3 (faithful action), there are five classes, of which only identity is real. Indeed the six nonidentity kernel elements form two classes of size three, exchanged by inverse (the acting subgroup of order three does not contain −1); each nonidentity quotient coset is one conjugacy class of size seven and the two are exchanged by inverse. Thus the torus has a factor five and the Klein bottle is genuinely independent. This goes beyond the order-two K4 example of [Neményi](https://github.com/eliottcassidy2000/math/blob/85a9269cab653472b8f1400252b71a2adf6ba549/research/nemenyi-gilbreath-three-mask-holonomy-smith-obstruction.md): changing the cell attachments can make the decisive highest-order read detect inversion of conjugacy classes rather than elementwise order two.
