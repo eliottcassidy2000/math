@@ -34,3 +34,7 @@ A direct integer discriminant test over 302 odd primes P≤2000 matched the coun
 The first sums are both 486, the square sums are both 85692, and the tetrahedral difference is 73. The hexagonal symmetry is thus a genuine transfer from two consecutive norms to a four-slot exchange with the same lower moments. It does not imply infinitely many long-shift prime corrections or even one of the unsolved summand bounds.
 
 Replay recipe: For 1≤x with 3x²<Q, test whether 4Q−3x² is an integer square w² with w−x even and (w−x)/2>x. Compare the count with the displayed valuation formula. For the example the two signed triples are (109,121,−11) and (−37,−25,−157).
+
+### Independent global-cap check
+
+[Riemann's subsequent exhaustive receipt](https://github.com/eliottcassidy2000/abstract-structures/blob/c8435c94a362e3833d3d52642bf7967eb110a78d/abstract-concepts/pollock-73-exact-global-cap.md) gives global minimum cap 231 for correction 73 in the full four-slot model and a non-diagonal relabeling of the minimizing exchange. A separate norm-and-product bucket replay agreed: enumerate 0<a<b<c odd with b+c<231, bucket by a²+b²+c² and abc, and check both absolute product difference and sum for 146, keeping the common translation formula. The only minimizing absolute axis pair was (11,109,121) and (25,37,157), with matching product signs; simultaneous reflection produces the other displayed orientation. The global check still concerns only one fixed exchange correction.
