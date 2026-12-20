@@ -20,6 +20,8 @@ Two exact prunes shorten the replay. First, if a rival and the reference have en
 
 ## Replay
 
+**Further sharp consequences.** A ten-attempt strategy must pool all four sites in a window on some branch: the replay rules out all ten-attempt trees when each pool has at most three sites. The proof finds a policy, then checks its predictions independently over all 300 full tapes and all pairs of scheduled flip positions among ten attempts plus two dummy positions (19,800 replays). For two lies and four or more erased attempts, even arbitrary distinct within-window pooling is impossible: the terminal rival differs on exactly eight within-window pools, and four silent corruptions split between the two hypotheses plus four erasures can mask them all. This does not decide the intermediate positive erasure attempt counts.
+
 ```js
 function solve(cap, e0=0, localMax=4) {
  const pop=x=>{let n=0;for(;x;x&=x-1)n++;return n;};
@@ -37,7 +39,7 @@ function solve(cap, e0=0, localMax=4) {
  for(let a=1;a<=15;a++)for(const q of [a,a<<4])if(pop(q)<=localMax) Q.push(q);
  const H=Q.map(q=>z.reduce((a,x,i)=>a|(pop(q&x)%2?J[i]:0n),0n));
  const S=z.map(x=>Q.reduce((a,q,i)=>a|(pop(q&x)%2?1<<i:0),0));
- const memo=new Set();let nodes=0;
+ const memo=new Set(),win=new Map();let nodes=0;
  function go(A,C,D,r,seen,b,e){
   if(r<0 || !(A|C|D))return true;
   if(b<=r+e+(A?2:C?1:0))return false;
@@ -62,13 +64,32 @@ function solve(cap, e0=0, localMax=4) {
    if(!(h&zbits))continue;
    if(go(A&n,(C&n)|(A&h),(D&n)|(C&h),r,s,b-1,e)
       &&go(A&h,(C&h)|(A&n),(D&h)|(C&n),r-1,s,b-1,e)
-      &&(!e||go(A,C,D,r,s,b-1,e-1)))return true;
+      &&(!e||go(A,C,D,r,s,b-1,e-1))){win.set(k,q);return true;}
   }
   memo.add(k);return false;
  }
- return [go(ALL,0n,0n,2,0,cap,e0),nodes];
+ const result=go(ALL,0n,0n,2,0,cap,e0);
+ let checked=0;
+ if(result&&!e0){
+  for(let x=0;x<4096;x++)if(x===2062||pop(x)<=3){
+   let y=0; for(let i=0;i<12;i++)for(let j=i;;j=(j-1)&i){y^=((x^2062)>>j&1)<<i;if(!j)break;}
+   y=(y&15)|((y>>>4)&240);
+   for(let p=-2;p<cap;p++)for(let q=p+1;q<cap;q++){
+    let A=ALL,C=0n,D=0n,r=2,seen=0,n=0;
+    while((A|C|D)&&r>=0){
+     const mask=win.get([A,C,D,r,seen,0].join());
+     if(!mask || seen&mask || n===cap)throw Error("invalid policy");
+     seen|=mask; const i=31-Math.clz32(mask), flip=Number(n===p||n===q);
+     const a=(pop(Q[i]&y)%2)^flip,h=a?ALL^H[i]:H[i],k=ALL^h;
+     [A,C,D]=[A&k,(C&k)|(A&h),(D&k)|(C&h)];r-=a;n++;
+    }
+    if((r>=0)!==(x===2062))throw Error("wrong classification");checked++;
+   }
+  }
+ }
+ return [result,nodes,checked];
 }
-const win=solve(10,0,4);
-if(!win[0] || win[1]!==290523 || solve(10,0,2)[0])throw Error(JSON.stringify(win));
-console.log(win);
+const win=solve(10,0,4), triple=solve(10,0,3);
+if(!win[0] || win[1]!==290523 || win[2]!==19800 || triple[0] || triple[1]!==269376)throw Error(JSON.stringify([win,triple]));
+console.log(win,triple);
 ```
