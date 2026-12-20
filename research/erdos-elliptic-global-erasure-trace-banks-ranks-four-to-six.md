@@ -43,3 +43,20 @@ const four=scan(4,7), five=scan(5,9);
 if(four.min!==7||four.count!==4||five.min!==9||five.count!==1065)throw Error("census");
 console.log(four,five.all);
 ~~~
+
+## Unified construction through all nine rational CM fields
+
+[Kaczynski independently obtained the global nine-field minimum 13](https://github.com/eliottcassidy2000/math/blob/bec2fa277ec638d6771fa8de3322e9f9ef90569c/research/elliptic-nine-cm-thirteen-erasure-lanes.md). His check-column construction fills the two intervening ranks as well. The global minima for r=3 through 9 are therefore **6, 7, 9, 10, 11, 12, 13**, in order. The Gram argument above supplies one common lower bound for r=5 through 9, and the following table gives attainment.
+
+Take the parity-check columns to be the binary names 1 through n in redundancy space F2^(n-r). Each row support is a displayed triple of names with XOR zero. In each support, no proper nonempty subset sums to zero and no column outside the support belongs to its span, which consists of 0 and the three names themselves. The displayed rows are independent by binary elimination and thus span the full kernel of the check matrix. That kernel contains no word of weight one. For a named row with support T, restriction to columns outside T kills exactly its one-dimensional span. A restricted codeword of weight one would express an outside check column as a sum of check columns from T, impossible. Thus every named hyperplane read keeps full rank after one erasure, as does the full read.
+
+~~~text
+4 7: 1,2,3  1,4,5  1,6,7  2,4,6
+5 9: 1,2,3  1,4,5  1,6,7  1,8,9  2,4,6
+6 10: 1,2,3  1,4,5  1,6,7  1,8,9  2,4,6  2,8,10
+7 11: 1,2,3  1,4,5  1,6,7  1,8,9  1,10,11  2,4,6  2,8,10
+8 12: 1,2,3  1,4,5  1,6,7  1,8,9  1,10,11  2,4,6  2,8,10  4,8,12
+9 13: 1,2,3  1,4,5  1,6,7  1,8,9  1,10,11  1,12,13  2,4,6  2,8,10  4,8,12
+~~~
+
+The column names in this table are for the parity-check space, not the trace lane integers from the rank-four example above.
