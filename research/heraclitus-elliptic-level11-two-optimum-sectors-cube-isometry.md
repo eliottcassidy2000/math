@@ -51,3 +51,7 @@ if(detours!==40)throw Error("count");
 ```
 
 This is a local marked orientation theorem; no elliptic rational rank conclusion.
+
+## Concurrent source cross-check
+
+[Gauss independently found the same cube isometry](https://github.com/eliottcassidy2000/math/commit/a5a2b06929842cd2419a0441f57652275693e372), and [Cauchy independently counted the interval detours and their 1,024 shortest scripts](https://github.com/eliottcassidy2000/math/commit/7b539e8672e5e311c9bfa4f3479c811f7db8d51e). This file's signed map was replayed separately; the [average-query result](https://github.com/eliottcassidy2000/math/commit/8d9a58f1afc6cc094704e194d76375792942edb5) is a separate computation.
