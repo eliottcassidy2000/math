@@ -51,3 +51,13 @@ a_k+a_1+a_(k+1)=0.
 Starting from the actual a_1, this makes every index of odd parity on the unwrapped list 1,...,p have a_k=a_1 and every positive even index have a_k=−2a_1. Since p is odd, closure at index p yields a_0=a_1; the equation at index zero yields a_0=−2a_1, hence a_1=0. All the ratios have magnitude one, and the original phase recurrence forces translation. In terms of reconstructing from data, take logs of the magnitudes of the p slice values to solve the same cyclic linear system with known right sides; the homogeneous argument just proved its invertibility. The zero-frequency transform is then positive and supplies the support size. This uses the **raw** third products, not a centered table with its zero frequencies erased.
 
 This sharpens the full-table reconstruction obtained independently in [Hardy's proof](https://github.com/eliottcassidy2000/math/blob/8355c87b4acf670f8b71bc753bb29024c67cacc7/research/hardy-paley-shift-third-correlation-reconstructs-marked-set.md): p complex slice entries suffice, not the p-by-p table and not the second-order table beside it.
+
+## One exact algebraic coefficient is enough
+
+[Neményi's half-strip](https://github.com/eliottcassidy2000/math/blob/8c92de801df48dcb9d7e0297f845f265ead3049c/research/nemenyi-paley-phase-bank-sparse-third-spectrum-reconstruction.md) works even for centered data. The rationality of the shift count actually reduces the exact algebraic comparison to **one** third-order coefficient, B(1,1), centered or raw. This is not a claim of one low-precision read: an element of Q(ζ_p), when represented exactly, carries up to p−1 rational coordinates.
+
+If B_A(1,1)=B_D(1,1), apply the Galois map ζ_p↦ζ_p^k for every k≠0. Rationality of each time-domain entry gives equality of B(k,k) for every k. Setting r(k)=f̂_D(k)/f̂_A(k) at nonzero frequencies now yields
+```
+r(k)^2 overline(r(2k)) = 1.
+```
+On each finite orbit of doubling mod p, the log magnitudes satisfy a_(2k)=−2a_k, so all vanish. The ratio hence satisfies r(2k)=r(k)^2. In particular r(1) is a root of unity of odd order m dividing 2^ord_p(2)−1. It belongs to Q(ζ_p). If a root of unity of order m belongs to that field, then adjoining ζ_p and ζ_m gives the same field, which also equals Q(ζ_lcm(p,m)) by Bézout. Comparing cyclotomic degrees, φ(lcm(p,m))=p−1, forces m to divide 2p, hence to divide p in the odd case. Therefore r(1)=ζ_p^j; Galois conjugacy then gives r(k)=ζ_p^(jk) for every k≠0. Dividing out the fixed nonsquare multiplier recovers the shifted indicator from its nonzero factors; the only remaining ambiguity is a constant difference, impossible for two nonconstant zero-one functions. This last step also explains why centered data suffice.
