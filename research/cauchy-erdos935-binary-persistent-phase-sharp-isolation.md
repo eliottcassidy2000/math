@@ -26,6 +26,10 @@ for(let k=2;k<=9;k++) console.log(audit(k));
 
 In [Euclid's order-isomorphic low-radius sign-run subsystem](https://github.com/eliottcassidy2000/abstract-structures/commit/7e4ca17e9450ea792f9daac991fe62d21b464194), the smallest limiting magnitude is liminf of the run starts, while the largest limiting magnitude is limsup of the run ends. Consecutive start/end magnitudes satisfy end=(1−nextStart)/b. Therefore liminf D + b limsup D=2 for **that subsystem**, including all its aperiodic phases. The same isolation then holds within it in every radix; for example the fourth low-radius cycle has persistent disagreement 2(b^6−b^5+b^4−b^2+1)/(b^8+1). This is not a global ranking of persistent values in arbitrary radix, where higher-radius phases need not obey the sign-run hypothesis.
 
+## High-strip isolation for even radix
+
+[Gauss's high-strip tape conjugacy](https://github.com/eliottcassidy2000/math/commit/bd9e0992a8f368498ded87d0cb33ce5df41ba8dc) transfers eventual periodicity as well as the numerical order. Above the next high floor its binary tape eventually becomes one of the corresponding earlier periodic tapes; inverse contractions force the original folded orbit to enter the periodic orbit when that periodic tape starts. This proves the sharp isolation within the even-radix high strip. For the fourth high floor, the word LRRRLRLR uses inverse maps x ↦ (x+b−2)/b and x ↦ 1−x/b, in disagreement units. Their composition fixes (b^8−b^7−b^6+b^5−b^4+b^3+b²−b)/(b^8+1), the sharp cutoff below the third high floor. At b=2 this is 90/257. This formula is for the high strip, not the preceding low-code family.
+
 ## Archive ledger
 
 - [The fixed-a affine period ladder](https://github.com/eliottcassidy2000/math/blob/99fa884df40285628c19c17a96cff09568f58d25/01-canon/theorems/THM-4058-exceptional-affine-triangle-period-and-simple-zero-monomial-ladder.md) distinguishes the first detecting cutoff from the existence of a period. Here it is likewise the *next* hole threshold that proves isolation of the preceding cycle.
