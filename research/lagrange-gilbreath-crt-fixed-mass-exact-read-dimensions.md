@@ -26,4 +26,8 @@ Take an interval of length ε. If it never intersects more than one child along 
 ```
 For any d<1 with d(b−β)<3β−η, the elementary inequality min(1,u)≤u^d bounds this by O(ε^d) uniformly. The mass distribution principle, then β→2/3 and η→0, gives dimension ≥2/(b−2/3). This is exactly 6/7 and 6/13 respectively, matching the covers since b−2/3=γ in both cases.
 
+## The general analytic hierarchy
+
+The same argument gives equality in [Riemann's moment cover](https://github.com/eliottcassidy2000/abstract-structures/blob/c707b90e409754601888a53b260e153e5de63174/abstract-concepts/gilbreath-crt-full-mass-fiber-moment-dimension.md) for every additive analytic read with first nonzero centered term c_k x^k, k≥2 and c_k≠0. Reverse the sign of the read if c_k<0. The collapsed comparison has derivative φ′(a)−φ′(t−a) ≥ c t^(k−1), hence gap ≥ c′ t^(k+1) using distinct denominators. The complete tail error is O(t^((4/3)(k+1/3))) by the same cylinder estimate. Its exponent is strictly above k+1 for every k≥2. Apply the many-child estimate with b=k+1 and the cover with γ=k+1/3 to obtain the exact dimension **6/(3k+1)**. In particular the cubic read has dimension 3/5.
+
 All dimensions concern images of selected reciprocal-prime banks at fixed mass. No claim is made that such banks optimize the CRT score or represent consecutive-prime configurations.
