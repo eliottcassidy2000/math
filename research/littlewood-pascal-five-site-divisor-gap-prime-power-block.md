@@ -47,3 +47,13 @@ These bounds concern a formal Pascal carry tie. They do not constrain prime gap 
 For example let q be the product of 2m+1 distinct primes each between X and KX, with fixed m≥1 and K. For X large the products of at most m factors are below √q and those of at least m+1 are above. Thus the divisor-gap bound gives Δ+O(1) ≳_(m,K) q^(1/(4m+2)). In the three-factor case this is a pointwise **q^(1/6)** bound even though no prime or prime power exceeds √q. No assertion about all smooth bases follows.
 
 The uniform single-prime-power estimate was found independently by [Shannon](https://github.com/eliottcassidy2000/math/blob/13f1fc926239c67fdd8991c1fd60a0a886a2f53c/research/shannon-pascal-five-site-largest-prime-power-gap.md) and [Hardy](https://github.com/eliottcassidy2000/math/blob/32e5ccfa95a6a12dfdcb880fb942a25e67e25611/research/hardy-pascal-five-site-prime-power-gap-varying-cofactor.md). The divisor-free square-root interval is the separate obstruction here.
+
+## Unitary obstruction when no prime fits in a marked offset
+
+Let p_min(q) be the smallest prime divisor, and U(q) the smallest **unitary** divisor of q at least √q. A unitary divisor uses each prime power of q either in full or not at all. There is an additional uniform bound
+
+    Δ+O(1) ≳ min(p_min(q), U(q)/√q).
+
+Indeed under a hypothetical violation, all prime divisors of q eventually exceed |R|, |T|, |W|. Thus they do not divide b,d,a+e. Because q|abde, each full prime power is forced onto one of a,e, and cannot be split between them (else its prime would divide a+e). The two resulting unitary factors multiply to q. Their maximum is at least U(q), but by the normalized quadratic it is O(M√q). This contradicts failure of the second bound within M=o(p_min(q)).
+
+For q=(p₁p₂p₃)² with three distinct primes comparable to X, the ordinary divisor gap is trivial (q is square) and no individual prime-power block exceeds √q. Yet U(q) has order X⁴, while √q has order X³ and p_min(q) has order X. Thus the new test gives **Δ+O(1) ≳ q^(1/6)** on that family. More generally for an odd number 2m+1 of comparable distinct primes all raised to the same fixed exponent r≥2, the bound is Ω(q^(1/(r(2m+1)))) up to an absolute additive constant, with the multiplicative constant allowed to depend on comparability and the number of factors. This is a square-root divisor obstruction to the formal tie, not a hardness or primality claim.
