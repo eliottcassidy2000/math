@@ -1,27 +1,15 @@
-# The fused local budget has a clipped frontier when jet depths straddle precision
+# Fused jet height with mixed regimes and a movable degree cap
 
-[The fused trapezoid calculation](https://github.com/eliottcassidy2000/math/blob/2b66dc007fa9de9fd2ad49c41087fe9c55ebfaca/research/gauss-bsd-finite-prime-height-kernel-frontier.md) gives a common 49% degree ratio at the optimum in the manuscript's regime y_q≥ρ. Its two trapezoid regimes can also be joined in one exact finite-prime frontier. The new regime below does **not** arise from the displayed Chapter 15 value 0.03n+e_n+e_qn/q, which stays above ρ; it matters only for a stronger or different local kernel test. All formulas assume the given fused transfer interface.
+The [fused trapezoid calculation](https://github.com/eliottcassidy2000/math/blob/2b66dc007fa9de9fd2ad49c41087fe9c55ebfaca/research/gauss-bsd-finite-prime-height-kernel-frontier.md) gives the Chapter 15 net-credit optimum in the regime y≥ρ. Keeping the cut slope adjustable extends the exact relaxed model past the first degree cap and also handles y<ρ. The low-jet case does not arise from the manuscript's displayed parameters; the fused transfer itself remains a separate hypothesis.
 
-Fix kernel fraction c in (0,1), precision ρ>0, and positive named jet depths y_q. Put w_q=log(q)/(q+1) and z_q=(q+1)/L_q. The best linear supporting cut for the trapezoid has the following height and degree coefficients:
-```
-             A_q (in H)        B_q (in degree)
-y_q ≥ ρ      4ρ y_q             4y_q
-y_q < ρ      (ρ+y_q)^2          2(ρ+y_q)
-```
-Here H=Σ w_q A_q z_q², C=cρ Σ w_q z_q, and degree requires B_q z_q≤1. To see the second row's degree, the optimal support line has equal q and Φ weights, intercept ρ+y_q at block scale, and the block power contributes the factor 2h/L_q. The first row comes from the distinct weights with jet intercept 2y_q. In both rows the exact Smith correction vanishes in the fixed-finite-prime large-h limit. Other slopes do not improve the frontier below: on the high-jet side, no admissible slope reduces the required Φ intercept below 2y_q; on the low-jet side no slope reduces it below ρ+y_q. Hence the area-minimizing cut also minimizes the Φ intercept in both regimes.
+Write ρ>0 for precision, y>0 for the jet threshold beyond the fused precision cost, t for the horizontal-to-vertical normal ratio, and v=max(ρ+y,tρ+y) for the required vertical intercept before block scaling. For z=(q+1)/L, the normalized height cost at q (before weight w=log(q)/(q+1)) is z² v²/t, and the degree cap is 2vz≤1. Since min v=ρ+y, the largest feasible z is 1/[2(ρ+y)]. There is no reason to freeze the supporting slope after the degree of the area-minimizing cut reaches one.
 
-## Exact height-constrained optimum
+If y≤ρ, t=1 optimizes all feasible z. If y>ρ, the unconstrained optimum is t=y/ρ and is feasible through z=1/(4y). For larger z the best feasible slope is t=(1/(2z)−y)/ρ. Indeed, for 0<t≤1 the cost strictly decreases with t, while for t≥1 the slope-dependent cost is proportional to ρ²t+2ρy+y²/t, minimized at t=y/ρ. This gives the exact least cost:
+```
+y≤ρ:                         h_y(z)=(ρ+y)²z²,
+y>ρ, 0≤z≤1/(4y):            h_y(z)=4ρyz²,
+y>ρ, 1/(4y)<z≤1/[2(ρ+y)]:   h_y(z)=ρz/[2(1−2yz)].
+```
+The latter two branches agree in value and derivative at their join; the common derivative is 2ρ. The cost is increasing and strictly convex. For y>ρ, the final one-sided derivative is (ρ+y)²/(2ρ); for y≤ρ it is ρ+y. This corrects the earlier fixed-slope treatment of the high-jet cap: it is a bend, not a hard stop.
 
-Maximize C given H≤H₀ and the degree caps. For any H₀ between zero and the all-capped cost, there is a nonnegative multiplier λ with
-```
-z_q = min( cρ/(2λ A_q), 1/B_q )
-```
-and H=H₀. This follows by maximizing each concave quadratic C_q−λ H_q independently; the resulting total H is continuous and strictly decreasing away from the all-capped plateau. At zero height use its limiting interpretation. The breakpoint for a prime is λ_q=cρ B_q/(2A_q): it is c/2 for every high-jet prime, but cρ/(ρ+y_q) for each low-jet prime. Thus under a large height allowance the lowest jets saturate first; the high-jet primes saturate together. Before the first cap, the frontier is C=cρ sqrt(H₀ Σw_q/A_q). A common degree occupancy no longer follows once the jets straddle precision.
-
-## Net-credit optimum
-
-At λ=1 no cap binds since all the breakpoints are <1. The maximizing degree ratio is c/2 for y_q≥ρ and cρ/(ρ+y_q) for y_q<ρ. The latter ranges from c/2 up toward c, never exceeding one. The net maximum is
-```
-(c² ρ²/4) Σ w_q/A_q.
-```
-As y_q shrinks below ρ, credit improves but approaches a finite limit rather than diverging like 1/y_q. The reason is that in the low-jet regime the fused forbidden region still has the q-only corner, which sets the intercept of the simplex. This is an exact statement about the relaxed local resource model, not evidence that the needed improved jet criterion exists.
+Across named primes with arbitrary depths y_q, maximize C=cρ Σw_q z_q subject to Σw_q h_yq(z_q)≤H₀. A single multiplier λ governs the exact relaxed frontier: choose z_q from h'_yq(z_q)=cρ/λ, or take its endpoint if the target derivative exceeds the endpoint derivative. Each h is explicit as above. When λ=1 and 0<c<1, no cap or slope bend is active: high jets have 2vz=c/2 and low jets have 2vz=cρ/(ρ+y)<1. Hence the previous Chapter 15 net maximum is unchanged; the added branch only affects frontiers allowing higher height charges. This is exact within the relaxed linear-support model, not a renewed arithmetic point-extraction argument.
