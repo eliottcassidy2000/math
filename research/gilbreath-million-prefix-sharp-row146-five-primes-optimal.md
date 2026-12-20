@@ -26,6 +26,15 @@ Verified run: 110,208 ambiguity blocks, 304,552 nonconstant raw positions, 583 a
 
 The mechanism is the finite staircase version of keeping the marked observable rather than reconstructing the underlying tape. The earlier row-110 constraint detects small old defects that the row-146 target is allowed to forget; the five disjoint witnesses instead all sit near the late right-hand renewal obstruction. There is still no claim of an infinite renewal or a proof of Gilbreath's conjecture.
 
+## Exactly two panels attain both minima
+
+Restrict the five disjoint rejection lists to primes at most 193. A five-test panel must pick exactly one prime from each of {193}, {43,131}, {5,29}, {13}, {3,101}. Two more allowed edits force the last two nontrivial choices:
+
+- At (733593,733594), change the two half-gaps by (−2,+2). The complete rejection list is {5,109,20393}, and cell 733568 changes 1 → 3. Only 5 is in the five mandatory slots.
+- At (983008,983011), change the two half-gaps by (−2,+2). The complete rejection list is {3,7,233,21751,723997}, and cell 982867 changes 0 → 4. Only 3 is in the mandatory slots. This witness shifts three interior prime positions, not just one.
+
+Thus the only possible joint optima are {3,5,13,193} plus either 43 or 131. Both pass the same exhaustive symbolic replay. With 131 the graph has 111,882 ambiguity blocks and the fold makes 34,150,469 memoized nontrivial calls, with six hot cells at row 140 and none at 146. This classifies panels attaining the two minima together, not all five-prime panels without a ceiling.
+
 ## Replays
 
 Compile the C++ checker with `-O3 -std=c++17` and run `./seed 1048576 146 3 5 13 43 193`. The checker prints the exact max height of the current symbolic row and the count of live cells, with separate statistics for the two halves and the join. The prime sieve is only a source of the input color record.
@@ -126,5 +135,5 @@ function verify(i,j){let a=Math.max(0,i-D),b=Math.min(N-1,j+D),t=Array.from(top.
  if(!w.length)throw Error("not false");return {i,j,x:[top[i],top[j]],delta:del,F:[...C].sort((a,b)=>a-b),w:w[0]};}
 if(R[D-1].every(x=>x<=1)||R[D].some(x=>x>1))throw Error('actual deadline'); const pack1=[[733596,733597],[733583,733584],[733588,733589],[733594,733595],[733598,733599]];
 function check(pack){const Q=new Set(),out=[];for(const [i,j] of pack){const s=verify(i,j);if(!s.F.length||s.F.some(p=>Q.has(p))||s.w[2]<=1)throw Error("packing");for(let p of s.F)Q.add(p);out.push(s);}return out;}
-return check(pack1);})());
+return {disjoint:check(pack1), extra:[verify(733593,733594),verify(983008,983011)]};})());
 ```
