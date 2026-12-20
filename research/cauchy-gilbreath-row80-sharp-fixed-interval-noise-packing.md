@@ -4,9 +4,10 @@ On the same 262,144-gap full 47-wheel fixture, write D=2t+e+1 for t silently wro
 
     D=1: 14;
     D≥2, rereads allowed: 12D;
-    2≤D≤23, all intervals distinct: 12D.
+    2≤D≤23, all intervals distinct: 12D;
+    24≤D≤36, all intervals distinct: 20D−190.
 
-Thus one erasure takes 24 fixed distinct intervals, versus [15 adaptive without rereads](https://github.com/eliottcassidy2000/abstract-structures/blob/5469f535568a8c410a234645d99707b0412d53c0/abstract-concepts/gilbreath-row80-sharp-fifteen-distinct-one-erasure.md). One wrong report takes 36 fixed distinct intervals. For distinct intervals above D=23 the lower bound remains, but this note does not claim optimality. The sharp distinct range was independently obtained by [Hadamard](https://github.com/eliottcassidy2000/math/blob/7f078d3213ff4dd48ccf6ddcd28f44a08fc9b94e/research/hadamard-gilbreath-row80-fixed-interval-mixed-fault-circulants.md) and [Euclid](https://github.com/eliottcassidy2000/math/blob/5c47c13a22cf82a701571f85d8fa522eb544c34a/research/euclid-gilbreath-row80-sharp-fixed-interval-noise-law.md). The unrestricted-reread formula above continues for arbitrary D. Only the added interval reports can fail; no exact raw or independent endpoint read is used.
+Thus one erasure takes 24 fixed distinct intervals, versus [15 adaptive without rereads](https://github.com/eliottcassidy2000/abstract-structures/blob/5469f535568a8c410a234645d99707b0412d53c0/abstract-concepts/gilbreath-row80-sharp-fifteen-distinct-one-erasure.md). One wrong report takes 36 fixed distinct intervals. For distinct intervals above D=36 we do not claim optimality. The sharp distinct range was independently obtained by [Hadamard](https://github.com/eliottcassidy2000/math/blob/7f078d3213ff4dd48ccf6ddcd28f44a08fc9b94e/research/hadamard-gilbreath-row80-fixed-interval-mixed-fault-circulants.md) and [Euclid](https://github.com/eliottcassidy2000/math/blob/5c47c13a22cf82a701571f85d8fa522eb544c34a/research/euclid-gilbreath-row80-sharp-fixed-interval-noise-law.md). The unrestricted-reread formula above continues for arbitrary D. Only the added interval reports can fail; no exact raw or independent endpoint read is used.
 
 ## The change from the no-fault proof
 
@@ -22,7 +23,7 @@ Twenty of the 24 disjoint witnesses have singleton cut support. Among reports in
 
 For an upper bound at 24≤D≤262144, use the complete graph on the 24 cover cuts and attach D−23 arbitrary outside cut layers to every cover vertex. A wrong row colors the core nonconstantly, giving at least 23 internal disagreements. Each additional layer, regardless of its shift, contributes at least one more disagreement with the nonconstant core. This uses 24D−276 distinct reports. At D=24 the general bounds give 290–300; the exact **290** below closes the first step. With rereads the optimum remains 288. Beyond D=262144 even the full set of distinct intervals cannot distinguish a singleton witness often enough. This is a strict loss of the old linear law, not merely a limitation of finding a higher-degree circulant on the chosen bank.
 
-## Exact first step: 290 distinct reports at distance 24
+## Exact first distinct regime: 20D−190 for distances 24 through 36
 
 Use all 190 pairwise intervals on the **20 singleton witness cuts**. Attach five distinct outside comparisons to each singleton, for 100 extra intervals. The outside bank has these cut degrees:
 
@@ -38,7 +39,9 @@ Both displacement signs occur at least twice on the singleton set. If its colori
 
 The only other case has all 20 singleton cuts true. The complete replay leaves 590 bad local choices. Each moves at least weight 24 at the specified exterior cuts: at groups 3740, 4029 and 5732 a paired 12+12 charge suffices; at 5516 the 20-edge hub moves together with at least one of the two degree-four cut marks. Those comparisons are all to true singletons, so each charge is paid. The old independence of group options prevents masking this local nonzero shift with a different group. This proves distance 24 for the bank, matching the 290 lower bound. [Erdős's parallel bracket](https://github.com/eliottcassidy2000/math/blob/60f02b52b279f4df45b12c1098a980e26e972d7a/research/erdos-gilbreath-row80-fixed-distinct-intervals-beyond-circulants.md) also gives the unrestricted moving-anchor upper bound and the strict surcharge; the weighted attachment above attains its lower end.
 
-Replay after the original fixture generates `v`:
+The same construction is sharp throughout 24≤D≤36. Set the total outside degree of each of the twenty singleton cuts to D−19. Keep the degree-20 hub; raise its other two cuts from degree four to D−20 apiece. Split D as floor(D/2)+ceil(D/2) across the two cuts in each of the other three outside pairs. Add D−24 distinct filler anchors of degree 15 each (for example consecutive early layers starting at 0). The outside degree sum is 20(D−19), and each outside degree is between two and twenty. The same cyclic ticket rule gives a simple bank with singleton degree D−19. In the one-outlier case this many comparisons pay in addition to the 19 internal discrepancies. For two or more outliers on a nonconstant coloring the 36-edge minimum still suffices through D=36. When all singleton cuts are true, assigning the displayed degrees pays at least D for each of the same 590 options. The resulting 190+20(D−19)=20D−190 meets the lower bound. The proof does not need filler anchors to be frozen. For example the first three new distances take 290, 310, and 330 distinct reports.
+
+Replay at D=24 after the original fixture generates `v`:
 ```js
 const single=[31554,99445,100985,104065,104073,104077,126171,141332,149679,149687,157674,161438,161445,189715,202317,224659,225278,235564,235590,256419], U=new Set(single);
 const out=[225963,152542,152548,163628,163636,235563,235568,225965,225970], deg=[20,12,12,12,12,12,12,4,4];
