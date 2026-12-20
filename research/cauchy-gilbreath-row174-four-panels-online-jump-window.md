@@ -131,3 +131,7 @@ for(const a of [13,17])for(const b of [7,2003]){
  ii++;
 }
 ```
+
+## Separate check at the final stop
+
+At stopping prefix 8,388,608, all four panels force the final endpoint 148,948,157 without being told it. All find the prior splice at 8,388,407 and reproduce each actual **right-edge maximum** at depths 160 through 200. This does not test the intervening right-edge cells or earlier interior cells of the alternate panels. Reproduce it by calling `near(Q,8388608,8388608,200)` for each of the four Q, and asserting the splice and one endpoint above and exact equality of the `max` and `actual` arrays.
