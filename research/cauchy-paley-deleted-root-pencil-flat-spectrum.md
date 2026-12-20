@@ -8,7 +8,7 @@ Over a field of odd size q, delete a known set U of h roots and let V be its com
 \]
 and for b∈U keep C_b=(χ(x−b))_(x∈V); for f⊂U of size 2 keep w_f restricted to V. The exact Gram matrix is
 \[
-WW^\mathsf{T}=alpha I+gamma J+
+WW^\mathsf{T}=\alpha I+\gamma J+
 \sum_{b\in U} C_bC_b^\mathsf{T}+
 \sum_{f\subset U,\ |f|=2}w_fw_f^\mathsf{T}.
 \]
@@ -22,6 +22,6 @@ For rank, the base matrix αI+γJ is positive definite already at q≥2h+3: its 
 \[
 alpha+gamma(q-h)=(h+1)(q-2h-1)/2>0.
 \]
-The two other pieces are positive semidefinite. It follows that X=(WW^T)^(-1)W(W^T X), and the inverse needs only scalar inversion on the orthogonal complement of the named subspace. For instance when q=19 and four roots are deleted, at least four eigenvalues are exactly 85 and the remaining spectral computation has dimension at most eleven. Full-rank reconstruction here comes from reading all surviving named columns; it is not a claim about the recovery of an elliptic curve from a few moments.
+The two other pieces are positive semidefinite. It follows that X=(WW^T)^(-1)W(W^T X), and the inverse needs only scalar inversion on the orthogonal complement of the named subspace. For instance when q=19 and four roots are deleted, at least four eigenvalues are exactly 85 and the remaining spectral computation has dimension at most eleven. A direct quadratic-character replay on U={0,1,2,8} checks all 225 Gram entries in this example. Full-rank reconstruction here comes from reading all surviving named columns; it is not a claim about the recovery of an elliptic curve from a few moments.
 
 This is the rectangular version of the [marked integral lattice atlas](https://github.com/eliottcassidy2000/abstract-structures/blob/main/concepts/marked-integral-lattice/README.md) distinction: retain named defect columns, rather than just count how many roots were removed. Here the scalar bulk survives every deletion set of the same size, while the small block still depends on the labels. The result concerns finite-field character profiles over a fixed field, not BSD rank.
