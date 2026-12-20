@@ -1,6 +1,6 @@
-# Every proper subfamily can be independent: the palette carousel
+# Exact total variation of the S3 palette carousel
 
-This extends [Heraclitus's two-mask forest theorem](https://github.com/eliottcassidy2000/math/blob/3cfb20d8cddd73dac91fe845f0c8a8aa1cae415c/research/heraclitus-gilbreath-holonomy-two-mask-correlation.md) and complements [Weil's shared-cycle independence test](https://github.com/eliottcassidy2000/abstract-structures/commit/0aae30209c04182ba1135a086d0ecd4eeb39d346). The new obstruction is collective: no two masks share a cycle.
+This extends [Heraclitus's two-mask forest theorem](https://github.com/eliottcassidy2000/math/blob/3cfb20d8cddd73dac91fe845f0c8a8aa1cae415c/research/heraclitus-gilbreath-holonomy-two-mask-correlation.md) and complements [Weil's shared-cycle independence test](https://github.com/eliottcassidy2000/abstract-structures/commit/0aae30209c04182ba1135a086d0ecd4eeb39d346). The obstruction is collective: no two masks share a cycle. [Cauchy](https://github.com/eliottcassidy2000/math/blob/897c09b80779256c52a5957a9b3a98c999eccfbd/research/cauchy-gilbreath-holonomy-pure-cycle-dependence.md) and [Littlewood](https://github.com/eliottcassidy2000/math/blob/17e84c1ab298280f9a891f7b1451b4ecca6253e0/research/littlewood-gilbreath-holonomy-pairwise-independent-mask-circuits.md) obtained the cycle law and moment in parallel. The distinct contribution here is the direct conditional quotient construction and, in the final section, the exact total variation and optimal detector. Unlike [Hardy's three Hamiltonian masks](https://github.com/eliottcassidy2000/math/blob/4dee4fda81c15bad74234d1eae84e5ccf2493cc1/research/hardy-gilbreath-holonomy-three-mask-k4-smith-obstruction.md), the paths below have a cycle relation already over the rationals, not just an integral torsion factor.
 
 Let m≥3 internally disjoint paths P_i join two terminals. Independently uniformly label the edges by a finite group G, using the inverse in the reverse direction. Mask i uses P_i and P_(i+1), with cyclic indices, and palette X_i (a nonempty finite G-set). Count compatible colorings on the mask, dividing out the deterministic factors for isolated carrier vertices if present. Let g_i be the transport along P_i, h_i=g_i^(-1)g_(i+1), and K_i the kernel of G acting on X_i. The normalized count is Z_i=|Fix_X_i(h_i)|: the starting color determines all path colors, and the two terminal colors have to agree. The g_i are independent uniform on G.
 
@@ -19,5 +19,23 @@ E product_i (Z_i − EZ_i) = sum_(ρ nontrivial) product_i a_i(ρ) / d_ρ^(m−2
 Indeed the centered permutation characters f_i have precisely these nontrivial coefficients. For normalized convolution on G, the left-hand side is (f_1 * ⋯ * f_m)(1), by the uniform product-one law. Schur orthogonality gives χ_ρ * χ_σ=δ_(ρσ)χ_ρ/d_ρ. Evaluating at 1 proves the formula. The same calculation with powers explains why the maximal-count test can see a dependence that the displayed first-power moment misses.
 
 **K4 and a hostile case.** Use one direct path and two length-two paths in K4 (ignore its remaining edge); any pair of masks intersects in just one path. For the natural three-color action of S3, the only nontrivial summand is the irreducible of dimension two. The marginal mean is 1. The third centered moment is 1/2, the raw triple mean is 3/2, and all pairwise covariances vanish. More generally the centered m-th moment on m parallel paths is 2^(2−m). Exhaustively enumerating all S3 path-label tuples for m=3,4,5,6,7 gives total centered products 108, 324, 972, 2916, 8748, with respective tuple counts 216, 1296, 7776, 46656, 279936. For an example with full independence despite the same three-mask carrier, take G=C2×C2 and the two-point translation palettes given by the three nonzero linear functionals. Their kernels have product G. Each palette separately has a nontrivial orbit, so independence here is not vacuous.
+
+## Exact distance to independent counts for the three-color action
+
+For the natural S3 action on every mask, the output Z_i distinguishes all three conjugacy classes. Its joint law is at total variation distance
+```
+1/2 + 2m/6^m
+```
+from independent outputs with the same marginals. Parity alone has distance exactly 1/2. The optimal detector uses the whole parity constraint and removes just the m words containing one 3-cycle and otherwise identities. In the original counts, these are words containing one 0 and otherwise 3s.
+
+Let P be the joint law and P_0 the independent law. Put s_i=1 for even classes and −1 for transpositions, and c_i=Z_i−1. The ordered class-word likelihood ratio is
+```
+dP/dP_0 = 1 + product_i s_i + 2^(2−m) product_i c_i.
+```
+To derive this, condition independent uniform group elements on their conjugacy classes. The mean matrix of an irreducible evaluated on a uniform class representative is the scalar χ(class)/d by Schur's lemma. Expand the product-one indicator as the regular character divided by six, and use the three irreducible dimensions 1,1,2. This gives the ratio above after division by the unconditional closure probability 1/6.
+
+If there is a transposition then c_i=0, so the ratio is either 2 or 0 according to the sign product. If all classes are even and exactly k are 3-cycles, the ratio is 2+(-1)^k·2^(2−k). It falls strictly below 1 only at k=1, when it is zero. The even-total-parity event alone gives a difference 1/2. Deleting the m exceptional words increases that difference by their P_0 mass, m(1/3)(1/6)^(m−1); no other change improves it since the corrected event is precisely where P>P_0.
+
+Replay: enumerate all 6^m path-label tuples, form the m counts by position agreements between successive permutations, and histogram the words. For comparison the multiplicity of a word is the product of weights 2, 3, 1 at digits 0, 1, 3. The sums of absolute multiplicity differences for m=3,…,7 were 228, 1312, 7796, 46680, 279964; divide by twice 6^m. This shows the dependence remains larger than 1/2 even while the centered raw moment tends to zero.
 
 The proof separates two levels of the tournament/finite-group dictionary: the binary cycle stencil says that every pair misses the relation, whereas the common quotient says whether the whole loop can see it. This is a finite wheel result about shared labels, not a statement on consecutive primes or a proof of Gilbreath.
