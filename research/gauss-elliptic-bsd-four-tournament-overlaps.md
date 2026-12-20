@@ -1,0 +1,27 @@
+# Four tournament overlaps recover an elliptic Frobenius trace
+
+## An exact relational read at every odd field size
+
+Let E/F_q have good odd-characteristic model y²=f(x) with f a squarefree monic cubic. Write χ for the quadratic character, χ(0)=0, and choose a nonsquare d. Choose any reference translation-invariant tournament B on the additive field: for nonzero displacement t choose a sign b(t) with b(−t)=−b(t). For q≡3 mod 4 the Paley rule b(t)=χ(t) is available, but not required.
+
+For c in {1,d} and ε in {+1,−1} define a tournament on the same labeled vertices. The arc sign from x to x+t is b(t) times χ(f(ct²)), using ε when f(ct²)=0. This is antisymmetric because the multiplier depends only on t². Let D(c,ε) be its Hamming distance from B, counting each unordered pair once. Then
+
+    a_q = Σ_{c,ε} D(c,ε)/q − (q−1) − χ(f(0)).
+
+Indeed put O(c,ε)=q−1−4D(c,ε)/q. This is the sum over nonzero displacements of the multiplier: each displacement has q ordered arcs; a flipped unordered edge changes two ordered products from +1 to −1. Averaging over ε restores character value zero. Each nonzero x occurs twice in exactly one of the maps t↦t² and t↦dt², so ΣO/4=Σ_{x≠0}χ(f(x)). Adding the marked origin and using #E(F_q)=q+1+Σ_xχ(f(x)) proves the formula.
+
+Each board, including the reference, is regular. Degree statistics do not give this read: agreement between matched arc slots does. Changing the reference b on any displacement pair switches that pair in all boards and leaves the distances unchanged. Changing model coordinates can change individual distances but not their completed trace. Relabel all boards together and the distances survive; individually unlabeled tournament classes are not the proposed invariant. The correction for zeros is essential: treating every zero as a positive sign quietly discards the rational two-torsion contribution to the character count.
+
+Example: y²=x³+1 over F_7, d=3. In order (1,+),(1,−),(3,+),(3,−), the four distances are 0,0,0,21 and χ(f(0))=1. Thus a_7=−4 and #E(F_7)=12. The three zero fibers all lie in the nonsquare chart. This tests the case excluded from the irreducible-cubic apex encoding.
+
+## What this recovers from the rank paper
+
+The [rank preprint, §§1.1 and 1.3](https://github.com/openai/math/tree/main/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026) starts from local counts and uses weighted prime-power counts as well as joint evaluation conditions on a common space. The construction above encodes the entire good-prime analytic input. At p, the reciprocal local polynomial is 1−a_p T+pT². Its two roots in the Frobenius-eigenvalue convention satisfy α+β=a_p, αβ=p; the power trace a_{p^j}=α^j+β^j is either a fresh overlap at q=p^j or the output of the recurrence a_{p^j}=a_p a_{p^{j−1}}−p a_{p^{j−2}} with a_1=2. The original BSD point-count product at good odd primes can therefore be written exactly in terms of these overlap reads. Omitting finitely many local factors does not change central vanishing order; an unweighted center Euler product must not be substituted for analytic continuation or for the preprint's smoothing.
+
+There is also a precise obstruction at the next layer. Draft §1.3.3 uses a common quaternionic phase, with scalar part of a local step a_p/(2√p), then uses mixed variations and a second-moment Gram estimate. The reconstructed scalar gives the conjugacy class of a single step, not its position relative to another step in a shared phase space. For unit quaternions u=s+v and w=t+z, Re(uw)=st−v·z and Re(uwu⁻¹w⁻¹)=1−2|v×z|². For example (i,i) and (i,j) have the same two scalar parts and the same separate power traces, but their commutators are +1 and −1. This is an abstract phase example, not a claim of two curves with identical good Euler factors and different ranks. Thus a direct combinatorial imitation of the phase argument needs matched joint comparisons, not a second copy of the same point-count statistic. This note re-encodes the analytic input; it does not reproduce the rank proof or the refined leading-coefficient formula.
+
+## Archive connections
+
+* [Marked Paley cubic trace and converse/twist](https://github.com/eliottcassidy2000/math/blob/main/05-knowledge/results/tournament_dictionary_paley_subfield_elliptic_trace_20261211.md). Here the read is through displacements rather than a root triangle and works in both odd congruence classes of q, including split cubics. Twisting y²=f(x) to y²=λf(x) for a nonsquare λ negates the multipliers with ε swapped, i.e. takes the converse of the curve boards after swapping the zero completions.
+* [Apex Hamming distance and genus two](https://github.com/eliottcassidy2000/math/blob/main/05-knowledge/results/ramanujan_paley_cubic_apex_code_genus_two_distance_20261212.md). In each of the two new charts, pairing two cubic boards and averaging the four independent zero-fill choices gives the character of their product. Combining charts and marking the origin gives the analogous trace for a squarefree monic sextic: its smooth completion has two points at infinity, so the trace is minus the completed character sum minus one.
+* [Carousel/Paley row-distance moments](https://github.com/eliottcassidy2000/math/blob/main/05-knowledge/results/shannon_27_regular_tournament_row_variance_carousel_paley_20261212.md). This is a layer above the constant row totals: same universe, same degree, but cross-board arc correlations detect the curve.
