@@ -12,7 +12,15 @@ Then the maximum ratio in this class is exactly
 
     (s+n)/(n+s x).
 
-Equality is attained with equal prices A/2^r on the main paths and c=A x. For s=2,n=r=3, R=7/8 and x=23/40; this gives the five-level ratio 100/83 and its prices. For example s=3,n=r=3 gives an unconditional six-level witness with ratio 96/79, and s=3,n=r=4 gives a seven-level witness with ratio 784/637. These two are witnesses, not global upper bounds.
+Equality is attained with equal prices A/2^r on the main paths and c=A x. For s=2,n=r=3, R=7/8 and x=23/40; this gives the five-level ratio 100/83 and its prices. For example s=3,n=r=3 gives an unconditional six-level witness with ratio 96/79, and s=3,n=r=4 gives a seven-level witness with ratio 784/637. The six-level value was also [independently certified globally](https://github.com/eliottcassidy2000/absolute-shtuka/blob/b52ba5946a70032d9259e41a07f7e9a7793f3663/research/hadamard-project11-binary-bundle-exact-five-six-depth.md); the seven-level value here is a witness, not a global upper bound.
+
+## Optimize the split for a fixed total depth d
+
+Use r=n: increasing r only decreases R and hence weakly increases the ratio. Then the best split is s=floor(d/2) and n=ceil(d/2) for d≥2. Indeed the denominator at s is the larger of d−s/2 and
+
+    d−s + [s²+s−s·2^(s−d)]/d.
+
+Below floor(d/2) both expressions decrease: the difference of the second for s→s+1 is [−d+2s+2−(s+2)2^(s−d)]/d. At floor(d/2) the second is already the larger of the two (equivalently s+R≥d/2), and for floor(d/2)≤s≤d−2 its difference is positive. To see this for all these s, the difference numerator is concave as a function of real s≥0, since (s+2)2^(s−d) is convex. Its endpoints are positive: at the midpoint end it is at least 1−(floor(d/2)+2)/2^ceil(d/2)>0 for d≥3, and at d−2 it equals 3d/4−2>0. The d=2 case has only one split. The resulting explicit all-depth lower bound tends to 4/3, and its deficit from 4/3 is O(1/d).
 
 ## Why balancing is optimal on this shape
 
