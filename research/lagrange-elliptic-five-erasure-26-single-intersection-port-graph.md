@@ -6,9 +6,9 @@ In the five-erasure model, there are nine independent named binary rows. Outside
 - If any named row weighs seven, there is no parity coordinate and maximum degree drops to **two**.
 - If two or more named rows weigh seven, the graph is a **matching**.
 
-These are necessary conditions, not a 26-lane exclusion. The starting point is the [unique length-17 even QR residual](https://github.com/eliottcassidy2000/abstract-structures/blob/2a7d5071b062648b57957badcf37360c40e7ecde/abstract-concepts/elliptic-five-erasure-25-parity-gram-obstruction.md) and the [quadratic gluing obstruction](https://github.com/eliottcassidy2000/math/blob/c843d93680bc99cd0b22a81a1bb5df2a789cb567/research/cauchy-elliptic-five-erasure-26-quadratic-gluing-obstruction.md).
+These are necessary conditions, not a 26-lane exclusion. [Gauss's concurrent named search](https://github.com/eliottcassidy2000/math/blob/68cdeac5541107e97ff8d266d5a46ad871a2598a/research/gauss-elliptic-five-erasure-only-all-eight-at-26.md) excludes the nine-row profiles by a different finite route; the value here is the explicit overlap-graph constraint before completing that search. The starting point is the [unique length-17 even QR residual](https://github.com/eliottcassidy2000/abstract-structures/blob/2a7d5071b062648b57957badcf37360c40e7ecde/abstract-concepts/elliptic-five-erasure-25-parity-gram-obstruction.md) and the [quadratic gluing obstruction](https://github.com/eliottcassidy2000/math/blob/c843d93680bc99cd0b22a81a1bb5df2a789cb567/research/cauchy-elliptic-five-erasure-26-quadratic-gluing-obstruction.md).
 
-## One tight class pins the form together with its eleven neighbors
+## The tight selectors determine a single nonzero form
 
 Outside R the code is the even extension D of shortened QR. Each selector v has exactly one even lift x_v: the two lifts differ by the odd word R. The lift is linear. Let g_j(v) be its bit at inside site j. A weight-nine neighbor T meeting R only at j has outside mask D[t] of weight eight. For each v with two outside bits off D[t], the remaining eight inside sites must have exactly four ones, since both lifts must reach distance six outside T. Thus g_j(v)=0, because the outside and full lift are even. Also g_j(t)=0 since x_t=T+R.
 
