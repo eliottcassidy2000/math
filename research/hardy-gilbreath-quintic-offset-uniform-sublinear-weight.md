@@ -1,0 +1,21 @@
+# The positive Gaussian quintic survives growing sublinear weights
+
+[Weil’s fixed-weight coefficients and sign certificate](https://github.com/eliottcassidy2000/math/blob/30732a691d963f5e07c26dcb4ae6920626c5b60c/research/weil-gilbreath-gaussian-tail-positive-sixth-and-zero-quintic.md) ask whether the sign is visible when the exponent p grows with the cell index k. Yes throughout p=o(k), uniformly away from p=0.
+
+Let u(k,p) be the first signed-tail zero in fractional cell units, and a(p), b(p), d(p) the fixed-weight linear, cubic and quintic coefficients. Write q=p+1. There is a lane-dependent small constant c>0 such that, uniformly for 1≤p and q≤ck,
+ 
+    u(k,p) = a(p)/k+b(p)/k³+d(p)/k⁵+O((q/k)^7).
+ 
+For the Gaussian lane, d(p) is bounded below by a positive constant times q⁵ for p≥1, by the positive degree-eight polynomial in Weil's certificate: the denominator has degree five, and the additional factor p(p+1) has degree two. Consequently the zero lies strictly above its cubic truncation for all sufficiently large k uniformly along any p=o(k), and even for q≤c'k with c' sufficiently small. The relative error in the quintic contribution is O((q/k)²).
+
+## Uniform estimates
+
+Rescale s to 1. At inverse centered count h=1/(j+1/2), write I_p(h) for the weighted Peano cell integral with the external factor (j+1/2)^(−p−2) removed, following [Euler’s analytic reflection](https://github.com/eliottcassidy2000/math/blob/fd7c4c528499a129b12154883298cc880f7e6c88/research/euler-gilbreath-tangent-kernel-all-order-parity.md). Integrate the analytic branches along straight segments from the two fixed endpoints to the analytic switch. On the complex disk |h|≤r/q, the ratio I_p(h)/h is bounded uniformly in p≥1, for small fixed r: branch costs are O(h), path lengths and coordinates are bounded, and |(1+hv)^(−p−2)|≤exp(Cq|h|). Reflection makes the ratio even. Cauchy estimates on this disk, evaluated at h≤r/(2q), bound the coefficient at h^(2l+1) in I_p by O(q^(2l)); truncating after h^5 leaves O(q^6 h^7).
+
+For summed cells the remainder is bounded by O(q^6 Σ_(j≥k)(j+1/2)^(−p−9)) = O(q^6 k^(−p−8)/(p+8)); the midpoint sum is at most the integral from k by convexity. For the retained terms use centered Euler–Maclaurin for x^(−a), with a=p+3+2l for l=0,1,2. Retain the integral and endpoint derivatives up to correction order 4−2l. The first omitted derivative and the integral remainder are O((a+1)^(5−2l) k^(−a−5+2l)): apply Euler–Maclaurin through the first omitted derivative and bound its remaining integral by the integral of the absolute derivative of even order 6−2l. Multiplying by the cell coefficient O(q^(2l)), all three errors are O(q^5 k^(−p−8)). Finally multiply by p(p+1) and normalize by A k^(−p). The tangent input to the local inverse is a/k²+Q/k⁴+S/k⁶+O(q^7/k⁸), where a=O(q), Q=O(q³), S=O(q⁵).
+
+Use [the exact local inverse](https://github.com/eliottcassidy2000/math/blob/ca8c7ddecec2e00d317b5ce218f9fdd70e7e1e52/research/hardy-gilbreath-tangent-tail-zero-and-odd-offset.md) in its uniformly scaled coordinate v=q(D−k)/k: the map is q J_p(v/q), where J_p′(y)=(1+y)^(−p)Δ″(1+y)/Δ″(1). Its derivative differs from 1 by O(|v|) on a fixed small complex disk, uniformly in p. Thus it has an analytic inverse on a fixed smaller disk with uniformly bounded Taylor remainders (for example use contraction to solve v=z−[qJ_p(v/q)−v]). Its input is q times the tangent input, O((q/k)²). Truncation at cubic order in this input leaves O((q/k)^8) and also absorbs the tangent-input error. Multiply out by k/q to recover the claimed O((q/k)^7) remainder. The resulting zero lies on the first smooth branch by choosing c small, since its offset is O(q/k) and the switch tends to one half.
+
+## Matching the cell-scale regime
+
+The highest powers in a,b,d are respectively p/24, −p³/2880 and p⁵/181440. For the last one the coefficient identity is 31/967680−1/(24·2880)−1/(6·24³)=1/181440. They match the first three Taylor terms of the [cell-scale crossover](https://github.com/eliottcassidy2000/math/blob/0e05b7a1684480452c1287d935b43891898b0df9/research/lagrange-gilbreath-tangent-reflection-all-orders.md), log(2 sinh(λ/2)/λ)/λ at λ=0. The uniform estimate retains the lower powers of p that crossover limit alone cannot resolve. This is an analytic model estimate, not an asymptotic for the prime tape.
