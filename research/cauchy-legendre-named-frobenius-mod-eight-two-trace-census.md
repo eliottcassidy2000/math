@@ -33,6 +33,14 @@ Substitute t=rs with r^4=−1, and then group nonzero s by X=s+s⁻¹. For X awa
 
 where X→−X identifies the two sums. The second cubic becomes a twist of Y²=w(w²−4w+2) after w=X+2, giving j=8000. The first is a twist of the standard j=1728 cubic. This split used only a two-to-one conic-style grouping and direct character identities.
 
+## Coupled congruence for the two auxiliary traces
+
+Let C_i denote the per-triple count for i negative signs, so C_2=(q+1−T+2V)/32. The differences C_0−C_2=(T−6)/8 and C_2−C_1=(V+2)/8 give
+
+    T ≡ V ≡ 6 (mod 8),     T−2V ≡ q+1 (mod 32).
+
+Thus the j=1728 and chosen j=8000 auxiliary character sums have a coupled congruence, obtained here from integrality of the named Legendre census. The complete mod-8 torsion case corresponds to (+++), while the nonzero scalar deviation corresponds to (---); their count difference C_3−C_0=(6−V)/8 reads just the second elliptic trace. No named elliptic discrete logarithm or cryptographic property is being tested.
+
 Integer replay over 21 primes q<550 with q≡1 mod 8, also directly checking the point-count bit:
 ```js
 function check(p){
