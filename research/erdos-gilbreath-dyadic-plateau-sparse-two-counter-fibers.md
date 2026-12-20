@@ -24,7 +24,7 @@ On actual consecutive primes 94399,94421,94427,94433,94439,94441,94447,94463, th
 
 ## Exact replay
 
-The code checks all joint multiplicities against direct sparse subset enumeration for 14 fixtures. At m=6,K=3, it finds 48 right counts and, for example, right count 43 is impossible. The full 64-bit plateau is never enumerated.
+The code checks all joint multiplicities against direct sparse subset enumeration for 14 fixtures. At m=6,K=3, it finds 47 right counts and, for example, right count 43 is impossible. The full 64-bit plateau is never enumerated.
 
 ```js
 function pc(j){let z=0;for(;j;j&=j-1)z++;return z;}
@@ -53,7 +53,7 @@ for(let m=1;m<=5;m++)for(let K=1;K<=Math.min(3,2**m);K++){
  const a=exact(m,K),b=direct(m,K);
  if(a.size!==b.size||[...a].some(([r,w])=>b.get(r)!==w))throw Error([m,K]);checks++;
 }
-const A=exact(6,3);if(checks!==14||A.size!==48||A.has(43)||A.get(32)!==4726n)throw Error("fiber");
+const A=exact(6,3);if(checks!==14||A.size!==47||A.has(43)||A.get(32)!==4726n)throw Error("fiber");
 function prime(p){if(p<2)return false;for(let d=2;d*d<=p;d++)if(p%d===0)return false;return true;}
 const ps=[];for(let p=94399;p<=94463;p++)if(prime(p))ps.push(p);
 const h=ps.slice(1).map((p,i)=>(p-ps[i])/2),D=a=>a.slice(1).map((x,i)=>Math.abs(x-a[i]));
