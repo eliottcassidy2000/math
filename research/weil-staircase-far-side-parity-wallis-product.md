@@ -26,3 +26,15 @@ Multiplying the absolute parity moment by m^(1/4) gives 1.20037904, 1.20441446 a
 ## Scope and structural checks
 
 The [Ramanujan parity read](https://github.com/eliottcassidy2000/math/blob/69ca9edcb758e0e4f74b8e4a6406e26113579dba/research/hardy-opposite-star-ramanujan-parity-residues.md) also selects frequency −1, but its input is a uniform staircase state and its exact independence cutoff does not transfer. The [named Walsh minor channel](https://github.com/eliottcassidy2000/math/blob/347a67b96a72ea16928c7bae27bdd77db43097e8/research/weil-opposite-star-cross-parity-walsh-channel.md) identifies the matching requirement for a nonzero off-diagonal determinant; this calculation evaluates that determinant on the moment labels rather than on the row-length labels. The [cofactor tail law](https://github.com/eliottcassidy2000/math/blob/d85f365e9a6356712d3b6a72bbaed0f5e3d424f4/research/weil-staircase-reciprocal-cofactor-multifar-tail.md) supplies the radius-first limit; it cannot be used to claim uniformity in the count before that limit is taken. None of these laws concerns consecutive primes.
+
+## First finite-size correction
+
+[Neményi also obtained the parity product and limiting constant](https://github.com/eliottcassidy2000/math/blob/7e6e292218dee9776357de9b716e71415c6aaf12/research/nemenyi-staircase-far-side-count-parity-product.md). Retaining one more harmonic term yields
+```
+m^(1/4) |E[(-1)^X_(2m)]|/A = 1 − 3/(8m) + O(m^(-2)).
+```
+In the first portion of the reciprocal-square sum, H_(m+1)−H_(m+1)^(2), the coefficient of 1/m is 3/2+1=5/2. In the second portion,
+```
+(2m+1)(H_(2m)^(2)−H_(m+1)^(2)) − (H_(2m)−H_(m+1)),
+```
+the first term contributes −9/(4m) and the subtracted term contributes +5/(4m). The resulting coefficient is 3/2. The analytic correction sum changes from its infinite limit by O(m^(-2)), leaving −3/(8m) in the logarithm as well. This predicts the normalized values to within 0.000025, 0.00000021 and 0.000000003 at m=100,1000,10000, respectively.
