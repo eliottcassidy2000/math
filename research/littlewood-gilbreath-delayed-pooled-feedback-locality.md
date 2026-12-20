@@ -54,3 +54,40 @@ for(let a=0;a<6**8;a++){
 }
 if(count!==1414991||String(best)!=="9,27,14") throw Error([count,best]);
 ```
+
+## Two separated windows with rereads
+
+The fully adaptive one-lie distinct-query result is independently [seven](https://github.com/eliottcassidy2000/math/blob/3424991074b53675fde10601870b970cdd90756c/research/hardy-gilbreath-pascal-two-window-seven-pooled.md), not six. A compressed check also settles the *reread-allowed* case with two lies. Projecting the 299 bad displacements onto raw windows 1–4 and 9–12 gives 93 distinct nonzero signatures. The minimum fixed distances B(1), B(2), B(3) are exactly 4, 6, 8, allowing repeated pools. Consequently by the [reference-bank feedback lemma](https://github.com/eliottcassidy2000/math/blob/7b98f0154f5054bf4a8cc68606a7307f50390a1a/research/hadamard-gilbreath-pascal-pooled-adaptive-exact-griesmer.md), the adaptive budgets in these windows are **7+e** at one lie and **10+e** at two lies with e announced erasures. The two-lie statement does not settle distinct probes.
+
+For example a distance-three bank in compressed raw masks (low nibble = positions 1–4, high nibble = 9–12) is [2,5,8,128,160,208,15,15]. This check needs only sorted multisets, and replaces the adaptive lower-bound tree by an 8-bit signature enumeration.
+
+```js
+const pop=x=>x?1+pop(x&(x-1)):0, mark=2062, Z=new Set();
+for(let x=0;x<4096;x++)if(pop(x)<=3){
+ let y=0;
+ for(let i=0;i<12;i++)for(let j=i;;j=(j-1)&i){
+  y^=((x^mark)>>j&1)<<i;
+  if(!j)break;
+ }
+ Z.add((y&15)|((y>>4)&240));
+}
+if(Z.size!==93||Z.has(0))throw Error("signature projection");
+const Q=Array.from({length:15},(_,i)=>i+1).flatMap(x=>[x,x<<4]);
+const H=Q.map(q=>Array.from(Z).reduce((a,x,i)=>
+ a|((pop(q&x)&1)?1n<<BigInt(i):0n),0n));
+const all=(1n<<BigInt(Z.size))-1n;
+function exists(D,n){
+ // A[j]: signatures that have been hit at most j times.
+ function f(A,k,start){
+  if(!A[D-1])return true;
+  if(!k||(D>k&&A[D-k-1]))return false;
+  for(let i=start;i<30;i++)
+   if(f(A.map((x,j)=>(x&~H[i])|(j?A[j-1]&H[i]:0n)),k-1,i))
+    return true;
+  return false;
+ }
+ return f(Array(D).fill(all),n,0);
+}
+for(let D=1;D<=3;D++)
+ if(exists(D,2*D+1)||!exists(D,2*D+2))throw Error(D);
+```
