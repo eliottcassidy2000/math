@@ -28,7 +28,11 @@ Therefore the new coefficient is
 
     d = p(p+1)E_6(p)/2 − (3η−p)ab − [6θ−3pη+p(p+1)/2]a³/3.
 
-At p=1 the zero has u_k ≈ 1/(36k) − 0.008740189/k³ + 0.006396183/k⁵ to this order. The sign certificate above applies to E_6; it does not by itself prove the sign of d for all p.
+At p=1 the zero has u_k ≈ 1/(36k) − 0.008740189/k³ + 0.006396183/k⁵ to this order. The quintic coefficient is also **strictly positive for every p>0**. To certify this, put J=p(p+1), D_j=p+j, c₁=3η−p, c₂=6θ−3pη+J/2, P=D₆ E₆, and N₄=F₂−D₄D₃/288. After multiplying d/J by the positive denominator 82944 D₂³ D₄ D₆ the resulting degree-eight polynomial is
+
+    41472 P D₂³ D₄ − 1728 c₁ J N₄ D₂² D₆ + (3c₁²−2c₂) J² D₄ D₆.
+
+The same outward-rounded arithmetic certifies all nine coefficients positive. This is separate from the sign of the raw sixth-order tail.
 
 The connections used are the [adjacent rounded-count switch](https://github.com/eliottcassidy2000/math/blob/213f22bdc2b476c7d3cb868bafa320645752d802/research/gilbreath-deficit-rounding-boundary-dilute-bank.md), which keeps the line-crossing term, the [central gluing atlas](https://github.com/eliottcassidy2000/abstract-structures/blob/main/cards/kaczynski-observation-gluing-atlas.md), which separates matching from a remaining integral error, and the [positive Peano kernel](https://github.com/eliottcassidy2000/math/blob/3b8cdabf989cd062e9639dc2a43e7705d7759f6e/research/euler-gilbreath-tangent-peano-kernel.md), which sets the sign convention. None supplies a transfer from this analytic model to the actual primes.
 
@@ -46,7 +50,7 @@ function isqrt(x){let a=0n,b=x+1n;while(b-a>1n){let m=(a+b)>>1n;if(m*m<=x)a=m;el
 function sq(x){return [isqrt(x[0]*S),isqrt(x[1]*S)+1n];}
 function ln(x){const v=div(sub(x,Q(1)),add(x,Q(1)));if(v[0]<-96n*S/100n||v[1]>96n*S/100n)throw Error("tail");const v2=mul(v,v);let t=v,z=Q(0);for(let i=0;i<1200;i++){z=add(z,div(t,Q(2*i+1)));t=mul(t,v2);}return add(mul(Q(2),z),[-1n,1n]);}
 if(24n**2401n*10n**40n>=25n**2401n)throw Error('log remainder bound');
-const N=7, pol=a=>Array.from({length:N},(_,i)=>i?Q(0):a),scale=(a,c)=>a.map(x=>mul(x,c)),sum=(a,b)=>a.map((t,i)=>add(t,b[i]));
+const N=12, pol=a=>Array.from({length:N},(_,i)=>i?Q(0):a),scale=(a,c)=>a.map(x=>mul(x,c)),sum=(a,b)=>a.map((t,i)=>add(t,b[i]));
 const times=(a,b)=>a.map((_,i)=>a.slice(0,i+1).reduce((x,t,j)=>add(x,mul(t,b[i-j])),Q(0)));
 function series(a,kind){let y=a.map(x=>div(x,a[0]));y[0]=Q(0);let t=pol(Q(1)),z=pol(kind==="log"?ln(a[0]):Q(1)),b=Q(1);for(let i=1;i<N;i++){t=times(t,y);b=kind==="log"?Q(i%2?1:-1,i):mul(b,Q(3-2*i,2*i));z=sum(z,scale(t,b));}return kind==="log"?z:scale(z,sq(a[0]));}
 function lane(s){let a=pol(sub(Q(1),s));a[1]=neg(s);const a2=times(a,a),u=series(sum(pol(Q(1)),scale(a2,Q(-1))),"sqrt");const L=series(sum(pol(Q(1)),u),"log"),R=series(sum(pol(Q(1)),scale(u,Q(-1))),"log");return sum(sum(scale(series(a,"log"),Q(2)),scale(series(sum(pol(Q(2)),scale(a2,Q(-1))),"log"),Q(-1))),times(u,sum(L,scale(R,Q(-1)))));}
@@ -66,4 +70,11 @@ const U=times(linear(5),linear(6)),V=times(U,times(linear(3),linear(4)));
 const a=sum(sum(F4,scale(times(U,F2),Q(-1,24))),scale(V,Q(7,69120)));
 if(a.slice(0,5).some(t=>t[0]<=0n))throw Error("nonpositive coefficient");
 const shown=x=>x.map(z=>Number(z)/Number(S));console.log({s:[shown(lo)[0],shown(hi)[1]],coefficients:a.slice(0,5).map(shown)});
+const D2=linear(2),D4=linear(4),D6=linear(6),JJ=times(linear(0),linear(1));
+const N4=sum(F2,scale(times(linear(3),D4),Q(-1,288)));
+const c1=sum(pol(mul(Q(3),e)),scale(linear(0),Q(-1)));
+const c2=sum(sum(pol(mul(Q(6),h)),scale(linear(0),mul(Q(-3),e))),scale(JJ,Q(1,2)));
+const Z=sum(sum(scale(times(times(times(times(a,D2),D2),D2),D4),Q(41472)),scale(times(times(times(times(times(c1,JJ),N4),D2),D2),D6),Q(-1728))),times(times(times(sum(scale(times(c1,c1),Q(3)),scale(c2,Q(-2))),times(JJ,JJ)),D4),D6));
+console.log(Z.slice(0,9).map(shown));if(Z.slice(0,9).some(t=>t[0]<=0n)||Z.slice(9).some(t=>t[0]!==0n||t[1]!==0n))throw Error("quintic sign");
+
 ```
