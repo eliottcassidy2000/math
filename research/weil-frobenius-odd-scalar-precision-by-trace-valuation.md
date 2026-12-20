@@ -43,3 +43,13 @@ if(cases!==24800)throw Error(cases);
 function leg(p,a){const chi=Array(p).fill(-1);chi[0]=0;for(let i=1;i<p;i++)chi[i*i%p]=1;let t=0;for(let x=0;x<p;x++)t-=chi[x]*chi[(x+p-1)%p]*chi[(x+p-a)%p];return t;}
 if(String([leg(13,6),leg(13,2),leg(79,12),leg(79,4)])!=="2,6,4,8")throw Error("Legendre");
 ```
+
+## In split Paley graphs the first nonlinear bit of an affine residual is not hidden
+
+This distinguishes the q≡1 mod 4 situation from [Hardy's q≡3 mod 4 same-residual collision](https://github.com/eliottcassidy2000/math/blob/7f4dc24cebb5d97fcc3abd5e2be99b4d910133e3/research/hardy-paley-mod32-odd-extension-transport.md). Let q≡1 mod 4 and form any integer weighted centered residual R=Σ_i w_i a_i from the four cubic face traces, the quartic trace and optionally q+1. Every a_i=2u_i with u_i odd. Let e_i∈{1,−1} be the representative congruent to u_i mod 4; these e_i are known from the anchor square classes. Then the newly needed bit for R is
+
+    b = (R−2 Σ_i w_i e_i)/8 mod 2.
+
+Indeed 1[u≡3 or 5 mod 8] is exactly (u−e)/4 mod 2 for odd u. Therefore all weighted individual bits combine into the displayed quotient. With K=3+v₂(d²−1) and sigma=T_d(2,q)/2, the inherited residual satisfies R_up≡sigma·R+2^K b mod 2^(K+1). In particular **the arc signs and base residual alone determine this first nonlinear bit**; the same-residual collision at the first extra bit cannot occur here. This does not predict either the base residual or higher bits.
+
+To see that e_i is known, on a monic split cubic with roots r_0,r_1,r_2 a nonzero two-torsion point (r_i,0) is divisible by two over F_q iff both differences r_i−r_j for j≠i are squares. This is the ordinary halving criterion: the map from E(F_q)/2E(F_q) to square classes is given by the three x−r_j, evaluated at a branch point by using the product of its two nonvanishing differences in the vanishing slot. With full rational two-torsion, the order is divisible by eight iff at least one such nonzero point is divisible by two, so the sign triangle determines the trace mod eight. The quartic Legendre conversion has sign chi(a−b), with the square classes of lambda, lambda−1 and 1 read off from the original differences. Thus the quartic trace mod eight is also a named-arc function. The split case over q≡1 mod 4 is a Paley graph, not a tournament, and no general affine predictor is being asserted for it.
