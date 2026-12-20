@@ -12,7 +12,7 @@ because the odd Dickson polynomial has that linear coefficient, and every cubic 
 
 ## Prime-power replay
 
-For F_(p^n), the encoding is base p in the polynomial basis with t^n−t+c=0. The replay verifies that every nonzero element is invertible, tabulates quadratic characters and the Legendre cubic traces by direct finite sums, then uses affine normalization and the change of quartic variable as in the corrected predictor. No floating-point point counts are used. The first field has 600 normalized frames, the next 57,840 and 115,940, and the last 1,764,912.
+For F_(p^n), the encoding is base p in the polynomial basis with t^n−t+c=0. The replay verifies that every nonzero element is invertible, tabulates quadratic characters and the Legendre cubic traces by direct finite sums, then uses affine normalization and the change of quartic variable as in the corrected predictor. No floating-point point counts are used. A separate prime-field loop also passes all 87,018,216 ordered frames at the 19 primes congruent to three modulo four from 2003 through 2287, with the same fixed table. The first field has 600 normalized frames, the next 57,840 and 115,940, and the last 1,764,912.
 
 ```js
 const mask="673523ac96c469e6a52a3c6eba3598ca", DD={"3":"06002000000200600020000660000200","7":"04000400444044400404040444440000","11":"02006000000600200060000220000600","15":"00004400444444000444040004440400"};
@@ -55,6 +55,21 @@ function scanExtension(p,n,c){
 const out=[[3,3,1],[3,5,1],[7,3,2],[11,3,3]].map(row=>scanExtension(...row));
 if(out.some(x=>x.checked!==(x.q-2)*(x.q-3)))throw Error(JSON.stringify(out));
 console.log(out);
+function scan(p,abs,stop){
+const C=new Int8Array(p).fill(-1);C[0]=0;for(let x=1;x<p;x++)C[x*x%p]=1;
+const I=new Int32Array(p);I[1]=1;for(let i=2;i<p;i++)I[i]=(p-(Math.floor(p/i)*I[p%i])%p)%p;
+const F=new Int16Array(p);for(let x=2;x<p;x++)for(let a=2;a<p;a++)F[a]-=C[x]*C[x-1]*C[(x-a+p)%p];
+let n=0;for(let a=2;a<p;a++)for(let b=2;b<p;b++)if(a!==b){
+ const c=(b-a+p)%p,arc=(C[a]>0?1:0)|(C[b]>0?2:0)|(C[a-1]>0?4:0)|(C[b-1]>0?8:0)|(C[c]>0?16:0);
+ const z=-C[c]*F[a*(b-1)%p*I[c]%p],v=TC[arc],rhs=p+1+AT[p%16][arc]+(1+2*(v&1))*F[a]+(1+2*((v>>2)&1))*F[b]+(1+2*((v>>4)&1))*C[a]*F[b*I[a]%p]+(1+2*((v>>6)&1))*C[a-1]*F[(b-1)*I[a-1]%p];
+ if((z-rhs)&31)return {p,a,b,z,rhs,arc};n++;
+ }return n;}
+let holdout=0;
+for(let p=2003;p<2300;p+=4){
+ if(!Array.from({length:Math.floor(Math.sqrt(p))-1},(_,i)=>i+2).every(q=>p%q))continue;
+ const k=scan(p);if(k!==(p-2)*(p-3))throw Error(JSON.stringify(k));holdout+=k;
+}
+if(holdout!==87018216)throw Error(holdout);
 ```
 
 This is about local point counts and their tournament readout, not global BSD.
