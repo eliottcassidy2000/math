@@ -45,3 +45,43 @@ function verify(x,E){
 }
 ```
 Thus the length-minimal fixed one-lie graph need not trade total against maximum span on this particular marked set. This concerns span, not the earlier question of minimizing the number of adaptive attempts.
+
+## Exact census of simultaneous optimizers
+
+There are **15,066,624** different unordered banks in this graph class that attain both minima on the 24 fixed marks. The sweep counts cut graphs directly, not oriented traversals or orders of queries. At each step it stores the multiset of source indices of open edges; the same source may have several stubs, but the current vertex must close each distinct source at most once (simplicity). For every coloring of the distinct open sources, store the minimum number of already crossing edges over historical colorings with that boundary, separately according to which colors have appeared. Clip all counts at three. This keeps precisely the information required for the final 3-edge-connectivity test. At any point if both colors have appeared but all open sources are on one side with a cut cost below three, the remaining vertices can extend that side and witness a permanent failure.
+
+The following replay uses x as the sorted list of 24 marked ranks. For the smaller cases x=[0,1,2,3] and x=[0,1,2,3,4,5] with no length restriction, it gives one and six graphs respectively, also obtained by enumerating all simple graphs.
+```js
+function count(x,U){
+ const n=x.length,mem=new Map();
+ function go(j,S,F){
+  if(j===n)return F[3]>=3?1n:0n;
+  const key=j+":"+S.join()+":"+F.join("");
+  if(mem.has(key))return mem.get(key);
+  const L=j===0?0:j===n-1?3:j%2?1:2, A=[...new Set(S)], q=A.length;
+  let ans=0n;
+  for(let B=0;B<1<<q;B++){
+   let b=B,k=0;while(b){b&=b-1;k++;}if(k!==L)continue;
+   const V=A.filter((_,i)=>B>>i&1);if(V.some(i=>x[j]-x[i]>U))continue;
+   const T=S.slice();for(const i of V)T.splice(T.indexOf(i),1);
+   for(let q=L;q<3;q++)T.push(j);
+   if(j+1<n&&T.some(i=>x[j+1]-x[i]>U))continue;
+   const C=[...new Set(T)], G=new Uint8Array(4<<C.length).fill(3);
+   for(let a=0;a<1<<q;a++)for(let c=0;c<2;c++){
+    let b=0, add=0;
+    for(let p=0;p<q;p++)if(B>>p&1)add+=(a>>p&1)^c;
+    if(add>=3)continue;
+    C.forEach((i,p)=>{b|=(i===j?c:(a>>A.indexOf(i)&1))<<p;});
+    for(let f=0;f<4;f++){
+     let g=(b<<2)|(f|(1<<c));G[g]=Math.min(G[g],F[(a<<2)|f]+add);
+    }
+   }
+   if(C.length&&(G[3]<3||G[((1<<C.length)-1)*4+3]<3))continue;
+   ans+=go(j+1,T,G);
+  }
+  mem.set(key,ans);return ans;
+ }
+ return go(0,[],Uint8Array.of(0,3,3,3));
+}
+if(count(x,72511)!==15066624n)throw Error("cubic census");
+```
