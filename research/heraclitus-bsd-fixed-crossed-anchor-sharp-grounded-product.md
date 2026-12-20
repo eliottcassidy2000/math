@@ -91,3 +91,50 @@ function run(k,m,d){
 return [run(5,7,3),run(7,7,4),run(8,8,4)];})();
 if(JSON.stringify(got)!=="[[14,107,5671],[20,188,511],[34,258,65535]]")throw Error(JSON.stringify(got));
 ```
+
+## Removing one matching cures the odd-side parity defect
+
+The ordinary product criterion does not cover a d=6 repair on a hidden 4×5 board: splitting d between the two shore-degree budgets forces 3+3, and a cubic graph on five vertices is impossible. Nevertheless the degree lower bound **is exact: 63 added reads**. More generally take r even and c odd, let a,b be odd, 3≤a≤r−1 and 3≤b≤c−2, and d=a+b. Also allow (r,a)=(2,1). Then the fixed repair costs d(rc+1)/2.
+
+On the even shore take the ((a−1)/2)-th power of the r-cycle plus its antipodal perfect matching. The cycle-power part alone has edge connectivity a−1 (when a=1 use the empty two-vertex graph and the trivial ≥0 bound); the full graph has edge connectivity a. On the odd shore take the almost-b-regular b-edge-connected Harary graph from the cited repair note: all column vertices have degree b except a special column of degree b+1. Form the product but **suppress the antipodal matching only in that special column**. The r special cells lose their surplus edge; all cells now have degree d. This is not a regular Cartesian product, and the degree lower bound alone would not certify its cuts.
+
+To check cuts, a split row has ≥b horizontal edges, and a split ordinary column ≥a vertical edges. If both occur, the cut pays d. If all rows are monochromatic, a nontrivial cut splits all columns and pays at least a(c−1)≥a+b because b≤c−2. If all columns are monochromatic, a nontrivial cut splits all rows, paying rb≥a+b because a≤r−1. The remaining case has only the special column split. If its ordinary columns include both colors then every row is split so again the horizontal family suffices. Otherwise all ordinary columns have the same color and a split row isolates the special cell; that row pays b+1, and the special column pays at least a−1 from the surviving cycle-power factor. Thus the new d-regular graph is d-edge-connected. Insert ground by replacing d/2 edges as above. This covers an infinite one-odd-shore parity family that the regular [Lagrange product construction](https://github.com/eliottcassidy2000/math/blob/5bed05cfa2127fecee34b3f5acf4097fb6a89189/research/lagrange-bsd-grounded-rook-repair-prisms-and-products.md) misses. [Weil's later result](https://github.com/eliottcassidy2000/math/blob/67ec3a6d55fc7b117b6c77971ef1c93aa88062c3/research/weil-bsd-fixed-crossed-anchor-exact-distance-three.md) now prices d=3 on all rectangles; the new parity transfer is for even d≥4.
+
+In particular on two hidden rows the sparse formula of Lagrange applies for d>c, the regular product applies for d≤c if c is even or d is odd (d=2 uses the original snake), and the matching-suppression construction handles the remaining even d with odd c. Thus the fixed-bank repair on **two hidden rows** is completely priced across d≥2. In the odd-c, even-d branch d≥4, exactly d(2c+1)/2 extra reads suffice; that was the parity hole between the old product and sparse formulas.
+
+The following independent minimum-cut replay checks 240 parameter quadruples and the 63-read example.
+
+```js
+const got=(()=>{
+function repair(r,c,a,b){
+ const E=[],N=r*c,t=c>>1;
+ const delta=(n,i,j)=>Math.min(j-i,n+i-j);
+ for(let i=0;i<r;i++)for(let j=i+1;j<r;j++)for(let h=0;h<c;h++)
+   if(delta(r,i,j)<=(a-1)/2 || (j-i===r/2 && h!==t))E.push([i*c+h,j*c+h]);
+ for(let i=0;i<c;i++)for(let j=i+1;j<c;j++)for(let h=0;h<r;h++)
+   if(delta(c,i,j)<=(b-1)/2 || (j-i===t && i<=t))E.push([h*c+i,h*c+j]);
+ const D=new Int32Array(N);
+ for(let [u,v] of E){D[u]++;D[v]++;}
+ if(D.some(x=>x!==a+b))throw Error("degree");
+ for(let [u,v] of E.splice(0,(a+b)/2))E.push([N,u],[N,v]);
+ return E;
+}
+function mincut(N,E){
+ const A=Array.from({length:N},()=>Array(N).fill(0));for(let [a,b] of E){A[a][b]++;A[b][a]++;}
+ let active=Array.from({length:N},(_,i)=>i), ans=Infinity;
+ while(active.length>1){let w=new Int32Array(N),t=new Set(),p=-1;
+  for(let i=0;i<active.length;i++){let v=-1;for(let u of active)if(!t.has(u)&&(v<0||w[u]>w[v]))v=u;
+    if(i===active.length-1){ans=Math.min(ans,w[v]);for(let u of active)if(u!==p&&u!==v){A[u][p]+=A[u][v];A[p][u]=A[u][p];}active=active.filter(u=>u!==v);}
+    else{t.add(v);for(let u of active)if(!t.has(u))w[u]+=A[v][u];p=v;}
+  }
+ }
+ return ans;
+}
+let n=0;for(let r=2;r<=12;r+=2)for(let c=5;c<=13;c+=2)for(let a=r===2?1:3;a<r;a+=2)for(let b=3;b<=c-2;b+=2){
+ const d=a+b,N=r*c,E=repair(r,c,a,b);
+ if(mincut(N+1,E)!==d||E.length!==Math.ceil(d*(N+1)/2))throw Error([r,c,a,b]);n++;
+}
+return [n,repair(4,5,3,3).length];
+})();
+if(JSON.stringify(got)!=="[240,63]")throw Error(JSON.stringify(got));
+```
