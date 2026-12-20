@@ -54,3 +54,33 @@ for(const [N,H,k] of [[1000,16,4],[10000,32,14],[50000,64,29],[100000,32,75],[10
  if(z.horizon!==k)throw Error("certificate "+[N,H,z.horizon,k]);
 }
 ```
+## Exact phase minimization: the staircase is greedy-optimal for this criterion
+
+The independent residue flips above are a relaxation. For the exact parity bank, let C_t on a period w>=t (w a power of two) be the span of the first t Pascal columns. Pair residues i and i+w/2, retaining their individual costs for mask 0 or 1. If t<=w/2, then C_t consists of (u,u) with u in the corresponding shorter code: add the two costs for each fixed bit. If t>w/2, then C_t consists of (u,u XOR v), with unrestricted u and v in the shorter code C_(t-w/2). Indeed the low columns span every first-half vector, whereas the high columns vanish on the first half and on the second half are precisely the first t-w/2 shorter columns. For each pair, minimize over u=0,1 with v fixed, then recurse on v. This gives the exact minimum number of ones in the band, in O(w) operations with the residue cost counts supplied. The two base cases t=0 and t=w are forced zero or wholly unconstrained. It is an exact minimum over all input parity sequences, but is not an exact characterization of actual integer staircase safety.
+
+Choosing the earliest sufficient band end at each step is optimal among disjoint consecutive bands for this criterion: minimum over phases is monotone under interval inclusion. If an alternative staircase succeeds, the greedy first band ends no later, then the next greedy band starts no later and can include the entire next alternative band, and so on. The exact phase law improves the receipt at 99,991 to **104, 79, 51, 30 arbitrary appends** at half-gap caps 16,32,64,128 respectively. At 49,999, the H=64 horizon rises from 29 to 30. A direct enumeration of every phase at widths 1,2,4,8,16 matched all 820 tested cost profiles.
+
+```js
+function polar(c0,c1,t){let w=c0.length;if(!t)return c0.reduce((a,b)=>a+b,0);if(t===w)return c0.reduce((a,b,j)=>a+Math.min(b,c1[j]),0);
+ const n=w/2,a=new Int32Array(n),b=new Int32Array(n);
+ for(let i=0;i<n;i++){if(t<=n){a[i]=c0[i]+c0[i+n];b[i]=c1[i]+c1[i+n];}
+ else {a[i]=Math.min(c0[i]+c0[i+n],c1[i]+c1[i+n]);b[i]=Math.min(c0[i]+c1[i+n],c1[i]+c0[i+n]);}}
+ return polar(a,b,t<=n?t:t-n);
+}
+function exact(A,H){
+ const B=Math.max(H,...A),L=A.length;let j0=0,last=0,V=Uint8Array.from(A,a=>a&1),bands=[];
+ for(let i=0;i<L;i++)if(A[i]>1)j0=i+1;last=j0;
+ for(let t=0;;t++){
+  let w=1;while(w<t)w*=2;const mask=w-1,a=new Int32Array(w),b=new Int32Array(w);let j=j0;
+  for(;j<L;j++){
+   const r=j&mask;if(V[j])a[r]++;else b[r]++;
+   if(polar(a,b,t)>=B){j++;break;}
+  }
+  if(polar(a,b,t)<B)return {B,L,last,horizon:bands.length,j0,unused:L-j0,first:bands.slice(0,6)};
+  bands.push([j0,j]);j0=j;let z=0;
+  for(let i=0;i<L;i++){const x=V[i];V[i]=z;z^=x;}
+ }
+}
+const [q99,A99]=diagonal(100000);
+if(q99!==99991||[16,32,64,128].map(H=>exact(A99,H).horizon).join()!=="104,79,51,30")throw Error("exact phase bank");
+```
