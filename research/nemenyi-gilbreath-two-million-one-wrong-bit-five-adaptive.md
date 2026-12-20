@@ -6,7 +6,7 @@ Use cuts (A,E,E′,C,B) = (1094424,1319933,1319935,1319943,1319945). On a querie
 
 ## Upper bound
 
-Fixing A,C,B and either E or E′ forces the true row, by the [endpoint-extended replay](https://github.com/eliottcassidy2000/math/blob/65226cf7bf95bf50d9f6159f122728077191027a/research/nemenyi-gilbreath-two-million-noisy-interval-feedback.md). Hence every bad row lies in the conservative five-cut model: all binary choices of whether each cut is displaced, except those with A,C,B zero and at least one of E,E′ also zero. There are 23 surviving displacement configurations, with 23 distinct full interval transcripts. A yes (resp. no) follows the second (resp. third) entry in the following decision tree; vertices are numbered 0 to 4 in the stated order:
+Fixing A,C,B and either E or E′ forces the true row, by the [endpoint-extended replay](https://github.com/eliottcassidy2000/math/blob/65226cf7bf95bf50d9f6159f122728077191027a/research/nemenyi-gilbreath-two-million-noisy-interval-feedback.md). Hence every bad row lies in the conservative five-cut model: all binary choices of whether each cut is displaced, except those with A,C,B zero and at least one of E,E′ also zero. There are 29 surviving displacement configurations, giving 23 distinct full interval transcripts. A yes (resp. no) follows the second (resp. third) entry in the following decision tree; vertices are numbered 0 to 4 in the stated order:
 ```js
 const tree=[[0,3],[[0,4],[[1,3],[[1,4],"accept",[[2,4],"accept","reject"]],[[0,1],[[2,3],"accept","reject"],"reject"]],[[0,1],[[1,4],[[2,4],"accept","reject"],"reject"],"reject"]],[[0,1],[[0,4],[[1,3],[[2,3],"accept","reject"],"reject"],"reject"],"reject"]];
 ```
