@@ -4,13 +4,21 @@ In the [sharp row-80 fixed-bank theorem](https://github.com/eliottcassidy2000/ma
 
 For **24≤D≤262,144**, the optimal distinct fixed count M obeys
 
-    20D − 190 ≤ M ≤ 24D − 276.
+    max(20D − 190, 24D − 426) ≤ M ≤ 24D − 276.
 
 In particular at D=24, **290 to 300** checks are required, so the old 12D=288 budget is already impossible. For D>262,144 distinct interval checks cannot suffice at all. No new prime tests or exact raw values are used. The exact high-noise optimum within these bounds is unresolved.
 
 ## Lower bound: scarce comparisons between singleton witnesses
 
 Of the 24 disjoint bad witnesses in the cited table, **20 have a single displaced cut**. To tell the true tape from each of those twenty under the prescribed noise, at least D reports must distinguish that witness. A query can tell two of the twenty apart from the true tape only if its endpoints are precisely their two singleton cuts. Because intervals may not be reread, there are at most C(20,2)=190 such double-payments. Every other query contributes at most one to these twenty demands. Thus M+190≥20D. A single cut has only 262,144 distinct incident rank intervals in a tape of that many gaps, proving impossibility above the stated ceiling. These arguments hold even if an interval reports the full exact integer sum.
+
+## A stronger count for large D
+
+The four remaining witness supports have sizes 2,2,2,4. All 24 supports together therefore occupy exactly 30 distinct layers. A distinct interval can pay for two witnesses only by joining different supports, and there are just
+
+    C(30,2) − 3 C(2,2) − C(4,2) = 426
+
+such intervals. The full 24D witness demands then give M≥24D−426. This beats 20D−190 from D=60 onward. At every D≥59 the lower and upper bounds are at most **150 checks apart**, even when both counts are above six million. This argument does not assume that all 426 comparisons can actually be used at maximum efficiency.
 
 ## Upper bound: arbitrary, not frozen, auxiliary cuts
 
