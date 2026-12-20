@@ -92,4 +92,12 @@ for(let i=0;i<57;i++){
  if(solve(157,flip(D,i)).path)throw Error("single at 157");
  for(let j=i+1;j<57;j++)if(solve(179,flip(flip(D,i),j)).path)throw Error("double at 179");
 }
+
+// Optional longer exhaustive check at the final nontrivial wheel:
+let triples=0;
+for(let i=0;i<57;i++)for(let j=i+1;j<57;j++)for(let k=j+1;k<57;k++){
+ if(solve(197,flip(flip(flip(D,i),j),k)).path)throw Error("triple at 197");
+ triples++;
+}
+if(triples!==29260)throw Error("triple count");
 ```
