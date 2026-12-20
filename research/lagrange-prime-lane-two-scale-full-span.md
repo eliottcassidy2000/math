@@ -26,3 +26,20 @@ Choose a one-sided Y solving D^eY=c by recurrence on its last coordinate. Then t
 Let P be the least power of p at least e+1. Then P≤pB and P|n in the first assertion. In the quotient family Σc_r=0, hence v≥1 and P≤B so P|n in the second. On the interior of every long constant c block, D^(e+1)Y=0, so applying D^(P−e−1) makes Y P-periodic there. For every residue modulo P choose a representative modulo T on the translated marked phase (since P,m are coprime and both divide T). Each sufficiently late long block contains every one of those representatives. Eventual T-periodicity on the single phase forces the same P-periodic signature in all such blocks, hence the same value of D^eY there. This contradicts the two constant colors. We have excluded every eventual zero functional separately. Since the field and the vector bank are finite, if the recurrent vectors lay in a proper subspace, some nonzero functional would vanish on both banks after discarding finitely many nonrecurrent vectors. This is impossible.
 
 Finally, monochromatic prime strings give equal lane values. In the full statement N/B is a multiple of p, so these values are zero; in the quotient statement equality of all lanes suffices. The proof uses no asymptotic frequency estimate or bound on the distances between the witnesses.
+
+## Strides divisible by the characteristic: the exact span guarantee from constant strings
+
+[Littlewood's even-stride result](https://github.com/eliottcassidy2000/math/blob/1ad87234edf00d8a369639f1f3099ca524a6a916/research/littlewood-gilbreath-two-width-even-stride-cutoff.md) retains only the pair of signature entries needed for a particular character. Keeping the corresponding derivative stencil gives an exact dimension threshold for the whole bank.
+
+Write m=g m_0 with g a power of p and gcd(p,m_0)=1, and take n divisible by g. Set t=ord_(m_0)(p) if m_0>1, and t=1 otherwise. Keep the earlier requirements n≥pB for the full bank, n≥B for the quotient. The two widths n and p^t n guarantee recurrent spans of dimension at least
+```
+floor(B/g)                B-dimensional full bank,
+max(0, floor(B/g)−1)      quotient by common constants.
+```
+These guarantees are sharp for synthetic tapes with arbitrarily long strings of both constant colors, though not asserted sharp on primes.
+
+For a functional of vanishing order v, retain e=B−v. The same period T is now divisible by both P and m. On the marked translated phase the accessible P-residues are the coset modulo gcd(P,m). If g|e, then g<P and gcd(P,m)=g. Moreover D^e=(S^g−1)^(e/g) uses indices separated only by multiples of g, so one accessible coset suffices to evaluate the constant c on each long block. Its sampled signature is fixed by T-periodicity exactly as before, contradicting the two distinct c colors. Thus no nonzero annihilator of the recurrent bank can have v with g|(B−v).
+
+Any subspace of mask polynomials of degree <B has a basis with distinct vanishing orders, by row reduction on coefficients in powers of D. In the full bank there are floor(B/g) forbidden pivot orders v=B−g,B−2g,…≥0; in the quotient v=0 is already excluded, leaving max(0,floor(B/g)−1). This bounds the annihilator dimension and proves the claimed ranks.
+
+For sharpness align a synthetic tape to the marked start phase and make it constant on each block of g consecutive indices, choosing block colors with arbitrarily long runs of both. If g≤B, it divides B; all g adjacent lanes inside each aligned group have identical entries at every summand and hence identical pooled values. They can span at most B/g dimensions, or B/g−1 modulo constants. If g>B then g/B is divisible by p, and at a marked start both widths include only entire g-blocks. Each block contributes g/B copies of the same color to every lane, giving zero even before quotienting. This meets all the monochromatic-string hypotheses. For binary stride twelve and B=8 the guaranteed quotient rank is therefore exactly one as a constant-string consequence; at stride eight it is zero. Any larger rank on primes would require another input.
