@@ -19,6 +19,6 @@ For the upper certificate, use the normalized site-score vector (0,b,a,e,a,b,0).
 
 ## Width eight
 
-Give weight 1−λ to each step-1 row starting at 0, 1, 4, 5, and weight λ to each step-2 row starting at 0 and 3. The four site loads from the left half are 1, 1−λ², 1, 1. The site-score vector (0,0,1,1−λ,1−λ,1,0,0) passes every test. In reflected pairs the step-1 sums are 1, 1, and 2−λ², and the step-2 sums are 1, 1. Matching total row weight and site score proves exactness.
+Give weight 1−λ to each step-1 row starting at 0, 1, 4, 5, and weight λ to each step-2 row starting at 0 and 3. The four site loads from the left half are 1, 1−λ², 1, 1. The site-score vector (0,0,1,1−λ,1−λ,1,0,0) passes every test. In reflected pairs the step-1 sums are 1, 1, and 2−λ², and the step-2 sums are 1, 1+λ(1−λ). Matching total row weight and site score proves exactness.
 
 Consequently the cost of omitting step 3 is certified by actual nonnegative scores rather than by the infeasibility of perfect saturation alone. No assertion is made that these adversarial scores arise from consecutive integers.
