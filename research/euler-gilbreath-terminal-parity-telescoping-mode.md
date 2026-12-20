@@ -27,3 +27,15 @@ Conditional on the two endpoint signs separately, the same half-block character 
     |β|^(2L−1)/2 ≤ TV ≤ √(2^(k−1)−1)|β|^(2L−1)/2.
 
 This is a matching exponent for the homogeneous independent residue-label model, not for primes. [Weil's pivot-pool bound](https://github.com/eliottcassidy2000/math/blob/b6265dfa9c2c214e3c67f6908fc8819739f0731f/research/gilbreath-terminal-parity-pooling-with-endpoint-seam.md) additionally handles unequal means.
+
+## Exact leading constant for weak homogeneous bias
+
+For k≥2 put D equal to the smallest power of two at least B−k+1, and M=B/D−1. Conditional on both endpoints, the leading coefficient of the TV distance from the uniform slice is
+
+    TV = (1/2) E|R_1+...+R_M| · |β|^(2L−1) + O_k(|β|^(2L)),
+
+where the R_i are independent fair signs. This is a weak-bias expansion uniform in n. For fixed nonzero β, the relative error bound need not vanish as n grows.
+
+Proof: represent conditional characters by their periodic mask with last bit zero. To attain internal support size 2L−1, the mask must have exactly two cyclic changes and begin with one. Therefore it is a prefix of h ones, 1≤h<B. Over F_2 the retained mask space is the span of (1+x)^t for B−k≤t<B, i.e. polynomials of degree below B divisible by (1+x)^(B−k). The prefix polynomial (1+x^h)/(1+x) has order 2^v₂(h)−1 at x=1, so precisely the prefixes of lengths D,2D,…,MD occur. Those masks are linearly independent (look at the last nonzero coordinate of each successively longer prefix). Their characters on a uniform slice are therefore independent fair signs, after allowing for the fixed endpoint in each sign convention. Each coefficient has magnitude |β|^(2L−1). All remaining nonconstant characters touch at least 2L internal labels, contributing the stated O_k remainder by Parseval, and the exact leading constant follows from half the L1 norm of the density difference.
+
+The number of weakest characters is not k−1 in general. For B=8 it is 1 at k=5,6, 3 at k=7, and 7 at k=8. This is an exact hierarchy of named boundary reads, not a statement about distribution of actual primes.
