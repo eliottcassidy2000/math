@@ -34,3 +34,15 @@ for(let n=3;n<=10;n++)for(let f=1;f<=n-1;f++)for(const F of inds(n,f)){
  for(const [P,Q] of choices){let N=null,D=null,ok=true;for(const [corner,s,V] of p){const u=V*BigInt(Q)**s,v=BigInt(P)**s;let c=N===null?-1n:u*D-v*N;if(c<0n){N=u;D=v;ok=corner}else if(c===0n){ok=ok&&corner}}if(!ok)throw Error([n,F,k,P,Q]);cases++;vals+=p.length}}}
 return {cases,vals,example:[[0,2,3],[0,2,4],[1,2,3],[1,2,4]].map(x=>String(vp(x)))};
 ```
+
+## Sharp curvature budget for the remaining cut vertices
+
+[Lagrange independently proved the arbitrary-anchor corner theorem](https://github.com/eliottcassidy2000/math/blob/700d1a132a004e354f8000119c010deb9e19464e/research/lagrange-bsd-log-vandermonde-many-forced-anchors.md), including general increasing concave pair potentials. For the logarithmic model alone there is a quantitative refinement that uses the *numbers of actual exterior labels*, not the length of the host.
+
+Let L and R count selected labels strictly left and right of the free block, and let J(c) be the cost at the cut after c low labels. For 1≤c<m,
+
+    J(c+1)-2J(c)+J(c-1) ≤ -f_(c+L) - f_(m-c+R).
+
+To see this, in the preceding proof replace an entire infinite exterior ray by the L or R closest sites. These maximize the exterior compensation: f_b-f_(b+1) decreases strictly with b because f(x)=log(1+d/x) has increasing derivative. Their truncated telescopes leave exactly the two displayed terms. Both inequalities are attained simultaneously if the chosen exterior sites fill the nearest L and R positions on their respective sides. This is a sharp pointwise curvature bound for prescribed exterior counts.
+
+Write k=m+L+R. Both arguments of f in the bound are at most k−1. Subtract from J(c) its endpoint secant and the term c(m−c) f_(k−1). The remainder has nonpositive second differences and zero endpoint values, so it is nonnegative. In particular an intermediate full-gap vertex costs at least c(m−c) log(1+d/(k−1)) above the better end. If the score of each candidate vertex is perturbed by less than half of the corresponding uniform margin (m−1)log(1+d/(k−1)), every intermediate full-gap vertex remains worse than some end. This is a margin among the vertex candidates only; it does not assert that arbitrary perturbations preserve the initial continuous concavity reduction. Compare [Neményi's separate filtered-prime robustness test for one forced prefix](https://github.com/eliottcassidy2000/math/blob/88e30d1902950fc315e11ebb11817428af4fc60f/research/nemenyi-bsd-log-weighted-jet-six-competitor-margin.md).
