@@ -27,4 +27,12 @@ a00+a11 s = a10+a21 s = a01+a12 s = 0.
 ```
 Two distinct s force those six coefficients to vanish. The remaining modes require a20 u²+a03 v³=0 and a02 v²+a30 u³=0. Each of these two coefficient pairs must be either both zero or both nonzero. If both pairs are nonzero, multiplication gives the unique value s=a20 a02/(a03 a30). If only one pair is nonzero, F is one of the singular binomials a20 X²+a03 Y³ or a02 Y²+a30 X³. If neither is nonzero, F is zero. All alternatives contradict the two distinct conics on a smooth cubic.
 
-This eliminates the equality case for every even D≥8. The degree-four rectangle is not excluded; the argument also does not settle the degree-six equality configuration. The connection with the [marked circle chord construction](https://github.com/eliottcassidy2000/math/blob/75d206af316a747cd2f8e5756d97489538f33347/research/gauss-circle-chord-wedge-chan-pak-switching.md) is the two consecutive chords: retaining ranks on each shore upgrades a boundary count to a forced affine symmetry.
+This eliminates the equality case for every even D≥8. The degree-four rectangle is not excluded; the degree-six configuration actually attains equality, as shown below. The connection with the [marked circle chord construction](https://github.com/eliottcassidy2000/math/blob/75d206af316a747cd2f8e5756d97489538f33347/research/gauss-circle-chord-wedge-chan-pak-switching.md) is the two consecutive chords: retaining ranks on each shore upgrades a boundary count to a forced affine symmetry.
+
+## The degree-six exception is real
+
+Take two distinct roots a,b of T³−4T+1, and let c be its third root. The polynomial is irreducible by the rational root test and its discriminant is 229, so the ordered pair (a,b) generates the S₃ splitting field of degree six. Since a+b+c=0 and ab+bc+ca=−4, a²+ab+b²=4. The point (x,y)=(a,b) lies on the nonsingular Weierstrass cubic
+
+    y²+xy=x³−x²−4x+5.
+
+Indeed the left side is 4−a² and the right side is too, using a³=4a−1. Completing the square gives (2y+x)²=4x³−3x²−16x+20, whose cubic discriminant is −33680. The three nonparallel rational pencil values x, y, x+y are a, b, −c; each has degree three and none is primitive. Thus three pencils can fail at D=6, whereas the new theorem excludes exactly this type of saturation at every even D≥8. The pairwise matching here is the S₃ coordinate-permutation hexagon; each pencil forgets the order of the other two roots.
