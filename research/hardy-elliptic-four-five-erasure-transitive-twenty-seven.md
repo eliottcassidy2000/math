@@ -60,3 +60,14 @@ if(new Set(L).size!==27||
    Math.min(...Array.from({length:255},(_,i)=>L.filter(v=>!(v&1)&&pc[v&(2*i+2)]).length))!==6)
  throw Error("explicit witness");
 ```
+
+## Six erasures: the next transitive minimum is 33
+
+To extend the same census, set the orbit-union cap to 30. The largest split distance at 30 is six for both regular actions; there are 582 passing distance-six unions for the fixed cyclic action and 1,050 for the fixed grid action. Thus neither 30 nor 31 works at distance seven (31 differs from 30 by the useless all-ones lane), and 29 and 32 cannot occur by orbit length. Along with the above 27-lane census this excludes every smaller transitive bank. The following 33 masks give distance seven, using three length-nine orbits and two length-three ones:
+```
+17,34,68,136,272,33,66,132,264,
+21,42,84,168,336,161,322,133,266,
+25,50,100,200,400,289,67,134,268,
+73,146,292,219,438,365
+```
+It suffices to check the first row as before. Extending the full census to 33 gives 6 such cyclic banks and 549 grid banks. The exact symmetry-restricted sequence for three through six erasures is therefore **21,27,27,33**.
