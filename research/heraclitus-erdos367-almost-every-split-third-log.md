@@ -1,13 +1,13 @@
-# Erdős #367: the third-log gain for almost every real split
+# Erdős #367: frequent third-log preloads for every allocation on one full-measure set
 
-The fixed-ratio [rational preload](https://github.com/eliottcassidy2000/math/blob/main/research/erdos367-rational-split-third-log-preloaded-odd-clock.md) and [prescribed third-log allocation](https://github.com/eliottcassidy2000/math/blob/main/research/cauchy-erdos367-prescribed-balanced-third-log-splits.md) tune a long odd Pell clock using congruences. Here a metric lacunary selection reaches Lebesgue-almost every ratio, rather than selecting ratios with special rational approximations. This keeps the third logarithm with no further iterated-log loss in the same Pell family. It is not an upper bound for [Erdős #367](https://github.com/google-deepmind/formal-conjectures/blob/052e41081fc7cd924311c33dbde51b56b2d6dd40/FormalConjectures/ErdosProblems/367.lean) and does not include all individual irrational ratios.
+The fixed-ratio [rational preload](https://github.com/eliottcassidy2000/math/blob/e58e2cb09ec7d0262929604f42edbec6badebf9d/research/erdos367-rational-split-third-log-preloaded-odd-clock.md) and [prescribed third-log allocation](https://github.com/eliottcassidy2000/math/blob/e58e2cb09ec7d0262929604f42edbec6badebf9d/research/cauchy-erdos367-prescribed-balanced-third-log-splits.md) tune a long odd Pell clock using congruences. [Parmenides's metric crosswalk](https://github.com/eliottcassidy2000/abstract-structures/blob/5fac539e4370be555e94fbac7f7eb398f9f0df50/abstract-concepts/erdos367-metric-pell-third-log-splits.md) already obtains the lower bounds for almost every ratio at each fixed allocation. The new result removes that quantifier dependence and bounds the frequency and the gaps of usable valuation depths. A full consecutive block of H trials has success probability bounded below even conditional on preceding stages. It is not an upper bound for [Erdős #367](https://github.com/google-deepmind/formal-conjectures/blob/052e41081fc7cd924311c33dbde51b56b2d6dd40/FormalConjectures/ErdosProblems/367.lean) and does not include all individual irrational ratios.
 
 **Theorem.** Fix `0≤δ≤1`. For almost every positive real ratio λ, put α=3/(2(1+λ)) and β=3/2−α. For infinitely many positive consecutive integers N,N+1, the largest cubefull divisors satisfy
 ```
 B3(N)   >> N^(3/4) (log N)^α (log log log N)^δ     / (log log N)^(2α),
 B3(N+1) >> N^(3/4) (log N)^β (log log log N)^(1−δ) / (log log N)^(2β).
 ```
-Constants may depend on λ and δ. In particular one can take the same full-measure set for any countable list of prescribed allocations δ.
+Constants may depend on λ and δ. The proof below gives **one full-measure set of λ on which all real δ in [0,1] work**, with positive lower density of usable preload depths and no sufficiently large gap longer than O(log e), uniformly in δ. These gap and density claims concern the integer valuation index e, not the enormous final integers N.
 
 ## Metric preload: a block of H trials suffices
 
@@ -28,6 +28,14 @@ Let Z count successes in the H consecutive trials, conditional on a dyadic cell 
 E[Z²] <= C + (C/H) sum_(H≤j<k<2H) (1/H + 2^(j−k)) = O(1).
 ```
 By Cauchy–Schwarz the conditional chance of at least one success is uniformly bounded below by a positive constant. All preceding outcomes are measurable on the partition into those preceding dyadic cells. Consequently the chance that every stage e0,…,e1 fails is at most (1−c')^(e1−e0+1). Letting e1 grow and then taking all e0 proves infinitely many successful stages for almost every λ. Cover the positive line by countably many compact dyadic intervals. This conditional second moment avoids throwing away all but every O(e)-th trial: it gives T comparable to j, not j/log j.
+
+## Uniformity in the allocation, positive density and gap control
+
+On a fixed compact dyadic interval of λ, all constants of the block estimates can be taken uniform in δ∈[0,1], because κ and the slope correction are bounded there. For each fixed δ let Y_e denote a successful stage. Conditional on every previous stage, its probability is at least c. Consequently the probability of no success in any specified block of L consecutive stages is at most (1−c)^L. Also E[exp(−Y_e) | past] ≤ ρ:=1−c(1−exp(−1))<1. Iterating and applying Markov gives, for η=−log(ρ)/2, an exponentially small upper bound on the probability of fewer than ηn successes in n stages, uniformly in δ.
+
+To cover all allocations at once, take an O(n)-point uniform grid on [0,1] of mesh ≤1/n. The union bound on the first n stage counts is still summable in n. For every actual δ choose a nearest grid value at stage horizon n. On stages e≤n the difference in F_(e,j)(λ) caused by this perturbation is O(e/n)=O(1), uniformly on the compact λ interval. The witnessing m still satisfies the same exact arithmetic congruences and has the required calibration to within a bounded error; the arithmetic proof uses only this bounded error, not the original 1/8. Thus for almost every λ and all large n, every real δ has at least a fixed positive fraction of usable depths e≤n.
+
+For gaps, test a mesh ≤1/e over the next C log e consecutive stages. The number of grid values is O(e). Taking C sufficiently large makes O(e)(1−c)^(C log e) summable. The same bounded-error transfer works throughout this window, since each tested depth is e+O(log e). Borel–Cantelli gives a usable depth in every such window for every δ, on the same full-measure set. No independence between allocations or stages is assumed.
 
 ## Arithmetic transfer
 
