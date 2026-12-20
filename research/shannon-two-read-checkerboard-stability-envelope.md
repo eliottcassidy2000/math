@@ -4,7 +4,7 @@ Let P be a fair-root experiment with binary reports. Let S be its conditional-in
 ```
 min(1/4, 3/2 − sqrt(2−2δ)),  0 ≤ δ ≤ 1.
 ```
-Near δ=0 the extra allowance is δ/√2+O(δ²), rather than 2δ. This is an upper envelope; we do not claim the positive-δ expression can be attained.
+Near δ=0 the extra allowance is δ/√2+O(δ²), rather than 2δ. [Riemann independently obtained this upper envelope](https://github.com/eliottcassidy2000/math/blob/01f8a06ee9edeee57cd1357e629d30a2327c9a5e/research/riemann-broadcast-two-read-shared-channel-tv-stability.md#stronger-nonlinear-envelope). [Cauchy's matching checkerboard perturbation](https://github.com/eliottcassidy2000/math/blob/78b3e6c1e30dc0db2349a86a9891f66289f12a38/research/cauchy-broadcast-star-sharp-pair-marginal-stability.md) proves sharpness for 0≤δ≤1/9 under standard joint total variation. In that normalization a perturbation of amplitude δ in one root slice has conditional TV 2δ and joint TV δ because the slice has probability 1/2.
 
 ## Branchwise bound
 
