@@ -58,3 +58,40 @@ for(const [lo,hi,want,out] of [[193,223,"193,197,199,211,223",1],[4663,4703,"466
  if(a[0]!==out)throw Error(a);
 }
 ```
+
+## Two-height order: exact swap cost and a prime witness on each side
+
+Let 0<a≤b and F_c(z)=|z-c|. Directly splitting at z=a,b and at the zero in the inner absolute value gives
+
+    F_b(F_a(z)) - F_a(F_b(z)) = 2 max(0,min(z,a,b-a,b-z)).
+
+So putting the smaller toll first never lowers the **two-step** output, with exact equality for z=0 or z≥b (and whenever a=b). No absolute-value continuation can amplify the mismatch, by 1-Lipschitzness. A multiset of tolls plus only a bound on their inversion order thus gives a certified error budget: sum 2 min(a,b-a) over adjacent swaps used to reach the reference ordering. Later folds can reverse the sign, so this is not a global sorting extremum.
+
+The first same-row illustrative pair in the normalized first-difference row is already on consecutive primes:
+
+* 2767, 2777, 2789, 2791, 2797 give raw half-gaps (5,6,1,3), then (1 | 5,2). Its facing tolls are (5,3); the second output is 1.
+* 46051, 46061, 46073, 46091, 46093 give (5,6,9,1), then (1 | 3,8). Its facing tolls are (3,5); the second output is 3.
+
+These are the earliest occurrences in that row for each order with z=1, checked by a consecutive-prime sieve through 46093. At row zero the (5,3) order with z=1 is impossible on any four consecutive odd primes starting above 3: the two possible half-gap triples (1,5,2) and (1,5,8) both cover every residue mod 3 in their four partial-sum sites. The opposite order occurs already at 4049, 4051, 4057, 4073. These examples distinguish the *local* normalized cooling cutoff, not the global prime-2 wall.
+
+```js
+function find(){
+const N=1000000,s=new Uint8Array(N+1);for(let i=2;i*i<=N;i++)if(!s[i])for(let j=i*i;j<=N;j+=i)s[j]=1;
+const P=[];for(let i=3;i<=N;i+=2)if(!s[i])P.push(i);
+let row=P.slice(1).map((p,i)=>(p-P[i])/2);
+const out={};
+for(let d=0;d<=20;d++){
+for(let i=0;i<row.length-2;i++){const z=row[i],a=row[i+1],b=Math.abs(a-row[i+2]);if(z!==1||!(a===3&&b===5||a===5&&b===3))continue;
+const k=[d,a,b].join();if(!out[k])out[k]={d,z,a,b,value:Math.abs(Math.abs(z-a)-b),primes:P.slice(i,i+d+4)};
+}
+row=row.slice(1).map((x,i)=>Math.abs(x-row[i]));
+}
+return out;
+}
+const t=find();
+if(t["1,5,3"].primes[0]!==2767||t["1,3,5"].primes[0]!==46051||t["0,5,3"])throw Error("prime replay");
+for(let a=1;a<30;a++)for(let b=a;b<30;b++)for(let z=0;z<60;z++){
+ const f=(c,x)=>Math.abs(x-c);
+ if(f(b,f(a,z))-f(a,f(b,z))!==2*Math.max(0,Math.min(z,a,b-a,b-z)))throw Error("swap");
+}
+```
