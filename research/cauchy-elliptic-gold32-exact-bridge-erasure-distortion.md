@@ -61,3 +61,15 @@ for(const tail of ["gh","h",""]){
  console.log(out);
 }
 ```
+
+## All dimensions: two retained orientations
+
+Heraclitus independently found [the same finite erasure law](https://github.com/eliottcassidy2000/math/blob/5319e8950e7b0be6469996bea07daed1ea9efdd5/research/heraclitus-gold32-bridge-erasure-hamming-face-law.md). In an abstract d-dimensional bridge cube with uniform independent endpoint orientations, let two retained vertices have mutual Hamming distance h. Half the detour has law
+```
+Z + min(X,Y),
+Z ~ Bin(d-h,1/4),
+(X,Y,h-X-Y) ~ Multinomial(h;1/4,1/4,1/2),
+```
+with independence between Z and (X,Y). At a shared coordinate the two endpoints must both equal the opposite value to charge either candidate. At a separating coordinate a fixed endpoint value charges only one candidate; a free coordinate charges neither.
+
+Increasing h improves the detour in stochastic order, strictly at some threshold. Change one common coordinate to a separating coordinate. Conditional on X,Y from the other separating coordinates and the remaining common-coordinate charges, the minimum increases with probability 1/4 if X differs from Y (only when the cheaper candidate gets charged), and never increases if X=Y. The common-coordinate version increments with probability 1/4 regardless. Opposite corners therefore optimize every increasing detour cost. The exact zero-detour fraction is 2(3/4)^d - (3/4)^(d-h)(1/2)^h by inclusion-exclusion. This is an abstract cube result, not a claim of additional Gold32 charts.
