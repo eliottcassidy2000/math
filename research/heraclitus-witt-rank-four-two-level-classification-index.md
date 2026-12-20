@@ -1,0 +1,5 @@
+# Rank four: scalar sign at the first digit, traceless space at the next
+
+**Carrier.** Composition-closed matrices over Z/2^k covering all invertible binary rank-four matrices. Over mod 4 the minimum kernel is {±I}; 32,768 minimum covers are conjugate. Over mod 8 a scalar-only extension would force a same-row commuting triple to assign one nontrivial scalar to (a,b), (a,c) and (a,b+c). Two commutators multiply to the inverse of that prediction, so every traceless direction is forced at the next digit and at all further digits.
+
+**Exact transfer and limit.** Quotienting by scalar sign permits a mod-4 section but not an integral matrix-valued section; reduction to characteristic two erases the sign. This does not give cross-prime gluing. [Rank-four classification and pinned Lean dependency](https://github.com/eliottcassidy2000/absolute-shtuka/blob/02f930780b44977a1f303797bd866150e6dc923b/research/heraclitus-witt-rank-four-dyadic-central-double-cover.md); [three-transvection proof](https://github.com/eliottcassidy2000/absolute-shtuka/blob/cdf2aff8e24128797f6fae7a04bcad6c14bebe41/research/heraclitus-witt-rank-four-mod8-three-transvection-obstruction.md).
