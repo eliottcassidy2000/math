@@ -1,0 +1,13 @@
+# One odd entry clears height two from the apex of a ternary difference cone
+
+After the [cap-six cutoff at depth 51](https://github.com/eliottcassidy2000/math/blob/c4e795bf043a6b6b3028dd1444fb3fdc013219fc/research/cauchy-gilbreath-cap-six-ternary-cooling.md), the remaining row belongs to {0,1,2}. The gated XOR for its height-two register has an even simpler exact apex solution.
+
+**Ternary cone rule.** For any finite top word a in {0,1,2}, if at least one entry is 1, the apex is exactly its Rule-90 parity bit. If every entry is even, the apex is twice the Rule-90 bit of a/2. In particular a height-two apex at *any* depth forces the entire base of that cone to be even, not merely a zero-sibling path.
+
+To prove it, write p=a mod 2, and repeatedly take absolute differences on the original word, adjacent XOR on parities. If the apex parity is one, its height is necessarily one, since the height cap stays two. If the apex parity is zero, read the parity triangle backward to its first nonzero row. If there is one, the row beneath it was all zero, so all of its adjacent parities were equal. That first nonzero row is therefore all ones. In the original height triangle this means all entries on that row equal one, and the next row is identically zero. If there is no nonzero parity row the original top was all even, so divide by two and all further differences are ordinary XOR. This proves both cases and includes the single-entry cone.
+
+## Consequences for the cap-six prime model
+
+Take the intermediate row at depth 64 instead of 51. Its values are still ternary. Write g_i=(p_(i+1)−p_i)/2 for the original half-gaps; the parity at row 64 and index i is exactly (g_i+g_(i+64)) mod 2 by the power-of-two Pascal identity. Consequently any apex of height two at depth t≥64 forces the original half-gap parity word in its cone to be 64-periodic over its width: g_i≡g_(i+64) mod 2 for every relevant pair. A single disagreement anywhere in the intermediate base is sufficient for binary cooling of that *entire apex*, with no further witness. When the parities do match everywhere, the apex is an exact XOR of the halved depth-64 values at the Lucas positions. This replaces a nonlinear height-two search by a periodic-parity filter and one binary read. It does not exclude all periodic-parity prime cones.
+
+On a circular ternary row of length N=2^k, extinction occurs by N steps, sharply (one binary impulse). If the initial parity row is nonzero, its first zero time is exactly the extinction time: the immediately preceding parity row must be all ones around the circle. If the initial row is all even, divide by two. This special dyadic bound is not a general bound for higher heights or a prime-2 wall proof.
