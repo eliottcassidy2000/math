@@ -1,0 +1,20 @@
+# One four-color quadratic moment determines a closed surface
+
+This compresses [Euler's two-palette surface decoder](https://github.com/eliottcassidy2000/math/blob/7534fdeb33f8e101ec4577a9d64a289fb000e073/research/euler-gilbreath-face-mask-nonabelian-surface-law.md) by using a single palette and a single moment. Let A4 label edges independently uniformly, acting on the four vertices of a tetrahedron. Write z_f for the number of fixed colors of the ordered product around face f. If the triangulation has F faces and Euler characteristic χ, then
+
+    E Π_f (z_f²−3z_f+1) = 3^(χ−F) + 2·1[orientable].
+
+For a closed connected simplicial surface, F≥4 and χ≤2, so the two ranges are disjoint. Subtract the orientation contribution, take the base-three logarithm, and add F to recover χ. These two pieces determine the homeomorphism type. Each local reading only has three values: z=4,0,1 gives weights 5,1,−1.
+
+## Gluing proof
+
+For normalized convolution over G, χ_r*χ_s is δ_rs χ_r/d_r for irreducible characters of dimension d_r. A dual spanning tree merges the faces to a polygon: integrating one tree label between adjacent faces convolves their central weights. Reflecting face orientation makes no difference for inverse-invariant weights. This identity holds by summing over the shared edge x with the two incident words Ux and x^(-1)V. The remaining edges, after setting a primal spanning tree to the identity by gauge, are independent uniform. The boundary word is the standard surface relator W, up to invertible changes of presentation variables obtained from polygon reduction. Alternatively, the expected central weight of the polygon is determined by the surface-group count with prescribed boundary conjugacy class, by viewing it as the surface with one disk removed. The character expectation is d_r^(χ−1) in the orientable case, and ν_r^h d_r^(χ−1) for h crosscaps, where ν_r is the Frobenius–Schur indicator. Indeed one commutator has scalar expectation 1/d_r² and one square ν_r/d_r in representation r, so independent products multiply these scalars. Consequently, if all face weights have irreducible expansion with coefficients b_r, the moment is Σ_r b_r^F d_r^(χ−F) on orientable surfaces, with an extra factor ν_r^h in each term on nonorientable surfaces. The same calculation permits different weights on different faces and replaces b_r^F by their product.
+
+Now z−1 is the real three-dimensional character ρ of A4, taking values 3,−1,0 at the identity, double transpositions, and 3-cycles. The two nontrivial characters of A4/V4=C3 are ξ and ξ̄. Their sum takes values 2,2,−1 there, exactly z²−4z+2. Therefore z²−3z+1=ρ+ξ+ξ̄. Here ν_ρ=1 and ν_ξ=ν_ξ̄=0, which gives the displayed formula. The replay checked commutator convolution through genus four and square convolution through eight crosscaps on all twelve A4 elements.
+
+## Sharpness
+
+* A linear weight in the four-color count only sees the trivial character and ρ. Even using different linear weights at every face, all such moments depend only on χ and F, not orientability. To break the torus/Klein-bottle collision, one needs a nonlinear read at every face involved in the full-surface moment.
+* Four colors are also optimal among *single permutation palettes* for a universal decoder from the full vector of counts. With at most three colors the action image is trivial, C2, C3, or S3, with uniform pushed labels. In any cyclic case all irreducibles have dimension one, and the complete joint law of counts at fixed F has no genus information among orientable surfaces. For S3 every indicator is +1, so the joint law only depends on χ at fixed F. The latter assertion follows by putting arbitrary indicator functions of the local count in the mixed-face formula. Surfaces in either comparison can be triangulated with the same F by repeated stellar subdivision of faces, which adds two faces each time, and all closed triangulations have even F.
+
+Four colors and degree two suffice without running another palette or recording the whole group element. This is a statement about the finite face-mask model, not prime adjacency.
