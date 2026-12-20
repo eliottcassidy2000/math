@@ -17,6 +17,10 @@ One query reads one named physical arc, thus one orientation bit in a sector (al
 * For one sector with reversal identified and a prescribed site normalized to zero, the other 19 sites are necessary for a fixed bank. Each can be the changed endpoint of a length-nine/ten pair avoiding site zero by choosing the arc to extend from the other side if necessary, or by complementing a pair that already contains zero. Six adaptive reads are exactly necessary: the original first read can be site zero by translation, and its two branches are equivalent by complement.
 * For the whole product of labeled optimum orientations, the fixed/adaptive budgets by required translations are G: **27/14**, C31: **51/38**, C5: **77/51**, trivial: **178/152**. The independent free-bit counts are 7,31,37,138 respectively (read the Bernoulli factors of the distance law), and the structured sector counts are 1,1,2,2. Add the individual budgets. For the adaptive lower bound, an adversary in each factor can always select an answer that drops that factor's remaining optimal decision depth by at most one; a different factor's state is not changed by this query.
 
+## One false physical read: fixed banks, no rereads
+
+For G, C31, and C5 the exact one-error fixed budgets are respectively **81, 153, 231 distinct physical arcs**. Every coordinate has two optima differing only in that coordinate, so its orbit must supply at least three queried arcs: otherwise the two possible answer strings have intersecting radius-one Hamming balls. Conversely three physical reads per coordinate and per-coordinate majority suffice. Each bit orbit contains at least |H|≥5 arcs at these three symmetry levels, so this is possible without rereading any arc. In the unrestricted orientation there are two free coordinates of physical weight one. Two optima differing only on one such arc cannot be distinguished in the presence of one false answer, **even adaptively and even if all physical arcs are read**. This is a distinction between a bit in the code and the physical size of its orbit; the noiseless two-code isometry does not restore those lost copies.
+
 ## Exact replay (Node.js)
 
 ```js
