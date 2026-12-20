@@ -1,6 +1,6 @@
 # One crossing suffices when both Pascal windows are available
 
-On the original lower-triangular four-toggle clock, the full raw windows 1–4 and 9–12 suffice in **six fresh adaptive XORs with one wrong report**, with only **one cross-window pool per branch**. Worst-case incidence is **13** and maximum fan-in **four**. This uses no raw coordinate 5–8. It contrasts with [Heraclitus’s two-crossing result](./heraclitus-gilbreath-pascal-two-window-pooled-feedback-sharp-seven.md) on a one-site right shore: that shore has only one right-local probe catching a deletion at raw site 12. Here the available local repairs include `3072={11,12}` and `2816={9,10,12}` (though the optimized tree below uses `3072`). The [separated-window lower bound](./weil-gilbreath-disjoint-window-even-code-obstruction.md) rules out zero crossings in six. Thus **one** is sharp on the two full windows.
+On the original lower-triangular four-toggle clock, the full raw windows 1–4 and 9–12 suffice in **six fresh adaptive XORs with one wrong report**, with only **one cross-window pool per branch**. The minimum worst-case incidence at one crossing is **13**: allowing all 255 pools at budget 12 fails and maximum fan-in **four**. This uses no raw coordinate 5–8. It contrasts with [Heraclitus’s two-crossing result](./heraclitus-gilbreath-pascal-two-window-pooled-feedback-sharp-seven.md) on a one-site right shore: that shore has only one right-local probe catching a deletion at raw site 12. Here the available local repairs include `3072={11,12}` and `2816={9,10,12}` (though the optimized tree below uses `3072`). The [separated-window lower bound](./weil-gilbreath-disjoint-window-even-code-obstruction.md) rules out zero crossings in six. Thus **one** is sharp on the two full windows.
 
 The fan-in-four control is sharp for one crossing at 13 incidences: allowing all singletons, pairs and triples on the same eight sites gives no six-read tree. At these same incidence and fan-in-three caps even two crossings fail. This does not exclude six triple reads with more incidences or more crossings.
 
@@ -42,9 +42,9 @@ function calc(qs,n,C0,W0){const cross=q=>Number(!!(q&15)&&!!(q&3840));
 }
 
 const rawBank=Array.from({length:255},(_,i)=>i+1).map(i=>(i&15)|((i&240)<<4));
-for (const [k,h,w,yes] of [[1,3,13,false],[2,3,13,false],[1,4,13,true]]) {
+for (const [k,h,w,yes] of [[1,8,12,false],[1,3,13,false],[2,3,13,false],[1,4,13,true]]) {
  const out=calc(rawBank.filter(q=>p(q)<=h),6,k,w);
- if(!out.failed!==yes)throw Error("crossing frontier");
+ if(Boolean(out.n)!==yes)throw Error("crossing frontier");
 }
 ```
 
