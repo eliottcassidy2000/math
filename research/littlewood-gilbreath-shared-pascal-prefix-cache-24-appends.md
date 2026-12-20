@@ -152,3 +152,7 @@ for(const [C,J,best,arg] of [[32,17,16832,113155],[64,17,17173,130020],
  if(v.best!==best||v.arg!==arg||v.count!==1||direct(C,J,arg).r!==best)throw Error('gateway');
 }
 ```
+
+### The 24-stage parity-only refinement
+
+Keeping the **global** cap and always using g=r isolates the improvement from sharing the exact gateway parity. With 24 appends, the new suffix endpoints are **17,822** at cap 32 and **18,118** at cap 64, a further 63 and 50 cells over the fixed-charge shared grandparents. The only worst full coefficient histories are 6,253,603 and 9,173,445. This is a separate finite check from the local-cap two-gateway replay above. To reproduce, use the same `refined` loop, replace both gateway choices by g=r, and replace the local U with `Math.max(C,...caps)` (computed once). These endpoints were also checked by a plain one-site scan of both optimizer words. No assumption of actual prime parity independence is used.
