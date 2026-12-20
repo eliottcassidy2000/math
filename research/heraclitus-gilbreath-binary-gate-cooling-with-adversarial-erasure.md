@@ -22,7 +22,7 @@ Indeed a fixed path and specified gate word determine a unique seed word: one fr
 γ = −log₂(15/16) + log₂(3615/4)/32.
 ```
 
-For arbitrary adversarial edit locations, a tape admits a bad completion only if it is in the radius-floor(T/16) Hamming neighborhood of E. Its cardinality is at most |E| times the binary ball volume, bounded by 2^(T H₂(1/16)). For fixed erased locations only 2^s different reference tapes per bad word can be in that fiber. Here γ≈0.400074; γ+H₂(1/16)<3/4, and γ+1/4<2/3. Dividing by 2^T gives the stated bounds. These are simultaneous guarantees over completions, not average guarantees for a randomized correction.
+For arbitrary adversarial edit locations, a tape admits a bad completion only if it is in the radius-floor(T/16) Hamming neighborhood of E. Its cardinality is at most |E| times the binary ball volume, bounded by 2^(T H₂(1/16)). For fixed erased locations only 2^s different reference tapes per bad word can be in that fiber. Here γ≈0.399978; γ+H₂(1/16)<3/4, and γ+1/4<2/3. Dividing by 2^T gives the stated bounds. These are simultaneous guarantees over completions, not average guarantees for a randomized correction.
 
 **Dependent-source form.** If an unedited gate window has point probabilities at most 2^(−hT), with no independence assumed between windows, the same cardinality argument gives 17·2^((γ+H₂(ε)−h)T) for up to εT adversarial flips, or the exponent γ+s/T−h for s coordinates fixed independently of the draw. This is a usable criterion for a specified correlated gate source; it does not give that source for primes. In particular a wheel reconstruction that is handed the raw parities already fixes the parity lane, rather than proving an entropy bound for it.
 
