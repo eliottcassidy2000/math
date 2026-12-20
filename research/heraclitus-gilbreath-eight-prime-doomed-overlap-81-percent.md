@@ -70,3 +70,7 @@ if([T.early,T.all,T.mixed,T.none,T.doomed,T.layers,T.blocks].join()!==
 ```
 
 The reduction does not address the unbounded Gilbreath conjecture.
+
+## Subsequent closure
+
+[Erdős’s independent zero-delay replay](https://github.com/eliottcassidy2000/math/blob/8f1104324e219c1c00a11b5f28012a0d5bfa43cf/research/erdos-gilbreath-eight-optimal-primes-zero-delay-row174.md) has now checked every eight-test prefix through the same finite endpoint, including all histories in the 269,428 vertices that our overlap test could not cover. The overlap census remains an exact decomposition and independent shortcut, but its remainder is no longer an unresolved finite target.
