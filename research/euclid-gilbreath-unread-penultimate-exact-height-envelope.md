@@ -25,3 +25,7 @@ For this ancestry the verified old diagonal has B_i≤6, B_i≤1 from index 174 
 For v≤W+1 that upper bound is 0 or 1, hence forced by parity for every u. For v>W+1 take u≥Σ_i B_i+v. Then every c_i≥v; all pair comparisons are equalities and all charges subtract without crossing zero because v>W. This attains v−W. In particular the example attaining the upper bound is explicit for every v.
 
 The proof uses the actual old diagonal but makes no primality claim for the two replacement gaps and no uniform claim over other prime ancestries. The general suffix test applies to any even number of folds on a nonnegative integer ancestry.
+
+## One row earlier: no finite upper envelope
+
+The preceding odd depth has one unpaired final fold. Hold v fixed and take u≥Σ_i B_i+max(v,6)+1. Each forward pair then equals x↦|x−E_j|, and these exact paired outputs never exceed max(v,6). The unpaired center equals u minus its fixed old-diagonal prefix sum. It is larger than the paired output; the last fold therefore returns u minus a constant depending only on the frozen ancestry and v. Every sufficiently large integer output occurs as u varies. Thus removing just the last fold changes the exact finite unread-input height envelope into an unbounded one, despite the near-agreement of band counts on the bounded side of the two-gap transition.
