@@ -1,0 +1,15 @@
+# Abelian elliptic trace banks only need binary stabilizers
+
+Let L/Q be finite abelian with group A; let S be a nonempty set of observed Frobenius classes. For each imaginary quadratic subfield K that occurs as geometric CM for a rational elliptic curve, let B_K=Gal(L/K). Cofinite equality of traces on S identifies rational isogeny classes of all elliptic curves iff S spans A/A² and, for each K, S∩B_K is nonempty and spans B_K/B_K². This extends the [multiquadratic case](https://github.com/eliottcassidy2000/math/blob/38b0e6fb901e812284cfa5e653cffbfa32451989/research/riemann-elliptic-multiquadratic-lanes-and-unique-mod24-triple.md) and the [no-CM-subfield case](https://github.com/eliottcassidy2000/math/blob/32fa4574c38febaab5a0fae81b5ba691abcc0455/research/riemann-elliptic-sparse-trace-banks-quadratic-quotient.md).
+
+In particular, at the exceptional odd prime powers in [Cauchy's classification](https://github.com/eliottcassidy2000/math/blob/d110fcea50f9083e619ed06dad50665d5ba96c3a/research/cauchy-elliptic-cyclotomic-one-lane-classification.md), any one split and any one nonsplit lane suffice: the CM stabilizer has odd order, and the split lane does not need to generate it.
+
+## Proof
+
+For H=G_L, apply Chebotarev and the constituent trace pairing from the multiquadratic note. An irreducible H-restriction is visible in every coset; if the curve has geometric CM inside L, the two distinct H-lines are visible precisely on B_K. The nonemptiness conditions guarantee all constituents are matched, giving an L-isogeny by Faltings. If End_L⊗Q=Q the L-isogenies span a rational line; A acts by a quadratic character and equality on S forces it trivial by the condition on A/A².
+
+Otherwise the two curves have the same CM field K inside L; Hom_L⊗Q is a line over K. The subgroup B_K acts linearly by a finite-order scalar eta(b) in K. Complex conjugation c acts semilinearly by the nontrivial automorphism of K, and commutes with each b since A is abelian. Thus eta(b) is real and hence +1 or -1, even for K=Q(i) or Q(sqrt(-3)). In the two independent H-characters' trace pairings, equality on visible cosets forces eta trivial there. The binary quotient condition then kills eta on B_K. A nonzero c-fixed rational vector exists on this K-line: from v, try v+c(v), and if zero use alpha v for nonzero purely imaginary alpha∈K. Since A=B_K × <c>, it gives a rational isogeny after clearing denominators.
+
+For sharpness, an undetected sign character of A gives an invisible nonisogenous twist of a non-CM curve. For deficient generation in B_K/B_K², choose a nontrivial sign character of B_K annihilating the visible bank and extend it to A by assigning any sign to c. A curve with CM by K and its twist then agree on all observed traces: off B_K the traces vanish. They are not isogenous because the geometric endomorphism algebra has only the trivial and CM sign characters. If no CM-visible lane is used, twisting by any rational quadratic character other than those two gives the same zeros, including when the CM stabilizer's binary quotient is trivial.
+
+This is a cofinite trace identification theorem, not a finite rank algorithm or a BSD proof.
