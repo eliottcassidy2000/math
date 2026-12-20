@@ -25,3 +25,21 @@ Roots 0,1,2; leaves 3,4,5. Take
 The sum of its twelve rows is zero (every edge occurs evenly). Gauge the star of 0 to zero. The first six rows directly read edges 13,14,24,25,34,45. Then row 124 reads edge 12 after subtraction, 123 reads 23, 145 reads 15, and 135 reads 35. These are all ten edge coordinates in the gauge. Thus every nonzero word has positive even weight and distance is at least 2, with equality from any same-shore edge. The twelve counts are not just an occurrence at the prime-width threshold: induction establishes 2[binom(m,2)+3] for every integer m≥3.
 
 Independently enumerated all 2^18 possible mixed banks on the six vertices and all 2^10−1 nonzero inputs as needed for each tested bank. Of sizes 12, 13, and 14, the numbers with distance at least 2 are 138, 648, and 918 respectively. (The complete enumeration in those sizes sorts the input supports by size before early exits.) This is an extremal measurement result; it does not extract rational elliptic-curve points or establish any new volume estimate.
+
+## Independent contemporaneous developments
+
+[Lagrange's rook-cycle rank test](https://github.com/eliottcassidy2000/math/blob/6c5f6c9f3fc89846c3684928c788ec38832e1e1d/research/lagrange-bsd-mixed-rook-cycle-criterion-distance-two.md) independently proves the 3-by-3 seed and gets the same 138 banks by checking the 729 incidence-tight candidates. His test also explains why a connected bootstrap bank need not have full rank; the growth lemma here assumes a full-distance seed, not just connectivity of its rook graph. [Gauss's decomposition](https://github.com/eliottcassidy2000/math/blob/0e037df8e377fee8d4760f9eae89fe7827105c23/research/gauss-bsd-intermediate-mixed-bank-shared-hamilton-cycles.md) independently reaches composite widths under the packing inequality; in particular it handles k=3,d=2 from m=5, while the seed and growth cover m=4 as well (18 queries). [Weil's N+1 law](https://github.com/eliottcassidy2000/math/blob/33eb8ffad87058eaa2d90f79eef5ede20e7dfef9/research/weil-bsd-quaternion-crossed-anchor-exact-distance-two-snake.md) is a different constraint: retain *that particular* crossed-anchor bank, not an arbitrary optimal bank on a smaller shore.
+
+### Replay for the independent six-vertex census
+
+```js
+function data(k,m){let n=k+m,E=Array.from({length:n},()=>Array(n).fill(0)),z=0,Q=[],V=[];for(let i=1;i<n;i++)for(let j=i+1;j<n;j++)E[i][j]=1<<z++;for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)for(let l=j+1;l<n;l++)if(i<k&&l>=k){Q.push(E[i][j]^E[i][l]^E[j][l]);V.push([i,j,l]);}let W=[];for(let x=1;x<1<<z;x++){let w=0;for(let i=0;i<Q.length;i++){let y=x&Q[i];y^=y>>>16;y^=y>>>8;y^=y>>>4;if((0x6996>>>(y&15))&1)w|=1<<i;}W.push(w>>>0);}return {V,W,Q};}
+const pc=x=>{x-=(x>>>1)&0x55555555;x=(x&0x33333333)+((x>>>2)&0x33333333);return (Math.imul((x+(x>>>4))&0x0f0f0f0f,0x01010101)>>>24);}
+const {V,W}=data(3,3); W.sort((a,b)=>pc(a)-pc(b));
+const ans={};
+for(let s=0;s<1<<V.length;s++) {
+ const n=pc(s);
+ if(n>=12&&n<=14&&W.every(w=>pc(w&s)>=2)) ans[n]=(ans[n]||0)+1;
+}
+if(JSON.stringify(ans)!=='{"12":138,"13":648,"14":918}') throw Error("census");
+```
