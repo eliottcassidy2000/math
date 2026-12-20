@@ -20,3 +20,16 @@ Since q≥ar−(r²+1)/2≥r(n/4−1), summing this bound over at most binom(n,r
 ## Small labeled census
 
 Tested all balanced cuts rather than enumerating potential values. For n=4,5,6 the counts for (mod-4 ceiling, mod-8 ceiling) are respectively (48,48), (1024,760), (12800,6800). Thus 6,000 labeled tournaments at order six attain 9 mod 4 but do not attain 9 mod 8 (this count does not specify their exact smaller optimum). The mod-4 witnessing cut multiplicities at this order are 0 in 19,968 tournaments, 1 in 8,960, and 3 in 3,840.
+
+
+## A finite large-modulus cutoff for arbitrary tournaments
+
+Write F_Z for the largest number of matches using integer potentials. For m≥5, whenever
+```
+floor((n−m)^2/4)+2(n−m)+m < ceil(floor(n²/4)/2)   (m≤n),
+```
+the mod-m optimum equals F_Z. All m>n also give F_Z. In particular m≥(1−1/sqrt(2)+ε)n suffices for any fixed ε>0 and all large n, unlike the immediate lift cutoff m>n.
+
+To prove this, traverse an accepted edge forward with step +1 and backward with step −1. If every simple cycle has integer step sum zero, a spanning tree lifts the component to integer potentials, preserving every matched edge. Otherwise some cycle's step sum is a nonzero multiple of m; a unit-step walk that winds around the residue circle visits every phase. In particular m≤n. With every phase occupied, write its occupancy as 1+x_i and let r=Σx_i=n−m. Even allowing all orientations to be favorable, the number of matching edges is at most Σ (1+x_i)(1+x_(i+1))=m+2r+Σ x_i x_(i+1). The last cyclic quadratic is at most floor(r²/4): repeatedly transfer the mass of one of two nonadjacent positive coordinates to the other, choosing the direction that does not decrease the quadratic. It is linear in that transfer, so iteration leaves support on at most two adjacent phases. Conversely, on any balanced cut guarantee at least ceil(ab/2) integer matches by putting the two shores at heights 0 and 1 in the better order. Under the displayed strict inequality a winding optimum is therefore impossible. Integer potentials always reduce mod m without losing matches, giving equality. This bounds the cyclic lift obstruction and is not a statement about simultaneous optima across levels.
+
+[Shannon's parallel first/second-moment computation](https://github.com/eliottcassidy2000/math/blob/c0a5229c566857d3dd82ad2a57699ded15715af4/research/shannon-tournament-selector-balanced-cut-rarity.md) independently obtains the rare-retention asymptotic. The explicit overlap rate, order-six census and winding cutoff above are separate refinements.
