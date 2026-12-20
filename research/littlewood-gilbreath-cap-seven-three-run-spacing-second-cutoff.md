@@ -26,3 +26,5 @@ for(let j=0;ps[j]<=207;j++){
 }
 ```
 The full run used the unmodified join: it completed all 302 composable placements for these counters, none with a survivor. The bound applies without a height cutoff, but only to this extremal capped alphabet, not arbitrary Gilbreath rows.
+
+Update: [Euclid’s expanded cutoff](https://github.com/eliottcassidy2000/math/blob/004daa2b6133048c74ebd0680aad044302a22e7f/research/euclid-gilbreath-cap-seven-three-extremal-run-spacing.md#extended-cutoff-200-billion) supersedes this 500-counter checkpoint with a lower bound of 200 billion.
