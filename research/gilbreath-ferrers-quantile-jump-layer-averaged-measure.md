@@ -15,7 +15,7 @@ In particular the weight of a jump from q_- to q_+ is (q_+^3-q_-^3)/64, not mere
 
 ## Proof by translating the positive part
 
-Upon scaling y=8^(-n) w in the exact remainder, confinement restricts w to a common bounded interval. Replace a_n(v)=1/[2(1+3^(-n)v)] by 1/2, costing O(3^(-n)) uniformly; this is o(lambda_n). Apart from that error the integrand is 4 g_w(v+3 lambda_n w), where
+Upon scaling y=8^(-n) w in the exact remainder, confinement restricts w to a common bounded interval. Replace a_n(v)=1/[2(1+2*3^(-n)v)] by 1/2, costing O(3^(-n)) uniformly; this is o(lambda_n). Apart from that error the integrand is 4 g_w(v+3 lambda_n w), where
 ```
 g_w(v)=[Q(v)/8-w/2]_+.
 ```
