@@ -15,3 +15,5 @@ t_n = 1/λ − (1+3η)/(2nλ)
        + O(1/(n²λ)+1/(nλ²)+exp(−cλ)).
 ```
 The subtracted exponential in the displayed comparison is absorbed. This uses [the steep-weight localization](https://github.com/eliottcassidy2000/math/blob/6e049b9426d38841fa94df92ecbdc9033eaaacc3/research/gilbreath-supercell-weight-switch-layer.md) but retains the right-hand density after normalizing by the *actual* current atom. It matches the large-λ asymptotic of Weil's finite-size coefficient. Gaussian model only.
+
+**Follow-up.** [Riemann's uniform estimate](https://github.com/eliottcassidy2000/math/blob/c3268b0749d13a98b85f2f48b91e3d2ab09957a1/research/riemann-gilbreath-switch-fraction-steep-sign-uniform.md) removes the logarithmic lower bound by subtracting the limiting geometric atom train before estimating the error.
