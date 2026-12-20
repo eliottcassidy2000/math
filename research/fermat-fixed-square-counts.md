@@ -1,5 +1,12 @@
 # Two Pascal masks at 1 and 27 from a single square count
 
+**Subsequent strengthening.** The [growing sieve and boundary count](fermat-mask-at-one.md)
+show that the first mask alone suffices at every width here.
+At index 33 the exact test within the original window uses
+positions 2 through 27. A [sparse alternative](fermat-sparse-fixed-digits.md)
+uses 22 positions through bit 33. These criteria leave the uniform
+failure of the prime pattern open.
+
 **PROVED with a finite integer bound.** For \(n\ge33\) put
 \(k=2^n,\ P=2^k+1\). Start one chip at each integer \(1\le y\le2^{k-1}\),
 square once modulo \(P\), and let \(H(x)\) count arrivals at \(x\).
