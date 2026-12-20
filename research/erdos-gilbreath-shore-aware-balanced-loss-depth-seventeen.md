@@ -60,3 +60,99 @@ for (const [n,T,P,Q] of [[16,300,66276,359],[17,470,1239,5]]) {
   if (ans.P*Q !== P*ans.Q) throw Error(JSON.stringify(ans));
 }
 ```
+
+## Sharing the cap bits across the selector bank
+
+At depth 17 this reduces the certificate further to **244.232δ**. The change is to share *certified half labels*, not the upper or lower coefficient vectors. Inductively, all runs refer to the same real cone and the same deficit ratio. When a cap-zero child's comparison is certified in any one selector, its outward parent's half is now known to every selector. The independently carried upper and lower forms can all use that shared fact in later outward steps. On a high child, each selector still subtracts its own valid inward lower bound. There is no coordinatewise splice. This transfers the [marked cut vs. unoriented read distinction](https://github.com/eliottcassidy2000/math/blob/12aa833cda046efd540f9a2f0bf2d05a0aa318df/05-knowledge/results/metagraph_port_rigidity_20261023/PROOF.md) to actual bit bookkeeping.
+
+The bank is then extended using the [adversarial-loss selector](https://github.com/eliottcassidy2000/math/blob/cd5602574d3d841a702adc3b8e12dc5d86f6d717/research/gilbreath-adversarial-loss-selector-cuts-depth-fourteen.md). An approximate game solution only proposes valid runs and nonnegative integer blending weights. For every coordinate the weighted sum is checked with exact bounded integer arithmetic. At T=435 the maximum of the checked certificates is 244231662/1000000. As before, the finite set of 65,536 reflected-half words is covered by the exact base hull or by a weighted certificate; six need the latter test. The result is not an integer unit-deficit maximum.
+
+### Shared-bit replay (run separately)
+
+```js
+function dual(forms){
+ let n=forms.length,m=forms[0].length,S=1-Math.min(0,...forms.flat()); let bas=Array.from({length:m},(_,i)=>n+i);
+ let a=forms[0].map((_,i)=>[...forms.map(r=>r[i]+S),...forms[0].map((_,j)=>+(i===j)),1]);a.push([...forms.map(()=>-1),...forms[0].map(()=>0),0]);
+ while(true){let j=a[m].findIndex((x,i)=>i<n+m&&x< -1e-10);if(j<0)break;let k=-1,best=Infinity;for(let i=0;i<m;i++)if(a[i][j]>1e-10){let x=a[i].at(-1)/a[i][j];if(x<best-1e-10){best=x;k=i}}if(k<0)throw Error("unbounded");bas[k]=j;let d=a[k][j];a[k]=a[k].map(x=>x/d);for(let i=0;i<=m;i++)if(i!==k){let x=a[i][j];if(x!==0)a[i]=a[i].map((v,z)=>v-x*a[k][z]);}}
+ let u=Array(n).fill(0);for(let j=0;j<m;j++)if(bas[j]<n)u[bas[j]]=a[j].at(-1);let q=u.reduce((x,y)=>x+y,0);let p=u.map(x=>Math.max(0,Math.round(1000000*x/q))),den=p.reduce((x,y)=>x+y,0);let num=Math.max(...forms[0].map((_,j)=>forms.reduce((tot,f,i)=>tot+p[i]*f[j],0)));const X=a[m].slice(n,n+m), Q=X.reduce((a,b)=>a+b,0);return [num/den,num,den,p,X.map(x=>x/Q)];
+}
+
+function run(n,T){
+ const Z=Array(n+1).fill(0), cap=(n,i)=>{let N=Math.max(i,n-i)-1,a=1;if(N<0)return a;for(let j=1;j<=(N>>1);j++)a=a*(N+1-j)/j;return a};
+ function same(x,y,z,cx,cy,cz){const a=[x,y,z],c=[cx,cy,cz];for(let mask=1;mask<7;mask++){let m=-Infinity;for(let i=0;i<=n;i++){let v=0;for(let j=0;j<3;j++)v+=(mask>>j&1)?c[j]:a[j][i];if(v>m)m=v;}if(m<=T)return true;}return false;}
+ const add=(a,b)=>a.map((x,i)=>x+b[i]),sub=(a,b)=>a.map((x,i)=>x-b[i]), mx=a=>Math.max(...a);
+ const eq=Array.from({length:n},(_,k)=>Z.map((_,r)=>+(k===r))),tail=Array.from({length:n},(_,k)=>Z.map((_,r)=>+(k<r)));
+ const shore=(k,i,p)=>i===p?1:cap(i>p?i:k-i,0); function pairs(w,pick){
+ let U=[Z],L=[Z],bits=[1],p=0;
+ for(let k=0;k<n;k++){
+ let step=(w>>k)&1,m=p+step,s=p+1-step,u=[],l=[],bt=Array(k+2).fill(-1);
+ u[m]=l[m]=tail[k];u[s]=l[s]=eq[k];bt[m]=1;bt[s]=0;
+ function one(i,j,h){
+ if(bits[h]===1){u[i]=sub(U[h],l[j]);l[i]=pick(Z,sub(L[h],u[j]));if(bt[j]>=0)bt[i]=1-bt[j];}
+ else {u[i]=add(u[j],U[h]);l[i]=pick(Z,sub(l[j],U[h]),sub(L[h],u[j]));if(bits[h]===0&&bt[j]>=0&&(mx(add(add(u[i],u[j]),U[h]))<=T||Math.min(mx(u[i]),shore(k+1,i,m))+Math.min(mx(u[j]),shore(k+1,j,m))+Math.min(mx(U[h]),shore(k,h,p))<=T || same(u[i],u[j],U[h],shore(k+1,i,m),shore(k+1,j,m),shore(k,h,p))))bt[i]=bt[j];}
+ }
+ for(let i=p-1;i>=0;i--)one(i,i+1,i);
+ for(let i=p+2;i<k+2;i++)one(i,i-1,i-1);
+ U=u;L=l;bits=bt;p=m;
+ }return [U[0],U[n]];
+ }
+ const pickS=score=>(...ls)=>{let b=ls[0],v=score(b);for(let j=1;j<ls.length;j++){let s=score(ls[j]);if(s>v){b=ls[j];v=s;}}return b};
+ const base=pickS(a=>a.reduce((v,x)=>v+x*Math.abs(x),0));
+ const opts=[pickS(a=>a.reduce((s,x)=>s+x,0)),pickS(a=>mx(a)),pickS(a=>-mx(a.map(x=>-x))), ...Array.from({length:n+1},(_,i)=>pickS(a=>a[i]))];
+
+ function pairsBank(w,selectors){
+  let U=selectors.map(()=>[Z]),L=selectors.map(()=>[Z]),bits=[1],p=0;
+  for(let k=0;k<n;k++){
+   const step=(w>>k)&1,m=p+step,s=p+1-step,bt=Array(k+2).fill(-1);
+   const u=selectors.map(()=>[]),l=selectors.map(()=>[]);bt[m]=1;bt[s]=0;
+   for(let t=0;t<selectors.length;t++){
+    u[t][m]=l[t][m]=tail[k];u[t][s]=l[t][s]=eq[k];
+   }
+   function one(i,j,h){
+    let proved=false;
+    for(let t=0;t<selectors.length;t++){
+     const pick=selectors[t], a=u[t],b=l[t],A=U[t],B=L[t];
+     if(bits[h]===1){a[i]=sub(A[h],b[j]);b[i]=pick(Z,sub(B[h],a[j]));}
+     else {
+      a[i]=add(a[j],A[h]);b[i]=pick(Z,sub(b[j],A[h]),sub(B[h],a[j]));
+      if(!proved&&bits[h]===0&&bt[j]>=0){
+       const x=shore(k+1,i,m),y=shore(k+1,j,m),z=shore(k,h,p);
+       proved=mx(add(a[i],a[i]))<=T || Math.min(mx(a[i]),x)+Math.min(mx(a[j]),y)+Math.min(mx(A[h]),z)<=T || same(a[i],a[j],A[h],x,y,z);
+      }
+     }
+    }
+    if(bt[j]>=0){if(bits[h]===1)bt[i]=1-bt[j];else if(proved)bt[i]=bt[j];}
+   }
+   for(let i=p-1;i>=0;i--)one(i,i+1,i);
+   for(let i=p+2;i<k+2;i++)one(i,i-1,i-1);
+   U=u;L=l;bits=bt;p=m;
+  }
+  return U.flatMap(a=>[a[0],a[n]]);
+ }
+
+ function hub(a,b){
+ let P=0,Q=1, pair=[0,0];
+ for(let i=0;i<=n;i++){let p=Math.min(a[i],b[i]);if(p*Q>P){P=p;Q=1;pair=[i,i]}}
+ for(let i=0;i<=n;i++)for(let j=i+1;j<=n;j++){let ci=a[i]-b[i],cj=a[j]-b[j];if(ci*cj>=0)continue;let p=a[i]*(-cj)+a[j]*ci,q=ci-cj;if(q<0){p=-p;q=-q}if(p*Q>P*q){P=p;Q=q;pair=[i,j]}}
+ return {P,Q,pair,v:P/Q};
+ }
+ let W=[];for(let w=0;w<1<<n;w+=2){let [a,b]=pairs(w,base),H=hub(a,b);W.push({w,a,b,H})}
+ W.sort((a,b)=>b.H.P*a.H.Q-a.H.P*b.H.Q); const first=W[0].H;let ans={v:T/2,P:T,Q:2},witness,processed=0;
+ for(let {w,a,b,H} of W){if(H.P*ans.Q<=ans.P*H.Q)break;processed++;let h=H; const ss=[base,...opts],forms=[a,b];
+ for(let k=0;k<=12;k++){
+   const newForms=pairsBank(w,ss).filter(v=>!forms.some(f=>f.join()==v.join()));if(!newForms.length&&k)break;
+   forms.push(...newForms);
+   const [v,P,Q,p,X]=dual(forms);
+   if(!Number.isSafeInteger(P)||!Number.isSafeInteger(Q)||Q<=0||p.some(x=>!Number.isSafeInteger(x)||x<0))throw Error('unsafe');
+   if(!Number.isSafeInteger(P*h.Q)||!Number.isSafeInteger(h.P*Q))throw Error('unsafe pair');
+   if(P*h.Q<h.P*Q)h={v,P,Q};
+   if(h.P*ans.Q<=ans.P*h.Q)break;
+   ss.push(pickS(a=>a.reduce((s,v,i)=>s+v*X[i],0)));
+ }
+ if(h.P*ans.Q>ans.P*h.Q){ans=h;witness=w.toString(2).padStart(n,"0").split("").reverse().join("");}
+ }
+ return {n,T,first,ans,witness,processed};
+}
+const {ans, processed} = run(17,435);
+if (processed!==6 || ans.P*1000 > 244232*ans.Q) throw Error(JSON.stringify(ans));
+```
