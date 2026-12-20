@@ -1,10 +1,10 @@
 # Optimal swap weight when every shore forbids internal swaps
 
-[Hadamard's gap reduction](https://github.com/eliottcassidy2000/math/blob/6f397c65228d3a26ace7046d8a1d0a5909fe9b36/research/hadamard-forbidden-slot-general-network-and-missing-clique-budget.md) says preserving the unordered spectral gap means asking for a weighted slot Laplacian with λ₂≥k. Suppose the k slots are partitioned into shores of sizes s_i≥2, all swaps within any shore are forbidden, and any cross-shore swap may receive nonnegative weight. Write S=max s_i. The exact minimum total undirected swap weight is
+[Hadamard's gap reduction](https://github.com/eliottcassidy2000/math/blob/6f397c65228d3a26ace7046d8a1d0a5909fe9b36/research/hadamard-forbidden-slot-general-network-and-missing-clique-budget.md) says preserving the unordered spectral gap means asking for a weighted slot Laplacian with λ₂≥k. Suppose the k slots are partitioned into at least two shores of sizes s_i≥2, all swaps within any shore are forbidden, and any cross-shore swap may receive nonnegative weight. Write S=max s_i. The exact minimum total undirected swap weight is
 ```
 max(k²/2, k S).
 ```
-For balanced shores (S≤k/2), all optimum schedules have a geometric description: choose unit vectors u_i with ∑ s_i u_i=0, then put weight 1−⟨u_i,u_j⟩ on each cross edge between shores i,j. Conversely every optimizer is obtained by such a Gram matrix. At the boundary S=k/2 the schedule is unique: weight two across the balanced bipartition, and zero on every other edge.
+With just one shore no finite budget suffices. For balanced shores (S≤k/2), all optimum schedules have a geometric description: choose unit vectors u_i with ∑ s_i u_i=0, then put weight 1−⟨u_i,u_j⟩ on each cross edge between shores i,j. Conversely every optimizer is obtained by such a Gram matrix. At the boundary S=k/2 the schedule is unique: weight two across the balanced bipartition, and zero on every other edge.
 
 ## Lower bounds and saturation
 
