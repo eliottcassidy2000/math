@@ -1,0 +1,32 @@
+# A protected extraction core fits at the sharp \(R(\log R)^{8/5}\) span order
+
+[Fixed-scale padding](https://github.com/eliottcassidy2000/math/commit/cab979e886fc919ab53abd0b424fa63c27703185) puts a protected CRT core in span \(O(R(\log R)^7)\). It can instead be padded by the [eight-site, five-parameter strict guards](https://github.com/eliottcassidy2000/math/commit/0f734a50b0fb2c37015cca78e20ec330360f65bd) in span \(O(R(\log R)^{8/5})\), with the same necessary and sufficient order of deletions:
+\[
+ \Theta\!\left(\frac{\log R\,\log\log\log R}{(\log\log R)^2}\right).
+\]
+Every mask is locally admissible. This brings the known growing loss down to the optimal span order for the disjoint five-gap model. It does not claim the loss exponent is optimal at that span.
+
+Use the same strict seven-site core with \(s=\lfloor c\log R\rfloor\) and protected primes in \([x,2x]\), \(x\asymp s\log\log s/\log s\). Carry its residues modulo \(Q=\prod_{p\le14s}p\), so its span and a possible common translation by at most \(Q\) are \(o(R)\) for small fixed \(c\). Multiply each padding template by 210 initially. Commonly translate the core by a random uniform integer modulo \(Q\); its shifts are independent uniform residues at each prime up to \(14s\). At unprotected primes in this range the core occupies one residue, so require all padding to avoid a different residue chosen by shifting a fixed nonzero offset from the core residue. At the protected primes reserve the two translated controller residues. In particular at \(p\le7\) the padding avoids one residue (possible since its offsets are all congruent) and the core misses it as well. Conditional on this core translation, for \(14s<p\le 8R\) independently choose a uniform hole among the at least \(p-7s\) residues omitted by the *whole* core.
+
+Set \(L\asymp(\log R)^{8/5}\). Allow a padding block of length \(L\) starting at **any** integer \(t\) in a range of length \(X=C R L\) lying beyond the range of every translated core. Each block has \(\asymp L^5\) distinct internal placements as in the two-moving-mark construction (adjust constants for the fixed scale). Write \(Y_t\) for its survivor count. Uniformly, \(\mathbb E Y_t\gg1\): each placement costs at most eight forbidden hole choices per ordinary prime and at most sixteen at a protected prime. The lost product from protected primes is bounded below because their reciprocal sum on \([x,2x]\) is bounded. At large primes replacing \(p\) by \(p-7s\) in the denominator costs only a constant, by \(\sum_{p>14s}s/p^2=O(1)\).
+
+## Averaged second moment, with both types of collisions retained
+
+For a union of \(u\le16\) distinct padding sites, the survival probability is bounded by \(C(\log R)^{-u}\) times two collision corrections. The first is the product of factors \(1+C_0/p\) when \(p\) divides a difference between two padding sites, as in the earlier padding proof. The second can be bounded above, conditional on the small-prime core translation for the large primes, by
+\[
+ \prod_{\substack{\text{padding }y,\ \text{core }c}}
+       \ \prod_{\substack{p>14s\\p\mid y-c}}(1+C_0/p).
+\]
+Indeed if no padding site meets a core residue, removing candidates from the universe can only decrease its survival probability; a collision can save at most \(O(1/p)\) per coincident site. Unprotected small primes have uniform omitted residues, independent of each other, and protected small primes may be ignored in the upper bound at a constant product cost. Formally one bounds the conditional large-prime product first, then averages it over \(t\) uniformly for each core translation; the small-prime survival indicator also depends on \(t\), so separate it as follows. For fixed \(t\), the small-prime event has its ordinary product bound. Given this event, the conditional probability of any particular core translation is at most its unconditional probability times the reciprocal of the event probability; to avoid paying that reciprocal use the CRT below.
+
+At primes up to \(14s\), for a fixed core translation the small-prime event on \(t\) is periodic modulo \(Q\). Its density is exactly the same as its probability for uniform random common translation at fixed \(t\). In each permitted residue class \(t\bmod Q\), average the large-prime core correction by Hölder over its at most \(112s\) pair factors. For one factor, the resulting power product has divisor expansion with nonnegative squarefree coefficients \(h(p)=O(s/p)\), supported on \(p>14s\). Uniformly for each residue class of \(t\), the mean is bounded: the count for each divisor \(d\) is at most \(X/(Qd)+1\), and \((d,Q)=1\). The main expansion is bounded because \(\prod_{p>14s}(1+O(s/p^2))=O(1)\). For the remainder use
+\[
+ \sum_{d\le C'X} h(d)\le
+ (C'X)^{1/2}\prod_{p>14s}(1+h(p)/\sqrt p)
+ \le X^{1/2}\exp(O(\sqrt{s})).
+\]
+Taking \(c\) small ensures \(Q<X^{1/4}\), so the normalized remainder tends to zero. Here every difference is nonzero and its magnitude is \(O(X)\). Thus the core collision factor has bounded mean even *after* restricting to the allowed small-prime classes. The padding–padding collision factors depend only on the internal configurations, not \(t\).
+
+For disjoint pairs and the diagonal of internal placements, these padding–padding factors have bounded mean by the linear-form moment argument in the two-moving-mark proof. For overlapping off-diagonal pairs one may ignore the padding sieve factors for primes up to \(O(L)\), whose maximal reciprocal product costs only \(O((\log L)^{16})\); all larger primes see distinct internal sites of a union. The core factor still has bounded mean by the preceding CRT argument, using all small-prime classes for any ignored conditions. The same strict overlap rank inequality as in that proof therefore gives \(o(1)\) for these pairs. Consequently \(X^{-1}\sum_t\mathbb E Y_t^2=O(1)\).
+
+Cauchy–Schwarz on the product space of \(t\) and the hole choices gives a positive average proportion of successful starts \(t\). Some common hole choice thus leaves \(\gg X\) successful blocks. Greedily keep disjoint intervals, discarding at most \(2L+1\) starting positions per chosen block, to get \(R-s\) padding guards when \(C\) is large enough. Nothing in padding fills a protected hole, so all original masks remain admissible and deleting the core's controllers suffices. Conversely no padding can undo coverage by the remaining core, so the core lower bound persists. This proves the claim in the sharp span order; actual consecutive-prime realization remains conditional.
