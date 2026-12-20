@@ -19,3 +19,5 @@ There is no separate negative perturbation charge on the fixed bank.
 For 0≤δ≤7/32 the expression is bounded by putting H at the crossing (1−u+δ)/(1−u/2). Even when the crossing is outside [0,1], its value bounds the actual maximum. This gives δ/2+u(1−u+δ)/(2(2−u)), with maximum at u=2−sqrt(2−2δ), equal to 3/2−sqrt(2−2δ). For δ≥7/32 use the universal 1/4 cap: one of the two starter outcomes has probability at most one half; ignoring the adaptive choice on that outcome loses at most half its probability. The two bounds coincide at 7/32.
 
 The transferable step is to keep the two local gain inequalities, then compare with feasible fixed banks on the perturbed instance. Comparing two already-optimized global scores spends the same observational budget twice. This is about a star sharing all marginal channels; a comparison with a different starter channel need not have a zero-baseline-cost checkerboard.
+
+[Weil's full curve](https://github.com/eliottcassidy2000/math/blob/9232433a624421d4c562db47853bc7850a365905/research/weil-sharp-two-read-gain-near-independent-stars.md) completes the remaining regimes by charging the smaller starter branch's finite error budget.
