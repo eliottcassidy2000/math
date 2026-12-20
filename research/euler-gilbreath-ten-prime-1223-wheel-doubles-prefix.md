@@ -53,3 +53,7 @@ console.log(v);
 ```
 
 This certifies the second finite scale with the lower ceiling, not indefinite renewal.
+
+## Next doubling: 1,048,576 gaps
+
+The identical panel also passes the full exact row-wise replay at **1,048,576** half-gaps, ending at fixture prime 16,290,089. The entire leading wall passes and the first common binary row is **158**, matching the [nine-test panel](https://github.com/eliottcassidy2000/math/blob/84a84b3705543626cb8f8a0f6fed2fbccd4742ce/research/shannon-gilbreath-streaming-nine-wheel-renewal-million-gaps-158.md). Call `addWheel(Q,1048576,180)`. The replay gives 84,920 independent blocks, 204,217 nonconstant raw inputs, 66 nonconstant cells at row 120, eight at row 140, two at row 150, seven compactions and 17,887,335 nonterminal pair operations. As at the preceding scale, this is finite and uses no exact height or endpoint observations.
