@@ -1,0 +1,21 @@
+# Optimal mixed banks cannot be nested under root insertion
+
+[Littlewood's nested budgets](https://github.com/eliottcassidy2000/math/blob/026f1c8ccb15f354a7c64c2e6a1fa784789c3f16/research/bsd-mixed-triangle-nested-optimal-banks-all-distances.md) vary the error distance on **fixed** shores. [Paired insertion](https://github.com/eliottcassidy2000/math/blob/783a0ba537512155ed4c416cd47ac645edf7f68e/research/gauss-bsd-exact-mixed-bank-all-rectangles-all-distances.md) varies both shores together. Neither gives monotone growth of the shorter shore alone. In fact retaining every old read then becomes impossible, even if both banks attain the exact incidence bound.
+
+Fix the leaves (m of them), start with k roots, and add one named root b, with 2≤d≤k and k+1≤m. An incidence-tight distance-d bank on either rectangle reads each same-shore edge exactly d times. At least
+
+    ceil(d(m−k)/2)
+
+old queries must be removed. To see this, the single flip on any of the m new cross edges b–j requires d incident reads. In total the d readings of each of the k new root edges b–r pay for only dk of those incidences. Every remaining query must be of the form b–i–j and pays for two incidences. Such a new read replaces an old read on the same leaf pair: that pair was already charged d times. This counts genuinely removed old reads and does not assume that their raw signals were clean.
+
+## The exact first turnover is m−2
+
+At distance two, going from two roots to three forces exactly m−2 old reads to be removed, for **every** m≥3 and **any** optimal starting bank. Denote the roots a,c before insertion and a,c,b after. The old bank reads both a and c at every leaf pair, and ac at two distinct marked leaves.
+
+Partition the m leaves into two vertex-disjoint paths. For m≥4 take paths of sizes 2 and m−2; for m=3 take one edge and a singleton, choosing the edge between the two old marked leaves. On path edges replace the c reading by b, leaving a at every leaf pair and leaving all other old reads intact. Keep the two ac reads. Attach each path to ground twice, using its endpoints, by reading ab at one endpoint and cb at the other. A singleton uses both root pairs at the same leaf, which are distinct reads. These four new root-pair readings exhaust the budget. The m−2 replacements are the path edges.
+
+To verify distance two, erase any one physical read and gauge the star at a to zero. Comparing the a and c triangles on each complementary leaf-pair edge gives the cross differences of c. For m≥5 the complement of the two paths is 2-edge-connected: its cut with smaller side s removes at most 2s edges from the complete cut, leaving at least s(m−s−2)≥2. At m=4 the complement is a four-cycle. In either case, the two retained ac reads ground the c variables. At m=3 the complement is a two-edge path with an ac pin at each end, so including ground gives a four-cycle. Thus c is recovered after the one erasure in every size.
+
+Comparing a and b on the two new paths gives the cross differences of b, and the ab and cb endpoint reads give the ground comparisons after subtracting the already recovered c variables. Each path plus its two ground links is a cycle (two parallel edges when the path is a singleton), so any one erasure still permits recovery. Each raw erasure destroys at most one comparison per stage; the recovered c values are exact, so their reuse does not propagate the erasure. Every remaining leaf edge and root edge can be read back using a surviving one of its two measurements. The construction therefore attains the lower bound.
+
+The relevant distinction is **growing fault tolerance versus growing geometry**: increasing allowed noise can add rows within a fixed incidence ledger, while adding a root alone forces redistribution of the already full leaf-pair slots. This combines the same-shore incidence count, the [rook cut distinction](https://github.com/eliottcassidy2000/math/blob/6c5f6c9f3fc89846c3684928c788ec38832e1e1d/research/lagrange-bsd-mixed-rook-cycle-criterion-distance-two.md), and [Weil's two-ended grounded snake](https://github.com/eliottcassidy2000/math/blob/33eb8ffad87058eaa2d90f79eef5ede20e7dfef9/research/weil-bsd-quaternion-crossed-anchor-exact-distance-two-snake.md). This is a finite readout result, not the BSD height comparison.
