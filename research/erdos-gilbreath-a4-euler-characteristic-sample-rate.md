@@ -4,7 +4,7 @@
 \[
  \Phi\left(-\frac{|\Delta|\sqrt t}{2\sqrt d}\right).
 \]
-With only one independently encoded bit per face, for nonorientable surfaces the sharp scale is instead **\(11^F\)**. The deterministic bit “all four colors fixed?” attains it, with limiting error \(\Phi(-|\Delta|\sqrt t/2)\) at \(N_F\sim t11^F\).
+With only one independently encoded bit per face, the sharp scale for either orientability is instead **\(11^F\)**. The deterministic bit “all four colors fixed?” attains it, with limiting error \(\Phi(-|\Delta|\sqrt t/2)\) at \(N_F\sim t11^F\).
 
 ## Full-count score
 
@@ -20,4 +20,18 @@ Indeed the product-reference second and absolute third moments of \(j\) are \(1\
 
 For nonorientable surfaces \(P_*\) is the independent product law. Any fixed bank of independent local one-bit channels replaces \(J\) in the score by \(\prod_f E[j(z_f)\mid\text{bit}_f]\). The largest possible second moment at one site is \(9/11\). To see it, if the bit takes value 1 with conditional probabilities \(a_z\), put \(p=\sum q_z a_z\) and \(v=\sum q_z j(z)a_z\) for the product-reference marginal \(q\). The second moment of the conditional mean is \(v^2/p+v^2/(1-p)\). This is convex in the channel by the quadratic perspective inequality, so its maximum is attained at a deterministic partition. Isolating \(4,0,1\) gives respectively \(9/11,1/3,0\). Constant channels give zero. Hence the per-sample chi-square distance from the bit reference is at most \(\lambda^2 11^{-F}\), ruling out any fixed independent one-bit banks at \(o(11^F)\) samples.
 
-For the maximizing bit, the projected single-site score takes values \(3,-3/11\) with probabilities \(1/12,11/12\). The third absolute moment is \((9/4)(1+1/121)<27/11\), so at \(N_F\sim t11^F\) the sum of cube remainders again tends to zero. The same likelihood expansion gives the stated error. This sharp one-bit comparison does not assume an adaptive within-sample protocol and does not settle the separate orientable one-bit optimum. Nothing here concerns actual prime adjacency.
+For the maximizing bit, the projected single-site score takes values \(3,-3/11\) with probabilities \(1/12,11/12\). The third absolute moment is \((9/4)(1+1/121)<27/11\), so at \(N_F\sim t11^F\) the sum of cube remainders again tends to zero. The same likelihood expansion gives the stated error. This sharp one-bit comparison does not assume an adaptive within-sample protocol. Nothing here concerns actual prime adjacency.
+
+## Orientable one-bit banks have the same optimum
+
+After independent binary encodings let \(\mu\) be the product of the encoded reference marginals, and \(a_i=E[c(z)/q(z)\mid\text{bit}_i]\), \(b_i=E[j(z)\mid\text{bit}_i]\). Put \(A=\prod a_i,\ B=\prod b_i,\ D=1+2A\). The orientable reference has density \(D\) relative to \(\mu\), and the score is \(3^{-F}B/D\) where \(D>0\). In particular its second moment is \(9^{-F}E_\mu[B^2/D]\), with the ratio taken as zero at null cells.
+
+This denominator changes the optimizable leading information by an exponentially small relative error, uniformly over all binary encoders. Set \(v_i=E_\mu b_i^2\le 9/11\). There is an absolute \(\kappa<9/11\) with \(E_\mu b_i^2|a_i|\le\kappa\): the channel space is compact; the only maxima of \(v_i\) isolate \(z=4\), up to complement; and that channel has strict \(E b_i^2|a_i|<v_i\). For uniqueness, the convexity argument for \(v_i\) allows only mixtures of the maximizing deterministic channel and its complement, and a nontrivial mixture strictly lowers the conditional-mean variance.
+
+On \(A\ge0\), \(|D^{-1}-1|\le2|A|\). On \(A<0\), choose a site \(q\) with \(a_q<0\). Since every \(|a_i|\le1\), \(D\ge1+2a_q=3\Pr(z_q\ne1\mid\text{bit}_q)\). By Cauchy–Schwarz, \(b_q^2/D\le E[j(z_q)^2\mid\text{bit}_q]/3\), including the zero-mass case. Bound the correction by summing over potential choices \(q\) and using the \(E[b_i^2|a_i|]\) bound at all remaining sites. Thus
+\[
+ E_\mu[B^2/D]=\prod_i v_i+O(F\kappa^{F-1}).
+\]
+This proves that no bank improves the leading coefficient, and the identity bit attains it.
+
+The corresponding third-moment estimate is uniform too. When \(A\ge0\) simply use \(D\ge1\); when \(A<0\) sacrifice a negative site using \(|b_q|^3/D^2\le 3\Pr(z_q\ne1\mid\text{bit}_q)\). On every other site the supremum of \(E|b_i|^3\) is \(m_3=(9/4)(1+1/121)<27/11\), by the same convexity-of-perspective reduction to deterministic splits. Thus \(E_*|3^{-F}B/D|^3\ll3^{-3F} F m_3^{F-1}\). The score is uniformly bounded by one (use \(|b_q|\le D\) at a negative site). At sample size \(N_F\sim t11^F\) this makes the same likelihood expansion valid for any sequence of fixed bit banks. Along a subsequence where its normalized second moment converges to \(u\in[0,1]\), its limiting error is \(\Phi(-|\Delta|\sqrt{tu}/2)\), with \(u=0\) following from the chi-square bound. The identity bit has \(u=1\), so the limit in the opening statement is sharp for both orientabilities.
