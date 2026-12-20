@@ -16,7 +16,7 @@ Every optimum for 3<=n<=11 is a single triangle with pendant trees, rooted on th
 |10|(2,2;2), (2,1;3)|
 |11|(2,2;3), and (2,1;4) **iff p≤5−√19**|
 
-No optimum appears only at an isolated p. The n=11 conditional optimum has scaled excess exactly max(0,−6+10p−p²). The relevant read is the opposite triangle edge (the edge between the two nonroot triangle vertices). It gives the polynomial excess; a second row gives zero. All other signed rows lie below one of these two as certified below.
+No optimum appears only at an isolated p. The n=11 conditional optimum has scaled excess exactly max(0,−6+10p−p²). The relevant read is the root-to-child bridge. It gives the polynomial excess; a second row gives zero. All other signed rows lie below one of these two as certified below.
 
 ## Exact audit
 
