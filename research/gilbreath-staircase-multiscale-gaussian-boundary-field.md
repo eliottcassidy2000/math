@@ -26,7 +26,7 @@ P = [[K, sqrt(K(I−K))], [sqrt(K(I−K)), I−K]],   Q=I−P.
 ```
 The new determinant is unchanged by block triangularity. The exact variance of this statistic is `tr(PFQFP)=||QFP||_HS²`.
 
-For any fixed cumulant order k≥2, expand the log determinant on the range of P. Its terms are traces of words `P F^(a1) P F^(a2)…P F^(ar) P` with sum of exponents k. Replace every internal P between the individual F factors by I, obtaining the reference trace `tr(P F^k P)`. The reference coefficients cancel at k≥2: their scalar generating function is log(exp(z))=z. To bound each difference, expand the reference trace by inserting P+Q at the missing positions in the original word. Every extra term has a Q between an initial and final P and hence contains two crossing factors PFQ and QFP; bound these in Hilbert–Schmidt norm and the other k−2 factors in operator norm. Therefore
+For any fixed cumulant order k≥2, expand the log determinant on the range of P. Its terms are traces of words `P F^(a1) P F^(a2)…P F^(ar) P` with sum of exponents k. Replace every internal P between the individual F factors by I, obtaining the reference trace `tr(P F^k P)`. The reference coefficients cancel at k≥2: their scalar generating function is log(exp(z))=z. To bound each difference, expand both its traces by inserting P+Q at every position between single F factors where there is not already a P. Their common terms cancel, and any term left has a Q at one of the original forced-P positions. Every extra term has a Q between an initial and final P and hence contains two crossing factors PFQ and QFP; bound these in Hilbert–Schmidt norm and the other k−2 factors in operator norm. Therefore
 ```
 |κ_k(sum F_i X_i)| ≤ C_k ||F||_∞^(k−2) Var(sum F_i X_i).
 ```
