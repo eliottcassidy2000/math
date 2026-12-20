@@ -87,3 +87,68 @@ for(const [C,J,oldBest,oldPhase,best,arg,phase,serialBest] of [
  if(r!==serialBest)throw Error("separate");
 }
 ```
+
+## A second cache: exact gateway parity and local height price
+
+The same recursion can keep the **new** control bit too. Before cooling stage j, the new diagonal's parity at gateway g is the zero-initialized base integral at g XOR the j+1-bit phase x_(j+1)(g). The driver still carries only x_j = Δx_(j+1). For any valid upper bound U at the gateway, round U down to that parity and charge the rounded value minus one. There is no information request: both bits are evaluated on the same hypothetical append history. One extra phase bit is now essential to the state count.
+
+Use [Gauss's local parity gateway](https://github.com/eliottcassidy2000/math/blob/f07db0e811066a9d8ff6003b2a8c379c543723a2/research/gauss-gilbreath-local-parity-gateway-burst-81920.md): from prior reset r, test g=r and g=r+1. Use the maximum raw cap in that cone, with only the right endpoint's raw-index parity when g is even, and include the unread cap. The two possible candidate gateways for one history are also priced on that same history, keeping whichever finishes earlier. Then maximize over histories only at the end. No independent worst parity rounding is charged. The resulting 17-append suffix starts for caps 32/64 are **16,832 / 17,173**, compared with 17,008 / 17,211 without the refined gateway. At 18 appends they are **16,951 / 17,299**, compared with 17,130 / 17,353. In the cap-32 worst 17-stage history the local charges include 48, 49, 56 and 57, rather than 57 across the board.
+
+The physical bounds start from the same coarse reset. Each greedy endpoint is exact for this two-choice sufficient strategy, not optimized over arbitrary later gateways or over actual prime archimedean heights.
+
+```js
+function encodeCaps(N){const P=[],F=new Uint8Array(Math.ceil(2*N*Math.log(2*N)));for(let p=2;p<F.length&&P.length<N+2;p++)if(!F[p]){P.push(p);for(let z=p*p;z<F.length;z+=p)F[z]=1}
+let A=new Uint8Array(N),M=0,caps=new Uint8Array(N);for(let i=0;i<N;i++){const g=(P[i+2]-P[i+1])/2;A[N-1-i]=g&1;caps[i]=g<3?g:3+4*Math.floor((g-3)/4)+((g-3)&1)+2;M=Math.max(M,caps[i])}
+for(let h=1;h<N;h*=2)for(let i=0;i<N;i++)if(i&h)A[i]^=A[i^h];return [A,M,P.at(-1),caps]}
+
+
+function refined(C,J){
+ const N=32768,[base,,,caps]=encodeCaps(N);
+ const H=[new Uint8Array(N+1),new Uint8Array(N+1)];
+ for(let b=0;b<2;b++)for(let i=N-1;i>=0;i--)H[b][i]=Math.max(H[b][i+1],(i&1)===b?caps[i]:0);
+ let v=base,R=new Uint16Array([14899]),out=[];
+ const p=new Int32Array(1<<J),cols=Array.from({length:J},(_,i)=>phaseMask(i));
+ for(let x=1;x<p.length;x++){const k=x&-x;p[x]=p[x^k]^cols[31-Math.clz32(k)];}
+ for(let j=0;j<J;j++){
+ const w=pack(v),next=new Uint8Array(v.length+1),S=new Uint16Array(1<<(j+1));
+ for(let i=0;i<v.length;i++)next[i+1]=next[i]^v[i];
+ let best=0,arg=-1,count=0;
+ for(let x=0;x<S.length;x++){
+ const y=x>>1,r=R[y];
+ let d=65535;
+ for(let g=r;g<=Math.min(r+1,v.length-1);g++){
+ const b=v.length&1,i=Math.max(0,Math.min(N,v.length-g));
+ const U=Math.max(C,H[b][i],g&1?H[b^1][i]:0);
+ const parity=next[g]^((p[x]>>>(g&31))&1);
+ d=Math.min(d,end(w,g,p[y],U-1-((U^parity)&1),v.length));
+ }S[x]=d;
+ if(d>best){best=d;arg=x;count=1}else if(d===best)count++;
+ }
+ R=S;v=next;out.push({appends:j+1,best,arg,count});
+ }
+ return out;
+}
+function direct(C,J,arg){
+ const N=32768,[base,,,caps]=encodeCaps(N);
+ let v=base,r=14899,trace=[];
+ function bit(x,g){let ans=0;for(let i=0;x;i++,x>>>=1)if((x&1)&&((i&(g&31))===i))ans^=1;return ans;}
+ for(let j=0;j<J;j++){
+  const next=new Uint8Array(v.length+1);for(let i=0;i<v.length;i++)next[i+1]=next[i]^v[i];
+  let best=Infinity, x=arg>>>(J-1-j), y=x>>1,selected;
+  for(let g=r;g<=r+1;g++){
+   let U=C;for(let i=Math.max(0,v.length-g);i<N;i++)if((g&1)||((i&1)===(v.length&1)))U=Math.max(U,caps[i]);
+   const parity=next[g]^bit(x,g);let k=g, B=U-1-((U^parity)&1),z=B;
+   while(z){z-=v[k]^bit(y,k);k++;}
+   if(k<best){best=k;selected=[g,B];}
+  }
+  r=best;v=next;trace.push(selected);
+ }
+ return {r,trace};
+}
+
+for(const [C,J,best,arg] of [[32,17,16832,113155],[64,17,17173,130020],
+ [32,18,16951,46265],[64,18,17299,260040]]){
+ const v=refined(C,J).at(-1);
+ if(v.best!==best||v.arg!==arg||v.count!==1||direct(C,J,arg).r!==best)throw Error('gateway');
+}
+```
