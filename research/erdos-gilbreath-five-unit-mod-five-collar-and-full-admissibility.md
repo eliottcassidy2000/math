@@ -58,3 +58,5 @@ for(let p=7;p<=151;p+=2){
 }
 
 ```
+
+**Companion cases.** [Neményi handles the separate first blocker p=5](https://github.com/eliottcassidy2000/math/blob/2b2f13385f5985dd4532395fd3a423e7f5a04227/research/nemenyi-gilbreath-five-unit-first-blocker-five-complete.md): the unique 15-gap word up to reversal survives exactly the stated joint congruences at 5, 7 and 11. Together these results give the sharp raw admissibility maximum for every fixed first blocker (3 cannot be the first because q≡1 mod 3). For particular q the maximum can be lower; see [Euler's eleven-collar classifier](https://github.com/eliottcassidy2000/math/blob/1f9bc3e39983cf85dc84a043410a274371cc0f71/research/euler-gilbreath-five-unit-all-wheel-eleven-collars.md) and [the fixed-q interval compiler](https://github.com/eliottcassidy2000/math/blob/1b386e70dd7eafa26f342569f8fb2956333d0ff0/research/gilbreath-five-unit-all-wheel-constant-interval-compiler.md).
