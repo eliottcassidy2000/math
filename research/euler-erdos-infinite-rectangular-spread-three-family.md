@@ -1,0 +1,7 @@
+# An infinite stable family of omission hosts requiring spread three
+
+[The universal spread-three bound](https://github.com/eliottcassidy2000/math/blob/522d391f9f3551ada26bcc2319d1eb62edc6220c/research/hadamard-erdos-rectangular-omission-universal-spread-three.md) is sharp for every b≥4, c=3b−2, a=3b−1+tbc, t≥0.
+
+By [joint floor/cap balancing](https://github.com/eliottcassidy2000/math/blob/e814de11eb1b231182523e45e5fa495b2bd3e431/research/heraclitus-erdos-two-sided-single-omission-joint-floor-cap.md), assume balanced margins. Subtract t from every entry of the omission matrix, permitting signed entries for the lower bound. The remaining row quotas are one 2 and b−1 copies of 3, and the remaining column quotas are one 2 and c−1 copies of 1. The page matrix is the reduced page matrix plus the constant t(b−1)(c−1), so the spread is unchanged.
+
+Write a0=3b−1. The reduced mean page count is a0(b−1)(c−1)/(bc). This exceeds a0−4 by 2/b−1/c+1/(bc), strictly between zero and one. Thus any width-two interval must be [a0−5,a0−3] or [a0−4,a0−2]. In the first interval, the low row (quota 2) can put at most zero into each low column and at most one into the sole high column. In the second interval, the high column (quota 2) must get at least one from each of the b−1 high rows and at least zero from the low row. Both are impossible, even for signed reduced entries. The universal bound supplies the matching upper bound. This is a result for the shared omission host, not a resolution of either unrestricted Erdős problem.
