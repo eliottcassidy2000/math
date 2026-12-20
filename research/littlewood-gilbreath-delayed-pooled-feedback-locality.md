@@ -1,0 +1,56 @@
+# The fixed-first-five Pascal protocol cannot stay in the two windows
+
+This answers the locality question left by [Lagrange's six distinct pooled reads](https://github.com/eliottcassidy2000/math/blob/b8af61ef0304ff18cbfd0e1163a4c8aea72190c5/research/lagrange-gilbreath-pascal-adaptive-pooled-noise.md), for the delayed protocol (five fixed questions and one contingent). [Weil's earlier-branching protocol](https://github.com/eliottcassidy2000/math/blob/08a5ee5f17a308b4751e7ce8feffa130d1b40e41/research/weil-gilbreath-pascal-six-adaptive-distinct-pooled-reads.md) and the [seven-short-interval protocol](https://github.com/eliottcassidy2000/math/blob/0202516b97c1a02aa02c6c3c98a81a52c510cd4b/research/euler-pascal-rise-clock-one-lie-adaptive-locality.md) are different strategies.
+
+For k≥3 marked ones, distinguish the reference from every word of weight below k with one lie. In a bank of k+1 fixed pooled queries and one contingent query distinct from the bank, the initial marked restrictions are always the k singleton tests and their total parity. A single odd-answer outsider in the total-parity query suffices; if all outsiders are required to have even answer columns, exactly k+1 outsider classes are needed.
+
+## Classification
+
+Subtract the reference answers. The fixed bank must separate every bad word at distance at least two: on the honest prefix the reference still has its lie and can match either final answer. Pure deletions therefore map isomorphically onto the even-weight code of length k+1. If the reported prefix is e_i, the possible pure-deletion truth words e_i+e_j (j≠i) span that code. Thus the final repair must agree with the disputed form on the entire marked subspace. Denote the corresponding set of k deletion vectors by T_i.
+
+An outside coordinate with even response column is represented by a marked vector c. Necessarily wt(c)≤1, or the single outsider with deletion c is bad and reads zero. Adding that outsider in a repair for e_i is possible only if every y in T_i has wt(y+c)≤1. Otherwise delete y+c and turn on just that outsider, making a bad word with true fixed response encoding y; it can mimic e_i and defeats the repair. Thus T_i must consist of the k nonzero neighbors within Hamming distance one of c. These sets are distinct for c=0 and the k singleton centers when k≥3.
+
+If an outside coordinate has odd response column b, all k+1 even vectors b+e_j must correspond to deletions of weight at most one, or a one-outsider bad word reads e_j. Consequently these vectors encode exactly zero and the singletons, so b=e_a and the marked singleton codewords are e_a+e_j for j≠a. Hence check a is total parity and the other checks are singletons. Every odd column has the same position a, since a star of k edges has only one center. If there are no odd columns, every e_i branch must instead use an even outsider and T_i must be one of the k+1 distinct stars above. All must occur, which again forces singleton checks and total parity: these are the unique marked functionals taking value one on the corresponding bases T_i.
+
+Conversely assign each outsider to any of six types for k=4 (k+2 generally): even image zero, even image e_j, or odd column at the total-parity check. A bank works iff there is an odd type present or every even class is represented. Indeed a bad word deletes r marks and introduces fewer than r outsiders. Its effective marked difference y is obtained by adding in the even images. The fixed response is the even encoding of y plus the parity of the number of odd outsiders times e_a. Weight zero or one would force wt(y)≤1, with wt(y)=0 in the even case and at least one odd outsider in the odd case; both contradict r exceeding the outside count.
+
+After a single discrepancy, a bad word must have true response e_i+e_j, hence y has weight at most two and the count of odd outsiders is even. Two or more odd outsiders would give r≤2+(number of even outsiders), impossible; hence none occur. An even outsider of the class for i also cannot occur. For a singleton check i, such an outsider cancels the marked i in y, leaving weight at most one before adding all other images. For the total parity check y is a singleton and the matching even image is zero. In either case r would be no greater than the outside count. Therefore every repair is the disputed form plus a nonempty subset of the matching even class and/or odd class. Necessity for the even classes was already proved with one outsider, and odd outsiders are free. This classifies the physical masks without assuming the full bank is even.
+
+## Locality and the twelve-cell calculation
+
+The actual marked toggle set is {2,3,4,12}, with one-based indices. Under the transpose Pascal map, every raw probe inside positions 1–4 treats marked toggles 4 and 12 identically: their zero-based row indices 3 and 11 have the same submasks in 0–3. A raw probe in 9–12 cannot touch marked toggle 4 at all. The obligatory singleton restriction for toggle 4 therefore fits in neither window, regardless of the spare coordinates.
+
+With span defined as max(raw position)−min(raw position)+1, exhaustive evaluation of the classified banks gives **9** as the minimum maximum span, **27** as the minimum worst-branch sum of spans, and **14** as the minimum worst-branch sum of raw-coordinate incidences. These are separate objectives. The raw bank [3,5,15,2056,2048] (bit masks, low bit at position 1) with respective repairs [2,4,14,2312,2064] jointly attains maximum span 9 and incidence 14. This is a finite observation theorem, not a new prime-adjacency fact.
+
+```js
+const M=[1,2,3,11], O=[0,4,5,6,7,8,9,10], pop=x=>x?1+pop(x&(x-1)):0;
+const P=Array.from({length:4096},(_,x)=>{
+ let y=0;
+ for(let i=0;i<12;i++)if(x>>i&1)
+  for(let j=i;;j=(j-1)&i){y^=1<<j;if(!j)break;}
+ return y;
+});
+const span=x=>32-Math.clz32(x)-(31-Math.clz32(x&-x));
+const S=P.map(span), W=P.map(pop), best=[Infinity,Infinity,Infinity];
+let count=0;
+for(let a=0;a<6**8;a++){
+ let C=[0,0,0,0,0,0],b=a;
+ for(let j of O){C[b%6]|=1<<j;b=Math.floor(b/6);}
+ if(!C[5]&&C.slice(0,5).some(x=>!x))continue;
+ count++;
+ let Q=M.map((j,i)=>1<<j|C[i]);
+ Q.push(Q.reduce((x,y)=>x^y,0)|C[5]);
+ let u=0,v=0;
+ for(let i=0;i<5;i++){
+  let s=Infinity,w=Infinity,B=C[i]|C[5];
+  for(let z=B;z;z=(z-1)&B){
+   s=Math.min(s,S[Q[i]^z]); w=Math.min(w,W[Q[i]^z]);
+  }
+  u=Math.max(u,s);v=Math.max(v,w);
+ }
+ const d=[Math.max(u,...Q.map(q=>S[q])),
+  u+Q.reduce((a,q)=>a+S[q],0),v+Q.reduce((a,q)=>a+W[q],0)];
+ for(let i=0;i<3;i++)best[i]=Math.min(best[i],d[i]);
+}
+if(count!==1414991||String(best)!=="9,27,14") throw Error([count,best]);
+```
