@@ -72,3 +72,7 @@ cover(0,0);if(best!==22||8192*3*5*17*241!==503439360)throw Error("tower/cover");
 ```
 
 Three historical bridges are the phase-invariant Riesel/Leech 24-wheel, the fault-tolerant marked Gilbreath whole-test cover, and the common-mark Frobenius comparison. The finite calculation neither establishes another divergent tower theorem nor verifies the manuscript's arithmetic height estimates.
+
+## The signed extension is less fault-tolerant
+
+[Hadamard's strong-obstinacy extension](https://github.com/eliottcassidy2000/math/blob/4b047ef406984404e6f5ef433c6cb32343006774/research/hadamard-riesel-48-strongly-obstinate-classes-and-tower.md) also excludes |k−2^n|=p. Extending the same scan to both signs (k±p=2^n modulo the read primes) leaves {17,241} as the unique minimum ordinary exception bank, but **no one-erasure bank exists** among these six congruence tests. Exactly two negative-side candidates differ only at 241: (A,t=0,p=3,n=8), and (B,t=9,p=3,n=17). In both, erasing 241 makes the modular equality indistinguishable even though the full CRT class excludes it. The combined histogram at distances 1 through 6 is (2,35,411,2075,5503,5798). Thus signed extension preserves the deterministic two-read result but destroys the positive-side four-read fault guarantee. This is the same first-hit distinction seen in the Gilbreath whole-prime bank: support and fault distance are different invariants.
