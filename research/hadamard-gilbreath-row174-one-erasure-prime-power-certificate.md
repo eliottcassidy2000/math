@@ -1,6 +1,6 @@
 # One whole prime-test erasure is possible at row 174; two are impossible
 
-**Finite eight-million-prefix theorem.** Retain the usual half-gap bins, anchor 3, and use all odd prime-divisibility tests through 60,834,177, with the ordinary exception at the test prime itself. Even if any one entire prime test is erased, *every* remaining completion of the 8,388,608 bins ends at 148,948,157, has the same entire row 174, and preserves the leading wall. No endpoint or exact gaps are supplied as extra observations. The ceiling here is a sufficient bound, **not** an optimal bank. In contrast, no prime-only bank can tolerate two whole-test erasures for these bins and this row.
+**Finite eight-million-prefix theorem.** Retain the usual half-gap bins, anchor 3, and use all odd prime-divisibility tests through 60,834,196, with the ordinary exception at the test prime itself. Even if any one entire prime test is erased, *every* remaining completion of the 8,388,608 bins ends at 148,948,157, has the same entire row 174, and preserves the leading wall. No endpoint or exact gaps are supplied as extra observations. The ceiling here is a sufficient bound, **not** an optimal bank. In contrast, no prime-only bank can tolerate two whole-test erasures for these bins and this row.
 
 This establishes the existence side of the robust question, separate from the [twenty-test lower bound](https://github.com/eliottcassidy2000/math/blob/0ecf009aed6b7f972f6a0958b1302ee637799a24/research/littlewood-row174-one-erasure-twenty-test-lower.md) on bank size.
 
