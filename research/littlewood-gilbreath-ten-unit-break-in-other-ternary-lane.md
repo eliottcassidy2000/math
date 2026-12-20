@@ -51,3 +51,44 @@ for(let q=M;q<2*M;q++)if(q%3===2&&P.every(p=>q%p))
  }
 if(n!==11520||maxes.join()!=="4,8,8,10")throw Error("ceiling");
 ```
+
+## At the ten-unit break the first-blocker clock is literally the five-unit clock
+
+The mod-3 graph at t=10 has precisely the old loop, the new loop, and their reversals; no directed path connects distinct cycles and there are at most six off-cycle inputs. The exact replay is below. On the old loop mod 5 the maximum hit spacing is 11 (evaluate the four unit inverses); on the new loop use p, the first odd prime not dividing q+16, and j=(2(q+16))⁻¹ mod p. Its chronological hit indices are
+
+    0,  −24j+1,  8j−2p,  32j−1      (mod 4p).
+
+Indeed the half-offsets are 0,6,S/2−2,S−8 with S=2(q+16). Substituting j′=2j **exactly** reproduces the five-unit indices at every p, not just their limiting circle. The forbidden q≡0 phase becomes 16j′=1, also the same. Here p≠q: if it were, the product of the odd primes less than q would divide q+16, impossible already at q=23 and preserved at each next prime by Bertrand's postulate. Thus the [exact same rounded maximum M(p), including the exceptional p=41](https://github.com/eliottcassidy2000/math/blob/3e02b9d37a16f5a730542013c2e707a9c7c22962/research/nemenyi-gilbreath-five-unit-exact-blocker-rounding.md), applies. Later blockers and the collars are not preserved by that substitution.
+
+In particular at fixed q every actual ten-unit run has at most **M(p)+5** positive outputs. A pure cycle can have at most G−2 raw gaps between successive hits, add six off-cycle gaps, then subtract two to count outputs; at most three initial raw gaps need be discarded to get above p, because p≤q and one of the first three inputs is a high gap. If the word uses the old loop, its cutoff 11 in place of M(p) is smaller; an acyclic word has at most six raw inputs. This also gives O(log q) at fixed q, with sharp (20/7)p+O(1) leading scale for admissible words along suitable CRT classes by the same construction as before.
+
+```js
+function board(q,r,t=6){
+const A=Array.from({length:2*t},(_,i)=>i<t?i+1:q+i-t+1);
+const V=A.flatMap(a=>[1,2].flatMap(z=>[0,1].filter(l=>(z-a)%3!==0).map(l=>[a,z,l])));
+const E=V.map(([a,z,l])=>V.flatMap(([b,y,h],i)=>(Math.abs(a-b)===r+q*l&&(z+b)%3===y&&h===1-l)?[i]:[]));
+return [V,E];}
+function audit(q,r,t){
+const [V,E]=board(q,r,t), cycles=[];
+for(let u=0;u<V.length;u++){
+ function go(path){ for(const v of E[path.at(-1)])if(v===u)cycles.push(path);else if(v>u&&!path.includes(v))go([...path,v]); }
+ go([u]);
+}
+const c=V.map((_,i)=>cycles.findIndex(W=>W.includes(i)));
+let spare=0;
+function tr(u,W,old,n){
+ if(W.includes(u))return;
+ let k=c[u]; if(k>=0&&old>=0&&k!==old)throw Error("cycles communicate");
+ let m=n+(k<0?1:0);spare=Math.max(spare,m);
+ for(const v of E[u])tr(v,[...W,u],k<0?old:k,m);
+}
+for(let i=0;i<V.length;i++)tr(i,[],-1,0);
+return [cycles.map(W=>W.map(i=>V[i][0])),spare];
+}
+for(let r=0;r<10;r++){
+ const [W,n]=audit(29,r,10);
+ if(n>6)throw Error("collar");
+ if(r===2 ? W.map(w=>w.join()).join("/")!=="3,34,36,5/3,5,36,34/6,37,39,8/6,8,39,37" : W.length)
+ throw Error("cycles");
+}
+```
