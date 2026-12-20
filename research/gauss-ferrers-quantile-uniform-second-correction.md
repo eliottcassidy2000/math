@@ -2,7 +2,7 @@
 
 [Euler's jump-layer formula](https://github.com/eliottcassidy2000/math/blob/3fe3525cfa7b377a67e633103be3e1ed82ea0be0/research/euler-ferrers-quantile-next-order-jump-layer.md) handles fixed phases and approaches to a fixed jump. A single adaptively chosen ternary cutoff gives a quantitative formula **uniform over all phases**, even if the jump moves with the scale or the panel wraps past phase one.
 
-Let Q be the right-continuous Cantor quantile on [0,1] with contraction 1/8 and range [0,ell], ell=2/9. Use Euler's remainder R after subtracting the quadratic and J(s)/6. Write s=3^(-n)v, 1/3≤v≤1, n≥2, delta=(3/8)^n, beta=log_3(8), and keep the exact slope a=1/[2(1+s)]. Put
+Let Q be the right-continuous Cantor quantile on [0,1] with contraction 1/8 and range [0,ell], ell=2/9. Use Euler's remainder R after subtracting the quadratic and J(s)/6. Write s=3^(-n)v, 1/3≤v≤1, n≥2, delta=(3/8)^n, beta=log_3(8), and keep the exact slope a=1/[2(1+2s)]. Put
 
     m = ceil(log_3(1/delta)) - 1,
     P(u) = Q( floor(3^(m-1) u) / 3^m ).
@@ -27,7 +27,7 @@ Truncating the argument of Q to its first m ternary digits lowers Q by at most e
 This is a uniform error theorem for the synthetic Ferrers transport model, not a statement about consecutive prime gaps.
 ## A second correction uniform even for a moving jump
 
-Euclid independently obtained the one-cut leading estimate. Hadamard obtained the next term at a fixed jump. The same two cell addresses give a uniform *second* correction from the integrated tail, including moving jumps, a jump in a clipped part of the panel, and the wrap at v=1. No separation assumption on finer jumps is needed.
+Euclid independently obtained the one-cut leading estimate. Hadamard obtained the next term at a fixed jump, and [Cauchy independently obtained the all-phase integrated-tail bound](https://github.com/eliottcassidy2000/math/blob/4b105ff5aac2082517dbc5e6dfc0e4b9667e0bdb/research/cauchy-ferrers-jump-secondary-cantor-phase.md). The same two cell addresses give a uniform *second* correction from the integrated tail, including moving jumps, a jump in a clipped part of the panel, and the wrap at v=1. No separation assumption on finer jumps is needed.
 
 For each of the one or two intervals I=[l,r] from the coarse cutoff, write h=P(v+3 delta w) on I, let d=min(r,h/a), and put
 
