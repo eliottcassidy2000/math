@@ -8,12 +8,16 @@
 | 49 | 5 | 1 |
 | 50 | 6 | 1 |
 | 51 | 7 | 1 |
+| 52 | 8 | 1 |
+| 53 | 9 | 1 |
 
 Exactly one budget-48 maximizer nests in the budget-49 maximizer. The unique budget-50 maximizer instead **deletes one plane and adds two** relative to the budget-49 maximizer. It also deletes one named waiver and adds two. At 51 the optimal family is exactly their union: the deleted plane and its named waiver return. Thus keeping every old plane prevents the step to 24 planes at budget 50, even though removing and reintroducing the one outsider solves the two adjacent budgets.
 
 In particular, at center 1141 the 49 list contains four planes through 1338 and the exceptional plane (1574,1661,91). At 50 it contains those four and (1057,1338,283), (1333,1338,15), but not the exception. At 51 it contains all seven. The same statements hold under the stabilizer. Distinct full stars cannot both be included at these budgets: two distinct centers share at most one optimal plane, so both full stars would give at least 35 planes, contradicting the per-center maxima. Therefore no cross-center inclusion conceals a monotone 49→50 optimum.
 
-The minimum one-way ladder regret over these four budgets is exactly one plane, whether measured as the maximum per-step deficit or as the sum of deficits. For the upper bound, keep the four common exterior planes at 48 and 49, then take the 50 and 51 optima. Alternatively keep the 49 optimum unchanged at 50. Each policy loses one plane at only one budget. The lower bound is the forced nonnesting just proved.
+The minimum one-way ladder regret over budgets 48–51 is exactly one plane, whether measured as the maximum per-step deficit or as the sum of deficits. For the upper bound, keep the four common exterior planes at 48 and 49, then take the 50 and 51 optima. Alternatively keep the 49 optimum unchanged at 50. Each policy loses one plane at only one budget. The lower bound is the forced nonnesting just proved.
+
+The next step is more drastic. The unique optimum at **52 waivers** keeps the original 18-plane star but replaces **all seven** exterior planes. The secondary center changes from 1338 to 1480 in the chart with f=1141. Only three exterior waiver names survive: nine of the twelve leave, and ten new ones enter. At 53 all eight exterior planes and all thirteen exterior names persist, and a ninth exterior plane is added. In the representative chart that new plane is (1470,1789,835), not through 1480.
 
 This is an instance of the [A06 coherence versus cost atlas card](https://github.com/eliottcassidy2000/abstract-structures/blob/main/cards/kaczynski-observation-gluing-atlas.md): independently optimal levels need not give an optimal persistent ladder. Pairwise counts alone would not certify that the union at 51 restores both actual named lists. The frontier here retains a full star, not an upper bound for the whole 410-plane block.
 
@@ -78,24 +82,24 @@ const I=new Map(badset.map((x,i)=>[x,i]));const maps=G0.map(P=>badset.map(x=>I.g
 const f=1141, X=E.map((e,i)=>e.includes(f)?i:-1).filter(i=>i>=0);
 const mates=new Set(maps.map(m=>X.map(i=>m[i]).sort((a,b)=>a-b).join(",")));
 if(L.filter(f=>E.filter(e=>e.includes(f)).length===18).length!==10||X.length!==18||mates.size!==10||maps.some(m=>X.map(i=>m[i]).some(i=>i===undefined)))throw Error("full-star orbit");
-const base=X.reduce((u,i)=>u|badset[i],0n),y=E.map((e,i)=>[i,badset[i]&~base]).filter(([i,d])=>d&&pop(d)<=12);
+const base=X.reduce((u,i)=>u|badset[i],0n),y=E.map((e,i)=>[i,badset[i]&~base]).filter(([i,d])=>d&&pop(d)<=14);
 const cap={},Q=[0n],seen=new Set(Q);
 for(let j=0;j<Q.length;j++){
  const u=Q[j],d=pop(u),x=y.filter(([i,v])=>(v&u)===v).map(([i])=>i);
- for(let k=Math.max(d,7);k<=12;k++){
+ for(let k=Math.max(d,7);k<=14;k++){
   if(!cap[k]||cap[k][0].x.length<x.length)cap[k]=[];
   if(!cap[k].length||cap[k][0].x.length===x.length)cap[k].push({x,u:u.toString()});
  }
- for(const [,v] of y){const w=u|v;if(pop(w)<=12&&!seen.has(w)){seen.add(w);Q.push(w);}}
+ for(const [,v] of y){const w=u|v;if(pop(w)<=14&&!seen.has(w)){seen.add(w);Q.push(w);}}
 }
 for(const k in cap)cap[k]=[...new Map(cap[k].map(q=>[q.x.join(","),q])).values()];
-const near={};for(let k=7;k<12;k++){
+const near={};for(let k=7;k<14;k++){
  let T={};for(const a of cap[k])for(const b of cap[k+1]){
  let h=a.x.filter(i=>b.x.includes(i)).length,j=pop(BigInt(a.u)&BigInt(b.u));const key=h+"/"+j;T[key]=(T[key]||0)+1;
  }near[k]=T;
 }
-return {n:Q.length, counts:Object.entries(cap).map(([k,v])=>[+k,v[0].x.length,v.length]), steps:[near[9],near[10],near[11]]};
+return {n:Q.length, counts:Object.entries(cap).map(([k,v])=>[+k,v[0].x.length,v.length]), steps:[near[9],near[10],near[11],near[12],near[13]]};
 })();
-if(JSON.stringify(actual)!=="{\"n\":18340,\"counts\":[[7,3,1],[8,3,21],[9,4,4],[10,5,1],[11,6,1],[12,7,1]],\"steps\":[{\"0/2\":1,\"4/9\":1,\"1/4\":1,\"2/6\":1},{\"4/9\":1},{\"6/11\":1}]}")throw Error(JSON.stringify(actual));
+if(JSON.stringify(actual)!=="{\"n\":124877,\"counts\":[[7,3,1],[8,3,21],[9,4,4],[10,5,1],[11,6,1],[12,7,1],[13,8,1],[14,9,1]],\"steps\":[{\"0/2\":1,\"4/9\":1,\"1/4\":1,\"2/6\":1},{\"4/9\":1},{\"6/11\":1},{\"0/3\":1},{\"8/13\":1}]}")throw Error(JSON.stringify(actual));
 console.log(actual);
 ```
