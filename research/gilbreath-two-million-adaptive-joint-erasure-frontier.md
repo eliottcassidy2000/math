@@ -21,7 +21,7 @@ The raw-only endpoint recovers [Euler's six adaptive attempts](https://github.co
 
 ## Two announced erasures: six adaptive, eleven fixed
 
-At ceiling 1409, six attempts suffice even against two announced erasures. Try 11 first. If it survives, finish clauses 1 and 2 by trying each one's prime and two raw endpoints until an instrument survives. At most two raw attempts beyond the primes would be insufficient if the prime and one endpoint in a single clause were both erased, so budget **two raw attempts total**, including that erased endpoint: the other clause then has no erasure left. The cost of this branch is at most five total attempts.
+At ceiling 1409, six attempts suffice even against two announced erasures. Try 11 first. If it survives, finish clauses 1 and 2 by trying each one's prime and two raw endpoints until an instrument survives. Budget **two raw attempts total**: if a prime and a raw endpoint in one clause are erased, the other raw endpoint survives and the other clause's prime cannot also be erased. The cost of this branch is at most five total attempts.
 
 If 11 is erased, try 151, 61, 17, and the raw read at 1319942. On erasure of one of those four instruments, respectively substitute raw site 1094423, 1319945, 1319932, or 1319943. After the original 11 erasure there is only one fault left. In the last case the surviving 61 still hits clauses 4 and 6, so the replacement for the center need only hit clause 3. This branch costs at most six total attempts, four prime attempts, and two raw attempts.
 
