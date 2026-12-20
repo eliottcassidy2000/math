@@ -46,3 +46,23 @@ Truncating after order \(J\) has error \(O_\phi(\delta^{J+2})\) while keeping th
 For the displayed powers, use \(A=6\delta u(1+2\sigma T)/(1+12\sigma\delta u)\). The first three coefficients at zero \(\sigma\) before the \(u\) integral are \(24\delta u^2,\ 48\delta^2u^3,\ 72\delta^3u^4\). The first coefficient additionally has the multiplier \(1+4\sigma T+O(\sigma^2+\sigma\delta)\). Push \(u^jdu\) through \(T\): it becomes \(D(q^{j+1})/(j+1)\) inside the test interval, including any jumps, by the ordinary change of threshold for a monotone function. Substituting \(q=Q/8\) yields the constants and the stated error. All cutoff comparisons are \(n\to\infty\).
 
 This is another case of the [archived alternation transport](https://github.com/eliottcassidy2000/math/blob/f7324d6115ff93576330394105229b414b11549d/05-knowledge/results/amm12592-golden-transient-bound-boxeph.md): move the operation to the smooth readout rather than differentiate a nonsmooth profile pointwise. The new mark is the exact threshold position in the slope factor, rather than an inferred isolated jump width. The construction concerns the synthetic Ferrers transport cost, not the prime-2 wall.
+
+
+## Hard phase windows and the scale seam
+
+The exact threshold transfer also handles the discontinuous test \(\mathbf1_{[\ell,r]}\) without a smooth expansion or a boundary convention guess. For each \(u\), set
+\[
+ L_u=\max(0,T(u)-r),\qquad U_u=\min(A(u),T(u)-\ell).
+\]
+Delete levels with \(U_u\le L_u\). The remaining level contribution is exactly
+\[
+ 4\left[I(u)(U_u-L_u)-\frac{b(u)}2(U_u^2-L_u^2)\right]du .
+\]
+Use the actual scale continuation \(Q_{\mathrm{ext}}(v)=8Q(v/3)\) immediately above \(v=1\) for the full phase window, as in the [full-phase seam calculation](gilbreath-ferrers-quantile-jump-layer-averaged-measure.md). Precisely at the upper endpoint the upward jump contributes its entire left-facing layer if \(A(u)<r-\ell\); at the lower endpoint a jump contributes nothing. Thresholds within \(O(\delta)\) above either endpoint use the clipped formula rather than the full layer. This is an exact finite-\(n\) boundary accounting, not application of an interior distribution to a discontinuous weight.
+
+More generally for any positive slope \(a(v)\) in place of the reciprocal-affine slope, the same layer-cake operation gives the exact hard-window contribution
+\[
+ 4\int_\ell^r\mathbf1_{\{v<T(u)\}}
+       [u/a(v)-(T(u)-v)/(3\delta)]_+\,dv\,du .
+\]
+The special affine reciprocal is what turns the clipped kernel into a straight triangle and gives explicit polynomial moments.
