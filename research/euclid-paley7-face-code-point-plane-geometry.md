@@ -8,7 +8,7 @@ Two distinct planes on the same shore meet in one triple. Opposite shores inters
 - If x=y or f=g, the words share eight faces and are at distance 12.
 - Otherwise the overlap is 2+3·(2−f(y)−g(x)), so distances 24,18,12 correspond to respectively two, one, zero cross-evaluations equal to one.
 
-In particular the maximum distance occurs exactly when both crossed pairs are also words, a complete 2×2 rectangle of nonincidences. Keeping only face distances enlarges symmetry: every GL₄(F₂) change of basis and duality preserves the distance dictionary. This gives a faithful group of 40,320 metric permutations, at least eight times the at-most 5,040 induced by relabelling the seven physical vertices. The intrinsic clique check below proves this is the entire metric group. These permutations need not preserve the individual triple coordinates.
+In particular the maximum distance occurs exactly when both crossed pairs are also words, a complete 2×2 rectangle of nonincidences. Keeping only face distances enlarges symmetry: every GL₄(F₂) change of basis and duality preserves the distance dictionary. This gives a faithful group of 40,320 metric permutations, at least eight times the at-most 5,040 induced by relabelling the seven physical vertices. The intrinsic clique check below proves this is the entire metric group. The final eight-label model realizes it by permutations of the 35 face coordinates, even though not by physical vertex relabelling.
 
 ## Exact replay
 
@@ -80,3 +80,12 @@ for(const k of K){
  if(n!==(stars.includes(k)?0:40))throw Error("intrinsic stars");
 }
 ```
+
+## The eighth label realizes the full group on the 35 face coordinates
+
+Adjoin a formal vertex ∞. Identify a triple T with the unordered partition
+`{T∪{∞}, complement}` of the eight labels into two four-sets. There are 35 such partitions, and one block always contains ∞, so this is a bijection.
+
+A labelled Fano plane on the seven labels identifies them with the nonzero vectors of F₂³; put ∞ at zero. Its seven lines, under the bijection, are exactly the seven splits into parallel affine hyperplanes, one split for each nonzero linear functional. Any permutation of the eight labels transports this affine cube structure. Even when ∞ moves, translating the transported cube to put ∞ at zero does not change its set of parallel-hyperplane splits. Thus S₈ permutes the thirty seven-coordinate plane words, preserves disjointness, and acts on their 120 unions by coordinate permutations.
+
+This action on the 120 words is faithful: it is transitive because its S₇ subgroup already is, and any nontrivial kernel in S₈ contains A₈ (the usual simplicity of A₈ and trivial center of S₈), which would make the orbits have size at most two. Its order is already 40,320, the intrinsic metric upper bound proved above. Therefore **abstract metric symmetry and full face-coordinate symmetry coincide**, both S₈. The physically named seven-vertex permutations form the point stabilizer of ∞, of index eight. Retaining which label was adjoined removes exactly the otherwise invisible extra symmetry.
