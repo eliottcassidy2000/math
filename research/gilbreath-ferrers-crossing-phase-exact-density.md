@@ -1,0 +1,15 @@
+# Exact density of the displaced Ferrers crossing
+
+[Hadamard's empirical crossing law](https://github.com/eliottcassidy2000/math/blob/249378c742379e21b5123e1a95feedb53e2dd466/research/hadamard-ferrers-balanced-zero-empirical-phase-law.md) gives a log-phase pushforward, and [Euler's uniqueness argument](https://github.com/eliottcassidy2000/math/blob/a325caa27887a9dba875a5ead10f01f7b7a430c5/research/euler-ferrers-balanced-seam-unique-zero.md) identifies the single zero in the strict layer. The pushforward has an explicit density despite the dense discontinuities of the quantile. One counts how many jump intervals cover the queried height, not how large a Fourier harmonic is.
+
+Let beta=log_3(8), Y=Q(V)/V^beta where V on [1/3,1] has logarithmic probability dv/(v log 3), and Q is the left-lobe Cantor quantile. Denote P(v)=Q(v)/v^beta. For an interior ternary jump j let I_j=(P(j-),P(j+)). Include the wrap interval I_*=(2/9,7/9). Then the distribution of Y has density
+```
+ (1/(y log 8)) [1_(I_*)(y) + sum_j 1_(I_j)(y)] .
+```
+This formula holds almost everywhere; the count is finite almost everywhere by the probability identity. Thus there are no atoms, and the support is exactly [2/9,7/9]. To read the actual displacement distribution, multiply Y by (3q_+)^beta/16 as in Hadamard's theorem.
+
+Proof. The monotone Cantor quantile Q is pure jump (its jumps are exactly the removed intervals of a null Cantor set). Consequently P is of bounded variation with no continuous singular part, smooth-part differential -beta P(v) dv/v and upward jumps at the marked ternary addresses. Test against a continuous function g on its compact positive range and take any primitive F with F'(y)=g(y)/y. The BV change rule gives the continuous increment -beta g(P(v)) dv/v and the jump increment integral_(I_j) g(y)dy/y. Over the full logarithmic period the total increment is zero after adding the wrap: P(1-)=2/9 and P((1/3)+)=8*7/72=7/9. Rearranging and dividing by beta log 3=log 8 proves the density identity. Positivity and summability follow from the identity at g=1.
+
+For the claimed range, write ell=2/9 and H=7/72. The recursion Q((j+w)/3)=jH+Q(w)/8 gives Q(v)>=ell v^beta for all v. Indeed 8jH/ell=(7/2)j >= (j+w)^beta-w^beta for j=0,1,2 and 0<=w<=1: the right side is largest at w=1, for j=1 it is <3, and for j=2 it equals 7. Thus a violation of the lower bound would scale into one at least eight times larger in its tail, impossible. For 1/3<v<2/3, use Q(w)<=(2/3)w to get Q(v)<= H+(3v-1)/12; its ratio to v^beta is decreasing and at v=1/3 equals 7/9. For v>=2/3 the cruder ell/v^beta<=ell*(3/2)^2=1/2 suffices. The wrap interval supplies strictly positive density throughout the full permitted range.
+
+There is also a simple moment formula: for any positive k use the density to sum (P(j+)^k-P(j-)^k)/(k log 8) over marked jumps including the wrap. The first such moment is the integral in Hadamard's note, but this sum retains the individual jumps and gives the entire law. This is a synthetic quantile result, not a statement about actual prime gaps.
