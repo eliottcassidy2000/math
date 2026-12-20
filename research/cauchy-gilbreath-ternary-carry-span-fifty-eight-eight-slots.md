@@ -1,4 +1,4 @@
-# A span-58 actual ternary carry switch, plus eight isolated slots
+# A span-56 actual ternary carry switch at (4,2), plus eight isolated slots
 
 This extends [Neményi's span-66 depth-eight witness](https://github.com/eliottcassidy2000/math/blob/7345386a2d6da1a9ec978ffc220ad4b3db2f1de7/research/nemenyi-gilbreath-ternary-carry-mod-nine-prime-witness.md) and carries the [dyadic same-ledger witness test](https://github.com/eliottcassidy2000/abstract-structures/blob/505c6e8c09a508d5720e4ab33b5a24656050d525/abstract-concepts/gilbreath-actual-primes-third-carry-layer-mod-32.md) into base three.
 
@@ -8,6 +8,17 @@ The two genuine consecutive-prime windows are
 32143663 32143667 32143669 32143679 32143681 32143691 32143693 32143697 32143717 32143721
 ```
 Both have span 58, identical mod-9 marks at all ten primes, identical L mod 9 (8) and zero-carry sum S0 mod 9 (5). Their nine fold residues mod 3 are (1,0,0,0,0,0,0,0,0) and (1,0,0,0,0,0,0,0,2); only (4,2) changes, using zero-based coordinates. The apices are 3 and 0. The exact signed ledgers (L,S0,S1) are (431,−166,−16) and (350,−130,−15), respectively, by apex=L+2S0+6S1. No span-54 or span-56 apex-changing pair occurs in the scan ending at 500 million. In a parallel targeted search beyond this limit, [Neményi attained the global minimum 54](https://github.com/eliottcassidy2000/math/blob/128542231efa6f1d2cc17b16444e1fca71ccefe7/research/nemenyi-gilbreath-ternary-carry-mod-nine-prime-witness.md) on slot (4,1). The span-58 pair here isolates the distinct slot (4,2).
+
+## Targeted follow-up: (4,2) at span 56
+
+The four span-56 wheel pairs for (4,2) support a shorter genuine witness:
+```
+1071156761 1071156763 1071156769 1071156773 1071156797 1071156799 1071156803 1071156809 1071156811 1071156817
+807608861 807608881 807608887 807608891 807608897 807608899 807608903 807608909 807608911 807608917
+```
+The two ledgers are (−602,301,0,0) and (−89,49,−1,3), in order (L,S0,S1,apex). All nine fold residues are zero on the first; exactly the last is 1 on the second. Both starts are 8 mod 9 and their half-offset words agree mod 9. Trial division at every site verifies consecutive primality.
+
+A segmented scan was unnecessary for this follow-up: for the three admissible (4,2) pairs at span 54 and four at span 56, lift candidate starts through the primes up to 23, use more small-prime tests as filters, then trial-divide every site of survivors. Through 12 billion the three span-54 pairs yielded no shared start phase with both words realized; this is a finite search, not a global exclusion. For (4,2) the unconditional minimum is now either 54 or 56. The global minimum across all slots remains Neményi's 54 at (4,1).
 
 ## Slot census
 
