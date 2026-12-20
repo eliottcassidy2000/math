@@ -8,9 +8,11 @@ K = sum_i min(ell_i,t).
 ```
 Any t consecutive high bits in each run longer than t, and all bits of each shorter run, suffice. The initial rows compatible with a receipt form an affine space of dimension K.
 
-If t is a power of two, the exact costs with at most e adversarial wrong side reports are **(2e+1)K fixed** and **(e+1)K+e adaptive** for K>0 (zero if K=0). More generally, for one wrong report at arbitrary t, there is an adaptive estimate provided every run longer than t has length at least P, the next power of two at or above t. The dyadic formula already covers power-of-two t. In the other case put C equal to the least power of two at least P−t and g=P/C. Let F be the total length of runs of length <=t, and J be the number of longer runs. Then the following is an adaptive upper bound when K>0, exact if F=0 or J=0:
+If t is a power of two, the exact costs with at most e adversarial wrong side reports are **(2e+1)K fixed** and **(e+1)K+e adaptive** for K>0 (zero if K=0). More generally, for one wrong report at arbitrary t, there is an exact adaptive formula provided every run longer than t has length at least P, the next power of two at or above t. The dyadic formula already covers power-of-two t. In the other case put C equal to the least power of two at least P−t and g=P/C. Let F be the total length of runs of length <=t, and J be the number of longer runs. Then, for K>0, the exact adaptive cost is
 ```
-2F + JP + max( 1 if F>0 else 0, g−1 if J>0 else 0 ).
+2F+1                           if J=0,
+JP+g−1                         if F=0,
+JP+max(2F+1,F+g−1)              if F>0 and J>0.
 ```
 This statement deliberately does not price punctured long runs with t<ell<P.
 
@@ -28,7 +30,7 @@ Double-read the free bits and read each long period once. If a disagreement or n
 
 For F=0 the matching lower bound restricts each long run to its direct sum of even-parity classes. Follow the truthful all-zero path and wait until the last of all JC classes acquires its certificate. Flip that answer, and use the last-class adversary of the linked adaptive wall proof. All other classes have already paid their baseline and the last class costs at least 2g−1, giving JP+g−1. For J=0 the independent-bit result applies directly.
 
-For mixed F,J the exact optimum is at most min(2F+JP+g−1, 2F+JP+1+max(0,g−1−F)). For the second strategy, first read each free bit once. Test the full long periods next. If a syndrome appears, the free bits are already correct because the one lie lies in a long period; resolve its address in g−1 extra reads. If there is no syndrome, finish verifying free bits by a second pass plus one tie-breaking read. This gives max(F+JP+g−1, 2F+JP+1). The matching lower bound uses the same two adversaries: the final certificate among all blocks forces one read beyond 2F+JP (regardless of whether it is a free bit or a parity class), and the final parity-class certificate forces F+JP+g−1 (all free bits must have been queried at least once before termination, even if the lie was spent). Thus the **mixed optimum is exactly JP+max(2F+1,F+g−1)** when both F and J are positive. The free-bit pass can be deferred until after a syndrome test without paying full verification on the exceptional branch.
+For mixed F,J, first read each free bit once. Test the full long periods next. If a syndrome appears, the free bits are already correct because the one lie lies in a long period; resolve its address in g−1 extra reads. If there is no syndrome, finish verifying free bits by a second pass plus one tie-breaking read. This gives max(F+JP+g−1, 2F+JP+1). The matching lower bound uses the same two adversaries: the final certificate among all blocks forces one read beyond 2F+JP (regardless of whether it is a free bit or a parity class), and the final parity-class certificate forces F+JP+g−1 (all free bits must have been queried at least once before termination, even if the lie was spent). Thus the **mixed optimum is exactly JP+max(2F+1,F+g−1)** when both F and J are positive. The free-bit pass can be deferred until after a syndrome test without paying full verification on the exceptional branch.
 
 ## Transfers
 
