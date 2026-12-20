@@ -49,3 +49,12 @@ if(r.n!==1419726 || r.W.slice(3).some(a=>a.length) || String(r.match?.[0])!=="47
 ```
 
 **Cap-four leading-column corollary.** If a finite prime prefix from 3 has every half-gap at most 4, its depth-two row is already capped at 2. Any 3 would require a length-three {1,4} cone, impossible mod 3 above prime 3 because the two allowed advances agree and two successive such advances hit zero. The first cone from 3 contains the initial 2, so is not an exception. The leading depth-two cell is 1, from (1,1,2). Thus no subsequent leading cone in this capped-two row can attain 2 by the extremal-palette rule, while depths zero and one were already binary at the wall. This proves the leading-one property for every such finite prime prefix. It is a condition on the *original* half-gaps, not a claim that cap four holds globally or a new cap on general difference rows.
+
+**The sharp local cutoff also holds at cap four.** For any cone above prime 5 whose raw half-gaps never exceed 4, the depth-two row is capped at 2 by the same mod-3 argument. To have an apex 2 at depth t≥4, the extremal-palette rule applied to that depth-two row forces its entire section to be even. On the raw input parity tape this is the equation e_i=e_(i+2), by Rule 90 at depth two. So there are only three cases:
+- All half-gaps are odd: the cap-three argument just proved gives cooling at depth four.
+- All are even: they lie in {2,4}; above 3 their nonzero mod-3 advances have opposite orientations and must alternate. The second difference is zero.
+- The parities alternate: the only adjacent opposite-parity values that could give first difference 3 are 1 and 4. Those have the same mod-3 advance and cannot be adjacent above prime 3. Hence every first difference is 1, and again the second difference is zero.
+
+Starts at 3 or 5 also cause no exceptions: at 3 the leading-cell argument above applies directly. At 5 the initial half-gaps (1,2,1) have alternating parity, forcing the third case if a hot apex at depth ≥4 were possible. The depth-three example (3,3,1,3) occurs in both caps. Thus depth four is the exact uniform cooling depth for actual consecutive-prime cones under either top cap, not just a finite-prefix record.
+
+Independent cap-four replay: among all words with lengths 5–10 over {1,2,3,4}, I checked the 5,153 whose marked sites avoid covering residues mod 3 and mod 5. All have binary apices. The proof applies to unbounded depths under the stated cap.
