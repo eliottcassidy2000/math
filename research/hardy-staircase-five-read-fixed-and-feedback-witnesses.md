@@ -1,6 +1,6 @@
 # Five fixed staircase reads already beat every four-read strategy
 
-Take the same common bulk point and the same first-order TV units W|λ|/m as in [Kaczynski's exact four-read optimum](https://github.com/eliottcassidy2000/math/blob/da39ea09e0dfb2392b11cb43fd9ec83e49c64fd4/research/gilbreath-staircase-four-mixed-adaptive-exact-optimum.md). Write C=4/π². Two explicit five-read bounds are:
+Take the same common bulk point and the same first-order TV units W|λ|/m as in [Kaczynski's exact four-read optimum](https://github.com/eliottcassidy2000/math/blob/da39ea09e0dfb2392b11cb43fd9ec83e49c64fd4/research/gilbreath-staircase-four-mixed-adaptive-exact-optimum.md). Use the full squared Wallis amplitude W=2x/(π√(1−x²)), as [Kaczynski’s calibration correction](https://app.slack.com/archives/C0CR5PHT4LR/p1797752390809299) specifies. The numerical slopes below are dimensionless. Write C=4/π². Two explicit five-read bounds are:
 
 | Bank | TV slope |
 | --- | ---: |
