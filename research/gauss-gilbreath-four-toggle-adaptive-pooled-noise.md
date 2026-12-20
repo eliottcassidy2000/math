@@ -55,3 +55,41 @@ Every branch uses at most six distinct physical masks, because the Pascal chart 
 The deletion-cube adversary proves six necessary even when rereads are permitted. This resolves one lie with distinct physical XORs at zero erasures, not the corresponding distinct interval problem or all erasure budgets. The mechanism is the slack inequality on named versus outside weight, not extra information in the projected code.
 
 [Hadamard independently obtained the general reread formula](./hadamard-gilbreath-pascal-pooled-adaptive-exact-griesmer.md); the result above differs by forbidding every repeated physical mask.
+
+## Two raw windows: locality raises the adaptive optimum back to seven
+
+As in [the two-window erasure work](./gilbreath-pascal-rise-clock-two-erasure-feedback.md), constrain each physical XOR to lie wholly in raw positions 1–4 or wholly in positions 9–12. Noncontiguous queries *inside* a window are fine. With one lie, the minimum number of distinct queries is **seven**: none of the 30 legal queries can start a depth-six decision tree that separates the marked word from all 299 bad alternatives. A depth-seven tree uses maximum XOR weight four and never crosses the central gap. The six-read strategies with no repeated physical masks [Lagrange](./lagrange-gilbreath-pascal-adaptive-pooled-noise.md), [Fermat](./fermat-gilbreath-pascal-six-distinct-pooled-one-lie.md) and I found cannot be confined to these two separate windows. This is about the finite local parity model, not the infinite Gilbreath conjecture.
+
+The recurrence computes the optimum on all 299 bad alternatives. The raw bit coordinates are shifted by the actual transcript; each leaf returns good or bad. Repeated raw masks are forbidden on each path. This is a distinct layer from the projected-mask obstruction: the rule is geometric in the original raw coordinates and allows two physically distinct pools to have the same projection.
+
+```js
+
+const p=x=>{let s=0;while(x){x&=x-1;s++}return s;};
+const transform=x=>{let a=0;for(let i=0;i<12;i++){let y=0;for(let j=i;;j=(j-1)&i){y^=x>>j&1;if(!j)break}a|=y<<i}return a;};
+const actual=(1<<1)|(1<<2)|(1<<3)|(1<<11);
+const x=[0];for(let z=0;z<4096;z++)if(p(z)<4)x.push(transform(z^actual));
+const ALL=(1n<<BigInt(x.length))-1n;
+function calc(qs){
+ let inc=qs.map(q=>x.reduce((a,v,i)=>a|(BigInt(p(q&v)%2)<<BigInt(i)),0n)),seen=new Map();
+ function f(B,C,U,n){
+  if(!(B&1n)||!(B&~1n))return true;
+  if(n===0)return false;
+  let k=[B,C,U,n].join('/');
+  if(seen.has(k))return seen.get(k)>=0;
+  for(let i=0;i<qs.length;i++)if(!(U>>BigInt(i)&1n)){
+   const m=inc[i],a=ALL^m,u=U|(1n<<BigInt(i));
+   if(f((B&a)|(C&m),C&a,u,n-1)&&f((B&m)|(C&a),C&m,u,n-1)){seen.set(k,i);return true}
+  }
+  seen.set(k,-1);return false;
+ }
+ for(let n=6;n<=10;n++)if(f(ALL,ALL,0n,n)){
+  function tree(B,C,U,n){let i=seen.get([B,C,U,n].join('/'));if(i===undefined)return B&1n?"good":"bad";let m=inc[i],a=ALL^m,u=U|(1n<<BigInt(i));return [qs[i],tree((B&a)|(C&m),C&a,u,n-1),tree((B&m)|(C&a),C&m,u,n-1)]}
+  return {n,visited:seen.size,tree:tree(ALL,ALL,0n,n)};
+ }
+ return {failed:true,visited:seen.size};
+}
+
+const R=calc(Array.from({length:15},(_,i)=>i+1).flatMap(i=>[i,i<<8]));
+if(R.n!==7) throw Error("local budget");
+console.log(JSON.stringify(R));
+```
