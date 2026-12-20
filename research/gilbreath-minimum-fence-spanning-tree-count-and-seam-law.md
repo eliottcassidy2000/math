@@ -28,6 +28,28 @@ This transfers the named seam idea in the [observation atlas](https://github.com
 Append this to the [census replay](https://github.com/eliottcassidy2000/math/blob/3d1cf9dc5681911e5f2c82d95ca2fe9c62d70e21/research/gilbreath-span-200-optimal-fence-census-and-permutation-components.md) (uses its A, D, P). The determinant routine is fraction-free elimination on a reduced connected Laplacian, so its leading pivots are nonzero.
 
 ```js
+function det(a){let b=1n;for(let k=0;k+1<a.length;k++){const v=a[k][k];if(v===0n)return 0n;for(let i=k+1;i<a.length;i++)for(let j=k+1;j<a.length;j++)a[i][j]=(a[i][j]*v-a[i][k]*a[k][j])/b;b=v;}return a.at(-1)?.at(-1)??1n;}
+function tau(n,E){if(n<=1)return 1n;const L=Array.from({length:n},()=>Array(n).fill(0n));for(let [i,j] of E)if(i!==j){L[i][i]++;L[j][j]++;L[i][j]--;L[j][i]--;}return det(L.slice(0,-1).map(a=>a.slice(0,-1)));}
+let roots=A.map((_,i)=>i);let edges=[];for(let i=0;i<A.length;i++)for(let j=i+1;j<A.length;j++)edges.push([i,j,D[i][j]]);
+let out=[],prob={},total=1n;
+for(let w=2;w<=13;w++){
+ const H=edges.filter(([i,j,d])=>d===w&&roots[i]!==roots[j]);
+ let adj=new Map;for(let [i,j] of H){let a=roots[i],b=roots[j];if(!adj.has(a))adj.set(a,new Set);if(!adj.has(b))adj.set(b,new Set);adj.get(a).add(b);adj.get(b).add(a);}
+ let S=new Set(adj.keys());
+ while(S.size){let q=[S.values().next().value]; S.delete(q[0]); for(let x of q)for(let y of adj.get(x))if(S.delete(y))q.push(y);
+ const E=H.filter(([i])=>q.includes(roots[i])), F=E.map(([i,j])=>[q.indexOf(roots[i]),q.indexOf(roots[j])]), count=tau(q.length,F);total*=count;out.push([w,q.length,E.length,String(count)]);
+ if(q.length===18||q.length===24){
+ let cat={};
+ for(let k=0;k<F.length;k++){
+  let [u,v]=F[k];if(u>v)[u,v]=[v,u];const f=x=>(x===v?u:x>v?x-1:x);
+  let t=String(tau(q.length-1,F.map(([a,b])=>[f(a),f(b)])));
+  let [i,j]=E[k],changes=P.filter((p,h)=>A[i][h]!==A[j][h]), key=changes.includes(67)?'moves67':q.length===18&&changes.some(p=>(A[i][P.indexOf(p)]+66)%p===0)?'moves66':'other';
+  (cat[key]??={})[t]=(cat[key][t]??0)+1;
+ }prob[q.length]=cat;
+ }
+ for(let i=0;i<roots.length;i++)if(q.includes(roots[i]))roots[i]=q[0];
+ }
+}
 
 if(total!==6507746990230213245546399667322880n)throw Error("tree count");
 console.log(out,prob,String(total));
