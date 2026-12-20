@@ -1,6 +1,6 @@
 # Sharp nonzero gap for dyadic seam imbalance
 
-The [exact-zero language](https://github.com/eliottcassidy2000/math/blob/e915bf231cf9c5942b243a721bf99d82848d2654/research/erdos-omission-four-label-exactly-balanced-dyadic-seams.md) and [its accumulation set](https://github.com/eliottcassidy2000/math/blob/ee21199e8621f6363234d42542f142fc53e5c50c/research/euler-omission-balanced-seam-accumulation.md) leave a quantitative question: how close can an unequal seam get to complete balance at a given depth?
+The [exact-zero language](https://github.com/eliottcassidy2000/math/blob/e915bf231cf9c5942b243a721bf99d82848d2654/research/erdos-omission-four-label-exactly-balanced-dyadic-seams.md) and [its accumulation set](https://github.com/eliottcassidy2000/math/blob/ee21199e8621f6363234d42542f142fc53e5c50c/research/euler-omission-balanced-seam-accumulation.md) leave a quantitative question: how small can the actual, unnormalized signed mass of an unequal seam get at a given depth? This differs from [Shannon's near-balance result](https://github.com/eliottcassidy2000/math/blob/b9cada8995c95b1a149f7222ce1cca1d53c3307c/research/shannon-erdos-omission-sharp-near-balance-dyadic-gap.md), which divides by the current middle coordinate and rewards many repeats. Here minimizers have a bounded number of repeats.
 
 Let R_L be the smallest nonzero absolute value of row·g, with g=(2,−3,2)^T, after L repeat/switch letters from any of the three nonzero marked starts (4,0,0), (0,4,4), (0,4,0). Here a repeat A sends (u,v,w) to (4u,6v,v); a switch B sends it to (v,4(u+w),4u). The minimal fractional seam depth is m=L+2. Let λ=3.0427594136… be the positive root of λ³−4λ−16=0, the Perron root of B. Then
 ```
@@ -16,7 +16,7 @@ Euler's [signed-measure identity](https://github.com/eliottcassidy2000/math/blob
 
 ## A uniform lower bound even near the zero language
 
-Use Q(u,v,w)=λu+v+(4/λ)w. Then QB in row-evaluation notation means Q(xB)=λQ(x). The invariant positive-v region of the zero-language proof has 0≤u/v≤3/2, 0≤w/v≤1, (u+w)/v≥1/6. Here Q≤7v, and
+Use Q(u,v,w)=λu+v+(4/λ)w. Then Q(xB)=λQ(x). The invariant positive-v region of the zero-language proof has 0≤u/v≤3/2, 0≤w/v≤1, (u+w)/v≥1/6. Here Q≤7v, and
 ```
 Q(xA)−λQ(x) = λ(4−λ)u+(6+4/λ−λ)v−4w
              ≥ (2+4/λ−λ)v.
@@ -25,7 +25,7 @@ Since 3<λ<31/10, this implies Q(xA)≥λ(1+1/200)Q(x). Let γ=1+1/200. The init
 
 Now finish the signed scalar. An ending A has g-read 8u−16v just before that A, of magnitude ≥4v in the region. A word ending in at least six B's has g-read against B^6g=(−640,−576,−896), so use Q six letters earlier. For the remaining suffixes AB^j, 1≤j≤5, the read on the row just before the A is given by these coefficients on (u,v):
 ```
-(-4,0), (-40,-8/3), (16,-128/3), (-224,-32/3), (-576,-640/3).
+(-16,0), (-160,-16), (64,-256), (-896,-64), (-2304,-1280).
 ```
 For j=1 it vanishes exactly at u=0, and otherwise use the positive-u lower bound. For j=2,3,4,5 the read is separated from zero by a fixed positive multiple of v throughout 0≤u/v≤3/2. If the row before the suffix is one of the outside rays, each read is zero or a fixed nonzero multiple of that ray's scale. Words of length at most five consisting only of B are a finite exception. Removing a uniformly short suffix only changes the constants. This proves the stronger uniform bound |row·g|≥c' λ^L γ^a whenever the read is nonzero. Conversely an all-B word from a nonzero start has O(λ^L) scalar by primitivity, and is nonzero after six switches. This proves the rate and the bound on the number of A's in any minimizer.
 
