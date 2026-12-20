@@ -2,6 +2,8 @@
 
 [Euclid's folded roof](https://github.com/eliottcassidy2000/math/blob/6a043403fcc5dd08d15d20e50e351db4821ce9db/research/euclid-gilbreath-center-blind-ballot-bounds.md) works from the first folded row b of a raw nonnegative tape of length 2m+1. It uses E_j=|b_j−b_(2m−1−j)| for j<m−1 and E_(m−1)=|a_(m−1)−a_(m+1)|. The weights are binom(2m−2,j)−binom(2m−2,j−1). These are distinct measurements from [Hadamard's sharp raw-entry roof](https://github.com/eliottcassidy2000/math/blob/71ff3dbd4c555b07562807f7aa2bb67ec7d08629/research/hadamard-gilbreath-all-depth-sharp-reflection-roof.md), which uses raw mismatches at both ends of every folded cell.
 
+[Lagrange independently proved simultaneous sharpness](https://github.com/eliottcassidy2000/math/blob/8db74af3d1d186b4fabd4cc359160dec0285286d/research/lagrange-gilbreath-center-blind-ballot-weights-simultaneously-sharp.md); the prime-window census below gives a separate application.
+
 ## Sharpness for every folded mismatch vector
 
 Choose a symmetric baseline for b of descending geometric entries on its left half, reflected on its right. Choose the common scale and geometric ratio much larger than 2^(2m) times the largest prescribed mismatch. Add (−1)^j E_j to the left entries and leave the right unchanged. In every strict left comparison the leftmost geometric entry dominates: its input cone does not include its reflected copy, and every other entry in either compared cone is smaller by at least the geometric ratio. More explicitly, an endpoint input alone gives its own value at the cone output, and all other perturbations have absolute effects bounded by their binomial-weighted sum (by repeated reverse triangle inequality). The comparison producing the mirror cell has the opposite unreflected orientation. Consequently the signed mirror differences update exactly by u_j−u_(j+1), with zero at the center when there is a center cell. The alternating mismatch signs persist, so every ballot addition attains equality, not just one chosen weight.
@@ -38,10 +40,12 @@ if(witness([1n,2n,3n,4n])!==58n)throw Error("depth eight");
 
 ```js
 const N=200000,F=new Uint8Array(N+1),p=[];for(let i=2;i<=N;i++)if(!F[i]){if(i>2)p.push(i);for(let j=i*i;j<=N;j+=i)F[j]=1;}
-const h=p.slice(1).map((x,i)=>(x-p[i])/2),bin=(n,k)=>{if(k<0||k>n)return 0;let x=1;for(let i=1;i<=k;i++)x=x*(n+1-i)/i;return x;};
+const h=p.slice(1).map((x,i)=>(x-p[i])/2),bin=(n,k)=>{if(k<0||k>n)return 0n;let x=1n;for(let i=1;i<=k;i++)x=x*BigInt(n+1-i)/BigInt(i);return x;};
+// Only values up to 21 are needed for the named depth-12 witness; saturation preserves every <=1 test.
+const cap=t=>Number(t>1000000n?1000000n:t);
 const data=[];
 for(let m=2;m<=32;m++){
- const E=Array.from({length:m},(_,j)=>bin(2*m-2,j)-bin(2*m-2,j-1)), D=Array.from({length:m},(_,j)=>bin(2*m-2,j)-bin(2*m-2,j-2));
+ const E=Array.from({length:m},(_,j)=>cap(bin(2*m-2,j)-bin(2*m-2,j-1))), D=Array.from({length:m},(_,j)=>cap(bin(2*m-2,j)-bin(2*m-2,j-2)));
  let n0=0,n1=0,w=null;
  for(let i=0;i+2*m<h.length;i++){
   let v=0,u=0;
