@@ -46,3 +46,14 @@ function census(words) {
  return out;
 }
 ```
+
+## Integer wall cross-check
+
+[The local four-step integer reduction](https://github.com/eliottcassidy2000/abstract-structures/blob/19bda15ea27e6102f3a4a6203cc81f50e1f1cad3/abstract-concepts/gilbreath-odd-cap-seven-four-step-integer-rule90.md) motivates an independent test on the two near-maximal catalogs. At depth four the half-gap integer rows equal twice the corresponding bit rows in **every** admissible word of lengths 66 and 67. Therefore from that depth onward the lifetime formula is exact for the whole integer rows on these catalogs. For initially parity-invisible edges, direct integer iteration splits them as follows:
+
+| Length | First integer equality at depth 1 | First integer equality at depth 3 |
+|---:|---:|---:|
+| 67 | 2,774 | 3,240 |
+| 66 | 10,534 | 16,178 |
+
+For replay use the same edge loop. For each edge with lifetime zero, copy the two half-gap words and replace each on every step with its adjacent absolute differences, stopping at equality. Independently apply four such differences to every input, and compare elementwise with the corresponding four-XOR row multiplied by two. The latter check is enough for all initially parity-visible edges, since absolute differences on {0,2} are twice XOR.
