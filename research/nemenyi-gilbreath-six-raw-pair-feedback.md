@@ -59,3 +59,33 @@ if(checks!==2100)throw Error(checks);
 ```
 
 **Correction to the five-site fan-in calculation.** The [earlier lower-bound replay](https://github.com/eliottcassidy2000/math/blob/f0f29c2934aac4daf3597d1e14da79a56a9a4f3b/research/weil-gilbreath-six-pools-five-raw-sites-sharp-arity.md) formed its projected states by applying the forward toggle-to-raw map to the unit *query* instead of the displacement. In that notation the data expression must read `W(q & raw(x^A))`, not `W(raw(q)&(x^A))`. The displayed tree in that note was verified in raw coordinates separately; the transpose problem is in the lower-bound state construction.
+
+## Ten incidences are sharp at the minimum site count
+
+Among all five-site banks, six adaptive queries cannot spend only nine incidences, even allowing masks to be reused. This does not rule out nine incidences with more sites.
+
+Of the 792 size-five subsets, first discard those missing the entire support of any raw difference, since that rival would be invisible with honest reports. Exactly 22 remain. Deduplicate each panel's projected rivals, including the reference as state zero; bitsets A and B mark consistency with zero or one lies used. Try all probe masks and charge their sizes in each successor. Not excluding repeats makes the lower bound stronger. Append to the replay above:
+
+```js
+const tests=[];
+for(let site=1;site<4096;site++)if(wt(site)===5&&rivals.every(x=>x&site)) {
+ const inputs=[0,...new Set(rivals.map(x=>x&site))], rows=[];
+ const mask=(2**inputs.length-1)>>>0;
+ for(let q=1;q<4096;q++)if(!(q&~site))rows.push([q,wt(q),inputs.reduce((a,x,i)=>a|((wt(x&q)&1)<<i),0)]);
+ rows.sort((a,b)=>a[1]-b[1]||a[0]-b[0]);
+ const cache=new Map;
+ function f(A,B,k,c){
+   const S=A|B;
+   if(!(S&1)||S===1)return true;
+   if(!k||!c)return false;
+   const z=[A,B,k,c].join();
+   if(cache.has(z))return cache.get(z);
+   for(const [q,w,M] of rows){if(w>c)break;
+    if(f(A&~M,(B&~M)|(A&M),k-1,c-w)&&f(A&M,(B&M)|(A&~M),k-1,c-w)){cache.set(z,true);return true;}
+   }
+   cache.set(z,false);return false;
+ }
+ tests.push([site,inputs.length,f(mask,0,6,9),cache.size]);
+}
+if(tests.length!==22 || tests.some(x=>x[2])) throw Error(JSON.stringify(tests));
+```
