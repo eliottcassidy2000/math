@@ -60,3 +60,9 @@ const r=search(9);
 if(r[0] || r[1]!==157611)throw Error('unexpected result: '+r);
 console.log(r);
 ```
+
+## Addendum: adaptive choice of two outsiders and mixed faults
+
+[Lagrange's full two-fixed-spare replay](https://github.com/eliottcassidy2000/math/blob/3fd9f2abcdeb572d97d28734561a3739ab71003b/research/lagrange-gilbreath-pascal-two-lies-two-spares-exact-ten.md) has 42 projected bad words and rules out nine attempts. This bound also allows the two physical outsider names to be **chosen adaptively**, provided at most two are ever queried along a transcript. Convert an adaptive-name policy to a fixed-two-name policy by mapping a new outsider to the first unused abstract slot at its first appearance, using a deterministic order when two appear at once. The per-branch map is injective on the used names, so preserves physical query distinctness including erased queries. For each completed transcript, lift the abstract pair to the actual names assigned on that transcript and set all unused outsiders to zero. The lifted tape satisfies the same weight bound and produces that transcript with the same permitted faults. Correctness of the original policy would give a correct fixed-pair policy, contradicting Lagrange at nine.
+
+Now erase the first e attempts, and use the same free-simulation argument. The two-adaptively-named-spare lower bound is 10+e; ignoring both outsiders gives the matching 10+e upper bound throughout e=0,1,2,3. This does not constrain a policy that can use a third outsider on any branch.
