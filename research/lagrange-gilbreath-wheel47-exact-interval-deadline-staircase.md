@@ -59,3 +59,26 @@ if(v.late.length!==110284||T.at(-1).last!==128)throw Error("fixture");
 ```
 
 Scope is limited to these finite named observations. It gives no all-length interval budget or upper bound on prime gaps.
+
+## The first bank does not remain optimal by deletion
+
+For the [particular row-80 bank](https://github.com/eliottcassidy2000/math/blob/d531031195f588a3f07bff1e4754681a70cec6a0/research/lagrange-gilbreath-row80-sharp-fourteen-interval-bits.md), the best retained subbank at row 88 takes 11 queries, while a fresh bank takes 10. This does not rule out a different initial bank that remains optimal after deletion. At the starts of the listed plateaus, the `[row, global optimum, optimum after deletion]` values are [[80,14,14],[84,13,13],[88,10,11],[90,8,8],[92,7,7],[94,6,7],[96,4,6],[97,3,5],[114,2,3],[116,1,2],[128,0,0]]. The check below reuses the replay's `v` and `H`.
+
+```js
+const bank=[[31554,104065,1],[99445,104077,1],[100985,126171,1],[104073,149687,1],[141332,157674,1],[149679,161445,1],[152542,163628,1],[161438,225278,1],[189715,225965,1],[202317,225970,1],[224659,235563,1],[104065,235564,2],[104077,235590,2],[126171,256419,2]];
+const need=new Map();
+for(const [g,t,E] of v.late){
+ if(t<=80)continue;
+ let mask=0;
+ bank.forEach(([a,b],i)=>{if((H(E,b)-H(E,a))%3)mask|=1<<i;});
+ if(!mask)throw Error("uncovered option");
+ need.set(mask,Math.max(t,need.get(mask)??0));
+}
+const costs=T.map(({first})=>{
+ const X=[...need].filter(([,t])=>t>first);
+ let opt=Infinity;
+ for(let m=0;m<(1<<bank.length);m++)if(X.every(([q])=>q&m))opt=Math.min(opt,m.toString(2).replace(/0/g,"").length);
+ return opt;
+});
+if(String(costs)!=="14,13,11,8,7,7,6,5,3,2,0")throw Error("deletion staircase");
+```
