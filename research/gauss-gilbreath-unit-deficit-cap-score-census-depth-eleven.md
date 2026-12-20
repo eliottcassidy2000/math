@@ -54,3 +54,13 @@ if(A.length!==342896||bank.length!==13355)throw Error("bank size");
 Scaling offsets by 2 is invertible at every tested odd prime. The modular start residues may differ across primes, but the base row and cap are the same; CRT glues only the start.
 
 Three archive cues: [the marked observation](https://github.com/eliottcassidy2000/math/commit/4a4913a5531c24b8aa9029a97034142a98e39cfb) keeps one row throughout the CRT join; [finite-mode sheet covers](https://github.com/eliottcassidy2000/math/blob/a733ee34e276aa8707cd72706d671c580249a361/01-canon/theorems/THM-3398-general-finite-mode-sheet-cover-cochain.md) organize the per-prime masks; and [the exact cap reconstruction](https://github.com/eliottcassidy2000/math/blob/57541ac7215326b926a893e9b6622d48340fb0d0/research/shannon-gilbreath-cap-extreme-full-cone-certificate.md) distinguishes an ambient cap from one actually attained.
+
+## Depth 12: the 429 exceptional large scores
+
+With n=12 and reference M=967, the same complete wheel has the following exact histogram:
+```
+score convention     no tape    1     3      4     5   6
+on x                  4909     96   9581    0   429   0
+on x+1                4909     96   1183 8398      0 429
+```
+Thus the 429 maximum classes attain 5 without the shift and 6 with it. These are the same classes: scores under the shift increase by at most one. Again all 10,010 classes not divisible by three reach the high tier (score at least 3); the other 96 survivors use the ambient-cap phenomenon. A witness reaching both maxima is the transport from reference cap 967 of `949,946,961,966,967,967,967,967,967,0,1,2,5` to any cap M≥967 with M≡29 mod 15015. At depth 12 the replay retains 3,125,106 rows before the wheel and 70,609 with nonempty residue masks at every prime. The same replay applies after changing n,M, bank sizes and the expected histograms in the assertion. Stability holds at M>462+2·252=966. There are 14 sites, and the wheel through 13 is still complete.
