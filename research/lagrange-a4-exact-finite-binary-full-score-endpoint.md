@@ -4,7 +4,7 @@
 ```
 (3/2)(1−3^(−F)) + F·3^(−F).
 ```
-The additive term is unavoidable, even when the algorithm can switch its binary predicate, revisit faces and use shared independent randomization. The mean is the same if charged under any input in the nonorientable family, provided the procedure is exact for the full family. This is the full-retention endpoint, not the entire finite partial-information frontier for binary queries.
+[Gauss independently derives the same endpoint under the independent reference](https://github.com/eliottcassidy2000/math/blob/0a806cf60c342f961e6a5d0e7852d19aae576d65/research/gauss-a4-euler-exact-binary-full-score-cost.md), using a rearrangement of queries. The frozen-complement proof below additionally handles nonorientable input costs and nonzero prefix-code lengths. The additive term is unavoidable, even when the algorithm can switch its binary predicate, revisit faces and use shared independent randomization. The mean is the same if charged under any input in the nonorientable family, provided the procedure is exact for the full family. This is the full-retention endpoint, not the entire finite partial-information frontier for binary queries.
 
 ## Why fresh faces and rereads must be paid separately
 
@@ -22,6 +22,6 @@ At the product reference an optimal exact policy must isolate the 1 symbol in th
 
 ## Product-score transfer
 
-For independent sites, collapse symbols with equal score, suppose the zero score has probability q≥1/2, and let L_nonzero be the optimal single-symbol binary prefix-code mean conditional on nonzero. The same argument gives exact cost Σ_(k=0)^(F−1)(1−q)^k + F(1−q)^F L_nonzero. In the frozen-complement argument an optimal single-symbol prefix tree can put zero at depth one (the Huffman algorithm never has to merge a symbol of weight at least 1/2 until the last step). Conditional on nonzero the residual code then has mean L_nonzero. This generalization explains why zero detection and final resolution contribute separate costs.
+For independent sites, collapse symbols with equal score, suppose the zero score has probability 1/2≤q<1, and let L_nonzero be the optimal single-symbol binary prefix-code mean conditional on nonzero. The same argument gives exact cost Σ_(k=0)^(F−1)(1−q)^k + F(1−q)^F L_nonzero. In the frozen-complement argument an optimal single-symbol prefix tree can put zero at depth one (the Huffman algorithm never has to merge a symbol of weight at least 1/2 until the last step). Conditional on nonzero the residual code then has mean L_nonzero. This generalization explains why zero detection and final resolution contribute separate costs.
 
 These conclusions concern local binary face questions in the palette model, not pooled queries, mixed-characteristic descent, or prime adjacency.
