@@ -12,7 +12,7 @@ This follows from |x_t−u_t|; once x_t≤1, the excess stays zero. If the raw p
 
 If raw parity is not fixed, keep the entrance height tied to its own predecessor bit stream. More precisely, maximize H_ω−1−Σω_t over the attainable bit histories ω, where H_ω is the maximum entrance height on that history, and take the positive part. A separately maximized entrance height and separately least toll are not an exact rule in that setting.
 
-**Regression.** With starting prime 3, tests at 3 and 5, and bands ({1},{3,5},{4,6},{3,5},{7,9},{2}), exactly two linked completions remain. Their length-five prefixes agree at row two on (1,0,1); the new right edges have heights 3 and 1. Two common toll bits of value 1 give first binary row 4. This model is wheel-compatible, not a claim about consecutive primes. The independently terminated family is different: bands ({2},{3,5}) allow (2,3) and (2,5), with common deadline 2 if the empty row counts as binary. Adding a final singleton band {2} kills the second path at candidate position 21; the remaining (2,3,2) is already binary at row 1. Thus projection from an agreed final horizon is essential for a sharp monotone prefix frontier. This is separate from [online acquisition without future pruning](https://github.com/eliottcassidy2000/math/blob/72e13fafadbc56af496aebe139267324c7b8b843/research/shannon-gilbreath-same-nine-prime-wheel-doubles-prefix-binary-134.md).
+**Regression.** With starting prime 3, tests at 3 and 5, and bands ({1},{3,5},{4,6},{3,5},{7,9},{2}), exactly two linked completions remain. Their length-five prefixes agree at row two on (1,0,1); the new right edges have heights 3 and 1. Two common toll bits of value 1 give first binary row 4. This model is wheel-compatible, not a claim about consecutive primes. The independently terminated family is different: bands ({2},{3,5}) allow (2,3) and (2,5), with common deadline 2 if the empty row counts as binary. Adding a final singleton band {2} kills the second path at candidate position 21; the remaining (2,3,2) is already binary at row 1. Thus projection from an agreed final horizon is essential for a sharp monotone prefix frontier. This is separate from [online acquisition without future pruning](https://github.com/eliottcassidy2000/math/blob/a7dbf8f567c118b9b16f8c6bcfb00e721f47ee5f/research/shannon-gilbreath-online-wheel-stream-open-path-register-million-prefix.md).
 
 ## Two-million lower bound for the repaired panel
 
@@ -121,4 +121,26 @@ function run(N=1048576,D=146){
 const a=run(2097152,161);
 if(a.end!==34136077||a.cnt!==348991||a.hits.length!==6)throw Error(a);
 console.log(a);
+```
+
+## Longer replay of the six witnesses
+
+Their individual first fully binary rows are **164, 169, 184, 170, 170, 176**, in table order. Thus **184 is sharp for the whole two-edit family under the old panel**, not just a bound of 162 or a claim about how long the displayed cells can last. Every other admissible two-edit excursion had already rejoined by 161. A wide local window suffices for the longer check; outside each edited cone the original row is already binary from 161 onward.
+
+```js
+const r=new Function("H",`const N=2097152,D=240,F=new Uint8Array(36000001),p=[];
+for(let i=3;p.length<N+1;i+=2)if(!F[i]){p.push(i);for(let j=i*i;j<F.length;j+=2*i)F[j]=1;}
+const records=H.map(({j,k,d})=>{
+ let x=Uint8Array.from(p.slice(j-D,k+D+2),(y,i)=>i?(y-p[j-D+i-1])/2:0).slice(1),y=x.slice();y[D]+=d;y[D+k-j]-=d;
+ let death=null,binary=null,last=[];
+ for(let r=0;r<=D;r++){
+   if(!y.some(q=>q>1)&&binary===null)binary=r;
+   if(x.every((q,i)=>q===y[i])){death=r;break;}
+   if(r>=161)last.push([r,Math.max(...y)]);
+   x=x.slice(1).map((v,i)=>Math.abs(v-x[i]));y=y.slice(1).map((v,i)=>Math.abs(v-y[i]));
+ }
+ return {j,k,binary,death,latest:last.slice(-3)};
+});return records;`)([{"j":1094423,"k":1094424,"d":-2},{"j":1319932,"k":1319935,"d":-2},{"j":1319942,"k":1319943,"d":2},{"j":1319942,"k":1319945,"d":2},{"j":1319942,"k":1319946,"d":2},{"j":1319944,"k":1319945,"d":2}]);
+if(r.map(v=>v.binary).join()!=="164,169,184,170,170,176")throw Error(r);
+console.log(r);
 ```
