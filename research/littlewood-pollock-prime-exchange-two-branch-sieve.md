@@ -1,0 +1,15 @@
+# The two diagonal Pollock prime branches have different sieve dimensions
+
+The [two-branch dictionary](https://github.com/eliottcassidy2000/math/blob/059cc4e433bb33ccc8bbd6ca35d7f0b7e0b830ac/research/heraclitus-pollock-hexagonal-diagonal-shift-two-prime-branches.md) expresses unit-shift prime corrections as P=4n−1 with n an Eisenstein norm, and long-shift prime corrections as P=2n+1 with both n and n+1 Eisenstein norms (up to exclusions that can only reduce the counts). Unconditionally, for prime corrections at most X, the two branches satisfy respectively
+`
+O(X/(log X)^(3/2))      and      O(X/(log X)^2).
+`
+Without the primality condition, the neighboring Eisenstein norm pairs n,n+1≤X number O(X/log X). These are upper bounds, not asymptotics, and do not assert infinitely many prime corrections in either family.
+
+For a sieving prime p≥5, work uniformly modulo p². In the long branch a prime value of 2n+1 excludes its root mod p, a total of p residues mod p². If p≡2 mod 3, the norm test also excludes v_p(n)=1 and v_p(n+1)=1. Each has p−1 residues, and the three families lie in distinct classes mod p. Thus the excluded density is g(p)=1/p plus 2(p−1)/p² at inert primes, with no other contribution. For the unit branch replace the linear form by 4n−1 and use only the one norm: the same argument gives g(p)=1/p plus (p−1)/p² at inert primes. For neighboring norms without primality omit 1/p. Terms where the prime value equals a sieving prime cost only O(z), if z is the sieve cutoff. Ignoring p=2 and 3 safely enlarges all sets. The product ∏_(p≤z)(1−g(p)) therefore has orders (log z)^(-2), (log z)^(-3/2), and (log z)^(-1), respectively, using Mertens in the two classes mod 3.
+
+Here the passage to unbounded n uses square moduli, not a heuristic independence assumption. For squarefree d the CRT counts simultaneous forbidden conditions with main density g(d) and error O(ν(d)), with ν(d)≤3^ω(d)d≤d². Apply the [Selberg quadratic upper-bound sieve](https://kskedlaya.org/ant/chap-selberg2.html) with support d≤R=X^(1/20). In its standard weights the absolute coefficients are bounded by ∏_(p|d)(1−g(p))^(-1)≤d. Thus expanding the square, the total arithmetic remainder is at most O(R^8), using lcm(d,e)≤R²; crude bounds suffice.
+
+For completeness the Selberg normalizer H(R)=Σ_(d≤R)∏_(p|d)g(p)/(1−g(p)) has the required size without a lower-bound sieve. Restrict its prime set to p≤z=R^ε with a fixed sufficiently small ε. The whole product is ∏_(p≤z)(1−g(p))^(-1). In the associated weighted squarefree distribution the inclusion probability of p is g(p), hence the mean log d is Σ_(p≤z)g(p)log p=O(log z). Taking ε small makes the mass with d>R at most one half by Markov's inequality. Therefore H(R) is at least half of that product, giving the three exponents above. The constants ε and the omitted small primes can be fixed uniformly.
+
+The additional half or whole logarithmic loss comes from named inert-prime valuation-one slots, not from correlation estimates for prime signs or from a claim that a local exchange covers a Pollock summand target.
