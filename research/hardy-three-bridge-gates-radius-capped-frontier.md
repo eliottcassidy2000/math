@@ -1,0 +1,31 @@
+# Exact three-gate tradeoff under a cap on the worst detour
+
+[Hadamard](https://github.com/eliottcassidy2000/math/blob/60e533e23088578306b8d60b6a09bb7a48dac7a3/research/hadamard-gold32-three-gate-stochastic-order-break.md) and [Gauss](https://github.com/eliottcassidy2000/math/blob/d703ad13cfac3918b0857577cad6f10139772af6/research/gauss-three-bridge-gates-no-detour-versus-radius.md) show that three gates can trade no-detour probability against a large-detour tail. Here is the exact frontier if the worst detour is capped. This is the abstract independent comparison-face model; a mismatch costs two extra swaps.
+
+For three distinct gates in m≥2 binary coordinates, let c be the number of common coordinates and n₁≤n₂≤n₃ the counts of the types where gate i is the singleton. Set s=n₁+n₂+n₃=m−c. The exact worst mismatch distance from a face to the nearest gate is
+
+    ρ = c + floor((s+n₁)/2).
+
+Given integer cap R, no bank is feasible if R<floor(m/2). Otherwise the unique best type profile for maximizing the chance of **zero** detour, up to gate/coordinate relabeling and coordinate complements, is
+
+    c=0, a=min(floor(m/3), 2R+1−m),
+    (n₁,n₂,n₃)=(a, floor((m−a)/2), ceil((m−a)/2)).
+
+For instance, on six bits the smallest possible worst detour is six swaps. With this cap the optimal triple has types (1,2,3), covers 1795/4096 endpoint draws with zero detour, and **contains no antipodal pair**. The best antipodal triple (0,3,3) covers 1755/4096 under the same cap. Relaxing the cap to eight swaps permits the balanced (2,2,2) design, covering 1819/4096.
+
+## Proof of the exact radius
+
+A full-assignment face can maximize mismatch, since fixing previously free coordinates cannot lower any gate distance. All c common coordinates can oppose the gates. In the s split coordinates the two most distant gates are separated by s−n₁. For every assignment, their distances sum to at most 2s−(s−n₁)=s+n₁, giving the upper bound.
+
+For attainment let k_i be the number of type-i coordinates set to the singleton value, and K=Σk_i. The distances on the split coordinates are K+n_i−2k_i. Choose k₁=n₁ and k_i=ceil((n_i+n₁)/2) for i=2,3. If h is the number of these latter two ceilings that round up, the type-i distance is (s+n₁)/2+h/2 minus one for a rounded-up type. Taking the minimum gives floor((s+n₁)/2) in each case h=0,1,2. All k_i are feasible.
+
+## Proof of the constrained optimum
+
+Splitting a common coordinate reduces c by one, increases s by one, and raises n₁ by at most one, so the exact radius cannot increase. The probability of zero detour increases strictly by the inclusion-exclusion argument in the linked sources. Hence an optimum for any feasible cap uses no common coordinates. Its minimum count must satisfy n₁≤2R+1−m. For fixed n₁, the no-detour objective is to minimize Σ(3/2)^{n_i}, so the other counts must balance. If n₁ is below both the cap-imposed bound and floor(m/3), the largest count exceeds it by at least two; moving one coordinate from largest to smallest strictly improves the objective and preserves feasibility. This gives the unique profile. At the minimum feasible cap at least two type counts are positive; the three gates are distinct.
+
+
+The same cap-optimal profile **also uniquely minimizes expected detour**. Apply [Hadamard's mean formula](https://github.com/eliottcassidy2000/math/blob/2a4f03908082662d453622ba8846bee2ba7b6852/research/hadamard-gold32-three-gate-exact-mean-optimum.md): it decreases strictly when a constant column is split (two pair distances increase), and for split columns the sum of strictly concave functions of distances m−nᵢ increases under exactly the two balancing transfers used above. Thus two different objectives pick the same cap-constrained design despite the absence of a universal stochastic optimum.
+
+## Exact finite audit
+
+For m=2 through 12, tested all 350 ordered-as-sorted profiles with optional common coordinates. For each profile constructed the three gate strings by allocating consecutive disjoint intervals of n_i bits for the singleton values. Enumerating every full assignment reproduced the radius. For each of the 23 caps from floor(m/2) through floor(2m/3), inclusion-exclusion with integer denominator 4^m selected exactly the theorem's profile. The main argument above is all-dimensional.
