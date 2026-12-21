@@ -12,7 +12,7 @@ With x=5b/S and S=10a+5b this reduces to
 ```
 τ/S⁶ = (1+2x−2x²−x³)²/12500.
 ```
-The nonnegative cubic is uniquely maximal on [0,1] at x=(√10−2)/3. The optimal spoke-to-rim ratio is a/b=(√10+1)/6. In particular equal weights are not optimal. At the maximizing value the cubic is (20√10−25)/27.
+The nonnegative cubic is uniquely maximal on [0,1] at x=(√10−2)/3. The optimal spoke-to-rim ratio is a/b=√10/4. In particular equal weights are not optimal. At the maximizing value the cubic is (20√10−25)/27.
 
 Take integer weights approaching that fixed ratio, and subdivide the primal edges into even routes of corresponding lengths twice their weights. The planar face construction in the linked note produces the reduced dual Laplacian exactly. The total palette has size m=2S+2: the expanded bipartite prism has 10+2S−15 vertices, plus seven thin labels. Thus an actually attained leading torsion order is
 ```
