@@ -4,7 +4,7 @@ This links the [27/125 norm shells](gauss-moore-pollock-27-125-orthogonal-shells
 
 ## One seam, three cap geometries
 
-In [0,m]^3, the planes x+y+z=m,2m cut off reflected tetrahedra and leave a regular octahedron, whose vertices are the binary weight-one and weight-two points scaled by m. Assign the planes to the middle when counting integer sites. By stars-and-bars each cap has binomial(m+2,3) points (sum at most m−1 at the bottom); the remaining count is (m+1)^3−2 binomial(m+2,3). This gives 4|19|4 and 20|85|20. The continuous caps are right tetrahedra, not regular ones.
+In [0,m]^3, the planes x+y+z=m,2m cut off reflected tetrahedra and leave a combinatorial octahedron, whose vertices are the binary weight-one and weight-two points scaled by m. Assign the planes to the middle when counting integer sites. By stars-and-bars each cap has binomial(m+2,3) points (sum at most m−1 at the bottom); the remaining count is (m+1)^3−2 binomial(m+2,3). This gives 4|19|4 and 20|85|20. In the ordinary cubic metric the caps are right tetrahedra and the slab edges have two lengths. In the FCC primitive-cell metric I+J all edges of the slab and both tetrahedra have equal length, as Riemann pointed out. The cap comparisons below instead use the ordinary Euclidean metric in each stated Voronoi cell.
 
 For comparison center all cells and write s=x+y+z. The cube C is |x_i|<=1; the rhombic dodecahedron R is |x_i|+|x_j|<=1 for all pairs; the truncated octahedron T is |x_i|<=1 and sum |x_i|<=3/2. These are coordinate versions of the cubic, FCC, and BCC Voronoi cells (see [Conway–Sloane](https://neilsloane.com/doc/fedorov.pdf)). All have the same signed coordinate permutations. In all three, preserving the nominated unoriented body diagonal gives H=S3 × C2: a permutation of coordinates and simultaneous sign change. The two factors track tangential permutations and cap swap separately. A W-equivariant radial map between the cells can keep the body diagonal, but need not preserve flat caps.
 
@@ -18,7 +18,7 @@ For C write x_i=1-u_i, then sum u_i<=delta. For R write u_i=1-(x_j+x_k); these a
 
 ## A natural set of five tournament types
 
-Take exactly the decomposable, nontransitive tournaments on five vertices. A tournament's strongly connected components have a total order, and converse reverses this word and takes the converse of every component. A nonsingleton component has size at least three. Hence there are exactly these words:
+Independently observed by Lagrange in the seminar: take exactly the decomposable, nontransitive tournaments on five vertices. A tournament's strongly connected components have a total order, and converse reverses this word and takes the converse of every component. A nonsingleton component has size at least three. Hence there are exactly these words:
 
     1|3|1                      fixed
     3|1|1  <-->  1|1|3          a pair
