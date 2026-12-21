@@ -52,3 +52,9 @@ for(let v=0;v<4096;v++){
 }
 if(JSON.stringify(ct)!=='{"1":1,"15":3,"16":9,"210":1,"240":9,"256":6}')throw Error("bad orbit table");
 ```
+
+## The larger six-copy symmetry merges the 29 orbits to five
+
+[Euler's exact six-copy splitting](https://github.com/eliottcassidy2000/math/commit/a5d76a6c080054d4880fd38857a94a527e8e5ba1) identifies the active 12-bit center with W⊗F₂⁶ and provides the full GL₆ mixing action, acting trivially on the inactive center. [The rank-one correction](https://github.com/eliottcassidy2000/math/commit/e6f9311ad6b413741d2a303004b72fbc9d9a9a6a) allows m=1 for both descriptions. The GL₆ orbit invariant is now only the total image in the *named* W. Thus the five orbit sizes per inactive assignment are 1, 63, 63, 63, 3906. In particular a span exchange can merge smaller orbits without changing the common fixed-center rank.
+
+The previous Γ inside GL₆ consists exactly of the matrices which preserve a specified 4-plane E and induce the identity on F₂⁶/E. Here E is recovered as [Γ,F₂⁶], so its linear normalizer inside GL₆ is precisely the parabolic preserving E. Conversely each such matrix normalizes the kernel of the quotient action. The normalizer has quotient GL₂(2) of order six over Γ, and the GL₆-conjugacy class consists of exactly 651 visible subgroups, one per 4-plane, since (63·62)/(3·2)=651. Their intersection is trivial: an element in the intersection induces the identity modulo every 4-plane, and the intersection of these planes is zero. This gives an explicit quantitative failure of characteristicity for the *old visible subgroup*, not a decision about the status of the larger six-copy translation block or the characteristic envelope.
