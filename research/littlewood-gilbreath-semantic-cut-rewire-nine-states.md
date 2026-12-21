@@ -47,3 +47,59 @@ for(let i=0;i<A.length;i++)for(let j=0;j<B.length;j++){
 }
 if(single.size!==13||forced.size!==11)throw Error("not tight");
 ```
+
+## How many states must actually be rebuilt?
+
+[An independent calculation](https://github.com/eliottcassidy2000/math/blob/a6e0b7955b168da9dfdb567e8a985c0913137491/research/gilbreath-cut-boolean-rank-nine-vs-eleven.md) found the same nine-versus-eleven separation. The intermediate budget has its own exact frontier. Give each reused state (or allowed merged block) cost zero for the fresh-state budget but cost one toward total width. Let any fresh rectangle cost one in both budgets. The exact minimum total widths are:
+
+| Maximum fresh states | Reuse without merges | Reuse with safe merges |
+| ---: | ---: | ---: |
+| 0 | 13 | 11 |
+| 1 | 12 | 10 |
+| 2 | 11 | 10 |
+| 3 | 10 | 10 |
+| 4 | 10 | 10 |
+| 5 | 10 | 9 |
+| 6 | 9 | 9 |
+
+Thus nine total cuts need **six** newly built states when old states must be reused intact, or **five** when merges are allowed. Width ten needs three or one, respectively. For the merge version it suffices to include the eleven blocks of the coarsest safe partition: any subset of a block has a smaller rectangle and can be replaced by the full block. Since those blocks are pairwise disjoint, this cannot cause a reuse collision. For a fresh rectangle extend to a maximal compatible rectangle, which never increases either cost. There are twenty-five maximal fresh rectangles here.
+
+The two-budget set-cover proof is exact. Number the 52 accepted pairs and make every allowed rectangle into a coverage mask. For a budget (t,f) and current mask M, choose any uncovered pair and branch on each allowed rectangle covering it. Decrement t and, for a newly constructed rectangle, also f. A discarded branch either exceeds a budget or cannot cover the selected pair; every feasible cover contains at least one member of the branch list. Memoize by (M,t,f). For the tested cut the following independent code can be appended to the fixture verification; it exhausts every budget in the table, not only the displayed successes.
+
+~~~js
+const n=A.length,m=B.length;
+const S=A.map(a=>B.reduce((s,b,j)=>s|((a&b)?1<<j:0),0));
+const E=[];for(let i=0;i<n;i++)for(let j=0;j<m;j++)if(ok(i,j))E.push([i,j]);
+const ALL=(1n<<BigInt(E.length))-1n;
+const cov=(i,j)=>E.reduce((z,[u,v],k)=>(i>>u&1)&&(j>>v&1)?z|1n<<BigInt(k):z,0n);
+const free=[];
+for(let j=1;j<1<<m;j++){
+ let mask=0,closure=(1<<m)-1;
+ for(let i=0;i<n;i++)if((S[i]&j)===j){mask|=1<<i;closure&=S[i];}
+ if(mask&&closure===j)free.push(cov(mask,j));
+}
+if(free.length!==25)throw Error("fresh rectangles");
+const expand=g=>cov(A.reduce((v,w,i)=>v|((w&g)?1<<i:0),0),B.reduce((v,w,i)=>v|((w&g)?1<<i:0),0));
+for(const [old,expected] of [
+ [Array.from({length:14},(_,i)=>1<<i),[13,12,11,10,10,10,9]],
+ [G,[11,10,10,10,10,9,9]]
+]){
+ const list=old.map(g=>[expand(g),0]).concat(free.map(g=>[g,1]));
+ const at=E.map((_,i)=>list.filter(([g])=>(g>>BigInt(i))&1n));
+ for(let f=0;f<expected.length;f++){
+  const memo=new Set();
+  function can(s,t,b){
+   if(s===ALL)return true;
+   if(t<=0)return false;
+   const key=s+"."+t+"."+b;if(memo.has(key))return false;memo.add(key);
+   let next=null;
+   for(let j=0;j<E.length;j++)if(!((s>>BigInt(j))&1n)){
+    const choices=at[j].filter(([,z])=>z<=b);
+    if(!next||choices.length<next.length)next=choices;
+   }
+   return next.some(([g,z])=>can(s|g,t-1,b-z));
+  }
+  if(can(0n,expected[f]-1,f)||!can(0n,expected[f],f))throw Error("frontier "+f);
+ }
+}
+~~~
