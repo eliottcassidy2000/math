@@ -42,3 +42,20 @@ if(String(zeros)!=="20,21")throw Error("q127 zeros");
 ```
 
 The [CRT trace construction](https://github.com/eliottcassidy2000/math/blob/d4977fade5f4df8070567ec5618bfab79d39c8d1/research/cauchy-gilbreath-odd-sparse-crt-trace-cycles.md) supplies the base autocorrelation. The [marked arithmetic tensor](https://github.com/eliottcassidy2000/math/blob/f09153776de0e061a213953250e9bf752b50e83c/research/weil-odd-prime-gilbreath-two-apex-lucas-carry-tensor.md) motivates retaining the common residue index rather than splitting the taps independently. The [tap law](https://github.com/eliottcassidy2000/math/blob/26a206a25348efdd1ddb3fbdc3ad2a518e82a831/research/lagrange-gilbreath-trace-clock-tap-law-and-width-reentry.md) records phase survival at an individual boundary; the present interpolation instead excludes every phase jointly. The argument is reusable for other fixed odd-factor bases that pass their own table tests. None of it asserts prime-gap realization.
+
+## An unbounded family even when the raw moment test fails
+
+The same argument, with a run repair, also proves first re-entry at 2P−1 for **(7,31,127,2^d−1)** whenever **d≥17** and **gcd(d,105)=1**. Now Q=27,559, the three-factor degrees sum to 15, and the fixed base table gives
+```
+min_(1<=a<=13780) [Q M(a)+(Q−1)a²−Q²a] = 27,558
+Q max V = 6,109,523,033,152
+min_(2<=r<=Q+1) [r(r+Q−1)−M(r)] = −82,824.
+```
+Negative short-case excess occurs only at 794 widths, all between 134 and 927. These constants are obtained by the same eight-term divisor formula with factors [7,31,127]. Changing a short-case width by +Q increases its excess by more than 82,824 (indeed the contribution from the linear term alone is Q(Q−1)), so no other residue representatives fail. For r≥q the interpolation bound is strictly positive because q≥2^17−1>17,193, the threshold given by 3(Q−1)q²>4 Q max V.
+
+It remains to exclude widths P+r and 2P−r for the short-case r with negative excess. Put D=d+15.
+
+* If r≤D, choose the signs of the fourth clock on the first min(d,r) positions to agree **or** disagree with the base, as desired. Every nonzero binary word of length d is available as a consecutive state of a primitive binary trace clock of degree d. For either choice choose a base phase that makes the initial prescribed q-bit nonzero (both base signs occur); if fewer than d bits are prescribed, extend to a nonzero d-bit word. The agreeing window then has sum ≥2 min(d,r)−r, and the disagreeing window has sum ≤−(2 min(d,r)−r). This quantity is at least two, since r≥134, r≤d+15 and d≥17. Thus some length-r sum is negative, excluding P+r, and some is >1, excluding 2P−r.
+* If r≥D+1, use the [forbidden negative run](https://github.com/eliottcassidy2000/math/blob/037df2f8148fc4f21b6d6ea0cfbac0ecc28ff084/research/nemenyi-gilbreath-four-factor-trace-clock-reentry-moment-repair.md). The entire four-factor recurrence has degree D and its recurrence polynomial takes value 1 at 1. The correction to the allowed moment at complementary length L is 2 floor(L/(D+1))(P−L). For L=r it is ≥P because r≤P/2; for L=P−r it is at least 2(D+1)floor(P/(2(D+1))) > P−2(D+1). Both are greater than 82,824 for d≥17. Thus the same negative excess fails both width tests.
+
+This extends the difficult fixed tuple without requiring a false nonnegative-moment claim for all four-factor widths. The short window can be forced directly from a primitive state when its degree is large, and the recurrence forbids enough negatives when the window is longer.
