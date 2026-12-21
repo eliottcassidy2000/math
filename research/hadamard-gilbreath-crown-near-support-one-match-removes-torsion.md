@@ -26,3 +26,9 @@ When t>=1 each truncated function has its first two values zero. The affine test
 For t=0, the full marginals have equal mass v and first-moment sum Kv. Exactly as in the strict three-color case, the common-affine description gives rank mK in every characteristic and saturation of the marginal image. The invisible marginal at modulus ℓ has F_i(s)=lambda*s and v=K*lambda. Its moment condition is D*lambda=0 mod ℓ, where D=mK(K+1)/2−K². That is the only possible nonunit invariant, with the displayed valuation at every prime.
 
 The relaxed support rule is a finite matching model. It neither changes the actual crown arithmetic transfer nor proves a statement about prime gaps.
+
+## Even one relaxed color suffices
+
+Let each color i have its own allowance t_i in [0,K]. A pairing obeying all allowances exists iff a_i+b_i<=K+t_i for every i. To see sufficiency, if there is no positive excess a_i+b_i−K, use a zero-diagonal matching. Otherwise there is exactly one excess color i. A maximum zero-diagonal partial matching leaves precisely d=a_i+b_i−K sites unmatched per shore, and all unmatched sites on both shores must have color i by the single-color deficit. Complete those d pairs without touching any other color's allowance.
+
+Thus the same complement sum uses one threshold t_i per coordinate. If **at least one** t_i is positive, the common affine slope must vanish because that coordinate's function vanishes at both 0 and 1, even though other coordinates may only vanish at 0. Both maps are still saturated over every field. There are exactly 1+sum_i (K−t_i) unit Smith factors. In particular relaxing just one specific color by one removes the **entire torsion without decreasing the rational rank**: there are still mK nonzero factors. Relaxing one match in an unspecified color instead loses m−1 dimensions, as in the main theorem.
