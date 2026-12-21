@@ -31,7 +31,7 @@ Both are integral by Hamilton-path parity. The first four prefix words 10,100,1,
 ```
 For the first two take the triangle (increasing chain with reversed edge 2→0), and let u beat respectively no vertices and just vertex 2. For the next two take the four-vertex chain with reversed edge 3→0, and let u beat only vertex 0 or only vertex 2 respectively. Every one gives a strong tourney on each of the chosen prefixes. Thus the centered evaluation block is unimodular and the factorization proves rank four for the whole matrix. In particular there is no additional integral obstruction after centering in this **terminal** chart.
 
-For the raw chart the prefix vectors use (H,B,θ_0,θ_1) and their image lattice is defined by H≡θ_0+θ_1, B≡θ_1 mod 2. The raw terminal vectors (a,b,d_0,d_1) satisfy d_0≡0, b+d_1≡0 mod 2. The four displayed witnesses generate these respective lattices of index four (their coordinate changes from centered bases each have determinant four). The raw 4×4 evaluation block, after unimodular row changes, is
+For the raw chart the prefix vectors use (H,B,θ_0,θ_1) and their image lattice is defined by H≡θ_0+θ_1, B≡θ_1 mod 2. The raw terminal vectors (a,b,d_0,d_1) satisfy d_0≡0, b+d_1≡0 mod 2. The four displayed witnesses generate these respective lattices of index four (their coordinate changes from centered bases each have determinant four). The raw 4×4 evaluation block, after unimodular row and column changes, is
 ```
  5  5 11  9
 13  9 37 23
