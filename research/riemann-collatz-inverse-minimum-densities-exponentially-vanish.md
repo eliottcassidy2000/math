@@ -39,3 +39,20 @@ The first term is the optimized geometric lower-tail bound (take t=2(α−1)/α)
 On dyadic height shells the reciprocal sum is then O(1) with an absolute constant independent of seed and prefix length. So on a nonrepeating infinite orbit the additive correction converges, and the raw shortcut multiplier must tend to infinity. This is a necessary condition for divergence, not its exclusion.
 
 The exponent is the best from balancing these three bare estimates: for d≈c log₂X, their powers are 1−c(α−h), c h, and 1−c(α−β). For fixed α the best balance is h/(h+min(α−h,α−β)). At the crossing all three powers coincide. This is optimization of a bound, not a lower bound for actual orbit visitation.
+
+## A logarithmically shifted cutoff for the fixed-depth density itself
+
+For the fixed-depth densities (rather than the height-dependent count), choose
+```
+A0 = floor(αd + (log₂ d)/(2 h′(α))),
+h′(α) = log₂(α/(α−1)),
+```
+where h(α)=log₂3 as above. At totals near A0, Stirling's formula gives the low-budget contribution
+```
+O(d^(−1/2) · 2^(d h(A0/d)−A0)).
+```
+The geometric ratios of successive lower totals are bounded away from 1 uniformly for sufficiently large d, so this bounds the entire tail. The high-budget branch is O(3^d 2^(−A0)). Taylor expansion of h has bounded quadratic remainder there; writing A0=αd+s gives d h(A0/d)=d h(α)+s h′(α)+O((log d)²/d). The chosen shift cancels the square-root prefactor between the two bounds. Consequently
+```
+D_d = O(2^(-(α−log₂3)d) · d^(-1/(2 h′(α)))).
+```
+This refines the unshifted fixed-depth exponential estimate by an explicit polynomial factor. The height-adaptive count has a separate rounding error and uses a different shift, so the two polynomial improvements should not be identified.
