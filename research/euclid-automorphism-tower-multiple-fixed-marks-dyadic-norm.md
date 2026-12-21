@@ -8,7 +8,7 @@ For an input Jordan block of length l, write the correction's top output as
 ```
 Norm(f)(top) = Σ_(i=0)^(l−1) N^(q−1−i) f(D^i top).
 ```
-This is the upper-right block in the q-th power of [N f;0 D], or follows by expanding the cyclic norm. On an unmarked block all top outputs im N^(q−l) occur: just choose the value on the bottom vector. On a block with bottom in S, requiring f to kill that bottom gives im N^(q−l+1), also exact. In the unrestricted K, requiring the *norm output* to kill that bottom instead gives im N^(q−l)∩ker N^(l−1). Values on other vectors in the chain follow by applying N.
+This is the upper-right block in the q-th power of [N f;0 D], where f denotes the off-diagonal increment. If corrections are instead parametrized by (I+f)diag(A,R), replace f in the displayed formula by fR; this bijection preserves K₀ since R fixes S pointwise. On an unmarked block all top outputs im N^(q−l) occur: just choose the value on the bottom vector. On a block with bottom in S, requiring f to kill that bottom gives im N^(q−l+1), also exact. In the unrestricted K, requiring the *norm output* to kill that bottom instead gives im N^(q−l)∩ker N^(l−1). Values on other vectors in the chain follow by applying N.
 
 A Jordan basis can be adapted to S. The filtration Soc_j=ker D∩im D^(j−1) is spanned by the bottoms of blocks of length at least j. Choose a basis of S adapted to its intersections with this flag and extend it to a flag basis of the socle. Each new bottom of height j lifts to a length-j chain; the chains together are independent because their bottoms form a basis and their lengths sum to dim B. Thus the number of marked bottoms of length j is dim(S∩Soc_j)−dim(S∩Soc_(j+1)).
 
