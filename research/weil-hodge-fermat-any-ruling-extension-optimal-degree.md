@@ -1,0 +1,27 @@
+# Optimal Fermat degree for arbitrary marked ruling extensions
+
+On a complex Fermat fourfold, for any g≥1, finite abelian T, and t∈T/gT, one can mark the hyperplane square H and a sparse set of same-matching planes with saturation quotient T, so adjoining one ruling A realizes the prescribed marked extension
+```
+E=(Z⊕T)/<(g,t̃)> ,
+```
+where t̃ lifts t (the displayed relation fixes our sign convention). The least possible even Fermat degree is **Θ(sqrt(1+log(g|T|)))**, with absolute constants. This combines the [parity split/nonsplit examples](https://github.com/eliottcassidy2000/math/blob/aa497229bf40df4ca7905397405e67a73572db94/research/littlewood-fermat-ruling-saturation-nonsplit-parity-extension.md), the [general extension realization](https://github.com/eliottcassidy2000/math/blob/17d04a708c2d4068751aa1c16382b14d198d0542/research/cauchy-hodge-fermat-ruling-realizes-every-cyclic-extension.md), and [Hardy's optimal free-only bound](https://github.com/eliottcassidy2000/math/blob/3e28c34bc5ad0114d9d00d967df0f89f2f9e10e6/research/hardy-hodge-fermat-ruling-saturation-optimal-degree.md). The extra quantitative step is encoding **any torsion coordinate in binary**, before parity-preserving packing.
+
+## Cochains with logarithmic support
+
+By the [partite-complex presentation](https://github.com/eliottcassidy2000/math/blob/cc937edfcc128d2ee79b571f3e5b3b3a3776b445/research/littlewood-fermat-sparse-saturation-partite-complex-torsion.md), top integral cohomology is the plane quotient inside the saturated full same-matching lattice. Modulo H the ruling is the all-even indicator. Build top cohomology Z⊕T with (g,t̃) represented by a signed 0/1 cochain on O(1+log(g|T|)) attaching disks.
+
+**Free gadget.** Let L be the binary length of g. Use loops x₀,…,x_(L−1) in a path and relators z₀=x₀, zᵢ=xᵢ−2x_(i−1), z*=x_(L−1). The first L relators form an integral basis. The primitive top cycle has coefficient 1 at z* and −2^(L−1−i) at zᵢ, by substituting for x_(L−1). Assign cochain value −1 at zᵢ for each 1-bit of g and zero elsewhere. Its evaluation on the primitive generator is g.
+
+**Torsion factor.** For each cyclic summand Z/m of T use the [bounded-degree binary presentation](https://github.com/eliottcassidy2000/math/blob/f4c87d87159cae8b484570127d86617f651e85ac/research/euclid-hodge-fermat-sparse-saturation-optimal-degree.md): z₀=x₀−y₀; for later bits bᵢ, zᵢ=xᵢ−2x_(i−1)−bᵢy_(i−1), wᵢ=yᵢ−y_(i−1); finally z*=x_(L−1). Use the integral loop coordinates y₀,zᵢ,wᵢ. In these coordinates the terminal relator z* has coefficient m at y₀ and 2^(L−1−i) at zᵢ. This follows by substituting the recurrence; wᵢ can contribute additional coefficients but do not change those two lists. In the cohomology presentation the terminal unit cochain generates Z/m and the zᵢ-unit cochain is −2^(L−1−i) times it. A representative of the specified torsion coefficient between 0 and m−1 therefore requires only one signed flag per 1-bit, not that many copies of a generator.
+
+Take the disjoint union of these gadgets. The short relator walks use only neighboring path sites and boundedly many edges per site; realize each disk by the capped mapping cylinder of the binary presentation paper. In every cap choose a triangle with vertices private to that relator. After barycentric subdivision an original triangle has three flags of each orientation sign. For each selected disk, make the three phase labels in one private flag even, with the orientation giving the signed value, and make all other labels odd. Different private triangles have disjoint vertices and edges; hence no other all-even flags occur. The all-even indicator induces exactly the cellular cochain above.
+
+## Parity-preserving packing; matching lower bound
+
+Use the edge-packing lemma in the binary presentation paper. Add the prescribed parity to the bounded preliminary colors, then draw independent shades within each color. This preserves the separation of same-part vertices with a common neighbor. A collision of disjoint edges in the same two parts still has probability at most s⁻² for s shades, with dependency degree O(1+log(g|T|)). Thus s=O(sqrt(1+log(g|T|))) suffices. The packed top boundary changes only by row permutation and unused zero rows, and the packed phases preserve the all-even indicator on every unmarked top face. Padding to even degree costs at most a constant factor. The quotient outside the full same-matching lattice is free, so the ambient extra directions do not affect saturation.
+
+For any realization, the presentation with the ruling added has rows indexed by unmarked triangles and at most 3d²+1 columns (ridge relations plus the ruling). Each row has three incidence signs and at most one additional 1, so norm at most 2. The torsion order g|T| divides every nonzero maximal-rank minor, which is bounded by 2^(3d²+1) by Hadamard. This is the matching lower bound.
+
+## Exact loss on replacing a ruling by its difference
+
+The difference is 2A−m²H at degree 2m. It sends the marked extension class by multiplication by 2 from T/gT to T/(2g)T. Its kernel is precisely (T[2]+gT)/gT: 2x=2gy holds exactly when x−gy∈T[2]. For a cyclic summand Z/n this loses one bit iff 1≤v₂(n)≤v₂(g), and none otherwise. Hence arbitrary numbers of independent marked bits can disappear, but no odd-primary extension data disappear. This concerns marked extensions; unmarked abstract groups can lose additional information. The same argument for a multiple jA replaces T[2] by T[j].
