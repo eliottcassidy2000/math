@@ -1,0 +1,17 @@
+# The stationary inverse problem is a quotient dynamics
+
+Use the [public stationary inverse-fiber route](https://github.com/PrincipiaMathOrg/collatz/blob/main/agent-code/collatz-frontier/most_promising_approaches.md#stationary-inverse-fiber-extinction) and the exact [sparse stationary representative bound](https://github.com/eliottcassidy2000/math/blob/6d1f98ebde769fdcdaec8f9d5fe96939c5a65142/research/gauss-principia-collatz-stationary-inverse-set-power-saving.md). The sparse set carries a canonical dynamical map. In particular a divergent component requires a *two-sided* sequence of distinct stationary representatives, not just one exceptional integer.
+
+Let D be the positive odd integers coprime to 3 and U the accelerated odd map. It is onto D: for a target y choose the first parity-compatible inverse exponent a from {1,2}, and compare with a+2. Both inverses are positive odd integers and differ by x↦4x+1, so at least one is coprime to three.
+
+Define x∼y if U^r x=U^r y for some r≥0 with the same r on both sides. This is an equivalence relation, and let b(x) be the least positive element of its class in D. Then the stationary representatives in the one-per-fiber sieve are exactly the values b(x). Indeed a representative is least in every equal-depth fiber, and conversely a smaller element in its class would appear in a finite-depth fiber. Also the finite-depth minima for one fixed x decrease and eventually attain b(x), although there need not be a way to recognize the last improvement from a finite run.
+
+The map V induced by U on the equivalence classes is a permutation. It is onto since U is onto; if Ux∼Uy, then x∼y by adding one step to the witness. Its concrete representative version is
+```
+F(n)=b(U(n))       on stationary representatives n.
+```
+Each asynchronous component (allow different forward depths for its merger) corresponds to one orbit of V. If it contains a cycle of least period p, its V-orbit is exactly a p-cycle: each eventual phase contributes one class, and distinct cycle phases cannot synchronously merge. If it has no cycle, the V-orbit is a doubly infinite chain. In particular no two points U^j x for different j have the same stationary representative on a divergent trajectory; equality would give an actual repeated state after the same further depth. Surjectivity extends the chain in the opposite direction too.
+
+**Consequences.** Collatz on positive integers is equivalent to the stationary set in D being exactly {1}; every positive orbit reaches D after finitely many divisions and at most one odd update. A counterexample is therefore either a nontrivial cycle of F or an entire two-sided chain in the sparse representative set. Moreover if n_j names that chain then n_(j+1)≤U(n_j), but equality need not follow from the quotient construction. The descent step, when strict, is a later merger with a different path, not a step of the original trajectory. Applying the sparse count to n_j shows that both directions of a two-sided chain must eventually leave every fixed height window, even though F has no explicit elementary recurrence from the definition.
+
+This is analogous to the tournament dictionary's distinction between names and a symmetry quotient: merging two descriptions is legitimate only after keeping the phase mark (equal numbers of iterations). Asynchronous merger alone would collapse all phases of a cycle. The quotient is an exact reformulation, not a proof that no nontrivial cycles or two-sided chains remain.
