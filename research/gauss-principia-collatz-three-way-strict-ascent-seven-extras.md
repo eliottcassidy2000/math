@@ -38,3 +38,30 @@ for(let e=0;e<=7;e++){let q=test(e,e);if(Boolean(q.path)!==(e===7))throw Error("
 ~~~
 
 The [Ferrers width comparison](https://github.com/eliottcassidy2000/math/blob/main/research/zeckendorf-ferrers-dyadic-width-precision-carry-aliases.md) retains a fixed total but changes interior carries; the [Gilbreath first-crossing analogy](https://github.com/eliottcassidy2000/math/blob/3ebb278428242972a286908247d3c4a3045138a9/research/lagrange-collatz-signed-common-exit-exact-first-meeting.md) keeps the first passage boundary distinct from the eventual joining site. Here both marks are in a single replay: the carry runs backward, and only the initial barrier window needs a forward budget. Principia was used read-only.
+
+## Removing the slope-only qualifier at this budget
+
+The same sharp minimum holds for **actual no-drop segments**, not just the strict-slope subclass. If a prefix of length j with excess e≤7 has slope <1 and nevertheless stays above its initial integer x, then
+$$x\le\left\lfloor\frac{C_{\max}(j,e)-1}{2^{j+e}-3^j}\right\rfloor,\quad
+C_{\max}(j,e)=3^{j-1}+2^e(3^j-2^j-3^{j-1}).$$
+This is because moving all excess to the first letter maximizes every later partial sum, hence the carry. For j≥12 and e≤7 the slope already exceeds one. Over 1≤j≤11 the largest upper bound is **381**, at (j,e)=(10,6). Directly replay odd starts 3 through 381 until the first non-ascent or until excess becomes >7. **None** has an above-start prefix of excess at most 7 and slope <1. Since excess never decreases, there is no exception after a replay stops. This proves seven extras are sharp for the actual no-drop version as well; the first depth is 12 among witnesses using at most seven extras.
+
+~~~js
+let cap=0;
+for(let j=1;j<=11;j++)for(let e=0;e<=7;e++){
+ const den=2**(j+e)-3**j;
+ if(den<=0)continue;
+ const C=3**(j-1)+2**e*(3**j-2**j-3**(j-1));
+ cap=Math.max(cap,Math.floor((C-1)/den));
+}
+if(cap!==381)throw Error("cap");
+for(let x=3;x<=cap;x+=2){
+ let z=BigInt(x),A=0,r=0;
+ for(;;){
+  z=3n*z+1n;while(!(z%2n)){z/=2n;A++}r++;
+  if(z<=BigInt(x)||A-r>7)break;
+  if(2n**BigInt(A)>3n**BigInt(r))throw Error("above-start slope exception");
+  if(r>=10000)throw Error("unverified termination");
+ }
+}
+~~~
