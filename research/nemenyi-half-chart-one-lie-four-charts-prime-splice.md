@@ -1,0 +1,23 @@
+# One wrong half-address chart: four charts suffice, except at depth two
+
+In [Euler's half-address bank](https://github.com/eliottcassidy2000/math/blob/16d0f07c67353849b7bf83fe765e3a2269c9f9ea/research/euler-two-half-charts-k4-erasure.md), two binary charts recover the full fractional register exactly when the union of their bottom perfect matchings is connected. Here an erroneous chart can report arbitrary values, without announcing the error. We recover exactly what all charts see; a separately faithful named leaf is still needed to resolve the common fractional shift.
+
+**Theorem.** For dyadic depths at least three, exactly **four** charts are necessary and sufficient to correct one arbitrary wrong chart. At depth two the answer is **five**, if repeated charts count as separate reports. At depth one the one-chart geometry can simply be reported three times.
+
+## Distance interpretation and the lower bounds
+
+Regard each chart's entire output (root sum and node differences modulo integers) as one symbol, with inputs identified if their outputs agree in the full atlas. The distance of a chart bank is at least $d$ iff every deletion of at most $d-1$ charts leaves a connected sibling graph. Indeed, two inputs agree on a subbank precisely when their difference lies in its integrality kernel. The connected subbank has exactly the full-atlas kernel. For a disconnected subbank, assigning $1/2$ on one connected component and zero elsewhere gives a difference invisible to that bank but visible to the full atlas. Two inputs with distance at most $2e+s$ can be confused with $e$ wrong reports and $s$ announced erasures, by erasing $s$ differing positions and splitting the remaining disagreements. Distance $2e+s+1$ suffices by nearest consistent decoding.
+
+At depth at least two no single chart connects all leaves, so correcting one wrong chart needs at least four. On four leaves there are only three bottom matchings. Four reports necessarily repeat one, and their repeated pair is disconnected. Five reports with multiplicities $2,2,1$ work, since every three reports include two distinct matchings. More generally on four leaves with repeats allowed the optimum for $e$ wrong reports and $s$ erasures is $\lceil 3(2e+s+1)/2\rceil$: the largest multiplicity must be at most the number of reports minus $2e+s+1$, and balancing the three multiplicities attains this.
+
+## The four-chart construction
+
+For an odd prime $p$, label $p+1$ vertices by $\mathbb F_p$ and $\infty$. Matching color $a$ pairs $\infty$ with $a$, and each $a+i$ with $a-i$. Any two colors form a Hamilton cycle. Indeed, a component not containing $\infty$ would be closed under their two reflections, hence under the nonzero translation obtained by composing them. It would contain all of $\mathbb F_p$, including the vertex matched to $\infty$, a contradiction. Deleting $\infty$ gives $p$ near-matchings on $p$ vertices whose pairwise unions are Hamilton paths between their unmatched vertices.
+
+Start with four colors on eight leaves ($p=7$). To gain four leaves, replace any one vertex by the five-vertex near-matching construction ($p=5$). Preserve four colors. In each color connect the old exterior edge to the corresponding unmatched vertex. For any two colors, the old Hamilton cycle has its single visit to the replaced vertex expanded into the Hamilton path in the gadget. Consequently every pair of colors still gives a spanning cycle. Iterating gives every size $8+4t$, in particular all dyadic sizes at least eight. Complete the upper levels arbitrarily. Any two good charts give the full register, yielding distance three for four charts. A decoder may glue every candidate pair, discard incompatible pairs, and keep the register agreeing with at least three reports; it is unique by the distance bound.
+
+This is the same local splice as Euler's three-color triangle, but using the five-way half chart rather than asserting that one can add one more color to K4.
+
+## A parity obstruction to the naive doubling alternative
+
+In a two-sheet edge lift of a bank, give each bottom edge a bit for whether it crosses the sheets. Let $b_i$ be the mod-two sum of these bits over color $i$. A spanning alternating cycle in colors $i,j$ lifts to a single spanning cycle iff $b_i+b_j=1$. With three or more colors these equalities cannot all hold: summing the three pair equations gives $0=1$ over $\mathbb F_2$. Thus the norm-compatible operation of duplicating coordinates is not the integral gluing that preserves pairwise chart connectivity. The five-vertex splice escapes exactly that parity obstruction instead of ignoring it.
