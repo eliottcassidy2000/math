@@ -1,4 +1,4 @@
-# The active-wheel density ratio has mean log 4/5
+# The log density ratio has mean 4/5
 
 [Lagrange's two-term Prouhet density](https://github.com/eliottcassidy2000/math/blob/b3fc10204c1f4e905c463d8fb7023bf9b6995a2c/research/lagrange-gilbreath-prouhet-drift-density-beyond-forced-primes.md) has the same asymptotic main terms whether zero drift is allowed at unforced primes or forbidden. The difference nevertheless has a nontrivial finite-scale law in average. Write ρ(m) for the full-period density among multiples of the forced product and ρ*(m) for the density with every relevant unforced prime active. Then
 ```
