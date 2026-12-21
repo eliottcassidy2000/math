@@ -29,3 +29,11 @@ quotas 2 then 1:  (2,6) then (4,8)
 So the increasing order is strictly worse on this actual synthetic bit tape even though it is always best in the pointwise optimistic ledger. The finite source can be shifted after any fixed launch time by padding; no consecutive-prime realization is asserted. A useful next comparison is testing highly nonuniform multisets in both directions on the fixed prime-derived source, rather than taking its sorted optimistic certificate as an actual schedule.
 
 The exchange also applies to generic grids with a nonnegative stopwatch that is nondecreasing in the row quota and the column index. It is the loss of dependence on the *starting tick* that permits sorting; the counterexample shows why reintroducing the actual source is not harmless.
+
+## A reproducible uneven candidate
+
+A two-block search suggested the multiset **71 quotas of 52, 13 of 95, and 34 of 96** (118 layers, total exactly 8,191). In sorted order it leaves **2,866** columns unexcluded: the optimistic final time at 2,866 is 4,692,364, and at 2,867 is 4,695,404. This is 20 columns beyond the nearly uniform 128-layer example above. These are exact arithmetic values *for this plan*, not a global optimum or an attainment by the prime-derived tape. To reproduce, run the `ceil` function in the [all-period replay](./hardy-gilbreath-pascal-all-periods-height-pipeline-ceilings.md):
+```js
+ceil([...Array(71).fill(52), ...Array(13).fill(95), ...Array(34).fill(96)])
+// [2866, 4692364, 4695404]
+```
