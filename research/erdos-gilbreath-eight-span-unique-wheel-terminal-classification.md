@@ -91,3 +91,69 @@ for(const exact of [false,true]){
 ```
 
 The wheel classification relies on the supplied endpoint span and on the prior finite certificate for the later prefixes. It neither identifies actual intermediate prime locations nor extrapolates to infinitely many starting primes.
+
+## Optimal fixed ranked bank for terminal safety
+
+Compare [Neményi's 16-test all-intermediate bank](https://github.com/eliottcassidy2000/math/blob/31331848e4919a53ff2d310a9ac740d42034a129/research/nemenyi-gilbreath-eight-gap-minimum-timed-wheel.md). For terminal-only safety the exact optimum is **12** ranked tests and there are **five** optimal banks, even allowing arbitrary primes. The same five work in both span models.
+
+The common ten tests, in (endpoint rank, divisor) notation, are
+```
+(1,3) (1,5) (2,3) (3,3) (3,5) (4,5) (5,5) (6,5) (7,3) (7,5).
+```
+Add (2,5) together with exactly one of (4,3), (4,23), (7,7), (7,11); or add (2,13) and (7,7). All exclude every bad terminal tape. The full bounded-span scan has 3,099 bad terminal tapes, 2,525 distinct arbitrary-prime ranked failure masks, and 205 inclusion-minimal masks. Fixing the last mark leaves 1,629 bad tapes, 1,363 masks, and 171 inclusion-minimal masks. A hitting-set search finds the same optimum in both.
+
+Append this reuse of the preceding replay's `rows` and `factors` to verify the ranked calculation. For speed it reuses one typed array per recursion level and materializes a ranked mask only at a bad terminal leaf.
+
+```js
+const wheel=[...new Set(rows.flatMap(({p,b})=>{
+ const z=[];for(let i=p+2;i<=b;i+=2)z.push(...factors(i));return z;
+}))].sort((a,b)=>a-b);
+const tags=Array.from({length:8},(_,i)=>wheel.map(p=>[i+1,p])).flat();
+const H=[new Set(),new Set()],raw=[0,0];
+for(const {p,b,E} of rows){
+ const n=(b-p)/2,A=Array.from({length:n},(_,i)=>factors(p+2*i+2));
+ const Ch=Array.from({length:9},()=>new Int16Array(E.length+8));
+ const picked=new Int16Array(8);Ch[0].set(E);
+ function rec(k,h,last){
+   const d=Ch[k],v=Ch[k+1],len=E.length+k;
+   for(let i=h;i<=n-(8-k);i++){
+     let t=i+1-last;v[0]=t;
+     for(let j=0;j<len;j++){t=Math.abs(t-d[j]);v[j+1]=t;}
+     picked[k]=i;
+     if(k<7)rec(k+1,i+1,i+1);
+     else if(t>1){
+       let mask=0n;
+       for(let r=0;r<8;r++)for(const q of A[picked[r]])
+         mask|=1n<<BigInt(r*wheel.length+wheel.indexOf(q));
+       H[0].add(mask);raw[0]++;
+       if(i===n-1){H[1].add(mask);raw[1]++;}
+     }
+   }
+ }
+ rec(0,0,0);
+}
+const pop=x=>{let n=0;for(;x;x&=x-1n)n++;return n;};
+function solve(S){
+ const reduced=[];
+ for(const x of [...S].sort((a,b)=>pop(a)-pop(b)))
+   if(!reduced.some(y=>(x&y)===y))reduced.push(x);
+ let best=slots+1,ans=new Set(),seen=new Set();
+ function recurse(B){
+   if(seen.has(B)||pop(B)>best)return;seen.add(B);
+   const x=reduced.find(y=>!(y&B));
+   if(x===undefined){
+     if(pop(B)<best){best=pop(B);ans.clear();}
+     ans.add(B);return;
+   }
+   for(let m=x;m;m&=m-1n)recurse(B|(m&-m));
+ }
+ recurse(0n);
+ return {best,clauses:reduced.length,banks:[...ans].sort()};
+}
+const slots=tags.length,A=H.map(solve);
+if(raw.join()!=="3099,1629"||H.map(x=>x.size).join()!=="2525,1363"||
+ A.map(x=>x.clauses).join()!=="205,171"||
+ A.some(x=>x.best!==12||x.banks.length!==5)||
+ A[0].banks.some((x,i)=>x!==A[1].banks[i]))throw Error("ranked classification");
+console.log(A[0].banks.map(x=>tags.filter((_,i)=>(x>>BigInt(i))&1n)));
+```
