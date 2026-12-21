@@ -1,0 +1,20 @@
+# Two actual prime anchors: 3,976 and 4,081 bounded appends
+
+The unmarked [three-tick reset](https://github.com/eliottcassidy2000/math/blob/99dc1c39cfe917a39f25a51f7596c32371a3aba2/research/shannon-gilbreath-three-tick-great-grandparent-cap-and-binomial-cuts.md) gives a larger certificate at **both** actual prime ancestries. Here a width means every positive synthetic terminal half-gap tape of that length with cap 8,192. No claim is made that the appends are prime differences or that the infinite conjecture follows.
+
+| Old terminal prime | Old deadline | Certified width | Permanent binary depth | First miss of this replay |
+|---:|---:|---:|---:|---:|
+|80,420,113|4,692,519|**3,976**|4,692,135|3,977|
+|159,999,997|8,974,456|**4,081**|8,970,707|4,082|
+
+For the first table row use [the complete replay](https://github.com/eliottcassidy2000/math/blob/76d185e2022221540df5038c5597aa43cd8e3b83/research/littlewood-gilbreath-80m-three-ancestor-replay.cpp) with `0 4050 3 32`; it uses the three-ancestor ledger starting with the first column for which a third fixed/bounded ancestor is available, and the two-ancestor ledger before it. For the second row use [the later-anchor replay](https://github.com/eliottcassidy2000/math/blob/a5d9f253ef3e3338963c6321c1e4b53064920e80/research/littlewood-gilbreath-second-anchor-great-grandparent-replay.cpp) with `3840 4200 4 144`; it restarts through column 3,840, then intersects the complete two- and three-ancestor ledgers. Both may be run without checkpoints. To print the exact successful deadline, run the same command with its second argument equal to the certified width. See the [old 80M seed proof](https://github.com/eliottcassidy2000/math/blob/a9d882f3aa4ed8f819aef0fc4a9099d51e5d09b0/research/littlewood-gilbreath-full-grandparent-3232-and-four-read-apex.md) and [second 160M seed and transfer](https://github.com/eliottcassidy2000/math/blob/fc5ec2be1d1993ff7465f21c199272e7afbc95c6/research/littlewood-gilbreath-second-actual-anchor-160m.md) for the finite integer seed checks. The original prime-2 wall uses zero parity reads at both widths.
+
+## A one-gap change flips 3,976 literal reads to one
+
+On the **later** anchor the *normalized* binary apex at width 3,976 is one XOR the parity of **all 3,976** appended gaps; at width 3,977 it is one XOR **only gap 3,977's parity**. The old contribution is one on both sides, checked by a direct sieve and Lucas mask. Literal raw-gap queries require exactly the stated numbers on arbitrary synthetic inputs; a supplied span-3,976 parity can of course read the first apex in one shot as well.
+
+This is an exact Lucas column effect. For N old half-gaps and width w, the contributing initial indices i are the submasks of N+w-1. If T=N+w is a multiple of 2^k and w<=2^k, then indices from N through T-1 have the same high prefix as T-1 and arbitrary low k bits. They are all submasks of T-1. On adding the next gap, those indices have a high-prefix bit that is lost in carrying to T; none is a submask of T, and only T itself contributes. Here T=8,978,432=137·2^16. Thus the read cliff follows from a single carry, whereas the integer wall proof is unchanged across the two widths.
+
+The earlier anchor at the same width 3,976 uses *128 literal gap parities*, not all 3,976. Its earlier width 3,930 needs exactly **eight**, at offsets 1498, 1626, 1754, 1882, 3546, 3674, 3802, 3930, with old contribution zero. The later anchor at its certified width 4,081 needs exactly **eight**, at 3977, 3985, 4009, 4017, 4041, 4049, 4073, 4081, also with old contribution zero. The separate width 4,040 single span-64 formula remains valid.
+
+No numerical claim here uses the [independent sharp four-tick roof](https://github.com/eliottcassidy2000/math/blob/8661737b019999ea818867f01e40f19b43a8b9b6/research/littlewood-gilbreath-sharp-four-tick-rectangular-reset.md). In one boundary experiment, intersecting its unmarked four-tick ledger with both previous ledgers from the 80M width-3,968 checkpoint did not make width 3,977 pass. That does not rule out earlier insertion, joint parity conditioning, or other cap grids.
