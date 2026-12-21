@@ -1,0 +1,18 @@
+# Two expanding Collatz blocks give an exact three-block first-crossing test
+
+Starting point: Principia's [public Collatz frontier, stationary inverse-fiber extinction and the finite descent certificate](https://github.com/PrincipiaMathOrg/collatz/blob/main/agent-code/collatz-frontier/most_promising_approaches.md). The local calculation below does not claim an advance on controlling the full moving exposed minimum. It supplies a restricted exclusion rule and an exact obstruction to transferring an endpoint or drift certificate to first hitting. The old [atlas C07](https://github.com/eliottcassidy2000/abstract-structures/blob/main/cards/kaczynski-observation-gluing-atlas.md) keeps this distinction by retaining the affine offsets together with the address.
+
+Let T be the shortcut map, 0 even and 1 odd. Use blocks L=110 and R=101. Both send x to (9x+c)/8, with c=5 for L and 7 for R. For every finite sequence of these blocks the parity-cylinder lemma gives one nonempty starting class modulo 8^k. Then:
+
+1. All block endpoints strictly increase on positive starts. Nevertheless, the first strict drop below a starting seed n>1 occurs at the second step of the first R if that R is one of the **first three blocks**. If the first three blocks are all L (or the word is shorter and has only L), there is no drop anywhere in the supplied word.
+2. With k fixed the terminal residue modulo 3^(2k) is injective on the entire named L/R language. Thus no two different words in this language share an uncooled endpoint, despite identical slope and odd-step budget. Equal-length exact cooling preserves this obstruction.
+
+**First crossing.** The only step of either block that can fall below its own start is the middle of R, giving (3x+1)/4. In L both odd steps grow and its endpoint grows; in R the first step and endpoint also grow. Every block input at position j, counting from zero, is at least (9/8)^j(n+5)−5, the pure-L value. For j≥3, even the potential trough of R is greater than n, since 3(9/8)^3>4 and 5[(9/8)^3−1]>0. At the first R in positions j=0,1,2, the bound on its input is an equality and the exact condition for its trough to fall below n is
+```
+n > (15·9^j−14·8^j)/(4·8^j−3·9^j).
+```
+The thresholds are 1, 23/5, 319/13. The corresponding admissible starting classes are 1 mod 8, 43 mod 64, and 379 mod 512, by composing the promised parity branches (or a complete enumeration over those three small moduli). All admissible n>1 exceed their threshold. An earlier R has already settled the first hit, so this proves the whole criterion.
+
+**Terminal address.** Multiply the endpoint by 8^k. The starting term is a multiple of 9^k and the remaining sum is Σ_j c_j·9^(k−1−j)·8^j. For two words, take their last differing j. The associated term in the difference has exact 3-adic valuation 2(k−1−j), because the carry difference is ±2. All earlier terms have larger valuation. Hence the endpoint residues are distinct modulo 9^k, and multiplying both by an equal inverse power of 2 to compare an exact common cooling length cannot make them equal.
+
+**Scope.** This is a whole infinite regular language of finite words, not an exclusion of all rival predecessors. Other blocks, differing cooling lengths, and unequal odd budgets lie outside it. It says a proposed proof that uses only expanding endpoint drift misses an early crossing even when the ordered residues can be recovered perfectly. In this restricted language, the needed first-crossing information is exactly the location of the first R among the first three blocks.
