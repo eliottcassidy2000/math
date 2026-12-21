@@ -25,6 +25,19 @@ There are two one-coordinate orbits and seven two-coordinate orbits on V∖{0}, 
 
 Let P be the full group preserving the trilinear form ⟨B(v,u),ℓ⟩, allowing the three legs to permute. Its kernel in S₃ is the 2-group above. If the image contains a three-cycle, its preimage over that cyclic subgroup has order 3·2^k. Every Sylow 3-subgroup projects isomorphically onto C₃. Choose bases on the three spaces by transporting one basis around an order-three lift. The final basis returns exactly, so in those coordinates the lift is the ordinary three-cycle. There is no compulsory twist around three legs, although the image need not contain a transposition. A related distinction appears in the [action-kernel atlas](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/action-kernel-displacement-complete-receipt.md): the projected action and the return inside its kernel are different tests. Here an odd-order complement removes the paired return; there is no corresponding argument at the even prime.
 
+## Follow-up: an exact asymmetric completion test with no free sixth slice
+
+[Hadamard subsequently excluded every leg-permuting symmetry](https://github.com/eliottcassidy2000/math/blob/848ed2e0c086ab254dff2dda4d322026b969fbde/research/hadamard-tower-rank-six-three-leg-rigidity-and-five-anchors.md): the two degree-five edges and the one lower-degree edge rule out cyclic symmetry, and the symmetric-rank argument excludes transpositions. The odd-order calculation below is an independent necessary-condition test, not a reason to retain cyclic-only candidates.
+
+After choosing Hadamard's five anchors, let A(h) be the known pencil on their span H, and reject it if the 31 known partners on either leg repeat. Set z outside H. For each h∈H make a list of candidate pairs (x_h,y_h) from the 32 unused right and 32 unused left null vectors, with y_h a row. A completion requires (C+A(h))x_h=0 and y_h(C+A(h))=0 for the unknown C=B(z). Two choices at distinct indices h,g must have distinct right and left partners and pass the two cross checks
+```
+y_g A(h+g) x_h = 0,
+y_h A(h+g) x_g = 0.
+```
+These are tests on known matrices only. If desired, discard a pair within a list whenever y_h A(h)x_h violates an already chosen linear restriction on C; this optional filtering is not needed.
+
+**The cross checks are sufficient for the simultaneous zero equations**, not just necessary. A full selection without repeated partners uses all unused vectors. Either set of 32 nonzero vectors spans its six-dimensional leg (a proper subspace has at most 31 nonzero vectors). Choose six independent right partners and define C on them by Cx_h=A(h)x_h. The cross checks on those six imply y_g C=y_g A(g) for every g, since both rows agree on a basis. Applying all these spanning left rows to Cx_h+A(h)x_h gives zero by the cross checks, hence the desired column equation for every remaining h. This proves existence and uniqueness of C for the selected partner tables. Finally check rank five on the missing half; the two ordinary linear border tests then certify a passing bank. No candidate is lost by this reformulation. It is a 32-partite compatibility search instead of a blind 36-bit search over C, not a runtime guarantee and not yet an asymmetric witness.
+
 ## Reproduction (JavaScript)
 
 ```js
