@@ -56,3 +56,19 @@ $$
 =\bigoplus_{i=1}^{r-1} F_{2^r}\{s\mapsto s^{2^i}\}.
 $$
 Uniqueness of this linearized form follows because a nonzero polynomial of degree ≤2^(r−1) cannot vanish on the whole field; dimensions then exhaust the endomorphism algebra. Conjugation by a generator ω of C multiplies the i-th summand by ω^(1−2^i)≠1. Thus the quotient has no C-fixed part. The other normalizer quotient, D⊗(End(U)/⟨I⟩), has no GL_d-fixed part. This again rules out any new shear and closes the family. Only the full scalar slot is claimed complete here; no claim is made about the number of steps to reach it from a smaller slot at r>2.
+
+## A partially filled scalar slot gives arbitrarily long exact towers
+
+For the variable-field family, assume d≥r≥2 and replace the scalar part F_(2^r) of E by a nonzero binary subspace K stable under Frobenius σ. Keep Z=F_(2^r) as before; only the allowed shears change. Write G(K) for the resulting group. Then
+$$
+\operatorname{Aut}(G(K))\cong G(\{b\in F_{2^r}:b^2+b\in K\}).
+$$
+This is an exact entire ordinary rung, with all inner automorphisms accounted for. In particular start with K=F₂ and write r=2^a u, u odd. The **first complete rung is 2^a−1**. Every step before that exactly doubles the order, and the final allowed scalars are the subfield F_(2^(2^a)). In the power-of-two case this recovers the full-slot endpoint; with odd r the small initial slot is already complete. This is a finite-group construction with unbounded finite tower lengths as r varies, not a further contact-lattice realization.
+
+**Proof of the rung formula.** The square map still has complementary maximal singular shores of dimensions r and d+dim K, distinguished by d≥r and K≠0. Its center is still W because all products bs as s varies and b ranges over even one nonzero scalar span Z. Thus A is characteristic. The order-(2^r−1) scalar group has no fixed vectors in A and is normal in Q_K, so the same cohomology and normalizer argument applies.
+
+There is a way to recover Z even when pairwise intersections of the smaller spaces E(s) no longer span it. The subgroup of Q_K trivial on A/W is E⋊GL_d(2); **its fixed space on W is exactly Z**, since the natural action has no fixed part on D. A linear normalizer must preserve this fixed space. The previous tensor projection then gives K_D⊗L on W/Z, with K_D∈GL(D) and L normalizing ΓL₁(2^r), hence both removable by the complement. After this adjustment the induced action on Q_K/E is identity (its two faithful natural actions have been fixed). Commuting with the complement on W forces the remaining action there to be identity just as in the full-slot case.
+
+Thus the only new linear intertwiners come from fixed classes in Hom(U,W)/E. The tensor part has no GL_d-fixed vectors. In the scalar part End(U)/K, the odd scalar group leaves fixed precisely F_(2^r)/K: each other Frobenius component rotates nontrivially. Frobenius on that quotient fixes exactly the classes b+K satisfying b²+b∈K. All these classes correspond to actual shears and no others are possible. Cocycle adjustment supplies only the already-inner translations. This proves the formula and its compatibility with the natural inner maps.
+
+**Stopping point.** Put Δ=σ−I. Starting with K₀=ker Δ, the rung at step j has K_j=ker Δ^(j+1). The generalized 1-eigenspace of σ is ker Δ^(2^a)=Fix(σ^(2^a))=F_(2^(2^a)). To see it is the whole generalized eigenspace, σ^(2^a) has odd order u, so it is semisimple in characteristic two. On that generalized space Δ has one Jordan block, since ker Δ=F₂ is one-dimensional. Thus dimensions grow by one until the stated step, and the subsequent inner map is onto. This is a dyadic carry law for the field-slot flag rather than a repeated numerical coincidence.
