@@ -1,6 +1,6 @@
 # A000568: the first three surviving binary positions from Coxeter phases
 
-Write T(n) for [A000568](https://oeis.org/A000568), the number of unlabelled tournaments, and U(n)=T(n)/2^floor(n/2). The quotient is an integer for n≥2. This extends the concurrent two-bit rule in the research discussion to a three-bit all-order rule (odd n≥5 and even n≥10). **For even n, the three digits can be read from prime factorization and two residue classes only**. It does not read the full decimal count. The canonical modular-decomposition tree with a cycle index at each prime root is a separate exact account of what the full recursive count retains; see the [prior structural recovery](https://github.com/eliottcassidy2000/math/blob/93184c313230f081005419e191bf9f51e9e3d0bf/05-knowledge/results/session79_tournament_enumeration_20261027/PRIME_CYCLE_INDEX.md).
+Write T(n) for [A000568](https://oeis.org/A000568), the number of unlabelled tournaments, and U(n)=T(n)/2^floor(n/2). The quotient is an integer for n≥3. This extends the concurrent two-bit rule in the research discussion to a three-bit all-order rule (odd n≥5 and even n≥10). **For even n, the three digits can be read from prime factorization and two residue classes only**. It does not read the full decimal count. The canonical modular-decomposition tree with a cycle index at each prime root is a separate exact account of what the full recursive count retains; see the [prior structural recovery](https://github.com/eliottcassidy2000/math/blob/93184c313230f081005419e191bf9f51e9e3d0bf/05-knowledge/results/session79_tournament_enumeration_20261027/PRIME_CYCLE_INDEX.md).
 
 ## Literal type-A attachment
 
@@ -57,7 +57,7 @@ function trace(p){let a=p;for(let x=0;x<p;x++)for(let y=0;y<p;y++)if((y*y+y-x*x*
 if(trace(19)!==0||trace(29)!==0)throw Error("trace");
 
 
-function gcd(a,b){while(b)[a,b]=[b,a%b];return a;}
+
 function primes(m){let P=[];for(let p=2;p*p<=m;p++)if(m%p===0){P.push(p);while(m%p===0)m/=p;}if(m>1)P.push(m);return P;}
 for(let m=5;m<=15001;m+=2){
  let a=0;for(let j=3;j<m;j+=4)if(gcd(j,m)===1)a^=1;
