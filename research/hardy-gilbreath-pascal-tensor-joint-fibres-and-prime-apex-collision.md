@@ -30,3 +30,12 @@ The prime residues modulo 8 agree in order (equivalently here the starts agree m
     5                1
 ```
 The raw even apices are therefore 10 and 2. If locally paired with a neighboring 1, these give 9 and 1. Neither block sits at the actual leading prime-2 boundary: this does not refute Gilbreath. It rules out certifying the local magnitude threshold from the named parity tensor, all prime residues mod 8, and all comparison signs, even on genuine consecutive-prime input. The remaining ingredient must constrain the *integer magnitude or the link to the leading wall*, not merely enrich the same binary seam.
+
+## Stronger actual witness: modulo 16 and four exactly known half-gaps
+
+Trial division also verifies these full prime blocks:
+```
+70979,70981,70991,70997,70999,71011       half-gaps 1,5,3,1,6
+216899,216901,216911,216917,216919,216947  half-gaps 1,5,3,1,14
+```
+The starts agree modulo 16, and the only changed half-gap is the last, by 8. Thus the six named prime marks modulo 16 agree, and the first four integer half-gaps themselves are identical. With variable last half-gap t=6 or 14, the top row is (1,5,3,1,t), then (4,2,2,t−1), then (2,0,t−3), then (2,t−3). All comparison signs agree and the apex is t−5. The binary product pattern is again (1,0); the full binary input is already uniquely decoded. Yet the raw even apex is 2 or 18, with local neighboring-one outputs 1 or 17. Thus even exact knowledge of the four other gaps does not repair this marked residue seam. The missing datum in this example is literally the quotient lost when the last half-gap is reduced modulo 8. These are local consecutive-prime blocks, not the leading prime-2 boundary.
