@@ -4,7 +4,7 @@ Use [Gauss's quadratic normal form](gauss-cubical-critical-characteristic-ternar
 ```
 5^(d−2) − 1 + 5^j · 2^(r−1) · F_(r+1),
 ```
-with F₁=F₂=1. In dimensions 2 through 6 this gives 1, 8, 36, 149, 704. At d=5 the radical gives five copies of the same three-variable calculation. This is a rank statement, not the full Smith form.
+with F₁=F₂=1. In dimensions 2 through 6 this gives 1, 8, 36, 184, 752. At d=5 the radical gives five copies of the same three-variable calculation. This is a rank statement, not the full Smith form.
 
 ## Factor the nilpotent multiplication
 
