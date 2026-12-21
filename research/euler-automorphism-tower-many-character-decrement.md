@@ -1,0 +1,16 @@
+# The marked affine decrement can remove any prescribed number of characters in one step
+
+The [one-character decrement](./automorphism-tower-recurrent-engine-dual-affine-character-decrement-port.md) has an unbounded parallel version inside the same ordinary automorphism step. This is not a sequential decrement counter: the entire marked character space is removed together. It gives a distinction between the size of a register and the amount that can be consumed in one step.
+
+For k≥4 write Y(k) and H(k) for the dual affine pair from that note. Choose m distinct k_i≥4, and let Y be the direct product of the Y(k_i), with marked subgroup H=product H(k_i). Then
+```
+Z(Y)=1,  Aut(Y)_H=Inn(Y),
+dim Y^vee=dim(H/[Y,H])=m,  (Y/H)^vee=0.
+```
+Here ^vee denotes Hom(-,F₂).
+
+To justify rigidity in the actual direct product, first each Y(k) has a unique minimal nontrivial normal subgroup, the homogeneous hyperplane W. In fact the affine action on H(k) is faithful, so any normal subgroup disjoint from H(k) centralizes it and is contained in H(k), hence trivial. A nontrivial normal subgroup therefore meets H(k) in a nonzero invariant subspace, and every such subspace contains W. Thus Y(k) is directly indecomposable, since the two factors in a nontrivial direct decomposition would give disjoint nontrivial normal subgroups. Each order |Y(k)|=2^(2k+1)|GL_k(2)| is strictly increasing in k. The unique Remak decomposition for centerless finite groups (see [Thomas, Theorem 1.3.3](https://sites.math.rutgers.edu/~sthomas/tower.pdf)) now forces every automorphism of Y to preserve the individual direct factors. Preserving H then preserves each H(k_i), and the one-pair rigidity result makes all these automorphisms inner. The asserted character counts follow directly by taking products.
+
+In the marked normalization of the one-character note, the shear parameter is now the **whole** m-dimensional space Hom(H/[Y,H],F₂ f). Compatibility with the X transvection still forces μ|H=0; there are no surviving μ because Y/H is perfect. The new ν parameters add, and inner automorphisms act trivially on their domain H/[Y,H], so the normalized group has an elementary abelian group of m outer shears. As before the auxiliary successor Y_+ has one binary character by the quotient formula, these shears fix it, and its full marked extension Y_* has character dimension m+1. All other normalization identities from the one-character proof are unchanged: they only use centerlessness, marked rigidity, and the space of equivariant maps into the fixed line. In particular the middle X sector still contributes a single E=C₂, with no contribution from μ. Proposition 8 therefore gives translation dimension 5, not the hypothetical 5+m from treating all original characters as unmarked.
+
+So an arbitrarily large batch can be erased from the translation dimension and retained exactly as outer marks. This is an ordinary one-step construction by the same affine carrier (take its odd primes outside the initial group order). It does not recover those marks in the following step. The distinct k_i labels are essential to the stated rigidity argument; identical factors introduce factor permutations, which are new automorphism data, not independent copies of the same port.
