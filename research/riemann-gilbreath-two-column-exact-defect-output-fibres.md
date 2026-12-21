@@ -26,3 +26,36 @@ In the sparse regime **2h < floor((n−1)/2)**, distinct eligible source masks n
 For h=1 this gives n outputs: zero and the n−1 marked nonzero positions of the single source seam. The first possible collision between distinct sources occurs at the first allowed h≥ceil(m_1/2). Indeed, split the shorter path into two complementary supports as evenly as possible and use the same support on the longer path. The common support can be empty at this threshold: the two weights lie in [h−2,h] since the parity adjustment increases h by at most one. At higher h the coefficient formula remains valid, even when the sparse count no longer applies.
 
 The degree count is an exact bridge from the Ferrers deficit count to a two-factor Pascal inverse. It does not assert prime realizations for these tapes, and it does not control the first column anchored at prime 2.
+
+## Finite verification and an example
+
+At n=8, h=2 (five unequal shores), the 36 carriers give 23 distinct output words: 13 have one preimage, seven have two, and three have three. The word of all zeros has one preimage, leaving 35 nonzero carriers, in agreement with the [independent nonzero chart count](https://github.com/eliottcassidy2000/math/blob/5b45e431740061a995d008f2673d386d6d1bff25/research/erdos-gilbreath-two-column-binary-height-all-defects.md). Exhaustive replay checks 136,532 triples of n, h and y through n=16.
+
+```js
+const C=(n,k)=>k<0||k>n?0:
+  Array.from({length:k},(_,i)=>n-i).reduce((p,v,j)=>p*v/(j+1),1);
+let checked=0;
+for(let n=3;n<=16;n++){
+ const m=n-1,F=Array.from({length:n+1},()=>new Map());
+ for(let w=0;w<(1<<n);w++){
+  const b=Array.from({length:n},(_,j)=>w>>j&1);
+  const r=b.slice(1).reduce((v,x,j)=>v+(1-b[j])*x,0),h=n-2*r;
+  const e=b.slice(1).map((x,j)=>+(x===b[j]));
+  const y=e.slice(2).reduce((s,x,j)=>s|((x^e[j])<<j),0);
+  F[h].set(y,(F[h].get(y)??0)+1);
+ }
+ for(let h=n%2;h<=n;h+=2){
+  if([...F[h].values()].reduce((a,b)=>a+b,0)!==C(n+1,h))throw Error("total");
+  for(let y=0;y<(1<<(n-3));y++){
+   const a=[0,0];for(let j=2;j<m;j++)a[j]=a[j-2]^(y>>(j-2)&1);
+   const l0=Math.ceil(m/2),l1=m-l0;
+   const u=a.reduce((v,b,j)=>v+(!(j%2)?b:0),0);
+   const v=a.reduce((v,b,j)=>v+((j%2)?b:0),0);
+   let s=0;for(const x of [u,l0-u])for(const z of [v,l1-v])s+=C(2,h-x-z);
+   if(s!==(F[h].get(y)??0))throw Error("fibre");
+   checked++;
+  }
+ }
+}
+if(checked!==136532)throw Error("checks");
+```
