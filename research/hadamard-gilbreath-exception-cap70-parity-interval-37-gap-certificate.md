@@ -35,3 +35,13 @@ The same parity-interval propagation also certifies **cap 66 at depth 11 with 99
 ```
 
 For independent verification, also compare each cap's center list to the sieve and apply the interval rule to the fixed masks; every retained cap bound was checked again with fresh interval arrays.
+
+## Use the two-free-drop wheel in the unpatched cones
+
+The outside cap B need not be the final target C. Exclude the exceptional leaves above B using the same cap cover. For every cone avoiding them, [the two-level wheel reduction](https://github.com/eliottcassidy2000/math/blob/1a593340bf67affac0a4b5084cb70e93b3387538/research/littlewood-gilbreath-exact-two-gap-wheel-all-caps.md) allows target C=B-2. For the three cases below the unit graphs (increments 2,2B) have (B,wheel,longest path)=(68,30,5),(69,30,5),(70,6,1); the initial small-prime allowances are 2,2,1 accordingly. In particular depth 10 more than suffices for B=69 or B=70, and depth 11 suffices for B=68. On cones meeting exceptions, use positivity, parity and the displayed sparse masks exactly as above, with *initial* ordinary interval capped by B and *final* target C.
+
+On the same panel: **uniform cap 67 at depth 10 needs 67 exact gaps**, with outside cap 69 and 15 exception centers, rather than 315 full-patch reads in the previous wheel proof. There are 129359 ordinary chain jumps, or 109611 under indexed parity credit. Uniform cap 66 at depth 11 can instead use 134 exact gaps with outside cap 68; that costs fewer cap-chain jumps than the 99-gap certificate using outside cap 66. Uniform cap 68 at depth 10 takes 77 exact gaps with outside cap 70. These are tradeoffs, not universal lower bounds.
+
+```json
+[{"B":68,"C":66,"d":11,"count":134,"J":[132252,109655],"R":[[149687,10,589696],[271741,4,10816],[325850,14,4193412],[415067,7,65024],[491235,7,48768],[515908,4,71712],[523607,5,72768],[566212,9,98064],[597309,5,72000],[674300,4,19460],[681368,5,23808],[685901,5,40448],[733586,12,1048320],[757411,4,71936],[786920,5,40448],[887311,8,605952],[910186,5,141584],[915371,4,39936],[925060,6,89344],[941551,4,11776],[983013,7,89632]]},{"B":69,"C":67,"d":10,"count":67,"J":[129359,109611],"R":[[149687,8,32640],[325850,12,2096640],[415067,6,32256],[491235,5,7936],[515908,1,1024],[566212,6,8064],[597309,1,1024],[681368,2,3072],[685901,4,3840],[733586,7,65024],[786920,3,3584],[887311,5,7936],[925060,2,3072],[941551,1,1024],[983013,4,3840]]},{"B":70,"C":68,"d":10,"count":77,"J":[127449,106198],"R":[[149687,8,270240],[325850,13,2096672],[415067,6,16128],[491235,6,40576],[566212,8,40848],[685901,5,18192],[733586,8,65088],[786920,6,20240],[887311,7,73600],[925060,4,21632],[983013,6,12048]]}]
+```
