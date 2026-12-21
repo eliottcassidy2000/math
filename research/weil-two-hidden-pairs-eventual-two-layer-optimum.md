@@ -1,5 +1,7 @@
 # Two hidden pairs: the eventual optimum uses two adjacent cut sizes
 
+[Littlewood's parallel asymptotic](https://github.com/eliottcassidy2000/math/blob/f9e77cba0d7472bd2b8382ed99e031de8c7f563d/research/littlewood-two-hidden-pairs-sharp-large-site-distance.md) finds the same leading constant; here the adjacent-grid maximum certifies the exact optimizer for every sufficiently large n. [Hardy's finite cases](https://github.com/eliottcassidy2000/math/blob/89b30a81e2351f9f02a585acd0776d1b57b2e411/research/hardy-two-hidden-pairs-dual-drops-third-type-at-26.md) track its small-board transition.
+
 The [ten-site exact bank](https://github.com/eliottcassidy2000/math/blob/e5a28994492fc82104716ddd233a9bb0cd6192ea/research/two-hidden-pairs-ten-sites-optimal-mixed-parity-bank.md) needs three witness types and skips a cut size. In contrast, **for every sufficiently large n, the exact optimal relative fixed distance uses only the witness types 4 and 2,2,2 and only the two adjacent cut sizes bracketing their crossing near n/2−√n/2**. If a cut lands exactly on the crossing, it can be used alone. The optimal value is
 ```
 1/4 + 1/(6 n²) + O(n^(-3)).
@@ -68,8 +70,12 @@ for n in range(26,1025):
 assert bad == [26,27,28,29,30,31,32,34]
 ```
 
+## Labeled rigidity eventually fails, even without more tests
+
+On an unbalanced supported layer of size k with min(k,n−k)≥9, mark nine disjoint pairs of sites and fix k−9 further sites. Form the 2^9 cuts that choose one endpoint per marked pair along with the fixed sites. Give each such cut sign (−1)^(number of second endpoints chosen). Every labeled comparison is a function of at most eight sites (the union of two matchings), hence leaves some marked pair entirely untouched. Flipping that pair cancels the signed contribution, for every comparison separately. The total bank length and layer count are unchanged as well. Smaller sides are unique names for these cuts since k<n/2. Adding the signed trade to any exact symmetric bank with positive integral multiplicity on the layer yields a different nonnegative integer bank of exactly the same length and exactly the same full labeled distance matrix. Thus the small-board rigidity has a genuine large-board failure, even on the eventual uniquely prescribed aggregate support. This does not decide whether a nonsymmetric bank can attain with less replication.
+
 ## Three different archive mechanisms
 
 * [Fourier rigidity at nine sites](https://github.com/eliottcassidy2000/math/blob/a6fba45c232dd8520f643c4c43e0fa33ce7f658d/research/two-hidden-pairs-nine-sites-fourier-rigidity-and-puncturing.md) asks which asymmetric banks attain; tightness here eliminates every other cut *size*, not every variation within a size.
 * [Supporting-face capacity, atlas C12](https://github.com/eliottcassidy2000/abstract-structures/blob/main/cards/kaczynski-observation-gluing-atlas.md) is literal: the exposed face of the distance polytope eventually uses the two neighboring layer columns, and forces zero mass on all others.
-* [Marked Pell offsets / odd–even circle ideas](https://github.com/eliottcassidy2000/math/blob/4b935c9dff907abe7b95547ac06a6ee07fd26872/research/gilbreath-critical-tilt-unique-discrete-wheel-switch.md) motivate keeping the sampled crossing separate from the continuous center. Here the concavity argument justifies the discrete choice; it does not transfer any prime-density estimate.
+* [Discrete Gilbreath cutoff comparison](https://github.com/eliottcassidy2000/math/blob/4b935c9dff907abe7b95547ac06a6ee07fd26872/research/gilbreath-critical-tilt-unique-discrete-wheel-switch.md) motivate keeping the sampled crossing separate from the continuous center. Here the concavity argument justifies the discrete choice; it does not transfer any prime-density estimate.
