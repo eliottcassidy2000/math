@@ -18,3 +18,9 @@ In any nonrepeating shortcut prefix with T steps, after ignoring the initial odd
 A deficit beating the logarithmic term by an unbounded margin forces repetition, not necessarily arrival at 1. This uses the full named third successor, not a claim about independent one-step siblings.
 
 **Extension.** The r≥3 larger words (1,3,1 repeated r−3 times,3) of the equal-budget pair have disjoint seed classes (first differing late valuation). Requiring x≡1 mod 3 again makes the smaller x−2 available. Class r has density 1/(3·2^(r+5)); taking additional finite classes and increasing the fixed depth accordingly gives any correction coefficient strictly above (9/32−1/1536−1/384)/3 = **427/4608**, with an O(1) constant depending on the chosen finite depth. This is an infimum for this explicit construction, not a claim of sharpness for actual orbits or that the endpoint coefficient has uniform O(1).
+
+## Merging the even lift doubles the deleted classes
+
+The exact-word calculation above is conservative. Following Nemenyi's depth-three deletion, one can require the last valuation only to be *at least* its displayed value. Both rails then reach the same integer after the nominal last halvings; if it is even, they have the same additional halvings until odd. Earlier valuations remain exact. Dropping the final oddness requirement halves the period.
+
+Thus the depth-three class is really x≡307 mod 384; the two-step class is x≡739 mod 768. The latter uses x≡483 mod 256 and x≡1 mod 3, and retains its x−14 rival. Their second valuations are still different, so the improved correction at fixed depth three is **71/768**, from removing density 1/384+1/768. Extending over r≥3, the class densities are now 1/(3·2^(r+4)) and sum to 1/192. Together with the depth-two class, any correction coefficient strictly above **211/2304** is obtained with fixed depth and an O(1) depending on that depth.
