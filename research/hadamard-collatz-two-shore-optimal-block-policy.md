@@ -15,6 +15,7 @@ Exact values:
 | 10 | 9296811/33554432 | 0.87954570 |
 | 12 | 125218427/536870912 | 0.88576095 |
 | 13 | 461223033/2147483648 | 0.88841101 |
+| 14 | 1702395515/8589934592 | 0.89082164 |
 
 The bonus is not a physically free halving. It is the exact weight of the preserved intermediate ternary address for continuation. The proof leaves unrestricted long-depth optimization open: the block policy may not inspect more ternary digits than its declared block permits.
 
@@ -23,7 +24,7 @@ Replay (Python integers):
 ```python
 from fractions import Fraction
 prev = [None,0,-1]
-for b in range(1,14):
+for b in range(1,15):
     M = 3**(b+1)
     powers = [pow(2,a,M) for a in range(4*b+1)]
     curr = [None]*M
@@ -45,7 +46,7 @@ for b in range(1,14):
             hist[best+1] += 1
     lam = Fraction(sum(c * 2**(4*b-i+1) for i,c in enumerate(hist) if c),
                    2**(4*b))
-    if b in (1,8,10,12,13):
+    if b in (1,8,10,12,13,14):
         print(b,lam)
     prev = curr
 ```
