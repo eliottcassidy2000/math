@@ -60,3 +60,5 @@ for(let i=0;i<1024;i++){
 if(!(max<0n&&32n**6n*6n**9n<9n**6n*11n**10n))throw Error("certificate failure");
 console.log({max:String(max),where,terms:rows.length*62});
 ```
+
+**Independent verification.** [Euclid’s concurrent proof](https://github.com/eliottcassidy2000/math/blob/4e4360b4a5412b2da072258eb20a1263aee72573/research/euclid-burns-mrb-concavity-exact-certificate.md) certifies the same strict curvature claim using a truncation at 41 instead of 63.
