@@ -1,0 +1,13 @@
+# Exact signed tournament symmetry on Frobenius-tower cosets
+
+Take the bare coset action from [Gauss's block-chain theorem](./gauss-frobenius-tower-coset-action-block-chain.md): G=V⋊⟨J⟩ on V=F₂ⁿ, where J=I+N has one nilpotent Jordan block N. We allow a group element either to preserve every arc or to reverse every arc. This is a property of its action on the bare addresses, not of the larger complete group acting on other objects.
+
+**At most one nonidentity element of G can respect a tournament, even if global reversal is allowed.** In fact the signed stabilizer inside G is trivial or a group of order two, and the latter possibilities are exactly the fixed-point-free involutions. An involution cannot preserve a tournament: any transposed pair would have its arc reversed. Since G is a 2-group, its orientation-preserving stabilizer is trivial (a nontrivial subgroup would contain an involution). Taking the sign of the action embeds the signed stabilizer in C₂. An involution with two fixed vertices cannot reverse their arc; on an even vertex set an involution never has exactly one fixed vertex. Conversely for a fixed-point-free involution, assign orientations freely on its fixed unordered edges and one representative of each paired orbit of unordered edges; reversal determines the rest consistently.
+
+Write c=2^n for the number of addresses and h for half the order of J. For n≥2, h is the largest power of two strictly below n. The exact number of tournaments on labeled addresses with a nontrivial signed stabilizer in G is
+
+    (2^n − 1 + 2^h − 2^(n−h)) · 2^(c²/4).
+
+First, each of the 2^n−1 nonzero translations is a fixed-point-free involution. The only other possible linear part is J^h=I+N^h. For affine element (v,J^h) the involution equation is N^h v=0 and the fixed-point equation is N^h x=v. Since N is a single block, the kernel has dimension h and the image dimension n−h, with image included in kernel. This gives exactly 2^h−2^(n−h) more fixed-point-free involutions. Finally a fixed-point-free involution fixes c/2 unordered edges and pairs the others, giving c²/4 independent orientation choices. The resulting families of tournaments are disjoint because the product of two reversing elements would preserve orientation. At n=1 only the one nonzero translation enters; then there are two orientations, as expected.
+
+So the full coset action is visible in the unoriented pair colors but not in an orientation, even up to reversal. The largest surviving affine signed group is a single involution, and the extra involutions beyond translations first occur exactly when n lies strictly between h and 2h.
