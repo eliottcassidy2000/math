@@ -24,7 +24,7 @@ If R>w, every endpoint e_(i,b_i+R) is unmerged: neither the zero-slot strip 1..w
 
 If R<=w, each color that occurs as both zero and one has its entire first R-slot collapsed because it occurs as zero somewhere. Its B_i is zero. A color present in all masks contributes the same B_i to every anchor, so absorb this into C'. A color absent in all masks contributes nothing. All anchors are now one identical primitive relation. The remaining quotient is free. This proves the threshold.
 
-At R=w the simplexes of adjacent old inventories touch at one point. At R>w every pair of distinct simplexes is disjoint since the least possible common inventory has total at least kR+R+sum b>K. Thus the exact torsion threshold is the first geometric contact scale, not a generic increase of the dimension.
+At R=w the simplexes of adjacent old inventories touch at one point. At R>w every pair of distinct simplexes is disjoint since the least possible common inventory has total at least kR+R+sum b>K. Thus the exact torsion threshold is the first coordinate-strip contact scale, whether or not any two actual inventory simplexes touch. For the adjacent mask pairs in Weil's cyclic construction, these two contact scales coincide.
 
 ## Universal all-width consequence
 
