@@ -1,0 +1,24 @@
+# Selfridge prime-witness nerve: infinite clique extension in every exponent cylinder
+2026-12-21. Extends [Euler's finite cone](https://github.com/eliottcassidy2000/math/blob/e3f4a5087be4987d24caa4f59e28ef84a3907d1a/research/euler-selfridge-cover-triangle-cone-crt.md), [Gauss's driven trit](https://github.com/eliottcassidy2000/math/blob/a80f8f17b7135bc32e86816812f72eee957dedaa/research/gauss-angry-bird-trit-rule90-selfridge-cascade.md), and the marked-address distinction in Collatz.
+
+Fix any positive integer k, and F(e)=k*2^e+1, e>=1. The prime-witness nerve has vertices odd p dividing some F(e), and simplices finite sets co-dividing one F(e). As in Euler's argument every vertex gives one residue class modulo ord_p(2); CRT makes the nerve flag.
+
+**Theorem:** Every simplex, in every exponent cylinder in which it is realizable, extends to arbitrarily large simplices and to an infinite clique. More strongly, each finite extension can simultaneously avoid any specified finite set of primes as *new* witnesses. There is a coherent profinite exponent realizing all the witnesses of the infinite clique, but there is no ordinary integer exponent realizing them all.
+
+Proof: Start with e0 in the prescribed residue class mod M witnessing the old finite set S. Include the finite forbidden set in a temporary bank B containing S. For each odd p in B coprime to 2, set v_p=v_p(F(e0)); choose a common positive L divisible by M and every ord_(p^(v_p+1))(2). Then for every t>=0, F(e0+tL)≡F(e0) modulo p^(v_p+1), so its exact p-valuation at each bank prime is v_p. The total contribution from B remains the fixed finite product ∏ p^v_p. The positive integers F(e0+tL) grow exponentially and are odd. Hence for sufficiently large t there is a new prime divisor outside B, and its order supplies a compatible additional residue constraint. Replace the cylinder by e1 modulo lcm(L,ord_p(2)); repeat. We can also make the next modulus divisible by the next factorial, giving a nested compatible system of residue classes defining an element of the full profinite completion Zhat. Every chosen witness divides F at that profinite exponent (via its finite multiplicative period). No ordinary e>=1 has infinitely many distinct prime divisors of F(e); negative exponent e gives a nonzero rational with the same finite restriction. Thus the infinite witness is an address, not an actual integer. This holds for every k, independently of whether k is a Sierpinski number.
+
+**Concrete independent axes for k=78557.** The following primality/order and residue checks are elementary (p, ord_p(2), e residue):
+```
+47   23    12
+167  83    27
+359  179   173
+503  251   147
+```
+All four order primes are distinct and coprime to 36, so the eight-prime period36 nerve is joined with a full tetrahedron on four new witnesses. Since the base has maximum face size2, this makes a maximum six-witness face. For example the CRT conditions for old p=3,7 and those four new primes give e=73879738 mod514616766. The full period of the entire eight-prime board with these additional axes is 36*23*83*179*251. The exact weighted overlap polynomial is
+(22x+14x²)(22+x)(82+x)(178+x)(250+x).
+This multiplies all overlap levels, not just triangle counts; the coefficient of x^6 is exactly14. Each factor is a prime-clock seam with p-1 misses and one hit. In full generality any finite set of pairwise coprime new periods similarly produces a join and its weighted polynomial. The infinite-extension theorem above does not require independent periods and is unconditional, unlike a claim of infinitely many safe prime axes (for p=2q+1, p≡7 mod8, the order is q and the witness condition is the quadratic character of -k modulo p; infinitude of such safe primes in suitable classes is not known).
+
+## Cross-topic meaning
+* [Helson correlations](https://hexagonmath.org/pdf/2612.04686v1): a graph of convergence may be assigned in the proposed construction, but the divisor witness nerve of a fixed coefficient cannot have a finite maximal clique. This is an arithmetic compatibility constraint and an all-order analogue of the prime graph's pairwise edges.
+* [Same-address Collatz](https://github.com/eliottcassidy2000/abstract-structures/blob/main/cards/kaczynski-observation-gluing-atlas.md): nested finite compatible integer observations may select a coherent profinite address with no stabilized natural-number representative. Here the nonexistence of an integer lift is proved directly by infinitely many prime divisors. This is a model obstruction, not a Collatz proof.
+* [Angry Bird exact dyadic carry](https://github.com/eliottcassidy2000/math/blob/8e095a72ea1551bc4de7e895aa36b830b5eced09/research/angry-bird-triangle-tree-exact-dyadic-preperiod.md): eventual periodicity at each precision is not periodicity across every precision at a fixed finite onset. Both constructions separate the finite clock from a coherent infinite limit. Neither refutes or proves minimality of 78557.
