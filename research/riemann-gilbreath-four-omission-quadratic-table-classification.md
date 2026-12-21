@@ -29,3 +29,27 @@ console.log(count); // { "2,4":12, "3,6":1, "2,2":3, "2,3":12 }
 ## Finite prime comparison
 
 On the first 256 actual prefixes from 3, omit the next prime and choose three more omission ranks among 2..23, then continue through rank 24. Of 394,240 masks, 7,686 fail; in 157 every proper subset remains binary through rank 24. At the first failing endpoint, 154 of those height tables have degree four and three have degree three. None is quadratic. The three cubic examples omit (13,19,31,37), (29,41,53,59), and (61,113,127,131) from prefixes ending at 11,23,59 and first fail at 41,61,137 respectively. This is a finite nonappearance, not a general impossibility.
+
+
+## Ordered parity carrier filter
+
+[Shannon's universal ordered carrier](./shannon-gilbreath-ordered-omission-cube-exact-universal-rank.md) cuts the 28 labelled quadratic tables down to **10**. All three matchings and the unique tetrahedron survive; just four of twelve path labellings and two of twelve triangle-plus-pendant labellings survive. In particular the rank-14 parity carrier does not prohibit the tetrahedron, unlike the cubic pentagon and octahedron extremizers on five and six sites. The surviving parities can be realized on synthetic integer tapes by the carrier theorem, but the full integer height tables need not be realized.
+
+To replay, extend the census code above with the following basis (indices U encode omitted labels, and vectors are indexed by omission *coefficient*, not height evaluation):
+```js
+const B=Array(16).fill(0);
+function reduce(v){
+ for(let j=15;j>=0;j--)if(v>>j&1){if(B[j])v^=B[j];else return v;}
+ return v;
+}
+for(let j=0;j<=4;j++)for(let t=0;t<=4;t++){
+ let v=0;
+ for(let U=0;U<16;U++){
+  const e=t-pop(U>>j),s=4-pop(U);
+  if(e>=0&&(e&s)===e)v|=1<<U;
+ }
+ v=reduce(v);
+ if(v)B[31-Math.clz32(v)]=v;
+}
+```
+After computing the full height h=−a[15], set a[15]=0 (the actual quartic height coefficient now vanishes). Keep only the tables with reduce(a.reduce((v,x,j)=>v|((x&1)<<j),0))=0. The surviving fifteen-bit proper-layer masks, in increasing order, are 10381,26753,27328,27343,27808,27823,30737,30856,31697,32177.
