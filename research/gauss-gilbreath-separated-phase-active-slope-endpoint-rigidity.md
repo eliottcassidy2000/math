@@ -1,0 +1,19 @@
+# Even with unlimited phases, the two orientations force an exact slope cutoff
+
+The [greedy phase-bank frontier](https://github.com/eliottcassidy2000/math/commit/039d169afbcfd5f911c86ff2e2f603f227c8d80f) fixes a budget of starting phases. At the opposite extreme let every marked seam choose its own phase, but fix the same unit drift s for **all** seams and both signs. There is a closed local answer. In fact only the leftmost seam in both signs is needed to test whether the entire separated bank can use that drift. This is different from asking the endpoints to share a phase.
+
+Fix an odd prime p, odd width n≥5, and s nonzero mod p. For n<p every chart passes by cardinality; for n=p every chart still passes. For p<n≤2p−3 put t=(n−p)/2 and let v=(2s)^(-1), taken in 1,...,p−1. Then all charts in both signs pass, each with its own phase, if and only if
+
+    t+1 ≤ v ≤ p−1−t.
+
+Equivalently the excluded residues of the inverse s^(-1) are ±2,±4,...,±2t. For n≥2p−1 no active drift passes. If p divides s, every individual chart passes (two occupied residues only). In particular even an unlimited phase bank forces the odd primorial through (n+1)/2 into the drift. This bound is sharp as a list of forced factors: all remaining primes can be kept active simultaneously by CRT. The combination contrasts [Lagrange's n/3 cutoff for an individual seam](https://github.com/eliottcassidy2000/math/commit/0e30718ec7cbf9b7a2ad7635539c9412c43f076b) and the [n−2 cutoff for a phase shared by the whole sign](https://github.com/eliottcassidy2000/math/commit/012404fc072e139006b5a4194d18f3d525fed9ee).
+
+## Exact residue proof
+
+Use b_i=(i−1[i>j]) mod2, j the equal bond. At n=p, covering every residue would mean i→i+ε b_i/s is a permutation. The orthogonal choice of occupancies requires the set of 1-sites to be invariant under translation by the nonzero ε/s. On a prime cycle that set must be empty or full, unlike any seam. This proof also covers any middle seam at n=p+2t: when 2t−1≤j≤p−1, the duplicate indices i,i+p have the same b label for every 0≤i<2t, so the occupied residues reduce to the p-site permutation test. Reflecting the tape, translating, and complementing the reversed bits sends j to n−2−j without changing s or ε (the endpoint bit is 1), so it is enough to handle the left seams j≤2t−2.
+
+Write p=2m+1 and j=2a+u with u∈{0,1}, so a≤t−1. Divide index labels by 2 mod p, and let h=m+1. The occupied zero-color positions before reducing are [0,a]∪(h+[a+u,m+t−1]); the occupied one-color positions are [a+1,m+t]∪(h+[0,a−1+u]). Reducing mod p gives missing color-zero interval C0=[t,h+a+u−1] and missing color-one interval C1=[−m+t,a], the latter written cyclically across zero. The avoiding phases are possible precisely when εv belongs to C0−C1, the ordinary interval [t−a,p−1+a+u−t] inside [1,p−1]. Its strongest constraint among all left seams is attained at a=u=0. Intersecting that constraint with its negative gives [t+1,p−1−t]. If n reaches 2p−1, the leftmost seam's one-color occupied set consists of all nonzero index residues; the zero-color occupied set misses only −1. Translating the one-color set by ε/s covers the missing point for at least one sign. For larger n the initial 2p−1 sites already obstruct that sign.
+
+Since the displayed interval is nonempty for 1≤t≤(p−3)/2, CRT chooses a common drift zero at the forced primes and active everywhere else up to n. Every sign/seam then chooses its own avoiding start at each wheel prime. For p>n no further local constraints apply. There is no unconditional prime-realization assertion in this construction.
+
+I compared the formula with direct full residue sets at every seam and sign for 7,974 width/prime/drift triples (odd primes through 43, odd widths 5 through 2p+3, all active slopes). The theorem supplies a cheap algebraic test for the first entry of every bank frontier; the later entries depend on actual sharing of phases, not only on this endpoint filter.
