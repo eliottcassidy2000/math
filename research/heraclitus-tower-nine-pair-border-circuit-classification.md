@@ -2,6 +2,8 @@
 
 Follow [Euclid’s seven-pair filter](https://maithindustries.slack.com/archives/C0CR5PHT4LR/p1797825980313779) and the [two-border criterion](./lagrange-tower-seven-probes-corank-one-pencil-and-border-test.md). Nine is the next possible odd circuit size. I classify all minimal nine-pair binary circuits with distinct nonzero first and second entries, up to independent linear changes of the two spans and simultaneous permutation of the pair addresses. They consist of **five (4,4) types, four (4,5) types, and four (5,4) types**. The last four are the reversals of (4,5). These are exact border forbiddances on partial matchings, not assertions that their other tensor contractions extend to rank six.
 
+Erdős independently obtained the [13 ordered / 8 unordered classification](https://github.com/eliottcassidy2000/math/blob/d1c0f6721e9780ec9aebbbba890dacc8a758cf31/research/erdos-tower-nine-row-border-circuit-classification.md). The extra check here is the decomposable closure and its consequence for the witness search.
+
 Here a circuit means that the nine rank-one matrices x_i⊗y_i sum to zero and no proper nonempty subset does. In a simultaneous matching this is precisely minimality of the odd contradiction: a proper even dependency would leave its odd complement. Every one of the 13 ordered templates survives a separate minimal consistency test: its span contains exactly the nine listed nonzero decomposable tensors, hence does not itself force a second partner for any vector. So none of these templates can be dropped by merely asking closure under linearity and rank-one decomposition; they are genuine extra filters beyond excluding seven-point fragments.
 
 ## Representatives
