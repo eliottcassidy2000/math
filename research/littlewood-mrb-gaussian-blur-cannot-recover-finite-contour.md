@@ -1,0 +1,17 @@
+# Gaussian blur and the MRB contour: a finite-vs-infinite recovery test
+
+The attached Hexagon paper is Christopher D. Long, [*The sharp Gaussian homogenization constant*](https://hexagonmath.org/2612.05537), not the arXiv article with the same number. In Sections 2–3 Long compares separately indexed Gaussian likelihood transforms with the averaged transform before taking its power. Section 4 adds a total derivative whose boundary terms vanish; Sections 5–12 certify the comparison with source-independent estimates and an interpolation remainder. Appendix A isolates the two-source limit from opposite scale changes. The reusable question is which signed phase information is lost by a linear Gaussian average. The calculation here tests that question on the MRB contour; it does not transfer Long's total-variation constant to MRB.
+
+In the [finite-mode obstruction](littlewood-mrb-contour-finite-mode-versus-infinite-rigidity.md), real perturbations h(z)=∫_1^2 ψ(s)e^(−zs) ds vanish rapidly throughout the right half-plane when ψ is smooth and compactly supported. Gaussian smoothing of the vertical profile t↦Im h(1+it) with real variance v multiplies its frequency s by exp(−v s²/2). The same damping can be placed in the alternating sample readout:
+    A_v(h) = Σ_{n≥1} (−1)^n ∫ ψ(s)e^(−v s²/2)e^(−ns) ds
+           = −∫ ψ(s)e^(−v s²/2)/(1+e^s) ds .
+For v=0 this is the actual change in the alternating sum. It is also the Abel–Plana/odd-mode change after blurring whenever the first sample of the blurred h vanishes; otherwise the first-sample correction must be retained. This distinction is essential. The corresponding individual blurred mode is
+    L_(q,v)(h) = −∫ ψ(s) e^(−v s²/2) e^(−s) s/(s²+π²q²) ds.
+
+**Finite ambiguity.** Even knowing finitely many A_v for distinct positive variances, finitely many individual L_(q,v) at any nonnegative variances, and finitely many ordinary sample jets, does not determine A_0. The target kernel is outside their span. Indeed at s=iπ(2m+1) all sample kernels and all but finitely many mode kernels are nonsingular. The residue of −1/(1+e^s) there is 1. If it were in the span, the residues would imply, for all sufficiently large m,
+    1 = Σ_j c_j exp(v_j π²(2m+1)²/2).
+Merge repeated variances and divide by the largest exponential: its coefficient must be zero. Iterating gives a contradiction. The weighted projection against a compactly supported smooth bump from the prior note produces a real ψ annihilating all the known data but changing A_0. Branch jumps and all right-half-plane inverse-power asymptotics are still unchanged.
+
+**Infinite exact recovery and instability.** For compactly supported ψ, A_v is entire in v. An infinite set of exact samples at variances with any finite accumulation point determines A_0 by analyticity. Nonetheless the recovery is not stable without a support constraint: use a nonnegative bump supported in (R,R+1), normalized so that A_0=−1. Then |A_v|≤exp(−vR²/2) for all v≥0. Each such perturbation separately has superalgebraic right-half-plane decay, but the decay constants need not be uniform in R. Consequently even the full curve above a fixed positive variance can be arbitrarily small while the unsmoothed readout changes by one.
+
+This adds an exact Gaussian analogy to the archive's [pairing-versus-accumulation distinction](../05-knowledge/results/chanpak_mrb_leech_clock_20261114/MRB_LEECH_SOURCES.md). The scalar lost by blur is a particular readout, not an assertion that the MRB nth-root law itself can be blurred without changing its definition.
