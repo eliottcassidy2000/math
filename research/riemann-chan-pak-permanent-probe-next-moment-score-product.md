@@ -29,4 +29,12 @@ The shifted score vectors are majorized by (1,2,...,j). Indeed a subset of k ver
 (j+1)j!+(j−1)! j(j+1)(j+2)/6 <= c_j
                                       <= (j+1)j!+(j−1)! j(j+1)(2j+1)/6.
 ```
-Both endpoints are attained by suitable orientation of the two shores. This prices exact tuning of one lower read, not the intervening integer values or the absolute Chan–Pak count spectrum.
+Both endpoints are attained by suitable orientation of the two shores. This prices exact tuning of one lower read, not the absolute Chan–Pak count spectrum.
+
+## Every intermediate lattice point, with exact multiplicity
+
+Fix the source shore transitive with shifted indegrees X_i=i. On the sink shore, an edge between labels a<b contributes a if a is its tail, and b if b is its tail, to the dot product. The fixed sum of the X_i contributes separately. Reversing this one labeled edge from the all-forward baseline adds b−a; the orientations of distinct sink edges are independent. Thus the increment generating polynomial, in units of (j−1)! of c_j, is exactly
+```
+product_(d=1..j−1) (1+x^d)^(j−d).
+```
+Its support is the whole integer interval from 0 to j(j+1)(j−1)/6: start with the j−1 copies of step one, then add each larger step d, which is at most one more than the already filled maximum. Therefore **every lattice point between the stated endpoints occurs**, and the coefficient above gives its exact number of labeled sink-shore orientations for this fixed source shore. This is a literal Ferrers profile of the distance multiplicities j−d. Keeping the binary cross matrix fixed makes the top moment identical throughout this lower-count bank; coefficients below P_j can still vary.
