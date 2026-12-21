@@ -1,0 +1,23 @@
+# Optimal Fermat degree for every marked cyclic ruling extension
+
+Combine the [arbitrary extension realization](https://github.com/eliottcassidy2000/math/blob/4c716290a5b35168824f1c2d5d34cfbb2ed35447/research/euclid-hodge-fermat-ruling-all-cyclic-extensions.md), [Hardy's two-cap telescope](https://github.com/eliottcassidy2000/math/blob/3e28c34bc5ad0114d9d00d967df0f89f2f9e10e6/research/hardy-hodge-fermat-ruling-saturation-optimal-degree.md), and [ridge packing](https://github.com/eliottcassidy2000/math/blob/db5b1f33161bfd63dda27256f8bbd47aeb3be73a/research/euclid-hodge-fermat-sparse-saturation-optimal-degree.md#all-even-dimensions). For any finite abelian marked extension 0→T→E→Z/g→0 and fixed k≥2, the least even degree of a complex Fermat 2k-fold realizing the extension by adjoining a single ruling to the marked same-matching plane lattice is
+```
+Θ_k((1+log |E|)^(1/k)).
+```
+The marking identifies the old torsion T and the new quotient Z/g; the extension, not merely the isomorphism type of E, is prescribed.
+
+## One marked cap with any specified torsion coordinate
+
+Write T as a sum of cyclic factors C_m and write its extension vector t in those factors. For one factor let b be its coordinate, 0≤b<m. Create a bounded-degree path of graph loops and short binary relators carrying two independent input loops y,z, their copied values, and two output loops of homology classes m y and b z at the terminal site. This is twice the two-register binary telescope. For b=0 use a zero-initialized accumulator (a loop killed by one disk) and follow the same recurrence; the register always has a representative loop. Pad either sequence to equal length with leading zero bits, and use zero initialization for both. By eliminating the accumulator and copied-register variables, the uncapped complex has H₁=Zy⊕Zz. Its relators are independent, so H₂=0. It has O(1+log m) triangles after the private mapping-cylinder triangulations.
+
+Now attach two short terminal caps: one along (output m y) minus (output b z), and a second along the terminal copy of z. In the pair relative to the uncapped complex, the caps freely generate relative H². The exact sequence, or the transpose of their attaching matrix, gives top cohomology with generators C,D (the two cap cochains) and relations
+```
+m C = 0,      −b C + D = 0.
+```
+So top cohomology is C_m and **one triangle in the second cap** represents b times the specified generator C. For this last claim, choose a triangle in the interior of the private disk, and use its orientation sign relative to the disk. Its elementary relative cochain evaluates ±1 on the relative disk generator and zero on the other cap. No large integer is encoded by taking b copies of a flag: the coefficient is supplied by the short attaching relations.
+
+For the free coordinate use Hardy's two caps on y and g y, selecting a flag in the first cap with sign chosen to represent +g in H²=Z. Take a disjoint union of the components. For higher k take each component times a fixed S^(k−2), triangulate the products, and pass to barycentric subdivision. A single top flag inside the named cap triangle times a sphere face represents the selected cap class in the top cohomology cross product, since its cochain evaluates ±1 on the subdivision chain of that one product top cell. Künneth gives precisely the old top cohomology Z⊕T. In every component the only vertices labeled even are those of its one selected top flag. Componentwise signs can be chosen among the flags in a subdivided oriented top simplex; transposing two entries of a maximal flag's vertex order reverses the sign. Thus the all-even indicator represents (g,t).
+
+The union uses O_k(1+log g+∑log m)=O_k(1+log |E|) faces of bounded degree. Use the parity-refined ridge packing, taking preliminary labels that also contain the parity bit. It preserves the whole top boundary and every named face's parity. This gives an even phase alphabet of the required size. The ruling relation is (g,t) in Z⊕T, so saturation after adjoining the ruling gives (Z⊕T)/<(g,t)> with the indicated marked subgroup and quotient.
+
+The lower bound is Hardy's augmented Hadamard bound: the extra row carries the ruling bit, and the torsion product is now |E|. This matches the upper bound even for nonsplit extensions with growing |T| and g. These are actual marked plane and ruling classes on the complex Fermat model, not on the pinned sextic.
