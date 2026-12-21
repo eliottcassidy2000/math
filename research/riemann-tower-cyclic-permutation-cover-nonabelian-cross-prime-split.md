@@ -29,3 +29,13 @@ B ≅ Hom(W,C_(p^t)) ⋊ C_(p^t)
 where a generator acts by a unit of valuation b away from 1. If exp W=p^s (s=0 when W=0), B is nonabelian exactly when min(s,t)>b. In particular it is not enough to know the length of the lifted p-rail: the fixed other periods can supply a genuine noncommuting component even though they were not enlarged. This is analogous to keeping the shared prime marks in a Riesel wheel rather than reducing each lane with no cross information.
 
 Example: m=3²·19=171 and n=3^r·19, r≥4. Here b=1 and W=C₉, so B=C₉⋊C_(3^(r−2)), with the cyclic factor acting by multiplication by a unit congruent to 1 mod 3 but not mod 9. Its commutator group has order 3. By contrast, for m=9 with the same lifted 3-rail, B is just cyclic. In both cases the second Aut visibly separates K; the new nonabelian readout does not provide a recurrent indecomposable tower. It identifies what the affine split can throw away, not a way to prevent the split.
+
+## Next ordinary step: a permanent obstruction to reaching K
+
+[Kaczynski's correction](https://github.com/eliottcassidy2000/math/blob/f6f3d6fed1065762d4b0d17e4e8ae905b0e62df7/research/automorphism-tower-cyclic-permutation-cover-two-indecomposable-rungs.md) observes that splitting at the second step does not make the attached factor follow a bare Aut countdown. In this example, while the split companion B is solvable, P is the perfect residual of K×B and its centralizer is exactly B, so B is characteristic. Quotienting by B gives the complete K. After removing an inner map of K, the remaining cross action is a homomorphism K_ab→Z(B). Consequently the third rung is
+```
+K × (Hom(U_m,Z(B)) ⋊ Aut(B)),
+``
+where K_ab=U_m and Aut(B) acts on the Hom group by postcomposition. This formula only needs solvability of B at this step; it makes no such assumption about subsequent rungs.
+
+When the cross-prime action in B is nontrivial, the third rung prevents an eventual hit on K. Invert its additive subgroup M and fix the unit factor, using B=M⋊C_(p^t). This involution of B conjugates inner conjugation by x∈M to its inverse. Since the unit factor acts nontrivially, some such conjugation has nontrivial odd p-power order. Taking a power yields an inner automorphism of order p inverted by the involution. Thus Aut(B) contains D_(2p), a centerless subgroup, and the third rung contains K×D_(2p). Every centerless subgroup injects through every later canonical inner map: its intersection with the ambient center is trivial. In particular no later rung can have order |K|. For the 171-period example it is the actual extra factor at the third step, not just the binary central-Hom readout, that rules out K as terminal. This does not rule out another, larger terminal.
