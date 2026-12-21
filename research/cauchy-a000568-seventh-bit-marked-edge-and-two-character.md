@@ -26,8 +26,8 @@ I independently compared the resulting contributions with every normalized Burns
 ```js
 const gcd=(a,b)=>b?gcd(b,a%b):a;
 const inv=x=>{x%=128;let y=1;while(x*y%128!==1)y+=2;return y};
-const v2=x=>{let v=0;while(x%2===0){x/=2;v++}return v};
-const fac=x=>{let r=1;for(let i=1;i<=x;i++)r*=i;return r};
+const v2=x=>{let v=0;while(x%2n===0n){x/=2n;v++}return v};
+const fac=x=>{let r=1n;for(let i=1n;i<=BigInt(x);i++)r*=i;return r};
 function B(a){
  let e=a.length*(a.length-2)/2,d=1;
  for(let i=0;i<a.length;i++){
@@ -35,7 +35,7 @@ function B(a){
  }
  for(let x of new Set(a)){
   const f=fac(a.filter(y=>y===x).length),v=v2(f);
-  e-=v;d=d*(f/2**v)%128;
+  e-=v;d=d*Number((f>>BigInt(v))%128n)%128;
  }
  if(e<0)throw Error("out of range");
  return e>=7?0:2**e*inv(d)%128;
