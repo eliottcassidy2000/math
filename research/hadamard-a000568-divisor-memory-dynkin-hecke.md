@@ -20,11 +20,11 @@ This is also a genuine gluing operation: every invariant orientation on the old 
 
 ## Exact information required by this recursion
 
-The smallest sufficient state up to observational equivalence is the restriction of s to the divisors of the allowed future lengths. Future layers cannot distinguish more: the added divisor marks are known. To see the precise sharp form, for a divisor-closed palette D, observe all single-cycle increments for r in D. Subtract the internal contribution and apply Möbius inversion. This recovers phi(d)s_d for every d in D, hence the whole restricted s. (For a palette not divisor-closed, the minimal state instead consists of the observed linear combinations, one per allowed r.) If past lengths also lie in D, inversion recovers every m_r. Equivalently, the gcd matrix on D is Z diag(phi) Z^T, with Z the unit triangular divisibility matrix. In an unrestricted extension model at fixed mass n, the number of distinct states is therefore exactly the number of odd partitions of n. That is an information bound for individual marked states, not a complexity lower bound on computing the summed sequence by other means.
+For a divisor-closed palette D, the smallest sufficient state up to observational equivalence is s restricted to D. Future layers cannot distinguish more: the added divisor marks are known. To prove the converse, observe all single-cycle increments for r in D. Subtract the internal contribution and apply Möbius inversion. This recovers phi(d)s_d for every d in D, hence the whole restricted s. (For a palette not divisor-closed, the minimal state instead consists of the observed linear combinations, one per allowed r.) If past lengths also lie in D, inversion recovers every m_r. Equivalently, the gcd matrix on D is Z diag(phi) Z^T, with Z the unit triangular divisibility matrix. In an unrestricted extension model at fixed mass n, the number of distinct states is therefore exactly the number of odd partitions of n. That is an information bound for individual marked states, not a complexity lower bound on computing the summed sequence by other means.
 
 The first mass where cycle count and existing fixed-set size together do not suffice is 8. At types (1,7) and (3,5) both c=2 and E=4. An added 3-cycle introduces respectively 3 or 5 bits. The collision is absent up to 7 by enumerating the odd partitions there.
 
-Even all prime-power counts together miss mixed divisors: compare 5,5,5,3,3,3,3,45 with 1,1,1,15,15,15,15,9. Both mass 72 and c=8, and both have s_3=5, s_5=4, s_9=1 (all other proper prime-power reads zero). But s_15 is respectively 1 and 4. Appending a 15-cycle therefore costs 31 versus 55 bits. The difference 24 is entirely on the mixed divisor, phi(15) × 3. Passing to prime chains alone is not reversible.
+Even all prime-power counts together miss mixed divisors: compare 5,5,5,3,3,3,3,45 with 1,1,1,15,15,15,15,9. Both mass 72 and c=8, and both have s_3=5, s_5=4, s_9=1 (all other proper prime-power reads zero). But s_15 is respectively 1 and 4. Appending a 15-cycle therefore costs 49 versus 73 bits. The difference 24 is entirely on the mixed divisor, phi(15) × 3. Passing to prime chains alone is not reversible.
 
 ## Type A is literally the prime-power local diagram
 
@@ -35,3 +35,45 @@ In the gcd matrix, the prime-power chain 1,p,...,p^{k+1} has entries G_ij=p^{min
 where A_k is the Dynkin path. For odd good p of the level-11 form, shift the diagonal by p+1−a_p. The resulting determinant is a_{p^k}: expansion at the last vertex gives D_0=1, D_1=a_p, D_k=a_p D_{k−1}−p D_{k−2}, the weight-two Hecke recurrence. At 3 the sequence is 1,−1,−2,5,1 through k=4, as the database gives. The input a_p is supplied by the newform, not computed by the tournament symmetry diagram. At 2 there is no even cycle in a fixed tournament. At 11 the level is bad and the good-prime recurrence is not the correct one.
 
 This identifies a local operator, not an identification of A000568 with modular-form coefficients. For coprime palettes the gcd matrix factors as a tensor product, by the Chinese remainder theorem. Indeed if two permutations have disjoint prime supports, their Cartesian permutation has one length rt cycle for each pair of lengths r,t. Then 2E+c, the number of orbits on ordered vertex pairs including the diagonal, multiplies. The Burnside sum doesn't inherit that multiplicativity. This is the precise division between the local type-A rails and the mixed state needed to glue them.
+
+## Small reproducible checks
+
+```python
+from math import gcd, factorial
+from collections import Counter
+
+def parts(n, low=1):
+    if not n:
+        yield ()
+    for r in range(low, n+1, 2):
+        for tail in parts(n-r, r):
+            yield (r,)+tail
+
+def cost(xs, r):
+    return (r-1)//2 + sum(gcd(t,r) for t in xs)
+
+def weight(xs):
+    return sum(cost(xs[:i],r) for i,r in enumerate(xs))
+
+def count(n):
+    f = factorial(n)
+    value = 0
+    for xs in parts(n):
+        z = 1
+        for r,m in Counter(xs).items():
+            z *= r**m*factorial(m)
+        value += (f//z) * 2**weight(xs)
+    assert value % f == 0
+    return value//f
+
+for n in range(1,8):
+    k = [(len(xs),weight(xs)) for xs in parts(n)]
+    assert len(set(k)) == len(k)
+assert weight((1,7)) == weight((3,5)) == 4
+assert [cost(xs,3) for xs in [(1,7),(3,5)]] == [3,5]
+assert [cost(xs,15) for xs in [(5,5,5,3,3,3,3,45),
+                              (1,1,1,15,15,15,15,9)]] == [49,73]
+assert [count(n) for n in range(13)] == [
+    1,1,1,2,4,12,56,456,6880,191536,9733056,903753248,154108311168
+]
+```
