@@ -1,0 +1,15 @@
+# The Moore-57 equality rectangle has two graph covers and a spectral transfer
+
+Conditional on a degree-57 Moore graph and on the two anticomplete Hoffman–Singleton subgraphs P,Q in the [mass-50 equality footprint](https://github.com/eliottcassidy2000/math/blob/667d7b7ded178ac8c72de4b1cf31952cb0d0c0a0/research/lagrange-moore-positive-relation-mass-fifty-midpoint-obstruction.md). Write R=P×Q for the 2500 common neighbors, Z for the 650 residual vertices. Let D and Y be the adjacency on R and Z, and S the R-by-Z incidence.
+
+**Two covers on the same rectangle.** Each vertex r=(p,q) has one R-neighbor in each of the 42 rows nonadjacent and distinct from p in P, and none in the other rows. Interchanging P and Q gives the same assertion on columns. Hence D is simultaneously a 50-sheet graph cover of the complement of P and of the complement of Q. In particular each pair of nonadjacent distinct rows has a perfect matching, not merely the total projected degree. Each z in Z picks exactly one cell from each row and each column: its 50 R-neighbors form a permutation matrix.
+
+**Every residual component has size divisible by 50.** Every vertex of Z has 50 R-neighbors, every vertex of R has 13 Z-neighbors, and Y is 7-regular. The Moore identity A²+A−56I=J gives
+SᵗS=J+56I−Y−Y².
+For a component C of Y, let x=1_C−(|C|/650)1. Then Yx=7x and x is centered, hence SᵗSx=0. Therefore S1_C=(|C|/50)1. Each rectangle cell has exactly |C|/50 neighbors in C. This forces component sizes 50t with ∑t=13. A size-50 component is another Hoffman–Singleton: every radius-two ball of its 7-regular girth-five graph already has size 50.
+
+**The full spectral transfer.** The zero-row-sum, zero-column-sum rectangle space W has dimension 2401 and is invariant under D by the two covering identities. Centered vectors from Z map into W under S because each z has one R-neighbor per row and per column. The R,Z block of the Moore identity gives DS+SY+S=0 on centered Z (there are no Z edges to P,Q). If Yx=λx, x centered, then
+D(Sx)=−(1+λ)Sx,   ||Sx||²=(7−λ)(8+λ)||x||².
+As Y is 7-regular, λ≥−7; the only centered vectors killed by S are differences of component constants. Thus each nonconstant-within-components residual eigenmode transfers injectively to W, with eigenvalue −1−λ, and accounts for one 7 and one −8 eigenmode of full A in its two-dimensional coupled block. On W orthogonal to the image of S, D itself has only 7 or −8. For c connected components of Z, those remaining multiplicities are 980 and 771+c, respectively: A has 1729 and 1520 such modes overall; the centered P and Q row/column sectors give 98 of each (the 2×2 blocks have trace −1 and determinant −56), the four equitable constants give two 7s and one −8, and the coupled sector gives 650−c of each plus c−1 at 7 from centered component constants on Z. The remaining counts add to 2401−(650−c) as required.
+
+This is additional necessary structure at equality, not an existence result for a degree-57 Moore graph or for a mass-50 relation.
