@@ -60,3 +60,40 @@ for e in D["leaves"]:
 ```
 
 **Reusable distinction.** Conditioning on one named choice does not merely improve a linear combination of the old common weights; it replaces one mixed coordinate by an exact disjunction. The class-price term makes the same branch proof address a cardinality constraint rather than a cap. This finite fence controls compositeness of interlopers only. It does not show that the marked 240 sites are consecutive primes.
+
+## Companion: cap 607 is also impossible, by sixteen separate leaves
+
+[Lagrange's residue screen](https://github.com/eliottcassidy2000/math/blob/398e49e5e02a31af18cdc40a0d0ac009f83f348c/research/lagrange-gilbreath-row238-cap601-conditional-overlap-screen.md) reuses cap-601 weights to cut some cap-607 options. Using a fresh objective and branching further closes all cap-607 options. The [cap tree and integer weights](https://github.com/eliottcassidy2000/math/blob/80f705beca88860833f6203eb06a122014ce7ebc/research/data/fermat-row238-cap607-branch-duals.json) have 14 internal splits and 16 leaves, with minimum positive integer deficit 113,743. Every split lists all nonempty legal classes of its chosen prime; a missing test can be modeled by any listed class because only an upper bound on weight is taken. The cited Hardy witness at cap 677 therefore gives the cap bracket **613–677** independently of the **97–110** unrestricted cardinality bracket.
+
+At each leaf use z=0 and allow all p through 607; the fresh non-capped cardinality price is not used. This verifies that tree in standard Python, with the previous replay's prime function:
+```python
+import json
+D=json.load(open("fermat-row238-cap607-branch-duals.json"))
+Q,U,x=set(D["marked"]),D["holes"],D["origin"]
+assert len(Q)==240 and len(U)==515 and D["cap"]==607
+assert U==[u for u in range(0,4483,2) if u not in Q
+           and all((x+u)%p for p in D["rigid"])]
+P=set(D["free"]) | {p for p in range(2,608) if prime(p) and p not in D["base"]}
+ban={p:{q%p for q in Q} for p in P}
+def check(node, ctx):
+    if "w" in node:
+        w=node["w"]
+        assert len(w)==len(U) and min(w)>=0 and all(isinstance(a,int) for a in w)
+        up=4*max(w)
+        for p in P:
+            mass=[0]*p
+            for u,a in zip(U,w):
+                if u%p not in ban[p]:mass[u%p]+=a
+            up+=mass[ctx[p]] if p in ctx else max(mass)
+        assert (sum(w),up)==(node["required"],node["capacity"])
+        assert sum(w)>up
+        return [sum(w)-up]
+    assert len(node)==1
+    p=int(next(iter(node))); child=node[str(p)]
+    assert p in P and p not in ctx
+    residues={u%p for u in U}-ban[p]
+    assert set(map(int,child))==residues and residues
+    return [d for r in residues for d in check(child[str(r)],{**ctx,p:r})]
+delta=check(D["tree"],{})
+assert len(delta)==16 and min(delta)==113743
+```
