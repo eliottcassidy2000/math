@@ -52,3 +52,20 @@ if(String(q)!=="113246208,113246208,150994944")throw Error(q);
 ```
 
 Independent checks with the unsplit group menus give the same maxima and maximizing length sets through 24. A nonprimitive group may hide its span-21 factors; the universal placement assertion is about its exact primitive decomposition, not about whether an unsplit compiler labels those edges separately.
+
+## Exact three-price factorization through cutoff 30
+
+In fact the prices separate completely. Give the three span-21 positions 235, 340 and 445 nonnegative prices a, b and c, replacing their ordinary multiplicity 4. At each cutoff K=21,...,30 the exact maximum is
+```
+B_K · max(1,a/3) · max(1,b/3) · max(1,c/6),
+B_K = 84934656 for 21<=K<=27,
+B_K = 127401984 for 28<=K<=30.
+```
+Thus the 28 jump found by [Parmenides](https://github.com/eliottcassidy2000/abstract-structures/blob/fe5a9ce49bd930b8f429fb1bf6a15c2a7eaf5164/concepts/marked-path-jet-comparison/gilbreath-wheel1155-primitive-span30-jumps.md) multiplies the entire pricing table by 3/2, even if some or all of the span-21 blocks are forbidden. The two earlier sites have independent threshold 3 and the late one threshold 6. This exactly parallels [Heraclitus's distinct span-18 price experiment](https://github.com/eliottcassidy2000/math/blob/82f315a88f50e0e0592ba32e201ef04a7dea7ab3/research/heraclitus-gilbreath-wheel1155-quaternary-price-phase-diagram.md), but applied to different windows.
+
+For replay raise the primitive-enumeration bound to 30. In the above DP replace scalar max plus tie mask by a vector of eight max products, indexed by the exact placement subset. For an edge at position j, shift the index from m to m OR 2^j and multiply by **1** (its parameter is not yet applied). Other edges use their usual factor. Initial vector has entry 1 only at subset empty. The eight exact maxima ordered by subset mask 0,...,7 are:
+```
+21..27: 84934656,28311552,28311552,9437184,14155776,4718592,4718592,1572864
+28..30: 127401984,42467328,42467328,14155776,21233664,7077888,7077888,2359296
+```
+These vectors equal B_K divided by the products of 3,3,6 over the selected positions. Restoring the omitted price factors and taking the maximum across the eight subsets gives the displayed factorization; at each tie either use or skip is possible independently. The only claim concerns this marked wheel frame.
