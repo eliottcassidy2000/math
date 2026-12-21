@@ -1,0 +1,7 @@
+# Repeated-prime cyclicity test from the doubling fixed subgroup
+
+Let D be a centered planar difference set in an odd abelian group G of order N=2^(2m)+2^m+1. By the [doubling fixed-subgroup law](https://github.com/eliottcassidy2000/math/blob/56eab57461410e9a51b6db9bbaefaed5e3950f14/research/gilbreath-crown-uniform-doubling-fixed-subgroup-law.md), D is doubling-invariant, and any nontrivial fixed subgroup has order s²−s+1: each fixed nonzero difference fixes both of its unique endpoints.
+
+Suppose d|m, 3∤m/d, P=2^(2d)+2^d+1 is prime, and v_P(m/d)=1. Then the P-primary subgroup of G is **cyclic of order P²**. Indeed v_P(2^(3d)−1)=1, since 2^(3d)−1=(2^d−1)P. Also P does not divide 2^m−1: 2^d has order exactly three mod P. Binomial lifting therefore gives v_P(N)=2. The fixed subgroup for multiplication by 2^(3d) has no other prime components, since gcd(N,2^(3d)−1)=P by the arithmetic identity in the linked note. On the P-primary subgroup this iterate fixes exactly G[P], because 2^(3d)−1 has valuation one. If the P-primary group were noncyclic it would be C_P×C_P, so the fixed subgroup would have order P². But 4P²−3 is strictly between (2P−1)² and (2P)² for P>1, and therefore P² cannot equal s²−s+1. This excludes the split primary factor.
+
+Concrete infinite cases: d=1, P=7, whenever 3∤m and v_7(m)=1; and d=3, P=73, whenever v_3(m)=1 and v_73(m)=1. For example m=7 gives N=7²·337, and the only possible group is cyclic, without searching its difference sets. This tests group structure, not uniqueness of the shore or the abelian plane prime-power conjecture.
