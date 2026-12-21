@@ -1,0 +1,29 @@
+# Directed incidence gives a cyclic-only ordinary automorphism step
+
+The [symmetric tensor register](https://github.com/eliottcassidy2000/abstract-structures/blob/f78865d2c7ccaac290c50a9baf9abdef818de290/concepts/marked-path-jet-comparison/symmetric-tensor-register-one-step-completion.md) adjoins all permutations of its equal legs. The [mixed-dual construction](https://github.com/eliottcassidy2000/abstract-structures/blob/d9d2cf9845e4a8a0c5dde8ea854fef0a1cbfe68e/concepts/marked-path-jet-comparison/mixed-dual-tensor-register-normalizer.md) shows that some permutations may lift only with duality. Here we retain a directed incidence pattern across several tensor summands. The ordinary step adjoins exactly the directed graph symmetries, and then is complete. In particular a directed triangle gives *only* the cyclic rotations, not the reflections even when local duality is allowed.
+
+## Construction
+
+Take any finite nonempty loopless directed graph Γ with no repeated arrows; both opposite arrows are permitted. At each vertex i put a copy Lᵢ=GL₄(F₂) and its natural module Uᵢ. Put S=∏Lᵢ and let
+```
+E = (⊕_i Uᵢ) ⊕ (⊕_(i→j) Uᵢ⊗Uⱼ*),     G = E ⋊ S.
+```
+In a displayed summand all unlisted simple factors act trivially. Vertex modules name the natural orientation of each local factor, and each edge module places its natural leg at the tail and its dual leg at the head. There are no coordinates marking a particular vertex name.
+
+**Claim.** G is centerless and Out(G)≅Aut(Γ); in fact Aut(G)≅E⋊(S⋊Aut(Γ)) is complete. Thus if Γ is rigid, G itself is complete; otherwise the first complete rung is one.
+
+## Reading the graph from allowable module actions
+
+As S is a product of nonabelian simple groups, O₂(G)=E, so any automorphism induces a quotient automorphism and a module intertwiner. Over F₂ the natural and dual modules of GL₄(F₂) are inequivalent and the only noninner automorphism class is inverse-transpose; see the [ATLAS for GL₄(F₂)≅A₈](https://brauer.maths.qmul.ac.uk/Atlas/alt/A8/). The summands of E are irreducible and pairwise inequivalent. One can see absolute irreducibility directly: each natural or dual matrix group spans the full matrix algebra, since it contains the transvections, and independent factors span the tensor product algebra. The irreducibles are distinguished by support and by their natural versus dual representation at each supported factor. Distinct opposite arrows have the same support but opposite module types.
+
+A quotient automorphism must permute the simple factors of S. The one-factor summand at each vertex forces the natural orientation there, excluding every local inverse-transpose. The two-factor summands then force the permutation to preserve precisely the arrows. Conversely each directed graph symmetry permutes the vertex and edge summands compatibly, by relabeling the tensor factors with the same roles. These relabelings form an actual representation of Aut(Γ). The module commutant is trivial in GL(E) since the irreducibles occur once and each endomorphism field is F₂.
+
+## No additional step from cocycles or quotient symmetries
+
+H¹(S,E)=0. On a vertex summand this reduces to H¹(GL₄(F₂),U)=0: the other perfect factors act trivially and have no maps to U. The vanishing for the natural module is the commuting-transvection argument in [Lagrange's register proof](https://github.com/eliottcassidy2000/math/blob/dbc16d681e7ad833f2077c393e53d1639c298180/research/lagrange-binary-matrix-register-tower-square-swap-law.md). For an edge summand, restrict to one incident factor. The resulting class must be invariant under the other factor, which acts on a natural or dual factor with no invariants; after an inner correction the values on the other factors must be fixed by the first, again zero. Hence every complement cocycle is inner and the formula for Aut(G) follows, with center trivial by the same fixed-space test.
+
+Now put F=S⋊Aut(Γ). Its centralizer of S is trivial, since the graph permutation group acts faithfully on the set of simple factors. Thus O₂(F)=1, and S is its socle: a minimal normal subgroup disjoint from S would commute with S and be trivial, while the products of base factors in the permutation orbits give minimal normal subgroups generating S. In particular S is characteristic. If an automorphism of F lifts over E, its restriction to S must be one of the module-compatible automorphisms just classified. Each is realized by conjugation in F, and restriction is injective because C_F(S)=1. The module commutant stays trivial. Finally H¹(F,E)=0: kill the restriction to S using the previous calculation; the remaining values lie in E^S=0. Thus E⋊F is centerless and has no outer automorphisms.
+
+## A cyclic-only example and controls
+
+On the triangle 0→1→2→0 the graph symmetry group is C₃. The register has 3·4+3·16=60 binary coordinates. G has order 2⁶⁰·20160³ and its next complete group is exactly three times larger. Adding a single distinguished incoming leaf at one triangle vertex kills the cyclic symmetry and makes G complete at once. Removing the vertex summands in the bare triangle changes the answer in the opposite direction: reflection combined with dualizing all three factors now preserves the edge summands, so all six permutations lift, with no other local dual choices. The requirement of linked duals echoes the [balanced dual banks](https://github.com/eliottcassidy2000/math/blob/03e1bca1c86927ef22415e59042a58266db1a349/research/weil-balanced-dual-ternary-register-one-step-completion.md), while the fact that shared two-vertex supports do not recover orientation echoes the [binary higher exterior repair](https://github.com/eliottcassidy2000/math/blob/bcfe2fd6f01a1fba890637c05337c94a9fb11c0f/research/weil-tournament-branch-holonomy-dyadic-exterior-repair.md). The directed input may be a tournament, but the group constructed here is not asserted to be the automorphism group of that input tournament.
