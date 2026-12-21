@@ -1,0 +1,17 @@
+# The exact defect polynomial after fixing a prime wheel
+
+The [marked wheel criterion](https://github.com/eliottcassidy2000/math/blob/fc072f640420ca5bba7c412d1eabb5d1fd9b01c2/research/cauchy-gilbreath-one-missing-cell-domino-wheel.md) and the [all-defect binary chart count](https://github.com/eliottcassidy2000/math/blob/5b45e431740061a995d008f2673d386d6d1bff25/research/erdos-gilbreath-two-column-binary-height-all-defects.md) combine without enumerating tapes. A fixed root residue and fixed affine slope turn the wheel into forced bits. The resulting defect enumerator factors into one polynomial per gap between forced bits. It gives the exact first admissible defect and its multiplicity.
+
+Let the prime-valued positions sought be p+2s i+2c b_i for i=0,...,L−1, with b_i=0 or 1, in a region strictly above the wheel primes. At each site for each wheel prime, test the two options modulo that prime. If neither option is allowed (either at a single prime or after intersecting options across primes), there is no tape. If just one is allowed, fix the bit. Otherwise leave it free. In particular, for a prime ℓ not dividing sc, each fixed root residue forces b=1 on one entire index class and b=0 on one other class mod ℓ. Compatible primes simply add forced sites.
+
+Adjoin b_(−1)=1 and b_L=0. In an overlap chart the defect q=2k−L equals the number of equal bonds on this extended tape, since every remaining bond alternates and the number of rising bonds is L−k. List all forced positions including the boundaries. For consecutive forced bits u and v separated by g bonds, let ε be the required parity of the number of equal bonds:
+```
+ε = (g mod 2) XOR u XOR v .
+```
+The block needs a number of equal bonds congruent to ε mod 2. Any subset of its g bonds with this parity yields exactly one block, given its starting bit. Therefore the block polynomial is the sum of binom(g,j) z^j over j≡ε mod 2. The full wheel-defect polynomial is the product of these factors. In particular its minimum defect is the sum of ε and the number of minimizing tapes is the product of g over the intervals with ε=1. Superposing different wheels before creating intervals is essential: independent separate counts need not multiply. To count only the nonzero literal third rows, subtract the at most eight zero-row prefixes that pass the same wheel, at their actual defect.
+
+## A congruence obstruction much stronger than one alternating-arm test
+
+If ℓ does not divide sc, the two forced index classes have opposite bits and their intervening gaps alternate between δ and ℓ−δ. Exactly one of those lengths is even, so exactly one interval per full period requires an equal bond. Consequently already one such prime forces defect at least max(0,floor(L/ℓ)−1), regardless of root residue. The exact boundary contribution is obtained by the same two sentinel bits. For example, for ℓ=3, L=9 and any nonzero residue of s and c, the minimum over root residues is 3. Thus defect 1 at length nine, at unit scale and above 3, requires 3 dividing s. The nine-prime window documented by [Euclid](https://github.com/eliottcassidy2000/math/blob/75dabd332df996e2f8d51d926617a67e14be6a65/research/euclid-gilbreath-unequal-two-shore-unit-seam-dipoles.md) is compatible with this obstruction.
+
+This counts tapes allowed by the specified wheel, not consecutive-prime realizations. It retains the same root, slope, and site across all primes, rather than using separately feasible prime projections.
