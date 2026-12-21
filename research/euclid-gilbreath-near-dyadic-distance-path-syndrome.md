@@ -63,3 +63,14 @@ To see it, use Gauss's differentiated graph of parallel paths. Keeping duplicate
 If the minimum change cost is p, any two paths contribute at least p−1 total deficit, and if one of the two has even length they contribute at least p. So the overall radius is at most the balanced sum, or that sum plus one if all lengths are odd. Balanced paths and the hard external parity attain the formula. When M=1 there is one path with no cycle and the all-one report is forced for one syndrome, giving radius s.
 
 More generally let Q be a power of two dividing M and take j=M−Q. The Lucas support of (1+X)^j is exactly 0,Q,2Q,…,M−Q, so the restarted problem splits into Q independent residue lanes. If lane a has s_a positive source sites, use the displayed radius with M replaced by M/Q and s by s_a, and sum; lanes with no source sites add zero. This gives the optimistic charge at every window length, not just an asymptotic half-rate. Direct XOR replay matched every M≤32, all dyadic Q dividing M, and 1≤s≤12.
+
+
+## The exponential work is independent of the large dyadic scale
+
+Every first-h source equation involves only report indices below M, because j+h−1≤M−1. Thus a path's seam signature is just the column of its **first** report bit. Put P equal to the next power of two at least c; P divides M. The identity
+```text
+(1+X)^(M−c) = (1+X)^(M−P)(1+X)^(P−c)
+```
+makes the coefficient word on [0,M−1] a repetition of the length-P row for P−c, padded by c−1 terminal zeros. Consequently the first-h column signature of report index i depends only on i mod P: if i−r<0 for a marked row r<h, the cyclicly wrapped positions are among those zero entries, so the truncation does not break periodicity.
+
+Choose the cheaper complementary assignment on each path first. The remaining problem is to correct an h-bit discrepancy with nonnegative toggle penalties. For paths with the same signature, either toggle none, or toggle just the cheapest one: two toggles of the same signature cancel and cannot improve cost. Thus at most P≤2c signature classes remain, regardless of M or s. This improves the dynamic-programming term to O(P·2^h), after linear scanning at fixed c. It also lets a weighted implementation reuse the same seam table across all larger dyadic M with the same c.
