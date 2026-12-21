@@ -1,27 +1,27 @@
-# Two-row lift test for the repeated-rank marked module
+# Recover the repeated-rank center action from one marked test vector
 
-The [repeated-rank exhaustion](automorphism-tower-envelope-restores-active-gl5-exhaustion.md) reduces the normalized question to pairs (η,d). [Euler computed the identity fiber](euler-automorphism-tower-repeated-rank-kernel-maps.md). Here is an exact test for an arbitrary candidate η, with no enumeration of GL(C) or even GL(ker j₁).
+The [corrected kernel calculation](automorphism-tower-kernel-full-center-and-characteristic-x-seam.md) distinguishes Z=ker j₁, of rank seven in the four-affine-factor model, from W=Z^G=⟨u,z⟩, of rank two. The initial version of this note used W in place of Z and is superseded. Here the full Z gives a stronger *deterministic* test: a candidate middle automorphism has at most one action on Z, and it can be read without enumerating or solving for a matrix on Z.
 
-Write G=M₁, W=ker j₁=⟨u,z⟩, Q=C/W≅im j₁, all module coordinates binary. G fixes W pointwise. Require η∈Aut(G) to stabilize im j₁, and write B for its resulting map on Q. The equivariance Bρ(g)=ρ(ηg)B follows from equivariance of j₁ (the action on the image is conjugation). Choose any linear section Q→C, so the action becomes
+Put G=M₁, E=C/Z≅im j₁, and L=ker ρ_Z ∩ ker ρ_E. For a proposed η∈Aut(G) preserving im j₁ let B be the induced isomorphism on E. Check η(L)=L (necessary), and choose a section E→C giving action matrices
 ```
-g(w,q)=(w+J_g q, ρ(g)q).
+g(w,e)=(ρ_Z(g)w+J_g e, ρ_E(g)e).
 ```
-The displacement code is the row space of J modulo the common relabeling J_g↦J_g+f(ρ(g)−I). More intrinsically it is the image of W* in Ext¹_{F₂[G]}(Q,F₂) by pushing out the module extension. It has rank two: otherwise a nonzero linear functional on W would extend to a G-invariant character on C, contrary to W⊆[G,C]. This is the module-extension counterpart of [Euler's central group-extension code](euler-automorphism-tower-next-center-extension-code.md); the latter lives in H² of a group quotient, not in this Ext¹.
-
-**Two actual shears force the entire action on W.** Let K=ker ρ. For g∈K the displacement J_g is independent of the section. Take any nonzero t∈T and a covector taking t to 1. In the [center-action formulas](automorphism-tower-twisted-core-rigidity-and-next-center-growth.md) use the independent T→u and T→z shears with that covector, all other parameters identity. These act trivially on C/W: on D only the selected central change occurs, the μ-character shear on the other part takes values in z, and the marked X and natural factors otherwise stay put. Use their images or lifts in G, whose additional translations act trivially on C. Name them g_u,g_z∈K; for q_t=t+W we have J_{g_u}q_t=u and J_{g_z}q_t=z. Consequently any lift must use
+For g∈L, J_g is section-independent. The corrected seam calculation proves that for any nonzero v∈V⊂E^G the displacements J_g v span Z. In fact use the named V→T, V→u and V→z shears with a covector taking v to 1. Choose g_i in L so that b_i=J_{g_i}v is a basis of Z. A lift has no freedom to choose its center action A: its only possible columns are
 ```
-A(u)=J_{η(g_u)} Bq_t,     A(z)=J_{η(g_z)} Bq_t.
+A(b_i)=J_{η(g_i)} Bv.
 ```
-η preserves K by the intertwining equation. If these two reads are dependent, reject. In particular restriction to K already detects both individual extension-code rows.
+All reads use the same physical v. If the columns are dependent, reject. Otherwise check Aρ_Z(g)=ρ_Z(η(g))A on generators (and B's corresponding equivariance, automatic from equivariance of j₁). The intrinsic seam fixes x on E and z on Z, so the z basis read may be replaced by the forced A(z)=z, provided the remaining exact tests are still made.
 
-**Exact remaining test.** For that forced A, put the equations
+For clarity, there are two independent linear obstructions. First, L is normal, and restriction gives a section-free displacement map
 ```
-f(ρ(g)−I)=J_{η(g)} B−A J_g
+D : L_ab/2L_ab ⊗ E → Z,  [g]⊗e ↦ J_g e.
 ```
-on the generators of G only. This is a pair of linear systems with the same coefficient matrix. If solvable, d(w,q)=(Aw+f(q),Bq) is invertible and intertwines on the generators, hence everywhere; it satisfies ηj₁=j₁d. Conversely block multiplication forces exactly these equations for any lift. A compact certificate is obtained by concatenating the columns of ρ(g)−I for all generators in one matrix P, with the corresponding two right-hand rows D. The test is D|ker P=0. When accepted, exactly 2^(2m+2) lifts result: the homogeneous difference factors through Q/[G,Q]=C/[G,C]. For a sound early rejection on any k∈K use A J_k≠J_{η(k)}B; zero on K alone is not asserted to imply vanishing of the full residual.
+It is surjective, even on the slice at v. The *full* L-test says ker D is preserved by η_L⊗B. Indeed preservation gives a unique induced A, necessarily the one read above. Equivalently one can test A J_g = J_{η(g)} B on generators of L. This is the integral-register idea in a purely binary model: matching separate ranks does not test preservation of the joint relation space.
 
-Thus the liftability decision is two local reads followed by a two-row relation test, with the same relation space for every candidate η. This does not enumerate Aut(G), assert that all candidates pass, or produce a recurrent halting compiler.
+Second, once A and B intertwine, put R_g=A J_g−J_{η(g)}B and identify its coefficient space with Hom(E,Z) by right multiplication by ρ_E(g)⁻¹. The resulting map c_g=R_gρ_E(g)⁻¹ is a cocycle for g·f=ρ_Z(η(g)) f ρ_E(g)⁻¹. If the full L-test passes, c_g vanishes on L, and this cocycle factors through G/L (L acts trivially on its coefficients). The last and exact test is whether this factored cocycle is a coboundary. Solve the equations on generators of G/L, using any representatives:
+```
+f ρ_E(g) − ρ_Z(η(g)) f = −R_g.
+```
+If solvable then d(w,e)=(Aw+f(e),Be) is invertible, intertwines the action, and obeys ηj₁=j₁d. Conversely any lift satisfies these equations. The answer is therefore zero lifts or exactly 2^(2m+2), by the corrected identity-fiber computation. This does not classify all middle η or prove a recurrence for the tower.
 
-## Gluing dictionary
-
-In the [observation gluing atlas](https://github.com/eliottcassidy2000/abstract-structures/blob/main/cards/kaczynski-observation-gluing-atlas.md) language, the center reads measure transport on the overlap, while the relation-space test sees compatibility across all charts. A graph incidence matrix is the special case in which the columns of P are endpoint differences: there the relations are generated by cycles and the two rows are winding labels. General module generators need not form such an incidence matrix; one needs their actual binary dependencies rather than just the shapes of triangles or pentagons.
+The two stages have different roles: one marked vector reads the entire transport on the hidden center, the full tensor relation test checks it uniformly on the local displacement bank, and the quotient coboundary is the remaining gluing condition.
