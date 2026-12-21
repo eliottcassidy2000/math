@@ -51,3 +51,56 @@ const want='[["4,1",30],["5,1",30],["5,2",18],["6,1",30],["6,2",24],["7,1",6],["
 if(got!==want)throw Error(got);
 ```
 The distinction bits and the shared terminal class are essential; counting independently compatible pair forms would not give a triple.
+
+## Distinct endpoints: there is just one four-word fiber at each depth ≥6
+
+[The four- and five-way threshold replay](https://github.com/eliottcassidy2000/abstract-structures/blob/be4155fecf88d9df909ddd03e38f71c12fe6ee40/abstract-concepts/collatz-inverse-fiber-four-and-five-way-sharp-halving-budgets.md) shows no five-word fiber at budget r+6. Sorting words lexicographically from the **right** gives the following exact extension: at six extras the whole four-word accepting graph is a single path of length six with one initial self-loop. Thus the four-way fiber with core starts 7971, 7973, 7979, 7983 meeting at 1421 is the only such congruence fiber at depth six. At every greater depth the unique core is this one with a shared string of final valuation ones. This is a statement about residue classes for the stated budget, not one numerical endpoint per depth.
+
+Reproduce the live graph using the earlier recurrence applied to three adjacent differences, scaling by the maximum excess over all four words. If two adjacent words have not yet differed, reject any letter that places them out of order. Exact states along the unique path (four excesses, three carries, distinction flags) are
+```
+(0,0,0,0; 0,0,0;0)  -> itself or
+(0,0,0,4; 0,0,5;4)  ->
+(0,0,2,5; 0,8,9;6)  ->
+(1,3,4,6; 8,12,13;7) ->
+(2,3,5,6; 8,10,9;7) ->
+(6,3,6,6; 3,9,6;7) ->
+(6,6,6,6; 2,6,4;7).
+```
+This table can be checked by the following closure certificate (use K=5 as well to verify the no-five bound, rather than taking it on trust).
+```js
+for (const K of [4,5]) {
+ const q=[Array(2*K).fill(0)],ix=new Map([[q[0].join(),0]]), E=[],F=new Set;
+ for(let i=0;i<q.length;i++){
+  const w=q[i],a=w.slice(0,K),m=Math.max(...a),s=w.at(-1),b=[];
+  E[i]=[]; if(a.every(x=>x===6)&&s===(1<<(K-1))-1)F.add(i);
+  function rec(j,t){
+   if(j<K){for(let x=a[j];x<=6;x++){
+    if(j&&!(s>>(j-1)&1)&&b[j-1]>x)continue;
+    b[j]=x;rec(j+1,Math.max(t,x));
+   }return;}
+   const f=2**(1+t-m),h=[];let d=s;
+   for(let l=0;l<K-1;l++){
+    const v=f*w[K+l]+2**(t-b[l])-2**(t-b[l+1]);
+    if(v%3)return;
+    h.push(v/3);if(b[l]!==b[l+1])d|=1<<l;
+   }
+   const u=[...b,...h,d],id=u.join();
+   if(!ix.has(id)){ix.set(id,q.length);q.push(u);}
+   E[i].push(ix.get(id));
+  }
+  rec(0,0);
+ }
+ const live=new Set(F);
+ while(true){
+  const n=live.size;
+  for(let i=0;i<q.length;i++)if(E[i].some(j=>live.has(j)))live.add(i);
+  if(live.size===n)break;
+ }
+ if(K===5){if(q.length!==3581||F.size)throw Error("five");continue;}
+ if(q.length!==1429||live.size!==7||F.size!==1)throw Error("four");
+ for(const i of [...live].sort((a,b)=>a-b))
+  console.log(q[i],E[i].filter(j=>live.has(j)).map(j=>q[j]));
+}
+```
+
+Hence from depth 8 there are **9r−31 fibers of size exactly three**, and one of size four, or **9r−30 distinct endpoint classes with at least three words**. At depths 6 and 7 the exact-three counts are 21 and 31 respectively. The subtraction differs by one depending on whether the four-word fiber is allowed in the count: a single four-word fiber contributes four unordered triples.
