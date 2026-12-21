@@ -1,0 +1,31 @@
+# Two linked spectral reads recover the shear with a sharp polynomial margin
+
+[Shannon's single-read rigidity](./shannon-riesel-unit-shear-spectral-rigidity-all-orders.md) is an exact cyclotomic result. One numerical value can come close to an unrelated spectral entry. Keeping **two linked frequencies**, j and 2j, instead gives a universal polynomial margin: for inequivalent unit shears, the first clock's pair at (1,2) is at distance at least C/n^4 from every pair at (j,2j) of the second clock. Here distance is the maximum difference of the two real adjacency eigenvalues. The n^(-4) order is sharp along arbitrarily large prime clocks.
+
+This is a marked read: the second frequency must be twice the first in each pair. It does not claim that arbitrary unlinked spectral entries give the same guarantee.
+
+## Recover two real coordinates from the two marks
+
+Write c_k=cos(2 pi k/n). At frequency j the two coordinates are x=c_j,y=c_(jq). The adjacency eigenvalues at j and 2j give
+```
+S=x+y=lambda_j/2,
+Q=x²+y²=(lambda_(2j)+4)/4,
+P=xy=(S²-Q)/2.
+```
+Thus the unordered coordinates are roots of t²-St+P. If the two input eigenvalues change by at most epsilon, the coefficients satisfy |Delta S|<=epsilon/2 and |Delta P|<=9 epsilon/8; the latter uses |S|<=2 and |Delta Q|<=epsilon/4.
+
+Set a=c_1 for the first clock, and let x',y' be the coordinates of the competitor. Evaluating its polynomial at a gives
+```
+|(a-x')(a-y')| <= |a Delta S|+|Delta P| <= 13 epsilon/8.
+```
+Distinct cosine values c_k have spacing at least 8/n²: replace indices by 0<=k<l<=floor(n/2), use 2 sin(pi(k+l)/n) sin(pi(l-k)/n), and apply sin z>=2z/pi on [0,pi/2] after reflection for the first sine. If neither competitor coordinate equals a, the displayed product is at least 64/n^4. If one equals a, compare sums and the other differs by at least 8/n² unless the two multisets coincide. Finally equality of multisets at a clock's marked unit pair implies j or jq' is congruent to ±1, so j is a unit and q' is the original shear up to sign and inversion. This also covers the antipodal twin: a zero first eigenvalue does not mask its second marked value. In particular epsilon<1/n^4 is amply sufficient for uniqueness.
+
+## Sharpness comes from a square-sum tie
+
+For all sufficiently large primes n, take original shear 8 and competitor shear 7/4 modulo n at frequency 4. Their coordinate pairs use the indices (1,8) and (4,7), whose sums of squares both equal 65. Therefore the quadratic terms in the cosine expansions at both j and 2j cancel. The fourth sums differ:
+```
+1^4+8^4 - 4^4-7^4 = 1440.
+```
+The linked observations thus differ by Theta(n^(-4)), by Taylor expansion with bounded sixth-order remainder. For primes n>67 these shears cannot be related by sign or inversion, as the possible equalities require n to divide one of 32−7,32+7,56−4,56+4. The 1440 here is the hard margin coefficient of a short equal-square-sum configuration, not a modular clock period.
+
+The marks turn an algebraic equality question in cyclotomic sums into two coordinates of a real Gram-style moment problem. This makes the older square-sum and 1440 themes literal in the shear setting. It does not reconstruct the orientation of the original physical lanes or its embedding.
