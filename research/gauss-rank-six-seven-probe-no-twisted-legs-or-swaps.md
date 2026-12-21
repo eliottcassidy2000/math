@@ -27,3 +27,23 @@ The last equivalence follows by subtracting the already zero term T(x,f(x),-); w
 Independently of any symmetry, take the two null permutations f,g of the marked parameter leg. Choose five addresses v_i successively with the v_i, f(v_i), g(v_i) independent in their three respective spaces. At stage k≤4 at most 3·2^k vectors lie in the union of the three forbidden spans or inverse images, strictly fewer than 64. Transport these three five-frames to the coordinate frames. Then the trilinear coefficients T(i,i,j) and T(i,j,i) vanish for i≤5, all j. This fixes 55 distinct bits in the 216-bit asymmetric tensor chart. It does not assert that the same five-frames can be extended to a matched sixth address, or that a full bank passes. (Five-frame search reduction independently observed during this session by the assisting asymmetric-search worker.)
 
 The chart comparison uses the same principle as the [no-Singer filtration](https://github.com/eliottcassidy2000/math/blob/b46f8f1200f8592ff3c5b6fe587c49026bc31068/research/gauss-automorphism-tower-rank-six-no-singer-null-partner.md): first test which coordinate changes an exact small mark actually permits. It does not settle the automorphism-tower halting conjecture or even the unrestricted seven-versus-eight probe budget.
+
+
+## Verified cyclic orbit reduction and a rank-three diagnostic
+
+The alternating part has exactly six GL(6,2) orbits. Representative support triples (one-based) and orbit sizes:
+```
+0                         1
+123                       1395
+125 + 134                 54684
+126 + 135 + 234           468720
+156 + 234                 357120
+135 + 136 + 146 + 236 +245 166656
+```
+To replay, index the 20 increasing triples by their lexicographic order and represent a form by a 20-bit mask. For each ordered pair i≠j, a transvection pulls back by e_i↦e_i+e_j. On each triple containing i and not j, XOR its coefficient with the one obtained by replacing i with j (read from the original mask). BFS from the six listed seeds, using these thirty actions, yields six disjoint orbits and their sizes sum to 2^20. This implements the full group, since elementary transvections generate GL(6,2). Once A is fixed, the 20 independent conditions that pair the two orientations of each distinct triple leave 56 cyclic parameters: 36 repeated-index orbits and 20 free distinct-triple bits. The first, symmetric orbit is excluded. This is a reduction to five 56-bit slices, not an exhaustive search of them.
+
+For a given f, solving the single 63×36 system with rows vec(x f(x)^t) and target all ones tests both borders. The dual failed-test certificate is an odd subset of those outer products summing to zero. Separately, an explicit cyclic tensor in dimension 3 with coefficient one on the zero-based triples
+```
+001 010 011 012 021 100 101 102 110 120 201 210
+```
+and zero elsewhere has nonzero contractions all of rank two. In little-endian binary labels its directed null map is [0,5,6,7,4,1,2,3]; evaluating the proposed border R=[[1,1,0],[0,1,0],[0,0,1]] gives x^t R f(x)=1 at all seven nonzero points. The actual matching f is nonlinear but f² is the identity. This example is not a six-dimensional witness. It supplies an exact counterexample to identifying the genuine third matching with the relative map of the first two. The worked example and orbit reduction were developed with the cyclic-search worker, with independent replay.
