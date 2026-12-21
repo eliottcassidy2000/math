@@ -48,3 +48,43 @@ for(let i=0;i+3*L<=k;i++){
 }
 console.log({k,min,max,lo,hi,count:hist.reduce((x,y)=>x+y),nmin:hist[min],nmax:hist[max]});
 ```
+
+
+## One arbitrary wrong ending: 400 driver positions suffice on the same panel
+
+The joint-silence test above does not imply the cap-77 threshold of 76 ones at an individual endpoint. We verified that stronger threshold separately for a single raw mistake. If raw ending at offset i from p_j is flipped, Pascal's identity shows that driver r toggles exactly when i is a submask of r+1, since each half-gap parity is the XOR of its two prime endings. The newest ending flips the whole band, rather than one report.
+
+For each endpoint and each possible raw offset, count the change using the exact Hamming intersection with that mask. Across all eligible endpoints j≥400 in the same million-gap tape, the minimum remaining number of ones in rows 146–399 after zero or one arbitrary raw flip is **82**. The first minimum is at j=443539: the true count is 88, and flipping offset 228 leaves 82. Thus every such endpoint still passes the 76-one test with the known cap and binary reset, after one arbitrary raw-ending flip. This is invariance of the finite decision on all one-flip perturbations of the verified prime data, not error correction over arbitrary prime tapes.
+
+The 368-position bound for clean input does not extend to this error model. Among endpoints j≥368, there are 85 that can drop below 76 under one raw flip; the sharp drop is 90→68 at j=33858 with offset 260. The 400-position sufficient length is not claimed minimal. Earlier wall endpoints are covered by the original clean certificate, not by this finite one-error strengthening.
+
+The replay below packs all depths at each endpoint. A sorted mask scan can stop when even losing every bit in the next mask cannot improve the current record minimum or change the failure count. This is distinct from [Euler's location-dependent bound](https://github.com/eliottcassidy2000/math/blob/fbf27468767796b67ff19d108a56c386a7012f5a/research/euler-gilbreath-million-raw-parity-error-bound.md), which controls perturbations of the raw half-gap bit rather than its shared prime-ending inputs.
+
+```js
+const N=1<<20,R=146,K=400,L=16290089;
+const a=new Uint8Array(N),s=new Uint8Array(L+1);
+for(let i=3;i*i<=L;i+=2)if(!s[i])for(let j=i*i;j<=L;j+=i+i)s[j]=1;
+let p=3,n=0;for(let i=5;i<=L;i+=2)if(!s[i]){a[n++]=((i-p)>>1)&1;p=i;}
+if(n!==N)throw Error(n);
+const rows=Array.from({length:Math.ceil((K-R)/32)},()=>new Uint32Array(N));
+for(let r=0;r<K;r++){
+ if(r>=R){const v=rows[(r-R)>>5],bit=1<<((r-R)&31);for(let j=r+1;j<N;j++)if(a[j-1-r])v[j]|=bit;}
+ for(let i=0;i<N-r-1;i++)a[i]^=a[i+1];
+}
+function pc(x){x=x-((x>>>1)&0x55555555);x=(x&0x33333333)+((x>>>2)&0x33333333);return ((((x+(x>>>4))&0x0f0f0f0f)*0x01010101)>>>24);}
+function run(k){
+ const ww=Math.ceil((k-R)/32),tr=(k-R)&31,last=tr?2**tr-1:0xffffffff,ms=[];
+ for(let i=0;i<=k;i++){const m=new Uint32Array(ww);let w=0;for(let r=R;r<k;r++)if((i&(r+1))===i){w++;m[(r-R)>>5]|=1<<((r-R)&31);}if(w)ms.push({i,w,m});}
+ ms.sort((a,b)=>b.w-a.w);
+ let worst=1000,witness=null,fails=0,checked=0;
+ for(let j=k;j<N;j++){
+  let w=0;for(let t=0;t<ww-1;t++)w+=pc(rows[t][j]);w+=pc(rows[ww-1][j]&last);
+  let b=w,ix=null;
+  for(const x of ms){if(x.w===k-R){if(k-R-w<b){b=k-R-w;ix=x.i;}continue;}
+    if(w-x.w>=Math.min(b,Math.max(worst,76)))break;
+    let u=0;for(let t=0;t<ww;t++)u+=pc(rows[t][j]&x.m[t]);const v=w+x.w-2*u;checked++;if(v<b){b=v;ix=x.i;}}
+  if(b<76)fails++;if(b<worst){worst=b;witness=[j,w,ix];}
+ }return {k,worst,witness,fails,checked,masks:ms.length};
+}
+for(const k of [368,400])console.log(run(k));
+```
