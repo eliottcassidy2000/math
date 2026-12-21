@@ -22,7 +22,7 @@ The differences, in those orders, are
 ```
 16 16 33 352 2560 12288 6 6 192 192
 ```
-The seven distinct entries have disjoint nonempty bit supports and hence are independent. Each has odd bitwise dot product with 4691. Take U to be their common kernel. For every mask in 4691+U the ten pairs therefore give exactly ten positive and ten negative signs. This produces a full rank-eight flat, not a union of fractional orbits.
+The seven distinct entries each have a private bit, at positions 4, 0, 8, 9, 12, 1 and 7 respectively (zero-based), and hence are independent. Each has odd bitwise dot product with 4691. Take U to be their common kernel. For every mask in 4691+U the ten pairs therefore give exactly ten positive and ten negative signs. This produces a full rank-eight flat, not a union of fractional orbits.
 
 ## A sharp trade threshold
 
