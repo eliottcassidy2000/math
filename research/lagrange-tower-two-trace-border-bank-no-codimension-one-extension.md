@@ -1,6 +1,6 @@
 # The exact rank-five bank cannot be extended by any sixth slice
 
-The [two-trace-border construction](https://github.com/eliottcassidy2000/math/blob/41bbae7e89b1a3eb8d969a1a78a58a5ba6ba9121/research/erdos-automorphism-tower-two-border-seven-probes.md) supplies a complete rank-five seven-probe bank. It is **not** a seed for a rank-six witness: there is no sixth matrix at all, even an arbitrary asymmetric one, which extends it with its seam. This is a restriction on the *whole old bank*, not just on proposed new matrices having a particular field formula. Combined with the [independent leg-symmetry exclusion](https://github.com/eliottcassidy2000/math/blob/848ed2e0c086ab254dff2dda4d322026b969fbde/research/hadamard-tower-rank-six-three-leg-rigidity-and-five-anchors.md), it directs the remaining search toward a genuinely different asymmetric bank. Existence in that unrestricted case is open.
+The [two-trace-border construction](https://github.com/eliottcassidy2000/math/blob/41bbae7e89b1a3eb8d969a1a78a58a5ba6ba9121/research/erdos-automorphism-tower-two-border-seven-probes.md) supplies a complete rank-five seven-probe bank. It is **not** a seed for a rank-six witness: there is no sixth matrix at all, even an arbitrary asymmetric one, which extends it with its seam. This is a restriction on the *whole old bank*, not just on proposed new matrices having a particular field formula. The remaining search must start from a genuinely different bank. This exclusion applies to candidates with or without a leg cycle. The known square-degree drop concerns a same-source composition of null matchings, not a third edge, so it does not exclude the cyclic-only case. Both cyclic-only and fully asymmetric existence remain open.
 
 ## General exact extension test
 
@@ -38,7 +38,7 @@ As a check independent of the rank-six kernel-degree argument, I enumerated all 
 \[
 1,2,4,8,3,5,6,9,10,12,7,11,13,14,15 .
 \]
-The enumeration uses one bit per orbit of \((i,j,k)\mapsto(j,k,i)\), and XOR-updates the sixteen contraction matrices in binary Gray order. This four-dimensional census is a microcosm, not the argument excluding rank-six cyclic symmetry.
+The enumeration uses one bit per orbit of \((i,j,k)\mapsto(j,k,i)\), and XOR-updates the sixteen contraction matrices in binary Gray order. This four-dimensional census is a microcosm, not an exclusion of rank-six cyclic symmetry.
 
 ```js
 const N=4, U=15, ids=Array.from({length:64},(_,s)=>{
