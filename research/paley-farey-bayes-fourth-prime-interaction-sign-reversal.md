@@ -53,7 +53,7 @@ For order four the full centered polynomial coefficients, beginning at y⁰, are
 ```
 The absolute sum of nonconstant terms at |y|≤1/20 is <18527, strictly below 21312. Thus P₄ is strictly negative on that entire rectangle. Every prefactor in the integral is positive, so I(S)<0 for every four distinct primes at least 83, while the first three orders in that same regime are positive.
 
-The explicit example {83,89,97,101} therefore satisfies all the proper nonempty subset interaction tests positively (with all outside flags common for the respective coefficient), but the full four-way interaction reverses sign. The result is at the level of mixed differences of a fully specified limiting observer, *not* a determinant identity or a counterexample to RH.
+The explicit example {83,89,97,101} therefore satisfies all the proper nonempty subset interaction tests positively, *on every face of the four-prime Boolean box*, but the full four-way interaction reverses sign. Indeed the other primes inside this box, if held disjoint rather than common, just contribute a mixture of extra scalings by c_p on one coordinate or neither. Along with the active log rectangles, all four primes still keep the ratio within the same [0.95,1.05] interval. The positive polynomial bounds for orders one through three therefore apply on every background face, while the top fourth difference remains strictly negative. The result is at the level of mixed differences of a fully specified limiting observer, *not* a determinant identity or a counterexample to RH.
 
 ## 4. Why this matters for the older all-order comparison effort
 
