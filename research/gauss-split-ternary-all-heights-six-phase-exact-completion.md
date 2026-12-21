@@ -42,3 +42,13 @@ For T≥2 exactly T−2 odd decrements are needed, so the rail reaches zero at n
 The only exceptional square has b'=3 (T=3,5). The nonsplit natural cocycle extension distinguishes the axes and removes the final flip, by the [explicit small-rank proof](https://github.com/eliottcassidy2000/math/blob/45a18891ebc8d994bd7792a3cdde2450c6e9861e/research/heraclitus-perfect-rotation-split-ternary-first-complete-rung-five.md). T=1 uses its separate rung-3 start. A square terminal has repeated equal ranks inside its two-axis residual, distinguishing it from every parked rectangle and parked rectangular swap; simultaneous terminal moves on distinct factors cause no extra lag. Before every stated completion the center, missing second axis, missing flip, or missing whole-factor swap gives an actual noninner obstruction.
 
 The rule encodes timing using the full source/target geometry, not only the center order. A real W_b deposition changes the number of named input characters, and a neighbor with one more odd step can avoid a final square flip.
+
+
+## The terminal composition factors recover the entire initial height
+
+Remove the known constant composition-factor multiset contributed by J. For T≥2 write T=2+6(b−3)+j with 0≤j≤5. The largest remaining simple linear rank is b+1. The multiplicities at ranks b and b+1 contributed by the **unparked** terminal part are exactly
+```
+phase j     0      1      2      3      4      5
+pair     (1,1)  (3,1)  (2,2)  (4,2)  (3,3)  (3,5)
+```
+Indeed the unparked terminal groups are respectively F_b, F_b×S_b, W_b, W_b×S_b, W_b×F_b, and W_b×F_b×S_(b+1). Here S_d is the finished square, with two GL_d(2) simple factors; the exceptional rank-three carry also has two copies of GL_3(2) despite lacking the flip. The parked factors contribute three additional copies at rank b when b≥4, and zero at rank b+1 (each prior W_j×F_j contributes three at ranks j and j+1). Thus the largest rank recovers b, and subtracting the known parked contribution from the top two multiplicities recovers j by the table. T=1 is the only endpoint whose largest rank is three. GL_d(2) is simple for d≥3 and its order is strictly increasing, so these labels are intrinsic. Even when neighboring heights have the same first complete rung, their terminal groups are nonisomorphic; the coarse Jordan–Hölder ledger alone distinguishes all heights.
