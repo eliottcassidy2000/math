@@ -1,6 +1,6 @@
 # An asymmetric search filter: no rank-five field block on a parameter hyperplane
 
-The [full leg-symmetry exclusion](./littlewood-rank-six-seven-probe-no-leg-permuting-symmetry.md) leaves asymmetric witnesses. Here is a restriction that applies even if the *whole* corner has no symmetries: **no 5×5 compression of a passing rank-six corner can restrict on a parameter hyperplane to multiplication in F₃₂**, up to arbitrary independent linear identifications of that hyperplane and the two compressed spaces. This excludes building an asymmetric seven-probe witness by extending such a field block in one parameter dimension. It does not rule out general asymmetric constructions.
+Both ordinary cyclic and asymmetric witnesses remain open after the [twist and transposition exclusions](./littlewood-rank-six-seven-probe-no-leg-permuting-symmetry.md). Here is a restriction that requires no symmetry of the whole corner: **no 5×5 compression of a passing rank-six corner can restrict on a parameter hyperplane to multiplication in F₃₂**, up to arbitrary independent linear identifications of that hyperplane and the two compressed spaces. This excludes building an asymmetric seven-probe witness by extending such a field block in one parameter dimension. It does not rule out general asymmetric constructions.
 
 ## An even-count compression test
 
@@ -40,7 +40,7 @@ if(JSON.stringify(ans)!==JSON.stringify([[6,28,23,1],[15,5,20,3],[18,12,22,2],[2
 
 ## A border degree contradiction, without symmetry of B
 
-Write B in blocks with the field compression D in the lower-right and column C(w,t)=Σ_{j=0}^4 c_j w^(2^j)+t c_* above its outside input coordinate (i.e. the five entries below the top-left scalar). Since the compression is invertible on 32 addresses, its invertibility support is the entire support of each marked null-partner coordinate. In particular, at every singular nonzero address both original null partners lie inside the retained five-dimensional spaces.
+Write B in blocks with the field compression D in the lower-right and column C(w,t)=Σ_{j=0}^4 c_j w^(2^j)+t c_* from its outside input coordinate (the five entries below the top-left scalar). Since the compression is invertible on 32 addresses, its invertibility support is the entire support of each marked null-partner coordinate. In particular, at every singular nonzero address both original null partners lie inside the retained five-dimensional spaces.
 
 For z≠0 let w=z^(2^i−1), so that D(w,1) kills z and its left kernel under the trace pairing is z^(−2^i). The full left null partner lies in the compressed dual space, so it annihilates C(w,1). Therefore
 ```
