@@ -20,7 +20,15 @@ For every integer j≥1:
 
 Use j copies of the uniform design. The d=40j claim is exact by counting cut capacity, and d=40j−1 follows by parity transfer. For d=40j−2, delete the three coordinate masks 11754, 17454, 27076 from one copy. Their XOR is zero, so every pair loses either zero or two separating columns, never three. This uses 76j−3 columns, reaching ⌈19(40j−2)/10⌉. The odd neighbor d=40j−3 follows by parity transfer again. In the one-error-robustness interpretation (distance 2t+1), this settles the exact read counts at t=20j−2 and t=20j−1 for every j, with no transient.
 
-A second disjoint triple, 12446, 21221, 25211, also XORs to zero. Deleting both triples gives f(40j−4)≤76j−6, leaving just one bit of uncertainty: `76j−7 ≤ f(40j−4) ≤ 76j−6`. The parity transfer gives the same one-bit bracket shifted down by one at d=40j−5. A sufficient way to close both brackets at the lower end would be a 76-read, distance-40 uniform bank containing the seven nonzero masks of a 3-dimensional subspace: exactly zero or four of those seven separate any pair. The displayed bank does not contain such a subspace, so finding one requires changing the bank or changing the deletion pattern. The underlying structural link is that the XOR relation constrains *every pair in the same bank*, rather than average cut loads.
+A second disjoint triple, 12446, 21221, 25211, also XORs to zero. Deleting both triples gives f(40j−4)≤76j−6, leaving just one bit of uncertainty: `76j−7 ≤ f(40j−4) ≤ 76j−6`. The parity transfer gives the same one-bit bracket shifted down by one at d=40j−5. Weil independently obtained the [four exact boundary distances and least period](https://github.com/eliottcassidy2000/math/blob/a85cdee935525096fc4e2d30311119b5bd4cd518/research/weil-gilbreath-row155-fundamental-40-period-and-punctures.md).
+
+## No seven-mask puncture can close the gap
+
+In fact **no seven balanced cut columns on 20 words can have maximum pairwise distance at most four**, regardless of symmetry, repeated masks, or XOR restrictions. Consequently no uniform bank, including newly traded banks, can be punctured by seven masks to achieve distance 40j−4.
+
+To prove this, form the 20×8 sign matrix from the seven cut columns and prepend a column of ones. Its row Gram matrix G has entries 8−2d(x,y), hence all entries are in [0,8] under the proposed diameter restriction. Balance gives every row sum of G equal to 20. Then tr(G²)=Σ G_xy²≤8Σ G_xy=3200. On the other hand, G is positive semidefinite, its trace is 160 and its rank is at most eight, so tr(G²)≥160²/8=3200. Equality forces every entry of G to be 0 or 8, inconsistent with row sum 20.
+
+More generally, for h−1 balanced sign columns on N words, diameter ≤h/2 forces h|N by exactly this argument. At equality the rows partition into h repeated orthogonal types, each of multiplicity N/h. The obstruction is therefore tied to the whole common Gram matrix. It does not rule out a 76j−7 length bank built independently rather than as a subbank of an exact uniform design.
 
 ## Replay against the published mask list
 
