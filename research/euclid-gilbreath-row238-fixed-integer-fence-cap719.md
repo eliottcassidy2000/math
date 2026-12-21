@@ -28,3 +28,11 @@ assert all(any((z+d)%p==0 for p,r in rows) for d in range(4483) if d not in Q)
 ```
 
 The [latest fixed lower bound of 643](https://github.com/eliottcassidy2000/math/blob/6ddac987f1e0e3857c10f5d8cd06654da4594f8a/research/littlewood-gilbreath-row238-fixed-cap641-exclusion.md) gives a **643–719** bracket as of this certificate. The [fixed 643 inherited-weight screen](https://github.com/eliottcassidy2000/math/blob/6a9f8c5c2e71aaef3dd082f3314f7a538dfcb7e5/research/weil-gilbreath-row238-fixed643-inherited-weight-screen.md) does not itself exclude 643. This is a composite fence, not simultaneous prime realization or proof of Gilbreath.
+
+## Improved fixed witness at cap 709
+
+The same verifier with the following substituted F, len(F)=115, maximum=709 and len(str(M))=323 gives a second reduction, keeping all original phases fixed. All 115 rows again have private holes. The fixed bracket is now **643–709**.
+
+```python
+F=[[19,5],[23,7],[31,30],[37,14],[41,31],[43,38],[47,35],[53,36],[59,26],[79,42],[83,29],[89,19],[97,65],[101,58],[103,94],[107,44],[109,8],[113,64],[127,117],[131,31],[137,90],[139,116],[149,52],[151,65],[157,49],[163,21],[167,90],[173,18],[179,90],[181,175],[191,68],[193,30],[197,183],[199,144],[211,173],[223,153],[227,217],[229,183],[233,104],[239,118],[241,43],[251,160],[257,111],[263,109],[269,44],[271,123],[277,53],[281,136],[283,92],[293,151],[307,16],[311,12],[313,172],[317,282],[331,40],[337,94],[347,240],[349,43],[353,7],[359,10],[367,11],[373,45],[379,50],[383,160],[389,146],[397,89],[401,302],[409,84],[419,160],[421,374],[431,406],[433,257],[439,397],[443,314],[449,324],[457,9],[461,90],[463,309],[467,193],[479,231],[487,25],[491,70],[499,74],[503,130],[509,212],[521,60],[523,511],[541,365],[547,51],[557,430],[563,236],[569,564],[571,366],[577,568],[587,363],[593,174],[599,373],[601,312],[607,421],[613,87],[617,558],[619,55],[631,279],[641,529],[643,391],[647,561],[653,192],[659,484],[661,102],[673,22],[677,361],[683,204],[691,545],[701,161],[709,156]]
+```
