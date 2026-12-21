@@ -4,13 +4,14 @@
 
 Let w be the minimized value of max(i+1,L−i) over the permitted positions. Require z even and z>Δ; the extreme gaps are z−Δ and z. If the whole three-gap alphabet is to be even, additionally require 4∣Δ; the midpoint is then z−Δ/2. For each odd prime p≤L+1:
 1. If p≤w or p∣Δ, require z≡0 mod p.
-2. Otherwise allow z≡0, and for z nonzero allow exactly those classes satisfying
-       2 ≤ (1−Δ/z mod p) ≤ min(p−1,2p−L−1),
+2. If p=L+1 and p∤Δ, allow all classes, including z≡Δ (the short step is zero and repeats an offset).
+3. Otherwise allow z≡0, and for z nonzero allow exactly those classes satisfying
+       2 ≤ (1−Δ/z mod p) ≤ 2p−L−1,
    reading the representative in {0,…,p−1}.
 
-Indeed the [two-arc criterion](https://github.com/eliottcassidy2000/math/blob/f48453c9b556fcd965d4141b2e8e33475f1ba2b7/research/erdos-gilbreath-one-short-gap-minimal-full-wheel-scale.md) immediately forces the first rule for p≤w. For p>w and z≠0 the bad circular interval for the ratio of short to long step is [p−L,1] mod p. If p∣Δ that ratio is 1, so a nonzero z always fails. Otherwise invert z and apply the complement of the circular interval: since 2p>L+1, it is the stated ordinary integer interval. Prime 2 is handled by evenness and larger primes have too many classes to be filled. As shuffling the short gap toward the center can only shrink the set of bad primes for every fixed z, any z feasible somewhere also works at the balanced choice. The span is Lz−Δ, strictly increasing in z.
+Indeed the [two-arc criterion](https://github.com/eliottcassidy2000/math/blob/f48453c9b556fcd965d4141b2e8e33475f1ba2b7/research/erdos-gilbreath-one-short-gap-minimal-full-wheel-scale.md) immediately forces the first rule for p≤w. For p>w and z≠0 the bad circular interval for the ratio of short to long step is [p−L,1] mod p. If p∣Δ that ratio is 1, so a nonzero z always fails. For p≤L invert z and apply the complement of the circular interval: since 2p>L+1, it is the stated ordinary integer interval. Prime 2 is handled by evenness and larger primes have too many classes to be filled. As shuffling the short gap toward the center can only shrink the set of bad primes for every fixed z, any z feasible somewhere also works at the balanced choice. The span is Lz−Δ, strictly increasing in z.
 
-There are exactly 1 allowed classes for each forced prime, 2p−L−1 for an optional odd prime p≤L, and p−1 for an optional prime p=L+1. CRT multiplies these local counts for the exact density among even z. If a repair must preserve a specified wheel rule, intersect the relevant local sets with its congruences before combining. A least nonnegative additive repair is the first permitted z at least the original long gap; there is no need to search other short-gap locations. This counts permissible *shift parameters*, not primes or actual gap occurrences.
+There are exactly 1 allowed classes for each forced prime, 2p−L−1 for an optional odd prime p≤L, and p for an optional prime p=L+1. CRT multiplies these local counts for the exact density among even z. If a repair must preserve a specified wheel rule, intersect the relevant local sets with its congruences before combining. A least nonnegative additive repair is the first permitted z at least the original long gap; there is no need to search other short-gap locations. This counts permissible *shift parameters*, not primes or actual gap occurrences.
 
 ## Seven-wheel example preserving the original two wheels
 
