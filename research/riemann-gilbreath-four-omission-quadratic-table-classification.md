@@ -25,3 +25,7 @@ for(let w=0;w<1<<15;w++){
 }
 console.log(count); // { "2,4":12, "3,6":1, "2,2":3, "2,3":12 }
 ```
+
+## Finite prime comparison
+
+On the first 256 actual prefixes from 3, omit the next prime and choose three more omission ranks among 2..23, then continue through rank 24. Of 394,240 masks, 7,686 fail; in 157 every proper subset remains binary through rank 24. At the first failing endpoint, 154 of those height tables have degree four and three have degree three. None is quadratic. The three cubic examples omit (13,19,31,37), (29,41,53,59), and (61,113,127,131) from prefixes ending at 11,23,59 and first fail at 41,61,137 respectively. This is a finite nonappearance, not a general impossibility.
