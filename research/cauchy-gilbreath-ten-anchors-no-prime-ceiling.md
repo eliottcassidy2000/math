@@ -167,6 +167,7 @@ for(const [d,p,C] of out.filter(x=>x[1]===435817||x[1]===435859)){
  }
 }
 
+{
 const T=tapes, sites=[...new Set(T.flatMap(t=>t.C))].sort((a,b)=>a-b), panel=T.map(t=>new Map(t.C.map((x,i)=>[x,i]))), bits=T.map((_,i)=>1n<<BigInt(i)), ALL=(1n<<BigInt(T.length))-1n;
 const bank=new Map(), M=440000, sp=new Int32Array(M+1);
 for(let x=2;x<=M;x++)if(!sp[x])for(let j=x;j<=M;j+=x)if(!sp[j])sp[j]=x;
@@ -188,4 +189,5 @@ const triangles=[];for(const [u,v] of edges)for(const w of adj.get(u.id))if(w>u.
 
 if(edges.length!==2 || triangles.length)throw Error("unexpected bank graph");
 console.log(edges.map(e=>e.map(v=>[v.p,v.q])));
+}
 ```
