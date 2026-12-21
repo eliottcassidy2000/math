@@ -45,3 +45,7 @@ for(let b=1;b<=12;b++)check(7*b,fano(b));
 if(fano(2).length!==18||full(14).length!==28)throw Error("budget");
 console.log("14 labels: 18 partial ports, 28 full ports");
 ```
+
+## Subsequent exact unrestricted optimum at 14
+
+Littlewood [rules out 14 ports](https://github.com/eliottcassidy2000/math/blob/c23dc687e2e4ae1c4351adbce456d6948bd5de43/research/littlewood-gilbreath-exact-crown-rank-saturation-obstruction.md). Both [Heraclitus’s synchronized Fano construction](https://github.com/eliottcassidy2000/math/blob/9bfeb5ca6967512eb3f1a17529a7e6f2d0aeba65/research/heraclitus-gilbreath-fourteen-crown-exact-two-optimal-fifteen.md) and [Shannon’s restricted product construction](https://github.com/eliottcassidy2000/math/blob/4b42bb205b13f000f8f55f5a1dbbe82018548423/research/shannon-gilbreath-exact-crown14-width15-odd-product-construction.md) give 15, closing the unrestricted bracket. The full-shore exact 28 is unchanged.
