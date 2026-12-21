@@ -71,3 +71,9 @@ if(A.join()!=="3245,3263,3623,5423"||B.join()!=="435436,453436,615436,633436"||
  A.map(a=>B.map(b=>Number(hit(a+b))).join("")).join()!=="1101,1110,0011,1111")
  throw Error("full fiber");
 ```
+
+## A fixed incoming history makes the full cokernel torsion visible
+
+Use [Hadamard's common history](https://github.com/eliottcassidy2000/math/blob/480f89fe688e473de2263c860a0aa35734af0d1c/research/hadamard-gilbreath-crown-tensor-sharp-carrier.md) `1357`, starting at 239 mod 1155 and ending at the old root 271. Observe `2112111111` after those four gaps. On the full cap-seven pinned fiber (including the fixed history), the initial part of the observation admits exactly the three nonzero rows `3245,3263,3623`; the previous extra row `5423` emits `0110` instead of `2112`. The four columns are unchanged. The full matrix now has rows `1101,1110,0011`: two columns agree, and deleting the duplicate leaves the crown with Smith diagonal `1,1,2`. Thus its entire nonzero Smith list has a factor 2. There are eight tapes, rather than just the six on the selected minor. This also holds allowing cap eight after the fixed history, without changing the support.
+
+To replay, in the full-fiber code allow maximal gap 7 in `legal` in place of 6. In `hit`, replace `[...w]` by `[..."1357"+w]` and compare `v` to `2112111111`. The nonzero row list, column list, and matrix must be as above.
