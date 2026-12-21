@@ -1,8 +1,8 @@
-# The smallest nonabelian depth-nine model has exactly 936 elements
+# Corrected bounds on the first nonabelian depth-nine model
 
-For the marked nonhalting triangular clock at relation depth nine, the least order of a finite model with *noncommuting translation conjugates* is **936**. This is distinct from the unrestricted minimum 432, which has commuting conjugates. The argument continues [Shannon's six-conjugate reduction](https://github.com/eliottcassidy2000/math/blob/59dc21f5de45bc7f9f93c772bb7bb56844f6f796/research/shannon-triangular-depth-eight-nine-unrestricted-centralizer-proof.md), [the eight-conjugate test](https://github.com/eliottcassidy2000/math/blob/main/research/triangular-depth-nine-nonabelian-order-at-least-576.md), and [the square-clock bound 864](https://github.com/eliottcassidy2000/math/blob/main/research/triangular-depth-nine-nonabelian-order-at-least-864.md).
+For the marked nonhalting triangular clock at relation depth nine, the least order of a finite model with *noncommuting translation conjugates* lies in **[960,2808]**. An earlier revision miscounted the attaining group by a factor of three. This is distinct from the unrestricted minimum 432, which has commuting conjugates. The argument continues [Shannon's six-conjugate reduction](https://github.com/eliottcassidy2000/math/blob/59dc21f5de45bc7f9f93c772bb7bb56844f6f796/research/shannon-triangular-depth-eight-nine-unrestricted-centralizer-proof.md), [the eight-conjugate test](https://github.com/eliottcassidy2000/math/blob/main/research/triangular-depth-nine-nonabelian-order-at-least-576.md), and [the square-clock bound 864](https://github.com/eliottcassidy2000/math/blob/main/research/triangular-depth-nine-nonabelian-order-at-least-864.md).
 
-## Lower bound: there is no model of order 864 through 935
+## Lower bound: there is no model below 960
 
 Use the same conjugacy class graph (edges mean noncommuting), and centralizer C of a. For at least ten conjugates the square-clock argument gives |C|≥96, hence order ≥960. Seven and eight are excluded as before (the viable eight-vertex graph requires order ≥1152). In the range at issue the only cases to check are six and nine.
 
@@ -18,7 +18,7 @@ If the outside vertices form a b-cycle of length three, let e be the number of o
 
 In three triangles the conjugation image contains S₃³, since each acting vertex transposes the other two members of its own component and fixes both other components. This already has order 216; the kernel contains a² of order at least five. So this case needs at least 1080 elements. This closes the entire lower range.
 
-## A 936-element model
+## A 2808-element model
 
 Use
 ```
