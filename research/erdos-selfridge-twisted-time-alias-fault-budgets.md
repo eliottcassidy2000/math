@@ -47,3 +47,46 @@ for(const [t,n] of [[2,256],[37,128]])
 ok([2,38,46,62].every(t=>at0[t]===at0[2])&&
    [37,89,93,101].every(t=>at0[t]===at0[37]),"fixed witness");
 ```
+
+
+## One simultaneous snapshot instead of different ticks
+
+In response to the [rectangle-bank census](euler-selfridge-rectangle-optimal-clean-bank-census.md), require all selected probes to be read at the same tick. The first two-site clean bank is available at time 19, for example sites 13 and 18. There are exactly 11,328 optimal site pairs counted with their time labels over the 2,044-tick period, at 724 different times. With one wrong symbol and one flagged erasure the first minimum-size bank is available at **time 23**: read sites {10,13,14,17,18,21,22,25}. At earlier ticks no eight-site bank works. These are spatial symbols at one time, not consecutive clocks at one site.
+
+To replay, append the following to the previous block. The search for the first fault-tolerant bank groups spatial sites that reject exactly the same aliases; it enumerates how many sites to use from each group, not individual site subsets. Discarding a superset of a required rejection profile is valid because all multiplicities are nonnegative.
+
+```js
+let cleanFirst=null, pairCount=0, goodTimes=0, robustFirst=null;
+function bank(masks){
+ const U=[...new Set(masks)].filter(Boolean);
+ const groups=U.map(s=>I.filter(i=>masks[i]===s));
+ const full=Array.from({length:30},(_,j)=>j).filter(j=>j!==ix);
+ const req=full.map(j=>U.reduce((m,s,i)=>m|((s>>j&1)<<i),0));
+ if(req.includes(0))return null;
+ const unique=[...new Set(req)];
+ const min=unique.filter(a=>!unique.some(b=>a!==b&&(a&b)===b));
+ let witness=null;
+ function visit(i,left,used){
+  if(i===U.length){
+   if(min.every(s=>used.reduce((n,w,k)=>n+w*(s>>k&1),0)>=4))
+     witness=used.flatMap((w,k)=>groups[k].slice(0,w));
+   return;
+  }
+  for(let w=0;w<=Math.min(left,groups[i].length)&&witness===null;w++)
+   visit(i+1,left-w,[...used,w]);
+ }
+ visit(0,8,[]);return witness;
+}
+for(let t=0;t<2044;t++){
+ const masks=I.map(i=>X.reduce((m,x,j)=>m|(x[i]!==X[ix][i]?1<<j:0),0));
+ let hits=0;
+ for(let i=0;i<36;i++)for(let j=i+1;j<36;j++)if((masks[i]|masks[j])===all){
+  hits++;if(cleanFirst===null)cleanFirst=[t,i,j];
+ }
+ pairCount+=hits;goodTimes+=+(hits>0);
+ if(robustFirst===null){const w=bank(masks);if(w!==null)robustFirst=[t,...w];}
+ X=X.map(R);
+}
+ok(cleanFirst.join()==="19,13,18"&&pairCount===11328&&goodTimes===724,"clean simultaneous census");
+ok(robustFirst.join()==="23,10,13,21,14,22,17,18,25","first noisy simultaneous bank");
+```
