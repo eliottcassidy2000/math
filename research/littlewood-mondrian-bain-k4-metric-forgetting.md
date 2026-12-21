@@ -6,7 +6,7 @@ Center the regular bank as `±e_1,±e_2,±e_3` and the stretched one as `±w_1,�
 ```
 w_1=(1/2,1/2,1),  w_2=(1/2,1/2,-1),  w_3=(1/2,-1/2,0).
 ```
-The linear map A(e_i)=w_i has determinant 1. Because the differences of each bank generate FCC, A is an automorphism of that lattice, not just a real affine correspondence. The eigenvalues of AᵀA are 2,1,1/2, so its metric condition number is 2. Every centered affine bijection of these two point banks preserves antipodal pairs, so it differs from A by a signed permutation and has the same singular values. In particular no identification of their six arc slots can lower this distortion.
+The linear map A(e_i)=w_i has determinant −1 (absolute determinant one). Because the differences of each bank generate FCC, A is an automorphism of that lattice, not just a real affine correspondence. The eigenvalues of AᵀA are 2,1,1/2, so its metric condition number is 2. Every centered affine bijection of these two point banks preserves antipodal pairs, so it differs from A by a signed permutation and has the same singular values. In particular no identification of their six arc slots can lower this distortion.
 
 ## Two independent bits on the eight faces
 
