@@ -1,8 +1,14 @@
-# Actual-prime Gilbreath switch tapes: seven eighths of one cube
+# An actual-prime Gilbreath cube invisible to any two named gaps
 
 Extend the [three-pair test](https://github.com/eliottcassidy2000/math/blob/db8a8fb93ba79b318972996d27b1647d70092a85/research/euclid-gilbreath-seven-switch-marginal-obstruction.md), not the original prime-2 wall. The palette is ordinary prime gaps 12 and 18; each pair consists of one of each and the terminal gap is 12. Bit j records whether 18 comes first in pair j, with j=0 the first pair. Pascal row six has nonzero bits at indices 0,2,4,6, so the apex is 6 times the parity of the three switch bits. The first fold restricts values to 0 or 6, so this XOR formula is exact over the integers.
 
-## Unconditional one-site trade
+## Unconditional two-site trade
+
+**All eight masks now have actual consecutive-prime representatives.** The missing mask 7 starts at 1,377,921,899. Trial division of every integer in its 102-wide interval gives precisely these primes: 1377921899, 1377921917, 1377921929, 1377921947, 1377921959, 1377921977, 1377921989, 1377922001. Its apex is 6. The even-parity masks 0, 3, 5, 6 all have apex 0; the odd-parity masks 1, 2, 4, 7 all have apex 6. Any two named gaps constrain at most two switch bits and therefore see the same empirical distribution across the two four-window banks. Two gaps within the same adjacent pair are allowed. The fixed tail, unordered pair records, and pair-boundary offsets also agree. The starts need not share a prescribed external residue phase. Four windows per bank are necessary because vanishing two-bit marginals leaves only the full parity direction.
+
+The one-billion census left mask 7 missing. For that mask use offsets (0,18,30,48,60,78,90,102). Modulo the product 9,699,690 of primes through 19, keep exactly the 15,840 residues where no target is zero modulo those primes. Inspect the retained starts above one billion in increasing order. Trial division first checks the designated sites; then reject any extra prime in the interval. The first success was candidate 617,166 among these starts; it was the 22nd one with all eight designated sites prime.
+
+## The smaller one-site trade
 
 Masks 0 and 5 have apex zero; masks 1 and 4 have apex six. Each side contains the same multiset of values at **every individual named gap position**, in addition to their fixed pair boundaries and common palette. The first and third switches vary on a square while the middle one is fixed. This compares two banks of genuine consecutive-prime blocks, not just two individual blocks with equal unordered pairs. It proves failure of the one-site marginal certificate even on actual primes.
 
@@ -48,6 +54,7 @@ To verify an individual witness, trial-divide every integer through the end of i
 | 4 | 796953329 | 796953431 | 6 |
 | 5 | 161636491 | 161636593 | 0 |
 | 6 | 447040409 | 447040511 | 0 |
+| 7 | 1377921899 | 1377922001 | 6 |
 
 For the one-billion census the missing mask is decisive: a signed bank on the three-bit cube vanishing on all two-bit marginals can only be proportional to full parity (the seven lower Walsh coefficients vanish). It cannot have one zero entry unless the entire weight is zero. Conversely, supplying all eight masks immediately gives an exact two-site-marginal trade. The displayed square already ties two of the three cross-switch pair marginals and loses only the one across its two varying switches.
 
