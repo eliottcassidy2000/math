@@ -58,6 +58,34 @@ def integer_criterion(data, h):
     return True
 
 
+def binary_checks(states):
+    def complete_triples(m):
+        return all(len({tuple(sorted((x % m, y % m, s) for x, y, s in row))
+                        for row in states[t, i]}) == 12
+                   for t, i in product(range(2*m), range(len(SPLITS))))
+
+    require(not complete_triples(16) and complete_triples(32), "paired triples")
+    for mask in (40, 41):
+        row = states[6, 0][MASKS.index(mask)]
+        require(sorted((x % 16, y % 16, s) for x, y, s in row) ==
+                [(0, 10, 0)]*3 + [(6, 4, 1), (10, 4, -1)], mask)
+    all32, even = range(32), range(0, 32, 2)
+    for candidates in [product([1], all32, all32), product(even, [1], all32),
+                       product(even, even, [1])]:
+        require(not any(passes(states, 32, c) for c in candidates), "five bits")
+
+    def pascal(b):
+        return (1, b-1, 3*(b-1)**2-1)
+
+    good = [b for b in range(64) if passes(states, 64, pascal(b))]
+    require(good == [8, 10, 24, 26, 40, 42, 56, 58], good)
+    require([m for m in (61, 63, 113, 127) if passes(states, m, pascal(56))]
+            == [61, 63, 113], "shift 56")
+    require([h for h in range(56) if passes(states, 56, (1, 3, h))]
+            == [0, 14, 28, 42], "modulus 56")
+    print("all six-bit Pascal shifts", good)
+
+
 def main():
     data = []
     for mask in MASKS:
@@ -66,7 +94,8 @@ def main():
     require([h for h in range(-2, 3) if integer_criterion(data, h)] == [-2],
             "integer corrections")
     states = {(t, i): tuple(values(data, i, t))
-              for t, i in product(range(34), range(len(SPLITS)))}
+              for t, i in product(range(254), range(len(SPLITS)))}
+    binary_checks(states)
     for m in range(2, 14):
         good = {coeff for coeff in product(range(m), repeat=3) if passes(states, m, coeff)}
         expected = {(u, k*u % m, 6*u % m) for u in range(1, 13) for k in (3, -3)}

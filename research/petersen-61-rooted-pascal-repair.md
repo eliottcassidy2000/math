@@ -28,6 +28,15 @@ permutation. Integrality follows from \(z^3\equiv z\bmod6\) and
 \(z^2\equiv z\bmod2\). Sort the five outputs only after combining
 the three readings.
 
+**One bit of auxiliary data.** The pre-sync forecast at
+`6fd2ecf359` that a single degree mark suffices for the 61 exception
+holds even without keeping the name. At mask 5 all five outdegrees
+are even. At mask 40 two are odd. Append the bit “does some vertex
+have odd outdegree?” to the integer cubic spectrum. The uniqueness
+of the old collision makes this sufficient on the entire family.
+That same collision makes zero additional bits impossible if the
+old spectrum must be left unchanged.
+
 **Over the integers**, \(M-2s\) distinguishes all twelve classes for
 every split at every \(t\). It is the only working correction \(M+hs\)
 for \(-2\le h\le2\). At \(t=5,\ a=61\), on the second list with
@@ -73,6 +82,49 @@ Masks 8 and 10 have equal score sequence \(11233\) and distinct types.
 Thus no such finite list of odd moments works uniformly. In particular
 no fixed number of low binary digits repairs the odd family. Over the
 integers there is no forced return to \(-1\), as \(M-2s\) illustrates.
+
+## The sharp binary version and why 56 is an allowed shift
+
+**PROVED with finite-exact residue checks.** For one linear combination
+per root as above, six low bits suffice uniformly. Five cannot suffice.
+More precisely, the family
+\[
+                  P_b=\sum_{\pi(0)=c}\binom{z+b}{3}
+\]
+works modulo 64 for every split and width **if and only if**
+\(b\equiv8,10\bmod16\). In particular one may shift by 56.
+For \(b=56\) the same observation also works separately modulo
+61, 63 and 113. It fails modulo 127. These are choices of coefficient
+and modulus for a classification on five names, independent of the
+[Hamilton path counts on eight names](chanpak-61-63-rooted-transition.md).
+
+For the lower bound work modulo 32. Divide a nonzero triple by its
+common power of two. An injective triple would still be injective on
+retaining the resulting residues modulo 32, since multiplying back
+recovers the original data. Multiply by an odd unit to normalize its
+first odd coordinate to one. The three cases are \((1,*,*)\),
+\((2i,1,*)\), and \((2i,2j,1)\), giving \(1024+512+256=1792\)
+possibilities. Exhausting these on the same finite tables rules out
+all of them, hence also every smaller power of two.
+
+Keeping the three readings separately changes the boundary. Even
+\((M\bmod16,Q\bmod16,s)\) fails at \(t=6\), first list with split
+zero. Masks 40 and 41 share three copies of \((0,10,0)\) together
+with \((6,4,1),(10,4,-1)\). The full triple modulo 32 distinguishes
+all classes everywhere. Thus loss at five bits in the scalar model
+comes from combining the readings.
+
+For the upper bound expand with \(l=b-1\):
+\[
+                P_b=M+lQ+(3l^2-1)s+24\binom b3.
+\]
+The constant is common to all roots and tournaments. The remaining
+coefficients depend only on \(b\bmod64\). Testing the 64 shifts
+for \(0\le t<128\) gives \(8,10,24,26,40,42,56,58\).
+The pairing is forced by converse since
+\(\binom{-z+b}{3}=-\binom{z+2-b}{3}\). For comparison, if 56
+is the **modulus** instead, \(M+3Q+hs\) works exactly for
+\(h\equiv0\bmod14\). This is distinct from using 56 as a shift.
 
 ## Finite reduction and replay
 
