@@ -11,3 +11,19 @@ Put W=3t+2dx. The cubic becomes z²W=−t³−2x³, so on W≠0 it is Z²=AX³+B
 j=256(B²−3AC)³/(A² disc(AX³+BX²+CX+D))=−6912s/(1−s)².
 ```
 As s goes from 0 to 1, j runs from zero to −infinity; as s goes from −1 to 0, j runs from 1728 to zero. Rational d produce a dense subset of the half-line; real d realize it all. At d=−1 the formula recovers j=746496/961. Combined with [Hadamard’s topological uniqueness](https://github.com/eliottcassidy2000/math/blob/27ef7fbfad12b5d050a14b9d3947c4442b0ca15f/research/hadamard-riesel-rational-realization-free-signed-six-clock.md), this says the same named signed action allows the entire interval, not that a particular labelled graph embedding does.
+
+## Every rational j in the allowed range is attained over Q
+
+Density from this particular one-parameter pencil can be replaced by exact realization. For a given rational j<1728 with j≠0 set u=j/(1728−j), A=3u, B=2u. Then 1728·4A³/(4A³+27B²)=j and 4A³+27B²>0. Change B to −B if needed to ensure B>0. For j=0 take (A,B)=(0,1), and for j=1728 take (A,B)=(1,0). Work on the smooth plane cubic
+```
+t z² + x³ + Axt² + Bt³=0.
+```
+Its j is the specified one; on t≠0 it is the Weierstrass form with opposite cubic sign, which leaves j unchanged.
+
+Project to [X:z] where X=x−qt and q is a rational parameter. The derivative with respect to the variable t, at fixed X,z, is
+```
+3q x² + 2Axt + (qA+3B)t² + z².
+```
+It is positive definite for q in a nonempty open interval: choose q large for A>0, any positive q for A=0 and B>0, and q near −3B/(2A)>0 for A<0. In the last case the two-variable determinant at that q equals −27B²/(4A)−A², positive by 4A³+27B²>0. The coefficient of t³ in the projected polynomial is therefore positive as well. Thus every real projective fiber has exactly one root on the real line, including z=0, by strict monotonicity and cubic growth.
+
+The projection center [q:1:0] lies on z=0, which is transverse to the plane cubic because the binary cubic there has distinct roots. Avoid the finitely many intersections with its flex tangent lines. Then no fiber has a triple root; all branch fibers have exactly one double and one simple root, and the same S₃ and freeness argument applies. This choice can be made rational in the open interval. The upshot is exact: **every rational j≤1728, including both CM boundary examples 0 and 1728, is realized by rational equations** for the free signed C₆ type.
