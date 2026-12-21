@@ -56,3 +56,18 @@ if(!((lo+2n*U)**2n<7n*U**2n&&7n*U**2n<(hi+2n*U)**2n&&
 ```
 
 In the torsion model S≤m/2+O(1). The resulting upper coefficient in m^6 is C/64; the pentagonal prism provides a lower coefficient of 0.0001605182265933192.../64. The next step is to price the common signed minors rather than only label trees on the two winning hosts.
+
+## Exact planar label-graph maximum
+
+Using 16051 rather than 16648 in the strict upper-bound test excludes every host apart from the following seven. The first six have the stated K3,3 subgraphs:
+```
+missing edges        K3,3 shores
+01,02,12,34,35,45    126 | 345
+01,02,12,34,35,46    012 | 456
+01,02,03,45,46,56    123 | 456
+01,02,13,24,35,46    135 | 246
+01,02,03,12,45,46    123 | 456
+01,02,13,23,45,46    123 | 456
+01,02,13,24,34,56    none (pentagonal bipyramid)
+```
+Skip the final five rows of this table in the certificate loop (the first two are already outside it). Euler's bipyramid optimum strictly exceeds 16051/100000000, as already follows from sqrt(10)>3.16227766. Every simple planar graph on seven vertices extends to a triangulation on the same vertices, with zero new weights if necessary. Thus the bipyramid is the unique optimal planar **label host**. Nonplanar label hosts still require the physical cotree test.
