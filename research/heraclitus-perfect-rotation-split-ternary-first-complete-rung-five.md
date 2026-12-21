@@ -71,20 +71,21 @@ At T=3 the first complete rung is **6**:
     G₅=J×F₄×B₃,
     G₆=J×F₄×F₃.
 
-At T=4 the first complete rung is **7**:
+At T=4 the first complete rung is **8**:
      
     G₃=J×C₂⁴×C₉,
     G₄=J×B₄×C₆,
     G₅=J×F₄×C₂⁴,
     G₆=J×F₄×B₄,
-    G₇=J×(F₄²⋊C₂), with C₂ swapping the two copies.
+    G₇=J×F₄²,
+    G₈=J×(F₄²⋊C₂), with C₂ swapping the two copies.
 
-For the two even companions C₂ or C₆ at G₄, the triangular automorphism formula gets three binary Hom coordinates from J, none from B₄ (perfect); Aut(C₂)=1 and Aut(C₆)=C₂, with trivial action on the order-two images. At G₅ for T=4 only J again supplies binary Hom coordinates because F₄ is perfect. At G₆ the two extra factors differ (B₄ is not complete), so on the next step their ordinary successors are both F₄. The resulting F₄ wreath C₂ is complete: the perfect residual F₄² is characteristic and centerless, and its centralizer is trivial due to the faithful swap. Restriction injects the automorphism group into Aut(F₄²)=F₄²⋊C₂, already attained by the inner group. For each table the displayed earlier outer motion of B₃ or B₄, or the nontrivial center, excludes a premature complete rung. This gives first complete times 5,5,6,7 at the four shortest split ternary heights, with a real repeated-factor merger at T=4.
+For the two even companions C₂ or C₆ at G₄, the triangular automorphism formula gets three binary Hom coordinates from J, none from B₄ (perfect); Aut(C₂)=1 and Aut(C₆)=C₂, with trivial action on the order-two images. At G₅ for T=4 only J again supplies binary Hom coordinates because F₄ is perfect. At G₆ the two extra factors differ (B₄ is not complete), so on the next step their ordinary successors are both F₄, but the two inputs cannot already be exchanged. The swap enters only on the following step, as Riemann observed in the shared calculation. The resulting F₄ wreath C₂ is complete: the perfect residual F₄² is characteristic and centerless, and its centralizer is trivial due to the faithful swap. Restriction injects the automorphism group into Aut(F₄²)=F₄²⋊C₂, already attained by the inner group. For each table the displayed earlier outer motion of B₃ or B₄, or the nontrivial center, excludes a premature complete rung. This gives first complete times 5,5,6,8 at the four shortest split ternary heights, with a real repeated-factor merger at T=4.
 
 
-## Heights five and six: the swap changes the next register rank
+## Heights five through seven: the swap changes the next register rank
 
-Let W₄=F₄²⋊C₂ be the complete swap group above and B_(d,b)=(F₂^d⊗F₂^b)⋊GL_d(2) its indicated scalar-one-axis analogue (B_d=B_(d,3)). W₄ is centerless directly indecomposable: the perfect residual F₄² is characteristic; under any direct decomposition its two indecomposable centerless factors would have to lie together by transitivity of the swap; any other direct factor would centralize them, which is impossible. Its abelianization is C₂.
+Let W₄=F₄²⋊C₂. It is complete and directly indecomposable: the two centerless factors of its perfect residual are exchanged, so they must both belong to any one direct factor containing either; the other factor would centralize the residual, which is impossible. Its abelianization is C₂. Retain B_(d,b)=(F₂^d⊗F₂^b)⋊GL_d(2) for a bank with b copies.
 
 At T=5 the first complete rung is **8**:
      
@@ -92,22 +93,33 @@ At T=5 the first complete rung is **8**:
     G₄=J×B₄×C₁₈,
     G₅=J×F₄×C₂⁴×C₃,
     G₆=J×F₄×B₄×C₂,
-    G₇=J×W₄×B₃,
+    G₇=J×F₄²×B₃,
     G₈=J×W₄×F₃.
 
-At T=6 the first complete rung is **10**:
+At T=6 the first complete rung is **9**:
      
     G₃=J×C₂⁴×C₈₁,
     G₄=J×B₄×C₅₄,
     G₅=J×F₄×C₂⁴×C₉,
     G₆=J×F₄×B₄×C₆,
-    G₇=J×W₄×C₂⁴,
-    G₈=J×W₄×B_(4,4),
-    G₉=J×W₄×[(F₂⁴⊗F₂⁴)⋊GL₄(2)²],
-    G₁₀=J×W₄×[(F₂⁴⊗F₂⁴)⋊(GL₄(2)²⋊C₂)].
+    G₇=J×F₄²×C₂⁴,
+    G₈=J×W₄×B₄,
+    G₉=J×W₄×F₄.
 
-For the early lines apply the triangular product rule separately on the 2- and 3-primary cyclic companions. The deposited F₄ and the pending B₄ are both perfect, so only J supplies the Hom into the even companion before their merger. At T=6 the merger precedes the **next** update of the even companion. The new graph of source coordinates therefore has four binary directions: three from J, one from W₄_ab. It creates B_(4,4), not B₄. This is why the times no longer just advance by one.
+At T=7 the first complete rung is **11**:
+     
+    G₃=J×C₂⁴×C₂₄₃,
+    G₄=J×B₄×C₁₆₂,
+    G₅=J×F₄×C₂⁴×C₂₇,
+    G₆=J×F₄×B₄×C₁₈,
+    G₇=J×F₄²×C₂⁴×C₃,
+    G₈=J×W₄×B₄×C₂,
+    G₉=J×W₄×F₄×B_(4,4),
+    G₁₀=J×W₄×F₄×[(F₂⁴⊗F₂⁴)⋊GL₄(2)²],
+    G₁₁=J×W₄×F₄×[(F₂⁴⊗F₂⁴)⋊(GL₄(2)²⋊C₂)].
 
-For the square tensor the preceding compatible-pair argument gives Aut(B_(4,4))=M⋊L², with M=F₂⁴⊗F₂⁴ and L=GL₄(2): H¹(L,F₂⁴)=0 by the replay, and at this first step the one-axis group is distinguished. At the next step the linear normalizer of L² includes the tensor flip and is exactly L²⋊C₂. Indeed quotient-factor permutations are now both possible, while an outer graph automorphism on either factor changes its natural constituent to the inequivalent dual. The scalar commutant has trivial unit group over F₂. Also H¹(L²,M)=0 by restriction to one factor, using H¹(L,F₂⁴)=0 and absence of invariant vectors. Thus G₉ has precisely the claimed additional flip. It is the last motion: the linear normalizer of L²⋊C₂ preserves its perfect residual L², and so is already the same L²⋊C₂. This quotient has trivial 2-core, since any normal 2-group would centralize L² and no nonidentity swap does so. A cocycle restricts to a coboundary on L²; after subtracting it, the residual values are fixed by L² and therefore vanish. The final tensor group is centerless and complete.
+Apply the triangular product rule separately to the 2- and 3-primary cyclic companions. At T=6 the shear update at G₇ reads F₄² **before** its swap enters, so those perfect factors contribute no source coordinate. At T=7 the update at G₈ reads W₄ **after** its swap enters, so the binary Hom rank jumps from three to four (three from J, one from W₄). That creates B_(4,4), not B₄. The Hom action of the changing older factors is trivial at these updates: on J only inner automorphisms occur, W₄ is complete, and B₄ or F₄ before the merger is perfect.
+
+For the square tensor the preceding compatible-pair argument gives Aut(B_(4,4))=M⋊L², with M=F₂⁴⊗F₂⁴ and L=GL₄(2): H¹(L,F₂⁴)=0 by the replay, and at this first step the one-axis group is distinguished. At the next step the linear normalizer of L² includes the tensor flip and is exactly L²⋊C₂. Indeed quotient-factor permutations are now both possible, while an outer graph automorphism on either factor changes its natural constituent to the inequivalent dual. The scalar commutant has trivial unit group over F₂. Also H¹(L²,M)=0 by restriction to one factor, using H¹(L,F₂⁴)=0 and absence of invariant vectors. Thus G₁₀ has precisely the claimed additional flip. It is the last motion: the linear normalizer of L²⋊C₂ preserves its perfect residual L², and so is already the same L²⋊C₂. This quotient has trivial 2-core, since any normal 2-group would centralize L² and no nonidentity swap does so. A cocycle restricts to a coboundary on L²; after subtracting it, the residual values are fixed by L² and therefore vanish. The final tensor group is centerless and complete.
 
 Factor separation is legitimate throughout: J is recovered via I as before and is centerless. The centerless one-axis groups here have simple quotient by their elementary abelian radical, and the square two-axis groups have irreducible translation modules (each natural action spans its full matrix algebra), giving direct indecomposability as above. W₄ is distinguished from all the other centerless companions by its nontrivial C₂ abelianization together with its order: the one-axis and preflip tensor groups are perfect, and the final flipped tensor group has order 2·2^16·|L|², whereas W₄ has order 2·(2^12·|L|·|GL₃(2)|)². These differ since 2^8·|GL₃(2)|²>1. At every earlier rung a displayed nontrivial center, a noninner one-axis basis change, or the missing tensor flip excludes completeness.
