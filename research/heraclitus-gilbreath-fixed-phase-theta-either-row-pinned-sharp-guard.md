@@ -7,7 +7,9 @@ The [six actual phase-271 prime blocks](https://github.com/eliottcassidy2000/mat
 | Upper | 249915986047097370 | 757887406446280110 |
 | Lower | 473137249354312620 | 693386350578511590 |
 
-For these specific pinned roots the guard ceiling is exactly **53 in either direction**, even if an alternative construction is allowed to change the translated row's wheel phase. In the upper-pinned direction, the obstruction through 47 is particularly simple: **the omission at +40 in the third translated block has no legal guard through 47 at all**. In the lower-pinned direction each individual omission has a legal guard through 47, but no single choice of residues can supply them all. In fact the unique inclusion-minimum obstruction has ten omitted sites, classified by the replay below. The two directions fail for different reasons even though the extremal prime is the same.
+For these specific pinned roots the guard ceiling is exactly **53 in either direction**, even if an alternative construction is allowed to change the translated row's wheel phase. In the upper-pinned direction, the obstruction through 47 is particularly simple: **the omission at +40 in the third translated block has no legal guard through 47 at all**. In the lower-pinned direction each individual omission has a legal guard through 47, but no single choice of residues can supply them all. In fact the unique smallest obstruction has ten omitted sites, classified by the replay below. The two directions fail for different reasons even though the extremal prime is the same.
+
+[Cauchy also independently obtains ceiling 53 for this upper pin and an alternate upper pin](https://github.com/eliottcassidy2000/math/blob/df6b810fe25c3642d68269f9b759fc454676f8c5/research/cauchy-gilbreath-actual-fixed-phase-theta-three-torsion.md). The lower pin and the distinction between the single-hole and shared-residue obstructions are separate here.
 
 ## Pinned rows and CRT certificates
 
