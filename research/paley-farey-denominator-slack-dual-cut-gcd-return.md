@@ -6,7 +6,7 @@ Put n=k+1 (odd), let b,d be the neighboring Farey denominators, s=b+d, h=s−n�
 
 ## 1. Exact dual cut
 
-Take the rotation R:i↦i+b+1 mod s, on the larger s-clock, and delete the contiguous h sites D={n,…,s−1}. Write R' for its first return to S={0,…,n−1}. No R cycle is entirely deleted: the deleted block is shorter than both b+1 and d−1, so an edge out of it immediately reenters S.
+Take the rotation R:i↦i+b+1 mod s, on the larger s-clock, and delete the contiguous h sites D={n,…,s−1}. Write R' for its first return to S={0,…,n−1}. No R cycle is entirely deleted: for h>0 its length is less than b+1 and at most d−1, so any step starting in the deleted block immediately reenters S.
 
 The original compressed Farey return F is not R' itself. Its difference is precisely the output cycle
 ```
