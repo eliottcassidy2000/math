@@ -35,3 +35,11 @@ for(let r=1;r<=7;r++) for(let c=0;c<=2;c++) for(let w=0;w<1<<r;w++) {
  }
 }
 ```
+
+## Exact least common drift for the entire adaptive family
+
+Use the adaptive collar c=(0,2,1,0)[r mod 4], let n=5r+c, and let Q be the product of the odd primes through n. The least wheel-admissible drift shared by *all* choices is either Q or 2Q. The exceptional rule is exact: take 2Q iff n+1 is prime and the least positive inverse of Q modulo n+1 is 3 mod 5.
+
+Indeed the all-zero word forces Q. The union of offsets, after dividing by an active slope, consists of the interval [0,n−1] and the raised marks 2+5j+s⁻¹, 0≤j<r. If an odd p≥n+2 is active, the baseline leaves at least two consecutive holes. The raised marks cannot occupy consecutive residues. For two of them the separation is 5h, |h|≤r−1; since p≥5r+2, this cannot be ±1 modulo p. So every such prime always passes. When p=n+1 is prime, the adaptive length forces r≡0 mod 4, c=0 and p≡1 mod 5. The only hole is p−1; it is filled exactly when the least positive s⁻¹ lies in {3,8,…,p−3}. This gives the rule for Q. When it fails, the least positive inverse of 2Q is either u/2 or (u+p)/2, where u=Q⁻¹ mod p. Those have residues 4 or 2 mod 5, respectively, so 2Q passes. The rule already switches at r=104 (n=520, p=521); it does not assert that the switch occurs infinitely often.
+
+The formula is for the common starting wheel. Dickson would realize all choices at that drift and a single phase, separately assigning composite guards away from the base wheel. No claim of actual attainment at the minimum is made.
