@@ -53,3 +53,28 @@ for(let j=0;j<=4;j++)for(let t=0;t<=4;t++){
 }
 ```
 After computing the full height h=−a[15], set a[15]=0 (the actual quartic height coefficient now vanishes). Keep only the tables with reduce(a.reduce((v,x,j)=>v|((x&1)<<j),0))=0. The surviving fifteen-bit proper-layer masks, in increasing order, are 10381,26753,27328,27343,27808,27823,30737,30856,31697,32177.
+
+
+## Exact integer-tape realization of the matching type
+
+Use the actual prime prefix through 31, then append the synthetic integer points **35,39,49,55,63,69,83**. Mark 35,39,55,63 for omission, in that order. Every proper omission subset stays binary at every appended bottom. Omitting all four gives successive appended bottoms **0,0,2**. At the common terminal point 83 the full height table in binary-mask order is
+```
+0,0,0,1,0,0,0,1,0,0,0,1,1,1,1,2
+```
+so its integer polynomial is exactly x1*x2+x3*x4. This realizes the degree lower bound with actual absolute differences, not only the parity carrier. The append points are not consecutive primes.
+
+```js
+const T=[3,5,7,11,13,17,19,23,29,31,35,39,49,55,63,69,83], O=[35,39,55,63];
+function bottom(p){
+ let a=p.slice(1).map((x,i)=>(x-p[i])/2);
+ while(a.length>1)a=a.slice(1).map((v,i)=>Math.abs(v-a[i]));
+ return a[0];
+}
+for(let m=0;m<16;m++){
+ const U=T.filter(x=>!O.some((y,j)=>x===y&&(m>>j&1)));
+ const trail=U.slice(10).map((_,i)=>bottom(U.slice(0,i+11)));
+ const h=+( (m&3)===3 )+ +( (m&12)===12 );
+ if(trail.at(-1)!==h||(m<15&&trail.some(x=>x>1))||(m===15&&trail.join()!=="0,0,2"))
+   throw Error("integer witness");
+}
+```
