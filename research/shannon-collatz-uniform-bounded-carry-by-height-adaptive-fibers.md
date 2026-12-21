@@ -23,3 +23,12 @@ The exponent check is exact: 3^30000<2^47567 and 77^30000·197^49250·2^1683<120
 For the shortcut map, s_N odd steps multiply the real slope by 3^s_N/2^N. The multiplicative correction is the product over its odd inputs m of (1+1/(3m)). On any nonrepeating orbit that product converges to a finite positive limit. Because x_N→∞ on an infinite nonrepeating positive integer orbit, the exact slope must tend to infinity as well. On a simple cycle the correction per period is strictly greater than one, so the slope per period is strictly less than one instead. The theorem separates these two cases; it does not rule out either hypothetical divergent or nontrivial cyclic trajectories.
 
 The key change from a fixed-depth Ferrers/inverse-fiber count is to select depth separately at each height, and to switch from a seed address to an endpoint count only when that endpoint is actually named and injective. This is the same finite versus pinned distinction as the Gilbreath first-hit boundary, and contrasts with compressing a tournament bank by coarse phase statistics alone.
+
+
+## The fixed-depth canonical densities also tend to zero
+
+For fixed k let C_k denote the least positive representative coprime to 3 in each nonempty U^k fiber. U^k is injective on C_k by definition. Apply exactly the good/bad count above to C_k inside [1,X], this time keeping k fixed and sending X to infinity. The affine intercept, residue rounding, and constant terms vanish after division by X. Good endpoints are odd, contributing at most (3/2^c)^k/2, and the bad states contribute at most q^k/2. Thus
+```
+   density(C_k) ≤ ((3/2^c)^k + q^k)/2 < 2^(−0.0561 k).
+```
+The same bound holds for upper density without presupposing existence. So the exact canonical densities computed by [Hadamard](https://github.com/eliottcassidy2000/math/blob/ade8323a60b44f45fe78ef0b7009ff0a0c658abd/research/hadamard-collatz-fixed-depth-canonical-fiber-density.md) do tend to zero exponentially. This does not make their intersection empty: a particular integer is a pointwise question, while a vanishing density is not.
