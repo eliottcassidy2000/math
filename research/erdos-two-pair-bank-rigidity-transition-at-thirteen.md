@@ -23,3 +23,24 @@ At 13 all 2,717 cuts of sizes 3,4,6 have positive weight in the symmetric bank. 
 Choose seven disjoint labeled pairs and one fixed site outside them. For each of the 2^7 selections of one site per pair, add the fixed site to make a size-eight cut. Give it sign (−1)^j where j is the number of second choices. Every function involving at most six named sites pairs to zero with this signed bank: one of the seven pairs is untouched, and reversing that selection cancels. In particular it preserves all binding comparisons on at most six names, as well as total mass. The symmetric bank has strictly positive weight on the whole size-eight layer, and only the three types on at most six names bind. The same small-perturbation argument therefore gives labeled nonuniqueness, despite exact total masses on sizes eight and twelve. More generally this seven-pair trade applies on any positive size-k layer with 7 ≤ k ≤ n−7 and binding comparisons involving at most six names.
 
 The trade is on a cube of labeled cut choices, not a Golay decoding correspondence and not a Gilbreath proof. Nonuniqueness does not imply the smallest attaining integer bank is reduced.
+
+## Exact dimension at 13: 208, not merely a lower bound
+
+The kernel through weight six is the whole direction space of the optimal face: the three positive dual types pin all low coefficients to the trivial coefficient, which is zero after normalization. Conversely all sufficiently small perturbations in the kernel are feasible, by strict slack elsewhere. Here is a block rank calculation giving **exactly 208** dimensions, and showing they are all harmonic cubics, as in the degree-three perturbation.
+
+For an array a on j-subsets with zero contraction on all (j−1)-subsets, put f_a(S)=Σ_{I⊂S, |I|=j} a_I. Such arrays have dimension C(13,j)−C(13,j−1). For each k≤6, these lifts for j≤k are a direct sum giving all functions on the size-k slice. Indeed the subset-raising map U (sum over codimension-one subsets) and its adjoint downward map D satisfy DU−UD=(13−2j)I on j-subsets. Taking norms shows U is injective for j<13/2. Orthogonally split each j-space as the image of U from j−1 plus ker D and iterate, noting repeated U is the lift times a factorial.
+
+Now choose a Fourier row combination on the layer r of character labels using the same lifted array b_R=Σ_{I⊂R, |I|=j} a_I. On cuts of size k it is
+`Σ_{|R|=r} b_R χ_R(S) = (-2)^j f_a(S) K_{r-j}(k-j;13-2j)`,
+where K_l(x;m)=[t^l](1−t)^x(1+t)^(m−x). To see it, set A_l=Σ_{|I∩S|=l} a_I. The lower binomial moments of A_l vanish by the contraction hypothesis, while A_j=f_a(S). Hence A_l=(-1)^(j−l)C(j,l)f_a(S). Expand by I first in the Fourier sum and use the binomial theorem; the factor 2^j comes from ((1+t)+(1−t))^j. For k<j the same contraction argument gives zero directly.
+
+Rows use even r up to six and columns use allowed cut sizes k≥j in {3,4,6}. The ranks of these small integer evaluation matrices for j=0,…,6 are 3,3,3,2,2,1,1. For direct checking the matrices are:
+- j=0, multiplicity 1: (1,1,1), (18,6,-6), (-25,-29,15), (-36,36,-20)
+- j=1, multiplicity 12: (7,5,1), (21,-5,-5), (-42,-14,10)
+- j=2, multiplicity 65: (1,1,1), (20,8,-4), (14,-14,6)
+- j=3, multiplicity 208: (7,5,1), (35,5,-3)
+- j=4, multiplicity 429: (1,1), (10,-2)
+- j=5, multiplicity 572: (1)
+- j=6, multiplicity 429: (1)
+
+Only j=3 loses a dimension of its layer coordinate, so the kernel is exactly C(13,3)−C(13,2)=208 dimensional. In particular adding the harmonic cubics exhausts the face, not just a family of sample trades. This separates real nonuniqueness from the still-open smallest integer bank at 13.
