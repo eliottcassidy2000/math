@@ -1,0 +1,28 @@
+# Equal-area square, triangle, hexagon: common period marks need five rational directions
+
+The [four-translation manuscript](https://github.com/kanicoro0/regular-polygon-four-translations/blob/78c2bb806cd3a7f0906d1ee198c0c29d89ad4eb8/paper/main.tex) distinguishes a finite partition from periodic transport: its lower-bound setup normalizes one displacement and treats collinear differences and lattice periodization separately. Its theorem reports exactly four distinct translations for the equal-area square-to-hexagon dissection. The [126-piece lattice Mondrian hexagon](https://github.com/FreemanSlaughter/perfect-mondrian/blob/5b97482fcf2e4a459c54e8644ec2fdb6881e7cc8/hexagon/README.md) instead uses three affine images of square layouts, with exact integer vertex certificates. Neither result supplies a shared grid for the infinite tilings.
+
+[Riemann's pairwise period obstruction](https://github.com/eliottcassidy2000/abstract-structures/blob/cceaab5b80ddd0a345f003e754620c3c6704fbd3/concepts/tiling-geometry/equal-area-three-tilings-no-common-period.md) says any two equal-tile-area models share no nonzero period. The joint statement is stronger and sharp: **the three period lattices together have rational rank at least five, rank five is attainable, and aligned triangular/hexagonal grids give rank six no matter how the square is turned**. Every pairwise sum is dense in the plane, despite having no common period. For the triangle–hexagon pair, nearest possible coincidences with coefficient budget B are of order 1/B, uniformly from below over rotations.
+
+## The three-way rank obstruction
+
+Normalize the hexagon's center lattice to Z+Zω with ω=exp(iπ/3). A period cell then has one hexagonal tile of area sqrt(3)/2. The triangular tiling's period cell contains two equilateral tiles, so its period lattice has generator of squared length 2. The square has a generator of squared length sqrt(3)/2. Put K=Q(sqrt(-3)), and write the period spans up to independent rotations as
+
+    Hexagon = K;  Triangle = w K with |w|²=2;
+    Square = u Q(i) with |u|²=sqrt(3)/2.
+
+A rational K-norm has even 2-adic valuation: for integers a,b the form a²+ab+b² is even only if both are even, and denominators contribute even valuations too. Hence w∉K. The first two spans sum to L=K+wK, a K-plane of rational dimension four.
+
+If the joint rank were four, u and iu would both lie in L. They are K-independent, so L=u K(i). In particular 1/u belongs to K(i)=Q(sqrt(3),i). But the squared modulus of 1/u is 2/sqrt(3), negative under the other real embedding of Q(sqrt(3)). A nonzero element a+ib of K(i), with a,b in Q(sqrt(3)), has squared modulus a²+b² strictly positive under **both** real embeddings. Contradiction.
+
+To attain five, choose w on the radius-sqrt(2) circle with Re(w)=(sqrt(3)/2−3)/2; its absolute real part is strictly below sqrt(2). Set u=1+w. Then |u|²=sqrt(3)/2 and u lies in L, while iu cannot also lie there. If instead w=sqrt(2), L=Q(sqrt(2),sqrt(-3)); squared moduli of its elements are in Q(sqrt(2)). No nonzero vector from u Q(i) can lie there because its squared modulus is a positive rational multiple of sqrt(3). This gives rank six. Thus separate pairwise tests do not determine the three-way rank.
+
+## Density and scale
+
+For square versus either triangular-shaped period lattice, squared-length ratios for nonzero periods cannot coincide: one is a rational multiple of sqrt(3) and the other is rational in this normalization. The same holds for the *dual* lattices, whose squared scales are reciprocals up to the common rational factors for the fixed lattice shapes. For triangle versus hexagon, the dual length-square scale ratio is 1/2; the same even-valuation obstruction applies. Thus no pair has a common nonzero dual vector. If the sum of two lattices were not dense, its closure modulo the first lattice would be a proper closed subgroup of the two-torus, and some nontrivial integral character would annihilate it. Such a character is precisely a common dual vector. This proves density, not a shared exact period.
+
+For a triangular period and a hexagonal period with all integer coefficients at most B in absolute value, their squared lengths are 2 N(a,b) and N(c,d). Their difference is a nonzero integer unless both vectors are zero. Since each length is O(B), their distance is at least c/B for an absolute c in the normalization, independently of rotations. Conversely, reduce the (B+1)^2 points with triangular indices 0,…,B modulo the hexagonal lattice and partition its unit coordinate parallelogram into B² boxes. Two images in a box give a nonzero difference with both index pairs of size O(B) and distance O(1/B). Renormalizing the coefficient cutoff gives the matching exponent. This is a quantitative form of “no exact match but dense offsets.”
+
+## The Petersen seam is a separate rank test
+
+[Hadamard's projective pentagonal holonomy](https://github.com/eliottcassidy2000/math/blob/74be0401adb3ef08340f8192294ddaa424631c39/research/hadamard-mondrian-period-obstruction-and-petersen-holonomy.md) transports a local frame around the dodecahedral/Petersen seam and produces a 36° rotation, plus a reflection in the projective quotient. In the corresponding regular polygon direction registers, a marked vector traversing a triangle has a rational orbit span of rank 2, while a regular pentagon has rank 4. The latter is exactly the rank of the orbit under the 36° holonomy too: Q(ζ_5)=Q(ζ_10). This is a concrete 3→5 direction-rank jump. It does not force the irregular unit-edge realizations attached to the Pythagorean ternary tree to carry those same angles. None of the finite-dissection, lattice, or rotational statements proves a cutoff on Fermat primes.
