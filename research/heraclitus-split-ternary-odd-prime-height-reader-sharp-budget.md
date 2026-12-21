@@ -15,3 +15,8 @@ For any odd prime l this is an exact divisibility condition: ord_l(2) divides n.
 For sufficiency read 3 and 7 (orders 2 and 3) and for each prime exponent r in [5,B] choose any prime divisor of 2^r−1. An even-to-odd transition changes the 3-valuation. An even n is covered by 3, a multiple of 3 by 7, and every other n≥4 by a prime divisor r≥5 of n and the corresponding chosen prime read. Hence each adjacent pair is distinguishable with this bank. The connection to Zsigmondy is precise but modest: at prime exponents, novelty of the order is forced already by prime order, and that alone certifies cost growth without asking for a primitive divisor at every composite exponent.
 
 The input-to-output read separation contrasts with timing collisions but is not a bound for arbitrary automorphism towers. The entire odd part has logarithm T³/216+O(T²) in base two, by subtracting Lagrange's Sylow-2 cubic from the full-size cubic.
+
+
+### The same budget if stopping time is given for free
+
+Use the [verified timing collisions](https://github.com/eliottcassidy2000/math/blob/ba2a2117e3e7505b00b3e81f2c3499a7e1ea83f0/research/euclid-split-ternary-terminal-fingerprint-and-timing-collisions.md) at T=6q+3 and 6q+4, q≥1. Their odd ratio is 2^(q+4)−1. Thus every exponent 5≤n≤B is already tested by an equal-time pair in the prefix. For this version replace the lower-bound test n=4 by n=8, whose possible orders 2,4,8 are disjoint from those for n=9 and from all prime exponents r≥5. All tests lie within the prefix when B≥9. The exact lower bound is still π(B); the original upper bound does not need the timing input.
