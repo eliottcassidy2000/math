@@ -12,8 +12,8 @@ g ↦ ghk,  h ↦ h,  k ↦ k.
 ```
 Polynomial multiplication gives
 ```
-σ(g)−ghk = −3−15π−3π²;
-σ(h)−h   = −24π−24π²−6.
+σ(g)−ghk = 9+36π+21π²;
+σ(h)−h   = −6−21π−6π².
 ```
 To verify a multiplicative comparison, divide the first difference by ghk and the second by h, then check the resulting element lies in J. It suffices to compute in O/9O because 9O⊂J and to use τ(1)=1, τ(π)=−2, τ(π²)=12.
 
