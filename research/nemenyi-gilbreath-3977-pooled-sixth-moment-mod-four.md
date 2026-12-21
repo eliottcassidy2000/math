@@ -11,6 +11,10 @@ A reproducible exact check of this finite step is below. Put X=1+Y. The Y^4,Y^5,
 
 The pooled quartic gives 2a+b=0, since the local moments through degree 3 vanish. Thus b is even, and a is odd because there are thirteen blocks. Translation terms in degree 6 vanish modulo 4: 8i is divisible by four, and the coefficient in degree 4 is divisible by four. Therefore the pooled sixth binomial coefficient is congruent to -6a-4b ≡ 2 mod 4, in M-units. This cannot be zero. The same obstruction holds for ordinary sixth powers when lower pooled moments agree; the cleanest one-extra-read formulation without a fifth-moment assumption is the binomial read choosing six.
 
+## One bit without a separate pooled quartic read
+
+There is a stronger, single weighted read. If C_k denotes the kth pooled binomial moment of the *half-gap tape*, use C₄+2C₆. In the difference divided by M, each local profile ±A or ±B contributes 4 mod 8: their unshifted values are ±20 and ±12. Translation by 8i does not change C₄ and does not change the coefficient in degree 6 modulo 4. Thus the thirteen blocks change this single weighted read by 4M modulo 8M whether or not the pooled quartic matches. The two tapes share the residue of this read modulo M. Equivalently they have opposite parity of the quotient after dividing the read by 4M and taking the floor; adding 4M modulo 8M toggles this bit even when the residue inside the 4M interval is nonzero. This prescribes one pooled weighted bit, not two separate degree reads.
+
 For simultaneous pooled quartic and quintic equality take the verified word **0002222212001** in the alphabet 0=A, 1=B, 2=-A, 3=-B, ordered from the first to last block. Using any fixed site-residue template, choose the two half-gaps in each position at its least positive residue and that representative plus the absolute profile coefficient times M; orient the change as prescribed. These are positive and bounded by 4M, and preserve the earlier residues and the blockwise moments. This certifies the parity counterexample; no integer cooling claim at cap 4M or consecutive-prime realization is needed.
 
 ```python
