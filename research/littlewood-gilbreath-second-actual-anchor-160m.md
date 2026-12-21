@@ -123,3 +123,9 @@ int main(int argc,char**argv){
  }
 }
 ```
+
+## Hybrid: 4,000 appends and one read at 3,977
+
+Run the [three-ancestor suffix replay](https://github.com/eliottcassidy2000/math/blob/a5d9f253ef3e3338963c6321c1e4b53064920e80/research/littlewood-gilbreath-second-anchor-great-grandparent-replay.cpp) with arguments `3840 4000 4 128` (no checkpoint required). It uses balanced quotas summing to 8,191 (one of 63, then 127 of 64), the restart rule for the first 3,840 appended columns, and then the minimum of the two- and three-ancestor suffix ledgers. At width **4,000** the final release is depth **8,817,737**, before the actual old apex deadline 8,974,456. An independent balanced 144-layer run reaches that width at depth **8,805,843**. At width **3,977**, that 144-layer replay actually checks release depth **8,757,233**. The third-ancestor rectangular formula is also derived in the [marked three-tick comparison](https://github.com/eliottcassidy2000/math/blob/99dc1c39cfe917a39f25a51f7596c32371a3aba2/research/shannon-gilbreath-three-tick-great-grandparent-cap-and-binomial-cuts.md). The new run uses the unmarked formula only. It does not depend on a four-tick or parity-conditioned reset.
+
+At 3,977 the Lucas mask on the synthetic suffix is a singleton: only the **last gap** is selected. The old contribution computed with the exact sieve is **one**, so the normalized apex is `1 XOR (last half-gap parity)`. At 3,993 the selected offsets are 3,977 and 3,993 with old contribution zero. In both cases the original prime-2 wall still needs zero reads.
