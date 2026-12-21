@@ -1,4 +1,4 @@
-# Two wrong Gilbert–Gilbreath gate reads: the missing tetrahedron prices the fixed bank
+# Two wrong Gilbreath gate reads: the missing tetrahedron prices the fixed bank
 
 Use [Shannon's maximal cap-three robust bank](https://github.com/eliottcassidy2000/math/blob/ed61cc28e4c5f3ad07fc7c4b5f4edbd569c607a8/research/shannon-gilbreath-cap-three-many-wrong-physical-reads.md). At dyadic horizon T=2^h this is single-boundary-spike tomography, not the unrestricted integer-height or prime-gap array. For two wrong reads and h≥9, the maximum-size retained set of complemented impulse labels consists of every C⊆[h] of size at least three, and one tiny label ∅ or a singleton. The physical query S asks for the bit 1[S⊆C]. The all-zero gate tape is distinct from label ∅ and is automatically accepted, not a separate label the decoder must distinguish.
 
