@@ -30,3 +30,29 @@ assert all(sum(j <= i < j+8 for i in P) % 2 == 0
 assert all(sum((-1)**r.bit_count()*r**d for r in range(8)) == 0
            for d in range(3))
 ```
+
+## 3. One pooled bit detects the residual flip
+
+[The later exact moment table](https://github.com/eliottcassidy2000/math/blob/b5d08d2d14852f5b84945d17b400d70c94926638/research/heraclitus-gilbreath-3977-sharp-eight-gap-moment-cutoff.md) keeps all block moments through degree four at cap 6,930. There is no need to read the thirteen fifth moments separately. At the full certified cap 8,192, sitewise residue agreement modulo M forces each difference to be a multiple of M; all 104 changes on the unique parity support have odd coefficients of absolute value at most 7. Requiring moments through degree four to agree forces each block to plus or minus the vector (1,-3,1,5,-5,-1,3,-1).
+
+Here is a small classification without a full search over eight coefficients. Their generating polynomial is P(X)=(X-1)^5(a+bX+cX²). Its two middle coefficients p3 and p4 are odd multiples of 5 and hence each equal to ±5. The first coefficient is -a; the sum p3+p4=5(c-a); and p3=-10a+10b-5c. These equations give the finite check below over only 32 triples.
+```python
+from math import comb
+out = set()
+for a in range(-7,8,2):
+    for p3 in (-5,5):
+        for p4 in (-5,5):
+            c = a + (p3+p4)//5
+            numer = p3 + 10*a + 5*c
+            if numer % 10:
+                continue
+            b = numer//10
+            f = [(-1)**(5-j)*comb(5,j) if 0<=j<=5 else 0
+                 for j in range(-2,8)]
+            p = tuple(a*f[j+2]+b*f[j+1]+c*f[j] for j in range(8))
+            if all(x%2 and abs(x)<=7 for x in p):
+                out.add(p)
+g = (1,-3,1,5,-5,-1,3,-1)
+assert out == {g,tuple(-x for x in g)}
+```
+The local fifth **binomial** moment is P^(5)(1)/5! and so is ±4 in units of M. An origin shift changes it only by lower moments, already zero. Pool the fifth binomial moment over the full 104 positions, using their offsets from the start of that tail. Its difference is 4M times an odd integer because there are thirteen blocks. In particular the parity of the integer quotient of that pooled moment by 4M differs between the two tapes (equivalently, their residues mod 8M differ by 4M). This is one nonlocal bit, not a claim that a single physical gap read suffices. No such extra bit can be dispensed with in a test restricted to these coarse data and this isolated alternative: the quartic construction already provides a collision. We do not claim completeness against arbitrary patterns of normalized apex changes or an actual-prime certificate.
