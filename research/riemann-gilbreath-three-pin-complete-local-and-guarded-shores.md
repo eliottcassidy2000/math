@@ -103,3 +103,31 @@ for(const [m,h,ceiling,cert] of expected){
  },0)!==32767)throw Error("ceiling");
 }
 ```
+
+## Complete guard-count / ceiling tradeoff
+
+[The independent seven-guard lower bound](https://github.com/eliottcassidy2000/abstract-structures/blob/9b424f4ada4713b93e93b3910ef4d2d71ddf8944/concepts/marked-path-jet-comparison/gilbreath-three-pin-shores-seven-guards.md) closes the infinite-prime end of the frontier. The complete intermediate thresholds are below: a budget is an *upper bound* on the number of distinct chosen primes. Each ceiling concerns one translated shore independently, not the number of primes shared between both shores.
+
+| Pin mask | Translated shore (one-based) | At most 7 | At most 8 | At most 9 | At most 10 |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 146 | 1 | 137 | 97 | 53 | 53 |
+| 146 | 3 | 109 | 67 | 47 | 47 |
+| 292 | 1 | 4111 | 103 | 79 | 59 |
+| 292 | 2 | 193 | 97 | 73 | 53 |
+| 448 | 1 | 179 | 59 | 53 | 53 |
+| 448 | 2 | 163 | 107 | 53 | 53 |
+
+In particular, the expensive 4111 guard is not intrinsic to that strip: allowing one more prime drops the ceiling to 103. In place of the Boolean union-DP, keep the minimum cost for each of the 32768 masks, charge one for a nonzero action, and update from the *previous* prime layer only:
+
+```js
+let D=new Uint8Array(32768);D.fill(255);D[0]=0;
+for(const p of primesFrom13To4111){
+  // Same actions(p) as the replay above, built from the required and skipped sites.
+  const E=D.slice();
+  for(const a of new Set(actions(p).values()))if(a)
+    for(let b=0;b<D.length;b++)if(D[b]+1<E[a|b])E[a|b]=D[b]+1;
+  if(E[32767]<D[32767])console.log(p,E[32767]);
+  D=E;
+  if(D[32767]===7)break;
+}
+```
