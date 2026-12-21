@@ -44,7 +44,7 @@ The minimizing linear coefficient changes from rank m to m+1 exactly at
 ```
 r_m=(m−1)(m+1)²−S_m = (m+1)(4m²−m−6)/6.
 ```
-These thresholds are strictly increasing, beginning 4,18,44,85. Thus for r=1,2,3 the coefficient is 5+r, for r=4 there is an asymptotic tie between ranks 2 and 3, for 4<r<18 the coefficient is (14+r)/2, and so on. The exact ties at finite H are resolved by the endpoint algorithm, not by rounding this leading coefficient. For large r the preferred rank scales (3r/2)^(1/3).
+These thresholds are strictly increasing, beginning 4,18,45,89. Thus for r=1,2,3 the coefficient is 5+r, for r=4 there is an asymptotic tie between ranks 2 and 3, for 4<r<18 the coefficient is (14+r)/2, and so on. The exact ties at finite H are resolved by the endpoint algorithm, not by rounding this leading coefficient. For large r the preferred rank scales (3r/2)^(1/3).
 
 The former fixed-depth cubic bound has become a linear bound in the hidden center height, by changing the translation geometry rather than weakening the center constraint. For example with D=0,u=H, rank two at heights 2H,H suffices. The minimal invariant bank is a single cyclic translation of order p^H, the whole scalar center has order p^H and none of it appears in abelianization; the resulting order is (1−1/p)^2 p^((5+r)H). This is an actual finite affine group, not a claim that a given ordinary-Aut iteration chooses this optimal depth.
 
