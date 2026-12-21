@@ -1,0 +1,25 @@
+# Girth forces depth seven for midpoint ties, not for general comparison ties
+
+[Hadamard's midpoint cycles](https://github.com/eliottcassidy2000/math/blob/b70fd2f9b871972839e3b0c1393407e75cf304ac/research/hadamard-moore-local-positive-tie-cycles.md) achieve the minimum positive tie counts at depth seven on both endpoints of the hypothetical degree-57 Moore graph. **Within the legal midpoint-pair construction, depth seven is sharp at both endpoints**, regardless of how the subject moves. [Euler's non-midpoint common-displacement ties](https://github.com/eliottcassidy2000/math/blob/2053f931a65c4de90715824129453cb34ddc83cc/research/euler-moore-cyclic-optimal-ties-shallow.md) escape exactly this obstruction. They give the optimal nearer tie count at depth six. On the farther side depth six is also possible if one allows 3,458 ties instead of the optimal 1,730.
+
+## A signed support bound from girth
+
+Let A be the adjacency matrix of any graph of girth at least five, and x a nonzero integral eigenvector with coordinate sum zero. Denote its positive mass by M=Σ(x_i)_+=Σ(−x_i)_+. Write P,N for its positive and negative support. For any induced subgraph (and any subgraph thereof) on v vertices, every row sum of its squared adjacency matrix is
+```
+number of neighbors + number of vertices at distance two ≤ v−1.
+```
+Indeed the only repeated two-step endpoint is the starting vertex: distinct length-two paths to any other endpoint would make a four-cycle, while a neighbor reached in two steps would make a triangle. So the spectral radius of its adjacency is at most sqrt(v−1).
+
+If Ax=λx with λ>0, the positive vector on P satisfies A[P] x_P ≥ λ x_P, by dropping negative terms; the negative support satisfies the same after changing sign. Consequently each support has at least λ²+1 vertices, and M≥λ²+1. If Ax=−μx with μ>0, keep only edges across P,N and act on |x|. Dropping same-sign terms gives B|x|≥μ|x| on the nonzero support, where B is that bipartite adjacency. Thus |P|+|N|≥μ²+1 and M≥ceil((μ²+1)/2). The spectral implications follow by iterating the nonnegative matrix inequality or testing against a Perron eigenvector of one connected component.
+
+For degree 57 the two affine endpoint relation spaces are the −8 and +7 eigenspaces of adjacency, for nearer and farther respectively. The two mass lower bounds are **33** and **50**. In particular no two distinct dyadic probability lists of depth at most five can have equal endpoint image, since the positive numerator mass of their difference is at most 32. This assertion does not require the known upper bounds 63 and 64 on specific relations.
+
+## Why the midpoint needs one more denominator bit
+
+Let X,Y be distinct legal barycentric lists with the same image, and let W=(X+Y)/2 as a formal barycentric list. Suppose X and W have denominator dividing 64. Then Y=2W−X automatically has denominator dividing 64. The nonzero integral relation z=64(W−X) has positive mass at most 32: indeed 64(Y−X)=2z, and the positive mass of the difference of two nonnegative lists of integer mass 64 is at most 64. This contradicts 33 or 50. The argument needs only one queried endpoint and the midpoint, plus legality of the companion; subjects and their corrections never enter it. Thus the depth-seven midpoint-cycle bounds are sharp **for that template**.
+
+## Farther endpoint at depth six with paired ties
+
+The smaller-mass farther relations are z_uv=(A+8I)(e_u−e_v) for edges uv. Their mass is 63: the u and v coordinates have magnitude seven (one neighbor cancels one of the eight), and the other 56 neighbors of either endpoint are disjoint by triangle-freeness. Because the graph is connected, edge differences span the full zero-sum space before applying A+8I, and hence span the 1,729-dimensional farther relation space afterward. Select a basis among them. For each basis vector use both z and −z in Euler's depth-six common-displacement construction. Their sum is zero, so the linear terms cancel and the sum of squared relation lengths proves all of them vanish. The cost is 2·1,729=3,458 positive ties, each using the one spare share at denominator 64. This makes the remaining far-side question at depth six sharp: can a circuit of length 1,730 among low-mass relations span the entire kernel, or is another comparison mechanism required?
+
+The three related mechanisms are the [Petersen shallow-address controls](https://github.com/eliottcassidy2000/math/blob/2053f931a65c4de90715824129453cb34ddc83cc/research/euler-moore-cyclic-optimal-ties-shallow.md), [Hadamard's portal and moving-subject charts](https://github.com/eliottcassidy2000/math/blob/b70fd2f9b871972839e3b0c1393407e75cf304ac/research/hadamard-moore-local-positive-tie-cycles.md), and the [signed-lift tie budget](https://github.com/eliottcassidy2000/math/blob/72812cda8386b9c90fc09b0164628e09e69e5e8c/research/space-from-reason-exact-affine-rank-ceiling-tie-budget.md), which prices the number of comparisons rather than the denominator. Neither a degree-57 existence result nor an unrestricted depth-six impossibility is claimed.
