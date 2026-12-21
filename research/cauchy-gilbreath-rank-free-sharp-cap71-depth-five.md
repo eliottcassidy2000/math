@@ -86,7 +86,7 @@ if(T.length!==132)throw Error("root");
 for(let k=4;k<=5;k++){
  const next=new Map;
  for(const w of T)for(let x=1;x<=77;x++)for(const v of [[x,...w],[...w,x]])
-  if(f(v,k)===72&&wheel(v))next.set(v.join(),v);
+  if(f(v,k-1)===72&&wheel(v))next.set(v.join(),v);
  T=[...next.values()];
  if(T.length!==(k===4?300:596))throw Error("pullback");
 }
