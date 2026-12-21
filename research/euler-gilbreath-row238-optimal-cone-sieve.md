@@ -13,7 +13,7 @@ The three sites whose values vary independently have low/high alternatives 19190
 
 ## Whole 239-gap tape
 
-Exactly fifteen added primes force the whole tape, with smallest possible maximum prime 2131. There are fifteen endpoint-preserving one-site alternatives to the actual tape, listed by the following replay; the prime-divisor sets of all fifteen are pairwise disjoint. Any sieve recovering the entire tape must hit each. One shares the prime 73 with the middle mark, but it is not needed as a separate lower-bound witness. The one-site alternative 191902943 has least prime factor 2131. The displayed bank attains both optima.
+Exactly fifteen added primes force the whole tape, with smallest possible maximum prime 2131. There are fifteen endpoint-preserving one-site alternatives to the actual tape, listed by the following replay; the prime-divisor sets of all fifteen are pairwise disjoint. Any sieve recovering the entire tape must hit each. A sixteenth one-site alternative shares prime 73 with the middle mark, so it is unnecessary for the lower bound. The one-site alternative 191902943 has least prime factor 2131. The displayed bank attains both optima.
 
 ```python
 from math import isqrt
