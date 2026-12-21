@@ -1,0 +1,10 @@
+# Count the plus and minus carriers without the antipodal leg
+
+Combine [Gauss's Arf rule](https://github.com/eliottcassidy2000/math/blob/d2c48c1d984e9ac5e01167fb24a1f67ccded37d2/research/gauss-odd-clock-shared-bit-unmarked-types-arf-rule.md) with [the optimal-mask factor count](https://github.com/eliottcassidy2000/math/blob/6741c1d167dedaf0db42dcf88207ad3992baad94/research/euler-odd-clock-optimal-hidden-mask-counts-by-antipode.md). The exact plus/minus counts among the **optimal masks without the antipodal leg** can be read from one signed coefficient alongside the ordinary count. In particular both types occur, and the same order-four square bit does not determine the type.
+
+For each nontrivial self-reciprocal irreducible of degree d, use 1−x^d+x^(2d) in a signed generating function H_−. For each reciprocal pair of degree d per member, use 1+x^(2d)+x^(4d). Let H_+ be the same product with plus signs throughout, i.e. the earlier mask count polynomial. Then
+    number of plus-type masks = [x^(ℓ−3)] (H_+ + H_−)/2,
+    number of minus-type masks = [x^(ℓ−3)] (H_+ − H_−)/2.
+At a non-antipodal optimum, (X+1)^2 already consumes degree two and the remaining factor choices must use degree ℓ−3. The odd-multiplicity nontrivial self-reciprocal factors are exactly the choices of middle terms in the signed factors; by the Arf formula that is exactly the type bit. The two marked lifts on each such mask have the same type, so doubling gives the counts of marked carriers in each category. Masks with the antipode instead give one plus and one minus each.
+
+For ℓ=9 the orders of 2 at 3 and 9 are 2 and 6, both self-reciprocal, so H_−=(1−x²+x⁴)(1−x⁶+x¹²). At degree six the unsigned count is 1 but the signed count is −1: the sole non-antipodal optimum is **minus type**, unlike the non-antipodal length-three optimum, which is plus. For ℓ=15 the reciprocal factor orbit widths are 2,4,8: the first two self-reciprocal, the last a pair. Degree twelve yields two plus masks and one minus. The distinction uses the parity of irreducible factors used once, rather than the common mark square or the total exponent rank.
