@@ -7,7 +7,7 @@ Combine [Hardy's 89-site replay](https://github.com/eliottcassidy2000/math/blob/
  c(v)<K\ \Longrightarrow\ 
  d(v)\le M_1-K+2,\quad c(v)\ge 2K-M_1-2.
 \]
-Also \(c(v)\ge K-d(v)+E(v)\). If there are \(L>0\) outsiders to a largest opposite pair with shores \(a_0\ge b_0\), then some outsider has \(c(v)\le\lfloor L/2\rfloor\) and \(M_1\le\max(a_0,L)\). When \(\lfloor L/2\rfloor<K\), any viable tuple therefore has \(\max(a_0,L)+\lfloor L/2\rfloor\ge2K-2\). In the replay below the pre-existing bound \(M\ge2(114-s)\) makes that floor \(<K\) throughout \(76\le s\le90\). This cuts both weight-89 profiles and leaves three at 90.
+Also \(c(v)\ge K-d(v)+E(v)\). If there are \(L>0\) outsiders to a largest opposite pair with shores \(a_0\ge b_0\), then some outsider has \(c(v)\le\lfloor L/2\rfloor\) and \(M_1\le\max(a_0,L)\). When \(\lfloor L/2\rfloor<K\), any viable tuple therefore has \(\max(a_0,L)+\lfloor L/2\rfloor\ge2K-2\). In the replay below the pre-existing bound \(M\ge2(114-s)\) makes that floor \(<K\) throughout \(76\le s\le90\). This cuts both weight-89 profiles and leaves three at 90. The outsider degree lower bound in the replay is available from the exterior equation alone in this range: for L>0 the mean (J/L) is at least (114-s-L/2ge3), so the maximum with 1 in the degree formula is redundant.
 
 ## Eigenvector and zero-sum filters at weight 90
 
@@ -18,6 +18,9 @@ Here \(K=25\), \(h=32\), and the three profiles are (47,41;2 outsiders), (48,41;
 * **No outsiders.** The remaining profile is the claimed equally sized signed pair.
 
 The first weight-90 obstruction uses only exterior sums; the additional leaf equations and zero-sum test are needed for the stronger classification. This does not address ternary lifts or the existence of Moore-57.
+
+
+At weight 90 there is a further characteristic cutoff. In the balanced case, the no-triple count gives \(d_0(v)\ge -4+E(v)/2\). If every support degree were at least five, then \(E(v)\ge4d(v)\) and \(d(v)\ge d_0(v)\ge2d(v)-4\), impossible. At a vertex of degree at most four, the signed difference \(d_0(v)-(d(v)-d_0(v))\) must represent the eigenvalue modulo \(p\). Neither eigenvalue has a representative in \([-4,4]\) for any prime \(p\ge13\). For \(p=11\) and the \(+7\) leg, the only such representative is \(-4\). Every degree is then at least four, and at a degree-four vertex \(d_0=0\); but \(E(v)\ge12\) gives \(d_0\ge2\). Thus weight 90 is also impossible on the \(+7\) leg at \(p=11\).
 
 ## Exact tuple replay
 
