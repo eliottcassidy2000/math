@@ -1,0 +1,23 @@
+# The unaligned FCC–BCC seam needs at least six translations
+
+The [eight common-lattice moves](https://github.com/eliottcassidy2000/math/blob/dc108d241b2c3380d0d0f14bbebe7895d58722ec/research/gauss-mondrian-fcc-bcc-eight-lattice-translations.md) are for the affine-aligned cells. For the **undeformed** equal-volume rhombic dodecahedron and regular truncated octahedron, arbitrary relative rotation and placement are allowed here. Any finite polyhedral dissection by translations of one into the other needs **at least six distinct translation vectors**. This is a lower bound, not a construction at six, and not directly comparable to the aligned optimization with mandated lattice moves.
+
+## Two span contributions cannot share a rational direction
+
+Use the normalizations in the [cubic solid flag note](https://github.com/eliottcassidy2000/math/blob/51f91a91ba71815b41add98fa34d6a6604e183b7/research/four-translations-cubic-solid-flag-petersen-fermat-boundary.md): the rhombic dodecahedron R has volume 16 and rational displacement space D_R=Q³. The truncated octahedron O has volume 32 before normalizing. After scaling it by 2^(−1/3) and applying any rotation U, its rational displacement space is D_O=2^(−1/3) U Q³. A nonzero vector in D_R has rational squared norm, and one in D_O has squared norm 2^(−2/3) times a positive rational. Hence D_R∩D_O={0}, even when certain facet normals happen to align.
+
+Let V be the rational span of differences of the proposed translation vectors. In a centrally symmetric solid with centrally symmetric faces, the cubic endpoint flag at a face and edge direction is, up to a sign and nonzero scalar, the product of a linear functional on the images in R³/V of the face-center displacement, the in-face opposite-edge displacement, and the edge vector. The three factors come from nested signed differences on opposite facets, opposite face edges, and edge endpoints. Thus if the flag vanishes for all rational linear functionals on the quotient, at least one of those three vectors is in V. Conversely if any vector is in V all three nested differences telescope at the level of individual endpoint cosets. The same marked flag is additive and translation-invariant under the proposed moves (subtract the first move as a common target displacement).
+
+## Hexagon faces force the whole octahedral space
+
+The four unoriented hexagonal facet normals of O are the tetrahedral lines. Between any two, the absolute cosine is 1/3. On R the six facet normal lines are the permutations of (1,±1,0), so between any two distinct lines the absolute cosine is 0 or 1/2. Therefore **at most one** of O's four hexagon face planes can be parallel to a face plane of R, even after arbitrary rotation. Each of the other three hexagon flags is unmatched and must vanish.
+
+Write W=V∩D_O. If dim_Q W≤2, either W contains all three unmatched center lines (impossible because any three tetrahedral lines are independent), or it misses one. At a missed center line, the three edge directions and three opposite-edge-midpoint displacement directions give six distinct lines in the corresponding face plane. Vanishing requires at least one of each of three disjoint pairs. In particular W must contain two independent directions in that plane and hence equal that plane's rational span. It then misses both remaining center lines, since their dot products with the first normal are nonzero. Either other unmatched face similarly forces its own, different plane, a contradiction. Thus W=D_O.
+
+Now **all** flags on O vanish, including those on the square faces and any matched hexagonal face. All six opposite-face rhombus flags on R must therefore vanish as well. The tetrahedral K4 argument in the cubic flag note gives dim_Q(V∩D_R)≥2: a line hits at most three of the six triples, and the six minimum hitting planes are the spans of pairs of tetrahedral edge-generator lines. Consequently
+```
+dim_Q V ≥ dim_Q D_O + dim_Q(V∩D_R) ≥ 3+2=5.
+```
+With q translations there are at most q−1 generators. This yields q≥6. If six is attainable, the only possible rational spans are D_O plus one of those six rhombic planes; these six are exactly the rank-five candidates surviving the cubic flag test. No realization at six is asserted.
+
+This is a stricter requirement than the nonexistence of a shared period: that compares repeated centers, while the flag proof counts independent displacement directions that any finite cut must carry. The two-dimensional square–hexagon seam forces a hexagonal plane plus one square direction; the unaligned solid seam forces the truncated octahedron's three directions plus two independent rhombic ones.
