@@ -67,3 +67,11 @@ if(!good(all,9)||nodes!==575465||memo.size!==256339)throw Error("uniform menu");
 ```
 
 This is the exact pair-moment analogue of the old tournament relational second-moment reading: not every small pair distance can occur simultaneously in one fibre. The recursion combines the nested Ferrers reserve and the Gilbreath shared-guard capacity, preserving actual physical branch multiplicities.
+
+## Sharper replay: 66 attempts
+
+The same predicate, with no change of policy or row bound, also succeeds at d=8. Calling good(all,8) in a fresh memo visits 2,432,595 nodes, closes 710,642 immediately, and caches 1,229,170 subproblems, with no cutoff. Replace the final assertion in the replay by:
+```js
+if(!good(all,8)||nodes!==2432595||memo.size!==1229170)throw Error("eight successes");
+```
+Thus eight successful reports plus 58 erasures suffice: **65–66** is the new extreme adaptive bracket. We have not excluded or constructed seven successful reports at 58 erasures.
