@@ -46,3 +46,16 @@ The other inverse is Y=v-v²+(2/3)v³+O(v^4). Hence
 The second coefficient reproduces Euler's exact two-shore formula 2^(2p-1)-2^p-2p t after multiplying by 2p². Multiplying the third by 6p³ yields the claimed three-shore formula. No assumption that prime quotient representatives or their symmetry types are classified is required.
 
 The same inverse gives all mixed a fixed / b rotating prime-root coefficients by retaining u, not merely pure cycles. This is a sharp example of the user's desired currying: the full unlabelled tournament index can be specialized to a selected symmetry clock, then inverted in that clock without losing the fixed-point data relevant to it. The restriction is exact specifically because the allowed lengths {1,p} are closed under taking divisors. This is not an empirical recurrence of the scalar total A000568.
+
+## One fixed vertex and three synchronized shores
+
+The new vertex in Euler's odd two-shore case is encoded by the derivative, not an extra unmarked factor. Since R_p(u,v)=u/(1+u)-X(u,v), its coefficient of u v^k for k>=1 is the negative coefficient of v^k in X_u(0,v)=1/T_{p,x}(X(0,v),Y(v)). Before substituting Y, the derivative expands as
+
+    T_{p,x}=1+A y²+B y³+O(y^4),
+    A=2(w_2-w_1²), B=16w_1³-24w_1w_2+6w_3.
+
+Hence the uv² and uv³ coefficients of R_p are A and B-2A. Multiplication by the centralizer gives the two-shore count 2^p(2^p-2) (as in Euler's result) and the new three-shore count
+
+    6t³(2^(3p)-12*2^p+16)+12p t²(2-2^p).
+
+This is 19872 at p=3 and 12412800 at p=5. We independently checked the p=3 values 3096 (no fixed vertex) and 19872 (one fixed vertex) by exhaustive 4096 and 32768 invariant arrow assignments respectively, rejecting precisely those with a nontrivial proper module. The proof and the finite check use different representations. The derivative distinguishes the same three-shore root under a fixed new perspective; it does not treat the two boards as unrelated scalar counts.
