@@ -44,3 +44,16 @@ Proof. Even c≥6 still vanishes modulo 16. For two cycles, gcd=1 contributes th
 Full Burnside cross-check, n:U_n mod 16 through 62:
 
 8:14, 10:14, 12:10, 14:11, 16:4, 18:11, 20:12, 22:9, 24:12, 26:2, 28:2, 30:4, 32:8, 34:8, 36:2, 38:5, 40:0, 42:10, 44:6, 46:3, 48:0, 50:14, 52:12, 54:1, 56:12, 58:10, 60:8, 62:15.
+
+## Fourth normalized bit at every odd order n≥5
+
+Let C(n) be the same distinct pairwise coprime odd triple census as above and let epsilon_n=1 for n≡3 mod 4, 3 for n≡1 mod 4. Then
+
+    U_n ≡ 1/n + 2/(n−2) + 4 epsilon_n C(n)
+          + 8 [n≥7 and 3 does not divide n] (mod 16).
+
+Five or more cycles still vanish. For three distinct lengths any nontrivial gcd spends the extra two bits and the whole profile vanishes modulo 16. The product of a pairwise coprime triple is ε_n mod 4 because the parity of the number of entries that are 3 mod 4 follows from their sum. Repeating 1 gives the displayed term 2/(n−2). Repeating 3 gives exactly one additional term of valuation three, namely (3,3,n−6) when n−6 is positive and coprime to 3. Larger repeated lengths and (3,3,3) vanish. Thus the odd fourth normalized bit is still the same triangle statistic, now modulo 4, plus the one marked triple seam.
+
+Full Burnside cross-check, n:U_n mod 16 through 61:
+
+5:3, 7:9, 9:3, 11:1, 13:15, 15:5, 17:11, 19:1, 21:11, 23:1, 25:7, 27:13, 29:15, 31:1, 33:3, 35:1, 37:7, 39:9, 41:11, 43:1, 45:3, 47:1, 49:7, 51:9, 53:3, 55:1, 57:3, 59:5, 61:7.
