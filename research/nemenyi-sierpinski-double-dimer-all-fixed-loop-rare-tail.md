@@ -55,3 +55,27 @@ console.log(c,beta); // 0.06750171353..., 0.08519248973...
 ~~~
 
 This is a left-tail result for fixed counts, compatible with but not implied by the [Gaussian bulk estimate](euclid-sierpinski-double-dimer-normal-approximation-rate.md). It derives a marked allocation at the root instead of treating individual loop indicators as independent.
+
+## Growing counts: the first departure from the factorial law
+
+Put γ=Φ''(0)/2≈−0.04194187810 and N=3^k as above. Uniformly along integer sequences j→∞ with j=o(N^(2/3)),
+$$
+[z^j]B_k(z)\ \sim\ B_k(0)\frac{(\beta N)^j}{j!}\exp\left(\frac{\gamma j^2}{\beta^2 N}\right).
+$$
+For A_k, replace j by j−1 on the right. Thus the fixed-count formula persists up to o(√N) loops, but at j/√N→a>0 it is multiplied by exp(−5.77890097... a²). This correction concerns the sparse tail, not the Gaussian bulk at counts of order N.
+
+To prove it, the same uniform analytic disk gives
+$$
+\log(B_k(z)/B_k(0))=N(\beta z+\gamma z^2)+O(N|z|^3+|z|).
+$$
+The O(|z|) is the difference between the partial sum for log B_k and the full Φ after subtracting their respective constants at zero, by the uniform logarithm bounds and Cauchy's derivative estimate. On the coefficient circle ρ=j/(βN), the error is o(1). Compare the angular integral to that of exp(βNz): its normalized integrand is exp(j(e^(iθ)−1−iθ)). After factoring out exp(γ Nρ²), the quadratic term contributes relative factor exp(γ Nρ²(e^(2iθ)−1)). On a central window |θ|≤η_j/√j, with η_j→∞ slowly enough that η_j j^(3/2)/N→0, that factor is 1+o(1). The window also may be chosen so η_j³/√j→0; the normalized central integral is then asymptotic to √(2π/j). Outside this window, the real linear term −j(1−cos θ) controls the integral: the modulus of the quadratic factor is at most exp(4|γ|Nρ²(1−cos θ)), and Nρ²=o(j). So the outer error is o(j^−1/2). This proves the formula including its relative, rather than merely logarithmic, normalization.
+
+The same argument applies to the coefficient of zB_k, since r_k(z)/z=1+o(1) uniformly on the required circles (the zero term ρ_k is super-exponentially small, the slope tends to 1, and higher analytic terms are O(z)). Similarly the equal-mask contribution without a root loop is B_k r_(k−1)^3/(1+r_(k−1)), and its coefficient is asymptotic to that of z³B_k. The quadratic corrections to indices j−1 and j−3 have ratio 1+o(1), so the conditional probability of no root loop is asymptotic to (j−1)(j−2)/(β²N²) throughout the same growing range. At fixed j≥3 this agrees with [the independently computed root-share constant](erdos-sierpinski-dimer-fixed-loop-tail-and-root-share.md), by the earlier coefficient limit.
+
+For a numerical evaluation of γ, let v_i be the coefficient of z² in r_i. With u_i and ρ_i defined above, iterate
+$$
+v_{i+1}=\frac{ρ_i^2(3+2ρ_i)}{(1+ρ_i)^2}v_i+
+\frac{ρ_i(3+3ρ_i+ρ_i^2)}{(1+ρ_i)^3}u_i^2-
+\frac{u_i}{(1+ρ_i)^2},
+$$
+starting v₀=0. Sum 3^(−i−1)(v_i/(1+ρ_i)−u_i²/(2(1+ρ_i)²)). The analytic disk already established bounds the unsummed terms geometrically.
