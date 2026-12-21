@@ -1,0 +1,19 @@
+# Nine translations necessary for the aligned 24-cell–tesseract cut
+
+The [quadratic flag lower bound](https://github.com/eliottcassidy2000/math/blob/39f5a454996fed9fb47e7bebb1e38b48a0cb3804/research/mondrian-four-dimensional-24-cell-quadratic-flag-six-translations.md) implies that the rational span V of all move differences contains Q⁴, in the lattice coordinates of the 24-cell. Keep *all projected flag positions* rather than just a full-dimensional endpoint moment to obtain a stronger orientation-dependent result.
+
+Let u₁,…,u₄ be orthonormal axes of the equal-volume tesseract and s=8^(1/4) its edge length. Call u good if no rational vector r has r·u=s. If there are g good axes, any polyhedral translative cut takes at least **max(6,5+g)** distinct shifts. In particular the minimum for the aligned pair is at least **nine**, as it is for rational-axis orientations and almost every orientation.
+
+## Projected traces
+
+Given a nonempty set J of cube axes, choose the coordinate flag that successively removes the axes of J, ending at the span W of the other axes. Project orthogonally onto W-perp by π. In the signed flag sum, record the volume of each terminal face at the projected position of its affine span in the additive quotient W-perp/πV. All positions are well-defined because the terminal plane is parallel to W. This is the usual additive flag measure with affine positions retained and then projected to a quotient: internal faces cancel after refinement, and the terminal volumes subdivide additively. Moving a piece by V leaves every marked position unchanged. See [Lev and Liu’s affine flag measures](https://arxiv.org/pdf/1804.09920#page=2) for the underlying measure construction.
+
+Every terminal face of the 24-cell has a rational vertex, so these positions give only the zero coset. The total signed flag volume is zero: central symmetry cancels odd-codimension flags, and central symmetry of each octahedral facet cancels even-codimension flags within the facet. For the tesseract the marked trace is, up to sign, a common nonzero face volume and a corner monomial,
+    product over j∈J of (1−X^[s u_j]).
+The quotient is a rational vector space as an additive group; its real group ring has no zero divisors. Indeed any finite support lies in a finitely generated torsion-free abelian subgroup, whose group ring is a Laurent polynomial ring. Therefore some s u_j lies in πV for each J.
+
+Starting with all axes, find such a j and remove it; repeat on the remaining axes. This gives one lift in V for each axis, supported in the earlier axes plus its own, with coefficient s on that axis. The lifts at the good axes are independent modulo Q⁴: in a nontrivial relation with a rational vector, project onto the last good axis with nonzero coefficient and divide by that rational coefficient. Earlier lifts have zero component there, contradicting goodness. This forces dim_Q V≥4+g, while q moves can supply at most q−1 dimensions.
+
+For axes proportional to rational vectors, each rational dot product has rational square, unlike s²=√8. The exceptional orientations lie in a countable union of measure-zero sets, one for each rational r and each axis, given by r·u=s. This gives a concrete test before searching any candidate with q≤8: at least 9−q axes must be exceptional. It does not show that such orientations yield a cut, and does not improve the universal six in every exceptional orientation.
+
+Combining with the [62-move routed construction](https://github.com/eliottcassidy2000/math/blob/7f70af3fbb5d1bfddbe1d57d7e0593b9c139bfb0/research/mondrian-24-cell-rooted-tree-width-transfer-62.md) gives the aligned bracket **9–62**, even with arbitrary piece shapes and target placement. The separate nine-vector upper bound to the unequal-sided orthogonal box is a different target.
