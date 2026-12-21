@@ -1,0 +1,23 @@
+# A cap-two prefix seam shortens the exact Gilbreath head
+
+The [zero-tail stitch](lagrange-gilbreath-zero-tail-reads-and-deep-shell-marks.md) starts at a fully binary half-gap row. On the leading wall it is enough to be at cap two and to know the first strict cell in that row. This uses the valid one-level [strict-shell rule](gauss-gilbreath-protected-upper-cap-shell.md), not the retracted inference from one deep mark to a multi-level drop.
+
+Let a be the top half-gap row and g_t the left wall from the first gap row (1,2a₀,…). Suppose the normalized row Δ^R a has cap two throughout its finite range, and its leftmost 1 is at position m, counted from zero. Then at every t≥R+m with a remaining right neighbor, the leading normalized neighbor (Δ^t a)₀ is binary: its input window in row R is a prefix containing the strict cell. The cap-two strict-shell theorem excludes 2 from every such cone. Once g_(R+m)=1, each step is |1−2b|=1. Thus the direct exact head can stop at **R+m half-gaps**, not at the depth when the entire row becomes binary.
+
+There is an equivalent smaller head with m extra bits: after checking through R, certify that all m preceding positions in the cap-two row are zero. The known parities there are even, so one additional bit per position distinguishes 0 from 2. The condition is exact if one wants all intervening leading values to stay 1: the first 2 in this all-extreme prefix makes a leading normalized neighbor equal 2 by the unit terminal coefficient of its Pascal row, making the next leading value 3. This argument does not infer the location of the first strict mark from unverified magnitude data; at cap two the top parity tape supplies its location by binary difference propagation.
+
+## Finite tradeoff on the verified variable-cap setup
+
+Start from the [10,887-mark variable-cap certificate](gilbreath-aligned-variable-height-cap-prime-witness-cover-million.md#4-shared-parity-selected-marks) through 16,290,089. Keep all preceding stages, their original nested endpoints and all existing cap witnesses. Only replace the last 7,884-gap module (cap 36, originally 459 height marks and a 4,009-gap direct base).
+
+At each even cap >2, advance by the longest zero run of the current parity row so every target cone contains an odd (strict) source. At each odd cap >2, advance K rows, consider only the odd target cells, and greedily stab their length-(K+1) input windows with a rightmost available strict mark. The source parity and one verified differing higher bit certify each chosen strict mark. Stop at cap 2, locate the first odd source there, and stitch the left wall as above.
+
+| Fixed K in last module | Cap-two depth R | First strict m | Direct head | Final head prime | Last-module marks | Whole-panel marks | Added cap-cover jumps to old head |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 219 | 3,920 | 2 | 3,922 | 37,003 | 459 | 10,887 | 15 |
+| 112 | 2,102 | 0 | 2,102 | 18,367 | 1,027 | 11,455 | 300 |
+| 64 | 1,298 | 0 | 1,298 | 10,657 | 1,884 | 12,312 | 416 |
+
+The original K=219 schedule attains a full binary row at depth 3,934. Checking the named strict prefix therefore saves another 12 exact gaps beyond a global-zero-tail seam, or 87 against the original 4,009-gap base, without spending any more height marks. The alternative K values buy shorter heads in exchange for more height marks. Extra cap-cover jumps, a different input from height marks, were counted by farthest-reach greedy with jump at most 72 from each new head prime to the retained anchor 37,957. These figures count jumps including that terminal anchor, so if the anchor is already verified it is not an additional primality check. The cap on the exact head is checked directly.
+
+For replay, sieve the first 7,884 half-gaps from 3; the actual finite half-gap triangle becomes binary at depth 64. Use exact cells to generate candidate strict witnesses at stages before 64, and exact binary cells thereafter; their individual height bits, not the full actual row 64 assertion, are the supplied inputs to the shell verifier. For each odd stage generate the target parity row by applying binary differences K times, skip even targets, and use the rightmost strict site in the first uncovered target window. The even-cap parity advance and cap-two mark position then use only the top parity tape. The exact direct heads above reach their own actual binary row at depths 51,34,34 respectively, checking every earlier wall entry and then stitching. These are tradeoffs, not a global optimum or an infinite renewal bound. The original observed top parity tape and its consecutive-prime indexing are still needed.
