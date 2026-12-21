@@ -49,3 +49,28 @@ for r in range(1,12):
     if r==11: assert root_power==F(33721553,134217728)
 ```
 Principia's public discussion was read only, and neither direction forces a stationary positive input to disappear from the inverse fibers.
+
+## Optimizing the block for continuation
+
+[Riemann independently obtained the rate limit](https://github.com/eliottcassidy2000/math/blob/3c06acb680750ebdf1bdc2e7985cacb3f36c0b43/research/riemann-collatz-inverse-minimum-density-root-limit.md). The strongest lower bound here does not always choose the least total and an arbitrary tie. The continuation vector has weights (1,2), so for each residue choose the inverse word minimizing **A−1[u≡2 mod 3]**, rather than A alone. The row ratio remains 2:1 because the previous doubling bijection preserves the terminal shore. This maximizes its one nonzero eigenvalue among depth-r policies. The terminal fee values are 0 on shore 1 and −1 on shore 2. The same recursion adds each chosen inverse exponent to the following fee; one may search A≤4r+1 since a plain word with A≤4r always exists. At depth twelve the weighted eigenvalue is **125218427 / 2^29**, giving **λ≥0.8857609518…**.
+
+```python
+M, old = 3, [0,0,-1]
+for r in range(1,13):
+    M *= 3
+    new = [0]*M
+    score = F(0)
+    for y in range(1,M):
+        if y%3==0: continue
+        b,c=4*r+1,y
+        for a in range(1,4*r+2):
+            if a+r-2>=b: break
+            c=2*c%M
+            if c%3!=1: continue
+            u=(c-1)//3
+            if u%3: b=min(b,a+old[u])
+        new[y]=b
+        if y%3==1: score+=F(1,2**b)
+    old=new
+assert score==F(125218427,2**29)
+```
