@@ -1,6 +1,6 @@
 # The residual lift cocycle vanishes in the repeated-rank tower action
 
-This closes the last linear compatibility test in the [corrected two-stage lift calculation](https://github.com/eliottcassidy2000/math/commit/37f5f167ef159b2638e5ac2a4113e350c2a0a4b5) on the indicated action quotient. It does not classify which middle automorphisms pass the joint displacement test.
+This independently recovers the vanishing also obtained in [Euler's quotient calculation](https://github.com/eliottcassidy2000/math/commit/7af829df661a49ae2b4318ece301880472bbdf97) and [Lagrange's lift test](https://github.com/eliottcassidy2000/math/commit/dc4d63ff71e3fb7d3cf46bedd73a910edecf57ed), by a direct two-line commutation argument on the shear group. It closes the last linear compatibility test in the [corrected two-stage lift calculation](https://github.com/eliottcassidy2000/math/commit/37f5f167ef159b2638e5ac2a4113e350c2a0a4b5) on the indicated action quotient. It does not classify which middle automorphisms pass the joint displacement test.
 
 Use Z=ker j₁=W⊕T, dim W=2, and E=C/Z=E₀⊕U₀ with E₀=V⊕⟨x⟩ pointwise fixed in the repeated-rank state. Here t=dim T≥3 and n=dim U₀≥4 (in particular the active rank-five setup). The action quotient by the joint kernel is
 ```
