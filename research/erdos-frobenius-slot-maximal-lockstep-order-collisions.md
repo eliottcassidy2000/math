@@ -23,3 +23,12 @@ Put L=floor(log₂u − 2 log₂log₂u). The number of monic binary polynomials
 For u=2^m−1, the roots of Xᵘ−1 are exactly the nonzero elements of F_(2^m), and the polynomial is squarefree. The degree-m elements are all but O(m 2^(m/2)) elements, by bounding the union of proper subfields. They split into Frobenius orbits of size m. Hence m(u)≥(2^m−O(m 2^(m/2)))/m=(1−o(1))u/log₂u. The dimension pigeonhole loses only O(log u) in the logarithm, negligible for fixed H. This uses Mersenne exponents as field degrees, without needing 2^m−1 to be prime.
 
 For a tangible finite chart, freeze all lower-degree components at zero and use only the degree-m factors. If their number is n, the exact collision count at slot dimension m j is [x^j](1+x+⋯+x^H)^n, dropping j=0. At H=1 this is binomial; the central coefficient gives the largest lockstep class in that chart. The same-order invariants are therefore exactly a bounded digit-sum layer, not merely a repeated numerical order. No halting reduction or infinite ordinary tower is claimed.
+
+
+## Simultaneously large collisions at every stopping depth
+
+Combine this with [Neményi's every-depth equal-order bank](nemenyi-frobenius-slots-equal-order-every-tower-depth.md). Fix H≥2 and take u=2^m−1 with m tending to infinity through multiples of 6, m>3. Then Xᵘ−1 has at least one quadratic and one cubic binary irreducible factor, distinct from its degree-m pool. Let n be the number of degree-m factors. Choose j to maximize [x^j](1+x+⋯+x^H)^n; this coefficient is at least (H+1)^n/(Hn+1). For each h∈[0,H], fill the distinguished primary component to depth h, the degree-m pool to total layer length j, and the reserved quadratic and cubic components to lengths a,b with
+
+    2a+3b=H+2−h,   0≤a,b≤H.
+
+This representation exists: if H+2−h is even take b=0, if odd take b=1, and solve for a. All remaining primaries stay empty. The total initial dimension is H+2+mj, independent of h, while the first complete rung is H−h. Thus at **one common initial group order, every stopping depth 0…H simultaneously occurs with an asymptotically maximal family** of nonisomorphic seeds. For each fixed depth their full order profiles coincide and their endpoints are nonisomorphic. Endpoints from different depths have different orders; this construction does not identify them. The maximal logarithmic rate at every depth is the same as above, because reserving two low-degree factors does not change the degree-m asymptotic.
