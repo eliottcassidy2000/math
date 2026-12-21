@@ -51,3 +51,45 @@ for cap, goal in expected.items():
 ```
 
 The key distinction is the same as in the [observation-and-gluing atlas](https://github.com/eliottcassidy2000/abstract-structures/blob/main/cards/kaczynski-observation-gluing-atlas.md): the missing projection and the incompatible lift are different losses. The unrestricted cap-677 fence already uses outside phases, so none of this raises the unrestricted cap lower bound. And a composite fence does not establish the primality of its 240 marked offsets.
+
+## How many outside phases are necessary?
+
+If a core is not touched by an outside phase, all of its offset-covering choices are still from the two old banks, so at least one offset there requires a singleton. Include each unreadable offset as its own one-element core. With four large singletons, a putative fence must touch all but at most four of these disjoint cores with outside phases.
+
+The following are exact maxima for **the mask relaxation**: permit any listed mask to join any other, even if two masks actually use the same prime. Therefore failure of this generous model is a lower bound for real outside phase choices. Success in it does not give a fence.
+
+| Cap | Cores | Maximum touched with 0, 1, … outside phases (prefix) | Required outside phases |
+| ---: | ---: | --- | ---: |
+| 677 | 5 | 0, 2 | 1 |
+| 673 | 7 | 0, 2, 4 | 2 |
+| 661 | 8 | 0, 2, 4 | 2 |
+| 659 | 11 | 0, 3, 5, 7 | 3 |
+| 653 | 13 | 0, 4, 7, 9 | 3 |
+| 647 | 15 | 0, 4, 7, 9, 11 | 4 |
+| 643 | 17 | 0, 4, 7, 9, 11, 13 | 5 |
+| 641 | 19 | 0, 4, 7, 10, 12, 14 | at least 6 |
+
+In particular, cap 641 needs **at least six** outside phases: even five can touch only fourteen of nineteen cores. The largest individual mask touches four, so an additive count would only force four phases there. It is the shared coverage of the masks that raises the requirement.
+
+Replay inside the cap loop above, using its local `missing,K,C,O,live` (add `maxima` from the table or compare the printed prefix):
+```python
+core_masks = K + [[u] for u in sorted(missing)]
+old = {p: {r} for p,r in C}
+old.update({p:{a,b} for p,a,b in O})
+masks = set()
+for p, choices in old.items():
+    banned = {u%p for u in Q} | choices
+    for rr in {u%p for S in core_masks for u in S} - banned:
+        masks.add(sum(1<<i for i,S in enumerate(core_masks)
+                     if any(u%p==rr for u in S)))
+maximal = {m for m in masks if not any(n!=m and (m&n)==m for n in masks)}
+states = {0}
+out = []
+for t in range(6):
+    best = max(m.bit_count() for m in states)
+    out.append(best)
+    if best >= len(core_masks)-4:
+        break
+    states |= {a|b for a in states for b in maximal}
+print(cap, out)
+```
