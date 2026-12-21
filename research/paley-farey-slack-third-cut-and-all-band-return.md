@@ -35,3 +35,5 @@ The case v=L/2 cannot occur (L>4 here and v is invertible). When g+u is odd, bot
 ## 3. The recursive geometry
 
 The new formula retains only the number of complete layers modulo the two adjacent local cyclic orders. It recovers the second-band parity law for m=1 directly (B is a singleton, A a swap), and every higher band requires at most m+1 marked levels, not h+1 or n. It joins the earlier ternary-tree three-child gate, the K4 two-level XOR, and the affine deck/gcd comparison in the Riesel clocks. These are now literal factors in one permutation rather than mere matching numbers. The result is a finite directed torus Hamiltonian criterion; no claim about general Chan–Pak or Hodge cycles follows.
+
+The general m-level formula was separately replayed for every Farey denominator pair with h≥g and odd n<150: 154,925 exact cases, with the component count matching the original full permutation in every case.
