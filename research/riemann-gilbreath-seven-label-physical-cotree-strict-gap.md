@@ -1,0 +1,11 @@
+# A strict physical gap for the seven-label tree relaxation
+
+Neither positive-weight nonplanar winner of the [seven-label tree relaxation](https://github.com/eliottcassidy2000/math/blob/9290aea60ee98f95cf1277ca03d7dceb30e232c0/research/riemann-gilbreath-seven-label-exact-tree-relaxation.md) attains that constant as a physical circulation determinant. This is a strict separation, not yet optimality of the pentagonal prism.
+
+Equality would require precisely 15 routes mapped to distinct label edges, all with positive weights, since only the two full-support hosts maximize the relaxed polynomial. The physical compressed core then has rank r=6, e=15 edges and minimum degree three. The inequality r=e−v+c≥e/3+c forces one component and all degrees three. There are no loops: the sole remaining edge at a cubic vertex with a loop would be a bridge in the compressed bridgeless core.
+
+No physical cotree contains all three edges at a vertex, since its complementary tree would leave that vertex isolated. If the three corresponding label edges form a forest, they extend to a label spanning tree. Its positive monomial is counted by the relaxation but is absent from the physical determinant. Therefore at equality **every physical vertex star would map to a label triangle**.
+
+Place a triangle at each physical vertex and glue its edges in pairs along the routes, matching the label endpoints. The face adjacency graph is the connected physical core. At any label vertex the link is a union of circles; split the vertex into one per link component. The resulting closed surface is still connected because the face adjacencies did not change. It has ten faces, fifteen edges, and at least seven vertices, so Euler characteristic at least two. Hence it is a sphere and no splits occurred. The label graph would therefore be planar, contradicting both relaxed winners.
+
+By separate linearity in the route labels one can maximize the absolute determinant at roots of each label-root polytope. The compressed graph and label choices then range over finite sets, and the weight simplex is compact. Thus the strict loss is uniform over the normalized physical determinant model, even allowing all signs and uneven weights. No numerical estimate of the loss is obtained here.
