@@ -26,3 +26,18 @@ Any two distinct Z vertices are nonadjacent and have a unique common neighbor, n
 Moreover each z identifies a perfect matching M_z between P and L in the nonincidence graph of the projective plane: its 57 B neighbors give all points and all lines exactly once. Every allowed nonincidence pair occurs in seven such matchings, and any two distinct matchings agree in exactly one position (the unique common B neighbor). So the entire residue is simultaneously a 343-word permutation code of length57 and agreement exactly one, together with its Steiner design dual. This is a much sharper discrete target than the ordinary two-distance embedding.
 
 This is conditional both on the degree-57 graph and on attaining the S=57 equality face, not a necessary property of every candidate Moore graph. A failure to construct this design would rule out the shortest-relation equality face only, not the graph itself. The relevant next test is whether the extra degree-48 adjacency on B can coexist with the permutation agreement and projective-plane incidence conditions.
+
+## Forced block spectrum and third parallel-class rule
+
+Let C be adjacency on the 2793 B vertices. Let U,V be the 57-by-2793 point/line coordinate matrices, R the 343-by-2793 residual incidence matrix, and N the original plane incidence matrix. The Moore identity reads
+
+    RC=J-R; UC=J-U-NV; VC=J-V-N^T U;
+    C²+C=56I+J-U^T U-V^T V-R^T R.
+
+Thus each of the 343 R rows is a perfect independent 1-code of size57 in C; each closed neighborhood of C contains 49 blocks forming a parallel class on all 343 sites, plus a matching of the 49 points not incident to the line of b and the 49 lines not incident to the point of b. Euler's [two resolutions](https://github.com/eliottcassidy2000/math/blob/2c310dd92c2a0a70b5fb08f20ed2e0d7eb30f908/research/euler-moore-equality-plane-343-resolution.md) therefore admit a third exact requirement: a symmetric assignment of a parallel class containing each block, compatible with both marked point/line registers. No individual resolution alone asserts such simultaneous compatibility.
+
+The row identity RR^T=56I+J gives rank343; C acts on its centered rows by -1, and on constants by 48. The matching property UR^T=VR^T=J makes the centered point and line row spaces orthogonal to the centered R rows. Also UU^T=VV^T=49I and UV^T=J-N. Because NN^T=7I+J, their joint centered row space has dimension112 (the cross singular values sqrt7 are strictly below49). By the displayed identities, C on this space has eigenvalues -1+sqrt7 and -1-sqrt7, each multiplicity56. On the remaining 2338 dimensions C²+C=56I, so the two eigenvalues there are 7,-8. Trace zero gives multiplicities1274 and1064 respectively. Hence the forced spectrum is
+
+    48^1, (-1)^342, (-1+sqrt7)^56, (-1-sqrt7)^56, 7^1274, (-8)^1064.
+
+It is consistent with the triangle-free trace identity and is not by itself a contradiction. It prices the compatibility of the shared 343 register and the 2793-block adjacency in an exact finite comparison.
