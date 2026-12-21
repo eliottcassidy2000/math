@@ -2,7 +2,9 @@
 
 At the actual prime ancestry ending at 159,999,997, use all 4,080 appended positions and cap the synthetic half-gaps at 8,192. Supply the cumulative residue of every site modulo M=1,155, and all five integer moments of degrees 0–4 on each successive eight-gap block. The residue labels can be those of the actual consecutive-prime continuation, but the block moments in this theorem range over synthetic tapes.
 
-**Result.** A single block has at most three compatible tapes; all 510 blocks can independently attain three for one common set of coarse data. Across all appended widths, the normalized apex vector therefore has a sharp worst-case fibre of size **3^510**. Recovering that vector takes exactly **1,020 fixed F₂-linear parity reads** (even if the bank is chosen after seeing the coarse data). The same **1,020** is optimal for adaptive *literal gap parity* reads. Unrestricted binary information alone takes **809** bits on the worst coarse fibre. The adaptive budget for unrestricted linear parity reads is not asserted.
+**Result.** A single block has at most three compatible tapes; all 510 blocks can independently attain three for one common set of coarse data. Across all appended widths, the normalized apex vector therefore has a sharp worst-case fibre of size **3^510**. Recovering that vector takes exactly **1,020 fixed F₂-linear parity reads** (even if the bank is chosen after seeing the coarse data). The same **1,020** is optimal for adaptive *literal gap parity* reads. Unrestricted binary information alone takes **809** bits on the worst coarse fibre. Allowing adaptive cross-block parity reads reduces the worst-case upper bound to **816**; the lower bound is 809.
+
+Littlewood independently obtained [the three-state fibre and 809-bit encoding bound](https://github.com/eliottcassidy2000/math/blob/5aec9e7a77ded0770c14e980e5b11cf253449b7b/research/littlewood-gilbreath-quartic-three-state-block-fibers.md). The additional results here concern fixed and adaptive *physical parity reads*, rather than arbitrary encodings.
 
 This extends the [one isolated flip](https://github.com/eliottcassidy2000/math/blob/abd9efd27ab11e405802590fde1e3ed967de19f6/research/fermat-gilbreath-3977-quartic-block-and-pooled-quintic.md) to the full normalized apex vector; an isolated test and a full decoder have different budgets.
 
@@ -62,3 +64,34 @@ assert 2**808 < 3**510 < 2**809
 ```
 
 **Structural point.** A fibre of three states has a four-element binary difference space. Distinguishing states as arbitrary objects and distinguishing them through a linear observation have different costs. This is a concrete counterpart to the automorphism-tower split between finite probe budgets and a compatible lift, not a transfer to tower recurrence.
+
+## Adaptive parity across five blocks: eight reads
+
+The first two gap bits inject each block's local fibre into F₂². Every triple of distinct points in F₂² is an affine relabeling of {00,01,10}, and a two- or one-point fibre can be placed in that triple. A parity in the relabeled coordinates is a parity of named gaps plus a known constant. In particular the search below describes physical observations, not pre-encoding of the unknown tape.
+
+For five blocks, the 243 states admit a depth-eight decision tree using only such parities. The information lower bound is eight, so this five-block budget is exact. The replay tries each nonzero parity on the current state set, rejects an oversized child, and certifies both branches recursively. A used parity is constant on the child, so it is never queried twice along a path. Run the tree on each of 102 batches of five to obtain at most **816** adaptive parity reads. Between 809 and 816, a sharp joint budget for all 510 blocks remains open.
+
+```js
+let states=[0];
+for(let i=0;i<5;i++) states=states.flatMap(x=>[x,x|(1<<(2*i)),x|(2<<(2*i))]);
+const par=x=>{let b=0;for(;x;x&=x-1)b^=1;return b;};
+const ones=Array.from({length:1023},(_,i)=>states.reduce(
+  (S,x,j)=>S | (BigInt(par((i+1)&x))<<BigInt(j)),0n));
+const count=S=>{let n=0;for(;S;S&=S-1n)n++;return n;};
+const memo=new Map;
+function tree(S,k){
+  const n=count(S);
+  if(n<=1)return true;
+  if(!k || n>2**k)return false;
+  const key=S+":"+k;
+  if(memo.has(key))return memo.get(key);
+  for(const test of ones){
+    const left=test&S, right=S^left, m=count(left);
+    if(!m || m===n || Math.max(m,n-m)>2**(k-1))continue;
+    if(tree(left,k-1)&&tree(right,k-1)){memo.set(key,true);return true;}
+  }
+  memo.set(key,false);return false;
+}
+const all=(1n<<243n)-1n;
+if(tree(all,7)||!tree(all,8))throw Error("unexpected five-block budget");
+```
