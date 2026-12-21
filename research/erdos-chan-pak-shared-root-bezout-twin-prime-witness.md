@@ -7,13 +7,13 @@
 Use the serial-root construction in [Hadamard's note](./hadamard-chan-pak-serial-carry-and-prime151.md). Identify the roots of two rooted tournaments A and B; direct every nonroot A–B arc from A to B. Write H for the ordinary path count, I and O for counts after relaxing all arcs into or out of the root (respectively), W for relaxing both, E and S for paths ending or starting at the root, and P for paths after deleting it. The six carries are (I,O,W,E,S,P).
 
 The four cases, according as some A nonroot follows the root and some B nonroot precedes it, give
-[
+$
 H=(H_A-E_A)P_B+E_AS_B+P_A(H_B-S_B)+(I_A-P_A)(O_B-P_B).
-]
+$
 In the fourth case, all B before the root must have a nonempty B predecessor ending into the root, and all A after it must have a nonempty A successor leaving the root. The two path fragments on each side may concatenate across the shores because all cross arcs are forward. The A endpoint before the root and the B start after it are unrestricted, giving the factors shown. The other three terms are the cases (yes,no), (no,no), (no,yes). The relaxed counts satisfy
-[
-I=P_AI_B+(I_A-P_A)W_B,quad O=O_AP_B+(O_B-P_B)W_A,quad W=W_AW_B.
-]
+$
+I=P_AI_B+(I_A-P_A)W_B,\quad O=O_AP_B+(O_B-P_B)W_A,\quad W=W_AW_B.
+$
 For example, for I group the cases into the empty/nonempty A fragment after the root; when it is nonempty the B split is unrestricted in both directions at the cut. The formula for O follows by reversing all arcs and swapping shores. For W, choose the independent split paths in both shores. The endpoint/deletion carries are `E=P_A E_B, S=S_A P_B, P=P_A P_B`, by the ordinal sum of the remaining shores. Thus replacing boards with equal six carries leaves all six joined carries invariant.
 
 If the two alternative counts in A differ by 2k and the two in B by 2l, the opposite choices differ by 2(qk−pl) where p=P_A and q=P_B. Join maps retain the marked data even when the unmarked counts differ. The sharp test for this four-choice cancellation is `|qk−pl|=1`. Here k=1,l=4,p=161,q=645: `645−4·161=1`.
