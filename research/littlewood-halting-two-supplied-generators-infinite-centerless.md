@@ -1,0 +1,33 @@
+# Two supplied generators suffice for a countable ordinary-Aut halting compiler
+
+The earlier [two-generator localization compiler](https://github.com/eliottcassidy2000/math/blob/a59ce280f06f49ec85ee56c210744cb13e7bb657/research/littlewood-halting-countable-affine-tower-all-rungs-countable.md) could only promise that the generators exist. Combining its affine calculation with delayed quotients closes that gap in a different family. **There is one uniform word-problem algorithm on two fixed, supplied generators, producing an infinite centerless metabelian group. Every automorphism rung is countably infinite. Its first complete rung is 1 if the machine halts and ω+1 if it does not.** This is canonical stabilization, not eventual abstract constancy, and does not give a finite seed. Two generators are minimal because a nontrivial cyclic group has nontrivial center.
+
+## The computable marked seeds
+
+Write A_q=Z[1/q] additively for q=2,3,6. Use the two groups
+     
+    G∞ = (A_2 ⊕ A_3) ⋊ ⟨t⟩,  t acts diagonally by (2,3);
+    G_p = (A_2 ⊕ F_p) ⋊ ⟨t⟩, t acts diagonally by (2,3 mod p),  p>7 prime.
+     
+In both, name the same two generators: a=(1,1) in the translation group, and t above. If T denotes the diagonal action, Ta−2a=(0,1) and 3a−Ta=(1,0), so the t-orbits yield the full translation group. The exponent of t is an infinite cyclic quotient in both. The action is faithful because its first coordinate is multiplication by 2, and no nonzero translation is fixed by t. These two observations prove centerlessness; both groups are infinite.
+
+Let the machine run for ℓ steps on a word of length ℓ. If it has halted at stage h, use G_p with the least prime p>max(7,h·3^(2h)); if it has not halted, evaluate in G∞. This computes a single fixed marked group's word problem, not a sequence of approximate answers. A word with nonzero t-exponent or nonzero first translation coordinate remains nontrivial in every quotient G_p. Its second translation coordinate before quotienting is a sum of at most ℓ signed powers 3^k with |k|≤ℓ; after clearing denominator 3^ℓ the numerator has absolute value at most ℓ·3^(2ℓ). A later halt h>ℓ therefore chooses a prime too large to turn a nonzero numerator into zero. Thus no answer given before a halt has to change, and multiplication of canonical word representatives is decidable with the given names. The halting branch itself is still infinite because the dyadic rail and the t quotient are intact.
+
+## The ordinary first automorphism step
+
+For these affine groups the translation subgroup is characteristic: it is the centralizer of the derived subgroup. The derived translations include (T−I)(A_2⊕B), where B=A_3 or F_p, and any nontrivial power of t moves its nonzero first-coordinate subgroup. For B=A_3 there are no additive maps in either direction between A_2 and A_3 (use infinite divisibility by 2 or 3). For B=F_p the torsion summand is characteristic, and an additive map A_2→F_p is reduction followed by a scalar. In both cases the first diagonal scaling is nonzero, and forces the induced automorphism of ⟨t⟩ to be +1 rather than inversion. The intertwiner equation for any off-diagonal map into F_p is 2f=3f, hence f=0. Thus the permissible additive maps are diagonal units.
+
+An automorphism fixing the quotient may give any translation shift to the generator t. Write it as (I−T)b; this identifies its translation parameter b in A_2⊕(1/2)A_3 for G∞, and in A_2⊕F_p for G_p. Under conjugation the original group's translation subgroup embeds by inclusion in this normalization. The full first Aut groups are therefore the product of the independent affine rails:
+     
+    Aut(G∞) = (A_2 ⋊ U_2) × ((1/2)A_3 ⋊ U_3);
+    Aut(G_p) = (A_2 ⋊ U_2) × (F_p ⋊ F_p^×),
+     
+where U_q=A_q^×. This is the full abstract Aut computation, not a relative normalizer chosen as the update. Both affine embeddings above are faithful: conjugation on translations recovers the diagonal action and the shift of t recovers b.
+
+## No hidden mixing at later rungs
+
+In each product the translation group remains characteristic by the same centralizer argument; the commutators contain twice each translation rail. For two torsion-free rails A_2 and 2^(−n)A_3, additive cross maps are zero. At the limit, the second rail A_6 is distinguished as the subgroup infinitely divisible by 3 in the translation group; in the finite-field version the second rail is distinguished as its torsion. So in these two cases an additive automorphism is at most triangular, with invertible diagonal maps. Equivariance of the diagonal maps forces the induced action on the full scalar quotient to be the identity. A putative off-diagonal map would have to commute with the scalar (1,−1), so its image would be killed by 2, impossible in the second rail. Thus the two affine rails remain separate even after the second rail has acquired dyadic roots.
+
+For completeness, a quotient-fixing translation shift δ(q) is a cocycle. Compare it on q and the scalar (−1,−1): their commutation gives δ(q)=(1−q)b with b=δ(−1,−1)/2 in the corresponding rational or finite-field coordinates. Its only restriction is (1−q)b in the additive group for all q. In the A_2 and F_p rails this gives exactly the existing translations, so the halting first rung is complete; the initial seed is not because the scalar quotient has genuinely enlarged. In the A_3 rail it replaces 2^(−n)A_3 by 2^(−n−1)A_3, strictly (all U_3 units are 1 mod 2). At ω the second translation rail is A_6 but its scalar group is still U_3. The next Aut adds its missing dyadic units, giving A_6⋊U_6; now both rails are complete and cannot exchange, by the same intrinsic division test. Hence the nonhalting height is exactly ω+1. The finite positive rungs on that branch are still abstractly isomorphic after rescaling the A_3 rail; this does not encode abstract stabilization.
+
+This uses Simon Thomas's classical [distinction between abstract type and canonical inclusions in the dihedral tower](https://sites.math.rutgers.edu/~sthomas/tower.pdf) and the archive's [moving versus static Frobenius registers](https://github.com/eliottcassidy2000/math/blob/badcb1fe4268f720478bcc8d5a8c0f080c2dd0f4/research/nemenyi-frobenius-slots-equal-order-every-tower-depth.md). The dyadic rail here is a genuinely infinite fixed carrier; only the second rail can be quotiented by delayed evidence. Keeping the two actions distinct is the mechanism that preserves full ordinary Aut rather than an externally marked update.
