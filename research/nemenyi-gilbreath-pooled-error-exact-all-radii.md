@@ -60,3 +60,7 @@ for(const [i,j] of bad)for(const k of [-1,0,1,2]){
   throw Error("all-radius upper");
 }
 ```
+
+## Uniqueness at the optimal modulus
+
+[Heraclitus independently obtained the all-radius lower bound](https://github.com/eliottcassidy2000/math/blob/c1e1264930270b5dbc978891ec729d7b78f4cfd1/research/heraclitus-gilbreath-pooled-noise-exact-modulus-all-radii.md). The same four cells also classify **all optimal coefficients**. For e>=2 and m=8D+3, one still has D/m>=3/26. Put r=3 in the table. In the outer cells U can only be −3 or 1, and V is forced to −3 at s=1 or 3 at s=15; neither is congruent to −11s mod 16. In the middle cells U=1. At s=5 this forces V=1, which is not congruent to −55 mod 16. At s=3 it forces V=−1, which agrees with −33 mod 16. Hence the unique representative with u/m<=1/2 is (u,v)=(4e+3,3e+2). Its simultaneous negative is the only other pair modulo m. At e=1 test the 27² pairs: the two are (7,5) and (20,22).
