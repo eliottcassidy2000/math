@@ -27,7 +27,7 @@ After placement and screening mod 3 and mod 5, there are 29,525 candidate prime 
 11114131 7
 4652573 31
 ```
-The cap is attained by extending the previous witness at 4,652,353 with the next prime 4,652,579: the raw half-gaps (77,3,4,6,9,8,6) have depth-six apex 70. The only genuine starting primes not allowed by screening both residues are 3 and 5; verify both initial cones literally. Later rows through depth nine inherit cap 70 by monotonicity, and the same witness extended through 4,652,603 attains it there too. No claim is made about a reset.
+The cap is attained by extending the previous witness at 4,652,353 with the next prime 4,652,579: the raw half-gaps (77,3,4,6,9,8,6) have depth-six apex 70. The only genuine starting primes not allowed by screening both residues are 3 and 5; verify both initial cones literally. Later rows through depth nine inherit cap 70 by monotonicity, and the same witness extended through 4,652,617 attains it there too. No claim is made about a reset.
 
 ## Replay
 
@@ -107,7 +107,7 @@ for(const q of seen.values()){
 if(small!==4||seen.size!==29525||div!==11452||skips!==18041||last!==32)throw Error("coverage");
 for(const [p,sharp] of [
  [[3,5,7,11,13,17,19,23],false],[[5,7,11,13,17,19,23,29],false],
- [[4652353,4652507,4652513,4652521,4652533,4652551,4652567,4652579,4652581,4652603],true]]){
+ [[4652353,4652507,4652513,4652521,4652533,4652551,4652567,4652579,4652581,4652603,4652617],true]]){
  for(let i=0;i<p.length;i++){
   if(!prime(p[i]))throw Error("local prime");
   if(i)for(let x=p[i-1]+1;x<p[i];x++)if(prime(x))throw Error("local gap");
