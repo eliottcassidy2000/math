@@ -25,3 +25,12 @@ for(let k=0;k<64;k++){
 ```
 
 This is a lower bound for survival in the continuous *certificate*, not a statement that actual positive integers fail to descend or that 1/2 is the sharp transition.
+
+
+## Completeness of finite downward grids for strict lower obstructions
+
+[Hardy's scalar-rate theorem](https://github.com/eliottcassidy2000/math/blob/4c7805a764cf21dfb8a95519c418570663e58d15/research/hardy-collatz-envelope-exact-scalar-rate.md) identifies the true continuous envelope rate with the supremum of finite scalar survival rates starting at x=b. The downward-grid method is complete for certifying any rate strictly below that supremum; it is not merely a source of ad hoc lower bounds.
+
+Indeed, choose a finite depth t whose scalar survivor count exceeds (2r)^t for the proposed r. Each surviving word has a strictly positive margin x_j−b at each nonempty prefix; finitely many words and prefixes give one positive minimum margin. Pick a finite cap larger than every height in these paths and a uniform grid fine enough that all downward rounding errors, amplified at each step by at most 3/2, stay below that margin. Start from floor(Mb)/M, allowing a first step from this boundary state, and thereafter require the register to exceed b. Then all the finite survivor words are also accepted by the lower register. Since each ends at or above the initial register, their concatenations survive by monotonicity. The finite graph's rate therefore exceeds r. Every grid rate is a genuine lower bound by monotonicity in the opposite comparison, so the supremum of the grid rates equals the exact rate.
+
+The argument only asserts eventual detection by some finite grid when there is a strict gap; it gives no finite procedure for certifying equality with ρ, nor a uniform quantitative convergence bound as the gap tends to zero.
