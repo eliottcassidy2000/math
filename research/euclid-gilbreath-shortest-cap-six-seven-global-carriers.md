@@ -196,4 +196,19 @@ for(const {missing,g,base,phase,w,sites,num,opt} of rows){
 }
 ```
 
-This covers exact minimum **unmarked** carrier size for maximal menus only. It does not impose a fourth-row word or establish a consecutive-prime occurrence.
+## Exact size on every compatible menu
+
+The lower bound 127 for cap six needs **no extra prime** at all: the original wheel's greedy path already has 127 sites. Every compatible cap-six menu is contained in a maximal one, so the certificates above give 127 for every compatible menu.
+
+For cap seven the exact minimum on **any finite added-prime menu** is **110 + [13 is included]**. The original wheel gives the lower bound of 110, and adding 13 alone raises it to 111. The all-prime 111-site witness above gives the upper bound whenever 13 is present. With 13 absent, the following shortest word avoids a phase at every other prime:
+```
+7567627575675666766567567276575666375756757567575673566456766546567567572676665756753757656676575756667267654
+```
+In the main replay, the simple additional checks are:
+```js
+if(bestFor([],6)[0]!==127||bestFor([],7)[0]!==110||bestFor([13],7)[0]!==111)throw Error("small core");
+let s=0,X=[0,...Array.from("7567627575675666766567567276575666375756757567575673566456766546567567572676665756753757656676575756667267654",v=>s+=+v)];
+if(s!==625||X.length!==110||X.some(v=>!V.includes(v))||Math.max(...X.slice(1).map((v,i)=>v-X[i]))!==7||
+  P.some(p=>p>=17&&p<=110&&new Set(X.map(v=>2*v%p)).size===p))throw Error("full menu without 13");
+```
+Thus large primes neither change a feasible cap-six length nor affect the cap-seven cost except through the single named prime 13. This remains a carrier statement.
