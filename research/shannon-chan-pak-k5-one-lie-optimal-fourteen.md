@@ -1,0 +1,11 @@
+# Strong K5 border: exactly 14 adaptive reads against one silent lie
+
+The 23,576 nonconstant normalized response functions in the full strong-border bank distinguish all 1024 labelled five-vertex tournament cores. The optimal worst-case length under one silently wrong report, without rereading a physical mask, is 14.
+
+Lower bound: pad a shorter strategy to length q. For each core the no-lie transcript and q choices of a single lie yield q+1 distinct transcripts (the first differing answer is at the chosen lie location). For different cores the sets are disjoint. Hence 1024(q+1)<=2^q; q=13 violates this inequality and q=14 meets it.
+
+Upper bound: explicit adaptive tree in [data/shannon-k5-strong-border-one-lie-fourteen-tree.json](data/shannon-k5-strong-border-one-lie-fourteen-tree.json). Node [mask,invert,left,right]; invert the normalized report after evaluating the named physical query. Integer leaves are core masks, -1 impossible. Each query is from the bank in shannon-chan-pak-k5-ten-adaptive-strong-border-query-budget.md, whose strong host has 11 vertices. The tree has 14,255 internal nodes and 14,256 leaves, depths 12 through 14. Replay all 1024 cores with no lie or a lie at any of 14 read indices (15,360 cases, 211,728 reads); all return the correct core with no repeated physical mask on a path.
+
+Construction: keep sets A (zero discrepancies) and B (one discrepancy), with t reads remaining. The weight (t+1)|A|+|B| is the remaining binary transcript budget. A query with A1 and B1 matching report 1 sends weight |A|+(t-1)|A1|+|B1| onto the 1 branch and its complement onto the 0 branch. Pick a bank column nearest half the weight, subject to both branches fitting 2^(t-1), excluding used masks. State update for report b is (A_b,B_b union A_(1-b)). Stop if at most one candidate remains. A random candidate-order search produced this exact tree, no failed nodes. The tree itself is deterministic and the replay independent of the search procedure.
+
+This merges the tournament relational observer, Gilbreath marked error layer and classical feedback sphere bound. It is a theorem about the finite strong-border observer resource, not a proof that all odd Hamiltonian path counts except 7 and 21 occur.
