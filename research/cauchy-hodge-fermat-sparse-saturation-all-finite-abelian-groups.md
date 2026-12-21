@@ -22,3 +22,11 @@ Take Fermat degree at least the largest of those three part sizes. In dimension 
 The full lower-dimensional partite skeleton required in the Fermat criterion adds no top-dimensional faces. Consequently it adds at most a free summand to H_(k−1): the original cycles inject, and modulo them the enlarged cycle group injects into the free coefficient group on newly added (k−1)-faces; top boundaries are unchanged. Thus the torsion group is exactly G. The criterion now identifies it with the full saturation quotient of the marked plane classes together with the hyperplane power.
 
 For example the simple mapping-cone construction gives degree 39 for a Z/3 defect in dimension four (162 unmarked flags), without claiming minimal degree. The logarithmic construction shows that the degree need only be linear in the sum of the cyclic summands' bit lengths. This is a complex Fermat construction, not a lift of the pinned eight-plane residue or a classification of the whole middle Hodge lattice.
+
+## Degree bounds in higher dimension
+
+[Euclid's independent packed construction](https://github.com/eliottcassidy2000/math/blob/f4c87d87159cae8b484570127d86617f651e85ac/research/euclid-hodge-fermat-sparse-saturation-optimal-degree.md) improves the dimension-four degree to Θ(√(1+log|G|)). Suspending its partite complex in separate new phase parts, as above, preserves this O(√(1+log|G|)) upper bound in every dimension 2k≥4. In the other direction the top boundary matrix has at most (k+1)d^k rows, and each column has norm √(k+1). The product of its nonzero Smith factors divides any nonzero maximal-rank minor. Hadamard's determinant inequality therefore gives
+     
+    log |G| ≤ ((k+1)d^k/2) log(k+1).
+     
+In dimension four this reproduces the √log lower scale; in higher dimensions it gives a lower bound of order (log|G|)^(1/k) for fixed k. The two scales need not agree beyond dimension four.
