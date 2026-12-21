@@ -35,3 +35,7 @@ Apply the same proof with nmax=2804 using the [153-layer exact replay](./gauss-g
 1498:1, 2522:2, 2778:4, 2794:8, 2802:16, 2804:32.
 ```
 The previous 2,780-width endpoint is dominated by 2,794 at the same eight-read budget. Dropping two of the newly certified 2,804 columns halves the apex cost; dropping ten quarters it. The original wall still requires zero appended reads. Certificate inheritance via one-sided truncation is independent of the scheduling mechanism.
+
+## Update: the 2,809-column hybrid certificate
+
+With [the suffix/restart hybrid replay](./gauss-gilbreath-2809-hybrid-suffix-quota-replay.md), the last four nondominated points become 2802:16, 2806:32, 2808:64, 2809:128. The first four through 2794:8 are unchanged. In particular one-column or three-column truncation saves respectively one half or three quarters of the largest certified normalized-apex parity budget. This uses the very same Lucas support scan, with nmax=2809.
