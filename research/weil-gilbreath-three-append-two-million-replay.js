@@ -1,3 +1,5 @@
+// WITHDRAWN AS A CERTIFICATE: modes 1 and 2 use an invalid skip-mass bound.
+// The width 266 is a historical output of that incorrect model, not a verified panel bound.
 // Companion to the three-append skip-matching and joint-rails proof in fff0b2c3c161e686721b50d999d844f707db1f2d.
 // 2^21 old prefixes, each with three positive hypothetical gaps independently
 // bounded by the three actual next half-gaps. No earlier hypothetical history.
