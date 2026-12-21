@@ -32,7 +32,7 @@ For comparison, the [free-sign solution](https://github.com/eliottcassidy2000/ma
 
 ## Fractional moments and their narrow crossover
 
-[Independently, Kaczynski](https://github.com/eliottcassidy2000/math/blob/ea844bbdf6fe17da3b83683694a35a6d0bc7bfe7/research/gilbreath-excursion-random-sign-height-half-normal-and-extreme-moments.md) obtained the same half-normal law and showed that the two pure signs dominate the ordinary mean and second moment. The following general formula identifies exactly **where extreme dominance starts**, extending both results. Uniformly for q in any compact subinterval of (0,∞),
+[Independently, Kaczynski](https://github.com/eliottcassidy2000/math/blob/ea844bbdf6fe17da3b83683694a35a6d0bc7bfe7/research/gilbreath-excursion-random-sign-height-half-normal-and-extreme-moments.md) obtained the same half-normal law and the leading moments for each fixed positive exponent, including the ordinary mean and second moment. The following uniform form identifies exactly **where extreme dominance starts** for exponents varying with r. Uniformly for q in any compact subinterval of (0,∞),
 ```
 E[m_*^q] ∼ (Q^q/2^k) ( (1/2)^q + (2/5)^q ) ∏_(p|Q) (1+p^(-q)).
 ```
