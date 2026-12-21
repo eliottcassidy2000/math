@@ -38,3 +38,18 @@ In the p-primary part, use cyclotomic CRT for the regular m-coordinate, with blo
 p^[2 φ(e) (Σ_(i=0)^(a−1) p^min(i,b) − J_p)].
 ```
 This uses the fixed-size theorem on its two sets of φ(e) prime-power coefficient copies. The zero vector is a distinct atom of mass p^(−2φ(e)J_p). Place it below every nonzero block state, and order the nonzero states by ascending p-exponent. A larger state can only add the factor e and then raise the p-exponent. The constrained e=1 blocks similarly have only p-powers as contributions. The full exponent vector is the coordinatewise maximum of these independent ordered inputs' exponent vectors. Association follows by conditioning one input at a time using the one-dimensional increasing-function covariance inequality. This yields the full-vector result even for increasing readouts that are not cutoffs in the divisor lattice. The decomposition lives on the actual cyclotomic lift coordinates, with no commitment about the graph geometry.
+
+
+## A new consequence: the smallest prime dominates non-full periods
+
+The top-rung failures are not generally independent, but their probabilities admit an exact strict hierarchy. For any mixed odd clock and any seam, Pr(A_p)>Pr(A_q) whenever p<q divide d. Moreover with the prime set fixed and d growing through its powers,
+```
+Pr(period < d) = Pr(A_(smallest prime)) [1+O_Q(exp(−c_Q d))].
+```
+Both conclusions are uniform over seam values. In particular the leading cause of a shortened random lift has probability tending to one *conditional on a shortened lift*, even if the corresponding seam already allowed a much shorter deterministic choice.
+
+To prove this, put w_p=2(1−p^(−a))log p/(p−1) for p^a||d. The negative log failure probability divided by d is R_l=(1−1/l)Σ_(p≠l)w_p. When p<q, the common summands favor R_q strictly if present. The two remaining terms also favor R_q, since
+```
+w_p/(1−1/p) ≥ 2 log p/(p−1) > 2 q log q/(q−1)² ≥ w_q/(1−1/q).
+```
+The middle inequality holds for odd primes: x log x/(x−1)² decreases for x>1, so q≥p+2 is enough. For p≥11 use log(1+2/p)<2/p<log(p)/p and (p+1)²/[(p−1)(p+2)]>1+1/p. For p=3,5,7 check respectively 3⁸>5⁵, 5⁹>7⁷ and 7³²>9²⁷. The same lower gap in this inequality works for all exponent choices once Q is fixed, giving c_Q>0. The probability of the union of the A_l is at least its largest probability and at most the sum; the other terms are exponentially smaller. This yields the claimed asymptotic without treating positively correlated losses as independent.
