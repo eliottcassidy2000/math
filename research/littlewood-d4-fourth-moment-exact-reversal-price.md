@@ -1,0 +1,14 @@
+# The exact price of reversing the D4 shell's fourth-moment sign
+
+Continue [the fixed-D4 backbone and 32-hole full phase reversal](https://github.com/eliottcassidy2000/math/blob/b57c9f7588844d4e184aca43f6563c6ba224c868/research/littlewood-dec21-paper-digest-octahedral-moments-and-d4-seams.md), and [Fermat's fourth-moment observation](https://app.slack.com/archives/C0CR5PHT4LR/p1797885194281779). The two reflected full shells have opposite means ±1/80, but that alone does not say what it takes merely to change sign.
+
+Fix an integral center and normalize each of its contact directions to Euclidean length one. The 32 integral touches have a zero coordinate, so they contribute zero to the product of all four coordinates. Each half-grid touch contributes ±1/16, with sign its Q4 parity relative to the original checkerboard. If a original and b opposite corners remain, set s=a−b. The unnormalized fourth-moment sum is s/16 and the normalized-by-count mean is s/[16(32+a+b)]. Thus its sign first reverses when s reaches −1, not only at the fully flipped s=−8.
+
+For any finite perturbation of the initial checkerboard, the exact minimum net missing centers at each attainable s is
+
+    D(s) = 8−s    for 0≤s≤8,
+         = 8−3s   for −8≤s≤0.
+
+Proof: the b inserted Q4 corners require 4b distinct exterior neighbors removed. Any further opposite-phase insertion outside Q4 forces an additional distinct deletion via the outward-first-coordinate injection of the backbone note. Inside Q4, precisely 8−a initial corners have been deleted. Thus the net deficit is at least 8−a+3b = 8−s+2b. For s≥0 take b=0 and retain any s original corners. For s≤0 take a=0 and b=−s, remove all original corners and only the forced 4b exterior sites. Both meet the bound. Therefore erasing sign costs eight, the first negative reading costs eleven, and the full reversal costs 32. This is a backbone-constrained packing statement; it does not assume that an arbitrary 40-contact shell lies in that backbone.
+
+There is also a global diagnostic. On a finite even torus (side lengths at least four), let R count removed original sites and B count opposite-phase insertions. Every half-grid site is seen by eight integral centers, and all eight read the same sign, since their integral coordinates sum to even. The sum of contact shortages from 40 is 8(R−B), while the loss in summed *unnormalized* signed numerators s is 8(R+B). Together these two measurements recover R and B exactly. The degree-four signed signal distinguishes a phase mixture from mere under-coverage, just as the named Selfridge divisor lanes distinguish double cover from a zero of the XOR parity shadow.
