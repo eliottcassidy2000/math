@@ -13,7 +13,7 @@ For a+j<Q and c+j<2Q, the low k bits of K−j are the complement of a+j; the low
 `s(a) − s(a+j) − s(c) + s(c+j)`.
 Choose j by the position of c below the next dyadic wall:
 
-* If c is a power of two, take j=c. Then a<c and s(a+j)=s(a)+1, while s(c+j)=s(c)=1, giving valuation −1. Since c<Q, we have 2c≤Q and a+j<Q.
+* If c is a power of two, take j=c. Then a<c and s(a+j)=s(a)+1, while s(c+j)=s(c)=1, giving valuation −1. It is the *first* failure on that face: for j<c the valuation reduces to s(a)+s(j)−s(a+j), which is nonnegative. Since c<Q, we have 2c≤Q and a+j<Q.
 * Otherwise let P be the least power of two greater than c and take j=P−c. Then 1≤j<c, a+j<P, and c+j=P. Adding the two numbers a+j and c produces a+P. Each summand lies below P, and their sum reaches P, so at least one binary carry occurs. Consequently s(a+j)+s(c)>s(a+P)=s(a)+1, giving negative valuation. Here P≤Q ensures a+j<Q and c+j<2Q.
 
 The witness has a+j<Q≤m+1, so j≤K and no monomial vanishes from exceeding the free weight. It uses at most c≤d free names.
