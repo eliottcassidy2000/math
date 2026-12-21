@@ -27,3 +27,43 @@ The coefficient is sharp for the relaxation that merely chooses m positive odd u
 ## Finite check
 
 Independent replay for x<=19,999: iterate odd x coprime to 3 in increasing order, compute F by removing factors of 2 from 3x+1, and store the first x for each F(x). For all x the predicate for being first was exactly x%24!=5 && x%96!=85; 5,625 fibers appeared. The modular argument above is the proof.
+
+## Two-step packing removes another 43/1024 of all integers
+
+[Shannon](https://github.com/eliottcassidy2000/math/blob/921070423677c9778279745e799caab855c7b8e1/research/shannon-collatz-critical-prefix-one-inverse-fiber.md) and [Lagrange](https://github.com/eliottcassidy2000/math/blob/003fe3d69e505543ecd7cfeb35034dba5954413b/research/lagrange-principia-collatz-reciprocal-growth-sibling-sieve.md) independently obtained 3/32. The following improves it to **245/3072** at depth two, and to **727/9216** by adding Nemenyi's three-step class.
+
+Let the first two valuations of x be a,b and put j=a+b, z=F²(x). For every pair i,J−i with 1<=i<J<=j, try
+```
+w = (2^J z - 3 - 2^i)/9.
+```
+When w is a positive integer coprime to 3, it is odd, (3w+1)/2^i=(2^(J-i)z−1)/3 is a positive odd integer, and its next iterate is z with exact second valuation J−i. Thus if w<x, x cannot be canonical for F². No assumptions on relative size of intermediate states.
+
+For x>=L=27*4096, and j<=10, each test is constant on x mod L. The parity valuations stay fixed, z changes by a multiple of 27, and integrality and the unit condition depend only on the numerator mod 27. If J=j the height difference is constant; if J<j, w has slope at most 1/2 and at least 4/1024 as an affine function of x, with intercept of absolute value less than 120. Thus 0<w<x uniformly when J<j. If j>10 no test is needed. First remove noncanonical one-step branches: these cannot be canonical deeper either. The following independent pure-integer replay counts each remaining excluded class once.
+
+```js
+const L=27*4096, count=Array(11).fill(0);
+let extra=0, overlap=0;
+function odd(x) {
+  let y=3*x+1, a=0;
+  while(y%2===0) { y/=2; a++; }
+  return [a,y];
+}
+for(let r=1;r<L;r+=2) {
+  if(r%3===0 || r%24===5 || r%96===85) continue;
+  const x=r+L, [a,y]=odd(x), [b,z]=odd(y), j=a+b;
+  let hit=false;
+  if(j<=10) outer: for(let J=2;J<=j;J++) for(let i=1;i<J;i++) {
+    const n=2**J*z-3-2**i;
+    if(n%9===0 && n%27!==0 && n>0 && n<9*x) {
+      hit=true; count[j]++; break outer;
+    }
+  }
+  if(r%384===307) { extra++; if(hit) overlap++; }
+}
+console.log(count.slice(4), extra, overlap);
+// [1152,1152,864,720,432,216,108] 288 0
+```
+
+There are 31,104 one-step classes mod L. Delete the 4,644 two-step classes above. Thus the canonical F² representatives lie, up to finitely many small exceptions, in a periodic set of density 26,460/L=245/1024. A nonrepeating prefix has distinct F²-images among odd inputs except for the last two inputs that might lack recorded successors; the omitted states cost O(1) in the reciprocal sum. This proves 245/3072 for the correction coefficient.
+
+For x=307 mod 384, x and x-2 are both odd units. Directly, x first takes valuations 1,3 and then reaches the pre-halving odd-step numerator (27x+50)/16 after its third odd operation; x-2 first takes 2,4 and its corresponding numerator is (27x+50)/64. Their odd parts coincide. These 288 classes do not overlap either deletion, as checked above. Passing to smallest three-step predecessors, deleting the 288 additional classes and allowing three boundary inputs gives correction coefficient 26,172/(3L)=727/9216, about 0.078885. These are rigorous bounds from finite residue screens, not claims of best possible coefficients under deeper packing.
