@@ -37,3 +37,24 @@ For α>0 choose a sufficiently small constant κ>0 with κ log₂(4C_ζ) < (1−
 Arbitrary intervals decompose into dyadic subintervals with at most two of each size; the geometric sum of the resulting bounds is O(|I|^(1−δ)), reducing δ if needed. Thus every odd-period projection is uniform up to O(|I|^-δ) relative error, and the minority-density mismatch floor for mixed-origin banks follows with a power-law error.
 
 The structural advance is the finite **carry-threshold vector**. A whole shifted mask intersection requires only R+1 partial sums at each digit, with exactly the comparison predicates used by the next carry. It replaces the previous proliferation of separate cylinder partitions, and is analogous to the archive's parity half-leg and shared-gate methods. This yields quantitative certified-lane separation; it is not a prime adjacency theorem.
+
+## 3. Sharper norm: constrained columns cost nothing, unconstrained runs cost a bounded geometric sum
+
+The threshold **interval** vector improves the earlier partial-sum norm and makes the power explicit. At stage j retain the Fourier sum on each of the at most R+1 disjoint ordered intervals cut by a_l(j) in [0,2^j), and let W_j be their l1 norm. The carry tuple is constant on each such interval. If a digit has any constraint, every old interval has at most one allowed bit b, since a specified shifted digit determines b for its fixed carry. Appending that bit maps the old interval entirely into one interval of the new carry partition; the Fourier multiplier is a unit complex number. Merging can only decrease l1. Hence W_(j+1)<=W_j at a constrained column.
+
+For a run of ℓ unconstrained columns, write the next lower address as x+2^j y. The next thresholds are a_l(j+ℓ)=2^j q_l+a_l(j). Within any old carry interval, the new comparison is y<q_l or y<=q_l, depending only on the old carry. These comparisons partition y into at most R+1 ordinary intervals, independently of the exact x in the old interval. On each such interval the high-coordinate Fourier multiplier is the geometric sum of ζ^(2^j y), of modulus at most
+
+    G_ζ=max_{j,start,end}|sum_(y=start)^(end−1) ζ^(2^j y)| <infty.
+
+For an odd order t it is <=1/sin(π/t); at t=3 it is exactly1. The finiteness is forced by the nontrivial odd root across all dyadic scales. Therefore every whole unconstrained run costs at most K_ζ=(R+1)G_ζ, independent even of its length. This improves the earlier per-run bound whose geometric-product normalization could grow with depth. At the final stage any high-bit acceptance is a union of old carry intervals, so the Fourier sum is at most W_h.
+
+For K distinct constrained levels there are at most K+1 unconstrained runs, and
+
+    |Fourier sum of intersection| <= K_ζ^(K+1).
+
+Retain the dense mask size bound from section 2. If all R masks have fewer than u constrained low bits, K<=R u. Choosing u=floor(h/(1+R log₂ K_ζ)) balances dense and sparse estimates, proving the explicit exponent
+
+    δ = 1/(1+R log₂[(R+1)G_ζ]),
+    |sum_I f(i)ζ^i| <= C_(R,ζ) |I|^(1−δ).
+
+The XOR expansion and arbitrary-window dyadic summation are as before. In the period-three case G_ζ=1, so δ=1/(1+R log₂(R+1)). This exponent is not claimed optimal. The improvement comes from retaining the disjoint carry intervals rather than repeatedly converting them to independent partial sums: constrained columns are then contractive, and a long unconstrained column block is one geometric phase read. This is the actual mixed-shift analogue of the archive's shared parity seam.
