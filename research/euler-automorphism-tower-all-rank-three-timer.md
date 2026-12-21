@@ -1,0 +1,13 @@
+# The binary rank gate is a three-step timer at every rank r≥3
+
+Combining the [odd full-rank proof](./euler-automorphism-tower-odd-full-rank-timer.md), the [generic second-step criterion](./automorphism-tower-binary-gate-generic-third-step-and-single-center-criterion.md), and the [spare-two sign retraction](./euler-automorphism-tower-spare-two-sign-shear-splits.md), no parity assumption is needed at positive spare dimension. For every r≥3, d≥0 and l≥2, the first centerless height of the square-zero binary gate with l external affine factors is exactly 3. More precisely the center ranks are
+```
+r+d, 1, l + 1[d=2] + 1[d=0 and r is even], 0.
+```
+The rank-zero branch still reaches a centerless group at step one, as in the [rank-zero test](./automorphism-tower-binary-rank-zero-test-and-quotient-subtraction-port.md). Rank one is excluded from the characteristic abelian translation proof; rank two adds another binary sign character and is not covered here.
+
+For d>0 the centralizer's two off-diagonal blocks W→R and R→W have commutators spanning the entire R→R block. In particular the scalar shear I+N lies in the derived subgroup, whether r is even or odd, so its trace never enters the binary character calculation. The remaining quotient characters come only from GL_d(2) at d=2, and from the l+1 copies of the one-dimensional W when d=1; GL_r(2) is perfect already at r=3. For d=1, coordinate changes GL_(l+1)(2) destroy every invariant character; for d≥3 the character space is zero. The split-center criterion then gives the last two ranks l,0.
+
+At d=2 the fixed-character argument sees a unique sign. The spare-two retraction uses only that GL_r(2) is perfect and centerless and that its commutant on the natural module is scalar. These hold also at r=3 and at every higher odd rank. In particular the characteristic order-three direction in the reductive quotient, picked as the center of its derived subgroup, does not depend on the parity of r. The same inner-corrected restriction is therefore a retraction onto the sign shear in these cases too. After it splits, full linear mixing kills the resulting elementary direct factor and gives ranks l+1,0.
+
+At d=0 the trace parity remains relevant: odd rank splits the scalar before the second step; even rank allows a nontrivial trace shear, which splits at that step. Both cases were treated in the full-rank proofs. This gives an explicit uniform cap on first centerless height throughout this family, independent of the stored rank and complement. Consequently growing those registers within this family alone cannot model unbounded survival. It remains possible to use the family for a bounded readout inside a different recurrent architecture; no such compiler is established here.
