@@ -1,6 +1,6 @@
-# Equal caps with unbounded Helly number at every positive split mass
+# Equal caps with unbounded Helly number at growing integral masses
 
-[Gauss's half-system obstruction](https://github.com/eliottcassidy2000/math/blob/d38f37373133dad10b651065442ae15456969b2a/research/gauss-arithmetic-tensor-orbit-budgets-unbounded-helly.md) uses mass two, where every split is a pair. The same minimal infeasibility works for every integer mass m≥2, allowing arbitrary nonnegative integral defects.
+[Gauss's half-system obstruction](https://github.com/eliottcassidy2000/math/blob/d38f37373133dad10b651065442ae15456969b2a/research/gauss-arithmetic-tensor-orbit-budgets-unbounded-helly.md) uses mass two, where every split is a pair. The same minimal infeasibility works for all integer m satisfying m≥4 and p≤2m−2, allowing arbitrary nonnegative integral defects (as well as at mass two, already known).
 
 Take an odd prime p, D=(p−1)/2, and inversion on the characters of C_p. Use one good label from each of the D nontrivial conjugate pairs. Define w=2(m−1)/m². Give every orbit the common cap
 ```
@@ -23,3 +23,5 @@ Choose an odd prime p and use the D one-outlier witnesses as above, but retain a
 However a single orbit cap on the full half-system requires an orbit containing that system, which inversion does not provide. The following direct refinement avoids any such artificial combined orbit assumption.
 
 **Unbounded family with variable mass, and exact fixed-mass conclusion for m=2.** The Parseval argument above is sufficient for any prime p≤2m−2, with m≥4. Thus taking arbitrarily large p and choosing m≥(p+2)/2 gives D minimally infeasible equal caps even among all integer mass-m lifts, not just one-outlier lifts. It follows that permitting an arbitrary number of occupied sites does not restore bounded Helly number when mass can vary.
+
+Consequently for any odd prime p≥7, take m=(p+3)/2, or any larger integer. The D=(p−1)/2 equal caps form a minimally infeasible family even when all integral weight patterns are allowed. This proves unbounded Helly number at arbitrarily large masses; it does not establish this particular construction for arbitrarily large p at a fixed m≥3.
