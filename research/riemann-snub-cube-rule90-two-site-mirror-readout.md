@@ -32,3 +32,25 @@ Ten samples still fail even for mirror-only recovery at every spacing. The table
 | common ten-tick receipts | 1553 | 1561 | 1559 | 1537 | 1553 | 1549 | 1567 | 1563 | 1543 | 1551 | 1559 |
 
 For a direct reproduction, enumerate the 2,047 time translates by iterating T and all 23 rotations of each; at each tick pack bit 0 plus twice bit d. Intersect the two receipt sets for each d. Reflection exchanges d and 23−d, so this exhausts placements. The best ten-tick placement (distance four) still leaves 1,537 ambiguous receipts. Thus moving the second fixed probe does not reduce the minimum horizon. This matches the two-track seminar distinction between observability and times to recover: the 23-ring has no divisor spacing, but the collision bound here concerns specific finite orientation orbits.
+
+## Exact noisy thresholds, still independent of spacing
+
+At any two distinct fixed sites, one wrong site-tick bit requires **19 ticks**; one wrong bit plus one announced erasure requires **21**; two wrong bits require **23**. These budgets are sharp even when only the mirror bit is desired. This is not a whole-probe fault model.
+
+By the eleven-tick Vandermonde reconstruction, the eleven initial bits of each of the two scalar traces are independently arbitrary as the even initial tape varies. Each scalar trace satisfies the same order-eleven recurrence, with lag-mask 1309: to obtain the new bit, XOR the indicated bits of the immediately preceding eleven. This identity can be checked on the 22 even basis vectors e_j+e_22. The full spatial receipt code is therefore the direct product of two copies of a single truncated recurrence code; no spacing parameter remains. Exhausting the 2047 nonzero scalar seeds gives minimum weights 2,3,3,4,4,5 at horizons 18,19,20,21,22,23 respectively. This proves the upper bounds from ordinary Hamming distance. For lower bounds on mirror-only recovery, the following explicit opposite-orientation tape pairs work for each spacing d=1,…,11:
+
+    [[7569672,6521128],[1442143,5636469],[2359155,5904581],[2936199,2936239],[6445642,885140],[4435149,5909885],[677622,5567396],[6721533,8296397],[5645732,5669004],[8244511,8328823],[7860873,8123025]]
+
+For each pair, the observer difference at site d is identically zero and the site-0 difference starts with the eleven-bit seed encoded by the integer 8. Its weights at lengths 18,20,22 are 2,3,4. Thus the short receipt is compatible with both orientations under the corresponding fault budgets. The cross-orbit membership is verifiable by the orbit enumeration above. For a short arithmetic replay of the recurrence distances, use:
+
+```js
+const pc=x=>x.toString(2).replace(/0/g,"").length;
+const H=[];
+for(let seed=1;seed<2048;seed++){
+ let word=seed;
+ for(let t=11;t<23;t++)word|=(pc((word>>>(t-11))&1309)&1)<<t;
+ H.push(word);
+}
+const ds=Array.from({length:6},(_,i)=>Math.min(...H.map(w=>pc(w&((1<<(18+i))-1)))));
+if(String(ds)!=="2,3,3,4,4,5")throw Error("distance");
+```
