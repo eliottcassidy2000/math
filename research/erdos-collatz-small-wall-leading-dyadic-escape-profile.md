@@ -2,9 +2,9 @@
 
 **Proved for the continuous fair-bit envelope only.** Let R(b) be its exact per-bit survival rate and X the stationary scalar affine chain with fair updates x/2 and (3x+1)/2. Write F(b)=Pr(X≤b). Then
 ```
-1 − R(b) = F(b)/2 + o(b)   as b↓0.
+1 − R(b) = F(b)/2 + O(b² log(1/b))   as b↓0.
 ```
-The quotient (1−R(b))/b has **no limit**. Along every dyadic ray b=2^(−m)u, 1/4≤u<1/2, it tends to F(u)/(2u), and that continuous phase profile is nonconstant. This strengthens the [linear-order bound](euclid-collatz-small-intercept-linear-survival-loss.md) and proves the comparison left open in [the stationary entrance law](riemann-collatz-small-wall-stationary-entrance-law.md). It is unrelated to descent of a particular integer.
+The quotient (1−R(b))/b has **no limit**. Along every dyadic ray b=2^(−m)u, 1/4≤u<1/2, it tends to F(u)/(2u), and that continuous phase profile is nonconstant. This strengthens the [linear-order bound](euclid-collatz-small-intercept-linear-survival-loss.md) and proves the comparison left open in [the stationary entrance law](riemann-collatz-small-wall-stationary-entrance-law.md). The leading entrance comparison was also obtained independently by [Riemann](riemann-collatz-small-intercept-leading-escape-law.md). It is unrelated to descent of a particular integer.
 
 ## 1. Read the even run at the next odd marker
 
@@ -58,3 +58,15 @@ From the hypothetical linearity on (0,1), this equation inductively forces F to 
 f_0=c,   f_j=f_floor(j/2)−f_floor((j−1)/3)/3.
 ```
 Already f_5=c/9, f_8=0 and f_16=−c/27, contradicting monotonicity of a distribution function. This is an exact phase obstruction, not numerical sampling of the stationary law. As in the [marked Pell nonreturn clock](shannon-erdos367-frozen-pell-clock-factorial-moment-deficit.md), one has to count entrance events rather than adjacent repeated occupancy; the bit-length-weighted kernel supplies the additional uniform control needed to turn that distinction into an exponential rate.
+
+## Quantitative refinement: the remainder is O(b² log(1/b))
+
+The coupling can be made quantitative by pulling the [exact integer parity-cylinder address](collatz-operator-ring-zeckendorf-cylinders-exact-moment-recurrence.md) back into the stationary *real*-height model. For a length-n shortcut word with s odds, its value at a deterministic real initial height x is (3^s x+C)/2^n. For fixed s, distinct words have distinct integer C, in fact distinct C modulo 2^n. To see that, every word selects exactly one residue class of integer seeds modulo 2^n: after a length-j prefix, replacing a seed by its translate by 2^j changes its prefix endpoint by the odd integer 3^(number of odds), so exactly half of the lifts choose either next parity. Its final integrality implies 3^s x+C≡0 mod 2^n on the selected residue. Distinct words with fixed s therefore have their real endpoints at spacing at least 2^(−n), for every common real initial x.
+
+An interval of length δ contains at most (n+1)(1+δ·2^n) word endpoints, counted with multiplicity over the n+1 possible s. Condition on the stationary starting height and take n=ceil(log₂(1/δ)): every interval of width δ has stationary mass O(δ log(1/δ)). This holds for X and also for ν, which is the O-image of the law of X since the current odd bit is independent of the past state. No absolute continuity assumption is needed.
+
+Now in Section 2 take L=ceil(C log(1/b)) with C sufficiently large. Under the same-symbol coupling of η_(n−L)P^L to ν, the probability of a height discrepancy larger than b is O(θ^L/b^p)=O(b). The stationary mass within b of any CDF cutoff is O(b log(1/b)) by the interval estimate. Together with the O(Lb) tilted-kernel comparison this gives a uniform O(b log(1/b)) CDF error for every n≥L. Therefore η_n(h_b)=F(b)+O(b² log(1/b)), since the variation of h_b is O(b). In the radius test, take z=1+F(b)/2±C' b² log(1/b) with a sufficiently large fixed C'. The same geometric comparison proves
+```
+1−R(b)=F(b)/2+O(b² log(1/b)).
+```
+In particular the dyadic-ray coefficient approaches its limit at rate O(b log(1/b)), uniformly in the phase u. The separation argument is not assuming that a real stationary trajectory chooses its parity by integer residue: those residue classes are used only to prove spacing of the affine maps.
