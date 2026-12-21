@@ -13,6 +13,7 @@ For the direct-product step, D and J are centerless and directly indecomposable:
 The independent JavaScript check below verifies, in addition to the natural cocycle dimension, the coefficient and cocycle ranks for Hardy's factor L.
 ```js
 console.log((()=>{
+console.log((()=>{
 const I=0x8421, g=I^0x10, h=0x1842; // columns, g=I+E_0,1, h cyclic
 const mx=(A,B)=>{let C=0;for(let j=0;j<4;j++){let w=0;for(let k=0;k<4;k++)if((B>>(4*j+k))&1)w^=(A>>(4*k))&15;C|=w<<(4*j)}return C};
 const tr=A=>{let B=0;for(let i=0;i<4;i++)for(let j=0;j<4;j++)B|=((A>>(i+4*j))&1)<<(j+4*i);return B};
@@ -39,5 +40,6 @@ const X=[1,2,4],Y=[8,16,32],rec=new Map([[I3,[0,0,0]]]),q=[I3],bin=gauss(6);
 for(let i=0;i<q.length;i++){const A=q[i],v=rec.get(A);for(const [b,x] of [[g3,X],[h3,Y]]){const c=m3(A,b),u=v.slice();for(let j=0;j<3;j++)for(let k=0;k<3;k++)if((A>>(3*j+k))&1)u[k]^=x[j];if(rec.has(c)){const w=rec.get(c);u.forEach((z,k)=>bin.add(BigInt(z^w[k])))}else{rec.set(c,u);q.push(c);}}}
 let v=gauss(27);for(const [a,b] of gens){act2(a,b).forEach((x,i)=>v.add(BigInt(x^(1<<i))));}
 return {naturalH1:6-bin.rk()-3,coinvariants:27-v.rk(),Dnext:((1n<<BigInt((6-bin.rk())*3))*168n*168n).toString()};})());
+})());
 ```
 Here naturalH1=1, coinvariants=1, Dnext=115605504.
