@@ -1,0 +1,21 @@
+# Most Jordan packet lifts have no invariant free flag
+
+The [packet refinement count](riemann-jordan-clock-receipt-packet-tower.md) gives p^(d²−d) children of every old packet, with d=p+1. The [top-power graph](weil-jordan-top-powers-projective-incidence-readout.md) reads the projective flags at depth one. A stronger flag required for carrying several independent named registers at once is a complete invariant flag of free direct summands over R=Z/p^r. That flag usually does not lift.
+
+**Exact result.** At depth two, precisely a fraction p^(1−d) of the children of each old packet admits a complete invariant free flag. At depth three, precisely a fraction p^(3−2d) of all descendants of every depth-one packet admits such a flag. Every split depth-two child has the same fraction p^(2−d) of admissible children at depth three; a nonsplit one has none.
+
+## Criterion and packet invariance
+
+Write a maximal clock as I+X, with X reducing to a single nilpotent Jordan block. It is cyclic, so the module is R[t]/(f), f the monic characteristic polynomial of X, with X acting by t. An invariant full flag of free direct summands exists iff f splits as a product of monic linear factors in R. Necessity follows from an adapted triangular matrix. Conversely if f=(t−λ)g, the span of g in the cyclic module is an invariant free summand of rank one: its leading coefficient is a unit and (t−λ)g=f. The quotient is R[t]/(g); iterate and lift its flag. For each given λ the invariant free eigenline is unique, because a representative h of degree <d with (t−λ)h divisible by f must be a scalar multiple of g, and a unimodular generator forces a unit scalar. Thus invariant full flags correspond to ordered factorizations into linear factors, including when λ values repeat.
+
+All maximal clocks in a packet generate the same cyclic algebra, so they preserve the very same flags. To count packets we may count their clocks: packet size is constant. More locally, among the lifts of any specified old clock, each child packet contributes the same number of lifts by the packet-refinement theorem.
+
+## The first two lift steps
+
+Conditional on any specified old cyclic matrix, its monic characteristic polynomial is exactly uniform among the monic lifts of its old polynomial. Fix a cyclic vector v over the old ring and lift v once. A lift X is uniquely specified by its lifted Krylov basis with first column v and its lifted characteristic polynomial: in that basis X is the companion matrix. Every lift of the remaining columns and every lift of the polynomial works. So the lift probabilities depend only on the old polynomial, not on matrix coordinates or on a chosen clock packet.
+
+All lifted roots of f reduce to zero. At depth two they are p a_i, and their product polynomial is t^d−p(sum a_i)t^(d−1), with the other coefficients zero. All p possible sums occur. Thus p of p^d monic lifts split. In fact each split polynomial at depth two has exactly p^(d−1) invariant full flags, from the ordered tuples of roots with that one fixed sum.
+
+At depth three a product of linear factors has coefficients −p sum a_i and p² sum_(i<j) a_i a_j only (a_i modulo p²). For a fixed sum modulo p, the second elementary symmetric polynomial takes every value modulo p: on the fixed-sum hyperplane its quadratic part is a nondegenerate form of dimension d−1, because d=p+1 is a unit and the usual dot product restricts nondegenerately to sum zero. Over an odd prime field any nondegenerate quadratic form of dimension at least two represents every scalar: diagonalize and intersect the two sets of size (p+1)/2 obtained from the first pair of coordinates. Finally the high digit of sum a_i can be varied freely by changing the high digit of any one a_i. This gives p³ split polynomials above the depth-one reduction, or p² for each already split depth-two polynomial, proving the probabilities.
+
+For p=3 the fractions are 1/27 and 1/243 above depth one. The distinction is not whether a residue flag or commuting packet exists: every residue packet has a full flag, but its lifts typically fail the stronger free-flag requirement. The obstruction is on the flag-based readout, not on the persistent marked Jordan element or on the finite-group halting conjecture.
