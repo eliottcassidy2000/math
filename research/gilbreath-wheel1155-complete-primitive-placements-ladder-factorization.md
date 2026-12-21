@@ -97,3 +97,28 @@ for(let K=5;K<=39;K++)console.log(run(K));
 The forward and backward products select exactly the edges of some globally maximizing marked path. Their placement masks are enumerated without multiplicity, so no multiple count from alternate connectors is introduced. The factorization test connects two optional event indicators when their exact pair counts rule out independence. Distinct projections onto these connected components give an injective product address; equality of the product of projection cardinalities with the actual total proves full (not just pairwise) independence. This gives the stated Cartesian products.
 
 The calculations are finite wheel-admissible integers. They neither identify all arbitrary full leading-exit fibers nor imply actual consecutive-prime realizability.
+
+## Two-level addresses: all conditional raw-list lifts also factor
+
+Gauss's [raw-address ladder](https://github.com/eliottcassidy2000/math/blob/3b8286ecffb72839f5bc8c0a86ec2b4f3c8301/research/gauss-gilbreath-wheel1155-primitive-address-ladder-through-39.md) counts the extra lifts obtained by recording each primitive alternative list. Apply the same optimal-DAG mask computation with the event key expanded from (from,to,count) to (from,to,count,ordered raw list). There is a second exact product theorem: **for every optimal physical placement, the local raw-list choices are independent conditional on that placement.** For all cutoffs 5..17 every placement has just one lift; at the higher cutoffs the only hidden choices have size two. Thus the raw addresses are a conditional Boolean cover of the physical product, with an explicit register dictionary.
+
+The total raw-address products are:
+
+| Cutoff | Raw addresses | Independent components (binary, ternary, quaternary) |
+|---:|---:|---:|
+| 18–19 | 2304 | 8,2,0 |
+| 20 | 4608 | 9,2,0 |
+| 21–27 | 1152 | 7,2,0 |
+| 28–30 | 1152 | 7,2,0 |
+| 31–38 | 4608 | 5,2,2 |
+| 39 | 2304 | 6,2,1 |
+
+The conditional hidden-bit locations are exactly:
+- At 18–27: one always at 112–130 and one conditional on selecting 532–550.
+- At 28–30: add an unconditional bit at 492–520.
+- At 31–38: 492–520 always pays one; choosing 15–46 in the opening ternary selector pays one; either arm of the 112–130 / 120–151 physical selector pays one; choosing 532–550 pays one. Both arms of the second selector then form a single four-choice raw component, rather than two separately labelled bits.
+- At 39: 112–151 is compulsory and pays one in place of that four-choice component; 492–520 always pays one; the opening 15–46 bit and 532–550 bit remain conditional.
+
+For example at 39 there are 288 physical addresses: one opening ternary selector expands to a quaternary raw selector, one binary selector expands to ternary, and two compulsory raw bits are adjoined. Hence the raw product is 2^6·3²·4=2304. The per-placement lift counts are 4 on 96 placements, 8 on144, and 16 on48. This is a genuine Boolean sidecar: adding independent bits everywhere would spend information that is absent on some choices.
+
+Exact verification uses the same optimal-DAG mask enumeration above after replacing each primitive event key with `[from,to,paths.length,paths.join("/")].join(",")`. For each resulting mask, project each event key onto its first three fields and group the distinct masks by that physical address. On a group, collect distinct raw lists per physical event. Multiplying these counts gives the original group's cardinality at every cutoff, which proves all combinations are realized. For the overall raw-product components use the same pairwise dependence component test and product-cardinality equality as above. The exact counts in the table follow. In particular the finite test checks joint independence, not just absence of pairwise correlations.
