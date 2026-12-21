@@ -1,6 +1,6 @@
 # Nineteen physical anchors: full CRT consistency still forces modulus 1389
 
-[Shannon's one-erasure site/modulus frontier](shannon-gilbreath-hundred-panels-site-modulus-erasure-frontier.md) uses individual compositeness-veto masks. Those masks give an upper bound in the richer phase observer but are not, by themselves, an exact lower-bound test: two sites can reject a candidate even though each separately passes, if they nominate different starting phases for the same prime. The [earlier indexed-anchor test](hardy-gilbreath-hundred-panels-anchor-prime-ceiling-frontier.md) retains this pair obstruction. Combining both tests, the **19-site minimum ceiling is still 1389**, and there are exactly **eight reduced optimal banks on the overlapping component**.
+[Shannon's one-erasure site/modulus frontier](shannon-gilbreath-hundred-panels-site-modulus-erasure-frontier.md) uses individual compositeness-veto masks. Those masks give an upper bound in the richer phase observer but are not, by themselves, an exact lower-bound test: two sites can reject a candidate even though each separately passes, if they nominate different starting phases for the same prime. The [earlier indexed-anchor test](hardy-gilbreath-hundred-panels-anchor-prime-ceiling-frontier.md) retains this pair obstruction. Combining both tests, the **19-site minimum ceiling is still 1389**, and there are exactly **eight reduced or sixteen literal optimal banks on the overlapping component**. The exhaustive full-modulus check below allows all prime powers as well as factors of two.
 
 These are banks of three distinct physical sites with odd squarefree moduli, dropping redundant factors of 2 and prime powers. The three sites are forced. Their moduli can be chosen independently as follows:
 ```
@@ -55,3 +55,55 @@ console.log(result.win);
 ```
 
 The archive's [frieze cycle](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/precision-simplex-cycle-frieze-gluing.md) keeps overlap compatibility; here it contributes an entire pair mask. The [Gilbreath protection hypergraph](gauss-gilbreath-protected-mod-five-vetoes-three-erasures.md) gives a different graph because erasing a veto does not erase a phase value. The [Frobenius coset block chain](gauss-frobenius-tower-coset-action-block-chain.md) similarly distinguishes levels from the exact pair colors. None of these converts finite admissibility into prime adjacency.
+
+## Full integer moduli, without squarefree reduction
+
+The same cutoff survives when the reports give the entire residue modulo any integer, not just its reduction modulo each prime. In the consistency mask for sites x,y and a named tape, add the rival iff
+
+    (x−z_i) − (y−z_j) is nonzero modulo gcd(m_x,m_y).
+
+This is both necessary and sufficient by generalized CRT; if a site lies outside the panel it contributes no difference test. The full enumeration finds exactly sixteen banks. In addition to the reduced choices, 435733 may use 1054 or 1178, doubling its two odd options. The other two menus do not change. The factor of two does not contribute new separating information on those banks. No extra bank comes from a higher prime power.
+
+The speedup in the replay uses a named rival whose only offset displacement is at 435679. On a candidate pair with equal displacement for this rival, at least one report must alone veto it. This removes pairs without making any independence assumption for any other tape. As above, start with `data=unresolved` from Hardy's exact fixtures.
+
+```js
+const result = (function(data,cap){
+const H=data.filter(v=>v.p===435817||v.p===435859);
+const R=H.flatMap(({C,bad})=>bad.map(z=>({C,z})));
+const X=[...new Set(H.flatMap(v=>v.C))].sort((a,b)=>a-b),P=[];
+for(let p=3;p<=cap;p+=2)if(!P.some(q=>q*q<=p&&p%q===0))P.push(p);
+const full=(1n<<146n)-1n; const mods=Array.from({length:cap-1},(_,i)=>i+2), gcd=(a,b)=>{while(b)[a,b]=[b,a%b];return a;};
+const G=Array.from({length:cap+1},(_,a)=>Uint16Array.from({length:cap+1},(_,b)=>gcd(a,b)));
+const Pow=R.map((_,i)=>1n<<BigInt(i)), al=X.map(x=>R.map(({C,z})=>{let i=C.indexOf(x);return i<0?null:x-z[i];}));
+const V=al.map(u=>{let solo=Array(cap+1).fill(0n);for(let p of P){let b=0n;for(let k=0;k<R.length;k++)if(u[k]!==null&&R[k].z.some(t=>(u[k]+t)%p===0))b|=Pow[k];if(b)for(let m=p;m<=cap;m+=p)solo[m]|=b;}return solo;});
+const special1=[0];for(let w of [2,3,1,3,3,5,13,2,7,2,3,1,2,4,11,13,11,1,3,6,6,3,5,19])special1.push(special1.at(-1)+2*w);
+const q=R.findIndex(({z})=>z.join()===special1.join());if(q<0)throw Error("pivot");
+const adj=new Map(),win=new Map();let top=cap;
+const ed=(i,m)=>i*(cap+1)+m;
+function edge(a,b){
+ if(!adj.has(a))adj.set(a,new Set());if(!adj.has(b))adj.set(b,new Set());
+ const A=adj.get(a),B=adj.get(b),[F,J]=A.size<B.size?[A,B]:[B,A];
+ for(let c of F)if(J.has(c)){
+  const ar=[a,b,c].sort((x,y)=>x-y).map(k=>[X[Math.floor(k/(cap+1))],k%(cap+1)]);
+  const v=Math.max(...ar.map(a=>a[1]));if(v>top)continue;if(v<top){top=v;win.clear();}win.set(JSON.stringify(ar),ar);
+ }
+ A.add(b);B.add(a);
+}
+for(let j=0;j<X.length;j++)for(let i=0;i<j;i++){
+ const diff=R.map((_,k)=>al[i][k]===null||al[j][k]===null?0:al[i][k]-al[j][k]);
+ const F=Array(cap+1).fill(0n);
+ for(let k=0;k<R.length;k++)if(diff[k])for(let g=2;g<=cap;g++)if(diff[k]%g!==0)F[g]|=Pow[k];
+ if(!diff[q]){
+  const ml=mods.filter(m=>V[i][m]&Pow[q]),mr=mods.filter(m=>V[j][m]&Pow[q]);
+  for(let a of ml)for(let b=2;a<=top&&b<=top;b++)if((V[i][a]|V[j][b]|F[G[a][b]])===full)edge(ed(i,a),ed(j,b));
+  for(let b of mr)for(let a=2;b<=top&&a<=top;a++)if(!(V[i][a]&Pow[q])&&(V[i][a]|V[j][b]|F[G[a][b]])===full)edge(ed(i,a),ed(j,b));
+ }else{
+  const df=diff[q],L=mods.map(m=>+(Boolean(V[i][m]&Pow[q]))),M=mods.map(m=>+(Boolean(V[j][m]&Pow[q])));
+  for(let a=2;a<=top;a++)for(let b=2;b<=top;b++){let g=G[a][b];if((L[a-2]||M[b-2]||df%g!==0)&&(V[i][a]|V[j][b]|F[g])===full)edge(ed(i,a),ed(j,b));}
+ }
+}
+return {top,win:[...win.values()]};
+})(data,1389);
+if(result.top!==1389||result.win.length!==16)throw Error("full modulus optimum");
+console.log(result.win);
+```
