@@ -22,7 +22,7 @@ In the t=5 row all 60 closest pairs agree on their 2-factor and pentagon after t
 
 ## Exact replay on the literal slab positions
 
-Generate the two factors independently. The seven possible offsets for a comparison are not abstract labels: both words are expanded onto the *same* indexed list of 252 five-subsets. The distance census uses four 840-by-840 rectangles plus the same-support triangle. The packed replay does not quotient positions or relabel individual words before comparing them.
+Generate the two factors independently. Both words are expanded onto the *same* indexed list of 252 five-subsets. The distance census uses four 840-by-840 rectangles plus the same-support triangle. The packed replay does not quotient positions or relabel individual words before comparing them.
 
 ~~~js
 const pc=x=>{x=x-((x>>>1)&0x55555555);x=(x&0x33333333)+((x>>>2)&0x33333333);return (((x+(x>>>4))&0x0f0f0f0f)*0x01010101)>>>24};
@@ -83,3 +83,19 @@ if(near!==60||self!==60||A[2]!==60)throw Error(JSON.stringify([near,self,A]));
 ~~~
 
 This is the literal-gauge analogue of the [earlier distinction between a known gauge family and two different gauge families](nemenyi-petersen-both-gauge-families-physical-edge-threshold.md). It also uses [the ten-slab cubic construction](erdos-ten-coordinate-cubic-boolean-gauge.md) and the [prime-power support floor](shannon-prime-power-halfweight-boolean-gauge-junta-obstruction.md). It does not classify larger supports or assert a read budget for actual primes.
+
+## The nearest-neighbor graph is a union of five-cliques
+
+Join signed gauges at distance 24. Only the C₂ orbit is non-isolated. Each gauge in that orbit has exactly **one** weak name: there are 60 distance-24 matches for replacing each specified internal name with a given outsider, hence 360 marked gauges on one support. The C₂ orbit has exactly 360 gauges on that support (30 choices of 2-factor per pentagon), and S₆ is transitive on the orbit, so each has precisely one such mark. Relabeling the weak name to any of the four outsiders preserves the other five names and transports the mark. Every pair of these five choices is at distance 24, and no other neighbor is possible. Thus there are 15,120 disjoint five-cliques and 100,800 isolated vertices per global sign. Different cliques, or any isolated choices, are separated by at least **32**: in the t=5 row the next direct distance after 24 is 40 and the complementary distance is ≥32; the other rows already give ≥32. Equality follows from a same-support distance-32 comparison, which cannot lie inside a clique. Therefore **the clique or isolated label** is recoverable even when 2e+s≤31, as opposed to 23 for the full gauge. This recovers the five shared names in the only ambiguous family.
+
+Keeping the gauge sign, the setwise stabilizer of one five-clique on the ten names is C₂×S₅. Its five-name core is intrinsic as the intersection of the member supports. All permutations of the five locations of the weak name act on the clique. An element that fixes one location must belong to that member's C₂×S₄ stabilizer from the [full-slab tower analysis](https://github.com/eliottcassidy2000/abstract-structures/blob/5d6cb64c20020478ddd6a4eeb4dd474a3f0b0f33/concepts/curvature-and-duality/six-name-cubic-positive-projective-full-slab-towers.md). Its C₂ fixes the weak name because the latter is unique, so acts just on the five core labels. This gives the direct product. As for an individual member, the sign-fixed type repeats abstractly under Aut with a new central bit coming from the S₅ sign, not from the inner image. For the projective clique under slab opposition, add the independent central sign, giving S₅×C₂². Its next group is S₅×AGL(2,2)=S₅×S₄ by the sign-shear calculation; unlike S₄×S₄, the two complete factors have different orders and cannot swap. Thus the *projective clique* completes at rung one, while an individual projective member of the same orbit completes at rung two.
+
+To check the sole extra distance claim, append the following to the replay:
+~~~js
+let next=252;
+for(let i=0;i<a.length;i++)for(let j=0;j<b.length;j++){
+ let d=0;for(let k=0;k<8;k++)d+=pc(a[i][k]^b[j][k]);
+ if(d>24)next=Math.min(next,d);
+}
+if(next!==40)throw Error("second distance");
+~~~
