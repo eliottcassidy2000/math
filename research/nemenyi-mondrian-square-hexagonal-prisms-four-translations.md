@@ -1,0 +1,29 @@
+# Four translations are still necessary after extruding the square and hexagon
+
+The [square–hexagon manuscript](https://github.com/kanicoro0/regular-polygon-four-translations/blob/main/paper/main.tex) supplies a four-translation planar dissection. Extruding its pieces gives a four-translation dissection between equal-height right square and regular-hexagonal prisms. The sharp point is the lower bound: **allowing genuinely three-dimensional polyhedral cuts and arbitrary vertical components in the translations still does not save a move**. The prism axes are parallel; the base polygons may have arbitrary relative rotation in the perpendicular plane. There exist placements attaining four. Choosing height equal to the square side turns the source into a cube.
+
+## Thickness transmits the endpoint ledger
+
+For each three-dimensional piece P, use its vertical fibre length g_P(x) at base point x. Up to null sets this is a compactly supported piecewise-affine function: split the base by the projected face boundaries and height-order changes, then each vertical length is a sum of differences of affine height functions. Disjoint polyhedral unions add their thickness functions. A translation with horizontal projection u shifts g_P by u; its vertical component has no effect on fibre length.
+
+Let g be such a function, d an unoriented base direction, and f any function on the base. Subdivide the domain into polygonal cells on which g is affine. Along an edge parallel to d, orient a→b, and let J be the affine trace on its left cell minus that on its right cell (exterior trace zero). Use
+```
+T_d(g,f) = Σ [J(a) f(a) − J(b) f(b)].
+```
+Traces at endpoints are evaluated by extending the affine piece up to that endpoint; no pointwise equality at a boundary is needed. Reversal changes both signs. Refining an edge telescopes, new internal edges have zero jump, and common refinement adds jumps linearly. Thus T is well-defined and additive in g. It also commutes with translating a piece by u when f is u-invariant. Crucially this evaluates only finitely many endpoint values of f: there is no need to integrate a possibly discontinuous quotient weight.
+
+Now let q distinct 3D translations dissect one prism into the other, and let u_i be their horizontal projections, indexed even if some coincide. Set V=span_Q{u_i−u_1}, so dim_Q V≤q−1. Translate the second prism back by the first shift. All residual shifts are horizontal modulo V and invisible to f(x)=F([x])G([x]), with F,G any rational linear forms on R²/V. Additivity equates the weighted thickness traces. The full prism has thickness h·1_P on its base P. Both heights are h>0, so the equality becomes the planar quadratic endpoint equality of the manuscript, but without claiming the thickness pieces form a planar polygon dissection.
+
+## The three independent base directions are still forced
+
+For an even regular polygon with center c and radii x_i, the trace of opposite sides in a given direction is twice the difference of F([x_i])G([x_i]) and F([x_{i+1}])G([x_{i+1}]); terms involving c cancel. Square and hexagon share at most one direction, since the square's two directions are perpendicular and the hexagon's three are not. Every nonshared direction has zero trace, and the shared one must be zero too by telescoping around each polygon.
+
+Consequently adjacent projected radii agree up to sign: equality of every product of two linear forms gives equality of their rank-one symmetric tensors, and over Q this means equal up to sign. For the hexagon, three consecutive radii satisfy x_0+x_2=x_1; three signed copies of a nonzero rational vector cannot satisfy that relation. Thus its whole two-dimensional rational radius span lies in V. The adjacent square radii becoming equal up to sign forces a nonzero side direction of the square into V as well.
+
+The equal-area square and hexagon have disjoint rational radius spans. A nonzero vector in either span has squared Euclidean length a positive rational multiple of that polygon's squared circumradius (use the Q(i) and Q(sqrt(-3)) norms). The ratio of the squared circumradii, square over hexagon, is 3sqrt(3)/4 by equal area, which is irrational. Sharing any nonzero vector would make that ratio rational. Therefore V contains at least three independent rational directions and q≥4. This proves the sharp result even for oblique cuts and vertical piece motion. At equality the projected translation differences already have rational rank three, so they cannot all lie in any discrete planar translation lattice.
+
+## What changes when the object is closed
+
+A planar equal-area Mondrian panel extrudes to a same-cell-count equal-volume panel of prisms; a cut need not change the shared height. The horizontal translation vectors likewise carry the source manuscript's four marked groups into 3D. Neither operation transports the boundary curvature measure of the **whole** solid. For a right regular n-gonal prism the corner defect is 2π/n, at each of 2n corners; the total is 4π. The square and hexagonal prisms distribute it as eight defects of π/2 versus twelve of π/3. Summing the ledger erases this distinction, while counting moves does not require preserving its atoms.
+
+The hexagonal prism has no pentagonal faces and is not Platonic; its positive defects come from attaching square or rectangular side faces to the two hexagons. A different closure keeps every vertex cubic and only permits pentagons and hexagons. The [cubic sphere and Petersen dictionary](https://github.com/eliottcassidy2000/math/blob/d7eaa6cbcf4ad0eb18b0f2c829547bcc7955746b/research/euler-mondrian-four-translations-petersen-curvature.md) gives the twelve pentagons in that model and the dodecahedron's antipodal quotient. These are two distinct mechanisms for carrying curvature, not identifications of prisms, Moore graphs, or Fermat primes.
