@@ -1,0 +1,15 @@
+# Where coupling can live over a nonperfect frozen quotient
+
+[Euclid's perfect-quotient split](https://github.com/eliottcassidy2000/math/blob/4b7b9ae3f12b4fd58bbe4f7499dd2ba748278b3f/research/euclid-aut-saturated-perfect-hypercentral-quotient-splits.md) leaves nonperfect centerless quotients as the next target. The same commutator argument does not need perfection to control the nilpotent residual; perfection was what made that residual fill the whole quotient. Here is an exact reduction in a class of nonperfect cases.
+
+Let U=Z∞(G), S=G/U, L=γ∞(G) the stable lower central subgroup, and D=γ∞(S). Then [L,U]=1 for every finite G. To see it, induct on the upper central depth of z∈U. Assuming L centralizes the previous upper central term, the map l↦[l,z] is a homomorphism from L into that term and is G-equivariant (replacing z by a conjugate changes it by an element of the previous term centralizing L; any conjugation of the commutator by that correction is trivial since the commutator lies in the image, and the previous term centralizes both l and its conjugate by z). As [L,G]=L, its image is equal to its commutator with G. A subgroup in a finite upper central term cannot have that property unless trivial: commutation descends one term. Hence [L,U]=1, and L→D is always a central extension.
+
+Now suppose D is nontrivial, perfect and centerless with trivial Schur multiplier. (This condition is on D, not on S.) The central extension splits, so L=D₀×W with D₀≅D and W=L∩U. The two factors are characteristic in L: D₀=[L,L] and W=Z(L). Since [L,G]=L, direct factorwise commutation gives [W,G]=W, whereas W is hypercentral. Therefore W=1 and the lifted D₀=L is an actual characteristic copy of D in G.
+
+Let B=G/L, which is nilpotent, and use the map from B to Out(D) induced by conjugation. The full structure of G is now the **pullback**
+```
+G ≅ {(α,b)∈Aut(D)×B : α mod Inn(D) = ρ(b)}.
+```
+The map sends g to conjugation on L and its quotient class. Its kernel is a central element in L, hence trivial. For each quotient class the possible actions are exactly one coset of Inn(D), obtained by multiplying a lift by L, so it is surjective onto the displayed pullback. Moreover U centralizes L, so the outer action already factors through the fixed finite nilpotent quotient S/D. Thus on a saturated reverse tail with this fixed S the only surviving nonnilpotent coupling comes through one finite group ρ(S/D)≤Out(D). The arbitrary large nilpotent part of B cannot create new outer-action image.
+
+In particular if Out(D)=1, or if the orders of Out(D) and S/D are coprime, the pullback is a direct product. If S really is centerless and nonperfect then these cases cannot occur with D nontrivial: the nontrivial nilpotent factor S/D would leave a center in the split quotient. So a coupled example in this class needs an actual common prime of S/D and Out(D), not merely a nonperfect frozen quotient. This does not prove that the remaining finite pullbacks recur under ordinary Aut; it narrows the candidate construction class.
