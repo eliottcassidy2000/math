@@ -58,3 +58,7 @@ In particular the third actual center and its placement are now completely expli
 C_(p^(T−e+1)) → C_(p^(T−1))   by multiplication by p^(e−2)
 ```
 in the unit factor of the third abelianization. This also determines the mixed-shear group V≅C_(p^(e−1))² in that step. The two-register normalizer carries real asymmetry, but no periodic reconstruction of the initial family is claimed.
+
+## Boundary e=1: one more genuine split on the p-rail
+
+The normalizer calculation of J is also valid for e=1: the p-part of f is trivial, D is still odd, and Ω acts on D by θ as before. Hence J_ab has no p-part at all. The second-stage center is now the cyclic group C=U(Z/p^T)≅C_(p^(T−1))×C_(p−1), and the shear bank Hom(J_ab,C) lands entirely in C_(p−1). The two primary pieces of the characteristic center are independently acted on. In particular the ordinary third step has an actual direct factor Aut(C_(p^(T−1))); for T≥2 it is U(Z/p^(T−1)), and for T=1 it is trivial. The other direct factor is Aut(C_(p−1)×J). Its center cannot contribute a p-element: the projection to Aut(J) has centerless target, the shear bank has exponent dividing p−1, and the scalar group Aut(C_(p−1)) has order φ(p−1)<p. Thus the third center has p-part C_(p^max(T−2,0)). The p-rail has lost a digit for T≥2 without creating a mixed p-shear here, unlike the e≥2 case. This does not constrain non-p-center bits or the appearance of new p-characters at later steps.
