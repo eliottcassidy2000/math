@@ -2,7 +2,7 @@
 
 Combine [Hardy's Pascal ceiling](./hardy-odd-hypersimplex-boolean-gauge-pascal-ceiling.md) and [Shannon's prime-power support floor](./shannon-prime-power-halfweight-boolean-gauge-junta-obstruction.md) with an explicit sum of transposition influences. No unspecified junta threshold is needed.
 
-**Claim.** For odd prime-power half-weight m≥93, no real Boolean function f:{m-subsets of [2m]}→{−1,+1} of degree at most 3 can be orthogonal to the coordinate indicators. For the **intersection-parity** sign kernel, if also m=2^a+1, every regular gauge is therefore a coordinate gauge. In particular this resolves the parity-gauge question at 257 and 65537, not at 5 or 17. This is not a statement about primality of other Fermat numbers or the distinct geometric majority kernel.
+**Claim.** For odd prime-power half-weight m≥93, no real Boolean function f:{m-subsets of [2m]}→{−1,+1} of degree at most 3 can be orthogonal to the coordinate indicators. For the **intersection-parity** sign kernel, if also m=2^a+1, every regular gauge is therefore a coordinate gauge. In particular this argument resolves the parity-gauge question at 257 and 65537. It does not reach 5 or 17. This is not a statement about primality of other Fermat numbers or the distinct geometric majority kernel.
 
 ## Lower bound from the coordinate classes
 
@@ -19,3 +19,7 @@ The Johnson transposition Laplacian L=Σ_(ij)(I−(ij)) has eigenvalue j(2m+1−
     Σ I_ij > (m²+2m−3)/32 ≥ 3(m−1)   for m≥93,
 
 since the difference after multiplying by 32 is (m−1)(m−93). This proves the claim. Hardy's ceiling permits only odd levels 1 and 3 at m=2^a+1; [the exact odd-layer spectrum](./shannon-odd-hypersimplex-gauge-coordinate-eigenspace-rigidity.md) separates the levels and classifies the coordinate gauges. The exclusion is a comparison between a prime-power locality floor and a real spectral energy ceiling, not a comparison between the numeric values of two unrelated gauges.
+
+## Sharper follow-up
+
+[Euler's integral missing-coordinate read](./euler-prime-power-gauge-obstruction-without-a-junta.md) proves the stronger degree cutoff 2d<m, and therefore also excludes the cubic gauge at m=17. [The six-coordinate construction](./erdos-ten-coordinate-cubic-boolean-gauge.md) attains degree 3 at m=5. The influence argument above is an independent, weaker route.
