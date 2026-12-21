@@ -23,3 +23,17 @@ For the converse, let μ be any positive bank on at most M points. Its Toeplitz 
 The final sum is O(A_M^−1) by exponential growth, proving the matching lower bound **including the power of M**. Thus the optimal Gamma-limit residual is Θ(M^(κ−3/2) exp(−π² a M)), unlike Θ_r(M^−2) at any fixed r<1. The proof uses bank rank, not a lower bound on atomic collisions, which would disappear in this continuous limit.
 
 For κ>0 one quantitative sufficient crossover window follows directly. The derivative of x^(κ−2π i a k)e^(−x) has L¹ norm O(1+|k|), so normalized Riemann-sum error is O(min(1,ε(1+|k|))). Summing against the tube's Fourier envelope gives profile error O(ε log(2/ε)), uniformly over all positive banks. Whenever that error is o(M^(κ−3/2) exp(−π² a M)), the same sharp order holds jointly, for example at M≤(1−δ) log(1/ε)/(π² a) for any fixed δ>0 as M→∞. This is a sufficient joint window, not a claim about the full transition.
+
+## Direct cusp quadrature improves the joint window
+
+[Cauchy's explicit cusp kernel](https://github.com/eliottcassidy2000/math/blob/7a8730c24fb37e9ca5ddcd77960233be6b30cbfc/research/cauchy-erdos367-weighted-phase-bank-local-cusp-obstruction.md) gives a stronger uniform profile error directly in physical phase. For any output phase θ, use trapezoids of width ε on
+`g_θ(x)=x^κ e^(−x)P_b(θ−a log x)`
+from x=ε to infinity. The trapezoid sum differs from the desired Riemann sum only by (ε/2)g_θ(ε), and the omitted first interval contributes O(ε^(κ+1)). On the remaining intervals the error is at most a constant times ε² times the total variation of g_θ′ on [ε,∞). This follows by integrating against the quadratic interpolation remainder kernel on each cell, valid also for a jump of the derivative.
+
+On smooth pieces the derivative variation is bounded by the integral of O(x^(κ−2)) below 1 and an integrable exponential envelope above 1. Its jumps have magnitude O(x^(κ−1)e^(−x)) at a geometric progression of x with ratio exp(1/a). Summing that progression uniformly in θ gives the same bound: O(ε^(κ−1)) for 0≤κ<1, O(log(2/ε)) for κ=1, and O(1) for κ>1. The normalizing Riemann sum admits at least these rates by the same argument with P_b replaced by 1. Thus the uniform error is
+```
+ O(ε^(κ+1)),          0≤κ<1;
+ O(ε² log(2/ε)),      κ=1;
+ O(ε²),              κ>1.
+```
+Consequently the sharp exponential estimate holds jointly for M≤(min(2,κ+1)−δ) log(1/ε)/(π²a), any fixed δ>0, as M→∞. For κ>1 this nearly doubles the earlier sufficient window. This is an upper bound for the discrepancy from the continuous profile, not a claim about the location of the actual onset of the quadratic regime.
