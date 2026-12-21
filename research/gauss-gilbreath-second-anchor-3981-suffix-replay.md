@@ -53,3 +53,7 @@ int main(int argc,char**argv){auto v=source();for(int i=1;i<argc;i++){int k=atoi
 ```
 
 Run with `32`; output after the four old contribution lines: `32 3981 8972655 8850441`. The source code checks the actual seed independently using its sieve, integer differences, and corner parity. This is a finite fixed-ancestry theorem; the appends are arbitrary bounded integers, not claimed to be actual consecutive-prime gaps.
+
+## Sixty-four suffix drops: 4,011 appends
+
+Running the same code with `64` gives `64 4011 8973912 8724748`. Thus the stronger verified width is **4,011**, permanently binary at old depth **8,973,912**, with **544** rows left before the old apex. The same code gives 8,724,748 at width 3,952. The separate normalized apex at 4,011 uses just four raw parities: gaps **3977, 3979, 4009, 4011**. Width 4,009 takes two; width 3,977 takes one. These are the exact widest certified widths for budgets 4, 2, 1 in the literal gap-parity model (check the Lucas submask test over widths through 4,011). The original left wall stays at zero reads.
