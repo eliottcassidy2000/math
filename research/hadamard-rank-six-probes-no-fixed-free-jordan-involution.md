@@ -1,4 +1,4 @@
-# Rank-six seven-probe corner: no involution with three two-blocks
+# A passing rank-six seven-probe corner has no linear autotopism
 
 Extend the [odd-order autotopism filters](heraclitus-rank-six-seven-probe-odd-autotopism-prime-filters.md) to the largest possible unipotent involution. A passing complementary corner cannot have an autotopism whose parameter involution has binary Jordan shape (2,2,2).
 
@@ -36,4 +36,14 @@ for B in range(512):
 assert (count,good) == (960,0)
 ```
 
-This excludes the rank-three involution of the six-dimensional parameter space. It does not exclude the other two involution shapes, or an asymmetric corner.
+## The other even cases, and the full symmetry exclusion
+
+Write N for the involution minus identity on each chart. The three ranks coincide by the same kernel-permutation argument. Let their common rank be r. Pick a nonzero parameter v=N_V a. For every fixed input u, bilinear equivariance gives
+```
+B(v,u)=N_W B(a,u).
+```
+Consequently B(v) on fixed input has rank at most r. But v is fixed, its unique null line is fixed, and the fixed input has dimension 6−r, so the restriction has rank 5−r. Thus 5−r≤r, eliminating r=1 and 2. The only remaining involution, r=3, was excluded by the census above.
+
+Finally, the action of the autotopism group on parameters is faithful: fixing the parameter space pointwise fixes every right and left kernel vector by equivariance, hence fixes the other two charts. Its order therefore divides |GL₆(2)|. The [odd-order prime filters](heraclitus-rank-six-seven-probe-odd-autotopism-prime-filters.md), using the [mixed order-seven census](weil-tower-rank-six-probes-no-mixed-seven-autotopism.md), exclude elements of all possible odd prime orders 3,5,7,31. The involution argument above excludes order two. Cauchy's theorem now makes the entire linear autotopism group trivial.
+
+Thus any seven-probe rank-six witness must be completely asymmetric in the precise sense of linear autotopisms of its complementary tensor. This is not a proof of nonexistence and does not address possible symmetries that permute the three tensor legs.
