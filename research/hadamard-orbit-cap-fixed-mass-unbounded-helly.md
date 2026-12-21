@@ -32,3 +32,8 @@ Suppose no carry exists. Then the centered sawtooth s on C_p obeys s(ka)−s(kb)
 contradicting the triangle inequality. To see the strict inequality, put x=π/p<.3 and divide by csc(x); the result is at most 1/1.91+1/2.64<1 from sin(2x)/sin(x)=2 cos(x) and sin(3x)/sin(x)=3−4 sin²(x). This completes the fixed-mass result.
 
 The same carry reasoning explains the small Fano exception to the stronger squared-modulus-<1 claim: at p=7, triples equivalent to {0,1,3} need not carry. Their squared modulus still violates the caps used here. None of this combines selected orbit minima from different measures.
+
+
+## Corollary: a short all-odd-groups proof for mass at least four
+
+The tilted average proof uses only character orthogonality and the absence of order-two differences. It therefore works without change on every odd finite abelian group. Any measure on at least three sites has a character with V>=2(m−1) once m>=4. A one-outlier of separation order q has worst V=(m−1)(1+cos(π/q)), because its evaluation over all characters runs through all q-th roots of unity. This is strictly less than 2(m−1), and strictly increasing in q. A larger two-site minority weight worsens the same comparison. Thus the only all-frequency minimax shapes at every mass m>=4 are one-outliers separated by an element of the smallest nontrivial order. This proves the later-mass portion of [Shannon's independent classification](https://github.com/eliottcassidy2000/math/blob/d1c8ebcae10f09673e98582fe9bf7a4602e65977/research/shannon-arithmetic-tensor-all-odd-groups-minimax-exact-fano-classification.md) by one tilted moment; the prime-clock mass-three proof above does not require their spectral classification.
