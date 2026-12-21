@@ -44,3 +44,7 @@ for(let n=0;n<84;n++){
  if(lo===2)high=(high+1)%3;
 }
 ```
+
+## Stable numerical phases
+
+The eventual coefficients on residues 0 through 5 converge 2-adically to (5,4,−1,−5,−4,1)/3. An independent derivation of these phases was also obtained in the seminar. Here is the direct calculation in the rationalized coordinate above. Put R=t²−t+1, so 1+t³=(1+t)R. In the ring of 2-adic series that are polynomial modulo every 2^k, reduce Y modulo these monic factors. At t=−1 the odd fixed point of Y=1+t+tY² is −1. Modulo R, the odd fixed point is Y=(1+t)/t², since t³=−1. In both quotient rings uniqueness follows by subtracting two equations: the difference is multiplied by the unit 1−t(Y₁+Y₂). Therefore the numerator 1+t²Y vanishes modulo (1+t), and is 2+t modulo R. As (1+t)(2−t)=3 modulo R, the numerator minus (1+t)(5−t)/3 is divisible by both monic factors. The factors are coprime over Z₂ (R(−1)=3), so division by their product leaves a series polynomial modulo every 2^k. Thus F−(5−t)/(3R) is zero eventually at every such precision, giving the six-term limit.
