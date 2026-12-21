@@ -53,3 +53,11 @@ The two h=3 tapes are 0100100101101 and 0100101101101. For each, every nonzero s
 Here is the complete count when all five primes are active. For fixed b and prime p define M_p(b) to be the number of local ordered pairs (t mod p,P mod p), t nonzero, on which all 13 marked sites are nonzero. By CRT the number of global (t mod 15015,P mod 15015) for that tape is the product of the five M_p(b); requiring P odd gives exactly one lift for P mod 30030. Unlike counting distinct slopes, summing over tapes keeps all fibers separate.
 
 Exactly eight tapes survive. Four h=5 tapes have local counts (1,1,1,25,42), two h=5 tapes have (1,1,2,20,42), and both h=7 tapes have (1,1,2,20,42). Thus the numbers of marked tape/slope/base triples are **7,560 at defect 5** and **3,360 at defect 7**. The minimum slopes in these two strata are 34 and 71. To check the table, replace the existential slope test in the earlier loop by a loop over t=1,…,p−1 separately at each p. For each t count the P satisfying the same predicate and add over t. The table counts wheel patterns, not consecutive-prime tuples.
+
+### Four surviving third rows and an exact read budget
+
+The eight fully active tapes pair by complementation. Their four third rows, using the XOR of each four-site block, are exactly
+```
+0011010101   0011010100   0010101100   1010101100.
+```
+If the task is to identify which of these literal third rows was produced using queries to individual entries of the third row, two adaptive reads are necessary and sufficient, whereas three fixed reads are necessary and sufficient. Read entry 4 first: when it is 1, entry 10 distinguishes the first pair; when it is 0, entry 1 distinguishes the second pair. A fixed bank must include entries 10 and 1, because there are two pairs differing only there; those two alone still merge the middle two rows. These are exact query budgets for the fully active wheel language, with no assumption that all four rows have yet been observed on consecutive primes.
