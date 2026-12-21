@@ -52,3 +52,15 @@ for(let s=76;s<=90;s++){
 ```
 
 The old [two-rail integral comparison](https://github.com/eliottcassidy2000/math/blob/7ee891539f783ba93698d2d614e6f37342e5bc87/research/gauss-moore-weight76-integral-rail-plane.md) distinguishes the projector legs at 3; the present budget does not apply there because same-sign triples can cancel. Positivity, variance, and the signed partner constraint are different inputs. The new local step retains the incidence that actually returned the charge rather than spending it only through a global norm.
+
+
+## Sharpening: 90 survives only in characteristic five, with a forced integral plane
+
+For the sole remaining balanced pair, let U(v) count exterior slots seeing only v's sign. Since each opposite mark appears in at most one slot, U(v)≥12−d(v). Each of these pure slots costs at least three excess receipts, not the two already charged to nonsingle slots. The single-receipt count is at most 45−d₁(v), where d₁ is the opposite-sign internal degree. Thus at s=90,
+    32 ≥ E(v) + 2(57−d(v)−(45−d₁(v))) + 12−d(v),
+or E(v)≤3d₀(v)+d₁(v)−4. On summing, nonnegativity gives exactly
+    Σ_(v∈S)(d(v)−2)² + 2Σ_(v∈S)d₁(v) ≤ 0.
+All support degrees are therefore two and all support edges stay within a sign. Every exterior slot at v is either one of 45 opposite-sign pairs or one of 10 pure slots, with pure cost exactly three, hence exactly five support contacts of that sign. This cannot cancel for p≥7. Thus the boundary is sharpened to **support at least 91 for either eigenleg in all prime characteristics p≥7, using only exterior equations**. In characteristic five, a support of size 90 is possible only in the following structure (no existence claim):
+* Each 45-site shore induces a disjoint union of cycles, of lengths at least five. The 45×45 opposite pairs each have one distinct exterior pair vertex.
+* There are 90 pure exterior vertices per sign, seeing five same-sign support sites each. On one sign shore the pure blocks cover exactly the pairs at cyclic distance neither one nor two within their component (and all pairs between distinct components). The leave consists of the squares of the induced cycles, where the square joins vertices at distance one or two.
+* Let z be the signed unit vector on the support and t the signed unit vector on the pure sites. Then Az=2z+5t. Applying A²+A=56I+J, with Jz=0, gives At=10z−3t. The real orthogonal legs are 2z+t and z−t, with eigenvalues +7 and −8; their norms squared are 540 and 270. They sum to 3z, and their primitive lattice has index three in Zz+Zt. This is a genuine index-three counterpart to the index-five characteristic-three equality plane, with no in-plane lift of z itself to just one eigenleg mod five.
