@@ -21,3 +21,15 @@ j = -6912 v/(1-v)².
 For real v<0 this takes all values in (0,1728], with equality at v=−1. The interval 0<=v<1 supplies all nonpositive values. Hence the necessary condition j<=1728 is sharp and sufficient for this family over R. For rational a,d the nonzero parameter v can be prescribed as any nonzero rational, for example take a=1 and d=4/(27v); v=0 is obtained at a=0. These give rational models dense in the real range. In particular the equality case is rational, e.g. (a,d)=(-3,4). Neither the real action nor the complex A2 pairing singles out a j-invariant. Over Q we claim density in the j-line, not that every rational j in that interval is represented by this pencil.
 
 This isolates what the original graph marking would still have to contribute: it must pick additional conformal data if it is to select one of these complex curves.
+
+## Exact rational and integral image of this pencil
+
+In fact the rational image has a simple membership test:
+```
+j is reached with rational a,d  iff  1-j/1728 is a rational square.
+```
+The identity is `1-j/1728=((1+v)/(1-v))²`. Conversely take the nonnegative rational square root q and put v=(q−1)/(q+1); this always avoids v=1. The construction above realizes every such rational v, with v=0 handled separately. In particular the **integral** invariants of this pencil are exactly
+```
+j=1728-3k²,    k=0,1,2,...
+```
+Indeed if q=u/w in lowest terms and j is integral, then w² divides 1728, hence w divides 24. Conversely every q=k/24 gives the displayed integral j and is realized. This arithmetic restriction is special to the pencil. It is not a necessary condition for a general rational signed cover (other rational pencils can give other values).
