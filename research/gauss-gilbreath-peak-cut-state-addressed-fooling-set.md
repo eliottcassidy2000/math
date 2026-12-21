@@ -25,3 +25,9 @@ let win=[];for(let mode=0;mode<12;mode++){let chosen=[],pool=[...all];if(mode===
 return {l,h,T,K,max,stats,fooling:win.length,maxWays:all.reduce((x,y)=>x>y.ways?x:y.ways,0n).toString()};}
 console.log(benchmark(z,967749,968517));
 ```
+
+## Same exact window as the 22-pair benchmark: 2215 states
+
+Repeat with forced endpoints [967754,968226], structural quotient mode 2 and four samples at every cut state. At row 19 the first width-2359 cut is after 437 letters. The witness improves to **2215 pairwise incompatible word pairs**, proving that at least **93.89%** of the presented width is unavoidable at this cut, even if all cut vertices are rebuilt. This closes the comparison in the identical window, rather than just at the same absolute coordinate. Among 9436 addressed samples (duplicates allowed), 6779 have one accepting path, 2215 have two paths, and 442 have more, up to 324. The equality of two of these reported counts is incidental. Independently enumerating the 16-letter reverse half yields exactly 2375 distinct nonempty suffix support masks, so the naive reverse-subset seam is wider, not narrower.
+
+To replay replace both reduce mode arguments with 2, change the row loop's upper bound from 170 to 20 (only the first 20 rows are needed), change the sample loop to four repetitions, and run benchmark(z,967754,968226). The upper bound 2359 and lower 2215 are finite exact numbers, at a specified cut, on the relaxed wheel language only.
