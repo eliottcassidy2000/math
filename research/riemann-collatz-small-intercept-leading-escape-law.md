@@ -25,3 +25,14 @@ This closeness implies, uniformly for large j and small b with |s−1|≤Cb, tha
 Write s=1+O(b). The generating sum over j safe complete blocks has weight c_s^j times tilted survival probability for j blocks. By the late-block hazard estimate its per-block root is bracketed by c_s(1−Q_b±o(b)). The full per-bit survival generating function differs from the sum over all complete-block counts by a multiplicative factor between 1 and 1/(1−s/2), since a safe incomplete block consists of j trailing even symbols with total possible weighted sum bounded by Σ(s/2)^j. Thus the convergence radius is bracketed by the complete-block test. For any fixed ε>0 set s=1+Q_b/2±εb. Since c_s=1+2(s−1)+O(b²), the product bracket lies strictly below 1 at the lower choice and strictly above 1 at the upper choice when b is small. The radius is 1+Q_b/2+o(b). Its reciprocal, the exponential survival rate, is 1−F(b)/2+o(b), as claimed.
 
 The critical order of limits matters here: a Poisson limit on bounded rescaled time intervals would not give this conclusion by itself. The conditioned block contraction supplies the uniform late-time comparison that is needed.
+
+## The leading coefficient is genuinely nonconstant
+
+Suppose F(u)/u were constant C on the fundamental dyadic band. Then the small-wall identity yields F(x)=Cx on (0,1/2), and applying it once to x/2 gives the same for all 0<x<1. Here C>0: F tends to one at infinity, and further even steps give positive probability at every positive height.
+
+Stationarity gives F(y)=2F(y/2)−F((y−1)/3) for y>1, just by writing the original stationary formula at y/2. It now forces F to be affine on each unit interval: the two arguments stay in earlier unit intervals for all y in (n,n+1), n≥1. If g_n is the slope divided by C, then
+```
+g_0=1,
+ g_n=g_floor(n/2)−g_floor((n−1)/3)/3.
+```
+But g_1=2/3, g_2=1/3, g_4=g_5=1/9, g_8=0, and g_16=−1/27. A distribution function cannot decrease on (16,17). Thus F(u)/u varies with dyadic phase. In particular (1−R(b))/b has no single limit as b decreases to zero, although its limit is explicitly F(u)/(2u) along every ray b=2^(−k)u.
