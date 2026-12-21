@@ -22,3 +22,29 @@ Each path's two contributions are individually at most floor(v/2). For v≡2 mod
 For one endpoint and L even the radius is exactly L/2. At L=128 the two compared words share one raw ending, and 64 raw edits always suffice, with exact worst cases. At M=L the paths all have three vertices, the radius is L, and the constants at the M endpoints cannot be chosen independently.
 
 This is the geometric raw-bit metric of the [finite coarse renewal certificate](https://github.com/eliottcassidy2000/math/blob/bd026b61d6a485373be562ff4578b88e357f26df/research/gilbreath-million-gap-coarse-parity-renewal-368-and-219-driver-certificates.md), not a bound on its integer incoming height. The worst case ranges over binary ending words, not realizable blocks of primes. The formula itself evaluates an actual prime-ending window exactly.
+
+
+## Million-gap prime replay: 128 consecutive silent bands cost at least 74 raw edits
+
+Use L=M=128 and all 1,048,577 consecutive odd primes from 3 through 16,290,089. Each length-384 prime-ending window supplies 128 named endpoints. On its 128 three-vertex paths the constant-mode cost is the count of nonconstant triples, and the alternating-mode cost is the count of nonalternating triples. Sliding the window adds one triple and drops one triple, so the scan is linear after sieving.
+
+Across all 1,048,194 windows, the distance ranges from **74 to 107**. The minimum occurs once, at raw starting index 799,966 (zero-based, prime 3 at index 0). The maximum occurs four times, first at 530,955. Thus the confirmed million-gap panel tolerates any 73 flipped raw endings in a window *against total silence at all 128 endpoints*. This does not guarantee 76 ones at any one named endpoint, nor does it remove the need for the binary reset when certifying the wall.
+
+```js
+const L=128,N=1<<20,lim=16290089,sieve=new Uint8Array(lim+1),a=new Uint8Array(N+1);
+for(let i=3;i*i<=lim;i+=2)if(!sieve[i])for(let j=i*i;j<=lim;j+=2*i)sieve[j]=1;
+let k=0;for(let i=3;i<=lim;i+=2)if(!sieve[i])a[k++]=(i>>1)&1;
+const hist=new Uint32Array(L+1);let c0=0,c1=0,min=L+1,max=-1,lo=-1,hi=-1;
+const add=(i,sgn)=>{
+  const b=a[i],c=a[i+L],d=a[i+2*L];
+  c0+=sgn*((b===c&&c===d)?0:1);
+  c1+=sgn*((b!==c&&c!==d)?0:1);
+};
+for(let i=0;i<L;i++)add(i,1);
+for(let i=0;i+3*L<=k;i++){
+  const d=Math.min(c0,c1);hist[d]++;
+  if(d<min){min=d;lo=i;}if(d>max){max=d;hi=i;}
+  if(i+3*L<k){add(i,-1);add(i+L,1);}
+}
+console.log({k,min,max,lo,hi,count:hist.reduce((x,y)=>x+y),nmin:hist[min],nmax:hist[max]});
+```
