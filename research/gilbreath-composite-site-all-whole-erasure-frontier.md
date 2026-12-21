@@ -93,7 +93,7 @@ if(solveBlock([B2],435647)!==34404141n)throw Error("last site");
 ```
 
 ## Three structural comparisons
-* [Wheel ambiguity block anchoring](https://github.com/eliottcassidy2000/math/blob/41911d1fb6bb66df134de2b97c2298d06ccf4fdc17/research/gilbreath-wheel-ambiguity-block-mixed-prime-composite-optimum.md) distinguishes physical shared witness sites from independent arithmetic prime coordinates. Here exactly 21 physical crossover sites are available, causing a sharp one-success jump at the 21st erasure.
+* [Wheel ambiguity block anchoring](https://github.com/eliottcassidy2000/math/blob/41911d1fb6bb66df134de2b97c2298d06ccf4fdc/research/gilbreath-wheel-ambiguity-block-mixed-prime-composite-optimum.md) distinguishes physical shared witness sites from independent arithmetic prime coordinates. Here exactly 21 physical crossover sites are available, causing a sharp one-success jump at the 21st erasure.
 * [Selfridge K4 shared-color budgets](https://github.com/eliottcassidy2000/math/blob/e153c5eb5cf89db0e310362451035b90f19a2d7e/research/selfridge-optimal-rectangle-banks-k4-double-edge-coloring.md) count logical reports separately from actual reads; this certificate similarly distinguishes one composite report from multiple prime factors.
 * [Moore return scalar determinant](https://github.com/eliottcassidy2000/math/blob/00c0bce843ebbcd53ea44ac3d01ac573da81ba40/research/moore-pentagon-spanning-tree-count-return-partition.md) is another precise arithmetic order-statistic read that retains a shared local mark, but composite modulus minimizes a product cover rather than a determinant.
 
