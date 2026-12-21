@@ -1,5 +1,7 @@
 # Every restarted Pascal charge has a polynomial-time weighted decoder
 
+**Archive correction and scope.** The all-distance homogeneous folding and logarithmic append update were already proved in the [Dec. 14 exact phase decoder](https://github.com/eliottcassidy2000/math/blob/26ace9dc7b521b909921dad60669a42f278c1f7d/research/gilbreath_exact_pascal_phase_decoder_for_binary_blocks_20261214.md) and [dyadic reserve decoder](https://github.com/eliottcassidy2000/math/blob/26ace9dc7b521b909921dad60669a42f278c1f7d/research/gilbreath-pascal-reserve-dyadic-cost-decoder.md). They apply directly to the newer restarted seam. The improvements here are the shorter O(s log s) particular inverse, a direct comparison with the modern weighted seam, and the **all-physical-bit forcing margins** below. No novelty is claimed for the original opposite-half recursion or its append update.
+
 The [near-dyadic path reduction](https://github.com/eliottcassidy2000/math/blob/a6efac433e0f71c5a1363a280dc79bed5bebceda/research/euclid-gilbreath-near-dyadic-distance-path-syndrome.md) and [Weil's folded dual-bank decoder](https://github.com/eliottcassidy2000/math/blob/cc149613790b6b8342e6391a2ee4f5b1abfee628/research/weil-gilbreath-near-dyadic-seam-alias-and-dual-decoder.md) expose the cyclic difference operator. A direct decode of its homogeneous kernel removes **all** exponential work, at **every distance j**, not just near dyadic powers. For s source bits and a report of length T=s+j with arbitrary nonnegative local weights (or any specified pair of costs per bit), the exact minimum charge takes O(T+s log(2+s)) operations and O(T) space.
 
 ## 1. Separate one forced report from a periodic homogeneous word
@@ -72,4 +74,72 @@ let checked=0;for(let j=0;j<=65;j++)for(let s=1;s<=9;s++){
  }
 }
 if(checked!==67452)throw Error(checked);
+```
+
+## All forced-bit margins in one downward pass
+
+Fix any finite pair of costs c_i(0),c_i(1) at each physical site. In the same O(T+s log(2+s)) total complexity, compute **every** m_i(v)=minimum charge subject to forcing the physical report bit at i to v, for both v. In particular one can reprice or erase any individual tick without decoding again: replace its pair by d_i, and the new exact optimum is min_v [m_i(v)−c_i(v)+d_i(v)]. When a forced state is impossible its term is infinity. With zero-one charge costs, this also identifies every physical tick which must be odd in every minimum-charge report.
+
+Keep the inside cost pair for each subtree of the opposite-half decoder. At each independent terminal root initialize its outside cost with the sum of the cheapest feasible costs of the other roots; add infinity to a forbidden root state. If the root values are allowed only zero, this simply uses the zero minima. For a binary gate G(x,y,z) with parent z and children x,y, propagate the outside pair to child x by
+```
+ D_child(x) = min_(y,z: G(x,y,z)) [ inside_sibling(y) + outside_parent(z) ].
+```
+For an equality fold G means x=y=z; for an XOR fold z=x+y mod 2. Each pass visits O(p) pairs. At a leaf, add its inside costs to the outside pair. Every physical report index aliases exactly one leaf, and the fixed particular word tells which of its two leaf states forces a physical zero or one. Thus all physical answers are a single O(T) readout. Global constraints are needed for these prices: a cheap local orientation can still be prohibited by the seam.
+
+The following verifies 9,108 forced-bit prices against complete affine enumeration, with asymmetric cost pairs and constant j=0 fixtures included.
+
+```js
+function shift(a,e) {
+ const b=Uint8Array.from(a);
+ for(let k=1;e;k*=2,e=Math.floor(e/2))if(e%2)for(let i=b.length-1;i>=k;i--)b[i]^=b[i-k];
+ return b;
+}
+function marginals(j,t,A,B){
+ const T=A.length,h=t.length;
+ if(!j)return {best:t.reduce((s,x,i)=>s+(x?B[i]:A[i]),0),m:t.map((x,i)=>[x?Infinity:0,x?0:Infinity])};
+ let p=1,D=1;while(p<j)p*=2;while(D<h)D*=2;
+ const tail=shift(t,(D-j%D)%D);
+ const nodes=Array.from({length:p},()=>({w:[0,0]}));let r=nodes.slice(),k=j;
+ const y=Array.from({length:T},(_,i)=>i<j?0:tail[i-j]);
+ for(let i=0;i<T;i++){const w=nodes[i%p].w;w[y[i]]+=A[i];w[y[i]^1]+=B[i];}
+ while(k>0&&k<r.length){
+  const n=r.length/2,x=k>n;
+  r=r.slice(0,n).map((a,i)=>{
+   const b=r[i+n],w=[Infinity,Infinity];
+   for(let l=0;l<2;l++)for(let m=0;m<2;m++){
+    if(!x&&l!==m)continue;const z=x?(l^m):l;
+    w[z]=Math.min(w[z],a.w[l]+b.w[m]);}
+   return {w,a,b,x};
+  });if(x)k-=n;
+ }
+ const base=r.map(o=>k?Math.min(...o.w):o.w[0]),Z=base.reduce((s,i)=>s+i,0);
+ function down(o,d){
+  if(!o.a){o.m=o.w.map((w,i)=>w+d[i]);return;}
+  const dl=[Infinity,Infinity],dr=dl.slice();
+  for(let l=0;l<2;l++)for(let m=0;m<2;m++){
+   if(!o.x&&l!==m)continue;const z=o.x?(l^m):l;
+   dl[l]=Math.min(dl[l],d[z]+o.b.w[m]);dr[m]=Math.min(dr[m],d[z]+o.a.w[l]);}
+  down(o.a,dl);down(o.b,dr);
+ }
+ r.forEach((o,i)=>down(o,[Z-base[i],k?Z-base[i]:Infinity]));
+ return {best:Z,m:y.map((v,i)=>[nodes[i%p].m[v],nodes[i%p].m[v^1]])};
+}
+let checks=0;
+for(let j=0;j<=8;j++)for(let s=1;s<=5;s++){
+ const T=j+s,A=Array.from({length:T},(_,i)=>(3*i*i+j+s)%11),B=A.map((_,i)=>(2*i*i+3*j+s)%13);
+ for(let sy=0;sy<(1<<s);sy++){
+  const t=Array.from({length:s},(_,i)=>sy>>i&1),got=marginals(j,t,A,B);
+  let want=Array.from({length:T},()=>[Infinity,Infinity]),best=Infinity;
+  for(let seed=0;seed<(1<<j);seed++){
+   const y=Array.from({length:j},(_,i)=>seed>>i&1);
+   for(let i=0;i<s;i++){let v=t[i];for(let m=0;m<j;m++)if((m&~j)===0)v^=y[i+m];y.push(v);}
+   let c=y.reduce((z,b,i)=>z+(b?B[i]:A[i]),0);best=Math.min(best,c);
+   for(let i=0;i<T;i++)want[i][y[i]]=Math.min(want[i][y[i]],c);
+  }
+  if(j===0)got.m=got.m.map(([a,b])=>[a+got.best,b+got.best]);
+  if(got.best!==best || want.some((p,i)=>p.some((v,k)=>v!==got.m[i][k])))throw Error([j,s,sy]);
+  checks+=2*T;
+ }
+}
+if(checks!==9108)throw Error(checks);
 ```
