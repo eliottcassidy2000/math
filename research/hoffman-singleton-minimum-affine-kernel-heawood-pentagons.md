@@ -31,3 +31,24 @@ Construct HS with labels 0,...,49. For 0<=i,j<5, label type0 (i,j) as 5i+j and t
 To replay: construct the stated adjacency. For each row set z_i=1 if i is in P, -1 if in Q, zero otherwise; verify Az=-3z or Az=2z respectively with exact integer sums. Eliminate columns over F101 to verify ranks21 and28.
 
 As a contrast, for hypothetical degree57 the previous negative relation mass bound 16 can be raised in the same way at the borderline S=16 or17: a weight-2 extremal vertex needs at least16 opposite mass, forcing all other positive labels to have at most one neighbor inside its neighborhood and total at most one outside. This cannot reach required opposite mass8. Hence those cases would have all unit coefficients; counting pairs of positive neighbors over S negatives gives S*binom(8,2)<=binom(S,2), requiring S>=57 in the unit-coefficient model. Weighted coefficients at larger masses remain to be analyzed. None of these necessary conditions determines existence of the degree-57 graph.
+
+## Stronger conditional degree-57 lower bound: mass at least 34
+
+The same weighted overlap argument excludes every integer -8 eigenvector of positive mass S<=33 in a putative degree-57 graph. This tightens the earlier lower bound16 substantially, while the explicit named projector relations give upper bound63.
+
+Choose an extremal positive coordinate v of weight M>=1 (reverse signs if necessary). Let X be the other positive vertices (count m), and let W be the total weight of negative vertices outside N(v). Then W<=S-8M. Every x in X sees at most one neighbor inside N(v) of negative weight at most M (if x is adjacent to v it sees none). Thus x must receive outside negative weight at least 8 z_x-M. Writing t_w for the number of neighbors of an exterior negative vertex w within X, and y_w=-z_w, gives
+
+    A=sum_w y_w t_w >=8(S-M)-Mm >= (8-M)(S-M).
+
+Any two x share at most one exterior negative neighbor, hence sum_w y_w binom(t_w,2)<=M binom(m,2). Weighted Cauchy-Schwarz implies
+
+    A²/W <= A+M m(m-1),
+    W >= (S-M)(8-M)² / (8-M+M(S-M-1)).
+
+The last bound uses m<=S-M and the monotonicity of A²/(A+c) in nonnegative A. For S<=32, M<=4 from S>=8M. M=1 is impossible by unit pair counting S>=57. For M=2 the last bound is 18−36/S>S−16 for 16<=S<=32. For M=3 it is 25(S-3)/(3S-7)>8>=S−24 for 24<=S<=32. For M=4 the only possibility S=32 gives W=0 and another positive vertex cannot get its required weight. Thus S>=33.
+
+At S=33, M=4 still impossible (W<=1), and M=1 still excluded. For M=2, the lower bound forces W=17. If m<=30, A>=188 and A²/17−A>2*30*29, impossible. Hence m=31, all other positive weights equal one, and A>=186. Since W=17 odd, some exterior negative has unit weight; its eigen equation requires at least eight neighbors in X. In the weighted pair bound that vertex costs at least binom(8,2)=28 compared to assigning overlap weight two everywhere. Thus A²/17−A<=2*(2*binom(31,2)-28)=1804, while at A=186 the left is >1849, contradiction.
+
+For M=3 we have W<=9, so any other positive weight >=2 is impossible (one inside neighbor of weight at most3 plus exterior mass9 cannot attain16). Consequently m=30, all other positive weights one, and A>=150. Every exterior negative vertex of weight at least2 must see at least16 of these thirty vertices. There cannot be two such exterior vertices, since their neighborhoods would intersect in at least two positives. A vertex of weight3 would need at least24 neighbors, and any other exterior vertex could then see at most7 positives, too few for its eigen equation. A sole weight3 vertex also cannot supply A>=150. A single weight2 exterior vertex has t>=16 neighbors; the at most seven other unit exterior vertices each see at most31-t positives, so A<=2t+7(31-t)<=137. Finally if all exterior weights are one, A²/W−A<=30*29, yet A>=150,W<=9 gives at least2350. All cases fail.
+
+This proves 34<=S<=63 for the shortest integral negative-endpoint relation, conditional on the degree-57 graph. In terms of direct dyadic list depth, the lower and upper now coincide: **exactly six** is necessary and sufficient to encode a nonzero primitive negative-endpoint relation by two coincident dyadic lists. At depth five a primitive numerator has positive mass at most32, so no such equality exists; the named projector basis at mass63 supplies depth-six relations spanning the entire kernel. This sharp depth conclusion does not claim the 57 graph exists or determine its shortest exact mass. It is a real proof-level resource consequence shared by every hypothetical graph.
