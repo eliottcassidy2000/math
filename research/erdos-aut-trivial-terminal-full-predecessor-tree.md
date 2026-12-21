@@ -1,0 +1,19 @@
+# The complete finite predecessor tree of the trivial automorphism terminal
+
+Here the successor is the actual automorphism group of an explicit finite group, taken up to isomorphism. The terminal test in this note is *hitting the trivial group*, not hitting an arbitrary complete group. This refines the [reverse-ray discussion](erdos-tower-halting-escape-normal-form-and-recaman-tournament-clock.md): it classifies all branches into this terminal, not just infinite rays.
+
+**Claim.** Every group in this basin is cyclic. Delete the loop at the trivial group and write C_n as n; the reverse tree is exactly:
+
+* The spine 1, 2, 6, 18, 54, ... with n_k = 2·3^k (k ≥ 0) at first-hit depth k+1.
+* At every n_k attach the odd leaf 3^(k+1). When q = n_k+1 is prime and k ≥ 1, additionally attach the two leaves q and 2q. All these leaves have depth k+2.
+* At 2 attach the exceptional child 4, then 10 → 22 → 46 → 94 in the reverse direction. Each reverse step from 4 along that chain has an odd leaf alongside the even continuation, namely 5, 11, 23, 47, respectively. The even endpoint 94 is itself a leaf.
+
+**Proof.** If Aut(G) is cyclic then its subgroup Inn(G) ≅ G/Z(G) is cyclic, so G is abelian. A noncyclic finite abelian group has a p-primary part with two cyclic factors of sizes p^a,p^b, 1 ≤ a ≤ b. On generators e,f use the opposite shears f ↦ f+e and e ↦ e+p^(b−a)f, fixing the other generator and every remaining factor. The composites differ on f by the nonzero p^(b−a)f. Thus its automorphism group is nonabelian, a contradiction. Induct backwards to conclude that every group that reaches 1 is cyclic.
+
+Aut(C_n) is the unit group modulo n. The [primitive-root theorem](https://www.math.cmu.edu/~vahagn/lecture_notes/numbertheory.pdf#page=22) gives n=1,2,4,p^a,2p^a with p odd prime as the only possibilities for a cyclic successor. Its order is respectively 1,1,2 or p^(a−1)(p−1) in the prime-power cases. For n_k=2·3^k, setting this last quantity equal to n_k either gives a≥2, p=3, a=k+1, or a=1, p=n_k+1 prime. Every odd node greater than 1 is a leaf because no cyclic unit group has odd order greater than 1. At a node 2q with q prime ≥5, a≥2 would force p=q and then q−1=2, impossible. The sole possible prime is instead p=2q+1. At the extra n_k branches with k≥1, q≡1 mod 3 and 2q+1 is composite. The exceptional 4 branch follows 5,11,23,47 and stops because 2·47+1=95. The n_0=2 step also permits the fourth-order group. This exhausts the reverse tree.
+
+**Check.** A totient sieve through n=500,000, applying the cyclic-unit test independently and recording first-hit depths, gives 45 entries and no deviations from the tree. The proof itself has no size cutoff.
+
+**Consequence for the proposed compiler.** Even a compiler allowed to use arbitrary finite multiplication tables cannot encode halting by eventual *triviality*: given its output, test whether it is cyclic, then use the spine and the explicitly specified branches. More sharply, if any natural-stabilization compiler exists, it can be converted into one whose accepting endpoint is always nontrivial: decide basin membership on the compiled seed and replace every seed in the basin by S_3, leaving every other seed unchanged. This does not decide whether an arbitrary finite group reaches a nontrivial complete group.
+
+**Two concrete comparisons.** Unlike the Recamán read-and-retain construction, reversing through the ternary spine cannot store a history: a branch address is erased in one forward step, and for depths ≥7 the entire level has either two states or four. The arithmetic switch is primality of 2·3^(d−2)+1, not a writable control bit. Among Fermat-prime seeds, only C_3 and C_5 reach 1: for any Fermat prime F≥17 its first successor has order F−1 divisible by 8, so its second successor is noncyclic and cannot later return to a cyclic group. This comparison does not require knowing how many Fermat primes exist.
