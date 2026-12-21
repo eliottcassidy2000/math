@@ -83,3 +83,7 @@ const G=P.slice();for(let k of [25,28,39,45]){
  if(a[0]!==b[0]||a[1].join()!==b[1].join())throw Error("split "+k);
 }
 ```
+
+## Why the earlier window cannot compete at any price
+
+The earlier candidate at 7 is not a reachable packing edge. The earliest legal four-gap initialization ends at offset 10, uniquely with `1243`. The entire initialization menu is `1243,1245,3432,3435,3453,3454`, ending at spans 10,12,12,15,15,16 respectively. Since span increases strictly, the local census at 7 contributes no full skeleton at any price. The late site has exact price threshold 2: with its price set to t the maximum at cutoff 39 is 226,492,416·max(1,t/2). Indeed the two rows (without/with the late site) have unit-price products 226,492,416 and 113,246,208. The unit-price row can equivalently be checked in the replay by setting the span-39 edge weight to one and augmenting the DP key by a bit denoting whether the edge has been used; collect the two maxima separately. At t=2, the maximizing length set is 173–204, since the with-site support 173–200 is contained in the without-site support.
