@@ -11,7 +11,7 @@ In particular b_i=x_i mod 2. This first surviving *normalized* digit is exactly 
 (D^d g)_i\bmod 2
 =\bigoplus_{j\subseteq_{\rm bits}(d+1)} b_{i+j}.
 ]
-Here j runs over binary submasks of d+1. The initial half-gap is the XOR of two adjacent b's. Absolute differences reduce to ordinary forward differences mod two, and Lucas's parity formula supplies the displayed support. The order is **d+1**, not d, because one difference already makes the gaps. For d=2^h−1 only the two tournament endpoint bits survive. For d=2^h−2 every even offset from 0 to 2^h−2 survives. Beyond the finite threshold p≥7 the identity uses no approximation and transfers every parity certificate to the identical labelled tournament-digit observer.
+Here j runs over binary submasks of d+1. The initial half-gap is the XOR of two adjacent b's. Absolute differences reduce to ordinary forward differences mod two, and Lucas's parity formula supplies the displayed support. The order is **d+1**, not d, because one difference already makes the gaps. For d=2^h−1 only the two tournament endpoint bits survive. For h≥2 and d=2^h−3 every even offset from 0 to 2^h−2 survives. Beyond the finite threshold p≥7 the identity uses no approximation and transfers every parity certificate to the identical labelled tournament-digit observer.
 
 ## Four digits keep the modular carry, not the comparison direction
 
@@ -25,7 +25,7 @@ There is an exact signed recurrence when the comparison direction is kept. If e_
 
 ## Global parity extension is a marked sparse sieve row
 
-For every odd m>1, the [co-prime two-cycle shelf](https://github.com/eliottcassidy2000/math/blob/4092d3beac3f6d9c220dc30091a406396aa53f49/research/erdos-a000568-four-bit-prime-doubles-coxeter-overlap.md) gives U(2m) mod 2 = phi(2m)/2 mod 2 for m≥7. Indeed all odd coprime splits contribute one and every other shelf vanishes mod two. As phi(2m)=phi(m), the bit is 1 precisely for m=q^a with q≡3 mod 4 prime. Thus the integer-index board naturally reads prime powers rather than consecutive prime adjacency. Removing the repeated prime powers changes O(sqrt X) entries through X: squares cost ≤sqrt X, and the exponents a≥3 cost O(X^(1/3)log X). For a fixed Pascal order t the change in that entire board is supported on the union of at most 2^popcount(t) translates of those changed entries. This is a direct finite-error transport bound, not a way to deduce adjacency or prove Gilbreath.
+For every odd m≥7, the [co-prime two-cycle shelf](https://github.com/eliottcassidy2000/math/blob/4092d3beac3f6d9c220dc30091a406396aa53f49/research/erdos-a000568-four-bit-prime-doubles-coxeter-overlap.md) gives U(2m) mod 2 = phi(2m)/2 mod 2 for m≥7. Indeed all odd coprime splits contribute one and every other shelf vanishes mod two. As phi(2m)=phi(m), the bit is 1 precisely for m=q^a with q≡3 mod 4 prime. Thus the integer-index board naturally reads prime powers rather than consecutive prime adjacency. Removing the repeated prime powers changes O(sqrt X) entries through X: squares cost ≤sqrt X, and the exponents a≥3 cost O(X^(1/3)log X). For a fixed Pascal order t the change in that entire board is supported on the union of at most 2^popcount(t) translates of those changed entries. This is a direct finite-error transport bound, not a way to deduce adjacency or prove Gilbreath.
 
 ## What this does not identify
 
