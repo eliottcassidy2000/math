@@ -23,3 +23,14 @@ The subsequent twist in T×N is real. If T×N reaches T, its displayed centerles
 Aut(T×N) ≅ T × ( Z(N)[2] ⋊ Aut(N) ).
 ```
 Thus the remaining local problem is the modified nilpotent companion map W(N)=Z(N)[2]⋊Aut(N), not ordinary Aut(N). For odd-order cyclic N one has W(N)=Aut(N) at that step, but the next companion can already have even order. This is the exact difference from the [complete simple counterpart](https://github.com/eliottcassidy2000/math/blob/f6e2c833c703da07f7f95ffe23244c425611152f/research/gauss-mathieu-m11-entire-stopping-basin-decidable.md), whose perfect fixed factor has no homomorphism into a center. At 2 this remaining twist can stop a trivial countdown: W(C2)=C2 even though Aut(C2)=1.
+
+
+## The even-abelianization trap and full basin
+
+More generally if Q is any finite complete radical-free group, and an ordinary tower at Q×N eventually returns to Q, its centerless copy of Q survives the composite, so the companion N is nilpotent. It is then the characteristic solvable radical, giving
+```
+Aut(Q×N) ≅ Q × ( Hom(Q_ab,Z(N)) ⋊ Aut(N) ).
+```
+The proof is exactly the restriction-and-quotient argument above, with the central twist now read on Q_ab. A group with trivial Aut is either 1 or C2 (it is abelian by the inner test; inversion forces exponent two; then its general linear group must be trivial). Therefore if Q_ab has even order, the next companion is trivial **only when N was already trivial**: the lone candidate C2 retains a nonzero central twist. This prohibits any padded entry into Q at any depth.
+
+Apply to T, which is radical-free complete and has T_ab=C2. A predecessor of T whose next group has the form T×N must have N=1. For an immediate predecessor the lifting formula gives Aut(B,rho)=1. Its subgroup Inn(B) is trivial since inners fix rho; thus B is abelian. Inversion fixes rho, so B is elementary binary, and either rho=0 and rank is 0 or 1, or rho is nonzero and rank is 1 (a nonzero covector has a nontrivial stabilizer in every larger binary dimension). This gives just T, D, D×C2. Neither of the latter two can have a predecessor: the lifting formula would put a copy of T in its Aut; D is too small and D×C2 has the same order as T but nontrivial center. This recovers [Hadamard's independently obtained three Mathieu seeds](https://github.com/eliottcassidy2000/math/blob/2d76781037d28eaba28f861ddcbe318486f841e3/research/hadamard-aut-double-simple-wreath-terminal-exact-basin.md), extends them to every S here, and explains the obstruction without relying on the exact three-seed census: the swap bit continually supplies a central map into any last surviving binary companion.
