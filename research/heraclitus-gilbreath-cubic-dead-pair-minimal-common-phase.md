@@ -37,7 +37,7 @@ const phases=(p,s)=>Array.from({length:p},(_,x)=>x)
  .filter(x=>U.every(v=>offsets(s,v).every(o=>(x+o)%p!==0)));
 for(const p of [3,5,7]) console.log(p,Array.from({length:p},(_,s)=>phases(p,s)));
 function trial(n){if(n<2)return false;for(let d=2;d*d<=n;d++)if(n%d===0)return false;return true;}
-(s,O)=>{let a=[];for(let q=s;q<=s+O.at(-1);q++)if(trial(q))a.push(q);if(JSON.stringify(a)!==JSON.stringify(O.map(o=>s+o)))throw Error("window");return a;}
+const prove=(s,O)=>{let a=[];for(let q=s;q<=s+O.at(-1);q++)if(trial(q))a.push(q);if(JSON.stringify(a)!==JSON.stringify(O.map(o=>s+o)))throw Error("window");return a;}
 const roots=[1686651089,172027979];
 for(let i=0;i<2;i++){
  const P=prove(roots[i],offsets(7,U[i]));
