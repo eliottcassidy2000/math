@@ -21,3 +21,15 @@ For +7, pairing the residual with the signs of u gives ||(7I−B0)u||₁≥5||u|
 For −8 put F equal to the number of marked entries with the wrong real sign. The magnitude of a correctly signed entry is at least one, and that of a wrong-sign entry at least four. The support edges connect marks of the same original shore. Pairing (8I+B0)u with the signs of u costs at least 900+30F minus 2 times the sum of endpoint magnitudes across wrong-sign edges, evaluated at the respective lower magnitudes 1 and 4. This evaluation is valid because after collecting coefficients each magnitude has coefficient 10−2d_opposite≥6. Each wrong-sign edge costs 10 at the lower magnitudes, and there are at most 2F of them. Hence ||(8I+B0)u||₁≥900+10F, so mass is at least **135 shares**. A wrong real sign raises this to at least 139 because ||u||₁≥93 and ||v||₁≥185. At mass 135 the only possibility is u=s and v=−5r for a signed nonnegative multiselector of pure sites with normalized degree two at every mark. The remaining exact requirement is (A+8I)r=2s+t. Its existence is not settled by the degree-two cover alone.
 
 These bounds distinguish a sparse mod-25 lift, a minimum integer mass, and global lift existence, which the visible real-plane decomposition does not decide.
+
+
+## The negative equality cover also fails
+
+At 135 shares, each selected pure site has selector magnitude 1 or 2 and each shore of selectors has weight 18. Let D_+ and D_- count magnitude-two sites, D their sum, and W be the sum of products of the magnitudes on **opposite-sign** edges among selected sites. Pairing (A+8I)r=2s+t with r yields rᵀAr=36−8(36+2D), so W≥126+8D by dropping all same-shore edges. But no two opposite-shore vertices have two common neighbors. If d_i is the total neighboring negative selector weight at positive site i, Cauchy gives
+[
+ W^2le (18+2D_+)\sum_i d_i^2
+ le (18+2D_+)\big(324+(17-D_+)(18+2D_-)\big).
+]
+The last bound expands the square: the diagonal contribution is at most (18−D_+)(18+2D_-) and the ordered off-diagonal contribution is at most 324−(18+2D_-). In particular the upper bound is at most (18+2D)(630+34D). The alleged lower bound squared exceeds it by at least 4536+144D−4D²>0 for 0≤D≤18, a contradiction.
+
+Thus unchanged marks need at least 190 exterior mass (the next multiple of ten after 180), giving 140 shares. A wrong sign already gives 139. If all signs are correct but a magnitude changes, the baseline lower-bound formula rises by at least 6·5=30, and in fact by 10·5=50 since there are no mixed-sign edges. The marked norm also rises by at least five, so the mass exceeds 139 in that case. **The uniform negative-leg mass floor is therefore 139**, not 135. The selected-cover obstruction uses the same four-cycle exclusion as the ambient Moore problem, not a mod-five determinant.
