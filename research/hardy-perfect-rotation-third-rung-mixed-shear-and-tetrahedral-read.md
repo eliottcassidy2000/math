@@ -29,4 +29,32 @@ Use the characteristic perfect core I of H. Its factor-permutation image is R=C_
 
 The central factor C of Aut(H) acts trivially on I: its automorphisms of H are central maps from the abelianization of H, and I is perfect. Therefore the slope character is already a character of J, with the same p-primary image. In particular b≥e−1. This argument does not need the entire J_ab, only the slope quotient certified by the triangular affine normalizer.
 
-At e=2 at least one conductor digit is forced in the unit kernel; at e≥3 the surviving center, if nontrivial, comes back with positive defect as well as losing at least e−1 orders of p in its size exponent. If b≥T this third rung is centerless, so the finite centerless tower theorem applies from that rung. The theorem does not prove b≥T or a repeated countdown. The concrete next calculation is whether b is exactly e−1 or whether hidden characters of J contribute further height. The case e=1 has C=U(Z/p^T), with a possible 2-primary shear, and is not covered by the odd cyclic formula above.
+At e=2 at least one conductor digit is forced in the unit kernel; at e≥3 the surviving center, if nontrivial, comes back with positive defect as well as losing at least e−1 orders of p in its size exponent. If b≥T this third rung is centerless, so the finite centerless tower theorem applies from that rung. The exact normalizer calculation below gives b=e−1. This is a fixed-depth calculation, not a repeated countdown. The case e=1 has C=U(Z/p^T), with a possible 2-primary shear, and is not covered by the odd cyclic formula above.
+
+## Exact normalizer: the two abelianization shores have the same height
+
+Put S=PSL_m(F_q), m=p^e, Ω=Out(S)=D⋊Λ where D=C_m is diagonal and Λ=C_f×C₂ is field and graph. Write θ:Ω→(Z/m)^× for the action on D; this is also the action used in the first-rung parameter description. Write B for the faithful image of H/Z(H) in Aut(I), where I=S^m. To check faithfulness, an automorphism of G centralizing I has trivial affine factor permutation and trivial uniform outer chart. Its exponent is then 1 modulo m and it lies in precisely the central group Z(H). The [first-rung parameters](https://github.com/eliottcassidy2000/math/blob/b5c32505b6ff40bb8332554de13fcc80e0299737/research/euler-perfect-rotation-full-next-abelianization.md) give
+```
+B/I = { (diag ω, r) : r(i)=θ(ω)i+d }, 
+H ≅ { (b,v) in B × (Z/p^(T+e))^× : slope(b)=v mod m }.
+```
+For the second formula, the map is restriction to I together with the unique exponent character. Its kernel is trivial, and every lift of a compatible exponent is obtained by multiplying by the central exponent maps. Every element of N=N_Aut(I)(B) preserves the slope, by the affine-normalizer argument above. Thus it lifts to Aut(H) by conjugating b and leaving v unchanged. Conversely restriction of any automorphism of H lies in N. Its kernel on I is exactly the central factor C: if it fixes I pointwise it acts trivially on H/Z(H), hence is a central automorphism of H, all of which constitute C by the second-rung calculation. The constructed lift fixes the p-abelianization exponent, so it is in the scalar-retraction kernel. This identifies J with N, not just with an unspecified subgroup of the normalizer.
+
+Work in Aut(I)/I=Ω^m⋊Sym(m). An element normalizing B/I has affine permutation σ(i)=ai+b. If its coordinates are ω_i, conjugating the unit translation produces a uniform quotient coordinate ω_i ω_(i−a)^−1, say κ. This κ has θ(κ)=1 and κ^m=1 by going round the cycle. The p-part of the minimal field chart maps injectively under θ, so such κ lies in D. Since a is a unit, the coordinates have the form
+```
+ω_i = k^i ω₀,    k∈D.
+```
+Conversely all these coordinates with every affine σ normalize B/I. Indeed conjugate (diag η,r) and write r'=σrσ⁻¹, with slope v=θ(η). Its new coordinate at i is k^i η' k^(−r'⁻¹ i), with η'=ω₀ηω₀⁻¹. Since η' acts on D by v, this is k^(i−v r'⁻¹ i)η', independent of i; its θ is still v. This proves the full normalizer formula.
+
+The parameters now have three odd-order directions that disappear in abelianization. Pure permutation inversion inverts both the geometric progression parameter k and the translation d. A uniform graph automorphism inverts the constant diagonal D. Their commutators therefore kill all three directions, and after killing them the independent uniform field/graph chart and affine slope commute. As I is perfect, the result is
+```
+J_ab ≅ (C_f × C₂) × (Z/p^e)^×,
+(J_ab)_p ≅ C_(p^(e−1)) × C_(p^(e−1)).
+```
+Thus b=d=e−1. The two equal rails are **independent**: the field chart need not equal the affine slope in the full normalizer; that equality was a defining condition of the embedded B, not a property of normalizing it. This distinction is another version of the paired tournament tiling seam: a compatibility equation can hold on the installed board while the ambient symmetry group has independent moves of the two faces.
+
+In particular the third actual center and its placement are now completely explicit for e≥2:
+```
+C_(p^(T−e+1)) → C_(p^(T−1))   by multiplication by p^(e−2)
+```
+in the unit factor of the third abelianization. This also determines the mixed-shear group V≅C_(p^(e−1))² in that step. The two-register normalizer carries real asymmetry, but no periodic reconstruction of the initial family is claimed.
