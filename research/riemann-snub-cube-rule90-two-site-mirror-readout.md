@@ -54,3 +54,15 @@ for(let seed=1;seed<2048;seed++){
 const ds=Array.from({length:6},(_,i)=>Math.min(...H.map(w=>pc(w&((1<<(18+i))-1)))));
 if(String(ds)!=="2,3,3,4,4,5")throw Error("distance");
 ```
+
+## Every nonzero difference is a cross-mirror difference
+
+This makes the lower bounds independent even of the choice of linear readout. On the even tape space use the two reciprocal eleven-dimensional constituents as coordinates in F_(2048)², aligned so shift acts by (z,z⁻¹) and Rule 90 acts by the same multiplier z+z⁻¹ on both. Its order is 2047 and both coordinates of the snub tape are nonzero, as in Hardy's clock proof. Thus the time orbit fills the nonzero points of a line over F_(2048). Rotations move that line through 23 distinct slopes, since the slope is multiplied by z^(-2). The opposite mirror has a disjoint set of 23 such lines by Hardy's disjoint-orbit proof.
+
+For any nonzero difference v, pick one permitted line from each family, with neither line containing v. The two lines are distinct and span the plane. Write v uniquely as the sum of vectors from the two lines. Both summands are nonzero, so they are an actual opposite-mirror pair. Hence for **any fixed binary linear bank**, the minimum distance between the two mirror transcripts is exactly the bank's minimum distance on all distinct even tapes (including distance zero if the bank has a kernel). This upgrades the explicit noisy witnesses above to a uniform lower-bound mechanism.
+
+### Gapped reads: counting reports instead of ticks
+
+At two distinct fixed probes with freely selected times, the exact total report budgets for no fault, one announced erasure, one wrong bit, and one wrong plus one erased bit are respectively **22, 24, 30, 32**, for whole-state or mirror-only recovery. This does not claim a time horizon for those schedules. The first eleven consecutive values at each probe give independent initial coordinates for its scalar recurrence. Time shifting cycles through all nonzero linear forms on those eleven bits: the recurrence multiplier is primitive, so its action on any nonzero form has orbit 2047. Every fixed report bank is a product code on these two independent eleven-bit states; its minimum distance is the lesser component distance.
+
+Per probe, the minimum lengths are 11 from dimension, 12 for distance two from the parity extension, and 15 for distance three from the binary Hamming sphere bound and the [15,11,3] Hamming code. Distance four needs 16: puncturing a shorter bank would give an impossible length-14 distance-three bank, and extending the Hamming code by parity attains length 16. All generator columns in these codes are selectable at actual ticks; the construction needs no repeated physical report. The cross-mirror difference theorem makes each of these lower bounds valid for the mirror bit alone.
