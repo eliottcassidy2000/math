@@ -12,6 +12,12 @@ The [ordered Pascal carrier and its square filtration](https://github.com/eliott
 
 In the last two rows the search covers all 33,554,432 carrier words per row. Complementing the parity-value table preserves the carrier (it adds the constant), preserves all proper high-degree constraints, and replaces the forced H by 1−H. Consequently *all* surviving words in these rows lift to genuinely Boolean tables, not just to sub-threshold nonnegative heights.
 
+### The surviving width-eight words use only outer sites
+
+An additional classification of the 96 survivors finds 48 with H=0 and 48 with H=1. By integer degree 0,1,2,3,4 the counts are 2,4,10,24,56. Each essential support is a union of an initial run of r sites and a terminal run of s sites, with r+s≤4. Every such support occurs. For an exact support of size m>0 the number of words is 2^m if all sites are on one end, and 2^(m−1) if both ends are represented. In particular all 96 are insensitive to any site not in the indicated outer runs. This last shape is an exact width-eight observation; it is not asserted at larger widths.
+
+To replay the classification, save the packed word z whenever the proper subsets pass, then for each surviving z mark index j as essential exactly when some bit at mask a differs from the bit at a xor 2^j. Check the cardinalities for the 15 supports, including the empty support. Group by maximum nonzero integer Newton coefficient order.
+
 ## Exact standalone JavaScript
 
 High-degree Newton coefficients are signed subset sums: intersect the packed truth table with each of its positive and negative masks and subtract population counts. Gray order changes only one packed generator between consecutive candidates. All arithmetic in the low-basis calculation and the parity transform is binary; the signed population-count differences are integer. No statistical sample or prime search enters.
