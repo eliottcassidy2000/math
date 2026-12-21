@@ -18,6 +18,6 @@ These bounds are nondecreasing in G, so they hold at H.
 
 ## Sufficiency
 
-Put c=h, b=ceil((H+3h)/2), a=H+2h. Then 2h≤b≤3h−1. Put ε=2b−H−3h, either zero or one. Directly v=ε, q=b−2h, r=3h−b≥1. Since q-r=ε+(H−2h), the difference w=|ε−q| is either r or r−1; in particular w+z=r. Therefore the formal score is b−ε−r=H. Set the main initial height to zero; its first update is a>0, then all four subtractions stay positive since their final value is H. This realizes the required branch at the minimal caps simultaneously.
+Put c=h, b=ceil((H+3h)/2), a=H+2h. Then 2h≤b≤3h. Put ε=2b−H−3h, either zero or one. Directly v=ε, q=b−2h, r=3h−b≥0. Since q-r=ε+(H−2h), the difference w=|ε−q| is either r or r−1 (if r=0 it is zero); in particular w+z=r. Therefore the formal score is b−ε−r=H. Set the main initial height to zero; its first update is a>0, then all four subtractions stay positive since their final value is H. This realizes the required branch at the minimal caps simultaneously.
 
 The stronger information is local: having two consecutive zero caps can still support nonzero resets; the exact synchronization is not captured by a single ancestor or by the four-tick one-pulse representation.
