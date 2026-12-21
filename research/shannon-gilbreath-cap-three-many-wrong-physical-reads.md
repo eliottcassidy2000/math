@@ -28,3 +28,7 @@ A fixed bank consisting of every nonempty query subset S of size ≤t suffices t
 In the top-error case 2e=2^t−2, the fixed bound is sharp: for each t-set C its physical word differs from the label ∅ on exactly the 2^t−1 nonempty subsets of C. Every such site must be read to leave distance ≥2e+1. Taking the union about all t-sets forces every query degree 1 through t. For intermediate e the stated fixed budget is sufficient but not claimed optimal, and adaptivity has its own open frontier.
 
 These are exact information-budget statements for the cap-three single-spike model, not an assertion of prime-gap independence or a proof of Gilbreath.
+
+## Errors and announced erasures together
+
+For e wrong reports and s announced erasures, the same full-word argument replaces 2e by d=2e+s (the usual mixed distance requirement d+1; an adversary can erase s distinguishing sites and split the rest between lies). Let t=ceil(log₂(d+1)), for d≥1, and h≥3t. If d=2^t−1, the optimal bank is exactly all |C|≥t, with no extra tiny label: τ=2^t−d=1, all smaller labels conflict with their t-supersets, and the upper-shadow proof applies. Otherwise τ≥2, the optimal count is 1+Σ_{c≥t} binom(h,c), as above. The tiny-label distance bound still holds because d≥2^{t−1}, so any two of them have distance ≤2^{t−1}−2≤d. Hence announced erasure at the end of a dyadic error band removes the last extra label before the next band. This is a precise integer plateau boundary for the robust survival count.
