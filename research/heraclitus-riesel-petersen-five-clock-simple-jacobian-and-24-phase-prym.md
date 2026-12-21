@@ -1,6 +1,6 @@
 # The marked Riesel surfaces have different elliptic content
 
-This applies a homology and Jacobian reading to the [two 24-phase rotations and their signed quotients](https://github.com/eliottcassidy2000/math/blob/f717485f397ee42fd9c0811b4d3b70a12337300f/research/fermat-riesel-24-phase-optimal-rotations.md). It also continues the [tournament–Petersen two-mark cover](https://github.com/eliottcassidy2000/math/commit/41aacd20f46b829f22d1095b0b4eccb34c065e7c) and the [phase-topology spectrum](https://github.com/eliottcassidy2000/math/commit/feb9f874cb8f169a2e747e59ecec24b7e24fdcb2). The branched and free covers below are different. None of the graphs or their surfaces asserts an arithmetic Riesel covering or a Moore-57 obstruction.
+This applies a homology and Jacobian reading to the [two 24-phase rotations and their signed quotients](https://github.com/eliottcassidy2000/math/blob/f717485f397ee42fd9c0811b4d3b70a12337300f/research/fermat-riesel-24-crossings-genus-signed-phase-cube.md). It also continues the [tournament–Petersen two-mark cover](https://github.com/eliottcassidy2000/math/commit/41aacd20f46b829f22d1095b0b4eccb34c065e7c) and the [phase-topology spectrum](https://github.com/eliottcassidy2000/math/commit/feb9f874cb8f169a2e747e59ecec24b7e24fdcb2). The branched and free covers below are different. None of the graphs or their surfaces asserts an arithmetic Riesel covering or a Moore-57 obstruction.
 
 ## The marked 3→5 transition: the first nonzero Jacobian is not elliptic
 
