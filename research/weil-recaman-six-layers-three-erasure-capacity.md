@@ -3,9 +3,9 @@
 Extend [the five-layer exact table](nemenyi-recaman-packed-layers-three-erasure-k5-exact.md) and [the balanced Vandermonde bank](cauchy-recaman-packed-tournament-many-erasure-sharp-rank.md). With six layers the generator capacity after any three erasures is:
 ```
 p:                 3    5    7    11   13   ≥17
-generator rank:    5  5–6    6     6    6     7
+generator rank:    5    6    6     6    6     7
 ```
-The entry at p=5 is a lower–upper bracket, not a claimed exclusion.
+All odd prime fields are covered. At 5, a triangle push alters three edge vectors while preserving all layer balances; searching these pushes yielded the verified witness.
 
 Orient K₆ from smaller to larger vertex and let U be its ten-dimensional cycle space. Removing any three edges leaves it connected, so projection q_D:U→F_p³ on the erased set is onto. A transmitted map with kernel W works exactly when q_D(W)=F_p³ for every such D: subtract a kernel element to clear the erased coordinates. In a basis of W, the fifteen edge rows must therefore form projective points with no three collinear.
 
@@ -18,7 +18,7 @@ from itertools import product, combinations
 E = list(combinations(range(6), 2))
 banks = {
     3: [[1,2,2,0,0],[0,1,0,2,0],[0,1,2,0,1],[0,1,2,1,2],[2,1,0,0,0],[1,0,0,0,2],[0,2,0,1,2],[1,2,2,2,0],[2,1,0,0,2],[0,2,2,1,2],[0,0,2,0,1],[1,2,2,1,2],[2,1,0,1,2],[1,1,1,1,0],[0,1,0,1,2]],
-    5: [[2,1,1,1,0],[1,3,4,2,1],[1,1,2,2,4],[1,1,1,4,0],[0,4,2,1,0],[4,3,2,0,0],[1,2,0,4,4],[3,3,1,4,1],[4,3,3,3,0],[0,1,4,2,0],[1,1,3,1,4],[4,4,4,4,2],[3,4,4,0,4],[4,0,2,3,4],[3,4,4,4,4]],
+    5: [[4,1,4,1],[4,3,0,3],[2,1,1,0],[4,0,0,0],[1,0,0,1],[1,1,3,0],[4,2,2,1],[3,1,0,0],[1,2,4,0],[4,1,1,1],[4,4,0,3],[2,4,2,4],[2,0,1,4],[3,4,3,3],[3,0,1,2]],
     7: [[1,2,5,0],[6,3,5,2],[1,3,5,1],[2,4,2,2],[4,2,4,2],[5,0,2,6],[5,1,3,2],[1,6,0,4],[4,2,0,2],[4,1,6,3],[5,4,3,3],[2,5,5,2],[0,6,2,6],[3,6,5,0],[1,6,0,1]],
     11: [[7,5,3,3],[3,9,3,8],[0,3,4,6],[6,8,5,5],[6,8,7,0],[0,6,10,9],[8,0,7,2],[2,3,8,7],[8,7,0,7],[7,0,7,5],[9,8,6,4],[9,7,0,8],[9,4,7,3],[6,10,0,10],[4,1,4,8]],
     13: [[3,11,3,3],[5,4,9,6],[11,12,2,4],[4,2,4,8],[3,10,8,5],[0,12,7,1],[10,8,4,4],[1,5,3,10],[5,12,2,1],[6,9,6,8],[1,3,11,10],[11,4,12,2],[7,0,7,8],[7,3,5,8],[0,10,12,10]],
