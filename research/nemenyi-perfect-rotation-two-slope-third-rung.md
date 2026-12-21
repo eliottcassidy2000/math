@@ -1,0 +1,48 @@
+# The rotating seam splits, then produces two independent shear registers
+
+This continues the [first-rung exponent read](https://github.com/eliottcassidy2000/math/blob/dbe28a26c4cf39d744dea3a41df84365b1115ac5/research/automorphism-tower-perfect-rotation-exponent-character-and-defect-countdown.md), the [full first abelianization](https://github.com/eliottcassidy2000/math/blob/b5c32505b6ff40bb8332554de13fcc80e0299737/research/euler-perfect-rotation-full-next-abelianization.md), and the [second-rung central split](https://github.com/eliottcassidy2000/math/blob/89389f9929d6d5bca0c87da350fb688fd3cecfbc/research/automorphism-tower-perfect-rotation-second-center-splits.md). Assume their minimal field choice: odd p, m=p^e, T≥e≥1, q=ℓ^d, d=ord_m(ℓ), v_p(d)=e−1. Write H=Aut G, K=Aut H=C×J with Z(J)=1, and let U_m be the units modulo m. The new calculation is
+```
+J_ab ≅ C_d × C_2 × U_m.
+```
+In particular the p-part is **two** independent C_(p^(e−1)) factors, not just the field slope that had been tied to the exponent read. For e≥2 the exact next center is C_(p^(T−e+1)), and this center splits at e=2 but **not** at e>2.
+
+## 1. The complementary group is a normalizer, not a guessed extra factor
+
+Write S=PSL_m(F_q), I=Inn(P)≅S^m. It is the perfect residual of H and is characteristic. Put Ω=Out(S)=D⋊(C_d×C_2), D≅C_m; θ:Ω→U_m is the action on D, namely multiplication by ℓ and inversion for field and graph generators, respectively. The same θ is the action on the original glued center. In particular the kernel of θ on C_d×C_2 has order at most two, since θ is injective on C_d.
+
+Let B be the conjugation image of H on I. The kernel is Z(H): in the first-rung description, acting trivially on I requires trivial factor transport and trivial coordinates on the simple factors, hence only the power maps fixing the core with exponent 1 mod m remain. More explicitly, modulo I, B consists of uniform outer charts ω and affine factor permutations with offset a and slope θ(ω). The full exponent v recovers H as the pullback
+```
+H = {(b,v) in B × U_(p^(T+e)) : slope(b) = v mod m}.
+```
+Indeed the first-rung description gives all compatible outer parameters; I supplies all inner coordinates and the kernel of the exponent reduction supplies precisely the lost central maps.
+
+Restriction Aut(H)→Aut(I) has image in N = N_Aut(I)(B). Its kernel is exactly Z(Aut H): restriction equal to the identity forces an automorphism to fix the image B pointwise, hence it is a central automorphism of H; all such automorphisms are central in Aut H by the second-rung calculation. The converse follows there as well (or by perfection of I). Every n∈N preserves slope: the factor-permutation image of B has characteristic translation subgroup as its derived group, since it contains slope −1. Its normalizer is affine, and affine conjugation preserves slope. Thus (b,v) ↦ (nbn⁻¹,v) is an actual lift to Aut H, whose restriction to I is n. Therefore J≅N.
+
+## 2. The fourth operation is a finite difference on the cycle
+
+Modulo I, write n as a tuple w_i∈Ω indexed by target sites i∈Z/m, and an affine permutation σ. An affine permutation, on its own, normalizes B: it conjugates affine permutations without changing their slope and preserves uniform outer labels. It suffices to determine the allowed tuples w with σ=id.
+
+Conjugating translation by 1 forces w_(i+1)w_i⁻¹=κ independent of i, so w_i=κ^i w_0 and κ^m=1. Conjugating the uniform diagonal chart group D, whose slope is 1, then requires κ to commute with w_0 D w_0⁻¹=D. The centralizer of D in Ω projects into the at-most-two-element kernel of θ, so the odd-order κ lies in D. These constraints suffice: for a uniform chart ω of slope v=θ(ω), put c=w_0ωw_0⁻¹. For every i we have
+```
+w_(vi) ω w_i⁻¹ = κ^(vi) c κ^(−i) = c
+```
+because c acts on D by multiplication by v. An offset only contributes a constant κ-power to this calculation. Thus all (κ,w_0,σ) occur, and there are no other tuples.
+
+This is one precise model of the older {+,×,^} triangle and {f,+,×,g} completion, not an identification with a Euclidean norm. Site translation adds a, slopes multiply, and transport powers κ^i integrate repeated steps. The two extra maps are f(w)_i=w_(i+1)w_i⁻¹ and g(κ,w_0)_i=κ^i w_0. The former forgets the constant mark; the latter recovers the whole chart when that mark is supplied. In diagonal coordinates, d_(i+1)−d_i=k. On the order-three cycle the two marked flank reads are d+k,d−k, exactly the sum/difference coordinates used in the archived [Petersen/K₃,₃ Pythagorean graph dictionary](https://github.com/eliottcassidy2000/math/blob/04c5cd934c8ca8ad7bcfe27aadf7c09a2f69d6b0/05-knowledge/results/graph_pythagorean_20261018_synthesis.md#3-exact-graph-operations-connecting-all-three-objects). A uniform chart or a slope alone misses k; this is not a new Pythagorean equation.
+
+There is a surjective homomorphism N/I → C_d×C_2×U_m: take the uniform outer label modulo D and the affine slope independently. The kernel is generated by the gradient D, the constant D and translations. A constant graph involution separately inverts the first two, and a pure factor permutation of slope −1 inverts translations. Since these three cyclic groups have odd order, each is in the commutator group. I is perfect, so the displayed quotient is all of J_ab.
+
+## 3. Honest third rung: two mixed shears and a new split threshold
+
+For any finite abelian C and centerless J, the center of C×J is characteristic and its quotient is J. Every automorphism therefore has the triangular form
+```
+(c,j) ↦ (u(c)+h(j), ψ(j)),
+u∈Aut C, ψ∈Aut J, h∈Hom(J_ab,C).
+```
+Each choice is invertible. If e≥2, C=C_(p^T) and the normal additive shear group is exactly C_(p^(e−1))². The scalar −1 inverts all shears, so none belongs to the next center and all belong to the derived group. Also Aut J is centerless: an automorphism commuting with Inn J fixes J pointwise when Z(J)=1. Consequently the center of Aut(C×J) is exactly the units on C acting trivially on the two shear coordinates, i.e. u≡1 mod p^(e−1). This has order p^(T−e+1). This center acts trivially on J and is embedded in the cyclic group U_(p^T) of scalar maps.
+
+For e=2 it is the entire Sylow p-subgroup of that scalar group, so its scalar projection is a retraction and the center splits. For e>2, a retraction would restrict to a retraction of the cyclic scalar p-group onto its nontrivial proper subgroup, which is impossible. At e=1, J_ab has no p-part at all. The p-part C_(p^(T−1)) of C=U_(p^T) therefore has no cross shear, and its automorphism group splits off at the third rung (trivial when T=1). This last assertion is about that factor only, not the whole e=1 center.
+
+Example: p=3, ℓ=2, e=T=2 gives J_ab with 3-part C_3², nine shears, and a split third center of order 3. At e=T=3 the third center still has order 3, but there are 81 shears and the center no longer splits. So equal later center order does not mean equal behavior. This does not construct a repeated countdown or a halting compiler.
+
+Checks of the tuple normalizer: for m=3, Ω with d=2, all 1,728 tuples tested against conjugation of translation and generators of the charts; exactly 36 pass. At m=9, d=6, testing all 11,664 possible starts and gradients after imposing the translation recurrence gives 972 passing tuples. Including the affine permutations gives outer normalizer sizes 216 and 52,488, respectively. The full-group conclusions are from the proof, not a finite census of their multiplication tables.
