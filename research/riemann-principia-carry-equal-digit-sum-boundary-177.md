@@ -30,3 +30,24 @@ A shortest path, read from the right after the initial 0, is
 -4,-7,-9,-11,-13,-14,-15,-16,-17,-17,-17,-17,-10,-4,1,4,7,9,11,13,14,15,16,17
 ```
 The last 17 is not included in the sum s.
+
+## Opposite boundary: the moment stays 32, but first depth becomes 12
+
+Reverse the digit names and exchange 64 and 81 in the recurrence. Then d_i=81u_i−64u_(i−1), the right boundary is again zero, and matching digit sums requires 17s=64v at the left boundary v, with s the sum of the interior states. Before moment 32, |d|<64 prevents even the first walk away from 0. At moment 32, once a positive state is reached it cannot go to 0 or a negative state (the required digit would exceed 64), and sign symmetry permits nonnegative states throughout. The shortest accepted path from the right is
+```
+1,2,2,3,4,5,6,7,9,11,14,17
+```
+after the initial 0, with s=64 before the final boundary v=17. Exact recurrence replay:
+```python
+Q = {(0,0)}
+for l in range(1,13):
+    hit = False
+    R = set()
+    for u,s in Q:
+        for v in range(max(0, (81*u-64+63)//64), (81*u+64)//64+1):
+            hit |= v>0 and 17*s==64*v
+            R.add((v,s+v))
+    assert hit == (l==12)
+    Q = R
+```
+So the equal-sum mark delays the first 64-adic boundary in *depth* but not in *moment*, unlike the 81-adic boundary where it changes both.
