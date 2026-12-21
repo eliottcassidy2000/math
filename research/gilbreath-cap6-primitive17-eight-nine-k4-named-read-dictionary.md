@@ -60,8 +60,6 @@ const words=g.paths.map(a=>a.map(i=>all[i].E[0])).sort((a,b)=>a.join().localeCom
 const A=words.filter(w=>w[0]===4),B=words.filter(w=>w[0]===6),Q=[4,7,10,19,21,25,27];
 const sets=words.map(w=>{let s=0,a=new Set;for(let x of w){s+=x;a.add(s)}if(s!==39)throw Error("span");return a});
 const code=sets.map(s=>Q.map(x=>+s.has(x)).join(""));
-const want=["1111110","1111101","1110111","1101110","1101011","1100111","1001110","1001011","1000111","0111110","0111101","0110111","0110111","0101011","0011110","0011101","0011011"];
-// Direct evaluation, rather than the order of the rows, defines the expected code.
 let dif=[];for(let i=0;i<code.length;i++)for(let j=i+1;j<code.length;j++)dif.push(Q.filter((_,k)=>code[i][k]!==code[j][k]));
 let minimal=[];for(let d of dif.sort((a,b)=>a.length-b.length))if(!minimal.some(x=>x.every(y=>d.includes(y))))minimal.push(d);
 if(A.length!==9||B.length!==8||new Set(code).size!==17||minimal.map(x=>x.join()).sort().join(";")!==["4","7","10","19,21","19,25","19,27","21,25","21,27","25,27"].sort().join(";"))throw Error("address");
