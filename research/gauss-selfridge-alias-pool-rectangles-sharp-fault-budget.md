@@ -47,3 +47,13 @@ for(let need=1;need<=3;need++){
 ```
 
 These are finite named-board results, not a theorem about unrestricted covering primes or about the smallest Sierpiński number.
+
+## Exact feedback budget: six with one wrong and one erased
+
+Use row shores A={0,1} and B={2,3} and the four column pairs (0,1),(2,3),(4,5),(7,8). There is an additional identity: **the four rectangle queries on the same shore are four disjoint copies of one logical question**, simultaneously for all 29 aliases and the true cover. With the alias order in the replay, the four OR masks on A are all 520089087 and on B all 31383487. Their OR is 536870911 (all 29 aliases). Thus two logical bits encode the test: the cover has (0,0) and no false alias does. Any differing rectangle still costs four raw locations; the copies are separate physical observations.
+
+For no wrong replies, two successful reads (one from either shore) detect coverage, and s erasures add exactly s attempts for 0<=s<=3. The lower bound is to erase the first s attempts and use the clean two-read lower bound. Four physical copies per shore suffice.
+
+With one wrong reply and no erasures, **five adaptive reads are necessary and sufficient**. On the all-zero transcript every alias must differ at least twice, so each row is touched at least twice. A four-read scheme would touch every row exactly twice. The final query touches at least one row, and a one-row alias in that row must answer positively both times that row is touched. Change only the fourth answer of the all-zero transcript to positive. The same three earlier queries occur, and the resulting transcript is compatible both with the cover (the fourth answer is the lie) and with that alias (its earlier positive answer was flipped). Thus four is impossible. For the upper bound read shore A twice; two ones prove noncover, two zeros certify A=0, and disagreement spends the lie so a third A and one B decide. In the two-zero case take a majority of three B reports.
+
+With one wrong reply and one erasure, **six adaptive reads are necessary and sufficient**: erase the first query for the lower bound, and skip the single erased attempt in the five-read strategy for the upper bound. Each shore has up to three successful attempts plus the erased one, within its four-copy budget. These are optimal feedback budgets for the entire rectangle class above, not just for the displayed eight rectangles. The 4-hole alias also blocks 2e+s>=4 adaptively: on a common transcript of that alias and the cover, each disjoint distinguishing query consumes a new dark phase, and at most four such responses can be split into the two lie budgets and the shared erasures.
