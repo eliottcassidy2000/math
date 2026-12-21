@@ -38,3 +38,36 @@ assert (M[3,2]&M[5,1]&M[7,5]&M[11,9]&M[13,9]).bit_count()==295
 ```
 
 For a Dickson realization, additional small primes can merely be aligned to missed classes as in the original proof. The CRT cover outside the surviving offsets is unconditional; actual simultaneous primality of the 128 unscaled blocks is conditional. Nothing here tests the leading Gilbreath wall.
+
+## Full cover with no guard above 479
+
+[Shannon's bound 541](https://github.com/eliottcassidy2000/math/blob/3b34a30f3776b16bac673ac655ba87e6cd3c4043/research/shannon-gilbreath-128-unscaled-common-phase-541-guards.md) additionally shares phases through 23. If common phases are required through 13, not through 23, the optimal 13-wheel phase above extends to a complete cover by 479 for the (78,132) palette. The next primes choose their best local residue with a deterministic seed breaking ties. This is a certificate of an upper bound, not an optimality claim for 479, and says nothing about a shared-phase-through-23 requirement at that cutoff. For clarity 479 is a prime cutoff, not the number of primes used.
+
+```python
+from math import isqrt
+seeds = [116,151,271,120,157,189,209,137,244,210,237,266,282,297,289,213,65,129,289,95,107,115,219,271,289,256,231,251,52,109,215,273,77,221,297,297,205,299,85,135,103,297,115,52,122,253,105,279,239,227,272,132,167,176,56,150,191,185,247,217,2,160,136,187,238,156,137,137,237,291,250,272,42,163,267,276,127,12,256,72,131,26,13,195,11,224,243,294,203,264,280,288,127,90,208,7,158,106,281,257,132,295,192,293,293,226,257,31,158,0,285,259,103,298,281,196,282,187,125,136,230,209,176,9,274,206,114,74]
+assert len(seeds)==128 and min(seeds)>=0
+P=[p for p in range(17,480) if all(p%d for d in range(2,isqrt(p)+1))]
+base=[j for j in range(775)
+      if all(2*j%p!=r for p,r in zip((3,5,7,11,13),(2,1,5,9,9)))]
+last=[]
+for w,seed in enumerate(seeds):
+    A={774,*range(0,736,105),*(105*j+(66 if (w>>j)&1 else 39) for j in range(7))}
+    assert A<=set(base)
+    U=[u for u in base if u not in A]
+    x=seed+1
+    for p in P:
+        F={a%p for a in A}
+        C=[0]*p
+        for u in U: C[u%p]+=1
+        h=max(C[r] for r in range(p) if r not in F)
+        rr=[r for r in range(p) if r not in F and C[r]==h]
+        x=(1664525*x+1013904223)%(1<<32)
+        r=rr[x%len(rr)]
+        U=[u for u in U if u%p!=r]
+        if not U:
+            last.append(p)
+            break
+    assert not U
+assert max(last)==479
+```
