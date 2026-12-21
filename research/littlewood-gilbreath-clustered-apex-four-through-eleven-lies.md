@@ -28,3 +28,37 @@ An extra edge can pay for two of the two-vertex fringe cuts only by joining thei
 For the upper bound use all forced edges, all matched fringe-fringe edges, and all unmatched fringe spokes. Consider any target-changing cut. If it is odd in at least three clusters, their forced lower bounds already suffice. Otherwise only one cluster is odd. If it has k forced edges crossing, stop. If it has k-1, one of its optional fringe spokes would cross by the local proof. If installed, that finishes. Otherwise the fringe has a matched edge. Either that edge crosses or the other cluster's matched fringe is also on the side away from the root. In the latter case its forced path fringe--terminal--root contributes a crossing from outside the odd cluster. Thus every target-changing cut has at least k selected edges, and the bank corrects h lies by disjoint Hamming balls. This proof need not decode the eight clusters individually.
 
 The boundary h=12 is different: for closest clusters the ordinary support intervals may now overlap, invalidating the private-fringe argument. A global cut calculation is then needed.
+
+
+## Eight-terminal replay: twelve through forty-three lies
+
+The boundary at twelve can be crossed by regrouping. The four new groups have shape T={0,1,8,9,32,33,40,41}; consecutive group starts differ by 128,1920,128. Their ordinary neighborhoods are disjoint for h<=43. Each of their two exterior fringes again has forced degree one. The same exact fringe lower bound and cut-based upper bound therefore apply if the local odd cut minima are respectively 2h before and 2h+1 after adding both fringe spokes. These are checked by enumerating just the 128 odd subsets S of T for each span. The root side is fixed to zero. Minimize over every ordinary endpoint separately: if it has neighbor mask B in T, its cost is min(|B intersect S|,|B minus S|). The added exterior spoke increases this minimum by one exactly when its unique terminal neighbor belongs to S. Direct terminal pairs crossing S and the terminal spokes contribute their own counts. This is an exact finite reduction, not sampling. With two inter-group matches starting at h=29, the counts include **760 at h=12, 1704 at h=27, 1830 at h=29, 1998 at h=32, and 2678 at h=43**. The next span has overlapping eight-terminal neighborhoods.
+
+```javascript
+const T=[0,1,8,9,32,33,40,41], pc=Array(256).fill(0);
+for(let s=1;s<256;s++) pc[s]=pc[s>>1]+(s&1);
+for(let h=12;h<=43;h++){
+  const E=new Set(), nbr=new Map(), cross=[];
+  for(let i=0;i<8;i++) for(let v=T[i]-h;v<=T[i]+h;v++) if(v!==T[i]){
+    const key=[T[i],v].sort((a,b)=>a-b).join(",");
+    if(E.has(key))continue;
+    E.add(key);
+    const j=T.indexOf(v);
+    if(j>=0)cross.push([i,j]);
+    else nbr.set(v,(nbr.get(v)??0)|(1<<i));
+  }
+  if(nbr.get(-h)!==1 || nbr.get(41+h)!==128)throw Error("fringe");
+  let pre=Infinity,post=Infinity;
+  for(let s=1;s<256;s++)if(pc[s]&1){
+    let c=pc[s];
+    for(const [i,j] of cross)c+=((s>>i)^(s>>j))&1;
+    for(const B of nbr.values())c+=Math.min(pc[B&s],pc[B&~s]);
+    pre=Math.min(pre,c);
+    post=Math.min(post,c+(s&1)+(s>>7));
+  }
+  if(pre!==2*h || post!==2*h+1)throw Error("cut");
+  // Four groups, eight terminal spokes and two fringe spokes per group.
+  // Two of the inter-group fringe gaps 87-2h first fit at h=29.
+  console.log(h,4*(E.size+10)-(h>=29?2:0));
+}
+```
