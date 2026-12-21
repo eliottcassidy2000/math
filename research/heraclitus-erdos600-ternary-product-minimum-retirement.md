@@ -1,0 +1,17 @@
+# Erdős 600: the exact first retirement size in a ternary-product host
+
+Continue the [same-order page-clone ledger](https://github.com/eliottcassidy2000/math/blob/12605ae97fc47ff1d7dac4500bb9c981d987e859/research/erdos600_adjacent_donor_full_clone_ledger_20261213.md) and the [previous order-shift priority certificate](https://github.com/eliottcassidy2000/math/blob/c7c8fb9d6f473f4956efdcc80b73c74049dad5c9/research/heraclitus-erdos600-fixed-order-priority-exact-rebate.md). Here there is an exact same-order switch, but for a specific family, not for arbitrary extremal hosts.
+
+Use the Hamming graph H(d,3) on words in {0,1,2}^d: adjacent words differ in one coordinate. Each edge belongs to exactly one triangle, its coordinate line. Retire a set R, replace each retained vertex by one or two independent copies, and keep all available original edges as complete bipartite edges between the corresponding fibers. If the output has no untriangulated edge then every coordinate line meets R in 0,2, or 3 points, never one. Indeed a line with one retired vertex leaves the other two joined but removes their sole possible page. No clone can help: any new triangle projects to the original line. Conversely the condition suffices: across a surviving line the third fiber has one or two copies, so every remaining edge has one or two pages.
+
+## Exact first nonzero retirement
+
+A nonempty R with no coordinate-line singleton has size at least 2^d, with equality if and only if R is a product of two-element coordinate sets. This is exact even if there is no bound on the size of the clone batches. Proof by induction: split the retired set by the last coordinate. Each nonempty section has the same no-singleton condition in d−1 coordinates; and a single nonempty section alone would give a vertical singleton. Hence size at least 2·2^(d−1). Equality forces exactly two sections, both minimum. For any projection present in one section its vertical line must also meet the other section, so the two sections coincide. Apply the induction hypothesis. For d=1 the claim is the direct no-singleton rule on a line.
+
+For d≥2 there are at least 2^d survivors, so a same-order cap-two graph with exactly this many retirements is possible by choosing equally many distinct survivors to double. This is an exact lower bound on the first nontrivial move of the **complete-fiber** type. It is not a lower bound for a partial edge repair.
+
+## A positive same-order gain at that first move
+
+Take R={0,1}^d and write k=2^d. The original vertices all have degree 2d and R induces a binary d-cube. Retiring it loses exactly 2dk−dk/2=3dk/2 edges. A retained word with exactly one occurrence of 2 loses two neighbors; a word with at least two loses none.
+
+For d≥3, double the k−1 words of {1,2}^d other than 1^d and also the word (0,2,2,1,…,1). The sum of survivor degrees on those k sites is 2dk−2d, since exactly d of them have exactly one 2. Their induced edges are the binary d-cube with a vertex removed (dk/2−d edges), plus two edges to the added site. The doubled fibers therefore add exactly (2dk−2d)+(dk/2−d+2) edges. Net gain is **dk−3d+2** at the same order 3^d. All books remain cap two by the preceding criterion. In particular the first retirement scale is exponential in d, and even that first admissible packet has a gain comparable to dk. H(d,3) is sparse, so neither statement controls the extremal density gap in #600.
