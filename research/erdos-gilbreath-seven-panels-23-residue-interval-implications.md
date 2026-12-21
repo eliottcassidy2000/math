@@ -71,3 +71,23 @@ console.log({marks,counts});
 ```
 
 This is a finite certificate from bands, parities and a sparse residue bank. It does not imply eventual renewal on the leading prime-2 wall.
+
+
+## Fourteen reads suffice when only the apices matter
+
+Dropping the requirement to recover the old trace, we removed nine reads from the interval bank. The following is a direct finite witness (upper bound only) for the seven apices. The counts allow all band-compatible tapes satisfying the selected residues and avoiding 0 mod 3 at every indexed site. In particular we did not hold any earlier marks fixed.
+
+```js
+const sparse=new Set([8849,1446113,1446239,1446281,1446311,1446437,1551551,1551577,1551601,1551617,1551647,1551661,1551731,1551853]);
+const checkSparse=[];
+for(const {Q,bands,raw} of panels){
+ const pin=Q.map(q=>sparse.has(q)?q%3:0), a=[], y=apex(raw);let c=0;
+ function go(i,r){
+  if(!r||(pin[i]&&pin[i]!==r))return;
+  if(i===bands.length){++c;if(apex(a)!==y)throw Error("apex differs");return;}
+  for(const x of [bands[i],bands[i]+2]){a[i]=x;go(i+1,(r+2*x)%3);}
+ }
+ go(0,1);go(0,2);checkSparse.push(c);
+}
+if(checkSparse.join()!=="1350,1350,5178,2589,1337,7650,6800")throw Error("sparse counts");
+```
