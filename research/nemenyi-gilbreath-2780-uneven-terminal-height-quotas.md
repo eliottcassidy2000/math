@@ -16,6 +16,10 @@ The tested 118-layer schedule is [Littlewood's uneven optimistic candidate](./li
 
 At the new normalized apex the readout is **1 XOR the parities of appended gaps 1498, 1500, 1754, 1756, 2522, 2524, 2778 and 2780**. Lucas' rule selects just those eight append positions. The fixed 1 is evaluated from the original half-gap tape. This is distinct from the original prime-2 wall, which needs zero reads.
 
+## The actual order sensitivity
+
+Reversing the identical multiset (34 of 96, then 13 of 95, then 71 of 52) certifies **2,713**, not 2,780. Its last finished depth is 4,689,991. The two schedules have the same 16,498 first-column depth, but by column 1,024 the reverse order is already 73,982 ticks later. This is a fixed prime-derived example where reordering quotas changes the proof, as opposed to the small synthetic example where the preferred ordering reverses. Invoke the replay with `-118` for the reverse plan. Other near-uniform ascending/descending widths tested on the same tape: 48 layers 2,611/2,608; 64 layers 2,693/2,693; 72 layers 2,717/2,716; 80 layers 2,734/2,732; 112 layers 2,773/2,771.
+
 ## Column-major packed replay
 
 Compile with a standard C++17 compiler and run with arguments `-32 118`. The first case reproduces the complete frontier of [the 32-layer baseline](./littlewood-gilbreath-2450-terminal-gaps-32-layers.md). The replay uses the same deterministic Pascal charge oracle but visits all height layers at one column before advancing to the next column. This permits reuse of one parity tape, packed as uint64 words. Going one column right is the *exclusive prefix XOR* in time. Six shift-and-XOR steps per word, plus the previous word's last prefix bit, give the entire next tape. Since this merely changes the order of independent cells of the same north-west dependency ledger, the deadlines do not change.
@@ -101,6 +105,7 @@ int main(int argc,char**argv){
   if(s==118){q.assign(71,52);q.insert(q.end(),13,95);q.insert(q.end(),34,96);}
   if(descending)reverse(q.begin(),q.end());
   auto z=run(v,q);
+  if(s==118&&descending)assert(z.size()==2713&&z.back()==4689991);
   if(s==118&&!descending){
    assert(z.size()==2780&&z.back()==4692423&&z[1023]==840829);
    vector<int> active;const int d=N+2779;
