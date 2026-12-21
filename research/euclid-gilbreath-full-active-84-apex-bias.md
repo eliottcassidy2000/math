@@ -51,3 +51,18 @@ There is a local involution, not just equality of two lists. At slope 34, phase 
 121331 ↔ 132331   weight 4
 ```
 In each pair the exit state and produced third-row weight are the same, but the parity contribution at the two apex marks 32 and 33 flips. All labels still occur outside this block (e.g. the forced triples on its two sides contain them). The replacement therefore flips the apex without changing weight or affecting any constraints outside the block. This explains the exact unweighted and weight-by-weight balance without enumerating 53 million tapes. It is a local symmetry of the four-prime model, not a symmetry of the fully active 84-site ensemble.
+
+## Exact least slope, with both apices at one starting phase
+
+The least positive fully active slope over **all** 84-site extremizers is **882473**, with 240 tapes (120 of each apex). In its maximizing smaller-wheel phase, two full-wheel tapes differ only in their first label:
+```
+023322113322110013322120022113312010013322110023323110022113312010023322110022010013   apex 0
+013322113322110013322120022113312010013322110023323110022113312010023322110022010013   apex 1
+```
+Their third-row weights are 32 and 34; just two third-row cells change. The pair can use the **same** starting phase on all primes through 83. There are 546099840000 such phases modulo 267064515689275851355624017992790, counting odd phases. One explicit representative is 195026578170900010101742445693333. The joint unused-residue counts below are for the union of the two half-offset sets; phases for the actual odd start are twice the negatives of those residues.
+```
+3:1  5:1  7:1  11:1  13:1  17:1  19:1  23:1  29:2  31:5  37:1  41:5  43:6  47:5  53:1  59:10  61:9  67:17  71:22  73:16  79:26  83:26
+```
+Both apices attained at one wheel phase is conditional prime information, not an 84-prime witness.
+
+Minimality check: use all four unreflected/reflected phase classes in the earlier enumeration, retaining each actual label string. For each tape, form the sets of permitted nonzero residues of s modulo 17, 19, and 23 by the local unused-residue test already in the replay. Join each three-way choice by CRT to its smaller-wheel residue s mod 15015. This gives only **88** possible classes modulo 111546435 across all tapes. In increasing order compare the least positive representatives at each class with the remaining primes; the first success is 882473. The same bound can be checked without CRT compression: enumerate s=b+15015j up to 882473 for b in {2047,3412,11603,12968}, and replace the local slope-existence test by the single test at s mod p, rejecting if it is zero. No smaller class is allowed by the five-prime width bound. In the reflected cases, reverse each tape and reflect the phase index j to −j−83. To verify the shared phase count, check each prime using the union of the two offsets and multiply those counts by CRT; the oddness condition contributes one lift modulo 2.
