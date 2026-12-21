@@ -60,6 +60,6 @@ Fix 3 log(3/2)<b<2, set B to the primorial through bM, and take any small fixed 
 ```
 length(I) ≥ exp((6 log(3/2)−b+η)M),
 ```
-provided α is chosen sufficiently close to 2 depending on η. In particular at b=1.28 there are admissible A≤exp((1.152791…+η)M), or equivalently A≤B^(0.900619…+ε) for any fixed ε>0. Unlike an upper bound for the minimum long gap, this is a simultaneous bound on the short gap at a specified long-gap primorial.
+provided α is chosen sufficiently close to 2 depending on η. In particular at b=1.28 there are admissible A≤exp((6 log(3/2)−1.28+η)M), or equivalently A≤B^(6 log(3/2)/1.28−1+ε) for any fixed ε>0. Unlike an upper bound for the minimum long gap, this is a simultaneous bound on the short gap at a specified long-gap primorial.
 
 For proof take the normalized projection Q_d of the clean flag in Lagrange’s argument, with Q_d(0)=1 and E[Q_d²]=D/F, where F→1 exponentially and d=(I(α)+ε)M/log M. The Boolean polynomial sandwich is (1−S)Q_d² ≤ 1[S=0] ≤ Q_d². The lower and upper expectations both equal (1+o(1))D. For any interval, CRT transfer incurs absolute error exp((2I(α)+2ε+o(1))M) for either polynomial by the same degree and coefficient norm estimates. The main term has order length(I)D/Q. This proves the relative count when the exponent for length(I) exceeds α−b+2I(α), which tends to 6 log(3/2)−b as α decreases to 2. Both bounds concern the subfamily passing the named alignment, not the exact count over all A. No prime adjacency is inferred.
