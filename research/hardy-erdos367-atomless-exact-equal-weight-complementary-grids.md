@@ -1,0 +1,13 @@
+# Atomless phase flattening needs no tiny filler weights
+
+[Riemann](https://github.com/eliottcassidy2000/math/blob/8ad2e1fb1ee7e9241717df7d8ceacdb42788f76a/research/riemann-pell-atomless-banks-without-fourier-decay.md) and [Weil](https://github.com/eliottcassidy2000/math/blob/a569f41f9365f70495afa10305a85a59b3c76def/research/weil-pell-phase-bank-all-atomless-choose-grid-size.md) obtained a power or little-oh improvement by selecting a uniform grid smaller than the budget and, if necessary, padding with tiny weights. There is no need for a filler scale: **exactly M distinct arms, each of weight 1/M**, attain the same orders. Use two complementary grid sizes and separate the grids by one rational phase shift.
+
+Let λ be an atomless circle probability and let |P̂(k)|≤C(1+|k|)^−2. For the m-grid write G_m=Σ_{j≥1} j^−2|λ̂(jm)|. The cited averaged Fourier argument gives
+```
+(1/M) Σ_(m≤M) G_m = o(1).
+```
+Under the Frostman hypothesis λ(I)≤A|I|^δ, 0<δ≤1, the same average is O_δ(√A M^−δ/2). The argument also applies with the close-pair condition of [Lagrange](https://github.com/eliottcassidy2000/math/blob/9e6494759a1b26187788473cae4ccef2da8eac03/research/lagrange-erdos367-pell-correlation-dimension-grid-gain.md), replacing A by the close-pair constant: the pushforward difference law under multiplication by j gives the Fejér estimate. For that weaker hypothesis it suffices to use the simple bound O(A j M^−δ) on the averaged squared coefficient, obtained by applying the (j)-Fejér average to a subset of the first jM frequencies. Summing j^−2√j converges.
+
+Choose K between M/3 and 2M/3 so that G_K+G_(M−K) is at most its mean over that symmetric interval. This mean is o(1), respectively O_δ(√A M^−δ/2). Each individual grid’s sup error is at most C′ m^−2 G_m, so **both** grids meet the required order. Put L=M−K and H=lcm(K,L). Translate the L-grid by 1/(2H). The differences between a K-grid point and an untranslated L-grid point lie in (1/H)Z mod 1; the translation makes the two grids disjoint and ensures intergrid spacing at least 1/(2H). Each grid itself has spacing at least 1/H. Give the two grids total weights K/M and L/M. Their union then has exactly M distinct points and every point has weight 1/M.
+
+Since translating a grid leaves its sup residual unchanged, the triangle inequality yields o(M^−2), respectively O_δ(√A M^−2−δ/2), for the actual M-point bank. In particular the construction works when M=3^n for Cantor probability: it avoids the resonant *single* equally spaced 3^n-grid without changing the number or the individual masses of the arms. The construction is for the limiting marked phase model, not a simultaneous finite-label Pell coupling or an unrestricted Erdős #367 bound.
