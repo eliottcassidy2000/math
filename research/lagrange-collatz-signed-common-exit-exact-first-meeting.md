@@ -1,6 +1,6 @@
 # Where the signed 110 rails first meet
 
-The [Principia public Collatz notebook](https://www.principia-math.com/watch/collatz) distinguishes unbounded orbits and nontrivial cycles, and its reverse-tree corrections are a reminder to keep the boundary event named. Here the local distinction is between a common first drop below the starting heights and the first shared integer. Start from [Euclid's ternary common-exit criterion](https://github.com/eliottcassidy2000/math/blob/c84980d27182112ed1f34f89e243e07a498d35a0/research/collatz-signed-cooling-common-exit-ternary-gluing.md) and the archive's [late-join and first-drop separation](https://github.com/eliottcassidy2000/math/blob/f62c9092735d6d1943cbe561aba5ff2c501b159b/research/collatz-late-joins-double-exit-and-table-seam.md).
+The [Principia public Collatz notebook](https://www.principia-math.com/watch/collatz) distinguishes unbounded orbits and nontrivial cycles, and its reverse-tree corrections are a reminder to keep the boundary event named. Here the local distinction is between a common first drop below the starting heights and the first shared integer. Start from [the ternary common-exit criterion](https://github.com/eliottcassidy2000/math/blob/c84980d27182112ed1f34f89e243e07a498d35a0/research/collatz-signed-cooling-common-exit-ternary-gluing.md) and the archive's [late-join and first-drop separation](https://github.com/eliottcassidy2000/math/blob/f62c9092735d6d1943cbe561aba5ff2c501b159b/research/collatz-late-joins-double-exit-and-table-seam.md).
 
 On the plus and minus rails write the shortcut map as even x↦x/2 and odd x↦(3x+s)/2, with s=+1 or −1. Assume at least one 110 block on each rail, with depths k,ℓ, and exact cooling counts a,b to the same positive odd exit z. Put K=max(k,ℓ). If
 ```
@@ -10,7 +10,7 @@ then the entire common set of visited integers up through this exit is exactly t
 ```
 {2^(min(a,b)+1) z, 2^min(a,b) z, …, 2z, z}.
 ```
-In particular the first common value is 2^(min(a,b)+1)z, **one step before the shorter cooling run even begins**. This conclusion can be combined with Euclid's constructions where both paths first fall below their own starts at z.
+In particular the first common value is 2^(min(a,b)+1)z, **one step before the shorter cooling run even begins**. This conclusion can be combined with the common-exit constructions where both paths first fall below their own starts at z.
 
 ## Proof: the intercept remembers the sign
 
