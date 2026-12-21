@@ -38,6 +38,7 @@ There are exactly **nine compatible pairs**. They are the three edges of the tri
 To replay this part, in the script above replace the final `return {k,tra,essential:proofs.filter(Boolean).length};` by the following executable body and keep the enclosing function close and call. The replay checks the sole-port witnesses again before evaluating cross-splices.
 
 ```js
+seed=104729;
 let p=proofs,A=p.map(([u])=>mask(G,u)),B=p.map(([,v])=>mask(R,v)),miss=[],Q=[];
 for(let i=0;i<2359;i++){if((A[i]&B[i])!==(1n<<BigInt(i)))throw Error("sole");for(let j=0;j<i;j++)if((A[i]&B[j])&&(A[j]&B[i]))miss.push([i,j]);}
 for(let j=0;j<2359;j++)Q.push([]);
