@@ -10,6 +10,8 @@ N_t(b') ≤ N_t^δ(b) ≤ N_t(b).
 ```
 The upper bound is monotonicity. For the lower bound use the affine comparison ψ(x)=(1−4δ)x−2δ, for which ψ(b')=b. Both branches satisfy F(ψ(x))−ψ(F(x))=δ exactly, by direct substitution. Hence floor(F(ψ(x))/δ)·δ ≥ ψ(F(x)). Induction dominates the transformed higher-intercept path at every depth. In particular the rounding cost is a fixed change in intercept, not an error that compounds with the depth. The slope and shift are minimal among this affine-template proof when paying a whole δ on both branches: writing ψ(x)=(1−η)x−d, the even branch needs d/2≥δ and the odd needs η/2−d/2≥δ.
 
+The up-rounded uncapped mesh has the symmetric companion bound when b>2δ. Put b''=(b−2δ)/(1+4δ) and χ(x)=(1+4δ)x+2δ. Then χ(b'')=b and χ(F(x))−F(χ(x))=δ on both branches. Induction gives N_t(b) ≤ N_t^(up,δ)(b) ≤ N_t(b''). Thus there is a two-sided finite-depth bracket, in which the rounding uncertainty is at most a fixed horizontal displacement in the intercept. The upper inequality uses no finite-height cap.
+
 ## Finite-state completeness
 
 Let the meshes be nested dyadic, with spacings δ_j→0 and caps H_j→∞ that are mesh points. Round down and cap, still killing at b and allowing the initial b as a one-off state. All finite-grid rates are certified lower bounds because every rounded state is below the actual height. Refinement and increasing the cap can only add survivors.
