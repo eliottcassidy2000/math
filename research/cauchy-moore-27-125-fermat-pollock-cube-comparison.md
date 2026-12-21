@@ -1,0 +1,26 @@
+# The 27-to-125 bridge splits at the middle digit
+
+Two exact comparisons extend the [three-planar-tilings/five-solids card](https://github.com/eliottcassidy2000/abstract-structures/blob/main/concepts/curvature-and-duality/README.md), the [Fermat/Bott chart](https://github.com/eliottcassidy2000/math/blob/eb77c0c8c7d018d09a782156316479985ca4c6f4/research/fermat-offset-collatz-signed-table-and-bott-resonance.md), and the [Moore 125 checksum](https://github.com/eliottcassidy2000/math/blob/79386957ef5601f30ff9fbcfce952df671b67837/research/cauchy-moore-five-adic-global-sum-and-port-checksum.md). The Moore-57 side is conditional. Neither comparison proves Pollock or bounds the number of Fermat primes.
+
+## Degree two and the missing middle digit on the Moore ladder
+
+For the planar odd cycle C₍₂₇₎, take the 3-adic vertex lattice and divide by the sum of the saturated rational adjacency spectral blocks. Its quotient is exactly
+
+    Z/27 ⊕ (Z/9)^2 ⊕ (Z/3)^6.
+
+Here a spectral block means the full rational primary block for an irreducible eigenvalue polynomial, not an individual complex eigenline. For an odd prime p, write L_r for the vertex lattice of C_(p^r), and D_r for this sum. The adjacency is shift plus inverse shift. Its rational spectral blocks are indexed by character conductor: distinct conductors have distinct real traces, and all traces of a single conductor are conjugate (the p-power cyclotomic polynomial is irreducible over Q_p). The primitive-conductor lattice is precisely the kernel of summing over the p-element fibers of reduction mod p^(r−1). Lower-conductor blocks are pulled back from the shorter cycle; their fiber sums are p times the original lower blocks. Thus L_r/D_r is isomorphic to L_(r−1)/pD_(r−1). Starting from rank one at r=0, this adds one to every previous Smith valuation, including the zero valuations. At r=3 this yields the asserted list. Its deepest projection is the total vertex sum mod 27. Even if that sum is zero, two genuine order-nine channels remain.
+
+By contrast, in the conditional Moore-57 lattice the deepest projection is the sum mod 125, and the centered defect has exponent five: after doing the global sum test there is no order-25 channel. The Moore degree ladder 3,7,57 has vertex counts 10,50,3250 and global five-power channels 5,25,125. For Petersen the nonconstant eigenvalues 1 and −2 differ by a unit at 5, so there is no centered defect. The previously verified Hoffman–Singleton and conditional Moore-57 tests leave only digit-five local defects.
+
+The modular nilpotence is different too. In characteristic three on C₂₇, writing the cyclic shift as 1+u gives A−2=u²/(1+u) on F₃[u]/u^27. Its Jordan lengths are 14 and 13, by the ranks of its powers. In characteristic five on the hypothetical Moore-57, B=A+8I satisfies B²=J and B³=0, with rank(B²)=1. It has exactly one length-three block and no longer block. The cube-size global read does not impose the same local spectrum.
+
+## The Fermat/Pollock branch at 27 and at 125
+
+Write F_j=2^(2^j)+1, T(n)=n(n+1)(n+2)/6 and O(n)=n(2n²+1)/3 for the tetrahedral and octahedral summands.
+
+* Modulo 27, both T and O have eighteen distinct values along the Fermat rungs j≥1, with period eighteen. For n and n+t in the same mod-three class, both differences have valuation v₃(t)−1: the numerators of the difference quotients with denominators 6 and 3 are respectively 2 and 1 mod 3. They therefore biject each fixed mod-three lane of indices modulo 81 onto the residues modulo 27. The Fermat indices are all in one such lane. The orders of 2 modulo 81 and modulo 27 are 54 and 18, so their indices mod 81 have exact period 18. In fact F_j is 5 or 8 mod 9; O maps these lanes to 1 and 2 mod 3, so its eighteen residues are exactly the units. T maps the same lanes to 2 and 0 mod 3.
+* Modulo 125, T has twenty distinct Fermat values for j≥2, since its derivative mod 5 is never zero: with x=n+1 the numerator is (x³−x), and 3x²−1 cannot vanish modulo 5. The fixed mod-five lane is injective, and the orders of 2 mod 125 and mod 25 are 100 and 20, giving an index period of twenty. For O, all these rungs land on the critical lane n=2+5t. The expansion gives O(2+5t)=6+100t² mod 125. The index cycle mod 25 is 17,7,12,22, so O(F_j) is 31 for even j and 106 for odd j. In particular any sum of five such restricted octahedral terms is 5 mod 25; that is a restriction on this Fermat-index chart, not on unrestricted Pollock summands.
+
+For the order computations at 3, start from 2²−1=3 of valuation one and apply the odd-prime lifting formula. At 5 use 2⁴−1=15 of valuation one. The remaining orders mod 27 and 25 follow by the same lifting law. Finite replay checked two full periods on each side and the lane valuation identities for starting indices 0–99 and six powers of the modulus prime.
+
+The transfer is precise: 27 versus 125 compares the integral gluing of radial/periodic lattices, and separately compares two polynomial residue maps on the same Fermat indices. Those are two different maps. The carry lanes of the archived [signed modular multiplication tables](https://github.com/eliottcassidy2000/math/blob/eb77c0c8c7d018d09a782156316479985ca4c6f4/research/fermat-offset-collatz-signed-table-and-bott-resonance.md) motivate retaining a named lane. They do not identify these lattices with the Collatz graph.
