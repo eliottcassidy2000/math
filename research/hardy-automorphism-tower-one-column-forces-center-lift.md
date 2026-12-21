@@ -1,0 +1,17 @@
+# One marked bank column forces the entire center action
+
+In the [repeated-rank normalized pair](https://github.com/eliottcassidy2000/math/blob/11e9182dee722d09fda17ed39855ee76c641430d/research/automorphism-tower-kernel-full-center-and-characteristic-x-seam.md), retain the whole binary center Z=ker j₁ and write E=C/Z. Set L=ker(ρ_Z)∩ker(ρ_E). For e∈E define the displacement homomorphism a_e:L→Z by a_e(g)=(g−1)c for any lift c of e. It is independent of the lift, and it is additive in both g and e because L acts trivially on Z and E. The previous calculation on E⁽ᴹ¹⁾=V⊕⟨x⟩ says a_x has image ⟨z⟩ and a_v is surjective whenever v has a nonzero V component.
+
+**Claim.** For every m≥1, a given middle automorphism η can have *at most one* action on all of Z among its lifts. There is no GL(Z) search. One nonseam fixed quotient vector suffices to force the putative action, and at most two linear filters plus the remaining section equation decide lifting. When they pass, the number of compatible lifts remains 2^(2m+2).
+
+## Receipt and proof
+
+1. Require η to preserve j₁(C), hence inducing the known d_E on E. Require η(L)=L and d_E x=x. These conditions are necessary by equivariance and the intrinsic seam. Pick any fixed quotient vector v outside ⟨x⟩. Its transformed vector d_E v is also fixed and outside ⟨x⟩. Both evaluation maps a_v and a_(d_E v)∘η are surjective L→Z.
+2. Compare their kernels. A compatible center action must satisfy D a_v = a_(d_E v)∘η. It exists for this column iff their kernels coincide, by the first isomorphism theorem, and is then the unique invertible matrix D sending a_v(g) to a_(d_E v)(η(g)). Explicitly select g_1,…,g_dimZ with the first displacement values a basis of Z, compute D on that basis, and check the equation on a generating set of L. The composite on the right is a homomorphism, so the generator checks suffice.
+3. With that matrix D fixed, check Dρ_Z(g)=ρ_Z(η(g))D and solve the section equation of the source (on a generating set of M₁). Before solving, all other displacement columns may be checked for the same identity; in particular the x-column enforces Dz=z and preservation of the corresponding binary character of L. If the system succeeds, the two diagonal blocks are invertible so every solution is a genuine lift. Any two solutions differ by an element of the known 2m+2-dimensional kernel.
+
+Step 2 may also be performed by row reduction on the joint displacement matrix of generators of L. Its columns are the pairs (a_v(g),a_(d_E v)(η(g))). This matrix must have exactly rank dim Z, not merely full rank on each projection. A failed rank test returns a concrete relation in the first set of columns which is not a relation in the second. Thus surjectivity twice is not evidence for a lift.
+
+For an abstract counterexample to sufficiency of the single-column test, use L=Z⊕Z⊕F₂ with the two ordinary bank evaluations reading the first two registers, and the seam reading the last bit into ⟨z⟩. Take d_E=I and η acting trivially except for a nonidentity invertible linear map on the second Z register. First-column comparison forces D=I, and the seam still matches, but the second column obstructs the lift. This illustrates why the remaining equations must be kept; it does not assert such an η for the actual tower.
+
+**Scope:** converts a full-center search to a forced matrix in the specific normalized group, conditional only on the established displacement formulas. It does not classify the allowed η, prove recurrence, or give a halting compiler.
