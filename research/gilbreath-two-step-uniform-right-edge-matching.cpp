@@ -1,0 +1,6 @@
+#include <bits/stdc++.h>
+using namespace std;
+int main(){int Q=1<<20,N=17000000;vector<bool>s(N+1);vector<int>p;for(int i=2;i*i<=N;i++)if(!s[i])for(int j=i*i;j<=N;j+=i)s[j]=1;for(int i=3;i<=N&&p.size()<Q+2;i+=2)if(!s[i])p.push_back(i);vector<int>a;for(int i=1;i<(int)p.size();i++)a.push_back((p[i]-p[i-1])/2);
+auto run=[&](int W,bool print){vector<int>e(W),m(W+2),pref(W);int fails=0,gapfails=0,frontfail=0,first=-1,firstgap=-1,hmax=0,margin=INT_MAX,actual=0,minw=0;for(int j=0;j<Q;j++){int y=a[j],w=min(W,j+1),h=0;for(int i=0;i<w;i++){int old=e[i];e[i]=y;if(y>1)h=i+1;y=abs(y-old);}if(h==w){frontfail++;if(j+1>=W)break;}hmax=max(hmax,h);m[w]=m[w+1]=0;for(int i=w-1;i>=0;i--)m[i]=max(m[i+1],e[i]+m[i+2]);int mg=INT_MAX;for(int i=0;i<h;i++)if(e[i]>1)mg=min(mg,1+m[i+2]-e[i]);if(mg<0&&j!=7){fails++;if(first<0)first=j+1;}if(j+2<(int)a.size()){actual++;if(a[j+2]>m[0]+1){gapfails++;if(firstgap<0)firstgap=j+1;}}if(j>=W)margin=min(margin,mg);}if(print)cout<<W<<" frontfail "<<frontfail<<" overload "<<fails<<" gap "<<gapfails<<" first "<<first<<" firstgap "<<firstgap<<" maxH "<<hmax<<" margin "<<margin<<" checked "<<actual<<"\n";return frontfail+fails+gapfails;};
+int lo=146,hi=400;while(lo<hi){int m=(lo+hi)/2;if(run(m,true)==0)hi=m;else lo=m+1;}cout<<"MIN "<<lo<<"\n";run(lo,true);run(lo-1,true);
+}
