@@ -9,7 +9,7 @@ Use G=M₁, Z=ker j₁=W⊕T with dim W=2 and dim T=5, and E=C/Z=E₀⊕L, where
 * The pure GL(T) section acts as its named matrix on T and fixes W and E. This is the center-action section with zero additional center shear.
 * Conjugation by the old GL(U₀) in M, viewed as an element of Aut(M)_C and then G, acts naturally on L. It fixes Z and E₀: it commutes with D and the X middle factor.
 
-Take their product g. On T select the companion matrix for P=X⁵+X²+1. On L choose an irreducible characteristic polynomial Q, not X+1 and different from P; at equal rank five take the reciprocal Q=X⁵+X³+1. Both displayed quintics have no linear factor and have remainder 1 or X modulo X²+X+1, hence are irreducible over F₂ (a reducible quintic has a factor of degree ≤2). Their nontrivial roots have order 31. Only the indicated actions on Z and E are needed; no assumption about the order of g in G is necessary. The two nontrivial actions have disjoint spectra despite the repeated linear rank.
+Take their product g. On T select the companion matrix for P=X⁵+X²+1. On L choose an irreducible characteristic polynomial Q, not X+1 and different from P; at equal rank five take the reciprocal Q=X⁵+X³+1. Both displayed quintics have no linear factor and have remainders 1 and X+1, respectively, modulo X²+X+1, hence are irreducible over F₂ (a reducible quintic has a factor of degree ≤2). Their nontrivial roots have order 31. Only the indicated actions on Z and E are needed; no assumption about the order of g in G is necessary. The two nontrivial actions have disjoint spectra despite the repeated linear rank.
 
 ## Solve once, then only check
 
@@ -22,6 +22,14 @@ Decompose Hom(E,Z) using E₀,L as source and W,T as target. On E₀→W the lef
 The homogeneous freedom is exactly Hom(E₀,W), of dimension 2m+2. Every such map is a G-intertwiner, because E₀ is also the coinvariant quotient and W is fixed. Changing the suppressed block therefore cannot change the residual at **any** other generator. Check the one recovered representative on those generators. If one fails, that generator and g are an exact certificate that no section correction can lift η with the reconstructed α. If all pass, every one of the 2^(2m+2) gauge choices gives a lift. This works either in G or in the descended joint-action quotient after its pure-shear checks.
 
 At equal rank the mixed element determines 5(m+1)+10+25=5m+40 correction coordinates. It does not force all candidate η to lift, classify their group, or implement a recurrent machine step.
+
+## Closed reconstruction after the relation-space test
+
+At equal rank, put S(k)=B_g k A_g⁻¹, let D be the right side above postcomposed with A_g⁻¹, and let Π=Σ_{i=0}^{30}S^i. Then S³¹=I and Π is exactly the projector onto the invisible gauge. Since
+```
+(I+S)(S+S³+…+S²⁹) = I+Π,
+```
+the zero-gauge correction is simply k=(S+S³+…+S²⁹)D. This uses 15 transported copies of a single measured block. [Euler's simultaneous vanishing result](https://github.com/eliottcassidy2000/math/blob/7af829df661a49ae2b4318ece301880472bbdf97/research/euler-automorphism-tower-repeated-rank-quotient-coboundary-vanishes.md) shows that after the full named relation-space test succeeds, this explicit correction automatically passes the remaining generator checks in the actual tower. The formula supplies the witness, rather than only its existence.
 
 ## Three archive parallels
 
