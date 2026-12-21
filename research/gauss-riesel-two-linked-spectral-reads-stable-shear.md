@@ -29,3 +29,15 @@ For all sufficiently large primes n, take original shear 8 and competitor shear 
 The linked observations thus differ by Theta(n^(-4)), by Taylor expansion with bounded sixth-order remainder. For primes n>67 these shears cannot be related by sign or inversion, as the possible equalities require n to divide one of 32−7,32+7,56−4,56+4. The 1440 here is the hard margin coefficient of a short equal-square-sum configuration, not a modular clock period.
 
 The marks turn an algebraic equality question in cyclotomic sums into two coordinates of a real Gram-style moment problem. This makes the older square-sum and 1440 themes literal in the shear setting. It does not reconstruct the orientation of the original physical lanes or its embedding.
+
+## Exact leading constant at prime order
+
+The square-sum witness is not just one sharp-order example: at all sufficiently large primes it is the actual closest inequivalent linked comparison, up to reordering its cosine entries and changing exponent signs. If Delta_n is the minimum sup separation over the marked true frequency 1, all inequivalent competitors and all their frequencies, then
+```
+lim_(n→∞, n prime) n^4 Delta_n = 30720 pi^4.
+```
+The same witness gives the corresponding upper bound along all sufficiently large odd n coprime to seven.
+
+For the proof compare any minimizer with the (1,8)/(4,7) witness, so epsilon=O(n^(-4)). If one competitor coordinate equals c_1, a nonequivalent pair costs Omega(n^(-2)) by the sum, so neither does. Each factor in |(c_1-x')(c_1-y')| is at least 8/n², and their product is O(n^(-4)); hence **each** competitor coordinate is O(n^(-2)) from c_1. Because 1−cos(2 pi k/n)>=8 k²/n² for 0<=k<=n/2, the principal nonnegative competitor indices r,s are bounded independently of n. The sum of coordinates gives the same bound for the true index q. A zero competitor index would make both indices zero (j=0), which cannot match the nonzero quadratic contribution of (1,q). Equal competitor indices at a sufficiently large prime force its shear to be ±1. For composite n, bounded nonzero r=s implies j has nontrivial annihilator if q'≠±1; this special case must be accounted for separately, so the exact minimizer statement here is restricted to primes. (The witness still supplies the same upper bound along odd n coprime to seven.)
+
+For bounded indices, Taylor expansion forces 1+q²=r²+s² exactly for sufficiently large n. Order r<s. Neither r nor s is 1, and then q>s. The fourth-power discrepancy is exactly 2(r²−1)(s²−1). To minimize it with r≥2, use (q−s)(q+s)=r²−1. At r=2,3 the only parity-compatible factorizations give s=1. At r=4 the first valid solution is (q,s)=(8,7), giving fourth discrepancy 1440. At r=5 the only other possibility gives s=5, already excluded. At r>=6 and s>r the product is strictly larger. The minimum fourth discrepancy is therefore 1440, attained by just that pair of principal lane sets. The read at the doubled frequency supplies its coefficient 2(4 pi)^4·1440/24=30720 pi^4. Since only finitely many bounded quadruples can occur, the strict leading-term gap forces the stated exact minimizer for all sufficiently large primes.
