@@ -23,7 +23,7 @@ For d=1, equality of observations means raw words differ by a constant. For d=2,
 - d=2,3: {0,2}, {1,3}, {0,1,2,3}.
 - d≥4: {1}, {0,2}, {0,1,2}, {3}, {1,3}, {0,2,3}, {0,1,2,3}.
 
-The three inclusion-minimal conflicting supports at depth ≥4 are thus the disjoint resources {1}, {3} and {0,2}. If a bank spends k_i reads on phase i, separation under e errors and s erasures is precisely minimum Hamming separation at least b within every observation fiber. Necessity: erase up to s of the distinguishing coordinates, then split the remaining discrepancies between two error patterns of size at most e if their total is at most 2e. Sufficiency: outside erased coordinates a jointly consistent read could differ in at most 2e places. Every phase has nine physical sites. The minimal conflicting supports at d=1 and d=2,3 give the other two budgets in exactly the same way. No private address read can be replaced by knowledge of coverage multiplicity alone.
+The three inclusion-minimal conflicting supports at depth ≥4 are thus the disjoint resources {1}, {3} and {0,2}. If a bank spends k_i reads on phase i, separation under e errors and s erasures is precisely minimum Hamming separation at least b within every observation fiber. Necessity: erase up to s of the distinguishing coordinates, then split the remaining discrepancies between two error patterns of size at most e if their total is at most 2e. Sufficiency: outside erased coordinates a jointly consistent read could differ in at most 2e places. Every phase has nine physical sites. The minimal conflicting supports at d=1 and d=2,3 give the other two budgets in exactly the same way. The budgets are for physical cell queries, not arbitrary pooled or nonlinear observations.
 
 ## Standalone replay (JavaScript)
 
