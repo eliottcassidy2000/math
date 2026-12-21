@@ -14,7 +14,7 @@ Indeed the full multiplication map for the product has image the tensor product 
 
 For each shear degree n, the higher digits beyond d are inert, so evaluate the rank formula on low-digit blocks l=0,p^d,2p^d,...<=n with N=min(n−l,p^d−1), then sum with the multiplicities binomial(K−n+m−3,m−3). The rule replaces elimination at a long digit block by short segment eliminations and a digit count. In the extreme case of single-digit segments, each E_j is an interval from the least exponent of the segment polynomial to p−1, because a nonzero univariate factor is a monomial times a unit. A zero segment has empty pivot set and gives rank zero.
 
-**Three-digit example.** At p=m=3, K=23, t=16, we have t=(121)_3 and C=(020)_3. The middle digit is a reset. The low pivot set is {5,7,8} and the high one {0,1,2}, so the global pivots are 5,7,8,14,16,17,23,25,26. For example, the full low-digits rank is 9 but below cut 18 only six pivots are visible. Summing the cut-off ranks gives 78 for the inventory count matrix. This is a finite count result, not a prime-adjacency or Gilbreath bound.
+**Three-digit example.** At p=m=3, K=23, t=16, we have t=(121)_3 and C=(020)_3. The middle digit is a reset. The low pivot set is {5,7,8} and the high one {0,1,2}, so the global pivots are 5,7,8,14,16,17,23,25,26. For example, the untruncated three-digit block has rank 9 but below cut 18 only six pivots are visible. Summing the cut-off ranks gives 78 for the inventory count matrix. This is a finite count result, not a prime-adjacency or Gilbreath bound.
 
 ## Direct replay
 
