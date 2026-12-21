@@ -34,3 +34,22 @@ At p=3, E=S₃. If a nonnilpotent precursor has Aut(B;rho)=1, then B is abelian 
 * Any predecessor of a cyclic target is cyclic. The cyclic-unit test gives no predecessor for C₈, exactly C₁₃ and C₂₆ for C₁₂, and no predecessor for either C₁₃ or C₂₆ (for 26 the odd-prime candidate at exponent one would be 27; higher exponent would force the prime 13 and then fail).
 
 So the entire basin is {S₃,V₄,C₈,C₁₂,C₁₃,C₂₆}, with depths 0,1,2,2,3,3. This uses a binary shear to rule out arbitrarily long nonnilpotent routes and a separate nilpotent-predecessor argument to close the basin. In particular S₃ cannot serve as the fixed halting exit either.
+
+## Full classification at every odd prime
+
+**Theorem.** For p≥5 all seeds reaching AGL(1,p) are precisely
+```
+C_p ⋊ C_d                 for d>1 dividing p−1;
+(C_p ⋊ C_d) × C₂          for odd d>1 dividing p−1.
+```
+The action of C_d is faithful. AGL itself is the d=p−1 case; every other listed group reaches it in one step. Writing m for the odd part of p−1, the number of seeds including the terminal is τ(p−1)+τ(m)−2. For p=3 the six-group tree above is the full exception.
+
+**Nonnilpotent seeds.** By the corridor argument only the terminal or a one-step precursor is possible, so Aut(B;rho)=1. This forces B abelian. In fact B is cyclic. If its q-primary component were noncyclic, its order-q subgroup would contain a nonzero element t killed by rho, whose image is cyclic. Choose a nonzero linear functional f:B/qB→F_q annihilating t; it exists because the q-rank is at least two. Then 1+t f is a nonidentity automorphism fixing rho: (t f)^2=0. Thus B=C_n, and if the image of rho has order d, its stabilizer is the kernel of the surjective unit reduction (Z/n)^×→(Z/d)^×. Triviality is equivalent to φ(n)=φ(d) with d|n. The prime-factor formula gives n=d or n=2d with d odd. In the latter case the extra C₂ splits off, as asserted. A faithful action through a cyclic subgroup of F_p^× of given order is unique up to changing the generator, so these are distinct groups.
+
+**Nilpotent seeds.** Suppose some nilpotent P is followed by the first nonnilpotent rung Q in the basin. By the just-proved list, Q=C_p⋊C_n with multiplier image order d and central kernel K either trivial or C₂. A nilpotent normal subgroup of Q lies in C_p×K: any element with nontrivial multiplier forces the subgroup to contain C_p by normality and commutation with translations. In a nilpotent group containing C_p, every prime-to-p Sylow factor commutes with C_p and the Sylow p-factor acts trivially on it since |Aut(C_p)|=p−1. Thus Inn(P) embeds in the cyclic group C_p×K and P is abelian.
+
+If K=1, inversion on P must be trivial because Aut(P)=Q is centerless. Then P=C₂^b, and GL(b,2) is perfect and nontrivial for b≥3 (elementary transvections generate and are three-index commutators). The only nonnilpotent solvable option is b=2, yielding S₃ and p=3.
+
+If K=C₂, d is odd, so v₂(|Q|)=1 and its center has order 2. Decompose P into its characteristic primary components. Each nontrivial odd-primary component contributes its own nontrivial central inversion; there can be at most one. The scalar units on a component of exponent q^e contribute φ(q^e) central elements, forcing q=3,e=1. If that component has rank at least two, its diagonal signs alone contribute a subgroup of order four, impossible. Otherwise it contributes exactly C₂, so the 2-primary component must have odd automorphism order and no nontrivial inversion. It is therefore elementary abelian of rank at most one; the resulting Q would be abelian. If there is no odd-primary component, the same scalar bound forces the exponent of P to be at most four. Exponent two gives GL(b,2), whose center is trivial, not C₂. For exponent four, two C₄ summands give two independent sign changes. With one C₄ and at least one C₂, the shear adding twice the C₄ generator to a C₂ generator is an involution independent of the central inversion. Both cases again yield order divisible by four. Only C₄ itself remains, giving abelian Aut. Thus the central-kernel case never allows a nilpotent entrance.
+
+This proves that no fixed finite menu of prime affine terminals can encode halting by basin membership. The prime order of the translation group is essential to the argument; composite translations and higher-dimensional affine groups are not covered.
