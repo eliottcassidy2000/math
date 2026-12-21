@@ -37,8 +37,8 @@ In partial ramification the ambient unit group has exponent 2: both Z/4 units an
 ## Full marked ambient symmetry at the total binary conductor
 Every automorphism of the single total cubic conductor ring sends π to π+bπ²+2c, b,c∈F₂; all four choices work and fix π² and 2. Composition adds the two bits, so the group is C₂². For two cubic shores with rational shores fixed, preservation of the R-image forces the same b on the two shores (matching π² coefficients) and the same c (the scalar-sum constraint). Conversely these diagonal changes preserve the displayed test. Hence the full shore-preserving marked group is C₂², acting faithfully on the unit return via
 ```
-g ↦ g^(1+2b) h^c,   h ↦ h.
+g ↦ g^(1+2b) h^(b+c),   h ↦ h.
 ```
-Here 3 on a cubic shore represents the same quotient element as 3 on a rational shore; a π² perturbation represents g². This gives four transformations of the order-four marked generator, including both reversal and independent scalar-quarter translation. The partial quadratic conductor ring has no nontrivial automorphism preserving the two named local factors.
+Here 3 on a cubic shore represents the same quotient element as 3 on a rational shore; multiplying by 1+π² represents g², and (1+π)(1+π²)=1+π+π²+2 accounts for the extra b in the scalar exponent. This gives four transformations of the order-four marked generator, including both reversal and independent scalar-quarter translation. The partial quadratic conductor ring has no nontrivial automorphism preserving the two named local factors.
 
 Compare the [marked gluing atlas](https://github.com/eliottcassidy2000/abstract-structures/blob/main/cards/kaczynski-observation-gluing-atlas.md): the old K4 XOR comparison detects equal binary coordinates, the Witt lattice overlap retains a scalar quarter after the two reductions agree, and the Riesel missing-phase CRT clock distinguishes a genuine return from an additive residue match. Here all three are literal parts of one finite-ring calculation. The theorem concerns the abstract normalized spectral order; it makes no geometric-cycle or Hodge existence assertion.
