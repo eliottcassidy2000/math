@@ -1,12 +1,12 @@
 # Three silent wrong bits cost exactly sixteen in the sparse K4 bank
 
-In the [193-probe strong nine-vertex border](https://github.com/eliottcassidy2000/math/blob/6ff370b0285bd5bd3bfaabbe3f354adf4620346f/research/euler-k4-strong-border-six-adaptive-reads.md), the optimal adaptive cost to recover any of 64 labeled cores despite three silently flipped bits is **16**, without any physical probe reread. This extends the [two-lie certificate](https://github.com/eliottcassidy2000/math/blob/13bb807b21684645fc9297efd3f0b22473e1ac59/research/nemenyi-chan-pak-k4-strong-border-one-lie-and-erasures.md#two-silent-wrong-reports), with the same five opening physical probes.
+In the [193-probe strong nine-vertex border](https://github.com/eliottcassidy2000/math/blob/6ff370b0285bd5bd3bfaabbe3f354adf4620346f/research/euler-k4-strong-border-six-adaptive-reads.md), the optimal adaptive cost to recover any of 64 labeled cores despite three silently flipped bits is **16**, or **17** if one announced erasure is also allowed, without any physical probe reread. This extends the [two-lie certificate](https://github.com/eliottcassidy2000/math/blob/13bb807b21684645fc9297efd3f0b22473e1ac59/research/nemenyi-chan-pak-k4-strong-border-one-lie-and-erasures.md#two-silent-wrong-reports), with the same five opening physical probes.
 
-**Lower bound independent of the bank.** Pad any shorter deterministic decision tree to length 15 for counting. Each core can generate exactly 1+15+105+455=576 different transcripts by choosing zero through three lie positions; for a fixed core, the lie-position pattern is uniquely determined by the transcript and the deterministic query sequence. Transcript sets for different cores must be disjoint. Since 64*576=36,864>32,768, fifteen reports cannot suffice. Allowing s announced erasures implies the lower bound 16+s by erasing the first s reports; this note only claims attainment for s=0.
+**Lower bound independent of the bank.** Pad any shorter deterministic decision tree to length 15 for counting. Each core can generate exactly 1+15+105+455=576 different transcripts by choosing zero through three lie positions; for a fixed core, the lie-position pattern is uniquely determined by the transcript and the deterministic query sequence. Transcript sets for different cores must be disjoint. Since 64*576=36,864>32,768, fifteen reports cannot suffice. Allowing s announced erasures implies the lower bound 16+s by erasing the first s reports; this note claims attainment for s=0 and s=1.
 
-**Upper certificate.** A state has four disjoint sets of candidate cores, indexed by the number of reports the core must have contradicted. On a reported bit each matching core stays in its layer and each mismatching core advances one layer. Cores leaving the fourth layer are excluded. After the five opening queries, recursively choose only unused physical probes and verify both report branches. A necessary pruning test for r remaining reports is that the sum over layers of the appropriate binomial balls is at most 2^r. The arbitrary masking by those earlier five queries is handled by testing each of their 32 possible report strings. The implemented recursion also accepts an erasure parameter, but the verified call below uses none.
+**Upper certificate.** A state has four disjoint sets of candidate cores, indexed by the number of reports the core must have contradicted. On a reported bit each matching core stays in its layer and each mismatching core advances one layer. Cores leaving the fourth layer are excluded. After the five opening queries, recursively choose only unused physical probes and verify both report branches. A necessary pruning test for r remaining reports is that the sum over layers of the appropriate binomial balls is at most 2^r. The arbitrary masking by those earlier five queries is handled by testing each of their 32 possible report strings. The implemented recursion also accepts an erasure parameter, and explicitly tests every opening erasure position when s=1.
 
-Following Euler's generator, the complete replay visits 55,138 recursion calls, including pruned ones. Unlike classical repetition, none of the 16 queries repeats a physical probe. This is a measurement result within the strong tournament bank; it says nothing about approximate linear exchange or prescribed Hamilton-path counts.
+Following Euler's generator, the complete replay visits 55,138 and 861,463 recursion calls for zero and one erasure, respectively, including pruned ones. Unlike classical repetition, none of the 16 queries repeats a physical probe. This is a measurement result within the strong tournament bank; it says nothing about approximate linear exchange or prescribed Hamilton-path counts.
 
 ```js
 // Euler's replay defines A and the opening list Q.
@@ -32,7 +32,9 @@ const solve=(data,e,s,budget)=>{
  }}
  return {nodes,failures};
 };
-const r=solve(data,3,0,16);
-if(r.failures.length||r.nodes!==55138)throw Error(r);
-console.log(r);
+for(const [s,count] of [[0,55138],[1,861463]]){
+ const r=solve(data,3,s,16+s);
+ if(r.failures.length||r.nodes!==count)throw Error(r);
+ console.log(r);
+}
 ```
