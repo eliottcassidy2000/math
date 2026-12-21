@@ -1,17 +1,17 @@
 # Span-only Gilbreath: retain named phase through the old edge
 
-This compares two difficult endpoints from the [eight-gap shared span panel](https://github.com/eliottcassidy2000/math/blob/3cab4f2bbae1d2435e204d6427bec0353951cd27/research/gilbreath-eight-gap-single-span-simplex-three-prime-wheel.md) and the [three-gap span comparison](https://github.com/eliottcassidy2000/math/blob/7dc9cc449af03e74e76e0f7db8a681101626d5f2/research/weil-gilbreath-sharp-three-box-to-single-span.md). The hypothetical positive integral half-gaps need only satisfy their common total bound S. No future individual half-gaps or wheel guards enter these two comparisons.
+This compares two difficult endpoints from the [eight-gap shared span panel](https://github.com/eliottcassidy2000/math/blob/3cab4f2bbae1d2435e204d6427bec0353951cd27/research/gilbreath-eight-gap-single-span-simplex-three-prime-wheel.md) and the [three-gap span comparison](https://github.com/eliottcassidy2000/math/blob/a241a000e918b0e67c21a39ab70c14e59e5434a3/research/weil-gilbreath-three-gap-exact-span-and-two-guard-frontier.md). The hypothetical positive integral half-gaps need only satisfy their common total bound S. No future individual half-gaps or wheel guards enter these two comparisons.
 
 | Old endpoint | Appends | S | Previous span certificate | Keep phase, enlarged box | Keep phase, simplex hull |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | 9,739,339 | 8 | 182 | 863 | 453 | **449** |
-| 20,831,299 | 3 | 129 | 325 | 294 | **294** |
+| 20,831,299 | 3 | 129 | 236 (exact folds) | 294 | **294** |
 
 Here “width” is the number of old-edge entries the indicated algorithm uses to force the whole incoming strip binary, not an information-theoretic minimum or a bound for every endpoint.
 
 For each incoming parity vector e, positivity gives minima a_j=2−e_j. Intersecting the budget with this phase replaces the cap S−k+1 by the sharp separate upper bounds a_j+2 floor((S−sum a)/2). Infeasible phases are dropped; the enlarged-box comparator can also drop these phases, and otherwise uses S−k+1 rounded down to the lane parity. The hull forgets the joint budget after initialization, but never forgets the common phase. Scan one old-edge cell at a time. For inputs [a,A] and [b,B], the upper bound is max(A−b,B−a); the lower bound is max(0,a−B,b−A), rounded up to the XOR parity. Save the old lane before advancing to its neighbor. This encloses the true joint output inductively without pretending that distinct intervals describe independent values. Once the old tail and all incoming lanes are binary, every remaining sweep and terminal difference is binary. The prime-list prefix has an independently checked binary old tail: verify its depth-200 edge is binary at every append, then propagate binarity beyond that by induction. Store those deeper entries as packed parities.
 
-Thus the substantial savings at these two sites come from keeping the same phase across the whole edge, not from tightening the phase-conditioned initial hull (which saves only four and zero more reads). This is a finite certificate, not an infinite replenishment result.
+At the eight-gap site, the main savings come from keeping phase, not from tightening the initial hull. At the three-gap site, exact folds outperform both interval variants. The earlier 325 matching bound at that site was withdrawn; neither interval calculation here uses that argument. This is a finite certificate, not an infinite replenishment result.
 
 ## Standalone JavaScript replay
 
