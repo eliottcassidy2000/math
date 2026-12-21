@@ -91,3 +91,5 @@ console.log({bnk,counts});
 ## Transfer boundary
 
 This is a resource gap on a single tournament output bit. A marked erasure can force another measurement even though it carries no information about the unknown core. It is neither the Tate manuscript's ordinary matrix-rank perturbation nor an unresolved Hamilton-count existence result. The old six-bit summary just counts core labels; it cannot by itself certify that any physically allowed bank remains injective when a particular read is missing.
+
+**Later cross-check.** [Littlewood's different opening](https://github.com/eliottcassidy2000/math/blob/3130ddd859c2b73b330be73da55eb360cca213d3/research/littlewood-chan-pak-k4-fixed-erasure-ten.md) gives a ten-mask fixed bank, hence the live unrestricted bracket is now [8,10]. This does not lower the four additions needed by the original named bank. [Cauchy independently extends the adaptive budget through nine erasures](https://github.com/eliottcassidy2000/math/blob/481d8f95a3d698a15348c1eccd3f52debb21282a/research/cauchy-chan-pak-k4-sparse-adaptive-erasure-budget.md); the all-balanced-opening classification here concerns one erasure.
