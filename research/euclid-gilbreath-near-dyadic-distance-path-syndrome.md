@@ -1,0 +1,49 @@
+# Near-dyadic Pascal charges are residue paths with a small seam syndrome
+
+[Gauss's Mersenne path decoder](https://github.com/eliottcassidy2000/math/blob/c265d8d81104a81bb76f594cfda70b8acb581922/research/gauss-gilbreath-mersenne-distance-parallel-path-charge.md) covers distance M−1 with M a power of two. For every distance **j=M−c** the same path reduction works, with only **min(c,s)** coupled bits when the local source contains s bits. This gives exact weighted minimum charge in time linear in the physical window length for every fixed c, even when j is very large.
+
+Write x for the s+j report bits and z_i=Σ_{k=0}^j binom(j,k)x_(i+k) mod 2 for the s source equations. For every c≤i<s let d_i=Σ_{u=0}^c binom(c,u)z_(i−u). In characteristic two, (1+X)^c(1+X)^j=(1+X)^M=1+X^M. Reversing the c indices (binomial coefficients are symmetric) shows that the differentiated equation is exactly
+```text
+x_(i−c) XOR x_(i−c+M) = d_i .
+```
+These are *all* the step-M pairs on the report window: their smaller endpoint runs from 0 to s−c−1. They form independent paths by residue mod M, each with exactly two complementary assignments after fixing its initial bit.
+
+One does not need two boundary collars of c separate parity constraints. The differentiated equations and the first h=min(c,s) original source bits determine every later z_i recursively, since d_i contains z_i with coefficient one. If s≤c there are no interior equations and h=s directly. Hence each residue path supplies one toggle with an h-bit syndrome: its contribution to these first h original equations. Start every path at zero, compute the discrepancy on the first h bits, then use the ordinary two-choice XOR dynamic program over 2^h states to choose the cheapest set of path complements. This satisfies exactly the original syndrome, not an outer approximation. Arbitrary nonnegative physical report costs are allowed. The signature vectors span all h bits: the original upper-triangular Pascal map is surjective, and one can vary the initial h source bits with all differentiated equations fixed.
+
+The work is O((s+j)c+min(M,s+j)·2^h) using the straightforward boundary construction, and memory O(s+j+2^h). At c=1 there are only the two parity states of the Mersenne formula. At c=3 this keeps an eight-state seam no matter how large M is. This is a local weighted decoder for the restarted source, not a proof of cooling for arbitrary prime histories.
+
+## Small weighted replay
+
+The replay tests all 15,810 syndromes across M=1,2,4,8,16, all 1≤c≤M, source lengths 1–8, and deterministic nonuniform physical costs, against a direct XOR minimization over original columns. The bit-packed replay is for these small seam widths; the algebra is independent of machine bit width.
+
+```js
+
+const bit=(n,k)=>k>=0&&k<=n&&(k&~n)===0;
+function solve(M,c,z,w){
+ const s=z.length,j=M-c,T=s+j,p=Math.min(M,T),h=Math.min(c,s);
+ const D=new Uint8Array(T), x=new Uint8Array(T), base=Array(p).fill(0),alt=base.slice(),req=new Int32Array(p);
+ for(let r=c;r<s;r++){let v=0;for(let k=0;k<=c;k++)if(bit(c,k))v^=z[r-k];D[r-c]=v;}
+ let target=0;for(let r=0;r<h;r++)target|=z[r]<<r;
+ for(let i=0;i<T;i++){
+  const q=i%M;if(i>=M)x[i]=x[i-M]^D[i-M];
+  if(x[i])base[q]+=w[i];else alt[q]+=w[i];
+  let a=0;for(let r=0;r<h;r++)if(bit(j,i-r))a|=1<<r;
+  if(x[i])target^=a;req[q]^=a;
+ }
+ let v=new Float64Array(1<<h).fill(Infinity);v[0]=0;
+ for(let q=0;q<p;q++){let t=v.slice();for(let m=0;m<t.length;m++)t[m]=Math.min(v[m]+base[q],v[m^req[q]]+alt[q]);v=t;}
+ return v[target];
+}
+function brute(M,c,s,w){const j=M-c,T=j+s,L=1<<s;let v=new Float64Array(L).fill(Infinity);v[0]=0;
+ for(let i=0;i<T;i++){let a=0;for(let r=0;r<s;r++)if(bit(j,i-r))a|=1<<r;let q=v.slice();for(let k=0;k<L;k++)q[k]=Math.min(v[k],v[k^a]+w[i]);v=q;}return v;
+}
+let checked=0;for(const M of [1,2,4,8,16])for(let c=1;c<=M;c++)for(let s=1;s<=8;s++){
+ const w=Array.from({length:M-c+s},(_,i)=>(7*i*i+2*c*i+3*s+1)%11);
+ const v=brute(M,c,s,w);for(let z=0;z<v.length;z++){
+  const bits=Array.from({length:s},(_,i)=>z>>i&1);
+  if(solve(M,c,bits,w)!==v[z])throw Error([M,c,s,z]);checked++;
+ }
+}
+
+if(checked!==15810)throw Error(checked);
+```
