@@ -25,3 +25,15 @@ Thus the full hierarchy is:
 - deterministic individual budgets: a three-atom Fano relation can be indispensable.
 
 This is an exact example where the *same* marked positive integral object matters more than every weighted linear read. It uses tournament-like all-pairs second moments, but the crucial distinction is one global integral lift versus a convex mixture of different lifts. It is directly relevant to the arithmetic comparison budget problem and does not assert any actual shtuka comparison has these budgets.
+
+## The mass-three Fano anomaly disappears at mass four
+
+For all nontrivial frequencies of a finite odd abelian G (order N), let the goal be minimizing the worst leakage −log|μ̂(χ)|. A one-outlier defect placed at a difference of odd order t has minimum squared Fourier modulus
+    U=1−2(m−1)(1+cos(π/t))/m².
+Choose t the smallest nontrivial element order allowed. Every competing two-site mass split is no better pointwise at its own difference. Any measure with at least three occupied sites has Σ n_x²≤(m−2)²+2, so its smallest nontrivial squared modulus is at most its Parseval mean
+    1−N(4m−6)/((N−1)m²).
+Consequently the one-outlier is an exact deterministic all-frequency minimax optimum whenever
+    N(4m−6)/(N−1) ≥ 2(m−1)(1+cos(π/t)).
+This holds in particular for all integer m≥N/2+1, using cos≤1. The condition is sufficient, not asserted necessary for arbitrary groups.
+
+On the Fano clock C7 it holds already for every m≥4: at m=4 the left numerator is 7·10/6=35/3, and the right is 6(1+cosπ/7)<35/3 since cosπ/7<cosπ/8<17/18. The left slope exceeds the right slope as m increases. Thus mass3 is the unique anomaly in the all-frequency minimax sequence on this clock: a genuine three-atom Fano difference set beats all two-site defects at m=3, whereas at every m≥4 a one-outlier attains the exact minimax. For mass2 only two-site defects exist. This is a sharp microcosm-to-ordinary-mass cutoff: the special geometry is an integral low-mass phenomenon rather than a failure of the scalar theorem.
