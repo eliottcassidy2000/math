@@ -6,7 +6,7 @@ Start from [Littlewood's inverse Pascal certificate](https://github.com/eliottca
 
 ## Block arithmetic
 
-Equality of the cumulative residues is equivalent to every half-gap difference being a multiple of M, since M is odd. On a changed block write the differences as M times c₀,…,c₇. Each cᵢ is odd. Matching spin-free block moments to degree d is the integral condition that the generating polynomial F(X)=Σ cᵢ Xⁱ be divisible by (1−X)^(d+1): the derivative basis and ordinary powers span the same rational polynomial test space. The exact minimum of max|cᵢ| is
+Equality of the cumulative residues is equivalent to every half-gap difference being a multiple of M, since M is odd. On a changed block write the differences as M times c₀,…,c₇. Each cᵢ is odd. Matching block moments to degree d is the integral condition that the generating polynomial F(X)=Σ cᵢ Xⁱ be divisible by (1−X)^(d+1): the derivative basis and ordinary powers span the same rational polynomial test space. The exact minimum of max|cᵢ| is
 ```
 top matched degree  2  3  4  5   6
 minimum height      1  3  5  9  35
@@ -34,4 +34,18 @@ function exists(d,B){
 }
 for(const [d,h] of [[2,1],[3,3],[4,5],[5,9],[6,35]])
  if(!exists(d,h)||(h>1&&exists(d,h-2)))throw Error(d);
+```
+
+## One pooled fifth read already distinguishes the isolated flip
+
+At coefficient cap 7, there are exactly **two** acceptable fourth-moment profiles, the displayed vector and its negative. To check, write F=(1−X)^5(a+bX+cX²); the first and last entries show |a|,|c|≤7 and both odd; the second gives |b|≤42, and b is even by reducing the identity modulo 2. Checking these three small ranges leaves precisely (a,b,c)=(1,2,1) and its negative. Their fifth moments are ∓5!·4=∓480 in coefficient units, by the fifth derivative at 1. Passing to absolute gap indices does not change those differences because degrees 0–4 agree in each block. Therefore the thirteen changed blocks give a nonzero odd multiple of 480M in *one pooled* fifth moment, and the absolute difference 480M is attainable by balancing the block signs 7 to 6. This extends [Parmenides' pooled third-moment obstruction at cap 3M](https://github.com/eliottcassidy2000/abstract-structures/blob/75f31a42f6ebdc0640f8b1d0f4317db2caad674f/abstract-concepts/tower-singer-single-read-and-gilbreath-third-moment-cap.md) to the full cap 8,192 and the sharp next degree.
+
+```js
+const out=[], s=[1,-5,10,-10,5,-1];
+for(let a=-7;a<=7;a+=2)for(let b=-42;b<=42;b+=2)
+for(let c=-7;c<=7;c+=2){
+ const v=Array.from({length:8},(_,j)=>a*(s[j]||0)+b*(s[j-1]||0)+c*(s[j-2]||0));
+ if(v.every(x=>Math.abs(x)<=7))out.push([a,b,c]);
+}
+if(JSON.stringify(out)!=='[[-1,-2,-1],[1,2,1]]')throw Error(out);
 ```
