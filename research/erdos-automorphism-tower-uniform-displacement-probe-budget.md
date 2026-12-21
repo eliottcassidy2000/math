@@ -26,7 +26,7 @@ a ↦ av + e Tr(ca),      a in F_128,
 ```
 where Tr is the absolute field trace and c≠0. For v≠0 the e=0 map is invertible. At e=1 a nonzero kernel element must equal 1/v, and this element is in the kernel exactly when Tr(c/v)=1. Thus seven probes work in this family iff the inverse span of V has dimension <7. The response at x is nonzero because the trace pairing is nondegenerate.
 
-In F₂[t]/(t⁷+t+1) encode coefficients by a binary integer. For V=span(1,t,t²), c=40 has Tr(c/v)=0 at all seven nonzero v. Restrict to subspaces for m=1,2. Thus the sharp uniform budget at d=7 is seven for m≤3 and m+1 for m≥7. For m=4,5,6 the unrestricted budget is seven or eight; eight are sufficient and seven using the square field multiplication bank are impossible by the census below. This last exclusion is not a lower bound on other seven-probe designs.
+In F₂[t]/(t⁷+t+1) encode coefficients by a binary integer. For V=span(1,t,t²), c=40 has Tr(c/v)=0 at all seven nonzero v. Restrict to subspaces for m=1,2. Thus the sharp uniform budget at d=7 is seven for m≤3 within the square multiplication family, and m+1 for m≥7. For m=4,5,6 seven using the square field multiplication bank are impossible by the census below. A separate non-field construction closes m=4 in the last section. This last exclusion is not a lower bound on other seven-probe designs.
 
 ## Exact inverse-span census
 
@@ -80,3 +80,26 @@ for m in range(1,7):
                            for S in spaces).items()))
 ```
 The enumeration starts at the zero space and adjoining one outside vector gives precisely every one-dimensional extension; sets remove all duplicate bases. The small cases exhibit the same distinction as marked tiling probes: reading a chosen row and choosing one bank that works on every possible row are different optimization problems.
+
+## Non-field seven-probe witness at m=4
+
+The unrestricted rank-four case closes: seven probes are optimal. Encode the seven columns of each basis matrix by binary integers (the output z is the low bit); the seam matrix J has column list (1,0,0,0,0,0,0). The following certificate checks all 32 matrices in the augmented five-dimensional space. Only 0 and J are singular. In particular the negative field census does not extend to arbitrary banks.
+
+```python
+from collections import Counter
+A=[(91,38,44,64,29,99,58),(8,109,28,29,24,66,81),
+   (56,12,7,13,36,86,18),(101,27,122,92,124,81,49)]
+ranks=Counter()
+for n in range(16):
+    for e in range(2):
+        cols=[e,0,0,0,0,0,0]
+        for i,row in enumerate(A):
+            if n>>i&1:
+                cols=[x^y for x,y in zip(cols,row)]
+        r=rank(cols)  # rank() above
+        assert r==(7 if n else e)
+        ranks[r]+=1
+assert ranks=={0:1,1:1,7:30}
+```
+
+For m=5,6 the unrestricted gap is still seven versus eight.
