@@ -42,3 +42,42 @@ The finite checks over p=5,7,11,13,17 and L from max(40,p+12) through 140 replay
 For p≥13 the above cutoff covers the very first depth L=p+6 at which the finite- and infinite-rotation branches have different relation tests. Indeed, they first differ at a pure rotation t^(kp) with k nonzero. With 0 or 2 b-letters one cannot make this and kill the triangular component. Four b-letters require three a-counts all equal to kp, so cost at least 3p+4. With at least six b-letters the cost is at least p+6 and the tour above attains it.
 
 At L=p+6 the halted branch uses (h,δ)=(p+2,1); by the [infinite-branch formula](https://github.com/eliottcassidy2000/math/blob/20a1d8309218499576cbab7a47064c0e318580c8/research/hardy-triangular-clock-exact-local-order-from-depth-12.md), that branch uses (m,h,δ)=(p+3,p,3). Subtraction shows that the halted minimum exceeds the infinite-branch minimum by (3/2)(3p²+4p−27). At the very next depth p+7, the halted model uses (h,δ)=(p+2,3) while the infinite model uses (m,h,δ)=(p+2,p+3,2). This reverses the comparison: the halted minimum is now smaller. The exact first-hit effect is not monotone across the two branches even though each branch separately has a nondecreasing size requirement.
+
+## Complete small-prime bridge from the presentation threshold
+
+Exact enumeration extends the halted formula to every L≥max(12,p+6), with just two exceptions: (p,L)=(5,12) gives (h,δ)=(7,7) and order 1470; (5,13) gives (h,δ)=(9,1) and order 1830. Both are beyond the depth at which the marked group is forced to be a quotient. Below p+6 the two branches have exactly the same tested relations. This leaves only (p,L)=(5,11) below the depth-12 threshold as a distinct short-depth model problem.
+
+The finite replay below uses actual breadth-first word evaluation, rather than the near-center assumptions in the proof. A kernel vector of length ≤L is detected by recording just the states with d=0 and b-level 0 and checking ideal membership by the inverse basis matrix. The upper enumeration bound h=L+1 is safe: larger h sees no word of tested length and has larger index than a balanced ideal at L+1. All possible p with max(12,p+6)≤L<19 are covered.
+
+```js
+for(const p of [5,7,11]){
+ let layer=[[0,0,0,0]], seen=new Set(["0,0,0,0"]), bad=[];
+ const dist=h=>{let q=(h%p+p)%p;return Math.min(q,p-q)};
+ for(let L=1;L<19;L++){
+  const next=[];
+  for(const [d,x,y,e] of layer){
+   const [u,v]=[[1,0],[0,1],[-1,-1]][e%3],s=e%2?-1:1;
+   for(const z of [[(d+s+p)%p,x+u,y+v,e],[(d-s+p)%p,x-u,y-v,e],
+                    [d,x,y,(e+1)%6],[d,x,y,(e+5)%6]]){
+    const k=z.join();if(seen.has(k))continue;
+    seen.add(k);next.push(z);
+    if(z[0]===0&&z[3]===0)bad.push(z.slice(1,3));
+   }
+  }
+  layer=next;
+  if(L<Math.max(12,p+6))continue;
+  let best=Infinity,arg=[];
+  for(let h=1;h<=L+1;h++)for(let y=0;2*y<=h;y++){
+   const N=h*h-h*y+y*y;
+   if(N<best&&bad.every(([A,B])=>((h-y)*A+y*B)%N||(-y*A+h*B)%N)){
+    best=N;arg=[h,h-2*y];
+   }
+  }
+  let h=L-5,delta;
+  if(dist(h)>=2)delta=h%2?3:2;
+  else if((++h)%p)delta=h%2?1:2;
+  else {++h;delta=h%2}
+  if(best!==(3*h*h+delta*delta)/4)globalThis.console.log(p,L,arg,6*p*best);
+ }
+}
+```
