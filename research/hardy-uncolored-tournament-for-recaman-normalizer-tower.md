@@ -1,0 +1,23 @@
+# Remove the colors from the Recamán normalizer tower
+
+[Weil's construction](https://github.com/eliottcassidy2000/math/blob/4011d2d8a02ae991a63219f3216b6a91f2684323/research/weil-recaman-tournament-normalizer-halting-variant.md) gives a fixed computable countable 3-group K and computable machine-dependent subgroups H such that the relative normalizer tower stabilizes finitely iff the machine halts, otherwise first at ω. Its colored Cayley tournament turns normalizing into preserving the named coset partition. **The edge colors can be removed entirely while preserving the exact group and its regular action.** The partition is still named, the ambient tournament is countable, and this is not ordinary iteration of finite-group Aut.
+
+## Uncolored rigid-layer construction
+
+The construction works uniformly for any computable countable group K with a computable enumeration of its elements and no involutions. Use a base carrier Q×K, with one copy of a Cayley tournament on K in each rational layer. Choose the Cayley orientation by picking, computably, one from each pair {s,s⁻¹} of nonidentities. For each ordered pair i<j of rational layers, orient every edge forward except the perfect matching
+```
+(i,x)  ---  (j,x d(i,j)).
+```
+Set d(i,j)=1 except d(1,r_s)=s, where s runs over K and r_s>1 are distinct computable coded rationals with decidable decoding (e.g. distinct integers 2,3,…). In particular layer 0 has identity matchings with every other layer.
+
+Now enumerate Q without repetitions. For the layer at index n replace each base vertex by a rigid finite tournament of size n+4, copying every intervertex arrow uniformly across its fibers. A convenient rigid n-vertex tournament for n≥4 is the transitive tournament with the unique first–last edge reversed. Its outdegrees distinguish all vertices except the top two and bottom two; the single arrow within each tied pair fixes them both.
+
+**No colors remain in the final tournament.** To recover the layer names intrinsically, call a set a module if each outside vertex sees all its members in one direction. Every pair of distinct base vertices has infinitely many distinguishers. If in the same layer, a reversed matching in each other layer distinguishes them. If in different layers, choose infinitely many intermediate layers; a vertex outside their at most two matched exceptions in each intermediate layer distinguishes them whenever |K|≥3. The only other involution-free case is the trivial group: then all interlayer arrows are reversed and every intervening vertex distinguishes the pair. Thus in the blowup a finite module cannot meet two different fibers, as infinitely many distinguishers remain outside it. The maximal finite modules are exactly the fibers. Their sizes recover each rational layer, and rigidity fixes the internal coordinates after the destination fiber is known.
+
+An automorphism of the uncolored tournament now induces a separate permutation ψᵢ of K on each layer. The unique reversed perfect matching from layer 0 to each other layer synchronizes all of them to one permutation ψ (use the inverse matching for layers below 0). The reversed matching from 1 to r_s forces ψ(xs)=ψ(x)s. Hence ψ(x)=ψ(1)x, and conversely every left translation extends to an automorphism. The full automorphism group is exactly K; we did not merely embed K inside a larger symmetry group.
+
+## The relative tower survives without edge colors
+
+In each layer-0 module choose the first vertex of its rigid tournament, giving an intrinsically invariant copy of the left regular K-set. For H≤K put the orbit blocks Hx on this copy; give every other vertex its own singleton block. Any automorphism already preserves the invariant copy. It preserves the partition iff its left translation g belongs to N_K(H). Requiring it also fixes the distinguished block H reduces the group to H. After dropping only that block mark and recomputing the orbit partition on the invariant copy (leaving other vertices as singletons), one obtains the next relative normalizer exactly. In Weil's fixed K and machine-dependent starting partition this has the same finite-or-ω stopping distinction, now with a fixed *uncolored* computable tournament.
+
+This uses the same information-loss principle as the [archived 852655 Recamán landing gate](https://github.com/eliottcassidy2000/math/blob/7f3e9b741fd27643fc314184d2d99eff8f5409a7/05-knowledge/results/recaman_852655_landing_gates_20261201/README.md): keep the register that actually controls the next move. Here edge colors were auxiliary syntax; the changing subgroup partition is the register. An ordinary Aut iteration would keep the abstract group and forget that partition, so the original conjecture is not settled.
