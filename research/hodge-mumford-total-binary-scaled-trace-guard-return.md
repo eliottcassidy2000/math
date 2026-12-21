@@ -42,3 +42,15 @@ At this endpoint the quadratic scalar loss is governed by the normalized quadrat
 t(v²)=4ab, so t(v²)/2=2ab is even. Thus for the *same input twice*, not two independent K vectors, the diagonal trace has one more binary digit than the mixed trace pairing. In fact t(v²) is divisible by 4. Therefore the quadratic correction is divisible by 2^(2e+1). Terms with n≥3 satisfy ne−v₂(n!)≥2e+1 for e≥2 (at n=3 this is 3e−1≥2e+1). Mixed scalar inputs are already divisible by 2^s. Hence log and exp preserve J also at the endpoint. The full formula follows.
 
 The distinction between the mixed trace pairing and its diagonal is the same two-lattice phenomenon seen in the K4 XOR microcosm, the marked Zeckendorf carry seam, and the old dyadic Witt comparison: a quadratic square can have an extra parity digit invisible to a generic product bound. Here it is used to preserve the endpoint of an exact integral unit coordinate decomposition, not as a claim about global Hodge cycles or general arithmetic height.
+
+## 5. Finite exact replay
+
+The largest ideal in J is 2^eO ∩ 2^sD^(-1)=π^N O, N=max(3e,3s−2). Enumerate all units in O/π^N, using coordinate moduli 2^ceil((N−i)/3), i=0,1,2, multiplying by π³=2. Count the cosets whose 2^j-th powers fall in 1+J. Dividing the raw counts by the size of 1+J gives the following exact arrays (j begins at 0):
+
+- e=2,s=2: 1,8,16,32
+- e=2,s=3: 1,16,32,64
+- e=2,s=4: 1,16,64,128
+- e=2,s=5: 1,16,64,256
+- e=3,s=6: 1,16,128,512,2048.
+
+Every array equals the product of 2^min(j,d) over d=(1,e+1,e−1,s−2). In particular the maximal scalar thickness is tested separately from the interior.
