@@ -25,3 +25,20 @@ The sum is a unit mod 3 because its last term is a unit and all other terms vani
 Use r=2k letters and pair positions (0,1),(2,3),…,(2k−2,2k−1). On pair t put (1, 1+h_t), with h_t=2·3^(2t+1) and t starting at zero. Switch that pair to (1+h_t,1) or leave it as it is. All 2^k words have the same length, the same total rate, and the same odd endpoint progression modulo 2·3^(2k). Every sufficiently large endpoint in the progression therefore has at least 2^k distinct positive same-depth predecessors, each using the same total valuation. Two distinct words cannot name the same predecessor because exact valuations are determined by iteration. Switching any pair earlier increases the carry, hence lowers its predecessor when all other marks are fixed.
 
 The exact total is A=2k+3(9^k−1)/4. Among k independently switchable *disjoint two-letter* transfers this is the least total valuation budget, even if more letters are allowed: sorting the later indices gives j_t≥2t+1, and each disjoint pair demands at least the baseline two units plus its transfer magnitude. This minimum is for the disjoint two-letter construction, not a bound for all large inverse fibers. The natural next test is whether overlapping transfers can cancel ternary carries at lower total cost while retaining the first-drop or inverse-minimum mark.
+
+## Overlapping unit transfers reduce the cost to A=r+4
+
+For every r≥3, use the two exact words
+
+    a = (1,3, 1 repeated r−3 times, 3)
+    b = (2,3, 1 repeated r−4 times, 2,1)   if r≥4
+    b = (2,4,1)                           if r=3.
+
+Both total r+4, and their final valuations differ by two. In terms of numbered prefix indices l, the difference 2^B_l−2^A_l is 2 at l=1; it is 2^(l+2) for 2≤l≤r−2; and it is 3·2^(r+1) at l=r−1. Therefore
+
+    C_b−C_a = 2·3^(r−2) + Σ_(l=2)^(r−2) 3^(r−1−l) 2^(l+2) + 3·2^(r+1)
+            = 18·3^(r−2) = 2·3^r.
+
+For the geometric sum use 3−2=1, including the empty sum when r=3. Thus the words share one positive odd endpoint progression, and the predecessor for b is exactly **two smaller** than the predecessor for a. In particular, any actual orbit exhibiting the a word already carries a strict same-depth inverse-minimum witness (except a nonpositive alternative, which cannot happen for positive integer starts here: both starts are odd and a cannot start at 1 or 3 with its first two valuations 1,3). It is a named positive coalescence, not an assumption that arbitrary bad orbits contain this word. At r=3 the least positive odd shared endpoint is 11, giving starts 51 and 49.
+
+This shows why the single-transfer modulus cannot be multiplied into a barrier for arbitrary valuation rearrangements. One unit is moved from the last letter to the first, and one from that same last letter to the penultimate letter. Their carry changes cancel exactly after using 3−2=1. A finite composition scan at depths 3 through 10 found no pair with different last letters at a smaller budget; only the displayed upper bound is proved all-depth here.
