@@ -51,3 +51,17 @@ $$
 If \(a\ge2\), then \(q=p\) and \(p-1=2\), giving exactly the ternary step. Once a reverse ray leaves the ternary family, all later exponents must be one, since a step with \(a\ge2\) would have a ternary predecessor. The subsequent odd primes would satisfy \(p_{i+1}=2p_i+1\). No such prime chain is infinite: \(p_{i+t}\equiv2^t-1\pmod{p_i}\), and one may take \(t\) to be the multiplicative order of 2 modulo the fixed odd prime \(p_i\). Thus no escape from the ternary family leads to an infinite abelian ray. The allowed small starting types follow from \(\operatorname{Aut}(C_2)=1\) and \(\operatorname{Aut}(1)=1\).
 
 The small target suggested by this classification is **an infinite reverse ray from a complete finite group with infinitely many nonabelian rungs**, or a robust proof of its impossibility in a specified solvable family. Either outcome would genuinely constrain fixed-terminal compilers. This is separate from the [nonabelian forward increment target](https://github.com/eliottcassidy2000/math/blob/9fd6214ab56b493d84e065710a136d3e36d4934d/research/euler-tower-abelian-checkpoint-no-increment.md).
+
+### Do not confuse nonabelian padding with a new reverse mechanism
+
+The bare requirement that all reverse rungs be nonabelian is easy to meet by padding. Take a finite perfect complete group \(K\), such as [\(M_{11}\)](https://docs.gap-system.org/pkg/atlasrep/doc/chap3.html), and put \(A_k=C_{2\cdot3^k}\). Since \(K\times1\) is the derived subgroup and \(1\times A_k\) is the center, both are characteristic and
+$$
+\operatorname{Aut}(K\times A_k)=K\times\operatorname{Aut}(A_k).
+$$
+This gives a nonabelian reverse ray toward the complete group \(K\), with exactly the same ternary scalar mechanism. Thus the genuinely new fixed-terminal test is an intrinsic reverse family not obtained by padding an abelian ray; merely finding a nonabelian group at every address does not supply a computational update.
+
+### A mark-death variation with a computable no-death screen
+
+Instead of whole-tower stabilization, ask whether a distinguished seed element is ever killed by the composite of the natural inner maps. This is a different reachability predicate. The weaker predicate “the kernel on the seed eventually stops changing” is always true for a finite seed and cannot encode halting.
+
+Let \(K_j=\ker(G_0\to G_j)\). Then \(K_{j+1}/K_j\) is central in \(G_0/K_j\), since its image at stage \(j\) is central in the **whole** stage \(G_j\). Inductively \(K_j\subseteq Z_j(G_0)\), the \(j\)-th upper center. Anything outside the easily computed hypercenter \(Z_\infty(G_0)\) therefore survives every finite stage. In the useful special case that \(G_0/Z(G_0)\) is centerless, every kernel from stage one onward is exactly \(Z(G_0)\), so mark death is immediately decidable in that subfamily. This filter does not settle the mark-death problem for general finite seeds: being central in the ancestral image is necessary, not sufficient, for the next loss. That difference between a local mark and the whole rung is the point of the variant.
