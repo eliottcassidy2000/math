@@ -48,3 +48,26 @@ for (const p of [3,5,7]) for(let T=1;T<=3;T++)for(let e=1;e<=T;e++){
   if(U((a+b+c*a*b)%M)!==U(a)*U(b)%N)throw Error("law");
 }
 ```
+
+
+## 4. The ramp companion is complete; the full third rung and the tame boundary
+
+While this was being checked, [Hadamard computed the ramp normalizer J](https://github.com/eliottcassidy2000/math/blob/6de67b84727658d660d0dc20e43e7c3b922a7654/research/automorphism-tower-perfect-rotation-fourth-ramp-and-third-center.md) and its abelianization. One more normalizer calculation closes the full third rung, **including the tame center at e=1**.
+
+Use the notation of that theorem: I=S^m, D=C_m the outer diagonal group, Ω=D⋊(C_f×C₂), and J/I consists of ramps `(γ^iη₀)_i` and independent affine factor permutations. Its perfect residual is I because I is perfect and J/I is solvable. Moreover J≤Aut(I), so any automorphism of J fixing I pointwise is the identity (compare the conjugation actions on I). Therefore Aut J is exactly the normalizer of J in Aut I, under restriction: a normalizer always acts on J by conjugation, and equivariance forces an arbitrary restriction to normalize.
+
+That normalizer is J itself. In the outer wreath product the permutation component must normalize the affine permutation group, which is self-normalizing: its derived group is the regular translations (use the slope −1), and normalizing those already means affine. Remove that permutation using J. For a surviving base chart (η_i)_i, project the charts to the abelian group Ω/D. Conjugating translation by 1 says the difference of consecutive projected charts is constant, say κ, with mκ=0. Conjugating the pure slope −1 says the difference between the projected charts at i and −i is constant. Consequently 2κ=0, hence κ=0 since m is odd. Write η_i=δ_iη₀ with δ_i∈D. Conjugating the uniform graph automorphism now gives the chart δ_i² times a uniform element, since the graph inverts D. For this to belong to J the exponents of δ_i² must be affine in i. As 2 is invertible mod m, the exponents of δ_i are affine as well. This is already a ramp in J. Thus J is complete.
+
+In the split `Aut² G = J×C` of the companion theorem, with C cyclic as computed above, J complete makes the full next group
+     
+    Aut³ G ≅ J × [ Hom(J_ab,C) ⋊ Aut(C) ],
+
+with natural scaling on the range of the shear. Indeed C is the characteristic center, restriction to it and the quotient J gives the usual triangular automorphisms, and the inner action of J on J_ab is trivial. For e≥2 this is explicitly
+     
+    J × [ (C_(p^(e−1)))² ⋊ (Z/p^T)^× ],
+
+because the two p-rails of J_ab are C_(p^(e−1)). For e=1, C=(Z/p^T)^× is cyclic of order (p−1)p^(T−1), and J_ab=C_f×C₂×C_(p−1) with f|p−1. Thus the shear group is C_f×C₂×C_(p−1), with scalar multiplication on each coordinate. The center of the bracket consists of the shears fixed by all units, precisely the 2-torsion (inversion removes everything else and all units are odd), and the scalars acting trivially on all shears, precisely 1 mod (p−1). The two centered factors commute. In particular, writing ε=1 if f is even and ε=0 otherwise,
+     
+    Z(Aut³ G) ≅ C₂^(2+ε) × C_(p^max(T−2,0))    (e=1).
+
+So the old fourth-slot distinction becomes sharp in both regimes. The named ramp and its signed Pythagorean cross term survive the passage to the companion but do **not** generate a fresh outer action at the following rung: the companion is already complete. The full third transition is a clean shear-and-scalar product, with an unavoidable short binary part at the e=1 boundary. No recurrence at later rungs is asserted.
