@@ -53,7 +53,7 @@ For the all-zero target at depth3 the adjacent curvature register is constant. C
 ```
 Z_L = 13 + (8+2r)·2^k.
 ```
-At L=1 it has25, and at L=0 all27 triples are permitted. This gives growth rate 2^(1/4), and directly explains the eight moving zero-curvature patterns that never become the binary model.
+At L=1 it has25, and at L=0 all27 triples are permitted. This gives growth rate 2^(1/4), and directly explains the eight moving constant-unit-curvature states that never become the binary model.
 
 For the all-one target retain only graph edges whose curvature difference is one. Its equitable quotient has 11 classes:
 ```
