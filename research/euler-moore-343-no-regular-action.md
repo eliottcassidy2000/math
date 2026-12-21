@@ -1,0 +1,9 @@
+# No regular group on the 343 sites can preserve the whole equality graph
+
+By the [regular-action inventory](https://github.com/eliottcassidy2000/math/blob/02592e118e91790d84bc28a5195ab3981dbed9b1/research/euler-moore-343-nonabelian-clock-inventory.md), a regular group preserving the equality graph would act faithfully as UT₃(F₇) on the marked plane. Choose a nonidentity transvection. It fixes exactly 8 plane points, 8 plane lines and 49 nonincident pairs, and no residual site by regularity. Therefore it fixes exactly 65 vertices of the full Moore graph.
+
+The graph induced on fixed vertices has diameter at most two, since the unique common neighbor of every two fixed nonadjacent vertices is fixed. It has no triangles or squares. Such a graph is regular unless it is a star: if M is its adjacency and D the degree diagonal, then M²+M=J+D−I, and taking a commutator with M gives (1−M_ij)(d_i−d_j)=0. A disconnected complement of a triangle-free graph forces the graph to be complete bipartite, and the absence of squares then forces a star. Here the fixed plane vertices already contain an edge between the transvection's center and its axis, and each endpoint has degree at least eight in the fixed graph. Thus the graph is not a star.
+
+For a regular such graph on 65 vertices the radius-two count forces degree eight. Its two nontrivial eigenvalues solve x²+x−7=0; their irrational conjugacy forces equal multiplicities 32 and 32. The trace would then be 8−32=−24, contradicting the zero diagonal. Hence no such regular action exists, abelian or nonabelian. In fact the same argument forbids any plane transvection that fixes no residual site, whether or not the ambient action is regular.
+
+This is an obstruction to a symmetry ansatz on the equality face, not to equality itself and not to existence of the degree-57 graph.
