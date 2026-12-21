@@ -1,0 +1,9 @@
+# The abstract automorphism group already reads the Ferrers counter and chosen move
+
+In [Gauss's four-exponent source](https://github.com/eliottcassidy2000/math/blob/db2283e0634729215e13933baa5c1238ee1daa0c/research/gauss-ferrers-selector-characteristic-derived-core-of-normalizer.md), fix the rail prime p and set J=C_p × C_(p²) × (C_(p³))^D × (C_(p⁴))^k, where k is 1,2,3, D=r−2−k and r≥9. The natural reduction map from G=Aut(J) onto the indicated parabolic P has a p-group kernel. Indeed its kernel elements are exactly 1+a for endomorphisms a with image in pJ: such a is nilpotent because a^i(J)⊂p^iJ, so all 1+a are invertible. The set of a is an additive p-group, making the kernel a p-group by its cardinality.
+
+The preimage of the upper unipotent radical of P is then a normal p-subgroup; its quotient is GL₁(F_p)² × GL_D(F_p) × GL_k(F_p), which has no nontrivial normal p-subgroup. For completeness, any normal p-subgroup of GL_d(F_p) fixes a nonzero vector by the orbit count on the vector space, and its fixed space is invariant under all GL_d and therefore is the whole space. It follows that this preimage is exactly the characteristic subgroup O_p(G).
+
+**Intrinsic decoder:** compute s=v_p(|G/O_p(G)|) on the abstract group, not on a marked action. Then
+s = binom(D,2) + binom(k,2), with the second summand in {0,1,3}.
+Since D≥4, successive triangular values differ by at least 4. Thus D is the largest d with binom(d,2)≤s, and the residual 0,1,3 reads k=1,2,3 respectively. The old rank r=2+D+k and move k−2 are both recovered. For multiple disjoint rails this applies separately to each specified factor; mixing abstract rails is not claimed. This is an exact scalar substitute for finding the smaller reduction kernel. It recovers the move already encoded; it does not select the move or regenerate the next state through ordinary Aut.
