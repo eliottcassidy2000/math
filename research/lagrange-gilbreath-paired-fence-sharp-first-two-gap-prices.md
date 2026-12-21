@@ -18,7 +18,7 @@ At w=4 the multipliers 1 and 2 have no eligible A, 3 and 6 first fail mod 11, 4 
 |3|158|15|2|1|1|
 |4|211|20|4|0|1|
 |5|263|24|4|2|1|
-|6|315|30|3|3|2|
+|6|315|30|4|3|1|
 
 Replay in plain Python:
 
