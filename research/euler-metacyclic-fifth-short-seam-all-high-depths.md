@@ -1,0 +1,7 @@
+# The shorter fifth-center lift works at every t≥2m
+
+Use the [characteristic fourth companion and shorter seam](metacyclic-fifth-center-boundary-characteristic-companion.md), with p≥5, m≥3, t≥2m, T=t−m, and G₄=L×C. The constructed canonical homomorphism h:C_ab→Z(C) has image p^(m−1)Z(C) of exponent p^(T−m+1); its composite with the center inclusion is multiplication by p^(2m−2). The resulting automorphism β(c)=c h(c) is central in Aut(C).
+
+To extend β to a central automorphism of G₄ it need not fix all of Z(C). It need only fix the image of each possible cross homomorphism L→Z(C). The p-part of L_ab has exponent p^m, since the three tame holomorph factors have translation exponents m+1,m,1 and abelianization their unit groups. Hence all those cross maps land in Z(C)[p^m]. Multiplication by p^(2m−2) kills this subgroup because 2m−2≥m. Thus β commutes with every cross map at **every** high depth, including when it acts nontrivially on the full center. It already commutes with Aut(C) and with the inner action on L. Characteristicity of C ensures these exhaust Aut(G₄).
+
+Its exact order is p^(T−m+1). Indeed the correction after k repetitions is h(c) multiplied by the geometric sum of the first k powers of 1+p^(2m−2). For odd p that sum has p-valuation v_p(k), and the image of h contains an element of its full exponent. Therefore the fifth center contains an element of exact order **p^(t−2m+1)** for *every* t≥2m. This is a lower bound on the center, not a computation of the full fifth group or its eventual stabilization.
