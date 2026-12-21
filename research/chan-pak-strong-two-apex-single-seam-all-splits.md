@@ -128,3 +128,74 @@ For reproducibility, the new r=10 and r=11 witnesses are (H, binary integer A, b
 ```
 
 Draws on the old matrix/tournament tiling duality, the marked diagonal glue from arithmetic tensors, the two shore Ferrers correction, and the pairwise/self-converse distinction (converse turns an end read into a start read). It also realizes the earlier 3+1 hidden tetrahedron of four sufficient integers without dropping the marked paths. Strong two-apex construction and exact finite coverage are proved; eventual full coverage remains open.
+
+## 4. Combining the independent five-terminal bank: full closure at r=11
+
+Euler's [five-terminal signatures](https://github.com/eliottcassidy2000/math/blob/22143bfecf1dba8678a3f08613dc21bc07572416/research/euler-chan-pak-five-terminal-bank-closes-small-gap.md) give 62 of the 63 remaining size-four-bank misses at r=11. Exactly one survives: **8,394,997**. The strong seam sweep above already gives H=8,394,997 with A=26, C=208562, binary words 11010 and 110010111010110010 (take converse of the latter). Thus **the combined bank closes all 1,535 odd targets inside the endpoint gap at r=11**. This is one further dyadic level, not an all-scale result.
+
+Five-terminal witnesses for the 62 restored values (H, lex edge mask, marked mask, binary chain integer):
+```
+8396723 1014 29 146874
+8397007 1014 29 153195
+8396237 1015 16 408646
+8396351 1015 16 429182
+8396313 1015 16 435105
+8396241 1015 16 463845
+8395875 1015 16 475085
+8396187 1015 16 526503
+8396189 1015 8 262556
+8396597 1015 8 294361
+8396471 1015 24 172752
+8396215 1015 24 173768
+8394907 1015 4 381866
+8397431 1015 4 388614
+8395695 1015 4 424745
+8397173 1015 4 432889
+8394867 1015 4 459773
+8396019 1015 4 517535
+8395873 1015 20 212272
+8397105 1015 20 217188
+8395249 1015 20 245989
+8397781 1015 12 190437
+8396947 1015 2 522058
+8394973 1015 2 560206
+8397489 1015 2 612713
+8394975 1015 18 253592
+8395313 1015 18 259444
+8396533 1015 18 288721
+8395703 1015 18 307325
+8397147 1015 18 335871
+8395689 1015 26 163179
+8396107 1015 22 182286
+8397209 1015 14 146194
+8396387 1015 1 470560
+8396405 1015 1 472160
+8394875 1015 1 483400
+8396397 1015 1 836935
+8395511 1015 17 272892
+8397239 1015 17 282426
+8396881 1015 17 334599
+8396299 1015 25 148788
+8395897 1015 21 188222
+8396007 1015 13 147970
+8396133 1015 3 421031
+8397427 1015 3 436383
+8396081 1015 27 140311
+8397025 1015 7 209998
+8395985 1015 23 147970
+8395377 1019 16 252285
+8395307 1019 26 180149
+8396337 1019 26 185551
+8395371 1019 17 204844
+8397709 1019 19 187001
+8396221 1013 17 249355
+8397761 1013 12 237659
+8397193 1013 13 156064
+8394945 1013 2 575238
+8396193 1013 7 231990
+8395147 1013 14 168156
+8396357 1021 30 195381
+8396309 1011 8 329857
+8397817 1011 24 157622
+```
+The complete one-apex chart gives strong witnesses because its reduced word begins with 1 and ends with 0. The additional terminal witnesses are reachable by construction; the size-three/four bank may be restricted to the reachable variants without changing the earlier residual totals (Euler's independent census). Thus the combined r=11 conclusion can be checked using the explicitly reachable representatives too.
