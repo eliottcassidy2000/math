@@ -1,0 +1,19 @@
+# A product of distinct complete simple terminals still has a decidable basin
+
+Extend the [single-simple-terminal calculation](gauss-mathieu-m11-entire-stopping-basin-decidable.md). Fix a nonempty product S of pairwise nonisomorphic nonabelian complete simple groups with trivial Schur multipliers. Then the finite groups whose ordinary automorphism iterates reach S are exactly S × C_m, where the cyclic unit-group countdown from m stays cyclic until it reaches 1. In particular using a whole product of these cores as one terminal does not circumvent the decidability obstruction.
+
+## Split the image that is already present
+
+Suppose G reaches S at stage t. The composite of the natural conjugation maps has kernel inside Z_t(G), by the successive central-kernel argument, and its image I is subnormal in S. Indeed a subnormal chain maps to a subnormal chain under a homomorphism and each next conjugation image is normal in the next full automorphism group. Every subnormal subgroup of a product of nonabelian simple groups is a subproduct: a normal subgroup is a subproduct by commuting with the individual factors, and induction down a subnormal chain then applies. Thus I consists of some subset of the terminal factors.
+
+For every factor S_i in I, take its preimage and peel off the successive central kernels. A central extension of a perfect group of trivial Schur multiplier splits, by the universal central extension theorem. At each peel the resulting S_i is the derived subgroup of the central extension S_i × Z, so it is characteristic there and normal in the whole rung; use its preimage for the next peel. This gives a normal copy of S_i in G inducing the prescribed factor in I. Completeness splits it from G, and the copies for distinct factors commute. Every normal copy of one of these types is unique: distinct normal simple copies would commute and inject along each conjugation (they are centerless), giving two independent copies of the same type in the terminal subnormal image. Thus all the split factors are characteristic, as is their common centralizer. The actual tower decomposes as the fixed product I times the ordinary tower of that centralizer.
+
+The complementary seed is nilpotent, since it centralizes I and maps to the identity under the composite (the image of G is I and I is centerless). If I were empty to start with, G itself would be nilpotent by the same kernel bound.
+
+## Missing factors cannot emerge from the residual nilpotent seed
+
+If a nilpotent seed reached a nonempty product of the indicated simple groups, consider its last nilpotent rung N before that terminal. The next rung is nonnilpotent, so its own composite conjugation image into the terminal is nontrivial (otherwise it would lie in its upper central series). By the preceding split it has a normal simple factor of one of the terminal types. But a finite nilpotent N admits no such factor in Aut(N), by the linked central-automorphism/linear-quotient lemma: its only possible nonabelian normal simple types there are prime-field PSL, none of which is complete. Contradiction. Apply this to the complementary seed to show that every terminal factor was present at the beginning.
+
+The complementary tower must therefore reach the trivial group. As in the one-factor proof, a finite group with cyclic Aut must itself be cyclic: Inn is then cyclic, so the group is abelian; opposite shears exclude the noncyclic abelian case. Backward induction proves that every complementary rung is cyclic. Conversely the arithmetic countdown suffices, with the distinct characteristic factors intact. Finite direct factor recognition and the strictly decreasing nontrivial cyclic orders give a decision procedure.
+
+This is a fixed-terminal obstruction, not a result on reaching an arbitrary complete group. Repeated isomorphic factors are not covered: they also change the target's own automorphism group by introducing coordinate permutations.
