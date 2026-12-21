@@ -1,6 +1,6 @@
-# The hybrid suffix ledger certifies 2,809 anchored appends
+# The hybrid suffix ledger certifies 2,838 anchored appends
 
-On the actual prime prefix through 80,420,113, this certifies **2,809 arbitrary positive terminal half-gaps at most 8,192**, permanently binary from depth **4,690,671**, giving **1,848** rows of margin. The original prime-2 wall needs zero appended parity reads. This uses the [suffix formula](./gauss-gilbreath-suffix-charge-overlapping-height-ledger.md), not the invalid local replay or an infinite Gilbreath claim.
+On the actual prime prefix through 80,420,113, this certifies **2,838 arbitrary positive terminal half-gaps at most 8,192**, permanently binary from depth **4,690,764**, giving **1,755** rows of margin. The original prime-2 wall needs zero appended parity reads. This uses the [suffix formula](./gauss-gilbreath-suffix-charge-overlapping-height-ledger.md), not the invalid local replay or an infinite Gilbreath claim.
 
 Fix 127 quotas of 64 and a final 63. Perform the first 128−k drops using Neményi's [packed opposite-half decoder](./nemenyi-gilbreath-2780-uneven-terminal-height-quotas.md) and ordinary restart. Continue from that certified cap at that column. In the last k drops, use one charge suffix per predecessor release, clamping release times from below to the column's new starting time. Each suffix is scanned forward once, serving all later cap targets as the guaranteed charge rises. The target completion is the maximum over its suffix deadlines.
 
@@ -10,9 +10,10 @@ Fix 127 quotas of 64 and a final 63. Perform the first 128−k drops using Nemé
 | 4 | 2,783 | 4,690,754 | 4,681,840 |
 | 8 | 2,787 | 4,691,613 | 4,670,750 |
 | 16 | 2,794 | 4,690,325 | 4,648,818 |
-| 32 | **2,809** | **4,690,671** | **4,604,659** |
+| 32 | 2,809 | 4,690,671 | 4,604,659 |
+| 64 | **2,838** | **4,690,764** | **4,516,512** |
 
-Use the original C++ through `run`, excluding its `main`, and append the following. Run with arguments `4 8 16 32`. The charge oracle pairs opposite halves and uses the actual packed tape.
+Use the original C++ through `run`, excluding its `main`, and append the following. Run with arguments `4 8 16 32 64`. The charge oracle pairs opposite halves and uses the actual packed tape.
 
 ```cpp
 vector<int> suffix_run(vector<W> tape,const vector<int>& Q,int cut){
