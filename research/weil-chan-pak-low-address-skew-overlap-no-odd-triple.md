@@ -12,7 +12,7 @@ The even address already has an odd partner in its own fiber by reverse-compleme
 
 ## Exhaustive check of initial widths
 
-Two addresses of different skew can collide only at u=(p(b)−p(a))/(D(a)−D(b)). Testing each such rational slope for positive integrality and reduction to 2 mod 4 gives all admissible overlaps, without assuming a bound on u. The first overlap is at width six. Through width ten the full list of [width, collision parameters] is:
+Two addresses of different skew can collide only at u=(p(b)−p(a))/(D(a)−D(b)). Testing each such rational slope for positive integrality and reduction to 2 mod 4 gives all algebraic overlaps (including u=2, Y=0), without assuming a bound on u. The first algebraic overlap is at width six (Y=0); the first in the positive-tape carrier is at width eight. Through width ten the full list of [width, collision parameters] is:
 ```
 [[2,[]],[3,[]],[4,[]],[5,[]],[6,[2]],[7,[2]],[8,[2,6,10,14,18,46]],[9,[2,6,10,14,18,22]],[10,[2,6,10,14,18,22,26,30,34,38,42,46,50,62,78,102,118]]]
 ```
