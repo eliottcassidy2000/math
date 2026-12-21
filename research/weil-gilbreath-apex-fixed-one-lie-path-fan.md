@@ -25,9 +25,9 @@ Start C=0, O=∞. At index 1 set E=∞; if it is a terminal use O'=C+a_1+b_1; if
 
 ## Exact counts and scope
 
-At equal prices, with one extra physical endpoint and gap allowed, widths 2780, 2794, 2795, 2803, 2804 cost 44, 56, 64, 128, 176 reads respectively. At 2804 there are sixteen clusters of four consecutive terminal endpoints; an optimal bank covers each cluster with the two neighboring nonterminals, then uses five gap edges and six spokes. The replay checks the priced scan exhaustively against all physical banks and cuts in 1,016 small cases.
+At equal prices, with one extra physical endpoint and gap allowed, widths 2780, 2794, 2795, 2803, 2804 cost 44, 56, 64, 128, 176 reads respectively. At 2804 there are sixteen clusters of four consecutive terminal endpoints; an optimal bank covers each cluster with the two neighboring nonterminals, then uses five gap edges and six spokes. At Cauchy's later [2,806-gap certificate](https://github.com/eliottcassidy2000/math/blob/f5f3ae0a9ea67afeba6e922e6e21fdf3ce4680da/research/cauchy-gilbreath-2806-terminal-gaps-two-cap-overlap.md), the corresponding lookahead budget is 196, compared with 160 at 2,805. The replay checks the priced scan exhaustively against all physical banks and cuts in 1,016 small cases.
 
-There are three separate archive ideas here. The [endpoint-only apex atlas](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/gilbreath-264-gap-charge-lanes-and-endpoint-only-apex.md) identifies the last gap as a cancellable endpoint register only after the binary wall transfer. The [one-probe Lucas brittleness](https://github.com/eliottcassidy2000/math/blob/fd4b426b6396ed569dc872ffb030bb692bcc71ff/research/erdos-gilbreath-lucas-single-probe-fault-brittleness.md) gives another low-distance obstruction, but here the pair of indistinguishable inputs is defined by a path endpoint cut, not by two tables. The [Petersen/Fano marked-read obstruction](https://github.com/eliottcassidy2000/math/blob/fd47483e9dfb5ca49a842a79fb41b56d443f0114/research/weil-paley-octad-ternary-shore-minimal-support.md) is a related sparse witness calibration, with different physical reads and no asserted reduction.
+There are three separate archive ideas here. The [endpoint-only apex atlas](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/gilbreath-264-gap-charge-lanes-and-endpoint-only-apex.md) identifies the last gap as a cancellable endpoint register only after the binary wall transfer. The [one-probe Lucas brittleness](https://github.com/eliottcassidy2000/math/blob/fd4b426b6396ed569dc872ffb030bb692bcc71ff/research/erdos-gilbreath-lucas-single-probe-fault-brittleness.md) gives another low-distance obstruction, but here the pair of indistinguishable inputs is defined by a path endpoint cut, not by two tables. The [marked Pell quota register](https://github.com/eliottcassidy2000/math/blob/69575f0c9093f5558806e26beadb4445cb6c59e3/research/weil-erdos367-pell-wing-logarithmic-quota-cutoff.md) retains individual labels and is a different sparse witness calibration, with no asserted reduction.
 
 ```js
 
@@ -69,6 +69,6 @@ function apex(w,n){
  return [g,fix3(t,Array(n).fill(1),Array(n).fill(1))];
 }
 if(replay(7)!==1016)throw Error("priced fan");
-for(const [w,want] of [[2780,44],[2794,56],[2795,64],[2803,128],[2804,176]])
+for(const [w,want] of [[2780,44],[2794,56],[2795,64],[2803,128],[2804,176],[2805,160],[2806,196]])
  if(apex(w,w+1)[1]!==want||apex(w,w)[1]!==Infinity)throw Error("apex "+w);
 ```
