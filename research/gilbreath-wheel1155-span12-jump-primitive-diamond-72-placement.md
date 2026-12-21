@@ -51,7 +51,7 @@ The optimization for K≤12 is therefore exactly longest path in the acyclic gra
 function autom(W,r){const ok=x=>x%3&&x%5&&x%7&&x%11,V=Array.from({length:W},(_,i)=>i).filter(ok);let S=[],seen=new Set();function go(p,E,k){if(k===r){let x=[p,...E];if(!seen.has(x.join())){seen.add(x.join());S.push(x)}return}for(let g=1;g<=5;g++){let q=(p+2*g)%W;if(!ok(q))continue;let e=[g],x=g;for(let y of E)e.push(x=Math.abs(x-y));go(q,e,k+1)}}for(let p of V)go(p,[],0);let id=new Map(S.map((x,i)=>[x.join(),i])),T=S.map(([p,...E])=>{let a=Array.from({length:5},()=>[]);for(let g=1;g<=5;g++){let q=(p+2*g)%W;if(!ok(q))continue;let e=[g],x=g;for(let y of E)e.push(x=Math.abs(x-y));a[e.pop()].push(id.get([q,...e].join()))}return a});return {S,T}}
 const {S,T}=autom(1155,4),id=new Map(S.map((x,i)=>[x.join(),i])),W=1155;
 const span=r=>((r-527+W)%W*578)%W;
-function trace(start,w){let [p,...E]=start,s=0,A=[{s,state:start}];for(let g of [...w].map(Number)){p=(p+2*g)%W;s+=g;let a=[g],x=g;for(let y of E)a.push(x=Math.abs(x-y));a.pop();E=a;A.push({s,state:[p,...E]})}return A}
+function trace(start,w){let [p,...E]=start,s=0,A=[{s,state:start,t:0}];for(let g of [...w].map(Number)){p=(p+2*g)%W;s+=g;let a=[g],x=g;for(let y of E)a.push(x=Math.abs(x-y));a.pop();E=a;A.push({s,state:[p,...E],t:A.length})}return A}
 let groups=[],P=[];
 for(let i=0;i<S.length;i++){
  let s=span(S[i][0]);if(s<4||s>=625)continue;let M=new Map();
@@ -61,7 +61,7 @@ for(let i=0;i<S.length;i++){
  for(let o of M.values())if(o.paths.length>1){
   if(o.paths.length!==2)throw Error("large group");o.paths.sort();
   let g={from:s,to:s+o.u,start:S[i],end:S[o.i],w:o.w,paths:o.paths};groups.push(g);
-  let [a,b]=g.paths.map(w=>trace(g.start,w)),B=new Set(b.map(x=>[x.s,...x.state].join())),common=a.filter(x=>B.has([x.s,...x.state].join()));
+  let [a,b]=g.paths.map(w=>trace(g.start,w)),B=new Map(b.map(x=>[[x.s,...x.state].join(),x.t])),common=a.filter(x=>B.has([x.s,...x.state].join()));if(common.some(x=>B.get([x.s,...x.state].join())!==x.t))throw Error("asynchronous seam");
   if(common.length===2)P.push(g);
  }
 }
