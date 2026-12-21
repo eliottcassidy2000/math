@@ -69,3 +69,48 @@ if(String(surviving)!=="14957633,14957653" ||
    W.some(x=>!fit(W.filter(y=>y!==x),14957573,menus,r-l)))
  throw Error("rank-free branch audit");
 ```
+
+## Optimality for excluding the expensive assignment
+
+Eleven is also **globally minimum in this window** for excluding the assignment 14957573 at rank 968185 using only individual unindexed prime-inclusion witnesses. This is not a lower bound for reaching a chosen width while retaining that assignment.
+
+Fix the expensive assignment in the raw ordered graph and mark vertices that can still reach the sink. Precompute the set of later live vertices reachable from each vertex. At every proposed sequence of known primes, store the last prime's value and the set of its reachable rank vertices. To append a witness, take the union of the old vertices' future reachability sets and intersect with the vertices of the new prime. The first empty set means no forced-assignment completion can include all the witnesses. The state can be pruned when the same last value already has a subset of its reachable ranks at no greater cost: appending any sequence preserves that inclusion. Searching in increasing number of witnesses is therefore an exact lower-bound proof. In particular it checks all 471 available interior primes, not only the 17 consecutive witnesses that first located the bank.
+
+After dominance pruning the frontier sizes at depths 1 through 10 are `471,21,15,3,1,3,5,6,6,10`, and the first empty reachable set occurs at depth 11. This makes the bank optimal for this particular exclusion objective. The tiny frontiers also give a way to design unindexed witness banks without repeatedly folding the whole output language.
+
+```js
+function shortestExclusion(z,l,h,r,bad){
+ const levels=[],nodes=[], byValue=new Map();
+ for(let i=l;i<=h;i++){let V=[];for(let j=z.E[i];j<=z.L[i];j++){let a=z.C[j];if(!((a^z.pr[i])&2)&&(i!==r||a===bad)){let n={a,bit:1n<<BigInt(nodes.length),reach:0n,live:false};nodes.push(n);V.push(n);if(!byValue.has(a))byValue.set(a,[]);byValue.get(a).push(n);}}levels.push(V);}
+ const sink=levels.at(-1)[0];if(levels[0].length!==1||levels.at(-1).length!==1)throw Error("endpoints");
+ sink.live=true;
+ for(let i=levels.length-2;i>=0;i--)for(let a of levels[i]){
+   for(let b of levels[i+1])if(a.a<b.a&&b.live){a.live=true;a.reach|=b.bit|b.reach;}
+ }
+ const start=levels[0][0],W=Array.from(z.pr.slice(l+1,h));
+ const records=W.map(()=>new Map());let widths=[];
+ function add(map,mask,q){if(!map.has(mask))map.set(mask,q);}
+ function reachOf(j,mask){let q=0n;for(let node of byValue.get(W[j])||[])if(node.bit&mask)q|=node.reach;return q;}
+ const masks=W.map(w=>(byValue.get(w)||[]).reduce((a,b)=>a|(b.live?b.bit:0n),0n));
+ let front=[];
+ for(let j=0;j<W.length;j++){let m=start.reach&masks[j];if(!m)return {bank:[W[j]],widths};add(records[j],m,[W[j]]);front.push([j,m,[W[j]]]);}
+ for(let depth=1;front.length;depth++){
+  widths.push(front.length);let next=[];
+  for(let [i,m,q] of front){let ext=reachOf(i,m);
+   for(let j=i+1;j<W.length;j++){
+    const t=ext&masks[j];
+    if(!t)return {bank:[...q,W[j]],widths};
+    const dict=records[j];
+    if([...dict.keys()].some(s=>(s&t)===s))continue;
+    // Keep earlier, cheaper witnesses: they still dominate future states.
+    add(dict,t,[...q,W[j]]);next.push([j,t,[...q,W[j]]]);
+   }
+  }
+  front=next;
+ }
+ return {bank:null,widths};
+}
+const optimal=shortestExclusion(z,l,h,968185,14957573);
+if(optimal.bank.length!==11 || String(optimal.widths)!=="471,21,15,3,1,3,5,6,6,10") throw Error("minimum");
+console.log(optimal);
+```
