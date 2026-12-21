@@ -1,6 +1,6 @@
-# Nonabelian models first occur at order 936 at depth eight too
+# The depth-eight nonabelian lower bound also reaches 960
 
-The [attaining depth-nine model of order 936](https://github.com/eliottcassidy2000/math/blob/9cfb0ca6ff4a188e975bda9946a285777634c898/research/triangular-depth-nine-exact-nonabelian-minimum-936.md) also works at depth eight. The same order is minimal there, despite the smaller unrestricted optimum 288. The delicate point is to recover the same centralizer cutoff 96 from the weaker adjacent diamond of size 25.
+The [corrected depth-nine upper model of order 2808](https://github.com/eliottcassidy2000/math/blob/main/research/triangular-depth-nine-exact-nonabelian-minimum-936.md) also works at depth eight. The lower bound is again 960, despite the smaller unrestricted optimum 288. The earlier order-936 attainment claim was an arithmetic miscount. The delicate point is to recover the same centralizer cutoff 96 from the weaker adjacent diamond of size 25.
 
 ## The centralizer still has order at least 96
 
@@ -14,6 +14,6 @@ Write C=C_G(a); A₋ and A₊ are the distinct adjacent commuting subgroups. Eac
 
 Ten or more conjugates now force order ≥960. Seven and nine are ruled out below 936 by the same regular-graph arguments as at depth nine: the a-action still moves exactly its noncommuting neighbors, and in the three-triangle case a transposition image requires a kernel of size at least five, since the order of a is >8. On the eight-point two-K₄ graph the conjugation image has order divisible by 288 and a acts as a 3-cycle. The only possible order below 936 is 864, with kernel of order three. Then a³ and a₁³ are nontrivial powers of the same kernel generator, giving a₁³=a^(±3), another forbidden length-eight relation.
 
-At six conjugates the conjugation image has order 72 and a acts as a transposition. For all possible orders below 936 the adjacent-square exclusions from the depth-nine proof use only length-eight words and still apply: a² has order at least five because a has even order >8. The only remaining size is therefore at least 936, attained by the already verified depth-nine construction. This is a simultaneous threshold on the first *nonabelian realization*, not on the least finite model of any kind.
+At six conjugates the conjugation image has order 72 and a acts as a transposition. For all possible orders below 960 the adjacent-square exclusions from the depth-nine proof use only length-eight words and still apply: a² has order at least five because a has even order >8. The only remaining size is therefore at least 936, attained by the already verified depth-nine construction. This is a simultaneous threshold on the first *nonabelian realization*, not on the least finite model of any kind.
 
 The extra depth-eight cases are two shared cubic carries (orders 27 and 864), read through cubes rather than squares. They connect the hexagonal port packing, the two-shore centralizer, and the marked three-cycle versus transposition distinction.
