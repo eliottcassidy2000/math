@@ -1,0 +1,18 @@
+# Signed relay paths give a two-mark law one digit above the Gilbreath carry tensor
+
+The [archived mod-four carry tensor](ramanujan_gilbreath_mod_four_pascal_carry_tensor.md) tells which named comparison can alter the second binary digit at a dyadic apex. The [signed chamber](gilbreath_seven_cell_exact_signed_magnitude_chamber_20261215.md) keeps integer signs fixed inside a cone. The relay viewpoint combines them: unsigned path counts determine the first digit, but at the next digit all visits to a selected *second comparison* must be counted jointly.
+
+Consider a finite absolute-difference pyramid as a **formal signed linear circuit** with a specified sign at every internal comparison. Each node applies s(L−R), s∈{±1}. A sign tape taken from an actual pyramid certainly evaluates that pyramid; modifying an arbitrary sign need not remain in the cone. Fix a comparison node v whose evaluated cell is c. In the formal circuit, flip only its sign, keeping all signs strictly above it fixed. If the apex is w, the exact change is −2c K(v,w), where K is the sum of signed path weights from v to w. The edge weight includes its destination comparison sign and the negative sign for its right input. This follows by propagating one linear impulse.
+
+For any interval of this pyramid from v to w, let N(v,w) be its ordinary number of directed paths and let m_e∈{0,1} mark a negative edge. Then
+```
+K(v,w) ≡ N(v,w) − 2 Σ_(e:a→b) m_e N(v,a) N(b,w)  (mod 4).
+```
+Proof: expand every path weight as the product of 1−2m_e. Modulo four only the zero-mark and one-mark terms survive. The number of paths containing a fixed edge factors as the number of paths before and after it. More generally modulo 2^q keep subsets of fewer than q marked edges lying on a common directed path, with sequential interval path counts. This is an exact contraction of *named consecutive segments*, not an independent selection of signs.
+
+Consequences for the next apex digit:
+* If N is even and c odd, the first possibly visible effect of that flip is modulo eight. Its effect there is nonzero precisely when N/2−Σ m_e N(v,a)N(b,w) is odd. Thus polarity patterns on the next comparison layer can make a Lucas-invisible mark reappear one digit later.
+* If c is even, the modulo-eight effect depends only on c/2 mod 2 and N mod 2. This is the old Pascal support, shifted one scale.
+* With two paths surrounding a diamond, N=2, every edge belongs to exactly one path. An odd input flip is invisible mod four in all cases; modulo eight it is visible exactly when the two signed paths agree, and vanishes when they cancel. There are integer chambers of the upper diamond realizing both: if its three lower entries are (A,B,C), the transfer of B to the two-step apex is the sum of the two signed routes. With (0,3,8) the routes cancel; with (0,5,2) they agree. The impulse identity itself concerns a formal sign flip, not a claim that a change keeps those chamber signs valid.
+
+In the Pascal pyramid each interval count is a binomial coefficient. The secondary marked sum simplifies over F₂ by Lucas's theorem: only edges on which both interval counts are odd participate. Thus this is a two-shore observer: lower and upper Pascal supports are contracted at a *common named edge*. A union of the individual supports is not enough. This provides a precise mark to add to a coarser certificate when testing the next bit, without asserting anything about prime adjacency, integer sign persistence, or the left-wall conjecture. A proof of Gilbreath still needs an actual bound or restriction on which prime-derived signed chambers reach the wall.
