@@ -10,7 +10,7 @@ The odd-only proof can kill cocycles with the central scalar −1, but its diffe
 ```
 f(h) = (hch^(-1))·f(h).
 ```
-The difference from 1 of hch^(-1) is a unit on every component (each is c_p or its inverse), so f(h)=0. Thus the affine normalizer accounts for all automorphisms, with no extra translation cocycles even when the factors include 2. The proof for the first step A to R_add⋊H uses the single cyclic rotation and ζ−1 in the usual way.
+The difference from 1 of hch^(-1) is a unit on every component (each is c_p or its inverse), so f(h)=0. Thus the affine normalizer accounts for all automorphisms, with no extra translation cocycles even when the factors include 2. The proof for the first step A to R_add⋊H uses the single cyclic rotation and ζ−1 in the usual way. For the sole case m=2 the rotation has order three, not six; its automorphism group still consists of identity and inversion, and this is the familiar A₄→S₄ case.
 
 ## Checking the local normalizers at 2
 
