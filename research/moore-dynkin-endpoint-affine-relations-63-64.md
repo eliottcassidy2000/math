@@ -38,3 +38,16 @@ Differences across adjacent pairs span W by connectivity. Differences across non
 At k=57 the nearer endpoint has 1520 such independent ties and the farther endpoint has 1729. Each uses direct dyadic depth 6 (mass63) plus one midpoint level. At degrees3 and7 the direct depths are respectively 2 and 3. We do not claim these are minimum achievable depths among all possible kernel relations; they are explicit uniform depth certificates for a minimal number of ties.
 
 Thus the historical 8/9 pair has an exact interpretation in the degree-seven Moore graph: one extra coefficient is the named adjacency seam. The 63/64 pair would occur at degree57 regardless of which Moore graph existed, but its presence does not prove existence. This is a finite exact instance of recovering the same stabilized affine address across two different norm geometries.
+
+## Positive-distance rank certificate with bounded common-reference height
+
+Euler's [optimal r+1 positive-tie theorem](https://github.com/eliottcassidy2000/math/blob/4f5c2a99e3dcb70f0ae988f28962dca5a4e8065a/research/euler-space-from-reason-positive-ties-sharp.md) can be made explicitly low-height for these Moore kernels, without a large negative sum of an arbitrary basis.
+
+Let d0 be the endpoint nullity and B one of A-rI or A+(r+1)I, with r the positive adjacency eigenvalue as above. Choose d0+1 vertices u_0,...,u_d0 whose images B e_u affinely span the image of B on W (translate to any marked vertex; the existence follows since all vertex differences span W). Take the cyclic list of relations z_j=B(e_(u_j)-e_(u_(j+1))) with indices cyclic. They span the kernel, their sum is identically zero in the integer coefficient register, and every one has mass at most k+r, no matter how the vertices are ordered. In particular the last relation is a single pair difference, not an arbitrary sum of large independently chosen lifts. This is the cyclic coherence version of the equality budget.
+
+Each coefficient of any z_j has modulus at most r+1. Let H be the first power of two at least n(r+2). Choose a common full-share reference list C with integer numerators >=r+2 at denominator H, filling any surplus at one label. Then all variants C+z_j/H have strictly positive shares and are distinct from C; the same denominator H applies to every one. Choose a subject label P whose mark differs from C in the actual endpoint (there is such a label since distinct labels have distinct marks). Impose the d0+1 ties from P between C and C+z_j/H. They are all positive-distance ties at the endpoint and permissible by full support. In any Euclidean drawing the sum of their equations is
+
+    0 = (2/H)<C-P, sum z_j> + (1/H²) sum ||z_j||²
+      = (1/H²) sum ||z_j||²,
+
+so each relation vanishes and the entire kernel is certified. By Euler's lower bound this is the minimum possible number of positive-distance ties. The same-frame depth is <=ceil(log₂(n(r+2))) (5,8,15 for degrees 3,7,57). In the conditional degree-57 case, this gives 1521 or 1730 positive-distance ties at depth at most 15, with one common reference, instead of having to store a large negative-sum relation. This is an upper depth bound, not a minimum-depth claim.
