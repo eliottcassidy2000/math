@@ -10,7 +10,7 @@ The second inequality follows from α<63093/100000 and 3ab>α(4ab+1), an exact r
 
 At the finite boundary, there are 64,512 low intervals and 65,536 high-transition intervals. The exact integer-power certificate uses the same q enclosure as before, and the factor 5003/5000 to bound the residual exponent 0.0001 on arguments below 192. Low and transition interval ratios are at most 0.965891045 and 0.965742700 respectively, strictly below 0.9659<ρ*. The positive table is monotone and ends below the high-region right limit. This proves a uniform all-real-height superharmonic potential.
 
-The matching cycle-rotation lower bound is unchanged. Together with Shannon's 3/4 lower-intercept obstruction, the critical continuous intercept now lies in (3/4,41/40]. The finite real-zone ledger retains the continuation costs, while the exact high comparison uses only the common shifted frame. This is a narrowing of the model's phase-transition bracket, not a new restriction on the Collatz parity words of positive integers.
+The matching cycle-rotation lower bound is unchanged. Together with [Hadamard's refined lower-intercept obstruction](./hadamard-collatz-continuous-obstruction-through-845-over-1024.md), the critical continuous intercept now lies in (845/1024,41/40]. The finite real-zone ledger retains the continuation costs, while the exact high comparison uses only the common shifted frame. This is a narrowing of the model's phase-transition bracket, not a new restriction on the Collatz parity words of positive integers.
 
 ## Exact replay
 
