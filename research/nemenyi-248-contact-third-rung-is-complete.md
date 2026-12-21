@@ -72,3 +72,29 @@ There is a way to recover Z even when pairwise intersections of the smaller spac
 Thus the only new linear intertwiners come from fixed classes in Hom(U,W)/E. The tensor part has no GL_d-fixed vectors. In the scalar part End(U)/K, the odd scalar group leaves fixed precisely F_(2^r)/K: each other Frobenius component rotates nontrivially. Frobenius on that quotient fixes exactly the classes b+K satisfying b²+b∈K. All these classes correspond to actual shears and no others are possible. Cocycle adjustment supplies only the already-inner translations. This proves the formula and its compatibility with the natural inner maps.
 
 **Stopping point.** Put Δ=σ−I. Starting with K₀=ker Δ, the rung at step j has K_j=ker Δ^(j+1). The generalized 1-eigenspace of σ is ker Δ^(2^a)=Fix(σ^(2^a))=F_(2^(2^a)). To see it is the whole generalized eigenspace, σ^(2^a) has odd order u, so it is semisimple in characteristic two. On that generalized space Δ has one Jordan block, since ker Δ=F₂ is one-dimensional. Thus dimensions grow by one until the stated step, and the subsequent inner map is onto. This is a dyadic carry law for the field-slot flag rather than a repeated numerical coincidence.
+
+## Removing the dimension inequality and allowing an empty slot
+
+The preceding formula in fact holds for **every d,r≥2**, and for K=0 as well. Heraclitus independently treats [the empty-slot start with d>r](heraclitus-checkerboard-frobenius-saturation-exact-automorphism-tower.md). The remaining issue is distinguishing the square shores when their dimensions are equal; it can be resolved intrinsically by their quotient actions.
+
+* When d≥3 the image of the quotient on the E-shore has a nontrivial perfect subgroup GL_d(2), whereas its image on the U-shore is solvable ΓL₁(2^r). Elementary transvections generate GL_d(2) and are commutators using a third index, so it is perfect without a classification assumption.
+* When d=2 and r≥3 the image on E has order at most 6r (the second factor acts on K only via Frobenius), while the top image has order r(2^r−1)>6r.
+* The sole remaining equal-dimension case is d=r=2 and K=0. The two S₃ action kernels on the shores would have to interchange if an automorphism swapped shores. On the center W, the first kernel fixes the two-dimensional Z and the second fixes zero. They cannot interchange.
+
+Thus A is characteristic in every case. Even at K=0, W is still the center of P: a mixed bracket with D⊗U detects each nonzero coordinate outside W. Here Z need not be in the commutator image; the characterization by the fixed space of the kernel of the top action remains valid. The rest of the normalizer and cocycle proof is identical. Therefore the empty slot takes exactly 2^v₂(r) strict doublings, one more than a binary initial slot. In particular the equal square shores do **not** create a second swap-based tower in this family; the action on their shared center records which shore is which.
+
+~~~js
+function sq(a,r,poly){let z=0;for(let i=0;i<r;i++)if(a>>i&1)z^=1<<(2*i);
+ for(let j=2*r-2;j>=r;j--)if(z>>j&1)z^=poly<<(j-r);return z;}
+for(const [r,p,expected] of [[2,7,2],[3,11,1],[4,19,4],[6,67,2],[8,283,8]]){
+ const N=1<<r;let K=new Uint8Array(N);K[0]=1;let j=0;
+ while(true){
+  const v=Uint8Array.from(K,(_,x)=>K[sq(x,r,p)^x]);
+  if(v.every((t,x)=>t===K[x]))break;
+  if(v.reduce((a,b)=>a+b,0)!==2*K.reduce((a,b)=>a+b,0))throw Error('no doubling');
+  K=v;j++;
+ }
+ if(j!==expected)throw Error("rung");
+}
+
+~~~
