@@ -66,3 +66,71 @@ for(const [D,k,num] of [[20,0,1],[19,1,45],[18,3,690],[17,4,41670],[16,9,10]]){
  if(a[1]!==k||a[2]!==num||D===16&&!a[3].every(m=>star.includes(m)))throw Error('puncture '+D);
 }
 ~~~
+
+## Sparse end: the exact cost of announced erasures
+
+For the same 24-state physical-edge model, the fixed/feedback budgets are **6/5** with no faults, **8/6** with one announced erasure, and **9/7** with two erasures. One wrong answer needs nine fixed edges. The earlier high-distance table and these low-distance inputs refer to the same code.
+
+The fixed witnesses are edge indices (zero-based in lexicographic order) {0,1,2,3,4,6}, the first eight star edges, and the entire nine-edge star respectively. To exclude smaller banks, it suffices to test sizes 5,7,8 at required distances 1,2,3, since enlarging a bank cannot decrease distance. Edge transitivity lets us include edge 0. The recursion prunes only if a difference support cannot be hit often enough by the remaining indices or the sum of residual requirements exceeds the remaining capacity. Each new coordinate separates only 12×12 unordered state pairs, so it can decrease that summed requirement over *distinct* support types by at most 144.
+
+For feedback, erasing the first s replies gives the lower bound 5+s, because 24 states require five binary replies even with arbitrary questions. The recursion searches exact no-reread trees and explicitly replays all 888 state/schedule pairs for (q,s)=(5,0),(6,1),(7,2). Unlike a wrong reply, an announced erasure leaves the whole state set unchanged but spends the queried physical edge.
+
+Append the following after the variables in the replay above.
+
+~~~js
+
+function fastFind(D,q){
+const rows=U.map(e=>E.map((_,i)=>+e.includes(i)));
+const left=rows.map(r=>r.reduceRight((a,v)=>[a[0]+v,...a],[0]));
+const dr=new Uint8Array(rows.length);const inv=E.map((_,i)=>rows.map((r,j)=>r[i]?j:-1).filter(j=>j>=0));
+const chosen=[0];for(const j of inv[0])dr[j]++;
+let vis=0;const bad=k=>dr.reduce((n,d)=>n+Math.max(0,D-d),0);
+function go(i,k){
+ vis++;if(!k)return dr.every(n=>n>=D);
+ if(45-i<k)return false;
+ for(let j=0;j<dr.length;j++)if(dr[j]+Math.min(k,left[j][i])<D)return false;
+ if(bad(k)>k*144)return false;
+ for(;i<=45-k;i++){
+  for(const j of inv[i])dr[j]++;chosen.push(i);
+  if(go(i+1,k-1))return true;
+  chosen.pop();for(const j of inv[i])dr[j]--;
+ }return false;
+}
+return [D,q,go(1,q-1),chosen.slice(),vis];
+}
+
+const Q=E.map((_,k)=>masks.reduce((m,x,i)=>m|(Number(x>>BigInt(k)&1n)<<i),0));
+function adaptive(d,s){
+ const memo=new Map();
+ function f(m,k,s,b){
+  if(pc(m)<=1)return m;
+  if(pc(m)>2**(k-s))return null;
+  const key=[m,k,s,b].join(",");
+  if(memo.has(key))return memo.get(key);
+  for(let j=0;j<45;j++){
+   if(b>>BigInt(j)&1n)continue;
+   const a=m&Q[j],z=m^a,b1=b|(1n<<BigInt(j));
+   if(!a||!z||Math.max(pc(a),pc(z))>2**(k-s-1))continue;
+   const u=f(z,k-1,s,b1);if(u===null)continue;
+   const v=f(a,k-1,s,b1);if(v===null)continue;
+   const w=s?f(m,k-1,s-1,b1):null;if(s&&w===null)continue;
+   const res=[j,u,v,w];memo.set(key,res);return res;
+  }
+  memo.set(key,null);return null;
+ }
+ const R=f((1<<24)-1,d,s,0n);
+ if(R===null)return null;
+ const schedules=[[]];if(s)for(let t=0;t<d;t++){schedules.push([t]);if(s===2)for(let u=t+1;u<d;u++)schedules.push([t,u]);}
+ for(let i=0;i<24;i++)for(const t of schedules){
+  let a=R,k=0;const used=new Set();
+  while(Array.isArray(a)){
+   const j=a[0];if(used.has(j))throw Error('repeat');used.add(j);
+   a=a[t.includes(k++)?3:1+(Q[j]>>i&1)];
+  }if(a!==1<<i||k>d)throw Error('bad');
+ }return R;
+}
+for(const [D,m,works] of [[1,5,false],[1,6,true],[2,7,false],[2,8,true],[3,8,false],[3,9,true]])
+ if(fastFind(D,m)[2]!==works)throw Error("fixed budget");
+for(const [q,s] of [[5,0],[6,1],[7,2]])
+ if(adaptive(q,s)===null)throw Error("feedback budget");
+~~~
