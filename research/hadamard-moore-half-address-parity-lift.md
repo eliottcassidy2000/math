@@ -31,6 +31,31 @@ These are lower bounds for weight-58 shadows, not claims that a weight-58 shadow
 
 ## Petersen calibration
 
-For Petersen viewed as the disjointness graph on the ten pairs from {0,1,2,3,4}, choose the −2 binary word on the four pairs containing zero. The six exterior sites are its six pair labels, and T induces a matching; there are no Z sites. For any division of four marks into two signs there are at least two equal-sign pair labels, and one even coordinate can fix at most one. In lexicographic order of the ten pairs the vector (1,−1,−1,1,0,0,2,−2,0,0) is an actual sum-zero −2 eigenvector; so the exact mod-4 price is two extra sites. In the +1 leg the weight-four support {01,02,13,24} has the signed lift checkable by the accompanying enumeration; in particular the degree-three +1 and −2 legs do not have the same price. Exhaustion checks all 1024 binary masks and then all 1024 choices of the higher bit for each weight-four eigenword: five −2 words all cost two, and fifteen +1 words all cost zero.
+For Petersen viewed as the disjointness graph on the ten pairs from {0,1,2,3,4}, choose the −2 binary word on the four pairs containing zero. The six exterior sites are its six pair labels, and T induces a matching; there are no Z sites. For any division of four marks into two signs there are at least two equal-sign pair labels, and one even coordinate can fix at most one. In lexicographic order of the ten pairs the vector (1,−1,−1,1,0,0,2,−2,0,0) is an actual sum-zero −2 eigenvector; so the exact mod-4 price is two extra sites. In the +1 leg the weight-four support {02,03,12,13} has the literal +1 eigenvector (0,1,−1,0,−1,1,0,0,0,0); in particular the degree-three +1 and −2 legs do not have the same price. Exhaustion checks all 1024 binary masks and then all 1024 choices of the higher bit for each weight-four eigenword: five −2 words all cost two, and fifteen +1 words all cost zero. The replay is below.
 
 The key conditional implication for the larger Moore comparison is that one cannot reuse just the named sparse binary sites after reading the carry. One must either find a denser shadow from the start or provision repair sites before attempting a second dyadic digit.
+
+```js
+const V = [];
+for (let i=0;i<5;i++) for (let j=i+1;j<5;j++) V.push([i,j]);
+const A=V.map(a=>V.map(b=>+a.every(v=>!b.includes(v))));
+const bit=(s,i)=>(s>>i)&1;
+function passes(x,lam,m) {
+  return x.reduce((a,b)=>a+b,0)%m===0 &&
+    x.every((v,i)=>(A[i].reduce((a,c,j)=>a+c*x[j],0)-lam*v)%m===0);
+}
+for (const lam of [-2,1]) {
+  const histogram={};
+  for(let mask=1;mask<1024;mask++) {
+    const s=V.map((_,i)=>bit(mask,i));
+    if(s.reduce((a,b)=>a+b)!==4 || !passes(s,lam,2)) continue;
+    let best=Infinity;
+    for(let h=0;h<1024;h++) {
+      const x=s.map((v,i)=>v+2*bit(h,i));
+      if(passes(x,lam,4)) best=Math.min(best,x.filter(v=>v===2).length);
+    }
+    histogram[best]=(histogram[best]||0)+1;
+  }
+  console.log(lam,histogram);
+}
+```
