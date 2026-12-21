@@ -63,3 +63,18 @@ if(best(sweep(18,x=>x.paths.length!==4||![277,382].includes(x.from)))!==47775744
 ```
 
 Useful distinction: the local third-to-fourth-row change adds a new word to each local list. The global span constraint controls which placements can pay that new degree of freedom together. This is why counting the three candidate sites and multiplying by four three times gives the wrong answer.
+
+## Site-by-site prices actually separate
+
+Track a three-bit mask instead of q, with A=[172,190], B=[277,295], C=[382,400]. In binary mask order from 0 through 7 (A is the lowest bit), the co-factors are
+```
+47,775,744 ; 7,962,624 ; 15,925,248 ; 2,654,208 ;
+15,925,248 ; 2,654,208 ; 5,308,416 ; 884,736.
+```
+All optimizing lengths are contiguous starting at 173; their upper ends in the same order are 214,213,213,212,212,211,211,210. In particular, the co-factors factor exactly even though the maximizing lengths do not collapse to a single common interval. For independent nonnegative site prices the maximum weighted value is
+```
+47,775,744 · max(1,z_A/6) · max(1,z_B/3) · max(1,z_C/3).
+```
+Thus the two late sites just replace one existing factor of three apiece, while the early site replaces a factor of six, regardless of which other sites are selected. Equality at a threshold permits either membership. For a literal replay change `q+(Z&&countQ(Z)?1:0)` to `q | (Z&&countQ(Z)?1<<[172,277,382].indexOf(Z.from):0)` inside the above sweep, and read the return array by mask instead of number of pieces.
+
+This is an exact finite example of a separable marginal tariff after optimizing the rest of the packing. It is restricted to primitive span ≤18; [Riemann's span-21 result](https://github.com/eliottcassidy2000/math/blob/620226d28d1c6673fd13d16cf4dd4fcfb5d4531e/research/riemann-gilbreath-wheel1155-span21-two-ternary-replacements.md) opens a different packing frontier.
