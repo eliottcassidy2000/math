@@ -1,10 +1,10 @@
 # A bounded reciprocal correction on every nonrepeating Collatz segment
 
-**Exact.** Along any nonrepeating finite positive shortcut-Collatz segment, the sum of reciprocals of its odd inputs is bounded by an absolute constant, independently of the start and length. More concretely, at most O(X^0.98) distinct odd inputs of that segment are ≤X, uniformly in the segment. Therefore
+**Exact.** Along any nonrepeating finite positive shortcut-Collatz segment, the sum of reciprocals of its odd inputs is bounded by an absolute constant, independently of the start and length. More concretely, at most O(X^β), with β=0.9653844417…, distinct odd inputs of that segment are ≤X, uniformly in the segment. Therefore
 ```
 log(x_T/x_0) ≤ s_T log 3 − T log 2 + O(1)
 ```
-as long as the segment has not repeated, where s_T is its odd count. Arbitrarily long prefixes whose deficit T−s_T log₂3 is unbounded force repetition. This does not prove that a general orbit has that deficit, nor does it exclude nontrivial cycles.
+as long as the segment has not repeated, where s_T is its odd count. Arbitrarily long prefixes whose deficit T−s_T log₂3 stays bounded below force repetition: on an infinite nonrepeating positive orbit x_T→∞, so the bounded correction forces that deficit to tend to minus infinity. This does not prove that a general orbit has that deficit, nor does it exclude nontrivial cycles.
 
 ## Count small representatives at a depth depending on the cutoff
 
@@ -23,6 +23,12 @@ In particular [Hardy's fixed-depth representative densities](https://github.com/
 Fix any nonrepeating finite shortcut segment and list its odd inputs. Omit the first odd input and the last r odd inputs. The others have pairwise distinct r-step odd endpoints inside the segment. An input ≤X maps injectively to a representative ≤X for that endpoint. Hence the count A_T(X) of odd inputs ≤X in the whole segment obeys A_T(X)≤1+r+N_r(X), for each r≥1. Take r=max(1,floor(log₄ X)) **separately for each X**, not a fixed depth for the entire trajectory or even for the entire time length. We have both ρ<0.97 and 3/2^(5/3)<0.97, and −log₄(0.97)>0.02. Also 2^(5r/3)≤X^(5/6) for X≥4. Therefore A_T(X)=O(X^0.98) with an absolute implied constant. Integrating A_T(u)/u² from 1 to infinity uniformly bounds Σ_(odd inputs x) 1/x.
 
 On each odd shortcut, the growth factor is (3/2)(1+1/(3x)); on each even shortcut it is 1/2. Thus the reciprocal bound pays the entire additive correction uniformly. Until a repeat, x_T≥1, so the deficit cannot exceed log₂ x_0 plus an absolute constant. For a nonrepeating infinite orbit, this bound in fact holds for *every* prefix; it is a necessary constraint, not a method to force a deficit.
+
+## Sharper explicit exponent
+
+Count low-budget compositions exactly instead of using all binary compositions through the budget. For real 1<α<2 and m=floor(αr), their number is binom(m,r), by inserting slack into a composition. Set c(α)=α log₂α−(α−1)log₂(α−1). The binomial bound is 2^(r c(α)). The geometric Chernoff estimate at z=2(1−1/α) is 2^(−r(α−c(α))). The high-budget multiplier is 2^(−r(α−log₂3)). Choose α to solve c(α)=log₂3, then r=max(1,floor(log₂(X)/α)). All three main terms are now O(X^β) with β=(log₂3)/α; (3/2)^r and the r discarded end inputs are smaller. Bisection gives α≈1.64179412077248 and β≈0.96538444173220. The rate is an upper bound from this method, not a claim of sharpness for positive orbits.
+
+Nemenyi, Littlewood and Shannon independently obtained the bounded correction by a small-budget census of the inputs themselves and by charging the remaining inputs to distinct smaller-range endpoints. The representative formulation above proves uniform finite bounds directly on the sets whose fixed-depth densities were being computed. The binomial identity sharpens the numerical shell exponent in the same method.
 
 ## Archive and scope
 
