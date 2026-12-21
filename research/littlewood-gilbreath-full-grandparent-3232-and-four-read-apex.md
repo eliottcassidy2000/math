@@ -1,8 +1,8 @@
-# Using the grandparent from the start certifies 3,232 terminal gaps and the four-read width
+# Using the grandparent from the start certifies 3,714 terminal gaps and the two-read width
 
 On the actual odd-prime prefix through 80,420,113, every list of **3,232 arbitrary positive terminal half-gaps ≤8,192** preserves the original prime-2 wall, with no appended parity reads. At width 3,232 the last appended column is permanently binary from depth **3,695,128**, before the old apex 4,692,519. The [warm-up grandparent replay](./littlewood-gilbreath-3029-grandparent-suffix-replay.md) reached 3,029; this run applies the [last-reflection rule](https://github.com/eliottcassidy2000/math/blob/1f68f114f8b633b254f3097803d1ea9102a4b285/research/littlewood-gilbreath-last-reflection-grandparent-suffix.md) starting immediately after the first appended column. The first column uses standard restarts with the old terminal parity tape.
 
-Use 32 quotas: 31 of 256 and a final 255. The starting cap is 8,192. The three consecutive caps used per target deadline are the predecessor's at the last tick, the grandparent's cap resets at earlier plateau ends, and the start cap, each with its appropriate suffix. Both previous columns' cap-release vectors are retained. The reverse Pascal scan and early stopping are the same as the warm-up proof. This is a verified checkpoint, not a claim of maximal width, actual consecutive-prime appends, or infinite Gilbreath.
+Use 32 quotas: 31 of 256 and a final 255. The starting cap is 8,192. The three consecutive caps used per target deadline are the predecessor's at the last tick, the grandparent's cap resets at earlier plateau ends, and the start cap, each with its appropriate suffix. Both previous columns' cap-release vectors are retained. The reverse Pascal scan and early stopping are the same as the warm-up proof. The completed replay passes at width 3,714 by the old apex and first misses at 3,715 under this particular cap grid. It is not a claim of maximal width over ledgers, actual consecutive-prime appends, or infinite Gilbreath.
 
 | Column | Permanent binary depth |
 |---:|---:|
@@ -13,14 +13,18 @@ Use 32 quotas: 31 of 256 and a final 255. The starting cap is 8,192. The three c
 | 3,136 | 3,510,864 |
 | 3,200 | 3,632,878 |
 | 3,232 | 3,695,128 |
+| 3,552 | 4,342,508 |
+| 3,680 | 4,615,431 |
+| 3,712 | 4,686,174 |
+| 3,714 | ≤4,692,519 (deadline passed) |
 
 ## The separate normalized apex at 3,034 really uses four reads
 
-In particular width **3,034** is now inside the certified range. Lucas' rule selects exactly appended gap offsets **1,498, 2,010, 2,522 and 3,034** in its normalized apex. An independent odd-only sieve and Lucas mask evaluation give old-prefix contribution **zero** at this width. Hence the normalized apex is simply the XOR of those four gap parities. All four independent parities are necessary if the only optional reads are literal half-gap parity reads. The original prime-2 wall still needs no reads. The same arithmetic predicts two selected offsets at width 3,546; that is a prospective target until the cooling run actually reaches it.
+In particular width **3,034** is now inside the certified range. Lucas' rule selects exactly appended gap offsets **1,498, 2,010, 2,522 and 3,034** in its normalized apex. An independent odd-only sieve and Lucas mask evaluation give old-prefix contribution **zero** at this width. Hence the normalized apex is simply the XOR of those four gap parities. All four independent parities are necessary if the only optional reads are literal half-gap parity reads. The original prime-2 wall still needs no reads. The completed run also verifies width **3,546**. At that width the normalized apex is **1 XOR the parities of gaps 1,498 and 3,546**. At width 3,674 the old contribution is 1 and there are four appended parity reads; width 3,706 has old contribution 0 and eight reads; width 3,714 has old contribution 1 and sixteen reads. Those four widths form the high-width end of the exact raw parity-read frontier inside this certified range. Their support sizes follow from the Lucas submask rule; the constants come from the same separate odd-prime sieve calculation. The original wall at all of these widths still needs zero appended parity reads.
 
 ## Replay
 
-Compile as C++17 and run with arguments `0 3232`. The subsidiary `run` function is a standard packed reference; the entry point uses the full grandparent rule.
+Compile as C++17 and run with arguments `0 4500`. The subsidiary `run` function is a standard packed reference; the entry point uses the full grandparent rule.
 
 ```cpp
 #include <algorithm>
