@@ -17,3 +17,25 @@ The count follows by choosing the rightmost 1 at j (three unrestricted choices a
 For k>=2 the worst-case shortest bad suffix has length exactly k−1. Take the starting diagonal v_i=2[binom(k−2,i) odd], padded to k sites. With only even entries, a bit 1 sends all coordinates to 1 and is safe thereafter. A bit 0 instead gives the inclusive XOR prefix sum of the rescaled entries v_i/2. In generating polynomials this multiplies by (1+z)^(-1) modulo z^k. After s<=k−2 zero bits the polynomial is (1+z)^(k−2−s), whose coefficient at z^(k−1) is zero. After k−1 zero bits it is (1+z)^(-1), whose terminal coefficient is one, i.e. height 2. Every shorter suffix either stays on that zero-input trajectory or takes the permanently safe 1 branch. This gives a sharp finite delay, not prime-specific recharge.
 
 The cap is essential: v=(3,1) has a rightmost 1 but reading b=0 gives (3,2), a terminal failure. No classification for larger magnitudes is asserted here.
+
+## The bad suffix has a unique first-hit prefix
+
+At an unsafe diagonal with rightmost 2, exactly one choice of the next bit gives even incoming height at that mark. The other choice gives incoming 1, hence outgoing 1, and immediately enters the invariant safe set. On the even branch either we fail now or the rightmost 2 moves left. Consequently, from an initially binary terminal that is not universally safe, the failing suffixes are precisely those beginning with **one fixed word** of length d<=k−1. With independent fair unread bits the chance of ever failing is exactly 2^(-d); this probabilistic statement is about a synthetic input model, not prime gaps.
+
+An exact finite enumeration through k=8 gives 3^(k−1−d) initial diagonals at each shortest-failure time d from 0 through k−1. This delay census is verified only in that range; the universal classification and unique-word theorem above do not need the census.
+```js
+for(let k=1;k<=8;k++){
+ const count=Array(k).fill(0);let safe=0;
+ for(let s=0;s<3**k;s++){
+  let x=s,v=Array.from({length:k},()=>{let a=x%3;x=Math.floor(x/3);return a;}),d=0;
+  while(true){
+   let j=k-1;while(j>=0&&!v[j])j--;
+   if(j<0||v[j]===1){safe++;break;}
+   if(j===k-1){count[d]++;break;}
+   let b=0;for(let i=0;i<j;i++)b^=v[i]&1;
+   v=v.map(x=>b=Math.abs(b-x));d++;
+  }
+ }
+ if(safe!==(3**k+1)/2||count.some((n,d)=>n!==3**(k-1-d)))throw Error(k);
+}
+```
