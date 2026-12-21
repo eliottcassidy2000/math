@@ -145,3 +145,41 @@ Compulsory mark sets (positive or composite according to actual primality):
 - Full (2,6), count 1: 14957561, 14957581, 14957741, 14957771, 14957801, 14957837, 14957947, 14958131
 - Full (1,7), count 2: 14957561, 14957581, 14957741, 14957801, 14957837, 14958131
 - Full (0,8), count 1: 14957561, 14957581, 14957741, 14957759, 14957801, 14957837, 14958007, 14958131
+
+## Fault tolerance: the single-swap graph forces the first layer
+
+Extend Hadamard's [one-erasure 23-check proof](https://github.com/eliottcassidy2000/math/blob/b2d04fe1ea8735956a96795f652cb01cf42bc31c/research/hadamard-gilbreath-full-block-one-erasure-23.js) structurally. Site facts are binary membership of candidate values. Against e erased selected facts, each forbidden completion must disagree with the true tape on at least e+1 selected values. Against t wrong facts and e erasures the necessary separation between the true target and any rival is 2t+e+1 (if allowed to reread no site). This is distinct from arbitrary XOR-coded queries.
+
+Every legal one-swap rival differs in exactly two site facts: delete a true prime p, insert a composite q. Form a bipartite graph with that edge for every legal wrong completion, discarding edges that keep the target rank correct if only target recognition is wanted. With one erasure **both endpoints of every edge are compulsory**. This is a native two-shore incidence graph, not just an aggregate lower bound.
+
+Here full reconstruction has 29 edges covering 22 vertices; target-only has 12 edges covering nine vertices. Target-only's nine vertices form its unique optimal erasure bank (direct residual check below). For full reconstruction, selecting the 22 forced vertices leaves exactly two compatible wrong tapes at disagreement count1 and none at count0:
+- changed sites {14957801,14957827,14957863,14957893};
+- changed sites {14957801,14957827,14957863,14957897}.
+
+The only shared remaining repairs are 14957827 (composite) and 14957863 (prime). Hence both 23-check banks arise from a single binary choice after the graph-forced register. This proves the two optimal banks without enumerating all 2^35 selected collections.
+
+More strongly, each of the three rival assignments has a legal one-swap tape: changing sites (14957561,14957633), (14957581,14957633), or (14957741,14957573), respectively. Therefore **two erasures or one wrong site fact are impossible to tolerate** for exact rank recognition or full block reconstruction, even if every one of the 35 site facts is read, even adaptively without reread. Two Hamming balls of radius one intersect on the two swapped sites; all other site values agree. This obstruction does not apply to re-encoded XOR observations or repeated physical reads.
+
+Replay from constants seq,word,truth in prior section:
+```js
+const correct=[...truth].sort((a,b)=>a-b);
+const edges=[],targetEdges=[];
+for(const p of correct)for(const q of seq.filter(x=>!truth.has(x))){
+ const a=correct.filter(x=>x!==p).concat(q).sort((a,b)=>a-b);
+ if(a.every((x,i)=>((x>>1)&1)===word[i])){
+  edges.push([p,q]);if(a[1]!==correct[1])targetEdges.push([p,q]);
+ }
+}
+function remaining(E,targetOnly){
+ const F=new Set(E.flat()),out=[];
+ function go(i,k,c,changes,wrong){
+  if(c>1||k>word.length||k+seq.length-i<word.length)return;
+  if(i===seq.length){if(k===word.length&&changes.length&&(!targetOnly||wrong))out.push({changes,c});return}
+  let x=seq[i],p=truth.has(x),m=F.has(x);
+  go(i+1,k,c+Number(p&&m),p?[...changes,x]:changes,wrong);
+  if(k<word.length&&word[k]===((x>>1)&1))go(i+1,k+1,c+Number(!p&&m),!p?[...changes,x]:changes,wrong||(k===1&&x!==correct[1]));
+ }
+ go(0,0,0,[],false);return {forced:[...F],remaining:out};
+}
+console.log(remaining(edges,false));console.log(remaining(targetEdges,true));
+```
