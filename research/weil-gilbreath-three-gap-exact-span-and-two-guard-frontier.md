@@ -1,3 +1,5 @@
+> **Provenance correction:** The earlier 266/325 matching comparison was withdrawn. The literal-fold code and exact widths in this note do not use that matching argument.
+
 # Exact three-gap span and ranked wheel frontier at 20,831,299
 
 The [earlier matching replay](https://github.com/eliottcassidy2000/math/blob/7dc9cc449af03e74e76e0f7db8a681101626d5f2/research/weil-gilbreath-sharp-three-box-to-single-span.md) gives sufficient widths 266 and 325 on this edge. Here are the exact widths of *literal truncated-edge cooling*, restricted to widths at least the already certified binary cutoff 161:
