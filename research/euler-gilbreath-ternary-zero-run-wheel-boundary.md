@@ -1,0 +1,15 @@
+# Literal zero runs on the unit carrier: a primorial constraint and a two-ended obstruction
+
+The [first unit-scale 0001 witness](https://github.com/eliottcassidy2000/math/blob/e55f25f3fdaae856f94e865ed1888bc6fddda2a1/research/hadamard-gilbreath-unit-0001-first-witness.md) uses prime gaps 30,30,30,30,28. Its wheel constraint extends beyond that one word.
+
+On the literal unit carrier, a row-two block of k zeros forces k+1 identical raw gaps: write the raw primes as a fixed arithmetic drift plus a binary shore offset twice a bit. The transition bits s_i indicate whether that binary shore changes; the ternary row is s_i+s_(i+1). Thus k zeros force k+1 consecutive transition bits zero, giving k+2 equally spaced prime sites. A neighboring row-two symbol 1 then forces the next transition bit to be one, so the neighboring raw gap differs from the drift by exactly 2.
+
+Let the equally spaced prime block have at least p vertices and all its primes exceed p. Then p divides its common gap D: otherwise the first p sites exhaust the residue classes modulo p. In particular the common gap is divisible by the primorial through the number of equally spaced vertices, provided the block begins above that number. For the observed five-prime block this forces 30|D, so the witness attains the smallest possible drift in that regime.
+
+An even sharper **two-ended** test uses just p=3. Suppose a consecutive odd-prime block with at least three equally spaced sites above 3 has predecessor and successor gaps D+2ε and D+2η, with ε,η in {−1,+1}. If the predecessor is also above 3 then 3|D, and the predecessor and successor have residues x−2ε and x+2η mod 3, where x is the common residue of the block. Since x is nonzero, the two flanks can both avoid zero only if η=−ε. In particular two equal nonzero sideways deviations are impossible. For a unit binary carrier this forces the two flank sites onto the same shore, independently of any later Rule 90 readout. The one-ended 0001 law does not see that pair constraint.
+
+As a finite check, a separate segmented sieve through 1,441,274,987 found 113 maximal completed runs of exactly four equal gaps and two maximal completed runs of five equal gaps, with none longer. Thus the number of five-prime progressions with a sixth prime in that range is 113+2·2=117, matching the first-occurrence ledger. Neither of the two five-gap runs has a succeeding gap off by two. This is a finite audit, not a bound on future runs.
+
+## Replay of the run-count audit
+
+Use the segmented sieve in the linked certificate without its early exit. In its inner prime loop maintain last, g, run initially zero; for each prime p let w=p−last. If w=g increment run. Otherwise, when last is nonzero and run≥4, count the run by its length, and test |w−g|=2; then set g=w and run=1. Finally set last=p. The only qualifying completed run has length four, start 1,441,274,839, g=30 and w=28. Runs without a known next prime are not counted. The scan starts at 3; inclusion of 2 cannot create an equal-gap run of this length.
