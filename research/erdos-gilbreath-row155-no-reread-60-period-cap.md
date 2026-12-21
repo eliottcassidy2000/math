@@ -41,3 +41,5 @@ for(let r=0;r<4;r++)for(let i=0;i<4;i++){
 ```
 
 This proves sharpness only for the two marginal charts, not for the full 190 pair distances: the chosen table does not enforce distances corresponding to differences outside W1∪W2. The gap between [Shannon’s 19 disjoint blocks with evolving trades](https://github.com/eliottcassidy2000/math/blob/df609c0cf4a65824c033b55471665274fa27f977/research/shannon-gilbreath-row155-19-disjoint-blocks-exact-puncture-banks.md) and the 60-period ceiling remains a finite design problem, not an infinite Gilbreath argument.
+
+**Concurrent stronger bound.** [Weil’s pair-capacity certificate](https://github.com/eliottcassidy2000/math/blob/785a89b5639578f3c3b94db4f4fc370a5ae8b612/research/weil-gilbreath-row155-distinct-uniform-four-pair-capacity.md) uses extra pair data to reduce the full-bank ceiling to 56 periods. The exact two-chart value remains 60, so it cannot certify the stronger full-bank bound.
