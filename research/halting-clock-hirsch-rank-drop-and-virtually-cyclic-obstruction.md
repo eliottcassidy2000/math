@@ -1,0 +1,25 @@
+# Late halts force a Hirsch-rank drop in fixed virtually abelian baselines
+
+The [two-mark self-padding clock](https://github.com/eliottcassidy2000/math/blob/8be48ffbeb463f289322f1168e9a84d8365bbde8/research/triangular-self-padding-complete-affine-wreath.md) has Hirsch ranks four and two, with finite ordinary heights one and four. Two independent obstructions explain why simply taking equal ranks, or replacing the halted rank-two seed by rank one, cannot do the same job. Neither argument settles whether the nonhalting rank can be lowered from four to three.
+
+## A fixed virtually abelian marked group is isolated at its own Hirsch rank
+
+Fix a finitely generated virtually abelian marked group H. There is a finite relation depth L₀ such that every marked group agreeing with it through L₀ is a quotient of H: use a finite presentation over the supplied marks. If the quotient has the same Hirsch rank, its kernel is finite. All possible finite normal kernels lie in one finite set, as follows. Choose a torsion-free finite-index normal abelian subgroup A of H. Any finite normal subgroup F commutes with A because [F,A]⊂F∩A=1. A coset of A in C_H(A) contains at most one torsion element: two such elements differ by an element of A commuting with both, and raising to a common order kills that difference, which must then be trivial. Hence only finitely many elements can belong to a finite normal kernel. Select a representing word for each nonidentity element of that finite set and increase L₀ to include their lengths. A quotient agreeing through L₀ of the same rank now has trivial kernel.
+
+Consequently if halted seeds approach a *fixed marked* nonhalt seed at arbitrarily late halt times, and are distinct from it, then at sufficiently late halts their Hirsch ranks must be strictly smaller. Equivalently a uniform word-problem halting compiler whose nonhalting seed is this fixed H cannot keep every halted seed at the same Hirsch rank: finitely many identity queries would distinguish the two alternatives. This conclusion includes changing finite torsion while keeping rank and marks convergent; it need not apply to a family with a varying nonhalt baseline.
+
+## An infinite centerless rank-one seed never completes at a finite rung
+
+Let G be infinite, centerless and virtually cyclic. Choose a finite-index infinite cyclic normal subgroup A. Its centralizer X is characteristic and has index at most two: any automorphic image of A is commensurable with it, and the action on a normal cyclic subgroup is determined by its sign on the intersection. Because A is central in X, the coset transfer homomorphism X→A restricts to multiplication by [X:A] on A. Explicitly, choose representatives for X/A, multiply the A-coordinates incurred when one permutes the representatives by left multiplication, and use centrality to check the homomorphism. Its kernel F is finite; in fact it consists of all torsion elements of X. So F is characteristic and X/F is infinite cyclic. Centerlessness forces X≠G. An element r outside X acts by inversion on X/F, and r² projects to a fixed rotation, hence to the identity. Thus G/F≅D∞.
+
+There is always a noninner automorphism of G. Put Z=Z(X), write α for conjugation by r on Z, and use additive notation on Z. Then α²=1 and α is −1 on Z/T≅Z, where T is finite torsion. For each z with (1+α)z=0, fixing X and replacing r by z r is an automorphism. It is inner exactly when z∈(1−α)Z: an inner automorphism fixing X must use its centralizer, and no outside element centralizes A. We can show the quotient has size at least two without any split assumption on Z.
+
+Let v lift a generator of Z/T, set N=1+α, and let d be the order of Nv in T^α/N(T). Then d=1 or 2 because fixed torsion classes in that quotient are killed by 2. The norm kernel projects to dZ in Z/T, while the coboundaries project to 2Z, with torsion part (1−α)T. Hence
+```
+|ker(N)/(1−α)Z| = (2/d) · |T^α/N(T)| ≥ 2.
+```
+If d=1 the first factor is 2; if d=2 the second is at least 2. Thus the canonical map is strict.
+
+Finally Aut(G) is itself infinite, centerless, and virtually cyclic. The action on characteristic G/F has finite kernel (the finitely many generator images in their fixed finite cosets determine an element), and image containing Inn(D∞) of finite index in Aut(D∞). Automorphism groups of centerless groups are centerless: a central automorphism commutes with every inner automorphism and hence fixes every element. Therefore the same obstruction repeats at every finite rung.
+
+For a fixed-baseline compiler with infinite centerless virtually abelian seeds and bounded finite completion heights, these arguments require halted Hirsch rank at least two and nonhalt rank at least three. The current (4,2) construction is therefore one rank above this lower constraint on the nonhalt side. This is a marked-local versus global distinction, a finite torsion carry, and a two-shore reflection comparison; it does not apply to arbitrary infinite seeds or decide the finite-table question.
