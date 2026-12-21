@@ -43,3 +43,7 @@ for(const [k,w] of words){
 ```
 
 The positive phase counts enforce only the original wheel and the one extra prime, not simultaneous primality. The negative result concerns these four specific observation words and marked endpoints, not every optimal observable word or the relocated quartet construction.
+
+## Geometric carrier versus observation
+
+With all labels and marks forgotten, the sharp cap in this fixed frame after adding only 13, 17, 19, or 23 is 7, 6, 6, or 6, respectively. At each of 29, 31, 37, 41, 43, 47 and 53 a cap-5 carrier does connect, but none of the four selected observations survives. At 53 the connecting phases are 17,25,31,38,44,52. When adding 13,17,19,23 cumulatively, all four nested wheels have sharp cap 7, attained by 6,24,61,164 phase tuples respectively. To replay, start with the allowed offsets in [0,625] under the 1155 wheel, delete offsets s with r+2s=0 mod q for each added phase r, insist on both endpoints, and take the largest difference between successive remaining offsets. Visiting every allowed offset attains that cap; skipping offsets cannot bridge a larger hole. CRT permits all enumerated phase tuples. This bare connectivity is weaker than the cap-8 marked quartet repair.
