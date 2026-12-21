@@ -1,0 +1,56 @@
+# Exact signed Pascal loss for a wrong raw gap bit or prime ending
+
+The [coarse-reset certificate](https://github.com/eliottcassidy2000/math/blob/bd026b61d6a485373be562ff4578b88e357f26df/research/gilbreath-million-gap-coarse-parity-renewal-368-and-219-driver-certificates.md) needs U−1 post-reset ones if the incoming value is at most U. [Euler's location bound](https://github.com/eliottcassidy2000/math/blob/fbf27468767796b67ff19d108a56c386a7012f5a/research/euler-gilbreath-million-raw-parity-error-bound.md) charged all touched positions. We instead charge a lost one, but credit a zero that turns into one. The leading-gap parity is unnecessary in the two-cap version: U can always be the global cap.
+
+Let e_r be the observed driver parity, r=R,...,K−1, and W its ordinary sum. A raw gap bit in offset k before the endpoint affects exactly the drivers for which k is a submask of r. Define
+```
+D(k) = sum_{R<=r<K, k submask r} (2 e_r - 1).
+```
+Then under at most one wrong raw gap parity the **exact** minimum of W on the entire Hamming ball is W−max(0,max_k D(k)). Compute every D(k) simultaneously by the signed superset zeta transform on the least binary cube containing K addresses; set unused signed inputs to zero. The cost is O(K log K) per endpoint.
+
+For two marked raw offsets k,l, affected columns XOR, so their exact joint loss is D(k)+D(l)−2D(k OR l). More generally a nonempty subset of t faulty raw bits has signed loss given by summing D(OR S) with coefficient (−2)^(|S|−1) over its nonempty subsets S. This is expansion of the XOR indicator on the named Boolean address cube, not a union upper bound.
+
+## One incorrectly observed prime ending
+
+In the indexing of [Riemann's prime-ending chord](https://github.com/eliottcassidy2000/math/blob/6c8b82dfb22ece8232a8c462722401af35cd7ee1/research/riemann-gilbreath-dyadic-prime-ending-chord-tensor.md), a wrong prime-ending color at offset t reverses raw half-gap parities at offsets t−1 and t. Thus a single wrong prime read has the exact two-column loss above for 0<t<K. At t=0 or K there is just one column, at offset 0 or K−1 respectively. Taking the maximum of these losses and zero gives the exact worst case for a one-ending error. Equivalently Pascal's identity makes this prime-ending column the submask column at row r+1, as in [Hardy's edit-distance note](https://github.com/eliottcassidy2000/math/blob/1dc5a7121d411b22def3f72f7a4a0920fa06b227/research/hardy-gilbreath-dyadic-chord-prime-ending-edit-distance.md). Neither error model contains the other: the latter is not a weak version of one wrong gap bit.
+
+## Finite replay
+
+On 65,536 half-gaps ending at prime 821,651 the finite top cap is 57 and the first binary reset is row 94. Count starts at driver 94, so the threshold is 56 ones. Across the common tail j>=237, the sharp maximum certificate length in each **specified** observer model is:
+
+| Fault model | Required fixed length K | Forcing j | Count at K−1 | Attacking offset at K−1 |
+|---|---:|---:|---:|---:|
+| Clean | 259 | 1,764 | 55 | none |
+| One raw gap parity | 271 | 28,847 | 55 | 166 |
+| One prime-ending color | 274 | 55,406 | 55 | 8 |
+
+At each listed witness the minimum count reaches 56 at K. Allow shorter reads when only j drivers have occurred: use min(j,K). The last unresolved j after allowing up to 512 drivers is 212, 236, or 226 respectively. The 65K minimum claims are within this two-cap count test and its error balls, not necessary lengths for every method of proving the integer wall. At the two adversarial witnesses the appended gaps end at primes 335,669 and 684,683, respectively.
+
+## Reproduction
+
+Generate the marked consecutive prime prefix by sieve, start the half-gap tape at prime 3 and the ending observation at the prime immediately before the appended gap. Repeatedly XOR adjacent parity bits; at row r the driver for endpoint j is column j−1−r. Compute signed losses on the suffix with this pseudocode; arrays may be filled in tiles with a K-gap left halo.
+```python
+def count(e, R, mode):
+    # e lists the first K available driver bits
+    K = len(e)
+    if K <= R: return 0
+    W = sum(e[R:])
+    if mode == 'clean': return W
+    n = 1 << (K-1).bit_length()
+    D = [0]*n
+    for r in range(R,K): D[r] = 2*e[r]-1
+    b = 1
+    while b<n:
+        for j in range(0,n,2*b):
+            for k in range(j,j+b): D[k] += D[k+b]
+        b *= 2
+    if mode == 'gap':
+        return W - max(0, *D[:K])
+    loss = max(0,D[0],D[K-1])
+    for t in range(1,K):
+        loss = max(loss,D[t-1]+D[t]-2*D[t|(t-1)])
+    return W-loss
+```
+For each endpoint whose count at min(j,512) passes, binary search the first length with count at least B−1. Monotonicity is exact: view the possible error as acting anywhere in a fixed full input word. For each error separately adding another reported driver adds a nonnegative bit; choices outside a shorter read are indistinguishable from no fault. For the 65K panel the integer caps were separately regenerated by exact absolute differences.
+
+The result tolerates a wrong **observation**, not a change to the primes, their adjacency, the cap or the reset. The [Shiu zero-band obstruction](https://github.com/eliottcassidy2000/math/blob/7d5b09618c11608c4c325650ab9bf49143a04c48/research/erdos-gilbreath-shiu-zero-driver-collars-exact-prime-ending-kernel.md) still rules out unconditional renewal using a uniformly positive fixed-window driver count.
