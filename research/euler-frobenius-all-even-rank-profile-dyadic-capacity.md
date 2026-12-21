@@ -1,0 +1,15 @@
+# All even ranks have a band profile, and full-rank capacity drops to one half at dyadic depth
+
+The [universal orbit-product test](https://github.com/eliottcassidy2000/math/blob/8dd3a2e4e8b668740f39a5ed3341d83b1bba7d6d/research/frobenius-universal-orbit-product-square-form-realizability.md) gives the cost of the conflict in a full-rank chart. Here is the exact capacity consequence at every even rank, including a construction of both types of invariant nondegenerate square form.
+
+On a Jordan block of dimension N=2r, let q be invariant and nondegenerate. In valuation i its number of positive directions is:
+- i<r−1: half the lane, namely 2^(N−i−2);
+- i=r−1: the entire lane or none, according to a single square-form bit;
+- i=r: the entire lane, of size 2^(r−1);
+- i>r: none.
+
+Indeed write e_i=t^i. The adjoint t*=t/(1+t) gives B(e_i,e_j)=0 for i+j≥N and B(e_i,e_j)=1 for i+j=N−1, by nondegeneracy and the equality of the leading anti-diagonal entries. Also q(tx)=B(x,tx), by invariance. Thus q vanishes on t^(r+1)V and is the leading coefficient on t^rV. For i<r−1, adding e_(N−1−i) is an involution of the lane and flips q. At i=r−1, adding any u∈t^rV does not change q: q(u) and B(e_(r−1),u) are both its coefficient of t^r. The higher-order part of the address pairs to zero with this subspace. This proves the profile, including r=1.
+
+Both choices of the distinguished bit exist. To exhibit an invariant alternating form, let x*=x(t/(1+t)) and define B(x,y) by extracting the coefficient of t^(N−1) from (1+t)^(r−1)x*y. The extraction functional is invariant under *: write it as the formal residue of the integrand with dt/t^N and substitute t/(1+t); the Jacobian (1+t)^(-2) leaves exactly the original exponent r−1. Therefore B is symmetric. It is alternating because the diagonal on t^i is the coefficient at degree N−1−2i of (1+t)^(r−1−i), which vanishes (or the product is beyond the truncation when i≥r). Its anti-diagonal entries are all one. It is J-invariant because (1+t)* (1+t)=1. Give q this polarization and prescribe q(e_i)=B(e_(i−1),e_i) for i>0, with q(1) arbitrary. The polar invariance and these basis values imply q(Jx)=q(x). For r=1 change q(1) to flip the distinguished bit. For r≥2 add the pullback of an invariant nondegenerate square form on the block of length N−2: it flips q(e_(r−1)) via its anti-diagonal and does not change the top anti-diagonal of the original form.
+
+It follows that the maximal positive support has 2^(N−1)+2^(r−1) directions. For a rank-N form on a larger ambient block n>N, pull back the maximal form under reduction mod t^N. Its radical is nonzero, so the universal test realizes the entire positive support, of density 1/2+2^(-r−1). The same holds on the full block if n=N is not a power of two. But at a dyadic ambient depth n=N≥4, each larger positive form must lose exactly the whole middle layer to optimize; its size drops to **exactly 2^(N−1)**. The smaller positive forms cannot do better. Thus the conflict destroys the whole higher-support gain at full rank, not merely a small fraction of that gain. Rank refers to the marked square form of the chart, not to the adjacency matrix.
