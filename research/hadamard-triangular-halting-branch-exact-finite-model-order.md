@@ -81,3 +81,9 @@ for(const p of [5,7,11]){
  }
 }
 ```
+
+## The p=5 first halt closes the abelian depth-11 register
+
+For p=5 the first new test at depth 11 already forces the missing carry *within abelian translation models*. Use a full six-step b sweep whose a-count vector is c=(2,0,1,−1,1,0). The triangular coordinate is zero: all three opposite pair sums are 1. The dihedral coordinate is 5, so this word is an identity in H_5. The cyclic shift S gives the same tests at shifted heights, and c+Sc has dihedral coordinate zero and every pair sum 2. By [Neményi's integral rank calculation](https://github.com/eliottcassidy2000/math/blob/852388e40e7183727512989f0079b18aefd30d2e/research/nemenyi-triangular-clock-shortest-marked-presentation-depth-twelve.md), the depth-10 tests generate the pair-sum-zero kernel K₀. Adding c+Sc therefore generates the full infinite-rail relation lattice K, and adding c imposes t^5. In particular every model with commuting conjugates a_i is already a genuine quotient at depth 11 on the halted branch. In the infinite branch at the same depth a full extra rank survives.
+
+Extending the breadth-first loop above to L=11 and running it there unconditionally for p=5 gives minimum 1110 among genuine quotients (the ideal generator is 7+3ζ, of norm 37). Hence the same minimum holds among all models with commuting translation conjugates. The radius-five ball gives an unrestricted lower bound of 378, so the unrestricted depth-11 gap is [378,1110]; a smaller countermodel would have to use noncommuting conjugates rather than an extra *abelian* carry.
