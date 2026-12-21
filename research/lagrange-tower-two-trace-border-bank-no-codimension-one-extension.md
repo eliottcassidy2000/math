@@ -1,6 +1,6 @@
 # The exact rank-five bank cannot be extended by any sixth slice
 
-The [two-trace-border construction](https://github.com/eliottcassidy2000/math/blob/41bbae7e89b1a3eb8d969a1a78a58a5ba6ba9121/research/erdos-automorphism-tower-two-border-seven-probes.md) supplies a complete rank-five seven-probe bank. It is **not** a seed for a rank-six witness: there is no sixth matrix at all, even an arbitrary asymmetric one, which extends it with its seam. This is a restriction on the *whole old bank*, not just on proposed new matrices having a particular field formula. Combined with the [independent leg-symmetry exclusion](https://github.com/eliottcassidy2000/math/blob/848ed2e0c086ab254dff2dda4d322026b969fbde/research/hadamard-tower-rank-six-three-leg-degree-obstruction.md), it directs the remaining search toward a genuinely different asymmetric bank. Existence in that unrestricted case is open.
+The [two-trace-border construction](https://github.com/eliottcassidy2000/math/blob/41bbae7e89b1a3eb8d969a1a78a58a5ba6ba9121/research/erdos-automorphism-tower-two-border-seven-probes.md) supplies a complete rank-five seven-probe bank. It is **not** a seed for a rank-six witness: there is no sixth matrix at all, even an arbitrary asymmetric one, which extends it with its seam. This is a restriction on the *whole old bank*, not just on proposed new matrices having a particular field formula. Combined with the [independent leg-symmetry exclusion](https://github.com/eliottcassidy2000/math/blob/848ed2e0c086ab254dff2dda4d322026b969fbde/research/hadamard-tower-rank-six-three-leg-rigidity-and-five-anchors.md), it directs the remaining search toward a genuinely different asymmetric bank. Existence in that unrestricted case is open.
 
 ## General exact extension test
 
@@ -24,7 +24,7 @@ annihilates every evaluation at \(x\), including the seam. Indeed \(\operatornam
 \[
  \operatorname{Tr}\!\left(\frac{a}{\beta^2}\operatorname{pr}_K D(a,b)\right)=1\qquad(a\ne0).
 \]
-The left side is a Boolean polynomial of degree at most two in the bits of \(a\), because \(D(a,b)\) is affine-linear in \(a\). Its value at zero is zero. Summing over any three-dimensional binary subspace of \(K\) gives zero on the left and seven ones on the right. This is a seven-row dependency composed entirely of outside-seam equations. The proof applies unchanged to any published trace-border width at least two and field rank \(m\ge3\) when the old subspace has codimension one in the prospective maximum bank (the rank-seven width-two case is the stated application).
+The left side is a Boolean polynomial of degree at most two in the bits of \(a\), because \(D(a,b)\) is affine-linear in \(a\). Its value at zero is zero. Summing over any three-dimensional binary subspace of \(K\) gives zero on the left and seven ones on the right. This is a seven-row dependency composed entirely of outside-seam equations. The same argument applies to every width-two trace-border bank of field rank \(m\ge3\): its old matrix space has dimension \(m+1\), so the outside evaluation is always a hyperplane in the \((m+2)\)-dimensional output.
 
 In the pinned coefficients \(K=\mathbb F_2[t]/(t^5+t^2+1)\), \(\beta=t\), take the binary span of \(1,t,t^2\). With input coding \(x=a+32b_1+64b_2\), the seven \((x,L_x)\) masks are
 \[
