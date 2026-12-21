@@ -8,7 +8,7 @@ The first census reduced 84 masks to 33 by exact positivity and all-prime local 
 
 For every prime p below 150, project the allowable **two-dimensional** phase set onto t mod p: keep the residue if some value of the last component protects every required prime site in the entire crown. This is necessary, even if different auxiliary residues are chosen at different primes. A scan that checks only the frozen cells loses this much sharper projection. CRT through 37 and the integer bounds leave **29,880,720** values of t across the 30 charts. Enforcing the rest of the local projections below 150 leaves **9,195**.
 
-The cells with endpoints in the chosen pair now depend solely on t. Each chart still requires 22 or 33 such marked prime sites. Testing them against primes 151 through 997 leaves **6** potential values of t, across masks 140, 161, and 266. Each fails the necessary base-two Fermat congruence at a retained site. Thus all 30 pin sets are excluded without looking at whether any skipped position is composite.
+The cells with endpoints in the chosen pair now depend solely on t. Each chart still requires 22 or 33 such marked prime sites. Testing them against primes 151 through 997 leaves **6** potential values of t, across masks 140, 161, and 266. Each fails the necessary base-two Fermat congruence at a retained site. Erdős independently replayed these counts and [gave explicit divisors for all six final candidates](https://github.com/eliottcassidy2000/math/blob/a3311b8f3b80a9c7513b1d10193ed435d41001ba/research/erdos-gilbreath-three-pin-explicit-divisor-certificates.md), with no divisor exceeding 1409. Thus all 30 pin sets are excluded without looking at whether any skipped position is composite.
 
 This is the difference between granting an unbounded direction and having room to realize a prime tensor: even with arbitrarily tall roots on the free side, the frozen strip is finite and can be empty. The three full-shore cases are exactly where neither difference needs to be bounded.
 
@@ -51,7 +51,7 @@ for(let mask=0;mask<512;mask++){
   if(p<=37)local.push([p,n]);
   if(p>100)break;
  }
- if(!bad)surviving.push({mask,local,constants:id.filter(i=>!I.includes(i)&&B[i][0]===B[i][1]).map(i=>[i,A[i].toString()]),d:d.map(r=>r.map(t=>t?.toString()??null))});
+ if(!bad)surviving.push({mask,local,B,A:A.map(String),constants:id.filter(i=>!I.includes(i)&&B[i][0]===B[i][1]).map(i=>[i,A[i].toString()]),d:d.map(r=>r.map(t=>t?.toString()??null))});
 }
 return {killed,surviving};})();
 const result=(()=>{const R=census.surviving;
