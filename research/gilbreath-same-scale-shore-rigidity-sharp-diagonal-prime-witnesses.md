@@ -72,3 +72,5 @@ for(let [p,b] of [[[3491,3499,3511,3517,3527],[0,0,2,1,2]],[[30661,30671,30677,3
 ```
 
 Historical dictionary: the earlier binary matrix split across a common diagonal now changes the product kl threshold to the sum k+l−1 when a shared scale is enforced; the 1/8 modular table wedge yields a literal slope-difference register; the 3→5 microcosm is the exact five-site ambiguity on actual consecutive primes, with the sixth site resolving it. This is the same-frame comparison principle sought for arithmetic tensors: retaining a common unit at all local views can dramatically reduce ambiguity. It does not prove the infinite Gilbreath left wall.
+
+Finally, for the nine-site 64-word bank even an alternate scale cannot create a second slope with at most three residual values: the complete-board classification applies at k=l=3, giving only 012012012 and 000111222 (and complements) as possible nonrigid raw words. None occurs in the published bank. This is checked directly on its 64 supplied ternary words. Thus all 64 have a unique affine slope among any representations with at most three residual values, not merely at fixed scale.
