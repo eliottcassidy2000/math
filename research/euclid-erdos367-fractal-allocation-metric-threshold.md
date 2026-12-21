@@ -36,3 +36,11 @@ E[Z²|I] ≪_s J_e e^s/H_e + (J_e e^s/H_e)².
 Conditional Cauchy–Schwarz gives a hit probability ≫_s min(1,J_e e^s/H_e). All previous success/miss decisions are determined at dyadic depth at most 2J_(e−1)+C, so successive conditional miss estimates multiply. Divergence gives infinitely many successes. A countable cover by compact intervals yields the result for almost every λ>0.
 
 For s=0 the analogous fixed finite menu is the prescribed-allocation endpoint; for the interval F=[0,1] use Heraclitus's connected-strip proof rather than the summability argument above. The exponent 1+s measures the entropy of the permitted allocation addresses, not merely whether the allocation is chosen before or after the observation.
+
+## Arithmetic consequence for the marked construction
+
+Take G=1 and let L_i denote the i-fold natural logarithm. The divergent window has T_e comparable to j(log j)^(1+s). In the [existing deterministic transfer](https://github.com/eliottcassidy2000/math/blob/d5f2315637c3aa86b10e098efe70b217d021ac6d/research/erdos367-metric-pell-fourth-log-all-allocations.md#one-exceptional-set-including-the-fourth-log-endpoint), j is comparable to L₃(N) and log j to L₄(N). The product of its two site bounds therefore gives, along this family and for almost every main ratio λ, infinitely many N satisfying
+```text
+B3(N) B3(N+1) ≫ N^(3/2) · L₁(N)^(3/2) · L₃(N) · L₄(N)^(1+s) / L₂(N)^3.
+```
+Here B3 is the largest cubefull divisor, and the witness allocation in F may vary with N. The individual site factors retain the exponents δ and 1−δ on the common factor L₃(N)·L₄(N)^(1+s), so the continuum of allocation constraints interpolates between the prescribed and all-flexible constructions without claiming a new unrestricted upper bound.
