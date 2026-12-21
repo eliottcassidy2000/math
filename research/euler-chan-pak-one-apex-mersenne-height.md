@@ -2,14 +2,14 @@
 
 The [buffered one-apex compiler](https://github.com/eliottcassidy2000/math/blob/5a7117bd78abd346beced041b3fbf7c1e8b825c9/research/chan-pak-one-apex-all-modulus-buffered-bit-compiler.md) gives modular coverage but leaves height uncontrolled. Here is a height-controlled exact family, using the same inversion count:
 ```
-H(1 0^(m−2) 11 0^(m−1)) = 2^(2m−1)−1       (m≥3)
-H(1 0^(m−2) 101 0^(m−1)) = 2^(2m)−1       (m≥2).
+H(1 0^(m−2) 101 0^(m−2)) = 2^(2m−1)−1       (m≥3)
+H(1 0^(m−1) 11 0^(m−1)) = 2^(2m)−1         (m≥2).
 ```
-Thus every Mersenne value 2^k−1 with k≥4 is attained, with chain width k+1 and total tournament order k+2. The k=4 case is the separate word 10010. The k=5 case is the word 101010 (the second formula at m=2). The value 7 (k=3) is not represented in this family, consistent with the Chan–Pak gap. These are exact values, not just residue classes.
+Thus every Mersenne value 2^k−1 with k≥4 is attained, with chain width k+1 and total tournament order k+2. For k=4 one may also use 10010. The value 7 (k=3) is not represented in this family, consistent with the Chan–Pak gap. These are exact values, not just residue classes.
 
-For a verification, index the chain starting at 0. Write Q=(H−1)/2. For even chain length n=2m use ones at positions 0,m−1,m. Start with only the one at 0, giving Q_0=2^(n−2). Turning on position i>1 changes this baseline by 2^(n−i−2)−2^(i−2), because it adds the inversions with later zeros and removes the old inversion from position 0. When two positions i<j are turned on, also subtract their mutual inversion weight 2^max(0,j−i−2), counted by the linear change at i. For i=m−1,j=m the two linear changes cancel and the interaction is one. Thus Q=2^(n−2)−1. When n=2m+1 use ones at 0,m−1,m+1; once again the linear changes cancel and the interaction is one. Hence H=2^(n−1)−1 in both cases. The very small values k=4,5 are checked directly.
+For a verification, index the chain starting at 0. Write Q=(H−1)/2. For even chain length n=2m use ones at positions 0,m−1,m+1. Start with only the one at 0, giving Q_0=2^(n−2). Turning on position i>1 changes this baseline by 2^(n−i−2)−2^(i−2), because it adds the inversions with later zeros and removes the old inversion from position 0. When two positions i<j are turned on, also subtract their mutual inversion weight 2^max(0,j−i−2), counted by the linear change at i. For i=m−1,j=m+1 the two linear changes cancel and the interaction is one. Thus Q=2^(n−2)−1. When n=2m+1 use ones at 0,m,m+1; once again the linear changes cancel and the interaction is one. Hence H=2^(n−1)−1 in both cases. 
 
-The same computation gives an exact controlled neighborhood: for any chain length n with endpoint bits 1 and 0, put two additional ones at i,j with 2≤i<j≤n−2 and i+j=n−1. Then
+The same computation gives an exact controlled neighborhood: for any chain length n with endpoint bits 1 and 0, put two additional ones at i,j with 2≤i<j≤n−2 and i+j=n. Then
 ```
 H = 2^(n−1)+1−2^(1+max(0,j−i−2)).
 ```
