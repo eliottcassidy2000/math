@@ -1,0 +1,60 @@
+# The first complete rung is five in the two shortest split ternary towers
+
+In the rotating perfect-core model at p=3, e=1 and T=1 or 2, write G_j=Aut^j(G), with G_0 the input. **G_4 is the first centerless rung and G_5 is the first complete rung**, in both cases. They have different fourth-to-fifth transitions. This is the e=1 boundary of the original model, not the e=2 recurring timer.
+
+## Reduction from the actual tower
+
+By [the tame-boundary calculation](https://github.com/eliottcassidy2000/math/blob/64ae502c960580fc13096c6c3d739a80951f566a/research/heraclitus-perfect-rotation-whole-abelianization-next-center-operation-tetrahedron.md#4-the-ramp-companion-is-complete-the-full-third-rung-and-the-tame-boundary), J is complete, J_ab=C₂³ (f=ord₃(2)=2), and G₃=J×C₂^d, with d=3 for T=1 and d=4 for T=2. Indeed the third companion is Hom(J_ab,U(3^T))⋊Aut(U(3^T)); all its shears land in order-two torsion, so the scalar action is trivial. The centers of G₀,G₁,G₂,G₃ are nontrivial. Ordinary Aut gives
+
+    G₄ = J × B,   B=(V⊗W)⋊L,
+    V=F₂^d, W=F₂³ (trivial L-action), L=GL(V).
+
+Here the three copies of V are the three Hom coordinates coming from J_ab. J has its characteristic perfect socle I=PSL₃(4)^3, with C_J(I)=1. For each additional group X below (B and its successor), its normal elementary abelian radical is faithful under the quotient, so X has no nonabelian minimal normal subgroup. In J×X the product of the nonabelian minimal normal subgroups is therefore I, whence X=C_(J×X)(I) is characteristic. Since X is centerless, J=C_(J×X)(X) is characteristic as well. This makes the use of the direct product in the next steps legitimate. In B the translations have no invariant vectors and L acts faithfully, so B is centerless.
+
+## The fourth step is not complete
+
+For a faithful elementary-abelian module M of a finite radical-free Q, automorphisms of M⋊Q are described by a compatible linear change on M and automorphism of Q, and an additive cocycle in Z¹(Q,M). This follows by restricting to O₂(M⋊Q)=M (in the cases here Q has trivial 2-core); the image of the marked complement has the form (c(q),β(q)). Conjugating by a translation changes c by a coboundary. For B, the repetition space W supplies GL(W) in the normalizer of L and gives noninner automorphisms. In fact
+
+    Aut B = R ⋊ [L×GL(W)],
+    R=Z¹(L,V)⊗W.
+
+The nontrivial graph automorphism of GL_d(2) (see [Steinberg](https://www.cambridge.org/core/journals/canadian-journal-of-mathematics/article/automorphisms-of-finite-linear-groups/16023F257E0F21D57873B1450E9F15E4)) exchanges V and its dual, which are not equivalent. For example, a vector stabilizer fixes its named vector but has no invariant covector: its shears force the covector to vanish on that vector, and the full linear group acts on the remaining coordinates. Thus only inners of L occur in a compatible pair. The commutant contributes precisely GL(W) since the natural V has scalar endomorphisms. The two actions commute, and the linear lifts with zero cocycle give the stated semidirect product.
+
+## The fifth step is complete
+
+Let K=GL(W), E=Z¹(L,V) and Q=L×K. The integer-free finite replay below gives dim E=4 for both d. For d=4 this is just the coboundary module V. For d=3 it is the nonsplit extension of a trivial one-dimensional quotient by V: the action of g∈L on a cocycle satisfies
+
+    (g·c)(x) = c(x) + (1−x)c(g),
+
+so E^L=0, and [E,L] is the coboundary copy of V. In the d=3 case End_L(E)=F₂: an endomorphism preserves V, the characteristic commutator submodule. Its two induced scalars coincide, since differing scalars would split the extension; a map inducing zero on both would factor from the trivial quotient into V and is zero. The same endomorphism statement holds immediately for E=V when d=4.
+
+Now R=E⊗W. There are no additional compatible linear changes for the next Aut:
+* If d=3, Q has two isomorphic factors, but swapping them cannot preserve R. Restriction to the first has a trivial composition factor; restriction to the second is a sum of copies of W, with none trivial. For d=4 the factors are nonisomorphic.
+* A graph automorphism of either factor would replace its sole nontrivial natural constituent by the inequivalent dual. Hence every compatible automorphism of Q is inner.
+* The commutant of Q on R is F₂: first commuting with the natural K-action reduces an operator to one on E, then commuting with L makes it scalar. There are no nonidentity scalar units.
+
+There are also no extra cocycles modulo translations. Restrict a Q-cocycle to K. Its class is L-invariant by the commuting factor relation and lies in `H¹(K,R)=E⊗H¹(K,W)`. Since E^L=0, that class is zero. After subtracting a coboundary the cocycle vanishes on K, so its values on L lie in R^K=0. This proves H¹(Q,R)=0.
+
+The actions are faithful (in the extension case this follows already on the submodule V⊗W) and R has no fixed vectors. Thus Aut B is centerless and all its automorphisms are inner. The direct product with the complete J stays complete by the characteristic-factor argument above. This proves the exact first complete rung. The hidden fourth mark matters: ignoring the three binary Hom directions would skip the real noninner GL₃(2) motion at rung four, and in the smallest case one would also lose the extra cocycle direction.
+
+## Exact cocycle replay
+
+The cyclic sequence of elementary row transvections generates GL_d(2) (commutators along the directed cycle give all ordered elementary transvections). Every cocycle is determined by the d·d binary entries of its generator values. Propagate these unknowns over the right Cayley edges; each duplicate vertex produces linear consistency equations. A solution to all those equations produces a cocycle because the generator identity extends along all words. The code gives [group order, cocycle-space dimension]. No group enumeration beyond GL₃(2) and GL₄(2) is used.
+
+```js
+function derivationRank(n){
+ const matId=Array.from({length:n},(_,i)=>1<<i), gens=[];
+ for(let i=0;i<n;i++){let g=matId.slice();g[i]^=1<<((i+1)%n);gens.push(g);}
+ const xor=(g,row)=>g.reduce((s,v,j)=>(row>>j&1)?s^v:s,0);
+ const steps=[[matId,Array(n).fill(0)]], ids=new Map([[matId.join(),0]]), piv=[];
+ for(let k=0;k<steps.length;k++){const [g,c]=steps[k];for(let a=0;a<n;a++){
+  const h=g.map(row=>xor(gens[a],row)), key=h.join();
+  const y=g.map((row,i)=>c[i]^(row<<(a*n)));
+  if(!ids.has(key)){ids.set(key,steps.length);steps.push([h,y]);}
+  else {const v=steps[ids.get(key)][1];for(let j=0;j<n;j++){let x=y[j]^v[j];
+   while(x){const k=31-Math.clz32(x);if(piv[k])x^=piv[k];else{piv[k]=x;break;}}}}
+ }}
+ return [steps.length,n*n-piv.filter(Boolean).length];
+}
+if(String(derivationRank(3))!=="168,4"||String(derivationRank(4))!=="20160,4")throw Error("cocycle dimensions");
+```
