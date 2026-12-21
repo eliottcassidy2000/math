@@ -39,3 +39,25 @@ if(count!==29||need!==19)throw Error("certificate totals");
 ```
 
 This lower certificate concerns terminal safety in the finite eight-gap startup. It does not lower-bound, or exhibit failure of, the actual prime sequence.
+
+## Why pinning the endpoint changes 240 optima to 360
+
+The exact optima from the [guard census](https://github.com/eliottcassidy2000/math/blob/7607023b25b21456a2e64856bb44e6b882e9ac16/research/erdos-gilbreath-eight-span-terminal-absolute-and-hybrid-frontier.md) factor into the same eight fixed guards and **four independent choices**:
+
+* Always use 25, 57, 65, 69, 85, 91, 105, 111.
+* Make one of the 15 seven-site choices in the following table. Join the two fixed columns of its row to one displayed alternative in the last column.
+* Choose one of 75 and 77.
+* Choose one pair: {115,123} or {121,161}. **Only when the eighth endpoint is pinned**, {115,125} is a third possibility.
+* Choose one of 183, 185, 189, 195.
+
+| Choose both | Choose all three | Add one pair |
+|---|---|---|
+| 9,15 | 27,35,39 | {49,51} |
+| 9,21 | 27,33,35 | {45,49}, {49,51}, {51,55} |
+| 9,21 | 27,33,39 | {45,49}, {49,51} |
+| 15,21 | 27,33,35 | {45,49}, {49,51}, {51,55} |
+| 15,21 | 27,33,39 | {45,49}, {49,51} |
+| 15,21 | 33,35,39 | {45,49}, {51,55} |
+| 15,21 | 27,35,39 | {45,49}, {49,51} |
+
+To verify the product, take the unions and check each against every composite subset in the linked literal-fold replay (before or after removing supersets). All 240 and 360 unions pass in their respective models. They are visibly different and of minimum size 19 by the six-group certificate. The already verified census totals equal these product sizes, so there are no missing optimal banks. In this precise sense endpoint pinning changes just one register, from two choices to three, rather than relaxing any of the other three registers or reducing the cost.
