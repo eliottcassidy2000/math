@@ -32,9 +32,11 @@ For a k-by-l board, k,l≥3, retain the (k−2)(l−2) binomial moments
 
 Given the three shadows, these suffice over every coefficient ring, including F₂. To see this, subtract two candidates and expand their difference P=X Y (X−Y) Q in X=x−1,Y=y−1. If q[r,s] are the coefficients of Q in X,Y, then J[r,s] is q[r,s]−q[r+1,s−1], with out-of-range entries zero. Increasing s recovers every q by unit triangular substitution. This is optimal among linear exact readings on all integer arrays, by the rank of the ambiguity lattice. The optimal maximum total degree among polynomial moment banks is k+l−3: the trade with Q=X^(k−3)Y^(l−3) annihilates every lower-degree integer-valued polynomial by its vanishing Taylor coefficients. The lower bounds concern arbitrary integer arrays, not the smaller promised binary prime-window family.
 
-## Same starting wheel, using a 3-by-4 board
+## Same starting wheel, using a 3-by-4 board (without a binary promise)
 
     a=0,1,0,2,1; primes 947539,947561,947579,947603,947621; target 10
-    a=0,1,1,0,2; primes 707299,707321,707341,707359,707383; target 00
+    a=0,1,1,0,2; primes 707299,707321,707341,707359,707383; target (0,2)
 
 Set b_i=i−a_i for i=0,…,4, and p_i=p_0+2(10i+a_i). The three shadows still agree. Both starts are congruent modulo 30030; this is a shared **starting** phase, not identical small-prime residues at all positions. The two intervals were trial-divided through their respective square roots.
+
+For a common starting phase and a normalized binary promise, take i=2,…,6, with a=(2,0,0,2,1) versus (2,0,1,0,2) and b=i−a. Use p_i=p_2+2(9(i−2)+3(a_i−a_2)). The prime windows are (986047,986053,986071,986101,986113) and (1371187,1371193,1371217,1371229,1371259), both with starting phase 7 mod 210. Their third rows are (0,3) and (3,3), i.e. normalized 01 versus 11. Both intervals were trial-divided in full.
