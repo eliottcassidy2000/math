@@ -29,4 +29,16 @@ The only restrictions on h are h|U₀=0 and h(x)∈W:
 
 These checks suffice by direct block multiplication. Now mod out by Γ. On Z, only the action of α on W fixing z remains, one binary choice. On E, the old linear factor disappears, leaving the GL(V) block with its V→x functional. In h, only h(x) modulo 〈z〉 remains, a second binary choice. These two bits are central and independent in the quotient: conjugation acts trivially on W/〈z〉, v always fixes x, and all new V terms created by products are in S. This gives the stated quotient and order 2^(m+2)|GL_m(2)|.
 
+## The two central quotient bits do not lift as commuting involutions
+
+Keep the actual vector x_lift. The three-plane U=〈z,u,x_lift〉 is preserved by the whole normalizer. If a is the W-transvection bit, and b the shift of x_lift modulo z, the restriction to U, in this order of basis, is
+```
+[1 a c]
+[0 1 b]
+[0 0 1].
+```
+Here c is an unrestricted old seam bit and is the only bit visible in Γ on U. These restrictions form UT₃(F₂), the dihedral group of order eight. The square has top-right entry **ab**, independently of c. In particular the two central generators in the quotient have no commuting representatives, and the exact normalizer sequence does not split. Any quotient involution with a=b=1 has **no ambient involution lift**.
+
+This is also the only obstruction for an ambient quotient involution. Write the bank block as v_V=J₀ on V with x-functional ℓ; the quotient involution condition is J₀²=I and ℓJ₀=ℓ. If b=0, take h=0 and take α to be only the chosen W-transvection; the resulting block map squares to one. If a=0,b=1, choose a nonzero t₀∈T, take α to send t₀ to t₀+u and fix all other chosen basis vectors, and set h(x)=u, h(v)=t₀ℓ(v), h|U₀=0. Then α²=v²=I and αh+hv=0, using ℓJ₀=ℓ; again the lift squares to one. No statement here identifies which ambient quotient classes are realizable by a middle automorphism: this order obstruction concerns the quotient by Γ, not the projection (η,d)↦η.
+
 The [pure-shear lift test](https://github.com/eliottcassidy2000/math/blob/400894d302eac870330911383c728d6d86cf9375/research/weil-automorphism-tower-repeated-rank-quotient-lift-obstruction.md) is still needed: an action-normalizer matrix does not supply a middle automorphism η. The distinction is like the [Prym fixed-base symmetry calculation](https://github.com/eliottcassidy2000/math/blob/4867b1bb68264262c87e64ca9441e29175bdf036/research/weil-riesel-prym-polarized-symmetry-and-fixed-base-gluing.md), where a local normal form still needs the global gluing mark. The [equivariant Smith layers](https://github.com/eliottcassidy2000/math/blob/b344c4886a8515ca5e7a2efce974a010ddafe990/research/weil-riesel-mixed-clock-equivariant-smith-layers.md) give another independent warning about replacing an action diagram by its group sizes. No recurrence or halting reduction is concluded.
