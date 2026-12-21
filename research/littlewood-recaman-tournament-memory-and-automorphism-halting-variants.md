@@ -53,3 +53,11 @@ function check(mask){
 if(JSON.stringify([check(20),check(26)])!==JSON.stringify([[19,1,"122244"],[19,1,"113334"]]))
   throw Error("block receipt differs");
 ```
+
+## A finite seed cannot supply all future center failures from its own descendants
+
+Fix a rung G_i and let f_(i,j):G_i→G_j be the composite of the canonical maps to inner automorphisms. The kernels form an increasing chain of subgroups of the finite G_i. There are at most floor(log₂|G_i|) strict increases, and after the last one every later conjugation map is injective on f_(i,j)(G_i). Equivalently, the center of G_j has trivial intersection with that descendant subgroup after that point. The time of the last increase has not been bounded by this argument.
+
+Thus, in a tower that never reaches a centerless rung, all sufficiently late nontrivial central elements lie outside the descendant image of **any one fixed finite rung**. This is an exact guide for a memory circuit: protecting or tracking finitely many original marks can never by itself certify persistent failure of centerless entry. Like the [finite-band Recamán gate](../05-knowledge/results/recaman_852655_landing_gates_20261201/README.md), the assertion is eventual for each fixed register, not a uniform bound on a moving register.
+
+The D₈ fixed type demonstrates the distinction explicitly. Identify its automorphism group with D₈ by a=(r↦r,s↦rs) and b=(r↦r⁻¹,s↦s), sending the original rotation/reflection labels to a,b. The canonical map reads r↦r² and s↦s in these successive labels. The image of the initial rung goes D₈→⟨r²,s⟩→⟨s⟩, then the marked image is carried injectively. Every full rung still has the nontrivial center ⟨r²⟩. Merely checking the protected image, even forever after its last loss, would miss that center.
