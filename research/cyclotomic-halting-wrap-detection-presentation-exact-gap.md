@@ -1,0 +1,18 @@
+# Cyclotomic padding: odd period detection and presentation can separate
+
+Generalize the [triangular marked calculation](https://github.com/eliottcassidy2000/math/blob/ac303acad34d2b3781745084218f780bfaa44427/research/triangular-halting-clock-exact-marked-relation-length.md) to the lattice Z[ζ] of a primitive odd prime order ℓ. The two names are (t,τ_1) and (r,ζ) in the direct product of D∞ and the cyclotomic affine group Z[ζ]⋊Cℓ. They generate: each projected group is generated, and neither can share a nontrivial quotient with the other, as both are solvable and their abelianizations are respectively 2-primary and ℓ-primary. Apply Goursat. As before, compare to the marked quotient killing (t^m,1).
+
+For d≥1 let L(d) be shortest length with value (t^d,1) before the quotient. Then
+```
+L(d) = min(ℓd+2ℓ−2, 2ℓ+d)            when d is even;
+L(d) = min(ℓd+2ℓ−2, 2ℓ+max(d,ℓ))     when d is odd.
+```
+Consequently the minimum length that detects the quotient is L(m) for m even and min(L(m),L(2m)) for m odd. The minimum largest added relative relator that presents the quotient is always L(m). In particular for every odd 3≤m<ℓ/2, the presentation minus detection gap is exactly **ℓ−2m**. On this range a short word detects t^(2m), but cannot impose the missing odd relation. For ℓ=3 the gap vanishes at every m. This is a different sharp family from [Shannon's ternary repunit gap](https://github.com/eliottcassidy2000/math/blob/1518d006df004ea002a0458b3633ba3694f14eda/research/shannon-ternary-repunit-exact-detection-and-presentation-gap.md).
+
+## Proof
+
+Use the same walk in the signed b-height as in the triangular proof. Its total increment is a multiple of 2ℓ. With fewer than 2ℓ b-letters, the walk is an excursion of width at most ℓ−1. The signed a-counts at residues mod ℓ must all equal v, by the prime cyclotomic polynomial. If the walk misses a residue, v=0 and the dihedral translation vanishes, since each residue occurs at just one height. Otherwise it visits a full interval of ℓ consecutive heights, needs at least 2ℓ−2 b-letters, and has alternating parity sum ±1. Thus |v|=d and at least ℓd a-letters are needed. An increasing walk up to ℓ−1 and straight back, with d positive a-letters at each level on the outward leg, attains this cost.
+
+With at least 2ℓ b-letters, at least d a-letters are needed. If d is odd, v must be odd by taking mod 2, so there are at least ℓ a-letters as well. For equality, use the walk of 2ℓ strictly positive steps. It visits both parities in every residue mod ℓ. For even d, put d/2 positive a-letters at an even height and d/2 negative letters at its odd partner; all signed residue counts are zero. For odd d≤ℓ, take a single positive letter per residue, choosing (ℓ+d)/2 even placements. For odd d>ℓ, start with one positive letter at each even placement, then add (d−ℓ)/2 balanced pairs in one residue, positive on its even placement and negative on its odd one. All constructions attain the asserted values.
+
+L is monotone within each parity. Detecting the m-quotient means hitting a nonzero multiple of m, hence only m and 2m can minimize. To present the quotient using added relations over the nonhalting product, each added relation is a translation by a multiple of m. If no odd multiple is added, all such relators hold already in the 2m-quotient. So some odd multiple is necessary, and its length is at least L(m). Adding the word for m suffices. No ordinary tower height for this enlarged padding is asserted here: changing the cyclotomic unit group may change its automorphisms. This is the sharp cost of the marked finite word and presentation observations, not a finite-table halting reduction.
