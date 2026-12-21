@@ -6,10 +6,10 @@ Use O(x)=(3x+1)/2 and E(x)=x/2. Four new forward words have exact endpoint maps
 ```
 OOEE    (9y+5)/16
 OOEOE   (27y+23)/32
-OOEOOEE (81y+101)/128
+OOEOOEE (81y+85)/128
 OOOEEE  (27y+19)/64
 ```
-The exact thresholds on n in order are (9δ+5)/7, (27δ+23)/5, (81δ+101)/47, and (27δ+19)/37. In particular **n>8K_o+5** ensures descent on all four classes, and in fact the original n>8K_o+1 also suffices on the second word when K_o≥18/13. For small K_o use the displayed exact inequality, so no averaging assumption is needed.
+The exact thresholds on n in order are (9δ+5)/7, (27δ+23)/5, (81δ+85)/47, and (27δ+19)/37. In particular **n>8K_o+5** ensures descent on all four classes, and in fact the original n>8K_o+1 also suffices on the second word when K_o≥18/13. For small K_o use the displayed exact inequality, so no averaging assumption is needed.
 
 The four words are prefix-free. Conditional on OO their respective binary weights are 1/4,1/8,1/32,1/16, totaling **15/32**. Together with immediate E and OE this covers **111/128** of all seven-bit subcylinders of each first-crossing class, before using any reverse menu. The statement is a deterministic count over the marked dyadic lifts, not a probability for any particular orbit.
 
