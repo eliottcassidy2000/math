@@ -43,3 +43,11 @@ The site Gram block is B^TB=56I+J, so the 342 zero-sum site directions inject in
     -1 (342), 7 (1274), -8 (1064).
 
 This is a spectral target for an actual glued equality construction. It does not assert that the Steiner design is affine, that the shell can be built, or that the ambient Moore graph exists.
+
+## Each 50-site component is a new Latin square and a new simultaneous cover
+
+For residual vertices in different components, their corresponding permutations agree in exactly one cell: they are nonadjacent and have no common residual neighbor, so the unique common neighbor is in the rectangle. If a component has 50 vertices, its own permutations partition the rectangle, by the constant cell-multiplicity result above. Label each cell by the particular vertex of that component whose permutation contains it. This is a Latin square (each symbol meets each row and column once). Distinct 50-vertex components give *orthogonal* Latin squares, because the corresponding permutations meet once for each prescribed pair of symbols. If all residual components have size 50, there are 13 mutually orthogonal Latin squares of order 50. No claim is made that such a family satisfying the graph constraints exists.
+
+Moreover each 50-vertex component is Hoffman–Singleton, and the rectangle covers its complement as well. A cell x has exactly one neighbor u in this component. For another vertex v of the component, if v is adjacent to u its common neighbor with x is already u. If v is nonadjacent to u, the common neighbor must be another rectangle cell (no edges between residual components or to the original two shores), and its symbol in this Latin square is v. Thus the Latin-square labels are not arbitrary: adjacency is locally bijective onto the graph of 42 allowed symbols in every such square. In the all-50 case there are 15 mutually orthogonal covering projections in total, and the fixed rectangle spectrum is then 42 (1), −3 (420), 2 (315), 7 (980), −8 (784).
+
+The near-side spectrum was also independently obtained in [Euler's shell proof](./euler-moore-2793-layer-spectrum.md). The far cover and nonconstant spectral transfer were independently obtained in [Littlewood's covering proof](./littlewood-moore-rectangle-two-covers-spectral-transfer.md).
