@@ -1,0 +1,25 @@
+# Count all independent odd-rail crown cubes on a finite abelian group
+
+Combine [the all-dimensional rigidity theorem](https://github.com/eliottcassidy2000/math/blob/9b0c96d557b134a45685f6a7be3adbe83c0b5fa9/research/shannon-crown-all-d-odd-product-cube-seed-rigidity.md) and [Littlewood's signed-rail stabilizer result](https://github.com/eliottcassidy2000/math/blob/9079faa648b93f32bbd09ad1e8388dcb25648008/research/littlewood-gilbreath-odd-crown-cube-all-rail-rigidity-and-stabilizers.md). The finite abelian classification now gives exact number for every mixed prime-power group, not just cyclic or elementary abelian.
+
+Write G=∏_p G_p, where G_p is a product of r_p cyclic p-power elementary divisors, with r_(p,e) copies of p^e. Let N_d(G) count unordered sets of d actual nonzero generators whose cyclic groups form G as internal direct product. Let (s)_r=s(s−1)...(s−r+1), zero if s<r. Then
+```
+N_d(G) = |Aut G| / d! *
+         Σ_(j=0)^d (-1)^j binom(d,j) ∏_p (d−j)_(r_p) / ∏_e r_(p,e)! .
+```
+Here the per-prime denominator is inside the per-prime product. The number of translation classes of ordered-shore crown cube seeds (A,B) is exactly N_d(G)/2^d. An affine type is precisely an unordered multiset of d rail orders satisfying the elementary-divisor constraints. For a type having n_m rails of order m, the affine stabilizer of an individual normalized seed has order 2^d∏_m n_m!; the stabilizer of its full translated rectangle orbit also includes translations, hence order |G| times that number.
+
+## Proof
+
+For an ordered bank, allocate the multiset of each prime's elementary divisor exponents to d slots, at most one exponent of each prime per slot. Empty slots are forbidden because generators are nonzero. With only d−j specified available slots, there are (d−j)_(r_p)/∏_e r_(p,e)! possible allocations for prime p. Inclusion-exclusion removes all allocations with an empty slot. Each surviving order sequence m_1,...,m_d defines an external product ∏ C_(m_i) isomorphic to G. There are exactly |Aut G| isomorphisms from this fixed product to G, and each sends the distinguished generators to exactly one ordered actual generator bank. Divide by d! to forget order. This proves the count.
+
+To pass from banks to translated seeds, the difference multiplicity of A is a literal sparse tensor: if v has its nonzero coordinates all in {+1,−1} and there are k of them, its multiplicity in A−A is 2^(d−k); all others have multiplicity zero. Odd orders ensure ±1 are distinct. Thus the nonzero values of multiplicity 2^(d−1) recover exactly the signed rail set {±a_i}. A translation cannot change this multiset; conversely flipping any signs translates A, and simultaneously translates the unique associated B. The action of sign choices on actual generator sets is free since no nonzero generator is its negative and the rails are independent. This proves the 2^d quotient. An affine automorphism preserving the seed must permute the recovered signed rails, necessarily between equal-order factors. Every such signed permutation is a group automorphism, and a unique compensating translation brings the seed back (a nonzero translation cannot stabilize A since the odd order of that translation would divide |A|=2^d). This proves the stabilizer count and affine type classification.
+
+## Examples and link to number theory
+
+* For cyclic G, r_p=1 and the inclusion-exclusion sum is d! S(ω(|G|),d), giving the earlier Stirling count φ(|G|) S(ω(|G|),d). The affine types are precisely partitions of the distinct prime-power factors.
+* For elementary abelian G=C3^3, the only d is 3, the count of translation classes is |GL3(3)|/(6·8)=234, agreeing with Littlewood.
+* For G=C3^2 × C5^2, possible d are 2,3,4 with order multisets respectively (15,15), (3,5,15), (3,3,5,5). The counts of translation classes are 2,880, 2,880, and 360 respectively: |GL2(3)|·|GL2(5)|=23,040 and stabilizers have sizes 8,8,64.
+* On C3×C9×C5×C25, d=2 permits two genuinely different affine types with order multisets (15,225) and (45,75). Cardinality and number of rails coincide, yet the phase transport differs.
+
+This partitions the prime-power slots exactly as a marked Ferrers diagram, with inclusion-exclusion enforcing no empty rail, and makes the independent factor condition explicit rather than assigning one phase to each prime automatically. It also provides a precise group-symmetry vs tournament-cube analogy. The [Petersen edge holonomy](https://github.com/eliottcassidy2000/math/blob/a4391c57ce8b7999cf9624d0031532455e06e602/04-computation/petersen_pentagon_holonomy_20261209.js), [Recamán register](https://github.com/eliottcassidy2000/math/blob/main/research/euclid-recaman-normalizer-one-pair-cube-seam.md), and [nonunit frieze gauge quotient](https://github.com/eliottcassidy2000/math/blob/main/research/frieze-nonunit-pivot-sl2-gauge-orbits.md) distinguish true orbit classification from scalar cardinality as well. This is a formal exact crown classification, not a classification of arbitrary exact covers.
