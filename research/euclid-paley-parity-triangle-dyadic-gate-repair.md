@@ -1,0 +1,19 @@
+# How many binary levels erase a Paley triangle contraction?
+
+This extends the [three-view carousel calculation](euclid-elliptic-carousel-parity-triangle-contractions.md) to the Paley orientation on [elliptic Frobenius eigenline models](gauss-elliptic-paley-first-ordinary-automorphism-rung.md). The tournament carrier here is the additive finite field F_q, q≡3 mod 4; no computation on an elliptic discrete log is involved. A forward edge is x→y iff y−x is a nonzero square. Write q+1=2^s m, m odd. Contract the cyclic-triangle indicator T(x,y,z) over z with a prescribed weight. The unmarked contraction vanishes identically modulo 2 if s≥3. A fixed weight depending only on z cannot restore adjacency then, but a normalized mark using both endpoints restores it with exactly s−2 successive halving gates in the model below.
+
+For a forward edge put t₀=(2z−x−y)/(x−y), and t_(i+1)=2t_i²−1. At depth d between 0 and s−2 keep a completion z exactly when t₀,…,t_(d−1) are all nonzero squares. Then the weighted contraction over the integers is exactly 2^(s−2−d)m times the adjacency matrix. Thus its first nonzero depth modulo 2 is s−2 in this nested gate family. This is not a lower bound on all endpoint-dependent marks: the conjunction itself can be compiled into one predicate.
+
+## Proof by a marked conic
+
+At a completion write a²=z−y and b²=x−z, so a²+b²=x−y is a nonsquare (−1 is nonsquare). In F_(q²) choose i²=−1, and put u=(a+ib)/(a−ib). Then u lies on the norm-one circle, a cyclic group of order q+1. With v=a+ib, u=v²/(x−y). Equivalently u=v^(1−q), so u^((q+1)/2)=(x−y)^((1−q)/2)=−1. Thus u is nonsquare in the circle, or equivalently has 2-primary order exactly 2^s.
+
+Every nonsquare u occurs. Solve v^(1−q)=u; solutions are one F_q^×-coset. Their norms are nonsquare by the preceding identity, so scaling v by an element of F_q^× sets its norm to x−y. The two possible scaled values differ by sign. Taking a,b from v, neither vanishes because the norm is nonsquare. Changing one sign interchanges u and u^−1. Therefore completions are the nonsquare circle elements modulo inversion, with coordinate t₀=(u+u^−1)/2. This trace coordinate separates the inversion classes (the roots of X²−2tX+1).
+
+Squaring u sends trace t to 2t²−1. For each drop in 2-primary order from 2^j to 2^(j−1) with j≥3, each target inversion class has exactly two source classes, with trace pair t and −t. These are distinct: source order divisible by 8 excludes trace zero. Exactly one of t and −t is a square. Thus after d levels exactly one original completion survives above each inversion class at the d-th stage. The count there is 2^(s−2−d)m. At the last allowed stage the 2-primary order is 4 and there are m classes. The restriction on the number of gates matters: a further square can reach the fixed point u=−1 and the uniform two-to-one rule fails.
+
+## Why a single shared-index weight fails
+
+For s≥3, suppose a fixed F₂ weight w(z) gave adjacency on all (x,y). Fix one nonzero square increment and sum the edge equations over all q additive translates of that edge. Each z appears in exactly (q+1)/4 of the translated completion sets; this is even. So the left side is zero, while the right side is q≡1 mod 2. This is an obstruction even to non-equivariant endpoint-blind weights. In contrast the normalized rule is equivariant for simultaneous affine changes of coordinates and field automorphisms: the ratio cancels the affine factor and square tests commute with Frobenius. It is a joint endpoint-conditioned weighting, not a local third-party linear map of the kind defined in [Feng, §1.5](https://arxiv.org/pdf/2612.21913v1).
+
+At 7 the gate counts are 2→1; at 31 they are 8→4→2→1; at 127 they are 32→16→8→4→2→1. At 191 the odd residual is 3, not 1. Unlike a finite carry-chamber analogy, here the quotient and its multiplicities are exact at every step. No inference about consecutive-prime magnitudes or the Gilbreath wall follows.
