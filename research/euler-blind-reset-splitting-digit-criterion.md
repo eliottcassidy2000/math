@@ -1,0 +1,15 @@
+# Which blind reset cuts split in an arbitrary seam diagram?
+
+The [optimal ordered staircase](./automorphism-tower-seam-optimal-arbitrary-ordered-reversible-reset-clock.md) makes its designated cuts split. Here is a necessary and sufficient criterion for *any* paired diagram, without assuming that its counters were designed in that normal form.
+
+Fix odd p and let W be the additive canonical bank in rescaled coordinates w_i=p^e_i q_i. The seam graph at digit h has vertices i with h<H_i=T_i+e_i and joins i,j when h<min(T_i,T_j)+min(e_i,e_j). A component is naturally pinned if it contains i with h<2e_i; pinned components carry zero. Fix reset depth B, and let Q be the [capped quotient](./euler-seam-blind-reset-exact-quotient.md). Call an unpinned component at level h *visible* if it meets an index i satisfying h<B+e_i. Write H_min and H_max for the least and greatest H_i in that component, and H_vis for the greatest H_i among its visible vertices (those with h<B+e_i).
+
+**Criterion.** The reset sequence 0→K_B→W→Q→0 splits if and only if H_vis=H_max in every visible unpinned digit component. Equivalently, at every digit that the quotient reads, it must read at least one rail of greatest remaining precision in the component. The criterion can use the sparse Pareto tree instead of the full graph.
+
+**Proof.** Put H'_i=min(H_i,B+e_i), the precision of the quotient read in w coordinates. This also works when e_i≥B: that rail is pinned at all the read levels and its value is zero. The kernel simply pins every visible component. For the quotient there are no new digit constraints: all assignments in visible components independently lift by assigning the same digit to the entire component. This also proves surjectivity directly.
+
+A lift killed by p^k must have digit zero at h on any rail with H_i>h+k. Thus the image of W[p^k] has one free digit on precisely those visible, unpinned components with H_max≤h+k. In contrast, Q[p^k] has one free digit on those with H_vis≤h+k, since only visible rails count there. Therefore every Q[p^k] lifts to W[p^k] if and only if the stated component equality holds: if H_vis<H_max, take k=H_vis−h≥1 and set that component's digit nonzero, all others zero. Finally, surjectivity on all p^k-torsion implies splitting: choose a cyclic direct-sum basis of Q and lift each basis element with its order unchanged, defining a section summand by summand. Splitting implies surjectivity on torsion in the other direction.
+
+The proof also identifies the full order defect: the base-p logarithm of [Q[p^k]:image W[p^k]] is the number of visible unpinned components satisfying H_vis≤h+k<H_max. This detects every obstruction, including those spread across different branches. The same criterion applies to principal-unit receipts at odd p after log, adding the depth-one zero pin.
+
+**Interpretation.** The issue is not whether a truncated read is recoverable (it always is), but whether it lifts with *no increase in order*. This is a literal finite seam test for which clock cuts can support independent registers. It does not make a split cut an ordinary automorphism-group transition.
