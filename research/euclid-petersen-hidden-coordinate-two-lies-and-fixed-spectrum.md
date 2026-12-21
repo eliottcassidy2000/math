@@ -47,3 +47,23 @@ for(let s=0;s<2;s++)for(let e=0;e<=12;e++){
   if(answer!==expected[s][e])throw Error('fixed');
 }
 ```
+
+## Three lies, and a uniform fixed-order scale
+
+The same adaptive recurrence at e=3 gives **12 adaptive** for the six names and **13 adaptive** for the twelve signed states. At the preceding depths (11 and 12) the recurrence exhausts all legal choices, while at the stated depths it constructs a tree. All still smaller depths fail total volume. The successful trees replay 1,794 and 4,536 label/error schedules:
+```js
+for(const [sign,q,want] of [[false,11,false],[false,12,true],[true,12,false],[true,13,true]]) {
+  const a=adaptive(sign,q,3);
+  if(a.ok!==want || (want && a.checked!==(sign?4536:1794))) throw Error('adaptive 3');
+}
+```
+
+There is also an all-order extension of the fixed bank behind the [one-lie result](https://github.com/eliottcassidy2000/math/blob/693522bacb966a04af7368e14d92b88e52e89279/research/lagrange-slab-hidden-coordinate-fixed-one-lie-all-orders.md). Use n names with an available query for each pair and let a=e+1≥2. At fixed e the optimum number of fixed reads is
+```
+[a(a+1)/(2a+1)] n + O_e(1).
+```
+It is exactly a(a+1)n/(2a+1) when n is a positive even multiple of 2a+1, including with unknown sign. The argument applies to multigraph banks with any bounded number of physical copies; the upper constructions only use one copy per pair.
+
+The target distance is 2a−1. There can be at most one vertex of degree below a. Among the others, degree-a vertices form an independent set, since one shared edge would make the distance at most 2a−2. If no exceptional vertex exists, and x vertices have degree a, the degree sum is at least ax+max(ax,(a+1)(n−x)), minimized at x=(a+1)n/(2a+1). If the exceptional degree is a−1, it is independent of every degree-a vertex, so the same minimum with low-side load ax+a−1 and high-side count n−1−x loses at most (a+1)/(2a+1) edges from the preceding lower bound. At multiples of 2a+1 this loss rounds away. If the exceptional degree is ≤a−2, every other degree is at least a+1, already enough when n≥2a+1.
+
+A disjoint union of K_(a+1,a) copies gives the asserted upper bound at multiples. Low and high degrees are a and a+1; across an edge the distance is 2a−1, and all other ordinary pairs have greater distance. For sign uncertainty every ordinary distance is at most 2(a+1); even one block has a(a+1) reads, and two blocks provide margin for the complementary conditions for all a≥2. For general large n retain a bounded remainder of size between 2a+1 and 2(2a+1)−1 and use its complete graph, still with only O_e(1) extra reads. For two lies this gives coefficient 12/7 and the exact 24-read bank at 14 names, in contrast to the exceptional six-name sign premium.
