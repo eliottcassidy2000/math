@@ -8,7 +8,7 @@ G₆ = J × AGL₂(Z/p²) × Q.
 ```
 G₇ = J × AGL₂(Z/p²) × AGL₃(F_p) × Aut(R)_χ.
 ```
-This does not yet decide whether G₇ is complete.
+Combine the calculation below with Hardy’s compatible residual computation to prove that G₇ is the first complete rung.
 
 ## The interaction which prevents a direct decomposition of Q
 
@@ -28,4 +28,12 @@ On the other hand [U,N]S/S is nonzero. Use commutators of U with lifts of pure l
 
 The three factors in G₆ are centerless directly indecomposable and pairwise nonisomorphic. J has the original large PSL composition type. AGL₂(Z/p²) has only PSL₂(k) of nonabelian simple type, while Q has both PSL₂(k) and PSL₃(k). By uniqueness of finite direct decomposition together with centerlessness, no automorphism can mix these factors: there are no homomorphism twists into their trivial centers. Hence Aut of the product is the product of their automorphism groups. The two old companions are complete, and Euler's reducer now applies exactly in the whole group.
 
-The open checkpoint is the residual χ-preserving tower, including whether it deposits another affine factor isomorphic to the one already separated. Centerlessness of rung six alone does not answer that.
+## Completion, with an independent seventh-factor shortcut
+
+[Hardy's compatible residual calculation](https://github.com/eliottcassidy2000/math/blob/21d1a77774443c354e5d104d36eafcb9e0107de9/research/hardy-shortest-tall-rotation-first-complete-rung-seven.md) shows Aut(R)_χ≅R and in fact that R itself is complete. The same mixed-module argument above shows **R is directly indecomposable**, which gives another short proof of seventh-factor separation:
+
+* Q=X⋊R with scalar character χ on X. Because χ is nontrivial, Q'=X×R': commutators with R generate X, and R' acts trivially on X. Thus Q^(∞)=R^(∞). The equality C_Q(Q^(∞))=X then gives C_R(R^(∞))=1. In particular a solvable direct factor of R is impossible.
+* Removing X does not change the lower and upper affine/linear projections or their actions on N/S=M. The same contradiction between their two putative commuting normal direct factors therefore applies to R. Both simple types are still present, so R is directly indecomposable and cannot be isomorphic to either AGL₂(Z/p²) or the new AGL₃(k), which have only one of its two simple types.
+* J's simple type is different, and the three other companions are complete and pairwise nonisomorphic. All four factors therefore stay isolated at the seventh step. Its completeness follows, and the explicit outer basis changes on rung six make seven the first complete rung.
+
+This separates factors by their mixed action, rather than comparing potentially coincident orders of large groups.
