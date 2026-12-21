@@ -29,3 +29,20 @@ For r≥2, write E binom(N,r) as a sum over increasing tuples of times. Only tup
 It is summable against |z−1|^r on any fixed compact set, so it contributes O(p) to the generating function.
 
 The surviving spacing count is binom(n−(r−1)M,r), with zero for impossible tuples. Multiply by p^r and expand the product of factors 1−[((r−1)M+j)/n], 0≤j<r. Its first correction is −r(r−1)M/n; the ordinary falling-factorial correction −r(r−1)/(2n) contributes O(p) after summing. The remainder in the product is bounded by a constant times r^4(M+1)^2/n²: if all factors are nonnegative this is the elementary second Bonferroni bound; if a factor is nonpositive the spacing count is zero and the same bound follows since the sum of factor deficits is at least one. For λ bounded away from zero this remainder sums to O(p²(M+1)²)=o(p). For small λ use the same coefficient estimate directly: each r≥2 contributes λ^r/n²=λ^(r−2)p², and the remaining factorial series stays bounded. Finally the identity E z^N=Σ E binom(N,r)(z−1)^r yields the formula, with the coefficient −λpM(z−1)^2. Cauchy's formula gives the stated fixed probability and moment consequences; M=log₂(1/b)+O(1).
+
+## The order-p term on a fixed dyadic ray
+
+The analogous full second-order phase series for the *infinite-time* escape rate appears in [the odd-time response proof](https://github.com/eliottcassidy2000/math/blob/7b68deee964ab780ab5381b689169988b3d369a9/research/collatz-small-wall-full-second-order-phase-response.md). For the finite-time entrance count the exact response is instead a raw-bit correlation series. Fix u∈(1/4,1/2], put b=2^(−m)u, and take np→λ₀∈(0,∞). Let P₀ denote the unkilled affine process from zero and set
+```
+ a_u = P_stationary(u<X≤2u) = F(u),
+ c_k(u) = P₀(u≤X_k<2u)/a_u − 1,     k≥1,
+ S(u)=Σ_(k≥1)c_k(u).
+```
+The half-open interval is reversed deliberately. From a strictly positive post-entrance height x↓0, every fixed k-bit affine endpoint approaches its zero-start endpoint from above. Thus the limit of P_x(u<X_k≤2u) is P₀(u≤X_k<2u), including at a phase with exact boundary hits. Convergence is uniform for x∈(0,b] for fixed k because there are only finitely many k-bit words. The summable mixing bound gives |c_k(u)|≤Cf(k), so this series is absolutely convergent.
+
+With w=z−1 the sharper formula, uniformly over fixed compact sets of z, is
+```
+ E[z^N]
+   = exp(λ w) [1 − λ p (M + 1/2 − S(u)) w²] + o(p).
+```
+To prove it, fix r. For each separated tuple replace its joint probability by p^r times one plus the sum of c_k(u) over its adjacent gaps M+k. The actual one-gap conditional deviations differ from c_k(u) by errors bounded by a common summable majorant and tending to zero for each k, uniformly over prior entrance histories. Summed over tuples as above these contribute o(p). Terms containing two deviations contribute O_r(n^(r−2)p^r): fix both gaps, delete two predetermined endpoints to count O_r(n^(r−2)) tuples, and sum the product of the two summable bounds. For each one fixed gap and fixed adjacent position there are (1+o(1))n^(r−1)/(r−1)! admissible tuples, by spacing compression with M=o(n). Dominated summation over k therefore supplies p λ^(r−1)(r−1) S(u)/(r−1)!. The remaining binomial factors add the ordinary −1/2 to the hard gap correction. Finally the factorial bounds already proved for the O(p) estimate dominate the coefficient errors after dividing by p and summing over all r on compact sets; this upgrades the fixed-r o(p) errors to the displayed generating-function expansion. It does not equate S(u) with the independent infinite-time response series.
