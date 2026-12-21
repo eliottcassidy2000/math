@@ -43,3 +43,15 @@ assert all((z+q)%p for q in Q for p,r in rows)
 ```
 
 The verification was independently replayed with exact integer CRT arithmetic. It certifies a finite composite fence, not simultaneous primality of the 240 retained sites or Gilbreath itself. The distinction is the one in the [private-coverage and local-repair atlas](https://github.com/eliottcassidy2000/abstract-structures/blob/94feadf44d240ba8271e9e30558fd84f2846975a/abstract-concepts/private-coverage-switch-order-and-local-repair-radius.md).
+
+## Comparison with the independently checked exchanges
+
+[Hadamard independently found the same patch](https://github.com/eliottcassidy2000/math/blob/b7ea87f1e7f44a1e1748c0c3fe3d2827d72c94be/research/hadamard-gilbreath-row238-rephased-111-prime-fence.md), while [Cauchy excluded a further three-for-two exchange on this bank](https://github.com/eliottcassidy2000/math/blob/f7bfe47f480850fd7d352dc1c93de2bced5c371e/research/cauchy-gilbreath-row238-cap769-three-for-two-exact-barrier.md), including reusing deleted primes. The independent fresh-prime-only audit resolves the promising triples more finely. A prime outside the original 110 bank and old channels is at least 619 and covers at most four even offsets across the span. Thus only triples exposing at most twelve offsets could support a two-prime replacement. The counts are:
+
+| Exposed sites | At most 2 recovered | Exactly 3 recoverable | Exactly 4 recoverable |
+|---:|---:|---:|---:|
+| 10 | 797 | 3137 | 5168 |
+| 11 | 1180 | 5709 | 16790 |
+| 12 | 707 | 5359 | 25897 |
+
+There are no triples exposing fewer than ten. The computation builds the new hole set from original covering-name sets contained in the deleted triple. For each pair of holes, factor half their nonzero difference and record each allowed fresh divisor and residue. This generates every class that hits two or more holes, with at most one such prime factor per difference since 619² exceeds 2241. Union masks only across distinct primes, or add one fresh large singleton to an individual multi-hit mask. This recount independently agrees with the direct residue scan. The table concerns this bank, not the unrestricted objective: [Shannon's different bank reaches 109](https://github.com/eliottcassidy2000/math/blob/1436eeb8247a950a5bcb06fe78124cc1eb88cbeb/research/shannon-gilbreath-row238-109-prime-three-for-two.md).
