@@ -12,7 +12,7 @@ This concerns fixed completed directions, generic over an infinite field or real
 Orient every edge and let its vector divergence column be the ordinary incidence vector tensored with v(x)=(1,x,…,x^(t−1)). Delete one layer row per coordinate to get t(h−1) rows. For any edge set E the generic matrix has full row rank iff E contains t edge-disjoint spanning trees:
 
 * If there are t trees, give every edge of tree i its own common slope a_i, distinct between trees. The moment curves at those t slopes are a basis, so the square minor using exactly those trees is nonsingular at this assignment and therefore a nonzero polynomial. The final slopes can all be distinct.
-* On any k-part partition, aggregate divergence separately on each part. The aggregated target space has dimension t(k−1); only crossing columns contribute. Any full-rank matrix needs at least t(k−1) crossing columns. The [Nash-Williams–Tutte packing theorem](https://doi.org/10.4153/CJM-1961-047-9) turns those inequalities back into t disjoint trees.
+* On any k-part partition, aggregate divergence separately on each part. The aggregated target space has dimension t(k−1); only crossing columns contribute. Any full-rank matrix needs at least t(k−1) crossing columns. The [Nash-Williams–Tutte packing theorem](https://doi.org/10.1112/jlms/s1-36.1.221) turns those inequalities back into t disjoint trees.
 
 Consequently the displayed +1 criterion is equivalent to full rank on F after deleting any one free edge. The complete graph itself still has full generic rank after **two** deletions: the minimum number crossing a k-part partition is (k−1)(h−k/2), and the surplus after t(k−1) is concave in k with both endpoint values at least two when h≥2t+1 and t≥2.
 
