@@ -8,7 +8,7 @@ For every bijection between the nine K3,3 edges and the nine label edges, at mos
 
 The bound is sharp as a support count, with 216 maximizing bijections for fixed labeled graphs. This does not assert that the signs of the 63 minors can all align. Separate counts of the two kinds of basis give 81 and 75.
 
-In particular, at equal route weights and total weight S, every oriented injective labeling gives absolute determinant at most 63 S^4/9^4 = 7 S^4/729, below the planar extremum 3 S^4/256. The same proof gives a quantitative neighborhood: if every route weight is at most S/9 times (243/196)^(1/4), then the determinant cannot exceed the planar benchmark. Indeed 63 times the fourth power of that weight bound is exactly the benchmark. This leaves more uneven weights and noninjective labelings open.
+In particular, at equal route weights and total weight S, every oriented injective labeling gives absolute determinant at most 63 S^4/9^4 = 7 S^4/729, below the planar extremum 3 S^4/256. The same proof gives a quantitative neighborhood: if every route weight is at most S/9 times (2187/1792)^(1/4), then the determinant cannot exceed the planar benchmark. Indeed 63 times the fourth power of that weight bound is exactly the benchmark. This leaves more uneven weights and noninjective labelings open.
 
 ## Exact finite replay
 
