@@ -1,0 +1,13 @@
+# A local cusp certifies the quadratic Pell phase-bank obstruction
+
+This is a pointwise companion to [Heraclitus's equally spaced banks](https://github.com/eliottcassidy2000/math/blob/07ee727831693f7fb5b4098c32c36b5c79f6bbdd/research/heraclitus-erdos367-pell-phase-bank-optimal-flattening.md) and [Riemann's all-ratio Fejér argument](https://github.com/eliottcassidy2000/math/blob/6f767b27417b97579ee46f32b242b645d58fbb1e/research/riemann-erdos367-phase-flattening-all-deficit-ratios.md). The local certificate works for the actual weighted transfer in the [two-ridge formula](https://github.com/eliottcassidy2000/math/blob/394c41f4f62ebe58f974608705ecb705c75d279b/research/heraclitus-erdos367-two-incommensurate-cantor-quota-ridges.md): normalize the weights r^(j−1) j^κ by their finite sum Z. In particular the first mass is 1/Z, not 1−r when κ>0. Multiply the normalized answer by the phase-independent prefactor to recover the original clock.
+
+Let F=P_b*η for any positive probability η on the unit circle. Put A=δ log b, B=(δ−1)log b, δ=1−log_b 2. The periodic kernel equals exp(Ax)+(b−2)exp(Bx) on [0,1). It is continuous since exp(A)=b/2 and exp(B)=1/2. Its derivative jumps down by J=(b−2)(log b)/2 at zero; its smooth second derivative is bounded above by C=A² exp(A)+(b−2)B². Distributionally, F''≤C dx−Jη.
+
+Let T_h(t)=(h−|t|)_+ on the circle with 0<h≤1/4. Its integral is h², and its second derivative is δ_(−h)−2δ_0+δ_h. Integration against the triangular tent (or smooth approximation) gives the exact test
+```
+ F(x+h)−2F(x)+F(x−h) ≤ C h² − J ∫ T_h(x−y) dη(y).
+```
+Thus if a window of radius h/2 contains mass m, the three named samples witness ||F−mean(F)||∞≥(Jhm/2−Ch²)/4 whenever this is positive. Any atom of mass a gives the sharper pointwise lower bound (Jha−Ch²)/4. Set h=min(1/4,Ja/(2C)) to get at least Ja h/8. Coincident phases and additional atoms only strengthen this certificate: the cusp has one sign. No assertion about nonvanishing of individual transfer harmonics is needed.
+
+For η=λ*μ with an at-most-M-atom probability bank μ and any probability transfer λ carrying an atom of mass w, center at that atom translated by a heaviest bank atom. The resulting mass a is at least w/M; taking h=min(1/4,Jw/(2CM)) gives the lower bound Ω_b(w²/M²) for fixed b (constants may also absorb the normalization). For the weighted Pell transfer take w=1/Z, for every fixed 0<r<1. The discrete uniform bank kills all harmonics except multiples of M and the continuous, piecewise smooth P_b has coefficients O_b(k^−2); |λ̂|≤1 gives the matching upper bound. This is an optimal order for the marked limiting prefactor, not an optimal-bank classification or an unrestricted Erdős #367 product bound.
