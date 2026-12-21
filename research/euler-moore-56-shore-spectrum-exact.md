@@ -14,8 +14,8 @@ On the even sector it is
 
 Both determinants are zero and both traces positive, so each has rank one. Thus Q[S] has rank 110+2=112. The rank of the restriction of the full 1,729-dimensional +7 eigenspace to S equals this compression rank (write Q=UUᵀ with orthonormal columns spanning the eigenspace). Therefore exactly 1,617 +7 modes vanish on S and are supported on H. These are precisely the eigenvalue-seven modes of A[H]: in one direction extend by zero and use the positive semidefinite compression of the −8 projector, as in the linked pin proof; in the other direction just restrict the eigen-equation.
 
-This forces equality in the linked fourth-moment inequality for (x+1)²(x+8)². After removing the 55 eigenvalue and the 55 quotient copies of −1, every eigenvalue other than the 1,617 copies of +7 is −1 or −8. Trace determines the total spectrum of A[H] as
+This forces equality in the linked fourth-moment inequality for (x+1)²(x+8)². After removing the 55 eigenvalue and the 55 quotient copies of −1, every eigenvalue other than the 1,617 copies of +7 is −1 or −8. The zero trace and total dimension determine the total spectrum of A[H] as
 
-    55^1, 7^1617, (−1)^1463, (−8)^55.
+    55^1, 7^1617, (−1)^110, (−8)^1408.
 
 In particular the 1,806-tie proof cannot improve its base pin count by using a tighter moment bound on these same 56 shores. Improvement on this carrier must target the extra 76 erasure-resilient pins or change the cut selection. This result is conditional on existence of a degree-57 Moore graph and does not claim a globally optimal number of ties.
