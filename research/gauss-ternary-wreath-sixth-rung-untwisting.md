@@ -27,17 +27,19 @@ Q remains characteristic in Q×K: the characteristic normal odd Sylow P has cent
 
 The following code is appended to the replay at the fifth rung (it uses its variables kernel, compose, Act). It checks the presentation and both outer actions in the same enumeration conventions.
 ```js
-const key=q=>q.join(), E=kernel.find(q=>key(q)==="0,0,0");
+{
+const key=q=>q.join(), Qidentity=kernel.find(q=>key(q)==="0,0,0");
 const take=s=>kernel.find(q=>key(q)===s), m=compose;
 const gs=["2,0,0","4,0,0","8,0,0","0,0,2","1,8,8"].map(take);
 const ws=gs.slice(0,4), x=gs[4], eq=(a,b)=>key(a)===key(b);
-const inv=a=>kernel.find(b=>eq(m(a,b),E)), conj=(a,b)=>m(m(a,b),inv(a));
+const inv=a=>kernel.find(b=>eq(m(a,b),Qidentity)), conj=(a,b)=>m(m(a,b),inv(a));
 const zs=ws.map(w=>m(conj(x,w),inv(w)));
-if(gs.some(g=>!eq(m(g,g),E)) || ws.some(a=>ws.some(b=>!eq(m(a,b),m(b,a))))) throw Error("involutions");
-if(zs.some(a=>!eq(m(a,a),E)||kernel.some(b=>!eq(m(a,b),m(b,a))))) throw Error("center");
+if(gs.some(g=>!eq(m(g,g),Qidentity)) || ws.some(a=>ws.some(b=>!eq(m(a,b),m(b,a))))) throw Error("involutions");
+if(zs.some(a=>!eq(m(a,a),Qidentity)||kernel.some(b=>!eq(m(a,b),m(b,a))))) throw Error("center");
 const words=new Set();
-for(let i=0;i<512;i++)words.add(key([...gs,...zs].reduce((q,g,j)=>i>>j&1?m(q,g):q,E)));
+for(let i=0;i<512;i++)words.add(key([...gs,...zs].reduce((q,g,j)=>i>>j&1?m(q,g):q,Qidentity)));
 if(words.size!==512)throw Error("normal form");
 if([0,1].some(j=>gs.some(g=>!eq(Act(g,j),conj(ws[2],g))))) throw Error("inner twist");
 console.log("Sixth rung:",String(432n*20160n*2n**28n));
+}
 ```
