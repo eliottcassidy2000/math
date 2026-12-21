@@ -1,0 +1,14 @@
+# Four adaptive good-or-bad fields tolerate one false whole report
+
+In the [all-characteristic noisy coefficient-field problem](euclid-abelian-tensor-noisy-field-bank-allowing-bad-characteristic.md), suppose the mixed obstruction applies: 16 divides N and some odd p with p²|N satisfies 2^(p−1)≡1 mod p². Then the exact adaptive cost with **one lie and s announced erasures is 4+s**, compared with fixed ceil(3(s+3)/2). This is a whole-report error model. It includes a lower bound valid for arbitrary field choices, not just a selected bank.
+
+The three available queries can be projected to the pairs XZ, YZ, XY. Here X and Y are the first and second dyadic torsion rows, and Z is the full odd-primary information. All three reads also give the common dyadic rows from three on. To realize XZ take a prime field of size 3 mod 8 good at every needed odd row; to realize YZ take one of size 5 mod 8 good at those rows. For XY take characteristic two and discard its extra odd information. All fields can be distinct and erasures can simply be replaced. The following protocol uses four nonerased queries at worst.
+
+1. Ask XZ and YZ, then XY. If the first two Z readings disagree, one of the first two reports was false, so the XY query is truthful. If either of its X,Y values contradicts the corresponding earlier report, that earlier report is the false one and the other Z value is correct. If neither contradicts it, ask another read of Z; it is truthful and resolves the ambiguity.
+2. If the first two Z readings agree, this Z value is true. Compare the XY answer to the X,Y obtained separately. Zero disagreements settles both values. Two disagreements imply the XY report was false (otherwise both earlier reports were false). One disagreement implies that at least one lie is already spent and the agreeing coordinate is correct; a fourth query reading the disputed coordinate is truthful.
+
+Recover the common higher dyadic rows by majority of the first three nonerased queries. This argument does not need all triples of values to correspond to abelian laws.
+
+For the lower bound use the same central law and its three one-row neighbors from the fixed-budget theorem. An adversary first erases s queries. Answer the next two as the central law. Each field separates the central law from at most two of the neighbors, so across two fields there is one neighbor separated at most once. At the third nonerased query, if the two surviving laws now disagree, answer as that neighbor; otherwise give their common answer. The central law has incurred at most one lie and the neighbor at most one, so a correct protocol cannot stop. This proves the sharp bound even when it selects fields adaptively from all characteristics.
+
+Nonexceptional nonsquarefree orders still use 3+s by a universal field type and have the usual two-law lower bound. Squarefree orders need no query. For two or more lies in the exceptional case this note makes no optimality claim.
