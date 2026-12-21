@@ -24,7 +24,7 @@ s -> 2*(y XOR (a OR b))+a .
 ```
 After the scan one must be in state 00, enforcing both left padding bits. Count multiplicities of the four guesses as they merge. The initial vector is (1,1,1,1); at the last step its 00 entry is the fiber size. For width one the fictitious terminal pair contains one padding bit and the same final check enforces it. Width zero is the single empty word with one preimage.
 
-The 25 reachable vectors give a small integer matrix M counting the two labeled transitions. The compact certificate below checks its exact denominator via Newton traces, then checks each claimed rational series from Cayley–Hamilton. In particular this is an all-width proof, not an extrapolation from the first few histograms. The exponential rate follows from the rational series: 1/E has the simple dominant positive pole 1/λ (the allowed lengths 1 and 3 have gcd one); H_2 already has that rate with positive leading coefficient. The other two intermediate classes have no larger pole. The two balance identities follow by subtraction. The same cubic seen in [the reset-time renewal bound](https://github.com/eliottcassidy2000/math/blob/main/05-knowledge/results/ramanujan_rule30_raw_growing_depth_reset_renewal_20261211.md) reappears in the exact fiber spectrum, but the equality of the one- and three-fiber counts up to two needs the marked wall check. Compare [the separate ring-and-wall rescue calculation](https://github.com/eliottcassidy2000/math/blob/main/research/rule30-ring-orphans-wall-rescue-three-count-identity.md).
+The 26 reachable vectors give a small integer matrix M counting the two labeled transitions. The compact certificate below checks its exact denominator via Newton traces, then checks each claimed rational series from Cayley–Hamilton. In particular this is an all-width proof, not an extrapolation from the first few histograms. The exponential rate follows from the rational series: 1/E has the simple dominant positive pole 1/λ (the allowed lengths 1 and 3 have gcd one); H_2 already has that rate with positive leading coefficient. The other two intermediate classes have no larger pole. The two balance identities follow by subtraction. The same cubic seen in [the reset-time renewal bound](https://github.com/eliottcassidy2000/math/blob/main/05-knowledge/results/ramanujan_rule30_raw_growing_depth_reset_renewal_20261211.md) reappears in the exact fiber spectrum, but the equality of the one- and three-fiber counts up to two needs the marked wall check. Compare [the separate ring-and-wall rescue calculation](https://github.com/eliottcassidy2000/math/blob/main/research/rule30-ring-orphans-wall-rescue-three-count-identity.md).
 
 ```js
 const G=(y,s)=>((y^Number(s!==0))<<1)|(s>>1);
@@ -37,7 +37,7 @@ for(let i=0;i<S.length;i++){
  });
 }
 const n=S.length;
-if(n!==25)throw Error("reachable states");
+if(n!==26)throw Error("reachable states");
 const M=Array.from({length:n},()=>Array(n).fill(0n));
 target.forEach((to,i)=>to.forEach(j=>M[j][i]++));
 function mul(A,B){
