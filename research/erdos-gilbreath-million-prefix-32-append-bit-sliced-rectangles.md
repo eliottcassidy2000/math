@@ -84,3 +84,11 @@ int main(int argc,char**argv){
     std::cout<<k<<" "<<M[k]<<" "<<at[k]<<" "<<P[at[k]+1]<<" "<<checks[k]<<"\n";}
 }
 ```
+
+## Eight-step rectangle on 31,995,649 prefixes
+
+Run the same source with `512 8 32000000 256`. The [32-million audit](https://github.com/eliottcassidy2000/math/blob/aad55b580675bb1bbef4e1e0c34382b06b40575a/research/erdos-gilbreath-right-edge-32-million-sharp-247-248.md) supplies binary row 247 and the anchored wall, and the prime sieve also measures the maximum actual half-gap, 141. Using the windows [256+512k,256+512(k+1)) gives the eight global minima
+```
+190, 193, 194, 193, 192, 189, 190, 188
+```
+over **31,995,649** actual prefixes with at least 4,352 older gaps. Thus every one of those prefixes passes all **189^8** ordered sequences of eight hypothetical gaps from 1 through 189. The last prefix ends at 613,651,393. The worst stage is k=7 at prime 189,252,337. All eight minimizing witnesses were independently checked using the same direct submask-and-integrate replay described above. This more extensive eight-stage audit has a different prefix set and larger gap cap than the 32-stage audit on the first million.
