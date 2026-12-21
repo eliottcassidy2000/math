@@ -18,4 +18,4 @@ Conversely add the two fringe spokes for each pair. Its reads split into 2h+1 di
 
 ## At the four certified widths
 
-The marked gap offsets in the high-width frontier have minimum separation 32 and the earliest is 1,498 (Lucas submask rule). Thus h=2 gives **22 / 44 / 88 / 176** fixed reads with two-gap queries and two extra endpoints. The general formula is valid at all four widths for 1 <= h <= 10 by the spacing test. At h=1 it specializes to **14 / 28 / 56 / 112**. The original wall needs no parity readings throughout and remains a different claim.
+The marked gap offsets in the high-width frontier have respective minimum separations 2,048, 128, 32, and 8, and the earliest is 1,498 (Lucas submask rule). Thus h=2 gives **22 / 44 / 88 / 176** fixed reads with two-gap queries and two extra endpoints. The general formula is valid at the four widths respectively for h up to 682, 42, 10, and 2 by the spacing test. At h=1 it specializes to **14 / 28 / 56 / 112**. The original wall needs no parity readings throughout and remains a different claim.
