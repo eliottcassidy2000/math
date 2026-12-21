@@ -76,3 +76,22 @@ console.log(hits); // 6
 ```
 
 I also checked 2,106,460 nonzero-slope residue cases (3<=k<=55, all seams, e=1, all odd primes up to N) by comparing the complement-difference test with direct residue occupancy. No empirical assumption is used for the wheel identity or the forced prime factors.
+
+## Extension: six of eight literal rows witnessed below one billion
+
+A second segmented scan produced actual witnesses for ten signed seam charts and six distinct literal outputs below one billion. This is an existence list, not a claim that either of the unlisted outputs is impossible. The `j,u,e,s` columns reconstruct each full list via `p_i = P+2(si+e*b_i)` as above. Each listed window was independently trial-divided at every integer position between its endpoints.
+
+| j,u,e | P | last prime | s |
+|---|--:|--:|--:|
+| 5,0,-1 | 23631253 | 23631347 | 6 |
+| 5,0,1 | 35979173 | 35979271 | 6 |
+| 7,0,-1 | 36738859 | 36738953 | 6 |
+| 5,1,1 | 96822899 | 96822949 | 3 |
+| 3,1,1 | 239837333 | 239837431 | 6 |
+| 5,1,-1 | 250677433 | 250677527 | 6 |
+| 3,0,-1 | 562441993 | 562442087 | 6 |
+| 3,1,-1 | 629493547 | 629493593 | 3 |
+| 7,0,1 | 822109049 | 822109147 | 6 |
+| 1,1,-1 | 834108277 | 834108371 | 6 |
+
+The distinct six-bit rows and witness roots are `001010` at 23631253; `000010` at 36738859; `000101` at 96822899; `010100` at 239837333; `101000` at 562441993; `010000` at 834108277. The unlisted rows are `100000` and `000001`, the two outermost single-pulse end cases.
