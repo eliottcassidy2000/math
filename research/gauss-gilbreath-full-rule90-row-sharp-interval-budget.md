@@ -26,3 +26,19 @@ On the prime difference tape 1,2g₀,2g₁,…, where the g's are odd-prime half
 There is a stricter information barrier even if a proposed certificate keeps every comparison sign. On an arbitrary long finite seed choose a_i=M·3^i with M sufficiently large and a second seed obtained by adding 2^h to only the first entry. Both are positive and all their comparison signs remain the same through the given depth: the unperturbed differences are M·2^d·3^i and the perturbation lives only at the leftmost position, changing by sign but not magnitude per step. The raw tapes agree modulo 2^h and the two marked wall outputs differ in absolute value by 2^h. Thus full comparison signs plus any fixed raw precision do not certify unit wall height over arbitrary tapes. To transfer to Gilbreath one needs actual consecutive-prime constraints or absolute magnitudes at the seam, not a further projected carry census.
 
 The historical [tournament XOR/Rule 90 overlap](four-vertex-tournament-xor-rule90-overlap.md) supplies the binary transfer. The new part is the exact shared-address budget for a whole row: component pairing and the erasure cycle are incompatible with treating each target as a separate contraction.
+
+
+## Short windows and an exact erasure formula without the full-period hypothesis
+
+For m<k and n<k put h=k/2, l=m−h, and s=n−h, so 0<l<s<h. Write q for the number of positions j∈[0,s) **not** covered by any interval [b,b+s−l−1], where b runs over the binary submasks of l. These are exactly the unit vectors in the length-s kernel of the l-th binary difference. Then
+```
+noiseless cost  = s−q;
+one-erasure fixed cost = max(3,2(s−q)).
+```
+In the second line n≥3 automatically for these short, nonpower windows. The no-erasure formula above for n≥k and the one-erasure formula n still apply there.
+
+To see this, write a kernel word on the two high-bit halves as (F,F+G), with F arbitrary on h positions and G in the low-address binomial code using masks <l. Only the first s paired positions and h−s unpaired first-half positions are observed. The unpaired positions may be separate singletons. Within a pair, either both entries belong to one component or contribute a 1 to the difference G of that component. A single endpoint can be its own component exactly when its unit vector lies in the truncated G code, which is exactly the q test from the translated binomial masks. At every other pair neither endpoint can be singleton. The optimum separates both endpoints of each eligible pair and ties each remaining pair, attaining h+q components and cost s−q. For one erasure, the 2(s−q) indispensable vertices each need degree ≥2. If there are at least four, take a single cycle on them: their joint indicator is the sum of the neutral pairs. If there are exactly two, add an unused singleton vertex and form a triangle, which is both necessary and sufficient.
+
+For a power-of-two m=k, a residue class of prefix boundaries contributes indispensable vertices exactly when it occurs at least twice. If R is their total number, the one-erasure fixed cost is max(3,R) whenever n≥3, by the same degree-versus-cycle proof; when n=2 the single possible interval cannot survive erasure. Here R is always positive since t<N. 
+
+A finite exact set-partition replay checked all 33 nonpower cases through 12 prefix labels: it maximized the number of zero-signature components over *all* partitions, not merely the proposed pairings. The argument itself gives all sizes and depths.
