@@ -35,7 +35,7 @@ For a finite example, enumerate first coefficient crossing words through depth 2
 ```
 [[1,1,0],[2,1,0],[4,1,1],[5,2,1],[7,3,3],[8,7,5],[10,12,9],[12,30,18],[13,85,61],[15,173,116],[16,476,316],[18,961,676],[20,2652,1615],[21,8045,5066],[23,17637,11845],[24,51033,32891],[26,108950,75787]]
 ```
-At t=26, 75,787 of 108,950 first-crossing cylinders are uniformly reverse-certified for seeds satisfying the linear height bound; the remaining 33,163 each have three out of four dyadic children covered by the direct-forward criterion. Thus 402,637 out of 435,800 child cylinders pass this combined structural test, about 92.413%. The result does not assert every actual integer there requires the certificate; many already dropped at the first contraction.
+At t=26, 75,787 of 108,950 first-crossing cylinders are uniformly reverse-certified for seeds satisfying the linear height bound; the remaining 33,163 each have three out of four dyadic children covered by the direct-forward criterion. Thus 402,637 out of 435,800 child cylinders pass this combined structural test, about 92.3903%. The result does not assert every actual integer there requires the certificate; many already dropped at the first contraction.
 
 ### Replay (depth 12 menu and first-crossing cylinder counts)
 
