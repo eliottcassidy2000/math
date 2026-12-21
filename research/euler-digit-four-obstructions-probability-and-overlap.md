@@ -1,0 +1,11 @@
+# Four digit obstructions: their exact overlap and sparse occurrence law
+
+Use the [two-extra-address classification](shannon-digit-two-extra-addresses-four-obstructions-all-dimensions.md). Select each address of D_m independently with probability p∈[0,1]. This is a synthetic ambiguity-set model, not a distribution on consecutive-prime histories. The exact probability that the resulting set requires all m+1 chosen bit positions is
+```
+2p^(m+2) − p^(2m+2) + 2(1−p)p^(2m+1).
+```
+Indeed each star has m+2 addresses and their union has 2m+2. This accounts for the first two terms. A fork not already covered by a star must omit the other low origin: once that origin is included the entire relevant set is present. The two fork-only events are disjoint and each requires 2m+1 specified addresses and omission of one. This proves the formula and recovers the uniform subset census at p=1/2.
+
+A related exact obstruction-packing test is simpler than tagging each pattern independently. To eliminate all four obstructions from the full domain by deleting one relevant address, the address must lie in their common intersection. For m≥2 this intersection is empty: the upper hubs are split between the two stars, the low origins between the two forks, and the two stars use disjoint labels at the nonzero unit addresses. So at least two deletions are needed. Deleting both upper hubs works. This is an exact minimum of two even at m=1. The interpretation is that ruling out just one normalized value, even one at the extreme cap, cannot establish the smaller decision depth without knowing which other values are reachable.
+
+The complete size-two classification follows from an incidence test. Each relevant address lies in three of the four obstructions and misses exactly one: a low origin misses the opposite fork, while an upper hub or a lower unit address misses the opposite star. Hence two deletions eliminate all obstructions exactly when they miss *different* obstructions. The four classes of addresses, grouped by the obstruction missed, have sizes m,m,1,1. There are therefore exactly **m²+4m+1** size-two deletion pairs. Inactive addresses cannot participate in a size-two hitting set. This finite criterion concerns possible output sets; it does not show any deletion is forced by Gilbreath history or by primes.
