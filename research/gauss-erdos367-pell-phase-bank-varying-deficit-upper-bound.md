@@ -42,3 +42,19 @@ The uniform bank kills all frequencies except n=ell M. The transfer coefficients
   <= (C'/M²) a (1+log(1/a)).
 ```
 Split at floor(1/a) to see the two contributions. This makes the dependence on the joint scale explicit; it does not give a matching lower bound when hM tends to zero. It complements the [positive collision lower bound](./riemann-erdos367-phase-flattening-all-deficit-ratios.md) and the fixed-ratio uniform-grid upper bound.
+
+## Actual positive tube exponent removes the bank logarithm
+
+With the tube weights from [the Cantor quota formula](./heraclitus-erdos367-two-incommensurate-cantor-quota-ridges.md), replace the masses by proportional to `exp(-h j) j^kappa`, kappa>0 fixed. Then the stronger joint bound is
+```
+||D*mu_M - mean(D)||_infty
+ <= C_(b,nu,kappa) M^(-2) [ exp(-c_(b,nu) M) + h M ],  h M <= 1/2.
+```
+In particular h of order M^(-2) now gives O(M^(-3)) with no logarithm.
+
+For the proof use the same trapezoid comparison with f(x)=exp(-h x)x^(kappa-i tau), T=1+|tau|, J=ceil(T). Assume hT<=1, since outside that range the trivial bound suffices. Normalize by h^(kappa+1). The discarded prefix contributes O((hT)^(kappa+1)); the endpoint term is no larger. The second-derivative tail is at most a constant times
+```
+h² + h² T int_(hJ)^infty e^(-u)u^(kappa-1)du
+   + h² T² int_(hJ)^infty e^(-u)u^(kappa-2)du.
+```
+The middle integral is bounded for kappa>0. The last integral is O(1+(hJ)^(kappa-1)) if kappa<1, O(1+log(1/(hJ))) if kappa=1 (when hJ<=1), and O(1) if kappa>1. Consequently the entire normalized error is O((hT)^s) for s=1+min(kappa,1)/2>1. The same estimate at n=0 controls the normalizer (which tends to Gamma(kappa+1)); the continuous numerator is h^(i tau)Gamma(kappa+1-i tau). Rotating its defining integral by angle -sign(tau) pi/4 gives an exponential bound in |tau| with a constant depending only on kappa. Therefore the nonzero discrete coefficient is bounded by C exp(-c |n|)+C min(1,(h |n|)^s). After retaining only ell M, the sum of min(1,(hM ell)^s)/ell² is O(hM), because s>1. This is precisely where the positive tube power removes the borderline harmonic sum of the purely geometric version.
