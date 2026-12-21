@@ -6,7 +6,7 @@ Use the plus accelerated map x↦(3x+1)/2^a with exact valuations. At r=3 take U
 ```
 U=(1,3,1^(r−3),3),       V=(2,3,1^(r−4),2,1).
 ```
-They differ by two overlapping transfers, and their carries differ by exactly 2·3^r. In the common odd exit progression, their two predecessors therefore differ by exactly **two** (V gives the smaller one), for all sufficiently large exits. For instance r=3 has carries 31 and 85 and total 7; the odd exit 5 has predecessors 23 and 21, with precisely the stated valuation words.
+They differ by two overlapping transfers, and their carries differ by exactly 2·3^r. In the common odd exit progression, their two predecessors therefore differ by exactly **two** (V gives the smaller one), for all sufficiently large exits. For instance r=3 has carries 31 and 85 and total 7; the odd exit 11 has predecessors 51 and 49, with precisely the stated valuation words.
 
 ## Carry identity
 
