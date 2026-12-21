@@ -29,3 +29,18 @@ Indeed, r(n−r) ≡ nr−1 mod 8. If 4|n, nr≡n for odd r. Otherwise the repre
     S = sum_{d|m} mu(d)d ((m/d−1)/2)^2.
 
 Modulo 4, each squared factor is 1 if m/d≡3 mod 4 and 0 otherwise, and d may be replaced by chi_4(d). Expanding the indicator gives S ≡ (sum_{d|m} mu(d)chi_4(d) − chi_4(m) sum_{d|m}mu(d))/2 = P/2 mod 4. The indicator expansion is performed over integers before reducing (not division by 2 in Z/4). As n is even, this determines nS mod 8. The factor-only formula was checked against the independent replay listed above.
+
+## Fourth normalized bit at every even order
+
+For even n≥8, let C_t count the integers r with 1≤r<n/2, gcd(r,n)=1 and r≡t mod 16 (t odd). Define epsilon=3 if 4|n and 1 otherwise. Then
+     
+    U_n ≡ sum_{t odd mod 16} C_t / [t(n−t)]
+          + 4 epsilon D(n) + 8(phi(n−2)/2 + [n=10])   (mod 16).
+
+These eight residue counts are expressible without enumerating cycle types or r. Set L=n/2−1 and, for each odd squarefree d dividing n, let b_d be the least positive CRT solution of r≡t mod16, r≡0 mod d. Then C_t=sum_{d odd|n} mu(d) floor((L+16d−b_d)/(16d)).
+
+Proof. Even c≥6 still vanishes modulo 16. For two cycles, gcd=1 contributes the inverse shown, gcd=3 the term 4 epsilon per reduced pair (r(n−r)≡epsilon mod 4). Larger gcds vanish unless the cycle pair is (5,5), which gives 8 at n=10. For four cycles, the baseline is 4. With no repeats the term vanishes, and with any repeated length >1 the extra gcd cost kills its rebate (the exception of four identical lengths still vanishes since it has six identical pairs). With repeats only at length 1, the surviving profiles are (1,1,a,b) with odd 1<a<b, a+b=n−2, gcd(a,b)=1, or (1,1,1,n−3). The latter corresponds to the missing pair (1,n−3). Each contributes exactly 8 modulo 16. Together this is 8 phi(n−2)/2. The equation for C_t is inclusion–exclusion on the marked residue class.
+
+Full Burnside cross-check, n:U_n mod 16 through 62:
+
+8:14, 10:14, 12:10, 14:11, 16:4, 18:11, 20:12, 22:9, 24:12, 26:2, 28:2, 30:4, 32:8, 34:8, 36:2, 38:5, 40:0, 42:10, 44:6, 46:3, 48:0, 50:14, 52:12, 54:1, 56:12, 58:10, 60:8, 62:15.
