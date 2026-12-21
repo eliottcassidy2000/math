@@ -1,0 +1,9 @@
+# Exact lane-length threshold for two-row two-error parity recovery
+
+Extends the [short-window depth obstruction](https://github.com/eliottcassidy2000/math/blob/1eca91f9a541bacd71a4adfb20f14974e9ea6cd7/research/gauss-gilbreath-two-lie-depth27-short-lane-fourteen.md). On a period-h lane, h≥6, of even phase words, the base and next row suffice for two independently wrong reports if and only if the base lane has length at least 2h−1, even if adaptive reads are permitted. At that length the complete two-row bank has distance six.
+
+At length 2h−2 the pair difference supported on phases h−2,h−1 changes only four reports: its two singleton reports and the two adjacent checks entering and leaving that pair. All four are single copies, since singleton multiplicities are two for phases 0,...,h−3 and adjacent-edge multiplicities are two for starting phases 0,...,h−4. A shorter initial lane only deletes reports. An adversary can answer on those four according to either candidate twice, and answer on every agreement truthfully, making even adaptive reads impossible under the no-reread rule.
+
+At length 2h−1 every singleton except h−1 appears twice. The only single-copy adjacent checks start at h−2 and h−1. A two-phase difference avoiding h−1 contributes four singleton reads plus at least two cut edges. A pair including h−1 contributes three singleton reads and at least three adjacent checks: nonadjacent pairs cut four edges, and each adjacent pair through h−1 cuts one double and one single edge. For any even difference of weight at least four, singletons already contribute at least seven. Thus the distance is at least six, with equality for {h−1,0}.
+
+For h=8 this rules out absolute depth 26 on every lane of length at most 14. Length 15 is exactly the first at which depth 26 is feasible at all, but this does not decide the minimum adaptive budget there. It is a parity result, not integer-height recovery.
