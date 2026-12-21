@@ -56,3 +56,27 @@ for(let m=0;m<=5;m++){
 }
 if(checked!==135468)throw Error(checked);
 ```
+
+## How many ambient classes double?
+
+Write an affine bank map as (B,b₀) on the m-dimensional dual bank, with r the order of its linear part B. Its r-th power is translation by Σ_(i=0)^(r−1) B^i b₀. For odd r all 2^m translations give affine order not divisible by four (the order is r or 2r). For v₂(r)≥2 none do. For r=2s with s odd, define V₁ to be the generalized eigenvalue-one space of B. On V₁, (B−I)²=0, because x^(2s)−1 has multiplicity exactly two at x=1. The displayed sum is B−I there, by pairing consecutive terms, and zero on the complementary primary factors because B−I is invertible there. Thus exactly
+```
+  2^(m−rank((B−I)|V₁))
+```
+choices of translation keep the affine order from being divisible by four. For each such affine bank map, precisely one of its four seam pairs forces doubling. This is a separate finite census, not a frequency of events in the actual automorphism tower.
+
+At bank ranks 1, 2, 3 the counts of ambient classes with forced doubling are respectively **2 of 8, 18 of 96, and 924 of 5,376**. Here is a direct affine enumeration that does not rely on the primary-space formula:
+```js
+
+const order=(A,t)=>{const n=A.length,apply=v=>A.reduce((s,x,j)=>s^(v>>j&1?x:0),0);
+let vs=Array.from({length:n},(_,j)=>1<<j),u=0,q=0;
+do{vs=vs.map(apply);u=apply(u)^t;q++;if(q>30000)throw Error("singular");}while(u||vs.some((x,j)=>x!==(1<<j)));
+return q;};
+const count=n=>{
+let orders={},all=0,ok=0;
+function walk(A,S){if(A.length===n){for(let t=0;t<1<<n;t++){let o=order(A,t);all++;orders[o]=(orders[o]||0)+1;if(o%4)ok++;}return;}
+for(let a=1;a<1<<n;a++)if(!S.includes(a))walk(A.concat(a),S.concat(S.map(x=>x^a)));}
+walk([], [0]);return [all,ok,orders];}
+const v=[1,2,3].map(count).map(x=>x.slice(0,2));
+if(JSON.stringify(v)!=="[[2,2],[24,18],[1344,924]]")throw Error("census");
+```
