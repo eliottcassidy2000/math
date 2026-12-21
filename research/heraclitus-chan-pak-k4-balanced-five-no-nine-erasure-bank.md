@@ -54,3 +54,24 @@ if(result.length!==7||result.some(x=>x.z!==32||x.u!==320||x.c3||x.c4||x.physical
 console.log(result);
 
 ```
+
+## Sharpness: retain Euler's original five probes
+
+Erdős [independently excluded nine reads with a balanced opening](https://github.com/eliottcassidy2000/math/blob/1e163eb6dc009b141ade1dff72d8a78ae798baba/research/erdos-chan-pak-k4-no-nine-erasure-panel-with-balanced-five.md), and further counted the unprotected pairs. Here is the matching **ten-read witness that retains Euler's original balanced five**:
+
+    2056, 3160, 264, 920, 35, 2058, 266, 904, 1152, 3144
+
+Consequently the fixed minimum constrained to a balanced five-frame is exactly ten, even if the frame has to be Euler's original. This is distinct from the unrestricted ten-read constructions: the five initial columns are required to hit each five-bit transcript twice. The unrestricted optimum still lies in [8,10].
+
+```js
+const fixedBalanced10=[2056,3160,264,920,35,2058,266,904,1152,3144];
+const spectra=Array(11).fill(0);
+const words=Array.from({length:64},(_,x)=>fixedBalanced10.map(q=>read(q,x)).join(""));
+if(new Set(fixedBalanced10).size!==10||fixedBalanced10.some(q=>!A.has(q)))throw Error("invalid mask");
+const prefix=new Map;for(const word of words){const a=word.slice(0,5);prefix.set(a,(prefix.get(a)??0)+1);}
+if(prefix.size!==32||[...prefix.values()].some(x=>x!==2))throw Error("not balanced");
+for(let i=0;i<64;i++)for(let j=i+1;j<64;j++)spectra[[...words[i]].filter((x,k)=>x!==words[j][k]).length]++;
+if(spectra[0]||spectra[1])throw Error("erasure collision");
+for(let j=0;j<10;j++)if(new Set(words.map(x=>x.slice(0,j)+x.slice(j+1))).size!==64)throw Error("puncture");
+console.log(spectra);
+```
