@@ -1,0 +1,14 @@
+# Exact cyclic ternary language and row-three parent repair
+Followup to [the row-two language theorem](https://github.com/eliottcassidy2000/math/blob/771f1b630a9e30f100b9d0b35d548177e82f97e0/research/shannon-gilbreath-two-shore-exact-binary-depth-three-language.md) and [Hardy's independent literal collapse](https://github.com/eliottcassidy2000/math/blob/db5fa3984890bd7da10eb123284102d7ffd04c8d/research/hardy-gilbreath-two-shores-exact-pascal-after-third-row.md).
+
+For cyclic raw bits of period P the transition tape s is even, and each even tape has two raw lifts. The row-two map is y_i=s_i+s_(i+1) over the integers on the cycle. Two binary s giving the same y differ by alternating +1,-1 differences, possible only if y is all ones and P is even. In that case the two alternating tapes both have even weight iff 4 divides P. Thus the exact finite cyclic row-two alphabet count is
+2^(P-1)-1[4 divides P].
+Every produced word has two named raw preimages except all ones (four when 4 divides P, otherwise absent). This yields the binary/ternary transition's precise period-four exception, not just a parity picture.
+
+More generally, if a finite depth-d binary literal stencil of length L (d>=3) is prescribed, there are 2^d raw parents, pairing by initial raw complement. The 2^(d-1) resulting transition parents map to distinct row-two integer parents except for the two alternating transition tapes, which collide at all ones and produce only an all-zero stencil at every d>=3. Hence the exact number of distinct row-two parents is
+2^(d-1)-1[the target is all zero].
+Their raw multiplicities are two except the all-ones row-two parent (four).
+
+At d=3 this says that the all-zero row has precisely three row-two parents (constant 0,1,2); any other stencil has four. Given the complete row-three stencil w, if it is all zero, one ternary read of any row-two cell identifies its integer parent. Otherwise pick i with w_i=1: the two row-two cells y_i,y_(i+1) differ by one. One of these cells is even (0 or2), and that sum fixes the two incident transition bits as both equal. The complete w propagates these two seed bits on the two parity sublattices via s_(j+2)=s_j XOR w_j. Therefore reading these two cells recovers the entire row-two parent. Adaptively, one first reads y_i, stopping if it is 0 or2 and otherwise reading y_(i+1). Worst-case two are sharp since one ternary query cannot distinguish four parents, whereas the all-zero three-parent case needs precisely one query. This recovers the integer parent up to initial raw complement, an unavoidable symmetry for any descendant-only readout.
+
+The exact arithmetic step uses sums to store both edge bits, then XOR to transport across the deleted center, as in the [four-state tournament seam](https://github.com/eliottcassidy2000/math/blob/50db3ff98eb2037cfcead2a5cf2f11c4d83d9932/research/shannon-chan-pak-four-state-internal-reversal-gap-through-r9.md). No claim about arbitrary non-carrier prime gaps.
