@@ -30,3 +30,47 @@ for(const [q,start,endpoints,expected] of rows){
  if(B.join()!==expected.join()||Math.max(...B)<=1)throw Error("literal fold");
 }
 ```
+
+## A fixed named bank: 16 checks are necessary and sufficient
+
+This is a **single** bank for every early prefix (0 through 44), not the [prefix-specific banks](https://github.com/eliottcassidy2000/math/blob/17b33a9e1a20a319b52a3ee0e95b1af6252be96d/research/riemann-gilbreath-eight-gap-sparse-wheel-guards.md), which can use fewer checks. A reading is one named endpoint number and one divisor from {3,5,7}. The later prefixes, 45 onward, need no checks by the pinned span theorem.
+
+Enumerate all 10,791,826 positive eight-gap vectors under their actual early span caps. There are 9,086 distinct rejected-tape violation masks among the unsafe vectors (a violation is a composite endpoint divisible by one of the named primes under the wheel convention). Under inclusion the minimal family consists of:
+- 15 singleton requirements: divisor 3 or 5 at each of the first seven endpoints; divisor 7 at endpoint 7.
+- One pair requirement: divisor 7 at endpoint 1 **or** at endpoint 6.
+
+There are therefore exactly **two** optimal fixed banks, both of size 16: take every singleton and choose one side of that pair. None needs a check at endpoint 8. This global bank uses the inequality version of the span model, unlike the exact-span witnesses above.
+
+### Census replay
+```js
+const P=[];
+for(let q=2;q<270;q++)if(P.every(p=>q%p))P.push(q);
+P.shift();
+const pc=x=>{let n=0;for(;x;x&=x-1)n++;return n};
+const qs=[3,5,7],bad=new Set;
+let base=[],total=0,survive=0;
+for(let n=0;n<=44;n++){
+ if(n){let x=(P[n]-P[n-1])/2,u=[x];for(let y of base){x=Math.abs(x-y);u.push(x);}base=u;}
+ const p=P[n],S=(P[n+8]-p)/2;
+ const mark=Array.from({length:S+1},(_,i)=>qs.reduce((m,q,j)=>{
+   const z=p+2*i;return m|((z!==q&&z%q===0)?1<<j:0);
+ },0));
+ const edge=Array.from({length:9},(_,i)=>new Int16Array(n+i));edge[0].set(base);
+ function walk(k,r,mask,fail){
+  if(k===8){total++;if(!mask)survive++;if(fail)bad.add(mask);return;}
+  const d=edge[k],e=edge[k+1];
+  for(let j=r+1;j<=S-7+k;j++){
+   let x=j-r;
+   if(!fail){e[0]=x;for(let i=0;i<d.length;i++){x=Math.abs(x-d[i]);e[i+1]=x;}}
+   walk(k+1,j,mask|(mark[j]<<(3*k)),fail||x>1);
+  }
+ }
+ walk(0,0,0,false);
+}
+const minimal=[];
+for(const x of [...bad].sort((a,b)=>pc(a)-pc(b)))if(!minimal.some(y=>(x&y)===y))minimal.push(x);
+const must=Array.from({length:7},(_,i)=>[1<<(3*i),1<<(3*i+1)]).flat().concat(1<<20);
+const expected=must.concat((1<<2)|(1<<17)).sort((a,b)=>a-b);
+if(total!==10791826||survive!==1521||bad.size!==9086||
+  minimal.sort((a,b)=>a-b).join()!==expected.join())throw Error("census");
+```
