@@ -49,3 +49,26 @@ return {lo,hi,base,classes:R.length,counts,hits};};
 const r=search(2500000000,1000000000000);
 if(JSON.stringify(r)!=="{\"lo\":2500000000,\"hi\":1000000000000,\"base\":86822723,\"classes\":2626,\"counts\":[30169930,6586,1],\"hits\":[{\"x\":127405557782851,\"j\":55153921118,\"guards\":[31,29,23,13,29]}]}")throw Error("guard scan");
 ```
+
+## Earlier occurrence from the full (unguarded) scan
+
+The full targeted scan independently found the same indispensable word at **15,188,727,752,161**, j=6,575,206,819, with the same prime offsets and root phase. Ordinary trial division of all 79 positions independently verifies it. The table's larger root is the independent guard-search discovery; substitute the earlier root in that row to obtain a second fixed-phase board. The full search extends the [earlier targeted bound](https://github.com/eliottcassidy2000/math/blob/ec0a3a67ec95041a32f3c1437ed755ffe50d2172/research/cauchy-gilbreath-fixed-phase-three-targets-5p775-trillion.md) from j=2.5 billion to j<7.5 billion, found three pointwise-only near misses and exactly this one consecutive hit for this word. Within the combined exhaustively scanned named-phase prefix this is the first consecutive occurrence of the indispensable word.
+```js
+const full=(lo,hi)=>{
+const B=271,M=2310, words=["3263453436"], targets=words.map(w=>Array.from(w).reduce((s,g)=>s.concat(s.at(-1)+2*Number(g)),[0]));
+const cap=Math.floor(Math.sqrt(B+M*(hi-1)+78)),sp=new Uint8Array(cap+1),pr=[];
+for(let j=2;j<=cap;j++)if(!sp[j]){pr.push(j);if(j*j<=cap)for(let k=j*j;k<=cap;k+=j)sp[k]=1;}
+const rr=[];
+function pp(x){const n=BigInt(x);let b=2n,a=1n,k=n-1n;for(;k;k>>=1n,b=b*b%n)if(k&1n)a=a*b%n;return a===1n;}
+function prime(x){for(const p of pr){if(p*p>x)return true;if(x%p===0)return false;}return true;}
+for(let t=0;t<targets.length;t++){const S=targets[t], all=[];
+for(const p of pr){if(p<13)continue;if(p>1000)break;let inv=1;while(inv*M%p!==1)inv++;const mask=new Uint8Array(p);for(const a of S)mask[(p-(B+a)%p)*inv%p]=1;all.push([p,mask]);}
+let base=1,L=[0];for(const [p,mask] of all){if(p>31)break;const X=[];for(let i=0;i<p;i++)for(const j of L){const h=j+base*i;if(!mask[h%p])X.push(h);}base*=p;L=X;}
+const tests=all.filter(x=>x[0]>31), stats=[0,0,0],hits=[];
+for(let off=Math.floor(lo/base)*base;off<hi;off+=base)outer:for(const a of L){const j=off+a;if(j<lo)continue;if(j>=hi)break;stats[0]++;for(const [p,m] of tests)if(m[j%p])continue outer;stats[1]++;let x=B+M*j;for(const s of S)if(!pp(x+s))continue outer;stats[2]++;for(const s of S)if(!prime(x+s))continue outer;const extra=[];for(let g=0;g<=78;g+=2)if(!S.includes(g)&&[3,5,7,11].every(p=>(x+g)%p)&&prime(x+g))extra.push(g);hits.push({x,j,extra});}
+rr.push({word:words[t],S,base,residues:L.length,stats,hits});}
+return {lo,hi,rr};
+};
+const check=full(2500000000,7500000000);
+if(JSON.stringify(check)!=="{\"lo\":2500000000,\"hi\":7500000000,\"rr\":[{\"word\":\"3263453436\",\"S\":[0,6,10,22,28,36,46,52,60,66,78],\"base\":86822723,\"residues\":1764000,\"stats\":[101586311,63484,4],\"hits\":[{\"x\":12909923119441,\"j\":5588711307,\"extra\":[40]},{\"x\":13807637680261,\"j\":5977332329,\"extra\":[42]},{\"x\":15188727752161,\"j\":6575206819,\"extra\":[]},{\"x\":17108888590141,\"j\":7406445277,\"extra\":[18,76]}]}]}")throw Error("full-scan replay");
+```
