@@ -6,19 +6,19 @@ Let p≡3 mod 4 be prime, with ord_p(2)=(p−1)/2. Use the two doubling orbits, 
 
 ## Uniform strengthening: every one-outlier beats every multisite defect
 
-This removes the small-mass replay from the proof of the frontier. For every qualifying prime p≥11 and **every** mass m≥3, every one-outlier at any nonzero distance has smaller leakage in both orbits than every defect with at least three occupied sites. In fact the argument applies to any two marked omissions, one per orbit (the distance frontier then depends on those marks).
+This removes the small-mass replay from the proof of the frontier. For every qualifying prime p≥23 and **every** mass m≥3, every one-outlier at any nonzero distance has smaller leakage in both orbits than every defect with at least three occupied sites. In fact the argument applies to any two marked omissions, one per orbit (the distance frontier then depends on those marks).
 
 Let b=(p−3)/2 be the number of good characters in either orbit. The average squared-modulus deficiency in the multisite case is at least
 ```
-(2P/m²) (p−4)/(p−3) ≥ (7/8)(4m−6)/m²
+(2P/m²) (p−4)/(p−3) ≥ (19/20)(4m−6)/m²
 ```
-by the pair expansion above and p≥11. For m≥3 this is strictly greater than 1−(1−1/m)^3: after multiplying by m³ the difference is (1/2)m²−(3/8)m−1>0. (If some Fourier coefficient is zero, the leakage comparison is automatic.) Jensen's inequality for −log then gives each budget strictly greater than (3b/2)log(m/(m−1)).
+by the pair expansion and p≥23. For m≥4 this is strictly greater than 1−(1−1/m)^3: after multiplying by m³ the difference is (4/5)m²−(27/10)m−1>0. For m=3 the average remaining squared modulus is at most 11/30, with (11/30)^10 < (2/3)^23 by integer cross multiplication. Since p/b≤23/10, Jensen's inequality for −log gives a leakage strictly greater than (p/2)log(m/(m−1)) at m=3 as well. For m≥4 it gives a leakage strictly greater than (3b/2)log(m/(m−1)). A zero coefficient is automatic.
 
 By contrast, a one-outlier's full-orbit budget before omitting anything equals
 ```
 (1/2) log(m^p / ((m−1)^p+1)) < (p/2)log(m/(m−1)).
 ```
-Indeed the full orbit represents each nontrivial character pair {χ,χ⁻¹} once, multiplication by a nonzero distance permutes the pairs, and the product over all p characters is ((m−1)^p+1)/m^p. The trivial modulus is 1. Removing one nonnegative term only lowers this budget. Since 3b>p for p≥11, the Jensen lower bound is strictly above the entire full-orbit budget of any pair. This proves simultaneous domination without finding a balanced distance or auditing small masses. At p=7 use [Weil's separate result](https://github.com/eliottcassidy2000/math/blob/e368af5fc44ac310f65f83c41317b34dd1ebdbcb/research/weil-seven-clock-orbit-pareto-all-masses.md) for the 1:2 marks.
+Indeed the full orbit represents each nontrivial character pair {χ,χ⁻¹} once, multiplication by a nonzero distance permutes the pairs, and the product over all p characters is ((m−1)^p+1)/m^p. The trivial modulus is 1. Removing one nonnegative term only lowers this budget. Since 3b>p for p≥23, the Jensen lower bound is strictly above the entire full-orbit budget of any pair. This proves simultaneous domination without finding a balanced distance or auditing small masses. At p=7 use [Weil's separate result](https://github.com/eliottcassidy2000/math/blob/e368af5fc44ac310f65f83c41317b34dd1ebdbcb/research/weil-seven-clock-orbit-pareto-all-masses.md) for the 1:2 marks.
 
 ## Earlier mass-five bound (retained for comparison)
 
