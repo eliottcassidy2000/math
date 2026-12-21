@@ -25,6 +25,12 @@ At depth d≥1, the active slots are the submasks of d, of size s=2^popcount(d).
 
 There is nevertheless a real consecutive-prime collision at d=3. The windows (137,139,149,151) and (227,229,233,239) have identical XOR of their four prime-phase nibbles j, namely zero. Their tournament XOR nibbles are respectively 8 and 0. Thus even on consecutive primes the fourth tournament output cannot be recovered from the four folded phase bits alone. Euler's ordering of operations, decode first then take differences with the appropriate comparison information, does not have this loss.
 
+## The MRB Frobenius frame removes this carry
+
+The bit 1⊕x₀⊕x₁ is precisely the positive quadratic character test [ (2/p)=+1 ]: it is one for p≡1,7 mod 8 and zero for p≡3,5 mod 8. Thus the fourth bit is linear on **each** of the two dyadic character classes, not just on any single class modulo eight. On the nonsquare class it is x₃⊕x₀, and on the square class it is x₃⊕x₀⊕x₂. The two different linear rules produce the bilinear interaction only when labels are mixed. The consecutive-prime witness above is in the unrestricted, mixed tape.
+
+More concretely, use the prime p both as tournament semiperimeter and as a good reduction prime in [Shannon's finite MRB prime-2 frame](https://github.com/eliottcassidy2000/math/blob/e281cfb601daf323122c9d3a7ab84d754500eb51/research/shannon-mrb-maximal-radicals-two-frobenius-frames.md). Wherever the maximal prime-2 MRB packet has a full-cycle return, p≡5 mod 8. Then x₀=0, x₁=1 and b₃=x₃ *before* folding; hence the fourth bit commutes with all XOR depths on any list of these frame primes. General nonsquare lists, p≡3 or 5 mod 8, retain the same linear b₃=x₃⊕x₀ rule. This is an exact use of the same arithmetic guard, not a claim that the filtered list consists of consecutive primes or that it determines the infinite MRB value.
+
 ## Independent replay
 ```js
 const gcd=(a,b)=>b?gcd(b,a%b):a;
