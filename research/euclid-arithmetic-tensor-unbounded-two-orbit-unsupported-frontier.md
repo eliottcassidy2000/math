@@ -1,0 +1,17 @@
+# A growing exact orbit frontier invisible to weighted Fourier leakage
+
+This extends [Euler's two-orbit C7 table](https://github.com/eliottcassidy2000/math/blob/5a5453ac73b8fd9a0c248f9d99f37406e81a6b7c/research/arithmetic-tensor-fourier-leakage-seven-clock-orbit-tradeoff.md) using the [exact per-orbit cost formula](https://github.com/eliottcassidy2000/math/blob/6e569f722ff968a484c3a13ec46a07c4707b390c/research/arithmetic-tensor-fourier-leakage-exact-orbit-budget.md). It is an instance of the [marked matrix-halves atlas](https://github.com/eliottcassidy2000/abstract-structures/blob/main/concepts/marked-binary-matrix-halves/README.md): both marked shores must be retained, even if every scalarized optimization is solved.
+
+For any prime p congruent to 3 modulo 4, p>=7, let H be the quadratic-residue subgroup of the nonzero dual indices of C_p. Choose as permutation multiplication by any generator of H. There are two nonzero orbits H and -H, each taking one representative of each sign-pair. Keep the zero character (cost zero). Omit +1 in H and the member of {+2,-2} in -H. At mass two, a split is two unit atoms at a distance d in {1,...,h}, h=(p-1)/2; sign and common translation are immaterial. Write r=(p+1)/4 and f(x)=-log cos(pi*x/p), for 0<=x<=h.
+
+Then the exact minimal leakage vectors for each d are
+```
+(h log 2 - f(d), h log 2 - f(min(2d,p-2d))).
+```
+Indeed multiplication by any nonzero d permutes the sign-pairs. Thus each full orbit has the same total h log 2: the product over nonzero indices of |(1+zeta^j)/2| is 2^(-(p-1)), by evaluating the p-th cyclotomic polynomial at -1 and taking magnitudes. Removing one character subtracts exactly the corresponding cost.
+
+**Exact feasible frontier.** For d<r, d=r strictly improves both coordinates: at r the indices are (r,h), whereas 2d<h. For r<=d<=h the index pair is (d,p-2d). The first leakage strictly decreases and the second strictly increases. Thus there are exactly r nondominated leakage vectors, one for each d=r,...,h. Choosing the two caps equal to any one of these vectors forces its particular distance. Feasibility of arbitrary caps reduces to finding a single integer d in this interval: the first cap imposes a lower bound on d and the second an upper bound.
+
+**No scalar weights see most of the frontier.** A positive weighted cost is minimized by maximizing the weighted sum of the two omitted costs. On [r,h] the function lambda*f(d)+mu*f(p-2d) is strictly convex for positive lambda,mu (f'' is positive there), so no interior d is a maximizer. The endpoints each win for a sufficiently strong corresponding weight, and at the unique threshold they tie while all interiors remain strictly worse. Equal weights select d=r, since both endpoint scores contain f(h) and f(r)>f(1). Therefore r-2 feasible nondominated choices cannot be found by ANY positive weighted scalarization, not merely by total leakage. Their number is unbounded over primes congruent to 3 modulo 4. For p=31 the marked orbit board has eight Pareto choices and six of them are invisible to weighted cost. This statement uses a generator of H as permutation; it applies specifically to the doubling clock only when 2 generates H. No infinitude claim for that additional condition is needed.
+
+The proof only uses a formal rank register and exact Fourier magnitudes of a two-atom measure. It neither constructs an arithmetic comparison register nor proves a statement about consecutive primes.
