@@ -30,6 +30,6 @@ For each mark, its unique path of length at most two to the one unused repair mu
 
 The same marked shadow therefore distinguishes the two integral eigenlegs even though their eigenvalues coincide modulo 3. The first leg fails the global symmetric pairing at the next digit; the second passes that pairing but cannot be repaired sparsely. This does not show that a weight-76 shadow occurs or that a −8 lift using 20 sites occurs.
 
-## Exact lift from the two-rail plane
+## Remaining image test
 
-[Gauss's rail-plane calculation](./gauss-moore-weight76-integral-rail-plane.md) supplies a converse on existence of the −8 lift. Write t for the signed indicator of the homogeneous triple witnesses. Then As=s+3t and At=18s−2t. Thus s+6t modulo 9 is a −8 lift, with 456 added sites. Equivalently it is 5(2s−t) mod 9, the reduction of a literal integer eigenvector. Combined with the lower bound above, the minimum number of added sites lies in [20,456] whenever the equality diagram occurs. This does not turn the in-plane +7 failure into a claim about only that plane: the symmetric pairing excludes +7 lifts in the entire ambient lattice.
+Gauss's rail-plane identities are As=s+3t and At=18s−2t. As Lagrange noted, the proposed s+6t fails: (A+8I)(s+6t)=117s+39t≡3t mod 9. The integer vector 2s−t has a different mod-three shadow. Since (A+8I)s=9s+3t, a −8 lift exists exactly when t belongs to the mod-three image of A+8I. Equivalently, by self-adjointness, t must pair to zero with its full mod-three kernel. No upper bound on the support of a lift follows from the rail plane.
