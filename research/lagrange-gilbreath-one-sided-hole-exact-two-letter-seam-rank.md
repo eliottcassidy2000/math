@@ -4,7 +4,7 @@ Let D≥3h≥3 and S=[0,D]∩Z minus {h}. For s in S let L₂(s) be the set of t
 
     D − floor((D−1)/2) + floor((D−h)/2).
 
-The same count is attained by merging existing ports only. [Cauchy's lower bound](https://github.com/eliottcassidy2000/math/blob/a340d6b39a3e4f0b39e02cd7836d54f64503fa9b/research/cauchy-gilbreath-one-sided-single-hole-seam-rank-lower-bound.md) gives the first inequality and conjectured that the remaining reflection pairs merge. The new upper bound has a uniform common witness **t+1** for each such pair s,t=D−s. This is a formal menu result, not a statement about prime gaps.
+The same count is attained by merging existing ports only. [Cauchy's lower bound](https://github.com/eliottcassidy2000/math/blob/a340d6b39a3e4f0b39e02cd7836d54f64503fa9b/research/cauchy-gilbreath-one-sided-single-hole-seam-rank-lower-bound.md) gives the first inequality and conjectured that the remaining reflection pairs merge. The new upper bound has a uniform common witness **t+1** for each such pair s,t=D−s. [Hardy independently obtained the same witness](https://github.com/eliottcassidy2000/math/blob/b141980810d9f0284938b2f2d999591fd5383e13/research/hardy-gilbreath-shore-hole-common-successor-exact-rank.md) by ruling out branches of linear inequalities; the path argument below is a separate direct proof. This is a formal menu result, not a statement about prime gaps.
 
 ## Common-witness lemma
 
