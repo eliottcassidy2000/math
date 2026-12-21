@@ -47,3 +47,7 @@ for(const [h,p] of [[7,23],[8,29],[9,37],[10,47],[11,59],[12,67],[13,79],[14,97]
  console.log(c);
 }
 ```
+
+## Bonus: the same proof at many erasures, with a quadratic field size
+
+For t≥2 use t stacked row blocks B diag(s_e^j), j=0,…,t−1. For t edge-disjoint spanning trees, the minor on their union is nonzero: set all slopes in tree i to the same scalar α_i with the t scalars distinct. Multiplying the row blocks by the inverse Vandermonde matrix gives the t separate invertible tree incidences. Each involved slope has degree at most t−1 in the minor. If the graph has t+1 disjoint spanning trees, impose all t+1 minors obtained by omitting one tree; their unions have empty intersection and each edge occurs in at most t of them. Thus p>E−1+t(t−1) suffices. With 2t disjoint spanning trees, use two disjoint unions, and the bound improves to p>E+t−2. Complete graphs K_h have floor(h/2) disjoint spanning trees by the classical Hamilton path decomposition (or by deleting the common extra vertex from Walecki's odd-order Hamilton cycles). Once slopes and weights are selected, the t circulating rows w_e(1,s_e,…,s_e^(t−1)) have every t columns independent, giving full rate D−t after any t erasures. This generalizes the sufficient field-size side, without an exact threshold claim beyond two losses.
