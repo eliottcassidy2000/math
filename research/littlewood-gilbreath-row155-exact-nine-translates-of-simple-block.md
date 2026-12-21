@@ -46,3 +46,32 @@ for(const key of ["0000226","0011116"]){
 ```
 
 The obstruction is anchored in the same named ternary-shore structure that supports the smaller orbit design. It gives a precise next test: find a traded uniform block that avoids both scarce cut classes, rather than searching more permutations of the exhausted bank. All statements concern the finite folded language, not prime renewal.
+
+## One local trade cannot remove either bottleneck from this specific seed
+
+There are two separate scarce orbit types, not just one. Moreover, on this exact 76-mask seed, every nontrivial four-column Walsh trade touching one of its two scarce masks (15249 and 190) preserves **both** scarce multiplicities. The exhaustive replay below inspects all rectangles through either scarce mask and all four selectors. It permits even trades that introduce repeated outputs; restricting to simple banks cannot add any one-step escapes. This is only a one-step statement from this seed. The [19-block construction](https://github.com/eliottcassidy2000/math/blob/df609c0cf4a65824c033b55471665274fa27f977/research/shannon-gilbreath-row155-19-disjoint-blocks-exact-puncture-banks.md) uses other trade histories and is not subject to the nine-copy bound.
+
+Append this to the preceding replay:
+```js
+const full=(1<<20)-1;
+const evals=Array.from({length:32768},(_,m)=>C.reduce((s,x,i)=>s|(par(m&x)<<i),0));
+const inverse=new Map(evals.map((v,i)=>[v,i]));
+const seed=new Set(A), rare=["0000226","0011116"];
+for(const a of [15249,190]){
+ let nontrivial=0;
+ for(const b of A)for(const c of A){
+  if(a===b||a===c||b>=c)continue;
+  const d=a^b^c;if(!seed.has(d))continue;
+  const old=[a,b,c,d],u=evals[a^b],v=evals[a^c];
+  for(let p=0;p<4;p++){
+   let s=((p&1)?u:~u)&((p&2)?v:~v)&full;if(s&1)s^=full;
+   const q=inverse.get(s);if(!q)continue;
+   const z=old.map(n=>n^q);if(old.every(n=>z.includes(n)))continue;
+   nontrivial++;
+   for(const k of rare)if(z.filter(n=>orbit(n)===k).length!==old.filter(n=>orbit(n)===k).length)
+     throw Error("scarcity profile changed");
+  }
+ }
+ if(nontrivial!==12)throw Error("trade count");
+}
+```
