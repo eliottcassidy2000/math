@@ -1,0 +1,11 @@
+# Two graph covers and a permutation family in the Moore rectangle
+
+Conditional on the [mass-50 equality case](https://github.com/eliottcassidy2000/math/blob/667d7b7ded178ac8c72de4b1cf31952cb0d0c0a0/research/lagrange-moore-positive-relation-mass-fifty-midpoint-obstruction.md), let H,K be the anticomplete Hoffman–Singleton copies in a degree-57 Moore graph. Their cross-pair common neighbors are the rectangle R; let U be the remaining 650 vertices. Each H vertex has 50 neighbors outside H, exhausted by its cross-pairs, and similarly for K.
+
+Projection of R onto H is a graph covering of the complement of H, and likewise for K. Indeed there is no edge within a row (triangle), or between rows adjacent in H (square). For a cell z=(h,k) and a distinct nonneighbor h' of h in H, z and h' have a unique common neighbor; it cannot be in H and must therefore be an R cell on row h'. Thus every eligible row pair has a perfect matching of edges, and the same is true of column pairs. Both coverings must use the very same edges. In particular R has degree 42 and row matchings can join neither equal columns nor columns adjacent in K.
+
+Each u in U has one unique neighbor in every row and in every column of R, by taking its common neighbor with each of H and K. It therefore represents a permutation matrix. Distinct permutations agree on at most one position by girth five, and agree nowhere when their U vertices are adjacent. Each permutation is independent in R (no triangle). Each R cell lies in 13 permutations, since its other 44 neighbors are in R and the two copies.
+
+Let N be the 650×2500 matrix whose rows are these permutation matrices flattened, and D the adjacency on U. The Moore equation A²=56I+J−A restricted to U gives NNᵀ=56I+J−D−D². The graph on U is 7-regular; on the orthogonal complement of the constant vector the polynomial is (7−x)(8+x), and a 7-regular graph has no eigenvalue −8. Thus the kernel of Nᵀ consists exactly of component-constant vectors on U with total sum zero. In particular the 650 permutation rows are linearly independent exactly when U is connected.
+
+These are tests on the equality configuration, not a construction or a nonexistence proof for the degree-57 Moore graph.
