@@ -20,3 +20,15 @@ if(u!==3533670||v!==3523430||receipt(u,10)!==291854||receipt(v,10)!==291854
 ```
 
 As a separate exact census, there are 1,553 ambiguous ten-tick two-site receipts across the two 47,081-state orientation families. This does not give a bound for adaptive moving taps or for prime-gap heights. The observer is the same light-cone reconstruction move as the seminar's twisted 36-site seam observer, but reflection here obstructs any one-site fixed read rather than providing a known symmetry to halve the unknown dimension.
+
+## Placement: every two distinct sites have the same sharp eleven-tick budget
+
+This holds for all eleven circular spacings, not just adjacent probes. Extend scalars to a characteristic-two splitting field of z^23−1. The even tapes lack the constant component. The remaining shift eigenvalues occur in eleven reciprocal pairs z,z⁻¹, with distinct Rule-90 eigenvalues z+z⁻¹ across the pairs: equality means the same two roots of a quadratic. Eleven time samples at a site therefore separate those eigenvalues by the Vandermonde matrix. For sites 0,d, each spatial 2×2 block on a reciprocal pair has determinant z^d+z^(-d), nonzero for 1≤d≤22, since z has prime order 23. Thus all even words are recovered at eleven ticks at any distinct sites.
+
+Ten samples still fail even for mirror-only recovery at every spacing. The table gives the number of common receipts across the two orientation families, using the same cyclic tape conventions above.
+
+| spacing | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| common ten-tick receipts | 1553 | 1561 | 1559 | 1537 | 1553 | 1549 | 1567 | 1563 | 1543 | 1551 | 1559 |
+
+For a direct reproduction, enumerate the 2,047 time translates by iterating T and all 23 rotations of each; at each tick pack bit 0 plus twice bit d. Intersect the two receipt sets for each d. Reflection exchanges d and 23−d, so this exhausts placements. The best ten-tick placement (distance four) still leaves 1,537 ambiguous receipts. Thus moving the second fixed probe does not reduce the minimum horizon. This matches the two-track seminar distinction between observability and times to recover: the 23-ring has no divisor spacing, but the collision bound here concerns specific finite orientation orbits.
