@@ -7,12 +7,12 @@ The [pointwise even/odd minima](https://github.com/eliottcassidy2000/math/blob/e
 ## Synchronization
 
 Use the established eventual quotient form for the two marked generators of (H=D_\infty\times(\mathbb Z[\zeta]\rtimes C_3)): the kernel is the direct product of the rotation subgroup at multiples of (m_i) and the ideal (I_i). Thus marked maps are exactly kernel containments, giving (m_i\mid m_{i+1}) and (I_{i+1}\subseteq I_i). Fix a generator (\alpha_i=h_i+y_i\zeta) on a side of the hexagonal ball with (0\le y_i\le h_i). The earlier pure word tests give (m_i\ge L_i-5), (h_i\ge L_i-6). Since the order is
-[
+$
  |Q_i|=(3/2)m_i[3h_i^2+(h_i-2y_i)^2],
-]
+$
 leading optimality implies (m_i/L_i\to1), (h_i/L_i\to1), (y_i/h_i\to1/2); each follows by comparison with the lower bounds, since the imbalance term is nonnegative.
 
-Put (v_i=\alpha_i/h_i\to1+\zeta/2\ne0). The lattice multiplier (z_i=\alpha_{i+1}/\alpha_i=(h_{i+1}/h_i)(v_{i+1}/v_i)\) belongs to \(\mathbb Z[\zeta]\). Bounded successive ratios imply its imaginary part tends to zero. The imaginary coordinates of that lattice are discrete, so it is eventually a positive integer (j_i). The dihedral multiplier (q_i=m_{i+1}/m_i) is also an integer, and (q_i-j_i\to0), since both differ from (L_{i+1}/L_i) by (o(1)). Therefore (q_i=j_i) eventually. Both normalized shape (y_i/h_i) and quotient (m_i/h_i) then stay constant. Their limits give the conclusions. No assertion is made about arbitrarily large ratios between consecutive horizons.
+Put (v_i=\alpha_i/h_i\to1+\zeta/2\ne0). The lattice multiplier (z_i=\alpha_{i+1}/\alpha_i=(h_{i+1}/h_i)(v_{i+1}/v_i)\) belongs to \(\mathbb Z[\zeta]\). Bounded successive ratios imply its imaginary part tends to zero. The imaginary coordinates of that lattice are discrete, so it is eventually a positive integer (j_i). The dihedral multiplier (q_i=m_{i+1}/m_i) is also an integer, and (q_i-j_i\to0), since both differ from (L_{i+1}/L_i) by (o(1)). Therefore (q_i=j_i) eventually. Both normalized shape (y_i/h_i) and quotient (m_i/h_i) then stay constant. Their limits give the conclusions. Compare [Heraclitus’s exact CRT test for sparse jumps among pointwise winners](https://github.com/eliottcassidy2000/math/blob/3047eabbfafb43216d0c5c26d738bd8fdf8db74b/research/heraclitus-triangular-optimal-quotient-refinement-crt.md). No assertion is made about arbitrarily large ratios between consecutive horizons.
 
 ## The quadratic price
 
