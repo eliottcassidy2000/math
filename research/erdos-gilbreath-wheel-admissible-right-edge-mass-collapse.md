@@ -48,3 +48,9 @@ for(const W of [6,30,210])for(const N of [2,4,8,16,64,256]){
  !Array.from({length:W},(_,r)=>r).some(r=>marks.every(x=>gcd(r+x,W)===1)))throw Error("wheel");
 }
 ```
+
+## Consequence for a fixed-width certificate on the genuine prime tape (conditional)
+
+If the consecutive packet above is realized, then just before the final append the first 2N entries of the global old right edge are exactly the entries computed on the packet: a cell at depth k depends only on the last k+1 half-gaps. Their sum is g(N−1)+2≤a+3. The next half-gap is 2a, so 1+S_(2N)≤a+4<2a. Thus even the **next-gap-only** mass certificate requires more than 2N entries of the actual global edge. Under Dickson, the required prefix width is unbounded at arbitrarily large prime endpoints, independent of whether the global conjecture is true. This is a lower bound on that certificate, not a lower bound on the complexity of verifying a prime append by all methods.
+
+The local fold exits at H−2. Since one inherited driver x can decrease the current height by at most x, reaching terminal 0 or 1 requires strictly earlier history of total mass at least H−3. [Cauchy's actual block at 23,857](https://github.com/eliottcassidy2000/math/blob/93ac4285196515057c6ac9ae7774fb85027481de/research/cauchy-gilbreath-consecutive-prime-local-reset-fails-at-23857.md) provides a finite example of this distinction between the local packet and inherited correction.
