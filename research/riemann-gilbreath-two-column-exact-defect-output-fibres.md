@@ -6,8 +6,8 @@ Use increasing half-offsets x_i=s i+b_i, b_i binary and s≥2, for i=0,…,n−1
 
 Let e_i=1 if b_i=b_(i+1) and 0 otherwise. If E=|e| and R counts 01 rises, then
 
-    E=n−1−2R+b_0−b_(n−1)
-     =h−1+b_0−b_(n−1).
+    E=n−1−2R+b_(n−1)−b_0
+     =h−1+b_(n−1)−b_0.
 
 A prescribed e determines b up to its starting bit. Exactly one choice is allowed when E=h or h−2, exactly two when E=h−1, and none otherwise. The endpoint requirements are consistent because h and n have the same parity. Summing by E yields binom(n−1,h)+2 binom(n−1,h−1)+binom(n−1,h−2)=binom(n+1,h), with out-of-range binomials zero.
 
