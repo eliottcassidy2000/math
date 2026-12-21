@@ -61,3 +61,43 @@ const visit=(base,next)=>{
 };
 visit([],0);if(tried!==3528||states!==85999||answer!==null)throw Error("unexpected census");console.log({tried,states,answer});
 ```
+
+## Exact depth-26 budget: 15 adaptive reads
+
+[Nemenyi's subsequent full seven-prefix census](https://github.com/eliottcassidy2000/math/blob/17fa8c15abb5eec6cd920cfd08c927442b2d3c28/research/nemenyi-gilbreath-depth25-two-lie-optimal-depth27.md) excludes dependent prefixes too, proving depth 26 needs at least 15 reads. The upper bound is also **15**, versus [20 fixed](https://github.com/eliottcassidy2000/math/blob/90d0c95e3907ad54401de6618d9dad1bf94f195c/research/gilbreath-two-lie-nonsystematic-depth-frontier-shallow-census.md). Read base positions 0 through 5, then relative row 1 position 5. Translate to the provisional word in these coordinates and run the tree below. The nodes are [physical index, zero child, one child]; leaves are minus one minus the residual in opening coordinates, and a second read of the same physical cell is never allowed.
+
+```js
+const tree=[22,[21,[15,[19,[6,[10,-1,[11,-1,[16,-1,-13]]],[7,-1,[14,-1,-65]]],[27,-1,[12,[6,-1,-33],[10,-25,-21]]]],[23,-1,[9,[6,[7,-1,-2],-34],[10,[11,-19,-11],-7]]]],[6,[7,[8,[13,-1,[14,-1,-33]],[15,-1,-2]],[15,[17,[8,[12,-1,-17],-2],[10,-9,-5]],[8,[9,-2,-3],-2]]],[19,[28,[7,[13,-1,-33],-2],[9,[10,-73,-69],-67]],[12,-33,[13,-81,-33]]]]],[21,[6,[7,[8,-1,[15,[9,-1,-4],[10,[11,-18,-10],-6]]],[16,[18,[14,-1,-65],[11,-17,-9]],[9,-5,-3]]],[13,[7,[14,-1,-65],-65],[16,[11,[12,-65,-49],-41],[9,-37,-35]]]],[16,[18,[15,[19,[17,[6,-1,-65],[10,-9,-5]],[6,[12,-97,-17],-33]],[6,[8,-3,-2],-66]],[11,[12,[17,-17,-9],-17],[12,-9,[17,-17,-9]]]],[17,[9,[10,[12,-3,-17],-5],-3],[10,[9,[11,-5,-9],-3],-5]]]]];
+const base=[0,1,2,3,4,5,20];
+const R=Array.from({length:15},(_,i)=>[1,2,4,8,16,32,64,127][i%8]);
+const Q=R.concat(R.slice(1).map((x,i)=>x^R[i]));
+const par=x=>x.toString(2).replace(/0/g,"").length%2;
+const project=v=>base.reduce((s,j,k)=>s|(par(v&Q[j])<<k),0);
+const lift=[];
+for(let v=0;v<128;v++){
+  const y=project(v);
+  if(lift[y]!==undefined)throw Error("not a basis");
+  lift[y]=v;
+}
+const errors=[0];
+for(let i=0;i<15;i++){
+  errors.push(1<<i);
+  for(let j=0;j<i;j++)errors.push((1<<i)|(1<<j));
+}
+let tested=0,worst=0;
+for(let w=0;w<128;w++)for(const F of errors){
+  const residual=w^lift[project(w)^(F&127)];
+  let t=tree,q=7;
+  const used=new Set(base);
+  while(Array.isArray(t)){
+    const [j,left,right]=t;
+    if(q>=15||j<0||j>=Q.length||used.has(j))throw Error("invalid read");
+    used.add(j);
+    t=(par(residual&Q[j])^((F>>q++)&1))?right:left;
+  }
+  if(-1-t!==project(residual))throw Error("bad decoded seed");
+  tested++;worst=Math.max(worst,q);
+}
+if(tested!==15488||worst!==15)throw Error("replay totals");
+console.log({tested,worst});
+```
