@@ -22,3 +22,19 @@ Take i=1,…,5 and column b_i=i−a_i. Two measured windows, with prime offset r
        primes 22369,22381,22391,22397,22409; half-gaps 6,5,3,6
 
 The row counts match, the column counts match, and each marked diagonal i=1,…,5 occurs exactly once in both. The two absolute-difference passes on the half-gaps yield 01 and 11, respectively (the third absolute-difference row of the half-offsets). Each window's listed numbers are exactly the prime survivors by trial division up to their square roots of all integers in its interval. Their trade is a monomial translate of the generator, with a sign. This is a five-prime bulk obstruction to any universal completion certificate based only on these three shadows; it is not a statement about the leading wall or about registers retaining additional raw prime residues.
+
+## Exact moment completion, at every width
+
+For a k-by-l board, k,l≥3, retain the (k−2)(l−2) binomial moments
+
+    J[r,s] = Σ binom(a,r+2) binom(b,s+1) m(a,b),
+    0≤r≤k−3, 0≤s≤l−3.
+
+Given the three shadows, these suffice over every coefficient ring, including F₂. To see this, subtract two candidates and expand their difference P=X Y (X−Y) Q in X=x−1,Y=y−1. If q[r,s] are the coefficients of Q in X,Y, then J[r,s] is q[r,s]−q[r+1,s−1], with out-of-range entries zero. Increasing s recovers every q by unit triangular substitution. This is optimal among linear exact readings on all integer arrays, by the rank of the ambiguity lattice. The optimal maximum total degree among polynomial moment banks is k+l−3: the trade with Q=X^(k−3)Y^(l−3) annihilates every lower-degree integer-valued polynomial by its vanishing Taylor coefficients. The lower bounds concern arbitrary integer arrays, not the smaller promised binary prime-window family.
+
+## Same starting wheel, using a 3-by-4 board
+
+    a=0,1,0,2,1; primes 947539,947561,947579,947603,947621; target 10
+    a=0,1,1,0,2; primes 707299,707321,707341,707359,707383; target 00
+
+Set b_i=i−a_i for i=0,…,4, and p_i=p_0+2(10i+a_i). The three shadows still agree. Both starts are congruent modulo 30030; this is a shared **starting** phase, not identical small-prime residues at all positions. The two intervals were trial-divided through their respective square roots.
