@@ -19,3 +19,13 @@ For even c=4 the baseline is 4. A multiplicity rebate of at most 1 suffices to v
 This was independently replayed against the full odd-profile Burnside sum at every eligible n through 55. Pairs (n,U_n mod 8):
 
 5:3, 7:1, 8:6, 9:3, 10:6, 11:1, 12:2, 13:7, 14:3, 15:5, 16:4, 17:3, 18:3, 19:1, 20:4, 21:3, 22:1, 23:1, 24:4, 25:7, 26:2, 27:5, 28:2, 29:7, 30:4, 31:1, 32:0, 33:3, 34:0, 35:1, 36:2, 37:7, 38:5, 39:1, 40:0, 41:3, 42:2, 43:1, 44:6, 45:3, 46:3, 47:1, 48:0, 49:7, 50:6, 51:1, 52:4, 53:3, 54:1, 55:1.
+
+## Even n: eliminate the pair sum entirely
+
+Put F=phi(n)/2, and retain D from above. If 4|n, then U_n ≡ (n−1)F+4D mod 8. If n=2m with m odd, then U_n ≡ n P/2−F+4D mod 8, where P=product_{odd primes p|m}(1−chi_4(p)) and chi_4 is the quadratic character mod 4. In particular P=0 if any prime factor is 1 mod 4, and otherwise P=2^omega(m). Thus on the even rail three bits are read entirely from prime factors.
+
+Indeed, r(n−r) ≡ nr−1 mod 8. If 4|n, nr≡n for odd r. Otherwise the representative range consists of odd r<m coprime to m. The sum of these r is, by Möbius inversion,
+   
+    S = sum_{d|m} mu(d)d ((m/d−1)/2)^2.
+
+Modulo 4, each squared factor is 1 if m/d≡3 mod 4 and 0 otherwise, and d may be replaced by chi_4(d). Expanding the indicator gives S ≡ (sum_{d|m} mu(d)chi_4(d) − chi_4(m) sum_{d|m}mu(d))/2 = P/2 mod 4. The indicator expansion is performed over integers before reducing (not division by 2 in Z/4). As n is even, this determines nS mod 8. The factor-only formula was checked against the independent replay listed above.
