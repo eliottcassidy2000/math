@@ -31,3 +31,17 @@ For an odd-period 0/1 template of period m and density θ, use all nontrivial Fo
  L\,[\theta+(1-2\theta)\theta']+O_{K,m}(L^{\beta_*})
 \]
 for \(m\ge5\), where β_* is the maximum above among nontrivial characters (and the log bound applies when m=3). This follows by writing mismatch as \(u+v-2uv\), expanding only the periodic template, and keeping the tape's unweighted sum exact. In particular the deterministic mismatch floor is \(\min(\theta,1-\theta)L-O_{K,m}(L^{\beta_*})\). For K≥1 a constant tape attains the leading minority density. These are common-origin Fourier and mismatch results, not the corresponding optimal exponent for sums of independently shifted masks.
+
+
+## A sharp obstruction to a period-uniform saving
+
+Let \(m=2^d-1\) with \(d\ge3\) and \(\zeta=e^{2\pi i/m}\). The doubling order is exactly d, since \(0<2^j-1<m\) for \(0<j<d\). In this orbit the only factor below modulus one is the last:
+\[
+ |1+\zeta^{2^{d-1}}|=2\sin(\pi/(2m)).
+\]
+The earlier phases are at most \(2^{d-2}/m<1/3\). Since the full product is one, the extremal product is the reciprocal of that last factor. Thus
+\[
+ \beta(\zeta)=-\frac{\log_2(2\sin(\pi/(2(2^d-1))))}{d}
+ =1-\frac{\log_2\pi}{d}+O(2^{-d}/d).
+\]
+There is therefore **no period-uniform power saving**, already for one mask, as the Mersenne odd periods grow. Unlike Zsigmondy's primitive-divisor question, the decisive feature here is the exact doubling orbit and the one phase approaching \(-1\); no claim about primitive prime divisors is required.
