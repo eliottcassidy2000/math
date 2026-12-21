@@ -17,3 +17,22 @@ The same no-fixed-collar argument applies to any odd prime block length p≥5 fo
 With `l` fixed left labels and `c` fixed right labels, the depth is N=5r+l+c−1 and the addresses are l+2 mod 5. Both 0 and N remain outside the marked interval. If l+c−1 is nonzero mod 5, the same one-bit construction fails. Otherwise choose two binary powers with opposite residues avoiding l+2 mod 5. If l+2 is zero mod 5, either nonzero opposite pair works. The two proper nonempty submasks then miss the marked residue, and the empty and full submasks are outside the interval. Thus no fixed two-ended collar works either.
 
 For any fixed width, the entire adaptive zero-collared family passes a common prime wheel: take the drift divisible by the odd primes up to twice the number of sites. Its common offset union consists of at most two values mod each such prime; larger primes cannot be exhausted by the union. Dickson would realize each tape separately on consecutive primes with the same chosen starting phase, after assigning separate guards to its skipped sites. This is conditional, not a finite prime census.
+
+## Exact shortest collar and sparse failures
+
+The earlier mod-4 prescription was a sufficient budget, not always the shortest padding. Set N=5r−1 and record the multiset of the residues modulo 5 of the set-bit powers of N. Appending nothing fails **exactly** for the following multisets:
+```
+{4}       : needs two appended zeros
+{1,3}     : needs one
+{1,4,4}   : needs one
+{3,3,3}   : needs one
+```
+At these three tested lengths c=0,1,2, any submask of residue 2 is automatically an eligible mark: N+c minus that submask is respectively 2,3,4 modulo 5 and hence at least c+2. In particular it cannot hit the appended suffix.
+
+Four nonzero residues always have all residues among their subset sums: adjoining a nonzero residue enlarges any proper nonempty subset of the prime cyclic group by at least one. For at most three powers, enumerate multisets of {1,2,3,4} with sum 4 modulo 5; those lacking subset residue 2 are exactly the four displayed. When N is odd in a failing case, its low set bit is the only trailing one (the residue-2 bit is absent), so adding one immediately supplies residue 2. When N is even, adding one adds residue 1 to the multiset; this repairs every failing set except {4}. In the latter case N is a power of two congruent to 4 mod 5, so N+2 supplies the required bit.
+
+Below 2^(4k), each class of binary powers occurs k times. Thus the exact number of widths needing any padding (indexed by 5r−1<2^(4k)) is
+```
+k + k^2 + k*binom(k,2) + binom(k,3),
+```
+and exactly k need two zeros. The fixed append length therefore fails infinitely often, but zero padding by itself succeeds at a density-one set of widths.
