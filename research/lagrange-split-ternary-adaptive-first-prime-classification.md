@@ -1,0 +1,13 @@
+# Exactly four first probes work for the two-read split ternary decoder
+
+[Two adaptive odd-prime order valuations](https://github.com/eliottcassidy2000/math/blob/b780b67731a75433a3e12de96c085f5a4fc25adf/research/heraclitus-split-ternary-adaptive-two-odd-prime-reads.md) determine the starting height T without the stopping rung. The permissible first primes for this worst-case budget are exactly **3, 5, 7, 31**.
+
+The [terminal order table](https://github.com/eliottcassidy2000/math/blob/47d4829ab845683e70ea7c9fb00f1de40e82a836/research/shannon-split-ternary-terminal-group-order-cubic-law.md) gives a divisibility chain. Thus a valuation fiber is an interval of consecutive heights. One more prime valuation is injective on that fiber if and only if the prime divides **every successive ratio** in the fiber. In particular two coprime odd ratios in one fiber prohibit every second query, even if it depends on the first answer.
+
+Let d be the order of 2 modulo the first prime. Below, M_n=2^n−1; powers of 2 can be ignored.
+* d=2 or 3: the prime divides every even→odd ratio, which is the order of a completed square with both axes of rank at least 3. First-read fibers have at most two heights; a suitable divisor of a tied ratio resolves them.
+* d=4: every square of rank at least 4 supplies the prime. The earlier rank-three squares are isolated missed steps, because their adjacent odd→even steps have ratio with odd part M_4. Thus again all fibers have at most two heights.
+* d=5: the first fiber consists exactly of T=1,…,7, before the first ratio containing M_5, at 7→8. Every ratio inside that initial interval is divisible by 3: they use M_4 or squares of rank 3 or 4. Query 3 on this fiber. After this interval, rank-four squares can give isolated missed transitions, but every intervening odd→even step in that band has odd ratio M_5. Subsequent even→odd ratios already have squares of rank at least 5. Thus all later fibers have size at most two.
+* d≥6: the initial fiber contains T=1,…,8, because no terminal factor in that interval contains a linear rank beyond 5. The successive ratios at 1→2 and 7→8 have odd parts M_4=15 and M_5=31, respectively. They are coprime, so there is no possible common second prime on that fiber. It is irrelevant whether the fixed initial valuation itself is zero, since the fixed companion adds the same constant to all heights.
+
+For an odd prime d=1 is impossible, and orders 2,3,4,5 are realized only by 3,7,5,31 respectively, by the factorizations of the tiny M_n. This proves both necessity and sufficiency. It uses only divisibility of known terminal orders and gives a query bound, not a statement about obtaining the terminal group or predicting general tower stabilization.
