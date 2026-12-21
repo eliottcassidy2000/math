@@ -32,3 +32,11 @@ The formula was checked on all simple graphs with 1 through 5 labeled vertices a
 * The old degree-2/degree-3 Moore examples now have an exact distinction here: C5 has one unmatched vertex in a maximum matching, while Petersen has none. This is a transfer of the matching invariant, not of the Moore extremality theorem.
 
 A short raw bank can spend the remaining read budget on the incoming integer height, as suggested by the [fixed-predecessor obstruction](https://github.com/eliottcassidy2000/math/blob/b572c176a252b7fb0df672a113bbe9e03d55e1ef/research/cauchy-gilbreath-fixed-small-predecessor-and-unbounded-silent-edge.md). The present formula supplies that bank's exact parity guarantee, but no arithmetic lower bound for a growing collar and no uniform reset.
+
+## Robust price after the lane-basis change
+
+Suppose at most f reported transformed **mark bits** are wrong, and the observed ones form T. Put r=max(0,|T|-f) and m=nu(G[T]). The exact minimum compatible driver count is
+
+    max(ceil(r/2), r-m).
+
+Indeed the cost already proved is monotone, so one can drop observed ones rather than add any new ones, and take exactly r survivors. No r-vertex induced subgraph of T has matching size greater than min(m,floor(r/2)). This limit is attained: keep the endpoints of that many edges from a maximum matching of G[T], and fill the remaining slots from T. With announced erasures, take T only from the nonerased reports; a minimizing completion sets all erased marks to zero. The same expression then covers f additional wrong nonerased mark bits. These are faults after the basis change, not physical raw-gap flips: one such raw error can affect many transformed marks through a Pascal incidence column. This is the precise separation from [the shared raw-comparison fault budget](https://github.com/eliottcassidy2000/math/blob/43c15d3d31ad59f40fcd8081c0af3901f8854174/research/gauss-gilbreath-shared-driver-windows-adaptive-erasure-transition.md).
