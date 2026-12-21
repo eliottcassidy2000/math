@@ -40,3 +40,34 @@ for(const p of [2,3,5,7,11,13])
 ```
 
 The search first looked for the crown in the four-emission local transfer; it then synchronized the three suffixes until they agreed in physical offset, target continuation, and full terminal state. Here the three local suffixes already have equal half-span 16 after four steps. A common continuation `36` erases the remaining state difference and emits `11` on all nine corners.
+
+## Full matrix, with zero rows and columns removed
+
+Enumerate all wheel-legal words of lengths four and six at the indicated half-spans. Keep entries that read `111111` and end at `(6,3,2,2)`. The nonzero rows are `3245,3263,3623,5423` and nonzero columns are `435436,453436,615436,633436`, in that order. The rows read `1101,1110,0011,1111`, giving exactly 12 tapes. This full matrix has two identical columns and a unit 3-minor (rows 1,2,4, columns 1,3,4), so its nonzero Smith factors are all 1. The determinant-two minor disproves total unimodularity, but does not itself give torsion in the cokernel of the entire matrix. The extra prefix and suffix also visit only points within the same 14-site envelope; a prime-phase filter preserving that envelope does not remove the extra row or column.
+
+For reproducibility append the following to the literal replay:
+
+```js
+function legal(a,b,k){
+ const out=[];
+ function go(t,w){
+  if(w.length===k){if(t===b)out.push(w);return;}
+  if(b-t<k-w.length||b-t>6*(k-w.length))return;
+  for(let g=1;g<=6;g++)if([3,5,7,11].every(p=>(271+2*(t+g))%p))go(t+g,w+g);
+ }
+ go(a,"");return out;
+}
+function hit(w){
+ let E=[],v="";
+ for(let g of [...w].map(Number)){
+  let L=[g];for(const e of E)L.push(g=Math.abs(g-e));
+  if(L.length===5)v+=L.pop();E=L;
+ }
+ return v==="111111"&&E.join()==="6,3,2,2";
+}
+const left=legal(0,14,4),right=legal(14,39,6);
+const A=left.filter(a=>right.some(b=>hit(a+b))),B=right.filter(b=>left.some(a=>hit(a+b)));
+if(A.join()!=="3245,3263,3623,5423"||B.join()!=="435436,453436,615436,633436"||
+ A.map(a=>B.map(b=>Number(hit(a+b))).join("")).join()!=="1101,1110,0011,1111")
+ throw Error("full fiber");
+```
