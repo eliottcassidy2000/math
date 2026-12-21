@@ -63,3 +63,9 @@ if(systematic(4)!==0||systematic(5)!==23)throw Error("depth");
 ```
 
 The six raw labels are genuinely realized on the verified prime fibre, so this counts the decoder's hidden input space, not just a formal superset. It does not recover the original prime magnitudes or make a statement about the infinite Gilbreath wall.
+
+## Mixed fault: one lie plus one announced erasure
+
+The full six-bit raw target needs exactly **eleven** reads, fixed or adaptive. An initial erased answer leaves the arbitrary-query ten-read lower bound for one lie. To attain it, retain the six raw cells and add the five probes (3,7), (3,9), (5,6), (5,7), (5,8), whose masks are 15,60,25,51,38. Dropping the last gives a distance-three systematic ten-bank: its four-bit syndrome columns have distinct values and each has weight at least two. The XOR of those ten reports is precisely mask 38 (after subtracting the known affine offsets). The fifth check is therefore a separate physical realization of the overall parity check. It extends distance three to distance four. Distance four corrects one lie plus one announced erasure, since deleting one position leaves distance at least three.
+
+No systematic eleven-report bank can stop before depth five: puncture one of its nonbase reports and obtain a systematic ten-report distance-three bank, already proved impossible through depth four. Thus **depth five is sharp for both optimal systematic budgets**. This mixed-fault argument concerns the hidden six-bit raw target rather than the three-bit output budgets, and uses no depth-13 or later report.
