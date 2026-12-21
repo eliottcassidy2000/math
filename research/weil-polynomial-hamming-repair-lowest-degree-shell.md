@@ -1,0 +1,21 @@
+# The first editable polynomial shell is degree three
+
+[Shannon's polynomial-shell bank](https://github.com/eliottcassidy2000/math/blob/7613eda169df2743746e7c581791cd5631059484/research/shannon-hamming-deficit-two-polynomial-degree-shell-local-repair.md) repairs the missing-two defect in the top degree shell. When choosing the linear message-to-center labeling, one can instead repair at **degree three** in every extended Hamming length N=2^r≥16, leaving *every other shell*, including the top, unchanged. Degree three is the earliest possible for a repair in which each changed name stays within **one bit of its own originally labeled center**. The same holds for antipodal classes with unknown sign. This is a restriction on local label-preserving edits, not on relocating a name near a different center, and not on the fewest names if arbitrary relocations are allowed.
+
+## Choose a separated square in the degree-three shell
+
+As in the [dense retained-subset repair](https://github.com/eliottcassidy2000/math/blob/121d569ddabe2f08de86f4d2c7c935826447634c/research/weil-extended-hamming-arbitrary-retained-names-parity-repair.md), the extended Hamming code E contains the affine-function evaluation subcode R, of minimum distance N/2. Choose a weight-four word b in E: take the indicator of any affine plane in the coordinate space F₂^r. This word is outside R since N/2≥8. Pick two independent affine words u,v in R (independent also modulo the all-one word), and extend b,u,v by a fourth independent word z. In the unsigned model take a linear labeling with
+`1↦b, X↦u, X²↦v, X³↦z`.
+In the signed model use these classes in E modulo all-one; the weight-four representative b fixes the initial XOR defect, which can be adjusted to b by choosing representative signs. The quotient also has enough dimension for the extension.
+
+Once the messages 0 and 1 are removed, the XOR defect is b (or its projective class). All four points of the separated square
+`z, z+u, z+v, z+u+v`
+have names of degree exactly three. Assign the four positions of b bijectively to those four words and flip one position in each. Their mutual distances were at least N/2, also projectively; they now stay at least N/2−2. Any mixed old/edited distance loses at most one from at least four. Thus the signed and unsigned decoding distances remain at least three. XOR becomes zero, and even representative changes may be used to avoid any constant signed column, as in the dense repair. With only four edits the physical unsigned pools remain nonconstant.
+
+## Why degrees one and two cannot suffice under these edit rules
+
+The defect has unsigned weight at least four because it is the nonzero codeword assigned to 1. In the signed model it has projective weight at least four for the same reason, taking the shorter representative of the nonzero class. Two degree-one names cannot repair it with one flip per name.
+
+Degree two has exactly four names. To succeed all four must be flipped once, in four distinct positions, and the repair mask has to be exactly the weight-four representative of the defect. But that shell is invariant under adding the message 1: its four words come in two pairs differing by the defect word. With both names in such a pair edited in distinct positions of the defect support, their post-edit distance is two. The same calculation in the signed quotient chooses the closest orientations of each pair first; the positions toggled are orientation-independent. This contradicts the required distance three. Hence degree three is optimal in the one-bit-per-own-center model.
+
+For N=16 the sharp read count is still sixteen by [the deficit-two exclusion at fifteen](https://github.com/eliottcassidy2000/math/blob/65421a0c3077cd0b12862591279089f4f10f7a7f/research/weil-even-pool-hamming-deficit-two-hole-obstruction.md). The polynomial labels are the same set of names; this result changes the embedding and which shell carries the repair. It does not change any LFSR update rule or identify these shell labels with temporal Rule-90 packets. The two forbidden distance-two pairs are a local overlap obstruction, closer to [interacting gauge trades](https://github.com/eliottcassidy2000/math/blob/1f4143102c9a643a177e48789593001349d5aeb5/research/euler-two-simultaneous-illegal-cubic-trades.md) than to a failure of the global label count.
