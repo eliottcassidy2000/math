@@ -45,9 +45,10 @@ First N+1 half-gaps from 3. Each entry gives fixed minimum query rank; the integ
 | 8 | 36 | 13 | 28 | 28 | 34 | 34 | 34 |
 | 12 | 78 | 31 | 64 | 66 | 74 | 76 | 76 |
 | 16 | 136 | 49 | 116 | 118 | 128 | 132 | 132 |
+| 24 | 300 | 103 | 270 | 274 | 292 | 296 | 296 |
 | 94 | 4465 | 987 | — | 4356 | 4374 | — | 4448 |
 
-At depth 4 all 1024 binary sign tapes and all translations independently confirm the computed stabilizer ranks (apex,wall) for moduli 4,8,16,32,64: (1,3),(5,8),(6,8),(6,8),(6,8). At depth 12 the new cubic top matrix adds 31 apex constraints and the next linear stage adds 2; at depth 16 these are 61 and 6. The new top matrix adds *zero* for the whole wall at depths 4,8,12,16; the new wall constraints at 12 and 16 are instead 2 and 4 from the next linear stage. Thus a joint wall can be more efficient than repeating an apex analysis at each depth.
+At depth 4 all 1024 binary sign tapes and all translations independently confirm the computed stabilizer ranks (apex,wall) for moduli 4,8,16,32,64: (1,3),(5,8),(6,8),(6,8),(6,8). At depth 12 the new cubic top matrix adds 31 apex constraints and the next linear stage adds 2; at depth 16 these are 61 and 6. The new top matrix adds *zero* for the whole wall at depths 4,8,12,16,24; the new wall constraints at 12, 16, and 24 are instead 2, 4, and 4 from the next linear stage. At depth 24 the two separate implementations (coefficient enumeration and highest-degree signatures plus direct low-degree evaluations) agree, with 156 and 11 new apex constraints. Thus a joint wall can be more efficient than repeating an apex analysis at each depth.
 
 Integer-only examples: N=64 gives (2003,2065) out of 2080; N=128 gives (8104,8230) out of 8256; N=256 gives (32599,32853) out of 32896; N=1024 gives (523651,524673) out of 524800. At N=94 exactly 9 dead gates and 100 unpinned internal row-run phases make the 109 apex gauge bits; reading the full wall leaves only 8 unpinned phases plus the 9 dead bits.
 
