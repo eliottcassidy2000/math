@@ -62,3 +62,12 @@ in the unit factor of the third abelianization. This also determines the mixed-s
 ## Boundary e=1: one more genuine split on the p-rail
 
 The normalizer calculation of J is also valid for e=1: the p-part of f is trivial, D is still odd, and Ω acts on D by θ as before. Hence J_ab has no p-part at all. The second-stage center is now the cyclic group C=U(Z/p^T)≅C_(p^(T−1))×C_(p−1), and the shear bank Hom(J_ab,C) lands entirely in C_(p−1). The two primary pieces of the characteristic center are independently acted on. In particular the ordinary third step has an actual direct factor Aut(C_(p^(T−1))); for T≥2 it is U(Z/p^(T−1)), and for T=1 it is trivial. The other direct factor is Aut(C_(p−1)×J). Its center cannot contribute a p-element: the projection to Aut(J) has centerless target, the shear bank has exponent dividing p−1, and the scalar group Aut(C_(p−1)) has order φ(p−1)<p. Thus the third center has p-part C_(p^max(T−2,0)). The p-rail has lost a digit for T≥2 without creating a mixed p-shear here, unlike the e≥2 case. This does not constrain non-p-center bits or the appearance of new p-characters at later steps.
+
+## Literal Pythagorean chart for the mixed read
+
+For t divisible by p, the ordinary Pythagorean triple parametrization gives a hypotenuse/leg ratio u=(1+t²)/(1−t²) congruent to 1. In the half-angle coordinate X=(u−1)/(u+1) this is X=t². Its mixed shear read in this group is exactly
+```
+(u−1) f = 2X f(a)/(1−X)   on each abelian input a,
+         = 2t² f(a)/(1−t²).
+```
+Since the denominators and 2 are units, the vanishing test at depth j is exactly 2v_p(t)+v_p(f(a))≥j, with valuations capped at the relevant modulus. For a general principal unit it is v_p(X)+v_p(f(a))≥j. Thus the Pythagorean square genuinely doubles the depth towards a protected shear layer, and the fourth read enters as the second factor of a mixed product; a single triangle by itself cannot tell which shears vanish. This does not turn triangle composition into an automorphism-tower iteration, and the direct normalizer calculation above applies to all units, not only the Pythagorean ones.
