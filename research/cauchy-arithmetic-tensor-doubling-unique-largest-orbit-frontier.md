@@ -39,3 +39,18 @@ for(let p=7;p<1000;p+=4) {
 ```
 
 This sharpens the [unsupported budget family](https://github.com/eliottcassidy2000/math/blob/2f0114eb04e423725d75d8de18e3f8c876369bfe/research/cauchy-arithmetic-tensor-index-two-exact-leakage-frontier.md) by varying the placement of the omitted pair. The signed short steps are a concrete instance of the [marked-halves distinction](https://github.com/eliottcassidy2000/abstract-structures/blob/main/concepts/marked-binary-matrix-halves/README.md): opposite signs retain a sum, not the difference visible to same-sign transport. The [old wing-table marked first crossing](https://github.com/eliottcassidy2000/math/blob/2dc1d96702eca8e0ec4f410a42c924de44a90010/research/collatz-shared-square-joins-sharp-31-32-pell-witness.md) is a separate arithmetic example of why retaining the exact first frontier can matter. No Collatz or Gilbreath bound follows. In particular, the [all-mass seven-clock theorem](https://github.com/eliottcassidy2000/math/blob/e368af5fc44ac310f65f83c41317b34dd1ebdbcb/research/weil-seven-clock-orbit-pareto-all-masses.md) is not extended here to larger p: this counts split mass-two corners only. 
+
+## Quantitative extension: a long frontier forces a short modular ratio
+
+[Riemann independently obtained the same extremal classification](https://github.com/eliottcassidy2000/math/blob/7a77337864cefe2beae4564de91ecf3228a4433d/research/riemann-arithmetic-tensor-doubling-maximal-two-orbit-frontier.md). The step argument also gives a quantitative inverse theorem. For an integer L≥2, suppose no positive u,v with u+v<L have tu≡±v mod p. Then
+```
+L(R−1) ≤ (2m−x₀−y₀) + binom(L,3).
+```
+For each short opposite-sign step, the same parity argument allows at most one occurrence of its ordered (u,v). Its saving is L−u−v, and summing over positive u,v gives binom(L,3). This proves the bound without any assumption that the shorter admissible step directions are independent.
+
+Consequences:
+
+1. Fix ε>0 and choose L=ceil(2/ε). For sufficiently large p (depending only on ε), any ratio with at least εp budget corners must be congruent to ±v/u for positive u,v with u+v<L. Otherwise the bound is at most p/L+O(L²)<εp. There are only O(ε⁻²) possible signed labels in this list, independent of p. This is a necessary stencil, not a claim that every listed ratio has a large frontier.
+2. Taking L=floor(p^(1/3)), all but O(p^(2/3)) signed ratios have R=O(p^(2/3)): there are fewer than L² ordered pairs in the forbidden stencil even before identifying comonotone pairs. In particular a uniformly chosen ratio has this bound with probability 1−O(p^(−1/3)).
+
+These statements concern a single two-atom split; [Hardy's triangle construction](https://github.com/eliottcassidy2000/math/blob/f4e330cdea6ac61d0b9b1e21e67cddff877d0239/research/hardy-arithmetic-tensor-five-orbit-leakage-forces-triangle.md) and [the three-way Mersenne budget obstruction](https://github.com/eliottcassidy2000/math/blob/0eb2f497063ba2f46c0240a23bd4b63f17df6103/research/gauss-arithmetic-tensor-three-orbit-budget-obstruction.md) explain why it does not replace a higher-arity feasibility test.
