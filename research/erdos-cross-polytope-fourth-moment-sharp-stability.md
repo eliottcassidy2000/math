@@ -1,0 +1,13 @@
+# Sharp fourth-moment stability of the 40-contact cross-polytope shell
+
+The [AIRR cross-polytope paper](https://airr.science/papers/ARR-2026-7EWFZHEYKJ8HXA69/) supplies an equality configuration; we use the configuration only. Normalize its contacts onto the Euclidean unit sphere S³. The three classes are A: the eight signed axes; B: the twenty-four signed pair directions (nonzero coordinates ±1/√2); C: the eight half-signs with product +1. [Graph-only reconstruction](erdos-dec21-paper-digest-triangle-certificates.md) recovers these classes and the parity restriction. [Riemann's exact zero-error theorem](https://github.com/eliottcassidy2000/math/blob/02bf1414fa18573c03e542b438b752926020f20d/research/riemann-cross-polytope-tangent-fixture-unique-design-weights.md) shows that a nonnegative spherical 4-design weighting puts equal mass on B and no mass elsewhere. Here is the sharp approximate analogue.
+
+Let a and c be the total masses on A and C of a probability weighting; assume a,c≥0 and a+c≤1. Its error is the largest absolute error relative to uniform spherical measure among individual coordinate monomials of total degree at most four. The **least possible error for these prescribed masses** is
+
+    (1/16) max(c, |2a−c|).
+
+Indeed x₁x₂x₃x₄ gives the lower bound c/16 with no symmetry assumption. Also the sum of the errors on the four pure fourth powers is a/2−c/4, because Σ xᵢ⁴ is 1, 1/2, 1/4 on A,B,C and has uniform expectation 1/2. Some pure fourth power has error at least |2a−c|/16.
+
+Give each class its prescribed mass uniformly. Invariance under coordinate permutations and even sign changes kills every tested monomial except those with all four exponents odd or all even. The degree-two terms xᵢ² already agree with the uniform sphere by permutation symmetry and Σ xᵢ²=1. The pure fourth error is (2a−c)/16 for each i, and the error on xᵢ²xⱼ² is its negative divided by three (expand (Σxᵢ²)² and use the coordinate symmetry). Finally the all-odd term is exactly c/16. This proves attainment for every admissible pair.
+
+Consequently, an error tolerance ε permits at most **min(1,32ε)** mass outside the signed pair directions. The linear regime is sharp by a=c=16ε. Once ε≥1/32, taking a=c=1/2 attains total mass one outside B. For a reflected shell the sign of the all-odd moment reverses but the same bound holds. The test concerns individual moments in the specified coordinates, not a norm on all polynomials or a stability bound on unrestricted translative packings. It is a concrete example of assigning both an odd parity mark and an even budget on one common weighted object.
