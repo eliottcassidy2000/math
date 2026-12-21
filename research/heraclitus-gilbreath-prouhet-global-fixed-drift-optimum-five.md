@@ -48,7 +48,19 @@ for(const v of [1,2,4]){
  }
 }
 if(integral*1000n<=5043n*3n*S*BigInt(Q0)||variation>=56n*3n*S)throw Error("large-drift certificate");
-undefined
+const P=Array.from({length:1118},(_,i)=>i+5).filter(n=>Array.from({length:Math.floor(Math.sqrt(n))-1},(_,i)=>i+2).every(p=>n%p));
+const B=[];
+function go(i,n,num,den){
+ B.push(n);
+ for(let j=i;j<P.length;j++){
+  const p=P[j];if(num*(p-1)>=560*den) break;
+  for(let power=p,fac=p-1;num*fac<560*den;power*=p,fac*=p)go(j+1,n*power,num*fac,2*den);
+ }
+}
+for(let p3=1;p3<560;p3*=3){
+ if(p3<280)go(0,p3,p3,1);
+ for(let p2=2,f=1;p3*f<560;p2*=2,f*=2)go(0,p2*p3,p3*f,2);
+}
 if(B.length!==2670||new Set(B).size!==2670||Math.max(...B)!==30030)throw Error("factor enumeration");
 let count=0;
 for(const M of B)if(M>=3){
