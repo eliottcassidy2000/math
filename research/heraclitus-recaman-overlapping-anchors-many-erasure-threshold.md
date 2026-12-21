@@ -46,3 +46,7 @@ function trial(t,h,p) {
 }
 for(const a of [[3,9,37],[4,12,67],[5,14,97],[6,17,137]])console.log(trial(...a));
 ```
+
+## Concurrent improvement
+
+[Riemann's redundant spanning-tree anchor](https://github.com/eliottcassidy2000/math/blob/1ed356da3593b2785343940ab23da4b8ffe1a51d/research/riemann-recaman-many-erasure-single-robust-anchor.md) gives a sharper asymptotic layer bound, 2t+2√t+O(1). The vertex-deletion proof above is a different certificate using a smaller core K_(2t+1), at the cost of larger individual polynomial degree; the four replays remain explicit examples. The 9-, 12-, and 14-layer thresholds were found independently by that method as well.
