@@ -31,3 +31,14 @@ log M ≥ X + (1−2/d)(Y−X) + o(n)
       = (1−2/[d(d+1)]) n/d + o(n).
 ```
 When the full raw period is present, both bit transitions occur, so the maximum half-gap in this carrier is M+c. Hence a long conditional run built *this way* demands exponentially growing maximum half-gaps in its run length at fixed depth. This does not rule out a different construction under a fixed cap, does not bound actual-prime bulk runs outside the two-shore model, and does not concern the leading column.
+
+
+## Stronger non-dyadic bound: every small prime is forced
+
+If d is **not** a power of two, put P=next power of two strictly above d, so d>P/2. Then all odd primes p≤floor(n/d) divide M. Indeed for a prime p not dividing M each of the two forbidden index classes now has at least d occurrences. As before, p dividing c gives an immediate collision, and otherwise avoiding a collision requires d consecutive phase values all zero in one p-step class and d consecutive phase values all one in the other. Since odd p permutes the P phases, each such set has d distinct phases in the *same* cyclic tape. They would have to be disjoint, impossible because 2d>P. Thus the finite primorial obstruction in non-dyadic depth gives the stronger asymptotic log M≥n/d+o(n) at fixed d. The signed-class exemption is genuinely a dyadic case: only there can the two forced phase sets fill complementary halves exactly.
+
+One can see the coarse all-depth bound directly without a period argument. For odd p the difference with step p satisfies
+```
+(1+E^p)^d b = (1+E+...+E^(p−1))^d D^d b = 1
+```
+over F2 wherever the stencil lies inside the finite tape. Thus d+1 successive visits to either forbidden index class cannot be monochromatic, at every depth. The dyadic signed-class result and the non-dyadic disjointness result identify what happens at the sharper threshold of d visits.
