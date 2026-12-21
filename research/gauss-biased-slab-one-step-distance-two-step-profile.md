@@ -31,3 +31,20 @@ The degree-two zonal kernel is the centered radial polynomial h(k)=(k−m/2)^2�
 The rest is o(1/m) in L¹ by the preceding L² estimates. The normal limit of Z under pi and uniform integrability of Z² give m TV_2→E|Z²−1|/8=phi(1)/2. Uniform integrability follows, for example, from the standard fourth moment bound for a hypergeometric law, or directly from convergence of second moments to that of the limit. On the opposition quotient only even layers contribute; the degree-two term and the uniform folded comparison are unchanged.
 
 In particular the sharp crossover for the operator norm need not be a mixing-time crossover from a known slab site. This is an exact artificial matching model, not a model assumption about the prime-gap array.
+
+## The actual two-step crossover is at |q| of order m^(-3/4)
+
+Hardy's [independent fair-case TV result](hardy-balanced-slab-matching-refresh-exact-tv.md) includes every fixed number of steps. In the biased walk the two-step conclusion changes on a different scale from the worst-observable spectral crossover.
+
+The proof above controls the same tails uniformly on |q|<=C m^(-1/2). Indeed the comparison with a_r now gives a factor <=C_2 exp(C_2 sqrt(r)), since (4rm q²)^t/(2t)! <=(4C²r)^t/(2t)!; similarly for the odd layers. The geometric decay of U_r up to m/4 and exponential decay thereafter absorb that subexponential factor, even multiplied by any fixed power of r. Thus the degree>=4 even remainder has L² norm O(m^(-2)); the degree>=3 odd remainder has squared norm O(m q^4 U_1)=O(m^(-3)). Drop neither of degrees one and two. Their exact radial likelihood contributions at two steps are
+
+    q² sqrt(2m−1) Z
+    + D_2 [q²+(1−q²)/(2m)]² (Z²−1)/[2(m−1)].
+
+Indeed sigma_m²/h(m)=1/[2(m−1)], and D_2=m(2m−3). The linear identity follows from D_1=2m−1 and h_1(m)=m/2.
+
+Consequently at q=κ m^(-3/4),
+
+    m TV_2 → (1/2) E | sqrt(2) κ² G + (G²−1)/4 |,   G∼N(0,1).
+
+On the opposition quotient at the same scale the linear term is absent and the limit remains phi(1)/2. This is a continuous two-mode mixing crossover at m^(-3/4), not Euclid's m^(-1) worst-observable crossover. At q=κ m^(-1/2) with κ nonzero, the full TV is asymptotic to κ²/sqrt(pi m). On the quotient the degree-two term still leads, and m TV_2 tends to (1+2κ²)² phi(1)/2. The joint use of G and G²−1 is necessary: they are functions of the same physical overlap.
