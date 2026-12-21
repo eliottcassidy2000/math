@@ -28,3 +28,12 @@ The [ATLAS Rudvalis data](https://brauer.maths.qmul.ac.uk/Atlas/v3/spor/Ru/) giv
     (2.Ru *_{C2} C4)  →  Ru × C2  →  Ru.
 
 The marked pointwise group of C4 is C2, so this is exactly depth two. The seed is directly indecomposable: if it splits, L, as stable perfect residual, has its simple central quotient in one factor, and the other factor is nilpotent and centralizes L. Since U=C4 is abelian and the whole seed equals LU, the other factor must be a central direct factor complementary to a subgroup of C4 containing D=C2. There is no nontrivial such complement. Thus central gluing really changes the first reverse step, but the mark is erased at the very next step. Unlike the Recamán tournament equality gate, this first-step mark is not a retained history register. The acceptance problem for arbitrary nonsimple complete terminals remains open here.
+
+
+## Sharp two-step limit for directly indecomposable Rudvalis arrivals
+
+Independently, [Littlewood](https://github.com/eliottcassidy2000/math/blob/bec38610eba7ec9014703189bde3d00c3c4edfdc/research/littlewood-aut-all-complete-simple-terminal-basins-decidable.md) obtained the general decidability criterion and a Conway cover example. For Rudvalis the two-step bound above is sharp, with a complete list of directly indecomposable precursors:
+
+    Ru,  2.Ru,  2.Ru *_{C2} C4.
+
+In the basin B is cyclic. Since Inn(U) fixes the central D pointwise and embeds in B, Inn(U) is cyclic, so U is abelian. With D trivial the product splits unless U=1. With D of order two, choose a cyclic coordinate of least exponent a among the nonzero coordinates of the marked involution in the Sylow 2-factor of U. An invertible shear from this coordinate to any other active coordinate of exponent b≥a sends its generator to itself plus 2^(b−a) times the other generator. It therefore adds precisely the other coordinate's involution to the mark. Clearing each active coordinate other than the pivot concentrates the mark in that one factor. All remaining coordinates, including all odd factors, now split off the seed. Direct indecomposability forces U=C_(2^a). Its involution is fixed by every automorphism, and the cyclic-unit test forces a≤2. These two cases were exhibited above. This argument applies without modification to any complete nonabelian simple terminal with Schur multiplier C2.
