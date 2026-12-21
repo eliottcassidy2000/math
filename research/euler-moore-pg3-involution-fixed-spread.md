@@ -12,3 +12,9 @@ Indeed an invariant two-space splits into eigenparts. At 1+3 there are 57 lines 
 If the scalar is nonsquare, T equips the four-space with an F₄₉-vector-space structure of dimension two. No projective point is fixed. Its invariant two-spaces over F₇ are exactly the F₄₉-lines, forming a spread of 50 projective lines. Therefore any surviving involution fixes 50 exterior vertices, *all in a single spread*. Its fixed graph is either a star or a degree-seven Moore graph (a Hoffman–Singleton graph): size forces degree seven if regular. This does not eliminate either of those options nor assert an involution exists in a compatible assignment.
 
 Combined with the earlier order-seven obstruction, the spread ansatz cannot assume split projective sign changes, any projective transvection, or a 7-group larger than seven. These are restrictions on symmetry of a conditional model, not obstructions to unsymmetrical models.
+
+## The star is excluded by the ambient trace
+
+Let S be the permutation matrix of the involution. Every nonfixed vertex v not adjacent to its partner has exactly one fixed neighbor, by the unique common-neighbor property. Conversely having a fixed neighbor precludes adjacency to its partner by triangle-freeness. Therefore tr(AS) is 3200 minus the number of edges from the 50 fixed vertices to their complement. If the fixed subgraph were a star it would have 49 edges, giving crossing count 2752 and tr(AS)=448.
+
+The integer traces t_+,t_- of S on the 7 and −8 eigenspaces sum to 49, as the constants contribute one to tr S. Then tr(AS)=57+7t_+−8t_-=15t_+−335. The star would give t_+=783/15, impossible. Thus a surviving involution must fix a Hoffman–Singleton graph on its spread of 50 lines. In this case the crossing count is 2500 and the mixed trace is 700, which passes this necessary test. No occurrence is asserted.
