@@ -1,6 +1,6 @@
 # Eight adaptive reads are optimal for two wrong terminal counts
 
-The [nine-read policy](https://github.com/eliottcassidy2000/math/blob/28e2490f931605ad25aee0453e2b5e7897ebdee7/research/heraclitus-chan-pak-two-wrong-terminal-counts-nine-adaptive.md) left an 8–9 gap for the full integral register F(w)=aQ(w)+b floor(w/2)+c_(w mod 2). **Eight is exact** at every reduced chain width n≥218. The fixed optimum remains ten. The policy does not require the integral register to be realized by a terminal tournament. Each report may be wrong by an arbitrary integer amount; the bound is for two wrong reports total, no physical rereads.
+The [nine-read policy](https://github.com/eliottcassidy2000/math/blob/28e2490f931605ad25aee0453e2b5e7897ebdee7/research/heraclitus-chan-pak-two-wrong-terminal-counts-nine-adaptive.md) left an 8–9 gap for the full integral register F(w)=aQ(w)+b floor(w/2)+c_(w mod 2). **Eight is exact** at every reduced chain width n≥86. The fixed optimum remains ten. The policy does not require the integral register to be realized by a terminal tournament. Each report may be wrong by an arbitrary integer amount; the bound is for two wrong reports total, no physical rereads.
 
 The atlas mechanism is the [marked matrix-halves continuation card](https://github.com/eliottcassidy2000/abstract-structures/blob/main/concepts/marked-binary-matrix-halves/README.md): recognize an entire parity continuation function, not just its one current value.
 
@@ -10,7 +10,11 @@ For a width n take w=2^(n−1)+2^j+e with e=0,1 and j=2,…,n−3. In each parit
 
 Enumerate all registers consistent with at least four opening reports by interpolating the fifteen possible four-subsets and rejecting nonintegral solutions. The list has at most fifteen entries. If one fits all six, it is the only candidate. Otherwise at most one candidate D fits five, since two five-match sets intersect in at least four positions. Every other candidate has already used both permitted errors.
 
-A generic query in one parity distinguishes every pair of candidates with distinct functions on that parity. Indeed a nonzero difference of the form aQ+bx+c_e has at most two zeros in that parity's probe pool, by strict concavity or affinity. At most 210 exponents are forbidden for a list of fifteen and only three are already used per parity before the seventh query. The pool has n−4≥214 positions.
+A generic query in one parity distinguishes every pair of candidates with distinct functions on that parity. Indeed a nonzero difference of the form aQ+bx+c_e has at most two zeros in that parity's probe pool, by strict concavity or affinity. There is a smaller bound than excluding two roots per candidate pair. Assign each candidate one four-subset of the opening it matches; the assigned subsets are distinct, since each determines the register. Two candidates with distinct functions on parity e have already consumed one potential zero at every common assigned opening probe of parity e. If their common subset contains all three e-probes, their e-functions are identical and need no separation. Over the full palette of fifteen four-subsets the bound on the number of **unused** forbidden e-probes is therefore
+
+    2·binom(15,2) − 3·binom(10,2) + binom(3,2) = 78.
+
+Each of the three opening probes of that parity belongs to ten four-subsets; the final +3 corrects pairs sharing all three e-probes, which subtract three instead of two but need no exclusion. Any sublist can only lower the sum of nonnegative pair bounds. So the pool of n−4≥82 probes suffices after removing the three used probes.
 
 ## Two final reads
 
@@ -31,10 +35,10 @@ For completeness the [eight-read lower bound](https://github.com/eliottcassidy20
 
 ## Exact replay
 
-The code computes each Q literally from the inversion word, interpolates the integral register by determinants, and checks the policy on 296 sample state/fault combinations (all fault placements for each of eight sampled registers, with nonzero integer offsets). The argument above, not this sample, handles arbitrary offsets.
+The code computes each Q literally from the inversion word, interpolates the integral register by determinants, and checks the policy on 2,368 sample state/fault combinations (all fault placements for each of 64 sampled registers, with nonzero integer offsets). The argument above, not this sample, handles arbitrary offsets.
 
 ```js
-const n=218,B=1n<<BigInt(n-1);
+const n=86,B=1n<<BigInt(n-1);
 function Q(w){let z=0n;for(let j=1;j<n;j++)if((w>>BigInt(j))&1n)
  for(let i=0;i<j;i++)if(!((w>>BigInt(i))&1n))z+=1n<<BigInt(Math.max(0,j-i-2));return z}
 const pool=[[],[]], M=new Map;
@@ -68,7 +72,7 @@ function decode(truth, faults){
  const A=next(ee,group);if(A.length!==1)throw Error("dirty branch");return [A[0].R,8]
 }
 let seed=418;const rng=()=>((seed=(seed*1664525+1013904223)>>>0)%101)-50;
-let max=0,tests=0;for(let i=0;i<8;i++){
+let max=0,tests=0;for(let i=0;i<64;i++){
  const R=Array.from({length:4},()=>BigInt(rng()));
  const Q0=pool[0][0],Q1=pool[1][7];
  for(let a=0;a<=8;a++)for(let b=a+1;b<=9;b++){
