@@ -48,3 +48,38 @@ for(let s=0;s<=3;s++)for(let lies=0;lies<=1;lies++){
 ```
 
 A seven-probe erasure-proof fixed bank is impossible: erasing any one leaves a six-read fixed bank, [which cannot work in this palette](https://github.com/eliottcassidy2000/math/blob/4becf5bf430f2ba14d88a871d007afa57d92ee12/research/littlewood-chan-pak-k4-fixed-seven-adaptive-six.md). Thus one erasure needs at least eight fixed probes but exactly seven adaptive ones. This is a finite classical readout model, not the approximate linear-communication model in Tate or a result on unrestricted Chan–Pak.
+
+## Two silent wrong reports
+
+With two possible wrong reports, the exact adaptive budgets are **13, 14, and 15** for zero, one, and two marked erasures respectively. Keep the same five probes and add one candidate layer for cores needing exactly two lies. The sphere bound now uses `64(1+q+q(q−1)/2)≤2^q`, which fails at q=12. Erasing first adds the allowed erasures. No fixed optimum for two wrong reports is claimed.
+
+Run this after Euler's generator. It independently checks all opening transcripts and erasure patterns, visiting respectively 8,340; 107,174; and 747,158 recursion states, including pruned ones.
+
+```js
+const data={A:[...A].map(([q,b])=>[q,b.toString()]),Q};
+const solve=(data,e,s,budget)=>{
+ const A=new Map(data.A.map(([q,b])=>[q,BigInt(b)])),Q=data.Q,full=(1n<<64n)-1n,probes=[...A],wt=x=>{let k=0;for(;x;x&=x-1n)k++;return k;};let nodes=0;
+ const B=Array.from({length:budget+1},(_,t)=>[1,t+1,1+t+t*(t-1)/2]);
+ function step(S,c){return S.map((a,i)=>(a&c)|((S[i-1]??0n)&~c));}
+ const score=(S,r)=>S.reduce((v,a,i)=>v+wt(a)*B[r][e-i],0);
+ function go(S,U,r,s){
+   nodes++;const u=S.reduce((a,b)=>a|b,0n);if(!(u&(u-1n)))return true;
+   if(r<=s||score(S,r-s)>2**(r-s))return false;
+   const seen=new Set(),L=[];
+   for(const [q,b] of probes){if(U.includes(q))continue;const c=b&u,d=u^c;
+    if(!c||!d)continue;const m=c<d?c:d;if(seen.has(m))continue;seen.add(m);
+    const a=step(S,c),w=step(S,d), p=score(a,r-s-1),v=score(w,r-s-1);
+    if(Math.max(p,v)<=2**(r-s-1))L.push({q,a,w,d:Math.abs(p-v)});}
+   L.sort((a,b)=>a.d-b.d);
+   for(const {q,a,w} of L){const V=[...U,q];if(go(a,V,r-1,s)&&go(w,V,r-1,s)&&(!s||go(S,V,r-1,s-1)))return true;}return false;
+ }
+ const failures=[];for(let em=0;em<1<<Q.length;em++){const er=wt(BigInt(em));if(er>s)continue;const q=Q.filter((_,i)=>!(em>>i&1));for(let t=0;t<1<<q.length;t++){let S=[full,...Array(e).fill(0n)];
+ for(let j=0;j<q.length;j++){let a=A.get(q[j]);S=step(S,t>>j&1?a:full^a);}if(!go(S,Q,budget-Q.length,s-er))failures.push([em,t]);
+ }}
+ return {nodes,failures};
+};
+for(const [s,w] of [[0,8340],[1,107174],[2,747158]]){
+ const a=solve(data,2,s,13+s);
+ if(a.failures.length||a.nodes!==w)throw Error([s,a]);
+}
+```
