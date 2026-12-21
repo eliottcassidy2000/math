@@ -2,13 +2,13 @@
 
 This is a conditional structural calculation on a degree-57 Moore graph, not a proof of its existence or of a weight-76 shadow. The [marked support atlas](https://github.com/eliottcassidy2000/abstract-structures/blob/245f7ab3326c90b2d8a1343afaeebbbab0e1b010/concepts/marked-path-jet-comparison/moore-odd-eigenleg-85-variance-and-triple-cost.md) keeps the support and exact opposite coefficients; the [two-rail Pythagorean plane](https://github.com/eliottcassidy2000/math/blob/7ee891539f783ba93698d2d614e6f37342e5bc87/research/gauss-moore-weight76-integral-rail-plane.md) keeps the exact eigenprojections. The distinction matters: here we certify existence of a lifted eigenvector, not that it remains sparse.
 
-Work in the sum-zero integer lattice W (the Moore order 3250 is a unit at 3 and 5, so there is no constant-direction complication in these congruences). Set B=A+8I and C=7I−A. Then B+C=15I, BC=0, B²=15B, C²=15C. They project, after division by 15, onto the +7 and −8 spaces respectively. Fix p=3 or 5.
+Work in the sum-zero integer lattice W. Set B=A+8I and C=7I−A. Then B+C=15I, BC=0, B²=15B, C²=15C. They project, after division by 15, onto the +7 and −8 spaces respectively. Fix p=3 or 5.
 
 **If a shadow lifts to either named eigenleg modulo p², it lifts to an exact integer eigenvector with that same residue modulo p.** More generally a vector x with Bx≡0 mod p^j, j≥2, is p-adically congruent modulo p^(j−1) to the exact −8 vector x−Bx/15. There is an integer version with the same agreement: write m=15/p, and choose an integer c with cm≡1 mod p^(j−1). Then
 ```
 y = c (m x − Bx/p) = c Cx/p
 ```
-is integral, By=0, and y≡x mod p^(j−1). Swap B and C for the other leg. Any mod-p^j solution with eigenvalue +7 or −8 lies in the sum-zero slice because 57−λ is a unit at p. It can therefore be represented by an exactly sum-zero integer x. This proof is uniform in support and does not reuse the incorrect proposed lift discussed in Slack.
+is integral, By=0, and y≡x mod p^(j−1). Swap B and C for the other leg. Any mod-p^j solution with eigenvalue +7 or −8 lies in the sum-zero slice because applying A²+A−56I=J gives Jx≡(λ²+λ−56)x=0 modulo p^j. In particular at five one cannot divide by the Moore order or the constant eigenvalue gap. It can therefore be represented by an exactly sum-zero integer x. This proof is uniform in support and does not reuse the incorrect proposed lift discussed in Slack.
 
 A second characterization tracks overlap of the two eigenshores. Let L_+=ker C on W_p and L_−=ker B on W_p over the p-adic integers, and use a bar for reduction mod p. Then
 ```
