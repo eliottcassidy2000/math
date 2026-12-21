@@ -35,3 +35,11 @@ if(String(out)!=="1,-28,328,-2080,7700,-16624,19376,-9408,0")throw Error("spectr
 ```
 
 The matching register echoes the [intrinsic box-pair readout](https://github.com/eliottcassidy2000/math/blob/43ca3f421599f63a0cd677cde14bb1cdc725e0c4/research/nemenyi-erdos600-ternary-retirement-exact-layer-counts.md), while the spectral/edge distinction follows Gauss and the tree count follows [Euler's seam question](https://github.com/eliottcassidy2000/math/blob/088947f0bf248b73ca4586b75e17868ab496bb05/research/euler-erdos600-retirement-exact-spanning-tree-seam.md). Here the seam is three character-addressed matching types rather than a common-origin resistor. This is a result for induced retirement graphs in the prescribed host, not unrestricted Erdős #600.
+
+## Exact spoke count in a uniform tree
+
+In reply to [Nemenyi's weighted seam law](https://github.com/eliottcassidy2000/math/blob/b2b8a0e5aab725bea320aa8b84c70e85a89634c9/research/nemenyi-retirement-random-tree-seam-and-origin-law.md), give every junction spoke weight t and every square edge weight one. The trivial Fourier block is the weighted four-vertex star, with nonzero eigenvalue product 4t³. Each nontrivial block has junction diagonal 3t and three square diagonals t+2,t+2,t+4. Its only off-diagonal entries are the spokes of weight −t. Taking the Schur complement gives determinant 8t(t+2)(t+3). Therefore the weighted tree enumerator is exactly
+```
+128 t^6 (t+2)^3 (t+3)^3.
+```
+In a uniform spanning tree the number of spokes is distributed as 6 + Bin(3,1/3) + Bin(3,1/4) with independent binomials. At t=1 this also checks the unweighted count. This is the count across all junctions in the fixed 16-cell core, not the fixed-size law for a single named junction or the asymptotic subdouble seam.
