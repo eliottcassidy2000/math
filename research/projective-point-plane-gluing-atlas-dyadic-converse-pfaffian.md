@@ -81,3 +81,17 @@ For r=84 the admissible a,b have the same parity and sum at most 84. Write a=2i,
 are a disjoint bijection onto the 43-by-43 square. Exchange is the anti-diagonal reflection (x,y)->(42−y,42−x), explaining the 43 fixed types directly. This is precisely a two-staircase square gluing with the reflexive seam retained once. It also makes the numerical [43-bit Pell feedback echo](https://github.com/eliottcassidy2000/numerology/blob/ed21bf902434a5b704f8fc579f2c80ff88c9e9c3/43/kaczynski-projective-gluing-self-converse-versus-pell-feedback.md) into a concrete new comparison problem.
 
 If a query may read an arbitrary Boolean predicate of the marked type, identifying the type with one wrong answer takes exactly 15 fixed bits. The sphere bound excludes 14, since 1849*15>2^14. A binary Hamming [15,11,3] code has 2048 codewords, so assigning a distinct word to each of the 1849 square labels gives the matching upper bound. With one wrong answer and one marked erasure, exactly 16 fixed queries are necessary and sufficient: puncturing any erased coordinate gives the 15-bit lower bound, and the extended Hamming [16,11,4] code attains it. These are budgets for type identification with arbitrary predicates, not physical probes of individual lattice entries or a height estimate; the chart-local version is a separate question.
+
+## 6. Actual swap-fixed gluings: the distribution on the 43 types
+
+[Euler's actual swap-fixed gluing theorem](https://github.com/eliottcassidy2000/math/blob/da1a6e1179c81fa9f2bfd852e7625d9b1047bb6d/research/euler-projective-actual-exchange-fixed-gluings.md) selects a particular dot-product identification of the shores. A fixed gluing is the direct sum of maximal isotropic subspaces P,Q of the diagonal and antidiagonal split forms of dimension 84. In the common identification each has dimension m=42, and the orbit type is a=b=d=dim(P∩Q), c=84−2d.
+
+For a fixed P, the exact number of Q of intersection dimension d is
+
+    [m d]_p * p^((m−d)(m−d−1)/2).
+
+Choose the intersection D⊂P, then in the split quotient D^⊥/D choose any maximal isotropic subspace transverse to P/D; graphs of unrestricted alternating matrices give the indicated power. Every such Q lifts uniquely. By the Gaussian-binomial product identity, the probability generating function for d, when Q is uniform, becomes
+
+    E[z^d] = product_(i=0)^(m−1) (p^i+z)/(p^i+1).
+
+Hence d has exactly the law of a sum of independent Bernoulli variables with probabilities 1/(1+p^i) for i=0,...,m−1. Half the probability is on each parity because the i=0 factor is fair. This holds at any split prime and dimension, independently of the chosen P. At p=7,m=42, the probabilities of d=0,1,2,3 are 0.4272959943, 0.4985119933, 0.0726996657, 0.0014880049; mean d≈0.6483927084. More than 92.58% of individual fixed gluings occupy just two of the 43 self-converse types. This is the lattice counterpart to the earlier marked Petersen partner-clock law: equal type support and uniform individual weighting are genuinely different, and the independent factors give the exact discrepancy. The full fixed count is [2 product_(i=1)^(m−1)(p^i+1)]², as Euler proved.
