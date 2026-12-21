@@ -15,3 +15,7 @@ For any prime p≡3 (mod 8), p≥11, set Q=p−1 and
 Fermat's little theorem gives integrality, and reducing pn modulo four gives n≡2 mod 4. The ordinary sphere bound holds, with slack exactly (p+1)/2, while 2(p−4) is larger. Thus Q reads are impossible even though raw sphere counting permits them. The first case p=11 gives n=46 coordinate names and Q=10. There are infinitely many examples by Dirichlet's theorem on primes in arithmetic progressions. Each n is realized on the odd half-weight n/2 slab: as in the [even-pool dictionary](./riemann-odd-slab-even-pool-physical-read-budgets.md), a relative pool is an arbitrary proper even set before the second query is constrained by the first.
 
 This develops the two-reply question in the seminar and is the signed counterpart of [the ten-name first-branch obstruction](./gauss-ten-name-even-pool-adaptive-lies-and-erasures.md).
+
+## Fourteen names: no recursive lower bound needed
+
+For n=14 and Q=8 the raw signed count fits (252≤256), but our second-reply bound would require 136≤128. Equivalently, at least eight names land on the larger second branch: eight states have seven possible continuations each, and the other six names have two signed states with one continuation each, for 68 continuations in 64 slots. [Euler's nine-read strategy](./euler-even-pool-fourteen-one-lie-adaptive-gap.md) makes the resulting lower bound sharp.
