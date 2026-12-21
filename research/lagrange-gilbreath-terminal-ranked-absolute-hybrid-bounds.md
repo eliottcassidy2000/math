@@ -1,12 +1,12 @@
 # Mixed ranked and absolute guards for the eighth Gilbreath bottom
 
-**FINITE-EXACT bounds.** In the [13-test hybrid model for all eight bottoms](https://github.com/eliottcassidy2000/math/blob/970d2ca1597f4d33362d4d695f14f1d1eeb8f5d5/research/heraclitus-gilbreath-eight-gap-13-ranked-plus-absolute-guards.md), ask only for the eighth bottom to be binary on the same 45 startup prefixes. A guard is either one ranked prime-divisibility check or one absolute composite exclusion. A whole-packet prime test does not cost one in this model. The terminal-only optimum lies **between 9 and 11** under both the capped and pinned conventions.
+**FINITE-EXACT.** In the [13-test hybrid model for all eight bottoms](https://github.com/eliottcassidy2000/math/blob/970d2ca1597f4d33362d4d695f14f1d1eeb8f5d5/research/heraclitus-gilbreath-eight-gap-13-ranked-plus-absolute-guards.md), ask only for the eighth bottom to be binary on the same 45 startup prefixes. A guard is either one ranked prime-divisibility check or one absolute composite exclusion. A whole-packet prime test does not cost one in this model. The terminal-only optimum is **11** under both the capped and pinned conventions. There are 19 optimum banks for the cap and 26 for the pin; the pinned condition admits seven new banks, not a lower cost.
 
 **Upper bound.** Test 3 at ranks 1–7 and forbid 25, 49, 77 and **any one of** 115, 119, 121, 125. Each of these four 11-test banks hits every bad terminal tape, even with the capped endpoint. This translates [the terminal whole-wheel hybrid](https://github.com/eliottcassidy2000/math/blob/7607023b25b21456a2e64856bb44e6b882e9ac16/research/erdos-gilbreath-eight-span-terminal-absolute-and-hybrid-frontier.md) to ranked costs: the eighth *ranked* 3-test is unnecessary. This improves on the terminal-only pure ranked budget of 12.
 
-**Lower bound.** There are 28 pinned bad-tape guard masks with positive integer weights summing to 211, such that a single guard hits masks of combined weight at most 25. Thus eight guards can cover weight at most 200. The integer certificate below needs no optimization to verify. It is the fractional version of the disjoint-witness argument, useful when insisting on disjoint rejection sets leaves a weaker certificate. The lower bound does not rule out nine or ten guards.
+**Lower bound.** There are 28 pinned bad-tape guard masks with positive integer weights summing to 211, such that a single guard hits masks of combined weight at most 25. Thus eight guards can cover weight at most 200. The integer certificate below needs no optimization to verify. It is the fractional version of the disjoint-witness argument, useful when insisting on disjoint rejection sets leaves a weaker certificate. The fractional certificate alone does not rule out nine or ten guards. The exhaustive integer branch below rules out both. It branches on all tests in the first unhit minimal clause, and prunes only by a disjoint packing of unhit clauses or by the current best cost.
 
-The literal replay counts 3,099 terminal failures in the capped model and 1,629 in the pinned model. These are failures of hypothetical tapes, not actual consecutive-prime counterexamples.
+The capped optimum banks need not all test rank 7 at 3: one alternative uses 3 at ranks 1–6, 11 at rank 3, 7 at rank 4 and excludes 25, 49, 65. The literal replay counts 3,099 terminal failures in the capped model and 1,629 in the pinned model. These are failures of hypothetical tapes, not actual consecutive-prime counterexamples.
 
 ## Replay
 
@@ -48,4 +48,26 @@ for(const [label,w] of weighted){
  for(let x=m;x;x&=x-1n){const b=x&-x;weights.set(b,(weights.get(b)??0)+w);}
 }
 if(total!==211||Math.max(...weights.values())!==25||bad.join()!=="3099,1629")throw Error("certificate");
+const pc=x=>{let a=0;for(;x;x&=x-1n)a++;return a;};
+const cut=8*U.length;
+function solve(M){
+ const A=[];
+ for(const z of [...M].sort((x,y)=>pc(x)-pc(y)))if(!A.some(x=>(x&z)===x))A.push(z);
+ const seen=new Set();let best=16,W=[];
+ function dfs(s){
+  const n=pc(s);if(n>best||seen.has(s))return;seen.add(s);
+  const z=A.find(x=>!(x&s));
+  if(z===undefined){if(n<best){best=n;W=[];}W.push(s);return;}
+  let u=0n,L=0;
+  for(const x of A)if(!(x&s)&&!(x&u)){u|=x;L++;}
+  if(n+L>best)return;
+  for(let x=z;x;x&=x-1n)dfs(s|(x&-x));
+ }
+ dfs(0n);
+ return {clauses:A.length,best,banks:W.map(s=>Array.from({length:Math.max(300,8*U.length+126)},(_,i)=>i).filter(i=>s&bit(i)).map(i=>i<cut?'r'+(Math.floor(i/U.length)+1)+':'+U[i%U.length]:'v'+(2*(i-cut)+1)))};
+}
+
+const results=masks.map(solve);
+if(results.map(({clauses,best,banks})=>[clauses,best,banks.length].join(":")).join()!=="553:11:19,426:11:26")throw Error("integer optimum");
+console.log(results);
 ```
