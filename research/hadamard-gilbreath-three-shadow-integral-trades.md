@@ -10,7 +10,7 @@ Encode a cell array by P(x,y)=Σ m(a,b)x^a y^b with 0≤a<k and 0≤b<l. The sha
 
 Indeed specialize along the three lines: the respective monic linear factors divide, are pairwise nonassociate primes, and their product divides over Z. Degrees add in either variable. Consequently the ambiguity lattice has the translated six-cell trades as an integral basis, of rank max(k−2,0)max(l−2,0). In particular two rows or columns are rigid, even for unequal spacing: with two columns at 0,d, diagonal polynomial T, and row polynomial S, the second column is (T−S)/(z^d−1).
 
-Every total-degree-at-most-two moment of a trade vanishes. A cubic mark J=Σ binom(a,2)b sees each unit translated trade with value ±1, including modulo two: for the displayed factor without translating, J=−1. It follows by expanding binomial moments or reading the coefficient of (x−1)^2(y−1). It is a detector for a single trade, not a complete decoder for multiple trades.
+Every total-degree-at-most-two moment of a trade vanishes. A cubic mark J=Σ binom(a,2)b sees each unit translated trade with value ±1, including modulo two: for the displayed factor without translating, J=1. It follows by expanding binomial moments or reading the coefficient of (x−1)^2(y−1). It is a detector for a single trade, not a complete decoder for multiple trades.
 
 ## Same three shadows, distinct literal binary target
 
