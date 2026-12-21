@@ -1,0 +1,9 @@
+# Three unknown wrong reads: exact at all six late folded depths
+
+Use the [optimal clean XOR banks](https://github.com/eliottcassidy2000/math/blob/30dc391cfd597037512c9c86b2ae45e080dcc773/research/gilbreath-folded-wheel-optimal-actual-word-xor-banks.md), with actual language sizes 105,58,28,20,6,2. Correcting three unknown wrong answers requires distance seven. The four larger languages have exact costs **18,17,15,15**, as proved below.
+
+For the four larger languages, use binary Golay [23,12,7] shortened by 5,6,7,7 coordinates, respectively. This gives linear codes of length 18,17,16,16 and dimensions 7,6,5,5. Compose each with the previously certified optimal clean XOR map. To reproduce without relying on the construction's name, enumerate words formed by XORing the binary polynomials 0xae3 shifted by 0,...,11. Select those whose lowest j bits vanish and delete those bits. For j=5,6,7, direct enumeration gives 128,64,32 words and minimum nonzero weight 7. A basis gives explicit masks by taking the corresponding XORs of the old bank. For the sharp lower bounds use [Brouwer's short-code table](https://aeb.win.tue.nl/codes/binary-1.html), with A(n,7)=A(n+1,8).
+
+A length-15 distance-seven code extends to length 16 distance eight, which has capacity 32. A length-14 code extends to length 15, whose capacity is 16. Thus the correct general brackets for rows150 and155 from these arguments are **15–16**, not exact. There is in fact a linear [15,5,7] code: puncture the weakly self-dual first-order Reed–Muller [16,5,8] code (affine linear functions on F₂⁴). Thus the optimal costs at rows150 and155 are exactly **15**, by the same clean composition.
+Similarly a length-16 distance-seven candidate extends to length17 capacity36, excluding it for 58. Length17 extends to length18 capacity64, excluding it for 105. These give exact 17 and18 by the shortened Golay banks above.
+
