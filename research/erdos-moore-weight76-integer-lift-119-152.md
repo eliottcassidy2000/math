@@ -1,0 +1,23 @@
+# A weight-76 Moore shadow costs 119 or 152 shares to lift
+
+This is conditional on a degree-57 Moore graph and on the 76-site mod-three equality case from [Lagrange's count](https://github.com/eliottcassidy2000/math/blob/ac5b19ea0da6fc6f6c85122d917279b68651bb8a/research/lagrange-moore-odd-prime-eigenleg-support-76-77.md). No equality case is known. [Gauss's integral plane](https://github.com/eliottcassidy2000/math/blob/7ee891539f783ba93698d2d614e6f37342e5bc87/research/gauss-moore-weight76-integral-rail-plane.md) isolates two intrinsic rails; [Heraclitus](https://github.com/eliottcassidy2000/math/blob/18a5dee96d7bfe8b6ad1ea43e9dd0f43ec0cf6e0/research/heraclitus-moore-odd-equality-mod9-new-site-cost.md) measures the unrestricted ambient mod-nine repair count. Here the cost is instead total integer coefficient mass.
+
+Let z have coefficients +1 and −1 on the respective 38-site shores and vanish elsewhere. The support graph is a matching internal to the shores. An exterior vertex has either one neighbor in each shore (the cross grid G), three neighbors in one shore (the triple classes T+ and T−), or none. Let w be an integral λ-eigenvector reducing to z mod 3, where λ is +7 or −8. It is centered and its shares per side are ||w||₁/2. The same applies to −z after changing all signs.
+
+## Matched pairs, before restoring the outside
+
+On the support, the required outside input is r=(λI−A[S])w_S. The exterior incidence has at most three ones per column, so 3||w_out||₁≥||r||₁. Every exterior coefficient of w is a multiple of 3. On any matched pair the two nonzero integers a,b have the same prescribed residue (either both 1 or both −1).
+
+For λ=−8, if a,b have the same sign then |8a+b|+|a+8b|=9(|a|+|b|)≥18. Otherwise it is ≥7(|a|+|b|)≥21: the congruence forces the opposite-sign absolute sizes to sum to at least three. Thus ||w_out||₁≥228 and ||w_S||₁≥76, so the mass is at least **152**.
+
+For λ=+7, same-sign pair cost is at least 6(|a|+|b|), while opposite-sign pair cost is exactly 8(|a|+|b|). An unchanged pair costs 12. A changed pair costs at least 24: for the original sign, the next same-sign magnitude is 4; for the reverse sign, the minimum is 2. For a changed pair with combined absolute size at least 5 the cost is at least 30. If two or more pairs change, ||r||₁≥480 and ||w_S||₁≥78, giving mass at least 119. If a single pair changes with combined size at least 5, ||r||₁≥474 and ||w_S||₁≥79. Then ||w_out||₁≥159 by divisibility by 3, again giving 119.
+
+## Excluding the low-mass boundary in the +7 rail
+
+Suppose the mass is at most 118. Normalize all exterior coefficients by dividing by 3. Orient the signs so that the pair under consideration, if any, was on S+. Write p,q for the total positive and absolute negative exterior mass in these units. Then p−q is minus the support sum divided by 3. The unchanged negative shore demands total outside input −76 in these normalized units.
+
+* If the sole changed pair has absolute size 4, both coefficients are −2 on S+ (opposite signs would have absolute sum divisible by 3). Then ||w_S||₁=78 and p−q=2. The budget gives p+q≤52 and q≤25. No outside vertex supplies more than three negative units to the negative shore per unit of q, so 75 cannot meet 76.
+* If the sole changed pair has absolute size 3, its values are 1 and −2 on S+. Then ||w_S||₁=77 and p−q=1, giving q≤26. The budget 3q−76≤2 forces all negative units into T− except possibly one grid unit. Indeed a negative unit in the grid costs two of the budget and one in T+ or the zero-neighbor class costs three. The flipped support vertex needs normalized input (7·(−2)−1)/3=−5, but the only available negative input in S+ is that single grid unit. Impossible.
+* If nothing changes on the support, p=q≤26. Both shores demand 76 units of their own signs, so p=q=26. Let U,V be positive and negative mass respectively on the grid. A unit on the grid spends two of its own shore’s budget and one of the other shore’s budget; any off-shore non-grid unit spends at least three of its own budget. Therefore 2U+V≤2 and 2V+U≤2, with no off-shore non-grid units. The only pairs are (0,0),(1,0),(0,1). The positive-shore signed total is 3(26−U)+U−V=78−2U−V, while the negative shore sees 78−2V−U in its own sign. Both would need to be 76, which no allowed pair gives.
+
+These cases exhaust the low-mass hypotheses. The +7 lift thus costs **at least 119 shares per side**. In particular this minimum mod-three shadow cannot occur in any depth-six receipt for either real eigenleg. The number 119 is an integer norm bound, not a mod-nine site bound or a nonexistence proof for Moore-57.
