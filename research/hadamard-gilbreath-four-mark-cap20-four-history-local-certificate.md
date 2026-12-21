@@ -6,7 +6,7 @@ At a common row depth, keep four drivers (x,y,z,w) from the four nested boundary
 ```
 A in {r+s,r-s},    Y in {s+t,s-t},     B in {A+Y,A-Y}.
 ```
-Here A and Y are the inner y drivers at the first and second of those outer times. B is the z driver at the first time. For every choice W in {u,C-u} at that time the proposed next outer driver is |t-||Y-|B-W||| |, equivalently the explicitly nested absolute value in the replay below. It is a safe overapproximation since independent choices may not share a rooted history.
+Here A and Y are the inner y drivers at the first and second of those outer times. B is the z driver at the first time. For every choice W in {u,C-u} at that time the proposed next outer driver is the nested fold abs(t − abs(Y − abs(B − W))). It is a safe overapproximation since independent choices may not share a rooted history.
 
 At cap 18 none of the local triples can require four adaptive digits. At cap 20 there is only one exception up to reflecting u: (r,s,t,u)=(4,3,2,1). Its local values are {0,2,4,6,8,10,14,16}. Its only four-query subfiber obstruction is {0,2,4,8,16}; in particular it would need both 0 and 8. Starting one step earlier with arbitrary bounded hidden y,z and w in {1,19}, the possible predecessor p allowing next value 0 lies in {2,4,10,18}; for next value 8 it lies in {0,6,8,12,14}. The sets are disjoint. Thus an additional single historical outer value resolves the only spurious obstruction. Before four outer entries have been seen, the next value is determined by the four marks.
 
