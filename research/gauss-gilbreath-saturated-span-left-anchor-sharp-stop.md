@@ -1,0 +1,17 @@
+# The span-equals-lies frontier stops at the left anchor
+
+Complete [Heraclitus's exact fixed frontier through span 1496](./heraclitus-gilbreath-3714-global-overlap-private-fringe-through-1496.md). On the 3,714-gap normalized apex, the first selected endpoint is 1497. The left anchor yields a sharp impossibility, independent of how many reads are allowed or how far ahead one looks on the right. The exact stopping span depends on whether two separately supplied but identical linear observations count as distinct physical queries.
+
+## If identical linear observations are not reread
+
+For h>=1497 and maximum interval span h, flipping endpoint 1497 changes at most h+1497 distinct answers: h right intervals, 1496 left intervals to *unknown* endpoints, and one endpoint parity. The interval to the known anchor has the same linear value as that endpoint parity. Thus h+1497<=2h. The two endpoint tapes differ on the target (1497 is marked), yet their complete answer words admit a common transcript within h lies of both, by splitting the disagreeing positions. Answers may be restricted to whichever queries an adaptive algorithm chooses. Hence no fixed or adaptive procedure without rereads succeeds once h reaches 1497. Extra right lookahead cannot increase the number of right endpoints within span h of this terminal. At all spans through 1496 the already-proved fixed banks attain the required distance. This is the separate normalized apex, not the original prime-2 wall.
+
+## If the interval to zero is a second independently supplied read
+
+In the convention allowing both types of raw read on the same linear value (an endpoint read and a separately supplied interval to zero), the singleton bound becomes h+1498 and the same impossibility holds for **h>=1498**. The one additional boundary h=1497 is then feasible, and its exact fixed budget is **95,601**.
+
+At that boundary every marked terminal has 2h+1 incident read instances, including the two root edges at 1497, so all are forced by singleton cuts. All terminal pairs within a left or right 16-terminal half lie within span; none across the two halves do (the nearest cross distance is 1879). The forced count is therefore 32(2h+1)−2 binom(16,2)=95,600. The outer right fringe still has a unique reaching terminal, giving one mandatory additional edge from its two-point cut. Choose that additional read to be its endpoint parity.
+
+For sufficiency, retain the original four-terminal blocks as in Heraclitus's proof. Every inner fringe has a reaching terminal in another block, so its missing crossing is supplied by that terminal's forced route to the known root. For the outer left fringe, its physical vertex is the root itself. The interval to zero is already a second forced root edge from 1497, so every cut separating it from the root counts that extra edge; the two-point fringe cut with the root on the wrong side is not an admissible cut. One may also see this in the local path proof: the extra interval from 1497 to the root can use a different last root edge to another terminal than the ordinary endpoint-read path. The paid outer right spoke supplies the only missing crossing. The multi-odd-block lower bound from the preceding proof is unchanged (each edge counted at most twice). Thus all target-changing cuts have at least 2h+1 crossings.
+
+The budget distinction is a model choice, not extra information from the prime array. Treating duplicate linear observations as independent at the boundary without saying so changes feasibility, not just one count.
