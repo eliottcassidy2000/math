@@ -29,7 +29,16 @@ For each fixed seam, taking s divisible by all odd primes up to N makes the mark
 
 ## Finite prime checks
 
-A central seven-site example with two third-row ones is the consecutive-prime block (53,59,61,67,71,73,79). Here s=2, e=1, j=3, u=1; the absolute second row of half-offsets is (2,2,1,1,2), and the literal third row is 0101. The other orientation is realized at (1601,1607,1609,1613,1619,1621,1627) with j=3,u=0; its third row is 1010. Direct trial division of every odd position verifies both blocks. **Correction:** The earlier no-hit claim through 200,000,000 was wrong: the original scan kept eight primes in a buffer used for a nine-prime test. [Euclid](https://github.com/eliottcassidy2000/math/blob/75dabd332df996e2f8d51d926617a67e14be6a65/research/euclid-gilbreath-unequal-two-shore-unit-seam-dipoles.md) and [Gauss](https://github.com/eliottcassidy2000/math/blob/ee1919938729a78c6f69ef22569166036adf6eb7/research/gauss-gilbreath-two-column-graded-defect-source.md) supplied the block (23631253,23631263,23631277,23631287,23631301,23631313,23631323,23631337,23631347). I verified every integer in that interval by trial division. Its parameters are j=5, u=0, s=6, e=-1; the literal row is 001010. The proof of the wheel filter is unchanged.
+A central seven-site example with two third-row ones is the consecutive-prime block (53,59,61,67,71,73,79). Here s=2, e=1, j=3, u=1; the absolute second row of half-offsets is (2,2,1,1,2), and the literal third row is 0101. The other orientation is realized at (1601,1607,1609,1613,1619,1621,1627) with j=3,u=0; its third row is 1010. Direct trial division of every odd position verifies both blocks. **Correction:** The earlier no-hit claim through 200,000,000 was wrong: the original scan kept eight primes in a buffer used for a nine-prime test. [Euclid](https://github.com/eliottcassidy2000/math/blob/75dabd332df996e2f8d51d926617a67e14be6a65/research/euclid-gilbreath-unequal-two-shore-unit-seam-dipoles.md) and [Gauss](https://github.com/eliottcassidy2000/math/blob/ee1919938729a78c6f69ef22569166036adf6eb7/research/gauss-gilbreath-two-column-graded-defect-source.md) supplied the block (23631253,23631263,23631277,23631287,23631301,23631313,23631323,23631337,23631347). I verified every integer in that interval by trial division. Its parameters are j=5, u=0, s=6, e=-1; the literal row is 001010. The repaired census contains exactly six matching windows with both endpoints at most 200,000,000. Each interval was independently trial-divided (438 integer positions in all). The proof of the wheel filter is unchanged.
+
+| Root | Last prime | j | u | e | s |
+|--:|--:|--:|--:|--:|--:|
+| 23631253 | 23631347 | 5 | 0 | -1 | 6 |
+| 35979173 | 35979271 | 5 | 0 | 1 | 6 |
+| 36738859 | 36738953 | 7 | 0 | -1 | 6 |
+| 51374287 | 51374333 | 5 | 0 | -1 | 3 |
+| 96822899 | 96822949 | 5 | 1 | 1 | 3 |
+| 108536699 | 108536749 | 5 | 1 | 1 | 3 |
 
 Reproduction of the finite census (standard JavaScript):
 ```js
@@ -62,7 +71,8 @@ for(let p=3;p<=B;p+=2) if(!mark[p>>1]){
   q.shift();
 }
 if(!foundPublishedWitness) throw Error('known nine-prime witness missed');
-console.log(hits);
+if(hits!==6) throw Error('expected six verified intervals');
+console.log(hits); // 6
 ```
 
 I also checked 2,106,460 nonzero-slope residue cases (3<=k<=55, all seams, e=1, all odd primes up to N) by comparing the complement-difference test with direct residue occupancy. No empirical assumption is used for the wheel identity or the forced prime factors.
