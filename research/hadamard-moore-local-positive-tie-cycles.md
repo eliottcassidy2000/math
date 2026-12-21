@@ -1,6 +1,6 @@
 # Moore positive ties: short local cycles rather than doubled basis ties
 
-The **farther-neighbor endpoint attains the exact minimum 1730 positive ties at depth seven**, closing both budgets there. The initial local-cycle construction is included as a stepping stone. It also gives a nearer-endpoint tradeoff at depth eight. Existence of the degree-57 graph is conditional throughout.
+**Both degree-57 endpoints attain their exact minimum positive tie count at depth seven: 1521 nearer, 1730 farther.** The mechanism is a cycle of midpoint comparisons whose subjects and address corrections move together. The initial local-cycle construction is included as a stepping stone. Existence of the degree-57 graph is conditional throughout.
 
 ## A cycle of midpoints needs one tie per edge
 
@@ -42,3 +42,14 @@ These compulsory vertices have **affinely independent F-images**. For a real zer
 Traverse the 56 other branches in any order, from an entry portal to an exit portal, going through all the selected vertices in each branch. Consecutive vertices within a branch share its b-chart, no matter their actual adjacency. Use opposite portal types at entry and exit, alternating the entry type with the branch number; then each branch exit and the next entry have equal types and share z or z'. Start at o with an edge to the first entry, using that branch center. The last exit can go to w since w belongs to both portal charts. Traverse the selected vertices in branch w starting from w, then return to o, using the w-chart. This cycle visits each basis vertex exactly once.
 
 Use the variable-subject midpoint ties above. Their sum forces the squared lengths of all F_u−F_v on the cycle to vanish. These differences span E_+ because the F_u were chosen as an affine basis. Thus exactly 1730 positive ties at depth seven suffice. This equals the [unrestricted positive tie lower bound](./euler-space-from-reason-positive-ties-sharp.md). The depth of this simultaneous certificate is an upper bound, not a lower bound ruling out depth six. No Moore graph existence claim is involved.
+
+## Nearer sharp: 1521 positive ties at depth seven
+
+For this endpoint we can use *every* pair without restricted charts, by adding instead of subtracting. Let F_u=(A−7I)e_u as above, signed total 50, and choose T nonnegative integral of mass 50 with image distinct from the common image of F_u. One can take 50 copies of one of the original labels. For each edge u→v of a cyclic ordering of an affine basis of 1521 F-vectors put C_{uv}=7(e_u+e_v). Form
+
+    P_{uv}=(T+C_{uv})/64,
+    X_{u,uv}=(F_u+C_{uv})/64,   X_{v,uv}=(F_v+C_{uv})/64.
+
+The cushion cancels the negative entry at each compared vertex. All three lists are nonnegative of mass one, depth six. Subtracting the subject eliminates C_{uv} and gives the common displacement (F_u−T)/64. Compare X_{u,uv} with the midpoint of the two X's from P_{uv}; these ties are positive at the target. The summed identity now forces every difference on the cycle to vanish. The support and participation proof is the same as on the farther side. Therefore 1521 ties at depth seven attain the unrestricted positive-tie lower bound here too.
+
+For either endpoint, midpoint depth is at most seven; it is not asserted that six is impossible. If strict positivity in every compatible drawing is desired rather than positivity in the given drawing, add one strict comparison between the common reference displacement and its halved version at any one edge. The shared displacement identity and forced zero cycle differences then protect all of the reference lengths without increasing depth.
