@@ -33,6 +33,10 @@ The last case is the useful shifted lane: it writes 2 at the current block witho
 
 Initialize the low b bits using ordinary single cones on transitive j-vertex blocks, whose H is 1+2^j; append a block only when bit j needs a flip. This costs O(b²). Now process blocks j=b,2b,...; in the last block use its actual remaining width. Taking b=floor(log₂ t) gives O(t²/log t). More sharply, take b=floor(log₂ t−2log₂ log₂ t) for large t. Then b∼log₂ t and 2^b=o(t); summing the per-block cost of at most 4j+2b+2^b+O(1) gives an upper bound (2+o(1))t²/log₂ t. No improvement to this asymptotic constant is asserted to be sharp.
 
+## Strong tournaments at every sufficiently large prescribed order
+
+Given an output tournament of order N₀, append s universal sources and cone once more. Its order is N₀+s+2, and its Hamilton count changes by 2^(s+1)V(2). For every s≥t−1 this preserves the residue modulo 2^t. The cone is strongly connected for every nonempty carrier because s→carrier→t→s connects all vertices through the two marked endpoints. Thus the same bound with O(t) padding applies to **strong tournaments at every sufficiently large prescribed order**. This refines the dyadic-only vertex order of the [mixed-moduli theorem](https://github.com/eliottcassidy2000/math/blob/48389544262b11fcda4767d650c631f889a9c5ee/05-knowledge/results/cauchy_chan_pak_exact_vertex_order_mixed_moduli_20261210.md); it does not improve the mixed odd factor in that theorem.
+
 ## Reproducible residue replay
 
 The following checks all 4094 odd residues at precisions 2 through 12 directly against the algebraic transfers. Operations specify ordinary tournaments: universal sources, the two-vertex backedge cone, and ordered joins.
