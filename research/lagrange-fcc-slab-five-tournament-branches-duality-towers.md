@@ -1,0 +1,31 @@
+# The reflected FCC slab and an exact three-to-five tournament split
+
+Use the [marked FCC/BCC parity atlas](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/cubic-parity-fcc-bcc-metagraph-leaf-symmetry.md), [Cauchy's rooted Petersen sheet action](https://github.com/eliottcassidy2000/math/blob/main/research/cauchy-parity-solids-tournament-cube-petersen-routing.md), and the [Platonic duality atlas](https://github.com/eliottcassidy2000/math/blob/main/05-knowledge/results/lrc14_platonic_tiling_recursion_codex_s141.out). The three-to-five pattern here is an exact correspondence of involution sets and selected symmetry groups. It is not a map from planar tilings to all tournament types.
+
+## One primitive FCC cell, two reflected caps, one fixed slab
+
+Apply the linear map U with columns (1,1,0), (1,0,1), (0,1,1) to the coordinate cube [0,1]^3. Its determinant has magnitude two and its columns generate the FCC lattice of even coordinate sum. The induced metric has Gram matrix I+J: unit axis differences and axis vectors all have squared length two. The cuts x+y+z=1 and 2 now give two *regular* tetrahedra and one *regular* octahedron. The tetrahedron vertices are 0 and the three coordinate axes, and the other cap is its inversion through the cube center. The central vertices are the three unit vectors and their three complements; antipodal pairs are unit vector/complement pairs, and every nonantipodal edge has squared length two in I+J. In the original Euclidean cube metric the central octahedron is not regular.
+
+For integer address cube {0,...,n−1}³, keep the two boundary planes in the closed slab. Each cap then contains binom(n+1,3) points, by summing nonnegative integer triples with total ≤n−2. The reflected upper cap has the same count. The slab therefore contains (2n³+n)/3 points, the octahedral number. This is a disjoint *count* convention on the tetrahedron–octahedron dissection. Its primitive FCC cell has the same lattice covolume as the rhombic-dodecahedral Voronoi cell, but it is not that Voronoi cell. The scaled BCC lattice is the corresponding dual lattice up to scale, and its Voronoi cell is the truncated octahedron; that does not make the two Voronoi polyhedra polar duals.
+
+The cut stabilizer consists of coordinate permutations and center inversion, independently: the linear part of any cube symmetry permutes coordinates and changes signs, and preserving the cut planes forces all three signs to agree. This gives S3×C2. The full signed-permutation group of the cube and of both cubic Voronoi cells is O_h ≅ S4×C2; the slab remembers a named diagonal, hence the smaller stabilizer. Merely iterating the ordinary automorphism group of the full symmetry group cannot distinguish the three shapes.
+
+## Exactly five five-vertex tournament types in the marked family
+
+Write + for ordered sum (all arcs from earlier components to later components), 1 for a singleton, C for the directed triangle, and R for the strong four-vertex tournament. Select the five-vertex tournaments that are not strongly connected and have exactly one nonsingleton strongly connected component. They are exactly
+```
+C+1+1    <-->    1+1+C
+1+C+1    <-->    1+C+1
+R+1      <-->    1+R
+```
+The arrows are converse, which reverses the component order and each orientation. The strong four-vertex type is unique: the two score-two vertices have a forced mutual orientation; the loser must beat both score-one vertices, which in turn forces the remaining arcs after ordering the latter pair. Its two score fibers are ordered two-vertex tournaments, so it is rigid. Reversing the labels of a Hamilton cycle with edges 0→1→2→3→0 and diagonals 0→2,1→3, by i→3−i, gives an explicit converse map of R. The triangle is also self-converse.
+
+Forgetting the direction of duality leaves **three** orbits; retaining it gives **five** objects: a fixed center and two exchanged pairs. This is the same involution type as the Platonic list (tetrahedron fixed, cube/octahedron paired, dodecahedron/icosahedron paired). The slab dissection itself is only one fixed piece and one pair. The second pair in the tournament bank comes from allowing the four-site strong core, not from counting the caps twice. The FCC/BCC parity union of five marks is another carrier, not a count of these tournaments.
+
+## What survives the automorphism tower
+
+For all three triangle-core tournaments the ordinary automorphism group is C3, so the ordinary tower C3→C2→1 cannot distinguish the fixed object from its two companions. Each R-core tournament is rigid. But if the object is equipped with its group of allowed arc-preserving **or** arc-reversing permutations, the center 1+C+1 has S3: an even permutation of its core keeps the endpoints, and an odd permutation reverses the core and exchanges the two endpoints. On either nonfixed pair, arc reversal goes to a different object, not to a new element of the same object's symmetry group. This leaves exactly the center with a nontrivial complete group, S3; its ordinary automorphism group is itself through inner conjugation.
+
+This S3 is a literal marked common subgroup with the slab: take the graph of the sign map in S3×C2, so a permutation of the coordinate directions swaps the caps exactly when it is odd. It is also the even subgroup of the rooted Petersen sheet stabilizer in the archived routing chart. The independent cap swap belongs to the full cut stabilizer but not to the tournament's sign-coupled subgroup. That difference can be detected even though Aut(S3×C2) is abstractly S3×C2: S3 is complete, the central C2 is fixed, and the only extra automorphism parameter is whether to multiply the central coordinate by the sign. This is an isomorphism-type loop, not a complete rung, because the center remains nontrivial.
+
+More generally no nonidentity involution preserves the arcs of a tournament: it swaps some pair, reversing that pair's arc. Hence the orientation-preserving group is odd, and adjoining a global reversal adds at most a single factor two to its order. One tournament cannot retain the entire order-48 solid symmetry group by a faithful group of this kind, so the named diagonal and sign-coupling are essential restrictions, not coincidences of the numbers.
