@@ -1,6 +1,6 @@
-# The shortest direct relay: a noncomplete fixed point at 3 and completion at rung 6 at 7
+# The shortest direct relay: a noncomplete fixed point at 3 and completion at rung 7 at 7
 
-Use the [direct-arrow triangle](erdos-relay-triangle-direct-arrow-changes-first-complete-rung.md) at height (2,1,2): x and y have order p, z is central of order p², and [x,y]=z^p. Number the seed G₀. With the direct arrow omitted, the first complete rung is 1 at either prime. With the direct arrow retained, **p=3 has no complete rung** (the sequence is constant up to isomorphism from rung 2), whereas **p=7 has first centerless rung 4 and first complete rung 6**. These are ordinary automorphism groups, not relative normalizers of named seed data.
+Use the [direct-arrow triangle](erdos-relay-triangle-direct-arrow-changes-first-complete-rung.md) at height (2,1,2): x and y have order p, z is central of order p², and [x,y]=z^p. Number the seed G₀. With the direct arrow omitted, the first complete rung is 1 at either prime. With the direct arrow retained, **p=3 has no complete rung** (the sequence is constant up to isomorphism from rung 2), whereas **p=7 has first centerless rung 5 and first complete rung 7**. These are ordinary automorphism groups, not relative normalizers of named seed data.
 
 ## Common prefix
 
@@ -10,13 +10,13 @@ For centerless B and central abelian A, Aut(B×A)=(Hom(B_ab,A))⋊(Aut B×Aut A)
 
 ## The 7 rail converts its center to a tensor module
 
-Now p=7. At G₂ the central C₆ has a binary and a ternary slot. All six shifts from K_ab occur; the unit involution of C₆ inverts the ternary shifts and fixes the binary shifts. Thus G₃=B×C₂², with B=K×S₃. Both nonabelian factors of B are complete and directly indecomposable, with different orders. Consequently G₄=B×(V⋊L₀), where V=W⊗U for W,U two-dimensional over F₂. W is the central target C₂², and U is the dual of B_ab/2B_ab, coming from the determinant sign and the S₃ sign. L₀=GL(W) acts on the first slot only. This is the first centerless rung. Unlike a count of central digits, the two source characters produce a second axis even though it was not part of the original relay.
+Now p=7. At G₂ the central C₆ has a binary and a ternary slot. All six shifts from K_ab occur; the unit involution of C₆ inverts the ternary shifts and fixes the binary shifts. Thus G₃=B×C₂, with B=K×S₃. The sign character of S₃ is not a second central factor at this rung. Both nonabelian factors of B are complete and directly indecomposable, with different orders. At the next step Hom(B_ab,C₂)=C₂² and Aut(C₂) is trivial, so G₄=B×C₂². Consequently G₅=B×(V⋊L₀), where V=W⊗U for W,U two-dimensional over F₂. W is the central target C₂², and U is the dual of B_ab/2B_ab, coming from the determinant sign and the S₃ sign. L₀=GL(W) acts on the first slot only. This is the first centerless rung. Unlike a count of central digits, the two source characters produce a second axis even though it was not part of the original relay.
 
 Write L₁=GL(W)×GL(U) in its faithful tensor representation and L₂=L₁⋊C₂, where the involution swaps axes after an identification. Then
 ```
-G₄ = B × (V ⋊ L₀),
-G₅ = B × (V ⋊ L₁),
-G₆ = B × (V ⋊ L₂).
+G₅ = B × (V ⋊ L₀),
+G₆ = B × (V ⋊ L₁),
+G₇ = B × (V ⋊ L₂).
 ```
 
 To see that these are the full ordinary groups, in each Lᵢ the normal 3-subgroup D=O₃(Lᵢ) is C₃ for i=0 and C₃² for i=1,2. It is self-centralizing in each Lᵢ (so any normal 2-subgroup, which must commute with D, is trivial), and fixes no vector other than zero in V. Thus O₂(V⋊Lᵢ)=V, and the cocycle restriction to D is principal by averaging. After making it zero there, normality and V^D=0 force it to be zero everywhere. The ordinary automorphism group is therefore V⋊N_GL(V)(Lᵢ). These factors are directly indecomposable: any direct factor with trivial intersection with V must centralize V and hence be trivial; for i≥1 the Lᵢ-module V is irreducible (the two full matrix algebras together span End(V)). For i=0, L₀=S₃ is directly indecomposable; in a direct decomposition the images of the two factors in L₀ commute, are normal and generate, and their intersection is central and therefore trivial. One image must then vanish. The same irreducible translation argument proves direct indecomposability of K. The tensor factors have respective orders 96,576,1152, each different from 6 and 98784=|K|, so there are no factor permutations with B. The standard direct decomposition theorem for finite groups gives separate factor automorphisms here: central cross maps vanish since every factor is centerless.
@@ -24,3 +24,5 @@ To see that these are the full ordinary groups, in each Lᵢ the normal 3-subgro
 For L₀ the induced automorphism of S₃ is inner; its commutant in GL(V) is exactly the second GL₂. Hence its normalizer is L₁. For i≥1 any normalizer preserves D. Over F₄ the four D-characters on V are the pairs (±1,±1) of nontrivial cubic characters, forming two Galois pairs. Over F₂ this is the direct sum of two inequivalent irreducible planes. Any D-normalizer must preserve or swap those two planes, giving at most 6²·2=72 maps. L₂ already has order 72 and normalizes both L₁ and L₂. Consequently N(L₁)=N(L₂)=L₂. As a separate replay, enumerating the 20,160 ordered bases of F₂⁴ and testing conjugation of generating transvections/swaps gives the three normalizer orders 36,72,72.
 
 The p=3/p=7 split keeps the same bracket depth. What changes is whether the tame unit slot has an odd part to invert. At 3 the lone binary shift reproduces itself; at 7 the ternary shift supplies S₃ and its extra binary character, and the two-axis linear symmetry eventually absorbs the remaining outer automorphisms. This does not prove a machine-controlled branch or identify the later groups at arbitrary primes or heights.
+
+Correction: an earlier version counted the binary part of C₆ twice at G₃. The [independent relay calculation](https://github.com/eliottcassidy2000/abstract-structures/blob/0b4d9893dc3fbcdf8d50e27a4a8d9926d256db2a/abstract-concepts/direct-relay-triangle-seven-first-complete-rung-seven.md) gave the correct chain. The legacy filename has been kept so existing links resolve.
