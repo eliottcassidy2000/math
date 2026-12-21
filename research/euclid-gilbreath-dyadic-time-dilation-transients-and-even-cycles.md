@@ -17,10 +17,12 @@ Consequently the exact weight at time at+h is 2^(k−popcount(h)) times the old 
 
 The two ways to make a wider board therefore do not commute: adding spatial taps can preserve the old period, but repeating raw time samples produces a new period with a marked dyadic clock. This is a Pascal/Rule-90 statement for formal parity tapes, not a prime-realization claim.
 
-## Independent difference replay for the 124-step witness
+## Independent difference replay for the 170-step witness
+
+The newer [width-94, 170-step witness](https://github.com/eliottcassidy2000/math/blob/5056ccf5787326bee704a44902e09bc070267af9/research/cauchy-gilbreath-width93-and94-170-step-sparse-transient.md) immediately raises the bound to 170·2^k at width 94·2^k. The replay checked 340 steps at width 188, 1,360 at 752, and 2,720 at 1504.
 
 ```js
-const H=94,rev="1111111111111100111100111111101001101101000101100001110111010110000110101010000000000000000000000000000000000000000000000000";
+const H=94,rev="11001100110011000000000000110011001101110100000001000010000101011001001110000010010010100100100001100000011000000000000000000000000000000000000000000000000000000111111100";
 let x=0n;const S=[x],top=1n<<93n;
 for(const b of rev){x=((x^(x>>1n))&(top-1n))|(b==="1"?top:0n);S.push(x);}
 S.reverse();const N=S.length-1,pc=x=>{let w=0;while(x){x&=x-1n;w++;}return w;};
