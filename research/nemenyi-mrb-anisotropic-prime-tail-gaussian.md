@@ -46,3 +46,24 @@ Indeed, averaging the $n$th exponential over the tail multiplies the fixed-prefi
   =-\eta(2)\frac{p^2+1}{(p^2-1)^2}.
 \]
 The combined error is $O_a(\log P/P^2+(\log P)^4/P^3)$, negligible even on the real fluctuation scale. By contrast the displayed drift is asymptotic to $a^2\eta(2)/(2P\log P)$ and is larger than the real fluctuation scale. A scalar Gaussian proof may ignore it; a two-axis proof cannot.
+
+## Local limit: the Gaussian approximation is also in total variation
+
+In fact, with either of the displayed centerings, the normalized conditional densities converge **uniformly in every density derivative**, and the laws converge **in total variation uniformly over the prime prefix**. This makes the Gaussian comparison stronger than convergence in distribution.
+
+Here is the frequency bound needed to justify the upgrade. Write $(\xi,\zeta)$ for the normalized real and imaginary frequencies, set $r=(\xi^2+\zeta^2)^{1/2}$ and $\delta=\sqrt{\log P/P}$, and freeze the prefix further up to
+\[
+ Q=A_aP\max(1,|\zeta|\delta,\sqrt{|\xi|\delta}).
+\]
+In the original coordinates the frequencies are $t_R=\xi/(c_R(P)\sigma_4(P))$, $t_I=\zeta/(c_I\sigma_2(P))$, with $|t_R|\asymp_a |\xi|P^2\delta$ and $|t_I|\asymp_a|\zeta|P\delta$. Any conditional centering only supplies a phase factor of modulus one. On primes above $Q$, the Walsh correction has multiplicative norm cost at most $\exp(C_a(|t_I|+|t_R|)/Q^2)$, bounded by a constant independent of all frequencies and signs. Choosing $A_a$ large also makes every linear angle at most $\pi/4$ in modulus.
+
+Use the same two separated bands as in the [joint Fourier bound](https://github.com/eliottcassidy2000/math/blob/c8042b4a6f84cd09382b6e4f4fc0517186a50d35/research/nemenyi-mrb-signed-prime-phase-smooth-imaginary-law.md#the-joint-law-is-smooth-too-the-real-channel-has-a-different-prime-scale). The coefficient pair in the bands has magnitudes comparable, respectively, to $|\zeta|\delta P/Q$ and $|\xi|\delta(P/Q)^2$; the real coefficient of the further prefix remains separated from zero. The singleton remainder in the band is smaller than the sum of these two magnitudes by $O_a((\log Q)^2/Q)$. On one band, therefore, the angle is bounded below by a constant times the larger magnitude. The cosine product is bounded by
+\[
+ \begin{cases}
+ C_a e^{-c_a r^2},& Q=A_aP,\\
+ C_a e^{-c_a Q/\log Q},& Q>A_aP .
+ \end{cases}
+\]
+In the first case the larger magnitude is comparable to $r\delta$, and the number of primes in the band is $\asymp Q/\log Q$. In the second case one of the magnitudes is bounded below by a fixed positive constant. The bound holds after unfreezing the extra prefix, since it was uniform in those signs.
+
+For the second case, $Q\gtrsim_a P\sqrt{r\delta}$ and $Q\gtrsim_a P$. If $P\ge r$, then $Q/\log Q\gtrsim_a r/\log(2+r)$. If $P<r$, then $Q\lesssim_a r^2$ for $r\ge2$, and $Q\gtrsim_a\sqrt r$, so $Q/\log Q\gtrsim_a\sqrt r/\log(2+r)$. In either case there is an integrable envelope uniform in $P$ and prefix, even after multiplication by any power of $r$. Fourier inversion and the uniform conditional characteristic-function convergence from the Gaussian sum proof give uniform convergence of every density derivative. To obtain total variation, integrate the uniform density difference on a fixed disk, then use uniform tightness outside the disk (the normalized linear vectors have bounded second moment and the uniform remainder tends to zero).
