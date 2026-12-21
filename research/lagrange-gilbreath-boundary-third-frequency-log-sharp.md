@@ -1,0 +1,17 @@
+# Third-frequency rejection is logarithmically sharp for a boundary spike
+
+Compare the [shifted-mask power-saving veto](https://github.com/eliottcassidy2000/abstract-structures/blob/84ddea2c6c943065f972a45c48467469f25966e3/abstract-concepts/gilbreath-bounded-charge-odd-frequency-veto.md) and the [aligned Pascal blocks](https://github.com/eliottcassidy2000/math/blob/17fa1476746fdfb046996839836fc34d358fd563/research/lagrange-gilbreath-binary-background-markov-dyadic-variational-law.md). For the single boundary spike with a binary background, a charge budget K is equivalent to an XOR of at most K Lucas masks on the **same origin**. This stricter case permits a logarithmic, rather than power-size, error at primitive third frequencies. One charge already makes the logarithm necessary on some intervals.
+
+Let b(i) be the XOR and let z be a primitive third root of unity. On a full aligned dyadic window I,
+```
+|sum_{i in I} b(i) z^i| ≤ (3^K−1)/2.
+```
+On any interval of L consecutive positions the bound is O(3^K log(2L)). For either of these windows the Hamming distance to any phase of 001 is at least L/3 minus the corresponding error (up to an absolute constant). The logarithmic term refers to the uniform Fourier estimate; no assertion is made that the same loss is necessary in the Hamming bound.
+
+**Factorization.** An intersection of masks sharing the origin is the mask of the bitwise union of their indices. On the aligned window its upper-bit requirements are either impossible or all met. Each fixed required low bit contributes a unit phase, and each unconstrained bit j contributes 1+z^(2^j), of modulus one. So each nonempty intersection has Fourier sum of modulus one. Expand the XOR as an integer sum of intersections with coefficients (−2)^(j−1). Their total absolute coefficient is (3^K−1)/2. General intervals use at most two aligned intervals per scale. The estimate extends to the sign (−1)^b by doubling and paying at most one for the geometric sum of z^i.
+
+For the mismatch claim, if the target is one at i≡c mod 3, exact mismatch is its weight plus one third of the weight of b minus (4/3) times the real part of z^(−c) times the Fourier sum of b. Drop the nonnegative weight term.
+
+**Why a uniform O(1) interval claim fails.** For d≥1 take a mask with all odd-position bits through position 4d−1 constrained to 1 and all corresponding even-position bits free. Within its first period, the positions where the mask is one occur in the ordinary order of their compressed free-bit address h. Their phases, apart from an overall factor, are z^popcount(h), since every free bit has an even position and 2^(even)=1 mod 3. Stop at the address H=1+2²+2⁴+...+2^(2d−2), excluding H. Splitting h<H by the first differing bit gives one contribution z^c (1+z)^j per set bit j of H, where c is the number of set bits above j. Take z=exp(2πi/3). As j descends by two and c increases by one, these unit complex contributions are identical because 1+z=exp(πi/3). Their total modulus is d. The physical interval runs from zero to the uncompressed address of H, a length of order 2^(4d). The example is a legitimate one-charge tape by Pascal inversion. Thus the logarithmic order is sharp on arbitrary intervals even though a single aligned block has constant error.
+
+This cannot replace the general shifted-mask estimate: independently shifted intersections need not be a single bit mask. Neither estimate supplies a prime-gap law.
