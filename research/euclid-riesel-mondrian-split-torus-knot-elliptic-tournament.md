@@ -23,3 +23,58 @@ Place the carousel tournament on those fifteen phases, directing k toward k+1 th
 ## The automorphism towers already disagree at the next step
 
 On the marked carousel the group tower is C15 → C4×C2 → D8 → D8 → …, where D8 has order eight. The first step is the Chinese remainder decomposition of the units modulo 15. For the second, write C4×C2=⟨a,b⟩. The eight automorphisms have a ↦ a^(±1)b^ε and b ↦ a^(2δ)b. The two involutions a↦ab (fix b) and b↦a²b (fix a) have product of order four, so they generate D8. The [linked divergent-tower paper](https://github.com/kr1staps237/Automorphism-Towers/blob/main/Divergence.pdf) notes separately that D8 repeats at finite stages but drops to C2 at the conjugation limit, then to the trivial group. In contrast the indiscrete topology has group S15, which is complete: its conjugation tower is stationary. Thus the same fifteen points give different finite-stage groups and different conjugation limits depending on whether the arcs are preserved. A finite-stage self-loop in isomorphism type is not by itself an isomorphism of bonding maps.
+
+
+## The whole shift-invariant topology spectrum is a diamond
+
+Every topology on the fifteen phases is encoded by a specialization preorder. Suppose translation by one is a homeomorphism. If 0≼a, then translation and transitivity give 0≼a≼2a≼…≼0, so a≼0. Thus the preorder is an equivalence relation. Its class containing zero is a subgroup (translation invariance gives closure under subtraction), and the open sets are the unions of its cosets. Conversely every subgroup defines such a topology. For Z/15 this gives exactly four:
+
+| Topology | Classes | Minimum carousel arcs deleted | Automorphism group |
+|---|---|---:|---|
+| Indiscrete | One class of 15 | 0 | S15 |
+| Row partition | Residues mod 3: three classes of five | 75 | S5 wr S3 |
+| Column partition | Residues mod 5: five classes of three | 90 | S3 wr S5 |
+| Discrete | Fifteen singletons | 105 | S15 |
+
+The middle choices are incomparable. The row read identifies the two late cells (1,0),(1,4), in the sense that it assigns both the same label; the column read distinguishes them. Keeping both partitions *named* identifies every phase and leaves precisely S3×S5. Adding the directed successor cuts that to C15. But pooling the two readings as edges erases every distinction: one can realize the row topology using only the distance-6 arcs and the column topology using only distance-5 arcs. Their union is strongly connected because 5 and 6 generate Z/15. Combining named observations by intersecting their equivalences is not the same operation as combining arc sets and then taking reachability. The deletion costs in the table come from removing every cross-class arc and retaining each internally strong odd carousel.
+
+### Even the two middle topological groups have stationary towers
+
+Both wreath products in the table are complete, so the choice of the middle topology changes the stationary group, but does not itself produce a nontrivial tower.
+
+For S5 wr S3, its characteristic perfect residual is A5³: the quotient is solvable, and A5³ is perfect. Conjugation identifies the whole wreath product with Aut(A5³)=(S5)³⋊S3. For Aut(A5)=S5, use its action on the five Sylow 2-subgroups: an automorphism in the kernel induces the same permutation as the original element on these groups for every inner conjugation, and the original A5 action is faithful. The natural S5 therefore exhausts the automorphisms. An automorphism of the wreath product restricting trivially to the characteristic A5³ acts trivially, since the centralizer of A5³ is trivial. Thus all automorphisms are inner.
+
+For S3 wr S5, let V=F₃⁵ and W=C₂⁵⋊S5 act by signed permutation matrices, so the wreath product is V⋊W. The subgroup V is characteristic as the largest normal 3-subgroup; W has no nontrivial normal 3-subgroup. Similarly the diagonal sign subgroup is the largest normal 2-subgroup of W. Any linear automorphism of V normalizing W must preserve the five common character lines of that sign subgroup, so it belongs to W. After composing a given automorphism by an inner one, assume it is the identity on V; faithfulness then forces it to be the identity on the quotient W. It is given by a derivation d:W→V. The central z=−I in W yields 2d(w)=(1−w)d(z), so the derivation is principal, realized by conjugation with d(z)/2. The center is trivial because W acts faithfully and z fixes no nonzero vector. The mark-free row and column topologies therefore both have constant conjugation towers, in contrast to the marked C15 tower.
+
+### Breaking shift symmetry: three different deletion thresholds
+
+For an odd carousel of order 2m+1, m≥2, a cut of size a carries a(2m+1−a)/2 arcs in each direction, by regularity. Thus the first non-indiscrete reachability topology takes exactly m arc deletions: delete all arcs in one direction incident to a single vertex. The remainder is strong on the other vertices (the directed successor cycle skips the missing vertex using a length-two arc). The minimum cuts must have a singleton side, so precisely 2(2m+1) deletion sets attain that first threshold.
+
+Making all points distinguishable requires an acyclic remainder, not a discrete topology. In any topological ordering, the last m vertices have only m−1,…,0 later positions but originally have m outgoing arcs each. They force m(m+1)/2 deletions; the carousel's cyclic phase order attains the bound. In an optimum, none of the first m+1 vertices can have an outgoing arc to an earlier vertex, so the first m+1 induce a transitive subtournament. Its source has exactly m original out-neighbors, hence the block is that source and the next m phases. The last m must also be transitive with no backward arc kept; their order is forced as well. Therefore the only optimal orders are the 2m+1 rotations, with distinct deletion sets (each remainder contains its directed successor path and hence has a unique topological order).
+
+For fifteen vertices the first non-indiscrete/T0/discrete thresholds are 7/28/105. The exact costs by number k of strong components, for k from 1 to 15, are
+```text
+0, 7, 13, 18, 22, 25, 27, 28, 29, 30, 31, 32, 33, impossible, 28.
+```
+Fourteen would require one strong two-vertex block, impossible. For the rest, take the last component A in a topological ordering of the condensation of S. The original induced tournament on A must be strong; for any such A, delete every arc from A to S∖A and combine with the optimal earlier components. Conversely keeping every arc inside A and every forward interblock arc realizes the computed count. This is a deletion result, not an identification of these components with the Riesel divisor guards.
+
+```js
+const n=15,m=7,L=1<<n,F=L-1,pc=new Uint8Array(L);
+for(let s=1;s<L;s++)pc[s]=pc[s>>1]+(s&1);
+const out=Array.from({length:n},(_,i)=>Array.from({length:m},(_,k)=>(i+k+1)%n).reduce((s,x)=>s|1<<x,0));
+const ins=out.map((_,j)=>out.reduce((s,v,i)=>s|((v>>j&1)<<i),0));
+const good=new Uint8Array(L);
+function flood(s,o){
+ let h=s&-s,q=h;
+ while(q){let z=q&-q;q^=z;let v=o[31-Math.clz32(z)]&s&~h;q|=v;h|=v;}
+ return h===s;
+}
+for(let s=1;s<L;s++)good[s]=+(flood(s,out)&&flood(s,ins));
+const d=new Uint8Array(L*(n+1)).fill(255);d[0]=0;
+for(let s=1;s<L;s++)for(let a=s;a;a=(a-1)&s)if(good[a]){
+ const b=s^a;let c=0;for(let q=a;q;q&=q-1)c+=pc[out[31-Math.clz32(q&-q)]&b];
+ for(let k=1;k<=pc[b]+1;k++){let x=d[b*(n+1)+k-1]+c,i=s*(n+1)+k;if(x<d[i])d[i]=x;}
+}
+const result=Array.from(d.slice(F*(n+1)+1)).map(x=>x===255?null:x);
+if(String(result)!=="0,7,13,18,22,25,27,28,29,30,31,32,33,,28")throw Error(result);
+```
