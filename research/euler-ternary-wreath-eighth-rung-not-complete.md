@@ -6,7 +6,7 @@ On E/⟨I⟩ there is a nonzero invariant functional, the matrix trace, while on
 
 To avoid needing the automorphism group of R, use a characteristic quotient of G₇=B×Q, with Q=K×R centerless. The formula from the previous rung is
 G₈=V⋊(GL(B)×Aut(Q)), V=Hom(Q,B).
-The outer action on V of Aut(Q) is the one on Q_ab⊗F₂. We show a non-inner automorphism of G₈ directly, by finding a two-dimensional summand on which this action is trivial.
+The outer action on V of Aut(Q) is the one on Q_ab⊗F₂. We show a non-inner automorphism of G₈ directly, by showing this action is trivial on the full three-dimensional abelianization.
 
 The factor K is characteristic in Q. Its normal Sylow-three subgroup P is the largest normal 3-subgroup of Q: R has none, since a normal 3-subgroup would centralize its normal binary module and the action of GL₄(2)×GL₃(2) on W⊗F₂³ is faithful (if a tensor product is identity, each factor is scalar). The centralizer of P is Z(P)×R. Since R has no nontrivial homomorphism to C₃ (its abelianization was computed above), the intersection of the kernels of all maps C_Q(P)→C₃ is exactly R. Therefore R is characteristic. Now K=C_Q(R) since R is centerless, so K is characteristic too. It follows that Aut(Q)=Aut(K)×Aut(R), and this group acts trivially on Q_ab=K_ab×R_ab=C₂³: on K_ab because K is complete, and on R_ab because it has order two.
 
