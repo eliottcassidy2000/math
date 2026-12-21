@@ -33,3 +33,7 @@ The total order determines L if T is supplied. The exponent of [K,K]=p^d T deter
 ## Why the full filtration is worthwhile
 
 Take p=3, T=C₉⊕C₂₇, d=3 and L=3. The marks w=(1,0) and w'=(0,3) have the same order nine and are fixed by the scalar action (trivial here). The two K have the same total order and exponent, but their power shadows already differ at j=1: w is nonzero modulo 3T, while w' lies in 3T. More generally the power read measures the entire list of recesses rather than only the maximum surviving digit. Nontrivial scalar examples are obtained by adjoining a C_(p^(d+1)) shift direction on which the marks have zero component, with parameters large enough that the two fixed marks still have order nine.
+
+## When even the shift type is not supplied
+
+Let a=max a_i. The iterated commutator subgroups are γ₂(K)=p^dT and γ₃(K)=p^(2d)T, since all commutators come from the scalar action of g and its difference from 1 has valuation d. If a>2d, both are nontrivial and the difference of their logarithmic exponents is exactly d. If moreover every a_i>d, then the invariant factors of γ₂ have precisely the lengths a_i−d (none drops out). Thus the abstract K alone identifies d, the full shift type T, and hence L and the normalized w-orbit in this region. A short shift a_i≤d need not appear in γ₂, so this extra conclusion must not be used there. The lower-central readout is a concrete intrinsic certificate complementing the upper-central and exponent receipts.
