@@ -1,0 +1,11 @@
+# Thue–Morse requires logarithmically many shifted Lucas masks
+
+This combines the [all-scale influence bound](https://github.com/eliottcassidy2000/math/blob/4d1bf6408749160d89ef6a109374fea5a8545a1d/research/gilbreath-logarithmic-dyadic-influence-explicit-cap-gap.md) with the [uniform-recurrence obstruction](https://github.com/eliottcassidy2000/math/blob/edf9582bbc5eb161b8a54c297c522809c9daee04/research/euler-gilbreath-uniformly-recurrent-dyadic-obstruction.md). It gives a quantitative result for every interior Thue–Morse factor, sharp in order as a statement about the mask model.
+
+Let t(n) be the binary digit sum modulo 2. On writing n=2^j q+r with 0≤r<2^j, the XOR of t(n) and t(n+2^j) is exactly t(q) XOR t(q+1). In particular this mismatch is always 1 for q even, since appending a 1 to the bits of 2k changes their sum by one. Successive slabs of length 2^j therefore include forced mismatch on every other slab. In an interval of comparison length L−2^j, at least half its length minus 2^j is forced. For J=floor(log2 L) it follows that
+[
+\sum_{j=0}^{J-1} V_j(t;I)\ge JL/2-\tfrac32(2^J-1)\ge (J-3)L/2.
+]
+This works at every starting site, not merely a dyadic boundary. Since R shifted Lucas masks have total influence ≤8RL, obtaining this factor requires R≥(J−3)/16. In particular any surviving cap-M lane in the earlier model has Thue–Morse factors of length less than 2^(16(M−2)+4).
+
+The mask order is sharp: every factor of length L lies in at most two adjacent aligned blocks of size P=2^ceil(log2 L). Within each, its upper-bit parity is constant and all lower bits are represented by the single-bit Lucas masks indexed 1,2,...,P/2 in powers of two. The difference between the two upper-bit parities, if needed, is the shifted mask with index P whose shift is the beginning of the first block. Add a constant mask if the first block has upper-bit parity one. This constructs the given factor with at most ceil(log2 L)+2 masks. For the prefix of length 2^J only J are needed. Thus the logarithmic cost is not an artifact of an influence bound, although its sharp constant remains open. The construction supplies mask representations, not actual Gilbreath survival or a statement about the primes.
