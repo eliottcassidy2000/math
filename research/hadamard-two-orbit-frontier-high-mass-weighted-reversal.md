@@ -107,3 +107,15 @@ for(let [p0,m0] of [[11,4],[11,5],[11,6],[11,7],[11,8],[11,9],[11,10],[11,11],[1
 
 console.log(cnt);
 ```
+
+
+## Exact equal-weight selector, no scan over distances
+For m>=4 put s=4(m−1)/m². Equal-weight minimization is exactly minimization of
+```
+F_s(T) = (1−sT)(1−4sT(1−T)),     T=sin²(πd/p).
+```
+Its derivative is −s[5−8(1+s)T+12sT²]. The bracket is positive at T=1/2 and nonpositive at T=1 (s<=3/4). It has exactly one root strictly between 1/2 and 1; any second root is >=1. Therefore the optimum is found by comparing at most the two neighboring distances bracketing
+```
+(p/π) arcsin sqrt(T_*(s)),      T_*(s) = 5/[4(1+s)+sqrt(16(1+s)²−60s)],
+```
+clamped to the admissible interval [r+1,2r+1]. The expression is the rationalized smaller root, so it directly tends to 5/8 as s tends to zero. This selects the equal-weight optimum even at masses 4–10, where other weightings can miss interior points. No exact discrete distance search is required.
