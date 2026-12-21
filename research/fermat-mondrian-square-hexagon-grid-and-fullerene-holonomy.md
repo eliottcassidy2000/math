@@ -31,3 +31,10 @@ The [archive's planar/solid card](https://github.com/eliottcassidy2000/abstract-
 By contrast, a spherical cubic girth-five map needs at least 20 vertices: E=3V/2, F=2+V/2 and 5F≤2E imply V≥20. The dodecahedron attains the bound; Petersen at ten cannot be the spherical closure. This is an exact separation of the two appearances of pentagons. A primitive Pythagorean ternary tree likewise adds one parent and three children at a non-root vertex, a four-port local chart rather than a cubic plane map. The five labels in the Petersen presentation are a symmetry set, not a statement about how many Fermat primes exist.
 
 **Next test.** Compare labeled Mondrian refinements using the endpoint-span obstruction first; compare candidates for solid transfer using the j-incidence vector before testing geometry. A count preserved in one comparison should not be carried through the other two without a marked map.
+
+
+## Mixed fullerenes: constant cover degree, sharp varying genus
+
+[The direction-palette follow-up](https://github.com/eliottcassidy2000/math/blob/9d43e230518a5029c9c587016b8f63745f0772f8/research/erdos-mondrian-fullerene-exact-holonomy-palette.md) shows L=30 whenever both face types occur. Indeed a mixed corner exists (take an edge between different faces), so some j is 1 or 2. If every corner had even j, then at each corner of a named pentagon exactly one of its two edge-neighbors would also be a pentagon. Their types would alternate around five edges, impossible. An odd j therefore exists; either j=1 occurs, or j=2 and 3 both occur. In both cases gcd(30, the nonzero j values) is one.
+
+Substituting L=30 gives the exact primal genus `841−15 n_2−30 n_3`. Hence **841 is the sharp maximum among mixed fullerenes**, achieved exactly when the pentagons are pairwise vertex-disjoint (equivalently edge-disjoint in these trivalent maps). The truncated icosahedron witnesses attainment. The dual genus remains 25 throughout. This is a sharp global obstruction to replacing the intrinsic metric with its dual, not a count of translation colors in a planar dissection.
