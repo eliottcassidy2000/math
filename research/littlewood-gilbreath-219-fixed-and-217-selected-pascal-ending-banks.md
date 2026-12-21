@@ -8,11 +8,11 @@ With the same cap profile through row 143 and old row 144 capped by 2, let H[j] 
 
 ## Fixed bank
 
-Read the entering label and offsets 0 through 210, plus {256,257,264,265,288,384,385}. This is a down-set: the extra offsets are the 256-bit plus a set of low submasks, all of which are already in the contiguous prefix, together with their needed 256-side submasks. The cost is 219 distinct labels. The exact finite replay works on j>=511 through j=1,048,575. The sparse suffix offsets are fixed, independent of the endpoint's data. This is not a global optimality claim.
+Read the entering label and offsets 0 through 210, plus {256,257,264,265,288,384,385}. This is a down-set: the extra offsets are the 256-bit plus a set of low submasks, all of which are already in the contiguous prefix, together with their needed 256-side submasks. The cost is 219 distinct labels. The exact finite replay works on j>=385 through j=1,048,575. The sparse suffix offsets are fixed, independent of the endpoint's data. This is not a global optimality claim.
 
 ## Selected bank
 
-Read the entering label and offsets 0 through 212 first. Exactly 18 endpoints j>=511 fail the initial count; their deficits are at most 3. An endpoint-specific certificate just names the additional slots below. Every addition is closed under submasks relative to the prefix and every new report is odd. The worst cost is 217 labels; selecting the slots from only the prefix was not established. At any listed deficit-three endpoint, fewer than three new labels cannot recover three additional individually named independent reports: the Pascal matrix is invertible lower triangular with one pivot per offset. The statement does not rule out cheaper tests of a joint count without recovering the reports.
+Read the entering label and offsets 0 through 212 first. Exactly 18 endpoints j>=256 fail the initial count; their deficits are at most 3. An endpoint-specific certificate just names the additional slots below. Every addition is closed under submasks relative to the prefix and every new report is odd. The worst cost is 217 labels; selecting the slots from only the prefix was not established. At any listed deficit-three endpoint, fewer than three new labels cannot recover three additional individually named independent reports: the Pascal matrix is invertible lower triangular with one pivot per offset. The statement does not rule out cheaper tests of a joint count without recovering the reports.
 
 | Endpoint index j | Floor deficit | Add these offsets |
 | ---: | ---: | --- |
@@ -56,10 +56,10 @@ function checkIdeal(k,extra){
 checkIdeal(210,fixed);
 for(const extra of exception.values())checkIdeal(212,extra);
 let failures=0,maxDeficit=0;
-for(let j=511;j<N;j++){
+for(let j=256;j<N;j++){
  let n=0;for(let m=145;m<=210;m++)n+=bit(j,m);
  const goal=Math.max(1,hi[j]-1);
- if(n+fixed.reduce((v,m)=>v+bit(j,m),0)<goal)throw Error("fixed "+j);
+ if(j>=385&&n+fixed.reduce((v,m)=>v+bit(j,m),0)<goal)throw Error("fixed "+j);
  n+=bit(j,211)+bit(j,212);
  const d=Math.max(0,goal-n), extra=exception.get(j)||[];
  if(d){failures++;maxDeficit=Math.max(d,maxDeficit);}
