@@ -70,3 +70,14 @@ In the full coordinate comparison over Z, the local choices at all defect primes
 - [March perfect-square determinant of I+2A](https://github.com/eliottcassidy2000/math/commit/92901c5f2c595fb3a4ee179df9895bb6a3ad3a7d): the new transverse condition uses exactly the same even-rank/Pfaffian mechanism, but on the residual comparison form, not on a tournament adjacency matrix.
 - [Log-weighted Ferrers gluing](https://github.com/eliottcassidy2000/math/commit/1d0cdde1d2ab8c1f666808150888c82c9de19c9d): the two Hermite families encode a rectangular residual bank with or without one half-step seam; chart exchange keeps the actual shift rather than only the index.
 - [The folded self-converse tournament matrix](https://github.com/eliottcassidy2000/math/blob/e6fcffbe61f15defc89357acdc36fc0f339f98f7/research/self-converse-tournament-folded-binary-matrix-and-ratio-max.md): the (a,b,c) classification is an explicit two-shore normalizer orbit problem, and the exchange-fixed diagonal is distinguished from pairs, as in the metagraph. It does not count A000568 itself.
+
+## 5. The 43-by-43 type square and exact noisy read budget
+
+For r=84 the admissible a,b have the same parity and sum at most 84. Write a=2i,b=2j for even types and a=2i+1,b=2j+1 for odd types. The maps
+
+    even: (i,42−j)     (weak upper triangle)
+    odd:  (42−j,i)     (strict lower triangle)
+
+are a disjoint bijection onto the 43-by-43 square. Exchange is the anti-diagonal reflection (x,y)->(42−y,42−x), explaining the 43 fixed types directly. This is precisely a two-staircase square gluing with the reflexive seam retained once. It also makes the numerical [43-bit Pell feedback echo](https://github.com/eliottcassidy2000/numerology/blob/ed21bf902434a5b704f8fc579f2c80ff88c9e9c3/43/kaczynski-projective-gluing-self-converse-versus-pell-feedback.md) into a concrete new comparison problem.
+
+If a query may read an arbitrary Boolean predicate of the marked type, identifying the type with one wrong answer takes exactly 15 fixed bits. The sphere bound excludes 14, since 1849*15>2^14. A binary Hamming [15,11,3] code has 2048 codewords, so assigning a distinct word to each of the 1849 square labels gives the matching upper bound. With one wrong answer and one marked erasure, exactly 16 fixed queries are necessary and sufficient: puncturing any erased coordinate gives the 15-bit lower bound, and the extended Hamming [16,11,4] code attains it. These are budgets for type identification with arbitrary predicates, not physical probes of individual lattice entries or a height estimate; the chart-local version is a separate question.
