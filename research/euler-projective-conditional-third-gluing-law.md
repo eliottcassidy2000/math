@@ -1,0 +1,13 @@
+# Conditional third-gluing law for a split discriminant space
+
+Let U,V be maximal isotropic subspaces in a split symmetric space of dimension 2m over F_q, for q odd. Put a=dim(U∩V), c=m−a. Choose W uniformly among the maximal isotropic subspaces transverse to U. Then dim(W∩V) has exactly the nullity law of a uniformly chosen c-by-c alternating matrix over F_q. In particular the probability of a common transverse W is zero if c is odd; for c=2j it is ∏_(i=1..j)(1−q^(−(2i−1))). This complements the [unconditioned intersection distribution](https://github.com/eliottcassidy2000/math/blob/858962c1cb421dcd2b00d08c200857d90360c971/research/projective-point-plane-gluing-atlas-dyadic-converse-pfaffian.md#6-actual-swap-fixed-gluings-the-distribution-on-the-43-types).
+
+Proof. In a hyperbolic basis e_i,f_i put U=span(e_i) and V=span(e_1,…,e_a,f_(a+1),…,f_m). Such a basis is obtained by first extending a basis of the common intersection and pairing the complementary directions of U and V (the pairing there is nondegenerate), then choosing isotropic duals for the common intersection inside the remaining hyperbolic space. All W transverse to U are graphs of alternating maps B from the f-space to U. Membership of (By,y) in V first requires y_1=⋯=y_a=0 and then requires the last c entries of By to vanish. Exactly the trailing principal alternating block tests this condition. It is uniformly distributed, independent of the discarded coordinates.
+
+For completeness the exact conditional count of intersection dimension d is
+     
+    q^[binom(m,2)−binom(c,2)] · [c choose d]_q · I_(c−d),
+
+where I_s=0 at odd s and I_(2j)=q^(j(j−1))∏_(i=1..j)(q^(2i−1)−1). Choose the radical and then a nondegenerate alternating form on the quotient; the latter count is GL/Sp. Divide by q^binom(m,2) for probabilities.
+
+In the order-seven comparison's swap-fixed setting, take either one of its 84-dimensional diagonal/antidiagonal spaces, so m=42. If two of its maximal subspaces meet in one dimension, no third is transverse to both. If they meet in two dimensions, a random subspace transverse to the first is transverse to the second with probability ∏_(i=1..20)(1−7^(−(2i−1))). Thus the most frequent intersection dimension in the unconditioned law (one) and the next positive even dimension (two) differ qualitatively when requiring a third compatible gluing. This is a finite comparison law, not a claim about graph completions.
