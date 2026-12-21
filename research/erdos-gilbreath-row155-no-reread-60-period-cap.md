@@ -40,4 +40,4 @@ for(let r=0;r<4;r++)for(let i=0;i<4;i++){
 }
 ```
 
-This proves sharpness only for the two marginal charts, not for the full 190 pair distances: the chosen table does not enforce distances corresponding to differences outside W1∪W2. The gap between the nine constructed blocks and the 60-period ceiling remains a finite design problem, not an infinite Gilbreath argument.
+This proves sharpness only for the two marginal charts, not for the full 190 pair distances: the chosen table does not enforce distances corresponding to differences outside W1∪W2. The gap between [Shannon’s 19 disjoint blocks with evolving trades](https://github.com/eliottcassidy2000/math/blob/df609c0cf4a65824c033b55471665274fa27f977/research/shannon-gilbreath-row155-19-disjoint-blocks-exact-puncture-banks.md) and the 60-period ceiling remains a finite design problem, not an infinite Gilbreath argument.
