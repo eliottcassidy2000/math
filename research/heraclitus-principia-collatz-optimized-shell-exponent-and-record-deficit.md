@@ -41,3 +41,26 @@ and the bounded correction give m(T)≥T/g−O_(x₀)(1). Therefore the record h
 D_t ≤ −(1/θ) log₂ t + O_(x₀)(1),    1/θ = 1.0358567600… .
 ```
 Indeed for each large T choose a record time t≤T achieving that height and use the product identity. The same identity shows why a slope with bounded-below deficit along a subsequence cannot belong to a nonrepeating orbit. The stronger logarithmic departure here is only along record times. Neither estimate forces any given orbit to have or avoid those parities, nor identifies its eventual cycle.
+
+## A joint height/valuation adjustment gives a larger logarithmic gain
+
+Keep the cutoff for total halving count at **S=floor(log₂ X)**, and shorten depth to
+```
+r = floor((log₂ X − η log₂ log₂ X)/u),
+η = 1/(2 A′(u)),   A(v)=v H(1/v).
+```
+This differs from increasing the depth while keeping S=ur; the two knobs need not be moved together. The high-budget endpoint interval now has size O(3^r), since X/2^S≤2. The low-budget residue count has upper bound O(binom(S,r)): both the integer rounding and the tail of the geometric density sum are of that size because X·2^(-S)=O(1) and S/r remains strictly below two. Stirling uniformly gives
+```
+binom(S,r) = O(2^(r A(S/r))/√r).
+```
+The expansion rA(S/r)=gr+A′(u)(S−ur)+O((log log X)²/log X) and the chosen η cancel the square-root factor. Therefore the uniform count improves to
+```
+O(X^θ/(log X)^γ),   γ=θη = 0.35620657… .
+```
+The exact definition γ=θη, rather than the decimal, is the assertion. The two powers can also be obtained by writing S=ur+η′ log₂ log₂ X and r=(log₂ X+ρ log₂ log₂ X)/u. Relative to X^θ, the high, low-density, and rounding powers in this proof are respectively −(1−θ)ρ−η′, −(1−θ)ρ−η′+A′η′−1/2, θρ+A′η′−1/2. The first balances both others at η′=η and ρ=−η; keeping the low-density and rounding errors separate is what changes the choice of depth.
+
+This gives a tail O(X^(θ−1)/(log X)^γ) for the log correction above height X. Inverting the count in the record proof improves the record-time inequality to
+```
+D_t ≤ −(1/θ) log₂ t − η log₂ log₂ t + O_(x₀)(1)
+```
+infinitely often along a nonrepeating infinite orbit. The new log factor sharpens this upper counting method, not a lower bound or an orbit-selection theorem.
