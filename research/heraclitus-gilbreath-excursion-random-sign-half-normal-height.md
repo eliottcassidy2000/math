@@ -29,3 +29,21 @@ If V/U≫k, take B=V and choose a so A=Ua is barely above 3V/5, in the required 
 S is the sum of the independent symmetric variables ±log p. The prime number theorem gives k∼(14/3)r/log r and σ∼sqrt((14/3) r log r); endpoint shifts are bounded. For each fixed real u, the characteristic function of S/σ is ∏ cos(u log p/σ). Its logarithm is −u²/2+O_u(max_p(log p)²/σ²) by the Taylor expansion, hence S/σ converges to the standard normal. Consequently |S| exceeds any fixed multiple of log(k+1) with probability tending to one. Together with the uniform factor estimates this proves the first claim. Use max(U,V)=sqrt(Q) exp(|S|/2) and bounded |log c(S)| for the second. Symmetry under U↔V gives independence of the limiting sign and magnitude.
 
 For comparison, the [free-sign solution](https://github.com/eliottcassidy2000/math/blob/ed22c19dd7be36601deb7ce2b3d4c677c16c3f1d/research/gilbreath-excursion-marked-height-two-residue-asymptotic-constants.md) has a bounded leading factor, 1/2 or sqrt(3)/2. Thus randomizing the prescribed marks generally does not simulate full minimization. The randomness here is **only** independent choices of signs within a deterministic prime bank. This proves neither a distribution of prime gaps nor simultaneous primality, adjacency, or the Gilbreath wall.
+
+## Fractional moments and their narrow crossover
+
+[Independently, Kaczynski](https://github.com/eliottcassidy2000/math/blob/ea844bbdf6fe17da3b83683694a35a6d0bc7bfe7/research/gilbreath-excursion-random-sign-height-half-normal-and-extreme-moments.md) obtained the same half-normal law and showed that the two pure signs dominate the ordinary mean and second moment. The following general formula identifies exactly **where extreme dominance starts**, extending both results. Uniformly for q in any compact subinterval of (0,∞),
+```
+E[m_*^q] ∼ (Q^q/2^k) ( (1/2)^q + (2/5)^q ) ∏_(p|Q) (1+p^(-q)).
+```
+In particular the weighted share of the two extreme profiles is asymptotic to the inverse of the last product. At fixed q<1 it tends to zero; at fixed q≥1 it tends to one. In the transition window
+```
+q=1−(log log r + z)/log r   (fixed real z),
+```
+the extreme share instead tends to **exp(−e^z log(9/2))**. The smaller shore's number of prime atoms, under weights proportional to m_*^q, converges in that window to Poisson(e^z log(9/2)).
+
+**Proof.** Assign the smaller bank product W to either side, so max(U,V)=Q/W. All ordered allocations have m_*=O(Q/W) with an absolute constant even for nearly balanced banks. To see this, scale the smaller of U,V by a power of two so B/A is in [1,2): when B starts smaller, scale it up; when A starts smaller, scale it up only as far as possible without exceeding B. If the ratio equals 1 replace it by 3/2 using factors 2 and 3; if it lies in [5/3,2), multiply A by 3 and B by 2 to put the ratio into (1,5/3). Multiplying both factors by four finally enforces the mod-four sum. These operations preserve every prescribed sign because Q has no factor 2 or 3.
+
+For each assignment of the smaller shore, weight each possible subset by W^(−q). The all-subsets total is the displayed Euler product, and its normalized distribution includes p independently with probability p^(−q)/(1+p^(−q)). Uniformly for q≥ε>0, E[log W] = O(r^(−ε) log Q), so W≤Q^(1/4) with probability 1−O(r^(−ε)). In this range W truly is the smaller shore, the ratio is at least Q^(1/2) and the preceding progression argument gives m_*=c·Q/W·(1+o(1)) uniformly, with c=1/2 or 2/5 depending on which factor holds Q/W. All remaining profiles contribute o(1) of the weighted total by the uniform O(Q/W) bound. Summing the two orientations proves the formula, and gives asymptotic total-variation equivalence to the same weighted subset experiment for the smaller shore.
+
+In the stated window, p=r y with y∈[4/3+o(1),6+o(1)]. The prime number theorem in rescaled fixed intervals and partial summation give Σ p^(−q)→e^z ∫_(4/3)^6 dy/y=e^z log(9/2). Meanwhile max p^(−q)→0 and Σ p^(−2q)→0. Hence the product tends to exp(e^z log(9/2)), and the generating functions of the weighted subset sizes converge to the Poisson generating function. For fixed q<1 the sum diverges by the same interval estimate; for fixed q≥1 it tends to zero. This is a sharp way in which averaging over marks differs from both minimizing and choosing a typical mark.
