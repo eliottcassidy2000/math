@@ -9,7 +9,7 @@ They differ by one swap, 10 ↔ 18. Their eleven-site local singular factors are
 
 ## Local conjugacy
 
-For p>11 let σ_p be the transposition of the two root residues −10 and −18 modulo p (identity on the rest). The common nine? more precisely ten retained offsets are C=A∩B. At p=17 both swapped offsets coincide with common required residues (10 with78;18 with52), so the two excluded root phases are both forbidden for both tapes. For every other p>11 neither swapped offset shares a residue with a common retained site unless both do. This follows by factoring the nonzero differences of 10 and 18 from C: the only prime factor above 11 which occurs is17, in the respective differences68 and34. Hence σ_p bijects root phases admissible for A with those admissible for B. The local prime-tuple factors (1−ν_p/p)/(1−1/p)^11 where ν_p is the number of retained residues therefore agree exactly. At p≤11, phase271 already certifies both sets.
+For p>11 let σ_p be the transposition of the two root residues −10 and −18 modulo p (identity on the rest). The ten common retained offsets are C=A∩B. At p=17 both swapped offsets coincide with common required residues (10 with78;18 with52), so the two excluded root phases are both forbidden for both tapes. For every other p>11 neither swapped offset shares a residue with a common retained site unless both do. This follows by factoring the nonzero differences of 10 and 18 from C: the only prime factor above 11 which occurs is17, in the respective differences68 and34. Hence σ_p bijects root phases admissible for A with those admissible for B. The local prime-tuple factors (1−ν_p/p)/(1−1/p)^11 where ν_p is the number of retained residues therefore agree exactly. At p≤11, phase271 already certifies both sets.
 
 If we keep the *entire* sixteen-site wheel occupancy vector rather than required sites only, σ_p preserves the swapped report everywhere except the small primes 13,17,29, where the two offsets have differing additional coincidences:
 ```
@@ -43,7 +43,7 @@ Y      C_Y                  nearest signed shift Δ
 53     48859308061754190    -12849998020241351970
 59     2882699175643497210  -925346435381562604410
 ```
-At Y=47 even the nearest shift exceeds the entire 2·10^15 region previously searched. This is a concrete obstruction to transporting the *same* integral witness through its local isomorphisms with controlled height. It does not rule out unrelated actual prime occurrences of B; it only rules out the particular local conjugacy as a global integer transport.
+At Y=47 even the nearest shift exceeds the entire 2.31·10^15 region of the earlier targeted searches. This is a concrete obstruction to transporting the *same* integral witness through its local isomorphisms with controlled height. It does not rule out unrelated actual prime occurrences of B; it only rules out the particular local conjugacy as a global integer transport.
 
 ## Replay
 
