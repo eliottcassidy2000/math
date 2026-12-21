@@ -1,0 +1,16 @@
+# Local counts at the exact long-gap primorial
+
+**PROVED in the all-wheel model.** Let H tend to infinity through powers of two and let B=∏_(p≤H+1) p. Use the length-2H word B^H A B^(H−1). In every interval I⊂(0,B) of length at least exp(0.9H), the number of short gaps A for which this word is admissible at every prime, with A≡B mod 4 and A≡1 mod 3, is uniformly
+    (1+o(1)) · |I|/12 · ∏_(H+1<p≤2H+1) (1−(2H+2−p)/p).
+Thus the exact long-gap primorial does not require one specially aligned short gap: the short gaps are distributed by their full CRT density, even in intervals exponentially shorter than B. In particular a short gap of size at most exp(0.9H)+1 exists for all large H, while B=exp((1+o(1))H). Each such word and its hot prefixes cover the whole dyadic block, as in the [exact primorial theorem](https://github.com/eliottcassidy2000/math/blob/849ccf28a3fb3e4d66a8da44fcc72c1b81bb52ab/research/cauchy-gilbreath-primorial-exact-all-sufficiently-large-dyadic-blocks.md). This is not a claim about actual consecutive prime occurrences.
+
+## Count all early classes, not just one alignment
+
+Primes ≤H+1 see at most two residues (only one at 2), and primes >2H+1 see too few offsets. For the rest, the [two-arc criterion](https://github.com/eliottcassidy2000/math/blob/f48453c9b556fcd965d4141b2e8e33475f1ba2b7/research/erdos-gilbreath-one-short-gap-minimal-full-wheel-scale.md) gives exactly f_p=2H+2−p bad classes of A modulo p. This counts A as a free parameter; the endpoint exclusion at p=2H+1 is A/B=1. Write ρ_p=f_p/p. Split the remaining wheel at 7H/4:
+    Q = ∏_(H+1<p≤7H/4) p,
+    T = {p : 7H/4<p≤2H+1}.
+CRT gives exactly Q·∏_(p|Q)(1−ρ_p) early classes modulo 12Q satisfying the side congruences and all early tests. The prime number theorem gives log Q=(3/4+o(1))H and |T|=(1/4+o(1))H/log H. Every one of the early classes contributes an interval of N=|I|/(12Q)+O(1) progression indices, and N≥exp((0.15+o(1))H), uniformly in the class and I.
+
+In an early progression, each p∈T still forbids f_p classes of its index, with ρ_p≤1/7+o(1). Intersection counts over a subset U⊂T are N·∏ρ_p+O(∏f_p) by CRT and counting in an interval. Take the two Bonferroni truncations of orders nearest |T|/2. The summed rounding error in either is at most 2^|T|(2H+1)^(|T|/2+O(1))=exp((1/8+o(1))H). In the independent-event calculation the omitted next order has upper bound 2^|T|(1/7+o(1))^(|T|/2+O(1)), exponentially smaller in |T| than the product ∏_(p∈T)(1−ρ_p), since 2/√7<6/7. That product is exp(−o(H)). Hence the actual surviving count in **every** early progression is (1+o(1))N·∏_(p∈T)(1−ρ_p), with a uniform relative error, by 0.15>1/8. Summing over all early classes gives the displayed formula.
+
+This changes the count from the specially aligned slice to the entire family. In particular it preserves the coarse uniformity but keeps the lost mass exactly as a product of local defects. It complements the [shift-density calculation](https://github.com/eliottcassidy2000/abstract-structures/blob/cc9ca60229d5daa27c43a61ce4bb559941472660/abstract-concepts/gilbreath-one-short-shift-density-endpoint-and-wheel-mean.md), which varies the common shift at fixed gap difference rather than varying the single short gap at the extremal long gap.
