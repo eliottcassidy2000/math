@@ -28,7 +28,7 @@ A^- B = (2^d J−2^d·1)/2 = 2^(d−1)(J−1).
 ```
 Thus with all N translates of the two supports, each off-diagonal ordered pair belongs to exactly q=2^(d−1) distinct ports. The count matrix q(J−I) has full rational rank N, so **N ports is exactly optimal**. The labels are a direct-product grid; each row/column phase contributes its sign, and their parity decides the right shore. Unlike a complementary full port, all unassigned labels remain neutral.
 
-In the exact-two case d=2 this applies to every odd composite N with two nontrivial odd factors (not necessarily coprime). At N=15 the two generators in Z/15 are 3 and 5; the formula gives exactly the explicit B above (check parity in negative coordinates). If n=N−1 and n−1 is prime, the lower bound by rank saturation applies and restriction gives exact n+1. In particular exact-two widths are n+1 at n=8,14,20,32,38,44,48,60, etc whenever n+1 is odd composite and n−1 prime. No claim for all remaining n.
+In the exact-two case d=2 this applies to every odd composite N with two nontrivial odd factors (not necessarily coprime). At N=15 the two generators in Z/15 are 3 and 5; the formula gives exactly the explicit B above (check parity in negative coordinates). If n=N−1 and n−1 is prime, the lower bound by rank saturation applies and restriction gives exact n+1. In particular exact-two widths are n+1 at n=8,14,20,32,38,44,48,62, etc whenever n+1 is odd composite and n−1 prime. No claim for all remaining n.
 
 ## Replay
 
