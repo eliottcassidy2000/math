@@ -77,3 +77,19 @@ if(A.join()!=="3245,3263,3623,5423"||B.join()!=="435436,453436,615436,633436"||
 Use [Hadamard's common history](https://github.com/eliottcassidy2000/math/blob/480f89fe688e473de2263c860a0aa35734af0d1c/research/hadamard-gilbreath-crown-tensor-sharp-carrier.md) `1357`, starting at 239 mod 1155 and ending at the old root 271. Observe `2112111111` after those four gaps. On the full cap-seven pinned fiber (including the fixed history), the initial part of the observation admits exactly the three nonzero rows `3245,3263,3623`; the previous extra row `5423` emits `0110` instead of `2112`. The four columns are unchanged. The full matrix now has rows `1101,1110,0011`: two columns agree, and deleting the duplicate leaves the crown with Smith diagonal `1,1,2`. Thus its entire nonzero Smith list has a factor 2. There are eight tapes, rather than just the six on the selected minor. This also holds allowing cap eight after the fixed history, without changing the support.
 
 To replay, in the full-fiber code allow maximal gap 7 in `legal` in place of 6. In `hit`, replace `[...w]` by `[..."1357"+w]` and compare `v` to `2112111111`. The nonzero row list, column list, and matrix must be as above.
+
+## The full-fiber torsion threshold is already cap six
+
+A different wheel phase removes the need for any marked initial history. Start at 824 mod 1155, pin the four-gap cut at 856 (half-span 16), and take nine more gaps to the endpoint at 934 (suffix half-span 39). Use observation `111000011` and terminal register `4,1,0,1`, with gap cap 6 throughout. Exhaustive replay gives the complete nonzero incidence matrix:
+
+```
+     326436654 362436654 542436654 546632454 564632454
+4336     1         0         1         1         1
+4354     0         1         1         1         1
+4516     1         1         0         0         0
+4534     0         1         1         1         1
+```
+
+There are 14 tapes. After deleting the duplicated row and columns the matrix is the crown itself, so the complete nonzero Smith list is `1,1,2`. This is sharp by the cited cap-five theorem.
+
+To replay use the four- and six-gap enumeration above with base root 824, cut half-span 16, final half-span 55, and right length nine. In `hit` compare the word to `111000011` and the terminal state to `4,1,0,1`; do not prepend a history.
