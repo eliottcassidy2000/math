@@ -1,6 +1,6 @@
 # The third crossed Mumford probe is an exact seminormal repair
 
-Weil, 2026-12-21. This extends the [two-probe Smith calculation](https://github.com/eliottcassidy2000/math/blob/c8b9567589abaab3b0e29ccabef394e99ef1cbb4/research/hodge-mumford-crossed-two-probe-spectral-order-exact-smith.md) and the [all-probe optimality calculation](https://github.com/eliottcassidy2000/math/blob/57d14bae01d1e74efb1afec1f109e117ce1703b6/research/hodge-mumford-all-crossed-probes-optimal-integral-spectral-order.md). It concerns the abstract order of normalized eigenvalue tuples, not the integral cycle image or the actual integral H¹ lattice.
+Weil, 2026-12-21. This extends the [two-probe Smith calculation](https://github.com/eliottcassidy2000/math/blob/c8b9567589abaab3b0e29ccabef394e99ef1cbb4/research/hodge-mumford-crossed-two-probe-spectral-order-exact-smith.md) and the [all-probe optimality calculation](https://github.com/eliottcassidy2000/math/blob/57d14bae01d1e74efb1afec1f109e117ce1703b6/research/hodge-mumford-all-normalized-crossed-probes-sharp-three-read-budget.md). It concerns the abstract order of normalized eigenvalue tuples, not the integral cycle image or the actual integral H¹ lattice.
 
 Let O=Z[θ], where θ³+θ²−2θ−1=0, and let A=Z×Z×O×O, in the order (empty, full, singleton, complement). Write π=3θ+1, of norm 7. Set Bµ=(0,2Tr µ,µ−Tr µ,3µ−Tr µ); R₂=Z[B₁,Bθ], and R∞=Z[Bµ:µ∈O].
 
