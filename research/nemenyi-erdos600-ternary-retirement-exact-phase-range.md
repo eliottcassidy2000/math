@@ -25,6 +25,6 @@ To see the maximum is strict in the interior, write u=a+x, a=1 or 2 and 0≤x≤
 $$
 uD(u)=xD(\widehat x)-\big[u\log_3 u-x\log_3 x-a(a-1)/2-a x\big],
 $$
-where the first term is zero at x=0 and otherwise \hat x is x rescaled by a power of three into [1,3]. The bracket is strictly concave in x>0. For a=1 its endpoint values are zero and 2log₃2−1>0; for a=2 they are 2log₃2−1 and zero. Thus the bracket is positive except at u=1,3. The existing D≤0 bound can therefore be equality only at those endpoints; both are attained by full cubes. The exact accumulation interval follows by continuity and density of the phases.
+where the first term is zero at x=0 and otherwise x̂ is x rescaled by a power of three into [1,3]. The bracket is strictly concave in x>0. For a=1 its endpoint values are zero and 2log₃2−1>0; for a=2 they are 2log₃2−1 and zero. Thus the bracket is positive except at u=1,3. The existing D≤0 bound can therefore be equality only at those endpoints; both are attained by full cubes. The exact accumulation interval follows by continuity and density of the phases.
 
 The same trinomial cap recursion thus gives both the lossless ternary blocks and the most expensive boundary. At that worst boundary every new digit keeps returning to the middle cap; finite-level Euler-style telescoping gives an exact envelope rather than a numerical search.
