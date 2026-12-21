@@ -1,0 +1,11 @@
+# What a surviving top-shell entry must remember
+
+Use the [protected upper-cap shell theorem](gauss-gilbreath-protected-upper-cap-shell.md). Fix a target cone I lying in [0,C] with some strict seed, and let d be the least strict seed distance from {0,C}; put B=C−d. Every subcone of I containing a strict seed has value at most B, because its minimum strict distance is at least d. A subcone containing only extremes has the exact Pascal value 0 or C.
+
+There is an exact equality witness for value B at the target:
+1. Trace a directed ancestry path through strict-containing cones of value B. Every ordinary step chooses the unique parent of value B, with its other parent exactly zero.
+2. The path ends either at a raw leaf of value B, or at an exceptional fold with an all-extreme parent of value C and the other parent of value d. In the second case the whole exceptional cone contains exactly one strict leaf, on its outer boundary, and its raw value is d or B.
+
+**Proof.** If neither parent equals C, both lie in [0,B] and absolute difference reaches B iff their unordered values are {0,B}. The B-valued one cannot be all-extreme. If a parent equals C, the shell theorem forces it to contain only extreme seeds. Its sibling differs at one outer raw position, where the only strict leaf must lie. Against extremes that boundary fold stays in {u,C−u}; equality |C−v|=B is exactly v=d, so u∈{d,B}. Conversely any declared endpoint and the actual zero sibling conditions along the path propagate B exactly. Uniqueness applies to the ordinary steps only; it is not an independence assertion about the required zero cones.
+
+This gives a certificate for losing **one more** unit beyond the distance-only bound: rule out all such anchored paths in the same cone. In particular, even if the arithmetic data permit both near-edge seed values d and B, they cannot pay for a persistent cap unless the marked overlap supports this all-zero-sibling route or an exceptional extreme phase. If neither endpoint type can occur anywhere in the cone, B is absent globally. Recurrence of a zero-free corridor, or actual prime-side prevention of the endpoint modes, is a separate unproved input. The result is an exact sign-free equality condition on integer folds, not a proof of renewal or Gilbreath's conjecture.
