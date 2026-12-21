@@ -22,7 +22,7 @@ m=(1/2)U+O(nV).
 ```
 The constants in the error estimates are absolute. More explicitly the first uses B=V and the first congruence-class coprime multiple A just above 3V/5; the second uses A=U and B just above U. The interval lengths 4(n+2) suffice and the strict ratio bounds follow once the bank ratio is large.
 
-There is also a uniform upper bound m≤6 max(U,V) even when signs cannot be swapped. If V≥U, use multiplier powers of 2 on U to obtain R=V/(2^k U)∈[1,2), then use the 1-or-3 multiplier trick from the earlier construction to obtain 1<R'<5/3 with b∈{1,3}; scale both factors by four. If U>V, take B/A=2^k V/U∈(1,2); if ≥5/3 use an extra factor2 on B and factor3 on A, bringing the ratio into (1,5/3); again scale both by four. All multipliers are powers of2 times at most3, hence unit at every prime of Q. This bound also follows directly from the fixed-sign construction. The equal U=V case only arises Q=1, irrelevant asymptotically.
+There is also a uniform upper bound m≤7 max(U,V) even when signs cannot be swapped. If V≥U, use multiplier powers of 2 on U to obtain R=V/(2^k U)∈[1,2), then use the 1-or-3 multiplier trick from the earlier construction to obtain 1<R'<5/3 with b∈{1,3}; scale both factors by four. If U>V, take B/A=2^k V/U∈(1,2); if ≥5/3 use an extra factor2 on B and factor3 on A, bringing the ratio into (1,5/3); again scale both by four. All multipliers are powers of2 times at most3, hence unit at every prime of Q. This bound also follows directly from the fixed-sign construction. The equal U=V case only arises Q=1, irrelevant asymptotically.
 
 ## 2. Typical marked height: half-normal law
 
@@ -48,7 +48,7 @@ E[m^α] ~ ((2/5)^α+(1/2)^α) · ∏_(p|Q) (1+p^α)/2.
 ```
 Here the product means one factor (1+p^α)/2 per prime.
 
-Proof. Split profiles by max/min≤n² and its complement. On the balanced event, m≤6n sqrt(Q); its contribution to any fixed positive moment is at most (6n)^α Q^(α/2). On the complement the two boundary formulas hold with relative error O(1/n). By symmetry of the sign profiles, E[V^α 1_(V>U)] and E[U^α 1_(U>V)] are both asymptotic to E[U^α]=∏(1+p^α)/2, because the opposite-orientation contribution is ≤Q^(α/2), and the balanced contribution is negligible compared with this product. Indeed that product is ≥Q^α/2^n while Q^(α/2)/2^n grows exponentially in n log r. This gives the stated formula.
+Proof. Split profiles by max/min≤n² and its complement. On the balanced event, m≤7n sqrt(Q); its contribution to any fixed positive moment is at most (7n)^α Q^(α/2). On the complement the two boundary formulas hold with relative error O(1/n). By symmetry of the sign profiles, E[V^α 1_(V>U)] and E[U^α 1_(U>V)] are both asymptotic to E[U^α]=∏(1+p^α)/2, because the opposite-orientation contribution is ≤Q^(α/2), and the balanced contribution is negligible compared with this product. Indeed that product is ≥Q^α/2^n while Q^(α/2)/2^n grows exponentially in n log r. This gives the stated formula.
 
 For α≥1, ∑_(p|Q) p^(−α)=O(1/log r)→0. Consequently
 ```
@@ -61,6 +61,34 @@ The tilted α-moment measure makes the mechanism more explicit: weighting by U^�
 
 ## 4. Finite sanity check
 
-At r=5, the previous exact first-product census has seven unforced primes, so 128 possible prescribed sign profiles. The mean is already strongly dominated by the all-equal profiles. Larger r amplify this separation; no sampling assumption about actual primes is being made: only the uniform choices of the *local sign register* are random.
+At the first concrete banks the concentration is already visible. Exact fixed-sign minimization over all profiles gives:
+| r | prime signs n | two extremes share of mean | share of second moment | median m/√Q | mean m/√Q |
+|--:|--:|--:|--:|--:|--:|
+| 5 | 7 | 68.52% | 97.58% | 4.45 | 317.14 |
+| 8 | 10 | 68.01% | 98.16% | 15.34 | 21086 |
+| 10 | 12 | 69.54% | 98.65% | 24.19 | 6.2443e+5 |
+| 12 | 14 | 70.58% | 98.93% | 37.65 | 2.1985e+7 |
+| 15 | 16 | 71.68% | 99.16% | 58.93 | 9.4835e+8 |
+
+The computation enumerates the multiplier of the larger prime bank up to the current upper bound, and chooses the first congruence-class coprime multiplier of the other bank. For fixed larger-bank multiplier the smallest feasible other factor minimizes height, making this an exact finite search. No sampling assumption about actual primes is being made: only the uniform choices of the *local sign register* are random.
+
+```js
+function gcd(a,b){while(b){let t=a%b;a=b;b=t}return a}
+const mod4=x=>(x%4n+4n)%4n;
+function solve(U,V){
+ let max=U>V?U:V,min=7n*max;
+ for(let t=1n;t*max<4n*min;t++){
+  if(V>=U){let B=V*t;if(gcd(t,U)!==1n)continue;let a=3n*B/(5n*U)+1n;a+=mod4(-B*U-a);while(gcd(a,V)!==1n)a+=4n;let A=U*a;if(A>=B)continue;let m=(A+B)/4n;if(m<min)min=m}
+  else{let A=U*t;if(gcd(t,V)!==1n)continue;let b=A/V+1n;b+=mod4(-A*V-b);while(gcd(b,U)!==1n)b+=4n;let B=V*b;if(3n*B>=5n*A)continue;let m=(A+B)/4n;if(m<min)min=m}
+ }
+ return min
+}
+for(let r of [5,8,10,12,15]){
+ let ps=[];for(let p=3;p<=6*r+2;p+=2){let ok=true;for(let d=3;d*d<=p;d+=2)if(p%d===0){ok=false;break}if(ok&&(p%4===1?r<3*((p-1)/4):r<3*((p-3)/4)+1))ps.push(BigInt(p))}
+ let Q=ps.reduce((a,b)=>a*b,1n),sum=0n,sum2=0n,ex=solve(1n,Q)+solve(Q,1n),ex2=solve(1n,Q)**2n+solve(Q,1n)**2n,vals=[];
+ for(let mask=0;mask<1<<ps.length;mask++){let U=1n;for(let i=0;i<ps.length;i++)if(mask>>i&1)U*=ps[i];let m=solve(U,Q/U);sum+=m;sum2+=m*m;vals.push(m)}
+ vals.sort((a,b)=>a<b?-1:a>b?1:0);console.log(r,Number(ex)/Number(sum),Number(ex2)/Number(sum2),Number(vals[vals.length>>1])/Math.sqrt(Number(Q)),Number(sum)/vals.length/Math.sqrt(Number(Q)))
+}
+```
 
 Historical connections: the old p²qr atom-vs-squarefree Ferrers decomposition makes the product U,V exact, the arithmetic tensor marked gluing keeps the local sign bits instead of discarding them when taking a determinant, and the earlier rare-hub phenomenon (mean dominated by a tiny exceptional part of a distribution) is here an exact arithmetic height moment law. The free-sign vs fixed-sign distinction is crucial for the absolute-shtuka-style comparison question: a cheap optimal lift does not price a typical marked lift, and a mean over all possible signs is much worse still.
