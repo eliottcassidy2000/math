@@ -1,0 +1,18 @@
+# The spare-two sign shear splits: the binary gate still stops at three
+
+In the [binary rank gate](./automorphism-tower-binary-rank-zero-test-and-quotient-subtraction-port.md), let the operator rank be r≥4 and the complementary dimension d=2, with l≥2 affine factors. The [generic termination calculation](./automorphism-tower-binary-gate-generic-third-step-and-single-center-criterion.md) leaves this branch open: the first variable output L has Z(L)=C₂ and Aut(L) has a central sign shear. Here that shear is shown to be a direct factor. The center ranks are therefore r+2,1,l+1,0, so even this low-dimensional exception is a timer and not a recurrent counter.
+
+Write L=B^(l+1)⋊C_GL(V)(N) as before, where B=R⊕W and dim W=2. Write A=GL(R), S=GL(W)≅S₃. The characteristic 2-core U of L comprises the translation module and the three unipotent blocks of the centralizer. The quotient is A×S: neither factor has a nontrivial normal 2-subgroup. Fix J=C₃ in the displayed S. Its image in L/U is characteristic: it is the center of (A×S)'=A×C₃, since A is perfect and centerless. In its full preimage U⋊J every subgroup of order three is a Sylow 3-subgroup and hence conjugate to J. Every automorphism of L therefore has a representative preserving J after an inner correction.
+
+The following smaller group extracts the sign shear without computing Aut(L). Let N₀=N_L(J), C=C_L(J), and D=C_(N₀)(C'). These groups are preserved by every automorphism that preserves J. The fixed subgroup P=C_U(J) consists exactly of the R parts of the translations together with the U→R block of the unipotent centralizer: the W translations and the W→R, U→W blocks have no J-fixed vectors, since the order-three action on W is irreducible with no fixed vector. Thus P is elementary abelian, S acts trivially on it, and as an A-module it is R^(l+1)⊕End(R). Any element of U normalizing J centralizes it, since its conjugation is invisible in L/U and J embeds in that quotient. Consequently
+```
+N₀ = P ⋊ (A×S),       C = (P⋊A) × J.
+```
+The derived subgroup C' contains A and is contained in P⋊A. An element of N₀ centralizing C' has trivial A-image, because A is centerless. It commutes with A precisely when its P-coordinate is fixed. Since P is abelian and S acts trivially on it, that condition suffices to commute with all of C'. The A-fixed subspace of P is the scalar line, namely <z>=Z(L), giving
+```
+D = <z> × S₃.
+```
+
+This construction gives a homomorphism Aut(L)→Out(D): inner-correct an automorphism to preserve J, restrict to D, and take the outer class. Two corrections differ by conjugation from N₀. Its action on D is inner, because P and A commute with D and the remaining S acts by ordinary inner conjugation. This also proves multiplicativity, by composing representatives that preserve J. Now Out(C₂×S₃)=C₂, with its nontrivial element the shear by the sign of S₃: the center is characteristic, the quotient automorphism is inner, and the only remaining displacement reads sign. The central sign shear of L restricts to that nontrivial outer class. It preserves J since 3-cycles have sign zero. Hence the map to Out(D) is a retraction onto its central order-two subgroup, proving the split.
+
+By the unique-character computation in the generic note, this shear is all of Z(Aut(L)). The kernel of the retraction is centerless because the product is direct. Thus F_l(L) is a direct product of a centerless factor with C₂^(l+1), and one more F_l step kills its center by the same split-center criterion used elsewhere. No full classification of Aut(L) or assumption on its crossed maps is required. The result concerns this binary gate, not the general finite automorphism-tower stopping problem.
