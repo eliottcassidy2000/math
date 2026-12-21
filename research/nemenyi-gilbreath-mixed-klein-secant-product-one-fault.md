@@ -1,0 +1,25 @@
+# Mixed XOR labels with one shared secant fault and no rereads
+
+Consider N≥1 independent copies of the [span-21 Klein seam](https://github.com/eliottcassidy2000/math/blob/a7d4517f8e328525965fad71ecbf7c6da8fed615/research/nemenyi-gilbreath-hidden-terminal-klein-four-seam.md). Fix the observed label at each site. A slow site (label 0012002) has x, y and x−y reports; a fast site also has x+y. The [physical census](https://github.com/eliottcassidy2000/math/blob/05085405a8d78ec9ec7931ff1a6e09a086938a5e/research/nemenyi-gilbreath-klein-four-secants-split-fault-frontier.md) provides sufficiently many **distinct** interval slots of each report type, including two slots for each available mixed type. Queries stay inside a single site, can interleave arbitrarily, and one answer in the whole product may be wrong. There are **no rereads** of a physical slot.
+
+**Exact adaptive worst case:** 3N+2 if every site is slow, and 3N+1 if at least one site is fast. If there are F fast sites, the exact fixed cost is 5N−F. Under an independent uniform tape at every site and honest replies, the sharp expected cost of an algorithm still protecting against one lie is **5N/2**. The strategy attaining the noisy worst case also attains this mean.
+
+## Local algorithm simultaneously prices honest and faulty replies
+
+Ask the difference chord. An out-of-range reply spends the lie and two truthful axis queries finish. If the first chord reply is a singleton, use a **different physical chord of the same partition** to confirm. A matching response finishes in two queries; different responses spend the lie, and two truthful axis queries now finish, even if one response was out of range.
+
+If the first chord reply is the merged value, a slow site asks both axes. An honest transcript finishes in three queries: the axes determine the address, and every competitor differs in at least two of these three replies. If that transcript is inconsistent, the lie is known spent and two additional truthful axis slots suffice, giving at most five.
+
+For a fast site in the merged case, ask the complementary chord next. If its answer is out of range or is its own merged value, the two chord replies are inconsistent and two truthful axes suffice. Otherwise it selects one of the first merged pair. A single axis confirms it in an honest transcript; the only rival at distance one before that axis is the opposite member of the first merged pair. In the event of a discrepancy use the other axis, completing the four-type distance-three bank.
+
+The local algorithm either spends no more than three reads or detects the unique lie. Once detected, subsequent sites need only two truthful axis reads. If there is a fast site, reserve one for last. A faulty slow site costs at most two extra reads but saves at least one later read; a faulty fast site costs at most one extra. This gives 3N+1, and the all-slow bound follows similarly without the reserve. On honest replies the first chord is singleton with probability one half, so exactly half of each site's honest transcripts cost two and half cost three, giving the claimed mean.
+
+## Lower bounds
+
+For fixed banks, a pair of tapes can differ at only one site, so each local bank must separately have distance three. This gives the sum of the local minima.
+
+For feedback, on the first query in each site answer from a nonsingleton class and commit to one tape in that class. A competing tape agreeing on the first response then forces at least two further reads in that site for a distance-two honest certificate. Hence some honest transcript takes ≥3N queries. Flip the final answer to that of a competitor still feasible just before it; the changed transcript leaves the true tape and competitor feasible, forcing another query. This argument allows arbitrary interleaving.
+
+For all slow sites, use the [three-path last-flip adversary](https://github.com/eliottcassidy2000/math/blob/19408d91973437c9563934ddc883bfbe296edfa2/research/heraclitus-gilbreath-all-n-independent-secant-worst-case.md), now on the three local addresses 00,01,11. All allowed reports restrict to binary partitions there. Reject the first two isolated singletons on each site. If the truthful transcript uses exactly 3N queries, the last query must isolate the third candidate in its site, distinct from the first two rejected candidates. Flipping it leaves all three candidates alive with one mismatch each, so two more binary queries are required. If the truthful transcript already costs ≥3N+1, the ordinary last flip is enough.
+
+Even along honest transcripts every site costs at least two queries, and it needs three whenever its first read collides on its true candidate. Each report has at most two singleton classes. Under the independent uniform prior, conditioned on observations in other sites before its first read, the unqueried site is still uniform. Thus the collision probability is at least one half in every site, proving the expected lower bound. This is a product of finite secant registers, not a claim about prime data or faults on shared endpoints.
