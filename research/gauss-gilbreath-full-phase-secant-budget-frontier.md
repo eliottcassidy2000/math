@@ -12,7 +12,7 @@ For the same twenty-tape phase and independent report-fault model as the [hybrid
 
 The adaptive cap is per branch. Without occupancy at all, the unrestricted minima are still eight fixed and six adaptive. Thus occupancy reduces the number of expensive chord reads, but not the best possible total. The gap-only hybrid previously needed eleven fixed and seven adaptive.
 
-A fixed optimum uses occupancy at +18 and +22 and six chords: (1,3),(1,5),(1,6),(2,5),(2,6),(5,6). At most three chords can be used if the total is ten, for example occupancy at 6,10,18,22,40,42,46 plus (1,3),(2,5),(5,6). An optimal six-read hybrid with at most three chords can start at occupancy +36; the chord-only variant can start with chord (0,5).
+A fixed optimum uses occupancy at +18 and +22 and six chords: (1,3),(1,5),(1,6),(2,5),(2,6),(5,6). A ten-report bank can use just three chords, for example occupancy at 6,10,18,22,40,42,46 plus (1,3),(2,5),(5,6). An optimal six-read hybrid with at most three chords can start at occupancy +36; the chord-only variant can start with chord (0,5).
 
 ## Exact certification
 
