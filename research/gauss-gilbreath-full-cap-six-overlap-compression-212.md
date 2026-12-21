@@ -21,7 +21,7 @@ Use CRT for all these finite prime choices, and choose lifts of the free indepen
 ```js
 const P=["3263","3245","3623","5423"], S=["453436","615436","633436","435436"];
 const off=(s,a=0)=>[a,...Array.from(s,g=>a+=2*Number(g))];
-const T=P.map(a=>S.map(b=>off(a+b))), L=["333","513","335","515"].map(s=>off(s+"54264351"));
+const T=P.map(a=>S.map(b=>off(a+b))), L=["3335","5135","3353","5153"].map(s=>off(s+"4264351"));
 const E=T.flat().concat(L), good=[];
 let before=0;
 for(let i=0;i<20;i++)for(let j=0;j<20;j++)if(i!==j)for(let d=2;d<=78;d+=2){
