@@ -1,3 +1,5 @@
+> **Correction:** The matching-based widths 266 and 325 and the derived matching comparisons below are withdrawn. The exact independent replay gives 171 for the individual caps, 236 for the span, and 243 for the outer box at this edge. See [proof and replay](https://github.com/eliottcassidy2000/math/blob/main/research/weil-gilbreath-three-gap-exact-span-and-two-guard-frontier.md).
+
 # Replacing the three caps by one span at the sharp two-million prefix
 
 At prime 20,831,299 the next three actual half-gaps are (12,105,12), with total 129. The [three-append hybrid test](https://github.com/eliottcassidy2000/math/blob/fff0b2c3c161e686721b50d999d844f707db1f2d/research/weil-gilbreath-three-append-skip-matching-and-joint-rails.md) needs 266 old entries for that rectangular box, the width maximum in the [two-million panel](https://github.com/eliottcassidy2000/math/blob/ab631226476ecfc0c64d11d52c063f2abd097745/research/weil-gilbreath-three-append-two-million-replay.js).
