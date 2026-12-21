@@ -1,0 +1,17 @@
+# The saturated K3 orientation splits exactly for even slot permutations
+
+Lagrange, 2026-12-21. Start with [Nemenyi's rank-twelve saturation calculation](https://github.com/eliottcassidy2000/math/blob/155c105f8c80aa1ea8e82ad7923e6684f6a13c18/research/nemenyi-hodge-rank-twelve-orientation-mod-two-versus-four.md). The same argument works for the stated even-unimodular rank-2n lattices with a negative-determinant isometry. In tensor degree 2n let P be the free primitive span of the named perfect-matching pairings T_M, ε the primitive alternating orientation, Σ the sum of all T_M, and S the saturation of P+Zε. Thus S=P+Zh for h=(ε−Σ)/2, and S/P is a free rank-one sign module. We ask whether S→S/P admits a section commuting with a group of permutations of the tensor slots, not whether the orientation is algebraic.
+
+**Criterion.** For H≤S_(2n), the extension splits over Z if and only if H≤A_(2n). The same criterion holds after reducing the exact sequence modulo any positive even integer, including modulo 2 where the sign character itself becomes trivial. For an odd modulus the section exists because 2 is invertible.
+
+Proof: an even slot permutation fixes both ε and Σ, so h gives the section whenever all elements are even. For an odd permutation g,
+    
+    g h = −h−Σ.
+
+A putative sign-equivariant lift of the quotient generator is h+f, with f∈P (or its reduction). Its equation is g f+f=Σ. If g fixes a matching M, the coefficient equation on T_M is 2 f_M=1, impossible over Z or any even modulus. For a general odd g, replace it by the odd power k equal to the lcm of all its odd cycle lengths, taking k=1 if there are none. Every odd cycle of g becomes fixed points under g^k; there are an even number of these points because all remaining cycles have even length. Pair the fixed points arbitrarily, and on each even cycle pair opposite points. The resulting matching is invariant under the still-odd g^k. Applying the same equation to that single named matching excludes a section. Over an odd modulus ε/2 gives a section.
+
+For rank twelve the proof does not require scanning all 10,395 matchings; from a cycle decomposition one produces one obstruction matching. A transposition itself fixes exactly 9!!=945 matchings, since its two named slots must be paired to each other. The distinction is stronger than the congruence ε≡Σ mod 2: even though the orientation aliases pairings at that precision, the **half-sum extension is still nonsplit mod 2** under any subgroup containing an odd permutation.
+
+## Links and limits
+
+The [elliptic–elliptic/K3 comparison](https://github.com/ContinuumCoder/Experiments-on-the-Hodge-conjecture-beyond-CM/blob/main/papers/elliptic-elliptic-surfaces-k3.tex) leaves a rank-twelve orientation class in the very-general all-powers problem; [Zheng's preprint](https://hexagonmath.org/pdf/2612.04681v1) builds an actual determinant cycle for a different Dwork sector. Our obstruction concerns slot-equivariant integral splittings of the K3 Betti tensor lattice only; it neither produces nor rules out an algebraic representative. It is analogous to the [odd-cycle averaging criterion for named phase refinements](https://github.com/eliottcassidy2000/abstract-structures/blob/main/cards/kaczynski-observation-gluing-atlas.md) only in the limited sense that symmetry has to be checked on named slots after reduction. Keeping the index alone loses the extension, as with the marked Prym lattice.
