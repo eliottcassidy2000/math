@@ -45,3 +45,11 @@ for(let t=2;t<=56;t++){
 console.log(mins);
 ```
 The boundary and each minimum have conditional actual-prime realizations under Dickson: assign separate guard primes larger than the span to all skipped odd offsets, use the unique guard residue that makes its skipped offset composite, and observe that none of the retained forms is zero at its guard. This yields one CRT progression on which the retained forms remain admissible. It says nothing about the prime-2 wall. By contrast an actual shorter example is the consecutive block from 13 to 53, eleven primes, with P=11 and t=2; both wheel primes are active there.
+
+## Keeping every relevant prime active
+
+The two h=3 tapes are 0100100101101 and 0100101101101. For each, every nonzero slope modulo 7 fills all seven offset residues, so **7 must divide t**. Their minimum t=56 is therefore not merely the outcome of a search for a lucky slope. If all five primes 3,5,7,11,13 are required active, the minimum defect rises from 3 to 5.
+
+Here is the complete count when all five primes are active. For fixed b and prime p define M_p(b) to be the number of local ordered pairs (t mod p,P mod p), t nonzero, on which all 13 marked sites are nonzero. By CRT the number of global (t mod 15015,P mod 15015) for that tape is the product of the five M_p(b); requiring P odd gives exactly one lift for P mod 30030. Unlike counting distinct slopes, summing over tapes keeps all fibers separate.
+
+Exactly eight tapes survive. Four h=5 tapes have local counts (1,1,1,25,42), two h=5 tapes have (1,1,2,20,42), and both h=7 tapes have (1,1,2,20,42). Thus the numbers of marked tape/slope/base triples are **7,560 at defect 5** and **3,360 at defect 7**. The minimum slopes in these two strata are 34 and 71. To check the table, replace the existential slope test in the earlier loop by a loop over t=1,…,p−1 separately at each p. For each t count the P satisfying the same predicate and add over t. The table counts wheel patterns, not consecutive-prime tuples.
