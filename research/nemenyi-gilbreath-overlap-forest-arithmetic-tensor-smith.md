@@ -40,3 +40,27 @@ Fix M even and restrict the two endpoint alphabets to residues a,b with a−b≡
 All this respects the archive distinction between an endpoint value and the name that mediated it. On actual consecutive primes the possible ordered pairs at a depth need not form a Cartesian product of height alphabets, and the next row combines overlapping pairs; a matching theorem for the local table is not a bound on actual consecutive prime statistics or a proof of Gilbreath. A concrete test for a stronger certificate is to identify which matching edges are excluded jointly by consecutive-prime adjacency rather than by reducing individual heights.
 
 Checked the integral cut formula and the modular rank/matching comparison for all pairs of nonempty subsets of {0,…,5}, at p=2,3,5 (11,907 comparisons).
+
+## 4. Consecutive primes already realize a joint rank-three mod-8 carry table
+
+Use ordered half-gaps of consecutive odd prime triples, so a pair (x,y) at start a means the actual consecutive primes a, a+2x, a+2x+2y. At M=8 choose X=(8,24,32) and Y=(4,12,28). Every Cartesian pair is realized, with the following starting primes:
+```
+                y=4        y=12       y=28
+x=8             2593       77431      956617
+x=24            113843     361111     9376793
+x=32            107377     1582813    6443167
+```
+For each entry the closed interval from a to a+2x+2y contains exactly those three primes. Recording exact ± signs gives the half-residue matrix
+```
+(2C/M) mod 2  = [1 0 0; 1 1 0; 1 1 1].
+```
+It has rank three *on genuinely realized joint pairs*, not merely on a relaxed Cartesian set of heights. The nine pairs occur in separate windows; this is not a claim that the same joint table occurs at one site or across one prime triangle.
+
+As a reproducible finite panel, sieve primes through 10,000,000 and keep every ordered adjacent half-gap pair with both heights between 1 and 64. For M=2,4,8,16 the largest ranks among fully realized rectangular tables on any fixed pair of complementary residue classes are respectively 10,5,3,2. Exact search uses interlacing: a rank-k submatrix of the nested-prefix comparison has k distinct nonempty prefixes, so one can select witnessing columns y₁<x₁<y₂<x₂<⋯<y_k<x_k. Equality is excluded because the two residue classes differ. Conversely such a fully realized list gives a unit lower-triangular k×k minor. Search these lists by adding y and then x, rejecting as soon as any of the required cross pairs is absent. The largest witnesses in the panel are
+```
+M=2:  X=(2,6,8,12,14,18,20,24,26,30)  Y=(1,3,7,9,13,15,19,21,25,27)
+M=4:  X=(4,12,16,24,28)                Y=(2,6,14,18,26)
+M=8:  X=(8,24,32)                      Y=(4,12,28)
+M=16: X=(17,33)                        Y=(9,25).
+```
+Thus prime adjacency does exclude many cells, but already permits independent half-residue comparison directions. A proposed rank-one dyadic carry compression for all occurring window pairs fails on these nine mod-8 examples; a proof at the prime-2 wall would have to use how those directions can or cannot be assembled simultaneously at that wall.
