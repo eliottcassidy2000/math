@@ -1,0 +1,13 @@
+# A local ternary island gives an exact two-count Gilbreath collar
+
+This is a joint magnitude/parity test, but it is conditional on a local integer cap, not a bound deduced from a low-cost chord. It combines the [exact ternary Ferrers shelter](https://github.com/eliottcassidy2000/math/blob/943d7217eb67228434d472f0d6c94a40dca5943b/research/riemann-gilbreath-ternary-relay-ferrers-shelter-rank.md) with the [short finite driver certificate](https://github.com/eliottcassidy2000/math/blob/bd026b61d6a485373be562ff4578b88e357f26df/research/gilbreath-million-gap-coarse-parity-renewal-368-and-219-driver-certificates.md). The [bounded predecessor with unbounded new gap](https://github.com/eliottcassidy2000/math/blob/b572c176a252b7fb0df672a113bbe9e03d55e1ef/research/cauchy-gilbreath-fixed-small-predecessor-and-unbounded-silent-edge.md) explains why neither the integer cap nor a bound on the entering state can generally be recovered from a fixed ending word.
+
+At a chosen depth R, take the relevant slice of the *old* normalized row ending immediately before an appended endpoint. Suppose its entries lie in {0,1,2}. Call d the distance, counting left from the slice's rightmost cell, to the first odd marker 1. Every right-edge driver before depth R+d is either 0 or 2; every driver from depth R+d onward, while its full cone stays in the slice, is either 0 or 1. The first part is the all-even cone, the second part is the Ferrers shelter theorem with an odd marker included. This is an endpoint-dependent local reset; the remainder of the row need not be bounded or binary.
+
+Let a count the 2s before the marker, and b count the 1s after it within the tested collar. Put F_c(x)=|x−c|. The complete map on the entering value x is exactly
+```
+x ↦ F_1^b(F_2^a(x)).
+```
+Zeros do nothing, and each phase has one nonzero driver magnitude. This is an exact two-count description, not an independence estimate. In particular if x≤B with B≥2, the two-phase output is ≤1 whenever b≥B−1, regardless of a. If x is known exactly, the condition is b≥max(0,F_2^a(x)−1). For x odd, the first phase alone reaches and preserves 1 exactly when a≥(x−1)/2. Thus a parity-silent prelude can cool an odd entering state by two per active step; it need not be treated as wasted time. One additional integer digit is needed to count the 2s in that prelude.
+
+All statements concern a cone whose ancestry stays in the verified ternary slice. They neither guarantee such a slice at any fixed depth for all true prime windows nor show that its reaching height is small. They give a concrete moving-collar substitute for a global binary-reset assumption: certify the short slice to cap two, then use its rightmost odd marker to locate the binary phase.
