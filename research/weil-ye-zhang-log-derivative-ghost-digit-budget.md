@@ -34,6 +34,14 @@ In fact the first **2m−1** logarithmic coefficients are necessary and sufficie
 
 Replay: direct triangular recurrence for L counted all fibers over eight (p,e,m) grids, 59,469 unit jets; all matched exact size. Representative counts: (2,1,12) gives fiber 64, (2,2,6) gives 16, (2,3,4) gives 8, and (3,3,3) gives 3. The recurrence is g_j=j u_j−Σ_(i<j)g_i u_(j−i). For the field counterexamples no sample bound is used.
 
+## Exact collision length at every prime (sharp extension)
+
+The cutoff interpolates exactly: **the first 2m−max(1,m mod p) logarithmic coefficients are necessary and sufficient** for fixed-degree-m squarefree polynomials over F_p. This includes m<p and does not require the polynomial to split.
+
+To prove the upper bound, put S=T^p and write U(T)=Σ_(r=0)^(p−1) T^r U_r(S), V similarly. The zero-th pieces are units at S=0; every nonzero piece has degree at most n_r=floor((m−r)/p). Set W=U/V and compare W with U_0(S)/V_0(S). Multiplication by the unit V V_0 preserves order, so their first discrepancy is the least p·ord_S(U_r V_0−V_r U_0)+r among nonzero pieces, r>0. At least one such piece exists: otherwise U/V is a p-th power rational function, impossible for two distinct squarefree polynomials (use their ratio in X, which has a simple zero or pole). The first discrepancy has exponent not divisible by p, so T W'/W begins there too. For r>0 with n_r≥0, the displayed index is at most p(n_r+n_0)+r. Write m=pn_0+t. If t>0, indices r≤t give at most 2pn_0+t and r>t at most 2pn_0−1. If t=0 the maximum is 2m−1.
+
+Sharpness for t=0 is the previous constant-derivative family. For 0<t<p and m>t, choose b,c≠0 and compare A=X^m+b with B=X^m+b+cX^t. Both are squarefree: a nonzero critical point of B satisfies X^(m−t)=−c because m and t agree modulo p, hence evaluates to b, and B(0)=b. A direct calculation gives A'B−AB'=−btc X^(t−1), so the first separating index is exactly 2m−t. If m<p, use two distinct constant terms in X^m+b, allowing the zero constant only when m=1 or choosing a split squarefree pair via the general witness X^m+b vs X^m+c with distinct nonzero b,c. The case p=2,m=1 is immediate from the first coefficient. In each case the degree is part of the mark. Exhaustive adjacent-word replay confirmed the cutoff at 25 prime/degree pairs with small p and m. This is a residue-class splitting method: the differential kills the zero wing, but a nontrivial comparison comes from a cross product with one surviving wing.
+
 ## Prior work reused, and what fails to transfer
 
 - [Grassmannian rotated-root moments](https://github.com/eliottcassidy2000/math/blob/7b5370be5d524171fa88cdcfa1bd220762e4b29a/research/weil-paper-digest-sierpinski-seams-moore-and-observers.md): whole cyclic blocks hide in complex power sums; here even separable candidates collide because multiplication by j on the j-th digit loses valuation. Chern/Newton conversion over characteristic zero cannot be carried into a finite residue ring without that cost.
