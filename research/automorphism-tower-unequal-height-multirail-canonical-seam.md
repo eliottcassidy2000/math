@@ -60,3 +60,5 @@ with trivial factors omitted. The group can be noncyclic when all three quantiti
 The result classifies additive homomorphisms equivariant for the diagram alone. If these are central-automorphism receipts for an actual finite group, the extra invertibility condition and their composition law must still be imposed. It does not identify all automorphisms of the original group from the diagram.
 
 This unequal-height law refines the two-counter obstacle: a zero test producing a blind short companion may leave a readable high tail in the larger counter without any separate intrinsic names, but the overlap is genuinely erased. It connects the Recamán height choice, the same-mark integral lift and the tournament two-shore comparison with a precise gcd/Smith budget. The pure halting compiler remains open.
+
+Independent exact replay at p=3: for all 125 pairs of heights 1≤T₁≤T₂≤4 and all allowable defects, enumerate every compatible cross-shear coefficient pair and every locally allowable q₁,q₂. Direct equivariance agrees with the overlap congruence in every case, and the count agrees with p^(T₂−max(e₁,e₂)).
