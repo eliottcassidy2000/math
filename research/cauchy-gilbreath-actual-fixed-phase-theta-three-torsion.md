@@ -72,3 +72,12 @@ return {lo,hi,rr};
 const check=full(2500000000,7500000000);
 if(JSON.stringify(check)!=="{\"lo\":2500000000,\"hi\":7500000000,\"rr\":[{\"word\":\"3263453436\",\"S\":[0,6,10,22,28,36,46,52,60,66,78],\"base\":86822723,\"residues\":1764000,\"stats\":[101586311,63484,4],\"hits\":[{\"x\":12909923119441,\"j\":5588711307,\"extra\":[40]},{\"x\":13807637680261,\"j\":5977332329,\"extra\":[42]},{\"x\":15188727752161,\"j\":6575206819,\"extra\":[]},{\"x\":17108888590141,\"j\":7406445277,\"extra\":[18,76]}]}]}")throw Error("full-scan replay");
 ```
+
+## Pinning either fixed-phase top row: guard ceiling 53
+
+As a separate conditional experiment, keep all three actual top roots unchanged, using either occurrence of 3263453436, and place the bottom roots at the respective top roots plus one unknown common shift b≡0 mod 2310. In contrast to the [older mixed-root pinned chart](https://github.com/eliottcassidy2000/math/blob/824e29e21afeb3181aa08052c2833c4b8b87bced/research/littlewood-gilbreath-prime-theta-pinned-top-row-common-translation.md), both resulting fixed-phase charts have sharp guard ceiling **53**. Up through 47, at most 14 of the 15 holes can be caught in either case. At 53 the first chart needs eight guard primes and the second nine, when minimizing within this ceiling. The respective sufficient pairs (prime, b residue) are
+
+    earlier: (17,0) (19,5) (23,5) (29,4) (31,0) (37,6) (43,18) (53,29)
+    later:   (13,0) (17,0) (23,10) (29,12) (31,0) (37,0) (41,38) (47,40) (53,30).
+
+To reproduce the exact optimum, use the 16 wheel-permitted offsets (0,6,10,12,18,22,28,36,40,42,46,52,60,66,76,78), with the 11 bottom retained offsets in each column from the witness table. For each prime above 11 in ascending order, reject shifts colliding with any of the 33 translated retained sites; each remaining residue gives a 15-bit union-coverage mask. Starting with the empty mask, the recurrence retains the old entries and unions each old mask with each new mask, using the smaller prime count for equal coverage. At cutoffs 13,17,19,23,29,31,37,41,43,47,53 the maximum coverages are respectively (3,5,6,8,9,11,12,14,14,14,15) and (3,4,5,6,8,11,12,13,14,14,15). The 33 variable forms are admissible: the wheel and guard residues are safe by construction, each unchosen prime ≤31 has a safe shift residue by inspecting the retained union, and larger unchosen primes cannot be saturated by 33 sites. Dickson would supply a common shift. No such shift is proved here.
