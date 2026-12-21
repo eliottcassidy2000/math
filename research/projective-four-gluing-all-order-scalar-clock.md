@@ -70,3 +70,17 @@ Indeed multiplying by (1−Qt) gives an analytic function in |t|<Q^-2; extractin
 - [Residue 290 signed transport and scalar A000568 recurrence](https://github.com/eliottcassidy2000/math/commit/361f4e15bcade063f81d00323e841462ebf32c7b): the recurring rule is to compose the marked witness fibres before taking a scalar shadow. The Fitting block mass convolution is an exact example of that procedure, not an identity for A000568.
 
 These are exact comparison-lattice statements, not a proof of the Moore graph, RH, or an absolute-shtuka existence theorem.
+
+## 4. The full scalar clock becomes the symmetric-group derangement law
+
+At s=q the all-order recurrence has a surprising F_1-style limit. For each fixed m, the j<m terms tend to zero as q→infty, while the j=m term tends to (-1)^m/m!. Thus
+
+    P_(q,m) -> D_m = sum_(j=0)^m (-1)^j/j!,
+
+exactly the probability that a uniform permutation on m letters has no fixed point. It is not just the eventual e^-1 coincidence: the entire finite-rank sequence is the derangement sequence divided by m!, including the first impossible rank m=1 and the first admissible rank m=2. No bijection is assumed. In fact uniformly over every m>=2,
+
+    P_(q,m) = D_m − D_(m−2)/(2q) + O(q^-2).
+
+Proof of uniformity. In the recurrence, the cumulative absolute contribution of the j<m terms, summed over all m, is at most (e−1)/(q²−1), because 0<=P<=1, binom(q,j)<=q^j/j!, and the remaining product is at most one. The j=m coefficient is binom(q,m)q^-m times product_(i=1)^(m−1)(1−q^-2i). The latter differs from one by at most 1/(q²−1). The former equals (1/m!)(1−m(m−1)/(2q)+E_m), where |E_m|<=m²(m−1)²/(8q²), by the first two Bonferroni inequalities for product_(i=0)^(m−1)(1−i/q) when m<=q. When m>q the coefficient is zero and the same bound holds since x−1<=x²/2 for x=m(m−1)/(2q)>=1. Therefore the sum of the absolute coefficient errors is O(q^-2): sum m²(m−1)²/m! =7e. Summing the first-order terms gives −(1/(2q))sum_(j=2)^m(-1)^j/(j−2)! = −D_(m−2)/(2q). This proves the uniform claim, even along growing m.
+
+The full prime-field clock thus interpolates a finite matrix avoidance law and the exact symmetric-group no-fixed-point law, with an explicit leading correction. This is an instance of reading collective compatibility by a single same-frame comparison rather than treating each of q tests independently. It is not a construction of a universal arithmetic surface over F_1.
