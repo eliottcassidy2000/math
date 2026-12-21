@@ -28,3 +28,11 @@ For conjugacy, the commutator on the six-dimensional space P/Z(P) has the form
 where r combines c with the four coordinates in R. If b≠0 this has rank five in the second argument, if b=0 and r≠0 it has rank one, otherwise zero. Each fiber in P has |Z(P)| elements, giving the stated three class counts after division by the class sizes. In the isolated 5-shore the corresponding group is a translation module over A[5]=C₅ with a cyclic unit complement. Its principal units act trivially on the translations, so its 5-core is abelian. The other isolated factors contribute no normal 5-subgroup, as above.
 
 This is the same bracket mechanism as the two-shore tensor seam when one shore has one dimension, not the same group as the 3×7 tall seam. It isolates one switch and the five observable outputs on the actual ordinary tower. It does not establish the fourth rung or the mixed first-complete time.
+
+## The fifth output is intrinsic and splits from the other four
+
+Let G denote the whole mixed third rung, P=O₅(G), and D=[P,P]. Then
+
+    D ∩ Z(G) = ⟨z⟩,     [D,G] = L,     D = (D ∩ Z(G)) × [D,G].
+
+Indeed on L the tame first diagonal unit acts by its residue on each of the four coordinate lines. Taking residue −1 makes the commutator map on L invertible. On z all of G acts trivially, because z is scalar multiplication by 1+5^(T−1) on A and acts trivially on A[5]. Any nonzero L-coordinate fails to commute with the same tame unit. Both summands are therefore characteristic, since the formulas refer only to the intrinsic 5-core, full-group center, and commutators. In particular every actual fourth-rung automorphism preserves the one-dimensional fifth output and the four-dimensional translation output separately, rather than only preserving their sum. This is a restriction on the fourth group, not its full determination.
