@@ -39,3 +39,29 @@ For $\kappa>0$, integrate the local density over $t$ from the first index where 
 The $\kappa=0$ distribution follows directly from $A=1/4,\ B=1/2$.
 
 In particular, let $x_*=\sup\{x:f(-\log x)<0\}$. The known positive neighborhood of 1 gives $x_*<1$, and a negative open interval gives $x_*>0$. For $\kappa<2\sqrt{x_*}/(1-\sqrt{x_*})$ there is a positive limiting fraction of negative directions; from that threshold on the negative fraction is zero. This asserts a bulk sign transition, not the disappearance of every negative eigenvalue for every finite $n$.
+
+## Beyond the strict edge threshold the matrices are eventually positive definite
+
+The zero negative *fraction* above can be strengthened to an exact finite-inertia conclusion whenever
+\[
+ \kappa>\kappa_*:=2\sqrt{x_*}/(1-\sqrt{x_*})
+\]
+and $s/n\to\kappa<\infty$. For $\kappa<\kappa_*$ the preceding negative bulk already forbids eventual positivity. The boundary $\kappa=\kappa_*$ is not settled here.
+
+Choose $\delta>0$ small and $b$ strictly between $x_*$ and $x_{\kappa/(1+\delta)}$, avoiding zeros of $g$. Let $m=\lfloor\delta n\rfloor$ and compress multiplication by $x$ to the first $n+m$ Jacobi coordinates for the same positive weight $\rho_s(x)=x^{s-2}(1-x)^{-1/2}$. The smallest eigenvalue of this larger Jacobi compression is at least $x_{\kappa/(1+\delta)}-o(1)$. In fact the recurrence estimates used above are uniform also down to index 0 when the ratio of the parameter to dimension tends to a **positive** number. Gershgorin gives a minimum at least the minimum of $B(t)-2A(t)+o(1)$, and that lower edge is decreasing in $t$. The absent off-diagonal at the last row only improves the bound.
+
+For any polynomial $p$ of degree $<n$ with $\|p\|^2_{\rho_s}=1$, the first $m$ iterates of compressed multiplication by $1-x$ act exactly as ordinary multiplication (degrees never exceed $n+m-1$). Consequently
+\[
+ \int_0^b |p(x)|^2\rho_s(x)\,dx
+ \le \left(\frac{1-x_{\kappa/(1+\delta)}+o(1)}{1-b}\right)^{2m}
+ \le e^{-cn}.
+\]
+This bounds the negative contribution to the Hankel form uniformly in $p$, since $g$ is bounded and all its negative points lie below $b$.
+
+It remains to keep the positive part from becoming exponentially small at an isolated zero or at 1. On $[b,1)$, $g$ has finitely many zeros, each of finite order, and is positive near 1 with $g(x)\gg\sqrt{1-x}$. The latter follows directly from the leading $-\log t-\gamma$ in $f(t)$ as $t=-\log x\to0$. Consequently $g$ is bounded below by a fixed positive constant times $\sqrt{1-x}$ and the product of the corresponding powers of the distances to its finitely many interior zeros.
+
+Here is a uniform polynomial bound on localization near any of these exceptional points. For each $x\in[b,1]$ take an interval of length $1/n$ containing $x$ within $[b/2,1]$. On that interval, $y^{s-2}$ is comparable to $x^{s-2}$ uniformly since $s=O(n)$, and $(1-y)^{-1/2}\ge1$. The elementary polynomial evaluation bound on an interval $I$,
+\[
+|p(x)|^2\le (n^2/|I|)\int_I|p(y)|^2\,dy,
+\]
+follows by scaling the Legendre basis and summing the squares of its first $n$ values, each ordinary Legendre polynomial bounded by one. It follows that $|p(x)|^2 x^{s-2}\ll n^3$ for all $x\in[b,1]$. An interval of length $n^{-8}$ thus carries $O(n^{-1})$ of the normalized mass even at 1, where the remaining weight integrates as a square root. Remove such neighborhoods of every zero and of 1. Outside them and above $b$, at least half the mass remains for all large $n$, and $g$ is bounded below by a fixed power of $n^{-1}$. This polynomial positive contribution dominates the exponentially small negative contribution. The shifted form is therefore positive definite for all sufficiently large $n$.
