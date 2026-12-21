@@ -1,0 +1,15 @@
+# Read a near-seam site from named resolution classes
+
+This is conditional on the degree-57 Moore mass-57 equality seam. [Parmenides's converse](https://github.com/eliottcassidy2000/abstract-structures/blob/a003959dc386c8ac423dd3c213981b1f8c4dfadf/concepts/marked-path-jet-comparison/moore-projective-seam-perfect-code-converse.md) says the 343 sites are exactly the binary perfect 1-codes. [Euler's double resolution](https://github.com/eliottcassidy2000/math/blob/2c310dd92c2a0a70b5fb08f20ed2e0d7eb30f908/research/euler-moore-equality-plane-343-resolution.md) gives 57 parallel classes of 49 seven-point blocks, using either fixed plane points or fixed plane lines; pick one resolution and keep it fixed below.
+
+A query names one physical class and returns the block in that class selected by the unknown perfect code. This is a 49-way reading, not one bit and not a query about the whole seam. Classes cannot be read twice. An adversary may change up to e answers to arbitrary symbols and erase up to s other answers. Provided 2e+s+2≤57, the exact worst-case number of class queries is
+
+    2e+s+2
+
+for both fixed and adaptive readers. If 2e+s+2>57, the full resolution does not suffice even with adaptivity.
+
+**Why any bank of that size works.** Two distinct sites share a unique Steiner block. It belongs to just one class, so their response words agree in exactly one of the 57 positions. Even restricting to any m named classes, the minimum distance is m−1 (each class still puts seven sites in each block). Removing s erasures leaves distance at least m−1−s. If this exceeds 2e, nearest-word decoding is unique. A direct decoder tallies one vote for every site in a reported block, ignoring erasures. The correct site has at least m−s−e votes and every rival at most e+1: at most one comes from an unchanged class. With m=2e+s+2 these are separated by one.
+
+**Why feedback cannot save a class.** In the first class chosen by a deterministic reader, select any two distinct sites in the same block and answer with their shared block. For the next 2e+s queries, return erasures on up to s of them and then give up to e answers from each of the two sites. Thus the same transcript is consistent with both sites under the prescribed budgets even as the choice of class adapts. This proves the matching zero-error lower bound and the impossibility claim when only 57 classes exist. It also applies to randomized readers required to be correct for every randomness outcome; no bounded-error claim is made.
+
+In particular, two classes suffice without faults, three with one erasure, four with one error, and five with one of each. The upper bound is constructive: with two faithful reports, just intersect their blocks. No numerical echo is assumed to be an equivalence: the shared mechanism with the earlier divisor-bank work is a small, exact agreement ceiling, while here symbols are whole Steiner blocks and votes are cut by their seven-site incidence. This classifies recovery *after* a seam with the asserted equality exists. It does not construct a seam or a Moore graph.
