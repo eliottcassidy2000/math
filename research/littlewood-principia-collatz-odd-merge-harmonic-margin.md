@@ -66,4 +66,29 @@ console.log(count.slice(4), extra, overlap);
 
 There are 31,104 one-step classes mod L. Delete the 4,644 two-step classes above. Thus the canonical F² representatives lie, up to finitely many small exceptions, in a periodic set of density 26,460/L=245/1024. A nonrepeating prefix has distinct F²-images among odd inputs except for the last two inputs that might lack recorded successors; the omitted states cost O(1) in the reciprocal sum. This proves 245/3072 for the correction coefficient.
 
-For x=307 mod 384, x and x-2 are both odd units. Directly, x first takes valuations 1,3 and then reaches the pre-halving odd-step numerator (27x+50)/16 after its third odd operation; x-2 first takes 2,4 and its corresponding numerator is (27x+50)/64. Their odd parts coincide. These 288 classes do not overlap either deletion, as checked above. Passing to smallest three-step predecessors, deleting the 288 additional classes and allowing three boundary inputs gives correction coefficient 26,172/(3L)=727/9216, about 0.078885. These are rigorous bounds from finite residue screens, not claims of best possible coefficients under deeper packing.
+For x=307 mod 384, x and x-2 are both odd units. Directly, x first takes valuations 1,3 and then reaches the pre-halving odd-step numerator (27x+31)/16 after its third odd operation; x-2 first takes 2,4 and its corresponding numerator is (27x+31)/64. Their odd parts coincide. These 288 classes do not overlap either deletion, as checked above. Passing to smallest three-step predecessors, deleting the 288 additional classes and allowing three boundary inputs gives correction coefficient 26,172/(3L)=727/9216, about 0.078885. These are rigorous bounds from finite residue screens, not claims of best possible coefficients under deeper packing.
+
+## Growing lookahead removes the logarithmic correction altogether
+
+Hardy's exact fixed-depth density computation suggests a different question: can we let the depth grow with the size cutoff, without needing sharp densities? Yes. There are absolute constants C and eta>0 such that **in every shortcut prefix with distinct states**, the number of odd inputs <= X is at most C X^(1-eta), uniformly in the seed and prefix length. In particular their total reciprocal sum is bounded by an absolute constant. No independence assumption about orbit bits is used.
+
+Choose j=floor(log_2(X)/4), B=floor(5j/3), and discard the last j odd inputs, whose j-step odd successors might not be recorded. Their removal costs at most j in the count below X. Split the others by their total valuation through j odd steps.
+
+**Low totals (<=B).** An odd start with a prescribed valuation word of total H is one residue class modulo 2^(H+1). This follows by iterating the affine shortcut parity branches: the word specifies all H shortcut input bits and specifies the following output bit to be odd. The shortcut bit prefix of length H+1 is in bijection with residues mod 2^(H+1), because shifting the starting seed by 2^i leaves its first i bits unchanged and toggles the next. Equivalently for uniformly chosen odd dyadic residues the valuation increments have probabilities 2^(-a), independently. This is a counting statement about seeds, not trajectories. Up to X the number of possible low-total starts is therefore at most
+```
+(X/2 + 2^B) P(A_1+...+A_j <= B) <= (X/2) theta^j + 2^B,
+theta = (2/3)(5/4)^(5/3) < 1.
+```
+Indeed the low-total test is periodic mod 2^(B+1) and consists of 2^B times that probability many residue classes. Markov's inequality applied to (4/5)^(A_1+...+A_j), with E[(4/5)^A]=2/3, gives theta.
+
+**High totals (>B).** For any x<=X with such a total H, its named j-th odd successor satisfies
+```
+F^j(x) <= (3^j / 2^(B+1)) X + (3/2)^j - 1.
+```
+The additive intercept obeys U_{i+1} <= (3/2)U_i+1/2 because every odd step has at least one halving. The retained inputs have distinct named j-th successors, so the right side also bounds their number. Here 3/2^(5/3)<1. The remaining terms j, 2^B and (3/2)^j are sublinear powers (or logarithmic). This proves the count, with for example eta=1/100 after adjusting C for small X; both theta and 3/2^(5/3) are <2^(-0.04) (these inequalities may be cubed and raised to the 25th power to compare integers).
+
+Summing reciprocal contributions over dyadic bands gives an absolute bound, since the band at height 2^k contributes O(2^(-eta k)). Substitution into the log product now gives
+```
+log(x_N/x_0) <= m log 3 - N log 2 + O(1)
+```
+with a universal constant whenever there has been no repeat. Consequently, **arbitrarily long prefixes with m<=N log_3 2+O(1) force eventual periodicity**: without repetition these endpoints would all lie in a fixed finite set. In fact along a nonrepeating trajectory the excess m log 3 - N log 2 must tend to +infinity, since x_N tends to infinity. This proves neither that an arbitrary parity tape obeys the critical-count condition nor that only the trivial positive cycle exists.
