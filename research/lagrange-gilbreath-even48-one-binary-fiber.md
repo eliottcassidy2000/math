@@ -9,7 +9,7 @@ The proper-support generating polynomial is therefore **x^47 + 2048 x^19**. This
 
 ## The next coefficient reads every orientation
 
-Let c be the 47th Newton coefficient. Swapping the active weight in a sum-one pair changes c by (\pm\binom{48}{j}), by Pascal addition applied to the two opposite signed row-47 entries. The next coefficient is therefore an affine subset sum of eleven named row-48 entries. All 2,048 values are distinct. The least separation between two values is 15,134, and the least absolute value is 97,451,137,102; the isolated canonical table instead has c=1. This quantifies how far the noncanonical cube sits from a second cancellation.
+Let c be the 47th Newton coefficient. Swapping the active weight in a sum-one pair changes c by (\pm\binom{48}{j}), by Pascal addition applied to the two opposite signed row-47 entries. The next coefficient is therefore an affine subset sum of eleven named weighted row-48 entries. All 2,048 values are distinct. The least separation between two values is 15,134, and the least absolute value is 97,451,137,102; the isolated canonical table instead has c=1. This quantifies how far the noncanonical cube sits from a second cancellation.
 
 More generally, at even width k, if the top coefficient vanishes, interior reflection fixing weights 0 and k sends (c\) to (2-h(0)-c\) when the terminal height is 2. Indeed, the two row-(k−1) sums add to the negative of the interior row-k sum, minus (2h(0)). Thus in the width-48 cube the values reflect around 1, and 1,024 are positive and 1,024 negative.
 
