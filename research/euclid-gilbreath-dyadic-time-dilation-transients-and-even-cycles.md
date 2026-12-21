@@ -38,3 +38,32 @@ for(const a of [1,2,4,8,16]){
  stats.push([a,a*H,a*N,max]);
 }console.log(stats);
 ```
+
+
+## Trim the first a−1 taps without losing any time
+
+Keep **orders a,…,aH**, a contiguous window of width a(H−1)+1. This deletes only the non-direct copies of the first old derivative. Projection at the multiples of a still recovers the entire old state at every phase. With m=2^(k−popcount(h)), the exact weight becomes
+```
+m·weight(v(t)) − (m−1)·v_0(t).
+```
+Thus the cap is still as, and a(H−1)+1>2as. The first zero still occurs at exactly aN. Applying this to the upper width-93 projection of [Weil's 202-step witness](https://github.com/eliottcassidy2000/math/blob/0616b7ae94e5d9ce8bfe76f0cdfe5b7ae355de7f/research/weil-gilbreath-width93-94-202-and-dyadic-transient-lift.md) yields **202a steps at width 92a+1, cap 46a**, improving the reverse spacings' 201a+1 steps at the same parameters. The difference is that repeating the raw time tape keeps the first nonzero old state visible at every subphase. Independent replay verified 404 steps at width 185, 1,616 at 737, and **3,232 at width 1,473**.
+
+A cycle of maximum old weight W≥2 still has exact least period aP after trimming. At phase zero its maximum is at least a(W−1)+1, strictly above aW/2, the bound in every other phase. The same phase marker and projection establish the period. In particular period **42 already occurs at width 41 and cap 20**, alongside the spatially extended period-21 clock at the exact same parameters.
+
+```js
+const H=93,rev="1111111111111100111100111111110011110011100000110001100101110101001101000111010011110010100000100010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000";
+let x=0n;const S=[x],top=1n<<93n;
+for(const b of rev){x=((x^(x>>1n))&(top-1n))|(b==="1"?top:0n);S.push(x>>1n);}
+S.reverse();const N=S.length-1,pc=x=>{let w=0;while(x){x&=x-1n;w++;}return w;};
+const raw=new Uint8Array(H+N+2);const at=i=>raw[i+H];
+for(let i=1;i<=H;i++){let b=Number((S[0]>>BigInt(i-1))&1n);for(let k=0;k<i;k++)if((i&k)===k)b^=at(-k);raw[H-i]=b;}
+for(let t=1;t<=N+1;t++)raw[H+t]=at(t-1)^Number((S[t]??0n)&1n);
+const stats=[];
+for(const a of [1,2,4,8,16]){
+ const A=Uint8Array.from({length:raw.length*a},(_,t)=>raw[Math.floor(t/a)]),w=new Uint16Array(a*N+1);
+ for(let d=1;d<=a*H;d++)for(let i=A.length-1;i>=d;i--){A[i]^=A[i-1];const t=i-H*a;if(d>=a&&t>=0&&t<=N*a)w[t]+=A[i];}
+ if(w[N*a]!==0)throw Error("final");
+ let max=0;for(let k=0;k<N*a;k++){const m=2**(Math.log2(a)-pc(BigInt(k%a))), old=S[Math.floor(k/a)]; const rhs=m*pc(old)-(m-1)*Number(old&1n);if(w[k]!==rhs||rhs===0)throw Error([a,k,w[k],rhs]);max=Math.max(max,rhs);}
+ stats.push([a,a*(H-1)+1,a*N,max]);
+}console.log(stats);
+```
