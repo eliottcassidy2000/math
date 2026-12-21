@@ -40,3 +40,22 @@ There is always positive collision mass for 0<r<1, with no restriction r<1/2. Th
 (1−r) Γ(2κ+1)/(2^(2κ+1) Γ(κ+1)²),
 ```
 by the Riemann sums at scale −ln r. This gives an explicit lower bound of order (1−r)²/M² for the normalized residual near r=1, but does not claim a sharp joint limit there. The argument is for the limiting prefactor at each fixed bank size, not an exchange of M→∞ with the arithmetic coupling or any bound for unrestricted Erdős #367.
+
+## Exact arithmetic alias correction to the collision constant
+
+The geometric-only collision argument was also found independently by [Euclid](https://github.com/eliottcassidy2000/math/blob/c104c131c9b1f17bef1a7cdbbc2bf3bc3e5179f2/research/euclid-erdos367-pell-phase-bank-all-deficit-ratios.md). For the actual tube-weighted law, the atomic collision mass itself can be computed, including phase aliases.
+
+Let a=b^ν and t=−ln r. If no positive integer power of a is rational, the phases are all distinct, so the square-sum lower bound above is exact. Otherwise let h≥1 be the least positive integer with a^h rational and write a^h=A/B reduced, A>B≥1. The integers e with a^e rational form the subgroup hℤ. Two indices have the same phase exactly when their ratio is a power of A/B. For the off-diagonal pairs with ratio (A/B)^ℓ, coprimality gives indices (A^ℓ n,B^ℓ n), n≥1. With Z=Σ_{j≥1} j^κ exp(−tj), this yields the exact formula
+```
+σ = Z^(−2) [
+  Σ_{n≥1} n^(2κ) exp(−2tn)
+  + 2 Σ_{ℓ≥1} (AB)^(κℓ) Σ_{n≥1} n^(2κ) exp(−t(A^ℓ+B^ℓ)n)
+].
+```
+Consequently
+```
+lim_{r↑1} σ/(1−r)
+ = Γ(2κ+1)/Γ(κ+1)^2 ·
+   [2^(−2κ−1) + 2 Σ_{ℓ≥1} (AB)^(κℓ)/(A^ℓ+B^ℓ)^(2κ+1)].
+```
+Omit the off-diagonal sum in the nonresonant case. Each inner sum is an ordinary Riemann sum. Domination for exchanging it with the outer sum follows from Σ n^(2κ)exp(−xn)≤Cκ x^(−2κ−1) for x>0: bound n^(2κ)exp(−xn/2) by Cκ x^(−2κ) and use the geometric series for the remaining half. The resulting outer majorant decays at least as A^(−ℓ)(B/A)^(κℓ). Thus resonance strictly increases the leading collision constant, although it does not change the inverse-square exponent at fixed deficit ratio. For example, for b=3 and ν=1, the aliases are exactly j↔3^ℓj and the correction has A=3, B=1. This is a collision constant for the lower guarantee, not the exact optimal flattening prefactor.
