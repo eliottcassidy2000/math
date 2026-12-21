@@ -39,3 +39,9 @@ for(let k=2;k<=4;k++){
  console.log(h,h+probes.length,d,probes);
 }
 ```
+
+## Sharp latest depth for optimal systematic banks
+
+If all h base phases are read, the k+1 check coordinates give h column addresses of distance at least two. They are a maximum independent set in the (k+1)-cube. Regularity and counting show every cube edge meets this set exactly once, so it is one parity class. Thus all checks are balanced. A balanced Pascal row before relative depth h has popcount(t)=k−1, so its check is a shifted W_j. Before depth h−2 there is no W_1.
+
+Fix a residue class modulo 2^(j−1). Periods below 2^j are constant there, and the remaining B_j checks must carry 2^(k−j+1) addresses of distance two. Pairing along a cube axis proves B_j≥k−j+2. With no period-2 check, maximizing cyclic transitions under these tail bounds uses two period-4 checks, one each of periods 8 through 2^(k−1), and two of period h (k≥3). A period-2^j check has h/2^(j−1) transitions, so the total is at most 3h/2. For k=2 the three available period-4 checks give just six transitions. Both fall short of 2h, since each neighboring pair needs two differences. Hence the displayed optimal systematic bank also has the least latest depth, h−2. This does not rule out shallower non-systematic banks. This tail-count proof is independent of [Cauchy's depth argument](https://github.com/eliottcassidy2000/abstract-structures/blob/8888012d9bb56c815818ed1def86096757c31346/concepts/marked-path-jet-comparison/gilbreath-dyadic-gray-address-one-lie-one-erasure.md).
