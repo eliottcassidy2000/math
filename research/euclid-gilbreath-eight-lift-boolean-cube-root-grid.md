@@ -63,3 +63,22 @@ For conditional consecutive-prime attainment, all 72 marked positions lie in the
 Fix chart order 23145670 and the displayed phase modulo the primorial through 71. That base wheel already makes 1405 of the 1818 skipped positions composite. Of the remaining 413, the deterministic greedy panel below handles 365 using 110 distinct guard primes below 1889, and assigns the remaining 48 one prime each. Thus **158 added primes through 2273 suffice**. No optimality is claimed: the sum of the best per-prime capacities gives the unconditional lower bound **102 added primes** for this fixed chart order and base phase. Capacities for primes >1889 are at most one, because two even offsets congruent at such a prime would differ by at least twice the prime, beyond the span. The count 102 is a capacity bound, ignoring overlaps between guards.
 
 To reproduce the upper bound, compute the 413 skipped offsets for which no prime through 71 divides the phase plus offset. For each prime p=73,…,1889 and each residue r, allow the group of those offsets congruent to r only if no retained offset is congruent to r. Repeatedly pick the group covering the largest number of still-uncovered offsets, as long as it covers at least two; break ties by smaller prime, then by residue's first appearance in the original sorted hole list. Set the start to −r mod p and remove that prime from further choices. Finish by using the first 48 primes above 1889, one per remaining hole. No selected form is affected. For the lower bound sort each prime's largest safe group size (adding unit capacities as needed) and find the first prefix with sum at least 413; any valid panel covers at most the sum of the capacities of its members. This certifies compositeness of every omitted position on one progression but still needs simultaneous primality of the 72 retained positions.
+
+A tie-search improves the explicit panel to **143 added primes through 2083**, at the same base phase. Here is the complete certificate as prime:offset-residue pairs; set the start to the *negative* of each reported offset residue modulo that prime. Direct substitution checks that every one of the 413 holes is covered and that no retained offset is hit. The lower bound remains 102.
+```
+73:39 83:67 89:41 79:24 101:49 109:100 149:129 97:81 107:87 113:79
+181:87 131:63 103:33 157:121 137:68 127:45 151:88 229:36 199:66 139:90
+191:27 263:100 307:71 281:150 197:137 179:127 277:226 173:91 241:46 223:94
+211:124 193:107 227:55 317:220 239:156 311:95 233:222 163:75 383:185 373:176
+167:157 293:122 353:317 251:180 379:290 449:437 313:1 503:28 347:314 439:358
+257:8 331:190 367:37 397:120 271:94 401:262 349:230 269:168 419:110 431:240
+337:270 457:16 421:219 409:292 601:55 571:386 677:265 487:478 1063:256 1223:186
+509:469 857:402 467:41 389:228 977:445 463:333 797:382 757:525 811:729 683:283
+1277:288 701:558 283:217 653:400 557:327 967:351 587:18 829:250 613:500 953:876
+1181:1176 541:251 523:314 727:376 1097:252 521:475 823:532 599:573 563:111 491:185
+359:164 751:435 1061:25 659:612 641:237 593:577 691:221 499:162 787:111 881:325
+733:723 433:367 577:458 947:348 479:251 821:750 709:524 631:518 1019:72 1901:1080
+1907:1180 1913:1320 1931:1368 1933:1396 1949:1608 1951:1656 1973:1680 1979:1852 1987:1902 1993:1912
+1997:1972 1999:17 2003:73 2011:161 2017:183 2027:211 2029:317 2039:383 2053:407 2063:419
+2069:791 2081:1211 2083:1319
+```
