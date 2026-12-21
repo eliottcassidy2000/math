@@ -1,0 +1,19 @@
+# The 001 Markov survival gap has exact inverse-cap order
+
+This sharpens the lower construction in [Gauss's cap-relaxation note](https://github.com/eliottcassidy2000/math/blob/26fff304a6f856c9193d78909fc285fc0174f849/research/gauss-gilbreath-markov-cap-relaxes-at-inverse-rate.md) using [Riemann's aligned Lucas blocks](https://github.com/eliottcassidy2000/math/blob/09dc937cb7e222db1729b57a942b2b7a7aa5d067/research/riemann-gilbreath-finite-memory-pascal-periodic-rate.md). The model throughout is the single boundary spike with a binary background, not all integer height cones and not consecutive-prime gaps.
+
+Use [Weil's order-two source](https://github.com/eliottcassidy2000/math/blob/09dd03dadcc200f6c10b7d6569d4eb938aef6394/research/weil-gilbreath-order-two-markov-forbidden-optimal-cycle.md): the preferred successors of 00,01,10,11 are respectively 1,0,0,0, with preferred probability p>1/2 and the other probability 1−p. Let K=M−2 be the Pascal-charge allowance. Let W be the smallest power of two with floor((2W−2)/3)>K. The boundary survival rate ρ_M satisfies
+    ρ_M ≤ p ((1−p)/p)^(1/W).
+Together with Gauss's lower bound p exp(−O(1/M)), this gives log(p/ρ_M)=Θ_p(1/M), not just a strictly positive gap at each fixed cap.
+
+## How much does an aligned block of 001 cost?
+
+In F₂[[x]] the Newton-column generating series of an input series G(x) is (1+x)^(−1)G(x/(1+x)), by the Pascal transform and its self-inverse property in characteristic two. For the three rotations with first one at index s=0,1,2, the input is x^s/(1+x³); the transformed series is
+    x^s(1+x)^(2−s)/(1+x+x²).
+The reciprocal denominator gives the repeating column 110. For W=2^j≥2, count the first W column bits: the minimum is achieved at s=2, with two initial zeros and then the W−2 prefix of 110, of weight floor((2W−2)/3). To check the other cases, if W=3q+1 the three weights for s=0,1,2 are 2q+1,2q,2q; if W=3q+2 they are 2q+2,2q+1,2q. Thus W is the first dyadic block size at which no rotation fits the charge.
+
+Any long admissible tape splits into aligned W-blocks with the same charge allowance K, by Lucas. Count preferred steps by the **emitted bits** in each block, allowing the two input context bits to be outside the block. If all steps emitting a block were preferred, the emitted W bits would be one of those rotations: this holds even starting from 11, which immediately emits the same sequence as starting from 01. Thus every full aligned block after the initial context contains at least one nonpreferred step. Its word probability is at most p times a factor ((1−p)/p)^(1/W) per symbol asymptotically. There are only O_M(T^K) admissible tapes of length T in this boundary model, so counting them does not change the exponent. Finally W≤3K+O(1) by minimality and dyadic doubling. The coefficient in the inverse-cap exponent is not asserted sharp.
+
+## General attraction version
+
+The same inverse-cap order holds for a fixed finite-memory source in which every context has a preferred successor of probability p>1/2 and all preferred trajectories eventually enter the *same* periodic cycle of nondyadic least period. There are finitely many infinite emitted preferred tapes, all rational series and eventually of that period. The Newton transform of each is a rational series over F₂, hence eventually periodic. It cannot eventually be zero: inverse Pascal applied to a finite column yields an exactly dyadic-periodic tape by Lucas, contrary to the eventual least period. So each transformed tape has strictly positive density of ones, uniformly over the finitely many initial contexts. A dyadic block of size O(K+1) defeats all of them at once; therefore at least one nonpreferred event per such block is necessary. The complementary lower construction repeats the dyadic prefix of the preferred cycle as in Gauss's note. For a dyadic preferred cycle the gap can instead disappear once its finite Pascal charge fits the cap.
