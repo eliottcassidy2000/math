@@ -160,4 +160,53 @@ for(let j=0;j<10;j++)for(let x=0;x<=184;x+=2){
 
 The 35-site envelope is admissible at all primes, so at every other prime up to 270 choose one common phase avoiding it. Together with the displayed table, CRT gives additive base and shift residues on the ten-address subset of the four-dimensional cube. Choose large shifts congruent to those residues so the blocks are disjoint. The ten blocks retain 270 forms and all of them are nonzero at the primes in the modulus. Any other prime is larger than the count of forms. As before, Dickson would yield simultaneous realization; the CRT proof establishes no actual prime occurrence.
 
-At this ceiling the number of guards for additive roots is now between **10 and 11**, with the lower bound inherited from the free-root census.
+## Eleven guards are necessary at the sharp ceiling
+
+The free-root calculation leaves only seven possible deletions, because 23,29,47,53 are compulsory even there. For the seven potentially deletable primes, just one phase projection suffices to rule out the corresponding additive lift:
+
+| Omitted guard prime | Prime whose admissible phase projection has no affine grid |
+|---:|---:|
+| 13 | 17 |
+| 17 | 43 |
+| 19 | 17 |
+| 31 | 17 |
+| 37 | 17 |
+| 41 | 17 |
+| 43 | 17 |
+
+At the test prime, compute separately for each branch the residues compatible with guarding all its holes using the remaining menu. This is weaker than requiring the other prime grids to be affine and therefore gives a valid impossibility certificate. For each branch, compute all cover masks from primes other than the test prime. Convert their set into a superset lookup by deleting one bit at a time. A test residue is available exactly if its uncovered-mask complement has a completion. The ten resulting residue domains admit no affine grid for the indicated test prime. The check below can be appended to the literal verifier above.
+
+```js
+const V=Array.from({length:93},(_,i)=>2*i).filter(x=>[3,5,7,11].every(p=>(958+x)%p));
+function domain(L,drop,test){
+ let H=V.filter(x=>!L.includes(x)),F=(1<<H.length)-1;
+ function masks(p){
+  let A=[];for(let r=0;r<p;r++)if(L.every(x=>(r+x)%p)){
+   let m=0;for(let i=0;i<H.length;i++)if((r+H[i])%p===0)m|=1<<i;A.push([r,m]);
+  }return A;
+ }
+ let C=new Set([0]);
+ for(let p of P)if(p!==drop&&p!==test){
+  let D=new Set(),M=new Set(masks(p).map(x=>x[1]));
+  for(let a of C)for(let b of M)D.add(a|b);C=D;
+ }
+ let hit=new Uint8Array(F+1);for(let x of C)hit[x]=1;
+ for(let b=1;b<=F;b<<=1)for(let x=0;x<=F;x++)if(!(x&b))hit[x]|=hit[x|b];
+ return new Set(masks(test).filter(([,m])=>hit[F^m]).map(([r])=>r));
+}
+function lift(drop,p){
+ let A=T.map(([,L])=>domain(L,drop,p));
+ for(let a of A[0])for(let b of A[1])for(let c of A[2]){
+  let d=(b+c-a+p)%p;if(!A[3].has(d))continue;
+  for(let e of A[4])for(let h of A[5]){
+   let v=[a,b,c,d,e];if(v.every((r,j)=>A[j+5].has((r+h-a+p)%p)))return v;
+  }
+ }
+ return null;
+}
+for(let [drop,p] of [[13,17],[17,43],[19,17],[31,17],[37,17],[41,17],[43,17]]){
+ if(lift(drop,p)!==null)throw Error("avoidable guard "+drop);
+}
+```
+
+Thus the exact optimum at ceiling 53 is **eleven** guards with additive roots, versus ten with free roots.
