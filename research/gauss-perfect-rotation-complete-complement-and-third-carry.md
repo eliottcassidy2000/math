@@ -31,3 +31,16 @@ where units multiply the two coordinates. In the bracketed group, a central elem
 ## Structural dictionary
 
 The extra face is not just a new name for exponentiation. The conjugacy-class exponent gives slope; the *coordinate-difference test* sees the constant/ramp distinction at fixed slope, and its residual action reappears as scalar/shear compatibility after splitting. Compare the [Pythagorean half-trace model](../05-knowledge/results/half_trace_pythagorean_petersen_gluing_20261209.md), where the two individual lattice reads miss a mixed term. Here the exact mixed test is the commutator [unit, shear], which is multiplication by (u-1) on the shear module, not an identification of the groups with that comparison algebra. The two occurrences of “two legs” must also not be identified: the constant and ramp (D)-words die in abelianization, while the two shears come from the *surviving* field and affine-slope characters. The marked Recamán analogy separates what an ordinary step intrinsically remembers from whether it implements a successor. This proves a third rung and an exact shorter defect, not a recurrence or a halting compiler.
+
+
+## 4. One more ordinary rung: a full affine factor separates
+
+Write R=Z/p^s, V=R², U=(Z/p^T)^× and L=V⋊U from the third step above. Put E=Aut(U over (Z/p^s)^×), meaning the automorphisms of U inducing identity under reduction. Put W0=Hom(J_ab,Z(L)). Then the fourth ordinary rung is
+```
+Aut^4 G = J × (V ⋊ GL_2(R)) × (W0 ⋊ E).
+```
+The action of E on W0 is its ordinary restriction to Z(L), and W0 is two copies of C_(p^min(s,T−s)). In particular the large affine factor is centerless and is a genuine direct factor, not only an image.
+
+Indeed [L,L]=V because −1 inverts V, so V is characteristic. An automorphism gives B in GL_2(R) on V and a unit-group automorphism ψ on L/V=U. Compatibility with scalar action forces ψ to preserve reduction to (Z/p^s)^× (B commutes with all scalars). The remaining freedom is a crossed homomorphism d:U→V. Commuting −1 and u in U gives 2d(u)=(1−u)d(−1), so every crossed homomorphism is conjugation by an element of V. Hence Aut L=(V⋊GL_2(R))×E. Its affine factor fixes Z(L) pointwise, and E acts on Z(L) by restriction. In J×L, L is the centralizer of the characteristic perfect residual I and hence characteristic. The quotient J is complete, and the only freedom in lifting the quotient action besides Aut L is a homomorphism J_ab→Z(L), because the original J commutes with L. This proves the fourth-rung formula without any model substitute. Explicitly, in cyclic exponent coordinates on U, E consists of unit scalars congruent to 1 modulo (p−1)p^(s−1).
+
+Compare [Weil's general split carry calculation](https://github.com/eliottcassidy2000/math/blob/c8b52f0985fd06d7d7f459be391b525a84e0da47/research/weil-tetrahedral-carry-center-regrowth-after-split.md) and Kaczynski’s independent normalizer and third-center computation in the seminar. The added steps here are completeness of J and the fourth-rung splitting.
