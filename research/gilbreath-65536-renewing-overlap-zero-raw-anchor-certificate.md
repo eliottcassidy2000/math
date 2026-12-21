@@ -1,0 +1,25 @@
+# 65,536-gap Gilbreath certificate by renewing the same marked reset collar
+
+After the [16,384-gap independent mod-four tiles](gilbreath-mod4-16384-overlap-tiled-no-anchor-certificate.md), we tested a larger cap and deeper reset where even the mod-8 and mod-16 *single-cell* tile filters often fail. The combination that succeeds is joint adjacent-pair propagation plus an overlap of **already certified output cells**, not a new prime read at each tile.
+
+## Exact finite statement
+For the first N=65536 half-gaps from prime 3 to prime 821651, supply the positive top-gap cap 57 (the actual maximum), the situated absolute-difference chart modulo 16 through depth R=94, and the linked 3–5–7 wheel on the first 32 endpoints. No exact gap, prime-position anchor or physical sign bit is supplied.
+
+The linked prefix enumeration with the chart reduced to mod8 and cap57 has exactly one history through the first 32 gaps (the same algorithm as the preceding [mod-four prefix certificate](gilbreath-mod-four-8192-wall-no-raw-anchor-linked-wheel.md)). Thus the first 32 raw values are derived, not supplied. The actual full triangle first becomes binary at row 94.
+
+Run the exact pair-domain consistency algorithm of [the single-cap-bit theorem](gilbreath-two-shore-pair-consistency-single-cap-bit.md), now at modulus 16 (up to four values per cell). Each output tile has at most 4096 row-94 target addresses; the input tile includes their complete 94-column extra ancestor support. Adjacent output tiles **also overlap in 64 output addresses**. Start the first tile with the derived 32 top gaps. It certifies all of its early wall and full row-94 output. At the next tile constrain its first 64 output entries to the already certified binary values: those values are exactly their given lower chart residues, not new observations. Re-run consistency on this larger shared-interface problem. By soundness, every globally compatible tape satisfies all those derived constraints. Inductively extend the reset strip.
+
+## Exact replay
+The tiles begin at 0,4032,8064,…,64512, with input width 4190 except the final width 1024. Output intervals have width 4096 except the final 930. The first has no bottom collar; all subsequent tiles have 64 certified binary bottom cells. Every tile returned **zero nonbinary row-94 domains**, and the first tile returned zero uncertified early wall cells. The union of reset intervals covers exactly 65442 outputs (65536−94).
+
+The first four tile visit counts are 546849,525379,527903,520751; the final tile took 124206. Thus the entire finite leading wall is certified for every compatible bounded integer tape. Wall indices in all other tiles need not be small in their *early* rows; only the origin's wall and the global binary reset matter.
+
+For contrast, the independent single-cell exact-gate filter at modulus 8 certified only the first, 32768-start and 36864-start 4096-output tiles. On most other tiles it failed every output. Refining to modulus 16 alone still left several independent single-cell tiles with all 4096 reset domains nonbinary. Adding a 64-output overlap to the modulus-8 single-cell filter alone also failed to renew the second tile. The shared two-cell tensor with modulus16 and the certified collar is the proven working combination. These comparisons establish the usefulness of the combined procedure; they do not prove that every ingredient is necessary or that a lower modulus cannot work with a stronger verifier.
+
+## General renewal lemma
+Suppose a finite or infinite raw tape is known to lie in compatible chart/cap domains. At a fixed row R, cover target positions by consecutive overlapping finite intervals J_s, and take each complete input ancestor interval J_s+[0,R]. If the first local certificate forces its entire J_0 binary and its early wall, and each later local certificate forces its entire J_s binary *conditional only on the already established binary values on J_s∩J_(s−1)*, then the union of the certified targets is binary on the same global tape. This is induction under a universal property, not independent realization of the local domains. The overlap is a marked integral boundary receipt; it may be reused without extra data.
+
+This provides an operational renewal criterion for longer prefixes and a concrete possible transfer to an infinite proof. It still requires a chart and cap whose conditions can be established for all prime gaps and all successive tiles, and no such theorem is claimed. In particular the actual reset depth increases, so the observed finite R=94 cannot simply be frozen forever.
+
+## Connections
+The common-mark viewpoint of arithmetic tensor geometry is the reused bottom collar; the tournament perspective is an interval's two overlapping domains joined through the same middle gap; Ferrers and the Recamán first-hit distinction separate the origin's early cap from late renewal. In the relay graph analogy, a new tile's receipt is not independent of the old tile: it is certified through the overlap in the exact integral address. This is a fourfold scale increase beyond the 16384 certificate, not mere extrapolation.
