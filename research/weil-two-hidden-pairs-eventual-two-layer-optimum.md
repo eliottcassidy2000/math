@@ -6,7 +6,7 @@ The [ten-site exact bank](https://github.com/eliottcassidy2000/math/blob/e5a2899
 ```
 1/4 + 1/(6 n²) + O(n^(-3)).
 ```
-Exact replay certifies the two-adjacent recipe at n=33 and every n from 35 through 1024; the candidate fails at 34. This is not a proof that the asymptotic argument starts at 35. It does not claim integer-bank uniqueness or minimal replication.
+Exact replay certifies the two-adjacent recipe at n=33 and every n from 35 through 1024; the candidate fails at 34. The uniform certificate below closes the remaining range n≥1024, so the sharp eventual cutoff is 35. It does not claim integer-bank uniqueness or minimal replication.
 
 ## The two cubic witnesses
 
@@ -69,6 +69,29 @@ for n in range(26,1025):
         bad.append(n)
 assert bad == [26,27,28,29,30,31,32,34]
 ```
+
+## Uniform certificate from 1024 onward, closing the cutoff at 35
+
+Put t=1/n, X=1/4−zt, Q=X−t+t², P_(a,b)=∏_(j=a)^b(1−jt), and D=P_(0,5). On the common denominator D the three numerators are
+```
+a = 4 X Q P_(4,5)
+b = 2 X P_(2,5) − a
+c = 4 X [P_(2,5) + (−4+32t−68t²)Q +4Q²].
+```
+Here are rational enclosures, all in units 1/1000, for 0≤t≤1/1024; remove the indicated powers of t by polynomial divisibility before taking the box.
+```
+(a−c)/t at z=.24                (21,38)
+(a−c)/t at z=.26                (−39,−21)
+∂c/∂z /t on z∈[.20,.30]        (989,1001)
+∂(2a+3c)/∂z /t there           (−1003,−980)
+(3b−a−2c)/t² there             (165,1790)
+.753D−a−2c there               (2,4)
+```
+Replay by expanding each polynomial into monomials C_ij t^i z^j. For i=0 enclose the monomial by sorting C_0j times the two z endpoint powers; for i>0 sort 0 and C_ij(1/1024)^i z_max^j. Add the interval bounds over i,j. These inequalities were checked with integer arithmetic after clearing denominators.
+
+The first two inequalities and the derivative bounds give a unique crossing in [.24,.26]. A step to either neighboring z-grid point changes z by at most 2√(.26/1024)+1/1024<.034, so both are in [.20,.30]. The derivative bounds also imply 0<λ<2/5 for the equal-height dual (the usual secant or tangent). Its z² coefficient is strictly negative: that of C relative to that of A is (−n²+24n−60)/((n−4)(n−5)), smaller than −9/10. Its z³ coefficient is nonpositive, so concavity is global. The last two inequalities give B>M and M<.251 at both neighboring layers.
+
+For any other comparison type, its separation probability in independent fair cuts is 3/8. On the relevant k layer, the probability of each word on at most eight named sites under independent Bernoulli(k/n) exceeds its fair probability times (.965)^8, since |k/n−1/2|≤√(.30/1024)<.0175. Sampling that word without replacement changes total variation by at most 28/n: couple sampling with replacement and exclude repeated draws. The true separation is therefore at least (3/8)(.965)^8−28/1024>.254>.251. This closes every constraint for n≥1024. Combined with the finite replay, the adjacent rule applies at n=33 and **every n≥35**; it fails at 34.
 
 ## Labeled rigidity eventually fails, even without more tests
 
