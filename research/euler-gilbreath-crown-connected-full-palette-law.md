@@ -21,6 +21,6 @@ Take α=(K−w−q+1,1,…,1,0,…), with q−1 ones. The opponent comprises one
 
 Every mark on the connected shore is independently readable over the integers. As in the [two-color construction](https://github.com/eliottcassidy2000/math/blob/0b2efd460fcd2f69688d6e45445457ef01bee678/research/euler-gilbreath-crown-sharp-mixed-connected-runner-up.md), an additive marginal function supported there vanishes on the two full faces for any two positive coordinates of α. Each face forces all slopes of its other colors to be constant and equal. The two faces share colors and together force one common slope across all colors, hence the function vanishes. This works over every field, and the saturated marginal lattice then gives a split integral read map onto the whole connected shore.
 
-For K=8,m=4, the optimal connected capacities with q=2,3,4 are 320,112,70 respectively. In the q=4 optimum the connected translation is (3,1,1,1) at width two, and the 10×7 bank has three guards. Those guards are not removable if one wants to keep the same closed shore or palette, even though they record no hidden coordinate.
+For K=8,m=4, the optimal connected capacities with q=2,3,4 are 320,160,70 respectively. For q=3 the factors are T(2)=10 and F(3)=16. In the q=4 optimum the connected translation is (3,1,1,1) at width two, and the 10×7 bank has three guards. Those guards are not removable if one wants to keep the same closed shore or palette, even though they record no hidden coordinate.
 
 This is finite crown geometry, not a statement about consecutive-prime realization.
