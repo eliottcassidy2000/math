@@ -1,0 +1,14 @@
+# A Pascal charging window can restart without its boundary state
+
+In the [32-layer Gilbreath certificate](https://github.com/eliottcassidy2000/math/blob/ebc5cf8be0be66e700b9ecfec3f3f38f648946fb/research/littlewood-gilbreath-2450-terminal-gaps-32-layers.md), a window charges a lower bound on the number of odd values in an appended predecessor column. Let E(k) be the old terminal column's parity at time k, and x_j(k) the parity j appended columns to its right. The one-sided time difference D over F₂ satisfies D x_j=x_(j−1), because x_j(k+1)=x_j(k)+x_(j−1)(k). Consequently the entire possible length-T report y=(x_j(s),…,x_j(s+T−1)) is exactly
+```
+D^j y = (E(s),…,E(s+T−j−1))   if T≥j;
+all binary words of length T   if T<j.
+```
+Only the local right-hand side is needed; no earlier source bit or snapshot of the appended parity state is needed.
+
+To see exactness, the initial vector of j appended parity bits evolves by an invertible lower-unitriangular matrix plus the fixed left input. At the new launch time s the parity vector still ranges over every j-bit vector. Observing the first j rightmost time samples is a triangular isomorphism: the k-th sample (zero-based) reaches the site k steps to the left for the first time, with coefficient 1. In the time equation the coefficient of the latest sample in D^j is also 1, so these j bits and the displayed E segment construct exactly one report. Short prefixes are unrestricted. The result applies to any weighted minimum among the reports, and to the zero-baseline replay of each separate height window. The E segment itself is an actual-prime parity read or an earlier cached prefix computation, not something the height bounds recover.
+
+In particular there are 2^max(T−j,0) different cosets as the local source segment varies. If the goal is to preserve the entire report family, that many states are necessary and sufficient; this is not a lower bound for computing one prescribed weight. For T≤j the universally guaranteed odd charge is zero. For T=j+1, the only syndrome bit is E(s), and the unweighted charge is exactly that bit. At the first launching seam it is therefore control of the source, not rereading the appended parity state, that makes one more layer possible.
+
+This restart applies to the conservative scheme that minimizes over all appended parities separately in each window. If a stronger cross-layer certificate has already learned parity constraints, discarding the state can discard those improvements. Over odd primes, reducing absolute differences does not define this linear time operator without comparison signs, so this is not an odd-divisibility bound. The affine window equality was also checked on 1,200 small finite fixtures.
