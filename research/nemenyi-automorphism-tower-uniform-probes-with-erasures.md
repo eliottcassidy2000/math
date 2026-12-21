@@ -6,7 +6,7 @@ Use the actual probe family from the [uniform displacement bank](./erdos-automor
 ```
 L(k)=min { r : r+1 ≤ 2^(r−k) }.
 ```
-The exact two-loss (or one-wrong) budget is L(k₀). Thus with the rank-seven center it is **11** for 1≤m≤3, and L(m+1) for m≥7. For m=4,5,6 the bounds are 11 to 12. For one announced loss, the exact budget is one more than the optimal clean budget, even in the unresolved range.
+The exact two-loss (or one-wrong) budget is L(k₀). Thus with the rank-seven center it is **11** for 1≤m≤4, and L(m+1) for m≥7. The [seven-probe rank-four witness](./littlewood-tower-seven-uniform-probes-bank-rank-four.md) supplies the clean endpoint in the fourth case. For m=5,6 the bounds are 11 to 12. For one announced loss, the exact budget is one more than the optimal clean budget, even in the unresolved range.
 
 ## Lower bounds
 
