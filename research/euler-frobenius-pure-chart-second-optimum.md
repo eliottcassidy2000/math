@@ -1,0 +1,11 @@
+# Exact second-largest pure-switching chart at Frobenius depth n≥7
+
+Continue [Gauss's sharp partial chart](https://github.com/eliottcassidy2000/math/blob/c5253ecc4ff9ed34659edfecd79a88234a6f34cb/research/gauss-frobenius-coset-optimal-partial-tournament-switching.md) and the [bank-size theorem](https://github.com/eliottcassidy2000/math/blob/f0b5cefeb0e820eb3b76b960d4dbcbfa313aeb35/research/frobenius-coset-exact-partial-tournament-chart-cover.md). For V=F2[t]/(t^n) acted on by translations and J=1+t, write M=3·2^(n−2). At n≥7 the largest support strictly below M is exactly
+    M − 2^ceil(log2(n−1)).
+Moreover every support of size above 5·2^(n−3) is a union of J-orbits of the canonical support V minus t²V.
+
+Indeed a disconnected chart has strictly fewer than half the directions. A connected pure chart has its J-invariant quadratic square form q, with support inside q=1. The quadratic character sum calculation in Gauss's proof says the only form supporting more than (5/8)·2^n is rank two, anisotropic on its two-dimensional radical quotient, vanishing on the radical. The radical is J-invariant and the unique invariant codimension-two subspace of the single Jordan block is t²V. Thus q=1 consists of exactly the canonical support. Any chart support is J-invariant. Conversely deleting any union of direction orbits from the maximal chart preserves translation support and the existing switching witnesses.
+
+If a nonzero direction has valuation i, then J^(2^s)−1=t^(2^s), so its exact J-orbit length is the smallest power of two at least n−i. The canonical support has i in {0,1}; its minimum orbit length is therefore L=2^ceil(log2(n−1)). Removing one such orbit gives M−L, and any nonempty deletion removes at least L directions. Since L<2^(n−3) for n≥7, this lies strictly above the competing rank-four ceiling. This proves the second optimum and describes all its supports: delete one orbit of length L.
+
+The number of second-optimal direction sets is exactly 2^(n−2)/L when n−1 is a power of two, and 3·2^(n−2)/L otherwise. In the first case only valuation 1 has the shorter orbit; in the second both valuation layers have orbit size L. Thus the very next support size detects the dyadic rollover without first identifying any choice of vertex switching. The claim counts supports, not distinct orientations with the same support.
