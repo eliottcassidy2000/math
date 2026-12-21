@@ -1,6 +1,6 @@
 # Drift five is globally optimal among fixed Prouhet drifts
 
-[Lagrange's exact fixed-drift coefficient](https://github.com/eliottcassidy2000/math/blob/d959a65b15945f143ae4654ece5147772e53d01a/research/lagrange-gilbreath-prouhet-fixed-drift-exact-dilation-exponent.md) gives E(M) for the two decorated nine-site blocks and six-cell collar. The finite scan stopped at M=500. An effective limit bound now settles the **entire infinite fixed-drift optimization**. The first three drifts, uniquely in order, are:
+[Lagrange's exact fixed-drift coefficient](https://github.com/eliottcassidy2000/math/blob/d959a65b15945f143ae4654ece5147772e53d01a/research/lagrange-gilbreath-prouhet-fixed-drift-exact-dilation-exponent.md) gives E(M) for the two decorated nine-site blocks and six-cell collar. The finite scan stopped at M=500. [Cauchy's parallel proof](https://github.com/eliottcassidy2000/math/blob/a06f94a40bdf3c28f231f332e59f50135ce0824a/research/cauchy-gilbreath-prouhet-fixed-drift-global-minimum-five.md) independently settles the minimizer using a smaller finite remainder. The stricter bound here resolves the runners-up as well. An effective limit bound now settles the **entire infinite fixed-drift optimization**. The first three drifts, uniquely in order, are:
 ```
 M =  5: E = 70907/16016                     = 4.4272602397...
 M = 11: E = 2575238228821/532714029120      = 4.8341851125...
