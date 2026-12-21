@@ -1,0 +1,19 @@
+# Cap four: arbitrary heights can beat the binary-background exponent
+
+There is a positive memory-three binary Markov source for which the cap-four survival exponent with arbitrary initial heights equals the unrestricted cycle mean, while the same cap with a boundary spike and a binary background gives a strictly smaller exponent. This makes the scope distinction of [Hadamard's finite-period attainment theorem](https://github.com/eliottcassidy2000/math/blob/e8f37efa192d0ec33e9a044ae84746864af7a220/research/hadamard-gilbreath-all-cap-finite-period-attainment.md) unavoidable. The construction is on [Littlewood's exact certified lane](https://github.com/eliottcassidy2000/math/blob/main/research/littlewood-gilbreath-depth122-binary-lane-exact-xor-and-gated-odd-lane.md), not on actual prime gaps.
+
+## The tape and its two different height budgets
+
+Take the period-eight gate tape w=10001011 repeated from the left. Its eight cyclic length-three contexts are 100,000,001,010,101,011,111,110, all distinct. The left Newton columns of its rotations (ordinary F2 forward differences) have weights
+    5,3,4,4,4,5,4,5.
+Thus all rotations require cap at least five with a single boundary spike and binary background, by [Hardy's exact charge criterion](https://github.com/eliottcassidy2000/math/blob/d3d68a35af1566ce2f42eb857d0e440905896986/research/hardy-gilbreath-boundary-spike-newton-charge.md).
+
+For arbitrary cap-four heights, begin with the period-eight binary background 10000100 and overwrite only the first two heights by 3 and 4. The resulting apex sequence at times 0,...,7 is
+    3,1,3,1,3,0,3,2.
+At time seven the entire height row is (2,0,0,...) and the entire gate row is zero. Hence the named spike of height two survives forever from then on, with the same fixed initial tape truncated to the read window. For a replay, apply g'_i=g_i XOR g_(i+1) and h'_i=||h_i-g_i|-|h_(i+1)-g_i|| to the first nine heights and first eight gates. The first two resulting time-seven heights are 2 and 0. All output sites at positions >=2 see only the unchanged binary background in their backward intervals. For a periodic eight-bit binary tape the seventh difference is the XOR of its full period, and both the background and the gate tape have even weight. This proves every claimed terminal zero, not just the finite apex trajectory.
+
+## Markov separation
+
+In each memory-three context favor the unique continuation on the above eight-cycle with probability p>1/2; give its alternative probability 1-p. The source has full support and cube-state cycle w is its unique maximum-mean cycle. The deterministic two-height witness gives lower exponential rate p at cap four; the [polynomial count of all cap-surviving tapes](https://github.com/eliottcassidy2000/math/blob/ad41b15c2feb3e0c67ba2bc0dfffab3c0e4958b4/research/euclid-gilbreath-one-gate-path-polynomial-small-ball.md) gives the matching upper rate p, even if the initial heights see the gates.
+
+In the binary-background boundary-spike model, the entire finite Newton column of an admissible gate word has at most two ones. Every aligned block of length eight has at most two Newton bits as well: write the full word as at most two unshifted Lucas masks, and on a block starting at a multiple of eight their high-bit constraints merely switch each lower mask on or off. If all five internal context transitions of such a block are preferred, its first three bits identify the unique phase, and the block must be a rotation of w. The eight weights above forbid it. Hence there is at least one nonpreferred transition per disjoint eight-bit block, giving exponential rate at most p^(7/8)(1-p)^(1/8)<p by the same polynomial count. This upper bound is sufficient for strict separation; the exact binary-background exponent of this example is not asserted.
