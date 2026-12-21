@@ -83,3 +83,18 @@ The same earliest/latest envelope identifies uniquely determined labels at posit
 - The [two minimum Pell branches in the Mondrian 29-adic rounding law](https://github.com/eliottcassidy2000/math/blob/2a4d175f35fdb1ca40975c97ffd6f900066dc66e/research/mondrian-pell-exact-29-tower-both-minimum-orbits.md) retain separate phases rather than merging identical scale counts. Here earliest and latest strands are separate phases of a known ending word; marginal lower bounds are replaced by a single exact common splice.
 
 Shannon's scarce-window multicover theorem applies to this stronger subinterval-closed reach model, so erasure protection can be priced separately. The remaining challenge for an infinite Gilbreath proof is to supply the same arithmetic constraints and strict height observations with a uniform argument, not merely increase the finite sieve cutoff.
+
+## 6. Exact cutoff: cap certification is strictly weaker than reconstruction
+
+For Hadamard's direct-seam f=1 schedule (eight named endpoints, exact head3803), binary search the increasing sieve prime cutoff using the exact envelope, with *no extra internal anchor*. The minimum cutoff for all eight caps is **P=3761**. At previous prime3739 the largest permitted half-gap is78 in the last prefix; at3761 it falls to77, and all other segment caps also pass. There remain **1,813 ambiguous prime positions** (earliest coordinate strictly below latest) at3761. The first cutoff for unique reconstruction of the entire indexed mod4 ending word is instead **P=4027**. At4021 exactly one position remains ambiguous: index1,044,150 may be 16,216,729=4027² or the actual prime16,216,741. The cap already passes on both. At4027 removing the composite forces the entire indexed sequence, even though this cutoff is slightly below the full square-root sieve bound.
+
+The last cap violation at P=3739 is equally concrete. At index991316 the true consecutive pair is (15,340,943,15,341,047), half-gap52, but its allowed earliest/latest gap is (15,340,943,15,341,099), half-gap78. The latest chain has shifted several positions upward among consecutive ending-3 labels, using the composite 15,341,119=3761·4079 at index991320. Removing that one wheel candidate at cutoff3761 restores the cap. The adjacent earlier latest labels fall back to their actual values:
+```
+index    latest(P3739)  latest(P3761)
+991316   15341047       15340943
+991317   15341099       15341047
+991318   15341107       15341099
+991319   15341111       15341107
+991320   15341119       15341111
+```
+This is a literal synchronized height ambiguity, not an apparent numerical match. The differing cutoff primes are exact within the specified wheel model: the predicates are monotone in P and the immediately preceding sieve-prime cut fails. All calculation uses integral candidate locations and exact ending labels. The distinction matters: the verifier needs only the cap, not complete recovery of each prime position, so the cheaper wheel can be used for the height argument.
