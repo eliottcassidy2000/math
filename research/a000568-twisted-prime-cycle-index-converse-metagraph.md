@@ -37,7 +37,7 @@ Gallai strong decomposition gives V=p1+Q∘_twisted T. For each root permutation
 |10|8784|4870920|8599|5525|
 |11|279968|452016608|277200|259307|
 
-At n=4 there are two self-converse and one pair, hence three merged nodes. At n=5 there are eight self-converse and two pairs, hence **ten merged nodes**, the exact metagraph structure in the prior 64-tiling work. Among its five prime quotient classes, three are self-converse and one pair, giving four merged prime roots. At n=11 there are 259307 self-converse prime roots, so the total 796876429 prime classes merge to 398567868 root types. This is not a direct bijection from the old 64 tilings; it reads the converse quotient of the isomorphism classes.
+At n=4 there are two self-converse and one pair, hence three merged nodes. At n=5 there are eight self-converse and two pairs, hence **ten merged nodes**, the exact metagraph structure in the prior 64-tiling work. Among its three prime quotient classes, all three are self-converse, giving three merged prime roots. (The strong total six subtracts the three triangle-root substitutions of weights 3+1+1 and 2+2+1.) At n=11 there are 259307 self-converse prime roots, so the total 796876429 prime classes merge to 398567868 root types. This is not a direct bijection from the old 64 tilings; it reads the converse quotient of the isomorphism classes.
 
 ## Replay instructions
 
