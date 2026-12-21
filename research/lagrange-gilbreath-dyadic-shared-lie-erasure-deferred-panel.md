@@ -28,4 +28,46 @@ A fixed bank must already handle both faults confined to any chosen panel while 
 The binary masks below implement the nominated physical banks; the held-open panel is returned to only in the two cases of the proof. The h=4 replay exhausts the three-panel product and every possible pair of fault attempt indices. The h=8 replay exercises a bounded subset of the two-panel product; the upper and lower proofs are not computational.
 
 ```js
-undefined```
+const parity=n=>{let b=0;for(;n;n&=n-1)b^=1;return b};
+function run(S,h,C,lie,erase){
+ const k=C.length-1,B=Array.from({length:h},(_,j)=>1<<j), A=S.map(()=>new Map), out=[];
+ let n=0,spent=false,park=-1;
+ function read(i,m){if(A[i].has(m))throw Error("reread");n++;
+  const b=n===erase?null:parity(S[i]&m)^+(n===lie);A[i].set(m,b);return b}
+ function decode(i,e){
+  const cand=[];
+  for(let x=0;x<1<<h;x++)if(!parity(x)){
+   let d=0;for(const [m,b] of A[i])if(b!==null&&b!==parity(x&m))d++;
+   if(d<=e)cand.push(x);
+  }
+  if(cand.length!==1)throw Error("ambiguous");out[i]=cand[0];
+ }
+ function noiseless(i){let j=[...A[i].values()].filter(x=>x!==null).length;
+  for(const m of B)if(j<h-1&&!A[i].has(m)&&read(i,m)!==null)j++;
+  decode(i,0)
+ }
+ for(let i=0;i<S.length;i++){
+  if(spent){noiseless(i);continue}
+  let v=0;for(const m of B){const a=read(i,m);if(a===null){park=i;break}v^=a}
+  if(park===i)continue;
+  if(!v)decode(i,0);
+  else{
+   spent=true;let j=0;for(const m of C)if(read(i,m)!==null&&++j===k)break;
+   decode(i,1);if(park>=0){noiseless(park);park=-1}
+  }
+ }
+ if(park>=0){for(const m of [...B,...C])if(!A[park].has(m))read(park,m);decode(park,1)}
+ if(S.some((x,i)=>out[i]!==x)||n>S.length*h+k+1)throw Error("decoder");
+ return n;
+}
+const four=Array.from({length:16},(_,x)=>x).filter(x=>!parity(x));
+for(const [h,C,N,words] of [[4,[3,6,5],3,four],[8,[15,60,102,85],2,[0,3,85,255]]]){
+ const B=N*h+C.length;let max=0,tests=0;
+ for(const a of words)for(const b of words)for(const c of (N===3?words:[0]))
+  for(let l=0;l<=B;l++)for(let e=0;e<=B;e++)if(!l||l!==e){
+   max=Math.max(max,run(N===3?[a,b,c]:[a,b],h,C,l,e));tests++;
+  }
+ if(max!==B)throw Error("worst case");
+ console.log({h,N,max,tests});
+}
+```
