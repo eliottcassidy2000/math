@@ -17,7 +17,7 @@ These statements remain uniform when r ranges over a compact subinterval of (0,�
 
 ## Elementary marked-block coupling
 
-Here is a quantitative proof with a deliberately generous error: for a polynomially growing horizon T≤e, and bounded mark tests of polynomial size in e with the modulus of continuity specified below, the weighted error is O(e^K/√H) for some fixed K. Since H=6·5^(e+1), this tends to zero faster than any inverse power of e.
+Here is a quantitative proof with a deliberately generous error: for a polynomially growing horizon T≤e, and bounded mark tests of polynomial size in e with the modulus of continuity specified below, the weighted error is O(e^K H^(−min(1/2,r))) for a power r>0 and some fixed K. Since H=6·5^(e+1), this tends to zero faster than any inverse power of e.
 
 1. First hold λ fixed and use a uniform initial doubling phase. Round the target inwards to complete dyadic cells of length 2^(−L), L=ceil(2 log₂ H). At most O(e) components are present and rounding loses O(e/H²) length. Approximate the mark on each retained cell by its center. Across one cell the unscaled X changes by O(1/H), hence any y^r, r in a fixed positive compact interval, changes by O(e^K H^(−min(1,r))). The mark itself is bounded by O(e^K) because C(λ) is comparable to e.
 
@@ -30,7 +30,7 @@ sum E[binom(M,2)] ≤ O(n B p² + n k p e/H)
 ```
 Here k=O(e), p=O(e/H). This is exponentially small in e up to polynomial factors.
 
-4. Replace each independent active block by either no hit (probability 1−Bp') or one hit (probability Bp'), with mark drawn from the uniform retained-cell distribution, p' being the rounded target length. The exact expectation of the number of hits of ANY retained cell in the block is B times that cell's length, by stationarity. Hence the discrepancy between the genuine block's one-hit mark measure and the above independent Bernoulli mark measure is bounded in total variation by O(E[binom(M,2)]). The no-hit discrepancy obeys the same bound. Coupling all blocks and adding the lost-cell errors gives the stated polynomial-over-√H bound. No appeal to a count-only Poisson theorem is needed.
+4. Replace each independent active block by either no hit (probability 1−Bp') or one hit (probability Bp'), with mark drawn from the uniform retained-cell distribution, p' being the rounded target length. The exact expectation of the number of hits of ANY retained cell in the block is B times that cell's length, by stationarity. Hence the discrepancy between the genuine block's one-hit mark measure and the above independent Bernoulli mark measure is bounded in total variation by O(E[binom(M,2)]). The no-hit discrepancy obeys the same bound. Coupling all blocks and adding the lost-cell errors gives a polynomial-over-√H bound on membership and mark-label coupling; the mark oscillation adds the stated Hölder error. No appeal to a count-only Poisson theorem is needed.
 
 5. In the independent-block model the first mark has the geometrical mark law independently of its block index. The probability of no mark through time T/p is exp(−T)+O(e^K/√H) by the elementary expansion of (1−Bp')^m, where m is the number of blocks. Choosing endpoints a,b costs at most one block's probability, O(Bp), at each endpoint. Returning from rounded-cell marks to the continuous uniform target law costs at most polynomial times the rounding fraction O(e/H²p) and the within-cell oscillation. Consequently all bounded-by-polynomial mark averages inherit the same limiting exponential-hit-time factor with absolute o(1) error.
 
