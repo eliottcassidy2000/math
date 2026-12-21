@@ -31,3 +31,38 @@ g(r+e+1)+(n-2)g(r-e+1)+3(r-e)+2.
 The increase in the first term above \(g(r+1)\) is at most \(3e\), while the middle term cannot increase. The one-site start follows by distance \(2r+1\). This proves the bound for all \(N,t\) independently of how the faults are distributed.
 
 The result prices a read channel on the finite register. It is not a claim that the same register has been realized on actual consecutive primes.
+
+## Two lies at two and three sites
+
+The lower end is attained with two lies at two and at three sites: the exact worst-case budgets are **12** and **17**, versus the general upper bounds 13 and 18. The finite recursion below tests existence of a bounded-depth strategy. A product candidate is live iff its sum of local mismatch counts is at most the global budget. A local symbol can be trimmed using the minimum counts at all other sites. An all-mismatch report is dominated by any matching response, so checking the six partitions' ordinary outcome classes suffices. Site order is quotiented out only after the complete local mismatch vectors are retained.
+
+```js
+const qs=[[3,28],[27,4],[9,18,4],[3,4,24],[17,2,4,8],[9,22]];
+function solver(N,t,d){
+const M=new Map, cats=[0,1,2,3,4], sentinel=t+1;
+function f(s,d){
+ let mins=s.map(a=>Math.min(...a)), b=mins.reduce((a,b)=>a+b,0);
+ if(b>t)return true;
+ s=s.map((a,i)=>a.map(x=>x+b-mins[i]>t?sentinel:x)).sort((a,b)=>a.join('').localeCompare(b.join('')));
+ let sizes=s.map(a=>a.filter(x=>x<sentinel).length);if(sizes.every(x=>x<=1))return true;if(!d)return false;
+ if(sizes.reduce((a,b)=>a*b,1)>4**d)return false;
+ const key=s.map(a=>a.join("")).join(':')+':'+d;if(M.has(key))return M.get(key);
+ let last=null;
+ for(let i=0;i<N;i++){
+  if(sizes[i]<2||s[i].join("")===last)continue;last=s[i].join("");
+  for(const q of qs){const a=s[i], V=q.map(k=>cats.map(j=>a[j]===sentinel?sentinel:a[j]+(1-(k>>j&1))));
+   // An answer outside live classes is dominated by any published class.
+   if(V.some(v=>v.every((x,j)=>x===a[j])))continue;
+   V.sort((x,y)=>Math.min(...x)-Math.min(...y));
+   let ok=true;for(const v of V){const S=s.slice();S[i]=v;if(!f(S,d-1)){ok=false;break;}}
+   if(ok){M.set(key,true);return true;}
+  }
+ }
+ M.set(key,false);return false;
+}
+const q=f(Array.from({length:N},()=>Array(5).fill(0)),d);
+return [N,t,d,q,M.size];
+}
+if(!solver(2,2,12)[3]||!solver(3,2,17)[3])throw Error("two-lie small products");
+// The general lower bound already rules out 11 and 16.
+```
