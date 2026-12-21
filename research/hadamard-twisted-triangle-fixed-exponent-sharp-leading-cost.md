@@ -1,10 +1,10 @@
-# Sharp leading cost at every fixed exponent cap
+# Exact minimum at every fixed exponent cap in the range d≥2
 
-For a twisted triangle return with dyadic part 2^s, bound the center exponent by 2^e with e≥2 and d=2^(s−e+1)≥2. Then the minimum center bit count is trapped within a constant independent of the triangle count:
-     
-    e d + ceil(e/2)  ≤  log₂ |C_min|  ≤  e d + e−1.
-     
-In particular the exact leading coefficient is e/2^(e−1) per dyadic triangle, and the endpoint bounds coincide for e=2 and e=3. Exponent 64 costs between 3m/16+3 and 3m/16+5 bits for dyadic m≥64. This strengthens the [first binomial carrier](https://github.com/eliottcassidy2000/math/blob/5825a08da70c78e7fc8381195cdb0d876f548ca7/research/hadamard-twisted-triangles-exponent-cap-binomial-carrier.md) and extends the [exact exponent-eight calculation](https://github.com/eliottcassidy2000/math/blob/9ff72fdc8c8168e19a46d50b214b6b916fafbcff/research/hadamard-twisted-triangles-exponent-eight-exact-mixed-module.md).
+For a twisted triangle return with dyadic part 2^s, bound the center exponent by 2^e with e≥2 and d=2^(s−e+1)≥2. Then the exact minimum center bit count is
+
+    log₂ |C_min| = e d + e−1.
+
+In particular the exact leading coefficient is e/2^(e−1) per dyadic triangle. Exponent 64 costs exactly 3m/16+5 bits for dyadic m≥64. This strengthens the [first binomial carrier](https://github.com/eliottcassidy2000/math/blob/5825a08da70c78e7fc8381195cdb0d876f548ca7/research/hadamard-twisted-triangles-exponent-cap-binomial-carrier.md) and extends the [exact exponent-eight calculation](https://github.com/eliottcassidy2000/math/blob/9ff72fdc8c8168e19a46d50b214b6b916fafbcff/research/hadamard-twisted-triangles-exponent-eight-exact-mixed-module.md).
 
 ## Lower bound from the surviving term
 
@@ -17,7 +17,9 @@ At least one term is nonzero. If its coefficient has valuation v<e, the term ind
     log₂ |C| ≥ [e/(e−v)] log₂ |2^v C|
              ≥ [e/(e−v)] (2^(s−v)+1).
 
-Put a=e−v. The right-hand side becomes (e/a)(d·2^(a−1)+1). Its minimum for positive integers a≤e is at a=2 when d≥2: a=1 is larger, and for a≥3 the excess divided by e is d(2^(a−1)/a−1)+1/a−1/2>0. Rounding up yields the stated lower bound.
+Put a=e−v. For a=1 the lower bound is ed+e. For a≥3 it is also at least ed+e, since at d≥2 we have d(2^(a−1)−a)+1≥a (equality when a=3 and d=2).
+
+It therefore suffices to refine the **two-layer case a=2**. The sum of the two top 2-layer ranks is at least 2d+1, by the chain on 2^(e−2)C. Since these ranks are nonincreasing, the larger one is at least d+1. Every one of the e−2 earlier layers is at least this large, so the total number of bits is at least (e−2)(d+1)+2d+1=ed+e−1. This keeps the odd carry in the top-two-layer sum rather than averaging it away.
 
 ## Upper bound using a mixed nilpotent seam
 
