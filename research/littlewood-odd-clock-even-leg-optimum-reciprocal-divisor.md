@@ -1,0 +1,17 @@
+# Exact even-leg shared-bit optimum as a reciprocal-divisor problem
+
+For odd ℓ=2k+1, require the shared central involution to appear only at **long even distances** (d even, k<d≤ℓ), with a nonempty shift-invariant support. This is the parity-preserving version of the [all-leg optimum](https://github.com/eliottcassidy2000/math/blob/13a634fe27a27f205e590d3666bfefcde1d3584f/research/littlewood-odd-clock-optimal-shared-commutator-carrier.md) and extends [Lagrange's multi-even-leg examples](https://github.com/eliottcassidy2000/math/blob/00b4b6893a5e04087338ab704d98f433d0f60ff1/research/lagrange-odd-clock-multiple-long-distance-commutator-price.md).
+
+Put a=ceil((k+1)/2), w=ℓ−2a. Let g be the largest degree ≤w of a monic self-reciprocal divisor of X^ℓ−1 over F₂ that contains X+1. Then the exact minimum auxiliary translation order is
+```
+2^(2(ℓ−g)+1).
+```
+This is a finite divisor calculation: select the degree-one factor and a subset of the remaining reciprocal orbits (a self-reciprocal irreducible is one orbit, a reciprocal pair is one orbit), maximizing degree within capacity w. It needs no enumeration of marked groups. The result is not a minimum for full marked local models.
+
+## Necessity and construction
+
+Even distances split the heights into two parity shores, each with ℓ positions. An allowed support polynomial on a shore has positions in [a,ℓ−a], invariant under i↦ℓ−i. Remove its leading monomial: it becomes a self-reciprocal polynomial of odd degree at most w and contains X+1. The gcd with X^ℓ−1 is also self-reciprocal and contains X+1. Conversely, any eligible divisor of degree h can be centered by multiplying it by X^((ℓ−h)/2). Here h is odd because the squarefree factors other than X+1 have even total degree in each reciprocal orbit. The shifted divisor is a legal nonzero support and attains gcd degree h. Each shore therefore has minimum binary rank ℓ−g; together they have rank 2(ℓ−g), giving the order lower bound by commuting products against marked generators.
+
+For exact attainment, use the binary class-two carry group on one shore with central bit z and this alternating circulant form. Pick the same square bit for every height so that the product of all ℓ marks has square 1. This is possible because ℓ is odd. On the radical the square map is an invariant linear functional. The odd cyclic rotation fixes exactly the all-one line on the ambient coordinate space, and that line lies in the radical because each row has even weight. Averaging over that odd rotation shows the functional depends only on the invariant line. Its chosen value there is zero. So the preimage of the radical is an elementary abelian central group. Average any linear retraction to <z> over the rotation: the invariant retraction still sends z to z. Killing its kernel removes exactly the radical while preserving rotation and bit. Take two copies of this quotient and identify their central bits by the central product. Let the full height shift send the first shore identically to the second, then send the second back with the one-step shore rotation. Its square acts as the shore rotation and its order divides 2ℓ, as required.
+
+Examples: ℓ=9 has w=g=3 and minimum 2¹³, strictly above the unrestricted-long-support 2¹¹. ℓ=15 has w=g=7, using degrees 1, 2 and 4, so the even-only minimum is 2¹⁷. If ℓ is prime and 2 is a primitive root modulo ℓ, the nontrivial cyclotomic factor is irreducible of degree ℓ−1, and g=1: no multileg even support improves the single-leg rank in that family.
