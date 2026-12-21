@@ -60,3 +60,17 @@ Condition on K=1, then −log H has uniform law on a log interval of length W=lo
 For K=0 the two atom locations differ, so success is1. For any fixed k≥1 the density is the k-fold uniform convolution; the Bayes error is the overlap integral of the two weighted translated densities, an explicit piecewise polynomial problem. As k→∞ the total variation between the two translated laws tends to zero (the uniform sum distribution is unimodal, its maximum density O(k^−1/2) by the local CLT or elementary Fourier bound). Thus the optimal coarse-height success tends to 5/9, the prior-only success. A fixed marked sign ambiguity survives the scalar limit even when the coarse count is recovered exactly.
 
 The previous marked integral CRT geometry identifies the two opposite orientations; the multiplicative point process identifies which prime atoms move across the Ferrers board; and the older prime-ending tournament currents compare additive positions, whereas the reciprocal prime tilt now gives an exact directed multiplicative location law. This separation of count, locations, and orientation is a finite arithmetic information geometry analogue of keeping the missing mixed coordinate across overlapping lattices. No new assertion about actual prime adjacency or infinite Gilbreath follows.
+
+## 5. The orientation advantage has an exact exponential rate
+
+Let a0=log(4/3), b0=log6, W=b0−a0, δ=log(5/4), d=δ/W. For K=2 the normalized sum of log locations has triangular density on [0,2]. In A-aligned coordinates the B density is shifted right by d. The Bayes threshold lies in the descending segment at 2−4d (here d≈0.14836). The two triangular tail areas give success exactly 5/9+(10/9)d²≈0.580012.
+
+For large fixed minority count k, write Δ_k for the optimal orientation success minus 5/9, the prior-only success. Then
+```
+lim_(k→∞) k^−1 log Δ_k = −I(z1),
+κ(θ)=log((exp(θ b0)−exp(θ a0))/(θW)),
+z1=κ'(1), I(z1)=z1−κ(1)≈0.0892305122.
+```
+This sharper statement follows because the prior likelihood ratio is exactly 5/4=exp(δ), the same exponent as the shift between the two log-height charts. If f_k is the density of the sum of k independent uniforms, choose B iff f_k(t−δ)>exp(δ)f_k(t). The likelihood ratio is nondecreasing in t by log-concavity; convolution preserves log-concavity of interval densities.
+
+For a fixed z strictly in (a0,b0), tilt the uniform law by θ satisfying κ'(θ)=z. The tilted density has nonzero variance and bounded support. The density local CLT, equivalently Fourier inversion using its bounded smooth-on-interval density, gives f_k(kz+s)=(1+o(1)) exp(−kI(z)−θs)/sqrt(2πkκ''(θ)) uniformly for bounded s. In particular the ratio f_k(kz−δ)/f_k(kz)→exp(θδ). For any small η>0 the threshold is therefore bracketed between k(z1−η) and k(z1+η). The advantage integral is ∫(π_B f_k(t−δ)−π_A f_k(t))_+ dt. Its upper bound is the B tail beyond k(z1−η), bounded by exp(−kI(z1−η)+O(1)) with Chernoff. Its lower bound follows by integrating over t∈[k(z1+η),k(z1+η)+1], where the likelihood ratio is strictly above exp(δ), giving a positive constant times exp(−kI(z1+η))/sqrt(k). Let η tend to zero to obtain the rate. Thus the orientation advantage decays exponentially, not merely at the O(k^−1/2) crude variation bound. This is the exact information-decay exponent of the two shifted marked height charts under the critical limiting point process.
