@@ -1,4 +1,4 @@
-# Four of the eight three-block lifts share the full small wheel
+# All eight three-block lifts share one small-wheel phase
 
 The [three-block carrier at slope 5](https://github.com/eliottcassidy2000/math/blob/7a6bb6b47c2e3cf87b66a64d9eae52712811fc89/research/weil-gilbreath-tiled-meeting-fibres-exact-active-prime-cutoff.md) has eight choices of the middle bits of 0?1|0?1|0?1. Among starts in its six common phases modulo 2310, searching through endpoint 3,500,000,000 gives **five of the eight choices somewhere**, and **four choices at the same phase 1681**. The first start in each surviving cell is listed below; a dash means no hit in this specific range.
 
@@ -17,7 +17,7 @@ The [three-block carrier at slope 5](https://github.com/eliottcassidy2000/math/b
 
 For each mask the retained offsets are 10i+2b_i for i=0,…,8. First restrict to a starting residue that protects the union of all eight candidate tapes at the primes up to 11. CRT extends each such residue through 23 for the nine *selected* offsets only, preserving the distinction between a phase shared modulo 2310 and a shared extended wheel. Further divisibility tests, followed by a Fermat necessary test, reduce the number of candidates. Every purported witness is checked by exact trial division at *every* integer position, independently in the verifier below, and absolute differences produce the literal row.
 
-This improves the local comparison from multiple phases to four choices sharing one phase. It does not attain the full eight-lift prime fibre, prove common-translation placement, or say anything about the leading row anchored at prime 2.
+This first range improves the local comparison from multiple phases to four choices sharing one phase. The targeted continuation below closes the finite fibre.
 
 ```js
 
@@ -67,3 +67,22 @@ for(const [mask,ff] of got)for(let phase=0;phase<ff.length;phase++){
 }
 if(rows.size!==4)throw Error("same-phase outputs");
 ```
+
+## Full eight-lift fibre in phase 1681
+
+The targeted continuation in phase 1681 mod 2310 finishes all eight masks at the same slope 5. The last block starts at **42,900,367,651** and ends 82 later. These starts are minimal for their mask in that phase: the initial census above and the two consecutive targeted sweeps use exact CRT enumeration over every candidate in the searched interval. The witnesses themselves are checked by trial division of all **664** integer positions, independent of that enumeration.
+
+| Mask | Start | Literal third row |
+| ---: | ---: | --- |
+| 0 | 20038609501 | `110110` |
+| 1 | 19128714361 | `000110` |
+| 2 | 3013311211 | `101000` |
+| 3 | 45210691 | `011000` |
+| 4 | 1433225011 | `110101` |
+| 5 | 28708513051 | `000101` |
+| 6 | 42900367651 | `101011` |
+| 7 | 2810620261 | `011011` |
+
+To reproduce the targeted continuation, set phases to [1681], and replace the initial x=r in hunt by x=r+M*Math.ceil((lowerEndpoint-82-r)/M). Sweep masks [0,1,5,6] with lowerEndpoint 3500000000 and hi 40000000000, then mask 6 with lowerEndpoint 40000000000 and hi 42900367733. The early bound for high values is first[phase]. For a witness-only replay, replace the matrix test by the eight starts in the table and run the independent checkPrime loop on them.
+
+This closes the named finite fibre unconditionally. The windows share the candidate board, slope, unit, and phase; they are not co-located and do not constrain the leading column.
