@@ -1,4 +1,4 @@
-# Two phases with optimized curvature at widths 19–27
+# Two phases with optimized curvature at widths 19–29
 
 Extend [Shannon's fixed-curvature frontiers through 25](https://github.com/eliottcassidy2000/math/blob/b1a3a8651f588c3709531bd84d29d8e8329dea04/research/shannon-gilbreath-two-mixed-phase-curvature-three-through-width25.md). Minimize drift s first, then curvature c (positive odd and c<s); for a genuine dilation additionally impose c|s. A cut (a,b) sends the first a negative and first b positive seams to one phase, and the rest to another. The optimal examples below all use this order. Both orders are checked in the minimization.
 
@@ -9,8 +9,9 @@ Extend [Shannon's fixed-curvature frontiers through 25](https://github.com/eliot
 | 23 | (4620,2631); (12,11) | (19635,255); (11,12) |
 | 25 | (15015,2427); (9,10) | (165165,21); (11,14) |
 | 27 | not computed | (285285,195); (16,11) |
+| 29 | not computed | (2807805,357); (11,12) |
 
-At width 25 the free optimum already occurs at the compulsory half-width primorial, while the least genuine dilation needs eleven times that drift. Yet even the genuine dilation cuts the drift by a factor of 69 compared with fixing curvature to three (165,165 versus 11,411,400, ratio about 69.09).
+At width 25 the free optimum already occurs at the compulsory half-width primorial, while the least genuine dilation needs eleven times that drift. Yet even the genuine dilation cuts the drift by a factor of about 69 compared with fixing curvature to three (165,165 versus 11,411,400, ratio about 69.09).
 
 ## Replay
 
@@ -29,8 +30,8 @@ let C=[];for(let a=0;a<n;a++)for(let b=0;b<n;b++)for(let rev=0;rev<2;rev++)C.pus
 function ok(s,c){const V=W.map((w,i)=>w[s%P[i]][c%P[i]]);const f=(r,e,k,pre)=>{let [a,b]=bounds(k,pre);return a>b?-1n:r[e][a]&r[e][b];};if(V.some(r=>r.some(w=>w.some(a=>!a))))return null;
 return C.find(([a,b,v])=>V.every(r=>(f(r,0,a,1)&f(r,1,b,!v))&&(f(r,0,a,0)&f(r,1,b,!!v))));}
 let res=onlyDiv?{base,free:true}:{base};for(let s=base;s<=limit;s+=base){if(!res.free)for(let c=1;c<s;c+=2){let w=ok(s,c);if(w){res.free=[s,c,w];break;}}if(!res.div)for(let c of divisors(s)){let w=ok(s,c);if(w){res.div=[s,c,w];break;}}if(res.div&&res.free)break;}return res;};
-for(const [n,lim] of [[19,15015],[21,19635],[23,19635],[25,165165],[27,285285]])
- console.log(n,scan(n,lim,n===27));
+for(const [n,lim] of [[19,15015],[21,19635],[23,19635],[25,165165],[27,285285],[29,2807805]])
+ console.log(n,scan(n,lim,n>=27));
 ```
 
 These are exact wheel minima; actual prime realizations are not claimed.
