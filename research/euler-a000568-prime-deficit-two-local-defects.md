@@ -1,0 +1,15 @@
+# Two local defects govern the prime-quotient deficit
+
+Let a_n denote the unlabeled tournament count and r_n the unlabeled prime tournament count. Then
+
+    (a_n−r_n)/a_n = [binom(n,2)+n]·2^(−n+2) + O(n^4·2^(−2n)).
+
+The two first-order defects are an indistinguishable pair and a global source or sink. This complements the [exact inversion](https://github.com/eliottcassidy2000/math/blob/fc2c480b3afcd19e58da81f448cdd3e9c897023b/research/euler-a000568-invert-prime-cycle-index.md) and the [symmetry-shell expansion](https://github.com/eliottcassidy2000/math/blob/26ea4635a8cdb338e5ff35d9952125737557bd0d/research/euler-a000568-symmetry-shell-expansion.md). Prime-root failure is a scale n²2^(−n); the first change from labeled to unlabeled weights is a smaller scale n³2^(−2n).
+
+Proof. In a uniform labeled tournament the probability that a given k-set is a module is 2^(-(k−1)(n−k)), since every outside vertex must orient its k edges uniformly. At k=2, sum over all pairs to obtain binom(n,2)2^(−n+2). At k=n−1, sum over all excluded vertices to obtain n·2^(−n+2), the source-or-sink events. The sum for 3≤k≤n−2 is O(n³2^(−2n)): k=3 and k=n−2 have exponent 2n−6. At k=4 and k=n−3 the exponent is 3n−12, again the same at both ends; the quadratic continues increasing toward the center. More explicitly on the lower half the loss increments by n−2k, so through k≤n/4 each additional k multiplies the term by at most n2^(−n/2); the upper half follows by the symmetry k ↦ n+1−k of the loss, and central terms decay as 2^(−Ω(n²)) even after summing all subsets.
+
+For Bonferroni, any two distinct leading events intersect with probability O(2^(−2n)). For two pair modules, every outside vertex sees two independent equalities, whether the pairs overlap or not (in the overlap case it must see all three alike). For two source-or-sink events, each outside vertex supplies its two prescribed edges, after fixing the two source/sink signs. For a pair module plus source or sink outside the pair, every vertex off the three named vertices supplies its edge to the source/sink plus one pair-equality. If the source/sink is inside the pair, every outside vertex must also see its partner in the same direction. Thus O(n⁴) pairs of leading events contribute at most O(n⁴2^(−2n)). This proves the same estimate for the labeled fraction.
+
+To pass to unlabeled tournaments, apply Burnside separately to all tournaments and to the relabeling-invariant subset of nonprime tournaments. For each nonidentity permutation the number of fixed nonprime tournaments lies between zero and the total fixed count. After scaling Burnside by n!/2^binom(n,2), the nonidentity contribution is O(n³2^(−2n)) by the first symmetry shell. Thus the same first-order result holds for the unlabeled fraction.
+
+The two leading events do not require a nontrivial automorphism. In particular a module of size two is an ordered edge and has no internal swap. This explains why removing composite Gallai roots is a larger correction than accounting for nonrigid label orbits: indistinguishability from outside is not equivalence under a group action.
