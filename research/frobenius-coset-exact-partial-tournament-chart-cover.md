@@ -1,0 +1,23 @@
+# Exact number of partial tournament charts for the Frobenius coset clock
+
+Let V=F₂[t]/(t^n), acted on by all translations and by J=1+t. A chart is a partial tournament on V with this action preserved up to vertex switching. In the signed version each group element may also globally reverse the chart, independently of what the other charts do. We ask *coverage*, so every difference direction must be oriented in at least one chart; no common gauge between charts is imposed.
+
+The exact minimum is **1+ceil((n−1)/2)** for pure switching, and **ceil(n/2)** if the global converse is permitted. Thus the reverse option saves one chart exactly at even depth. The result builds on [Gauss's optimal single chart and isolated deepest direction](https://github.com/eliottcassidy2000/math/blob/c5253ecc4ff9ed34659edfecd79a88234a6f34cb/research/gauss-frobenius-coset-optimal-partial-tournament-switching.md) and [Hardy's rank-two signed-lift obstruction](https://github.com/eliottcassidy2000/math/blob/main/research/hardy-frobenius-coset-tournament-switching-rank-two-ceiling.md).
+
+## A degree lower bound even for disconnected charts
+
+The chart support is a Cayley graph with difference set S and connected components the cosets of U=span(S). On a component U, for a pure chart the central extension of its translations by the scalar signs gives a quadratic square form q, with q(a)=1 for every oriented a∈S. For a signed chart on a nonbipartite component the converse choice is unique: a cut reverses all arcs only on a bipartite support. The converse signs of translations are a linear character ℓ, and the square-map argument gives q+ℓ equal to 1 on S. If the component is bipartite instead, the part bit with zero at the origin is itself a linear form on U with value 1 on S: its value at an address is the parity of any path to that address; concatenating a translated second path proves additivity. In each case extend the form to V by any linear retraction onto U. Thus every chart has a degree ≤2 witness Q with Q(0)=0 and Q=1 on its oriented directions.
+
+For k charts covering all nonzero addresses, the F₂ polynomial function ∏(1+Q_i) is the point indicator at zero. Summing over F₂^n gives 1. Every monomial of degree <n sums to 0, because some coordinate is absent. Hence 2k≥n. The bound uses no restriction on the spans of the charts or on overlapping their supports.
+
+In the pure case write v=t^(n−1). Gauss proves that any chart containing v is just its matching, so reserve one such chart. On a linear complement of v the other charts still cover every nonzero direction. Apply the same degree argument there to get 2(k−1)≥n−1. No witness modification at v is needed.
+
+## Attainment by two-rung charts
+
+Starting at valuations k=0,2,4,... take a chart on the ideal U=t^kV whose support on each U-coset consists of the directions in U\t²U, i.e. exactly the next two valuation layers. As long as dim U≥3, Gauss's quaternion construction gives the pure local chart. It extends to all U-cosets by choosing a representative for each coset and installing the same marked local orientation. Every ambient translation induces a local translation between those chosen coordinates, and J induces J restricted to U followed by a translation. The correcting vertex signs on the separate components can therefore be chosen independently. In particular no common origin across cosets is needed, and the converse bit, if any, is the same on all components.
+
+At a remaining two-dimensional ideal, the pure chart cover uses the two exchanged directions as one chart and the fixed deepest matching as a second. For the exchanged directions Gauss's quaternion recipe uses the order-two automorphism i↔j, k↦−k with k-direction blank. In the signed cover, on that same quotient use the full cyclic tournament on four addresses, whose Jordan interchange acts by converse plus switching, as in Hardy's rank-two equality case. One final one-dimensional ideal, when present, is just an oriented matching preserved up to switching. Counting gives the stated formulas.
+
+## Transfers
+
+The two-rung blocks give the fixed-and-exchanged pair motif of the Platonic/converse discussion; here it reads exact ordinary tower valuations. The lower bound is a Boolean version of Rule 90's missing coordinates (the parity sum sees only the all-variable monomial), and is a shared-input resource obstruction rather than a bound from independently counted arcs. The deepest matching is a named seam in the sense of the Petersen chart work. This is a sharp readout theorem for the Frobenius coset action; it is not a new ordinary or finite-table halting reduction.
