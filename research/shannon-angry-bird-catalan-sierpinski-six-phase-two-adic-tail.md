@@ -4,7 +4,7 @@ Noah Snyder's introduction and the AI-written [twisted trivalent category paper,
 
 Let C(x)=1+x C(x)^2 be the Catalan series, and let
 F(t)=1/(1-t^2 C(t+t^2))=sum a_n t^n.
-The first terms are 1,0,1,1,4,11,39,140,277,... (the recurrence rather than the short list is the definition). Set S(t)=sqrt(1-4t-4t^2) with constant 1. Rationalizing the expression gives the exact identity
+The first terms are 1,0,1,1,4,11,39,140,533,... (the recurrence rather than the short list is the definition). Set S(t)=sqrt(1-4t-4t^2) with constant 1. Rationalizing the expression gives the exact identity
 F(t)=[1+t(1-S(t))/2]/(1+t^3).
 In particular over F2 the substitution t+t² collapses Catalan to 1/(1+t): it solves C=1+(t+t²)C² with constant 1, which uniquely specifies C. Thus F(t)=(1+t)/(1+t+t²), so a_n is odd exactly when n is not 1 mod 3. The familiar carry-free Sierpiński Pascal recursion gives this same reciprocal three-phase denominator.
 
