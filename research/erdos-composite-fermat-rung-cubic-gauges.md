@@ -1,0 +1,12 @@
+# A carry test excludes cubic gauges at the first two composite Fermat rungs
+
+[Euler's integral-polynomial obstruction](https://github.com/eliottcassidy2000/math/blob/7c853198155ea2dfda772eecd8b24880eca435e2/research/euler-prime-power-gauge-obstruction-without-a-junta.md) removes the junta hypothesis in the [earlier prime-power argument](https://github.com/eliottcassidy2000/math/blob/1f986530929d2dc0d3850f54d1294df1ae650b6e/research/erdos-cubic-gauge-prime-power-junta-cutoff.md). Its modular read extends to composite half-weight.
+
+Let m=q t with q a power of an odd prime p. Suppose q>2d and t+(t−1) has no base-p carry. Then there is no sign-valued degree-at-most-d function on the middle slice of 2m labels which is orthogonal both to constants and to one coordinate indicator. Here “one” suffices: take the face omitting that coordinate. As in Euler's proof, use an integral degree-at-most-d representative P (Bier's integral basis). Sum any monomial of degree r<q on this face. For r=0 its sum C(2m−1,m) is C(2t−1,t) mod p, nonzero by the carry hypothesis. For 0<r<q the sum C(2m−1−r,m−r) is zero by Lucas, since the lower base-q block q−r exceeds the upper block q−1−r. Thus the sum mod p of P on the face reads C(2t−1,t)P(0). Orthogonality implies P(0)=0 mod p. The same read on the multilinearized P² gives C(2t−1,t)P(0)²; but P²=1 on this face. Contradiction.
+
+Apply this with d=3 to the two composite Fermat half-weights:
+
+* m=2^32+1=641·6700417. Take p=q=641. The digits of t in increasing order are (44,197,16), and of t−1 are (43,197,16).
+* m=2^64+1=274177·67280421310721. Take p=q=274177. The digits of t are (62593,2049,895), and of t−1 are (62592,2049,895).
+
+The primes 641 and 274177 can be verified by trial division through 25 and 523, respectively. Neither listed addition carries. As [Hardy's Pascal ceiling](https://github.com/eliottcassidy2000/math/blob/b3d11d2e464e0a9b596eacc366f26a9018e15f91/research/hardy-odd-hypersimplex-boolean-gauge-pascal-ceiling.md) leaves only levels 1 and 3 at m=2^a+1, the intersection-parity kernel has exactly its 2m coordinate gauges at each of these two composite rungs, using [Shannon's linear-layer result](https://github.com/eliottcassidy2000/math/blob/3eb1770048a2d7a1d53e84016d922e8575a/research/shannon-odd-hypersimplex-gauge-coordinate-eigenspace-rigidity.md). This shows why the cubic cutoff by itself is not a primality detector.
