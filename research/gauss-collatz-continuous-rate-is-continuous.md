@@ -1,0 +1,15 @@
+# The continuous Collatz survival rate has no jumps
+
+The finite word counts are step functions, with positive jumps only at [rational cycle minima](./gauss-collatz-continuous-cutoffs-rational-cycle-minima.md). Nevertheless the limiting continuous-envelope survival exponent R(b) is **continuous at every b>0**, including b=1 and the critical intercept. This combines [Hardy's scalar rate](./hardy-collatz-envelope-exact-scalar-rate.md) with the weighted height control in [Weil's upper-certificate proof](./weil-collatz-continuous-envelope-rate-two-sided-certificates.md). The essential move is to compare at finite depth in the physical coordinate x=bA+B, so changing b changes the wall but not either map.
+
+Let P_b be the killed operator for exact maps E(x)=x/2, O(x)=(3x+1)/2 with wall x<=b. Evaluate survival through nonempty prefixes, and take the weighted norm on x>b with f(x)=x^q and q as in the multiplier calculation. For brevity set K_t(b)=sup_{x>b} P_b^t f(x)/f(x). It is a submultiplicative sequence.
+
+**The weighted norm has exactly exponential rate R(b).** The lower bound follows from any fixed start above b since f at a surviving endpoint is at least b^q. For the upper bound fix R(b)<nu<1 and choose rho<r_0<nu. Above some L>2b, P_b f<=r_0 f. On the entire live domain P_b f<=r_0 f+C (the extra constant is only needed on (b,L]). For a start x in (b,L], monotonicity and the scalar survival exponent from fixed start L give P_b^j 1(x)<=C_L nu^j. Iterating the bound for P_b f then gives P_b^t f(x)<=C'_L nu^t f(x) on (b,L], using f(x)>=b^q. From x>L stop at the first live entrance into (b,L]. The q-moment before entrance is at most r_0^t f(x). For each entrance time j<=t its weighted entrance mass is at most r_0^j f(x), by the same high-zone iteration, including the final crossing. Multiply each such mass by C'_L nu^(t-j) and sum j. The ratio r_0/nu<1 yields K_t(b)<=C'' nu^t. Thus inf_t K_t(b)^(1/t)=R(b). (The case R(b)=1 needs no upper estimate.)
+
+**A wall perturbation costs only one height shift at any chosen finite time.** Take 0<delta<b and start a word at x>b-delta. Give the copy tested against b a starting height x'=x+2^t delta. At a prefix j<=t their height difference is exactly A_j 2^t delta>=delta because A_j=3^o/2^j. Therefore every live path from x against b-delta is live from x' against b, with no equality ambiguity and larger final weight. Dividing by x^q gives
+```
+K_t(b-delta) <= (1+2^t delta/(b-delta))^q K_t(b).
+```
+Given r>R(b), first fix t with K_t(b)^(1/t)<r, then choose delta small enough to preserve that strict inequality. Iterating the t-block certificate gives R(b-delta)<r. This proves left continuity. Right continuity follows from the supremum of the finite strict word counts' t-th roots, which are lower semicontinuous as functions of b. Monotonicity then finishes the proof.
+
+The proof does not give a uniform modulus at the transition: t is chosen for a strict tolerance above R(b), and the required shift can be exponentially small in t. It also does not certify descent of an individual integer or decide the exact critical intercept.
