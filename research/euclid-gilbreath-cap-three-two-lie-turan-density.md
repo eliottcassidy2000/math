@@ -27,3 +27,18 @@ The upper construction spends O(h³) reads, so an optimal fixed bank has only O(
 |H| / binom(h,3) ≤ ex(q,K4⁻)/binom(q,3) + O(q⁴/h).
 ```
 Take h→∞ at fixed q and then q→∞. This proves the unrestricted lower bound even if low queries are omitted or high queries added. With the cited finite bound ex(q,K4⁻)≤(q³−q)/21, choosing q around h^(1/5) gives the explicit lower error O(h^(−1/5)) in the normalized coefficient. The 5/7 law is a fixed-read theorem; no adaptive optimum, prime independence or leading-wall proof is claimed.
+
+## One more flagged erasure: the saving becomes a Steiner packing
+
+For two wrong reads **and one announced erasure** the required distance is six. The full retained families with every high label and a tiny label are still legal. (Maximality follows from the same upper-shadow count, now requiring distance six.) Let P(h) be the maximum size of a 3-uniform packing in which no pair lies in two chosen triples. With the empty tiny label, when all singleton/pair queries are present the exact optimal number of reads, even allowing arbitrary larger queries, is
+```
+h + binom(h,2) + binom(h,3) − P(h).
+```
+With an arbitrary fixed bank not required to retain the low queries, the same expression holds up to O(h). In particular, for either tiny-label choice the asymptotic budget is
+```
+binom(h,3) + h²/3 + O(h).
+```
+
+For nested labels U minus x and U, with U of size four, at least two of the three potential triple differences are needed if U itself is not read. If U contains three or more missing triples, some x sees all three missing (the three faces of a four-set share a vertex), and even reading U gives at most five differences. Thus such U never occurs. Any U with exactly two missing triples forces a read at U: choose a common x of the two triples. Restore one of its missing triples for each such four-set, if it still has two missing at that stage. This costs at most the number of forced four-set reads, and leaves a packing of missing triples since any pair contained in two triples would give exactly such a four-set. This proves the exact lower bound with all low queries, without assuming that four-sets are disallowed. The matching upper construction reads the complement of a maximum packing and all low queries. The distance proof from the two-lie result applies, now using at least two available triples in the one-added-element case. For the singleton tiny label, use a packing on the other h−1 coordinates: all triples linking the singleton to two others are then read, which ensures six distances to the containing 3-labels.
+
+Allowing deliberate holes among low reads only changes the budget by O(h). For the empty tiny label, each 3-label has seven distinguishers in total, so two omissions may never lie in the same triple. Omitted pairs must be a matching; an omitted singleton precludes every omitted pair and every other singleton. For a singleton tiny label, every query except possibly that singleton is needed in the singleton/pair layers because its comparison with any containing 3-label differs on exactly six sites, all mandatory. Finally P(h)=h²/6+O(h) by the pair-count upper bound and Kirkman's Steiner triple systems of orders 1 or 3 modulo 6 ([existence theorem and constructions](https://webspace.maths.qmul.ac.uk/p.j.cameron/design/encyc/sts/m/)), placed on a subset of size h−O(1). Thus one erasure changes the number of safely omitted triple reads from order h³ to order h². This is still only the fixed boundary-spike read model.
