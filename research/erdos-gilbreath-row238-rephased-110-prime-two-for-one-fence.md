@@ -38,3 +38,63 @@ assert all((x+r)%p == 0 for p,r in rows)
 assert all((x+d)%p for d in Q for p,r in rows)
 assert all(any((x+d)%p==0 for p,r in rows) for d in range(0,4483,2) if d not in Q)
 ```
+
+## Frozen-prime stability: up to three changed phases
+
+Ignore the four freely reassigned large old singleton primes, and keep the
+nine rigid wheel rows. The remaining bank has 113 named rows (110 paid plus
+61, 71, and 809). Any change to one, two, or three of their residue classes
+leaves **at least five** of the rigid holes unguarded, even after allowing
+each changed row its best admissible new residue. Four old singletons
+therefore cannot absorb such a change. One change attains five: replace
+188 mod 359 by 199 mod 359. This leaves 906, 3742, 3778, 4408, 4438.
+
+For a nonempty block B of rows, the exposed offsets are precisely the holes
+whose old covering-name set is a subset of B. Bound the number that can be
+recovered by summing the largest admissible contribution from each changed row
+on this exposed set, with its old residue excluded. This overcounts if the
+new classes overlap, so its shortfall is a lower bound. A genuinely changed
+residue hitting no exposed offset can be replaced for the purpose of this
+upper bound by any new residue that hits one. If a row has no admissible
+new residue hitting this set, its contribution is simply zero.
+
+This checks a different move from [the three-for-two prime exchange](https://github.com/eliottcassidy2000/math/blob/f7bfe47f480850fd7d352dc1c93de2bced5c371e/research/cauchy-gilbreath-row238-cap769-three-for-two-exact-barrier.md):
+the prime names here stay fixed, and the three small flexible old phases
+may move. It is not an exclusion of a different 109-prime bank or cap.
+
+```python
+from itertools import combinations
+from collections import Counter, defaultdict
+
+S = [row for row in other + paid if row[0] <= 2241]
+assert len(S) == 113
+forbid = [set(q % p for q in Q) for p,r in S]
+bins = defaultdict(list)
+for u in holes:
+    bins[tuple(i for i,(p,r) in enumerate(S) if u % p == r)].append(u)
+assert sorted(bins[()]) == [558,3742,4408,4438]
+
+def exposed(B):
+    return [u for k in range(len(B)+1)
+              for J in combinations(B,k) for u in bins.get(J,())]
+
+for k in (1,2,3):
+    least = len(holes)
+    for B in combinations(range(len(S)),k):
+        A = exposed(B)
+        cap = 0
+        for j in B:
+            p,r = S[j]
+            if len(forbid[j]) == p-1:
+                # There is no admissible change to this row.
+                break
+            c = Counter(u % p for u in A if u % p != r and u % p not in forbid[j])
+            cap += max(c.values(),default=0)
+        else:
+            least = min(least,len(A)-cap)
+    assert least >= 5
+
+T = [(p,199 if p==359 else r) for p,r in S]
+assert all(u%359!=199 for u in Q)
+assert [u for u in holes if all(u%p!=r for p,r in T)] == [906,3742,3778,4408,4438]
+```
