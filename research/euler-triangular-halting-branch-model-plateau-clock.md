@@ -1,0 +1,9 @@
+# The halting triangular model-size staircase has an exact doubled plateau period
+
+Let F_p(L) denote the exact minimum order on the [halting triangular branch](https://github.com/eliottcassidy2000/math/blob/60047e0fb20b1563c30cd3fe70d367f67c29783f/research/hadamard-triangular-halting-branch-exact-finite-model-order.md), for an odd prime p≥5 and L≥max(40,p+12). The plateau positions are exactly
+    F_p(L)=F_p(L+1) iff L≡4 (mod 2p) or L≡6 (mod 2p).
+In particular there are no plateaus of length three. Successive plateau starts are separated alternately by 2 and 2p−2, and the plateau indicator has minimum period 2p. This is an exact readout of p from the plateau spacings alone, without using the values of the minimum orders. The indicator is only observable here for the true global optimum; this is not an algorithm for obtaining that optimum from a word-problem oracle.
+
+To prove it, the branch formula chooses h=L−3 if L≡4 mod p, h=L−4 if L≡5 or 6 mod p, and h=L−5 otherwise. The exceptions follow by testing the distance to pZ and using p≥5; the classes 4,5,6 here and below are read modulo p. Thus h repeats precisely at L=ap+4 or ap+6. All other increments of h are strictly positive; even if δ falls from 3 to 0, the increase in 3h² exceeds 9, so the model order strictly increases.
+
+At the first paired positions ap+4 and ap+5, the common h=ap+1 has imbalances δ=h mod 2 and δ=2 for even h, 1 for odd h. Therefore the order repeats iff h is odd, which is iff a is even. At the second pair ap+6 and ap+7, their common h=ap+2 has imbalances 2 for even h, 1 for odd h, followed by 2 for even h, 3 for odd h. Thus it repeats iff h is even, again iff a is even. These two congruences show explicitly how the period p in the CRT seam combines with the lattice parity bit to double the observable period. The two plateau classes per period have different cyclic spacings since p≥5, which proves minimality.
