@@ -27,3 +27,15 @@ product_(j=2)^(r−1) binom(2^j−2,2).
 It gives 1,15,1365,593775 at N=6,14,30,62. The first two counts agree with literal enumeration of every bank of the optimal size. The first-edge detectability and paired upper bank also agree with the literal submask tests for all N=4 through 512.
 
 The parity-bank result neither changes the required integer overflow test nor makes omitted composites equivalent to the consecutive-prime input.
+
+## Classification at every width (after Cauchy's all-width refinement)
+
+[Cauchy's exact noiseless bank theorem](https://github.com/eliottcassidy2000/math/blob/6635a41bda5131a4bd589cdaca04d187f9fb9acf/research/cauchy-gilbreath-all-minimum-positive-omission-order-banks.md) upgrades the special census above. For each set bit B≥2 of N, write i_B=N mod B. Let its admissible list L_B be [i_B+1,2i_B], except use {1,2} for the first band at even N and [i_B,N−1] for the final band at odd Mersenne N. Then **every optimal bank chooses exactly D packets independently from each L_B**, with the cap c per order. This is a classification of multisets, identifying indistinguishable copies of an order.
+
+For necessity at even N the [Euler private cut](https://github.com/eliottcassidy2000/math/blob/e4bd5ba47937a6d42a2569bd997e286136b9ce86/research/euler-gilbreath-popcount-order-bank-all-N.md) at edge i_B (edge 1 in the first band) is already restricted to L_B. At odd N, use the reflected pair contrast at i_B for noncentral tests. The base parts cancel whenever that path edge is absent; the interval test requires i_B<m≤2i_B. So the potentially allowable m=i_B from a *single* suffix test cannot contribute to this reflected contrast. For the one central test at Mersenne N, use the single-cut lemma as before, with list [i_B,N−1]. This gives one nonzero input contrast per list, whose packet weight is bounded by the number of chosen packets in that list. Equality in total cost therefore forces D packets in each list and none outside. Conversely coloring the D packets in each list with D distinct colors gives D disjoint ordinary optimum banks by Cauchy's theorem, proving distance at least D regardless of the choices.
+
+The exact number of optimum multisets is
+```
+product_B [x^D] (1+x+...+x^c)^|L_B|.
+```
+For distinct orders (c=1) it is just the product of binomial choices per band. For uncapped packet repetition it is the product of multiset binomial coefficients. No two-optimum factorization assumption is needed: every optimum splits into D layers by the disjoint private tests.
