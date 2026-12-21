@@ -1,6 +1,6 @@
 # The linked spectral margin at fixed prime support
 
-Extend [Gauss's prime-order and 5-rung constants](https://github.com/eliottcassidy2000/math/blob/9487d09275a5e08c269325d003edc88030b5017a/research/gauss-riesel-two-linked-spectral-reads-stable-shear.md#exact-leading-constant-at-prime-order). The read is the same linked frequency pair (j,2j), with frequency 1 named on the first clock and frequency arbitrary on the competing clock. Let Δ_n be the closest inequivalent pair in the sup metric. We allow all unit shears (without additionally discarding the shear ±1), and the minimum is unchanged if this trivial class is discarded for sufficiently large n in the families below.
+Extend [Gauss's prime-order and 5-rung constants](https://github.com/eliottcassidy2000/math/blob/9487d09275a5e08c269325d003edc88030b5017a/research/gauss-riesel-two-linked-spectral-reads-stable-shear.md#exact-leading-constant-at-prime-order). The read is the same linked frequency pair (j,2j), with frequency 1 named on the first clock and frequency arbitrary on the competing clock. Let Δ_n be the closest inequivalent pair in the sup metric. As in the predecessor’s minimum, both shears are units other than ±1: coincident lane directions would be a different, repeated-edge graph convention. A competing frequency is allowed to repeat a lane when it is imprimitive, even though its shear is nontrivial.
 
 For any fixed finite prime support S, there is a **bounded integer test** for the leading scaled margin, uniform over the valuations defining n. Minimize
 ```
