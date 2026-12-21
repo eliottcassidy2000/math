@@ -23,3 +23,11 @@ This is a Boolean-moment and decision-tree distinction, not evidence for a prime
 ## Finite check
 
 Enumerated all support sizes ≤K for 2≤h≤4 and 1≤K≤2^(h−1) (91,000 eligible inputs counted across budgets). Grouping by the stated bank always yielded a union of size at most K. For each of the 122 compulsory moments across these instances, replayed the private collision against every physical row, including the empty moment. Separately checked the cap-4 two-charge adaptive decoder on all pairs for 2≤h≤8 (43,434 pairs).
+
+## Cap 5 feedback is within two reads of the fixed budget
+
+The [coordinate-cube feedback obstruction](https://github.com/eliottcassidy2000/math/blob/b4d9dee65ca01045ada002ac07e301dc2a1e7093/research/nemenyi-gilbreath-physical-gate-reads-cap-three-four.md#higher-caps-physical-moment-restrictions-force-polynomial-read-depth) gives the leading quadratic term. At K=3 and h≥2 the exact fixed budget is binom(h,2)+h. The optimal adaptive worst-case budget lies between binom(h,2)+h−2 and binom(h,2)+h.
+
+Follow the transcript for the singleton at label zero. For each coordinate pair {i,j}, compare with the three nonzero points of Q_{i,j}. The two inputs differ only at the pair moment, and the sole passing tail for the triple misses zero. Thus every pair must be queried on this transcript.
+
+Moreover if three first moments {i}, {j}, {k} went unread, the triple {e_i,e_j,e_k} would follow that same transcript: it has the same odd parity and the same zero higher moments, and differs in just the three unread first moments. The only tail accepting this triple again misses zero. So at least h−2 first moments must be read, in addition to every pair on this same transcript. This argument does not assume any query ordering, and querying parity does not help.
