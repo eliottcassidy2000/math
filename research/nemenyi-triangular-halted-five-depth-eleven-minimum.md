@@ -19,7 +19,7 @@ Now take the two even/odd triples with the **same** cancelling pair at 0 and 3. 
 
 ## Quotient check
 
-The actual quotient splits by the [coprime-center argument](https://github.com/eliottcassidy2000/math/blob/1c30b9cbfd748df955f61480d1f989291fa17fe0/research/triangular-halting-clock-sharp-local-finite-model-growth.md). Neither rotation can disappear at depth 11: the dihedral rail was just treated, and collapsing the triangular rotation would kill the nonzero fixed translation from the short commutator of a,b. In a generated model every possible size is then 30 times the Eisenstein ideal norm. If the least hex norm h of the ideal exceeds 12, replacing it by a balanced ideal of hex norm 12 preserves every word test at depth 11 and reduces the order. So enumerate 1≤h≤12 and 0≤y≤h for z=h+yζ. Compare simultaneous shifts, not independent rail tests.
+The actual quotient splits by the [coprime-center argument](https://github.com/eliottcassidy2000/math/blob/1c30b9cbfd748df955f61480d1f989291fa17fe0/research/triangular-halting-clock-sharp-local-finite-model-growth.md). Neither rotation can disappear at depth 11: the dihedral rail was just treated, and collapsing the triangular rotation would kill the pure triangular nonidentity [b,u], where u=a b a b^(-1) is translation by 1+ζ and [b,u] has length at most ten. In a generated model every possible size is then 30 times the Eisenstein ideal norm. If the least hex norm h of the ideal exceeds 12, replacing it by a balanced ideal of hex norm 12 preserves every word test at depth 11 and reduces the order. So enumerate 1≤h≤12 and 0≤y≤h for z=h+yζ. Compare simultaneous shifts, not independent rail tests.
 
 Exact replay:
 ```js
