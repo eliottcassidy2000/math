@@ -1,0 +1,15 @@
+# The two-switch moment loss at depth three has only two small boundary cases
+
+[Littlewood's target-specific stride law](https://github.com/eliottcassidy2000/math/blob/447e6368c74e5819d1055e6704e42c59a22fea50/research/littlewood-gilbreath-two-switch-target-specific-moment-cutoff.md) gives a logarithmic search for the exact highest moment degree on differences supported by at most two quotient monomials. At depth three the search simplifies to a complete exception classification.
+
+- With the three standard shadows, the only loss from the full two-switch order is the 3-by-7 board or its transpose. Its order is 5 for the target versus 7 for the full trade.
+- Add the a+2b shadow. The only losses are the **5-by-6 and 7-by-4** oriented boards. Both have order **5 for the target versus 6 for the full trade**.
+- With at least two extra slopes of the form a+sb (distinct integers s≥2), there is **no** loss, in fact at all depths through m+1 for m extra slopes. This last claim assumes the quotient rectangle is nonempty and uses the standard sum diagonal as target.
+
+## Proof
+
+Write L=k+l−1. At stride H, a power of two, the three-shadow shifted depth-three filter has the form z^(i+1)(1+z)^(H+5), where i is a nonnegative permitted lower diagonal index. At least i=0 is always available, and H≤L−5. If H≤L−7, the top term at i=0 is visible in raw degrees [3,L−1]. If H=L−6, the exponent is L−1 and a binary submask in [2,L−2] exists except if L−1 is a power of two. Here L−1=H+5 cannot be a power of two for dyadic H: check H=1,2,4 and then H≥8. If H=L−5, the exponent is L. An internal submask exists unless L itself is a power of two or a power of two plus one. Since L=H+5 this fails only at H=4,L=9; no shift is available on that boundary. The quotient rectangle has side lengths 1 and 5, and stride 2 is visible. The order is 3+2 instead of 3+4.
+
+With slope two added the filter is z^(i+2)(1+z)^(H+6) and H≤L−8. If H≤L−9, its top term at i=0 is visible. At equality the observed coefficients ask for a positive proper submask of H+6; the only dyadic H for which H+6 is a power of two is H=2. Thus L=10 is necessary, and the quotient dimensions must be (1,3) or (3,1), namely original sizes (5,6) or (7,4). Stride one survives, giving 4+1. A singleton always contributes if the quotient is nonempty in these menus; if all candidate strides are absent its degree alone suffices.
+
+For m extra slopes, the marked filter before depth differences has its first possible term at degree m+1, as in the [many-shadow calculation](https://github.com/eliottcassidy2000/math/blob/f884fc5ce68df89f533cd0be6dc670b445dd9ee5/research/erdos-gilbreath-many-shadow-moment-degree-at-depth-three.md). The finite forward XOR kernel at depth d is determined by its first d entries. Therefore d≤m+1 makes this map injective on the projected space, regardless of whether some original two-dimensional pairs project to zero. A step along a single coordinate at the largest allowable stride has nonzero diagonal projection, giving the full sparse order. These are exact statements on signed switch differences, not prime realization.
