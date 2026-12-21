@@ -9,8 +9,10 @@
 | 1 | 1 | 7 |
 | 2 | 0 | 9 |
 | 2 | 1 | 10 |
+| 3 | 0 | 12 |
+| 3 | 1 | 13 |
 
-For a lower bound let the adversary erase the first e queries. Pad the remaining binary decision tree to depth q. For any true label there are exactly Σ_(j=0)^t binom(q,j) possible transcripts, since each sequence of lie positions determines a unique bit transcript even under adaptive queries. These transcript families for the eight labels must be disjoint, giving 8Σ binom(q,j)≤2^q. At each displayed depth lowered by one this fails.
+For a lower bound let the adversary erase the first e queries. Pad the remaining binary decision tree to depth q. For any true label there are exactly Σ_(j=0)^t binom(q,j) possible transcripts, since each sequence of lie positions determines a unique bit transcript even under adaptive queries. These transcript families for the eight labels must be disjoint, giving 8Σ binom(q,j)≤2^q. At each displayed depth lowered by one this fails for t≤2. See the separate three-lie lower bound below.
 
 For the upper bound the following deterministic JavaScript generates a no-reread witness and independently replays every legal answer at every reachable node. States store lie counts for all eight labels, which is the only information needed to choose a subsequent layer. The generation search uses the same counting bound after a prefix. The independent check does not use that pruning and rejects an ambiguous leaf or a repeated physical layer. Verified replays: [{"t":0,"e":1,"d":4,"leaves":32,"depth":4},{"t":1,"e":0,"d":6,"leaves":44,"depth":6},{"t":1,"e":1,"d":7,"leaves":304,"depth":7},{"t":2,"e":0,"d":9,"leaves":260,"depth":9},{"t":2,"e":1,"d":10,"leaves":2542,"depth":10}].
 
@@ -57,3 +59,9 @@ for(const [t,e,d] of [[0,1,4],[1,0,6],[1,1,7],[2,0,9],[2,1,10]]){
 ```
 
 There is no difference between the budgets of the two group laws in this model. This is a cost of identifying a signed difference, not recovering composition or selecting a marked regular group. The lower bound is a transcript-level pigeonhole principle rather than a flattening-rank argument.
+
+## Three lies and the physical limit
+
+Three wrong answers need exactly **12**, or **13** with one announced erasure. The same upper verifier finds and replays these two witnesses: [{"t":3,"e":0,"d":12,"leaves":1552,"depth":12},{"t":3,"e":1,"d":13,"leaves":19536,"depth":13}]. For the sharp lower bound the complete search above returns null at go(3,0,11), visiting 1769404 states. Any tree for three lies and one erasure can be forced to spend its first query on an erasure; 11 remaining queries are therefore insufficient even if the erased layer could be restored to the available bank.
+
+**Four lies are impossible at any depth without reread.** Pick two different labels from distinct inverse pairs; their full sixteen-layer words have distance eight. Answer all queries by a common tape at distance four from each. Adaptive selection cannot distinguish the two, since all possible queries already occur on that tape.
