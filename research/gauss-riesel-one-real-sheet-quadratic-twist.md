@@ -23,3 +23,17 @@ The point [X:T:Z]=[0:0:1] is a rational flex (its tangent is 3T+2X=0). Take W=T+
 For the coefficients (A,B,C,D) of the cubic on the right, its discriminant is -57395628. Hence 256(B²-3AC)³/(A² Disc) = **746496/961**, in the one-oval range below 1728. The simultaneous negation of X and T fixes the chosen flex and acts as Z→-Z after normalizing W=1. Thus on the elliptic factor the twist is the ordinary [-1] quadratic twist. On the whole ordered-root model the twist also carries the base coordinate and reflection marks, so this local elliptic observation does not identify the original and twisted real covers. Both have the same complex A2 Prym polarization.
 
 This is a concrete separation of three readings: the complex elliptic square, its marked real sheets, and its particular realization as a graph cover. Only the first two are supplied by the equations.
+
+## The arithmetic twist affects three of the four marked axes
+
+In [Neményi’s four-factor notation](./nemenyi-riesel-rational-model-four-elliptic-factors.md), the twisting involution acts by -1 on both E factors, by -1 on E_+, and by +1 on E_-. Indeed, on B it fixes the quotient by (x,w)→(-x,-w) and acts as hyperelliptic negation on the other quotient. The isogeny of the twist therefore has factors
+```
+J(X_tw) ~_Q (E^(-1))² × E_+^(-1) × E_-.
+```
+For instance the two explicit twisted discriminant-side quotients are `w²=-3(1+u(u-1)^2)` and `v²=-3(U³+U²-2U+1)`; the second becomes the original E_- by U→-U. The polarization and overlap description over the algebraic closure transports intact, but descent changes the Galois action on the marked torsion whenever the twisting character is nontrivial.
+
+At the good primes p=7 and 11 the directly counted (E_tw,E_+_tw,E_-_tw,B_tw,X_tw) point totals are (11,11,9,12,18) and (10,10,6,4,0), respectively. The same geometric curve thus changes from 0 to 18 rational points at p=7 under this real repair. The formula for all odd primes of good reduction is
+```
+a_p(X_tw) = chi_-1(p) (2 a_p(E) + a_p(E_+)) + a_p(E_-).
+```
+The counts use root counts over the rational base, including the infinity cubic t³−2, and the discriminant test over each fiber. They are an arithmetic difference between these two models, not a statement about a prescribed Riesel graph.
