@@ -7,8 +7,9 @@ Take the [109-class rephased fence](https://github.com/eliottcassidy2000/math/bl
 | 2 | 1 | 5,886 | 6 |
 | 3 | 2 | 209,934 | 6 |
 | 4, each with just two private holes | 3 | 66,045 | 6 |
+| 4, each with at most three private holes | 3 | 971,635 | 6 |
 
-The first two rows allow every paid deletion set of that size. The third only tests the 37 paid classes that each cover exactly two holes not covered by any other paid or small old class. A reuse of a deleted prime is allowed, with any admissible phase. Both minima in the first two rows are attained by leaving the two private holes 1488 and 3778 of class 114 mod 229 uncovered, along with the four previously uncovered holes. The third minimum is attained with class 84 mod 409 omitted, leaving its two private holes 1720 and 2538. Thus a 108-class solution either needs a different starting fence or a move outside these neighborhoods. This is not a global cardinality lower bound.
+The first two rows allow every paid deletion set of that size. The third and fourth restrict deletions to respectively the 37 and 71 paid classes with that private-hole count; a private hole is one not covered by any other paid or small old class. A reuse of a deleted prime is allowed, with any admissible phase. Both minima in the first two rows are attained by leaving the two private holes 1488 and 3778 of class 114 mod 229 uncovered, along with the four previously uncovered holes. The third minimum is attained with class 84 mod 409 omitted, leaving its two private holes 1720 and 2538. The fourth is attained with class 114 mod 229 omitted. In particular, any four-for-three improvement with these phases must delete at least one class with four or more private holes. Thus a 108-class solution either needs a different starting fence or a move outside these neighborhoods. This is not a global cardinality lower bound.
 
 ## Exact finite reduction and replay
 
@@ -61,6 +62,7 @@ for n,eligible,count in (
     (2,range(109),5886),
     (3,range(109),209934),
     (4,[j for j in range(109) if priv[j]==2],66045),
+    (4,[j for j in range(109) if priv[j]<=3],971635),
 ):
     least,seen=10**9,0
     for js in combinations(eligible,n):
