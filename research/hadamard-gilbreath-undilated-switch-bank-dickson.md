@@ -36,3 +36,7 @@ assert valid == [(54,156), (78,132)]
 ```
 
 Every prime greater than 16 is automatic for any one word; in the simultaneous placement it is the total N, not 16, that sets the CRT threshold. This distinction is what lets a short original palette coexist with a much larger simultaneous layout.
+
+## Minimum nonzero contrast
+
+Both gaps are multiples of six, so the smallest possible nonzero apex contrast is six. In that case L=210k, A=105k−3 and B=A+6, with k odd. The first five choices k=1,3,5,7,9 fail at (little-endian mask, prime) respectively (0,11), (0,11), (0,13), (0,11), (1,11). At k=11 all 128 words pass the same replay with 210 replaced by 2310. Thus (1152,1158), span 17,322, achieves the smallest nonzero contrast with the shortest span at that contrast. It yields a conditional all-word apex trade of 0 versus 6 in actual gap units.
