@@ -1,29 +1,28 @@
-# The finite MRB sum generates its entire radical field
+# The MRB degree clock has a sharp seventeen-step run
 
-Burns and Tran study [finite irrationality](https://www.journals.latticescipub.com/index.php/ijam/article/view/1307). The [December 10 archive note](https://github.com/eliottcassidy2000/math/blob/c2d36cf6f155c0d6910fce19dc70e0803f2a6984/05-knowledge/results/mrb_partial_sum_degree_20261210.md) proves the large-prime valuations and the leading growth of the log degree. Here the full degree is exact. The mechanism is a character register followed by an independent prime-coordinate ledger, not a statement about the alternating limit or the curvature of any real-parameter extension. Both operations preserve information that the contour/limit readout can discard.
+Burns and Tran study [finite irrationality](https://www.journals.latticescipub.com/index.php/ijam/article/view/1307). Start with the archive's [exact finite field and degree](../05-knowledge/results/mrb_exact_partial_sum_degree_20261210.md) and the [normal-closure wrap](https://github.com/eliottcassidy2000/math/blob/265b23922a825f531080a9ee16f57058c1a4d483/research/shannon-mrb-full-normal-closure-dyadic-four-phase-wrap.md). These use the same finite positive nth roots that Burns [views as hypercube edges](https://marvinrayburns.com/ThegeometryV11.pdf). The new result here concerns when the finite field genuinely grows as the labels arrive. It is not about rationality of the limit, convergence speed, or the analytic residue A(8).
 
-Let a_n=n^(1/n)>0 and S_N=sum_{n<=N} (-1)^n(a_n-1). Then
+Write (D_n=[\mathbb Q(S_n):\mathbb Q]) for the degree of the nth signed MRB sum. Call n a jump when (D_n>D_{n-1}). The archived field identity implies nesting, so a plateau also means the field itself has not changed.
+
+## Exact ratio rule
+
+The archived formula writes the degree as a product over denominator primes p. Its p-exponent at N is
 ```
-Q(S_N) = Q(a_2,...,a_N).
-
-v_p([Q(S_N):Q]) =
-  max_{1<=e, p^e<=N} (e-v_p(e))
-  + sum_{j>=1, p^j<=N} #{q prime : q!=p and p^j q<=N}.
+max_{1<=e, p^e<=N} (e-v_p(e)) + sum_{j>=1} #{q prime: q!=p, p^j q<=N}.
 ```
-An empty maximum is zero. At N=2,3,4,6,10,30 the degrees are 2, 6, 6, 180, 151200, 2820084001898042880000. The repeated term a_2=a_4 explains the first plateau at 4. The large-prime formula 1+pi(floor(N/p)) follows at once for sqrt(N)<p<=N.
+Consequently:
+- At n=pq with distinct primes, the ratio is pq. At n=p^j q with j>=2 and q!=p prime, it is p.
+- At n=p^e, it is 1 if p divides e, p² if e>1 and e=1 mod p, and p otherwise. Indeed the running maximum at e is e−1 if p divides e, and e otherwise. The correction is only a one-step delay followed by a double jump.
+- At all other inputs the ratio is 1. In particular, every multiple of 30 is a plateau.
 
-## 1. The weighted sum reads all the radicals
+## Sharp run bound
 
-Take L=lcm(1,...,N), K=Q(zeta_L), E=K(a_2,...,a_N). E is a splitting field over Q, and H=Gal(E/K) is abelian. Any positive rational radical m in E with m^L rational belongs to an H-character space; its H-character is shared with m' exactly when m/m' belongs to K. Any positive real rational radical in K has rational square: its field is a Galois subfield of an abelian extension of Q, is real, and has at most two real conjugates among the roots of its rational power equation. In the quadratic case those conjugates are opposite, so its square is rational (the rational case is immediate).
+**There are never 18 consecutive jumps. Seventeen occur at all indices 43 through 59.**
 
-For a_n and a_m, equal H-characters therefore imply every coordinate of 2v_q(n)/n-2v_q(m)/m is integral. All the coordinates for an individual n are in [0,1), except for the coordinate q=2 at n=2 or 4, where it is 1 and all others are 0. Thus if n and m are outside {2,4}, their full nonnegative valuation vectors coincide and a_n=a_m. The function x^(1/x) strictly decreases for x>=3; the only possible coincidence between different indices is a_2=a_4. An index outside {2,4} cannot collide with either because it has a coordinate strictly between 0 and 1.
+Between consecutive multiples of 30 an interval of jumps has length at most 29. Suppose it contains 18 or more consecutive jumps. It must contain a multiple of 12 and a multiple of 18. By the ratio rule an active multiple of 12 is (6\cdot2^A) with (A\ge1), and an active multiple of 18 is (6\cdot3^B) with (B\ge1). They cannot coincide. Their difference is at most 28, so the two powers differ by at most 4. The difference is odd and cannot be ±3 modulo 3, leaving only ±1.
 
-Now take any g in Gal(E/Q) fixing S_N. Each g(a_n)/a_n belongs to K, so the equation g(S_N)-S_N=0 is a sum of vectors in the original H-character spaces, grouped exactly by distinct radicals. The eigenspaces are independent over K, so every term vanishes. The coefficients on a_2 and a_4, when both occur, add rather than cancel. Hence every such g fixes each a_n, proving the field equality by Galois correspondence. More generally, all nonzero combined rational coefficients give the same result.
+For (A\ge3), (2^A-3^B=1) is impossible modulo 8. Also (3^B-2^A=1) implies that B is even by reduction modulo 8. Then (3^{B/2}-1) and (3^{B/2}+1) are powers of two differing by two, so they must be 2 and 4. With the direct cases A=1,2, the only active multiple pairs are (12,18), (24,18), and (48,54).
 
-## 2. Exact degree from prime-coordinate monomials
+An 18-run would therefore lie in 1..29 or 31..59. The plateaus at 4,16,27 split the first block into runs of at most 11. The plateaus at 36,42 split the second into runs of at most 17. Finally all integers 43..59 pass the ratio rule (49=7² passes the pure-power test; explicitly the composite non-prime-power entries are 44,45,46,48,50,51,52,54,55,56,57,58). Thus 17 is attained. No asymptotic assumption on primes is used.
 
-Let G be the finite subgroup of (Q/Z)^{primes <=N} generated by the vectors (v_q(n)/n)_q. Products of positive radicals can be reduced by rational factors to a representative monomial for each G-element, with exponents in [0,1). These representatives span Q(a_2,...,a_N): their span is a finite-dimensional algebra, an integral domain and therefore a field. They are independent over Q. Separate a candidate relation by H-characters as above. Within any single character, divide by one representative: the resulting ratios have rational squares, and their rational square classes are distinct since the original exponent vectors were distinct modulo integers. Distinct square-root classes are independent over Q by the usual sign characters of their multiquadratic compositum. Thus the degree is |G|. This also gives a short proof for the special monomial independence needed here, without invoking the more general [Besicovitch result](https://doi.org/10.1112/jlms/s1-15.1.3).
-
-To count the p-primary group of G, use CRT on the denominator L to project to its p-part. In the coordinate q=p, each n divisible by p with e=v_p(n) contributes at most denominator p^(e-v_p(e)), and n=p^e supplies that coordinate alone. In a different coordinate q, a denominator p^j requires n divisible by p^j q. Taking exactly n=p^j q supplies the full p^j in coordinate q and only one additional coordinate at p, which can be subtracted using the pure p-axis already available. Therefore the p-primary group is the direct product of the full cyclic groups on the named axes with exactly the displayed orders. This is why the small primes, missing in the old lower bound, can be counted without an approximation.
-
-The degree formula concerns a finite field of positive real radicals. It does not constrain the arithmetic type of the MRB limit.
+The 12/18 obstruction is a two-rail comparison in actual integer addresses, rather than a statistical claim about the leading growth of the degree. The first dyadic double jump is at 8, also the already-known start of the nonsplit normal closure. This identifies the finite radical field's growth event at that threshold; it does not identify either effect with Burns's distinguished reciprocal residue.
