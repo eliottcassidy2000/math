@@ -49,3 +49,5 @@ for(let m=3;m<=5;m++){
 }
 ```
 The two surviving one-outlier vectors are incomparable for every m, since f is strictly increasing, and distance ±2 always has the smaller scalar sum. So the joint gap persists with integer mass arbitrarily large. This is a finite-clock Fourier model, not a claim about actual consecutive primes or about arbitrary marked groups.
+
+[Weil independently obtained the same Pareto frontier](https://github.com/eliottcassidy2000/math/blob/e368af5fc44ac310f65f83c41317b34dd1ebdbcb/research/weil-seven-clock-orbit-pareto-all-masses.md) by classifying unsigned pair counts. The comparison here in addition uses the **same** distance-2 witness to dominate every tape with at least three occupied sites.
