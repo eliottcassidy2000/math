@@ -1,0 +1,19 @@
+# Forty-shore hybrid gives 1,785 positive Moore ties at depth six
+
+Conditional on a degree-57 Moore graph. Combine the [averaged fifth moment](https://github.com/eliottcassidy2000/math/blob/29e46292d0e432950b85c2b71fbc105fd8e7d1fc/research/erdos-moore-fifth-moment-1789-depth-six-ties.md), the [spectral Hall–reparenting construction](https://github.com/eliottcassidy2000/math/blob/b60a6e37fc9e1014f86e1c052f6be4d2984892ea/research/nemenyi-moore-39-shore-spectral-matching-1826-ties.md), and the [redundant-pin idea](https://github.com/eliottcassidy2000/math/blob/7463e02a4359d2c6d39b7005ae9b65e7685d3563/research/hadamard-moore-depth-six-spectral-redundant-pins-1805.md). Reparent the matched pins only; use redundancy selectively at the unmatched ones.
+
+**Choose 40 shores with at most 772 basis pins.** The full leaf graph has fifth trace 530893440. Its pentagons visit distinct shores, so the induced 40-shore bank has expected fifth trace 530893440·(40)_5/(57)_5. On its shore-orthogonal sector, remove quotient eigenvalues 39 and 39 copies of −1 from the moments. All residual eigenvalues lie in [−8,7]; the polynomial
+    f(x)=(x+8)(30x²+43x−331)²
+is nonnegative there. The expected trace divided by f(7) is
+    12066120673007385600 / 15628289402880000,
+strictly between 772 and 773. Thus some bank of 2240 leaves has at most 772 modes at eigenvalue 7, and its supported +7 kernel has at most 772. Choose an identifying coordinate basis S of the supported kernel. The integer numerator follows by applying the polynomial's coefficients to moments (2240,0,2240·39,0,2240·39·77,E[tr A⁵]), subtracting the quotient moments, and multiplying by (57)_5.
+
+**At most four pins need redundancy.** Reserve one of the 17 untouched shores; use the other 16 for children. For w pins, the same centered operator norm 15/2 gives the lower bound
+    |N(W)| ≥ 256 w / (225/4 + (640−225/4)w/2240).
+On [1,772] this rational bound exceeds w−5: subtract w and use concavity and the two endpoints (at 772 the bound is greater than 767). Since |N(W)| is integral it is at least w−4. Apply Hall with four dummy universal children and discard the dummy assignments: there is a matching with at most four unmatched basis pins.
+
+For every unmatched pin s, take the supported-kernel basis dual vector which is one at s and zero at the other basis pins. Keep one extra coordinate where this vector is nonzero outside S. Such a coordinate exists: otherwise the corresponding unit vector would lie in the supported +7 kernel, whose vectors are centered (the root equation). Keep no more than four extra pins, allowing reuse of coordinates. A basis pin with a child is reparented as usual. An unmatched basis pin stays a leaf but is not essential to the identifying set, because it has an extra coordinate testing the missing dual vector. An extra pin is also not essential since deleting it leaves the whole basis.
+
+**Rank and cuts.** The identifying set still makes the deleted projector columns independent, giving the full +7 rank. Each ordinary new leaf cut in the selected shores is available because removing its pin still leaves an identifying set. A matched pin has a two-vertex cut with one child from an untouched shore; the untouched center sees that child and no deleted leaf. An ordinary leaf from outside the selected shores satisfies the same check. The center-cut proof is unchanged: for a selected center or a nonreserved untouched center test at the reserved center, and for the reserved center test at another untouched center, since the reserved one never exports a child. Thus a generic rational supported −8 flow weights every retained projected edge with a nonzero coefficient. Orient by its sign and use common-displacement ties on mass-63 edge relations at denominator 64.
+
+The retained tree has at most 3249−2240+772+4 = **1,785** edges. This is 55 above 1,730; it does not supply a Moore graph or prove the optimal depth-six count.
