@@ -125,3 +125,23 @@ function mixed(forbid,full=false){
 console.log(mixed(new Set(rivals)));
 console.log(mixed(new Set,true));
 ```
+
+## Exact multiplicities and compulsory witnesses
+Each equal-cost pair can carry (count, intersection, union) of banks. Adding a new mark sets its bit in both sets; merging equal costs adds counts, intersects compulsory masks and unions possible masks. Distinct candidate scan histories select distinct banks, so this counting does not overcount paths that match the same witness bank. Dominated cost pairs can be discarded: continuing a cheaper pair with the same future actions would strictly dominate any continuation of the discarded pair.
+
+The exact number of optimal banks for rank recognition, in frontier order (12,0),(6,1),(2,2),(0,3), is **24,4,1,1**. The unique three-factor bank and unique two-plus-two bank are therefore not arbitrary picks. The full-block frontier, ordered by composites0 through8, has multiplicities **2,1,1,4,2,3,1,2,1**. Exactly **four** minimum-total eight-check reconstruction banks exist across the last three points (2,6),(1,7),(0,8). The pure-factor optimum is unique.
+
+Compulsory mark sets (positive or composite according to actual primality):
+- Rank (12,0), count 24: 14957573, 14957633, 14957653, 14957681, 14957729, 14957737
+- Rank (6,1), count 4: 14957633, 14957653, 14957681, 14957729, 14957737
+- Rank (2,2), count 1: 14957561, 14957573, 14957581, 14957633
+- Rank (0,3), count 1: 14957561, 14957581, 14957741
+- Full (17,0), count 2: 14957573, 14957633, 14957653, 14957681, 14957729, 14957737, 14957771, 14957809, 14957821, 14957849, 14957863, 14957947, 14958019, 14958103, 14958107, 14958127
+- Full (14,1), count 1: 14957573, 14957633, 14957653, 14957681, 14957729, 14957737, 14957771, 14957809, 14957821, 14957827, 14957849, 14957947, 14958103, 14958107, 14958127
+- Full (11,2), count 1: 14957573, 14957633, 14957653, 14957681, 14957729, 14957737, 14957771, 14957809, 14957821, 14957827, 14957849, 14957947, 14958131
+- Full (10,3), count 4: 14957809, 14957821, 14957849
+- Full (7,4), count 2: 14957561, 14957581, 14957741, 14957771, 14957809, 14957821, 14957849, 14957947, 14958131
+- Full (5,5), count 3: 14957561, 14957581, 14957741, 14957771, 14957947
+- Full (2,6), count 1: 14957561, 14957581, 14957741, 14957771, 14957801, 14957837, 14957947, 14958131
+- Full (1,7), count 2: 14957561, 14957581, 14957741, 14957801, 14957837, 14958131
+- Full (0,8), count 1: 14957561, 14957581, 14957741, 14957759, 14957801, 14957837, 14958007, 14958131
