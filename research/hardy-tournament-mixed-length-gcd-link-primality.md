@@ -1,0 +1,17 @@
+# Mixed-length Dynkin links certify prime tournaments
+
+This extends [Parmenides's equal-prime-length link test](https://github.com/eliottcassidy2000/abstract-structures/blob/0c146f4559ccec938888f6ba481c012d293b9a1b/concepts/marked-path-jet-comparison/tournament-prime-length-rotation-module-test.md) and the earlier [A000568 odd-cycle recursion](https://github.com/eliottcassidy2000/math/blob/4a7d18167a07d7eb8070942b029dd3736e68e2c4/research/hardy-a000568-cycle-peeling-dynkin-level11.md). Fix rotating blocks of arbitrary odd lengths n_i≥3. Give each block a prime circulant tournament (an explicit choice is below). Between blocks i,j the edge bit is a word on differences modulo g_ij=gcd(n_i,n_j); this is the exact orbit label under simultaneous rotation. Call an edge of the block-link graph a **link** precisely when that word is nonconstant.
+
+**Mixed-length theorem.** If the link graph is connected, and every link either joins different lengths or has a word of proper period, then the tournament is prime. More generally, any module that selects singletons from multiple blocks must lie in a clique of equal-length blocks with all internal words of full period. This permits linked triangles if their three lengths differ, unlike the equal-length triangle-free rule.
+
+A module meets each block in a module of its internal prime tournament, so only full, singleton and empty intersections are possible. If it takes one block fully, every linked neighbor must also be full: any omitted vertex there reads both bits across the full block. Connectivity forces the whole tournament. Otherwise a nontrivial module takes singleton vertices from at least two blocks. Take those two vertices as the two origins. Their cross word has minimal period d dividing gcd(n_i,n_j), including d=1 for a constant word. If d<n_i, the unused vertices at d and −d inside i see the singleton in j with the same bit, but see the singleton in i with opposite bits by orientation and translation invariance. At least one distinguishes the alleged module. Thus d=n_i. Likewise d=n_j. This proves both statements.
+
+**A prime circulant of every odd length.** On Z/(2h+1) orient x→y when y−x is in {1,…,h}. If a module contains 0 and d with 1≤d≤h (arrange the ordered pair by translation), then it must include h+1, since d→h+1→0. The pair h+1→0 has short cyclic difference h. For any pair of short difference h, the outneighbor lists are disjoint apart from discarding the endpoints, and cover every third vertex. Hence every third vertex distinguishes that pair, making the module the whole block. This gives prime blocks even at composite sizes without assuming structural results about circulant automorphism groups.
+
+**Exact fixed-set family.** For a prescribed connected link graph satisfying the mixed-length condition through distinct endpoint lengths, and fixed internal carousels, the number of labeled tournaments is
+```
+2^(number of nonlinks) × ∏ over links ij (2^g_ij − 2).
+```
+For example the fully linked triangle of lengths 3,9,15 gives 6³=216 labeled prime tournaments on 27 vertices, and 11,33,55 gives (2^11−2)³ on 99 vertices. In the latter family 11 is a literal shared orbit length on each edge but is too short to synchronize a whole triangle. This is the same gcd gate as the Burnside fixed-board count, now read as a module veto. It is not an isomorphism-class enumeration or an identity with the level-11 newform.
+
+All hypotheses concern explicit marked blocks. No assertion is made that a prime unlabeled tournament uniquely recovers its marks.
