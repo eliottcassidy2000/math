@@ -1,0 +1,21 @@
+# The delayed triangular limit encodes halting, but both branches have ordinary Aut height one
+
+Consider the [effective triangular inverse-limit construction](https://github.com/eliottcassidy2000/math/blob/f6b0f42ae4824e65744edfdd0ce31253bd49622e/research/lagrange-halting-triangular-effective-limit-not-uniform-presentation.md). Shift the starting modulus from 2 to 4; this does not affect the halting equivalence or its uniform word algorithm and avoids a nonfaithful reduction at 2. The marked subgroup of the inverse limit is the infinite planar group A on a nonhalt and A_a over Z/2^a on a halt, a≥2. Nevertheless **all of these groups first become complete at ordinary Aut rung 1**. They cannot encode halting by that stopping rule, even though their chosen coherent quotient tower does.
+
+Write O=Z[ζ], where ζ is a primitive sixth root, and R=O or O/(2^a). Then A_R=R_add ⋊ <ζ>. Multiplication by ζ−1 is a unit, hence A_R'=R_add is characteristic. An automorphism on it normalizes <ζ>, and any such linear normalizer is a unit multiplier or a unit multiplier followed by conjugation: a map centralizing ζ is R-linear and determined by its value on 1, and an inverting map becomes centralizing after conjugation. The base ring is Z or Z/2^a, so additive maps are automatically linear over it. For an image (v,ζ^±1) of the rotation, conjugation by a translation removes v since 1−ζ^±1 is a unit. Therefore
+     
+    Aut(A_R) = B_R = R_add ⋊ H_R,     H_R=R^× ⋊ <conjugation>.
+
+This action is faithful: on finite R conjugation cannot be a multiplier (it fixes 1 but does not fix the order-three root). A_R is not complete, since conjugation inverts the order-six quotient and cannot be inner. A_R and B_R are centerless: translations have no ζ-fixed nonzero elements and the linear parts act faithfully.
+
+## The finite 2-power groups
+
+The prime 2 is inert in O, so R^× has the unique subgroup C of order three, with the rest of its order a power of two. The index-two extension H_R has the same unique Sylow three subgroup. Its commutator subgroup contains C by inversion under conjugation. Also ζ³ is not needed for the translation argument: for an order-three element c, c−1 is a unit in R because the residue field is F₄ and c reduces nontrivially. Thus B_R' contains the translations and projects onto H_R', and B_R'' contains the translations as well. The quotient H_R is metabelian, so B_R'' equals the translations and makes them characteristic.
+
+Any linear part induced by an automorphism of B_R must normalize H_R and hence its unique order-three subgroup. The centralizer and inverter computation with c (which still generates R as an algebra) puts that normalizer inside H_R. After removing the linear part by an inner automorphism, the remaining additive cocycle of H_R with values in R is principal. Restrict to C and average over its three elements, possible since 3 is a unit in R; then subtract a principal cocycle so the restriction vanishes. For h in H_R and c in C, compare f(hc) with f((hch⁻¹)h). It gives f(h)=(hch⁻¹)f(h), hence f(h)=0 because C has no fixed nonzero translations. Therefore B_R is complete.
+
+## The infinite group
+
+Here H_O is the order-12 dihedral group of all units and conjugation. The translations lie in B_O' because their multiples by 2 and by 1−c both lie there, and these elements generate the unit ideal: the norms have coprime prime supports. Then B_O''=(1−c)O, whose centralizer is exactly the translations, so the latter are characteristic again. The normalizer calculation is unchanged since C is still the unique order-three subgroup. A remaining integral cocycle becomes principal after averaging over the whole finite H_O in the rational vector space O⊗Q. If v is that rational translating vector, the cocycle values from −1 and c force 2v and (1−c)v to be integral. The same ideal identity implies v∈O, and hence the cocycle was principal integrally. Thus B_O is complete too.
+
+The conclusion concerns the abstract two-generated subgroup singled out by the word algorithm, not arbitrary discontinuous automorphisms of the uncountable profinite inverse limit. The explicit quotient tower stores the halting mechanism; ordinary Aut forgets which of these two marked branches supplied the seed after just one rung, as far as the completion test is concerned.
