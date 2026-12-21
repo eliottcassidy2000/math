@@ -29,3 +29,38 @@ for(const [d,S] of Object.entries(rows)){
 ```
 
 This extends [Euclid's exact two-row ladder](https://github.com/eliottcassidy2000/math/blob/1507ecfa765cd0a0e2fe4089e2013095063f590a/research/euclid-gilbreath-dyadic-two-row-all-fixed-faults.md) by one physical row on the eight-phase fixture. The 15-read two-lie optimum from [the deeper bank](https://github.com/eliottcassidy2000/math/blob/67a8ec4bc6f6df8a016c30c63bc8f67a28e1a413/research/gilbreath-two-lie-optimal-fifteen-read-physical-bank.md) therefore cannot stop at depth 27. These linear checks concern parities, not integer heights or the leading Gilbreath column.
+
+## Completion: distances nine, ten, eleven, and the physical ceiling
+
+The exact continuation of the fixed budget after distance eight is **28, 31, 35** for distances 9, 10, 11. Distance 12 is impossible even with the entire 42-cell menu: the even difference supported on phases {0,7} has exactly 11 nonzero reports there. The lower bound above gives 28,30,34 respectively. An exact bounded degree census excludes 30 for distance 10 and 34 for distance 11.
+
+For the census, keep n0,n1,n2 separate as before. Enumerate phase degrees g_i with sum 2n−n0. Their individual caps are their incident physical cells. For each adjacent / separation-two edge, a multiplicity is at most both its physical capacity and floor((g_i+g_j−d)/2), from the two-phase cut formula. Enumerate the edge multiplicities of each type at totals n1 and n2, respectively. The singleton multiplicities are then forced by subtracting pair degrees. For the two exclusions not one candidate survives even that singleton capacity test. This does not assert the pair inequalities suffice for general decoding; every exhibited bank separately passes all 127 differences.
+
+```js
+function exact(d,n){
+ let caps=Array.from({length:3},(_,t)=>Array.from({length:8},(_,i)=>1+(i+8<15-t?1:0)));
+ let g=new Int8Array(8), a=new Int8Array(8),b=new Int8Array(8),s=new Int8Array(8),A=new Int8Array(8),B=new Int8Array(8),ans=null, G=0, candidates=0, checked=0;
+ function verify(){checked++;for(let x=1;x<256;x++){let m=0;for(let y=x;y;y&=y-1)m^=1;if(m)continue;let z=0;for(let i=0;i<8;i++){let u=x>>i&1;z+=s[i]*u+a[i]*(u^(x>>((i+1)%8)&1))+b[i]*(u^(x>>((i+2)%8)&1))}if(z<d)return false}ans=[...s,...a,...b];return true}
+ function edges(arr,max,off,i,left,next){if(i===8){return left===0&&next()}let after=0;for(let j=i+1;j<8;j++)after+=max[j];for(let v=Math.min(max[i],left);v>=Math.max(0,left-after);v--){arr[i]=v;if(edges(arr,max,off,i+1,left-v,next))return true}return false}
+ function ok(n0,n1,n2){G++;let aa=0,bb=0;for(let i=0;i<8;i++){let u=g[i]+g[(i+1)%8]-d,v=g[i]+g[(i+2)%8]-d;if(u<0||v<0)return false;aa+=A[i]=Math.min(caps[1][i],u>>1);bb+=B[i]=Math.min(caps[2][i],v>>1)}if(aa<n1||bb<n2)return false;candidates++;
+ return edges(a,A,1,0,n1,()=>edges(b,B,2,0,n2,()=>{for(let i=0;i<8;i++){s[i]=g[i]-a[i]-a[(i+7)%8]-b[i]-b[(i+6)%8];if(s[i]<0||s[i]>caps[0][i])return false}return verify()}))
+ }
+ let counts;outer:for(let n0=d;n0<=Math.min(15,3*n-8*d);n0++)for(let n1=Math.max(0,4*d-n);n1<=Math.min(14,n-n0-(4*d-n));n1++){let n2=n-n0-n1;if(n2>13)continue;counts=[n0,n1,n2];
+ function deg(i,left){if(i===8)return left===0&&ok(n0,n1,n2);let cap=caps[0][i]+caps[1][i]+caps[1][(i+7)%8]+caps[2][i]+caps[2][(i+6)%8],lo=Math.max(0,left-10*(7-i),i?d-g[i-1]:0,i>1?d-g[i-2]:0);for(let j=lo;j<=Math.min(cap,left);j++){g[i]=j;if(deg(i+1,left-j))return true}return false}if(deg(0,2*n-n0))break outer}
+ return {d,n,G,candidates,checked,counts:ans?counts:null,ans,probes:ans?.flatMap((v,k)=>Array.from({length:v},(_,j)=>[(k/8)|0,k%8+8*j]))}
+}
+for(const [d,n,G,C] of [[10,30,25703,14],[11,34,122903,21]]){
+ const x=exact(d,n);
+ if(x.ans!==null||x.G!==G||x.candidates!==C||x.checked!==0)throw Error("exclusion");
+}
+const w=[[9,28,[[0,0],[0,8],[0,1],[0,2],[0,4],[0,5],[0,6],[0,14],[0,7],[1,0],[1,1],[1,9],[1,2],[1,3],[1,4],[1,5],[1,13],[1,6],[2,0],[2,1],[2,9],[2,2],[2,3],[2,11],[2,4],[2,5],[2,6],[2,7]]],[10,31,[[0,0],[0,8],[0,1],[0,2],[0,4],[0,5],[0,13],[0,6],[0,14],[0,7],[1,0],[1,8],[1,1],[1,9],[1,2],[1,3],[1,4],[1,5],[1,13],[1,6],[2,0],[2,1],[2,9],[2,2],[2,3],[2,11],[2,4],[2,12],[2,5],[2,6],[2,7]]],[11,35,[[0,0],[0,8],[0,1],[0,3],[0,4],[0,12],[0,5],[0,13],[0,6],[0,14],[0,7],[1,0],[1,8],[1,1],[1,9],[1,2],[1,3],[1,4],[1,5],[1,13],[1,6],[1,7],[2,0],[2,8],[2,1],[2,9],[2,2],[2,10],[2,3],[2,11],[2,4],[2,12],[2,5],[2,6],[2,7]]]];
+const wt=x=>{let c=0;for(;x;x&=x-1)c++;return c};
+const supports=Array.from({length:255},(_,i)=>i+1).filter(x=>!(wt(x)&1));
+const wtCode=(S,x)=>S.reduce((c,[t,i])=>c+(wt(x&((1<<(i%8))^(t?1<<((i+t)%8):0)))&1),0);
+for(const [d,n,S] of w){
+ if(S.length!==n||new Set(S.map(p=>p.join())).size!==n||S.some(([t,i])=>t<0||t>2||i<0||i>=15-t))throw Error("bank");
+ if(Math.min(...supports.map(x=>wtCode(S,x)))!==d)throw Error("witness");
+}
+const full=Array.from({length:3},(_,t)=>Array.from({length:15-t},(_,i)=>[t,i])).flat();
+if(wtCode(full,129)!==11)throw Error("ceiling");
+```
