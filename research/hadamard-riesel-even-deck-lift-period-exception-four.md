@@ -1,0 +1,9 @@
+# Four is the only exception to the gap-free deck-lift law
+
+In the integral cyclic-deck model of [the odd-clock proof](./hadamard-riesel-no-gaps-in-marked-deck-lift-periods.md), allow any d≥1. Use the same two regular gluing quotients and fixed augmentation y of order n, and let L be the order of the deck action (L=d for mixed d, L=d/p for prime powers; L=1 at d=1). Every divisor k of L divisible by n/rad(n) occurs as an exact period in this fiber, with just one exception: **d=4, n=1 or 2, k=2**. At d=4 every lift of such a seam point is already fixed; every lift of a point of order 4 has exact period 2.
+
+The cyclotomic recursion, fixed augmentations and stride coinvariant identity in the odd proof do not require odd order. For mixed d, remove a prime q from a permitted k and pick another prime p|d. Its block multiplicity drops by at least q−1, and p≥2. The smaller fixed fiber is at most 2^(−2(q−1)) times as large, or is empty. Summing over q≥2 gives at most 1/3, so at least 2/3 of the k-fixed fiber has exact period k.
+
+For a 2-power d=2^a with k=2^b>1 and b≤a−1, there is only one proper maximal divisor to consider. If the k/2-fixed fiber is nonempty, the exponent growth in each copy is (a−b)2^(b−1)−1. This is positive except at (a,b)=(2,1). There it is zero, so the two nested fixed fibers coincide whenever both exist. The shorter fiber exists exactly when n≤2. All odd prime powers were covered in the original proof.
+
+As a check, integer-only divisor inversion through d=300 tested 14,406 (d,n,k) triples: positivity matched precisely this rule and every exact count was divisible by its period. This compares lifts in the same marked finite model; it does not assert existence of a particular real cover or any Riesel prime covering.
