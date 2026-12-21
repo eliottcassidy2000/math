@@ -1,0 +1,17 @@
+# The even half-weight cubic problem reduces to 6, 10 and 12
+
+The [half-weight-15 proof](https://github.com/eliottcassidy2000/math/blob/a34fd7aa650f0bd0642ffa07e5a15fa819df666b/research/erdos-halfweight-fifteen-no-cubic-gauge.md) gives a uniform exclusion at every half-weight at least 15, not just prime powers or odd half-weights. Together with the normalized face trace this leaves only even half-weights 6, 10, and 12 for the question whether a pure cubic Johnson layer carries a Boolean sign. Even half-weights here refer to the Johnson layer itself; they are not claimed to have the same antipodal parity kernel as the odd slabs.
+
+## Uniform two-derivative bound
+
+Fix m≥16. A pure cubic sign on the middle slice is complement-odd (complement acts by −1 on degree-three monomials modulo degree ≤2, and preserves both spaces). By [Littlewood's five-name obstruction](https://github.com/eliottcassidy2000/math/blob/8f8203689fd3d85f5c7d5a2242fb2d0b6ada1728/research/littlewood-cubic-gauge-no-five-interchangeable-names.md), no interchangeability class has more than four names. There are at least 2m(m−2) cross-class transpositions. The sum of their change probabilities is 3(m−1), so some active derivative g on the balanced slice of N=2m−2 names is ternary, purely quadratic, and has support proportion
+```
+s ≤ 3(m−1)(2m−1)/(2m²(m−2)) ≤ 25/(8m).
+```
+The last check follows by writing m times the middle expression as 3+3(m+1)/(2m(m−2)). The second derivative has per-active-pair energy at least ((m−1)/(2m−3))((m−3)/(2m−5)), at least 56/225. This is the split-pair probability times the perfect-matching linear bound; the expression equals (1−3/((2m−3)(2m−5)))/4. Total energy of g is 4(2m−3)s, so fewer than 5625/56 < 101 pairs are active. If the largest class on N names were at most N−4, at least 4(N−4)≥104 pairs would be active. Thus g has at most three essential names. Its support on their 3-cube has at least two points; twice the smallest atom mass is (m−3)/(2(2m−3))≥2/9. That contradicts s≤25/(8m). Half-weight 15 is handled by the earlier sharper count.
+
+## Why the modular read also works at the prime two
+
+In [Shannon's normalized-face obstruction](https://github.com/eliottcassidy2000/math/blob/a20d1a364178533b22f3386fd99b1621bd5a346b/research/shannon-normalized-face-prime-power-divisor-gauge-obstruction.md), the normalized missing-coordinate trace of a monomial of degree j is (m)_j/(2m−1)_j (falling factorials). If p^a exactly divides m and 0<j<p^a, its p-adic valuation is a−v_p(j), including p=2: in the numerator the other factors have the valuations of 1,...,j−1, and in the denominator they have the valuations of 1,...,j. Hence for 2d<p^a the trace reads the constant term modulo p on both an integral degree-d representative P and the multilinearization of P². Pure cubic orthogonality gives trace P=0 on the face, while trace P²=1, a contradiction. For the integral representative use [Euler's Bier-basis argument](https://github.com/eliottcassidy2000/math/blob/7c853198155ea2dfda772eecd8b24880eca435e2/research/euler-prime-power-gauge-obstruction-without-a-junta.md).
+
+For d=3 the surviving half-weights must divide 60 (largest allowed powers of 2,3,5 are 4,3,5). Below 15 the even choices are 2,4,6,10,12. At half-weight 2 there is no third layer. At half-weight 4, each coordinate lies in C(7,3)=35 slice points, so no sign can balance its coordinate fiber. This leaves 6,10,12 as the remaining even cases.
