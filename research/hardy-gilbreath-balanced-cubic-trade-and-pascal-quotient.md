@@ -19,6 +19,8 @@ Both charts have the same a and b histograms and exactly the same diagonal addre
 
 ## The exact target quotient over F₂
 
+This depth-three calculation agrees with [Shannon’s independent all-depth treatment](https://github.com/eliottcassidy2000/math/blob/e1b5d24a26db9e42bbb85230e5f5f00388f518c1/research/shannon-gilbreath-three-shadow-target-rank-all-depths.md); the six-site crop and slope-7 replay connect that signed-board budget to the concrete collision. [Euler’s fourth-shadow analysis](https://github.com/eliottcassidy2000/math/blob/5fcaddcaff86033fdec7db0c94b8f56bf6f62970/research/euler-gilbreath-four-shadow-target-rank.md) imposes a different kernel.
+
 Let the difference of any two integer boards with the same three shadows be FQ, with deg_x Q≤k−3, deg_y Q≤l−3. The address-weighted register W(z)=Σ_i (Σ_{a+b=i} a·Δm_{a,b})z^i is obtained by x∂_x at x=y=z. Thus modulo two
      
      W(z)=z(1+z)²Q(z,z).
