@@ -1,6 +1,6 @@
 # Three smaller Collatz rivals during strict ascent: nine extras, first at depth sixteen
 
-The [seven-extra threshold for two smaller rivals](https://github.com/eliottcassidy2000/math/blob/d2c834ffb3e1cb4f6fdf6007dee5268c7a65e19b/research/gauss-principia-collatz-three-way-strict-ascent-seven-extras.md) extends sharply. Requiring **three** smaller same-depth, same-valuation-budget predecessors while the named start stays strictly above itself costs **nine extra halvings**. At that budget, the first possible depth is **16**, and the family continues at every greater depth. This is on explicit cylinders, not a statement that an arbitrary persistent ascent must visit one of them.
+The [seven-extra threshold for two smaller rivals](https://github.com/eliottcassidy2000/math/blob/d2c834ffb3e1cb4f6fdf6007dee5268c7a65e19b/research/gauss-principia-collatz-three-way-strict-ascent-seven-extras.md) extends sharply. Requiring **three** smaller same-depth, same-valuation-budget predecessors while the named start stays strictly above itself costs **nine extra halvings**. At that budget, the first possible depth is **16**, and the family continues at every greater depth. **Nine extras cannot buy four smaller rivals**: the five-word live ascent frontier empties at the thirteenth prefix. This is on explicit cylinders, not a statement that an arbitrary persistent ascent must visit one of them.
 
 The depth-16 witness sends the four odd starts 36,735,987, 36,735,991, 36,735,995, and 36,735,999 to 47,128,331 with 25 halvings. For the largest start the minimum over the sixteen subsequent odd values is 37,237,199. The actual valuation words are (ordered by starting value):
 ```
@@ -13,7 +13,7 @@ All sixteen prefix slopes for the last word exceed one. To extend depth, select 
 
 ## All-depth lower bound with the actual, not merely slope, mark
 
-At budget at most six, the two-smaller-rival obstruction already applies. At budgets seven and eight, the fixed-budget four-word graph can be searched backward from its terminal nodes, reading the largest predecessor's *forward* prefixes. At backward distance j from acceptance, its prefix excess is E−e_last, where e is the excess in the remaining suffix. Retain an edge only if 3^j>2^(j+E−e_last). The eligible stream dies at j=8 for E=7 and j=10 for E=8. At E=9 it first reaches the zero initial state at j=16. This is not a depth cutoff for E=7,8: the live frontier empties.
+At budget at most six, the two-smaller-rival obstruction already applies. At budgets seven and eight, the fixed-budget four-word graph can be searched backward from its terminal nodes, reading the largest predecessor's *forward* prefixes. At backward distance j from acceptance, its prefix excess is E−e_last, where e is the excess in the remaining suffix. Retain an edge only if 3^j>2^(j+E−e_last). The eligible four-word stream dies at j=8 for E=7 and j=10 for E=8. The five-word graph at E=9, pruned by four-word faces, has 33,243 candidate nodes, 32,234 live nodes, and 8,331 accepted nodes; its ascent frontier empties at j=13. At E=9 it first reaches the zero initial state at j=16. This is not a depth cutoff for E=7,8: the live frontier empties.
 
 The slope test is enough apart from small starts that might be rescued by the affine intercept. If a prefix of length j and excess p has slope below one yet finishes strictly above x, then
 ```
@@ -59,6 +59,8 @@ for(const [E,expected] of [[7,null],[8,null],[9,16]]){
  if((b.found?.j??null)!==expected)throw [E,b.check];
  if(expected===null && b.check.at(-1)!==0)throw "frontier remained live";
 }
+const g3=build(3,9,null),g4=build(4,9,g3.good),g5=build(5,9,g4.good);
+if(g5.found || g5.check.join()!=='6106,5262,2825,1458,675,349,147,53,17,5,3,1,0')throw g5.check;
 let cap=0;
 for(let j=1;j<=15;j++)for(let p=0;p<=9;p++){
  const d=2**(j+p)-3**j;if(d<=0)continue;
