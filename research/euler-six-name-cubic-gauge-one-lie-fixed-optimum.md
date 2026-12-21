@@ -14,8 +14,8 @@ const z=Array(E.length).fill(0);
 for(let s=0;s<R;s++)if(P[s]<=q){
   const J=D.filter(x=>P[x&s]<3).map(x=>[x&s,3-P[x&s]]);if(J.some(([x])=>!x))continue;
   function win(b){
-    let hit=0,k=0;
-    for(const [v,d] of J){let t=d;for(let j=0;j<z.length;j++)if(v>>j&1)t-=z[j];if(t>b)return false;if(t>0&&(!hit||P[v]<P[hit])){hit=v;k=t}}
+    let hit=0;
+    for(const [v,d] of J){let t=d;for(let j=0;j<z.length;j++)if(v>>j&1)t-=z[j];if(t>b)return false;if(t>0&&(!hit||P[v]<P[hit])){hit=v}}
     if(!hit)return true;
     for(let j=0;j<z.length;j++)if(hit>>j&1&&z[j]<2){z[j]++;if(win(b-1))return true;z[j]--}
     return false;
@@ -24,5 +24,6 @@ for(let s=0;s<R;s++)if(P[s]<=q){
 }
 return null;
 }
-for(const [n,q] of [[6,14],[5,9]])\n  if(calc(n,q-1)!==null||calc(n,q)===null)throw Error("certificate failed");
+for(const [n,q] of [[6,14],[5,9]])
+  if(calc(n,q-1)!==null||calc(n,q)===null)throw Error("certificate failed");
 ```
