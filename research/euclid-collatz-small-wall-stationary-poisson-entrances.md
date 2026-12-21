@@ -23,3 +23,36 @@ Each replacement indicator reads just a 2m-bit window. Indicators at two times l
 For fixed k, among ordered distinct k-tuples of times in the observation horizon n, there are O_k(m n^(k−1)) with two windows overlapping. Their entire factorial-moment contribution is O_k(m n^(k−1)2^(−mk))=o(1). All remaining tuples have independent windows and single-hit probability p_b(1+o(1)); their contribution tends to t^k. This proves the Poisson law by factorial moments, and the first-entrance tail follows by the zero-count event.
 
 The same argument applies to disjoint subsets of the entrance interval whose boundaries have zero μ-mass: along any subsequence a→a₀, the marked clock has independent Poisson colors with probabilities given by μ conditioned on (a₀/2,a₀]. For example the normalized entrance height X_i/b has the limiting mark law of Y/a₀ for Y sampled from that conditional stationary distribution. The normalization is by *entrances*, not the more frequent visits that stay under the wall across consecutive even steps. The result parallels the [marked Pell Poisson clock](https://github.com/eliottcassidy2000/math/blob/01c23356a0bb11d9b74062e8b5e5f2bebcd400a9/research/littlewood-erdos367-pell-poisson-clock-arbitrary-menus.md), but here the memory cut uses affine contraction instead of a fixed geometric target.
+
+## The escape coefficient varies by at least 1.2 percent across dyadic phases
+
+[Riemann's leading law](https://github.com/eliottcassidy2000/math/blob/757feb8438dd9ef26e1db68c1d65291aedb38f8b/research/riemann-collatz-small-intercept-leading-escape-law.md) gives the phase coefficient F(u)/(2u) for b=2^(−m)u, and his [negative-slope test](https://github.com/eliottcassidy2000/math/blob/4ec407880b08e23d338bed1dac67ec9633d62724/research/riemann-collatz-small-intercept-leading-escape-law.md#the-leading-coefficient-is-genuinely-nonconstant) proves it is nonconstant. A quantitative bound follows from the nonnegative stationary mass F(50)−F(32).
+
+Write C=min_{1/2≤u≤1} F(u)/u and D=max_{1/2≤u≤1} F(u)/u−C. Here C>0. Use the stationary identity F(x)=2F(x/2)−F((x−1)/3), taking F(x)=0 for x≤0; in the base range use F(2u)=2F(u) for 0<u≤1/2 (the law is atomless at the endpoint). Expanding F(50)−F(32) expresses it as Σ a_u F(u) on [1/2,1]. Exact rational sums give
+```text
+Σ a_u u = −107/81,   Σ_(a_u>0) a_u u = 8914/81.
+```
+Consequently (0≤F(50)−F(32)≤−107C/81+8914D/81), so D/C≥107/8914>0.012. Equivalently the maximum leading escape coefficient is at least **9021/8914 times** its minimum. This needs no numerical approximation of the stationary law.
+
+### Exact coefficient replay
+
+The integer m below represents x=m/d. Normalize base phases to [1/2,1], and weights are stored in sixteenths (all the dyadic scales used by these two expansions divide 16).
+```js
+function gcd(a,b){return b?gcd(b,a%b):a;}
+function put(M,key,w){M.set(key,(M.get(key)??0)+w);}
+function expand(n,d,w,M){
+ if(n<=0)return;
+ if(n<=d){
+   while(2*n<d){n*=2;w/=2;}
+   if(!Number.isInteger(w))throw Error("coefficient scale");
+   const g=gcd(n,d);put(M,[n/g,d/g].join("/"),w);return;
+ }
+ expand(n,2*d,2*w,M);expand(n-d,3*d,-w,M);
+}
+const M=new Map();expand(50,1,16,M);expand(32,1,-16,M);
+function G(a,b){return b?G(b,a%b):a;}
+let L=1n;for(const r of M.keys()){let d=BigInt(r.split("/")[1]);L=L/G(L,d)*d;}
+let t=0n,p=0n;
+for(const [r,w] of M){const [n,d]=r.split("/").map(BigInt);const v=BigInt(w)*n*(L/d);t+=v;if(v>0n)p+=v;}
+if(81n*t!==-107n*16n*L||81n*p!==8914n*16n*L)throw Error("coefficient sums");
+```
