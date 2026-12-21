@@ -1,0 +1,17 @@
+# Three branch reads identify a hidden pair in the Moore eight-bank
+
+Conditional on a degree-57 Moore graph, the [eight-branch bank](https://github.com/eliottcassidy2000/math/blob/8a6d0f20835e3d9291a7785304672db6d9a1cddc/research/gauss-moore-eight-shore-trace-obstruction-and-2805-ties.md) also gives an exact read budget in the spirit of the [343-site class queries](https://github.com/eliottcassidy2000/math/blob/09d75bb17d1cb0cb4c2926e4b5bc759cc1f41ab9/research/hardy-moore343-resolution-fault-tolerant-reading.md). The hidden object is an unordered pair of distinct leaves from the 448 bank leaves. A query names an exterior leaf branch and reads the unordered multiset of the two neighboring labels in that branch. Distinct branch queries must be fixed in advance. Then exactly **2e+s+3** are required and sufficient to correct e wrong symbol reports and s announced erasures, provided that many of the 49 exterior branches are available. This is not a bit budget or a claim for adaptive noisy queries.
+
+## The branch code
+
+Root a breadth-first tree at o. The leaves split into 57 branches of size 56. Between any two branches the edges form a perfect matching. A bank vertex therefore has a 49-symbol word given by its unique neighbor in each exterior branch. Two distinct bank vertices have words agreeing in at most one coordinate, since otherwise they would have two common neighbors. Each of the 56 symbols in a branch is used by exactly eight bank vertices, one from each bank branch.
+
+For two distinct hidden pairs sharing a vertex, equality of their unordered multisets implies equality of the two other labels by canceling the common label. They agree in at most one coordinate. For disjoint pairs, equality must come from one of two matchings between the pairs, and either matching can occur in at most one coordinate. Thus distinct hidden pairs agree in at most two branch reads. The minimum distance on any n-coordinate bank is at least n−2. This proves sufficiency by ordinary nearest-codeword correction.
+
+## Every two branches have a switch
+
+Fix any two queried branches. Make a bipartite incidence graph on their 56+56 labels, with a bank vertex for each edge linking its two symbols. It is simple by the common-neighbor rule, and 8-regular by the matching property. If there were no four-cycle, the 56 right labels would account for 56·binom(8,2)=1,568 distinct left-label pairs. Only binom(56,2)=1,540 exist. Therefore there is a four-cycle in *every* two-coordinate projection. More precisely, the sum over left pairs of choose(common-neighbor count,2) is at least 28, so every such projection contains at least 28 four-cycles.
+
+The opposite-edge pairs of any four-cycle represent distinct hidden pairs with identical reports on the two selected branches. Their words differ on all other coordinates by the upper bound. Hence every fixed bank of n≥2 distinct queries has minimum distance exactly n−2. A transcript can be made ambiguous at distance at most 2e+s by erasing up to s differing coordinates and allocating the remaining disagreements between the two error budgets. This proves the lower bound, including the noiseless two-read failure, independently of the connectivity or component structure of the selected eight-branch cover.
+
+The mechanism differs from the 343-site proof: a single-site error lower bound comes from two codewords sharing a single block, while the pair bound is a forced 2-by-2 matching switch. The numerical obstruction is only 28 excess pairs, but it appears in every choice of the two query branches.
