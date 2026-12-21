@@ -41,3 +41,10 @@ For each component let H be the family of inclusion-minimal mismatch masks. For 
     optimum(H) = 1 + min_{i∈A} optimum({B∈H : i∉B}).
      
 The recurrence is exhaustive because every feasible bank contains some i in A, and choosing i disposes of exactly the masks containing it. The reduced masks are pairwise disjoint within each component, except for the two intersecting masks in the component ending at 227363 and 227377. Hence these lower bounds also have a disjoint-mask certificate: require one mark per reduced mask in every component except that intersecting pair, which requires one mark total. The recurrence was evaluated by branching on the shortest mask, then separating components and summing. In contrast, [Euclid's ten-anchor result](https://github.com/eliottcassidy2000/math/blob/dab61436280407a9136c53fb773e9015c313f9db/research/euclid-gilbreath-ten-anchors-close-unanchored-wheel.md) first applies larger unanchored prime vetoes and allows a different read catalog. The displayed mark bank attains all of those lower bounds.
+## Whole-report erasure obstruction
+
+Even reading every indexed residue once cannot protect the actual transcript against an arbitrary one-report erasure. There are eleven phase–tape witnesses whose only mod-15 disagreement from an actual transcript is at one site. Their disagreement sites form exactly seven labels:
+
+    435679, 435731, 435733, 435763, 790277, 1053617, 1301957.
+
+The first four occur in both panels ending near 435800; the last three occur respectively in panels ending 790529, 1053617 and 1302017. In the last panel the wrong apex can be 6, not just 2. To replay, allow at most one differing mod-15 residue during the same full-wheel recursion and retain every leaf whose integer apex is wrong. This counts modular anchor reports, not erasures of divisibility vetoes themselves.
