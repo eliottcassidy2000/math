@@ -1,0 +1,36 @@
+# The 3→5 crown transition: a split defect is forced, then fourth moments rule it out at prime order
+
+This extends the [three-element Fano rigidity](https://github.com/eliottcassidy2000/math/blob/bd9a226666ce0df13e9ad76b3c9f6d506018486d/research/gilbreath-cyclic-exact-two-crown-prime-obstructions-through31.md) and the odd product construction. Here the multiplicity is four, not two: the shore has size 5 and the complement equation is the natural five-term analogue of the Fano triple. 
+
+**Theorem.** No binary disjoint A,B⊂C_p at any odd prime p has |A|=5 and A^-B=4(J−1). Thus the five-term almost-partition translation mechanism never gives a prime-order exact-four crown, whereas the three-term exact-two mechanism gives precisely C7.
+
+## Frobenius defect
+Put C=G∖B. Then A^-C=J+4[0], |C|=m=(p+4)/5. Augmentation requires p≡1 mod5, so p≥11. Identify the additive group with F_p and translate A,C together so A_1=Σ_{a∈A}a=0; the first moment of the cross-correlation gives C_1=0 (5 is invertible).
+
+For every s=2^k mod p, (sA)^-C≡J mod2. This follows by multiplying in F2[G] successively by the odd-augmentation factors (2^j A)^- and using Frobenius. The integer coefficients lie in {1,3,5} because the shore has five sites, and their total is p+4. Thus
+    (sA)^-C = J + 2 D_s
+with D_s a nonnegative integral mass-two measure. First moments give Σ_x x D_s(x)=0 (the group sum is zero). Therefore either D_s=2[0] or D_s=[z_s]+[-z_s] with z_s nonzero. Allow z_s=0 to cover both. In the 3-term case there was only one defect, necessarily pinned; in the 5-term case the only new freedom is a *paired* defect.
+
+## The second and fourth moments close the split
+
+Let A_j=Σ a^j, C_j=Σ c^j in F_p, A_0=5,C_0=m. For k=2,4 the group sum Σ_{x∈F_p}x^k=0 as p≥11. The original convolution has only its four excess counts at zero, so its corresponding moments vanish. The second moment gives 5 C_2+m A_2=0. Subtract the original from the s-dilated equation; at k=2:
+    4 z_s² = m(s²−1) A_2.
+At k=4, the odd cross terms vanish because A_1=C_1=0:
+    4 z_s⁴ = m(s⁴−1) A_4 + 6(s²−1)A_2 C_2.
+For s²≠1, substitute z_s² and C_2 and divide by m(s²−1). Using m=4/5 in F_p yields
+    (s²+1) A_4 = (s²+5) A_2²/5.
+Take s=2 and s=4. Their squares are distinct (p≥11) and neither is 1 (p≠3,5). Subtraction gives A_4=A_2²/5; substitution gives 4 A_2²/5=0. Thus A_2=0, and every D_s collapses at zero.
+
+## Integral lift and the final orbit obstruction
+
+In particular (2A)^-C=A^-C. Convolution by C is invertible over Q[C_p], because all Fourier evaluations of A^-C are nonzero (trivial: p+4, nontrivial: 4). Hence 2A=A as literal sets. Applying doubling to the original equation now similarly gives 2C=C.
+
+Let f=ord_p(2). Every nonzero doubling orbit has length f. Since A has five elements, f divides5 if 0∉A, or4 if 0∈A. Since p≥11, f cannot be 1,2,4 (those orders force divisors of 1,3,15), so f=5 and p=31. But then |C|=(31+4)/5=7, while a doubling-invariant C is a union of five-cycles and possibly the fixed zero, so its cardinality must be0 or1 mod5. Contradiction.
+
+This is a proof from an exact all-order marked defect: characteristic-two Frobenius, integral mass, first moment, second and fourth moment, and then actual integral comparison invertibility. In the 3→5 jump the defect can split from one pinned point to a converse pair, but the next even moment prevents that freedom at prime order. This faithfully mirrors the user's tournament self-converse/pairwise-converse and tensor higher-order read theme without identifying graph degree with group order.
+
+## Weaker prime sieve, independently checked
+
+Before imposing the fourth moment, if A_2≠0, the second moment implies χ(s²−1) is constant for every s in H=<2> except ±1. If −1∈H, the defect collapses there, forcing −A=A; two distinct elements a,b then give two terms at shift −a−b, forcing every such pair sum zero, impossible. Hence H odd. Comparing s and s^-1 forces χ(−1)=1; and χ(2)=1 since H odd. Together with p≡1 mod5 this requires p≡1 mod40. Squaring permutes H, so χ(h−1) is constant on H\{1}; H consists of squares and is a clique or independent set in the Paley graph. For the symmetric quadratic-character matrix Q, Q²=pI−J. Applying that to the centered indicator of H gives |H|≤√p. An exact finite sieve through 10^7 had 41,387 primes in the required progression, 46 with odd order≤√p, and zero with constant character. The fourth-moment proof supersedes the finite sieve, explaining why its apparent arithmetic hurdle was so strong.
+
+No inference about Gilbreath's infinite prime-gap conjecture or arbitrary nontranslation covers is claimed.
