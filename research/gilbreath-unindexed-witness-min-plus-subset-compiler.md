@@ -52,3 +52,76 @@ for(let mask=1;mask<8;mask++)console.log(mask,opt(new Set(rivals.filter((x,i)=>m
 - [Recamán normalizer inverse pair](https://github.com/eliottcassidy2000/math/blob/a06a1ef1d71f6e65adb282537e0871d59c3475c5/research/euclid-recaman-normalizer-one-pair-cube-seam.md): distinguish exact symmetry readout from generation; analogously target exclusion does not need full reconstruction.
 - [P3×Pn multiset dimension strip automaton](https://github.com/eliottcassidy2000/math/blob/a06a1ef1d71f6e65adb282537e0871d59c3475c5/04-computation/experiments/s91_f1_local_densities_20261110/bridges/b4_strip_automaton.py): local observable conditions and min-plus transfer replace an exponential bank search. Here the exact sufficient seam is a rank-mask pair rather than two grid columns.
 - [Weighted tournament subsequence deck](https://github.com/eliottcassidy2000/math/blob/a06a1ef1d71f6e65adb282537e0871d59c3475c5/05-knowledge/results/tournament_word_weighted_subsequence_exact_motif_threshold_20261211.md): the old motif test uses increasing subsequences with weighted pattern letters. Here marked physical witnesses constrain increasing subsequences and their cost is minimized by exact transport. This is an explicit common compiler, not an assertion that the two objectives coincide.
+
+## Mixed divisor/prime witnesses: exact Pareto frontier
+
+Euler's [single-composite predecessor](https://github.com/eliottcassidy2000/math/blob/6fb9b29e6f3bea68e0b5cd832eb571d24ae987cf/research/gilbreath-peak-one-composite-predecessor.md) becomes a third transition: for a known composite choose skip-only (G,H) at cost (0,1); a true prime may be include-only at cost (1,0); optional keep-or-include costs (0,0). At each pair of states retain the nondominated cost pairs. This is exact because costs are additive and future actions depend only on these masks. Here factor certificates are:
+- 14957561=3307×4523
+- 14957581=3433×4357
+- 14957699=3547×4217
+- 14957741=3167×4723
+- 14957827=3163×4729
+- 14958131=3733×4007
+- 14957801=3517×4253
+- 14957837=3581×4177
+- 14958007=3527×4241
+- 14957759=3067×4877
+
+The full rank recognition Pareto frontier (positive primes, composite factors) is **(12,0),(6,1),(2,2),(0,3)**. The three-factor bank is 14957561, 14957581, 14957741. Rival subset frontiers:
+- A: (11,0), (0,1)
+- B: (5,0), (0,1)
+- A+B: (11,0), (5,1), (0,2)
+- C: (2,0), (0,1)
+- A+C: (12,0), (2,1), (0,2)
+- B+C: (6,0), (2,1), (0,2)
+- A+B+C: (12,0), (6,1), (2,2), (0,3)
+
+For complete exact reconstruction of the whole 25-rank block, mark **every** inclusion in the wrong rank as a transition to H; equivalently replace T with the set of rank positions whose true value differs from candidate x. The same recurrence gives the complete frontier:
+- (17,0)
+- (14,1)
+- (11,2)
+- (10,3)
+- (7,4)
+- (5,5)
+- (2,6)
+- (1,7)
+- (0,8)
+
+Only eight composite certificates suffice to reconstruct the entire block with no interior positive primes; eight is also the minimum **total** number of either observation type. The optimum eight-factor list:
+14957561, 14957581, 14957741, 14957759, 14957801, 14957837, 14958007, 14958131.
+For comparison, whole-block positive-only reconstruction takes 17 witnesses. Two of the ten composite candidates need no standalone factor proof, since the ending word and count jointly rule them out. The largest number of mask-pair states in this full-block run was887. This optimizes reconstruction, not fold width.
+
+Replay using constants from the previous code:
+```js
+function mixed(forbid,full=false){
+ const trueword=[...truth].sort((a,b)=>a-b);
+ let M=new Map([["1,0",{g:1n,b:0n,P:[{p:0,c:0,w:[],v:[]}]}]]);
+ function put(A,o){
+  if(A.some(x=>x.p<=o.p&&x.c<=o.c))return;
+  for(let i=A.length-1;i>=0;i--)if(o.p<=A[i].p&&o.c<=A[i].c)A.splice(i,1);
+  A.push(o);
+ }
+ for(let x of seq){
+  let a=B[(x>>1)&1],next=new Map;
+  function add(g,b,o){
+   let key=g+","+b,f=next.get(key);
+   if(!f){f={g,b,P:[]};next.set(key,f)}put(f.P,o);
+  }
+  for(let o of M.values()){
+   let badmask=full?~(truth.has(x)?1n<<BigInt(trueword.indexOf(x)):0n):forbid.has(x)?T:0n;
+   let d=o.g&a&badmask,g=(o.g&a&~d)<<1n,b=((o.b&a)|d)<<1n;
+   for(let q of o.P){
+    add(o.g|g,o.b|b,q);
+    if(truth.has(x))add(g,b,{p:q.p+1,c:q.c,w:[...q.w,x],v:q.v});
+    else add(o.g,o.b,{p:q.p,c:q.c+1,w:q.w,v:[...q.v,x]});
+   }
+  }
+  M=next;
+ }
+ let e=1n<<BigInt(N),ans=[];
+ for(let o of M.values())if((o.g&e)&&!(o.b&e))for(let p of o.P)put(ans,p);
+ return ans.sort((a,b)=>a.c-b.c);
+}
+console.log(mixed(new Set(rivals)));
+console.log(mixed(new Set,true));
+```
