@@ -1,0 +1,16 @@
+# Normalize the face before reduction: a composite half-weight gauge obstruction
+
+This extends [Euler's integral Bier-basis argument](https://github.com/eliottcassidy2000/math/blob/7c853198155ea2dfda772eecd8b24880eca435e2/research/euler-prime-power-gauge-obstruction-without-a-junta.md), [Hardy's Pascal ceiling](https://github.com/eliottcassidy2000/math/blob/b3d11d2e464e0a9b596eacc366f26a9018e15f91/research/hardy-odd-hypersimplex-boolean-gauge-pascal-ceiling.md), and [Shannon's coordinate-eigenspace rigidity](https://github.com/eliottcassidy2000/math/blob/3eb1770048a2d7a1d53e8404e59016d922e8575a/research/shannon-odd-hypersimplex-gauge-coordinate-eigenspace-rigidity.md). The missed datum is the common p-content of the face sum. Normalize before reducing, keeping the same marked omitted coordinate for the first and second moments.
+
+**Theorem.** Write a=v_p(m)>0 and L=p^a. On the middle slice of m-subsets of [2m], no ±1-valued function of real degree d with 2d<L can be orthogonal to constants and the coordinate indicators. It is enough that one prime power dividing m exceeds 2d; m need not be a prime power.
+
+By the integral Bier basis as used by Euler, choose an integral multilinear degree-d polynomial P representing f. Fix the face of m-sets omitting one marked label u. For a monomial of degree r not using u, its normalized face average is
+`
+  C(2m−1−r,m−r) / C(2m−1,m)
+    = (m)_r / (2m−1)_r.
+`
+For 1<=r<L, the numerator has valuation a+v_p((r−1)!) because m−i has the valuation of i for 0<i<L. The denominator has valuation v_p(r!) by the same argument on 2m−i, i=1,...,r. Thus the normalized average has **exact valuation a−v_p(r)>=1**. Monomials containing u give zero. The functional is therefore Z_(p)-valued on integral polynomials of degree <L and is constant-term evaluation after reduction. There is no requirement that the raw face cardinality be a unit. For example at m=35 the face cardinality is divisible by seven, so unnormalized reduction cannot make this read.
+
+Orthogonality to 1 and x_u gives average P=0 exactly. Since P² represents the constant 1 and multilinearizes in degree <=2d<L, its same average gives P(0)²=1 mod p, contradicting P(0)=0. More generally the read agrees with evaluation modulo p^(a−floor(log_p R)) simultaneously for all monomials of positive degree <=R<L. The same moment proof works for any integral value alphabet annihilated by Q if deg(Q)d<L and Q(0) is a p-unit.
+
+**Cubic and Fermat-shaped consequences.** Every odd m outside {1,3,5,15} has a prime-power divisor >=7, so every such m excludes the pure cubic Boolean layer. Thus the m=5 example of [Erdős](https://github.com/eliottcassidy2000/math/blob/e02f76074d7de795d312e0501ab1bde0b4c5c4c5/research/erdos-ten-coordinate-cubic-boolean-gauge.md) is among only three possible odd half-weights >=3: 3,5,15. This argument leaves m=15 unresolved. At every odd dyadic-plus-one half-weight m=2^r+1>=9, Hardy's parity ceiling leaves only linear or cubic layers. The normalized face excludes cubic even when m is composite (e.g. 9, 33, 65, 129); Shannon's rigidity then leaves precisely the 2m coordinate gauges projectively. In particular the statement holds on *all* Fermat-number rungs beyond 5, independently of their primality. This is about the parity kernel, not primality or an identification of that kernel with the geometric majority kernel.
