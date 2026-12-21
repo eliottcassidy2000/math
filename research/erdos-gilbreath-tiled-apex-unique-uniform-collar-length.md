@@ -12,3 +12,11 @@ If h is not 1, take arbitrarily large k in one of the following examples and def
 - **h≡1 mod 3, h≥4**: take D=2^(2k)+2. The only submask of residue 1 is 2^(2k), which lies at or beyond 3r because h−1≥3.
 
 Thus every alternative fixed length has infinitely many widths where the apex forgets every choice, even though the whole third row can distinguish them. This separates the role of *length* (which variable survives the Pascal window) from that of the *last bit* (which shifts the surviving apex and changes the prime wheel, as in [Heraclitus's exact collar costs](https://github.com/eliottcassidy2000/math/blob/c15bffa0f4a1e9e73ebd536c5eb99b63ba2b0c34/research/heraclitus-gilbreath-tiled-apex-collars-exact-active-phase-loss.md)). It is a carrier theorem, not a statement that all widths or collars are realized by consecutive primes.
+
+## Two-ended collars: the same uniqueness, up to reflection
+
+Prepend a fixed binary word of length a and append one of length b. Put t=a+1, u=b+1. The final depth is D=3r+t+u−3 and the variable positions are exactly the indices of residue t mod 3 in [t,D−u]. Complementation inside the submasks of D maps i to D−i, so it exchanges the parameters t,u. Thus it suffices to classify unordered pairs.
+
+If t+u is nonzero mod 3, choose D to be a single arbitrarily large power of two of that residue. Only submasks 0 and D exist, and neither is in the interval. If both t and u are zero mod 3, take D to be the sum of one even-exponent and one odd-exponent power of two, arbitrarily large. Again only the endpoint submasks have the required residue. Otherwise by reflection t≡1 and u≡2. Use the same two-power construction. The only submask of the required residue is the even-exponent power, and its complement is the odd-exponent power. If t>1, take the former equal to 1 and the latter arbitrarily large; if u>2, take the latter equal to 2 and the former arbitrarily large. In both cases the necessary lower endpoint condition fails on one side. All the constructed D yield arbitrarily large integral r in the correct residue.
+
+The only pair left is (t,u)=(1,2), or its reflection, which works by the one-cell proof above. Thus even allowing padding at both ends, the only fixed lengths that balance the apex at *every* rung are a single bit on either end.
