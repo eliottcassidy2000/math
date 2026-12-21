@@ -1,0 +1,9 @@
+# Third-order tree entropy for exact-double ternary retirements
+
+For the equal-size square-minus-cell and cubic cores of [Shannon's spectral comparison](https://github.com/eliottcassidy2000/math/blob/4ead7ddf42a56a5f5f2cda96dba2005ef51c128e/research/shannon-erdos600-exact-double-laplacian-dominance.md), let T_s,T_c be their tree counts after binary padding to total dimension d. The per-vertex log ratio is
+    2^(-d-1) log(T_s/T_c) = 3/(2d) - 1/(2d²) + 3/(2d³) + O(d^(-4)).
+The first correction has opposite sign to the leading advantage. The moments distinguish edges, degrees and triangles.
+
+Put m=d−3. The differences in traces of L, L² and L³ on the 16-vertex cores are 24,208,1584. Structurally, the padded square core has eight vertices each of degrees 4 and 5, and eight triangles (four full lines in each copy of the 8-core); the cubic core has degree 3 and no triangles, because each vertex has exactly one vertical neighbor and its horizontal cycles have lengths 4,6,6. Use tr L=Σ deg, tr L²=Σ deg²+Σ deg, and tr L³=Σ deg³+3Σ deg²−6·(# triangles).
+
+The Cartesian product adds 2J to the core eigenvalues with the multiplicities of J~Bin(m,1/2). At J=0 omit the common zero terms. On |2J−m|≤m/2 the inner log sum is 24/(2J)−104/(2J)²+528/(2J)³+O(m^(-4)); the complementary binomial tail contributes exponentially little since the sum is bounded there. Expand about m with Y=2J−m, using symmetry, E[Y²]=m, E[Y⁴]=3m²−2m, E[Y⁶]=O(m³). Through order m^(-3) the three reciprocal expectations on the central event are respectively m^(-1)+m^(-2)+3m^(-3), m^(-2)+3m^(-3), and m^(-3), all with O(m^(-4)) errors. For a uniform remainder retain through degrees 5,3,1 in Y for the three powers. The result before dividing by 16 is 24/m−80/m²+288/m³. Substitution m=d−3 gives the displayed formula. This is solely the exact-double sparse ternary host.
