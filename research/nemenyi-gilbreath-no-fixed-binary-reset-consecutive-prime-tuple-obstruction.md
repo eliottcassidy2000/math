@@ -29,3 +29,15 @@ Since d≤K and b_*≥DB, this exceeds D·H. The triangle on half-gaps is obtain
 For the collar convention, take those K half-gaps immediately preceding the appended index j. Its drivers r=0,…,K−1 each lie wholly in that consecutive-prime block and hence have residue zero and true size >H. Appending the next actual half-gap is unrestricted. If desired, take a block one gap longer to constrain that appended gap too. From this fixed shape one gets actual witnesses to whole zero dyadic bands of every fixed length, not just abstract words with a vanishing Pascal tensor.
 
 This does **not** exclude a reset depending on the endpoint, a criterion with prime-adjacency data plus exact height information, or a claim about the distinguished leftmost column. The obstruction is specifically to a *fixed* global reset or fixed-width parity-renewal argument. It is compatible with all leading ones being correct.
+
+## Finite counterpart: a single dyadic band already pays the million-gap wall budget
+
+On the same 1,048,576-half-gap prime prefix, I checked each complete binary dyadic band [b,2b−1] over all eligible j≥2b, with j the zero-based index of the half-gap about to be appended (or j=N at the end). The minima are:
+```
+b              16       32       64       128       256       512
+ones at least   0        2        14       35        91        205
+first tight j   44266    799256   117569   481263    477301    667051
+```
+There are exactly 21 zero bands at b=16 over this prefix and none at b=32. At b=256 the minimum is attained twice. The first tight endpoint starts at prime 7,010,447. This follows by the simple in-place parity replay in the collar note: for every row r in the band, increase the count at j by the row-r bit at column j−1−r. Independently recomputing the six named tight examples as subset zeta transforms of paired raw blocks gives the same minima there.
+
+With the finite reset at 146 and cap 77 **as hypotheses**, the [256,511] band alone supplies the requisite 76 ones everywhere j≥512, with room for fifteen wrong driver reports in this band. More importantly, the data for this certificate need not consist of all 512 raw parity bits individually: it needs precisely the 256 paired XORs between the two adjacent marked blocks, because the subset-zeta transform of those paired XORs is the driver band. This is a different measurement menu, not a new proved optimum. Earlier endpoints still use the shorter certificate or direct checks. The large all-zero prime windows above explain why the same finite rank/length cannot simply be promoted to a uniform theorem.
