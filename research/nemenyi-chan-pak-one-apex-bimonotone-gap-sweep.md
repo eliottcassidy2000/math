@@ -24,8 +24,11 @@ For any threshold t the first index x with f_z(x,y)>t is nondecreasing in y (tak
 | 22 | 3145727 | 1572019 | 1573708 | 2552139 | 21 | 7067932 |
 | 23 | 6291455 | 3144353 | 3147102 | 5100698 | 23 | 15326899 |
 | 24 | 12582911 | 6291755 | 6291156 | 10206632 | 22 | 32114768 |
+| 25 | 25165823 | 12582125 | 12583698 | 20409816 | 23 | 52087726 |
 
-Checks at r=11,…,20 compare every lower-seam pointer with independent binary search and reproduce the previous census. At r=24 no one-apex tournament, of any size, reaches any of the 22 consecutive odd counts starting at 2(2^48+32,114,768)+1. These are concrete test targets for two-apex constructions. Neither the near-half densities nor the observed longest runs establish an asymptotic, and the exclusions do not apply to arbitrary tournaments.
+The linear compiler was independently found by [Littlewood](https://github.com/eliottcassidy2000/math/blob/2b9f3521c652c3ec27cf16409e47d7bca786defe/research/littlewood-chan-pak-one-apex-linear-two-shore-sweep.md). The new r=25 line was cross-checked by sweeping the other axis: for each x,z, advance y until f_z<U. Because the y-step drops by at least the full width of the gap, that column has at most one witness. Exactly 4,694,826 counts are reached only with central bit zero, 4,694,889 only with bit one, and 3,192,410 with both. The longest absent run has 23 odd counts and the first such run begins at H=2(2^50+52,087,726)+1.
+
+Checks at r=11,…,20 compare every lower-seam pointer with independent binary search and reproduce the previous census. At r=24 no one-apex tournament, of any size, reaches any of the 22 consecutive odd counts starting at 2(2^48+32,114,768)+1. These are concrete test targets for two-apex constructions. Neither the near-half densities nor the observed longest runs establish an asymptotic for distinct count coverage, and the exclusions do not apply to arbitrary tournaments.
 
 ## Replay (JavaScript)
 
@@ -76,5 +79,40 @@ function sweep(r, verify = false) {
   }
   return [r,seen.length,hit,seen.length-hit,samples,longest,first];
 }
-for (let r = 11; r <= 24; r++) console.log(sweep(r, r <= 20));
+for (let r = 11; r <= 25; r++) console.log(sweep(r, r <= 20));
+```
+
+### Independent column sweep
+
+```js
+function columnSweep(r) {
+ const N=2**r,M=N/2,L=3*N/2,U=9*N/4, R=new Int32Array(M),J=new Int32Array(M);
+ for(let i=1;i<M;i++){const u=i>>1; R[i]=R[u]/2+(i&1)*M/2; J[i]=J[u]+(i&1)*Math.ceil(u/2);}
+ const seen=new Uint8Array(U-L-1);
+ let triples=0;
+ for(let z=0;z<2;z++){
+  let y=0;
+  for(let x=0;x<M;x++){
+   const c=N*x-R[x]-J[x]-z*Math.ceil(x/2), a=N+x;
+   const score=y=> c-a*y+R[y]-J[y]-z*Math.ceil(y/2);
+   while(y<M && score(y)>=U)y++;
+   if(y===M)break;
+   const v=score(y);
+   if(v>L){seen[v-L-1]|=1<<z;triples++;}
+  }
+ }
+ let hit=0,run=0,longest=0,first=0,start=0,only0=0,only1=0,both=0;
+ for(let i=0;i<seen.length;i++){
+  const b=seen[i];
+  if(b){hit++;run=0;only0+=+(b===1);only1+=+(b===2);both+=+(b===3);}
+  else {
+   if(!run)start=L+i+1;
+   if(++run>longest){longest=run;first=start;}
+  }
+ }
+ return [r,seen.length,hit,seen.length-hit,triples,longest,first,only0,only1,both];
+}
+const a=sweep(25), b=columnSweep(25);
+if (JSON.stringify(a)!==JSON.stringify(b.slice(0,7))) throw Error('sweep mismatch');
+console.log(b);
 ```
