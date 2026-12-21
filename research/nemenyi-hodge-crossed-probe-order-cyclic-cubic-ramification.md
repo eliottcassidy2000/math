@@ -1,15 +1,15 @@
-# The crossed-probe order for cyclic cubic fields unramified at three
+# The crossed-probe order for every cyclic cubic field
 
-Extend the [conductor-seven three-probe calculation](./hodge-mumford-all-normalized-crossed-probes-sharp-three-read-budget.md). Let F/Q be any cyclic cubic field, unramified at 3, and O its ring of integers. For A=Z²×O² use the same normalized spectral register
+Extend the [conductor-seven three-probe calculation](./hodge-mumford-all-normalized-crossed-probes-sharp-three-read-budget.md). Let F/Q be any cyclic cubic field and O its ring of integers. For A=Z²×O² use the same normalized spectral register
 ```
 B_mu=(0,2 Tr(mu),mu−Tr(mu),3mu−Tr(mu)),    mu∈O,
 R=Z[B_mu : mu∈O] inside A.
 ```
-Then the full quotient is
+If F is unramified at three, the full quotient is
 ```
-A/R ≅ (Z/2)^4 × (Z/3)^3 × ∏_(p ramified in F) Z/p.
+A/R ≅ (Z/2)^4 × (Z/3)^3 × ∏_(p≥5 ramified in F) Z/p.
 ```
-In particular the ramified prime contribution is exactly one residue, not an exponent in the field discriminant. Any integral basis of O supplies three probes generating R, and two can never suffice. This is a calculation of the abstract spectral order; it does not assume every such field arises from a chosen geometric comparison or compute integral cycle images.
+If three ramifies, keep all other factors and replace (Z/3)^3 by (Z/3)^3 × Z/9. In particular each tame ramified prime contributes exactly one residue, not an exponent in the field discriminant. Any integral basis of O supplies three probes generating R, and two can never suffice. This is a calculation of the abstract spectral order; it does not assume every such field arises from a chosen geometric comparison or compute integral cycle images.
 
 ## The odd primes away from three
 
@@ -19,8 +19,16 @@ At an unramified split prime choose μ supported on a target local factor with v
 
 ## Two and three
 
-At 3, the singleton cubic shore separates by B_1; it is already full because μ↦μ−Tr μ is invertible. Since 3 is unramified, trace is onto on the residue ring; one probe with nonzero trace separates the empty rational shore from the remaining rational–cubic pair. On that pair the complementary minus rational value is 3(μ−Tr μ), spanning exactly 3O over Z₃. This gives the three ternary bits. The difference of any polynomial in two probes is, modulo 9O, a scalar combination of their two original differences; products of differences disappear. Hence at least three probes are needed. An integral basis works by linearity.
+At 3 when unramified, the singleton cubic shore separates by B_1; it is already full because μ↦μ−Tr μ is invertible. Since 3 is unramified, trace is onto on the residue ring; one probe with nonzero trace separates the empty rational shore from the remaining rational–cubic pair. On that pair the complementary minus rational value is 3(μ−Tr μ), spanning exactly 3O over Z₃. This gives the three ternary bits. The difference of any polynomial in two probes is, modulo 9O, a scalar combination of their two original differences; products of differences disappear. Hence at least three probes are needed. An integral basis works by linearity.
 
 At 2 the field is unramified (a tamely, totally ramified cyclic cubic extension of Q₂ would require three dividing 2−1). Every probe has equal rational coordinates modulo two and equal cubic coordinates modulo two. These are the only residual ties. If F is inert, the trace-zero residues μ−Tr μ form a plane in F₈ and generate F₈ as an F₂-algebra. A nonzero trace-zero residue is not rational, so its minimal polynomial separates the cubic pair from the zero-valued rational pair. If F splits, the three cubic coordinate maps are the three distinct nonzero forms obtained by summing the other two input coordinates; each also differs from the zero rational map. Idempotents therefore separate the rational pair and all distinct local cubic pairs in either case. Their existence follows by taking sufficiently high powers of residue projectors in the finite closed Z₂-algebra. On the rational pair B_1 gives difference 6, generating 2Z₂. On a cubic pair the projection to either coordinate is surjective: its residue is the whole residue field by the preceding argument, hence Nakayama over Z₂. Subtracting an element with desired common residue leaves an even difference, and the tuple difference from B_1 is a unit times 2. More explicitly on the cubic pair, B_1 is (−2,0), so multiplying it by arbitrary elements fills (2O,0); surjectivity to the other coordinate yields every pair agreeing modulo two. Thus the only binary defect is the one rational and three cubic bits.
 
-This is the local version of the [canonical Prym/Betti comparison principle](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/hodge-fiber-repair-saturated-invariant-cyclic-quotient.md): rational label separation may hide independent integral seams. The wild prime-three case is not included.
+This is the local version of the [canonical Prym/Betti comparison principle](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/hodge-fiber-repair-saturated-invariant-cyclic-quotient.md): rational label separation may hide independent integral seams. ## The wild prime-three case
+
+For a ramified cyclic cubic over Q₃, the different exponent is four. For example, by local class field theory the two nontrivial cubic characters have conductor exponent two: U₂=1+9Z₃ is the cube of U₁=1+3Z₃, while ramification requires nontriviality on U₁. The conductor–discriminant formula gives exponent 2+2=4. Consequently Tr(O₃)=3Z₃. To see this directly from the different, Tr(O₃)⊆3^k Z₃ iff 3^(−k)O₃ lies in the trace-dual fractional ideal, which has uniformizer exponent −4; equivalently 3k≤4.
+
+Write t=Tr/3 and O⁰=ker(t). Since t(1)=1, O₃=Z₃⊕O⁰. B₁ still separates the singleton cubic shore. Subtract the empty rational coordinate from the other two remaining coordinates. Each probe now supplies (6t(μ),3(μ−t(μ))) on the full rational and complementary shores. Thus the linear span is exactly 3Z₃⊕3O⁰. Products of two such differences land in 9Z₃⊕9O₃; this gives the upper bound 3Z₃⊕(3O⁰+9Z₃) on the difference lattice.
+
+The normalized trace pairing t(ab) on O₃ has determinant valuation 4−3=1. The scalar line splits orthogonally with norm one, so on the rank-two O⁰ summand its reduction has rank one. In odd characteristic some vector v in O⁰ has t(v²) a unit. Squaring the available complementary element 3v gives 9v²; its trace-free part already lies in 3O⁰, leaving a generator for 9Z₃. This proves equality in the bound and hence the additional order-nine factor (one rational plus two trace-free order-three factors remain).
+
+The same three-probe lower bound holds here: differences modulo 9 of *all* polynomials in the probe coordinates lie in the linear span of the individual probe differences, since the entire difference lattice is contained in 3Z₃⊕3O₃. Its image modulo 9 has dimension three. The integral-basis triple still suffices.
