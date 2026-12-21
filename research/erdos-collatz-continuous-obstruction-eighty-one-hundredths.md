@@ -41,3 +41,37 @@ for(let i=0;i<n;i++){
 if(min<965937000000n)throw Error('lower bound');
 console.log({n,min:String(min),first:String(v[0])});
 ```
+
+## Refined transition bound: 425/512
+
+The independent 81/100 certificate above preserves halving in octaves based at 81/100. Moving the octave seam to the powers of two and extending the cap allows a stronger check with *fewer* states. With 41,133 states starting immediately above 425/512, the smallest integer slack is 19,455,664 for the rate 0.965939. This is above ρ(1/2), so no high-precision bound on the minimizing exponent is needed. It improves the 845/1024 lower intercept and, with [the upper verification at 101/100](lagrange-collatz-continuous-intercept-101-over-100.md), gives the bracket (425/512,101/100]. The implementation below retains [Cauchy's grid and exact verification method](cauchy-collatz-continuous-intercept-thirteen-sixteenths-dyadic-obstruction.md) and changes the boundary and parameters.
+
+```js
+function grid(B,D,J,rounds){
+ const X=[];for(let i=B+1;i<D;i++)X.push(i);
+ for(let j=0;j<J;j++){const d=2**j;for(let i=D;i<2*D;i++)if(i*d>B)X.push(i*d);}
+ if(3*X.at(-1)+D>Number.MAX_SAFE_INTEGER)throw Error('integer range');
+ const n=X.length, floor=y=>{let a=0,b=n;while(a<b){let m=(a+b)>>1;if(X[m]<=y)a=m+1;else b=m;}return a-1;};
+ const e=Int32Array.from(X,x=>floor(Math.floor(x/2))),o=Int32Array.from(X,x=>floor(Math.floor((3*x+D)/2)));const start=floor(Math.floor((3*B+D)/2));
+ let v=new Float64Array(n).fill(1),w=new Float64Array(n),rate=1;
+ for(let j=0;j<rounds;j++){
+  let hi=0;
+  for(let i=0;i<n;i++){let z=(e[i]<0?0:v[e[i]])+v[o[i]];w[i]=z;if(z>hi)hi=z;}
+  for(let i=0;i<n;i++)v[i]=w[i]/hi;rate=hi;
+ }
+ let low=Infinity,min=1;for(let i=0;i<n;i++){
+   let z=(e[i]<0?0:v[e[i]])+v[o[i]];if(v[i]>0)low=Math.min(low,z/v[i]);min=Math.min(min,v[i]);
+ }
+ return {B,D,J,n,low,rate,min,v0:v[start],start,e,o,v};
+}
+
+const d=grid(850,1024,40,4500), w=Array.from(d.v,x=>BigInt(Math.floor(x*1e12)));
+let min=null;
+for(let i=0;i<w.length;i++){
+ if(w[i]<=0n)throw Error('positivity');
+ const z=1000000n*((d.e[i]<0?0n:w[d.e[i]])+w[d.o[i]])-2n*965939n*w[i];
+ if(z<0n)throw Error('integer inequality '+i);
+ if(min===null||z<min)min=z;
+}
+if(d.n!==41133||w[d.start]<=0n||min!==19455664n)throw Error('grid check');
+```
