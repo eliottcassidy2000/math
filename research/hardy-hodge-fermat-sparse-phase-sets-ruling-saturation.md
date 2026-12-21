@@ -1,0 +1,17 @@
+# Sparse Fermat phase sets: the ruling requires a full marked parity block
+
+[Littlewood's box theorem](https://github.com/eliottcassidy2000/math/blob/beac657f37cb3d84a8ab548c0f675bb4ab2ad889/research/littlewood-fermat-phase-boxes-saturation-ruling-parity-dichotomy.md) takes a Cartesian box of Fermat planes. The same integral Pham reads give an exact statement for **arbitrary sparse subsets with proper projections**, including subsets that have lost individual planes but retain all their coordinate phase alphabets.
+
+Fix one pairing of coordinates on the complex Fermat hypersurface of degree d and even dimension 2k. Let S be any set of marked phase tuples, and assume its projections T_j onto each phase slot are proper in Z/d. Put B=∏T_j and H=h^k. The classes H and P_s for s∈S form a primitive lattice. For d=2m, let A be the pullback of one quadric ruling; the pullback of the other is m^k H−A. Then:
+
+* If any coordinate's omitted set contains both parities, A adds an independent primitive direction to **every** S with those projections.
+* Otherwise every coordinate has exactly one completely present parity alphabet, the parity opposite the omissions. Let C be their Cartesian product. Then **A belongs to the marked lattice iff C is contained in S**. If even one element of C is absent, adjoining A instead adds one independent primitive direction.
+* Whenever A adds a direction, adjoining the ruling difference D=2A−m^kH in its place has exact saturation quotient Z/2.
+
+## Proof
+
+On the whole box B, an integral Pham path-sum reads each chosen plane coefficient individually and kills H. A final plane pairing reads the coefficient of H after the plane coefficients have been removed. This gives the primitive independent box basis of Littlewood's result. Keeping a subset of that basis together with H preserves primitiveness in the whole ambient lattice. If one slot has mixed omissions, a Pham path between opposite omitted phases directly reads A by a unit while missing the entire B, proving the first case.
+
+In the second case, the sum of the planes in C is exactly one of the two ruling pullbacks, since the coordinate root equations split into those m branches in each slot with multiplicity one. Therefore in the box basis A has plane coefficients all 1 on C or all −1 on C (depending on which ruling was named), and zero off C. Passing to the free quotient of the box lattice by H and S leaves exactly the vector of those ±1 coefficients on C\S. It is zero precisely when C⊆S; otherwise it is primitive by any missing coefficient. The ambient quotient by the whole box is free, so this also proves primitiveness in the full ambient lattice. Equivalently use the Pham unit reader of a missing plane in C as a direct certificate. The difference D has twice that quotient generator, hence the exact index-two statement.
+
+**Quartic check.** In the antipodal three-slot quartic box B=C has eight planes, so on the full cube the ruling pullback is already an integral sum. Deleting any one plane leaves the same coordinate projections but makes A a new primitive direction; its missing coefficient is read by the deleted plane's unit Pham probe. The ruling difference still carries an index two. Thus the phase alphabets alone, and in particular any summary that retains only those alphabets, cannot distinguish the full cube from its single-plane deletion. This concerns the Fermat model in the specified coordinate pairing; it does not identify a new class at the pinned sextic endpoint or solve the mod-25 residue.
