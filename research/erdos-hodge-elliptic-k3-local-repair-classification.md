@@ -30,3 +30,21 @@ Indeed in the displayed basis the three possible nonzero entries of the inclusio
 The same relative indices hold for the two corresponding repairs of T. Thus distinct repairs have a directly measurable overlap mark even if they have the same Smith list. For example a=2,b≥2 gives three repairs: two cyclic index-p² repairs at distance two and a middle repair with quotient (Z/p)².
 
 This calculation can be used with the prior [Prym gluing test](./erdos-hodge-dwork-prym-primitive-exterior-mark.md): a rational local trace and even an index do not select one lattice at primes with several repairs. Conversely, at an odd prime with a unique repair, an integral embedding in the K3 lattice that has the prescribed determinant forces that repair. Nothing here verifies that embedding or solves the missing integral cycle-image problem.
+
+## The dyadic count with the actual characteristic marking
+
+In the elliptic surface setting choose a characteristic class K=κf in the free lattice (the canonical class is numerically proportional to the fiber). The possible **even** unimodular repairs of T at 2 are also classifiable. If a=v₂(h)=0 there is just one. If a≥1, then n is even by n≡κh mod 2, and the number is
+```
+1 + min(a, v₂(n)−1).
+```
+This count is for even repairs of T, as required by the K3 target; it is not the count of all bilinear self-dual overlattices.
+
+To see the difference at 2, the discriminant identification is now between the ordinary quadratic form of the even T and the negative of the *characteristic-corrected* form x↦(x²−x·K) mod 2 of N. Indeed for an ambient integral representative the two corrected squares sum to zero mod 2. Therefore an even repair on T corresponds exactly to a bilinear self-dual repair on N on which K is characteristic. Any self-dual lattice in the split rational plane has a primitive vector F=2^(-a+j)f and a second vector Y with F·Y=1. Its square is integral. Shifting Y by an integral multiple of F puts its square at ε∈{0,1}, giving
+```
+Y = 2^(a−j)y + ε F/2.
+```
+Containment of f forces j≤a. Write h=2^a u with u a unit. The Y coefficient of g forces j≥0, and its F coefficient is integral exactly when
+```
+n ≡ ε 2^(2j) u²    (mod 2^(j+1)).
+```
+The characteristic constraint is ε≡κ 2^(a−j) mod 2 because Y·f=2^(a−j). For j<a this forces ε=0; for j=a it fixes ε to κ mod 2. At j≥1 the right side of the containment congruence is zero mod 2^(j+1), leaving exactly j≤v₂(n)−1. At j=0 the condition is precisely n≡κh mod 2 if a=0, and n even otherwise, both already true. The j=0 f-repair is therefore present. For example h=4 and n=2 give just one even 2-adic repair, whereas h=4 and n=4 give exactly two. If n=0 the same formula uses v₂(n)=∞.
