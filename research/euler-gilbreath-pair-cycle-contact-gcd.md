@@ -1,0 +1,9 @@
+# Pair-cycle contact torsion is a gcd of circular spacings
+
+Combine the [anisotropic contact rule](https://github.com/eliottcassidy2000/math/blob/2d5bc3b5da2e45a1ed6c9faec0952a5d2085d8ed/research/euler-gilbreath-anisotropic-pocket-torsion.md) with [Weil's directed pair cycle](https://github.com/eliottcassidy2000/math/blob/18efaf3ee0bf8f8ece0ddcdea4dd59dcd5696875/research/weil-gilbreath-minimal-odd-unread-torsion-pair-cycle.md). There are k≥2 circular pairs of colors. Each arrow gives two triples, one with each target vertex and both source vertices.
+
+If the erased colors meet pairs in positions S, put g=gcd(k,{i−j:i,j in S}), taking g=k for zero or one touched pair. The remaining torsion is cyclic of order |1−(−2)^g|/3. This evaluates any occurring contact set; it does not presume arbitrary sets are geometrically realizable. One or both contacts in the same pair have the same effect. At k=3 the order 3 disappears once a second pair is touched. At k=6, two contacts at distance 3 leave exactly order 3 of the original 21; distances 1 or 2 kill it.
+
+The two triples per arrow equate the two target variables by a unit pivot. Thus the residual equations are 2a_i+a_(i+1)=t. Choose an erased pair as reference, if there is one, and set a_0=0; with no erased pair this just removes the free affine gauge. Any other erased pair has a_j=0 as well. With r=−2 and C_j=(1−r^j)/(1−r), propagation gives a_j=C_j t, and the return imposes C_k t=0. The cyclic order is therefore the gcd of C_k and the C_j for other touched pairs. The identity C_(a+b)=C_a+r^a C_b and coprimality of C_a with r give the Euclidean reduction gcd(C_(a+b),C_a)=gcd(C_b,C_a) up to signs. This proves the spacing formula. The same proof works for larger blocks with r the negative block size.
+
+This is a finite integral inventory result, not consecutive-prime realization.
