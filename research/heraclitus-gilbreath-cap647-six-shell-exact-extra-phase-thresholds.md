@@ -11,7 +11,7 @@
 | 5 | 26 | 7 |
 | 6 | 24 | 7 |
 
-Thus the six four-phase starts need **at least 13,12,11,12,11,11 total outside phases**, respectively, in the actual fence. These minima are exact for the relaxed *group-touch* problem that permits two residues of one prime; an attained touch count is not a complete fence and is not claimed to be the true repair optimum.
+Thus the six four-phase starts need **at least 13,12,11,12,11,11 total outside phases**, respectively, in the actual fence. These minima are exact for the *group-touch* problem even with one residue per prime: the lower search is safely relaxed, and the displayed witnesses use distinct primes. An attained touch count is not a complete fence and is not claimed to be the true repair optimum.
 
 ## Exact branching test
 
@@ -28,7 +28,7 @@ def prime(p):
 old={p:{r} for p,r in common} | {p:{a,b} for p,a,b in options}
 ps={61,71,809} | {p for p in range(2,648) if prime(p) and p not in base}
 expected=[9,8,7,8,7,7]
-given=[[[101,19],[337,27],[277,195],[431,133],[239,192],[491,61],[191,31],[281,272],[137,10]],[[101,19],[199,88],[131,57],[157,28],[197,81],[809,229],[157,64],[59,5]],[[199,88],[79,11],[101,19],[131,57],[277,195],[59,5],[113,40]],[[101,19],[181,30],[313,40],[113,40],[79,11],[557,192],[233,53],[59,5]],[[101,19],[277,195],[431,133],[337,27],[113,40],[181,136],[199,97]],[[101,19],[431,133],[283,189],[113,40],[113,24],[151,127],[359,161]]]
+given=[[[101,19],[337,27],[277,195],[431,133],[239,192],[491,61],[191,31],[281,272],[137,10]],[[101,19],[79,11],[199,88],[157,28],[131,57],[467,452],[163,21],[107,29]],[[199,88],[79,11],[101,19],[131,57],[277,195],[59,5],[113,40]],[[101,19],[181,30],[313,40],[113,40],[79,11],[557,192],[233,53],[59,5]],[[101,19],[277,195],[431,133],[337,27],[113,40],[181,136],[199,97]],[[157,84],[101,19],[337,27],[431,133],[277,195],[113,40],[151,127]]]
 for C,W,want in zip(certs,given,expected):
     G=[[u] for u in C["dead"]]+C["cores"]
     n=len(G)
@@ -58,7 +58,11 @@ for C,W,want in zip(certs,given,expected):
     assert not test(full,want-1,4)
     seen=0
     for p,r in W: seen|=mm[p,r]
-    assert len(W)==want and (full&~seen).bit_count()<=4
+    assert len(W)==len({p for p,r in W})==want and (full&~seen).bit_count()<=4
 ```
 
 This strengthens the exclusions for these six specific phase shells. Other cap-647 phase choices remain outside the result, as does simultaneous primality.
+
+## The displayed phase assignments still fail as full fences
+
+Under the six displayed witnesses the numbers of structurally unreadable sites are 8, 5, 14, 17, 6, 4. The four singleton guards alone exclude the first five witnesses. In the sixth they must all be spent on 1872, 2550, 3906, 4132. But 1552 then has only residue 118 modulo 239 available and 330 has only residue 91 modulo the same prime. Thus this attaining witness also fails, without asserting that all seven-extra-phase witnesses fail. This is a concrete distinction between the exactly optimized touch relaxation and actual tape coverage.
