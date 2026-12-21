@@ -1,0 +1,9 @@
+# The first order-five halt already forces a quotient at depth eleven
+
+The [abelian depth-eleven register](https://github.com/eliottcassidy2000/math/blob/cb99cd650a14cfa0e85b46c21cc20682b32f3f7d/research/hadamard-triangular-halting-branch-exact-finite-model-order.md#the-p5-first-halt-closes-the-abelian-depth-11-register) can be upgraded to an unrestricted statement. Write A=a₀, B=a₁, C=a₂, D=a₃, E=a₄, F=a₅. Every depth-11 model satisfies b⁶=1 and commutation of adjacent height conjugates (the marked commutator has length 8). Both directions around the same b-cycle realize the count vector (2,0,1,−1,1,0) with five a-letters. They enforce
+
+    A² C D⁻¹ E = 1,      A² E D⁻¹ C = 1.
+
+D commutes with both C and E, hence cancellation gives CE=EC. Conjugating by b yields all distance-two commutations. At depth 10, the four-mark relation along one full b-sweep gives AB=DE: its count vector is (+1,+1,0,−1,−1,0), so both source rails vanish. D commutes with D,E and now with B, hence with A=DEB⁻¹. Cyclic shifts give every opposite pair. All six conjugates therefore commute, and the preceding abelian kernel proof applies without any assumption on the test model. The [verified genuine-quotient minimum](https://github.com/eliottcassidy2000/math/blob/075a8b1510174c134c26fa3bf6155b167b6b8417/research/euler-triangular-depth-eleven-exact-genuine-quotient-minimum.md) is accordingly the exact unrestricted minimum at (p,L)=(5,11): **1110**.
+
+This closes all halted depths from their first visible relation onward for p≥5, paired with the [full halted size law and small-prime replay](https://github.com/eliottcassidy2000/math/blob/bc8d30bd47773ffbf6181c80af0c128756bf21c1/research/hadamard-triangular-halting-branch-exact-finite-model-order.md). The nonhalting depth-11 problem is independent of this argument: neither reversed five-mark word is an identity there.
