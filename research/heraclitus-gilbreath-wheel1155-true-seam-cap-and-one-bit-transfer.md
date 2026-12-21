@@ -46,3 +46,16 @@ if(H.join()!==['{"2":16,"3":3,"4":3}','{"2":16,"3":2,"4":4}','{"2":15,"3":3,"4":
 ```
 
 This is the clean distinction between a single-state marked factor, an exact two-state transfer, and failure of a scalar seam. It recovers the full fiber only of the specified word and does not certify consecutive-prime realization.
+
+## Exact physical-cut budget for all four words
+
+The same active layers give the complete cap-versus-memory tradeoff when a cut must have a single physical position but may carry at most m distinct actual states. Retain *every* layer whose active states lie at one physical offset and number at most m. Inserting such a cut can never increase the largest span, and every allowed cut is on that list, so the largest gap between consecutive retained offsets is the exact optimal cap. This proves both directions without making any minimality claim for compressed state encodings other than the explicit local rank argument above.
+
+| Selected cutoff | m=1 | m=2 | m=3 | m≥4 |
+|---:|---:|---:|---:|---:|
+| 18 | 21 | 18 | 18 | 14 |
+| 21 | 21 | 18 | 18 | 14 |
+| 28 | 28 | 18 | 18 | 14 |
+| 30 | 28 | 18 | 18 | 14 |
+
+No physical-common layer has more than four active states in these examples, which proves the plateau for all m≥4. To replay, for each m select `C=rows.filter(R=>R.length<=m && R.every(v=>v.span===R[0].span))` inside `get` and take `Math.max(...C.slice(1).map((R,i)=>R[0].span-C[i][0].span))`. No transfer path is discarded when carrying the full list of active states across a chosen cut.
