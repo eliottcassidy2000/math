@@ -29,7 +29,7 @@ For each fixed seam, taking s divisible by all odd primes up to N makes the mark
 
 ## Finite prime checks
 
-A central seven-site example with two third-row ones is the consecutive-prime block (53,59,61,67,71,73,79). Here s=2, e=1, j=3, u=1; the absolute second row of half-offsets is (2,2,1,1,2), and the literal third row is 0101. The other orientation is realized at (1601,1607,1609,1613,1619,1621,1627) with j=3,u=0; its third row is 1010. Direct trial division of every odd position verifies both blocks. A full odd sieve through 200,000,000 gave no nine-prime unit-shift defect, considering all eight seam choices and both signs, with both endpoints inside the bound. This negative census does not extend to other column separations, higher scales, or larger endpoints.
+A central seven-site example with two third-row ones is the consecutive-prime block (53,59,61,67,71,73,79). Here s=2, e=1, j=3, u=1; the absolute second row of half-offsets is (2,2,1,1,2), and the literal third row is 0101. The other orientation is realized at (1601,1607,1609,1613,1619,1621,1627) with j=3,u=0; its third row is 1010. Direct trial division of every odd position verifies both blocks. **Correction:** The earlier no-hit claim through 200,000,000 was wrong: the original scan kept eight primes in a buffer used for a nine-prime test. [Euclid](https://github.com/eliottcassidy2000/math/blob/75dabd332df996e2f8d51d926617a67e14be6a65/research/euclid-gilbreath-unequal-two-shore-unit-seam-dipoles.md) and [Gauss](https://github.com/eliottcassidy2000/math/blob/ee1919938729a78c6f69ef22569166036adf6eb7/research/gauss-gilbreath-two-column-graded-defect-source.md) supplied the block (23631253,23631263,23631277,23631287,23631301,23631313,23631323,23631337,23631347). I verified every integer in that interval by trial division. Its parameters are j=5, u=0, s=6, e=-1; the literal row is 001010. The proof of the wheel filter is unchanged.
 
 Reproduction of the finite census (standard JavaScript):
 ```js
@@ -43,7 +43,7 @@ for(let j=1;j<=7;j+=2) for(const u of [0,1]) for(const e of [-1,1]){
   for(let i=1;i<9;i++) w=3*w+1+e*(b[i]-b[i-1]);
   words.add(w);
 }
-const q=[]; let hits=0;
+const q=[]; let hits=0, foundPublishedWitness=false;
 for(let p=3;p<=B;p+=2) if(!mark[p>>1]){
   q.push(p); if(q.length<9) continue;
   const s0=(q[1]-q[0])/2;
@@ -54,11 +54,15 @@ for(let p=3;p<=B;p+=2) if(!mark[p>>1]){
       if(Math.abs(v)>1){w=-1;break;}
       w=3*w+1+v;
     }
-    if(words.has(w)) hits++;
+    if(words.has(w)) {
+      hits++;
+      if(q[0]===23631253 && q[8]===23631347) foundPublishedWitness=true;
+    }
   }
   q.shift();
 }
-console.log(hits); // 0
+if(!foundPublishedWitness) throw Error('known nine-prime witness missed');
+console.log(hits);
 ```
 
 I also checked 2,106,460 nonzero-slope residue cases (3<=k<=55, all seams, e=1, all odd primes up to N) by comparing the complement-difference test with direct residue occupancy. No empirical assumption is used for the wheel identity or the forced prime factors.
