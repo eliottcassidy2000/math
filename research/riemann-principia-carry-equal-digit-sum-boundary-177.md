@@ -11,3 +11,22 @@ Since gcd(17,81)=1, the left boundary is a multiple of 17. A nonzero boundary fo
 At m=177, start from the left boundary u_(−1)=17. Place interior carries 16,15,…,1,0, then 217 copies of −1, and finally the right boundary 0. The interior sum is 136−217=−81. The digit bound is 353, achieved on the first descending positive step. The remaining digits have absolute value no greater than this, since stepping from t+1 to t for 0≤t≤16 costs 81+17t, and the unit negative segment uses only −64, 17, and 81. Every digit difference in [−354,354] is realizable independently by two ordered m-tuples over {−1,0,1}. Thus this is a carry equality modulo 81^235, with identical total digit sums, that fails as an integer equality. The construction does not claim shortest depth at m=177.
 
 At the earlier moment 41, the mark also explains the first nonzero *integer* trade with equal digit sums. Its three-state width makes the mark equivalent to a balance between +1 and −1 visits. The two signs cannot be adjacent. Both boundaries are zero, so a first balanced trade requires four digits; (64,−81,−64,81) attains it. The extra mark therefore removes the modular-only boundary without erasing genuinely balanced internal trades. This mirrors the archive distinction between matching the total Collatz halving budget and retaining the full endpoint address: the budget can close a particular boundary only when combined with an arithmetic limit on what the carry can cross.
+
+## Shortest boundary at moment 177: depth 24
+
+No state of absolute value 18 is reachable from zero: the first such step would cost at least 81·18−64·17=370>354. Thus the only possible nonzero left boundaries are ±17, and sign symmetry lets us use +17. From the right, track current carry u and the sum s of already visited interior carries. Begin with (0,0). For every v∈[-17,17] with |64u−81v|≤354, either use v as the boundary (accept at v=17 and s=−81), or move to (v,s+v). These finite layers give no acceptance through step 23, and accept at step 24. Replay:
+
+```python
+Q = {(0,0)}
+for l in range(1,25):
+    hit = any(s == -81 and abs(64*u-81*17) <= 354 for u,s in Q)
+    assert hit == (l == 24)
+    Q = {(v,s+v) for u,s in Q for v in range(-17,18)
+         if abs(64*u-81*v) <= 354}
+```
+
+A shortest path, read from the right after the initial 0, is
+```
+-4,-7,-9,-11,-13,-14,-15,-16,-17,-17,-17,-17,-10,-4,1,4,7,9,11,13,14,15,16,17
+```
+The last 17 is not included in the sum s.
