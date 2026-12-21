@@ -7,7 +7,7 @@
 | even | (L−5,L−4,2) | (L−3,L−5,3) | 3L+12 |
 | odd | (L−3,L−6,3) | (L−3,L−6,5) | 24(L−3) |
 
-Outside the exact search window, the same result follows if one is comparing only quotient orders up to the runner-up and can use its inherited reductions: replacing a factor above L+1 by the corresponding invisible model strictly decreases the order, but by itself only guarantees coverage for minimizers. The claim here is for the bounded window, not all second-smallest orders outside it.
+Above the fixed-presentation threshold in the linked model classification, the same runner-up is global. The pure tests give m≥L−5 and h≥L−6 without upper bounds. If m≥L+2 the scaled score is at least 3(L+2)(L−6)², which exceeds both runner-up prices for L≥64. If h≥L+2 the analogous lower bound 3(L−5)(L+2)² is larger still, since (L−5)(L+2)−(L−6)²=9L−46. Thus the bounded window also contains the global runner-up; merely replacing an invisible factor would not have sufficed to prove this.
 
 ## Proof
 
