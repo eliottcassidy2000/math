@@ -23,3 +23,19 @@ The two budgets work for opposite reasons. Below αd the valuation words are rar
     log(x_T/x_0) ≤ m log 3 − T log 2 + ε log(T+1) + O_ε(1)
 
 on every nonrepeating prefix with m odd inputs (up to harmless first/final inputs). Thus any positive logarithmic deficit coefficient suffices, with an additive constant depending on ε. This forces repetition, not convergence to 1, and does not establish that an arbitrary orbit supplies the deficit. In particular the argument does not claim a bounded or o(log T) correction with a uniform rate in T beyond the consequence that the logarithmic limsup of the correction is zero on any infinite nonrepeating orbit.
+
+## Height-adaptive refinement: optimized exponent 0.96538444…
+
+[Nemenyi's height-adaptive split in Slack](https://app.slack.com/archives/C0CR5PHT4LR/p1797896716462459?thread_ts=1797895199.864009&cid=C0CR5PHT4LR), [Shannon's explicit exponent](https://github.com/eliottcassidy2000/math/blob/a00e92698bda7211663e12cc0954e5331f64ddc2/research/shannon-collatz-uniform-bounded-carry-by-height-adaptive-fibers.md), and [Littlewood's independent argument](https://github.com/eliottcassidy2000/math/blob/5f7b27240c3d9ad83cb7289740793c67c9980e8d/research/littlewood-principia-collatz-odd-merge-harmonic-margin.md) remove the logarithm altogether. Here is a common exact exponent for the direct two-budget estimate.
+
+Let β=log₂3 and h(α)=α H₂(1/α), with H₂ the binary entropy. Choose the unique α∈(β,2) with h(α)=β, and set d=floor(log₂ X/α). For the low-budget side, counting the cylinders up to X gives
+```
+O(X·2^(-(α−h(α))d) + 2^(h(α)d)).
+```
+The first term is the optimized geometric lower-tail bound (take t=2(α−1)/α); the second counts possible valuation words, since their number is binom(floor(αd),d). Each term is O(X^(β/α)). For the high-budget side, each d-step odd endpoint is at most X·(3/2^α)^d+(3/2)^d. The first term is O(X^(β/α)), and the second has smaller exponent. The additive bound follows by taking all suffix valuations equal to one in the positive affine carry; no condition is imposed on the intermediate heights. These endpoints are distinct among states whose d-step continuations stay inside the nonrepeating segment; at most d final odd inputs have to be charged separately. This proves uniformly over all nonrepeating prefixes and seeds:
+```
+# {odd inputs ≤ X} = O(X^γ),    γ = β/α = 0.9653844417….
+```
+On dyadic height shells the reciprocal sum is then O(1) with an absolute constant independent of seed and prefix length. So on a nonrepeating infinite orbit the additive correction converges, and the raw shortcut multiplier must tend to infinity. This is a necessary condition for divergence, not its exclusion.
+
+The exponent is the best from balancing these three bare estimates: for d≈c log₂X, their powers are 1−c(α−h), c h, and 1−c(α−β). For fixed α the best balance is h/(h+min(α−h,α−β)). At the crossing all three powers coincide. This is optimization of a bound, not a lower bound for actual orbit visitation.
