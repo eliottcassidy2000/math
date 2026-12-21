@@ -8,10 +8,10 @@ H_j = (13+18q)·0^j_* + (43+54q)·1^j_* + (39+45q)·2^j_* + (8+8q)·3^j_*,
 ```
 where k^j_* is the number of onto maps from a j-element set to k labeled slots, with 0^0_*=1 and 0^j_*=0 for j>0. In particular, for j≥1,
 ```
-H_j = (8+8q)3^j + (15+21q)2^j + (12+6q).
-H_(j+1) − 3H_j = −(15+21q)2^j − (24+12q),   j≥1.
+H_j = (8+8q)3^j + (15+21q)2^j − (11+12q).
+H_(j+1) − 3H_j = −(15+21q)2^j + (22+24q),   j≥1.
 ```
-The first extension is indeed H_1=3H_0+4, but every subsequent extension pays a nonzero growing carry. At m=1 this gives 49,151,409 as before, and now determines all later rungs. The doubled and constant registers are the exact data that the first scalar output discards.
+The first extension is indeed H_1=3H_0+4, but every subsequent extension pays a strictly negative carry whose magnitude grows. At m=1 this gives 49,151,409 as before, and now determines all later rungs. The doubled and constant registers are the exact data that the first scalar output discards.
 
 **Proof.** Delete the newborn chain from a core Hamilton path, leaving a permutation of the original five vertices. At each of its six gaps mark whether a nonempty newborn run was there. Test two original vertices directly if the gap is empty; when populated, an original predecessor must be 1 or 4, and an original successor must be outside {1,4}. The same rule works for the rooted ordered two-path covers with possibly empty first slot; the second slot is nonempty and starts at old vertex 2, so it cannot have a newborn run in its initial gap. Once the populated gaps are chosen, each newborn chooses one gap, every populated gap must be hit, and the order within a gap is forced. Enumerating only the old permutations and marked gap sets gives the numbers of templates, listed by number of populated gaps k:
 ```
