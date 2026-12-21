@@ -28,3 +28,13 @@ For d=45 the 225 seam values with a fixed lift have **nine fixed lifts each**. T
 Indeed the full fiber size is 3^36·5^16. The only maximal proper divisors of 45 are 9 and 15; their fixed-lift counts are respectively 3^4·5^16 and 3^36·5^4 in every fiber, with intersection the period-dividing-three lifts, 3^4·5^4. Inclusion–exclusion gives the displayed probability. The shortest-lift period and the typical-lift period answer different questions even on the same seam data.
 
 The orbit count can be reproduced by substituting k∈{1,3,5,9,15,45} into the formula and subtracting all proper-divisor counts. There are 9 vs 0 lifts of exact period 1 in the two fiber types, 50,616 vs 50,625 of exact period 3, and 387,420,480 vs 0 of exact period 5; the two fiber types have identical counts at periods 9 and 45. No arithmetic covering or cryptographic interpretation is involved.
+
+## Full-period abundance is independent of the seam value on every mixed clock
+
+The underlying fixed-count calculation was also obtained independently by [Cauchy](https://github.com/eliottcassidy2000/math/blob/f77ec3d6bdd1a237da70628274bce27f86ffb4d9/research/cauchy-riesel-deck-seam-all-lift-period-counts.md). Its inclusion–exclusion has a uniform consequence. If d has at least two distinct prime factors, the number of lifts of exact period d is the **same in every seam fiber**. Indeed the only terms in the divisor inversion for exact period d have k=d/e with e squarefree. Such k are all divisible by d/rad(d), so all seam values are admissible in every term and have the same fixed count. This remains true even when their minimum lift periods differ substantially.
+
+There are always such full-period lifts. For a prime ℓ|d, in the probability of being fixed at stride d/ℓ choose any p≠ℓ dividing d and write d=p^a m. Its p-part alone gives the saving factor
+```
+p^(−2m(1−1/ℓ)(1+p+⋯+p^(a−1))).
+```
+This follows by comparing gcd(m,d/ℓ)=m/ℓ to m; the admissible seam quotients in both strides are the same. In particular this factor is at most 3^(−2(ℓ−1)) for odd clocks, since m≥ℓ. Summing over all primes ℓ|d is bounded by Σ_{ℓ≥3}3^(−2(ℓ−1))<1. Thus the top period occurs in every mixed-clock seam fiber, with a fiber-independent probability. At a prime-power clock d=p^a, by contrast, the actual deck order on D is p^(a−1); the proper strides in the inversion for that period do not necessarily admit every seam value.
