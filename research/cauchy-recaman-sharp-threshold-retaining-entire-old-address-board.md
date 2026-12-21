@@ -1,0 +1,17 @@
+# Retain a whole old matching-address board at the sharp prime threshold
+
+Let t≥2 and reserve a core C of 4t−1 out of h layers. Write W for the remaining layers, m=binom(h,2), and b=binom(h−1,2). Suppose p≥m−1 is prime. On **every matching between two layers of W**, prescribe any distinct direction x_e∈F_p∪{∞} and any nonzero scalar w_e. These exact vector addresses
+\[
+w_e(1,x_e,\ldots,x_e^{t-1})
+\]
+(with the usual last basis vector at ∞) extend unchanged to t balanced circulations on K_h. They give generator rank b−t after any t erased matchings. The old addresses here are columns in the redundancy bank; they are not a promise to keep the old quotient translations or their coordinate names.
+
+[Neményi's pinned-label theorem](https://github.com/eliottcassidy2000/math/blob/c53143c6b64cd16e3f12f0ceb47adff14ed0ebd8/research/nemenyi-recaman-many-erasure-overlapping-anchor-threshold.md) preserves labels without prescribing weights. It uses smaller anchor cores. This complementary construction reserves the larger [two-anchor core](./cauchy-recaman-many-erasure-optimal-prime-threshold.md) and can preserve *all* old address vectors at once, even if their own divergence is nonzero.
+
+Orient the edges once, and let S be the set of prescribed edges inside W, with s=|S|. In C place two K_(2t) anchors sharing one vertex. For their distinct finite labels use the same determinant product times Vandermonde as in the unpinned theorem. If N=2t(2t−1) is the number of anchor edges, the per-variable degree is ≤N+t−2. Even discarding all s prescribed labels from the pool (the loss is smaller if one was ∞), the available finite pool has size ≥p−s≥binom(4t−1,2)−1>N+t−2. Multivariate grid interpolation gives rigid anchors, and the remaining edges can take arbitrary unused moment-curve labels.
+
+Let A be the vector divergence matrix, and remove the columns indexed by S to form A_0. A_0 has full row rank after one vertex potential is removed. More strongly it keeps this rank after deleting any one additional column: one anchor is still intact, and every outside vertex has at least 2t−1 edges to it, since the deletion of S affects no edge touching C. Hence balancing the prescribed divergence gives a nonempty affine solution space for all unprescribed weights; each equation that an unprescribed weight vanishes describes a proper affine hyperplane in that space.
+
+If s≥2 there are at most m−2≤p−1 prohibited hyperplanes, which cannot cover an affine space over F_p. The s=0 case is the unpinned theorem. If s=1, at most p forbidden hyperplanes remain; when their number is p it suffices that two are nonparallel, since every affine hyperplane has exactly a 1/p fraction of the points and those two intersect. Choose two edges between the nonshared parts of the anchors. Deleting those two columns leaves both anchors intact, and every outside vertex has at least 2t−2≥t directions to an intact anchor. Thus rank is still full. Equivalently the two coordinates can be set simultaneously to any chosen values within the affine solution set. The two corresponding prohibited hyperplanes therefore intersect and are distinct. This closes the endpoint p=m−1 as well.
+
+Choose a point outside the forbidden hyperplanes. The t coordinates of the balanced addresses give the repair bank, and any t addresses remain a basis by Vandermonde. Thus the old addresses are exactly retained while the larger tournament gains new redundancy. This provides a static handoff for an expanding register, not an intrinsic rule that grows an ordinary Aut tower or resets it.
