@@ -1,0 +1,21 @@
+# The marked Pell search has a Poisson clock for arbitrary allocation menus
+
+This refines the [CRT short-return/entropy argument](./lagrange-erdos367-pell-menu-residue-nonreturn.md) for the marked search in Erdős #367. It makes no assertion about optimal products outside that search.
+
+Set a=2+√3, T=5^(e+1), H=6T, c=log(T)/log(a), and let F_e⊂[0,1] be any nonempty compact allocation menu, allowed to vary with e. For a positive ratio λ define
+```
+A_e(λ) = union over δ∈F_e of radius-1/(8H) intervals centered at
+         7/10 − 2c/H + 2(1+λ)cδ/(3H), on R/Z;
+p_e(λ) = length A_e(λ).
+```
+The marked hit at depth j is {2^(j+1)λ/H}∈A_e(λ), with the usual positive Pell integer condition. Take λ uniformly on any fixed compact interval I⊂(0,∞) of positive length. For fixed t≥0, let C_e count hits up to floor(t/p_e(λ)). Then the law of C_e is within O_{I,t}(e²/H) in total variation of Poisson(t). In particular if J is the first hit (∞ if none), p_e(λ)J converges in law to mean-one exponential. This normalizes by actual length, not just by a covering number. It applies to the [countable reciprocal menu](./heraclitus-erdos367-countable-clustered-pell-menu.md) and to irregular menus without a local regularity hypothesis.
+
+**Freeze the menu on small ratio bins.** Uniformly for λ∈I, the target is in a single arc of radius O_I(e/H) around 7/10. Every connected component has length at least 1/(4H), so there are k=O_I(e) of them, and 1/(4H)≤p_e(λ)≪_I e/H. Divide I into equally sized bins of length comparable to H^(-1), and freeze the center λ₀ in each bin. All original subintervals move by at most O_I(e/H²). Sandwich all moving targets between the fixed-center unions obtained by decreasing or increasing each subinterval's radius by the maximal displacement. The expanded union is just the corresponding neighborhood of the diminished union, since enlarging and taking a union commute. The diminished union still has O_I(e) components by the same minimum length argument. Thus all discrepancies lie in a fixed set of total length O_I(e²/H²).
+
+Discard the first j₀=ceil(4 log₂ H) steps. Their probability of any hit is O_I(e²/H): a positive integer in the prescribed lane is at least 7H/10, while the offset is O_I(e), so a candidate j requires 2^j≫_I H. On I the map λ↦{2^(j+1)λ/H} then has bounded density and the union lies in a common O_I(e/H) arc. After j₀, positivity is automatic, and the initial phase on any bin has total variation O_I(H²/2^j₀)=O_I(H^(-2)) from uniform, by counting whole periods and at most two end pieces. This lets us couple the entire remaining orbit to a uniform phase. With t/p≤4tH, the chance of a disagreement with frozen targets is O_{I,t}(e²/H) by a union bound. Changing the horizon from floor(t/p_e(λ)) to floor(t/p_e(λ₀)) changes the event count only if there is a hit in a deterministic extra window on the bin. Its length is O_t(1+e²/(H²p_e(λ₀)^2)), using |p_e(λ)−p_e(λ₀)|≪e²/H²=o(p_e(λ₀)); multiplied by p_e(λ₀), the hit probability is O_{I,t}(e²/H).
+
+**Poisson approximation on a uniform phase.** Round the frozen target inwards to whole dyadic cells of length 2^(−L), L=ceil(2 log₂ H). This costs O_I(k2^(−L)) per tick. Indicators now depend on L consecutive independent binary digits, so their dependency neighborhoods have radius L. The key CRT identity is ||(2^ℓ−1)·7/10||≥1/10 for every ℓ≥1. Since the entire target is within O_I(e/H) of 7/10, it has no joint hit at lag ℓ when 2^ℓ<c_I H/e. For larger lags, a component-by-component period count for the exact frozen set A gives
+```
+|A ∩ (doubling)^(−ℓ) A| ≤ p² + 2 k p 2^(−ℓ).
+```
+Each component sees full periods of length 2^(−ℓ) and at most two clipped periods. The dyadic inner target inherits the same upper bound with p the exact length. For n≤4tH but more precisely np=O_t(1), the two dependency sums in [Arratia–Goldstein–Gordon, Theorem 1](https://dornsife.usc.edu/larry-goldstein/wp-content/uploads/sites/221/2023/06/AGG-1.pdf#page=2) are bounded together by O(n L p² + n k p e/H)=O_{I,t}(e²/H). The outside-neighborhood term vanishes by disjoint digits. The rounded mean differs from t by at most the loss of the initial j₀ ticks, integer rounding and the dyadic rounding error, together O_{I,t}(e²/H). The Poisson coupling for changing the mean and the preceding phase/menu couplings give the asserted bound, uniformly on the bins.
