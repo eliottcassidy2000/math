@@ -32,3 +32,19 @@ C (h/|m|)^u M^(kappa-3/2)
 No estimate depends on the observation phase. For kappa=1/2 the blocks below M contribute O(1+log M) and above M have a summable geometric decay. For 1/2<kappa<1 both tails are dominated by L near M, with sum O(M^(kappa-1/2)). Finally sum |m|^(-u), which converges. The negative bank frequencies are conjugates. This gives the stated uniform estimates.
 
 The gain comes from retaining one shared phase after the dual sum is marked; taking absolute values first loses it. This is an upper bound in a joint limit of the post-coupling profiles, not an unrestricted Erdős #367 bound.
+
+## Critical refinement: the logarithm is sublogarithmic
+
+At kappa=1/2 one can replace the new log M factor by **O(log M / log log M)**. This uses the uniform-in-order classical derivative inequality, as stated in [Heath-Brown, equation (1)](https://ora.ox.ac.uk/objects/uuid%3A18acb1dd-6b8b-43a7-8205-2b97a6da55fb/files/md99f066b322997f619c4e9e272ebd878#page=1).
+
+Let K=floor((1/2) log2(log M)), assuming M sufficiently large. For blocks L<=M with L>=M^(1/K), choose derivative order d=floor(log M/log L)+3 (thus 4<=d<=K+3). For the phase -c M x log x plus any linear function, the d-th derivative on [L,2L] is comparable to (d−2)! M x^(1−d), with ratio at most 2^(d−1). The logarithmic exponent of M L^(1−d) in base L lies in [-2,-1). The factorial and powers of two are negligible compared with any fixed positive power of L, uniformly in the indicated range. In particular the lower derivative bound lambda can be taken with L^(-2.1) <= lambda <= L^(-0.9).
+
+After division by L, the two terms of the classical inequality are bounded by
+```
+(2^(d−1))^(2^(2−d)) lambda^(1/(2^d−2))
+    + L^(−2^(2−d)) lambda^(−1/(2^d−2))
+ <= C exp(−c log L/2^d).
+```
+For the second exponent, 4−2.1/(1−2/2^d) stays bounded below by a positive constant for d>=4. The same upper bound multiplied by L applies to partial sums starting inside the block: their length is at most L and both raw powers of the length are nonnegative. Since log L/2^d is at least a constant times sqrt(log M)/log log M, summing these block errors over O(log M) blocks is o(1).
+
+Below M^(1/K) the trivial bound contributes only O(log M/K) at the critical power; above M the second-derivative argument already sums to O(1). Partial summation and the summable dual-label weights are unchanged. This improves an upper bound for the equally spaced bank only. No claim is made that the remaining slowly growing factor is necessary.
