@@ -35,3 +35,15 @@ Hence the marked cube is **\(k^{1-\lambda}\)**. In particular \(\lambda=1\) is t
 For comparison the exponent-four ambient ring has 27 automorphisms. With \(t^3=-3,t^5=0\), the maps are \(t\mapsto t+bt^2+ct^3+dt^4\). Setting \(k=c-b^2\) gives composition law \((b,k,d)(B,K,D)=(b+B,k+K,d+D+2Bk)\) using substitution of the first polynomial into the second. This is the [order-27 Heisenberg group](https://github.com/eliottcassidy2000/math/blob/98aaaa4737d7fcb5863dec217ae834fae7b17796/research/euler-hodge-d4-ambient-marked-line-orbits.md); it fixes both marked lines pointwise. At exponent five the ambient group is \((C_9\rtimes C_3)\times C_3\), with the nontrivial action on \(C_9\). Indeed use the substitutions \(X:t\mapsto t+t^3\), \(Y:t\mapsto t+t^4\), \(Z:t\mapsto t+t^5\), and \(H:t\mapsto t+t^6\). The last two commute with all generators, and \(X^3=H^{-1}\) since \(3t^3=-t^6\). Substituting \(X\) into \(Y\) adds one extra \(t^6\) compared with substitution in the opposite order. Thus the nontrivial commutator generates \(\langle H\rangle\), giving the stated group, and its action on the guard planes has only one effective digit. Enumeration of all generator images in the 2187-element ring gives 1, 26, and 54 automorphisms of orders 1, 3, and 9 respectively.
 
 This comparison concerns finite spectral coefficient rings and their named inclusions, not a geometric cycle image.
+
+## Exactly what the embedding stabilizer remembers
+
+The classification above was also obtained independently in [Gauss's conductor calculation](https://github.com/eliottcassidy2000/math/blob/a9e101218d270f1f7a01ea734ec698fc9c33f143/research/gauss-hodge-wild-cubic-conductor-automorphisms-and-d5-orbits.md). One further invariant is the action of the stabilizer on the *marked* relative units. Each plane has stabilizer \(C_3^3\): the parameter \(c\) must vanish, and the substitution parameters \(d,e,f\) then add. Its image on the relative units is exactly the two-dimensional space of transvections from \(P/P_3\) to \(\langle k\rangle\), with a one-dimensional kernel.
+
+In detail, set \(g=[1+t]\), \(h=[1+t^2]\), and retain \(k=[1+t^6]\) on the cubic shore. The images of \(g,h\) form a basis of \(P/P_3\cong C_3^2\); the principal quotient \(P\) has order 81 and \(P_3\) has order nine. If \(y=t+dt^4+et^5+ft^6\), division of \(1+y\) by \(1+t\), and of \(1+y^2\) by \(1+t^2\), gives
+$$
+g\longmapsto g\,k^{d\mu+(e-d)\lambda+f-e+d},
+\qquad
+h\longmapsto h\,k^{2d\lambda+2e}.
+$$
+All of \(P_3\), and the independent residue signs, are fixed pointwise because this stabilizer fixes \(t^3,t^4,t^5,t^6\) individually. The two exponents can be prescribed independently: take \(d=0\), choose \(e\) for the second, then \(f\) for the first. Thus any nonidentity induced action has exactly 27 fixed principal classes, but only the nine in \(P_3\) are fixed by the whole stabilizer. Each of the three inequivalent embeddings has this same unmarked action, so the signed cube is still needed to tell them apart.
