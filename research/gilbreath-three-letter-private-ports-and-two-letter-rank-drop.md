@@ -37,3 +37,28 @@ Among menus in [0,10] containing 0 and nonsymmetric, first safe native two-lette
 - [Summand graph / Zeckendorf](https://github.com/eliottcassidy2000/math/blob/f4274594106a7bd766eb93ea14a3286310af884a/07-reflections/summand-graph-fermat-zeckendorf.md): fixed-sum partner involution s↦D−s with the middle site fixed. Only that pairing observation is transferred, not the corrected depth claims.
 
 These are exact uncertainty-language facts for uniform menus. Consecutive prime gaps have nonuniform correlated menus; proving the global conjecture requires controlling their actual compatible input language.
+
+## All-height central-hole theorem (extension)
+
+For every odd D=2h+1 with h≥3, let S={0,…,D}∖{h}. At a 2×2 seam the exact Boolean rank is h+2=(D+3)/2. At 3×2 it is D. Thus the compression factor tends to two but fails after one more output letter.
+
+Proof: The two-step word (a,b) starting at z can use z+a or z−a provided this intermediate belongs to
+    X_b={x in S : x+b in S or x−b in S}.
+For b≥h+2, X_b=[0,D−b]∪[b,D] is reflection invariant, hence such words cannot distinguish paired raw ports. For 0≤b≤h, the complement of X_b in [0,D] consists of h and possibly h−b (only when 2b>h) and h+b (only when 2b>h+1). For b=h+1 the complement is {h,D}. In particular whenever it has more than one point their spacing is >h/2, and any interval of length less than h contains at most two of them.
+
+Fix a paired orbit s,t=D−s with 1≤s≤h−1. Take arbitrary exclusive words w∈L_2(s)∖L_2(t), v∈L_2(t)∖L_2(s). Write their first differences a,c, both ≤t. Their second differences are ≤h+1 by the reflection observation. For each candidate raw z in the high band [t,D], both z−a,z−c are in [0,D]; neither z itself nor any point in the band is the deleted central value. Each word fails at at most two sites in this band, since the intermediate traverses an interval of length s<h. If s≥4 the band has ≥5 sites and there is a shared start. For s=2 or 3 with h≥2s, each complement has spacing >s, each word fails at most once, and again there is a shared start.
+
+For s=1, the high endpoint D itself works. The word w fails at t=D−1, so t−a belongs to the complement of its X_b; D−a is adjacent and cannot be another deleted point (spacing >1 for h≥3). The word v fails at s=1, so 1+c belongs to the complement of its own X_b. If v also failed at D, then D−c would be another deleted point or equal to 1+c. These two deleted values would sum to D+1=2h+2. No complement of the specified form contains such a pair, including repetition: for b≤h the offsets from h would sum to 2, forcing b=1 or 2 and a positive deleted offset, which requires 2b>h+1 and is impossible at h≥3. For b=h+1 the two gaps are h and D and none of their pair sums equals 2h+2. Thus D reads both words.
+
+Only (h,s)=(3,2),(4,3),(5,3) remain, because the band proof covers s≥4 and h≥2s. The following tiny exhaustive checks close them (and also verify all pairs for D=7,9,11):
+```js
+for(const h of [3,4,5]) {
+ const D=2*h+1,S=Array.from({length:D+1},(_,i)=>i).filter(i=>i!==h);
+ const L=new Map(S.map(s=>[s,new Set(S.flatMap(x=>S.map(y=>`${Math.abs(s-x)},${Math.abs(x-y)}`)))]));
+ for(let s=1;s<h;s++){
+  const t=D-s,A=[...L.get(s)].filter(x=>!L.get(t).has(x)),B=[...L.get(t)].filter(x=>!L.get(s).has(x));
+  for(const a of A)for(const b of B)if(!S.some(x=>L.get(x).has(a)&&L.get(x).has(b)))throw Error('bad');
+ }
+}
+```
+Therefore every interior paired orbit safely merges. There are h−1 of these, and the endpoint pair must stay separate (private two-letter selectors) while h+1 is unpaired. The cover has h+2 ports and the orbit/endpoint fooling set from the preceding example proves optimality. The two small holes D=3,5 are excluded from the formula's proof (D=5 has a genuine incompatible pair, S={0,1,3,4,5}, w=(4,2),v=(1,2)). This completes the infinite family within the formal menu model.
