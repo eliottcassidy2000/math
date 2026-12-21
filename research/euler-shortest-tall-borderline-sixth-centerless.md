@@ -1,0 +1,9 @@
+# The shortest tall-borderline rotation reaches centerlessness at rung six
+
+Take p≥5, e=3, T=4, the minimal-field rotation seed. The [fifth-center determinant test](euler-borderline-fifth-center-seam-determinant.md) gives Z(Aut⁵G)=C_p and a retraction onto it. Let H=Aut⁵G. Then H=C_p×B, with B centerless. The existing actual direct factor L=J×AGL₂(Z/p²) is contained in B if the retraction is defined by the determinant character of the carry factor, as in that proof. In particular (B_ab)_p still has two cyclic factors of length two, visible on the named J slopes.
+
+More explicitly, the fifth calculation gives H=L×D with Z(H)⊂D. The determinant retraction yields D=Z(H)×D_0, so B=L×D_0. This verifies that the central splitting did not spend either named slope and does not require guessing how arbitrary automorphisms permute the remaining direct factors.
+
+Now apply the [odd-prime shear criterion](euler-rotation-short-branch-enters-centerless-fifth.md). For any centerless B, a central element of Aut(B×C_p) has no component in Aut B (its center is trivial) and no shear (inversion on C_p negates it). It is therefore a scalar on C_p, and it must fix every image of every map B_ab→C_p. One surjection already forces it to be identity. Here either named slope provides such a surjection. Hence Aut⁶G is centerless. All earlier rungs have nonzero center, in particular rung five has C_p. The **first centerless rung is exactly six**.
+
+For the adjacent T=3, e=3 family the first centerless rung is five. At T=4, the new mixed commutator blocks the fourth-rung split, the determinant restores it at the fifth rung, and a surviving marked slope forces the sixth-rung exit. This is an actual one-step increase in the first-hit time. Eventual stabilization follows from Wielandt for both finite centerless tails; this calculation does not assert the precise complete rung or cover e>3 at the borderline.
