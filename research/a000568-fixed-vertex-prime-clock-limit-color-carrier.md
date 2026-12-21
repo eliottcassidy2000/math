@@ -37,3 +37,16 @@ The limit has a precise direct model. A fixed vertex sees each entire rotation s
 This identifies the limiting prime proportion as the probability that the finite colored fixed-vertex carrier avoids both defects. No large-p tournament is needed to compute it. For a=1 the two uniform colors are forbidden, giving (q-2)/q. For a=2 direct enumeration of two colors and their mutual arc recovers (q-1)(q-2)/q². The polynomial-residue formula gives every a, and exhibits both the pair collision and the global uniform-color source/sink mechanisms. It is the same local-vs-global distinction in the previous binary scalar readout; a new coordinate may repair a seam but also introduce another potential module.
 
 This extends the prime-clock theorem to a genuine marked limit; it does not identify these probabilities with Fourier coefficients of the level-11 form.
+
+## Second-scale limit: many fixed viewpoints
+
+For every fixed k>=2 (q=2^k), the finite color carrier itself becomes almost always prime as a grows. More precisely,
+
+    1-P_(a,k) = ((binom(a,2)+a)/q) * 2^(-a+2) + (2/q)^a
+                + O_q(a^4 2^(-2a)).
+
+This is an iterated limit (first p large at fixed a,k, then a large at fixed k); no uniform-in-a error for the first limit is asserted. The first two terms are Euler's ordinary two local defects, with a genuine reciprocal color factor 1/q. The third is the new collective failure: the entire rotating core becomes a module if every fixed vertex has a uniform shore color. For q=4 this collective term is still of order 2^(-a), so it cannot be included in the exponentially smaller remainder.
+
+Proof on the finite carrier: a specified pair of fixed vertices with identical color and identical external arrows is a module with probability q^(-1) 2^(-a+2). A single fixed exterior vertex with uniform color and arrows to all other fixed vertices in that same direction makes the rest of the board a module with probability (2/q)2^(-a+1)=q^(-1)2^(-a+2). The all-uniform color event has probability (2/q)^a. Pairwise intersections among the O(a²) local events have probability O_q(2^(-2a)): two different pair events constrain at least two independent external arrow bits from each vertex outside their union, whether disjoint or sharing one vertex; a pair event and one exterior vertex event give two such constraints from every vertex outside their union, including when the exterior vertex belongs to the pair; two exterior vertices likewise prescribe two such independent bits. Intersections with the all-uniform event are at most (2/q)^a O(2^(-a))=O(2^(-2a)). Bonferroni therefore gives the displayed leading union plus O_q(a^4 2^(-2a)).
+
+For all other fixed-only modules of size s>=3 their probability is q^(1-s) 2^(-s(a-s)), at most 4·2^(-s(a-s+2)). At s=a this is O(2^(-2a)); for 3<=s<=a-1 the exponent is at least 3(a-1), so summing at most 2^a subsets costs O(2^(-2a)). For all other modules containing the rotating core, write r for the number of exterior fixed vertices, 2<=r<=a-1. Their probability is (2/q)^r 2^(-r(a-r)) <= 2^(-r(a-r+1)). The endpoints r=2,a-1 give O(a²2^(-2a)); the interior 3<=r<=a-2 has exponent >=3(a-2), hence its entire sum is O(2^(-2a)). The two excluded endpoint mechanisms r=1 and r=a were already included. This proves the second-scale formula.
