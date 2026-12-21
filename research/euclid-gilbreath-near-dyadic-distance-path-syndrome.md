@@ -47,3 +47,19 @@ let checked=0;for(const M of [1,2,4,8,16])for(let c=1;c<=M;c++)for(let s=1;s<=8;
 
 if(checked!==15810)throw Error(checked);
 ```
+
+
+## Exact optimistic charge at Mersenne distances and all their dyadic scalings
+
+The **maximum** of the minimum unit charge over all s-bit source words is the covering radius of the restarted code. It is the optimistic charge available to a best-possible source, not a claim about the actual prime source.
+
+For j=M−1 and s≥1 write T=M+s−1=Mℓ+r, 0≤r<M. The radius is
+```text
+s,                                                       if M=1;
+(M−r) floor(ℓ/2) + r floor((ℓ+1)/2) + 1[r=0 and ℓ odd], if M≥2.
+```
+To see it, use Gauss's differentiated graph of parallel paths. Keeping duplicate direct edges as separate length-one paths, there are M paths and their edge lengths are ℓ or ℓ+1 with multiplicities M−r,r. Indeed report edge k lies on the path indexed by (k+1) mod M; if both boundary endpoints coincide with the two boundary marks, this indexes one of the direct copies. The smallest path option uses floor(length/2)−d edges, where d≥0 is its deficit from a balanced path; changing the option costs (length mod 2)+2d. The external parity can force the cheapest change, and either external parity is permitted. Interior patterns and the boundary parities are free except for the even boundary sum, since a source word is in bijection with its even-sum differentiated syndrome.
+
+If the minimum change cost is p, any two paths contribute at least p−1 total deficit, and if one of the two has even length they contribute at least p. So the overall radius is at most the balanced sum, or that sum plus one if all lengths are odd. Balanced paths and the hard external parity attain the formula. When M=1 there is one path with no cycle and the all-one report is forced for one syndrome, giving radius s.
+
+More generally let Q be a power of two dividing M and take j=M−Q. The Lucas support of (1+X)^j is exactly 0,Q,2Q,…,M−Q, so the restarted problem splits into Q independent residue lanes. If lane a has s_a positive source sites, use the displayed radius with M replaced by M/Q and s by s_a, and sum; lanes with no source sites add zero. This gives the optimistic charge at every window length, not just an asymptotic half-rate. Direct XOR replay matched every M≤32, all dyadic Q dividing M, and 1≤s≤12.
