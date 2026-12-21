@@ -68,3 +68,14 @@ for(let k=3;k<=32;k++){
   if(k<5&&A.filter(x=>x.d>1).length!==(k===3?4:2))throw Error('small cases');
 }
 ```
+
+## Larger rectangular boards: completing the three-shadow tensor integrally
+
+[Hadamard's later three-shadow example](https://github.com/eliottcassidy2000/math/blob/9a5ff6117bf383d8d777ddf667b5f64633204574/research/hadamard-gilbreath-three-shadow-integral-trades.md) finds a genuine ambiguity when both shore alphabets have at least three levels. It writes the difference as Δ=FQ, where F=(x−1)(y−1)(x−y), and the allowed coordinate degrees of Q are ≤k−3 and ≤l−3. One cubic moment detects a single switch, but the following (k−2)(l−2) moments give a complete **integral** decoder:
+```
+M_(i+2,j+1)=Σ_{a,b} binom(a,i+2)binom(b,j+1) m(a,b),
+0≤i≤k−3, 0≤j≤l−3.
+```
+Indeed set u=x−1,v=y−1 and expand Q(1+u,1+v)=Σ q_(i,j)u^i v^j. For differences the displayed marked moment is q_(i,j)−q_(i+1,j−1). Hence q_(i,j) is recovered by adding the jump to an earlier-j entry, with out-of-range coefficients zero. The matrix is unipotent up to an ordering and has determinant 1. Given any integer array with the three required shadows, subtract its marks, decode the correction, and add it. The same inverse works over every residue ring without division. The number of integer linear marks is optimal on the unrestricted lattice by rank; it is not a lower bound on the realizable prime subfamily.
+
+One extra **weighted diagonal histogram** can also replace the mixed moments with a simple capacity condition. For slope s≥2 use P(z,z^s). If its value agrees for two boards with equal original shadows, Q(z,z^s)=0, because F(z,z^s) is nonzero. For l≥4 and k≥3 this extra histogram is injective precisely when s≥k−2 (among s≥2); if l=3 it is always injective. In fact the entire remaining lattice is F(y−x^s)R, with residual rank max(k−2−s,0)·max(l−3,0), since monic division in y and substitution give the new factor and coordinate degrees add exactly. In the injective case Q's coefficients land at distinct z exponents, and exact polynomial division recovers them integrally. For smaller slopes the one-switch moment can check a parity but is not a substitute for the accumulated moment register; the formal witness F(y−x^s) already evades the added shadow. All this is an exact polynomial tensor statement, not a primality or Gilbreath-wall conclusion.
