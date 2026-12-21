@@ -1,9 +1,9 @@
-# The second ordinary rung has order 648 and center C₂
+# The second ordinary rung has order 432 and center C₂
 
 Continue the [order-324 splitting](https://github.com/eliottcassidy2000/math/blob/b2764e61f91598885e2f60e579eded5e974660e6/research/euler-odd-prime-first-aut-rung-central-splitting.md) for the nine-vertex tournament. Write G=C₃ wr C₃. Then
     Aut(G) ≅ C₃ × (P ⋊ D),
     Aut²(G) ≅ C₂ × (P ⋊ N),
-where P is the exponent-three Heisenberg group of order 27, D is the independent diagonal sign group in GL₂(F₃) of order 4, and N is its monomial normalizer of order 8. Thus Aut²(G) has order 648 and center C₂. The center changes prime at the second step.
+where P is the exponent-three Heisenberg group of order 27, D is the independent diagonal sign group in GL₂(F₃) of order 4, and N is its monomial normalizer of order 8. Thus Aut²(G) has order 432 and center C₂. The center changes prime at the second step.
 
 ## Identifying the order-108 complement
 
