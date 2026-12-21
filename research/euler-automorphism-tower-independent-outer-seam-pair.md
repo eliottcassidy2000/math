@@ -1,0 +1,9 @@
+# Two independent outer seam involutions
+
+In the [ordinary repeated-rank state](./automorphism-tower-envelope-restores-active-gl5-exhaustion.md) F=G(U,M₁,C,j₁), write X for the named old X lift, z for its displacement vector in ker j₁, and w=j₁(X). The [invariant character](./euler-automorphism-tower-x-displacement-invariant-character.md) χ gives the [outer](./gauss-automorphism-tower-seam-character-is-outer.md) involution τ:f↦f w^χ(f).
+
+Take the [invisible coordinate involution](./euler-automorphism-tower-repeated-rank-kernel-maps.md) σ=(1,d₀), where d₀ sends X to X+z and fixes the other coordinates of C. It fixes M₁ and the active GL pointwise. If σ were conjugation by a, the active-GL centralizer would force a∈M₁, and fixing M₁ pointwise would force a∈Z(M₁). Write M₁=Z(H)^l⋊N, N=Aut(M)_C. Such an a projects to n∈Z(N), and acts on C by restriction of n. Each b' in the old UT₄(2) factor defines an inner automorphism c_(b') belonging to N, because the old marked order-four group is normal in that factor and the other marked parts commute with it. So n commutes with c_(b'), implying n(b')∈b'Z(M). In particular n fixes every commutator of elements in old UT₄(2) pointwise. As X belongs to that derived subgroup, n(X)=X. This contradicts the nonzero change v⊗X↦v⊗(X+z) made by σ for any nonzero v. Thus σ is outer.
+
+The two involutions commute, since σ fixes w and preserves χ (it changes only a tensor subgroup killed by χ). In the proof that τ is outer, the element g=(0,c_b) is sent to gw. Since σ fixes g and w, their product has the same effect and still fixes the active GL pointwise. The same old central-coset contradiction applies: any inner realization would send an involution b into bX·Z(M), all of whose elements have order four. Hence στ is outer as well.
+
+Therefore Out(F) contains C₂², and the affine-factor growth bound at this next actual step is at least 4|Z(F)|^(l−1), not just 2|Z(F)|^(l−1). This does not imply recurrence.
