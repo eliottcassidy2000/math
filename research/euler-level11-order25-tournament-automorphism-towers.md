@@ -1,6 +1,6 @@
 # Ordinary automorphism towers of the prime level-11 tournament sectors
 
-Use the [vertex-transitive classification at order 25](https://github.com/eliottcassidy2000/math/blob/840e8260ea76990bb6e6fcd3f4225e3bd4303bed/research/shannon-prime-p-square-cayley-sylow-unmarked-lift.md). Two branches have exact and sharply different outcomes. The eight elementary-abelian groups are not included in this note.
+Use the [vertex-transitive classification at order 25](https://github.com/eliottcassidy2000/math/blob/840e8260ea76990bb6e6fcd3f4225e3bd4303bed/research/shannon-prime-p-square-cayley-sylow-unmarked-lift.md). The three prime branches have distinct exact outcomes. The single decomposable vertex-transitive class is not treated here.
 
 For the cyclic branch, Aut(C₂₅)=C₂₀, Aut(C₂₀)=C₄×C₂ by elementary unit arithmetic. The group Aut(C₄×C₂) is D₈, so neither this third group nor D₈ is complete. Moreover Aut(D₈)≅D₈. Thus this never reaches a complete rung. The ladder is 25→20→8 (abelian)→8 (dihedral)→8 (dihedral), a repeated isomorphism type with a noninjective inner map.
 
@@ -8,4 +8,12 @@ For the exceptional branch, set V=F₅² and H=V⋊C₃, where the action is irr
 
 Apply the same argument again: V remains the characteristic Sylow-five subgroup of the order-1200 group and averaging over its order-48 complement kills the cocycles. The represented order-48 normalizer K is self-normalizing in GL₂(5). Indeed its order-three subgroup of field multipliers is the unique Sylow-three subgroup of K (the cyclic order-24 multiplication subgroup has index two), hence characteristic. A normalizer of K therefore normalizes that C₃, and so belongs to K. The group V⋊K is centerless since the action is faithful and has no common fixed vector. Thus every automorphism is inner, proving completeness.
 
-This gives two different dynamical outcomes among prime tournaments with the same level-11 point count: the cyclic marked group goes eventually into a repeating noncenterless isomorphism type, while the exceptional irreducible stabilizer goes directly to a complete next group. No Collatz equivalence or classification of the elementary tower is claimed here.
+This gives two different dynamical outcomes among prime tournaments with the same level-11 point count: the cyclic marked group goes eventually into a repeating noncenterless isomorphism type, while the exceptional irreducible stabilizer goes directly to a complete next group. No Collatz equivalence is claimed here.
+
+## The eight elementary boards reach S₅ × S₄ at rung three
+
+For the elementary branch the ladder is C₅² → GL₂(5) → S₅ × C₂² → S₅ × S₄, and the last group is complete. Its orders are 25 → 480 → 480 → 2880.
+
+Here G=GL₂(5) has center the scalar C₄ and G/Z≅S₅ (see [the ATLAS A₅ page](https://brauer.maths.qmul.ac.uk/Atlas/alt/A5/)). Its derived group is SL₂(5): besides the determinant upper bound, upper and lower elementary generators are commutators with a diagonal matrix scaling their off-diagonal entries by 2 or 3. Every automorphism of the quotient S₅ is inner, so inner automorphisms of G surject onto the quotient's automorphism group and give a complementary S₅. An automorphism inducing the identity on the quotient is necessarily g↦g·χ(g), with χ a homomorphism to the scalar group. All such χ are det(g)^j, j mod 4, and they all give automorphisms because on scalars they raise their argument to the odd power 1+2j and act bijectively on the quotient. Composition adds the two exponents plus twice their product, so these four maps form C₂². They commute with every inner map by quotient faithfulness of inner conjugations. Hence Aut(G)=S₅×C₂².
+
+In a direct product of a centerless group S₅ and a binary plane B, all possible mixing is Hom(S₅,B) from the sign to B. The full automorphism group is S₅×(B⋊GL₂(2))=S₅×S₄. The factors S₅ and S₄ are complete, centerless, nonisomorphic and directly indecomposable (each has a unique minimal normal subgroup and trivial centralizer of that subgroup). Automorphisms of their direct product must preserve each: commuting surjective projections of source factors onto a target give an internal direct product because the target's center is trivial. Thus the last rung is complete and is the first centerless one in this branch.
