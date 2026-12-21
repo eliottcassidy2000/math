@@ -40,3 +40,23 @@ if(w.length!==15||w[0]!==1853)throw Error("joint wheel");
 ```
 
 The complete witness bank at five sites does not prove actual whole-family realization at seven or more sites, and makes no claim on the wall beginning at 2.
+
+## Shared phase through prime 19
+
+The same slope also works with the stricter shared phase **4686533 mod 9699690**, covering all primes through 19. The new starts in seam order are
+`1275345923, 24787394483, 16513558913, 38919842813`.
+The first is unchanged; the other three are independent consecutive-prime witnesses. This gives existence at a stricter wheel, not a claim that 19 is the largest possible shared prime.
+
+```js
+const roots=[1275345923,24787394483,16513558913,38919842813];
+const offsets=[[0,18,38,54,74],[0,20,38,54,74],[0,20,36,54,74],[0,20,36,56,74]];
+function prime(n){if(n<2)return false;for(let j=2;j*j<=n;j++)if(n%j===0)return false;return true;}
+roots.forEach((P,h)=>{
+ if(P%9699690!==4686533)throw Error("phase");
+ const got=Array.from({length:75},(_,j)=>j).filter(j=>prime(P+j));
+ if(got.join()!==offsets[h].join())throw Error("adjacency");
+ let row=got.map(x=>x/2);
+ for(let d=0;d<3;d++)row=row.slice(1).map((x,j)=>Math.abs(x-row[j]));
+ if(row.join("")!==["10","01","10","01"][h])throw Error("literal output");
+});
+```
