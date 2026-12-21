@@ -1,0 +1,23 @@
+# All reduced lamplighter rail kernels need at most two relative relators
+
+[Kite's duplicate-prime-rail calculation](https://github.com/eliottcassidy2000/abstract-structures/blob/65d8c0d07edf4208f0342bf1765bbba46aba40c8/abstract-concepts/halting-affine-duplicate-rails-exact-second-rung.md) gives exactly two relators for several primitive marks in a single prime field together with the dyadic rail. The same bound holds for **arbitrarily many fields and marks, even infinitely many**, and one can say exactly what breaks it: nilpotent thickness, not the number of marks.
+
+## Exact classification of reduced kernels
+
+Set R=Z[X,X^-1]. In the integral lamplighter R⋊Z a translation relator f kills its Laurent ideal (f), because conjugation by the shift multiplies by X. Thus forcing a marked quotient that keeps the shift infinite requires precisely as many relative relators as ideal generators of its translation kernel I. The translation kernel of any joint list of evaluations into fields, or into a mix of fields and torsion-free evaluation rings such as Z[1/2], is radical, since it is an intersection of prime ideals. No claim of surjectivity onto an infinite product is needed; take the actual image.
+
+For a proper radical ideal I of R one has the following exhaustive cases:
+
+* I=0: zero relative relators.
+* I≠0 and every minimal prime has height one: exactly one relative relator.
+* A maximal ideal occurs as a minimal prime of I: exactly two relative relators.
+
+Here is a direct proof of the last two cases. The Laurent ring is a Noetherian UFD of dimension two. Every height-one component is principal, and their intersection is (g), with g the product of their distinct prime generators; set g=1 if none. Every remaining minimal prime is maximal and does not contain g: otherwise it contains a height-one component. These finitely many maximal components are pairwise comaximal and are individually comaximal with (g). They all have positive characteristic. Indeed a zero-characteristic field quotient with a transcendental image of X would require Z[X,X^-1] itself to be a field. In the algebraic case the images of X and X^-1 are both integral over some Z[1/N] after clearing denominators. A field integral over Z[1/N] would force Z[1/N] to be a field, impossible. In positive characteristic the maximal ideals have form (p,f) with f irreducible in F_p[X,X^-1].
+
+For each p, intersect all its finitely many maximal components by multiplying their distinct irreducible polynomials, giving J_p=(p,F_p). Put m equal to the product of the distinct p and lift the polynomial F whose reduction mod p is F_p; coefficients can be lifted by the ordinary CRT after clearing Laurent exponents. Then the intersection of all maximal components is J=(m,F), and the commutation of comaximal ideals gives I=(g)J=(gm,gF). Localizing at one maximal minimal component kills every other component and makes g a unit; the resulting ideal is that regular local ring's maximal ideal, requiring two generators. Equivalently, since no factor of m divides F as a Laurent polynomial, any single global generator would divide g, but g is nonzero at each of the isolated maximal components. If there are no maximal minimal components, I=(g) and one relator suffices. This proves the dichotomy and gives explicit generators whenever the irredundant components are supplied. It does not assert they can be computed from an arbitrary enumeration of marks.
+
+## The exact failure after adding thickness
+
+Let p be a prime and M=(p,X−1); take I=M^s for s≥1. Then exactly s+1 relative relators are needed. The monomials p^(s−j)(X−1)^j, 0≤j≤s, generate I. In the regular local ring R_M their images are independent in M^s/M^(s+1), the degree-s homogeneous part of F_p[U,V]. Thus any relative relator set has at least s+1 members even if it uses completely different words on the two supplied names. The ring R/M^s is finite (p^s=0, X−1 nilpotent, and finitely many powers suffice); hence this works with a finite translation group and infinite shift. The clock heights of these nonreduced examples are not determined here.
+
+The archive comparison is exact: [simultaneous rooted CRT](https://github.com/eliottcassidy2000/math/blob/14ab1806f9a8ad62e9bddb70fab6b3e6b6d520e8/05-knowledge/results/heraclitus_tournament_rooted_crt_linear_middle_20261211.md) governs how many independent reduced reads can be glued while keeping one carrier; the relative presentation observes how thick their joint kernel is. Distinct reduced marks, including duplicate affine factors, do not by themselves create higher relator cost. This is not a uniformly effective finite-presentation or finite-table halting compiler.
