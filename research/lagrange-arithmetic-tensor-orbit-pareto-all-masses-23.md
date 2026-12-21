@@ -1,10 +1,26 @@
 # Exact all-mass orbit frontier on the 23-clock
 
-**PROVED**, in the finite norm-register model (two masses by finite exact interval tests). This extends [Weil's all-mass seven-clock](https://github.com/eliottcassidy2000/math/blob/e368af5fc44ac310f65f83c41317b34dd1ebdbcb/research/weil-seven-clock-orbit-pareto-all-masses.md), the [index-two two-site frontier](https://github.com/eliottcassidy2000/math/blob/2f0114eb04e423725d75d8de18e3f8c876369bfe/research/cauchy-arithmetic-tensor-index-two-exact-leakage-frontier.md), and the [one-outlier curvature analysis](https://github.com/eliottcassidy2000/math/blob/940c92a3a1fadb337b05568924d504c97983a5bb/research/euclid-arithmetic-tensor-one-outlier-orbit-frontier-curvature.md). The [named-cusp spectral read card](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/divisor-cusp-finite-fourier-low-pass-read.md) provides the contrasting readout: here both named omissions must survive.
+**PROVED**, in the finite norm-register model. The uniform strengthening below needs no small-mass enumeration for the Pareto frontier. This extends [Weil's all-mass seven-clock](https://github.com/eliottcassidy2000/math/blob/e368af5fc44ac310f65f83c41317b34dd1ebdbcb/research/weil-seven-clock-orbit-pareto-all-masses.md), the [index-two two-site frontier](https://github.com/eliottcassidy2000/math/blob/2f0114eb04e423725d75d8de18e3f8c876369bfe/research/cauchy-arithmetic-tensor-index-two-exact-leakage-frontier.md), and the [one-outlier curvature analysis](https://github.com/eliottcassidy2000/math/blob/940c92a3a1fadb337b05568924d504c97983a5bb/research/euclid-arithmetic-tensor-one-outlier-orbit-frontier-curvature.md). The [named-cusp spectral read card](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/divisor-cusp-finite-fourier-low-pass-read.md) provides the contrasting readout: here both named omissions must survive.
 
 Let p≡3 mod 4 be prime, with ord_p(2)=(p−1)/2. Use the two doubling orbits, omitting +1 and −2, respectively. For every qualifying p≥23 and m≥5, every split defect of mass m on at least three sites is strictly worse in **both** orbit budgets than the same balanced one-outlier test: (m−1)δ₀+δ_d, where d is nearest p/3. Consequently the full Pareto frontier consists of one-outlier distances (p+1)/4,…,(p−1)/2. On p=23 specifically the identical six distances 6,…,11 give the exact full frontier at *every* integer mass m≥2. However equal weights change their winner from distance 6 at m=2,…,8 to the interior distance **7** for every m≥9.
 
-## Simultaneous domination, not scalar optimization
+## Uniform strengthening: every one-outlier beats every multisite defect
+
+This removes the small-mass replay from the proof of the frontier. For every qualifying prime p≥11 and **every** mass m≥3, every one-outlier at any nonzero distance has smaller leakage in both orbits than every defect with at least three occupied sites. In fact the argument applies to any two marked omissions, one per orbit (the distance frontier then depends on those marks).
+
+Let b=(p−3)/2 be the number of good characters in either orbit. The average squared-modulus deficiency in the multisite case is at least
+```
+(2P/m²) (p−4)/(p−3) ≥ (7/8)(4m−6)/m²
+```
+by the pair expansion above and p≥11. For m≥3 this is strictly greater than 1−(1−1/m)^3: after multiplying by m³ the difference is (1/2)m²−(3/8)m−1>0. (If some Fourier coefficient is zero, the leakage comparison is automatic.) Jensen's inequality for −log then gives each budget strictly greater than (3b/2)log(m/(m−1)).
+
+By contrast, a one-outlier's full-orbit budget before omitting anything equals
+```
+(1/2) log(m^p / ((m−1)^p+1)) < (p/2)log(m/(m−1)).
+```
+Indeed the full orbit represents each nontrivial character pair {χ,χ⁻¹} once, multiplication by a nonzero distance permutes the pairs, and the product over all p characters is ((m−1)^p+1)/m^p. The trivial modulus is 1. Removing one nonnegative term only lowers this budget. Since 3b>p for p≥11, the Jensen lower bound is strictly above the entire full-orbit budget of any pair. This proves simultaneous domination without finding a balanced distance or auditing small masses. At p=7 use [Weil's separate result](https://github.com/eliottcassidy2000/math/blob/e368af5fc44ac310f65f83c41317b34dd1ebdbcb/research/weil-seven-clock-orbit-pareto-all-masses.md) for the 1:2 marks.
+
+## Earlier mass-five bound (retained for comparison)
 
 For an orbit J let w_J(s)=Σ_good (1−Re χ(s)). The full orbit is a transversal of the pairs {k,−k}; for s≠0 it gives p/2. Thus w_J≥p/2−2. For any integral masses on at least three sites, let P=Σ_{x<y} n_x n_y≥2m−3. Expansion of the squared modulus and −log u ≥(1−u²)/2 give leakage at least (2m−3)(p/2−2)/m² *in each orbit*.
 
