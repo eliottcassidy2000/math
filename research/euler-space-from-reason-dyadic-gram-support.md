@@ -1,0 +1,11 @@
+# A dyadic Gram defect hidden from every proper point subset
+
+In [Space From Reason Alone](https://hexagonmath.org/pdf/2612.05419v1), formalization §§3–9 and 29, comparisons use distinct dyadic share lists with three distinct label representatives. Here is a family in that exact domain with no global drawing, even though every proper label restriction has a drawing for all nesting depths.
+
+Take n=2^h, h≥2. On H={Σx_i=0}, set Q(x)=||x||²−α(v·x)², with v=(1,…,1,−1,…,−1)/√n and 1<α<(n−1)/(n−2). The two halves have equal size. The squared norm of the projection of v onto the coordinate hyperplane omitting any one label, inside H, is (n−2)/(n−1): the removed coordinate functional has norm √((n−1)/n), and its value on v is ±1/√n. Hence Q restricted there is positive definite. Declaring all comparison answers by the difference of the two Q-squares gives an honest Euclidean completion on each proper label set, not just compatibility on the individual labels.
+
+Let A and B be the uniform averages on the two halves, and M their midpoint. Their depths are h−1,h−1,h. At A compare M with B, choosing different representatives for A and M from the first half and a representative for B from the second. Now Q(B−A)<0 and Q(M−A)=Q(B−A)/4, so the record says B is strictly nearer than M. Every Euclidean drawing has the reverse weak inequality, because M is the midpoint. This is a single permissible answer with no Euclidean completion.
+
+The exact depth for a negative *displacement* is h−1: two depth-d lists use at most 2^(d+1) labels, and a negative displacement needs all n; the two half averages attain the lower bound. The explicit comparison uses one further level. This does not assert that h is the minimum depth at which a joint inconsistent record may be found.
+
+This complements the [spectral-margin and address-height tests](https://github.com/eliottcassidy2000/math/blob/ebaab2ac6e104aa8002df435e33e98dca2f1c0f9/research/space-from-reason-ordinal-dyadic-gram-depth.md): proper-support realizability survives unlimited depth, while a full-support witness is finite. It is the affine counterpart of the [all-proper principal-minor sphere family](https://github.com/eliottcassidy2000/math/blob/2b7be63af07978bd6dc3756667bd7801d3195827/research/euler-feynman-sphere-all-proper-minors-pass.md).
