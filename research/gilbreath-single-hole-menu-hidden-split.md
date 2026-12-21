@@ -1,0 +1,9 @@
+# Every asymmetric single-hole interval has a hidden two-output split
+
+For a finite menu S, independent inputs a,b,c in S give output pair (|a-b|,|b-c|). Let A_d be the support of middle values incident to an edge of distance d (and A_0=S). The output pair (d,e) is possible iff A_d intersects A_e. The [initial census](https://github.com/eliottcassidy2000/math/blob/a06a1ef1d71f6e65adb282537e0871d59c3475c5/research/hadamard-gilbreath-antichain-seam-replay.js) included the hidden split {1,2,4}.
+
+For every D>=3 and 0<j<D, let S={0,...,D} minus {j}. The two-output language is a full Cartesian product iff 2j != D. Moreover in that case it is a genuinely hidden split: no fixed middle value works for all output pairs.
+
+Proof. If 2j=D, then d=j is attained (e.g. 1 and j+1), but no endpoint belongs to A_j. Since A_D={0,D}, the output (D,j) is impossible. Otherwise, all d from 0 through D touch an endpoint: 0 is available in A_d unless d=j, and D belongs unless d=D-j. Therefore only the pair of distances (j,D-j), in either order, might lack a common endpoint. The middle value D-j works for both via its distances to D and to 0. Neither endpoint is universal, and every interior value fails for distance D, proving hiddenness.
+
+This split is sharp in length: for any nontrivial uniform menu; if d is an attained nonzero distance strictly below D, the output triple (D,d,D) is impossible. The first and last diameter steps force both interior input vertices to be endpoints, where distances are only 0 and D. For the one-hole family all pair projections of this triple nevertheless pass: adjacent pairs by the theorem, and the two nonadjacent D's by repeating the endpoints with unspecified central distance. This is a concrete three-output obstruction to iterating pairwise semantic splits. The exact cut should always be evaluated against the entire prefix/suffix languages, not against their one-letter marginals. No statement about actual prime gaps is used.
