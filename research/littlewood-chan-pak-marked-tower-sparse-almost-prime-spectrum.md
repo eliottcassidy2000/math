@@ -1,6 +1,6 @@
 # The three-register Chan–Pak tower misses almost all primes
 
-**Result.** Starting from a singleton, use the previously verified marked operations B, C and D (arbitrary positive words). For every fixed (jge1), the number of distinct output counts (hle X) having at most (j) prime factors, with multiplicity, is (O_j(X^{99/100})). In particular the tower produces a relative density zero subset of the primes, although the very same tower realizes every admissible residue class modulo every fixed modulus. This is an obstruction to a proof using only these three moves, **not** an obstruction to other tournament constructions.
+**Result.** Starting from a singleton, use the previously verified marked operations B, C and D (arbitrary positive words). For every fixed `j ≥ 1`, the number of distinct output counts `h ≤ X` having at most `j` prime factors, with multiplicity, is `O_j(X^(99/100))`. In particular the tower produces a relative density zero subset of the primes, although the very same tower realizes every admissible residue class modulo every fixed modulus. This is an obstruction to a proof using only these three moves, **not** an obstruction to other tournament constructions.
 
 ## The content carried by the third register
 
