@@ -4,7 +4,7 @@
 
 ## Exact minimax recurrence
 
-The three disjoint state masks (a,b,c) track exact mismatch counts zero, one and two. An answer with fiber (F) sends them to
+The three disjoint state masks `a, b, c` track exact mismatch counts zero, one and two. An answer with fiber `F` sends them to
 [
  (a\cap F, (a\setminus F)\cup(b\cap F), (b\setminus F)\cup(c\cap F)).
 ]
