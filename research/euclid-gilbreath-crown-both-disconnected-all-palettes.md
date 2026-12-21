@@ -34,4 +34,12 @@ The main left simplex is independent over every field by the two-positive-lower-
 
 Take v≤w, since the multiplicative extra favors the smaller width. It suffices to test v=0, v=1 when available, and v=floor(L/2). Indeed if v≥2 and w≥v+2, shifting one unit to v strictly improves the objective: for n=v+1≥3 the needed ratio inequality reduces to T(n)/(n+m−1)>q−2, and already T(3)/(m+2)=m(m+1)/6>m−2. Thus higher palettes can delay the first balancing step, but they leave no other interior maximizer.
 
+For L≥5 there are only **two** possible maximizing shapes: v=0 and v=floor(L/2). In fact v=2 strictly beats v=1 when L≥5: expanding the ratio reduces it to (L−1)m/2>m+c, where c=q−2≤m−2. Moreover, there is a **single switch** from v=0 to balanced (allowing at most one tie). To see this, divide the balanced objective by T(L), writing the ratio as B_L. On the step 2n→2n+1 its multiplier is
+`[T(n+1)/T(n)]/[T(2n+1)/T(2n)]>1`.
+On 2n+1→2n+2 the multiplier compares `(T(n+1)+c)/(T(n)+c)` with `T(2n+2)/T(2n+1)`; the first is larger iff T(n)>c, automatic for n≥1. Thus B_L increases strictly from L=2 onward. The boundary against the v=0 objective is B_L=q−1.
+
+For L≤4 test v=0,1,floor(L/2) directly. The v=1-to-v=0 comparison is controlled just by the sign of L−(q−1); the v=2-to-v=1 comparison at L=4 is controlled by the sign of m−2c. This makes the small ties explicit.
+
+[Cauchy's independent all-palette proof](https://github.com/eliottcassidy2000/math/blob/7922045b8872d73238f35caeec8ff45896056a1e/research/cauchy-gilbreath-crown-both-disconnected-arbitrary-palette.md) uses all the off-tree charges. Here the saturated case uses only the distinction between zero and positive width loss: at zero loss the incidence matrix necessarily has all but one component on one shore pure.
+
 This result concerns finite colored inventory support and hidden ranks, not a consecutive-prime realization.
