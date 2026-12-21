@@ -1,4 +1,4 @@
-# The imaginary MRB prime-phase law has a smooth density
+# The signed MRB prime-phase law has a smooth planar density
 
 Take the same-frame random phase model of [the all-prime phase bank](https://github.com/eliottcassidy2000/math/blob/4de7a25883c64a76f678e6117d096eac98f5b77d/research/mrb-all-prime-phase-bank-nonlinear-gaussian-tail.md), with the prime 2 unmarked and $\theta_p=a\varepsilon_p$ on odd primes for fixed nonzero real $a$ and independent fair signs. In particular $a=4\pi$ matches its example. Let $Y=\operatorname{Im}D$. The archived decomposition is
 \[
@@ -8,7 +8,7 @@ Y=-a\log 2\sum_{p>2}\frac{\varepsilon_p}{p-1}+\operatorname{Im}R(a\varepsilon).
 \[
 |\mathbb E e^{itY}|\le C_a\exp\!\left(-c_a |t|/\log(2+|t|)\right).
 \]
-Thus $Y$ has a bounded smooth density with bounded derivatives of every order. This does not assert joint smoothness in the complex plane, irrationality of the untwisted constant, or continuity of any infinite Galois action.
+Thus $Y$ has a bounded smooth density with bounded derivatives of every order. The joint result is proved below. This does not assert irrationality of the untwisted constant, or continuity of any infinite Galois action.
 
 ## Condition on a prime prefix but keep the nonlinear coupling
 
@@ -41,3 +41,31 @@ All the tangent factors have modulus at most one. The formula follows first for 
 On $P<p\le2P$, the uniform first-prime estimate gives $|b_p|\gg_a P^{-1}$ for sufficiently large $P$. The prime number theorem supplies $\gg P/\log P$ primes in this interval. Using $\cos x\le e^{-c x^2}$ on $[-\pi/4,\pi/4]$ alone yields the stated bound uniformly in the prefix, and averaging preserves it. Each power of $|t|$ times the characteristic function is integrable, proving the assertions by Fourier inversion.
 
 The comparison with the [Gaussian homogenization route](https://hexagonmath.org/2612.05537v1) is precise here: keep the *named* linear factors, then pay for interaction in a multiplicative Walsh norm before averaging. A mere uniform nonlinear tail error is sufficient for weak Gaussian convergence but would not give this Fourier decay.
+
+## The joint law is smooth too: the real channel has a different prime scale
+
+One can retain a second axis, rather than only the scalar imaginary projection. The joint characteristic function of $(\operatorname{Re}D,\operatorname{Im}D)$ satisfies
+\[
+|\widehat\mu(t_R,t_I)| \le C_a\exp\!\left(-c_a\,L/\log(2+L)\right),
+\qquad L=\max(|t_I|,\sqrt{|t_R|}).
+\]
+In particular the full law has a smooth two-dimensional density, with bounded derivatives of every order. The real channel first appears at order $p^{-2}$, while the imaginary channel starts at $p^{-1}$. This is not the same scaling as the one-dimensional Gaussian tail limit.
+
+**The real singleton coefficient.** Keep the prefix up to $P\ge3$ fixed, let $p>P$, and let $b^R_p$ be the real singleton coefficient in the tail Walsh expansion. Put $\phi_{\rm head}(n)=a\sum_{3\le q\le P}\varepsilon_qv_q(n)/n$. The real coefficient from the $n$th complex exponential is $-g_n\sin(\phi_{\rm head}(n))\sin(av_p(n)/n)$ times the product of the other tail cosines (and the sign $(-1)^n$). Replace the two sines by their arguments, the other cosines by one, and $g_n$ by one. The pointwise error is $O_a(v_p(n)(\log n)^2/n^3)$: the root factor differs by $O(\log n/n)$, and all trigonometric corrections are bounded using the total sum of absolute phases $O_a(\log n/n)$. Summing on multiples of $p^k$, $k\ge1$, makes the error $O_a((\log p)^2/p^3)$, uniformly in the prefix. The leading coefficient is explicit because for distinct odd primes
+\[
+\sum_{n\ge1}(-1)^n v_p(n)v_q(n)/n^2
+ =-\eta(2)/[(p^2-1)(q^2-1)],
+ \qquad \eta(2)=\sum_{m\ge1}(-1)^{m-1}/m^2 .
+\]
+So
+\[
+ b^R_p=\frac{c_R}{p^2-1}+O_a((\log p)^2/p^3),\qquad
+ c_R=a^2\eta(2)\sum_{3\le q\le P}\frac{\varepsilon_q}{q^2-1}.
+\]
+There is uniform lower separation from zero: the $q=3$ term has magnitude $1/8$, while the sum over all odd integers at least five of $1/(q^2-1)$ is $1/8$ by telescoping, and the prime sum misses at least the composite $q=9$ of weight $1/80$. Hence $|c_R|\ge a^2\eta(2)/80$ across every fixed prefix.
+
+**Two separated prime bands.** Now take $P=A_a L$ with a sufficiently large fixed multiplier. The mixed Walsh norm for the joint direction is $O_a((|t_R|+|t_I|)/P^2)=O_a(1)$, by the same estimate as above (the bound applies to the full complex coefficients). Its real linear angles $t_I b_p+t_R b^R_p$ are uniformly at most $\pi/4$ in magnitude. For $p=Py$ with $1\le y\le2$, these angles equal
+\[
+ U/y+V/y^2+o_a(1),\qquad U=-a\log 2\,t_I/P,\quad V=c_R t_R/P^2,
+\]
+uniformly in signs and frequencies as $L\to\infty$. At least one of $|U|,|V|$ has a fixed positive lower bound by the definition of $L$ and the separation of $c_R$. Thus on one of $y\in[1,5/4]$ or $y\in[7/4,2]$ the main angle has modulus bounded below: if it were small at a point in both intervals, the two values of $Uy+V$ would bound both $U$ and $V$ by a fixed multiple of that small threshold. Each band contains $\gg P/\log P$ primes. The conditional cosine product therefore decays exponentially on that scale. The multiplicative Walsh factor is only bounded, so averaging gives the joint bound. Two-dimensional Fourier inversion proves the density assertion.
