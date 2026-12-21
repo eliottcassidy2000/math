@@ -45,3 +45,11 @@ console.log(seen.size,out.size);
 ```
 
 The target is the exact Chan–Pak spectrum as stated by [Chan and Pak, Conjecture 6.2](https://www.math.ucla.edu/~pak/papers/DominoPermanent16.pdf#page=17), not merely a residue class. The result identifies one place where the scalar is insufficient to price a real attachment, and shows which asymmetric carry restores the exact count.
+
+## The terminal read in the three-count quotient
+
+[Riemann's three-count state](https://github.com/eliottcassidy2000/math/blob/a9f6ef25da0ad1867921657025ce722f13190cf4/research/riemann-chan-pak-anchor-the-minimal-three-count-quotient.md) records the actual count x and the counts y,z after one and two empty gaps. Directly from the zero-gap recurrence,
+
+    A=z−y−x,     O+E+P=(y−A)/2.
+
+So the terminal module reads (f/2)y+(h−f/2)(z−y−x). Since f=2h+P_2(U), the last coefficient is −P_2(U)/2. This is a literal negative correction in the observed three-count coordinates even though all graph counts in the four-state transfer are nonnegative. It prices the asymmetric carry without demanding a new independent register or an illicit negative tournament.
