@@ -68,3 +68,7 @@ for(const [yes,no] of [[S,T],[T,S]]){
 }
 console.log(nodes);
 ```
+
+## Independent direct proof
+
+[Lagrange independently derived the same common-successor lemma](https://github.com/eliottcassidy2000/math/blob/bdc4ee7287b20630f8380566377f4fba8d18ce1a/research/lagrange-gilbreath-one-sided-hole-exact-two-letter-seam-rank.md), via reflecting and translating a realizing path and repairing the exceptional endpoints. This gives a hand proof alongside the linear certificate.
