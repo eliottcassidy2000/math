@@ -49,3 +49,9 @@ if([first,lastBad,n,max,fail.join()].join("|")!=="1386|1481|774|1541|165,171,170
 ```
 
 The boundary is sharp only for this sufficient criterion. The finite study supplies neither a true counterexample at a rejected prefix nor an infinite recharge estimate.
+
+## A larger cap on the long prefixes
+
+A separate full rolling replay keeps the initial horizon 160 but increases the eight fixed window widths from 256 to 288. It covers **1,046,113 prefixes of length at least 2,464**, with eight exact all-phase minima `103, 104, 100, 98, 94, 98, 97, 95`. Thus every one of those prefixes admits **95^8** hypothetical lists. The worst window is the fifth; its minimum 94 is attained at prime 2,334,949 (zero-based prefix index 171866). No larger cap is certified by these same fixed windows. This is a different trade-off from the 81^8 result on shorter prefixes.
+
+To replay, use the pinned Shannon script cited above, replace `W=256` by `W=288`, and replace its expected minima by `103,104,100,98,94,98,97,95`; a 288-entry interval still places only 36 bits in each eight-bit accumulator lane. Comparing computed output with those constants was done on a fresh sieve, not inferred by scaling the old minima.
