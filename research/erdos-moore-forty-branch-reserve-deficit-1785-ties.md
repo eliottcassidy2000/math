@@ -1,0 +1,19 @@
+# A four-child reserve deficit gives 1,785 depth-six ties
+
+Conditional on a degree-57 Moore graph, the [averaged fifth-moment method](https://github.com/eliottcassidy2000/math/blob/29e46292d0e432950b85c2b71fbc105fd8e7d1fc/research/erdos-moore-fifth-moment-1789-depth-six-ties.md) with **40** branches gives at most **772 pins**. Matching outside one reserved branch can miss at most four pins. Spend one additional tie per potentially affected center, instead of requiring the reserve to remain empty. The result is at most **1,785 positive ties at depth six**, 55 above 1,730.
+
+## Fifth-moment and matching arithmetic
+
+There are 2240 leaves in a 40-branch bank. Apply the fifth-moment formula with t=40 and use the nonnegative polynomial (x+8)(500x²+717x−5519)². Its mean trace divided by its value at 7 is exactly 3351700172672372505600/4341191500800000000, strictly between 772 and 773. Thus some bank has a determining pin set of size at most 772. This is the same calculation as for 39 branches: the fifth trace of all leaves is 530893440, a five-cycle uses five distinct branches, the average multiplier is (40)_5/(57)_5, and the branch-constant eigenvalues are 39 and −1 (39 times).
+
+Keep one of 17 outside branches in reserve. For a set of w pins and b available outside branches, the [spectral matching estimate](https://github.com/eliottcassidy2000/math/blob/b60a6e37fc9e1014f86e1c052f6be4d2984892ea/research/nemenyi-moore-39-shore-spectral-matching-1826-ties.md) gives a neighbor count at least
+    b²w / (225/4 + (40b−225/4)w/2240).
+For b=16 this lower bound exceeds w−5 at every integer w≤772 (w≤5 is immediate, and the positive difference on [5,772] follows from concavity of the bound minus w, checking endpoints). Hence no Hall deficit exceeds four. For b=17 the bound is at least w throughout w≤772, so a full matching exists. Begin with a maximum matching without the reserve and augment in the full incidence graph until all pins are matched. The vertices already matched on the outside side stay matched during augmentation, so at most four reserve vertices are used in the final matching.
+
+## Turn the deficit into at most four additional ties
+
+Reparent the matched children as in the 39-branch construction. The tree has at most 3249−(2240−772)=1781 edges, and the deleted-label projector is still injective, so the projected edges span the full +7 affine kernel. Leaf cuts pass the same root and original-parent check. To describe center cuts directly, write S for a descendant side. If the cut were forced to vanish, some vector y congruent to its indicator modulo the deleted-coordinate span would satisfy (7I−A+J/65)y=0. The root equation gives sum y=65 because the only first-layer label in S is its center. If that center is outside the selected bank, evaluate at another outside center: it has no neighbor in the support, contradicting the rank equation. If the center is selected and has no imported reserve child, make the same check at the reserve center. Only selected centers receiving a reserve leaf can be exceptions, at most four.
+
+Choose a rational flow avoiding the zero cut sums on every cut that is not identically zero. For nonzero cuts orient by this flow and use its absolute weights to force the sum of squared relation errors to vanish. For any zero cut, use its projected edge relation in **both** orientations instead: with the same common displacement, adding the two equations cancels the linear terms and forces that relation individually. This costs one extra tie per zero cut, hence at most four. Every comparison still has denominator 64 because the edge relations have mass 63 in either orientation.
+
+Thus 1781+4=1785 ties suffice. The construction does not settle whether 1730 can be attained at depth six or whether a degree-57 Moore graph exists.
