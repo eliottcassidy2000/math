@@ -18,7 +18,7 @@ h_i ≤ l_i + 2 floor((S−sum l)/2).
 ```
 Intersect with the current branch bounds. Apply the same parity interval gluing through the exact old edge (no new phase choices). If all bottom upper bounds are ≤1 we certify the whole cell. Otherwise divide one interval at its parity midpoint, intersect both children with the same simplex, and repeat. At a singleton the old-edge recurrence is exact. The proof tree never silently discards a feasible lift or invents an independent cap per overlap.
 
-The plain global phase hull certifies every early prefix after n=73. Exactly 18 residual prefixes between 45 and 73 are resolved using simplex branching; for example n=73 needs just 15 branch visits and n=59 needs 8609. (The plain hull is deliberately weaker than an independent exact composition replay.) All these computations use only the endpoint span and the old edge.
+The plain global phase hull certifies every early prefix after n=73. Exactly 15 residual prefixes between 45 and 73 are resolved using simplex branching; for example n=73 needs just 15 branch visits and n=59 needs 8609. (The plain hull is deliberately weaker than an independent exact composition replay.) All these computations use only the endpoint span and the old edge.
 
 The later block compiler replaces the whole simplex by its uniform coordinate cap G=S−7, since the other seven positive gaps cost at least seven. It computes the same cap-independent tropical charges as before, and accepts when min d_i≥S−8. It certifies every prefix after n=217, so the early exact simplex certificates and the later block certificates overlap. The maximal endpoint span anywhere in this panel is 195, bigger than the old common cap 81: the proof is not merely rerouting the original cap-81 theorem.
 
