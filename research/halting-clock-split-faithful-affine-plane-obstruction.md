@@ -1,0 +1,23 @@
+# Faithful split planes cannot supply a two-mark finite-height halt
+
+A centerless **faithful affine** virtually abelian group of Hirsch rank two with split rational holonomy has the following dichotomy. If the two sign characters coincide it needs at least three generators. If they differ, its ordinary canonical automorphism tower is strict at every finite rung. This closes the split-plane alternative singled out in [Euler's faithful-affine rank-three reduction](https://github.com/eliottcassidy2000/math/blob/74e67aab8ecf6510d96b453630190f988bdc6e17/research/euler-rank-three-irreducible-affine-no-infinite-quotient.md). Together with the [irreducible-plane obstruction](https://github.com/eliottcassidy2000/math/blob/5e4d3c264b17de28ec5415e3138e9ea4f98c8eb2/research/halting-clock-rank-three-irreducible-plane-obstruction.md), there is **no fixed-baseline rank-(3,2) two-mark construction of finite ordinary height whose halted groups are faithful affine**. A finite normal radical in the halted group is not covered by the argument below.
+
+## Distinct signs give a permanent supply of new translations
+
+Write the faithful group as G⊂Aff(V) over Q, with full translation lattice A and finite holonomy F. Centerlessness says V^F=0. The translation subgroup is characteristic: it is the set of elements with finite conjugacy class, since conjugating a nontrivial linear part by lattice translations makes infinitely many distinct elements, whereas translations have finite holonomy orbits.
+
+Every automorphism is an affine conjugation. Its restriction to A extends to a rational linear U and determines its conjugation on F. After comparing with U, the discrepancy in the translation coordinates is a rational cocycle of the finite group F, hence principal by averaging. The centralizer of G in Aff(V) is trivial: centralizing A forces a translation, and centralizing F forces that translation to be zero. Thus the actual automorphism group identifies with the affine normalizer, with the canonical map corresponding to inclusion. The new translation lattice is exactly
+```
+A⁺ = {v∈V : (f−1)v∈A for every f∈F}.
+```
+It contains A with finite index because there is no common fixed vector. This formula does not require the affine extension to split.
+
+Distinct split nontrivial signs give F=C₂² acting on two rational lines. Its integral linear normalizer fixes the scalar −I and may swap the other two involutions. The kernel centralizing F acts by signs on each primitive axis lattice, hence is just F. The next holonomy is therefore F or the signed-dihedral group D₈ of order eight. If F becomes D₈, its integral linear normalizer is still a 2-group: the rational centralizer is scalar (a reflection gives the two axes and the quarter-turn couples them), so the integral centralizer is just ±I, and Aut(D₈) has order eight (the order-four generator has two choices and a reflection has four). Moreover the next holonomy contains D₈, so the possibilities are D₈ or a group of order 16. The latter cannot occur faithfully in GL₂(Q): any finite subgroup is conjugate over R to a subgroup of O(2) by averaging the Euclidean form, so a group of order 16 is cyclic or dihedral and has an element of order at least eight; its primitive root has degree four over Q, too large for dimension two. Thus the holonomy forever remains a 2-group of the indicated types.
+
+At each stage a finite 2-group acting on the nonzero binary space A/2A has a nonzero fixed vector: the even-sized orbits leave an even number of singleton orbits, including zero. Lift a nonzero fixed vector to w and use v=w/2. It lies in A⁺ but not A, and so supplies a genuine new outer translation. Applying the faithful affine description again to the next normalizer proves strictness at every finite rung.
+
+## Equal signs, and the compiler consequence
+
+If the signs coincide, F is scalar C₂. A lift of −I is an involution, and shifting the origin to its fixed point gives G≅A⋊C₂. Its abelianization is (A/2A)×C₂≅C₂³, which forbids two marks. Thus every two-mark faithful affine halted seed of rank two that completes at finite height must have an irreducible rational plane. By fixed-baseline marked isolation, late halted seeds are quotients of the nonhalting one. If its rank were three, the rank-one kernel and irreducible quotient plane give the forbidden invariant line plus plane.
+
+This proof uses the same full translation lattice before and after affine comparison, so no rational basis change hides the half-step. The binary fixed vector produces a fresh carry at *each* rung. It is an exact dyadic quotient test and common-lift obstruction, not an argument about the reducible plane after forgetting its finite normal radical.
