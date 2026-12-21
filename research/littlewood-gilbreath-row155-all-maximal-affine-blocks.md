@@ -48,3 +48,20 @@ if(tally[2]!==2835||tally[12]!==675||F.size!==3105||
    [...F.values()].filter(x=>x===2).length!==405||
    hist["9:36"]!==405||hist["10:42"]!==2700)throw Error("census");
 ```
+
+## Maximum flats cannot touch the forced favorable cuts
+
+In either live pairing type, the four A-circuit words 2,3,4,5 (signature 1) can pair only within A, since signatures 1 XOR 2=3 and 1 XOR 12=13 do not occur. Thus every mask in any maximum flat splits A exactly 2|2. [Nemenyi's ceiling score](https://github.com/eliottcassidy2000/math/blob/2e74f6d55049118c853c7395366736ab73853be7/research/nemenyi-gilbreath-row155-uniform-ceiling-forced-cut-inventory.md) is therefore zero on all 3,105 flats. In particular the 436 positive-score masks (at least 432 required at distance 2240) are unreachable by any of the 663,795 maximum-half trades. This does not restrict smaller trades.
+
+To verify the broader coverage count, retain the first B for each id in the above replay in an array named flats, and append:
+```js
+let covered=0, missingNeutral=0, missingNonneutral=0;
+for(let m=0;m<32768;m++){
+ const bits=W.map(x=>par(m&x));if(bits.reduce((a,b)=>a+b,0)!==10)continue;
+ const a=[2,3,4,5],b=[0,6,8,10,13,14,18,19];
+ const score=a.reduce((s,i)=>s+b.reduce((t,j)=>t+(bits[i]^bits[j]),0),0)-16;
+ if(flats.some(B=>B.every(x=>par(x&m)===1))){if(score)throw Error("score");covered++;}
+ else if(score)missingNonneutral++;else missingNeutral++;
+}
+if([covered,missingNeutral,missingNonneutral].join()!=="4020,1542,442")throw Error("coverage");
+```
