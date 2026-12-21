@@ -71,3 +71,17 @@ if(JSON.stringify(hit)!=="[[0,0,0,0],[13,13,0,0],[214,38,12,12],[1570,72,87,17]]
  types.get("19,29,37,43")!==6||types.get("29,37,59,67")!==7||
  types.get("59,71,89,109")!==4||types.size!==3)throw Error("census");
 ```
+
+## Sharp degree bound for any pure deletion interaction
+
+Let the nonnegative integer height f on k Boolean deletion sites be 0 or 1 on every proper mask, with full-mask height H>=2. Work in the multilinear Boolean polynomial algebra, so x_i²=x_i. Then exactly
+```
+f(f-1) = H(H-1) x_1...x_k.
+```
+If f has multilinear degree d, the left side has degree at most 2d and the right side has degree k. Thus **d>=ceil(k/2)**. This bound is sharp for arbitrary height tables: partition the sites into two nonempty parts of sizes floor(k/2),ceil(k/2) (k>=2), and add the products of the variables in the two parts. Each proper mask gives at most 1 and the full mask gives 2. No claim is made that such tables are all realizable by prime deletions.
+
+In particular the observed three-way tape with polynomial xz+yz has the **smallest possible degree**. More generally if k=2d and equality holds, the degree-k identity simplifies to
+```
+sum over unordered complementary d-subsets {A,A^c} of c_A c_(A^c) = H(H-1)/2,
+```
+where c_A are the degree-d height coefficients. Only complementary top-degree supports can contribute to the full monomial; every unordered pair is counted twice in f². This gives a necessary integral constraint on any putative extremal degree-d four- or higher-deletion witness. Note that this is a constraint on the exact height polynomial, not on its reduction modulo 2.
