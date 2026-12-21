@@ -1,6 +1,6 @@
 # Sharp 17 adaptive reads for three lies on nine cells
 
-On the [128 actual-prime parity states at depth 25](https://github.com/eliottcassidy2000/math/blob/cb39126bca1bf0be1dcb9aeedceac253ba51eecc/research/weil-gilbreath-depth25-full-chord-fibre-and-optimal-prefixes.md), three wrong reports can be corrected with **17 adaptive reads**, stopping by depth 27 and using only the first nine base cells and the descendants within that window. Both the report budget and base width are sharp with this row limit. [Lagrange's full-bank cut calculation](https://github.com/eliottcassidy2000/math/blob/365187ec35edd1d2918d198e91d4a6ff2503f850/research/lagrange-gilbreath-three-row-exact-physical-width-distance.md) gives distance 5 at width eight and distance 7 at width nine. If two words differ on at most six physical cells, a common answer function can disagree with each in at most three places; that defeats any no-reread adaptive policy. At width nine the complete bank has 24 cells,. The replay below claims the adaptive and width optima, not a new prime fibre.
+On the [128 actual-prime parity states at depth 25](https://github.com/eliottcassidy2000/math/blob/cb39126bca1bf0be1dcb9aeedceac253ba51eecc/research/weil-gilbreath-depth25-full-chord-fibre-and-optimal-prefixes.md), three wrong reports can be corrected with **17 adaptive reads**, stopping by depth 27 and using only the first nine base cells and the descendants within that window. Both the report budget and base width are sharp with this row limit. [Lagrange's full-bank cut calculation](https://github.com/eliottcassidy2000/math/blob/365187ec35edd1d2918d198e91d4a6ff2503f850/research/lagrange-gilbreath-three-row-exact-physical-width-distance.md) gives distance 5 at width eight and distance 7 at width nine. If two words differ on at most six physical cells, a common answer function can disagree with each in at most three places; that defeats any no-reread adaptive policy. At width nine the complete bank has 24 cells,. The exact fixed budget at this same width is 22.
 
 For 16 binary questions, correct decoding would require disjoint sets of answer transcripts for each seed with up to three errors. Their total is 128(1+16+120+560)=89216 > 65536. This bound holds for arbitrary binary questions, even unphysical ones.
 
@@ -49,3 +49,17 @@ console.log({checked,worst});
 ```
 
 This is finite parity recovery, not a bound on integer heights or a proof of Gilbreath's conjecture.
+
+## Exact fixed comparison at width nine: 22 reads
+
+The union of the four weight-seven difference words contains 21 of the 24 cells. Thus only cells 0, 4 and 8 (all base-row cells) can be removed. Removing both 0 and 8 reduces a difference word to weight six; either pair {0,4} or {4,8} can be dropped without reducing minimum distance below seven. This yields exactly two optimal fixed banks, each of size 22. To replay this after the code above:
+
+```js
+const words=Array.from({length:127},(_,i)=>cells.map(x=>bit(x&(i+1))));
+const mass=v=>v.reduce((s,x)=>s+x,0);
+const w7=words.filter(w=>mass(w)===7);
+const optional=cells.flatMap((_,i)=>w7.some(w=>w[i])?[]:[i]);
+if(w7.length!==4||optional.join()!=="0,4,8")throw Error("weight-seven support");
+const valid=drop=>words.every(w=>mass(w)-drop.reduce((s,i)=>s+w[i],0)>=7);
+if(valid([0,8])||!valid([0,4])||!valid([4,8]))throw Error("fixed optimum");
+```
