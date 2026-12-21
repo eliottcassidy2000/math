@@ -41,3 +41,5 @@ with the independent fair choice above. In particular the limiting expected frac
 This uses the standard elementary asymptotic Φ(t)~3t²/π² and the explicit finite law; the tails in G are uniformly O(1/j). The heavy component-count tail found by Euler is compatible with this bounded marked-cycle observable.
 
 The proof gives the actual common root across every deletion, joining the tournament size ladder, the Ferrers staircase and the integral-lift request of our absolute-shtuka comparisons. It recovers a full rooted cycle-type law by carrying exactly one necessary marked address, rather than all removed sites. This is an internal directed-torus theorem, not a proof of general Chan–Pak or of an absolute-shtuka height bound.
+
+Exact finite replay: for every m≤70 all 119,280 canonical phase pairs were enumerated, retaining the cycle containing m and sorting all other cycle lengths. Every rooted type and multiplicity matched the two-family divisor formula.
