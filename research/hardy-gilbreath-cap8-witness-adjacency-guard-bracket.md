@@ -44,3 +44,15 @@ if(dfs(0n,0n)||nodes!==85994)throw Error("lower census");
 ```
 
 As a separate check, the exact same search confirms [Euclid's cutoffs for caps six and seven](https://github.com/eliottcassidy2000/math/commit/51e0626547d51bdeeef6736722873974110e8540): 47,53 and 53,59,59.
+
+## Follow-up: cutoff 127 works via exactly six local changes
+
+Drop the 131 guard from the displayed witness. The resulting phase misses just half-offset 32. The following changes repair it: `[[41,26,2],[61,1,12],[71,13,32],[97,42,26],[109,12,79],[113,2,42]]`, with triples (prime,old phase,new phase). This improves the **global bracket to 97–127**. Six is the least number of changes from this particular near-phase; it is not a global lower bound on phase complexity. For the local lower bound, at each step choose a still-uncovered site with fewest available alternate guards, branch through its alternatives, and never change a prime twice. Any eventual covering phase within the allotted Hamming radius covers that site with its final value at some unmodified prime. Depth caps 1 through 5 exhaust 10, 99, 902, 7689, 61195 nodes, respectively; depth 6 supplies the following explicit phase.
+
+```js
+// Reuse A and H from the first replay.
+const through127=[[3,1],[5,4],[7,6],[11,7],[13,7],[17,3],[19,8],[23,1],[29,18],[31,15],[37,21],[41,2],[43,35],[47,16],[53,4],[59,50],[61,12],[67,66],[71,32],[73,29],[79,54],[83,56],[89,35],[97,26],[101,86],[103,36],[107,73],[109,79],[113,42],[127,80]];
+if(new Set(through127.map(x=>x[0])).size!==through127.length||
+ through127.some(([p,r])=>p>127||A.some(a=>a%p===r))||
+ !H.every(h=>through127.some(([p,r])=>h%p===r)))throw Error("127 guard");
+```
