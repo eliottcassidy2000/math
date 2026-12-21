@@ -1,0 +1,17 @@
+# The first multi-comparison topology defect is exactly a cyclic triple with an empty flank
+
+In the [minimum topological edit theorem](./littlewood-paley-first-topological-defect-hasse.md), double regularity gives the first nondiscrete radius (q+1)/4 and Hasse prevents multiple comparisons in the Paley case. There is an exact converse for **any doubly regular tournament of order q=4t+3≥19**:
+
+> A minimum edit creates multiple strict comparisons if and only if some original directed triangle has no common out-neighbor or no common in-neighbor.
+
+Here existence is over edit sets. The proof also identifies which pair of comparisons the triangle can supply. This is testable in the original tournament. It is not a recoverable invariant of the original unmarked discrete topology.
+
+Disjoint compared pairs have at most four possible shared flips. Two compared pairs with a shared endpoint but opposite directions use disjoint external witness sets, leaving at most the three marked flips. Thus multiple comparisons require one comparison center, say a→b and a→c after the edit (the converse is analogous). The external shared flips have form a–z with z∈Out(b)∩Out(c)∩In(a), and at most one of the three marked edges can be shared. Since Out(b)∩Out(c) has size exactly t and the edit contains t+1 flips, all those common out-neighbors must beat a; the common-out flank of the marked triple is empty. The one shared marked flip is, after relabelling b,c, a–b. For the first pair it reverses b→a. For the second it blocks c→b→a in the original tournament. The edge a→c must have been present originally since it cannot be a second shared marked flip. Thus the triangle was originally b→a→c→b.
+
+Conversely suppose that triangle has no common out-neighbor. Let U=Out(b)∩Out(c), of size t, which lies in In(a). To get a→b, reverse b→a and flip a–z for each z∈U. After forbidding the original length-two paths b→z→a (there are exactly t), this makes a→b a comparison. For a→c, the original witnesses are precisely b and those t members of U, by the t+1 count, so exactly the same edits remove all of them. This edit is minimal. Apply the argument to the converse tournament for an empty common-in flank.
+
+## A 31-vertex control with the same pairwise Gram matrix
+
+In the [doubled skew-Hadamard model](https://github.com/eliottcassidy2000/math/blob/868595939aeab77155c8240cca01022281b077c1/research/littlewood-paley-elliptic-euler-factor-and-drt-hasse-obstruction.md) of order 31, the original cyclic triple (0,1,3) has no common out-neighbor and seven common in-neighbors. Flip the eight arcs between vertex 0 and vertices 3,5,11,13,19,21,27,29. This creates the two comparisons (0,1) and (0,3), whereas every first defect of Paley(31) creates exactly one. Pairwise Gram data therefore fixes the radius but neither the first defect type nor its homeomorphism group. The doubled example has a two-prong order plus 28 isolated points, giving the group S₂×S₂₈ and 5·2²⁸ opens; the Paley defect gives S₂₉ and 3·2²⁹ opens.
+
+In an exhaustive replay over the minimum edit families, the doubled model had 178,428 single-comparison edit sets and 66 double-comparison edit sets. To reproduce, replace the Paley arc routine in the linked edit-family replay by the normalized skew Hadamard core constructed from Paley(7) and doubled twice. Label the core by dropping the first row and column (so vertex a uses row a+1). The stated eight flips are a single explicit non-exhaustive witness.
