@@ -1,0 +1,21 @@
+# A finite Gilbreath height cap forbids long non-dyadic periodic runs
+
+This extends [Euclid's one-gate word formula](https://github.com/eliottcassidy2000/math/blob/ad41b15c2feb3e0c67ba2bc0dfffab3c0e4958b4/research/euclid-gilbreath-one-gate-path-polynomial-small-ball.md) and separates [his sharp two-state Markov rate](https://github.com/eliottcassidy2000/math/blob/0cf143066351e991362d470b1dc85f7eb815507e/research/euclid-gilbreath-markov-binary-lane-sharp-exponent.md) from a higher-memory generalization. All statements concern a certified binary lane, not the law of consecutive prime gaps.
+
+Under cap M a surviving gate tape is a sum over F_2 of at most R=M-2 shifted binomial parity words. A binomial word at index i and shift h has value 1 iff the binary digits of i-h contain every set bit of its fixed integer mask k (Lucas, using a dyadic period for negative indices). Consider any subinterval I of length L in that tape, even when the total tape length and mask sizes are much larger than L.
+
+## Local dyadic near-period
+
+Set J=floor((log_2 L)/2) and u=floor(sqrt(J)). A mask that fixes at least u digit positions below J is nonzero on at most (2^-u + O(2^J/L)) of I, since even its low-bit condition has that periodic density. It can therefore be ignored in normalized Hamming estimates. Among all remaining masks at most R u positions below J are constrained. There is a common empty interval of bit positions j through j+g-1, with j+g<=J and g>=floor(J/(R u+1))-1.
+
+Now compare i with i+2^j within I. For an active mask, digits below j are unchanged and the next g positions are unconstrained. Higher digits of i-h change only when the addition carries through the entire empty block. The residue condition has period 2^(j+g) and density 2^-g, independently of h. Thus the proportion of disagreements for the whole sum is
+    O_R(2^-u+2^-g+2^J/L).
+The shift is <=2^J=o(L). In particular every long subinterval of every cap-surviving tape has a power-of-two near-period with asymptotically zero relative Hamming error, uniformly over the tape, I, all shifts, and all masks. The bound does not require that a low-cost gate path be sufficient for survival.
+
+If a binary word has least periodic period p with an odd factor, then none of its power-of-two shifts is a period. On any long piece, each such shift of size o(L) has at least 1/p-o(1) relative Hamming disagreements. Consequently for each fixed cap and such p there is a uniform finite length beyond which no surviving tape can contain that periodic block, even as an interior substring. This is not just failure of globally periodic starting data.
+
+## A strict gap for higher-memory Markov sources
+
+Consider a stationary irreducible finite-memory binary Markov source, with state graph on bit contexts. Suppose its unique maximum geometric-mean probability cycle has a bit word of least period with an odd factor, and let its mean probability be rho. For fixed cap, the forbidden-run theorem gives a cap-dependent bound on any stretch of consecutive transitions following that cycle in a surviving tape. A positive fraction of its transitions therefore lie outside the maximizing cycle. Decompose a state path into simple cycles plus a residual path of bounded length. A positive fraction of transitions must belong to nonmaximizing cycles, with cycle mean at most rho2<rho (discard words of probability zero). Thus each surviving tape has probability O((rho*(rho2/rho)^eta)^T) for some eta>0. The polynomial word count of the one-gate theorem does not change the exponential rate, so the survival limsup is strictly below the unconstrained maximum cycle mean.
+
+For a concrete order-two binary source in bit contexts, give probability 1-epsilon to each edge of 00->01->10->00 with 0<epsilon<1/2, use epsilon for the other outgoing edge of these states, and probability 1/2 for both outgoing edges at 11. It is irreducible and its unique maximal cycle emits the word 001 periodically. The strict inequality applies for every fixed cap. This shows exactly why the first-order equality (whose maximal cycles have periods one or two) cannot be carried over to all finite-memory sources. No exact survival exponent for this order-two example is claimed.
