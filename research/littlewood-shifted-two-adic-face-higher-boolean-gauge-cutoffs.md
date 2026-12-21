@@ -38,3 +38,7 @@ At a=0 the prime-power test forces odd m to divide the odd part of lcm(1,…,2d)
 For example m=21, d=5 passes every odd unshifted prime-power test and even passes the ordinary square-read condition on the first shifted face. Fix one in and two out: v=20 has q=4, and d=5<8, so integral mean 1/2 is impossible. This is a separate obstruction from the m=15 cubic closure. Survivors in this table are not asserted to exist.
 
 The arithmetic check only requires factoring the small list of divisors and the permitted shifts a. The moment proof works at arbitrary size and does not invoke support enumeration or a primality assumption.
+
+## The even cubic remainder closes too
+
+[Erdős's derivative and normalized-face reduction](https://github.com/eliottcassidy2000/math/blob/7233501865c0077aecdf387d89eb9c40f4de0bbc/research/erdos-cubic-gauges-even-halfweight-reduction.md) leaves only even half-weights 6, 10 and 12 for a pure cubic Boolean function. Each is excluded by the integral-indicator obstruction with a=0: for any even v the two-part q is at least 2, so degree 3 is strictly less than 2q. Hence the pure cubic Johnson layer contains a Boolean sign at precisely half-weights 3 and 5 across **all** half-weights. This does not require that the even-slab sign kernel be the same as the odd-slab kernel.
