@@ -16,3 +16,7 @@ The diagonal group acts on V_J by the common scalar only. Every linear map U∈G
 The clean statement is that GL₂(F_p) maps into the outer group with kernel contained in the scalars, so its image surjects onto PGL₂(F_p). We do not assert all scalars are inner: the shear on V′ may detect a simultaneous scalar that was declared identity on that block. This distinction is irrelevant for the lower bound and is useful in computing the next normalizer.
 
 This is the rank-two named-probe effect in an ordinary tower: the sixth center has disappeared, but the two remembered J slopes generate an intrinsic module on which only a common scalar acts internally. Their independently editable linear combinations create outer maps. Computing the first complete rung still requires controlling the rest of the sixth-rung action on V′.
+
+## Exact outer injection
+
+The entire GL₂ block embeds in Out(Aut H). If an inner automorphism fixes the diagonal group pointwise, its inducing element projects to the center of the diagonal quotient. That center is just F_p^× because the automorphism group of a centerless group is centerless. The action on the full shear bank must then be the same scalar on V_J and V′. But V′ is nonzero: B′ retains the AGL₂(Z/p²) direct factor, whose determinant gives a nontrivial map to C_p. The candidate transformation fixes V′ pointwise, forcing the scalar to be 1. Thus the kernel is trivial. This strengthens the lower bound, but does not decide whether rung seven is complete.
