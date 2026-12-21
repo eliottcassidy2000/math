@@ -53,3 +53,18 @@ if(masks.size!==35392 || min.length!==171 || wt(bank)!==9 ||
 ```
 
 Observations outside the forced endpoints cannot eliminate these local replacements, since their left and right sides can be extended by any unchanged exterior completion. The proof is the [named-port intersection rule](https://github.com/eliottcassidy2000/math/blob/753294bb30f9403920e07bcf200b3750b28df3c2/research/fermat-gilbreath-minimum-live-port-basis-at-language-cuts.md) with demand two rather than one, coupled with [rank-free interval observations](https://github.com/eliottcassidy2000/math/blob/50aa69615dbe6003be63637025451e4061f99476/research/weil-gilbreath-lexicographic-trusted-prime-cap-witnesses.md). The [one-error XOR banks](https://github.com/eliottcassidy2000/math/blob/47384c3d62a71eb4f7e9844b5bc1f9d71a718c94/research/weil-gilbreath-indexed-anchor-optimal-single-fault-parity-reads.md) use indexed inputs and hence a different set of admissible observations. This pins one rank on the finite panel, not a minimax statement about peak fold width or a prime-gap theorem.
+
+## Full-block erasure audit: a two-clause residual certificate
+
+[Hadamard’s full-block 23-check replay](https://github.com/eliottcassidy2000/math/blob/b2d04fe1ea8735956a96795f652cb01cf42bc31c/research/hadamard-gilbreath-full-block-one-erasure-23.js) is independently recovered by the same discrepancy-set enumeration. Count every tape other than the actual tape, rather than only wrong anchors at rank 968,185. There are 41,031 rival tapes and 181 minimal discrepancies. The 29 two-location discrepancies force these **22** checks:
+```
+14957561 14957573 14957581 14957633 14957653 14957681 14957729 14957737 14957741 14957759 14957771 14957801 14957809 14957821 14957837 14957849 14957947 14958007 14958103 14958107 14958127 14958131
+```
+Subtract their contribution from each demand of two, discard the demands that are already paid, and discard a residual demand when another demands at least as much on a subset of its sites. The complete residual system is just these two clauses, each requiring one additional check:
+```
+{14957827, 14957863, 14957897}
+{14957827, 14957863, 14957893}.
+```
+Thus 23 is necessary and sufficient, and the final check is forced to one of two alternatives, **14,957,827** (composite) or **14,957,863** (prime), for a 23-check optimum. That is 14 positive plus 9 composite, or 15 positive plus 8 composite. The residual clauses are a compact lower and upper certificate of the final search, not a new width bound.
+
+To replay, in the recursion omit the restriction at rank 2 and retain only terminal masks m different from truth. After forming min and the union of its size-two masks F, put demand 2−wt(m&F) on the mask m outside F whenever that demand is positive. Remove equal duplicates and dominated (mask, demand) pairs as above. The two clauses are the exact output.
