@@ -1,0 +1,23 @@
+# The two missing Hamming labels cannot have even pools
+
+This closes the two exclusions left open in [Euler's one-lie Hamming windows](https://github.com/eliottcassidy2000/math/blob/6ae8c8b12bdccadf19bdc947957174ffd2b54f44/research/euler-slab-even-pools-one-lie-hamming-windows.md). Let N=2^r, L=N−1, M=2^L/N, r≥3. In the fixed even-pool model with one wrong reply, **M−2 names cannot use L reads**. With unknown global sign, **M/2−2 names cannot use L reads**. In particular the unsigned 2,046-name case and the signed 1,022-name case both fail at fifteen reads. These are strict lower bounds, not constructions at the next length.
+
+## Unsigned case: two minority holes per coordinate
+
+The legal bank gives n=M−2 binary words of length L, with even column counts and mutual distance at least three. Their radius-one balls are disjoint and leave exactly 2N holes. For any coordinate let c be the number of codewords with a 1 there. The number of holes with a 1 there is
+`2^(L−1) − [(N−2)c+n] = N − (N−2)(c−(M/2−1))`.
+The parenthesized integer is odd. As the result is in [0,2N] and N≥8, it must be +1 or −1. Complement each coordinate as needed, so that each has exactly two ones among the holes. The 2N distinct holes now have total weight 2L=2N−2. But there is at most one weight-zero word and at most L weight-one words, so the lightest possible 2N distinct words weigh at least L+2N=3N−1. Contradiction. This does not require completing the code or assuming its missing sites are two balls.
+
+## Signed case: four-hole supports around the quotient
+
+Pass to the antipodal quotient of the L-cube. Every name gives a complementary pair of words. Correcting one error with unknown sign requires disjoint radius-one balls of size N in this quotient. For n=M/2−2 there are again 2N uncovered points. Each coordinate difference of the form x_i+x_j mod 2 is a well-defined bit on the quotient, and among the chosen name representatives it has even count because both original columns have even count. A radius-one ball flips this bit exactly twice. If c names have that bit 1, the holes with bit 1 number
+`2^(L−2) − [(N−4)c+2n] = N − (N−4)(c−(M/4−1))`.
+The difference is odd, and for N≥8 the count is in [0,2N] only for differences ±1. Thus each such bit has minority support four among the holes.
+
+Fix a reference coordinate j and choose the polarities of all relative bits x_i+x_j so that each of their supports A_i has size four. For two of them, their difference is x_i+x_k up to complement, so their symmetric difference has size 4 or 2N−4; the latter exceeds 8. Hence A_i and A_k intersect in exactly two points. For N≥16 there are L−1≥14 such four-sets. Fix one A. Among the other at least thirteen sets, three must meet A in the same pair, since A has six pairs. Those three sets together with A have a common two-point core and four disjoint petals. Any other set missing a core point must meet all four sets in two points yet has only four positions, which is impossible: if it uses one core point it needs at least one point in each petal, and if it uses none it needs two in each. So every relative bit is 1 on the same two core holes. The L−1 relative bits distinguish all quotient points, and those two holes have identical addresses. Contradiction.
+
+At N=8 the signed case is six names. Every nonconstant even read has support two or four, hence contributes eight to the sum of the fifteen name/name distances. Seven reads would require those distances to be 3 or 4. Their sum would be 60−a(6−a), where a is the number of odd-weight words: opposite word parity means distance three instead of four. But the sum must be 56, requiring a(6−a)=4, impossible.
+
+## What survives the analogy
+
+The [noiseless missing-two XOR obstruction](https://github.com/eliottcassidy2000/math/blob/8420f005c72fb6250c1791d7d280e9ea2aea65f3/research/slab-all-pair-hidden-coordinate-even-query-zero-sum-code.md) forbids simply deleting two cube words. The hole marginal shows why adding one-error correction does not rescue the missing-two case even by switching to arbitrary nonlinear banks. The [even-length signed erasure roof](https://github.com/eliottcassidy2000/math/blob/5af497a7e2446b4bf4a6d542d9e060d50587a811/research/hardy-odd-slab-signed-erasure-even-read-roof.md) concerns different coordinates and only one erasure, so its extremizers are not transferred. The [six-name parity obstruction](https://github.com/eliottcassidy2000/math/blob/e6256fc868aeb60776a0b7850d3f8693552242d9/research/weil-petersen-slab-sharp-tournament-tiling-symmetry.md) can now be read as the small signed base of a second-moment obstruction on holes. No cryptographic use or bound on actual prime gaps is asserted.
