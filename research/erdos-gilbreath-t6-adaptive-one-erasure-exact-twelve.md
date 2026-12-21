@@ -1,0 +1,14 @@
+# Feedback cuts the anchored T6 erasure budget from twenty to twelve
+
+Use [Euclid's fixed-erasure census](https://github.com/eliottcassidy2000/math/blob/7aa5f2c8f2eb30a8dbb190d610b4aa23373cc673/research/euclid-gilbreath-t6-anchored-one-erasure-exact-twenty.md). Keep its exact catalogue: anchor one named index modulo a prime at most 97, use the same unanchored wheel and fixture model, stay on the actual transcript, and never reread an index/modulus pair. With at most one flagged erasure and no incorrect answers, the exact **adaptive** budget is **12**. The comparisons are ten clean and twenty for a fixed fault-tolerant bank. We use the clean-pair graph as certified by the cited replay; we are not reevaluating the all-prime catalogue.
+
+There are eight separate components each requiring at least one successful anchor, and a ninth component consisting of two overlapping panels. Reads in separate components cannot constrain each other's tape phases. For each of the eight isolated components Euclid found two distinct single-read certificates. For the overlapping pair, among its 696 allowed reads, there is no singleton certificate and the only two working clean pairs are disjoint:
+
+    (435679 mod 19, 435733 mod 31)
+    (435679 mod 31, 435731 mod 47).
+
+**Upper bound.** Attempt one clean pair for the overlap component. If any report there is erased, switch immediately to the other pair, for at most four attempts in that component. In each isolated component use its first choice, and switch to its other singleton only if erased. At most one erased report occurs globally: the hard component costs at most four and the others eight if the erasure hits it, or it costs two and the others at most nine if the erasure hits an isolated component.
+
+**Lower bound.** Follow any strategy on the all-correct transcript and inspect its first two attempted reads in the hard component, ignoring interleaved reads in other components. If the two make a clean pair, erase the second. Because the two clean pairs are disjoint, the already-read first report has lost its only partner and cannot form a certificate with any single later read. At least two more attempts in that component are required. If the two do not form a clean pair, a third must be attempted on the all-correct path; erase the third. Then the first two still fail to certify, so at least a fourth attempt is required. All eight isolated components still require at least one successful anchor each. Thus at least 4+8=12 attempts are forced regardless of query ordering or the dependence of queries on earlier results.
+
+The argument is a general transfer rule for a certificate component whose clean pairs form a nonempty matching of size at least two, alongside isolated singleton components. It distinguishes a disjoint clean-pair structure from interchangeable copies of individual logical reads. Nothing here certifies the leading prime-2 wall or a model with arbitrary incorrect residues.
