@@ -7,15 +7,15 @@ The [mod-seven triple mark](gauss-halfweight-fifteen-cubic-gauge-mod-seven-tripl
 Let f be an integer-valued, pure-degree d Boolean harmonic on the m-of-2m slice, represented by an integral degree-d multilinear P from the earlier Bier-basis result. Take 0≤a<m, choose any a-set A of included names, and exclude any disjoint (a+1)-set. The residual slice has weight t=m−a on 2t−1 names. Suppose p is an odd prime, p^e exactly divides t, and p^e>2d. Put δ=e−floor(log_p(2d))>0.
 
 For b=1,...,2d, the average of a named monomial in b free variables is (t)_b/(2t−1)_b, with valuation e−v_p(b), since the offsets less than p^e do not alter each other’s valuations in the numerator and denominator. A monomial identifying more free variables than available can simply be omitted. Thus the normalized face mean of P gives P(1_A) modulo p^δ, independent of the omitted names. Apply the same argument to the square after multilinear reduction. Because f²=1, the function
-[
-g(A)=P(1_A)pmod {p^\delta}
-]
+$
+g(A)=P(1_A)\pmod {p^\delta}
+$
 takes values ±1 on the **a-of-2m** slice. In particular each value is a unit. The same trace shows independence of the choice of the integral representative.
 
 On all polynomial values the transposition Laplacian is L=Σ_{i<j}(I−(ij)). It commutes with the evaluation A↦1_A. On the large slice the difference LP−λ_dP vanishes, with λ_j=j(2m+1−j). Its normalized face average therefore says (L−λ_d)g=0 on the smaller slice. Every Johnson Laplacian on that slice satisfies the integral matrix identity ∏_{j=0}^a(L−λ_jI)=0: applying L to an indicator of containment of j fixed names gives λ_j times that indicator plus a combination of the degree-(j−1) indicators. Those nested levels span at j=a. Consequently
-[
- p^\delta\ mid\ prod_{j=0}^a (d-j)(2m+1-d-j)
-]
+$
+ p^\delta\mid\prod_{j=0}^a (d-j)(2m+1-d-j)
+$
 is necessary for the large Boolean gauge.
 
 An easy clean exclusion occurs when p>2d and d>2a+1. Here d−j is nonzero modulo p, and 2m+1−d−j≡2a+1−d−j is strictly negative with magnitude less than p. So no term is divisible by p. The unshifted a=0 test is one end of this argument; a=1 already gives a genuinely new neighboring-half-weight obstruction for d≥4.
