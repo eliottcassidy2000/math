@@ -14,7 +14,7 @@ We query physical cells at depth three or later, with no cell reread. Since thes
 | One wrong answer and one erasure | 6 | 6 | 10 | 6 | 8 |
 | Two wrong answers | 7 | 8 | 11 | 8 | 10 |
 
-For one wrong answer, at the earliest feasible depth only three distinct nontrivial cuts exist, and each of the two within-pair cuts and the between-pair cut must appear three times in a fixed bank. Feedback uses only five physical reports. The last nonconstant depth, 12, exposes a new balanced partition (mask 6 below); this is why two fixed error-free reports become possible. The apex at depth 13 is constant on these four words.
+For one wrong answer, at the earliest feasible depth only three distinct nontrivial cuts exist, and each of the two within-pair cuts and the between-pair cut must appear three times in a fixed bank. Feedback uses only five physical reports. The last nonconstant depth, 12, exposes a new balanced partition (mask 6 below); this is why two fixed error-free reports become possible. That depth-12 cell is the apex.
 
 ## Exact verification
 
@@ -28,7 +28,7 @@ const R=W.map(w=>{
   return a;
 });
 let M=[];
-for(let d=0;d<=10;d++)for(let i=0;i<11-d-1;i++){
+for(let d=0;d<=9;d++)for(let i=0;i<10-d;i++){
   let m=R.reduce((s,r,j)=>s+(r[d][i]<<j),0);
   m=Math.min(m,15^m);if(m)M.push([d+3,i+1,m]);
 }
@@ -41,7 +41,7 @@ const n=[...c];n[j]--;const m=forms[j];let yes=[],no=[];for(let k=0;k<=E;k++){ye
 return {fixed:fixed?.reduce((a,b)=>a+b,0),bank:fixed?.map((v,i)=>[forms[i],v]).filter(x=>x[1]),adaptive:witness};};
 for(const [E,S,D,a,f,A,F] of [[0,0,3,2,3,2,2],[0,1,4,3,6,3,4],
  [1,0,5,5,9,5,6],[1,1,6,6,10,6,8],[2,0,7,8,11,8,10]]){
- const p=solve(D,E,S),q=solve(13,E,S);
+ const p=solve(D,E,S),q=solve(12,E,S);
  if(p.adaptive?.[0]!==a||p.fixed!==f||q.adaptive?.[0]!==A||q.fixed!==F||
     (D>3&&solve(D-1,E,S).adaptive))throw Error("budget");
 }
