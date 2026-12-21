@@ -1,0 +1,13 @@
+# Equal digit sums close the ternary carry boundary until moment 177
+
+This is a marked version of [Euler's first-resonance computation](https://github.com/eliottcassidy2000/math/blob/4a60326b9ca41d6de10266c07d8e3084f13bab92/research/principia-zero-trace-carry-moment-resonance-32-41.md) for the [Principia 81/64 subsystem](https://github.com/PrincipiaMathOrg/collatz/blob/main/RESEARCH_NOTES.md). Match the total signed digit sum of the m input words on each side, in addition to their carry moment. Then **modulo 81^L equality is exactly integer equality at every depth for m≤176**. The first separating moment is **177**. This is about unrestricted words with an extra mark, not the pinned orbit count on the zero trace.
+
+Use Euler's differences d_i∈[-2m,2m] and carry states d_i=64u_i−81u_(i−1), with u_(L−1)=0. Modulo 81^L equality is equivalent to the integral carry chain, read from the right; integer equality imposes u_(−1)=0. The total digit-sum mark supplies the extra equation
+
+    0 = Σ d_i = −17 Σ_(i=0)^(L−2) u_i − 81u_(−1).
+
+Since gcd(17,81)=1, the left boundary is a multiple of 17. A nonzero boundary forces a first passage, moving from right to left, from absolute value ≤16 to absolute value ≥17. Its digit has absolute value at least 81·17−64·16=353. This is impossible for m≤176.
+
+At m=177, start from the left boundary u_(−1)=17. Place interior carries 16,15,…,1,0, then 217 copies of −1, and finally the right boundary 0. The interior sum is 136−217=−81. The digit bound is 353, achieved on the first descending positive step. The remaining digits have absolute value no greater than this, since stepping from t+1 to t for 0≤t≤16 costs 81+17t, and the unit negative segment uses only −64, 17, and 81. Every digit difference in [−354,354] is realizable independently by two ordered m-tuples over {−1,0,1}. Thus this is a carry equality modulo 81^235, with identical total digit sums, that fails as an integer equality. The construction does not claim shortest depth at m=177.
+
+At the earlier moment 41, the mark also explains the first nonzero *integer* trade with equal digit sums. Its three-state width makes the mark equivalent to a balance between +1 and −1 visits. The two signs cannot be adjacent. Both boundaries are zero, so a first balanced trade requires four digits; (64,−81,−64,81) attains it. The extra mark therefore removes the modular-only boundary without erasing genuinely balanced internal trades. This mirrors the archive distinction between matching the total Collatz halving budget and retaining the full endpoint address: the budget can close a particular boundary only when combined with an arithmetic limit on what the carry can cross.
