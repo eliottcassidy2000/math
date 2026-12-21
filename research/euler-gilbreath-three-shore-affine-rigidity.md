@@ -1,0 +1,9 @@
+# Seven raw sites force genuine three-shore geometry
+
+The [64 consecutive-prime certificates](https://github.com/eliottcassidy2000/math/blob/f2e18d2a465de448b3fe4c7c8e15cf78158438c5/research/gilbreath-all64-genuine-three-shore-actual-prime-binary-depth-three.md) check the absence of an alternative two-shore affine representation by testing 36 pair slopes on each nine-site witness. There is a uniform proof, with sharp length threshold **seven**.
+
+Let x_i=Mi+c b_i with c nonzero and b_i in {0,1,2}, with all three symbols used. The same proof covers a common intercept. At any alternative real slope S not equal to M, three occurrences i<j<k of the same original symbol give three distinct residuals: on those positions x_i−Si is affine with nonzero slope M−S. At S=M there are exactly three residuals. With at least seven sites the pigeonhole principle supplies the three occurrences. Hence no slope permits a two-shore interpretation, even if the alternative parameters are unrestricted real numbers. This replaces the pair-slope check for all 64 witnesses; it does not replace their adjacency certificates.
+
+The threshold is sharp even when both carriers are strictly increasing and satisfy a positive-drift condition. For six sites take the original shore word 001122. Its normalized offsets are x_i=Mi+c floor(i/2), so at slope M+c/2 the residuals are 0 on even i and −c/2 on odd i. For example M=5,c=2 gives the six half-offsets 0,5,12,17,24,29 and the alternative slope 6. This is a geometric sharpness example, not a consecutive-prime claim.
+
+More generally a length greater than k(l−1) forces any alternate slope on a k-shore word to have at least l residual values. At the original slope there are exactly the number of used shores. In particular a fully used k-shore carrier of length >k(k−1) is rigid against every representation with fewer shores. The two coordinate reads are then distinguished by repeated original marks rather than by a numerical fit.
