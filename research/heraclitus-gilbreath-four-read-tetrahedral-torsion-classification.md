@@ -1,0 +1,25 @@
+# Four unread inventories: torsion is exactly the tetrahedron
+
+[The five-color theorem](https://github.com/eliottcassidy2000/math/blob/47c8fd8d05bc61767fe36d7b1b00a2725d694598/research/nemenyi-gilbreath-five-color-unread-torsion-minimal-masks.md) needs six unread inventories to get order two. If more colors are allowed, the exact minimum drops to four and then stops. In the three-site unread-marginal model, for any palette size m:
+
+* Every mask of at most three unread inventories is torsion-free.
+* A four-inventory mask has torsion iff there are six distinct active colors, indexed by the edges of a tetrahedron, and its four triples are the four vertex stars. The torsion is exactly Z/2. There are 30 binom(m,6) such named masks.
+* The same minimum four is attained even for [linear three-shore reads](https://github.com/eliottcassidy2000/math/blob/13850037acd10cebb2650523ff116d6d2eba5768/research/fermat-gilbreath-linear-three-shore-torsion.md): the three perfect matchings of K4 are the three shores. The four triples then form the 2×2 even-parity Latin square, up to interchanging the two symbols on a shore.
+
+## Repeated colors cannot appear in a minimum four-read mask
+
+Use the integral slope reduction in the five-color theorem. An inventory iii is eliminable by its private third slope. For the bank of inventories iij with the same doubled label i, eliminate its first equation with the private second-slope column, leaving only differences x_j−x_k of first slopes. Apply these as integral identifications. If at most one repeated-color read is used, no identifications remain and there are at most three squarefree equations. If two repeated-color reads are used, there is at most one merged pair of color names and at most two squarefree equations. Eliminate the shared t using one of those equations. The remaining single relation is a difference of two triple incidence vectors after the merger. Its entries sum to zero and each has absolute value ≤1 except possibly the lone merged coordinate, which has absolute value ≤2. If nonzero, the relation must have a coefficient ±1 (otherwise its sum could not vanish). Thus it is primitive. With three or more repeated-color reads there is at most one squarefree equation, which is itself a unit pivot in t.
+
+## The support of a field relation is the dual graph on the four inventories
+
+For distinct squarefree triples, take the rows [incidence vector, −1]. Nontrivial torsion requires a field rank drop relative to Q for some prime p. Any dependence must have coefficients summing to zero. If its support has size two or three, no color can occur at exactly one supported row, nor can it occur at all but one. Thus every appearing color occurs at all supported rows, contradicting distinctness. Consequently at most three rows are always independent over every field; for four rows any rank drop must have full support.
+
+For a four-row dependence, every color occurs in zero, two or four rows. Discard the k colors present in all rows; the colors occurring twice define parallel edges in a multigraph on the four read rows. Each row has degree 3−k, with no loops. In a regular multigraph on four vertices the multiplicities on opposite edges agree: subtract the sum of the degrees of one opposite pair of vertices from the sum for its complement. Three such subtractions give the three equalities. So the multigraph is a union of the three edge-disjoint perfect matchings of K4, with arbitrary multiplicities.
+
+If at most two matchings occur, the graph is bipartite. A nonempty regular bipartite graph has balanced sides within each component, and alternating rational coefficients across a component give a Q-dependence with zero sum. If there are no edges, the rows are identical, already excluded. In the bipartite case the rank is exactly three over Q and cannot drop further over any field by the three-row argument.
+
+If all three matchings occur, degree at most three makes each multiplicity exactly one and k=0. This is K4. Over any odd characteristic an odd cycle forces all coefficients zero; over F2 the sole dependence is the sum of all four rows. The rank is four over Q and one of the integral 4×4 minors has absolute value two (take a triangle and an edge incident to the fourth vertex). Thus the unique nonunit Smith factor is exactly two. Relabeling the read rows acts by S4 on the six colors, faithfully, so the count for a fixed six-name set is 6!/4!=30.
+
+## Replays and transfer limits
+
+We enumerated all 367,290 four-inventory masks on six colors, including repeated-color reads, and found exactly 30 with smaller binary rank than ternary rank; all were squarefree. The proof above works at arbitrary palette size and identifies the Smith factor rather than only its prime. With all three shores marked and two named labels per shore there are exactly two attaining masks (the two parity classes). This gives a precise tetrahedron test for a four-choice transcript: the six colors must be the six distinct pair-intersections of the four choices. It does not show that such four choices arise in any particular consecutive-prime ambiguity class.
