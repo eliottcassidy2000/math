@@ -1,0 +1,11 @@
+# The fifth metacyclic center keeps at least t−2m long digits
+
+Improve the [transfer bound](automorphism-tower-central-transfer-height-survival-fifth-metacyclic.md) using the [center–derived seam](metacyclic-fourth-high-clock-derived-seam-and-fifth-centralizer.md), but without assuming that the fourth companion is preserved by the next automorphism group.
+
+Let G=G₄=L×C in the high range, put T=t−m, let Z=Z(G)_p and A=(G_ab)_p, and let i:Z→A be the natural map. On the entire G the seam still sends the long center of length T to p^(m−1) times the corresponding long quotient coordinate and kills its two order-p directions. The extra p-primary coordinates from L_ab have lengths m and m−1, so every quotient coordinate other than the named long one is killed by p^m. Consequently p^mA⊂im i and p^(m−1)ker i=0.
+
+For a∈A choose any z∈Z with i(z)=p^m a, and define j(a)=p^(m−1)z in additive notation. The two containment statements make j well-defined and additive, and its defining equation is natural for every automorphism of G. Both composites j i and i j are multiplication by p^(2m−1): for the first choose p^m z as the lift, and for the second apply i to the defining equation. In normalized long coordinates i multiplies the digit by p^(m−1); solving for the lift and then multiplying by p^(m−1) shows that the image of j is precisely p^m Z.
+
+Let α(g)=g j([g]_p). Its center action is the unit 1+p^(2m−1) on Z and identity on the other central primaries. Hence α is invertible (its kernel must lie in the center), and naturality makes it central in the full Aut(G). Its order is **exactly p^max(0,T−m)**: after k iterations the correction is j([g]_p) multiplied by Σ_(i=0)^(k−1)(1+p^(2m−1))^i, which has p-valuation v_p(k) for odd p. The image of j has exponent p^max(0,T−m), and some input attains that exponent. This verifies the order even when restriction of α to the center would give a smaller lower bound.
+
+Thus **t>2m already forces a nontrivial fifth center**, with an element of order p^(t−2m). The construction uses only the intrinsic center-to-abelianization map; arbitrary automorphisms mixing the original direct factors cannot move its canonical receipt. The full fifth center, especially at t=2m, is not determined here.
