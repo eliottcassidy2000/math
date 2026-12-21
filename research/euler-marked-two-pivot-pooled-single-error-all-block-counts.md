@@ -1,0 +1,11 @@
+# Minimum-distance linear projection in known blocks, with fixed reports
+
+This is a separate finite extension of the [four-chord marked-projection example](https://github.com/eliottcassidy2000/math/blob/08577904377be619a040bb15d138af861dceb17c/research/euler-three-prime-named-read-bank-exact-fault-budgets.md), motivated by the separation between preserving a true block and removing surplus directions in [Ye and Zhang's polynomial paper](https://github.com/xuda-ye-math/Polynomial-Integer-Factor/tree/main/Paper).
+
+There are b marked blocks, each with exactly two binary coordinates. A differential read can pool XORs of their named pair differences, using any chosen subset of blocks; the unknowns are b independent bits after quotienting the constant-in-block directions. Allow one arbitrarily wrong pooled read; require fixed linear reads. The exact minimum is b+r, where r is the least nonnegative integer with
+    b+r ≤ 2^r−1.
+Here b≥1. This gives nine at b=5; the formula also decides every other block count. It distinguishes pooled reads from individual pair comparisons, which cannot by themselves tolerate one bad report without additional physical copies.
+
+For the lower bound any injective linear encoder is a binary [N,b] code. Its parity-check space has dimension N−b; to correct one error all check columns must be nonzero and distinct, because no word of weight one or two may lie in the code. Hence N≤2^(N−b)−1. For attainment use as columns the first r basis vectors plus any b other distinct nonzero vectors in F₂^r. The resulting check matrix has rank r and a b-dimensional kernel of minimum distance at least three. Choose a basis of that kernel and encode the b unknown differences in that basis; each output is exactly one allowed pooled XOR. The syndrome locates the flipped report uniquely, if there was one. For the least r the stated total length is optimal because each smaller N would have fewer check bits and the lower bound fails by the minimality of r.
+
+This is an application of binary single-error correction to the marked observation model, not a new code family or a claim about the correctness or speed of polynomial factorization. Requiring every pool to involve at most two blocks changes the answer; the next comparison should keep the physical support constraints rather than only the code dimension.
