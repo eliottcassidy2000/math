@@ -1,4 +1,4 @@
-# A seven-probe rank-six bank would need three kernel pairings
+# A seven-probe rank-six bank would need three nonlinear kernel pairings
 
 For the [open rank-six probe case](https://github.com/eliottcassidy2000/math/blob/ed35ceeb06d28e3a52a722a7f9a043fea59ccfdc/research/erdos-automorphism-tower-uniform-displacement-probe-budget.md), write the map at bank value v as an invertible matrix M(v):A→Z for v≠0, with dim V=6 and dim A=dim Z=7. Its rank-one seam is zφ, with z≠0 and φ≠0, and M(v)+zφ must also be invertible. Write X=ker φ and Y=Z/⟨z⟩. Then the complementary bilinear map
 ```
@@ -8,7 +8,7 @@ has rank five under contraction by **every nonzero vector in any of the three le
 
 First, M(v)⁻¹z lies in X by the determinant lemma, so the V-contractions of β have rank five. For each nonzero a∈A the map v↦M(v)a is injective, so if a∈X the contraction of β has at most one nonzero kernel vector. Counting the 63 matched pairs from the V side shows every nonzero a∈X has exactly one. For the third leg let λ be a nonzero element of Y*, a form on Z vanishing at z. The map v↦λ M(v) is injective (each M(v≠0) is invertible), so the rank after restricting to X drops by at most one. Counting the 63 unique annihilators of the V-contractions shows every nonzero λ drops by one. This proves rank five on the last leg too; applying the same counting using the X-contractions proves the remaining perfect matching. This is a necessary tensor criterion, not just a condition on one choice of basis.
 
-The V-to-X and V-to-Y* matching maps must be *nonlinear*. For the V-to-X map, a linear null partner a(v) would make M(v)a(v)=z for every v≠0. Reading a functional taking z to one says a quadratic Boolean function is the indicator of v≠0, impossible in dimension six. For V-to-Y*, use α∈A with φ(α)=1. For the unique nonzero annihilator λ(v), invertibility forces λ(v)M(v)α=1; a linear λ(v) gives the same contradiction. This does not assert nonlinearity of the third matching.
+The V-to-X and V-to-Y* matching maps must be *nonlinear*. For the V-to-X map, a linear null partner a(v) would make M(v)a(v)=z for every v≠0. Reading a functional taking z to one says a quadratic Boolean function is the indicator of v≠0, impossible in dimension six. For V-to-Y*, use α∈A with φ(α)=1. For the unique nonzero annihilator λ(v), invertibility forces λ(v)M(v)α=1; a linear λ(v) gives the same contradiction. The third matching is nonlinear too, by an intrinsic test which also proves the first two facts without using the borders: if a matching were a linear map between two legs, use its invertibility to identify those legs. Every contraction on the remaining leg would then be an alternating bilinear form, because a vector paired with itself is a zero under the matching. Alternating forms have even rank, contrary to rank five. This argument applies to all three matchings.
 
 ## No binomial field multiplication pencil at rank six
 
