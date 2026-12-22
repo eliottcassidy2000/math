@@ -33,3 +33,6 @@ using delta_i+delta_j<=T-k+2<=64-k. The symmetric lower bound holds at i. The ol
 
 ## Archive mechanisms
 The specific transfers will be linked in the companion discussion: rank-one missing-coordinate reconstruction; odd-cycle torsion and the absolute-shtuka common-cut method; exact integer energy versus formal rational gluing. The previous deficit29 Smith theorem is the mathematical starting point.
+
+## 5. No zero row survives the resulting genuine completion
+If B_i=0 and the no-full-hole branch applies, the completed Moore graph has all 57 neighbors of i in D (the repair changes only low/low edges). Each of those 57 vertices is deficient in the original G and so is incident with at least one deleted edge. No two of those neighbors can be joined in the Moore graph, by girth. Each deleted edge therefore pays a deficit at a different endpoint outside that neighborhood. This requires total deficit at least 114, contradicting T<=62. Thus the reconstructed zero row is itself impossible a posteriori; the argument does not need to assume away that row before the rank calculation.
