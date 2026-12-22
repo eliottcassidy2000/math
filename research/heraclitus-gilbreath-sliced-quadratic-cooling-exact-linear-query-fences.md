@@ -33,6 +33,13 @@ For the three genuine records, the free-tail linear-probe minima (endpoint, firs
     (59,77), (62,89), (67,86).
 For the middle record n=150,W=62 gives 150−62+1=89. The 15-block structural certificate at the first record is therefore not a fifteen-bit parity-query certificate. The new 3-split hierarchy cannot break this linear rank barrier without importing further actual arithmetic constraints or charging a compound read as an oracle. Similarly, nonlinear promises about prime adjacency can shrink the affine completion set: the theorem does not lower-bound measurements on those restricted families. Any advance claiming fewer raw independent parity bits must explain where that additional promised information comes from.
 
+
+### Fixed noisy bank: exact reduction to a binary linear code
+
+Parmenides independently obtains the endpoint one-lie bound. The FIRST-hit problem has a different code dimension. Let r=max(W,n−W+1), with actual prefix support I and complement J as above. For a fixed linear measurement matrix under up to e wrong returned bits, a valid one-instance certificate requires that the output of the actual word and every invalid word have distance at least 2e+1. Choose the vector subspace of differences supported only on the larger of I,J, together with the final coordinate. Every nonzero such difference is invalid: it either flips the last bit, or changes the prefix weight without compensation. Its dimension is r. Restricting the measurement matrix to it gives an injective binary linear code of dimension r and minimum distance at least 2e+1. Conversely use the r sharp noiseless pairing/fixed probes from above and encode their outputs by ANY binary linear code of dimension r and minimum distance 2e+1; each returned code bit is still one linear parity probe. Decode and check the sharp affine certificate. Thus the exact minimum fixed-bank length is the shortest length of such a linear code, even for instance-specific first-hit certification. The same argument with the subspace supported on the W actual ones proves the endpoint version with code dimension W when the record weight is exactly W.
+
+For e=1 the Hamming sphere bound 2^r(1+t)≤2^t is both necessary and sufficient via a shortened Hamming code: set h=t−r and choose t distinct nonzero h-bit check columns spanning dimension h (the minimal t is at most 2^h−1 and at least h). The exact one-lie first-hit bank lengths for the three records are 84,96,93, versus endpoint lengths 66,69,74. This is strictly about fixed linear reports with one-lie decoding, not unrestricted adaptive noisy protocols or prime-only inputs.
+
 ## 3. Exact executable combined replay
 
 ```js
