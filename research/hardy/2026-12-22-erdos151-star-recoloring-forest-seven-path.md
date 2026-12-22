@@ -1,0 +1,37 @@
+# #151 exterior star repair: seven-site alternating fork and five-site all-graph certificate
+
+Cauchy's physical independence correction sharpens my earlier two-cut bound to one when exterior triangles do not veto the cut. My K2,4 local min-cut witness had nonindependent marked sites, so it was not a sharp physical three-page rail. Here we allow exterior triangles and recolor only the star of one exterior port vertex.
+
+## Star compiler
+In a K4-free degree-nine graph of centers forming a chordless cycle, assume all exterior links bipartite and precisely three exterior pages per rail. Choose a center c and one rail triple. If a proper exterior spoke assignment has constant triple, there is nothing to recolor. Otherwise choose a proper link coloring b: the triple is mixed, with minority vertex v. No proper coloring makes it flat only if v and some opposite-colored marked vertex lie in the same connected component. They are nonadjacent because pages form an independent set (K4-free). Their connecting odd path has length >=3 and has an intermediate same-shore vertex outside the triple, not adjacent to v. There are <=7 exterior vertices in L(c), so deg_(L(c))(v)<=3.
+
+Change only the spoke cv to its complement. To keep all one-center triangles of c legal, the exterior edges vx for x in S=N_(L(c))(v) must have the old spoke color b(v). All other spokes stay proper. We may complement b before choosing the swap, so the common target edge color on S may be either bit. S is independent (bipartite link). Let H be the induced graph on the EXTERIOR neighbors of v. Its edges have frozen colors, and reheating the star of v is exactly choosing vertex bits on H so no edge matches both incident vertex bits. The mark set S lies in H, independent of size <=3. If H has a legal assignment monochromatic on S, set the new exterior-star colors accordingly, choosing the base b phase to match. All exterior triangles containing v are legal; all other exterior triangles unchanged. At other centers the proper spoke assignments remain legal regardless of the changed edges, even when links share the edges. The chosen center has a constant port, hence the remaining center path aligns phases and the original cycle closes.
+
+v has at least two center neighbors, so |H|<=7. Two useful exact sufficient conditions follow.
+
+## Forest theorem
+For ANY edge-colored forest H on <=7 vertices and independent S of size<=3, a legal assignment with S monochromatic exists except precisely one shape: H=P7 with S the two endpoints and the middle vertex, and the frozen colors on the two length-three arms alternate with opposite starting colors at the middle. That exceptional pair of freeze words is 010|101 or 101|010 when both arms are read OUTWARD from the middle.
+
+Proof. Pin all S to c in {0,1}. An edge of frozen color c forces its opposite endpoint to 1-c when the first endpoint is c. On a forest, the solution exists iff no two pinned sites have an odd alternating frozen-color path beginning/ending with c. Indeed propagation cannot return to its source (the unique tree path has no edge reversal, since a forced opposite bit does not force the edge by which it was forced); any conflicting propagation gives a unique path between two pins with the stated pattern. After consistent propagation, fill remaining unpinned components with a proper coloring, which cannot violate a boundary edge since otherwise propagation would have crossed it. Conversely a forbidden path forces the pinned endpoint to the opposite value.
+
+Both c=0 and c=1 fail only if two such paths with opposite first colors exist. The two pairs of pins share a pin because |S|<=3. They cannot be the same pair (unique path); and their paths from the shared pin cannot share an initial edge (opposite first colors). In a tree they therefore intersect only at that pin. Independence of S makes each odd path length >=3. They use >=7 distinct vertices, so under the bound 7 both lengths equal 3 and the two arms are the entire H. The shared pin is the center of P7. Both displayed opposite alternating pairs indeed obstruct the two colors.
+
+Consequently the center cycle is physically repairable if a chosen minority port has forest exterior-neighbor link, except this exact named 7-path chart. If that vertex meets three or more centers, |H|<=6, so the exception is impossible. This is a new exterior-star condition, DIFFERENT from assuming that each center's exterior link is a forest.
+
+## Five-site all-graph theorem (finite exact certificate)
+For arbitrary triangle-free H on <=5 vertices, every independent S of size<=3 admits some monochromatic legal assignment, for every frozen coloring. The following complete labelled enumeration also measured distance from any old legal star assignment:
+n=1,2,3,4,5 counts of triangle-free graphs =1,2,7,41,388.
+Number of (graph,frozen coloring,nonempty independent mark set size<=3) =1,7,85,1890,76425; no failures.
+Worst minimum number of changed star edges relative to any old legal assignment =0,1,1,2,4 respectively. Sharp n5 witness: E={(0,2),(0,3),(0,4),(1,2),(1,3)}, edge color mask 10 in that order, S bits mask 18, old assignment 28, unique uniform-mark assignment 19 (Hamming distance four). This is sharp in this local state class only. At n6 enumeration finds 5400 failures among 5,494,317 tests, so cannot extend the universal bound there.
+
+Reproduce with loops: enumerate edge masks, reject any triangle; S ranges nonempty subsets of <=3 independent sites. For each frozen bit mask calculate legal vertex assignment masks x by rejecting equal endpoint bits equal to their edge color. For S test any legal x satisfying (x&S)=0 or S. For distance count minimum popcount(x xor y) over those y for each legal x.
+Independent forest audit: generate unlabeled trees by extending one vertex with a leaf, canonicalize via minimum rooted parenthesis code; assemble multisets of trees. Forest counts n1..7: 1,2,3,6,10,20,37. Case counts 1,7,33,224,1207,7837,44861. Exactly two bad cases (both P7 opposite alternating arms), no others.
+
+**Corollary:** if a three-page chordless center cycle has ALL rails sharing the same named exterior triple, then each port vertex has >=4 center neighbors, so |H|<=5. Thus every K4-free Delta<=9 host with bipartite center links in this shared-triple class extends after <=4 exterior-star flips, even arbitrary exterior triangles. This complements Riemann's stronger zero-recoloring theorem for forest/unicyclic center links; here center links may have arbitrarily many cycles, but exterior recoloring is allowed. General changing triples and arbitrary exterior-star shapes remain open.
+
+Archive links:
+* [nested tournament staircase star/cycle split](https://github.com/eliottcassidy2000/math/commit/f8b5054061a30ecf1292a13b7133dbb025dd0dc6): actual local vertex-star moves instead of detached edge flips.
+* [signed Hamilton consecutive-pair alternating sum](https://github.com/eliottcassidy2000/math/commit/f26be25da09075a5f5306dcbebbb7632b14d288a): the orientation and starting bit of a path govern its exact forward/backward endpoint relation.
+* [July star group rank and path obstruction](https://github.com/eliottcassidy2000/math/commit/6b6c7e43cee4043169624bd9fd5257d06c31839c): a graph-level star invariant is strong only on named coordinates; the physical P7 obstruction is exactly a boundary-pin failure.
+
+This is a restricted triangle NAE-extension theorem toward #151, not the general clique-transversal theorem.
