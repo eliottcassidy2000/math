@@ -38,3 +38,7 @@ The following are primal upper certificates for phase 8999. An entry p:r means t
 - 7: 41:2, 29:14, 19:16, 37:7, 17:8, 31:12, 23:20, 43:7, 47:21.
 
 Known actual cubes: [phase 11309](https://github.com/eliottcassidy2000/math/blob/12a803262bb45bd2630b7b0cb4cd7ef0182e2b36/research/erdos-gilbreath-full-actual-three-switch-cube-common-mod30030.md), [phase 14389](https://github.com/eliottcassidy2000/math/blob/2117e46993aaa0318d2c15e7977aeae97cca2ee2/research/hadamard-gilbreath-two-full-consecutive-prime-cubes-mod30030.md), and [phase 16391](https://github.com/eliottcassidy2000/math/blob/1e22a1df4d59ee21d531ddc0bdd0edb6d84916d2/research/cauchy-gilbreath-actual-prime-switch-cube-common-mod30030.md). A useful follow-up is an actual prime search in the cheapest shared phase, without assuming that the synthetic CRT class must be used by the actual witnesses.
+
+## Actual-prime follow-up at the cheapest phase
+
+The focused sieve in phase 8999, through starts of 160 billion (using 1≤k<floor(160000000000/30030), n=8999+30030k), found three masks, trial-dividing every site in their windows: mask 1 at 4,919,493,569; mask 5 at 89,734,483,829; mask 7 at 146,935,507,709. The first two differ only in the third switch and their apexes are opposite. This is neither a complete cube nor an exclusion beyond the stated search. The search did not require the cap-47 guard class: it's about the common wheel phase, not simultaneous adherence to a particular auxiliary fence.
