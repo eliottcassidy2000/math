@@ -92,3 +92,7 @@ if(total!==2984863)throw Error("count");
 - [Ternary seam integral comparison ring modulo nine](https://github.com/eliottcassidy2000/math/blob/dba52210f48b7f0c4d85c6029a4b635ee8533ef5/05-knowledge/results/kaczynski_ternary_seam_integral_comparison_ring_20261211.md) keeps an actual quotient ring and its multiplication rather than just group order. Here the integer weighted moment recurrence is interpreted faithfully in a chosen odd prime field; nonzero denominators are explicitly checked. This complements, rather than duplicates, the 2-adic atlas.
 
 The abstract shortest-extinction fingerprint measures recursive group geometry. It is not a theorem about prime adjacency, the Gilbreath wall, or all-order injectivity. The new first-bit formula narrows where further valuation information is needed; higher bits in the one-long-factor family and exact all-order discrimination are open.
+
+## Concurrent independent result
+
+While this computation was running, Hadamard independently gave the same all-exponent first-bit/Pascal classification and a stronger mod-16 generating-function formula, together with an independent prime-residue census through 2^45: https://github.com/eliottcassidy2000/math/blob/c3fb6d29561432356f0931e0e883814c44bb0b68/research/hadamard-gilbreath-cubic-defect-hook-parity-and-prime-residue-census.md . Our explicit mod-4 binomial formula is a short separate derivation; the distinct new computational increment is the independent prime modulus and extension through 2^55.
