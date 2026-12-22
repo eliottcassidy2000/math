@@ -46,3 +46,30 @@ Try all unused unordered chords. Accept a state if |A∪B|≤1. Otherwise depth 
 * [Alternating Frobenius power-bank cycle syndrome](https://github.com/eliottcassidy2000/math/blob/3ff74665f867f0fcfc0a8a69745b7aa9f4796fd1/research/erh-frobenius-additive-power-bank-adaptive-cycle-one-error.md) identifies the common circular interval containing the fault. Our nested binary tapes are physical witnesses for a similar two-outcome subproblem, even though the original report palette is ternary.
 
 No unknown-prime adjacency or prime-2 wall claim follows from these read budgets.
+
+## Strengthening: charge bridges when they first become nonbridges
+
+The logarithmic gap can be closed to a single query by replacing the final suppressed-chain argument with the chronology of bridge disappearance. Let k be the least integer n+1+k≤2^k as above. Then
+```
+n+k−1 ≤ A(n) ≤ n+k.
+A(n)=n+k whenever n+2k>2^k.
+```
+More explicitly, if r=A(n)−n then the necessary budget inequality is n+2r+2≤2^(r+1).
+
+Proof: follow the all-zero branch to its connected bridgeless stopping graph. Exactly n of its queried edges connected distinct components at their insertion; each became a bridge. Label the edges that joined already-connected endpoints e_1,...,e_s in chronological order, with s≤r. Every time e_j is inserted, contract the bridge-free blocks of its *current* component just before the insertion. The bridges along the unique path between its endpoints in that tree cease to be bridges. Let L_j count those bridges, and note that no previously nonbridge edge ever becomes a bridge on adding edges. Consequently sum_(j=1)^s L_j=n exactly.
+
+Challenge the j-th closing edge with one nonzero report, keeping the earlier reports zero. Before the challenge, deleting an eligible bridge f on that path divides the current component into two shores. Flip the shore containing the chosen endpoint of e_j, subject to omitting the anchor if it is in the component. The true report is nonzero on e_j, and only f must have lied earlier. All these flipped sets for one endpoint are nested, since they are ordered along the bridge tree path. When the anchor is in the component, choose the sign giving at least ceil(L_j/2) such bridges (its projection onto the path separates the two possible signs). Include the all-zero tape with lie on e_j, giving P≥1+ceil(L_j/2) candidates. If the anchor is not in the component, take all L_j nested shores for the same endpoint and include both tapes constant zero or constant one on that component, with lie on e_j: P=L_j+2. All bits on each of the other free components are arbitrary and independent as before.
+
+At the challenge time t the query graph has c components and cycle excess exactly j, hence t=n+1−c+j. If the anchor is in the affected component, there are c−1 free groups; otherwise c−2. The previous threshold/free-component adversary applies without any change: the bridge shores are nested, so every bound-vertex comparison has at most two possible values, while tying free groups consumes a query without reducing the chain. In the anchored case,
+```
+r≥j+ceil(log2(1+ceil(L_j/2)))
+=> L_j≤2^(r−j+1)−2.
+```
+In the unanchored case,
+```
+r≥j−1+ceil(log2(L_j+2))
+=> L_j≤2^(r−j+1)−2.
+```
+Thus the same capacity holds at every closing edge. Sum over j≤s≤r to get n≤2^(r+1)−2−2r. This implies n+1+(r+1)≤2^(r+1), so k≤r+1. If r=k−1 and n+2k>2^k, the necessary inequality fails, proving the exact upper value on the indicated infinite end intervals. No candidate order or query graph symmetry assumption is needed after the challenge. The remaining uncertainty is one read, rather than O(log log n).
+
+Three further archive mechanisms: [two-port book path-cover adaptive pseudoforest fixed](https://github.com/eliottcassidy2000/math/blob/3ff74665f867f0fcfc0a8a69745b7aa9f4796fd1/research/one-lie-two-port-book-path-cover-adaptive-pseudoforest-fixed.md) prices the all-zero physical graph and changes policy after a lone nonzero; our charge is assigned to each actual bridge's first resolution event. [S197 minimal path/cycle continuation interface](https://github.com/eliottcassidy2000/math/blob/3ff74665f867f0fcfc0a8a69745b7aa9f4796fd1/session197/lowcycle/CYCLE_INTERFACE.md) distinguishes a cycle count from the marked start response; here the cycle count j alone is not the state, and only the new bridge path provides nested candidates. [July THM-2069 deletion evaluation code and matroid cogirth](https://github.com/eliottcassidy2000/math/blob/3ff74665f867f0fcfc0a8a69745b7aa9f4796fd1/01-canon/theorems/THM-2069-k-deletion-code-cogirth-crt-wheel.md) identifies initial low-weight deletion failures with cocircuits; our single-bridge cut candidates become exactly the physical two-error support ambiguity at the first closing edge, and charging their disappearance produces the adaptive budget.
