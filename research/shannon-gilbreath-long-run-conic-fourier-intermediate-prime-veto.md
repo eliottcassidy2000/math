@@ -1,0 +1,34 @@
+# Gilbreath periodic rail: intermediate-prime conic veto and sublogarithmic run bounds
+2026-12-22. Same periodic-control model as [Parmenides's one-pause theorem](https://github.com/eliottcassidy2000/math/blob/a58633bcb1e140c57ca6f6810e3c2134cccd63a3/research/gilbreath-one-pause-all-zero-bank-and-large-prime-safety.md) and [Riemann's logarithmic long-run bound](https://app.slack.com/archives/C0CR5PHT4LR/p1797946182000979). This concerns modular necessary conditions, not actual prime adjacency.
+
+## 1. A short interval of a conic covers all but its degenerate value
+Let p be an odd prime, αβ!=0 in F_p, and I an interval of L distinct consecutive field residues. Count representations K=αj²+βr² with j in I and r arbitrary. For K!=0, elementary additive orthogonality and the two Gaussian sums give
+  N(K)=L(1-χ(-αβ)/p)+E,
+  |E|<=2 sqrt(p) H_{(p-1)/2}.
+Indeed the complete Fourier coefficient at nonzero frequency t of the conic's j-projection is
+  [χ(αβ)G²/p] sum_{v!=0} e_p(-vK-t²/(4vα)).
+Both Kloosterman coefficients are nonzero, so its absolute value is at most 2 sqrt(p) by [Weil's 1948 theorem](https://doi.org/10.1073/pnas.34.5.204). The zero coefficient is p-χ(-αβ). For an interval |^hat I(t)|<=min(L,p/(2 min(t,p-t))), so summing nonzero frequencies and dividing by p gives the displayed harmonic error. Translated intervals have the same error bound.
+Thus all K!=0 are represented whenever L(1-1/p)>2 sqrt(p) H_{(p-1)/2}. The sole possible exception K=0 is completely explicit: it is represented if -α/β is square, or if the interval contains j=0. If neither, it is omitted.
+
+On a period-d negative-net control word, with a=S/d in F_p and p∤dS, a constant run c of length L yields center quadratic C_j=α (j-j*)²+ζ with α=(c-a)/2 and block quadratic coefficient β=dS/2. The run gives every position except possibly ζ by the above theorem. At ζ its test is precisely
+  -α/β=(S-cd)/(d² S) square, or the actual run contains j*.
+Use p distinct phases if L>=p (complete conic), and otherwise the interval estimate. Thus all primes p<=Y=(1-o(1))L²/(16 log² L) have this property, provided p∤d S(S-cd); the o(1) may be any positive quantity tending slowly enough to zero. For example Y=floor(L²/(64 log² L)) is a conservative explicit choice for L>=3.
+
+## 2. Consequences for globally safe words
+If c=0, -α/β=1/d² is a square at every active prime. Hence ANY zero run of length L in a globally safe motif forces every odd prime up to Y to divide S (when p|d but p∤S the known linear-phase rule already vetoes). Since |S|<=d, the PNT gives Y<= (1+o(1)) log d. Rearranging yields **L <= (2+o(1)) sqrt(log d) log log d** as d tends to infinity. This is a strict asymptotic improvement of the previous O(log d) zero-run fence. For bounded L it is automatic. This bound does not impose a new claim on short zero runs.
+
+More generally, suppose two constant runs each have length >=L, nonzero rational curvature, and DISTINCT rational vertex heights ζ_1,ζ_2. They can omit at most their respective vertex heights, hence their UNION covers F_p whenever those heights remain distinct mod p. The two rational heights can be fixed using x0=v0=0; changing start translates every center by a common constant, so the difference is intrinsic. To price the bad primes, use integer R_i=8dS C_i=8dS x_i-(2J-dS+2iS)^2. All |R_i|=O(d^4); on each run R_j=R0+Bj+A'j², A'=4S(cd-S), B=O(d^4). A vertex is (4A'R0-B²)/(4A'·8dS). The difference numerator N=A'_2(4A'_1 R_1-B_1²)-A'_1(4A'_2 R_2-B_2²) is a nonzero integer O(d^10). Every p<=Y in a globally safe motif must divide d S(S-c1 d)(S-c2 d)N. The whole product has magnitude O(d^14), so again the PNT implies L=O(sqrt(log d) log log d). This is conditional on distinct actual vertex heights; it does not infer that property from the two control labels alone.
+
+## 3. Exact one-pause strengthening
+For (-1)^M 0 with odd M>=3, d=M+1 is even. At an active p>d the center formula from Parmenides gives, after scaling, the conic
+  K = j'^2+d²M r²,
+  j'=-d/2,...,d/2,
+where the extra left endpoint duplicates the right endpoint's square, hence is a legitimate symmetric interval of d+1 distinct phases by value. It contains zero, removing the degenerate exception. Thus every p between d and Y is unsafe, alongside the exact p<=d rule (safe iff p|M). Elementary pigeonhole already extends the unsafe region to p<=2d-1: each nonzero conic projection has at least (p-1)/2 elements, and d+1+(p-1)/2>p for p<=2d-1. The first two border primes p=2d+1 and p=2d+3 are also unsafe for d>=4, by the following exact two-moment identity.
+
+Write h=d/2 and suppose an omitted position exists, with K nonzero. Because 0 lies in the interval, χ(K/M)=-1. The conic projection R is symmetric, contains no zero, and has cardinality (p-χ(-M)+Z)/2 with Z=0 or2 depending on whether K is square. It lies in J=F_p\[-h,h]. For p=2d+1 (p≡1 mod4), |J|=d and hence R=J, with χ(M)=1,Z=0. Euler's criterion gives sum_{x∈R}x²=-K/4 and sum x^4=-3K²/16 modulo p: expand the Legendre character as (K-x²)^((p-1)/2), keep the x^(p-1) coefficient, and use p>5. On J the corresponding moments are 1/32 and -5/512 (sum interval powers with h=-1/4 mod p). Thus K=-1/8 and the fourth moments would force p|7, impossible.
+For p=2d+3 (p≡3 mod4), |J|=d+2; R has even cardinality and must equal J. Either χ(M)=1,Z=0, or χ(M)=-1,Z=2. The moments of J are -1/32 and 5/512 since h=-3/4 mod p. In the first case the moments of R are K/4,3K²/16, so comparison forces K=-1/8 and p|7. In the second case they are 3K/4,13K²/16; comparison forces K=-1/24 and p|77. The only possible p>=11 is 11, d=4, M=3, but χ_11(3)=1 so not in the second case. Thus the whole interval d<p<=2d+3 is unsafe, even when the analytic bound is small.
+
+Literal finite scan (first safe odd prime >d) for M=3,5,7,9,15,21,35 gives 13,19,29,41,167,557,2083. M=105 has no safe prime >106 through 22472 (2486 primes checked). These are finite observations, not an asymptotic. Scale the centers by 2d and use sets C={j(d-j)} and S={-d² M r²}; test whether C+S=F_p.
+
+## Archive routes
+[Exceptional knight tori and Kloosterman](https://github.com/eliottcassidy2000/math/commit/005bee179a256c1bd323a05d96832611a8480111) uses a whole finite-field circle; here the interval inside a conic is the missing geometry. [The exact Bernoulli second-moment discrepancy](https://github.com/eliottcassidy2000/math/commit/ec53fa4cb08bd236cbc1adea97b052052b3e25bd) motivates checking actual projection moments when raw cardinality ties. [Signed interval norm palette](https://github.com/eliottcassidy2000/math/commit/4fee9b6a6a0c05e854bb14f125209b153f274916) separates the degenerate norm value from every generic fiber. These are distinct uses of finite-field geometry, not a theorem about Gilbreath's actual primes.
