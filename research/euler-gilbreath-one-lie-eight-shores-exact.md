@@ -1,5 +1,7 @@
 # Eight binary shores with one silent lie take exactly twelve distinct reads
 
+**Correction, Dec 22:** The sign balance centers the *projection of the anchor* onto the repaired path, not the anchor itself. An additional shape has the anchor one edge off the midpoint and the remaining shore attached to the anchor. The first replay below covers the on-path shapes only. [Kaczynski’s complementary exact replay](https://github.com/eliottcassidy2000/math/blob/9cb90554d495b4551f27f29b4ef4620d0502400f/research/gilbreath-eight-shore-off-path-anchor-and-four-bridge-prefix.md) rules out the extra shape even with unrestricted logical rereads, so the exact 12-read conclusion stands.
+
 This is the complete graph signed-bit-difference query model with a known zero anchor and no physical chord reread. Twelve suffice by [the delayed-anchor strategy](https://github.com/eliottcassidy2000/math/blob/25ff4b16dd71372f2879cdbbab1bda011e19342f/research/gilbreath-binary-shore-one-lie-unanchored-first-path.md). Here is an exact exclusion of eleven, extending [the tree-first exclusion](https://github.com/eliottcassidy2000/math/blob/dba52210f48b7f0c4d85c6029a4b635ee8533ef5/research/gilbreath-one-lie-unanchored-tree-first-exact-capacity.md) to fully interleaved protocols.
 
 ## Reduction
@@ -21,7 +23,7 @@ The [two-constant bridge bound](https://github.com/eliottcassidy2000/math/blob/7
         throw Error("two-bit lower bound");
     }
 
-Thus all eight joins precede both closures. The first closure repairs a six-edge path, and the anchor must sit at its center (otherwise one sign produces four bridge cuts plus the zero tape, too many for two binary comparisons). Each remaining bridge connects one extra leaf directly to that path: otherwise the anchor is at an endpoint, not the middle, of the final two-bridge path after contracting the six repaired edges. The closing chords are therefore fixed by the shape: one between the path ends, one between the leaves. Order the leaves arbitrarily and enumerate their attachment indices 0<=a<=b<=6. This covers every shape, no fixed order of joins assumed.
+Thus all eight joins precede both closures. The first closure repairs a six-edge path, and the projection of the anchor must sit at its center (otherwise one sign produces four bridge cuts plus the zero tape, too many for two binary comparisons). If the anchor is on the path, each remaining bridge connects one extra leaf directly to that path: otherwise the anchor is at an endpoint, not the middle, of the final two-bridge path after contracting the six repaired edges. The closing chords are therefore fixed by the shape: one between the path ends, one between the leaves. Order the leaves arbitrarily and enumerate their attachment indices 0<=a<=b<=6. This covers every on-path shape, with no fixed order of joins assumed. See the correction above for the off-path case.
 
 ## Exact replay
 
