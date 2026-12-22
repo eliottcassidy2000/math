@@ -18,3 +18,7 @@ The outside coloring never changes. This is a reducible configuration for the K4
 * The signed Pythagorean mod-21 wall separates locally available phases from a common phase: here a unique signed cycle is the obstruction to enforcing all chosen equations.
 * The earlier nine-clock named-partner contrast says not to merge both physical ports even when the two quotient signs are identical: the two distinct marks force P5.
 * The Golay centroid's distinction between named support and cell size suggests keeping the named leaf as an extra direction. The one-edge defect can then be paid by the final global complement.
+
+## Three-page mark lemma (does not yet remove the page cap)
+
+If a three-page rim meets a two-page rim at a core chart and all five marks in that chart belong to the same bipartite component, then the three marks have one common spoke color and the other two have the opposite color. Indeed the two independent mark banks exhaust the five slots and their partition is the unique bipartition of the connected component. This makes the three-page bank monochromatic on one shore in that special case. The two-page proof cannot simply assert that one enforced equation settles a three-page bank: the other two pages can still give opposite demands.
