@@ -1,0 +1,38 @@
+# Poveda palette extension: every countable infinite rank has the same finite tournament shadow
+
+December 22, 2026. This extends [the three-label Pascal–Catalan census](https://github.com/eliottcassidy2000/math/commit/d123cc7f08d597d4b2ef9d1eabbafa8291523570) and complements the seminar's two witness-clock ranks. Inspired by the actual factor-recovery/cover distinction in [Poveda, Lemmas 2.12 and 2.17](https://alejandropovedaruzafa.com/wp-content/uploads/2026/12/Arxiv.pdf), the following is an elementary independent theorem about countable tournaments, not a set-theoretic transfer.
+
+**Theorem.** There is one family of finite marked induced tournament types which is the exact common age of countable strongly connected tournaments with a unique rainbow-three palette, for which:
+1. every countably infinite ordinal is realized as the root rank of the tree of finite directed walks avoiding a designated color in a pathwise unavoidable palette;
+2. there are also ill-founded members (no such pathwise palette);
+3. the marked extension alphabet is just one insertion index at each stage, with exactly n+1 choices when adjoining the next point to an n-point order. In the product of these finite insertion choices, failure of the infinite palette is comeager (and has probability one for independent uniform choices).
+
+## 1. The finite certificate and the infinite sidecar
+
+Given any countably infinite linear order (A,<), orient a→a' iff a'<a. Adjoin singleton vertices b,c and orient every arc A→b→c→A. This defines a strongly connected tournament regardless of <. Every cyclic triangle is exactly {a,b,c} for a∈A; every finite strongly connected induced subtournament is the same cyclic blowup of a transitive chain with the two singletons, classified solely by its size. With b,c and the three color classes marked, every finite induced subtournament still has the same type for a given size and singleton-presence bits. Thus the entire finite age is independent of <.
+
+The rainbow palette is forced by the triangles {a,b,c}: every a has the third color. Any genuinely pathwise unavoidable three-palette must be rainbow, since repeating any cyclic triangle gives an infinite walk, so it must be that unique palette. If A is a well-order, both color-complement tournaments containing A are reverse well-orders, hence have no infinite directed walk (no infinite strictly descending ordinal sequence), and the complement {b,c} is finite transitive. If A is not well-ordered, its reverse orientation has an infinite directed ray entirely in A, so the forced palette is not unavoidable. In a countable linear order, failure of well-ordering gives a descending sequence by recursively choosing a smaller point from a subset without least element. Consequently the full three-palette condition is exactly well-foundedness of the hidden marked order, whereas the finite rainbow condition is automatic.
+
+## 2. Exact ordinal ranks on identical finite types
+
+Let A be an ordinal alpha, countably infinite. Define the root of the avoidance tree to be the empty walk, and every child to append an adjacent next vertex, with no visible-time acceleration. The rank of a terminal node is zero and the rank of any node is the supremum of its children's ranks plus one (standard well-founded-tree rank).
+
+Avoid c. A→b and b is a sink in this complement. Thus b has rank zero, while a_xi has rank 1+xi, because its successors are b and all a_eta with eta<xi. The root rank is 1+alpha = alpha, for every infinite ordinal alpha. Avoid b instead: c→A, so c has rank alpha, the root alpha+1. Avoid the color A: the two-vertex chain gives root rank 2. In the marked order (avoid A, avoid b, avoid c), the rank triple is exactly (2, alpha+1, alpha).
+
+Choosing A with the reverse-natural order gives the same finite marked types but an infinite ray (0→1→2→... in the tournament orientation). Thus identical finite palettes of every size conceal not just ordinal ranks of different heights but the distinction between well-foundedness and nonwell-foundedness. In particular finite Catalan counts cannot bound the missing rank.
+
+## 3. The exact extension register and its generic behavior
+
+Enumerate the actual elements of A as labels a_0,a_1,... in some order, and build the tournament by adding one at a time. The current linear order has exactly n+1 gaps to insert a_n; its position r_n∈{0,...,n} is the complete marked extension datum. Conversely every such insertion sequence defines one coherent countable linear order, with each finite marked projection recovered exactly. There is one unlabeled transitive chain at each finite order, so this growing register is invisible to unmarked node types.
+
+The product of all finite insertion choices has its cylinder topology. For any two fixed labels in increasing order, an extension inserting a later label strictly between them is available at some larger stage. Similarly later labels can be added below or above any named label. Each of these requirements is dense open; there are only countably many. Their intersection is a dense G-delta set of linear orders dense and without endpoints, hence order-isomorphic to the rationals. In particular these lifts are not well-orders and fail the pathwise palette, although every finite strong prefix has the unique perfect rainbow certificate.
+
+There is also an exact probability statement. Assign independent continuous uniform random variables U_i to the labels and order by their values. By exchangeability the insertion indices are independent uniform on {0,...,n}: each finite permutation has probability 1/n!, and the insertion code bijects finite permutations with the product of the gap choices. Almost surely the random sample is dense in (0,1) and has no endpoints (apply the elementary countable rational-interval test). Thus under the natural uniform marked-lift law the pathwise palette fails with probability one. Nevertheless the well-ordered lifts are dense too: every finite order can be extended by placing all future labels at its top, giving order type omega. Dense availability and automatic local projection are not universal correctness.
+
+## 4. Archive cross-links / scope
+
+- [Erdős 592 bounded coordinate context](https://github.com/eliottcassidy2000/math/commit/e37bba5aadddd87c265bb4de52f474384a29268f) separates ordinal witness order from finite coefficient context. Here *every* infinite countable ordinal avoidance rank has the same finite marked tournament age; a bounded context cannot distinguish them.
+- [Rule 30 profinite pivot boundary](https://github.com/eliottcassidy2000/math/commit/7ae897659139094cfb6d3ffbb85c19a99f88db05) realizes every finite orientation matrix but carefully avoids asserting a countably infinite simultaneous realization. Here the insertion register is a fully coherent realization, yet generic choices fail the well-founded criterion.
+- [Rank-eleven AP spine](https://github.com/eliottcassidy2000/math/commit/1bbabde84ed8a679e7a0462f5cf9a27614404d91) identifies the finite transitive Hasse spine as a marked linear relation, not a physical descent. The unmarked transitive spine count is always one; the infinite insertion sidecar determines the actual ordinal rank.
+
+The new distinction compared with a two-witness-clock rank is that this rank is intrinsic to a specified physical walk tree and is arbitrary even in a fixed finite tournament age. It does not imply arbitrary rank in a particular effective Collatz certificate. Compare with the stationary-label decoder in Poveda: a family of available local labels and a coherent generic lift do not by themselves enforce all-path well-foundedness; the paper uses a genuine surjective factor map and specific preservation hypotheses.
