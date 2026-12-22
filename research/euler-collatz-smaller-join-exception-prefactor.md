@@ -1,0 +1,7 @@
+# Polynomial prefactor for the Collatz smaller-join counting envelope
+
+In [the smaller-join result](https://github.com/eliottcassidy2000/math/commit/abe4709225bbb0ffa4d6ca007e813e9bd1bba8ca), the number of candidate exceptions in a dyadic shell is bounded by B_t=Σ_{o=0}^t min(binomial(t,o),3^o). Let α∈(1/2,1) solve H₂(α)=α log₂3, where H₂ is binary entropy. Set E=α log₂3 and β=(log₂3)/(2(log₂3−H₂'(α))). Then B_t=Θ(2^(Et) t^(−β)), with α≈0.6090897679, E≈0.9653844417, β≈0.3562065654.
+
+Proof. The ratio binomial(t,o)/3^o has successive ratio (t−o)/(3(o+1)), decreasing in o. The ratio is one initially, grows for large t, then falls through one at one cutoff k_t. Stirling, uniformly for |o−αt|=O(log t), gives the base-two logarithm of that ratio as (H₂'(α)−log₂3)(o−αt)−(1/2)log₂t+O(1). Testing integer positions on either side gives k_t=αt−log₂t/[2(log₂3−H₂'(α))]+O(1). The initial geometric sum is comparable to 3^k_t. The binomial tail is at most a constant times 3^k_t: its first term is less than 3^(k_t+1), and its successive ratios are bounded uniformly below one because α>1/2. This proves the two-sided estimate on B_t, and replaces the previous O(t·2^(Et)) upper bound on possible exceptions by O(2^(Et)t^(−β)). The lower bound is only for the counting envelope, not the actual exceptions.
+
+Archive routes: the tournament A000568 short-cycle correction follows the subleading scale; the first-hit ballot occupancy treats the crossover as a sharp cutoff; the ragged Ferrers/Smith staircase measures the two sides separately. No universal descent claim follows.
