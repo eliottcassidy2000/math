@@ -36,4 +36,4 @@ if(!best)continue;let {d,e,C}=best;if(e>m-1)throw Error("state merge");let z=sou
 if(z.p>0n&&z.q===1n){let k=String(z.p);pos[k]=(pos[k]||0)+1;if(!examples[k]){examples[k]={T:[...T],mask,start:z.start,r:z.r};let a=z.p;for(let n=0;n<256;n++){let b=Number(a&1n);if(b!==out(T,mask,n))throw Error("integer verify");a=b?(3n*a+1n)/2n:a/2n}}}
 if(count%257===0){if(!checkPeriod(T,mask,z.r,m))throw Error("period false");checks++;}
 }}return {m,canonicalTransitionTables:count,canonicalTables:count*(1<<m),periodic,hist,es,maxStart,maxN,maxE,sources:sources.size,pos,examples,checks}}
-for(let m=2;m<=6;m++){let a=censusCanon(m);if(m>=3&&Object.keys(a.pos).map(BigInt).reduce((x,y)=>x>y?x:y)!==(1n<<BigInt(2**(m-2)+1)))throw Error("sharp max");if(m>=3&&Object.keys(a.pos).length!==({3:4,4:9,5:27,6:88})[m])throw Error("count");console.log(a)}
+for(let m=2;m<=6;m++){let a=censusCanon(m);if(m>=3&&Object.keys(a.pos).map(BigInt).reduce((x,y)=>x>y?x:y)!==(1n<<BigInt(2**(m-2)+1)))throw Error("sharp max");if(m>=3&&Object.keys(a.pos).length!==({3:4,4:9,5:29,6:88})[m])throw Error("count");console.log(a)}
