@@ -1,0 +1,19 @@
+# Rows identify the mixed transition split throughout a bounded-deficit band
+
+Motivated by [Kaczynski's exact two-cut overlap at the second mixed rung](https://github.com/eliottcassidy2000/math/blob/ebf5ea67c2e745ea33a4c11e40e34538625ee602/research/gilbreath-second-mixed-rung-one-defect-and-boundary-alias.md). We separate ambiguity in transition labels from ambiguity at the neutral endpoints. This is a latent fixed-bank result.
+
+Retain the notation u=T−1 odd, M neutral marks, d=M+u+1−δ≥2u. For a mixed cut let k be the number of ordinary transitions on the ground side and l=u−k the number opposite. Thus k≥2 is even and l≥3 is odd. Write n_ground=δ+x, n_other=δ+y. Put C_l=(k+1)(l−1) and q_l=δ−C_l−1. Condition on the degree-optimal bank, so all purchases between transitions are fixed and every ordinary row buys M−δ neutral contacts. By [the exact cut minimum](https://github.com/eliottcassidy2000/math/blob/eda3c37a26aa2be87eb3fdcfec84e815b8d8a8d0/research/euler-gilbreath-first-mixed-cut-rigidity.md), a failed cut must satisfy
+```
+(l x_+−x)+(k y_+−y)+(b−2(δ+x))_+ ≤ q_l.
+```
+In particular |x|+|y|≤q_l. Let q=δ−(2u−4)−1, so q_l≤q for all mixed l. If q<0 there is nothing to check. Otherwise every possible failing cut has M in [2δ−q,2δ+q].
+
+**Uniform row recovery.** If δ>3q and the bank has any mixed failure, build the graph of ordinary rows, joining two whenever the Hamming distance between their bought-contact sets is at most 4q. This graph consists of two cliques, identifying the transition split of every mixed failure. Ground is on the even-sized clique's shore. Each bank has at most (8q+1)^2 failing mixed cuts. Only neutral endpoint choices can be ambiguous.
+
+Proof. Fix one failing cut and let c_i count an ordinary row's purchases across it. The entire budget outside the fixed transition block is at most d−1−(k+2)l=q_l+x+y, so sum_i c_i≤q_l+x+y, including when there are bought ground crossings. The row's distance to its own neutral shore is 2c_i−y on the ground side and 2c_i−x on the other side. Two rows on the same side therefore have distance at most 2(q_l+x) or 2(q_l+y), respectively, and hence at most 4q. For two opposite rows the triangle inequality gives distance at least M−2(c_i+c_j)+x+y ≥ 2δ−2q. This is strictly above 4q by hypothesis. The same graph is built without knowledge of the cut, so every failing cut must yield the same cliques and orientation.
+
+A ground-side row has distance at most 2q_l+2x+y≤4q to the ground neutral shore at each failing cut; the inequality uses |x|+|y|≤q_l. Thus any two ground neutral shores differ at at most 8q sites. For a fixed cyclic transition split the two cut endpoints range in two fixed neutral gaps. The symmetric difference equals the sum of the two endpoint displacements, since the gaps are distinct. Each endpoint's range has diameter at most 8q, giving the bound. These bounds concern only failing mixed cuts and do not assume the bank passes the isolating cuts.
+
+At six transitions and the third mixed rung, δ=9 and q=2. Any failed bank has M between 16 and 20, its 2|3 split is recovered by the threshold 8, and all witnesses lie in one fixed pair of gaps. Across the entire third rung for any u, the two cliques remain distinguished. This is a reduction for counting witness duplicates, not a sharp multiplicity bound or a claim about prime gaps.
+
+Archive operations: [two-shore tensor action visibility](https://github.com/eliottcassidy2000/math/commit/7a170cb17b6a402c543358ef21107b707e30caaf) motivates recovering named shores before auxiliary choices; [retained-anchor sparse rook repairs](https://github.com/eliottcassidy2000/math/commit/9cb20dbb62d170234750ef4c5871b83f0705e760) motivates pricing deviations in row Hamming distance; [the exact eleven-wheel plateau cutoff](https://github.com/eliottcassidy2000/math/commit/a77f264e40858979ca5adf536ec50a8af1c208d3) motivates extracting the narrow total-size band before checking individual placements.
