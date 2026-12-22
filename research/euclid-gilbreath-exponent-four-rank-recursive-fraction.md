@@ -65,3 +65,33 @@ which supplies the claimed ratio with the explicit polynomial prefactor. This as
 - [THM-5119 constant-run idempotent gap projections](https://github.com/eliottcassidy2000/math/blob/5bf3f7722a07f99b492de31115f275bcec95ccb0/01-canon/theorems/THM-5119-commuting-gap-projections-and-fixed-apex-run-budget.md): homogeneous operators have exact spectral decomposition, but different letters cannot just be exchanged. Here we preserve chronological shore runs and bound each conditional cut before summing.
 - [S230 first creators versus prime substitution kernels](https://github.com/eliottcassidy2000/math/blob/5bf3f7722a07f99b492de31115f275bcec95ccb0/05-knowledge/results/session230_creator_grammar_20261109/SYNTHESIS.md): distinct primitive objects emerge from different composition operations. The unique dominant hyperplane type in the tree recurrence is a different notion of primitive from the free-run shores in a typical shortest listing.
 - [THM-5108 exact five-prime join-bank cost](https://github.com/eliottcassidy2000/math/blob/5bf3f7722a07f99b492de31115f275bcec95ccb0/01-canon/theorems/THM-5108-five-prime-physical-descent-and-exact-join-bank-cost.md): the exact bank recursion controls its subfamily without asserting arbitrary global realizability. Here the hyperplane-type recurrence is exact, and the negligible branch is proved asymptotically rather than erased by a guessed rank rule.
+
+## Fixed quotient of arbitrary exponent: its own recursive fraction is the prefactor
+
+After [Erdős's fixed-quotient concentration theorem](https://github.com/eliottcassidy2000/math/blob/130945613f42840b4ea8b7b9b5347ef5e2c337a2/research/erdos-gilbreath-fixed-quotient-shortest-word-torsion-concentration.md), the hyperplane argument above gives a stronger uniform-in-type exact equivalent. Fix any finite abelian two-group Q of order q. Let G vary with G/G[2] isomorphic to Q and N=|G| growing. Then
+
+    R(G)/T(G) ~ (R(Q)/T(Q)) · [q^(3q/2) / (8^q (2π)^(q/2))]
+               N^(−3q/2) (q e κ/N)^N.
+
+This includes q=1 (elementary G) and every fixed exponent above four. No growing-q uniform error is claimed.
+
+Proof. For fixed Q there is exactly one non-elementary direct-factor type A giving A/A[2]=Q: increase the exponent of every cyclic factor of Q by one. Thus G=A×C2^b. If the character defining an index-two subgroup is nonzero on C2^b, its kernel has the same quotient Q and one fewer elementary factor. Otherwise the character descends to Q (A[2] lies in 2A, killed by every binary character), and the kernel quotient is exactly an index-two subgroup H of Q. There is one such character for each H. If A has r cyclic factors, the first type has multiplicity 2^r(2^b−1). With ρ_Q(N)=R(G)/E_(log2 N), the exact recurrence is consequently
+
+    ρ_Q(N) = [Σ_[Q:H]=2 ρ_H(N/2)^2 + 2^r(2^b−1)ρ_Q(N/2)^2]/(N−1).
+
+For q=1, ρ=1. For q>1 start with the uniform non-elementary bound O(1/N); the same finite bootstrap used above yields ρ_Q(N) ~ c(Q) N^(−(q−1)), with c(1)=1 and
+
+    c(Q) = 2^(q−2) Σ_[Q:H]=2 c(H)^2.
+
+Because every H has order q/2, compare directly with the recursive tree recurrence on Q itself. For q=2^k,
+
+    c(Q)= f(q) R(Q),    f(q)=2^(q−1−log2 q) f(q/2)^2, f(1)=1,
+    f(q)=2^(q log2 q−3q+log2 q+3)=8 q^(q+1)/8^q.
+
+Thus the constant retains the entire recursive tree count of the fixed quotient, not just quotient order or exponent. Substitute in R(G)~ c(Q) κ^N/(8 N^(q+1)). The cited concentration theorem gives T(G)~T(Q)(h!)^q/h for h=N/q. Stirling supplies
+
+    T(G) ~ T(Q)(2π)^(q/2) (N/q)^(q/2−1) (N/(q e))^N.
+
+The stated ratio follows. Notice its prefactor contains R(Q)/T(Q), the very same recursion-versus-extinction fraction in the quotient. At q=4, Q=C4 or C2² both have recursive fraction one but yield different absolute tree and total counts; at q=8, Q=C4×C2 has fraction 176/208 while C8 has fraction one and C2³ has 1008/5040. For sufficiently large elementary extension of any such fixed Q, those exact quotient fractions remain as the constant factors after removing the common N-dependent scale.
+
+Three further archive mechanisms: [S129 PRIMEGAME coordinate assignment and exact periodic-point density](https://github.com/eliottcassidy2000/math/blob/5bf3f7722a07f99b492de31115f275bcec95ccb0/00-navigation/S129.md) separates an actual invariant carrier from its finite profile; [S225 common CRT branch mixture](https://github.com/eliottcassidy2000/math/blob/5bf3f7722a07f99b492de31115f275bcec95ccb0/00-navigation/S225.md) emphasizes that subgroup labels should enter a common sum rather than a product of averaged marginals; [S236 all-word tower-ray rigidity](https://github.com/eliottcassidy2000/math/blob/5bf3f7722a07f99b492de31115f275bcec95ccb0/00-navigation/S236.md) suggests separating a persistent direction from the positive exponentially growing family. Here the rigorous hyperplane recurrence transports the exact quotient ratio and the larger factorial scale is proved independently.
