@@ -1,6 +1,6 @@
-# Universal square-cluster closure in the fully pinched degree-nine #151 reduction
+# Universal square-cluster closure: the fully pinched cubic degree-nine #151 subregime is excluded
 
-2026-12-22. Combine the [unrestricted four-square ladder veto](https://github.com/eliottcassidy2000/math/commit/d054f781ffa95311c4c97e2b43e5533789f1bf29) with the [named induced-collar compiler](https://github.com/eliottcassidy2000/math/commit/be01917e6ec660a7f09411ad68a41e9165fdc168). **Every square cluster with at least two squares is excluded even with arbitrary pentagon contacts.** The remaining square clusters, if any, are singletons having no pentagon meeting three or more of their vertices. The singleton case with remote edge-only pentagons is NOT excluded by a bound on total incidences. This is still a restricted fully pinched reduction, not general #151.
+2026-12-22. Combine the [unrestricted four-square ladder veto](https://github.com/eliottcassidy2000/math/commit/d054f781ffa95311c4c97e2b43e5533789f1bf29) with the [named induced-collar compiler](https://github.com/eliottcassidy2000/math/commit/be01917e6ec660a7f09411ad68a41e9165fdc168). **Every square cluster with at least two squares is excluded even with arbitrary pentagon contacts.** The last singleton with no pentagon meeting three or more of its vertices is also excluded by the exact exterior-stub test recorded in the final section below. The singleton case with remote edge-only pentagons is NOT excluded by a bound on total incidences; it is excluded instead by the literal exterior edge-site capacity proof. This is still a restricted fully pinched reduction, not general #151.
 
 ## Finite closed family, not a cutoff
 Squares meeting in a cubic graph share an edge. Begin with a single square and add every possible length-three path along an existing edge. At most two vertices are new. Reject triangles, degree >3 and a four-square ladder subgraph, using exact subgraph matching. Quotient by graph isomorphism only after building the labeled union. A finite queue closes at TEN graph types, one more than the old pentagon-free catalogue. Every whole square cluster can be constructed in this manner; any square not adding an edge is already counted. This queue therefore proves an all-order upper bound on cluster sizes under the ladder veto.
@@ -20,7 +20,7 @@ Rows are (vertices, original edges, squares): collar count, sewings, capacity su
 6,8,5    3     4096    4   0  0
 6,9,9    1      512  512   2  2
 ```
-The K3,3 row is the two previously certified sewings in the [original closed component proof](https://github.com/eliottcassidy2000/math/commit/974e71c644f300d0df36c14e4750b839c342007d): all forced neighbors are high-face or known-low, and each known low edge has three forced common neighbors, so a distinct extra center would produce a fourth. That eliminates both. The cubic component with no square at all is also excluded by the [square-free theorem](https://github.com/eliottcassidy2000/math/commit/de0efdeb3e47de67a883dc98f7e101bb147b03a4). The sole remaining fully pinched case is thus the presence of singleton squares with remote contacts.
+The K3,3 row is the two previously certified sewings in the [original closed component proof](https://github.com/eliottcassidy2000/math/commit/974e71c644f300d0df36c14e4750b839c342007d): all forced neighbors are high-face or known-low, and each known low edge has three forced common neighbors, so a distinct extra center would produce a fourth. That eliminates both. The cubic component with no square at all is also excluded by the [square-free theorem](https://github.com/eliottcassidy2000/math/commit/de0efdeb3e47de67a883dc98f7e101bb147b03a4). The sole remaining case after these tests was singleton squares with remote contacts; the final section gives its independent closure.
 
 The full replay uses the original catalog transition and expanded matching chart. It tests each graph by its original shape label, not by coincident pentagon incidence counts. Run in a JS function/Node wrapper; about 1.9 million matching charts. Scope depends on the cited physical collar and unconditional ladder theorem.
 
@@ -108,4 +108,33 @@ for(let p of parts){let n=v0+1+Math.max(-1,...p),base=[...F,...remain.map((u,i)=
 let stats={};for(let sh of shapes.filter(s=>s.sq>1)){let G=collars([sh]),Z={graphs:G.length,tries:0,cap:0,free:0,page:0,w:[]};for(let g of G){let r=chart(g.E,g.m,g.safe);Z.tries+=2**g.m;Z.cap+=r[0];Z.free+=r[1];Z.page+=r[2];if(r[2])Z.w.push({g,w:r[3]})}stats[sh.n+":"+sh.E.length+":"+sh.sq]=Z;}console.log(stats);
 ```
 
-Archive moves: the [October finite-root kernel](https://github.com/eliottcassidy2000/math/blob/de0efdeb3e47de67a883dc98f7e101bb147b03a4/05-knowledge/results/finite_seed_kernel_20261005.md) disallows a guessed cutoff in favor of closed transition obligations; [November profinite source escape](https://github.com/eliottcassidy2000/math/blob/de0efdeb3e47de67a883dc98f7e101bb147b03a4/session199/profinite-source-escape/PROOF.md) demonstrates why every finite modular test is not a physical realization without bounded height; [LRC S173 gap-automaton carrier scout](https://github.com/eliottcassidy2000/math/blob/de0efdeb3e47de67a883dc98f7e101bb147b03a4/04-computation/lrc14_gap_automaton_carrier_codex_s173.py) separates a quotient of carriers from physical runner structure. Here closure certifies the bounded geometry and the actual collar certifies each local receiver. None of the archives supplies the singleton missing step.
+Archive moves: the [October finite-root kernel](https://github.com/eliottcassidy2000/math/blob/de0efdeb3e47de67a883dc98f7e101bb147b03a4/05-knowledge/results/finite_seed_kernel_20261005.md) disallows a guessed cutoff in favor of closed transition obligations; [November profinite source escape](https://github.com/eliottcassidy2000/math/blob/de0efdeb3e47de67a883dc98f7e101bb147b03a4/session199/profinite-source-escape/PROOF.md) demonstrates why every finite modular test is not a physical realization without bounded height; [LRC S173 gap-automaton carrier scout](https://github.com/eliottcassidy2000/math/blob/de0efdeb3e47de67a883dc98f7e101bb147b03a4/04-computation/lrc14_gap_automaton_carrier_codex_s173.py) separates a quotient of carriers from physical runner structure. Here closure certifies the bounded geometry and the actual collar certifies each local receiver. None of these archive analogies by itself supplies the missing singleton step.
+
+
+## Final singleton closure: retain exterior terminal edge-sites (independent replay)
+
+The earlier singleton phase with no edge among the four distinct outside neighbors cannot be discarded by the total-incidence lemma. Instead use the sharper [literal exterior-stub closure](https://github.com/eliottcassidy2000/math/commit/d08002bdc5b3ead8ecf1ea4b56266edde3cbf29a) and test ONLY original four square-edge sites. At a square edge all four ordinary closing connectors are named: two square edges and two spokes. Their actual matching bits give every low label (including a possible exterior stub edge-site), so there is nothing to be gained by any unknown connector. Exterior stubs are distinct actual H-edges: the four exterior neighbors are distinct and independent. The unknown far endpoints need not be distinct but none can be on the square, which is already cubic. Therefore high-face adjacency of any exterior stub to a square-edge site is impossible. We may read a return with either terminal an exterior stub, provided the two middle connectors are marked. This recovers precisely the information our previous fully-named-terminal projection discarded. The capacity test at the four square edges is exact as a necessary condition.
+
+Independent 256-chart replay, using a separate direct chart from the published source, rejects 224 at the first square edge and all remaining 32 at the second. This closes the last singleton and hence all square-connected clusters. The square-free theorem forbids the complementary fully pinched case. **The entire fully pinched cubic subregime of the degree-nine minimum-counterexample reduction is eliminated**, subject to the existing physical reduction and return lemmas. Partial pinches and general Erdős #151 remain open.
+
+```js
+const E=[[0,1],[1,2],[2,3],[3,0],[0,4],[1,5],[2,6],[3,7],[4,8],[4,9],[5,10],[5,11],[6,12],[6,13],[7,14],[7,15]],A=Array.from({length:16},()=>[]);
+E.forEach(([u,v],i)=>{A[u].push(i);A[v].push(i)});
+let fail=[0,0,0,0],surv=[];
+for(let b=0;b<256;b++){
+ let M=[],O=[],L=E.map(()=>[]),R=E.map(()=>new Set);
+ for(let e=0;e<8;e++){let[u,v]=E[e],p=A[u].filter(x=>x!==e),q=A[v].filter(x=>x!==e);
+  M[e]={};O[e]={};
+  for(let k=0;k<2;k++){let a=p[k],z=q[k^((b>>e)&1)],y=q[k^1^((b>>e)&1)];
+   M[e][a]=z;M[e][z]=a;O[e][a]=y;O[e][y]=a;L[a].push(z);L[z].push(a);
+  }
+ }
+ for(let i=0;i<E.length;i++)for(let c=0;c<8;c++){let f=O[c][i];if(f===undefined||f>=8)continue;
+  let x=M[f][c];if(i===x||E[i].some(v=>E[x].includes(v))||L[i].includes(x))continue;
+  R[i].add(x);R[x].add(i);
+ }
+ let j=R.slice(0,4).findIndex((r,i)=>r.size>1+L[i].length-new Set(L[i]).size);
+ if(j<0)surv.push(b);else fail[j]++;
+}
+if(surv.length||fail.join()!=[224,32,0,0].join())throw Error("unexpected singleton replay");
+```
