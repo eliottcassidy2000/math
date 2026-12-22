@@ -1,0 +1,10 @@
+# Noisy b-interval queries: fold runs without folding the target
+In the latent single-high observer, suppose the target has 2r cyclic runs and a query may be a union of at most b physical line intervals. For fixed t lies,
+
+    Q(r,b,t) = log2(r/b) + t log2 log2(r/b) + O_t(1)
+
+as r/b tends to infinity, uniformly in integers 1<=b<=r. This holds under the once-only convention, treating a union as one physical report.
+
+Construction. The physical line has an alternating run sequence of length n, either 2r or 2r+1: a cyclic run crossing ground appears as two equal-colored end runs. Chunk this sequence into consecutive blocks of m=2 ceil(n/(2b)) runs. There are at most b blocks. Map each run to its local index in its block. A given local index always has the same color because the block length is even; the final block may be shorter. A virtual interval of local indices lifts to the union of one contiguous interval of slots per block (some may be empty), hence at most b physical intervals. If a virtual query uses a circular arc, instead use its nonwrapping complement and invert the report. Distinct virtual physical line intervals lift to distinct physical unions, since the first full block witnesses every difference. Apply [Shannon's once-only single-interval theorem](https://github.com/eliottcassidy2000/math/blob/57ff0f961dafbe698fc44d9ef4b6f5e4cd94a1eb/research/shannon-gilbreath-all-lies-once-only-weighted-median-fresh-gap.md) on m=Theta(r/b) local indices to locate the virtual index. If b=1 and m=n+1, use the n actual indices so no slot need be empty.
+
+Lower bound. [Shannon's signed transition potential](https://github.com/eliottcassidy2000/math/blob/bf3b3ff3ec0a0bb5786514b837b47e32c8182c91/research/shannon-gilbreath-binary-transition-potential-arbitrary-lies.md) gives r/b <= t! 2^q / q^t (1+O_t(log q/q)), uniformly in b, for query budget q. Its inversion is q >= log2(r/b)+t log2 log2(r/b)−log2(t!)−o(1). No claim that individual constituent intervals inside different unions are distinct: the once-only constraint is on the queried physical unions. No prime realization is assumed.
