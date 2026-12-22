@@ -1,0 +1,17 @@
+# Exponential erasure robustness of the complementary tangent wedge bank
+
+2026-12-22. Extend [the unrestricted simultaneous Artin observer theorem](https://github.com/eliottcassidy2000/math/commit/89d6e4dd4d3b59464a97e9d6effdf875ddfbe226). With 2d distinct tangent directions over algebraically closed characteristic zero, the unordered complementary product wedges w_P=F_P∧G_P span Λ² S_d. Their smallest nonzero alternating functional support is at least
+R_d = max(1+floor((d−1)/2), ceil(binomial(2d−2,d−1)/(2d))), d>=3.
+This is a lower bound, not claimed optimal. So the wedge bank remains spanning after arbitrary removal of <R_d rows.
+
+Proof. Given nonzero alternating B on S_d, the quadratic Q(A)=B(tA,uA) on S_(d−1) is not identically zero, as the anti-diagonal proof in the earlier note shows. For A=product over d−1 named tangents t−α_i u, the resulting symmetric polynomial in the d−1 roots has degree at most 2 in each. It is nonzero because every degree-(d−1) binary form over k splits, and the scalar-leading-one chart is dense.
+
+Elementary symmetric interpolation bound: a nonzero symmetric P in k coordinates, of individual degree <=r, evaluated on unordered k-element subsets of N distinct nodes, has at least binom(N−r,k) nonzero evaluations if N>=k+r. Induct on k. At most r choices of first node make the remaining polynomial identically zero, since some nonzero coefficient polynomial in the first coordinate has degree <=r. For each of >=N−r remaining choices, the induction on N−1 nodes gives >=binom(N−r−1,k−1) nonzero subset evaluations. Each unordered nonzero evaluation is counted k times. Multiplying and dividing gives the stated binomial bound. Base k=1 is ordinary univariate interpolation. Apply with N=2d,k=d−1,r=2: at least binom(2d−2,d−1) named products A have Q(A) nonzero.
+
+For each such product A, the complement consists of d+1 factors. If B vanished on all pairings extending A by one factor, the Lagrange basis argument would force Q(A)=0. Each supported pairing is used by exactly 2d such (d−1)-subsets (delete one factor from either shore). This gives the second bound.
+
+For the first bound, suppose at most m pairings are supported by B. Fix any d−2 named factors A0. For each supported partition at most TWO remaining factor choices L can make A0 L fit entirely in one of its shores. Indeed either A0 is mixed, yielding none, or A0 itself lies in a d-shore with exactly two unused places. (If d=2 A0 empty, this step is not used.) Thus at least d+2−2m choices of L have Q(A0L)=0 via the Lagrange argument. If m<=floor((d−1)/2), that leaves at least three choices, forcing Q(A0L)=0 identically in L. Free the remaining fixed factors one at a time by the same quadratic interpolation as in the earlier proof. This implies Q=0, contradiction.
+
+Consequence: if a simultaneous local Artin observer has a two-dimensional degree-d associated graded output, then at least R_d of the full complementary pencils surject there, and all those image ideals equal m^d by Nakayama. Thus even after deleting up to R_d−2 arbitrary pairings, sharp length 3d remains necessary to separate the survivors. With a one-dimensional output, choose a second independent functional and apply the same wedge lower bound to force at least R_d full leading images as well. The generic three-tangent observer still works. This is a robust observation-resource result, not a Schanuel conjecture proof.
+
+For d=3,4,5,6,7,8,9,10 the lower bound is 2,3,7,21,66,215,715,2431 respectively. 
