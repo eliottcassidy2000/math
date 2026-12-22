@@ -24,7 +24,7 @@ b=(M³+a)/t−t²−at.
 ```
 Consequently the total number of positive dyadic solutions across *all* cube-gated dyadic scales and coefficients b≤B is O_ε(B^ε) for each ε>0. Proof: there are O(log² B) possible scale and power-of-two pairs (a,M); each M³+a≤O(B³) has O_ε(B^(ε/2)) divisors by the elementary divisor bound, absorbing log² B. This is substantially stronger than the general density-one upper bound within these particular residue progressions. It counts triples (a,b,s), not just distinct b, and remains uniform over all available gates.
 
-One may use p=7 for every cubic scale with b≡5 mod7. At a=8, the two gate progressions are b≡5 mod7 or b≡4 mod13, precisely 19/91 of the b≡1 mod3 progression. The exceptional 6487 belonged to both cubic-residue mechanisms; this proof forces e multiple3 without a large scalar wheel. The 6487 adjacent cube bound is also sharpened by M>t and the multiple-of-a step.
+One may use p=7 for every cubic scale with b≡5 mod7. At a=8, the two gate progressions are b≡5 mod7 or b≡4 mod13, precisely 19/91 of the b≡1 mod3 progression. The exceptional 6487 belongs to the mod7 progression; this proof forces e multiple3 without a large scalar wheel. The 6487 adjacent cube bound is also sharpened by M>t and the multiple-of-a step.
 
 ## 2. Exact positive-basin certificate through 2^40, across every cube-gated scale
 
