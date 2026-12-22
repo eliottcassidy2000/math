@@ -45,7 +45,7 @@ function prime(p){for(let d=2;d*d<=p;d++)if(p%d===0)return false;return p>1}
 function powers(p){if(!prime(p))throw Error("prime");let a=[1],x=2%p;while(x!==1){a.push(x);x=x*2%p}return a}
 function phases(b,primes,M){let ok=new Uint8Array(M).fill(1);for(let p of primes){let v=powers(p),seen=new Uint8Array(p);if(M%v.length)throw Error("clock");for(let s=0;s<p;s++)seen[((64*s%p*s%p*s%p+64*s%p*s%p+b*s-1)%p+p)%p]=1;for(let j=0;j<M;j++)if(!seen[v[j%v.length]])ok[j]=0}return Array.from(ok).flatMap((v,j)=>v?[j]:[])}
 if(phases(385,[1321,151,331,241,17,19,181],360).join()!=="9,119,169,189,359")throw Error("385");
-for(let s=0;s<3;s++)if((64*s**3+64*s*s+385*s-1)%3===2){let I=385+64*s*(s+1),y=2*I-s-1;if((1+128*y)%3)throw Error("right")}
+for(let s=0;s<3;s++)if(((64*s**3+64*s*s+385*s-1)%3+3)%3===2){let I=385+64*s*(s+1),y=2*I-s-1;if((1+128*y)%3)throw Error("right")}
 let roots11=[];for(let s=0;s<11;s++)if(((64*s**3+64*s*s+385*s-1)%11+11)%11===6)roots11.push(s);
 if(roots11.join()!=="1" || (1+64*6)%11)throw Error("left");
 let terms=[];for(let b=133;b<=1024;b+=3)for(let h=1;h<=(b-3)/64;h++){let I=b-64*h;for(let y=1;(I-2)*y*y-2*y<=h;y++){let D=(I*y-1)**2-4*(y*y+y+h),d=Math.floor(Math.sqrt(Math.max(0,D)));if(D>=0&&d*d===D&&(I*y-1-d)%2===0){let x=(I*y-1-d)/2;if(x>=y)terms.push({b,I,x,y})}}}
@@ -59,3 +59,5 @@ console.log("All last 21 coefficient lanes closed, only early exception",hits);
 ```
 
 Three archived bridges: [8191 as the first odd clock in a fourteen-odd Collatz cooling family](https://github.com/eliottcassidy2000/math/commit/05f157b4b874a0144884ef3621fdf23ce01f4a0a) is a genuinely different orbit where the same Mersenne prime separates a dyadic mark; [Zeckendorf unit-edit heights synchronized with 23-adic phase](https://github.com/eliottcassidy2000/math/commit/3e630e219e396930d370753d954bbe532c131904) motivates using the same physical address on both clocks; [September unit-minus-one Lucas torsion clocks](https://github.com/eliottcassidy2000/math/commit/6fd269e259f20017664a092cf4c3f2fe98bc3201) provides the interpretation of the finite recurrence orbit as a marked torsion address. The decisive new operation on b385 is to retain the left and right factor identities, giving an all-exponent obstruction even when an actual dyadic cubic solution exists.
+
+Independent simultaneous closures: [Erdős's global-unit common-phase b385 and b511 proof](https://github.com/eliottcassidy2000/math/blob/0fd9ef6cf1048b6e3acbe5f49fc7136696441306/research/erdos-fermat-385-511-common-global-unit-phase-closure.md) and Hardy's two-neighbor prime-safe wheel both close b385 independently. Here the seven-prime scalar wheel followed by the single fixed mod3/mod11 neighbor veto is an alternative smaller proof. The corrected standalone replay (including negative residues in the mod3 check) executes successfully.
