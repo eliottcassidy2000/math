@@ -26,7 +26,7 @@ For activated n_i≤X a row contributes at most 2X/n_i points; partial summation
 For the heavy maxima compatible with B, Σ_A μ(A)≤M Σ_A μ(B∩A)≤M J_B. Thus Euclid's periodic-screen harmonic estimate for each activated cylinder can be summed even though they overlap. It bounds the limsup heavy contribution by Σ_A μ(B∩A)≤∫_B ω 1[S_N>ε]. Importantly the activation of any contained original row guarantees activation of its heavy ancestor. Combining gives
     limsup_X h_X(1_B·1[any activated tail hit after N])
         ≤ 2M ε J_B + ∫_B ω 1[S_N>ε].
-The same estimate with B replaced by B∩{W_K≤k} keeps its own fixed period. First N→∞ for fixed K,k, then K→∞. Dominated convergence, using ∫_Bω finite, kills the integral on finite-W points by the conditional divergence hypothesis. Finally ε→0 yields no escaped multiplicity on B∩{W finite}. The countably many clopen screens with finite width integral cover Haar-a.e. finite-W point by hypothesis; joint laws share Haar location marginal. V≥W from finite-prefix comparison, so V=W everywhere up to null sets. This proves the claim.
+The same estimate with B replaced by B∩{W_K≤k} keeps its own fixed period. First N→∞ for fixed K,k and ε>0, then ε→0 at FIXED K,k (the screen period may grow with K). The heavy integral then is bounded by ∫_(B∩{W_K≤k}) ω 1[S=∞], independently of ε. Only now send K→∞. Dominated convergence, using ∫_Bω finite, kills this integral by the conditional divergence hypothesis. Sending k→∞ yields no escaped multiplicity on B∩{W finite}. The countably many clopen screens with finite width integral cover Haar-a.e. finite-W point by hypothesis; joint laws share Haar location marginal. V≥W from finite-prefix comparison, so V=W everywhere up to null sets. This proves the claim.
 
 ## Strict classes
 
