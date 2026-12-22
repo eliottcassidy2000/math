@@ -54,3 +54,20 @@ This checks the marked tuple mechanism, not the constants of Spielman's asymptot
 - [July mod-two crossing pair-space structure theorem](https://github.com/eliottcassidy2000/math/commit/10870d84fc09d0456638131dafbaba42c1d0eec8): retain the named pair rank and its local obstruction. The new t-address bank guarantees every compatible marked pattern on independent messages, not an impossible arbitrary pattern on dependent inputs.
 
 These results strengthen the amplitude of the published Conjecture16 counterexample with optimal order of ambient rank and robust intersections. The construction is not a priority claim and does not prove a numbered Erdős conjecture or any global shtuka theorem.
+
+## 6. Deterministic bounded-order compiler via constant-length expander walks
+
+Parmenides independently gave the deterministic pair version. The t-order guarantee also derandomizes, still with O_t(m) physical gates. Use the same explicit linear encoder C. Pad its N output addresses with zeros to M=ceil(sqrt(N))^2<=4N; its nonzero distance is >=delta' M with delta'=delta/4. Let a fixed power of a lazy [Margulis–Gabber–Galil expander](https://doi.org/10.1016/0022-0000(81)90040-4) on these square addresses have constant degree D and normalized nontrivial eigenvalue lambda as small as desired; the power depends only on t,delta'. We allow its labeled parallel edges/loops as literal walk addresses.
+
+Fix a t-dimensional message subspace U. Its coordinate evaluations are t-bit covectors. By distance, outside ANY proper subspace of U* at least delta' M addresses occur (choose a nonzero message annihilating that subspace). Thus choose t independent covector values p_1,...,p_t, each with an address class A_i of size at least alpha M, alpha=delta'/2^t. Greedy choice works because there are at most 2^t possible covectors outside the span at each step.
+
+Put G_t=A_t and recursively define G_i to be those vertices of A_i with at least alpha D/4 labeled outgoing edges into G_(i+1). If |G_(i+1)|>=alpha M/2, the bad set B_i=A_i\G_i satisfies
+```
+E(B_i,G_(i+1)) < alpha D |B_i|/4,
+E(B_i,G_(i+1)) >= D |B_i| |G_(i+1)|/M - lambda D sqrt(|B_i||G_(i+1)|).
+```
+Combining gives |B_i| <=16 lambda² M/alpha², <=alpha M/2 whenever lambda²<=alpha³/32. Hence by backward induction |G_i|>=alpha M/2. There are at least
+```
+(alpha M/2) (alpha D/4)^(t-1)
+```
+labeled length-(t-1) walks that visit A_1,...,A_t in order. Each has full restriction rank on U. Enumerate ALL labeled length-(t-1) walks of this one explicit graph (M D^(t-1) of them), and append their nonempty subset XORs as before. This gives Omega_t(M) full-rank tuples for EVERY U without sampling, union bounds, or a search over messages. For each nonzero pattern, the marked output is again a distinct indexed physical wire; repeated wire forms can be materialized at constant overhead. Hence the linear-rank robust t-wise theorem admits a deterministic construction from explicit standard codes and expanders. Constants may be enormous but are independent of m for fixed t. 
