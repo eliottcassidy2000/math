@@ -24,7 +24,7 @@ The degrees of Z,A,B,I are respectively 9,9,6,4; hence the graph has 4n vertices
 
 Its reduced link is exactly Hadamard's first singleton chart: B edges 45,46 and A masks (2,9,9,14). This follows directly from the six auxiliary-edge types and the formula for center neighborhoods. In particular next receiver 4 has four common sites P=(5,6,1,2)=Q_i. It is not adjacent to the preceding root, so every **one-step** freshness check succeeds, but following the receiver successively eventually returns to Z_i.
 
-The full link at a center is triangle-free (add the incoming root adjacent only to the independent mark set). There are no triangles entirely within the auxiliary A/B/I vertices: A-only edges run by step 3 around the n-cycle, which has no triangle for n>=10; the B-only edges form the n-cycle; B_i has just one A-neighbor A_(i+1); the other edges from I_i are to B_(i-1),A_(i-1),A_(i-2), mutually nonadjacent. Thus every triangle meets a center and K4 is impossible by triangle-free center links. Every auxiliary edge has exactly one common center (from the specified neighborhoods); hence it is private. Each center-incident edge has at most four common neighbors by its link chart. Exactly 10n triangles: count 14n center-triangle incidences and subtract 4n triangles on two consecutive centers. There is no all-high triangle in this carrier: high center-to-center edges meet their common ports with at least one lower-page leg, and any triangle not on a center-to-center edge has its single-page auxiliary edge. This last condition emphasizes why the graph does not by itself realize the isolated-high-triangle obstruction.
+The full link at a center is triangle-free (add the incoming root adjacent only to the independent mark set). There are no triangles entirely within the auxiliary A/B/I vertices: A-only edges run by step 3 around the n-cycle, which has no triangle for n>=10; the B-only edges form the n-cycle; B_i has just one A-neighbor A_(i+1); the other edges from I_i are to B_(i-1),A_(i-1),A_(i-2), mutually nonadjacent. Thus every triangle meets a center and K4 is impossible by triangle-free center links. Every auxiliary edge has exactly one common center (from the specified neighborhoods); hence it is private. Each center-incident edge has at most four common neighbors by its link chart. Exactly 10n triangles: count 14n center-triangle incidences and subtract 4n triangles on two consecutive centers. There are exactly 2n all-heavy (three-or-four-page) triangles, with page profiles (4,3,3), and NO all-four-page triangle: the center-to-center edge has four common ports, of which precisely two have page counts 3,3 at the two ends; the remaining ports have a leg below three. Any triangle not on a center-to-center edge has a single-page auxiliary edge. The absence of an all-four-page face is why this graph does not itself realize the isolated-high-triangle obstruction.
 
 ## 2. Independent phase packets realize every recursive singleton word
 
@@ -58,7 +58,7 @@ Each phase c_i controls EXACTLY fourteen named edges: eight outgoing/non-predece
 
 ## 3. Proof consequence and limits
 
-This disproves the hoped-for termination argument using only local page/degree budgets, one-step freshness, and unique pinned star transfer: even at tight physical degrees, the exact same singleton can recur around an arbitrarily long cycle. The full graph is colorable, indeed it has the explicit phase cube. The local failure to change a receiver's port word is not a global inability to recolor a phase packet. It follows that to close the original isolated-high-triangle obstruction, a proof must retain either (a) freshness relative to ALL earlier deleted sites and the original anchor, (b) extra all-high faces at the root, or (c) a joint multi-star recoloring that breaks a lock packet. The cycle here has no all-high triangle, so it does NOT refute an argument using that anchor.
+This disproves the hoped-for termination argument using only local page/degree budgets, one-step freshness, and unique pinned star transfer: even at tight physical degrees, the exact same singleton can recur around an arbitrarily long cycle. The full graph is colorable, indeed it has the explicit phase cube. The local failure to change a receiver's port word is not a global inability to recolor a phase packet. It follows that to close the original isolated-high-triangle obstruction, a proof must retain either (a) freshness relative to ALL earlier deleted sites and the original anchor, (b) extra all-high faces at the root, or (c) a joint multi-star recoloring that breaks a lock packet. The cycle here has no all-four-page triangle, so it does NOT refute an argument using that anchor.
 
 ## 4. Standalone replay of the four transfer rows and local geometry
 
@@ -91,25 +91,25 @@ function verify(n,bits){
   for(let [u,v,c,p] of [[id(1,i-3),id(1,i),ci,i],[id(2,i-1),id(1,i),1-cj,j],[id(2,i-1),id(2,i),cj,j],[id(2,i-1),id(3,i),ci,i],[id(1,i-1),id(3,i),1-cj,j],[id(1,i-2),id(3,i),cj,j]])add(u,v,c,p);
  }
  let color=(u,v)=>F.get(u<v?u+","+v:v+","+u),T=0,pages=0,highTri=0;
- let degrees=A.map(a=>a.size);if(degrees.some((d,i)=>d!==[9,9,6,4][Math.floor(i/n)]))throw Error("degree mismatch");
+ let allFour=0;let degrees=A.map(a=>a.size);if(degrees.some((d,i)=>d!==[9,9,6,4][Math.floor(i/n)]))throw Error("degree mismatch");
  let pg=(u,v)=>[...A[u]].filter(x=>A[v].has(x)).length;
  for(let u=0;u<V;u++)for(let v of A[u])if(u<v){
   let P=[...A[u]].filter(x=>A[v].has(x));pages=Math.max(pages,P.length);
   if(P.some(x=>P.some(y=>A[x].has(y))))throw Error("K4");
   for(let w of P)if(w>v){T++;
    if(color(u,v)===color(u,w)&&color(u,v)===color(v,w))throw Error("mono");
-   if(pg(u,v)>=3&&pg(u,w)>=3&&pg(v,w)>=3)highTri++;
+   if(pg(u,v)>=3&&pg(u,w)>=3&&pg(v,w)>=3)highTri++;if(pg(u,v)===4&&pg(u,w)===4&&pg(v,w)===4)allFour++;
   }
  }
  let hist=Array(n).fill(0);for(let p of phase.values())hist[p]++;
- if(F.size!==14*n||T!==10*n||pages!==4||highTri!==0||hist.some(x=>x!==14))throw Error("count mismatch");
- return {n,V,edges:F.size,T,pages,highTri};
+ if(F.size!==14*n||T!==10*n||pages!==4||highTri!==2*n||allFour!==0||hist.some(x=>x!==14))throw Error("count mismatch");
+ return {n,V,edges:F.size,T,pages,highTri,allFour};
 }
 for(let n=10;n<=14;n++)for(let b=0;b<1<<n;b++)verify(n,Array.from({length:n},(_,j)=>b>>j&1));
 console.log("verified all phases n=10..14");
 ```
 
-The graph/phase consistency tests were executed for n=10..14 (all phase choices), and the all-height proof avoids reliance on enumerating further lengths. The replay above additionally checks the named phase packet counts and absence of all-high triangles.
+The graph/phase consistency tests were executed for n=10..14 (all phase choices), and the all-height proof avoids reliance on enumerating further lengths. The replay above additionally checks the named phase packet counts and absence of all-four-page triangles and the exact 2n heavy-face count.
 
 ## Three archive routes
 
