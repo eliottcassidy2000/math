@@ -45,3 +45,17 @@ Independent full minimax on all q=2,3 examples with 2<=m<=q+1, b<m, 0<=e<=min(m-
 - [Variable-width Gilbreath shard gluing](https://github.com/eliottcassidy2000/math/commit/02939f53dd9b418bd77844886e05c2d45e32d379): a gluing test keeps all levels that change status rather than only the seam endpoints. Here the complete second-failure deficit line is checked point by point, with the first partial class providing the exact k-point reserve.
 
 This is an exact two-erasure extension of the all-field chronological budget. It does not prove a general e>=3 law or an unmarked tournament theorem.
+
+## Further exact rung: four or five erasures in the full line menu, b=1
+
+Gauss independently obtained the two-erasure law, and also the three-erasure case b=1, from a residual-intersection count (Slack 1797919741.229359). There is one more full-menu improvement:
+
+    S_1(e)=2q-1, C_1(e)=2q+e-1, for e=4 or 5 and q>=e,
+
+when all q+1 directions are available. Query one complete class; if it has no erasures stop. Otherwise query a second whole class. Suppose r erased lines have appeared, split as r_1+r_2=r. The residual uncovered points form exactly the grid of intersections of those omitted rows and columns. The initial success count is 2q-r. Thus at most r-1 further successes are allowed.
+
+For r<=3, the residual deficit r_1 r_2<=r-1. Repair each uncovered point by any fresh line through it; one exists whenever q+1>=e+1 (the point is uncovered and at most e of its readers can fail). For r=4 only the split 2+2 needs a saving. The two diagonals of the residual four-point grid are distinct physical lines, neither in an original class. They may be parallel in characteristic two, which does not affect their distinctness. Query one; if it is erased, query the other. At most one more erasure remains when e<=5, so one diagonal succeeds and covers two deficit points, leaving at most two singleton repairs. This uses at most three successes =r-1.
+
+For r=5, necessarily e=5 and no erasures remain. The only troublesome split is 2+3. Pair four of the six points into two disjoint pairs, each using different rows and different columns (e.g. cyclically shift column labels when matching the two rows). Each pair determines a distinct fresh line, which succeeds. At most two singleton repairs remain. Thus at most four successes are needed. Splits 1+4, 0+5 already fit the budget.
+
+The one-erasure lower bound and success normalization prove equality. The construction requires the relevant diagonal directions; the b=1 full-menu theorem does not automatically apply to a sparse set of named directions. Nor does this prove e=6: a 2+2 grid could then suffer two further diagonal erasures. The new proof explicitly exploits a pairwise geometric repair rather than paying one success for each uncovered point.
