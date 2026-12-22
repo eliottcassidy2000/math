@@ -6,7 +6,7 @@ ceil((2B+T)/5) + I,
 I=1 for T=1 and B=2 mod 5, or T=2 and B=9 mod 10;
 I=0 otherwise.
 ```
-In every case a binary–ternary anchor names all six rows, so translates tile the sector. This asserts when six rows fit, not that larger classes are impossible outside the known six-row band.
+A binary–ternary anchor gives a translation tiling except when T=1 and B=9 mod 10, where the construction proves existence only. This asserts when six rows fit, not that larger classes are impossible outside the known six-row band.
 
 **Lower bound.** A binary column spends at least six pair agreements, a ternary at least three. Equality at 2B+T=5d requires all 15 pairs to have exactly d agreements; binary columns are balanced and ternary columns are perfect matchings. Every triangle has even sum of its binary distances. At T=1, applying this first to three distinct matching edges' representatives and then to a matched pair plus a third vertex gives contradictory parity. At T=2 and B=9 mod 10, d=(2B+2)/5 is even and B−d odd. The mod-two binary distance graph is a cut (the row parity cut), so the XOR of the two ternary matchings must be the complement of a cut. The XOR has maximum degree two; the only complement of a cut in K6 of maximum degree two is two disjoint triangles. A symmetric difference of two matchings is a union of alternating even cycles, contradiction.
 
@@ -20,7 +20,7 @@ In every case a binary–ternary anchor names all six rows, so translates tile t
 6 1 3: 14,22,26,38,42,50 | 001122
 7 1 4: 14,14,22,22,42,42,50 | 001122
 8 1 4: 14,22,22,26,38,42,42,50 | 001122
-9 1 5: 14,14,22,22,22,42,42,50,50 | 001122
+9 1 4: 22,26,28,38,42,44,50,52,56 | 100012
 10 1 5: 14,14,22,22,26,38,42,42,50,50 | 001122
 1 2 1: 22 | 001122,001122
 2 2 2: 22,22 | 001122,001122
@@ -33,4 +33,8 @@ In every case a binary–ternary anchor names all six rows, so translates tile t
 9 2 5: 14,14,22,22,26,38,42,42,50 | 001122,001122
 10 2 5: 14,22,22,26,26,38,38,42,42,50 | 001122,001122
 ```
-For each line, take the six marked rows, verify their pair agreement counts are ≤d and that some binary and some ternary coordinate together take all six values. To go from B to B+10, append all ten unordered balanced splits of six rows, adding precisely four agreements to each pair. It preserves the anchor and both the expression and the claimed optimum increase by four. To tile, index rows by their two anchor coordinates and translate their remaining coordinates by every vector of remaining symbols, adding mod 2 or mod 3 in its own coordinate. Each ambient word chooses exactly one row from its two anchor coordinates, then exactly one translation. No prime-frequency assumption is used.
+For each line, take the six marked rows, verify their pair agreement counts are ≤d and that some binary and some ternary coordinate together take all six values, apart from the stated B=9, T=1 exception. To go from B to B+10, append all ten unordered balanced splits of six rows, adding precisely four agreements to each pair. It preserves the anchor and both the expression and the claimed optimum increase by four. To tile, index rows by their two anchor coordinates and translate their remaining coordinates by every vector of remaining symbols, adding mod 2 or mod 3 in its own coordinate. Each ambient word chooses exactly one row from its two anchor coordinates, then exactly one translation. No prime-frequency assumption is used.
+
+**The unbalanced exception cannot use this anchor.** Hadamard independently gave the unbalanced ternary construction in the research discussion. It is the ten balanced binary splits with mask 14 deleted. All ternary classes are subsets of shores of that deleted split, so a pair agreeing on the trit had one agreement deleted from the ten-column bank. It now has three binary agreements and one ternary agreement. Cross-shore pairs have four binary agreements and different trits.
+
+In fact a balanced ternary column is impossible at the optimum in this residue. For B=9+10u, d=4+4u the pair-average slack is 3, and the minimum binary distance of a pair is B−d plus its ternary agreement bit. If the ternary groups are pairs forming a matching M, the parity of these base binary distances is the octahedral graph K6 minus M. Actual binary-distance parity is a cut, so at least the minimum edit distance from that graph to a cut must be paid out of the slack. A cut of smaller shore size 0,1,2,3 has minimum disagreement respectively 12,9,4,5 with K6 minus M, by subtracting the matching edges it crosses. The minimum is four, exceeding three. Thus no maximum six-word code can be indexed by a single binary digit and that trit in this residue. A non-anchored tiling remains a separate question.
