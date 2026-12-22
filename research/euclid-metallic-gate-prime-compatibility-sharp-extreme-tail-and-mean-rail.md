@@ -55,8 +55,8 @@ Here π_split counts eligible primes p with ε_p=+1. All split primes generate t
 
 ## 5. Exact finite controls
 
-72,928 independent positive/sign-and-q modular checks: a=1,2,3, eligible p≤101, 2≤m≤1000, using BigInt recurrence mod p^(d+1) to check q, against the CRT predicate. Sweep m=2..1,000,000 with the actual prime order sieve:
-| a | N max | first m | active primes | counts for N=0,1,2,3,4 | mean | partial µ through 10^6 |
+71,928 independent positive/sign-and-q modular checks: a=1,2,3, eligible p≤101, 2≤m≤1000, using BigInt recurrence mod p^(d+1) to check q, against the CRT predicate. Sweep m=2..1,000,000 with the actual prime order sieve:
+| a | N max | first m | active primes | counts for N=0,1,2,3,4 | mean | partial µ through scan prime ceiling |
 |---|---:|---:|---|---|---:|---:|
 |1|4|179696|3,7,43,199|819593,166848,12944,591,23|.19460119|.15573759|
 |2|4|99480|7,11,17,19|794933,186233,17619,1171,43|.22515623|.21451883|
