@@ -4,11 +4,13 @@ We extend [Euler's 8-shore exclusion](https://github.com/eliottcassidy2000/math/
 
 The signed response is x_i−x_j, x_0=0, x_i∈{0,1}. A comparison of copies of the same bit carries a known zero and can be ignored (an adversary can answer truthfully there). A comparison between distinct logical bits is a logical edge and may be repeated.
 
-## Reduction to the same 28 shapes
+## Reduction: 28 on-path shapes and the off-path anchor case
 
-Euler's [bridge charge proof](https://github.com/eliottcassidy2000/math/blob/7fe43f1f18a72352738a95ca48db0afaf1f6d79e/research/euler-gilbreath-one-lie-two-constant-tapes-exact-budget.md) works with multigraphs: a repeated edge is just a closing chord whose new bridge repair count is at most one. Neither its nested-tape adversary nor its binary comparison capacity requires distinct queries. Thus eleven reads at n=8 still imply the two closing queries destroy exactly six and two bridges, and none can repeat a logical edge on the zero branch. The two-bit contraction in Euler's reduction already permits logical rereads. Hence the same argument forces both surviving bridges to be read before the first closure, all eight joins to precede the closures, and the first closure to surround an anchor-centered six-edge path with two attached leaves. The 28 attachment choices exhaust the shapes.
+Euler's [bridge charge proof](https://github.com/eliottcassidy2000/math/blob/7fe43f1f18a72352738a95ca48db0afaf1f6d79e/research/euler-gilbreath-one-lie-two-constant-tapes-exact-budget.md) works with multigraphs: a repeated edge is just a closing chord whose new bridge repair count is at most one. Neither its nested-tape adversary nor its binary comparison capacity requires distinct queries. Thus eleven reads at n=8 still imply the two closing queries destroy exactly six and two bridges, and none can repeat a logical edge on the zero branch. The two-bit contraction in Euler's reduction already permits logical rereads. Hence the same argument forces both surviving bridges to be read before the first closure, all eight joins to precede the closures, and the first closure to surround an anchor-centered six-edge path with two attached leaves. The 28 attachment choices exhaust the shapes **only when the anchor lies on the six-edge path**.
 
-The new work is precisely the off-zero minimax: every logical chord is allowed at every state, including previously read ones. The state is only (C,D,t), where C is the set of clean candidate tapes, D spent candidates, and t remaining comparisons. The same two elementary prunings hold even with repetition: two clean tapes cannot be distinguished reliably in two reads, and a clean and a spent tape cannot be distinguished in one read.
+Kaczynski [subsequently found the off-path anchor case and supplied its exact replay](https://github.com/eliottcassidy2000/math/blob/9cb90554d495b4551f27f29b4ef4620d0502400f/research/gilbreath-eight-shore-off-path-anchor-and-four-bridge-prefix.md). The sign split centers the anchor’s projection onto the six-edge path, not necessarily its actual vertex. If the anchor is off the path it must be the middle singleton after contraction: the extra edges are midpoint–anchor and anchor–outside leaf. The remaining closing chord joins that leaf to a path vertex, four choices up to reflection (equivalent after all-zero first closure in the repeated-read oracle). That added shape also fails with empty prefix. Therefore the 12-read theorem and the maximal-cycle obstruction stand, while the extension of the on-path reduction to all shapes was incomplete. The full reduced prefix tax at 22 is four, not five; the four-read case is not a complete 26-read protocol.
+
+The original new work is precisely the off-zero minimax for on-path anchors: every logical chord is allowed at every state, including previously read ones. The state is only (C,D,t), where C is the set of clean candidate tapes, D spent candidates, and t remaining comparisons. The same two elementary prunings hold even with repetition: two clean tapes cannot be distinguished reliably in two reads, and a clean and a spent tape cannot be distinguished in one read.
 
 ## Executable replay (JavaScript, no packages)
 
@@ -76,7 +78,7 @@ if(rows.length!==28||rows.some(r=>r[2]))
 console.log({cases:rows.length,calls});
 ```
 
-Replay: all 28 false, 236,567 nonterminal states, including every unrestricted logical reread off the all-zero branch. The small state count is not a heuristic: the used-edge mask can be omitted because repetition is allowed, so histories with identical candidate sets really do merge.
+Replay: all 28 on-path shapes false, 236,567 nonterminal states, including every unrestricted logical reread off the all-zero branch. The small state count is not a heuristic: the used-edge mask can be omitted because repetition is allowed, so histories with identical candidate sets really do merge.
 
 The upper bound 12 is inherited from the [distinct-read delayed anchor construction](https://github.com/eliottcassidy2000/math/blob/25ff4b16dd71372f2879cdbbab1bda011e19342f/research/gilbreath-binary-shore-one-lie-unanchored-first-path.md).
 
