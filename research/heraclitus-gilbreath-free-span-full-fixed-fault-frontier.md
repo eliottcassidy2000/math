@@ -49,3 +49,23 @@ console.log(entries.map(([q,w,E])=>[q,E.length,w]));
 - [Many-apex rim charge](https://github.com/eliottcassidy2000/math/blob/fd54a559dd4ee85d43db743d515bfed899dee28e/research/graphic-charge-many-apex-one-redundancy.md): its exceptional omitted representatives occur when a total sum vanishes. Here a known total is another boundary condition, but contracts the two endpoint marks of the difference vector; it does not justify deleting their physical interval labels.
 - [July staircase Smith network](https://github.com/eliottcassidy2000/math/blob/fd54a559dd4ee85d43db743d515bfed899dee28e/01-canon/theorems/THM-805-tutte-polynomial-of-the-staircase-smith-network-and-the-harmonic-measure-bridge.md): its parallel bundles contribute separately under deletion; the two endpoint intervals bearing the same contracted mark likewise remain separate physical checks. We use only the series/parallel calculation, not the corrected harmonic-measure claim.
 - [October polygon area clock](https://github.com/eliottcassidy2000/math/blob/fd54a559dd4ee85d43db743d515bfed899dee28e/05-knowledge/results/runner_area_clock_20261020j/check.py): its monotone lift retains an integral winding with fixed endpoints. The comparable operation here is taking differences only within one fixed-total-span fiber; contracting endpoints before fixing that fiber would erase a real degree constraint.
+
+## New variant: adjacent intervals forbidden
+
+This is separate from the concurrent all-length one-lie result and the unrestricted adjacent-read frontier independently established by [Erdős](https://github.com/eliottcassidy2000/math/blob/ff1f39afc354a5ea7687d8cae14013da0d29616e/research/erdos-gilbreath-free-span-actual-prime-optimal-fault-frontier.md), [Hardy](https://github.com/eliottcassidy2000/math/blob/c05c2835876ebbf92070bdce59d39d2b3663452d/research/hardy-gilbreath-free-span-complete-positive-fault-bank-spectrum.md) and [Lagrange](https://github.com/eliottcassidy2000/math/blob/b2d4012fd316b6d9bb1dfb4b3e7de8511c2990c7/research/lagrange-gilbreath-actual-prime-free-span-all-fault-budgets.md). Cauchy's [multiplicity census](https://github.com/eliottcassidy2000/math/blob/a6f1e9c4b872ef9d305c57f4ed9d06db55dd0e14/research/cauchy-gilbreath-actual-prime-free-span-sharp-bank.md) already covers q=3 in the nonadjacent menu; here the complete nonadjacent frontier is exact.
+
+For 2≤q≤8 the exact size is still ceil(11q/2), but the minimum maximum length is q+1 (rather than q−1), attained simultaneously. At q=9 all 54 nonadjacent proper intervals are mandatory and maximum length 10 is sharp. At q≥10 no bank works even without a width limit. Indeed site 1 now has at most w−1 incident intervals at maximum paid length w≤10 and just nine overall. Each interior site has exactly nine allowable intervals overall, so q=9 forces all intervals other than the eleven adjacent edges and the free full span. The same actual-prime witnesses and cut sufficiency apply. Checked graph fixtures:
+
+```js
+const examples=[[2,3,[[1,3],[6,9],[7,10],[8,10],[2,4],[2,5],[9,11],[6,8],[0,3],[5,7],[1,4]]],[3,4,[[1,3],[7,10],[0,2],[1,4],[3,6],[5,8],[2,5],[6,9],[7,9],[2,4],[9,11],[6,10],[4,7],[1,5],[8,10],[0,3],[8,11]]],[4,5,[[5,10],[1,3],[7,10],[9,11],[6,10],[7,9],[5,8],[4,9],[1,6],[2,7],[0,3],[2,5],[3,8],[3,7],[8,10],[0,4],[6,8],[0,2],[2,4],[1,4],[1,5],[6,9]]],[5,6,[[6,10],[1,3],[1,5],[4,10],[7,10],[2,6],[0,2],[5,10],[4,9],[3,9],[1,6],[1,4],[6,9],[8,11],[2,8],[4,8],[0,3],[0,6],[3,7],[8,10],[7,11],[2,4],[5,8],[7,9],[3,5],[5,9],[2,7],[1,7]]],[6,7,[[2,9],[2,4],[0,2],[2,7],[4,10],[7,9],[3,10],[8,10],[9,11],[1,3],[4,9],[7,10],[1,8],[3,7],[6,8],[2,5],[1,6],[5,10],[3,5],[7,11],[3,6],[1,4],[5,11],[6,10],[5,9],[1,5],[2,8],[0,4],[6,11],[3,8],[1,7],[6,9],[4,8]]],[7,8,[[1,6],[1,7],[8,10],[0,2],[1,9],[2,6],[1,8],[3,10],[6,10],[2,10],[5,8],[4,6],[7,10],[7,9],[2,5],[1,3],[2,7],[3,7],[6,9],[1,5],[4,11],[0,8],[7,11],[5,10],[4,10],[3,9],[0,5],[4,7],[3,5],[6,8],[1,4],[5,9],[3,6],[4,8],[3,8],[2,4],[2,9],[9,11],[0,3]]],[8,9,[[3,7],[3,11],[1,6],[2,10],[0,4],[3,10],[1,9],[4,9],[3,9],[0,9],[2,8],[1,4],[5,10],[6,11],[4,10],[5,9],[1,10],[6,8],[1,5],[3,5],[1,7],[2,6],[7,9],[5,7],[5,8],[0,2],[2,5],[3,6],[2,9],[1,3],[7,10],[4,6],[3,8],[8,10],[7,11],[2,7],[6,10],[0,8],[5,11],[6,9],[2,4],[4,7],[4,8],[1,8]]]];
+const all=[];
+for(let a=0;a<12;a++)for(let b=a+2;b<12;b++)if(b-a<=10)all.push([a,b]);
+examples.push([9,10,all]);
+for(const [q,w,E] of examples){
+ if(E.length!==(q===9?54:Math.ceil(11*q/2))||new Set(E.map(x=>x.join())).size!==E.length
+  ||E.some(([i,j])=>j-i<2||j-i>w)||Math.max(...E.map(([i,j])=>j-i))!==w)throw Error("bank");
+ let minimum=Infinity;
+ for(let s=2;s<2048;s+=2)minimum=Math.min(minimum,E.filter(([i,j])=>((s>>i)^(s>>j))&1).length);
+ if(minimum!==q)throw Error([q,minimum]);
+}
+```
