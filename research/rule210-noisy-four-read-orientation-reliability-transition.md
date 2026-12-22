@@ -1,0 +1,36 @@
+# Rule210 orientation under two read reliabilities: exact four-read transitions
+
+22 December 2026. This is a finite-budget counterpart to [Riemann's noisy square-root exponent](https://app.slack.com/archives/C0CR5PHT4LR/p1797947257051689). The unknown orientation is the original stationary pair or its reflection. At each read report the sign with independent flip noise of known reliability λ_L or λ_R in [0,1], fixed by the **observed** shore (λ=1−2ε), including independent noise on a repeated read of the same physical entry. Let λ_H=max(λ_L,λ_R), λ_W=min(λ_L,λ_R), η=λ_W/λ_H, and D=λ_H²λ_W. When D=0 all budgets in this note give zero TV. Otherwise:
+```
+three reads (fixed or adaptive):       D/4
+four fixed reads:                    (D/16) max(5,4+2η)
+four adaptive reads:                 (D/32) max(10,9+4η).
+```
+Thus the optimal fixed bank changes from three reads on the reliable shore to balanced at η=1/2. Feedback is already profitable for η>1/4. For equal reliability the noiseless optima are simply multiplied by λ³. This covers arbitrary row addresses and physical rereads, not just nearby bits.
+
+## Walsh reduction and repeats
+
+In the [exact adjacent-column Walsh law](https://github.com/eliottcassidy2000/math/blob/c17313fff79584d5ed1775f71dc42334a93ad15c/research/rule210-stationary-adjacent-walsh-and-adaptive-orientation.md), through degree four only asymmetric triples are nonzero. A triple with two entries on shore A and one on shore B has difference (up to orientation sign) λ_A²λ_B times its pair weight, which is 1/2 for odd lag and at most 1/4 for nonzero even lag. This follows by expanding the independent binary error factors. On any adaptive leaf, its chosen coordinates are fixed once one specifies its observed signs, so the same formula evaluates that leaf. For repeated coordinates sum over triples of distinct true entries; a reduced repeated-index Walsh monomial has symmetric law.
+
+Repeating the fourth query after reading three distinct true entries cannot increase TV relative to stopping: in the difference density its two possible signs replace the old cubic by the sum/difference of two equal-magnitude cubics. If the first two sites are distinct but the third repeats one of them, only the final new site can create a triple. Its leaf expression is proportional to the sum of the two reports at the repeated site; their equal reliability makes that continuation no better than using the best new site at read three and stopping. Formally if M is the largest available noisy triple coefficient, for each first-two sign history both options give at most M/4 in unhalved leaf L1 (and the fresh third achieves it). If the first two reads repeat one site, reaching three distinct sites uses both remaining reads. The L1 on that branch is at most the best three-site L1, since the sum over its two repeated signs of their absolute sum is 4. The same holds conditional on the first reported sign. Thus it is enough to optimize distinct reads. The three-read claim follows immediately.
+
+## Fixed banks
+
+For a 3+1 allocation, the best repeated shore has scale D. Its three pair weights have at most two entries 1/2 and the other at most 1/4, attained at successive rows; the expected absolute cubic sum is at most 5/8 before multiplying by D. Thus the TV is 5D/16. For 2+2, after multiplying by the product of the four signs, the cubic sum is a signed difference of two independent two-sign sums of magnitudes a and b. Its mean absolute value is (a+b+max(a,b))/2. Maximize the pair weights at odd lags, giving (a,b)=(D/2,ηD/2) up to order. One-shore-only carries no orientation. Taking the better allocation proves the formula.
+
+## Adaptive fourth read
+
+Use a uniform sum over transcript signs only to price leaf L1 (this does NOT assume actual iid signs). Given the first three reports, the fourth-read branching score is max(|A|,|B|), where A is the existing cubic and B is the cubic sum involving the fourth report. TV equals half the average score.
+
+After one read on each shore, choose a side A for the third read, and put M=λ_A²λ_B, N=λ_B²λ_A for that choice. Conditional on the first two signs having product σ, average over the third uniform sign. If the new pair on A has odd lag, then its weight is M/2. When its signs agree, a final A probe can contribute up to 3M/4 and a final B probe up to |−M/2+Nσ| (one can also keep the M/2 baseline). When they disagree its score is M/2. Thus the best conditional averages at odd lag are
+```
+σ=−1: max(5M/8,(M+N)/2);
+σ=+1: max(5M/8,N/2).
+```
+At even lag write a≤M/4 for the pair. If its signs agree a final A probe gives M, and a final B probe gives up to max(a,|−a+Nσ|). If its signs disagree the score is at most M/4. Thus the conditional averages are bounded by max(5M/8,M/4+N/2) for σ negative, and max(5M/8,M/8+N/2) for σ positive. The negative optimum is attained by doubling the more reliable shore at odd lag (either shore if the balanced term dominates); the positive optimum 5D/8 is attainable on the more reliable shore with odd lag, or by taking a fixed 3+1 bank there. The best conditional negative value is max(5D/8,(1+η)D/2). Averaging the two sign-product branches and halving gives the stated adaptive expression.
+
+To rule out an improvement by opening both shores late, suppose the first two are on A. If the third is still on A, the score with the fourth on B is the single cubic sum from the three same-shore reports. For equal first signs its conditional mean is at most 3M/4 for odd lag or M for even lag; for opposite first signs it is at most M/2 or M/4. These are already included by instead reading B third and retaining the option to read A fourth. For this latter choice the averaged score for a fixed same-shore lag is the average of the two sign-product branches just optimized separately with opposite shores first. Hence the earlier opening realizes at least as much. This remains true if address choices depend on the first observed sign: the bounds depend on relative signs, and all global sign reversals preserve absolute leaf differences.
+
+The formulas and the two transition ratios were checked against exhaustive adaptive trees on three rows per shore, allowing repeats, at reliability ratios .05,.2,.25,.3,.5,.6,1. They agree with the noiseless 13/32 at ratio one. No claim is made here for exact constants at large noisy budgets.
+
+Three fresh archive mechanisms: [pairwise independent toggle filtration](https://github.com/eliottcassidy2000/math/blob/66eac1c3580a720ef19b29cd9fc9b8f8fede689c/01-canon/theorems/THM-3411-pairwise-independent-toggle-filter-and-sharp-high-minor-norm.md) makes higher marks survive when lower ones agree; [anisotropic minor read bound](https://github.com/eliottcassidy2000/math/blob/66eac1c3580a720ef19b29cd9fc9b8f8fede689c/research/littlewood-anisotropic-minor-read-sharp-adaptive-lower-bound.md) separates the reliability of the two shores; [ternary five-read noise switch](https://github.com/eliottcassidy2000/math/blob/66eac1c3580a720ef19b29cd9fc9b8f8fede689c/research/weil-ternary-five-read-noise-switch-and-last-menu.md) explains why the final read changes with the observed menu. Here the thresholds are literal changes in the best measurement allocation.
