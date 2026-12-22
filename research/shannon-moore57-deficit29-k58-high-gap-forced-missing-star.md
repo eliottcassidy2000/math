@@ -31,3 +31,21 @@ For type E, the label i0 has degree56 with exactly one low neighbor j, and t≥2
 - [March cycle-star mixed-pair capacity](https://github.com/eliottcassidy2000/math/commit/6c308849700aa9d370d8274cb52e8acdb0495f2e) is the relevant incidence perspective: each low port serves at most one shared neighbor.
 
 This is a structural reduction, not a proof of nonexistence of degree57 Moore graphs or of all deficit29 graphs.
+
+
+## 2. The missing-type star is impossible (both missing-label patterns)
+This closes the missing-type branch altogether, strengthening the star reduction. Notation: x is missing-type t=29, L its 29 low owners, i its isolated missed low, and 28 Y leaves y each owns {i,h_y} and misses j_y∈L. The h_y exhaust the other 28 lows. Every leaf has no ordinary adjacency inside W: single-port coverage forces any ordinary full-hole neighbor z of a leaf to have t_z=1, whence C_z=0. At (x,z) the full-full commutator, using F_x=0, gives
+0=C_x^T B_z+Σ_{w∈Y(x)}F_{wz},
+which forbids the adjacency. Thus F_y=F_x=0 on W.
+
+In fact for every full vertex z (including nonactive), the original full-full commutator at (y,z) reads exactly
+H[i,z]+H[h_y,z] = A[j_y,z]+A[x,z].         (†)
+Reason: the Y-neighborhood of leaf y is {x}; its ordinary full neighbors are outside W so contribute zero Y terms on the other side. These statements include z=x or z=y. All low and full terms are exposed.
+
+The 28 ordinary full ports of x adjacent to its 28 low labels h_y have H[i,z]=1 by the high classification. Also H[i,x]=1. The low i is isolated with total hole degree57; among the other lows it can miss only labels in L. In fact it misses precisely ONE label in L, because its 56 full neighbors are the 28 Y mates and the remaining 28 shared full neighbors through 28 distinct low ports l∈L (capacity saturated). Each h_y shares its leaf y with i, so its only low-hole count is that one l. Therefore H[i,R] has size56, requiring 27 extra full holes apart from x and its 28 ordinary full ports.
+
+Case A: the omitted labels j_y take at least two distinct values. For any extra regular hole z of i not adjacent x and z≠x, (†) forces z adjacent to EVERY j_y. But both labels are neighbors of x in L, so z and x would share at least two neighbors. Impossible. No extra full holes exist, contrary to the required 27.
+
+Case B: all j_y coincide with j0∈L. Consider any full neighbor z≠x of j0. It cannot be adjacent x, because x−j0−z would be a triangle. Equation (†) becomes H[i,z]+H[h_y,z]=1 for every y. If H[i,z]=0, z has 28 distinct low holes h_y, and being full its missing-row count equals t_z. Thus t_z≥28. Yet z cannot be adjacent to any h_y (holes), or any member of L other than j0 (would share two neighbors with x), so its only possible low neighbors are j0 and i. Then t_z≤2, contradiction. Hence H[i,z]=1 for EVERY such z, plus H[i,x]=1. The low j0 has no low neighbors (every member of L is a single closed-star port of x), so there are 56 full neighbors of j0, all holes of i. The 28 ordinary full neighbors of x are also holes of i and disjoint from N(j0) by triangle-freeness. That makes at least 84 full holes of i, exceeding TOTAL 57. Contradiction.
+
+Therefore at k58 any high full-hole vertex is necessarily **edge-type** with t≥28; its common label is joined to the uniquely double low port. The remaining high possibilities and t≤2 shore need further work. This exclusion uses a named low-hole budget, not averaging labels or claiming an actual Moore graph.
