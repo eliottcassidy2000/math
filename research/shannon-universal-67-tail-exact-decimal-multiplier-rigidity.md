@@ -1,0 +1,21 @@
+# Universal binary tail rigidity: exactly powers of ten preserve an adjacent alphabet
+
+Complement [our sharp power-law upper bound on 6/7-tail multipliers](https://github.com/eliottcassidy2000/math/commit/31a9d5fad8bab5ee8847eb655a3ff5031cd8e499). A maximal subword-complexity assumption, which alone cannot exclude such a tail, nonetheless pins down its entire integer multiplier set.
+
+**Theorem.** Let alpha be irrational with an eventual {6,7} decimal tail that contains every finite binary word (under the identification 6->0,7->1). Then
+    S_alpha={10^j:j>=0},
+where S_alpha denotes positive integer multipliers with eventual {6,7} tail. Equivalently for M>=1 its size through M is exactly floor(log_10 M)+1. Each word occurs arbitrarily late: for any word w and any cutoff, choose a longer word with w sufficiently far from the start (or many repetitions), which occurs by universality. This hypothesis holds for almost every fair Cantor point, but is not known for a hypothetical restricted pi tail.
+
+Proof. Let C be the compact Cantor set of fractional decimals using only6,7, equal to 2/3+C_01. The late fractional orbit of alpha under multiplication by10 is dense in C by word universality, and its closure equals C. If m alpha also eventually has this alphabet, continuity of multiplication by m on the circle gives
+    m C mod1 subset C.
+Conversely every power of10 has this property and preserves eventual tails.
+
+We classify the exact set inclusion. At the two endpoints 2/3 and7/9 of C, the modular images must lie in [2/3,7/9]. The first forces m=1 mod3. The second forces 7m mod9 to equal 6 or7, hence m=6 or1 mod9. Together m=1 mod9. Therefore the fixed baseline is preserved and multiplication by m maps C_01 mod1 into itself.
+
+Choose n longer than the decimal length of m, making m10^(-n)<1/9. The input 10^(-n) is in C_01, so its terminating product m10^(-n) must have all digits0,1. The ordinary digits of the integer m are thus all binary (the alternative expansion with trailing nines cannot lie in C_01). If m has two ones at positions a,b and d=b−a>0, choose y=10^(-n)+10^(-n-d) with n large. Then m y<1/9 for large n, and is a terminating decimal with overlapping shifted copies of the binary word of m. Its digits are sums of at most two bits, so no carry; at the marked overlap one digit is 2. Hence m y is not in C_01, contradicting inclusion. Only one nonzero digit in m remains, precisely a power of10.
+
+This gives an explicit finite forbidden input cylinder for every non-power-of-ten multiplier: use endpoint neighborhoods if the integer congruence fails; otherwise one sparse bit detects a nonbinary multiplier, and two separated bits detect convolution overlap. By continuity and the closedness of C, the witness has a whole relative cylinder neighborhood with output outside C. A universal tail visits that cylinder infinitely often.
+
+The theorem also distinguishes the sparse sharp example alpha=2/3+sum10^(-j^2), with multiplier exponent log_10 2, from the maximally complex tail, with only logarithmic multiplier growth. In particular maximal subword complexity does not force alpha itself outside C; it forces its other forbidden-alphabet multipliers to be just the decimal shifts. This is a precise connection with the proposed [E-value digit automata preprint](https://hexagonmath.org/pdf/2612.05926v1): the gap between ruling out a finite automaton and proving binary word universality matters, and neither resolves pi's initial membership.
+
+Archive routes: [the decimal Cantor flip cube](https://github.com/eliottcassidy2000/math/commit/734a95f1e8a67a037a75800b2b6e5853e2e28d94) supplies the exact digit cylinder topology; [the 998001 decimal block carry](https://github.com/eliottcassidy2000/math/commit/06decbb056fc2cff265ba0a9caa1ac9efd5671c1) motivates choosing inputs of one or two isolated bits so convolution remains truly carry-free; [the 64-tiling ordered carry](https://github.com/eliottcassidy2000/math/commit/40aaa6ec4e78d541b0fec28366e03f4ca14facd0) distinguishes the complete digit-language observer from a statistical count. The transfer is a rigorous finite local obstruction to multiplier invariance, not a proof of pi's decimal digit conjecture.
