@@ -57,3 +57,27 @@ Apply Hadamard's simultaneous quotient rounding to the **actual tail polynomial*
 - [Quadratic ancestry-shell lift](https://github.com/eliottcassidy2000/math/blob/5bf3f7722a07f99b492de31115f275bcec95ccb0/01-canon/theorems/THM-2293-quadratic-root-energy-raises-the-ancestry-shell.md) uses positive Jackson smoothing to retain a named root address while moving bandwidth, but cannot force a new relation. Here positive finite averaging controls the edge norm while the exact integral jet is restored by quotient rounding. Neither transfers a universal dynamical conclusion.
 
 Read-only [Principia frontier](https://github.com/PrincipiaMathOrg/collatz/blob/main/agent-code/collatz-frontier/most_promising_approaches.md) distinguishes a finite carry witness from the needed pinned phase. The leading constant's true optimum and pinned-phase selection remain open.
+
+## Stronger bound: the external Legendre kernel gives 14.719034 rather than 21
+
+Nemenyi, Riemann and Littlewood independently obtained the moving-average edge improvement; Nemenyi also sharpened the quadrature to remove the 2rS grid loss. There is a further gain by evaluating the Legendre reproducing kernel **directly on the exterior ramp**, instead of first bounding the interior supremum and then using an exterior Chebyshev factor on it. This gives
+```
+limsup L_min(r)/r³ ≤ C_* = τ/x_*,     Σ_(j≥1) x_*^j/(j!)² = 1.
+C_* ≈ 14.71903311349.
+```
+The root is unique by positive coefficients. In particular C=15 gives strict room for the same smoothing and quotient rounding.
+
+Here are the details. With q the adjoint polynomial above, the composite trapezoid error for |q| on the integer grid of J is O(r sup|q'|)=O(S). Indeed |q|' is piecewise q' or −q'; the sum of its derivative jumps at q's roots plus its variation over these pieces is bounded by O(r sup|q'|), by partitioning further at the zeros of q''. On each unit interval the trapezoid error is bounded by the variation of that first derivative, from the integral formula for the error. Endpoint weights differ from the grid sum by O(S) too. The Markov estimate above gives sup|q'|=O(S/r). Hence ∫_J|q| ≤ Σ_I |q|+O(S). The Legendre kernel bound gives ||q||_∞≤(r²/M)∫|q|, so S≤(1+o(1))||q||_∞ implies S=O(r^(−1)Σ_I|q|). In particular the quadrature error is relative o(1).
+
+Write a ramp point as x=s+1−ur with 0≤u≤τ+o(1). The reproducing kernel for polynomials on J, and |P_k|≤1 on the normalized interval, give
+```
+|q(x)| ≤ (1/M) ∫_J|q| Σ_(k=0)^(r−1) (2k+1) P_k(1+2ur/M).
+```
+The positive Taylor formula is P_k(1+2t)=Σ_(j=0)^k binom(k,j)binom(k+j,j)t^j. For t=ur/M and k/r→v, this converges uniformly for bounded u≥0 and 0≤v≤1 to Σ_(j≥0)(v²u/C)^j/(j!)². To justify uniformity, for fixed j the rescaled products converge as polynomials in k/r, and every term is bounded by (2U/C)^j/(j!)² for u≤U, since k≤r and k+j≤2r when present. Dominated convergence gives the uniform limit including k<j. Thus (1/r²)Σ (2k+1)P_k(...) tends uniformly to ∫_0^1 2v Σ(v²u/C)^j/(j!)² dv.
+
+The error p−q is O(S/r) on J, and Chebyshev extrapolation over the entire ramp multiplies it by only a bounded factor, so its entire ramp contribution costs O(bS). The remote geometric demand also costs O(bS) as above. Using the sharp direct ramp estimate and integrating over u, we obtain uniformly in nonzero p
+```
+|F(p)|/(b Σ_I|q|) ≤ (1/C) ∫_0^τ ∫_0^1 2v Σ_(j≥0)(v²u/C)^j/(j!)² dv du + o(1)
+                   = Σ_(j≥1)(τ/C)^j/(j!)² + o(1).
+```
+All series are nonnegative and summable. The last expression has value about .977606 at C=15, and the same choice of η and K as in the previous construction suffices. For example τ<12.1 gives Σ_(j≥1)(12.1/15)^j/(j!)² < .986 by summing through j=7 and using the decreasing consecutive ratios for the rest, so η=.99, K=1024 works. More generally every C>C_* gives slack. The exact integral lift then works unaltered. This is a gain in the unrestricted cubic bound; the argument has not supplied a matching lower constant or pinned phase.
