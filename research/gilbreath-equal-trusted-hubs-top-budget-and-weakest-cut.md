@@ -34,6 +34,16 @@ Use the coefficient of ∏x_i^R if η=0, or h times the coefficient where one fi
 
 Four trusted pairs on eight physical positions, no singletons, distance 7: the exact paid minimum is 14. A bank with opposite internal pair counts 4 and 4 and just two other pair counts 3 and 3 has all degrees seven and the correct total. Yet the cut separating the two size-four physical shores crosses only six reads. The [seven-gap zero/positive atlas](https://github.com/eliottcassidy2000/math/blob/b9fa3acbbe73b31ab8f2facccda4f946ee3bca78/research/hadamard-gilbreath-seven-gap-all-cuts-no-span-and-free-span.md) makes this contrast actual for every choice of four trusted pairs. Adding one singleton at the top distance fixes this particular catalogue issue: size-two hubs now satisfy the sufficient inequality just proved.
 
+
+### Exact four-equal-hub multiplicity
+
+With four equal hubs, every minimum-total bank has degree exactly R. Write x,y,z for the three opposite-pair multiplicities: degree equations force the two edges in each opposite pair to carry the same number. Thus x+y+z=R. Cutting between two hubs and two hubs crosses 2(R−x), or its analogues for y,z. At top distance put T=max(0,D−2ts); if t=0 and the prescribed distance is D, put T=D. The exact named count is therefore
+```
+sum_(x+y+z=R; 0≤x,y,z≤min(c,R−ceil(T/2)))
+      binom(c,x)^2 binom(c,y)^2 binom(c,z)^2.
+```
+For the four trusted pairs at L=7, c=4 and R=T=7. The valid multiplicities are permutations of (3,3,1) or (3,2,2), giving **74,496 optimal named banks**. A degree-only count gives 78,048: the other 3,552 lose a two-versus-two cut. So the unchanged minimum price does not imply unchanged multiplicity.
+
 ## Replay
 
 The code checks 576 top-distance parameter choices and 1,715 marked minimum-cut constructions, including both possible positions of an odd excess. It uses the explicit cyclic Harary construction, and verifies every hub cut of the minimum-price bank.
