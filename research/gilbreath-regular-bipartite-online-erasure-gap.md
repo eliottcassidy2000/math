@@ -41,3 +41,24 @@ console.log({vertices:N,edges:N*d/2,tests});
 ```
 
 Three archive transfers: [the marked Toda three-arm seam](https://github.com/eliottcassidy2000/math/blob/fcfb3abe6798d75e061c01ddf9f88e1b94e99555/research/qft-toda-star-marked-integral-and-coxeter-seams.md) suggests preserving a distinct port for each arm during replacement; [the Chan–Pak fixed-short capacity ledger](https://github.com/eliottcassidy2000/math/blob/d04e2df7303383763f10870c42d265967b770203/05-knowledge/results/chanpak_vitali_short_fiber_capacity_20261209.md) suggests calculating what the residual gadget can still realize after a marked removal; [the wired moonshine square/hexagon split](https://github.com/eliottcassidy2000/math/blob/330c78fad82890eb3f2026e0e567236eaae27b73/research/moonshine-wired-open-leg-cycle-digit-dp-and-hexagon-obstruction.md) suggests not conflating an advance choice of globally disjoint matchings with the options after a live commitment. No larger consecutive-prime cube or leading-wall theorem follows.
+
+## The cube gadget also makes the cubic family planar
+
+Replace each vertex of a planar bipartite cubic prism skeleton instead by **a cube with one vertex removed**, not K_(2,3). The three neighbors of the removed vertex all lie on the newly opened face. Put each gadget in a disk around its old skeleton vertex and map its three ports to the three incident edge stubs in their circular order. The resulting graph is planar, bipartite, and cubic. It is 3-vertex-connected: with at most one deletion in each gadget, connectivity there follows from 3-connectivity of the cube, even accounting for the originally removed vertex. If both deletions occur inside one gadget, put back its originally removed center temporarily. The whole cube minus those two deletions is connected, so every component of the damaged gadget contains a surviving port. Each port connects to the intact outside, since the prism minus the corresponding vertex is connected.
+
+There are now 7m sites. The two shores of a gadget have size three and four. After erasing the at most 3m/2 inter-gadget probes, permit two local pairs in each cube fragment and erase the at most two remaining probes from its last smaller-shore site to the remaining larger-shore sites. Thus the online guarantee at e=7m/2 is at most 2m. The static matching minimum is exactly 7m/2−floor(7m/6) by the same cubic-bipartite argument. The gap is again at least ceil(m/3), now for **3-connected planar cubic bipartite graphs**, on 7m sites. This is a literal cube-port replacement in a planar embedding, not an assertion about all planar cubic graphs.
+
+A cube skeleton gives a 56-vertex planar example. Exact degree, bipartition and all small-cuts replay:
+```js
+const sk=Array.from({length:8},(_,u)=>[u^1,u^2,u^4]),ports=[1,2,4],N=56,G=Array.from({length:N},()=>new Set()), color=[];
+const par=x=>{let p=0;while(x){x&=x-1;p^=1;}return p;};
+function link(a,b){G[a].add(b);G[b].add(a);}
+for(let u=0;u<8;u++)for(let a=1;a<=7;a++){let w=7*u+a-1;color[w]=par(u)^par(a);
+ for(const b of [a^1,a^2,a^4])if(b>a)link(w,7*u+b-1);
+}
+for(let u=0;u<8;u++)for(let j=0;j<3;j++){let v=sk[u][j];if(u<v)link(7*u+ports[j]-1,7*v+ports[j]-1);}
+for(let a=0;a<N;a++)if(G[a].size!==3||[...G[a]].some(b=>color[a]===color[b]))throw Error("degree/color");
+function test(A){let s=0;while(A.includes(s))s++;const Q=[s],seen=new Set(Q);for(let i=0;i<Q.length;i++)for(const v of G[Q[i]])if(!A.includes(v)&&!seen.has(v)){seen.add(v);Q.push(v);}if(Q.length+A.length!==N)throw Error(JSON.stringify(A));}
+let cuts=1;test([]);for(let a=0;a<N;a++){test([a]);cuts++;for(let b=0;b<a;b++){test([a,b]);cuts++;}}
+if(cuts!==1597)throw Error(cuts);console.log({vertices:N,edges:84,cuts,staticPairs:28-Math.floor(28/3),onlineUpper:16});
+```
