@@ -97,3 +97,16 @@ for(let [st,h] of [["110000",7],["101100",11],["011100",12],["101010",13],["0110
 - [Wheel105 critical color tetrahedron](https://github.com/eliottcassidy2000/each-problem/commit/a3dc09c91c6dd69a6849f776a3a7d6f8a2026d0f): exact color vectors rather than totals decide the named boundary. Here equal zero-sum total masks hide intersecting edges and the quotient is not Boolean. Different arithmetic structure; no prime-gap claim.
 
 The counterexample's two-bit and three-bit zero-fibers are concrete arithmetic objects; the original external conjecture is contradicted. Priority not established, and no claim about the separate global absolute-shtuka reconstruction.
+
+## 6. Follow-up: tetrahedral counterexamples in fixed rank at unbounded exponent
+
+Inspired by Riemann's fixed-rank exponential extension of Hardy's original 14-slot bank: for M=2^a>=4 in C4^3×C_M, replace the pair 0001 by M−2 copies of 0001, and use fourth coordinate −1 instead of 3 on the doubled 3123 entries. Retain the extra e_1 at the last position. There are 13 remaining marked columns. Among their 8192 subsets, impose only the first three zero equations modulo4. The literal integer fourth-coordinate sum and count is exactly {0:4,1:56,2:4}; no other values occur. The enlarged unit block can complete sum0 only by selecting none, sum1 is impossible, and sum2 only by selecting ALL M−2. Thus the same eight masks lifted by full/empty unit block are the complete zero-fiber for every M>=4. The four blocks still each sum to (0,2,2,0); their sizes become 3,M,4,4. Relative to D(C4^3×C_M)=M+9, the bank length M+11 has equality N0=8 yet six minimal overlapping subsets. The order-two gap is >=2 by the triangular basis argument above. This gives the stronger tetrahedral form at unbounded exponent without adding rank.
+
+Independent all-M finite certificate:
+```js
+const s="1000 0100 0010 0110 1330 1330 3123 3123 1011 1011 2111 2111 1000".split(" ").map(x=>x==="3123"?[3,1,2,-1]:[...x].map(Number));
+const hist={};
+for(let b=0;b<8192;b++){let v=[0,0,0,0];for(let i=0;i<13;i++)if(b>>i&1)for(let j=0;j<4;j++)v[j]+=s[i][j];
+if(v.slice(0,3).every(x=>x%4===0))hist[v[3]]=(hist[v[3]]||0)+1;}
+if(JSON.stringify(hist)!=='{"0":4,"1":56,"2":4}')throw Error("all exponent certificate");
+```
