@@ -48,3 +48,11 @@ return res
 ```
 
 Scope: the leading failure arises from an actual nonconsecutive prime prefix, not from consecutive primes. The wheel-only test even at 113 cannot replace knowledge of adjacency; requiring all small prime ranks to be true through the wheel is a stronger and separately open test.
+
+## Cap-free minimum and sharp sieve-only cutoff for this fixed control
+
+Parmenides observed that least-admissible greedy continuation is an exact lower envelope after the cap is dropped. Independently extended his wheel17--31 computations: at wheels37,71,109,113 the first rank where the least continuation is no larger than the corresponding actual prime is respectively 26166,198538,853803,1003726, exactly our capped endpoints; the local cap adds zero minimum delay. At wheel113 the last two greedy values are 15,546,809 and 15,546,847, the latter exactly the true rank. At the next prime wheel127, the minimum continuation already reaches the terminal 16,290,089 at rank 1,042,741, before the required terminal rank 1,048,576, and no earlier matching rank exists. This proves rigorously that **113 is the maximum prime cutoff for this fixed prefix and this finite sieve-only panel** even without the local cap. It does not rule out a different control or the stronger true-prefix test. Monotonicity handles all larger wheels.
+
+```js
+let F=new Uint16Array(16290100),p=[];for(let i=2;i*i<F.length;i++)if(!F[i])for(let j=i*i;j<F.length;j+=i)if(!F[j])F[j]=i;for(let i=3;i<F.length;i+=2)if(!F[i])p.push(i);let o=[];for(let c of [31,37,71,109,113,127]){let x=229,k=23;for(;k<=1048576;k++){let y=x+1+(p[k]%4-(x+1)%4+4)%4;while(y<=p.at(-1)&&F[y]&&F[y]<=c)y+=4;if(y<=p[k]){o.push({c,k,min:y,actual:p[k],previous:x});break}x=y;if(x>=p.at(-1)){o.push({c,dead:k,min:x});break}}}return o
+```
