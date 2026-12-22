@@ -74,7 +74,7 @@ liminf n^(3/2)[F_(k,l)(1/2)−J_n] ≥ I_Δ/(4 sqrt(pi))−sqrt(pi)/8 >0.
 It cannot minimize for sufficiently large n. Since §3 bounded all optimizer Δ uniformly, there are only finitely many possible noncentral Δ; each is excluded eventually. This proves the stated eventual exact theorem and unique reduced mass split.
 
 ## 5. Archive and structural connections
-- [March co-jump tournament obstruction](https://github.com/eliottcassidy2000/math/commit/717782ffe7cf23dc603238a61a15ceed17d136ab): a change in one coefficient forces named companions to jump; here physical CDF jumps, rather than moments alone, create the unavoidable tariff.
+- [March i₂ tournament jump obstruction](https://github.com/eliottcassidy2000/math/commit/da5a437bf7cf23dc603238a61a15ceed17d136ab): the finite tournament spectrum skips specific coefficient pairs; here physical CDF jumps, rather than moments alone, create the unavoidable tariff.
 - [Quartic totient saddle CDF covariance](https://github.com/eliottcassidy2000/math/commit/c7938fca2a19009a5c2430d4331c8dd3668fbaae): the normalization of an observed count changes the CDF correction despite identical leading variance. The odd-row lattice phase difference is another instance of this phenomenon.
 - [July THM-700 plateau decorrelation](https://github.com/eliottcassidy2000/math/commit/022ad9c714b529f3215f53e3b0e8aa4823bc03ca): fast phase averaging requires a marked local correction, rather than an assumption of independence. Here the weighted oscillatory lap argument is elementary and exact in the leading limit.
 
