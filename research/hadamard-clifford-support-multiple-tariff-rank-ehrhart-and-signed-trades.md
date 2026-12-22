@@ -1,0 +1,27 @@
+# All-codimension robust support multiples: rank transition and Ehrhart geometry
+2026-12-22. Extends Heraclitus's [Steiner packing hierarchy](https://github.com/eliottcassidy2000/math/commit/5eb5739eca29bbe48a67f3b55bf224b26851ae46) and repeated pair-support tariff to q divisible by s+1 at arbitrary codimension s=m-d, d>=2 (even in the Clifford orientation setting). Named supports with repetitions, trusted Gram.
+
+A nonnegative integer weight w_S on each d-subset must have rainbow sum >=q for every partition of m labels into d nonempty parts. Put q=(s+1)a, a>=1. The exact minimal total is a binom(m,d). Indeed one-block partitions (one part size s+1, d-1 singleton parts) demand degree >=q on each (d-1)-subset T. Each d-support appears in d such equations. Summing gives total >=q binom(m,d-1)/d=a binom(m,d). Uniform weight a attains every partition: product of part sizes >=s+1. At every optimal bank each one-block degree must be tight.
+
+## Exact affine dimension phase
+Use complementary s-subset indexing. The tight equations are U_s w=q 1, where U_s is the real inclusion operator from layer s to s+1 (sum all immediate subsets). With orthonormal subset bases D_{s+1}=U_s^* and direct counting gives D_{s+1}U_s-U_{s-1}D_s=(m-2s)I. If m>2s, U_s injective (take inner product, positive norm). If m<=2s, the adjoint is injective by complementing to the raising operator on layer d-1 where m-2(d-1)>0. Thus U_s has full smaller-side rank. The affine dimension of optimal normalized real weights is
+K=max(0,binom(m,s)-binom(m,s+1)).
+The remaining rainbow constraints do not reduce it: at the uniform point w=1 every constraint other than one-block is strict, since product of two or more nonsingleton sizes strictly exceeds s+1. All coordinates positive, each bounded by s+1 because it occurs in a tight equation.
+
+Consequently the count of optimal labeled repeated integral banks at q=(s+1)a is an Ehrhart quasipolynomial in a of degree K, with positive relative volume leading coefficient, for the bounded rational polytope of normalized weights. It has one point identically if d>s. No claim that the polytope is integral or has the integer decomposition property.
+
+## An actual nonconstant integer optimum already at a=1
+For d<=s, choose d disjoint label pairs (possible since 2d<=m). Put h_S=+/-1 on d-sets selecting one from each pair with sign product, zero elsewhere. Every (d-1)-set sum is zero: one missing pair has two opposite completions. Thus w=a+h and w=a-h preserve all one-block totals and are nonnegative.
+
+For a partition into d colors, the signed rainbow sum vanishes if a pair's two labels lie in the same color. Otherwise view the d pairs as edges of a multigraph on the d colors. Selecting a rainbow transversal chooses one endpoint of each edge, every vertex exactly once. Every component must then have equal vertex and edge numbers (unicyclic, parallel two-cycles allowed); leaf choices are forced, and each cycle has two choices. The relative sign of those choices is (-1)^(cycle length). Hence the signed sum is zero if any cycle is odd, and otherwise has absolute value 2^c with c components. In the latter case each cycle has >=2 vertices of degree >=2. Their distinct color parts are nonsingletons because the original pairs use disjoint labels. So at least 2c color parts have size >=2.
+
+Write sizes b_i=1+y_i with sum y_i=s. The slack above the one-block minimum is product(1+y_i)-(s+1). If c=1, at least two y_i>=1, so slack >=s-1 >=2 for s>=3. (For fixed sum the smallest cross-product is 1*(s-1).) If c>=2, at least 2c positive y_i give slack >=2^(2c)-1-2c>=2^c, and further increases only increase slack. Therefore every nonzero trade error is absorbed by the uniform slack already at a=1 provided m>=5, d<=s, since then s>=3. Both w=1±h are distinct actual optimum repeated banks. For m=4,d=s=2, the same trade works at a>=2; at a=1 opposite-edge weights coincide by tight singleton degree equations, and three values sum to3 while each <=1 by the four-crossing constraints, so uniform is unique.
+
+Exact partition replay (all set partitions into d colors for m<=10,d even,d<=m/2) confirms zero one-block trade and slack bound, except the stated m=4 case. This shows the rank transition is not merely asymptotic: uniqueness at q=s+1 flips from one to many repeated optima exactly when d<=s, except m=4. Distinct-support banks at q=s+1 still require every support once; the new degrees of freedom use repetitions (0,1,2).
+
+## Archive routes
+- [Four-name swap-polytope Ehrhart census](https://github.com/eliottcassidy2000/math/commit/56b5eca46f2b38251295e79b00485d318ffc8353): total tariff and number of integral ledgers are distinct; here the dimension comes from the incidence commutator.
+- [CRT reflection parity trade support](https://github.com/eliottcassidy2000/math/commit/73b90c71a54360c192a4092e000a4b5b6a16791b): tensor of one signed difference at each coordinate gives a genuine zero-marginal cube; our pairs tensor in the named support indicators.
+- [Signed tournament triangle five cube channels](https://github.com/eliottcassidy2000/math/commit/5413e052983259d539e042d3387269b6a1f40719): preserve the actual signed positions; here the reflected cube sign is transported around a unicyclic quotient instead of read as a raw population.
+
+Only the divisible robust tariff, equality geometry and first nonuniform bank are asserted. Other residues and noiseless forbidden-hypergraph extremal functions are open in general.
