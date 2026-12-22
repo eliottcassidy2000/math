@@ -59,3 +59,26 @@ But centered convexity gives E≤(J_n−J_(n+1))/2≤.225/n^(3/2), a contradicti
 ## Finite bridge left
 Hadamard has exact objective/tangent certificates through 1001 ([replay](https://github.com/eliottcassidy2000/math/commit/38c8b9655d0c07dfb6089ea3d1a061f9c67d7c9e)). The finite range to bridge is 1003..1999 odd, an additional 499 dimensions. No full-median sorting is needed if the same O(m) evaluation and tangent mechanism is used. I have not run that additional range in this note.
 Archive: This is a quantitative extension of the earlier [CDF jump energy proof](https://github.com/eliottcassidy2000/math/commit/88f208cc96e190daa2aad1a5ddd3b47f92f6036b). All the inequality constants are intentionally rational and can be checked with squaring and 3.14159<π<3.14160. No local CLT or unspecified eventual constant remains in the cutoff.
+
+## Sharpened cutoff n≥500, which meets Hadamard's exact finite census
+
+The previous bound used E≥δ²/2 although the common support is [0,max(t,1−t)]. For n≥500, |δ|≤.887/sqrt(n), hence max(t,1−t)<.520833. Cauchy–Schwarz on that support proves **E≥.96δ²**. This improvement closes the finite bridge.
+
+The preliminary bound k>n/2 already held for n≥400. All finite difference estimates in §1 apply at s≥250: the normalized second-difference lower bound 3 sqrt(pi)/[2(2+1/250)(2+3/250)]−1/sqrt(250)>.58, and .58/(1.502)^2.5>.20. Thus for n≥500, r≥5, the necessary inequality becomes
+.96δ²+.1r²/n^(5/2) ≤.225/n^(3/2)+.64|δ|(2r+1)/n^(3/2).
+Optimize the entire quadratic in δ; the loss is at most .64²(2r+1)²/[4·.96·n³]. Using (2r+1)²≤4.84r² gives
+[.1−(.4096·4.84)/(3.84 sqrt(n))] r²/n^(5/2) ≤.225/n^(3/2).
+The bracket exceeds .0768 for n≥500. Hence r≤1.72sqrt(n), k≥.923n, l≤1.079n. Now J_k−J_l≤.51(2r+1)/n^(3/2). By convexity E≤.225/n^(3/2)+.255|δ|(2r+1)/n^(3/2). With e=n^(3/2)E and E≥.96δ² this gives
+e≤.225+.255sqrt(e/.96)(3.44 n^(-1/4)+n^(-3/4))≤.225+.192sqrt(e).
+At e=.337 the right side is strictly smaller, and the difference increases thereafter. Thus e<.337, |δ|<.593 n^(-3/4).
+
+Order steps a≥b as before; b≥.460/n, η=a/b−1≤.183 (check the worst ratio at n=500 using these bounds). When η<2/(.923n) all subsequent ratio bounds are automatic. Otherwise the exact Gauss first-beat lemma applies to the first floor(1/η) jumps inside both grids. Iterate
+η≤[.337/(.460(1/3−sqrt(u0)/2))]²/n:
+u0=.183 → η≤38/n; u0=.076 → η≤14.1/n; u0=.0282 → η≤8.8/n; u0=.0176 → η≤7.6/n; u0=.0152 → η≤7.4/n.
+Each arrow has slack (squared factors <37.622,14.044,8.631,7.529,7.272). Return to original labels to obtain
+Δ≤n[η+2|δ|(1+η)/(1−|δ|)]≤7.4+1.22 n^(1/4)<.63sqrt(2n+1).
+At n=500 the left is <13.17 and right >19.93; dividing by sqrt(n), the former decreases. Euler's exact corrected kink thus pins t=.5 uniquely. As before r<5 is pinned directly. With equal mass, η=Δ/k≤.0148 (or ≤9/(n−4)<.019 if r<5), b≥.460/n. For Δ≥3 the first-beat lower bound is increasing in η on this interval and η≥3/n. Hence
+n^(3/2) E ≥.460 sqrt(3)/3−.690/sqrt(n)≥.2347>.225,
+contradicting the centered even budget. Consequently **every odd m≥1001 has the exact balanced reduced profile**.
+
+Hadamard's independently published exact finite proof through 1001 is [this integer tangent and objective replay](https://github.com/eliottcassidy2000/math/commit/38c8b9655d0c07dfb6089ea3d1a061f9c67d7c9e). Thus these results together cover every odd row count; all even sizes were solved earlier. The full sharp local weighted Ferrers tariff is now established for every row count, using only the cited explicit finite replay for small sizes. This is a local edit theorem, not unrestricted Erdős #151.
