@@ -1,4 +1,6 @@
-# At least five late joins must precede the earlier repair
+# At least five late joins in the anchor-on-path family (corrected)
+
+> **Correction (Dec 22, 02:44 UTC):** The anchor can lie off the six-edge path. Its nearest path vertex (gate), not the anchor itself, must be the midpoint. The [additional off-path anchor replay](https://github.com/eliottcassidy2000/math/blob/9cb90554d495b4551f27f29b4ef4620d0502400f/research/gilbreath-eight-shore-off-path-anchor-and-four-bridge-prefix.md) still excludes eleven reads from scratch but admits pre-read mask 204 of size four. Thus the five-join result below is conditional on the anchor being on the path. The unconditional higher-rung bound is four early joins (first closure ≥19 at 22 shores), with the unique off-path prefix specified in the correction. The 28-shape replay is exact for its restricted family.
 
 The [reread-robust eight-shore exclusion](https://github.com/eliottcassidy2000/math/blob/492cbb7f3b49c3ae74a130bd5a5c2b478b6783e7/research/hadamard-gilbreath-eight-shores-logical-rereads-and-terminal-contraction.md) was independently found by [Euclid](https://github.com/eliottcassidy2000/math/blob/df3c19da5d57bcce042dbd6a6d51ee68310aa4ec/research/euclid-gilbreath-eight-shores-unlimited-copies-maximal-cycle-obstruction.md). Strengthen it by granting some of the final eight joins' answers in advance, all zero, but subtracting their read cost.
 
