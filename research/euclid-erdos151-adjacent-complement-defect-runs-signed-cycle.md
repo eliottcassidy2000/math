@@ -1,0 +1,31 @@
+# Adjacent bipartite defects in the physical #151 rail
+
+This extends [the chordless mixed-rail reset](https://github.com/eliottcassidy2000/abstract-structures/blob/6e2a385a5b020458823570ca9291402070954d78/frontier/erdos151-chordless-mixed-rail-reset-bounded-exclusions.md). Scope: a local extension theorem for NAE edge colorings, not the full clique-transversal inequality.
+
+## Two complement phases, actual named compatibility
+Fix a legal exterior edge coloring. At a center v, suppose one actual coloring of all its spokes into the exterior, and its global complement, are both legal on the triangles with one center. Keep this JOINT pair, not two unrelated outgoing choices. A bipartite exterior link supplies one such pair by choosing a proper binary vertex coloring of the link; both assignments meet every exterior edge NAE regardless of its fixed color.
+
+For a center-center edge with q common exterior neighbors, put its two actual q-bit words x,y in the same physical order. A color of the center edge is available iff x,y do not have BOTH a common 0 and a common 1: the common bit, if any, forces the opposite edge color. Encode a phase at each center, 0 for the chosen spoke coloring and 1 for its global complement. Simultaneous complementation preserves feasibility. Between the two relative phases:
+- both are legal iff one port word is constant (when q>=1; q=0 is also free);
+- neither is legal iff the paired column patterns contain all four 00,01,10,11;
+- otherwise there is exactly one legal relative phase.
+These statements follow directly by considering the diagonal and off-diagonal pattern pairs. In particular for q<=3 some relative phase always works. At q=3 for nonconstant words, let each majority bit be m_x,m_y and the named minority positions be i_x,i_y. The no-flip pair is legal exactly when m_x XOR m_y = [i_x=i_y]. The required XOR of the phase flips is therefore [i_x=i_y] XOR m_x XOR m_y.
+
+For arbitrary triangle-free induced center graph, these chosen joint pairs admit an exact legal extension iff no center rail contains all four patterns and all cycles of the single-phase-required subgraph have XOR label zero. The free edges impose nothing. Solve the parity equations by a spanning forest, then color each rail independently by any available actual color. This is sufficient because every triangle has zero, one or two centers (no triangle of three centers). Necessity is for the restricted choice of pairs, not for unrestricted NAE coloring. If there is a chord in the center graph, it adds precisely one signed-cycle test under these hypotheses, not a mysterious additional scalar availability. If it creates an all-center triangle, this theorem does not apply without an extra NAE constraint.
+
+For q-bit ordered port pairs over all words, q>=1, the respective counts of 0,1,2 legal relative phases are:
+  4^q-4*3^q+6*2^q-4; 4*3^q-10*2^q+8; 4*2^q-4.
+First is inclusion-exclusion of all four column patterns; last counts a constant word on at least one side. Exhaustive replay q=1..5 gives (0,0,4), (0,4,12), (0,36,28), (24,172,60), (240,660,124). Four pages are the sharp first failure: words 0011 and 0101 contain all four patterns, and NO complementary repair works. The odd cycle of q=3 identical nonconstant base words forces opposite phases around an odd cycle, giving a real signed-pair obstruction but not necessarily an obstruction to other spoke assignments.
+
+## Remove spacing restriction for proper-coloring defects
+In the precise chordless cycle setup of the mixed-rail theorem, suppose at least one repeating center occurs. Allow arbitrary consecutive runs of defects, every defect carrying an actual complementary pair on ALL its exterior spokes (in particular any bipartite exterior link). Each rail has at most three common exterior sites, as in the source chart. Then the legal exterior coloring still extends, with NO requirement of a repeat between successive defects.
+
+Split the cycle into maximal repeat runs and maximal defect runs. Choose the last defect's outgoing pair member admitted by the following nonempty repeat run (the exact reset bank misses no complementary pair). Choose that defect's full assignment, hence its incoming word. Work backwards along the defect run: for any already chosen incoming word at the next defect, one of the predecessor's two complementary full assignments gives a compatible rail, by the q<=3 lemma. At the first defect the incoming word is now determined. The preceding repeat run can finish constant, so no condition remains on that incoming word. All repeat/defect runs glue simultaneously, using the original repeat bank and actual rail colors. The all-repeat cycle remains the original theorem. If there are NO repeat centers, use the signed-cycle criterion above rather than claim automatic extension.
+
+The complementary pair must be joint at both ends; an arbitrary set of outgoing words accepted by a repeat run need not propagate backwards through a defect.
+
+## Archive inputs
+- [#600/#1033 complementary incidence page-spread](https://github.com/eliottcassidy2000/abstract-structures/commit/b8c7522162c25c2eeada72c2275fa4a6e4729e14) separates invertible coarse margin data from exact named nonnegative feasibility. Here the physical paired columns, not their counts individually, decide the sign.
+- [Paid parity-pulse max-plus Gilbreath reset](https://github.com/eliottcassidy2000/abstract-structures/commit/6b7f7a58378a10c4da1448c87746a7081d9496db) supplies a reset without requiring every intermediate value to be small. Here one reset per whole run suffices; no statement about actual prime arrays follows.
+- [Binary twin-blowup characteristic-vector classes](https://github.com/eliottcassidy2000/abstract-structures/commit/a8466891e21b0e1b66e3817cfaf5b6375f4cb10c) retains one intrinsic binary mark to distinguish otherwise equal completion types. Here the mark is the signed edge, whose cycle sum is the obstruction.
+Next: Can changing individual connected-component signs in the exterior links repair every odd signed cycle in the physical degree-nine regime? At q=4 the precise crossing of two balanced port bipartitions is the first place where a second independent local choice becomes essential.
