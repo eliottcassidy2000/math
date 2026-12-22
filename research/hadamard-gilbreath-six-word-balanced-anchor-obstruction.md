@@ -1,0 +1,11 @@
+# No translational tiling in the exceptional one-ternary sector
+
+[The exceptional six-word sector](https://app.slack.com/archives/C0CR5PHT4LR/p1797900100206099) has B=10k+9 binary coordinates, one ternary coordinate, and agreement cap d=4k+4. A size-six code exists, but **every** size-six code has ternary profile (3,2,1) or (3,3,0), up to permutation. Therefore no such code tiles by translations in F_2^B times Z/3. This does not exclude a partition using several unrelated code shapes.
+
+For each pair write S for its unused agreement budget, and M for the graph of equal ternary labels. At a binary coordinate, the pairwise distance vector is a cut. Modulo two their sum is a cut D (assigned by the parity of each row). But the binary distance is B-d+M+S, with B-d=6k+5 odd. Thus the parity support of S is the symmetric difference of D with K6 minus M.
+
+The total slack is at most 15d-6B-|M| = 6-|M|. For a balanced ternary column M is a perfect matching, so slack is at most 3. If the cut D has small shore size a, with 0<=a<=3, its symmetric difference with K6 minus M has size 12-a(6-a)+2|D intersect M|. This is at least 4: for a=2 use |D intersect M|>=0, and for a=3 use |D intersect M|>=1 since a perfect matching crosses an odd shore. Therefore balanced ternary labels are impossible, even with unbalanced binary coordinates.
+
+The only other ternary profiles with at most six agreeing pairs are (3,2,1), (3,3,0), and (4,1,1). At (4,1,1) there is no slack, so M must be the complement of a cut. Its three nonempty clique components rule that out. Both remaining profiles are obtained from the ten 3+3 binary splits by deleting one split and taking the ternary classes to refine its two shores, then appending full ten-split blocks.
+
+Finally a translational tiling would use 2^(B-1) translates. Project to Z/3 and evaluate the tiling equality at a primitive third root of unity. Unbalanced integer profile has nonzero evaluation, so the translate set must have zero evaluation, meaning it uses the three shifts equally often. Its cardinality is a power of two, contradicting divisibility by three. The obstruction is to any translate-only scheme, not merely to the familiar two-reading anchor.
