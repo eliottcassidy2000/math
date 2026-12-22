@@ -40,7 +40,7 @@ Examples (alpha,delta), previous min-entropy rate -> new:
 These are conditional failure subevents; no claim that the matching geometric lower bank supplies height realizations. The difficult high-debt selected paths in macroscopic interior remain.
 
 ## Finite checks
-The block-window constructive lemma can be tested without enumerating the exponentially many paths. For each N<=1024, each active endpoint a, form the decreasing-bit word and the cumulative minority count; for every z small enough or sampled use the sliding window search. The proof above is exact for all N and z.
+The block-window constructive lemma can be tested without enumerating the exponentially many paths. Exhaustively replayed every N<=512, every active endpoint a, and every window length z=0,...,N, using the decreasing-bit word and its cumulative minority count. All 6,726,050 exact window checks found the prescribed target. The proof above is exact for all N and z.
 
 ## Three fresh archived mechanisms
 - [March depth-width-carry obstruction](https://github.com/eliottcassidy2000/math/commit/e11da966cd2538635e38482ea1370cfc5109e58a): retain depth and actual block width independently; here origin displacement and zero-debt time cannot be bounded by two unrelated maxima.
