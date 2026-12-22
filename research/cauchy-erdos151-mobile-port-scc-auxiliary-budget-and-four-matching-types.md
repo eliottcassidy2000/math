@@ -98,6 +98,47 @@ No larger fully mobile physical bank can occur in any incompatible pair, althoug
 ```
 This is an exact finite computation using the 2-CNF projection characterization, not a new general entropy inequality. Neményi's subdivided-path universality realizes each abstract closed relation without a degree bound. Section 1 shows why that universality cannot erase the physical auxiliary budget.
 
+
+### Five-port standalone replay
+
+```js
+const F=31, W=Array.from({length:32},(_,i)=>i);
+function pop(x){let s=0;while(x){x&=x-1;s++}return s}
+const P=W.filter(x=>[2,3].includes(pop(x))),m=P.length,n=1<<m,all=n-1;
+let L=[],H=[];for(let x of W){let lo=0,hi=0,k=0;
+ for(let a=0;a<5;a++)for(let b=a+1;b<5;b++){
+  let j=4*k++ +((x>>a)&1)*2+((x>>b)&1);
+  if(j<32)lo|=1<<j;else hi|=1<<(j-32)}
+ L[x]=lo;H[x]=hi}
+let lo=new Int32Array(n),hi=new Int32Array(n),or=new Uint8Array(n),and=new Uint8Array(n),
+ sz=new Uint8Array(n),opp=new Uint32Array(n),mobile=new Uint8Array(n),best=new Uint8Array(n);
+and[0]=F;opp[0]=all;
+let g=P.map(x=>P.reduce((s,y,i)=>s|((x&y)&&((x|y)!==F)?1<<i:0),0));
+let list=[],closed=0;
+for(let s=1;s<n;s++){let b=s&-s,i=31-Math.clz32(b),t=s^b,x=P[i];
+ lo[s]=lo[t]|L[x];hi[s]=hi[t]|H[x];or[s]=or[t]|x;and[s]=and[t]&x;sz[s]=sz[t]+1;opp[s]=opp[t]&g[i];
+ let good=true;for(let y of W){if((L[y]&~lo[s])!==0||(H[y]&~hi[s])!==0)continue;
+  let j=P.indexOf(y);if(j<0||!(s>>j&1)){good=false;break}}
+ if(good){closed++;if(!and[s]&&or[s]===F){mobile[s]=1;list.push(s);best[s]=sz[s]}}
+}
+for(let i=0;i<m;i++)for(let s=0;s<n;s++)if(s>>i&1)best[s]=Math.max(best[s],best[s^(1<<i)]);
+let frontier={},sharp=[];
+for(let s of list){let z=best[opp[s]];if(z)frontier[sz[s]]=Math.max(frontier[sz[s]]||0,z);
+ if(sz[s]===6)for(let t=opp[s];t;t=(t-1)&opp[s])if(sz[t]===6&&mobile[t])sharp.push([s,t])}
+let perm=[];function rec(a,u){if(!u.length){perm.push(a);return}
+ for(let i of u)rec([...a,i],u.filter(j=>j!==i))}
+rec([],[0,1,2,3,4]);
+let tr=perm.flatMap(p=>[0,1].map(c=>P.map(x=>{let y=c?31:0;
+ for(let i=0;i<5;i++)if(x>>i&1)y^=1<<p[i];return P.indexOf(y)})));
+function map(s,T){let t=0;for(let b=s;b;b&=b-1){let i=31-Math.clz32(b&-b);t|=1<<T[i]}return t}
+let seen=new Set,orbitSizes=[];
+for(let [s,t] of sharp){if(seen.has(s+':'+t))continue;let o=new Set;
+ for(let T of tr){let a=map(s,T),b=map(t,T);o.add(a+':'+b);o.add(b+':'+a)}
+ for(let x of o)seen.add(x);orbitSizes.push(o.size)}
+if(closed!==5210||list.length!==3220||JSON.stringify(frontier)!==JSON.stringify({2:8,3:8,4:8,5:7,6:6,7:5,8:4})||
+ sharp.length!==810||orbitSizes.join()!=='30,120,240,240,120,60')throw Error('frontier');
+```
+
 ## Historical transfers
 
 - [Gold32 convex tournament majority closure in one round](https://github.com/eliottcassidy2000/math/blob/e9faca8c087e0b26501ab2ee31a8c076f850ccb7/research/euler-gold32-convex-majority-one-round-census.md) keeps actual order words rather than their marginal comparisons. Here majority closure is the precise Boolean relation preserved by projection, but independent phase flips require named implication components, not just marginal mobility.
