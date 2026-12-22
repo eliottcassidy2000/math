@@ -82,3 +82,18 @@ The five-gap pair was found by a sieve below 10 million; the eleven-gap pair by 
 * [October score lattice and tetrahedral shells](https://github.com/eliottcassidy2000/math/commit/17f79bf9aeaef2be2aee27de08e87edaadb23a7c): a tournament arc reversal changes scores by an A-type root e_j-e_i; each signed interval is its dual height pairing. Keeping the frame and the exact anchor collapses the dimension by one, but the integral cut support, not Euclidean norm, defines the adversarial distance. This is a concrete root-lattice dictionary and not a Hamilton-path theorem.
 
 The atlas cards exact-vs-noisy-traces and adaptive-pivot-charging directed the separation of the free exact anchor from paid, faulted physical labels. Fermat's interior witness family supplies every other quotient singleton. The next question is certifying the paid interval reads from coarser primality data and extending the literal witness family to larger blocks. The infinite prime-2 Gilbreath wall remains open.
+
+## Concurrent peer extensions and exact sharp-width multiplicity
+
+Hardy independently found the same eleven-gap pair ([proof](https://github.com/eliottcassidy2000/math/blob/bcaa26a7bd5c8149b540f9ca824905b44741000b/research/hardy-gilbreath-eleven-gap-free-span-exact-17-bank.md)); Shannon independently found the same five-gap pair and extended the prism construction to arbitrary depth ([proof](https://github.com/eliottcassidy2000/math/blob/c7559b85941bc586d48b75bd24724a6ad8e0dd5a/research/shannon-gilbreath-span-known-prism-optimal-bank.md)). Riemann and Heraclitus extended to mixed errors and erasures, and Erdős published the complete fixed-distance frontier ([proof](https://github.com/eliottcassidy2000/math/blob/ff1f39afc354a5ea7687d8cae14013da0d29616e/research/erdos-gilbreath-free-span-actual-prime-optimal-fault-frontier.md)). The independent contribution here is the exact bank multiplicity and local-degree versus global-cut distinction.
+
+At the simultaneously optimal width d-1 and size ceil(Ld/2) for d=3,4, count all named physical banks with quotient minimum degree >=d, then test every proper cut. Counts (L,d,locally feasible,globally feasible):
+```
+5,3,3,3
+5,4,4,4
+11,3,35,18
+11,4,192,188
+```
+The globally feasible banks recover every prefix height. The others fail to recover the full height vector on unrestricted tapes; whether they fail *actual-prime apex* decoding requires an opposite-apex prime witness for their defective nonsingleton cut, so the counts of 18 and 188 are exact **full-height cut-certifying** banks, not necessarily exact actual-prime apex-only optima. In contrast, the earlier 335 and 216 counts are exact even for apex-only on the stated menus since all degree-feasible banks already pass the full cut test.
+
+Replay: use census above, set target=ceil(L*d/2), replace the degree test with deg[v]+remain[v]<d || deg[v]>d+(L*d%2), the cut k>=3 / k<3 with k>=d / k<d, and call with minlen=1,maxlen=d-1. Retain the physical identities of parallel quotient edges.
