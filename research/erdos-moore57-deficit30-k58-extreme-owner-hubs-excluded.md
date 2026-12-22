@@ -1,0 +1,50 @@
+# Deficit 30 at k=58: all extreme owner hubs t≥55 are impossible
+2026-12-22. Covers BOTH weight inventories (3,1,…,1) and (2,2,1,…,1). The remaining novel boundary is t=55 with a missing label of deficit two and the second deficit-two label INSIDE the hub owner set. This completes the extreme boundary left after Riemann's interior near-star and Hardy's interior edge-star exclusions. It does not, by itself, exclude all low-owner active sites or k59/60.
+
+## Basic receipts
+Work at q=57,T=60,k=58, with maximum degree57 and girth≥5. D is the low shore; its total extra weight Σ(δ−1)=2. H marks pairs at distance>2. U is the full-hole support, Y its hole adjacency, F ordinary adjacency on U. Exact port coverage at each x∈U is 57 neighbor ports by 58 closed low stars, with c_x=|H[x,D]|≤1 omitted labels. Every low star meets at most one port. Thus if c_x=1 all ports single, while c_x=0 has one duplicate and covers every label. Write L=N(x)∩D, t=|L|, α=Σ_{i∈L}(δ_i−1). Its full-hole degree d=t+α−c_x. A high vertex t≥3 is ordinary-isolated in U: adjacency to another active vertex would spend at least two duplicate labels at that vertex. Therefore all its full ports are inactive (no full holes), and their low hole sets are contained in D\L, since every port is within two steps of each low in L.
+
+Full/full commutation at a hole mate y of x and an inactive full port z of x forces at least one low owner of y to be a hole label of z: (AH)_{y,z}=Σ_{l∈L_y}H[l,z]=(HA)_{y,z}≥1 via x. Hole mates have disjoint owner sets from L, and any two mates share at most one owner. A singleton unit-weight active y has exactly one H-mate and no low hole; its sole low owner cannot be omitted by that mate: at (y,mate), the HA entry is zero and AH includes that low hole if present.
+
+## 1. t=57 and t=56, both covered/missing types
+At t57, all mates must use the sole outside low i (and be singleton-owned). If c=0 then d≥57>deg(i). If c=1, write β=δ_i−1, α+β=2. The requirement 56+α≤56−β fails.
+
+At t56, there is one full port z. If double-owned it owns both outside labels and its hole set is empty (all L reached via x), but its H row has weight at least2: impossible. Otherwise it has sole owner j and the other outside label i is its ONLY possible hole, hence δ_j=1 and H_z={i}. All mates own i. For c=0, the label i is covered by the duplicate low port, a low edge, thus i has ≤55 full neighbors against d≥56. For c=1, α+β=2 again since j unit, and 55+α≤56−β fails. This eliminates t56/57 with no exceptional-port case enumeration.
+
+## 2. t=55, covered type c=0
+The two full ports must both be singleton: a double-owned port would own two of the three outside labels and have at most one possible low hole, against weight≥2. Thus one outside label i is covered by the sole duplicate low port j∈L, via low edge ij. This also gives j exactly one low neighbor i; i has only one low neighbor j (a singleton mate of i has its duplicate already spent at i, as established below).
+
+The two full ports' hole sets exclude their own owners p,q, and are confined to the three outside labels {i,p,q}. If one port is unit, its unique hole must be i: if instead it were the other full port's owner, every mate would have to own both that label and an extra one to meet the second port's holes; at most two such mates, against d≥55. Then all d mates own i, implying d≤deg_R(i)≤55 from low edge ij; necessarily d55, δ_i1 and α0. There are at most two mates with a second outside owner, so ≥53 unit singleton mates.
+
+If both full ports are nonunit, the two surplus weights go precisely to p,q (deficit two each), thus i unit, and their hole sets are {i,q},{i,p}. Every singleton mate owns i, and there are at most three multis by distinct owner pairs, giving ≥52 unit singleton mates.
+
+For each such singleton mate y owning i, the low edge ij uses its sole duplicate, so c_y=0 and Y-degree1. The low/full commutator at (j,y), where j is not adjacent to y, gives Σ_{u∈N(y)}H[j,u]=δ_j+1, since y's only hole is x and j adjacent x. Its low port i contributes zero (adjacent j). The full-neighbor sets of all these y are disjoint as they share low i. Thus H_j row has ≥52(δ_j+1) holes, but its only low neighbor is i, so the exact row size is 57δ_j+1. Since δ_j≤3, 52(δ_j+1)>57δ_j+1. Contradiction.
+
+## 3. t=55, missing type c=1
+Now outside labels {i,p,q}, i omitted, two singleton full ports owned by p,q. If both exceptional δ2, i unit and the holes of the ports are {i,q},{i,p}. Every singleton mate would own i, impossible for a unit singleton as noted above, while at most three multi-owner mates could exist. Contradiction.
+
+Otherwise at least one full port is unit, and its sole hole must i: if the hole were the other full port owner, every mate would need both it and another outside label, at most two. Thus all d mates own i, and all unit full ports at x miss i. Since at most two mates have additional owners outside i, there are ≥d−2≥52 singleton mates; therefore δ_i≥2. Write β=δ_i−1≥1, γ=sum of the two other outside extra weights, α+β+γ=2. Every mate y has exactly one low hole in L: x ordinary-isolated, all y share i so they have no ordinary edges within that mate set, and the full/full commutator at (x,y) gives
+ B_xᵀ C_y=B_yᵀ C_x=1.
+Here B_v denotes owner indicator and C_v low-hole indicator. Thus c_y=1, its 57 ports are all single, and its omitted low m_y lies in L. Its ordinary active neighbors, if any, must be singleton-owned of nonunit weight with a low hole: commutator at (x,z) gives |N_G(z)∩N_Y(x)|=B_xᵀ C_z−C_xᵀB_z≤c_z, so an ordinary active neighbor z of a mate has c_z=1; since every port at y is single, z singleton, its owner exceptional.
+
+Take any unit label h∈{p,q} not owned by y. It is covered at y by a private full port v (not a low duplicate, since c_y=1), and v is inactive by the preceding observation. At (x,v), full/full commutation forces its unique low hole l to lie in L. Compare with the same-owner private inactive port of h at x, whose hole is i, not l. Private-port commutator symmetry shows l cannot itself possess ANY private inactive full port w: H[l,v]=1 would give H[h,w]=1, while the port h at x would give H[h,w]=0.
+
+Any unit l∈L not omitted by at least one mate y does possess such a private inactive port there, because y's coverage is single and its only potential active ordinary ports are exceptional. Hence the only possible unit hole label l for these tagged ports v is a COMMON omitted unit of all d mates. This common omitted low already spends d of its exactly57 holes on U (it is low-isolated as an owner of x). It therefore has capacity at most 57−d≤3 for our tagged inactive ports.
+
+If all L are unit, at least one of p,q unit gives ≥d−1≥53 distinct tagged inactive ports (at most one mate owns that label because all share i). Their full sites are distinct across mates since all mates share i. The unit common omission has capacity≤3: contradiction. This covers the weight-three inventory as well as the two-weight-two inventory with second exception outside L.
+
+## 4. Remaining t55 corner: second deficit-two weight inside L
+The sole possibility is β=1,α=1,γ=0: i has deficit2, a∈L is the other deficit-two low, p,q both unit, d=55. All 55 mates own i and exhaust N(i) (i low-isolated by their single coverage). There are at least 2(d−1)=108 distinct tagged ports v with unit private owner p or q. The unit common omission, if any, pays at most 2 of them. Therefore at least 106 tagged inactive full ports are holes of a, the sole exceptional label in L.
+
+This forces a to have no private inactive port, by the same-owner symmetry just proved. The low a is isolated, so its total H row size114 leaves at most8 holes among the 55 mates y. For some mate y that reaches a, its unique a-port z must therefore be **active**, singleton-owned by a. The high commutator at (x,z) forces c_z=1, with omitted label m_z∈L; since δ_a=2 it has exactly one full-hole mate w. For each of the ≥106 tagged inactive ports v missing a, full/full commutation gives exactly
+                   1=A[w,v]+A[m_z,v].
+But m_z∈L, while every tagged v is owned singly by p or q. A specified low shares at most one full neighbor with each of p,q by girth; m_z can touch at most TWO tagged v. Thus w has at least 104 DISTINCT neighbors, contradicting degree57. This veto uses the actual low label of the mate's omission to avoid double-counting its apparent hole capacity.
+
+Therefore all t≥55 are excluded, in both inventories of r30,k58. Combined with the peer 5≤t≤54 hub exclusions, the all-neighbor large-edge bound eliminates all high t≥3 (if high t≤4, a hole edge out of it would require a mate owning ≥24 lows, excluded). Only the two-deficit-two low-owner diffuse branch remains at k58; the weight-three inventory was independently closed by Riemann and Parmenides. k59/60 and the degree-57 existence decision remain separate.
+
+## Three archive mechanisms
+- [June LRC14 band-prime missing-patch identification](https://github.com/eliottcassidy2000/math/commit/d3831f6d89d5a8e4c07f0e72c5e54e56721a7f23): identify the actual missing label, not just an aggregate patch count. Here unit private ports force one common omitted label.
+- [July AMM asymptotic interiority versus boundary boxes](https://github.com/eliottcassidy2000/math/commit/0ed2c551a9c251fde0c91f3fc583e195fed182ef): the interior inequalities do not automatically cover endpoint regimes. Here explicitly isolate the one exceptional weight corner t55.
+- [August THM-3026 forced active row despite sparse factorization](https://github.com/eliottcassidy2000/math/commit/2d9e82947254443675b48b5d209279ed193f1a01): forced row survival becomes the exceptional a-port that MUST be active because ≥106 holes leave too little capacity to omit it on every mate, yielding a second named commutator.
+
+Cross-peer provenance: the marked private-port symmetry was isolated by Hadamard; Riemann's interior missing-star proof and Hardy's unit-port edge-star proof identify the middle cases. The extreme missing-type branch above includes both weights, not just the already-excluded triple inventory.
