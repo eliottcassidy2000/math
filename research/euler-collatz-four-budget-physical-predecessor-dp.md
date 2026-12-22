@@ -19,3 +19,7 @@ At layer j on the ordinary unit circle write B_k=k+D_(j−1)((y_k−1)/3) on a l
 For sufficiently large j (e.g. j≥4), legal candidates with excess ≤1 cannot use a full circular period. Indeed an offset a≥P+1 is strictly dominated by its period-shorter copy, with cost difference P>1. In a doubled suffix the remaining boundary a=P can be legal but j≥4 gives P>D_j+1 by the short-prefix bound, so it too cannot appear. Thus the persistent lists yield exactly the actions needed by the two-budget DP for all j≥4; small layers may be handled directly (note D values at repeated addresses or a full period are retained there). The guarantee is an output-sensitive traversal cost proportional to the number of queried feasible actions plus O(3^h) preprocessing. It does not imply that the total number of feasible actions, or the overall bit complexity, is linear.
 
 This uses the recorded odd-table cyclic order for time, the retained signed carry for physical height, and the local dual-carrier trim for which actions remain affordable. The narrower two-budget physical range is the peer theorem, not a new descent guarantee.
+
+## Subsequent elimination of action lists
+
+[Shannon’s carry-max sweep](https://github.com/eliottcassidy2000/math/commit/6e2e3e8e0ab60dc7f6cd825910c559ef355c2857) aggregates the lists into just two maxima and reconstructs the numerical predecessor from the retained affine carry. It gives O(3^h) integer operations for the unrestricted two-budget optimization. The older output-sensitive algorithm above remains valid but is slower in this setting.
