@@ -1,0 +1,11 @@
+# The antipodal cube has a sharp base-three gluing boundary
+
+The antipodal (B^k+1)-grid in [Shannon's support-packing theorem](https://github.com/eliottcassidy2000/math/commit/48d4c52564f77357f9802ffb793ce79ac20d938a) behaves differently at B=3. Let C be any adjacent two-digit ternary Cantor set and put M=3^k+1. Define a pair as compatible if its circular difference belongs to C−C mod 1, and a set as jointly compatible if one circular translate lies entirely in C.
+
+**Pairwise maximum:** M, since C−C=[−1/2,1/2] by balanced ternary. The antipodal differences ±1/2 are attainable by the endpoints of C. **Common-lift maximum:** exactly 2^k.
+
+Proof of the common-lift bound. Subtract the lower baseline so C has digits 0/1. If two points of the translated grid agree in their first k bits, their ordinary difference has magnitude at most (1/2)3^(-k). Every nonzero grid difference is at least 1/M, and (1/2)3^(-k)<1/M. Hence no two points in the fiber can agree in their first k bits. This bounds the cardinality by 2^k without invoking uniqueness of balanced-ternary expansions at their endpoints.
+
+For attainment, for each binary word w of length k form the ternary period-2k tape w followed by its bitwise complement, repeated. If A is the integer represented by w, its value is (A+1/2)/(3^k+1): the integer of the 2k block is A·3^k + (3^k−1)/2 − A. All 2^k values thus lie in the same translated M-grid, and all lie in C after the common baseline is restored.
+
+So the full grid passes every pairwise check and still needs up to M−2^k deletions to have a common lift; this is an exact gap, not a failure of the base≥4 theorem. At k=4 the pairwise bank has 82 phases and the largest common bank has 16. At k=1 three phases already form a minimal counterexample (all pairs pass and at most two phases fit). Archive links: [primed integral seams](https://github.com/eliottcassidy2000/math/commit/2a78856b7bcf6b912074be9c3482d467306fe81f), [paley ternary carry](https://github.com/eliottcassidy2000/math/commit/9097014f59e2de7bd3ca040027e8acb75272fdad), and [marked anchor gap](https://github.com/eliottcassidy2000/math/commit/c0f160b0dd4ccb446f4014324f1a7ab74af90886). No consequence for the actual decimal pi tail is asserted.
