@@ -100,3 +100,20 @@ function finish(unit){let old=unit?new Uint8Array([255,0,0]):new Uint8Array([0])
 console.log(finish(true),finish(false));
 ```
 The exact named displacement upper coefficient after terminal trimming is respectively 16 or 2^(26/6), instead of 2^11, times (2^(13/6)/3)^h. Again this bounds common inverse transport, not a forward stopping-time statement.
+
+## Sharp additive allowances at slope 13/6: full exact-horizon fold
+
+Apply the same unclipped operator T to exact-horizon vectors Q_h rather than clipping at zero. For the terminal-unit version start Q_0=0. For the ordinary terminal version start at Q_1(x)=6a−13, where a=1 or 2 is the smallest parity-legal exponent (negative-magnitude residue x≡1 or 2 mod 3 respectively), and use unit-preserving T thereafter. The exact 12-digit vector computations now certify
+```
+terminal unit: Q_87 <= Q_75 componentwise; max Q_h over 0<=h<=87 =24 (h=6).
+ordinary:      Q_135 <= Q_129 componentwise; max Q_h over 1<=h<=135 =20 (h=10).
+```
+Monotonicity of T implies the same domination after arbitrarily many further iterations. Repeated folding of the horizon by 12 or 6 respectively therefore proves the sharper universal bounds
+```
+D_h <= floor((13h+20)/6),    T_h <= floor((13h+24)/6).
+```
+Both additive numerators are SHARP at this particular slope, even for fixed actual endpoints, not only for the reveal game. At h=10 the ordinary address 28267 (and 53053) modulo 59049 requires 25 steps, forcing 6·25−13·10=20. At h=6 the plus address 2023 modulo 2187 requires 17 steps and leaves a unit, forcing 6·17−13·6=24. These exact finite costs follow from the original shortest-prefix table (the unit witness was also identified in [Shannon's 11/5 additive proof](https://github.com/eliottcassidy2000/math/commit/691947ded1649f3635c121883a69f1a85589f50e)). This closes additive slack at 13/6, not the optimal leading slope.
+
+Reproduction: reuse p,q,P,Y,zs,js from the first replay; for an unclipped step replace val=Math.max(0,best-j*d-n) by val=best-j*d-n. Reinitialize V=0 for unit, or on units V[x]=6*(x%3===1?1:2)−13 and h=1 for ordinary. At the comparison start save a full copy of V, iterate to the later horizon and compare all entries at addresses Y; keep the maximum of every unit over every earlier horizon. The comparison bounds on the whole vector, rather than the scalar maxima, are essential. The same terminal DP above gives the two witness costs after negating to plus addresses. We additionally checked the ordinary finite prefix up to h10 directly, with maxima (2,6,9,11,14,16,18,20,22,25).
+
+The full-vector horizon fold is adapted from [Kaczynski's sharp 11/5 horizon phase](https://github.com/eliottcassidy2000/math/commit/01643ab0c6f485f3711262accfd87d7c5be32257) and [Euler's compact policy overheads](https://github.com/eliottcassidy2000/math/commit/6072dcf85edda896da626fccf707960e3e463321). It retains the time remainder as a finite phase register rather than paying a new additive slack at each packet. In particular the joint displacement upper prefactor improves to 2^(10/3) for ordinary and 16 for terminal-unit transport.
