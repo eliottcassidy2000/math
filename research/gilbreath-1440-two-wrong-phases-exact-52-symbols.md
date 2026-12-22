@@ -2,7 +2,7 @@
 
 This closes the 43–64 bracket in [Euler's two-error result](https://github.com/eliottcassidy2000/math/blob/386426f7db9231ffe26369f59db2616207c0ca04/research/gilbreath-1440-phase-budget-five-exact-64-symbols.md) for the [cap-43 1440 witness](https://github.com/eliottcassidy2000/math/blob/dd9a12762ec2a4ed8bc322b6787a7698b3f5a73b/research/gilbreath-cap43-phase-menu-1440-certificate.md). The model is six named phase reads, up to two wrong replies, no rereads or erasures, with a separate trusted checksum of the switch word. A checksum class must form a clique in the compatibility graph in which distinct words are adjacent if their minimum distance over successful six-phase tapes is at least five.
 
-There are 1,152 triangles in this graph. Their vertices have triangle degrees 24, 36, 48, one of each. The corresponding three sets of vertices have counts 48, 32, 24 (another 24 vertices have degree zero in the triangle hypergraph). Therefore no four-clique exists and at most 24 disjoint triangles can be checksum classes. For C classes covering 128 words, this gives 128≤2C+24, or C≥52. The witness below has exactly 24 triples and 28 pairs, attaining the bound. The notable constraint is the size-24 triangle population, not simply the fact that classes have size at most three.
+There are 1,152 triangles in this graph. Their vertices have triangle degrees 24, 36, 48, one of each. The corresponding three sets of vertices have counts 48, 32, 24 (another 24 vertices have degree zero in the triangle hypergraph). Therefore no four-clique exists and at most 24 disjoint triangles can be checksum classes. For C classes covering 128 words, this gives 128≤2C+24, or C≥52. The witness below has exactly 24 triples and 28 pairs, attaining the bound. Only 13 seed classes need to be stored: XOR by 0, 4, 8, 12 generates all 52. These four shifts form a Klein four group of graph automorphisms. The notable constraint is the size-24 triangle population, not simply the fact that classes have size at most three.
 
 ## Exact replay
 
@@ -20,7 +20,10 @@ C=Counter(x for t in T for x in t)
 assert len(T)==1152
 assert Counter(C[i] for i in range(128))=={0:24,24:48,36:32,48:24}
 assert all(sorted(C[x] for x in t)==[24,36,48] for t in T)
-parts=[[0,62,75],[32,29,86],[34,60,71],[72,50,87],[104,14,85],[106,3,84],[44,2,119],[46,17,70],[12,49,90],[68,15,122],[100,18,89],[102,31,120],[4,27,124],[38,56,83],[64,55,78],[76,23,112],[8,54,67],[40,66,127],[42,7,92],[108,26,81],[110,6,57],[96,22,93],[98,10,125],[36,24,79],[45,74],[5,58],[99,52],[109,48],[97,28],[1,95],[33,88],[61,80],[107,20],[9,82],[77,16],[73,116],[41,114],[101,11],[65,63],[47,113],[111,19],[53,91],[39,121],[69,59],[103,25],[105,118],[94,21],[35,126],[30,51],[43,117],[13,115],[37,123]]
+seeds=[[0,14,117],[3,44,84],[16,46,71],[18,61,68],[17,70,104],[19,60,102],[1,62],[33,93],[35,95],[51,77],[82,127],[97,126],[99,124]]
+H=(0,4,8,12)
+assert all((v^h) in E[w^h] for w in range(128) for v in E[w] for h in H)
+parts=[[w^h for w in p] for p in seeds for h in H]
 assert len(parts)==52 and Counter(map(len,parts))=={3:24,2:28}
 assert sorted(x for p in parts for x in p)==list(range(128))
 assert all(y in E[x] for p in parts for x,y in combinations(p,2))
