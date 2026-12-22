@@ -76,3 +76,33 @@ const rows=solve(128);
 if(rows.length!==15||rows[13].join()!=="128,44"||rows[14].join()!=="0,0")throw Error("replay");
 ```
 The replay also reproduces the known 464 nonempty pairs at B=16 and 8000 at B=64. The monotone iteration starts from the full pending table, so extinction excludes every starting pair, including all variable-distance strategies.
+
+## Next even exponent: B=256 wins
+
+The same exact replay stabilizes at B=256 after round 11 (round 12 confirms the fixed point). It leaves 130,304 nonempty ordered raw pairs and 333,454 pending-symbol entries, and the union of final pending masks contains all 257 symbols. Thus a starting pair can be chosen after seeing the first pending symbol, and a one-symbol-lookahead strategy exists at this rung. This is another finite positive example, not a proof of the observed odd/even exponent pattern.
+
+```text
+1   60534430   261121
+2   48727063   261121
+3   34289451   261121
+4   26669654   261121
+5   23408036   261121
+6   15254123   260893
+7   4616162   257868
+8   685260   235546
+9   524178   207874
+10   414094   146940
+11   333454   130304
+12   333454   130304
+```
+
+To verify coverage with the displayed solver, replace its return line by
+```js
+if(total===previous||total===0) {
+  const cover=Array.from(F,(mask,i)=>{
+    let a=0; for(let q=0;q<N;q++) a|=T[q*M+i];
+    return (a>>>0)===mask;
+  }).every(Boolean);
+  return {rows,cover};
+}
+```
