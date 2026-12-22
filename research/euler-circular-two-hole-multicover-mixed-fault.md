@@ -24,7 +24,7 @@ Take q=t+1, with t silent tuple lies, and assume a common baseline admitting sin
 
     e + 2t + 2 + 1[e>n-2t-4].
 
-For example n=9,t=2 requires 6 successes in the clean case and 8 attempts with one erasure (using the indicator). In the clean case n=2t+3, the odd cycle already forces the extra success; on n=2t+4 the first announced erasure forces it. This is a native complement-of-adjacent-pair tuple model, not an assertion that every query is a Jordan incidence.
+For example n=9,t=2 requires 6 successes in the clean case and seven attempts with one erasure; at two erasures the fault budget is still feasible, giving nine attempts instead. In the clean case n=2t+3, the odd cycle already forces the extra success; on n=2t+4 the first announced erasure forces it. This is a native complement-of-adjacent-pair tuple model, not an assertion that every query is a Jordan incidence.
 
 ## Replay
 
