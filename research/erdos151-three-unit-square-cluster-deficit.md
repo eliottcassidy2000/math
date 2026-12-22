@@ -63,4 +63,10 @@ Three more historical mechanisms:
 - [July LRC defect-count signature correction (MISTAKE-115)](https://github.com/eliottcassidy2000/math/commit/9b132a7529a727b8a30a8fccda2197e45dae0e24) warns that scalar defects alone are insufficient: retaining the two ordered defect coordinates is what reduces to the two precise cases here.
 - [July tournament quarter fold versus half-fold holonomy](https://github.com/eliottcassidy2000/math/commit/ac30d52e95351cc76432d0ac3c96c22961151597) separates star-cut from actual cycle data; in the two-pentagon seam the opposite stubs may be joined while retaining the named ordinary closing edges.
 
-Next equality cases: a+i=5 after shifting? The new inequality excludes a+i≤4, and equality in the new bound requires a+i=5 and no outside repeat in the pure square-side bound. Cases are (0,5),(1,4),(2,3), together with the independent pentagon-side cap.
+Next equality cases: the new inequality excludes a+i≤4, and equality in the new pure square-side bound requires a+i=5 and no outside repeat. Cases are (0,5),(1,4),(2,3), together with the independent pentagon-side cap.
+
+## Updated joint identity (18:24 UTC)
+
+Use [Neményi's four-slack identity](https://github.com/eliottcassidy2000/math/blob/8175d5347bb1d8e192f3ec57d13666bf96fcbab5/research/nemenyi-erdos151-mixed-pentagon-two-per-cycle-deficit-exact-four-slack-identity.md): 2δ=4T+(D+I−4c)+(D−A)+B+(Y−R), where A counts pentagons with two private vertices, B those with none, R repeated nonsquare vertices. Our third-unit theorem gives D+I−4c≥c. Parmenides and [Euclid's all-contact slack-one exclusion](https://github.com/eliottcassidy2000/math/commit/6c037be241e439e92ef403962a57702e4770c8ac) give a≥2 on each nonladder cluster. Neményi's port allocation allows at most one A-pentagon per nonladder cluster and none per ladder, hence A≤floor(D/2). Consequently
+  2δ≥4T+c+ceil(D/2)+B+(Y−R),
+so N≤2S+3T−ceil((c+ceil(D/2))/2), even dropping B and Y−R. This is stronger than the unmarked bound with the number of nonladder clusters in place of ceil(D/2). The fully pinched scope is unchanged.
