@@ -1,0 +1,45 @@
+# Rule210 expected orientation budget: sharp O(1) term and two exact clock ripples
+2026-12-22. This strengthens [Weil's two-term expected-read law](https://github.com/eliottcassidy2000/math/blob/8dff4beaf0ddd26bce80e4881431ac6df81f458f/research/weil-rule210-adaptive-orientation-all-budgets-exact-loss.md) and the all-budget fixed-horizon theorem of Hardy, Neményi, Hadamard, Riemann et al. We optimize expected number of actual vertical bit queries, under the equally likely original/reversed stationary pair. The target total variation is at least 1/2-ε. No noise is added.
+
+Let L=log_4(1/ε), j=floor(L+log_4(5/3)), u=ε 4^(j-1), so 5/48<u<=5/12. Put
+ C(u)= (4/3)(5/12-u)                  if u>=1/6,
+       1/3+(8/3)(1/6-u)             if u<=1/6,
+ R(v)= (1/6) min_{m∈Z}[m-v+4^(v-m)].
+The minimum expected read cost, allowing private randomization, is
+  **E*(ε)=2+25/36 + j/2 + C(u) + (log_4 L)/6 + R(log_4 L) + o(1).**
+This gives the bounded term, not only L/2+(log_4 L)/6+O(1). It contains two log-periodic corrections, one in ε and one in log(1/ε). Both functions have explicit, genuine kinks from integer allocation; R has period1. The two clocks are not to be identified with each other.
+
+## 1. Opening both shores costs only O(ε) more, even for expected horizons
+Use the full stationary signed difference between the two orientation laws Δ, and their average μ. Its total variation norm as a signed measure has mass 1, so orientation TV is 1/2. On any event depending only on one column, the signed marginal is zero and the absolute signed mass equals μ of that event (check the two constant signs and the variable follower type individually in the three-type renewal model). Therefore a stopping leaf on which the opposite side was never opened loses exactly μ(leaf)/2 of full TV. Append an opposite-column probe on each such leaf. This increases the expected cost by at most 2ε and cannot decrease TV. Now all branches open both sides. The two-column law is invariant under separate vertical translations (at most one side is variable, and the other side is constant). Thus sample the second shore's first bit earlier at row0, ignore it until the original policy would open that side, and translate its subsequent addresses by minus the original opening address. This address is a function only of earlier first-shore results. The separate shift symmetry preserves the joint law conditional on that history. The modified policy has the same expected cost and outcome law. This argument also holds conditional on the policy's private randomness. Hence the restriction that the first two reads open both sides changes the optimal expected cost by at most O(ε).
+
+Once a follower varies and the opposite sign is known, signed likelihoods already have fixed proportionality; no further observation improves TV. Stop in that event. On each of the four all-constant histories the remaining reads are a deterministic path conditional on private coins. The exact Pascal rank lemma q_a>=4^(1-a) for the all-agree probability of any a named follower reads is simultaneously attained at every prefix by consecutive rows. Replacing read addresses along the constant paths by these consecutive reads can only reduce both their costs and their signed cancellation. Thus terminal count allocations and their order are sufficient.
+
+## 2. Exact branch cost and its sorting rule
+Write q_a=4^(1-a). After the two opening signs, if a,b reads have been taken and neither varies, the branch probability is
+ P(a,b)=c+A q_a+B q_b,
+where the triples (c,A,B) for signs ++,--,+-,-+ are respectively
+ (1/6,1/24,1/24), (0,1/8,1/8), (1/12,1/8,1/24), (1/12,1/24,1/8).
+This is the physical probability, not a uniform leaf weighting. The signed TV deficits on each equal-sign branch are min(q_a,q_b)/12; on each unequal branch they are (q_a+q_b)/12, by the exact all-budget leaf law.
+
+For fixed terminal a,b, the expected ADDITIONAL read cost on that branch is the sum of P over states before each read. Swapping neighboring A-then-B and B-then-A reads shows the first is cheaper iff A q_a>=B q_b at that point. Thus sort the planned weights A q_i(i=1..a-1) and B q_i(i=1..b-1) in descending order. This is an exact finite optimal cost formula, including early stopping at variation.
+
+On ++, let n>=m be the larger and smaller terminal read counts. The sorting rule balances until m then concentrates on the larger. Summing geometric series gives the exact branch cost
+ E_++(n,m)=(n+m-2)/6+13/72+(n-m-3)q_m/24-q_n/18.
+The only loss on this branch is q_n/12. Minimizing over m gives
+ min E_++ = n/6-11/72 + (log_4 n)/6 + R(log_4 n)+o(1).
+Indeed the optimal m is log_4 n+O(1) by comparing neighboring values, and m q_m=o(1). Equivalently minimize m/6+n q_m/24; subtract (log_4 n)/6 to get R. Its discrete slopes yield m-log_4 n in a fixed interval (the kink at log_4(3/4) mod1).
+
+For --, balance indefinitely until variation. The all-constant infinite event has probability zero on this branch; the expected additional cost is exactly (1/4+5/32)/(1-1/4)=13/24 and its residual deficit is zero. As the larger count tends to infinity, no branch policy can cost less than 13/24-o(1): for each number of reads the smallest possible q_a+q_b comes from balancing, so all initial finite partial sums are lower bounds.
+
+On either opposite-sign branch, both terminal counts must tend to infinity for vanishing deficit. Greedy ordering of the variable weights with ratio3 gives two-read packets of cost penalty (23/96)q_j; their sum is23/72. Thus any such policy costs at least (a+b)/12+11/72-o(1). When the counts differ by at most O(1) this lower bound is attained up to o(1). Indeed the variable penalties accumulated before the smaller count is exhausted already tend to23/72, and all excess steps are negligible in the bounded-difference case.
+
+## 3. Sharp convex allocation of the remaining five counts
+Up to o(1), the variable part of the cost is n/6+sum_{four opposite counts a_i} a_i/12. Their loss is (q_n+sum q_(a_i))/12, optimally with zero loss on --. The five independent geometric ladders can be randomized. For an increment from l to l+1 the loss saving is q_l/16. The four opposite increments cost1/12 each, the ++ increment costs1/6. Thus the optimal order per level l is the four opposite steps, then the ++ step, then the next level. This follows by common Lagrange multiplier or sorting the marginal ratios; partial increments are realized by private randomization. Starting all five at j, loss is 5q_j/12 and cost j/2. After all four opposite increments the loss is q_j/6 and the cost rises1/3; after also the ++ increment the loss is 5q_j/48, cost rises1/2. The intervening optimal fractional costs are precisely C(u), proving the exact convex lower envelope for the linear part.
+
+To justify that the nonlinear ++ correction can be treated separately for arbitrary randomized counts, E q_n<=12ε implies n>=L-sqrt(L) except probability O(4^-sqrt L). The function min_m[m/6+n q_m/24] is nondecreasing in n, and its change between L-sqrt L and L is o(1) by using an optimizer of the smaller argument, with q_m=O(1/L). Thus the expectation of the ++ correction is at least (log_4 L)/6+R(log_4 L)-o(1), independent of unusual rare allocations to large n. For the upper bound use the above fractional allocation, with all five counts either j or j+1; choose the optimizing smaller ++ count m, which gives no extra loss and the same correction up to o(1). Each opposite branch is balanced with bounded count difference. Since their deficits bound expected q_a and q_b, those counts diverge in probability in any near-optimal randomized policy, validating the constant lower bounds from section2. Likewise the larger -- count diverges in probability. Private randomization is therefore fully included.
+
+Finally the fixed constants are two opening reads, -11/72 from ++, +22/72 from the two opposite branches, and 13/24 from --. They sum to 2+25/36. This proves the displayed sharp two-clock formula.
+
+For comparison, the fixed-horizon optimum concentrates on one side on both equal histories, which is not expected-cost-optimal at vanishing tolerance: on ++ the unprobed side's residual variable mass keeps paying for the whole tail. The logarithmic shorter bank exactly removes that persistent mass. The expected-read asymptotic here remains separate from the logarithmic transient mixing theorem and the deterministic impulse-center prize.
+
+Archive prompts: [randomized erasure sunflower expected cost](https://github.com/eliottcassidy2000/math/commit/4f1fcbb6695119f997386693b12f4373eb83b46b) separates expected charge from worst read count; [March multi-level tournament codec](https://github.com/eliottcassidy2000/math/commit/f7ff32e36084420157384eed73927d36ca01cb40) separates exact labels from entropy compression; [joint activation prefix/gap cost and Euler constant](https://github.com/eliottcassidy2000/math/commit/7b20dc6cbe4007ce22d8f7dc15ab2c2df247b97a) shows why a jointly optimized short prefix changes the constant. These are separate earlier results; the exact two-clock expected cost here is obtained by the literal signed branch weights.
