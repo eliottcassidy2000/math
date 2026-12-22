@@ -72,3 +72,17 @@ This upper construction does not use smoothing: at bounded depth a sufficiently 
 - [Chan–Pak decoded geometric recoloring kernel](https://github.com/eliottcassidy2000/math/blob/5bf3f7722a07f99b492de31115f275bcec95ccb0/05-knowledge/results/chan_pak_geometric_recoloring_kernel_full_hilbert_series_20261210.md) removes named collision factors before interpolation; here binom(j,k) removes exactly the earlier sites rather than relying on a small generic leakage. This analogy does not transfer the Hilbert-series identity itself.
 
 Read-only [Principia frontier](https://github.com/PrincipiaMathOrg/collatz/blob/main/agent-code/collatz-frontier/most_promising_approaches.md) still separates these unrestricted existence bounds from same-orbit pinned selection. Gilbreath's original wall remains open.
+
+## Uniform lower bound when the relative allowance also diverges
+
+The cardinal test gives a further tradeoff, not requiring a compact cap ratio. Put B=D/b>=17 and K=max(1,ceil(log(4B/(81(1-a)))/log(1/a))+1). Then K is comparable to 1+log B and the discounted tail after K digits is <81b/4. For an absolute c>0,
+```
+L_min >= c max(r, r^2/(1+log B)^2).
+```
+To see this uniformly when K<=r/4, use the same P_k for 0<=k<K but take the common power s=2K+2 and m=1+floor((r-1-k)/s). For large r with K<=r/4, m>=c_0 r/K. On a padded grid N<=c_1 r^2/K^2, T=(N-k)/m^2<=C_0*c_1. The elementary binomial bound binom(k+h,k)<= (h+1)^k<=2^K h^k gives the total tail of P_k at most
+```
+2*2^K T^(2K+2),
+```
+using s-k>=2. Choose the fixed c_1 so T<=1/16. This leakage is at most 2*(1/128)^K, much smaller than 81(1-a)/(4B), by the definition of K (and the bound B<= (81(1-a)/4) a^(-K) for these choices). A word of length <=c_1 r^2/K^2 therefore contradicts the discounted identity exactly as before. If the proposed padded grid has N<K or K>r/4 the degree lower bound L>=r+1 already dominates the claimed bound, up to an absolute constant. This is not claimed sharp for growing B.
+
+Lagrange and Gauss independently obtained the compact-ratio quadratic order, both using endpoint localization; the growing-ratio estimate is an additional consequence of paying the degree of every cardinal test uniformly.
