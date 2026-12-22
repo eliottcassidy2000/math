@@ -74,3 +74,15 @@ function check(p,s){
 }
 console.log([[2,2],[3,2],[5,2],[2,4],[3,4],[5,4],[2,6]].map(x=>check(...x)));
 ```
+
+## Joint compatibility between different odd-conductor collars
+
+This supplies the extra gluing invariant called for by [Shannon's even-conductor multiway Smith law](https://github.com/eliottcassidy2000/absolute-shtuka/blob/28996f9a0c2d9e763994096f677f98863f6c2538/research/shannon-project03-wild-trace-cut-multiway-smith-and-first-noncollar-count.md), and is independent of the parallel odd-collar count just reported by Gauss.
+
+Write the charts R_i as (W_i,U_i,T_i), where T_i is the middle correction to F/U_i after choosing common lifts of a basis of the middle direction. Let W_* = intersection W_i, h0=dim W_*, and let U_i=ker ell_i. Let L:F→k^b, L(v)=(ell_i(v)) for b charts, and d0=rank L. On W_* choose a common k-basis and integral lifts; the named correction read for chart i on that basis defines a k-linear map T_i:W_*→k. This definition is legitimate in mixed characteristic: A-linear combinations of these common lifts differ by varpi times another lift of an element of W_*, and W_*⊂U_i makes that extra carry invisible in the correction quotient.
+
+The exact common-intersection obstruction is E:W_*→coker L, E(w)=[(T_i(w))_i]. Its rank is independent of the shared lifts because changing a common lift adds an element of image L. The intersection has middle dimension h0−rank E and final dimension 2h−d0. Thus the length over any R_i of its common intersection is exactly
+   h−h0 + rank(E) + d0−1.
+This is a joint marked compatibility equation, not a sum of pairwise distances. For TWO orders with different U, L is onto, so the distance is h−dim(W∩W')+1; if U coincides, the correction term is the rank (zero or one) of the lift difference on W∩W' and the last term vanishes.
+
+There is also a sharp ring-join firewall: EVERY pair of distinct orders in this conductor-three fixed-residue chart generates an order of conductor exactly two. If U differs, their sum already supplies the full top layer. If U agrees and W differs, the form ell(xy) is nondegenerate and W=W^perp, so some cross product of the two middle spaces supplies the missing top direction. If W and U both agree but corrections differ, subtract two lifts of a shared middle vector and obtain the missing top direction. In all cases the middle span is W+W', which is proper since both contain 1 and have dimension h. Thus conductor neither three nor one but exactly two. For a larger family with at least two distinct charts the join is conductor one iff the middle spaces span F, otherwise conductor two. The pairwise join conductors therefore forget even more information than the common-intersection metric: all pairs look the same regardless of their eventual shared middle span.
