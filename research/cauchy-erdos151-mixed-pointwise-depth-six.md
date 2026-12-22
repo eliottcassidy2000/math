@@ -42,3 +42,32 @@ If a component has B empty use the established full-cubic closure. No optimality
 * [March OCF path-homology comparison](https://github.com/eliottcassidy2000/math/commit/953acfd18479843e7240ac60b43fca616e570440): distinguish the actual allowed path chain bank from coarse cycle invariants. We use only its named-path methodological idea, not its speculative Betti-number formulas.
 * [Growing local repair radius of Kneser book hosts](https://github.com/eliottcassidy2000/math/commit/649426a111b09a040e6d2050fe5e5317c268f6d4): when a tentative insertion uses all the available edits, its named endpoint leaves an uncovered surviving edge; here the locally saturated receiver forces the entire contradictory core.
 * [Marked square-sum subdivision holonomy](https://github.com/eliottcassidy2000/math/commit/c0627b5eb23fa87bf3768403f62f4e551a2bd9a1): joining paths at actual branch sites preserves exact endpoint transport rather than an abstract intersection count. The four returned paths retain the hubs and force the opposite attachments even when the region outside them contains squares.
+
+## Addendum: exact square debt at the stronger depth-five cutoff
+
+[Ramanujan's independently audited private-stub localization](https://github.com/eliottcassidy2000/math/commit/079191e4c1d9ca23537cdb085b8bb062106ac2b3) has now strengthened the mixed cutoff to E_5 empty and every square meeting layer at most two. It supersedes the radius-six bound above (which remains an independent localization from Hardy's weaker input). An exact boundary accounting using this improvement gives the new square-sensitive inequality
+
+  N + S <= floor(125P/3),
+
+where S counts all literal squares in H, not just square clusters. The following stronger exact deficit formula is inspired by [the shared BFS boundary-loss ledger](https://github.com/eliottcassidy2000/math/commit/4d9e7a3f550ef52ef2542df47ba037f6e3904a34).
+
+Let n_j be the layer sizes, q_j the number of edges from depth j to j+1, s_j the number of edges internal to layer j, and r_j=q_(j-1)-n_j for j>=1 (repeat arrivals). Put q=q_0=L-2s_0. Every layer-j vertex j>=1 is cubic, hence
+
+  q_j=2q_(j-1)-3r_j-2s_j.
+
+The last layer is independent, with n_5=q_4/3 because all three incident edges run downward. Expand N=b+sum_(j=1..4)(q_(j-1)-r_j)+q_4/3. This gives the EXACT identity
+
+  125P/3 - N
+    = 62(P-b) + (122/3)s_0
+      + 30r_1 + 14r_2 + 6r_3 + 2r_4
+      + (58/3)s_1 + (26/3)s_2 + (10/3)s_3 + (2/3)s_4.
+
+Here q=3b-P-2s_0, giving the first two terms. All terms are nonnegative. This identity is independent of any square count.
+
+Charge every square to this deficit as follows. A square has layer span at most two, and its minimum layer is at most two by Ramanujan, so its maximum is at most four.
+
+* If a square has a strict local maximum (a vertex with both square neighbors one layer closer to B), charge the square to one such vertex. At a vertex with k downward edges there can be at most 2*binom(k,2) such squares, because a pair of downward neighbors has at most two common neighbors besides this vertex. For layers 1,2,3, k<=3 and r_j counts k-1 per vertex; the displayed r_j coefficients (at least six) more than pay that bound.
+* At a strict local maximum in layer four, its square must have the unique opposite vertex in layer two and the other two in layer three. A layer-two vertex has a predecessor in layer one, hence can be adjacent to at most two of the k downward neighbors of our layer-four vertex. Each such square therefore consumes two different neighbor-to-layer-two incidences, and no such incidence participates in two squares through the fixed maximum. There are at most 2k such incidences (each layer-three neighbor already uses one edge to the maximum). Thus at most k squares are charged here, <=2(k-1) for k>=2. The exact coefficient 2r_4 pays, rather than the generic looser bound.
+* If a square has no strict local maximum, its cyclic layer walk has at least two horizontal edges (otherwise every step is +/-1 and some vertex is a strict maximum). Its horizontal edges are at depth <=3, since a square reaching depth four must have the unique strict maximum just described. Every horizontal edge belongs to at most four squares by cubic degree. Charging at least two edges per such square proves their total is <=2(s_0+s_1+s_2+s_3). All these coefficients are >=2 in the exact deficit identity.
+
+Each square is counted in precisely one of the two banks (strict maximum or no strict maximum; assign any one maximum), and the banks charge disjoint terms. This proves S<=125P/3-N. It neither assumes squares are vertex-disjoint nor treats the count of square clusters as the count of literal squares. In particular all mixed components with a square are strictly below the coarse extremal depth-five volume; square-rich components pay a linear deficit. The next problem is determining whether the actual local constraints cap these losses enough to build the Hall receiver partition.
