@@ -67,9 +67,10 @@ function nullspace(rows,n){let R=basis(rows).sort((a,b)=>a>b?-1:a<b?1:0),piv=new
 function combine(v,x){let w=0n;for(let i=0;i<v.length;i++)if(x>>BigInt(i)&1n)w^=v[i];return w}
 let S=basis(pair),R=nullspace(S.map(a=>Array.from({length:m},(_,j)=>form(a,1n<<BigInt(j))>>10&1).reduce((s,x,j)=>s|BigInt(x)<<BigInt(j),0n)),m),rDim=R.length;
 if(rDim!==25)throw Error('R');
+if(S.length!==9||S.some(a=>S.some(b=>form(a,b)!==0)))throw Error('socle');
 let all=Array.from({length:10},(_,k)=>k).filter(k=>k!==0&&(twist||k<6));let diag=all.map(k=>R.reduce((s,v,j)=>s|BigInt(form(v,v)>>k&1)<<BigInt(j),0n));
 let U=nullspace(diag,R.length).map(v=>combine(R,v)),d=U.length;
-let F=U.map(a=>U.map(b=>form(a,b))),q=U.map(v=>form(v,v)&1);
+let F=U.map(a=>U.map(b=>form(a,b))),q=U.map(v=>form(v,v)&1);if(d!==25)throw Error('diag');
 for(let i=0;i<d;i++)for(let j=0;j<d;j++)if(((F[i][j]^F[j][i])&1)!==(F[i][j]>>10&1))throw Error('polar');
 let gens=[...Array.from({length:twist?10:6},(_,k)=>k),10],masks=gens.map(k=>1<<k);
 let matrices=masks.map(m=>F.map(row=>row.reduce((v,x,j)=>v|BigInt((x&m)!==0)<<BigInt(j),0n)));
