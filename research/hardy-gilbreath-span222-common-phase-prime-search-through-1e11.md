@@ -42,3 +42,7 @@ const R=scan(100000000000);
 const totals=R.reduce((s,x)=>[s[0]+x.coreCount,s[1]+x.raw.reduce((a,b)=>a+b,0),s[2]+x.count.reduce((a,b)=>a+b,0)],[0,0,0]);
 if (totals.join()!=="145,10,0") throw Error(totals);
 ```
+
+## All individually eligible phases through ten billion
+
+Each orientation has 80 phases admitting at least one word: 4 phases admit 1 mask, 14 admit 2, 32 admit 4, 24 admit 8, and 6 admit all 16. Keeping the same progression sieve, generate these phases by checking each word's twelve offsets modulo 2,3,5,7,11,13, and at a surviving core start test only the masks individually eligible in that progression. This broader scan through 10,000,000,000 found 402 core-prime starts, 9 all-designated-prime start/word pairs, and **zero consecutive-prime windows**. The only starts excluded from the small wheel test despite potentially being prime are 2,3,5,7,11,13; direct checking also excludes them. In particular a start of 2 makes all offsets even, and for each of 3,5,7,11,13 the next prime gap is smaller than the first gap of either chart. Thus the ten-billion result requires no shared-phase promise. Above that, only the earlier twelve common progressions were checked.
