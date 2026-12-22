@@ -1,0 +1,26 @@
+# Partial pinches with squares: local cubic closure forces N≤5119P
+2026-12-22. Extend the [square-free partial-boundary budget](https://github.com/eliottcassidy2000/math/commit/d3d0e471f2e1d76a52e8d32450bfbd9a8747f0ae) to **arbitrary square-containing triangle-free partial pinch components** using the [independently audited full cubic closure](https://github.com/eliottcassidy2000/math/commit/829d27b5c8c2972168a1d7bc24961bc2c4960e50). Same physical reduced degree-nine setting. Let B be the noncubic module vertices, P=Σ_(v∈B)(3−deg v) count private corners, and d(v)=dist_H(v,B). No fully cubic connected component remains by the previous theorem. Write E_r for H-edges whose endpoints both have depth ≥r.
+
+**Theorem.** No square can contain a vertex of depth ≥6. Consequently in every partial component, including ones with squares, N=|V(H)|≤5119P. The constant is deliberately not optimal; this is a general necessary private-corner density, not a global selector.
+
+## 1. Localize the entire square-cluster exclusion
+The ten-type finite closure (triangle-free, no four-square ladder) has maximum diameter 4. This follows directly from the generated ten graph representatives (diameters 2,3,3,3,3,2,3,4,2,2; the maximum is the triple ladder). Starting from a square containing v with d(v)≥6, extend its square-connected union by appending squares sharing an edge. Every prefix in the catalogue is at distance at most four from v, so any new vertex in an appended square is at distance at most five: each new vertex is adjacent to at least one endpoint of the shared edge in the old prefix. Thus all such modules are cubic. If the enlarged prefix contains a four-square ladder, the unconditional local ladder chart excludes it, since that chart marks the actual internal seams and tests only interior sites, regardless of private corners at remote ends of stubs. Otherwise the new prefix remains in the ten-type catalogue.
+
+The finite closure therefore bounds the whole square cluster containing v to one of the ten types, all vertices d≥2. Each neighbor of a cluster vertex has d≥1 and is cubic. Thus every seam used in the original induced-collar compiler (cluster edges, spokes, and edges between the named exterior neighbors) joins two cubic modules, with the exact C4 collar and four high/low slots. The remote stub edge-sites are named; their remote ends may be private/noncubic, but no matching there is queried. The original local capacity/page exclusions apply verbatim, including singleton and closed K3,3. Contradiction. The ten-type theorem is used here only on a local cubic collar, not on the entire partial component.
+
+## 2. Shift the square-free return ledger inward by five levels
+Let J=E_6, m=|J|, t_r=m−|E_r| for r≥6. A site in J has four high neighbors and four distinct low closing arms because a repeated closing label would require a square through its endpoint modules. Every selected return starting in E_9 ends in J. The bounds on known-low pairs (at most one return) and extra-center pairs (at most four distinct endpoint paths) use only absence of squares through endpoints of the middle paths and terminal edges. That is guaranteed by depth≥6 of those endpoints: any repeat, extra known-low slot or high-face return would give a square through one of them. Hence exactly the square-free return count, on this shifted bank only, gives
+  4(m−t_9) ≤ 2m+4k−D,
+  2(m−2k)+D ≤ 4t_9.
+
+A saturated center pair touching E_8 is impossible by the local Petersen-minus-edge patch argument of the square-free partial-boundary theorem. Its hub/intermediate/outer-attachment vertices are within distance two of an endpoint of that initial edge, so all are cubic and at depth≥6; no square can occur through these vertices. The same open/closed weak-capacity replay applies. Thus every E_8 site is unmatched or belongs to a deficient pair; their number is at most (m−2k)+2D≤8t_9. Consequently
+  m ≤ t_8+8t_9.
+
+## 3. Literal boundary count
+Let b_j count edges from depth j to depth j+1. In a subcubic breadth-first layering, b_{j+1}≤2b_j: every vertex at depth j+1 has at least one inward edge. In particular b_5≤32 b_0. Edges in J hitting depth 6 or 7 can be charged to outward/same-layer edges from these two levels; the first reached layer has at most b_5 vertices and two remaining incidences per incoming edge, and the second at most 2b_5 vertices and another two remaining incidences each. This gives t_8≤6b_5, and analogously t_9≤14b_5. (An edge within one layer only improves the count because it consumes two incidences for one edge.) Thus m≤118b_5 and cubic modules C at depth≥6 satisfy exactly 3|C|=2m+b_5≤237b_5, so |C|≤79b_5.
+
+The five shallow layers contain at most b_0(1+2+4+8+16)=31b_0 vertices. Therefore
+  N≤ |B|+31b_0 +79·32b_0 = |B|+2559b_0.
+Since |B|≤P and b_0≤Σ_(v∈B)deg(v)≤2P, N≤5119P. If the deepest layer is empty, the bound holds directly. No square-free assumption on H is used.
+
+This generalizes the earlier 159P theorem (whose sharper constant still applies when globally square-free). For partial receiver/emitter construction the useful structural statement is stronger than the large coefficient: actual square defects are confined to the first five physical layers of the noncubic boundary, leaving a shifted clean return bank beyond them.
