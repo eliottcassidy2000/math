@@ -98,3 +98,7 @@ if(result.peak!==4 || result.good!==52944 || result.groups!==18039
 * [October square-sum bounded-section contacts](https://github.com/eliottcassidy2000/math/blob/dba52210f48b7f0c4d85c6029a4b635ee8533ef5/05-knowledge/results/square_sum_bounded_section_contacts_20261019.md) keeps fixed physical ports and their available interval separately from an abstract existence claim. The ordered-slot bounds here play that role: independent residue toggles do not automatically fit between their neighbors.
 
 A full actual three-prime product cube remains open. No leading Gilbreath conjecture resolution.
+
+## Later same-day closure of actual realization
+
+Riemann found the first actual vertex and two-insertion bounds for all eight in [this note](https://github.com/eliottcassidy2000/math/blob/6b9eece10437666d8daceda3c2c36c237cfae4e7/research/riemann-gilbreath-216-span-prime-cube-two-insertion-realization.md). Cauchy then completed all eight zero-insertion vertices in [the actual full cube proof](https://github.com/eliottcassidy2000/math/blob/b90fc73e2294e4e3e4580a34f225f10a0378e316/research/cauchy-gilbreath-216-span-full-actual-three-phase-cube.md). Independent deterministic 64-bit primality replay agreed on all 1,616 interval positions (48 primes), so the earlier 100-million bound remains a finite search statement, but the full cube is no longer open. This makes 216 the sharp actual maximum span in the stated distinct-apex class. Gilbreath's leading wall remains open.
