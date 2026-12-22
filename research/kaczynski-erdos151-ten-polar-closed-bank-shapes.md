@@ -55,3 +55,28 @@ for(let k=2;k<=4;k++){
 ```
 
 Archive routes: [fixed-gap Ferrers atomic-port lattice](https://github.com/eliottcassidy2000/math/blob/main/research/tournament-31-fixed-gap-atomic-transport-ferrers-lattice.md) says to retain comparability rather than the number of hops; [cap-six interval-sum antichains](https://github.com/eliottcassidy2000/math/blob/main/research/gilbreath-cap-six-interval-sum-cut-budget.md) shows why the extremal supports are the natural decoding object; [first-reset-2 Collatz positive frieze](https://github.com/eliottcassidy2000/math/blob/main/05-knowledge/results/frieze_collatz_reset2_20261007.md) warns that an exact response register still needs its original physical boundary. Here the ten shapes preserve the named comparability response but not arbitrary physical contacts. The next problem is the actual return, especially the two dual triple types.
+
+
+## Stronger replay: the original 86 already close (eight shapes)
+
+A separate exhaustive pass fed only the 106 polar banks into Euler's exact scanner. It checked 113,036 trapped chart/bank states and retained all 106. Four have no trapping chart (4-port masks 4,32,1024,8192). More sharply, let I be the 86 ordered initial banks from sourceRows, with permutations. Keeping only I as eligible target, every trapping chart with input in I has some outgoing target in I or an empty escape. Thus **the original 86 are already closed**, with no extra state required. Their eight shapes are the ten above except the four-port weight-one singleton and the four-port triple {1,2,3} (8+12 named instances). This is minimal among closed state families required to contain every original bank, trivially by cardinality; no claim about reducing the initial source charts.
+
+Replay by using the definitions graphs, sourceRows, perms, pop, scan from Euler's linked proof, then replacing its final driver by:
+
+```js
+const G=graphs(4), R=sourceRows(), I=new Set();
+for(let r of R)for(let p of perms([...Array(r.k).keys()])){
+ let m=0;
+ for(let w=0;w<1<<r.k;w++)if(r.bad>>w&1)
+  m|=1<<p.reduce((s,v,i)=>s|((w>>v&1)<<i),0);
+ I.add([r.k,m].join(','));
+}
+const result=scan(G,R), clauses=new Map(result.clauses);
+if(I.size!==86||result.num!==111244)throw Error("source count");
+for(let id of I)
+ if(clauses.get(id)?.some(l=>!l.split(';').some(w=>I.has(w)||w.endsWith(',0'))))
+  throw Error("nonclosed "+id);
+console.log("all 86 initial banks are closed");
+```
+
+The 106 scan gives the same conclusion by restriction of its clauses. The exact partner-transfer relation is used before taking the bank; a bank merely sharing one of the eight shapes without its named coordinates is not sufficient to reconstruct a physical response.
