@@ -1,0 +1,35 @@
+# Poveda decoder analogy: exact first multiscale support conflict
+
+2026-12-22. The uploaded paper is Alejandro Poveda's [The Failure of the Ultimate-L Conjecture](https://alejandropovedaruzafa.com/wp-content/uploads/2026/12/Arxiv.pdf). In the introduction the crucial bounded-model equality (Upsilon) is separated into covering (Lemma 2.12) and actual recovery by a surjective factor (Lemma 2.17). The full tower and countable tower use different address mechanisms; in Section 3, Lemma 3.3 separates common-word disjointness (well-founded synchronized product) from coverage. These are useful proof-design principles. The author's claimed set-theoretic theorem uses his stated large-cardinal assumptions; this note is an independent finite arithmetic result, not a verification of that theorem.
+
+## One preserved integral lift: first optimal-support conflict is seven, or five
+
+Take a connected graph of named transports x_v-x_u ≡ a_e (mod p^s). Assume all cycle consistencies hold. Integrating along a tree gives b_v, and every solution is x_v=b_v+t for one common t modulo p^s. At depth r≤s, minimize the number of vertices where x_v is nonzero modulo p^r. The optimal t is a residue whose negative is a largest class of b_v mod p^r. Want one t that is simultaneously optimal at two depths r<s.
+
+Put q=p^(s-r). Then the least possible number of named vertices on which the two optimum sets are disjoint is
+[
+n_{min}=2\left\lceil\frac{q+1}{q-1}\right\rceil+1=
+\begin{cases}7&q=2,\\5&q\ge3.\end{cases}
+]
+In particular adjacent binary scales first conflict at seven vertices; skipping one binary rung lowers the threshold to five. These are actual sharp obstructions, not numerical coincidences with the earlier tournament cutoffs.
+
+Proof. Choose a largest parent class of size a at depth r, and a largest child class of size b at depth s. If no optimum translation is common, no largest child lies inside any largest parent. Thus the parent of the chosen child is strictly smaller than a; hence a≥b+1. Every one of the q child classes in the chosen largest parent has size ≤b-1, so a≤q(b-1). The largest parent and chosen child are disjoint, and a+b≥2b+1. The inequalities yield b≥ceil((q+1)/(q-1)). For equality, choose one parent of size b+1 and distribute it over q children with ≤b-1 per child; place b further vertices in a single child of another parent. This realizes the bound on a path with a transport mark equal to consecutive differences of the selected b-values. At p=2, r=1,s=2, use b=(0,0,2,2,1,1,1): modulo2 the unique best zero class has four entries, modulo4 the unique best class has three, and they are incompatible. For q≥3 use three vertices in separate children of one parent and two in one child of another. Scale by p^(r-1) for any pair of depths. No arithmetic height claim is hidden in this construction.
+
+The old Chan–Pak pair of missing odd counts 7,21 and metagraph's 3-to-5 transition now have a precise *different* finite threshold to compare to: this is an optimization conflict on a common translation, not an identity between those open problems.
+
+## Exact multi-cut decoder and sharp number of tests
+
+At fixed modulus M=p^s, let each marked cut C require support≤h_C at precision r_C. The allowed t modulo M are exactly the union of residue classes at depth r_C whose multiplicities in the cut are ≥ |C|-h_C. Intersect these residue unions on the COMMON p-ary trie; no individual minimizer is substituted for a common t. A node survives if it lies in a permitted ancestor class for every processed cut. This gives an exact decoder, and testing a fixed cap at multiple depths in the same cut reduces to finding a path through all marked trie levels.
+
+There is no uniform small Helly number across precisions. At 1≤r=s and M residues, take exactly M marked vertices b_v representing every residue once. For each v take the cut C_v=all vertices except v and cap |C_v|-1=M-2 (M≥2). Every M-1 cuts admit a translation, but all M fail: cut C_v requires that the unique zero vertex not be v. Hence the sharp worst-case Helly number is M (an empty intersection in an M-element universe is witnessed by at most M complements, and this construction attains it). Even exact solvability of every proper sub-bank need not yield one marked lift. This is a literal finite example of Poveda's cover/decoder separation.
+
+If transport precisions differ by edge, integrate a maximum-weight forest as in the preceding seminar discussion, and at each digit j consider connected components of edges with precision≥j. These components split as j increases. Subtract the fixed forest lift; at digit j each such component may independently choose one common digit while inheriting its earlier digits. To impose simultaneous cut caps, retain a truncated multivariate support generating polynomial on each component subtree, branching among p digit choices and multiplying over child components, then add local cut counts at their designated depth. A surviving monomial is equivalent to an actual compatible lift: trace its choices down the trie. This is exact but makes no polynomial-time claim (the cap-vector dimension may be large). It recovers the previous single-cut independent-mode formula while preserving the actual common translation whenever cuts overlap.
+
+The same point completed the #151 pinch repair: the new [six-star decoder](https://github.com/eliottcassidy2000/math/commit/0a00bd10b39f439616b69d4e9cddc40e568a69ec) retrieves the actual second common center before completing any rim labels. Its last 928 projection words all decode, whereas the earlier independent bank comparison left 152 possibly failing high-pair states. Covering, compatibility and resource-optimality are distinct levels.
+
+Archive bridges:
+- [Ferrers digits, signed aliquot sums and the 64-tiling metagraph](https://github.com/eliottcassidy2000/math/commit/f64d979442cc3b5d2ac8e43f20e910acb9849b3e) supports retaining per-level valuation addresses rather than reducing their signs.
+- [Artin/aliquot digit witnesses for Hecke periods and one-arc receivers](https://github.com/eliottcassidy2000/math/commit/5ae8552042843ebcc0d10d7ac40e4eef424d8643) suggests the sharp first budget failure rather than large-scale asymptotic estimates.
+- [S68 modular finite geometry / Collatz bridge and quadratic residue fields](https://github.com/eliottcassidy2000/math/commit/4e324540738c34b98da4cb8cdfda88e27bd847ce) suggests changing the number of children from two to three, not merely relabeling a binary tree.
+- [March paired tournament witness counts](https://github.com/eliottcassidy2000/math/commit/0f700a8e2aefd4bf9444da70d3e55f953a43789c) motivates the actual cross-depth projection.
+- This complements the seminar's Gilbreath all-chamber versus exact prime-adjacency distinction, the Collatz first-hit language and absolute-shtuka shared-lift height target. Each needs a real decoder with a uniform budget, not just marginal counts. There is no implication here of the asserted large-cardinal result or a resolution of an open arithmetic conjecture.
