@@ -7,21 +7,21 @@ Poveda's end-extension forcing retains the earlier rank segment. The covering le
 ## Theorem: exact equivariant scalar-retraction ideal
 
 Let R be any commutative ring with identity, n≥2, V=R^n with its natural S_n action, and C_k=Λ^k V for 0≤k≤n. The augmented simplex differential ∂ is contraction by ε(e_i)=1, so
-[
+$
 ∂(e_{i_1}∧⋯∧e_{i_k})=Σ_j(-1)^{j-1}e_{i_1}∧⋯\widehat{e_{i_j}}⋯∧e_{i_k}.
-]
+$
 Put Z_k=ker(∂:C_k→C_{k-1}). Ordinary exactness follows by wedging one marked vertex. Thus every cycle at degree k−1 has a filling, and every short exact sequence 0→Z_k→C_k→Z_{k-1}→0 splits without symmetry.
 
 For each 1≤k<n, define the *retraction scalar ideal* to be the set of c∈R for which there is an S_n-equivariant linear map P:C_k→Z_k with P|Z_k=c id. **This ideal is exactly nR, in every degree.** In particular a genuine equivariant section of the short exact sequence exists if and only if n is a unit in R, not merely if the sequence has full ordinary rank.
 
 Proof of necessity (two named matrix reads, valid also in characteristic two and over rings with torsion). View P as an endomorphism of C_k. Let S=e_1∧...∧e_k, R₀=e_1∧...∧e_{k−1}; let d be the coefficient of S in P(S), and b the coefficient of R₀∧e_{k+1}. Permuting unused vertices shows that the coefficient of R₀∧e_t is b for every t>k. The coefficient of R₀ in ∂P(S) therefore gives
-[
-d+(n-k)b=0.	ag{1}
-]
+$
+d+(n-k)b=0. (1)
+$
 Let T=S∧e_{k+1}. Since ∂T is a cycle, P∂T=c∂T. For each j≤k put S_j=T with e_j omitted. The transposition (j,k) shows that the S_j coefficient of P(S) is (−1)^{k−j}b, as do the equivariant inverse transpositions (j,k+1) for the S coefficient of P(S_j). This statement remains true when −1=1: these are signed permutation equations, not division by 2. The coefficient of S in P∂T is therefore (−1)^k(d−kb), while the coefficient in c∂T is (−1)^k c. Hence
-[
-d-kb=c.	ag{2}
-]
+$
+d-kb=c. (2)
+$
 Subtract (1) from (2): c=−nb. No assumption on other matrix entries, including disjoint-subset orbits, is used.
 
 For sufficiency, define U(a)=(Σ_i e_i)∧a. Then ∂U+U∂=n id, U is equivariant, and ∂U:C_k→Z_k acts by n on Z_k. Multiplying by any t∈R gives the required map for c=nt. QED.
