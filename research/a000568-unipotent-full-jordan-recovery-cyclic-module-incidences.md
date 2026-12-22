@@ -33,7 +33,7 @@ p^(r_a)=p^(r_(a−1))+U_a(p^a−p^(a−1)).
 ```
 Beginning at a=1 determines the r values successively. In Jordan coordinates, r_a−r_(a−1) is exactly the number of original blocks of length ≥a+1. Along with k this reconstructs the whole partition. All computations are exact integers; no asymptotic rounding or subgroup lattice enumeration is needed once the incidence counts are supplied.
 
-For the order-p family at p=5, the pair (3,1) and (2,2) has k=2; the first incidence already distinguishes r_1=1 versus 2. A subtler example is (4,2) versus (3,3) (p≥5), both dim6, k=2 and r_1=2. They have respectively r_2=3 and 4, so U_2=1 and p+1 (for any p≥5), and the second incidence distinguishes them exactly. Their full affine order-p action cycle indices also coincide if p≥5, since neither has size-p blocks.
+For the order-p family at p=5, the pair (3,1) and (2,2) has k=2; the first incidence already distinguishes r_1=1 versus 2. A subtler example is (4,2) versus (3,3) (p≥5), both dim6, k=2 and r_1=2. They have respectively r_2=3 and 4, so U_2=p and p(p+1) (for any p≥5), and the second incidence distinguishes them exactly. Their full affine order-p action cycle indices also coincide if p≥5, since neither has size-p blocks.
 
 Notice why simply looking at prime boards inside a cyclic length-two module cannot accomplish this read: all invariant boards on J_2 are decomposable (their unique stable line is a compulsory module). Keeping the *marked incidence* rather than discarding those boards makes the next Jordan digit visible. This is an exact additional observable, not an inference about the unmarked A000568 sequence or the sufficiency of the aggregate prime-board count.
 
