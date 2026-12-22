@@ -1,0 +1,7 @@
+# Exact Gaussian prefactor in the marked carry problem
+
+The Gaussian minimax M_d of the [fixed extra-degree reduction](https://github.com/eliottcassidy2000/math/blob/f7ecc1b12709bf862f3344dd2dffbb97f75d8ad2/research/shannon-principia-high-cap-fixed-extra-degree-hermite-minimax.md) satisfies M_d ~ 2(d/(2e))^(d/2). This is a transfer of a classical result, independently noted by Nemenyi in [the discussion](https://app.slack.com/archives/C0CR5PHT4LR/p1797904144345179), not a new Gaussian approximation theorem.
+
+In [Lubinsky–Saff, Theorems 3.1–3.2 and equation (3.4)](https://page-one.springer.com/pdf/preview/10.1007/BFb0082416), the L-infinity case applies to W(x)=exp(-x²/2) since its reciprocal is even entire with nonnegative coefficients. For this weight the Mhaskar–Rakhmanov–Saff radius is sqrt(2d), by the defining integral d=(2/pi) integral_0^1 a t Q'(a t)/sqrt(1-t²) dt. The geometric mean of W(a x) against the arcsine probability measure is exp(-d/2) because its second moment is 1/2. Formula (3.4) is 2 times (a/2)^d times that mean. This uses the original normalizer, avoiding an inverted exponential sign in some subsequent summaries.
+
+With the [growing extra-degree comparison](https://github.com/eliottcassidy2000/math/blob/51f507b0b767b38f8b51f5ce64cce739e0d7a773/research/principia-high-cap-growing-extra-degree-gaussian-minimax.md), the cap ratio is therefore (2+o(1))[2d/(e(1+64/81)^2 r)]^(d/2) when d grows to infinity and d log(d+2)=o(log r). The pinned phase remains outside this model.
