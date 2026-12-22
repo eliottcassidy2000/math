@@ -30,4 +30,16 @@ All three masses are nonnegative when ε is small. They sum to one, and the resp
 
 For comparison restrict Δ to {0} union a decreasing positive sequence Δ_j with ratios Δ_(j+1)/Δ_j→0. At the optimal matching p_j=Δ_j^(1−α)/(αK) the same coefficient is attained. On the interscale choice p=sqrt(p_j p_(j+1)), the normalized rescaled Δ/(αγp)^(1/(1−α)) tends uniformly either to zero or to infinity for all allowed positive Δ; in the former case its gain tends to zero and in the latter case becomes negative. The baseline realizes zero. Thus the liminf coefficient is zero despite identical curvature limsup K. Both are compact abstract moment families, not claimed realizable by original congruence rows.
 
+## Exact lower envelope for any occupied fractional scales
+
+[Euler's cubic adjacent-scale formula](https://github.com/eliottcassidy2000/math/blob/ffc0b2692de25005cb84f4124c06217f56d209e8/research/euler-erdos25-exact-cubic-scale-gap-law.md) extends to every α. In the toy family above, let a>ρa>0 be two consecutive allowed positive Δ scales. At the switch their unnormalized gains agree, so
+```
+L(ρ)=(1−ρ)/(1−ρ^α),   p_*=a^(1−α)L(ρ)/K.
+```
+The normalized gain there is
+```
+K^(1/(1−α)) (L(ρ)−1) / L(ρ)^(1/(1−α)).
+```
+The unrestricted optimizer moves monotonically in Δ as p grows. Between the two p values that optimize the adjacent scales individually, concavity in Δ makes the best discrete option one of those two scales. The normalized gain of a fixed scale is increasing up to its own optimum and decreasing after it (differentiate the two powers of p). Accordingly the minimum between the peaks is exactly the above switch value. This function is nondecreasing in ρ: L increases from 1 to 1/α and (L−1)/L^(1/(1−α)) increases throughout that interval. Thus if ρ_* is the liminf of adjacent Δ ratios, the complete cluster interval runs from the switch value at ρ_* to the continuous coefficient; continuity along each gap fills all intermediate values. For α=1/2 and K=1, L=1+sqrt(ρ), giving sqrt(ρ)/(1+sqrt(ρ))², Euler's formula when his scale is t=sqrt(Δ). This includes the sparse limit zero without assuming a geometric ratio.
+
 Archive operations: [optimized mass-period preperiod](https://github.com/eliottcassidy2000/math/commit/5cf6273ea1ca095727a83310f4b0a2f6020b34be) motivates separating the saturated direction from the exceptional boundary strata; [dense parity pivot charging](https://github.com/eliottcassidy2000/math/commit/d713b1fb99d4d1a55d80926f686684ea7a86455f) separates a resource-optimal adaptive strategy from each fixed read; [free-center square-sum physical shell](https://github.com/eliottcassidy2000/math/commit/e7d3c4798dca0632c3b2c80bd165b685c65a6ea7) suggests fixing the thin active scale before optimizing. These are mathematical operations, not conjectural identifications.
