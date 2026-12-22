@@ -17,3 +17,8 @@ If c counts square clusters, this gives I≥c, since their vertex sets are disjo
 3S+5T−N ≥ max(0,S−2c)+c ≥ S/2.
 ```
 Hence 2N≤5S+10T, or 4m≤15S+30T. In particular equality in the earlier m≤(9S+15T)/2 is not physically possible when S>0. The sharpened equality would require all square clusters to be double squares, exactly one mixed pentagon membership in each, and no repeated pentagon membership off U. This is a new seam target, not a full obstruction.
+
+
+### Correction and subsequent strengthening
+
+The no-isolated-square input at the top applies under the relevant pentagon-free local conditions, not to arbitrary mixed components. Thus X≥S cannot be used globally and the double-square equality claim above is withdrawn. The underlying count N=|U|+5T−I−Y is unconditional in this physical setting. With c square clusters, use |U|≤2S+2c. The stronger [single-edge payment exclusion](https://github.com/eliottcassidy2000/math/commit/c6e2b550c7ea28a0d2f3350a328fc79e33a04624) proves I≥3c. Thus the corrected universal bound is N≤2S+5T−c, and its exact slack is the sum of (2S+2c−|U|), (I−3c), and Y. Equality would mean three named pentagon incidences per cluster, and does not exclude one-square clusters from the count.
