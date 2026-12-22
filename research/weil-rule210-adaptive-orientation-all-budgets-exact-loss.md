@@ -68,3 +68,47 @@ function replay(w){
 console.log([3,4,5,6].flatMap(replay));
 
 ```
+
+## 6. A different budget: sharp expected reads down to the log-log term
+
+Independently convergent all-budget maximum results arrived from [Hardy](https://app.slack.com/archives/C0CR5PHT4LR/p1797947118226939) and [Neményi](https://app.slack.com/archives/C0CR5PHT4LR/p1797947120656219) while the preceding result was being written. We now go beyond the shared fixed-horizon optimum.
+
+**Theorem.** Let E*(ε) be the infimum of the expected number of adaptive physical reads under the equal prior (P+Q)/2, among possibly randomized strategies with transcript TV at least 1/2−ε. As ε decreases to zero, write L=log_4(1/ε). Then
+```
+E*(ε) = (1/2)L + (1/6)log_4 L + O(1).
+```
+Equivalently the leading term is (1/4)log_2(1/ε). The second term is genuinely necessary: it prices the slow dilution of the unprobed variable shore on the ++ branch. This is an expected read budget, not a new mixing statement.
+
+### Upper bound
+
+Read one sign on each shore. Stop as soon as either observed shore varies, since the other sign is known. Put A=ceil(L)+1 and B=ceil(log_4 A), increased to at least one. On all four constant paths, use consecutive reads; on both opposite-sign paths and the -- path increase both counts alternately to A; on ++ alternate until both counts reach B then increase only one count to A. The four losses from section 2 sum to at most (1/2)4^(1−A)≤ε.
+
+For a constant-path prefix with respective counts a,b, the observation probability under the equal prior is
+```
+++: 1/6 + (q_a+q_b)/24
+--: (q_a+q_b)/8
++-: 1/12 + q_a/8 + q_b/24
+-+: 1/12 + q_a/24 + q_b/8.
+```
+Sum these probabilities over the successive queries on their corresponding paths, plus the initial two queries. During alternating stages the q terms form geometric series, paying O(1) extra. On the long ++ extension the nondecaying variable contribution is q_B/24, and A q_B=O(1). The constant probability contributions are (A+B)/6 on ++ and (2A)/12 on each opposite branch; -- contributes only O(1). Hence the expected budget is A/2+B/6+O(1), as claimed.
+
+### Lower bound, including randomized policies
+
+Condition on the independent random coins of the algorithm. If necessary append a single read on each unread shore before termination, costing at most two additional reads and never decreasing TV. Then on any sign pair with positive constant-pair probability the all-constant route has finite length almost surely for any strategy of finite expected cost. Let M and b be the longer and shorter shore counts on the ++ route, and a_+,b_+ and a_-,b_- the respective counts on the two opposite routes.
+
+For each coin outcome the signed losses of section 2 apply, and their coin averages sum to at most ε. Thus
+```
+E 4^(−M) ≤ 3ε,
+E 4^(−a_+) , E 4^(−b_+), E 4^(−a_-), E 4^(−b_-) ≤ 3ε.
+```
+This uses q≥4^(1−count) even for nonconsecutive reads. Jensen yields E M≥L−O(1), and each of the other four expected counts ≥L−O(1). Under (P+Q)/2 the actual constant pairs ++, +−, −+ have respective masses 1/6,1/12,1/12. Charging expected reads just to these disjoint events gives at least L/2+E b/6−O(1).
+
+There is one additional disjoint subpopulation that must pay: the trace on the **shorter** ++ shore is a variable follower, the longer shore is constant +. For each coin-fixed policy this subpopulation has mixture weight 1/12. At every extra longer-shore read on the ++ route, the probability of following that route thus far is at least q_b/2, since the short shore's final all-plus event forces every earlier short observation to be plus. This is true even if the short shore has not yet been opened. So at least (M−b)q_b/24 of expected cost must be added to the constant-pair ledger. The mixture weights and this subpopulation are disjoint from all three constant pairs; the choice of subpopulation can depend on the independent coins.
+
+For every M≥b≥1,
+```
+b/6 + (M−b)4^(1−b)/24 ≥ (1/6)log_4(M+1) − O(1).
+```
+If b≥M/2 this is immediate. Otherwise replace M−b by M/2 and put b=log_4 M+y: the residual y/6+4^(−y)/12 is bounded below over the real line. Finally P(M<L/2)≤3·4^(−L/2) by the exponential moment bound, so E log_4(M+1)≥log_4 L−O(1). Combining both ledgers proves the lower bound. Removing the at-most-two extra reads preserves the O(1) remainder.
+
+The log-log term contrasts with the fixed-horizon problem: on ++, leaving the other shore with one read is TV-optimal at fixed horizon but forces a persistent conditional mass of 1/24 to pay every subsequent read. Spending about log_4 L preliminary reads on that shore reduces this mass to O(1/L), and costs the unavoidable extra constant-pair budget. This is precisely a resource allocation issue in the spirit of the Fermat branch-volume atlas, rather than a numerical coincidence.
