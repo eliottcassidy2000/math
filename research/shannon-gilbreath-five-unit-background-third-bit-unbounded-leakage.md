@@ -49,3 +49,30 @@ The low shared-bit veto cannot be extended to fixed 8-block high-path geometry j
 - [Dyadic sheet-response recurrence with marked clock carrier](https://github.com/eliottcassidy2000/math/commit/823d66eed468e8f8bdca200bb433284cf15a0d1b): use the named 16-step returning lower rows to isolate drift, not an averaged center sequence. 
 
 The example demonstrates the missing numerical leakage can occur on an actual bounded background, not that such a sparse chart contributes to failure in the prime or Cramér setting.
+
+
+## Statistical repair: negative drift on the exact width-four binary receipt transducer
+The five-entry pump is very non-typical in the uniform independent binary-background affine model. At times b≡0 mod8, the first three normalized states take precisely ten reachable control values:
+000,111,011,122,001,112,012,123,023,022.
+The first eight are the cumulative sums of three initial binary receipts; closure over all 256 possible next receipt bytes adds the final two and no more. All intermediate first-three coordinates have absolute value at most 3. Since each byte input is arbitrary, this is a finite exact certificate, not an inferred eventual pattern.
+
+Writing Z=F4(8j), at Z≥40 the next byte maps Z→Z+Δ with each Δ in [−8,2], independent of Z. The sign in each of the eight row-four updates is fixed in the high regime: each step changes the value by at most 4 and the starting buffer 40 prevents crossing zero. Direct evaluation over the ten controls and 256 words gives the following conditional drift sums (divide by 256):
+000 −560; 111 −512; 011 −512; 122 −560; 001 −464; 112 −512; 012 −512; 123 −464; 023 −560; 022 −464.
+The worst conditional mean is −29/16. Thus, under iid fair binary raw right background, the triangular self-inverse Pascal transform makes the receipt bits themselves iid fair, independently of arbitrary fixed left receipts. Uniform Hoeffding gives, for θ=1/8,
+E exp(θΔ) ≤ exp(−(29/16)θ + (10²/8)θ²)=exp(−1/32)<1.
+For Z<40, Z≥0 at every b≡0 mod8 because the last update has one active above parent (F3≥0) and one inactive left parent, so next Z≤72 by the same bounded-step estimate. Iteration yields
+sup_j E exp(Z_j/8) ≤ exp(4/8)+exp(72/8)/(1−exp(−1/32)).
+At a third-shared-bit phase b≡4 mod8, the normalized state F4 is the actual inactive height and differs from the previous phase-zero register by at most 16. Hence the formal affine leakage has an exponentially decaying tail UNIFORMLY in b, and the maximum over b≤N is O(log N) with high probability. This does not assume independence of the derived cells, only the exact triangular side-receipt map in the binary model.
+
+Reproducible finite verification:
+step(old,b,t):
+  x=0; new=[]
+  for a=1,...,A:
+    p=((a−1)&b)==0; q=(a&(b−1))==0
+    y=old[a−1]
+    v= p!=q ? (p ? x+y : x+y−t) : abs(x−y+(p?t:0))
+    append v; x=v
+  return new
+Enumerate A=3 controls starting from cumulative binary s1,s2,s3, close under eight updates for all bytes; A=4 start fourth coordinate 40, repeat, record final minus40. The 10-state closure, 2,560 exact increments and their drift sums give the table above; as intermediate first-three values≤3, the high-regime sign verification follows uniformly for Z≥40, not merely a single tested value.
+
+This is a probabilistic repair of the third-bit failure in the *binary affine chart*: rare coherent periodic cooling can pump linearly, but generic fair binary side receipts force negative drift. It does NOT yet extend to unbounded independent geometric backgrounds or finite-H reflection after affine onset fails. Their side-only residues are triangular but their heights are not bits. The controller's actual height states must be priced rather than substituted by parity.
