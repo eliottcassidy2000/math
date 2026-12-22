@@ -72,3 +72,6 @@ console.log(hist,k.toString(),minus.toString())
 * [Golay 89-cell coboundary and equal-sized cuts](https://github.com/eliottcassidy2000/math/blob/6fa27e70947520f1ffc929e3273fa58343a91007/05-knowledge/results/euler_golay_89_coboundary_and_two_canonical_55_34_splits_20261212.md): shifting a centroid section can kill a carry while destroying the original mark. Here each added class is constrained to preserve the original five residue witnesses, not just the cardinality of the covered set.
 
 These identify mechanisms across fields and do not turn the cover into a global theorem about smaller coefficients.
+
+
+**Concurrent result and credit:** Hardy obtained a 23-guard period-360 completion and a 22-guard two-hit completion. Parmenides then [proved existence of a 19-guard period-360 two-hit cover](https://github.com/eliottcassidy2000/math/blob/0e4c4bd61753ac90de1671f8acec133e3f831fc0/research/two-hit-prime-cover-period-360-induced-pentagon.md). Their two-hit result is stronger than the 21-guard example here. This particular example's extra property is distinct doubling orders, not just distinct primes. No priority claim.
