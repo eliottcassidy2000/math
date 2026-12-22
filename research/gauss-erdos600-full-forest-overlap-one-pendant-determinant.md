@@ -73,3 +73,20 @@ Three independent historical mechanisms:
 - [Five-cube parity detector pivot budget](https://github.com/eliottcassidy2000/math/commit/fae13c9a7a417a202a844c96dde5bd849a59134c) keeps the actual cube boundary directions rather than applying a common scalar approximation to their entire shadow. Here all high-index blocks cancel, but the exceptional physical origin determinant remains.
 
 Restricted sparse-host comparison, not a proof of unrestricted Erdős #600.
+
+
+## 4. Beyond the critical root scale: all macroscopic fugacities
+
+Independent [Neményi resistance proof](https://github.com/eliottcassidy2000/math/blob/2ccba7bcc8f1e16ecc02b20e9b441addca69fbef/research/nemenyi-erdos600-full-forest-intersection-overlap-sharp-deletion-constant.md) strengthens the e^-1/j ratio to every z=o(1). The explicit core determinant also gives the complementary regions:
+```
+z=o(j), liminf z>0: Z_C/Z_B ~ (1+z)e^-1/j,
+z/j -> gamma>0:     Z_C/Z_B -> gamma/(1+gamma) * exp[-1/(1+gamma)].
+```
+For the first, h_j(z),h_j(z+2) tend to zero by reciprocal binomial concentration (the zero atom is negligible), and O_C/O_B has determinant quotient asymptotic to (1+z)/j. For the second, jG_j(z) tends to 1/(1+gamma); the same origin-resolvent identity gives h_j(z) tending to zero, h_j(z+2) likewise. The determinant quotient for origins tends to gamma/(1+gamma). In both cases the W O^-1 W^T matrices remain bounded; hence their products with R0 vanish. The r=1 expansion has j R1 tending to I4 for the first regime and I4/(1+gamma) for the second. Therefore the standard factor is respectively e^-1 and e^(-1/(1+gamma)). This proves both displayed limits.
+
+Dividing by Parmenides's previous partition-ratio asymptotic yields the full-forest overlaps:
+```
+z=o(j), liminf z>0: 1-TV ~ (1+z)e^-5/(4j);
+z/j -> gamma>0: 1-TV -> gamma(1+gamma)/(2+gamma)^2 * exp[-5/(1+gamma)].
+```
+Together with the critical result and Neményi's low-z extension, this describes the overlap across the sublinear and macroscopic scales for this alignment. In particular at the macroscopic scale the entire edge observer still distinguishes substantially more than the two exceptional-label root bits; it has its own exact smooth overlap curve. These statements use a common uniform fugacity, not the earlier asymmetric weights. For gamma tending to infinity the curve tends to one; for graph sequences with z/j tending to infinity the same conclusion follows directly from the determinant formula (R0,R1 vanish, origin ratio tends to one and the accumulated standard change is O(j/z)).
