@@ -88,3 +88,28 @@ Three archive bridges:
 - [October unit-triangle product boundary](https://github.com/eliottcassidy2000/math/blob/f5be7eb9b14690d21d80a5de711034e56248659c/05-knowledge/results/unit_triangle_product_boundary_20261013c.md): joint legality must be checked at all eight literal faces after the exterior common-edge contacts are assembled.
 
 The next concrete step is to establish that all expanded diamond failures reduce to the normal-normal full-double-star case or to handle the extra patterns similarly. General degree nine and Erdős 151 remain open.
+
+
+## Extension: omitted exceptional ports are also universally removable
+
+The normal-port condition is unnecessary. Permit either omitted site to be its middle's exceptional port t or T. Relabel the two remaining regular sites in its triple as the surviving pair. At that middle both surviving R spokes are s (rather than s,1-s), and its exterior common ports with the new vertex are exactly the zero, one, or two optional X–Y edges' other endpoints. All are on the middle's uniform-shore phase s. The new vertex's root chart has the same four-type twin bank as before; its u/v-attachment mask is now allowed to have zero, one, or two sites, all from a single bipartition shore of its P3. Use their actual bits. For normal omitted ports retain the singleton guard and opposite-middle phase as before.
+
+This adds both possible interpretations of a singleton attachment (normal, exceptional). The widened bank has 72 distinct ordered typed charts, and 3,138 ordered chart-pair/relative common-site alignments. Breakdown normal-normal 543, normal-exceptional 762, exceptional-normal 762, exceptional-exceptional 1,071. EVERY alignment admits a proper exterior-phase completion and internal NAE palette. Thus **any full five-edge double-star cross board whose two tips omit the same row and column can use the universal six-star mixed octahedron repair**, regardless of whether the omitted ports are normal or exceptional.
+
+Exact replay: in the preceding code, modify the chart generation to omit `if(pc(t[0])!==1)continue;`. Replace L by
+```js
+const L=[...charts.values()].flatMap(C=>pc(C[0])===1
+ ? [{C,normal:true},{C,normal:false}] : [{C,normal:false}]);
+```
+In portbank set `z=[0,1,2].filter(i=>C[0]>>i&1).map(i=>b[i])` (a list instead of the normal singleton). Iterate `for(let {C:A,normal:nA} of L)for(let {C:B,normal:nB} of L)`, preserve the matching of common lists, and change the middle-to-tip and new-port constraints to
+```js
+for(let [c,s] of [[2,x],[3,y]]){
+ put(0,c,[su,nA?1-su:su],[s,s]);
+ put(1,c,[sv,nB?1-sv:sv],[s,s]);
+ put(4,c,a.xy,[s,s]);put(5,c,b.xy,[s,s]);
+}
+put(0,4,a.z.map(()=>nA?1-su:su),a.z);
+put(1,5,b.z.map(()=>nB?1-sv:sv),b.z);
+put(4,5,a.U,p.map(i=>b.U[i]));
+```
+After updating the assertion to L.length=72,total=3138,fail.length=0,legal.length=450 (omit min=4, which was only counted for the normal subbank), replay yields the stated result. This still does not claim all broadened diamond failure types have the full double-star board: they must be screened by the exact named cross/intersection audit.
