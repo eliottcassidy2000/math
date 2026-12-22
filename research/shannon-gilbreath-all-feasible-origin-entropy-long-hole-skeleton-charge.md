@@ -38,3 +38,11 @@ The remaining high-debt obstruction must involve a large amount of ignored numer
 - [Exterior witness compression to matching for C6-free holes](https://github.com/eliottcassidy2000/math/commit/804356a06578685a15e34c4944c5b4498f80e9c2): discard an internal ordering only after proving the exterior witness survives; here the retained active sibling intervals are literally unchanged.
 
 No proof of unrestricted independent-Cramér rate or Gilbreath's conjecture.
+
+
+## 4. One additional honest charge per excised hole (no need to know its internal path)
+The skeleton retains both cells at the ends of a compulsory hole. Along ANY internal sequence, the XOR of all its sibling parities is the XOR of those two cell parities, by telescoping the modulo-two difference recurrence. Thus actual total sibling height inside that hole is at least this endpoint XOR, a single bit. Read it as an extra charge for the skeleton, along with the individual active-step sibling parities. The grouped blocks (active singleton steps and entire holes) partition the path. In the forward expanding order every new block has at least one newly added outermost raw endpoint; its parity occurs with coefficient one in the larger cell and zero in the smaller cell. Condition on the preceding raw cone and, within the new sites, on every bit except that selected endpoint. This gives the same honest conditional near-fair Bernoulli bound for the grouped endpoint XOR. All chosen raw pivot indices are distinct between blocks; the sum of their bias bounds is O(n/log n). No selected-path independence is asserted.
+
+Thus replace A in the skeleton-rate calculation by A+h=N−z+h, at identical skeleton entropy cost. For fixed δ,η set ℓ=1−δ+η. Whenever s(δ,η)<ℓ, the liminf rate is at least
+2ℓ H₂^{-1}(1−s(δ,η)/ℓ).
+The sublinear-hole case unchanged at 1−δ, but for small positive hole density it improves. More generally any chosen consecutive block of actual path can be compressed to its two boundary cells, giving one such telescoped parity bit; retain full singleton parities in regions where internal order is cheap, group where order is expensive. This is a constructive numerical receipt design, not just a cardinality bound.
