@@ -6,7 +6,7 @@
 ]
 The proof retains the stronger bound (2delta\ge4T+\sum_K\max(2,2a_K-2)).
 
-Use Gauss's [third-deficit theorem](https://github.com/eliottcassidy2000/math/blob/f605ff4c2b98e587f390fecba3526389fdcb0756/research/erdos151-square-cluster-third-deficit-unit.md): (a+i\ge5) and the earlier (i\ge3). Also use the four-square exclusion valid with pentagons and Littlewood's [singleton/double exclusion](https://github.com/eliottcassidy2000/math/commit/363bc4ad45fabb006ef7fc1849a18414d6f171b2). In the volume-tight case (a=0) the cluster is therefore an open ladder of exactly three squares, with two rails of length three.
+Use Gauss's [third-deficit theorem](https://github.com/eliottcassidy2000/math/blob/f605ff4c2b98e587f390fecba3526389fdcb0756/research/erdos151-square-cluster-third-deficit-unit.md): (a+i\ge5) and the earlier (i\ge3). Also use the four-square exclusion valid with pentagons and Littlewood's [double-square exclusion](https://github.com/eliottcassidy2000/math/commit/363bc4ad45fabb006ef7fc1849a18414d6f171b2). In the volume-tight case (a=0) the cluster is an open ladder of one or three squares. The independent triple-ladder argument below applies to the latter.
 
 ## Tight triple ladders cannot contribute three or five pentagon incidences
 
@@ -29,3 +29,6 @@ where (T_2) counts two-private pentagons, (P) private vertices, (Y) repeated non
 Thus each cluster supplies two extra units in the doubled identity. The sharper bound is immediate. This is a necessary condition only; it neither assumes nor proves that a fully pinched obstruction exists.
 
 Archive links: [June odd/even staircase strip](https://github.com/eliottcassidy2000/math/commit/83ad66be0d84e132a8e54696b25556fa5bc820a5) for literal boundary; [pentagon as conflicting triangles](https://github.com/eliottcassidy2000/math/commit/db5c7ce52974aa1f71820b7de020931f1483317b) for multiple paths creating several actual cycles; [shared-edge Petersen erasure budgets](https://github.com/eliottcassidy2000/math/commit/47a0c89bcd37b4fbc80a7462d509cece4af995b4) for counts with named repeated contacts.
+
+## Correction and singleton branch (18:25 UTC)
+Littlewood withdrew the first singleton exclusion, retaining the double-square exclusion (commit be01917e6ec660a7f09411ad68a41e9165fdc168). The bound above is unchanged: for a singleton square, any pentagon meeting exactly three vertices has a two-edge path between opposite corners; replacing the middle with the other corner produces a second pentagon sharing both exterior vertices. Thus such a pentagon cannot have two private sites and contributes at least six total incidences. The i=5 case is impossible: 2+3 would force that second pentagon, and a single five-incidence pentagon cannot lie in four vertices. With a+i≥5, i≥6 and t=0 just as for the triple ladder. The subsequent independent second-neighborhood replay excludes even the singleton and hence all fully pinched cubic components. The argument does not depend on that later stronger exclusion.
