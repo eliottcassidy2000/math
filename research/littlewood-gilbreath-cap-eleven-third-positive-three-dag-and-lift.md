@@ -80,3 +80,11 @@ console.log(a.deepest,b.deepest,c.deepest,D.deepest);
 - [Periodic control wheel center automaton](https://github.com/eliottcassidy2000/math/commit/de1b4f2e4da5b1b6bb994167dd972f096dfc8ba4) uses periodic dynamic states for a different arithmetic problem; it inspires explicitly distinguishing a cycle from a long transient.
 - [Sparse prefix-wheel row110 certificate](https://github.com/eliottcassidy2000/math/commit/e83a18ddb1dc84b61c150000f76bcb3f9fc60d10) preserves forward and backward feasibility instead of projecting a whole tape to independent bands.
 - [Parmenides's adjacent-defect rail reset](https://app.slack.com/archives/C0CR5PHT4LR/p1797971334865249) emphasizes actual finite-state propagation rather than independent local estimates. Here state paths are prime wheel admissibility, not color repairs. The next exact target is adding further primes with a filtered lifted DAG, and testing prime-admissible extremal tapes rather than asserting Dickson occurrences.
+
+## Actual consecutive-prime scan through 10^8
+An independent odd-only Sieve of Eratosthenes through 100,000,000 processed 5,761,454 odd primes. Maximum run at cap11 is **8**, first from 4,046,401 through 4,046,507. Trial division independently recovered the complete intervening consecutive-prime half-gap word (11,7,3,2,3,7,3,2,1,5,9); its third difference row is eight literal threes. This is finite evidence only, below the 178-cell unconditional wheel ceiling.
+```js
+let N=100000000,S=new Uint8Array((N>>1)+1);for(let p=3;p*p<=N;p+=2)if(!S[p>>1])for(let j=p*p;j<=N;j+=2*p)S[j>>1]=1;
+let prev=3,window=[],ps=[3],cur=0,best=0,start=0,stop=0,currentStart=0,pc=1;for(let p=5;p<=N;p+=2)if(!S[p>>1]){pc++;window.push((p-prev)/2);ps.push(p);prev=p;if(window.length>4){window.shift();ps.shift();}if(window.length!==4)continue;let [a,b,c,d]=window,u=Math.abs(a-b),v=Math.abs(b-c),w=Math.abs(c-d),z=Math.abs(Math.abs(u-v)-Math.abs(v-w));if(Math.max(a,b,c,d)<=11&&z&&z%3===0){if(!cur)currentStart=ps[0];cur++;if(cur>best){best=cur;start=currentStart;stop=p;}}else cur=0;}
+if(pc!==5761454||best!==8||start!==4046401||stop!==4046507)throw Error("prime scan");
+```
