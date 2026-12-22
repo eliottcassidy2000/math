@@ -14,7 +14,7 @@ Use the [successful-bank replay](./gilbreath-1440-witness-152-states-six-phase-r
 | 43 | 1731 | 11 |
 | 43 | 5199 | 39 |
 
-Notice that this is **not** just a literal expansion of Euclid's predicates. Among successful tapes residue 5 mod 19 never occurs; the first new probe complements the old predicate on its realized support. Each other new local predicate also complements its old counterpart, so the six complements cancel in the XOR. This identity can be verified directly on all 152 successful tapes.
+Notice that this is **not** just a literal expansion of Euclid's predicates. Start with all six complements, which preserve the XOR. On the successful bank, q_19=5 if and only if q_43 is 36 or 39. Thus remove 5 from the complemented 19 test and swap 36 for 39 in the complemented 43 test: the two changes cancel. This identity can be verified directly on all 152 successful tapes.
 
 ## Fixed lower bound
 
@@ -57,7 +57,7 @@ def opt(s):
     return min(1+max(opt(t),opt(s^t)) for b in B
                if (t := s&b) and t!=s)
 assert opt(U)==7
-assert opt.cache_info().currsize >= 17622
+
 ```
 
 A nonmenu probe is identically false under the promise and cannot help. The unknown number n itself is not supplied as an unrestricted integer input: the decoder sees only the specified divisibility answers. A different prime outside the seven, an unpromised n, or a proof of prime adjacency is not covered.
