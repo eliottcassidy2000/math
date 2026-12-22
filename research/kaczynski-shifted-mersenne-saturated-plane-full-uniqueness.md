@@ -111,3 +111,25 @@ if([tests,aliased,higher].join()!=="198,508,39")throw Error("census");
 - [Stern's exact Rule90 boundary strips](https://github.com/eliottcassidy2000/math/blob/36c8900edfd71a5cbbdda80f1b527b7558900fd7/research/cauchy-rule90-stern-dyadic-strip-census.md): time support W and spacetime volume 3^k+1 for dyadic width 2^k are distinct. Here the scalar wheel can admit many local phase witnesses while the actual arithmetic support contains only s=1. This is a concrete warning about conflating a finite-state observer with the marked integral event; it does not prove Gilbreath.
 
 Next: use the two saturated log coordinates for the remaining scale classes r nonzero mod3 and for nonshifted coefficients. A negative Vieta basin has separate quadratic recurrence geometry and is not covered by this positive-axis theorem. 
+
+## 7. Uniform eventual uniqueness at every scale and every shifted exponent (ineffective)
+
+During this session [Gauss proved a uniform Ridout bound for all positive balanced dyadic cubic hits](https://github.com/eliottcassidy2000/math/blob/7086bbb072e9fc2cdc9d87d26abbf67048987144/research/gauss-fermat-balanced-positive-all-scale-subpower-ridout.md). It yields an additional theorem, distinct from the explicit 3-divisible case:
+
+**For all sufficiently large m, uniformly over every a=2^r≥2 and b=2^m−2a²+1>0, the only positive integral dyadic solution is (s,k)=(1,m).** No parity, r mod3, or signature assumption. The threshold in m is ineffective.
+
+Put N=2^m. If s>1, section 1 gives s=1+Nh with h positive (odd) and k>m. The exact expansion around s=1 is
+```
+2^(k−m)=1+(3a²+N+1)h+4a²Nh²+a²N²h³.
+```
+Also k>3m+2r because 2^k≥a²s³>a²N³. Therefore after reducing the displayed equation modulo N,
+```
+1+(3a²+1)h=0 mod N.
+```
+The positive integer on the left is at least N. In particular a²h≥(N−1)/4. This is a second marked carry, beyond the initial v₂(s−1)=m equality.
+
+But Gauss's Ridout estimate with j=floor((k−2r)/3) says 2^((1−η)j)≤Cη(1+b/a²)≤C'η N/a² (0<η<1). It holds even for b=1 in this alternative-root case, since his approximation argument uses only the positive identity and s>1; no a²|bs−1 positivity issue arises. Since s≤2^(j+1), h≤2^(j+1)/N. Thus
+```
+a² h ≤ C''η (N/a²)^(η/(1−η)).
+```
+Choose η=1/4. The right side is O(N^(1/3)) uniformly in a≥2, contradicting a²h≥(N−1)/4 for large N. This is an actual uniqueness theorem (not a density statement) over the full shifted family. It improves the ineffective count using the compulsory second carry of this special coefficient family. The exact 3-divisible-plane theorem above needs no Ridout and remains effective for every eligible m.
