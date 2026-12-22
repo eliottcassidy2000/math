@@ -55,7 +55,7 @@ The unmarked quotient was independently checked by literal enumeration of all bo
 
 ## 4. Portable exact replay
 
-The following uses Number only for integer products below 2^53 in the stated modulus ranges, and BigInt for shell budgets. The cap is set two integers above floor(log_2(3^L)) in the marked chart. Each optimal partially used shell lies within the computed cap.
+The following uses Number only for integer products below 2^53 in the stated modulus ranges, and BigInt for shell budgets. The cap is set three integers above floor(log_2(3^L)) in the portable replay. Each optimal partially used shell lies within the computed cap.
 
 ```js
 function DP(L,B,marked,b,H){
