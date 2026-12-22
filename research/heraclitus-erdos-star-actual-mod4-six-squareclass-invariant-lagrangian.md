@@ -1,4 +1,4 @@
-# The actual star's second-torsion field collapses to six squareclasses, and the untwisted 17-fold product admits a common invariant Lagrangian
+# The actual star's second-torsion field collapses to six squareclasses, and the untwisted genus-17 product admits a common invariant Lagrangian
 
 2026-12-22. Extends our [genus-17 star splitting](https://github.com/eliottcassidy2000/math/blob/aca6db651e433a0631f2785dbc0ae326d370c62b/research/heraclitus-erdos-star-genus17-complete-elliptic-chebyshev-split.md), the peer second-step Galois shear criterion, and [Gauss's generic independent-branch collision veto](https://github.com/eliottcassidy2000/math/blob/872014aaa7dffae695920760edb110dc7b9b48c9/research/gauss-universal-kummer-character-mod4-collision-no-invariant-lagrangian.md). The veto DOES NOT survive the untwisted one-parameter star specialization. Independent phase twists restore a veto.
 
@@ -12,7 +12,7 @@ Keep only degree >=3. Their principally polarized Jacobian product A has 15 genu
 
 ## Field equality, not just a cardinality upper bound
 
-For a split monic odd-degree hyperelliptic curve y²=prod(x-a_i), standard 2-Kummer evaluation at the branch class P_j=[(a_j,0)-infinity] yields the coordinate a_j-a_i for i!=j and prod_(k!=i)(a_i-a_k) at i=j. These coordinates give the pairing of its half displacement with P_i; a quick justification for the diagonal is that the product of coordinates is a square. The P_i generate J[2], with exactly the all-ones relation, and f_i=x-a_i has divisor 2P_i. Thus every half of every P_j is rational exactly over the field obtained by adjoining square roots of the signed branch differences. This is the usual split 2-descent (see [Bhargava–Gross, §3](https://www.dpmms.cam.ac.uk/~jat58/hyperelliptic_orbits.pdf) and [Dogra's Kummer x-t description](https://math.mit.edu/~drew/vantage/DograSlides.pdf)); the Weil pairing also forces sqrt(-1). This argument applies to specializations, not only a generic independent-branch theorem.
+For a split monic odd-degree hyperelliptic curve y²=prod(x-a_i), standard 2-Kummer evaluation at the branch class P_j=[(a_j,0)-infinity] yields the coordinate a_j-a_i for i!=j and prod_(k!=i)(a_i-a_k) at i=j. These coordinates give the pairing of its half displacement with P_i; a quick justification for the diagonal is that the product of coordinates is a square. The P_i generate J[2], with exactly the all-ones relation, and f_i=x-a_i has divisor 2P_i. Thus every half of every P_j is rational exactly over the field obtained by adjoining square roots of the signed branch differences. This is the usual split 2-descent (see [Hyperelliptic curves and 2-descent, §3](https://www.dpmms.cam.ac.uk/~jat58/hyperelliptic_orbits.pdf) and [Dogra's Kummer x-t description](https://math.mit.edu/~drew/vantage/DograSlides.pdf)); the Weil pairing also forces sqrt(-1). This argument applies to specializations, not only a generic independent-branch theorem.
 
 For odd-degree factors scale X=D_I x, Y=D_I^g y to make them monic; their differences acquire the factor D_I. For an even quartic choose a finite branch a at infinity, c0=D_I prod_(b!=a)(a-b), X=c0/(x-a), Y=c0 y/(x-a)^2. The transformed cubic roots are c0/(b-a), so every signed difference is a product of D_I and original signed differences, modulo squares. It follows that
     K(A[4]) = K(sqrt(-1), sqrt(d_i), sqrt(d_i-d_j), sqrt(D_i) : i<j).
@@ -66,7 +66,11 @@ function mul(x,y){return pack((b,k)=>{let d=b.d,a=Number(x>>BigInt(offsets[k])&(
 let basis=[],pivot=new Map(),words=[];function reduce(x){while(x){let p=x.toString(2).length-1;if(!pivot.has(p))break;x^=pivot.get(p)}return x}function add(x,w){let r=reduce(x);if(r){pivot.set(r.toString(2).length-1,r);basis.push(x);words.push(w)}}add(id,[]);for(let i=0;i<basis.length;i++)for(let j=0;j<G.length;j++)add(mul(basis[i],G[j]),[...words[i],j]);let projections=blocks.map((b,k)=>!reduce(pack((c,l)=>l===k?Array.from({length:c.d},(_,i)=>1<<(i*(c.d+1))).reduce((a,b)=>a|b,0):0)));
 let diag=[];for(let b of blocks)for(let i=0;i<b.d;i++)diag.push(b.B[i][i]);let rank=(vals)=>{let S=[];for(let v of vals){for(let q of S)v=Math.min(v,v^q);if(v)S.push(v)}return S.length};return {blocks,rank:basis.length,projections,diagRank:rank(diag),fullRank:rank(blocks.flatMap(b=>b.B.flat())),G:G.map(String),offsets}
 }
-return [build(false),build(true)]
+const R=build(false),T=build(true);if(R.rank!==23||T.rank!==45||R.fullRank!==6||T.fullRank!==10)throw Error("rank");
+const get=(m,d)=>R.blocks.find(b=>b.mask===m&&b.deck===d),app=(b,k,x)=>b.M.reduce((s,row,i)=>s|((row.reduce((z,v,j)=>z^((x>>j&1)*(v>>k&1)),0))<<i),0);
+let checks=0;for(let [m,d,x] of [[3,1,1],[5,1,1],[6,1,1],[11,0,3],[11,1,1],[13,0,3],[13,1,1],[14,0,3],[14,1,1]])for(let k=0;k<6;k++){if(![0,x].includes(app(get(m,d),k,x)))throw Error("line");checks++}
+for(let [m,d,a,c,n,e,b,f] of [[7,0,1,2,7,1,3,2],[9,1,1,2,10,1,1,2],[12,1,1,2,15,1,1,14],[15,0,1,2,15,1,12,10]]){let u=[0,a,c,a^c],v=[0,b,f,b^f];for(let i=1;i<3;i++)for(let k=0;k<6;k++){if(app(get(n,e),k,v[i])!==v[u.indexOf(app(get(m,d),k,u[i]))])throw Error("intertwiner");checks++}}
+return {checks,untwistedAlgebra:R.rank,twistedAlgebra:T.rank};
 ```
 
 ## Three historical mechanisms
