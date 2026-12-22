@@ -62,3 +62,7 @@ function compute(E){
 }
 for(let[k,E] of Object.entries(graphs))console.log(k,compute(E));
 ```
+
+## Uniform exponential obstruction to all-high-only protection
+
+For any connected cubic H, write p(H) for its number of perfect matchings. The fraction of twist words admitting the strict all-high protection is at most p(H) 2^(-n/2-1) by the affine support sizes. The number of ordered pairs of perfect matchings is exactly the number of directed cycle covers of H having only even cycles (a doubled matching edge is a 2-cycle; each alternating component has two possible alternating assignments, equivalently two orientations). Thus p(H)^2 <= permanent(A_H) for the ordinary 0/1 adjacency matrix. By [Brégman's permanent bound, in Radhakrishnan's entropy proof](https://doi.org/10.1006/jcta.1996.2727), permanent(A_H)<=6^(n/3), so the admissible fraction is at most (1/2)*(3/4)^(n/6). This decreases exponentially even when H is bipartite and every ribbon circuit is even. Consequently a uniform proof for large pinched cores cannot hope simply to make every mixed triangle safe using opposite high colors. It must spend lower-page correction capacity; the preceding square-incidence theorem supplies its exact collision geometry. This is an abstract uniform twist upper bound, not an assertion that physical hosts realize uniformly random twists.
