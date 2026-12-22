@@ -1,0 +1,11 @@
+# The sharp odd Ferrers weights form a polytope
+
+Using [Riemann's all-order reduced comparison](https://github.com/eliottcassidy2000/math/commit/4def38c4284a2e169c9217a4fe4198144eb50521) (or the independent finite range), the complete unsymmetrized optimum at m=2n+1 has n weights a_i≥0 and n+1 weights −b_j≤0, up to permutation and sign. Both shores have mass 1/2. Sort magnitudes on each shore in increasing order. Then the optimum is exactly characterized by
+- a_1≥b_(n+1);
+- the sum of the r largest a_i is at most the sum of the r+1 smallest b_j, for 1≤r<n.
+
+Proof. Average the given weights over permutations within each shore. By the strict reduced comparison, the averaged vector must have balanced counts and equal masses. Zero weights may be assigned arbitrarily before averaging. F is a positive linear combination of absolute subset sums. Equality in the shore average is therefore equivalent to each subset-sum sign agreeing weakly with the corresponding mean subset-sum sign. The mean for counts i,j is i/(2n)−j/(2n+2), positive for i≥j (except empty/full), and negative for i<j. The first inequality is exactly the condition for i=j=1 and then handles all i≥j. For i<j one need only test j=i+1; choosing the largest i positives and smallest i+1 negative magnitudes proves the second condition. Endpoints i=0,n impose no extra inequality.
+
+At balanced equal weights both conditions are strict, so the optimum has a neighborhood of dimension 2n−1 in the mass plane (using named weights before sorting). This differs from even-order rigidity. If one weight is zero, deleting it gives the unique even optimum; more than one zero is impossible since their alternative assignments between shores would contradict the reduced sign counts. For n=1 the interval of choices is explicit: (1/2,−b,−(1/2−b)), 0≤b≤1/2.
+
+Archive: [phase-marked convex extension](https://github.com/eliottcassidy2000/math/commit/904460cf22dd768d83c29c7cd94e7d2979edbff2), [Conway cyclic compression](https://github.com/eliottcassidy2000/math/commit/d10e98131fd91116b986a29c59a99ae3221035d7), [overlap moment LP](https://github.com/eliottcassidy2000/math/commit/0e7d63f068f1c9c2394bd98805f53398f369523c). This is the equality set for a local tariff, not the global Erdős problem.
