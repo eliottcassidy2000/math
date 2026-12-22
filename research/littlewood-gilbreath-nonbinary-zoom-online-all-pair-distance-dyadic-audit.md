@@ -14,7 +14,7 @@ This is a different quantifier from the all-finite-word question. In fact Euclid
 | 128 | 65025, 29740, 10046, 1224, 636, 352, 192, 128, 0 |
 | 256 | 261121, 119552, 40366, 4632, 2352, 1252, 704, 384, 256, 0 |
 
-At all 14 nondyadic B from 3 through 20, the resulting winning set is nonempty and every winning pair has distance B; the odd-factor construction already shows existence. The audit suggests the all-rung online extinction horizon k+1, but the unbounded version is conjectural.
+At all 15 nondyadic B from 3 through 20, the resulting winning set is nonempty and every winning pair has distance B; the odd-factor construction already shows existence. The audit suggests the all-rung online extinction horizon k+1, but the unbounded version is conjectural.
 
 ## Exact game and replay
 
