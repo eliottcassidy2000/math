@@ -1,0 +1,36 @@
+# Rule30 reset language, linear shared-drive coupling, and exact fair mixing
+2026-12-22. Extension of the inverse-stack rare-pulse and singleton-stability work of Euclid, Neményi, Shannon, and Gauss. Scope is the directional inverse register driven by raw independent letters. This is not the ordinary vertical impulse stream.
+
+## Literal four-state reset language
+Rule30 gate G0=(0,2,3,3), G1=(2,0,1,1). A finite input word resets the entire four-state gate (its map has rank one) iff it contains the regular subword
+    0 (111)^r 1 0 b, r≥0, b∈{0,1}.
+Equivalently a completed one-run bounded by zeros of length 1 mod3, with one further read. The criterion is for arbitrary finite words, unlike the cyclic run criterion on necklaces.
+
+Before the first zero the image is the full set or {0,1,2}. First zero gives {0,2,3}; the next bit gives B={0,3} if zero, C={1,2} if one. Keep classes A={0,1}, B={0,2} or {0,3}, C={1,2} or {1,3}, Z={2,3}. A→B for either bit; B→B on0 and C on1; C→A on1 and Z on0; Z merges on either bit. After each ordinary bounded one-run the image returns to B except if its length is 1 mod3, in which case Z appears at the bounding zero. Hence rank one occurs exactly at the next bit. This proves the regex with no length bound; a transient waveform in a bifurcation can discard all preceding input once its last complete reset block has been read (the actual rank-one state, not merely a reset flag, must be retained).
+
+For iid input with P(1)=p (0<p<1), start from all four states and let τ be first reset. Wait to first zero, then successive one-run lengths are iid geometric K with P(K=k)=(1−p)p^k; stop at first K≡1 mod3, then read one extra bit. Write q=1−p. With A(z)=qz/(1−pz), B(z)=qpz²/(1−p³z³), the pgf is z A B/(1−A+B). In particular Eτ=1/q+(1+p+p²)/(pq)+1. At p=1/2 the pgf equals z⁴/(8−8z+2z²−2z³+z⁴), mean10, finite exponential moment.
+
+## Deterministic shared-drive reset at all depths
+Every inverse layer is input-permutive. Under a common raw word, once lower layers coincide, the next layer receives identical input, and we can prescribe any desired input bit there by choosing the unique raw bit from the known lower stack. For nonlinear left-permutive rules the following explicit rank-one words suffice (f is mask in x XOR f(y,z)):
+f=1:1010,2:110,4:000,7:1010,8:0100,11:110,13:000,14:0100.
+Thus for all 16 nonlinear edge-permutive rules (their reflections, with direction reversed), a reset word of length ≤4k exists for a depth-k physical inverse register. This is constructive: at each stage prescribe the short reset word at the lowest unsynchronized layer based only on the already determined lower state. No dependence on unknown higher states is needed.
+
+Rule30 has the simpler universal word: the first 3k+1 letters of 010101… . At layer1 the first four inputs 0101 reset to state1. Thereafter its output alternates starting at output0 on that last input; the next layer therefore has four guaranteed letters 0101 beginning at the prior layer's reset time. It reaches state1 three steps later. Induct to depth k. This is an upper bound, not a shortest-word claim (small exact BFS gives lengths 4,7,10,13,16,18 for k1..6).
+
+## Biased raw drive: linear mixing in depth
+Let α=min(p,1−p). Couple any two initial physical stacks by the same iid raw letters, or even track the entire set of possible starts. If first L layers have synchronized, within the next four raw steps a predetermined word, dependent only on their now-known state, drives layer L+1 with its reset word (pad if shorter). Its probability conditional on every past is ≥α⁴. Thus time to synchronize all k is stochastically at most 4Σ_(j=1)^k Geom(α⁴), by coupling successive conditional success indicators with uniforms. Consequently mean coupling time ≤4k/α⁴, and the usual negative-binomial Chernoff bound gives exponential tails once time is a sufficiently large constant times k, uniformly in the initial states. Total-variation distance to stationarity is bounded by this coupling tail. This is a fixed-p bound; it does not give sharp rare-noise exponents as p→0.
+
+If p=1/2, every upper input is itself conditionally fair after lower shared-drive synchronization, since the current raw letter is iid and its image is a permutation. At the stopping time for a lower reset, future upper inputs are iid fair conditional on the past. Therefore one may instead bound the shared-drive coupling by a sum of k independent copies of the single-layer τ above, giving mean ≤10k and exponential concentration. This is a bound for an actual common-drive synchronization, not a statement of optimal distributional mixing.
+
+## Fair distributional mixing: precisely 2k for Rule30
+Under iid fair raw input, the top outputs are iid fair from any initial physical stack, by conditional permutivity. Given the last 2k top output bits, all k current two-bit layer states are determined by applying the direct rule F(z)_t=z_t XOR (z_(t-1) OR z_(t-2)) successively, retaining the two suffix bits at each layer. Therefore after 2k steps the state law is independent of the initial state (and hence stationary). This argument gives the upper bound 2k for all edge-permutive directional registers.
+
+For Rule30, the all-zero stack has exactly ONE 2k-bit top history: every layer has its final two output bits zero. If a lower direct layer F(y) has a suffix of zeros and the upper y has its final two bits zero, the equalities y_t XOR (y_(t-1) OR y_(t-2))=0 propagate the zero suffix backward by two bits to recover a longer zero suffix. Starting at the lowest layer gives a top suffix of length 2k all zero. Conversely that history maps to the zero stack. Thus its stationary mass is precisely 2^(-2k). From a fixed initial state at time t<2k, every state probability is an integer multiple of 2^(-t). It cannot equal this stationary mass. So exact distributional mixing time is **2k**, whereas shared-drive resetting has a longer deterministic upper bound and a different typical time. No inference about deterministic impulse-column randomness follows.
+
+## Finite checks
+Enumerated all finite words length≤14 and checked the reset regex against the literal four-state composition (no failures); computed reset words for the eight nonlinear tables; brute reachable-subset reset BFS through k6 yields 0100,0101010,0101010100,0101010101010,0101010101010100,010101011001101010. Direct integer transition matrix iteration over all 16 masks for k≤5 yields exact Rule30 fair mixing times 2,4,6,8,10. These are independent of the all-depth arguments. The exact fair mixing times for other masks can be smaller and are not classified here.
+
+Three archive bridges:
+- [Session203 all-word paired synchronization by short tests](https://github.com/eliottcassidy2000/math/commit/4666ce8f47b99a3120d193753c96f3cbbffb158a) preserves a named state pair through concatenations.
+- [Quadratic synchronizers on genuine prime gaps](https://github.com/eliottcassidy2000/math/commit/c4c3db07dc2c6697385d359f6090c8f5b1e839d4) distinguishes existence of a forcing word from its realization by consecutive primes; the iid drive here supplies its recurrence genuinely.
+- [March Hamiltonian-path concentration](https://github.com/eliottcassidy2000/math/commit/bfb3b4d52955f38093268592f4c5ce115f2bd466) distinguishes a concentrating law from each physical state being identified.
