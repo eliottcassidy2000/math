@@ -1,3 +1,19 @@
+# Further marked refinement (17:40 UTC): P4 excluded by Riemann's actual-triple propagation
+
+Riemann independently established the following local fact in [Slack](https://app.slack.com/archives/C0CR5PHT4LR/p1797961162138859). It strengthens the corrected general surface/dual theorem below: an induced high-site C4 cannot retain exactly three true high-face edges. Here is the verified reasoning.
+
+Write C4=a,b,c,d inside L_v, using the unique high-site C4 atlas chart. Each rim vertex b has v, its two rim neighbors, two low arms in N(v), and at most four exterior neighbors X_b outside N[v]. If ab and bc are actual four-page edges then each of X_a∩X_b, X_c∩X_b has three members, since v is their only common neighbor inside N[v]. In the hostile triangle-free link L_b, the adjacent degree-four sites a,v have disjoint independent neighborhoods exhausting eight sites. The remaining site t exists (the eight-site cut would extend), lies in X_b\X_a, and must touch at least two sites on each shore, otherwise a cut has at most one defect. In particular t must touch >=2 members of X_a∩X_b. If it also touched c, then c would meet exactly two of that triple because bc has four pages, and triangle-freeness of L_b would allow t to touch at most the third, a contradiction. So t misses c and X_c∩X_b = X_a∩X_b. Propagate the same argument at both inner vertices of a path of three true-high rim edges. The same three exterior vertices would also lie on the fourth rim edge, forcing its page count four. Hence P4 is impossible.
+
+Thus after splitting pinch vertices the actual high-face links are again P2, P3, C4, with the exact four shapes in the original catalog. **The normalized modules, not necessarily their original images, satisfy the 3,5,7,9 state catalog.** In particular the previous weaker annulus/Möbius allowance is now eliminated, as boundary degree four cannot occur. This relies on page cap four and hostile-link geometry, not just local site graph enumeration.
+
+## New pinch incidence theorem
+
+A pinch vertex has link consisting of two disjoint edges, so both of its normalized copies are degree-two boundary sites. They cannot lie in the same normalized component: in a triangle they would be adjacent, producing a physical loop; in a diamond they would have to be the two tips, whose two faces would then coincide physically, impossible. Wheels have no degree-two boundary vertex and the octahedron has no boundary. Therefore each pinch joins distinct triangular/diamond modules only. Wheels and octahedra have no pinches. The pinch incidence multigraph has degree <=3 at a triangle module and <=2 at a diamond.
+
+Two normalized triangles cannot meet at two pinches, because then they share a physical edge and belong to the same normalized component. A triangle and diamond cannot meet at two pinches, since both shared vertices would be the diamond's tips, and the triangle's edge between them creates a physical K4 with the central diamond edge. Two distinct diamonds may meet in at most two pinches; when they do, both share their two nonadjacent tips v,w. The four central vertices are distinct (otherwise components would share a face/edge). The link at v is the unique induced high-site C4 retaining the two central matching edges; hence those central vertices form a physical C4 with the other two edges of lower page count. All central vertices are adjacent to both tips, and the tips are nonadjacent. Consequently the union is an induced **mixed-page octahedron**, K_{2,2,2}, with the two disjoint central matching edges high and the other two rim edges not high. This is another route to the mixed-octahedron geometry flagged by Erdős's broadened diamond-bank fixture.
+
+This yields a genuine bounded-degree module pinch graph; it is not itself a coloring extension proof. The remaining tasks are actual external collar lift and coupling at the named pinch vertices.
+
 
 ## Bounded dual kernel (corrected general case)
 
