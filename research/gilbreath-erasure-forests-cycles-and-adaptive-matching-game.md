@@ -30,6 +30,35 @@ f(P_n,e)=max(0,floor((n−e)/2)).
 ```
 This follows because k vertices can cover at most 2k of the n−1 path edges, with equality until all edges are coverable, by the alternating internal vertices.
 
+## Safe edges: why triangles behave like leaves, but squares need not
+
+An edge uv can be included in a maximum matching of **every edge-deleted subgraph containing uv** exactly when it is not the middle edge of any simple four-vertex path. Necessity: keep just the three edges of that path. Sufficiency: consider a maximum matching omitting uv. When one endpoint is unmatched, exchange the edge at the other endpoint for uv. When both are separately matched, their two matching edges together with uv exhibit the forbidden path. The case of both being unmatched contradicts maximality.
+
+Thus the forest argument extends to all graphs whose blocks are edges or triangles (triangle cacti). Take a leaf block in the block tree. In an end edge choose its leaf edge; in an end triangle choose the edge joining its two non-cut vertices. Both choices are safe. Acceptance and erasure preserve this block class, so the algorithm works for all deletion budgets and attains the static minimum matching number. The vertex-cover reformulation remains specific to bipartite graphs. No converse classification of graphs with zero online penalty is asserted.
+
+Two further direct minimax checks, compared with exhaustive preselected deletions on a bow tie and two triangles joined by a length-two path:
+```js
+const r=(()=>{function lab(n){
+ const es=[];for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)es.push([i,j,(1<<i)|(1<<j)]);
+ const V=(1<<n)-1, memo=new Map,sc=new Map;
+ function pc(x){let s=0;while(x){x&=x-1;s++}return s;}
+ function cost(U,A,e){
+  if(!U)return 0;for(let j=0;j<es.length;j++)if((U&es[j][2])!==es[j][2])A&=~(1<<j);
+  const key=[U,A,e].join();if(memo.has(key))return memo.get(key);
+  let b=Infinity;for(let W=U;W;W&=W-1){const v=W&-W;b=Math.min(b,1+Math.max(cost(U^v,A,e),e?cost(U,A,e-1):0));}
+  for(let W=A;W;W&=W-1){const a=W&-W,j=31-Math.clz32(a);b=Math.min(b,1+Math.max(cost(U^es[j][2],A,e),e?cost(U,A^a,e-1):0));}
+  memo.set(key,b);return b;
+ }
+ function forest(A){const P=Array.from({length:n},(_,i)=>i),find=x=>P[x]===x?x:find(P[x]);for(let i=0;i<es.length;i++)if(A>>i&1){let p=find(es[i][0]),q=find(es[i][1]);if(p===q)return false;P[p]=q;}return true;}
+ function cover(A,e){let best=n;for(let s=0;s<=V;s++){if(pc(s)>=best)continue;let c=0;for(let j=0;j<es.length;j++)if((A>>j&1)&&!(s&es[j][2]))c++;if(c<=e)best=pc(s);}return best;}
+ function cyc(){let A=0;for(let i=0;i<es.length;i++)if(es[i][1]-es[i][0]===1||es[i][0]===0&&es[i][1]===n-1)A|=1<<i;return A;}
+ return {V,es,cost,forest,cover,cyc};
+}
+let out=[];for(const [n,arcs] of [[5,[[0,1],[1,2],[2,0],[2,3],[3,4],[4,2]]],[7,[[0,1],[1,2],[2,0],[2,3],[3,4],[4,5],[5,6],[6,4]]]]){const {V,es,cost}=lab(n),A=es.reduce((s,[x,y],i)=>s|(arcs.some(([a,b])=>a===x&&b===y||a===y&&b===x)?1<<i:0),0);const nu=(D,U=V)=>{if(!U)return 0;let b=U&-U, best=nu(D,U^b);for(let j=0;j<es.length;j++)if((D>>j&1)&&(es[j][2]&b)&&(es[j][2]&U)===es[j][2])best=Math.max(best,1+nu(D,U^es[j][2]));return best;};let row=[];for(let e=0;e<=7;e++){let best=n;for(let D=A;;D=(D-1)&A){let c=0;for(let m=D;m;m&=m-1)c++;if(c<=e)best=Math.min(best,nu(A^D));if(!D)break;}const a=cost(V,A,e);if(a!==e+n-best)throw Error(JSON.stringify({n,A,e,a,best}));row.push(best);}out.push(row);}return out;})();
+if(JSON.stringify(r)!=="[[2,2,1,1,1,1,0,0],[3,3,2,2,2,1,1,1]]")throw Error(JSON.stringify(r));
+console.log(r);
+```
+
 ## Cycles: one bit of true adaptive loss
 
 A first cycle edge exposes P_n if erased and P_(n−2) if answered. Therefore
