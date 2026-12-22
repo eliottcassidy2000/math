@@ -55,3 +55,40 @@ console.log(a,b.physical);
 Three archive transfers: [bounded Pythagorean square-sum section ports](https://github.com/eliottcassidy2000/math/blob/dba52210f48b7f0c4d85c6029a4b635ee8533ef5/05-knowledge/results/square_sum_bounded_section_contacts_20261019.md) suggest fixing an actual section before minimizing its height; [S141 source-preserving metric capacity](https://github.com/eliottcassidy2000/math/blob/5bf3f7722a07f99b492de31115f275bcec95ccb0/00-navigation/S141.md) separates capacity of the object from the cost of a physical carrier; [S199 physical interpolation](https://github.com/eliottcassidy2000/math/blob/a0752a00b88e84e964476471879621c942f2858a/session199/physical-interpolation/README.md) warns that a free-grid witness need not retain its previous root, and here motivates placing the anchor and complement sites before claiming an attainable span.
 
 Prime-admissible geometry, not an all-tape consecutive-prime theorem.
+
+## Prime scan: five one-insertion witnesses
+
+All eight templates were searched for starts 13≤x<10^9, using an exact segmented odd sieve and a 2310-wheel filter on the actual marked slots. There are 214 designated-prime tape/start pairs (including multiple templates at the same start if applicable). None has zero intervening primes. Five have exactly one intervening prime; trial division checked all 141 integer positions in each. Template numbers and bit masks are zero-based and bits refer to path edge order. The following offsets are the ten designated primes; the last column gives the sole additional prime offset.
+
+| Start | Template | Mask | Designated offsets | Extra |
+|---:|---:|---:|---|---:|
+|230777081|6|2|0,2,12,42,72,90,98,122,126,140|30|
+|265814447|3|9|0,6,12,42,54,84,90,122,126,140|30|
+|295780223|2|1|0,14,18,48,56,60,98,128,134,140|90|
+|321423341|5|15|0,2,18,42,50,92,98,122,126,140|38|
+|398470529|1|0|0,14,18,42,48,90,98,122,134,140|62|
+
+Counts by template: [32,27,23,22,31,27,31,21], minima [2,1,1,1,3,1,1,2]. This improves the available insertion count for the same mixed path geometry from three to one but does not establish an actual consecutive-prime carrier.
+
+Replay below takes T=survey(140).win from the geometry code above.
+```js
+let T=survey(140).win,N=1000000000,seg=10000000,pr=[];
+for(let p=3;p*p<=N+140;p+=2){let yes=true;for(let q of pr){if(q*q>p)break;if(p%q===0){yes=false;break;}}if(yes)pr.push(p)}
+let wheel=2310,small=[2,3,5,7,11],good=x=>small.every(p=>x%p),G=new Map();
+for(let k=0;k<T.length;k++){let t=T[k],key=t.F.join(",");if(!G.has(key))G.set(key,{F:t.F,ts:[],rs:[]});G.get(key).ts.push([k,t.I]);}
+for(let g of G.values())for(let r=1;r<wheel;r+=2)if(g.F.every(x=>good(r+x))&&g.ts.some(([k,I])=>I.every(([a,b])=>good(r+a)||good(r+b))))g.rs.push(r);
+let min=Infinity,found=[],total=0,by=Array(8).fill(0),minby=Array(8).fill(99);
+for(let lo=1;lo<N;lo+=seg){
+ let hi=Math.min(N,lo+seg),D=new Uint8Array(Math.ceil((hi+140-lo)/2));if(lo===1)D[0]=1;
+ for(let p of pr){if(p*p>=hi+140)break;let x=Math.max(p*p,Math.ceil(lo/p)*p);if(!(x&1))x+=p;for(;x<hi+140;x+=2*p)D[(x-lo)>>1]=1;}
+ for(let g of G.values())for(let r of g.rs){let x=lo+((r-lo)%wheel+wheel)%wheel;x=Math.max(x,13+((r-13)%wheel+wheel)%wheel);for(;x<hi;x+=wheel){
+ let i=(x-lo)>>1;if(g.F.some(a=>D[i+(a>>1)]))continue;
+ for(let[k,I]of g.ts){if(I.some(([a,b])=>D[i+(a>>1)]&&D[i+(b>>1)]))continue;
+ let arr=[0];for(let j=0;j<5;j++){let [a,b]=I[j],aa=!D[i+(a>>1)],bb=!D[i+(b>>1)];arr=[...(aa?arr:[]),...(bb?arr.map(x=>x+(1<<j)):[])];}
+ let ex=-10;for(let j=0;j<=70;j++)if(!D[i+j])ex++;
+ by[k]+=arr.length;minby[k]=Math.min(minby[k],ex);total+=arr.length;
+ if(ex<=min){if(ex<min){min=ex;found=[];}found.push({x,k,arr,ex});}
+ }}}}
+if(total!==214||min!==1||found.length!==5)throw Error("prime scan");
+console.log({by,minby,total,found,min});
+```
