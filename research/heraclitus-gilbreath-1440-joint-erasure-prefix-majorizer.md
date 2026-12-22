@@ -46,3 +46,29 @@ def optimum(m):
 assert [optimum(m) for m in range(1,5)]==list(map(Fraction,
     ['13/8','25/8','595/128','25181/4096']))
 ```
+
+## Sharper asymptotic: the constant term and binary rounding penalty
+
+The [concurrent partial-sum and half-log result](https://github.com/eliottcassidy2000/math/blob/5e0b0c1764cbe87603d6a37b7ed0ba67f6e67a21/research/lagrange-gilbreath-1440-exact-joint-erasure-prefix-storage.md), [other independent derivation](https://github.com/eliottcassidy2000/math/blob/bd1544cdd68ffe424b09d3148617e8b1631778d9/research/littlewood-gilbreath-1440-joint-erasure-optimal-prefix-storage.md), and [weighted count extension](https://github.com/eliottcassidy2000/math/blob/95b0322eb391810090460d29e276b132fa688f5f/research/hadamard-gilbreath-1440-joint-erasure-optimal-average.md) leave a bounded remainder. For uniform independent windows this remainder actually converges:
+```
+L_m = m*(1/4 + (3/4)*log2(3)) + (1/2)*log2(m) + C + o(1)
+C = (1/2)*log2(2*pi*e*3/16) - [log2(3)+2*log2(3/2)]
+      + 1/2 - log2(2*ln(2))
+  = -1.886544293677... .
+```
+The last two terms are an actual Huffman redundancy of 0.028766372945... bits, not the general one-bit ceiling. Two distinct mechanisms matter: the count is inferred with geometric uncertainty, and the irrational ratio of consecutive alphabet sizes washes out binary rounding phases.
+
+**Geometric posterior.** Write P_s=Pr(S=s), h_s=2^m*(3/2)^s, and k=K(j). Each particular label j has probability
+```
+p_j = (P_k/h_k) * sum_(d>=0) (P_(k+d)/P_k)*(2/3)^d.
+```
+Conditional on j the posterior of S-k is given by these summands after normalization. For any fixed A, on the central window |k-3m/4|<=A*sqrt(m) the ratio P_(k+d)/P_k converges to 1 uniformly in k for each fixed d. Also the consecutive binomial probability ratios decrease with their index and the first such ratio is 1+O_A(m^(-1/2)). Therefore the posterior and its entropy converge uniformly there to the geometric law (1/3)*(2/3)^d. Exponential domination justifies the entropy convergence. Outside this central window the probability can be made arbitrarily small by increasing A, using Chebyshev for S and the geometric bound on S-K above. Its contribution to conditional entropy is bounded by p*g(2/p), where p is the exceptional probability and g(u)=(1+u)log2(1+u)-u log2 u is the geometric entropy of mean u. This tends to zero with p. Thus H(S|J) tends to log2(3)+2*log2(3/2). Stirling's formula for the binomial entropy supplies the term (1/2)*log2(2*pi*e*m*3/16)+o(1).
+
+**Equidistribution of the information phase.** On the same window, uniformly,
+```
+I(j) = -log2(p_j) = m + k*log2(3/2) - log2(3*P_k) + o(1).
+Pr(K=k) = (h_k-h_(k-1))*p_j = P_k*(1+o(1)).
+```
+Here k>0 throughout the central window for large m. Chop it into consecutive blocks of length floor(m^(1/4)), discarding one shorter remainder of mass O_A(m^(-1/4)). On one block the log P_k term and the relative weights P_k vary by O_A(m^(-1/4)), by the same consecutive probability ratios; the linear term is unchanged. For every fixed nonzero Fourier mode the average of exp(2*pi*i*mode*k*log2(3/2)) over each block tends to zero uniformly in the starting index, by the geometric-series sum. The rotation is irrational, since a rational value would equate a power of 3 with a power of 2. Sum the weighted block bounds and then let A grow. Weyl's criterion now gives a uniform limiting fractional part of I(J).
+
+**Integer length optimization.** For real a set l_a(j)=ceil(I(j)+a), which is positive for all labels for large m. The cost minus entropy tends to a+1/2 and the Kraft sum tends to 2^(-a)/(2 ln 2), by the uniform information phase (the rounding functions have just a single discontinuity modulo 1). Set a0=-log2(2 ln 2). Choosing a>a0 makes the lengths eventually feasible; this gives an upper bound arbitrarily close to a0+1/2. For the reverse inequality take multiplier lambda=2^(a0+1). The difference at successive integer lengths of p_j*l+lambda*2^(-l) is p_j-lambda*2^(-l-1), so l_(a0) is a pointwise minimizer. For any admissible code, Kraft at most one then gives L>=L_(a0)+lambda*(Kraft(l_(a0))-1). Take limits. The lower and upper bounds match and prove the displayed constant.
