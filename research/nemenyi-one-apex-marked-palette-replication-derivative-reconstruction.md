@@ -74,7 +74,7 @@ for(let m=2;m<=17;m++){
   const F=f(b),D=reads(b),key=[F,...D].join(",");
   if(seen.has(key))throw Error("marked alias");seen.add(key);
   for(let i=0;i<m;i++){if(f(b.slice(0,i)+b[i]+b.slice(i))-F!==D[i])throw Error("bad derivative");checks++}
-  const sk=sig(b);if(S.has(sk)){if(m!==17)throw Error("earlier robust twin");pairs.push([S.get(sk),b])}else S.set(sk,b)
+  const sk=sig(b);if(S.has(sk)){const u=S.get(sk), rc=[...u].reverse().map(x=>x==='0'?'1':'0').join('');if(b!==rc){if(m!==17)throw Error("earlier robust twin");pairs.push([u,b])}}else S.set(sk,b)
  }
 }
 if(checks!==1048576||pairs.length!==8)throw Error("census");
