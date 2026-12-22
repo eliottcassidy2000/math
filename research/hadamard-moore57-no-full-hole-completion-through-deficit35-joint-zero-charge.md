@@ -69,3 +69,11 @@ If any old edge ij were deleted, i,j are nonadjacent in the repaired Moore graph
 - [Universal cycle comb](https://github.com/eliottcassidy2000/math/blob/4a865efe147bcfaf3263c08995ef7c13bd01d66e/session213/cycle-to-path/PROOF.md): the repaired graph's endpoint paths are the monotonicity certificate.
 
 Peer inputs: Parmenides's sign-path threshold T70 and Hardy's T66 support compiler combine here with the new joint charge. This is a conditional degree-cap theorem through r35, not a new unrestricted extremal completion threshold.
+
+## Addendum: full-full holes force unimodular nonzero-row incidence through T=70
+
+The same Smith census says a nonzero binary support S of the nonzero B rows has s≥55, z=k−s≤15. Suppose x is a full-hole endpoint, so each of its 57 ordinary ports meets at least one low closed star. Each low closed star meets at most one port. Let P0 be the number of ports that meet no S star, and Lmix the number of low ports owned outside S but meeting an S star. The outside label of each mixed low port already spends an outside star, disjoint from the outside stars needed by P0. Thus **P0+Lmix≤z**. Full ports meeting S meet at least two S stars by the binary relation, and the number of low ports meeting S is at most t_S+Lmix, where t_S counts low neighbors in S. Consequently the number of S-star incidences across N(x) is at least
+ 2(57−P0)−t_S−Lmix ≥ 2(57−z)−t_S.
+This quantity must be at most s=k−z.
+
+If any ordinary support low owns x, the column at x consumes t_S−2 extra partner slots, so t_S≤k−55≤15. Otherwise only special support lows own x, of which there are at most T−k≤13. (t_S=0 also satisfies the bound.) Hence 114−z−t_S≥114−15−15=84>70≥k, contradiction. Thus no binary kernel exists when an actual full-full hole exists. The nonzero-row incidence matrix is then integrally surjective, not merely rationally full rank; the one possible zero row remains a separate issue. This uses the same joint charge as the mod4 test: a mixed low port cannot pay both for being outside S and for a second shortage of S incidences.
