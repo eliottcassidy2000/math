@@ -6,13 +6,14 @@
 
 ## 1. The proper-prime mark
 
-Both coefficients have no negative terminal basin, using Heraclitus's exact finite inequality; the replay below checks it independently. His positive-basin theorem reduces any proper prime divisor q to
+Both coefficients have no negative terminal basin, using Heraclitus's exact finite inequality; the replay below checks it independently. His positive-basin theorem reduces any potential proper prime divisor q to one of TWO neighboring values, with
 ```
-x=P_b(s)=64s³+64s²+bs−1=2^k,  s>=1,  q=1+64sx.
+x=P_b(s)=64s³+64s²+bs−1=2^k, s>=1, I=b+64s(s+1),
+q_-=1+64sx or q_+=1+64x(Ix−s−1).
 ```
-For b≡1 mod3, I=b+64s(s+1)≡1+s(s+1) and x=Is−1. Thus q≡1+s(Is−1) mod3 vanishes at s=1 or2 mod3. Actual q>3 prime requires **s=0 mod3**, so x≡−1 mod3 and k is odd. This is critical: P_385(1)=512 is real, but gives q=32769 divisible by3, not a prime-factor obstruction. No claim is made that this is its only integral dyadic cubic value.
+For b≡1 mod3, I≡1+s(s+1) and x=Is−1. When k is odd, x≡2 mod3 forces s=0 or1 mod3. Then q_+≡0 mod3 for BOTH s=0 and s=1, and q_-≡0 mod3 at s=1. Thus the only possible proper prime in this odd-k case is q_- with **s=0 mod3**. This is critical: P_385(1)=512 is real, but both neighboring factors are divisible by3, not a prime-factor obstruction. No claim is made that this is its only integral dyadic cubic value.
 
-For b385, a tiny subset of the previous wheel [241,37,73,19,109] suffices. Their doubling periods are 24,36,9,18,36 respectively. At modulus 72 the odd possible k shrink successively to 24,14,12,5,4 values, ending exactly {9,27,45,63}. Hence k≡0 mod3. For b511, modulo13 alone the possible k mod12 are {0,3,6,9}, so again 3|k.
+For b385, a nine-prime subset of the previous wheel [1321,241,331,17,151,37,5419,29,113] suffices BEFORE imposing any parity or primality assumption. Their doubling periods are respectively 60,24,30,8,15,36,42,28,28. At modulus5040 exactly 48 possible k remain, all congruent to 9 mod12. Hence k is odd and divisible3. This justifies the preceding two-neighbor mark. For b511, modulo13 alone the possible k mod12 are {0,3,6,9}, so again 3|k.
 
 ## 2. No need for a norm-two prime generator
 
@@ -71,14 +72,14 @@ let r=image(3,true),s=image(53);
 req(r.seen.size===13&&[...r.seen].every(z=>mod(z%13-7*(1-Math.floor(z/13)),13)===0));
 req(s.seen.size===3&&[...s.seen].every(z=>!r.seen.has(z)));
 req([16,33,49].every(t=>mod(((t+8)*t+385)*t-8,53)===0));
-let ks=Array.from({length:72},(_,k)=>k).filter(k=>k%2);
+let ks=Array.from({length:5040},(_,k)=>k);
 function phase(B,p){let seen=new Set(Array.from({length:p},(_,x)=>mod(64*x%p*x%p*x+64*x%p*x+B*x-1,p))),v=1,ok=[];do{ok.push(seen.has(v));v=v*2%p}while(v!==1);return ok}
-for(let p of [241,37,73,19,109]){let a=phase(385,p);req(72%a.length===0);ks=ks.filter(k=>a[k%a.length])}
-req(ks.join()==="9,27,45,63");req(phase(511,13).every((v,k)=>!v||k%3===0));
+for(let p of [1321,241,331,17,151,37,5419,29,113]){let a=phase(385,p);req(5040%a.length===0);ks=ks.filter(k=>a[k%a.length])}
+req(ks.length===48&&ks.every(k=>k%12===9));req(phase(511,13).every((v,k)=>!v||k%3===0));
 for(let x of [1,7]){req(mod(x**3+8*x*x+511*x-8,16)===0);req(mod(3*x*x+16*x+511,4)===2)}
 for(let B of [385,511]){for(let h=1;h<=(B-3)/64;h++){let I=B-64*h;for(let y=1;(I-2)*y*y-2*y<=h;y++){let D=(I*y-1)**2-4*(y*y+y+h),z=Math.floor(Math.sqrt(Math.max(0,D)));req(!(D>=0&&z*z===D&&(I*y-1-z)%2===0&&(I*y-1-z)/2>=y))}}
  for(let n of [2,3]){let T=1n<<BigInt(n-1),F=(1n<<(1n<<BigInt(n)))+1n;req(gcd(T**4n+8n*T**3n+BigInt(B)*T*T-8n*T+1n,F)===1n)}}
-console.log("both all-rung marked lanes closed",ks,[...s.seen].map(z=>[Math.floor(z/13),z%13]));
+console.log("both all-rung marked lanes closed",ks.length,[...s.seen].map(z=>[Math.floor(z/13),z%13]));
 ```
 
 The preceding replay plus the stated ideal and unit arguments prove the theorem. For the final early rungs n=2,3 both gcds are1. The original catalogue count rises 277→279 for n>=4 and 259→261 for n>=2, leaving exactly the named 19 negative terminal basins.
