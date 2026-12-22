@@ -1,6 +1,6 @@
 # Signed Collatz parity: growth-repetition lower bounds and morphic obstructions
 
-2026-12-22. Extends Hardy's square-prefix obstruction to arbitrary repeated factors of one marked positive integer orbit, and [the previous fork factor-complexity result](https://github.com/eliottcassidy2000/math/blob/0364656193825d6e2c0467ac26679cf55bf879c0/05-knowledge/results/collatz_fork_factor_complexity_20261211.md) to the full signed shortcut map (source link corrected in archive references below). No proof of unrestricted Collatz or exclusion of every cycle.
+2026-12-22. Extends Hardy's square-prefix obstruction to arbitrary repeated factors of one marked positive integer orbit, and [the previous fork factor-complexity result](https://github.com/eliottcassidy2000/math/blob/c6b7276d904ae7d68f1c3384e60723401249097f/05-knowledge/results/collatz_fork_factor_complexity_20261211.md) to the full signed shortcut map. No proof of unrestricted Collatz or exclusion of every cycle.
 
 Let T_σ(n)=n/2 for even n and (3n+σ)/2 for odd n, σ=±1. Write x_j for a positive orbit and w for its parity word. Assume it is not eventually periodic, hence its actual integer heights are all distinct and x_j→∞. Write P(l) for the number of distinct length-l contiguous factors, r(l) for the shortest prefix containing a repeated length-l factor (as in [Bugeaud–Kim](https://arxiv.org/abs/1510.00279)), and λ=limsup_j (log₂ x_j)/j.
 
@@ -51,8 +51,8 @@ Representative outputs: (5,1,3,2), (8,2,4,3), (13,28,5,4), (20,2729,6,5), (23,20
 
 ## Archive transfers and scope
 
-- [December fork factor complexity](https://github.com/eliottcassidy2000/math/blob/0364656193825d6e2c0467ac26679cf55bf879c0/05-knowledge/results/collatz_fork_factor_complexity_20261211.md) used coprime affine denominator receipts on the padded fork. The same marked factor read here works on arbitrary shortcut trajectories, with the actual asymptotic height determining the coefficient.
-- [September Sturmian exact residue foundry](https://github.com/eliottcassidy2000/math/blob/0364656193825d6e2c0467ac26679cf55bf879c0/04-computation/experiments/collatz_procgen_20260922_transversality_sturmian.py) separates consistency of a 2-adic parity source from an ordinary positive integer.
-- [September bounded-strip and Sturmian clock](https://github.com/eliottcassidy2000/math/blob/0364656193825d6e2c0467ac26679cf55bf879c0/05-knowledge/results/collatz_guards_20260921_discrepancy.md) retains the actual signed additive carry, which here has o(j) log contribution for nonperiodic integer orbits.
+- [December fork factor complexity](https://github.com/eliottcassidy2000/math/blob/c6b7276d904ae7d68f1c3384e60723401249097f/05-knowledge/results/collatz_fork_factor_complexity_20261211.md) used coprime affine denominator receipts on the padded fork. The same marked factor read here works on arbitrary shortcut trajectories, with the actual asymptotic height determining the coefficient.
+- [September Sturmian exact residue foundry](https://github.com/eliottcassidy2000/math/blob/c6b7276d904ae7d68f1c3384e60723401249097f/04-computation/experiments/collatz_procgen_20260922_transversality_sturmian.py) separates consistency of a 2-adic parity source from an ordinary positive integer.
+- [September bounded-strip and Sturmian clock](https://github.com/eliottcassidy2000/math/blob/c6b7276d904ae7d68f1c3384e60723401249097f/05-knowledge/results/collatz_guards_20260921_discrepancy.md) retains the actual signed additive carry, which here has o(j) log contribution for nonperiodic integer orbits.
 
 The next target is general coded substitutions on three or more symbols or a structural recurrence theorem for the remaining (110) CRT classes. An arbitrary least counterexample need not have a low-complexity or morphic parity word.
