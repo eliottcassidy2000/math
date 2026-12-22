@@ -1,0 +1,29 @@
+# Variable ear: the Gaussian norm criterion for same-sign integral gluing
+
+2026-12-22. This extends the ten-guard K4-subdivision and peers' fixed 189 discriminant computations, not the unrestricted Sierpinski or Fermat question.
+
+## Setup and Smith law
+Keep the three subdivided K4 edges at length two. Replace the auxiliary BE ear by a path of arbitrary integral length t>=1 (the covering graph uses t=3). In the actual cycle basis the Gram matrix is
+```
+A_t = [[4,2,-1,0],[2,5,2,1],[-1,2,5,1],[0,1,1,t+1]].
+```
+The determinant is D=51t+36. Its adjugate has last row (3,-9,-6,51), and the (2,2) entry is 19t+15. Hence the gcd of all 3-minors is 1 if 3 does not divide t, and 3 otherwise (all cofactors divisible by 3 in the latter case by direct substitution). The 2-minors include 16 and 21, so the first two Smith factors are 1. Thus the discriminant group is cyclic C_D for t not divisible by 3, and C_3 x C_(D/3) otherwise.
+
+## Exact minimal copy count
+For every t>=1 the least number of identically oriented copies admitting a same-rank integral unimodular overlattice is **two if D is a sum of two integer squares, and four otherwise**. No single copy works, including every square determinant.
+
+Proof. Orthogonal reduction of a finite nonsingular symmetric linking form by an isotropic subgroup H transfers the metabolic test: a metabolizer in H^perp/H lifts to one in the original, and a metabolizer of the original induces one in H^perp/H (by taking (M intersect H^perp)+H). Thus one may first remove the square layers of each cyclic prime-power form. A cyclic p^a line with unit numerator reduces by its canonical subgroup of order p^floor(a/2) to zero when a is even and one F_p line when odd. For p=2 the odd residual is the order-two form of norm 1/2; two copies glue on the diagonal. For odd p a pair of identical residual lines is metabolic exactly when -1 is a square; four identical lines always glue, by the dimension/discriminant criterion for nonsingular finite-field quadratic forms. These observations apply to all p!=3 because the group is cyclic there.
+
+At 3, the leading 2x2 block has determinant 16, a unit. Its Schur complement is (1/16)[[51,6],[6,16t+12]]. The first pivot has valuation 1, and diagonal elimination here is integral since 6/51=2/17. The second pivot is D/51. Write d=v_3(D)>=1. The two diagonal entries therefore have valuations 1,d-1 and unit parts 17/16 and (D/3^d)/17. After removing square layers the discriminant over F_3 is a single line for odd d, and a 2-dimensional plane for even d. Two copies of the plane always glue, whether the plane is split or anisotropic; two copies of the line do not. Four copies always glue.
+
+The two-copy criterion is therefore precisely that every prime p=3 mod4 divides D to even valuation. This is the classical Gaussian sum-of-two-squares criterion. An odd number of copies cannot glue if D is nonsquare, by the index/determinant formula. If D is square, then d is even, and both ternary unit parts are nonsquares (17 and 1/17 times a square). Their two-dimensional residual is anisotropic, so an odd number of copies still cannot glue. In particular one copy never suffices. This proves the claimed minimum.
+
+### Full maximum isotropic budget for k copies
+For each p!=3 with a=v_p(D), remove k floor(a/2) base levels. If a is odd the residual Witt index w is floor(k/2) for p=2 or p=1 mod4, and floor(k/2)-1[k=2 mod4] for p=3 mod4. Add w to the base exponent. At p=3 remove k floor((d-1)/2) levels. For d odd the remaining k-dimensional 3-form uses the same p=3 mod4 Witt-index rule. For d even the residual 2k-dimensional plane bank has Witt index k unless D/3^d=1 mod3 and k is odd, in which case it is k-1. Multiply the local prime powers to get the maximum subgroup order. Maximal neutral quotient dimension follows from Witt reduction; the size is exact even for mixed lifts not containing the chosen canonical subgroup, since every isotropic H can be extended to a maximal subgroup and reduction preserves anisotropic residual size. The statement concerns bilinear integral glue, not necessarily even integral glue or graph realizability.
+
+## Arithmetic examples
+First two-copy rung t=12, D=648=2^3*3^4; t=1,...,11 all have an odd valuation at a prime 3 mod4. Next t=15,18,27,36,39,42,51,63. Square determinants occur exactly for t=(3r^2-12)/17 with r=+/-2 mod17 and t>=1; first t=39, D=2025=45^2, then t=63, D=3249=57^2. Both retain the anisotropic two-line ternary barrier, although the determinant is already square. At t=3 D=189, this recovers Heraclitus's four-copy threshold. Gauss's mixed six-core theorem and Parmenides's genuine mixed-lift count motivate keeping the residual pairing rather than using just determinant.
+
+Archive inspiration (not evidence): [March symmetry/intrinsic Fibonacci partition](https://github.com/eliottcassidy2000/math/commit/8610600f10592f0f84d3375246a3f91a37cc0cd0) separates trace from determinant; [rank-two Heegner norm gate](https://github.com/eliottcassidy2000/math/commit/3b6eb8d92d41a23cbd9703c136d32d69515411d7) examines the same anisotropy mechanism in a different form; [July prime-mod-four Borsuk-Ulam split](https://github.com/eliottcassidy2000/math/commit/0bf50a02704402486d638e277ce09a58cd2c9599) offers a separate geometric analogy for Gaussian norm arithmetic.
+
+For the actual marked graph at t=3 see [Tutte reduction](https://github.com/eliottcassidy2000/math/blob/fcde509f05d80e8f34332b322c31aa1f6b1eaa24/research/shannon-minimal-ten-guard-cover-hidden-k4-and-tutte-factorization.md) and [Heraclitus](https://github.com/eliottcassidy2000/math/blob/8a0e3fd6bc7797b2bebf6d215f60b2f2c598c7f5/research/heraclitus-ten-guard-planar-topology-critical-pairing-and-four-copy-gluing.md).
