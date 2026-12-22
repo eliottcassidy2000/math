@@ -1,0 +1,37 @@
+# Sharp site-budget versus read-budget law for sparse physical chirality
+
+22 December 2026. A continuation of [Euler's normalized positive triple bank](https://app.slack.com/archives/C0CR5PHT4LR/p1797953426900969?thread_ts=1797701344.952619) and [Parmenides's one-copy-per-site rainbow compiler](https://github.com/eliottcassidy2000/abstract-structures/blob/8d30e5b7d7c96642228e31ec6c9551caa63f995f/research/su2-chirality-one-copy-per-site-rainbow-bank.md). Count physical read sites as well as reports.
+
+## Model and theorem
+
+Given an independently trusted Gram of k imaginary SU(2) vectors, its oriented volume p is known up to a sign, with p a nonzero decomposable element of Λ³R^k. One read is <p,w1∧w2∧w3>, with three nonnegative mass-one weight rows, disjoint nonempty supports, at most s distinct sites in their union (3≤s≤k). This is the one-copy three-hub architecture: a site is assigned to at most one hub edge. Zero coefficients outside the support are permitted. Let E arbitrary false reports, F flagged erasures, q0=2E+F+1. A fixed bank must separate ±p for every possible p, and continue to do so under these faults. Repetitions are allowed and separately charged.
+
+The minimum fixed count has sharp order, with universal constants,
+    Θ(k³/s² + q0 k³/s³).
+The minimum total number of named site incidences over a fixed bank has sharp order
+    Θ(k³/s + q0 k³/s²).
+The upper construction additionally gives at least q0 reports with absolute separation from zero ≥ c||p||/(k s)^(3/2), universal c>0. (The margin is a guaranteed scale, not claimed optimal in this sparse regime.) At s=3 the exact count is q0 binom(k,3). At s=k it matches the dense linear-size rainbow bank.
+
+## Lower bound: pair stars, not merely triple coverage
+
+For every fixed named pair i,j, restrict to p=e_i∧e_j∧v, v in the coordinate complement of dimension k−2. Every nonzero such p can be realized by imaginary vectors after small scaling, and its opposite has the same Gram. The bank is a linear code on this subspace; the Hamming weight of every nonzero image must be ≥q0 (otherwise two opposite orientation reports have intersecting radius-E balls after at most F erasures). Only reads whose i,j occur in two different support shores can be nonzero on this entire subspace. If a pair has L eligible reads, delete any q0−1 of them; the remaining linear map must be injective. Hence L≥k−2+q0−1. Sum over all pairs. Each read of union size u≤s has at most binom(u,2) eligible pairs. Therefore
+    Q ≥ binom(k,2)(k−2+q0−1)/binom(s,2).
+Also for each coordinate triple p=e_i∧e_j∧e_l, one needs q0 rainbow reads. For disjoint shore sizes a,b,c with a+b+c=u≤s, one read contains abc eligible triples, at most b_s=floor(s/3)floor((s+1)/3)floor((s+2)/3). Consequently Q≥q0 binom(k,3)/b_s.
+These two bounds jointly imply the claimed order. For total incidences C=Σu, use binom(u,2)≤(s−1)u/2 and abc≤u³/27≤s²u/27. This yields C≥2 binom(k,2)(k−2+q0−1)/(s−1) and C≥27q0 binom(k,3)/s². These are lower bounds even without an upper bound on numerical precision. For s=3 every read is one named triple; repetition of each q0 times attains equality.
+
+## Upper bound: block unions plus local fourth-moment banks
+
+Partition k positions into b=ceil(k/floor(s/3)) blocks of size ≤floor(s/3). Include all nonempty unions W of at most three blocks, each of size ≤s; omit unions with |W|<3. Their number B≤b+binom(b,2)+binom(b,3)=O((k/s)^3). Every named triple is contained in at least one union. If p_W is the coordinate projection of p to Λ³R^W then Σ_W||p_W||²≥||p||². Each projection is simple or zero, since exterior powers commute with the linear projection. At least one has ||p_W||≥||p||/sqrt(B).
+
+On each W independently construct a local rainbow bank of O(|W|+q0) reads, with one unused-site option unnecessary. Independently color every coordinate uniformly in {1,2,3}; within each color use independent signs ξ_i∈{±1} and unnormalized weights 1+ξ_i/2. If a color is empty discard and resample. For any fixed nonzero simple p_W, the squared norm of its rainbow coordinate restriction R has expectation (2/9)||p_W||² and lies in [0,||p_W||²]; thus with fixed positive probability R≥||p_W||²/9. Conditional on such a coloring, the cubic Walsh coefficients of the volume are precisely ±p_{ijl}/8 on rainbow triples (one coefficient per unordered rainbow triple), so its second moment is ≥R/64. Bonami's degree-three fourth-moment bound and Paley–Zygmund imply a fixed positive probability of |unnormalized read|≥c1||p_W||. The actual mass normalization divides by at most (3|W|/2)^3, giving margin c2||p_W||/|W|³. No assumption of independence between candidate p_W is needed.
+
+For uniformity parameterize p_W by the entries of three real vectors (3|W| parameters). For each fixed random color/weight read the event meeting this margin is a single degree-six polynomial inequality in those parameters after squaring, with known normalization. [Goldberg–Jerrum, Theorem 2.2](https://www.cs.ox.ac.uk/people/paul.goldberg/papers/GJ-ML95.pdf) bounds the VC dimension by O(|W|); a uniform constant-accuracy sample of O(|W|) reads preserves a positive witness fraction simultaneously. Increase sample size linearly with q0 to make that fraction give at least q0 witnesses. The support blocks are fixed independently of p and the Gram. This is an existence argument for a fixed bank, not an explicit deterministic efficient search. See also [O'Donnell's fourth-moment machinery](https://dokk.org/library/theoryofcomputing_v009a029).
+
+The best W provides at least q0 robust margin reads at scale c2||p||/(sqrt(B)s³)≥c3||p||/(ks)^(3/2). The total report and site costs are O(B(s+q0)) and O(Bs(s+q0)), respectively, giving both orders. Under bounded truthful error less than the margin, these q0 reports still distinguish signs after E false and F missing reports. The actual compiler uses ≤s+3 vertices per report (three hubs and one private vertex per used site); the trusted Gram subtracts the known real terms. Aggregate linear combinations and adaptive-after-Gram designs are different oracles.
+
+## Three historical mechanisms
+* [August planar Keller sparse-support gate](https://github.com/eliottcassidy2000/math/blob/41b88bd18ee1ad4db5c8064b93a425d3496a7f3e/01-canon/theorems/THM-3689-fully-transverse-two-by-two-sparse-support-gate.md) excludes singleton exponent buckets before solving equations. Analogously the pair-star obstruction holds before choosing any numerical read weights; covering individual triples misses a whole linear subspace.
+* [Order-five Type-II 72-code fixed projection](https://github.com/eliottcassidy2000/math/blob/41b88bd18ee1ad4db5c8064b93a425d3496a7f3e/05-knowledge/results/order5_fixed_projection_72_codex.out) distinguishes 56 covered within-E8 pairs from 64 split pairs; its valid/invalid marked-pair gate is why our count retains all named pairs rather than just total covered volume.
+* [Rank-one Witt tensor direction erasures](https://github.com/eliottcassidy2000/math/blob/41b88bd18ee1ad4db5c8064b93a425d3496a7f3e/research/witt-tensor-direction-erasures-and-diagonal-support.md) charges independent shore directions and distinguishes diagonal from Cartesian banks. The rainbow bank keeps the three shores disjoint and uses local block unions rather than a cubic expansion of all named triples.
+
+The result prices a local physical architecture, not a global shtuka, Jacobian solution, or Moore-57 existence claim.
