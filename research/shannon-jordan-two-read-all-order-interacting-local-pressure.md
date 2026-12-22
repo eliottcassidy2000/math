@@ -63,6 +63,6 @@ All rational coefficients through order 15 were computed via formal polynomial p
 
 * [October linear-forest loop engine/cluster expansion](https://github.com/eliottcassidy2000/math/commit/2bf99b9fff7dd37bbafd6dcef24c517392eee091) motivates resumming all path interactions with a transfer eigenvalue rather than stopping at birthday collisions.
 * [June S3b THM-340..342 bivariate GF and cluster expansion](https://github.com/eliottcassidy2000/math/commit/9a466a97adc25921881be1092f27743240cb0a37) suggests the exact algebraic activity before imposing the saddle.
-* [S599t tournament partition-function/free-energy cluster expansion](https://github.com/eliottcassidy2000/math/commit/139f000a9ca2b3842b3b1e64db931619b06d3) separates the free-energy function from the microscopic marks. The present local pressure replacement has an explicit small boundary error; it is not a theorem about tournament isomorphism counts.
+* [S599t tournament partition-function/free-energy cluster expansion](https://github.com/eliottcassidy2000/math/commit/139f000a9ca2b3842b3b1e64db931619ed182896) separates the free-energy function from the microscopic marks. The present local pressure replacement has an explicit small boundary error; it is not a theorem about tournament isomorphism counts.
 
 This completes explicit all-order sparse interacting coefficient asymptotics, conditional on the already-proved full sparse saddle LLT. The interacting packed edge and unmarked A000568 are separate targets.
