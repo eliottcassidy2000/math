@@ -46,3 +46,18 @@ The exponent is 18 rather than 300 from the chronological convex-hull grid bound
 - [Folded-binomial dyadic endpoint parity bank](https://github.com/eliottcassidy2000/math/commit/db66399376ab8d358427ca48f59a907e194703c1): retain each marked coefficient before folding; the order-three digit test identifies exactly which bits must match, and retaining that pair is essential for a metric contradiction.
 
 For r≥5 the positive coefficient mass exceeds9 and the simple no-carry digit bound fails; restoring carries (or using a different sparse annihilator) is a concrete next direction. A pi-specific supply of rational approximants below these explicit distance fences is still missing.
+
+## Fifth-order extension: compress the coefficients 10 into real one-digit shifts
+
+The previous last-direct boundary at r=4 is not a fundamental boundary. We can use the actual base-ten multiplication table to turn each coefficient ±10 into one additional decimal shift. Suppose q|(10^D−1)^5, q∤10^D−1. Put M'=q/gcd(q,10^(3D)−1). If M'>1, the following stronger conclusion holds:
+|x−u/q| ≥ 1/[72 M' 10^(5D)].
+Proof: the ordinary fifth difference has coefficients 1,−5,10,−10,5,−1. Reducing the two ±10 terms modulo the integer part gives the exact modular stencil
+Y_0−5Y_D+Y_(2D+1)−Y_(3D+1)+5Y_(4D)−Y_(5D) ∈ Z,
+where now subscripts denote actual decimal shifts. This is a mixed shift with positive and negative mass 7, not 16. Its corresponding digit sum is
+(b_0−b_5D)+5(b_4D−b_D)+(b_(2D+1)−b_(3D+1)).
+If this vanishes, the large weighted pair must coincide because the other terms have total magnitude at most 2. In particular the named D and 4D lanes must agree at that digit. Their rational sample counterparts have circular separation at least 1/M'. Write δ=10^(5D)|x−y|. If δ<1/(72M'), the integer stencil evaluates within 14δ of the clean-tape stencil and must be zero (the latter magnitude at most 7/9). A first unequal digit of the D/4D pair forces magnitude ≥(1−7/9)·(9/10)|X_D−X_4D| = (1/5)|X_D−X_4D|. Thus
+14δ ≥ (1/5)(1/M'−2δ), or δ≥1/(72M'), contradiction.
+
+Here M'=M/gcd(M,3) by odd-prime lifting (all p|q divide 10^D−1). If M'=1 while M>1, then M=3 and q already divides (10^D−1)^2, so use the previous order-two result. Therefore the weaker bound 1/[72 M 10^(5D)] is unconditional in this fifth-order family.
+
+Choose D_5 by the same prime-by-prime ceiling rule from the previous section. The resulting general root-depth fence now scales with the *fifth* root of the prime-power clock in the high-depth single-prime case, using six mixed-stride decimal-tail evaluations. It uses the physical decimal shift, not a new unconstrained coefficient variable. This complements Riemann's denominator-stripping clock by retaining the large coefficient's exact carry relation. No claim for sixth and higher order, nor for actual π approximants.
