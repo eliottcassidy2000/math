@@ -1,13 +1,22 @@
-# The 101-cell Gaussian rectangle: exact coherent phase census through 49 and at degrees 98–100
+# The 101-cell Gaussian rectangle: corrected coherent phase census through 49 and at degrees 98–100
 
-Define the coherent decimal-stable bank C_d to consist of polynomial functions f(n) mod 1, f(0)=0 and degree at most d in the ordinary or binomial basis, such that for every nonnegative decimal time l the centered values of 10^l f(n) have total range <=3/25. This is the all-pair width condition. The scalar arc alone would give a substantially larger bank. We prove an elementary prime ceiling, show there are exactly 2557 coherent phases for every d=14,...,49, and compute the high-degree end of the first new channel exactly:
+Define the coherent decimal-stable bank C_d to consist of polynomial functions f(n) mod 1, f(0)=0 and degree at most d in the ordinary or binomial basis, such that for every nonnegative decimal time l the centered values of 10^l f(n) have total range <=3/25. This is the all-pair width condition. The scalar arc alone would give a substantially larger bank. We prove an elementary prime ceiling, give the corrected ternary-period census for d=14,...,49, and compute the high-degree end of the first new channel exactly:
 
 | degree | coherent phase count |
 |---:|---:|
-|14–49|2557|
-|98|613501594622593739990671123880034098442024064339476010797|
-|99|61963661056881967739057783511883443942644430498287076834797|
-|100|6427752177035961102167848369359579807687899057525184528386557|
+|14–35|2557|
+|36|41923|
+|37|76915|
+|38|240373|
+|39|555301|
+|40|1640053|
+|41|4915045|
+|42|14915467|
+|43|44741287|
+|44–49|134219773|
+|98|613501594622593739990671123880034098442024064339610228013|
+|99|61963661056881967739057783511883443942644430498287211052013|
+|100|6427752177035961102167848369359579807687899057525184662603773|
 
 Each counted phase really has a common 6/7 anchor, not just pairwise width. The first new channel at p=101 enters at degree 50. Counts for 50–97 are not claimed. (The seam and the supply of pi approximants are separate matters.)
 
@@ -30,9 +39,9 @@ For p<=100 test the protected value modulus p^w by modular powering, and for lar
 
 The test follows each residue through multiplication by ten until it returns or leaves [-3q/25,3q/25]. For q=9 and 11 the coherent image is confined to {0,1} or {0,-1}. These channels cannot coexist: their widths sum to 1/9+1/11>3/25. They also cannot coexist with the 101-channel: any nonzero difference there reaches magnitude at least 9/101 at some decimal phase, whereas either other channel has constant nonzero width 1/q. CRT realizes the extremal values independently; with two primaries their centered sum has magnitude <=6/25<1/2, so no wrap can hide the width. Thus the banks have only the zero function in common.
 
-## 2. Exact low plateau and the degree-50 onset
+## 2. Corrected low plateaus and the degree-50 onset
 
-Every period-nine word with values 0 and either ±1, anchored at zero, is a polynomial of degree <=14 modulo 9: with cyclic shift E, Δ=E-1, Δ^9=-3 E^3(E^3-1) mod9 and Δ^15=0 mod9. Every period-eleven word is a polynomial of degree <=10 modulo11 by Δ^11=0. These give 2^9-1=511 and 2^11-1=2047 phases, respectively, minus their common zero =2557.
+Every period-nine word with values 0 and either ±1, anchored at zero, is a polynomial of degree <=14 modulo 9: with cyclic shift E, Δ=E-1, Δ^9=-3 E^3(E^3-1) mod9 and Δ^15=0 mod9. Every period-eleven word is a polynomial of degree <=10 modulo11 by Δ^11=0. These give 2^9−1=511 and 2^11−1=2047 phases, respectively, minus their common zero =2557, but only through degree 35. **Correction: value denominator nine does not force input period nine.** The independent [all-period ternary filtration](https://github.com/eliottcassidy2000/math/commit/8f439db7ba842a8047efe47b993ee60cbc21eb79) shows that primitive binary period T=3N=3^k has least degree 4N and greatest degree 5N−1 modulo 9. Indeed Δ^T=-3Δ^N U with U a unit mod3; a primitive binary word on the top ternary digit has reduced degree at least 2N because a nonconstant affine map over F_3 cannot be binary. The lifted degree is reduced degree+2N. This introduces the 27-period words beginning at degree36, completely saturating at degree44 (2^27−1 phases), then plateaus through107. The eleven-period input can also grow, but primitive period 121 binary words require degree >=110 by the same top-digit affine polynomial test over F_11 (a nonconstant top digit function with two values has degree >=10). This is outside d<=100. For the 101-primary phase, degree<=100 guarantees input period 101. The full high-end baseline of the nine and eleven channels is therefore 2^27−1+2047−1=134219773, rather than 2557. For intermediate degrees36–43 the corrected table above uses the exact ternary code product from the independent filtration. The prime ceiling and 101 syndrome calculation are unchanged.
 
 The 101 difference-compatibility graph has four maximal cliques through zero:
 
@@ -51,12 +60,12 @@ At degree d=100-k for k=0,1,2, a function F on F_101 anchored at F(0)=0 has degr
 
 Indeed the canonical polynomial has degree <=100; these linear reads extract the highest k coefficients by query of field power sums. Count one rectangle C={0,1,10,11} using k syndrome counters: start at zero; at x=1,...,100 add the vector (a,xa,...,x^(k-1)a) for every a in C. The final zero counter has integer size A_k. This is a finite moment-lattice convolution, not a random digit assumption.
 
-The four rectangles are related by multiplication by ten, which preserves the homogeneous syndromes. Their four nontrivial pair intersections have size two; all other intersections are {0}. Inclusion-exclusion therefore gives exactly 4A_k−4B_k+1 as the 101 count, where B_0=2^100 and B_1=B_2=1 (the binary phase would otherwise have nonzero sum). Add 2556 from the other two channels beyond their shared zero. The result is 2557+4(A_k−B_k), as tabulated above.
+The four rectangles are related by multiplication by ten, which preserves the homogeneous syndromes. Their four nontrivial pair intersections have size two; all other intersections are {0}. Inclusion-exclusion therefore gives exactly 4A_k−4B_k+1 as the 101 count, where B_0=2^100 and B_1=B_2=1 (the binary phase would otherwise have nonzero sum). Add 134219772 from the other two channels beyond their shared zero. The result is 134219773+4(A_k−B_k), as tabulated above.
 
 Exact A values and totals:
-- degree 100: A=1606938044258990275541962092341162602522202993782792835301376, B=1267650600228229401496703205376, total=6427752177035961102167848369359579807687899057525184528386557
-- degree 99: A=15490915264220491934764445877970860985661107624571769208061, B=1, total=61963661056881967739057783511883443942644430498287076834797
-- degree 98: A=153375398655648434997667780970008524610506016084869002061, B=1, total=613501594622593739990671123880034098442024064339476010797
+- degree 100: A=1606938044258990275541962092341162602522202993782792835301376, B=1267650600228229401496703205376, total=6427752177035961102167848369359579807687899057525184662603773
+- degree 99: A=15490915264220491934764445877970860985661107624571769208061, B=1, total=61963661056881967739057783511883443942644430498287211052013
+- degree 98: A=153375398655648434997667780970008524610506016084869002061, B=1, total=613501594622593739990671123880034098442024064339610228013
 
 ## Replay
 
@@ -73,7 +82,7 @@ for(let k=0;k<=2;k++){
   D=E;
  }
  let B=k===0?2n**100n:1n;
- console.log(100-k,String(D[0]),String(2557n+4n*(D[0]-B)));
+ console.log(100-k,String(D[0]),String(134219773n+4n*(D[0]-B)));
 }
 function pow(b,e,m){let r=1n;for(;e;e>>=1,b=b*b%m)if(e&1)r=r*b%m;return r}
 for(let p=3;p<=1600;p++){
