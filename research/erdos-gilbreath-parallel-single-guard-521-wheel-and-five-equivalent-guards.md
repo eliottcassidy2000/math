@@ -2,7 +2,8 @@
 2026-12-22. Extends Hadamard's [sharp ordinary 599 wheel and one-guard repair at 593](https://github.com/eliottcassidy2000/math/blob/b83eb31627d8795863dba9b234056ac570a5c2a0/research/hadamard-gilbreath-sharp-599-streaming-single-guard.md) and Euclid's earlier exact ordered-window proof. Same bit tape, endpoint, prefix and depth, no additional hypothesis on actual primes.
 
 ## Results
-* A deletion of the single composite 779299=599×1301 certifies the complete depth-120 binary seed for the first 74,999 half-gaps even with wheel cutoff **521**. This tests 1,390,740 exact transitions, peak 16,333 diagonal states, 204,183 merges, eight final states. It implies the same result for every intermediate cutoff up to 599 by inclusion. In particular the minimum number of named composite deletions is one at every prime cutoff 521 through 593, since the unpatched 593 witness is still legal. The same guard fails at cutoff 503, so a lower frontier remains to be distinguished.
+* **Latest frontier: cutoff 503 works with any of four singleton composite guards: 779321, 779381, 779497, or the perfect square 779689=883².** This is the entire singleton family at 503, by the same global witness universe and the parallel scenario pass. The original guard 779299 stops working precisely below prime 509: the 509 run certifies 1,525,367 transitions, peak 16,333, 230,876 merges, eight final states; the unpatched-503 witness with only that guard removed has apex 2. The four other guards survive 503. The exact nine-scenario 503 pass uses 1,885,104 transitions, 291,642 merges and peak 19,184; rejected scenarios are 778781,779227,779299,779959,780139, all at the same rank 62496 with apex 2. With the square guard at 503, 8,997 named positions are flexible (first 22,763), and the distinct compatible prefix count has **1,832 decimal digits**, leading 30594392189261520318: approximately 1.78×10^672 times the ordinary 599 prefix count. The binary seed and earlier diagonal transport remain valid.
+* A deletion of the single composite 779299=599×1301 certifies the complete depth-120 binary seed for the first 74,999 half-gaps even with wheel cutoff **521**. This tests 1,390,740 exact transitions, peak 16,333 diagonal states, 204,183 merges, eight final states. It implies the same result for every intermediate cutoff up to 599 by inclusion. In particular the minimum number of named composite deletions is one at every prime cutoff 521 through 593, since the unpatched 593 witness is still legal. The same guard fails at cutoff 503, but four other singletons work there as above.
 * At cutoff **541**, and at 577, the complete set of sufficient singleton composite guards is exactly
   779299=599×1301, 779321=619×1259, 779381=823×947, 779497=601×1297, 779689=883².
   The five are interchangeable; one is a perfect square. Four other candidates are excluded by one parallel witnessed failure. No other possible singleton guard can work. By inclusion the classification is identical throughout [541,577].
@@ -97,9 +98,9 @@ let w=check(593);if(!w.bad||w.bad.i!==62496||w.bad.apex!==2)throw Error("witness
 let st=w.bad.i-121;if(!(p[st-1]<w.bad.positions[0]&&w.bad.positions.at(-1)<p[w.bad.i+1]))throw Error("actual graft");
 if(String(w.bad.positions.filter(x=>f[x]))!==String(W))throw Error("guard universe");
 console.log({factors:W.map(x=>[x,f[x],x/f[x]])});
-for(let cut of [521,503]) console.log(check(cut,10000000,new Set([779299])));
-for(let cut of [577,541])console.log(multiguard(cut,W));
-for(let [cut,drop] of [[599,0],[593,779299],[541,779299],[523,779299],[521,779299]])console.log(prefixCount(cut,drop));
+for(let cut of [521,509,503]) console.log(check(cut,10000000,new Set([779299])));
+for(let cut of [577,541,503])console.log(multiguard(cut,W));
+for(let [cut,drop] of [[599,0],[593,779299],[541,779299],[523,779299],[521,779299],[509,779299],[503,779689]])console.log(prefixCount(cut,drop));
 ```
 
 No proof of unrestricted infinite Gilbreath is claimed. The weaker starting data contain the entire indexed bit tape, fixed endpoint, fixed coarse wheel, and one named composite exclusion. They do not follow from an unbounded prime-density estimate.
