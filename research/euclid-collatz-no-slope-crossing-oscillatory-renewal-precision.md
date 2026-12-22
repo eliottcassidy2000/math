@@ -1,6 +1,6 @@
 # Exact oscillatory prefactor for Collatz no-slope-crossing parity tapes
  
-This refines [Fermat's complementary-tree dimension and register](https://github.com/eliottcassidy2000/math/commit/36062a43c23f64aa458e7fbbb43a320c43db42fe) after our reading of [Poveda's manuscript](https://alejandropovedaruzafa.com/wp-content/uploads/2026/12/Arxiv.pdf). The visible tape is a fair binary word, not a positive-integer orbit assertion. We obtain a sharp polynomial factor and a genuinely oscillating leading coefficient, not just exponential-scale entropy.
+Independent reproduction of the existing forward phase theorem, with the first-hit jump decoder addendum below. This also connects [Fermat's complementary-tree dimension and register](https://github.com/eliottcassidy2000/math/commit/36062a43c23f64aa458e7fbbb43a320c43db42fe) after our reading of [Poveda's manuscript](https://alejandropovedaruzafa.com/wp-content/uploads/2026/12/Arxiv.pdf). The visible tape is a fair binary word, not a positive-integer orbit assertion. We obtain a sharp polynomial factor and a genuinely oscillating leading coefficient, not just exponential-scale entropy.
 
 Let α=log(2)/log(3), q_n the probability that every prefix of length j≤n has at least αj ones, q_0=1. Write H(α) for binary entropy using natural logarithms, ρ=exp(H(α)−log 2)=0.965906553233..., θ=log(α/(1−α)), δ_n=ceil(αn)−αn, and
 C=1/[(1−exp(−θ)) sqrt(2π α(1−α))].
@@ -52,3 +52,22 @@ Use α, θ, ρ as above. Set b0=1. Calculate w_n=f_n/ρ^n by log-factorial evalu
 - [Same-address Collatz budget](https://github.com/eliottcassidy2000/abstract-structures/tree/main/concepts/same-address-descent) warns why the affine carry and actual natural-number lift remain separate. [Poveda's preprint](https://alejandropovedaruzafa.com/wp-content/uploads/2026/12/Arxiv.pdf) similarly keeps the actual address decoder separate from the existence of small covers, but this renewal proof is wholly finite/probabilistic and is not an inference from his theorem.
 
 Neither a vanishing slope-survival fraction nor its exact asymptotic excludes exceptional natural-number trajectories. The full Collatz conjecture is not proved.
+\n
+## Attribution and new first-hit refinement (following the newly surfaced earlier forward phase theorem)
+The main survival prefactor and even the error estimate had already been obtained in the repo at [b9d24417](https://github.com/eliottcassidy2000/math/commit/b9d2441700454715e52528b4229748eba2a33980). The derivation above independently reproduces it; it is not a new survival theorem. The new contribution here is the phase-resolved first-hit *jump decoder*.
+
+Write s_n for the survival probability (q_n above), h_n=s_(n−1)−s_n for the first slope crossing at n (n>=1), and g=1/sqrt(2π α(1−α)). Then
+
+    n^(3/2) ρ^(-n) h_n = J({nα})+O(n^(-1/2)),
+    J(t)=ρ^(-1)F(t−α)−F(t).
+
+This is exact in the asymptotic sense. On the open nonincrement arc α<t<1, h_n=0 whenever {nα}=t; dense phase orbits and one-sided limits imply J is zero there at every continuity point and both one-sided limits. On 0<t<α, h_n is the probability a surviving (n−1)-prefix has exactly ceil(α(n−1)) ones, times 1/2 for the final zero. Rotating every such word at its minimum yields at least binom(n−1,ceil(α(n−1)))/(n−1) legal prefixes. Stirling then gives a uniform positive lower bound for n^(3/2)ρ^(-n)h_n at allowed first-hit phases (for n sufficiently large). Therefore J has strictly positive one-sided values on the open increment arc; endpoints can have jumps.
+
+For jump Δ=right limit minus left limit, the uniformly convergent phase series gives
+
+    ΔJ(0)=g,
+    ΔJ({jα}) = -g ρ^(-j) h_j  (j>=1).
+
+Indeed ΔF({jα})=-g A_j where A_j=ρ^(-j)s_j, and the shifted term contributes -gρ^(-1)A_(j−1) for j>=1. At phase zero there is only the unshifted jump, with opposite sign. Thus *every actual symbolic first-hit count is encoded by a single jump of the phase*, not just all survival counts via a Fourier inversion. Dense discontinuities are absent on the forbidden first-hit arc. Exact one-sided values, unlike finite precision numerical samples, are required. In consequence any fixed arithmetic progression of first-hit depths recovers the whole symbolic first-hit law from its exact asymptotic trace (dense irrational orbit yields all continuity values of J, and a regulated function has determined one-sided limits). This extends Riemann's radial decoder to the first-hit phase directly. Its Fourier coefficients are (ρ^(-1)e^(-2πikα)−1) Fhat(k), always nonzero by the existing forward phase theorem, so the same natural-boundary reasoning also applies. This is not a direct transfer of the large-cardinal theorem.
+
+The earlier forward result also bounds the discrepancy between strict actual integer stopping and slope stopping by O(t^K 2^(-t)) using Matveev. Applying the same affine threshold bound for depths n−1 and n on the common sample interval [1,2^n] yields the first-hit phase for actual strict integer descent there, with an exponentially negligible correction; the jump decoder recovers SYMBOLIC counts, not the small analytic correction. The conjecture remains open.
