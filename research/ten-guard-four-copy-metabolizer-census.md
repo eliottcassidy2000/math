@@ -1,0 +1,17 @@
+# Exact four-copy gluing census for the 189 critical pairing
+
+The [marked pairing](ten-guard-critical-pairing-and-index17-glue.md) and [Heraclitus's four-copy existence threshold](https://github.com/eliottcassidy2000/math/blob/8a0e3fd6bc7797b2bebf6d215f60b2f2c598c7f5/research/heraclitus-ten-guard-planar-topology-critical-pairing-and-four-copy-gluing.md) give the exact first possible number of equal-sign copies. Here the copies and their original lattices are fixed. Four copies admit exactly 267,392 distinct self-annihilating subgroups of their discriminant form, hence that many distinct integral unimodular overlattices in the fixed rational space. This is not a count up to isometry.
+
+## Mixed-exponent odd-primary count
+
+More generally let D=(Z/p²)^n ⊕ F_p^(2s) with p odd, nonsingular symmetric pairings M/p² on the first summand and N/p on the second. Let R=p(Z/p²)^n, the canonical order-p layer. For a self-annihilating subgroup H let U be its reduction to F_p^n in the first summand, of dimension d, and let W be the projection of H∩D[p] to the second summand. Then U is isotropic for M mod p, and H∩R=U^perp inside R by self-annihilation. Counting orders shows dim W=s, so W is a maximal isotropic subspace for N.
+
+Fix U,W. The order-p subgroup H∩D[p] is specified by an arbitrary map W→R/U^perp, giving p^(sd) choices. For a fixed basis u_i of U choose marked lifts into H modulo that order-p subgroup. Orthogonality to H∩D[p] determines the second coordinate of each lift modulo W, since the map y↦N(y,·) on W has kernel W and is surjective. After fixing representatives, only the correction p r_i in the first summand remains, with r_i in R/U^perp. Pairing these d lifts with each other imposes a specified symmetric part on the d×d matrix M(u_i,r_j) mod p. The prescribed part includes both the carry from integral lifts of U and the second-coordinate pairings; it is arbitrary but always solvable since 2 is a unit. This leaves p^(d(d−1)/2) alternating choices.
+
+These data determine H without overcounting because each basis lift is only a coset modulo its fixed order-p kernel. They always give an actual subgroup: p times the chosen lift lies in U⊂U^perp, and order plus isotropy gives self-annihilation. Thus the contribution of a fixed U,W is exactly p^(sd+d(d−1)/2). This formula retains lift data beyond a reduction to elementary Witt planes.
+
+## Four-copy counts
+
+At p=3, n=4,s=2 and both residue forms are scalar multiples of the split dot form in dimension four. There are 16 isotropic lines and 8 maximal isotropic planes. Hence the d=0,1,2 counts are respectively 8, 1152, 15552; total 16712. Their 3-primary subgroup types are C3^6, C9 × C3^4, C9² × C3² respectively. At p=7 there are 16 maximal isotropic planes in the four-dimensional split residue form, independent of the ternary choice. Thus the total is 16712·16=267392. Only the d=0 stratum, 128 glued lattices after the factor at 7, contains R and therefore factors through first taking the unique order-3 saturation separately in each copy. The fraction of such gluings is 1/2089.
+
+Finite checks of the underlying residue counts: enumerate nonzero four-vectors over p with first nonzero coordinate 1 and sum of squares zero. Then enumerate spans of pairs of distinct orthogonal such vectors, deduplicating each plane by its sorted p² vectors. At p=3,7 this gives respectively 16,64 lines and 8,16 planes. This is an integral lattice calculation, not a graph realization of the glued lattice.
