@@ -18,7 +18,7 @@ Neither this bound nor the all-depth strict shrinking theorem implies basin safe
 
 ## Literal calculation and comparison
 
-Generate F^j(D) once per j, listing starting and ending indices of the marked reset substrings; each layer of the greedy front is a binary search on one ordered list. This computes J(b) for EVERY 2<=b<=4096 with at most K^2/2 searches and no enumeration of individual digit phases. On the first eight depths I also literally evaluated every one of 4^b states (87,376 states total). The true minimum cleared lower layers agrees with J(b)=b-1 for b=2..8.
+Generate F^j(D) once per j, listing starting and ending indices of the marked reset substrings; each layer of the greedy front is a binary search on one ordered list. This computes J(b) for EVERY 2<=b<=4096 with at most K^2/2 searches and no enumeration of individual digit phases. On the first eight depths I also literally evaluated every one of 4^b states (87,380 states total). The true minimum cleared lower layers agrees with J(b)=b-1 for b=2..8.
 
 The completed calculation gives J(512)=105, J(768)=145, J(1024)=193, J(1536)=297, J(2048)=393, J(3072)=561, J(4096)=785. In the whole tested range 512<=b<=4096 the exact minimum fraction J(b)/b is 11/64=.171875 at b704; hence a phase-independent contraction by at least this fraction holds throughout that range. The full-bank envelopes (not just the largest birth) are 407 at512, 831 at1024, 1239 at1536 and 3311 at4096. The last value is already attained at b4062.
 
