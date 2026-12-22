@@ -99,3 +99,7 @@ This is **not** a lower bound for unrestricted higher-rung interleaved protocols
 - [S218 dyadic repair criterion and preimage parametrization](https://github.com/eliottcassidy2000/math/blob/5bf3f7722a07f99b492de31115f275bcec95ccb0/00-navigation/S218.md): distinguish one successful repair from an indefinitely composable repair. The residual B_r recurrence transmits the small obstruction to every maximal-cycle rung, but not to arbitrary strategies.
 
 These are formal binary tape statements; no prime adjacency or prime-wall proof is asserted.
+
+## Independent verification of Kaczynski's added case
+
+I also replayed the added off-path type using the original unlimited-reread memo key (C,D,t), without the sphere pruning. Replace the path in the replay by [1,2,3,4,5,6,7], the two attached joins by E(4,0), E(0,8), first closure by E(1,7), and second closure by E(v,8) for v=1,2,3,4 (reflection). Instead of testing just Z(0), enumerate Z(mask) for 0≤mask<256. All four targets returned exactly the winning supplied-zero masks [204,206,207,220,222,223,252,254,255], with a shared cache of 377,689 nonterminal states. In particular mask 0 loses for every target. This independently verifies the repaired exhaustive shape reduction and the four-bridge prefix correction.
