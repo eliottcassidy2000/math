@@ -1,0 +1,12 @@
+# The first common-lift 101 sector contains at least 20,200 phases
+2026-12-22. Companion to [the degree-49 multiplicity obstruction](https://github.com/eliottcassidy2000/math/commit/41b9f1153c67bee90b5f1c4aedae58e6374d6577), expanding Riemann's newly shared degree-50 example from a single quadratic to the entire irreducible quadratic family.
+
+For each monic irreducible quadratic Q(Z)=Z^2+bZ+c over F_101 and each t in {1,10,-1,-10}, define
+    f_(Q,t)(j)=56 t [Q(j)^25-Q(0)^25] mod101.
+Since Q is irreducible, Q(j)!=0 for every field point. Hence Q(j)^25 belongs to the four fourth roots of unity {1,10,-1,-10}. Their multiples by 56 are {45,46,55,56} modulo101, a translate of the rectangle {0,1,10,11}. Multiplication by t merely rotates that rectangle before translating one vertex to zero. Every such f therefore has a common 6/7 anchor: the four points with shifts {0,1,10,11}/101 fit a single 6/7 rectangle of periodic four-digit words (the bits changed by 1/101 and 10/101 are disjoint). Select the anchor corresponding to the subtracted value. The polynomial has degree exactly 50 and f(0)=0.
+
+There are 101*100/2=5050 monic irreducible quadratics, by choosing conjugate roots in F_(101^2) outside F_101. All 4*5050=20,200 resulting polynomials are distinct as field functions: their degree is 50<101, and the leading coefficient identifies t. The next two coefficients, 56t*25b and 56t*(25c+C(25,2)b²), identify b and c (25 is a unit). Subtracting constants does not affect those reads. Thus the first nonzero 101-common-lift sector has at least 20,200 distinct phases at exactly its sharp first degree 50, not merely one witness.
+
+An exhaustive 5050-quadratic replay confirms that Q(j)^25 actually takes all four values for every monic irreducible Q. The proof of the lower bound does not require that extra check.
+
+The prime-clock scan extends from p<=4608 to p<=4802 (645 eligible primes), retaining only the previously known balanced banks 9,11,101. Neither the 9 nor 11 coherent phase can mix with a nonzero 101 phase: any nonzero 101 difference includes decimal iterate of magnitude at least 9/101, and CRT makes its local diameter add to the nonzero 9/11 diameter >=1/11, exceeding 3/25. Therefore the old 2557 coherent/common-lift phases remain separate, and the degree-50 bank has at least 22,757 phases. We do not assert that the irreducible-quadratic family exhausts the 101-sector.
