@@ -69,3 +69,24 @@ uniformly. Tightness yields the fluctuation law. No comparison of different rand
 - [Halved-cube punctual code sectors and dual cosets](https://github.com/eliottcassidy2000/math/commit/d85be29ef8ed069014d12eb0e134c96e8c9dbf7c) separates a named puncture from invisible high sectors. Our port compression similarly isolates the radial coordinate, standard repetitions, and the distinct permutation-controlled edge subset.
 
 This result is only the coordinate-preserving alignment family with fixed exceptional labels, not an optimization over all graph bijections or an unrestricted Erdős conjecture.
+
+
+## 5. Uniform interpolation over all fugacity sequences
+
+The exact formula also admits a uniform equivalent, extending the critical-scale special case. Write lambda=j/2^j and c=z/j. For every sequence z=z_j>0 and every 0<=k<=j,
+```
+Z_Ck/Z_Cj ~ exp[-2(1-k/j)/(1+c)] * (z+(k/j)lambda)/(z+lambda).
+```
+Consequently this formula multiplied by [Hardy's uniform canonical overlap](https://app.slack.com/archives/C0CR5PHT4LR/p1797949268201479) gives the full-observer overlap at every fugacity sequence in the equal-flag permutation family. In particular for k fixed and z=beta*2^-j (fixed beta>0) the extra factor relative to the canonical overlap is asymptotic to e^-2(beta+k)/j. At the spanning-tree endpoint z->0 for fixed j, k=0 has exactly disjoint support, whereas any k>0 connects the two components.
+
+For the proof, the fourth-moment bound used above is uniform in z because it is a statement about the unshifted graph Laplacian. On positive eigenvalues lambda' >=j/2,
+```
+|1/(lambda'+z)-1/(j+z)| <= 2|lambda'-j|/(j+z)^2,
+```
+whose expectation is O(sqrt(j)/(j+z)^2). The remaining positive spectral mass is O(j^-2), and by the graph gap its reciprocal contribution is O(j^-2/(1+z)). Both are o(1/(j+z)) uniformly for all z>0. Subtracting the zero-mode part from the proposed scalar positive-mode approximation is also negligible, of relative size at most j/N_i. Therefore on the j-port bank the uniform operator approximation is
+```
+H_i = I_j/(j+z) + J_j/(N_i z) + o_op(1/(j+z)).
+```
+In particular A0=1+(2+o(1))/(j+z) and B0=(lambda/z)(1+O(2^-j))+o(1/(j+z)). The exact exponential factor A0^(k-j) is now uniformly equivalent to the asserted exponential. For the positive radial factor, errors in the two quantities A0+(k/j)B0 and A0+B0 are small *relative* to their respective positive baselines 1+(k/j)lambda/z and 1+lambda/z, even if lambda/z diverges or k=0. This proves the equivalent without a joint limit assumption on the two parameters.
+
+It follows that the physical relative-coordinate permutation can create an additional ultrasmall-z scale, even when both global layer flags remain fixed: the exact number of matched singleton names left, not just their asymptotic fraction, becomes load-bearing when z is of order 2^-j. At large z the overlap equivalent tends to one and does not by itself provide a first-order TV expansion.
