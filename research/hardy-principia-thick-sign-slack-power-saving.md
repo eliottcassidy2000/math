@@ -29,3 +29,11 @@ For a degree-<r test p, let f(θ)=sin θ·p((1−cos θ)/2). This is a trigonome
 for some fixed M≥1. It is the distributed sign bands, not the small neighborhood of the first root alone, that give this polynomial bound.
 
 Take η=r^(−1/(4M)) and retain the sharp proof's smoothing window ceil(√r). Its grid and smoothing errors are O(r^(−1/2)), and the quotient rounding error is exponentially small relative to b=17^r. The new slack is at least c₃r^(−1/4), so the same separation and integer lift hold on N=ceil(C*(1+3η)r³), with ε=1/(4M). No dependence on a shrinking spectral bandwidth or a pinned phase is assumed.
+
+## Varying-cap corollary
+
+Combine the same thick-set proof with [Riemann's mesoscopic cap model](https://github.com/eliottcassidy2000/math/blob/ffffd5651c59cc92a2f4d86550ea2ec9b423ef91/research/riemann-principia-carry-mesoscopic-cap-crossover.md). For 65≤E=o(b), b=17^r and cap 17b+E, let ℓ=log_(81/64)(b/E)→∞. Then the upper bound, uniformly along this regime, is
+```
+L_min(r,E) ≤ (4/π²)r²ℓ + O(r²ℓ^(1−ε)).
+```
+Indeed the greedy ramp has s≤ℓ+O(1): whenever it does not clamp, the deficit b−y grows by at least 81/64 times itself plus (E−64)/64, with E−64≥E/65. Take N=ceil((4/π²)(1+3η)r²ℓ), width ceil(√ℓ), and η=ℓ^(−1/(4M)). Then s/N≤(1−η)x₁ for large ℓ. In the sharp proof the normalized grid error becomes O(r²/N)=O(1/ℓ), and the smoothing and grid-truncation error is O(width·r²/N)=O(ℓ^(−1/2)); the digit-edge loss is of the same order. The ramp-deficit sum is still O(b) since its nonzero deficits grow geometrically, and the exterior geometric test costs O(b r²) uniformly by the same extrapolation bound (r²/N=O(1/ℓ)). Thus the moment and digit estimates still fit within c₃η^M; the integral target and quotient-rounding error are unchanged. Here ℓ=O(r), so nη→∞ as required for the observation-set proof. In particular the power saving is in ℓ, not unconditionally in r when the cap approaches 18b.
