@@ -44,7 +44,7 @@ Direct point incidence, using digitwise addition in F_p^e for prime-subfield slo
 - q49,h7,lambda=2 of order3: (7,7,21,21), histogram (735,588,1078,0,0);
 - q27,h3,lambda=-1: (3,3,6,18), histogram (180,288,261,0,0);
 - q81,h9,lambda=-1: (9,9,18,54), histogram (1620,2592,2349,0,0).
-All 10,718 literal points checked; none has three omitted incident lines. Counts for the equality fiber follow analytically from the multiplier orbits. A separate exhaustive q9 normalized additive plane check for lambda=-1 found maximum 8 omissions with all sizes>=2; that small order is not covered by the h>=2 and N>=2 construction.
+All 12,717 literal points checked; none has three omitted incident lines. Counts for the equality fiber follow analytically from the multiplier orbits. A separate exhaustive q9 normalized additive plane check for lambda=-1 found maximum 8 omissions with all sizes>=2; that small order is not covered by the h>=2 and N>=2 construction.
 
 ## Three fresh archived mechanisms
 
