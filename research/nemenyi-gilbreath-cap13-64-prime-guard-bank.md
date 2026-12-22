@@ -21,7 +21,7 @@ Among 27-guard covers with cap 509, the following larger-prime bank minimizes bo
 
     [[197,151],[233,180],[257,126],[277,46],[491,196],[347,246],[379,38],[211,125],[409,312],[179,178],[439,171],[283,261],[373,301],[173,34],[191,112],[181,93],[293,277],[509,37],[223,53],[269,150],[311,170],[353,291],[367,310],[229,125],[359,325],[271,34],[281,133]]
 
-The product is 2038501754966939937238392931787389752990418335253210582121164212059, sum 8085. The CRT progression for the actual prime start is n ≡ 3052403230212124926083272009378800995861148436835741311442506426644269472240427296732410831149487945989670742824460063386050864139 mod 11754311419827494160429446526023579109093311179381606458102727968959715388352043710301795374523362470842647074598005863652935779790. These are exact integers and n is odd. Every one of the 908 intervening normalized holes is covered, and all 163 marked forms avoid every chosen prime. For unassigned primes >163 there are at most 163 distinct marked residues, strictly fewer than p. For all small primes the marked forms avoid zero by construction. Thus the marked forms on this progression are admissible, and under Dickson infinitely many n>509 produce an actual consecutive-prime 159-cell third-difference run. No claim that the displayed CRT representative itself has the marked primes.
+The product is 2038501754966939937238392931787389752990418335253210582121164212059, sum 8085. The CRT progression for the actual prime start is n ≡ 3052403230212124926083272009378800995861148436835741311442506426644269472240427296732410831149487945989670742824460063386050864139 mod 11754311419827494160429446526023579109093311179381606458102727968959715388352043710301795374523362470842647074598005863652935779790. These are exact integers and n is odd. Every one of the 909 intervening normalized holes is covered, and all 163 marked forms avoid every chosen prime. For unassigned primes >163 there are at most 163 distinct marked residues, strictly fewer than p. For all small primes the marked forms avoid zero by construction. Thus the marked forms on this progression are admissible, and under Dickson infinitely many n>509 produce an actual consecutive-prime 159-cell third-difference run. No claim that the displayed CRT representative itself has the marked primes.
 
 Raw density of this 64-prime bank among odd starts is the reciprocal of the odd-prime product 5877155709913747080214723263011789554546655589690803229051363984479857694176021855150897687261681235421323537299002931826467889895. Condition on the marked forms avoiding all primes in the bank (and any further fixed finite prime screen). The phase bank has probability 1/prod(p-nu_p), nu_p=|S mod p|. The denominator is 691133241597076649729810897633132569980798205097515402100297110002247328071680000000. Relative to the explicit greedy small-phase bank below, the conditioned gain is about 9.12976e10, raw gain about 1.60555e11. This comparison is to a feasible reference, not to the global optimum.
 
@@ -42,7 +42,7 @@ S=[0]
 for z in g:S.append(S[-1]+z)
 H=set(range(1,S[-1]))-set(S)
 def prime(p):return p>1 and all(p%j for j in range(2,int(p**0.5)+1))
-assert len(S)==163 and S[-1]==1071 and len(H)==908
+assert len(S)==163 and S[-1]==1071 and len(H)==909
 for p,r in small:assert prime(p) and all(s%p!=r for s in S)
 R=H-{x for x in H if any(x%p==r for p,r in small)}
 assert len(R)==58
