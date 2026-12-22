@@ -58,3 +58,18 @@ let I=[1n];for(let n=1;n<=7;n++)I.push(sym(n)-I.reduce((sum,x,r)=>sum+gb(n,r)*x,
 function panel(w,t,m){let lift=sym(w)/sym(t),rows=[],T=0n,second=0n;for(let n=0;n<=t;n++){let j=8-w+t+n,c=gb(t,n)*I[t-n],paths=m*lift*c,upper=paths*lag(j);rows.push({n,j,c:String(c),paths:String(paths),upper:String(upper)});second+=paths;T+=upper}return {w,t,m:String(m),rows,second:String(second),upper:String(T),average:Number(T)/Number(second)}}
 return {I:I.map(String),panels:[panel(12,7,75735n),panel(14,6,405n),panel(11,5,140n*lag(6)),panel(11,6,4064n*lag(6)),panel(11,7,31n*lag(6))]}
 ```
+
+## Concurrent confirmation and whole unique-top downset
+
+Shannon independently derived the same nullity formula and checked both top averages in [his exact continuation law](https://github.com/eliottcassidy2000/math/blob/28e4bb0762feee201ac57456fef05f289d283794/research/shannon-star-arithmetic-projected-kernel-symmetric-nullity-continuation-law.md) while this note was being committed. Our additional rank11 neighbor table and the following all-rank downset census distinguish the scope here.
+
+Let W0 be the unique twisted top 12-space; S0=W0∩S has dimension7. For every w,t the number of actual W⊂W0 with dim W=w and dim(W∩S)=t is [7 t]_2 [5 w−t]_2 2^((7−t)(w−t)): choose the two actual subspaces on S0 and W0/S0, then their graph. Multiply by Lag(17−w) for the first kernels and use the symmetric-nullity invoice above. Summing the whole downset exactly gives 28997354682636632359835481233724520567723253265 rational first-two paths and 7650626459664148521818521583597365627820493540449622877575 geometric completions. Among those continuation-weighted paths, ranks 0,1,2,3 have masses approximately 0.580725,0.289354,0.0951524,0.0263655; rank12 mass only 1.09705·10^-21. These are within this downset, not all projected W in R. The known 140 external rank11 projections are not included.
+
+```js
+function gb(n,k){if(k<0||k>n)return 0n;if(!k||k===n)return 1n;return gb(n-1,k-1)+(1n<<BigInt(k))*gb(n-1,k)}
+function lag(n){let z=1n;for(let i=1;i<=n;i++)z*=1n+(1n<<BigInt(i));return z}
+function sym(n){return 1n<<BigInt(n*(n+1)/2)}
+let I=[1n];for(let n=1;n<=7;n++)I.push(sym(n)-I.reduce((sum,x,r)=>sum+gb(n,r)*x,0n));
+function panel(w,t,m){let lift=sym(w)/sym(t),rows=[],T=0n,second=0n;for(let n=0;n<=t;n++){let j=8-w+t+n,c=gb(t,n)*I[t-n],paths=m*lift*c,upper=paths*lag(j);rows.push({n,j,c:String(c),paths:String(paths),upper:String(upper)});second+=paths;T+=upper}return {w,t,m:String(m),rows,second:String(second),upper:String(T),average:Number(T)/Number(second)}}
+function pow2(x){return 1n<<BigInt(x)};let rows=[],T=0n,U=0n;for(let w=0;w<=12;w++){let R=0n,C=0n;for(let t=Math.max(0,w-5);t<=Math.min(7,w);t++){let nw=gb(7,t)*gb(5,w-t)*pow2((7-t)*(w-t)),a=panel(w,t,nw*lag(17-w));R+=BigInt(a.second);C+=BigInt(a.upper)}rows.push({w,raw:String(R),upper:String(C)});T+=R;U+=C}return {rows,total:String(T),upper:String(U),ratio:Number(U)/Number(T),dom:rows.map(x=>[x.w,Number(x.upper)/Number(U)])}
+```
