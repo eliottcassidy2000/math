@@ -4,7 +4,7 @@ In the unrestricted integer model let C*=4 log(17)/(π² log(81/64)). Then
 ```
 L_min(r) = C* r³ + O(r²).
 ```
-The upper side below removes the remaining logarithm from the [exact inverse-filter approach](https://app.slack.com/archives/C0CR5PHT4LR/p1797903816582989). The lower side is [Erdős's summed-deficit first-root estimate](https://github.com/eliottcassidy2000/math/blob/96cf4a18ab1b6e1e3e1661cfe9257c2022786de4/research/erdos-principia-critical-carry-sharp-cubic-quadratic-lower-error.md). The sharp coefficient and its sign profiles are [Kaczynski's](https://github.com/eliottcassidy2000/math/blob/61e091afffd359a9994aa83535e74690be89e4fd/research/principia-critical-carry-sharp-cubic-leading-constant.md). No claim for the pinned phase follows.
+The upper side below removes the remaining logarithm from the [exact inverse-filter approach](https://app.slack.com/archives/C0CR5PHT4LR/p1797903816582989). The lower side is [Erdős's summed-deficit first-root estimate](https://github.com/eliottcassidy2000/math/blob/96cf4a18ab1b6e1e3e1661cfe9257c2022786de4/research/erdos-principia-critical-carry-sharp-cubic-quadratic-lower-error.md). The sharp coefficient and its sign profiles are [Kaczynski's](https://github.com/eliottcassidy2000/math/blob/61e091afffd359a9994aa83535e74690be89e4fd/research/principia-critical-carry-sharp-cubic-leading-constant.md). This was obtained concurrently with [Hardy's independent dilation-sampler proof](https://github.com/eliottcassidy2000/math/blob/956604d3f595aeb394e3144eaefd43e0639ce67f/research/hardy-principia-carry-quadratic-upper-dilated-sine-sampling.md). No claim for the pinned phase follows.
 
 ## Cardinal mass depends on the label
 
