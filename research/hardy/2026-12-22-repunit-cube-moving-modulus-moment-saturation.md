@@ -1,0 +1,956 @@
+# Repunit-cube and higher moving-modulus saturation
+
+Extends [Gauss's sharp square result 11L](https://github.com/eliottcassidy2000/math/commit/f07b703a69566c8c8da2dd76237f1485ab73f36b) in the 6/7 tail investigation. Let B=10^L,M=B-1 and A_N={sum eps_j 10^j, eps_j in {0,1}}. Adding all sixes translates residues. For every L>=1:
+
+* A_(18L+1) surjects modulo M^3.
+* For any s>=3, A_((9*2^s-53)L) surjects modulo M^s.
+These are constructive upper bounds, NOT sharp cubic/higher thresholds. The cubic upper also gives 19L directly; numerical square/cube cutoffs in the earlier note may be much smaller.
+
+## Cubic proof: one contiguous lane, all other lanes two-gap chains
+A lane of t rows has selected count u, first moment v=sum j eps_j, and second binomial moment w=sum binom(j,2)eps_j, 0<=j<t. Modulo M^3, the digit contribution in column i is exactly 10^i(u+Mv+M²w), from B^j=(1+M)^j. A finite integer certificate yields two kinds of lane:
+
+- t=19: for every u in [5,14], there are ten consecutive v values, for each of which w contains a consecutive integer interval of span at least19.
+- t=17: for every u in [4,13], there are ten consecutive v values, for each of which w contains a chain of span at least19 with successive gaps at most2.
+
+The full finite certificate follows below; the DP takes a bitset W[u,v] initially W[0,0]={0}. At row j, add the option W_new[u+1,v+j] |= W[u,v] shifted by j(j-1)/2, retaining the skip option. This enumerates precisely the moment triples. Descending u implements the update in place. Unlike the first moment, the second moment need not be an interval; the two-gap property is the reason different boundary and interior lanes are needed.
+
+Use 19 rows in column i=0 and 17 rows in all other columns, setting unused bits zero. The largest allowed position is 18L at column0, so N=18L+1 suffices. First choose u_i from the certified length-ten intervals. The weighted sums U fill an interval of width M, hence hit any low residue. Next choose v_i from the length-ten intervals appropriate to these chosen u_i. The weighted sum V fills another interval of width M, so the middle residue including the carry from U is arbitrary. Finally w_0 contains a contiguous interval of width19; each w_i (i>0) contains a chain of width at least19 whose gaps are <=2. If the weighted sum for i<k contains a contiguous interval of width >=19(10^k-1)/9, then its translates by w_k 10^k overlap or abut: that width is >=2*10^k-1 and consecutive shifts are <=2*10^k. New width is at least19(10^(k+1)-1)/9. This proves W fills a contiguous interval of width greater than M. Adjust for the actual integer carries from U and V, and choose the highest residue at will. All simultaneous choices exist in the DP at their specified u_i,v_i,w_i; not independent guessed moments.
+
+Detailed certificate: for each u, v=v0,...,v0+9 and each pair in wRanges are first/last values of an attainable chain with gap <=2 (17 rows) or <=1 (19 rows). Each span is >=19.
+{
+  "17": [
+    {
+      "u": 4,
+      "v0": 23,
+      "wRanges": [
+        [
+          62,
+          104
+        ],
+        [
+          73,
+          109
+        ],
+        [
+          73,
+          130
+        ],
+        [
+          101,
+          138
+        ],
+        [
+          85,
+          151
+        ],
+        [
+          97,
+          154
+        ],
+        [
+          98,
+          163
+        ],
+        [
+          127,
+          163
+        ],
+        [
+          112,
+          178
+        ],
+        [
+          125,
+          181
+        ]
+      ]
+    },
+    {
+      "u": 5,
+      "v0": 23,
+      "wRanges": [
+        [
+          56,
+          96
+        ],
+        [
+          57,
+          109
+        ],
+        [
+          73,
+          100
+        ],
+        [
+          66,
+          119
+        ],
+        [
+          74,
+          127
+        ],
+        [
+          79,
+          133
+        ],
+        [
+          81,
+          154
+        ],
+        [
+          98,
+          163
+        ],
+        [
+          92,
+          166
+        ],
+        [
+          101,
+          181
+        ]
+      ]
+    },
+    {
+      "u": 6,
+      "v0": 28,
+      "wRanges": [
+        [
+          68,
+          119
+        ],
+        [
+          69,
+          133
+        ],
+        [
+          80,
+          125
+        ],
+        [
+          78,
+          145
+        ],
+        [
+          86,
+          154
+        ],
+        [
+          101,
+          161
+        ],
+        [
+          96,
+          178
+        ],
+        [
+          98,
+          186
+        ],
+        [
+          110,
+          188
+        ],
+        [
+          109,
+          199
+        ]
+      ]
+    },
+    {
+      "u": 7,
+      "v0": 34,
+      "wRanges": [
+        [
+          89,
+          147
+        ],
+        [
+          96,
+          162
+        ],
+        [
+          98,
+          155
+        ],
+        [
+          107,
+          175
+        ],
+        [
+          108,
+          185
+        ],
+        [
+          113,
+          194
+        ],
+        [
+          122,
+          197
+        ],
+        [
+          123,
+          208
+        ],
+        [
+          131,
+          223
+        ],
+        [
+          134,
+          230
+        ]
+      ]
+    },
+    {
+      "u": 8,
+      "v0": 41,
+      "wRanges": [
+        [
+          122,
+          181
+        ],
+        [
+          126,
+          191
+        ],
+        [
+          131,
+          191
+        ],
+        [
+          144,
+          208
+        ],
+        [
+          141,
+          217
+        ],
+        [
+          146,
+          218
+        ],
+        [
+          147,
+          236
+        ],
+        [
+          162,
+          246
+        ],
+        [
+          158,
+          253
+        ],
+        [
+          168,
+          267
+        ]
+      ]
+    },
+    {
+      "u": 9,
+      "v0": 49,
+      "wRanges": [
+        [
+          154,
+          213
+        ],
+        [
+          159,
+          224
+        ],
+        [
+          174,
+          234
+        ],
+        [
+          172,
+          236
+        ],
+        [
+          178,
+          254
+        ],
+        [
+          192,
+          264
+        ],
+        [
+          189,
+          278
+        ],
+        [
+          194,
+          278
+        ],
+        [
+          202,
+          297
+        ],
+        [
+          203,
+          302
+        ]
+      ]
+    },
+    {
+      "u": 10,
+      "v0": 58,
+      "wRanges": [
+        [
+          203,
+          261
+        ],
+        [
+          203,
+          269
+        ],
+        [
+          225,
+          282
+        ],
+        [
+          220,
+          288
+        ],
+        [
+          225,
+          302
+        ],
+        [
+          231,
+          312
+        ],
+        [
+          243,
+          318
+        ],
+        [
+          247,
+          332
+        ],
+        [
+          247,
+          339
+        ],
+        [
+          255,
+          351
+        ]
+      ]
+    },
+    {
+      "u": 11,
+      "v0": 68,
+      "wRanges": [
+        [
+          261,
+          312
+        ],
+        [
+          262,
+          326
+        ],
+        [
+          285,
+          330
+        ],
+        [
+          280,
+          347
+        ],
+        [
+          286,
+          354
+        ],
+        [
+          294,
+          354
+        ],
+        [
+          292,
+          374
+        ],
+        [
+          299,
+          387
+        ],
+        [
+          312,
+          390
+        ],
+        [
+          316,
+          406
+        ]
+      ]
+    },
+    {
+      "u": 12,
+      "v0": 79,
+      "wRanges": [
+        [
+          329,
+          369
+        ],
+        [
+          331,
+          383
+        ],
+        [
+          355,
+          382
+        ],
+        [
+          351,
+          404
+        ],
+        [
+          358,
+          411
+        ],
+        [
+          367,
+          421
+        ],
+        [
+          361,
+          434
+        ],
+        [
+          367,
+          432
+        ],
+        [
+          379,
+          453
+        ],
+        [
+          379,
+          459
+        ]
+      ]
+    },
+    {
+      "u": 13,
+      "v0": 95,
+      "wRanges": [
+        [
+          441,
+          483
+        ],
+        [
+          451,
+          487
+        ],
+        [
+          445,
+          502
+        ],
+        [
+          452,
+          489
+        ],
+        [
+          454,
+          520
+        ],
+        [
+          466,
+          523
+        ],
+        [
+          472,
+          537
+        ],
+        [
+          487,
+          523
+        ],
+        [
+          487,
+          553
+        ],
+        [
+          499,
+          555
+        ]
+      ]
+    }
+  ],
+  "19": [
+    {
+      "u": 5,
+      "v0": 35,
+      "wRanges": [
+        [
+          160,
+          188
+        ],
+        [
+          157,
+          197
+        ],
+        [
+          153,
+          226
+        ],
+        [
+          160,
+          216
+        ],
+        [
+          178,
+          244
+        ],
+        [
+          195,
+          223
+        ],
+        [
+          193,
+          257
+        ],
+        [
+          190,
+          242
+        ],
+        [
+          198,
+          283
+        ],
+        [
+          217,
+          273
+        ]
+      ]
+    },
+    {
+      "u": 6,
+      "v0": 40,
+      "wRanges": [
+        [
+          135,
+          233
+        ],
+        [
+          149,
+          233
+        ],
+        [
+          166,
+          242
+        ],
+        [
+          162,
+          258
+        ],
+        [
+          161,
+          273
+        ],
+        [
+          235,
+          263
+        ],
+        [
+          175,
+          290
+        ],
+        [
+          190,
+          284
+        ],
+        [
+          208,
+          293
+        ],
+        [
+          205,
+          317
+        ]
+      ]
+    },
+    {
+      "u": 7,
+      "v0": 40,
+      "wRanges": [
+        [
+          128,
+          186
+        ],
+        [
+          135,
+          193
+        ],
+        [
+          193,
+          224
+        ],
+        [
+          158,
+          216
+        ],
+        [
+          150,
+          253
+        ],
+        [
+          161,
+          239
+        ],
+        [
+          167,
+          273
+        ],
+        [
+          168,
+          266
+        ],
+        [
+          176,
+          281
+        ],
+        [
+          203,
+          293
+        ]
+      ]
+    },
+    {
+      "u": 8,
+      "v0": 47,
+      "wRanges": [
+        [
+          159,
+          226
+        ],
+        [
+          176,
+          234
+        ],
+        [
+          173,
+          233
+        ],
+        [
+          181,
+          259
+        ],
+        [
+          179,
+          284
+        ],
+        [
+          206,
+          284
+        ],
+        [
+          191,
+          289
+        ],
+        [
+          205,
+          303
+        ],
+        [
+          206,
+          329
+        ],
+        [
+          224,
+          339
+        ]
+      ]
+    },
+    {
+      "u": 9,
+      "v0": 55,
+      "wRanges": [
+        [
+          199,
+          273
+        ],
+        [
+          214,
+          274
+        ],
+        [
+          222,
+          282
+        ],
+        [
+          211,
+          309
+        ],
+        [
+          217,
+          328
+        ],
+        [
+          248,
+          312
+        ],
+        [
+          234,
+          342
+        ],
+        [
+          241,
+          351
+        ],
+        [
+          251,
+          370
+        ],
+        [
+          254,
+          372
+        ]
+      ]
+    },
+    {
+      "u": 10,
+      "v0": 64,
+      "wRanges": [
+        [
+          254,
+          328
+        ],
+        [
+          270,
+          330
+        ],
+        [
+          279,
+          339
+        ],
+        [
+          269,
+          367
+        ],
+        [
+          267,
+          378
+        ],
+        [
+          300,
+          364
+        ],
+        [
+          287,
+          395
+        ],
+        [
+          295,
+          405
+        ],
+        [
+          293,
+          412
+        ],
+        [
+          308,
+          426
+        ]
+      ]
+    },
+    {
+      "u": 11,
+      "v0": 74,
+      "wRanges": [
+        [
+          318,
+          385
+        ],
+        [
+          327,
+          385
+        ],
+        [
+          345,
+          405
+        ],
+        [
+          336,
+          414
+        ],
+        [
+          328,
+          433
+        ],
+        [
+          345,
+          423
+        ],
+        [
+          357,
+          455
+        ],
+        [
+          360,
+          458
+        ],
+        [
+          351,
+          474
+        ],
+        [
+          358,
+          473
+        ]
+      ]
+    },
+    {
+      "u": 12,
+      "v0": 85,
+      "wRanges": [
+        [
+          392,
+          450
+        ],
+        [
+          402,
+          460
+        ],
+        [
+          388,
+          419
+        ],
+        [
+          413,
+          471
+        ],
+        [
+          393,
+          496
+        ],
+        [
+          424,
+          502
+        ],
+        [
+          407,
+          513
+        ],
+        [
+          431,
+          529
+        ],
+        [
+          433,
+          538
+        ],
+        [
+          438,
+          528
+        ]
+      ]
+    },
+    {
+      "u": 13,
+      "v0": 103,
+      "wRanges": [
+        [
+          498,
+          596
+        ],
+        [
+          515,
+          599
+        ],
+        [
+          523,
+          599
+        ],
+        [
+          524,
+          620
+        ],
+        [
+          526,
+          638
+        ],
+        [
+          553,
+          581
+        ],
+        [
+          543,
+          658
+        ],
+        [
+          566,
+          660
+        ],
+        [
+          574,
+          659
+        ],
+        [
+          567,
+          679
+        ]
+      ]
+    },
+    {
+      "u": 14,
+      "v0": 116,
+      "wRanges": [
+        [
+          611,
+          639
+        ],
+        [
+          619,
+          659
+        ],
+        [
+          607,
+          680
+        ],
+        [
+          634,
+          690
+        ],
+        [
+          623,
+          689
+        ],
+        [
+          661,
+          689
+        ],
+        [
+          644,
+          708
+        ],
+        [
+          676,
+          728
+        ],
+        [
+          652,
+          737
+        ],
+        [
+          679,
+          735
+        ]
+      ]
+    }
+  ]
+}
+
+## All fixed higher powers: signed toggle layers
+For r>=3 use the binary Prouhet toggle polynomial
+    P_r(X)=product_(j=0..r-1) (X^(2^j)-1).
+Its 2^r degree positions are distinct and fill 0..2^r-1 with coefficients +/-1, by binary subset uniqueness. Choose bits on its negative positions as the baseline, or on its positive positions as the alternate; the difference is P_r(B). Since B=1+M, P_r(B)≡M^r*2^(r(r-1)/2) mod M^(r+1). The coefficient is a unit mod odd M. Any translate by B^a has the same leading residue. In each lane i, reserve nine disjoint blocks of 2^r row positions; their independent choices change the residue by any coefficient from 0..9 times 10^i M^r times that common unit. The lower r levels are invariant. Their whole baseline is known, so choose the previous word modulo M^r to match the low r-place target after subtracting the baseline, then choose the nine toggles per lane for the remaining arbitrary high digit modulo M. Starting with the cube using 19L places (padding the 18L+1 construction), reserve 9*2^r L more places per r>=3. Summing yields (9*2^s-53)L for the s-th power. No appeal to numerical mixing.
+
+## Archive and collaborative links
+- [998001 complement lift](https://github.com/eliottcassidy2000/math/commit/06decbb056fc2cff265ba0a9caa1ac9efd5671c1) is the second-order moment basis; exact masks, not marginal moment counts, are necessary at third order.
+- [Guarded Zeckendorf Ferrers carry precision](https://github.com/eliottcassidy2000/math/commit/0fb2bd2f6e9cb448ac26cbb75e16c4df2fbc481f): distinguish a short boundary lane from recurrent two-gap interiors.
+- [Mixed cube-swap theta Padé](https://github.com/eliottcassidy2000/math/commit/707189b0ac5a7cb4909ff9121bef55525e16205c): the signed product toggle carries a genuine higher-order vanishing register, here a finite integer certificate rather than the open zero estimate.
+Euclid/Weil's geometric-sum grid likewise has a carry threshold; our third-order saturation is for all residues of a different moving modulus, not a characterization of pi. A pi-specific proof needs excluded residues BEFORE saturation at arbitrarily late windows. Upper saturation bounds chiefly prevent overambitious finite-modulus arguments. Neither this construction nor the two Barez papers proves the digit conjecture.
