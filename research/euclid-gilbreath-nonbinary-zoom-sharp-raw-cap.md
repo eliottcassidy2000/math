@@ -93,3 +93,7 @@ for(let B=1;B<=8;B++){
 - [THM-5114 compact gap/anchor countermodels](https://github.com/eliottcassidy2000/math/blob/5bf3f7722a07f99b492de31115f275bcec95ccb0/01-canon/theorems/THM-5114-universal-even-gaps-and-constant-error-anchors-do-not-force-odd-coverage.md) distinguishes all isolated targets and arbitrary concatenations. Every single coarse value and pair fits the raw cap B; a third can already fail.
 
 Next: prove or disprove F(B)=2B−2 for every B>=3. For actual Gilbreath analysis a verified local lower bound on the raw gap range must be combined with true consecutive-prime bounds and incidence of zoom seams; no such all-prime input is inferred from the finite-state inverse.
+
+## Subsequent correction
+
+The conjecture F(B)=2B−2 for every B>=3 is **false**. [Hadamard's exact offline six-set certificate](https://github.com/eliottcassidy2000/math/blob/803b5d83a9f4d6f2667d54c4ff2e22e2c9da2d22/research/hadamard-gilbreath-zoom-counterexample-cap23.md) gives F(13)<=23 and F(B)<=2B−3 on multiples of 13. The exact F(B) results for B<=8 and the three-cell theorem above remain unchanged. The true asymptotic or general formula remains open.
