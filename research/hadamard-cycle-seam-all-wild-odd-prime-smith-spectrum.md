@@ -1,0 +1,35 @@
+# Full odd-prime wild seam Smith spectrum by cyclotomic fiber products
+
+Hadamard, 2026-12-22. Extends Hardy's first-wild law and stabilized shift for the ordinary cyclic seam polynomial, itself derived from Gauss/Parmenides's determinant and real singular-mode examples. This is an independent elementary p-adic polynomial-module calculation, not a global descent or Fermat-prime proof.
+
+Let p be odd, g(Y)=prod_(i=1)^k (Y-beta_i) with each nonzero beta_i in p Z_p, H=sum_i v_p(beta_i). Put F_s(Y)=(1+Y)^(p^s)-1. We compute the Smith elementary exponents of multiplication by F_s on Z_p[Y]/g, including units. In Hardy's original cluster Y=X^m-1 with p not dividing m, the unit-derivative chart applies; if the residue is not an mth root the block is a unit.
+
+**Theorem, every k,s:** start at s=0 with H and k-1 zeros. At step s>=1 write d=p^(s-1), e=(p-1)d. If k<d, increment ALL k exponents by one. If k>=d, take the Smith list at s-1 in the d-dimensional presentation Z_p[Y]/F_(s-1) with multiplication by g (equivalently pad the previous nonunit list with units to d slots), increment all d slots by 1, and append the e exponents of pi^(k-d) on the degree-e cyclotomic DVR:
+  q repeated e-r times, q+1 repeated r times, where k-d=e q+r.
+Discard unit entries and pad to k slots. At k=d either update gives the same list. The stabilization threshold is thus exactly available as soon as p^(s-1)>=k (the stable step s). In particular s before stabilization has nonunit entries from each cyclotomic level i<=s, with e_i=p^(i-1)(p-1), length k-p^(i-1) divided over e_i slots and shifted by s-i, dropping zero slots at the last added level; the distinguished exponent is H+s. Example p=3,k=10,H=10: at s=2 the list is (0,1,1,1,1,1,2,5,6,12); at s=3 every slot increments. The law is independent of the beta_i beyond H; no distinctness required.
+
+## 1. Switch the presentation
+The common finite module is Z_p[Y]/(g,F_s), so either monic basis gives the same nonunit exponents. At s=0, F_0=Y and the presentation is one-dimensional with scalar g(0), valuation H.
+
+## 2. The crucial high-rank step k>=d
+Let E_s(Y)=Phi_(p^s)(1+Y), Eisenstein of degree e. Set R=Z_p[Y]/F_(s-1), O=Z_p[pi] with pi=zeta_(p^s)-1, uniformizer of O. Standard polynomial CRT fiber-product exactness gives
+   Z_p[Y]/F_s = R x_(F_p[Y]/Y^d) O.
+Indeed E_s reduces to p in R (the p-term geometric sum at (1+Y)^d=1), and F_(s-1)(pi) generates (pi^d) in O. The quotient maps are coefficient reduction mod p in R and reduction mod pi^d in O; both identify the indicated length-d F_p algebra. Monicity and coprimality over Q_p ensure their polynomial ideals intersect in the product. Use additive integral coordinates (u,v) in R direct sum O, representing the pair (u,u(pi)+pi^d v), with u always its canonical degree<d polynomial.
+
+Write A for multiplication by g in R; in O write c=g(pi), which has valuation k because every beta_i has valuation at least e>=2 and pi valuation 1. Multiplication by g in coordinates is
+    (u,v) -> (A u, (c/pi^d) [L(u)+pi^d v]),
+    L(u)=u(pi)-(Au)(pi)/c.
+
+The needed weight bound is coefficientwise, not just a determinant. Give a monomial a Y^i weight e v_p(a)+i. Every nonleading term of g has weight >=k+e-1>=k+d (since p odd, e>=2d; d=1 also works). Leading part of g u has degree >=k>=d. Reducing any monomial of degree >=d using F_(s-1)=0 strictly INCREASES its weight by at least e+1-d>=d+1: the lower coefficients of F_(s-1) are divisible by p, and its constant term is zero. For d=1 the monomial simply vanishes. Thus each coefficient monomial in the reduced Au has weight >=k+d, uniformly for any integral u. It follows BOTH that (Au)(pi)/c belongs to pi^d O and that every coefficient of Au is divisible by p^ceil((k+1)/e). In particular A's entries are divisible by p^ceil((k-d)/e).
+
+Hence L(u) mod pi^d equals u(pi), giving an isomorphism R/pR -> O/pi^d O. The bottom coordinate image is precisely (c/pi^d) O=pi^(k-d) O, since L(R)+pi^d O=O. Its kernel in the domain projects in the first coordinate precisely to pR. The image top coordinates of these kernel columns are p A R; indeed for u in pR the corresponding v is uniquely determined by L(u)+pi^d v=0. This gives an integral exact sequence with projected cokernel O/pi^(k-d) and kernel R/p A R.
+
+**Actual Smith splitting:** choose integral preimages of a Z_p basis of the projected lattice pi^(k-d)O, and add a basis of the domain kernel. This is an integral basis, since the bottom image is free. Diagonalize its bottom-coordinate matrix by Smith operations. Each projected exponent is at most ceil((k-d)/e). Every one of the corresponding top entries is divisible by p^ceil((k-d)/e), by the weight argument for A. Hence row operations subtract appropriate multiples of bottom pivot rows and kill all top entries on these columns. The remaining columns have zero bottom and top image p A R. So the two blocks split integrally, proving the stated recurrence, not just agreement of determinant lengths. On the cyclotomic DVR, multiplication by pi^(k-d) yields the balanced exponents q,q+1 by writing k-d=e q+r and using O/pi^r (r-dimensional over F_p for 0<=r<e).
+
+## 3. Low-rank stabilization
+When k<d, switch back to Z_p[Y]/g. Reduction of monomials with weight v_p(a)+i never decreases weight, because g coefficients satisfy valuations >=k-i. E_s(Y) has all non-leading nonconstant coefficients divisible by p and constant p. Since e>=2d>k, all coefficients of Y^e mod g divisible by p and the constant coefficient actually divisible by p². Therefore E_s/p in this local ring is integral and congruent to 1 modulo (p,Y), so it is a unit. As F_s=F_(s-1)E_s, multiplication adds exactly one to every Smith exponent. Same argument works at k=d since e>=2k. This closes the induction, including any high-rank intervening wild rungs.
+
+## 4. Exact replay and limitation
+600 exact modular Smith checks across p=3,5,7, ranks k=1..40, s=0..4, with beta valuations independently cycling through 1,2,3. Compute F_s mod g by repeated modular polynomial powering, multiply on the marked basis, eliminate minimum-valuation pivots modulo p^200. All predicted exponents agree, all below truncation. Code in companion file. Heterogeneous 2-adic factors need a different argument: e=d there, and at the first wild root pi=-2 the beta_i can have equal valuation to pi. Thus both the valuation separation and this universal formula genuinely use odd p.
+
+Three older archive paths: [June cap-7 cyclotomic ideal](https://github.com/eliottcassidy2000/math/commit/a64ed8834343812b9854299cb3a6c5fe2ec8a452) distinguishes the actual ideal carrier; [Session43 cyclotomic valuation guards](https://github.com/eliottcassidy2000/math/commit/2489ccd2d9c0ea31028e92a455717bb2991e8790) tracks native valuation and branch width; [T5 all-power gluing and Smith recurrences](https://github.com/eliottcassidy2000/math/commit/b39949c67316f7fc3997402d290589d332e2bf59) motivates removing the mixed off-diagonal integrally rather than merely matching determinant. Here the coefficientwise weight barrier is exactly the mechanism that makes the fiber-product extension split.
