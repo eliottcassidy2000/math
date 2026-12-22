@@ -25,7 +25,7 @@ Use six rows b_i e_i-e_(i+1), and a seventh row c:
     c = (-7179657,-126921692,-4373454,-138869896,-95060640,-88383636,481868041)
 By mixed-radix ceiling division, sum c_i product_(j<i)b_j=p³. The six-row minor on columns 2..7 has determinant +1, so Smith is (1,1,1,1,1,1,p³). The first six half-lengths are b_i; last is c_7=481868041, since the sum of negative magnitudes is 460788975≤c_7. The total is B=3373232152=m−1. Standard CRT allocation uses disjoint blocks of these sizes in the two first shores, filling any unused positive or negative traversals with the third-shore blind label 0. Each cycle uses 2l_i distinct labels as in the original construction. Thus distinct physical roots are symbolically certified, not individually enumerated. At this p, M(B-1)<p³≤M(B), so no smaller B works even at any larger p.
 
-Primitive root 11 has order p−1: the complete set of prime divisors of p−1 is {2,47791,70583,3,17,22047269}, with m=47791·70583 and n=3·17·22047269. Trial division certifies those factors and modular exponentiation certifies order. Order p−1 also proves primality, since a composite cannot have that many units.
+Primitive root 11 has order p−1: the complete set of prime divisors of p−1 is {2,47791,70583,3,17,22047269}, with m=47791·70583 and n=3²·17·22047269. Trial division certifies those factors and modular exponentiation certifies order. Order p−1 also proves primality, since a composite cannot have that many units.
 
 ## Exact replay (BigInt JavaScript)
 
@@ -47,7 +47,7 @@ for(let a=u+2n;16n*a*(a+2n)+1n<p;a+=2n)for(let z=a+2n;16n*a*z+1n<p;z+=2n){
 }
 assert(all===49&&fail===39&&composite===10);
 assert(p===16n*m*n+1n&&gcd(m,n)===1n&&m%2n===1n&&n%2n===1n);
-assert(m===47791n*70583n&&n===3n*17n*22047269n);
+assert(m===47791n*70583n&&n===9n*17n*22047269n);
 let f=[2n,47791n,70583n,3n,17n,22047269n];
 for(let x of f)for(let d=2n;d*d<=x;d++)assert(x%d!==0n);
 assert(pow(11n,p-1n,p)===1n&&f.every(x=>pow(11n,(p-1n)/x,p)!==1n));
