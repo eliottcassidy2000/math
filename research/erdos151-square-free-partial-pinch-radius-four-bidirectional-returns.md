@@ -30,4 +30,7 @@ Integer floor applies. With no B the prior fully pinched exclusion applies. This
 
 Riemann's deep-square collar localization and Parmenides's directed capacity flow suggest applying the same bidirectional argument in a sufficiently deep square-free neighborhood of a mixed partial component. This requires proving that the local no-square/no-extra-four-path hypotheses hold for all eight return routes and their endpoint labels, not just the center of the ball. A bounded radius gives a finite boundary receiver problem but does not automatically give a Hall selector.
 
-Three independent archival precursors will be linked after verification: the key operations are reversible named path transport, a common two-sided capacity ledger, and the distinction between a source count and a degree of a paired object.
+Three historical precursors:
+- [March wiggly metagraph detailed balance](https://github.com/eliottcassidy2000/math/commit/25d02ff6719a250cf8a0010a96881237a36502bc): count named transport in both directions before quotienting; here the local return-state map is invertible, though its individual physical paths cannot be traversed backwards as returns.
+- [July degree-four Boolean sensitivity CP-SAT controls](https://github.com/eliottcassidy2000/math/commit/d598e7c1376b0266a089c342c6f1475b89eb6f99): retain the distinct named local sensitive coordinates rather than an average budget; our eight return instances exceed seven local slots.
+- [September exact Syracuse cylinder audit](https://github.com/eliottcassidy2000/math/commit/ae54027df9dca1e028f135dda72f94eef08cd657): a coarse word dropping its last bit is not an exact word; here an incoming return is valid only when its three named inverse steps remain inside J.
