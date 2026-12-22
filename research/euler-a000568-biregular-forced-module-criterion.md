@@ -1,0 +1,13 @@
+# Forced quotient modules in biregular odd-group tournaments
+
+The [marked coset-board recurrence](https://app.slack.com/archives/C0CR5PHT4LR/p1797915178190309) keeps subgroup modules invisible to element-order spectra. Adding a second, right-regular action gives a different exact register.
+
+For a finite odd group G, the tournaments fixed by both regular actions are exactly the Cayley tournaments whose connection set is a union of conjugacy classes. Hence there are 2^((k(G)−1)/2) such boards, where k(G) is the number of conjugacy classes. Indeed inversion pairs the nonidentity conjugacy classes freely: if g is conjugate to its inverse and g≠1, the normalizer of its cyclic subgroup induces an automorphism of order two, impossible in an odd-order group.
+
+Fix any nontrivial proper normal subgroup N. The N-cosets are modules in **every** biregular board if and only if for every g outside N, the whole coset gN lies in one conjugacy class. Sufficiency is immediate from constant direction off a coset. For necessity, if two elements in one nonidentity quotient coset belong to different conjugacy classes, those classes cannot be inverse partners: their quotient conjugacy classes would then be inverse partners containing the same quotient element, impossible in the odd quotient. The two class-orientation bits are therefore independent, and choosing them oppositely destroys the uniform orientation between N and gN.
+
+For an odd extraspecial group of order p^(2r+1), take N=Z(G). Every outside conjugacy class is a full central coset since the commutator map with any noncentral element surjects onto N. Thus every biregular board has a forced module and the exact count is 2^((p^(2r)+p−2)/2). In contrast the elementary abelian action at the same order creates no extra constraint from right translation. In the concrete 27 and 243 comparisons, its prime fixed counts are the positive counts already obtained in the seminar.
+
+At 27 this yields 32 biregular boards and zero prime extraspecial ones. At 243 it yields 2^41 boards and again zero prime extraspecial ones. Single-regular action counts differ; this is an additional fixed-family invariant, not unmarked A000568.
+
+Archive transfers: [ternary cubing by conjugacy class size](https://github.com/eliottcassidy2000/math/commit/c2c4da90a8f6941eae91cb53d357171cd8b5ebfb) suggests preserving individual conjugacy classes; [extraspecial rotating shared-bit carriers](https://github.com/eliottcassidy2000/math/commit/9023bbedc49221ac05eececd482a282d2fe53e93) suggests exposing the center as a literal quotient direction; [tiling invariants that fail descent](https://github.com/eliottcassidy2000/math/commit/107cb4957769c83699d0b308aec13530fd99525e) warns that a named action count is not an unlabeled count.
