@@ -76,3 +76,41 @@ assert (17+F(128,65536))*F(999,1000)<17
 - [October linked pending-block geometry](https://github.com/eliottcassidy2000/math/blob/8891085c0414666dff59a8f5fdefa6bde65014bc/05-knowledge/results/tail_geometry_20261021c/check.py): its named signed generator support is evaluated *before* taking a scalar envelope. Here the same choice replaces a scalar carry cap with a smoothed zonotope and retains its simultaneous support function.
 
 In parallel with Euler's sharper asymptotics and Hadamard's exact integral rounding, the new mechanism is to exploit correlation of neighboring carries rather than allow arbitrary independent adjacent extremes. The leading constant remains open, as does pinning the phase or enforcing actual Collatz orbits.
+
+
+## 4. The exterior Legendre kernel itself lowers the constant further to 15
+
+**Stronger result:** limsup L_min(r)/r³ ≤ τ/t_0 = approximately 14.7191, where t_0 is the unique positive root of Σ_(k≥1) t^k/(k!)²=1. In particular an explicit rational upper constant is 15.
+
+The averaging and trapezoidal argument above was independently reached in parallel by other collaborators; this improvement uses the actual exterior reproducing kernel instead of factoring the bound into a Chebyshev extrapolation times the interior maximum. Keep the same choices of u, M, w and q. For distance d=u−j≥0 left of the grid, reproduce q at j in the Legendre basis on the full interval. The kernel bound is
+```
+|q(u−d)| ≤ [ ∫_I |q(t)|dt / M ] Σ_(k=0)^(r−1) (2k+1) P_k(1+2d/M).
+```
+Indeed parity removes the sign of the exterior Legendre polynomial, all P_k(1+2d/M) are nonnegative, and the interior factors have absolute value ≤1. The prior grid bound gives ∫_I |q| ≤ (1+O(1/r))Σ_I |q| and S≤O(Σ_I|q|/r). Also q−p has norm O(S/r) on the interval (fixed w), so Chebyshev extrapolation bounds its norm at all ramp sites by O(S/r). Summed over the O(r) ramp sites, replacing p by q changes their moment estimate by only O(bS); the exterior geometric demand remains O(bS).
+
+For fixed v=d/r in a bounded nonnegative interval, use the exact expansion
+```
+P_k(1+2z)=Σ_(h=0)^k binom(k,h) binom(k+h,h) z^h.
+```
+It follows from Rodrigues' formula (or differentiating the shifted polynomial). As r→∞ and M/r³→C,
+```
+r^(−2) Σ_(k<r) (2k+1) P_k(1+2vr/M)
+  → Σ_(h≥0) (v/C)^h / ((h+1)(h!)²).
+```
+For fixed h, the two binomials have product k^(2h)/(h!)² plus a polynomial of lower degree in k; the weighted sum divided by r^(2h+2) tends to 1/((h+1)(h!)²). Uniform domination on 0≤v≤τ+1 follows from binom(k,h)binom(k+h,h)≤(2r²)^h/(h!)² when k<r and h≤k. The factorial-decaying bound permits uniform convergence and integration; this also justifies replacing the ramp grid by its Riemann sum.
+
+The resulting uniform support ratio has limsup at most
+```
+(1/C) ∫_0^τ Σ_(h≥0) (v/C)^h / ((h+1)(h!)²) dv
+   = Σ_(k≥1) (τ/C)^k / (k!)².
+```
+The series is the modified Bessel function I_0(2√(τ/C))−1, but the positive series alone proves the assertion. For every C>τ/t_0 choose β between the limiting ratio and one, then w fixed large enough for (17+128/w)β<17. All previous integral quotient-rounding steps apply unchanged. If C=15, τ/C<301/375, and the ratio is below 0.979. Choose β=99/100, w=1024, giving 16.95375b in the edge cap. An exact rational bound:
+```python
+from fractions import Fraction as F
+from math import factorial
+t=F(301,375)
+a=lambda k:t**k/factorial(k)**2
+assert sum(a(k) for k in range(1,9))+a(9)/(1-t/100)<F(979,1000)
+assert (17+F(128,1024))*F(99,100)<17
+```
+The archive connection to the May kernel-residue atlas becomes particularly literal: evaluating the same kernel at the exterior marked coordinate avoids the maximum-norm projection and improves the asymptotic constant. The signed generator support and Newton shift dictionary remain the other two implementation mechanisms. Neither this nor the independent smoothing bounds imposes a pinned phase or an actual Collatz orbit.
