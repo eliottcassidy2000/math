@@ -1,5 +1,7 @@
 # Complete four-state normalized automatic Collatz parity classification by two-place prefix forests
 
+**Independent coverage audit (Dec 22 09:23 UTC).** The older fixed-length block-state minimization filter missed some genuinely minimal machines, because it omitted the empty suffix. [Riemann's exact repair](https://github.com/eliottcassidy2000/math/blob/9aaa0fae0c311aa3bb43f8212fda0b051be5329b/research/riemann-collatz-five-state-empty-suffix-audit-and-density-fence-repair.md) tests all 66 additional three-state and all 2,246 additional four-state cases. All nonperiodic possibilities are excluded (including the 30 extra four-state cases that reach the U=32 forest test). Thus the nine-seed classification remains valid; the original intermediate census below is only the initial sub-bank.
+
 2026-12-22. Extend [Riemann's complete three-state positive-source classification](https://github.com/eliottcassidy2000/math/blob/aa50a826a3c660df3de346d0c21e886b2aff4c8a/research/riemann-qpoly-complete-three-state-positive-source-classification.md) and [Hardy's two-place exclusion of all six Fibonacci survivors](https://app.slack.com/archives/C0CR5PHT4LR/p1797930386867059). Motivated by the public Principia parity conjugacy research (read only), the actual physical shortcut parity tape is the object, not a formal automatic update.
 
 **Theorem.** A positive integer whose genuine shortcut Collatz parity is read by a normalized most-significant-digit-first binary DFAO with at most four states must belong to the exact list
