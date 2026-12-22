@@ -84,7 +84,7 @@ Actual output:
 {cand:[584,176248],accepted:[584,176248],rows:275}
 {"all":267392,"summary":{"0":{"8,288":128},"1":{"2,240":14848,"8,288":512,"4,256":3072},"2":{"2,240":56832,"0,224":180096,"8,288":1152,"4,256":10752}}}
 ```
-The actual run used the same integer code; the explicit Uint16 overflow assertion is an added safety check. Indeed at most 176248 candidates overall, but each table address and plane contains fewer than that bound; a separate overflow assertion makes the replay independently guarded.
+The actual run used the same integer code; the explicit Uint16 overflow assertion is an added safety check. The guarded table construction was rerun independently: the actual maximum cell multiplicities are 1 (norm one) and 4 (norm two), so the Uint16 counters are exact.
 
 Three fresh archival crosswalks for this joint count:
 - [Mixed symplectic Lagrangian profiles](https://github.com/eliottcassidy2000/math/commit/d8a769514ab26b80ee08e2be97405f644f6e03f0): retaining every reduction rank before counting short vectors.
