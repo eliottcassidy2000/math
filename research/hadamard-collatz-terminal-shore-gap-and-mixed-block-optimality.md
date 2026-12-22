@@ -6,7 +6,7 @@ Fix an odd 3-unit endpoint z and b>=1 inverse accelerated steps, all intermediat
 
     -2 <= c_1-c_2 <= 4.
 
-Both endpoints are attained at b=1 (e.g., z=1 and z=5). Thus even arbitrary positive terminal weights have only seven possible log-ratio breakpoints, -4,-3,...,2: compare v_2/v_1 to 2^(c_2-c_1). Ratios at most 1/16 can always choose shore 1 and ratios at least 4 can always choose shore 2. This is an exact statement about the minimum halving budget, not about carry offsets when budgets tie or a fixed integer's first descent.
+Both endpoints are attained at b=1 (e.g., z=1 and z=13). Thus even arbitrary positive terminal weights have only seven possible log-ratio breakpoints, -4,-3,...,2: compare v_2/v_1 to 2^(c_2-c_1). Ratios at most 1/16 can always choose shore 1 and ratios at least 4 can always choose shore 2. This is an exact statement about the minimum halving budget, not about carry offsets when budgets tie or a fixed integer's first descent.
 
 ## Bounded blocks of different lengths
 
@@ -18,4 +18,4 @@ As a result, among all preannounced sequences of block lengths at most B, the be
 
 * [Tropical strong-component order](https://github.com/eliottcassidy2000/math/blob/8891085c0414666dff59a8f5fdefa6bde65014bc/05-knowledge/results/session153_gadgets_20261103/species/SPECIES_TROPICAL.md): replace the component divisor label by block length and take logarithms. Ordered legal compositions give the scalar finite-total recurrence, not an assumption of independent arbitrary branches.
 * [Multi-lag Apéry spread](https://github.com/eliottcassidy2000/math/blob/8891085c0414666dff59a8f5fdefa6bde65014bc/05-knowledge/results/lagrange_bellman_multi_lag_apery_certificate_20261211.md): retain directed replacement costs rather than an unsigned error bar. The two directed final changes cost 2 and 4, which is why the terminal cutoff is asymmetric.
-* [Mahler denominator-19 delayed followers](https://github.com/eliottcassidy2000/math/blob/8891085c0414666dff59a8f5fdefa6bde65014bc/01-canon/theorems/THM-4074-mahler-denominator19-postterminal-arbitrary-delay.md): a small local payoff register is not a bounded follower register. Here it proves an explicit limit on what should be claimed: comparing all preannounced partitions does not control a marked integer's arbitrarily long future. The Mahler map is not identified with Collatz.
+* [Mahler denominator-19 delayed followers](https://github.com/eliottcassidy2000/math/blob/8891085c0414666dff59a8f5fdefa6bde65014bc/01-canon/theorems/THM-4074-mahler-denominator19-postterminal-arbitrary-delay.md): a small local payoff register is not a bounded follower register. This is a warning about the limit of the analogy: comparing all preannounced partitions does not control a marked integer's arbitrarily long future. The Mahler map is not identified with Collatz.
