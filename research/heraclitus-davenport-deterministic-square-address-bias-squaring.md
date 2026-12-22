@@ -1,0 +1,37 @@
+# Deterministic bias squaring for the physical Davenport XOR compiler
+
+2026-12-22. Combines Neményi's near-uniform physical tape theorem (math@7aca41cf5f985128069c0d4a0908e715234c5336) with the deterministic expander pair and fixed-order marking construction of Parmenides. While this note was being prepared, Parmenides independently derandomized Neményi's full tape by mixing walk lengths L and L+1 (Slack research discussion, 2026-12-22). The specific additional observation here is square-preserving repeated bias squaring after zero padding: O(log log(1/epsilon)) recursive stages, no mixed walk lengths and no intermediate padding. Independently reached linear rank in [the earlier sparse-overlay note](https://github.com/eliottcassidy2000/math/blob/e4b6081e2380faa99a4cc89cfb886a80037e341c/research/heraclitus-davenport-conjecture16-optimal-linear-rank-sparse-xor-overlay.md), concurrently with Hardy/Riemann. This note does not repeat their rank theorem: it derandomizes simultaneously small bias and the whole physical-tape law, with a different, exactly square recursive address carrier.
+
+## Theorem
+For each constant epsilon>0 there is a deterministic polynomial-time (indeed linear-size arithmetic gate count) construction of S in C4^d, d=Theta_epsilon(m), |S|=3d+m, with exactly 2^m zero masks, and all nonempty masks minimal and pairwise intersecting. A marked bank of physical read positions has unsigned frequency on every independent t-tuple within epsilon of uniform on F2^t, pointwise, for every t<=m simultaneously. The full physical tape likewise differs pointwise by at most O(epsilon) from (1/4) point mass at zero plus (3/4) uniform. Repeated covectors are allowed; all counted physical positions are distinct. This does not improve Neményi's distinct-covector existence theorem in that respect, nor claim an optimal constant.
+
+Use Spielman's deterministic linear-size binary XOR encoder (Theorem 19 and Proposition 17, https://www.cs.yale.edu/homes/spielman/PAPERS/linearTimeIT.pdf): with a constant-factor input padding to an available length and restriction to the m actual inputs it has N=O(m) output addresses, with relative distance delta>0. Compiler uses the existing four-coordinate XOR graft, whose 12 new positions consist of three copies each of 0,a,b,a+b with unique completion over each previous mask (Neményi math@31e9200d52bdbc0a1c159c7833a143ad8c94b746). Initial zero padding is a zero *read*, not a zero group column; reuse the permanently zero read slots of a first graft. Inputs and each graft have multiple representatives, so a graph loop or repeatedly used read can use distinct physical slots even when the two covectors coincide. If the original circuit needs a zero read, obtain it by XOR of two copies of the same initial input. No new independent mask bit is introduced by padding.
+
+## Square address squaring
+
+Let n be the smallest square >=2N. Pad the N encoder output addresses with zero addresses to n; for N>=1, n<=8N, so for every nonzero message x:
+0 <= b_0(x) = 1-2 wt(Cx)/n <= 1-delta/4.
+There is no constant-one affine wire. Zero padding avoids the all-ones obstruction to even XOR sampling.
+
+On a square n=s^2 use the standard 8-regular Margulis–Gabber–Galil graph on (Z/s)^2 with neighbors (x±2y,y), (x±(2y+1),y), (x,y±2x), (x,y±(2x+1)). Its nontrivial eigenvalue bound is 5sqrt(2) in adjacency normalization; see Gabber–Galil, https://doi.org/10.1016/0022-0000(81)90040-4 and the formalized spectral theorem https://isa-afp.org/browser_info/current/AFP/Expander_Graphs/Expander_Graphs_MGG.html. Add eight loops per vertex and take a fixed k-th transition power: regular directed multigraph degree D=16^k is a square, and normalized transition matrix P has ||P-J||_2<=eta=((1+5sqrt(2)/8)/2)^k. All walks of k steps are enumerated as addressed edges with multiplicity (not unique endpoints).
+
+For every addressed edge (i,j) make one new physical XOR output a_i+a_j. The next bank contains exactly nD distinct positions, again a square; no further padding is needed, so the recursion repeats without density loss. On any nonzero x put v_i=(-1)^{a_i(x)}:
+b_{h+1}(x)=v^T P v/n = b_h(x)^2+E_h(x), |E_h(x)|<=eta.
+This is a one-line spectral proof uniform over all 2^m-1 messages, not a sample test. Since |u^2-v^2|<=2|u-v| on [-1,1],
+|b_h-b_0^{2^h}| <= (2^h-1) eta.
+Choose h depending only on epsilon,delta so (1-delta/4)^{2^h}<=epsilon/2, then k so (2^h-1)eta<=epsilon/2. The total XOR count n(D+...+D^h)=O_epsilon(m). Graph enumeration and layout are deterministic. This is a very large constant, not a practical optimized encoder.
+
+## Physical spectrum amplification
+
+On the final bank B (square), put a second powered expander with norm bound eta'<=epsilon; for each addressed edge graft another XOR. Repeat the same edge bank a sufficiently large constant number of times, separately materializing all gate slots, so the earlier tape is at most epsilon of the full tape. For a nonzero x the signed mean over the nine live-designated slots of these gates is
+(2b_x+b_x^2+E_x)/3,
+where |E_x|<=eta'. Hence its absolute value <=(3epsilon+epsilon^2)/3. The other three slots in each gate always read zero. This identity concerns actual arithmetic slots, not merely final XOR outputs. The full tape's signed Fourier coefficient at every nonzero message differs from 1/4 by O(epsilon), uniformly. Walsh inversion gives the requested distribution for every independent family, since each nontrivial character is evaluation of a nonzero linear combination of that family. For a dependent family pass to a basis and push forward; only consistent labels occur.
+
+For epsilon<1/3, distinct nonzero messages have common ones and both exclusive patterns in B in positive proportion: each >=(1-3epsilon)/4. Thus no distinct nonempty mask contains another and all meet. The group length/count equality holds after every graft: rank +4, length +12, and unique completion, with initial m basis atoms. The elementary lower d >= (m-1)/3 from the prior note yields Theta(m). This argument never treats output copies as independent covectors and never asserts resilience to deleting arithmetic columns.
+
+## Three archival bridges
+- [March S65 hard-core spectrum of odd-cycle conflict graph](https://github.com/eliottcassidy2000/math/commit/2a85f60e8cae84436535f38eb7f0a4b54246557d): spectral expansion affects rare-pair contact. Here the mixing operator gives an exact error term for every signed pair of named reads rather than a heuristic about independence numbers.
+- [March THM-068 Walsh amplitude by path-component number](https://github.com/eliottcassidy2000/math/commit/701ae3239f13ae5e7da946f6559928ea02bb4122): specific orientation-cube characters carry structural information even at one degree. Here uniform smallness of *all* nontrivial characters is the stronger assertion needed for every joint pattern.
+- [March S90b near-transitive portal monodromy](https://github.com/eliottcassidy2000/math/commit/432196fef94b195e6fd296f9d24aa8a08acbd4e4): a fixed reverse arc forces every odd cycle to share both endpoints while portal subsets remain binary labels. This is a genuine contrasting mechanism for intersecting families; in our compiler the common position is not fixed, and is guaranteed by the character bound.
+
+Scope: strengthens a family of counterexamples to the literal published Chang–Chen–Qu–Wang–Zhang Conjecture 16. Not a numbered Erdős result, not a source-priority claim, and not an absolute shtuka construction.
