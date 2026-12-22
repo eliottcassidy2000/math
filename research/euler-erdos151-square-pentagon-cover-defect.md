@@ -1,0 +1,9 @@
+# Exact square–pentagon cover deficit for a fully pinched component
+
+Use [the radius-zero cover](https://github.com/eliottcassidy2000/math/commit/ab68a9cfb936f03b488d66343743ae2b62347ac6) and [the isolated-square exclusion](https://github.com/eliottcassidy2000/math/commit/aff77e9242f65441d1ba3043e7610ef703c4ec7b). Let N count modules, S squares, and T pentagons. Let U be the square shore (the vertices in at least one square), s(v) the square multiplicity, p(v) the pentagon multiplicity, and I the number of pentagon–vertex incidences on U. Define X=Σ_{v in U}(s(v)−1), Y=Σ_{v outside U}(p(v)−1). Every square overlaps another along an edge, so the total square incidences on vertices of multiplicity ≥2 is at least 2S. At each such vertex s−1≥s/2, so X≥S. The cover theorem gives Y≥0.
+
+The exact ledger is 3S+5T−N=(X−S)+I+Y, because |U|=4S−X and N−|U|=5T−I−Y. Thus m≤(9S+15T)/2 for m=3N/2. Every mixed incidence costs an explicit unit. Equality forces (i) no pentagon meets any square, (ii) every vertex off U lies on exactly one pentagon, and (iii) square clusters are pairs sharing exactly one edge: equality in X≥S means each square has just two overlapped vertices and each overlapped vertex is on exactly two squares. This does not rule out edges between the two shores or establish realizability.
+
+The [physical bipartite exclusion](https://github.com/eliottcassidy2000/math/commit/974e71c644f300d0df36c14e4750b839c342007d) is a separate result; here the point is exact stability in the mixed setting.
+
+Archive transfers: [one-sided gcd ownership](https://github.com/eliottcassidy2000/math/commit/0a0e68cdbdc9b751bb655a8556d524fa44f6c70e), [density-ladder covariance](https://github.com/eliottcassidy2000/math/commit/1280006df5ea766dcf9f1882d73e01bb9ed0de2f), and [fixed induced pentagon covers](https://github.com/eliottcassidy2000/math/commit/ddb27e5ba691c3c9a110b8aab5c50a79eabdb9c7).
