@@ -48,3 +48,11 @@ function vals(b){let m=b.length,p=b.reduce((a,x)=>a+x,0),z=m-p,H=2,F=2**p,zeros=
 for(let m=3;m<=12;m++)if(get(m).pairs.length)throw Error("early scalar collision");
 console.log(get(13));
 ```
+
+Complete length-17 bank and direct stretch replay:
+```js
+function census(m){const seen=new Map(),pairs=[];for(let k=0;k<2**(m-2);k++){let s='1'+k.toString(2).padStart(m-2,'0')+'0',key=signature(s),before=seen.get(key)||[];for(const t of before)if(s!==rc(t))pairs.push([t,s]);before.push(s);seen.set(key,before)}return {m,pairs,classes:seen.size,words:2**(m-2)}}
+const bank=census(17); if(bank.classes!==32760||bank.pairs.length!==8)throw Error("bank"); console.log(bank);
+function vf(s){let p=[...s].filter(x=>x==="1").length,ones=p,z=0,F=2n**BigInt(p),H=2n;for(let i=0;i<s.length;i++){if(s[i]==="1"){ones--;continue} F+=2n**BigInt(ones+z);z++;if(s[i+1]==="1")H++;for(let j=0;j<i;j++)if(s[j]==="1")H+=2n**BigInt(i-j-1)}return [H,F].join(",")}
+for(let k=1;k<=32;k++){let a=[..."10001101010110010"].map(x=>x.repeat(k)).join(""),b=[..."10010011100101010"].map(x=>x.repeat(k)).join("");if(vf(a)!==vf(b))throw Error("stretch")}
+```
