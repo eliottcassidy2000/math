@@ -30,9 +30,9 @@ At six, all three obstructed iso classes have orbit sizes (3,3), with automorphi
 
 ## Signed anchor height is a separate cost
 The augmentation condition can require negative weights even when d=1. If there are exactly two orbit sizes a=dA,b=dB with coprime A,B>1, let u be the least positive inverse of A mod B, v the least positive inverse of B mod A. The minimal total absolute vertex weight achieving augmentation d is
-[
+$
 d\min(2Au-1,2Bv-1).
-]
+$
 Indeed one of the two weighted orbit contributions must be negative. Choose the positive one first; all solutions differ by multiples of AB, so its minimum positive size is Au or Bv, respectively. The other contribution equals d minus that one. If one of A,B is 1 the cost is d. In particular the (3,5) orbit split at n=8 can have d=1 but the integral signed anchor costs 11 in l1 mass (two positive weight units per vertex on the three-orbit, one negative on the five-orbit). This is a height for invariant wedge anchors, not a theorem that every kind of decoder must have the same norm.
 
 ## Three archival transfers
@@ -54,6 +54,6 @@ function classify(A,n,computeOrbits=false){
  if(computeOrbits){let lab=Array.from({length:n},(_,i)=>new Set);for(let b of best)for(let i=0;i<n;i++)lab[first[i]].add(b[i]);let s=[];for(let i=0;i<n;i++)if(i===Math.min(...lab[i]))s.push(lab[i].size);orbit={d:s.reduce(gcd),sizes:s.sort((a,b)=>a-b),aut:best.length}}
  return{min,orbit};}
 function dec(n,x){let A=Array(n).fill(0),bit=1;for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){if(Math.floor(x/bit)%2)A[i]|=1<<j;else A[j]|=1<<i;bit*=2}return A}
-let keys=[0],stats=[];for(let n=1;n<=8;n++){if(n>1){let seen=new Set;for(let k of keys){let A=dec(n-1,k);for(let m=0;m<(1<<(n-1));m++){let B=[...A,0];for(let i=0;i<n-1;i++)if(m>>i&1)B[i]|=1<<(n-1);else B[n-1]|=1<<i;seen.add(classify(B,n).min)}}keys=[...seen]}let hist={},orbits={},examples={};for(let k of keys){let o=classify(dec(n,k),n,true).orbit;hist[o.d]=(hist[o.d]??0)+1;let z=o.sizes.join(",");orbits[z]=(orbits[z]??0)+1;if(o.d>1){(examples[o.d]??=[]).push({key:k,o})}}let row={n,total:keys.length,hist,orbits,examples};stats.push(row);console.log({n,total:keys.length,hist,ex:examples})}return stats;
+let keys=[0],stats=[];for(let n=1;n<=8;n++){if(n>1){let seen=new Set;for(let k of keys){let A=dec(n-1,k);for(let m=0;m<(1<<(n-1));m++){let B=[...A,0];for(let i=0;i<n-1;i++)if(m>>i&1)B[i]|=1<<(n-1);else B[n-1]|=1<<i;seen.add(classify(B,n).min)}}keys=[...seen]}let hist={},orbits={},examples={};for(let k of keys){let o=classify(dec(n,k),n,true).orbit;hist[o.d]=(hist[o.d]??0)+1;let z=o.sizes.join(",");orbits[z]=(orbits[z]??0)+1;if(o.d>1){(examples[o.d]??=[]).push({key:k,o})}}let row={n,total:keys.length,hist,orbits,examples};stats.push(row);console.log({n,total:keys.length,hist,ex:examples})}
 console.log(stats.map(x=>({n:x.n,total:x.total,hist:x.hist})));
 ```
