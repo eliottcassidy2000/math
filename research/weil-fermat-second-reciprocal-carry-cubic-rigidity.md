@@ -72,3 +72,32 @@ console.log({counts,hits});
 - [Session289 acyclic tournament length synchronization by torus theorem](https://github.com/eliottcassidy2000/math/blob/ac3bcfa6423cd4d18ac6cdcf22d251c075a07882/05-knowledge/results/session289_joint_births_20261112/torus/PROOF.md): a classical algebraic torus/Diophantine theorem can close the exact finite exception family after the correct marked substitution; here effective supported-value bounds close K=K0 for a non-single-root J. No transfer of non-equivalent open conjectures.
 
 The five Fermat primes conjecture remains open. The second reciprocal bound is a new necessary constraint on fixed polynomial pole candidates, not a primality classification.
+
+### Full reciprocal digit replay
+```js
+function b(n,k){if(k<0||k>n)return 0n;let x=1n;for(let j=1;j<=k;j++)x=x*BigInt(n-j+1)/BigInt(j);return x}
+const sign=n=>n%2?-1n:1n,abs=x=>x<0n?-x:x;
+let seed=1871;function rnd(n){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed%n}
+let check=0,second=0;
+for(let [T,q] of [[16n,641n],[32n,274177n],[32n,67280421310721n]]){
+ let u=(q-1n)/T;
+ for(let d=3;d<=10;d++)for(let e=1;e<d;e++)for(let j=0;j<12;j++){
+  let a=Array.from({length:d+1},()=>BigInt(rnd(17)-8));a[d]=BigInt(rnd(4)+1);
+  let qe=q**BigInt(e),v=a.slice(1).reduce((s,z,i)=>s+z*T**BigInt(i+1),0n);a[0]=((-v%qe)+qe)%qe;
+  let S=0n,C=0n;for(let k=0;k<e;k++)for(let i=k;i<=d;i++){
+   let z=a[i]*b(i,k);S+=sign(i-k)*z*q**BigInt(k)*u**BigInt(d-i);C+=abs(z)
+  }
+  if(S%qe)throw Error("q");let K=S/qe,K0=sign(d-e+1)*a[d]*b(d-1,e-1);
+  if((K-K0)%u)throw Error("u");let L=(K-K0)/u;
+  let J=-sign(d-e+1)*b(d-2,e-1)*(a[d]*T+a[d-1]);
+  if((L-J)%u)throw Error("jet");if(abs(K)>C*u**BigInt(d-e+1)/q)throw Error("size");
+  if(K!==K0&&u>2n*abs(K0)&&2n*C*u**BigInt(d-e-1)<=T)throw Error("dual");check++;
+  if(e===1&&L){let H=0n,B=0n;for(let i=0;i<=d;i++){
+    H+=a[i]*sign(i)*(-K0)**BigInt(d-i)*L**BigInt(i);B+=abs(a[i])*abs(K0)**BigInt(d-i)
+   }
+   if(K&&H%K)throw Error("second");if(H&&u>2n*abs(K0)&&2n*B*abs(L)**BigInt(d-1)<=u)throw Error("second size");second++
+  }
+ }
+}
+console.log({check,second}); // 1584, 288
+```
