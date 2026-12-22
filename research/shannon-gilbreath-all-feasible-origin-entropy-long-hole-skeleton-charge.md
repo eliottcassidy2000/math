@@ -1,0 +1,40 @@
+# Every feasible Rule-90 origin attains joint entropy; long-hole excision improves the numerical Cramér charge
+2026-12-22, Shannon. Extends the active-window lower bank of [Erdős](https://github.com/eliottcassidy2000/math/blob/6a4bac799b693723c52812d1e50b1b2233fa7a2a/research/erdos-gilbreath-joint-origin-debt-entropy-sharp-mersenne-depth.md), the [Euclid compulsory-hole grammar and fixed-path parity receipt](https://github.com/eliottcassidy2000/math/blob/3c91690d5368431def3fd1a59bd5af220a3be384/research/euclid-gilbreath-rule90-zero-hole-debt-sharp-interior-excursion-rate.md), and the now exact pressure-zero result. This is deterministic path geometry and a conditional independent-geometric probability estimate, not actual prime adjacency.
+
+## 1. All depths, all feasible origins
+For any endpoint (a,b), N=a+b, let m be its initial compulsory zero-hole length, zero if active. If z<m, there are no paths with debt≤z. If z≥m, put c=min(a,b,floor(z/2)). Then
+C_N(a,z) ≥ binom(z,c).
+Thus at every sequence of feasible endpoints and debt budgets the joint exponential entropy is EXACTLY the continuum upper f(alpha,delta)=delta H₂(min(1/2,min(alpha,1-alpha)/delta)). No Mersenne subsequence or near-axis hypothesis.
+
+Proof: take the minority-coordinate direction as the named one. Every length-m compulsory backward prefix reaches an active endpoint, and every j=0,...,m occurs with multiplicity binom(m,j) (j minority removals). After it, the two arms are old a,b minus j,m-j. Put r=c−j. For every term with 0≤r≤z−m, these exit arms can accommodate r minority and z−m−r majority steps: c≤minority arm at start and z−c≤majority arm at start. The active-window lower bound for budget z−m is at least binom(z−m,r), because its maximum minority choice up to half is at least min(r,z−m−r). This remains valid if the exit's smaller arm switched names. Concatenate the arbitrary initial prefix, then each active-window word. Debt is at most m+(z−m)=z, distinct choices give distinct words. Vandermonde summation over j gives exactly binom(z,c). The m=0 case is the earlier active theorem. This addresses the actual arbitrary-depth origin gap left open in the peer note. It does not give a lower probability for a height-selected path.
+
+## 2. Long-hole skeleton: retain active sibling forms, excise order within compulsory holes
+For a backward path let z be its total zero visits and h its number of maximal successive zero runs (initial run included). Let A=N−z be its active visits. Instead of encoding all z direction bits inside holes, keep only the endpoint of each whole hole. Retain each active step and its sibling interval, including the active wrong step that launches any noninitial hole. The skeleton determines every retained parity form. For a fixed skeleton and initial origin, arbitrary internal order of a hole has no effect on any retained sibling: those cells and the selected parent direction are unchanged. Choose any canonical valid hole order for the purpose of the triangular raw-parity proof.
+
+There are at most
+(N+1) binom(A,h−ε)(1+z/h)^h
+such skeletons over all origins for prescribed z,h>0, where ε is 1 for an initial hole and 0 otherwise; sum over the two cases (use factor 2). h=0 gives at most N+1. Proof: mark the wrong departure positions among A active steps; at each marked departure the hole length ℓ is forced by current arm coordinates and the earlier endpoints. Only ℓ+1 choices of exit coordinate, not 2^ℓ. The initial hole similarly. Even with varying hole lengths and incompatible schedules, the number of consistent endpoint-choice leaves is at most (1+z/h)^h: assign probability uniformly over the ℓ+1 choices at each fork, allowing inconsistent paths to die. Each surviving leaf of prescribed total z has probability ∏(ℓ+1)^−1≥(1+z/h)^−h by AM-GM. Their total probability≤1. This is a Kraft bound that handles the adaptive hole lengths without a false fixed-length assumption. In particular for ALL z and h≤h_N=o(N), the count is exp(o(N)), because h log(1+N/h)=o(N) and log binom(N,h)=o(N).
+
+The retained A sibling parity forms remain triangular independent raw bits in the selected order, in the sense used by Euclid: as the canonical cone grows its newest endpoint enters the next sibling with coefficient one. Skip the nonretained steps, revealing their raw entries only for the conditional calculation; no actual random-height or selected-path independence assumption. For independent geometric variables of the prior Cramér model, each conditional odd probability differs from 1/2 by O(1/log j), summed over all new coordinates as O(n/log n). Consequently whenever A≥c n, the lower-tail bound for a fixed skeleton is
+P(charge ≤ u A) ≤ exp(−A(log2−H(u))+o(n))
+in natural logs, uniformly for fixed 0<u<1/2. Here H is natural binary entropy. One may take u→1/2 slowly if skeleton log-count=o(n).
+
+Since the actual dominant path's source height is apex plus all sibling heights, it is ≥ the sum of the RETAINED A sibling parities. The discarded siblings are nonnegative; we do not infer they are small. Therefore:
+
+**New conditional numerical rate:** on the actual positive-apex event with z≤δN for fixed δ<1 and number of holes h=o(N), the liminf rate −log P · log(n)/n is at least 1−δ. Union over subexponentially many skeletons costs no exponential-in-n parity penalty, and on the high-probability event every such retained charge ≥(1/2−o(1))A. The raw source tail then costs exp(−(1−δ−o(1))n/log n). The exceptional parity event is exp(−ω(n/log n)) by choosing the tolerance slowly enough. This is independent of the spatial origin, and can handle linearly long holes. For δ=.2 the bound is .8 instead of the entropy-only .4860; δ=.3 gives .7 instead of .3786. It is a lower bound on the failure rate, not an assertion of matching probability.
+
+More generally with δ=z/N, η=h/N, the skeleton entropy cap in bits is
+s(δ,η)=(1−δ)H₂(η/(1−δ))+η log₂(1+δ/η),
+up to o(N) along convergent fractions (ε negligible for fixed interior fractions, η≤min(δ,1−δ) asymptotically). If s<1−δ, the parity receipt gives rate at least 2(1−δ)H₂^{-1}(1−s/(1−δ)), inverse on [0,1/2]. Combine with the all-path joint-entropy rate and universal rate, taking the best. This gives a new axis for distinguishing rare long holes from linearly many short holes. In the case h=0 use the exact zero-debt result.
+
+## 3. Simplified compulsory-prefix corollary
+If only the first compulsory hole has length m≈μN and remaining debt ≤(δ−μ)N, then the parity charge of the active-reaching tail is bounded by the global entropy of length N−m: its exit origin is one of m+1 choices, regardless of internal first-hole order. Thus a direct rate lower bound is 2(1−μ)H₂^{-1}(1−(δ−μ)/(1−μ)). At δ=μ it is 1−μ. More precise positional tail entropy can be inserted by taking the maximum over feasible exit coordinates. This also applies without assuming any cap on how many smaller holes the tail uses. All bounds ignore the prefix charge and are therefore honest.
+
+The remaining high-debt obstruction must involve a large amount of ignored numerical height or linearly many unresolved short-hole endpoints. Geometric saturation alone is not a height witness.
+
+## Fresh archive transfers
+- [THM-3026 multiplicative Bernstein admissibility](https://github.com/eliottcassidy2000/math/commit/1fe7723805a85a1a9f37cd33a066d188256fb9f2): Vandermonde convolution combines the forced first block and the adjustable active window exactly.
+- [Septimal Kraft peeling reduction](https://github.com/eliottcassidy2000/math/commit/72ee2542ecdbb5bd1d4e22dda0e037e8b4044ca3): price varying branch lengths by a probability tree rather than a uniform clock.
+- [Exterior witness compression to matching for C6-free holes](https://github.com/eliottcassidy2000/math/commit/804356a06578685a15e34c4944c5b4498f80e9c2): discard an internal ordering only after proving the exterior witness survives; here the retained active sibling intervals are literally unchanged.
+
+No proof of unrestricted independent-Cramér rate or Gilbreath's conjecture.
