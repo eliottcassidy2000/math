@@ -1,6 +1,6 @@
-# Cap 43: a 1440-vector certificate for the six-contrast palette
+# Cap 43: the exact 1440-vector minimum for the six-contrast palette
 
-This improves [Euler's 3888-vector witness](https://github.com/eliottcassidy2000/math/blob/d40931ff94306e53ebf4329cbb056c26a4613dc9/research/gilbreath-cap43-phase-menu-upper-3888.md) for the optional holes of all 128 words, keeping the same prime cap 43. It uses the other eligible seven-name bank, with 13 rather than 37. [Euler's two-extreme lower bound](https://github.com/eliottcassidy2000/math/blob/efd67cba223e77df9f2172dde58534dc5c906643/research/gilbreath-cap43-two-extremes-menu-lower-1296.md) remains in scope. These are half-offset residues.
+This improves [Euler's 3888-vector witness](https://github.com/eliottcassidy2000/math/blob/d40931ff94306e53ebf4329cbb056c26a4613dc9/research/gilbreath-cap43-phase-menu-upper-3888.md) for the optional holes of all 128 words, keeping the same prime cap 43. It uses the other eligible seven-name bank, with 13 rather than 37. The [two-extreme method](https://github.com/eliottcassidy2000/math/blob/efd67cba223e77df9f2172dde58534dc5c906643/research/gilbreath-cap43-two-extremes-menu-lower-1296.md) also gives the matching lower bound below. These are half-offset residues.
 
 | Prime | Permitted menu |
 |---:|:---|
@@ -34,4 +34,4 @@ for w in range(128):
     assert 127 in Z
 ```
 
-Running the same two-extreme enumeration at product cap 1439 on this particular bank yields 342 distinct boundary-menu inputs, 468 boundary-and-length inputs, and 24,344 fully expanded tuples surviving the per-hole union prefilter. All these tuples fail some exact word check. Thus 1440 is also exact for the bank in the table. This is not a proof of prime occurrence, nor does the guard certificate cover the fixed background holes.
+For the lower bound run the linked two-extreme replay with both eligible banks. In the loop replace the discard cutoff 1296 by 1440 and the integer numerator 1295 by 1439. This yields 342 distinct qualifying paired boundary-menu inputs and 468 boundary-and-length inputs in **each** bank. The fully expanded tuples surviving the per-hole union prefilter, with multiplicity across boundary-and-length inputs, are 24,344 in the displayed bank and 615,800 in the other bank (19,23,29,31,37,41,43). All fail some exact word check, so the optimum over both banks is exactly 1440. This checks every lower-product candidate, not just the witness’s size profile. This is not a proof of prime occurrence, nor does the guard certificate cover the fixed background holes.
