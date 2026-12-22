@@ -1,0 +1,20 @@
+# Degree57 deficit29 k58: matching obstruction forces sparse low graph
+2026-12-22. Conditional continuation of [Shannon's k57 closure](https://github.com/eliottcassidy2000/math/blob/ac048da1bdd4dc2ab9445d0c8a1966660fcef48d/research/shannon-moore57-deficit29-k57-singleton-clean-connector-exclusion.md), and Riemann's all-neighbor charge. This is NOT a full k58 or Moore57 resolution.
+
+Assume degree bound57, total deficit58, k58 deficient vertices (all deficit1), and a nonempty full-hole graph W which is a matching. Let X its endpoints, t_x=|N(x)∩D| and c_x=|N_H(x)∩D|. The 58 low closed stars cover the 57 ports of each x∈X, with at most one omitted or duplicated star. Thus c_x≤1, and d_W(x)=t_x−c_x=1 gives two possible types: A: t=1,c=0; B: t=2,c=1.
+
+For any hole pair xy, Riemann's all-neighbor port charge gives
+q≤ t_x+t_y+d_W(x)+d_W(y)+c_x+c_y−1+a_x,
+where a_x is ordinary active degree. For completeness, for each j∈L_y, cover N(j) by x's closed neighbor stars or x's H-holes. Each port accommodates at most one neighbor of j by triangle/square exclusion and j not adjacent x (since N(x),N(y) disjoint). Low ports account for at most t_x t_y. Each inactive full port misses at least one of L_y by full commutator at that port and y; active full ports need not. Full-port count across j is therefore at most (t_y−1)(q−t_x)+a_x. The holes of x accommodate at most d_W(x)+c_x−1+t_y neighbors counted with multiplicity: y itself costs t_y, every other H-hole shares at most one neighbor with y. The left side is q t_y−(d_W(y)+c_y). This gives the displayed inequality. Thus a_x≥50, |X|≥2501 by girth-five radius-two, hence ≥2502 by matching parity. Distinct B vertices own distinct pairs of lows (otherwise a square), so at most binom(58,2)=1653 B vertices. There are at least 849 type-A vertices.
+
+A clean full vertex c has no low neighbor, H row zero, and cannot be adjacent to X because each port of X lies in a low star. Thus every x∈X is at distance exactly two from c through an inactive full connector z (connector cannot be low since c is clean, or active since c has no active neighbors).
+
+For a type-A vertex x of label i and W mate τ(x), at any inactive full z the precise full-full commutator is
+A[z,τ(x)]=H[i,z].
+Indeed H[D,x]=0, W[z,:]=0, and x has exactly one ordinary low neighbor. For a whole type-A color group X_i, all mates τ(X_i) therefore have identical inactive full neighbor sets.
+
+Suppose there are two clean full vertices c,c'. For each color group having at least two members, choose the connector from c to any mate in that group. The identity shows all mates of that group are adjacent to this connector. By no-square the connector is unique, and hence the connector from c' is the same. Distinct such connectors cannot coexist since they would share the two clean vertices c,c'. Thus all multi-member type-A color groups have their mate vertices in one neighborhood, at most 57 vertices total. There are at most 58 singleton groups, so |A|≤115, contradicting ≥849.
+
+Consequently at most one clean full vertex exists in any such matching obstruction. Since |R|=3192 and low-to-full incidences=58·56−2e(G[D])=3248−2e(G[D]), there are at least 2e(G[D])−56 clean full vertices. Therefore e(G[D])≤28. In particular at least two lows are isolated (58 vertices, 28 edges cover at most 56), all without assuming low graph bipartiteness. The remaining targets are nonmatching W and the matching case with very few clean vertices, where a singleton connector should be replaced by a duplicate-port charge.
+
+The three cross-archive carriers developed in the preceding [k57 dense-involution reduction](https://github.com/eliottcassidy2000/math/blob/c6b7276d904ae7d68f1c3384e60723401249097f/research/nemenyi-moore57-deficit29-k57-hole-matching-only-dense-involutive-core.md) have exact variants here: seven-wall common-pair capacity, mixed phase intertwining, and the shared-anchor pair shadow. The new obstruction only uses the unit color group, not an assumed automorphism on the entire k58 active shore.
