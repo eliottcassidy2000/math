@@ -18,7 +18,7 @@ The observer model is Lagrange's 21 distinct physical queries: six raw prime pha
 |6|7|9|7|
 |>=7|impossible|0|impossible|
 
-No geometric phase-bank distinction between templates A and B detects this difference in apex cost. For comparison A requires 2,3,5,7,10,13 fixed at h=1,...,6. With two silent lies and no erasure A needs exactly seven adaptive reads (verified by full distinct-read minimax); B needs five. With two silent lies and one erasure A needs at least eight and at most thirteen adaptive reads, whereas B needs exactly seven. We do not claim the exact upper at that fault combination for A.
+No geometric phase-bank distinction between templates A and B detects this difference in apex cost. For comparison A requires 2,3,5,7,10,13 fixed at h=1,...,6. With two silent lies and no erasure A needs exactly seven adaptive reads (verified by full distinct-read minimax); B needs five. With two silent lies and one erasure A needs **exactly nine** adaptive reads, whereas B needs seven. A's two-lie adaptive spectrum is proved using the grouped recurrence below.
 
 ## 1. Five literal full decoders, and every fixed optimum in B
 
@@ -46,7 +46,7 @@ where C_(-1) is empty. The empty response class covers arbitrary out-of-alphabet
 
 At depth six, the three exact outcomes were all false, with respectively 48,164, 49,549 and 4,882 nonterminal states after pruning under the implementation below. The fixed seven-read construction supplies the matching upper bound. Thus no adaptive saving over the fixed optimum is possible at h=6 in B.
 
-On template A the clean two-lie budgets were false at h=5 and 6, true at h=7. With one additional erasure, h=6 and 7 were false; the exact adaptive optimum is not established here. Two-lie fixed budgets follow directly from Lagrange's distance table.
+On template A the clean two-lie budgets were false at h=5 and 6, true at h=7. With one additional erasure, h=6 and 7 were false; the grouped recurrence below also excludes eight and constructs nine. Two-lie fixed budgets follow directly from Lagrange's distance table.
 
 ## Reproducible replay
 
@@ -112,3 +112,69 @@ console.log(full,extras);
 - [October finite-cut retention of prescribed square-sum paths](https://github.com/eliottcassidy2000/math/commit/46ab1543d970f202c7c583a7abb3a1302924a0bc) retains a named finite cut list instead of counting only damage. In B the specific common-phase pair forces six physical reads, and its three P1 collisions require one of nine exactly named repairs.
 
 This concerns local interior-apex readout on an already verified prime fixture. It does not address the leading wall or prime-gap conjecture.
+
+## Grouped completion of the two-lie mixed budget on A
+
+Grouping only queries that induce literally the same partition of all 16 states preserves the entire adaptive game. Such queries have different physical names but the same truthful-answer fibers after an alphabet relabeling, so a capacity counter retains the number of unread copies. Constant queries may be ignored: they have a truthful constant branch that changes no candidate state, and no information benefit even under faults.
+
+The ten informative groups for template A are
+
+```
+[P0,P3,P4], [P1], [P2], [P5],
+[D01,D13,D14], [D02,D23,D24], [D05,D35,D45],
+[D12], [D15], [D25].
+```
+
+Substitute group's remaining multiplicity sum over distinguishing groups for the earlier unused-report count. At t=2,e=1, the depth-eight exact search is false (443049 states after pruning); depth nine is true (35907 states). Hence the mixed optimum is 9, using ordinary distinct physical queries. Here is the grouped replacement for solve(), with make(), pc and all as in the earlier replay.
+
+```js
+function grouped(t,e,h){
+ let {Q,state,ac:unused}=make("A"),groups=new Map;
+ for(let q of Q){
+  let M=new Map;
+  for(let i=0;i<16;i++)M.set(q.v[i],(M.get(q.v[i])||0)|(1<<i));
+  let a=[...M.values()].sort((a,b)=>a-b);
+  if(a.length===1)continue;
+  let key=a.join();
+  if(!groups.has(key))groups.set(key,{a:[...a,0],names:[]});
+  groups.get(key).names.push(q.name);
+ }
+ let G=[...groups.values()],A0=G.map(g=>g.names.length),pairs=[];
+ for(let i=0;i<16;i++)for(let j=i+1;j<16;j++)if(state[i].apex!==state[j].apex){
+  let D=[];
+  for(let k=0;k<G.length;k++)if(!G[k].a.some(m=>(m>>i&1)&&(m>>j&1)))D.push(k);
+  pairs.push([i,j,D]);
+ }
+ let apm=new Map;for(let i=0;i<16;i++)apm.set(state[i].apex,(apm.get(state[i].apex)||0)|(1<<i));
+ let ac=[...apm.values()],memo=new Set,calls=0;
+ function win(C,A,e,h){
+  let s=C.reduce((a,b)=>a|b,0);
+  if(!s||ac.some(x=>(s&~x)===0))return true;if(!h)return false;
+  let lif=new Int8Array(16).fill(-1);
+  for(let j=0;j<C.length;j++){let b=C[j];while(b){let x=b&-b;lif[Math.clz32(x)^31]=t-j;b^=x}}
+  for(let [i,j,D]of pairs)if(lif[i]>=0&&lif[j]>=0){
+   let need=lif[i]+lif[j]+e+1;if(h<need||D.reduce((s,k)=>s+A[k],0)<need)return false;
+  }
+  let key=[...C,...A,e,h].join();if(memo.has(key))return false;calls++;
+  let qs=[];
+  for(let q=0;q<G.length;q++)if(A[q]){
+   let B=A.slice();B[q]--;let branch=[];
+   for(let M of G[q].a){
+    let N=C.map((x,i)=>(x&M)|(i?C[i-1]&~M&all:0));
+    if(N.some(x=>x))branch.push([N,e]);
+   }
+   if(e)branch.push([C,e-1]);
+   branch.sort((a,b)=>{let w=c=>c[0].reduce((x,y,i)=>x+pc(y)*(t-i+1),0);return w(b)-w(a)});
+   let score=branch[0][0].reduce((x,y,i)=>x+pc(y)*(t-i+1),0);
+   qs.push({B,branch,score});
+  }
+  qs.sort((a,b)=>a.score-b.score);
+  for(let {B,branch} of qs)if(branch.every(([C,f])=>win(C,B,f,h-1)))return true;
+  memo.add(key);return false;
+ }
+ let yes=win([all,...Array(t).fill(0)],A0,e,h);
+ return {t,e,h,yes,calls};
+}
+let a=grouped(2,1,8),b=grouped(2,1,9);
+if(a.yes||!b.yes||a.calls!==443049||b.calls!==35907)throw Error("mixed");
+```
