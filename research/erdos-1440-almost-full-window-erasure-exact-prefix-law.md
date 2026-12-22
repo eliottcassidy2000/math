@@ -1,0 +1,23 @@
+# The almost-full erasure batch has an exact mixed-alphabet quotient
+
+**Proved.** Extend the [joint one-erasure-per-window storage law](https://github.com/eliottcassidy2000/math/blob/0dd5955c2445c0332d26acba0cb0bc6af271bb68/research/erdos-1440-joint-erasure-optimal-checksum-prefix-law.md) and [one-total-erasure calculation](https://github.com/eliottcassidy2000/math/blob/5e0b0c1764cbe87603d6a37b7ed0ba67f6e67a21/research/lagrange-gilbreath-1440-exact-joint-erasure-prefix-storage.md). Allow at most one phase report to be erased in each window, and at most t out of m windows to have an erasure. The separately stored checksum is reliable. Under independent uniform words, the optimal prefix checksum reduces exactly to mixed-alphabet Hamming distance graphs. In particular for t=m−1 we obtain a closed optimal mass vector.
+
+The 1440 one-window confusion graph is [A ⊔ B](https://github.com/eliottcassidy2000/math/blob/27e9074d38811e918273842ece9ac33865095e6a/research/erdos-1440-erasure-checksum-product-graph-and-optimal-coloring-census.md), with A=P4 □ Q3 □ K3 (96 words) and B=Q5 (32 words). Each has a balanced proper coloring with respectively three and two colors, and partitions into cliques of that size. On a fixed pattern of components, two tuples are confusing exactly when in each differing coordinate they are adjacent and there are at most t differing coordinates. A Cartesian cell formed as a product of one clique per coordinate induces the graph on the mixed color alphabets joining words that differ in 1 through t positions. Conversely mapping each coordinate to its local proper color is a graph homomorphism onto this mixed Hamming graph: every actual adjacency changes exactly the colors at its differing coordinates. Distinct component patterns have no edges between them.
+
+The exact weighted optimization follows in both directions. Fix any list of binary prefix codewords. Inside each clique cell, the restriction of any actual checksum is a proper coloring of the mixed Hamming graph; its conditional expected code length on uniform words is at least the optimum for that smaller graph and the same codeword list. Conversely use an optimal mixed-alphabet coloring on the tuple of balanced local colors to obtain this optimum on the whole component pattern, whose color tuples are uniform. Reuse any common list of prefix codewords across component patterns. Thus optimizing the codeword list and mixed-graph colorings jointly gives the exact original optimum, not just a clique lower bound. For t=2 this is already a mixed binary/ternary Hamming-code coloring problem, with all the irrelevant phase labels removed.
+
+## Exact closed form for t=m−1
+
+In the mixed Hamming graph an independent set now consists of words differing in every coordinate. Its size is at most the smallest alphabet size. If there is a binary coordinate, the bound two is attained in a partition into pairs: orient by one binary coordinate and pair the tuples of the zero shore with those obtained by flipping each binary digit and cycling each ternary digit by +1. Every pair differs at every coordinate. If all coordinates are ternary, the orbits of simultaneous +1 cycling are disjoint triples, attaining three. Thus every component pattern with j triangle coordinates has a balanced minimum coloring with
+```
+L_j = 3^j·2^(m−j−1),  0≤j<m;
+L_m = 3^(m−1).
+```
+The upper bound on each independent set gives the same partial-sum bound min(1,s/L_j) for a union of s checksum classes. Align the initial labels among patterns to attain all bounds. As before this distribution majorizes every other one, so the exact optimal Huffman weights are
+```
+p_i = Σ_{j=0}^m Pr(J=j)/L_j · 1[i≤L_j],
+J~Bin(m,3/4), 1≤i≤3^(m−1).
+```
+The formula includes m=1,t=0 with a single symbol of length zero. For m=2,t=1 it yields the known one-total-erasure formula, while m=3,t=2 gives weights (31,31,31,31,30,30,24,24,24)/256 and optimal prefix cost **51/16 bits**. The last two weights receive length four and the other seven length three, which also follows from Huffman.
+
+As m→∞, the expected conditional log alphabet is m(1/4+(3/4)log₂3)−1−(3/4)^m(log₂3−1). The index I of the aligned checksum symbol determines a lower estimate of J up to a bounded-mean error, just as in the full-erasure law: for j<m the L_j increase by factor 3/2, with only the last two equal. Conditioning on I therefore loses at most O(1) entropy of J. Thus the optimal prefix cost is again m(1/4+(3/4)log₂3)+(1/2)log₂m+O(1); the exact finite law differs. All results concern the specified synthetic phase certificate, not occurrence of consecutive primes.
