@@ -1,0 +1,52 @@
+# Erdős #600: joint common-neighbor grids and petal component imbalance
+
+December 22, 2026. Extend [Heraclitus's near-perfect high-codegree clique packing](https://github.com/eliottcassidy2000/math/blob/1215bda69960bd58fea56c87eb571ced96c165a8/research/heraclitus-erdos600-high-codegree-near-perfect-clique-packing.md), [Gauss's exceptional-set theorem](https://github.com/eliottcassidy2000/math/blob/9828fb8dc836a105abd10c5d52ea60c684c5944133a95fee/research/gauss-erdos600-bounded-augmentation-transversal-and-codegree-dichotomy.md), and the cap-one petal repairs. The actual adjacent-cap limit is Erdős #600. These are two structural restrictions on the remaining high-codegree sector, not a proof of the unrestricted conjecture.
+
+Let F_b(n) be the largest edge count of an n-vertex graph with each edge in 1,...,b triangles. Write m=e(G), delta=min degree, Delta=max degree and g=F_(b+1)(n)-m. We use Heraclitus's general supported-page retirement bound g>=Delta-(1+b/2)delta-(b+1).
+
+## 1. From pairwise high codegree to actual joint common neighborhoods
+
+Let rho=delta/n>0. Fix integer t>b with n(rho/2)^t>b, and a remaining vertex set Y of size y>=2t/rho. Counting t-subsets of each neighborhood gives
+```
+sum_(S subset Y, |S|=t) |common_N(S)| = sum_v binom(|N(v) intersect Y|,t)
+ >= n binom(floor(rho*y),t).
+```
+The last inequality uses discrete convexity (and sum_v |N(v) intersect Y|>=delta*y). Divide by binom(y,t). Since floor(rho*y)-t+1>=rho*y/2, one such S has a joint common neighborhood B of size >=n(rho/2)^t. These sets are disjoint. Every pair in S would have more than b common neighbors if adjacent; hence S is independent. Similarly B is independent since |S|>b. Thus this is literally an induced complete bipartite core K_(t,|B|), not merely a clique in the high-codegree graph. Greedily remove only S, not B; repeat. All but fewer than 2t/rho sites are covered by disjoint S-blocks each having a huge JOINT common neighborhood (their B's may overlap).
+
+For a hypothetical bounded-gap extremizer sequence, the Behrend progression lower bound quoted in the linked Heraclitus proof gives rho>=exp(-O_b(sqrt(log n))) using the degree retirement bound. Choose any t tending to infinity with t=o(sqrt(log n)), e.g. floor((log n)^(1/4)). Then the covered fraction is 1-n^(-1+o(1)), and each joint common neighborhood has size n^(1-o(1)). Alternatively t=c_b sqrt(log n) with small c_b yields joint size >=sqrt(n) and leftover exp(O_b(sqrt(log n))). This strengthens the previous pairwise Ramsey guarantee to an actual common intersection with the same order of growing block size and fewer uncovered vertices.
+
+## 2. Literal private-page grid and a shared third reservoir (cap one)
+
+In a cap-b graph, every witness z lying on a cross-edge of such a bipartite core has at most b neighbors in each shore: if z is adjacent to some vertex on the other shore, the edge to it already counts each of these cross-shore neighbors as a page. Hence it serves at most b^2 distinct cross edges. All witnesses are outside both shores. There are at least t|B|/b^2 distinct witnesses. For cap one this is an exact injected rectangular grid: each cross edge (a_i,b_j) has a unique witness z_ij, different cells have distinct z, and z_ij is adjacent to exactly a_i in A and b_j in B. In particular witnesses in a common row or column are mutually nonadjacent (otherwise an old spoke would gain a second page). Their cross-row/cross-column edges and external pages are not assumed absent.
+
+There is a stronger simultaneously marked tripartition when delta >> log n at cap one. Independently color every vertex A,B,C uniformly. Given the color of x, its d(x)/2 disjoint triangle petals have independent probability 2/9 of one neighbor in each other color. Retain only rainbow triangles (all three edges of each). By the binomial Chernoff bound, probability x has fewer than d(x)/18 such neighbors in either other shore is at most exp(-d(x)/72). A union bound and concentration of each class size give a coloring with all three class sizes between n/4 and n/2 and with every vertex having at least delta/18 retained neighbors in each other shore. A retained cross edge has its unique original page in the third color class.
+
+Apply the counting argument of section 1 in the rainbow bipartite A–B graph: for Y subset A, sum_(v in B) d_Y(v)>=delta|Y|/18. Whenever |Y|>=36t*n/delta, a t-set in Y has >=|B|*(delta/(36n))^t joint rainbow neighbors in B. Greedily partition A, with leftover O(t*n/delta). This means essentially the whole A shore admits growing independent blocks, huge joint B cores, and every private matrix cell assigned to a distinct **literal C vertex**, simultaneously under one fixed coloring. These edges and private pages are also actual pages in the original cap-one graph because every old edge has exactly one.
+
+Even the grid sheets can be packed with no reuse. While fewer than delta/36 total vertices have been removed, the remaining rainbow neighbors in any other shore stay >=delta/36. Choose t fixed as above, with common-neighbor lower bound (n/4-o(n))*(delta/(72n))^t>=t and available class sizes sufficiently large. Find a K_(t,t), identify its t^2 distinct C witnesses, remove all t^2+2t vertices only for purposes of finding the next grid. Repeat. This gives at least floor(delta/(36*(t^2+2t))) pairwise vertex-disjoint complete private-page grids, using n^(1-o(1)) vertices along the bounded-gap extremizer sequence. This is not a same-order augmentation: edges between grids and external page constraints still matter.
+
+## 3. A different exact cap-one repair gate: exchange connected petal components
+
+Let x,w be adjacent, z their unique common neighbor. Each of N(x) minus {w,z} and N(w) minus {x,z} is a disjoint matching of triangle petals, with the two leaf shores disjoint. The central z cannot meet any leaf in either shore (otherwise the edge to that root would have multiple pages). Build the bipartite graph on the actual PETALS, with a cross edge whenever any of their endpoints are adjacent in G.
+
+For any connected component of this cross graph, switch every spoke from x to w or w to x on that component, retaining all its petal edges. No other edge changes. This is an exact same-order, same-edge-count cap-one graph: within each color the old petals are a matching, and every cross edge still joins opposite newly assigned root neighborhoods because both of its component petals switched together or neither did. No triangle containing x or w is created except the assigned petals and central triangle; triangles not containing a root are unchanged. Therefore all components can be independently switched.
+
+Write their two petal counts a_i,b_i. Let D=2 sum_i |a_i-b_i| and S=d(x)+d(w). Choosing the heavier shore of every component to belong to x achieves degrees (S+D)/2 and (S-D)/2, with all other degrees unchanged. Heraclitus's retirement-clone bound, applied specifically to these two vertices, then gives the exact inequality
+```
+g >= (5D-S)/4 - 2 .
+```
+Indeed donor x loses at most its two edges of the central triangle when w is retired; retiring w costs 3d(w)/2 and cloning x adds its remaining degree. In particular any bounded-gap cap-one sequence forces every such petal cross-component collection to have sum_i |a_i-b_i| <= S/10 + (2g+4)/5. This also bounds isolated petals and other strongly unbalanced components, without a degree-ratio premise. The high-codegree case may instead have one dense balanced component; this is a specific further obstruction, rather than an assumption that every switch is legal.
+
+All 795 rooted edges in cap-one labelled graphs through six vertices (1,215 independent component-flip configurations) checked, preserving every page count:
+```js
+let checks=0,flips=0;for(let n=3;n<=6;n++){let E=[];for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)E.push([i,j]);for(let mask=0;mask<1<<E.length;mask++){let A=Array.from({length:n},()=>Array(n).fill(0));E.forEach(([i,j],k)=>{if(mask>>k&1)A[i][j]=A[j][i]=1});let C=(G,i,j)=>G[i].reduce((s,x,k)=>s+x*G[j][k],0),V=Array.from({length:n},(_,i)=>i);if(E.some(([i,j])=>A[i][j]&&C(A,i,j)!==1))continue;for(let [x,w]of E){if(!A[x][w])continue;let z=V.find(i=>A[x][i]&&A[w][i]),l=V.filter(i=>i!==z&&i!==w&&A[x][i]),r=V.filter(i=>i!==z&&i!==x&&A[w][i]);let pets=[];for(let [p,root] of [[l,x],[r,w]])for(let i of p){let j=p.find(j=>A[i][j]);if(i<j)pets.push({p:[i,j],root})}let seen=new Set,comps=[];for(let i=0;i<pets.length;i++)if(!seen.has(i)){let h=[i];seen.add(i);for(let k of h)for(let j=0;j<pets.length;j++)if(!seen.has(j)&&pets[k].p.some(a=>pets[j].p.some(b=>A[a][b]))){seen.add(j);h.push(j)}comps.push(h)}for(let f=0;f<1<<comps.length;f++){let B=A.map(a=>a.slice());for(let i=0;i<comps.length;i++)if(f>>i&1)for(let k of comps[i])for(let y of pets[k].p){let a=pets[k].root,b=a===x?w:x;B[a][y]=B[y][a]=0;B[b][y]=B[y][b]=1}if(E.some(([i,j])=>B[i][j]&&C(B,i,j)!==1)||E.reduce((s,[i,j])=>s+B[i][j]-A[i][j],0))throw Error("component");flips++}checks++}}}
+console.log({checks,flips});
+```
+
+## Three archive routes
+
+- [Moore private second-neighbor fibers and noncommuting 7-star transport](https://github.com/eliottcassidy2000/math/blob/037572256010ca52de613969235a0eb5049f2408/05-knowledge/results/paley27_moore_pollock_transport_20261209/README.md): in this cap-one grid, every row-column pair has a distinguished private witness and every row/column of witnesses is independent, rather than merely a degree count.
+- [Eight-by-eight matrix staircase seam](https://github.com/eliottcassidy2000/math/blob/037572256010ca52de613969235a0eb5049f2408/research/sudoku-64-column-tournament-tilings-eight-by-eight-seam.md): named matrix cells are physically distinct ports. Here each cell occupies one real third-color site, not an abstract binary address, with all external incidence retained.
+- [Three-cuff elliptic marked pants and Roth triangle removal](https://github.com/eliottcassidy2000/math/blob/037572256010ca52de613969235a0eb5049f2408/05-knowledge/results/weil_elliptic_marked_pants_roth_triangle_removal_20261211.md): the edge determines its third mark. The rainbow restriction uses unique pages to assign actual disjoint private-grid addresses, not an elliptic or pants identification.
+
+The remaining proof gate is a same-order maneuver on these joint private-page grids while controlling all their external pages, or a way to rule out the now much stronger simultaneous grid and component-balance requirements.
