@@ -7,7 +7,7 @@
 ## Complete collar geometry
 In a cubic triangle-free H, squares sharing a vertex share an edge. Two squares in a cluster of exactly two have exactly one common edge (if they share a two-edge path there is a third square). Such a cluster is the six-vertex ladder: edges 01,02,23,31,04,45,51. The four ports 2,3,4,5 have one remaining neighbor each. For a singleton square the four corners are ports. No additional edge can join two vertices of either cluster, since their distances are at most three and any absent edge at distance two or three creates a triangle or a further square.
 
-Record the partition of the four outside neighbor labels (all 15 partitions, ordered by first occurrence) and all edges between the distinct outside neighbors. Reject degree>3, triangles and any additional square. This is an exhaustive necessary enumeration of the induced collar. It produces four single-square and twenty double-square charts. The remaining edges from an outside neighbor are distinct stubs with unknown ends; their matching bits are NOT guessed. For homogeneous labels here, every outside port neighbor is a genuine named vertex of H; stubs are edge-sites, not hypothetical new physical vertices. Distinct stubs cannot be the same H-edge since all edges between named vertices have been recorded. Their outer endpoints may coincide, and we never use those endpoints.
+Record the partition of the four outside neighbor labels (all 15 partitions, ordered by first occurrence) and all edges between the distinct outside neighbors. Reject degree>3, triangles and any additional square touching the core (a wholly exterior square is permitted). This is an exhaustive necessary enumeration of the induced collar. It produces four single-square and twenty-one double-square charts. The remaining edges from an outside neighbor are distinct stubs with unknown ends; their matching bits are NOT guessed. For homogeneous labels here, every outside port neighbor is a genuine named vertex of H; stubs are edge-sites, not hypothetical new physical vertices. Distinct stubs cannot be the same H-edge since all edges between named vertices have been recorded. Their outer endpoints may coincide, and we never use those endpoints.
 
 Enumerate two possible matchings at each fully named edge, including spokes and all actual edges between outside neighbors. At a fully named terminal pair every high-face intersection and all potential closing connectors are read: a connector must have both endpoints named, so no outside stub can be that connector. Thus a return which is neither high nor a known low requires an extra physical adjacency, even if an omitted side has arbitrary geometry. Symmetrize that requirement at both terminals. Only count extra-neighbor capacity at the original core edges and four spokes. A duplicate low arm would exhibit a square containing that site and its two connector edges. Every square through a core edge is inside the whole cluster; there is no square through a spoke. Hence all duplicate arms at the tested sites are captured by the known matchings. If d is the multiplicity loss of the known low list, at most 1+d additional distinct neighbors are available. Unknown ordinary closing labels may consume more capacity, not create more. The stub labels used in the low lists are distinct actual edges, independent of their remote ends.
 
@@ -31,12 +31,13 @@ double square
 7    2   32768       0    0   0
 10   2   32768       0    0   0
 12   4   12288       0    0   0
+14   1   32768       0    0   0
 24   1    2048       3    3   0
 ```
 
 For the single square's I=0 row, the [cluster-active pentagon lemma](https://github.com/eliottcassidy2000/math/commit/c6e2b550c7ea28a0d2f3350a328fc79e33a04624) requires a pentagon meeting at least three cluster vertices. Such a pentagon must use a length-two path in the square and an edge between two distinct exterior neighbors (a four-vertex intersection would force a triangle or square through a spoke). It would therefore be present in the induced collar. This rules out the I=0 row, even if pentagons meeting only two core vertices exist further out.
 
-For the double square all collar graphs are excluded unconditionally. The spectacular I=24 last case identifies opposite far port pairs, giving six pentagons with four cluster vertices each. The three remaining match registers 815,1269,767 in the displayed code's order all force known low edges with four common neighbors. No assumption of independent pentagons or free choices at exterior stubs is used.
+For the double square all collar graphs are excluded unconditionally. The wholly exterior square chart (I=14) was inadvertently excluded by the initial cycle filter; retaining it adds 32,768 sewings, all failing capacity. The result is unchanged. The spectacular I=24 last case identifies opposite far port pairs, giving six pentagons with four cluster vertices each. The three remaining match registers 815,1269,767 in the displayed code's order all force known low edges with four common neighbors. No assumption of independent pentagons or free choices at exterior stubs is used.
 
 Thus the [mixed cover identity](https://github.com/eliottcassidy2000/math/commit/63d5c908268a05b5e2bac4ccb6f87e284ae10f61) now has c≤S/3 for every fully pinched component, in conjunction with I≥3c and N≤2S+5T−c. Every square overlaps another, now justified for mixed components as well. The next genuinely open cluster is a three-square union; larger clusters and partly pinched regimes remain.
 
@@ -83,7 +84,7 @@ function run(core,ports,v0,squares){
   for(let mask=0;mask<2**extra.length;mask++){
    let E=[...base,...extra.filter((_,i)=>(mask>>i)&1)],d=Array(n).fill(0);
    for(let[u,v]of E){d[u]++;d[v]++}
-   if(d.some(x=>x>3)||cycles(E,n,3).length||cycles(E,n,4).length!==squares)continue;
+   if(d.some(x=>x>3)||cycles(E,n,3).length||cycles(E,n,4).filter(P=>P.some(v=>v<v0)).length!==squares)continue;
    let I=cycles(E,n,5).reduce((s,P)=>s+P.filter(v=>v<v0).length,0);
    let m=E.length,ext=n;for(let u=v0;u<n;u++)while(d[u]<3){E.push([u,ext++]);d[u]++}
    let r=chart(E,m,base.length),z=stats[I]??={graphs:0,tries:0,cap:0,free:0,page:0,w:[]};
