@@ -1,0 +1,29 @@
+# Deterministic linear-rank Davenport compiler with every fixed-order compatible pattern
+
+22 December 2026. Extend [our deterministic pair-contact expander compiler](https://github.com/eliottcassidy2000/math/blob/dbfb7f9bf8f218e945e25797bf11d51693b04548/research/gauss-davenport-deterministic-linear-rank-expander-contact.md), Parmenides's independent deterministic pair proof, and [Erdős's randomized fixed-order compatible marking](https://github.com/eliottcassidy2000/math/blob/f778fc92d62b13bd69ee66d5040a647604f13e31/research/erdos-davenport-linear-rank-robust-intersecting-compiler.md). All credit for the indispensable arithmetic XOR gadget is Hardy/Neményi. The new part removes all sampling at arbitrary fixed order while retaining the optimal ambient rank order.
+
+## Theorem
+
+For each fixed t>=2 and every m>=t, deterministically in polynomial time construct a saturated zero-sum sequence in C4^D, D=O_t(m), length3D+m, with 2^m zero masks indexed by m independent bits, such that on any t independent messages EVERY nonzero prescribed pattern in F2^t occurs at Omega_t(m) distinct physical positions. Every compatible nonzero pattern on any dependent family of rank<=t likewise occurs. The t=2 consequences are maximal refutation of published Conjecture16 and robust actual common/exclusive supports. This is an arithmetic sequence realization, not merely a binary code with no physical auxiliary cost. No claim that constants are optimal. The number of appended sites may be enormous as t varies; t fixed is essential.
+
+## Proof
+
+Use Spielman's [1996 linear-size explicit encoder, Theorem 19](https://www.cs.yale.edu/homes/spielman/PAPERS/linearTimeIT.pdf), padding to a supported message size and then padding the output coordinates to a square size N=Theta(m). Its binary linear functionals a_i on the ORIGINAL m independent variables have the distance property: any nonzero message evaluates to 1 at >=δN addresses, for a fixed δ>0 (padding changes only a constant factor). Fix a t-dimensional subspace W of messages. Assign to each address its restriction a_i|W in W*. For any proper subspace H of W*, a nonzero vector of W annihilates H, hence >=δN addresses have restrictions outside H. There are at most 2^t types. Greedily choose a basis of W* whose t type classes S_1,...,S_t each contain >=ηN addresses, η=δ/2^t: at each step consider the span of previous types and pigeonhole outside that span.
+
+On the N addresses take the explicit torus expander from [Jimbo–Maruoka's affine constructions](https://doi.org/10.1007/BF02579322), lazify and power to symmetric stochastic transition P with nontrivial spectral norm λ<=η^t/(2(t-1)). Its walk degree D0 is constant dependent only on t and δ. Enumerate EVERY length-(t-1) directed walk (i_1,...,i_t) of this powered multigraph, retaining multiplicities as different physical addresses; there are N D0^(t-1)=O_t(m).
+
+For each fixed ordered t-tuple of type classes, the proportion of walks visiting them in order is
+
+ <1, D_(S1) P D_(S2) P ... P D_(St) 1>,
+
+where inner product is uniform on addresses and D_S is multiplication by the indicator. Replace each P by the projection J onto constants. The product becomes exactly prod_i |S_i|/N >=η^t. Telescoping the replacements incurs error at most (t-1)λ because every D_S,P,J has norm<=1 and the constant vector has norm1. Thus >=η^t/2 proportion of ALL enumerated walks encounter a basis of W*. This works simultaneously for all W without a separate union bound and without incorrectly assuming that a fixed current vertex has uniform next-type distribution.
+
+On each walk append every nonempty subset XOR of its t sampled output functionals. On the positive proportion of basis walks, each prescribed nonzero restriction in W* occurs exactly once among these XORs. Enumerate these addresses once; they make Omega_t(m) physical reads for every requested compatible pattern. If a linear output is already available, give it a fresh materialized occurrence by two additional gates: choose any known nonzero form z different from output f, graft z+f, then z+(z+f)=f. There are m>=2 independent original bits, so z always exists. If a subset XOR is zero globally, omit it; such a read is never needed for a nonzero restricted pattern. All other intermediate forms are retained. With t fixed this uses O_t(m) actual gates, not merely O_t(m) final labels. The original systematic encoder itself is also O(m) XORs.
+
+Start with m independent C4 unit atoms, graft each XOR by the seed's exact unique completion. Ambient rank D=m+4G with G=O_t(m), length4m+12G=3D+m, and zero masks remain in bijection with F2^m. The positive t=2 common pattern, or W of smaller dimension extended to t, prevents any two nonzero supports being disjoint; because masks form a linear code, it also prevents proper support containment. Thus all nonempty masks are minimal.
+
+This also guarantees linear-size exclusive witnesses for distinct nonzero pairs: prescribe patterns (1,0) and (0,1) on their independent two-space. Erasing fewer than the linear lower bound of OBSERVED indexed positions cannot destroy these properties. This is not removing physical arithmetic sequence columns, which changes the actual equations.
+
+Finally append gates on disjoint original input pairs if desired. The physical code stays intact and the independent OR correction directions supply exact optimal next-digit count ceil(m/2), by Riemann's matroid-parity theorem or directly by Boolean degree bound plus the explicit matching. This is an additional O(m) cost at fixed t.
+
+The lower order D=Omega(m) is immediate for these grafts and follows more generally for maximal intersecting binary supports from Singleton (each nonzero support has >=m coordinates since restriction to it is injective), and in saturated C4 from the repaired homogeneous length theorem. This neither asserts minimal leading constants nor solves a numbered Erdős problem.
