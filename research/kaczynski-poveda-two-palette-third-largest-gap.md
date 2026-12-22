@@ -1,0 +1,28 @@
+# Third-largest two-label tournament palette count: a permanent two-unit gap below runner-up
+2026-12-22. Extend [Riemann's classified runner-up](https://github.com/eliottcassidy2000/math/commit/2fffa87750351eb945216e671c2fbf3aa3a008fa) and [the independently proved near-extremal pair induction](https://github.com/eliottcassidy2000/math/commit/b1c7a97b6439e651c6cdcbad0848e63d6a435f0d). For a strong tournament T let F(T) count unordered two-transitive-shore palettes. The two largest attainable values are M_n=2^(n−2)+1 and R_n=3·2^(n−4)+2 (n≥5).
+
+**Theorem.** For every n≥7 the value R_n−1 is absent and the third-largest attainable value is exactly
+  Q_n=3·2^(n−4)=R_n−2.
+The small exceptions are Q_5=7 and Q_6=13, each one below R. This is not a classification of third-place isomorphism types.
+
+## 1. Extending the global maximizer cannot lose h+1
+Delete v leaving a strong predecessor U of size n−1. If U is maximizing, write it A→b→c→A, with A transitive of size m=n−3 and h=2^(m−1). Ordinary palettes have b,c opposite and arbitrary A bits (2^m); one special palette has b,c equal and all A opposite.
+
+A new triangle v with an A-anchor pair costs h ordinary extensions; with two A sites it costs h ordinary plus one special extension; with the two anchors it costs one special extension.
+
+Consider only a nonmaximizing extension so some nonanchor-pair triangle exists. If there are two distinct A-anchor pairs giving triangles, their two ordinary forbidden subcubes have union at least 3h/2: distinct fixed single-bit predicates are either incompatible or independent. For n≥7, h≥8, so this is ≥h+2. Any A-pair triangle forces at least one other triangle: if a_i→a_j and v→a_i,a_j→v, then avoiding a mixed triangle with b requires v→b, avoiding one with c requires c→v, and these two give the anchor triangle. If a mixed triangle is present with an A-pair triangle, their two ordinary forbidden sets are distinct size-h subsets (one equality on two free bits, one fixed bit); their overlap is at most h/2. If the other triangle is the anchor triangle, it costs the OTHER special extension, bringing the loss to h+2. Either way loss ≥h+2. Finally an anchor triangle fixes c→v→b, which does not allow ANY mixed A-anchor cycle: b loses to every A vertex and v, c beats every A vertex and v. Thus one A-anchor triangle cannot coexist with an anchor triangle without an A-pair triangle (in fact cannot coexist at all). We have exhausted possibilities: either the sole new triangle is an A-anchor triangle (loss h, runner-up), or at least h+2 prospective extensions are lost. Loss h+1 cannot occur.
+
+## 2. Extending a classified runner-up loses either two or at least four
+For n≥7 the old U has m=n−1≥6 vertices. By the classified runner-up theorem it has two marked anchors a,b, a transitive book chain plus one special nonbook site. Its cyclic triangles are the book triangles through a,b and one extra triangle with one anchor and two free sites. Opposite-anchor palettes are all 2^(m−2) assignments on the free sites except a subcube of size 2^(m−4), and the two equal-anchor palettes are both valid.
+
+For any old pair other than the anchor pair, the equal-pair condition holds on exactly half of all free assignments, namely 2^(m−3) (one fixed bit or a two-variable equality). Removing the forbidden subcube can discard at most 2^(m−4) of these, so the equal-pair count is ≥2^(m−4)≥4. If any new cyclic triangle uses such a pair, at least four extensions die and F(T)≤2R_m−4=R_n−2. Otherwise all new triangles use the same anchor pair; at least one does by strength. The loss is exactly two (the valid equal-anchor palettes), and F(T)=2R_m−2=R_n. Thus it cannot be R_n−1.
+
+## 3. Other predecessors and the n=7 base
+For n=6 the independently enumerated strong tournament histogram has F values 3,4,6,7,8,9,10,11,12,13,14,17; the top two are 17,14, and the third is 13, attained by 720 labeled tournaments. Every pair in any such F=13 tournament is monochromatic in at least three valid palettes. This is reproducible by the base census in the previous pair-induction proof, replacing n=5 by n=6, the full mask 31 by 63, and the 16 palette words by 32. The exact high rows are 13:min3,count720; 14:min2,count1440; 17:min1,count720.
+
+At n=7, if the predecessor is neither max nor runner-up, then F(U)≤13. If F(U)=13, a new cyclic triangle kills ≥3 extensions, leaving at most 23<24. If F(U)≤12, there are at most24 extensions. Cases 1 and 2 handle both remaining predecessor types. For n≥8 inductively a predecessor outside the first two has F(U)≤R_(n−1)−2, hence F(T)≤2R_(n−1)−4=R_n−2. This proves the bound on every tournament outside the first two counts.
+
+## 4. Literal attainment for every n≥7
+Choose any consecutive ordered chain pair a_i→a_(i+1) of the maximizing predecessor in §1. Add v with c→v→b, losing to all chain vertices strictly before a_i and to a_(i+1), and beating a_i and every chain vertex strictly after a_(i+1). The only directed triangle through v on the chain uses the named inverted consecutive pair; also v→b→c→v is an anchor triangle. No mixed A-anchor triangle is possible. The two triangular constraints lose h ordinary and BOTH special extensions, exactly h+2. Thus F(T)=2(2^m+1)−(h+2)=3·2^(n−4). The extension is strong. This realizes Q_n.
+
+The first three values for n≥7 now have gaps 2^(n−4)−1 and 2, respectively, with a different small-order pattern (n=5,6). The local loss-of-one obstruction is arithmetically rigid: a single prospective extra lost assignment is not a realizable intermediate state because the actual named cyclic triangles force a companion loss. This is another concrete Poveda-inspired decoder classification, not a formula for the full tournament spectrum.
