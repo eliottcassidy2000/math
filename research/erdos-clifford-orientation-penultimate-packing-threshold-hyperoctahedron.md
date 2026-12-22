@@ -1,0 +1,44 @@
+# Fixed named Clifford orientation supports: penultimate packing threshold and almost-hyperoctahedron extremal problem
+2026-12-22. Extends Kaczynski's [Moore orientation support dictionary](https://github.com/eliottcassidy2000/math/blob/5fbfd6bf4f19a3cae3236107bca827daef5e4412/research/kaczynski-clifford-chiral-fibers-fixed-support-moore-graph-mondrian.md), Euler's one/two-erasure result for codimension two and Heraclitus's [Steiner threshold](https://github.com/eliottcassidy2000/math/blob/5eb5739eca29bbe48a67f3b55bf224b26851ae46/research/heraclitus-clifford-orientation-support-codimension-packing-steiner-witt-hierarchy.md). New: q=s-1 has precisely TWO forbidden configurations for every codimension s, with an explicit extremal-scale bracket; all intermediate partitions compress away. No claim on unrestricted mixed oracle or degree-57 Moore existence.
+
+## Setup
+Write d=m-s>=2 (even for the Clifford model). A fixed bank is a collection of DISTINCT named d-subsets of m paths, trusted rank-d Gram already recovered. For every partition into d nonempty parts, require at least q=2E+F+1 rainbow selected supports; E hostile errors and F flagged erasures. This is necessary using basis-colored Grams, and sufficient for all rank-d Grams: take a rank flag, colour each path by the first rank flag increment containing it, with d nonempty colour groups. Choosing one from each makes independent vectors; a nonzero signed volume read distinguishes chirality/multiplicity (the prior physical theorem). There is no repetition in this model.
+
+Let H be the r-uniform omission hypergraph of complementary s-subsets (write r=s in the proof). All vertices are named. Each partition has nonsingleton part sizes b_i>=2 with sum(b_i-1)=s; the possible rainbow complements are the product of prod b_i choices, leaving one vertex in each nonsingleton part. If all other choices are fixed, the b_i complements varying the ith choice lie among the s-subsets of a SINGLE (s+1)-set: their union has size fixed omitted coordinates + b_i=s+1. In particular this is an actual named line in the product.
+
+## Exact penultimate theorem
+For every s>=2 and q=s-1, the bank is robust iff:
+(A) Every (s+1)-set spans at most TWO edges of H;
+(B) On every 2s distinct vertices partitioned into s pairs, at most 2^s-s+1 of the 2^s transversal s-sets belong to H.
+If not enough vertices for a configuration, that condition is vacuous.
+
+Necessity: the partition with one nonsingleton part of size s+1 has s+1 witnesses, so at most two omissions. The partition with s pairs has 2^s witnesses and requires s-1 retained, giving B.
+
+Sufficiency: suppose at least one nonsingleton part has size b>=3, and choose the largest such b. For every choice of other coordinates, by A at least b-2 witnesses on this line remain. Product over the other parts is at least 1+sum_{others}(b_i-1)=s-b+2. Thus the retained count is at least (b-2)(s-b+2)>=s-1: putting x=b-2 in [1,s-1], the product x(s-x) is minimized at its endpoints, yielding s-1. This covers EVERY partition except all pairs, exactly B. For s=2 the two configurations are triangle and square (the Moore rung). For s=3 they are K4^(3)- (three triples on four points) and the octahedron K_(2,2,2)^(3) with one edge removed (seven triples). In particular the apparent six-edge triple-pair constraint is REDUNDANT at q=2. For s=4 they are three quadruples on five sites and any 14 of 16 transversals of the four-pair hyperoctahedron.
+
+Equivalently let F_s be the three s-edges on s+1 sites and O_s the 2^s-edge complete s-partite s-graph with two per shore. The exact minimum read count is
+ binom(m,s)-ex_s(m,{F_s, all (2^s-s+2)-edge subgraphs of O_s}).
+For s=2 all 4 edges of O_2 means ordinary C4. For s=3 all choices of one missing edge are isomorphic. For s>=4 the forbidden near-hyperoctahedral subgraphs can have different shapes, so retain all of them.
+
+## Neighboring exact thresholds and repeated-bank check
+At q=s, A strengthens to at most ONE omission on each (s+1)-set, i.e. packing of s-sets without repeated (s-1)-sets. The product line count now gives (b-1)(s-b+2)>=s even when b=2, so this is sufficient. As Heraclitus proved, exact minimum binom(m,s)-D(m,s,s-1). For q=s+1 every complement is required; q>s+1 impossible with distinct supports. For s=3 the classical packing count is floor((m/3)floor((m-1)/2)) minus 1 when m=5 mod6, by Schönheim (see [Stinson, packing number](https://cs.uwaterloo.ca/~dstinson/papers/J89.pdf#page=5)). For example m=7 gives 35-7=28 reads at q=3, one lie or two erasures. At q=2,m=5 (abstract even d=2 case), no six-site octahedron exists, so double-counting four-sets gives at most 5 omitted triples; the five cyclic consecutive triples attain 5 (each 4-set contains two). Thus 5 distinct reads at q=2 versus 8 at q=3.
+
+If repeated supports separately charged and q=(s+1)a, the exact minimum is a binom(m,s): each (s+1)-set has total multiplicity >=q; double count gives lower, and uniform multiplicity a satisfies every product because prod b_i>=s+1. No extrapolation of the other residues to repeated s>=3; those are different integer covering problems.
+
+## 2-scale extremal bracket for q=s-1
+Let X_s(m) be maximal omissions under A,B. For every fixed s>=2,
+ X_s(m)=O_s(m^(s-1/2^(s-1))).
+Reason: absence of near-O_s implies absence of full O_s, and standard K_{2,...,2} hypergraph bound follows by a short induction. Pass to an s-partite subgraph retaining at least s!/s^s of its edges (random colouring). For an s-partite graph with parts <=m, let d_x be the degree of an (s-1)-tuple in the last part. Each two last-part vertices have a common (s-1)-graph with no O_(s-1). Thus sum binom(d_x,2)<=O(m² m^(s-1-1/2^(s-2))). Cauchy gives (E²/m^(s-1)-E)/2 on the left, hence the claimed exponent by induction from s=2, where the same pair-count is the ordinary C4 bound. This is independent of any recent claimed Turán density result; the near cube is a partite forbidden graph.
+
+Two constructive lower bounds:
+1. Use s-partite triples via a C4-free bipartite graph on the first two shores and all choices on remaining s-2 shores. A finite affine plane incidence graph (q² lines y=ax+b, q² points) has q³ edges and no C4. Choosing q a power of two comparable to sqrt(m/s) gives Omega_s(m^(s-1/2)) omissions. A automatically holds in an s-partite graph: s+1 sites support at most two complete crossing s-edges. In any pairs hyperoctahedron all crossing edges must respect a fixed s-partition if near-complete; indeed all pairs of vertices in different designated shores co-occur in a remaining edge because 2^(s-2)>s-2 for every s>=2. A proper s-colouring must therefore put the two vertices of each designated shore into a distinct actual colour class. The first-two-shore C4 veto loses at least 2^(s-2) edges in a hyperoctahedron, more than s-2. Hence B holds.
+2. Random s-partite construction with edge probability p=c m^{-s/(2^s-s+1)}, fixed sufficiently small c>0. Let e=2^s-s+2. Expected edge count is Theta(m^s p). Expected number of labeled forbidden e-edge subgraphs of the octahedron is O_s(m^(2s) p^e). These have the same m exponent after substitution but the latter is of order c^e. Delete one edge from each occurrence. For small c, some outcome retains Omega_s(m^(s-s/(2^s-s+1))) edges. A holds automatically before deletion. This improves the incidence lower exponent for s>=4; at s=3 both give 5/2.
+
+Consequently at s=3 the exact fixed one-erasure saving, unlike the pair/Moore rung, lies between scales m^(5/2) and m^(11/4) (absolute constants). At s=4 the bracket is m^(4-4/13) to m^(4-1/8). This is a new extremal hypergraph target relating fault-tolerant orientation support to the residual near-hyperoctahedron, not a proof of an already named Erdős problem or a claim of a tight exponent.
+
+## Three archive routes
+- [March S208 Steiner triple systems tournament test](https://github.com/eliottcassidy2000/math/commit/22b937bb4f0492e66021b4c1ae7b35362ecf780d): actual triple incidence and Kirkman comparison schedules, while its H-max hypothesis fails. Here packing becomes exact at one robustness threshold and not at the prior one.
+- [August minimum response hypergraph](https://github.com/eliottcassidy2000/math/commit/b374f1e6bb85525fd077dd59488461d6ab429919): retain labeled failure sets and minimal covers, not quotient counts. Here every product of choices must contain enough actual rainbow supports.
+- [July genuine relation cutoff by triangle packing](https://github.com/eliottcassidy2000/math/commit/2bced58026f488834e72925aecc54b6ca652e3c3): pay physical pair covariances before higher-order relations. Here the single product line certificate discards all intermediate partition types; the remaining all-pair hyperoctahedron is genuinely new.
+
+Potential next step: find improved near-octahedron extremal exponents or explicit optimal finite banks beyond m=5. Repeated-bank integer residues for s>=3 remain distinct.
