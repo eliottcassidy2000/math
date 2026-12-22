@@ -8,7 +8,7 @@ A middle outside link is either z joined to Y0,Y1 and two of its three X ports, 
 
 Each wing's high link is the single edge uv. The eight hostile page-cap-four charts with this high link have outside ports precisely the three X, three X', and one extra center z_a (respectively z_b). The center meets two of X and two of X'; edges not incident to the center join X to X', and are possible only through one of the two omitted center ports (triangle-freeness). The physical cross-edge pattern and its frozen colors are shared between the two wings. Their center-port choices and star-edge colors can be tested independently even when the actual centers coincide: this is an upper relaxation of possible outside frozen inputs.
 
-These local descriptions follow from the [nine-site atlas](https://github.com/eliottcassidy2000/math/blob/8c22151a903336b235e9d146393eb674f7cd211b/research/shannon-erdos151-nine-site-six-frozen-cores-and-movable-banks.md). The following replay does not assume the list of eight wing charts: it constructs all 288 labeled possible wing collars of the stated form and applies the exact hostile-link test, retaining 216 collars and 126 cross-edge patterns. The degree counts and the outside pattern of the two P3 charts are verified in the preceding wheel note.
+These local descriptions follow from the [nine-site atlas](https://github.com/eliottcassidy2000/math/blob/8c22151a903336b235e9d146393eb674f7cd211b/research/shannon-erdos151-nine-site-six-frozen-cores-and-movable-banks.md). The following replay does not assume the list of eight wing charts: it constructs all 288 labeled possible wing collars of the stated form and rejects any additional high vertex among the six shared ports (which would enlarge the all-four-page component) and applies the exact hostile-link test, retaining 216 collars and 126 cross-edge patterns. The degree counts and the outside pattern of the two P3 charts are verified in the preceding wheel note.
 
 ## First analytic repair
 Delete all four diamond vertices and color by minimality. If one middle chart is good, choose its free t opposite the other middle bit. If both are bad with differing frozen extra colors, their bits already differ. Color all middle arm spokes 1−t_u,1−t_v and their center spokes t_u,t_v. Give edges from either middle to either wing that middle bit. All triangles involving an internal high edge with an external X or X' are automatically safe because its middle spoke is the opposite of that internal edge. All triangles involving uv and the common Y are safe because the two middle bits differ. The inside faces have different middle-to-wing colors. Each wing can independently extend to its exterior because its outside link is triangle-free on seven vertices, hence universally extensible. Done.
@@ -43,7 +43,7 @@ for(let xm=0;xm<3;xm++)for(let ym=0;ym<3;ym++){
   let E=[[7,8]];for(let i=0;i<3;i++)E.push([i,7],[i+3,8]);
   for(let i=0;i<6;i++)if(z>>i&1)E.push([i,6]);
   for(let i=0;i<3;i++)for(let j=0;j<3;j++)if(c>>(3*i+j)&1)E.push([i,j+3]);
-  if(!badlink(E))continue;nCharts++;(groups[c]??=[]).push(z)
+  if(Array.from({length:6},(_,i)=>E.filter(e=>e.includes(i)).length).some(d=>d>3)||!badlink(E))continue;nCharts++;(groups[c]??=[]).push(z)
  }}
 if(nCharts!==216||Object.keys(groups).length!==126)throw Error('chart count');
 function centers(port){let center=[];
