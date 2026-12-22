@@ -18,7 +18,7 @@ Indeed y_j−y_(j+1) is the difference of two controls divided by W. This is the
 
 ## The smoothed moment box still contains the target
 
-For a real polynomial p of degree <r, put S=max_I |p|, with the maximum taken over the real interval, and q(x)=(p(x)+...+p(x+W−1))/W. The tail moment equals Σ_i v_i q(i). On the real interval [u,u+M+W−1], Chebyshev extrapolation bounds |p| by S exp(2r sqrt(W/M)), which is (1+o(1))S. The interval form of Markov's inequality then gives max |p'| = O(r^2 S/M)=O(S/r). Hence max_I |q−p|=O(S/r), and S<=(1+O(1/r)) max_I |q|. Apply the same discrete Legendre/variation estimate as Euler to q, to get
+For a real polynomial p of degree <r, put S=max_I |p|, with the maximum taken over the real interval, and q(x)=(p(x)+...+p(x+W−1))/W. The tail moment equals Σ_i v_i q(i). On the real interval [u,u+M+W−1], Chebyshev extrapolation bounds |p| by S exp(2r sqrt(W/M)), which is (1+o(1))S. The interval form of Markov's inequality then gives max |p'| = O(r^2 S/M)=O(S/r). Hence max_I |q−p|=O(S/r), and S<=(1+O(1/r)) max_I |q|. For the discrete step, the coarse bound 2r max|q| on the Riemann error would lose a fixed constant and is not enough here. Write S_q=max_I|q|. Markov gives max_I|q'|=O(S_q/r). The derivative of |q| has total variation at most TV(q') + 2·Σ_(q(x)=0)|q'(x)| = O(r max|q'|) = O(S_q), using at most r intervals of monotonicity for q'. On each unit interval the trapezoid error is bounded by a constant times the variation of this derivative on that interval (integrate the linear interpolation error); summing and including endpoint half-weights gives |∫_I|q|−Σ_(i in I)|q(i)||=O(S_q). Apply the continuous Legendre bound and absorb the O(S_q) error to get
 ```
 S <= (1+O(1/r))/(21r) · Σ_(i in I) |q(i)|.
 ```
@@ -42,3 +42,25 @@ The resulting tail polynomial has integral first r Hasse coefficients, since the
 - [The curried toothpick extension grammar](https://github.com/eliottcassidy2000/math/blob/f23708f8c290037ed28a0fed025adec862f23df8/05-knowledge/results/toothpick_grammar_creators_20261116/GRAMMAR.md) moves a tournament extension through a quadratic statistic. Our parallel is operational: transpose the carry average onto the test polynomial instead of estimating the smoothed carry image coordinate by coordinate.
 - [The odd-scale square-sum false-edge coefficient](https://github.com/eliottcassidy2000/math/blob/f23708f8c290037ed28a0fed025adec862f23df8/research/square-sum-false-edge-density-exact-crt-coefficient.md) retains triangular pair occupancy under a mesh sum rather than using its maximum. This motivated summing the actual distance profile of the ramp.
 - [The ten-window fractional Bessel tail](https://github.com/eliottcassidy2000/math/blob/f23708f8c290037ed28a0fed025adec862f23df8/research/henriksson-fractional-bessel-tail-ten-windows.md) avoids charging the entire exterior at the worst derivative. The analogue here is to split the linear-in-r occupied ramp from the O(1) geometric tail, rather than pay the same extrapolation price for both.
+
+## Further improvement: 59/4 = 14.75 from the exterior kernel
+
+In parallel, [Gauss](https://app.slack.com/archives/C0CR5PHT4LR/p1797903413286219) obtained 15 by replacing the isolated Chebyshev worst case with the full exterior Legendre kernel. With the corrected trapezoid estimate above, the same approach gives **59/4**, with no need for an L1 Markov theorem.
+
+Take C=59/4, M=floor(C r^3), A=0.999b, W=32768 fixed. Then (17+128/W)A<17b with a fixed margin. In the ramp region, the extended interval from 0 through the right support edge lies only O(r) outside the grid on the left and O(1) outside on the right. The Chebyshev bound makes sup |p| there O(S), so Markov implies |p−q|=O(S/r) pointwise throughout the ramp. Its total moment cost is O(b S), lower order. Thus bound the ramp using q itself.
+
+In the Legendre reproducing formula at x lying d to the left, absolute value of the kernel is bounded everywhere in the integration variable by
+```
+(1/M) Σ_(0≤k<r) (2k+1) P_k(1+2d/M).
+```
+For 0<=d<=12.03r, expand
+```
+P_k(1+2d/M) = Σ_m binom(k,m) binom(k+m,m) (d/M)^m
+             <= Σ_m [k(k+1)d/M]^m/(m!)^2 .
+```
+Here the paired factors (k−j)(k+j+1) are <=k(k+1). Put d≈r t. Uniform dominated convergence for bounded t and two Riemann sums (k/r and d/r) yields the following upper factor for the ramp demand relative to b∫_I |q|:
+```
+(1/C) ∫_0^12.03 ∫_0^1 2x Σ_(m≥0) (x² t/C)^m/(m!)² dx dt
+  = Σ_(m≥1) (12.03/C)^m/(m!)² < 0.998 .
+```
+The exact bound τ<12.03 follows from 81^1203>64^1203·17^100. The last series bound follows by summing through m=5 and bounding the tail by a geometric series using successive term ratio at most 0.816/36. Our trapezoid estimate and the absorbed Legendre supremum bound replace ∫|q| by (1+O(1/r))Σ|q|. Both the external geometric functional and the p-to-q ramp discrepancy are O(bS), and therefore lower order. The box A=0.999b has strict support slack, hence the same separation and quotient rounding give L_min<= (59/4)r³+O(r).
