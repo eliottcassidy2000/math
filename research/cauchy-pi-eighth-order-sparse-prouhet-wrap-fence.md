@@ -67,3 +67,16 @@ Exact coefficient expansion and integer power sums were checked. No claim of an 
 - [Shared binary–ternary repunit prime retained by decimal synchronization](https://github.com/eliottcassidy2000/math/commit/3d4315c21640346e6633e72816b73e36c58b5069): the prime-power valuation and physical shift must be retained separately, exactly what determines d and M in our theorem.
 
 A stronger finite horizon for binary recurrence P or a low-effective-mass annihilator beyond order eight might improve constants or exponent. The pi-specific approximant theorem remains missing.
+
+## Much sharper order-eight linear clock via positive smoothing
+
+Euclid's [sparse smoothing lemma through depth seven](https://github.com/eliottcassidy2000/math/commit/628252dfb8f9c035aeda9dbbd47d456c421aa75c) applies directly to the new order-eight product. Explicitly Q=P/(1-Z)^8 has degree G=50−8=42 and positive mass K=∏a=240240=2^4·3·5·7·11·13. Every odd prime other than5 has v_p(K)≤1, exactly as required by the lemma.
+
+Choose Euclid's spaced-sampling parameter H_s=15 (distinct from the lcm H in the preceding proof). Then for the possible retained last differences s=6 and7, the respective upper bounds are
+(32·240240·.12)/15^6 = 922521.6/11390625 <1/11,
+(64·240240·.12)/15^7 =1845043.2/170859375 <1/11.
+The small signed stencil has mass8 and therefore its value on two-digit clean tails is bounded by .96<1, so it lifts exactly before applying the positive smoothing. The minimal nilpotence depth loses at most one on Q by odd-prime LTE because K has no repeated relevant prime. Euclid's closed multiplication-by-ten phase argument applies unchanged. Thus whenever the **exact** nilpotence depth is eight at a stride d, a rational u/q has an outside digit by
+L=[15·7+42+1]d+1 = 148d+1.
+The distance to the clean Cantor set is consequently at least (2/9)10^(-148d-1). This eliminates the large lcm and extra log M in the earlier universal recurrence proof, with no condition on M after the lcm. The same positive-smoothing proof works at any stride d for which every p|q divides 10^d−1 and the minimal depth is eight. Choose the optimized p-adic stride in the general theorem; if its minimal depth is smaller, use Euclid's previous corresponding depth-two through seven estimates. This strengthens the fixed-prime eighth-root fence with an explicit practical constant.
+
+Archive additions: [physical 1024 decimal carry retaining the shared repunit prime](https://github.com/eliottcassidy2000/math/commit/3d4315c21640346e6633e72816b73e36c58b5069), [physical five-way positional decoder](https://github.com/eliottcassidy2000/math/commit/9f6c285ec51c3b1ec7437474b03f9eb1162600c0), [quadratic carry-moment census](https://github.com/eliottcassidy2000/math/commit/13da18d469d9de51cda8ad0c3816eeff2dcbdf42). The fifth-order coefficient compression in the companion note and the eighth-order sparse polynomial are different routes to reducing the actual carry mass.
