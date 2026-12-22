@@ -63,4 +63,28 @@ The remaining singleton witnesses are in Fermat's linked note, which supplies bo
 - [Keller simplex null moments THM-3303](https://github.com/eliottcassidy2000/math/blob/fd54a559dd4ee85d43db743d515bfed899dee28e/01-canon/theorems/THM-3303-keller-simplex-null-moments-force-a-boundary-collision.md): retain a boundary-incidence passport alongside sheet multiplicity. Here the contracted endpoint vertex requires a separate opposite-apex witness; the ten individual interior witnesses alone do not settle its cut.
 - [Erdos-592 seam arity THM-521](https://github.com/eliottcassidy2000/math/blob/fd54a559dd4ee85d43db743d515bfed899dee28e/01-canon/theorems/THM-521-seam-arity-law.md): gap sums compose through shared endpoints. The two outer changes here sum to zero but their absolute-difference apex does not cancel. This is a concrete distinction between diagonal closure and the full higher-order read.
 
-For arbitrary positive tapes the contracted graph distance can be proved for every cut using Fermat's open-chamber perturbation (only perturb heights vanishing on endpoints). On actual primes the lower bound is established here for L=5,11. This is not a prime-2 leading-wall proof. The next issue is how to supply a reliable total span and the selected interval heights from coarser arithmetic data; the exact quotient tells us that purchasing a fault-protected span costs more than the single read saved unless it was genuinely available.
+For arbitrary positive tapes the contracted graph distance can be proved for every cut using Fermat's open-chamber perturbation (only perturb heights vanishing on endpoints). On actual primes the lower bound is established here for L=5,11. This is not a prime-2 leading-wall proof. The next issue is how to supply a reliable total span and the selected interval heights from coarser arithmetic data; the exact quotient distinguishes the cost of supplying that reliable span from the one read saved once it is available.
+
+## Second checkpoint: maximum read length TWO is sharp for every odd L>=5
+
+Hardy's independently verified [11-gap free-span cut](https://github.com/eliottcassidy2000/math/blob/bcaa26a7bd5c8149b540f9ca824905b44741000b/research/hardy-gilbreath-eleven-gap-free-span-exact-17-bank.md) gives a second actual-prime pair (span156). The following construction improves the span ceiling of both 8 and 17 and works uniformly.
+
+On the line of L+1 sites, take all edges of lengths1 and2. Delete (0,2) and the disjoint adjacent edges (3,4),(5,6),...,(L-4,L-3). Identify endpoints0 and L by the reliable span; there are exactly (3L+1)/2 retained edges. Length2 edges form two disjoint paths: 2,4,...,L-1 and 1,3,...,L-2,0. Length1 edges cross between these two paths. Every site has at least one cross edge, each of the four path endpoints has two, and the four endpoints are all in one connected cross-edge component (2-1-0-(L-1)). 
+
+Proof of 3-edge-connectivity: if both paths split and any cross edge crosses a cut, the cut has at least three edges. If both split with no crossing cross edge, all four endpoints have the same cut side, so each split path crosses at least twice. If just one path splits, the unsplit path has one color; every opposite-colored vertex on the split path contributes at least one crossing cross edge. If there are >=2 such vertices, at least three edges cross including a path edge. If there is exactly one, it either has two path neighbors or is an endpoint with two cross edges, again giving >=3. If neither splits, a nontrivial cut has the two paths oppositely colored and all cross edges cross (at least three). This exhausts cuts. A length1-only bank cannot protect a singleton against one lie: it has degree<=2 even after endpoint contraction. Therefore max length2 is sharp on the actual 5 and11 cases. For arbitrary odd lengths this is an all-order construction; prime necessity beyond these two is not yet established.
+
+Exhaustive replay through L=15:
+```js
+for(let L=5;L<=15;L+=2){
+ const E=[];
+ for(let i=0;i<L;i++)for(let j=i+1;j<=Math.min(L,i+2);j++){
+  if(i===0&&j===2)continue;
+  if(i>=3 && i<=L-4 && i%2===1 && j===i+1)continue;
+  E.push([i,j]);
+ }
+ let m=Infinity;
+ for(let s=2;s<1<<L;s+=2)
+  m=Math.min(m,E.filter(([i,j])=>((s>>i)^(s>>j))&1).length);
+ if(m!==3||E.length!==Math.ceil(3*L/2))throw Error(L);
+}
+```
