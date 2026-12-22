@@ -86,3 +86,27 @@ We have not shown arbitrary repaired carries are cyclotomic or have sufficiently
 - [December isothermal net with three pressure periods](https://github.com/eliottcassidy2000/math/commit/55323e9ec797480056f27359de1d94a88b983b16): local reassociation can commute while a global loop still carries nonzero periods. Here legal swaps and even their local cyclotomic factor identities do not discharge the global denominator; the resultant measures precisely the unpaid global arithmetic constraint.
 
 The source has been read-only throughout. There is no claimed proof of Collatz or Gilbreath.
+
+## 4. Sharp all-clock base and noncyclotomic low-Mahler exclusion
+
+The same certificate yields the exact minimum of D^(1/q) over the stated coprime clocks q>=6: it is 5077565^(1/17), uniquely attained at (p,q)=(27,17). Indeed strengthen the trial assumption to D<=3^(5q/6). Then lambda<=3^(-q/6). The Matveev inequality rules out q>=10^12 since q/6>2^32 log(2eq) there; the preceding certified approximant rules out 250<=q<10^12 since 3^41>4Q. For 6<=q<250, the following exact replay checks the *least coprime* p with positive D, even allowing p>=2q; larger p only increases D. The only failure of D>3^(5q/6) is (27,17), D=5077565. Its root is strictly less than 3^(5/6), so the minimum is unique.
+
+```js
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+let fail=[];
+for(let q=6n;q<250n;q++){
+  let V=3n**q,W=1n,p=0n;
+  while(W<=V){W*=2n;p++;}
+  while(gcd(p,q)!==1n){W*=2n;p++;}
+  let D=W-V;
+  if(D**6n<=3n**(5n*q))fail.push([p,q,D].join());
+}
+if(fail.join(";")!=="27,17,5077565" ||
+   3n**41n<=4n*5409303924479n)throw Error("sharp base");
+```
+
+Combining with the resultant bound gives a uniform exclusion even for **noncyclotomic** monic repair polynomials of degree d<=q/2 whenever
+
+    M(P) <= 5077565^(1/17)/sqrt(3) = 1.4318241911...
+
+The inequality is strict at the only equality clock because q=17 is odd, hence d<q/2. At every other clock D^(1/q)>3^(5/6). Thus any low-degree repair with Mahler measure at or below the plastic constant (root of X^3-X-1), or the golden-family smallest measures below this threshold, is excluded if it really occurs as the marked repair polynomial. We do not assert such a polynomial can be realized by legal prefix edits, nor that all legal edits obey this measure bound. This improves factor-layer exclusion to a genuinely archimedean restriction on noncyclotomic repairs.
