@@ -23,7 +23,7 @@ S3 = (3^(n-2) + (-1)^(n-2))/2.
 ```
 Each of the two incident triangles where s_0 is minority needs one added flip; flip its rim, which belongs only to that triangle. The other edges in these two triangles are disjoint, so this is optimal. For each neighboring spoke bit, there is exactly one admissible incident rim choice not making s_0 minority; there is an extra minority choice only when that neighbor is 1. Counting the two boundary choices with the intervening M^(n-2) gives the formula.
 
-Hence for uniform wheel colorings conditioned on the root edge, the limiting rim minimum-cost probabilities are (2/3,8/27,1/27), while spoke probabilities are (4/9,4/9,1/9). The occurrence of 27 is a literal three-state transfer of three residual steps, rather than a proof that Collatz's 27 or the degree-two Moore family behaves the same way.
+Hence for uniform wheel colorings conditioned on the root edge, the limiting rim minimum-cost probabilities are (2/3,8/27,1/27), while spoke probabilities are (4/9,4/9,1/9). The occurrence of 27 is a literal threefold branching factor over three residual steps of a two-state transfer, rather than a proof that Collatz's 27 or the degree-two Moore family behaves the same way.
 
 ## 2. Actual collar consequence, beyond ear completion
 
