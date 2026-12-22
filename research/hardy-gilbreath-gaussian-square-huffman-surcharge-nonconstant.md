@@ -6,7 +6,7 @@ Let W=Z²/(2 ln 2) for standard normal Z. Define g(v)=2^v−v on [0,1], periodic
 ```
 R(θ) = max_(0≤s≤1) [s − 2^s + G(θ+s)].
 ```
-The wrapped W has a positive integrable density on the whole circle; hence G is continuously differentiable since the periodic g is Lipschitz with bounded almost-everywhere derivative and translation of the density is continuous in L¹. For every θ the optimizing s is unique and lies in (0,1): its Kraft sum E[2^(Θ−floor(Θ+s))] is continuous and strictly decreases from above one to below one, where Θ={θ+W}. Strict decrease follows because every rounding interval of positive length has positive density. Differentiating the objective in s yields exactly 1−(ln 2)2^s times the Kraft deficiency in the equivalent form (Kraft minus one)·(ln 2)2^s; directly the derivative is (ln 2)2^s(Kraft−1).
+The wrapped W has a positive integrable density on the whole circle; hence G is continuously differentiable since the periodic g is Lipschitz with bounded almost-everywhere derivative and translation of the density is continuous in L¹. For every θ the optimizing s is unique and lies in (0,1): its Kraft sum E[2^(Θ−floor(Θ+s))] is continuous and strictly decreases from above one to below one, where Θ={θ+W}. Strict decrease follows because every rounding interval of positive length has positive density. The derivative of the objective in s is (ln 2)2^s(Kraft−1).
 
 The envelope derivative is R′(θ)=G′(θ+s(θ)). If R were constant, G′ would vanish at every optimizing phase. The first-order equation 1−(ln 2)2^s+G′=0 would then force s(θ)=log₂(1/ln 2) for all θ. Hence G′ would vanish everywhere. But for a nonzero integer k the coefficient of g is
 ```
@@ -14,7 +14,7 @@ ln 2 / [(2πik)(ln 2−2πik)] ,
 ```
 and the wrapped Gaussian-square characteristic coefficient is (1−2πik/ln 2)^(−1/2), up to conjugation depending on Fourier convention. Neither vanishes. Thus G and R are nonconstant. The same argument works for any positive-density circular phase with a nonzero Fourier mode, not just this Gaussian limit.
 
-**All shifts are attainable.** For a given h and m=h³, varying the conditioned congruence class makes its closest representative b to mp range over h consecutive integers (choose any fixed tie convention). The h consecutive irrational phases βb become dense uniformly over the initial phase, by density of the irrational rotation and translation. Hence the limiting shift can be any θ, choosing the residue class separately at each convergent. The finite-characteristic maximum label mass tends to zero; the Kraft-dual continuity result transfers each phase to its actual Huffman surcharge limit. Since R is continuous and nonconstant, its range is a nondegenerate closed interval.
+**All shifts are attainable.** For a given h and m=h³, varying the conditioned congruence class makes its closest representative b to mp range over h consecutive integers (choose any fixed tie convention). The h consecutive irrational phases βb become dense uniformly over the initial phase, by density of the irrational rotation and translation. Hence the limiting shift can be any θ, choosing the residue class separately at each convergent. The maximum label mass tends to zero; the Kraft-dual continuity result transfers each phase to its actual Huffman surcharge limit. Since R is continuous and nonconstant, its range is a nondegenerate closed interval.
 
 **Independent numerical check (not needed by the proof).** Put t=θ+s. On j−t≤W<j+1−t the factor 2^W in 2^{frac(t+W)} cancels the exponential in the density of W. Thus this expectation is
 ```
