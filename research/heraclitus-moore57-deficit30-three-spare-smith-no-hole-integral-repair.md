@@ -1,0 +1,35 @@
+# Deficit 30: three-spare Smith compiler and integral repair
+2026-12-22. Continues the team's just-completed r=29 near-Moore theorem, not an existence decision. Assume maximum degree q=57, n=3250, total degree deficit T=60. Kaczynski's degree cap through31 supplies this at deficit30. D lows (k<=60), R full vertices, B=A[D,R], H missing-distance matrix. 
+**Theorem.** If every low has a full neighbor, the cokernel of B is trivial or one C2. A nonzero binary kernel excludes ALL full-full holes. If H[R,R]=0, the graph completes uniquely to Moore by actual edge additions. Every low has a full neighbor automatically if k<=58. Consequently every r30 near graph with k<=56 completes (full-full holes excluded by the q>k covering argument), and for k=57 or58 noncompletion requires actual full-full holes and integral surjectivity of B. k=59,60 zero rows and full-full holes are the remaining separate obstructions.
+
+Use the definitions, exact defect identities, and rational block calculation in [our r29 compiler](https://github.com/eliottcassidy2000/math/commit/0364656193825d6e2c0467ac42679cf55bf879c0). Now e_i=k−1−deg(i)<=T−q=3, so every prior pair ledger has at most three spares instead of one.
+
+## 1. Full-neighbor test and real rank
+Write f_i=|N(i)∩R|, c_i=k−1−d_D(i)=e_i+f_i. The same low-row hole count gives (q−1)δ_i+T <=(q+1)c_i. If f_i=0 this becomes
+ 56δ_i+60 <=58(k−58+δ_i), hence δ_i>=30−29(k−58).
+For k<=57 this requires δ>=59, impossible. For k=58 it requires δ>=30, but δ<=T−(k−1)=3. Thus f_i>0 for every low if k<=58. Assume positive f_i for the rest.
+
+For a nonzero real relation on B, the positive and negative supports both occur and each has size <=6: the i-th same-sign induced degree is at least that shore size minus 1 minus e_i, hence >=a−4, and a>=7 violates girth-five Moore counting a>=1+(a−4)^2. Every support low has no private full neighbor, so δ_i>=q−k+1, and two such vertices imply k>=2q−T=54. The zero set then has size >=k−12>=42. Each support low touches all but <=3 zeros by the signed witness budget; two would share >=36 common neighbors, impossible. Thus B full row rank over Q.
+
+## 2. Exact Smith exponent
+For rational r with B^T r integral, noninteger support S has at least two members (f_i>0), every support low has no private port, k>=54, and each S member has at least |D\S|−3 low neighbors outside S. Two support members share at least |D\S|−6 zeros; no-square gives |D\S|<=7, hence s>=k−7>=47.
+
+Each ordinary full port involving S must have at least two support owners. Counting distinct pairs, sum over full neighbors of i of (m_x−2)<=3 where m_x counts S owners, with the unused-pair count also drawing on these same three spares. In particular m_x<=5. Define graph P on S by a two-owner full port. Each i has at most SIX P-nonneighbors that are not actual low-adjacent: a port m>=3 consumes m−2 spare charges but contributes m−1 non-pair partners, at most twice the cost; each unused pair costs one. P has at most one vertex outside its giant component. Indeed any partition of its components into sizes >=2 and >=14 would force two vertices on the first side to share >=14−12=2 G-neighbors on the second, impossible; such a partition exists for s>=47 unless one component has size s or s−1. The giant component cannot be bipartite because one shore has at least 23 vertices; two there share >=23−2−12 low neighbors. Thus its odd cycle and r_i+r_j=0 mod1 along P force all giant-component residues to be 1/2. If there is an isolated fractional residue, its nonempty full-neighborhood equation has only other half-integer or integral entries, so it too must equal 1/2 modulo Z. Exponent of cokernel divides2.
+
+Likewise any nonzero binary left kernel has support omitting <=7 positions. Two distinct such vectors XOR to a support of size <=14, impossible by the >=47 bound. Hence precisely at most one factor2, all others 1. This does not assume any private coordinate columns.
+
+## 3. Binary torsion removes full-full holes
+With binary support S, every full column has 0,2 or4 S owners (even and <=5), so full vertex x has at most 4+(k−s)<=11 low neighbors. If x has a full-full hole, every actual neighbor must be covered by a low closed star. The <=7 outside-S stars cover at most7 ports; any full port meeting S counts at least two S stars, any low port at least one. Thus incidences of S stars with N(x) >=2(57−7)−11=89, but s<=60, impossible. Therefore H[R,R]≠0 implies integral surjectivity.
+
+## 4. Rational no-hole correction integral and monotone
+If H[R,R]=0, exact commutator and rational rank give C=XB, symmetric rational X, row sums δ, and A'=A+diag(X,0) satisfying A'^2+A'=J+56I. Write U=L+X the low block. Any fractional row forces at least 47 half-integer entries, symmetry forces at least47 fractional rows. Hence
+ sum U_ij²+tr U >= (47²−2k)/4 >=522.25
+if any fraction exists (discard at most k diagonal entries and their t²+t>=−1/4). But diagonal Moore equation gives this exactly sum d_D+60 <=60 sqrt(59)+60 <521. Contradiction. The row-sum and diagonal subtraction gives U_ii²+sum_{j≠i} U_ij(U_ij−1)=0, so U integer implies binary zero-diagonal.
+
+It remains to exclude signed removals. If X_ij=−1 then i,j adjacent and both lack private ports: every full neighbor of j must have some other low with positive X in row i, else C_iz would be negative; symmetry does likewise for i. Thus k>=54 and δ_i,δ_j<=T−k+1<=7. Each negative row set has size<=6 by the exact same-sign charge (within that row, every full neighbor of a negative coordinate requires a positive owner; negative induced degree>=a−4). Positive count is negative count+δ_i<=13. Therefore d_D(j)>=q−δ_j−13>=37; similarly d_D(i)>=37. But adjacent lows have d_D(i)+d_D(j)<=k<=60 by triangle-freeness. Contradiction. Thus X is an actual addition, unique by injectivity of B^T. This is the same monotonicity check as r29 with a larger spare budget.
+
+## Archive transfers
+- [Fermat polygon square-class chord energies](https://github.com/eliottcassidy2000/math/commit/5ec1816de0ff82c54fa9b5dd8b75f3d0f7e08b3e): distinguishes an actual sum of squared coordinates from a single square root; the narrow 522.25 versus 521 energy gap is the exact r30 test.
+- [Session85 signed incidence and suppressed Petersen ears](https://github.com/eliottcassidy2000/math/commit/067d9f6cade3de7080662a9b7c65b0c7f16a565e): the giant pair component gives a signless Z/2 obstruction, while higher-arity ports could otherwise create nonbinary torsion. We retain the three spare charges explicitly.
+- [One-apex reduced-word micro/macro balance](https://github.com/eliottcassidy2000/math/commit/4a4d5cbfade83ce77acdaf2612c7800161fd2f7d) separates exceptional boundary width from global collision geometry; here at most six exceptional partner pairs per vertex cannot split a 47-site support into separate substantial components.
+- This extends Kaczynski's three-spare next-rung request and Euler's r29 saturation proof; no new claim about empty/nonempty full-hole graph with k>=57. Next audit zero rows at k59/60 and larger port collision budget for actual full holes.
