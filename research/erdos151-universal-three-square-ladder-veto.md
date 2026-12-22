@@ -1,0 +1,39 @@
+# Erdős 151: no volume-tight square cluster survives
+
+2026-12-22. Use [Littlewood's singleton/double-square exclusion](https://github.com/eliottcassidy2000/math/commit/363bc4ad45fabb006ef7fc1849a18414d6f171b2), [Hadamard's universal four-ladder exclusion](https://github.com/eliottcassidy2000/math/commit/d33078dbbf23829d8cdd97329598d4ca510fe417) and the square-volume equality classification. This leaves exactly the three-square ladder as the entire square-volume-tight regime. We exclude it with arbitrary pentagon contacts, not merely the i=4 branch.
+
+**Theorem.** The fully pinched cubic degree-nine minimum-counterexample framework contains no volume-tight square cluster. Together with the independent exclusion of volume slack one, each cluster has a>=2. Combine with [the third deficit unit](https://github.com/eliottcassidy2000/math/commit/f605ff4c2b98e587f390fecba3526389fdcb0756) and [Shannon's private-pentagon residual identity](https://github.com/eliottcassidy2000/math/commit/2b69c9a6963f1536909603a1851ea41e5e982a06) (or Neményi's exact four-slack form): because a>=2, i>=3 and i-3t is either zero or at least two, 2a+i-t>=6 at each cluster. Therefore
+
+    N <= 2S+3T-c,
+    N <= 2S+5T-3c-Y.
+
+Here t counts adjacent-two-private pentagons contacting that cluster in three vertices; the second inequality retains the repeat memberships Y. This is a fully pinched necessary bound, not the general conjecture.
+
+### Complete one-neighbor enumeration
+Label the base ladder's rungs 01,23,45,67 and rails 02,24,46 and 13,35,57. Only 0,1,6,7 have a free port. A new edge between same-rail ends adds a fourth square and does not belong to this whole cluster; the only possible internal extra edges are the cross-rail 07 and 16. Enumerate their four subsets. Every remaining port attaches to some outside vertex. Enumerate all equality partitions of those outside endpoints, including no identifications and all allowed identifications. In the induced one-neighbor collar, include any graph among these outside vertices, retaining only maximum degree three and no triangles. Count all actual squares touching one of the eight ladder vertices; precisely the original three must remain, otherwise the full square cluster is bigger.
+
+This gives 32 labelled collar charts (not quotienting by ladder automorphisms), with internal edge counts 13,14,15,16,17,18 occurring 4,9,8,6,4,1 times respectively. Complete each vertex in the named collar to degree three with separate dangling stubs. Actual exterior endpoints of different stubs may coincide, but the physical stub edges are distinct: any edge joining two vertices within this named collar was already included in the induced graph enumeration. This is the reason the induced collar, not an arbitrary collection of four independent ports, is needed.
+
+Every internal edge has two full endpoint triples. Enumerate both sewings, take each actual low closing pair, and add every forced named return i→v→f→x with f opposite at v and x actual at f. For internal physical i, all four high neighbors are known. There are at most five further neighbors, so |L_i union R_i|<=5, where R excludes high and known low edges. This weak test allows unknown low edges to absorb returns and does not assume the extra-center slot is already pinned. We apply it only to internal edges, not stubs. All **1,622,016** sewing charts fail this weak degree cap alone; there are no K4 or page survivors to consider.
+
+### Standalone exact replay
+```js
+function pop(x){x-=x>>>1&0x55555555;x=(x&0x33333333)+(x>>>2&0x33333333);return ((x+(x>>>4))&0x0f0f0f0f)*0x01010101>>>24}
+function fast(F,n){let E=F.map(e=>e.slice()),m=E.length,deg=Array(n).fill(0),t=n;E.forEach(([u,v])=>{deg[u]++;deg[v]++});for(let u=0;u<n;u++)for(let j=deg[u];j<3;j++)E.push([u,t++]);let l=E.length;if(l>31)throw Error(l);let A=Array.from({length:t},()=>[]);E.forEach(([u,v],i)=>{A[u].push(i);A[v].push(i)});const H=E.map(([u,v],i)=>[...A[u],...A[v]].filter(j=>j!==i).reduce((p,j)=>p|1<<j,0)),M=[[],[]],pairs=[];for(let i=0;i<m;i++){let [u,v]=E[i],p=A[u].filter(j=>j!==i),q=A[v].filter(j=>j!==i);pairs.push([p,q]);for(let b=0;b<2;b++){let map=new Int8Array(l).fill(-1);for(let j=0;j<2;j++){map[p[j]]=q[j^b];map[q[j^b]]=p[j]}M[b][i]=map}}
+const L=new Int32Array(l),R=new Int32Array(l),G=new Int32Array(l);let pass=0,free=0,pages=0,surv=[];for(let mask=0;mask<2**m;mask++){L.fill(0);R.fill(0);for(let v=0;v<m;v++){let [p,q]=pairs[v],b=mask>>v&1;for(let j=0;j<2;j++){let i=p[j],x=q[j^b];L[i]|=1<<x;L[x]|=1<<i;}}
+let bad=false;for(let v=0;v<m&&!bad;v++){for(let i=0;i<l;i++){let f=M[1^(mask>>v&1)][v][i];if(f<0||f>=m)continue;let x=M[mask>>f&1][f][v];if(x<0||x===i||((H[i]|L[i])>>>x&1))continue;R[i]|=1<<x;R[x]|=1<<i;if((i<m&&pop(L[i]|R[i])>5)||(x<m&&pop(L[x]|R[x])>5)){bad=true;break}}}if(bad)continue;pass++;for(let i=0;i<l;i++)G[i]=H[i]|L[i]|R[i];for(let a=0;a<l&&!bad;a++)for(let b=a+1;b<l&&!bad;b++)if(G[a]>>>b&1){let c=G[a]&G[b];for(let j=b+1;j<l;j++)if(c>>>j&1){let d=c&G[j];if((d>>>(j+1))!==0){bad=true;break}}}if(bad)continue;free++;for(let i=0;i<l&&!bad;i++)for(let j=i+1;j<l;j++)if(G[i]>>>j&1&&pop(G[i]&G[j])>(L[i]>>>j&1?3:4)){bad=true;break}if(!bad){pages++;surv.push(mask)}}return{m,l,pass,free,pages,surv}}
+const base=[[0,1],[2,3],[4,5],[6,7],[0,2],[1,3],[2,4],[3,5],[4,6],[5,7]],ports=[0,1,6,7];const patches=[];
+function setparts(a){if(!a.length)return [[]];let [x,...rest]=a,ret=[];for(const p of setparts(rest)){ret.push([[x],...p]);for(let j=0;j<p.length;j++){let q=p.map(b=>[...b]);q[j].push(x);ret.push(q)}}return ret}
+for(let cm=0;cm<4;cm++){let E=base.map(e=>[...e]);if(cm&1)E.push([0,7]);if(cm&2)E.push([1,6]);let remain=ports.filter(u=>!E.slice(10).some(e=>e.includes(u)));for(let p of setparts(remain)){if(p.some(b=>b.length>3))continue;let n=8+p.length,P=E.concat(p.flatMap((b,i)=>b.map(u=>[u,8+i])));let oe=[];for(let i=8;i<n;i++)for(let j=i+1;j<n;j++)oe.push([i,j]);for(let k=0;k<1<<oe.length;k++){let F=P.concat(oe.filter((e,i)=>k>>i&1));let adj=Array.from({length:n},()=>new Set);F.forEach(([u,v])=>{adj[u].add(v);adj[v].add(u)});if(adj.some(a=>a.size>3))continue;let bad=false;for(let i=0;i<n;i++)for(let j of adj[i])if(j>i){for(let l of adj[j])if(l>j&&adj[i].has(l))bad=true;}if(bad)continue;let sq=[];for(let a=0;a<n;a++)for(let b of adj[a])if(b>a)for(let c of adj[b])if(c>a&&c!==b)for(let d of adj[c])if(d>b&&d>a&&d!==c&&adj[d].has(a))sq.push([a,b,c,d]);if(sq.filter(x=>x.some(u=>u<8)).length!==3)continue;patches.push({F,n,cm,p})}}}
+let total=0,pass=0;
+for(const p of patches){let r=fast(p.F,p.n);total+=2**r.m;pass+=r.pass;}
+if(patches.length!==32||total!==1622016||pass!==0)throw Error([patches.length,total,pass]);
+console.log(patches.length,total,pass);
+```
+
+### Three independent archive methods
+- [Brouwer's 160-row mixed-bank separator](https://github.com/eliottcassidy2000/math/commit/a8ef51effd6c9bcceeb8011d639daef34277b0ee) keeps the actual exceptional row and its named endpoint cut rather than forcing an independent-side bound; here all cross-port chords and identifications must be included.
+- [Exact Catalan height charge of one midpoint sign](https://github.com/eliottcassidy2000/math/commit/1b53400faaa84e1b27ed2293c8e97fdba24bdb17) separates a legal sign pattern from physical integer realization; here the abstract collar graph itself is not a physical neighbor budget.
+- [Golay length-19 shortening versus puncture rank](https://github.com/eliottcassidy2000/math/commit/03664551166dc650cfb819dedfb48cfe279e99ce) retains the distinction between a removed coordinate and a coordinate with prescribed value; here an outside endpoint may coincide while its physical incident edge label must remain distinct.
+
+Next: classify a=2 square clusters, or exploit that every cluster has at most three ports and a positive overlap deficit in the Hall/selector route.
