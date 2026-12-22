@@ -114,3 +114,61 @@ assert sum(a(k) for k in range(1,9))+a(9)/(1-t/100)<F(979,1000)
 assert (17+F(128,1024))*F(99,100)<17
 ```
 The archive connection to the May kernel-residue atlas becomes particularly literal: evaluating the same kernel at the exterior marked coordinate avoids the maximum-norm projection and improves the asymptotic constant. The signed generator support and Newton shift dictionary remain the other two implementation mechanisms. Neither this nor the independent smoothing bounds imposes a pinned phase or an actual Collatz orbit.
+
+
+## 5. Endpoint mass cannot all sit at the endpoint: upper constant 14.1
+
+The independently obtained 14.719033… exterior-kernel bound still overprices the maximum of every Legendre term. The following uniform correction answers that concern quantitatively:
+```
+limsup L_min(r)/r³ ≤ 141/10 = 14.1.
+```
+More precisely, replace the support envelope of Section 4 by
+```
+(485/512) Σ_(k≥1) (τ/C)^k/(k!)².
+```
+The correction works for every polynomial in the grid, not just an endpoint extremizer.
+
+Write t∈[−1,1] for the rescaled interior coordinate, λ_k=k(k+1). For k≥1 put
+```
+E_k(t)=P_k(t)²+(1−t²) P'_k(t)²/λ_k.
+```
+The Legendre differential equation gives E'_k(t)=2t P'_k(t)²/λ_k, so E_k increases on [0,1] to E_k(1)=1. Also P'_k(1)=λ_k/2 and |P''_k(t)|≤P''_k(1)=λ_k(λ_k−2)/8. For the inequality, use the elementary derivative identity P'_k=Σ_(j<k,k−j odd)(2j+1)P_j; differentiating again leaves nonnegative coefficients in the Legendre basis. Hence the second derivative is bounded in absolute value by its endpoint value.
+
+For k<r and 0≤v≤1, at t=1−v/r²,
+```
+P'_k(t) ≥ λ_k (1/2 − v/8),
+```
+because λ_k−2≤r². Integrate the energy derivative over the endpoint strip and use evenness of |P_k|. With d(t)=min(1,r²(1−|t|)) and J(v)=∫_0^v (1/2−h/8)² dh = v/4−v²/16+v³/192, this gives
+```
+|P_k(t)|² ≤ E_k(|t|) ≤ 1−2(1−1/r²)(λ_k/r²)J(d(t)),
+|P_k(t)| ≤ 1−(1−1/r²)(λ_k/r²)J(d(t)).
+```
+The square-root inequality is valid since the subtracted energy lies in [0,1]. For k=0 the last bound also holds.
+
+Normalize |q| on the interval to a probability measure μ. The interior Legendre bound T≤(r²/M)∫|q| shows μ{d(t)≤v}≤v for 0≤v<1: the two endpoint strips have combined original length v M/r². Consequently, since J is increasing,
+```
+∫ J(d) dμ ≥ ∫_0^1 J(v) dv = 27/256.
+```
+In the exterior reproducing estimate use this averaged Legendre bound instead of |P_k(t)|≤1. For exterior argument a≥1, the factors P_k(a) are nonnegative and nondecreasing in k, as seen in their positive binomial expansion. Chebyshev's weighted sum inequality thus gives
+```
+Σ_(k<r)(2k+1) P_k(a) λ_k/r²
+  / Σ_(k<r)(2k+1) P_k(a)
+ ≥ Σ_(k<r)(2k+1)λ_k / r^4
+ = (r²−1)/(2r²).
+```
+It follows that the exterior estimate of Section 4 has an extra multiplicative factor at most
+```
+1− (27/512) (1−1/r²)^2 → 485/512.
+```
+The error from replacing p by q, remote geometric demand, and integral-to-grid comparison remains o(1), exactly as before. This establishes the new limiting envelope and hence the bound by the same smoothed-box separation and integral rounding.
+
+For C=141/10, use τ<301/25, t=602/705. The envelope is <999/1000 by the following entirely rational calculation. Choose β=9995/10000, w=65536, so the edge cost is strictly less than 17b before rounding.
+```python
+from fractions import Fraction as F
+from math import factorial
+t=F(602,705)
+a=lambda k:t**k/factorial(k)**2
+assert F(485,512)*(sum(a(k) for k in range(1,9))+a(9)/(1-t/100)) < F(999,1000)
+assert (17+F(128,65536))*F(9995,10000)<17
+```
+This particular improvement uses the mass capacity of a marked boundary strip, not a new near-endpoint real extremizer. It is a strict improvement over the `I_0=2` envelope even if the latter root is evaluated exactly. Stronger energy profiles or a signed-kernel minimax may further lower it. Pinned-phase and actual orbit constraints remain separate.
