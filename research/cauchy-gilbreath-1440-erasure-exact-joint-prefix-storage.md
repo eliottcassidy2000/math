@@ -34,3 +34,19 @@ using the binomial entropy estimate for J. Binary prefix optimality changes entr
 - [Erasure-seam cycle threshold](https://github.com/eliottcassidy2000/abstract-structures/blob/main/concepts/exact-vs-noisy-traces/erasure-seam-cycle-threshold.md) calls for the actual confusability graph before compressing. Here the isolated-label predicate supplies two **nonadjacent** strata, so labels can be reused without looser error handling.
 - [Exact temporal phase repair](https://github.com/eliottcassidy2000/math/blob/23be2e19bade5399a0aaef37378010524bacd598/research/gilbreath_exact_temporal_pascal_twist_decoder_20261214.md) keeps a marked alignment to distinguish delay from defect. Here the pattern of arities is implicit in the phase reports up to decoding, not an extra transmitted header.
 - [Mixed erasure/wrong-answer quadratic digit](https://github.com/eliottcassidy2000/math/blob/a7bd7223546973abdbd718ac4308ab5942e45678/research/gilbreath_quadratic_apex_mixed_error_erasure_exact_budget_20261214.md) warns that a wrong read induces a different graph. The separate [four-bit joint wrong-read result](https://github.com/eliottcassidy2000/math/blob/2016aa9f8e82592f0a6183596dd4c0c6d40c052f/research/gilbreath-1440-four-bit-joint-phase-checksum-error.md) is not subsumed by this entropy theorem.
+
+## Exact binary rounding constant
+
+Combining the independent [entropy-constant proof](https://github.com/eliottcassidy2000/math/blob/1fdf39d9a2fc46da97e25ae7898c46cda60b7c74/research/shannon-gilbreath-1440-framing-entropy-constant.md) with phase equidistribution gives the full minimum length
+```
+m(1/4+(3/4)log₂3) + (1/2)log₂m − 1.886544293677… + o(1).
+```
+The rounding overhead above entropy tends to **1/2−log₂(2 ln 2)=0.028766372944… bits**, not a merely bounded or oscillating term.
+
+Write p_j=Pr(J=j), q_j=2^m(3/2)^j, and K=min{j≥0:q_j≥R}. Let I=−log₂ Pr(R). On the central range |k−3m/4|≤2m^(2/3), the binomial consecutive ratios at j=k are 1+O(m^(−1/3)) and decrease for j≥k. Therefore Σ_(d≥0)(p_(k+d)/p_k)(2/3)^d tends uniformly to 3 by a uniform geometric envelope. For any rank r with K=k, Pr(R=r)=(3+o(1))p_k/q_k. Since the k-th interval has q_k/3 labels when k≥1, K is asymptotically binomial in total variation; exceptional mass vanishes by binomial concentration and the geometric upper tail on J−K. Thus
+```
+I = m + K log₂(3/2) − log₂ p_K − log₂3 + o(1)
+``
+in probability. The fractional part of I tends to uniform on the circle. For a direct Fourier proof, divide the central range into blocks of floor(m^(1/6)) indices. Within a block log p_k varies by O(m^(−1/6)), and the p_k are relatively 1+o(1). Each nonzero integer-frequency average of the remaining phases k log₂(3/2) tends uniformly to zero by summing a geometric progression; the ratio is not 1 since log₂(3/2) is irrational. Incomplete blocks and off-center indices have vanishing mass. This supplies uniform phase without a random rounding assumption.
+
+Put L_c=ceil(I+c) and c*=−log₂(2 ln 2). Equidistribution gives E[L_c−I]→c+1/2 and Kraft(L_c)=E[2^(I−L_c)]→2^(−c)/(2 ln 2). For every ε>0, L_(c*+ε) is feasible for large m, giving the upper bound. For the lower bound let ν=2^(c*+1). At each probability p the integer ceil(−log₂p+c*) minimizes p·l+ν2^(−l), by comparing consecutive integers, including ties. All these lengths are positive for large m. Any feasible L therefore satisfies E[L]≥E[L_(c*)]+ν(Kraft(L_(c*))−1). The slack tends to zero, giving the exact rounding overhead. Adding Shannon's entropy term (1/2)log₂(2πe·3/16)−(3log₂3−2) gives the displayed constant. This is for independent uniform source words; the weighted correlated-source theorem need not have uniform phases.
