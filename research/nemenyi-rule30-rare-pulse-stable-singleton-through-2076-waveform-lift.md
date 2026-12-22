@@ -88,3 +88,13 @@ in the shared lower alignment; all96 pulses enter the first. The k651 return map
 - [July tower closure via ternary necklace functional equation](https://github.com/eliottcassidy2000/math/commit/6607565a65fd8398bfc36ab77631cf3b8ab90176) suggests canonical recursive factorization: here the four-state return map completes each layer, and the stable projection selects the relevant components.
 
 This is rare-noise stability of the inverse stack, not an impulse-center prize result or proof of Gilbreath.
+
+
+## Extension: resolved 2077, next split 3125
+
+The exact same waveform replay at k=2077 returns E=[[1,48],[1,48]] when recorded as the two per-source destination lists: all96 phases choose candidate1. Maximum top transient 11238. Choose this lift, then every return map has exactly one cycle through depth3124, with period48 unchanged. The first next split is at depth3125, whose common-aligned return map is [0,1,1,1]. Thus the verified singleton frontier is now **3124**, and the next unresolved split is 3125. To replay this extension change the top loop bound from2077 to3125 and change its break condition likewise; the full 2077 waveform test is executed with the original algorithm, no additional assumption. The resulting split depth list is 8,651,1953,2077,3125.
+
+Three striking numerical echoes from unrelated archives, not causal mathematical identifications:
+- [The 651-edge Erdős600 degree-profile frontier](https://github.com/eliottcassidy2000/math/commit/8f03be27050c40855ecb38be5d3d755cdf995c03) used D=31 and T=217; the first long split depth651=3*217 and the next1953=9*217. Retaining the charge profile, rather than just the edge total, is a parallel to retaining phase words rather than periods.
+- [November two-cycle tournament count frontier](https://github.com/eliottcassidy2000/math/commit/e8f338db6e327bd21ad25d05906beaea9394300c) has the exceptional count 67, and a uniquely Hamiltonian lower frontier 3125. Here 2077=31*67 and the next return-map split is3125; these are numerical echoes only.
+- [Anchor distance3125 exact fixed-reserve medians](https://github.com/eliottcassidy2000/math/commit/a837966cecee84ab4e62b6539c0ba962dfc8a2d0) retained 3125 marked principal classes and 2883/228/14 Pareto multiplicities rather than only one cost. The Rule30 split at the same number concerns a distinct two-sheet choice, not an identification of those carriers.
