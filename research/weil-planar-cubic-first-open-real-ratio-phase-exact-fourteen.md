@@ -27,6 +27,7 @@ A <=12-site graph can be cut in half into two histories each of length <=6. For 
 from collections import defaultdict
 from math import gcd
 def norm(a):
+    a=tuple(a)
     g=0
     for v in a: g=gcd(g,v)
     a=tuple(v//g for v in a) if g else tuple(a)
