@@ -28,3 +28,18 @@ by the middle term of Vandermonde, and the sum for 3≤u≤M−3 is O(M^(-3)) (s
 For completeness, Σ_(j≥2)a_j=O(1/M) and Σ_(j≥3)a_j=O(1/M²). If W_M counts all weighted compositions, its first-part recurrence and Σ_(u=1)^(M−1) 1/binom(M,u)=O(1/M) prove W_M/w_M=O(1) by induction: for all sufficiently large M the multiplier on the preceding uniform bound is ≤1/2. The same recurrence then gives (W_M−w_M)/w_M=O(1/M). For at least three parts the recurrence uses W_(M−u)−w_(M−u) on the remaining mass. The u=1 term is O(M^(-2)); u=M−1 gives zero, and the sum for 2≤u≤M−2 is O(M^(-2)) using the uniform W bound and inverse binomials. This establishes the two tail estimates.
 
 Now Σ_(j≥3) a_j(a_j+a_(j−1))=O(M^(-3)), so the normalized count is 1+a_2+a_2²+O(M^(-3)), as claimed. The 1/M correction comes from a single split shore whose short run has just one h-pair. Two split shores first contribute at order M^(-2).
+
+## Every fixed inverse-power coefficient is finite
+
+Write A(v,j)=[z^v](Σ w_u z^u)^j with A(0,0)=1. For any fixed D and 1≤j≤D+1,
+```
+A_j/w_M = j Σ_(v=j−1)^D A(v,j−1) · Π_(i=0)^(v−1) [1/(2(2(M−i)−1))]
+          + O_D(M^(−D−1)).
+```
+Indeed the included compositions have a unique large part M−v, giving the j placements and the displayed exact ratio w_(M−v)/w_M. In the remainder, some largest part u is at least M/j but at most M−D−1. Choosing its position and bounding the other composition weights by O(w_(M−u)) gives a sum of inverse binomials over M/j≤u≤M−D−1, which is O_D(M^(−D−1)) for fixed j. This follows by separating v=D+1, then using binom(M,D+2) for the middle; the other endpoint u≥M/j is farther from zero. Also the total normalized weight of compositions with ≥k parts is O_k(M^(1−k)) for each fixed k. Use induction in the first-part recurrence with v=M−u: for u≤M/2 the remaining factor is O_k(M^(2−k)) and the inverse-binomial sum is O(1/M); for u>M/2 the remaining factor is O(1) but v≥k−1, so the inverse-binomial sum is O_k(M^(1−k)). The base k=1 is the uniform weighted composition bound above.
+
+Consequently the exact two-shore expression has an all-orders expansion, in the sense of an asymptotic expansion to every fixed D; there is no assertion of convergence. In particular its normalized factor is
+```
+1 + M^(-1) + 3 M^(-2) + (47/4) M^(-3) + O(M^(-4)).
+```
+At third order a_2=M^(-1)+2M^(-2)+7M^(-3)+O(M^(-4)) and a_3=(3/4)M^(-2)+O(M^(-3)); the new terms beyond a_2 are a_2² and a_3a_2. This separates the first two-return run pattern from the next correction within a single split shore.
