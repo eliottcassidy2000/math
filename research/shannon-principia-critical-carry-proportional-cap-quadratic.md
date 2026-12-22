@@ -33,3 +33,12 @@ At distance u outside the left endpoint of the tail, Chebyshev exterior comparis
 - [Pinned three-link domino programming](../05-knowledge/results/shannon_cayley_domino_outward_programming_weld_20261210.md) suggests treating the outside fixed state as an actual named coordinate, not an average.
 - [Critical puncturing for random polynomial charts](../05-knowledge/results/shannon_random_chart_critical_puncturing_transition_20261210.md) distinguishes a named evaluation obstruction from a generic rank count; the lower test pins exactly j=0.
 - [Two-contact Borsuk partitions](../05-knowledge/results/borsuk_four_two_anchor_contacts_near_apex_20261210.md) suggest using a positive weight on the isolated contact instead of relying on a long block with identical signs.
+
+## A sharper constant at E_r/b -> 1 from the exterior terms
+
+Do not drop the entire exterior geometric measure in the Fejer test. Along a subsequence L/r²->C in (0,infinity), the normalized test at each fixed positive j tends to sinc(sqrt(j)/(2 sqrt(C)))^4 (sinc x=sin(x)/x); at each fixed negative -h it tends to sinhc(sqrt(h)/(2 sqrt(C)))^4. The inside sum converges by dominated convergence using O(1/j²), while nonnegativity allows any finite exterior truncation. Thus for E_r/b->beta a necessary inequality is
+```
+(1+beta/17) sum_(j>=1) sinc(sqrt(j)/(2 sqrt(C)))^4
+ >= 1+sum_(h>=1) (64/81)^h sinhc(sqrt(h)/(2 sqrt(C)))^4 .
+```
+The quadratic lower bound already discards C=0. At beta=1 no C<=1 satisfies this test. The left side is at most (18/17) sum min(1,16/j²) <= 144/17, bounding the tail beyond j=4 by an integral. On the right keep h<=16; if C<=1 use sinhc(sqrt(h)/2)>=1+h/24+h²/1920+h³/322560, giving a rational sum strictly above 9.64. The same strict margin holds for C in a fixed small neighborhood to the right of 1 by the upper bound (18/17) sum min(1,16C²/j²) and the finite lower truncation. Hence liminf L_min/r² >1 for E_r/b->1, not just the initial endpoint-only constant (~0.19). This is a computable lower test, not an exact quadratic coefficient.
