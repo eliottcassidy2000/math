@@ -16,7 +16,7 @@ Every orbit has size four. At p=7 each representative has exactly ONE initial pa
 
 Proof and reproducible finite search: advance the set of possible current pairs under a specified control. Each next-pair map before deletion of zeros is an invertible affine bijection. If the target mask contains h states, at most p-1 of those are killed by the next transition (the forbidden equation 2b-a+δ=0 allows at most p-1 pairs with both a,b nonzero). Thus prune a prefix when h>(L-depth)(p-1); no later completion by time L could empty it. Also prune any empty smaller-prime mask. Global sign reversal permits choosing the first nonzero label positive; all-zero never selectively fails. Count all surviving empty-target prefixes in the remaining tree.
 
-The exact search at p=11 L=19 visited 564254 nodes and found no selective failures. At L=20 it visited 1118346 and found two witnesses with the first nonzero sign positive (the two reversals in the same four-element orbit). For p=5 and 7 the independent subset-state breadth-first census found no earlier failures, and exactly 8 and 12 at the stated lengths. For p13 the depth-23 search visited 4,684,118 sign-normalized prefix nodes and found no selective failure; hence its selective minimum is at least 24. The upper bound 27 follows from the long-shore construction below. No sharper global p13 claim is needed here.
+The exact search at p=11 L=19 visited 564254 nodes and found no selective failures. At L=20 it visited 1118346 and found two witnesses with the first nonzero sign positive (the two reversals in the same four-element orbit). For p=5 and 7 the independent subset-state breadth-first census found no earlier failures, and exactly 8 and 12 at the stated lengths. For p13 searches at depths 23 and 24 visited 4,684,118 and 9,144,970 sign-normalized prefix nodes, respectively, and found no selective failure; hence its selective minimum is at least 25. The upper bound 27 follows from the long-shore construction below. No sharper global p13 claim is needed here.
 
 ## 2. Exact selective blocking via a single long shore
 
@@ -130,3 +130,20 @@ Three fresh archive mechanisms:
 * [June octal triangular tile-count lens](https://github.com/eliottcassidy2000/math/commit/7a3a1884dc42ea1329dc9576cd78a0aece4917b3) uses the exact identity odd-square = 8 times triangular +1. Here applying that identity on both literal integrated shores reveals p(p+4) and p(p+8) simultaneously.
 
 Next: classify other simple acceleration sequences whose integrated image is a union of quadratic charts. The local/common-wheel obstructions are necessary for real prime-gap blocks; a compatible control sequence is not a proof of actual consecutive prime realizability.
+
+## 6. General quadratic-chart run obstruction (addendum)
+
+The preceding two-square theorem explains why a few constant-acceleration runs can block large primes of the 3 mod 4 type, but not generally the 1 mod 4 type. Let a universal literal control word have r maximal constant nonzero sign runs (each entirely + or entirely -) and Z zero controls. Start with displacement and velocity zero, without needing a long shore. For a run starting at a with velocity v and acceleration sigma in {+1,-1}, its successive positions are
+```
+c_j=a+jv+sigma*j(j+1)/2,
+8c_j=sigma*(2j+2sigma*v+1)^2 + [8a-sigma*(2sigma*v+1)^2].
+```
+Thus after multiplying the displacement set by 8, all positions except at most Z+1 points lie in a union of r signed quadratic charts C_i+sigma_i R_p. Identical charts can be merged. If p=1 mod4, the signs are immaterial. If p=3 mod4, two charts with the same center and opposite signs can cover the entire field, as in the cousin-prime construction; suppose no such pair exists. After merging, the remaining centers are distinct mod p; let their count be r'.
+
+The number of residues missing from their union is at least
+```
+p/2^r' - (r'/2 - 1 + 2^(-r')) sqrt(p) - r'.
+```
+Proof: away from the centers, the missing indicator is the product of (1-chi(sigma_i)chi(x-C_i))/2. Expand over subsets of centers and use the quadratic character sum bound (classical [Weil bound](https://pmc.ncbi.nlm.nih.gov/articles/PMC1079093/)) of (j-1)sqrt(p) for a squarefree polynomial of j distinct linear factors. The one-factor terms sum to zero. Terms at centers contribute at most r' and can be removed. Finally sum_(j>=1) binom(r',j)(j-1)=2^r'(r'/2-1)+1.
+
+If Z+1 is less than this lower bound, the control word cannot be a local obstruction at p: choose the initial slope zero and a translation avoiding any omitted displacement. Thus at p=1 mod4, a bounded number of sign runs and a bounded number of zero controls cannot block any sufficiently large prime. More quantitatively for any fixed epsilon>0, r<=(1/2-epsilon)log_2(p) and Z=O(sqrt(p)) are insufficient for all sufficiently large p. At primes of type 3 mod4, a bounded-run word at large p must instead have the explicit coincident opposite-sign chart, or many coast positions. This is a true root-square restriction on a physical control word; it does not say that the opposite-sign condition alone is sufficient, since the actual runs may be shorter than their full charts.
