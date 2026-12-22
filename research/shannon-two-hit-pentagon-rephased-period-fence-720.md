@@ -68,3 +68,8 @@ JS modular multiplication is exact as products of residues <(2,000,000)^2<2^53; 
 - [Hoffman–Singleton three-edge triangle-hole restriction](https://github.com/eliottcassidy2000/math/blob/ac3bcfa6423cd4d18ac6cdcf22d251c075a07882/05-knowledge/results/lagrange_hoffman_singleton_no_triangle_holes_three_edge_labels_20261212.md)
 - [Chebotarev joint ramification/residue degree capacity](https://github.com/eliottcassidy2000/math/blob/ac3bcfa6423cd4d18ac6cdcf22d251c075a07882/research/chebotarev-joint-ramification-residue-degree-capacity.md)
 The old apex opening test is a small named-guard compatibility question; Hoffman–Singleton's retained edge labels show obstruction of an otherwise feasible aggregate; the Chebotarev capacity argument counts the joint union before loosening to separate bounds. Here literal cyclic classes, private phases, and bounded order labels yield an exact integer theorem.
+
+## Stronger follow-up (exact full replay)
+The printed verifier gives `(period, nodes, leaves, maxgap13, allgap)`:
+`(420,115,96,-49,-28), (480,15,9,-23,-1), (540,10555,9263,-4,40), (600,1,1,-23,12), (660,1,1,-70,-37)`.
+Thus period480 is also impossible in the second orbit **at any number of guards**, not merely fewer than19: after the 9 legal leaves of orders8/10, even granting every remaining label its independently best compatible phase misses at least one hole. Likewise 420 misses at least28 and 660 at least37 in this stronger audit. This is a strictly stronger conclusion than the simultaneous common 19-guard fence; it independently agrees with Riemann's 9,263-leaf audit at540 and supplies a smaller group certificate at480.
