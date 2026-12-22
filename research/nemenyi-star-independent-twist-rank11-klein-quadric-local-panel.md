@@ -57,3 +57,20 @@ return {dim:Q.length,rank:P.size,Q:Q.map(String),hist,detail,records};
 For the Klein map verification, combine the six explicit quotient masks and calculate the row space of J_x as above. Form the alternating four-by-four matrix with upper-triangle entries from the corresponding six-bit mask, replace each row by its linear combination of B, and row-reduce the two lists; they agree for all 63. For socle checks use binary elimination on the original ST vectors, the ten-dimensional nullspace of each J_x and one representative for each of its four syndrome classes. The new spaces are distinct without canonical enumeration of the ambient Grassmannian.
 
 Next: classify rank11 with intersection dimension9 or lower; the local quotient argument ceases to be a single-direction test, but the Klein six-space suggests a new barrier using projected rank-two planes.
+
+## Optimal uniform reversible walk on the local rank-11 panel
+
+The independently obtained [Klein neighbor census](https://github.com/eliottcassidy2000/math/blob/49d7cdc5192c07cfd79a4c2c42e58574055f3834/research/gauss-star-twisted-top-klein-quadric-rank-eleven-neighbors.md) agrees with the counts above. The new payoff of the incidence dictionary is an exact fastest-walk result, parallel to [the dual-polar petal bottleneck](https://github.com/eliottcassidy2000/math/blob/1ddf321bf3a4cb3a5fc16ca1fad655fb116a8299/research/riemann-star-dual-polar-petal-exact-spectral-gap-and-uniform-optimum.md), but on this different graph.
+
+Partition the 4235 vertices into inactive clique B (4080), active clique A (15), exterior C (140, 35 K4 bundles). The 4095 A+B vertices form a clique. Each C vertex attaches to precisely the 3 points of its line in A; each A vertex attaches to 28 C vertices. C has no edges to B and no edges between bundles. For uniform stationary distribution, reversible stochastic P supported on these edges and self-loops, the optimal **absolute spectral gap is exactly 847/31308 = 0.027053788169158…**. This is on the local panel, not the full as-yet-unknown rank11 graph.
+
+Proof of upper bound: set f=0 on B, 1 on A, 2 on C and subtract its mean μ=295/4235. Its sum of squared deviations is D=575−295²/4235=2348100/4235. Each varying edge has squared jump 1 and must touch A. Therefore the unnormalized energy sum over unordered edges is at most Σ_{a∈A}1=15 for every feasible P. Rayleigh quotient gives gap≤15/D=847/31308=g. The absolute gap cannot be larger.
+
+Attainment: put x=545/31308 on every A-C edge, z=59/469620 on every A-B edge. Put zero on A-A and A self-loops; 28x+4080z=1. On B×B, including self-loops, put (1−15z)/4080, on each C bundle's K4 including self-loops put (1−3x)/4. This symmetric nonnegative stochastic matrix makes f−μ a (1−g)-eigenvector by the equations 4080z=g μ·4080/15 and 3x=g(2−μ). The remaining eigenvalues are as follows.
+
+- On the 3-dimensional constant-on-shores quotient: 1, 1−g, −g (direct trace, 15z+3x=2g).
+- B zero-sum and within-bundle zero-sum: 0, multiplicity 4079+105.
+- Line-constant C vectors annihilated by the point-line incidence N: 1−3x, multiplicity20. Indeed NN^T=6I+J (seven lines through a point, one through two distinct points).
+- For the 14 nonconstant point modes, each gives two eigenvalues solving λ²−(1−3x)λ−24x²=0. The positive root ≈0.95538918, negative root ≈−0.00761225. Both have magnitude <1−g. One exact check: substitution of 1−g into the polynomial gives positive numerator 16540395406633152 with denominator 31308^4, and 24x²< (1−g)^2. Also 0≤1−3x<1−g.
+
+The multiplicities total 3+4184+20+28=4235. Hence the upper bound is attained and the sole slow mode is precisely the three-shore potential. The marked boundary budget is sharper than the rank or number-of-projections count alone: the 15-dimensional interface vertex count (not a vector-space dimension) is what caps the flow, despite there being 140 distinct exterior projections.
