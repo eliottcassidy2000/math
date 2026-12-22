@@ -24,6 +24,22 @@ Here x marks e_i=1 and the factors of two are the two actual choices for m_i=1. 
 ```
 Multiply out with a bounded-height walk recursion (height ≤n). At d=K every e_i=1. The excursions reduce to up/level/down with weights 1,2,1, and their counts are C_(n+1), the shifted Catalan numbers. For instance, the Catalan generating function C(z) gives E(z)=(C(z)−1)/z and the excursion decomposition gives E=1+2zE+z²E². The exact maximal-distance count is therefore C_(a+1) C_(b+1). With K=10 the split 4|4 gives 1,764 banks; 0|8 gives 4,862 banks; they have the same fixed price of 18. Exhaustive enumeration of both stars independently checked the coefficient formula for all 203 triples (K,a,d) with 3≤K≤9.
 
+### Closed coefficient at every distance
+
+Reverse each excursion and negate its increments. It stays nonnegative and now has increments −1,0,1,2. Append a final −1 step of weight x. The resulting walks are exactly preorder encodings of rooted ordered trees with n+1 vertices: the pending-child count starts at one and first reaches zero on the final step. The outdegree weight polynomial is
+```
+P(t)=x+(1+2x)t+(2+x)t²+t³=(x+t)(1+t)².
+```
+The unique cyclic rotation of any indexed step word of total −1 and increments ≥−1 whose partial sums stay ≥0 until its last step gives
+```
+x E_n(x) = [t^n] P(t)^(n+1)/(n+1).
+```
+The rotation has no stabilizer because total increment is −1, and all rotations preserve the local-choice weight. Equivalently use ordinary Lagrange inversion on the rooted-tree series. Expanding the factored polynomial yields
+```
+[x^q] E_n(x) = binom(n+1,q+1) binom(2n+2,q)/(n+1),  0≤q≤n.
+```
+Thus no walk search is needed even at intermediate distances: convolve the two explicit coefficient lists. If all distances 2 through K are pooled, the named optima count is E_a(1) E_b(1), a product of two ternary Fuss–Catalan numbers. In particular the same fixed split has binary Catalan counts at maximal distance and ternary counts when the distance mark is forgotten.
+
 ## Four or more transitions at maximal distance
 
 If g is one of T≥4 transitions and d=K, every nonground transition must buy every incident physical interval. This already gives g degree 2(T−1). Set B=max(0,K−2(T−1)); an optimum adds precisely B among the 2(K−T) available ground–neutral lifts. **Every** such choice works. If g is alone among transitions on its shore, each neutral with m added ground lifts contributes at least min(m,T−1)=m, whatever its shore. Otherwise each neutral has a nonground transition on both shores, so pays at least one. For j transitions on the g shore (2≤j≤T−1) the transitions themselves contribute (j+1)(T−j)≥T. Thus the sharp count is binom(2(K−T),B). At K=10,T=4 this is 495 different 31-read banks. Unlike the two-transition count, this one is independent of the cyclic gaps.
