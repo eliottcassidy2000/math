@@ -8,12 +8,12 @@ On either odd-modulus table m use P=φ(m), y_j=2^j mod m, j periodic modulo P, e
 
 Example: endpoints 11 and 38 have optimal length three-odd prefix 101100 (six steps), with reverse offsets (3,1,2), giving predecessors 25 and 89. Greedily taking the first legal offset that preserves a unit until the last step gives offsets (1,4,2), costing seven. A short prefix is a transport certificate, not a descent condition at its predecessors.
 
-The unit-preserving worst costs through h=15 are 4,7,10,12,14,17,19,21,23,25,27,29,31,33,35. In particular concatenate blocks of 15 to get at most (7/3)h+3 total steps for h common odd steps with a unit left at the end when endpoints are congruent modulo 3^(h+1). For endpoints only congruent modulo 3^h, run unit-preserving blocks until the final block and use the ordinary version there; its cost is no larger than the corresponding unit-preserving maximum. Thus the same bound holds with no extra terminal-unit requirement at exact capacity. Before that last block the remaining endpoints are congruent modulo 3, so leaving one a unit also leaves all units. This is a uniform upper bound, not a proof of the optimal asymptotic rate.
+The unit-preserving worst costs through h=16 are 4,7,10,12,14,17,19,21,23,25,27,29,31,33,35,37. In particular concatenate blocks of 16 to get at most (37/16)h+25/8 total steps for h common odd steps with a unit left at the end when endpoints are congruent modulo 3^(h+1). For endpoints only congruent modulo 3^h, run unit-preserving blocks until the final block and use the ordinary version there; its cost is no larger than the corresponding unit-preserving maximum. Thus the same bound holds with no extra terminal-unit requirement at exact capacity. Before that last block the remaining endpoints are congruent modulo 3, so leaving one a unit also leaves all units. This is a uniform upper bound, not a proof of the optimal asymptotic rate.
 
 Replay for the unit table:
 ```js
 let old=new Uint8Array([255,0,0]),result=[];
-for(let h=1;h<=15;h++){
+for(let h=1;h<=16;h++){
  let m=3**(h+1),p=2*m/3,arr=new Uint8Array(m);arr.fill(255);
  let y=1,best=Infinity,w=0;
  for(let j=2*p;j>=0;j--){
@@ -23,7 +23,7 @@ for(let h=1;h<=15;h++){
  }
  result.push(w);old=arr;
 }
-if(result.join()!=="4,7,10,12,14,17,19,21,23,25,27,29,31,33,35")throw Error("replay");
+if(result.join()!=="4,7,10,12,14,17,19,21,23,25,27,29,31,33,35,37")throw Error("replay");
 ```
 
 Archive routes: the [Pascal–Lyapunov odd-table sheets](https://github.com/eliottcassidy2000/math/commit/28a8e9691c478b94510f88d8433c4e6e65bc0637) supply the cyclic table order; the [minimum-height two-edge representatives](https://github.com/eliottcassidy2000/math/commit/01c0ac55d52259d1cb4e06a242b82e03cd8591f9) motivate retaining the minimizing predecessor label; the [displacement-specific accepting-state trim](https://github.com/eliottcassidy2000/math/commit/78ab6f9258ed54a3c66faf7ba88952e674597fa0) suggests distinguishing the ordinary and terminal-unit boundary states.
