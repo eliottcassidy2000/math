@@ -70,3 +70,33 @@ It also supplies a simpler asymptotic upper estimate for first-spill ternary res
 - [Euler's shortest shared prefix compiler](https://github.com/eliottcassidy2000/math/commit/065449975563eee16bb81035e7b5d1e64cb1ff8b): the local optimum is preserved by a cyclic full table sweep rather than a greedy first admissible offset.
 
 The next target is a smaller certified asymptotic rate or a different height argument for actual first-hit joins. Collatz remains open.
+
+## Sharper terminal trimming: additive 24/6 or 26/6
+
+The independent direct a<=16 calculation verifies all 354,294 unit inequalities T(V)<=V. Now finish the last eleven odd inverses by the exact finite circular table rather than by the minimax policy. Let D_r,T_r be ordinary/unit-preserving optimal costs (negative-magnitude addresses), and define b_r=max_x (6T_r(x mod 3^(r+1))−13r−V(x)) over units x mod 3^12, likewise for D_r mod 3^r. The exact replay gives the following fourth column, i.e. max initial V + residual score, for r=1,...,11:
+- final unit: 66,66,65,60,53,50,43,37,34,30,26;
+- ordinary: 65,65,65,60,53,50,43,37,33,27,24.
+Thus for any h>=11 follow the certified policy h−11 times, finish with the exact table and obtain the improved **floor((13h+24)/6)** ordinary and **floor((13h+26)/6)** terminal-unit bounds. The exact smaller-depth table maxima also satisfy these inequalities, so they hold for all h>=1. The ordinary and unit maximum sequences through 11 are respectively (2,6,9,11,14,16,18,20,22,25,27) and (4,7,10,12,14,17,19,21,23,25,27). This is sharper than the raw potential bound and incorporates the same terminal idea as [Euclid's ten-digit policy](https://github.com/eliottcassidy2000/math/commit/e27603ae2a0bbaca91170fcd24fd2922d57d7fbc) and [Shannon's variable-depth bound](https://github.com/eliottcassidy2000/math/commit/b96563b9b1fa7cf8071aa5f568778689d721ba6e), now at the improved slope.
+
+After constructing V and Y by the preceding replay, the short independent verification and terminal table:
+```js
+let A2=[1];for(let a=1;a<=16;a++)A2.push(2*A2.at(-1)%p);
+for(let x of Y){let z=1e9;
+ for(let a=x%3===1?1:2;a<=16;a+=2){let r=(A2[a]*x+1)%p/3;
+  if(!Number.isInteger(r))throw Error("parity");
+  if(r%3)z=Math.min(z,6*a-13+Math.max(V[r],V[r+q],V[r+2*q]));}
+ if(z>V[x])throw Error("direct");}
+function finish(unit){let old=unit?new Uint8Array([255,0,0]):new Uint8Array([0]),res=[];
+ for(let h=1;h<=11;h++){
+  let m=3**(h+(unit?1:0)),P=2*m/3,arr=new Uint8Array(m);arr.fill(255);
+  let y=1,best=1e9;for(let j=2*P;j>=0;j--){
+   if(j<P)arr[y]=best-j;
+   if(j%2===1){let z=((y+1)/3)%old.length,v=old[z];if(v!==255)best=Math.min(best,j+v)}
+   y=(y+(y&1)*m)/2;}
+  let z=-1e9,w=0;for(let x of Y){let v=arr[x%m];if(v===255)throw Error("unreachable");
+   w=Math.max(w,v);z=Math.max(z,6*v-13*h-V[x]);}
+  res.push([h,w,z,66+z]);old=arr;
+ }return res;}
+console.log(finish(true),finish(false));
+```
+The exact named displacement upper coefficient after terminal trimming is respectively 16 or 2^(26/6), instead of 2^11, times (2^(13/6)/3)^h. Again this bounds common inverse transport, not a forward stopping-time statement.
