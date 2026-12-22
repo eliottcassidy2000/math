@@ -63,3 +63,13 @@ console.log(total)
 - [THM-2402 signed endpoint pairing](https://github.com/eliottcassidy2000/math/blob/07a100e5b3ea699aeef0b700c4b4484f8661306e/01-canon/theorems/THM-2402-orbit-disintegration-equality-and-signed-endpoint-pairing.md): preserve the signed orientation across a return rather than just the marginal mass; the bits b are the actual ordered seam transitions.
 
 Next: seek a finite obstruction to a second doubling on the actual fixed-96 nilpotent basin, using the local isolated-run inventory rather than a global count. No center-column prize conclusion.
+
+## Independent complete first-192 frontier
+
+A separate four-state frontier (canonical rotations through depth 100000; then retaining the parent phase) agrees with Gauss's cumulative 3,290,979 necklaces at depth 106915. Unlike the original partially enumerated last frontier, all 35 children at depth 106916 were processed: **exactly one** has period 192. Its rotation is
+
+```
+101001110011111000010001010011100100110001011100100100100001010001001000101100111001110000000101000100001000000101100110001000010010001010000010010010010110001010010011000010000100001011111000
+```
+
+Thus the first doubled orbit is unique at that first depth, up to rotations. This is a finite exhaustive statement, not a uniqueness assertion at later depths.
