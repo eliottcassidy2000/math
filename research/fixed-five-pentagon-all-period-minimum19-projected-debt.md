@@ -4,7 +4,7 @@
 
 **Theorem.** Fix the five actual prime labels 5,151,13,41,7, requiring their congruence phases to induce C5. Among complete irredundant two-hit covers using distinct odd primes, at any period and with arbitrary other prime labels, the least number of guards is exactly 19. Rephasing the five seed guards cannot improve this. A witness is Parmenides's period-360 example.
 
-This proof closes the period explosion by direct projection. The first orbit is checked without even the new-axis reduction; the second is closed using Shannon's all-period new-axis theorem: average **every** hypothetical completion onto one 360-cell observation frame. Orders above 120 are charged only by their total missing mass, with *no* cap on their labels or possible periods. All low-order prime capacities are unconditional upper bounds certified by an elementary sieve and product division. Thus neither factorization of large cyclotomic parts nor a bound on the exponents of a smooth host clock is necessary. A direct all-axis check of the second orbit is an optional stronger relaxation, not needed for the theorem.
+This proof closes the period explosion by direct projection in both phase orbits, without even needing the new-axis exclusion: average **every** hypothetical completion onto one 360-cell observation frame. Orders above 120 are charged only by their total missing mass, with *no* cap on their labels or possible periods. All low-order prime capacities are unconditional upper bounds certified by an elementary sieve and product division. Thus neither factorization of large cyclotomic parts, a bound on the exponents of a smooth host clock, nor a new-axis exclusion is necessary. The earlier new-axis theorem does supply an independent smaller replay.
 
 ## 1. A universal projected-debt lemma
 
@@ -69,11 +69,13 @@ The following exact branch searches returned FALSE (all leaves closed):
 | orbit / private mark | order bank through 120 | debt coefficient | nodes | exact dual leaves | forced-bound leaves |
 |---|---|---:|---:|---:|---:|
 | first / 41 | all orders | 121 | 4,275 | 1,841 | 297 |
+| second / 15 | all orders | 121 | 30,155 | 12,473 | 2,605 |
+| second / 45 | all orders | 121 | 33,439 | 13,570 | 3,150 |
 | first / 41 | smooth only | 125 | 5,717 | 2,568 | 291 |
 | second / 15 | smooth only | 125 | 16,339 | 7,483 | 687 |
 | second / 45 | smooth only | 125 | 13,831 | 6,448 | 468 |
 
-The first unrestricted run and second smooth run (private phase 15) were repeated with the explicitly guarded arbitrary-precision dual accumulator, producing the same counts. The second phase 45 is also equivalent to 15 by the seed stabilizer, so the two arbitrary-precision replays are sufficient. The second orbit smooth-only check is enough because Shannon independently proved that any sub-19 completion of either fixed-label phase orbit has no new prime axis. In particular **all smooth periods**, without bounding any exponent, are excluded simultaneously. The separate unrestricted-order MILP relaxation (all orders through 120, debt coefficient 121) also returns infeasible for both second-orbit private cases. Its integer-residual branch runs exhausted 30,155 nodes (private 15; 12,473 dual and 2,605 forced-bound leaves) and 33,439 nodes (private 45; 13,570 dual and 3,150 forced-bound leaves). The arbitrary-precision second-orbit replay is running as an independent strengthening; these direct counts are not needed for the already completed proof via the new-axis theorem.
+The first and second unrestricted runs (private phases 41 and 15) were independently repeated with the explicitly guarded arbitrary-precision dual accumulator, producing exactly the same counts: 34,430 certified nodes combined. The second phase 45 is also equivalent to 15 by the seed stabilizer, so these two arbitrary-precision replays suffice for the unrestricted theorem. The second smooth run at 15 was independently repeated with the same safe arithmetic as an additional check. The smooth-only checks independently agree using Shannon's all-period new-axis theorem. But the two direct unrestricted-order safe replays already close the theorem, without any assumption of smoothness.
 
 The following two scripts make the proof reproducible: the all-order exact sieve and safe rational-dual verifier, and a smaller smooth verifier with the explicit certified factor bank. Both verify the lower bound from the raw matrix and rounded dual vector, not the optimizer's objective alone.
 
@@ -87,11 +89,12 @@ Combining the exact smooth infeasibilities with the new-axis theorem gives the u
 
 ## Standalone replay
 
-The script uses Python, NumPy, and SciPy only. A successful run prints RESULT False; the use of an LP optimizer is not trusted for pruning. Run the first unrestricted check and the two smooth second-orbit checks (either second-orbit private representative would suffice by the stabilizer):
+The script uses Python, NumPy, and SciPy only. A successful run prints RESULT False; the use of an LP optimizer is not trusted for pruning. Run the two unrestricted checks (the second private representative is redundant by the stabilizer); the smaller smooth alternative is supplied as a cross-check:
 ```
 python all_debt_safe.py 0 41
+python all_debt_safe.py 1 15
+# optional smooth cross-check:
 python debt_lp_safe_smooth.py 1 15
-python debt_lp_safe_smooth.py 1 45
 ```
 
 ### Unrestricted low-order bank
