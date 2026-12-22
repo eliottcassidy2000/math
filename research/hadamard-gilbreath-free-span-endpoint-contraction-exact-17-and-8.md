@@ -88,3 +88,20 @@ for(let L=5;L<=15;L+=2){
  if(m!==3||E.length!==Math.ceil(3*L/2))throw Error(L);
 }
 ```
+
+## Third checkpoint: uniform width-three bank for one lie plus one erasure
+
+Riemann's actual-prime lower bounds 10 and22, Heraclitus's width-three finite construction, and Erdős's full finite-distance frontier suggest asking for one explicit construction at *every odd depth*. Required cut size is 4. The exact free-span budget on arbitrary tapes is 2L reads in this regime; the same sufficiency holds on actual primes. 
+
+Take the ground-to-ground natural cycle of length-one reads. Construct a second Hamilton cycle in the quotient with lengths two or three only. Its physical path starts at 0 and ends at L. Two seed paths, including endpoint L, are:
+- L=5: 0,2,4,1,3,5;
+- L=11: 0,2,4,1,3,5,7,10,8,6,9,11.
+
+Both have penultimate vertex t=L-2 and cover every integer from0 to L once. To extend L to L+4, remove the last endpoint L and append t+3,t+5,t+2,t+4,t+6. These visit the four as-yet-unused interior positions and the new endpoint, with steps 3,2,3,2,2; the penultimate vertex is again the new endpoint minus two. This covers every odd L>=5 except7. The exceptional L=7 has a direct four-edge-connected bank:
+```
+[[0,1],[0,2],[0,3],[1,2],[1,3],[1,4],[2,4],[2,5],[3,5],[3,6],
+ [4,5],[4,6],[5,6],[6,7]]
+```
+Each of the two Hamilton cycles crosses every cut at least twice; they use disjoint physical edges, so their union has cut size >=4. The direct seven-site graph checks all63 quotient cuts. The 2L count is optimal by the singleton lower bound on arbitrary tapes (Fermat's cut perturbation) and on actual tape lengths5 and11 by the literal witnesses above. Width2 cannot suffice since site1 has only three available incident physical edges with width2. So width3 is sharp wherever the singleton witnesses hold.
+
+The result is a physical construction, not just an unrestricted quotient graph. Its two cycles keep four separate endpoint ports, resembling the original prism bank only after an explicit spanning traversal. Additional exact graph constructions and finite fault cases appear in [Heraclitus's note](https://github.com/eliottcassidy2000/abstract-structures/blob/3070ccba6d3a55fdbe2d4bc0358cea5435e63997/abstract-concepts/gilbreath-free-span-tighter-two-three-length-banks.md) and [Erdős's frontier](https://github.com/eliottcassidy2000/math/blob/ff1f39afc354a5ea7687d8cae14013da0d29616e/research/erdos-gilbreath-free-span-actual-prime-optimal-fault-frontier.md).
