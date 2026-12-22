@@ -40,3 +40,24 @@ console.log(hits); // [[2,1,"1",1],[5,3,"5",3],[8,5,"13",4]]
 Since z^m=−1 modulo g implies g|2^m−(−1)^q, g≤2^m+1. A legal separated band, with even r≥2, L≥1,K=Lr, satisfies 2K<min(p−q,2q−p) and m=L(2r+1)<5p/8 as in Riemann's note. It has 2K≥4 whereas all three exceptions have min(p−q,2q−p)≤2. Hence D cannot equal g for any height in this family. This does not cover general Collatz cycles.
 
 Archive mechanisms: [October last-dip residual lengths via continued fractions](https://github.com/eliottcassidy2000/math/commit/0bc10c71d65234987c66d30988d7b78f00baf506) motivates one rational clock approximation; [13–293 Pell splice and 15–21–35 difference triangle](https://github.com/eliottcassidy2000/math/commit/7f44f31319a6a665aabd7352a5d2e5fc6d8ecd78) motivates retaining all integer exceptions; [Tsuji/Kuzmin-Linnik/discrepancy synthesis](https://github.com/eliottcassidy2000/math/commit/57eaec838d417a46f763644d389c0c7d7ce2eab8) motivates separating quantitative large height from a fixed arithmetic interval.
+
+
+## Stronger clock classification up to 95% of p
+
+The same rational interval gives a much larger short-antiperiod regime than the separated bands. If gcd(p,q)=1, D>1 and 0<m<19p/20, then full clock antiperiod z^m=−1 mod D occurs **exactly** at (p,q,m)=(3,1,2),(5,3,2),(8,5,6). This is a clock classification: a physical cycle requires the additional exact carry condition.
+
+For p≥10^12 the hypothesized bound gives log(D/2^p)≤(1−p/20)log 2, still incompatible with the Matveev bound above (at 10^12, the slope cost exceeds 3.46·10^10 while the logarithmic cost is below 2.87·10^10, and the discrepancy increases). For 960≤p≤10^12 the same rational carrier gives an error >1/(2b), whereas the hypothesis gives ≤2^(2−p/20)≤2^−46. For p<960 enumerate as follows, using the preceding gcd function. The divisibility test is necessary; the resulting three candidates all satisfy the original unit relations with z=3 mod 5, z=2 mod 5, and z=11 mod 13 respectively, and these are antiperiods.
+
+```js
+let hits95=[];
+for(let p=1;p<960;p++)for(let q=1;q<p;q++){
+  if(gcd(BigInt(p),BigInt(q))!==1n)continue;
+  let D=2n**BigInt(p)-3n**BigInt(q),max=Math.floor((19*p-1)/20);
+  if(D<=1n||D>2n**BigInt(max)+1n)continue;
+  for(let m=1;m<=max;m++)if((2n**BigInt(m)+(q%2?1n:-1n))%D===0n)
+    hits95.push([p,q,m,D.toString()]);
+}
+console.log(hits95); // [[3,1,2,"5"],[5,3,2,"5"],[8,5,6,"13"]]
+```
+
+This extends the band restriction m<5p/8 and the independent m≤q closure to a substantially wider clock family, without claiming unrestricted cycle exclusion.
