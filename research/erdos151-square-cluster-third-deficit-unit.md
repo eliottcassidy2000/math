@@ -1,0 +1,39 @@
+# Erdős 151: every square cluster pays a third deficit unit
+
+December 22, 2026. In the established fully pinched cubic degree-nine reduction, let a_K=2s_K+2-v_K be the volume slack of one square cluster and i_K its pentagon-incidence count. By [the two-unit theorem](https://github.com/eliottcassidy2000/math/commit/0247f28ba48b7a9908b33c6f767dabf66fc6fa53) a_K+i_K-2>=2. Here both equality cases are eliminated by classifying the attached cluster shape and using the same conservative named-neighbor compiler. Hence
+
+    a_K+i_K-2 >= 3 for every cluster,
+    N <= 2S+5T-3c-Y.
+
+This strengthens the earlier [linear-deficit calculation](https://github.com/eliottcassidy2000/math/commit/215f55cb58ec4f7784c2b9c6e4e2aeefded687e9) and is not an unrestricted Erdős 151 proof.
+
+### 1. The overlap deficit one, three pentagon incidences case
+Order squares along their overlap tree. If a=1 exactly one appended square adds just one vertex, all others add two. Before this exceptional step the patch is a ladder. With one new vertex w, the other three vertices must form a length-two path already in the patch, whose two ends have degree two. Indeed if either of its two old-old edges were new, one endpoint of the path would need two new edges at once, violating cubic degree. Thus the preceding ladder has one or two squares.
+
+For one square, adjoining w across opposite corners forms K2,3; its third square is already contained in this patch and contributes a further two units, impossible. For two squares, adjoining w across one rail yields the unique three-square seven-vertex patch: rungs 01,23,45, rails 02,24,13,35 and edges 06,46. The four vertices of degree three induce a star, and its three degree-two ports 1,5,6 subdivide the outer triangle of a K4. No ports are adjacent, so no further square can add two vertices. The three ports are equivalent under permuting the star leaves.
+
+Exactly three pentagon incidences force one pentagon through a length-two internal path between ports, with an exterior length-three path. Choose 1–7–8–5. The remaining named stubs at 6,7,8 are distinct: any extra edge between 6 and 7 or 8 joins a square meeting the cluster, and 7–8 is already present. This is the first patch in the replay. All 4096 sewings fail even the weak distinct-neighbor cap.
+
+### 2. The volume-tight, four pentagon-incidences case
+Here the square cluster is a ladder. Either one pentagon intersects it in four consecutive vertices, or two pentagons each intersect it in two vertices. Every contact includes an actual square edge, so there is no other incidence partition.
+
+If one pentagon touches four vertices, its length-three internal path connects two of the four ports and its exterior length-two path adds one vertex. Ports at the same end are adjacent, so the exterior length-two path would create a triangle. Ports at different ends can be connected in three steps only for two squares (opposite rails) or three squares (same rail). The two-square opposite-rail path has multiple three-edge routes, each giving a distinct pentagon with the same outside path, hence exceeds four incidences. Only the three-square ladder remains, with exterior 0–8–6. The three remaining stubs at 1,7,8 are distinct: 1–7 would add a square meeting the cluster, 1–8 or 7–8 gives a triangle. All 4096 sewings fail weak capacity.
+
+If two pentagons meet the ladder in two vertices apiece, each uses an end rung (the two endpoints need exterior ports). For one-square and two-square clusters, use [the independent full exclusion](https://github.com/eliottcassidy2000/math/commit/363bc4ad45fabb006ef7fc1849a18414d6f171b2). For any longer ladder, take only the first two squares from an end met by a pentagon, with exterior path 0–6–7–8–1. The remaining stubs at 4,5,6,7,8 cannot be identified as one physical edge joining two of these vertices: 4–5 already exists, 6–8 gives a triangle, and any new edge joining 4 or 5 to 6,7,8 gives a cycle of length four or five. The four-cycles enlarge the actual square cluster in a nonladder way; the five-cycles touch at least three cluster vertices, impossible since four incidences are already split into 2+2. Exterior endpoints may coincide, and the next square of the ladder is not assumed absent. The third patch uses only 11 matching bits and all 2048 choices fail weak capacity. This works whether the two pentagons contact the same end rung or different end rungs; no assumptions on the unseen portion of the host.
+
+### 3. Exact conservative replay
+The compiler is the weak known-neighbor version from the two-unit theorem. Only internally determined returns are added, every physical edge is a distinct label, no condition is imposed on extra outside incidences of stubs, and only internal sites are tested for 4+|L|+|R| <=9. An unknown ordinary low label may absorb a return. It is therefore a necessary test even when external stub endpoints coincide. It enumerates every actual matching of the internal edge endpoints, without imposing symmetry or quotienting the phase. In all three patches the degree filter alone has zero survivors.
+
+```js
+function test(E,n){const m=E.length;let deg=Array(n).fill(0),t=n;E=E.map(x=>x.slice());E.forEach(([u,v])=>{deg[u]++;deg[v]++});for(let i=0;i<n;i++)if(deg[i]===2)E.push([i,t++]);if(deg.some(d=>d>3||d<2))throw Error(deg);let A=Array.from({length:t},()=>[]);E.forEach(([u,v],i)=>{A[u].push(i);A[v].push(i)});let H=E.map(([u,v],i)=>new Set([...A[u],...A[v]].filter(j=>j!==i)));let count=0,free=0,pages=0,pass=[];for(let mask=0;mask<2**m;mask++){let M=[],O=[],L=E.map(()=>new Set),R=E.map(()=>new Set);for(let i=0;i<m;i++){let [u,v]=E[i],p=A[u].filter(j=>j!==i),q=A[v].filter(j=>j!==i);M[i]=new Map;O[i]=new Map;for(let j=0;j<2;j++){let a=p[j],b=q[j^((mask>>i)&1)],c=q[j^1^((mask>>i)&1)];M[i].set(a,b);M[i].set(b,a);O[i].set(a,c);O[i].set(c,a);L[a].add(b);L[b].add(a)}}for(let i=0;i<E.length;i++)for(let v of H[i]){let f=O[v]?.get(i),x=M[f]?.get(v);if(x===undefined||x===i||H[i].has(x)||L[i].has(x))continue;R[i].add(x);R[x].add(i)}if(R.some((r,i)=>i<m&&r.size>5-L[i].size))continue;count++;let G=H.map((h,i)=>new Set([...h,...L[i],...R[i]])),hasK=false;for(let a=0;a<E.length;a++)for(let b of G[a])if(b>a)for(let c of G[b])if(c>b&&G[a].has(c))for(let d of G[c])if(d>c&&G[a].has(d)&&G[b].has(d))hasK=true;if(hasK)continue;free++;let bad=false;for(let i=0;i<E.length;i++)for(let j of G[i])if(i<j){let p=[...G[i]].filter(k=>G[j].has(k)).length;if(p>(L[i].has(j)?3:4))bad=true}if(!bad){pages++;pass.push(mask)}}return{m,count,free,pages,pass}}
+const ladder2=[[0,1],[2,3],[4,5],[0,2],[1,3],[2,4],[3,5]];
+const p1=test([...ladder2,[0,6],[4,6],[1,7],[7,8],[8,5]],9);
+const p2=test([[0,1],[2,3],[4,5],[6,7],[0,2],[1,3],[2,4],[3,5],[4,6],[5,7],[0,8],[8,6]],9);
+const p3=test([...ladder2,[0,6],[6,7],[7,8],[8,1]],9);
+for (const r of [p1,p2,p3]) if(r.count!==0) throw Error(JSON.stringify(r));
+console.log(p1,p2,p3);
+```
+
+Results: m=12,12,11; capacity survivors=0,0,0, so 10,240 exact charts in total. The analytic classification covers unbounded ladder length, not just these finite sample sizes.
+
+Archive cross-links: [Trefoil Berggren marked Moore voltage](https://github.com/eliottcassidy2000/math/commit/fca5da7592ce96637934611b78a94faa61ec624f) requires literal transport before forgetting a sheet; [anisotropic simplex cap allowance](https://github.com/eliottcassidy2000/math/commit/d7c9162a57aa34ac94550988ef593c32c0e6c62a) charges the actual missing boundary rather than a generic scale factor; [Pell phase-bank rank crossover](https://github.com/eliottcassidy2000/math/commit/1f756c6eaf38208203c56abb2222ef810cb4c71e) makes a finite resource bound decisive instead of approximating the full profile. Combined here, exact shape at the low deficit makes finite capacity sufficient. Next cases (a,i)=(0,5),(1,4),(2,3).
