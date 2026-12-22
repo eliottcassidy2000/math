@@ -79,3 +79,41 @@ for(let c of [4,5])for(let d of [8,16,24,32]){let s=Math.round(d**2.5*3);text(ro
 - [Gilbreath midpoint positive-gap lift](https://github.com/eliottcassidy2000/math/blob/ba0e6dec50d9ae9275d6c32f05bcf16974b8d5ea/research/gilbreath-midpoint-positive-gap-lift-and-affine-prime-template.md) isolates a first binomial correction which cancels at its marked midpoint without changing the span. Here changing from residual s to total n cancels the mixed second-order staircase expansion; the true surviving correction is the local quadratic plus conditioning penalty.
 
 The middle interior entropy, central Gaussian, sparse-length saddle, and near-packed Gumbel edge are now distinct asymptotics for a marked bank ensemble. None is a conjectural prime or unmarked tournament enumeration.
+
+## Third crossover and the complete even-Bernoulli saddle hierarchy
+
+Concurrent [Euler recentered expansion](https://github.com/eliottcassidy2000/math/blob/954c7e7f09b940ade6cf7c42f18c2f15015c7d6d/research/euler-jordan-sparse-length-recentered-second-correction.md) and [Riemann](https://github.com/eliottcassidy2000/math/blob/af8be8e52a9cfebd775669f222c4a87c2d5284fa/research/riemann-jordan-sparse-length-full-saddle-second-curvature.md) use the exact half-staircase center M=n-W/2=s+W/2 and t=K/M. Their formula is the previous first quadratic term absorbed into M^(K-1). The SAME local Gaussian logic gives the third correction at d^9/n^4=O(1). Put C4=c sum j^4. Then
+
+    a_c(n,d) ~ 2 M^(K-1)/[(K-1)!(d!)^c]
+        exp(-t² B/24 + t^4 C4/2880 - t^4 B²/(288K)).
+
+Indeed the next even log correction is +t^4 C4/2880, and now the mean displacement from the recentered target is +t B/12+o(t B). Its Gaussian penalty is -t^4 B²/(288K). The log remainder is O(t^6 c sum j^6)=O(d^13/n^6)=o(1) at the stated scale, while the next mean term is smaller by O((td)²). Therefore at d^9/n^4→gamma the ratio to the Euler–Riemann recentered second formula tends to
+
+    exp(-41 c^5 gamma/129600),
+
+because C4~c d^5/5 and B~c d³/3, with 1/2592-1/14400=41/129600. The third crossover is d of order n^(4/9), not n^(2/5). A finite replay with explicit optional factor (1+exp(-t(d+1))) instead of 2 improves the slow finite-d errors without changing the asymptotic. At c=4,d=48,s=12129 the log ratio to the third approximation with optional factor retained is +0.0156233.
+
+More generally for any fixed r>=0 define A_(2j)=c sum_(i=1)^d i^(2j) and ell_j=-B_(2j)/[(2j)(2j)!], with B_(2j) the Bernoulli numbers. The standard analytic power series obtained by integrating 1/x-(1/2)coth(x/2) is
+
+    log[x/(2 sinh(x/2))] = sum_(j>=1) ell_j x^(2j).
+
+Let t_r be the unique solution NEAR K/M of the truncated centered saddle equation
+
+    M - K/t_r + sum_(j=1)^r 2j ell_j A_(2j) t_r^(2j-1)=0.
+
+For fixed r and d=o(sqrt(n)), t_r~K/M: in a fixed relative neighborhood the correction to the first derivative is O(K/t_r*(t_r d)^2), and the second derivative is K/t_r²(1+o(1))>0. Thus this local root exists and is unique for sufficiently large n. No claim about extraneous far-away polynomial roots.
+
+Whenever d^(4r+5)/n^(2r+2)→0 one has the relative asymptotic
+
+    a_c(n,d) ~ 2 t_r^(1-K) /[(d!)^c sqrt(2pi K)]
+        exp(M t_r + sum_(j=1)^r ell_j A_(2j) t_r^(2j)).
+
+Proof: the omitted log remainder is O(t_r^(2r+2) A_(2r+2))=O(d^(4r+5)/n^(2r+2))=o(1). The derivative remainder times the local inverse standard deviation is O(t_r^(2r+2) A_(2r+2)/sqrt(K))=o(1), so the mass target is now asymptotically centered and its local probability is t_r/sqrt(2pi K). The earlier minor-arc proof is uniform because t_r d→0. Apply the exact optional factor asymptotic and collect the terms. This works for d→infinity. The range exponent (2r+2)/(4r+5) tends to 1/2, yielding an explicit hierarchy up to the full implicit saddle. At r=1 an alternative formula for the near root is 2K/(M+sqrt(M²-KB/3)), valid for large n; its range d=o(n^(6/13)) passes the third crossover and approaches the next one. There is no uniform claim as r itself grows.
+
+Third-correction finite replay:
+```js
+function logBig(x){let s=x.toString();return Math.log(Number(s.slice(0,15)))+(s.length-Math.min(s.length,15))*Math.log(10)}
+function logfact(n){let v=0;for(let j=2;j<=n;j++)v+=Math.log(j);return v}
+function check(c,d,s){let A=Array(s+1).fill(0n);A[0]=1n;for(let k=1;k<=d;k++)for(let i=0;i<c;i++)for(let m=k;m<=s;m++)A[m]+=A[m-k];let count=A[s]+A[s-d-1],K=c*d,W=c*d*(d+1)/2,M=s+W/2,t=K/M,B=c*d*(d+1)*(2*d+1)/6,C4=0;for(let k=1;k<=d;k++)C4+=c*k**4;let main=Math.log(2)+(K-1)*Math.log(M)-c*logfact(d)-logfact(K-1)-t*t*B/24,delta=t**4*(C4/2880-B*B/(288*K)),v=logBig(count);return {c,d,s,td:t*d,logRatio2:v-main,delta,logRatio3:v-main-delta,markAdjusted:v-main-delta-Math.log((1+Math.exp(-t*(d+1)))/2)}}
+for(let c of [4,5])for(let d of [16,32,48])text(check(c,d,Math.round(2*d**2.25)))
+```
