@@ -90,3 +90,23 @@ console.log(got);
 ```
 
 Archive transfers: [Darby's incompatible two-cone law](https://github.com/eliottcassidy2000/math/commit/cab6bef115d3be713f236de2e5d591246b8f83bf) suggests checking one shared bank, not combining local optima by assumption; [the rounded rational-time bank](https://github.com/eliottcassidy2000/math/commit/6d91ee00282b2881fcf5d48d2cd6b17f0238487c) suggests separating exact eligibility from protection; [the book-width versus triangle-degree endpoint](https://github.com/eliottcassidy2000/math/commit/f8810ed7736b633c34f1dba5f9d00f944bad47e4) suggests computing both optima after restricting to zero apex rather than assuming they improve together.
+
+## Same phase, same template, one toggle: actual apex 0 versus 2
+
+[Hadamard found the apex-two window at start 2,954,626,377,934,853](https://github.com/eliottcassidy2000/math/blob/884e4ed6df1f2932cb49151c9b37bc49c92949cc/research/hadamard-gilbreath-140-span-actual-nonzero-apex-guard-witness.md), phase 6 mod77, template 4, mask 14. The same template and phase has an actual zero-apex window starting at **27,836,133,023**, template 4, mask 12. Their offsets are
+```
+zero: 0,14,18,48,56,86,98,108,138,140
+two:  0,14,18,48,56,86,98,128,138,140
+```
+Only one binary slot changes. The two adjacent half-gaps are (5,15) versus (15,5); all other half-gaps are the same. Exact prime adjacency, not just locally eligible apex ambiguity, now holds for this single-toggle comparison. The starts are different integers in the same residue class; this is not a claim that the same prime window has two outputs.
+
+```js
+const samePhase=(()=>{const x=27836133023, expected=[0,14,18,48,56,86,98,108,138,140],p=[];
+for(let a=2;a*a<=x+140;a++){let ok=true;for(let b of p){if(b*b>a)break;if(a%b===0){ok=false;break}}if(ok)p.push(a)}
+let actual=[],comp=[];for(let o=0;o<=140;o++){let f=p.find(q=>(x+o)%q===0);if(!f)actual.push(o);else if(!(o&1))comp.push([o,f]);}
+let h=actual.slice(1).map((o,i)=>(o-actual[i])/2),v=h;
+while(v.length>1)v=v.slice(1).map((y,i)=>Math.abs(y-v[i]));
+if(String(actual)!==String(expected)||x%77!==6||v[0]!==0)throw Error(JSON.stringify({actual,v}));
+return {x,actual,comp,h,pcount:p.length};})();
+console.log(samePhase);
+```
