@@ -55,3 +55,28 @@ p=79, e=35 mod39: s=4,j=5 only
 The last table uses 2^35=5 mod79. Each projection of U has order13, checked by direct multiplication. This is independent of the fundamental-unit choice.
 
 Historical cross-links: [April 4096 symmetric tournament tilings, 176 mixed classes](https://github.com/eliottcassidy2000/math/commit/bde94287529bc5bb40ef0a438c845dda0e1e8d1a) illustrates an entirely separate finite fibre census; [October Petersen times triangle 7681-cycle candidate test](https://github.com/eliottcassidy2000/math/commit/9e95eca3b799e71ab3a297cb1ffdd3c7f48cebab) retains candidate face compatibility rather than face counts (archive pre-audit, unrelated numeral); [THM-3816 positive-filtration constant cubic units](https://github.com/eliottcassidy2000/math/commit/94a38ef0d2d820f8c72cc07483de4a15c4dc5e4c) is a different global-unit obstruction, where the ambient unit group is decisive rather than independent local units. The new b1954 correction is a prime exponent subgroup <32> forced by its initial shifted coordinate, not merely a new odd modulus.
+
+Exact arithmetic replay for the three-place unit lock:
+
+```js
+function unitRows(p,L,exponents) {
+ const b=1921,mod=x=>((x%p)+p)%p;
+ const mul=(a,bv)=>{let c=Array(5).fill(0);for(let i=0;i<3;i++)for(let j=0;j<3;j++)c[i+j]=mod(c[i+j]+a[i]*bv[j]);for(let i=4;i>=3;i--){c[i-1]=mod(c[i-1]-8*c[i]);c[i-2]=mod(c[i-2]-b*c[i]);c[i-3]=mod(c[i-3]+8*c[i])}return c.slice(0,3)};
+ function pow(a,e){let z=[1,0,0];for(e=BigInt(e);e;e>>=1n){if(e&1n)z=mul(z,a);a=mul(a,a)}return z}
+ let roots=[];for(let i=0;i<p;i++)if(mod(i*i*i+8*i*i+b*i-8)===0)roots.push(i);
+ if(roots.some(i=>mod(3*i*i+16*i+b)===0))throw Error("nonseparable");
+ if(L !== (roots.length===0?BigInt(p)**3n-1n:roots.length===1?BigInt(p)**2n-1n:BigInt(p-1)))throw Error("algebra exponent");
+ let pr=L/13n,th=[0,1,0],al=s=>[mod(8*s),p-1,0],tp=pow(th,pr),u=mul(pow(al(1),3n*pr),pow(tp,12n)),bank=Array.from({length:13},(_,j)=>pow(u,BigInt(j)).join());
+ if(new Set(bank).size!==13||pow(u,13n).join()!=="1,0,0")throw Error("unit order");
+ let rows=[];for(let [epow,e] of exponents){let x=Number(2n**BigInt(epow)%BigInt(p));for(let s=0;s<p;s++)if(mod(64*s*s*s+64*s*s+b*s-1)===x){let eta=mul(pow(al(s),3n*pr),pow(tp,BigInt((13-(e+3)%13)%13))),j=bank.indexOf(eta.join());if(j>=0)rows.push([s,e,j]);}}
+ return rows;
+}
+let all=Array.from({length:13},(_,e)=>e);
+let r3=unitRows(3,26n,all.map(e=>[1,e])).filter(x=>x[0]===0);
+let r29=unitRows(29,29n**3n-1n,all.map(e=>[11,e]));
+let candidates=r3.filter(x=>r29.some(y=>x[1]===y[1]&&x[2]===y[2]));
+if(JSON.stringify(candidates)!=='[[0,2,6],[0,9,1]]')throw Error("3/29");
+let r79=unitRows(79,79n**2n-1n,[[2,2],[35,9]]);
+if(JSON.stringify(r79)!=='[[4,9,5]]'||candidates.some(x=>r79.some(y=>x[1]===y[1]&&x[2]===y[2])))throw Error("79");
+console.log("1921 three-place lock closed");
+```
