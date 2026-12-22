@@ -58,3 +58,13 @@ Replay: construct the stated order and weighted graph with no neutral-neutral ed
 - [Heraclitus's disjoint-cycle rank/prime price](https://github.com/eliottcassidy2000/absolute-shtuka/blob/243e9e64974fff1a43f4a20ce9e99a256808d346/research/heraclitus-project03-seven-cycle-sharp-third-depth-and-prime-price.md): simultaneous independent cycle resources have a shared physical budget; the same disjointness principle here yields an additive sharp mark price, not a determinant or actual-prime identity.
 
 Next: overlapping or unequal opposite shores; separate necessary conditions for actual consecutive primes. The original Gilbreath conjecture remains open.
+
+## Sharp maximum over a fixed cyclic layout (Euler's immediate extension)
+
+Extend [Euler's sharp 40-bank census](https://github.com/eliottcassidy2000/math/blob/08b71b21afe9da7abb31d22aae0f03215b7dcb34/research/euler-gilbreath-59-mark-triple-correction-sharp-census.md). Put X=(B+1)/2. At the threshold the maximum number of banks of the specified full-disjoint equal-split kind passing isolating tests on one fixed layout is
+
+    2X * binom(X+k−2,k−2).
+
+The ordered transition blocks are forced by cutting at ground. Write c_i for total internal neutrals of block i, a_i=A−c_i, and g_0,...,g_k for exterior gaps. If some a_i<0 there is no bank. For each residual vector r_j≥0, sum r_j=X, the left extensions satisfy x_1=g_0−r_0, x_(i+1)=g_i−r_i−a_i+x_i, with 0≤x_i≤a_i and g_k−a_k+x_k=r_k. This follows from the disjoint zero-cost intervals: left and right extensions must be contiguous, and any leftovers lie between them. Exactly one physical ground lift is omitted, so no leftover site can be adjacent to ground: its isolating prefix would need both lifts omitted. Thus r_0=r_k=0. The k−1 remaining coordinates have binom(X+k−2,k−2) compositions, each giving at most one bank before choosing the omitted lift, of which there are 2X choices. All ordinary isolating tests pass and the ground-adjacent gaps consist only of private sites.
+
+To attain the bound set every a_i=X and every exterior gap g_j=X (internal c_i=A−X≥0, arbitrarily distributed among the l−1 interior gaps). Then x_i=X−sum_{j<i}r_j always lies in [0,X], and x_k=0 as required by the last gap. Every composition is feasible, each of its 2X omissions valid. For (k,l)=(3,3), this recovers 40; for (5,3), it gives 14*binom(10,3)=1680; for (3,5), it gives 32*17=544. These counts pertain to the specified subclass only, not all possible mixed-cut intersections.
