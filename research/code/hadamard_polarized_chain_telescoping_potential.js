@@ -1,0 +1,7 @@
+let memo=new Map;
+function maxcount(g,N,f){if(N<=1)return 0;let key=g+","+N+":"+f.slice(1,N+1).join(",");if(memo.has(key))return memo.get(key);let r=f[N],d=g-r,hi=Math.floor(N/2)+1,ell=new Int32Array(N+2);ell[1]=g;ell[N]=r;let best=-Infinity,worst=Infinity;
+function build(j,hprev,kprev,S){if(j<hi){let dp=d-kprev;S+=dp*(dp+1)/2;for(let i=2;i<hi;i++)ell[i]=g-f[N+1-i]+ell[N+1-i];let ff=new Int32Array(N+1);for(let i=1;i<N;i++)ff[i]=f[i]-ell[i]+ell[i+1];S+=maxcount(g,N-1,ff);best=Math.max(best,S);worst=Math.min(worst,S);return}
+let h=f[j]-r,a=h-hprev;for(let b=0;b<=a;b++){let k=kprev+b;if(k>d)continue;ell[j]=r+k;build(j-1,h,k,S+b*(a-b)+b*(hprev-kprev));}}
+build(N-1,0,0,0);if(best!==worst)throw Error('unequal path leading power');let P=0;for(let j=1;j<=Math.floor(N/2);j++){let d=f[j]-g;P+=d*(d+1)/2;}if(best!==P)throw Error('potential');memo.set(key,best);return best;}
+let out=[];for(let N=2;N<=6;N++)for(let g=1;g<=3;g++){function rec(a){if(a.length<g){for(let i=a.at(-1)||0;i<=N/2;i++)rec([...a,i]);return}let E=a.concat(a.map(x=>N-x)),f=new Int32Array(N+2);for(let j=1;j<=N;j++)f[j]=E.filter(x=>x>=j).length;let M=maxcount(g,N,f);out.push({N,g,a,M});}rec([]);}
+console.log({checks:out.length});
