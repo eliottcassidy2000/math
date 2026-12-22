@@ -25,7 +25,7 @@ Let r_n=2^n−1 and C_n^σ=a_(r_n)^σ. Since gcd(r_n,r_m)=r_gcd(n,m), the C^+ an
 
 ## Primitive divisors on both rails
 
-There is an elementary proof for this special base of the two-sided primitive divisor assertion (a known general Aurifeuilian phenomenon). Every odd r>=7 has a prime of exact order ord_l(2)=4r in EACH a_r rail. Exceptions are exactly the + rail at r=1 (has 5, primitive there, so actually + succeeds and - fails), and + rail at r=3,5; at r=3 the other rail has 13, at r=5 it has 41.
+There is an elementary proof for this special base of the two-sided primitive divisor assertion (a known general Aurifeuilian phenomenon). Every odd r>=7 has a prime of exact order ord_l(2)=4r in EACH a_r rail. Exceptions are exactly the minus rail at r=1 and the plus rail at r=3,5. The other rails have primitive primes 5,13,41 respectively.
 
 For clarity define P_r^σ=prod_{d|r}(a_d^σ)^mu(r/d). If l divides either rail, its minimal index f=ord_l(2)/4 is odd, and the same rail contains it precisely at multiples of f. By LTE its valuation is v_l(2^(2f)+1)+v_l(r/f). Möbius inversion shows that the only imprimitive prime l possibly dividing P_r^σ has r=f*l^j, j>=1, and appears to exponent exactly one. Since f divides (l-1)/4, such l must be the largest prime divisor of r; all other P_r^σ primes have exact order 4r. The formula also proves P_r^σ is an integer.
 
