@@ -30,3 +30,23 @@ for(let k=2;k<=8;k++){
  if(T!==2**k||Math.ceil(Math.log2(T/2+1))!==k)throw Error("transition");
 }
 ```
+
+## Trusted-span sharpening: no physical reread forces k, not k-1
+For the trusted-span L=2^k-1 candidate fiber, the bound q>=k-1 from transition count is not attainable. If depth k-1 were sufficient, its full binary tree would need exactly 2^(k-1)-1 internal nodes; initial T=2^k-2 and every internal node can remove at most two transitions. Thus the tree is perfect, all leaves monochromatic at its last depth, and every query drops exactly two transitions in the sum for its daughters.
+
+At the root, a physical interval is a contiguous linear gap block. To remove two color transitions it must cut at two interior boundaries; the selected interval is an odd-length strictly alternating block with endpoints of the same color. Follow that selected branch. At each node where the surviving candidates are such a contiguous odd alternating block, its circular closure edge has zero transition. To remove two transitions, the next interval must select a strictly internal odd-length subblock (otherwise it cuts at most one actual differing-color boundary). Follow that selected subblock. At the final internal node of this branch, T=2 (leaves both T=0 and the query must remove exactly two). The surviving block is exactly three consecutive physical gaps, with colors A,B,A. The only possible interval that cuts both transitions must contain precisely the middle gap, excluding its immediate physical neighbors. That is an adjacent interval already read in the initial cycle, contrary to once-only reading. Therefore depth is at least k, matching the ordinary full-reconstruction upper bound after the natural cycle. This argument is specific to physical no-reread, and does not transfer to an arbitrary first-stage graph.
+
+## Literal actual-prime base case (k=2)
+Both lower bounds hold **unconditionally** for three-gap windows with all ordered residues mod12 given. Without span, use first transcript (1,2,1;10), where 10 is reported total half-gap span. Actual candidate tapes and prime lists:
+- (1,2,1): 5,7,11,13 (zero; span report lied);
+- (7,2,1): 293,307,311,313 (positive; first report lied);
+- (1,8,1): 6761,6763,6779,6781 (zero; second report lied);
+- (1,2,7): 857,859,863,877 (positive; third report lied).
+
+All have ordered residues (5,7,11,1) mod12. Their candidate order alternates exactly. Two additional interval reads necessary and sufficient after the four initial natural-cycle reads.
+
+For trusted exact span 16 and adjacent reports (7,8,7), the three literal tapes are:
+- (1,8,7): 2801,2803,2819,2833 (positive);
+- (7,2,7): 24749,24763,24767,24781 (zero);
+- (7,8,1): 46649,46663,46679,46681 (positive).
+Both list pairs of length-two available intervals have mixed target statuses, so one additional interval cannot finish; two suffice. Ordered residues again agree. All seven displayed windows verified by independent trial division. The seven-gap whole-fiber search through 20 million found no such common basis; not an impossibility claim. 
