@@ -47,3 +47,36 @@ Another concrete observable: if X is the number of elementary order-four nodes, 
 - [THM-3115 monomial-fiber Newton transport](https://github.com/eliottcassidy2000/math/blob/dba52210f48b7f0c4d85c6029a4b635ee8533ef5/01-canon/theorems/THM-3115-low-degree-monomial-fibre-newton-refinement-transport.md) motivates isolating the first nonuniversal coefficient and transporting it across refinement channels; here all common terms factor first, leaving a positive expectation over four-node defects.
 
 This concerns the abstract signed-extinction coset tree. It does not identify physical prime-gap lifts or the leading Gilbreath wall.
+
+## 3. Exact extension to all groups through order 512
+
+The index-two characters of an abelian type with exponent partition p=(a_1,...,a_t) are binary nonzero vectors. If the least exponent among coordinates on which a character is nontrivial is b, its kernel lowers one exponent b by one. Indeed choose an active coordinate of exponent b; elementary changes of generators in every active coordinate of larger or equal exponent eliminate their signs by adding that chosen generator, so only its parity remains. If m_b is the multiplicity of b and g_b is the number of larger exponents, the number of such characters is (2^m_b−1)2^g_b. Thus the recurrence can be evaluated directly on integer partitions, with rational alpha and integer R, no listing search.
+
+Exact comparison for all partitions of 2,...,9 (groups of orders 4 through 512) gives no duplicate alpha values: respective type counts are 2,3,5,7,11,15,22,30. This is a finite separation test, not injectivity at arbitrary order. Nor is alpha merely monotone under dominance of exponent partitions: at order 32 the type (3,1,1) strictly dominates (2,2,1), yet alpha is larger, 57890216/2459311 versus 174274088/7406239. In particular group-order and subgroup rank alone do not determine this coefficient.
+
+```js
+function gcd(a,b){return b?gcd(b,a%b):a}
+function red(n,d){let g=gcd(n,d);return [n/g,d/g]}
+function add(a,b){return red(a[0]*b[1]+b[0]*a[1],a[1]*b[1])}
+function mul(a,b){return red(a[0]*b[0],a[1]*b[1])}
+function* parts(n,max=n){if(!n){yield [];return}for(let b=Math.min(n,max);b>=1;b--)for(let a of parts(n-b,b))yield [b,...a]}
+let memo=new Map([["1",{R:1n,A:null}]]);
+function rec(p){let key=p.join(",");if(memo.has(key))return memo.get(key);
+ let e=p.reduce((a,b)=>a+b,0),sum=0n,A=[0n,1n];
+ for(let b of new Set(p)){
+  let m=p.filter(x=>x===b).length,g=p.filter(x=>x>b).length;
+  let w=(2n**BigInt(m)-1n)*2n**BigInt(g);
+  let z=p.slice();z[z.indexOf(b)]--;z=z.filter(Boolean).sort((a,b)=>b-a);
+  let sub=rec(z),wt=w*sub.R**2n;sum+=wt;
+  if(sub.A)A=add(A,mul([wt,1n],sub.A));
+ }
+ let R=2n**BigInt(e-1)*sum;
+ A=e===2?red(R,2n):mul([2n,sum],A);
+ let out={R,A};memo.set(key,out);return out;
+}
+for(let e=2;e<=9;e++){
+ let vals=[...parts(e)].map(p=>rec(p).A.join('/'));
+ if(new Set(vals).size!==vals.length)throw Error('collision '+e);
+ console.log(e,vals.length);
+}
+```
