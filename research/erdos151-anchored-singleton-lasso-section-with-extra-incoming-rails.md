@@ -1,0 +1,35 @@
+# An anchored complete singleton lasso admits a global repair section
+
+2026-12-22. This extends [the intrinsic singleton rail and closed-cycle repair](https://github.com/eliottcassidy2000/math/commit/0c19c43d3e772ccbdbcd3a9f8a336593f0bb6d85) and [Shannon's all-length closed cycle extension](https://github.com/eliottcassidy2000/math/commit/ae23231c80406341cd8a28fce99c7b5175f26f1b) to the original anchor, including an actual path entering a cycle with two incoming rails. The key is distinguishing the second incoming rail from the distinguished predecessor in the chart.
+
+## Statement
+Let S be a finite set of singleton-chart centers in a simple K4-free host. At each h the full link is one of the four charts, with distinguished predecessor p, independent A, and B0,B1,B2,B3; p is adjacent in the link precisely to A. Allow the original anchor predecessor to be deleted from the exterior problem, in which case its edges are simply absent. Let f(h)=B0 be its successor, and assume f(h) is in S for every h. Each successor arrow is asymmetric, and at its receiving endpoint the source is either the distinguished predecessor or an A-nontwin. In the actual fully colored singleton charts the latter is exactly the possible additional incoming rail in type [9,9,14,14], as checked in the prior 176-chart replay. In particular neither B sites nor A twins can be additional incoming rails. This is a stated physical condition on the selected successor arrows, not an assumption about all other center adjacencies.
+
+Fix any legal coloring on the exterior of S. Then it extends across S. Further, any chosen root z in S with no distinguished predecessor in S can have its entire four-edge A word made uniform zero. For the original isolated-triangle bank whose unique forbidden word is balanced, this changes its anchor as needed, provided all the other frozen anchor-chart edges remain the specified ones. For example this applies if the other centers in S are outside the original central neighborhoods and only z's own A spokes are the anchor ports being changed. It does not show the recursive transfer always yields a successor-closed set.
+
+## Ordered repair
+Remove S. At every center h, its link with B0 deleted is bipartite: A vs {p,B1,B2,B3}; if p is absent remove it as well. Color spokes to the exterior 0 on A, 1 on the other shore. All triangles with just one center are legal.
+
+Classify the internal successor edges as:
+- ordinary, source is the receiver's distinguished predecessor: color 1. All common exterior neighbors at the receiver are A, with receiver spokes 0.
+- additional, source is an A-nontwin at the receiver: color 0. All common exterior neighbors at the receiver are in its opposite shore, with receiver spokes 1.
+
+On every other center-center edge (a chord) both endpoints classify the opposite site as A or B. To justify this condition: a center site's distinguished predecessor that is itself in S and is an actual incoming rail has that site as its successor by intrinsic outgoing uniqueness. Thus it cannot be a nonrail chord. B0 is always a rail; B1,B2,B3 constitute B in the chord chart. For A-A color 0, B-B color 1. These rules accommodate all exterior pages, because at each endpoint the shared exterior neighbor set lies on the other shore. For opposite-type chords the common exterior spokes at the two ends differ, so the chord is free. Orient each free chord from its A endpoint to its B endpoint, color it 0 if forward in a chosen total order and 1 if backward.
+
+Order the distinguished root's entire simple forward orbit first, in successor order, until the first repeated vertex. This is a lasso. Every rail on this orbit is either forward-consecutive or backward (the final repeat). Append remaining cycle blocks in successor order; append all other vertices in increasing distance to these already ordered sets, so each added tail points backwards. Thus for EVERY rail u->v it is impossible to have u<w<v for any center w. The root is first. This order exists for any finite functional graph with no loops, including multiple incoming branches.
+
+## All center triangles
+- No rail: each vertex sees the other two in opposite A/B shores. If any chord is A-A then a B-B chord also occurs, yielding both colors; otherwise free-chord orientations form a directed triangle, which has a forward and backward arc.
+- Exactly one ordinary rail u->v: third w is A at v, and at w the two chords use opposite shores. If either chord is A-A it gives color 0 against rail 1. Otherwise both chords must be free and orient v->w->u, or a B-B chord together with an A-A chord (already handled). Both free chords can be 1 only if u<w<v, excluded by ordering.
+- Exactly one additional rail u->v: third w is B at v (if w were its predecessor, this would already be a second rail). At w the other two sites use opposite shores. Either there is a B-B chord giving 1 against rail 0, or both free chords orient u->w->v. Both could be 0 only if u<w<v, again excluded.
+- Two rails in a triangle cannot form a directed two-step path: a distinguished predecessor and successor are nonadjacent, and an A-nontwin is also nonadjacent to B0. Nor can two rails have the same source. If they enter the same center, either one is ordinary and one additional, giving opposite colors, or both sources are in the independent A shore and there is no triangle. Three rails would include a directed two-step path, impossible.
+
+Thus every triangle of the repaired graph is nonmonochromatic.
+
+## The root word survives the global repair
+Every exterior A spoke of the root z is 0 by definition. An internal A site a of z cannot be its successor or distinguished predecessor. If a->z is a rail, it is additional, color 0. If za is a chord, it is either A-A (0) or a free chord oriented z->a, hence forward because z is first. Thus ALL root-A bits are zero, even if some mark sites reoccur in the successor collection. A global complement on edges touching S would instead give all ones and is still a legal extension, since every one-center triangle has opposite exterior spokes. Either uniform word changes a balanced singleton anchor. Importantly this is not a sequence of independent local fixes: it is one simultaneous extension of the lasso, and avoids all chord triangles including the entry with two incoming rails. An escape to a non-singleton receiver remains a genuinely separate finite boundary condition.
+
+## Archive bridge
+- [Gilbreath crown slab functional-graph Smith law](https://github.com/eliottcassidy2000/math/commit/f66c981a8948288ba4b3d018e1e0fe088173f6b9): keep the whole cycle/tail decomposition, rather than counting a local crown.
+- [First-hit events into local tournament automorphism towers](https://github.com/eliottcassidy2000/math/commit/f3ca2be08cbfce42724a706de2069e71c3e8e1ba): distinguish the marked entrance from subsequent stabilization. Here root first in the lasso is the exact anchoring constraint.
+- [Anchored curvature alias XOR components](https://github.com/eliottcassidy2000/math/commit/dc6babdcf3982d9242d7fea908b763d8ec1ed) motivates retaining the signed extra edge rather than dropping it. 
