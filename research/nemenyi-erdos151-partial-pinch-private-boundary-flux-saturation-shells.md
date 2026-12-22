@@ -34,3 +34,16 @@ For the arbitrary-square case, localize the independently replayed ten-type clos
 Hence b_1(D∪Q)<=b_11(D) and b_9(D∪Q)<=b_19(D); m<=b_19(D)+8b_11(D). The tree bound gives b_19<=2,097,151P, b_11<=8191P, m<=2,162,679P, and N=(2m−P)/3<=1,441,786P. This is not claimed sharp. The geometric point is that even at girth 4 or 5 the private boundary cannot have vanishing density in increasingly large partial components.
 
 Archive mechanisms: [Moore57 kept routes and named boundary flux](https://github.com/eliottcassidy2000/math/commit/bad9fd2ce96225f5852b8ce486ecb89923a6284d) motivates counting only directed returns crossing the actual physical boundary; [October Collatz annular Gram/overlap payment](https://github.com/eliottcassidy2000/math/commit/793ee363b488c7f88527680966f88f49578ba2a1) motivates separate inner and outer shells instead of conflating radius-one leakage with radius-nine saturation; [diameter-two Moore closed-ball cycle count](https://github.com/eliottcassidy2000/math/commit/bbe77d8f972fd6d8ec35c7c435b1c451f23fed6c) supplies the cycle-versus-ball counting viewpoint. These are analogies in method, not deductions of #151 from those other problems.
+
+## Improvement: the open-Petersen veto shrinks radius nine to radius two
+
+[Gauss's open Petersen-minus-edge test](https://github.com/eliottcassidy2000/math/commit/d3d0e471f2e1d76a52e8d32450bfbd9a8747f0ae) excludes the local ten-site patch even with both final ports open. The geometric construction of its four middle paths and two diagonal attachments is within distance two of the initial endpoint pair; the patch tests only marked internal sites, and no unknown far endpoint is read. Consequently an internal center pair carrying four returns cannot have a terminal whose both endpoint modules have distance >=3 from Z=D∪Q. In §2 use t=number of good sites incident to a vertex at distance <=2 instead, with the same flux proof. This gives the substantially stronger
+```
+m <= b_2(Z)+8b_1(Z).
+```
+When H is square-free this is m<=15P+8·7P=71P, so N=(2m−P)/3<=47P, improving the earlier radius-nine estimate and the more conservative count using only deep starting edges. In arbitrary H the local square closure from §3 gives Q⊆B_10(D), hence
+```
+m <= b_12(D)+8b_11(D) <= (16383+8·8191)P =81911P,
+N <= 54607P.
+```
+Integer rounding in the last estimate can be kept as 3N<=163821P. The direct flux bound differs from counting only starts guaranteed to stay in a selected good region: the inverse of the ordered high-adjacency map limits actual boundary escapes by the number of possible terminal incidences, regardless of the start's distance. The proof depends on the open-Petersen collar audit and the physical pinch lemmas, not a general statement about arbitrary subcubic graphs.
