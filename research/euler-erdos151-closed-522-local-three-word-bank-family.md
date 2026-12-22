@@ -134,3 +134,37 @@ if(F.length!==544||out.num!==2318844||JSON.stringify(rounds)!=='[22,0]'||S.size!
 console.log({rounds,byDegree,n:S.size,inputs:inputs.size,firstOutputBanks:first.banks.length});
 
 ```
+
+## Compression sharpened: two words do not suffice, even with an initial warm-up
+
+Apply [Kaczynski's double-perpendicular test](https://github.com/eliottcassidy2000/math/commit/c60ca7c454514b4624403d3ec51eff6d6266b02f) to the same 2,318,844 chart clauses. There are 22, 64, and 106 intrinsically closed pinned banks at caps 1, 2, 3. Fixed-point pruning gives respectively 12, 28, and 106. At cap two, the simultaneous survivor counts are 64,56,32,28. All 28 surviving banks are four-port and form four orbits under port permutations and global bit complement: least numeric mask representatives 2,8,10,40 with orbit sizes 8,6,6,8. At three every intrinsic bank remains.
+
+Allow any number of warm-up steps using up to three words, but ask for a uniform guarantee of entering the 28-state two-word closed family. Start the usual reachability attractor from those 28, and add a bank iff every possible trapping chart from it has a choice landing in the current attractor, or an immediate empty escape. The first expansion adds zero. Therefore the other 78 cannot be forced into that lower-budget regime in this abstract chart game, even with arbitrarily many allowed warm-up rounds (the environment chooses a retaining chart each step). Of the previous scan's 78 labeled minimizing outputs, 54 lie in that 78-state complement. This is not a claim that repeat choices can be glued into a physical graph.
+
+Replay addition, immediately after the earlier code:
+```js
+function perp(k,s){
+ let z=0;
+ for(let a=0;a<1<<k;a++){
+  let ok=true;
+  for(let b=0;b<1<<k;b++)if(s>>b&1){let t=a&b;if(t===a||t===b){ok=false;break}}
+  if(ok)z|=1<<a;
+ }
+ return z;
+}
+function fixed(cap){
+ let Q=new Set(F.filter(({k,bad})=>pop(bad)<=cap&&perp(k,perp(k,bad))===bad).map(({k,bad})=>[k,bad].join(',')));
+ let log=[Q.size];
+ for(;;){
+  let d=[...Q].filter(k=>cs.get(k)?.some(l=>!l.split(';').some(w=>Q.has(w)||w.endsWith(',0'))));
+  if(!d.length)break;
+  for(let k of d)Q.delete(k);log.push(Q.size);
+ }
+ return {Q,log};
+}
+let one=fixed(1),two=fixed(2),three=fixed(3);
+let grow=[...three.Q].filter(k=>!two.Q.has(k)&&(!cs.has(k)||cs.get(k).every(l=>l.split(';').some(w=>two.Q.has(w)||w.endsWith(',0')))));
+if(JSON.stringify([one.log,two.log,three.log])!=='[[22,14,12],[64,56,32,28],[106]]'||grow.length||first.banks.filter(x=>!two.Q.has(x)).length!==54)throw Error('sharp cap replay');
+```
+
+This is an instance of [first-hit complementary witness trees](https://github.com/eliottcassidy2000/math/commit/f3ca2be08cbfce42724a706de2069e71c3e8e1ba), [named half-edge returns](https://github.com/eliottcassidy2000/math/commit/e8e458d094e79039b5e4ba815fba58856b620a16), and [the fixed-path staircase order](https://github.com/eliottcassidy2000/math/commit/c81ebafa90713acb2c8c7dca53184c89490f6f94): respectively the first entry target, retention of its actual receiver, and distinction between shrinking a local mask and realizing a return.
