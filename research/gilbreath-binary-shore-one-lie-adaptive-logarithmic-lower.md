@@ -1,0 +1,22 @@
+# A logarithmic adaptive lower bound for one silent span lie
+
+For n binary shores, one known anchor and all distinct span reads, let Q(n) be the least worst-case number of adaptive reads correcting one silent lie. Then
+```text
+n + log₂ n − log₂ log₂ n − O(1) ≤ Q(n) ≤ n + log₂ n + O(1).
+```
+This extends [Euler's all-size n+3 bound](https://github.com/eliottcassidy2000/math/blob/3f6745088f6705391db217b3c20a16d918d59b64/research/euler-gilbreath-binary-shore-one-lie-global-lower-bound.md) and nearly matches the [fixed-cycle-first upper bound](https://github.com/eliottcassidy2000/math/blob/08ee7cd72e66917819c746582e70bf0fd057a460/research/gilbreath-binary-shore-one-lie-cycle-adaptive-budget.md). Values at the endpoints are literal binary bits. The argument is not a prime-gap realization theorem.
+
+## Long chains on the all-zero branch
+Fix a deterministic optimal protocol, let N=n+1 vertices include the anchor, and follow the all-zero reports to completion. If the final query graph had a cut of size at most one, its indicator (complemented to be zero at the anchor) and the zero tape would both be consistent with at most one lie. Therefore its terminal graph is connected and bridgeless, with q0=N+b edges and minimum degree at least two. The sum of degree excess over two is 2b. Declare the anchor and all vertices of degree at least three to be branch vertices; there are at most 2b+1. Contract maximal degree-two chains between branch vertices to edges, allowing loops. Their number is at most 3b+1, since each internal vertex of a chain removes one edge under contraction. Hence some chain has ℓ≥(N+b)/(3b+1) edges, and no interior vertex is the anchor.
+
+Let e be the last edge **in this chain** to be queried on the zero branch, at time i. In the larger side of e along the chain there are m≥floor(ℓ/2) choices of another edge f. For each f use the tape which is one exactly on the segment of internal vertices between e and f, and zero elsewhere. The only nonzero responses in the whole zero-branch graph would be at e and f. The two shores of e were chosen on the same side, so the sign at e is the same for every f in this family. Thus the adversary can reproduce the zero branch up to i−1 (lie at f) and reveal the common truthful nonzero response at e. At this point every surviving tape in this family has spent its unique lie. As f ranges outward, the segments are nested.
+
+## Free merges do not locate the lie
+Take the graph formed by the first i queried edges, ignoring the answers. Its components containing the full selected chain and the anchor are pinned, with these two possibly the same. On the chain component, each vertex's bit in our family is either constant or a common-direction threshold in the ordered parameter f. On the separate anchor component, if any, all bits are zero. Every other component can independently be constant zero or constant one: changing that choice affects none of the first i queries, and keeps the one lie at f. If c_i is the component count, there are at least c_i−2 free components.
+
+After the reveal maintain precisely this type of family. When a query joins two free components, answer zero, merging their two free bits into one. When it joins a free component to a pinned component, again answer zero, assigning the free component the threshold bit of the named pinned endpoint. Both operations reduce the number of independent free bits by one and remove no f-candidates. Queries inside a free component also give zero. All remaining queries compare two constants or common-direction threshold bits; their difference has at most two possible values, so retain the larger surviving subfamily. This preserves the threshold structure (and connecting the two pinned components does not remove a free bit). No new lie is used.
+
+Recovery thus needs at least c_i−2 later queries that remove free bits and at least ceil(log₂ m) other later queries that eliminate candidate f values. They are disjoint costs. Since i≥N−c_i, the worst path is at least N−2+ceil(log₂ m).
+
+## Combine the two adversaries
+Let k=Q(n)−n. The all-zero graph has b≤k−1. The fixed-cycle protocol supplies k≤1+ceil(log₂ N), so the chain bound implies m≳N/log N for all sufficiently large N. The adversarial reveal bound gives k≥log₂ N−log₂ log₂ N−O(1). Together with the cycle strategy this proves the stated leading overhead. In particular the observed constant excess three at small sizes cannot persist.
