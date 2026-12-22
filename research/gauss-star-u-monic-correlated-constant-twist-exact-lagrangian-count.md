@@ -49,3 +49,30 @@ let hist={};for(let a=0;a<4;a++)for(let b=0;b<4;b++)for(let c=0;c<4;c++)for(let 
 The hist over 256 assignments is 27:96,405:72,2025:72,5265:12,222615:4, checking consistency with the independent label choices.
 
 Three archive lenses: [Hilbert equidecomposability for tournaments](https://github.com/eliottcassidy2000/math/commit/30c931d145aa0ecf08e5f2ec3807e28e868cc0a) suggests comparing partitions by actual compatible marks; [k-fold partition identity](https://github.com/eliottcassidy2000/math/commit/4ee6673be33adde60ebbeffd15d9d2a283783849) motivates the weighted product over equality classes; [marked symplectic quotient for alternating square-zero targets](https://github.com/eliottcassidy2000/math/commit/d1308ca4c4ee177820aae4b97f8be7fb4dd09aa4) provides the distinction between projected W and its isotropic lift. The remaining integral flag and later rational chains need their own counts.
+
+Independent explicit line/plane replay for 132 lifted Lagrangians across representative nonzero-[3] twist assignments and [2] choices (run as JS function body):
+```js
+const pop=x=>{let c=0;while(x){x&=x-1;c++;}return c;};
+const masks=Array.from({length:32},(_,i)=>i).filter(x=>pop(x)>=3),full=t=>t|(pop(t)%2?32:0);
+const can=(x,s)=>x&(s&-s)?x^s:x;
+const v=(t,x)=>BigInt(can(x,full(t)))<<BigInt(6*masks.indexOf(t));
+const dot=(x,y)=>{let a=0;for(let i=0;i<masks.length;i++)a^=pop(Number(((x&y)>>BigInt(6*i))&63n))&1;return a};
+function N(x,i,j){let u=(1<<i)|(1<<j),out=0n;for(let k=0;k<masks.length;k++)if((masks[k]&u)===u&&pop(Number((x>>BigInt(6*k))&63n)&u)%2)out^=v(masks[k],u);return out}
+const R=x=>[0,1,2,4].reduce((z,i)=>z^N(x,3,i),0n);
+const E=x=>masks.reduce((z,t,k)=>z^(pop(t)%2?x&(63n<<BigInt(6*k)):0n),0n);
+const M4=x=>E(x)^N(x,1,2);
+function scalar(x,D,k){return masks.reduce((z,t,i)=>{let a=0;for(let j=0;j<5;j++)if(t>>j&1)a^=D[j];return z^((a>>k&1)?x&(63n<<BigInt(6*i)):0n)},0n)}
+function verify(L,G){if(L.length!==17)throw Error('dimension');let B=new Map();const reduce=x=>{while(x){let p=x.toString(2).length;if(!B.has(p))break;x^=B.get(p)}return x};for(let x of L){let y=reduce(x);if(!y)throw Error('dependent');B.set(y.toString(2).length,y)}for(let x of L)for(let y of L)if(dot(x,y))throw Error('not iso');for(let x of L)for(let f of G)if(reduce(f(x)))throw Error('not stable')}
+let c=0;for(let D of [[0,0,0,1,0],[0,0,1,1,0],[0,1,0,1,0],[1,0,0,1,0],[0,2,2,1,0]])for(let c2 of [0,1,2,3]){let G=[x=>N(x,0,1),x=>N(x,0,2),x=>N(x,3,4),M4,...[0,1].map(k=>x=>scalar(x,D,k)^((c2>>k&1)?E(x):0n)^(k===0?R(x):0n))];let weight=t=>D.reduce((z,x,j)=>z^((t>>j&1)?x:0),0);
+let Q=[25,26,28,31],groups=[7,15,23,31],odd=[11,19,13,21,14,22],even=[27,29,30];let count=0;
+for(let pairings of [[[0,1],[2,3]],[[0,2],[1,3]],[[0,3],[1,2]]]){if(pairings.some(([a,b])=>weight(Q[a])!==weight(Q[b])))continue;
+let fixed=[v(7,3)^v(31,3),v(7,5)^v(31,5),v(15,3)^v(23,3),v(15,5)^v(23,5),...even.map(t=>v(t,t&7))];
+for(let [a,b] of pairings){let x=v(Q[a],24),y=v(Q[b],24);fixed.push(x^y,R(x)^R(y))}
+for(let q of [0,3,5,6]){if(q){let i=[0,1,2].filter(j=>q>>j&1);if(weight(odd[2*i[0]])!==weight(odd[2*i[1]]))continue}
+let coords=odd.reduce((x,t,i)=>x|((q>>(i>>1)&1)<<i),0);
+if(!coords){verify([...fixed,...odd.map(t=>v(t,t&7))],G);count++;continue;}
+let pivot=31-Math.clz32(coords&-coords),E0=odd.map(t=>v(t,t&7)),W=0n;for(let i=0;i<6;i++)if(coords>>i&1){let t=odd[i],pair=t&7,one=pair&-pair,opp=t^pair;W^=v(t,one|opp)}
+let vert=[];for(let i=0;i<6;i++)if(i!==pivot)vert.push(E0[i]^((coords>>i&1)?E0[pivot]:0n));for(let a of [0,1]){verify([...fixed,...vert,W^(a?E0[pivot]:0n)],G);count++}
+}}
+let expect=new Set(D.slice(0,3)).size===1?21:3;if(count!==expect)throw Error([D,c2,count,expect]);c+=count;}return c;
+```
