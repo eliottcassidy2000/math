@@ -60,3 +60,38 @@ Hence ordinary abc implies A_5<=X^(13/8+o(1)) for the entire star carrier, even 
 ```js
 const abs=n=>n<0n?-n:n;function gcd(a,b){a=abs(a);b=abs(b);while(b)[a,b]=[b,a%b];return a}function vp(a,p){a=abs(a);let h=0;if(!a)throw Error("zero");while(a%p===0n){a/=p;h++}return h}function primes(n){n=Number(abs(n));let s=[];for(let p=2;p*p<=n;p++)if(n%p===0){s.push(p);while(n%p===0)n/=p}if(n>1)s.push(n);return s}let cases=0,checks=0,maxg=1n;for(let A0=-50;A0<=50;A0++)for(let B0=-50;B0<=50;B0++){let A=BigInt(A0),B=BigInt(B0);if(gcd(A,B)!==1n||!A||!B)continue;let H=A*A+3n*B*B,L=2n*A*B,F=[L-H,L,L+H,A*A-3n*B*B],b=F.map(x=>x*x);if(b.some(x=>!x)||new Set(b.map(String)).size!==4)continue;let phase=[H,A*B,(A-B)*(A-3n*B),(A+B)*(A+3n*B)],G=phase.reduce((x,y)=>x*y,1n),P=b.reduce((x,y)=>x*y,1n);let D=[H*phase[2],-8n*A*B*H,-4n*A*B*phase[2],-H*phase[3],-phase[2]*phase[3],4n*A*B*phase[3]],z=0;for(let i=0;i<4;i++)for(let j=i+1;j<4;j++){if(b[i]-b[j]!==D[z++])throw Error("factor");}let sites=[0n,...b.map(x=>P/x)],gg=sites.reduce((a,b)=>gcd(a,b),0n);if(gg>maxg)maxg=gg;let V=1n;for(let i=0;i<5;i++)for(let j=i+1;j<5;j++)V*=abs(sites[i]-sites[j]);if(V!==128n*P**6n*abs(G)**3n)throw Error("V");let ps=new Set([2,3,...F.flatMap(primes),...phase.flatMap(x=>x===H?primes(x):[]),...primes(A),...primes(B),...primes(A-B),...primes(A+B),...primes(A-3n*B),...primes(A+3n*B)]);for(let p0 of ps){let p=BigInt(p0),E2=0;for(let i=0;i<5;i++){let vv=sites.filter((_,j)=>i!==j).map(x=>vp(sites[i]-x,p)).sort((a,b)=>b-a);E2=Math.max(E2,vv[1]+vv[2]+vv[3])}if(p>3n&&E2!==2*vp(P,p)+vp(G,p))throw Error([A0,B0,p0,E2,2*vp(P,p)+vp(G,p)]);checks++}cases++}return {cases,checks,maxg:String(maxg)}
 ```
+
+## 4. Classification of every rational pure-triple star and its conditional bound
+
+Independent concurrent realization by [Riemann](https://github.com/eliottcassidy2000/math/commit/525f2df0c12d1453dce92d870b46cafcab875c4c) found the same explicit star and an elementary degree-sixteen abc compressor. The following goes beyond that example: every fixed rational star satisfying the assumptions of Riemann's sign reduction has a complete one-parameter normal form, and every such star is conditionally capped at 13/8. The non-arithmetic-progression stars are more severely capped at 8/5.
+
+Normalize signs at the central triple and put F_1=F, F_2=F+H, F_3=F+λH for λ rational not 0 or 1. Indeed the two central signed coincidence roots make all pair differences multiples of one degree-two form H, and distinctness lets us choose H=F2-F1. The original pairwise coprimality forces F,H to be coprime, so u=F/H defines a degree-two rational map. The three outer triples occur at the disjoint fibers u=-1/2,-λ/2,-(1+λ)/2. Each is unramified since the two opposite signs of the fourth form cannot occur at the same nonzero point.
+
+Let z=F4/H in the quadratic function-field extension over Q(u). Away from u=infinity it is regular; over infinity its pole order is at most the pole order of u. Its trace therefore has degree at most one as a function of u (push forward the pole bound on the pullback of infinity, by the fact that trace of an integral function is integral). It vanishes at the three outer fibers, so it is zero identically. Its norm has pole order at most two; thus z² is quadratic in u, and the three signed values interpolate it uniquely:
+
+    z²=-3u²-2(1+λ)u-λ.
+
+The discriminant 4(λ²-λ+1)>0, and the leading coefficient -3 makes the two points over infinity distinct over C. Consequently H has two simple roots, and all eight phase roots are distinct. The fourth form is independent of F,H (otherwise trace zero forces it to vanish). Conversely every λ rational not 0,1 has a rational conic point u=-1/2,z=1/2. Parametrizing by z=1/2+s(u+1/2) gives u+1/2=(1-2λ-s)/(s²+3). For s=A/B one may take
+
+    H=2(A²+3B²),
+    F=-A²-2AB-(1+4λ)B²,
+    F4=-A²+2(1-2λ)AB+3B²,
+    (F1,F2,F3)=(F,F+H,F+λH).
+
+Scale a fixed rational λ to clear denominators. These forms are pairwise coprime: center differences are nonzero multiples of H, and the conic polynomial at u=0,-1,-λ respectively is -λ, λ-1, λ(1-λ), none zero. The infinity fiber also has none of them vanishing. All outer signed coincidences follow exactly by the factorization
+    (F+λ_i H)²-F4² = [2F+(λ_i+λ_j)H][2F+(λ_i+λ_k)H],
+    λ_i∈{0,1,λ}, {i,j,k}={1,2,3}.
+At each of these triple fibers the remaining center form vanishes iff its λ_k is the midpoint of λ_i and λ_j. There can be at most ONE such pair for three distinct numbers. The central H=0 phase can never have the outsider vanish, because F4/F tends to ±sqrt(-3) over infinity.
+
+It follows that all fixed rational stars are characterized by one rational spacing parameter up to the stated signed and projective changes of variables. The degree-eight squarefree phase form
+    G=H product_(i<j) [2F+(λ_i+λ_j)H]
+has nonzero discriminant and, among its factors, at most one degree-two packet can overlap an ordinary squared face at the polynomial level. Other intersections only at fixed resultant primes contribute bounded errors. With P=product F_i² and zero/reciprocal sites, the product of the ten differences is a fixed nonzero constant times P^6 G³, by the six factorizations. The same primitive-content and span arguments apply uniformly in the input (A,B) for each fixed carrier, including near any coordinate zero.
+
+Under ordinary abc Granville's theorem forces the full phase exponent-one product to have log >=(4-o(1))log T. Let m be 2 if one midpoint exists and 0 otherwise. The unprotected simple log mass S0+S1+S2 is >=(4-m-o(1))log T, with the same depth-one scalar tariff as before. For any target β>3/2, subtract β log X from the upper moment ledger. Using log g>=S1+2S2 leaves
+    (20-12β)log T - (1/2) S0 - (β-1/2) S1 - 2(β-3/2) S2 + o(log X).
+Choose β=(20+3(4-m))/(12+2(4-m)). The least per-log loss is 2(β-3/2), so the right side is o(log X). Thus β=13/8 if m=2 (λ in {-1,1/2,2}); otherwise β=8/5. This is a true extension from the explicit example to every fixed rational star in the sign-graph classification, conditional only on ordinary abc. The matching signature and unrestricted exponent remain open. No uniformity in varying λ is asserted.
+
+Independent symbolic/numeric replay verifies the conic and three outer factor identities at 9,984 parameter configurations (16 integer λ values and 624 pairs of A,B), 29,952 checks of the three signed outer factors:
+```js
+let count=0,phaseChecks=0;for(let t=-8n;t<=9n;t++)if(t!==0n&&t!==1n)for(let A=-12n;A<=12n;A++)for(let B=-12n;B<=12n;B++){if(!A&&!B)continue;let H=2n*(A*A+3n*B*B),F=-A*A-2n*A*B-(1n+4n*t)*B*B,Z=-A*A+2n*(1n-2n*t)*A*B+3n*B*B,fs=[F,F+H,F+t*H],l=[0n,1n,t];if(Z*Z!==-3n*F*F-2n*(1n+t)*F*H-t*H*H)throw Error("conic");for(let i=0;i<3;i++){let j=(i+1)%3,k=(i+2)%3;if(fs[i]*fs[i]-Z*Z!==(2n*F+(l[i]+l[j])*H)*(2n*F+(l[i]+l[k])*H))throw Error("face");phaseChecks++}count++}return {count,phaseChecks}
+```
