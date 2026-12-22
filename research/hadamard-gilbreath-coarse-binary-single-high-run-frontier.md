@@ -15,7 +15,7 @@ For attainment, partition the actual runs into an arc of 2a+1 successive runs an
 ## Fixed fault proof
 For each of the 2r adjacent unlike-colored candidate pairs around the circle, at least d reads must separate the pair. Each interval separates at most two such adjacent pairs. Hence at least rd reads. For the sharp construction place vertices at the 2r transition boundaries, in circular order. For even d=2h, use all unordered boundary pairs at cyclic distances 1..h; for odd d=2h+1, add the antipodal perfect matching at distance r. These are distinct physical intervals (choose a nonwrapping arc for each pair of boundary marks). Edge count rd. Two opposite-color candidate sites are in distinct runs; the transition vertices encountered along the circular arc between the sites form a nonempty proper contiguous block. Each cyclic distance class crosses this block at least twice because a nonempty proper consecutive block is not invariant under any nontrivial cyclic shift: one edge leaves and another enters. In the odd case, the antipodal matching crosses it at least once by the same noninvariance. Thus the two candidate reports differ in at least d places. This certifies all opposite-color pairs, even if many same-color latent slots remain aliased.
 
-The frontier d>=2r needs extra attention to capacities of internal run boundaries and the physical ground; no formula claimed there.
+The frontier d>=2r additionally depends on whether the physical ground is a transition; see the second checkpoint.
 
 ## Example
 For uniform base L=2^k-1, the Gilbreath apex of a single pulse is one at even indices and zero at odd indices by Lucas. The cyclic label word has 2^k-2 transitions, r=2^(k-1)-1. Clean binary decision takes k-1 adaptive reads versus k full-index reads. With d<=2^k-3, the fixed binary cost is (2^(k-1)-1)d. This exact complete-latent-domain statement does not assert that all high slots occur on actual consecutive primes.
@@ -34,3 +34,22 @@ for(let r=1;r<=30;r++)for(let d=1;d<=2*r-1;d++){
 }
 ```
 This gives a binary-target-sensitive improvement over reconstruction, complementary to the fixed-cycle adaptive obstruction where physical rereads are unavailable because the first stage spent all adjacent ports.
+
+## Second checkpoint: complete high-fault binary fixed frontier in minimal physical menu
+
+Use K consecutive compressed slots, reliable total, all nonspan physical intervals once. The cyclic boundary graph has K vertices, with **two** physical edges between the fused ground (0/K) and each other vertex, one edge for each other pair. Put n=2r transition-boundary vertices (centers). For 1<=d<=n-1 the exact count remains nd/2. At n<=d<=K, the exact count depends on whether ground is itself a transition:
+```
+ground not a transition: nd - binom(n,2).
+ground is a transition: max((n-1)d-binom(n-1,2), nd-(n-1)(n+2)/2).
+```
+No bank works for d>K since at least one transition is nonground and has only K physical incident reads. For n=2 this specializes to 2d-1 or 2d-2 for d>=2.
+
+Lower bound: each transition boundary has paid degree >=d, forced by the two adjacent opposite-label candidates. If ground is not a transition, at most binom(n,2) edges count twice in this sum. If ground is a transition, counting all centers gives nd minus the total capacity (n-1)(n+2)/2 of center-center edges; counting only the n-1 ordinary centers gives the other lower bound. 
+
+Construction when ground is not a transition: buy the complete center clique and d-(n-1) common leaf-star layers, each connecting all centers to one noncenter. The ground leaf can be used twice with distinct physical endpoint incidences, so there are K-n+1 layers available. Every pair of opposite-color candidates cuts the centers into two nonempty shores. The clique contributes at least n-1, and every star at least one, so distance d attained.
+
+When ground is a transition: buy every center-center edge, including both copies of each ground contact. This costs (n-1)(n+2)/2. Attach d-n common star layers to ordinary centers only, using distinct noncenter leaves; if d>2(n-1), add d-2(n-1) contacts from ground to a subset of these same leaves. The count is the displayed maximum. A cut separating the centers, with p on the ground side, already has (p+1)(n-p) internal crossings. If both shores contain ordinary centers, the internal count is at least n and each ordinary star layer crosses at least once. If ground alone is on its center shore, the internal count is 2(n-1); every leaf with an additional ground contact must cross at least once, whether the leaf lies with ground or opposite. This proves every relevant cut protected. All contacts are distinct physical intervals; no illegal parallel edge is used.
+
+Thus the binary fixed frontier is completely determined by K, the number of target transitions, and the single bit saying whether ground is a transition. It no longer depends on the precise run lengths. This holds on the complete latent single-high model in the minimal menu, not automatically on prime panels that realize only some high locations.
+
+Exhaustive verification of all contiguous cuts splitting centers for K=2..18, every even n<=K, both ground types when feasible, and d=n..K: 102,714 checks, each met its exact count and distance. In this high regime all proper cuts splitting the centers are protected, even beyond the contiguous cuts actually needed.
