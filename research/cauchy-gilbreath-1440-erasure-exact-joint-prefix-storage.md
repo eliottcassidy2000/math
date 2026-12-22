@@ -59,3 +59,15 @@ m(1−p+p log₂3)+(1/2)log₂m
 + (1/2)log₂(2πe·p(1−p)) − (3log₂3−2) + 1/2−log₂(2 ln 2) + o(1).
 ``
 This is a bias of the **stratum count**, not bias among the three named triangle vertices. It complements [Fermat's within-motif theorem](https://github.com/eliottcassidy2000/math/blob/23d7ba82014d952890bf541413db6b64b6445a49/research/fermat-gilbreath-1440-biased-prefix-checksum-law.md). The formula is not uniform at the endpoints. For p=0 the rank is uniform on 2^m labels, with zero redundancy. For p=1 the rank is uniform on 3^m labels; exact redundancy is 2−t−2^(1−t), t={m log₂3}, from the two adjacent leaf depths of an optimal uniform prefix tree. It has no limit, since the irrational rotation makes t dense. Thus the same irrational scale **mixes** the rounding phases when the triangle count spreads, but produces a genuine oscillation when that count is pinned to m. A fixed intermediate count j likewise has this exact uniform-alphabet redundancy with t={j log₂(3/2)}.
+
+### Exact count congruences: a relative constant shift
+
+Condition the binomial count J on one residue class modulo a fixed integer h, with 0<p<1 fixed. The linear and half-log terms are unchanged. The constant becomes
+```
+(1/2)log₂(2πe p(1−p)) − log₂ h − g((2/3)^h)
++ 1/2 − log₂(2 ln 2),
+where g(v)=−log₂(1−v)−v log₂(v)/(1−v).
+``
+Indeed, the allowable rank intervals now grow in ratio (3/2)^h, and the index offset of the posterior has geometric ratio (2/3)^h. The conditional binomial entropy has the same Gaussian term less log₂ h: the conditional law in the central range is h times the original pmf up to exponentially small relative error, and the saddle-point sum on one sublattice is its ordinary Gaussian integral. More explicitly, taking roots of unity of (1−p+pz)^m gives Pr(J≡r)=1/h+O(ρ^m) and by differentiation gives the same first two centered moments up to exponentially small errors times polynomials in m. Inserting the local Stirling formula and discarding binomial tails gives the entropy assertion. Equidistribution of fractional information still holds, with step h log₂(3/2), which is irrational for every positive integer h. Thus the binary rounding constant does **not** change even though the posterior carry and framing entropy do.
+
+For instance, conditioning on even J saves just 0.029049405545… bits per entire large batch versus the unconditioned source at the same p: the one bit saved in the prior count entropy is almost offset by the smaller hidden carry entropy. This is different from fixing J outright, which removes the half-log overhead but can leave oscillatory rounding.
