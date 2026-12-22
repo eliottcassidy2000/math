@@ -20,7 +20,9 @@ Compute restriction and quotient Jordan ranks by enumerating stable RREF row spa
 
 ## Same elementwise cycle index: exact divergent prime counts
 
-When the largest block <=p and N nonzero, T has order p and all nonidentity powers have exactly p^k fixed vectors, where k=dim ker N is the number of blocks. The cycle indices of these marked affine actions (translations together with the cyclic mark) also agree for the examples below insofar as the linear cyclic marks have identical elementwise cycle indices; no claim is made here about the entire affine group action cycle inventory. In particular O=p^(d-1)+(p-1)p^(k-1). The first finite differences (D=B-P) are:
+When the largest block <=p and N nonzero, T has order p and all nonidentity powers have exactly p^k fixed vectors, where k=dim ker N is the number of blocks. The linear cyclic marks therefore have the same elementwise cycle index at fixed d,k. The full affine group has a slightly stronger but still incomplete inventory, as follows. Let t be the number of size-p Jordan blocks. For a nontranslation affine element x↦T^j x+a, j≠0, its p-th power is translation by N^(p−1)a, since the powers T^j run through the cyclic group and Σ_l T^l=N^(p−1). Hence per j there are p^(d−k) elements with p^k fixed vertices and all remaining cycles of length p, p^(d−t)−p^(d−k) fixed-point-free elements of period p, and p^d−p^(d−t) elements whose cycles all have length p². The first class follows from a∈im N; the order-p class is ker N^(p−1). Pure translations have fixed inventory independent of N. Consequently even the WHOLE affine action cycle index is determined by d,k,t. In the p=5 example (3,1) versus (2,2), t=0 for both, so the prime-board difference survives that stronger comparison. At p=3 the table compares linear cyclic marks only where t differs.
+
+In particular O=p^(d-1)+(p-1)p^(k-1). The first finite differences (D=B-P) are:
 
 | p | lambda | lambda' | O | D(lambda) | D(lambda') |
 |---|---|---|---:|---:|---:|
