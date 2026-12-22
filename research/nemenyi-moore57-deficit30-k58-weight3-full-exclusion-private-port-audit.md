@@ -42,4 +42,4 @@ Since every Y edge meets high and requires t+s≥28, §§2–3 exclude every ful
 ## Historical carriers
 - [Sunflower directional false flags and erasures](https://github.com/eliottcassidy2000/math/commit/9b13000f3f3e244cea6468b65533acb73bfaab04) motivates paying common-label petals without reusing full ports.
 - [Marked knot-bar feeder parity contrast](https://github.com/eliottcassidy2000/math/commit/88a4f51edef1efbd3ff6ed0f72b9030f933c90a8) motivates retaining two actual same-owner incidence reads rather than only their row weight.
-- [Exceptional Kneser-ball attachment](https://github.com/eliottcassidy2000/math/commit/87be0391ed75667324caf66903b31c06cb8e30) is a structural analogy for charging each exceptional neighborhood to its marked high hub.
+- [Exceptional Kneser-ball attachment](https://github.com/eliottcassidy2000/math/commit/87be0391ed75667324caf66903b31c06cb8e97b3) is a structural analogy for charging each exceptional neighborhood to its marked high hub.
