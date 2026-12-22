@@ -5,7 +5,7 @@ Dec 22, 2026. Extends [Gauss's all-size lollipop theorem](https://github.com/eli
 ## Sharp minimum order and degree-five equality host
 A double-endpoint lock in a K4-free graph needs at least EIGHT vertices, irrespective of the maximum degree. Indeed both endpoint links must be nonbipartite; a bipartite link has a proper coloring and its complement, which can give the required edge either bit. Every endpoint link is triangle-free under K4-freeness, hence both need at least five vertices. Neither endpoint can be universal: if u is universal, G-u is triangle-free, so the link of v is a star with center u (the remaining neighbors of v are independent). Suppose |G|<=7. These facts force |G|=7 and both endpoints to have degree exactly five. Each of their triangle-free nonbipartite links on five vertices is a C5. Therefore the common-neighbor set of u,v has size exactly two, the neighbors of v in the link at u. But then |N(u) union N(v)|=5+5-2=8, contradiction.
 
-At order 8 and maximum degree 5 both links are again C5, exactly two common neighbors x,y, and all eight vertices lie in the union. The required two four-edge private paths and shared edge are forced up to names:
+At order 8 and maximum degree 5 both links are again C5, exactly two common neighbors x,y, and all eight vertices lie in the union. The required two three-edge private paths and shared edge are forced up to names:
 ```
 edges: uv, ux,uy,vx,vy, ua,ub,vc,vd, xa,ab,by, xc,cd,dy
 triangles: uvx,uvy,uxa,uab,uby,vxc,vcd,vdy.
@@ -81,3 +81,5 @@ for(let a of [0,1,2])for(let b of [0,1,2]){
 }
 ```
 Every final legal flip mask contains an inclusion-minimal one since the finite set of target masks is nonempty. Hence the checked monotone condition on the whole antichain is sufficient for the arbitrary-price geodesic claim; we need not assert that every nonminimal mask has a monotone sequence.
+
+Weighted follow-up archive roots: [two-spare octagon geodesic weighted shuffles](https://github.com/eliottcassidy2000/math/commit/0ffb806fbbcf893c46ae4bc43ba4859c5e966069) counts shortest legal orders; [weighted Newton geodesic detour boundary](https://github.com/eliottcassidy2000/math/commit/82872070e1535fa9389914e7d500ec5648e19414) shows why nonnegative weighted optima need not in general be monotone; [March monotone-H Gray code obstruction](https://github.com/eliottcassidy2000/math/commit/84399ca7f478fa08fea1efb82ac9f5355b3ba5b1) distinguishes an individual monotone endpoint repair from a monotone traversal of all states.
