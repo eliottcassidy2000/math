@@ -2,7 +2,7 @@
 
 This strengthens the [opposite-edge seam rule](https://github.com/eliottcassidy2000/math/commit/ffe78e21845fc829462acf5603cb80103adec71e) using the [cluster three-incidence theorem](https://github.com/eliottcassidy2000/math/commit/c6e2b550c7ea28a0d2f3350a328fc79e33a04624). In the reduced degree-nine fully pinched cubic setting, let \(\delta=2S+5T-N\). Then
 \[
-\boxed{\delta\ge\max(c,\lceil5T/7\rceil)}.
+\boxed{\delta\ge\max(c,\lceil5T/6\rceil)}.
 \]
 This is a necessary bound, not an exclusion of all mixed components.
 
@@ -36,6 +36,8 @@ The pentagon incidences off the square shore equal Z+Y+W, where W is the number 
 5T\le I+Z+2Y\le D+3I-J+5Y\le D+3I-2c+5Y
 =3\delta+4c-2D+2Y.
 \]
-By I≥3c we have c+D+Y≤δ, so the right side is at most 7δ−6D−2Y≤7δ. The advertised bound follows. The sharper displayed inequality retains the relative cost of the two slack shores.
+By I≥3c we have c+D+Y≤δ, so the right side is at most 7δ−6D−2Y≤7δ. There is one further saving. On each cluster, if exactly three pentagon incidences occur, they must come from a single pentagon (two distinct pentagons would each contribute at least two). Thus there are three distinct marked sites. If at least four incidences occur there are at least two distinct sites. In either case I_cluster+J_cluster≥6. Summing gives J≥6c−I. Inserting this into the earlier Z bound yields 5T≤D+4I−6c+5Y=4δ+2c−3D+Y≤6δ−5D−Y, by c+D+Y≤δ. This proves the advertised stronger bound. The sharper displayed inequalities retain the relative cost of the two slack shores.
 
 The three separate mechanisms are a forest rank deficit, a degree-two port, and the reciprocal named-center matching. The latter prevents collapsing overlapping pentagon marks to a single unsigned count.
+
+Archive connections: [affine ordinal forest rank](https://github.com/eliottcassidy2000/math/commit/d796d9f321b6e201ce9e9c9d5ec67185105883ae), [two-port flip-and-spin kernels](https://github.com/eliottcassidy2000/math/commit/bdb2f8edd8d7f82d42b9cefa2d0eed0e35b8c6b7), and [four-vertex converse diamonds for signed Collatz](https://github.com/eliottcassidy2000/math/commit/f01e53062cc98910fc7902e28cb8d120fae104ae).
