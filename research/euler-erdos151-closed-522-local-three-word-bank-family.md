@@ -168,3 +168,14 @@ if(JSON.stringify([one.log,two.log,three.log])!=='[[22,14,12],[64,56,32,28],[106
 ```
 
 This is an instance of [first-hit complementary witness trees](https://github.com/eliottcassidy2000/math/commit/f3ca2be08cbfce42724a706de2069e71c3e8e1ba), [named half-edge returns](https://github.com/eliottcassidy2000/math/commit/e8e458d094e79039b5e4ba815fba58856b620a16), and [the fixed-path staircase order](https://github.com/eliottcassidy2000/math/commit/c81ebafa90713acb2c8c7dca53184c89490f6f94): respectively the first entry target, retention of its actual receiver, and distinction between shrinking a local mask and realizing a return.
+
+### Correction: physical port order requires whole orbits
+
+The preceding 12 and 28 survivor counts are for the canonical labelled scan, where independently pruned banks need not include their complete port-permutation orbits. They are **not physically order-independent closed families**. [Kaczynski’s order-complete audit](https://github.com/eliottcassidy2000/math/commit/0ede01e89aefd7cc68359235b29ebc2cd29b077e) removes whole failed orbits and gives zero nonempty survivors at either lower cap. The 106-member three-word family is unchanged. In fact the original 86 banks alone suffice at cap three.
+
+One can also ask whether a resolver using those 86 banks can force an eventual 2- or 4-port state (which would then have at least two outgoing choices in Kaczynski's directional census). Start the reachability attractor with all 68 such banks. The first expansion adds none: each of the other 18 has a trapping chart whose admissible original-family successors all have arity three. This statement uses the whole 68-state target, which is port-permutation invariant. It is a local game statement; obtaining physically fresh centers along that adversarial three-port run is not asserted. Replay using the existing variables follows.
+```js
+let targets=new Set([...inputs].filter(k=>!k.startsWith('3,')));
+let add=[...inputs].filter(k=>!targets.has(k)&&(!cs.has(k)||cs.get(k).every(l=>l.split(';').some(w=>targets.has(w)||w.endsWith(',0')))));
+if(targets.size!==68||add.length)throw Error('arity escape replay');
+```
