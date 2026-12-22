@@ -65,3 +65,19 @@ These are exact rational first-two-step counts under the specified representatio
 * [Regular metagraph return geometry and torus winding](https://github.com/eliottcassidy2000/math/blob/f90543ecc476fcd6fd6ae0d79ed7668e6c9834bb/05-knowledge/results/metagraph_spectrum_torus_session16_20261020.md) separates unmarked orbit counts from actual transitions. Here summing Lag(8+a) over first vertices weights the true continuation fiber rather than reporting only the number of vertices.
 
 Neither the counts nor the isogeny splittings prove any unrestricted powerful-moment exponent, Faltings escape, or global number-theory conjecture.
+
+## 4. Continuation-weight gap, even before testing third-step Galois descent
+
+For each invariant first quotient with socle intersection a, put h=8+a. A uniform second choice has intersection parameter j (0<=j<=h) with the long-axis flag, and its count is
+    N_h(j)=[h j]_2 2^((h-j)(h-j+1)/2).
+The residual after that quotient has (2)^(2j)(4)^(17-j), so Lag(j) geometric completions. Define F(h)=sum_j N_h(j)Lag(j). In particular for the arithmetic 12 first kernels the exact second-intersection distribution is 9N_13(j)+3N_14(j). Mode j=0 (121716740542617159388631691952128 options), with j=1 only slightly smaller; weighting by the number of geometric last stages changes the mode to j=7. This is the same actual first-two family, not a different sampling assumption on the Galois data.
+
+The total complete **geometric continuations with the two initial rationality guarantees** is
+    complex normalized: 181248 F(12)+38976 F(13)+2352 F(14)+39 F(15)
+       = 5154591525314229521881554010262934114567;
+    arithmetic untwisted: 9 F(13)+3 F(14)
+       = 11078303442025833772312095059355852;
+    exactly-two-equal independent twists: F(13)+F(14)
+       = 3692357908393050539645118490721314.
+
+These are upper bounds on *rational complete chains having the full-rational-B[2] first-step condition*, since the remaining stages have not passed Galois tests. Relative to the full geometric 61-digit count they are only 1.48735355e-21, 3.19663622e-27 and 1.06542713e-27, respectively. They cannot cap rational complete chains using the more permissive stable-subspace condition at first quotient. The disparity provides a quantitative reason to distinguish full rational 2-torsion from a rational chosen continuation.
