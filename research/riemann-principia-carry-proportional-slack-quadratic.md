@@ -1,0 +1,17 @@
+# Proportional digit slack gives a genuinely quadratic carry scale
+
+Following the [mesoscopic law](https://github.com/eliottcassidy2000/math/blob/ffffd5651c59cc92a2f4d86550ea2ec9b423ef91/research/riemann-principia-carry-mesoscopic-cap-crossover.md), take b=17^r and digit cap D=17b+E with 0<c≤E/b≤C<∞ (and integral D). Then the unrestricted critical carry length is Θ_(c,C)(r²), uniformly in E/b on that range. This does not identify the leading coefficient. The pinned phase remains separate.
+
+**Lower bound (polynomial spikes for the first named digits).** Put a=64/81. Every feasible word satisfies E_word(a)=Σ_i e_i a^i=81b and all pairings with polynomials of degree <r vanish. Also |e_i|≤K b for K=17+C. Choose J fixed so that K a^(J+1)/(1−a)<20. It suffices to show |e_j|≤b for 0≤j≤J whenever L≤c₀r² for sufficiently small c₀: then the weighted sum is at most b/(1−a)+20b<81b. The word has L≥r+1 by divisibility by (z−1)^r and its nonzero value at a, so it includes the indicated sites for large r.
+
+Take m=floor((r−1−J)/(J+2)), and for each j≤J use the polynomial in i given by
+```
+p_j(i)=binom(i,j) [ U_(m−1)(sqrt(1−(i−j)/L))/m ]^(2J+4).
+```
+This expression expands as a polynomial, since U has definite parity and the outer power is even. The degree is at most j+(J+2)(m−1)<r. It is zero at integer i<j and equals one at j. For h≥1 with j+h<L, the Chebyshev sine formula shows the bracket before exponentiation is at most sqrt(L)/(m sqrt(h)) in absolute value. Since binom(j+h,j)≤K_J h^J, summing h^(−2) gives Σ_(i>j)|p_j(i)|≤K'_J (L/m²)^(J+2). Hence the vanishing pairing bounds |e_j| by Kb times this quantity. Minimize c₀ so it is ≤b for all large r, contradicting the weighted value. This proves a positive quadratic lower constant even when the digit cap has a large fixed proportional overshoot.
+
+**Upper bound (a bounded ramp and a long-enough quadratic grid).** The same greedy ramp as in the mesoscopic note has O_c(1) sites by its two geometric deficit inequalities. Use a tail of length M=ceil(A r²) with A an arbitrarily large fixed constant, and allow independent real carries in [−b/10,b/10]. To verify the support, let S=max |p| over the continuous tail, degree p<r. Group into length-one intervals starting at the integer sample sites. The piecewise constant sample approximation g satisfies ||p−g||₂≤||p'||₂; the normalized Legendre derivative bound gives ||p'||₂≤K₀(r²/M)||p||₂. For A>2K₀, ||p||₂≤2||g||₂. The reproducing bound and Σ|p(i)|²≤S Σ|p(i)| then give S≤4(r²/M)Σ|p(i)|.
+
+Chebyshev extrapolation bounds each ramp evaluation by S exp(2sqrt(d/A)) where d is its distance to the tail. The fixed number of ramp sites contributes O_c(bS), uniformly for A≥1. The exterior signed geometric demand likewise costs O_c(bS), since Σ_(n≥1) a^(n−1)exp(2sqrt((s+1+n)/A)) converges uniformly for A≥1 and the ramp length s is bounded. Thus the absolute tail functional is bounded by O_c(1/A)b Σ|p(i)| in every direction. Choose A large enough to fit the b/10 box and apply convex separation. Every real tail edge, including joins, costs at most 145b/10, strictly below 17b. The exact integer jet is unchanged as E varies, and Hasse quotient rounding perturbs digits by O(2^r)=o(b). This proves the upper length O_c(r²).
+
+The two arguments together distinguish bounded-depth cap slack from the mesoscopic r²ℓ law. They do not decide the exact quadratic coefficient, which can retain the first few marked integer sites.
