@@ -1,0 +1,13 @@
+# Rectangular erasure thresholds for bipartite pair reads
+
+In contrast to [the complete-pair triangular law](https://github.com/eliottcassidy2000/math/blob/c2ec118035b9e7df15af5a7d176b9ef4f2525481/research/gilbreath-many-toggle-pair-observer-triangular-erasure-law.md), suppose the a+b named binary sites occur on two shores A,B. Each cross pair has one joint read returning both bits, but same-shore pairs are unavailable. Private reads are allowed. Assume each site has at least e+1 total incident reads. Under e announced erasures, the exact adaptive budget for parity is
+
+    e+a+b−j,  j=min {i in [0,min(a,b)] : (a−i)(b−i)<=e}.
+
+The same value holds for recognizing a specified center among that center and all its single-toggle neighbors. For a=b=m this is e+m+min(m,floor(sqrt(e))). For (a,b)=(2,4) the excess above e is 4,5,6 with breaks at 3 and 8. Same-shore restrictions matter even at zero faults for imbalanced shores.
+
+Upper bound. Query an unused cross pair of unknown sites whenever there is one. If this phase stops after i successful pairs, all (a−i)(b−i) cross pairs among the remaining sites were erased, so i>=j. If there is still an unknown site, some unqueried incident read exists: no previous successful report covered it and at most e incident reads were erased. Finish the unresolved sites one at a time. This uses at most a+b−i successes and at most e erasures.
+
+Lower bound. Answer consistently with the center. Every site must occur in a successful report or its one-toggle neighbor is indistinguishable. Give successful answers until the product of the unknown shore sizes first becomes at most e. By then there have been at most j successful two-unknown queries: after j of them each shore has at most its initial size minus j, and one-unknown queries cannot increase the product. From that point erase every query that would resolve two unknown sites; there are at most e such named pairs available. Use any unspent erasures on queries for the last remaining unknown site, before giving a successful answer. If the switch would first occur on the final successful read, then before that read there is either one unknown site, which already gives product zero, or two unknown sites in different shores, which already gives product one for e>=1. Thus an e>=1 switch occurs early enough; for e=0 no reserve is required. At most j successful reads resolve two sites, so at least a+b−j successful replies and e erasures are necessary.
+
+This is an exact observer theorem on the prescribed query graph, not a realization of a prime cube or a claim about the leading Gilbreath wall.
