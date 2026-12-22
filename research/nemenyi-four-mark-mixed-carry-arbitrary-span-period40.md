@@ -1,0 +1,37 @@
+# Four-mark square mixed-carry obstruction by cyclic period, arbitrary span
+
+This is complementary to the bounded-span checks in [73c2956](https://github.com/eliottcassidy2000/math/commit/73c2956619f5bc774ef085df8caa92164bb9f157). Rather than bound exponent span, bound the *period* of a hypothetical mixed carry orbit. For every primitive four-mark support A={0,a,b,d}, gcd(a,b,d)=1, and every periodic binary input of period at most 40, a simultaneously binary square output must have constant arithmetic carry. The support size is not bounded and congruent marks are allowed to coincide in the period projection.
+
+**Proof by complete integer certificate.** Put P=sum_(a in A) S^a, t=Pu, w=P²u. As before subtract 2/3 from input and output and use
+w_i+c_(i+1)=10c_i+v_i, where c_i,v_i in {0,1}. Thus w_i lies in {0,1,9,10,11}; c_i=1 iff w_i>=9. If c is periodic and nonconstant, some cyclic shift has c_0=0,c_1=1, forcing w_0=0. For a period p, all that matters is the multiset of residues of A mod p. It contains zero; enumerate all triples 0<=a<=b<=d<p alongside that zero, including repeated residues. Discard gcd(p,a,b,d)>1, which is impossible for a primitive original support. The cyclic weight vector q is then exact, including all collisions.
+
+If some q_j>11, any nonzero u forces an inadmissible window, so there is no mixed carry. Otherwise w_0=0 forces all u_j with q_j>0 to zero. If the remaining available weight of the w_1 window is <9, c_1=1 is impossible. For every other case use binary variables for all p input and p carry bits. Each window becomes the positive-coefficient binary equation
+sum_j q_j u_(i+j) + 10(1-c_i) + c_(i+1) in {10,11}.
+Its attainable sum mask is computed by shifting a bitset for each free coefficient; exact feasible values force a variable if its other value has no attainable target. Repeat propagation, then branch exhaustively only if necessary. Both branches are checked, and no limit is reached. This certificate has no floating arithmetic, no assumption that the carries freeze, and no input-width enumeration.
+
+Through p=40 there are 112,468 primitive residue multisets. Exactly 86,776 survive the initial overlap cut. All are inconsistent, in 89,696 propagation/search calls in total. For every p<=29 all survivors are eliminated without any branching; the first branching occurs at p=30. This extends the short-clock exclusion even for spans arbitrarily larger than 40.
+
+## Replay (exact JavaScript)
+
+```js
+function cp(p,limit=1e8){let trials=0,eligible=0,all=0,N=2*p;const gcd=(a,b)=>b?gcd(b,a%b):a;for(let a=0;a<p;a++)for(let b=a;b<p;b++)for(let c=b;c<p;c++){let A=[0,a,b,c];if([p,a,b,c].reduce(gcd)!==1)continue;all++;let q=new Uint8Array(p);for(let x of A)for(let y of A)q[(x+y)%p]++;if(Math.max(...q)>11)continue;let F=[];for(let j=0;j<p;j++)if(q[j]===0)F.push(j);if(F.reduce((s,j)=>s+q[(j+p-1)%p],0)<9)continue;eligible++;let cs=[],vs=Array.from({length:N},()=>[]);for(let i=0;i<p;i++){let vars=[];for(let j=0;j<p;j++)if(q[j])vars.push([(i+j)%p,q[j],0]);vars.push([p+i,10,1],[p+(i+1)%p,1,0]);cs.push(vars);for(let [v] of vars)vs[v].push(i)}let v=new Int8Array(N).fill(-1),trail=[],todo=[],inQ=new Uint8Array(p);function add(i){if(!inQ[i]){inQ[i]=1;todo.push(i)}}function assign(i,b){v[i]=b;trail.push(i);for(let k of vs[i])add(k)}function reset(){while(todo.length)inQ[todo.pop()]=0}function prop(){while(todo.length){let k=todo.pop();inQ[k]=0;let vars=cs[k],sum=0,U=[];for(let [j,w,f] of vars)if(v[j]<0)U.push([j,w,f]);else sum+=w*(v[j]^f);let poss=1<<sum;for(let [j,w] of U)poss|=poss<<w;let mask=3072;if(!(poss&mask))return false;for(let [j,w,f] of U){let p=1<<sum;for(let [l,t] of U)if(l!==j)p|=p<<t;let zero=!!(p&mask),one=!!((p<<w)&mask);if(!zero&&!one)return false;if(!zero||!one){assign(j,(one?1:0)^f);break}}}return true}function dfs(){if(++trials>limit)return null;if(!prop())return false;let best=-1,score=-1;for(let i=0;i<N;i++)if(v[i]<0){let s=0;for(let k of vs[i]){let u=cs[k].filter(([j])=>v[j]<0).length;s+=2**(-u)}if(s>score){score=s;best=i}}if(best<0)return true;let depth=trail.length;for(let b of [0,1]){assign(best,b);let r=dfs();if(r!==false)return r;reset();while(trail.length>depth)v[trail.pop()]=-1;}return false}assign(p,0);assign(p+1,1);for(let j=0;j<p;j++)if(q[j])assign(j,0);let r=dfs();if(r!==false)return {p,A,trials,eligible,all,status:r,u:[...v].slice(0,p),c:[...v].slice(p)};}return {p,trials,eligible,all,status:false}}
+let totals=[0,0,0];
+for(let p=2;p<=40;p++){
+  let r=cp(p);
+  if(r.status!==false)throw Error("mixed cycle or unresolved: "+JSON.stringify(r));
+  totals[0]+=r.all;totals[1]+=r.eligible;totals[2]+=r.trials;
+}
+if(totals.join(',')!=='112468,86776,89696')throw Error(totals);
+```
+
+Why this connects to general rigidity: for fixed original A the full marked sliding-window automaton has 2^(2d+1) states. If a surviving input changes carries infinitely often, some recurrent strongly connected component contains an edge changing c from 0 to1. A shortest closed walk containing that edge has length at most the state count. Hence *any* proof eliminating mixed periodic carry orbits for all periods, not merely short ones, would force eventual carry freezing. This finite check says the shortest possible obstruction to freezing for primitive A has period >40, independent of span. It does not prove such a longer obstruction exists or does not exist.
+
+## An unconditional zero-run cut for arbitrary supports
+
+A useful elementary fact does not require the finite census. If c_i=1 and c_(i-d),...,c_(i-1)=0, then for each a in A other than d, the window w_(i+a-d) includes t_(i+a) (because d is one of the four taps). It is a low window, so t_(i+a)<=1. The remaining t_(i+d)<=4. Thus w_i<=3+4=7, contrary to c_i=1. A block of d consecutive zero carries therefore forces every subsequent carry to be zero by induction. The off-diagonal square taps have weight at least 2, so w_i<=1 thereafter implies every sufficiently late input bit is zero. The result is a purely geometric erosion/expansion rule: a high site needs at least two t-centers with t>=2, and any such center must have all four of its predecessor carry sites high.
+
+Consequently a mixed recurrent carry orbit cannot have a zero run of length d, and any binary input with arbitrarily long zero runs and infinitely many ones cannot survive this squared observer. This local argument complements the stronger arbitrary-square first-exit obstruction, and is not a proof that every carry freezes. Long zero runs are available on actual prime-half-gap tapes through Shiu's theorem, not known for pi.
+
+## Three older structural joins
+
+[March path-homology cone and star analysis](https://github.com/eliottcassidy2000/math/commit/3b0e693ff63074ee28cbd0469692b5e04cd57e7e) marks separate through-vertex path types and their overlapping faces; the present low-site cut operates on four predecessor faces before any projection. [March permutohedron/24-cell comparison](https://github.com/eliottcassidy2000/math/commit/206f582e4573991d52b9715dc11f008d4309837e) explicitly distinguishes configurations from a coincident size or symmetry count: here a four-mark support and a cyclic multiset of its residues are different carriers, linked by an exact projection preserving the window read. [July finite-Vmax cyclic period glue](https://github.com/eliottcassidy2000/math/commit/26c7afa07c7a4a93b379322c5894b0a419d0584f) separates a fixed discrete period check from a genuinely all-period argument. The bounded-period result likewise does not substitute for the infinite carry theorem.
