@@ -36,3 +36,26 @@ Three archived mechanisms:
 - [Offline tournament-comparison heights](https://github.com/eliottcassidy2000/math/blob/3ff74665f867f0fcfc0a8a69745b7aa9f4796fd1/research/gilbreath_tournament_boustrophedon_height.md) distinguish the height needed for a prescribed full word from the reserve needed for frozen prefixes.
 - [Rule 30 terminal forks](https://github.com/eliottcassidy2000/math/blob/3ff74665f867f0fcfc0a8a69745b7aa9f4796fd1/05-knowledge/results/riemann_rule30_five_step_terminal_forks_20261211.md) suggest retaining the full suffix set before committing to one continuation.
 - [Simplicial carry antichains](https://github.com/eliottcassidy2000/math/blob/3ff74665f867f0fcfc0a8a69745b7aa9f4796fd1/05-knowledge/results/fermat_f1_simplicial_carry_antichains_conductor_20261210.md) motivate pruning by the order that future transitions preserve, here subset inclusion. This is an integer difference result, not a prime-adjacency claim.
+
+## Five forbidden bases modulo 57
+
+The [wider forbidden-band construction](https://github.com/eliottcassidy2000/math/blob/a6a89b31a89e547628323182abd8bfc79a8baa3/research/shannon-gilbreath-offline-zoom-larger-forbidden-bands.md) also closes with five consecutive forbidden vertices at modulus 57. Thus **F(B)<=2B-6 for every multiple of 57**, including F(57)<=108. These are upper bounds, not exact caps or a minimality claim about the modulus. For cap 2B-h-1, translate the base by h so the consecutive forbidden band is 0..h-1. A certificate modulo a divisor of B avoiding that band lifts to the original modulus.
+
+```js
+function bank(B,h){
+const b=BigInt(B), all=(1n<<b)-1n, bad=(1n<<BigInt(h))-1n, initial=all^bad;
+const safe=new Set([initial]), queue=[initial];
+function move(s,k){let q=BigInt(k);return ((s<<q)|(s>>(b-q))|(s<<(b-q))|(s>>q))&initial;}
+for(let i=0;i<queue.length;i++){const s=queue[i];if(!safe.has(s))continue;
+ for(let q=1;q<=B>>1;q++){const t=move(s,q);if(!t)throw Error([B,h,i,q]);if([...safe].some(u=>(u&t)===u))continue;
+  for(const u of safe)if((u&t)===t)safe.delete(u);
+  safe.add(t);queue.push(t);
+ }}
+for(const s of safe)for(let q=0;q<=B>>1;q++){
+ const t=move(s,q);if(![...safe].some(u=>(u&t)===u))throw Error("closure");
+}
+return {visited:queue.length,states:safe.size};
+}
+const result=bank(57,5);
+if(result.visited!==766||result.states!==304)throw Error(JSON.stringify(result));
+```
