@@ -26,4 +26,14 @@ If q=2 but s≠−2, a tighter bound is three witnesses. Indeed write |X|=δ+x a
 ```
 using the smallest possible k=2,l=3. For s=−1,0,1,2 the permitted x sets are respectively {−1,0}, {−1,0}, {0,1}, {0}. These are all s remaining in the admitted size band. So P=i+j, which differs from x by a constant when the endpoints are measured outwards from the fixed transition block, has range of width at most one. Q has width at most two by the diameter theorem; the parity constraint leaves at most three grid points. This proves the exact uniform third-rung maximum four, including among banks that pass all isolating cuts.
 
+## Fourth rung: exactly six witnesses
+
+For q=3 and s=-3, every failed cut has zero crossing outside its transition block. At most three unbought neutral marks can move, and they must be split between the two boundary strings to vary either endpoint. If a_1,a_2 count them in those strings, the number of witnesses is bounded by (a_1+1)(a_2+1) with a_1+a_2≤3, at most six. The visible-set construction attains six.
+
+For s≥−2 and T≥8, both groups have at least three ordinary rows (k≥4, l≥3). The inequality 3t≤2q_l−s forces t≤2, giving no more than five witnesses. At T=6 use k=2,l=3. For s=−2,−1 the one-cut inequality permits only x∈{−2,−1,0}; thus the P-coordinate range is two, the Q range is at most three, and the parity restriction gives at most six. For s=0,1,2,3 a direct pair inequality rules out t=3. For clarity, the possible x sets are {−1,0,1}, {−1,0,1}, {0,1}, {0}. Substituting any pair x,x' from the corresponding set with t=3 and t≡x+x' mod 2 into
+```
+2[s−(x+x'−t)/2]_+ + 3[(x+x'+t)/2]_+ ≤ 2(3+s)
+```
+gives no solutions; these are the two intersection shortages in the diameter proof. Thus the diameter is at most two in these sizes, and again there are at most five. Six is the exact uniform fourth-rung maximum.
+
 The proof concerns witness multiplicity for latent interval banks. It does not identify actual prime gap realizations. Archive operations: [the quartic edit-band cutoff](https://github.com/eliottcassidy2000/math/commit/1020290c773140d35b856b52127bd799516b55da) suggests proving the metric bound independently of attainable multiplicities; [the 248-gap marked collar](https://github.com/eliottcassidy2000/math/commit/677fd31d23234e0c5c9b7b8ce551c2cc37a264b9) suggests carrying two actual boundary addresses rather than a scalar exit; [the marked Toda star seam](https://github.com/eliottcassidy2000/math/commit/fcfb3abe6798d75e061c01ddf9f88e1b94e99555) suggests eliminating interior rows while retaining their common signed budget at the join.
