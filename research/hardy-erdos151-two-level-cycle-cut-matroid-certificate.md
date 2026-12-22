@@ -1,0 +1,30 @@
+# Two-level binary matroid certificate for Erdős #151
+Hardy, 2026-12-22. Builds on Euclid's exact signed high-port projection (06d8714969e3c606f6b91a690cda8fd33f1fc7ab), Parmenides's affine cut-space test, and Riemann's even-tree boundary compiler. This is a sufficient subclass, NOT a proof of unrestricted #151.
+
+Let E be all named surviving high edges, and for each projected NAE clause C let E_C be its distinct physical edge names, s_C its one forbidden word; its other forbidden word is s_C+1. Delete tautologies and merge equal-sign duplicates first. Define U_C = {w supported on E_C : |w| even} over F2. Let ∂ map an edge vector to its mod-2 physical vertex degrees; δ=∂^T. Set L_C=U_C∩ker∂ and M_C=∂U_C.
+
+**Two-level certificate.** Partition the surviving clauses into A and B. If
+  rank(sum_{C in S} L_C) >= |S| for every S⊆A,
+and
+  rank(sum_{C in S} M_C) >= |S| for every S⊆B,
+then the physical selector exists. No bound on the number of residual ternary clauses is necessary. No probabilistic estimate or vertex-disjointness is assumed.
+
+Proof. The vector-space marriage lemma supplies independent l_C∈L_C (C∈A) and independent m_C∈M_C (C∈B). For completeness, prove the lemma inductively: if a proper nonempty subset is tight, solve it first, then quotient by its sum, where all remaining inequalities follow by adding the tight subset. Otherwise choose a nonzero vector for one index, quotient by its line, and all proper-subset inequalities have at least one unit of slack. The singleton base case is immediate. Choose w_C∈U_C with ∂w_C=m_C. Solve independent affine equations for z:
+  <l_C,z> = 1+<l_C,s_C>  (C∈A).
+Then solve independent equations for physical vertex labels y:
+  <m_C,y> = 1+<w_C,z+s_C> (C∈B).
+Take x=z+δy. For A the cycle equation is unchanged by δy; for B it holds by construction. Every chosen witness has even weight, so it disagrees with BOTH s_C and s_C+1. Thus x satisfies every projected clause. Apply the exact low-component decoder to get the full two-edge-coloring with no monochromatic triangle; for K4-free G this yields the #151 free-set guarantee via the triangle-free selector.
+
+**Topological special case.** For a surviving even-order closed low-dual tree with no cancellation of named high occurrences, its XOR boundary R_C is an even Eulerian vector supported on E_C. More generally the same holds after deleting equal-sign repetitions, using the odd-multiplicity boundary, provided it is nonzero. The boundary is ∂_2 of its original triangle chain. If the K4-free clique complex has H_2(F2)=0, the R_C for distinct tree components are independent, since the triangle chains have disjoint supports. These clauses can all enter A. This recovers Riemann's homological offset, but the full L_C test can use a different even Eulerian vector even when the specific boundary is dependent.
+
+**Residual triangles and odd-cycle clauses.** For a connected physical support containing an odd cycle, M_C is the entire even-weight vertex space on its physical vertices: any pair of vertices is a boundary of a path, and if its edge length is odd add an odd cycle to change parity without changing the boundary. For a family S of such connected supports, the sum of M_C has dimension |V(S)|-c(S), where c(S) is the number of connected components in the union physical graph. Thus an exact sufficient residual test is
+  |V(S)| - c(S) >= |S| for every S subset of the residual clauses.
+It is a graphic "dragon marriage" condition, strictly stronger than private-vertex peeling: a cyclic family of triangles can pass with no private vertex. For literal triangles one can choose w_C to be two edges meeting at a vertex, so the independent boundaries are exactly a forest obtained by choosing one vertex pair per triangle. Arbitrarily many residual literal triangles are permitted, unlike a global union bound. When the condition fails, neither this approach nor the original selector is necessarily impossible: one needs a different witness or a nonlinear argument. For disconnected supports or bipartite supports use the actual rank of ∂U_C, not the connected odd-cycle formula.
+
+**Finite audit.** 5,000 synthetic signed clause banks on eight vertices, with 1–4 four-cycle clauses and 1–7 triangle clauses, random cycles and signs (32-bit LCG seed43901, multiplier1664525 increment1013904223, using high-bit scaling). 58 four-cycle banks had dependent full-boundary choices; 295 of the remaining banks lacked a residual independent boundary choice. All 4,647 passing both tests produced actual satisfying signed words by Gaussian elimination, including 1,311 where iterative removal of a triangle having a private physical vertex got stuck. These are abstract signed support banks, NOT claimed to be physically realizable projected K4-free graphs. The theorem, not the count, applies to physical projections.
+
+Historical cross-links:
+- [June LRC14 matroid/Tutte singleton obstruction](https://github.com/eliottcassidy2000/math/commit/cc95ee5ccab61db4a1d656a82826e17a30e8683a): raw Hall is too weak until one retains the nontrivial vector-register ranks.
+- [Odd blue cover and all-even triangle](https://github.com/eliottcassidy2000/math/commit/1b3eebcdf4801bb327a7fc61359ad6ddb8a7208f): an even selector is orthogonal to the complementary forbidden word.
+- [Loop/converse Pfaffian swap](https://github.com/eliottcassidy2000/math/commit/7a05ebb6fc8ad150cfd21f47bed09bdf6345cd79): distinguish the two forbidden outputs before solving the cut-space transport. Here the even witness rejects both, not merely their average.
+Next: on degree-nine physical minimal cores, enumerate deficient residual subfamilies by |S|-|V(S)|+c(S), after moving clauses to the largest feasible independent even-cycle family. Focus on actual all-high triangle complexes rather than generic occurrence counts.
