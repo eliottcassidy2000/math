@@ -1,0 +1,28 @@
+# Sharp anisotropy threshold for the complete-coordinate repair cube
+
+2026-12-22. Extend [Gauss's equal-factor cube benchmark](https://github.com/eliottcassidy2000/math/commit/19af1e956c4f3b6f44c8f4f2fa9e2f4a796dbecc). The scalar height projection fails for asymmetric coordinate multiplicities, but the last-parity bank has an exact universal sufficient threshold, and that threshold is sharp.
+
+Consider the Cartesian product of K_(r_i+1), i=1,...,m, each complete coordinate edge read once at unit cost. Height is the number of nonzero coordinates. As in Gauss's proof, parity gauge and submodularity give a support-invariant optimal repair. It suffices to work on the directed Boolean cube with an upward edge S->T=S+i of weight w(T)=product_(j in T) r_j. All zero marks are satisfied by support-invariant bits. The total number of nonzero marks is W=sum_i r_i product_(j!=i)(1+r_j). Minimize errors by maximizing the sum of satisfied upward marks (the edges from bit 0 to bit 1).
+
+**Conflict dual.** A collection of marked upward edges is simultaneously satisfiable iff no vertex has both an incoming and an outgoing selected edge. Thus its conflict graph has the upward edges as vertices, adjacency when they form a directed two-edge path, and is bipartite by the parity of the head's height. The maximum saved marks is a maximum-weight independent set in this edge-conflict graph, or W minus its minimum weighted vertex cover. Write Good for the last-parity bank (edges with head height congruent to m mod 2), Bad for the other bank. Good is optimal iff every subset of Bad's weight is at most its total Good-neighborhood weight, the capacitated Hall condition. This is a dual certificate distinct from the vertex-parity gauge.
+
+**Sharp uniform bound.** If every r_i>=m-1, Good is optimal. More generally it suffices that sum_(i notin T) r_i >= |T| for every bad-head T. Each bad edge ending at T has weight w(T); all bad incoming weights at T sum to |T|w(T). The outgoing good edges have total weight w(T)*sum_(i notin T)r_i and conflict with every one of those bad edges. Assign each incoming bad edge to this outgoing good capacity independently at T; no good edge is used by two distinct heads T. This certifies Hall. The sufficient local condition holds when min r_i>=m-1, since T is proper. Hence the exact error in this range is
+    W - [W + sum_i r_i product_(j!=i)(r_j-1)]/2
+    = [W - sum_i r_i product_(j!=i)(r_j-1)]/2.
+This recovers the equal-factor formula only in this sufficient range; Gauss proves it for all equal factors.
+
+The uniform threshold cannot be lowered for any m>=3. Take r_1=m-2 and all other r_i=R>(m-1)(m-2). Let T be the top-minus-one set omitting coordinate 1. Starting from Good, flip the binary labels at T and all its m-1 immediate predecessors. All those incoming bad edges now match. Their gain is (m-1)R^(m-1); the lost outgoing good edge from T costs (m-2)R^(m-1); the lost good edges entering the predecessors cost (m-1)(m-2)R^(m-2). Net gain
+    R^(m-2)[R-(m-1)(m-2)] > 0.
+Thus min r_i=m-2 does not suffice universally. The two regimes show exactly why a very large coordinate can favor a local alternate parity seam.
+
+**Full three-coordinate formula.** Let 1<=a<=b<=c be integer multiplicities; the Good bank saves a+b+c+3abc. The extra above Good is
+    0                         if a>=2,
+    max(0,bc-b-c)             if a=1,b>=2,
+    max(0,c-2)                if a=b=1.
+Proof: set the bottom bit 0 and the top bit 1, always weakly beneficial. For singleton bits a_i in {0,1}, each pair vertex may either receive 1 and earn r_i r_j(2-a_i-a_j), or receive 0 and earn abc. The best sum is sum_i r_i a_i plus the three pair maxima. Relative to all singleton bits 1, setting one or more singleton bits 0 pays their r_i; a bonus r_i r_j occurs only if both are 0 and the omitted r_k=1 (omitted r_k=2 gives a tie, no bonus). Optimizing those at most three bonuses gives the formula. It reproduces the peer's 25 vs 24 for (1,2,3), and 500 vs 402 for (1,1,100).
+
+Independent capacitated maxflow on the conflict graph checked the three-coordinate formula for all 120 sorted integer triples up to 8, the sufficient condition in 75 asymmetric profiles at m=3..7, and the five sharp threshold controls (m-2,R,...,R), R=(m-1)(m-2)+1. Their actual optimum gains over Good are 3,49,2197,194481,28629151, exactly the exhibited gains (finite controls only, not an equality theorem for these families at all m).
+
+A useful further exact reduction: if n=m-1 coordinates have common multiplicity a and one has exceptional factor b, symmetry gives a 2 by (n+1) ladder of original bit pairs (u_k,v_k). The lower horizontal bank k->k+1 has weight n*a*C(n-1,k)*a^k, the upper has b times that, and the vertical rung has b*C(n,k)*a^k. Four-state max-plus dynamic programming on k is exact in O(m) arithmetic stages, regardless of b; retain the two bits, not scalar height.
+
+Archive dictionary: [May Boolean cube tiling bucket balance](https://github.com/eliottcassidy2000/math/commit/a61a03ea10bc5595dd0395610128b6428545cc0a) keeps the actual half-line capacity after quotienting; [blue-sheet reversal and shared 29-edge flank selector](https://github.com/eliottcassidy2000/math/commit/3c9e7ec3d90415ab877d1954b644cd8502611a3c) motivates keeping the two named adjacent edge banks instead of collapsing to a scalar height; [July regular-seed modular construction](https://github.com/eliottcassidy2000/math/commit/49a4422fc7df0513f7ab8677f5dee935dcd977d0) is an analogue of preserving all named coordinate factors under a quotient. This is a support-invariant complete-coordinate observer theorem. CRT cycle observers have different edges, and no pi-specific approximation follows.
