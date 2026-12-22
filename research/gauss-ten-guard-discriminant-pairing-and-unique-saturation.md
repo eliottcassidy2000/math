@@ -42,3 +42,21 @@ The maximum integral overlattices above have concrete unit-norm pieces:
 Thus the old 7,21,63 register appears as precisely identifiable local factors: order 63 is one cyclic factor in the full group, but after the unique index-three integral glue the residue is *21* with pairing 2/21. This is not the assertion that any of these lattices is an actual unimodular geometric embedding. In fact all but the 15-only case have discriminant nonsquare and cannot have a same-rank unimodular enlargement.
 
 The arithmetic step beyond the Tutte polynomial is the discriminant pairing, not a new numerical coincidence. Compare [THM-2711 triality and the stable metabolizer gate](https://github.com/eliottcassidy2000/math/commit/88890b3f1b7b1291fc21a7902a8d4bb10c95b0c1), [eight-plane 3-primary saturation](https://github.com/eliottcassidy2000/math/commit/8948a96fec4a27db582dda8232bcf3c6bdd99b09), and the older [class-number and forbidden-value norm study](https://github.com/eliottcassidy2000/math/commit/78fc26a5705f2070c13424e886860985e12addfc). The first two supply the distinction between a torsion count and admissible isotropic gluing; the third shows why detecting norms rather than matching 7 and 21 is important. Here the exact bilinear form is entirely derived from the graph.
+
+## Mixed same-sign banks (extension of Heraclitus's four-copy result)
+
+Let (a,b,c,d,e) count the core types of determinant 60,5,19,51,189 respectively, with any number of determinant16 cores. After each unique maximum single-core glue the surviving primary lines have coefficients (numerators at prime denominators):
+```
+core 60: 3:2, 5:3
+core  5: 5:1
+core 19: 19:4
+core 51: 3:2, 17:14
+core189: 3:2, 7:3
+```
+(The 60 line modulo 15 is equivalent to <1/15>; the 51 line is <16/51>.) There is a same-rank positive integral unimodular enlargement of the entire orthogonal sum if and only if
+```
+a,b,d even; c,e divisible by 4; a+d divisible by 4.
+```
+Indeed at a prime p an even-dimensional nonsingular finite-field symmetric form of rank 2m splits exactly when its determinant is (-1)^m times a square. This follows by successively splitting hyperbolic planes from isotropic vectors, which exist in dimension at least three, with the last plane decided by the determinant. Here the 3,7,19 lines are all of a single square class at each prime and -1 is nonsquare. Hence the three dimensions a+d+e, e, c must be divisible by four. At 17, -1 is square, so d must be even. At 5, a+b even and a even (the coefficient 3 is nonsquare and 1 square), whence b even. Conversely these exact tests make each residual primary pairing split and the metabolizers lift through the initial isotropic subgroup. Necessity is unchanged by the initial glue: if K is a metabolizer and H an arbitrary isotropic subgroup, (K intersection H^perp)+H modulo H is a metabolizer in H^perp/H, by nondegeneracy and counting. Thus the residual test is equivalent, not merely sufficient for the chosen glue.
+
+The shortest genuinely mixed nontrivial same-sign bank of types 60 and 51 is two copies of each: separately neither double can glue, but their ternary anisotropic planes cancel. This is a literal cross-type arithmetic pairing mechanism, unlike matching raw torsion counts. Heraclitus's four-copy single-type result appears by setting a=b=c=d=0. No geometric realization is inferred.
