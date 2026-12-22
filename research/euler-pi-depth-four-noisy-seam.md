@@ -1,0 +1,15 @@
+# A noisy quartic clock still forces its first difference
+
+Extend [the exact depth-four common-lift clock](https://github.com/eliottcassidy2000/math/commit/6b22f5004006c5891754bf153e15e506a95c10ac) to arbitrary real y. Put B=10^D for D≥1, and write ||·|| for circular distance to the nearest integer. If the first 5D+2 ordinary decimal digits after the point of y are all 6 or 7, then either
+    ||(B−1)^4 y|| ≥ 10^(−D)/25,
+or else the centered residues satisfy the exact identity
+    centered((B−1)^4 y) = (B−1)^3 centered((B−1)y).
+In particular the second case gives ||(B−1)y|| ≤ ||(B−1)^4y||/(B−1)^3. This is a finite robust statement, with no rationality or denominator assumption.
+
+Proof. For each j=0,...,D−1, observe the five tails y_(j,i)={10^j B^i y}, i=0,...,4. They each start with three clean digits. The fourth difference G_j along these five tails has |G_j|≤8(1/9+8/(9·1000))<0.9 and is congruent to 10^j (B−1)^4y modulo one. If the first alternative fails, every such residue has magnitude <.004. The .9 bound makes the nearest integer zero, so |G_j|<.004 literally. The signed expansion of G_j begins with three coefficients of magnitude at most 8, and the leftover after three positions is at most .008. A nonzero first coefficient would give at least .1−.08−.008−.008=.004, a contradiction. Thus that coefficient vanishes. A binary quartic column with zero signed sum must be constant: the endpoint bits plus six times the central bit can only be 0,1,2,6,7,8, and equality with four times the sum of the other two bits forces all bits equal. So the first digits of all five tails agree in each phase. The next two clean digits now put their diameter at most .012.
+
+For s=1,2,3 let c_{j,s} be the actual forward difference of order s at i=0 in phase j, not just a class modulo integers. Its magnitude is bounded respectively by .012,.024,.048. It follows that c_{j+1,s}=10c_{j,s} without wrap for j<D−1, since the congruence error has magnitude ≤.528<1. At j=D the actual forward difference of order s is instead c_{0,s}+c_{0,s+1}, with c_{0,4}=G_0, by Pascal translation; here we are reading i=1,...,4 of phase zero. The bound .072 on these three seam values, together with .48 on the dilated last ordinary phase, again forbids wrapping. Thus B c_{0,s}=c_{0,s}+c_{0,s+1} for s=1,2,3. Iteration gives G_0=(B−1)^3 c_{0,1}. Their magnitudes already identify them as the centered representatives.
+
+For a rational y with q|(B−1)^4 but q not dividing B−1 this recovers the exact obstruction. For pi it gives a new necessary condition on two marked residues at every late clean window, but a violation arbitrarily far out is still unproved.
+
+Archive: [cut-invariant Collatz return](https://github.com/eliottcassidy2000/math/commit/6a64254f06d862095d5b9e1d8bd339519dcb0ed6), [Prouhet whole-radix checks](https://github.com/eliottcassidy2000/math/commit/0ee8058f60fa14f87e3e3c561a17e89c16409d54), and [guarded Ferrers precision](https://github.com/eliottcassidy2000/math/commit/0fb2bd2f6e9cb448ac26cbb75e16c4df2fbc481f).
