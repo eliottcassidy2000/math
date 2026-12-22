@@ -59,3 +59,13 @@ for s in (1,-1):
    assert all(a[2]<b[2] for a in shortest for b in longer)
 ```
 Reverse legal operations preserve positivity (a positive plus inverse odd requires current z>=2; minus needs current z>=1). Both endpoints have identical odd legality until h inverses have consumed their guaranteed congruence. Extra even inverses after reaching h are never needed for optimal height or a terminal-unit property (doubling preserves divisibility by 3). This justifies stopping those branches in the replay; the theorem itself applies to arbitrary common words including extra evens.
+
+## Uniform paired version of Riemann's entropy obstruction
+
+Riemann counted the unit residue addresses admitting h odd inverses within the critical multiplier budget. The physical-pair theorem makes the bound uniform even for the *smallest* representatives of every distinct pair. If Y<=y is possible on the plus rail, then
+    L <= h log_2 3 + log_2(y/(y-K))
+      <= h log_2 3 - log_2(1-2^(-h)),
+using y>=3^h+1 and K=(3/2)^h-1. On the minus rail the second term is unnecessary. Thus even with affine carry, length budget floor(h log_2 3)+1 suffices for the upper counting estimate (for h=1 the displayed strict bound is < critical+1). Delete terminal extra evens, which never help the height comparison. A chronological word with h ones and last reverse letter odd is equivalent to h positive reverse block lengths with total <=L, and there are binom(L,h) such words. Each word fixes exactly one unit residue mod 3^h because the coefficient 2^L is invertible and 2^L y=sB mod 3^h; its residue is a unit since the term for the last chronological one is a power of two. Hence the fraction of unit classes admitting ANY distinct pair with a non-increasing reverse endpoint height is at most
+    (3/2) binom(floor(h log_2 3)+1,h)/3^h
+    = O(h^(-1/2) exp(-c h)),
+where c=log 3 - alpha log alpha +(alpha-1)log(alpha-1)>0 and alpha=log_2 3. This strengthens the sufficiently-large-representative statement: every pair in every excluded class fails, not only those beyond a height cutoff. No assertion follows about single endpoints with no distinct paired gap, or about first-hit paths of other odd depths.
