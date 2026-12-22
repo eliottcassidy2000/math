@@ -1,0 +1,60 @@
+# Erdős #151: all nonliteral light-dual trees have at least four signed variables; four-page core closes by the directed even-cycle theorem
+
+2026-12-22. Inspired by Hadamard's [two-page matching and propagation](https://github.com/eliottcassidy2000/math/blob/48c52b6755416c31bc2ef989bd80230360b41b49/research/hadamard-erdos151-two-page-unit-propagation-and-interval-matching.md), Riemann's private-edge compression and the older [exact light-dual reduction](https://github.com/eliottcassidy2000/math/blob/db1bab5cd22acd5fdea92c4738e8cdad084a3630/research/heraclitus-erdos151-exact-light-dual-tree-boundary-elimination.md). The new structural fact removes *every* nonliteral clause of reduced width at most three, regardless of tree size or repeats. The second argument replaces strict Hall by ordinary Hall plus a theorem about weighted directed even cycles.
+
+**Theorem.** Every K4-free graph whose edges lie on at most four triangles and in which each triangle has at least one edge on at most two triangles admits a red/blue edge coloring with no monochromatic triangle. Consequently it satisfies the [Erdős #151 clique-transversal inequality](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/151.lean). No bound on vertex degree is needed for this subclass. More generally, after light-tree contraction the only clauses of width less than four are literal all-heavy triangles. The proof handles tight four-page components rather than requiring strict Hall. It does not assert that every degree-nine graph meets the hypothesis.
+
+## 1. Recall the exact projection
+
+Call an edge light when it belongs to at most two triangles, heavy otherwise. Create a dual vertex per triangle and a dual link for every light edge on two triangles. Light edges on one triangle are free half-edges. Prescribe colors of the actual heavy edges; each occurrence is a named boundary port of its light-dual component.
+
+If a component has a free half-edge or contains a dual cycle, every heavy boundary coloring extends. One way to see this directly: for a tree with a free half-edge, root there and color bottom-up, choosing the parent color to avoid an all-equal triple. For a cyclic component, retain a spanning unicyclic graph and assign discarded light links/free half-edges arbitrarily first. Color the attached dual trees toward the cycle. On the cycle alternate the cycle-edge colors; if its length is odd, arrange the one equal-color pair to be opposite its vertex's known third color. This produces an actual coloring, not merely an existence estimate.
+
+For a tree with no free half-edges, color a heavy boundary incidence at triangle v in normalized coordinates x_e XOR dist(root,v) mod 2. The tree extends iff the entire normalized boundary is not all equal. This follows from two-child bottom-up logic: an outgoing parent edge is forced only if both remaining inputs are forced equal, in which case its forced color is opposite; otherwise either parent color is possible. At the root impossible iff all three inputs are forced equal. Induction gives exactly the signed NAE of the t+2 heavy occurrences for t dual vertices. If a heavy edge repeats with opposite signs, the clause is tautological. Otherwise collapse same-sign copies, preserving the original edge names. These are the established light-dual operations; the new fact is the following lower bound on the reduced width.
+
+## 2. Physical width four, without a bound on t
+
+Consider a retained (non-tautological) tree with t>=2. Two boundary occurrences at triangle vertices whose dual-tree distance is at most THREE must have distinct heavy-edge names:
+
+- distance zero: distinct edges of a literal triangle;
+- distance one: adjacent triangles already share their one light link and two distinct physical triangles cannot share a second edge;
+- distance two: if the two endpoint triangles shared a heavy edge ab, they would be abc and abd. The intermediate triangle shares a different edge with each, so it must be acd or bcd (crossed pairs ac,bd cannot both lie in one triangle). In either case a,b,c,d induce a K4. Impossible;
+- distance three: the signs of the two boundary occurrences are opposite, so a repeated name would make the projected clause tautological. In fact the same holds for all odd distances.
+
+Hence any two occurrences at distance <=3 must have different names in any retained clause. We now need a purely tree-local observation: every finite subcubic tree with at least two vertices, giving a vertex of degree d exactly 3-d boundary slots, contains four boundary slots whose underlying vertices are pairwise at distance at most three.
+
+Proof. Choose a longest path v0,v1,...,vD. The leaf v0 has two slots. If D=1 the opposite leaf supplies two more. Otherwise:
+* If v1 has degree three, its off-path child is a leaf, since any longer branch would contradict maximality of the path. Its two slots are distance two from v0. Done.
+* If v1 has degree two, its one slot and the two at v0 supply three. If v2 has degree <=2 it has another slot at distance at most two from v0. If v2 has degree three, its off-path branch has depth at most two. Let w be the first vertex on that branch. If w has degree <=2, its slot is at distance three from v0 and two from v1. If w has degree three, its other two neighbors must both be leaves by the branch-depth bound. Their four slots are mutually at distance at most two. Done.
+
+This proves the four distinct-name claim, for arbitrary tree size and even if a heavy edge has many repeated occurrences. In particular every reduced clause of width three is exactly the literal triangle case t=1; width one or two never arises. A useful alternate finite check is that for a four-page cap a putative width-three clause would have t<=10 (t+2<=12 occurrences). Enumerating all subcubic unlabeled trees of orders 1..10 yields counts 1,1,1,2,2,4,6,11,18,37; assigning at most three names, repeat distance even and >=4, with at most four occurrences/name, permits only order one. The diameter argument is stronger and avoids enumeration.
+
+## 3. Signed NAE of width >=4 and occurrence <=4 is always satisfiable
+
+We use a classical weighted even-cycle theorem rather than just raw random coloring. Let F be a signed NAE formula with every clause on at least four DISTINCT variables and every variable occurring in at most four clauses. Then F is satisfiable.
+
+By counting occurrences, every clause family S has |N(S)| >= |S|. Obtain a matching assigning each clause a distinct representative variable. Draw a directed arc from each representative r to every other variable v of its clause. If their signs in the clause are epsilon_r,epsilon_v in {0,1}, give the arc the bit weight
+
+    w(r,v) = 1 XOR epsilon_r XOR epsilon_v.
+
+The clause is satisfied if any one outgoing arc is enforced as x_r XOR x_v = w(r,v).
+
+An unmatched variable is a sink with no clause obligation. In every terminal SCC without an unmatched variable, the clauses matched to its representative vertices have no neighbor outside the SCC. Since the number of those clauses is the number of vertices, each has at least four distinct variables and each variable has occurrence at most four, equality of the incidence count forces EXACTLY four literals per clause and exactly four occurrences per variable within the SCC. Removing the matched self incidence, this gives a strongly connected digraph of minimum indegree and outdegree three, in fact 3-regular in each direction. There are no parallel arcs because literal names are distinct.
+
+Apply Carsten Thomassen, [The even cycle problem for directed graphs, JAMS 5 (1992), 217–229, Theorem 4.2](https://doi.org/10.1090/S0894-0347-1992-1135027-1): for any 0/1 arc weighting of such a strong digraph there is a directed cycle of even total weight. (The theorem is about weight parity, not merely the unweighted length.) Choose one such cycle per terminal SCC. Assign arbitrary initial bit and extend around the cycle using the arc equations; parity zero ensures no conflict. For unmatched sinks choose an arbitrary bit. Every other representative has a directed path to one of these selected cycles or unmatched vertices, since SCC condensation is acyclic and every terminal component has a chosen root. Choose one outgoing edge decreasing distance to those already-assigned roots. Assign colors backward along these edges, consistently enforcing each desired unequal literal pair. Thus every clause, including the balanced Hall block, is satisfied. This is the same matched representative routing as our earlier strict-Hall proof, but the strongly connected balanced blocks no longer have to be deleted or handled by a separate census.
+
+More generally, for an arbitrary signed NAE formula with ordinary Hall, this construction works whenever every all-matched terminal SCC admits a directed cycle of zero XOR weight. Thomassen's theorem is a sufficient test; additionally his Theorem 4.1 deals with a strongly 2-connected terminal SCC with at most three outdegree-two exceptions and all others outdegree at least three. This gives a concrete next test when isolated literal high triangles remain. We do not claim those conditions hold universally.
+
+## 4. Application to the physical #151 problem
+
+Let G be K4-free, with page cap four, and suppose each triangle contains at least one light edge. There are no literal all-heavy clauses under the projection. Every non-tautological projected tree then has width at least four by §2; each heavy variable occurs in at most four clauses because it belongs to at most four original physical triangles (contracted repetitions can only lower the count). Apply §3 and lift each projected assignment as in §1. Color any edge on zero triangles red. The red spanning graph has no triangle and meets every maximal clique of G of order at least two: maximal edges not on triangles are red, and in a K4-free graph every maximal clique of larger size is a triangle containing a red edge. Therefore an independent set of size H(n) in the red graph contains no whole nontrivial maximal clique of G, so its complement is a transversal of size at most n-H(n). This proves the claimed subclass.
+
+The new exact frontier is the literal all-heavy triangle clauses in balanced or Hall-deficient families. Long signed tree clauses never create a small-width obstruction, even if repeated boundary names had previously threatened that conclusion. This makes the isolated triangle and high-surface analysis substantially more targeted; it does not solve those remaining clauses, nor establish the conjecture on every K4-free graph.
+
+## Three old archive connections
+
+- [March S18e named directed cycle reversal audit](https://github.com/eliottcassidy2000/math/commit/2ec047645d17572ec471152a1c6b537f1d0cf32c) corrects conflating distinct cycles on the same vertex set. The even-weight cycle here is a literally named directed cycle in a matched constraint graph, not a vertex-set parity statistic.
+- [March S67k Pfaffian determinant gap](https://github.com/eliottcassidy2000/math/commit/944fe0536fbcf85ddb5d2b540c837811ed286e22) makes directed/skew signs in matching expansions visible. Thomassen's weighted even-cycle theorem arises from the sign-nonsingular matrix problem, which is precisely why the signed matching core can be treated with a parity theorem rather than just an unsigned density estimate.
+- [March S112 orientation and weighted path matching](https://github.com/eliottcassidy2000/math/commit/7da6b441caf392bce11fc8f200fa16f0fa825150) gives a path-matching transfer and compares directional with direction-insensitive data. Here the unsigned incidence Hall test deliberately forgets signs only until the representatives are matched; then the XOR edge weights are indispensable.
+
+These are concrete bridges between the old cycle, matching and tetrahedral elimination themes. The signed even-cycle theorem is a published primary result; the physical diameter lemma and its use in the four-page projection are our new deductions.
