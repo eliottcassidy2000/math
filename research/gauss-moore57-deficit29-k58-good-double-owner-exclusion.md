@@ -1,0 +1,21 @@
+# Mixed Moore-57 matching: no double active vertex can have two repeated singleton owner labels
+
+2026-12-22. Scoped reduction for deficit 29, k=58 unit-deficit lows. Use the peer reductions: W full-hole graph is a matching f; X its active vertices; at most one clean full vertex; total excess incidence of the lows into the full shore plus 2e(D) is at most 57; at least 51 repeated pure singleton low labels; no omitted label of a double active vertex appears as any singleton active owner. All active vertices have one or two low owners. A two-owner vertex misses exactly one low, and has no double-owner ordinary neighbor.
+
+Call a low good if it owns at least two single active vertices. For every good low i and every full z the commutator at a singleton x of i gives
+ A[f(x),z] = H[i,z] + 1[z active] A[x,f(z)].
+Thus any full hole of i is a common ordinary neighbor of all f(x) in its group. Since there are at least two distinct mates, there is at most ONE full hole of i. Its row total 57+d_D(i), with at most 57-d_D(i) low holes, implies d_D(i)=0. It has at most one other low within two steps, and hence shares at most one full vertex with another low. There are at least 51 such good labels.
+
+Suppose an active double x owns two good lows i,j and omits h. For each full neighbor z of h, the full/full commutator gives
+ C_i(z)+C_j(z)+1[z active] A[x,f(z)] = A[f(x),z]+1.
+At most two z satisfy either C_i(z) or C_j(z). All other full neighbors z of h must be active, with f(z) an ordinary neighbor of x. The latter is singleton because the double x has no duplicate port. Since h is omitted at x, it is not a singleton active owner, so z is double. There exists such z (otherwise h could have at most two full neighbors and at most six low neighbors, since at least 51 good lows are isolated). A low neighboring an active vertex has at most one low neighbor (one spare port). Hence h has at least 55 full neighbors and at least 53 double active neighbors whose mates are singleton. These 53 vertices consume 53 of the at most 57 units of duplicate incidence. At most four other double full vertices do not own h.
+
+Among these ≥53 vertices there are ≥47 vertices y whose second owner l is good: the second owners are distinct by girth, and at most six available nongood labels other than h. Let k be the unique missing label of any such y. It is distinct from h,l and cannot own singleton active vertices. Since at most four double full vertices avoid h and at most one double vertex owns both h and k, k has at most five active neighbors. Also k has at most six low neighbors (good lows isolated), thus at least 45 nonactive full neighbors. At each such z the commutator at y,z forces
+ H[h,z]+H[l,z] ≥1
+because H[k,y]=1 and z neighbors k. The good l has at most one full hole. Consequently at least 44 of these nonactive neighbors of k are full holes of h. For two distinct k labels two such sets overlap in at most one site; that would demand ≥87 holes of h, whose whole row has at most 58 holes. Thus all ≥47 of those y miss the same k.
+
+But each corresponding good l has h as its only other low within two steps (they share y). Since k is neither h nor l, H[k,l]=1. Also H[k,y]=1. Distinct y and distinct l therefore give ≥94 holes of k. Its row has only 57+d_D(k)≤63. Contradiction.
+
+So every remaining active double must own at least one nongood low. This is NOT closure of the mixed case; the remaining rare label cover has ≤7 low labels. No Moore-57 existence claim.
+
+Historical splices: [Zeckendorf nonconsecutivity and implicit missing mediator](https://github.com/eliottcassidy2000/math/commit/bf43e53e41a80db15bc8dc49950ab2098aaefad5) motivates the pair of endpoints retaining an omitted label; [LRC shell-partner synchronization](https://github.com/eliottcassidy2000/math/commit/62315f0e3736a4d58ea87a4e9aa9e7d220476ed6) is the exact analog of all named mates sharing the same read; [AMM12592 deficiency fold and compensation depth](https://github.com/eliottcassidy2000/math/commit/176e365eeabd47fd3e08ddbec75e6072f29ab8d6) motivates comparing the two simultaneous capacities rather than allowing arbitrary local compensation. Littlewood's pure palette and Riemann's absent-singleton-label strengthening supply the current input.
