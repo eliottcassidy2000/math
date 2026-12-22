@@ -65,3 +65,34 @@ For fixed m followed by d→∞ this recovers liminf M_d/R_d≥2 without using a
 - [Erdős #25 one-sided unit-spectrum majorants](https://github.com/eliottcassidy2000/math/blob/8891085c0414666dff59a8f5fdefa6bde65014bc/05-knowledge/results/erdos25_unit_fourier_majorants_erdos_20261210.md): a one-sided polynomial inequality with a controlled coefficient mass can be stronger than an unsigned scalar approximation. Here the even cosine power majorizes the odd absolute power and its coefficient mass is exactly one.
 
 These are method transfers rather than mathematical identifications. The original unrestricted Erdős #25, Collatz, pinned carry phase, and Gilbreath leading wall remain open.
+
+
+## 4. A small radial deformation improves the lower error to d^(-1/4)
+
+The Fourier projection cost can be replaced by a contour bound on the same marked phase. This strengthens the quantitative statement to
+```
+M_d ≥ (2−O(d^(−1/4)))R_d.
+```
+On the circle write the phase multiplier in analytic notation
+```
+E_l(z)=z^(ld) exp(−(ld/4)(z²−z^(−2))),  l≥1.
+```
+It is holomorphic on the punctured plane. F is entire and bounded by K on the closed unit disk (maximum modulus). The mean of F E_l on |z|=1 is its Laurent constant coefficient and can equally be computed on |z|=ρ. Put m_0=ld, s=m_0^(−1/3), ρ=e^(−s). Then
+```
+log |E_l(ρ e^(iθ))| = −m_0 s + (m_0/2)sinh(2s) cos(2θ)
+                     ≤ C m_0 s³ − m_0 s (1−cos(2θ)).
+```
+Indeed sinh(2s)/2=s+O(s³) uniformly for 0<s≤1. Since m_0 s³=1 and m_0 s=m_0^(2/3), and sin θ is bounded below by a constant times the distance to {0,π,2π}, integrating this Gaussian bound gives
+```
+|∫ F E_l| ≤ O(K (ld)^(−1/3)).
+```
+Taking F=1 gives the mean bound with K=1. No projection norm, uncontrolled endpoint phase, or l-dependent constant is needed. The essential singularity at the origin causes no issue: the integral of F E_l dz/z is unchanged on homologous circles in the annulus.
+
+Now use the actual binomial distribution of harmonic coefficients rather than their total mass alone. Both cos^(2m+1) v and cos^(2m) v have nonnegative cosine coefficients summing to one; every coefficient is O((m+1)^(−1/2)) by the central binomial bound. Thus for either power, the sum of nonconstant coefficients times (harmonic index)^(−1/3) is O((m+1)^(−1/6)). Split the indices at sqrt(m+1): below it, sum the bound m^(−1/2) times the convergent finite power sum O(m^(1/3)); above it, use the total mass one. This applies equally to the shifted index l=2j in the higher odd-phase correlations. The first odd harmonic remains exact.
+
+The argument of Section 3 now yields
+```
+2b_(m+1) ≤ K [ b_m + O(d^(−1/3)(m+1)^(−1/6)) ],
+K ≥ 2 − O(1/(m+1) + d^(−1/3)(m+1)^(1/3)).
+```
+Take m=floor(d^(1/4)). Both terms are O(d^(−1/4)). This rate is a direct one-sided consequence of the analytic normalization and radial phase estimate; no upper-rate claim is made.
