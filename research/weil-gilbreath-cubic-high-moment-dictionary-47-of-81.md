@@ -83,7 +83,21 @@ console.log(hit,left);
 
 ## High-order dyadic support
 
-The same cubic numerator T counts exact zero sites for the dictionary. For every tested case all integer products fit exactly in IEEE 754 integers (each term is at most 15·2^48, and the actual summed absolute numerator is bounded by 32·2^48<2^53). In dyadic sizes N=8,16 the complete finite census gives minimum support N−2, N−1 respectively. For N=2^s, 5≤s≤16, testing the 81 universal candidates gives at most one zero if s odd, at most two if s even. The 47 attained types include the witnesses: e=1,a=b=−3 gives the central zero and e=−1,a=1,b=−1 gives the two square-root-offset zeros when N is square. Thus in this finite exponent range the exact unrestricted minimum is N (odd s) and N−1 (even s). This does NOT prove the pattern at all dyadic sizes.
+The same cubic numerator T counts exact zero sites for the dictionary. For every tested case all integer products fit exactly in IEEE 754 integers (each term is at most 15·2^48, and the actual summed absolute numerator is bounded by 32·2^48=2^53). In dyadic sizes N=8,16 the complete finite census gives minimum support N−2, N−1 respectively. For N=2^s, 5≤s≤16, testing the 81 universal candidates gives at most one zero if s odd, at most two if s even. The 47 attained types include the witnesses: e=1,a=b=−3 gives the central zero and e=−1,a=1,b=−1 gives the two square-root-offset zeros when N is square. Thus in this finite exponent range the exact unrestricted minimum is N (odd s) and N−1 (even s). This does NOT prove the pattern at all dyadic sizes. The finite check is the following (append after the replay, with N≤65536 and integer products as above):
+
+```js
+for(let s=3;s<=16;s++){
+ let N=2**s,best=0;
+ let bank=N<=30?hit.filter(q=>q.N<=N).map(q=>[q.a,q.b,q.e]):cand;
+ for(let [a,b,e] of bank){let zeros=0;
+  for(let j=1;j<N;j++){let X=N-j,Y=j;
+   if(X*(X-1)*(X-2)-a*Y*X*(X-1)+b*Y*(Y-1)*X-e*Y*(Y-1)*(Y-2)===0)zeros++;
+  }best=Math.max(best,zeros);
+ }
+ if(best!==(s===3?3:s%2?1:2))throw Error(s);
+}
+```
+
 
 ## Historical crossovers
 - [June Chebyshev/de Moivre equioscillation cap](https://github.com/eliottcassidy2000/math/commit/8f41198f1cd61c56727a47fb47cb50ec612197ba) motivates checking the continuous extremizer at its internal contacts, which fail the finite falling-factorial envelope here.
