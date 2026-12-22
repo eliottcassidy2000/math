@@ -49,7 +49,7 @@ Now if the t images of the terms of -A in G/2G were linearly dependent over F2, 
 
 For homogeneous C4^a, the same proof needs no order-two-term exclusion assumption on all T: each deleted single term lies in U by the equality sum, and if an order-two term lies in U then it projects to 0, already represented by 0∈U. Injection excludes it automatically. Thus the length bound still holds under the original weaker hypothesis, and independently of the intersecting minimal-support obstruction in Conjecture16.
 
-For a>b? no relation between the ranks is required. At a=0 the corrected no-coset assumption is impossible for nonempty nonzero-term S, as the group has exponent two, so the assertion holds trivially. The mixed C2,C4 sharpness under the corrected hypothesis is a separate question; the length upper bound is not claimed attained for b>0.
+No relation between the ranks a,b is required. At a=0 the corrected no-coset assumption is impossible for nonempty nonzero-term S, as the group has exponent two, so the assertion holds trivially. The mixed C2,C4 sharpness under the corrected hypothesis is a separate question; the length upper bound is not claimed attained for b>0.
 
 ## 3. Finite replay of the counterexample
 
@@ -63,3 +63,9 @@ for(let r of [4,5,8]){
 ```
 
 This is a disproof of the published literal Conjecture 17 (in addition to the team Conjecture16 result), and a partial theorem for its natural repair. Neither is presented as a numbered Erdős conjecture or an established priority claim.
+
+## Archival inputs
+
+- [July translation-quotient root displacement](https://github.com/eliottcassidy2000/math/commit/29eb19a0d7d6992ffa404cf296936de01bdc8314): a marked zero-displacement orbit is not the same as a fixed locus. Here the equality set is translated by sign flips; the literal subgroup hypothesis is not preserved.
+- [March sheaf/reversal sign ledger](https://github.com/eliottcassidy2000/math/commit/19443d9b5f048c38fd18d59f194a0269928c3a89): exact sign choices matter before quotienting. In this proof partial sign reversal literally toggles the inclusion vector and shifts the sum target.
+- [March hidden disjointness invariant](https://github.com/eliottcassidy2000/math/commit/272498152701419248cbd338258db39fef3de0e1): equal coarse cycle counts fail to distinguish disjoint structures; the repaired length bound avoids disjointness by injecting unique represented values into the actual quotient.
