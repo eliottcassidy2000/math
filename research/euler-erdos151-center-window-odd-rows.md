@@ -3,8 +3,8 @@
 In the [weighted Ferrers local tariff](https://github.com/eliottcassidy2000/math/commit/deaa365cd09fbfa61497a5ceb949acce4b6f229d), fix odd m=k+l and k≤l, with total masses t and 1−t on the two sign shores. For each r, I,J count the two signs in a uniform r-subset. The objective to minimize is F(t)=Σ_(r=1)^m E|t I/k−(1−t)J/l|/r.
 
 **Theorem.** The unique minimizer is t=1/2 whenever
-    (l−k)^2 [π² m²+16(m−1)] < 16 m²(m−1).
-In particular for every fixed c<4/π, all sufficiently large odd m and all profiles l−k≤c√m have precisely centered masses. This extends the exact balanced-profile mass theorem to a growing family of unbalanced profiles. It does not compare their objective values.
+    (l−k)^2 [π² m²+4(m−1)] < 4 m²(m−1).
+In particular for every fixed c<2/π, all sufficiently large odd m and all profiles l−k≤c√m have precisely centered masses. This extends the exact balanced-profile mass theorem to a growing family of unbalanced profiles. It does not compare their objective values.
 
 Proof. For r<m/2, pair each subset with its complement of size m−r. At t=1/2 let X=I/k−J/l. When X≠0, direct differentiation of the two terms gives combined slope (l−k)|X|/[r(m−r)], averaged over the uniformly sampled subset of size r. For X=0 the two terms have a purely symmetric slope interval, so their center slope is zero. Thus the center of the full subgradient at t=1/2 is
     C=(l−k) Σ_(r=1)^((m−1)/2) E|I/k−J/l|/[r(m−r)].
