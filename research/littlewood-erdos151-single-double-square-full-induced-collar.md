@@ -1,8 +1,8 @@
-# Fully pinched #151: whole singleton and double-square clusters are impossible, even with pentagons
+# Fully pinched #151: all double-square clusters and active-pentagon singleton clusters are impossible
 
 2026-12-22. Same physical hypothesis as the [fully pinched cubic module reduction](https://github.com/eliottcassidy2000/math/commit/974e71c644f300d0df36c14e4750b839c342007d): H is simple, triangle-free, cubic; every physical site is an H-edge with four high-face neighbors, four low arms (each actual distinct low edge has at most three pages), one extra center, and degree at most nine. Actual matchings and opposite pairings at each seam give the named return adjacencies of that reduction. This is a local exclusion in the reduced degree-nine setting, NOT an unrestricted proof of Erdős #151.
 
-**Theorem.** Every square-connected cluster in this setting has at least three squares, even if there are pentagons touching it. The new step is to read all actual matchings in the induced one-neighbor collar, not merely grant a possible pentagon as a free deletion of a return.
+**Theorem.** No whole two-square cluster occurs in this setting, even with unrestricted pentagon contacts. A singleton square cannot have a pentagon meeting three or more of its vertices. The new step is to read all actual matchings in the induced one-neighbor collar, not merely grant a possible pentagon as a free deletion of a return.
 
 ## Complete collar geometry
 In a cubic triangle-free H, squares sharing a vertex share an edge. Two squares in a cluster of exactly two have exactly one common edge (if they share a two-edge path there is a third square). Such a cluster is the six-vertex ladder: edges 01,02,23,31,04,45,51. The four ports 2,3,4,5 have one remaining neighbor each. For a singleton square the four corners are ports. No additional edge can join two vertices of either cluster, since their distances are at most three and any absent edge at distance two or three creates a triangle or a further square.
@@ -35,11 +35,11 @@ double square
 24   1    2048       3    3   0
 ```
 
-For the single square's I=0 row, the [cluster-active pentagon lemma](https://github.com/eliottcassidy2000/math/commit/c6e2b550c7ea28a0d2f3350a328fc79e33a04624) requires a pentagon meeting at least three cluster vertices. Such a pentagon must use a length-two path in the square and an edge between two distinct exterior neighbors (a four-vertex intersection would force a triangle or square through a spoke). It would therefore be present in the induced collar. This rules out the I=0 row, even if pentagons meeting only two core vertices exist further out.
+For the single square's I=0 row, **correction:** the [cluster-contact lemma](https://github.com/eliottcassidy2000/math/commit/c6e2b550c7ea28a0d2f3350a328fc79e33a04624) proves at least three incidences in total, not necessarily one pentagon meeting at least three cluster vertices. Such a pentagon must use a length-two path in the square and an edge between two distinct exterior neighbors (a four-vertex intersection would force a triangle or square through a spoke). It would therefore be present in the induced collar. Thus the I=0 row remains open: multiple pentagons meeting two core vertices may exist further out. A second-layer test is required.
 
 For the double square all collar graphs are excluded unconditionally. The wholly exterior square chart (I=14) was inadvertently excluded by the initial cycle filter; retaining it adds 32,768 sewings, all failing capacity. The result is unchanged. The spectacular I=24 last case identifies opposite far port pairs, giving six pentagons with four cluster vertices each. The three remaining match registers 815,1269,767 in the displayed code's order all force known low edges with four common neighbors. No assumption of independent pentagons or free choices at exterior stubs is used.
 
-Thus the [mixed cover identity](https://github.com/eliottcassidy2000/math/commit/63d5c908268a05b5e2bac4ccb6f87e284ae10f61) now has c≤S/3 for every fully pinched component, in conjunction with I≥3c and N≤2S+5T−c. Every square overlaps another, now justified for mixed components as well. The next genuinely open cluster is a three-square union; larger clusters and partly pinched regimes remain.
+The mixed cover identity remains valid, but the stronger c≤S/3 is conditional on eliminating the remaining singleton case. Double-square clusters are fully eliminated. The singleton's remote edge-only pentagons, three-square unions, larger clusters and partly pinched regimes remain.
 
 ## Reproducible independent replay
 ```js
