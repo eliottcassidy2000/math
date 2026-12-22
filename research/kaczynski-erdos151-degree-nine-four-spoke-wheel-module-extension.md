@@ -1,0 +1,31 @@
+# Erdős 151: the four-spoke wheel is removable too
+2026-12-22. Following the [octahedral module extension](https://github.com/eliottcassidy2000/math/blob/b25173b959c533bc514158d54163bd9535b5e53c/research/kaczynski-erdos151-degree-nine-octahedral-module-extension.md), we remove the wheel branch of [Shannon's four-page triangle surfaces](https://github.com/eliottcassidy2000/math/blob/418708d1b0ac13b147a6d4493fd3e37162d0123e/research/shannon-erdos151-degree-nine-four-page-platonic-surface-catalog.md). The obstruction is exactly cured by having to use the same frozen bit on opposite rim vertices. Consequently only the triangle and diamond all-four-page components remain, plus four-page edges in no all-four-page triangle.
+
+## 1. The two possible rim links
+Let U be a four-spoke wheel in a minimal counterexample after the five-page elimination. Center o, rim vertices r0,r1,r2,r3 cyclically ordered. U is induced by K4-freeness. The center's four high-page neighbors induce C4 in the link, so the unique C4 chart from the octahedral proof applies. Its outside link is a star with center z_o; the four arms split into two pairs of external sites Y_0,Y_1, each pair joined to both members of an opposite rim pair. Write Y_i for the two external sites shared by o and r_i (indices mod 2).
+
+At a rim vertex r_i the high-link triangle component is the path on its two rim neighbors with the center o as middle. The complete nine-site page-cap-four hostile atlas has exactly two unrooted charts for which the nonisolated four-degree-induced subgraph is P3. This assertion can be replayed from [Shannon's enumeration](https://github.com/eliottcassidy2000/math/blob/8c22151a903336b235e9d146393eb674f7cd211b/research/shannon-erdos151-nine-site-six-frozen-cores-and-movable-banks.md): keep max degree ≤4 and nonuniversal links; extract induced subgraph on four-degree vertices and delete its isolated nodes. There are respectively 8 charts of a single edge, 2 charts of P3, and 1 chart of C4. Both P3 charts have internal path a–o–b where a,b are the two adjacent rim vertices. Besides a,o,b the chart has six vertices: two Y sites meeting only o among the internal path; three X sites each meeting both a,b and not o; and z with no internal contact. Their external link is either:
+  - good: z joined to the two Y sites and two X sites, the third X isolated;
+  - bad: same z-star, with one extra edge between the isolated X site and one Y site.
+This explicit description is exact; the replay below checks the two adjacency-mask charts. z has degree four in either chart. The bad X site is a leaf in the outside link.
+
+The three X sites seeing both rim neighbors do not see o. At the next rim vertex either adjacent to r_i, such a site must again be one of its three X sites (the Y sites see o and not rim neighbors). Hence it also sees the next rim vertex. Continuing around the four-cycle, the same three named X sites are adjacent to *all four* rim vertices. The Y pair is already common to opposite rim vertices by the center chart. Therefore an edge between X and Y_i exists in the outside link of r_i iff it exists in the outside link of r_(i+2). Both opposite rim vertices are good, or both have the same unique bad X–Y edge, with the same frozen color. This is the key synchronization, not a separately optimized choice at each vertex.
+
+## 2. Simultaneous extension
+Delete the five vertices U and color by minimality. At each rim vertex r_i choose t_i as follows. If its outside chart is bad, use the frozen color of its unique X–Y edge. If good, choose freely. By the opposite-pair identity we can and do choose t_i=t_(i+2).
+
+Give edge r_i z_i color t_i; give every arm edge r_i x to X or Y_i color 1−t_i. In the good chart each outside-link edge joins z_i to an arm, so the spokes differ, or is absent. In the bad chart the only extra outside-link edge X–Y has frozen color t_i, opposite both equal spokes, so it is also satisfied. All single-wheel-vertex triangles are now NAE. At the center o choose a bit t_o; give oz_o color t_o and its four arm edges color 1−t_o. Its outside-star triangles are likewise safe.
+
+For any internal edge with equal endpoint bits, color it that common bit. For different endpoint bits use the completion described next. Every triangle with two wheel vertices and an outside vertex has that outside site among interface arms at both endpoints (none of the z sites has an internal contact). Therefore it is automatically NAE, regardless of outside colors.
+
+If the two opposite-pair bits of the rim agree, choose t_o opposite them. Every internal triangle has two copies of the common rim bit and one opposite bit; assign all differing-bit edges the opposite bit. If the two opposite-pair bits differ, the rim alternates; choose t_o=0. Every internal triangle has two zero-bit vertices and one one-bit vertex; assign all differing-bit edges 1. In either case every inside triangle is NAE. Thus every outside coloring extends over U, contradicting minimality.
+
+## 3. Replay the local chart from the canonical atlas
+For each retained link adjacency array A after Shannon's nine-site canonical enumeration, set H={i:popcount(A[i])=4}; set I to those i in H with a neighbor in H. The only instances with |I|=3 and two internal edges have this external-neighbor pattern, where the pairs are (neighbors in I, neighbors outside I), for the center of the path o and endpoints a,b:
+```
+Good: Y1: o,z; Y2: o,z; X1: a,b,z; X2: a,b,z; X3: a,b; z: Y1,Y2,X1,X2
+Bad:  Y1: o,z; Y2: o,z,X3; X1: a,b,z; X2: a,b,z; X3: a,b,Y2; z: Y1,Y2,X1,X2
+```
+One can instead independently enumerate labeled triangle-free graph extensions of the fixed P3 with degrees of its three vertices forced to four, at most six external sites, no further all-four triangles incident to I, and apply the universal-extension test by enumerating edge-color subcubes. The canonical enumeration produces exactly the two patterns above. No conjecture about arbitrary links of larger order is used.
+
+Both wheel and octahedron are therefore removable modules in the minimal degree-nine setting. The triangle and diamond surface components still need a repair; the non-surface four-page edges remain the larger open issue.
