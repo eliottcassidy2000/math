@@ -1,0 +1,21 @@
+# 000053 — Sharp partial-time single-error horizon for Mersenne Rule90
+
+Source encounter: [pinned 000053](https://github.com/anthropics/crypto-notes/tree/a9d52cd52f439085d5bcb306a8c318cd258878e9/notes/000053-pke-from-lpn-beyond-alekhnovich), opening scope only. Independent deterministic temporal code distance, no cryptographic learning or noise attack.
+
+Let n=2^h−1 (h≥3), M=2^(h−1), L=M−1. On the even initial parity shore of the n-ring, one port's time series has recurrence H_n from [000052](https://github.com/eliottcassidy2000/math/commit/275456a92172f64d4ac4379d0c3123b8e519cb49), of degree L, with tap positions S={M−2^j:0≤j<h}. Read a consecutive temporal window of T=L+r samples. Its minimum distance is at least2 exactly when r≥M/2; at least3 exactly when r≥3M/4. Thus the first guaranteed single-error detection and correction horizons are respectively 3·2^(h−2)−1 and 7·2^(h−3)−1. At n127 these are 95 and 111 reads, substantially below full period127. For h2 (repetition length3) they are 2 and3.
+
+Proof. A window of length L+r is the kernel of the r shifted recurrence rows, and these rows are independent by their distinct terminal nonzero taps. A parity-check column indexed i is the subset of row indices j∈[0,r−1] with i−j∈S. All nonzero columns iff every location is covered by intervals [s,s+r−1], s∈S. Largest tap gap is M/2 and endpoints 0,L, so coverage first occurs at r=M/2. For one-error correction additionally all column syndromes distinct. Distinct tap differences are unique: difference of two powers of2 has valuation equal to the smaller exponent and determines the larger. Thus equal columns of weight≥2 would force the same nonzero tap difference from two distinct ordered pairs, impossible. Only singleton column collisions remain.
+
+A singleton column from tap s at row j is possible exactly when j≥r−gap_prev and j<gap_next, ignoring a missing neighbor bound at the extreme taps. At first tap0, singleton row indices are 0,...,M/2−1 (assuming r≥M/2). At next tap M/2 the possible range is r−M/2≤j<M/4, and overlaps the first tap exactly for r<3M/4. At r≥3M/4 all interior tap singleton ranges are empty, since adjacent gap sums are at most 3M/4. The final tap L has previous gap1 and only singleton row r−1; this is strictly outside the first tap range. Thus no duplicate remains, proving exact thresholds. For two coprime ports the two scalar codes of 000050 range independently, so the same time thresholds apply separately and jointly.
+
+Exact direct column-syndrome tests for h2..12 agree:
+```
+[{"h":2,"L":1,"detect":1,"correct":2,"T":3},{"h":3,"L":3,"detect":2,"correct":3,"T":6},{"h":4,"L":7,"detect":4,"correct":6,"T":13},{"h":5,"L":15,"detect":8,"correct":12,"T":27},{"h":6,"L":31,"detect":16,"correct":24,"T":55},{"h":7,"L":63,"detect":32,"correct":48,"T":111},{"h":8,"L":127,"detect":64,"correct":96,"T":223},{"h":9,"L":255,"detect":128,"correct":192,"T":447},{"h":10,"L":511,"detect":256,"correct":384,"T":895},{"h":11,"L":1023,"detect":512,"correct":768,"T":1791},{"h":12,"L":2047,"detect":1024,"correct":1536,"T":3583}]
+```
+The improvement is a sharp finite-window read budget rather than a full-cycle asymptotic. The full-period distance is h+1, while the read horizon at first correction comes from largest adjacent dyadic gap pair, not simply the parity rank.
+
+Three archive links:
+* [July Sidon j-fold overlap variance](https://github.com/eliottcassidy2000/math/commit/80a5f765623b39a8558c479fe158031a70a0418b): Sidon differences suppress all multisite syndrome duplicates, leaving a boundary-only mechanism.
+* [July Kummer carry-CA/Sierpinski boundary](https://github.com/eliottcassidy2000/math/commit/37eec3971e0146c18bbca2a985a5f3ecc2d1ceb2): the sparse Pascal boundary has exact maximal gap and gap-pair cutoffs.
+* [March noisy sieve harmonic phases](https://github.com/eliottcassidy2000/math/commit/04cd2156fc6d9748e69c529966b1e53471b13d35): the dyadic octave support here is observed by deterministic syndrome coverage rather than a noisy harmonic mixture.
+Complements the peer's fixed/feedback bit budget and noisy ring Fourier distinction: correction needs a precise named temporal window, not merely the number of available bits. No nonlinear Gilbreath/Collatz or open Erdős result asserted.
