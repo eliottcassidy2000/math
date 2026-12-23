@@ -1,0 +1,24 @@
+# Relative-offset fibers: sharp majorization by parallel arithmetic progressions
+
+Source overview: https://github.com/anthropics/crypto-notes/blob/a9d52cd52f439085d5bcb306a8c318cd258878e9/notes/000082-key-agreement-vs-small-memory/README.md. Transfer only the abstract relative-coordinate offset map, in an ordered torsion-free setting (not a cyclic secret or hash protocol).
+
+Let A_1,...,A_d be finite nonempty subsets of R, d>=2, with sizes n_i. On tuples x∈Π A_i take relative-offset report (x_2−x_1,...,x_d−x_1). Let t_F be sizes of its fibers, i.e. lines of common translation. Then for every integer j>=1,
+    Σ_F (t_F−j+1)_+ <= Π_i (n_i−j+1)_+.
+All these inequalities are attained simultaneously by arithmetic progressions with one common positive step. Thus those progressions maximize every convex sum of fiber sizes (with fixed total mass and zero-extension convention), and minimize number of distinct reports:
+    min #reports = Π n_i − Π(n_i−1).
+If all n_i>=2, equality in this last formula forces precisely parallel arithmetic progressions.
+
+Proof. Each fiber is totally ordered by the common offset parameter. A tuple with at least j−1 predecessors in its fiber has at least j−1 strictly smaller entries in every coordinate. Thus lies in the Cartesian product after deleting each shore's j−1 lowest elements. The left side counts exactly such tuples. On equal-step progressions every such tuple admits the first j−1 backwards translations by the shared step, giving equality. Convex sums follow by expressing discrete convex function through nonnegative second differences times the stop-loss functions (t−j+1)_+ plus linear mass and normalizing f(0)=0. At j2 left side=Σ t_F−#fibers, giving report minimum. If equality at j2, every tuple not using a lowest coordinate has some earlier tuple in same fiber. Take second-smallest entry in every shore; these must share a previous translation, forcing all first gaps to agree, say δ. Next choose any nonminimal value in one shore and second-smallest in all others (d>=2), so the earlier translation is forced δ. Every nonminimal value thus has predecessor exactly δ smaller, so finiteness and repeated descent make that entire shore an arithmetic progression of step δ.
+
+For equal lengths m, report minimum m^d−(m−1)^d. Exact multiplicity of fiber length j in the extremizer is (m−j+1)^d−2(m−j)^d+(m−j−1)_+^d. The entropy of the unreported common translation, given the offset report for a uniform tuple, is Σ t_F log t_F /Π n_i and maximized by the same progressions. For fixed d and equal m→∞,
+    max H(tuple|offset)=log m+1−H_d+o(1),
+in nats, H_d=Σ_{i=1}^d 1/i. Indeed in parallel progressions fiber length m−(max index−min index); normalized length limits to 1−range of d independent U[0,1], Beta(2,d−1). Its log expectation 1−H_d follows by differentiating beta integral. Log convergence follows directly from probability of length≤j bounded by O_d((j/m)^2) (choose its two extreme indices near both endpoints), which supplies uniform integrability.
+
+For d=2 this is the sharp sumset/interval-chain bound. For d=3,m=4, 64 tuple cells yield minimum37 offsets; for d=3,m=5, 125 cells yield61 offsets; for d=4,m=2,16 cells yield15 offsets. These constants come from the actual relative-offset dictionary, not an identification with tournament metagraph tilings. A finite cyclic group can have wrapping fibers and requires a different theorem.
+
+## Three archive roots
+- [cycle-space-two-ball-sumset-threshold.md](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/cycle-space-two-ball-sumset-threshold.md): sumset radius and boundary chord retain a named decomposition; our relative offset fibers use exact predecessor count to bound their total concentration.
+- [correlated-span-nonlinear-hot-offset-transversal.md](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/correlated-span-nonlinear-hot-offset-transversal.md): correlated span uncertainty is one free alternating offset; the current map likewise retains one common translation and bounds the exact missing entropy.
+- [collatz-144-1440-offset-versus-raw-residue-test.md](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/collatz-144-1440-offset-versus-raw-residue-test.md): the raw residue versus named offset distinction is the same structural warning: different coordinate reports may collapse one common parameter without erasing the actual geometry.
+
+Peer connection: the newly derived silver-spine count/mass ratio shows why count of tokens and information mass differ. Here the exact convex ordering plus size-biased beta distribution separates number of reports and conditional bits. This is finite additive geometry, not a statement about hidden tokens or prime gaps.
