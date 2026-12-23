@@ -36,3 +36,5 @@ Archive links: [fixed integral eigenlattice and hidden torsion](https://github.c
 
 ## Note on verification
 Analytic proof complete. The three-row example has all eight cube states covered, and both four-state slices have all three private witnesses by direct inspection. This is a finite combinatorial construction, not a general arithmetic gluing theorem.
+
+Independent exact replay: for B=1,...,5 enumerate every pair alpha,beta in {-1,0,1}^B, every starting bit vector f0, and all four y-slices. Count valid f0 and compare to zero if supports intersect, otherwise 2^(B-|supp union|). A total of 66,429 ordered banks (including zero columns as degenerate checks) agreed.
