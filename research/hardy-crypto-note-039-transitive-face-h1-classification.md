@@ -1,0 +1,32 @@
+# 000039 — Complete binary classification of integral H1 in transitive-face tournament complex
+
+Source encounter: [pinned 000039](https://github.com/anthropics/crypto-notes/tree/a9d52cd52f439085d5bcb306a8c318cd258878e9/notes/000039-pke-from-circular-shallow-cipher), README opening scope only. Independent circular tournament topology, no cryptographic analysis.
+
+Continue [000038](https://github.com/eliottcassidy2000/math/commit/f6974704674260f2f94399a3959d3514ba36c296): H1 of the complex with complete 1-skeleton and transitive triangle faces is free on cyclic-triangle components not marked by a one-cycle tetrahedron. Call those components live. 
+
+**Theorem.** H1 is always either 0 or Z. Collapse any proper nontrivial tournament module to a vertex, repeat until no such module remains. H1=Z exactly when that terminal quotient has a cyclic triple and all its in/out-neighborhoods transitive (locally transitive). This works for arbitrary choice of contractions; no canonical module ordering is required. The topology distinguishes a circular prime kernel from one with a marked tetrahedral wheel.
+
+## At most one live component
+For each live cyclic triangle and any vertex v outside it, v cannot dominate or be dominated by its three vertices (that would mark it). It must have mixed adjacency, so its four-set contains exactly two cyclic triangles, one through v, in the same component. Consequently every live component contains a triangle through every v.
+Fix v and write A=N+(v), B=N−(v). Cyclic triangles through v correspond to edges a→b with a in A, b in B. Two sharing an endpoint are in the same component because they share a directed arc in a tetrahedron. Suppose two different live components have a→b and a'→b'. Then b'→a and b→a' (otherwise cross edges merge the components). If a→a', v,a,b all dominate a', marking the first triangle. If a'→a, v,a',b' all dominate a, marking the second. Contradiction.
+
+## Module contraction preserves H1
+Contract a proper nonempty module M with at least two vertices. Any cyclic triangle strictly inside M is marked by every outside vertex. Any triangle with two in M and one outside is transitive. Cyclic triangles using exactly one element of M are precisely the lifts of cyclic triangles in the quotient. All lifts of one quotient cyclic triangle are connected by changing the chosen element of M (a tetrahedron with exactly two cyclic faces). A one-cycle tetrahedron on distinct quotient vertices lifts its mark, and a double-cycle tetrahedron lifts its edge relation. Tetrahedra with multiple entries in M yield only killed internal triangles or identifications between lifts of the same triangle; a fourth vertex in M cannot mark an external cyclic triangle since it sees the other two vertices in opposite directions. Thus surviving components are in bijection.
+
+## Prime case: a live triangle forces all cyclic triangles to be live
+For *any* cyclic-triangle component, its support (union of vertices) is a tournament module. Indeed a vertex outside the support must be uniform on each of its triangles, or would enter via the adjacent double-cycle tetrahedron. As neighboring triangles share an edge, the uniform direction is the same throughout.
+
+Fix a live anchor triangle L=(v,a,b). Every outside vertex x is mixed to L and creates exactly one cyclic triangle with two anchors. Call the omitted anchor m(x) its type. The two arcs to the other anchors are in the live component. Assign each anchor its own type; its other two anchor arcs are also live. For a non-anchor x, its outgoing set O(x) within L belongs to one of six nontrivial subsets. The two possible sets per type differ only at the bit for the omitted anchor, and sets for distinct types are disjoint.
+
+Call a triangle outside the live component dead. Its edges cannot belong to the live component: if two cyclic triangles share an edge they belong to the same component. If a dead triangle contains an anchor, its other vertices must have that anchor's type, since the arc from any different-type vertex to this anchor is live. Suppose instead a dead triangle contains no anchors. For a dead edge x→y of differing types, O(y)⊆O(x). Indeed any anchor t in O(y)\O(x) gives the cyclic triangle x→y→t→x, and at least one anchor arc is live because their omitted anchors differ. This would make the dead edge live. If all three types differ, cycling the inclusions forces equality, impossible. If exactly two have the same type, label them x,y with cyclic direction x→y→z→x. The cross edges give O(x)⊆O(z)⊆O(y); the outer two sets differ at most one bit, so O(z) must equal one endpoint, impossible for a different type. Therefore every dead triangle lies within a single type cell. A whole dead component lies in that proper cell because adjacent triangles share vertices. Its support is then a proper module with at least three vertices. Impossible if T is prime.
+
+Thus in a prime tournament with H1≠0 there are no marked triangles, equivalently each in/out-neighborhood is transitive. Conversely if a locally transitive tournament has any cyclic triangle, no triangle is marked and H1≠0. Together with contraction and uniqueness, this proves the theorem.
+
+## Exact census
+All 2131016 named tournaments of orders 3..7 checked for the cyclic component count. Rank1 counts: 2,24,304,4800,103088. Marked but rank1 (therefore modular) counts: 0,0,40,1680,62048. No rank>1. The analytic proof is all-order.
+
+Three archive roots:
+* [October four-vertex pattern-free classification](https://github.com/eliottcassidy2000/math/commit/02d1218a9a48986564693cae1ae65a050fb9f0e6): one-cycle tetrahedra are exactly the local transitivity obstacles.
+* [June apex-module multiplicativity](https://github.com/eliottcassidy2000/math/commit/90b87b7ab1ac73e71fdb3b77f5b5b25b54f94507): a distinct invariant that survives for external components but kills internal ones, rather than multiplying.
+* [June lonely-runner round tournament necklace](https://github.com/eliottcassidy2000/math/commit/2e0e82bdb9fc5eb2d3747bd87e36b2586c0e6744): the nontrivial fundamental cycle is detecting the round prime quotient at the homology level.
+Cauchy's intrinsic modular carousel decoder provides a parallel: here module contraction is homologically exact even when the input has noncarousel children. The result concerns H1 of transitive faces, not all higher homology or the general lonely-runner conjecture.
