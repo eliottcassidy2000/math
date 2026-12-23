@@ -1,0 +1,13 @@
+# Exponential erasure-robust block bank from binary row-shift patterns
+
+Ordered session 210/223 · directory 000169-frege-superquadratic-lower-bound (manifest-only scope). Independent extension of 168.
+
+On a b×k array (b≥3,k≥2), let chart u∈F₂^(b−1) assign vertex (r,i) to block i+u_r mod k, with u_0=0. This defines 2^(b−1) distinct balanced partitions, all realizable as cyclic derivative charts when k is a power of two. For the two-sided switching quotient, every three distinct charts suffice. Hence the bank tolerates any 2^(b−1)−3 erasures. Two charts never suffice by 168, so this is the exact erasure threshold of this bank.
+
+Proof: the block-normal spaces K_u consist of arrays f_u(i+u_r). A linear relation among chosen normals modulo global constants means Σ_u f_u(i+u_r) is constant for every (r,i). At row0 this means Σ_u f_u is constant; subtracting row0 from row r gives (I+R)Σ_{u:u_r=1} f_u=0, where R is cyclic shift on the k positions. Its kernel consists exactly of constant functions for every k. On H=F₂^k/<1>, the relation is therefore
+Σ_u [f_u]=0 and Σ_{u:u_r=1}[f_u]=0 for all r.
+This is exactly the binary matrix with columns (1,u) tensored with identity on H. The map's rank is rank{(1,u)}·(k−1). In particular any three distinct columns (1,u) are independent over F₂: a relation of length two would require equal u, and length three would sum the first coordinates to 1. Thus the three normals are in direct sum modulo constants. The geometric argument of 168 gives injectivity on switching classes.
+
+More generally a selected collection of normal spaces has independent direct-sum decomposition iff its shift patterns are affinely independent. The entire dependence matroid is the binary affine geometry AG(b−1,2), repeated k−1 times. A minimal four-chart relation is exactly a parallelogram u+v+w+z=0. Nevertheless any triple within it already fully recovers the tournament switching class. Thus normal-space redundancy and observation redundancy are related but not identical.
+
+Examples: b=3 yields four charts tolerating one erasure; b=5 yields sixteen charts tolerating thirteen. The 4→16 relation is a genuine binary staircase power echo of the old square-matrix/tiling structure, paired with Euler's feedback/erasure budgets and the degree-2/3 Moore axis. This is an abstract linear-algebraic observation theorem, not a practical cryptographic protocol or proof of the Fermat or Moore conjectures.
