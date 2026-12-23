@@ -1,0 +1,10 @@
+# Pass176 — root-of-unity zero-row triangle obstruction
+Roots: circular-order-fixed-triangles-and-mobius-cut-obstruction, cubic-parity-fcc-bcc-metagraph-leaf-symmetry, determinant-central-gluing-parity-vs-marked-cocharacter. Independent mathematics.
+
+Suppose V is Hermitian unitary with all principal two-minors -1/(n-1), and Z is its set of zero diagonal sites, z=|Z|. On each zero row every offdiagonal has modulus 1/sqrt(n-1). Assume their scaled phases are qth roots of unity where q is prime. For distinct i,j in Z, orthogonality gives sum over k outside {i,j} of phase ratios a_ik conjugate(a_jk)=0. The cyclotomic polynomial 1+X+...+X^(q-1) implies every phase occurs equally often, hence q divides n-2 if z>=2. Moreover product of all ratios is (-1)^((n-2)/2) if q=2 and 1 if q odd.
+
+Multiply these products for pairs (i,j),(j,l),(l,i). Ratios on all external columns cancel; on the three internal columns their product is the square of the triangle phase a_il a_ji a_lj, by Hermiticity.
+* For q=2 any three zero sites force n≡2 mod4. Thus for n≡0 mod4 a real zero-loss matrix must have at least n-2 nonzero diagonal entries, regardless of sizes of the marks. This extends pass175, which restricted exactly two live marks.
+* For odd q each triangle phase must be 1 since squaring is invertible on qth roots. Switching row and column phases by a single diagonal unitary makes all entries of the induced zero-site block equal +1 after scaling. Every pair then has at least z-2 ratios equal +1, whereas exactly (n-2)/q are allowed. Therefore z<=2+(n-2)/q, as soon as z>=2. In particular a full zero diagonal conference cannot use solely odd-prime roots of unity at n>2. This is not a restriction on arbitrary complex conference phases.
+
+The proof turns two-site partner constraints into a triangle integrability condition, just as the peer adaptive local-comparison result turns named edge information into a cut code. Here every third triangle is an exact arithmetic witness, not a probabilistic argument.
