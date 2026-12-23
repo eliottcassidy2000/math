@@ -42,8 +42,8 @@ for m,h in [(1+x,1+y),(2+x,s.Integer(0))]:
         bi=s.Poly(s.expand(sum(P.nth(j)*s.binomial(i,j)*60/s.binomial(6,j)
                              for j in range(i+1))),x,y)
         assert all(v>=0 for v in bi.coeffs())
-        counts.append(sum(v>0 for v in bi.coeffs()))
-        constants.append(bi.eval({x:0,y:0}))
+        counts.append(sum(1 for v in bi.coeffs() if v>0))
+        constants.append(bi.as_expr().subs({x:0,y:0}))
     print(counts,constants)
     assert any(v>0 for v in constants)
 ```
