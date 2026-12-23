@@ -18,6 +18,8 @@ Both heights are $\Theta(3^n)$ uniformly. The edit changes four arcs in a fixed 
 
 These count presentations. Different addresses may give the same integer or isomorphic tournaments. Formula (1) changes the original marked construction and does not preserve the lower height of [the $2H(X)$ pair](chan-pak-remarking-23-and-seven.md#four-choices-per-site-and-the-exact-cost). Both apices now have independent contacts across the cut, outside the [one distinguished vertex obstruction](chan-pak-adaptive-marked-cut.md).
 
+The [alternating endpoint extension](chan-pak-alternating-endpoints.md) gives the response on every ordinary tournament and a different implementation preserving the entire first row in its original order.
+
 ## The boards
 
 Use a prefix $D$ on vertices 0 through 7 with outneighbor masks
