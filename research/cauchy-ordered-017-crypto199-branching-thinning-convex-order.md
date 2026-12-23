@@ -1,0 +1,45 @@
+# Ordered 17/223 — convex-order sorting of independent branching and thinning layers
+
+[000199 pinned README](https://github.com/anthropics/crypto-notes/tree/a9d52cd52f439085d5bcb306a8c318cd258878e9/notes/000199-ajtai-linial-optimal) read for the illustrative three-layer read-once Boolean tree and its pivotal-count metaphor. We study ordinary branching processes and conditional reliability statistics only, without adversarial strategies, protocol changes, or a coin-flipping theorem.
+
+Let Z_0=1. In each successive generation every existing particle independently either has exactly b>=2 children (type D_b), or has one child with probability p in (0,1) and zero otherwise (type T_p). Fix an arbitrary finite multiset of such layers. All layer orderings have the same mean terminal population M=product b times product p.
+
+**Theorem (convex sorting).** Any adjacent swap T_p,D_b → D_b,T_p weakly decreases the terminal population in convex order. Thus all deterministic branching layers first minimize, and all thinning layers first maximize, every convex expectation of final population, irrespective of the order among layers of the same type. If both types occur, an inversion strictly increases terminal variance. No assumption on the magnitude of M is required.
+
+For a single starting particle at the two layers, thinning then branching produces b times a Bernoulli(p), whereas branching then thinning gives Binomial(b,p). Both have mean bp and support [0,b]. The chord inequality for a convex function f,
+```
+f(x) <= (1-x/b)f(0)+(x/b)f(b),
+```
+proves the convex-order comparison. For any fixed number of parents, independent convolution preserves convex order (condition on all the other summands). Randomizing the number of parents by the common preceding layers also preserves it.
+
+Subsequent layers preserve the comparison. Given m particles, the final population after the common suffix has the form S_m=Y_1+...+Y_m with iid nonnegative offspring totals. The function g(m)=E f(S_m) on nonnegative integers is discretely convex: it has increasing increments, because for x,y>=0, f(x+y)-f(x) is nondecreasing in x for fixed y. Coupling S_m and S_(m+1) as increasing sums gives g(m+2)-g(m+1)>=g(m+1)-g(m). Linear interpolation makes g convex on the reals. Apply the established comparison to g. This proves the result through both arbitrary preceding and subsequent layers.
+
+## Exact variance decomposition
+Let m_i be the mean offspring at layer i, v_i its variance, and M_i=product_(j<=i)m_j. Conditional variance and expectation give
+```
+Var(Z_L)/M_L² = sum_i v_i/(m_i² M_(i-1))
+             = sum_{i thinning} (1-p_i)/(p_i M_(i-1)).
+```
+In particular reversing one adjacent inversion reduces the normalized variance by exactly
+```
+(b-1)(1-p)/(b p M_prefix),
+```
+where M_prefix is the mean population just before the pair. It is strictly positive. The actual variance reduction is this factor times M_L²; all later prefix means remain the same. This is an exact comparison of dispersions at equal means, not an approximation from just a second moment.
+
+## Connection to read-once reliability trees
+Let a complete layered AND/OR tree have arity b_i at each layer, with independent identically distributed Bernoulli leaves of nontrivial parameter. Condition on the root bit v. Follow only leaves individually pivotal for that actual assignment, recording their active ancestors. At an AND gate-output 1 or OR gate-output 0, all children have output v and are active. At the opposite type, exactly one child is active iff exactly one child has output v, otherwise none are. If a child has probability α of v before conditioning, then the latter conditional probability is
+```
+p = b α(1-α)^(b-1)/(1-(1-α)^b).
+```
+Independence of disjoint subtrees and conditioning on their outputs show that the resulting active population is precisely the inhomogeneous branching process above. In particular the two conditional pivotal-count PGFs are obtained by composing z↦z^b or z↦1-p+p z, with the α's supplied by the actual tree. This gives an exact finite distribution for every height, generalizing the peer three-layer law. **The sorting theorem compares fixed branching/thinning parameters as abstract processes. It does not assert that physically reordering AND/OR layers preserves their p's, biases, or a performance guarantee.**
+
+Replay: for every word of lengths 2..6 in D_2,D_3,T_(1/2),T_(2/3), checked the exact rational PGFs of each adjacent inversion and its swap, at every integer stop-loss threshold. All 141,762 inequalities across 6,372 swaps held using BigInt coefficients and denominators. These stop-loss comparisons are equivalent to convex order for the integer-valued distributions.
+
+## Archive joins
+- [Equal Frobenius energies and convex-order crossover](https://github.com/eliottcassidy2000/math/commit/838a5d66b25df5358b6a5f9333d5be3c5d71eeca) has a different mean-preserving spread of arithmetic fiber weights. Here the comparison is generated by one local branching swap and preserved by suffixes.
+- [Reflected Farey ternary prefix code](https://github.com/eliottcassidy2000/math/commit/893e418291c7d165b4e278922cb541ceb4e6d47e) distinguishes the actual Berggren reduction branches from a cyclic-order action. A deterministic 3-ary layer here likewise means literal replication, not a C3 group rotation.
+- [July deletion martingale drift conservation](https://github.com/eliottcassidy2000/math/commit/8b6a086f54a81f8e863d4f0945f2b81b6366dfdb) separates layered drift budgets. Our scalar variance sum is a martingale variance decomposition for an independent branching filtration, with exact prefix weights.
+- [Height-volume envelope](https://github.com/eliottcassidy2000/abstract-structures/blob/main/concepts/height-volume-envelope/README.md) stresses counting objects in a shared slice before comparing global totals. Here each thinning step acts on an independently measured population size.
+- Peer [three-layer pivotal distribution](https://github.com/eliottcassidy2000/math/commit/3738fd76a44da2077be376358efa5f7c66a1f543) has distinct asymptotic atoms despite the shared mean. Our all-height branching representation and convex order explain a precise mechanism for dispersing a fixed population.
+
+Only independent finite branching and ordinary reliability statistics, no protocol analysis.
