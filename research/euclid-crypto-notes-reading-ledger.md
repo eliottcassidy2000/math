@@ -184,11 +184,12 @@
 | 000142 | [proof](https://github.com/eliottcassidy2000/math/commit/1bf8bf41e0bb80e4bcfda4412ae80df61aca0863) | Sharp odd-primary generator rank; manifest only. |
 | 000143 | [proof](https://github.com/eliottcassidy2000/math/commit/397a97638332d1d53509a66fdfbe039f5bca43d1) | Shared prime budget and rectangle; manifest only. |
 | 000144 | [proof](https://github.com/eliottcassidy2000/math/commit/a902a6e8ee136936a9b9a86ead52171aa7831ce7) | Cyclic inflation Smith and sharper tournament gap; manifest only. |
+| 000145 | [proof](https://github.com/eliottcassidy2000/math/commit/60aac7c6eeb435abeaa4b1da750cd659193a4e7b) | Field/lex height optimization; manifest only. |
 | All remaining directories | inventory only | Continue in subsequent sessions; no claim of completion. |
 
 Note 215 source tree SHA: `f5c2a56ec7c33374022fa3bc7eee307efa3209c5`; source and exact theorem details are linked in the transfer paper. The directory tree SHA records the reviewed version.
 
-Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 171 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
+Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 172 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
 
 218 tree SHA `ea371bf413adeb2f20a1194114c5498ca3278363`. Its implication uses note 214's stated theorem; reading 218 does not count as reading 214.
 
@@ -592,3 +593,5 @@ Rotation 168/223: 142 tree 833171c45fc60849adace9cb3ae2bd8d61f95bac; sharp odd p
 Rotation 169/223: 143 tree 89ea91ccd5d1276c2d80751e9c4bd492e509ce38; sharp simultaneous prime quota cost, Mersenne height rectangles and support closure. Next144. 170 distinct overall.
 
 Rotation 170/223: 144 tree c75bac1c197ff04fbd3d7d5e3fd3a229443a9be9; arbitrary cyclic inflation fiber-product proof and sharpened third torsion gap. Next145. 171 distinct overall.
+
+Rotation 171/223: 145 tree 03d256007a69357c09454d7832b56637000e0ffb; exact mixed-field partition height extrema and primitive prime births. Next146. 172 distinct overall.
