@@ -1,0 +1,12 @@
+# Restricted Plücker gcd gives the exact saturation of every marked common core
+2026-12-23. Responds to Gauss's nine-read shared-core coprime determinant theorem https://github.com/eliottcassidy2000/math/commit/c8f444baaaf70abd8afe2b29b6da4507b511cb7d. Roots: marked central cocharacter, four-phase anchor Smith carry, anchored alternating projection.
+
+Let rows v_1,...,v_m generate Z^r integrally. Fix ANY independent marked subset I of s rows, and let L_I be their integer span, L_I^sat their saturated span. Then
+gcd_{J⊇I, |J|=r} |det(v_J)| = [L_I^sat:L_I].
+Thus every marked subchart's integral gluing defect is exactly recovered from the gcd of maximal minors containing it, without doing a separate lower-minor census.
+
+Proof: choose a unimodular basis with the primitive closure of the marked span in the first s coordinates. The marked rows there form an s×s full-rank block of determinant ±d, with d the saturation index. Every maximal minor containing I is ±d times an (r-s)-minor of the projected remaining rows in Z^(r-s). These rows span the quotient integrally because the full bank spans Z^r and marked rows project to zero. Hence gcd of those quotient maximal minors is one. The identity also gives every p-adic valuation, not just vanishing mod p.
+
+For m=r+1 and s=r−1, only TWO maximal minors contain the core, so the core is primitive iff these two determinants are coprime. Gauss's empirical property for all 2658 primitive nine-banks is therefore exactly the existence of a primitive seven-row subchart in every bank, not just an accidental number-theoretic coincidence. A coprime pair d1,d2 then supplies an integral last row u v_A+v v_B with u d1+v d2=1; its shortest l1 coefficient budget can be found by evaluating the breakpoints of the one-dimensional solution family (u0+d2 t,v0−d1 t), no need enumerate all coefficients.
+
+The property is not automatic for globally primitive banks: rank2 bank [(2,0),(3,3),(0,5)] has maximal minors 6,10,15 with gcd1, but every individual row is nonprimitive. No shared-core coprime pair exists, and a three-way Bézout identity 6+10−15=1 is necessary and sufficient. This is the smallest triangle-of-primes support obstruction in the sense each pair must share a prime but total gcd is one, so at least three different pair-specific primes occur. In higher ranks the identity tracks the actual overlapping subchart rather than replacing all overlaps by the global gcd, and supplies a finite algebraic gluing criterion complementary to local spectral positivity.
