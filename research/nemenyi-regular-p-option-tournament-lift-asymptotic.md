@@ -1,0 +1,21 @@
+# Asymptotic count of regular p-option tournament lifts
+
+Fermat's period-t binary lift coefficient for n=pt, with p prime and prime distance count (n−1)/2, is a special case of a purely combinatorial regular p-option tournament bank. Define it for every fixed odd p≥3 and odd t: cyclic p-fibers have (p−1)/2 free internal orientation bits each; each pair of named fibers has p independent translating edge choices, and quotient row sums must balance. The number M_p(t) of such regular marked masks is
+
+M_p(t)=2^[t(p−1)/2] · [∏_i z_i^{p(t−1)/2}] ∏_(i<j)(z_i+z_j)^p.
+
+As t→∞ along odd integers with p fixed,
+
+M_p(t) ∼ 2^[p binom(t,2)+t(p−1)/2] √t (2/(π p t))^((t−1)/2) exp(−1/(2p)).
+
+This is the fixed multiplicity adaptation of [McKay's regular tournament saddle computation](https://users.cecs.anu.edu.au/~bdm/papers/rt.pdf), particularly Theorems 2.1 and 3.1. We prove the adaptation, rather than assume a simple-graph theorem directly covers a multigraph.
+
+Proof. Randomly orient each named parallel option, independently. Balanced excess vector has characteristic function ∏ cos(θ_i−θ_j)^p. The probability of zero is its normalized t-torus integral. Translating any individual coordinate by π preserves the product since p(t−1) is even; translating all coordinates does too. Consequently the diagonal saddle modulo π has the same multiplicity as in McKay's p=1 proof.
+
+The localization estimates of that proof extend for fixed p as follows. Divide the π-circle into finitely many fixed arcs; some small arc contains a fixed positive proportion of t coordinates. If at least t^ε coordinates are separated by fixed angular distance from its antipodal equivalence neighborhood, cross pairs give an exp(−c_p t^(1+ε)) bound on their absolute factor. This beats the saddle volume, whose log is −(t/2)log t+O_p(t). If 1≤r≤t^ε coordinates are outside a slightly enlarged neighborhood while the others cluster, the cross factor costs exp(−c_p rt). Integrating over the remaining clustered t−r coordinates using cos u≤exp(−u²/2) gives a Gaussian minor integral with coefficient p/2, bounded by a constant times √(t−r)(2π/[p(t−r)])^((t−r−1)/2). Relative to the main Gaussian this costs at most exp(O_p(r log t)); choosing the outlier positions costs at most another exp(O(r log t)). Thus all such contributions are negligible. These are the two separated-arc estimates in McKay's proof with |cos| replaced by |cos|^p and Gaussian coefficient multiplied by p. In the remaining fixed-width cluster every difference can be represented modulo π within (−π/2,π/2), and the same Gaussian comparison bounds contributions where any difference from the reference coordinate exceeds t^(-1/2+ε) by O(t)exp(−c_p t^(2ε)) times the Gaussian integral, using Gaussian coordinate tails. This localizes the full integral to the small diagonal saddle.
+
+There log cos u=−u²/2−u⁴/12+O(u⁶). Summed over the t(t−1)/2 pairs with |u|=O(t^(-1/2+ε)), the Taylor remainder is O_p(t^(−1+6ε))=o(1) for ε<1/6. Apply McKay's Gaussian-quartic integral theorem with a=p/2, b=−p/12, c=0: the exponent correction 6b/(4a²)=−1/(2p). The Gaussian in the t−1 reference-fixed coordinates has determinant t^(t−2); or equivalently covariance differences 2/(pt) in the excess-angle chart. With the π-period symmetry the normalized saddle value is √t (2/(πp t))^((t−1)/2) exp(−1/(2p)), proving the formula. The p=1 value recovers McKay's regular tournament constant exp(−1/2). 
+
+At t=9,p=3 the exact coefficient count including internal bits from Fermat's n27 calculation is 132551010165199614765845970944; the leading expression is approximately 1.30410863034×10²⁹, relative ratio exact/asymptotic ≈1.01641. At t=3,p=3 the exact value448 from the nine-clock chart is the small-rung counterpart. For fixed p, the logarithmic entropy correction versus independent option bits is (t−1)/2 log(π p t/2)−(1/2)log t+1/(2p)+o(1).
+
+This asymptotic is for the marked p-option bank, not its full unmarked isomorphism quotient. It applies to the prime-distance rigidity family at those n=pt where the arithmetic condition holds; it does not prove infinitely many such prime distances. Roots: former tournament score Gaussian bridge, Erdős #600 forest entropy root cost, and the Pollock ternary local-density saturation tariff. It turns Fermat's exact finite metagraph coefficient into a growing information budget.
