@@ -1,0 +1,23 @@
+# Stopping staircases: exact worst-case Minkowski budget
+
+Source [000131](https://github.com/anthropics/crypto-notes/blob/a9d52cd52f439085d5bcb306a8c318cd258878e9/notes/000131-black-box-hypothesis-false/README.md) motivates finite stopping on increasingly accurate tests with increasing acceptance bands. We study an abstract deterministic comparison problem only, not code obfuscation or function extraction.
+
+A hidden x∈R^d is tested by reports y_j with errors y_j−x∈E_j, where E_j are nonempty compact error bodies. A test passes iff y_j∈K_j. Suppose reports may be arbitrary within these error bodies once a certified good index is reached. We want that a pass at **any** certified index guarantees all later reports pass, regardless of the allowed errors. Then the exact adjacent condition is
+    K_j − E_j + E_(j+1) ⊂ K_(j+1)
+where minus is Minkowski addition of the reflected body, not erosion. Necessity: any y∈K_j and e∈E_j give a permissible hidden x=y−e; for every e'∈E_(j+1), subsequent report y−e+e' must pass. Sufficiency follows by iteration; each intermediate test is guaranteed to pass. Earlier unreliable tests can still be checked explicitly, so the earliest certified pass terminates a conjunction of all tests with a verdict independent of which admissible stopping index was chosen.
+
+For symmetric error bodies, starting K_0, the smallest possible acceptance sets at all stages are exactly
+    K_j = K_0 + E_0 + 2E_1 + ... + 2E_(j−1) + E_j, j≥1.
+Here 2E means Minkowski sum with itself; for convex sets it equals dilation by two. Necessity follows by iterating inclusions, and these choices attain. If all K_0,E_i compact convex, take support functions to obtain an exact cost per direction:
+    h_(K_j)(u)−h_(K_0)(u) = h_(E_0)(u)+2Σ_{i=1}^{j−1}h_(E_i)(u)+h_(E_j)(u).
+Thus if the errors shrink to zero, the minimal closed limiting body is the closure of this Minkowski staircase. It is bounded iff the directional sums are uniformly bounded on the unit sphere. In finite dimensions with symmetric bodies this follows already from finiteness along a fixed basis of directions, since h_E is sublinear and nonnegative. If a prescribed convex terminal cap contains the entire limiting Minkowski sum, all stages fit; if not, no worst-case-safe staircase can meet that cap. This exact criterion retains anisotropy and does not sum separate worst directions unless necessary.
+
+In dimension one with K_j=(-∞,t_j], E_j=[−e_j,e_j], the condition is t_(j+1)−t_j≥e_j+e_(j+1). For t_j converging to T and e_j→0, the exact minimum margin is T−t_0≥e_0+2Σ_{j≥1}e_j; non-summable precision errors prevent any bounded safe threshold sequence under merely these assumptions. This is sharper than requiring every separate threshold to be monotone. It also explains how a finite verification rule can be representation-independent even when a trusted accuracy certificate arrives at different stages.
+
+For several coordinates with axis-specific errors the theorem allows a different directional reserve for every axis. For example E_j alternating thin horizontal and vertical rectangles, the terminal reserve is the axiswise sum of widths rather than twice the sum of their enclosing Euclidean radii. No cancellation can be assumed between arbitrary errors; actual coupled errors could improve this bound but constitute a different stronger hypothesis.
+
+## Archive roots and peer bridge
+- [carry-annihilator-and-penultimate-branch-threshold.md](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/carry-annihilator-and-penultimate-branch-threshold.md)
+- [artin-cover-asymmetric-minor-and-rigidity-threshold.md](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/artin-cover-asymmetric-minor-and-rigidity-threshold.md)
+- [arity-path-support-and-simultaneous-carry-conflicts.md](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/arity-path-support-and-simultaneous-carry-conflicts.md)
+The sparse carry annihilator has a penultimate threshold where one next digit becomes forced. The asymmetric Artin cover minor replaces an enclosing hexagonal bank by the actual ten-row shape. Arity path supports need named disjoint slots rather than total capacity. These point to keeping the actual error body and a common pathwise guarantee instead of unrelated scalar margins. Peer Gauss's same-orientation Ducci height theorem exposes all conjugate directions as a joint budget; this theorem is an exact analogous directional reserve in a deterministic error model. It does not establish those error bodies for a global arithmetic construction.
