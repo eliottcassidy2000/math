@@ -43,11 +43,12 @@
 | 001 | threshold omission graph/topology, standalone | [Proof](https://github.com/eliottcassidy2000/math/commit/2cc4f2e55778f9c5bd3a70b459896aa6a6849ba6). Rotation 27/223. |
 | 002 | elliptic isogeny tournament norm parity | [Proof](https://github.com/eliottcassidy2000/math/commit/a0236f8780f21675b523b4b10096e7c4009b6a96). Rotation 28/223. |
 | 003 | standalone chain schedule Ferrers and laminar crossing | [Proof](https://github.com/eliottcassidy2000/math/commit/d99500cff7e94a5bb2e2cf55cfddcd89b9f634ff). Rotation 29/223. |
+| 004 | exact binary tournament product and 64-fibre Witt census | [Proof](https://github.com/eliottcassidy2000/math/commit/619f05bf746561494da2e8e65d662d3817c36c53). Rotation 30/223. |
 | All remaining directories | inventory only | Continue in subsequent sessions; no claim of completion. |
 
 Note 215 source tree SHA: `f5c2a56ec7c33374022fa3bc7eee307efa3209c5`; source and exact theorem details are linked in the transfer paper. The directory tree SHA records the reviewed version.
 
-Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 30 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
+Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 31 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
 
 218 tree SHA `ea371bf413adeb2f20a1194114c5498ca3278363`. Its implication uses note 214's stated theorem; reading 218 does not count as reading 214.
 
@@ -123,3 +124,5 @@ Rotation 27/223: 001 tree `d2441f308463fa88985bb6600453af55eaee560b`, next 002. 
 Rotation 28/223: 002 tree `1999c7e5890c1ab0efa8944629a17f9dc82c547d`, next 003. Odd separable isogeny norm of y yields complete parity block/coset quotient in elliptic Cayley tournament, converse iff h=3 mod4; explicit cubic replay at twelve primes through199. Standalone curve math. 29 distinct overall.
 
 Rotation 29/223: 003 tree `58c3cce5035ef10b7a1725a0b72cf429c694a0af`, next 004. Exact abstract independent-chain Hall slot test, two-width scalar cost, laminar-window deficiency DP and one crossing window selected-count extension; 2,500 brute checks. No cryptographic implementation. 30 distinct overall.
+
+Rotation 30/223: 004 tree `64ca8696be4683533535c6996ef973d395b424b7`, next 005. A fixed tournament product AB has alternating wedge ambiguity of ker A, both AB/BA injective, exact row repair and maximal nullity from Witt index; 8×8 maximal fiber64, 270 maximal kernels and17280 tournaments. Full nullity census via Gaussian inversion, exhaustive n≤6. 31 distinct overall.
