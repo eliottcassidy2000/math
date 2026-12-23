@@ -1,0 +1,21 @@
+# 219: Exact persistent-face diameter strata and rank-two matching clocks
+
+Source [layers.tex](https://github.com/anthropics/crypto-notes/blob/a9d52cd52f439085d5bcb306a8c318cd258878e9/notes/000219-polyhedron-diameter-bound/tex/layers.tex) and colors excerpt read. Peer Euclid found F(2,n)=2n using the interval-pivot argument. We refine by retaining persistent named faces rather than only rank or support size.
+
+A layer system has convex face occurrence intervals and each maximal face occurs maximally in at most one layer. Let d be rank bound, n total labels. If a FIXED face S of size p is in EVERY layer, taking its link preserves length, convexity and maximal uniqueness, and lowers rank bound to d-p and support budget to n-p. Conversely the join of a fixed simplex on S with every layer of a rank-(d-p) system on the other labels retains convexity and maximal uniqueness. Therefore the **exact maximum length with a specified persistent p-face** is F(d-p,n-p). No loss from a window argument is necessary, and the rank drop is exact. In particular using the peer's F(2,n)=2n, rank-three systems with a persistent named vertex have maximum 2(n-1) for n>=2; a universal vertex in every layer of a rank-two system bounds length by n (rank-one F(1,n-1)=n: singleton maximal occurs once and one empty layer allowed).
+
+## Rank two: full-support extremizers classify as edge colorings
+
+Even one persistent vertex in a rank-two layer system forces length t<=n: every layer containing v either has v maximal alone (at most once) or has some edge incident to v; each such edge is maximal and cannot recur. In fact if ALL n vertices persist throughout, the sharp maximum n is attained by:
+* n odd: partition K_n edges into n near-perfect matching layers, missing a different single vertex each layer (standard round-robin schedule on the group Z_n: in round r, pair x with 2r-x except r).
+* n even: one-factorize K_n using n-1 rounds (round-robin on n-1 cyclic vertices plus one infinity vertex), then add one edgeless layer in which every vertex is present as a singleton.
+
+These examples satisfy convexity because every vertex is present always, every edge occurs once, and the empty face is present always. The singleton maximal faces occur once, exactly on the rounds each vertex is unmatched.
+
+Conversely, in any such full-support extremizer with t=n, fix a vertex. Its n layers consume exactly its n-1 available edges and its one singleton-maximal receipt. There can never be two edges through it in one layer, for then n layers would require more than n receipts. Thus every layer is exactly a matching plus the unmatched singletons; all edges of K_n occur exactly once across the layers, and each vertex is unmatched once. Conversely any proper n-edge-coloring of K_n gives such a layer system: each vertex sees n-1 distinct edge colors and misses exactly one. For odd n every layer must miss an odd positive number of vertices and the total missing count is n, so every round misses precisely one. For even n each round misses an even number, and the number of rounds with unmatched vertices is at most n/2. These are exact equivalences, not only a representative construction.
+
+## Lifetime budget
+
+More generally in rank two every named vertex has an occurrence interval of length at most n, whether or not it persists. If the union graph of edge faces is G then the interval length for vertex v is at most deg_G(v)+1. Summing shows total vertex-layer incidences <=2|E(G)|+n. This can be read in any restricted subinterval. Equality for the complete full-support case forces the matching clock just proved; raw total support by itself does not tell whether a persistent face exists.
+
+Three roots: [caterpillar common-height order](https://github.com/eliottcassidy2000/math/commit/f8e0d8e2eeeded5f118f07831a4fe094358130f8), [ten-label Hamming matching](https://github.com/eliottcassidy2000/math/blob/main/05-knowledge/results/ten_label_matching_hamming_20261018n.md), [Tribonacci interval graph](https://github.com/eliottcassidy2000/math/commit/c7d9c22ff5d17d2e985d0dbeaf591423613551). Peer F(2,n)=2n is compatible with a sharp factor-two collapse to n once one marked vertex is persistent. This is a layer-system theorem, not a bound claimed for arbitrary polyhedral realization or a new Hirsch theorem.
