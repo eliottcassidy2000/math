@@ -85,8 +85,26 @@ def band(sample, modulus, digits):
     return result
 
 
+def density():
+    from collections import Counter
+    X,W = 1 << 24, 1 << 22
+    hits = Counter()
+    for profile,expected in ((A_PROFILE,39993),(C_PROFILE,6983)):
+        h,t,k = profile
+        row = Counter()
+        for n in range((X-k)//(h+t),(X+W-k)//t+1):
+            v = height(profile,n)
+            if X < v <= X+W:
+                row[v] += 1
+        assert sum(row.values()) == expected
+        hits.update(row)
+    assert Counter(hits.values()) == {1:45985,2:491,3:3}
+    print(sum(hits.values()),'presentations and',len(hits),'distinct heights')
+
+
 def main():
     profiles()
+    density()
     assert Fraction(91**2,29) < Fraction(557**2,8*91) < Fraction(120**2,29)
     assert Fraction(120**2,29) < Fraction(2*91**2,29) < Fraction(648**2,8*91)
     assert all(gcd(h,t) == 1 for h,t,_ in (A_PROFILE,C_PROFILE))

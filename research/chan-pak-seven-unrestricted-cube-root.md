@@ -82,3 +82,65 @@ The common factor five in $q$ is compulsory. In particular these five readings d
 **FINITE-EXACT.** Run `python3 -B 04-computation/experiments/chan_pak_seven_unrestricted_cube_root.py`. The [checker](../04-computation/experiments/chan_pak_seven_unrestricted_cube_root.py) counts paths by subset and final vertex for all the new profiles. It checks (3), 768 unadjusted placements at $X=(256+j)2^{192}$, $0\le j<768$, and one central digit band for each of A and C with $c=1,2$. With 18 reflected pairs plus the innermost pair, **all 5,278 odd classes modulo $4\cdot7\cdot13\cdot29=10,556$** occur in each of those four bands. These are exact finite tests. The uniform statement (1) uses the estimates above.
 
 **OPEN.** For a prescribed odd integer $T$, $p\equiv T\bmod 4M$ and $|p-T|<4M$ would force $p=T$. Neither the $M^C$ loss in (1) nor the $X^{1/3}$ placement term supplies that inequality. Even if $M$ could be taken large at no cost, (1) with its current quantifiers would still have to be strengthened. Both A and C alone, even together, miss 61. The earlier [61 and 427 profiles](chan-pak-remarking-23-and-seven.md#simultaneous-ordinary-counts) do supply that instance. Chan–Pak remains open here.
+
+## How many of the ordinary integers can this reach?
+
+**PROVED.** The unrestricted residue result and a large deficit in exact heights coexist. Fix $\epsilon>0$. For $X^{1/2+\epsilon}\le W\le X$, fix any odd class $z\bmod 2M$, with $1\le M\le X^{\delta_\epsilon}$ for a sufficiently small $\delta_\epsilon>0$. Among odd integers of that class in $(X,X+W]$, the proportion realized as the **lower** count by A or C is at most
+$$
+ 2\left(\frac{\log(120/91)}{29}+\frac{\log(648/557)}{91}\right)+o(1)
+                 =0.0224039\ldots+o(1).                        \tag{5}
+$$
+The error is uniform over those windows and residues. This is an upper bound on distinct targets. The asymptotic **equality** is for presentations, counting each address in each family once. In particular it makes no assertion about the proportion of primes represented.
+
+Here is the general form. For any fixed positive integers $h,t$ with $h$ odd and $\gcd(h,t)=1$, and fixed integers $k,\alpha$ giving only odd values
+$$
+ F(n)=k+(h+t)n-hP(n)-\alpha(n\bmod2),\qquad n\ge0,
+$$
+the number of addresses satisfying $X<F(n)\le X+W$ and $F(n)\equiv z\bmod 2M$ is
+$$
+          (1+o(1))\,\frac W M\,\frac{\log((h+t)/t)}h .          \tag{6}
+$$
+This uses the bit reversal behind the [product limit for the one-apex count](chan-pak-two-back-edges-shared-endpoint-exact-seven-lane.md). Keep the low bits fixed to control real height, and use a consecutive band higher up for the residue. These are different uses of the same bits from the paired construction above.
+
+**Proof.** Write $R(n)=\sum_{i\ge0}n_i2^{-i-1}$ with $n_i$ the bit at $2^i$. The [binary product estimate](chan-pak-23-pollock-contact-squares.md#2-two-scales-of-binary-approximation) gives $P(n)=nR(n)+O(\log(2+n))$. Take a power of two $J\asymp\sqrt X$ and write $n=Ju+b$, $0\le b<J$. For all addresses in the window, $n=O(X)$ since $P(n)\le n$. Hence
+$$
+ F(n)=J u\,s_b+O(\sqrt X),\qquad s_b=t+h-hR(b)\ge t,
+$$
+using $R(n)=R(b)+R(u)/J$. The same estimate holds in the approximating range $Ju\,s_b\in(X,X+W]$. For each $b$ the actual admissible $u$ differ from the integer interval given by this last condition by at most $O(1)$ boundary candidates, irrespective of residue. Its length $N_b=W/(J s_b)+O(1)$ is $\gg X^\epsilon$.
+
+On any aligned block of $m$ free bits of $u$, count the class of $(F(n)-z)/2$ modulo $M$. For nontrivial characters reduced to conductor $Q$, if $Q\nmid h$ use [the mixed-modulus estimate (4)](chan-pak-binary-contact-windows.md#a-uniform-estimate-including-mixed-moduli) at $Q/\gcd(Q,h)$ with the linear twist. If $Q\mid h$ the nonlinear part vanishes. The slope $(h+t)J/2$ is a unit modulo $Q$ since $Q$ is odd and $\gcd(h,t)=1$. Summing the remaining geometric progression costs at most $Q/2^m$ in normalized magnitude.
+
+Partition the interval of $u$ into aligned blocks of common length $2^m\asymp X^{\epsilon/2}$ with two possible end fragments. Discarding or including the fragments changes the count by $O(X^{\epsilon/2})$. Fourier inversion on all full blocks gives
+$$
+ \frac{N_b}{M}+O\left(X^{\epsilon/2}+N_b(2^{-cm}+M2^{-m})\right).
+$$
+Taking $\delta_\epsilon$ small makes the error $o(N_b/M)$ and ensures $m\gg\log(2M)$ with the required constant. Now $R(b)$ runs through $0,1/J,\ldots,(J-1)/J$ exactly once, so the mean of $1/s_b$ tends to
+$$
+                 \int_0^1 \frac{dr}{t+h-hr}
+                      =\frac{\log((h+t)/t)}h .
+$$
+This gives (6). Divide the sum of the two counts by $W/(2M)+O(1)$ to get (5).
+
+**Consequence for the proposed exact decoder.** Any finite menu of such coprime profiles covering every sufficiently large odd integer must satisfy
+$$
+               \sum_{\text{profiles}}\frac{\log(1+h/t)}h\ \ge\ \frac12 .
+$$
+This necessary inequality counts even colliding presentations separately. Adding a profile obtained merely by restricting an existing address to a subfamily cannot increase the union. The menu condition is for all odd integers, a stronger requirement than reaching the prime targets. It gives no obstruction to an unrestricted tournament construction.
+
+**FINITE-EXACT.** In $(2^{24},2^{24}+2^{22}]$ the same checker finds 39,993 A presentations and 6,983 C presentations. Among the combined 46,976 there are 46,479 distinct heights. Exactly 491 heights occur twice and three occur three times.
+
+## Which part of the construction to change
+
+For this question the relevant moves have different effects on the ordinary count.
+
+| Move | What survives | Where it stops |
+|---|---|---|
+| [Balance the original two arms](chan-pak-1021-transport.md) | Every marked gain, plus an exact doubling identity for the Pollock correction | One arithmetic ray per parity choice |
+| [Choose a different distinguished vertex](chan-pak-remarking-23-and-seven.md) | The original $23\to25$ flip on every binary prefix and a sevenfold multiplier on arbitrary left blocks | The gain becomes $2H(X)$ on a general left block |
+| [Delay the other apex](chan-pak-contact-flip-family.md) | Single flips at both heights and examples with three primes | The synchronized addresses are sparse |
+| [Relabel letters and permute sites](chan-pak-contact-tetrahedron.md) | Three matching coefficients and overlapping windows recover the chain | Transitive ends permit no nonzero constant translation |
+| [Change a single contact](chan-pak-contact-flip-count.md) | A positive coefficient counts paths flanking the mark | The [uniform moving-contact bound](chan-pak-moving-contact-bounds.md) lies below the ternary scale |
+| [Choose three-level Paley trades](chan-pak-paley-nineteen-gain.md) | Independent four-letter sites on both sides, with [sharp exterior bounds at 11](chan-pak-paley-interior.md) | Four divides every gain in that class |
+| [Read the desired height online](chan-pak-pollock-three-letter-limit.md) | Free use of all four output letters | A positive success fraction requires linearly many memory bits in the one-pass model |
+
+A concrete remaining target is a collection of ordinary profiles with enough total mass in (6) and a rule to control overlaps of their exact image sets. It must change more than the order of the existing digits. A different route is an edit across the marked cut whose contribution cancels $2(H(X)-1)$ on each specific input. Neither condition follows from the local lifting theorems.
