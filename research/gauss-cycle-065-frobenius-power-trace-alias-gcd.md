@@ -1,0 +1,20 @@
+# Cycle 065 — exact Frobenius power-trace alias group and the 2/3 repair
+
+Manifest 000065 title only, pinned archive; pure algebraic number theory. Roots: [rotating Frobenius Lucas dimensions](https://github.com/eliottcassidy2000/math/commit/26afaee6563a57d2698eea6dde969eaa6572703d), [coprime marked clock depth](https://github.com/eliottcassidy2000/math/commit/58dfe833a016b4498bdbeb8f91b9b005dac870dc), [cyclotomic seams invisible to proper projections](https://github.com/eliottcassidy2000/math/commit/e7eb8de4f21a0134cef6e89ac4954eb890724274). Extends the peer's leading-coefficient decoder and our cycle 064, distinguishing exact norm equality from loss of the named phase.
+
+Fix prime p>3 and integer a with |a|<=2 sqrt(p). Put alpha,beta roots of X²-aX+p, T_d(a)=alpha^d+beta^d (integer Lucas trace). For any nonempty list of positive depths d_1,...,d_s, g=gcd(d_i), the number of possible integral Hasse-range a' with T_(d_i)(a')=T_(d_i)(a) for every i is exactly
+    1 if a=0;
+    gcd(g,w_K) otherwise,
+where K=Q(sqrt(a²-4p)), w_K=2 generically, 4 if K=Q(i), 6 if K=Q(sqrt(-3)).
+Moreover the compatible traces are precisely zeta alpha + zeta^-1 beta for zeta a root of unity in K with zeta^g=1.
+
+Proof. For a≠0, alpha/beta is not a root of unity: if it were, at any prime of K above p the two valuations agree, and since alpha beta=p both are positive; then a=alpha+beta belongs to a prime above p. Rational integer a is divisible by p, impossible because |a|<p. Therefore every alpha^d is nonreal; its quadratic field is exactly K.
+
+If T_d(a')=T_d(a), the roots of X²-T_d(a)X+p^d are alpha^d,beta^d, distinct nonreal. Conjugate alpha' if necessary so alpha'^d=alpha^d. Hence alpha'=zeta alpha for zeta a d-th root of unity. Since the same nonreal power lies in K'=Q(alpha'), and both fields have degree2, K'=K. Thus zeta in K. For any other read e, either alpha'^e=alpha^e or alpha'^e=beta^e. The latter would imply (alpha/beta)^e=zeta^-e a root of unity, impossible. Therefore zeta^e=1 for all e. Conversely any such zeta gives integral trace (fixed by conjugation and algebraic integer), determinant p, same real Hasse bound, identical power traces. Distinct zeta produce distinct traces: if their two roots as unordered pairs coincide, either zeta same or alpha/beta root of unity. The root-of-unity group of an imaginary quadratic field has size2 except the Gaussian and Eisenstein fields of sizes4,6, since primitive order n in a quadratic field requires phi(n)<=2. This proves count. If a=0, every power has real or purely imaginary roots with alpha/beta=-1. Any a' with same power sum must have alpha'/beta' a root of unity by comparing roots; the same valuation argument forces a'=0.
+
+Corollary: ANY two coprime extension depths recover the original degree-one integer trace, even without a direct first-degree count. In particular, N2=p²+1-T2 and N3=p³+1-T3 determine
+    a²=(p+1)²-N2,
+    a=(p³+1-N3)/(a²-3p)
+(the denominator cannot vanish for prime p>3). In the sextic CM bank, opposite two-twist product is N2 and a marked three-twist coset product is N3, so two proper subgroup norms recover the entire named base trace. In the quartic bank every nonsingleton proper subgroup has size2; no amount of anchored subgroup-product information recovers the trace sign. There is a genuine Gaussian/Eisenstein 4-vs-6 distinction, and the 2/3 gcd is an exact repair. For depth m=6 alone, Eisenstein phase ambiguity can have six states; adding depth2 reduces to two, adding depth3 alone reduces to three, both to one. This is the precise finite-holonomy analogue of the peer's complementary named read laws, not an equivalence between unrelated conjectures.
+
+Direct integer Lucas recurrence exhaustive check all primes 5..499, every Hasse-range integer a, every pair of depths 1<=d<=e<=12. Group by exact pair of BigInt traces, test fiber size against gcd(g,w_K). 411,294 individual cases, zero mismatch. No assumption that every Hasse integer occurs over F_p needed. No cryptographic application or BSD proof.
