@@ -30,6 +30,7 @@
 | 211 (rotation revisit) | exact active square-zero jet reduction | [Proof and quartic census](https://github.com/eliottcassidy2000/math/commit/8af536dbcdadff9431a25769057a7713b3f7f8f9). Rotation 14/223. |
 | 212 | Tutte Hilbert evaluation and exact projective balance | [Proof](https://github.com/eliottcassidy2000/math/commit/c7aa2162130bc9b8be88b238de2b74b4df397372). Rotation 15/223. |
 | 213 (rotation revisit) | four/five erasure Sidon packets, cubic repair | [Proof](https://github.com/eliottcassidy2000/math/commit/02d4e40a4f505406ecab8809e547baea818b3cc3). Rotation 16/223. |
+| 214 (rotation revisit) | exact affine cycle list count | [Proof](https://github.com/eliottcassidy2000/math/commit/5ca3068927dee24164e1456383f3e4fd80c10e8e). Rotation 17/223. |
 | All remaining directories | inventory only | Continue in subsequent sessions; no claim of completion. |
 
 Note 215 source tree SHA: `f5c2a56ec7c33374022fa3bc7eee307efa3209c5`; source and exact theorem details are linked in the transfer paper. The directory tree SHA records the reviewed version.
@@ -84,3 +85,5 @@ Rotation 14/223: 211 tree `59500ac2c0a6482db75cc4eaada83b50dc644752`, next 212. 
 Rotation 15/223: 212 tree `e5cfe640b35b0b3807623a6a26930b5d187da983`, next 213. Pair-gate square-zero quotient Hilbert series is exact Tutte evaluation; two-equation coefficientwise optimum all q even, balanced projective counts; first unavoidable finite-field defect degree r-ceil(r/(q+1))+2. 3,500 composition checks and 75 direct rank computations; 23 distinct overall.
 
 Rotation 16/223: 213 tree `5efc61553f2436b2ec8f0312d30c40c26c5b806e`, next 214. Exact small four/five erasure packet bounds, cubic graph off-point repair counts via split cubic trace; 64-site graph incurs 13/9 disjoint conflicts for 21/42 marks, 128 graph 21 for 127 marks. 23 distinct overall (213 previously read).
+
+Rotation 17/223: 214 tree `104a1ed8c416dc4540745d3ae643875e2e17f9d8`, next 215. Sharp count of valid equal-size lists on arbitrary real-affine inequality cycle, classification by holonomy identity/reflection/translation/fixed-point. Exact transfer proof and 444,000 comparison checks. 23 distinct overall (214 previously read).
