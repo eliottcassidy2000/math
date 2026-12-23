@@ -1,0 +1,19 @@
+# 014: Exact incomplete CRT certificate false-pass mass at every prime level
+
+Scope: [000014-standards](https://github.com/anthropics/crypto-notes/tree/a9d52cd52f439085d5bcb306a8c318cd258878e9/notes/000014-standards) is technical documentation/formalization; only top-level manifest examined. Here standards motivates an independent compatibility-of-finite-residue-interfaces theorem, not a statement about any actual standard.
+
+Let independent uniform residue readings x_i mod m_i be given for m_i>=1. Want one global integer congruent to all readings. CRT says this holds iff every pair agrees modulo gcd(m_i,m_j). Instead inspect a named graph G of pair comparisons. For prime p and height h>=1 let V_(p,h) be labels with p^h|m_i, r_(p,h)=|V|, and c_(p,h) the number of connected components of the induced check graph G[V], including isolated vertices. Ignore empty levels.
+
+Then the exact probability of passing the selected bank is
+Pr[pass G] = prod_{p,h} p^(-(r_(p,h)-c_(p,h))).
+Proof: each x_i independently decomposes by CRT into prime-power digits, each digit uniform in F_p (or digits 0..p-1). A pair comparison equality mod gcd demands equality of every shared named digit. At digit level h it says exactly that digits are constant on the connected components of G[V_(p,h)]. There are p^c valid assignments among p^r total. All digit levels and primes are independent, giving the product.
+
+Full coherence is the complete-graph event, of probability prod p^(-(r-1))=lcm(m_i)/prod m_i. It implies pass G. Hence conditional on passing the tests, exact probability of real global compatibility is
+Pr[coherent | pass G] = prod_{p,h} p^(-(c_(p,h)-1)).
+The logarithmic unseen-residue deficit is sum_{p,h}(c_(p,h)-1) ln p. This is an exact probability tariff even when no deterministic sparse bank suffices. It distinguishes failing certainty from a merely low false-pass probability. In particular a bank is globally certifying iff each nonempty induced prime-level graph is connected.
+
+Adding a particular unused pair edge ij increases the negative log pass probability by exactly the sum of ln p over each p-height where both ends are present and lie in different previous components. Consequently the negative log pass probability is a monotone submodular function of the selected edges (sum of graphic-matroid rank functions across all prime levels); the marginal gain can only shrink as tests are added. This is the exact greedy benefit, and counts repeated powers of the same prime separately rather than using squarefree support only.
+
+Example m=(6,10,15) with tests between 6–10 and 10–15: levels p=2,5 are connected, p=3 has two isolated readings. Passing these two checks has probability1/10; global coherence probability1/30; conditional coherence probability1/3. Completing the triangular test costs exactly ln3 in log pass probability. For (4,8,12), connectedness at p=2 heights1,2,3 is checked separately; a height-1 spanning tree alone does not guarantee height2.
+
+Three archive roots: [Pell independent valuation clocks](https://github.com/eliottcassidy2000/math/blob/345ed48dff4bb19af7fbb283ad417c75bc896694/research/riemann-pollock-pell-frozen-seven-and-independent-clocks.md), [pants integral gluing](https://github.com/eliottcassidy2000/math/blob/345ed48dff4bb19af7fbb283ad417c75bc896694/05-knowledge/results/gauss_golay_integral_gluing_six_twenty_two_and_psl2_pants_obstruction_20261212.md), [cross-prime component forest](https://github.com/eliottcassidy2000/math/blob/345ed48dff4bb19af7fbb283ad417c75bc896694/research/weil-poveda-cross-prime-support-decoder-np-completeness.md). This extends the peer's sparse pair-check theorem for two-prime supports to an exact false-pass probability for arbitrary supports and exponents. It is a generic finite residue test model, not cryptographic verification.
