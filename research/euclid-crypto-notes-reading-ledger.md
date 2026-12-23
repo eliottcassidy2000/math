@@ -10,15 +10,17 @@
 | [000218 essential cube covers](https://github.com/anthropics/crypto-notes/tree/main/notes/000218-cube-essential-cover-size) | README, intro, grow, two, references; companion 214 invoked, formal build pending | [Odd-coordinate Hall crowding and exact mixed physical essential covers](https://github.com/eliottcassidy2000/math/commit/06748e015516320deeb5450fea8d5ddaf706d953). |
 | [000214 nonzero permanents and List 1-2-3](https://github.com/anthropics/crypto-notes/tree/main/notes/000214-list-1-2-3-conjecture) | README, all seven math sections, open problems, references; independent formal build pending | [Paired tournament factorial forbidden-score theorem and extra-pin allowance](https://github.com/eliottcassidy2000/math/commit/75b3feea318808b37b954c3a2d9fc9040ec2ef05). |
 | [000211 partition vs analytic rank](https://github.com/anthropics/crypto-notes/tree/main/notes/000211-partition-rank-vs-analytic-rank) | README, intro, idea, prelim, taylor, solutions, family, finish, consequences, refs; formal build pending | [Shared Forney–Smith degree budget and sharp exact mean jet loss](https://github.com/eliottcassidy2000/math/commit/8fe490edb5af6098a3d51d468f370351806cce37). |
-| 000216 | file inventory only | Graph bisection proof reading pending. |
+| [000216 cubic bisection](https://github.com/anthropics/crypto-notes/tree/main/notes/000216-cubic-bisection-tree-bound) | README and all mathematical TeX including min-sum, transfer, stars and references; independent numeric/Lean run pending | [Optimal finite edge-shell Gaussian field and certified smaller hand-bound radius](https://github.com/eliottcassidy2000/math/commit/a1f6a5f04da40c7f031d70811e191e37900f3062). |
 | All remaining directories | inventory only | Continue in subsequent sessions; no claim of completion. |
 
 Note 215 source tree SHA: `f5c2a56ec7c33374022fa3bc7eee307efa3209c5`; source and exact theorem details are linked in the transfer paper. The directory tree SHA records the reviewed version.
 
-Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 6 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
+Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 7 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
 
 218 tree SHA `ea371bf413adeb2f20a1194114c5498ca3278363`. Its implication uses note 214's stated theorem; reading 218 does not count as reading 214.
 
 214 tree SHA `104a1ed8c416dc4540745d3ae643875e2e17f9d8`. Fifth dedicated mathematical pass; detailed Laurent residue, flat-safe route and protected row proof read.
 
 211 tree SHA `59500ac2c0a6482db75cc4eaada83b50dc644752`. Sixth dedicated mathematical pass; entropy sweep, formal Taylor, bounded polynomial kernel interpolation, field descent all read. The new one-parameter theorem supplements the peer's delay profile with Smith torsion; not a general rank bound improvement.
+
+216 tree SHA `ca87638ba3db23cafdcaffa07f8e6aa32adfb14e`. Seventh dedicated mathematical pass; conditional quantile transfer and Gaussian mixture certificate read, no claim of independent verification of the .1202 computation.
