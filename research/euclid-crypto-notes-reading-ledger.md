@@ -176,11 +176,12 @@
 | 000134 | [proof](https://github.com/eliottcassidy2000/math/commit/244f3a27e78159bdca46194b22845330602d5696) | Exact continuum heat trace Mellin profile; manifest only. |
 | 000135 | [proof](https://github.com/eliottcassidy2000/math/commit/305aae7d6931f4f18460dd2b7481e943918aac3a) | Exact finite heat constant; manifest only. |
 | 000136 | [proof](https://github.com/eliottcassidy2000/math/commit/07c42dddaa73ee4db80b3f972306295f9a616f71) | Exact limiting spectral zeta; manifest only. |
+| 000137 | [proof](https://github.com/eliottcassidy2000/math/commit/230f23ba1fdd7bfd228abaeafd0ba37723934591) | Exact determinant anomaly half-scale repair; manifest only. |
 | All remaining directories | inventory only | Continue in subsequent sessions; no claim of completion. |
 
 Note 215 source tree SHA: `f5c2a56ec7c33374022fa3bc7eee307efa3209c5`; source and exact theorem details are linked in the transfer paper. The directory tree SHA records the reviewed version.
 
-Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 163 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
+Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 164 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
 
 218 tree SHA `ea371bf413adeb2f20a1194114c5498ca3278363`. Its implication uses note 214's stated theorem; reading 218 does not count as reading 214.
 
@@ -568,3 +569,5 @@ Rotation 160/223: 134 tree c897fba573ec7c363baf7e286a0ccc688f85a83d; exact log-p
 Rotation 161/223: 135 tree cf6c65242319990dec11597147cbb6e0e99bfa49; scaled heat trace constant and theta cancellation. Next 136. 162 distinct overall.
 
 Rotation 162/223: 136 tree a07184711f9de5a20a8c9a3bbec263ceff45e4c8; exact spectral zeta continuation, determinant and regularized energy. Next 137. 163 distinct overall.
+
+Rotation 163/223: 137 tree 55facff62951b59f4adda89c5af126b59eed1334; finite spectral determinant anomaly equals heat constant, repaired by half scaling. Next 138. 164 distinct overall.
