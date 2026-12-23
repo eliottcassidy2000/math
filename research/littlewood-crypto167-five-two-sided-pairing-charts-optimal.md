@@ -1,0 +1,13 @@
+# Five pairing charts are necessary and sufficient for full switching/converse recovery
+
+Ordered session 208/223 · directory 000167-choiceless-cannot-solve-equations (manifest-only scope). Resolves an exact 4→5 threshold for the user's tournament/Platonic motif.
+
+For n=2k≥6 (k≥3), every two-sided matching observation reads ∧²W, with W the k-dimensional span of its pair vectors. All W lie in the even-sum subspace E of dimension 2k−1 and contain the same all-ones vector v. The universal all-pairings rank is binom(2k,2)−2k=2k²−3k by 164.
+
+Four arbitrary matching charts cannot reach it. Each read subspace has dimension binom(k,2), and contains v∧W of dimension k−1. The sum of the four latter subspaces lies in v∧E, dimension 2k−2. Thus at least 4(k−1)−(2k−2)=2k−2 dimensions are redundant in the direct sum of four read spaces; the full rank is at most
+4 binom(k,2)−2k+2=2(k−1)²,
+short of universal rank by k−2. The same bound applies to any ≤4 charts by repetition or monotonicity. This is an intrinsic common diagonal-bit obstruction, not a property of round-robin alone.
+
+Five suffice constructively. Four consecutive round-robin charts (165) leave switching plus arbitrary distance functions f(d)=f(m−d) on Z_m, m=2k−1, with ∞ normalized zero. Add a single adjacent-pairs chart: pair ∞ with 0, then {1,2},{3,4},...,{m−2,m−1}. Its ∞-pair reads force f(2i−1)=f(2i) for i=1,...,k−1. Comparing two adjacent pairs separated by l pair positions forces f(2l−1)=f(2l+1) for l=1,...,k−2: the two equal-distance middle terms cancel. These relations connect every distance 1,...,m−1 to one common value. The only remaining normalized bit is constant finite-edge complement, so the exact universal switching/converse kernel is reached. At k=2 (n=4) the four-chart deficit vanishes; two charts suffice as before.
+
+Hence **exactly five** two-sided perfect-matching charts are necessary and sufficient to recover every labeled tournament modulo switching and converse for every even n≥6. For power-of-two k these are precisely realizable cyclic Rule-90 depth-k derivative charts. At k=8, the extra fifth chart removes the remaining six circular-distance bits; at k=4 it removes two. The construction exhibits a robust common-vector obstacle and a single asymmetric repair. Roots: 4→5 Platonic/Moore transition, shared diagonal of two binary tournament tilings, and previous all-chart switching/converse transport. This exact five-chart theorem does not imply the five Fermat primes conjecture.
