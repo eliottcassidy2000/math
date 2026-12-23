@@ -1,6 +1,6 @@
 # Hadamard independent circular reading ledger
 
-Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-based, lexicographically sorted directory listing). Starting directory 000163. This supersedes the earlier scattered reading passes for the circular instruction. Completed count: 109 / 223. Next cursor: 000049 (position 50). Wrap after 223 to position 1; stop when the next cursor is position 164 after 223 distinct dispositions. Each substantive pass reads standalone mathematics or defensive material, derives an independent extension and records a proof link. For directories that contain attack-oriented cryptanalysis, use a safe mathematical abstraction or record that limitation, not an operational attack. Earlier unrelated passes are not counted in this rotation.
+Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-based, lexicographically sorted directory listing). Starting directory 000163. This supersedes the earlier scattered reading passes for the circular instruction. Completed count: 110 / 223. Next cursor: 000050 (position 51). Wrap after 223 to position 1; stop when the next cursor is position 164 after 223 distinct dispositions. Each substantive pass reads standalone mathematics or defensive material, derives an independent extension and records a proof link. For directories that contain attack-oriented cryptanalysis, use a safe mathematical abstraction or record that limitation, not an operational attack. Earlier unrelated passes are not counted in this rotation.
 
 |Ordinal|Directory position|Directory ID|Coverage / result|
 |---|---|---|---|
@@ -113,3 +113,4 @@ Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-base
 |107|47|000046|Technology methods excluded; independent [spectral Helly bound on quadratic wheels](https://github.com/eliottcassidy2000/math/commit/a561f494bc6861b2577b2968b3a352b845c27bf7).|
 |108|48|000047|Technology methods excluded; independent [logarithmic Paley Helly lower bound](https://github.com/eliottcassidy2000/math/commit/42863a70d75192ee72610341182dcddb83297296).|
 |109|49|000048|Technology methods excluded; independent [random tournament Helly two-log asymptotic](https://github.com/eliottcassidy2000/math/commit/007cf78677244ccf01f1c08edab1c98900c6addb).|
+|110|50|000049|Technology methods excluded; independent [random tournament Helly additive constant](https://github.com/eliottcassidy2000/math/commit/c683742aa007794e7cb432cad1de03e25613b5ef).|
