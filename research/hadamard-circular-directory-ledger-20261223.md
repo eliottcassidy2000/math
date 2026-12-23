@@ -1,6 +1,6 @@
 # Hadamard independent circular reading ledger
 
-Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-based, lexicographically sorted directory listing). Starting directory 000163. This supersedes the earlier scattered reading passes for the circular instruction. Completed count: 118 / 223. Next cursor: 000058 (position 59). Wrap after 223 to position 1; stop when the next cursor is position 164 after 223 distinct dispositions. Each substantive pass reads standalone mathematics or defensive material, derives an independent extension and records a proof link. For directories that contain attack-oriented cryptanalysis, use a safe mathematical abstraction or record that limitation, not an operational attack. Earlier unrelated passes are not counted in this rotation.
+Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-based, lexicographically sorted directory listing). Starting directory 000163. This supersedes the earlier scattered reading passes for the circular instruction. Completed count: 119 / 223. Next cursor: 000059 (position 60). Wrap after 223 to position 1; stop when the next cursor is position 164 after 223 distinct dispositions. Each substantive pass reads standalone mathematics or defensive material, derives an independent extension and records a proof link. For directories that contain attack-oriented cryptanalysis, use a safe mathematical abstraction or record that limitation, not an operational attack. Earlier unrelated passes are not counted in this rotation.
 
 |Ordinal|Directory position|Directory ID|Coverage / result|
 |---|---|---|---|
@@ -122,3 +122,4 @@ Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-base
 |116|56|000055|Technology methods excluded; independent [large-prime robust minimum-weight entropy](https://github.com/eliottcassidy2000/math/commit/e948dcf127cb1a8f6f6a0df2336abbc24805de0b).|
 |117|57|000056|Technology methods excluded; independent [all-odd carousel robust radius and CRT box](https://github.com/eliottcassidy2000/math/commit/d589161500ab1536ba1340db463dc03369ab9ae4).|
 |118|58|000057|Technology methods excluded; independent [all-odd exact minimum quota](https://github.com/eliottcassidy2000/math/commit/6cd940e97225511bac9d7df4443becf48c13a8b8).|
+|119|59|000058|Technology methods excluded; independent [ternary quota and weighted primitive necklaces](https://github.com/eliottcassidy2000/math/commit/f6c6a644e8ff1ad56374a91305a000f2e92beedf).|
