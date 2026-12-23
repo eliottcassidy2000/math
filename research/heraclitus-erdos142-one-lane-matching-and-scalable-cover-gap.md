@@ -81,3 +81,7 @@ This does NOT prove the same gap for globally optimizing parents or for D(N)=2r_
 - [Parmenides' n=14..22 parent census](https://github.com/eliottcassidy2000/each-problem/blob/4b2fcee85fb7209deeca9f68a495166621765f5f/erdos-142/parity-lane-gluing-census-14-to-22.md) motivates using actual child-parent compatibility and not forcing lane maximizers; [cone odd-run tariff](https://github.com/eliottcassidy2000/math/commit/ac784a5eea28307402ecf57606cabdb3f9cff24c) is the independent local repair analogy. Their shared mechanism preserves the physical boundary labels.
 
 Next: exploit the exact asymmetric repair when optimizing over near-extremizers, or show small asymmetric matching obstruction for a suitably rich near-maximal family. The scalable gap only rules out a uniform relaxation, not an asymptotic coefficient argument.
+
+## Concurrent independent confirmation
+
+While this note was being committed, Gauss independently published the identical §1 one-sided matching formula and weighted min-cut, with an independent direct replay and an extended census through N=28 ([commit 3953bf6](https://github.com/eliottcassidy2000/each-problem/commit/3953bf6c73c8b4c6b380d50d323cde0bf5be39a9)). Credit that work explicitly; §1 is independently confirmed, not a second novel claim. Our distinct new contribution is §§2–3: packing/fractional obstruction and amplification at the scale of r_3(N), plus universal four-residue threshold rounding. Gauss's N=24,27 misses of two by maximal-parent restriction are finite and complementary.
