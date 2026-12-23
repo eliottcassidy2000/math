@@ -209,11 +209,13 @@
 | 000167 | [proof](euclid-crypto167-coalescing-port-fractional-jet-law.md) | Manifest only; fractional coalescence. |
 | 000168 | [proof](euclid-crypto168-hierarchical-ultrametric-jet-energy.md) | Manifest only; hierarchical tree energy. |
 | 000169 | [proof](euclid-crypto169-tree-jet-effective-resistance-and-lattice-defect.md) | Manifest only; resistance and lattice defect. |
+| 000170 | [proof](euclid-crypto170-tree-jet-exact-period-no-transient.md) | Manifest only; exact affine clock. |
+| 000171 | [proof](euclid-crypto171-tree-jet-optimal-occupancy-takagi-entropy.md) | Manifest only; allocation Takagi entropy. |
 | All remaining directories | inventory only | Continue in subsequent sessions; no claim of completion. |
 
 Note 215 source tree SHA: `f5c2a56ec7c33374022fa3bc7eee307efa3209c5`; source and exact theorem details are linked in the transfer paper. The directory tree SHA records the reviewed version.
 
-Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 196 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
+Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 198 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
 
 218 tree SHA `ea371bf413adeb2f20a1194114c5498ca3278363`. Its implication uses note 214's stated theorem; reading 218 does not count as reading 214.
 
@@ -667,3 +669,7 @@ Rotation 193/223: 167 tree b023daae4587ddf882f44ac02b9e31688b72b815; continuous 
 Rotation 194/223: 168 tree 6560ddf42b32e1e28bf00a734b9c4c8d385ea9db; weighted ultrametric tree energy and greedy valuation profile. Next169. 195 distinct overall.
 
 Rotation 195/223: 169 tree bb4fd1e80cf2e0aad2cea81f899f637e5afb8418; effective resistance and exact lattice-phase correction. Next170. 196 distinct overall.
+
+Rotation 196/223: 170 tree 535d81f7f7645b6edfac94fe9845da8b3da7c64d; exact no-transient and minimum affine period. Next171. 197 distinct overall.
+
+Rotation 197/223: 171 tree 7720ea48f491449b3db30f660e395e8da05b723b; exact optimal allocation census and generalized Takagi entropy. Next172. 198 distinct overall.
