@@ -221,11 +221,12 @@
 | 000179 | [proof](euclid-crypto179-collatz-near-maximal-carry-exclusion.md) | Manifest only; certified near-maximal carry ball. |
 | 000180 | [proof](euclid-crypto180-collatz-polylog-relative-carry-defect.md) | Manifest only; inverse-polylog relative gap. |
 | 000181 | [proof](euclid-crypto181-collatz-fixed-relative-carry-gap.md) | Manifest only; fixed relative carry exclusion. |
+| 000182 | [proof](euclid-crypto182-collatz-low-return-complexity-certificate.md) | Manifest only; general low-return language certificate. |
 | All remaining directories | inventory only | Continue in subsequent sessions; no claim of completion. |
 
 Note 215 source tree SHA: `f5c2a56ec7c33374022fa3bc7eee307efa3209c5`; source and exact theorem details are linked in the transfer paper. The directory tree SHA records the reviewed version.
 
-Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 208 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
+Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 209 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
 
 218 tree SHA `ea371bf413adeb2f20a1194114c5498ca3278363`. Its implication uses note 214's stated theorem; reading 218 does not count as reading 214.
 
@@ -703,3 +704,5 @@ Rotation 205/223: 179 tree 61be737d2d9be3e78c2b8d49a3477e188b40e27e; growing Ham
 Rotation 206/223: 180 tree 3bc9cf329a97af65db5b3ffdf016a92f236523c3; stationary named index run gives inverse-polylog carry defect. Next181. 207 distinct overall.
 
 Rotation 207/223: 181 tree 3c664fa3ad5e23534acd249c3b883926de637af1; fixed positive relative carry-gap at failed first crossing. Next182. 208 distinct overall.
+
+Rotation 208/223: 182 tree 3a4b88a64de709369f3cb13c02766d175ec3a12c; general marked low-return factor-complexity certificate. Next183. 209 distinct overall.
