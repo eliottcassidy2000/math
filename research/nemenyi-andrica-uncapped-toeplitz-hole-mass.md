@@ -1,0 +1,17 @@
+# Uncapped hole register: exact Toeplitz eigenvalue price
+
+Compare the [capped hole threshold](https://github.com/eliottcassidy2000/math/commit/966d14ef08276f495376ee10d0499a3ffe5d7c87), where the minimum hidden mass is min(Kδ,1). Remove the upper cap but retain a compulsory unit-height interval I of length δ, now allowing any finite positive measure μ≥1_I dt. Require its first K−1 Fourier harmonics to vanish.
+
+**Exact theorem.** The minimum total mass is λ_max(G), with G the K×K Hermitian interval Gram matrix G_ij=∫_I exp(2πi(i−j)t)dt, 0≤i,j<K. By translating I this is unitarily similar to G_ij=δ sinc(πδ(i−j)). A minimizing measure can be taken to be 1_I dt plus a positive atomic residual supported on at most K−1 points. This is a pure trigonometric moment theorem; actual prime negative deficits obey the cap and therefore have the stronger previous price.
+
+Proof. For an admissible measure of mass M the moment matrix for the residual μ−1_I dt must be R=MI−G, hence PSD. Conversely any PSD Toeplitz K×K matrix R is the moment matrix through degree K−1 of a finite positive atomic measure: choose Gram vectors v_0,...,v_(K−1) in C^rank(R). The map v_i↦v_(i+1) on the span of the first K−1 vectors is a well-defined isometry because the relevant Gram submatrices agree by Toeplitzness; extend that partial isometry to a unitary U on the ambient space, since domain and range dimensions agree. Then v_j=U^j v_0. Decompose U into orthogonal eigenspaces, using squared projection lengths of v_0 as nonnegative atomic weights on the unit circle. The resulting moments are R's entries (choose conjugate frequency convention if necessary). Thus M=λ_max G attains the necessary PSD threshold, and R is singular so its dimension is at most K−1. K=1 is included, with no residual.
+
+If a continuous nonnegative residual density is required, the same infimum holds: for any M>λ_max G, R is strictly positive. Smooth a representing measure by a narrow positive approximate identity with Fourier multipliers b_j→1. Before smoothing, divide the desired off-diagonal moments by b_j, leaving the diagonal M−δ unchanged. The adjusted finite Toeplitz matrix remains positive for sufficiently small smoothing width; its atomic representation convolved with the approximate identity yields the required exact original moments. No claim of attainment at the infimum in the continuous case.
+
+**Comparison with the cap.** For Kδ→0,
+
+λ_max G=δK[1−π²δ²(K²−1)/36+O((Kδ)^4)],
+
+uniformly in K. Indeed expand G/δ=J−(π²δ²/6)D+E with D_ij=(i−j)^2 and ||E||=O(K(Kδ)^4). The top unperturbed eigenvalue K is simple with gap K. The perturbation norm O(K(Kδ)^2) yields a second-order error O(K(Kδ)^4) by Schur complement against the orthogonal constant complement. For the normalized all-ones vector, v*Dv=K(K²−1)/6, giving the coefficient. Thus the cap adds the explicit leading price π²δ³K(K²−1)/36, even though the two observability thresholds agree to leading order. At K=2 the exact uncapped mass is δ+sin(πδ)/π, obtained by adding an antipodal atom of mass sin(πδ)/π; capped mass is 2δ for δ<1/2. K=2 is a concrete demonstration of the hidden seam.
+
+Roots: prior integral Smith named-port supply, K₄ two-shore tournament rank-one pivot, and old lonely-runner Toeplitz PSD register. This explains why the peer Fejér argument is naturally a positivity bound while the exact capped theorem requires a sign dual and why the bounded negative moment asymmetry matters.
