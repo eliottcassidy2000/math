@@ -1,6 +1,6 @@
 # Hadamard independent circular reading ledger
 
-Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-based, lexicographically sorted directory listing). Starting directory 000163. This supersedes the earlier scattered reading passes for the circular instruction. Completed count: 86 / 223. Next cursor: 000026 (position 27). Wrap after 223 to position 1; stop when the next cursor is position 164 after 223 distinct dispositions. Each substantive pass reads standalone mathematics or defensive material, derives an independent extension and records a proof link. For directories that contain attack-oriented cryptanalysis, use a safe mathematical abstraction or record that limitation, not an operational attack. Earlier unrelated passes are not counted in this rotation.
+Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-based, lexicographically sorted directory listing). Starting directory 000163. This supersedes the earlier scattered reading passes for the circular instruction. Completed count: 87 / 223. Next cursor: 000027 (position 28). Wrap after 223 to position 1; stop when the next cursor is position 164 after 223 distinct dispositions. Each substantive pass reads standalone mathematics or defensive material, derives an independent extension and records a proof link. For directories that contain attack-oriented cryptanalysis, use a safe mathematical abstraction or record that limitation, not an operational attack. Earlier unrelated passes are not counted in this rotation.
 
 |Ordinal|Directory position|Directory ID|Coverage / result|
 |---|---|---|---|
@@ -90,3 +90,4 @@ Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-base
 |84|24|000023|Technology methods excluded; independent [odd-even second-largest Hamilton count](https://github.com/eliottcassidy2000/math/commit/a9b5be4deefc7e9c6086813611f6c8f22b896563).|
 |85|25|000024|Technology methods excluded; independent [asymmetric dyadic Hamilton word register](https://github.com/eliottcassidy2000/math/commit/32a63fd11f3160ee03cd07b8dd34663171c9e5f7).|
 |86|26|000025|Technology methods excluded; independent [sharp square-root Hamilton palette](https://github.com/eliottcassidy2000/math/commit/2b2ab304c7fb7f657830bc58ba16faebf226f236).|
+|87|27|000026|Technology methods excluded; independent [full mixed CRT apex reset](https://github.com/eliottcassidy2000/math/commit/3d10dfb7c31e5408339153dbc68924dbf9e8ad59).|
