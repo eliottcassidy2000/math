@@ -52,11 +52,12 @@
 | 010 | exact quadratic adaptive stopping and tree census | [Proof](https://github.com/eliottcassidy2000/math/commit/98dedb0518faadf4ce0627b6d59bd42f1efe237e). Rotation 36/223. |
 | 011 | exact robust preorder realization under vertex deletions | [Proof](https://github.com/eliottcassidy2000/math/commit/c8a300ee1bc38513b9cb8444a9ecc6268c449c9b). Rotation 37/223. |
 | 012 | standalone sharp perfect binary zero-sum fold width | [Proof](https://github.com/eliottcassidy2000/math/commit/3ceccd6219f620f3c06a1708bb936af38358d6bc). Rotation 38/223. |
+| 013 | standalone Moore graph local-minimum process four moments | [Proof](https://github.com/eliottcassidy2000/math/commit/3075f068e87efd076a5bb307e1eb634450536844). Rotation 39/223. |
 | All remaining directories | inventory only | Continue in subsequent sessions; no claim of completion. |
 
 Note 215 source tree SHA: `f5c2a56ec7c33374022fa3bc7eee307efa3209c5`; source and exact theorem details are linked in the transfer paper. The directory tree SHA records the reviewed version.
 
-Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 39 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
+Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 40 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
 
 218 tree SHA `ea371bf413adeb2f20a1194114c5498ca3278363`. Its implication uses note 214's stated theorem; reading 218 does not count as reading 214.
 
@@ -150,3 +151,5 @@ Rotation 36/223: 010 tree `0d0de93ba59d2a1d0d860acf1a6a527cf15f78d4`, next 011. 
 Rotation 37/223: 011 tree `97ce9ba9bc0eb125dd537f649cf2ce7d6e04742e`, next 012. Exact all finite preorder realization minimum under k vertex losses, separate circular SCC and two-shore tariffs, interval-skip activation. 125,006 bipartite graphs, 86 optima. 38 distinct overall.
 
 Rotation 38/223: 012 tree `47b04a1227dd691778aff73f74f1a9d9f3796f9f`, next 013. Perfect binary additive tree sharp worst width max(1,2−8/(n+2)), reverse-order pairs, first-layer obstruction, ternary bounds. 2,310 finite lists and witnesses through256. 39 distinct overall.
+
+Rotation 39/223: 013 tree `434c8e194130fa4ba012d99289dc9ed42915862e`, next 014. Exact independent-anchor local-minimum recursion and first four Moore graph moments; C5, Petersen distributions and full Hoffman–Singleton quadruple census; conditional degree57 moments. 3,628,800 Petersen permutations checked. 40 distinct overall.
