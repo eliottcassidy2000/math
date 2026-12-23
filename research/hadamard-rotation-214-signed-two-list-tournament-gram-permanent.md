@@ -1,0 +1,19 @@
+# Signed list 1-2 theorem and the tournament Gram permanent (rotation 214)
+
+Source [214, List 1-2-3](https://github.com/anthropics/crypto-notes/blob/a9d52cd52f439085d5bcb306a8c318cd258878e9/notes/000214-list-1-2-3-conjecture/README.md). This is an independent signed graph analogue, not a replacement proof of the unsigned theorem.
+
+**Theorem.** In any finite simple graph, fix an orientation. Give each edge its own list of two distinct real numbers. One can choose one number per edge so that every adjacent pair has different signed divergence (outgoing weighted sum minus incoming weighted sum). Arbitrary known additive offsets at vertices may be included. In particular, for every tournament one can make all vertex divergences distinct using arbitrary two-element edge lists. An isolated edge is no obstruction. One-element lists fail already on an edge with both offsets and weight zero.
+
+Proof. Let B be the real oriented incidence matrix with column b_e=e_tail-e_head. The vector of divergence differences on oriented edges is B^T B x + B^T c, where c is the offset vector. The product P of its entries has degree at most m=|E|. The coefficient of product_e x_e is exactly perm(B^T B). It is strictly positive: write polynomial Q(y)=product_e (b_e·y)=sum_alpha q_alpha y^alpha. Then
+    perm(B^T B) = sum_alpha alpha! q_alpha² > 0.
+This identity follows by grouping the permanent's two incidence assignments by their common row multiplicities; each pair of assignments of type alpha has alpha! matchings. Equivalently it is the squared norm of the symmetric tensor, with the multinomial weights. Q is a product of nonzero linear forms in a polynomial domain, so at least one coefficient is nonzero. No cancellation of the permanent is possible.
+
+For lists {a_e,b_e}, divide the mixed alternating sum of P over the list cube by product_e (b_e-a_e). It equals exactly the full multilinear coefficient, because any monomial of degree at most m lacking some variable cancels; the only surviving one has each exponent1. Nonzero coefficient implies some evaluation nonzero. This direct certificate is valid for arbitrary real offsets and does not require the general Nullstellensatz.
+
+**Exact complete-graph coefficient.** For K_n, Q is, up to a global sign depending on the orientation, the Vandermonde product product_(i<j)(y_i-y_j). Its n! monomials have exponents a permutation of (0,1,...,n-1), each coefficient ±1. Consequently
+    perm(B^T B) = n! product_(j=0)^(n-1) j!.
+Here the same n! comes from actual transitive orders, and the factorial multiplier comes from the local permutation multiplicities. Values for n=2,3,4,5 are 2,12,288,34560, independently checked by expansion of Q. In particular 24×12=288 at K4 has an exact permanent identity, not just a shared numeral. The weighted divergence polynomial has degree exactly binom(n,2) and the full list-cube alternating sum equals that integer times the edge-list differences, regardless of offsets or orientation.
+
+The general proof uses real positivity; it does not claim the analogous theorem for finite fields, nor distinct ordinary unsigned sums with just two weights. For the complete graph over a field of characteristic > n the explicit coefficient also stays nonzero, so the same list assertion holds there.
+
+Archive roots: [tournament relabeling moments](https://github.com/eliottcassidy2000/math/commit/6022495f4d45a36cac343a8167c7a274447c86e2), [star-affine Pfaffian module](https://github.com/eliottcassidy2000/math/commit/a1e660836836ad37859d39f0d1a57542dcfa883a), [marked residue score coverage](https://github.com/eliottcassidy2000/math/commit/cd2b955b4d87f65ae157d181ee5c2913bdbc354b). Hardy's opposite diagonal rank work deals with simultaneous kernels, while the Gram permanent instead preserves the whole list-cube coefficient even if the Gram determinant vanishes. This positivity is local and does not prove a Weil intersection inequality or absolute shtuka.
