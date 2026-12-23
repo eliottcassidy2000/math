@@ -132,11 +132,12 @@
 | 000090-broken-pke-designs | [Exact ambient offspring transfer](https://github.com/eliottcassidy2000/math/commit/6d0a884fb7d0ca81170cbc66491a73ffef4883e8) | Manifest only; all-width first and second generation formulas, physical spine separate. |
 | 000091-monotone-attacks-early-warning | [Third-generation parity defect](https://github.com/eliottcassidy2000/math/commit/b00f7f28473332135a112e707ed978010162eea9) | Manifest only; exact 80-matrix transfer, even19/64 odd5/16. |
 | 000092-alekhnovich-kem-size-lower-bound | [Fourth-generation gauge limits](https://github.com/eliottcassidy2000/math/commit/33333c646becf94dce2a29585bdf6d4bdc4b1da9) | Manifest only; even1023/4096 odd17/64, all-depth doubly stochastic transfer. |
+| 000093-no-early-degree-falls | [Fifth-generation mod-four gauge](https://github.com/eliottcassidy2000/math/commit/52fc92642a4cadd034269577b42354451422b5fe) | Manifest only; exact mod4 survival fractions, simultaneous augmented GF2 cycle ranks. |
 | All remaining directories | inventory only | Continue in subsequent sessions; no claim of completion. |
 
 Note 215 source tree SHA: `f5c2a56ec7c33374022fa3bc7eee307efa3209c5`; source and exact theorem details are linked in the transfer paper. The directory tree SHA records the reviewed version.
 
-Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 119 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
+Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 120 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
 
 218 tree SHA `ea371bf413adeb2f20a1194114c5498ca3278363`. Its implication uses note 214's stated theorem; reading 218 does not count as reading 214.
 
@@ -422,3 +423,6 @@ Rotation 117/223: 091 tree `75a776a3b53f9e25a5c5cec65efa5a4caefa4a85`, next 092.
 
 
 Rotation 118/223: 092 tree `6683fe26ae567e34776fab4bb1765a3fff153ee3`, next 093. Fourth-generation gauge limits even1023/4096 odd17/64, 624 signed matrices, uniform all-depth unsigned transfer. Root118043 exact314727 after21251418625 visits; 4 unfinished and118016417067 accounted visits. 119 distinct overall.
+
+
+Rotation 119/223: 093 tree `60ba8d2acdf6cc85cf742c31351dad6bde61b350`, next 094. Fifth-generation ambient survival mod4 split1824015/8388608,114019/524288,237/1024 odd. Exact 255 topologies,1331712 states,274 SCCs, augmented GF2 gauge plus finite P1..9 checks. 120 distinct overall.
