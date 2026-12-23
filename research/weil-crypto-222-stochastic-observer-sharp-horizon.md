@@ -1,0 +1,28 @@
+# Sharp finite observation horizon for stochastic and aborting charts
+
+Session 103/223, [pinned 000222](https://github.com/anthropics/crypto-notes/blob/a9d52cd52f439085d5bcb306a8c318cd258878e9/notes/000222-security-games-against-vcvio/README.md). Source relates formal program models by maps preserving observations and budgets. This session concerns abstract finite stochastic matrix systems; no cryptographic algorithms, attack procedures, or implementation claims.
+
+Two finite observers have respectively m,n states, initial probability row vectors a,b, rational labeled transition matrices P_i,Q_i, and terminal observation columns f,g with entries in [0,1]. Word w is read by successive matrix products; the observable is a P_w f or b Q_w g. All matrices nonnegative and row-stochastic.
+
+**The sharp universal observation horizon is m+n-2**, i.e. agreement on words of at most that length implies agreement everywhere, and for every pair m,n>=1 examples with rational transitions and output probabilities first disagree at precisely that length. For substochastic transitions (abort contributes zero observable), the sharp horizon is instead m+n-1. The extra named abort state costs exactly one in the worst case.
+
+## Upper bound
+Let N=m+n, D_i=diag(P_i,Q_i), alpha=(a,-b), h=(f,g). The row space W_k spanned by alpha D_w over |w|<=k grows until it stabilizes, and once W_k=W_(k+1) it is invariant under every D_i. Since alpha has sum zero and all D_i preserve row sums, W_k lies in the dimension N-1 sum-zero hyperplane. W_0 has dimension one. Thus W_(N-2) is already invariant: either stabilized earlier or fills the hyperplane. Agreement says this entire space kills h. For substochastic D_i drop the sum-zero constraint: dimension N, giving N-1. This proof tests observable equality, not stronger state bisimulation or exact coupling.
+
+## Attainment for arbitrary m,n by a single rational letter
+Put d=N-2 and distinct eigenvalues lambda_i=(i+1)/(d+1) for i=0..d. The last equals one. Set c_i=(-1)^(d-i) binom(d,i). The finite-difference identity
+ sum_i c_i lambda_i^t=0 for t<d, and d!/(d+1)^d for t=d
+follows by taking the d-th forward difference of the polynomial x^t. (For d=0, its value at t=0 is 1.)
+
+Allocate the first m-1 nonconstant modes to A, the remaining n-1 nonconstant modes to B. Each observer has one absorbing state and one transient state per allocated lambda. A transient state stays with probability lambda and goes to the absorber otherwise. Initial distribution uniform on all its states. Take epsilon=1/(4N*2^d). For A the absorber reward is A0=1/2+epsilon c_d and a transient reward is A0+epsilon m c_i. For B the absorber reward is B0=1/2 and each allocated transient reward is B0-epsilon n c_i. All rewards lie in [0,1] since |c_i|<=2^d; they can be interpreted as the chance of a final Bernoulli observation. After t steps the difference is exactly epsilon sum_i c_i lambda_i^t. Thus first difference occurs precisely at d for every m,n, including the one-state cases. Unlike a direct-sum arbitrary linear representation, this construction uses only nonnegative stochastic rows and legitimate observation probabilities.
+
+## Deterministic clock alternative
+When gcd(m,n)=1, use two deterministic cycles lengths m,n. Build the equality graph on their disjoint phase sets with edges (t mod m,t mod n) for t=0..m+n-2. It is a tree: assume m<=n, the first n edges attach every n-phase to its m-phase, and the remaining m-1 induce the edges i to i+n mod m for i=0..m-2 after contracting the first n. Coprimality makes those a spanning path (remove one edge of the residue cycle); m=1 gives the star directly. Delete the last equality edge and assign different binary colors to the two components. First disagreement is m+n-2. For the substochastic bound, use an always-live self-loop with reward1 in the m-state observer and an n-state transient path that aborts after n steps. The sharp bound N-1 **universally over total state count** is attained by m=1,n=N-1 (the precise fixed-(m,n) sharpness of substochastic observers is not asserted). To get a lower bound example with one live state, the path has n states reward1 and death after n steps, exactly the stated horizon. The stochastic fixed-pair theorem is fully sharp.
+
+Checks: all 144 sizes m,n=1..12, exact integer mode sums through first disagreement, 1728 checks; additionally all 91 coprime size pairs in this range verified the deleted final equality edge separates its endpoints.
+
+## Archive joins
+- [Gilbreath observation bisimulation](https://github.com/eliottcassidy2000/math/blob/main/research/ramanujan_gilbreath_blocker_observation_bisimulation.md): coarsest relation preserving all branches differs from equality of terminal word statistics, so the linear horizon must not be misread as path-exactness.
+- [primitive Fourier growth chart separation](https://github.com/eliottcassidy2000/math/blob/main/05-knowledge/results/periodic_chart_separation_20261004.md): two marked periodic clocks separate at a finite equality-edge threshold; the deterministic model is its abstract phase graph counterpart.
+- [Vandermonde moment price](https://github.com/eliottcassidy2000/math/blob/main/05-knowledge/results/littlewood_multipartite_separated_pair_moment_price_vandermonde_20261212.md): alternating moment cancellation is exactly the witness forcing the maximal horizon, now inside positive stochastic matrices.
+- Peer [partially delayed Frobenius compiler](https://github.com/eliottcassidy2000/math/commit/3120d4666113ec28c0442508fe03a5950970abd1) gives multiple named genuine ordinary Aut phases. Our finite horizon applies only to finite-dimensional matrix observers; it is not a finite bound on Aut tower height or a halting reduction.
