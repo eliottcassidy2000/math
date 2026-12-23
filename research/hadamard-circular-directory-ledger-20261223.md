@@ -219,3 +219,4 @@ Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-base
 |214|154|000153|Technology methods excluded; independent [nonprimitive matrix wild transport](https://github.com/eliottcassidy2000/math/commit/6e5cb8f4f2e83e04d8e4559c7a870c580327aca1).|
 |215|155|000154|Technology methods excluded; independent [mixed clock Frobenius packets](https://github.com/eliottcassidy2000/math/commit/cbb8a5390a579f337f354ccface902a998ae87ed).|
 |216|156|000155|Technology methods excluded; independent [odd-clock plus-minus cyclic register](https://github.com/eliottcassidy2000/math/commit/716b7ef83ca1549a82bea0f8982f3585e4d36fe7).|
+|217|157|000156|Technology methods excluded; independent [even-clock sign shore exact sequences](https://github.com/eliottcassidy2000/math/commit/6baaffa2f50a7d2e1846b02db49d0421d9e7ca68).|
