@@ -7,6 +7,24 @@ prime and its sevenfold multiple. The cut estimates required at all
 depths are **OPEN**. The [paired sieve](chan-pak-paired-central-sieve.md)
 instead gives unconditional simultaneous bounds on many rough bases.
 
+## Scope of the seven-cut hypothesis
+
+* **PROVED** for a [growing prefix of the original digits](chan-pak-seven-cut-prefix.md)
+  at every sufficiently large prime and sevenfold-prime target.
+  The same note uses the 39 packing chart to isolate a weaker
+  three-difference test and gives **FINITE-EXACT** failures in the
+  original narrow windows, including both 1,000,003 and 7,000,021.
+* **PROVED** [through the penultimate comparison after recoding](chan-pak-seven-cut-flags.md).
+  A Rule 90 boundary indexes the suffix changes. The conclusion still
+  holds with every exact hit deleted, which isolates the final issue.
+* **PROVED** [last-digit failures on unbounded odd targets](chan-pak-seven-cut-terminal.md)
+  coprime to 70, and [large exact fibers in the same narrow windows](chan-pak-seven-cut-exact.md)
+  on many targets without small prime factors in the cofactor. The
+  arithmetic arguments do not select a prescribed prime.
+* **OPEN** for all levels in the original order at every sufficiently
+  large prescribed prime and sevenfold-prime target. The smaller
+  examples below use a different window, as specified there.
+
 ## A test with no prescribed off-center error
 
 For $N=p$ or $7p$, use the [rooted join and its error](chan-pak-centered-wedge-census.md).
