@@ -1,0 +1,16 @@
+# Lap 88: multiplication-table injection increases Hamilton spectrum to exponent 2/3
+
+Cursor 000027-ekex-against-memory-attackers; operational material excluded. Independent directed graph and integer product counting. Three roots: [tagged divisor shores](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/antipodal-floor-carry-to-tagged-divisor-shores.md), [chord staircase product residue](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/chord-staircase-product-residue-and-middle-vertex.md), [cube reflected divisor rails](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/cube-staircase-reflected-carry-divisor-rails.md).
+
+A single-apex tournament on transitive shore word u0^r v, with u,v each ℓ bits and r≥1, has the exact count
+   H(u0^r v)=2^r A(B+1)+C,
+   C=H(u)+H(v)−1−A+u_last,
+where A=forward binary value of u, B=reverse-complement binary value of v. Proof: weighted inversions u→zero block give (2^r−1)A, u→v give 2^r AB, internal u,v counts add after subtracting the double baseline one; exactly one new adjacent inversion is possible from u's last bit. This is the old 998001 product phenomenon with an explicit bounded carry.
+
+Put R=2^ℓ, r=ℓ+2. Since 1≤H(u),H(v)≤R−1, 0≤A≤R−1, and u_last is a bit, the residual satisfies |C|<2R=2^(r−1). The single Hamilton count therefore recovers the product A(B+1) by nearest-integer division by 2^r. As u and v vary independently, this product contains the entire R−1 by R multiplication table. Distinct products give distinct H values, even if some individual factorizations coincide. Conversely H is not claimed to recover the pair independently, in keeping with the named divisor shore distinction.
+
+There are (R−1)R positive input pairs, each product at most R². For every ε>0 its divisor multiplicity is O_ε(R^(2ε)): use τ(n)≤C_ε n^ε, proved by bounding each prime-power factor a+1 by p^(εa) for sufficiently large p and absorbing the finite small-prime suprema of (a+1)/p^(εa) into C_ε. Consequently the distinct Hamilton counts number Ω_ε(R^(2−2ε)). Each occurs on exactly 2ℓ+r+1=3ℓ+3 vertices and is at most 2^(3ℓ+2)−1 (weighted inversion bound of previous lap). Taking ℓ to be the largest permitted integer yields **Ω_δ(X^(2/3−δ))** counts below X for every fixed δ>0, within the one-apex family. This improves the prior Ω(sqrt X) proof while leaving its constructive square-root worst-gap compiler intact.
+
+An independent enumeration of all binary shore words gave the following distinct counts through n=20, using recurrence A'=2A+b and h'=h+(1−b)(A+parity A):
+2:2, 3:3, 4:5, 5:9, 6:18, 7:30, 8:58, 9:110, 10:216, 11:414, 12:825, 13:1605, 14:3185, 15:6245, 16:12408, 17:24681, 18:49190, 19:98180, 20:196215.
+At n20: 196215 distinct out of 523266 possible odd values up to maximum 1046531, i.e. approximately 37.5% of that bounded interval. This finite pattern does not establish positive limiting density or exact coverage. Gauss's CRT moving-root chart and our previous modular one-apex result give a natural next target: a fine adjusted within-product fiber while retaining magnitude, instead of trying to force every product.
