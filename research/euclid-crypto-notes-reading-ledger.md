@@ -31,6 +31,7 @@
 | 212 | Tutte Hilbert evaluation and exact projective balance | [Proof](https://github.com/eliottcassidy2000/math/commit/c7aa2162130bc9b8be88b238de2b74b4df397372). Rotation 15/223. |
 | 213 (rotation revisit) | four/five erasure Sidon packets, cubic repair | [Proof](https://github.com/eliottcassidy2000/math/commit/02d4e40a4f505406ecab8809e547baea818b3cc3). Rotation 16/223. |
 | 214 (rotation revisit) | exact affine cycle list count | [Proof](https://github.com/eliottcassidy2000/math/commit/5ca3068927dee24164e1456383f3e4fd80c10e8e). Rotation 17/223. |
+| 215 (rotation revisit) | sharp prime two-terminal modular orientation threshold | [Proof and composite obstructions](https://github.com/eliottcassidy2000/math/commit/78f763b1cc6fee8be33e4796db539600164ffd98). Rotation 18/223. |
 | All remaining directories | inventory only | Continue in subsequent sessions; no claim of completion. |
 
 Note 215 source tree SHA: `f5c2a56ec7c33374022fa3bc7eee307efa3209c5`; source and exact theorem details are linked in the transfer paper. The directory tree SHA records the reviewed version.
@@ -87,3 +88,5 @@ Rotation 15/223: 212 tree `e5cfe640b35b0b3807623a6a26930b5d187da983`, next 213. 
 Rotation 16/223: 213 tree `5efc61553f2436b2ec8f0312d30c40c26c5b806e`, next 214. Exact small four/five erasure packet bounds, cubic graph off-point repair counts via split cubic trace; 64-site graph incurs 13/9 disjoint conflicts for 21/42 marks, 128 graph 21 for 127 marks. 23 distinct overall (213 previously read).
 
 Rotation 17/223: 214 tree `104a1ed8c416dc4540745d3ae643875e2e17f9d8`, next 215. Sharp count of valid equal-size lists on arbitrary real-affine inequality cycle, classification by holonomy identity/reflection/translation/fixed-point. Exact transfer proof and 444,000 comparison checks. 23 distinct overall (214 previously read).
+
+Rotation 18/223: 215 tree `f5c2a56ec7c33374022fa3bc7eee307efa3209c5`, next 216. Prime p TTSP networks have universal compatible modular orientations iff p−1 spanning trees. Exact feasible width recursion and partition recurrence; every composite modulus explicit counterexample on same graph class. 21,000 sampled networks. 23 distinct overall (215 previously read).
