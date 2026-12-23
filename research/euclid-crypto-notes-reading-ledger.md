@@ -59,11 +59,12 @@
 | 017 | index theme: exact two-backward-arc Hamilton path law | [Proof](https://github.com/eliottcassidy2000/math/commit/6f99cfe015ab48c72d7b17d6e66ef0c34f162c25). Rotation 43/223. |
 | 018 | standalone complete 3/4-site Rule90 spacetime circuit classification | [Proof](https://github.com/eliottcassidy2000/math/commit/0da04f9188845982969ca88bec6f90f40c018f62). Rotation 44/223. |
 | 019 | standalone odd graph two-projection cutoff | [Proof](https://github.com/eliottcassidy2000/math/commit/52af12195966fc04433a70c615565449d48a702d). Rotation 45/223. |
+| 020 | standalone linear tournament XOR circuit converse tariff | [Proof](https://github.com/eliottcassidy2000/math/commit/190d21208049082a00addfdf789a675dcde46782). Rotation 46/223. |
 | All remaining directories | inventory only | Continue in subsequent sessions; no claim of completion. |
 
 Note 215 source tree SHA: `f5c2a56ec7c33374022fa3bc7eee307efa3209c5`; source and exact theorem details are linked in the transfer paper. The directory tree SHA records the reviewed version.
 
-Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 46 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
+Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 47 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
 
 218 tree SHA `ea371bf413adeb2f20a1194114c5498ca3278363`. Its implication uses note 214's stated theorem; reading 218 does not count as reading 214.
 
@@ -171,3 +172,5 @@ Rotation 43/223: 017 tree `e544c73618e0c4c647776569895f1e29f98ccbaf`, next 018. 
 Rotation 44/223: 018 tree `8cac856bf8bc48502ab9d823d8c49a4a23f565c2`, next 019. Public Boolean arithmetic theme only; complete normalized F2[x] three/four spacetime circuits, dyadic triangles, disjoint power-of-two rectangles and shared primitive 3,3 exception. 2,988 distinct quartet census. 45 distinct overall.
 
 Rotation 45/223: 019 tree `12bd57ad102fc14e09635fe6af49e86a5aabb126`, next 020. Independent odd-graph Markov walk, noncommuting coset projections give exact lazy Johnson swap, sharp chi-square cutoff profile exp(exp(−c))−1 at (k+1)(log(2k+1)+c)/4; TV cutoff. 150 direct evolutions. 46 distinct overall.
+
+Rotation 46/223: 020 tree `782f0766ebb4180a9cb8b6c763f125a37679293c`, next 021. Pure fixed matrix XOR size, exact transpose law, tournament converse difference source−sink, global min n−2 and typical Ω(n²/log n), four-vertex exact BFS types. 47 distinct overall.
