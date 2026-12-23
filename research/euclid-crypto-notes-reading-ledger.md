@@ -167,11 +167,12 @@
 | 000125 | [proof](https://github.com/eliottcassidy2000/math/commit/59920acfff8b3bd85b482957f80345bb5f4c4da6) | Exact electrical tree hierarchy; manifest only. |
 | 000126 | [proof](https://github.com/eliottcassidy2000/math/commit/ccf8dadb4a2603b42228ab2c418b5e218252ac09) | Exact spectral decimation; manifest only. |
 | 000127 | [proof](https://github.com/eliottcassidy2000/math/commit/ae40625789be1afbe007403b21f311b5e56efe3e) | Mersenne stretch and compact tree; manifest only. |
+| 000128 | [proof](https://github.com/eliottcassidy2000/math/commit/53a9b9f19aaf8fe0e38ea33a41cac072faf21673) | Exact Hausdorff dimension; manifest only. |
 | All remaining directories | inventory only | Continue in subsequent sessions; no claim of completion. |
 
 Note 215 source tree SHA: `f5c2a56ec7c33374022fa3bc7eee307efa3209c5`; source and exact theorem details are linked in the transfer paper. The directory tree SHA records the reviewed version.
 
-Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 154 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
+Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 155 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
 
 218 tree SHA `ea371bf413adeb2f20a1194114c5498ca3278363`. Its implication uses note 214's stated theorem; reading 218 does not count as reading 214.
 
@@ -541,3 +542,5 @@ Rotation 151/223: 125 tree 85a32817fb1a7aa593aaafa93276b3f5e2323a9c; exact unifo
 Rotation 152/223: 126 tree c5b825cf68e247780375f3a781f13262cd6b2302; graph normalized spectrum and log-periodic edge law. Next 127. 153 distinct overall.
 
 Rotation 153/223: 127 tree cf0d77212fe14bae5cc027b9411e1fe24b38e834; exact Mersenne stretch and compact metric tree dimension2. Next 128. 154 distinct overall.
+
+Rotation 154/223: 128 tree c445889df75d68964f988aa1421587c8ed764ab0; graph energy proof of Hausdorff dimension2 for all coupled trees. Next 129. 155 distinct overall.
