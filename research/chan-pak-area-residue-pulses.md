@@ -10,20 +10,96 @@ suffix so that the two actual counts are
 The same four contact changes work throughout. The suffix length
 can be fixed in advance as a function of \(m\) alone. Section 4
 gives a direct construction of length \(O(m^2)\). Section 5
-reduces this to \(O(m\log(2m))\). The appended letters add no area. Nonzero letters are isolated
-in the shorter construction. Consecutive 2s in the direct version
-also have determinant zero. We count the
-final two required guard zeros as part of the suffix.
+reduces this to \(O(m\log(2m))\). The appended letters add no area.
+Nonzero letters are isolated in the shorter construction. Consecutive 2s in the direct version
+also have determinant zero. We count the final two required guard zeros
+as part of the suffix.
 
 Thus at any fixed modulus all four input choices per ternary site
-survive with a bounded length increase and a cut mark, using the
-two-zero balancing rule in the linked note first. The unmarked
-reversible encoding there costs an additional
-\(\frac12\log_4 n+O(1)\) sites for \(n\) input letters. Without
-recoding, every already balanced input prefix works as written.
-The applied suffix may depend on its prefix. The boards are strong
-and have height \(\Theta_m(3^{|w|})\) by the trade. No assertion
-of distinct heights is implicit in recovering the word.
+survive with a bounded length increase and one cut index. The
+original first row and all positions can be kept. The applied
+suffix may depend on its prefix. The boards are strong and have
+height \(\Theta_m(3^{|w|})\) by the trade. No assertion of distinct
+heights is implicit in recovering the word.
+
+**More generally**, the same suffix procedure works on every
+unaltered word with the exact pair
+\[
+               H,\quad H+2(1-\mathcal A(w)),\qquad H\equiv z\pmod m .
+\]
+Indeed all calculations of the lower count below work on every
+reachable row, and the suffix begins with zeros, ends with the
+guards and has area zero. Thus the gap is preserved exactly. We
+write \(A=\mathcal A(w)\) below when discussing the input.
+
+## Zero extra sites for a marked repair
+
+**PROVED.** Keep the entire first row and the chain order. No
+balancing sites are needed. This applies the prefix complement from
+the [alternating endpoint argument](chan-pak-alternating-endpoints.md)
+to the skew coefficients of the area. The unmodified
+eight-vertex block uses the return arc \(6\to0\) in its masks.
+
+For word letters \(2u_i+v_i\) put \(u_0=u_{n+1}=0\). Then
+\[
+ A=\sum_i(u_i v_{i+1}-v_i u_{i+1})
+   =\sum_{i=1}^n c_i v_i,\qquad c_i=u_{i-1}-u_{i+1}.
+\]
+The edge sum runs from 1 to \(n-1\). The empty word is already
+balanced. Otherwise \(S=\sum c_i=u_1-u_n\) has magnitude at most one.
+Complement successively the first \(j\) bits of the second row, for
+\(0\le j\le n\). The area moves from \(A\) to \(S-A\) in steps of
+magnitude at most one. The endpoints cannot both be strictly positive
+or both strictly negative because they are integers summing to \(S\).
+Take the first zero, retaining only \(j\) for inversion. Both boards
+use this same recoding. Only their four fixed contacts differ.
+
+**Exact distribution.** Write \(p=\sum |c_i|\), and let \(q\) count
+negative coefficients. Complementing the bits with negative
+coefficients expresses \(A\) as a Hamming weight on \(p\) bits minus
+\(q\). Thus for fixed \(u\) exactly
+\[
+        2^{n-p}\binom{p}{q+s}
+\]
+second rows give area \(s\), with out-of-range coefficients zero.
+The number of second-row flips needed to get zero is precisely
+\(|A|\), since one can move the weight one step at a time. This
+last minimization permits arbitrary sites. For the single prefix
+operation we only claim existence.
+
+The least possible number of successful rows at width \(n\) is
+\[
+ B(n)=2^{n-p_*}\binom{p_*}{\lfloor p_*/2\rfloor},
+ \qquad p_*=n-[n\equiv1\pmod4].
+\]
+Indeed \(|p-2q|\le1\), and the central binomial probability is
+nonincreasing with \(p\). The condition \(p=n\) requires alternating
+bits along each of the two parity subsequences of
+\(u_0,\ldots,u_{n+1}\). If the two fixed zeros are in different
+subsequences this always works. In the same subsequence it works
+exactly for an even number of steps. With an odd number, one repeat
+suffices and is necessary. This proves sharpness, including \(n=1\).
+
+**Unmarked optimal order of overhead, still keeping the original
+first row.** Choose the least \(k\ge0\) with
+\(2^k B(n+k)\ge2^n\). Use the low \(k\) bits of the original second
+row, viewed as an integer, as \(k\) new first-row bits at the end.
+Use the remaining integer as a zero-based rank among balanced
+second rows for that extended first row. Each rank exists by the
+inequality. The displayed weight formula counts the completions for
+each next bit and so permits ranking and inversion. Stirling's estimate
+gives \(k=\tfrac12\log_4 n+O(1)\). For the lower bound, fix an
+original first row attaining \(p_*\). Appending sites cannot change the
+first \(n-1\) coefficients, so each extension has \(p\ge n-2\).
+The number of balanced outputs available is at most
+\(O(2^{n+2k}/\sqrt n)\). Hence this leading cost is necessary in the
+worst case when encoding into balanced words before the residue suffix.
+
+The prefix repair can change the second row. For example, the
+word 23 has area one, and complementing its first bit in the second
+row gives 33 of area zero. There is no implication of success on
+every unchanged word. This distinction matters for the
+[eight-vertex census](chan-pak-terminal-eight-census.md).
 
 ## 1. Three long-zero transitions
 
@@ -289,8 +365,9 @@ Run the following command with SymPy installed.
 
     python3 -B 04-computation/experiments/chan_pak_area_residue_pulses.py
 
-The checker verifies the matrices, both filters and finite digit
-controls. For the direct version it actually reads both extended words
+The checker exhausts all four-letter inputs through width eight
+for the prefix repair, conditional counts and reversible code. It
+verifies the matrices, both filters and finite digit controls. For the direct version it actually reads both extended words
 modulo the specified modulus at prime powers and mixed moduli, and
 checks zero area. The function `compressed(w,m,target)` returns the
 suffix length and a list of zero-based positions of the nonzero
@@ -299,7 +376,9 @@ products again, skipping runs of zeros using powers of \(Z\)
 independently of the swap formulas. The fixed and varied tests
 include \(m=17,119,2295,87360,65537,1010625\). For the last case
 the suffix has length 129,638,880,064 but only 12,853 nonzero sites.
-These examples give no length optimality claim.
+Five extra tests use unbalanced words,
+including both signs of area, with target 61 modulo 1530. These examples
+give no length optimality claim for the residue suffix.
 
 **OPEN.** To convert \(H\equiv T\bmod m\) into \(H=T\) it would
 suffice to control \(|H-T|<m\) on this same word. The length cost

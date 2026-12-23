@@ -22,6 +22,89 @@ def check(ok, detail):
         raise ArithmeticError(detail)
 
 
+def coefficients(u):
+    a = (0,)+u+(0,)
+    return tuple(x-y for x,y in zip(a,a[2:]))
+
+
+def prefix_repair(w):
+    """Keep the first row. The sole mark is the cut in the second row."""
+    delta = area(w)
+    c = coefficients(tuple(d>>1 for d in w))
+    for i in range(len(w)+1):
+        if delta == 0:
+            return tuple(x^1 for x in w[:i])+w[i:], i
+        if i < len(w):
+            delta += c[i]*(1-2*(w[i]&1))
+    raise ArithmeticError(('unbalanced',w))
+
+
+def ways(n,p,q):
+    return (comb(p,q) << (n-p)) if 0 <= q <= p else 0
+
+
+def least(n):
+    p = n - int(n%4==1)
+    return ways(n,p,p//2)
+
+
+def conditional(word,rank=None):
+    """Rank successful second rows, or replace one by its unranking."""
+    c = coefficients(tuple(x>>1 for x in word))
+    n,p,q = len(word),sum(map(abs,c)),c.count(-1)
+    decoding = rank is not None
+    if decoding:
+        check(0 <= rank < ways(n,p,q),'range')
+    else:
+        rank = 0
+    out = []
+    for d,b in zip(word,c):
+        n,p = n-1,p-abs(b)
+        zero = ways(n,p,q-(b<0))
+        bit = int(rank>=zero) if decoding else d&1
+        if bit:
+            rank += -zero if decoding else zero
+        q -= int((b>0 and bit) or (b<0 and not bit))
+        out.append((d&2)+bit)
+    check(q==0 and (not decoding or rank==0), 'rank')
+    return tuple(out) if decoding else rank
+
+
+def encode_row(w):
+    n,k = len(w),0
+    while (least(n+k)<<k) < 1<<n:
+        k += 1
+    v = sum((x&1)<<i for i,x in enumerate(w))
+    extra = tuple(((v>>j)&1)*2 for j in range(k))
+    return conditional(w+extra,v>>k)
+
+
+def decode_row(w,n):
+    k = len(w)-n
+    v = (conditional(w)<<k) + sum((d>>1)<<j for j,d in enumerate(w[n:]))
+    check(v<1<<n,'not a payload')
+    return tuple((d&2)+((v>>i)&1) for i,d in enumerate(w[:n]))
+
+
+def test_rows():
+    for n in range(9):
+        counts = {}
+        for w in product(range(4),repeat=n):
+            u = tuple(d>>1 for d in w)
+            y,i = prefix_repair(w)
+            check(area(y)==0 and tuple(d^1 for d in y[:i])+y[i:]==w,w)
+            z = encode_row(w)
+            check(area(z)==0 and tuple(d>>1 for d in z[:n])==u and
+                  decode_row(z,n)==w,(w,z))
+            if not area(w):
+                counts[u] = counts.get(u,0)+1
+        check(len(counts)==1<<n and min(counts.values())==least(n),n)
+        for u,t in counts.items():
+            c = coefficients(u)
+            check(t==ways(n,sum(map(abs,c)),c.count(-1)),u)
+    print('conditional count, prefix repair and rank inversion through 8')
+
+
 def powers(keep,k):
     return sum((sp.Rational(i)**k*R[i] for i in keep),O)
 
@@ -254,7 +337,7 @@ def digits32(n,k):
 
 def compressed(w,m,target):
     """Return length and nonzero positions in the suffix, including the 00 guards."""
-    check(m>=1 and target%2==1 and area(w)==0,'parameter')
+    check(m>=1 and target%2==1,'parameter')
     a,b,r = split(m)
     k = m.bit_length()+1
     L = 12*phi(m)
@@ -375,11 +458,12 @@ def compressed(w,m,target):
     check(events[0][0]>=1 and events[-1][0]+3<=length, 'guard')
     for i,initial in enumerate(P):
         got = total(run(reduce(ext,w,initial),events,length))
-        check((got-target-2*i)%m==0,(m,target,got,i))
+        check((got-target-2*i*(1-area(w)))%m==0,(m,target,got,i))
     return length,events
 
 
 if __name__=='__main__':
+    test_rows()
     identities()
     filters()
     for i, m in enumerate((1,2,3,4,5,7,8,9,10,11,12,13,17,25,27,35,64,90)):
@@ -387,7 +471,7 @@ if __name__=='__main__':
         print('modulus, number of letters',m,actual(w,m,2*i+1))
 
     for m in (2,9,17,25,77,119,2295,87360,65537):
-        w,_ = balance((3,1,2,3,3,1,2,1,2,3))
+        w,_ = prefix_repair((3,1,2,3,3,1,2,1,2,3))
         length,events = compressed(w,m,23)
         print('compressed',m,length,len(events))
 
@@ -398,3 +482,7 @@ if __name__=='__main__':
         target = 2*rng.randrange(m)+1
         length,events = compressed(w,m,target)
         print('varied',m,target,length,len(events))
+
+    for w in [(2,3,1), (1,3,2), (2,3), (1,3,2)*11, (2,3,1)*19]:
+        length,events = compressed(w,18*5*17,61)
+        print('preserved gain',2*(1-area(w)),length,len(events))
