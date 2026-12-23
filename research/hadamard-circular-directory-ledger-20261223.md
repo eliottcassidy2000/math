@@ -188,3 +188,4 @@ Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-base
 |183|123|000122|Technology methods excluded; independent [square-root equality constructions](https://github.com/eliottcassidy2000/math/commit/4a0cfc200b571de7dc3915ee4ad98d37012c41d7).|
 |184|124|000123|Technology methods excluded; independent [ternary clique ladder](https://github.com/eliottcassidy2000/math/commit/4c6e226660facf4d479270cab1f9546d376cc8c8).|
 |185|125|000124|Technology methods excluded; independent [ternary ladder seven eight closure](https://github.com/eliottcassidy2000/math/commit/d045c6865a24c7be3408918e7d5228b9b4b2b465).|
+|186|126|000125|Technology methods excluded; independent [occupancy defect ledger](https://github.com/eliottcassidy2000/math/commit/666eb782f67216763d126f06f2de63a00bebfae9).|
