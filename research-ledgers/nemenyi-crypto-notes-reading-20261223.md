@@ -6,6 +6,7 @@ Started 2026-12-23. Source inventory: 223 directories at the initial listing. Ea
 |---|---|---|
 | 000000 introduction | README; independent cyclic traversal math | [Sharp robust coverage and convex balance](https://github.com/eliottcassidy2000/math/commit/87215d20c14fb9853aefb375d6f0b37857dfec43) |
 | 000001 threshold ML-DSA | Manifest only; standalone carousel threshold geometry, source methods excluded | [Exact cyclic rotation majority margin](https://github.com/eliottcassidy2000/math/commit/fc996f313bc000c88b33152e63879753251418c0) |
+| 000002 fast elliptic curves | Manifest only; standalone Fibonacci integer matrix geometry, source methods excluded | [All-length Fibonacci Smith factors](https://github.com/eliottcassidy2000/math/commit/4fcef9ccdee7d9acb179152e5f033cd2c959b695) |
 | 000154 matching SDP | README, idea, full main proof; lifting and other polytopes sampled | [Exact projective line joint-coupling defect via divisible holes](https://github.com/eliottcassidy2000/math/commit/c8607d360d7b58dcdf29ac24e87c0786087b9a52) |
 | 000178 GI | README; detailed recursion, single-coset deduction, five-point reduction; formal base/asymmetry/halving sampled | [Exact partial-color rigidity and prime witness tree count](https://github.com/eliottcassidy2000/math/commit/152eb0ff0106738b66694b9f99c6a939ff3d2bf4) |
 | 000182 polynomial factoring (standalone Paley graph extension) | README, squaring, rank, shifts proof sections | [Exact coset Gram and prime Smith factors](https://github.com/eliottcassidy2000/math/commit/8b68dc3073333d2c2eaaab085af326d50b558ca1) |
@@ -50,7 +51,7 @@ Started 2026-12-23. Source inventory: 223 directories at the initial listing. Ea
 | 000221 quantum oracle | Manifest only; independent cut-code combinatorics, source methods excluded | [Exact cut-code coset ball staircase](https://github.com/eliottcassidy2000/math/commit/883cda2637b34fb26d2f07adc5a962936241d5ea) |
 | 000222 security games | Manifest only; independent periodic-word geometry, source methods excluded | [Exact robust periodic comparison budget](https://github.com/eliottcassidy2000/math/commit/d40f9d7a911deee03b8e29d8dc6758315df1111b) |
 
-Forty-five distinct note IDs with research extensions so far, six of those with essentially full mathematical proof text reviewed (154,203,213,217,218,219); the other passes have the omissions explicitly specified. Remaining directories are not counted as completed. No formal Lean build rerun in these passes.
+Forty-six distinct note IDs with research extensions so far, six of those with essentially full mathematical proof text reviewed (154,203,213,217,218,219); the other passes have the omissions explicitly specified. Remaining directories are not counted as completed. No formal Lean build rerun in these passes.
 
 ## Circular traversal (reset at user request)
-Random start: 182. Range 000000–000222 inclusive (223 directories). Completed in this traversal: 43. Next directory: 002 (wrapped from 222; random start remains 182). Count a directory only for an actual mathematical pass, not a title read. Separate skipped/limited unsafe material. Prior passes remain above; the circular count is independent.
+Random start: 182. Range 000000–000222 inclusive (223 directories). Completed in this traversal: 44. Next directory: 003 (wrapped from 222; random start remains 182). Count a directory only for an actual mathematical pass, not a title read. Separate skipped/limited unsafe material. Prior passes remain above; the circular count is independent.
