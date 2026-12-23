@@ -76,3 +76,26 @@ Then multiply each D_g(u^j) truncating at desired dimension. This checks fixed-d
 - Linear shears normalize one graph against another; compare [the polynomial Keller pencil result](https://github.com/eliottcassidy2000/math/commit/dc286d988580eb6bc0ea2f7919a9a09579ead623). Higher-degree graph normalization, nonlinear integrality, and actual prime adjacency are not consequences.
 
 A fifth complementary mark introduces a second matrix R subject to R,R−I,R−T invertible, and the equivalence becomes simultaneous conjugacy. This is the precise boundary where a single fourth-mark spectral passport must be replaced by a relative-position invariant.
+
+
+## Binary dimension-three fifth mark: a maximal 5-plane A5 object
+
+The fourth-mark q=2,n=3 has two ordered types fused by inversion (irreducible cubics). Fix T with columns (2,4,3) in low-bit-first notation, the companion of x³+x+1. Its centralizer in GL3(2) is F8^*, of order 7. Of the 512 possible binary matrices R, exactly 12 have R,R+I,R+T invertible. Under conjugation by the centralizer, five commute with T and are singletons; seven make one free orbit. Their compatibility graph (edge iff R+S invertible) is exactly K5 disjoint union 7K1. So a complementary quartet extends either to its unique nine-plane spread or to a maximal five-plane partial spread admitting no sixth plane. This is a genuine finite obstruction to transport extension, stronger than recording separate conjugacy classes.
+
+Here is the complete reproducible replay (pure finite matrices, no external libraries). Encode matrices bit by bit with bit 3i+j at row i,col j.
+
+    mul(a,b) = sum_{i,j=0..2} ((sum_{k=0..2} bit(a,3i+k)*bit(b,3k+j)) mod 2)*2^(3i+j)
+    I=273; T=172
+    inv={a:b for a,b in [0..511]^2 if mul(a,b)==I}
+    C=[a for a in inv if mul(a,T)==mul(T,a)]
+    R=[r for r in inv if r xor I in inv and r xor T in inv]
+    orbit representatives (bitmask, orbit size, neighbor count):
+      (94,7,0), (99,1,4), (207,1,4), (370,1,4), (445,1,4), (478,1,4)
+
+The five commuting solutions are exactly field multiplications by scalars other than 0,1,T, so they form a clique. The explicit replay checks that the seven others are isolated (the full list may be obtained by conjugating 94 by C).
+
+Since all unordered quartets are equivalent and the seven noncommuting continuations form one orbit, all maximal five-plane sets are equivalent. Let G=GL6(2), |G|=20,158,709,760. There are 2|G|/7 ordered quartets, hence |G|/84 unordered quartets. Each admits exactly seven maximal fifth legs; each maximal five-set has five quartets, so there are |G|/60=335,978,496 maximal five-sets. The stabilizer has order 60, acts faithfully on its five planes (the ordered stabilizer is trivial by the free orbit), and is therefore the index-two subgroup A5 of S5. **The icosahedral rotation group occurs literally as the stabilizer at the first nonextendible fifth leg in dimension three.**
+
+The extendible five-sets form one orbit too: within a field spread P¹(F8), PGL2(8) is transitive on unordered quartets since the six allowed scalar cross ratios form one anharmonic orbit. It is then transitive on five-subsets by taking complements. They number |G|/84=239,984,640 by the same incidence argument, as each quartet has five scalar fifth legs. A spread contains binom(9,4)=126 quartets, and each quartet has a unique spread extension, so there are |G|/(84·126)=1,904,640 spreads.
+
+Thus exactly two unordered five-space types exist at q=2,n=3: one extendible to nine and one maximal with A5 stabilizer. This complements the independent binary dimension-four obstruction to reconstruction from all four-card deletions: a joint operator invariant is unavoidable, even in a small finite atlas.
