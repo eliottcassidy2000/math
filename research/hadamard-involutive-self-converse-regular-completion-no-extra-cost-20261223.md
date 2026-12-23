@@ -1,0 +1,20 @@
+# Preserving a reversing involution costs no extra vertices in regular completion
+
+Circular pass 73, directory 000012. Technology/protocol methods excluded; independent tournament symmetry geometry extending the exact regular-completion result.
+
+Let T have n vertices and a specified reversing involution ρ (i→j iff ρ(j)→ρ(i)). Let D=max_i |2d_i-(n−1)| as in the previous regular-completion theorem. Then T embeds induced in a regular tournament on n+D vertices with reversing involution extending the named ρ. Thus preserving this actual marked converse symmetry costs ZERO additional vertices compared with unrestricted regular completion. More generally any m>=D with n+m odd works. The hypothesis is specifically an involution, not an arbitrary reversing permutation.
+
+A reversing involution has at most one fixed vertex, because two fixed vertices would demand both directions of their mutual arc. Hence it has one fixed vertex iff n odd. Choose a new involution τ on m sites, with one fixed iff m odd. Since n+m is odd, the union has exactly one fixed. As before old vertex i needs x_i=(n+m−1)/2−d_i cross wins, 0<=x_i<=m. Then x_ρ(i)=m−x_i. We seek a binary cross matrix M satisfying
+```
+row sums x_i,    M_{ρ(i),τ(j)}=1−M_{i,j},
+column sums floor(n/2) or ceil(n/2),
+```
+where each new τ pair has complementary column sums.
+
+**Case n even, m odd.** Old vertices are paired; new columns are τ-pairs and one singleton. Choose one row per old pair. Fill τ-pairs symmetrically (both ones or both zeros), using the singleton bit to match the parity of x_i; every x_i between 0 and m is possible. Define its partner row by reversed complement. Each old pair contributes one to every new column, so all column sums are exactly n/2. The new internal tournament can be regular cyclic on m sites with reflection as reversing involution, relabeling this reflection to τ. Its degree is (m−1)/2, exactly required.
+
+**Case n odd, m even.** Old vertices include one fixed vertex c with x_c=m/2; new columns are all paired. For each old nonfixed pair, if x_i even, choose the representative row symmetric on all new pairs with the correct number of ones. If x_i odd, choose one common distinguished new pair, put exactly one one there, and fill other pairs symmetrically to reach x_i. Always possible since 1<=x_i<=m−1. The partner row is again reverse-complement. Thus the sum across each old pair is one per column except at the distinguished pair for odd representatives, where the contributions are (2,0) or (0,2). Choose the orientation of these asymmetric pairs alternating so that the old nonfixed rows together have per-column total (n−1)/2, except possibly distinguished totals differing from it by ±1. Now choose the fixed old row to have exactly one one in each new column pair, putting it on the lower of the two distinguished columns if there is an imbalance. This gives balanced total columns: in every τ-pair one is (n−1)/2, the other (n+1)/2. The required new internal scores are m/2−1 and m/2 in each pair. Take a cyclic regular tournament on m+1 vertices, delete its unique reflection-fixed vertex; the remaining reversing pairs have exactly these two scores. Relabel each pair to match the required column. All new internal arcs preserve τ.
+
+The resulting cross matrix symmetry and internal symmetries give the required reversing involution. All scores are correct. Necessity of m>=D was already proved from each old score. This establishes exact optimality with the symmetry retained. For m=0 the result is immediate.
+
+Archive: frozen complementary binary read cost (pairs share the same sign choice), named cut residual projection (actual complement cancels the correct term), alternating shape involution and safe band (geometry preserving the marked reversal). This strengthens the prior unmarked regular completion; it applies to all reversing-involution tournaments and not to arbitrary higher-order anti-automorphisms without further proof. No cryptocurrency or cryptographic system work.
