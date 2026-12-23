@@ -198,11 +198,12 @@
 | 000156 | [proof](euclid-crypto156-andrica-single-harmonic-exact-alias-tariff.md) | Manifest only; single harmonic tariff. |
 | 000157 | [proof](euclid-crypto157-andrica-two-harmonic-folded-cubic.md) | Manifest only; exact cubic bank. |
 | 000158 | [proof](euclid-crypto158-andrica-high-alias-toeplitz-limit.md) | Manifest only; all-harmonic Toeplitz limit. |
+| 000159 | [proof](euclid-crypto159-andrica-toeplitz-exact-cap-correction.md) | Manifest only; exact cap correction. |
 | All remaining directories | inventory only | Continue in subsequent sessions; no claim of completion. |
 
 Note 215 source tree SHA: `f5c2a56ec7c33374022fa3bc7eee307efa3209c5`; source and exact theorem details are linked in the transfer paper. The directory tree SHA records the reviewed version.
 
-Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 185 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
+Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 186 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
 
 218 tree SHA `ea371bf413adeb2f20a1194114c5498ca3278363`. Its implication uses note 214's stated theorem; reading 218 does not count as reading 214.
 
@@ -634,3 +635,5 @@ Rotation 182/223: 156 tree c3935ec64204cad15a697ce13a53b37b291ac5e6; exact singl
 Rotation 183/223: 157 tree ab57ecf9d6eb6ef6cf20d2cd7f25619f352360fd; two harmonic folded cubic optimum. Next158. 184 distinct overall.
 
 Rotation 184/223: 158 tree 7dd1e6b2677bd16590d6795c6d62ea4a9c4a28ea; general high-alias Toeplitz spectral limit with O(d^-2) error. Next159. 185 distinct overall.
+
+Rotation 185/223: 159 tree 7605b2269ad3458fd76455185bb5050c2b561a5f; exact inverse-square cap correction via atomic ports. Next160. 186 distinct overall.
