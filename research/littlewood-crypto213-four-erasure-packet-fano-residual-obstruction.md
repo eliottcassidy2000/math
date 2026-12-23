@@ -16,7 +16,7 @@ n=4: start with all 15 nonzero columns (weights 8), remove e1,e2,e1+e2,e3. No ch
 
 ## The [12,5,5] obstruction
 
-Assume a binary length12 dimension5 code of distance>=5. Its minimum is exactly5 by Griesmer (d>=6 requires length>=14). Choose a weight-five word c. The residual outside its support is a [7,4,>=3] code H. Any four-dimensional code of length7 and distance3 has a 3-by-7 parity check with distinct nonzero columns, hence those columns are exactly the seven nonzero triples. Its weight-three words are the seven Fano lines (each pair belongs to one triple); all-ones is a codeword O, so the complementary seven words have weight4, together with 0 and O accounting for all 16 words. In particular its even subcode has dimension3.
+Assume a binary length12 dimension5 code of distance>=5. Its minimum is exactly5 by Griesmer (d>=6 requires length>=13). Choose a weight-five word c. The residual outside its support is a [7,4,>=3] code H. Any four-dimensional code of length7 and distance3 has a 3-by-7 parity check with distinct nonzero columns, hence those columns are exactly the seven nonzero triples. Its weight-three words are the seven Fano lines (each pair belongs to one triple); all-ones is a codeword O, so the complementary seven words have weight4, together with 0 and O accounting for all 16 words. In particular its even subcode has dimension3.
 
 The original code over H defines a linear map L:H->F2^5/<11111>, recording the five internal bits up to adding c. For residual h of weight3, each of the two lifts must have total weight>=5, so the internal quotient class has minimal representative weight2. For weight4 the internal class cannot be zero. Thus ker L is either zero or <O>.
 
