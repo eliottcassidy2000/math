@@ -1,6 +1,6 @@
 # Hadamard independent circular reading ledger
 
-Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-based, lexicographically sorted directory listing). Starting directory 000163. This supersedes the earlier scattered reading passes for the circular instruction. Completed count: 92 / 223. Next cursor: 000032 (position 33). Wrap after 223 to position 1; stop when the next cursor is position 164 after 223 distinct dispositions. Each substantive pass reads standalone mathematics or defensive material, derives an independent extension and records a proof link. For directories that contain attack-oriented cryptanalysis, use a safe mathematical abstraction or record that limitation, not an operational attack. Earlier unrelated passes are not counted in this rotation.
+Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-based, lexicographically sorted directory listing). Starting directory 000163. This supersedes the earlier scattered reading passes for the circular instruction. Completed count: 93 / 223. Next cursor: 000033 (position 34). Wrap after 223 to position 1; stop when the next cursor is position 164 after 223 distinct dispositions. Each substantive pass reads standalone mathematics or defensive material, derives an independent extension and records a proof link. For directories that contain attack-oriented cryptanalysis, use a safe mathematical abstraction or record that limitation, not an operational attack. Earlier unrelated passes are not counted in this rotation.
 
 |Ordinal|Directory position|Directory ID|Coverage / result|
 |---|---|---|---|
@@ -96,3 +96,4 @@ Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-base
 |90|30|000029|Technology methods excluded; independent [safe prefix dyadic hole fractal](https://github.com/eliottcassidy2000/math/commit/29370ec070746071211b22a32cc048b78edca276).|
 |91|31|000030|Technology methods excluded; independent [truncated Pascal safe-menu sparsity](https://github.com/eliottcassidy2000/math/commit/e48dcaa8e110b027cf3eaf41d7743f44e0fcfbc9).|
 |92|32|000031|Technology methods excluded; independent [ternary wheel Cantor filter](https://github.com/eliottcassidy2000/math/commit/ef3113c044a0be43e3d62c251d6360631099bdfc).|
+|93|33|000032|Technology methods excluded; independent [all-prime Pascal cutoff and Newton sieve](https://github.com/eliottcassidy2000/math/commit/1d88054d5d612dc79270f462b2f345117314c8de).|
