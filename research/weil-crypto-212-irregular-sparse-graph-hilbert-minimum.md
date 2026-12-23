@@ -28,7 +28,7 @@ When m<n there is a path. Eliminate a residual cycle C_a, a=4,5, together with a
 P3+P3→P4+P2 (difference z⁴),
 P3+P4→C3+2P2 (z³+3z⁴),
 P4+P4→C3+P3+P2 (z³+3z⁴).
-The number of non-P2 paths decreases, leaving the asserted residue configuration. If m=n there are no paths; combine C4+C4→C3+C5, C4+C5→3C3, C5+C5→2C3+C4, with differences z³+4z⁴, 3z³+4z⁴, 2z³+7z⁴. Each replacement preserves n,m and reduces the number of nontriangle cycles. Multiplicativity of independence polynomial on disjoint unions proves the entire coefficientwise statement.
+The number of non-P2 paths decreases, leaving the asserted residue configuration. If m=n there are no paths; combine C4+C4→C3+C5, C4+C5→3C3, C5+C5→2C3+C4, with differences z³+4z⁴, 3z³+10z⁴, 2z³+7z⁴. Each replacement preserves n,m and reduces the number of nontriangle cycles. Multiplicativity of independence polynomial on disjoint unions proves the entire coefficientwise statement.
 
 ## Exact cubic minimum even without a degree cap
 
