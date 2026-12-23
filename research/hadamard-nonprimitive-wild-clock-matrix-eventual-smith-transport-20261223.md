@@ -1,0 +1,12 @@
+# Pass214 — nonprimitive degree still admits a wild Smith transport theorem
+Roots: anchor-chain Smith, complementary Cauchy parity marginals, stacked cyclotomic saturation. Pure mathematics; removes p∤k hypothesis of pass213.
+
+Fix offsets with multiplicities, a difference prime to p, such that A(X)=Σ_D X^d is not the zero Laurent polynomial modp. Suppose p|k. Put r=ord_(t=0) A(1+t) modp, so r>=1 finite. Then for the graphs of clock p^a, all finite p-primary Smith valuations, padded with zeros to 2r−1 entries, increase by exactly one with each depth after b=min{j>=0:p^j(p−1)>=r+1}. This works even for p=2; initial carry can be nonprimitive and is not divided out.
+
+Proof: retain the FULL 2×2 comparison over P=Z_p[[t]],
+M=[[k,-A(1+t)],[-A((1+t)^−1),k]], T=coker M.
+Its reduction modp has offdiagonal entries of t-order r and zero diagonal, so is injective on Fp[[t]]², with cokernel two copies Fp[[t]]/(t^r). Thus T has no p-torsion (if p y=Mx, reduction forces x divisible by p, then y lies in image), and T is finite over Z_p since its determinant is a distinguished series up to unit, of order 2r modp. Hence T is free of rank 2r over Z_p, and t^rT⊂pT. This preserves the matrix extension that a nonprimitive scalar Schur complement would erase.
+
+At clock p^a the p-local Laplacian cokernel is T/F_a T, F_a=(1+t)^(p^a)−1. By connectedness it has free rank one, all other 2r−1 elementary factors finite. If p^b(p−1)>=r+1 then F_b^(p−1)T⊂p tT: modulo p tT its leading t-power is t^(p^b(p−1)), which lies in t^(r+1)T⊂p tT. Therefore the divided endomorphism V=F_b^(p−1)/p exists on the free T, maps into tT and commutes with t. It is nilpotent modp, as t^r kills T/p. The binomial bracket in F_(b+1)=p F_b [I+...+V] is invertible (all nonidentity terms commute and are divisible in the sense of mapping into tT, hence jointly nilpotent modp). The same holds subsequently. Thus F_a is p^(a-b)F_b up to an invertible T-endomorphism and their finite Smith valuations differ by a−b exactly. The free direction remains free.
+
+If p∤k, the same matrix proof gives rank m and t^m annihilation modulo p, though pass213 has a slightly sharper bound without the +1. If all Laurent coefficients divisible by p, factor common edge multiplicity first (separate scalar content), then apply to the reduced chart. This is a matrix rather than scalar transport theorem, directly in the user's golden-scalar-at-5 spirit. Exact initial Smith structure for p|k remains a separate finite comparison.
