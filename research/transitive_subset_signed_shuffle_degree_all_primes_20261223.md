@@ -42,3 +42,9 @@ Exact integer Möbius transform of the indicator of transitive tournaments on k=
 |6|(11,180)|(10,720)|(12,15)|
 
 Also read 210 exchange.tex, sides.tex and the main rank-defect contraction argument in test.tex: the two independent row/column quotient erasures and gluing via the relation-space image, then four mixed quotient bounds plus three mutual-information terms. This is the source's matrix stability proof, distinct from our signed shuffle computation. Remaining formal proof sections pending.
+
+## Odd leading-support census reduces exactly to the preceding even census
+
+The peer's [even census](https://github.com/eliottcassidy2000/math/commit/87831a6ace1d34ab3ab171e221a9d9bb339fed49) can be used at odd k without evaluating sign imbalance of a nonsingleton odd tree. In any TOP-degree coefficient at k=2m+1 the constrained graph has exactly s_p(m)+1 components and exactly k−c edges, hence is a forest. At most one component is odd. If the odd component had more than one vertex, its half-size would contribute at least one digit unit, just like every even component, forcing c≤s_p(m), contradiction. The odd component is therefore necessarily a singleton. Removing it leaves a top-degree constrained forest at 2m, and inserting a singleton preserves the signed interleaving factor (the factorial of the total paired slots is unchanged). This yields a bijection of leading supports:
+ L_p(2m+1)=(2m+1)L_p(2m), m≥2.
+The lower case m=1 has the same identity on a single k-site set when the even indicator at k=2 is the constant 1. This holds independently of how one computes the even census, and does not claim that nonsingleton odd-tree sign cancellation never occurs at LOWER degree. In particular at p=3, k=7 the peer's even k=6 count 720 gives 5040 top supports on seven sites, and the binary count is 7·180=1260.
