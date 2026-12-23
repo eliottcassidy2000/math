@@ -1,0 +1,22 @@
+# Positive reweighting: sharp log-oscillation budget and smooth threshold
+
+Source [000134](https://github.com/anthropics/crypto-notes/blob/a9d52cd52f439085d5bcb306a8c318cd258878e9/notes/000134-owf-can-help-key-agreement/README.md) motivates smoothing a threshold rather than exposing a sharp change in multiplicity. The following is only a finite probability metric theorem, not a helper, key exchange or oracle construction.
+
+Let P be an arbitrary distribution on a finite set, and let positive w,w' define normalized reweightings Q,Q'. Suppose ratio R(x)=w'(x)/w(x) on the support lies between l,u with 0<l≤u. Then the exact maximal TV allowed by that interval is
+    ||Q−Q'||_TV ≤ (√u−√l)/(√u+√l) = tanh([log u−log l]/4).
+Proof: Q'=R Q/E_Q R, so TV=E_Q|R−μ|/(2μ), μ=E_Q R. The convex endpoint chord bounds this by (u−μ)(μ−l)/(μ(u−l)). Optimizing μ gives √(ul) and the displayed result. The sharp case is a two-state distribution on the two endpoint ratios with mean √(ul); any intermediate ratio cannot raise the optimum. This is an exact multiplicative projective distance-to-TV comparison (not a new general metric claim).
+
+For a sequence of positive reweighting stages on the same underlying finite state, compare two lists of weights w_i,w'_i. Intermediate normalizations cancel, so the final ratio is, up to a constant, Π_i w'_i/w_i. If each stage has log-ratio oscillation at most ℓ_i, then
+    TV(final laws)≤tanh((Σ_i ℓ_i)/4).
+The budget adds in log oscillation, not in the number of reweighting stages. This universal inequality is sharp simultaneously: use two states, assign both endpoint ratios at every stage aligned to the same two states, and choose the original mass so that the first final law has the geometric-mean ratio. If different stages align their extremes in incompatible directions, the actual oscillation of the sum of their log ratios may be smaller; it is the actual shared state that matters. This composition statement concerns reweighting on one state space, not arbitrary adaptive stochastic transitions.
+
+## Smooth thresholds at fixed dynamic range
+Suppose a positive acceptance weight w(t) on t∈[0,L] must change between fixed endpoints w_0,w_1. The least possible Lipschitz constant of log w is exactly |log(w_1/w_0)|/L, attained by exponential interpolation. Thus for any coordinatewise perturbation |t'−t|≤δ, the best available uniform interval bound using this constant gives
+    TV(reweighted state laws) ≤ tanh(δ |log(w_1/w_0)|/(2L)).
+If w is monotone and all perturbations have the same sign, the log-ratio lies in one one-sided interval instead of symmetric two-sided; the bound improves to tanh(δ |log(w_1/w_0)|/(4L)). For exponential weights these two endpoint ratio bounds can be attained with two eligible state perturbations in the interior (or one zero perturbation for the one-sided case). The optimality statement here is for the global Lipschitz log-slope at the specified endpoints; it does not claim exponential interpolation minimizes every finite-δ worst-case functional among all discontinuous possibilities. It gives a concrete quantitative distinction between a ramp that stays positive and a hard zero threshold, whose logarithmic variation is unbounded.
+
+## Archive roots and peer bridge
+- [bounded-seam-pruning-weighted-wheel-transfer.md](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/bounded-seam-pruning-weighted-wheel-transfer.md)
+- [collatz-weighted-first-triple-exit-and-ternary-meeting-depth.md](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/collatz-weighted-first-triple-exit-and-ternary-meeting-depth.md)
+- [common-mode-blank-calibration-and-finite-quota-phase.md](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/common-mode-blank-calibration-and-finite-quota-phase.md)
+Bounded seam pruning retains a phase-alignment toll rather than treating a state deficit independently; pre-triple Collatz exit has a weighted first-hit boundary that differs from meeting; common-mode blank calibration has a real critical window and exact quota phase. The reweighting budget similarly retains the entire log-ratio range and the same state through each stage. Peer recent real score-zero escape has threshold e^s=1+2s with an actual marked scale; here the exact smooth-comparison curve is tanh and the scale is fixed by log oscillation. No implication is asserted about key agreement, global arithmetic, or prime adjacency.
