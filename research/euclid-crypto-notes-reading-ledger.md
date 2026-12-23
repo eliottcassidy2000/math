@@ -39,11 +39,12 @@
 | 220 | sharp total quantum copy-penalty graph | [Proof](https://github.com/eliottcassidy2000/math/commit/7e722f98d96d74791fb11280476fd47ce1c38ed5). Rotation 23/223. |
 | 221 | named modular score extreme laws | [Proof](https://github.com/eliottcassidy2000/math/commit/19ea825becf821d42265ed2120cc6c6a7d3af1e8). Rotation 24/223. |
 | 222 | exact common rational fair-bit completion clock | [Proof](https://github.com/eliottcassidy2000/math/commit/f8e59ce34062ec9d85e80054eb7dfbddedba383b). Rotation 25/223; wrap to 000. |
+| 000 | README-only metadata session, random rotation law | [Proof](https://github.com/eliottcassidy2000/math/commit/1efc0aafa8092e40b332c3352c031b86facc92c2). Rotation 26/223. No theorem in source. |
 | All remaining directories | inventory only | Continue in subsequent sessions; no claim of completion. |
 
 Note 215 source tree SHA: `f5c2a56ec7c33374022fa3bc7eee307efa3209c5`; source and exact theorem details are linked in the transfer paper. The directory tree SHA records the reviewed version.
 
-Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 26 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
+Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 27 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
 
 218 tree SHA `ea371bf413adeb2f20a1194114c5498ca3278363`. Its implication uses note 214's stated theorem; reading 218 does not count as reading 214.
 
@@ -111,3 +112,5 @@ Rotation 23/223: 220 tree `6f47d57bdcb17d90399eb002b1cba2d797429632`, next 221. 
 Rotation 24/223: 221 tree `1d3eb0ca7ab9a49d7301133f91ee70a53d027d00`, next 222. Uniform joint high/low Gumbel/Poisson asymptotics inside all compatible named modular tournament score fibres up to m² log(nm)=o(n), exact parity-conditioned covariance. 30,672 finite comparisons. 25 distinct overall.
 
 Rotation 25/223: 222 tree `23224ea311fac8e96daf88920ff3d027a9cac9d9`, wrap next 000. Exact shared fair tape completion profile max per-law binary residual, attained at every deadline by common lexicographic suffix trees; period lcm for rational laws, independent output law distinct. 26 distinct overall.
+
+Rotation 26/223: 000 tree `01a68fcfe7ba33e7e2809dbc4fdaf54c490abc53`, next 001. README-only source contains no theorem. New standalone rotation mathematics: exact random-start max-gap cover CDF, moments, confirms union coverage differs from full per-agent cycle. 27 distinct directory sessions overall.
